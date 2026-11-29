@@ -1,0 +1,32 @@
+WSL 任务根 /home/xiaoczx/.xiao-b3-5d.EY03QE
+source-extract | /home/xiaoczx/.xiao-b3-5d.EY03QE/source | tar -xf /mnt/d/project/Xiao/.xiao-orchestrator/evidence/b3-5d/baseline-lf.tar
+source-extract | exit 0
+platform | /home/xiaoczx/.xiao-b3-5d.EY03QE/source | uname -srvmo
+platform | exit 0
+os-release | /home/xiaoczx/.xiao-b3-5d.EY03QE/source | cat /etc/os-release
+os-release | exit 0
+tool-rustc | /home/xiaoczx/.xiao-b3-5d.EY03QE/source/core/rust | rustc -vV
+tool-rustc | exit 0
+tool-cargo | /home/xiaoczx/.xiao-b3-5d.EY03QE/source/core/rust | cargo -V
+tool-cargo | exit 0
+tool-clang | /home/xiaoczx/.xiao-b3-5d.EY03QE/source | /usr/bin/clang --version
+tool-clang | exit 0
+tool-llvm-as | /home/xiaoczx/.xiao-b3-5d.EY03QE/source | /usr/bin/llvm-as --version
+tool-llvm-as | exit 0
+tool-llc | /home/xiaoczx/.xiao-b3-5d.EY03QE/source | /usr/bin/llc --version
+tool-llc | exit 0
+tool-link | /home/xiaoczx/.xiao-b3-5d.EY03QE/source | ld --version
+tool-link | exit 0
+runtime-release | /home/xiaoczx/.xiao-b3-5d.EY03QE/source/core/rust | cargo build --locked --release --target x86_64-unknown-linux-gnu --target-dir /home/xiaoczx/.xiao-b3-5d.EY03QE/release -p xiao-runtime --message-format=json
+runtime-release | exit 0
+runtime-fixed | /home/xiaoczx/.xiao-b3-5d.EY03QE/source/core/rust | cargo build --locked --release --target x86_64-unknown-linux-gnu -p xiao-runtime --features test-failpoints --message-format=json
+runtime-fixed | exit 0
+tutorial | /home/xiaoczx/.xiao-b3-5d.EY03QE/source | python3 -B -X utf8 tools/gates/b3-log-tutorial.py --target x86_64-unknown-linux-gnu --output-dir /home/xiaoczx/.xiao-b3-5d.EY03QE/tutorial
+tutorial | exit 0
+native-log-boundaries | /home/xiaoczx/.xiao-b3-5d.EY03QE/source/core/rust | cargo test --locked --release --target x86_64-unknown-linux-gnu -p xiao-driver --test 20o_b3_log_native -- --skip log_native_enforces_each_bit_and_releases_inputs --include-ignored --nocapture
+native-log-boundaries | exit 0
+vm-log-boundaries | /home/xiaoczx/.xiao-b3-5d.EY03QE/source/core/rust | cargo test --locked --release --target x86_64-unknown-linux-gnu -p xiao-driver --test 20o_b3_log_vm -- --nocapture
+vm-log-boundaries | exit 0
+source-unchanged | /home/xiaoczx/.xiao-b3-5d.EY03QE/source | cmp /home/xiaoczx/.xiao-b3-5d.EY03QE/source-before.sha256 /home/xiaoczx/.xiao-b3-5d.EY03QE/source-after.sha256
+source-unchanged | exit 0
+WSL 校验汇总退出 0

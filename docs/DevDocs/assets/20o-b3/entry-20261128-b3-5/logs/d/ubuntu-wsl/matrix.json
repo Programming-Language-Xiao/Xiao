@@ -1,0 +1,951 @@
+{
+  "status": "passed",
+  "archive": {
+    "file": "native-artifacts.tar.gz",
+    "bytes": 13663907,
+    "sha256": "b5d0061ca15c7c6e46b6c837c6aeeebdcfe40c210815f26d326e9652415d9d14"
+  },
+  "verified_members": 92,
+  "cases": [
+    {
+      "case": "std-o0",
+      "format": "elf",
+      "verification": "Complete",
+      "required": true,
+      "target": "x86_64-unknown-linux-gnu",
+      "optimization": 0,
+      "capabilities": 34,
+      "runtime": {
+        "path": "/home/xiaoczx/.xiao-b3-5d.EY03QE/fixed/x86_64-unknown-linux-gnu/release/libxiao_runtime.a",
+        "bytes": 34533884,
+        "sha256": "f928ce45add2915e00daafb8b9bb04ce5fa4085f2b12c18d64ca034028e94e03",
+        "features": [
+          "test-failpoints"
+        ]
+      },
+      "exit": 0,
+      "diagnostic": null,
+      "artifact_sha256": "e5686c47d12f254bc191c0839ef6fad3fcb9a9feda80031f5a6b90a32a849585",
+      "coff_map_sha256": null,
+      "declared": [
+        "env",
+        "log",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "observed": [
+        "env",
+        "log",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "unclassified": [],
+      "verification_file": "cases/std-o0/verification.json",
+      "link_file": "cases/std-o0/link-command.log",
+      "members": [
+        {
+          "file": "std-o0",
+          "bytes": 5502336,
+          "sha256": "e5686c47d12f254bc191c0839ef6fad3fcb9a9feda80031f5a6b90a32a849585",
+          "member": "std-o0/std-o0"
+        },
+        {
+          "file": "std-o0.jst.release.tsv",
+          "bytes": 1066,
+          "sha256": "5e35797084c6054cb29d60d70c0c84c08e17c50567c667664a47aea0d80bc16a",
+          "member": "std-o0/std-o0.jst.release.tsv"
+        },
+        {
+          "file": "std-o0.jst.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "member": "std-o0/std-o0.jst.stderr"
+        },
+        {
+          "file": "std-o0.jst.stdout",
+          "bytes": 103,
+          "sha256": "267d7726181b9bd4d38d57e4edd26f853ba09ed8aa400db46b589b3c73c27146",
+          "member": "std-o0/std-o0.jst.stdout"
+        },
+        {
+          "file": "std-o0.ll",
+          "bytes": 39940,
+          "sha256": "3977b41ccbb38ba56c5877409aafac1c99505a719f6ff83a16189e59adf4f763",
+          "member": "std-o0/std-o0.ll"
+        },
+        {
+          "file": "std-o0.release.tsv",
+          "bytes": 1066,
+          "sha256": "5e35797084c6054cb29d60d70c0c84c08e17c50567c667664a47aea0d80bc16a",
+          "member": "std-o0/std-o0.release.tsv"
+        },
+        {
+          "file": "std-o0.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "member": "std-o0/std-o0.stderr"
+        },
+        {
+          "file": "std-o0.stdout",
+          "bytes": 103,
+          "sha256": "267d7726181b9bd4d38d57e4edd26f853ba09ed8aa400db46b589b3c73c27146",
+          "member": "std-o0/std-o0.stdout"
+        },
+        {
+          "file": "std-o0.verification.json",
+          "bytes": 2515,
+          "sha256": "2881d2390b29cd01ac58ef4ef4df0a8006267a3d36fca10416720be0e9fbb1b6",
+          "member": "std-o0/std-o0.verification.json"
+        },
+        {
+          "file": "std-o0.xiao",
+          "bytes": 264,
+          "sha256": "d7ec578f5f0177355a04f054831a5d1aac1b7ab0c24757e05f494992eedf5a8b",
+          "member": "std-o0/std-o0.xiao"
+        },
+        {
+          "file": "link-command.log",
+          "bytes": 2341,
+          "sha256": "a4ccb9ba831408c531b91b8eedee4c4e9f7db9d3f1cb7556e7867550c74bfb1f",
+          "member": "std-o0/link-command.log"
+        }
+      ]
+    },
+    {
+      "case": "std-o3",
+      "format": "elf",
+      "verification": "Complete",
+      "required": true,
+      "target": "x86_64-unknown-linux-gnu",
+      "optimization": 3,
+      "capabilities": 34,
+      "runtime": {
+        "path": "/home/xiaoczx/.xiao-b3-5d.EY03QE/fixed/x86_64-unknown-linux-gnu/release/libxiao_runtime.a",
+        "bytes": 34533884,
+        "sha256": "f928ce45add2915e00daafb8b9bb04ce5fa4085f2b12c18d64ca034028e94e03",
+        "features": [
+          "test-failpoints"
+        ]
+      },
+      "exit": 0,
+      "diagnostic": null,
+      "artifact_sha256": "4315d3d038b81d04caa34bc6b9e57b971057a2f94cabe3f323d706f7fffa62bb",
+      "coff_map_sha256": null,
+      "declared": [
+        "env",
+        "log",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "observed": [
+        "env",
+        "log",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "unclassified": [],
+      "verification_file": "cases/std-o3/verification.json",
+      "link_file": "cases/std-o3/link-command.log",
+      "members": [
+        {
+          "file": "std-o3",
+          "bytes": 5502336,
+          "sha256": "4315d3d038b81d04caa34bc6b9e57b971057a2f94cabe3f323d706f7fffa62bb",
+          "member": "std-o3/std-o3"
+        },
+        {
+          "file": "std-o3.jst.release.tsv",
+          "bytes": 1066,
+          "sha256": "5e35797084c6054cb29d60d70c0c84c08e17c50567c667664a47aea0d80bc16a",
+          "member": "std-o3/std-o3.jst.release.tsv"
+        },
+        {
+          "file": "std-o3.jst.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "member": "std-o3/std-o3.jst.stderr"
+        },
+        {
+          "file": "std-o3.jst.stdout",
+          "bytes": 103,
+          "sha256": "267d7726181b9bd4d38d57e4edd26f853ba09ed8aa400db46b589b3c73c27146",
+          "member": "std-o3/std-o3.jst.stdout"
+        },
+        {
+          "file": "std-o3.ll",
+          "bytes": 39940,
+          "sha256": "3977b41ccbb38ba56c5877409aafac1c99505a719f6ff83a16189e59adf4f763",
+          "member": "std-o3/std-o3.ll"
+        },
+        {
+          "file": "std-o3.release.tsv",
+          "bytes": 1066,
+          "sha256": "5e35797084c6054cb29d60d70c0c84c08e17c50567c667664a47aea0d80bc16a",
+          "member": "std-o3/std-o3.release.tsv"
+        },
+        {
+          "file": "std-o3.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "member": "std-o3/std-o3.stderr"
+        },
+        {
+          "file": "std-o3.stdout",
+          "bytes": 103,
+          "sha256": "267d7726181b9bd4d38d57e4edd26f853ba09ed8aa400db46b589b3c73c27146",
+          "member": "std-o3/std-o3.stdout"
+        },
+        {
+          "file": "std-o3.verification.json",
+          "bytes": 2515,
+          "sha256": "8ca22671254b91a13aad4817c758a473dd1a28a656534450419ac0931f97e977",
+          "member": "std-o3/std-o3.verification.json"
+        },
+        {
+          "file": "std-o3.xiao",
+          "bytes": 264,
+          "sha256": "d7ec578f5f0177355a04f054831a5d1aac1b7ab0c24757e05f494992eedf5a8b",
+          "member": "std-o3/std-o3.xiao"
+        },
+        {
+          "file": "link-command.log",
+          "bytes": 2378,
+          "sha256": "3291f4b91112d413a9573bbebc03268c396ee219f4fdf9edce89b9b26fe9410b",
+          "member": "std-o3/link-command.log"
+        }
+      ]
+    },
+    {
+      "case": "stdlib-o0",
+      "format": "elf",
+      "verification": "Complete",
+      "required": true,
+      "target": "x86_64-unknown-linux-gnu",
+      "optimization": 0,
+      "capabilities": 34,
+      "runtime": {
+        "path": "/home/xiaoczx/.xiao-b3-5d.EY03QE/fixed/x86_64-unknown-linux-gnu/release/libxiao_runtime.a",
+        "bytes": 34533884,
+        "sha256": "f928ce45add2915e00daafb8b9bb04ce5fa4085f2b12c18d64ca034028e94e03",
+        "features": [
+          "test-failpoints"
+        ]
+      },
+      "exit": 0,
+      "diagnostic": null,
+      "artifact_sha256": "7572fdef61b43b3165b58544e781c709c4e09705fe87fc80e28c409ff91c9128",
+      "coff_map_sha256": null,
+      "declared": [
+        "env",
+        "log",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "observed": [
+        "env",
+        "log",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "unclassified": [],
+      "verification_file": "cases/stdlib-o0/verification.json",
+      "link_file": "cases/stdlib-o0/link-command.log",
+      "members": [
+        {
+          "file": "stdlib-o0",
+          "bytes": 5502336,
+          "sha256": "7572fdef61b43b3165b58544e781c709c4e09705fe87fc80e28c409ff91c9128",
+          "member": "stdlib-o0/stdlib-o0"
+        },
+        {
+          "file": "stdlib-o0.jst.release.tsv",
+          "bytes": 1066,
+          "sha256": "5e35797084c6054cb29d60d70c0c84c08e17c50567c667664a47aea0d80bc16a",
+          "member": "stdlib-o0/stdlib-o0.jst.release.tsv"
+        },
+        {
+          "file": "stdlib-o0.jst.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "member": "stdlib-o0/stdlib-o0.jst.stderr"
+        },
+        {
+          "file": "stdlib-o0.jst.stdout",
+          "bytes": 103,
+          "sha256": "267d7726181b9bd4d38d57e4edd26f853ba09ed8aa400db46b589b3c73c27146",
+          "member": "stdlib-o0/stdlib-o0.jst.stdout"
+        },
+        {
+          "file": "stdlib-o0.ll",
+          "bytes": 39940,
+          "sha256": "c1562dd5e06085e3226478da8161a16fc2b4a997e3f426ad198e1fd8a965da1a",
+          "member": "stdlib-o0/stdlib-o0.ll"
+        },
+        {
+          "file": "stdlib-o0.release.tsv",
+          "bytes": 1066,
+          "sha256": "5e35797084c6054cb29d60d70c0c84c08e17c50567c667664a47aea0d80bc16a",
+          "member": "stdlib-o0/stdlib-o0.release.tsv"
+        },
+        {
+          "file": "stdlib-o0.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "member": "stdlib-o0/stdlib-o0.stderr"
+        },
+        {
+          "file": "stdlib-o0.stdout",
+          "bytes": 103,
+          "sha256": "267d7726181b9bd4d38d57e4edd26f853ba09ed8aa400db46b589b3c73c27146",
+          "member": "stdlib-o0/stdlib-o0.stdout"
+        },
+        {
+          "file": "stdlib-o0.verification.json",
+          "bytes": 2533,
+          "sha256": "160d95ad51ab86432c60fb3d0997c03f649f96d7d6fda9a6338c0535a4428cc8",
+          "member": "stdlib-o0/stdlib-o0.verification.json"
+        },
+        {
+          "file": "stdlib-o0.xiao",
+          "bytes": 267,
+          "sha256": "8e8097c106c0719b7cc568e6afc09c40c3dae0facc539a8f596dae6a02f01195",
+          "member": "stdlib-o0/stdlib-o0.xiao"
+        },
+        {
+          "file": "link-command.log",
+          "bytes": 2353,
+          "sha256": "e31a80aaca8355e1830f97d22aebe401e130e0aa3977b35e619863776c7d9dac",
+          "member": "stdlib-o0/link-command.log"
+        }
+      ]
+    },
+    {
+      "case": "stdlib-o3",
+      "format": "elf",
+      "verification": "Complete",
+      "required": true,
+      "target": "x86_64-unknown-linux-gnu",
+      "optimization": 3,
+      "capabilities": 34,
+      "runtime": {
+        "path": "/home/xiaoczx/.xiao-b3-5d.EY03QE/fixed/x86_64-unknown-linux-gnu/release/libxiao_runtime.a",
+        "bytes": 34533884,
+        "sha256": "f928ce45add2915e00daafb8b9bb04ce5fa4085f2b12c18d64ca034028e94e03",
+        "features": [
+          "test-failpoints"
+        ]
+      },
+      "exit": 0,
+      "diagnostic": null,
+      "artifact_sha256": "f5901c1cc20486ed40b120aa1784857ee8f948bd1a0d399dcf72b1dea32d7176",
+      "coff_map_sha256": null,
+      "declared": [
+        "env",
+        "log",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "observed": [
+        "env",
+        "log",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "unclassified": [],
+      "verification_file": "cases/stdlib-o3/verification.json",
+      "link_file": "cases/stdlib-o3/link-command.log",
+      "members": [
+        {
+          "file": "stdlib-o3",
+          "bytes": 5502344,
+          "sha256": "f5901c1cc20486ed40b120aa1784857ee8f948bd1a0d399dcf72b1dea32d7176",
+          "member": "stdlib-o3/stdlib-o3"
+        },
+        {
+          "file": "stdlib-o3.jst.release.tsv",
+          "bytes": 1066,
+          "sha256": "5e35797084c6054cb29d60d70c0c84c08e17c50567c667664a47aea0d80bc16a",
+          "member": "stdlib-o3/stdlib-o3.jst.release.tsv"
+        },
+        {
+          "file": "stdlib-o3.jst.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "member": "stdlib-o3/stdlib-o3.jst.stderr"
+        },
+        {
+          "file": "stdlib-o3.jst.stdout",
+          "bytes": 103,
+          "sha256": "267d7726181b9bd4d38d57e4edd26f853ba09ed8aa400db46b589b3c73c27146",
+          "member": "stdlib-o3/stdlib-o3.jst.stdout"
+        },
+        {
+          "file": "stdlib-o3.ll",
+          "bytes": 39940,
+          "sha256": "c1562dd5e06085e3226478da8161a16fc2b4a997e3f426ad198e1fd8a965da1a",
+          "member": "stdlib-o3/stdlib-o3.ll"
+        },
+        {
+          "file": "stdlib-o3.release.tsv",
+          "bytes": 1066,
+          "sha256": "5e35797084c6054cb29d60d70c0c84c08e17c50567c667664a47aea0d80bc16a",
+          "member": "stdlib-o3/stdlib-o3.release.tsv"
+        },
+        {
+          "file": "stdlib-o3.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "member": "stdlib-o3/stdlib-o3.stderr"
+        },
+        {
+          "file": "stdlib-o3.stdout",
+          "bytes": 103,
+          "sha256": "267d7726181b9bd4d38d57e4edd26f853ba09ed8aa400db46b589b3c73c27146",
+          "member": "stdlib-o3/stdlib-o3.stdout"
+        },
+        {
+          "file": "stdlib-o3.verification.json",
+          "bytes": 2533,
+          "sha256": "fcf3b353650240be2e251709539855ca7c1cf694a0b3439f38e943d06467da1a",
+          "member": "stdlib-o3/stdlib-o3.verification.json"
+        },
+        {
+          "file": "stdlib-o3.xiao",
+          "bytes": 267,
+          "sha256": "8e8097c106c0719b7cc568e6afc09c40c3dae0facc539a8f596dae6a02f01195",
+          "member": "stdlib-o3/stdlib-o3.xiao"
+        },
+        {
+          "file": "link-command.log",
+          "bytes": 2394,
+          "sha256": "37ee3050c0c5930dfa2a87248353f9c03a2aca76f3e26f973d33f208755a0162",
+          "member": "stdlib-o3/link-command.log"
+        }
+      ]
+    },
+    {
+      "case": "missing-0-o0",
+      "format": "elf",
+      "verification": "Complete",
+      "required": false,
+      "target": "x86_64-unknown-linux-gnu",
+      "optimization": 0,
+      "capabilities": 0,
+      "runtime": {
+        "path": "/home/xiaoczx/.xiao-b3-5d.EY03QE/release/x86_64-unknown-linux-gnu/release/libxiao_runtime.a",
+        "bytes": 34543972,
+        "sha256": "e268ba2dde28156c301fc9f85e5d02be958222f07add493e952259ee236d0205",
+        "features": []
+      },
+      "exit": 3,
+      "diagnostic": "X06-RUNTIME-026",
+      "artifact_sha256": "92165abb1c87a923b8b82e6ab94d6a0a55a1c028823d85847774d05563da48b0",
+      "coff_map_sha256": null,
+      "declared": [
+        "env",
+        "log",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "observed": [
+        "env",
+        "log",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "unclassified": [],
+      "verification_file": "cases/missing-0-o0/verification.json",
+      "link_file": "cases/missing-0-o0/link-command.log",
+      "members": [
+        {
+          "file": "missing-0-o0",
+          "bytes": 5243768,
+          "sha256": "92165abb1c87a923b8b82e6ab94d6a0a55a1c028823d85847774d05563da48b0",
+          "member": "missing-0-o0/missing-0-o0"
+        },
+        {
+          "file": "missing-0-o0.ll",
+          "bytes": 20525,
+          "sha256": "8535dd3d07013b04aaa3a198a488667d5df83c903d6e322a6718b2e1b67440f7",
+          "member": "missing-0-o0/missing-0-o0.ll"
+        },
+        {
+          "file": "missing-0-o0.release.tsv",
+          "bytes": 329,
+          "sha256": "e0db0261107ef2f691d1a6bf17c60a7bbe3f56ca8bea5aa15a9dbd6468fd8fb5",
+          "member": "missing-0-o0/missing-0-o0.release.tsv"
+        },
+        {
+          "file": "missing-0-o0.stderr",
+          "bytes": 241,
+          "sha256": "495ece836602f59b1541861c1d7188a7de2d9998b642210b4988af1eabac873e",
+          "member": "missing-0-o0/missing-0-o0.stderr"
+        },
+        {
+          "file": "missing-0-o0.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "member": "missing-0-o0/missing-0-o0.stdout"
+        },
+        {
+          "file": "missing-0-o0.verification.json",
+          "bytes": 2281,
+          "sha256": "9a4d69b1cc977e52cd6d5ff92fddfeba95e06d2e66f5cc29d1068045a165524a",
+          "member": "missing-0-o0/missing-0-o0.verification.json"
+        },
+        {
+          "file": "missing-0-o0.xiao",
+          "bytes": 93,
+          "sha256": "55b50b869bfcd5e6d3c939c604ee9af4eec84c539fb7f4249eb27de8b695f082",
+          "member": "missing-0-o0/missing-0-o0.xiao"
+        },
+        {
+          "file": "link-command.log",
+          "bytes": 2377,
+          "sha256": "0405096bf88469615ea809ac474d6782cc47f629b5424858b4f4a17e98c3bc1a",
+          "member": "missing-0-o0/link-command.log"
+        }
+      ]
+    },
+    {
+      "case": "missing-0-o3",
+      "format": "elf",
+      "verification": "Complete",
+      "required": false,
+      "target": "x86_64-unknown-linux-gnu",
+      "optimization": 3,
+      "capabilities": 0,
+      "runtime": {
+        "path": "/home/xiaoczx/.xiao-b3-5d.EY03QE/release/x86_64-unknown-linux-gnu/release/libxiao_runtime.a",
+        "bytes": 34543972,
+        "sha256": "e268ba2dde28156c301fc9f85e5d02be958222f07add493e952259ee236d0205",
+        "features": []
+      },
+      "exit": 3,
+      "diagnostic": "X06-RUNTIME-026",
+      "artifact_sha256": "30869cc521e8577b9d9b71a06e7c67654d53eb335f66f4f4152b7f2cb64624a3",
+      "coff_map_sha256": null,
+      "declared": [
+        "env",
+        "log",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "observed": [
+        "env",
+        "log",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "unclassified": [],
+      "verification_file": "cases/missing-0-o3/verification.json",
+      "link_file": "cases/missing-0-o3/link-command.log",
+      "members": [
+        {
+          "file": "missing-0-o3",
+          "bytes": 5243768,
+          "sha256": "30869cc521e8577b9d9b71a06e7c67654d53eb335f66f4f4152b7f2cb64624a3",
+          "member": "missing-0-o3/missing-0-o3"
+        },
+        {
+          "file": "missing-0-o3.ll",
+          "bytes": 20525,
+          "sha256": "8535dd3d07013b04aaa3a198a488667d5df83c903d6e322a6718b2e1b67440f7",
+          "member": "missing-0-o3/missing-0-o3.ll"
+        },
+        {
+          "file": "missing-0-o3.release.tsv",
+          "bytes": 329,
+          "sha256": "e0db0261107ef2f691d1a6bf17c60a7bbe3f56ca8bea5aa15a9dbd6468fd8fb5",
+          "member": "missing-0-o3/missing-0-o3.release.tsv"
+        },
+        {
+          "file": "missing-0-o3.stderr",
+          "bytes": 241,
+          "sha256": "495ece836602f59b1541861c1d7188a7de2d9998b642210b4988af1eabac873e",
+          "member": "missing-0-o3/missing-0-o3.stderr"
+        },
+        {
+          "file": "missing-0-o3.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "member": "missing-0-o3/missing-0-o3.stdout"
+        },
+        {
+          "file": "missing-0-o3.verification.json",
+          "bytes": 2281,
+          "sha256": "a437026fc4a018d352e7de4f58e944a6218037d615dd465c1bf0715ed4880e05",
+          "member": "missing-0-o3/missing-0-o3.verification.json"
+        },
+        {
+          "file": "missing-0-o3.xiao",
+          "bytes": 93,
+          "sha256": "55b50b869bfcd5e6d3c939c604ee9af4eec84c539fb7f4249eb27de8b695f082",
+          "member": "missing-0-o3/missing-0-o3.xiao"
+        },
+        {
+          "file": "link-command.log",
+          "bytes": 2418,
+          "sha256": "f09c6971f090b363902a4c3ff57a7258432385c3cdbe35b3544ba079e77b6440",
+          "member": "missing-0-o3/link-command.log"
+        }
+      ]
+    },
+    {
+      "case": "missing-2-o0",
+      "format": "elf",
+      "verification": "Complete",
+      "required": true,
+      "target": "x86_64-unknown-linux-gnu",
+      "optimization": 0,
+      "capabilities": 2,
+      "runtime": {
+        "path": "/home/xiaoczx/.xiao-b3-5d.EY03QE/release/x86_64-unknown-linux-gnu/release/libxiao_runtime.a",
+        "bytes": 34543972,
+        "sha256": "e268ba2dde28156c301fc9f85e5d02be958222f07add493e952259ee236d0205",
+        "features": []
+      },
+      "exit": 3,
+      "diagnostic": "X06-RUNTIME-026",
+      "artifact_sha256": "68cb0ff61aa165dfeef5f2968b832c861f7a1324b4489bad0af456c22c690d8f",
+      "coff_map_sha256": null,
+      "declared": [
+        "env",
+        "log",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "observed": [
+        "env",
+        "log",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "unclassified": [],
+      "verification_file": "cases/missing-2-o0/verification.json",
+      "link_file": "cases/missing-2-o0/link-command.log",
+      "members": [
+        {
+          "file": "missing-2-o0",
+          "bytes": 5243768,
+          "sha256": "68cb0ff61aa165dfeef5f2968b832c861f7a1324b4489bad0af456c22c690d8f",
+          "member": "missing-2-o0/missing-2-o0"
+        },
+        {
+          "file": "missing-2-o0.ll",
+          "bytes": 20525,
+          "sha256": "31042a8b4874d3431f2b0316beb2a660561366b7b6a66c875a8df1019de769d0",
+          "member": "missing-2-o0/missing-2-o0.ll"
+        },
+        {
+          "file": "missing-2-o0.release.tsv",
+          "bytes": 329,
+          "sha256": "e0db0261107ef2f691d1a6bf17c60a7bbe3f56ca8bea5aa15a9dbd6468fd8fb5",
+          "member": "missing-2-o0/missing-2-o0.release.tsv"
+        },
+        {
+          "file": "missing-2-o0.stderr",
+          "bytes": 241,
+          "sha256": "495ece836602f59b1541861c1d7188a7de2d9998b642210b4988af1eabac873e",
+          "member": "missing-2-o0/missing-2-o0.stderr"
+        },
+        {
+          "file": "missing-2-o0.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "member": "missing-2-o0/missing-2-o0.stdout"
+        },
+        {
+          "file": "missing-2-o0.verification.json",
+          "bytes": 2281,
+          "sha256": "c42c269e10971d98d08fd95fb50939ce71ebb4191a7f3128d313c556dbb6c190",
+          "member": "missing-2-o0/missing-2-o0.verification.json"
+        },
+        {
+          "file": "missing-2-o0.xiao",
+          "bytes": 93,
+          "sha256": "55b50b869bfcd5e6d3c939c604ee9af4eec84c539fb7f4249eb27de8b695f082",
+          "member": "missing-2-o0/missing-2-o0.xiao"
+        },
+        {
+          "file": "link-command.log",
+          "bytes": 2377,
+          "sha256": "e7aedffbb869fc41fca3cf57e3978d07e407188a4d8a6b023c2a756b86d223e5",
+          "member": "missing-2-o0/link-command.log"
+        }
+      ]
+    },
+    {
+      "case": "missing-2-o3",
+      "format": "elf",
+      "verification": "Complete",
+      "required": true,
+      "target": "x86_64-unknown-linux-gnu",
+      "optimization": 3,
+      "capabilities": 2,
+      "runtime": {
+        "path": "/home/xiaoczx/.xiao-b3-5d.EY03QE/release/x86_64-unknown-linux-gnu/release/libxiao_runtime.a",
+        "bytes": 34543972,
+        "sha256": "e268ba2dde28156c301fc9f85e5d02be958222f07add493e952259ee236d0205",
+        "features": []
+      },
+      "exit": 3,
+      "diagnostic": "X06-RUNTIME-026",
+      "artifact_sha256": "074e195c0a6c2a1621efcbcb60af6d18b16f601dfaaa2ac7869fb8dce3834537",
+      "coff_map_sha256": null,
+      "declared": [
+        "env",
+        "log",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "observed": [
+        "env",
+        "log",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "unclassified": [],
+      "verification_file": "cases/missing-2-o3/verification.json",
+      "link_file": "cases/missing-2-o3/link-command.log",
+      "members": [
+        {
+          "file": "missing-2-o3",
+          "bytes": 5243768,
+          "sha256": "074e195c0a6c2a1621efcbcb60af6d18b16f601dfaaa2ac7869fb8dce3834537",
+          "member": "missing-2-o3/missing-2-o3"
+        },
+        {
+          "file": "missing-2-o3.ll",
+          "bytes": 20525,
+          "sha256": "31042a8b4874d3431f2b0316beb2a660561366b7b6a66c875a8df1019de769d0",
+          "member": "missing-2-o3/missing-2-o3.ll"
+        },
+        {
+          "file": "missing-2-o3.release.tsv",
+          "bytes": 329,
+          "sha256": "e0db0261107ef2f691d1a6bf17c60a7bbe3f56ca8bea5aa15a9dbd6468fd8fb5",
+          "member": "missing-2-o3/missing-2-o3.release.tsv"
+        },
+        {
+          "file": "missing-2-o3.stderr",
+          "bytes": 241,
+          "sha256": "495ece836602f59b1541861c1d7188a7de2d9998b642210b4988af1eabac873e",
+          "member": "missing-2-o3/missing-2-o3.stderr"
+        },
+        {
+          "file": "missing-2-o3.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "member": "missing-2-o3/missing-2-o3.stdout"
+        },
+        {
+          "file": "missing-2-o3.verification.json",
+          "bytes": 2281,
+          "sha256": "baf6d48ef5cc7daca52455e1442836336346ff03eb302d18b203f913bb510268",
+          "member": "missing-2-o3/missing-2-o3.verification.json"
+        },
+        {
+          "file": "missing-2-o3.xiao",
+          "bytes": 93,
+          "sha256": "55b50b869bfcd5e6d3c939c604ee9af4eec84c539fb7f4249eb27de8b695f082",
+          "member": "missing-2-o3/missing-2-o3.xiao"
+        },
+        {
+          "file": "link-command.log",
+          "bytes": 2418,
+          "sha256": "6b009f43dc34b6681ec904f4c69584a99b1f3cc79c454dbb915e37d7c67dd69b",
+          "member": "missing-2-o3/link-command.log"
+        }
+      ]
+    },
+    {
+      "case": "missing-32-o0",
+      "format": "elf",
+      "verification": "Complete",
+      "required": true,
+      "target": "x86_64-unknown-linux-gnu",
+      "optimization": 0,
+      "capabilities": 32,
+      "runtime": {
+        "path": "/home/xiaoczx/.xiao-b3-5d.EY03QE/release/x86_64-unknown-linux-gnu/release/libxiao_runtime.a",
+        "bytes": 34543972,
+        "sha256": "e268ba2dde28156c301fc9f85e5d02be958222f07add493e952259ee236d0205",
+        "features": []
+      },
+      "exit": 3,
+      "diagnostic": "X06-RUNTIME-026",
+      "artifact_sha256": "bc08d12eab3d9c97a873a0385df6a032c7d20d1a015c1a09b719154a35335435",
+      "coff_map_sha256": null,
+      "declared": [
+        "env",
+        "log",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "observed": [
+        "env",
+        "log",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "unclassified": [],
+      "verification_file": "cases/missing-32-o0/verification.json",
+      "link_file": "cases/missing-32-o0/link-command.log",
+      "members": [
+        {
+          "file": "missing-32-o0",
+          "bytes": 5243768,
+          "sha256": "bc08d12eab3d9c97a873a0385df6a032c7d20d1a015c1a09b719154a35335435",
+          "member": "missing-32-o0/missing-32-o0"
+        },
+        {
+          "file": "missing-32-o0.ll",
+          "bytes": 20527,
+          "sha256": "4bd5844369f4ecd8fbcc9b40f8dce64c93f6190ab83316dc6e0068fa1042d12a",
+          "member": "missing-32-o0/missing-32-o0.ll"
+        },
+        {
+          "file": "missing-32-o0.release.tsv",
+          "bytes": 329,
+          "sha256": "e0db0261107ef2f691d1a6bf17c60a7bbe3f56ca8bea5aa15a9dbd6468fd8fb5",
+          "member": "missing-32-o0/missing-32-o0.release.tsv"
+        },
+        {
+          "file": "missing-32-o0.stderr",
+          "bytes": 241,
+          "sha256": "495ece836602f59b1541861c1d7188a7de2d9998b642210b4988af1eabac873e",
+          "member": "missing-32-o0/missing-32-o0.stderr"
+        },
+        {
+          "file": "missing-32-o0.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "member": "missing-32-o0/missing-32-o0.stdout"
+        },
+        {
+          "file": "missing-32-o0.verification.json",
+          "bytes": 2285,
+          "sha256": "0340f00474644f3dd8b4716d6252f166b0880f87c254cda7e3663b42f1291d56",
+          "member": "missing-32-o0/missing-32-o0.verification.json"
+        },
+        {
+          "file": "missing-32-o0.xiao",
+          "bytes": 93,
+          "sha256": "55b50b869bfcd5e6d3c939c604ee9af4eec84c539fb7f4249eb27de8b695f082",
+          "member": "missing-32-o0/missing-32-o0.xiao"
+        },
+        {
+          "file": "link-command.log",
+          "bytes": 2379,
+          "sha256": "87cc2f447456d4eb97b2296e53404e77afc916460df4eba742fcc1d51d923e78",
+          "member": "missing-32-o0/link-command.log"
+        }
+      ]
+    },
+    {
+      "case": "missing-32-o3",
+      "format": "elf",
+      "verification": "Complete",
+      "required": true,
+      "target": "x86_64-unknown-linux-gnu",
+      "optimization": 3,
+      "capabilities": 32,
+      "runtime": {
+        "path": "/home/xiaoczx/.xiao-b3-5d.EY03QE/release/x86_64-unknown-linux-gnu/release/libxiao_runtime.a",
+        "bytes": 34543972,
+        "sha256": "e268ba2dde28156c301fc9f85e5d02be958222f07add493e952259ee236d0205",
+        "features": []
+      },
+      "exit": 3,
+      "diagnostic": "X06-RUNTIME-026",
+      "artifact_sha256": "b73c91fa5de8adb06ab1c95bb4590c7a2b416da299bb67a5f0d55480e9bcfa17",
+      "coff_map_sha256": null,
+      "declared": [
+        "env",
+        "log",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "observed": [
+        "env",
+        "log",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "unclassified": [],
+      "verification_file": "cases/missing-32-o3/verification.json",
+      "link_file": "cases/missing-32-o3/link-command.log",
+      "members": [
+        {
+          "file": "missing-32-o3",
+          "bytes": 5243768,
+          "sha256": "b73c91fa5de8adb06ab1c95bb4590c7a2b416da299bb67a5f0d55480e9bcfa17",
+          "member": "missing-32-o3/missing-32-o3"
+        },
+        {
+          "file": "missing-32-o3.ll",
+          "bytes": 20527,
+          "sha256": "4bd5844369f4ecd8fbcc9b40f8dce64c93f6190ab83316dc6e0068fa1042d12a",
+          "member": "missing-32-o3/missing-32-o3.ll"
+        },
+        {
+          "file": "missing-32-o3.release.tsv",
+          "bytes": 329,
+          "sha256": "e0db0261107ef2f691d1a6bf17c60a7bbe3f56ca8bea5aa15a9dbd6468fd8fb5",
+          "member": "missing-32-o3/missing-32-o3.release.tsv"
+        },
+        {
+          "file": "missing-32-o3.stderr",
+          "bytes": 241,
+          "sha256": "495ece836602f59b1541861c1d7188a7de2d9998b642210b4988af1eabac873e",
+          "member": "missing-32-o3/missing-32-o3.stderr"
+        },
+        {
+          "file": "missing-32-o3.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "member": "missing-32-o3/missing-32-o3.stdout"
+        },
+        {
+          "file": "missing-32-o3.verification.json",
+          "bytes": 2285,
+          "sha256": "43eec3db4e0e4dea8a87da6df715f2b8a785ee4e607dcb98006599e93160d912",
+          "member": "missing-32-o3/missing-32-o3.verification.json"
+        },
+        {
+          "file": "missing-32-o3.xiao",
+          "bytes": 93,
+          "sha256": "55b50b869bfcd5e6d3c939c604ee9af4eec84c539fb7f4249eb27de8b695f082",
+          "member": "missing-32-o3/missing-32-o3.xiao"
+        },
+        {
+          "file": "link-command.log",
+          "bytes": 2420,
+          "sha256": "60f2d54613203dc4e72ac585c41cdc38478e2ed5aba2faff4984371b04c5c313",
+          "member": "missing-32-o3/link-command.log"
+        }
+      ]
+    }
+  ]
+}

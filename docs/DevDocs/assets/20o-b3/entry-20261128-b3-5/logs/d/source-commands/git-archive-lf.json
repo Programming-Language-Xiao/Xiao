@@ -1,0 +1,40 @@
+{
+  "argv": [
+    "cmd",
+    "/c",
+    "git",
+    "-c",
+    "core.autocrlf=false",
+    "-c",
+    "core.eol=lf",
+    "archive",
+    "--format=tar",
+    "--output=D:/project/Xiao/.xiao-orchestrator/evidence/b3-5d/baseline-lf.tar",
+    "HEAD",
+    ".cargo",
+    ".gitattributes",
+    ".github/workflows/maintenance-regression.yml",
+    "core/rust",
+    "docs/DevDocs/assets/20o-b3/entry-20261124-b3-0e",
+    "docs/module-registry.json",
+    "resources",
+    "stdlib",
+    "tests/fixtures",
+    "tests/benchmarks"
+  ],
+  "cwd": "D:\\project\\Xiao\\Xiao",
+  "environment": {},
+  "started_utc": "2026-11-29T03:30:16.079339+00:00",
+  "elapsed_seconds": 0.813,
+  "exit": 0,
+  "stdout": {
+    "file": "git-archive-lf.stdout.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr": {
+    "file": "git-archive-lf.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

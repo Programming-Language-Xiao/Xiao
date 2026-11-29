@@ -1,0 +1,13 @@
+head | D:\project\Xiao\Xiao | cmd /c git rev-parse HEAD
+head | exit 0
+protected | D:\project\Xiao\Xiao | cmd /c git diff --exit-code HEAD -- core/rust/Cargo.lock tests/benchmarks/Cargo.lock core/rust/Cargo.toml docs/module-registry.json docs/DevDocs/README.md docs/DevDocs/assets/20o-b3/entry-20261127-b3-4 docs/DevDocs/assets/20o-b3/entry-20261128-b3-5/README.md docs/DevDocs/assets/20o-b3/entry-20261128-b3-5/REPORT-B.md docs/DevDocs/assets/20o-b3/entry-20261128-b3-5/REPORT-C.md docs/DevDocs/assets/20o-b3/entry-20261128-b3-5/logs/b docs/DevDocs/assets/20o-b3/entry-20261128-b3-5/logs/c stdlib
+protected | exit 0
+index | D:\project\Xiao\Xiao | cmd /c git diff --cached --exit-code --
+index | exit 0
+tracked-core-changes | D:\project\Xiao\Xiao | cmd /c git diff --name-only HEAD -- core/rust
+tracked-core-changes | exit 0
+tracked-changes | D:\project\Xiao\Xiao | cmd /c git diff --name-only HEAD --
+tracked-changes | exit 0
+frozen-table-commit | D:\project\Xiao\Xiao | cmd /c git log -1 --format=%H -- docs/DevDocs/assets/20o-b3/entry-20261124-b3-0e/tutorials.json
+frozen-table-commit | exit 0
+959 个基线文件复核一致

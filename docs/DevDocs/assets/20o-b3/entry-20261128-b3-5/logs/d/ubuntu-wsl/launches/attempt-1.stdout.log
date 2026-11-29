@@ -1,0 +1,9 @@
+WSL 任务根 /home/xiaoczx/.xiao-b3-5d.ohMB0D
+source-extract | /home/xiaoczx/.xiao-b3-5d.ohMB0D/source | tar -xf /mnt/d/project/Xiao/.xiao-orchestrator/evidence/b3-5d/baseline.tar
+source-extract | exit 0
+platform | /home/xiaoczx/.xiao-b3-5d.ohMB0D/source | uname -srvmo
+platform | exit 0
+os-release | /home/xiaoczx/.xiao-b3-5d.ohMB0D/source | cat /etc/os-release
+os-release | exit 0
+tool-rustc | /home/xiaoczx/.xiao-b3-5d.ohMB0D/source/core/rust | rustc -vV
+tool-rustc | exit 127

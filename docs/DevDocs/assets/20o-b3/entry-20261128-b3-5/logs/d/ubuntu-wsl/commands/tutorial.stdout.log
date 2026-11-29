@@ -1,0 +1,55 @@
+/home/xiaoczx/.xiao-b3-5d.EY03QE/source/core/rust > cargo test --locked --release --target x86_64-unknown-linux-gnu -p xiao-driver --test 20o_b3_log_tutorial log_tutorial_matches_vm_golden -- --exact --nocapture
+
+running 1 test
+log VM std.log → stdlib.log，退出 0，"2000-01-01T00:00:00.000Z INFO task started\nX06-RUNTIME-012\n2000-01-01T00:00:00.000Z ERROR task stopped\n"
+log VM stdlib.log → stdlib.log，退出 0，"2000-01-01T00:00:00.000Z INFO task started\nX06-RUNTIME-012\n2000-01-01T00:00:00.000Z ERROR task stopped\n"
+test log_tutorial_matches_vm_golden ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.33s
+
+/home/xiaoczx/.xiao-b3-5d.EY03QE/source/core/rust > cargo test --locked --release --target x86_64-unknown-linux-gnu -p xiao-driver --test 20o_b3_log_tutorial log_tutorial_matches_native_golden -- --exact --nocapture --ignored
+
+running 1 test
+释放 "/home/xiaoczx/.xiao-b3-5d.EY03QE/tutorial/log_tutorial_matches_native_golden/xiao-b3-log-5814-tutorial/std-o0/std-o0.release.tsv" 的 10 个对象各销毁一次
+log 原生 std-o0 TZ=UTC0 退出 0，stdout 103 字节，stderr 0 字节
+释放 "/home/xiaoczx/.xiao-b3-5d.EY03QE/tutorial/log_tutorial_matches_native_golden/xiao-b3-log-5814-tutorial/std-o0/std-o0.jst.release.tsv" 的 10 个对象各销毁一次
+log 原生 std-o0 TZ=JST-9 退出 0，stdout 103 字节，stderr 0 字节
+验证 "/home/xiaoczx/.xiao-b3-5d.EY03QE/tutorial/log_tutorial_matches_native_golden/xiao-b3-log-5814-tutorial/std-o0/std-o0.verification.json" SHA-256 2881d2390b29cd01ac58ef4ef4df0a8006267a3d36fca10416720be0e9fbb1b6 退出 Some(0)
+释放 "/home/xiaoczx/.xiao-b3-5d.EY03QE/tutorial/log_tutorial_matches_native_golden/xiao-b3-log-5814-tutorial/std-o3/std-o3.release.tsv" 的 10 个对象各销毁一次
+log 原生 std-o3 TZ=UTC0 退出 0，stdout 103 字节，stderr 0 字节
+释放 "/home/xiaoczx/.xiao-b3-5d.EY03QE/tutorial/log_tutorial_matches_native_golden/xiao-b3-log-5814-tutorial/std-o3/std-o3.jst.release.tsv" 的 10 个对象各销毁一次
+log 原生 std-o3 TZ=JST-9 退出 0，stdout 103 字节，stderr 0 字节
+验证 "/home/xiaoczx/.xiao-b3-5d.EY03QE/tutorial/log_tutorial_matches_native_golden/xiao-b3-log-5814-tutorial/std-o3/std-o3.verification.json" SHA-256 8ca22671254b91a13aad4817c758a473dd1a28a656534450419ac0931f97e977 退出 Some(0)
+释放 "/home/xiaoczx/.xiao-b3-5d.EY03QE/tutorial/log_tutorial_matches_native_golden/xiao-b3-log-5814-tutorial/stdlib-o0/stdlib-o0.release.tsv" 的 10 个对象各销毁一次
+log 原生 stdlib-o0 TZ=UTC0 退出 0，stdout 103 字节，stderr 0 字节
+释放 "/home/xiaoczx/.xiao-b3-5d.EY03QE/tutorial/log_tutorial_matches_native_golden/xiao-b3-log-5814-tutorial/stdlib-o0/stdlib-o0.jst.release.tsv" 的 10 个对象各销毁一次
+log 原生 stdlib-o0 TZ=JST-9 退出 0，stdout 103 字节，stderr 0 字节
+验证 "/home/xiaoczx/.xiao-b3-5d.EY03QE/tutorial/log_tutorial_matches_native_golden/xiao-b3-log-5814-tutorial/stdlib-o0/stdlib-o0.verification.json" SHA-256 160d95ad51ab86432c60fb3d0997c03f649f96d7d6fda9a6338c0535a4428cc8 退出 Some(0)
+释放 "/home/xiaoczx/.xiao-b3-5d.EY03QE/tutorial/log_tutorial_matches_native_golden/xiao-b3-log-5814-tutorial/stdlib-o3/stdlib-o3.release.tsv" 的 10 个对象各销毁一次
+log 原生 stdlib-o3 TZ=UTC0 退出 0，stdout 103 字节，stderr 0 字节
+释放 "/home/xiaoczx/.xiao-b3-5d.EY03QE/tutorial/log_tutorial_matches_native_golden/xiao-b3-log-5814-tutorial/stdlib-o3/stdlib-o3.jst.release.tsv" 的 10 个对象各销毁一次
+log 原生 stdlib-o3 TZ=JST-9 退出 0，stdout 103 字节，stderr 0 字节
+验证 "/home/xiaoczx/.xiao-b3-5d.EY03QE/tutorial/log_tutorial_matches_native_golden/xiao-b3-log-5814-tutorial/stdlib-o3/stdlib-o3.verification.json" SHA-256 fcf3b353650240be2e251709539855ca7c1cf694a0b3439f38e943d06467da1a 退出 Some(0)
+test log_tutorial_matches_native_golden ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 4.11s
+
+/home/xiaoczx/.xiao-b3-5d.EY03QE/source/core/rust > cargo test --locked --release --target x86_64-unknown-linux-gnu -p xiao-driver --test 20o_b3_log_native log_native_enforces_each_bit_and_releases_inputs -- --exact --nocapture --ignored
+
+running 1 test
+验证 "/home/xiaoczx/.xiao-b3-5d.EY03QE/tutorial/log_native_enforces_each_bit_and_releases_inputs/xiao-b3-log-6021-capabilities/missing-0-o0.verification.json" SHA-256 9a4d69b1cc977e52cd6d5ff92fddfeba95e06d2e66f5cc29d1068045a165524a 退出 Some(3)
+释放 "/home/xiaoczx/.xiao-b3-5d.EY03QE/tutorial/log_native_enforces_each_bit_and_releases_inputs/xiao-b3-log-6021-capabilities/missing-0-o0.release.tsv" 的 3 个对象各销毁一次
+验证 "/home/xiaoczx/.xiao-b3-5d.EY03QE/tutorial/log_native_enforces_each_bit_and_releases_inputs/xiao-b3-log-6021-capabilities/missing-2-o0.verification.json" SHA-256 c42c269e10971d98d08fd95fb50939ce71ebb4191a7f3128d313c556dbb6c190 退出 Some(3)
+释放 "/home/xiaoczx/.xiao-b3-5d.EY03QE/tutorial/log_native_enforces_each_bit_and_releases_inputs/xiao-b3-log-6021-capabilities/missing-2-o0.release.tsv" 的 3 个对象各销毁一次
+验证 "/home/xiaoczx/.xiao-b3-5d.EY03QE/tutorial/log_native_enforces_each_bit_and_releases_inputs/xiao-b3-log-6021-capabilities/missing-32-o0.verification.json" SHA-256 0340f00474644f3dd8b4716d6252f166b0880f87c254cda7e3663b42f1291d56 退出 Some(3)
+释放 "/home/xiaoczx/.xiao-b3-5d.EY03QE/tutorial/log_native_enforces_each_bit_and_releases_inputs/xiao-b3-log-6021-capabilities/missing-32-o0.release.tsv" 的 3 个对象各销毁一次
+验证 "/home/xiaoczx/.xiao-b3-5d.EY03QE/tutorial/log_native_enforces_each_bit_and_releases_inputs/xiao-b3-log-6021-capabilities/missing-0-o3.verification.json" SHA-256 a437026fc4a018d352e7de4f58e944a6218037d615dd465c1bf0715ed4880e05 退出 Some(3)
+释放 "/home/xiaoczx/.xiao-b3-5d.EY03QE/tutorial/log_native_enforces_each_bit_and_releases_inputs/xiao-b3-log-6021-capabilities/missing-0-o3.release.tsv" 的 3 个对象各销毁一次
+验证 "/home/xiaoczx/.xiao-b3-5d.EY03QE/tutorial/log_native_enforces_each_bit_and_releases_inputs/xiao-b3-log-6021-capabilities/missing-2-o3.verification.json" SHA-256 baf6d48ef5cc7daca52455e1442836336346ff03eb302d18b203f913bb510268 退出 Some(3)
+释放 "/home/xiaoczx/.xiao-b3-5d.EY03QE/tutorial/log_native_enforces_each_bit_and_releases_inputs/xiao-b3-log-6021-capabilities/missing-2-o3.release.tsv" 的 3 个对象各销毁一次
+验证 "/home/xiaoczx/.xiao-b3-5d.EY03QE/tutorial/log_native_enforces_each_bit_and_releases_inputs/xiao-b3-log-6021-capabilities/missing-32-o3.verification.json" SHA-256 43eec3db4e0e4dea8a87da6df715f2b8a785ee4e607dcb98006599e93160d912 退出 Some(3)
+释放 "/home/xiaoczx/.xiao-b3-5d.EY03QE/tutorial/log_native_enforces_each_bit_and_releases_inputs/xiao-b3-log-6021-capabilities/missing-32-o3.release.tsv" 的 3 个对象各销毁一次
+test log_native_enforces_each_bit_and_releases_inputs ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 6.63s
+

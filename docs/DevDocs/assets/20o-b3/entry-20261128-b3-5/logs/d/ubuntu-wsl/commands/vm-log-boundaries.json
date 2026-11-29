@@ -1,0 +1,40 @@
+{
+  "argv": [
+    "cargo",
+    "test",
+    "--locked",
+    "--release",
+    "--target",
+    "x86_64-unknown-linux-gnu",
+    "-p",
+    "xiao-driver",
+    "--test",
+    "20o_b3_log_vm",
+    "--",
+    "--nocapture"
+  ],
+  "cwd": "/home/xiaoczx/.xiao-b3-5d.EY03QE/source/core/rust",
+  "environment": {
+    "CARGO_TARGET_DIR": "/home/xiaoczx/.xiao-b3-5d.EY03QE/fixed",
+    "XIAO_TARGET_TRIPLE": "x86_64-unknown-linux-gnu",
+    "XIAO_CLANG": "/usr/bin/clang",
+    "XIAO_LLVM_AS": "/usr/bin/llvm-as",
+    "XIAO_LLC": "/usr/bin/llc",
+    "XIAO_RUNTIME_LIBRARY": "/home/xiaoczx/.xiao-b3-5d.EY03QE/release/x86_64-unknown-linux-gnu/release/libxiao_runtime.a",
+    "XIAO_FIXED_RUNTIME_LIBRARY": "/home/xiaoczx/.xiao-b3-5d.EY03QE/fixed/x86_64-unknown-linux-gnu/release/libxiao_runtime.a",
+    "XIAO_B3_LOG_TEST_ROOT": "/home/xiaoczx/.xiao-b3-5d.EY03QE/boundaries"
+  },
+  "started_utc": "2026-11-29T03:34:38.006277+00:00",
+  "elapsed_seconds": 9.858,
+  "exit": 0,
+  "stdout": {
+    "file": "vm-log-boundaries.stdout.log",
+    "bytes": 552,
+    "sha256": "ec384bca65fc4c56b2cc33561bcc571b9af4a9f9686d9fb88ab450946081b35b"
+  },
+  "stderr": {
+    "file": "vm-log-boundaries.stderr.log",
+    "bytes": 311,
+    "sha256": "82d1ee604cc1c4235788f4826bdaa08cdcfd18f140397ef9ac6b4612dee80702"
+  }
+}

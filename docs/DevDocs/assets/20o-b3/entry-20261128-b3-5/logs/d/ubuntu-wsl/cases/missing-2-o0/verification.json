@@ -1,0 +1,70 @@
+{
+  "abi": 65556,
+  "binary": {
+    "path": "/home/xiaoczx/.xiao-b3-5d.EY03QE/tutorial/log_native_enforces_each_bit_and_releases_inputs/xiao-b3-log-6021-capabilities/missing-2-o0",
+    "sha256": "68cb0ff61aa165dfeef5f2968b832c861f7a1324b4489bad0af456c22c690d8f"
+  },
+  "capabilities": 2,
+  "codegen": "xiao-codegen-28-b01572f381785f36",
+  "declared": [
+    "env",
+    "log",
+    "rc",
+    "value",
+    "weak"
+  ],
+  "exit": 3,
+  "generator": 28,
+  "ir": {
+    "path": "/home/xiaoczx/.xiao-b3-5d.EY03QE/tutorial/log_native_enforces_each_bit_and_releases_inputs/xiao-b3-log-6021-capabilities/missing-2-o0.ll",
+    "sha256": "31042a8b4874d3431f2b0316beb2a660561366b7b6a66c875a8df1019de769d0"
+  },
+  "map": null,
+  "object_format": "elf",
+  "observed": [
+    "env",
+    "log",
+    "rc",
+    "value",
+    "weak"
+  ],
+  "optimization": 0,
+  "runtime": {
+    "path": "/home/xiaoczx/.xiao-b3-5d.EY03QE/release/x86_64-unknown-linux-gnu/release/libxiao_runtime.a",
+    "sha256": "e268ba2dde28156c301fc9f85e5d02be958222f07add493e952259ee236d0205"
+  },
+  "source": {
+    "path": "/home/xiaoczx/.xiao-b3-5d.EY03QE/tutorial/log_native_enforces_each_bit_and_releases_inputs/xiao-b3-log-6021-capabilities/missing-2-o0.xiao",
+    "sha256": "55b50b869bfcd5e6d3c939c604ee9af4eec84c539fb7f4249eb27de8b695f082"
+  },
+  "stdlib_interface": 1,
+  "symbols": [
+    "xiao_runtime_abi_is_compatible",
+    "xiao_runtime_env_run_native",
+    "xiao_runtime_error_attach_span",
+    "xiao_runtime_error_checkpoint_reset",
+    "xiao_runtime_error_class",
+    "xiao_runtime_error_clear",
+    "xiao_runtime_error_exit_code",
+    "xiao_runtime_error_push_native_frame",
+    "xiao_runtime_error_report",
+    "xiao_runtime_fatal_abi",
+    "xiao_runtime_language_context_set",
+    "xiao_runtime_log_write",
+    "xiao_runtime_release",
+    "xiao_runtime_release_trace_begin",
+    "xiao_runtime_release_trace_flush",
+    "xiao_runtime_retain",
+    "xiao_runtime_string_new",
+    "xiao_runtime_value_copy",
+    "xiao_runtime_value_none",
+    "xiao_runtime_value_release_strong",
+    "xiao_runtime_value_str_owned",
+    "xiao_runtime_weak_release",
+    "xiao_runtime_weak_retain"
+  ],
+  "target": "x86_64-unknown-linux-gnu",
+  "toolchain": "xiao-fnv1a64-df10d77d39ca23b8",
+  "unclassified": [],
+  "verification": "complete"
+}

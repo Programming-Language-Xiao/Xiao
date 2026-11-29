@@ -1,0 +1,43 @@
+{
+  "windows": {
+    "target": "x86_64-pc-windows-msvc",
+    "execution": "local",
+    "vm_tutorial": "passed",
+    "native_tutorial": "passed",
+    "native_permission_checks": "passed",
+    "artifact_verification": "Complete",
+    "required_artifacts": 8,
+    "supplementary_artifacts": 2,
+    "identity": "windows/identity.json",
+    "matrix": "windows/matrix.json"
+  },
+  "ubuntu-wsl": {
+    "target": "x86_64-unknown-linux-gnu",
+    "execution": "local-wsl",
+    "vm_tutorial": "passed",
+    "native_tutorial": "passed",
+    "native_permission_checks": "passed",
+    "artifact_verification": "Complete",
+    "required_artifacts": 8,
+    "supplementary_artifacts": 2,
+    "identity": "ubuntu-wsl/identity.json",
+    "matrix": "ubuntu-wsl/matrix.json"
+  },
+  "macos": {
+    "target": "aarch64-apple-darwin",
+    "execution": "unverifiable",
+    "reason": "本机无 macOS 运行环境",
+    "runner": "macos-15",
+    "vm_tutorial": "unverifiable",
+    "native_tutorial": "unverifiable",
+    "native_permission_checks": "unverifiable",
+    "artifact_verification": "unverifiable"
+  },
+  "maintenance_ci": {
+    "execution": "pending",
+    "run": null,
+    "job": null,
+    "attempt": null,
+    "workflow": ".github/workflows/maintenance-regression.yml"
+  }
+}

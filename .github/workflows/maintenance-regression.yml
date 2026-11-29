@@ -12,6 +12,7 @@ on:
       - "tools/gates/b1-probe-guards.ps1"
       - "tools/gates/controlled-cargo.py"
       - "tools/gates/b2-a6-selection.py"
+      - "tools/gates/b3-log-tutorial.py"
       - "stdlib/**"
       - ".gitattributes"
   pull_request:
@@ -25,6 +26,7 @@ on:
       - "tools/gates/b1-probe-guards.ps1"
       - "tools/gates/controlled-cargo.py"
       - "tools/gates/b2-a6-selection.py"
+      - "tools/gates/b3-log-tutorial.py"
       - "stdlib/**"
       - ".gitattributes"
   workflow_dispatch:
@@ -196,10 +198,13 @@ jobs:
         include:
           - name: Windows
             os: windows-2025
+            target: x86_64-pc-windows-msvc
           - name: Linux
             os: ubuntu-24.04
+            target: x86_64-unknown-linux-gnu
           - name: macOS
             os: macos-15
+            target: aarch64-apple-darwin
     runs-on: ${{ matrix.os }}
     timeout-minutes: ${{ github.event_name == 'workflow_dispatch' && inputs.b1_f10 && 60 || github.event_name == 'workflow_dispatch' && inputs.b2_a_perf && 40 || 30 }}
     defaults:
@@ -311,6 +316,8 @@ jobs:
             --skip text_path_candidates_match_native_golden_outputs `
             --skip text_path_interfaces_match_native_golden_outputs `
             --skip b1_capabilities_match_native_golden_outputs `
+            --skip log_tutorial_matches_native_golden `
+            --skip log_native_enforces_each_bit_and_releases_inputs `
             --skip native_concurrency_vm_native_differential_matches_from_same_ir
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           cargo test --manifest-path core/rust/Cargo.toml -p xiao-driver --test 22c_vm_concurrency
@@ -346,6 +353,8 @@ jobs:
             cargo run --manifest-path core/rust/Cargo.toml --release -p xiao-driver --example b1_library_performance -- --backend native --case all --phase all --output b1-f10-native.json
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           }
+          python -X utf8 tools/gates/b3-log-tutorial.py --target "${{ matrix.target }}" --output-dir "$env:RUNNER_TEMP/b3-5d-log"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           exit $LASTEXITCODE
 
       - name: Build runtime and run Linux native gates
@@ -392,6 +401,8 @@ jobs:
             --skip text_path_candidates_match_native_golden_outputs \
             --skip text_path_interfaces_match_native_golden_outputs \
             --skip b1_capabilities_match_native_golden_outputs \
+            --skip log_tutorial_matches_native_golden \
+            --skip log_native_enforces_each_bit_and_releases_inputs \
             --skip native_concurrency_vm_native_differential_matches_from_same_ir
           cargo test --manifest-path core/rust/Cargo.toml -p xiao-driver --test 22c_vm_concurrency
           run_exact_native_test() {
@@ -422,6 +433,7 @@ jobs:
             lscpu
             cargo run --manifest-path core/rust/Cargo.toml --release -p xiao-driver --example b1_library_performance -- --backend native --case all --phase all --output b1-f10-native.json
           fi
+          python3 -X utf8 tools/gates/b3-log-tutorial.py --target "${{ matrix.target }}" --output-dir "$RUNNER_TEMP/b3-5d-log"
 
       - name: Build runtime and run macOS native gates
         if: runner.os == 'macOS'
@@ -469,6 +481,8 @@ jobs:
             --skip text_path_candidates_match_native_golden_outputs \
             --skip text_path_interfaces_match_native_golden_outputs \
             --skip b1_capabilities_match_native_golden_outputs \
+            --skip log_tutorial_matches_native_golden \
+            --skip log_native_enforces_each_bit_and_releases_inputs \
             --skip native_concurrency_vm_native_differential_matches_from_same_ir
           cargo test --manifest-path core/rust/Cargo.toml -p xiao-driver --test 22c_vm_concurrency
           run_exact_native_test() {
@@ -499,6 +513,23 @@ jobs:
             sysctl -n machdep.cpu.brand_string
             cargo run --manifest-path core/rust/Cargo.toml --release -p xiao-driver --example b1_library_performance -- --backend native --case all --phase all --output b1-f10-native.json
           fi
+          python3 -X utf8 tools/gates/b3-log-tutorial.py --target "${{ matrix.target }}" --output-dir "$RUNNER_TEMP/b3-5d-log"
+
+      - name: Pack B3-5D log tutorial evidence
+        if: always()
+        run: |
+          if (Test-Path (Join-Path $env:RUNNER_TEMP 'b3-5d-log')) {
+            tar -czf (Join-Path $env:RUNNER_TEMP 'b3-5d-log.tar.gz') -C $env:RUNNER_TEMP b3-5d-log
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+
+      - name: Upload B3-5D log tutorial evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: b3-5d-log-${{ matrix.name }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/b3-5d-log.tar.gz
+          if-no-files-found: warn
 
       - name: Upload B2-A6 native measurements
         if: always() && github.event_name == 'workflow_dispatch' && inputs.b2_a_perf

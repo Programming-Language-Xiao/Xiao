@@ -1,0 +1,37 @@
+{
+  "argv": [
+    "wsl.exe",
+    "-d",
+    "Ubuntu-26.04",
+    "--",
+    "/usr/bin/env",
+    "XIAO_B3_LOG_TEST_ROOT=/home/xiaoczx/.xiao-b3-5d.EY03QE/vm-process-standalone",
+    "python3",
+    "-B",
+    "-X",
+    "utf8",
+    "/home/xiaoczx/.xiao-b3-5d.EY03QE/capture.py",
+    "/home/xiaoczx/.xiao-b3-5d.EY03QE/vm-process-command",
+    "tutorial",
+    "/home/xiaoczx/.xiao-b3-5d.EY03QE/source/core/rust/crates/xiao-driver",
+    "/home/xiaoczx/.xiao-b3-5d.EY03QE/fixed/x86_64-unknown-linux-gnu/release/deps/20o_b3_log_tutorial-0b7d1090fa59c9ad",
+    "log_tutorial_matches_vm_golden",
+    "--exact",
+    "--nocapture"
+  ],
+  "cwd": "D:\\project\\Xiao\\Xiao",
+  "environment": {},
+  "started_utc": "2026-11-29T03:37:22.034170+00:00",
+  "elapsed_seconds": 6.313,
+  "exit": 0,
+  "stdout": {
+    "file": "wsl-launch.stdout.log",
+    "bytes": 265,
+    "sha256": "0fc6461c941cf10c9f7b0a4ae048e626b964630cc7eeba8fdb443007416ed7cd"
+  },
+  "stderr": {
+    "file": "wsl-launch.stderr.log",
+    "bytes": 132,
+    "sha256": "b280c454d6f559e56eb3f5ed39f3ba084b8d1744a3ff7fe016b21ff86dea1aca"
+  }
+}

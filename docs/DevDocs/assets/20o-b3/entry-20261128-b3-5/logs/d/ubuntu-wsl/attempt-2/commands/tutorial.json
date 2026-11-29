@@ -1,0 +1,36 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-X",
+    "utf8",
+    "tools/gates/b3-log-tutorial.py",
+    "--target",
+    "x86_64-unknown-linux-gnu",
+    "--output-dir",
+    "/home/xiaoczx/.xiao-b3-5d.4KKmc5/tutorial"
+  ],
+  "cwd": "/home/xiaoczx/.xiao-b3-5d.4KKmc5/source",
+  "environment": {
+    "CARGO_TARGET_DIR": "/home/xiaoczx/.xiao-b3-5d.4KKmc5/fixed",
+    "XIAO_TARGET_TRIPLE": "x86_64-unknown-linux-gnu",
+    "XIAO_CLANG": "/usr/bin/clang",
+    "XIAO_LLVM_AS": "/usr/bin/llvm-as",
+    "XIAO_LLC": "/usr/bin/llc",
+    "XIAO_RUNTIME_LIBRARY": "/home/xiaoczx/.xiao-b3-5d.4KKmc5/release/x86_64-unknown-linux-gnu/release/libxiao_runtime.a",
+    "XIAO_FIXED_RUNTIME_LIBRARY": "/home/xiaoczx/.xiao-b3-5d.4KKmc5/fixed/x86_64-unknown-linux-gnu/release/libxiao_runtime.a"
+  },
+  "started_utc": "2026-11-29T03:23:45.575039+00:00",
+  "elapsed_seconds": 156.88,
+  "exit": 0,
+  "stdout": {
+    "file": "tutorial.stdout.log",
+    "bytes": 7024,
+    "sha256": "3e4410dd2b36ddba01d082b53a9c875ea5537ac5514e9ea87b046eb3dcaefefd"
+  },
+  "stderr": {
+    "file": "tutorial.stderr.log",
+    "bytes": 3647,
+    "sha256": "a46634f5601c68bc015a9ffa5d46a69a2c8b0ba2ca9a70778d09d5a217e3ee11"
+  }
+}

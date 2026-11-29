@@ -1,0 +1,44 @@
+{
+  "argv": [
+    "cargo",
+    "test",
+    "--locked",
+    "--release",
+    "--target",
+    "x86_64-pc-windows-msvc",
+    "-p",
+    "xiao-driver",
+    "--test",
+    "20o_b3_log_native",
+    "--",
+    "--skip",
+    "log_native_enforces_each_bit_and_releases_inputs",
+    "--include-ignored",
+    "--nocapture"
+  ],
+  "cwd": "D:\\project\\Xiao\\Xiao\\core\\rust",
+  "environment": {
+    "CARGO_TARGET_DIR": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5d\\windows/target",
+    "CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER": "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.51.36231\\bin\\Hostx64\\x64\\link.exe",
+    "XIAO_TARGET_TRIPLE": "x86_64-pc-windows-msvc",
+    "XIAO_CLANG": "D:/msys64/ucrt64/bin/clang.exe",
+    "XIAO_LLVM_AS": "D:/msys64/ucrt64/bin/llvm-as.exe",
+    "XIAO_LLC": "D:/msys64/ucrt64/bin/llc.exe",
+    "XIAO_RUNTIME_LIBRARY": "D:/project/Xiao/.xiao-orchestrator/worktrees/b3-5c-28/target-runtime/x86_64-pc-windows-msvc/release/xiao_runtime.lib",
+    "XIAO_FIXED_RUNTIME_LIBRARY": "D:/project/Xiao/.xiao-orchestrator/worktrees/b3-5c-28/target-runtime-fixed/x86_64-pc-windows-msvc/release/xiao_runtime.lib",
+    "XIAO_B3_LOG_TEST_ROOT": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5d\\windows/boundaries"
+  },
+  "started_utc": "2026-11-29T03:20:44.798298+00:00",
+  "elapsed_seconds": 31.063,
+  "exit": 0,
+  "stdout": {
+    "file": "native-log-boundaries.stdout.log",
+    "bytes": 5327,
+    "sha256": "26a5e4c48433b94f14e1407a57634267337b008fd14256b62251c10aaa82989e"
+  },
+  "stderr": {
+    "file": "native-log-boundaries.stderr.log",
+    "bytes": 244,
+    "sha256": "591ca93737e04b9e4ee0bcff75020c5b79a5c24abe12d872153179a9f9f6d02b"
+  }
+}

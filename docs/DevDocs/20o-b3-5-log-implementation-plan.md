@@ -83,6 +83,7 @@ int32_t xiao_runtime_log_write(
 - **范围**　以 28 固定产品身份。按冻结 SHA-256 迁入 `tests/fixtures/docs/log/tutorial.xiao`、`tutorial.input.json`、`tutorial.stdout`，核对别名源码摘要。以 `wall_clock_unix_ms=946684800000` 和掩码 `0x22`，使用隔离捕获和受控时钟。教程目标为 `20o_b3_log_tutorial`，精确入口为 `log_tutorial_matches_vm_golden` 与 `log_tutorial_matches_native_golden`。
 - **验证与产出**　三平台实跑 §五，精确筛选须各命中 1 项并通过，程序退出 0，双导入在 VM/O0/O3 都逐字匹配独立的 103 字节 UTF-8/LF 黄金。Windows 逐件绑定双导入 O0/O3 教程产物及两种单缺位的 O0/O3 权限产物，保存二进制、链接图和产品验证回执。记录发布运行与固定时钟、故障注入用构建的特性及各自证据。
 - **禁止**　改写冻结黄金、依赖用户环境或真实终端、提前升教程/registry 为 `verified`、把未执行或未验证的平台记为通过。
+- [B3-5D 教程、边界与平台回执](assets/20o-b3/entry-20261128-b3-5/REPORT-D.md)
 
 ### B3-5E　性能与证据收口
 

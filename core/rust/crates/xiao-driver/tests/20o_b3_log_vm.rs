@@ -13,18 +13,6 @@ use xiao_intrinsics::{CAPABILITY_CLOCK, CAPABILITY_STDOUT, DEFAULT_CAPABILITY_MA
 use xiao_runtime::{DiagnosticParam, time::TimeContext};
 use xiao_vm::VmEvent;
 
-/// B3-0E 冻结的教程源码候选。
-const SOURCE: &str = include_str!(
-    "../../../../../docs/DevDocs/assets/20o-b3/entry-20261124-b3-0e/candidates/tests/fixtures/docs/log/tutorial.xiao"
-);
-/// 由实施规划固定的 103 字节黄金。
-const GOLDEN: &[u8] = include_bytes!(
-    "../../../../../docs/DevDocs/assets/20o-b3/entry-20261124-b3-0e/candidates/tests/fixtures/docs/log/tutorial.stdout"
-);
-/// 冻结用例的合成输入。
-const INPUT: &str = include_str!(
-    "../../../../../docs/DevDocs/assets/20o-b3/entry-20261124-b3-0e/candidates/tests/fixtures/docs/log/tutorial.input.json"
-);
 /// 两项日志能力的精确掩码。
 const MASK: u64 = CAPABILITY_CLOCK | CAPABILITY_STDOUT;
 /// 黄金使用的 UTC Unix 毫秒。
@@ -49,28 +37,6 @@ fn fixed_vm(source: &str, mask: u64) -> DriverOutcome {
         .with_capabilities(mask)
         .unwrap();
     TimeContext::fixed(FIXED, 0).with_vm_clock(|| FrontendVmDriver::new().run(&request))
-}
-
-#[test]
-/// 双导入共享模块身份，按冻结输出逐字核对。
-fn log_tutorial_matches_vm_golden() {
-    let input: serde_json::Value = serde_json::from_str(INPUT).unwrap();
-    assert_eq!(input["wall_clock_unix_ms"].as_i64(), Some(FIXED));
-    assert_eq!(GOLDEN.len(), 103);
-    for prefix in ["std", "stdlib"] {
-        let source = SOURCE.replacen("from std.log", &format!("from {prefix}.log"), 1);
-        let result = fixed_vm(&source, MASK);
-        assert!(result.is_success(), "{prefix}: {result:?}");
-        let execution = result.as_executed().unwrap();
-        assert!(execution.report().is_none());
-        assert_eq!(stdout(execution.events()).as_bytes(), GOLDEN);
-        assert!(execution.events().iter().any(|event| matches!(event,
-            VmEvent::ModuleLoaded { module } if module == "stdlib.log")));
-        println!(
-            "B3-5B VM alias={prefix} stdout_bytes={} exact=true",
-            GOLDEN.len()
-        );
-    }
 }
 
 #[test]

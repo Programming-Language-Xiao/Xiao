@@ -1,0 +1,40 @@
+{
+  "target": "x86_64-pc-windows-msvc",
+  "host": "Windows-11-10.0.26200-SP0",
+  "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: x86_64-pc-windows-msvc\nrelease: 1.96.0\nLLVM version: 22.1.2",
+  "cargo": "cargo 1.96.0 (30a34c682 2026-05-25)",
+  "tools": {
+    "XIAO_CLANG": {
+      "path": "D:\\msys64\\ucrt64\\bin\\clang.exe",
+      "bytes": 157296,
+      "sha256": "574047f1b98d62bea1da8ae9340fea1ef06d262c3186e1d72d87e5401166c833"
+    },
+    "XIAO_LLVM_AS": {
+      "path": "D:\\msys64\\ucrt64\\bin\\llvm-as.exe",
+      "bytes": 40741,
+      "sha256": "63f559db3d87798fa4f26923c4cd5839ddc41b40905d884ee341c74a8bd858e9"
+    },
+    "XIAO_LLC": {
+      "path": "D:\\msys64\\ucrt64\\bin\\llc.exe",
+      "bytes": 211961,
+      "sha256": "df1409fabacdc625b2c2fefe50712de4ba140e07bf2bb4192101189498152869"
+    }
+  },
+  "runtime": {
+    "release": {
+      "path": "D:\\project\\Xiao\\.xiao-orchestrator\\worktrees\\b3-5c-28\\target-runtime\\x86_64-pc-windows-msvc\\release\\xiao_runtime.lib",
+      "bytes": 27988572,
+      "sha256": "0110ac28d86b484ed8a3814878093b49bf7be927ebdf98b32f36e15a57b280d3",
+      "features": []
+    },
+    "fixed": {
+      "path": "D:\\project\\Xiao\\.xiao-orchestrator\\worktrees\\b3-5c-28\\target-runtime-fixed\\x86_64-pc-windows-msvc\\release\\xiao_runtime.lib",
+      "bytes": 27979672,
+      "sha256": "8a457d3af4bb25502dfdaa5717c8286d737533b2ff2c5471c44adf6f252115ea",
+      "features": [
+        "test-failpoints"
+      ]
+    }
+  },
+  "ci": {}
+}

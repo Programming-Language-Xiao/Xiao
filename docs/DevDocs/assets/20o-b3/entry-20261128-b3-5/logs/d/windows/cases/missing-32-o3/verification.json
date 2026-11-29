@@ -1,0 +1,73 @@
+{
+  "abi": 65556,
+  "binary": {
+    "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5d\\windows\\attempt-2\\log_native_enforces_each_bit_and_releases_inputs\\xiao-b3-log-48808-capabilities\\missing-32-o3.exe",
+    "sha256": "2a72d3db585b7e5c62083c4d90ba44f8246f4ac34ada3ed9b53730508b127d4b"
+  },
+  "capabilities": 32,
+  "codegen": "xiao-codegen-28-9102be9e3c610e6b",
+  "declared": [
+    "env",
+    "log",
+    "rc",
+    "value",
+    "weak"
+  ],
+  "exit": 3,
+  "generator": 28,
+  "ir": {
+    "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5d\\windows\\attempt-2\\log_native_enforces_each_bit_and_releases_inputs\\xiao-b3-log-48808-capabilities\\missing-32-o3.ll",
+    "sha256": "91f8e83ac900a7ec183a774256d2dd30f3c0bd2c31bc25f4d4c6d95257d0ecf1"
+  },
+  "map": {
+    "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5d\\windows\\attempt-2\\log_native_enforces_each_bit_and_releases_inputs\\xiao-b3-log-48808-capabilities\\missing-32-o3.exe.map",
+    "sha256": "a1eaf3a64cb39245a7fdd8aad2a685387c77a3aba12c62c5fa9604c5019403e6"
+  },
+  "object_format": "coff",
+  "observed": [
+    "env",
+    "log",
+    "rc",
+    "value",
+    "weak"
+  ],
+  "optimization": 3,
+  "runtime": {
+    "path": "D:/project/Xiao/.xiao-orchestrator/worktrees/b3-5c-28/target-runtime/x86_64-pc-windows-msvc/release/xiao_runtime.lib",
+    "sha256": "0110ac28d86b484ed8a3814878093b49bf7be927ebdf98b32f36e15a57b280d3"
+  },
+  "source": {
+    "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5d\\windows\\attempt-2\\log_native_enforces_each_bit_and_releases_inputs\\xiao-b3-log-48808-capabilities\\missing-32-o3.xiao",
+    "sha256": "55b50b869bfcd5e6d3c939c604ee9af4eec84c539fb7f4249eb27de8b695f082"
+  },
+  "stdlib_interface": 1,
+  "symbols": [
+    "xiao_runtime_abi_is_compatible",
+    "xiao_runtime_env_run_native",
+    "xiao_runtime_error_attach_span",
+    "xiao_runtime_error_checkpoint_reset",
+    "xiao_runtime_error_class",
+    "xiao_runtime_error_clear",
+    "xiao_runtime_error_exit_code",
+    "xiao_runtime_error_push_native_frame",
+    "xiao_runtime_error_report",
+    "xiao_runtime_fatal_abi",
+    "xiao_runtime_language_context_set",
+    "xiao_runtime_log_write",
+    "xiao_runtime_release",
+    "xiao_runtime_release_trace_begin",
+    "xiao_runtime_release_trace_flush",
+    "xiao_runtime_retain",
+    "xiao_runtime_string_new",
+    "xiao_runtime_value_copy",
+    "xiao_runtime_value_none",
+    "xiao_runtime_value_release_strong",
+    "xiao_runtime_value_str_owned",
+    "xiao_runtime_weak_release",
+    "xiao_runtime_weak_retain"
+  ],
+  "target": "x86_64-pc-windows-msvc",
+  "toolchain": "xiao-fnv1a64-ad0523bc83dd765a",
+  "unclassified": [],
+  "verification": "complete"
+}

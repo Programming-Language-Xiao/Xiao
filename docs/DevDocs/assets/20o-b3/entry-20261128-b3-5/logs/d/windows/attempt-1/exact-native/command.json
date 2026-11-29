@@ -1,0 +1,32 @@
+{
+  "argv": [
+    "cargo",
+    "test",
+    "--locked",
+    "--release",
+    "--target",
+    "x86_64-pc-windows-msvc",
+    "-p",
+    "xiao-driver",
+    "--test",
+    "20o_b3_log_tutorial",
+    "log_tutorial_matches_native_golden",
+    "--",
+    "--exact",
+    "--nocapture",
+    "--ignored"
+  ],
+  "cwd": "D:\\project\\Xiao\\Xiao\\core\\rust",
+  "exit": 0,
+  "exact_pass": true,
+  "stdout": {
+    "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5d\\windows\\attempt-1\\log_tutorial_matches_native_golden\\stdout.log",
+    "bytes": 3556,
+    "sha256": "3d5766ed696df11853c256ce70d653b7d5cecb2f85ddfe496d4efe12160301c9"
+  },
+  "stderr": {
+    "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5d\\windows\\attempt-1\\log_tutorial_matches_native_golden\\stderr.log",
+    "bytes": 248,
+    "sha256": "147d6d99c5289d2f8e72cf33c4e77809270062999e0955e5b6bd01428f0ae9d5"
+  }
+}
