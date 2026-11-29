@@ -1,10 +1,10 @@
 # 20O-B3-4. `env` 实施规划
 
-> **状态（2026-11-28）**　`b3_4_started=true`、`b3_4_passed=true`、`b3_4_entry_ready=true`、`b3_5_entry_ready=true`。B3-4A～E 已实施；`B3-4C-FIX-B` 已修有界注入、原生 001/002 运行控制与性能生产身份，并在 `1e42f501` 完成 D/E 本地复跑；CI `18e7f4fa` 的 maintenance attempt 2 通过 Windows/Linux/macOS env 原生专项、VM/原生教程、运行控制与 macOS 五批性能。入口产品 `3506455e`（`3506455ee5839214082df15af4c760f8d0361e66`）；B3-4C 修复产品 `00766ca3`，当前工作树为 ABI 1.20、生成器 27、标准库接口 1。[22D/FIX.2 状态回执] · [B3-4A/B 证据](assets/20o-b3/entry-20261127-b3-4/REPORT.md) · [B3-4C 证据](assets/20o-b3/entry-20261127-b3-4/REPORT-1B.md) · [B3-4C 修复](assets/20o-b3/entry-20261127-b3-4/REPORT-FIX-A.md) · [B3-4C-FIX-B](assets/20o-b3/entry-20261127-b3-4/REPORT-FIX-B.md) · [B3-4D 复跑](assets/20o-b3/entry-20261127-b3-4/REPORT-1C-RERUN.md) · [B3-4E 本地](assets/20o-b3/entry-20261127-b3-4/REPORT-1D.md) · [B3-4E 五批复跑](assets/20o-b3/entry-20261127-b3-4/REPORT-1D-RERUN.md) · [B3-4D 教程/COFF 复跑](assets/20o-b3/entry-20261127-b3-4/REPORT-1C-RERUN2.md) · [B3-4E CI](assets/20o-b3/entry-20261127-b3-4/REPORT-1E-CI.md)
+> **状态（2026-11-28）**　`b3_4_started=true`、`b3_4_passed=true`、`b3_4_entry_ready=true`、`b3_5_entry_ready=true`。B3-4A～E 已实施；`B3-4C-FIX-B` 已修有界注入、原生 001/002 运行控制与性能生产身份，并在 `1e42f501` 完成 D/E 本地复跑；CI `18e7f4fa` 的 maintenance attempt 2 通过 Windows/Linux/macOS env 原生专项、VM/原生教程、运行控制与 macOS 五批性能。B3-4 开工入口为 `3506455e`（`3506455ee5839214082df15af4c760f8d0361e66`）。B3-4C 修复产品为 `00766ca3`，B3-4 收口时的版本为 ABI 1.20、生成器 27、标准库接口 1。[22D/FIX.2 状态回执] · [B3-4A/B 证据](assets/20o-b3/entry-20261127-b3-4/REPORT.md) · [B3-4C 证据](assets/20o-b3/entry-20261127-b3-4/REPORT-1B.md) · [B3-4C 修复](assets/20o-b3/entry-20261127-b3-4/REPORT-FIX-A.md) · [B3-4C-FIX-B](assets/20o-b3/entry-20261127-b3-4/REPORT-FIX-B.md) · [B3-4D 复跑](assets/20o-b3/entry-20261127-b3-4/REPORT-1C-RERUN.md) · [B3-4E 本地](assets/20o-b3/entry-20261127-b3-4/REPORT-1D.md) · [B3-4E 五批复跑](assets/20o-b3/entry-20261127-b3-4/REPORT-1D-RERUN.md) · [B3-4D 教程/COFF 复跑](assets/20o-b3/entry-20261127-b3-4/REPORT-1C-RERUN2.md) · [B3-4E CI](assets/20o-b3/entry-20261127-b3-4/REPORT-1E-CI.md)
 >
 > **入口依据**　B3-3 已收口（`b3_3_passed=true`）。22D/FIX.2 已收口（`22d_open=false`），固定产品通过严格源码审计与 fs 三平台复验，Windows 六份 fs 产物获产品级 COFF `Complete`。这些回执共同派生 `b3_4_entry_ready=true`。[B3-3 收口] · [B3-3 实施规划] · [22D/FIX.2 严格审计]
 >
-> **B3-4-ENV-0A**　唯一交付物为本文。产品代码、ABI/API、intrinsic、标准库、registry、教程、证据 ZIP 和历史文档均为只读输入。实施授权等待星崽批准，由 Claude 会话调度。B3-5 维持未启动，旧 721 沿用原批证据，本批禁止运行。
+> **B3-4-ENV-0A（开工前规划）**　唯一交付物为本文。产品代码、ABI/API、intrinsic、标准库、registry、教程、证据 ZIP 和历史文档均为只读输入。实施授权等待星崽批准，由 Claude 会话调度。该规划批记录 B3-5 尚未启动。旧 721 沿用原批证据，本批禁止运行。[B3-5 当前状态与入口](20o-b3-5-log-implementation-plan.md)
 
 ## 一、入口与范围
 
@@ -31,7 +31,7 @@ B3-4A～E 只实施 `env`。`std.env` 与 `stdlib.env` 使用同一模块身份 
 | C ABI | 三个符号见 §一。统一为 `extern "C"` 返回 `i32`，输入 `const XiaoValue*` 借读，`get` 和 `unset` 带调用方独立初始化的 `XiaoValue* out`，`set` 省略 `out`。末尾为 `capabilities: u64`。成功 0，释放并替换旧 `out`，调用方拥有结果。结构错误 1/2/3、运行错误 6、Fatal 8，失败保留 `out`。输入、输出槽与结果遵守无别名契约，取消沿既有控制通道。 | B3-0D-CABI、§5.4，[B3-0D 裁定] · [B3-0D 编号与版本] · [B3-0D C ABI 表] |
 | 教程与夹具 | 冻结正文、源码、独立黄金、合成输入及摘要。产品阶段使用 `tests/fixtures/docs/env/tutorial.xiao`、`tutorial.stdout`、`tutorial.input.json`，输入为 `{"environment": [[name, value]]}`。正文使用 `std.env`，以 `stdlib.env` 验证别名。VM 与受控原生 O0/O3 均逐字检查，B3-0E 冻结状态为 `planned`。 | B3-0E-PATH/ALIAS/ENTRY/INPUT/STATE，[B3-0E 裁定] · [B3-0E 教程规划] · [env 夹具矩阵] |
 | Windows COFF | Windows 公共和发布产物必须由产品验证器报告 COFF `Complete`，声明组件集合与观察组件集合完全相等，未分类 Runtime 符号为空，依赖、目标和格式一致。允许的输入为真实产物保留的 COFF 符号表，或与产物 SHA-256 绑定的受信 linker map/PDB 完整清单。 | B3-0D-COFF、§5.5，[B3-0D 裁定] · [B3-0D 编号与版本] · [B3 总规划] B3-7 |
-| 生成器与版本 | B3-0D-VER 的联合版本为 ABI 1.20、生成器 23、标准库接口 1，生成文本变化触发生成器版本增量。22D/FIX.2 的当前入口为 ABI 1.20、生成器 26、标准库接口 1。容器、索引、IR 和原生元数据沿用冻结格式。缓存按 ABI、生成器、Runtime、目标、能力和标准库身份失配重建，旧 1.19/22 公共产物在执行前拒绝并从源码重生成。 | B3-0D-VER、§5.3，[B3-0D 裁定] · [B3-0D 编号与版本] · [22D/FIX.2 状态回执] |
+| 生成器与版本 | B3-0D-VER 的联合版本为 ABI 1.20、生成器 23、标准库接口 1，生成文本变化触发生成器版本增量。B3-4 采用 22D/FIX.2 收口产品作为开工入口，版本为 ABI 1.20、生成器 26、标准库接口 1。容器、索引、IR 和原生元数据沿用冻结格式。缓存按 ABI、生成器、Runtime、目标、能力和标准库身份失配重建，旧 1.19/22 公共产物在执行前拒绝并从源码重生成。 | B3-0D-VER、§5.3，[B3-0D 裁定] · [B3-0D 编号与版本] · [22D/FIX.2 状态回执] |
 
 B3-0D 与 B3-0F 收口回执提供联合冻结输入。B3-4 的实施授权和新增裁定由本批登记。[B3-0D 收口] · [B3-0F 交接]
 

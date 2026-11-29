@@ -1,7 +1,7 @@
 # 20O-B2-B6. cmath/lfloat 资源、错误与三平台性能规划
 
 > **B6 当前状态（2026-11-20）**　B6-5 已完成内部收口，`b6_5_passed=true`、`b6_accepted=false`，B7 已完成内部收口；B2-C 已完成公共收口，B3-0 待开工。[收口证据](assets/20o-b2-b/entry-20261120-b6-5/README.md)
-> B6-1 为 `restricted/stage_passed=false`，三平台功能通过，Windows COFF 导出完整性未验证，Linux Clippy 当时未执行。B6-2 测量固定在 `79ea0375`，B6-3 边界功能固定在 `58176ff5`。B6-4 受限交接，`b6_4_passed=false`、`original_passed=false`、`followup_passed=false`、`windows_coff_verified=false`、`22d_open=true`。[B6-4 交接状态](assets/20o-b2-b/entry-20261119-b6-4-followup/status.json)
+> B6-1 为 `restricted/stage_passed=false`，三平台功能通过，Windows COFF 导出完整性未验证，Linux Clippy 当时未执行。B6-2 测量固定在 `79ea0375`，B6-3 边界功能固定在 `58176ff5`。B6-4 受限交接，`b6_4_passed=false`、`original_passed=false`、`followup_passed=false`、`windows_coff_verified=false`。B6-4 交接快照记录 `22d_open=true`。22D 已于 2026-11-27 由 FIX.2 收口（`22d_open=false`）。[B6-4 交接状态](assets/20o-b2-b/entry-20261119-b6-4-followup/status.json) · [22D-FIX.2 收口](22d-fix2-release-order-stability-plan.md)
 
 > B5固定1.19/21矩阵和[21→22增量](assets/20o-b2-static-float-equality/entry-20261117-fix/README.md)保持只读历史身份；当前产品1.19/22。B6每轮均绑定自己的源码、Runtime和工具身份。B1原件缺口、22C/22D与19/11/22债务独立保留。
 > B5固定测试快照5864cbde为ABI1.19/生成器21/接口1。原17项资源目标及8次直接计时为旧负载历史证据；优化后18项资源目标和完整默认workspace均通过，详见URL优化记录。B6当前测量使用ABI1.19/生成器22 Runtime，并同时对账B5矩阵与21→22增量证据。
@@ -20,7 +20,7 @@
 | B6-1 | `restricted`，`stage_passed=false`。三平台功能通过，Windows COFF 导出完整性未验证，Linux Clippy 未执行 |
 | B6-2 | 固定`79ea0375`，三平台各测VM、O0、O3，每组183项通过，`perf_pass=true` |
 | B6-3 | `58176ff5` 三平台边界验收通过，765 次语言执行，C ABI 每平台 11 项，计数守卫 28/28。[实测证据](assets/20o-b2-b/entry-20261118-b6-3/README.md) |
-| B6-4 | 受限交接。`b6_4_passed=false`，`original_passed=false`，`followup_passed=false`，`windows_coff_verified=false`，`22d_open=true`。修复后的 `e1191445` 通过 Linux 工程门禁和三平台原生功能复验，Windows COFF 导出完整性未验证。[原执行证据](assets/20o-b2-b/entry-20261119-b6-4/README.md) · [后续证据](assets/20o-b2-b/entry-20261119-b6-4-followup/README.md) |
+| B6-4 | 受限交接。`b6_4_passed=false`，`original_passed=false`，`followup_passed=false`，`windows_coff_verified=false`。交接快照记录 `22d_open=true`，FIX.2 收口后 22D 为 `22d_open=false`。修复后的 `e1191445` 通过 Linux 工程门禁和三平台原生功能复验，Windows COFF 导出完整性未验证。[原执行证据](assets/20o-b2-b/entry-20261119-b6-4/README.md) · [后续证据](assets/20o-b2-b/entry-20261119-b6-4-followup/README.md) · [22D-FIX.2 收口](22d-fix2-release-order-stability-plan.md) |
 | B6-5 | 固定 `e79fab3c`，前序证据对账和 Linux 最终工程门禁通过，受限事项交 B7/B2-C |
 | 测量入口版本/工具链 | 当前快照ABI1.19/生成器22/接口1；同时引用B5固定1.19/21拒绝/缓存矩阵与静态比较21→22增量证据。intrinsic1～48、Rust1.96.0与Cargo `--locked`；每轮测量固定源码/Runtime工具身份，优化后另建快照并重测受影响项 |
 | 本批目标 | cmath/lfloat 资源/错误/原子性、VM/原生三平台性能与 CI 证据 |

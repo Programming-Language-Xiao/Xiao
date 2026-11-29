@@ -1,0 +1,26 @@
+cmd /c git rev-parse HEAD
+be51d819600e97367b7e675a69b619dda54fa848
+exit_code=0
+cmd /c git status --short --untracked-files=all
+ M docs/DevDocs/20o-b2-b6-resource-performance-plan.md
+ M docs/DevDocs/20o-b3-4-env-implementation-plan.md
+ M docs/DevDocs/22d-fix2-release-order-stability-plan.md
+?? docs/DevDocs/assets/22d-fix2/entry-20261129-close01/README.md
+?? docs/DevDocs/assets/22d-fix2/entry-20261129-close01/logs/check-coverage-final.log
+?? docs/DevDocs/assets/22d-fix2/entry-20261129-close01/logs/check-coverage.log
+?? docs/DevDocs/assets/22d-fix2/entry-20261129-close01/logs/coverage-typescript.log
+?? docs/DevDocs/assets/22d-fix2/entry-20261129-close01/logs/entry-objects.log
+?? docs/DevDocs/assets/22d-fix2/entry-20261129-close01/logs/git-diff-check-final.log
+?? docs/DevDocs/assets/22d-fix2/entry-20261129-close01/logs/git-diff-check-rerun.log
+?? docs/DevDocs/assets/22d-fix2/entry-20261129-close01/logs/git-diff-check.log
+?? docs/DevDocs/assets/22d-fix2/entry-20261129-close01/logs/git-status.log
+?? docs/DevDocs/assets/22d-fix2/entry-20261129-close01/logs/reconciliation-fields.log
+?? docs/DevDocs/assets/22d-fix2/entry-20261129-close01/logs/repo-check-docs-final.log
+?? docs/DevDocs/assets/22d-fix2/entry-20261129-close01/logs/repo-check-docs-rerun.log
+?? docs/DevDocs/assets/22d-fix2/entry-20261129-close01/logs/repo-check-docs.log
+?? docs/DevDocs/assets/22d-fix2/entry-20261129-close01/logs/repo-check-layout-final.log
+?? docs/DevDocs/assets/22d-fix2/entry-20261129-close01/logs/repo-check-layout-rerun.log
+?? docs/DevDocs/assets/22d-fix2/entry-20261129-close01/logs/repo-check-layout.log
+exit_code=0
+cmd /c git diff --name-only HEAD -- core/rust cli/ts tools tests stdlib
+exit_code=0
