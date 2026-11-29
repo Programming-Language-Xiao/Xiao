@@ -1,7 +1,8 @@
 # B3-5D 日志教程、边界与平台
 
-Windows 本机和 Ubuntu WSL 各自通过 VM 与原生教程精确入口。Windows 八份必验产物达到产品级 COFF
-`Complete`，Ubuntu WSL 的对应 ELF 产物也完成组件验证。macOS 本地为 `unverifiable`，维护 CI 已接入对应入口。
+Windows 本机、Ubuntu WSL 和 macOS CI 各自通过 VM 与原生教程精确入口。Windows 十份必验产物达到产品级 COFF
+`Complete`，Ubuntu WSL 的对应 ELF 产物也完成组件验证；macOS 本机无环境，CI `46223012853` attempt 1 的
+`native-regression` 作业实际通过，三平台证据已归档。
 `b3_5_started=true`、`b3_5_passed=false`，教程与 registry 状态为 `planned`。
 [平台清单](logs/d/platforms.json)
 
@@ -28,7 +29,7 @@ Windows 本机和 Ubuntu WSL 各自通过 VM 与原生教程精确入口。Windo
 | --- | --- | --- |
 | Windows 11，`x86_64-pc-windows-msvc` | MSYS2 UCRT64 LLVM 22.1.2，MSVC link 14.51.36256.0 | B3-5C 的普通 release `0110ac28d86b484ed8a3814878093b49bf7be927ebdf98b32f36e15a57b280d3` 用于权限与运行控制。release 加 `test-failpoints` 的 `8a457d3af4bb25502dfdaa5717c8286d737533b2ff2c5471c44adf6f252115ea` 用于固定墙钟教程与配额。[路径及摘要](logs/d/windows/identity.json) · [Cargo 特性](logs/c/v28/runtime-features.json) |
 | Ubuntu 26.04 WSL2，`x86_64-unknown-linux-gnu` | LLVM 21.1.8，GNU ld 2.46 | 从本批受测源码在独立目录构建普通 release 和 `test-failpoints` release。权限与运行控制链接前者，教程与配额链接后者。[路径及摘要](logs/d/ubuntu-wsl/identity.json) · [发布构建](logs/d/ubuntu-wsl/commands/runtime-release.json) · [固定构建](logs/d/ubuntu-wsl/commands/runtime-fixed.json) |
-| macOS，`aarch64-apple-darwin` | CI 矩阵配置 `macos-15` | 本机无 Darwin 运行环境。本批工作区改动的 CI run、job、attempt 和上传产物待补。 |
+| macOS，`aarch64-apple-darwin` | CI 矩阵 `macos-15`，Rust 1.96.0，Homebrew LLVM 23.1.6 | 本机无 Darwin 运行环境；CI run `46223012853` attempt 1 的 `Native differential regression (macOS)` 实际通过，identity 与三份精确命令见 `logs/d/ci/macos/`。 |
 
 ## 精确入口
 
@@ -42,7 +43,7 @@ Windows 另移除 `XIAO_FIXED_RUNTIME_LIBRARY`，由 `XIAO_RUNTIME_LIBRARY` 指�
 | --- | --- | --- |
 | Windows | [精确命令](logs/d/windows/exact-vm/command.json) · [VM 进程](logs/d/windows/vm-process/tutorial.json) | [精确命令](logs/d/windows/exact-native/command.json) · [实际链接](logs/d/windows/exact-native/clang.log) |
 | Ubuntu WSL | [精确命令](logs/d/ubuntu-wsl/exact-vm/command.json) · [VM 进程](logs/d/ubuntu-wsl/vm-process/tutorial.json) | [精确命令](logs/d/ubuntu-wsl/exact-native/command.json) · [实际链接](logs/d/ubuntu-wsl/exact-native/clang.log) |
-| macOS | `unverifiable`，待 CI 实跑 | `unverifiable`，待 CI 实跑 |
+| macOS | [CI 精确命令](logs/d/ci/macos/log_tutorial_matches_vm_golden/command.json) · [VM 进程](logs/d/ci/macos/log_tutorial_matches_vm_golden/stdout.log) | [CI 精确命令](logs/d/ci/macos/log_tutorial_matches_native_golden/command.json) · [实际链接](logs/d/ci/macos/log_tutorial_matches_native_golden/clang.log) |
 
 ## Windows COFF 与 Linux ELF
 
@@ -61,7 +62,7 @@ Windows 另移除 `XIAO_FIXED_RUNTIME_LIBRARY`，由 `XIAO_RUNTIME_LIBRARY` 指�
 | 缺 `clock` | `0x20` | [回执](logs/d/windows/cases/missing-32-o0/verification.json) | [回执](logs/d/windows/cases/missing-32-o3/verification.json) | 退出 3，`X06-RUNTIME-026`，stdout 为空 |
 
 双缺位 O0/O3 也随两个平台矩阵归档，均退出 3。两份 COFF 补充产物同样为 `Complete`。
-Windows 的十份二进制及十份 map 的 SHA-256 分别互异。
+Windows 的十份二进制及十份 map 的 SHA-256 分别互异。三平台 CI 产物另见 `logs/d/ci/`。
 [Windows 权限入口](logs/d/windows/exact-capabilities/command.json) · [Linux 权限入口](logs/d/ubuntu-wsl/exact-capabilities/command.json)
 
 ## 边界覆盖
@@ -88,10 +89,18 @@ Windows 的十份二进制及十份 map 的 SHA-256 分别互异。
 文档与布局复跑退出 0。文档覆盖率为 12,515/13,885（90.13%），公共 API 为 6,268/6,268（100%）。
 [文档复跑](logs/d/gates/docs-final.json) · [布局复跑](logs/d/gates/layout-final.json) · [覆盖率](logs/d/gates/coverage-final.stdout.log)
 
+## 三平台 CI
+
+- 维护工作流 run `46223012853` attempt 1：六个作业全部成功。
+- workspace gates run `46223012802`：成功。
+- 三个 `b3-5d-log-*` artifact 已归档到 `logs/d/ci/{windows,linux,macos}/`；
+  macOS 的 VM、原生及权限精确入口均为 `exact_pass=true`、退出 0。
+- 产物与运行清单：[maintenance run](logs/d/ci/run.json) · [workspace run](logs/d/ci/workspace-run.json)
+
 ## B3-5E 前置条件
 
 B3-5D 的维护工作流以 Windows/Linux/macOS 三目标编译和执行 VM、原生教程精确入口及权限专项。
 作业分别使用发布与固定 Runtime，上传的 tarball 按平台、run id 和 attempt 标识。
-E 批补齐实际 CI run/job/attempt 与 macOS 逐项结果，绑定普通 release VM 和 O0/O3 的三平台五批性能，
+E 批复核上述 CI run/job/attempt 与 macOS 逐项结果，绑定普通 release VM 和 O0/O3 的三平台五批性能，
 执行证据只读审计与自反例。性能使用关闭 `test-failpoints` 的发布 Runtime。
 [维护工作流](../../../../../.github/workflows/maintenance-regression.yml) · [本地 tarball 检查](logs/d/archive/ci-tar-windows.json) · [B3-5 退出条件](../../../20o-b3-5-log-implementation-plan.md)

@@ -1,0 +1,48 @@
+{
+  "target": "x86_64-pc-windows-msvc",
+  "host": "Windows-2025Server-10.0.26100-SP0",
+  "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: x86_64-pc-windows-msvc\nrelease: 1.96.0\nLLVM version: 22.1.2",
+  "cargo": "cargo 1.96.0 (30a34c682 2026-05-25)",
+  "tools": {
+    "XIAO_CLANG": {
+      "path": "D:\\a\\_temp\\msys64\\ucrt64\\bin\\clang.exe",
+      "bytes": 150975,
+      "sha256": "fd8f56296c8920415eb9b7790fc76a5994239c6be55fd7f78dbbbdc46dc8e660"
+    },
+    "XIAO_LLVM_AS": {
+      "path": "D:\\a\\_temp\\msys64\\ucrt64\\bin\\llvm-as.exe",
+      "bytes": 34676,
+      "sha256": "1f21d130b6eeeb30b708a69675aa55742dc956cb823168ea6f01edcd9c62ae26"
+    },
+    "XIAO_LLC": {
+      "path": "D:\\a\\_temp\\msys64\\ucrt64\\bin\\llc.exe",
+      "bytes": 194047,
+      "sha256": "e4b4afb726eb6cc80eef0850f6bd86bcecf10e1a759593917f27db11b73532a2"
+    }
+  },
+  "runtime": {
+    "release": {
+      "path": "D:\\a\\Xiao\\Xiao\\core\\rust\\target\\release\\xiao_runtime.lib",
+      "bytes": 27997368,
+      "sha256": "6b453b578d2080631303b54f5bb3a9fe51c86035595a0c74390effe93c6fbdc8",
+      "features": []
+    },
+    "fixed": {
+      "path": "D:\\a\\Xiao\\Xiao\\core\\rust\\target\\fixed\\release\\xiao_runtime.lib",
+      "bytes": 27985268,
+      "sha256": "34bc475073f7fb648b7cbb41465555c8c43850f32b103a5b71ec2279eeea9dbd",
+      "features": [
+        "test-failpoints"
+      ]
+    }
+  },
+  "ci": {
+    "GITHUB_SHA": "ee5456b588aa76ecf1962e699de3fb61c6be6e36",
+    "GITHUB_WORKFLOW_SHA": "ee5456b588aa76ecf1962e699de3fb61c6be6e36",
+    "GITHUB_RUN_ID": "46223012853",
+    "GITHUB_RUN_ATTEMPT": "1",
+    "GITHUB_JOB": "native-regression",
+    "RUNNER_OS": "Windows",
+    "RUNNER_ARCH": "X64"
+  }
+}

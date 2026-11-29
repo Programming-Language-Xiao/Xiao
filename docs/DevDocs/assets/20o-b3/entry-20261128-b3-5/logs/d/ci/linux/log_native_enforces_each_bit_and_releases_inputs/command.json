@@ -1,0 +1,38 @@
+{
+  "argv": [
+    "cargo",
+    "test",
+    "--locked",
+    "--release",
+    "--target",
+    "x86_64-unknown-linux-gnu",
+    "-p",
+    "xiao-driver",
+    "--test",
+    "20o_b3_log_native",
+    "log_native_enforces_each_bit_and_releases_inputs",
+    "--",
+    "--exact",
+    "--nocapture",
+    "--ignored"
+  ],
+  "cwd": "/home/runner/work/Xiao/Xiao/core/rust",
+  "exit": 0,
+  "exact_pass": true,
+  "environment": {
+    "XIAO_TARGET_TRIPLE": "x86_64-unknown-linux-gnu",
+    "XIAO_B3_LOG_TEST_ROOT": "/home/runner/work/_temp/b3-5d-log/log_native_enforces_each_bit_and_releases_inputs",
+    "CC_PRINT_OPTIONS": "1",
+    "CC_PRINT_OPTIONS_FILE": "/home/runner/work/_temp/b3-5d-log/log_native_enforces_each_bit_and_releases_inputs/clang.log"
+  },
+  "stdout": {
+    "path": "/home/runner/work/_temp/b3-5d-log/log_native_enforces_each_bit_and_releases_inputs/stdout.log",
+    "bytes": 2703,
+    "sha256": "61c596a66550039469f01f743d11eb9dad4f78a1bce0093c81f7789faec90e53"
+  },
+  "stderr": {
+    "path": "/home/runner/work/_temp/b3-5d-log/log_native_enforces_each_bit_and_releases_inputs/stderr.log",
+    "bytes": 319,
+    "sha256": "e00588ae229bee83d509b13a851121844547eb0d0fae2dc085beef8c7d15e4fb"
+  }
+}
