@@ -38,6 +38,7 @@ pub fn build_shim(
 ) -> PathBuf {
     let source = directory.join("native.c");
     fs::write(&source, include_bytes!("native.c")).unwrap();
+    fs::write(directory.join("worker.h"), include_bytes!("worker.h")).unwrap();
     let object = directory.join("env-shim.o");
     let mut command = Command::new(&tools.clang);
     command

@@ -1,0 +1,50 @@
+{
+  "status": "self_test_ok",
+  "cases": [
+    {
+      "case": "仅有 clock，缺 stdout 被放行",
+      "exit": 10,
+      "detail": "审计拒绝（10）D 批单缺位被放行或运行权限不符 missing-2-o0"
+    },
+    {
+      "case": "仅有 stdout，缺 clock 被放行",
+      "exit": 10,
+      "detail": "审计拒绝（10）D 批单缺位被放行或运行权限不符 missing-32-o3"
+    },
+    {
+      "case": "黄金替换",
+      "exit": 11,
+      "detail": "审计拒绝（11）教程黄金字节摘要不符"
+    },
+    {
+      "case": "原生产物替换",
+      "exit": 11,
+      "detail": "审计拒绝（11）D 批 binary 摘要不符 std-o0"
+    },
+    {
+      "case": "O0/O3 调换",
+      "exit": 12,
+      "detail": "审计拒绝（12）D 批实际产物 O0/O3 调换 std-o0"
+    },
+    {
+      "case": "重复产物",
+      "exit": 13,
+      "detail": "审计拒绝（13）内容或位置重复 Windows D 批原生矩阵"
+    },
+    {
+      "case": "错误 map",
+      "exit": 14,
+      "detail": "审计拒绝（14）PE 与 map 时间戳、基址或区段不符 std-o0"
+    },
+    {
+      "case": "CI attempt 遗漏",
+      "exit": 15,
+      "detail": "审计拒绝（15）CI run 缺历史 attempt 或重复"
+    },
+    {
+      "case": "缺平台误报",
+      "exit": 16,
+      "detail": "审计拒绝（16）缺三平台成功的正式五批回执"
+    }
+  ]
+}

@@ -6,6 +6,9 @@ mod calibration;
 /// 复用 OS 驻留内存读数。
 #[path = "../../examples/numeric_perf/memory.rs"]
 mod memory;
+/// 计时前加载标准库模块。
+#[path = "env_perf/modules.rs"]
+mod modules;
 /// 原生工具链与测量程序构建。
 #[path = "env_perf/native.rs"]
 mod native;
@@ -28,10 +31,7 @@ use xiao_artifacts::Digest256;
 use xiao_codegen_llvm::TargetDescription;
 use xiao_driver::{FrontendCompiler, FrontendRequest};
 use xiao_intrinsics::{CAPABILITY_CLOCK, CAPABILITY_ENVIRONMENT, CAPABILITY_STDOUT};
-use xiao_vm::{
-    CompiledModule, EnvironmentSnapshot, ExecutableModule, ModuleLoader, RunResult, VmEvent,
-    VmOptions,
-};
+use xiao_vm::{EnvironmentSnapshot, RunResult, VmEvent, VmOptions};
 
 /// 采样请求的环境、标准输出和时钟能力。
 const CAPABILITIES: u64 = CAPABILITY_ENVIRONMENT | CAPABILITY_STDOUT | CAPABILITY_CLOCK;
@@ -246,8 +246,15 @@ fn run(options: &Options) -> bool {
                     fs::write(task.join("snapshot.json"), &data).unwrap();
                     let stdout = logs.join(format!("{batch}.stdout.log"));
                     let stderr = logs.join(format!("{batch}.stderr.log"));
-                    let trial =
-                        process::measure(executable, &args, &task, &stdout, &stderr, options.probe);
+                    let trial = process::measure(
+                        executable,
+                        &args,
+                        &task,
+                        &stdout,
+                        &stderr,
+                        options.probe,
+                        false,
+                    );
                     failed |= trial.error.is_some();
                     let peak = trial.peak_increment();
                     let sample = trial.sample();
@@ -348,49 +355,6 @@ fn run(options: &Options) -> bool {
     }
 }
 
-/// 为 VM 采样预编译的标准库模块集合。
-#[derive(Debug)]
-struct VmModules(BTreeMap<&'static str, ExecutableModule>);
-
-impl VmModules {
-    /// 加载 env 与 time 标准库模块。
-    fn prepare() -> Self {
-        let loader = xiao_driver::standard_library_module_loader();
-        Self(
-            ["stdlib.env", "stdlib.time"]
-                .into_iter()
-                .map(|name| (name, loader.load(name).unwrap().unwrap()))
-                .collect(),
-        )
-    }
-}
-
-impl ModuleLoader for VmModules {
-    /// 判断模块是否为标准库或已预编译模块。
-    fn contains(&self, identity: &str) -> bool {
-        identity == "stdlib" || self.0.contains_key(identity)
-    }
-
-    /// 拒绝动态编译；采样只使用预编译模块。
-    fn compile(&self, identity: &str) -> Result<Option<CompiledModule>, String> {
-        Err(format!("样例使用已编译的模块 {identity}"))
-    }
-
-    /// 返回预编译模块的克隆。
-    fn load(&self, identity: &str) -> Result<Option<ExecutableModule>, String> {
-        Ok(self.0.get(identity).map(|module| ExecutableModule {
-            program: module.program.clone(),
-            source_name: module.source_name.clone(),
-            instance_tables: module.instance_tables.clone(),
-        }))
-    }
-
-    /// 采样负载没有模块级环境扩展。
-    fn environment(&self, _: &str) -> Option<&str> {
-        None
-    }
-}
-
 /// 作为 VM 子进程执行测量，按 stdin 指令返回原始样本。
 fn vm_worker(bytecode: &Path, measure_snapshot: bool) {
     let mut stdout = io::stdout().lock();
@@ -401,7 +365,7 @@ fn vm_worker(bytecode: &Path, measure_snapshot: bool) {
     let bytecode = fs::read(bytecode).unwrap();
     let pairs: Vec<(String, String)> =
         serde_json::from_slice(&fs::read("snapshot.json").unwrap()).unwrap();
-    let modules = VmModules::prepare();
+    let modules = modules::VmModules::prepare(["stdlib.env", "stdlib.time"]);
 
     for line in io::stdin().lock().lines() {
         let repeats: usize = line.unwrap().parse().unwrap();

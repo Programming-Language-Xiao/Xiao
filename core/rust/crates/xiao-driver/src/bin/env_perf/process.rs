@@ -69,20 +69,32 @@ pub fn measure(
     executable: &Path,
     args: &[OsString],
     task: &Path,
-    stdout: &Path,
-    stderr: &Path,
+    protocol: &Path,
+    other: &Path,
     probe: bool,
+    redirect_stdout: bool,
 ) -> Trial {
     let mut trial = Trial::default();
+    let (stdout, stderr) = if redirect_stdout {
+        (
+            Stdio::from(File::create_new(other).unwrap()),
+            Stdio::piped(),
+        )
+    } else {
+        (
+            Stdio::piped(),
+            Stdio::from(File::create_new(other).unwrap()),
+        )
+    };
     let launched = Command::new(executable)
         .args(args)
         .current_dir(task)
         .env_clear()
         .stdin(Stdio::piped())
-        .stdout(Stdio::piped())
-        .stderr(File::create_new(stderr).unwrap())
+        .stdout(stdout)
+        .stderr(stderr)
         .spawn();
-    let mut log = File::create_new(stdout).unwrap();
+    let mut log = File::create_new(protocol).unwrap();
     let mut child = match launched {
         Ok(child) => child,
         Err(error) => {
@@ -99,7 +111,12 @@ pub fn measure(
             .to_string(),
     );
     let (send, receive) = channel();
-    let mut output = BufReader::new(child.stdout.take().unwrap());
+    let pipe: Box<dyn io::Read + Send> = if redirect_stdout {
+        Box::new(child.stderr.take().unwrap())
+    } else {
+        Box::new(child.stdout.take().unwrap())
+    };
+    let mut output = BufReader::new(pipe);
     let reader = std::thread::spawn(move || -> io::Result<()> {
         loop {
             let mut line = Vec::new();
@@ -124,7 +141,7 @@ pub fn measure(
     if let Err(error) = reader.join().expect("收集测量输出的线程") {
         trial.error.get_or_insert_with(|| error.to_string());
     }
-    if trial.exit != Some(0) || std::fs::metadata(stderr).unwrap().len() != 0 {
+    if trial.exit != Some(0) || (!redirect_stdout && std::fs::metadata(other).unwrap().len() != 0) {
         trial
             .error
             .get_or_insert_with(|| "子进程异常退出或产生诊断，见原始日志".into());

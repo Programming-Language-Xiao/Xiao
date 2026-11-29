@@ -1,0 +1,21 @@
+ M .github/workflows/maintenance-regression.yml
+ M core/rust/crates/xiao-codegen-llvm/src/build.rs
+ M core/rust/crates/xiao-driver/Cargo.toml
+ M core/rust/crates/xiao-driver/src/bin/README.md
+ M core/rust/crates/xiao-driver/src/bin/b3_env_performance.rs
+ M core/rust/crates/xiao-driver/src/bin/env_perf/README.md
+ M core/rust/crates/xiao-driver/src/bin/env_perf/native.c
+ M core/rust/crates/xiao-driver/src/bin/env_perf/native.rs
+ M core/rust/crates/xiao-driver/src/bin/env_perf/process.rs
+ M docs/DevDocs/20o-b3-5-log-implementation-plan.md
+ M docs/DevDocs/README.md
+ M tools/gates/README.md
+ M tools/gates/run.sh
+?? core/rust/crates/xiao-driver/src/bin/b3_log_performance.rs
+?? core/rust/crates/xiao-driver/src/bin/b3_log_worker.c
+?? core/rust/crates/xiao-driver/src/bin/env_perf/modules.rs
+?? core/rust/crates/xiao-driver/src/bin/env_perf/worker.h
+?? docs/DevDocs/assets/20o-b3/entry-20261128-b3-5/REPORT-E.md
+?? docs/DevDocs/assets/20o-b3/entry-20261128-b3-5/logs/e/
+?? tools/gates/b3-log-audit.py
+?? tools/gates/b3-log-performance.py

@@ -1,6 +1,6 @@
 # 20O-B3-5. `log` 实施规划
 
-> **状态（2026-11-28）**　`b3_5_planned=true`、`b3_5_started=true`、`b3_5_entry_ready=true`、`b3_5_passed=false`。B3-4 已收口。B3-5A～E 的实施由 Claude 会话按授权调度。本规划批的交付范围仅为本文。
+> **状态（2026-11-29）**　`b3_5_planned=true`、`b3_5_started=true`、`b3_5_entry_ready=true`、`b3_5_passed=false`。B3-5E 完成 Windows 和 Ubuntu WSL 本地五批采样、只读审计及工作区门禁。macOS 与三平台维护回归、工作区 CI 待回执。[B3-5E 本地回执](assets/20o-b3/entry-20261128-b3-5/REPORT-E.md)
 
 ## 一、入口与范围
 

@@ -1,0 +1,5 @@
+/mnt/d/project/Xiao/Xiao > /home/xiaoczx/.xiao-b3-4e-rerun2-llvm22/usr/lib/llvm-22/bin/llc --version
+/mnt/d/project/Xiao/Xiao > /usr/bin/ld --version
+/mnt/d/project/Xiao/Xiao/core/rust > /home/xiaoczx/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/cargo rustc --locked --release --target x86_64-unknown-linux-gnu -vv --message-format=json -p xiao-driver --bin b3_log_performance -- --print=link-args -C metadata=b3-log-perf-6fdae072a7e0fb23
+/mnt/d/project/Xiao/Xiao > /home/xiaoczx/.xiao-b3-5e/wsl-formal2/b3_log_performance --help
+/mnt/d/project/Xiao/Xiao > /home/xiaoczx/.xiao-b3-5e/wsl-formal2/b3_log_performance --output-dir /home/xiaoczx/.xiao-b3-5e/wsl-formal2

@@ -83,6 +83,8 @@ printf '\n-- benchmark cargo test --no-fail-fast --\n'
 cargo test --manifest-path "$benchmark_manifest" --no-fail-fast
 printf '\n-- benchmark performance self-test --\n'
 cargo run --quiet --manifest-path "$benchmark_manifest" --bin performance_driver -- --self-test
+printf '\n-- B3-5E log evidence self-test --\n'
+python3 -B -X utf8 tools/gates/b3-log-audit.py --self-test
 printf '\n-- xiao-driver cargo test --no-fail-fast --\n'
 cargo test --manifest-path "$cargo_manifest" -p xiao-driver --no-fail-fast
 printf '\n-- bun test --\n'

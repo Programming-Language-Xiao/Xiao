@@ -107,6 +107,29 @@ impl NativeBuild {
     /// 执行 LLVM 文本验证、编译和链接。
     pub fn build(&self, request: &BuildRequest) -> Result<NativeArtifact> {
         let module = lower_program(&request.program, &request.options)?;
+        self.link_module(request, module)
+    }
+
+    /// 供性能工具重复调用普通生成入口。采样对象从工具链参数链接并提供进程 `main`。
+    pub fn build_for_log_sampling(&self, request: &BuildRequest) -> Result<NativeArtifact> {
+        let mut module = lower_program(&request.program, &request.options)?;
+        const ENTRY: &str = "define i32 @main()";
+        if !module.runtime_components.iter().any(|name| name == "log")
+            || !module.text.contains(ENTRY)
+        {
+            return Err(CodegenError::ToolchainUnavailable {
+                tool: "log-performance".to_owned(),
+                message: "采样负载缺少原生日志运行入口".to_owned(),
+            });
+        }
+        module.text = module
+            .text
+            .replacen(ENTRY, "define i32 @xiao_b3_log_run_once()", 1);
+        self.link_module(request, module)
+    }
+
+    /// 使用同一链接器和产物验证流程完成普通构建及采样构建。
+    fn link_module(&self, request: &BuildRequest, module: LlvmModule) -> Result<NativeArtifact> {
         if module.uses_runtime && request.toolchain.runtime_library.is_none() {
             return Err(CodegenError::ToolchainUnavailable {
                 tool: "xiao-runtime".to_owned(),

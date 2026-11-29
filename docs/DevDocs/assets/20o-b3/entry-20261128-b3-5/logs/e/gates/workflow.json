@@ -1,0 +1,31 @@
+{
+  "argv": [
+    "actionlint",
+    "-shellcheck=",
+    "-pyflakes=",
+    ".github/workflows/maintenance-regression.yml",
+    ".github/workflows/workspace-gates.yml"
+  ],
+  "cwd": "D:\\project\\Xiao\\Xiao",
+  "shell": "PowerShell 7.6.10",
+  "started_utc": "2026-11-29T15:20:15.1717428+00:00",
+  "elapsed_seconds": 0.2014,
+  "exit": 0,
+  "environment": {
+    "CARGO_PROFILE_TEST_OPT_LEVEL": "1",
+    "CARGO_PROFILE_TEST_DEBUG": "0",
+    "CARGO_TARGET_DIR": "D:\\project\\Xiao\\Xiao\\core\\rust\\target",
+    "XIAO_RUST_DOC_ADAPTER": null,
+    "CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER": "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.51.36231\\bin\\Hostx64\\x64\\link.exe"
+  },
+  "stdout": {
+    "path": "workflow.stdout.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr": {
+    "path": "workflow.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "cargo": {
+    "bytes": 674,
+    "path": "cargo.json",
+    "sha256": "4838984c806c6ea38057c0a8798f73e1ad2be70d0d550e6c3929053205bf81f6"
+  },
+  "ci": {},
+  "clock": "host",
+  "host": "Windows-11-10.0.26200-SP0",
+  "processor": "AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD",
+  "profile": "release",
+  "runtime": {
+    "native": {
+      "cargo_path": "D:\\project\\Xiao\\Xiao\\core\\rust\\target\\x86_64-pc-windows-msvc\\release\\deps\\xiao_runtime-cc614844e2614bb9.lib",
+      "features": [],
+      "file": {
+        "bytes": 28039932,
+        "path": "runtime/xiao_runtime-cc614844e2614bb9.lib",
+        "sha256": "81125d7e5ce10182bcaeecf5c789e6430bc663aece9b3d38a3470ccf97ebd509"
+      }
+    },
+    "vm": {
+      "cargo_path": "D:\\project\\Xiao\\Xiao\\core\\rust\\target\\x86_64-pc-windows-msvc\\release\\deps\\libxiao_runtime-cc614844e2614bb9.rlib",
+      "features": [],
+      "file": {
+        "bytes": 8036720,
+        "path": "runtime/libxiao_runtime-cc614844e2614bb9.rlib",
+        "sha256": "b11a38629664d5d81a35cee0c0bff0ee782d48d3adeb95fcd0a2de169260802c"
+      }
+    }
+  },
+  "schema": 1,
+  "source": {
+    "bytes": 129730,
+    "path": "source-before.json",
+    "sha256": "b829fb493eba7ec125afbf30d83f1ca2aa14a3a075e8c1b20cbe99709c339394"
+  },
+  "target": "x86_64-pc-windows-msvc",
+  "tools": {
+    "cargo-version": {
+      "receipt": {
+        "bytes": 481,
+        "path": "cargo-version.json",
+        "sha256": "4184129f3a440599f7c456ea550c066f7b5dbf81ee990e3604b63b7b6d90a126"
+      },
+      "tool": {
+        "bytes": 12814336,
+        "path": "D:\\Program Files\\.cargo\\bin\\cargo.exe",
+        "sha256": "86478e53f769379d7f0ebfa7c9aa97cb76ca92233f79aa2cc0dbee2efaac73c7"
+      }
+    },
+    "clang": {
+      "receipt": {
+        "bytes": 462,
+        "path": "clang.json",
+        "sha256": "dfc54772a0412115fd0769194b70b6891af3c998eb24caeb7ea8a8a31860dba8"
+      },
+      "tool": {
+        "bytes": 157296,
+        "path": "D:\\msys64\\ucrt64\\bin\\clang.exe",
+        "sha256": "574047f1b98d62bea1da8ae9340fea1ef06d262c3186e1d72d87e5401166c833"
+      }
+    },
+    "linker": {
+      "receipt": {
+        "bytes": 533,
+        "path": "linker.json",
+        "sha256": "174bb6e43c876f1eded22d94bb368762243646805f726bb2bb202be8a87d3592"
+      },
+      "tool": {
+        "bytes": 3701088,
+        "path": "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.51.36231\\bin\\Hostx64\\x64\\link.exe",
+        "sha256": "3ef8fcf80d409fab22ddd89ee19249f31a26ad9914d3e3e48573c30998fa24de"
+      }
+    },
+    "llc": {
+      "receipt": {
+        "bytes": 458,
+        "path": "llc.json",
+        "sha256": "edf56ed325a9ffdec1a849a061c0ea43c40ff82ea58c1c17ea2ca15574988448"
+      },
+      "tool": {
+        "bytes": 211961,
+        "path": "D:\\msys64\\ucrt64\\bin\\llc.exe",
+        "sha256": "df1409fabacdc625b2c2fefe50712de4ba140e07bf2bb4192101189498152869"
+      }
+    },
+    "llvm-as": {
+      "receipt": {
+        "bytes": 468,
+        "path": "llvm-as.json",
+        "sha256": "6ef9f3221d49c774004c5463a17f92301d6d989aad794e0e7cff22b12465bb37"
+      },
+      "tool": {
+        "bytes": 40741,
+        "path": "D:\\msys64\\ucrt64\\bin\\llvm-as.exe",
+        "sha256": "63f559db3d87798fa4f26923c4cd5839ddc41b40905d884ee341c74a8bd858e9"
+      }
+    },
+    "rustc": {
+      "receipt": {
+        "bytes": 467,
+        "path": "rustc.json",
+        "sha256": "3a793e70b096b61c798ff1ef3873c5ee31a44e210f48f0a6114ea6b16c136a38"
+      },
+      "tool": {
+        "bytes": 12814336,
+        "path": "D:\\Program Files\\.cargo\\bin\\rustc.exe",
+        "sha256": "86478e53f769379d7f0ebfa7c9aa97cb76ca92233f79aa2cc0dbee2efaac73c7"
+      }
+    }
+  },
+  "versions": {
+    "abi": 65556,
+    "archive_index": [
+      1,
+      1
+    ],
+    "codegen": 28,
+    "stdlib_interface": 1
+  },
+  "vm": {
+    "bytes": 11421696,
+    "path": "b3_log_performance.exe",
+    "sha256": "fa87c954c666fb2b60d4ab4498a707c70a467868d0a97181f38b8960e9d3b010"
+  },
+  "vm_cargo_path": "D:\\project\\Xiao\\Xiao\\core\\rust\\target\\x86_64-pc-windows-msvc\\release\\b3_log_performance.exe"
+}

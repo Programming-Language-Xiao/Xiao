@@ -1,0 +1,417 @@
+{
+  "abi": 65556,
+  "archive_index": [
+    1,
+    1
+  ],
+  "capabilities": 34,
+  "codegen": 28,
+  "identity": {
+    "bytes": 4118,
+    "path": "identity.json",
+    "sha256": "fed7962e87606dd600787b525a4f33cddafcc738995ed33f3316ea6c72606174"
+  },
+  "passed": true,
+  "probe": false,
+  "protocol": {
+    "batches": 5,
+    "maximum_growth": 16,
+    "maximum_repeats": 16777216,
+    "minimum_seconds": 0.05,
+    "target_seconds": 0.1,
+    "warmup": 1
+  },
+  "rows": [
+    {
+      "backend": "vm",
+      "batches": [
+        {
+          "bytes": 3305,
+          "path": "batches/vm-256/1/sample.json",
+          "sha256": "71d3a01d4d4ca8d6e72a994879673f391b9abf4889d13a40256193c276a460ad"
+        },
+        {
+          "bytes": 3304,
+          "path": "batches/vm-256/2/sample.json",
+          "sha256": "ab1ef9b842ccf40b40e2a35be0da5800733ffa2af6ff299ab361fd89fe8c03bb"
+        },
+        {
+          "bytes": 3305,
+          "path": "batches/vm-256/3/sample.json",
+          "sha256": "0f7d9795d0dbbca8938c781d4be4f07687a59be741c098de65018659620cc991"
+        },
+        {
+          "bytes": 3305,
+          "path": "batches/vm-256/4/sample.json",
+          "sha256": "af8938d2a02b638559d1e61dbbaea8b58b83a3956a33eeedc9e280d9bface91d"
+        },
+        {
+          "bytes": 3305,
+          "path": "batches/vm-256/5/sample.json",
+          "sha256": "902de32e75993c71518d0b663c6cee0ceebb53e90bc3098c6b6e752efacbcb21"
+        }
+      ],
+      "doubling_ratio": null,
+      "median_seconds": 0.0040419198125,
+      "optimization": null,
+      "passed": true,
+      "records_per_workload": 256,
+      "resident_increment_upper_bytes": 11157504,
+      "seconds_per_workload": [
+        0.00385207578125,
+        0.004324701875,
+        0.00411961953125,
+        0.0040419198125,
+        0.00397241390625
+      ]
+    },
+    {
+      "backend": "vm",
+      "batches": [
+        {
+          "bytes": 3304,
+          "path": "batches/vm-512/1/sample.json",
+          "sha256": "1b92343ce15143d69584195c5fabf8dcf056b71d70884622b01d9c2a135a8668"
+        },
+        {
+          "bytes": 3305,
+          "path": "batches/vm-512/2/sample.json",
+          "sha256": "3dbee14cff393de8cb82912671a51f3b8e9332358e8072aa31b120b2222d1738"
+        },
+        {
+          "bytes": 3006,
+          "path": "batches/vm-512/3/sample.json",
+          "sha256": "6ed9ab74040790a7e633b201b46024002f44d8b001ad2e1a4cf991a893dfdf98"
+        },
+        {
+          "bytes": 3302,
+          "path": "batches/vm-512/4/sample.json",
+          "sha256": "2550946613d5e0227d2cdf64cb5172a75b5404066cde8db843b58e0cb1b58a33"
+        },
+        {
+          "bytes": 3304,
+          "path": "batches/vm-512/5/sample.json",
+          "sha256": "1d54903494006add664a212eef359b6fe5b2769c15cde8b6ccb7f51e3a8dcacf"
+        }
+      ],
+      "doubling_ratio": 1.9168693662031349,
+      "median_seconds": 0.007747832269230769,
+      "optimization": null,
+      "passed": true,
+      "records_per_workload": 512,
+      "resident_increment_upper_bytes": 12312576,
+      "seconds_per_workload": [
+        0.007747832269230769,
+        0.008284672375,
+        0.007729073538461538,
+        0.007670229166666667,
+        0.008261167538461537
+      ]
+    },
+    {
+      "backend": "vm",
+      "batches": [
+        {
+          "bytes": 3320,
+          "path": "batches/vm-1024/1/sample.json",
+          "sha256": "bf94da63c966a31420ae44f8b8423a1e5fe1cc4181348bb83ada383ad9a267db"
+        },
+        {
+          "bytes": 3021,
+          "path": "batches/vm-1024/2/sample.json",
+          "sha256": "2a10337109f7a4699f3a2b386cec62fa705932a6f3df867eb7c3d914564847b7"
+        },
+        {
+          "bytes": 3021,
+          "path": "batches/vm-1024/3/sample.json",
+          "sha256": "b08d0c3026a08d1feb492d038ca9708afa3687d4407d89ec2bf75cd3f8cc5626"
+        },
+        {
+          "bytes": 3021,
+          "path": "batches/vm-1024/4/sample.json",
+          "sha256": "0fd21fe8173ec7fa0df96582d4279c811c6811dee8f6dc6f820d4343b9078099"
+        },
+        {
+          "bytes": 3019,
+          "path": "batches/vm-1024/5/sample.json",
+          "sha256": "a40559b041c6707f8b100271b1d15e70c0676e8b2ebc715613070ce8e20c3038"
+        }
+      ],
+      "doubling_ratio": 1.9313568042580032,
+      "median_seconds": 0.014963828571428571,
+      "optimization": null,
+      "passed": true,
+      "records_per_workload": 1024,
+      "resident_increment_upper_bytes": 13996032,
+      "seconds_per_workload": [
+        0.015167674916666667,
+        0.014823439857142856,
+        0.015036319571428572,
+        0.014800928000000001,
+        0.014963828571428571
+      ]
+    },
+    {
+      "backend": "native-o0",
+      "batches": [
+        {
+          "bytes": 2271,
+          "path": "batches/native-o0-256/1/sample.json",
+          "sha256": "145deefaed4d8c8e504a4a05bbc02b4256bdc5c95e18f2eb639fca941dd3be3a"
+        },
+        {
+          "bytes": 2272,
+          "path": "batches/native-o0-256/2/sample.json",
+          "sha256": "65b4570b5ff4be6f2adb9b83cb5181a4b758e60836b9b9921dcb932ed611b6b5"
+        },
+        {
+          "bytes": 2270,
+          "path": "batches/native-o0-256/3/sample.json",
+          "sha256": "ae7afa7aaa90757afceb9f2f415ba1b097e4a6d636012c80fbd10b1676609cc5"
+        },
+        {
+          "bytes": 2272,
+          "path": "batches/native-o0-256/4/sample.json",
+          "sha256": "2cbdc1a603d24301bbe0b6d5a949a38ff8ce012acbc442ac000c59d4d575ed44"
+        },
+        {
+          "bytes": 2272,
+          "path": "batches/native-o0-256/5/sample.json",
+          "sha256": "7704d3e9e42bb3e1601f833f4155225efd97bf7f41fdc8830c184b2a23fc4b13"
+        }
+      ],
+      "doubling_ratio": null,
+      "median_seconds": 0.001291449,
+      "optimization": 0,
+      "passed": true,
+      "records_per_workload": 256,
+      "resident_increment_upper_bytes": 1044480,
+      "seconds_per_workload": [
+        0.0012944757750000002,
+        0.00128518635,
+        0.001291449,
+        0.00129825615,
+        0.0012870587375
+      ]
+    },
+    {
+      "backend": "native-o0",
+      "batches": [
+        {
+          "bytes": 2272,
+          "path": "batches/native-o0-512/1/sample.json",
+          "sha256": "d3b1b9177baff470267fdbc68eed26bf537fd0e5b3011ea1abfccd126af5a3ec"
+        },
+        {
+          "bytes": 2272,
+          "path": "batches/native-o0-512/2/sample.json",
+          "sha256": "919dcc3494c78f402b5ccbc5c84b3f76f5b8d8a331ba4a24c2e603ee1d72b653"
+        },
+        {
+          "bytes": 2272,
+          "path": "batches/native-o0-512/3/sample.json",
+          "sha256": "344425a3e6f183fd5466d059e2de0e62b22b396ea05a825fc865ca57adf05c10"
+        },
+        {
+          "bytes": 2272,
+          "path": "batches/native-o0-512/4/sample.json",
+          "sha256": "aa37bf5f9e574289c0f4ee537083ae860415aacf7e8c4e049d415722d3c2cb57"
+        },
+        {
+          "bytes": 2272,
+          "path": "batches/native-o0-512/5/sample.json",
+          "sha256": "dc43f5ed4415e9d0f1a52f45592934ae52b70921589e1421f8316bec748c69a3"
+        }
+      ],
+      "doubling_ratio": 1.9888779644673025,
+      "median_seconds": 0.0025685344583333334,
+      "optimization": 0,
+      "passed": true,
+      "records_per_workload": 512,
+      "resident_increment_upper_bytes": 1097728,
+      "seconds_per_workload": [
+        0.002637454020833333,
+        0.0025685344583333334,
+        0.0025355957916666665,
+        0.0025240644583333334,
+        0.002726958229166667
+      ]
+    },
+    {
+      "backend": "native-o0",
+      "batches": [
+        {
+          "bytes": 2277,
+          "path": "batches/native-o0-1024/1/sample.json",
+          "sha256": "39769dab1e99189f755387204f7307188b4805de8a558255b4e7dfa07eee1067"
+        },
+        {
+          "bytes": 2277,
+          "path": "batches/native-o0-1024/2/sample.json",
+          "sha256": "c67551e769c1c1e96a81018288a2607c1c5bc278fdac5c667126d304aaaedda5"
+        },
+        {
+          "bytes": 2276,
+          "path": "batches/native-o0-1024/3/sample.json",
+          "sha256": "59b808893e22a4b9052f34e8284ee565a2a839feba34e7b06219a6bf64a8eaa7"
+        },
+        {
+          "bytes": 2276,
+          "path": "batches/native-o0-1024/4/sample.json",
+          "sha256": "e966b6aa8ee2c862a50e6e12b2b9f5b5db0de4d8668925d06d373ed4b8ee57c4"
+        },
+        {
+          "bytes": 2276,
+          "path": "batches/native-o0-1024/5/sample.json",
+          "sha256": "2d4c2e2e1c45abe8af227b010f4696a857f1dd56640333f651e77f61ba0919e2"
+        }
+      ],
+      "doubling_ratio": 1.9913570687772388,
+      "median_seconds": 0.00511486925,
+      "optimization": 0,
+      "passed": true,
+      "records_per_workload": 1024,
+      "resident_increment_upper_bytes": 1097728,
+      "seconds_per_workload": [
+        0.00518472828125,
+        0.0051081981875,
+        0.00511486925,
+        0.00508720840625,
+        0.00532081203125
+      ]
+    },
+    {
+      "backend": "native-o3",
+      "batches": [
+        {
+          "bytes": 2272,
+          "path": "batches/native-o3-256/1/sample.json",
+          "sha256": "b4722d035a125225e8a1885a67d68990333feffd4864bb303cf561df4f65e857"
+        },
+        {
+          "bytes": 2272,
+          "path": "batches/native-o3-256/2/sample.json",
+          "sha256": "2606ccf4ef42548a1663bcb09821164a6f8417d209280dc13479a98ecee71c1e"
+        },
+        {
+          "bytes": 2566,
+          "path": "batches/native-o3-256/3/sample.json",
+          "sha256": "487a84e4184df08cd35b51710826ab35f7fcfcf686196794d8a257dbda7877f7"
+        },
+        {
+          "bytes": 2271,
+          "path": "batches/native-o3-256/4/sample.json",
+          "sha256": "ee7c064baa5f85d9523606bca20b15b1457d663eb248e0d4201fbed72ddd9ca6"
+        },
+        {
+          "bytes": 2272,
+          "path": "batches/native-o3-256/5/sample.json",
+          "sha256": "eddd2df45e48433272d6c1a42b77ca6b22b5e6fa3514e5124d2c38533048da97"
+        }
+      ],
+      "doubling_ratio": null,
+      "median_seconds": 0.0012920026125,
+      "optimization": 3,
+      "passed": true,
+      "records_per_workload": 256,
+      "resident_increment_upper_bytes": 1073152,
+      "seconds_per_workload": [
+        0.0012920026125,
+        0.0012651626750000001,
+        0.0013365749375,
+        0.0013735865875,
+        0.0012628473625000002
+      ]
+    },
+    {
+      "backend": "native-o3",
+      "batches": [
+        {
+          "bytes": 2271,
+          "path": "batches/native-o3-512/1/sample.json",
+          "sha256": "9a28189acadcc82e3602b4d32e2388bf248d375f177eba8a7c2814be329b2d35"
+        },
+        {
+          "bytes": 2272,
+          "path": "batches/native-o3-512/2/sample.json",
+          "sha256": "b1e3a9209eb89eb6d8330d3cae4632dc75e835eab3604bc6043612ab9c32a36c"
+        },
+        {
+          "bytes": 2271,
+          "path": "batches/native-o3-512/3/sample.json",
+          "sha256": "7f33678dd14901569b9a762b2e3016efa355f38f78c98881d97d4a929c6058e8"
+        },
+        {
+          "bytes": 2271,
+          "path": "batches/native-o3-512/4/sample.json",
+          "sha256": "4bf51da8fbf0d5f3801232bdfd82b869098f190949da713680cbd4e511250942"
+        },
+        {
+          "bytes": 2272,
+          "path": "batches/native-o3-512/5/sample.json",
+          "sha256": "cc106d8c039305d02b6dd4495eae91c63653bb0a670364b17451aaabc8e00c12"
+        }
+      ],
+      "doubling_ratio": 1.9659150295771302,
+      "median_seconds": 0.0025399673541666667,
+      "optimization": 3,
+      "passed": true,
+      "records_per_workload": 512,
+      "resident_increment_upper_bytes": 1048576,
+      "seconds_per_workload": [
+        0.002620519208333333,
+        0.0025106319375,
+        0.0025399673541666667,
+        0.0026178327291666668,
+        0.0024777255833333335
+      ]
+    },
+    {
+      "backend": "native-o3",
+      "batches": [
+        {
+          "bytes": 2277,
+          "path": "batches/native-o3-1024/1/sample.json",
+          "sha256": "915e2d360431d9aa470e6ef39ec887a076c6fe531eb1db1a03850b0f2be670d9"
+        },
+        {
+          "bytes": 2276,
+          "path": "batches/native-o3-1024/2/sample.json",
+          "sha256": "8575b908649f7b6796cac15e1896a173288b7e0b07f8f5db97a130de1c96fded"
+        },
+        {
+          "bytes": 2276,
+          "path": "batches/native-o3-1024/3/sample.json",
+          "sha256": "8fe69ba23f16fa4e4cd08c2a6289ffd6f18ea0d556d4a0fad0e65dc172221f14"
+        },
+        {
+          "bytes": 2277,
+          "path": "batches/native-o3-1024/4/sample.json",
+          "sha256": "3c52b97667614fba6dfd5727e150f1bec7f75a7bf7a3bd457f45d2f4fe9ba396"
+        },
+        {
+          "bytes": 2277,
+          "path": "batches/native-o3-1024/5/sample.json",
+          "sha256": "5be7a2e3326f6458b79441fc6de329289ebbbbae97ceb2d40c0171325f3a6614"
+        }
+      ],
+      "doubling_ratio": 2.018285561462228,
+      "median_seconds": 0.0051263794375,
+      "optimization": 3,
+      "passed": true,
+      "records_per_workload": 1024,
+      "resident_increment_upper_bytes": 1032192,
+      "seconds_per_workload": [
+        0.00503548721875,
+        0.0051263794375,
+        0.0051552003125,
+        0.0051437436875,
+        0.00512077846875
+      ]
+    }
+  ],
+  "runtime_unchanged": true,
+  "schema": 1,
+  "stdlib_interface": 1,
+  "target": "x86_64-unknown-linux-gnu"
+}

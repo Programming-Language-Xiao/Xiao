@@ -12,7 +12,7 @@ on:
       - "tools/gates/b1-probe-guards.ps1"
       - "tools/gates/controlled-cargo.py"
       - "tools/gates/b2-a6-selection.py"
-      - "tools/gates/b3-log-tutorial.py"
+      - "tools/gates/b3-log-*.py"
       - "stdlib/**"
       - ".gitattributes"
   pull_request:
@@ -26,7 +26,7 @@ on:
       - "tools/gates/b1-probe-guards.ps1"
       - "tools/gates/controlled-cargo.py"
       - "tools/gates/b2-a6-selection.py"
-      - "tools/gates/b3-log-tutorial.py"
+      - "tools/gates/b3-log-*.py"
       - "stdlib/**"
       - ".gitattributes"
   workflow_dispatch:
@@ -206,7 +206,7 @@ jobs:
             os: macos-15
             target: aarch64-apple-darwin
     runs-on: ${{ matrix.os }}
-    timeout-minutes: ${{ github.event_name == 'workflow_dispatch' && inputs.b1_f10 && 60 || github.event_name == 'workflow_dispatch' && inputs.b2_a_perf && 40 || 30 }}
+    timeout-minutes: ${{ github.event_name == 'workflow_dispatch' && inputs.b1_f10 && 60 || github.event_name == 'workflow_dispatch' && inputs.b2_a_perf && 50 || 40 }}
     defaults:
       run:
         shell: pwsh
@@ -269,6 +269,10 @@ jobs:
           $env:XIAO_STRIP = "$llvmBin/llvm-strip.exe"
           $env:XIAO_TARGET_TRIPLE = ((& rustc -vV | Select-String '^host:').ToString().Split(':', 2)[1]).Trim()
           if ($LASTEXITCODE -ne 0) { throw 'rustc host probe failed' }
+          $linkerBin >> $env:GITHUB_PATH
+          foreach ($name in @('INCLUDE', 'LIB', 'LIBPATH', 'XIAO_CLANG', 'XIAO_LLVM_AS', 'XIAO_LLC')) {
+            "$name=$([Environment]::GetEnvironmentVariable($name))" >> $env:GITHUB_ENV
+          }
           cargo build --manifest-path core/rust/Cargo.toml --release -p xiao-runtime
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           # 固定时钟教程与配额对照使用独立 test-failpoints Runtime，不替换发布档。
@@ -372,6 +376,7 @@ jobs:
           export XIAO_TARGET_TRIPLE="$(rustc -vV | sed -n 's/^host: //p')"
           test -n "$XIAO_TARGET_TRIPLE"
           test -x "$XIAO_STRIP"
+          printf '%s\n' "XIAO_CLANG=$XIAO_CLANG" "XIAO_LLVM_AS=$XIAO_LLVM_AS" "XIAO_LLC=$XIAO_LLC" >> "$GITHUB_ENV"
           cargo build --manifest-path core/rust/Cargo.toml --release -p xiao-runtime
           # 固定时钟教程与配额对照使用独立 test-failpoints Runtime，不替换发布档。
           cargo build --manifest-path core/rust/Cargo.toml --release -p xiao-runtime --features test-failpoints --target-dir core/rust/target/fixed
@@ -451,6 +456,7 @@ jobs:
           test -x "$XIAO_LLVM_AS"
           test -x "$XIAO_LLC"
           test -x "$XIAO_STRIP"
+          printf '%s\n' "XIAO_CLANG=$XIAO_CLANG" "XIAO_LLVM_AS=$XIAO_LLVM_AS" "XIAO_LLC=$XIAO_LLC" >> "$GITHUB_ENV"
           cargo build --manifest-path core/rust/Cargo.toml --release -p xiao-runtime
           # 固定时钟教程与配额对照使用独立 test-failpoints Runtime，不替换发布档。
           cargo build --manifest-path core/rust/Cargo.toml --release -p xiao-runtime --features test-failpoints --target-dir core/rust/target/fixed
@@ -530,6 +536,42 @@ jobs:
           name: b3-5d-log-${{ matrix.name }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/b3-5d-log.tar.gz
           if-no-files-found: warn
+
+      - name: Run and audit B3-5E release log performance
+        if: always() && !cancelled()
+        env:
+          XIAO_B3_LOG_TARGET: ${{ matrix.target }}
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $false
+          $bundle = Join-Path $env:RUNNER_TEMP "b3-5e-log-perf-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+          New-Item -ItemType Directory -Path $bundle | Out-Null
+          @{
+            GITHUB_RUN_ID = $env:GITHUB_RUN_ID
+            GITHUB_RUN_ATTEMPT = $env:GITHUB_RUN_ATTEMPT
+            GITHUB_SHA = $env:GITHUB_SHA
+            GITHUB_JOB = $env:GITHUB_JOB
+            RUNNER_OS = $env:RUNNER_OS
+          } | ConvertTo-Json | Set-Content "$bundle/ci.json"
+          $samples = Join-Path $bundle 'performance'
+          python -B -X utf8 tools/gates/b3-log-performance.py --target $env:XIAO_B3_LOG_TARGET --output-dir $samples 1> "$bundle/runner.stdout.log" 2> "$bundle/runner.stderr.log"
+          $runExit = $LASTEXITCODE
+          python -B -X utf8 tools/gates/b3-log-audit.py --platform $samples --expect-target $env:XIAO_B3_LOG_TARGET 1> "$bundle/audit.stdout.json" 2> "$bundle/audit.stderr.log"
+          $auditExit = $LASTEXITCODE
+          @{ sampling = $runExit; audit = $auditExit } | ConvertTo-Json | Set-Content "$bundle/exits.json"
+          Get-Content "$bundle/runner.stdout.log", "$bundle/runner.stderr.log", "$bundle/audit.stderr.log"
+          tar -czf "$bundle.tar.gz" -C $bundle .
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ($runExit -ne 0) { exit $runExit }
+          exit $auditExit
+
+      - name: Upload B3-5E release log performance evidence
+        if: always() && !cancelled()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: b3-5e-log-perf-${{ matrix.name }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/b3-5e-log-perf-${{ github.run_id }}-${{ github.run_attempt }}.tar.gz
+          if-no-files-found: error
+          compression-level: 0
 
       - name: Upload B2-A6 native measurements
         if: always() && github.event_name == 'workflow_dispatch' && inputs.b2_a_perf

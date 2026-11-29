@@ -1,0 +1,81 @@
+param([Parameter(Mandatory)][string]$Evidence, [switch]$DocsOnly)
+
+$ErrorActionPreference = 'Stop'
+$PSNativeCommandUseErrorActionPreference = $false
+$repo = 'D:\project\Xiao\Xiao'
+$cargoRoot = Join-Path $repo 'core/rust'
+$output = [IO.Path]::GetFullPath($Evidence)
+if (Test-Path -LiteralPath $output) { throw "证据目录已存在 $output" }
+New-Item -ItemType Directory -Path $output | Out-Null
+
+$vcvars = 'C:\Program Files\Microsoft Visual Studio\18\Community\VC\Auxiliary\Build\vcvars64.bat'
+$vcCommand = '"' + $vcvars + '" >nul && set'
+$setup = & cmd.exe /d /s /c $vcCommand
+if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+foreach ($line in $setup) {
+    $separator = $line.IndexOf('=')
+    if ($separator -gt 0) { [Environment]::SetEnvironmentVariable($line.Substring(0,$separator), $line.Substring($separator + 1)) }
+}
+$linkerBin = Join-Path $env:VCToolsInstallDir 'bin/Hostx64/x64'
+$env:PATH = "$linkerBin;$env:PATH"
+$env:CARGO_TARGET_DIR = Join-Path $repo 'core/rust/target'
+$env:CARGO_PROFILE_TEST_OPT_LEVEL = '1'
+$env:CARGO_PROFILE_TEST_DEBUG = '0'
+$env:CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER = Join-Path $linkerBin 'link.exe'
+$env:CARGO_TERM_COLOR = 'never'
+$results = [ordered]@{}
+
+function Receipt([string]$Name, [string[]]$Command, [string]$Cwd) {
+    $stdout = Join-Path $output "$Name.stdout.log"
+    $stderr = Join-Path $output "$Name.stderr.log"
+    $exe = $Command[0]
+    $arguments = $Command[1..($Command.Length - 1)]
+    $start = [DateTimeOffset]::UtcNow
+    Push-Location $Cwd
+    try {
+        & $exe @arguments 1> $stdout 2> $stderr
+        $status = $LASTEXITCODE
+    } finally { Pop-Location }
+    $receipt = [ordered]@{
+        argv = $Command
+        cwd = $Cwd
+        shell = "PowerShell $($PSVersionTable.PSVersion)"
+        started_utc = $start.ToString('o')
+        elapsed_seconds = ([DateTimeOffset]::UtcNow - $start).TotalSeconds
+        exit = $status
+        environment = @{
+            CARGO_TARGET_DIR = $env:CARGO_TARGET_DIR
+            CARGO_PROFILE_TEST_OPT_LEVEL = $env:CARGO_PROFILE_TEST_OPT_LEVEL
+            CARGO_PROFILE_TEST_DEBUG = $env:CARGO_PROFILE_TEST_DEBUG
+            CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER = $env:CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER
+            XIAO_RUST_DOC_ADAPTER = $env:XIAO_RUST_DOC_ADAPTER
+        }
+    }
+    foreach ($stream in @('stdout', 'stderr')) {
+        $file = Get-Item -LiteralPath (Join-Path $output "$Name.$stream.log")
+        $receipt[$stream] = @{
+            path = $file.Name
+            bytes = $file.Length
+            sha256 = (Get-FileHash -Algorithm SHA256 -LiteralPath $file.FullName).Hash.ToLowerInvariant()
+        }
+    }
+    $receipt | ConvertTo-Json -Depth 5 | Set-Content -Encoding utf8 (Join-Path $output "$Name.json")
+    $results[$Name] = $status
+    Write-Output "$Name $status"
+}
+
+if (-not $DocsOnly) {
+    Receipt 'test' @('cargo','test','--locked','--workspace') $cargoRoot
+    Receipt 'clippy' @('cargo','clippy','--workspace','--all-targets','--','-D','warnings') $cargoRoot
+    Receipt 'fmt' @('cargo','fmt','--check') $cargoRoot
+    Receipt 'workflow' @('actionlint','-shellcheck=','-pyflakes=','.github/workflows/maintenance-regression.yml','.github/workflows/workspace-gates.yml') $repo
+    Receipt 'doc-adapter' @('cargo','build','--locked','-p','xiao-doc-coverage-rust','--bin','xiao-doc-coverage-rust') $cargoRoot
+}
+$env:XIAO_RUST_DOC_ADAPTER = Join-Path $env:CARGO_TARGET_DIR 'debug/xiao-doc-coverage-rust.exe'
+Receipt 'docs' @('bun','tools/repo-check/src/cli.ts','docs') $repo
+Receipt 'layout' @('bun','tools/repo-check/src/cli.ts','layout') $repo
+Receipt 'coverage' @('bun','run','check:coverage') $repo
+Receipt 'diff-check' @('cmd.exe','/d','/c','git','diff','--check') $repo
+$results | ConvertTo-Json | Set-Content -Encoding utf8 (Join-Path $output 'exits.json')
+if ($results.Values | Where-Object { $_ -ne 0 }) { exit 1 }
+exit 0

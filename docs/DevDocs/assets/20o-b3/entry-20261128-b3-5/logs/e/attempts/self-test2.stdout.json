@@ -1,0 +1,50 @@
+{
+  "status": "self_test_ok",
+  "cases": [
+    {
+      "case": "missing-2-o0 单缺位被放行",
+      "exit": 10,
+      "detail": "D 批单缺位被放行或运行权限不符 missing-2-o0"
+    },
+    {
+      "case": "missing-32-o3 单缺位被放行",
+      "exit": 10,
+      "detail": "D 批单缺位被放行或运行权限不符 missing-32-o3"
+    },
+    {
+      "case": "黄金替换",
+      "exit": 11,
+      "detail": "教程黄金字节摘要不符"
+    },
+    {
+      "case": "原生产物替换",
+      "exit": 11,
+      "detail": "D 批 binary 摘要不符 std-o0"
+    },
+    {
+      "case": "O0/O3 调换",
+      "exit": 12,
+      "detail": "D 批实际产物 O0/O3 调换 std-o0"
+    },
+    {
+      "case": "重复产物",
+      "exit": 13,
+      "detail": "内容或位置重复 原生矩阵"
+    },
+    {
+      "case": "错误 map",
+      "exit": 14,
+      "detail": "PE 与 map 时间戳、基址或区段不符 std-o0"
+    },
+    {
+      "case": "CI attempt 遗漏",
+      "exit": 15,
+      "detail": "CI run 缺历史 attempt 或重复"
+    },
+    {
+      "case": "缺平台误报",
+      "exit": 16,
+      "detail": "缺三平台成功的正式五批回执"
+    }
+  ]
+}

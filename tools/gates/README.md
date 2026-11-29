@@ -42,3 +42,21 @@ A6增加默认关闭的手动输入`b2_a_perf`，与`b1_f10`互斥；两个开�
 默认20分钟及B1 F10的60分钟保持原值。测量前执行资源8项和协议3项，随后继续原有门禁。
 VM使用release，三平台原生分别记录O0/O3，逐批原始样本随报告上传，名称包含运行号和尝试号。
 函数10秒/2秒、64MiB与翻倍比3/5不变，旧721条F10不在A6模式运行。
+
+## B3-5E 日志性能
+
+在仓库根目录设置 `XIAO_CLANG`、`XIAO_LLVM_AS` 和 `XIAO_LLC` 后，使用以下入口生成和复核一端的五批证据。
+原生工具须匹配本机目标。Windows 使用 PowerShell 和 MSVC 开发环境。输出目录须为新目录。
+
+```powershell
+python -B -X utf8 tools/gates/b3-log-audit.py --self-test
+python -B -X utf8 tools/gates/b3-log-performance.py --target x86_64-pc-windows-msvc --output-dir <new-directory>
+python -B -X utf8 tools/gates/b3-log-audit.py --platform <directory>
+```
+
+两条入口同时加 `--probe` 可验证九个组合各自的一次预热。
+正式采样保留原始 stdout、stderr、五批时长与驻留数据、Cargo 发布 Runtime 的两份原件、原生 IR、
+可执行文件和链接 map。CI 在三端上传 `b3-5e-log-perf-<OS>-<run>-<attempt>`。
+复核三端 CI 时，将每次产物的 tar 内容解包到同名目录，用 `--ci-run` 指定当前 `gh run view` JSON，
+用 `--prior-run` 逐次提供此前尝试的 JSON，用 `--ci-artifacts` 指定包含这些同名目录的父目录。
+[B3-5 实施规划](../../docs/DevDocs/20o-b3-5-log-implementation-plan.md)
