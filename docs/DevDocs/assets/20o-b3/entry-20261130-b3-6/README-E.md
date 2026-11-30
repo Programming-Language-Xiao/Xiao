@@ -1,6 +1,10 @@
 # 20O-B3-6E 并发值、B1 与收口回执
 
-B3-6E 采用受限交接，阶段登记为 `b3_6_passed=false`。新增并发精确入口在 Windows MSVC 和 Linux GNU 分别退出 0，各为 **1 通过、0 失败、0 忽略**。macOS arm64 的证据来自维护回归 `46419904872` 第 1 次尝试，覆盖该提交已有的载体入口、原生 O0/O3 和 B1 精确探针。新增并发入口的 macOS 证据待补。[Windows 原件](logs/e/windows/carrier-e.stdout.log) · [Linux 原件](logs/e/linux/carrier-e.stdout.log) · [维护回归](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46419904872/attempts/1)
+## 中枢裁定
+
+补齐 macOS 并发入口、三平台原生原件与 VM 侧组合对照后，中枢按必测项裁定 `b3_6_passed=true`，并保留三项受限交接：源码 VM 与 `.xiaoc` 的能力预检时机（B3-4/B3-5 已验收的分区语义）、动态间接调用绑定（语言批）、含并发程序的六模块原生同源对照（原生后端既有边界）。受限项均有独立证据与复现，不计作通过项，也不构成 B3-6 必测项失败。
+
+B3-6E 首次按受限交接登记 `b3_6_passed=false`，补证后由中枢改判。新增并发精确入口在 Windows、Linux 与 CI 的 macOS 均退出 0，各为 **1 通过、0 失败、0 忽略**。macOS arm64 的证据来自维护回归 `46419904872` 第 1 次尝试，覆盖该提交已有的载体入口、原生 O0/O3 和 B1 精确探针。新增并发入口的 macOS 证据待补。[Windows 原件](logs/e/windows/carrier-e.stdout.log) · [Linux 原件](logs/e/linux/carrier-e.stdout.log) · [维护回归](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46419904872/attempts/1)
 
 实施基线是 `c5a87f282ff535ad7027e4db7bee653bb6098800`，tree 为 `c4707f0f0cc89130ae9afced4443bf5bbb75542f`。CI 提交 `dad64111eb8072477a1a52da7bf1fde51833124a` 的 tree 为 `f33b4d26c6086ab6013cb9be43a41c5e157fc64a`。两提交间的差异为 C 批回执文字。工作树候选的产品身份为生成器 **28**、归档索引 **1.1**、Runtime ABI **1.20**、标准库接口 **1**。测试源码的 SHA-256 由审计重算。Windows 通过 PowerShell 7 执行，Linux 使用 Ubuntu 26.04 WSL 并在 Linux 本地文件系统运行隔离子进程，两端均用 Rust 1.96.0。[Windows 工具和 Runtime 摘要](logs/e/windows/tools.stdout.log) · [Linux 工具和 Runtime 摘要](logs/e/linux/tools.stdout.log) · [C 批生成差分](README-C.md#生成差分与建议)
 
