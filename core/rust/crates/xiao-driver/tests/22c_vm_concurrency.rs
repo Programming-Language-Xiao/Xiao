@@ -634,7 +634,19 @@ join(release)
             _ => None,
         })
         .collect::<Vec<_>>();
-    assert_eq!(released, expected_cleanup, "transfer={transfer:?}");
+    let all_releases = result
+        .events
+        .iter()
+        .enumerate()
+        .filter_map(|(index, event)| match event {
+            VmEvent::BoundaryCopyReleased { value } => Some((index, *value)),
+            _ => None,
+        })
+        .collect::<Vec<_>>();
+    assert_eq!(
+        released, expected_cleanup,
+        "transfer={transfer:?} all_releases={all_releases:?}"
+    );
 }
 
 /// 验证锁等待和已完成句柄取消仍遵循 027 语义。
