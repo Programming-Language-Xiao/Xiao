@@ -1,0 +1,299 @@
+   Compiling unicode-ident v1.0.24
+   Compiling quote v1.0.47
+   Compiling proc-macro2 v1.0.107
+   Compiling serde_core v1.0.229
+   Compiling serde v1.0.229
+   Compiling itoa v1.0.18
+   Compiling zmij v1.0.23
+   Compiling memchr v2.8.3
+   Compiling cfg-if v1.0.5
+   Compiling serde_json v1.0.151
+   Compiling version_check v0.9.5
+   Compiling syn v3.0.5
+   Compiling generic-array v0.14.7
+   Compiling typenum v1.20.1
+   Compiling xiao-runtime-abi v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-runtime-abi)
+   Compiling cpufeatures v0.2.17
+   Compiling xiao-source v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-source)
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling digest v0.10.7
+   Compiling sha2 v0.10.9
+   Compiling getrandom v0.2.17
+   Compiling shlex v2.0.1
+   Compiling find-msvc-tools v0.1.14
+   Compiling serde_derive v1.0.229
+   Compiling zeroize v1.9.0
+   Compiling rustls-pki-types v1.15.1
+   Compiling untrusted v0.9.0
+   Compiling cc v1.5.1
+   Compiling autocfg v1.5.1
+   Compiling httparse v1.10.1
+   Compiling rustls v0.23.45
+   Compiling log v0.4.34
+   Compiling bytes v1.12.1
+   Compiling base64 v0.23.1
+   Compiling ring v0.17.14
+   Compiling http v1.5.0
+   Compiling subtle v2.6.1
+   Compiling once_cell v1.21.4
+   Compiling num-traits v0.2.19
+   Compiling ureq-proto v0.6.4
+   Compiling webpki-roots v1.0.9
+   Compiling filetime v0.2.29
+   Compiling percent-encoding v2.3.2
+   Compiling utf8-zero v0.8.1
+   Compiling xiao-i18n v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-i18n)
+   Compiling xiao-intrinsics v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-intrinsics)
+   Compiling xiao-standard-library v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-standard-library)
+   Compiling xiao-lock v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-lock)
+   Compiling xiao-diagnostics v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-diagnostics)
+   Compiling xiao-syntax v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-syntax)
+   Compiling tar v0.4.46
+   Compiling xiao-types v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-types)
+   Compiling xiao-modules v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-modules)
+   Compiling xiao-config v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-config)
+   Compiling rustls-webpki v0.103.15
+   Compiling xiao-lifetime v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-lifetime)
+   Compiling libm v0.2.16
+   Compiling xiao-ir v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-ir)
+   Compiling num-integer v0.1.47
+   Compiling bigdecimal v0.4.11
+   Compiling libc v0.2.189
+   Compiling num-bigint v0.4.8
+   Compiling ureq v3.4.2
+   Compiling xiao-optimizer v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-optimizer)
+   Compiling xiao-codegen-llvm v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-codegen-llvm)
+   Compiling windows_x86_64_msvc v0.52.6
+   Compiling xiao-bytecode v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-bytecode)
+   Compiling xiao-runtime v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-runtime)
+   Compiling xiao-package v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-package)
+   Compiling windows-targets v0.52.6
+   Compiling windows-sys v0.52.0
+   Compiling crc32fast v1.5.2
+   Compiling adler2 v2.0.1
+   Compiling simd-adler32 v0.3.10
+   Compiling miniz_oxide v0.9.1
+   Compiling xiao-artifacts v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-artifacts)
+   Compiling flate2 v1.1.10
+   Compiling xiao-platform v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-platform)
+   Compiling syn v2.0.119
+   Compiling xiao-vm v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-vm)
+   Compiling xiao-xar v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-xar)
+   Compiling xiao-driver v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-driver)
+   Compiling xiao-doc-coverage-rust v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-doc-coverage-rust)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2m 51s
+     Running unittests src\lib.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\xiao_artifacts-88e53382a7fb35a1.exe)
+     Running unittests src\lib.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\xiao_bytecode-53e4d756ea38aef5.exe)
+     Running unittests src\bin\xiaoc-check.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\xiaoc_check-df1f32187bb47499.exe)
+     Running tests\b0_a_api.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\b0_a_api-d857bf9cef51165c.exe)
+     Running tests\b4_cmath_tac.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\b4_cmath_tac-ea2af6e7bc5db3f5.exe)
+     Running tests\fuzz_xiaoc.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\fuzz_xiaoc-21cfb52e242e0ff1.exe)
+     Running tests\r2_tac.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\r2_tac-b690f68b681fa413.exe)
+     Running unittests src\lib.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\xiao_codegen_llvm-437a09f16945730a.exe)
+     Running tests\15e_ci_gated.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\15e_ci_gated-1228af7087dcc0bf.exe)
+     Running tests\n0_a.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\n0_a-ab266469f8ef6001.exe)
+     Running tests\n0_b_dynamic.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\n0_b_dynamic-2e17b740728be5e8.exe)
+     Running tests\n0_c_errors.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\n0_c_errors-6687fddc957f63c5.exe)
+     Running tests\stdlib_bindings.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\stdlib_bindings-f9a55926865e6380.exe)
+     Running unittests src\lib.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\xiao_config-70a9c597e18e88da.exe)
+     Running tests\d05_config.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\d05_config-5bf5471672257286.exe)
+     Running tests\spec_snapshots.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\spec_snapshots-6465a0d3add8bc95.exe)
+     Running unittests src\lib.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\xiao_diagnostics-40b4235178321df9.exe)
+     Running unittests src\bin\xiao-diagnostics.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\xiao_diagnostics-f27a35a085806a31.exe)
+     Running unittests src\lib.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\xiao_doc_coverage_rust-06fab04f4c9392a0.exe)
+     Running unittests src\main.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\xiao_doc_coverage_rust-120b485c6f29afbe.exe)
+     Running unittests src\lib.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\xiao_driver-1007223dbaf4ccd1.exe)
+     Running unittests src\protocol_main.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\xiao_core-ce98b76372660765.exe)
+     Running tests\18b_build_archive.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\18b_build_archive-d9d9df2b56bd4ddf.exe)
+     Running tests\20c_first_modules.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\20c_first_modules-e7be6e419e51c880.exe)
+     Running tests\20d_first_api.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\20d_first_api-624189a0278c3818.exe)
+     Running tests\20d_process_api.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\20d_process_api-221e1c3d6549eb26.exe)
+     Running tests\20e_archive_wiring.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\20e_archive_wiring-fd4e35fdee2050e0.exe)
+     Running tests\20f_container_parameters.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\20f_container_parameters-f13b74a75f1143a1.exe)
+     Running tests\20g_set_mutation.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\20g_set_mutation-4951dc7f011cdd52.exe)
+     Running tests\20h_set_methods.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\20h_set_methods-ecc7eda6ad1bce7b.exe)
+     Running tests\20i_indexing_and_text.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\20i_indexing_and_text-7ce9b5c48a3eea2f.exe)
+     Running tests\20j_dynamic_dict_keys.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\20j_dynamic_dict_keys-c9e067f4e20ab6be.exe)
+     Running tests\20k_dict_write.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\20k_dict_write-1b6c510f9b2a2ad3.exe)
+     Running tests\20l_dict_methods.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\20l_dict_methods-5b676d5136c9139d.exe)
+     Running tests\20m_text_and_path.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\20m_text_and_path-4aa45040fadb4143.exe)
+     Running tests\20o_b1_imp_contract.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\20o_b1_imp_contract-0e82207d0d888304.exe)
+     Running tests\20o_b1_imp_resources.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\20o_b1_imp_resources-c3a74457ed472063.exe)
+     Running tests\20o_b1_imp_vm_performance.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\20o_b1_imp_vm_performance-b4842c315e11c512.exe)
+     Running tests\20o_b1_probe.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\20o_b1_probe-f34bb1472ad25927.exe)
+     Running tests\20o_b2_a1_identity.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\20o_b2_a1_identity-c6bec586f3037a0d.exe)
+     Running tests\20o_b2_a_contract.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\20o_b2_a_contract-5ccb5c8f0f4feb73.exe)
+     Running tests\20o_b2_a_performance_protocol.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\20o_b2_a_performance_protocol-73eda0e423e230b2.exe)
+     Running tests\20o_b2_a_resources.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\20o_b2_a_resources-5b743feb32c9ef01.exe)
+     Running tests\20o_b2_b2_divide.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\20o_b2_b2_divide-f5565e490d8ba261.exe)
+     Running tests\20o_b2_b3_wrapper.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\20o_b2_b3_wrapper-4eaaef9c4a5016f8.exe)
+     Running tests\20o_b2_b4_cmath_boundary.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\20o_b2_b4_cmath_boundary-f108bd5ac5191ba2.exe)
+     Running tests\20o_b2_b4_cmath_library.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\20o_b2_b4_cmath_library-25990b1009f6a3f3.exe)
+     Running tests\20o_b2_b4_cmath_llvm.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\20o_b2_b4_cmath_llvm-5dfa0f78a9bec74f.exe)
+     Running tests\20o_b2_b4_cmath_vm.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\20o_b2_b4_cmath_vm-70e17b12fb9a9884.exe)
+     Running tests\20o_b2_b4_frontend.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\20o_b2_b4_frontend-8ffcffdee532aa03.exe)
+     Running tests\20o_b2_b4_numeric_range_routing.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\20o_b2_b4_numeric_range_routing-fc8ac7a719163c2b.exe)
+     Running tests\20o_b2_b5_versions.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\20o_b2_b5_versions-e474c63649f6b91a.exe)
+     Running tests\20o_b2_b6_resources.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\20o_b2_b6_resources-59e21f5e6d6081fd.exe)
+     Running tests\20o_b3_args_cli.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\20o_b3_args_cli-b239da52c54b8002.exe)
+     Running tests\20o_b3_args_tutorial.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\20o_b3_args_tutorial-7fdb315a621aff9f.exe)
+     Running tests\20o_b3_carrier.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\20o_b3_carrier-9ecf1b0a61b7d007.exe)
+     Running tests\20o_b3_cli_tutorial.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\20o_b3_cli_tutorial-962a3c021fdf5487.exe)
+     Running tests\20o_b3_env.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\20o_b3_env-97f9a63a70c34f36.exe)
+     Running tests\20o_b3_env_tutorial.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\20o_b3_env_tutorial-c6523b32752f6479.exe)
+     Running tests\20o_b3_fs_tutorial.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\20o_b3_fs_tutorial-a673faf3624c2971.exe)
+     Running tests\20o_b3_log_native.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\20o_b3_log_native-92e8ef25422a7f25.exe)
+     Running tests\20o_b3_log_tutorial.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\20o_b3_log_tutorial-7c872328e862b46f.exe)
+     Running tests\20o_b3_log_vm.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\20o_b3_log_vm-8b993511703a71d0.exe)
+     Running tests\20o_b3_time_tutorial.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\20o_b3_time_tutorial-39ded503112d3332.exe)
+     Running tests\20o_static_float_equality.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\20o_static_float_equality-0dbe7eef5df4c389.exe)
+     Running tests\22b_concurrency_wiring.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\22b_concurrency_wiring-fe0732b4af3a21c9.exe)
+     Running tests\22c_runtime_gates.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\22c_runtime_gates-cdcc3ea31a5b60e8.exe)
+     Running tests\22c_vm_concurrency.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\22c_vm_concurrency-dc0296351619311b.exe)
+     Running tests\22d_llvm_concurrency.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\22d_llvm_concurrency-c84951575cf9f72f.exe)
+     Running tests\22e_release.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\22e_release-cd5397f0e2f2b519.exe)
+     Running tests\artifact_size_regression.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\artifact_size_regression-cd067495aefbc0d0.exe)
+     Running tests\b0_c_driver.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\b0_c_driver-616d567d3451c61f.exe)
+     Running tests\b0_d_exit_codes.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\b0_d_exit_codes-63774c5b25369c44.exe)
+     Running tests\c20_capability_probe.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\c20_capability_probe-095f75057993c09e.exe)
+     Running tests\compatibility_matrix.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\compatibility_matrix-785d93680a343998.exe)
+     Running tests\cross_platform_release.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\cross_platform_release-f3113026293edb84.exe)
+     Running tests\d17c_archive.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\d17c_archive-357d3689133f6ca4.exe)
+     Running tests\d19a_differential.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\d19a_differential-08ceee473e40a52c.exe)
+     Running tests\d19a_regression.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\d19a_regression-f8928b414406ccd5.exe)
+     Running tests\eighth_batch.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\eighth_batch-b21b1ee4cacb44b9.exe)
+     Running tests\i4a2_module_loading.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\i4a2_module_loading-69f4aed93c381e5a.exe)
+     Running tests\i4a2_retry.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\i4a2_retry-186664e396da9e31.exe)
+     Running tests\i4b_session.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\i4b_session-ced27e3607ace75b.exe)
+     Running tests\n0_a_native_driver.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\n0_a_native_driver-bb1842e5cf738056.exe)
+     Running tests\n0_b_dynamic_native.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\n0_b_dynamic_native-40457dac334b5aee.exe)
+     Running tests\native_benchmark_probe.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\native_benchmark_probe-a95b91ac7671589e.exe)
+     Running tests\ninth_batch.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\ninth_batch-eec1b4360e64f813.exe)
+     Running tests\release_report.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\release_report-63add4d40ca53e9a.exe)
+     Running tests\seventh_batch.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\seventh_batch-951b2bfaed9b19c1.exe)
+     Running tests\u0_frontend.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\u0_frontend-0febf25ea08d56dc.exe)
+     Running tests\x0_a_protocol.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\x0_a_protocol-0c6aabf5051f9822.exe)
+     Running tests\y3_selector_plan.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\y3_selector_plan-5213c9f6b5962a04.exe)
+     Running unittests src\lib.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\xiao_i18n-643d3913290f88f1.exe)
+     Running tests\catalog.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\catalog-458896f94b54ea2d.exe)
+     Running tests\language_pack.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\language_pack-122396659a40c239.exe)
+     Running unittests src\lib.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\xiao_intrinsics-960031eeb1796bb1.exe)
+     Running unittests src\lib.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\xiao_ir-9434b944ed94e884.exe)
+     Running tests\fuzz_snapshots.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\fuzz_snapshots-a11be769036506e9.exe)
+     Running tests\r2_release_reconciliation.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\r2_release_reconciliation-ef0b54b2f63567dd.exe)
+     Running tests\structure_snapshots.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\structure_snapshots-78d4e3d3dcc57650.exe)
+     Running tests\u0_ir.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\u0_ir-ec4b66e6f5198656.exe)
+     Running unittests src\lib.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\xiao_lifetime-3f117843922300de.exe)
+     Running tests\a06_lifetime.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\a06_lifetime-570263f0b41793be.exe)
+     Running unittests src\lib.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\xiao_lock-210c4ccde5ddac42.exe)
+     Running unittests src\lib.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\xiao_modules-46246fcc05830dd8.exe)
+     Running tests\c05_tables.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\c05_tables-9a997e24a90f5e81.exe)
+     Running tests\d0_modules.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\d0_modules-bd7388822e2e8087.exe)
+     Running unittests src\lib.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\xiao_optimizer-6dac92741b69e924.exe)
+     Running tests\boundary_inputs.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\boundary_inputs-28ccf05a777a7e02.exe)
+     Running unittests src\lib.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\xiao_package-4f642a5e94c58dac.exe)
+     Running tests\d1_package.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\d1_package-3052bc6b52193cc0.exe)
+     Running tests\e0_environment.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\e0_environment-bb14960c6071dd42.exe)
+     Running tests\e1_cache.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\e1_cache-2f91dcd9ce68f386.exe)
+     Running tests\e2a_lockfile.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\e2a_lockfile-aa1e0412f38aa3cf.exe)
+     Running tests\e2b_sync.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\e2b_sync-069c896c3b06b337.exe)
+     Running tests\e3a_source.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\e3a_source-33a4d69875954528.exe)
+     Running tests\e3b_cache.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\e3b_cache-e43d44915ebb04b0.exe)
+     Running tests\e3c_remote.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\e3c_remote-075f11517d4ee25d.exe)
+     Running tests\e3d1_remote.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\e3d1_remote-a12e51555757f7f7.exe)
+     Running tests\e3d_config_edit.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\e3d_config_edit-11404bc350edec3c.exe)
+     Running tests\e3d_operations.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\e3d_operations-dfd8ba8aff836948.exe)
+     Running tests\e3d_solver.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\e3d_solver-af8f007aeda1e5ae.exe)
+     Running tests\e3d_version.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\e3d_version-7e54de50dd0dc131.exe)
+     Running tests\e4_language_pack.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\e4_language_pack-c4bc1994798329b1.exe)
+     Running unittests src\lib.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\xiao_platform-96edf1cb91921a01.exe)
+     Running unittests src\lib.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\xiao_runtime-877c92dedce23845.exe)
+X09-DRIVER-006: 环境快照含无效的宿主编码
+X09-DRIVER-006: 环境快照含无效的宿主编码
+X09-DRIVER-006: 环境名称为空或含等号或 NUL
+X06-RUNTIME-012: 能力掩码含未知位（收到 0x0000000000000180，已知掩码 0x00000000000000ff）
+xiao-error class=recoverable code=X06-RUNTIME-009 message_id=runtime.user_error params={"message": Text("overflow")} span=4..9 exit_code=3
+error [X06-RUNTIME-009]: overflow
+at bytes 4..9
+X09-DRIVER-007: 环境快照超过接纳上限
+X09-DRIVER-007: 环境快照超过接纳上限
+X09-DRIVER-007: 环境快照超过接纳上限
+X09-DRIVER-007: 环境快照超过接纳上限
+X09-DRIVER-006: 环境快照含无效的宿主编码
+X09-DRIVER-007: 环境快照超过接纳上限
+     Running tests\b06_runtime.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\b06_runtime-f8751662da8460b1.exe)
+     Running tests\b1_string_bridge.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\b1_string_bridge-becba4d3cd7928e9.exe)
+     Running tests\b2_a1_identity_allocations.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\b2_a1_identity_allocations-9c8bf1005a0f4602.exe)
+     Running tests\n0_c2_error_boundary.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\n0_c2_error_boundary-57b4b88e989f82ab.exe)
+     Running tests\r2a_containers.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\r2a_containers-c7beb88a67c3f98e.exe)
+     Running unittests src\lib.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\xiao_runtime_abi-fa9745591bd1c9ff.exe)
+     Running unittests src\lib.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\xiao_source-6b3981710dd11d2a.exe)
+     Running unittests src\lib.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\xiao_standard_library-a607a9079cea2429.exe)
+     Running unittests src\lib.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\xiao_syntax-d90be9672e2c3468.exe)
+     Running tests\c05_tables.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\c05_tables-8edae15764fe948f.exe)
+     Running tests\c0_containers.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\c0_containers-78e0cb60bfda98bf.exe)
+     Running tests\c0_snapshots.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\c0_snapshots-a085a6d5877c213d.exe)
+     Running tests\c2a_sets.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\c2a_sets-472f6a94c51a9fcb.exe)
+     Running tests\c2b_sets.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\c2b_sets-a5ad0bbebb4dc012.exe)
+     Running tests\c2c_set_operations.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\c2c_set_operations-d577aec6eb95e749.exe)
+     Running tests\concurrency_annotations.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\concurrency_annotations-9c9f6074ae698b20.exe)
+     Running tests\d0_imports.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\d0_imports-743ba3aa9e7a8a9b.exe)
+     Running tests\f04_functions.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\f04_functions-a48c2ea8a7f6b41a.exe)
+     Running tests\lexical_snapshots.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\lexical_snapshots-81fca956a03ef284.exe)
+     Running tests\p1_expression.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\p1_expression-f1443814ccc60556.exe)
+     Running tests\p2_declarations.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\p2_declarations-14c5f4bc998e2b81.exe)
+     Running tests\p2_snapshots.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\p2_snapshots-2e6b15a01755e728.exe)
+     Running tests\p2_type_parameters.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\p2_type_parameters-9df619395f63a0a4.exe)
+     Running tests\parser_snapshots.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\parser_snapshots-b32e00f7fbb59d07.exe)
+     Running unittests src\lib.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\xiao_types-bb988a8e60e995e1.exe)
+     Running tests\c05_tables.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\c05_tables-e345968a781bbe01.exe)
+     Running tests\c0_containers.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\c0_containers-1b248de184054c0d.exe)
+     Running tests\c0c1_snapshots.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\c0c1_snapshots-928f9da0aa87cd3f.exe)
+     Running tests\c1_selectors.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\c1_selectors-442091b9ce38907a.exe)
+     Running tests\c2a_sets.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\c2a_sets-4d329c16358b92b5.exe)
+     Running tests\c2a_snapshots.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\c2a_snapshots-8adefcf6e905b57d.exe)
+     Running tests\c2b_heterogeneous_sets.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\c2b_heterogeneous_sets-d3d47c81894cf110.exe)
+     Running tests\c2b_snapshots.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\c2b_snapshots-c861ebbd37566a2c.exe)
+     Running tests\c2c_set_operations.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\c2c_set_operations-dad721eab5951b7d.exe)
+     Running tests\c2c_snapshots.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\c2c_snapshots-a2ca8bbe2602f401.exe)
+     Running tests\control_flow_snapshots.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\control_flow_snapshots-015c8f60ec7c031a.exe)
+     Running tests\d19a_fixed_random.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\d19a_fixed_random-b45f2b4f7b07068e.exe)
+     Running tests\f04_functions.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\f04_functions-ab5d47f25345ab19.exe)
+     Running tests\i4a2_external_namespaces.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\i4a2_external_namespaces-34832248174db78d.exe)
+     Running tests\s0_types.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\s0_types-fa7d0fd49937cf05.exe)
+     Running unittests src\lib.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\xiao_vm-7436b9a5fd13230d.exe)
+     Running tests\b0_b_production.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\b0_b_production-cf294c663b37732d.exe)
+     Running tests\b0_e_checkpoint_performance.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\b0_e_checkpoint_performance-468414e5f7c977ad.exe)
+     Running tests\r2_iteration_values.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\r2_iteration_values-4d8850f52957ea33.exe)
+     Running tests\r2_selector_values.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\r2_selector_values-7a428ff3e840cff8.exe)
+     Running tests\r2_set_values.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\r2_set_values-12d281342789e9b8.exe)
+     Running tests\r2_stack.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\r2_stack-b027042a011ad41a.exe)
+     Running tests\r2_table_values.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\r2_table_values-cb0371145daf1323.exe)
+     Running tests\r2_vectors.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\r2_vectors-7eeef7c31ad3786b.exe)
+     Running unittests src\lib.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\xiao_xar-3f9dac4475601b29.exe)
+     Running tests\fuzz_archive.rs (D:/project/Xiao/b3-7c-24e7d6af/win-target\debug\deps\fuzz_archive-362861227dbd0110.exe)
+   Doc-tests xiao_artifacts
+   Doc-tests xiao_bytecode
+   Doc-tests xiao_codegen_llvm
+   Doc-tests xiao_config
+   Doc-tests xiao_diagnostics
+   Doc-tests xiao_doc_coverage_rust
+   Doc-tests xiao_driver
+   Doc-tests xiao_i18n
+   Doc-tests xiao_intrinsics
+   Doc-tests xiao_ir
+   Doc-tests xiao_lifetime
+   Doc-tests xiao_lock
+   Doc-tests xiao_modules
+   Doc-tests xiao_optimizer
+   Doc-tests xiao_package
+   Doc-tests xiao_platform
+   Doc-tests xiao_runtime
+   Doc-tests xiao_runtime_abi
+   Doc-tests xiao_source
+   Doc-tests xiao_standard_library
+   Doc-tests xiao_syntax
+   Doc-tests xiao_types
+   Doc-tests xiao_vm
+   Doc-tests xiao_xar

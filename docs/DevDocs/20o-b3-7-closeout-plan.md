@@ -30,6 +30,8 @@
 
 推荐先做 A、C 取证与 B 的只读核对。D 先核对升级资格，再由 B 同步教程与登记，D 最后核对状态候选及其门禁。若进入受限出口，D 仍交付已取得的原件及逐项缺口。上述文件拟归档在 `docs/DevDocs/assets/20o-b3/entry-<受测日期>-b3-7/`，过程记录按批次、平台、作业和尝试号落盘。
 
+[C 批资源、性能与三平台回执](assets/20o-b3/entry-20261201-b3-7/README-C.md)
+
 ## 三、B3-7A 教程验收
 
 从六份候选的完整 Xiao 示例生成正式页面的对应代码块，发布路径拟为 `docs/UseDocs/library/<module>.md`。CI 从**实际待发布页面**提取约定的完整示例，按 UTF-8/LF 含末尾换行与 `tutorial.xiao` 逐字节比较。保存页面、提取块、夹具、独立黄金及适用输入的长度与 SHA-256。正文以 `std.<module>` 为主，第二条路径仅替换首条模块导入为 `stdlib.<module>` 并校验派生摘要。两路径独立运行，核对规范模块身份、退出 0、stderr 为空及完整 stdout。示例解释、能力、限额和平台说明按冻结契约逐项核对。[冻结摘要与入口](assets/20o-b3/entry-20261124-b3-0e/tutorials.json) · [夹具目录说明](../../tests/fixtures/docs/README.md) · [B1 教程逐字检查范式](../../core/rust/crates/xiao-driver/tests/20o_b1_probe.rs)

@@ -1,0 +1,4920 @@
+{
+  "candidate_commit": "24e7d6afe8a41ba3abf41357752691513ab862e6",
+  "previous_specialists": {
+    "time": "../entry-20261124-b3-1/README.md",
+    "args": "../entry-20261125-b3-2-final/README.md",
+    "cli": "../entry-20261125-b3-2-final/README.md",
+    "fs": "../entry-20261126-b3-3-rename-fix/README.md",
+    "env": "../entry-20261127-b3-4/REPORT-1D-RERUN.md",
+    "log": "../entry-20261128-b3-5/REPORT-E.md"
+  },
+  "platforms": {
+    "Windows": {
+      "time": {
+        "cases": [
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-runtime",
+              "--lib",
+              "--",
+              "time::tests::controlled_sleep_checks_control_before_completion",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "D:\\project\\Xiao\\Xiao",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 189,
+              "sha256": "5cb6924d83d76305fe3c6b1245ad1db2b7ce5783eb2999e4eb240819546ea719"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 196,
+              "sha256": "eb261647a3dc5b00bb49fe6a67f426c2d3aa6e25cec913f0fee08f755e23e8ff"
+            },
+            "test": "time::tests::controlled_sleep_checks_control_before_completion",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 322 filtered out; finished in 0.00s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/windows-local.zip",
+            "member": "tests-1/resource/time/controlled_sleep_checks_control_before_completion/command.json",
+            "command_sha256": "8cd2c0c7e10dd68169ae5aec2069bf3fa057e9ac440fc9e4c560a150da1e69ab",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-runtime",
+              "--lib",
+              "--",
+              "time::tests::formats_frozen_bounds_and_negative_fractions",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "D:\\project\\Xiao\\Xiao",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 184,
+              "sha256": "ed944fa970f29fb6ba9c8c9a48175b5e40d113472f1269e55967f5a8a243764c"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 711,
+              "sha256": "8e519b0cf146034f70986c0c740a6e1ae076491d41478b19ff2e48383848c414"
+            },
+            "test": "time::tests::formats_frozen_bounds_and_negative_fractions",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 322 filtered out; finished in 0.00s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/windows-local.zip",
+            "member": "tests-1/resource/time/formats_frozen_bounds_and_negative_fractions/command.json",
+            "command_sha256": "5fb14301dbe6e2b99b87a73638cf2627e16c251e7ac15e18c423b1c71ee86713",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-runtime",
+              "--lib",
+              "--",
+              "abi::abi_time::tests::host_wait_respects_duration_and_cooperative_cancel",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "D:\\project\\Xiao\\Xiao",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 530,
+              "sha256": "4c56496b92257566456f643aa81287cce694c180065e60f303939e3d927b2893"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 196,
+              "sha256": "2d2b69906bb240a2b7d107f2554b83cc3f2ebc5be385cd17c50fa2f993409dc7"
+            },
+            "test": "abi::abi_time::tests::host_wait_respects_duration_and_cooperative_cancel",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 322 filtered out; finished in 0.57s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/windows-local.zip",
+            "member": "supplement-1/resource/time/host_wait_respects_duration_and_cooperative_cancel/command.json",
+            "command_sha256": "4e6c1f3600f641f58806cfd3510c637525136920bdac3caa06e69f30028ba2f2",
+            "first_attempt": {
+              "argv": [
+                "cargo",
+                "+1.96.0",
+                "test",
+                "--locked",
+                "--manifest-path",
+                "core/rust/Cargo.toml",
+                "-p",
+                "xiao-runtime",
+                "--lib",
+                "--",
+                "abi_time::tests::host_wait_respects_duration_and_cooperative_cancel",
+                "--exact",
+                "--nocapture"
+              ],
+              "cwd": "D:\\project\\Xiao\\Xiao",
+              "exit": 0,
+              "stdout": {
+                "path": "stdout.log",
+                "bytes": 115,
+                "sha256": "1d5c87980374470565918d5ac4011020626630fd29f076e90c47dc462c2fae81"
+              },
+              "stderr": {
+                "path": "stderr.log",
+                "bytes": 196,
+                "sha256": "c7a7f1366398b09cabd4a55cd8661ccdb210410d7be28aadd03d56ee578f5df1"
+              },
+              "test": "abi_time::tests::host_wait_respects_duration_and_cooperative_cancel",
+              "hits": 0,
+              "summaries": [
+                "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 323 filtered out; finished in 0.00s"
+              ],
+              "passed": false,
+              "evidence": "logs/c/windows-local.zip",
+              "member": "tests-1/resource/time/host_wait_respects_duration_and_cooperative_cancel/command.json",
+              "command_sha256": "d0b40e48b5b19b0f221f9a93a70be9f891c91032a93ae8f1de9c8c6e150903b0"
+            },
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-driver",
+              "--test",
+              "20o_b3_time_tutorial",
+              "--",
+              "time_driver_control_interrupts_a_long_sleep",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "D:\\project\\Xiao\\Xiao",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 168,
+              "sha256": "ddc907f754e080661ff089738bef71cf4df7fb7927e79329b938ebac6af5cb80"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 213,
+              "sha256": "cb63fce29438d3e6ca46501cf371d25d8c9e70da549f560fcb5930e0d4eb6b63"
+            },
+            "test": "time_driver_control_interrupts_a_long_sleep",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.25s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/windows-local.zip",
+            "member": "tests-1/resource/time/time_driver_control_interrupts_a_long_sleep/command.json",
+            "command_sha256": "658644f2b4dfe4b85b6f7cd900be7320ff90308024b0ebf2592c2fb2afc166ca",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-driver",
+              "--test",
+              "20o_b3_time_tutorial",
+              "--",
+              "time_vm_errors_and_child_clock_follow_the_frozen_contract",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "D:\\project\\Xiao\\Xiao",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 182,
+              "sha256": "5dc32f61ca7b335a64f1d0a0777edb86dd6d2e31574f4a267f332ffee5c15546"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 213,
+              "sha256": "7beaa21a3830ee3723b4647989d48fe1c526b8c71b2df1b1d3e6d257168c2776"
+            },
+            "test": "time_vm_errors_and_child_clock_follow_the_frozen_contract",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 5.39s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/windows-local.zip",
+            "member": "tests-1/resource/time/time_vm_errors_and_child_clock_follow_the_frozen_contract/command.json",
+            "command_sha256": "1cfb3d57c4ffca09e01521bac9f95d582e291cf86aeef5e1e936c283875604ed",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-runtime",
+              "--lib",
+              "--",
+              "abi::abi_time::tests::validates_borrowed_inputs_and_preserves_owned_output_on_failure",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "D:\\project\\Xiao\\Xiao",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 212,
+              "sha256": "fef77498b3d831cdd0556d11dacb9eaf9506082e64bc01d8ff9f0522da293f09"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 196,
+              "sha256": "dd217811cc34972d37a376fa4e2a23855ed5d955644cde8ce7728b2d96120207"
+            },
+            "test": "abi::abi_time::tests::validates_borrowed_inputs_and_preserves_owned_output_on_failure",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 322 filtered out; finished in 0.00s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/windows-local.zip",
+            "member": "supplement-1/resource/time/validates_borrowed_inputs_and_preserves_owned_output_on_failure/command.json",
+            "command_sha256": "0f81a15304e7b203d052861afbb7ca52d05b0c3bdee403f02412bf9366a32ca6",
+            "first_attempt": {
+              "argv": [
+                "cargo",
+                "+1.96.0",
+                "test",
+                "--locked",
+                "--manifest-path",
+                "core/rust/Cargo.toml",
+                "-p",
+                "xiao-runtime",
+                "--lib",
+                "--",
+                "abi_time::tests::validates_borrowed_inputs_and_preserves_owned_output_on_failure",
+                "--exact",
+                "--nocapture"
+              ],
+              "cwd": "D:\\project\\Xiao\\Xiao",
+              "exit": 0,
+              "stdout": {
+                "path": "stdout.log",
+                "bytes": 115,
+                "sha256": "1d5c87980374470565918d5ac4011020626630fd29f076e90c47dc462c2fae81"
+              },
+              "stderr": {
+                "path": "stderr.log",
+                "bytes": 196,
+                "sha256": "eb261647a3dc5b00bb49fe6a67f426c2d3aa6e25cec913f0fee08f755e23e8ff"
+              },
+              "test": "abi_time::tests::validates_borrowed_inputs_and_preserves_owned_output_on_failure",
+              "hits": 0,
+              "summaries": [
+                "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 323 filtered out; finished in 0.00s"
+              ],
+              "passed": false,
+              "evidence": "logs/c/windows-local.zip",
+              "member": "tests-1/resource/time/validates_borrowed_inputs_and_preserves_owned_output_on_failure/command.json",
+              "command_sha256": "4ece0f851af7af91cd0a8ab19560220df844610ca6c36f0fd97ca5afc1313fcf"
+            },
+            "status": "passed"
+          }
+        ],
+        "passed": 6
+      },
+      "args": {
+        "cases": [
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-runtime",
+              "--lib",
+              "--",
+              "abi::abi_args::tests::abi_validates_before_replacing_owned_output",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "D:\\project\\Xiao\\Xiao",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 192,
+              "sha256": "2e7e7dbf924316475c49405c0aa49ea3fbd0e3b4c00596681f0d7b6d44711b91"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 196,
+              "sha256": "3bb97902e6dcd6d60f4699232006c273114522a1a55c5b0107bac7165f7ce52f"
+            },
+            "test": "abi::abi_args::tests::abi_validates_before_replacing_owned_output",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 322 filtered out; finished in 0.00s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/windows-local.zip",
+            "member": "supplement-1/resource/args/abi_validates_before_replacing_owned_output/command.json",
+            "command_sha256": "a8f6cc62c72b5a628b1726f88ce8e1d94dc82b5e068aefb9106e225cf30334a7",
+            "first_attempt": {
+              "argv": [
+                "cargo",
+                "+1.96.0",
+                "test",
+                "--locked",
+                "--manifest-path",
+                "core/rust/Cargo.toml",
+                "-p",
+                "xiao-runtime",
+                "--lib",
+                "--",
+                "abi_args::tests::abi_validates_before_replacing_owned_output",
+                "--exact",
+                "--nocapture"
+              ],
+              "cwd": "D:\\project\\Xiao\\Xiao",
+              "exit": 0,
+              "stdout": {
+                "path": "stdout.log",
+                "bytes": 115,
+                "sha256": "1d5c87980374470565918d5ac4011020626630fd29f076e90c47dc462c2fae81"
+              },
+              "stderr": {
+                "path": "stderr.log",
+                "bytes": 196,
+                "sha256": "c7a7f1366398b09cabd4a55cd8661ccdb210410d7be28aadd03d56ee578f5df1"
+              },
+              "test": "abi_args::tests::abi_validates_before_replacing_owned_output",
+              "hits": 0,
+              "summaries": [
+                "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 323 filtered out; finished in 0.00s"
+              ],
+              "passed": false,
+              "evidence": "logs/c/windows-local.zip",
+              "member": "tests-1/resource/args/abi_validates_before_replacing_owned_output/command.json",
+              "command_sha256": "c8bdbeef04ebe6f8900f4267f4913c7d3b950d8b5b07f655e660bea21c8dd63b"
+            },
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-runtime",
+              "--lib",
+              "--",
+              "arguments::tests::admission_checks_count_then_each_item_in_order",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "D:\\project\\Xiao\\Xiao",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 191,
+              "sha256": "037e16b43255f64b2ec343e3c84aa508e577ceb47b86b6880737078085d049a0"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 196,
+              "sha256": "b4441f04747dbe7385811addf6460a77d9c86ca0439c2d0c9eef3ffec353d55a"
+            },
+            "test": "arguments::tests::admission_checks_count_then_each_item_in_order",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 322 filtered out; finished in 0.00s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/windows-local.zip",
+            "member": "tests-1/resource/args/admission_checks_count_then_each_item_in_order/command.json",
+            "command_sha256": "24cf79a9da0c00815bdde701eaf9e5f8eff5b1441f658c149f8c1dde30b7fd2a",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-runtime",
+              "--lib",
+              "--",
+              "arguments::tests::allocation_failure_does_not_publish_a_partial_result",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "D:\\project\\Xiao\\Xiao",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 197,
+              "sha256": "b3d3b85cc052a1f00063e79deb883a3c0dcde8d93eb2243128163703ceed8211"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 196,
+              "sha256": "b4441f04747dbe7385811addf6460a77d9c86ca0439c2d0c9eef3ffec353d55a"
+            },
+            "test": "arguments::tests::allocation_failure_does_not_publish_a_partial_result",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 322 filtered out; finished in 0.00s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/windows-local.zip",
+            "member": "tests-1/resource/args/allocation_failure_does_not_publish_a_partial_result/command.json",
+            "command_sha256": "f3b37271f9011a71b297f8deda4e917669357f4696ff39df3ff2bd4309ea98cb",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-driver",
+              "--test",
+              "20o_b3_args_cli",
+              "--features",
+              "args-cli-native-test",
+              "--",
+              "native::args_cli_matches_native_goldens_and_boundaries",
+              "--exact",
+              "--nocapture",
+              "--ignored"
+            ],
+            "cwd": "D:\\project\\Xiao\\Xiao",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 8991,
+              "sha256": "b28810e9651354821892f689a2c8d16a0383efc393c048f841441f8b144c425d"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 287,
+              "sha256": "4408204913cc07897e64c670570284ca1214448566cd720001692d9075f469b7"
+            },
+            "test": "native::args_cli_matches_native_goldens_and_boundaries",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 22.73s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/windows-local.zip",
+            "member": "args-native-2/entry/command.json",
+            "command_sha256": "7f479cde4aea99678b1574fad3cc6b18def33f8c3fe5a01583e6f58fea904344",
+            "first_attempt": {
+              "argv": [
+                "cargo",
+                "+1.96.0",
+                "test",
+                "--locked",
+                "--manifest-path",
+                "core/rust/Cargo.toml",
+                "-p",
+                "xiao-driver",
+                "--test",
+                "20o_b3_args_cli",
+                "--features",
+                "args-cli-native-test",
+                "--",
+                "native::args_cli_matches_native_goldens_and_boundaries",
+                "--exact",
+                "--nocapture",
+                "--ignored"
+              ],
+              "cwd": "D:\\project\\Xiao\\Xiao",
+              "exit": 101,
+              "stdout": {
+                "path": "stdout.log",
+                "bytes": 268,
+                "sha256": "d24f2f040cf3418b779230c8c1d7d8d5b4d469413d418a62b25a79d5e34a3b96"
+              },
+              "stderr": {
+                "path": "stderr.log",
+                "bytes": 612,
+                "sha256": "667bc0bfdb8cd805cd6f8198bbb1e25d6d3d0c36ddd32d7d47af1728ca6f264b"
+              },
+              "test": "native::args_cli_matches_native_goldens_and_boundaries",
+              "hits": 0,
+              "summaries": [
+                "test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.75s"
+              ],
+              "passed": false,
+              "evidence": "logs/c/windows-local.zip",
+              "member": "tests-1/resource/args/args_cli_matches_native_goldens_and_boundaries/command.json",
+              "command_sha256": "9728252cb1b63741a4eee8660a73e2eb681c21be3a64806abc57464a53c2923e"
+            },
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-driver",
+              "--test",
+              "20o_b3_args_cli",
+              "--",
+              "args_snapshot_is_shared_with_children_and_scoped_to_one_run",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "D:\\project\\Xiao\\Xiao",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 184,
+              "sha256": "80fd4c54360c6ccfc53ac56b4bd9982270e249ae0ec054bc00db5e93fcb93ece"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 287,
+              "sha256": "ab155b26a5bc8865056c2e389aa0cd33f8aa9050dec99dc352189fbe0567f0a7"
+            },
+            "test": "args_snapshot_is_shared_with_children_and_scoped_to_one_run",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 3.35s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/windows-local.zip",
+            "member": "tests-1/resource/args/args_snapshot_is_shared_with_children_and_scoped_to_one_run/command.json",
+            "command_sha256": "2bcaf1b5449d681bc72d73dc5923565d60d8505ef74c0c2a5e9413dd0fe551a8",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-runtime",
+              "--lib",
+              "--",
+              "arguments::tests::host_encoding_is_strict_and_checks_items_in_order",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "D:\\project\\Xiao\\Xiao",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 194,
+              "sha256": "70d805595aac194259f3a71f6f4c79482c96e7ed9ed51f16464f050c4306e640"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 196,
+              "sha256": "c7a7f1366398b09cabd4a55cd8661ccdb210410d7be28aadd03d56ee578f5df1"
+            },
+            "test": "arguments::tests::host_encoding_is_strict_and_checks_items_in_order",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 322 filtered out; finished in 0.00s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/windows-local.zip",
+            "member": "tests-1/resource/args/host_encoding_is_strict_and_checks_items_in_order/command.json",
+            "command_sha256": "8fa66118f312a5303c1829e22eb2f8611f4afdf349066e3b222fe1f1d805a57f",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-runtime",
+              "--lib",
+              "--",
+              "arguments::tests::owned_results_keep_the_snapshot_private_and_independent",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "D:\\project\\Xiao\\Xiao",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 200,
+              "sha256": "c5930f8b2553cd2cdd5134198767f694fbe13b68ccccd7d99cc4048542d768dd"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 196,
+              "sha256": "b4441f04747dbe7385811addf6460a77d9c86ca0439c2d0c9eef3ffec353d55a"
+            },
+            "test": "arguments::tests::owned_results_keep_the_snapshot_private_and_independent",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 322 filtered out; finished in 0.00s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/windows-local.zip",
+            "member": "tests-1/resource/args/owned_results_keep_the_snapshot_private_and_independent/command.json",
+            "command_sha256": "063027ebafed0dcb1804dc41e20ab7ff43cc4042f5dc731fc4216b35343ebb49",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-driver",
+              "--test",
+              "20o_b3_args_cli",
+              "--",
+              "protocol_rejects_invalid_and_oversized_arguments_without_echoing_them",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "D:\\project\\Xiao\\Xiao",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 194,
+              "sha256": "0fc4f23f603ef6cd4a1c2e070f93900e3a2ba0f7a53f7e54ee12ddc1c20719ef"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 203,
+              "sha256": "062130074eaa8779da6b2520b4df129bf289bd2539fa6d297fc8e4e23afebd53"
+            },
+            "test": "protocol_rejects_invalid_and_oversized_arguments_without_echoing_them",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.00s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/windows-local.zip",
+            "member": "tests-1/resource/args/protocol_rejects_invalid_and_oversized_arguments_without_echoing_them/command.json",
+            "command_sha256": "21242696a02e217610c96981aaff792817f36c50a408a93f70a07e25008c3f53",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-driver",
+              "--test",
+              "20o_b3_args_cli",
+              "--",
+              "protocol_replays_frozen_args_from_all_three_entries",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "D:\\project\\Xiao\\Xiao",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 176,
+              "sha256": "d6b9c6db6b0ba5c81819f1c898ec268b952ed6b5ff3d639582f9ebe98ffc5e25"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 203,
+              "sha256": "062130074eaa8779da6b2520b4df129bf289bd2539fa6d297fc8e4e23afebd53"
+            },
+            "test": "protocol_replays_frozen_args_from_all_three_entries",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 4.71s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/windows-local.zip",
+            "member": "tests-1/resource/args/protocol_replays_frozen_args_from_all_three_entries/command.json",
+            "command_sha256": "649db398f21cbdaefcc5a6ee36d22e9bf8bb8dab41a3e91d3eda43537775d484",
+            "status": "passed"
+          }
+        ],
+        "passed": 9
+      },
+      "cli": {
+        "cases": [
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-driver",
+              "--test",
+              "20o_b3_args_cli",
+              "--features",
+              "args-cli-native-test",
+              "--",
+              "native::args_cli_matches_native_goldens_and_boundaries",
+              "--exact",
+              "--nocapture",
+              "--ignored"
+            ],
+            "cwd": "D:\\project\\Xiao\\Xiao",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 8991,
+              "sha256": "b28810e9651354821892f689a2c8d16a0383efc393c048f841441f8b144c425d"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 287,
+              "sha256": "4408204913cc07897e64c670570284ca1214448566cd720001692d9075f469b7"
+            },
+            "test": "native::args_cli_matches_native_goldens_and_boundaries",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 22.73s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/windows-local.zip",
+            "member": "args-native-2/entry/command.json",
+            "command_sha256": "7f479cde4aea99678b1574fad3cc6b18def33f8c3fe5a01583e6f58fea904344",
+            "first_attempt": {
+              "argv": [
+                "cargo",
+                "+1.96.0",
+                "test",
+                "--locked",
+                "--manifest-path",
+                "core/rust/Cargo.toml",
+                "-p",
+                "xiao-driver",
+                "--test",
+                "20o_b3_args_cli",
+                "--features",
+                "args-cli-native-test",
+                "--",
+                "native::args_cli_matches_native_goldens_and_boundaries",
+                "--exact",
+                "--nocapture",
+                "--ignored"
+              ],
+              "cwd": "D:\\project\\Xiao\\Xiao",
+              "exit": 101,
+              "stdout": {
+                "path": "stdout.log",
+                "bytes": 268,
+                "sha256": "f336ab01605ab7248c56f7fdd36677cc8f9c769aa8a6acbd760e56a427558c9b"
+              },
+              "stderr": {
+                "path": "stderr.log",
+                "bytes": 612,
+                "sha256": "c9d5053e71aa9acb324d660f810bb695671c144bd1cb478626b4e414b08237cd"
+              },
+              "test": "native::args_cli_matches_native_goldens_and_boundaries",
+              "hits": 0,
+              "summaries": [
+                "test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.64s"
+              ],
+              "passed": false,
+              "evidence": "logs/c/windows-local.zip",
+              "member": "tests-1/resource/cli/args_cli_matches_native_goldens_and_boundaries/command.json",
+              "command_sha256": "795ec279d02f7ed68147e0bb92c708143ced557f11d6078213e419ae55ebc733"
+            },
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-driver",
+              "--test",
+              "20o_b3_args_cli",
+              "--",
+              "cli_checks_static_and_dynamic_argument_types",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "D:\\project\\Xiao\\Xiao",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 169,
+              "sha256": "c62c963b871c7a3f9ac600697c30c58d8378a7f0332e6209f1405a9a51c30f0a"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 203,
+              "sha256": "9b5ed6b83160a1c0c798bc8f5e954196494c9c7eba7439414731833c99cbcff7"
+            },
+            "test": "cli_checks_static_and_dynamic_argument_types",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 2.90s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/windows-local.zip",
+            "member": "tests-1/resource/cli/cli_checks_static_and_dynamic_argument_types/command.json",
+            "command_sha256": "33a4d793bf2ce469a40116b643163df6fd667924c2df5c28d45a5fcb8bdfc4e8",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-driver",
+              "--test",
+              "20o_b3_args_cli",
+              "--",
+              "cli_limits_count_and_utf8_bytes_before_grouping",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "D:\\project\\Xiao\\Xiao",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 172,
+              "sha256": "ac48b0a9f752c45ddf3a5877a559062a7789d82cbdd4ebfcd20be46632e484b8"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 203,
+              "sha256": "eee851446041794f1cc1a7bf8ceb0f8645501dc0ee507b3b13e878b7b8f9490c"
+            },
+            "test": "cli_limits_count_and_utf8_bytes_before_grouping",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 3.21s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/windows-local.zip",
+            "member": "tests-1/resource/cli/cli_limits_count_and_utf8_bytes_before_grouping/command.json",
+            "command_sha256": "39fa84d3900a44058901bb988d16573d52df01043c59f5d55ef3ebc206ebad9c",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-driver",
+              "--test",
+              "20o_b3_args_cli",
+              "--",
+              "cli_returns_two_fresh_groups_and_keeps_nul",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "D:\\project\\Xiao\\Xiao",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 167,
+              "sha256": "466fc87d32ab1925a4381aa4313bdb366b0a563406576824a7606a9fa5f273f6"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 287,
+              "sha256": "020ac918c5df3084cda93bba10e9fbf8821aa644896b42d7f80804c7d0555d2e"
+            },
+            "test": "cli_returns_two_fresh_groups_and_keeps_nul",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.90s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/windows-local.zip",
+            "member": "tests-1/resource/cli/cli_returns_two_fresh_groups_and_keeps_nul/command.json",
+            "command_sha256": "9e5f1f3a5b1419cded5df71b278ad049c0f8a878161ac773ab0f3a4a7c2888a4",
+            "status": "passed"
+          }
+        ],
+        "passed": 4
+      },
+      "fs": {
+        "cases": [
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-runtime",
+              "--lib",
+              "--",
+              "filesystem::tests::fs_atomic_no_replace_has_one_winner_and_no_staging_files",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "D:\\project\\Xiao\\Xiao",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 202,
+              "sha256": "cd71d9df2aa47b25da8af7ac17b3b6a23dc04f002ae2aebe807d4b5c43f9427a"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 196,
+              "sha256": "c7a7f1366398b09cabd4a55cd8661ccdb210410d7be28aadd03d56ee578f5df1"
+            },
+            "test": "filesystem::tests::fs_atomic_no_replace_has_one_winner_and_no_staging_files",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 322 filtered out; finished in 0.03s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/windows-local.zip",
+            "member": "tests-1/resource/fs/fs_atomic_no_replace_has_one_winner_and_no_staging_files/command.json",
+            "command_sha256": "2848b284d62e8d728257d70567729b3bcefa25ac7c0bb13d2e6bc21f680fabd8",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-runtime",
+              "--lib",
+              "--",
+              "filesystem::tests::fs_enumeration_sorts_and_is_all_or_nothing",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "D:\\project\\Xiao\\Xiao",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 236,
+              "sha256": "7b7c7f911f0e18132176beafb06a4346d003679d3ce855d0b5d3821c2513888c"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 196,
+              "sha256": "c7a7f1366398b09cabd4a55cd8661ccdb210410d7be28aadd03d56ee578f5df1"
+            },
+            "test": "filesystem::tests::fs_enumeration_sorts_and_is_all_or_nothing",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 322 filtered out; finished in 1.63s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/windows-local.zip",
+            "member": "tests-1/resource/fs/fs_enumeration_sorts_and_is_all_or_nothing/command.json",
+            "command_sha256": "a74b78af5622a9f32f562c38b3f7c0785748c736ffa66b212e454f66bb3c357e",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-runtime",
+              "--lib",
+              "--",
+              "filesystem::tests::fs_error_order_and_budgets_precede_host_calls",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "D:\\project\\Xiao\\Xiao",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 191,
+              "sha256": "09f4f31944268acc587fa57359a0a899ee55a90641df797cebfac3f2910b6422"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 196,
+              "sha256": "405615429eb631a5d088fb399f2acadaf4538e821afe8f12df97f859d8f9cd65"
+            },
+            "test": "filesystem::tests::fs_error_order_and_budgets_precede_host_calls",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 322 filtered out; finished in 0.03s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/windows-local.zip",
+            "member": "tests-1/resource/fs/fs_error_order_and_budgets_precede_host_calls/command.json",
+            "command_sha256": "de068d5d578be31d8409df1bcde8cf420eb9cd7e98480980485dfac8fe227447",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-runtime",
+              "--lib",
+              "--",
+              "filesystem::tests::fs_operations_handle_the_link_entry_and_preserve_its_target",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "D:\\project\\Xiao\\Xiao",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 259,
+              "sha256": "e469c344ffe8b265df4d7f40073ffaf8662a089245562118c1a35d11900baa86"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 196,
+              "sha256": "c7a7f1366398b09cabd4a55cd8661ccdb210410d7be28aadd03d56ee578f5df1"
+            },
+            "test": "filesystem::tests::fs_operations_handle_the_link_entry_and_preserve_its_target",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 322 filtered out; finished in 0.03s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/windows-local.zip",
+            "member": "tests-1/resource/fs/fs_operations_handle_the_link_entry_and_preserve_its_target/command.json",
+            "command_sha256": "2681865d583834614297ecfde0b1aaa27ec71cddeb1411fb19b0f2521b55934f",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-driver",
+              "--test",
+              "20o_b3_fs_tutorial",
+              "--",
+              "fs_permission_and_validation_precede_host_access",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "D:\\project\\Xiao\\Xiao",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 173,
+              "sha256": "d8f877bebcc17c70faf9624559369e4beee31461dd98817cf35d37b2fb0c8c8d"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 293,
+              "sha256": "e551827726e06e537d529ecde47d04ee87a5970fa38bafdf93d7763ff8e6edf5"
+            },
+            "test": "fs_permission_and_validation_precede_host_access",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 1.72s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/windows-local.zip",
+            "member": "tests-1/resource/fs/fs_permission_and_validation_precede_host_access/command.json",
+            "command_sha256": "a2f259a4cb6bd2b4d3d11e8983dc2bff33f6deaa217d7cf24de1b64444926194",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-runtime",
+              "--lib",
+              "--",
+              "filesystem::tests::fs_rename_and_remove_preserve_nonempty_directories",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "D:\\project\\Xiao\\Xiao",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 228,
+              "sha256": "e35fcae686a85780f1f7a51cbd06660ad9f5d7e5ce21efaf6abebd4b4ec5277d"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 196,
+              "sha256": "eb261647a3dc5b00bb49fe6a67f426c2d3aa6e25cec913f0fee08f755e23e8ff"
+            },
+            "test": "filesystem::tests::fs_rename_and_remove_preserve_nonempty_directories",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 322 filtered out; finished in 0.01s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/windows-local.zip",
+            "member": "tests-1/resource/fs/fs_rename_and_remove_preserve_nonempty_directories/command.json",
+            "command_sha256": "55094be2ef6c3a9d8fed6098d18cf9e374eb37b7d8b4112da76f0b3e170a07c4",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-runtime",
+              "--lib",
+              "--",
+              "filesystem::tests::fs_windows_long_paths_allow_atomic_no_replace",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "D:\\project\\Xiao\\Xiao",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 191,
+              "sha256": "f5823281034a2ce1a807ff638d1438a6d85211b481ed55830a35bcd1d2b04483"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 196,
+              "sha256": "405615429eb631a5d088fb399f2acadaf4538e821afe8f12df97f859d8f9cd65"
+            },
+            "test": "filesystem::tests::fs_windows_long_paths_allow_atomic_no_replace",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 322 filtered out; finished in 0.02s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/windows-local.zip",
+            "member": "tests-1/resource/fs/fs_windows_long_paths_allow_atomic_no_replace/command.json",
+            "command_sha256": "f660fb245b604870c93d0e18dbd4ef4b602a19e78a00b73533e594575bd45050",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-runtime",
+              "--lib",
+              "--",
+              "filesystem::tests::fs_write_precommit_cancel_and_deadline_clean_up",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "D:\\project\\Xiao\\Xiao",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 193,
+              "sha256": "f629bed0279154d9887f1d2a58c1c746937bd13589c5599c82d7bb5df3da94cc"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 196,
+              "sha256": "eb261647a3dc5b00bb49fe6a67f426c2d3aa6e25cec913f0fee08f755e23e8ff"
+            },
+            "test": "filesystem::tests::fs_write_precommit_cancel_and_deadline_clean_up",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 322 filtered out; finished in 0.04s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/windows-local.zip",
+            "member": "tests-1/resource/fs/fs_write_precommit_cancel_and_deadline_clean_up/command.json",
+            "command_sha256": "3d66b15fd6516f744aee738459bafb29f978a268eb88103617493ec9f6b4070f",
+            "status": "passed"
+          }
+        ],
+        "passed": 8
+      },
+      "env": {
+        "cases": [
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-runtime",
+              "--lib",
+              "--",
+              "environment::tests::byte_limits_include_exact_name_and_value_boundaries",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "D:\\project\\Xiao\\Xiao",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 198,
+              "sha256": "bcf809f34176ffb758fa7ac229dce89f0cdac000d2d816e56a830212bfbbc6a8"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 196,
+              "sha256": "c7a7f1366398b09cabd4a55cd8661ccdb210410d7be28aadd03d56ee578f5df1"
+            },
+            "test": "environment::tests::byte_limits_include_exact_name_and_value_boundaries",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 322 filtered out; finished in 0.01s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/windows-local.zip",
+            "member": "tests-1/resource/env/byte_limits_include_exact_name_and_value_boundaries/command.json",
+            "command_sha256": "7fb0fd790c55f659ffbea40bbc66b3775b8cbc6fba16dd1b28347d7cc58b5392",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-driver",
+              "--test",
+              "20o_b3_env",
+              "--",
+              "cli_process_captures_only_authorized_omitted_environment",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "D:\\project\\Xiao\\Xiao",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 271,
+              "sha256": "3a37c0072ae134b44612bdf59f1afd32757ed1fac0f70cd4f96f898f51244cf7"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 193,
+              "sha256": "a83d2fea0a4b5621fb4e624faf3dd4b526a7cc104cc2a52fdb39015fe65f542a"
+            },
+            "test": "cli_process_captures_only_authorized_omitted_environment",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 3.64s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/windows-local.zip",
+            "member": "tests-1/resource/env/cli_process_captures_only_authorized_omitted_environment/command.json",
+            "command_sha256": "72000041697f986b17d8bb50385740f3f74d8f5a975036febe2e6f3625869e14",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-runtime",
+              "--lib",
+              "--",
+              "environment::tests::gates_host_source_and_keeps_distinct_snapshots",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "D:\\project\\Xiao\\Xiao",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 193,
+              "sha256": "9b18f74bddb605c83c6856e830c3f7325b45625888b2ede1ceaf18b5a98bfbfc"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 196,
+              "sha256": "c7a7f1366398b09cabd4a55cd8661ccdb210410d7be28aadd03d56ee578f5df1"
+            },
+            "test": "environment::tests::gates_host_source_and_keeps_distinct_snapshots",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 322 filtered out; finished in 0.00s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/windows-local.zip",
+            "member": "tests-1/resource/env/gates_host_source_and_keeps_distinct_snapshots/command.json",
+            "command_sha256": "3576847156a42eefbb232f695962f4f464fb738eff1c9d732ff162d2ed9a6e96",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-runtime",
+              "--lib",
+              "--",
+              "environment::tests::interruptions_preserve_entries_and_budget",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "D:\\project\\Xiao\\Xiao",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 188,
+              "sha256": "8264a49fbf5249467d59a4b181909dc61073e4b76a4255515e247c1246e83d7a"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 196,
+              "sha256": "c7a7f1366398b09cabd4a55cd8661ccdb210410d7be28aadd03d56ee578f5df1"
+            },
+            "test": "environment::tests::interruptions_preserve_entries_and_budget",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 322 filtered out; finished in 0.00s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/windows-local.zip",
+            "member": "tests-1/resource/env/interruptions_preserve_entries_and_budget/command.json",
+            "command_sha256": "a17895f4b75467f8e79d76964ecbfd07eee57cbee371f586b8d67ae9245bfa99",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-runtime",
+              "--lib",
+              "--",
+              "environment::tests::output_allocation_failure_preserves_the_snapshot",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "D:\\project\\Xiao\\Xiao",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 195,
+              "sha256": "447a82bd63a1b20aab3b8bd542c47fc1f2a66197bc1e64dfbb3f7e62102ba2c0"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 196,
+              "sha256": "405615429eb631a5d088fb399f2acadaf4538e821afe8f12df97f859d8f9cd65"
+            },
+            "test": "environment::tests::output_allocation_failure_preserves_the_snapshot",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 322 filtered out; finished in 0.00s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/windows-local.zip",
+            "member": "tests-1/resource/env/output_allocation_failure_preserves_the_snapshot/command.json",
+            "command_sha256": "dcafa41d4e111d6a4e94c51b53ad44611a05d52900ecc0fc55a7b841187b5b69",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-runtime",
+              "--lib",
+              "--",
+              "environment::tests::pair_budget_counts_only_committed_names",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "D:\\project\\Xiao\\Xiao",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 186,
+              "sha256": "28aa4d5e5a85251d5ba8ef6a79b66c95c8a1c152d23278db2c7b3994c4319ff6"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 196,
+              "sha256": "405615429eb631a5d088fb399f2acadaf4538e821afe8f12df97f859d8f9cd65"
+            },
+            "test": "environment::tests::pair_budget_counts_only_committed_names",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 322 filtered out; finished in 0.02s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/windows-local.zip",
+            "member": "tests-1/resource/env/pair_budget_counts_only_committed_names/command.json",
+            "command_sha256": "8c6687ec405da3d0cf29ec178115f2a9a7503ee11f80654a0db2df7452775984",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-runtime",
+              "--lib",
+              "--",
+              "environment::tests::platform_name_equivalence_governs_duplicate_lookup_and_removal",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "D:\\project\\Xiao\\Xiao",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 209,
+              "sha256": "10b73052ba7faf971419125592931a6642191063c4014b99fcd71386848baffa"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 196,
+              "sha256": "b4441f04747dbe7385811addf6460a77d9c86ca0439c2d0c9eef3ffec353d55a"
+            },
+            "test": "environment::tests::platform_name_equivalence_governs_duplicate_lookup_and_removal",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 322 filtered out; finished in 0.00s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/windows-local.zip",
+            "member": "tests-1/resource/env/platform_name_equivalence_governs_duplicate_lookup_and_removal/command.json",
+            "command_sha256": "f7d963cf3dcb2a1ae904839a0f0f2effd514bd5a70130ab0abd3da27748f98f6",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-runtime",
+              "--lib",
+              "--",
+              "environment::tests::rejects_invalid_names_and_values",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "D:\\project\\Xiao\\Xiao",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 179,
+              "sha256": "e9b42c4e5e78ad84584d8d5681e9d723ea37139132abbdfa49fbd74a336515da"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 196,
+              "sha256": "eb261647a3dc5b00bb49fe6a67f426c2d3aa6e25cec913f0fee08f755e23e8ff"
+            },
+            "test": "environment::tests::rejects_invalid_names_and_values",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 322 filtered out; finished in 0.00s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/windows-local.zip",
+            "member": "tests-1/resource/env/rejects_invalid_names_and_values/command.json",
+            "command_sha256": "82ea57c7100992d9f2bd68bdbaf5bb7365053fb97e167e252b0a29a8ab5a98cc",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-runtime",
+              "--lib",
+              "--",
+              "environment::tests::rejects_invalid_native_unicode",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "D:\\project\\Xiao\\Xiao",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 177,
+              "sha256": "8446d52af770ad82700722ae7d27507f6e4345a77b59e773f4ac1fc6695e91a0"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 196,
+              "sha256": "eb261647a3dc5b00bb49fe6a67f426c2d3aa6e25cec913f0fee08f755e23e8ff"
+            },
+            "test": "environment::tests::rejects_invalid_native_unicode",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 322 filtered out; finished in 0.00s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/windows-local.zip",
+            "member": "tests-1/resource/env/rejects_invalid_native_unicode/command.json",
+            "command_sha256": "cea32cd92230dd27e1c6b103725e1737d9f47bb48ae448270c07b01974850df5",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-runtime",
+              "--lib",
+              "--",
+              "environment::tests::shares_committed_mutations_only_within_one_run",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "D:\\project\\Xiao\\Xiao",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 193,
+              "sha256": "f7c019f0eb2d2df8ea8146b4cd953f9af5b8282513df668d7c6244c682ab016e"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 196,
+              "sha256": "eb261647a3dc5b00bb49fe6a67f426c2d3aa6e25cec913f0fee08f755e23e8ff"
+            },
+            "test": "environment::tests::shares_committed_mutations_only_within_one_run",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 322 filtered out; finished in 0.00s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/windows-local.zip",
+            "member": "tests-1/resource/env/shares_committed_mutations_only_within_one_run/command.json",
+            "command_sha256": "ce342607dfd7152672abde1f5e857caca865850fb98885b542623cf4585da54c",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-runtime",
+              "--lib",
+              "--",
+              "environment::tests::total_budget_accounts_for_replacement_and_failure",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "D:\\project\\Xiao\\Xiao",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 196,
+              "sha256": "5fbef30c6800adeff907c6ece69316a8b3de59e312305749db7c9193f678775f"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 196,
+              "sha256": "eb261647a3dc5b00bb49fe6a67f426c2d3aa6e25cec913f0fee08f755e23e8ff"
+            },
+            "test": "environment::tests::total_budget_accounts_for_replacement_and_failure",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 322 filtered out; finished in 0.01s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/windows-local.zip",
+            "member": "tests-1/resource/env/total_budget_accounts_for_replacement_and_failure/command.json",
+            "command_sha256": "3f8c121923e616e8b5ed510898215a232e3a8d0b702fc1641f9e80fb6ebc0039",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-runtime",
+              "--lib",
+              "--",
+              "environment::tests::validates_types_authorization_arguments_and_budget_before_checkpoint",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "D:\\project\\Xiao\\Xiao",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 215,
+              "sha256": "a25f7847af8f98e769620a3d266eccc9b0e465ae914cf2b51f0dccdd2a2e1728"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 196,
+              "sha256": "eb261647a3dc5b00bb49fe6a67f426c2d3aa6e25cec913f0fee08f755e23e8ff"
+            },
+            "test": "environment::tests::validates_types_authorization_arguments_and_budget_before_checkpoint",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 322 filtered out; finished in 0.00s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/windows-local.zip",
+            "member": "tests-1/resource/env/validates_types_authorization_arguments_and_budget_before_checkpoint/command.json",
+            "command_sha256": "ddbbcd545be39d9befe9a9483854c1c7546cfcee2fb6866f4d87e6c533a5766f",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-driver",
+              "--test",
+              "20o_b3_env",
+              "--",
+              "vm_environment_errors_and_byte_limits",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "D:\\project\\Xiao\\Xiao",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 242,
+              "sha256": "26fd929e9eeb23b5e72889675ed9f55a7b73c13f0a25b52ee973e2f91a1842a5"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 277,
+              "sha256": "3cea43abc863632346f9b3ca1f66b25564ed255839c0c88b96212ba101ab72ca"
+            },
+            "test": "vm_environment_errors_and_byte_limits",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 1.82s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/windows-local.zip",
+            "member": "tests-1/resource/env/vm_environment_errors_and_byte_limits/command.json",
+            "command_sha256": "b48171cebaa23cc84298b866535ddf109ab0365c79a26c95cad42e74076313f5",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-driver",
+              "--test",
+              "20o_b3_env",
+              "--",
+              "vm_environment_is_shared_with_workers_and_uses_run_control",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "D:\\project\\Xiao\\Xiao",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 276,
+              "sha256": "b11b0d0a9f045be88760011a6ea839abd0a608e3b99850de9c0124ffe3c28742"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 193,
+              "sha256": "b6ac5a65d32ba5e5c79f1a1a4dd55b8e79786431475f9c5861c55f4754e21ab8"
+            },
+            "test": "vm_environment_is_shared_with_workers_and_uses_run_control",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 1.22s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/windows-local.zip",
+            "member": "tests-1/resource/env/vm_environment_is_shared_with_workers_and_uses_run_control/command.json",
+            "command_sha256": "9712100abe880a18ebef2f20acd7689c66fd1801feb356d9a489a79f144ef0ed",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-driver",
+              "--test",
+              "20o_b3_env",
+              "--",
+              "vm_snapshots_are_distinct_and_invalid_input_is_rejected_before_execution",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "D:\\project\\Xiao\\Xiao",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 198,
+              "sha256": "0092956c9c555b5a10d2e9ca6208978173973c1de4630fefc50b6cec2098422c"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 193,
+              "sha256": "2dd9f9fedb6ac32da543f278691ccf12b57efcd5724ce84b92400376ac32c304"
+            },
+            "test": "vm_snapshots_are_distinct_and_invalid_input_is_rejected_before_execution",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 4.15s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/windows-local.zip",
+            "member": "tests-1/resource/env/vm_snapshots_are_distinct_and_invalid_input_is_rejected_before_execution/command.json",
+            "command_sha256": "8583153bf912c400d6c0db5a0e36630d2945c5cdfc086cafd59111fd769cbffd",
+            "status": "passed"
+          }
+        ],
+        "passed": 15
+      },
+      "log": {
+        "cases": [
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-runtime",
+              "--lib",
+              "--",
+              "log::tests::attempts_include_1023_and_1024_and_reject_1025",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "D:\\project\\Xiao\\Xiao",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 185,
+              "sha256": "59a2908d6de0265fdfea19206edbcd9d765f046893892accd256842627705ad7"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 196,
+              "sha256": "eb261647a3dc5b00bb49fe6a67f426c2d3aa6e25cec913f0fee08f755e23e8ff"
+            },
+            "test": "log::tests::attempts_include_1023_and_1024_and_reject_1025",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 322 filtered out; finished in 0.01s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/windows-local.zip",
+            "member": "tests-1/resource/log/attempts_include_1023_and_1024_and_reject_1025/command.json",
+            "command_sha256": "bd7b778ba1c214033605f4e5e4b289838202cba06804564a4dc0b86c5dd2bcdd",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-driver",
+              "--test",
+              "20o_b3_log_vm",
+              "--",
+              "child_writes_use_one_run_quota_and_capture_even_with_one_debug_event",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "D:\\project\\Xiao\\Xiao",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 193,
+              "sha256": "1c3ed5ecaf7d8f608d8aa3971f028b51d3b06a02aa31610a77b53bd1778451ba"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 283,
+              "sha256": "094603da104bd1d441de35b41f5ef08ef7d07eea87aa99f47c868b2c4a2c0cbe"
+            },
+            "test": "child_writes_use_one_run_quota_and_capture_even_with_one_debug_event",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 1.08s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/windows-local.zip",
+            "member": "tests-1/resource/log/child_writes_use_one_run_quota_and_capture_even_with_one_debug_event/command.json",
+            "command_sha256": "a1d5598ff7b078b48039b8e1ba151ee43ae61234ee8e52f2b670ca2908d35618",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-runtime",
+              "--lib",
+              "--",
+              "log::tests::concurrent_writers_share_quotas_and_flush_whole_records_in_delivery_order",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "D:\\project\\Xiao\\Xiao",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 212,
+              "sha256": "bbd0e93d40543f059d70138a392b559c3e38c9ed7ee8928c2acf606bcfe4902b"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 196,
+              "sha256": "c7a7f1366398b09cabd4a55cd8661ccdb210410d7be28aadd03d56ee578f5df1"
+            },
+            "test": "log::tests::concurrent_writers_share_quotas_and_flush_whole_records_in_delivery_order",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 322 filtered out; finished in 0.10s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/windows-local.zip",
+            "member": "tests-1/resource/log/concurrent_writers_share_quotas_and_flush_whole_records_in_delivery_order/command.json",
+            "command_sha256": "2a94ad5436cea343a7fe4d9659b50e4cd5ebfc82c33d3bba96422829286fdbed",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-runtime",
+              "--lib",
+              "--",
+              "log::tests::controls_and_operation_timeout_apply_before_and_after_delivery_starts",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "D:\\project\\Xiao\\Xiao",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 208,
+              "sha256": "c06b7c4530be2455f4a318bf0842a5486dc991d387cf55f711a48aa75e3c0345"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 196,
+              "sha256": "eb261647a3dc5b00bb49fe6a67f426c2d3aa6e25cec913f0fee08f755e23e8ff"
+            },
+            "test": "log::tests::controls_and_operation_timeout_apply_before_and_after_delivery_starts",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 322 filtered out; finished in 0.00s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/windows-local.zip",
+            "member": "tests-1/resource/log/controls_and_operation_timeout_apply_before_and_after_delivery_starts/command.json",
+            "command_sha256": "6158651e4b3afe435a79d182e0ee68bd170ac6793d3357ad39d19a0772c8b598",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-runtime",
+              "--lib",
+              "--",
+              "log::tests::cumulative_bytes_include_separators_and_reject_one_over",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "D:\\project\\Xiao\\Xiao",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 194,
+              "sha256": "b0a49531a48d508b49aa4611836f2731ae27da791a18bf6266a440dc7e4d6815"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 196,
+              "sha256": "c7a7f1366398b09cabd4a55cd8661ccdb210410d7be28aadd03d56ee578f5df1"
+            },
+            "test": "log::tests::cumulative_bytes_include_separators_and_reject_one_over",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 322 filtered out; finished in 0.05s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/windows-local.zip",
+            "member": "tests-1/resource/log/cumulative_bytes_include_separators_and_reject_one_over/command.json",
+            "command_sha256": "080f9fcc1f5829835599e8f56ad93b186195657aedba71cd82b166d36c13d8da",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-driver",
+              "--test",
+              "20o_b3_log_vm",
+              "--",
+              "driver_control_uses_cancellation_before_an_expired_run",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "D:\\project\\Xiao\\Xiao",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 179,
+              "sha256": "0b75db69c56df521d3e741526b913a8c61a07c9223c465794701fcf7bdf20639"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 199,
+              "sha256": "45a26393d7fd3d58e434ca9b526381822e812cac31a02785a9a898dc63bd941a"
+            },
+            "test": "driver_control_uses_cancellation_before_an_expired_run",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/windows-local.zip",
+            "member": "tests-1/resource/log/driver_control_uses_cancellation_before_an_expired_run/command.json",
+            "command_sha256": "1e7e050e15cbc00652e84287279f274a6b2c5911a4cc05c041b3954b29a45582",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-runtime",
+              "--lib",
+              "--",
+              "log::tests::four_levels_empty_and_multibyte_messages_use_fixed_utc_and_flush",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "D:\\project\\Xiao\\Xiao",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 203,
+              "sha256": "9cc1de5d8078caad91dd4fd98b6a3f0b97f12a71b65c36430573ee8354544997"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 196,
+              "sha256": "eb261647a3dc5b00bb49fe6a67f426c2d3aa6e25cec913f0fee08f755e23e8ff"
+            },
+            "test": "log::tests::four_levels_empty_and_multibyte_messages_use_fixed_utc_and_flush",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 322 filtered out; finished in 0.00s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/windows-local.zip",
+            "member": "tests-1/resource/log/four_levels_empty_and_multibyte_messages_use_fixed_utc_and_flush/command.json",
+            "command_sha256": "2db30f7cd5d8d9ff4946e6b8a587b7f1990b269ac73c312003e864309ae04132",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-runtime",
+              "--lib",
+              "--",
+              "log::tests::message_and_encoded_byte_limits_include_the_boundary",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "D:\\project\\Xiao\\Xiao",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 191,
+              "sha256": "41a7a1880376f463640f9d8b9d834ef1de99ab82ed18a711363ab3d52ee32ba9"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 196,
+              "sha256": "b4441f04747dbe7385811addf6460a77d9c86ca0439c2d0c9eef3ffec353d55a"
+            },
+            "test": "log::tests::message_and_encoded_byte_limits_include_the_boundary",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 322 filtered out; finished in 0.00s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/windows-local.zip",
+            "member": "tests-1/resource/log/message_and_encoded_byte_limits_include_the_boundary/command.json",
+            "command_sha256": "9121951160bea8a8049b7021c95bb10e6d64dba92cf25342e49b7f433adb2d30",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-runtime",
+              "--lib",
+              "--",
+              "log::tests::rejected_admission_and_failed_io_keep_the_right_quota_and_bytes",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "D:\\project\\Xiao\\Xiao",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 202,
+              "sha256": "9e8573a5e17526ce9014507ed75d4728dac305c36868ba9ba5d34fcca925ca60"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 196,
+              "sha256": "c7a7f1366398b09cabd4a55cd8661ccdb210410d7be28aadd03d56ee578f5df1"
+            },
+            "test": "log::tests::rejected_admission_and_failed_io_keep_the_right_quota_and_bytes",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 322 filtered out; finished in 0.00s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/windows-local.zip",
+            "member": "tests-1/resource/log/rejected_admission_and_failed_io_keep_the_right_quota_and_bytes/command.json",
+            "command_sha256": "ee1dfc9840d43af2debfb4a8cdc44e8703d693abb146e1329cf5954224035dbf",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-runtime",
+              "--lib",
+              "--",
+              "log::tests::signature_capabilities_parameters_and_budget_precede_host_access",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "D:\\project\\Xiao\\Xiao",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 203,
+              "sha256": "ea1b6c99457a5c740118b176f03618f0263435f64657d07a3a38710d687f2f39"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 196,
+              "sha256": "eb261647a3dc5b00bb49fe6a67f426c2d3aa6e25cec913f0fee08f755e23e8ff"
+            },
+            "test": "log::tests::signature_capabilities_parameters_and_budget_precede_host_access",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 322 filtered out; finished in 0.00s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/windows-local.zip",
+            "member": "tests-1/resource/log/signature_capabilities_parameters_and_budget_precede_host_access/command.json",
+            "command_sha256": "b1cb0bdf88b951d9a5241337ae12c470a2e3ebe178c73ef2aac0582334896eaa",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-driver",
+              "--test",
+              "20o_b3_log_vm",
+              "--",
+              "table_drop_uses_the_same_log_output_and_catch_finally_keep_release_order",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "D:\\project\\Xiao\\Xiao",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 197,
+              "sha256": "05dbd61cb3d4b58625cbdcd15dbbf3331fbd2b937515ba909946afc9bfe05222"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 199,
+              "sha256": "45a26393d7fd3d58e434ca9b526381822e812cac31a02785a9a898dc63bd941a"
+            },
+            "test": "table_drop_uses_the_same_log_output_and_catch_finally_keep_release_order",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.03s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/windows-local.zip",
+            "member": "tests-1/resource/log/table_drop_uses_the_same_log_output_and_catch_finally_keep_release_order/command.json",
+            "command_sha256": "0fe2e356931cc9812ed5ff4d400468f17f0cfeb195d4e0c2275d8ca4210e543d",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-runtime",
+              "--lib",
+              "--",
+              "log::tests::waiting_for_output_checks_control_and_deadline_without_reading_wall_clock",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "D:\\project\\Xiao\\Xiao",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 212,
+              "sha256": "5719125e830947c6a629bc36cba35e8959d371160367a1c160452aef4020f3ce"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 196,
+              "sha256": "c7a7f1366398b09cabd4a55cd8661ccdb210410d7be28aadd03d56ee578f5df1"
+            },
+            "test": "log::tests::waiting_for_output_checks_control_and_deadline_without_reading_wall_clock",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 322 filtered out; finished in 0.05s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/windows-local.zip",
+            "member": "tests-1/resource/log/waiting_for_output_checks_control_and_deadline_without_reading_wall_clock/command.json",
+            "command_sha256": "b06b74ae73bd62853d0d8e79dfb2d2402773caedb7d3d8eea5f3863263de89ff",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-runtime",
+              "--lib",
+              "--",
+              "log::tests::wall_samples_can_go_back_and_clock_conversion_and_allocation_errors_propagate",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "D:\\project\\Xiao\\Xiao",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 216,
+              "sha256": "463beae06aff62ecf34352a538b3ffdf997b0ccfff02ee1cd64a234e5d96f5ad"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 196,
+              "sha256": "c7a7f1366398b09cabd4a55cd8661ccdb210410d7be28aadd03d56ee578f5df1"
+            },
+            "test": "log::tests::wall_samples_can_go_back_and_clock_conversion_and_allocation_errors_propagate",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 322 filtered out; finished in 0.00s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/windows-local.zip",
+            "member": "tests-1/resource/log/wall_samples_can_go_back_and_clock_conversion_and_allocation_errors_propagate/command.json",
+            "command_sha256": "06ca5922806300352cff549c0754b301421436a1d22dfa9bfda3cf61b71e3773",
+            "status": "passed"
+          }
+        ],
+        "passed": 13
+      }
+    },
+    "Linux": {
+      "time": {
+        "cases": [
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-runtime",
+              "--lib",
+              "--",
+              "time::tests::controlled_sleep_checks_control_before_completion",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "/home/xiaoczx/b3-7c-24e7d6af/source-lf",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 189,
+              "sha256": "5cb6924d83d76305fe3c6b1245ad1db2b7ce5783eb2999e4eb240819546ea719"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 186,
+              "sha256": "417f30ce07d64ef17a50a1674c6152018355385d69edb45ff86013e20ce45a06"
+            },
+            "test": "time::tests::controlled_sleep_checks_control_before_completion",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 322 filtered out; finished in 0.00s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/linux-local.zip",
+            "member": "tests-3/resource/time/controlled_sleep_checks_control_before_completion/command.json",
+            "command_sha256": "cc1e0f07b43dfc57e40819b29a0dc8230a2943b5b7186fe6d8d1b227a98e20a8",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-runtime",
+              "--lib",
+              "--",
+              "time::tests::formats_frozen_bounds_and_negative_fractions",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "/home/xiaoczx/b3-7c-24e7d6af/source-lf",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 184,
+              "sha256": "ed944fa970f29fb6ba9c8c9a48175b5e40d113472f1269e55967f5a8a243764c"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 809,
+              "sha256": "c26335e0a4e53600e87d083f2f900af0c2a3ff8bb13154c995a9c3edfa60f6a9"
+            },
+            "test": "time::tests::formats_frozen_bounds_and_negative_fractions",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 322 filtered out; finished in 0.00s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/linux-local.zip",
+            "member": "tests-3/resource/time/formats_frozen_bounds_and_negative_fractions/command.json",
+            "command_sha256": "5136962075afa7a58b82d6011546c0471e100900b168a784d5c9e607de44c6b7",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-runtime",
+              "--lib",
+              "--",
+              "abi::abi_time::tests::host_wait_respects_duration_and_cooperative_cancel",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "/home/xiaoczx/b3-7c-24e7d6af/source-lf",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 530,
+              "sha256": "0a98f563c42bb24f6f6078b5379d1fd82901c3dd29ec367beae366414499fd8e"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 186,
+              "sha256": "df949817a9e090aaede9368b61f55d0742e582befae3a04e8e8f702baab41742"
+            },
+            "test": "abi::abi_time::tests::host_wait_respects_duration_and_cooperative_cancel",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 322 filtered out; finished in 0.56s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/linux-local.zip",
+            "member": "supplement-1/resource/time/host_wait_respects_duration_and_cooperative_cancel/command.json",
+            "command_sha256": "fe41683c10c5ba201e3e2572db5067a449349a5841938532bf95dc8e1294c905",
+            "first_attempt": {
+              "argv": [
+                "cargo",
+                "+1.96.0",
+                "test",
+                "--locked",
+                "--manifest-path",
+                "core/rust/Cargo.toml",
+                "-p",
+                "xiao-runtime",
+                "--lib",
+                "--",
+                "abi_time::tests::host_wait_respects_duration_and_cooperative_cancel",
+                "--exact",
+                "--nocapture"
+              ],
+              "cwd": "/home/xiaoczx/b3-7c-24e7d6af/source-lf",
+              "exit": 0,
+              "stdout": {
+                "path": "stdout.log",
+                "bytes": 115,
+                "sha256": "1d5c87980374470565918d5ac4011020626630fd29f076e90c47dc462c2fae81"
+              },
+              "stderr": {
+                "path": "stderr.log",
+                "bytes": 186,
+                "sha256": "417f30ce07d64ef17a50a1674c6152018355385d69edb45ff86013e20ce45a06"
+              },
+              "test": "abi_time::tests::host_wait_respects_duration_and_cooperative_cancel",
+              "hits": 0,
+              "summaries": [
+                "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 323 filtered out; finished in 0.00s"
+              ],
+              "passed": false,
+              "evidence": "logs/c/linux-local.zip",
+              "member": "tests-3/resource/time/host_wait_respects_duration_and_cooperative_cancel/command.json",
+              "command_sha256": "3321a23f7db50e4e52eaf236d2d3b4b4215f7905270c8fd86adbac24ebf09d7f"
+            },
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-driver",
+              "--test",
+              "20o_b3_time_tutorial",
+              "--",
+              "time_driver_control_interrupts_a_long_sleep",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "/home/xiaoczx/b3-7c-24e7d6af/source-lf",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 168,
+              "sha256": "1334881a5cfbebf27f319b45b5fcb9d90c71bf01ac5ebdc5aee50c3f2cbda53d"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 203,
+              "sha256": "42bc6041fda99e2832601e75546f28b7b08c16ce6b16da0a4b2e1fa2262773e9"
+            },
+            "test": "time_driver_control_interrupts_a_long_sleep",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.26s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/linux-local.zip",
+            "member": "tests-3/resource/time/time_driver_control_interrupts_a_long_sleep/command.json",
+            "command_sha256": "17798bf1ab2653061bc0b5a4eadfe692deadb382c667c0dcfdb5e1bf903a676b",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-driver",
+              "--test",
+              "20o_b3_time_tutorial",
+              "--",
+              "time_vm_errors_and_child_clock_follow_the_frozen_contract",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "/home/xiaoczx/b3-7c-24e7d6af/source-lf",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 182,
+              "sha256": "9833fbc44e61b2777c8a5e056159a8ad23fdb162e99f8ccca0ce110b40f409aa"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 203,
+              "sha256": "3afe125207bedbd369a64b1c95c853bde079d09c988864895cf5f5cbca166fa8"
+            },
+            "test": "time_vm_errors_and_child_clock_follow_the_frozen_contract",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 6.73s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/linux-local.zip",
+            "member": "tests-3/resource/time/time_vm_errors_and_child_clock_follow_the_frozen_contract/command.json",
+            "command_sha256": "a980e6f9727880e476d3bf02b893a034f2550fe90adac50c65ae4ba1910e0603",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-runtime",
+              "--lib",
+              "--",
+              "abi::abi_time::tests::validates_borrowed_inputs_and_preserves_owned_output_on_failure",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "/home/xiaoczx/b3-7c-24e7d6af/source-lf",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 212,
+              "sha256": "fef77498b3d831cdd0556d11dacb9eaf9506082e64bc01d8ff9f0522da293f09"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 186,
+              "sha256": "5c7a656931a0f047bb2ba23e1a63fa89d84dc9dfb355ded7d8c94432eebbe021"
+            },
+            "test": "abi::abi_time::tests::validates_borrowed_inputs_and_preserves_owned_output_on_failure",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 322 filtered out; finished in 0.00s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/linux-local.zip",
+            "member": "supplement-1/resource/time/validates_borrowed_inputs_and_preserves_owned_output_on_failure/command.json",
+            "command_sha256": "d78996363482df62fba60f40e97331049dcf91b5610ce4d50911bfbe886363da",
+            "first_attempt": {
+              "argv": [
+                "cargo",
+                "+1.96.0",
+                "test",
+                "--locked",
+                "--manifest-path",
+                "core/rust/Cargo.toml",
+                "-p",
+                "xiao-runtime",
+                "--lib",
+                "--",
+                "abi_time::tests::validates_borrowed_inputs_and_preserves_owned_output_on_failure",
+                "--exact",
+                "--nocapture"
+              ],
+              "cwd": "/home/xiaoczx/b3-7c-24e7d6af/source-lf",
+              "exit": 0,
+              "stdout": {
+                "path": "stdout.log",
+                "bytes": 115,
+                "sha256": "1d5c87980374470565918d5ac4011020626630fd29f076e90c47dc462c2fae81"
+              },
+              "stderr": {
+                "path": "stderr.log",
+                "bytes": 186,
+                "sha256": "417f30ce07d64ef17a50a1674c6152018355385d69edb45ff86013e20ce45a06"
+              },
+              "test": "abi_time::tests::validates_borrowed_inputs_and_preserves_owned_output_on_failure",
+              "hits": 0,
+              "summaries": [
+                "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 323 filtered out; finished in 0.00s"
+              ],
+              "passed": false,
+              "evidence": "logs/c/linux-local.zip",
+              "member": "tests-3/resource/time/validates_borrowed_inputs_and_preserves_owned_output_on_failure/command.json",
+              "command_sha256": "9d7d5c984861a5040789b3b3cd4a81dc689470d269ea8206d08ac6a8e78924e3"
+            },
+            "status": "passed"
+          }
+        ],
+        "passed": 6
+      },
+      "args": {
+        "cases": [
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-runtime",
+              "--lib",
+              "--",
+              "abi::abi_args::tests::abi_validates_before_replacing_owned_output",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "/home/xiaoczx/b3-7c-24e7d6af/source-lf",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 192,
+              "sha256": "2e7e7dbf924316475c49405c0aa49ea3fbd0e3b4c00596681f0d7b6d44711b91"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 186,
+              "sha256": "417f30ce07d64ef17a50a1674c6152018355385d69edb45ff86013e20ce45a06"
+            },
+            "test": "abi::abi_args::tests::abi_validates_before_replacing_owned_output",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 322 filtered out; finished in 0.00s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/linux-local.zip",
+            "member": "supplement-1/resource/args/abi_validates_before_replacing_owned_output/command.json",
+            "command_sha256": "21e6da086434609738dd6b99d10bdc473bd0aa4802124c7766ee93782bbc1218",
+            "first_attempt": {
+              "argv": [
+                "cargo",
+                "+1.96.0",
+                "test",
+                "--locked",
+                "--manifest-path",
+                "core/rust/Cargo.toml",
+                "-p",
+                "xiao-runtime",
+                "--lib",
+                "--",
+                "abi_args::tests::abi_validates_before_replacing_owned_output",
+                "--exact",
+                "--nocapture"
+              ],
+              "cwd": "/home/xiaoczx/b3-7c-24e7d6af/source-lf",
+              "exit": 0,
+              "stdout": {
+                "path": "stdout.log",
+                "bytes": 115,
+                "sha256": "1d5c87980374470565918d5ac4011020626630fd29f076e90c47dc462c2fae81"
+              },
+              "stderr": {
+                "path": "stderr.log",
+                "bytes": 186,
+                "sha256": "417f30ce07d64ef17a50a1674c6152018355385d69edb45ff86013e20ce45a06"
+              },
+              "test": "abi_args::tests::abi_validates_before_replacing_owned_output",
+              "hits": 0,
+              "summaries": [
+                "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 323 filtered out; finished in 0.00s"
+              ],
+              "passed": false,
+              "evidence": "logs/c/linux-local.zip",
+              "member": "tests-3/resource/args/abi_validates_before_replacing_owned_output/command.json",
+              "command_sha256": "2e747bc1738c3f72774c1b8e9d0f336603471ee1198679000f5e2f40eba641cf"
+            },
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-runtime",
+              "--lib",
+              "--",
+              "arguments::tests::admission_checks_count_then_each_item_in_order",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "/home/xiaoczx/b3-7c-24e7d6af/source-lf",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 191,
+              "sha256": "037e16b43255f64b2ec343e3c84aa508e577ceb47b86b6880737078085d049a0"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 186,
+              "sha256": "417f30ce07d64ef17a50a1674c6152018355385d69edb45ff86013e20ce45a06"
+            },
+            "test": "arguments::tests::admission_checks_count_then_each_item_in_order",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 322 filtered out; finished in 0.00s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/linux-local.zip",
+            "member": "tests-3/resource/args/admission_checks_count_then_each_item_in_order/command.json",
+            "command_sha256": "590ef9609b0c0ca96f32f10d98828c97cd83fb4188f604fe4243a47c6c7e3518",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-runtime",
+              "--lib",
+              "--",
+              "arguments::tests::allocation_failure_does_not_publish_a_partial_result",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "/home/xiaoczx/b3-7c-24e7d6af/source-lf",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 197,
+              "sha256": "b3d3b85cc052a1f00063e79deb883a3c0dcde8d93eb2243128163703ceed8211"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 186,
+              "sha256": "df949817a9e090aaede9368b61f55d0742e582befae3a04e8e8f702baab41742"
+            },
+            "test": "arguments::tests::allocation_failure_does_not_publish_a_partial_result",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 322 filtered out; finished in 0.00s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/linux-local.zip",
+            "member": "tests-3/resource/args/allocation_failure_does_not_publish_a_partial_result/command.json",
+            "command_sha256": "00dca2b3a4d61c12ac24b8c47422b0d372d77fb83d70c71ff39f44b78e774028",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-driver",
+              "--test",
+              "20o_b3_args_cli",
+              "--features",
+              "args-cli-native-test",
+              "--",
+              "native::args_cli_matches_native_goldens_and_boundaries",
+              "--exact",
+              "--nocapture",
+              "--ignored"
+            ],
+            "cwd": "/home/xiaoczx/b3-7c-24e7d6af/source-lf",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 6704,
+              "sha256": "7acca14fd449ca06bc7edd5dbc68dd5e90c01c4d2c1ff4e6eb37bd5d38d69932"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 193,
+              "sha256": "0509a1f7ca6e0773dc89d7a173529eb4c81225ac23935ea4d3d4ba710f702e95"
+            },
+            "test": "native::args_cli_matches_native_goldens_and_boundaries",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 24.63s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/linux-local.zip",
+            "member": "args-native-2/entry/command.json",
+            "command_sha256": "22217b24f0816fafeccfa66b6113d86df975cf314274fdc795d7ecb69863d579",
+            "first_attempt": {
+              "argv": [
+                "cargo",
+                "+1.96.0",
+                "test",
+                "--locked",
+                "--manifest-path",
+                "core/rust/Cargo.toml",
+                "-p",
+                "xiao-driver",
+                "--test",
+                "20o_b3_args_cli",
+                "--features",
+                "args-cli-native-test",
+                "--",
+                "native::args_cli_matches_native_goldens_and_boundaries",
+                "--exact",
+                "--nocapture",
+                "--ignored"
+              ],
+              "cwd": "/home/xiaoczx/b3-7c-24e7d6af/source-lf",
+              "exit": 101,
+              "stdout": {
+                "path": "stdout.log",
+                "bytes": 268,
+                "sha256": "2c185080a5aaac61632bf75c13581b51d2f3991e0477244a629bc8a34a5f2023"
+              },
+              "stderr": {
+                "path": "stderr.log",
+                "bytes": 620,
+                "sha256": "9c6559df498457f4715fe271572017dd49f573d62743d801f13cd6f3cc3ee101"
+              },
+              "test": "native::args_cli_matches_native_goldens_and_boundaries",
+              "hits": 0,
+              "summaries": [
+                "test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.15s"
+              ],
+              "passed": false,
+              "evidence": "logs/c/linux-local.zip",
+              "member": "tests-3/resource/args/args_cli_matches_native_goldens_and_boundaries/command.json",
+              "command_sha256": "a8ce1cdaeef676198002b3190fe7b78c79a7e1c1100eaa017b51bc233010789c"
+            },
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-driver",
+              "--test",
+              "20o_b3_args_cli",
+              "--",
+              "args_snapshot_is_shared_with_children_and_scoped_to_one_run",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "/home/xiaoczx/b3-7c-24e7d6af/source-lf",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 184,
+              "sha256": "552fe842076c420433547f8fab4646f60973f69afccb49818f178bf2c1680b24"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 193,
+              "sha256": "fcbd2457393e0dbfc2a4ab6c4e0ce1a41f0392721e26264aa23d95578938fe38"
+            },
+            "test": "args_snapshot_is_shared_with_children_and_scoped_to_one_run",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 4.47s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/linux-local.zip",
+            "member": "tests-3/resource/args/args_snapshot_is_shared_with_children_and_scoped_to_one_run/command.json",
+            "command_sha256": "def87fa12728ab2d308d028d78c200811fe79810b071f1a49b2dab6c45e33129",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-runtime",
+              "--lib",
+              "--",
+              "arguments::tests::host_encoding_is_strict_and_checks_items_in_order",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "/home/xiaoczx/b3-7c-24e7d6af/source-lf",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 194,
+              "sha256": "70d805595aac194259f3a71f6f4c79482c96e7ed9ed51f16464f050c4306e640"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 186,
+              "sha256": "417f30ce07d64ef17a50a1674c6152018355385d69edb45ff86013e20ce45a06"
+            },
+            "test": "arguments::tests::host_encoding_is_strict_and_checks_items_in_order",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 322 filtered out; finished in 0.00s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/linux-local.zip",
+            "member": "tests-3/resource/args/host_encoding_is_strict_and_checks_items_in_order/command.json",
+            "command_sha256": "3981631bd984d9adb4b3728af2997af95afc48036b83c3dfc437838ca7e890d8",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-runtime",
+              "--lib",
+              "--",
+              "arguments::tests::owned_results_keep_the_snapshot_private_and_independent",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "/home/xiaoczx/b3-7c-24e7d6af/source-lf",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 200,
+              "sha256": "c5930f8b2553cd2cdd5134198767f694fbe13b68ccccd7d99cc4048542d768dd"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 186,
+              "sha256": "dcdf9f4f0f31bff4ea9d3b768d6c23f791fc20645804709e3be14aa9f5e42ec2"
+            },
+            "test": "arguments::tests::owned_results_keep_the_snapshot_private_and_independent",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 322 filtered out; finished in 0.00s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/linux-local.zip",
+            "member": "tests-3/resource/args/owned_results_keep_the_snapshot_private_and_independent/command.json",
+            "command_sha256": "ad12dd6e8e6c7cbfc43fcf8771ac96a7a45b96b2fa32d4a1e2e2e2feb18ab3d6",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-driver",
+              "--test",
+              "20o_b3_args_cli",
+              "--",
+              "protocol_rejects_invalid_and_oversized_arguments_without_echoing_them",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "/home/xiaoczx/b3-7c-24e7d6af/source-lf",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 194,
+              "sha256": "0fc4f23f603ef6cd4a1c2e070f93900e3a2ba0f7a53f7e54ee12ddc1c20719ef"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 193,
+              "sha256": "09f4ea8c873ac946e6b7f8c95b32ba6c53b87227ec4edf6c9777df29a7eb5ccb"
+            },
+            "test": "protocol_rejects_invalid_and_oversized_arguments_without_echoing_them",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.00s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/linux-local.zip",
+            "member": "tests-3/resource/args/protocol_rejects_invalid_and_oversized_arguments_without_echoing_them/command.json",
+            "command_sha256": "54d9c54b341b6b22ad4731222e0ad58a15363be170b5cbc0184b2c206f1b87fc",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-driver",
+              "--test",
+              "20o_b3_args_cli",
+              "--",
+              "protocol_replays_frozen_args_from_all_three_entries",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "/home/xiaoczx/b3-7c-24e7d6af/source-lf",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 176,
+              "sha256": "1dcf5b2d1709f4078eb3a216948f52198d1f3c92e6b612c4face293e6f7cb297"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 193,
+              "sha256": "ee5095cc961e3e0c0415f459bbd31b326a067d31e5afdbb8eae4fe7bfae5889c"
+            },
+            "test": "protocol_replays_frozen_args_from_all_three_entries",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 6.50s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/linux-local.zip",
+            "member": "tests-3/resource/args/protocol_replays_frozen_args_from_all_three_entries/command.json",
+            "command_sha256": "9f6335e6e645b9c4017ff09080e2d604b2a6f8720f11bda6e6608282edbd4687",
+            "status": "passed"
+          }
+        ],
+        "passed": 9
+      },
+      "cli": {
+        "cases": [
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-driver",
+              "--test",
+              "20o_b3_args_cli",
+              "--features",
+              "args-cli-native-test",
+              "--",
+              "native::args_cli_matches_native_goldens_and_boundaries",
+              "--exact",
+              "--nocapture",
+              "--ignored"
+            ],
+            "cwd": "/home/xiaoczx/b3-7c-24e7d6af/source-lf",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 6704,
+              "sha256": "7acca14fd449ca06bc7edd5dbc68dd5e90c01c4d2c1ff4e6eb37bd5d38d69932"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 193,
+              "sha256": "0509a1f7ca6e0773dc89d7a173529eb4c81225ac23935ea4d3d4ba710f702e95"
+            },
+            "test": "native::args_cli_matches_native_goldens_and_boundaries",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 24.63s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/linux-local.zip",
+            "member": "args-native-2/entry/command.json",
+            "command_sha256": "22217b24f0816fafeccfa66b6113d86df975cf314274fdc795d7ecb69863d579",
+            "first_attempt": {
+              "argv": [
+                "cargo",
+                "+1.96.0",
+                "test",
+                "--locked",
+                "--manifest-path",
+                "core/rust/Cargo.toml",
+                "-p",
+                "xiao-driver",
+                "--test",
+                "20o_b3_args_cli",
+                "--features",
+                "args-cli-native-test",
+                "--",
+                "native::args_cli_matches_native_goldens_and_boundaries",
+                "--exact",
+                "--nocapture",
+                "--ignored"
+              ],
+              "cwd": "/home/xiaoczx/b3-7c-24e7d6af/source-lf",
+              "exit": 101,
+              "stdout": {
+                "path": "stdout.log",
+                "bytes": 268,
+                "sha256": "72d0677b664c22e044cd60dd413c80e3655ffa12b6559c34e9a3d2b70e999270"
+              },
+              "stderr": {
+                "path": "stderr.log",
+                "bytes": 518,
+                "sha256": "8b0f593bae0fffde7d3d7baf5c50fee07e619412c46d963c8caaf2b7bce2eead"
+              },
+              "test": "native::args_cli_matches_native_goldens_and_boundaries",
+              "hits": 0,
+              "summaries": [
+                "test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.14s"
+              ],
+              "passed": false,
+              "evidence": "logs/c/linux-local.zip",
+              "member": "tests-3/resource/cli/args_cli_matches_native_goldens_and_boundaries/command.json",
+              "command_sha256": "9fd9c3f24532a56692b192f55ff23336b981bcb47fc06c7380031792398ad5cd"
+            },
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-driver",
+              "--test",
+              "20o_b3_args_cli",
+              "--",
+              "cli_checks_static_and_dynamic_argument_types",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "/home/xiaoczx/b3-7c-24e7d6af/source-lf",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 169,
+              "sha256": "daa22ab4b0620ec6d7e4dccfbaa59e3fce0b54ccecfdc79e29aa76456444bc95"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 193,
+              "sha256": "ee5095cc961e3e0c0415f459bbd31b326a067d31e5afdbb8eae4fe7bfae5889c"
+            },
+            "test": "cli_checks_static_and_dynamic_argument_types",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 3.79s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/linux-local.zip",
+            "member": "tests-3/resource/cli/cli_checks_static_and_dynamic_argument_types/command.json",
+            "command_sha256": "6313a11a481787edd06ad75839be43e3810a6832865a917e3ddde8075432e074",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-driver",
+              "--test",
+              "20o_b3_args_cli",
+              "--",
+              "cli_limits_count_and_utf8_bytes_before_grouping",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "/home/xiaoczx/b3-7c-24e7d6af/source-lf",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 172,
+              "sha256": "b550e34eeb4abbd7d000274b497940421b7fac03984b10ea7f3a427804ff99ca"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 193,
+              "sha256": "fcbd2457393e0dbfc2a4ab6c4e0ce1a41f0392721e26264aa23d95578938fe38"
+            },
+            "test": "cli_limits_count_and_utf8_bytes_before_grouping",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 3.45s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/linux-local.zip",
+            "member": "tests-3/resource/cli/cli_limits_count_and_utf8_bytes_before_grouping/command.json",
+            "command_sha256": "4f678d2d8e87aca27fa12b27a6e55c3aa1a316ac428c31ea76bf7318945184aa",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-driver",
+              "--test",
+              "20o_b3_args_cli",
+              "--",
+              "cli_returns_two_fresh_groups_and_keeps_nul",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "/home/xiaoczx/b3-7c-24e7d6af/source-lf",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 167,
+              "sha256": "ee42b50365dbbbce6458defdb170e2e6f0a0526406b3e0838431bbfaff597228"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 193,
+              "sha256": "a608e946b0bc4b1d3d412188fc91becdcef86de3edaf3ac0c8930d4141c17ad1"
+            },
+            "test": "cli_returns_two_fresh_groups_and_keeps_nul",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 1.18s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/linux-local.zip",
+            "member": "tests-3/resource/cli/cli_returns_two_fresh_groups_and_keeps_nul/command.json",
+            "command_sha256": "45cf467fa5919e48eeb4001c9bd04abefe939797402b50e3590e429001823cfe",
+            "status": "passed"
+          }
+        ],
+        "passed": 4
+      },
+      "fs": {
+        "cases": [
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-runtime",
+              "--lib",
+              "--",
+              "filesystem::tests::fs_atomic_no_replace_has_one_winner_and_no_staging_files",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "/home/xiaoczx/b3-7c-24e7d6af/source-lf",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 202,
+              "sha256": "2f3599256e4e3e5438ef5bc7e08bed6bf4d97e4ed1edafb4ef519f5ab81ae462"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 186,
+              "sha256": "dcdf9f4f0f31bff4ea9d3b768d6c23f791fc20645804709e3be14aa9f5e42ec2"
+            },
+            "test": "filesystem::tests::fs_atomic_no_replace_has_one_winner_and_no_staging_files",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 322 filtered out; finished in 0.00s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/linux-local.zip",
+            "member": "tests-3/resource/fs/fs_atomic_no_replace_has_one_winner_and_no_staging_files/command.json",
+            "command_sha256": "7aefd9f579e63189c4a0c298e6d62bfb124d8988fea2ca79d306cfc64f815f86",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-runtime",
+              "--lib",
+              "--",
+              "filesystem::tests::fs_enumeration_sorts_and_is_all_or_nothing",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "/home/xiaoczx/b3-7c-24e7d6af/source-lf",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 241,
+              "sha256": "7360401363dbb026bbd7d4a5799ffb705f39ec6d5bd317677928a73759104d21"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 186,
+              "sha256": "dcdf9f4f0f31bff4ea9d3b768d6c23f791fc20645804709e3be14aa9f5e42ec2"
+            },
+            "test": "filesystem::tests::fs_enumeration_sorts_and_is_all_or_nothing",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 322 filtered out; finished in 0.02s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/linux-local.zip",
+            "member": "tests-3/resource/fs/fs_enumeration_sorts_and_is_all_or_nothing/command.json",
+            "command_sha256": "029fd4398e4389e7cff009f2eb2e3a24657f54ad2a8e3c0aec78e03645ce58e9",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-runtime",
+              "--lib",
+              "--",
+              "filesystem::tests::fs_error_order_and_budgets_precede_host_calls",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "/home/xiaoczx/b3-7c-24e7d6af/source-lf",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 191,
+              "sha256": "09f4f31944268acc587fa57359a0a899ee55a90641df797cebfac3f2910b6422"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 186,
+              "sha256": "417f30ce07d64ef17a50a1674c6152018355385d69edb45ff86013e20ce45a06"
+            },
+            "test": "filesystem::tests::fs_error_order_and_budgets_precede_host_calls",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 322 filtered out; finished in 0.03s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/linux-local.zip",
+            "member": "tests-3/resource/fs/fs_error_order_and_budgets_precede_host_calls/command.json",
+            "command_sha256": "cf4021e68b5699755cffe53322b3682ddd560d38bee0018eb1ea9165a0da278c",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-runtime",
+              "--lib",
+              "--",
+              "filesystem::tests::fs_operations_handle_the_link_entry_and_preserve_its_target",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "/home/xiaoczx/b3-7c-24e7d6af/source-lf",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 259,
+              "sha256": "c7029c01cbd933cf0d2fc7df10f1a54dbd3055fbcc2cda325faf7342fa2eb76b"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 186,
+              "sha256": "dcdf9f4f0f31bff4ea9d3b768d6c23f791fc20645804709e3be14aa9f5e42ec2"
+            },
+            "test": "filesystem::tests::fs_operations_handle_the_link_entry_and_preserve_its_target",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 322 filtered out; finished in 0.00s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/linux-local.zip",
+            "member": "tests-3/resource/fs/fs_operations_handle_the_link_entry_and_preserve_its_target/command.json",
+            "command_sha256": "1e4ea8d5d91e1a2589524bd08fdf5862b70997d5e56ffd5debdedeca6b1095f4",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-driver",
+              "--test",
+              "20o_b3_fs_tutorial",
+              "--",
+              "fs_permission_and_validation_precede_host_access",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "/home/xiaoczx/b3-7c-24e7d6af/source-lf",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 173,
+              "sha256": "f6ad175ba494b05d9c4c804bdf687cd83aa73b1c3f4289759c9ebb02e76f6667"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 199,
+              "sha256": "d7d6c00d34424ef4e9989992f090be924d87f76e5024faf30886f53621c95099"
+            },
+            "test": "fs_permission_and_validation_precede_host_access",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 2.10s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/linux-local.zip",
+            "member": "tests-3/resource/fs/fs_permission_and_validation_precede_host_access/command.json",
+            "command_sha256": "22c44da0162f82b846b310ebad75c83978415261448c29a36a439fbe8561e938",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-runtime",
+              "--lib",
+              "--",
+              "filesystem::tests::fs_rename_and_remove_preserve_nonempty_directories",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "/home/xiaoczx/b3-7c-24e7d6af/source-lf",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 228,
+              "sha256": "d2aad0c296ef232b686cddd3774808d36d00c6f88f7e6269653176ef50079c63"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 186,
+              "sha256": "dcdf9f4f0f31bff4ea9d3b768d6c23f791fc20645804709e3be14aa9f5e42ec2"
+            },
+            "test": "filesystem::tests::fs_rename_and_remove_preserve_nonempty_directories",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 322 filtered out; finished in 0.00s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/linux-local.zip",
+            "member": "tests-3/resource/fs/fs_rename_and_remove_preserve_nonempty_directories/command.json",
+            "command_sha256": "f72a7cd759c2dbbde3ea855d60664144f3135bd79b013e003affea2181bf0799",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-runtime",
+              "--lib",
+              "--",
+              "filesystem::tests::fs_rename_refuses_cross_volume_copy",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "/home/xiaoczx/b3-7c-24e7d6af/source-lf",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 209,
+              "sha256": "acfe47e936214b44d83f454e879cb76643e712e0c95753bf5d13724483754427"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 186,
+              "sha256": "df949817a9e090aaede9368b61f55d0742e582befae3a04e8e8f702baab41742"
+            },
+            "test": "filesystem::tests::fs_rename_refuses_cross_volume_copy",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 322 filtered out; finished in 0.00s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/linux-local.zip",
+            "member": "tests-3/resource/fs/fs_rename_refuses_cross_volume_copy/command.json",
+            "command_sha256": "87fb04a6a69d248ec8a6455e8765fe15e6d1b8130497d095d3ea2e6ac2bfb75e",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-runtime",
+              "--lib",
+              "--",
+              "filesystem::tests::fs_write_precommit_cancel_and_deadline_clean_up",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "/home/xiaoczx/b3-7c-24e7d6af/source-lf",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 193,
+              "sha256": "67e25ff3ab9f0d88332b9bb19e28939dba600e6d782eb38137644d61648e6b8d"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 186,
+              "sha256": "dcdf9f4f0f31bff4ea9d3b768d6c23f791fc20645804709e3be14aa9f5e42ec2"
+            },
+            "test": "filesystem::tests::fs_write_precommit_cancel_and_deadline_clean_up",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 322 filtered out; finished in 0.02s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/linux-local.zip",
+            "member": "tests-3/resource/fs/fs_write_precommit_cancel_and_deadline_clean_up/command.json",
+            "command_sha256": "f7afe495325db1cb18c117599bcbb235f71c0db7c746414c7f1789822d7b2e01",
+            "status": "passed"
+          }
+        ],
+        "passed": 8
+      },
+      "env": {
+        "cases": [
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-runtime",
+              "--lib",
+              "--",
+              "environment::tests::byte_limits_include_exact_name_and_value_boundaries",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "/home/xiaoczx/b3-7c-24e7d6af/source-lf",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 198,
+              "sha256": "bcf809f34176ffb758fa7ac229dce89f0cdac000d2d816e56a830212bfbbc6a8"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 186,
+              "sha256": "417f30ce07d64ef17a50a1674c6152018355385d69edb45ff86013e20ce45a06"
+            },
+            "test": "environment::tests::byte_limits_include_exact_name_and_value_boundaries",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 322 filtered out; finished in 0.01s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/linux-local.zip",
+            "member": "tests-3/resource/env/byte_limits_include_exact_name_and_value_boundaries/command.json",
+            "command_sha256": "a53bcd751e3c80d7d783bd885149f4ba918517647c2d45db5da7cd71afd145f0",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-driver",
+              "--test",
+              "20o_b3_env",
+              "--",
+              "cli_process_captures_only_authorized_omitted_environment",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "/home/xiaoczx/b3-7c-24e7d6af/source-lf",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 271,
+              "sha256": "9472d329cadf84dbed04a4f9771fe9b9e5be236c38680723d789e48b11cf01f4"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 183,
+              "sha256": "d3dfa515e4068bfcbc5dae94eea851f2d1f89ddd523b70fe81ec991665f2e875"
+            },
+            "test": "cli_process_captures_only_authorized_omitted_environment",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 3.83s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/linux-local.zip",
+            "member": "tests-3/resource/env/cli_process_captures_only_authorized_omitted_environment/command.json",
+            "command_sha256": "13b92e569c651e8859a868d3e6c2e65ec22fbe724bc6e4ca341424e7f8d2fcb6",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-runtime",
+              "--lib",
+              "--",
+              "environment::tests::gates_host_source_and_keeps_distinct_snapshots",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "/home/xiaoczx/b3-7c-24e7d6af/source-lf",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 193,
+              "sha256": "9b18f74bddb605c83c6856e830c3f7325b45625888b2ede1ceaf18b5a98bfbfc"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 186,
+              "sha256": "dcdf9f4f0f31bff4ea9d3b768d6c23f791fc20645804709e3be14aa9f5e42ec2"
+            },
+            "test": "environment::tests::gates_host_source_and_keeps_distinct_snapshots",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 322 filtered out; finished in 0.00s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/linux-local.zip",
+            "member": "tests-3/resource/env/gates_host_source_and_keeps_distinct_snapshots/command.json",
+            "command_sha256": "0ac5f7ea855b26882ab529434707a683e37beea6c861d6e719acba4db4f19029",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-runtime",
+              "--lib",
+              "--",
+              "environment::tests::interruptions_preserve_entries_and_budget",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "/home/xiaoczx/b3-7c-24e7d6af/source-lf",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 188,
+              "sha256": "8264a49fbf5249467d59a4b181909dc61073e4b76a4255515e247c1246e83d7a"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 186,
+              "sha256": "f4cfce830a5c2722ac5c0ba3512c7bec4342d2bf19eb67e4545b6a7fa1236bce"
+            },
+            "test": "environment::tests::interruptions_preserve_entries_and_budget",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 322 filtered out; finished in 0.00s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/linux-local.zip",
+            "member": "tests-3/resource/env/interruptions_preserve_entries_and_budget/command.json",
+            "command_sha256": "51446d1b0fae1c7630ec4b48dea4f995998e3e67367cd6bee8101b675f1b1544",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-runtime",
+              "--lib",
+              "--",
+              "environment::tests::output_allocation_failure_preserves_the_snapshot",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "/home/xiaoczx/b3-7c-24e7d6af/source-lf",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 195,
+              "sha256": "447a82bd63a1b20aab3b8bd542c47fc1f2a66197bc1e64dfbb3f7e62102ba2c0"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 186,
+              "sha256": "417f30ce07d64ef17a50a1674c6152018355385d69edb45ff86013e20ce45a06"
+            },
+            "test": "environment::tests::output_allocation_failure_preserves_the_snapshot",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 322 filtered out; finished in 0.00s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/linux-local.zip",
+            "member": "tests-3/resource/env/output_allocation_failure_preserves_the_snapshot/command.json",
+            "command_sha256": "520e02ddab7a13d4ffaa08f4dcd9bfec36cd88079034405ac4622d19ebf7d357",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-runtime",
+              "--lib",
+              "--",
+              "environment::tests::pair_budget_counts_only_committed_names",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "/home/xiaoczx/b3-7c-24e7d6af/source-lf",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 186,
+              "sha256": "39da077d9931d586ab909e2dea38a4ddae601d4689c2d50a6c6b316b51f583c5"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 186,
+              "sha256": "417f30ce07d64ef17a50a1674c6152018355385d69edb45ff86013e20ce45a06"
+            },
+            "test": "environment::tests::pair_budget_counts_only_committed_names",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 322 filtered out; finished in 0.01s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/linux-local.zip",
+            "member": "tests-3/resource/env/pair_budget_counts_only_committed_names/command.json",
+            "command_sha256": "7ad17e37580059b8c46c1ecd743b1c6f5fae4c9d5626fe8da2285f06a4c8f9e5",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-runtime",
+              "--lib",
+              "--",
+              "environment::tests::platform_name_equivalence_governs_duplicate_lookup_and_removal",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "/home/xiaoczx/b3-7c-24e7d6af/source-lf",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 209,
+              "sha256": "10b73052ba7faf971419125592931a6642191063c4014b99fcd71386848baffa"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 186,
+              "sha256": "dcdf9f4f0f31bff4ea9d3b768d6c23f791fc20645804709e3be14aa9f5e42ec2"
+            },
+            "test": "environment::tests::platform_name_equivalence_governs_duplicate_lookup_and_removal",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 322 filtered out; finished in 0.00s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/linux-local.zip",
+            "member": "tests-3/resource/env/platform_name_equivalence_governs_duplicate_lookup_and_removal/command.json",
+            "command_sha256": "79f055a5d9fad4ecf5740ea40ad6701d3b02659d90a5e69a71b17ece122ee60f",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-runtime",
+              "--lib",
+              "--",
+              "environment::tests::rejects_invalid_names_and_values",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "/home/xiaoczx/b3-7c-24e7d6af/source-lf",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 179,
+              "sha256": "e9b42c4e5e78ad84584d8d5681e9d723ea37139132abbdfa49fbd74a336515da"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 186,
+              "sha256": "dcdf9f4f0f31bff4ea9d3b768d6c23f791fc20645804709e3be14aa9f5e42ec2"
+            },
+            "test": "environment::tests::rejects_invalid_names_and_values",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 322 filtered out; finished in 0.00s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/linux-local.zip",
+            "member": "tests-3/resource/env/rejects_invalid_names_and_values/command.json",
+            "command_sha256": "49d81d5432a8887b8c5c27ea4f6f581379500661d0d41076a69f0e4ae5b44895",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-runtime",
+              "--lib",
+              "--",
+              "environment::tests::rejects_invalid_native_unicode",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "/home/xiaoczx/b3-7c-24e7d6af/source-lf",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 177,
+              "sha256": "8446d52af770ad82700722ae7d27507f6e4345a77b59e773f4ac1fc6695e91a0"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 186,
+              "sha256": "dcdf9f4f0f31bff4ea9d3b768d6c23f791fc20645804709e3be14aa9f5e42ec2"
+            },
+            "test": "environment::tests::rejects_invalid_native_unicode",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 322 filtered out; finished in 0.00s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/linux-local.zip",
+            "member": "tests-3/resource/env/rejects_invalid_native_unicode/command.json",
+            "command_sha256": "d2217c4131a5d7d1d4a0a79f76379dbf74716a6e77e578f96f96aef5707bcfab",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-runtime",
+              "--lib",
+              "--",
+              "environment::tests::shares_committed_mutations_only_within_one_run",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "/home/xiaoczx/b3-7c-24e7d6af/source-lf",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 193,
+              "sha256": "f7c019f0eb2d2df8ea8146b4cd953f9af5b8282513df668d7c6244c682ab016e"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 186,
+              "sha256": "417f30ce07d64ef17a50a1674c6152018355385d69edb45ff86013e20ce45a06"
+            },
+            "test": "environment::tests::shares_committed_mutations_only_within_one_run",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 322 filtered out; finished in 0.00s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/linux-local.zip",
+            "member": "tests-3/resource/env/shares_committed_mutations_only_within_one_run/command.json",
+            "command_sha256": "c2b3b22c2b589992c56d9500986359b1e30ea392a6a1122a5213ba355e58aa29",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-runtime",
+              "--lib",
+              "--",
+              "environment::tests::total_budget_accounts_for_replacement_and_failure",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "/home/xiaoczx/b3-7c-24e7d6af/source-lf",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 196,
+              "sha256": "5fbef30c6800adeff907c6ece69316a8b3de59e312305749db7c9193f678775f"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 186,
+              "sha256": "417f30ce07d64ef17a50a1674c6152018355385d69edb45ff86013e20ce45a06"
+            },
+            "test": "environment::tests::total_budget_accounts_for_replacement_and_failure",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 322 filtered out; finished in 0.01s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/linux-local.zip",
+            "member": "tests-3/resource/env/total_budget_accounts_for_replacement_and_failure/command.json",
+            "command_sha256": "2ff6e6e943e6e4cc390016457773c6201938765693c8d58882da3b1da5015805",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-runtime",
+              "--lib",
+              "--",
+              "environment::tests::validates_types_authorization_arguments_and_budget_before_checkpoint",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "/home/xiaoczx/b3-7c-24e7d6af/source-lf",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 215,
+              "sha256": "a25f7847af8f98e769620a3d266eccc9b0e465ae914cf2b51f0dccdd2a2e1728"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 186,
+              "sha256": "df949817a9e090aaede9368b61f55d0742e582befae3a04e8e8f702baab41742"
+            },
+            "test": "environment::tests::validates_types_authorization_arguments_and_budget_before_checkpoint",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 322 filtered out; finished in 0.00s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/linux-local.zip",
+            "member": "tests-3/resource/env/validates_types_authorization_arguments_and_budget_before_checkpoint/command.json",
+            "command_sha256": "0dcd6e891eaf8a70f0ec5a8ae09e13ea424de3785f2eecd7e25922b711e6c97f",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-driver",
+              "--test",
+              "20o_b3_env",
+              "--",
+              "vm_environment_errors_and_byte_limits",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "/home/xiaoczx/b3-7c-24e7d6af/source-lf",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 242,
+              "sha256": "8301289e50b51b2bb8bc7261a7ef305a3abf9d63388a2b2f10ed409153ac68d1"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 183,
+              "sha256": "bf890042b024723dd2f61ba58d3c26317c430558fe27bba35bf68d7f07d49741"
+            },
+            "test": "vm_environment_errors_and_byte_limits",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 2.20s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/linux-local.zip",
+            "member": "tests-3/resource/env/vm_environment_errors_and_byte_limits/command.json",
+            "command_sha256": "a3c27617059f855360d4ea89938b64b024a2474dd57c1f3f4f3df3b60412de6e",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-driver",
+              "--test",
+              "20o_b3_env",
+              "--",
+              "vm_environment_is_shared_with_workers_and_uses_run_control",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "/home/xiaoczx/b3-7c-24e7d6af/source-lf",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 276,
+              "sha256": "29edc21ee8524a1086c183d107f8ef9e853e42710e315c4d247eebf7e53d4144"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 183,
+              "sha256": "d3dfa515e4068bfcbc5dae94eea851f2d1f89ddd523b70fe81ec991665f2e875"
+            },
+            "test": "vm_environment_is_shared_with_workers_and_uses_run_control",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 1.43s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/linux-local.zip",
+            "member": "tests-3/resource/env/vm_environment_is_shared_with_workers_and_uses_run_control/command.json",
+            "command_sha256": "fc4a782b8db8af82f8adf93abec54d7f030cda3acd7a1bf446c56a0d6c51901c",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-driver",
+              "--test",
+              "20o_b3_env",
+              "--",
+              "vm_snapshots_are_distinct_and_invalid_input_is_rejected_before_execution",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "/home/xiaoczx/b3-7c-24e7d6af/source-lf",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 198,
+              "sha256": "20015154508b0e27abb39c27f26bbe5026220dd098cd216e1f14de937233edec"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 183,
+              "sha256": "429da20a4ad7f6c4d3e4b5fc735f0c1d60936bdb61a775de515927238a8413e2"
+            },
+            "test": "vm_snapshots_are_distinct_and_invalid_input_is_rejected_before_execution",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 4.88s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/linux-local.zip",
+            "member": "tests-3/resource/env/vm_snapshots_are_distinct_and_invalid_input_is_rejected_before_execution/command.json",
+            "command_sha256": "d3c4223993950c3b451ff0aff4269a77493d8bf89e5d66e2ec3a5e1642ab4677",
+            "status": "passed"
+          }
+        ],
+        "passed": 15
+      },
+      "log": {
+        "cases": [
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-runtime",
+              "--lib",
+              "--",
+              "log::tests::attempts_include_1023_and_1024_and_reject_1025",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "/home/xiaoczx/b3-7c-24e7d6af/source-lf",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 185,
+              "sha256": "59a2908d6de0265fdfea19206edbcd9d765f046893892accd256842627705ad7"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 186,
+              "sha256": "417f30ce07d64ef17a50a1674c6152018355385d69edb45ff86013e20ce45a06"
+            },
+            "test": "log::tests::attempts_include_1023_and_1024_and_reject_1025",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 322 filtered out; finished in 0.01s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/linux-local.zip",
+            "member": "tests-3/resource/log/attempts_include_1023_and_1024_and_reject_1025/command.json",
+            "command_sha256": "f96565d16ae8f2ee1036f42130c9d93d53d0991a621c85e64e0a4044fd15bfaf",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-driver",
+              "--test",
+              "20o_b3_log_vm",
+              "--",
+              "child_writes_use_one_run_quota_and_capture_even_with_one_debug_event",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "/home/xiaoczx/b3-7c-24e7d6af/source-lf",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 193,
+              "sha256": "5f3800c5e8e1f0cb2d6918803f26f40c95105071e97b09e335fd80c3294c2c2c"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 189,
+              "sha256": "ddc2299d0174b08cde9d8602df7b93b5cb91f7c4bd1b3034b624dbbf5dc12788"
+            },
+            "test": "child_writes_use_one_run_quota_and_capture_even_with_one_debug_event",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 1.49s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/linux-local.zip",
+            "member": "tests-3/resource/log/child_writes_use_one_run_quota_and_capture_even_with_one_debug_event/command.json",
+            "command_sha256": "ba5b78e7207722cfea93c3a8fe1d3142a3c59ca1115b1027781758c312d579f9",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-runtime",
+              "--lib",
+              "--",
+              "log::tests::concurrent_writers_share_quotas_and_flush_whole_records_in_delivery_order",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "/home/xiaoczx/b3-7c-24e7d6af/source-lf",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 212,
+              "sha256": "75850aa18f395e60d0a82359a825d106c239d8553ac622ba2db94e42a8ccc6b7"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 186,
+              "sha256": "417f30ce07d64ef17a50a1674c6152018355385d69edb45ff86013e20ce45a06"
+            },
+            "test": "log::tests::concurrent_writers_share_quotas_and_flush_whole_records_in_delivery_order",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 322 filtered out; finished in 0.07s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/linux-local.zip",
+            "member": "tests-3/resource/log/concurrent_writers_share_quotas_and_flush_whole_records_in_delivery_order/command.json",
+            "command_sha256": "bb1f9401f306f29a4aa75a639d9aca78a195855841ad024c47e3a1d2382c0352",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-runtime",
+              "--lib",
+              "--",
+              "log::tests::controls_and_operation_timeout_apply_before_and_after_delivery_starts",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "/home/xiaoczx/b3-7c-24e7d6af/source-lf",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 208,
+              "sha256": "c06b7c4530be2455f4a318bf0842a5486dc991d387cf55f711a48aa75e3c0345"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 186,
+              "sha256": "417f30ce07d64ef17a50a1674c6152018355385d69edb45ff86013e20ce45a06"
+            },
+            "test": "log::tests::controls_and_operation_timeout_apply_before_and_after_delivery_starts",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 322 filtered out; finished in 0.00s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/linux-local.zip",
+            "member": "tests-3/resource/log/controls_and_operation_timeout_apply_before_and_after_delivery_starts/command.json",
+            "command_sha256": "60e4f9776494238e00449ee350fcc2e57008822b7115c376a09e496b97ea15f2",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-runtime",
+              "--lib",
+              "--",
+              "log::tests::cumulative_bytes_include_separators_and_reject_one_over",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "/home/xiaoczx/b3-7c-24e7d6af/source-lf",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 194,
+              "sha256": "0518bcec5d082379a883d9f0385368466242e6245d2ca4f9fc61c909c984015c"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 186,
+              "sha256": "417f30ce07d64ef17a50a1674c6152018355385d69edb45ff86013e20ce45a06"
+            },
+            "test": "log::tests::cumulative_bytes_include_separators_and_reject_one_over",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 322 filtered out; finished in 0.04s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/linux-local.zip",
+            "member": "tests-3/resource/log/cumulative_bytes_include_separators_and_reject_one_over/command.json",
+            "command_sha256": "5b4a36952769169c26ab04299fd2d2e8e2a6dd04beeb5ef62920fec03c3d51f2",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-driver",
+              "--test",
+              "20o_b3_log_vm",
+              "--",
+              "driver_control_uses_cancellation_before_an_expired_run",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "/home/xiaoczx/b3-7c-24e7d6af/source-lf",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 179,
+              "sha256": "0b75db69c56df521d3e741526b913a8c61a07c9223c465794701fcf7bdf20639"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 189,
+              "sha256": "ddc2299d0174b08cde9d8602df7b93b5cb91f7c4bd1b3034b624dbbf5dc12788"
+            },
+            "test": "driver_control_uses_cancellation_before_an_expired_run",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/linux-local.zip",
+            "member": "tests-3/resource/log/driver_control_uses_cancellation_before_an_expired_run/command.json",
+            "command_sha256": "bdc73ce6e5a0d5b1cb26d51b100055f208e3af4f435a41f18471a0ed0fb7bc1b",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-runtime",
+              "--lib",
+              "--",
+              "log::tests::four_levels_empty_and_multibyte_messages_use_fixed_utc_and_flush",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "/home/xiaoczx/b3-7c-24e7d6af/source-lf",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 203,
+              "sha256": "9cc1de5d8078caad91dd4fd98b6a3f0b97f12a71b65c36430573ee8354544997"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 186,
+              "sha256": "dcdf9f4f0f31bff4ea9d3b768d6c23f791fc20645804709e3be14aa9f5e42ec2"
+            },
+            "test": "log::tests::four_levels_empty_and_multibyte_messages_use_fixed_utc_and_flush",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 322 filtered out; finished in 0.00s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/linux-local.zip",
+            "member": "tests-3/resource/log/four_levels_empty_and_multibyte_messages_use_fixed_utc_and_flush/command.json",
+            "command_sha256": "d06d462afd93eddb8229b791d95d6239529fecd573967543e2278a6a0f885ab0",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-runtime",
+              "--lib",
+              "--",
+              "log::tests::message_and_encoded_byte_limits_include_the_boundary",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "/home/xiaoczx/b3-7c-24e7d6af/source-lf",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 191,
+              "sha256": "41a7a1880376f463640f9d8b9d834ef1de99ab82ed18a711363ab3d52ee32ba9"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 186,
+              "sha256": "417f30ce07d64ef17a50a1674c6152018355385d69edb45ff86013e20ce45a06"
+            },
+            "test": "log::tests::message_and_encoded_byte_limits_include_the_boundary",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 322 filtered out; finished in 0.00s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/linux-local.zip",
+            "member": "tests-3/resource/log/message_and_encoded_byte_limits_include_the_boundary/command.json",
+            "command_sha256": "a12b7d9fef756ac2a0004fbae07014a59eed12cb39d59caf72fddc3f0dfcc1cc",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-runtime",
+              "--lib",
+              "--",
+              "log::tests::rejected_admission_and_failed_io_keep_the_right_quota_and_bytes",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "/home/xiaoczx/b3-7c-24e7d6af/source-lf",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 202,
+              "sha256": "9e8573a5e17526ce9014507ed75d4728dac305c36868ba9ba5d34fcca925ca60"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 186,
+              "sha256": "417f30ce07d64ef17a50a1674c6152018355385d69edb45ff86013e20ce45a06"
+            },
+            "test": "log::tests::rejected_admission_and_failed_io_keep_the_right_quota_and_bytes",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 322 filtered out; finished in 0.00s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/linux-local.zip",
+            "member": "tests-3/resource/log/rejected_admission_and_failed_io_keep_the_right_quota_and_bytes/command.json",
+            "command_sha256": "2f506b18f9c8f3a0ca5b365841996fedc194f70b0b774a212d8a21c4647de4a4",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-runtime",
+              "--lib",
+              "--",
+              "log::tests::signature_capabilities_parameters_and_budget_precede_host_access",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "/home/xiaoczx/b3-7c-24e7d6af/source-lf",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 203,
+              "sha256": "ea1b6c99457a5c740118b176f03618f0263435f64657d07a3a38710d687f2f39"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 186,
+              "sha256": "417f30ce07d64ef17a50a1674c6152018355385d69edb45ff86013e20ce45a06"
+            },
+            "test": "log::tests::signature_capabilities_parameters_and_budget_precede_host_access",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 322 filtered out; finished in 0.00s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/linux-local.zip",
+            "member": "tests-3/resource/log/signature_capabilities_parameters_and_budget_precede_host_access/command.json",
+            "command_sha256": "a6794c2a48b950e3e62f77d3a8ac05f2272e0e2bb447cceb6cafd6a3fc32442e",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-driver",
+              "--test",
+              "20o_b3_log_vm",
+              "--",
+              "table_drop_uses_the_same_log_output_and_catch_finally_keep_release_order",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "/home/xiaoczx/b3-7c-24e7d6af/source-lf",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 197,
+              "sha256": "05dbd61cb3d4b58625cbdcd15dbbf3331fbd2b937515ba909946afc9bfe05222"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 189,
+              "sha256": "ddc2299d0174b08cde9d8602df7b93b5cb91f7c4bd1b3034b624dbbf5dc12788"
+            },
+            "test": "table_drop_uses_the_same_log_output_and_catch_finally_keep_release_order",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.03s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/linux-local.zip",
+            "member": "tests-3/resource/log/table_drop_uses_the_same_log_output_and_catch_finally_keep_release_order/command.json",
+            "command_sha256": "46d5c9e4cc5c85268f868f2f9f70870180ed3e7a24eea04a14c25a9ad0fb1600",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-runtime",
+              "--lib",
+              "--",
+              "log::tests::waiting_for_output_checks_control_and_deadline_without_reading_wall_clock",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "/home/xiaoczx/b3-7c-24e7d6af/source-lf",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 212,
+              "sha256": "a1717b907eff49963cd1f8ae459d1151ae9a7aadb7d31b014ddcdb58d1ffd73e"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 186,
+              "sha256": "417f30ce07d64ef17a50a1674c6152018355385d69edb45ff86013e20ce45a06"
+            },
+            "test": "log::tests::waiting_for_output_checks_control_and_deadline_without_reading_wall_clock",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 322 filtered out; finished in 0.04s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/linux-local.zip",
+            "member": "tests-3/resource/log/waiting_for_output_checks_control_and_deadline_without_reading_wall_clock/command.json",
+            "command_sha256": "943231caf74829feac3feb4984205fba894b3c032c19b15de7fd3e18ede56065",
+            "status": "passed"
+          },
+          {
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-runtime",
+              "--lib",
+              "--",
+              "log::tests::wall_samples_can_go_back_and_clock_conversion_and_allocation_errors_propagate",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "/home/xiaoczx/b3-7c-24e7d6af/source-lf",
+            "exit": 0,
+            "stdout": {
+              "path": "stdout.log",
+              "bytes": 216,
+              "sha256": "463beae06aff62ecf34352a538b3ffdf997b0ccfff02ee1cd64a234e5d96f5ad"
+            },
+            "stderr": {
+              "path": "stderr.log",
+              "bytes": 186,
+              "sha256": "f4cfce830a5c2722ac5c0ba3512c7bec4342d2bf19eb67e4545b6a7fa1236bce"
+            },
+            "test": "log::tests::wall_samples_can_go_back_and_clock_conversion_and_allocation_errors_propagate",
+            "hits": 1,
+            "summaries": [
+              "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 322 filtered out; finished in 0.00s"
+            ],
+            "passed": true,
+            "evidence": "logs/c/linux-local.zip",
+            "member": "tests-3/resource/log/wall_samples_can_go_back_and_clock_conversion_and_allocation_errors_propagate/command.json",
+            "command_sha256": "1712d8cd6ef072d77852722e9ad58daf8ea2ff552e9b523ccd0f520ecbf0c2f9",
+            "status": "passed"
+          }
+        ],
+        "passed": 13
+      }
+    }
+  },
+  "frozen_contracts": {
+    "stdlib.time": {
+      "limits": {
+        "units": [
+          "ms",
+          "ns"
+        ],
+        "sleep_max_ms": 60000,
+        "sleep_max_ns": 60000000000,
+        "utc_format_ms_min": -62135596800000,
+        "utc_format_ms_max": 253402300799999,
+        "utc_format_ns_domain": "有符号 64 位整数全域",
+        "utc_format_ms_bytes": 24,
+        "utc_format_ns_bytes": 30
+      },
+      "errors": {
+        "X06-RUNTIME-026": "取钟或等待缺少 clock",
+        "X06-RUNTIME-012": "非法单位、负时长、UTC 格式域越界或宿主时钟失败",
+        "X06-RUNTIME-009": "取钟结果或时间期限无法表示",
+        "X06-RUNTIME-011": "受控字符串分配失败",
+        "TIME_SLEEP_LIMIT_EXCEEDED": "合法非负时长超过 60 秒"
+      }
+    },
+    "stdlib.args": {
+      "limits": {
+        "argv_max_items": 1024,
+        "per_argument_max_utf8_bytes": 4096,
+        "program_name_max_utf8_bytes": 4096,
+        "total_with_program_name_max_utf8_bytes": 65536
+      },
+      "errors": {
+        "X06-RUNTIME-026": "读取快照缺少 process",
+        "X09-DRIVER-004": "快照含非法原生编码或 NUL，应用执行前拒绝并退出 2",
+        "X09-DRIVER-005": "快照超过接纳预算，应用执行前拒绝并退出 2",
+        "X06-RUNTIME-011": "受控结果分配失败"
+      }
+    },
+    "stdlib.cli": {
+      "limits": {
+        "input_max_items": 1024,
+        "per_item_max_utf8_bytes": 4096,
+        "total_max_utf8_bytes": 65536,
+        "result_groups": 2,
+        "output_budget": "元素数为输入数减去移除的首个分隔符数（0 或 1），两组累计字节最多为输入字节数。"
+      },
+      "errors": {
+        "X04-TYPE-002": "静态调用签名不符",
+        "X06-RUNTIME-002": "动态实参类型不符",
+        "CLI_LIMIT_EXCEEDED": "条目数、单项或累计 UTF-8 字节超限，整份结果未交付",
+        "X06-RUNTIME-011": "受控结果分配失败"
+      }
+    },
+    "stdlib.fs": {
+      "limits": {
+        "per_path_max_utf8_bytes": 4096,
+        "write_text_max_bytes": 8388608,
+        "list_dir_max_items": 1024,
+        "list_dir_item_max_utf8_bytes": 4096,
+        "list_dir_total_max_utf8_bytes": 65536,
+        "operation_timeout_seconds": 10
+      },
+      "errors": {
+        "X06-RUNTIME-026": "缺少 filesystem",
+        "X06-RUNTIME-012": "非法路径或原生名称编码",
+        "X06-RUNTIME-009": "文件时间或尺寸无法表示",
+        "X06-RUNTIME-011": "受控结果分配失败",
+        "FS_LIMIT_EXCEEDED": "路径、文本或枚举预算超限",
+        "FS_EXISTS": "禁止覆盖时目标目录项已存在",
+        "FS_UNSUPPORTED": "宿主无法提供所需原子语义",
+        "FS_IO_FAILED": "宿主 I/O 失败，附带可观察清理原因",
+        "FS_TIMEOUT": "10 秒操作期限"
+      }
+    },
+    "stdlib.env": {
+      "limits": {
+        "environment_bit": 7,
+        "max_pairs": 1024,
+        "name_max_utf8_bytes": 256,
+        "value_max_utf8_bytes": 65536,
+        "total_max_utf8_bytes": 1048576
+      },
+      "errors": {
+        "X06-RUNTIME-026": "访问运行快照缺少 environment",
+        "X06-RUNTIME-012": "调用的名称非法或值含 NUL",
+        "X06-RUNTIME-011": "受控结果分配失败",
+        "X09-DRIVER-006": "入口快照非法，应用执行前拒绝并退出 2",
+        "X09-DRIVER-007": "入口快照超限，应用执行前拒绝并退出 2",
+        "ENV_LIMIT_EXCEEDED": "运行内更新将超过预算，保留旧值"
+      }
+    },
+    "stdlib.log": {
+      "limits": {
+        "message_max_utf8_bytes": 4096,
+        "encoded_record_max_bytes": 4128,
+        "per_run_max_attempts": 1024,
+        "per_run_max_encoded_bytes": 1048576,
+        "operation_timeout_seconds": 10
+      },
+      "errors": {
+        "X06-RUNTIME-026": "写日志缺少 clock 或 stdout，按 clock 后 stdout 检查",
+        "X06-RUNTIME-012": "级别或目标非法，消息含 CR、LF 或 NUL，或宿主时钟失败",
+        "X06-RUNTIME-009": "时间或相关转换溢出",
+        "X06-RUNTIME-011": "受控分配失败",
+        "LOG_LIMIT_EXCEEDED": "消息字节数、运行交付次数或累计编码字节超限",
+        "LOG_OUTPUT_FAILED": "运行输出端写入或刷新失败，保留已交付前缀",
+        "LOG_TIMEOUT": "10 秒操作期限，保留已交付前缀"
+      }
+    }
+  }
+}

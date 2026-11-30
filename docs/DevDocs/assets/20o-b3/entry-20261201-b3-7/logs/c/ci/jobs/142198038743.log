@@ -1,0 +1,762 @@
+﻿2026-11-30T20:54:25.9735194Z Current runner version: '2.338.2'
+2026-11-30T20:54:25.9753738Z ##[group]Runner Image Provisioner
+2026-11-30T20:54:25.9754457Z Hosted Compute Agent
+2026-11-30T20:54:25.9754918Z Version: 20261111.635
+2026-11-30T20:54:25.9755453Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-30T20:54:25.9756033Z Build Date: 2026-11-11T01:49:01Z
+2026-11-30T20:54:25.9756578Z Worker ID: {309920b6-2562-4a21-94b1-9b7b08a2736c}
+2026-11-30T20:54:25.9757171Z Region: westus3
+2026-11-30T20:54:25.9757698Z Cloud: Azure
+2026-11-30T20:54:25.9758136Z ##[endgroup]
+2026-11-30T20:54:25.9759536Z ##[group]Operating System
+2026-11-30T20:54:25.9760073Z Ubuntu
+2026-11-30T20:54:25.9760529Z 24.04.5
+2026-11-30T20:54:25.9760937Z LTS
+2026-11-30T20:54:25.9761347Z ##[endgroup]
+2026-11-30T20:54:25.9761813Z ##[group]Runner Image
+2026-11-30T20:54:25.9762285Z Image: ubuntu-24.04
+2026-11-30T20:54:25.9763394Z Version: 20261122.23.1
+2026-11-30T20:54:25.9764414Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261122.23/images/ubuntu/Ubuntu2404-Readme.md
+2026-11-30T20:54:25.9765707Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261122.23
+2026-11-30T20:54:25.9766459Z ##[endgroup]
+2026-11-30T20:54:25.9767368Z ##[group]GITHUB_TOKEN Permissions
+2026-11-30T20:54:25.9769285Z Contents: read
+2026-11-30T20:54:25.9769772Z Metadata: read
+2026-11-30T20:54:25.9770233Z ##[endgroup]
+2026-11-30T20:54:25.9771940Z Secret source: Actions
+2026-11-30T20:54:25.9772968Z Cache mode: write
+2026-11-30T20:54:25.9773730Z Prepare workflow directory
+2026-11-30T20:54:26.0242256Z Prepare all required actions
+2026-11-30T20:54:26.0282274Z Getting action download info
+2026-11-30T20:54:26.3490061Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-11-30T20:54:26.5416199Z Download action repository 'dtolnay/rust-toolchain@1.96.0' (SHA:3cfd829add0beb9cf7406e52147d74ad3db19d01)
+2026-11-30T20:54:26.7779234Z Download action repository 'Swatinem/rust-cache@v2' (SHA:d1527c8f67ef9af357290475d4af4b0fab8f12e0)
+2026-11-30T20:54:27.5728573Z Complete job name: Deterministic parser and artifact security regression
+2026-11-30T20:54:27.6469621Z ##[group]Run actions/checkout@v7
+2026-11-30T20:54:27.6470849Z with:
+2026-11-30T20:54:27.6471694Z   repository: Programming-Language-Xiao/Xiao
+2026-11-30T20:54:27.6479175Z   token: ***
+2026-11-30T20:54:27.6479962Z   ssh-strict: true
+2026-11-30T20:54:27.6480766Z   ssh-user: git
+2026-11-30T20:54:27.6481595Z   persist-credentials: true
+2026-11-30T20:54:27.6482452Z   clean: true
+2026-11-30T20:54:27.6483392Z   sparse-checkout-cone-mode: true
+2026-11-30T20:54:27.6484317Z   fetch-depth: 1
+2026-11-30T20:54:27.6485117Z   fetch-tags: false
+2026-11-30T20:54:27.6485935Z   show-progress: true
+2026-11-30T20:54:27.6486735Z   lfs: false
+2026-11-30T20:54:27.6487522Z   submodules: false
+2026-11-30T20:54:27.6488353Z   set-safe-directory: true
+2026-11-30T20:54:27.6489274Z   allow-unsafe-pr-checkout: false
+2026-11-30T20:54:27.6490361Z env:
+2026-11-30T20:54:27.6491079Z   XIAO_B1_F10: 0
+2026-11-30T20:54:27.6491887Z   XIAO_B2_A_PERF: 0
+2026-11-30T20:54:27.6492786Z ##[endgroup]
+2026-11-30T20:54:27.8568743Z Syncing repository: Programming-Language-Xiao/Xiao
+2026-11-30T20:54:27.8571932Z ##[group]Getting Git version info
+2026-11-30T20:54:27.8573707Z Working directory is '/home/runner/work/Xiao/Xiao'
+2026-11-30T20:54:27.8575837Z [command]/usr/bin/git version
+2026-11-30T20:54:27.8627785Z git version 2.56.1
+2026-11-30T20:54:27.8646604Z ##[endgroup]
+2026-11-30T20:54:27.8655903Z Temporarily overriding HOME='/home/runner/work/_temp/be136455-f830-4b49-8ce3-3f997692a86d' before making global git config changes
+2026-11-30T20:54:27.8659498Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T20:54:27.8663786Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Xiao/Xiao
+2026-11-30T20:54:27.8695055Z Deleting the contents of '/home/runner/work/Xiao/Xiao'
+2026-11-30T20:54:27.8698050Z ##[group]Determining repository object format
+2026-11-30T20:54:27.8700709Z ##[endgroup]
+2026-11-30T20:54:27.8702863Z ##[group]Initializing the repository
+2026-11-30T20:54:27.8704660Z [command]/usr/bin/git init /home/runner/work/Xiao/Xiao
+2026-11-30T20:54:27.8921774Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-30T20:54:27.8923930Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-30T20:54:27.8925594Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-30T20:54:27.8927470Z hint: call:
+2026-11-30T20:54:27.8928523Z hint:
+2026-11-30T20:54:27.8929941Z hint: 	git config --global init.defaultBranch <name>
+2026-11-30T20:54:27.8931391Z hint:
+2026-11-30T20:54:27.8933034Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-30T20:54:27.8935374Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-30T20:54:27.8937201Z hint:
+2026-11-30T20:54:27.8938308Z hint: 	git branch -m <name>
+2026-11-30T20:54:27.8939542Z hint:
+2026-11-30T20:54:27.8941104Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-30T20:54:27.8944581Z Initialized empty Git repository in /home/runner/work/Xiao/Xiao/.git/
+2026-11-30T20:54:27.8948623Z [command]/usr/bin/git remote add origin https://github.com/Programming-Language-Xiao/Xiao
+2026-11-30T20:54:27.8982280Z ##[endgroup]
+2026-11-30T20:54:27.8984546Z ##[group]Disabling automatic garbage collection
+2026-11-30T20:54:27.8986268Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-30T20:54:27.9014350Z ##[endgroup]
+2026-11-30T20:54:27.9016635Z ##[group]Setting up auth
+2026-11-30T20:54:27.9018779Z Removing SSH command configuration
+2026-11-30T20:54:27.9021331Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T20:54:27.9050049Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T20:54:27.9338355Z Removing HTTP extra header
+2026-11-30T20:54:27.9342433Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T20:54:27.9369193Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T20:54:27.9576341Z Removing includeIf entries pointing to credentials config files
+2026-11-30T20:54:27.9579747Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T20:54:27.9606137Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T20:54:27.9767626Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-ab32c88c-8d6c-423e-82cc-69688b144b4d.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-30T20:54:27.9796517Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/Xiao/Xiao/.git.path /home/runner/work/_temp/git-credentials-ab32c88c-8d6c-423e-82cc-69688b144b4d.config
+2026-11-30T20:54:27.9821902Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/Xiao/Xiao/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-ab32c88c-8d6c-423e-82cc-69688b144b4d.config
+2026-11-30T20:54:27.9848639Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-ab32c88c-8d6c-423e-82cc-69688b144b4d.config
+2026-11-30T20:54:27.9874293Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-ab32c88c-8d6c-423e-82cc-69688b144b4d.config
+2026-11-30T20:54:27.9931690Z ##[endgroup]
+2026-11-30T20:54:27.9933167Z ##[group]Fetching the repository
+2026-11-30T20:54:27.9937218Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +07b6502fe26fbfc8dff409b5701198e29243bf07:refs/remotes/origin/codex/b1-imp-seven-libraries
+2026-11-30T20:55:00.5825821Z From https://github.com/Programming-Language-Xiao/Xiao
+2026-11-30T20:55:00.5827136Z  * [new ref]         07b6502fe26fbfc8dff409b5701198e29243bf07 -> origin/codex/b1-imp-seven-libraries
+2026-11-30T20:55:00.5835502Z [command]/usr/bin/git branch --list --remote origin/codex/b1-imp-seven-libraries
+2026-11-30T20:55:00.5865295Z   origin/codex/b1-imp-seven-libraries
+2026-11-30T20:55:00.5872739Z [command]/usr/bin/git rev-parse refs/remotes/origin/codex/b1-imp-seven-libraries
+2026-11-30T20:55:00.5895611Z 07b6502fe26fbfc8dff409b5701198e29243bf07
+2026-11-30T20:55:00.5898572Z ##[endgroup]
+2026-11-30T20:55:00.5899483Z ##[group]Determining the checkout info
+2026-11-30T20:55:00.5900538Z ##[endgroup]
+2026-11-30T20:55:00.5904810Z [command]/usr/bin/git sparse-checkout disable
+2026-11-30T20:55:00.5950747Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-30T20:55:00.5978063Z ##[group]Checking out the ref
+2026-11-30T20:55:00.5981901Z [command]/usr/bin/git checkout --progress --force -B codex/b1-imp-seven-libraries refs/remotes/origin/codex/b1-imp-seven-libraries
+2026-11-30T20:55:01.6288321Z Updating files:  38% (5956/15485)
+2026-11-30T20:55:01.7574614Z Updating files:  39% (6040/15485)
+2026-11-30T20:55:01.7711199Z Updating files:  40% (6194/15485)
+2026-11-30T20:55:01.7749089Z Updating files:  41% (6349/15485)
+2026-11-30T20:55:01.7803016Z Updating files:  42% (6504/15485)
+2026-11-30T20:55:01.7852643Z Updating files:  43% (6659/15485)
+2026-11-30T20:55:01.7965950Z Updating files:  44% (6814/15485)
+2026-11-30T20:55:02.0106461Z Updating files:  45% (6969/15485)
+2026-11-30T20:55:02.0491987Z Updating files:  46% (7124/15485)
+2026-11-30T20:55:02.0894995Z Updating files:  47% (7278/15485)
+2026-11-30T20:55:02.0935882Z Updating files:  48% (7433/15485)
+2026-11-30T20:55:02.0973904Z Updating files:  49% (7588/15485)
+2026-11-30T20:55:02.1000330Z Updating files:  50% (7743/15485)
+2026-11-30T20:55:02.1031603Z Updating files:  51% (7898/15485)
+2026-11-30T20:55:02.1294603Z Updating files:  52% (8053/15485)
+2026-11-30T20:55:02.1607972Z Updating files:  53% (8208/15485)
+2026-11-30T20:55:02.1654998Z Updating files:  54% (8362/15485)
+2026-11-30T20:55:02.1684018Z Updating files:  55% (8517/15485)
+2026-11-30T20:55:02.1710628Z Updating files:  56% (8672/15485)
+2026-11-30T20:55:02.1737606Z Updating files:  57% (8827/15485)
+2026-11-30T20:55:02.1761858Z Updating files:  58% (8982/15485)
+2026-11-30T20:55:02.1812607Z Updating files:  59% (9137/15485)
+2026-11-30T20:55:02.1840842Z Updating files:  60% (9291/15485)
+2026-11-30T20:55:02.1866160Z Updating files:  61% (9446/15485)
+2026-11-30T20:55:02.1893379Z Updating files:  62% (9601/15485)
+2026-11-30T20:55:02.1931647Z Updating files:  63% (9756/15485)
+2026-11-30T20:55:02.1967142Z Updating files:  64% (9911/15485)
+2026-11-30T20:55:02.1992416Z Updating files:  65% (10066/15485)
+2026-11-30T20:55:02.2017536Z Updating files:  66% (10221/15485)
+2026-11-30T20:55:02.2042082Z Updating files:  67% (10375/15485)
+2026-11-30T20:55:02.2075601Z Updating files:  68% (10530/15485)
+2026-11-30T20:55:02.2106259Z Updating files:  69% (10685/15485)
+2026-11-30T20:55:02.2132350Z Updating files:  70% (10840/15485)
+2026-11-30T20:55:02.2163511Z Updating files:  71% (10995/15485)
+2026-11-30T20:55:02.2188361Z Updating files:  72% (11150/15485)
+2026-11-30T20:55:02.2212139Z Updating files:  73% (11305/15485)
+2026-11-30T20:55:02.2238734Z Updating files:  74% (11459/15485)
+2026-11-30T20:55:02.2264135Z Updating files:  75% (11614/15485)
+2026-11-30T20:55:02.2291816Z Updating files:  76% (11769/15485)
+2026-11-30T20:55:02.2320271Z Updating files:  77% (11924/15485)
+2026-11-30T20:55:02.2432869Z Updating files:  78% (12079/15485)
+2026-11-30T20:55:02.2474146Z Updating files:  79% (12234/15485)
+2026-11-30T20:55:02.2538033Z Updating files:  80% (12388/15485)
+2026-11-30T20:55:02.2574213Z Updating files:  81% (12543/15485)
+2026-11-30T20:55:02.2602834Z Updating files:  82% (12698/15485)
+2026-11-30T20:55:02.2636477Z Updating files:  83% (12853/15485)
+2026-11-30T20:55:02.2667112Z Updating files:  84% (13008/15485)
+2026-11-30T20:55:02.4695668Z Updating files:  85% (13163/15485)
+2026-11-30T20:55:02.4721271Z Updating files:  86% (13318/15485)
+2026-11-30T20:55:02.5210312Z Updating files:  87% (13472/15485)
+2026-11-30T20:55:02.6412225Z Updating files:  88% (13627/15485)
+2026-11-30T20:55:02.6515918Z Updating files:  88% (13658/15485)
+2026-11-30T20:55:02.7770025Z Updating files:  89% (13782/15485)
+2026-11-30T20:55:02.7818160Z Updating files:  90% (13937/15485)
+2026-11-30T20:55:02.8072928Z Updating files:  91% (14092/15485)
+2026-11-30T20:55:02.9810018Z Updating files:  92% (14247/15485)
+2026-11-30T20:55:02.9981198Z Updating files:  93% (14402/15485)
+2026-11-30T20:55:03.0047033Z Updating files:  94% (14556/15485)
+2026-11-30T20:55:03.0076445Z Updating files:  95% (14711/15485)
+2026-11-30T20:55:03.3309605Z Updating files:  96% (14866/15485)
+2026-11-30T20:55:03.3373171Z Updating files:  97% (15021/15485)
+2026-11-30T20:55:03.3453702Z Updating files:  98% (15176/15485)
+2026-11-30T20:55:03.3498033Z Updating files:  99% (15331/15485)
+2026-11-30T20:55:03.3498601Z Updating files: 100% (15485/15485)
+2026-11-30T20:55:03.3499167Z Updating files: 100% (15485/15485), done.
+2026-11-30T20:55:03.3647930Z Switched to a new branch 'codex/b1-imp-seven-libraries'
+2026-11-30T20:55:03.3648978Z branch 'codex/b1-imp-seven-libraries' set up to track 'origin/codex/b1-imp-seven-libraries'.
+2026-11-30T20:55:03.3764476Z ##[endgroup]
+2026-11-30T20:55:03.3814307Z [command]/usr/bin/git log -1 --format=%H
+2026-11-30T20:55:03.3831979Z 07b6502fe26fbfc8dff409b5701198e29243bf07
+2026-11-30T20:55:03.4114886Z ##[group]Run dtolnay/rust-toolchain@1.96.0
+2026-11-30T20:55:03.4115198Z with:
+2026-11-30T20:55:03.4115445Z env:
+2026-11-30T20:55:03.4115688Z   XIAO_B1_F10: 0
+2026-11-30T20:55:03.4115960Z   XIAO_B2_A_PERF: 0
+2026-11-30T20:55:03.4116222Z ##[endgroup]
+2026-11-30T20:55:03.4175904Z ##[start-action display=Parse toolchain version;id=__dtolnay_rust-toolchain.parse]
+2026-11-30T20:55:03.4228914Z ##[group]Run if [[ -z $toolchain ]]; then
+2026-11-30T20:55:03.4229387Z [36;1mif [[ -z $toolchain ]]; then[0m
+2026-11-30T20:55:03.4229898Z [36;1m  # GitHub does not enforce `required: true` inputs itself. https://github.com/actions/runner/issues/1070[0m
+2026-11-30T20:55:03.4230416Z [36;1m  echo "'toolchain' is a required input" >&2[0m
+2026-11-30T20:55:03.4230759Z [36;1m  exit 1[0m
+2026-11-30T20:55:03.4231109Z [36;1melif [[ $toolchain =~ ^stable' '[0-9]+' '(year|month|week|day)s?' 'ago$ ]]; then[0m
+2026-11-30T20:55:03.4231505Z [36;1m  if [[ Linux == macOS ]]; then[0m
+2026-11-30T20:55:03.4232108Z [36;1m    echo "toolchain=1.$((($(date -v-$(sed 's/stable \([0-9]*\) \(.\).*/\1\2/' <<< $toolchain) +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT[0m
+2026-11-30T20:55:03.4232791Z [36;1m  else[0m
+2026-11-30T20:55:03.4233234Z [36;1m    echo "toolchain=1.$((($(date --date "${toolchain#stable }" +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT[0m
+2026-11-30T20:55:03.4233642Z [36;1m  fi[0m
+2026-11-30T20:55:03.4233998Z [36;1melif [[ $toolchain =~ ^stable' 'minus' '[0-9]+' 'releases?$ ]]; then[0m
+2026-11-30T20:55:03.4234499Z [36;1m  echo "toolchain=1.$((($(date +%s)/60/60/24-16569)/7/6-${toolchain//[^0-9]/}))" >> $GITHUB_OUTPUT[0m
+2026-11-30T20:55:03.4234932Z [36;1melif [[ $toolchain =~ ^1\.[0-9]+$ ]]; then[0m
+2026-11-30T20:55:03.4235417Z [36;1m  echo "toolchain=1.$((i=${toolchain#1.}, c=($(date +%s)/60/60/24-16569)/7/6, i+9*i*(10*i<=c)+90*i*(100*i<=c)))" >> $GITHUB_OUTPUT[0m
+2026-11-30T20:55:03.4235888Z [36;1melse[0m
+2026-11-30T20:55:03.4236156Z [36;1m  delimiter=EOF[0m
+2026-11-30T20:55:03.4236504Z [36;1m  while [[ $toolchain == *$delimiter* ]]; do delimiter+=_; done[0m
+2026-11-30T20:55:03.4236965Z [36;1m  printf 'toolchain<<%s\n%s\n%s\n' "$delimiter" "$toolchain" "$delimiter" >> $GITHUB_OUTPUT[0m
+2026-11-30T20:55:03.4237364Z [36;1mfi[0m
+2026-11-30T20:55:03.4267961Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-30T20:55:03.4268349Z env:
+2026-11-30T20:55:03.4268762Z   XIAO_B1_F10: 0
+2026-11-30T20:55:03.4269029Z   XIAO_B2_A_PERF: 0
+2026-11-30T20:55:03.4269287Z   toolchain: 1.96.0
+2026-11-30T20:55:03.4269582Z ##[endgroup]
+2026-11-30T20:55:03.4365188Z ##[end-action id=__dtolnay_rust-toolchain.parse;outcome=success;conclusion=success;duration_ms=18]
+2026-11-30T20:55:03.4369043Z ##[start-action display=Set $CARGO_HOME;id=__dtolnay_rust-toolchain.__run]
+2026-11-30T20:55:03.4388943Z ##[group]Run echo CARGO_HOME=${CARGO_HOME:-"$HOME/.cargo"} >> $GITHUB_ENV
+2026-11-30T20:55:03.4389443Z [36;1mecho CARGO_HOME=${CARGO_HOME:-"$HOME/.cargo"} >> $GITHUB_ENV[0m
+2026-11-30T20:55:03.4411156Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-30T20:55:03.4411513Z env:
+2026-11-30T20:55:03.4411775Z   XIAO_B1_F10: 0
+2026-11-30T20:55:03.4412044Z   XIAO_B2_A_PERF: 0
+2026-11-30T20:55:03.4412279Z ##[endgroup]
+2026-11-30T20:55:03.4462068Z ##[end-action id=__dtolnay_rust-toolchain.__run;outcome=success;conclusion=success;duration_ms=9]
+2026-11-30T20:55:03.4465510Z ##[start-action display=Install rustup if needed;id=__dtolnay_rust-toolchain.__run_2]
+2026-11-30T20:55:03.4665922Z ##[group]Run if ! command -v rustup &>/dev/null; then
+2026-11-30T20:55:03.4666307Z [36;1mif ! command -v rustup &>/dev/null; then[0m
+2026-11-30T20:55:03.4666963Z [36;1m  curl --proto '=https' --tlsv1.2 --retry 10 --retry-connrefused --location --silent --show-error --fail https://sh.rustup.rs | sh -s -- --default-toolchain none -y[0m
+2026-11-30T20:55:03.4667599Z [36;1m  echo "$CARGO_HOME/bin" >> $GITHUB_PATH[0m
+2026-11-30T20:55:03.4667925Z [36;1mfi[0m
+2026-11-30T20:55:03.4689257Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-30T20:55:03.4689672Z env:
+2026-11-30T20:55:03.4689899Z   XIAO_B1_F10: 0
+2026-11-30T20:55:03.4690262Z   XIAO_B2_A_PERF: 0
+2026-11-30T20:55:03.4690550Z   CARGO_HOME: /home/runner/.cargo
+2026-11-30T20:55:03.4690899Z ##[endgroup]
+2026-11-30T20:55:03.4736437Z ##[end-action id=__dtolnay_rust-toolchain.__run_2;outcome=success;conclusion=success;duration_ms=27]
+2026-11-30T20:55:03.4738776Z ##[start-action display=Install rustup if needed on windows;id=__dtolnay_rust-toolchain.__run_3]
+2026-11-30T20:55:03.4744592Z ##[end-action id=__dtolnay_rust-toolchain.__run_3;outcome=skipped;conclusion=skipped;duration_ms=0]
+2026-11-30T20:55:03.4755437Z ##[start-action display=rustup toolchain install 1.96.0;id=__dtolnay_rust-toolchain.__run_4]
+2026-11-30T20:55:03.4773608Z ##[group]Run set -f  # split targets and components on commas and whitespace, without glob expansion
+2026-11-30T20:55:03.4774264Z [36;1mset -f  # split targets and components on commas and whitespace, without glob expansion[0m
+2026-11-30T20:55:03.4774681Z [36;1mflags=()[0m
+2026-11-30T20:55:03.4775009Z [36;1mfor t in ${targets//,/ }; do flags+=(--target "$t"); done[0m
+2026-11-30T20:55:03.4775421Z [36;1mfor c in ${components//,/ }; do flags+=(--component "$c"); done[0m
+2026-11-30T20:55:03.4775903Z [36;1mif [[ $toolchain == nightly && -n $components ]]; then flags+=(--allow-downgrade); fi[0m
+2026-11-30T20:55:03.4776332Z [36;1mlog=$(mktemp)[0m
+2026-11-30T20:55:03.4776597Z [36;1mtrap 'rm -f "$log"' EXIT[0m
+2026-11-30T20:55:03.4776906Z [36;1mfor attempt in 1 2 3 4 5; do[0m
+2026-11-30T20:55:03.4777432Z [36;1m  if rustup toolchain install "$toolchain" "${flags[@]}" --profile minimal --no-self-update --force-non-host 2>&1 | tee "$log"; then[0m
+2026-11-30T20:55:03.4777949Z [36;1m    break[0m
+2026-11-30T20:55:03.4778206Z [36;1m  else[0m
+2026-11-30T20:55:03.4778455Z [36;1m    status=$?[0m
+2026-11-30T20:55:03.4778760Z [36;1m  fi[0m
+2026-11-30T20:55:03.4779087Z [36;1m  if [[ $attempt == 5 ]] || ! grep -Fq 'checksum failed for ' "$log" \[0m
+2026-11-30T20:55:03.4779585Z [36;1m      || ! grep -Fq 'this is likely due to an ongoing update of the official release server' "$log"; then[0m
+2026-11-30T20:55:03.4780027Z [36;1m    exit "$status"[0m
+2026-11-30T20:55:03.4780293Z [36;1m  fi[0m
+2026-11-30T20:55:03.4780660Z [36;1m  echo "Retrying rustup toolchain install in 30 seconds (retry $attempt of 4)" >&2[0m
+2026-11-30T20:55:03.4781194Z [36;1m  sleep 30[0m
+2026-11-30T20:55:03.4781441Z [36;1mdone[0m
+2026-11-30T20:55:03.4803565Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-30T20:55:03.4803993Z env:
+2026-11-30T20:55:03.4804244Z   XIAO_B1_F10: 0
+2026-11-30T20:55:03.4804494Z   XIAO_B2_A_PERF: 0
+2026-11-30T20:55:03.4804805Z   CARGO_HOME: /home/runner/.cargo
+2026-11-30T20:55:03.4805088Z   toolchain: 1.96.0
+2026-11-30T20:55:03.4805326Z   targets: 
+2026-11-30T20:55:03.4805592Z   components: 
+2026-11-30T20:55:03.4805845Z   RUSTUP_PERMIT_COPY_RENAME: 1
+2026-11-30T20:55:03.4806410Z ##[endgroup]
+2026-11-30T20:55:03.5180956Z info: syncing channel updates for 1.96.0-x86_64-unknown-linux-gnu
+2026-11-30T20:55:03.7767760Z info: latest update on 2026-05-28 for version 1.96.0 (ac68faa20 2026-05-25)
+2026-11-30T20:55:03.7768329Z info: downloading 3 components
+2026-11-30T20:55:11.4725178Z 
+2026-11-30T20:55:11.4788406Z   1.96.0-x86_64-unknown-linux-gnu installed - rustc 1.96.0 (ac68faa20 2026-05-25)
+2026-11-30T20:55:11.4788795Z 
+2026-11-30T20:55:11.4968733Z ##[end-action id=__dtolnay_rust-toolchain.__run_4;outcome=success;conclusion=success;duration_ms=8021]
+2026-11-30T20:55:11.4974834Z ##[start-action display=rustup default 1.96.0;id=__dtolnay_rust-toolchain.__run_5]
+2026-11-30T20:55:11.5027837Z ##[group]Run rustup default "$toolchain" --force-non-host
+2026-11-30T20:55:11.5028272Z [36;1mrustup default "$toolchain" --force-non-host[0m
+2026-11-30T20:55:11.5052653Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-30T20:55:11.5053036Z env:
+2026-11-30T20:55:11.5053279Z   XIAO_B1_F10: 0
+2026-11-30T20:55:11.5053691Z   XIAO_B2_A_PERF: 0
+2026-11-30T20:55:11.5054006Z   CARGO_HOME: /home/runner/.cargo
+2026-11-30T20:55:11.5054292Z   toolchain: 1.96.0
+2026-11-30T20:55:11.5054549Z ##[endgroup]
+2026-11-30T20:55:11.5279030Z info: using existing install for 1.96.0-x86_64-unknown-linux-gnu
+2026-11-30T20:55:11.6054178Z info: default toolchain set to 1.96.0-x86_64-unknown-linux-gnu
+2026-11-30T20:55:11.6054667Z 
+2026-11-30T20:55:11.6113780Z   1.96.0-x86_64-unknown-linux-gnu unchanged - rustc 1.96.0 (ac68faa20 2026-05-25)
+2026-11-30T20:55:11.6114091Z 
+2026-11-30T20:55:11.6127144Z ##[end-action id=__dtolnay_rust-toolchain.__run_5;outcome=success;conclusion=success;duration_ms=115]
+2026-11-30T20:55:11.6130524Z ##[start-action display=Create cachekey;id=__dtolnay_rust-toolchain.rustc-version]
+2026-11-30T20:55:11.6173278Z ##[group]Run DATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')
+2026-11-30T20:55:11.6174293Z [36;1mDATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')[0m
+2026-11-30T20:55:11.6174902Z [36;1mHASH=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-hash: //p')[0m
+2026-11-30T20:55:11.6175401Z [36;1mecho "cachekey=$(echo $DATE$HASH | head -c12)" >> $GITHUB_OUTPUT[0m
+2026-11-30T20:55:11.6197664Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-30T20:55:11.6198111Z env:
+2026-11-30T20:55:11.6198364Z   XIAO_B1_F10: 0
+2026-11-30T20:55:11.6198642Z   XIAO_B2_A_PERF: 0
+2026-11-30T20:55:11.6198943Z   CARGO_HOME: /home/runner/.cargo
+2026-11-30T20:55:11.6199224Z   toolchain: 1.96.0
+2026-11-30T20:55:11.6199886Z ##[endgroup]
+2026-11-30T20:55:11.6547344Z ##[end-action id=__dtolnay_rust-toolchain.rustc-version;outcome=success;conclusion=success;duration_ms=41]
+2026-11-30T20:55:11.6549720Z ##[start-action display=Disable incremental compilation;id=__dtolnay_rust-toolchain.__run_6]
+2026-11-30T20:55:11.6573263Z ##[group]Run if [ -z "${CARGO_INCREMENTAL+set}" ]; then
+2026-11-30T20:55:11.6573683Z [36;1mif [ -z "${CARGO_INCREMENTAL+set}" ]; then[0m
+2026-11-30T20:55:11.6574023Z [36;1m  echo CARGO_INCREMENTAL=0 >> $GITHUB_ENV[0m
+2026-11-30T20:55:11.6574355Z [36;1mfi[0m
+2026-11-30T20:55:11.6594052Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-30T20:55:11.6594403Z env:
+2026-11-30T20:55:11.6594646Z   XIAO_B1_F10: 0
+2026-11-30T20:55:11.6595064Z   XIAO_B2_A_PERF: 0
+2026-11-30T20:55:11.6595328Z   CARGO_HOME: /home/runner/.cargo
+2026-11-30T20:55:11.6595620Z ##[endgroup]
+2026-11-30T20:55:11.6684729Z ##[end-action id=__dtolnay_rust-toolchain.__run_6;outcome=success;conclusion=success;duration_ms=13]
+2026-11-30T20:55:11.6687066Z ##[start-action display=Enable colors in Cargo output;id=__dtolnay_rust-toolchain.__run_7]
+2026-11-30T20:55:11.6837435Z ##[group]Run if [ -z "${CARGO_TERM_COLOR+set}" ]; then
+2026-11-30T20:55:11.6837861Z [36;1mif [ -z "${CARGO_TERM_COLOR+set}" ]; then[0m
+2026-11-30T20:55:11.6838422Z [36;1m  echo CARGO_TERM_COLOR=always >> $GITHUB_ENV[0m
+2026-11-30T20:55:11.6838758Z [36;1mfi[0m
+2026-11-30T20:55:11.6856684Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-30T20:55:11.6857014Z env:
+2026-11-30T20:55:11.6857296Z   XIAO_B1_F10: 0
+2026-11-30T20:55:11.6857567Z   XIAO_B2_A_PERF: 0
+2026-11-30T20:55:11.6857836Z   CARGO_HOME: /home/runner/.cargo
+2026-11-30T20:55:11.6858130Z   CARGO_INCREMENTAL: 0
+2026-11-30T20:55:11.6858400Z ##[endgroup]
+2026-11-30T20:55:11.7010948Z ##[end-action id=__dtolnay_rust-toolchain.__run_7;outcome=success;conclusion=success;duration_ms=32]
+2026-11-30T20:55:11.7014768Z ##[start-action display=Enable Cargo sparse registry;id=__dtolnay_rust-toolchain.__run_8]
+2026-11-30T20:55:11.7164491Z ##[group]Run # implemented in 1.66, stabilized in 1.68, made default in 1.70
+2026-11-30T20:55:11.7165000Z [36;1m# implemented in 1.66, stabilized in 1.68, made default in 1.70[0m
+2026-11-30T20:55:11.7165755Z [36;1mif [ -z "${CARGO_REGISTRIES_CRATES_IO_PROTOCOL+set}" -o -f "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol ]; then[0m
+2026-11-30T20:55:11.7166420Z [36;1m  if rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[89]\.'; then[0m
+2026-11-30T20:55:11.7166951Z [36;1m    touch "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol || true[0m
+2026-11-30T20:55:11.7167467Z [36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=sparse >> $GITHUB_ENV[0m
+2026-11-30T20:55:11.7167941Z [36;1m  elif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[67]\.'; then[0m
+2026-11-30T20:55:11.7168465Z [36;1m    touch "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol || true[0m
+2026-11-30T20:55:11.7168926Z [36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=git >> $GITHUB_ENV[0m
+2026-11-30T20:55:11.7169299Z [36;1m  fi[0m
+2026-11-30T20:55:11.7169570Z [36;1mfi[0m
+2026-11-30T20:55:11.7187812Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-30T20:55:11.7188156Z env:
+2026-11-30T20:55:11.7188404Z   XIAO_B1_F10: 0
+2026-11-30T20:55:11.7188687Z   XIAO_B2_A_PERF: 0
+2026-11-30T20:55:11.7188951Z   CARGO_HOME: /home/runner/.cargo
+2026-11-30T20:55:11.7189249Z   CARGO_INCREMENTAL: 0
+2026-11-30T20:55:11.7189592Z   CARGO_TERM_COLOR: always
+2026-11-30T20:55:11.7189913Z   toolchain: 1.96.0
+2026-11-30T20:55:11.7190304Z ##[endgroup]
+2026-11-30T20:55:11.7501996Z ##[end-action id=__dtolnay_rust-toolchain.__run_8;outcome=success;conclusion=success;duration_ms=48]
+2026-11-30T20:55:11.7505379Z ##[start-action display=Work around spurious network errors in curl 8.0;id=__dtolnay_rust-toolchain.__run_9]
+2026-11-30T20:55:11.7605064Z ##[group]Run # https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation
+2026-11-30T20:55:11.7605801Z [36;1m# https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation[0m
+2026-11-30T20:55:11.7606392Z [36;1mif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.7[01]\.'; then[0m
+2026-11-30T20:55:11.7606921Z [36;1m  echo CARGO_HTTP_MULTIPLEXING=false >> $GITHUB_ENV[0m
+2026-11-30T20:55:11.7607269Z [36;1mfi[0m
+2026-11-30T20:55:11.7625295Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-30T20:55:11.7625644Z env:
+2026-11-30T20:55:11.7625960Z   XIAO_B1_F10: 0
+2026-11-30T20:55:11.7626216Z   XIAO_B2_A_PERF: 0
+2026-11-30T20:55:11.7626461Z   CARGO_HOME: /home/runner/.cargo
+2026-11-30T20:55:11.7626936Z   CARGO_INCREMENTAL: 0
+2026-11-30T20:55:11.7627220Z   CARGO_TERM_COLOR: always
+2026-11-30T20:55:11.7627496Z   toolchain: 1.96.0
+2026-11-30T20:55:11.7627738Z ##[endgroup]
+2026-11-30T20:55:11.7787161Z ##[end-action id=__dtolnay_rust-toolchain.__run_9;outcome=success;conclusion=success;duration_ms=28]
+2026-11-30T20:55:11.7790810Z ##[start-action display=rustc +1.96.0 --version --verbose;id=__dtolnay_rust-toolchain.__run_10]
+2026-11-30T20:55:11.7860236Z ##[group]Run rustc +"$toolchain" --version --verbose
+2026-11-30T20:55:11.7860634Z [36;1mrustc +"$toolchain" --version --verbose[0m
+2026-11-30T20:55:11.7878871Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-11-30T20:55:11.7879207Z env:
+2026-11-30T20:55:11.7879515Z   XIAO_B1_F10: 0
+2026-11-30T20:55:11.7879763Z   XIAO_B2_A_PERF: 0
+2026-11-30T20:55:11.7880043Z   CARGO_HOME: /home/runner/.cargo
+2026-11-30T20:55:11.7880393Z   CARGO_INCREMENTAL: 0
+2026-11-30T20:55:11.7880640Z   CARGO_TERM_COLOR: always
+2026-11-30T20:55:11.7880932Z   toolchain: 1.96.0
+2026-11-30T20:55:11.7881188Z ##[endgroup]
+2026-11-30T20:55:11.8100018Z rustc 1.96.0 (ac68faa20 2026-05-25)
+2026-11-30T20:55:11.8100576Z binary: rustc
+2026-11-30T20:55:11.8101102Z commit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96
+2026-11-30T20:55:11.8101563Z commit-date: 2026-05-25
+2026-11-30T20:55:11.8102054Z host: x86_64-unknown-linux-gnu
+2026-11-30T20:55:11.8102741Z release: 1.96.0
+2026-11-30T20:55:11.8103122Z LLVM version: 22.1.2
+2026-11-30T20:55:11.8112712Z ##[end-action id=__dtolnay_rust-toolchain.__run_10;outcome=success;conclusion=success;duration_ms=32]
+2026-11-30T20:55:11.8168221Z ##[group]Run python tools/gates/controlled-cargo.py --install
+2026-11-30T20:55:11.8168668Z [36;1mpython tools/gates/controlled-cargo.py --install[0m
+2026-11-30T20:55:11.8187104Z shell: /usr/bin/bash -e {0}
+2026-11-30T20:55:11.8187400Z env:
+2026-11-30T20:55:11.8187619Z   XIAO_B1_F10: 0
+2026-11-30T20:55:11.8187923Z   XIAO_B2_A_PERF: 0
+2026-11-30T20:55:11.8188183Z   CARGO_HOME: /home/runner/.cargo
+2026-11-30T20:55:11.8188525Z   CARGO_INCREMENTAL: 0
+2026-11-30T20:55:11.8188785Z   CARGO_TERM_COLOR: always
+2026-11-30T20:55:11.8189037Z ##[endgroup]
+2026-11-30T20:55:11.8875085Z {"cargo_control_directory": "/home/runner/work/_temp/xiao-controlled-cargo-76d76dea0db64aeaa8a1f3e84bf7112f", "delegate": "/home/runner/.cargo/bin/cargo", "scope": "\u4ec5\u5f53\u524dCI\u4f5c\u4e1a\u540e\u7eed\u6b65\u9aa4\uff1b\u4e0d\u6539\u5168\u5c40\u73af\u5883\u6216Cargo\u914d\u7f6e"}
+2026-11-30T20:55:11.9001291Z ##[group]Run Swatinem/rust-cache@v2
+2026-11-30T20:55:11.9001627Z with:
+2026-11-30T20:55:11.9001892Z   workspaces: core/rust -> core/rust/target
+2026-11-30T20:55:11.9002199Z   prefix-key: v0-rust
+2026-11-30T20:55:11.9002571Z   add-job-id-key: true
+2026-11-30T20:55:11.9002855Z   add-rust-environment-hash-key: true
+2026-11-30T20:55:11.9003193Z   cache-targets: true
+2026-11-30T20:55:11.9003455Z   cache-all-crates: false
+2026-11-30T20:55:11.9003768Z   cache-workspace-crates: false
+2026-11-30T20:55:11.9004053Z   save-if: true
+2026-11-30T20:55:11.9004311Z   cache-provider: github
+2026-11-30T20:55:11.9004615Z   cache-bin: true
+2026-11-30T20:55:11.9004858Z   lookup-only: false
+2026-11-30T20:55:11.9005089Z   cmd-format: {0}
+2026-11-30T20:55:11.9005347Z env:
+2026-11-30T20:55:11.9005570Z   XIAO_B1_F10: 0
+2026-11-30T20:55:11.9005834Z   XIAO_B2_A_PERF: 0
+2026-11-30T20:55:11.9006097Z   CARGO_HOME: /home/runner/.cargo
+2026-11-30T20:55:11.9006400Z   CARGO_INCREMENTAL: 0
+2026-11-30T20:55:11.9006732Z   CARGO_TERM_COLOR: always
+2026-11-30T20:55:11.9006993Z ##[endgroup]
+2026-11-30T20:55:13.6765359Z ##[group]Cache Configuration
+2026-11-30T20:55:13.6766202Z Cache Provider:
+2026-11-30T20:55:13.6766576Z     github
+2026-11-30T20:55:13.6766950Z Workspaces:
+2026-11-30T20:55:13.6767267Z     /home/runner/work/Xiao/Xiao/core/rust
+2026-11-30T20:55:13.6767800Z Cache Paths:
+2026-11-30T20:55:13.6768162Z     /home/runner/.cargo/bin
+2026-11-30T20:55:13.6768600Z     /home/runner/.cargo/.crates.toml
+2026-11-30T20:55:13.6769659Z     /home/runner/.cargo/.crates2.json
+2026-11-30T20:55:13.6770381Z     /home/runner/.cargo/registry
+2026-11-30T20:55:13.6770769Z     /home/runner/.cargo/git
+2026-11-30T20:55:13.6771176Z     /home/runner/work/Xiao/Xiao/core/rust/core/rust/target
+2026-11-30T20:55:13.6771628Z Restore Key:
+2026-11-30T20:55:13.6772047Z     v0-rust-security-maintenance-Linux-x64-c3f54ba0
+2026-11-30T20:55:13.6772720Z Cache Key:
+2026-11-30T20:55:13.6773215Z     v0-rust-security-maintenance-Linux-x64-c3f54ba0-2f307088
+2026-11-30T20:55:13.6773753Z .. Prefix:
+2026-11-30T20:55:13.6774152Z   - v0-rust-security-maintenance-Linux-x64
+2026-11-30T20:55:13.6774590Z .. Environment considered:
+2026-11-30T20:55:13.6774970Z   - Rust Versions:
+2026-11-30T20:55:13.6775451Z     - 1.100.0 x86_64-unknown-linux-gnu 0ef1bc386059596dada8fb65b50425aab2ea637a
+2026-11-30T20:55:13.6776245Z     - 1.96.0 x86_64-unknown-linux-gnu ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96
+2026-11-30T20:55:13.6776813Z   - CARGO_HOME
+2026-11-30T20:55:13.6777161Z   - CARGO_INCREMENTAL
+2026-11-30T20:55:13.6777551Z   - CARGO_TERM_COLOR
+2026-11-30T20:55:13.6777901Z .. Lockfiles considered:
+2026-11-30T20:55:13.6778318Z   - /home/runner/work/Xiao/Xiao/.cargo/config.toml
+2026-11-30T20:55:13.6778812Z   - /home/runner/work/Xiao/Xiao/core/rust/Cargo.lock
+2026-11-30T20:55:13.6779349Z   - /home/runner/work/Xiao/Xiao/core/rust/crates/xiao-artifacts/Cargo.toml
+2026-11-30T20:55:13.6780011Z   - /home/runner/work/Xiao/Xiao/core/rust/crates/xiao-bytecode/Cargo.toml
+2026-11-30T20:55:13.6780637Z   - /home/runner/work/Xiao/Xiao/core/rust/crates/xiao-codegen-llvm/Cargo.toml
+2026-11-30T20:55:13.6781287Z   - /home/runner/work/Xiao/Xiao/core/rust/crates/xiao-config/Cargo.toml
+2026-11-30T20:55:13.6782002Z   - /home/runner/work/Xiao/Xiao/core/rust/crates/xiao-diagnostics/Cargo.toml
+2026-11-30T20:55:13.6783032Z   - /home/runner/work/Xiao/Xiao/core/rust/crates/xiao-doc-coverage-rust/Cargo.toml
+2026-11-30T20:55:13.6783923Z   - /home/runner/work/Xiao/Xiao/core/rust/crates/xiao-driver/Cargo.toml
+2026-11-30T20:55:13.6784678Z   - /home/runner/work/Xiao/Xiao/core/rust/crates/xiao-i18n/Cargo.toml
+2026-11-30T20:55:13.6785372Z   - /home/runner/work/Xiao/Xiao/core/rust/crates/xiao-intrinsics/Cargo.toml
+2026-11-30T20:55:13.6786260Z   - /home/runner/work/Xiao/Xiao/core/rust/crates/xiao-ir/Cargo.toml
+2026-11-30T20:55:13.6787089Z   - /home/runner/work/Xiao/Xiao/core/rust/crates/xiao-lifetime/Cargo.toml
+2026-11-30T20:55:13.6787886Z   - /home/runner/work/Xiao/Xiao/core/rust/crates/xiao-lock/Cargo.toml
+2026-11-30T20:55:13.6788954Z   - /home/runner/work/Xiao/Xiao/core/rust/crates/xiao-modules/Cargo.toml
+2026-11-30T20:55:13.6789693Z   - /home/runner/work/Xiao/Xiao/core/rust/crates/xiao-optimizer/Cargo.toml
+2026-11-30T20:55:13.6790390Z   - /home/runner/work/Xiao/Xiao/core/rust/crates/xiao-package/Cargo.toml
+2026-11-30T20:55:13.6791043Z   - /home/runner/work/Xiao/Xiao/core/rust/crates/xiao-platform/Cargo.toml
+2026-11-30T20:55:13.6791828Z   - /home/runner/work/Xiao/Xiao/core/rust/crates/xiao-runtime-abi/Cargo.toml
+2026-11-30T20:55:13.6792627Z   - /home/runner/work/Xiao/Xiao/core/rust/crates/xiao-runtime/Cargo.toml
+2026-11-30T20:55:13.6793257Z   - /home/runner/work/Xiao/Xiao/core/rust/crates/xiao-source/Cargo.toml
+2026-11-30T20:55:13.6793963Z   - /home/runner/work/Xiao/Xiao/core/rust/crates/xiao-standard-library/Cargo.toml
+2026-11-30T20:55:13.6794536Z   - /home/runner/work/Xiao/Xiao/core/rust/crates/xiao-syntax/Cargo.toml
+2026-11-30T20:55:13.6795133Z   - /home/runner/work/Xiao/Xiao/core/rust/crates/xiao-types/Cargo.toml
+2026-11-30T20:55:13.6795619Z   - /home/runner/work/Xiao/Xiao/core/rust/crates/xiao-vm/Cargo.toml
+2026-11-30T20:55:13.6796151Z   - /home/runner/work/Xiao/Xiao/core/rust/crates/xiao-xar/Cargo.toml
+2026-11-30T20:55:13.6796676Z   - /home/runner/work/Xiao/Xiao/core/rust/rust-toolchain.toml
+2026-11-30T20:55:13.6797450Z ##[endgroup]
+2026-11-30T20:55:13.6797626Z 
+2026-11-30T20:55:13.6797782Z ... Restoring cache ...
+2026-11-30T20:55:13.9066395Z Cache hit for: v0-rust-security-maintenance-Linux-x64-c3f54ba0-2f307088
+2026-11-30T20:55:14.9164102Z Received 17515249 of 17515249 (100.0%), 21.0 MBs/sec
+2026-11-30T20:55:14.9164848Z Cache Size: ~17 MB (17515249 B)
+2026-11-30T20:55:14.9260526Z [command]/usr/bin/tar -xf /home/runner/work/_temp/79ad31b3-efa9-4282-8421-c1ec7cd7ea6d/cache.tzst -P -C /home/runner/work/Xiao/Xiao --use-compress-program unzstd
+2026-11-30T20:55:14.9800466Z Cache restored successfully
+2026-11-30T20:55:14.9811073Z Restored from cache key "v0-rust-security-maintenance-Linux-x64-c3f54ba0-2f307088" full match: true.
+2026-11-30T20:55:15.0546970Z ##[group]Run cargo test --manifest-path core/rust/Cargo.toml -p xiao-bytecode --test fuzz_xiaoc
+2026-11-30T20:55:15.0547617Z [36;1mcargo test --manifest-path core/rust/Cargo.toml -p xiao-bytecode --test fuzz_xiaoc[0m
+2026-11-30T20:55:15.0548149Z [36;1mcargo test --manifest-path core/rust/Cargo.toml -p xiao-xar --test fuzz_archive[0m
+2026-11-30T20:55:15.0572688Z shell: /usr/bin/bash -e {0}
+2026-11-30T20:55:15.0573065Z env:
+2026-11-30T20:55:15.0573349Z   XIAO_B1_F10: 0
+2026-11-30T20:55:15.0573627Z   XIAO_B2_A_PERF: 0
+2026-11-30T20:55:15.0573962Z   CARGO_HOME: /home/runner/.cargo
+2026-11-30T20:55:15.0574245Z   CARGO_INCREMENTAL: 0
+2026-11-30T20:55:15.0574543Z   CARGO_TERM_COLOR: always
+2026-11-30T20:55:15.0574836Z   CACHE_ON_FAILURE: false
+2026-11-30T20:55:15.0575144Z ##[endgroup]
+2026-11-30T20:55:15.1347240Z F7-CARGO command=test locked=true removed=0
+2026-11-30T20:55:15.1669442Z [1m[92m    Updating[0m crates.io index
+2026-11-30T20:55:16.2943821Z [1m[92m   Compiling[0m libc v0.2.189
+2026-11-30T20:55:16.2945129Z [1m[92m   Compiling[0m proc-macro2 v1.0.107
+2026-11-30T20:55:16.2945620Z [1m[92m   Compiling[0m unicode-ident v1.0.24
+2026-11-30T20:55:16.2946193Z [1m[92m   Compiling[0m quote v1.0.47
+2026-11-30T20:55:16.3425467Z [1m[92m   Compiling[0m serde_core v1.0.229
+2026-11-30T20:55:16.4221429Z [1m[92m   Compiling[0m cfg-if v1.0.5
+2026-11-30T20:55:16.4505732Z [1m[92m   Compiling[0m itoa v1.0.18
+2026-11-30T20:55:16.5453884Z [1m[92m   Compiling[0m zmij v1.0.23
+2026-11-30T20:55:16.6573715Z [1m[92m   Compiling[0m serde v1.0.229
+2026-11-30T20:55:16.9428109Z [1m[92m   Compiling[0m syn v3.0.5
+2026-11-30T20:55:16.9851196Z [1m[92m   Compiling[0m version_check v0.9.5
+2026-11-30T20:55:17.1714244Z [1m[92m   Compiling[0m generic-array v0.14.7
+2026-11-30T20:55:17.2474683Z [1m[92m   Compiling[0m memchr v2.8.3
+2026-11-30T20:55:17.4587334Z [1m[92m   Compiling[0m typenum v1.20.1
+2026-11-30T20:55:17.7704328Z [1m[92m   Compiling[0m serde_json v1.0.151
+2026-11-30T20:55:17.8474692Z [1m[92m   Compiling[0m xiao-runtime-abi v0.1.0 (/home/runner/work/Xiao/Xiao/core/rust/crates/xiao-runtime-abi)
+2026-11-30T20:55:17.9614110Z [1m[92m   Compiling[0m cpufeatures v0.2.17
+2026-11-30T20:55:18.0414778Z [1m[92m   Compiling[0m xiao-source v0.1.0 (/home/runner/work/Xiao/Xiao/core/rust/crates/xiao-source)
+2026-11-30T20:55:18.1355262Z [1m[92m   Compiling[0m autocfg v1.5.1
+2026-11-30T20:55:18.4127374Z [1m[92m   Compiling[0m crypto-common v0.1.7
+2026-11-30T20:55:18.4163977Z [1m[92m   Compiling[0m block-buffer v0.10.4
+2026-11-30T20:55:18.4694248Z [1m[92m   Compiling[0m digest v0.10.7
+2026-11-30T20:55:18.5884038Z [1m[92m   Compiling[0m sha2 v0.10.9
+2026-11-30T20:55:18.8314181Z [1m[92m   Compiling[0m shlex v2.0.1
+2026-11-30T20:55:18.8933319Z [1m[92m   Compiling[0m serde_derive v1.0.229
+2026-11-30T20:55:18.9334292Z [1m[92m   Compiling[0m find-msvc-tools v0.1.14
+2026-11-30T20:55:19.0657485Z [1m[92m   Compiling[0m cc v1.5.1
+2026-11-30T20:55:19.2974599Z [1m[92m   Compiling[0m num-traits v0.2.19
+2026-11-30T20:55:19.3639631Z [1m[92m   Compiling[0m getrandom v0.2.17
+2026-11-30T20:55:19.4765077Z [1m[92m   Compiling[0m libm v0.2.16
+2026-11-30T20:55:19.6004001Z [1m[92m   Compiling[0m zeroize v1.9.0
+2026-11-30T20:55:19.6824053Z [1m[92m   Compiling[0m rustls-pki-types v1.15.1
+2026-11-30T20:55:19.9190345Z [1m[92m   Compiling[0m num-integer v0.1.47
+2026-11-30T20:55:20.0058898Z [1m[92m   Compiling[0m bigdecimal v0.4.11
+2026-11-30T20:55:20.1209593Z [1m[92m   Compiling[0m httparse v1.10.1
+2026-11-30T20:55:20.1264715Z [1m[92m   Compiling[0m untrusted v0.9.0
+2026-11-30T20:55:20.2215733Z [1m[92m   Compiling[0m num-bigint v0.4.8
+2026-11-30T20:55:20.2884453Z [1m[92m   Compiling[0m ring v0.17.14
+2026-11-30T20:55:21.2494269Z [1m[92m   Compiling[0m rustls v0.23.45
+2026-11-30T20:55:21.2967598Z [1m[92m   Compiling[0m crc32fast v1.5.2
+2026-11-30T20:55:21.3207557Z [1m[92m   Compiling[0m log v0.4.34
+2026-11-30T20:55:21.3994632Z [1m[92m   Compiling[0m bytes v1.12.1
+2026-11-30T20:55:21.5937083Z [1m[92m   Compiling[0m xiao-i18n v0.1.0 (/home/runner/work/Xiao/Xiao/core/rust/crates/xiao-i18n)
+2026-11-30T20:55:21.8981613Z [1m[92m   Compiling[0m xiao-intrinsics v0.1.0 (/home/runner/work/Xiao/Xiao/core/rust/crates/xiao-intrinsics)
+2026-11-30T20:55:22.2804770Z [1m[92m   Compiling[0m xiao-diagnostics v0.1.0 (/home/runner/work/Xiao/Xiao/core/rust/crates/xiao-diagnostics)
+2026-11-30T20:55:22.7117858Z [1m[92m   Compiling[0m xiao-syntax v0.1.0 (/home/runner/work/Xiao/Xiao/core/rust/crates/xiao-syntax)
+2026-11-30T20:55:22.7794677Z [1m[92m   Compiling[0m xiao-standard-library v0.1.0 (/home/runner/work/Xiao/Xiao/core/rust/crates/xiao-standard-library)
+2026-11-30T20:55:22.8299205Z [1m[92m   Compiling[0m http v1.5.0
+2026-11-30T20:55:22.8482110Z [1m[92m   Compiling[0m xiao-lock v0.1.0 (/home/runner/work/Xiao/Xiao/core/rust/crates/xiao-lock)
+2026-11-30T20:55:23.1764944Z [1m[92m   Compiling[0m xiao-types v0.1.0 (/home/runner/work/Xiao/Xiao/core/rust/crates/xiao-types)
+2026-11-30T20:55:23.4129316Z [1m[92m   Compiling[0m xiao-modules v0.1.0 (/home/runner/work/Xiao/Xiao/core/rust/crates/xiao-modules)
+2026-11-30T20:55:23.4281528Z [1m[92m   Compiling[0m adler2 v2.0.1
+2026-11-30T20:55:23.4589713Z [1m[92m   Compiling[0m simd-adler32 v0.3.10
+2026-11-30T20:55:23.5266766Z [1m[92m   Compiling[0m base64 v0.23.1
+2026-11-30T20:55:23.6841811Z [1m[92m   Compiling[0m once_cell v1.21.4
+2026-11-30T20:55:23.7720075Z [1m[92m   Compiling[0m subtle v2.6.1
+2026-11-30T20:55:23.8179319Z [1m[92m   Compiling[0m ureq-proto v0.6.4
+2026-11-30T20:55:24.2036597Z [1m[92m   Compiling[0m miniz_oxide v0.9.1
+2026-11-30T20:55:24.4718289Z [1m[92m   Compiling[0m xiao-config v0.1.0 (/home/runner/work/Xiao/Xiao/core/rust/crates/xiao-config)
+2026-11-30T20:55:24.6170866Z [1m[92m   Compiling[0m xiao-lifetime v0.1.0 (/home/runner/work/Xiao/Xiao/core/rust/crates/xiao-lifetime)
+2026-11-30T20:55:25.0343952Z [1m[92m   Compiling[0m webpki-roots v1.0.9
+2026-11-30T20:55:25.0677434Z [1m[92m   Compiling[0m filetime v0.2.29
+2026-11-30T20:55:25.1336513Z [1m[92m   Compiling[0m xiao-ir v0.1.0 (/home/runner/work/Xiao/Xiao/core/rust/crates/xiao-ir)
+2026-11-30T20:55:26.0166742Z [1m[92m   Compiling[0m percent-encoding v2.3.2
+2026-11-30T20:55:26.0956584Z [1m[92m   Compiling[0m utf8-zero v0.8.1
+2026-11-30T20:55:26.1594212Z [1m[92m   Compiling[0m tar v0.4.46
+2026-11-30T20:55:26.3550921Z [1m[92m   Compiling[0m xiao-runtime v0.1.0 (/home/runner/work/Xiao/Xiao/core/rust/crates/xiao-runtime)
+2026-11-30T20:55:26.6306228Z [1m[92m   Compiling[0m flate2 v1.1.10
+2026-11-30T20:55:27.4026504Z [1m[92m   Compiling[0m xiao-optimizer v0.1.0 (/home/runner/work/Xiao/Xiao/core/rust/crates/xiao-optimizer)
+2026-11-30T20:55:28.5222924Z [1m[92m   Compiling[0m xiao-bytecode v0.1.0 (/home/runner/work/Xiao/Xiao/core/rust/crates/xiao-bytecode)
+2026-11-30T20:55:30.7997012Z [1m[92m   Compiling[0m xiao-codegen-llvm v0.1.0 (/home/runner/work/Xiao/Xiao/core/rust/crates/xiao-codegen-llvm)
+2026-11-30T20:55:31.1740769Z [1m[92m   Compiling[0m rustls-webpki v0.103.15
+2026-11-30T20:55:31.4054730Z [1m[92m   Compiling[0m xiao-vm v0.1.0 (/home/runner/work/Xiao/Xiao/core/rust/crates/xiao-vm)
+2026-11-30T20:55:32.0614806Z [1m[92m   Compiling[0m xiao-artifacts v0.1.0 (/home/runner/work/Xiao/Xiao/core/rust/crates/xiao-artifacts)
+2026-11-30T20:55:33.0536692Z [1m[92m   Compiling[0m xiao-xar v0.1.0 (/home/runner/work/Xiao/Xiao/core/rust/crates/xiao-xar)
+2026-11-30T20:55:35.2477642Z [1m[92m   Compiling[0m ureq v3.4.2
+2026-11-30T20:55:36.0065889Z [1m[92m   Compiling[0m xiao-package v0.1.0 (/home/runner/work/Xiao/Xiao/core/rust/crates/xiao-package)
+2026-11-30T20:55:37.4635883Z [1m[92m   Compiling[0m xiao-driver v0.1.0 (/home/runner/work/Xiao/Xiao/core/rust/crates/xiao-driver)
+2026-11-30T20:55:41.5293465Z [1m[92m    Finished[0m `test` profile [unoptimized + debuginfo] target(s) in 26.38s
+2026-11-30T20:55:41.5330065Z [1m[92m     Running[0m tests/fuzz_xiaoc.rs (core/rust/target/debug/deps/fuzz_xiaoc-9f349be40d76d34d)
+2026-11-30T20:55:41.5341189Z 
+2026-11-30T20:55:41.5341361Z running 2 tests
+2026-11-30T20:55:41.5373535Z test base_xiaoc_decodes ... ok
+2026-11-30T20:55:41.5388166Z test seeded_xiaoc_mutations_never_panic_and_are_rejected_with_stable_codes ... ok
+2026-11-30T20:55:41.5388702Z 
+2026-11-30T20:55:41.5389006Z test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-11-30T20:55:41.5389351Z 
+2026-11-30T20:55:41.5727460Z F7-CARGO command=test locked=true removed=0
+2026-11-30T20:55:41.6124230Z [1m[92m   Compiling[0m xiao-xar v0.1.0 (/home/runner/work/Xiao/Xiao/core/rust/crates/xiao-xar)
+2026-11-30T20:55:41.8300650Z [1m[92m    Finished[0m `test` profile [unoptimized + debuginfo] target(s) in 0.25s
+2026-11-30T20:55:41.8325976Z [1m[92m     Running[0m tests/fuzz_archive.rs (core/rust/target/debug/deps/fuzz_archive-4838a8040bf20439)
+2026-11-30T20:55:41.8335613Z 
+2026-11-30T20:55:41.8335788Z running 2 tests
+2026-11-30T20:55:41.8344001Z test base_archive_decodes ... ok
+2026-11-30T20:55:41.8370459Z test seeded_archive_mutations_never_panic_and_are_rejected_without_io_errors ... ok
+2026-11-30T20:55:41.8370839Z 
+2026-11-30T20:55:41.8371053Z test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-11-30T20:55:41.8371434Z 
+2026-11-30T20:55:41.8474483Z ##[group]Run cargo test --manifest-path core/rust/Cargo.toml -p xiao-artifacts
+2026-11-30T20:55:41.8475037Z [36;1mcargo test --manifest-path core/rust/Cargo.toml -p xiao-artifacts[0m
+2026-11-30T20:55:41.8475496Z [36;1mcargo test --manifest-path core/rust/Cargo.toml -p xiao-xar[0m
+2026-11-30T20:55:41.8476142Z [36;1mcargo test --manifest-path core/rust/Cargo.toml -p xiao-driver --test cross_platform_release --test release_report[0m
+2026-11-30T20:55:41.8500780Z shell: /usr/bin/bash -e {0}
+2026-11-30T20:55:41.8501097Z env:
+2026-11-30T20:55:41.8501359Z   XIAO_B1_F10: 0
+2026-11-30T20:55:41.8501658Z   XIAO_B2_A_PERF: 0
+2026-11-30T20:55:41.8501912Z   CARGO_HOME: /home/runner/.cargo
+2026-11-30T20:55:41.8502258Z   CARGO_INCREMENTAL: 0
+2026-11-30T20:55:41.8502746Z   CARGO_TERM_COLOR: always
+2026-11-30T20:55:41.8503072Z   CACHE_ON_FAILURE: false
+2026-11-30T20:55:41.8503338Z ##[endgroup]
+2026-11-30T20:55:41.8804099Z F7-CARGO command=test locked=true removed=0
+2026-11-30T20:55:41.9139244Z [1m[92m   Compiling[0m xiao-artifacts v0.1.0 (/home/runner/work/Xiao/Xiao/core/rust/crates/xiao-artifacts)
+2026-11-30T20:55:42.4758665Z [1m[92m    Finished[0m `test` profile [unoptimized + debuginfo] target(s) in 0.58s
+2026-11-30T20:55:42.4777797Z [1m[92m     Running[0m unittests src/lib.rs (core/rust/target/debug/deps/xiao_artifacts-c4d69e8914e8aff0)
+2026-11-30T20:55:42.4785956Z 
+2026-11-30T20:55:42.4786462Z running 26 tests
+2026-11-30T20:55:42.4799614Z test tests::archive_index_entry_validation_is_symmetric ... ok
+2026-11-30T20:55:42.4800374Z test tests::archive_index_generator_follows_its_schema_version ... ok
+2026-11-30T20:55:42.4801138Z test tests::archive_index_extended_metadata_round_trips_without_changing_old_fields ... ok
+2026-11-30T20:55:42.4801710Z test tests::archive_index_rejects_unknown_required_features ... ok
+2026-11-30T20:55:42.4802180Z test tests::archive_rejects_unknown_capabilities_and_overflowing_interface_version ... ok
+2026-11-30T20:55:42.4803023Z test tests::archive_requirements_round_trip_is_canonical ... ok
+2026-11-30T20:55:42.4803458Z test tests::archive_requires_new_feature_and_version_fields ... ok
+2026-11-30T20:55:42.4873813Z test tests::cleanup_plan_defers_invalid_object_isolation_until_apply ... ok
+2026-11-30T20:55:42.4899290Z test tests::cleanup_rechecks_references_added_after_plan_creation ... ok
+2026-11-30T20:55:42.4913146Z test tests::cleanup_reference_source_failure_is_conservative ... ok
+2026-11-30T20:55:42.4925924Z test tests::cleanup_plan_protects_project_lock_references_and_apply_is_explicit ... ok
+2026-11-30T20:55:42.4926666Z test tests::cleanup_archive_reference_protects_its_object ... ok
+2026-11-30T20:55:42.4956697Z test tests::cleanup_revalidates_and_quarantines_object_changed_after_plan ... ok
+2026-11-30T20:55:42.4969590Z test tests::digest_and_sharded_xiaoc_object_are_deterministic ... ok
+2026-11-30T20:55:42.4970823Z test tests::corrupt_object_is_quarantined ... ok
+2026-11-30T20:55:42.4977767Z test tests::conservative_reference_set_protects_objects_when_sources_are_unavailable ... ok
+2026-11-30T20:55:42.4979486Z test tests::indexes_round_trip_deterministically_and_reject_unknown_major ... ok
+2026-11-30T20:55:42.4995941Z test tests::index_store_commits_global_snapshot_atomically ... ok
+2026-11-30T20:55:42.4996850Z test tests::new_archive_feature_rejects_legacy_reader_without_changing_global_index ... ok
+2026-11-30T20:55:42.4998924Z test tests::interrupted_object_write_cleans_temporary_input ... ok
+2026-11-30T20:55:42.5023652Z test tests::scan_quarantines_objects_with_invalid_names_or_shards ... ok
+2026-11-30T20:55:42.5035295Z test tests::global_index_can_rebuild_from_verified_objects_and_query_both_directions ... ok
+2026-11-30T20:55:42.5042141Z test tests::xiaoc_validation_comes_from_authoritative_codec ... ok
+2026-11-30T20:55:42.5047743Z test tests::indexes_remain_readable_while_their_write_locks_are_held ... ok
+2026-11-30T20:55:42.5048622Z test tests::objects_are_read_only_and_hash_collisions_quarantine_both_inputs ... ok
+2026-11-30T20:55:42.5060137Z test tests::seeded_index_mutations_never_panic_and_are_rejected_without_io_errors ... ok
+2026-11-30T20:55:42.5060569Z 
+2026-11-30T20:55:42.5060944Z test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+2026-11-30T20:55:42.5061584Z 
+2026-11-30T20:55:42.5065083Z [1m[92m   Doc-tests[0m xiao_artifacts
+2026-11-30T20:55:42.5346653Z 
+2026-11-30T20:55:42.5347196Z running 0 tests
+2026-11-30T20:55:42.5347470Z 
+2026-11-30T20:55:42.5347926Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-11-30T20:55:42.5348370Z 
+2026-11-30T20:55:42.5684990Z F7-CARGO command=test locked=true removed=0
+2026-11-30T20:55:42.6069779Z [1m[92m   Compiling[0m xiao-xar v0.1.0 (/home/runner/work/Xiao/Xiao/core/rust/crates/xiao-xar)
+2026-11-30T20:55:43.3721474Z [1m[92m    Finished[0m `test` profile [unoptimized + debuginfo] target(s) in 0.79s
+2026-11-30T20:55:43.3750631Z [1m[92m     Running[0m unittests src/lib.rs (core/rust/target/debug/deps/xiao_xar-0b53962ba06d18b5)
+2026-11-30T20:55:43.3762668Z 
+2026-11-30T20:55:43.3763882Z running 23 tests
+2026-11-30T20:55:43.3774296Z test tests::archive_language_resolution_obeys_default_override_and_fallback ... ok
+2026-11-30T20:55:43.3774941Z test tests::archive_runner_rejects_missing_runtime_features_before_entry_execution ... ok
+2026-11-30T20:55:43.3775462Z test tests::config_resource_bridge_preserves_source_span ... ok
+2026-11-30T20:55:43.3775884Z test tests::archive_runner_checks_runtime_before_entry_execution ... ok
+2026-11-30T20:55:43.3777779Z test tests::debug_and_source_objects_are_independent_and_standard_xiaoc_is_trimmed ... ok
+2026-11-30T20:55:43.3778697Z test tests::archive_requirements_fail_before_entry_resolution_or_vm_events ... ok
+2026-11-30T20:55:43.3782919Z test tests::explicit_resources_are_content_addressed_and_never_scanned ... ok
+2026-11-30T20:55:43.3784015Z test tests::rejects_all_index_logical_path_boundary_forms ... ok
+2026-11-30T20:55:43.3791524Z test tests::deterministic_round_trip_and_index_store ... ok
+2026-11-30T20:55:43.3792278Z test tests::identical_resources_share_one_physical_object_and_keep_two_mappings ... ok
+2026-11-30T20:55:43.3793172Z test tests::rejects_encryption_and_multi_volume_flags ... ok
+2026-11-30T20:55:43.3797078Z test tests::rejects_out_of_bounds_member_lengths_and_unknown_required_versions ... ok
+2026-11-30T20:55:43.3817422Z test tests::resource_collection_side_effect_probe_excludes_credentials_and_environment_marker ... ok
+2026-11-30T20:55:43.3823414Z test tests::resource_diagnostics_cover_duplicate_digest_and_undeclared_access ... ok
+2026-11-30T20:55:43.3825104Z test tests::rejects_missing_and_duplicate_index_headers ... ok
+2026-11-30T20:55:43.3825709Z test tests::review_index_entry_contract_is_symmetric ... ok
+2026-11-30T20:55:43.3826384Z test tests::review_payload_language_matches_archive_index ... ok
+2026-11-30T20:55:43.3826991Z test tests::review_payload_debug_contract_is_symmetric ... ok
+2026-11-30T20:55:43.3827879Z test tests::review_requirements_precede_payload_decoding ... ok
+2026-11-30T20:55:43.3828596Z test tests::standard_and_debug_packages_have_identical_runtime_observations ... ok
+2026-11-30T20:55:43.3832174Z test tests::zip64_round_trip_and_equal_compression_uses_store ... ok
+2026-11-30T20:55:43.3850282Z test tests::rejects_path_traversal_and_truncation ... ok
+2026-11-30T20:55:43.7258043Z test tests::rejects_duplicate_objects_absolute_paths_and_zip_bombs ... ok
+2026-11-30T20:55:43.7258458Z 
+2026-11-30T20:55:43.7258773Z test result: ok. 23 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.35s
+2026-11-30T20:55:43.7259199Z 
+2026-11-30T20:55:43.7263279Z [1m[92m     Running[0m tests/fuzz_archive.rs (core/rust/target/debug/deps/fuzz_archive-4838a8040bf20439)
+2026-11-30T20:55:43.7272959Z 
+2026-11-30T20:55:43.7273126Z running 2 tests
+2026-11-30T20:55:43.7282238Z test base_archive_decodes ... ok
+2026-11-30T20:55:43.7310067Z test seeded_archive_mutations_never_panic_and_are_rejected_without_io_errors ... ok
+2026-11-30T20:55:43.7310612Z 
+2026-11-30T20:55:43.7311532Z test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-11-30T20:55:43.7311926Z 
+2026-11-30T20:55:43.7312392Z [1m[92m   Doc-tests[0m xiao_xar
+2026-11-30T20:55:43.7704168Z 
+2026-11-30T20:55:43.7704763Z running 0 tests
+2026-11-30T20:55:43.7705073Z 
+2026-11-30T20:55:43.7705530Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-11-30T20:55:43.7705860Z 
+2026-11-30T20:55:43.8047176Z F7-CARGO command=test locked=true removed=0
+2026-11-30T20:55:43.8512090Z [1m[92m   Compiling[0m xiao-runtime v0.1.0 (/home/runner/work/Xiao/Xiao/core/rust/crates/xiao-runtime)
+2026-11-30T20:55:46.3654029Z [1m[92m   Compiling[0m xiao-vm v0.1.0 (/home/runner/work/Xiao/Xiao/core/rust/crates/xiao-vm)
+2026-11-30T20:55:47.3447873Z [1m[92m   Compiling[0m xiao-xar v0.1.0 (/home/runner/work/Xiao/Xiao/core/rust/crates/xiao-xar)
+2026-11-30T20:55:48.2765642Z [1m[92m   Compiling[0m xiao-driver v0.1.0 (/home/runner/work/Xiao/Xiao/core/rust/crates/xiao-driver)
+2026-11-30T20:55:52.9770316Z [1m[92m    Finished[0m `test` profile [unoptimized + debuginfo] target(s) in 9.16s
+2026-11-30T20:55:52.9818566Z [1m[92m     Running[0m tests/cross_platform_release.rs (core/rust/target/debug/deps/cross_platform_release-fbb3c50dde5ba89f)
+2026-11-30T20:55:52.9831066Z 
+2026-11-30T20:55:52.9831297Z running 4 tests
+2026-11-30T20:55:52.9862104Z test process_termination_has_an_explicit_signal_or_exit_alternative ... ok
+2026-11-30T20:55:52.9876223Z test lf_and_crlf_sources_have_the_same_runtime_observation ... ok
+2026-11-30T20:55:52.9967348Z test read_only_content_addressed_objects_remain_verifiable_on_each_host ... ok
+2026-11-30T20:55:52.9983758Z test absolute_relative_space_and_unicode_paths_are_accepted_by_runtime_boundary ... ok
+2026-11-30T20:55:52.9984190Z 
+2026-11-30T20:55:52.9984540Z test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+2026-11-30T20:55:52.9984961Z 
+2026-11-30T20:55:52.9987999Z [1m[92m     Running[0m tests/release_report.rs (core/rust/target/debug/deps/release_report-1a1435a6f5433461)
+2026-11-30T20:55:53.0003476Z 
+2026-11-30T20:55:53.0003655Z running 2 tests
+2026-11-30T20:55:53.0029865Z test verify_detail_reports_rust_computed_integrity_and_reproducibility_fields ... ok
+2026-11-30T20:55:53.0046185Z test verify_detail_reports_archive_members_and_object_digests ... ok
+2026-11-30T20:55:53.0046599Z 
+2026-11-30T20:55:53.0046946Z test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+2026-11-30T20:55:53.0047336Z 
+2026-11-30T20:55:53.0203704Z Post job cleanup.
+2026-11-30T20:55:53.1192203Z Cache up-to-date.
+2026-11-30T20:55:53.1438160Z Post job cleanup.
+2026-11-30T20:55:53.2264651Z [command]/usr/bin/git version
+2026-11-30T20:55:53.2305941Z git version 2.56.1
+2026-11-30T20:55:53.2353602Z Temporarily overriding HOME='/home/runner/work/_temp/99db19bc-450f-462f-8aa2-2bd1877806ee' before making global git config changes
+2026-11-30T20:55:53.2354460Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T20:55:53.2355275Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Xiao/Xiao
+2026-11-30T20:55:53.2394174Z Removing SSH command configuration
+2026-11-30T20:55:53.2394722Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T20:55:53.2415858Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T20:55:53.2644989Z Removing HTTP extra header
+2026-11-30T20:55:53.2646946Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T20:55:53.2672943Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T20:55:53.2872782Z Removing includeIf entries pointing to credentials config files
+2026-11-30T20:55:53.2879238Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T20:55:53.2896411Z includeif.gitdir:/home/runner/work/Xiao/Xiao/.git.path
+2026-11-30T20:55:53.2897157Z includeif.gitdir:/home/runner/work/Xiao/Xiao/.git/worktrees/*.path
+2026-11-30T20:55:53.2897921Z includeif.gitdir:/github/workspace/.git.path
+2026-11-30T20:55:53.2898554Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-30T20:55:53.2902632Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/Xiao/Xiao/.git.path
+2026-11-30T20:55:53.2921713Z /home/runner/work/_temp/git-credentials-ab32c88c-8d6c-423e-82cc-69688b144b4d.config
+2026-11-30T20:55:53.2928814Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/Xiao/Xiao/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-ab32c88c\-8d6c\-423e\-82cc\-69688b144b4d\.config
+2026-11-30T20:55:53.2961988Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/Xiao/Xiao/.git/worktrees/*.path
+2026-11-30T20:55:53.2985991Z /home/runner/work/_temp/git-credentials-ab32c88c-8d6c-423e-82cc-69688b144b4d.config
+2026-11-30T20:55:53.2994399Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/Xiao/Xiao/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-ab32c88c\-8d6c\-423e\-82cc\-69688b144b4d\.config
+2026-11-30T20:55:53.3026036Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-11-30T20:55:53.3044959Z /github/runner_temp/git-credentials-ab32c88c-8d6c-423e-82cc-69688b144b4d.config
+2026-11-30T20:55:53.3050420Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-ab32c88c\-8d6c\-423e\-82cc\-69688b144b4d\.config
+2026-11-30T20:55:53.3080026Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-11-30T20:55:53.3098670Z /github/runner_temp/git-credentials-ab32c88c-8d6c-423e-82cc-69688b144b4d.config
+2026-11-30T20:55:53.3104630Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-ab32c88c\-8d6c\-423e\-82cc\-69688b144b4d\.config
+2026-11-30T20:55:53.3133682Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T20:55:53.3326373Z Removing credentials config '/home/runner/work/_temp/git-credentials-ab32c88c-8d6c-423e-82cc-69688b144b4d.config'
+2026-11-30T20:55:53.3465001Z Cleaning up orphan processes
