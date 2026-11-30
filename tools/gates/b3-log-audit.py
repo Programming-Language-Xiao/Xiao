@@ -160,8 +160,10 @@ def cargo_identity(root, identity):
             require(set(event["filenames"]) == {item["cargo_path"] for item in identity["runtime"].values()},
                     IDENTITY, "Runtime 文件与 Cargo 编译事件不匹配")
     rlib = basename(identity["runtime"]["vm"]["cargo_path"]).encode()
+    # cargo 在 MSYS 环境下会把 --extern 的值加单引号，这里容忍引号，不放宽到任意 extern。
+    extern = re.compile(rb"--extern\s+'?xiao_runtime=")
     driver = [line for line in stderr.read_bytes().splitlines()
-              if b"--crate-name b3_log_performance " in line and b"--extern xiao_runtime=" in line]
+              if b"--crate-name b3_log_performance " in line and extern.search(line)]
     link = [line for line in stdout.splitlines() if not line.startswith(b'{"reason":') and rlib in line]
     require(len(driver) == 1 and rlib in driver[0] and len(link) == 1, IDENTITY,
             "VM 的 rustc --extern 或实际链接命令缺少对应 Runtime rlib")
