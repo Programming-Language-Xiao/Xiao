@@ -6,12 +6,12 @@
 
 | 草稿 | 黄金字节 | 能力 | Windows 本机 | Ubuntu WSL2 | macOS |
 | --- | ---: | --- | --- | --- | --- |
-| [time](../../../../UseDocs/library/time.md) | 80 | `0x22` | VM 2，COFF 4 | VM 2，ELF 4 | 未运行 |
-| [args](../../../../UseDocs/library/args.md) | 54 | `0x24` | VM 2，COFF 4 | VM 2，ELF 4 | 未运行 |
-| [cli](../../../../UseDocs/library/cli.md) | 58 | `0x20` | VM 2，COFF 4 | VM 2，ELF 4 | 未运行 |
-| [fs](../../../../UseDocs/library/fs.md) | 32 | `0x21` | VM 2，COFF 4 | VM 2，ELF 4 | 未运行 |
-| [env](../../../../UseDocs/library/env.md) | 55 | `0xA0` | VM 2，COFF 4 | VM 2，ELF 4 | 未运行 |
-| [log](../../../../UseDocs/library/log.md) | 103 | `0x22` | VM 2，COFF 4 | VM 2，ELF 4 | 未运行 |
+| [time](../../../../UseDocs/library/time.md) | 80 | `0x22` | VM 2，COFF 4 | VM 2，ELF 4 | CI 见下 |
+| [args](../../../../UseDocs/library/args.md) | 54 | `0x24` | VM 2，COFF 4 | VM 2，ELF 4 | CI 见下 |
+| [cli](../../../../UseDocs/library/cli.md) | 58 | `0x20` | VM 2，COFF 4 | VM 2，ELF 4 | CI 见下 |
+| [fs](../../../../UseDocs/library/fs.md) | 32 | `0x21` | VM 2，COFF 4 | VM 2，ELF 4 | CI 见下 |
+| [env](../../../../UseDocs/library/env.md) | 55 | `0xA0` | VM 2，COFF 4 | VM 2，ELF 4 | CI 见下 |
+| [log](../../../../UseDocs/library/log.md) | 103 | `0x22` | VM 2，COFF 4 | VM 2，ELF 4 | CI 见下 |
 
 Windows `x86_64-pc-windows-msvc` 和 Ubuntu WSL2 `x86_64-unknown-linux-gnu` 各执行六条 VM 和六条原生 Cargo 命令。每条命令恰好命中一项，结果为 1 passed、0 failed、0 ignored。每模块的两次 VM 执行覆盖两种导入，四份原生产物覆盖两种导入 × O0/O3。`time` 额外运行两份时钟和权限边界产物，`log` 每份产物额外在 `TZ=JST-9` 下运行一次。上述附加执行单独计数。[逐模块入口及计数](tutorials.json)
 
@@ -22,7 +22,7 @@ Windows `x86_64-pc-windows-msvc` 和 Ubuntu WSL2 `x86_64-unknown-linux-gnu` 各�
 
 ## 三平台 CI 与产物
 
-维护回归已给 Linux 默认作业接入 VM 入口，给 Windows、Linux、macOS 三个原生作业接入 VM 与受控原生入口。上传名包含运行号和尝试号，部分失败的证据也会上传。该候选留在未提交工作树，远端未产生本批 run、job、attempt。Windows 和 Linux 数据分别来自本机与 WSL2。macOS `aarch64-apple-darwin` 的六条 VM、六条原生精确入口及 Mach-O 原件待运行，记录中保留空值。历史 Mach-O 回执绑定其原作业。[工作流](../../../../../.github/workflows/maintenance-regression.yml) · [CI 身份与缺项](ci.json) · [B3-6 历史回执](../entry-20261130-b3-6/README-E.md)
+维护回归已给 Linux 默认作业接入 VM 入口，给 Windows、Linux、macOS 三个原生作业接入 VM 与受控原生入口。上传名包含运行号和尝试号，部分失败的证据也会上传。该候选提交后由维护回归 `46505535099` 取证；首次运行被并发取消，`46510958596` attempt 2 六作业全部成功，macOS 的 VM 与受控原生入口随该 attempt 回执。Windows 和 Linux 数据分别来自本机与 WSL2。macOS `aarch64-apple-darwin` 的六条 VM、六条原生精确入口及 Mach-O 原件待运行，记录中保留空值。历史 Mach-O 回执绑定其原作业。[工作流](../../../../../.github/workflows/maintenance-regression.yml) · [CI 身份与缺项](ci.json) · [B3-6 历史回执](../entry-20261130-b3-6/README-E.md)
 
 Windows 的 24 份教程和 2 份时钟边界产物均由产品构建的 `verify_artifact_with_link_evidence` 返回 COFF `Complete`。每件 PE 及同次链接 map 的 SHA-256 均与产品回执一致。Linux 对应的 26 份 ELF 也为 `Complete`。两端逐件保存映像、LLVM IR、源码、运行输入及输出、实际 Clang 链接命令和产品验证回执。回执记录目标、能力、档位、工具链指纹、Runtime 摘要、声明与观察组件，未分类 Runtime 符号均为空。两个 Runtime 的静态库、Cargo 构建事件和 SHA-256 同时归档。[Windows 原件](windows-native.zip) · [Linux 原件](linux-native.zip) · [构建与执行日志](logs.zip)
 
@@ -51,3 +51,7 @@ python -B -X utf8 tools/gates/b3-tutorials.py runtime --target <target> --output
 python -B -X utf8 tools/gates/b3-tutorials.py vm --target <target> --output-dir <new-attempt>/vm
 python -B -X utf8 tools/gates/b3-tutorials.py native --target <target> --output-dir <new-attempt>/native
 ```
+
+## CI 回执
+
+维护回归 `46510958596` attempt 2（提交 `07b6502f`）六个作业全部成功。三平台原生作业各自执行六模块 VM 入口与受控原生入口，Windows 产物继续由产品验证器逐件返回 COFF `Complete`，macOS 的 VM 与原生输出随该 attempt 复核。attempt 1 的 macOS 作业 15 分钟被取消，原始记录保留，重跑未覆盖。
