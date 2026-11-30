@@ -55,7 +55,7 @@ true
 false
 ```
 
-`get` 返回零项或一项数组。记录 `empty=[]` 来自一个空字符串，删除后返回零项，循环没有输出。`unset` 在删除存在项时返回 true。[源码夹具](../../../tests/fixtures/docs/env/tutorial.xiao) · [合成输入](../../../tests/fixtures/docs/env/tutorial.input.json) · [独立黄金](../../../tests/fixtures/docs/env/tutorial.stdout)
+`get(str name) -> [str]` 返回零项或一项数组。`set(str name, str value) -> none` 在本次运行的快照中写入值。记录 `empty=[]` 来自一个空字符串。`unset(str name) -> bool` 删除存在项时返回 `true`，名称缺失时返回 `false`。删除后 `get` 返回零项，循环没有输出。[源码夹具](../../../tests/fixtures/docs/env/tutorial.xiao) · [合成输入](../../../tests/fixtures/docs/env/tutorial.input.json) · [独立黄金](../../../tests/fixtures/docs/env/tutorial.stdout)
 
 ## 快照与限额
 

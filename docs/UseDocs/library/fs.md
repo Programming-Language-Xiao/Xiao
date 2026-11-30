@@ -61,4 +61,10 @@ hello
 
 ## 路径与错误
 
-相对路径以进程工作目录为基准，路径权限、中间链接和 `..` 遵循宿主规则。写入按目标同目录原子提交，`overwrite = false` 遇到已有目录项报 `FS_EXISTS`。删除只处理指定的文件、链接或空目录。每条路径最多 4,096 字节，文本最多 8 MiB。枚举最多返回 1,024 项，每项最多 4,096 字节，名称合计最多 65,536 字节。超限报 `FS_LIMIT_EXCEEDED`。宿主 I/O 失败报 `FS_IO_FAILED`，宿主无法提供需要的原子语义时报 `FS_UNSUPPORTED`。`FS_TIMEOUT` 表示 10 秒操作期限已到，运行取消沿执行控制通道交付。[资源与错误表](../../DevDocs/assets/20o-b3/entry-20261123-b3-0c/contract-draft.md)
+- `write_text(str path, str text, bool overwrite) -> none` 将 UTF-8 文本写入指定路径。
+- `list_dir(str path) -> [str]` 返回调用者拥有的名称数组。
+- `remove(str path) -> none` 删除指定的文件、链接或空目录。
+- `rename(str source, str destination, bool overwrite) -> none` 移动目录项，由 `overwrite` 控制是否覆盖。
+- `metadata(str path) -> dict<str, int>` 返回路径末段本身的 `kind`、`size` 和 `modified_ms`。
+
+相对路径以进程工作目录为基准，路径权限、中间链接和 `..` 遵循宿主规则。写入按目标同目录原子提交，`overwrite = false` 遇到已有目录项报 `FS_EXISTS`。每条路径最多 4,096 字节，文本最多 8 MiB。枚举最多返回 1,024 项，每项最多 4,096 字节，名称合计最多 65,536 字节。超限报 `FS_LIMIT_EXCEEDED`。宿主 I/O 失败报 `FS_IO_FAILED`，宿主无法提供需要的原子语义时报 `FS_UNSUPPORTED`。`FS_TIMEOUT` 表示 10 秒操作期限已到，运行取消沿执行控制通道交付。[资源与错误表](../../DevDocs/assets/20o-b3/entry-20261123-b3-0c/contract-draft.md)

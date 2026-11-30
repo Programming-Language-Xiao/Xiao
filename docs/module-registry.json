@@ -25,7 +25,8 @@
       "usedocs": [
         "docs/DevDocs/20o-b3-5-log-implementation-plan.md",
         "docs/DevDocs/assets/20o-b3/entry-20261124-b3-0e/tutorials/log.md",
-        "docs/DevDocs/assets/20o-b3/entry-20261128-b3-5/REPORT-C.md"
+        "docs/DevDocs/assets/20o-b3/entry-20261128-b3-5/REPORT-C.md",
+        "docs/UseDocs/library/log.md"
       ]
     },
     {
@@ -46,7 +47,8 @@
       ],
       "usedocs": [
         "docs/DevDocs/20o-b3-4-env-implementation-plan.md",
-        "docs/DevDocs/assets/20o-b3/entry-20261124-b3-0e/tutorials/env.md"
+        "docs/DevDocs/assets/20o-b3/entry-20261124-b3-0e/tutorials/env.md",
+        "docs/UseDocs/library/env.md"
       ]
     },
     {
@@ -64,7 +66,8 @@
         "tests/fixtures/docs/fs"
       ],
       "usedocs": [
-        "docs/DevDocs/assets/20o-b3/entry-20261124-b3-0e/tutorials/fs.md"
+        "docs/DevDocs/assets/20o-b3/entry-20261124-b3-0e/tutorials/fs.md",
+        "docs/UseDocs/library/fs.md"
       ]
     },
     {
@@ -77,10 +80,12 @@
       ],
       "tests": [
         "core/rust/crates/xiao-driver/tests/20o_b3_args_cli.rs",
+        "core/rust/crates/xiao-driver/tests/20o_b3_args_tutorial.rs",
         "tests/fixtures/docs/args"
       ],
       "usedocs": [
-        "docs/DevDocs/assets/20o-b3/entry-20261124-b3-0e/tutorials/args.md"
+        "docs/DevDocs/assets/20o-b3/entry-20261124-b3-0e/tutorials/args.md",
+        "docs/UseDocs/library/args.md"
       ]
     },
     {
@@ -92,10 +97,12 @@
       ],
       "tests": [
         "core/rust/crates/xiao-driver/tests/20o_b3_args_cli.rs",
+        "core/rust/crates/xiao-driver/tests/20o_b3_cli_tutorial.rs",
         "tests/fixtures/docs/cli"
       ],
       "usedocs": [
-        "docs/DevDocs/assets/20o-b3/entry-20261124-b3-0e/tutorials/cli.md"
+        "docs/DevDocs/assets/20o-b3/entry-20261124-b3-0e/tutorials/cli.md",
+        "docs/UseDocs/library/cli.md"
       ]
     },
     {
@@ -113,7 +120,8 @@
       ],
       "usedocs": [
         "docs/DevDocs/20o-b3-1-time-implementation-plan.md",
-        "docs/DevDocs/assets/20o-b3/entry-20261124-b3-0e/tutorials/time.md"
+        "docs/DevDocs/assets/20o-b3/entry-20261124-b3-0e/tutorials/time.md",
+        "docs/UseDocs/library/time.md"
       ]
     },
     {
