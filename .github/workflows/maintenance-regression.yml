@@ -326,12 +326,10 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           cargo test --manifest-path core/rust/Cargo.toml -p xiao-driver --test 22c_vm_concurrency
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          foreach ($carrierTest in @('carrier_imports_exports_and_isolation', 'carrier_types_ir_tac', 'carrier_replays_xiaoc_and_xar', 'carrier_capabilities_and_run_control', 'official_qualified_member_missing_export_is_source_rejected')) {
+          foreach ($carrierTest in @('carrier_imports_exports_and_isolation', 'carrier_types_ir_tac', 'carrier_replays_xiaoc_and_xar', 'carrier_capabilities_and_run_control', 'official_qualified_member_missing_export_is_source_rejected', 'carrier_concurrency_value_boundaries')) {
             cargo test --manifest-path core/rust/Cargo.toml -p xiao-driver --test 20o_b3_carrier -- $carrierTest --exact --nocapture
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           }
-          cargo test --manifest-path core/rust/Cargo.toml -p xiao-driver --test 20o_b3_carrier -- --ignored carrier_native_matches_vm --exact --nocapture
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           foreach ($testName in @('native_concurrency_llvm_assembly_fixtures', 'native_concurrency_shared_c_layout_probe', 'native_concurrency_vm_native_differential_matches_from_same_ir')) {
             $testOutput = cargo test --manifest-path core/rust/Cargo.toml -p xiao-driver --test 22d_llvm_concurrency -- --ignored $testName --exact --nocapture 2>&1
             $testExit = $LASTEXITCODE
@@ -416,7 +414,7 @@ jobs:
             --skip log_native_enforces_each_bit_and_releases_inputs \
             --skip native_concurrency_vm_native_differential_matches_from_same_ir
           cargo test --manifest-path core/rust/Cargo.toml -p xiao-driver --test 22c_vm_concurrency
-          for carrier_test in carrier_imports_exports_and_isolation carrier_types_ir_tac carrier_replays_xiaoc_and_xar carrier_capabilities_and_run_control official_qualified_member_missing_export_is_source_rejected; do
+          for carrier_test in carrier_imports_exports_and_isolation carrier_types_ir_tac carrier_replays_xiaoc_and_xar carrier_capabilities_and_run_control official_qualified_member_missing_export_is_source_rejected carrier_concurrency_value_boundaries; do
             cargo test --manifest-path core/rust/Cargo.toml -p xiao-driver --test 20o_b3_carrier -- "$carrier_test" --exact --nocapture
           done
           run_exact_native_test() {
@@ -500,7 +498,7 @@ jobs:
             --skip log_native_enforces_each_bit_and_releases_inputs \
             --skip native_concurrency_vm_native_differential_matches_from_same_ir
           cargo test --manifest-path core/rust/Cargo.toml -p xiao-driver --test 22c_vm_concurrency
-          for carrier_test in carrier_imports_exports_and_isolation carrier_types_ir_tac carrier_replays_xiaoc_and_xar carrier_capabilities_and_run_control official_qualified_member_missing_export_is_source_rejected; do
+          for carrier_test in carrier_imports_exports_and_isolation carrier_types_ir_tac carrier_replays_xiaoc_and_xar carrier_capabilities_and_run_control official_qualified_member_missing_export_is_source_rejected carrier_concurrency_value_boundaries; do
             cargo test --manifest-path core/rust/Cargo.toml -p xiao-driver --test 20o_b3_carrier -- "$carrier_test" --exact --nocapture
           done
           run_exact_native_test() {
@@ -585,6 +583,22 @@ jobs:
           if-no-files-found: error
           compression-level: 0
 
+      - name: Run B3-6 carrier native entry with evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          export XIAO_B3_6A_CARRIER_TASK="$RUNNER_TEMP/b3-6-native-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          mkdir -p "$XIAO_B3_6A_CARRIER_TASK"
+          cargo test --manifest-path core/rust/Cargo.toml -p xiao-driver --test 20o_b3_carrier -- --ignored carrier_native_matches_vm --exact --nocapture
+          tar -czf "$XIAO_B3_6A_CARRIER_TASK.tar.gz" -C "$XIAO_B3_6A_CARRIER_TASK" .
+      - name: Upload B3-6 carrier native evidence
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: b3-6-carrier-native-${{ matrix.name }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/b3-6-native-*.tar.gz
+          if-no-files-found: error
+          compression-level: 0
       - name: Upload B2-A6 native measurements
         if: always() && github.event_name == 'workflow_dispatch' && inputs.b2_a_perf
         uses: actions/upload-artifact@v7
