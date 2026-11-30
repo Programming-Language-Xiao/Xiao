@@ -21,6 +21,7 @@ macOS 定向实验（临时分支 `diag/22c-macos`，不合并）逐层打印后
    flush 时，写回顺序与取走顺序交错，最终 sink 收到 `[34,36]`。
 4. 现场日志：`child push v=36 len=63` 之后同缓冲长度变为 3（被其他子 VM 取走），另一线程同时
    `child push v=36`，`sink push` 先 34 后 36；失败轮 `all_releases=[(251,34),(252,36)]` 相邻。
+   [修复前失败现场](logs/macos-before-fix-round9.log) · [修复后第 200 轮](logs/macos-after-fix-round200.log)
 
 ## 修改
 

@@ -1,0 +1,42 @@
+[1m[33mwarning[0m[1m: missing documentation for the crate[0m
+  [1m[94m--> [0mcrates/xiao-driver/src/bin/zz_fp.rs:1:1
+   [1m[94m|[0m
+[1m[94m 1[0m [1m[94m|[0m [1m[33m/[0m use xiao_driver::{FrontendCompiler, FrontendRequest};
+[1m[94m 2[0m [1m[94m|[0m [1m[33m|[0m
+[1m[94m 3[0m [1m[94m|[0m [1m[33m|[0m const SRC: &str = r#"from std.concurrent import current_runtime, shared_mut, spawn, join, pool_create, submit, wait, cancel, lock,[1m[94m...[0m
+[1m[94m 4[0m [1m[94m|[0m [1m[33m|[0m def read_flag(shared_mut<int> flag) -> int
+[1m[94m...[0m  [1m[33m|[0m
+[1m[94m57[0m [1m[94m|[0m [1m[33m|[0m }
+   [1m[94m|[0m [1m[33m|_^[0m
+   [1m[94m|[0m
+   [1m[94m= [0m[1mnote[0m: requested on the command line with `-W missing-docs`
+
+[1m[33mwarning[0m: `xiao-driver` (bin "zz_fp") generated 1 warning
+[1m[92m    Finished[0m `test` profile [unoptimized + debuginfo] target(s) in 0.04s
+[1m[92m     Running[0m tests/22c_vm_concurrency.rs (core/rust/target/debug/deps/22c_vm_concurrency-cfb8cd0f7c4d865b)
+
+running 1 test
+DIAG release op=submit span=(976, 1023) params=[34, 36] cleanup=[36, 34] copies=2
+DIAG take v=36 index=1 thread=ThreadId(3) span=(976,1023)
+DIAG child push v=36 len=63 thread=ThreadId(3)
+DIAG take v=34 index=0 thread=ThreadId(3) span=(976,1023)
+DIAG child push v=34 len=3 thread=ThreadId(3)
+DIAG child push v=36 len=64 thread=ThreadId(5)
+DIAG sink push v=34 len=18 thread=ThreadId(3)
+DIAG sink push v=36 len=79 thread=ThreadId(3)
+
+thread 'queued_task_cancel_never_runs_body_and_wait_is_027' (54725) panicked at crates/xiao-driver/tests/22c_vm_concurrency.rs:646:5:
+assertion `left == right` failed: transfer=IrBoundaryTransfer { parameters: [34, 36], runtime_id: 18446744073709551615, copy_kind: "deep_copy", cleanup_order: [36, 34], span: IrSpan { start: 976, end: 1023 } } all_releases=[(18, 34), (79, 36)]
+  left: [34, 36]
+ right: [36, 34]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test queued_task_cancel_never_runs_body_and_wait_is_027 ... FAILED
+
+failures:
+
+failures:
+    queued_task_cancel_never_runs_body_and_wait_is_027
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 28 filtered out; finished in 0.54s
+
+[1m[91merror[0m: test failed, to rerun pass `-p xiao-driver --test 22c_vm_concurrency`
