@@ -1,0 +1,20 @@
+
+running 15 tests
+test native::native_env_driver_injects_snapshot_with_random_nonce ... ignored, 需要本批 release Runtime 和固定 LLVM 工具
+test native::native_env_entry_resolves_host_and_explicit_inputs ... ignored, 需要本批 release Runtime 和固定 LLVM 工具
+test native::native_env_o0_o3_matches_vm_and_owns_outputs ... ignored, 需要本批 release Runtime 和固定 LLVM 工具
+test native::native_env_preserves_legacy_marker_as_first_argument ... ignored, 需要本批 release Runtime 和固定 LLVM 工具
+test native::native_env_run_control_before_build_and_spawn ... ignored, 需要本批 release Runtime 和固定 LLVM 工具
+test native::native_env_run_control_preserves_set_and_unset_budgets ... ignored, 需要本批 release Runtime 和固定 LLVM 工具
+test native::native_env_running_control_reaches_generated_code ... ignored, 需要本批 release Runtime 和固定 LLVM 工具
+test native::native_env_worker_shares_snapshot_and_cancels_like_vm ... ignored, 需要本批 release Runtime 和固定 LLVM 工具
+test vm_environment_is_shared_with_workers_and_uses_run_control ... ok
+test vm_environment_errors_and_byte_limits ... ok
+test vm_and_archive_keep_environment_as_a_run_input ... ok
+test cli_process_captures_only_authorized_omitted_environment ... ok
+test vm_table_drop_inherits_the_running_environment ... ok
+test vm_position_keyword_and_owned_environment_results ... ok
+test vm_snapshots_are_distinct_and_invalid_input_is_rejected_before_execution ... ok
+
+test result: ok. 7 passed; 0 failed; 8 ignored; 0 measured; 0 filtered out; finished in 1.67s
+

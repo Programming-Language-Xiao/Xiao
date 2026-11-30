@@ -14,7 +14,7 @@ use xiao_config::NormalizedConfig;
 use xiao_diagnostics::{Diagnostic, DiagnosticParam, Severity};
 use xiao_ir::{IrProgram, IrValidationError, IrValidator, lower_program};
 use xiao_lifetime::analyze_with_concurrency_calls as analyze_lifetime_with_calls;
-use xiao_modules::{ModuleName, ProjectModuleResult, analyze_project};
+use xiao_modules::{MISSING_IMPORT_SYMBOL_CODE, ModuleName, ProjectModuleResult, analyze_project};
 use xiao_source::{SourceFile, SourceSpan};
 use xiao_syntax::{
     Expression, FunctionParameterKind, FunctionTypeAnnotation, ImportStatement, ParseResult,
@@ -1316,22 +1316,55 @@ impl FrontendCompiler {
         } else {
             link_standard_sources(&request.source, &standard_link)
         };
-        let namespaces = request.context.package_namespaces.as_ref().or_else(|| {
-            request
-                .context
-                .package_registry
+        let standard_signatures = standard_library
+            .as_ref()
+            .map(standard_module_function_signatures);
+        let check_standard_member = |path: &str, symbol: &str, span: SourceSpan| {
+            let standard = standard_library.as_ref()?;
+            let canonical = xiao_standard_library::canonical_module_identity(path)?;
+            let suffix = canonical.strip_prefix(xiao_standard_library::STANDARD_LIBRARY_PREFIX)?;
+            let module = ModuleName::new(suffix.split('.').map(str::to_owned));
+            let record = standard.modules.get(&module)?;
+            (!record.symbols.contains_key(symbol))
+                .then(|| standard_missing_symbol_diagnostic(&module, symbol, span))
+        };
+        let type_check = |source: &SourceFile, program: &Program| {
+            let mut checker = TypeChecker::new(source);
+            if let Some(namespaces) = package_namespaces {
+                checker = checker.with_external_namespaces(namespaces.clone());
+            }
+            if let Some(signatures) = &standard_signatures {
+                checker = checker
+                    .with_module_function_signatures(signatures.clone())
+                    .with_module_member_check(&check_standard_member);
+            }
+            checker.check_program(program)
+        };
+        if standard_library.is_some()
+            && let Some(project) = &project
+        {
+            let entry_path = request
+                .source_path
                 .as_ref()
-                .map(|registry| &registry.namespaces)
-        });
-        let mut checker = TypeChecker::new(&effective_source);
-        if let Some(namespaces) = namespaces {
-            checker = checker.with_external_namespaces(namespaces.clone());
+                .and_then(|path| fs::canonicalize(path).ok());
+            // 同选择导入一样，在入口阶段报告项目模块里的官方缺失导出。
+            for record in project.modules.values() {
+                if Some(&record.path) == entry_path.as_ref() {
+                    continue;
+                }
+                if let (Some(source), Some(program)) = (&record.source, &record.program)
+                    && imports_standard_library(program, source)
+                {
+                    diagnostics.extend(
+                        type_check(source, program)
+                            .diagnostics
+                            .into_iter()
+                            .filter(|diagnostic| diagnostic.code() == MISSING_IMPORT_SYMBOL_CODE),
+                    );
+                }
+            }
         }
-        if let Some(standard) = &standard_library {
-            checker = checker
-                .with_module_function_signatures(standard_module_function_signatures(standard));
-        }
-        let mut type_result = checker.check_program(&effective_program);
+        let mut type_result = type_check(&effective_source, &effective_program);
         // 语法扫描只负责让标准库签名可用；只有第一次类型检查确认接收者确实是
         // `set<T>` 后，才把纯 Xiao 函数体静态拼入入口。这样 `table.add()` 不会
         // 使未导入的 `stdlib.set.add` 变成当前程序的自由函数。
@@ -1352,14 +1385,7 @@ impl FrontendCompiler {
                 if standard_link.sources.len() != source_count {
                     (effective_source, effective_program) =
                         link_standard_sources(&request.source, &standard_link);
-                    let mut checker = TypeChecker::new(&effective_source);
-                    if let Some(namespaces) = namespaces {
-                        checker = checker.with_external_namespaces(namespaces.clone());
-                    }
-                    checker = checker.with_module_function_signatures(
-                        standard_module_function_signatures(standard),
-                    );
-                    type_result = checker.check_program(&effective_program);
+                    type_result = type_check(&effective_source, &effective_program);
                 }
             }
         }
@@ -1380,14 +1406,7 @@ impl FrontendCompiler {
                 if standard_link.sources.len() != source_count {
                     (effective_source, effective_program) =
                         link_standard_sources(&request.source, &standard_link);
-                    let mut checker = TypeChecker::new(&effective_source);
-                    if let Some(namespaces) = namespaces {
-                        checker = checker.with_external_namespaces(namespaces.clone());
-                    }
-                    checker = checker.with_module_function_signatures(
-                        standard_module_function_signatures(standard),
-                    );
-                    type_result = checker.check_program(&effective_program);
+                    type_result = type_check(&effective_source, &effective_program);
                 }
             }
         }
@@ -1552,6 +1571,28 @@ fn standard_target_exists(standard: &ProjectModuleResult, name: &ModuleName) -> 
                         .is_some())
 }
 
+/// 构造选择导入与限定成员共用的标准库缺失导出诊断。
+fn standard_missing_symbol_diagnostic(
+    module: &ModuleName,
+    symbol: &str,
+    span: SourceSpan,
+) -> Diagnostic {
+    let target = format!("{STANDARD_LIBRARY_NAMESPACE}.{module}");
+    Diagnostic::error_at(
+        MISSING_IMPORT_SYMBOL_CODE,
+        "x05.module.missing_import_symbol",
+        span,
+        format!("标准库模块 {target} 未导出名称 {symbol}"),
+    )
+    .with_params([
+        ("target".to_owned(), DiagnosticParam::Text(target)),
+        (
+            "symbol".to_owned(),
+            DiagnosticParam::Text(symbol.to_owned()),
+        ),
+    ])
+}
+
 /// 静态验证保留标准库命名空间中的模块与导出名称。
 fn standard_library_import_diagnostics(
     program: &Program,
@@ -1568,28 +1609,6 @@ fn standard_library_import_diagnostics(
             format!("导入目标不存在: {target}"),
         )
         .with_params([("target".to_owned(), DiagnosticParam::Text(target))])
-    }
-
-    /// 构造缺少标准库导出符号的稳定诊断。
-    fn symbol_diagnostic(
-        module: &ModuleName,
-        symbol: &str,
-        span: xiao_source::SourceSpan,
-    ) -> Diagnostic {
-        let target = format!("{STANDARD_LIBRARY_NAMESPACE}.{module}");
-        Diagnostic::error_at(
-            "X05-MODULE-005",
-            "x05.module.missing_import_symbol",
-            span,
-            format!("标准库模块 {target} 未导出名称 {symbol}"),
-        )
-        .with_params([
-            ("target".to_owned(), DiagnosticParam::Text(target)),
-            (
-                "symbol".to_owned(),
-                DiagnosticParam::Text(symbol.to_owned()),
-            ),
-        ])
     }
 
     /// 递归检查所有控制流位置的标准库导入。
@@ -1627,7 +1646,9 @@ fn standard_library_import_diagnostics(
                             for item in imports {
                                 let symbol = item.name.unquoted_text(source);
                                 if !record.symbols.contains_key(symbol) {
-                                    diagnostics.push(symbol_diagnostic(&name, symbol, item.span));
+                                    diagnostics.push(standard_missing_symbol_diagnostic(
+                                        &name, symbol, item.span,
+                                    ));
                                 }
                             }
                         } else {

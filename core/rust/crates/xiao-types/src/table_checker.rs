@@ -809,6 +809,9 @@ impl<'source> TypeChecker<'source> {
     ) -> Type {
         if let Some(path) = self.imported_namespace_path(object) {
             self.check_expression(object);
+            if self.check_missing_module_member(&path, member) {
+                return Type::Dynamic;
+            }
             if let Some(signature) = self
                 .module_functions
                 .get(&path)

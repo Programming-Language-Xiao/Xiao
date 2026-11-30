@@ -14,7 +14,7 @@ use xiao_driver::{
     FrontendRequest, FrontendVmDriver, PROTOCOL_VERSION, ProtocolRequest, ProtocolResponse,
     ProtocolTarget, RunOptions, SourceIdentity, build_archive, dispatch,
 };
-use xiao_intrinsics::{DeclarationStatus, IntrinsicId, by_id};
+use xiao_intrinsics::{CAPABILITY_CLOCK, CAPABILITY_STDOUT, DeclarationStatus, IntrinsicId, by_id};
 use xiao_ir::{IrExpressionKind, IrModule, IrStatementKind};
 use xiao_package::{CacheLayout, ENVIRONMENT_METADATA_FILE, source_directory_digest};
 use xiao_runtime::time::TimeContext;
@@ -207,8 +207,22 @@ fn repository() -> &'static Path {
 /// 只在测试子进程内设置官方源码根、缓存和工作目录。
 #[test]
 fn carrier_imports_exports_and_isolation() {
+    with_isolated_standard_library("carrier_imports_exports_and_isolation", check_carrier);
+}
+
+/// 官方时间模块移除导出后，两种路径的限定成员和选择导入均在前端拒绝。
+#[test]
+fn official_qualified_member_missing_export_is_source_rejected() {
+    with_isolated_standard_library(
+        "official_qualified_member_missing_export_is_source_rejected",
+        check_qualified_member_removal,
+    );
+}
+
+/// 给测试子进程分配可变的官方源码副本和独立缓存。
+fn with_isolated_standard_library(name: &str, check: impl FnOnce(&Path)) {
     if let Some(task) = std::env::var_os(TASK_ENV) {
-        check_carrier(Path::new(&task));
+        check(Path::new(&task));
         return;
     }
 
@@ -235,11 +249,7 @@ fn carrier_imports_exports_and_isolation() {
         }
     }
     let output = Command::new(std::env::current_exe().unwrap())
-        .args([
-            "carrier_imports_exports_and_isolation",
-            "--exact",
-            "--nocapture",
-        ])
+        .args([name, "--exact", "--nocapture"])
         .env(TASK_ENV, &task.0)
         .env(STANDARD_LIBRARY_ROOT_ENV, stdlib)
         .env("XIAO_HOME", task.0.join("home"))
@@ -248,7 +258,7 @@ fn carrier_imports_exports_and_isolation() {
         .output()
         .unwrap();
     let stdout = String::from_utf8_lossy(&output.stdout);
-    for line in stdout.lines().filter(|line| line.starts_with("B3-6A ")) {
+    for line in stdout.lines().filter(|line| line.starts_with("B3-6")) {
         println!("{line}");
     }
     assert!(
@@ -257,7 +267,93 @@ fn carrier_imports_exports_and_isolation() {
         output.status.code(),
         String::from_utf8_lossy(&output.stderr)
     );
-    assert!(stdout.contains("test carrier_imports_exports_and_isolation ... ok"));
+    assert!(stdout.contains(&format!("test {name} ... ok")));
+}
+
+/// 用固定时间验证合法调用，并对照移除后的诊断和用户事件。
+fn check_qualified_member_removal(task: &Path) {
+    let official = task.join("stdlib/time.xiao");
+    let original = fs::read_to_string(&official).unwrap();
+    let removed = &original[original.find("def monotonic(").unwrap()..];
+    let options = RunOptions {
+        capabilities: CAPABILITY_CLOCK | CAPABILITY_STDOUT,
+        ..RunOptions::default()
+    };
+    let run = |source: &str| {
+        TimeContext::fixed(0, 0).with_vm_clock(|| run_source(source, options.clone()))
+    };
+    let mut missing = Vec::new();
+    for prefix in PREFIXES {
+        let qualified = [
+            format!("import {prefix}.time\n{USER_PRINT}print({prefix}.time.utc_now(\"ms\"))\n"),
+            format!("import {prefix}.time as time\n{USER_PRINT}print(time.utc_now(\"ms\"))\n"),
+            format!("from {prefix} import time\n{USER_PRINT}print(time.utc_now(\"ms\"))\n"),
+        ];
+        for source in &qualified {
+            assert_run(
+                run(source),
+                source,
+                format!("{USER_OUTPUT}0\n").as_bytes(),
+                &["stdlib.time"],
+            );
+        }
+        let selected = format!("{USER_PRINT}from {prefix}.time import utc_now\n");
+        missing.extend([selected].into_iter().chain(qualified));
+    }
+    fs::write(&official, removed).unwrap();
+    let mut responses: Vec<_> = missing.iter().map(|source| run(source)).collect();
+
+    // 项目依赖在导入之前已有用户语句，入口编译应发现依赖里的成员错误。
+    let main = task.join("work/main.xiao");
+    let entry = format!("{USER_PRINT}import helper\n");
+    let dependency = "import std.time as clock\ndef read()\n    return (clock).utc_now(\"ms\")\n";
+    fs::write(&main, &entry).unwrap();
+    fs::write(main.with_file_name("helper.xiao"), dependency).unwrap();
+    missing.push(dependency.into());
+    responses.push(run_source_at(&entry, Some(&main), options.clone()));
+
+    // 重新赋值的选择导入绑定已指向表对象，沿该对象的成员规则处理。
+    let shadow = "from std import time\n[ClockFixture]\n    utc_now = 7\ntime = ClockFixture\nprint(time.utc_now)\n";
+    assert_run(run(shadow), shadow, b"7\n", &["stdlib.time"]);
+
+    for (source, response) in missing.iter().zip(&responses) {
+        let raw = serde_json::to_value(response).unwrap();
+        let stdout: String = raw["events"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .filter(|event| event["kind"] == "intrinsic_output")
+            .map(|event| event["data"]["text"].as_str().unwrap())
+            .collect();
+        println!(
+            "B3-6-FIX-A source={source:?} exit={} stdout={stdout:?} diagnostics={} report={}",
+            raw["exit_code"], raw["diagnostics"], raw["report"]
+        );
+    }
+    for (source, response) in missing.iter().zip(responses) {
+        let ProtocolResponse::Result {
+            exit_code: 1,
+            diagnostics,
+            events,
+            metrics: None,
+            report: None,
+            ..
+        } = response
+        else {
+            panic!("{source}{response:?}");
+        };
+        assert!(events.is_empty(), "{source}{events:?}");
+        let diagnostic = diagnostics
+            .iter()
+            .find(|item| item.code == "X05-MODULE-005")
+            .unwrap_or_else(|| panic!("{source}{diagnostics:?}"));
+        assert_eq!(diagnostic.message_id, "x05.module.missing_import_symbol");
+        let params = serde_json::to_value(&diagnostic.params).unwrap();
+        assert_eq!(params["target"]["value"], "stdlib.time");
+        assert_eq!(params["symbol"]["value"], "utc_now");
+        let span = diagnostic.span.unwrap();
+        assert_eq!(&source[span.start..span.end], "utc_now");
+    }
 }
 
 /// 只借用冻结清单里登记的产品输入和黄金。
@@ -337,6 +433,11 @@ fn assert_frozen(bytes: &[u8], record: &Value) {
 
 /// 通过源码协议入口执行，保留实际诊断、退出码和加载事件。
 fn run_source(source: &str, options: RunOptions) -> ProtocolResponse {
+    run_source_at(source, None, options)
+}
+
+/// 使用可选的实际源码路径执行同一源码协议入口。
+fn run_source_at(source: &str, path: Option<&Path>, options: RunOptions) -> ProtocolResponse {
     dispatch(ProtocolRequest::Run {
         request_id: "b3-6a-source".into(),
         protocol_version: PROTOCOL_VERSION,
@@ -348,7 +449,7 @@ fn run_source(source: &str, options: RunOptions) -> ProtocolResponse {
         optimization: Default::default(),
         source: SourceIdentity {
             module: "main".into(),
-            path: None,
+            path: path.map(|path| path.display().to_string()),
             text: source.into(),
         },
         options,

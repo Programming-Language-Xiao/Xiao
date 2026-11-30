@@ -1,0 +1,68 @@
+{
+  "after": {},
+  "before": {},
+  "host_env_unchanged": true,
+  "request": {
+    "core_version": 1,
+    "debug": false,
+    "diagnostics": null,
+    "locale": "zh-CN",
+    "options": {
+      "arguments": {
+        "argv": [
+          "合成",
+          ""
+        ],
+        "program_name": "carrier-d"
+      },
+      "capabilities": 32,
+      "checkpoint_interval": 1024,
+      "checkpoints_enabled": true,
+      "environment": [
+        [
+          "XIAO_B3D_VALUE",
+          "seed"
+        ]
+      ],
+      "event_capacity": 4096,
+      "max_call_depth": 1024,
+      "timeout_ms": null
+    },
+    "path": "\\\\?\\C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-b3-6c-21016-1796039910014985100\\capability_preflight\\main.xar",
+    "protocol_version": 1,
+    "request_id": "capability_preflight",
+    "type": "run_archive"
+  },
+  "response": {
+    "error": {
+      "code": "X06-RUNTIME-026",
+      "details": {
+        "audit": {
+          "archive_digest": "eb34778bb9f40d065ea79bc846d4a7fedd53502e784d84f31309168c2f3be946",
+          "archive_platform": "portable",
+          "debug_activation": false,
+          "host_platform": "x86_64-pc-windows-msvc",
+          "index_schema_major": 1,
+          "index_schema_minor": 1,
+          "language_effective": "zh-CN",
+          "language_fallback": false,
+          "language_requested": "zh-CN",
+          "platform_compatible": true,
+          "runtime_abi_compatible": true,
+          "verified_member_count": 1
+        },
+        "path": "\\\\?\\C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-b3-6c-21016-1796039910014985100\\capability_preflight\\main.xar"
+      },
+      "message": "归档缺少能力：environment",
+      "message_id": "x17.xar.archive_capability_unavailable",
+      "next_step": "检查归档、Runtime 和目标平台后重试",
+      "phase": "archive_validation",
+      "text": "归档缺少能力：environment"
+    },
+    "exit_code": 2,
+    "report": null,
+    "request_id": "capability_preflight",
+    "type": "error"
+  },
+  "stdout": ""
+}

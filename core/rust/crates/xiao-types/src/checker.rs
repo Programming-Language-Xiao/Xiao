@@ -6,7 +6,7 @@
 use std::collections::{BTreeMap, BTreeSet};
 
 use xiao_diagnostics::Diagnostic;
-use xiao_source::SourceFile;
+use xiao_source::{SourceFile, SourceSpan};
 use xiao_syntax::Program;
 
 use crate::containers::ContainerMaterializationPlan;
@@ -77,6 +77,9 @@ pub struct ExternalNamespaces {
     pub members: BTreeMap<String, BTreeSet<String>>,
 }
 
+/// 由前端用文件模块的导出接口验证已解析的成员访问。
+type ModuleMemberCheck<'source> = dyn Fn(&str, &str, SourceSpan) -> Option<Diagnostic> + 'source;
+
 /// P2 静态检查器；生命周期只借用不可变源码。
 pub struct TypeChecker<'source> {
     source: &'source SourceFile,
@@ -84,6 +87,7 @@ pub struct TypeChecker<'source> {
     environment: TypeEnvironment,
     external_namespaces: ExternalNamespaces,
     module_functions: BTreeMap<String, BTreeMap<String, FunctionSignature>>,
+    module_member_check: Option<&'source ModuleMemberCheck<'source>>,
     resource_parameters: Vec<(
         xiao_source::SourceSpan,
         xiao_syntax::FunctionParameterKind,
@@ -175,6 +179,7 @@ impl<'source> TypeChecker<'source> {
             environment: TypeEnvironment::new(),
             external_namespaces: ExternalNamespaces::default(),
             module_functions: BTreeMap::new(),
+            module_member_check: None,
             resource_parameters: Vec::new(),
             diagnostics: Vec::new(),
             nodes: Vec::new(),
@@ -860,6 +865,13 @@ impl<'source> TypeChecker<'source> {
         functions: BTreeMap<String, BTreeMap<String, FunctionSignature>>,
     ) -> Self {
         self.module_functions = functions;
+        self
+    }
+
+    /// 注入文件模块的导出检查，沿用检查器已解析的导入路径和词法绑定。
+    #[must_use]
+    pub fn with_module_member_check(mut self, check: &'source ModuleMemberCheck<'source>) -> Self {
+        self.module_member_check = Some(check);
         self
     }
 }

@@ -1,0 +1,22 @@
+
+running 17 tests
+test filesystem_capability_bit_is_the_frozen_bit_zero ... ok
+test directory_cannot_be_passed_to_read_text_at_type_check ... ok
+test imported_resource_interfaces_respect_scope_and_reassignment ... ok
+test native_os_module_matches_vm_output ... ignored, 需要受控 LLVM 工具链、Runtime staticlib 和目标三元组；准备方式见 10D §4
+test imported_resource_signatures_reject_invalid_argument_shapes ... ok
+test os_module_opens_reads_and_closes_file_in_vm ... ok
+test imported_resource_signatures_preserve_type_boundaries ... ok
+test os_module_requires_filesystem_capability_before_open ... ok
+test resource_const_is_rejected_with_non_constant_diagnostic ... ok
+test resource_api_rejects_keyword_and_expanded_arguments_before_execution ... ok
+test resource_declarations_reject_ignored_path_constraints ... ok
+test resource_set_annotations_are_rejected_by_type_check ... ok
+test vm_relative_path_child ... ignored, 由 vm_relative_paths_use_process_cwd 在隔离 cwd 中调用
+test table_resource_constants_use_the_non_constant_diagnostic ... ok
+test os_module_runtime_error_identities_are_stable_in_vm ... ok
+test vm_relative_paths_use_process_cwd ... ok
+test imported_resource_calls_execute_in_vm_and_keep_native_boundary ... ok
+
+test result: ok. 15 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 2.05s
+
