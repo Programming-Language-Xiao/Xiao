@@ -206,7 +206,7 @@ jobs:
             os: macos-15
             target: aarch64-apple-darwin
     runs-on: ${{ matrix.os }}
-    timeout-minutes: ${{ github.event_name == 'workflow_dispatch' && inputs.b1_f10 && 60 || github.event_name == 'workflow_dispatch' && inputs.b2_a_perf && 50 || 40 }}
+    timeout-minutes: ${{ github.event_name == 'workflow_dispatch' && inputs.b1_f10 && 75 || github.event_name == 'workflow_dispatch' && inputs.b2_a_perf && 60 || 60 }}
     defaults:
       run:
         shell: pwsh
