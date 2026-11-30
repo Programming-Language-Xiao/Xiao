@@ -95,6 +95,9 @@ stderr 保留采样协议和诊断。墙钟和计时均来自宿主。每条输�
 - 同一提交的工作区门禁 `46283447593` 因四个原始样本压缩包尚未推上远端而报 `A0-DOCS-001` 链接缺失；
   补齐远端后 `46334812499` 通过。[首败日志](logs/e/ci/attempt1/workspace-docs-failed.log)
 - 重复推送压缩包时远端返回 `HTTP 408` 和断连，最终按平台逐个提交推送成功，历史保留四个独立归档提交。
+- 收口提交 `f1946911` 的工作区门禁 attempt 1 在 `22c_vm_concurrency::queued_task_cancel_never_runs_body_and_wait_is_027`
+  失败：释放事件为 `[34, 36]`，该 transfer 的 `cleanup_order` 为 `[36, 34]`。本机连跑五次均通过，attempt 2 重跑通过，
+  判定为 22C 既有测试的偶发误判，与本批改动无关，未在本批修改。[attempt 1 日志](logs/e/ci/attempt1/workspace-22c-flake.log)
 
 ## 本地门禁
 
