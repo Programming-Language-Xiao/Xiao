@@ -1,0 +1,140 @@
+{
+  "cargo": {
+    "bytes": 800,
+    "path": "cargo.json",
+    "sha256": "944fc0f36e3556d7c452273ed846af7e166093f084b7c75f9f8f9a8a63cddc7d"
+  },
+  "ci": {
+    "GITHUB_JOB": "native-regression",
+    "GITHUB_REPOSITORY": "Programming-Language-Xiao/Xiao",
+    "GITHUB_RUN_ATTEMPT": "1",
+    "GITHUB_RUN_ID": "46334812493",
+    "GITHUB_SERVER_URL": "https://github.com",
+    "GITHUB_SHA": "160fbdcdc8eec0fa7da81b83ab8f860e0c704007",
+    "GITHUB_WORKFLOW_SHA": "160fbdcdc8eec0fa7da81b83ab8f860e0c704007",
+    "ImageOS": "ubuntu24",
+    "ImageVersion": "20261122.23.1",
+    "RUNNER_ARCH": "X64",
+    "RUNNER_OS": "Linux"
+  },
+  "clock": "host",
+  "host": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+  "processor": "x86_64",
+  "profile": "release",
+  "runtime": {
+    "native": {
+      "cargo_path": "/home/runner/work/Xiao/Xiao/core/rust/target/x86_64-unknown-linux-gnu/release/deps/libxiao_runtime-6ff6e9b7d69a8a9e.a",
+      "features": [],
+      "file": {
+        "bytes": 34658300,
+        "path": "runtime/libxiao_runtime-6ff6e9b7d69a8a9e.a",
+        "sha256": "1f0ff1bb6655c8d3284f491f6c0c931cecb6fa177fc765effb52625db1eb8900"
+      }
+    },
+    "vm": {
+      "cargo_path": "/home/runner/work/Xiao/Xiao/core/rust/target/x86_64-unknown-linux-gnu/release/deps/libxiao_runtime-6ff6e9b7d69a8a9e.rlib",
+      "features": [],
+      "file": {
+        "bytes": 6758352,
+        "path": "runtime/libxiao_runtime-6ff6e9b7d69a8a9e.rlib",
+        "sha256": "5fb4b22de52db87656462a15fa3901931b167d392f6c72e8ae57ca84d5b29e65"
+      }
+    }
+  },
+  "schema": 1,
+  "source": {
+    "bytes": 129791,
+    "path": "source-before.json",
+    "sha256": "965776568079b6657ff2f2db88dd3407d87e41ebe6217ff7237f9697b16cfd9a"
+  },
+  "target": "x86_64-unknown-linux-gnu",
+  "tools": {
+    "cargo-version": {
+      "receipt": {
+        "bytes": 519,
+        "path": "cargo-version.json",
+        "sha256": "264d4fd6d8896f9de6175f4ff9dfa3199cfa8aceab6edae1ddebe2b27b96462d"
+      },
+      "tool": {
+        "bytes": 42865872,
+        "path": "/home/runner/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "sha256": "f30f9fd1b1d0b8fd10dc33219eb4cd4bec3543f40e434ac71f5a03fd0359063f"
+      }
+    },
+    "clang": {
+      "receipt": {
+        "bytes": 452,
+        "path": "clang.json",
+        "sha256": "ea46edf18441cc9e2fd3a3591023e92996f2e49e70cdd9fd89e05190fcb39ee7"
+      },
+      "tool": {
+        "bytes": 140592,
+        "path": "/usr/lib/llvm-18/bin/clang",
+        "sha256": "8ef402d453d1ba4902e4ee0f0f847f6cfa01400c95aa43c24e97818b9c0e3f45"
+      }
+    },
+    "linker": {
+      "receipt": {
+        "bytes": 452,
+        "path": "linker.json",
+        "sha256": "a72dfe3acf46a2f37b3ea47bc5e98c8a5ab10ea435f57a2bfeca2a8a0a14f91f"
+      },
+      "tool": {
+        "bytes": 1359128,
+        "path": "/usr/bin/x86_64-linux-gnu-ld.bfd",
+        "sha256": "e9ceb054c12207970f2726dfc07e9a66b411602748628baf27399f02a9bbb31b"
+      }
+    },
+    "llc": {
+      "receipt": {
+        "bytes": 447,
+        "path": "llc.json",
+        "sha256": "2454951e8c667e0ad67209defc86aa2f93fa9d0e419c5d7f3124559f20f2aa4f"
+      },
+      "tool": {
+        "bytes": 164560,
+        "path": "/usr/lib/llvm-18/bin/llc",
+        "sha256": "1efd161c597a2c4255987800505303e298eba00dbee1e93468271c1f7f738181"
+      }
+    },
+    "llvm-as": {
+      "receipt": {
+        "bytes": 456,
+        "path": "llvm-as.json",
+        "sha256": "47dc823727501e109bca72eafc94e2293a212b1138cd7d31ac854f5ef909eba5"
+      },
+      "tool": {
+        "bytes": 31480,
+        "path": "/usr/lib/llvm-18/bin/llvm-as",
+        "sha256": "8e7460eff4ba4e22d8ae881404bb24c5fc346996264e883ba26d41da4188215d"
+      }
+    },
+    "rustc": {
+      "receipt": {
+        "bytes": 505,
+        "path": "rustc.json",
+        "sha256": "27fce6ec255f6de37601392c24d684b307153db4950a5f677a5d852bacbe0297"
+      },
+      "tool": {
+        "bytes": 646032,
+        "path": "/home/runner/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "sha256": "ba4b837efb6612dfa8d941c5a72b8a50d1d03a0f36216743b173949aa8d9eb75"
+      }
+    }
+  },
+  "versions": {
+    "abi": 65556,
+    "archive_index": [
+      1,
+      1
+    ],
+    "codegen": 28,
+    "stdlib_interface": 1
+  },
+  "vm": {
+    "bytes": 12392696,
+    "path": "b3_log_performance",
+    "sha256": "dabcfbda7700334d3898d9e741d05770003b7bc1a2c6a99f302b6664f2954296"
+  },
+  "vm_cargo_path": "/home/runner/work/Xiao/Xiao/core/rust/target/x86_64-unknown-linux-gnu/release/b3_log_performance"
+}

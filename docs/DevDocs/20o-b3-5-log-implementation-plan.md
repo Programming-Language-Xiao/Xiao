@@ -1,6 +1,6 @@
 # 20O-B3-5. `log` 实施规划
 
-> **状态（2026-11-29）**　`b3_5_planned=true`、`b3_5_started=true`、`b3_5_entry_ready=true`、`b3_5_passed=false`。B3-5E 完成 Windows 和 Ubuntu WSL 本地五批采样、只读审计及工作区门禁。macOS 与三平台维护回归、工作区 CI 待回执。[B3-5E 本地回执](assets/20o-b3/entry-20261128-b3-5/REPORT-E.md)
+> **状态（2026-11-30）**　`b3_5_planned=true`、`b3_5_started=true`、`b3_5_entry_ready=true`、`b3_5_passed=true`。B3-5A～E 已完成：三平台各五批采样均达阈值，只读审计、九项自反例齐备；维护回归 `46334812493` 与工作区门禁 `46334812499` 成功。教程和 registry 保持 `planned`，六模块公共收口留待 B3-6/B3-7。[B3-5E 回执](assets/20o-b3/entry-20261128-b3-5/REPORT-E.md)
 
 ## 一、入口与范围
 

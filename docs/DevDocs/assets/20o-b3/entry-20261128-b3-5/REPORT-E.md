@@ -1,8 +1,8 @@
 # B3-5E 日志性能与本地证据
 
-Windows 和 Ubuntu WSL 各完成 45 批正式采样，18 个组合均达到冻结阈值。只读审计从原始记录重算结果。
-macOS 本机、三平台维护回归和工作区 CI 均待 CI 回执。`b3_5_passed=false`，`stdlib.log` 的 registry 状态为
-`planned`。[本地审计](logs/e/audit.json)
+Windows 和 Ubuntu WSL 各完成 45 批正式采样，18 个组合均达到冻结阈值；macOS 由三平台维护回归完成同样采样并通过。
+只读审计从原始记录重算结果。维护回归 `46334812493` 与工作区门禁 `46334812499` 均成功，三平台性能和审计回执齐备。
+`b3_5_passed=true`，`stdlib.log` 的 registry 状态保持 `planned`。[本地审计](logs/e/audit.json) · [CI 回执](#ci-回执)
 
 ## 受测身份
 
@@ -57,7 +57,7 @@ stderr 保留采样协议和诊断。墙钟和计时均来自宿主。每条输�
 
 审计从 stdout 重数记录，从 stderr 协议重算末轮重复数、五批中位数、驻留增量和翻倍比。
 同时重算文件摘要并核对 Cargo 发布身份、Clang 实际优化档、二进制和 map。既有 D 批的 CI run
-`46223012853` attempt 1、三个作业及每平台 10 件原生教程和缺位原件也已复核。此次 E 批的 CI 状态为待 CI 回执。
+`46223012853` attempt 1、三个作业及每平台 10 件原生教程和缺位原件也已复核。此次 E 批的 CI 回执见下节。
 [原件审计](logs/e/audit.json) · [解包复跑](logs/e/archive-audit.json) · [D 批回执](REPORT-D.md)
 
 `--self-test` 退出 0，逐例独立执行审计并观察到以下进程退出码。
@@ -89,6 +89,12 @@ stderr 保留采样协议和诊断。墙钟和计时均来自宿主。每条输�
   [WSL 首轮原件](logs/e/attempts/ubuntu-wsl-formal1.tar.gz) · [WSL 最终启动日志](logs/e/attempts/wsl-formal2.launch.stderr.log)
 - Windows 工作区 Clippy 首轮因采样器的常量断言退出 101。将发布档检查移到入口分派前。
   [Clippy 首轮](logs/e/gates/clippy.stderr.log)
+- CI 首轮 `46283447469` 的 Windows 性能步骤审计退出 18：cargo 在 MSYS 环境下把 `--extern` 值写成单引号形式，
+  判据按无引号匹配漏判。判据改为容忍单引号、仍要求同一编译行出现该 extern；用该次 CI 产物与本地原件重算均通过。
+  [首败日志](logs/e/ci/attempt1/windows-log-perf-failed.log)
+- 同一提交的工作区门禁 `46283447593` 因四个原始样本压缩包尚未推上远端而报 `A0-DOCS-001` 链接缺失；
+  补齐远端后 `46334812499` 通过。[首败日志](logs/e/ci/attempt1/workspace-docs-failed.log)
+- 重复推送压缩包时远端返回 `HTTP 408` 和断连，最终按平台逐个提交推送成功，历史保留四个独立归档提交。
 
 ## 本地门禁
 
@@ -103,8 +109,24 @@ Windows 通过 PowerShell 7.6.10 保留每条命令的工作目录、原始 stdo
 | GitHub Actions 静态检查 | 0。[命令与退出码](logs/e/gates-final/workflow.json) |
 | 复用采样组件后的 Windows env 预热探针 | 0，42 个组合通过。[原始 stdout](logs/e/env-probe.stdout.log) · [退出码](logs/e/env-probe.exit.txt) |
 
-## 待 CI 回执
+## CI 回执
 
-维护回归的三个原生作业接入采样和单端审计，产物名含平台、run id 和 attempt，失败也保留当次原始日志。
-工作区门禁执行审计自反例。三端正式 CI 性能、对应 run/job/attempt 和工作区 CI 均待回执。
+维护回归 `46334812493` attempt 1 在 `160fbdcd` 上六个作业全部成功，三个原生作业各完成五批采样和单端审计，
+产物名含平台、run id 和 attempt（`b3-5e-log-perf-<平台>-46334812493-1`）。工作区门禁 `46334812499`
+成功，含审计自反例与文档链接检查。下面是从三端 CI 产物解包后本地重算审计的结果。
+[维护运行](logs/e/ci/maintenance-run.json) · [工作区运行](logs/e/ci/workspace-run.json) ·
+[Windows 日志](logs/e/ci/windows-maintenance.log) · [Linux 日志](logs/e/ci/linux-maintenance.log) ·
+[macOS 日志](logs/e/ci/macos-maintenance.log)
+
+| CI 平台 | VM 中位数（ms） | 原生 O0 中位数（ms） | 原生 O3 中位数（ms） | 最大驻留增量（MiB） | 最大翻倍比 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Windows | 4.831 / 9.446 / 18.882 | 1.571 / 3.138 / 6.213 | 1.569 / 3.138 / 6.220 | 8.688 | 1.999 |
+| Linux | 2.257 / 4.455 / 8.780 | 0.676 / 1.348 / 2.695 | 0.678 / 1.349 / 2.683 | 13.477 | 2.000 |
+| macOS | 3.047 / 5.622 / 12.650 | 2.355 / 3.450 / 6.425 | 1.572 / 3.306 / 6.753 | 30.062 | 2.250 |
+
+三端九组合均 `passed=true`，产品身份同为生成器 28、归档索引 1.1、ABI 1.20、标准库接口 1、能力掩码 `0x22`。
+本地解包复核三端审计退出 0。证据按平台归档，各含 `ci.json`、`exits.json`、`audit.json`、`identity.json`、`performance.json`：
+[Windows 身份](logs/e/ci/windows/identity.json) · [Windows 性能](logs/e/ci/windows/performance.json) ·
+[Linux 身份](logs/e/ci/linux/identity.json) · [Linux 性能](logs/e/ci/linux/performance.json) ·
+[macOS 身份](logs/e/ci/macos/identity.json) · [macOS 性能](logs/e/ci/macos/performance.json)
 [维护工作流](../../../../../.github/workflows/maintenance-regression.yml) · [验收条件](../../../20o-b3-5-log-implementation-plan.md)

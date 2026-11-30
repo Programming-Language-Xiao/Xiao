@@ -1,0 +1,138 @@
+{
+  "cargo": {
+    "bytes": 809,
+    "path": "cargo.json",
+    "sha256": "7c6734affa4b64d1585d221c02e8270ff0d7e6a5f742397ddb08aba62ba56f7b"
+  },
+  "ci": {
+    "GITHUB_JOB": "native-regression",
+    "GITHUB_REPOSITORY": "Programming-Language-Xiao/Xiao",
+    "GITHUB_RUN_ATTEMPT": "1",
+    "GITHUB_RUN_ID": "46334812493",
+    "GITHUB_SERVER_URL": "https://github.com",
+    "GITHUB_SHA": "160fbdcdc8eec0fa7da81b83ab8f860e0c704007",
+    "GITHUB_WORKFLOW_SHA": "160fbdcdc8eec0fa7da81b83ab8f860e0c704007",
+    "RUNNER_ARCH": "X64",
+    "RUNNER_OS": "Windows"
+  },
+  "clock": "host",
+  "host": "Windows-2025Server-10.0.26100-SP0",
+  "processor": "Intel64 Family 6 Model 207 Stepping 2, GenuineIntel",
+  "profile": "release",
+  "runtime": {
+    "native": {
+      "cargo_path": "D:\\a\\Xiao\\Xiao\\core\\rust\\target\\x86_64-pc-windows-msvc\\release\\deps\\xiao_runtime-cc614844e2614bb9.lib",
+      "features": [],
+      "file": {
+        "bytes": 28040820,
+        "path": "runtime/xiao_runtime-cc614844e2614bb9.lib",
+        "sha256": "882353718e8f267994ffcd2961e5d4b643e661877d7ff366ddc6ea51e4457c13"
+      }
+    },
+    "vm": {
+      "cargo_path": "D:\\a\\Xiao\\Xiao\\core\\rust\\target\\x86_64-pc-windows-msvc\\release\\deps\\libxiao_runtime-cc614844e2614bb9.rlib",
+      "features": [],
+      "file": {
+        "bytes": 8107784,
+        "path": "runtime/libxiao_runtime-cc614844e2614bb9.rlib",
+        "sha256": "34038923e5e7d75ce4f120aa13158c71ed2264dde215e7dae7d884c7670ca23e"
+      }
+    }
+  },
+  "schema": 1,
+  "source": {
+    "bytes": 129801,
+    "path": "source-before.json",
+    "sha256": "533b8e43904b8df16758a29294aac045cfd389656859af17ddc5a9a833b8d403"
+  },
+  "target": "x86_64-pc-windows-msvc",
+  "tools": {
+    "cargo-version": {
+      "receipt": {
+        "bytes": 525,
+        "path": "cargo-version.json",
+        "sha256": "e06da7648a4ebb04dce9024f2a249d37c860a906c0149cd1bb183c248ce4a91a"
+      },
+      "tool": {
+        "bytes": 31347200,
+        "path": "C:\\Users\\runneradmin\\.rustup\\toolchains\\1.96.0-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+        "sha256": "122f18d28a63fa358f3db266abee1ff1d8aabf0ab7f2dd9ac38a38da99977ae5"
+      }
+    },
+    "clang": {
+      "receipt": {
+        "bytes": 471,
+        "path": "clang.json",
+        "sha256": "cd614635ab90e6ac5e7bf3fe81dd77844b82ebefddee04a769b9193aef575efe"
+      },
+      "tool": {
+        "bytes": 150975,
+        "path": "D:\\a\\_temp\\msys64\\ucrt64\\bin\\clang.exe",
+        "sha256": "1c1dd521fa45374d4eaaca436cbf44efafea86b1cc401facd805db7c5f773d3d"
+      }
+    },
+    "linker": {
+      "receipt": {
+        "bytes": 527,
+        "path": "linker.json",
+        "sha256": "9cb7538fd00744201a45b03be8983f5debee40a05e730af3e995dde166de9077"
+      },
+      "tool": {
+        "bytes": 3592544,
+        "path": "C:\\Program Files\\Microsoft Visual Studio\\18\\Enterprise\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\link.exe",
+        "sha256": "6089fbb8ca5d7beb5a69e625bf614ef23ebe07100a987c8a32b121f906e3fb51"
+      }
+    },
+    "llc": {
+      "receipt": {
+        "bytes": 466,
+        "path": "llc.json",
+        "sha256": "bba29db8fecfb1fdcd83bc78abfaafe3c40a8822e8387007a38a0952e52d7c54"
+      },
+      "tool": {
+        "bytes": 194047,
+        "path": "D:\\a\\_temp\\msys64\\ucrt64\\bin\\llc.exe",
+        "sha256": "e675c40849a2304ef52ec82efcb5480ca6af00a78938e66fb6c17ce7523c7713"
+      }
+    },
+    "llvm-as": {
+      "receipt": {
+        "bytes": 475,
+        "path": "llvm-as.json",
+        "sha256": "8d6dcfe0dcf8e9ead402d7b7188d3ee2a705bc359b5afc0e672d24fbcb044f5f"
+      },
+      "tool": {
+        "bytes": 34676,
+        "path": "D:\\a\\_temp\\msys64\\ucrt64\\bin\\llvm-as.exe",
+        "sha256": "1377b6825b48c22de552d960e601714fdbc92ab0a7860ce2be0fc5bd23fd4826"
+      }
+    },
+    "rustc": {
+      "receipt": {
+        "bytes": 512,
+        "path": "rustc.json",
+        "sha256": "c8ab9c11cbc845144779a305d31ade6c153ac12e03ed47932f8cb1a8233a9b24"
+      },
+      "tool": {
+        "bytes": 111104,
+        "path": "C:\\Users\\runneradmin\\.rustup\\toolchains\\1.96.0-x86_64-pc-windows-msvc\\bin\\rustc.exe",
+        "sha256": "acb138286bbe20c6cf3ec39a7e0a68c3fab0cd949baa2912cf466514d0d531ab"
+      }
+    }
+  },
+  "versions": {
+    "abi": 65556,
+    "archive_index": [
+      1,
+      1
+    ],
+    "codegen": 28,
+    "stdlib_interface": 1
+  },
+  "vm": {
+    "bytes": 11466240,
+    "path": "b3_log_performance.exe",
+    "sha256": "00d1f33dcee4c7f625daf7d36e0663e409488e3c59f2927b3f6a3bb8be490c63"
+  },
+  "vm_cargo_path": "D:\\a\\Xiao\\Xiao\\core\\rust\\target\\x86_64-pc-windows-msvc\\release\\b3_log_performance.exe"
+}

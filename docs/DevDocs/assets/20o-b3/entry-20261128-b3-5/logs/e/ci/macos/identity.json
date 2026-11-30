@@ -1,0 +1,140 @@
+{
+  "cargo": {
+    "bytes": 795,
+    "path": "cargo.json",
+    "sha256": "b4071861a40a50f5dad90211c3dedba23a67c785370f07300016bba11dca6523"
+  },
+  "ci": {
+    "GITHUB_JOB": "native-regression",
+    "GITHUB_REPOSITORY": "Programming-Language-Xiao/Xiao",
+    "GITHUB_RUN_ATTEMPT": "1",
+    "GITHUB_RUN_ID": "46334812493",
+    "GITHUB_SERVER_URL": "https://github.com",
+    "GITHUB_SHA": "160fbdcdc8eec0fa7da81b83ab8f860e0c704007",
+    "GITHUB_WORKFLOW_SHA": "160fbdcdc8eec0fa7da81b83ab8f860e0c704007",
+    "ImageOS": "macos15",
+    "ImageVersion": "20261123.0558.1",
+    "RUNNER_ARCH": "ARM64",
+    "RUNNER_OS": "macOS"
+  },
+  "clock": "host",
+  "host": "macOS-15.8.2-arm64-arm-64bit-Mach-O",
+  "processor": "arm",
+  "profile": "release",
+  "runtime": {
+    "native": {
+      "cargo_path": "/Users/runner/work/Xiao/Xiao/core/rust/target/aarch64-apple-darwin/release/deps/libxiao_runtime-e740c53da8942584.a",
+      "features": [],
+      "file": {
+        "bytes": 26001536,
+        "path": "runtime/libxiao_runtime-e740c53da8942584.a",
+        "sha256": "7b76ee577c9bc4e0bea8dd7f88f493609eec0d5d556dfc3d70062187025042df"
+      }
+    },
+    "vm": {
+      "cargo_path": "/Users/runner/work/Xiao/Xiao/core/rust/target/aarch64-apple-darwin/release/deps/libxiao_runtime-e740c53da8942584.rlib",
+      "features": [],
+      "file": {
+        "bytes": 5227456,
+        "path": "runtime/libxiao_runtime-e740c53da8942584.rlib",
+        "sha256": "3f5a7ebc9a664e2c3c1991ae4303d9a150852bf8d13601cf5f02dd26e1cd6627"
+      }
+    }
+  },
+  "schema": 1,
+  "source": {
+    "bytes": 129791,
+    "path": "source-before.json",
+    "sha256": "965776568079b6657ff2f2db88dd3407d87e41ebe6217ff7237f9697b16cfd9a"
+  },
+  "target": "aarch64-apple-darwin",
+  "tools": {
+    "cargo-version": {
+      "receipt": {
+        "bytes": 517,
+        "path": "cargo-version.json",
+        "sha256": "64edea28948caf2f412fdb43ddb3131d1d342c759c3f4deb4df015bab5a9b691"
+      },
+      "tool": {
+        "bytes": 31817288,
+        "path": "/Users/runner/.rustup/toolchains/1.96.0-aarch64-apple-darwin/bin/cargo",
+        "sha256": "fec239e6b74df873f54ef52912bfcfcc8d8414bc14a7ae1e0be80460bae72841"
+      }
+    },
+    "clang": {
+      "receipt": {
+        "bytes": 471,
+        "path": "clang.json",
+        "sha256": "09542d61f680d33abbb1db2f59bcfd98aabffa2e683592240bd524065693f9a5"
+      },
+      "tool": {
+        "bytes": 137992,
+        "path": "/opt/homebrew/Cellar/llvm/23.1.6/bin/clang-23",
+        "sha256": "47909cb1d9a690a7c31851f250ba8e77fbafa1dfe558455b4669bca951d80b35"
+      }
+    },
+    "linker": {
+      "receipt": {
+        "bytes": 445,
+        "path": "linker.json",
+        "sha256": "bd3698d5ebb333b48ddf212771c9b42fbb0817610ac0980bf7dde413c0cbcbc1"
+      },
+      "tool": {
+        "bytes": 118864,
+        "path": "/usr/bin/ld",
+        "sha256": "8291fbbbaa75761bb649970a16af2ef84b4afd5da0bc133f4d8915f0f2f63e98"
+      }
+    },
+    "llc": {
+      "receipt": {
+        "bytes": 466,
+        "path": "llc.json",
+        "sha256": "b93c56044ed6a2594b7667f2502586aaca6db3e2ac2ca002a91b6ce1b52232bf"
+      },
+      "tool": {
+        "bytes": 208032,
+        "path": "/opt/homebrew/Cellar/llvm/23.1.6/bin/llc",
+        "sha256": "9274ca6bebd47ef80d7997aeba8936040ee130e2aacd1637cc4f9cf74a4f44f6"
+      }
+    },
+    "llvm-as": {
+      "receipt": {
+        "bytes": 476,
+        "path": "llvm-as.json",
+        "sha256": "cbb0aab82b6b68a9d06578511a865f86613c40f349e5d62f4ae305257684ca4b"
+      },
+      "tool": {
+        "bytes": 44680,
+        "path": "/opt/homebrew/Cellar/llvm/23.1.6/bin/llvm-as",
+        "sha256": "df90fe7b03c10b5d2721b85346aa82231ff8554ca55f0930314c5d5f1cf90db5"
+      }
+    },
+    "rustc": {
+      "receipt": {
+        "bytes": 502,
+        "path": "rustc.json",
+        "sha256": "151bcc17a7356a9e9d64b636af0be53d62a4892d9008cc434988a73028543c07"
+      },
+      "tool": {
+        "bytes": 412504,
+        "path": "/Users/runner/.rustup/toolchains/1.96.0-aarch64-apple-darwin/bin/rustc",
+        "sha256": "c5922366bfe3d6d028a65d626f4e629b3adad066995cf0b60c8a4b617bba5ffe"
+      }
+    }
+  },
+  "versions": {
+    "abi": 65556,
+    "archive_index": [
+      1,
+      1
+    ],
+    "codegen": 28,
+    "stdlib_interface": 1
+  },
+  "vm": {
+    "bytes": 9846256,
+    "path": "b3_log_performance",
+    "sha256": "ccebfaf279ff0f7884973ae9753d6c54177d58dac9dbbfb74059aee9d693cf71"
+  },
+  "vm_cargo_path": "/Users/runner/work/Xiao/Xiao/core/rust/target/aarch64-apple-darwin/release/b3_log_performance"
+}
