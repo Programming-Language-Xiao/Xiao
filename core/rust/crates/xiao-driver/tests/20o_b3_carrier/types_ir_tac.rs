@@ -16,7 +16,7 @@ use xiao_ir::{
 };
 use xiao_vm::{ModuleLoader, RunRequest, RunResult, VmEvent, run_request};
 
-use super::{Export, MODULES, PREFIXES, USER_PRINT};
+use super::{Export, MODULES, PREFIXES, USER_PRINT, replays};
 
 /// 运行 B3-6B 矩阵，分别检查正式模块和两条导入的应用调用。
 pub(super) fn check() {
@@ -28,6 +28,16 @@ pub(super) fn check() {
     }
     check_shared_mut();
     check_intrinsic_rejections();
+    let mixed = replays::mixed_case();
+    let mut request = FrontendRequest::from_text(&mixed.source);
+    request.context.target = xiao_driver::ProtocolTarget::host().triple;
+    let ir = FrontendCompiler::new().compile(&request).unwrap().ir;
+    round_trip(
+        &mixed.name,
+        &mixed.source,
+        &ir,
+        &xiao_bytecode::lower_program(&ir),
+    );
 }
 
 /// 构造期望的标量类型。
@@ -150,7 +160,7 @@ fn instructions(function: &TacFunction) -> impl Iterator<Item = &TacInstr> {
 }
 
 /// 对同源 IR/TAC 分别验证两种编码的结构及字节摘要。
-fn round_trip(label: &str, source: &str, ir: &IrProgram, tac: &TacProgram) {
+pub(super) fn round_trip(label: &str, source: &str, ir: &IrProgram, tac: &TacProgram) {
     verify_production(ir, tac).unwrap_or_else(|error| panic!("{label}: {error}"));
     let ir_digest = Digest256::of_bytes(ir.to_json().unwrap().as_bytes());
     for width in [OperandWidth::Leb128, OperandWidth::FixedU16] {

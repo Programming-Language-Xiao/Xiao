@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "D:\project\Xiao\Xiao\docs\DevDocs\assets\20o-b3\entry-20261130-b3-6\logs\c\compare_versions.py", line 386, in <module>
+    main()
+    ~~~~^^
+  File "D:\project\Xiao\Xiao\docs\DevDocs\assets\20o-b3\entry-20261130-b3-6\logs\c\compare_versions.py", line 378, in main
+    current_archive = compare_mixed(evidence, args)
+  File "D:\project\Xiao\Xiao\docs\DevDocs\assets\20o-b3\entry-20261130-b3-6\logs\c\compare_versions.py", line 316, in compare_mixed
+    evidence.protocol(name, current, 28, run_request(archive, run_options), 2, diagnostic)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\project\Xiao\Xiao\docs\DevDocs\assets\20o-b3\entry-20261130-b3-6\logs\c\compare_versions.py", line 117, in protocol
+    assert self.rows[name]["code"] == code, response
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'type': 'error', 'request_id': 'future-generator', 'error': {'code': 'X17-XAR-009', 'message_id': 'x17.xar.archive_validation_failed', 'message': '归档功能不支持：成员注释、分卷或权限字段不受支持', 'text': '归档功能不支持：成员注释、分卷或权限字段不受支持', 'phase': 'archive_validation', 'next_step': '检查归档、Runtime 和目标平台后重试', 'details': {'path': 'D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\compat-attempt2\\future-generator.xar'}}, 'report': None, 'exit_code': 2}

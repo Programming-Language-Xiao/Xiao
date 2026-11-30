@@ -1,0 +1,44 @@
+{
+  "argv": [
+    "wsl.exe",
+    "-d",
+    "Ubuntu-26.04",
+    "--",
+    "bash",
+    "/mnt/d/project/Xiao/Xiao/target/b3-6c-541e1cfc/linux-tests.sh",
+    "carrier_native_matches_vm",
+    "linux-native-final"
+  ],
+  "cwd": "D:/project/Xiao/Xiao",
+  "environment": {
+    "RUSTUP_TOOLCHAIN": "1.96.0",
+    "CARGO_TARGET_DIR": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\cargo",
+    "CARGO_PROFILE_DEV_DEBUG": "0",
+    "CARGO_PROFILE_TEST_DEBUG": "0",
+    "CARGO_PROFILE_TEST_OPT_LEVEL": "1",
+    "CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER": "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.51.36231\\bin\\Hostx64\\x64\\link.exe",
+    "XIAO_HOME": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\home",
+    "XIAO_STDLIB_ROOT": "D:\\project\\Xiao\\Xiao\\stdlib",
+    "XIAO_TARGET_TRIPLE": "x86_64-pc-windows-msvc",
+    "XIAO_CLANG": "D:\\msys64\\ucrt64\\bin\\clang.exe",
+    "XIAO_LLVM_AS": "D:\\msys64\\ucrt64\\bin\\llvm-as.exe",
+    "XIAO_LLC": "D:\\msys64\\ucrt64\\bin\\llc.exe",
+    "XIAO_RUNTIME_LIBRARY": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\runtime\\x86_64-pc-windows-msvc\\release\\xiao_runtime.lib",
+    "XIAO_FIXED_RUNTIME_LIBRARY": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\runtime-fixed\\x86_64-pc-windows-msvc\\release\\xiao_runtime.lib"
+  },
+  "shell": "7.6.10",
+  "stdin": "",
+  "started_utc": "2026-11-30T09:10:44.3109643+00:00",
+  "elapsed_seconds": 57.0872365,
+  "exit": 0,
+  "stdout": {
+    "path": "linux-native-final.stdout.log",
+    "bytes": 6802,
+    "sha256": "40ad04ccc87f67a4a686013ace97ae3122d94c198add0ee7573e2bc7728ff882"
+  },
+  "stderr": {
+    "path": "linux-native-final.stderr.log",
+    "bytes": 513,
+    "sha256": "289b2171ae300a06be9f6ac9a8772b5cf4c13b2b19572e8ba8cd876a105d5ebd"
+  }
+}

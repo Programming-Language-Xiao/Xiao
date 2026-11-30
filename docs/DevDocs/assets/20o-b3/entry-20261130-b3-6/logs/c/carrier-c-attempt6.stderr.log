@@ -1,0 +1,27 @@
+   Compiling xiao-driver v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-driver)
+    Finished `test` profile [optimized] target(s) in 9.23s
+     Running tests\20o_b3_carrier.rs (D:\project\Xiao\Xiao\target\b3-6c-541e1cfc\cargo\debug\deps\20o_b3_carrier-980b8c48b216d6ac.exe)
+
+thread 'carrier_replays_xiaoc_and_xar' (48776) panicked at crates\xiao-driver\tests\20o_b3_carrier\replays.rs:256:5:
+隔离子进程退出 Some(101)
+
+running 1 test
+B3-6C 样本=mixed 缓存=miss,hit,fallback 源码=33fdeebf5d6fde0d3588e6c00380e627e2d98df0b3faaf55cecc2a9f66c6cb74 IR=3c54571c05a434452f1fa7bb2e6d21d1a9423e7d2ad92bac21ac778ee03a9ff7 xiaoc=98c904173531a6666ae069b687d9a31cf3265cf1aa1ee2946e72d31d44b18af4 xar=e73d4c7e0cac375c1fa85b8065555e27f137611540f07b0e2705a55d2822c647 删除源码后回放通过
+B3-6C 样本=time-std 缓存=miss,hit 源码=c6428b1cc52184b94f0d52f6d4f9b8d1b1ee0be32fcab5e9f053a069a9b25bae IR=55a00b86d0cf2ad3e49d3d0966c12290cb65edd7a151796ac072d3a2fcdb6a98 xiaoc=2df5df4de502213e06d6d0a0d633c3b7683a39f6d11fb85fc6e3ca7c6e704d5b xar=4ac6b1051c78a92fe6fc5a86728d65f87937740f71a9172e0723bca00bf1f8cf 删除源码后回放通过
+test carrier_replays_xiaoc_and_xar ... FAILED
+
+failures:
+
+failures:
+    carrier_replays_xiaoc_and_xar
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 3 filtered out; finished in 14.20s
+
+
+
+thread 'carrier_replays_xiaoc_and_xar' (5816) panicked at crates\xiao-driver\tests\20o_b3_carrier\replays.rs:371:5:
+time-stdlib 的归档 TAC 与同源降低不同
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+error: test failed, to rerun pass `-p xiao-driver --test 20o_b3_carrier`

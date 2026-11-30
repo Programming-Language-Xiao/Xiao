@@ -1,0 +1,190 @@
+{
+  "fixture": {
+    "path": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\compat-head\\work\\main.xiao",
+    "sha256": "33fdeebf5d6fde0d3588e6c00380e627e2d98df0b3faaf55cecc2a9f66c6cb74",
+    "bytes": 1204
+  },
+  "runtime": {
+    "path": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\runtime\\x86_64-pc-windows-msvc\\release\\xiao_runtime.lib",
+    "sha256": "0110ac28d86b484ed8a3814878093b49bf7be927ebdf98b32f36e15a57b280d3",
+    "bytes": 27988572
+  },
+  "native": [
+    {
+      "level": 0,
+      "before": {
+        "binary": {
+          "path": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\compat-head\\before-o0\\carrier.exe",
+          "sha256": "89e06709805de609a75682ee2fe475ccc45720e1854006b16a7601c292de12b9",
+          "bytes": 1564672
+        },
+        "llvm": {
+          "path": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\compat-head\\before-o0\\carrier.ll",
+          "sha256": "a3d1ad460eae8514f916fffecc2887e1ec26d7c699f7611e40af0f29333a7a48",
+          "bytes": 275153
+        },
+        "coff_timestamp": 1796031158,
+        "debug_timestamps": [
+          1796031158
+        ],
+        "pe_sections": {
+          ".text": "469e3f9bdb68143634b7577a94acb270d403a7a3acffda03ab9fafb77185cec9",
+          ".rdata": "c242677720194c7cee4c2dda949ce04217c2c8a5c8c17cd4f60a37baf0e622b2",
+          ".data": "3c7b2c658623a6d213b25fe5e665c290a12e635e461625ec0c93307962444cdc",
+          ".pdata": "d4d6e4e8d089660de2691d32ffafefc829c37cd014fb690a4ccca9e988d26085",
+          ".xiaomta": "f8b2b4c2c341171644a1bbc5543826c3fbb1064b4a2db0653ecb62cdb529d373",
+          ".fptable": "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560",
+          ".reloc": "e902ef8b240b4897cd1e8354b9303bc91eb8cf782728b832a0100a76263f9844"
+        },
+        "pe_without_timestamps_sha256": "e8ea717a07cc199de6f0e7e527c493c71986afed7d92afb73317f6f8b5383d83",
+        "toolchain_fingerprint": "xiao-fnv1a64-912e4242051653ed",
+        "optimization_fingerprint": "xiao-llvm-fnv1a64-ddda109458a94c66",
+        "map": {
+          "path": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\compat-head\\before-o0\\carrier.exe.map",
+          "sha256": "b6e0da60090c480fd7345fb73b7dd57886d5dfce0ac54a1f43a6c2f074404670",
+          "bytes": 2785811
+        }
+      },
+      "current": {
+        "binary": {
+          "path": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\compat-head\\current-o0\\carrier.exe",
+          "sha256": "5e9d3a543d952c8af09d45698bee80b2a558dd311d57c2ef13be036b0f3e924d",
+          "bytes": 1564672
+        },
+        "llvm": {
+          "path": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\compat-head\\current-o0\\carrier.ll",
+          "sha256": "a3d1ad460eae8514f916fffecc2887e1ec26d7c699f7611e40af0f29333a7a48",
+          "bytes": 275153
+        },
+        "coff_timestamp": 1796031159,
+        "debug_timestamps": [
+          1796031159
+        ],
+        "pe_sections": {
+          ".text": "469e3f9bdb68143634b7577a94acb270d403a7a3acffda03ab9fafb77185cec9",
+          ".rdata": "1830d387861ccccb27bef615e3eeea16b5ddb283f5786ebc08dd613735082961",
+          ".data": "3c7b2c658623a6d213b25fe5e665c290a12e635e461625ec0c93307962444cdc",
+          ".pdata": "d4d6e4e8d089660de2691d32ffafefc829c37cd014fb690a4ccca9e988d26085",
+          ".xiaomta": "f8b2b4c2c341171644a1bbc5543826c3fbb1064b4a2db0653ecb62cdb529d373",
+          ".fptable": "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560",
+          ".reloc": "e902ef8b240b4897cd1e8354b9303bc91eb8cf782728b832a0100a76263f9844"
+        },
+        "pe_without_timestamps_sha256": "e8ea717a07cc199de6f0e7e527c493c71986afed7d92afb73317f6f8b5383d83",
+        "toolchain_fingerprint": "xiao-fnv1a64-912e4242051653ed",
+        "optimization_fingerprint": "xiao-llvm-fnv1a64-ddda109458a94c66",
+        "map": {
+          "path": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\compat-head\\current-o0\\carrier.exe.map",
+          "sha256": "e5ffb43322fd2c343224c4424022f41cf6517cd505f8e5353be3f8829018442d",
+          "bytes": 2785811
+        }
+      }
+    },
+    {
+      "level": 3,
+      "before": {
+        "binary": {
+          "path": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\compat-head\\before-o3\\carrier.exe",
+          "sha256": "96217e81cf1463b20e7bba418a3425595bb5c1f1a7ff33220f731b85783504a5",
+          "bytes": 1551360
+        },
+        "llvm": {
+          "path": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\compat-head\\before-o3\\carrier.ll",
+          "sha256": "a3d1ad460eae8514f916fffecc2887e1ec26d7c699f7611e40af0f29333a7a48",
+          "bytes": 275153
+        },
+        "coff_timestamp": 1796031172,
+        "debug_timestamps": [
+          1796031172
+        ],
+        "pe_sections": {
+          ".text": "23d739101e5e23715dd161030183803c3df045170ebc64890e4cff2ee26e6d16",
+          ".rdata": "66dfa210b2781001b14fb949b28d152d88713720f79c7f3c03a599df7c4b2347",
+          ".data": "0fa4afdc6aa82f5bc5ebbdc5c3836bfd06ed0bf8c426afe69e6e693eefa0ebcf",
+          ".pdata": "8a46de9702d537ea05257ec0d5134fbbd7de3efdae408e227c9558cd4737fbb0",
+          ".xiaomta": "f8b2b4c2c341171644a1bbc5543826c3fbb1064b4a2db0653ecb62cdb529d373",
+          ".fptable": "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560",
+          ".reloc": "705d61ae6915034cbfad442ecb6e81f007610a1bea683054601a0c6c557b5699"
+        },
+        "pe_without_timestamps_sha256": "b59938cbe49ea0702d6e45aa9e3da77b24ded7a1dddbbb4cb0d2ebf9d942cbf2",
+        "toolchain_fingerprint": "xiao-fnv1a64-ad0523bc83dd765a",
+        "optimization_fingerprint": "xiao-llvm-fnv1a64-85c8074b68634fe4",
+        "map": {
+          "path": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\compat-head\\before-o3\\carrier.exe.map",
+          "sha256": "8629cbdea14445bce93f854983c521e82c2097a925c4bd43ff494de33c65fa3c",
+          "bytes": 2780029
+        }
+      },
+      "current": {
+        "binary": {
+          "path": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\compat-head\\current-o3\\carrier.exe",
+          "sha256": "2bfe4e0c26760bf0fa8884cb17a214ab892070107cc4f514843b0f78234a09a5",
+          "bytes": 1551360
+        },
+        "llvm": {
+          "path": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\compat-head\\current-o3\\carrier.ll",
+          "sha256": "a3d1ad460eae8514f916fffecc2887e1ec26d7c699f7611e40af0f29333a7a48",
+          "bytes": 275153
+        },
+        "coff_timestamp": 1796031174,
+        "debug_timestamps": [
+          1796031174
+        ],
+        "pe_sections": {
+          ".text": "23d739101e5e23715dd161030183803c3df045170ebc64890e4cff2ee26e6d16",
+          ".rdata": "e9ca59242b5ded180cb7cb68d753ea43dd50a6e22f9d0b592613097efb0a22ec",
+          ".data": "0fa4afdc6aa82f5bc5ebbdc5c3836bfd06ed0bf8c426afe69e6e693eefa0ebcf",
+          ".pdata": "8a46de9702d537ea05257ec0d5134fbbd7de3efdae408e227c9558cd4737fbb0",
+          ".xiaomta": "f8b2b4c2c341171644a1bbc5543826c3fbb1064b4a2db0653ecb62cdb529d373",
+          ".fptable": "076a27c79e5ace2a3d47f9dd2e83e4ff6ea8872b3c2218f66c92b89b55f36560",
+          ".reloc": "705d61ae6915034cbfad442ecb6e81f007610a1bea683054601a0c6c557b5699"
+        },
+        "pe_without_timestamps_sha256": "b59938cbe49ea0702d6e45aa9e3da77b24ded7a1dddbbb4cb0d2ebf9d942cbf2",
+        "toolchain_fingerprint": "xiao-fnv1a64-ad0523bc83dd765a",
+        "optimization_fingerprint": "xiao-llvm-fnv1a64-85c8074b68634fe4",
+        "map": {
+          "path": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\compat-head\\current-o3\\carrier.exe.map",
+          "sha256": "a30cf34488c543f33f8f9af9e8ed62fe98091ff461ca7533d38f16f175eac54f",
+          "bytes": 2780029
+        }
+      }
+    }
+  ],
+  "archive_before": {
+    "path": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\compat-head\\before.xar",
+    "sha256": "e73d4c7e0cac375c1fa85b8065555e27f137611540f07b0e2705a55d2822c647",
+    "bytes": 5224
+  },
+  "archive_current": {
+    "path": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\compat-head\\current.xar",
+    "sha256": "e73d4c7e0cac375c1fa85b8065555e27f137611540f07b0e2705a55d2822c647",
+    "bytes": 5224
+  },
+  "index_before": {
+    "path": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\compat-head\\before.index.pb",
+    "sha256": "c45f07ef930256421fb435402471f3ce4c8658e0650e1c6b007ee9c7fbbbf0e7",
+    "bytes": 304
+  },
+  "index_current": {
+    "path": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\compat-head\\current.index.pb",
+    "sha256": "c45f07ef930256421fb435402471f3ce4c8658e0650e1c6b007ee9c7fbbbf0e7",
+    "bytes": 304
+  },
+  "archive_cache": [
+    {
+      "path": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\compat-head\\shared-cache\\cache\\global.index.pb",
+      "sha256": "1c3d1ddcb64ade45946b64e4f76d3ce41f3ec7e83d5ef71b76298a810507719f",
+      "bytes": 162
+    },
+    {
+      "path": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\compat-head\\shared-cache\\cache\\objects\\xiaoc\\sha256\\bd\\bdfd635ee061ac2eb09fd7a04dd4ecdb10b1b5a78d4d498324eaf0df4331a6ec.xiaoc",
+      "sha256": "bdfd635ee061ac2eb09fd7a04dd4ecdb10b1b5a78d4d498324eaf0df4331a6ec",
+      "bytes": 13712
+    }
+  ],
+  "version": {
+    "generator": 28,
+    "index": "1.1",
+    "abi": "1.20",
+    "interface": 1
+  }
+}

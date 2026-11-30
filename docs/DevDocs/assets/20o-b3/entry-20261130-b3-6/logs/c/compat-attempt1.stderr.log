@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "D:\project\Xiao\Xiao\docs\DevDocs\assets\20o-b3\entry-20261130-b3-6\logs\c\compare_versions.py", line 372, in <module>
+    main()
+    ~~~~^^
+  File "D:\project\Xiao\Xiao\docs\DevDocs\assets\20o-b3\entry-20261130-b3-6\logs\c\compare_versions.py", line 364, in main
+    current_archive = compare_mixed(evidence, args)
+  File "D:\project\Xiao\Xiao\docs\DevDocs\assets\20o-b3\entry-20261130-b3-6\logs\c\compare_versions.py", line 276, in compare_mixed
+    assert row["before"]["pe_sections"] == row["current"]["pe_sections"]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

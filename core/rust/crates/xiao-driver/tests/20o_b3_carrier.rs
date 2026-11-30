@@ -25,6 +25,27 @@ use xiao_vm::VmEvent;
 #[path = "20o_b3_carrier/types_ir_tac.rs"]
 mod types_ir_tac;
 
+/// 同源 VM、可移植产物和真实归档回放。
+#[path = "20o_b3_carrier/replays.rs"]
+mod replays;
+
+/// Windows、Linux 和 macOS 使用相同的原生验收入口。
+#[path = "20o_b3_carrier/native.rs"]
+mod carrier_native;
+
+/// 使用真实工具链构建两档，并用产品验证器核对 Runtime 组件。
+#[test]
+#[ignore = "需要指定目标、LLVM 工具链及两份发布 Runtime"]
+fn carrier_native_matches_vm() {
+    replays::isolated("carrier_native_matches_vm", carrier_native::check);
+}
+
+/// 核对两条导入路径和六模块混合程序的缓存及删源回放。
+#[test]
+fn carrier_replays_xiaoc_and_xar() {
+    replays::isolated("carrier_replays_xiaoc_and_xar", replays::check);
+}
+
 /// 精确验证六模块的调用类型、所有权和两种宽度的 TAC 往返。
 #[test]
 fn carrier_types_ir_tac() {

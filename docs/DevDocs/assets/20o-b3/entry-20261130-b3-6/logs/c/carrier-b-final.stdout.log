@@ -1,0 +1,459 @@
+
+running 1 test
+B3-6B 导出=stdlib.time.utc_now 编号=Some(49) 效果=ReadsClock 能力=0x02 模块区间=IrSpan { start: 40, end: 61 }
+B3-6B 导出=stdlib.time.monotonic 编号=Some(50) 效果=ReadsClock 能力=0x02 模块区间=IrSpan { start: 105, end: 128 }
+B3-6B 导出=stdlib.time.format_utc 编号=Some(51) 效果=Allocates 能力=0x00 模块区间=IrSpan { start: 188, end: 223 }
+B3-6B 导出=stdlib.time.sleep 编号=Some(52) 效果=Sleeps 能力=0x02 模块区间=IrSpan { start: 271, end: 300 }
+B3-6B 样本=stdlib.time 宽度=Leb128 源码=c8138fce43a15b10c73021ffdd7cf6d998e475fbb83141556bb453ff6ff3e281 IR=3828c6a2ad4f9a26dfeba3f23f7578b82f01ea4c19dda6c483853cef097ab8e5 TAC=a411f861ce6e59e0e859f1290962ee268fc0ab5c3fe82473341d5aeefef9b457 往返=a411f861ce6e59e0e859f1290962ee268fc0ab5c3fe82473341d5aeefef9b457
+B3-6B 样本=stdlib.time 宽度=FixedU16 源码=c8138fce43a15b10c73021ffdd7cf6d998e475fbb83141556bb453ff6ff3e281 IR=3828c6a2ad4f9a26dfeba3f23f7578b82f01ea4c19dda6c483853cef097ab8e5 TAC=e69b6d67c878fb797c1ddfe5aaf4e59a08c3a52d995af027d43d1f0e0eaa6ccf 往返=e69b6d67c878fb797c1ddfe5aaf4e59a08c3a52d995af027d43d1f0e0eaa6ccf
+B3-6B 导出=stdlib.args.program_name 编号=Some(53) 效果=ReadsArguments 能力=0x04 模块区间=IrSpan { start: 37, end: 59 }
+B3-6B 导出=stdlib.args.argv 编号=Some(54) 效果=ReadsArguments 能力=0x04 模块区间=IrSpan { start: 92, end: 106 }
+B3-6B 样本=stdlib.args 宽度=Leb128 源码=5b2644f61ddce540a68130f3d0267d2dd54cd6921c586cdafb2595da67bf6150 IR=1482c00dc6001407144cee9ac7eb62d45b9876763765a26ddbeb6c06b694987a TAC=b019383e0df92fa4fcb0cd8f0b90084f3c836bb483479c34b02d58eb04846c5b 往返=b019383e0df92fa4fcb0cd8f0b90084f3c836bb483479c34b02d58eb04846c5b
+B3-6B 样本=stdlib.args 宽度=FixedU16 源码=5b2644f61ddce540a68130f3d0267d2dd54cd6921c586cdafb2595da67bf6150 IR=1482c00dc6001407144cee9ac7eb62d45b9876763765a26ddbeb6c06b694987a TAC=4e423239bef6ea7f39e59882a6021794d174b8269109bf3ff9f70bac762c01e9 往返=4e423239bef6ea7f39e59882a6021794d174b8269109bf3ff9f70bac762c01e9
+B3-6B 导出=stdlib.cli.split_terminator 编号=None 效果=Allocates 能力=0x00 模块区间=IrSpan { start: 1216, end: 1231 }
+B3-6B 样本=stdlib.cli 宽度=Leb128 源码=a4f3dc1185aa5958ecbbded6f0a2bc20cb2d82971f859a40f6b3461e6c44c916 IR=a74add456a0ec0ced12027b54af9ed9e9ab9319cee0bfdd210b669578d498273 TAC=cd5f1029b3d2c0b37cdb95421a203d2eb087d8bf31f2698653cf3143214763ee 往返=cd5f1029b3d2c0b37cdb95421a203d2eb087d8bf31f2698653cf3143214763ee
+B3-6B 样本=stdlib.cli 宽度=FixedU16 源码=a4f3dc1185aa5958ecbbded6f0a2bc20cb2d82971f859a40f6b3461e6c44c916 IR=a74add456a0ec0ced12027b54af9ed9e9ab9319cee0bfdd210b669578d498273 TAC=ab87055b4ff486f16fbe99a66cf0b451224b9ef90c17c9b804404c2088f87f94 往返=ab87055b4ff486f16fbe99a66cf0b451224b9ef90c17c9b804404c2088f87f94
+B3-6B 导出=stdlib.fs.list_dir 编号=Some(56) 效果=ReadsFilesystemAndAllocates 能力=0x01 模块区间=IrSpan { start: 147, end: 167 }
+B3-6B 导出=stdlib.fs.write_text 编号=Some(55) 效果=WritesFilesystem 能力=0x01 模块区间=IrSpan { start: 63, end: 102 }
+B3-6B 导出=stdlib.fs.remove 编号=Some(57) 效果=WritesFilesystem 能力=0x01 模块区间=IrSpan { start: 202, end: 220 }
+B3-6B 导出=stdlib.fs.rename 编号=Some(58) 效果=WritesFilesystem 能力=0x01 模块区间=IrSpan { start: 290, end: 334 }
+B3-6B 导出=stdlib.fs.metadata 编号=Some(59) 效果=ReadsFilesystemAndAllocates 能力=0x01 模块区间=IrSpan { start: 388, end: 408 }
+B3-6B 样本=stdlib.fs 宽度=Leb128 源码=ffea2258aee023f4ceaf10bce9e703234695ce6c2d879dd697d711757f2a736e IR=07442f5ffb2d239730fec9b89985122f6f35b3b5e89762c5142ed08013f1b3b5 TAC=2810cc157d2144807898bf9e814d18fe531176830647177558fbc48823b23f45 往返=2810cc157d2144807898bf9e814d18fe531176830647177558fbc48823b23f45
+B3-6B 样本=stdlib.fs 宽度=FixedU16 源码=ffea2258aee023f4ceaf10bce9e703234695ce6c2d879dd697d711757f2a736e IR=07442f5ffb2d239730fec9b89985122f6f35b3b5e89762c5142ed08013f1b3b5 TAC=1ef8acb0f276af250999bda41968be8668517f946f9e8abd69f611abb024c425 往返=1ef8acb0f276af250999bda41968be8668517f946f9e8abd69f611abb024c425
+B3-6B 导出=stdlib.env.get 编号=Some(60) 效果=ReadsEnvironmentAndAllocates 能力=0x80 模块区间=IrSpan { start: 38, end: 54 }
+B3-6B 导出=stdlib.env.set 编号=Some(61) 效果=WritesEnvironment 能力=0x80 模块区间=IrSpan { start: 97, end: 120 }
+B3-6B 导出=stdlib.env.unset 编号=Some(62) 效果=WritesEnvironment 能力=0x80 模块区间=IrSpan { start: 161, end: 179 }
+B3-6B 样本=stdlib.env 宽度=Leb128 源码=3128504df16322fce5b390f834f832d6f83ca03bc8af9bbee0e7484a0a3473dd IR=a3d411e007d9ab34ca751e6db393028e178602cdc763060ea37609b0f7d69125 TAC=2a02d3a3052c760eb989aa5cd97ceb1e7a57dfe45c224d294031a4be10bcd65d 往返=2a02d3a3052c760eb989aa5cd97ceb1e7a57dfe45c224d294031a4be10bcd65d
+B3-6B 样本=stdlib.env 宽度=FixedU16 源码=3128504df16322fce5b390f834f832d6f83ca03bc8af9bbee0e7484a0a3473dd IR=a3d411e007d9ab34ca751e6db393028e178602cdc763060ea37609b0f7d69125 TAC=8fe77b01fbf7b4042eed281e8be4a3065f178120e0cc87be7067250576e4bb7d 往返=8fe77b01fbf7b4042eed281e8be4a3065f178120e0cc87be7067250576e4bb7d
+B3-6B 导出=stdlib.log.write 编号=Some(63) 效果=ReadsClockAndWritesStdout 能力=0x22 模块区间=IrSpan { start: 58, end: 94 }
+B3-6B 样本=stdlib.log 宽度=Leb128 源码=59545fb45a0fc9fcfef8aa9882a676b3d0f1e68818b4186088e97b139ca8e047 IR=d93b663095c704e6e82bcc12aeddad9623d6256bc921e5066e872cfbf7c85b09 TAC=796ee8cb6a8a3f121327aaaae4165f62ff85c561900b64e9993cd3e142fbe12e 往返=796ee8cb6a8a3f121327aaaae4165f62ff85c561900b64e9993cd3e142fbe12e
+B3-6B 样本=stdlib.log 宽度=FixedU16 源码=59545fb45a0fc9fcfef8aa9882a676b3d0f1e68818b4186088e97b139ca8e047 IR=d93b663095c704e6e82bcc12aeddad9623d6256bc921e5066e872cfbf7c85b09 TAC=d883ae74d560c8173c8281b61204a95eb55a12f6c8d160c88c33fd0fa6af374c 往返=d883ae74d560c8173c8281b61204a95eb55a12f6c8d160c88c33fd0fa6af374c
+B3-6B 拒绝=多余位置参数 from std.time import utc_now as call_time_utc_now 调用=call_time_utc_now("ms", 123456) 错误=X04-TYPE-002 调用区间=87..118 主区间=111..117
+B3-6B 拒绝=未知命名参数 from std.time import utc_now as call_time_utc_now 调用=call_time_utc_now("ms", unknown_parameter = 123456) 错误=X04-TYPE-002 调用区间=87..138 主区间=111..137
+B3-6B 拒绝=缺少必填参数 from std.time import utc_now as call_time_utc_now 调用=call_time_utc_now() 错误=X04-TYPE-002 调用区间=87..106 主区间=87..106
+B3-6B 拒绝=重复绑定参数 from std.time import utc_now as call_time_utc_now 调用=call_time_utc_now("ms", unit = "ms") 错误=X04-TYPE-002 调用区间=87..123 主区间=111..122
+B3-6B 拒绝=位置类型错误 from std.time import utc_now as call_time_utc_now 调用=call_time_utc_now(123456) 错误=X04-TYPE-002 调用区间=87..112 主区间=105..111
+B3-6B 拒绝=命名类型错误 from std.time import utc_now as call_time_utc_now 调用=call_time_utc_now(unit = 123456) 错误=X04-TYPE-002 调用区间=87..119 主区间=105..118
+B3-6B 拒绝=多余位置参数 from std.time import monotonic as call_time_monotonic 调用=call_time_monotonic("ns", 123456) 错误=X04-TYPE-002 调用区间=91..124 主区间=117..123
+B3-6B 拒绝=未知命名参数 from std.time import monotonic as call_time_monotonic 调用=call_time_monotonic("ns", unknown_parameter = 123456) 错误=X04-TYPE-002 调用区间=91..144 主区间=117..143
+B3-6B 拒绝=缺少必填参数 from std.time import monotonic as call_time_monotonic 调用=call_time_monotonic() 错误=X04-TYPE-002 调用区间=91..112 主区间=91..112
+B3-6B 拒绝=重复绑定参数 from std.time import monotonic as call_time_monotonic 调用=call_time_monotonic("ns", unit = "ns") 错误=X04-TYPE-002 调用区间=91..129 主区间=117..128
+B3-6B 拒绝=位置类型错误 from std.time import monotonic as call_time_monotonic 调用=call_time_monotonic(123456) 错误=X04-TYPE-002 调用区间=91..118 主区间=111..117
+B3-6B 拒绝=命名类型错误 from std.time import monotonic as call_time_monotonic 调用=call_time_monotonic(unit = 123456) 错误=X04-TYPE-002 调用区间=91..125 主区间=111..124
+B3-6B 拒绝=多余位置参数 from std.time import format_utc as call_time_format_utc 调用=call_time_format_utc(0, "ms", 123456) 错误=X04-TYPE-002 调用区间=93..130 主区间=123..129
+B3-6B 拒绝=未知命名参数 from std.time import format_utc as call_time_format_utc 调用=call_time_format_utc(0, "ms", unknown_parameter = 123456) 错误=X04-TYPE-002 调用区间=93..150 主区间=123..149
+B3-6B 拒绝=缺少必填参数 from std.time import format_utc as call_time_format_utc 调用=call_time_format_utc(0) 错误=X04-TYPE-002 调用区间=93..116 主区间=93..116
+B3-6B 拒绝=重复绑定参数 from std.time import format_utc as call_time_format_utc 调用=call_time_format_utc(0, "ms", unit = "ms") 错误=X04-TYPE-002 调用区间=93..135 主区间=123..134
+B3-6B 拒绝=位置类型错误 from std.time import format_utc as call_time_format_utc 调用=call_time_format_utc("wrong", "ms") 错误=X04-TYPE-002 调用区间=93..128 主区间=114..121
+B3-6B 拒绝=命名类型错误 from std.time import format_utc as call_time_format_utc 调用=call_time_format_utc(unit = "ms", unix_time = "wrong") 错误=X04-TYPE-002 调用区间=93..147 主区间=127..146
+B3-6B 拒绝=位置类型错误 from std.time import format_utc as call_time_format_utc 调用=call_time_format_utc(0, 123456) 错误=X04-TYPE-002 调用区间=93..124 主区间=117..123
+B3-6B 拒绝=命名类型错误 from std.time import format_utc as call_time_format_utc 调用=call_time_format_utc(unit = 123456, unix_time = 0) 错误=X04-TYPE-002 调用区间=93..143 主区间=114..127
+B3-6B 拒绝=多余位置参数 from std.time import sleep as call_time_sleep 调用=call_time_sleep(0, "ms", 123456) 错误=X04-TYPE-002 调用区间=83..115 主区间=108..114
+B3-6B 拒绝=未知命名参数 from std.time import sleep as call_time_sleep 调用=call_time_sleep(0, "ms", unknown_parameter = 123456) 错误=X04-TYPE-002 调用区间=83..135 主区间=108..134
+B3-6B 拒绝=缺少必填参数 from std.time import sleep as call_time_sleep 调用=call_time_sleep(0) 错误=X04-TYPE-002 调用区间=83..101 主区间=83..101
+B3-6B 拒绝=重复绑定参数 from std.time import sleep as call_time_sleep 调用=call_time_sleep(0, "ms", unit = "ms") 错误=X04-TYPE-002 调用区间=83..120 主区间=108..119
+B3-6B 拒绝=位置类型错误 from std.time import sleep as call_time_sleep 调用=call_time_sleep("wrong", "ms") 错误=X04-TYPE-002 调用区间=83..113 主区间=99..106
+B3-6B 拒绝=命名类型错误 from std.time import sleep as call_time_sleep 调用=call_time_sleep(unit = "ms", duration = "wrong") 错误=X04-TYPE-002 调用区间=83..131 主区间=112..130
+B3-6B 拒绝=位置类型错误 from std.time import sleep as call_time_sleep 调用=call_time_sleep(0, 123456) 错误=X04-TYPE-002 调用区间=83..109 主区间=102..108
+B3-6B 拒绝=命名类型错误 from std.time import sleep as call_time_sleep 调用=call_time_sleep(unit = 123456, duration = 0) 错误=X04-TYPE-002 调用区间=83..127 主区间=99..112
+B3-6B 拒绝=多余位置参数 from std.args import program_name as call_args_program_name 调用=call_args_program_name(123456) 错误=X04-TYPE-002 调用区间=97..127 主区间=120..126
+B3-6B 拒绝=未知命名参数 from std.args import program_name as call_args_program_name 调用=call_args_program_name(unknown_parameter = 123456) 错误=X04-TYPE-002 调用区间=97..147 主区间=120..146
+B3-6B 拒绝=多余位置参数 from std.args import argv as call_args_argv 调用=call_args_argv(123456) 错误=X04-TYPE-002 调用区间=81..103 主区间=96..102
+B3-6B 拒绝=未知命名参数 from std.args import argv as call_args_argv 调用=call_args_argv(unknown_parameter = 123456) 错误=X04-TYPE-002 调用区间=81..123 主区间=96..122
+B3-6B 拒绝=多余位置参数 from std.cli import split_terminator as call_cli_split_terminator 调用=call_cli_split_terminator(["x", "--", "y"], 123456) 错误=X04-TYPE-002 调用区间=103..154 主区间=147..153
+B3-6B 拒绝=未知命名参数 from std.cli import split_terminator as call_cli_split_terminator 调用=call_cli_split_terminator(["x", "--", "y"], unknown_parameter = 123456) 错误=X04-TYPE-002 调用区间=103..174 主区间=147..173
+B3-6B 拒绝=缺少必填参数 from std.cli import split_terminator as call_cli_split_terminator 调用=call_cli_split_terminator() 错误=X04-TYPE-002 调用区间=103..130 主区间=103..130
+B3-6B 拒绝=重复绑定参数 from std.cli import split_terminator as call_cli_split_terminator 调用=call_cli_split_terminator(["x", "--", "y"], values = ["x", "--", "y"]) 错误=X04-TYPE-002 调用区间=103..173 主区间=147..172
+B3-6B 拒绝=位置类型错误 from std.cli import split_terminator as call_cli_split_terminator 调用=call_cli_split_terminator([["wrong"]]) 错误=X04-TYPE-002 调用区间=103..141 主区间=129..140
+B3-6B 拒绝=命名类型错误 from std.cli import split_terminator as call_cli_split_terminator 调用=call_cli_split_terminator(values = [["wrong"]]) 错误=X04-TYPE-002 调用区间=103..150 主区间=129..149
+B3-6B 拒绝=多余位置参数 from std.fs import list_dir as call_fs_list_dir 调用=call_fs_list_dir("demo", 123456) 错误=X04-TYPE-002 调用区间=85..117 主区间=110..116
+B3-6B 拒绝=未知命名参数 from std.fs import list_dir as call_fs_list_dir 调用=call_fs_list_dir("demo", unknown_parameter = 123456) 错误=X04-TYPE-002 调用区间=85..137 主区间=110..136
+B3-6B 拒绝=缺少必填参数 from std.fs import list_dir as call_fs_list_dir 调用=call_fs_list_dir() 错误=X04-TYPE-002 调用区间=85..103 主区间=85..103
+B3-6B 拒绝=重复绑定参数 from std.fs import list_dir as call_fs_list_dir 调用=call_fs_list_dir("demo", path = "demo") 错误=X04-TYPE-002 调用区间=85..124 主区间=110..123
+B3-6B 拒绝=位置类型错误 from std.fs import list_dir as call_fs_list_dir 调用=call_fs_list_dir(123456) 错误=X04-TYPE-002 调用区间=85..109 主区间=102..108
+B3-6B 拒绝=命名类型错误 from std.fs import list_dir as call_fs_list_dir 调用=call_fs_list_dir(path = 123456) 错误=X04-TYPE-002 调用区间=85..116 主区间=102..115
+B3-6B 拒绝=多余位置参数 from std.fs import write_text as call_fs_write_text 调用=call_fs_write_text("demo/a.txt", "x", false, 123456) 错误=X04-TYPE-002 调用区间=89..141 主区间=134..140
+B3-6B 拒绝=未知命名参数 from std.fs import write_text as call_fs_write_text 调用=call_fs_write_text("demo/a.txt", "x", false, unknown_parameter = 123456) 错误=X04-TYPE-002 调用区间=89..161 主区间=134..160
+B3-6B 拒绝=缺少必填参数 from std.fs import write_text as call_fs_write_text 调用=call_fs_write_text("demo/a.txt", "x") 错误=X04-TYPE-002 调用区间=89..126 主区间=89..126
+B3-6B 拒绝=重复绑定参数 from std.fs import write_text as call_fs_write_text 调用=call_fs_write_text("demo/a.txt", "x", false, overwrite = false) 错误=X04-TYPE-002 调用区间=89..152 主区间=134..151
+B3-6B 拒绝=位置类型错误 from std.fs import write_text as call_fs_write_text 调用=call_fs_write_text(123456, "x", false) 错误=X04-TYPE-002 调用区间=89..127 主区间=108..114
+B3-6B 拒绝=命名类型错误 from std.fs import write_text as call_fs_write_text 调用=call_fs_write_text(overwrite = false, text = "x", path = 123456) 错误=X04-TYPE-002 调用区间=89..153 主区间=139..152
+B3-6B 拒绝=位置类型错误 from std.fs import write_text as call_fs_write_text 调用=call_fs_write_text("demo/a.txt", 123456, false) 错误=X04-TYPE-002 调用区间=89..136 主区间=122..128
+B3-6B 拒绝=命名类型错误 from std.fs import write_text as call_fs_write_text 调用=call_fs_write_text(overwrite = false, text = 123456, path = "demo/a.txt") 错误=X04-TYPE-002 调用区间=89..162 主区间=127..140
+B3-6B 拒绝=位置类型错误 from std.fs import write_text as call_fs_write_text 调用=call_fs_write_text("demo/a.txt", "x", "wrong") 错误=X04-TYPE-002 调用区间=89..135 主区间=127..134
+B3-6B 拒绝=命名类型错误 from std.fs import write_text as call_fs_write_text 调用=call_fs_write_text(overwrite = "wrong", text = "x", path = "demo/a.txt") 错误=X04-TYPE-002 调用区间=89..161 主区间=108..127
+B3-6B 拒绝=多余位置参数 from std.fs import remove as call_fs_remove 调用=call_fs_remove("demo/a.txt", 123456) 错误=X04-TYPE-002 调用区间=81..117 主区间=110..116
+B3-6B 拒绝=未知命名参数 from std.fs import remove as call_fs_remove 调用=call_fs_remove("demo/a.txt", unknown_parameter = 123456) 错误=X04-TYPE-002 调用区间=81..137 主区间=110..136
+B3-6B 拒绝=缺少必填参数 from std.fs import remove as call_fs_remove 调用=call_fs_remove() 错误=X04-TYPE-002 调用区间=81..97 主区间=81..97
+B3-6B 拒绝=重复绑定参数 from std.fs import remove as call_fs_remove 调用=call_fs_remove("demo/a.txt", path = "demo/a.txt") 错误=X04-TYPE-002 调用区间=81..130 主区间=110..129
+B3-6B 拒绝=位置类型错误 from std.fs import remove as call_fs_remove 调用=call_fs_remove(123456) 错误=X04-TYPE-002 调用区间=81..103 主区间=96..102
+B3-6B 拒绝=命名类型错误 from std.fs import remove as call_fs_remove 调用=call_fs_remove(path = 123456) 错误=X04-TYPE-002 调用区间=81..110 主区间=96..109
+B3-6B 拒绝=多余位置参数 from std.fs import rename as call_fs_rename 调用=call_fs_rename("demo/a.txt", "demo/b.txt", false, 123456) 错误=X04-TYPE-002 调用区间=81..138 主区间=131..137
+B3-6B 拒绝=未知命名参数 from std.fs import rename as call_fs_rename 调用=call_fs_rename("demo/a.txt", "demo/b.txt", false, unknown_parameter = 123456) 错误=X04-TYPE-002 调用区间=81..158 主区间=131..157
+B3-6B 拒绝=缺少必填参数 from std.fs import rename as call_fs_rename 调用=call_fs_rename("demo/a.txt", "demo/b.txt") 错误=X04-TYPE-002 调用区间=81..123 主区间=81..123
+B3-6B 拒绝=重复绑定参数 from std.fs import rename as call_fs_rename 调用=call_fs_rename("demo/a.txt", "demo/b.txt", false, overwrite = false) 错误=X04-TYPE-002 调用区间=81..149 主区间=131..148
+B3-6B 拒绝=位置类型错误 from std.fs import rename as call_fs_rename 调用=call_fs_rename(123456, "demo/b.txt", false) 错误=X04-TYPE-002 调用区间=81..124 主区间=96..102
+B3-6B 拒绝=命名类型错误 from std.fs import rename as call_fs_rename 调用=call_fs_rename(overwrite = false, destination = "demo/b.txt", source = 123456) 错误=X04-TYPE-002 调用区间=81..159 主区间=143..158
+B3-6B 拒绝=位置类型错误 from std.fs import rename as call_fs_rename 调用=call_fs_rename("demo/a.txt", 123456, false) 错误=X04-TYPE-002 调用区间=81..124 主区间=110..116
+B3-6B 拒绝=命名类型错误 from std.fs import rename as call_fs_rename 调用=call_fs_rename(overwrite = false, destination = 123456, source = "demo/a.txt") 错误=X04-TYPE-002 调用区间=81..159 主区间=115..135
+B3-6B 拒绝=位置类型错误 from std.fs import rename as call_fs_rename 调用=call_fs_rename("demo/a.txt", "demo/b.txt", "wrong") 错误=X04-TYPE-002 调用区间=81..132 主区间=124..131
+B3-6B 拒绝=命名类型错误 from std.fs import rename as call_fs_rename 调用=call_fs_rename(overwrite = "wrong", destination = "demo/b.txt", source = "demo/a.txt") 错误=X04-TYPE-002 调用区间=81..167 主区间=96..115
+B3-6B 拒绝=多余位置参数 from std.fs import metadata as call_fs_metadata 调用=call_fs_metadata("demo/a.txt", 123456) 错误=X04-TYPE-002 调用区间=85..123 主区间=116..122
+B3-6B 拒绝=未知命名参数 from std.fs import metadata as call_fs_metadata 调用=call_fs_metadata("demo/a.txt", unknown_parameter = 123456) 错误=X04-TYPE-002 调用区间=85..143 主区间=116..142
+B3-6B 拒绝=缺少必填参数 from std.fs import metadata as call_fs_metadata 调用=call_fs_metadata() 错误=X04-TYPE-002 调用区间=85..103 主区间=85..103
+B3-6B 拒绝=重复绑定参数 from std.fs import metadata as call_fs_metadata 调用=call_fs_metadata("demo/a.txt", path = "demo/a.txt") 错误=X04-TYPE-002 调用区间=85..136 主区间=116..135
+B3-6B 拒绝=位置类型错误 from std.fs import metadata as call_fs_metadata 调用=call_fs_metadata(123456) 错误=X04-TYPE-002 调用区间=85..109 主区间=102..108
+B3-6B 拒绝=命名类型错误 from std.fs import metadata as call_fs_metadata 调用=call_fs_metadata(path = 123456) 错误=X04-TYPE-002 调用区间=85..116 主区间=102..115
+B3-6B 拒绝=多余位置参数 from std.env import get as call_env_get 调用=call_env_get("XIAO_CARRIER", 123456) 错误=X04-TYPE-002 调用区间=77..113 主区间=106..112
+B3-6B 拒绝=未知命名参数 from std.env import get as call_env_get 调用=call_env_get("XIAO_CARRIER", unknown_parameter = 123456) 错误=X04-TYPE-002 调用区间=77..133 主区间=106..132
+B3-6B 拒绝=缺少必填参数 from std.env import get as call_env_get 调用=call_env_get() 错误=X04-TYPE-002 调用区间=77..91 主区间=77..91
+B3-6B 拒绝=重复绑定参数 from std.env import get as call_env_get 调用=call_env_get("XIAO_CARRIER", name = "XIAO_CARRIER") 错误=X04-TYPE-002 调用区间=77..128 主区间=106..127
+B3-6B 拒绝=位置类型错误 from std.env import get as call_env_get 调用=call_env_get(123456) 错误=X04-TYPE-002 调用区间=77..97 主区间=90..96
+B3-6B 拒绝=命名类型错误 from std.env import get as call_env_get 调用=call_env_get(name = 123456) 错误=X04-TYPE-002 调用区间=77..104 主区间=90..103
+B3-6B 拒绝=多余位置参数 from std.env import set as call_env_set 调用=call_env_set("XIAO_CARRIER", "x", 123456) 错误=X04-TYPE-002 调用区间=77..118 主区间=111..117
+B3-6B 拒绝=未知命名参数 from std.env import set as call_env_set 调用=call_env_set("XIAO_CARRIER", "x", unknown_parameter = 123456) 错误=X04-TYPE-002 调用区间=77..138 主区间=111..137
+B3-6B 拒绝=缺少必填参数 from std.env import set as call_env_set 调用=call_env_set("XIAO_CARRIER") 错误=X04-TYPE-002 调用区间=77..105 主区间=77..105
+B3-6B 拒绝=重复绑定参数 from std.env import set as call_env_set 调用=call_env_set("XIAO_CARRIER", "x", value = "x") 错误=X04-TYPE-002 调用区间=77..123 主区间=111..122
+B3-6B 拒绝=位置类型错误 from std.env import set as call_env_set 调用=call_env_set(123456, "x") 错误=X04-TYPE-002 调用区间=77..102 主区间=90..96
+B3-6B 拒绝=命名类型错误 from std.env import set as call_env_set 调用=call_env_set(value = "x", name = 123456) 错误=X04-TYPE-002 调用区间=77..117 主区间=103..116
+B3-6B 拒绝=位置类型错误 from std.env import set as call_env_set 调用=call_env_set("XIAO_CARRIER", 123456) 错误=X04-TYPE-002 调用区间=77..113 主区间=106..112
+B3-6B 拒绝=命名类型错误 from std.env import set as call_env_set 调用=call_env_set(value = 123456, name = "XIAO_CARRIER") 错误=X04-TYPE-002 调用区间=77..128 主区间=90..104
+B3-6B 拒绝=多余位置参数 from std.env import unset as call_env_unset 调用=call_env_unset("XIAO_CARRIER", 123456) 错误=X04-TYPE-002 调用区间=81..119 主区间=112..118
+B3-6B 拒绝=未知命名参数 from std.env import unset as call_env_unset 调用=call_env_unset("XIAO_CARRIER", unknown_parameter = 123456) 错误=X04-TYPE-002 调用区间=81..139 主区间=112..138
+B3-6B 拒绝=缺少必填参数 from std.env import unset as call_env_unset 调用=call_env_unset() 错误=X04-TYPE-002 调用区间=81..97 主区间=81..97
+B3-6B 拒绝=重复绑定参数 from std.env import unset as call_env_unset 调用=call_env_unset("XIAO_CARRIER", name = "XIAO_CARRIER") 错误=X04-TYPE-002 调用区间=81..134 主区间=112..133
+B3-6B 拒绝=位置类型错误 from std.env import unset as call_env_unset 调用=call_env_unset(123456) 错误=X04-TYPE-002 调用区间=81..103 主区间=96..102
+B3-6B 拒绝=命名类型错误 from std.env import unset as call_env_unset 调用=call_env_unset(name = 123456) 错误=X04-TYPE-002 调用区间=81..110 主区间=96..109
+B3-6B 拒绝=多余位置参数 from std.log import write as call_log_write 调用=call_log_write("info", "carrier", "stdout", 123456) 错误=X04-TYPE-002 调用区间=81..132 主区间=125..131
+B3-6B 拒绝=未知命名参数 from std.log import write as call_log_write 调用=call_log_write("info", "carrier", "stdout", unknown_parameter = 123456) 错误=X04-TYPE-002 调用区间=81..152 主区间=125..151
+B3-6B 拒绝=缺少必填参数 from std.log import write as call_log_write 调用=call_log_write("info", "carrier") 错误=X04-TYPE-002 调用区间=81..114 主区间=81..114
+B3-6B 拒绝=重复绑定参数 from std.log import write as call_log_write 调用=call_log_write("info", "carrier", "stdout", target = "stdout") 错误=X04-TYPE-002 调用区间=81..143 主区间=125..142
+B3-6B 拒绝=位置类型错误 from std.log import write as call_log_write 调用=call_log_write(123456, "carrier", "stdout") 错误=X04-TYPE-002 调用区间=81..124 主区间=96..102
+B3-6B 拒绝=命名类型错误 from std.log import write as call_log_write 调用=call_log_write(target = "stdout", message = "carrier", level = 123456) 错误=X04-TYPE-002 调用区间=81..151 主区间=136..150
+B3-6B 拒绝=位置类型错误 from std.log import write as call_log_write 调用=call_log_write("info", 123456, "stdout") 错误=X04-TYPE-002 调用区间=81..121 主区间=104..110
+B3-6B 拒绝=命名类型错误 from std.log import write as call_log_write 调用=call_log_write(target = "stdout", message = 123456, level = "info") 错误=X04-TYPE-002 调用区间=81..148 主区间=115..131
+B3-6B 拒绝=位置类型错误 from std.log import write as call_log_write 调用=call_log_write("info", "carrier", 123456) 错误=X04-TYPE-002 调用区间=81..122 主区间=115..121
+B3-6B 拒绝=命名类型错误 from std.log import write as call_log_write 调用=call_log_write(target = 123456, message = "carrier", level = "info") 错误=X04-TYPE-002 调用区间=81..149 主区间=96..111
+B3-6B 路径=std 调用=call_time_utc_now("ms") IR=Scalar { name: "int" } 槽=Int 区间=IrSpan { start: 780, end: 803 }
+B3-6B 路径=std 调用=call_time_utc_now(unit = "ms") IR=Scalar { name: "int" } 槽=Int 区间=IrSpan { start: 804, end: 834 }
+B3-6B 路径=std 调用=call_time_monotonic("ns") IR=Scalar { name: "int" } 槽=Int 区间=IrSpan { start: 835, end: 860 }
+B3-6B 路径=std 调用=call_time_monotonic(unit = "ns") IR=Scalar { name: "int" } 槽=Int 区间=IrSpan { start: 861, end: 893 }
+B3-6B 路径=std 调用=call_time_format_utc(0, "ms") IR=Scalar { name: "str" } 槽=ObjHandle 区间=IrSpan { start: 894, end: 923 }
+B3-6B 路径=std 调用=call_time_format_utc(unit = "ms", unix_time = 0) IR=Scalar { name: "str" } 槽=ObjHandle 区间=IrSpan { start: 924, end: 972 }
+B3-6B 路径=std 调用=call_time_sleep(0, "ms") IR=None 槽=None 区间=IrSpan { start: 973, end: 997 }
+B3-6B 路径=std 调用=call_time_sleep(unit = "ms", duration = 0) IR=None 槽=None 区间=IrSpan { start: 998, end: 1040 }
+B3-6B 路径=std 调用=call_args_program_name() IR=Scalar { name: "str" } 槽=ObjHandle 区间=IrSpan { start: 1041, end: 1065 }
+B3-6B 路径=std 调用=call_args_argv() IR=Array { shape: Homogeneous { element: Scalar { name: "str" }, length: None } } 槽=ObjHandle 区间=IrSpan { start: 1066, end: 1082 }
+B3-6B 路径=std 调用=call_cli_split_terminator(["x", "--", "y"]) IR=Array { shape: Heterogeneous { elements: [Array { shape: Homogeneous { element: Scalar { name: "str" }, length: None } }, Array { shape: Homogeneous { element: Scalar { name: "str" }, length: None } }] } } 槽=ObjHandle 区间=IrSpan { start: 1083, end: 1126 }
+B3-6B 路径=std 调用=call_cli_split_terminator(values = ["x", "--", "y"]) IR=Array { shape: Heterogeneous { elements: [Array { shape: Homogeneous { element: Scalar { name: "str" }, length: None } }, Array { shape: Homogeneous { element: Scalar { name: "str" }, length: None } }] } } 槽=ObjHandle 区间=IrSpan { start: 1127, end: 1179 }
+B3-6B 路径=std 调用=call_fs_list_dir("demo") IR=Array { shape: Homogeneous { element: Scalar { name: "str" }, length: None } } 槽=ObjHandle 区间=IrSpan { start: 1180, end: 1204 }
+B3-6B 路径=std 调用=call_fs_list_dir(path = "demo") IR=Array { shape: Homogeneous { element: Scalar { name: "str" }, length: None } } 槽=ObjHandle 区间=IrSpan { start: 1205, end: 1236 }
+B3-6B 路径=std 调用=call_fs_write_text("demo/a.txt", "x", false) IR=None 槽=None 区间=IrSpan { start: 1237, end: 1281 }
+B3-6B 路径=std 调用=call_fs_write_text(overwrite = false, text = "x", path = "demo/a.txt") IR=None 槽=None 区间=IrSpan { start: 1282, end: 1352 }
+B3-6B 路径=std 调用=call_fs_remove("demo/a.txt") IR=None 槽=None 区间=IrSpan { start: 1353, end: 1381 }
+B3-6B 路径=std 调用=call_fs_remove(path = "demo/a.txt") IR=None 槽=None 区间=IrSpan { start: 1382, end: 1417 }
+B3-6B 路径=std 调用=call_fs_rename("demo/a.txt", "demo/b.txt", false) IR=None 槽=None 区间=IrSpan { start: 1418, end: 1467 }
+B3-6B 路径=std 调用=call_fs_rename(overwrite = false, destination = "demo/b.txt", source = "demo/a.txt") IR=None 槽=None 区间=IrSpan { start: 1468, end: 1552 }
+B3-6B 路径=std 调用=call_fs_metadata("demo/a.txt") IR=DictTable { entries: [IrDictTypeEntry { key: "\0xiao-open-dict", value: Scalar { name: "int" } }] } 槽=ObjHandle 区间=IrSpan { start: 1553, end: 1583 }
+B3-6B 路径=std 调用=call_fs_metadata(path = "demo/a.txt") IR=DictTable { entries: [IrDictTypeEntry { key: "\0xiao-open-dict", value: Scalar { name: "int" } }] } 槽=ObjHandle 区间=IrSpan { start: 1584, end: 1621 }
+B3-6B 路径=std 调用=call_env_get("XIAO_CARRIER") IR=Array { shape: Homogeneous { element: Scalar { name: "str" }, length: None } } 槽=ObjHandle 区间=IrSpan { start: 1622, end: 1650 }
+B3-6B 路径=std 调用=call_env_get(name = "XIAO_CARRIER") IR=Array { shape: Homogeneous { element: Scalar { name: "str" }, length: None } } 槽=ObjHandle 区间=IrSpan { start: 1651, end: 1686 }
+B3-6B 路径=std 调用=call_env_set("XIAO_CARRIER", "x") IR=None 槽=None 区间=IrSpan { start: 1687, end: 1720 }
+B3-6B 路径=std 调用=call_env_set(value = "x", name = "XIAO_CARRIER") IR=None 槽=None 区间=IrSpan { start: 1721, end: 1769 }
+B3-6B 路径=std 调用=call_env_unset("XIAO_CARRIER") IR=Scalar { name: "bool" } 槽=Bool 区间=IrSpan { start: 1770, end: 1800 }
+B3-6B 路径=std 调用=call_env_unset(name = "XIAO_CARRIER") IR=Scalar { name: "bool" } 槽=Bool 区间=IrSpan { start: 1801, end: 1838 }
+B3-6B 路径=std 调用=call_log_write("info", "carrier", "stdout") IR=None 槽=None 区间=IrSpan { start: 1839, end: 1882 }
+B3-6B 路径=std 调用=call_log_write(target = "stdout", message = "carrier", level = "info") IR=None 槽=None 区间=IrSpan { start: 1883, end: 1953 }
+B3-6B 源码开始 std
+from std.time import utc_now as call_time_utc_now
+from std.time import monotonic as call_time_monotonic
+from std.time import format_utc as call_time_format_utc
+from std.time import sleep as call_time_sleep
+from std.args import program_name as call_args_program_name
+from std.args import argv as call_args_argv
+from std.cli import split_terminator as call_cli_split_terminator
+from std.fs import list_dir as call_fs_list_dir
+from std.fs import write_text as call_fs_write_text
+from std.fs import remove as call_fs_remove
+from std.fs import rename as call_fs_rename
+from std.fs import metadata as call_fs_metadata
+from std.env import get as call_env_get
+from std.env import set as call_env_set
+from std.env import unset as call_env_unset
+from std.log import write as call_log_write
+call_time_utc_now("ms")
+call_time_utc_now(unit = "ms")
+call_time_monotonic("ns")
+call_time_monotonic(unit = "ns")
+call_time_format_utc(0, "ms")
+call_time_format_utc(unit = "ms", unix_time = 0)
+call_time_sleep(0, "ms")
+call_time_sleep(unit = "ms", duration = 0)
+call_args_program_name()
+call_args_argv()
+call_cli_split_terminator(["x", "--", "y"])
+call_cli_split_terminator(values = ["x", "--", "y"])
+call_fs_list_dir("demo")
+call_fs_list_dir(path = "demo")
+call_fs_write_text("demo/a.txt", "x", false)
+call_fs_write_text(overwrite = false, text = "x", path = "demo/a.txt")
+call_fs_remove("demo/a.txt")
+call_fs_remove(path = "demo/a.txt")
+call_fs_rename("demo/a.txt", "demo/b.txt", false)
+call_fs_rename(overwrite = false, destination = "demo/b.txt", source = "demo/a.txt")
+call_fs_metadata("demo/a.txt")
+call_fs_metadata(path = "demo/a.txt")
+call_env_get("XIAO_CARRIER")
+call_env_get(name = "XIAO_CARRIER")
+call_env_set("XIAO_CARRIER", "x")
+call_env_set(value = "x", name = "XIAO_CARRIER")
+call_env_unset("XIAO_CARRIER")
+call_env_unset(name = "XIAO_CARRIER")
+call_log_write("info", "carrier", "stdout")
+call_log_write(target = "stdout", message = "carrier", level = "info")
+B3-6B 源码结束 std
+B3-6B 样本=std 宽度=Leb128 源码=f01fc1dcdea8d118d84c9840e97f58ef44783157dcce463c30c28bc434b5a379 IR=34cfeab0b737a41cc807de2ae7b22755560b8510290a17a9dc265706ec88fd4e TAC=64a78113c6e888baf5353cc80b0e35b5c1f93fdade09680b691f8aa06ee53dd4 往返=64a78113c6e888baf5353cc80b0e35b5c1f93fdade09680b691f8aa06ee53dd4
+B3-6B 样本=std 宽度=FixedU16 源码=f01fc1dcdea8d118d84c9840e97f58ef44783157dcce463c30c28bc434b5a379 IR=34cfeab0b737a41cc807de2ae7b22755560b8510290a17a9dc265706ec88fd4e TAC=4f8533d21e588aa91ef7cbe29a39cfdc9ceb038650076ac273e2c4bbb6e17386 往返=4f8533d21e588aa91ef7cbe29a39cfdc9ceb038650076ac273e2c4bbb6e17386
+B3-6B 样本=std.args.argv.dynamic 宽度=Leb128 源码=1e72313504b9fb963c9fb46c2f7e75829eceb0f0b4a6f686cc0c8882f56b11fb IR=faa6a43fa78b5cd64411bc1c7d0e95467af7ba4fb882bb72f89ca371c426efaa TAC=7ccd5c02b1a666aaa055398e8496e625a661e13774aa4674003b1068b5d37a08 往返=7ccd5c02b1a666aaa055398e8496e625a661e13774aa4674003b1068b5d37a08
+B3-6B 样本=std.args.argv.dynamic 宽度=FixedU16 源码=1e72313504b9fb963c9fb46c2f7e75829eceb0f0b4a6f686cc0c8882f56b11fb IR=faa6a43fa78b5cd64411bc1c7d0e95467af7ba4fb882bb72f89ca371c426efaa TAC=f605d44d8b691acc7af578f9f53423c73062263aee33671c0700795f3241e0d7 往返=f605d44d8b691acc7af578f9f53423c73062263aee33671c0700795f3241e0d7
+B3-6B 样本=std.cli.split_terminator.dynamic 宽度=Leb128 源码=cad1636928928c1b015e1168ca174d5878c36868ea91c6e9490f0768ae7fbbbb IR=f19f70e2de7b2c7dc76b80d07dc97a0a80d4431107a6d89fdf079d0ad163a443 TAC=e74ce816f32401eafc9c5dad1b83ddee64c6329236b60ad00fdf4410661f9f49 往返=e74ce816f32401eafc9c5dad1b83ddee64c6329236b60ad00fdf4410661f9f49
+B3-6B 样本=std.cli.split_terminator.dynamic 宽度=FixedU16 源码=cad1636928928c1b015e1168ca174d5878c36868ea91c6e9490f0768ae7fbbbb IR=f19f70e2de7b2c7dc76b80d07dc97a0a80d4431107a6d89fdf079d0ad163a443 TAC=c08d6d760998a7354d07ea268c70e1f9f2763e7436597e05a38acd291be573f5 往返=c08d6d760998a7354d07ea268c70e1f9f2763e7436597e05a38acd291be573f5
+B3-6B 样本=std.fs.list_dir.dynamic 宽度=Leb128 源码=4b4b5559f73583fdf62badaab72c331bd9d915fc3adc18dc8337b1b837c83c7e IR=ca1b02b46bdef11ed36972652a9370aa56b7508fb85351e4f790b5557f5bd54b TAC=ef4656a6acaf68d81dbed8b5ba27ab88e98f2befaababfe3d0459286a088f6e1 往返=ef4656a6acaf68d81dbed8b5ba27ab88e98f2befaababfe3d0459286a088f6e1
+B3-6B 样本=std.fs.list_dir.dynamic 宽度=FixedU16 源码=4b4b5559f73583fdf62badaab72c331bd9d915fc3adc18dc8337b1b837c83c7e IR=ca1b02b46bdef11ed36972652a9370aa56b7508fb85351e4f790b5557f5bd54b TAC=69dbce5edf740fed16f7158d3329573bb86edd5607f5fea990495ffdac5cd147 往返=69dbce5edf740fed16f7158d3329573bb86edd5607f5fea990495ffdac5cd147
+B3-6B 样本=std.fs.metadata.dynamic 宽度=Leb128 源码=56288e10820be10066fd3350675c633637c96e60bfbd0c8027711ac6a5c2a84f IR=513522b9c618dd1b99733da4c06988aae1167ee480bce2e1da9b57445715cefa TAC=ef0faf9ade7131122d6f936e7bf6919f634631014ba35d2a8b406cd6b2c94920 往返=ef0faf9ade7131122d6f936e7bf6919f634631014ba35d2a8b406cd6b2c94920
+B3-6B 样本=std.fs.metadata.dynamic 宽度=FixedU16 源码=56288e10820be10066fd3350675c633637c96e60bfbd0c8027711ac6a5c2a84f IR=513522b9c618dd1b99733da4c06988aae1167ee480bce2e1da9b57445715cefa TAC=fb98e94df9ddf3be04c004737f7cec98770f263829c0bfb0d20b680de8415872 往返=fb98e94df9ddf3be04c004737f7cec98770f263829c0bfb0d20b680de8415872
+B3-6B 样本=std.env.get.dynamic 宽度=Leb128 源码=62e769cfc500f57fd319cbc2ce1060ffb20b29b75706ad545fa2c46f5f5a494d IR=60f162ad5091a70139262b432b39a285621dc027fe6387e497a6da08d048bdca TAC=39a2ea743968753b190065260ff843e327c95f9fce913fee64848f4218b9258e 往返=39a2ea743968753b190065260ff843e327c95f9fce913fee64848f4218b9258e
+B3-6B 样本=std.env.get.dynamic 宽度=FixedU16 源码=62e769cfc500f57fd319cbc2ce1060ffb20b29b75706ad545fa2c46f5f5a494d IR=60f162ad5091a70139262b432b39a285621dc027fe6387e497a6da08d048bdca TAC=686fcb49d1c659b7cb964e52dbfa8c2de33916595d8d69e0a621a71de9128143 往返=686fcb49d1c659b7cb964e52dbfa8c2de33916595d8d69e0a621a71de9128143
+B3-6B 动态实参=std.time.utc_now 错误=X06-RUNTIME-002 调用区间=IrSpan { start: 74, end: 90 } IR=Scalar { name: "int" } 槽=Int
+B3-6B 动态实参=std.time.monotonic 错误=X06-RUNTIME-002 调用区间=IrSpan { start: 76, end: 92 } IR=Scalar { name: "int" } 槽=Int
+B3-6B 动态实参=std.time.format_utc 错误=X06-RUNTIME-002 调用区间=IrSpan { start: 77, end: 96 } IR=Scalar { name: "str" } 槽=ObjHandle
+B3-6B 动态实参=std.time.sleep 错误=X06-RUNTIME-002 调用区间=IrSpan { start: 72, end: 91 } IR=None 槽=None
+B3-6B 动态实参=std.cli.split_terminator 错误=X06-RUNTIME-002 调用区间=IrSpan { start: 94, end: 110 } IR=Array { shape: Heterogeneous { elements: [Array { shape: Homogeneous { element: Scalar { name: "str" }, length: None } }, Array { shape: Homogeneous { element: Scalar { name: "str" }, length: None } }] } } 槽=ObjHandle
+B3-6B 动态实参=std.fs.list_dir 错误=X06-RUNTIME-002 调用区间=IrSpan { start: 75, end: 91 } IR=Array { shape: Homogeneous { element: Scalar { name: "str" }, length: None } } 槽=ObjHandle
+B3-6B 动态实参=std.fs.write_text 错误=X06-RUNTIME-002 调用区间=IrSpan { start: 76, end: 111 } IR=None 槽=None
+B3-6B 动态实参=std.fs.remove 错误=X06-RUNTIME-002 调用区间=IrSpan { start: 79, end: 95 } IR=None 槽=None
+B3-6B 动态实参=std.fs.rename 错误=X06-RUNTIME-002 调用区间=IrSpan { start: 72, end: 116 } IR=None 槽=None
+B3-6B 动态实参=std.fs.metadata 错误=X06-RUNTIME-002 调用区间=IrSpan { start: 81, end: 97 } IR=DictTable { entries: [IrDictTypeEntry { key: "\0xiao-open-dict", value: Scalar { name: "int" } }] } 槽=ObjHandle
+B3-6B 动态实参=std.env.get 错误=X06-RUNTIME-002 调用区间=IrSpan { start: 79, end: 95 } IR=Array { shape: Homogeneous { element: Scalar { name: "str" }, length: None } } 槽=ObjHandle
+B3-6B 动态实参=std.env.set 错误=X06-RUNTIME-002 调用区间=IrSpan { start: 68, end: 100 } IR=None 槽=None
+B3-6B 动态实参=std.env.unset 错误=X06-RUNTIME-002 调用区间=IrSpan { start: 81, end: 97 } IR=Scalar { name: "bool" } 槽=Bool
+B3-6B 动态实参=std.log.write 错误=X06-RUNTIME-002 调用区间=IrSpan { start: 75, end: 110 } IR=None 槽=None
+B3-6B 拒绝=多余位置参数 from stdlib.time import utc_now as call_time_utc_now 调用=call_time_utc_now("ms", 123456) 错误=X04-TYPE-002 调用区间=90..121 主区间=114..120
+B3-6B 拒绝=未知命名参数 from stdlib.time import utc_now as call_time_utc_now 调用=call_time_utc_now("ms", unknown_parameter = 123456) 错误=X04-TYPE-002 调用区间=90..141 主区间=114..140
+B3-6B 拒绝=缺少必填参数 from stdlib.time import utc_now as call_time_utc_now 调用=call_time_utc_now() 错误=X04-TYPE-002 调用区间=90..109 主区间=90..109
+B3-6B 拒绝=重复绑定参数 from stdlib.time import utc_now as call_time_utc_now 调用=call_time_utc_now("ms", unit = "ms") 错误=X04-TYPE-002 调用区间=90..126 主区间=114..125
+B3-6B 拒绝=位置类型错误 from stdlib.time import utc_now as call_time_utc_now 调用=call_time_utc_now(123456) 错误=X04-TYPE-002 调用区间=90..115 主区间=108..114
+B3-6B 拒绝=命名类型错误 from stdlib.time import utc_now as call_time_utc_now 调用=call_time_utc_now(unit = 123456) 错误=X04-TYPE-002 调用区间=90..122 主区间=108..121
+B3-6B 拒绝=多余位置参数 from stdlib.time import monotonic as call_time_monotonic 调用=call_time_monotonic("ns", 123456) 错误=X04-TYPE-002 调用区间=94..127 主区间=120..126
+B3-6B 拒绝=未知命名参数 from stdlib.time import monotonic as call_time_monotonic 调用=call_time_monotonic("ns", unknown_parameter = 123456) 错误=X04-TYPE-002 调用区间=94..147 主区间=120..146
+B3-6B 拒绝=缺少必填参数 from stdlib.time import monotonic as call_time_monotonic 调用=call_time_monotonic() 错误=X04-TYPE-002 调用区间=94..115 主区间=94..115
+B3-6B 拒绝=重复绑定参数 from stdlib.time import monotonic as call_time_monotonic 调用=call_time_monotonic("ns", unit = "ns") 错误=X04-TYPE-002 调用区间=94..132 主区间=120..131
+B3-6B 拒绝=位置类型错误 from stdlib.time import monotonic as call_time_monotonic 调用=call_time_monotonic(123456) 错误=X04-TYPE-002 调用区间=94..121 主区间=114..120
+B3-6B 拒绝=命名类型错误 from stdlib.time import monotonic as call_time_monotonic 调用=call_time_monotonic(unit = 123456) 错误=X04-TYPE-002 调用区间=94..128 主区间=114..127
+B3-6B 拒绝=多余位置参数 from stdlib.time import format_utc as call_time_format_utc 调用=call_time_format_utc(0, "ms", 123456) 错误=X04-TYPE-002 调用区间=96..133 主区间=126..132
+B3-6B 拒绝=未知命名参数 from stdlib.time import format_utc as call_time_format_utc 调用=call_time_format_utc(0, "ms", unknown_parameter = 123456) 错误=X04-TYPE-002 调用区间=96..153 主区间=126..152
+B3-6B 拒绝=缺少必填参数 from stdlib.time import format_utc as call_time_format_utc 调用=call_time_format_utc(0) 错误=X04-TYPE-002 调用区间=96..119 主区间=96..119
+B3-6B 拒绝=重复绑定参数 from stdlib.time import format_utc as call_time_format_utc 调用=call_time_format_utc(0, "ms", unit = "ms") 错误=X04-TYPE-002 调用区间=96..138 主区间=126..137
+B3-6B 拒绝=位置类型错误 from stdlib.time import format_utc as call_time_format_utc 调用=call_time_format_utc("wrong", "ms") 错误=X04-TYPE-002 调用区间=96..131 主区间=117..124
+B3-6B 拒绝=命名类型错误 from stdlib.time import format_utc as call_time_format_utc 调用=call_time_format_utc(unit = "ms", unix_time = "wrong") 错误=X04-TYPE-002 调用区间=96..150 主区间=130..149
+B3-6B 拒绝=位置类型错误 from stdlib.time import format_utc as call_time_format_utc 调用=call_time_format_utc(0, 123456) 错误=X04-TYPE-002 调用区间=96..127 主区间=120..126
+B3-6B 拒绝=命名类型错误 from stdlib.time import format_utc as call_time_format_utc 调用=call_time_format_utc(unit = 123456, unix_time = 0) 错误=X04-TYPE-002 调用区间=96..146 主区间=117..130
+B3-6B 拒绝=多余位置参数 from stdlib.time import sleep as call_time_sleep 调用=call_time_sleep(0, "ms", 123456) 错误=X04-TYPE-002 调用区间=86..118 主区间=111..117
+B3-6B 拒绝=未知命名参数 from stdlib.time import sleep as call_time_sleep 调用=call_time_sleep(0, "ms", unknown_parameter = 123456) 错误=X04-TYPE-002 调用区间=86..138 主区间=111..137
+B3-6B 拒绝=缺少必填参数 from stdlib.time import sleep as call_time_sleep 调用=call_time_sleep(0) 错误=X04-TYPE-002 调用区间=86..104 主区间=86..104
+B3-6B 拒绝=重复绑定参数 from stdlib.time import sleep as call_time_sleep 调用=call_time_sleep(0, "ms", unit = "ms") 错误=X04-TYPE-002 调用区间=86..123 主区间=111..122
+B3-6B 拒绝=位置类型错误 from stdlib.time import sleep as call_time_sleep 调用=call_time_sleep("wrong", "ms") 错误=X04-TYPE-002 调用区间=86..116 主区间=102..109
+B3-6B 拒绝=命名类型错误 from stdlib.time import sleep as call_time_sleep 调用=call_time_sleep(unit = "ms", duration = "wrong") 错误=X04-TYPE-002 调用区间=86..134 主区间=115..133
+B3-6B 拒绝=位置类型错误 from stdlib.time import sleep as call_time_sleep 调用=call_time_sleep(0, 123456) 错误=X04-TYPE-002 调用区间=86..112 主区间=105..111
+B3-6B 拒绝=命名类型错误 from stdlib.time import sleep as call_time_sleep 调用=call_time_sleep(unit = 123456, duration = 0) 错误=X04-TYPE-002 调用区间=86..130 主区间=102..115
+B3-6B 拒绝=多余位置参数 from stdlib.args import program_name as call_args_program_name 调用=call_args_program_name(123456) 错误=X04-TYPE-002 调用区间=100..130 主区间=123..129
+B3-6B 拒绝=未知命名参数 from stdlib.args import program_name as call_args_program_name 调用=call_args_program_name(unknown_parameter = 123456) 错误=X04-TYPE-002 调用区间=100..150 主区间=123..149
+B3-6B 拒绝=多余位置参数 from stdlib.args import argv as call_args_argv 调用=call_args_argv(123456) 错误=X04-TYPE-002 调用区间=84..106 主区间=99..105
+B3-6B 拒绝=未知命名参数 from stdlib.args import argv as call_args_argv 调用=call_args_argv(unknown_parameter = 123456) 错误=X04-TYPE-002 调用区间=84..126 主区间=99..125
+B3-6B 拒绝=多余位置参数 from stdlib.cli import split_terminator as call_cli_split_terminator 调用=call_cli_split_terminator(["x", "--", "y"], 123456) 错误=X04-TYPE-002 调用区间=106..157 主区间=150..156
+B3-6B 拒绝=未知命名参数 from stdlib.cli import split_terminator as call_cli_split_terminator 调用=call_cli_split_terminator(["x", "--", "y"], unknown_parameter = 123456) 错误=X04-TYPE-002 调用区间=106..177 主区间=150..176
+B3-6B 拒绝=缺少必填参数 from stdlib.cli import split_terminator as call_cli_split_terminator 调用=call_cli_split_terminator() 错误=X04-TYPE-002 调用区间=106..133 主区间=106..133
+B3-6B 拒绝=重复绑定参数 from stdlib.cli import split_terminator as call_cli_split_terminator 调用=call_cli_split_terminator(["x", "--", "y"], values = ["x", "--", "y"]) 错误=X04-TYPE-002 调用区间=106..176 主区间=150..175
+B3-6B 拒绝=位置类型错误 from stdlib.cli import split_terminator as call_cli_split_terminator 调用=call_cli_split_terminator([["wrong"]]) 错误=X04-TYPE-002 调用区间=106..144 主区间=132..143
+B3-6B 拒绝=命名类型错误 from stdlib.cli import split_terminator as call_cli_split_terminator 调用=call_cli_split_terminator(values = [["wrong"]]) 错误=X04-TYPE-002 调用区间=106..153 主区间=132..152
+B3-6B 拒绝=多余位置参数 from stdlib.fs import list_dir as call_fs_list_dir 调用=call_fs_list_dir("demo", 123456) 错误=X04-TYPE-002 调用区间=88..120 主区间=113..119
+B3-6B 拒绝=未知命名参数 from stdlib.fs import list_dir as call_fs_list_dir 调用=call_fs_list_dir("demo", unknown_parameter = 123456) 错误=X04-TYPE-002 调用区间=88..140 主区间=113..139
+B3-6B 拒绝=缺少必填参数 from stdlib.fs import list_dir as call_fs_list_dir 调用=call_fs_list_dir() 错误=X04-TYPE-002 调用区间=88..106 主区间=88..106
+B3-6B 拒绝=重复绑定参数 from stdlib.fs import list_dir as call_fs_list_dir 调用=call_fs_list_dir("demo", path = "demo") 错误=X04-TYPE-002 调用区间=88..127 主区间=113..126
+B3-6B 拒绝=位置类型错误 from stdlib.fs import list_dir as call_fs_list_dir 调用=call_fs_list_dir(123456) 错误=X04-TYPE-002 调用区间=88..112 主区间=105..111
+B3-6B 拒绝=命名类型错误 from stdlib.fs import list_dir as call_fs_list_dir 调用=call_fs_list_dir(path = 123456) 错误=X04-TYPE-002 调用区间=88..119 主区间=105..118
+B3-6B 拒绝=多余位置参数 from stdlib.fs import write_text as call_fs_write_text 调用=call_fs_write_text("demo/a.txt", "x", false, 123456) 错误=X04-TYPE-002 调用区间=92..144 主区间=137..143
+B3-6B 拒绝=未知命名参数 from stdlib.fs import write_text as call_fs_write_text 调用=call_fs_write_text("demo/a.txt", "x", false, unknown_parameter = 123456) 错误=X04-TYPE-002 调用区间=92..164 主区间=137..163
+B3-6B 拒绝=缺少必填参数 from stdlib.fs import write_text as call_fs_write_text 调用=call_fs_write_text("demo/a.txt", "x") 错误=X04-TYPE-002 调用区间=92..129 主区间=92..129
+B3-6B 拒绝=重复绑定参数 from stdlib.fs import write_text as call_fs_write_text 调用=call_fs_write_text("demo/a.txt", "x", false, overwrite = false) 错误=X04-TYPE-002 调用区间=92..155 主区间=137..154
+B3-6B 拒绝=位置类型错误 from stdlib.fs import write_text as call_fs_write_text 调用=call_fs_write_text(123456, "x", false) 错误=X04-TYPE-002 调用区间=92..130 主区间=111..117
+B3-6B 拒绝=命名类型错误 from stdlib.fs import write_text as call_fs_write_text 调用=call_fs_write_text(overwrite = false, text = "x", path = 123456) 错误=X04-TYPE-002 调用区间=92..156 主区间=142..155
+B3-6B 拒绝=位置类型错误 from stdlib.fs import write_text as call_fs_write_text 调用=call_fs_write_text("demo/a.txt", 123456, false) 错误=X04-TYPE-002 调用区间=92..139 主区间=125..131
+B3-6B 拒绝=命名类型错误 from stdlib.fs import write_text as call_fs_write_text 调用=call_fs_write_text(overwrite = false, text = 123456, path = "demo/a.txt") 错误=X04-TYPE-002 调用区间=92..165 主区间=130..143
+B3-6B 拒绝=位置类型错误 from stdlib.fs import write_text as call_fs_write_text 调用=call_fs_write_text("demo/a.txt", "x", "wrong") 错误=X04-TYPE-002 调用区间=92..138 主区间=130..137
+B3-6B 拒绝=命名类型错误 from stdlib.fs import write_text as call_fs_write_text 调用=call_fs_write_text(overwrite = "wrong", text = "x", path = "demo/a.txt") 错误=X04-TYPE-002 调用区间=92..164 主区间=111..130
+B3-6B 拒绝=多余位置参数 from stdlib.fs import remove as call_fs_remove 调用=call_fs_remove("demo/a.txt", 123456) 错误=X04-TYPE-002 调用区间=84..120 主区间=113..119
+B3-6B 拒绝=未知命名参数 from stdlib.fs import remove as call_fs_remove 调用=call_fs_remove("demo/a.txt", unknown_parameter = 123456) 错误=X04-TYPE-002 调用区间=84..140 主区间=113..139
+B3-6B 拒绝=缺少必填参数 from stdlib.fs import remove as call_fs_remove 调用=call_fs_remove() 错误=X04-TYPE-002 调用区间=84..100 主区间=84..100
+B3-6B 拒绝=重复绑定参数 from stdlib.fs import remove as call_fs_remove 调用=call_fs_remove("demo/a.txt", path = "demo/a.txt") 错误=X04-TYPE-002 调用区间=84..133 主区间=113..132
+B3-6B 拒绝=位置类型错误 from stdlib.fs import remove as call_fs_remove 调用=call_fs_remove(123456) 错误=X04-TYPE-002 调用区间=84..106 主区间=99..105
+B3-6B 拒绝=命名类型错误 from stdlib.fs import remove as call_fs_remove 调用=call_fs_remove(path = 123456) 错误=X04-TYPE-002 调用区间=84..113 主区间=99..112
+B3-6B 拒绝=多余位置参数 from stdlib.fs import rename as call_fs_rename 调用=call_fs_rename("demo/a.txt", "demo/b.txt", false, 123456) 错误=X04-TYPE-002 调用区间=84..141 主区间=134..140
+B3-6B 拒绝=未知命名参数 from stdlib.fs import rename as call_fs_rename 调用=call_fs_rename("demo/a.txt", "demo/b.txt", false, unknown_parameter = 123456) 错误=X04-TYPE-002 调用区间=84..161 主区间=134..160
+B3-6B 拒绝=缺少必填参数 from stdlib.fs import rename as call_fs_rename 调用=call_fs_rename("demo/a.txt", "demo/b.txt") 错误=X04-TYPE-002 调用区间=84..126 主区间=84..126
+B3-6B 拒绝=重复绑定参数 from stdlib.fs import rename as call_fs_rename 调用=call_fs_rename("demo/a.txt", "demo/b.txt", false, overwrite = false) 错误=X04-TYPE-002 调用区间=84..152 主区间=134..151
+B3-6B 拒绝=位置类型错误 from stdlib.fs import rename as call_fs_rename 调用=call_fs_rename(123456, "demo/b.txt", false) 错误=X04-TYPE-002 调用区间=84..127 主区间=99..105
+B3-6B 拒绝=命名类型错误 from stdlib.fs import rename as call_fs_rename 调用=call_fs_rename(overwrite = false, destination = "demo/b.txt", source = 123456) 错误=X04-TYPE-002 调用区间=84..162 主区间=146..161
+B3-6B 拒绝=位置类型错误 from stdlib.fs import rename as call_fs_rename 调用=call_fs_rename("demo/a.txt", 123456, false) 错误=X04-TYPE-002 调用区间=84..127 主区间=113..119
+B3-6B 拒绝=命名类型错误 from stdlib.fs import rename as call_fs_rename 调用=call_fs_rename(overwrite = false, destination = 123456, source = "demo/a.txt") 错误=X04-TYPE-002 调用区间=84..162 主区间=118..138
+B3-6B 拒绝=位置类型错误 from stdlib.fs import rename as call_fs_rename 调用=call_fs_rename("demo/a.txt", "demo/b.txt", "wrong") 错误=X04-TYPE-002 调用区间=84..135 主区间=127..134
+B3-6B 拒绝=命名类型错误 from stdlib.fs import rename as call_fs_rename 调用=call_fs_rename(overwrite = "wrong", destination = "demo/b.txt", source = "demo/a.txt") 错误=X04-TYPE-002 调用区间=84..170 主区间=99..118
+B3-6B 拒绝=多余位置参数 from stdlib.fs import metadata as call_fs_metadata 调用=call_fs_metadata("demo/a.txt", 123456) 错误=X04-TYPE-002 调用区间=88..126 主区间=119..125
+B3-6B 拒绝=未知命名参数 from stdlib.fs import metadata as call_fs_metadata 调用=call_fs_metadata("demo/a.txt", unknown_parameter = 123456) 错误=X04-TYPE-002 调用区间=88..146 主区间=119..145
+B3-6B 拒绝=缺少必填参数 from stdlib.fs import metadata as call_fs_metadata 调用=call_fs_metadata() 错误=X04-TYPE-002 调用区间=88..106 主区间=88..106
+B3-6B 拒绝=重复绑定参数 from stdlib.fs import metadata as call_fs_metadata 调用=call_fs_metadata("demo/a.txt", path = "demo/a.txt") 错误=X04-TYPE-002 调用区间=88..139 主区间=119..138
+B3-6B 拒绝=位置类型错误 from stdlib.fs import metadata as call_fs_metadata 调用=call_fs_metadata(123456) 错误=X04-TYPE-002 调用区间=88..112 主区间=105..111
+B3-6B 拒绝=命名类型错误 from stdlib.fs import metadata as call_fs_metadata 调用=call_fs_metadata(path = 123456) 错误=X04-TYPE-002 调用区间=88..119 主区间=105..118
+B3-6B 拒绝=多余位置参数 from stdlib.env import get as call_env_get 调用=call_env_get("XIAO_CARRIER", 123456) 错误=X04-TYPE-002 调用区间=80..116 主区间=109..115
+B3-6B 拒绝=未知命名参数 from stdlib.env import get as call_env_get 调用=call_env_get("XIAO_CARRIER", unknown_parameter = 123456) 错误=X04-TYPE-002 调用区间=80..136 主区间=109..135
+B3-6B 拒绝=缺少必填参数 from stdlib.env import get as call_env_get 调用=call_env_get() 错误=X04-TYPE-002 调用区间=80..94 主区间=80..94
+B3-6B 拒绝=重复绑定参数 from stdlib.env import get as call_env_get 调用=call_env_get("XIAO_CARRIER", name = "XIAO_CARRIER") 错误=X04-TYPE-002 调用区间=80..131 主区间=109..130
+B3-6B 拒绝=位置类型错误 from stdlib.env import get as call_env_get 调用=call_env_get(123456) 错误=X04-TYPE-002 调用区间=80..100 主区间=93..99
+B3-6B 拒绝=命名类型错误 from stdlib.env import get as call_env_get 调用=call_env_get(name = 123456) 错误=X04-TYPE-002 调用区间=80..107 主区间=93..106
+B3-6B 拒绝=多余位置参数 from stdlib.env import set as call_env_set 调用=call_env_set("XIAO_CARRIER", "x", 123456) 错误=X04-TYPE-002 调用区间=80..121 主区间=114..120
+B3-6B 拒绝=未知命名参数 from stdlib.env import set as call_env_set 调用=call_env_set("XIAO_CARRIER", "x", unknown_parameter = 123456) 错误=X04-TYPE-002 调用区间=80..141 主区间=114..140
+B3-6B 拒绝=缺少必填参数 from stdlib.env import set as call_env_set 调用=call_env_set("XIAO_CARRIER") 错误=X04-TYPE-002 调用区间=80..108 主区间=80..108
+B3-6B 拒绝=重复绑定参数 from stdlib.env import set as call_env_set 调用=call_env_set("XIAO_CARRIER", "x", value = "x") 错误=X04-TYPE-002 调用区间=80..126 主区间=114..125
+B3-6B 拒绝=位置类型错误 from stdlib.env import set as call_env_set 调用=call_env_set(123456, "x") 错误=X04-TYPE-002 调用区间=80..105 主区间=93..99
+B3-6B 拒绝=命名类型错误 from stdlib.env import set as call_env_set 调用=call_env_set(value = "x", name = 123456) 错误=X04-TYPE-002 调用区间=80..120 主区间=106..119
+B3-6B 拒绝=位置类型错误 from stdlib.env import set as call_env_set 调用=call_env_set("XIAO_CARRIER", 123456) 错误=X04-TYPE-002 调用区间=80..116 主区间=109..115
+B3-6B 拒绝=命名类型错误 from stdlib.env import set as call_env_set 调用=call_env_set(value = 123456, name = "XIAO_CARRIER") 错误=X04-TYPE-002 调用区间=80..131 主区间=93..107
+B3-6B 拒绝=多余位置参数 from stdlib.env import unset as call_env_unset 调用=call_env_unset("XIAO_CARRIER", 123456) 错误=X04-TYPE-002 调用区间=84..122 主区间=115..121
+B3-6B 拒绝=未知命名参数 from stdlib.env import unset as call_env_unset 调用=call_env_unset("XIAO_CARRIER", unknown_parameter = 123456) 错误=X04-TYPE-002 调用区间=84..142 主区间=115..141
+B3-6B 拒绝=缺少必填参数 from stdlib.env import unset as call_env_unset 调用=call_env_unset() 错误=X04-TYPE-002 调用区间=84..100 主区间=84..100
+B3-6B 拒绝=重复绑定参数 from stdlib.env import unset as call_env_unset 调用=call_env_unset("XIAO_CARRIER", name = "XIAO_CARRIER") 错误=X04-TYPE-002 调用区间=84..137 主区间=115..136
+B3-6B 拒绝=位置类型错误 from stdlib.env import unset as call_env_unset 调用=call_env_unset(123456) 错误=X04-TYPE-002 调用区间=84..106 主区间=99..105
+B3-6B 拒绝=命名类型错误 from stdlib.env import unset as call_env_unset 调用=call_env_unset(name = 123456) 错误=X04-TYPE-002 调用区间=84..113 主区间=99..112
+B3-6B 拒绝=多余位置参数 from stdlib.log import write as call_log_write 调用=call_log_write("info", "carrier", "stdout", 123456) 错误=X04-TYPE-002 调用区间=84..135 主区间=128..134
+B3-6B 拒绝=未知命名参数 from stdlib.log import write as call_log_write 调用=call_log_write("info", "carrier", "stdout", unknown_parameter = 123456) 错误=X04-TYPE-002 调用区间=84..155 主区间=128..154
+B3-6B 拒绝=缺少必填参数 from stdlib.log import write as call_log_write 调用=call_log_write("info", "carrier") 错误=X04-TYPE-002 调用区间=84..117 主区间=84..117
+B3-6B 拒绝=重复绑定参数 from stdlib.log import write as call_log_write 调用=call_log_write("info", "carrier", "stdout", target = "stdout") 错误=X04-TYPE-002 调用区间=84..146 主区间=128..145
+B3-6B 拒绝=位置类型错误 from stdlib.log import write as call_log_write 调用=call_log_write(123456, "carrier", "stdout") 错误=X04-TYPE-002 调用区间=84..127 主区间=99..105
+B3-6B 拒绝=命名类型错误 from stdlib.log import write as call_log_write 调用=call_log_write(target = "stdout", message = "carrier", level = 123456) 错误=X04-TYPE-002 调用区间=84..154 主区间=139..153
+B3-6B 拒绝=位置类型错误 from stdlib.log import write as call_log_write 调用=call_log_write("info", 123456, "stdout") 错误=X04-TYPE-002 调用区间=84..124 主区间=107..113
+B3-6B 拒绝=命名类型错误 from stdlib.log import write as call_log_write 调用=call_log_write(target = "stdout", message = 123456, level = "info") 错误=X04-TYPE-002 调用区间=84..151 主区间=118..134
+B3-6B 拒绝=位置类型错误 from stdlib.log import write as call_log_write 调用=call_log_write("info", "carrier", 123456) 错误=X04-TYPE-002 调用区间=84..125 主区间=118..124
+B3-6B 拒绝=命名类型错误 from stdlib.log import write as call_log_write 调用=call_log_write(target = 123456, message = "carrier", level = "info") 错误=X04-TYPE-002 调用区间=84..152 主区间=99..114
+B3-6B 路径=stdlib 调用=call_time_utc_now("ms") IR=Scalar { name: "int" } 槽=Int 区间=IrSpan { start: 828, end: 851 }
+B3-6B 路径=stdlib 调用=call_time_utc_now(unit = "ms") IR=Scalar { name: "int" } 槽=Int 区间=IrSpan { start: 852, end: 882 }
+B3-6B 路径=stdlib 调用=call_time_monotonic("ns") IR=Scalar { name: "int" } 槽=Int 区间=IrSpan { start: 883, end: 908 }
+B3-6B 路径=stdlib 调用=call_time_monotonic(unit = "ns") IR=Scalar { name: "int" } 槽=Int 区间=IrSpan { start: 909, end: 941 }
+B3-6B 路径=stdlib 调用=call_time_format_utc(0, "ms") IR=Scalar { name: "str" } 槽=ObjHandle 区间=IrSpan { start: 942, end: 971 }
+B3-6B 路径=stdlib 调用=call_time_format_utc(unit = "ms", unix_time = 0) IR=Scalar { name: "str" } 槽=ObjHandle 区间=IrSpan { start: 972, end: 1020 }
+B3-6B 路径=stdlib 调用=call_time_sleep(0, "ms") IR=None 槽=None 区间=IrSpan { start: 1021, end: 1045 }
+B3-6B 路径=stdlib 调用=call_time_sleep(unit = "ms", duration = 0) IR=None 槽=None 区间=IrSpan { start: 1046, end: 1088 }
+B3-6B 路径=stdlib 调用=call_args_program_name() IR=Scalar { name: "str" } 槽=ObjHandle 区间=IrSpan { start: 1089, end: 1113 }
+B3-6B 路径=stdlib 调用=call_args_argv() IR=Array { shape: Homogeneous { element: Scalar { name: "str" }, length: None } } 槽=ObjHandle 区间=IrSpan { start: 1114, end: 1130 }
+B3-6B 路径=stdlib 调用=call_cli_split_terminator(["x", "--", "y"]) IR=Array { shape: Heterogeneous { elements: [Array { shape: Homogeneous { element: Scalar { name: "str" }, length: None } }, Array { shape: Homogeneous { element: Scalar { name: "str" }, length: None } }] } } 槽=ObjHandle 区间=IrSpan { start: 1131, end: 1174 }
+B3-6B 路径=stdlib 调用=call_cli_split_terminator(values = ["x", "--", "y"]) IR=Array { shape: Heterogeneous { elements: [Array { shape: Homogeneous { element: Scalar { name: "str" }, length: None } }, Array { shape: Homogeneous { element: Scalar { name: "str" }, length: None } }] } } 槽=ObjHandle 区间=IrSpan { start: 1175, end: 1227 }
+B3-6B 路径=stdlib 调用=call_fs_list_dir("demo") IR=Array { shape: Homogeneous { element: Scalar { name: "str" }, length: None } } 槽=ObjHandle 区间=IrSpan { start: 1228, end: 1252 }
+B3-6B 路径=stdlib 调用=call_fs_list_dir(path = "demo") IR=Array { shape: Homogeneous { element: Scalar { name: "str" }, length: None } } 槽=ObjHandle 区间=IrSpan { start: 1253, end: 1284 }
+B3-6B 路径=stdlib 调用=call_fs_write_text("demo/a.txt", "x", false) IR=None 槽=None 区间=IrSpan { start: 1285, end: 1329 }
+B3-6B 路径=stdlib 调用=call_fs_write_text(overwrite = false, text = "x", path = "demo/a.txt") IR=None 槽=None 区间=IrSpan { start: 1330, end: 1400 }
+B3-6B 路径=stdlib 调用=call_fs_remove("demo/a.txt") IR=None 槽=None 区间=IrSpan { start: 1401, end: 1429 }
+B3-6B 路径=stdlib 调用=call_fs_remove(path = "demo/a.txt") IR=None 槽=None 区间=IrSpan { start: 1430, end: 1465 }
+B3-6B 路径=stdlib 调用=call_fs_rename("demo/a.txt", "demo/b.txt", false) IR=None 槽=None 区间=IrSpan { start: 1466, end: 1515 }
+B3-6B 路径=stdlib 调用=call_fs_rename(overwrite = false, destination = "demo/b.txt", source = "demo/a.txt") IR=None 槽=None 区间=IrSpan { start: 1516, end: 1600 }
+B3-6B 路径=stdlib 调用=call_fs_metadata("demo/a.txt") IR=DictTable { entries: [IrDictTypeEntry { key: "\0xiao-open-dict", value: Scalar { name: "int" } }] } 槽=ObjHandle 区间=IrSpan { start: 1601, end: 1631 }
+B3-6B 路径=stdlib 调用=call_fs_metadata(path = "demo/a.txt") IR=DictTable { entries: [IrDictTypeEntry { key: "\0xiao-open-dict", value: Scalar { name: "int" } }] } 槽=ObjHandle 区间=IrSpan { start: 1632, end: 1669 }
+B3-6B 路径=stdlib 调用=call_env_get("XIAO_CARRIER") IR=Array { shape: Homogeneous { element: Scalar { name: "str" }, length: None } } 槽=ObjHandle 区间=IrSpan { start: 1670, end: 1698 }
+B3-6B 路径=stdlib 调用=call_env_get(name = "XIAO_CARRIER") IR=Array { shape: Homogeneous { element: Scalar { name: "str" }, length: None } } 槽=ObjHandle 区间=IrSpan { start: 1699, end: 1734 }
+B3-6B 路径=stdlib 调用=call_env_set("XIAO_CARRIER", "x") IR=None 槽=None 区间=IrSpan { start: 1735, end: 1768 }
+B3-6B 路径=stdlib 调用=call_env_set(value = "x", name = "XIAO_CARRIER") IR=None 槽=None 区间=IrSpan { start: 1769, end: 1817 }
+B3-6B 路径=stdlib 调用=call_env_unset("XIAO_CARRIER") IR=Scalar { name: "bool" } 槽=Bool 区间=IrSpan { start: 1818, end: 1848 }
+B3-6B 路径=stdlib 调用=call_env_unset(name = "XIAO_CARRIER") IR=Scalar { name: "bool" } 槽=Bool 区间=IrSpan { start: 1849, end: 1886 }
+B3-6B 路径=stdlib 调用=call_log_write("info", "carrier", "stdout") IR=None 槽=None 区间=IrSpan { start: 1887, end: 1930 }
+B3-6B 路径=stdlib 调用=call_log_write(target = "stdout", message = "carrier", level = "info") IR=None 槽=None 区间=IrSpan { start: 1931, end: 2001 }
+B3-6B 源码开始 stdlib
+from stdlib.time import utc_now as call_time_utc_now
+from stdlib.time import monotonic as call_time_monotonic
+from stdlib.time import format_utc as call_time_format_utc
+from stdlib.time import sleep as call_time_sleep
+from stdlib.args import program_name as call_args_program_name
+from stdlib.args import argv as call_args_argv
+from stdlib.cli import split_terminator as call_cli_split_terminator
+from stdlib.fs import list_dir as call_fs_list_dir
+from stdlib.fs import write_text as call_fs_write_text
+from stdlib.fs import remove as call_fs_remove
+from stdlib.fs import rename as call_fs_rename
+from stdlib.fs import metadata as call_fs_metadata
+from stdlib.env import get as call_env_get
+from stdlib.env import set as call_env_set
+from stdlib.env import unset as call_env_unset
+from stdlib.log import write as call_log_write
+call_time_utc_now("ms")
+call_time_utc_now(unit = "ms")
+call_time_monotonic("ns")
+call_time_monotonic(unit = "ns")
+call_time_format_utc(0, "ms")
+call_time_format_utc(unit = "ms", unix_time = 0)
+call_time_sleep(0, "ms")
+call_time_sleep(unit = "ms", duration = 0)
+call_args_program_name()
+call_args_argv()
+call_cli_split_terminator(["x", "--", "y"])
+call_cli_split_terminator(values = ["x", "--", "y"])
+call_fs_list_dir("demo")
+call_fs_list_dir(path = "demo")
+call_fs_write_text("demo/a.txt", "x", false)
+call_fs_write_text(overwrite = false, text = "x", path = "demo/a.txt")
+call_fs_remove("demo/a.txt")
+call_fs_remove(path = "demo/a.txt")
+call_fs_rename("demo/a.txt", "demo/b.txt", false)
+call_fs_rename(overwrite = false, destination = "demo/b.txt", source = "demo/a.txt")
+call_fs_metadata("demo/a.txt")
+call_fs_metadata(path = "demo/a.txt")
+call_env_get("XIAO_CARRIER")
+call_env_get(name = "XIAO_CARRIER")
+call_env_set("XIAO_CARRIER", "x")
+call_env_set(value = "x", name = "XIAO_CARRIER")
+call_env_unset("XIAO_CARRIER")
+call_env_unset(name = "XIAO_CARRIER")
+call_log_write("info", "carrier", "stdout")
+call_log_write(target = "stdout", message = "carrier", level = "info")
+B3-6B 源码结束 stdlib
+B3-6B 样本=stdlib 宽度=Leb128 源码=a0fbbb9ead98522f1de8f35329fd3787c1868c31e5d8c42aa734e23fb2c3119b IR=7f3c0613bd9cb69ba298c80f55569c0cdec1bde94306791dd8c991c3d08b80fb TAC=88e8e14d012025922175699b638e41a5038255bb704ab33fd802af7000a0f4af 往返=88e8e14d012025922175699b638e41a5038255bb704ab33fd802af7000a0f4af
+B3-6B 样本=stdlib 宽度=FixedU16 源码=a0fbbb9ead98522f1de8f35329fd3787c1868c31e5d8c42aa734e23fb2c3119b IR=7f3c0613bd9cb69ba298c80f55569c0cdec1bde94306791dd8c991c3d08b80fb TAC=0ce86c2d984eafbe954a655cf0ed7495f6edd63d44fbc9c71ff32c1d1fa8dc99 往返=0ce86c2d984eafbe954a655cf0ed7495f6edd63d44fbc9c71ff32c1d1fa8dc99
+B3-6B 样本=stdlib.args.argv.dynamic 宽度=Leb128 源码=81ed3cc37c2f3f5eb5aad72ee19450d553b955ce202123232e2794bbbd22bc01 IR=734a6beb6ac23b769d3e07bca97eebc780adef8b4e8bc10221d96826e92acb00 TAC=2a6f3b735b01c96b22b492e763d33198c8223168a0108df7dd124fb4bbcba01f 往返=2a6f3b735b01c96b22b492e763d33198c8223168a0108df7dd124fb4bbcba01f
+B3-6B 样本=stdlib.args.argv.dynamic 宽度=FixedU16 源码=81ed3cc37c2f3f5eb5aad72ee19450d553b955ce202123232e2794bbbd22bc01 IR=734a6beb6ac23b769d3e07bca97eebc780adef8b4e8bc10221d96826e92acb00 TAC=609b06c75d67890aa46cfa6b6c40d482684a781610cd55a1df75a00a47a3ee83 往返=609b06c75d67890aa46cfa6b6c40d482684a781610cd55a1df75a00a47a3ee83
+B3-6B 样本=stdlib.cli.split_terminator.dynamic 宽度=Leb128 源码=5135a86a15b28b4316dbac767bbde4878e19022e95ec33eab4a1ff568eeb3fee IR=05388d4b328320184f2536917eab446c109cfe4a886c204448235885ea9b6a41 TAC=8ea7308aaa010c7c45434469bb85ec8b42670e4f50f3773187515cc98d71ea2c 往返=8ea7308aaa010c7c45434469bb85ec8b42670e4f50f3773187515cc98d71ea2c
+B3-6B 样本=stdlib.cli.split_terminator.dynamic 宽度=FixedU16 源码=5135a86a15b28b4316dbac767bbde4878e19022e95ec33eab4a1ff568eeb3fee IR=05388d4b328320184f2536917eab446c109cfe4a886c204448235885ea9b6a41 TAC=9302c3d608a99f0d1ffe438dc539336d642d73f8726550d556a6ff95aa6f0101 往返=9302c3d608a99f0d1ffe438dc539336d642d73f8726550d556a6ff95aa6f0101
+B3-6B 样本=stdlib.fs.list_dir.dynamic 宽度=Leb128 源码=d990165ea8060ad37eacecd474826293c5eab413005e2ad56677b3631de054f2 IR=ffe8c06299931d2bfa2987d519038d548f9581aaae45c6bbd5aa23746da0d32a TAC=7fba869c4134f246ad1b59883c9f81ddda799c5f2247bbcfa212e0aacb09f769 往返=7fba869c4134f246ad1b59883c9f81ddda799c5f2247bbcfa212e0aacb09f769
+B3-6B 样本=stdlib.fs.list_dir.dynamic 宽度=FixedU16 源码=d990165ea8060ad37eacecd474826293c5eab413005e2ad56677b3631de054f2 IR=ffe8c06299931d2bfa2987d519038d548f9581aaae45c6bbd5aa23746da0d32a TAC=079292941ed121ed00806dc22bab2ddb2c43337126f85a81d285010f3777e425 往返=079292941ed121ed00806dc22bab2ddb2c43337126f85a81d285010f3777e425
+B3-6B 样本=stdlib.fs.metadata.dynamic 宽度=Leb128 源码=d03c48c7699149dc45007abef0cb0e28dfe69885c49dd71a6ee0e67cc5c77741 IR=8c5acb7f3378178cb9a1bc9ae978298c1d1dda43d4ee9b07bdd469c2cff1489b TAC=67a96369c14123ad9dfc5c6098dbd335b7f571d224dc5c1d9180a6961a79ba16 往返=67a96369c14123ad9dfc5c6098dbd335b7f571d224dc5c1d9180a6961a79ba16
+B3-6B 样本=stdlib.fs.metadata.dynamic 宽度=FixedU16 源码=d03c48c7699149dc45007abef0cb0e28dfe69885c49dd71a6ee0e67cc5c77741 IR=8c5acb7f3378178cb9a1bc9ae978298c1d1dda43d4ee9b07bdd469c2cff1489b TAC=d64ad4048d392b5021c47511f537b3eb1f454601e1586368ee230fadb752d5b6 往返=d64ad4048d392b5021c47511f537b3eb1f454601e1586368ee230fadb752d5b6
+B3-6B 样本=stdlib.env.get.dynamic 宽度=Leb128 源码=7842a9fdbb37d7cc92ff2be6253affa67a0a07284f211ead46c608d26a31b017 IR=ef8eef050c5cd077981e6438ec444d89706145e565839c30d811400e7b053809 TAC=b5c5c81bf8e968d601b072b1b02db376ef7ede0af237520648e2230b5bef3db0 往返=b5c5c81bf8e968d601b072b1b02db376ef7ede0af237520648e2230b5bef3db0
+B3-6B 样本=stdlib.env.get.dynamic 宽度=FixedU16 源码=7842a9fdbb37d7cc92ff2be6253affa67a0a07284f211ead46c608d26a31b017 IR=ef8eef050c5cd077981e6438ec444d89706145e565839c30d811400e7b053809 TAC=ea782670b9ff778094d778cea063f373f11bd4b9d08fc87ff74b7494dc6ffc45 往返=ea782670b9ff778094d778cea063f373f11bd4b9d08fc87ff74b7494dc6ffc45
+B3-6B 动态实参=stdlib.time.utc_now 错误=X06-RUNTIME-002 调用区间=IrSpan { start: 77, end: 93 } IR=Scalar { name: "int" } 槽=Int
+B3-6B 动态实参=stdlib.time.monotonic 错误=X06-RUNTIME-002 调用区间=IrSpan { start: 79, end: 95 } IR=Scalar { name: "int" } 槽=Int
+B3-6B 动态实参=stdlib.time.format_utc 错误=X06-RUNTIME-002 调用区间=IrSpan { start: 80, end: 99 } IR=Scalar { name: "str" } 槽=ObjHandle
+B3-6B 动态实参=stdlib.time.sleep 错误=X06-RUNTIME-002 调用区间=IrSpan { start: 75, end: 94 } IR=None 槽=None
+B3-6B 动态实参=stdlib.cli.split_terminator 错误=X06-RUNTIME-002 调用区间=IrSpan { start: 97, end: 113 } IR=Array { shape: Heterogeneous { elements: [Array { shape: Homogeneous { element: Scalar { name: "str" }, length: None } }, Array { shape: Homogeneous { element: Scalar { name: "str" }, length: None } }] } } 槽=ObjHandle
+B3-6B 动态实参=stdlib.fs.list_dir 错误=X06-RUNTIME-002 调用区间=IrSpan { start: 78, end: 94 } IR=Array { shape: Homogeneous { element: Scalar { name: "str" }, length: None } } 槽=ObjHandle
+B3-6B 动态实参=stdlib.fs.write_text 错误=X06-RUNTIME-002 调用区间=IrSpan { start: 79, end: 114 } IR=None 槽=None
+B3-6B 动态实参=stdlib.fs.remove 错误=X06-RUNTIME-002 调用区间=IrSpan { start: 82, end: 98 } IR=None 槽=None
+B3-6B 动态实参=stdlib.fs.rename 错误=X06-RUNTIME-002 调用区间=IrSpan { start: 75, end: 119 } IR=None 槽=None
+B3-6B 动态实参=stdlib.fs.metadata 错误=X06-RUNTIME-002 调用区间=IrSpan { start: 84, end: 100 } IR=DictTable { entries: [IrDictTypeEntry { key: "\0xiao-open-dict", value: Scalar { name: "int" } }] } 槽=ObjHandle
+B3-6B 动态实参=stdlib.env.get 错误=X06-RUNTIME-002 调用区间=IrSpan { start: 82, end: 98 } IR=Array { shape: Homogeneous { element: Scalar { name: "str" }, length: None } } 槽=ObjHandle
+B3-6B 动态实参=stdlib.env.set 错误=X06-RUNTIME-002 调用区间=IrSpan { start: 71, end: 103 } IR=None 槽=None
+B3-6B 动态实参=stdlib.env.unset 错误=X06-RUNTIME-002 调用区间=IrSpan { start: 84, end: 100 } IR=Scalar { name: "bool" } 槽=Bool
+B3-6B 动态实参=stdlib.log.write 错误=X06-RUNTIME-002 调用区间=IrSpan { start: 78, end: 113 } IR=None 槽=None
+B3-6B shared_mut 同 Runtime 来源=18446744073709551615 目标=18446744073709551615 调用区间=IrSpan { start: 257, end: 283 } 跨 Runtime=X06-LIFETIME-008
+B3-6B 编号拒绝=64 验证=X09-BYTECODE-002 VM=X07-FATAL-006 输出=0 加载=0
+B3-6B 编号拒绝=100 验证=X09-BYTECODE-002 VM=X07-FATAL-006 输出=0 加载=0
+B3-6B 样本=mixed 宽度=Leb128 源码=33fdeebf5d6fde0d3588e6c00380e627e2d98df0b3faaf55cecc2a9f66c6cb74 IR=ded47cbffeedc2bcabeb03f9ca600a68865cee2e3c4feb9d03a9ca53c91e2641 TAC=eaecb01b6578ea39ef4eaec046e6d6d126843024b4f2d9853dc1266260863344 往返=eaecb01b6578ea39ef4eaec046e6d6d126843024b4f2d9853dc1266260863344
+B3-6B 样本=mixed 宽度=FixedU16 源码=33fdeebf5d6fde0d3588e6c00380e627e2d98df0b3faaf55cecc2a9f66c6cb74 IR=ded47cbffeedc2bcabeb03f9ca600a68865cee2e3c4feb9d03a9ca53c91e2641 TAC=38255b64ef73719d227a778c885eb70308f98300fe9a33568874133406f92ac1 往返=38255b64ef73719d227a778c885eb70308f98300fe9a33568874133406f92ac1
+test carrier_types_ir_tac ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 11.61s
+

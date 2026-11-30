@@ -1,5 +1,8 @@
 # B3-6 驱动集成测试
 
-工程期为 20O-B3-6B。本目录由集成测试入口加载，验证六模块调用类型、IR 所有权和两种宽度的生产 TAC。
-`types_ir_tac.rs` 复用 A 批导出清单。[20o_b3_carrier.rs](../20o_b3_carrier.rs)
-[B3-6B 回执](../../../../../../docs/DevDocs/assets/20o-b3/entry-20261130-b3-6/README-B.md)
+工程期为 20O-B3-6B 和 20O-B3-6C。本目录提供六模块集成测试。
+`types_ir_tac.rs` 复用 A 批导出清单，验证调用类型、IR 所有权和生产 TAC。
+`replays.rs` 核对源码 VM、缓存和删源回放。`native.rs` 使用同一组夹具执行原生 O0/O3 和产品验证。
+[集成测试入口](../20o_b3_carrier.rs) ·
+[B3-6B 回执](../../../../../../docs/DevDocs/assets/20o-b3/entry-20261130-b3-6/README-B.md) ·
+[B3-6C 回执](../../../../../../docs/DevDocs/assets/20o-b3/entry-20261130-b3-6/README-C.md)
