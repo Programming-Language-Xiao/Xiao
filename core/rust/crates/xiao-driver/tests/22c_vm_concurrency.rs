@@ -558,7 +558,7 @@ fn cmath_xar_executes_after_source_removal() {
 #[test]
 fn queued_task_cancel_never_runs_body_and_wait_is_027() {
     let source =
-        r#"from std.concurrent import current_runtime, shared_mut, spawn, pool_create, submit, wait, cancel, lock, lock_read, lock_write
+        r#"from std.concurrent import current_runtime, shared_mut, spawn, join, pool_create, submit, wait, cancel, lock, lock_read, lock_write
 def read_flag(shared_mut<int> flag) -> int
     guard = lock(flag)
     return lock_read(guard)
@@ -592,6 +592,8 @@ try
     wait(second)
 finally
     write_flag(ready, 1)
+wait(first)
+join(release)
 "#
         .to_owned();
     let request = DriverRequest::new(FrontendRequest::from_text(source.clone()));

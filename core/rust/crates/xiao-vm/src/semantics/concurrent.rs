@@ -718,8 +718,12 @@ fn release_arguments(
             .position(|candidate| candidate == value)
             .filter(|index| *index < completed)
         {
-            drop(copies[index].take());
-            released(*value);
+            // 副本可能已被另一条失败或取消路径取走；只有真正持有副本才算一次释放，
+            // 否则重复上报会让事件顺序偏离 IR 的 cleanup_order。
+            if let Some(copy) = copies[index].take() {
+                drop(copy);
+                released(*value);
+            }
         }
     }
 }
