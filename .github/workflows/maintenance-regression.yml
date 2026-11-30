@@ -587,6 +587,17 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          export XIAO_TARGET_TRIPLE="$(rustc -vV | sed -n 's/^host: //p')"
+          test -n "$XIAO_TARGET_TRIPLE"
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            export XIAO_RUNTIME_LIBRARY="$PWD/core/rust/target/release/xiao_runtime.lib"
+            export XIAO_FIXED_RUNTIME_LIBRARY="$PWD/core/rust/target/fixed/release/xiao_runtime.lib"
+          else
+            export XIAO_RUNTIME_LIBRARY="$PWD/core/rust/target/release/libxiao_runtime.a"
+            export XIAO_FIXED_RUNTIME_LIBRARY="$PWD/core/rust/target/fixed/release/libxiao_runtime.a"
+          fi
+          test -f "$XIAO_RUNTIME_LIBRARY"
+          test -f "$XIAO_FIXED_RUNTIME_LIBRARY"
           export XIAO_B3_6A_CARRIER_TASK="$RUNNER_TEMP/b3-6-native-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
           mkdir -p "$XIAO_B3_6A_CARRIER_TASK"
           cargo test --manifest-path core/rust/Cargo.toml -p xiao-driver --test 20o_b3_carrier -- --ignored carrier_native_matches_vm --exact --nocapture
