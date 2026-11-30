@@ -1,0 +1,27 @@
+   Compiling xiao-driver v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-driver)
+    Finished `test` profile [optimized] target(s) in 12.79s
+     Running tests\20o_b3_carrier.rs (D:\project\Xiao\Xiao\target\b3-6d-73e7e84e\cargo\debug\deps\20o_b3_carrier-980b8c48b216d6ac.exe)
+
+thread 'carrier_capabilities_and_run_control' (61656) panicked at crates\xiao-driver\tests\20o_b3_carrier\replays.rs:271:5:
+隔离子进程退出 Some(101)
+
+running 1 test
+test carrier_capabilities_and_run_control ... FAILED
+
+failures:
+
+failures:
+    carrier_capabilities_and_run_control
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.21s
+
+
+
+thread 'carrier_capabilities_and_run_control' (60116) panicked at crates\xiao-driver\tests\20o_b3_carrier\control_native.rs:163:9:
+assertion `left == right` failed: Output { status: ExitStatus(ExitStatus(0)), stdout: "snapshot=[host]\nempty=[]\nupdated=[local]\ntrue\nfalse\n", stderr: "" }
+  left: Some(0)
+ right: Some(2)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+error: test failed, to rerun pass `-p xiao-driver --test 20o_b3_carrier`

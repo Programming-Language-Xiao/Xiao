@@ -33,6 +33,21 @@ mod replays;
 #[path = "20o_b3_carrier/native.rs"]
 mod carrier_native;
 
+#[path = "20o_b3_carrier/run_control.rs"]
+/// 六模块的能力、运行控制与宿主提交验收。
+mod run_control;
+
+/// 验证六模块的能力、执行中断和宿主提交边界。
+#[test]
+fn carrier_capabilities_and_run_control() {
+    replays::isolated_with_evidence(
+        "carrier_capabilities_and_run_control",
+        "B3-6D",
+        "XIAO_B3_6D_EVIDENCE",
+        run_control::check,
+    );
+}
+
 /// 使用真实工具链构建两档，并用产品验证器核对 Runtime 组件。
 #[test]
 #[ignore = "需要指定目标、LLVM 工具链及两份发布 Runtime"]

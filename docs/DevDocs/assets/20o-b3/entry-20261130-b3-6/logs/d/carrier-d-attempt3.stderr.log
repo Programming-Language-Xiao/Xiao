@@ -1,0 +1,25 @@
+   Compiling xiao-driver v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-driver)
+    Finished `test` profile [optimized] target(s) in 9.58s
+     Running tests\20o_b3_carrier.rs (D:\project\Xiao\Xiao\target\b3-6d-73e7e84e\cargo\debug\deps\20o_b3_carrier-980b8c48b216d6ac.exe)
+
+thread 'carrier_capabilities_and_run_control' (61608) panicked at crates\xiao-driver\tests\20o_b3_carrier\replays.rs:271:5:
+隔离子进程退出 Some(101)
+
+running 1 test
+test carrier_capabilities_and_run_control ... FAILED
+
+failures:
+
+failures:
+    carrier_capabilities_and_run_control
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 4 filtered out; finished in 1.09s
+
+
+
+thread 'carrier_capabilities_and_run_control' (65132) panicked at crates\xiao-driver\tests\20o_b3_carrier\run_control.rs:316:5:
+{"end":51,"start":38} std-time-utc_now utc_now("ms"): {"artifact":null,"cache":{"digest":"b3dbfe655c7b9b730ba3a1383b13aa69a010d7bf37ac2de6c7228c177358ae2e","object_kind":"xiaoc","reason":"artifact_verified","recompiled":false,"status":"hit","verified":true},"diagnostics":[],"events":[{"data":{"module":"x86_64-pc-windows-msvc"},"kind":"module_loaded"},{"data":{"depth":1,"function":""},"kind":"function_entered"},{"data":{"depth":1,"function":"","return_to":null},"kind":"stack_frame"},{"data":{"scope":0},"kind":"scope_entered"},{"data":{"depth":2,"function":""},"kind":"function_entered"},{"data":{"depth":2,"function":"","return_to":null},"kind":"stack_frame"},{"data":{"scope":0},"kind":"scope_entered"},{"data":{"exit":"normal","scope":0},"kind":"scope_exited"},{"data":{"depth":2,"function":""},"kind":"function_returned"},{"data":{"module":"stdlib.time"},"kind":"module_loaded"},{"data":{"depth":2,"function":"utc_now"},"kind":"function_entered"},{"data":{"depth":2,"function":"utc_now","return_to":3},"kind":"stack_frame"},{"data":{"scope":0},"kind":"scope_entered"},{"data":{"scope":1},"kind":"scope_entered"},{"data":{"exit":"unmatched_error","kind":"strong","scope":1,"value":1},"kind":"value_released"},{"data":{"scope":1},"kind":"handler_unmatched"},{"data":{"scope":0},"kind":"handler_unmatched"},{"data":{"depth":2,"function":"utc_now"},"kind":"function_returned"},{"data":{"scope":0},"kind":"handler_unmatched"},{"data":{"depth":1,"function":""},"kind":"function_returned"},{"data":{"code":"X06-RUNTIME-026","message_id":"runtime.capability_unavailable"},"kind":"error_raised"},{"data":{"call_save_count":0,"dropped_events":0,"instructions":20,"max_call_depth":2,"max_stack_depth":4,"releases":1,"spill_count":0,"stack_map_entries":0},"kind":"metrics"}],"exit_code":3,"exit_name":"runtime_error","metrics":{"call_save_count":0,"dropped_events":0,"instructions":20,"max_call_depth":2,"max_stack_depth":4,"peak_live_bytes":170,"releases":1,"spill_count":0,"stack_map_entries":0},"operation":"run_xiaoc","report":{"cause":null,"class":"recoverable","code":"X06-RUNTIME-026","context":{"capability":{"type":"text","value":"clock"}},"error_id":2,"location":{"end":61,"start":40},"message":"当前能力上下文不允许此外部操作","message_id":"runtime.capability_unavailable","params":{},"stack":[{"backend":{"bytecode_offset":6,"inline_depth":null,"native_address":null},"function":"utc_now","kind":"user","module":"stdlib.time","source":"\\\\?\\D:\\project\\Xiao\\Xiao\\stdlib\\time.xiao","span":{"end":61,"start":40}},{"backend":{"bytecode_offset":46,"inline_depth":null,"native_address":null},"function":"","kind":"user","module":"x86_64-pc-windows-msvc","source":"<unknown>","span":{"end":51,"start":38}}],"suppressed":[],"text":"当前能力上下文不允许此外部操作"},"request_id":"std-time-utc_now","type":"result","value":null}
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+error: test failed, to rerun pass `-p xiao-driver --test 20o_b3_carrier`

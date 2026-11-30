@@ -1,0 +1,29 @@
+   Compiling xiao-driver v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-driver)
+    Finished `test` profile [optimized] target(s) in 13.50s
+     Running tests\20o_b3_carrier.rs (D:\project\Xiao\Xiao\target\b3-6d-73e7e84e\cargo\debug\deps\20o_b3_carrier-980b8c48b216d6ac.exe)
+
+thread 'carrier_capabilities_and_run_control' (41224) panicked at crates\xiao-driver\tests\20o_b3_carrier\replays.rs:271:5:
+隔离子进程退出 Some(101)
+
+running 1 test
+test carrier_capabilities_and_run_control ... FAILED
+
+failures:
+
+failures:
+    carrier_capabilities_and_run_control
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.22s
+
+
+
+thread 'carrier_capabilities_and_run_control' (62060) panicked at crates\xiao-driver\tests\20o_b3_carrier\control_native.rs:109:9:
+write_text("demo/a.txt", "other", overwrite = false) 183..235: xiao-error class=recoverable code=FS_EXISTS message_id=runtime.fs_exists params={} span=63..102 exit_code=3
+error [FS_EXISTS]: 目标目录项已存在
+at bytes 63..102
+at stdlib.fs::write_text (User)
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+error: test failed, to rerun pass `-p xiao-driver --test 20o_b3_carrier`

@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "D:\project\Xiao\Xiao\target\b3-6d-73e7e84e\replay-native-c.py", line 41, in <module>
+    assert result.returncode == expected_exit, (name, result.stderr)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('log-std/fixed-o0', b'xiao-error class=recoverable code=LOG_TIMEOUT message_id=runtime.log_timeout params={} span=58..94 exit_code=3\nerror [LOG_TIMEOUT]: \xe6\x97\xa5\xe5\xbf\x97\xe6\x93\x8d\xe4\xbd\x9c\xe8\xb6\x85\xe8\xbf\x87\xe5\x8d\x95\xe8\xb0\x83\xe6\x97\xb6\xe9\x92\x9f\xe6\x9c\x9f\xe9\x99\x90\nat bytes 58..94\nat stdlib.log::write (User)\n')

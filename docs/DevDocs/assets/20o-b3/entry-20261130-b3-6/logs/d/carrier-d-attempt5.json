@@ -1,0 +1,44 @@
+{
+  "argv": [
+    "cargo",
+    "+1.96.0",
+    "test",
+    "--locked",
+    "-p",
+    "xiao-driver",
+    "--test",
+    "20o_b3_carrier",
+    "--",
+    "carrier_capabilities_and_run_control",
+    "--exact",
+    "--nocapture"
+  ],
+  "cwd": "D:\\project\\Xiao\\Xiao\\core\\rust",
+  "environment": {
+    "RUSTUP_TOOLCHAIN": "1.96.0",
+    "CARGO_TARGET_DIR": "D:\\project\\Xiao\\Xiao\\target\\b3-6d-73e7e84e\\cargo",
+    "CARGO_PROFILE_DEV_DEBUG": "0",
+    "CARGO_PROFILE_TEST_DEBUG": "0",
+    "CARGO_PROFILE_TEST_OPT_LEVEL": "1",
+    "CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER": "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.51.36231\\bin\\Hostx64\\x64\\link.exe",
+    "XIAO_HOME": "D:\\project\\Xiao\\Xiao\\target\\b3-6d-73e7e84e\\home",
+    "XIAO_STDLIB_ROOT": "D:\\project\\Xiao\\Xiao\\stdlib",
+    "XIAO_TARGET_TRIPLE": "x86_64-pc-windows-msvc",
+    "XIAO_B3_6D_EVIDENCE": "D:\\project\\Xiao\\Xiao\\target\\b3-6d-73e7e84e\\cases-attempt5"
+  },
+  "shell": "7.6.10",
+  "stdin": "",
+  "started_utc": "2026-11-30T10:22:34.0218102+00:00",
+  "elapsed_seconds": 72.174318,
+  "exit": 101,
+  "stdout": {
+    "path": "carrier-d-attempt5.stdout.log",
+    "bytes": 2039,
+    "sha256": "820dea81cd0ac44e4a6e62770e35b480856fa1b91abfd743a0760f20bd96d5d8"
+  },
+  "stderr": {
+    "path": "carrier-d-attempt5.stderr.log",
+    "bytes": 246774,
+    "sha256": "bfad33d54fdfad453d6415b700c1b31c9f0c779b24543f32d329c280e739e5d4"
+  }
+}

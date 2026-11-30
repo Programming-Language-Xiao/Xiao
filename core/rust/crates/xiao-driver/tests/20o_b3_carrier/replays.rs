@@ -222,11 +222,21 @@ pub(super) fn write_json(path: &Path, value: &Value) {
 
 /// 保留完整测试失败。指定证据目录时也保留每次成功的原件。
 pub(super) fn isolated(name: &str, check: impl FnOnce(&Path)) {
+    isolated_with_evidence(name, "B3-6C", "XIAO_B3_6C_EVIDENCE", check);
+}
+
+/// 通过独立 cwd 和缓存目录运行一个承载测试。
+pub(super) fn isolated_with_evidence(
+    name: &str,
+    stage: &str,
+    evidence_variable: &str,
+    check: impl FnOnce(&Path),
+) {
     if let Some(task) = std::env::var_os(TASK_ENV) {
         check(Path::new(&task));
         return;
     }
-    let evidence = std::env::var_os("XIAO_B3_6C_EVIDENCE");
+    let evidence = std::env::var_os(evidence_variable);
     let base = evidence
         .as_ref()
         .map_or_else(std::env::temp_dir, Into::into);
@@ -234,9 +244,11 @@ pub(super) fn isolated(name: &str, check: impl FnOnce(&Path)) {
         .duration_since(UNIX_EPOCH)
         .unwrap()
         .as_nanos();
-    let task = std::path::absolute(base)
-        .unwrap()
-        .join(format!("xiao-b3-6c-{}-{timestamp}", std::process::id()));
+    let task = std::path::absolute(base).unwrap().join(format!(
+        "xiao-{}-{}-{timestamp}",
+        stage.to_ascii_lowercase(),
+        std::process::id()
+    ));
     fs::create_dir_all(task.join("demo")).unwrap();
     fs::create_dir(task.join("home")).unwrap();
     let output = Command::new(std::env::current_exe().unwrap())
@@ -249,10 +261,10 @@ pub(super) fn isolated(name: &str, check: impl FnOnce(&Path)) {
         .output()
         .unwrap();
     let stdout = String::from_utf8(output.stdout).unwrap();
-    println!("B3-6C 任务目录 {}", task.display());
+    println!("{stage} 任务目录 {}", task.display());
     for line in stdout
         .lines()
-        .filter(|line| line.starts_with("B3-6C ") || line.starts_with("B3-6B "))
+        .filter(|line| line.starts_with(stage) || line.starts_with("B3-6B "))
     {
         println!("{line}");
     }

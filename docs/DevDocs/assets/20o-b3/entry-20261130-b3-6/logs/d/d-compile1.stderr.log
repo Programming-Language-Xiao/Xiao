@@ -1,0 +1,12 @@
+   Compiling xiao-driver v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-driver)
+warning: unused import: `Duration`
+  --> crates\xiao-driver\tests\20o_b3_carrier\control_native.rs:10:17
+   |
+10 | use std::time::{Duration, Instant};
+   |                 ^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `xiao-driver` (test "20o_b3_carrier") generated 1 warning (run `cargo fix --test "20o_b3_carrier" -p xiao-driver` to apply 1 suggestion)
+    Finished `test` profile [optimized] target(s) in 13.13s
+  Executable tests\20o_b3_carrier.rs (D:\project\Xiao\Xiao\target\b3-6d-73e7e84e\cargo\debug\deps\20o_b3_carrier-980b8c48b216d6ac.exe)
