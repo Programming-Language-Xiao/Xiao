@@ -1,0 +1,3 @@
+# 按原始字节保存命令输出，包括系统换行和 libtest 的末尾空行。
+*.log -text whitespace=cr-at-eol,-blank-at-eof
+*.json text eol=lf

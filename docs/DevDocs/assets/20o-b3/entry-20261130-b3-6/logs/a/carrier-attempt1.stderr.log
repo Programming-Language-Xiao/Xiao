@@ -1,0 +1,58 @@
+   Compiling xiao-driver v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-driver)
+error[E0382]: use of moved value: `tutorial.clock`
+   --> crates\xiao-driver\tests\20o_b3_carrier.rs:507:13
+    |
+485 |           let tutorial = Tutorial::load(case, module);
+    |                          ---------------------------- this reinitialization might get skipped
+...
+507 |               tutorial.clock.with_vm_clock(|| {
+    |  _____________^^^^^^^^^^^^^^_-
+508 | |                 assert_run(
+509 | |                     run_source(source, tutorial.options.clone()),
+510 | |                     &import,
+...   |
+513 | |                 );
+514 | |             });
+    | |______________- `tutorial.clock` moved due to this method call, in previous iteration of loop
+    |
+    = note: move occurs because `tutorial.clock` has type `TimeContext`, which does not implement the `Copy` trait
+
+error[E0507]: cannot move out of `tutorial.clock` which is behind a shared reference
+   --> crates\xiao-driver\tests\20o_b3_carrier.rs:592:5
+    |
+592 |       tutorial.clock.with_vm_clock(|| {
+    |  _____^^^^^^^^^^^^^^_-
+    | |     |
+    | |     move occurs because `tutorial.clock` has type `TimeContext`, which does not implement the `Copy` trait
+593 | |         assert_run(
+594 | |             run_source(&source, tutorial.options.clone()),
+595 | |             "混合导入",
+...   |
+599 | |         assert_run(replay(), "归档重放", golden.as_bytes(), &[identity]);
+600 | |     });
+    | |______- `tutorial.clock` moved due to this method call
+    |
+note: `TimeContext::with_vm_clock` takes ownership of the receiver `self`, which moves `tutorial.clock`
+   --> crates\xiao-runtime\src\time.rs:97:29
+    |
+ 97 |     pub fn with_vm_clock<T>(self, run: impl FnOnce() -> T) -> T {
+    |                             ^^^^
+
+error[E0507]: cannot move out of `tutorial.clock` which is behind a shared reference
+   --> crates\xiao-driver\tests\20o_b3_carrier.rs:647:5
+    |
+647 |       tutorial.clock.with_vm_clock(|| {
+    |  _____^^^^^^^^^^^^^^_-
+    | |     |
+    | |     move occurs because `tutorial.clock` has type `TimeContext`, which does not implement the `Copy` trait
+648 | |         assert_run(
+649 | |             replay(),
+650 | |             "恢复源码后重放原归档",
+...   |
+653 | |         );
+654 | |     });
+    | |______- `tutorial.clock` moved due to this method call
+
+Some errors have detailed explanations: E0382, E0507.
+For more information about an error, try `rustc --explain E0382`.
+error: could not compile `xiao-driver` (test "20o_b3_carrier") due to 3 previous errors

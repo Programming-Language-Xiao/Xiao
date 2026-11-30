@@ -1,0 +1,22 @@
+
+running 1 test
+B3-6A tutorial=std.time canonical=stdlib.time exports=4 stdout_bytes=80 exit=0
+B3-6A tutorial=stdlib.time canonical=stdlib.time exports=4 stdout_bytes=80 exit=0
+B3-6A mixed=stdlib.time vm_loads=1 archive_loads=1 requirements=1 app_removed=true exit=0
+B3-6A missing_loader=stdlib.time code=X06-RUNTIME-012 output=0 imports=0
+B3-6A reject=std.time code=X05-MODULE-004 exit=1 events=0
+B3-6A reject=stdlib.time code=X05-MODULE-004 exit=1 events=0
+B3-6A removed=stdlib.time carrier=cloned-ir code=X06-RUNTIME-012 exit=3 output=0 imports=0
+B3-6A removed=stdlib.time carrier=archive code=X17-XAR-008 exit=2 preflight=true
+B3-6A restored=stdlib.time archive_loads=1 exit=0
+B3-6A removed=std.time.utc_now carrier=llvm canonical=stdlib.time.utc_now reason=Unsupported span=0..40
+B3-6A reject=std.time.utc_now code=X05-MODULE-005 exit=1 events=0
+test carrier_imports_exports_and_isolation ... FAILED
+
+failures:
+
+failures:
+    carrier_imports_exports_and_isolation
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.36s
+

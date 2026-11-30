@@ -1,0 +1,32 @@
+{
+  "argv": [
+    "cmd",
+    "/c",
+    "git",
+    "diff",
+    "--check"
+  ],
+  "cwd": "D:\\project\\Xiao\\Xiao",
+  "shell": "PowerShell 7.6.10",
+  "started_utc": "2026-11-30T07:16:08.0626828+00:00",
+  "elapsed_seconds": 26.4999007,
+  "exit": 2,
+  "environment": {
+    "CARGO_TARGET_DIR": "D:\\project\\Xiao\\Xiao\\target\\b3-6a-897584df\\cargo",
+    "CARGO_PROFILE_TEST_OPT_LEVEL": "1",
+    "CARGO_PROFILE_TEST_DEBUG": "0",
+    "CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER": "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.51.36231\\bin\\Hostx64\\x64\\link.exe",
+    "XIAO_HOME": "D:\\project\\Xiao\\Xiao\\target\\b3-6a-897584df\\xiao",
+    "XIAO_RUST_DOC_ADAPTER": null
+  },
+  "stdout": {
+    "path": "diff-check-candidate.stdout.log",
+    "bytes": 1502,
+    "sha256": "0d07ee0d0837c48a37fcb51065193b1d984649da940195bde0fc31103f00588b"
+  },
+  "stderr": {
+    "path": "diff-check-candidate.stderr.log",
+    "bytes": 322603,
+    "sha256": "f9f6dd55ef0f896bd819553295d101cb8980a98f39e91b3d1f0c962c8e804f96"
+  }
+}

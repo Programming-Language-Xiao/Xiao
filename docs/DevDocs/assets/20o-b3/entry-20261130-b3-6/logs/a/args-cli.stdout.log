@@ -1,0 +1,16 @@
+
+running 7 tests
+B3-2-VM module=args alias=std exact=true
+B3-2-VM module=args alias=stdlib exact=true
+B3-2-VM module=cli alias=std exact=true
+test cli_checks_static_and_dynamic_argument_types ... ok
+test args_snapshot_is_shared_with_children_and_scoped_to_one_run ... ok
+test protocol_rejects_invalid_and_oversized_arguments_without_echoing_them ... ok
+B3-2-VM module=cli alias=stdlib exact=true
+test both_import_paths_match_the_vm_tutorials ... ok
+test cli_limits_count_and_utf8_bytes_before_grouping ... ok
+test cli_returns_two_fresh_groups_and_keeps_nul ... ok
+test protocol_replays_frozen_args_from_all_three_entries ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.18s
+

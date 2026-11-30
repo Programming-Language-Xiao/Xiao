@@ -1,0 +1,28 @@
+   Compiling xiao-driver v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-driver)
+error[E0599]: no method named `unwrap` found for struct `DriverRequest` in the current scope
+   --> crates\xiao-driver\tests\20o_b3_carrier.rs:612:10
+    |
+608 |       let driver = DriverRequest::new(frontend)
+    |  __________________-
+609 | |         .with_capabilities(tutorial.options.capabilities)
+    | |          ------------------------------------------------ method `unwrap` is available on `std::result::Result<DriverRequest, CapabilityMaskError>`
+610 | |         .unwrap()
+611 | |         .with_event_capacity(EVENT_CAPACITY)
+612 | |         .unwrap();
+    | |         -^^^^^^ method not found in `DriverRequest`
+    | |_________|
+    |
+    |
+help: some of the expressions' fields have a method of the same name
+    |
+612 |         .arguments_snapshot.unwrap();
+    |          +++++++++++++++++++
+612 |         .frontend.source_path.unwrap();
+    |          +++++++++++++++++++++
+612 |         .module_name.unwrap();
+    |          ++++++++++++
+612 |         .source_name.unwrap();
+    |          ++++++++++++
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `xiao-driver` (test "20o_b3_carrier") due to 1 previous error
