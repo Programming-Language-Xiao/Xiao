@@ -59,6 +59,20 @@ write_log(target = "stdout", message = "六模块", level = "info")
 if values[0] == "error"
     sleep(-1, "ms")
 "#;
+/// 六模块值经 `spawn`/`join` 往返后由 VM、O0 与 O3 共同对照。
+const MIXED_CONCURRENCY: &str = r#"from std.time import format_utc
+from std.concurrent import current_runtime, spawn, join
+
+def stamp(int unix_time) -> str
+    return format_utc(unix_time, "ms")
+
+def run() -> str
+    rt = current_runtime()
+    worker = spawn(rt, stamp, 0)
+    return join(worker)
+
+print(run())
+"#;
 /// 混合归档的冻结能力要求。
 const MIXED_MASK: u64 = 0xA7;
 /// 混合样本带入的环境键。
@@ -78,6 +92,8 @@ pub(super) struct Case {
     pub(super) clock: (i64, u64),
     /// 规范模块加载顺序。
     pub(super) imports: Vec<String>,
+    /// 是否进入原生 O0/O3 对照；原生后端拒绝含并发调用的程序。
+    pub(super) native: bool,
 }
 
 impl Case {
@@ -170,6 +186,26 @@ fn mixed_inputs(argument: &str, environment: &str) -> (RunOptions, Vec<u8>) {
     (options, golden.into_bytes())
 }
 
+/// 六模块结果值经并发边界往返的同源夹具。
+pub(super) fn mixed_concurrency_case() -> Case {
+    let (mut options, _) = mixed_inputs("first", "外部");
+    // 该程序只用到 stdout；归档静态需求必须与请求掩码一致。
+    options.capabilities = 0x20;
+    Case {
+        name: "mixed-concurrency".into(),
+        source: MIXED_CONCURRENCY.into(),
+        golden: b"1970-01-01T00:00:00.000Z
+"
+        .to_vec(),
+        options,
+        clock: (0, 0),
+        // 子 VM 再次加载 time 模块，加载序列因此出现两次。
+        imports: vec!["stdlib.time".into(), "stdlib.time".into()],
+        // 原生后端目前拒绝含并发调用的程序，组合样本只在 VM 侧验证。
+        native: false,
+    }
+}
+
 /// 混合应用的同源夹具。
 pub(super) fn mixed_case() -> Case {
     let (options, golden) = mixed_inputs("first", "外部");
@@ -183,6 +219,7 @@ pub(super) fn mixed_case() -> Case {
             .iter()
             .map(|(name, _)| format!("stdlib.{name}"))
             .collect(),
+        native: true,
     }
 }
 
@@ -192,7 +229,7 @@ pub(super) fn cases() -> Vec<Case> {
         "../../../../../../docs/DevDocs/assets/20o-b3/entry-20261124-b3-0e/tutorials.json"
     ))
     .unwrap();
-    let mut cases = vec![mixed_case()];
+    let mut cases = vec![mixed_case(), mixed_concurrency_case()];
     for &(module, _) in MODULES {
         let tutorial = Tutorial::load(&manifest["cases"][module], module);
         let mut imports = vec![format!("stdlib.{module}")];
@@ -209,6 +246,7 @@ pub(super) fn cases() -> Vec<Case> {
                 options: tutorial.options.clone(),
                 clock: tutorial.clock,
                 imports: imports.clone(),
+                native: true,
             });
         }
     }
@@ -528,6 +566,8 @@ fn build(path: &Path, source: &Path, case: &Case) -> (xiao_xar::XarArchive, Dige
     assert_eq!(index.runtime_abi_max, index.runtime_abi_min);
     let mut imports = case.imports.clone();
     imports.sort();
+    // 归档索引记录模块集合；子 VM 的重复加载不计入。
+    imports.dedup();
     assert_eq!(index.stdlib_modules, imports);
     assert_eq!(index.entry, "entry.xiaoc");
     assert_eq!(index.entries.len(), 1);

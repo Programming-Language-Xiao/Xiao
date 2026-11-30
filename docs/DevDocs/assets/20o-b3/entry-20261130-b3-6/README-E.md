@@ -132,3 +132,14 @@ cargo +1.96.0 test --locked --manifest-path core/rust/Cargo.toml -p xiao-driver 
 | 并发组合后端 | 六模块组合的值矩阵是生产 VM 结果。22D 的原生 O0/O3 差分覆盖既有并发语义，六模块组合的同源原生对照待单独取证。 |
 | 22E 已登记差异 | 两端复跑均观察到取消进入首个 `finally` 时主诊断为 027，VM 多一层 suppressed 027。既有 22E 回执已登记这一差异。[22E 发布边界](../../../22e-standard-library-and-release.md) |
 | B3-7 验证输入 | 交付 28 / 1.1 / ABI 1.20 / 接口 1 的候选身份、C 批兼容和缓存矩阵、六模块冻结夹具、两端并发值、B1 20/18/28、本次 CI 与缺口。六份正式教程的独立 CI、六模块全量资源和性能、registry `planned` 的验证范围升级和 B4 交接由 B3-7 收齐。F10 使用固定历史身份作交接引用。[C 批回执](README-C.md) · [B3-6 规划](../../../20o-b3-6-carrier-plan.md) · [B3-7 总规划](../../../20o-b3-host-libraries-plan.md) |
+
+## 收口补证（2026-12-01）
+
+维护回归 `46474359633` attempt 1（提交 `17e6a004`）六个作业全部成功，补上此前三项缺证中的前两项：
+
+- 三平台维护作业各跑五个非 ignored 载体入口与原生载体入口；macOS 的 `carrier_concurrency_value_boundaries` 已在 CI 通过。
+- 原生载体入口固定 `XIAO_B3_6C_EVIDENCE` 基目录并上传 `b3-6-carrier-native-<平台>-46474359633-1`（Linux 42,318,967 字节、Windows 23,394,856 字节、macOS 18,302,020 字节），macOS 的 Mach-O 原件与 `verification.json` 可独立复核。
+- 新增同源组合样本 `mixed-concurrency`：六模块的 `str` 结果值经 `spawn`/`join` 往返，VM 与 `carrier_replays_xiaoc_and_xar` 逐字节对照。
+- **原生侧仍未覆盖该组合**：LLVM 原生计划对含并发调用的模块返回 `Unsupported { feature: "模块体并发暂不支持" }`（`native_concurrency.rs`），属既有能力边界。`Case` 增加 `native` 标记，组合样本只进 VM；原生入口将跳过名单写入 `native-skipped.json`。此项保留为受限交接，不计作通过。
+
+接入过程中的四次首败保留在维护回归 `46436248329`、`46443073941`、`46459586692`、`46465496795`：平台步骤变量未进 `GITHUB_ENV`、MSYS tar 冒号、内部任务变量误用、macOS 作业 40 分钟超时。最终超时提高到 60 分钟。

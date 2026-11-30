@@ -234,6 +234,7 @@ impl Sample {
             options: options(mask),
             clock: (0, 0),
             imports: vec![],
+            native: false,
         };
         Self {
             case,

@@ -341,7 +341,17 @@ pub(super) fn check(root: &Path) {
     };
     let release = toolchain("XIAO_RUNTIME_LIBRARY");
     let fixed = toolchain("XIAO_FIXED_RUNTIME_LIBRARY");
+    let mut skipped = Vec::new();
     for case in cases() {
+        if !case.native {
+            skipped.push(case.name.clone());
+            continue;
+        }
         check_case(root, &case, &target, &release, &fixed);
     }
+    fs::write(
+        root.join("native-skipped.json"),
+        serde_json::to_vec_pretty(&json!({ "skipped": skipped })).unwrap(),
+    )
+    .unwrap();
 }
