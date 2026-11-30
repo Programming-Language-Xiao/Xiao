@@ -1,0 +1,37 @@
+   Compiling xiao-driver v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-driver)
+    Finished `test` profile [optimized] target(s) in 17.71s
+     Running tests\20o_b3_carrier.rs (D:\project\Xiao\Xiao\target\b3-6d-73e7e84e\cargo\debug\deps\20o_b3_carrier-980b8c48b216d6ac.exe)
+
+thread 'carrier_concurrency_value_boundaries' (44100) panicked at crates\xiao-driver\tests\20o_b3_carrier\replays.rs:271:5:
+隔离子进程退出 Some(101)
+
+running 1 test
+B3-6E std/first: spawn/join submit/wait shared_clock=true isolated_inputs=true log_deliveries=1024 quota=LOG_LIMIT_EXCEEDED
+B3-6E std/second: spawn/join submit/wait shared_clock=true isolated_inputs=true log_deliveries=1024 quota=LOG_LIMIT_EXCEEDED
+test carrier_concurrency_value_boundaries ... FAILED
+
+failures:
+
+failures:
+    carrier_concurrency_value_boundaries
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 6 filtered out; finished in 4.07s
+
+
+
+thread 'carrier_concurrency_value_boundaries' (51804) panicked at crates\xiao-driver\tests\20o_b3_carrier\concurrency.rs:251:5:
+from std.concurrent import current_runtime, runtime_create, spawn, join, pool_create, submit, wait, shared_mut
+from std.cli import split_terminator
+def worker([[str]] value) -> none
+    print("worker")
+
+rt = runtime_create()
+job = spawn(rt, worker, split_terminator(["head", "--", "tail"]))
+join(job)
+print("parent-after")
+
+FrontendError { diagnostics: [Diagnostic { code: "X04-PARSE-005", message_id: "x04.parse.invalid_array_element_type", params: {}, severity: Error, span: Some(SourceSpan { start: 159, end: 160 }), message: "本批数组注解不支持嵌套数组或集合元素类型" }] }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+error: test failed, to rerun pass `-p xiao-driver --test 20o_b3_carrier`

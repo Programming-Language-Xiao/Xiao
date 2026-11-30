@@ -1,0 +1,53 @@
+
+running 1 test
+test carrier_capabilities_and_run_control has been running for over 60 seconds
+B3-6D 任务目录 D:\project\Xiao\Xiao\target\b3-6e\windows-control\xiao-b3-6d-56968-1796046309281935100
+B3-6D 原生 O0 log-cancel exit=2 X09-DRIVER-001 日志字节=7 耗时=45.8372ms
+B3-6D 原生 O0 log-run-deadline exit=2 X09-DRIVER-002 日志字节=0 耗时=2.0221338s
+B3-6D 原生 O0 log-operation-deadline exit=3 LOG_TIMEOUT 日志字节=7 耗时=10.0569534s
+B3-6D C 批原生 O0 摘要和宿主回执已对账
+B3-6D 原生 O3 log-cancel exit=2 X09-DRIVER-001 日志字节=7 耗时=51.4612ms
+B3-6D 原生 O3 log-run-deadline exit=2 X09-DRIVER-002 日志字节=0 耗时=2.022734s
+B3-6D 原生 O3 log-operation-deadline exit=3 LOG_TIMEOUT 日志字节=7 耗时=10.0550854s
+B3-6D C 批原生 O3 摘要和宿主回执已对账
+B3-6D C 批混合归档 0xA7 通过，逐位撤销与 0x7F 均在入口前拒绝
+B3-6D std-time-utc_now mask=0x02 三载体已对账
+B3-6D std-time-monotonic mask=0x02 三载体已对账
+B3-6D std-time-format_utc mask=0x00 三载体已对账
+B3-6D std-time-sleep mask=0x02 三载体已对账
+B3-6D std-args-program_name mask=0x04 三载体已对账
+B3-6D std-args-argv mask=0x04 三载体已对账
+B3-6D std-cli-split_terminator mask=0x00 三载体已对账
+B3-6D std-fs-write_text mask=0x01 三载体已对账
+B3-6D std-fs-list_dir mask=0x01 三载体已对账
+B3-6D std-fs-remove mask=0x01 三载体已对账
+B3-6D std-fs-rename mask=0x01 三载体已对账
+B3-6D std-fs-metadata mask=0x01 三载体已对账
+B3-6D std-env-get mask=0x80 三载体已对账
+B3-6D std-env-set mask=0x80 三载体已对账
+B3-6D std-env-unset mask=0x80 三载体已对账
+B3-6D std-log-write mask=0x22 三载体已对账
+B3-6D stdlib-time-utc_now mask=0x02 三载体已对账
+B3-6D stdlib-time-monotonic mask=0x02 三载体已对账
+B3-6D stdlib-time-format_utc mask=0x00 三载体已对账
+B3-6D stdlib-time-sleep mask=0x02 三载体已对账
+B3-6D stdlib-args-program_name mask=0x04 三载体已对账
+B3-6D stdlib-args-argv mask=0x04 三载体已对账
+B3-6D stdlib-cli-split_terminator mask=0x00 三载体已对账
+B3-6D stdlib-fs-write_text mask=0x01 三载体已对账
+B3-6D stdlib-fs-list_dir mask=0x01 三载体已对账
+B3-6D stdlib-fs-remove mask=0x01 三载体已对账
+B3-6D stdlib-fs-rename mask=0x01 三载体已对账
+B3-6D stdlib-fs-metadata mask=0x01 三载体已对账
+B3-6D stdlib-env-get mask=0x80 三载体已对账
+B3-6D stdlib-env-set mask=0x80 三载体已对账
+B3-6D stdlib-env-unset mask=0x80 三载体已对账
+B3-6D stdlib-log-write mask=0x22 三载体已对账
+B3-6D 已核对双缺位、未知位、启动截止、拒绝阶段和无授权位入口的负例
+B3-6D 运行取消优先、到期与归档 VM 的 finally/释放已对账
+B3-6D 独立任务取消 027，三载体退出 3，排队任务副作用为零
+B3-6D 已核对原子写入、环境快照、日志短写及十秒文件操作期限
+test carrier_capabilities_and_run_control ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 106.59s
+

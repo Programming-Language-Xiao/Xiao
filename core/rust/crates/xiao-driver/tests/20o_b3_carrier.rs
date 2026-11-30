@@ -37,6 +37,21 @@ mod carrier_native;
 /// 六模块的能力、运行控制与宿主提交验收。
 mod run_control;
 
+/// 六模块结果的并发值、运行快照与边界清理验收。
+#[path = "20o_b3_carrier/concurrency.rs"]
+mod concurrency;
+
+/// 验证公开模块结果在既有并发边界的通过和拒绝行为。
+#[test]
+fn carrier_concurrency_value_boundaries() {
+    replays::isolated_with_evidence(
+        "carrier_concurrency_value_boundaries",
+        "B3-6E",
+        "XIAO_B3_6E_EVIDENCE",
+        concurrency::check,
+    );
+}
+
 /// 验证六模块的能力、执行中断和宿主提交边界。
 #[test]
 fn carrier_capabilities_and_run_control() {

@@ -1,0 +1,50 @@
+{
+  "argv": [
+    "cargo",
+    "+1.96.0",
+    "test",
+    "--locked",
+    "-p",
+    "xiao-driver",
+    "--test",
+    "20o_b3_carrier",
+    "--",
+    "carrier_concurrency_value_boundaries",
+    "--exact",
+    "--nocapture"
+  ],
+  "cwd": "/mnt/d/project/Xiao/Xiao/core/rust",
+  "started_utc": "2026-11-30T13:43:09.152992+00:00",
+  "elapsed_seconds": 39.508849870000006,
+  "exit": 0,
+  "stdout": {
+    "path": "carrier-e.stdout.log",
+    "bytes": 1293,
+    "sha256": "bd6cea162832088909526a578e0042ecec4901b07ec918f5d5dc3b56faa8849a"
+  },
+  "stderr": {
+    "path": "carrier-e.stderr.log",
+    "bytes": 188,
+    "sha256": "3ff65ec39b53867152a2bda90e646f34961a325446bf5e5ef2e0d3b3a226e2bd"
+  },
+  "environment": {
+    "XIAO_B3_6C_EVIDENCE": "/home/xiaoczx/.cache/xiao-b3-6e/replays",
+    "XIAO_B3_6D_EVIDENCE": "/home/xiaoczx/.cache/xiao-b3-6e/control",
+    "XIAO_LLVM_AS": "/usr/lib/llvm-21/bin/llvm-as",
+    "XIAO_CLANG": "/usr/lib/llvm-21/bin/clang",
+    "XIAO_TARGET_TRIPLE": "x86_64-unknown-linux-gnu",
+    "CARGO_TARGET_DIR": "/home/xiaoczx/.cache/xiao-b3-6c-541e1cfc/cargo",
+    "XIAO_B3_6D_ARCHIVE": "/mnt/d/project/Xiao/Xiao/target/b3-6d-73e7e84e/sealed-c/linux/mixed/main.xar",
+    "CARGO_PROFILE_TEST_OPT_LEVEL": "1",
+    "CARGO_PROFILE_DEV_DEBUG": "0",
+    "XIAO_HOME": "/home/xiaoczx/.cache/xiao-b3-6e/home",
+    "XIAO_B3_6E_EVIDENCE": "/home/xiaoczx/.cache/xiao-b3-6e/concurrency",
+    "RUSTUP_TOOLCHAIN": "1.96.0",
+    "CARGO_PROFILE_TEST_DEBUG": "0",
+    "B3_6E_LOGS": "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/20o-b3/entry-20261130-b3-6/logs/e/linux",
+    "XIAO_LLC": "/usr/lib/llvm-21/bin/llc",
+    "XIAO_STDLIB_ROOT": "/mnt/d/project/Xiao/Xiao/stdlib",
+    "XIAO_FIXED_RUNTIME_LIBRARY": "/home/xiaoczx/.cache/xiao-b3-6c-541e1cfc/runtime-fixed/x86_64-unknown-linux-gnu/release/libxiao_runtime.a",
+    "XIAO_RUNTIME_LIBRARY": "/home/xiaoczx/.cache/xiao-b3-6c-541e1cfc/runtime/x86_64-unknown-linux-gnu/release/libxiao_runtime.a"
+  }
+}

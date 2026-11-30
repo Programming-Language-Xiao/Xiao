@@ -1,0 +1,20 @@
+
+running 15 tests
+test aliases_share_thread_and_task_consumption_state ... ok
+test cancel_does_not_consume_a_handle ... ok
+test concurrency_type_contract_emits_handle_and_send_diagnostics ... ok
+test concurrency_consumption_is_scoped_and_reassignment_resets_it ... ok
+test consumed_handle_and_boundary_limit_are_rejected ... ok
+test concurrent_source_reaches_ir_facts_and_cancellation_checks ... ok
+test lock_wait_is_lowered_and_lock_guard_escape_is_rejected ... ok
+test raise_error_exit_and_unreachable_type_checks_are_isolated ... ok
+test concurrency_consumption_flows_out_of_control_flow_scopes ... ok
+test concurrency_consumption_merges_return_break_and_continue_exits ... ok
+test parameterized_spawn_checks_mixed_boundary_types ... ok
+test shared_operations_consume_sources_and_check_capabilities ... ok
+test shared_mut_cross_runtime_is_rejected_by_lifetime_lowering ... ok
+test submit_uses_pool_owner_runtime_and_wait_lowering ... ok
+test unreachable_concurrency_calls_do_not_emit_ir_facts ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.44s
+

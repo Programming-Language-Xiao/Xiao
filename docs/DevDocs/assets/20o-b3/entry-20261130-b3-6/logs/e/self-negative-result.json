@@ -1,0 +1,112 @@
+{
+  "audit_self_test": [
+    {
+      "after_sha256": "888e2d8f80989f5e2661c62b9bc7e227731b737c364cbb9373825ce0d0ab6d3f",
+      "before_sha256": "888e2d8f80989f5e2661c62b9bc7e227731b737c364cbb9373825ce0d0ab6d3f",
+      "case": "original-copy",
+      "exit": 0,
+      "expected_exit": 0,
+      "expected_rejection": "",
+      "stderr": ""
+    },
+    {
+      "after_sha256": "fa9b1ee8b7e54ae5cc782ebe6c7d42c34bc15306bb158f4f5f000d1c04966208",
+      "before_sha256": "fa9b1ee8b7e54ae5cc782ebe6c7d42c34bc15306bb158f4f5f000d1c04966208",
+      "case": "b1-contract-short",
+      "exit": 1,
+      "expected_exit": 1,
+      "expected_rejection": "B1 当期契约 20 个入口对账失败",
+      "stderr": "审计拒绝 B1 当期契约 20 个入口对账失败"
+    },
+    {
+      "after_sha256": "4e7cf73eb21a1c264374baf768f5100c696299b02dfced15d73ceff6fd4e6049",
+      "before_sha256": "4e7cf73eb21a1c264374baf768f5100c696299b02dfced15d73ceff6fd4e6049",
+      "case": "b1-guard-short",
+      "exit": 1,
+      "expected_exit": 1,
+      "expected_rejection": "B1 守卫场景缺失",
+      "stderr": "审计拒绝 B1 守卫场景缺失，须有 4 个实测与 24 个派生"
+    },
+    {
+      "after_sha256": "bd4ae8d2a234e5aa5048a2c05173a5aa507e659f66678f1310102eb7e1278b57",
+      "before_sha256": "bd4ae8d2a234e5aa5048a2c05173a5aa507e659f66678f1310102eb7e1278b57",
+      "case": "carrier-entry-short",
+      "exit": 1,
+      "expected_exit": 1,
+      "expected_rejection": "缺少入口或命令原件 linux/carrier-e",
+      "stderr": "审计拒绝 缺少入口或命令原件 linux/carrier-e"
+    },
+    {
+      "after_sha256": "2a561661bd729867ae21706e1f22e9d32953efdc88ebbf147069e59a6df48407",
+      "before_sha256": "2a561661bd729867ae21706e1f22e9d32953efdc88ebbf147069e59a6df48407",
+      "case": "ci-attempt-missing",
+      "exit": 1,
+      "expected_exit": 1,
+      "expected_rejection": "CI attempt 缺失",
+      "stderr": "审计拒绝 CI attempt 缺失或不符"
+    },
+    {
+      "after_sha256": "8f598d005a06ff7f1d1e7f5b3c83dd2ada8bc65fc613cc08f7e0727d8e27c1ac",
+      "before_sha256": "8f598d005a06ff7f1d1e7f5b3c83dd2ada8bc65fc613cc08f7e0727d8e27c1ac",
+      "case": "platform-overclaimed",
+      "exit": 1,
+      "expected_exit": 1,
+      "expected_rejection": "缺少平台证据却申报齐全",
+      "stderr": "审计拒绝 缺少平台证据却申报齐全"
+    },
+    {
+      "after_sha256": "2cdf2a8a6ce1b122930231067914d614555fd300ade4bbed4a7d558b5519c441",
+      "before_sha256": "2cdf2a8a6ce1b122930231067914d614555fd300ade4bbed4a7d558b5519c441",
+      "case": "version-replaced",
+      "exit": 1,
+      "expected_exit": 1,
+      "expected_rejection": "回执版本字段被替换",
+      "stderr": "审计拒绝 回执版本字段被替换"
+    },
+    {
+      "after_sha256": "98056dfe5bf76c55926e54d6e975f3cf9965f91df9eed0e5dd021ebcac201278",
+      "before_sha256": "98056dfe5bf76c55926e54d6e975f3cf9965f91df9eed0e5dd021ebcac201278",
+      "case": "false-closeout",
+      "exit": 1,
+      "expected_exit": 1,
+      "expected_rejection": "回执与固定入口或阶段状态不符",
+      "stderr": "审计拒绝 回执与固定入口或阶段状态不符"
+    },
+    {
+      "after_sha256": "0bcd5a9bc951abe62e5e29d6b04198442fe20daebc6aed305e7ecf9d75504375",
+      "before_sha256": "0bcd5a9bc951abe62e5e29d6b04198442fe20daebc6aed305e7ecf9d75504375",
+      "case": "ci-native-o3-missing",
+      "exit": 1,
+      "expected_exit": 1,
+      "expected_rejection": "CI macos 原生 O0/O3 逐件回执缺失",
+      "stderr": "审计拒绝 CI macos 原生 O0/O3 逐件回执缺失"
+    },
+    {
+      "after_sha256": "55b7d52739c81e1ee9f0199776adfd9e4c23c9f1ed9c3bf482160b8b583869a7",
+      "before_sha256": "55b7d52739c81e1ee9f0199776adfd9e4c23c9f1ed9c3bf482160b8b583869a7",
+      "case": "coff-map-rebound",
+      "exit": 1,
+      "expected_exit": 1,
+      "expected_rejection": "封存二进制/map 摘要不符",
+      "stderr": "审计拒绝 封存二进制/map 摘要不符"
+    },
+    {
+      "after_sha256": "f385367d6ac841589de1e0841e634978fe09d3e9cb0d70e18591c640c7d0e3a7",
+      "before_sha256": "f385367d6ac841589de1e0841e634978fe09d3e9cb0d70e18591c640c7d0e3a7",
+      "case": "concurrent-golden-replaced",
+      "exit": 1,
+      "expected_exit": 1,
+      "expected_rejection": "并发黄金或配额不符 linux/std/first",
+      "stderr": "审计拒绝 并发黄金或配额不符 linux/std/first"
+    },
+    {
+      "after_sha256": "e20dcf5fc8bc255c0329da64f8239d25bc5b182026bc25fc441725c1985e4783",
+      "before_sha256": "e20dcf5fc8bc255c0329da64f8239d25bc5b182026bc25fc441725c1985e4783",
+      "case": "first-failure-missing",
+      "exit": 1,
+      "expected_exit": 1,
+      "expected_rejection": "缺少入口或命令原件 windows/carrier-e-attempt1",
+      "stderr": "审计拒绝 缺少入口或命令原件 windows/carrier-e-attempt1"
+    }
+  ]
+}

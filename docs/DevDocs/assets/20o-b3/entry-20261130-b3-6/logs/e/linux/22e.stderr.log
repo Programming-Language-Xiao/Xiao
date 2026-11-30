@@ -1,0 +1,8 @@
+   Compiling xiao-driver v0.1.0 (/mnt/d/project/Xiao/Xiao/core/rust/crates/xiao-driver)
+    Finished `test` profile [optimized] target(s) in 6.17s
+     Running tests/22e_release.rs (/home/xiaoczx/.cache/xiao-b3-6c-541e1cfc/cargo/debug/deps/22e_release-007680488502adcf)
+
+thread 'public_native_concurrency_metadata_and_release_matrix' (2866) panicked at crates/xiao-driver/tests/22e_release.rs:444:67:
+XIAO_STRIP
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+error: test failed, to rerun pass `-p xiao-driver --test 22e_release`

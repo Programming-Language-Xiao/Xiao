@@ -1,0 +1,52 @@
+{
+  "argv": [
+    "cargo",
+    "+1.96.0",
+    "test",
+    "--locked",
+    "-p",
+    "xiao-driver",
+    "--test",
+    "22e_release",
+    "--",
+    "public_native_concurrency_metadata_and_release_matrix",
+    "--exact",
+    "--ignored",
+    "--nocapture"
+  ],
+  "cwd": "/mnt/d/project/Xiao/Xiao/core/rust",
+  "started_utc": "2026-11-30T13:50:27.251307+00:00",
+  "elapsed_seconds": 15.78887299500002,
+  "exit": 0,
+  "stdout": {
+    "path": "22e-retry.stdout.log",
+    "bytes": 483,
+    "sha256": "0fd61b4e3dc5309b4df84c70aaabcb6001518903b4bc6280ca4c89961f246727"
+  },
+  "stderr": {
+    "path": "22e-retry.stderr.log",
+    "bytes": 182,
+    "sha256": "6953cbb5d63721764210401e8e5e903b5876e1d3e239883f96e74f9d1467af75"
+  },
+  "environment": {
+    "XIAO_B3_6C_EVIDENCE": "/home/xiaoczx/.cache/xiao-b3-6e/replays",
+    "XIAO_B3_6D_EVIDENCE": "/home/xiaoczx/.cache/xiao-b3-6e/control",
+    "XIAO_LLVM_AS": "/usr/lib/llvm-21/bin/llvm-as",
+    "XIAO_CLANG": "/usr/lib/llvm-21/bin/clang",
+    "XIAO_TARGET_TRIPLE": "x86_64-unknown-linux-gnu",
+    "CARGO_TARGET_DIR": "/home/xiaoczx/.cache/xiao-b3-6c-541e1cfc/cargo",
+    "XIAO_B3_6D_ARCHIVE": "/mnt/d/project/Xiao/Xiao/target/b3-6d-73e7e84e/sealed-c/linux/mixed/main.xar",
+    "CARGO_PROFILE_TEST_OPT_LEVEL": "1",
+    "CARGO_PROFILE_DEV_DEBUG": "0",
+    "XIAO_HOME": "/home/xiaoczx/.cache/xiao-b3-6e/home",
+    "XIAO_B3_6E_EVIDENCE": "/home/xiaoczx/.cache/xiao-b3-6e/concurrency",
+    "RUSTUP_TOOLCHAIN": "1.96.0",
+    "CARGO_PROFILE_TEST_DEBUG": "0",
+    "B3_6E_LOGS": "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/20o-b3/entry-20261130-b3-6/logs/e/linux",
+    "XIAO_LLC": "/usr/lib/llvm-21/bin/llc",
+    "XIAO_STRIP": "/usr/lib/llvm-21/bin/llvm-strip",
+    "XIAO_STDLIB_ROOT": "/mnt/d/project/Xiao/Xiao/stdlib",
+    "XIAO_FIXED_RUNTIME_LIBRARY": "/home/xiaoczx/.cache/xiao-b3-6c-541e1cfc/runtime-fixed/x86_64-unknown-linux-gnu/release/libxiao_runtime.a",
+    "XIAO_RUNTIME_LIBRARY": "/home/xiaoczx/.cache/xiao-b3-6c-541e1cfc/runtime/x86_64-unknown-linux-gnu/release/libxiao_runtime.a"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "b3_6_passed": false,
+  "batch": "B3-6E",
+  "ci_attempt": 1,
+  "ci_run": 46419904872,
+  "entry": {
+    "base": "c5a87f282ff535ad7027e4db7bee653bb6098800",
+    "base_tree": "c4707f0f0cc89130ae9afced4443bf5bbb75542f",
+    "candidate_sha256": {
+      "core/rust/crates/xiao-driver/tests/20o_b3_carrier.rs": "ff483aa81242061f6a9cfe2cd038416e1135c804b8d8bb2eefce1792219b055a",
+      "core/rust/crates/xiao-driver/tests/20o_b3_carrier/concurrency.rs": "9ad8ab2bae97fbfa234adffaf7153b21305f0b9eb4dc924d4d42867125174f81"
+    },
+    "ci_tree": "f33b4d26c6086ab6013cb9be43a41c5e157fc64a"
+  },
+  "failed_doc_gates": [],
+  "handoff": [
+    "capability_preflight",
+    "dynamic_indirect_binding",
+    "macos_b3_6e"
+  ],
+  "platform_evidence": {
+    "linux": true,
+    "macos": false,
+    "windows": true
+  },
+  "versions": {
+    "abi_major": 1,
+    "abi_minor": 20,
+    "generator": 28,
+    "index_major": 1,
+    "index_minor": 1,
+    "stdlib_interface": 1
+  }
+}
