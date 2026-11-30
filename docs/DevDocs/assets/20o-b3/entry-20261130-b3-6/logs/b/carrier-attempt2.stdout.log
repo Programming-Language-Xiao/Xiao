@@ -1,0 +1,21 @@
+
+running 1 test
+B3-6B 导出=stdlib.time.utc_now 编号=Some(49) 效果=ReadsClock 能力=0x02 模块区间=IrSpan { start: 40, end: 61 }
+B3-6B 导出=stdlib.time.monotonic 编号=Some(50) 效果=ReadsClock 能力=0x02 模块区间=IrSpan { start: 105, end: 128 }
+B3-6B 导出=stdlib.time.format_utc 编号=Some(51) 效果=Allocates 能力=0x00 模块区间=IrSpan { start: 188, end: 223 }
+B3-6B 导出=stdlib.time.sleep 编号=Some(52) 效果=Sleeps 能力=0x02 模块区间=IrSpan { start: 271, end: 300 }
+B3-6B 样本=stdlib.time 宽度=Leb128 源码=c8138fce43a15b10c73021ffdd7cf6d998e475fbb83141556bb453ff6ff3e281 IR=3828c6a2ad4f9a26dfeba3f23f7578b82f01ea4c19dda6c483853cef097ab8e5 TAC=a411f861ce6e59e0e859f1290962ee268fc0ab5c3fe82473341d5aeefef9b457 往返=a411f861ce6e59e0e859f1290962ee268fc0ab5c3fe82473341d5aeefef9b457
+B3-6B 样本=stdlib.time 宽度=FixedU16 源码=c8138fce43a15b10c73021ffdd7cf6d998e475fbb83141556bb453ff6ff3e281 IR=3828c6a2ad4f9a26dfeba3f23f7578b82f01ea4c19dda6c483853cef097ab8e5 TAC=e69b6d67c878fb797c1ddfe5aaf4e59a08c3a52d995af027d43d1f0e0eaa6ccf 往返=e69b6d67c878fb797c1ddfe5aaf4e59a08c3a52d995af027d43d1f0e0eaa6ccf
+B3-6B 导出=stdlib.args.program_name 编号=Some(53) 效果=ReadsArguments 能力=0x04 模块区间=IrSpan { start: 37, end: 59 }
+B3-6B 导出=stdlib.args.argv 编号=Some(54) 效果=ReadsArguments 能力=0x04 模块区间=IrSpan { start: 92, end: 106 }
+B3-6B 样本=stdlib.args 宽度=Leb128 源码=5b2644f61ddce540a68130f3d0267d2dd54cd6921c586cdafb2595da67bf6150 IR=1482c00dc6001407144cee9ac7eb62d45b9876763765a26ddbeb6c06b694987a TAC=b019383e0df92fa4fcb0cd8f0b90084f3c836bb483479c34b02d58eb04846c5b 往返=b019383e0df92fa4fcb0cd8f0b90084f3c836bb483479c34b02d58eb04846c5b
+B3-6B 样本=stdlib.args 宽度=FixedU16 源码=5b2644f61ddce540a68130f3d0267d2dd54cd6921c586cdafb2595da67bf6150 IR=1482c00dc6001407144cee9ac7eb62d45b9876763765a26ddbeb6c06b694987a TAC=4e423239bef6ea7f39e59882a6021794d174b8269109bf3ff9f70bac762c01e9 往返=4e423239bef6ea7f39e59882a6021794d174b8269109bf3ff9f70bac762c01e9
+test carrier_types_ir_tac ... FAILED
+
+failures:
+
+failures:
+    carrier_types_ir_tac
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.31s
+

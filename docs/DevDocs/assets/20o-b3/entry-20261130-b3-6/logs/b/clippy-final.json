@@ -1,0 +1,37 @@
+{
+  "argv": [
+    "cargo",
+    "+1.96.0",
+    "clippy",
+    "--locked",
+    "--workspace",
+    "--all-targets",
+    "--",
+    "-D",
+    "warnings"
+  ],
+  "cwd": "D:\\project\\Xiao\\Xiao\\core\\rust",
+  "shell": "PowerShell 7.6.10",
+  "started_utc": "2026-11-30T08:10:34.8473820+00:00",
+  "elapsed_seconds": 2.807,
+  "exit": 0,
+  "environment": {
+    "CARGO_TARGET_DIR": "D:\\project\\Xiao\\Xiao\\target\\b3-6b-5d691a29\\cargo",
+    "CARGO_PROFILE_TEST_OPT_LEVEL": "1",
+    "CARGO_PROFILE_TEST_DEBUG": "0",
+    "CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER": "C:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.51.36231/bin/Hostx64/x64/link.exe",
+    "XIAO_HOME": "D:\\project\\Xiao\\Xiao\\target\\b3-6b-5d691a29\\xiao",
+    "XIAO_STDLIB_ROOT": "D:\\project\\Xiao\\Xiao\\stdlib",
+    "XIAO_CORE_PATH": "D:\\project\\Xiao\\Xiao\\target\\b3-6b-5d691a29\\cargo\\debug\\xiao-core.exe"
+  },
+  "stdout": {
+    "path": "clippy-final.stdout.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr": {
+    "path": "clippy-final.stderr.log",
+    "bytes": 156,
+    "sha256": "2d4d514b9c3571ce10a2fad10c7c885ae6b5807b54a8c7e65408d2373c0885cd"
+  }
+}

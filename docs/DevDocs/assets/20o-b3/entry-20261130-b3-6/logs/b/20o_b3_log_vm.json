@@ -1,0 +1,38 @@
+{
+  "argv": [
+    "cargo",
+    "+1.96.0",
+    "test",
+    "--locked",
+    "-p",
+    "xiao-driver",
+    "--test",
+    "20o_b3_log_vm",
+    "--",
+    "--nocapture"
+  ],
+  "cwd": "D:\\project\\Xiao\\Xiao\\core\\rust",
+  "shell": "PowerShell 7.6.10",
+  "started_utc": "2026-11-30T07:55:46.0187584+00:00",
+  "elapsed_seconds": 0.978,
+  "exit": 0,
+  "environment": {
+    "CARGO_TARGET_DIR": "D:\\project\\Xiao\\Xiao\\target\\b3-6b-5d691a29\\cargo",
+    "CARGO_PROFILE_TEST_OPT_LEVEL": "1",
+    "CARGO_PROFILE_TEST_DEBUG": "0",
+    "CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER": "C:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.51.36231/bin/Hostx64/x64/link.exe",
+    "XIAO_HOME": "D:\\project\\Xiao\\Xiao\\target\\b3-6b-5d691a29\\xiao",
+    "XIAO_STDLIB_ROOT": "D:\\project\\Xiao\\Xiao\\stdlib",
+    "XIAO_CORE_PATH": "D:\\project\\Xiao\\Xiao\\target\\b3-6b-5d691a29\\cargo\\debug\\xiao-core.exe"
+  },
+  "stdout": {
+    "path": "20o_b3_log_vm.stdout.log",
+    "bytes": 552,
+    "sha256": "8c7eb4c5d36af23c4a0cba48e8313a6fc4119424bec1f9183c16573a517cefc5"
+  },
+  "stderr": {
+    "path": "20o_b3_log_vm.stderr.log",
+    "bytes": 192,
+    "sha256": "3b4b8cf6693bccc5a5f340fe38eace013e0d47418d55765ae68848f5a1321375"
+  }
+}

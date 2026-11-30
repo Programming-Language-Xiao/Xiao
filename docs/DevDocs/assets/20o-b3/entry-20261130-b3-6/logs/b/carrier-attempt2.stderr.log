@@ -1,0 +1,10 @@
+   Compiling xiao-driver v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-driver)
+    Finished `test` profile [optimized] target(s) in 5.30s
+     Running tests\20o_b3_carrier.rs (D:\project\Xiao\Xiao\target\b3-6b-5d691a29\cargo\debug\deps\20o_b3_carrier-980b8c48b216d6ac.exe)
+
+thread 'carrier_types_ir_tac' (65588) panicked at crates\xiao-driver\tests\20o_b3_carrier\types_ir_tac.rs:193:13:
+assertion `left == right` failed: stdlib.cli.split_terminator
+  left: Array { shape: Heterogeneous { elements: [Array { shape: Homogeneous { element: Scalar { name: "str" }, length: None } }, Array { shape: Homogeneous { element: Scalar { name: "str" }, length: None } }] } }
+ right: Array { shape: Homogeneous { element: Array { shape: Homogeneous { element: Scalar { name: "str" }, length: None } }, length: Some(2) } }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+error: test failed, to rerun pass `-p xiao-driver --test 20o_b3_carrier`

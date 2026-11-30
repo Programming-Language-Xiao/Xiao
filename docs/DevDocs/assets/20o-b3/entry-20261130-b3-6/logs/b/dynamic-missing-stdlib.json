@@ -1,0 +1,32 @@
+{
+  "argv": [
+    "bun",
+    "cli/ts/src/main.ts",
+    "run",
+    "target/b3-6b-5d691a29/dynamic_missing_stdlib.xiao"
+  ],
+  "cwd": "D:\\project\\Xiao\\Xiao",
+  "shell": "PowerShell 7.6.10",
+  "started_utc": "2026-11-30T07:55:23.0707202+00:00",
+  "elapsed_seconds": 10.405,
+  "exit": 3,
+  "environment": {
+    "CARGO_TARGET_DIR": "D:\\project\\Xiao\\Xiao\\target\\b3-6b-5d691a29\\cargo",
+    "CARGO_PROFILE_TEST_OPT_LEVEL": "1",
+    "CARGO_PROFILE_TEST_DEBUG": "0",
+    "CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER": "C:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.51.36231/bin/Hostx64/x64/link.exe",
+    "XIAO_HOME": "D:\\project\\Xiao\\Xiao\\target\\b3-6b-5d691a29\\xiao",
+    "XIAO_STDLIB_ROOT": "D:\\project\\Xiao\\Xiao\\stdlib",
+    "XIAO_CORE_PATH": "D:\\project\\Xiao\\Xiao\\target\\b3-6b-5d691a29\\cargo\\debug\\xiao-core.exe"
+  },
+  "stdout": {
+    "path": "dynamic-missing-stdlib.stdout.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr": {
+    "path": "dynamic-missing-stdlib.stderr.log",
+    "bytes": 312,
+    "sha256": "013efdb15a4a409ac1bafccf7492bc0562cd0d8943f3cb77bc5b5ca820fc4889"
+  }
+}

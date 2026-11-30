@@ -1,4 +1,4 @@
-//! B3-6A 的官方导入、导出、移除和包隔离回归。
+//! B3-6 的官方导入、类型化 IR 和生产字节码回归。
 
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -20,6 +20,16 @@ use xiao_package::{CacheLayout, ENVIRONMENT_METADATA_FILE, source_directory_dige
 use xiao_runtime::time::TimeContext;
 use xiao_standard_library::{STANDARD_LIBRARY_ROOT_ENV, canonical_module_identity};
 use xiao_vm::VmEvent;
+
+/// B3-6B 的前端与生产字节码断言，复用本文件的冻结导出清单。
+#[path = "20o_b3_carrier/types_ir_tac.rs"]
+mod types_ir_tac;
+
+/// 精确验证六模块的调用类型、所有权和两种宽度的 TAC 往返。
+#[test]
+fn carrier_types_ir_tac() {
+    types_ir_tac::check();
+}
 
 /// 两条公开导入路径。
 const PREFIXES: [&str; 2] = ["std", "stdlib"];

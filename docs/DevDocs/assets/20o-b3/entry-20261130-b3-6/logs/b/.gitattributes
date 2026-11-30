@@ -1,0 +1,6 @@
+# 按原始字节保存命令输出，包括系统换行和 libtest 的末尾空行。
+*.log -text whitespace=cr-at-eol,-blank-at-eof
+# CLI 的状态表在单元格右侧补空格，差异诊断会逐字回显。
+dynamic-arity-*.stderr.log whitespace=cr-at-eol,-blank-at-eof,-blank-at-eol
+diff-check-candidate*.stdout.log whitespace=cr-at-eol,-blank-at-eof,-blank-at-eol
+*.json text eol=lf

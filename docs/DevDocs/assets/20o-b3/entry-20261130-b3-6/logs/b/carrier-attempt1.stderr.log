@@ -1,0 +1,9 @@
+   Compiling xiao-driver v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-driver)
+error[E0432]: unresolved import `xiao_bytecode::ArgKind`
+ --> crates\xiao-driver\tests\20o_b3_carrier\types_ir_tac.rs:7:5
+  |
+7 |     ArgKind, CallSig, FuncId, OperandWidth, ParamKind, RegisterClass, TacFunction, TacInstr, TacOp,
+  |     ^^^^^^^ no `ArgKind` in the root
+
+For more information about this error, try `rustc --explain E0432`.
+error: could not compile `xiao-driver` (test "20o_b3_carrier") due to 1 previous error
