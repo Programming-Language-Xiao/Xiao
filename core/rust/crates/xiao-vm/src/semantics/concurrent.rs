@@ -120,6 +120,8 @@ pub(super) struct ConcurrentContext {
     cancellation_handled: Cell<bool>,
     children: RefCell<Vec<RuntimeCancellation>>,
     events: Arc<Mutex<ChildEvents>>,
+    /// 子 VM 的 sink 写回的缓冲；与 `events` 相同时，flush 不能取出再放回。
+    sink_returns_to_events: Option<Arc<Mutex<ChildEvents>>>,
     detached: xiao_runtime::VmDetachedCompletionTracker,
     /// 本次调用观测的实际目标 Runtime，不使用静态标签代替。
     observed_runtime: Cell<u64>,
@@ -190,6 +192,13 @@ impl<C: Carrier, S: VmEventSink> Vm<'_, C, S> {
 
     /// 将子 VM 暂存事件排入当前 VM 的事件接收器。
     fn flush_child_events(&mut self) {
+        // 子 VM 的 sink 会把事件写回同一条缓冲；取出再放回会和其它子 VM 的
+        // flush 交错，打乱边界释放顺序。留给父 VM 最后一次 flush。
+        if let Some(buffer) = &self.concurrency.sink_returns_to_events
+            && Arc::ptr_eq(buffer, &self.concurrency.events)
+        {
+            return;
+        }
         let (pending, detached, dropped) = {
             let mut events = self.concurrency.events.lock().expect("子 VM 事件锁未中毒");
             (
@@ -852,6 +861,7 @@ fn execute_child(
     vm.concurrency = Rc::new(ConcurrentContext {
         runtime: RefCell::new(Some(runtime.clone())),
         cancellation,
+        sink_returns_to_events: Some(Arc::clone(&events)),
         events,
         detached: detached_tracker.clone(),
         ..Default::default()
