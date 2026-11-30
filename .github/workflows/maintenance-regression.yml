@@ -601,7 +601,11 @@ jobs:
           export XIAO_B3_6A_CARRIER_TASK="$RUNNER_TEMP/b3-6-native-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
           mkdir -p "$XIAO_B3_6A_CARRIER_TASK"
           cargo test --manifest-path core/rust/Cargo.toml -p xiao-driver --test 20o_b3_carrier -- --ignored carrier_native_matches_vm --exact --nocapture
-          tar -czf "$XIAO_B3_6A_CARRIER_TASK.tar.gz" -C "$XIAO_B3_6A_CARRIER_TASK" .
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            tar --force-local -czf "$XIAO_B3_6A_CARRIER_TASK.tar.gz" -C "$XIAO_B3_6A_CARRIER_TASK" .
+          else
+            tar -czf "$XIAO_B3_6A_CARRIER_TASK.tar.gz" -C "$XIAO_B3_6A_CARRIER_TASK" .
+          fi
       - name: Upload B3-6 carrier native evidence
         if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
