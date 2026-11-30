@@ -3,7 +3,7 @@
 Windows 和 Linux 的 `carrier_replays_xiaoc_and_xar` 均精确通过 1 项，失败 0、忽略 0。
 六模块混合程序经源码 VM、删源后的 `.xiaoc` 和真实 `.xar` 得到一致的输出、事件和错误码。
 Windows 两档的 28 份原生产物均通过产品级 COFF `Complete`。Linux 的 28 份 ELF 产物均通过产品验证。
-macOS arm64 缺少可运行本期候选的宿主或作业，本批提供 Windows 和 Linux 原件供后续验收。
+macOS arm64 缺本地宿主，回执由维护回归 `46419904872`（提交 `dad64111`）补齐：三平台各跑五个 carrier 入口与原生载体入口，六个作业全部成功。本批原件供 Windows 和 Linux 复核。
 [Windows 回放](logs/c/carrier-c-final.stdout.log) · [Linux 回放](logs/c/linux-carrier-final.stdout.log) ·
 [逐件原生回执](logs/c/native-products.json)
 
@@ -84,7 +84,7 @@ time 教程保持冻结输出，log 与混合程序使用实际墙钟并核对�
 | --- | --- | --- |
 | Windows `x86_64-pc-windows-msvc` | Clang / LLVM 22.1.2，MSVC LINK 14.51.36256.0。实际 Clang `-cc1` 和链接命令均逐件核对。 | 14 份 O0 和 14 份 O3 均为 COFF `Complete`，声明组件等于观察组件，未分类符号为零。每份比对 PE、同次链接 map 和 Runtime 摘要。 |
 | Linux `x86_64-unknown-linux-gnu` | Ubuntu 26.04 WSL，Clang / LLVM 21.1.8。实际 `-O0`、`-O3` 和系统链接器参数均保存。 | 14 份 O0 和 14 份 O3 均为 ELF `Complete`。使用 Linux 本地文件系统核对 `fs` 原子提交。 |
-| macOS `aarch64-apple-darwin` | 原生入口及两份 Runtime 构建命令见下文。 | 本期宿主与作业缺证。 |
+| macOS `aarch64-apple-darwin` | 原生入口及两份 Runtime 构建命令见下文。 | 维护回归 `46419904872` 成功；本地宿主缺证，以 CI 回执为准。 |
 
 两平台各有 28 次成功运行，stderr 为空。混合程序的固定时钟产物逐字匹配 VM，普通发布产物按 UTC 毫秒格式核对真实时间戳并逐字核对其余输出。
 两档固定时钟产物均复现未捕获的 `X06-RUNTIME-012`、退出 3、保留报错前的黄金输出。
