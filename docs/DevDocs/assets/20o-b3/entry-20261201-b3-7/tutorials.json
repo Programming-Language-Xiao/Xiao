@@ -1,0 +1,791 @@
+{
+  "batch": "B3-7A",
+  "expected_exact_counts": [
+    1,
+    0,
+    0
+  ],
+  "aliases": [
+    "std",
+    "stdlib"
+  ],
+  "native_optimizations": [
+    0,
+    3
+  ],
+  "cases": {
+    "time": {
+      "page": "docs/UseDocs/library/time.md",
+      "cargo_target": "20o_b3_time_tutorial",
+      "vm": "time_tutorial_matches_vm_golden",
+      "native": "time_tutorial_matches_native_golden",
+      "native_features": [
+        "time-native-test"
+      ],
+      "canonical_module": "stdlib.time",
+      "golden_bytes": 80,
+      "capabilities": {
+        "mask": "0x22",
+        "names": [
+          "clock",
+          "stdout"
+        ]
+      },
+      "platforms": {
+        "windows": {
+          "vm": {
+            "state": "passed",
+            "counts": [
+              1,
+              0,
+              0
+            ],
+            "exit": 0,
+            "execution_count": 2,
+            "archive": "logs.zip",
+            "entry": "windows/exact-attempt-4/vm/time/entry.json"
+          },
+          "native": {
+            "state": "passed",
+            "counts": [
+              1,
+              0,
+              0
+            ],
+            "exit": 0,
+            "execution_count": 6,
+            "archive": "windows-native.zip",
+            "entry": "time/entry.json",
+            "artifacts": 6,
+            "object_format": "coff",
+            "verification": "complete"
+          }
+        },
+        "linux": {
+          "vm": {
+            "state": "passed",
+            "counts": [
+              1,
+              0,
+              0
+            ],
+            "exit": 0,
+            "execution_count": 2,
+            "archive": "logs.zip",
+            "entry": "linux/exact-attempt-4/vm/time/entry.json"
+          },
+          "native": {
+            "state": "passed",
+            "counts": [
+              1,
+              0,
+              0
+            ],
+            "exit": 0,
+            "execution_count": 6,
+            "archive": "linux-native.zip",
+            "entry": "time/entry.json",
+            "artifacts": 6,
+            "object_format": "elf",
+            "verification": "complete"
+          }
+        },
+        "macos": {
+          "vm": {
+            "state": "not_run",
+            "counts": null,
+            "exit": null
+          },
+          "native": {
+            "state": "unverified",
+            "counts": null,
+            "exit": null
+          }
+        }
+      },
+      "files": {
+        "page": {
+          "bytes": 2566,
+          "sha256": "3bfb8bb4c9ba5abf4a48169b057291b6ff1dd54b6e7e8b1904e803eb20b458e7"
+        },
+        "example": {
+          "bytes": 417,
+          "sha256": "c6428b1cc52184b94f0d52f6d4f9b8d1b1ee0be32fcab5e9f053a069a9b25bae"
+        },
+        "alias_source": {
+          "bytes": 420,
+          "sha256": "6de58d4f0af613627dda60d3a629212277f1702ec6bd36039a8c2c684c73ee1a"
+        },
+        "golden": {
+          "bytes": 80,
+          "sha256": "04daeb08b0984613c379ddaeb427203830739f08a8789446c2a0989a7f5cdd7a"
+        },
+        "input": {
+          "bytes": 70,
+          "sha256": "a2bd4cfa9a0308d560bd6201498c5587d257d940a6a1c09edce0a62b6fd09e1f"
+        }
+      }
+    },
+    "args": {
+      "page": "docs/UseDocs/library/args.md",
+      "cargo_target": "20o_b3_args_tutorial",
+      "vm": "args_tutorial_matches_vm_golden",
+      "native": "args_tutorial_matches_native_golden",
+      "native_features": [
+        "args-cli-native-test"
+      ],
+      "canonical_module": "stdlib.args",
+      "golden_bytes": 54,
+      "capabilities": {
+        "mask": "0x24",
+        "names": [
+          "process",
+          "stdout"
+        ]
+      },
+      "platforms": {
+        "windows": {
+          "vm": {
+            "state": "passed",
+            "counts": [
+              1,
+              0,
+              0
+            ],
+            "exit": 0,
+            "execution_count": 2,
+            "archive": "logs.zip",
+            "entry": "windows/exact-attempt-4/vm/args/entry.json"
+          },
+          "native": {
+            "state": "passed",
+            "counts": [
+              1,
+              0,
+              0
+            ],
+            "exit": 0,
+            "execution_count": 4,
+            "archive": "windows-native.zip",
+            "entry": "args/entry.json",
+            "artifacts": 4,
+            "object_format": "coff",
+            "verification": "complete"
+          }
+        },
+        "linux": {
+          "vm": {
+            "state": "passed",
+            "counts": [
+              1,
+              0,
+              0
+            ],
+            "exit": 0,
+            "execution_count": 2,
+            "archive": "logs.zip",
+            "entry": "linux/exact-attempt-4/vm/args/entry.json"
+          },
+          "native": {
+            "state": "passed",
+            "counts": [
+              1,
+              0,
+              0
+            ],
+            "exit": 0,
+            "execution_count": 4,
+            "archive": "linux-native.zip",
+            "entry": "args/entry.json",
+            "artifacts": 4,
+            "object_format": "elf",
+            "verification": "complete"
+          }
+        },
+        "macos": {
+          "vm": {
+            "state": "not_run",
+            "counts": null,
+            "exit": null
+          },
+          "native": {
+            "state": "unverified",
+            "counts": null,
+            "exit": null
+          }
+        }
+      },
+      "files": {
+        "page": {
+          "bytes": 2175,
+          "sha256": "827f798fc9f3c2877cab3f9859ce9ddba28985cd8bc9dbd9087081f7d948363d"
+        },
+        "example": {
+          "bytes": 165,
+          "sha256": "2f2a011b76b5d7da81e9490ce1fe4c237df8b3fce49558ca83b239cf78cc3c7e"
+        },
+        "alias_source": {
+          "bytes": 168,
+          "sha256": "0a3217c567688dfc03be206f15cedd31a9c40e6ca38ed4a326f193c1a8be67b9"
+        },
+        "golden": {
+          "bytes": 54,
+          "sha256": "f2fad87f2ca39515df3e9fe9d9465e01d8952535f8f99932b6cfb4b39bdf0a4e"
+        },
+        "input": {
+          "bytes": 87,
+          "sha256": "e1818dc6cac4b4490715bd2adceea20748feed06c48c99b3ca0b34085dab9c4b"
+        }
+      }
+    },
+    "cli": {
+      "page": "docs/UseDocs/library/cli.md",
+      "cargo_target": "20o_b3_cli_tutorial",
+      "vm": "cli_tutorial_matches_vm_golden",
+      "native": "cli_tutorial_matches_native_golden",
+      "native_features": [
+        "args-cli-native-test"
+      ],
+      "canonical_module": "stdlib.cli",
+      "golden_bytes": 58,
+      "capabilities": {
+        "mask": "0x20",
+        "names": [
+          "stdout"
+        ]
+      },
+      "platforms": {
+        "windows": {
+          "vm": {
+            "state": "passed",
+            "counts": [
+              1,
+              0,
+              0
+            ],
+            "exit": 0,
+            "execution_count": 2,
+            "archive": "logs.zip",
+            "entry": "windows/exact-attempt-4/vm/cli/entry.json"
+          },
+          "native": {
+            "state": "passed",
+            "counts": [
+              1,
+              0,
+              0
+            ],
+            "exit": 0,
+            "execution_count": 4,
+            "archive": "windows-native.zip",
+            "entry": "cli/entry.json",
+            "artifacts": 4,
+            "object_format": "coff",
+            "verification": "complete"
+          }
+        },
+        "linux": {
+          "vm": {
+            "state": "passed",
+            "counts": [
+              1,
+              0,
+              0
+            ],
+            "exit": 0,
+            "execution_count": 2,
+            "archive": "logs.zip",
+            "entry": "linux/exact-attempt-4/vm/cli/entry.json"
+          },
+          "native": {
+            "state": "passed",
+            "counts": [
+              1,
+              0,
+              0
+            ],
+            "exit": 0,
+            "execution_count": 4,
+            "archive": "linux-native.zip",
+            "entry": "cli/entry.json",
+            "artifacts": 4,
+            "object_format": "elf",
+            "verification": "complete"
+          }
+        },
+        "macos": {
+          "vm": {
+            "state": "not_run",
+            "counts": null,
+            "exit": null
+          },
+          "native": {
+            "state": "unverified",
+            "counts": null,
+            "exit": null
+          }
+        }
+      },
+      "files": {
+        "page": {
+          "bytes": 1852,
+          "sha256": "4296105c3f24b7a34c7d30e92dc26527eec45bd251cad0f1b5e14c1302f6a4c4"
+        },
+        "example": {
+          "bytes": 324,
+          "sha256": "9fc32dc59264b05dd4a42f7b37413e883f781ca81e996d48ad9022acb170014b"
+        },
+        "alias_source": {
+          "bytes": 327,
+          "sha256": "dfada2122347ece49829ca9c845a4f4472ba9e64d3bf83f5d210dac30cab7fce"
+        },
+        "golden": {
+          "bytes": 58,
+          "sha256": "ac22e3177752387df8d20a2947b5578008c24a006a4127b95dcd506ffe890d78"
+        },
+        "input": null
+      }
+    },
+    "fs": {
+      "page": "docs/UseDocs/library/fs.md",
+      "cargo_target": "20o_b3_fs_tutorial",
+      "vm": "fs_tutorial_matches_vm_golden",
+      "native": "fs_tutorial_matches_native_golden",
+      "native_features": [
+        "fs-native-test"
+      ],
+      "canonical_module": "stdlib.fs",
+      "golden_bytes": 32,
+      "capabilities": {
+        "mask": "0x21",
+        "names": [
+          "filesystem",
+          "stdout"
+        ]
+      },
+      "platforms": {
+        "windows": {
+          "vm": {
+            "state": "passed",
+            "counts": [
+              1,
+              0,
+              0
+            ],
+            "exit": 0,
+            "execution_count": 2,
+            "archive": "logs.zip",
+            "entry": "windows/exact-attempt-4/vm/fs/entry.json"
+          },
+          "native": {
+            "state": "passed",
+            "counts": [
+              1,
+              0,
+              0
+            ],
+            "exit": 0,
+            "execution_count": 4,
+            "archive": "windows-native.zip",
+            "entry": "fs/entry.json",
+            "artifacts": 4,
+            "object_format": "coff",
+            "verification": "complete"
+          }
+        },
+        "linux": {
+          "vm": {
+            "state": "passed",
+            "counts": [
+              1,
+              0,
+              0
+            ],
+            "exit": 0,
+            "execution_count": 2,
+            "archive": "logs.zip",
+            "entry": "linux/exact-attempt-4/vm/fs/entry.json"
+          },
+          "native": {
+            "state": "passed",
+            "counts": [
+              1,
+              0,
+              0
+            ],
+            "exit": 0,
+            "execution_count": 4,
+            "archive": "linux-native.zip",
+            "entry": "fs/entry.json",
+            "artifacts": 4,
+            "object_format": "elf",
+            "verification": "complete"
+          }
+        },
+        "macos": {
+          "vm": {
+            "state": "not_run",
+            "counts": null,
+            "exit": null
+          },
+          "native": {
+            "state": "unverified",
+            "counts": null,
+            "exit": null
+          }
+        }
+      },
+      "files": {
+        "page": {
+          "bytes": 2528,
+          "sha256": "e8544eff8bd8800479b84ddcdd1ad7fd97afd8893a570595e3beb9f24f5a48a0"
+        },
+        "example": {
+          "bytes": 679,
+          "sha256": "c3a8f4f86dab34642760cef14797be9995627aa3754381c6d5a014c4ace38c67"
+        },
+        "alias_source": {
+          "bytes": 682,
+          "sha256": "bff575cb6a59b233b047ad513127c7de9d861013118ece4a94a8b1a694203da1"
+        },
+        "golden": {
+          "bytes": 32,
+          "sha256": "053479491ffccf00a77d1be6910e693615423a493c10008d780e3d4fb9822bfb"
+        },
+        "input": null
+      }
+    },
+    "env": {
+      "page": "docs/UseDocs/library/env.md",
+      "cargo_target": "20o_b3_env_tutorial",
+      "vm": "env_tutorial_matches_vm_golden",
+      "native": "env_tutorial_matches_native_golden",
+      "native_features": [],
+      "canonical_module": "stdlib.env",
+      "golden_bytes": 55,
+      "capabilities": {
+        "mask": "0xA0",
+        "names": [
+          "environment",
+          "stdout"
+        ]
+      },
+      "platforms": {
+        "windows": {
+          "vm": {
+            "state": "passed",
+            "counts": [
+              1,
+              0,
+              0
+            ],
+            "exit": 0,
+            "execution_count": 2,
+            "archive": "logs.zip",
+            "entry": "windows/exact-attempt-4/vm/env/entry.json"
+          },
+          "native": {
+            "state": "passed",
+            "counts": [
+              1,
+              0,
+              0
+            ],
+            "exit": 0,
+            "execution_count": 4,
+            "archive": "windows-native.zip",
+            "entry": "env/entry.json",
+            "artifacts": 4,
+            "object_format": "coff",
+            "verification": "complete"
+          }
+        },
+        "linux": {
+          "vm": {
+            "state": "passed",
+            "counts": [
+              1,
+              0,
+              0
+            ],
+            "exit": 0,
+            "execution_count": 2,
+            "archive": "logs.zip",
+            "entry": "linux/exact-attempt-4/vm/env/entry.json"
+          },
+          "native": {
+            "state": "passed",
+            "counts": [
+              1,
+              0,
+              0
+            ],
+            "exit": 0,
+            "execution_count": 4,
+            "archive": "linux-native.zip",
+            "entry": "env/entry.json",
+            "artifacts": 4,
+            "object_format": "elf",
+            "verification": "complete"
+          }
+        },
+        "macos": {
+          "vm": {
+            "state": "not_run",
+            "counts": null,
+            "exit": null
+          },
+          "native": {
+            "state": "unverified",
+            "counts": null,
+            "exit": null
+          }
+        }
+      },
+      "files": {
+        "page": {
+          "bytes": 2655,
+          "sha256": "63d3fe676277252fac5beddcac92111559a87099dca2d6c52368f2d9fbb75069"
+        },
+        "example": {
+          "bytes": 467,
+          "sha256": "9ab09cf88eb5e4c16bc08a712f25e14739fee027074e014c8ff0e2ac7beedeeb"
+        },
+        "alias_source": {
+          "bytes": 470,
+          "sha256": "a8cb3149daec0193db2de4b6d42752c38812965de8e624f4a106c879de5c6e1d"
+        },
+        "golden": {
+          "bytes": 55,
+          "sha256": "2420b27b0eac750657ba5909a8928fdb74674104601c62ae2ef6d273f2ae5491"
+        },
+        "input": {
+          "bytes": 69,
+          "sha256": "f5233cf1df7c282e2e490cb092b835898882477c2cffe4c084ec194bac780522"
+        }
+      }
+    },
+    "log": {
+      "page": "docs/UseDocs/library/log.md",
+      "cargo_target": "20o_b3_log_tutorial",
+      "vm": "log_tutorial_matches_vm_golden",
+      "native": "log_tutorial_matches_native_golden",
+      "native_features": [],
+      "canonical_module": "stdlib.log",
+      "golden_bytes": 103,
+      "capabilities": {
+        "mask": "0x22",
+        "names": [
+          "clock",
+          "stdout"
+        ]
+      },
+      "platforms": {
+        "windows": {
+          "vm": {
+            "state": "passed",
+            "counts": [
+              1,
+              0,
+              0
+            ],
+            "exit": 0,
+            "execution_count": 2,
+            "archive": "logs.zip",
+            "entry": "windows/exact-attempt-4/vm/log/entry.json"
+          },
+          "native": {
+            "state": "passed",
+            "counts": [
+              1,
+              0,
+              0
+            ],
+            "exit": 0,
+            "execution_count": 8,
+            "archive": "windows-native.zip",
+            "entry": "log/entry.json",
+            "artifacts": 4,
+            "object_format": "coff",
+            "verification": "complete"
+          }
+        },
+        "linux": {
+          "vm": {
+            "state": "passed",
+            "counts": [
+              1,
+              0,
+              0
+            ],
+            "exit": 0,
+            "execution_count": 2,
+            "archive": "logs.zip",
+            "entry": "linux/exact-attempt-4/vm/log/entry.json"
+          },
+          "native": {
+            "state": "passed",
+            "counts": [
+              1,
+              0,
+              0
+            ],
+            "exit": 0,
+            "execution_count": 8,
+            "archive": "linux-native.zip",
+            "entry": "log/entry.json",
+            "artifacts": 4,
+            "object_format": "elf",
+            "verification": "complete"
+          }
+        },
+        "macos": {
+          "vm": {
+            "state": "not_run",
+            "counts": null,
+            "exit": null
+          },
+          "native": {
+            "state": "unverified",
+            "counts": null,
+            "exit": null
+          }
+        }
+      },
+      "files": {
+        "page": {
+          "bytes": 2052,
+          "sha256": "d4f350d3268a754f337adb5076c0c522b639e83316c7f924adb103665029ad60"
+        },
+        "example": {
+          "bytes": 264,
+          "sha256": "d7ec578f5f0177355a04f054831a5d1aac1b7ab0c24757e05f494992eedf5a8b"
+        },
+        "alias_source": {
+          "bytes": 267,
+          "sha256": "8e8097c106c0719b7cc568e6afc09c40c3dae0facc539a8f596dae6a02f01195"
+        },
+        "golden": {
+          "bytes": 103,
+          "sha256": "267d7726181b9bd4d38d57e4edd26f853ba09ed8aa400db46b589b3c73c27146"
+        },
+        "input": {
+          "bytes": 41,
+          "sha256": "30cf24e7a51b3e75a7ccda7f6448818dcbd4acb0b84e939e9e7083eeb019f129"
+        }
+      }
+    }
+  },
+  "totals": {
+    "windows": {
+      "vm_entries": 6,
+      "vm_import_executions": 12,
+      "native_entries": 6,
+      "native_tutorial_artifacts": 24,
+      "extra_time_artifacts": 2,
+      "extra_log_timezone_executions": 4
+    },
+    "linux": {
+      "vm_entries": 6,
+      "vm_import_executions": 12,
+      "native_entries": 6,
+      "native_tutorial_artifacts": 24,
+      "extra_time_artifacts": 2,
+      "extra_log_timezone_executions": 4
+    },
+    "macos": {
+      "vm_entries": 0,
+      "native_entries": 0,
+      "native_tutorial_artifacts": 0,
+      "reason": "本机没有 macOS，当前候选为未提交工作树"
+    }
+  },
+  "local_attempts": {
+    "windows": {
+      "first-probe": {
+        "cargo_exit": 101,
+        "failed_cases": [
+          "time",
+          "fs",
+          "log"
+        ],
+        "path": "windows/first-probe"
+      },
+      "exact-attempt-1": {
+        "exit": {
+          "runtime": 0,
+          "vm": 0,
+          "native": 0
+        },
+        "path": "windows/exact-attempt-1"
+      },
+      "exact-attempt-2": {
+        "exit": {
+          "runtime": 0,
+          "vm": 0,
+          "native": 0
+        },
+        "path": "windows/exact-attempt-2"
+      },
+      "exact-attempt-3": {
+        "exit": {
+          "runtime": 0,
+          "vm": 0,
+          "native": 1
+        },
+        "path": "windows/exact-attempt-3"
+      },
+      "exact-attempt-4": {
+        "exit": {
+          "runtime": 0,
+          "vm": 0,
+          "native": 0
+        },
+        "path": "windows/exact-attempt-4"
+      }
+    },
+    "linux": {
+      "first-probe": {
+        "cargo_exit": 101,
+        "failed_cases": [
+          "time",
+          "fs",
+          "log"
+        ],
+        "path": "linux/first-probe"
+      },
+      "exact-attempt-1": {
+        "exit": {
+          "runtime": 0,
+          "vm": 0,
+          "native": 0
+        },
+        "path": "linux/exact-attempt-1"
+      },
+      "exact-attempt-2": {
+        "exit": {
+          "runtime": 0,
+          "vm": 0,
+          "native": 0
+        },
+        "path": "linux/exact-attempt-2"
+      },
+      "exact-attempt-3": {
+        "exit": {
+          "runtime": 0,
+          "vm": 0,
+          "native": 0
+        },
+        "path": "linux/exact-attempt-3"
+      },
+      "exact-attempt-4": {
+        "exit": {
+          "runtime": 0,
+          "vm": 0,
+          "native": 0
+        },
+        "path": "linux/exact-attempt-4"
+      }
+    }
+  }
+}

@@ -10,8 +10,10 @@ use xiao_intrinsics::{CAPABILITY_FILESYSTEM, CAPABILITY_STDOUT};
 use xiao_vm::VmEvent;
 
 /// 冻结的 fs 教程。
+#[cfg(feature = "fs-native-test")]
 const SOURCE: &str = include_str!("../../../../../tests/fixtures/docs/fs/tutorial.xiao");
 /// 独立的逐字节黄金输出。
+#[cfg(feature = "fs-native-test")]
 const GOLDEN: &[u8] = include_bytes!("../../../../../tests/fixtures/docs/fs/tutorial.stdout");
 /// 测试子进程应使用的导入别名。
 const CHILD_ALIAS: &str = "XIAO_B3_3_TEST_FS_ALIAS";
@@ -21,6 +23,14 @@ const TUTORIAL_TEST: &str = "fs_tutorial_matches_vm_golden";
 #[cfg(feature = "fs-native-test")]
 #[path = "support/b3_fs_native.rs"]
 mod native;
+#[path = "support/b3_tutorial.rs"]
+mod tutorial;
+#[cfg(feature = "fs-native-test")]
+#[path = "support/b3_tutorial_artifact.rs"]
+mod tutorial_artifact;
+#[cfg(feature = "fs-native-test")]
+#[path = "support/b3_tutorial_native.rs"]
+mod tutorial_native;
 
 /// 为教程提供独立的 cwd。
 struct TaskDirectory(PathBuf);
@@ -73,12 +83,13 @@ fn vm_stdout(source: &str, capabilities: u64) -> String {
 /// 两种导入路径均核对黄金字节和运行后的目录状态。
 fn fs_tutorial_matches_vm_golden() {
     if let Ok(alias) = std::env::var(CHILD_ALIAS) {
-        assert!(matches!(alias.as_str(), "std" | "stdlib"));
-        let source = SOURCE.replacen("from std.fs ", &format!("from {alias}.fs "), 1);
-        assert_eq!(
-            vm_stdout(&source, CAPABILITY_STDOUT | CAPABILITY_FILESYSTEM).as_bytes(),
-            GOLDEN
-        );
+        let examples = tutorial::Tutorial::load("fs");
+        let (alias, source) = examples
+            .sources()
+            .into_iter()
+            .find(|(name, _)| *name == alias)
+            .unwrap();
+        examples.run_vm(alias, source);
         return;
     }
     let stdlib = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../../stdlib");
@@ -101,9 +112,24 @@ fn fs_tutorial_matches_vm_golden() {
             String::from_utf8_lossy(&output.stderr)
         );
         assert!(stdout.contains("1 passed; 0 failed"), "{stdout}");
+        assert!(output.stderr.is_empty(), "{output:?}");
         assert_eq!(fs::read_dir(&demo).unwrap().count(), 0);
+        if let Some(root) = tutorial::evidence_root() {
+            tutorial::write_json(
+                &root.join(alias).join("filesystem.json"),
+                &serde_json::json!({"initial_demo_empty": true, "final_demo_empty": true}),
+            );
+        }
         println!("B3-3-VM module=fs alias={alias} exact=true demo_empty=true");
     }
+}
+
+#[cfg(feature = "fs-native-test")]
+#[test]
+#[ignore = "需要固定目标、发布 Runtime 和 LLVM 工具链"]
+/// 本期冻结教程的受控原生入口。
+fn fs_tutorial_matches_native_golden() {
+    tutorial_native::check("fs");
 }
 
 #[test]

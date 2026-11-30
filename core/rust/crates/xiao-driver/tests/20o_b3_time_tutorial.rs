@@ -1,61 +1,22 @@
 //! B3-1 的正式 time 教程入口。
 
 use xiao_driver::{DriverRequest, FrontendCompiler, FrontendRequest, FrontendVmDriver};
-use xiao_intrinsics::{CAPABILITY_CLOCK, CAPABILITY_STDOUT};
 use xiao_runtime::time::TimeContext;
 use xiao_vm::VmEvent;
 
-/// 冻结教程的原始文本。
-const SOURCE: &str = include_str!("../../../../../tests/fixtures/docs/time/tutorial.xiao");
-/// 与实现独立维护的 UTF-8/LF 黄金。
-const GOLDEN: &[u8] = include_bytes!("../../../../../tests/fixtures/docs/time/tutorial.stdout");
-/// VM 和原生进程共用的合成时钟。
-const INPUT: &str = include_str!("../../../../../tests/fixtures/docs/time/tutorial.input.json");
-/// 示例只申请取钟及输出所需的位。
-const CAPABILITIES: u64 = CAPABILITY_CLOCK | CAPABILITY_STDOUT;
+#[path = "support/b3_tutorial.rs"]
+mod tutorial;
 
-/// 解码固定墙钟和纳秒级单调起点。
-fn input() -> (i64, u64) {
-    let value: serde_json::Value = serde_json::from_str(INPUT).unwrap();
-    (
-        value["wall_clock_unix_ms"].as_i64().unwrap(),
-        value["monotonic_elapsed_ns"].as_u64().unwrap(),
-    )
-}
-
-/// 双导入路径共享同一份正文及期望输出。
-fn sources() -> [(&'static str, String); 2] {
-    [
-        ("std", SOURCE.to_owned()),
-        (
-            "stdlib",
-            SOURCE.replacen("from std.time import ", "from stdlib.time import ", 1),
-        ),
-    ]
-}
+#[cfg(feature = "time-native-test")]
+#[path = "support/b3_tutorial_artifact.rs"]
+mod tutorial_artifact;
 
 #[test]
 /// 真实驱动器运行两个导入变体并逐字核对黄金。
 fn time_tutorial_matches_vm_golden() {
-    let (wall, monotonic) = input();
-    for (prefix, source) in sources() {
-        let request = DriverRequest::new(FrontendRequest::from_text(source))
-            .with_capabilities(CAPABILITIES)
-            .unwrap();
-        let result = TimeContext::fixed(wall, monotonic)
-            .with_vm_clock(|| FrontendVmDriver::new().run(&request));
-        assert!(result.is_success(), "{prefix}: {result:?}");
-        let output = result
-            .as_executed()
-            .unwrap()
-            .events()
-            .iter()
-            .filter_map(|event| match event {
-                VmEvent::IntrinsicOutput { text } => Some(text.as_str()),
-                _ => None,
-            })
-            .collect::<String>();
-        assert_eq!(output.as_bytes(), GOLDEN, "{prefix}");
+    let examples = tutorial::Tutorial::load("time");
+    for (prefix, source) in examples.sources() {
+        examples.run_vm(prefix, source);
         println!("B3-1-TUTORIAL backend=vm alias={prefix} exact=true");
     }
 }
@@ -184,10 +145,14 @@ fn vm_stdout(result: &xiao_driver::DriverOutcome) -> String {
 #[ignore = "需要当前任务 Runtime 和指定 LLVM 工具链"]
 /// 使用受控 Runtime 构建并执行两条导入路径的 O0 和 O3 产物。
 fn time_tutorial_matches_native_golden() {
-    use std::path::PathBuf;
-    use xiao_codegen_llvm::{ArtifactVerification, CodegenOptions, TargetDescription, Toolchain};
+    use std::fs;
+    use std::path::{Path, PathBuf};
+    use tutorial_artifact::{check_output, record_artifact};
+    use xiao_codegen_llvm::{CodegenOptions, TargetDescription, Toolchain};
     use xiao_driver::{FrontendNativeDriver, NativeBuildRequest};
+    use xiao_intrinsics::CAPABILITY_STDOUT;
 
+    let examples = tutorial::Tutorial::load("time");
     let required =
         |name: &str| PathBuf::from(std::env::var_os(name).unwrap_or_else(|| panic!("缺少 {name}")));
     let target = TargetDescription::host();
@@ -200,60 +165,33 @@ fn time_tutorial_matches_native_golden() {
         .unwrap();
     let root = std::env::temp_dir().join(format!("xiao-b3-1-tutorial-{}", std::process::id()));
     std::fs::create_dir(&root).unwrap();
-    let (wall, mono) = input();
-    let build_and_run = |source, executable: &std::path::Path, level, capabilities| {
-        let request = FrontendRequest::from_text(source);
-        let artifact = FrontendCompiler::new().compile(&request).unwrap();
-        let options = CodegenOptions::for_target(target.clone())
-            .with_optimization_level(level)
-            .unwrap()
-            .with_capabilities(capabilities)
-            .unwrap();
-        let build = NativeBuildRequest::new(request, target.clone(), tools.clone(), executable)
-            .with_codegen_options(options);
-        let result = FrontendNativeDriver::new()
-            .build_artifact(&artifact, &build)
-            .unwrap();
-        let composition = &result.native.artifact_runtime;
-        assert_eq!(composition.verification, ArtifactVerification::Complete);
-        assert_eq!(
-            composition.declared_components,
-            composition.observed_components
-        );
-        assert!(
-            composition.unclassified_runtime_symbols.is_empty(),
-            "未分类 Runtime 符号：{:?}",
-            composition.unclassified_runtime_symbols
-        );
-        let metadata = result.native.native_metadata.as_ref().unwrap();
-        assert_eq!(
-            metadata.runtime_abi_min,
-            xiao_runtime_abi::ABI_ENCODED_VERSION
-        );
-        assert_eq!(
-            metadata.generator_version,
-            xiao_codegen_llvm::CODEGEN_VERSION
-        );
-        if target.object_format == xiao_codegen_llvm::ObjectFormat::Coff {
-            let link = composition
-                .coff_link_identity
-                .as_ref()
-                .expect("MSVC time 构建保留 COFF map");
-            let hash = |path: &std::path::Path| {
-                xiao_artifacts::Digest256::of_bytes(&std::fs::read(path).unwrap()).as_hex()
-            };
-            assert_eq!(hash(executable), link.artifact_sha256);
-            assert_eq!(hash(&link.map_path), link.map_sha256);
-            println!(
-                "B3-1-COFF artifact={} sha256={} map={} map_sha256={}",
-                executable.display(),
-                link.artifact_sha256,
-                link.map_path.display(),
-                link.map_sha256
-            );
-        }
-        run(executable, executable.parent().unwrap(), wall, mono)
-    };
+    let (wall, mono) = examples.clock();
+    let build_and_run =
+        |source: &str, executable: &Path, level, capabilities, alias, expected: &[u8]| {
+            fs::write(executable.with_extension("xiao"), source).unwrap();
+            let request = FrontendRequest::from_text(source);
+            let options = CodegenOptions::for_target(target.clone())
+                .with_optimization_level(level)
+                .unwrap()
+                .with_capabilities(capabilities)
+                .unwrap();
+            let build = NativeBuildRequest::new(request, target.clone(), tools.clone(), executable)
+                .with_codegen_options(options)
+                .with_llvm_ir_output(executable.with_extension("ll"));
+            let result = FrontendNativeDriver::new().build(&build).unwrap();
+            record_artifact("time", alias, &build, &result);
+            if let Some(link) = &result.native.artifact_runtime.coff_link_identity {
+                println!(
+                    "B3-1-COFF artifact={} sha256={} map={} map_sha256={}",
+                    executable.display(),
+                    link.artifact_sha256,
+                    link.map_path.display(),
+                    link.map_sha256
+                );
+            }
+            let (launch, output) = run(executable, executable.parent().unwrap(), wall, mono);
+            check_output(executable, "", launch, &output, expected);
+        };
     let clock_source = r#"from std.time import utc_now, monotonic, sleep, format_utc
 print(utc_now("ms"))
 sleep(1, "ns")
@@ -288,7 +226,7 @@ print(format_utc(0, "ms"))
         (
             "clock",
             clock_source,
-            CAPABILITIES,
+            examples.capabilities,
             format!(
                 "{wall}\n{}\nTIME_SLEEP_LIMIT_EXCEEDED\ncleaned\nX06-RUNTIME-012\n",
                 mono + 1
@@ -303,22 +241,32 @@ print(format_utc(0, "ms"))
         ),
     ] {
         let executable = root.join(format!("{label}{}", std::env::consts::EXE_SUFFIX));
-        assert_eq!(
-            build_and_run(source.to_owned(), &executable, 0, capabilities),
-            expected.as_bytes()
+        build_and_run(
+            source,
+            &executable,
+            0,
+            capabilities,
+            None,
+            expected.as_bytes(),
         );
         println!(
             "B3-1-BOUNDARY case={label} verification=complete exact=true artifact={}",
             executable.display()
         );
     }
-    for (prefix, source) in sources() {
+    for (prefix, source) in examples.sources() {
         for level in [0, 3] {
             let directory = root.join(format!("{prefix}-o{level}"));
             std::fs::create_dir(&directory).unwrap();
             let executable = directory.join(format!("tutorial{}", std::env::consts::EXE_SUFFIX));
-            let output = build_and_run(source.clone(), &executable, level, CAPABILITIES);
-            assert_eq!(output, GOLDEN, "{prefix} O{level}");
+            build_and_run(
+                source,
+                &executable,
+                level,
+                examples.capabilities,
+                Some(prefix),
+                &examples.golden,
+            );
             println!(
                 "B3-1-TUTORIAL backend=native alias={prefix} opt={level} verification=complete exact=true artifact={}",
                 executable.display()
@@ -334,18 +282,20 @@ fn run(
     directory: &std::path::Path,
     wall: i64,
     monotonic: u64,
-) -> Vec<u8> {
+) -> (serde_json::Value, std::process::Output) {
     use std::process::{Command, Stdio};
     use std::time::{Duration, Instant};
-    let mut child = Command::new(executable)
+    let mut command = Command::new(executable);
+    command
         .current_dir(directory)
+        .env_clear()
         .env("XIAO_TEST_TIME_WALL_CLOCK_UNIX_MS", wall.to_string())
         .env("XIAO_TEST_TIME_MONOTONIC_NS", monotonic.to_string())
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
-        .stdin(Stdio::null())
-        .spawn()
-        .unwrap();
+        .stdin(Stdio::null());
+    let launch = tutorial_artifact::invocation(&command);
+    let mut child = command.spawn().unwrap();
     let deadline = Instant::now() + Duration::from_secs(5);
     while child.try_wait().unwrap().is_none() {
         if Instant::now() >= deadline {
@@ -355,17 +305,5 @@ fn run(
         }
         std::thread::sleep(Duration::from_millis(5));
     }
-    let output = child.wait_with_output().unwrap();
-    assert_eq!(
-        output.status.code(),
-        Some(0),
-        "{}",
-        String::from_utf8_lossy(&output.stderr)
-    );
-    assert!(
-        output.stderr.is_empty(),
-        "{}",
-        String::from_utf8_lossy(&output.stderr)
-    );
-    output.stdout
+    (launch, child.wait_with_output().unwrap())
 }

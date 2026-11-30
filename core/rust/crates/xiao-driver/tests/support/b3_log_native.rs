@@ -72,7 +72,7 @@ pub(super) fn run_captured(
     label: &str,
     wall: Option<i64>,
     timezone: &str,
-) -> Output {
+) -> (Command, Output) {
     let executable = &artifact.executable;
     let mut command = Command::new(executable);
     command
@@ -96,7 +96,7 @@ pub(super) fn run_captured(
         &output.stderr,
     )
     .unwrap();
-    output
+    (command, output)
 }
 
 /// 原生产物身份和实际链接观察绑定到磁盘原件。

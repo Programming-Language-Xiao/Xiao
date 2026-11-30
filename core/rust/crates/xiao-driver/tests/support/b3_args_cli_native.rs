@@ -13,6 +13,12 @@ use xiao_driver::{FrontendNativeDriver, NativeBuildRequest};
 
 use super::*;
 
+/// 旧批次教程仍使用原有冻结 CLI 夹具。
+const CLI_SOURCE: &str = include_str!("../../../../../../tests/fixtures/docs/cli/tutorial.xiao");
+/// 旧批次教程仍使用同一份 CLI 黄金。
+const CLI_GOLDEN: &[u8] =
+    include_bytes!("../../../../../../tests/fixtures/docs/cli/tutorial.stdout");
+
 /// 限制测试程序的运行时间，保留它自己的原始 stdout 与 stderr。
 fn run(executable: &Path, argv: &[OsString]) -> Output {
     let mut child = Command::new(executable)

@@ -1,0 +1,132 @@
+{
+  "base_commit": "f634e819b0b18f92fe9451b227ad2e70a0cd5138",
+  "base_tree": "9d9b160fcdc9bff9561207b524c8a05dd47f75f7",
+  "stdlib_tree": "104ae4a53c4051c7506630687920efcc245f34d8",
+  "core_workspace_tree": "0b1bce5b1ef26bdac2c7b32899069d8c50d2f306",
+  "toolchain": "1.96.0",
+  "generator": 28,
+  "archive_index": "1.1",
+  "runtime_abi": "1.20",
+  "stdlib_interface": 1,
+  "candidate_kind": "uncommitted_worktree",
+  "working_tree": {
+    ".gitattributes": {
+      "bytes": 311,
+      "sha256": "272d0c1bd54c777510571d9558ce8f450c217326a99607922dffed6aa50981f3"
+    },
+    ".github/workflows/maintenance-regression.yml": {
+      "bytes": 39458,
+      "sha256": "1aa57573a08ea372275bb9a551f66bcd49c633c8984b1b089f030933718dcf94"
+    },
+    "core/rust/crates/xiao-driver/tests/20o_b3_args_cli.rs": {
+      "bytes": 13609,
+      "sha256": "05236a56f90f8df7cb622f4c72de19200efc77eab4607760f1d5c0863e51cee0"
+    },
+    "core/rust/crates/xiao-driver/tests/20o_b3_env_tutorial.rs": {
+      "bytes": 3584,
+      "sha256": "2168bc52835f2ccf20d06f9a5fa8f93e2478898dde326e16ec8813aa06f7a646"
+    },
+    "core/rust/crates/xiao-driver/tests/20o_b3_fs_tutorial.rs": {
+      "bytes": 5147,
+      "sha256": "87c9b76e1694d3cc2df0497ea2c888424812b10cd7220e1deaba7cd14a0ef88e"
+    },
+    "core/rust/crates/xiao-driver/tests/20o_b3_log_native.rs": {
+      "bytes": 11477,
+      "sha256": "92fc8f99c543db0f6d28df925350db13c0f765b18076ff88fcafd586d944f8e8"
+    },
+    "core/rust/crates/xiao-driver/tests/20o_b3_log_tutorial.rs": {
+      "bytes": 2863,
+      "sha256": "e87dba9c20b0216983ed08813827e0467f0493358ee384a193446af722cdbc84"
+    },
+    "core/rust/crates/xiao-driver/tests/20o_b3_time_tutorial.rs": {
+      "bytes": 11189,
+      "sha256": "56f9d507bf8ff3337e912c94a327386872764e2c3b9c1dbda811278685246e60"
+    },
+    "core/rust/crates/xiao-driver/tests/support/b3_args_cli_native.rs": {
+      "bytes": 10534,
+      "sha256": "92fcfdcd41d9b2d813961e30f76e2ea57ce4278e4a4c89c6847f1e90df3bc33a"
+    },
+    "core/rust/crates/xiao-driver/tests/support/b3_log_native.rs": {
+      "bytes": 7430,
+      "sha256": "7d4567c5a3c6363648aef71a56657d9f45aac2f2616b3d7af7df37b4aeaee354"
+    },
+    "docs/DevDocs/README.md": {
+      "bytes": 159038,
+      "sha256": "2e2cf19a2f7862c6b6a0af0c64dcb5bd4527649abc1fbcc2073054710104d4f9"
+    },
+    "docs/UseDocs/library/README.md": {
+      "bytes": 3543,
+      "sha256": "df9be055a51f6713555d6a00256f47e730ac36ace3e907949fdbfbbcc2cf9ca0"
+    },
+    "tools/gates/b3-log-tutorial.py": {
+      "bytes": 4362,
+      "sha256": "bc2afbbf8e381beb28293e8e10974121f6014ece5b49f1a33814a56f77785f5f"
+    },
+    "core/rust/crates/xiao-driver/tests/20o_b3_args_tutorial.rs": {
+      "bytes": 719,
+      "sha256": "05a02f64a2f4f5e26fb459e4fdac0017656cd7ed341fc5f5cc2dabb253709aef"
+    },
+    "core/rust/crates/xiao-driver/tests/20o_b3_cli_tutorial.rs": {
+      "bytes": 715,
+      "sha256": "9b2c87a406a3f4c8a0c8fae75dc9f825e18d77391546775c25a84ab041b52f37"
+    },
+    "core/rust/crates/xiao-driver/tests/support/b3_tutorial.rs": {
+      "bytes": 10223,
+      "sha256": "efa986045ac6d5db6ce55f5ce7e41888fda0b09d2691880583acaffa05b5d52d"
+    },
+    "core/rust/crates/xiao-driver/tests/support/b3_tutorial_artifact.rs": {
+      "bytes": 5652,
+      "sha256": "a303843a36720dade987a240a9a6057a7edd8afa6586a32b1ad2107f712a3fce"
+    },
+    "core/rust/crates/xiao-driver/tests/support/b3_tutorial_native.rs": {
+      "bytes": 3872,
+      "sha256": "33698ea7fbb0ded0e821e810f9a14130c122d67dae43ff9b3f0e86709f122574"
+    },
+    "docs/UseDocs/library/args.md": {
+      "bytes": 2175,
+      "sha256": "827f798fc9f3c2877cab3f9859ce9ddba28985cd8bc9dbd9087081f7d948363d"
+    },
+    "docs/UseDocs/library/cli.md": {
+      "bytes": 1852,
+      "sha256": "4296105c3f24b7a34c7d30e92dc26527eec45bd251cad0f1b5e14c1302f6a4c4"
+    },
+    "docs/UseDocs/library/env.md": {
+      "bytes": 2655,
+      "sha256": "63d3fe676277252fac5beddcac92111559a87099dca2d6c52368f2d9fbb75069"
+    },
+    "docs/UseDocs/library/fs.md": {
+      "bytes": 2528,
+      "sha256": "e8544eff8bd8800479b84ddcdd1ad7fd97afd8893a570595e3beb9f24f5a48a0"
+    },
+    "docs/UseDocs/library/log.md": {
+      "bytes": 2052,
+      "sha256": "d4f350d3268a754f337adb5076c0c522b639e83316c7f924adb103665029ad60"
+    },
+    "docs/UseDocs/library/time.md": {
+      "bytes": 2566,
+      "sha256": "3bfb8bb4c9ba5abf4a48169b057291b6ff1dd54b6e7e8b1904e803eb20b458e7"
+    },
+    "tools/gates/b3-tutorials.py": {
+      "bytes": 14779,
+      "sha256": "87334a24a3861ca9ae172479a626063e157a09d3e35127abf577bb059f36c26a"
+    }
+  },
+  "fixed_inputs": {
+    "core/rust/Cargo.lock": {
+      "bytes": 19682,
+      "sha256": "bf213bd5be054be6d0da544d0c7417bab3844581528c024bb521459a07fcac90"
+    },
+    "tests/benchmarks/Cargo.lock": {
+      "bytes": 19286,
+      "sha256": "c6268bd7fbb54912f57de27c358670a05ba1cf647c0953633a4efe6ce0837119"
+    },
+    "docs/module-registry.json": {
+      "bytes": 82610,
+      "sha256": "f909cced355e6a21a03a99b1ecd54c070402859b09df3bcb7c1a9f0ab30f791c"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261124-b3-0e/tutorials.json": {
+      "bytes": 10750,
+      "sha256": "25665474f2f3df3783f19e244d6151b46f4c690c5cc4fc3d7ceb050656543f6a"
+    }
+  }
+}

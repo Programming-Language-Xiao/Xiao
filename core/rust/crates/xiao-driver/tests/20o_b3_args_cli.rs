@@ -9,6 +9,7 @@ use xiao_driver::{
     ProtocolResponse, ProtocolTarget, RunOptions, SourceIdentity, build_archive, dispatch,
     protocol::RunArguments,
 };
+#[cfg(feature = "args-cli-native-test")]
 use xiao_intrinsics::{CAPABILITY_PROCESS, CAPABILITY_STDOUT};
 use xiao_runtime::arguments::ArgumentsSnapshot;
 use xiao_vm::VmEvent;
@@ -21,10 +22,8 @@ const ARGS_INPUT: &str =
 /// args 教程的独立黄金。
 const ARGS_GOLDEN: &[u8] =
     include_bytes!("../../../../../tests/fixtures/docs/args/tutorial.stdout");
-/// 冻结的 CLI 教程。
-const CLI_SOURCE: &str = include_str!("../../../../../tests/fixtures/docs/cli/tutorial.xiao");
-/// CLI 教程的独立黄金。
-const CLI_GOLDEN: &[u8] = include_bytes!("../../../../../tests/fixtures/docs/cli/tutorial.stdout");
+#[path = "support/b3_tutorial.rs"]
+mod tutorial;
 
 #[cfg(feature = "args-cli-native-test")]
 #[path = "support/b3_args_cli_native.rs"]
@@ -89,31 +88,11 @@ fn source_request(options: RunOptions) -> ProtocolRequest {
 #[test]
 /// 两个模块在两个导入别名下均读取正式夹具的独立黄金。
 fn both_import_paths_match_the_vm_tutorials() {
-    let input: RunArguments = serde_json::from_str(ARGS_INPUT).unwrap();
-    let snapshot = ArgumentsSnapshot::try_from(input).unwrap();
-    for (module, source, expected) in [
-        ("args", ARGS_SOURCE, ARGS_GOLDEN),
-        ("cli", CLI_SOURCE, CLI_GOLDEN),
-    ] {
-        for prefix in ["std", "stdlib"] {
-            let source = source.replacen("from std.", &format!("from {prefix}."), 1);
-            let mut request = DriverRequest::new(FrontendRequest::from_text(source))
-                .with_capabilities(
-                    CAPABILITY_STDOUT
-                        | if module == "args" {
-                            CAPABILITY_PROCESS
-                        } else {
-                            0
-                        },
-                )
-                .unwrap();
-            if module == "args" {
-                request = request.with_arguments_snapshot(snapshot.clone());
-            }
-            let result = FrontendVmDriver::new().run(&request);
-            assert!(result.is_success(), "{prefix}.{module}: {result:?}");
-            assert_eq!(stdout(&result).as_bytes(), expected, "{prefix}.{module}");
-            println!("B3-2-VM module={module} alias={prefix} exact=true");
+    for module in ["args", "cli"] {
+        let examples = tutorial::Tutorial::load(module);
+        for (alias, source) in examples.sources() {
+            examples.run_vm(alias, source);
+            println!("B3-2-VM module={module} alias={alias} exact=true");
         }
     }
 }

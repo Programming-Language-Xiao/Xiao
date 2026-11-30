@@ -13,6 +13,8 @@ on:
       - "tools/gates/controlled-cargo.py"
       - "tools/gates/b2-a6-selection.py"
       - "tools/gates/b3-log-*.py"
+      - "tools/gates/b3-tutorials.py"
+      - "docs/DevDocs/assets/20o-b3/entry-20261124-b3-0e/tutorials.json"
       - "stdlib/**"
       - ".gitattributes"
   pull_request:
@@ -27,6 +29,8 @@ on:
       - "tools/gates/controlled-cargo.py"
       - "tools/gates/b2-a6-selection.py"
       - "tools/gates/b3-log-*.py"
+      - "tools/gates/b3-tutorials.py"
+      - "docs/DevDocs/assets/20o-b3/entry-20261124-b3-0e/tutorials.json"
       - "stdlib/**"
       - ".gitattributes"
   workflow_dispatch:
@@ -102,7 +106,9 @@ jobs:
         run: python tools/gates/b2-a6-selection.py --self-test
 
       - name: Run default workspace tests
-        run: cargo test --manifest-path core/rust/Cargo.toml --workspace -- --skip b1_capabilities_have_vm_golden_outputs
+        run: >-
+          cargo test --manifest-path core/rust/Cargo.toml --workspace --
+          --skip b1_capabilities_have_vm_golden_outputs --skip tutorial_matches_vm_golden
 
       - name: Run B1 VM probe exactly once
         shell: bash
@@ -134,6 +140,22 @@ jobs:
         with:
           name: b1-f10-vm-Linux
           path: b1-f10-vm.json
+          if-no-files-found: warn
+
+      - name: Run B3-7A VM tutorial entries
+        if: ${{ !cancelled() }}
+        env:
+          XIAO_B3_JOB_ID: ${{ job.check_run_id }}
+        run: |
+          python -B -X utf8 tools/gates/b3-tutorials.py vm --target x86_64-unknown-linux-gnu \
+            --output-dir "$RUNNER_TEMP/b3-7a-vm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+
+      - name: Upload B3-7A default VM evidence
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: b3-7a-default-Linux-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/b3-7a-vm-${{ github.run_id }}-${{ github.run_attempt }}
           if-no-files-found: warn
 
   deterministic-size:
@@ -240,6 +262,7 @@ jobs:
         if: runner.os == 'Windows'
         env:
           XIAO_LLVM_ROOT: ${{ steps.msys2.outputs.msys2-location }}
+          XIAO_B3_JOB_ID: ${{ job.check_run_id }}
         run: |
           $ErrorActionPreference = 'Stop'
           $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio/Installer/vswhere.exe'
@@ -273,10 +296,7 @@ jobs:
           foreach ($name in @('INCLUDE', 'LIB', 'LIBPATH', 'XIAO_CLANG', 'XIAO_LLVM_AS', 'XIAO_LLC')) {
             "$name=$([Environment]::GetEnvironmentVariable($name))" >> $env:GITHUB_ENV
           }
-          cargo build --manifest-path core/rust/Cargo.toml --release -p xiao-runtime
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          # 固定时钟教程与配额对照使用独立 test-failpoints Runtime，不替换发布档。
-          cargo build --manifest-path core/rust/Cargo.toml --release -p xiao-runtime --features test-failpoints --target-dir core/rust/target/fixed
+          python -B -X utf8 tools/gates/b3-tutorials.py runtime --target "${{ matrix.target }}" --output-dir "$env:RUNNER_TEMP/b3-7a-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT/runtime"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           cargo build --manifest-path core/rust/Cargo.toml -p xiao-diagnostics
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
@@ -320,7 +340,7 @@ jobs:
             --skip text_path_candidates_match_native_golden_outputs `
             --skip text_path_interfaces_match_native_golden_outputs `
             --skip b1_capabilities_match_native_golden_outputs `
-            --skip log_tutorial_matches_native_golden `
+            --skip tutorial_matches_native_golden `
             --skip log_native_enforces_each_bit_and_releases_inputs `
             --skip native_concurrency_vm_native_differential_matches_from_same_ir
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
@@ -361,13 +381,15 @@ jobs:
             cargo run --manifest-path core/rust/Cargo.toml --release -p xiao-driver --example b1_library_performance -- --backend native --case all --phase all --output b1-f10-native.json
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           }
-          python -X utf8 tools/gates/b3-log-tutorial.py --target "${{ matrix.target }}" --output-dir "$env:RUNNER_TEMP/b3-5d-log"
+          python -X utf8 tools/gates/b3-log-tutorial.py --capabilities-only --target "${{ matrix.target }}" --output-dir "$env:RUNNER_TEMP/b3-5d-log-capabilities"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           exit $LASTEXITCODE
 
       - name: Build runtime and run Linux native gates
         if: runner.os == 'Linux'
         shell: bash
+        env:
+          XIAO_B3_JOB_ID: ${{ job.check_run_id }}
         run: |
           set -euo pipefail
           sudo apt-get update
@@ -381,9 +403,8 @@ jobs:
           test -n "$XIAO_TARGET_TRIPLE"
           test -x "$XIAO_STRIP"
           printf '%s\n' "XIAO_CLANG=$XIAO_CLANG" "XIAO_LLVM_AS=$XIAO_LLVM_AS" "XIAO_LLC=$XIAO_LLC" >> "$GITHUB_ENV"
-          cargo build --manifest-path core/rust/Cargo.toml --release -p xiao-runtime
-          # 固定时钟教程与配额对照使用独立 test-failpoints Runtime，不替换发布档。
-          cargo build --manifest-path core/rust/Cargo.toml --release -p xiao-runtime --features test-failpoints --target-dir core/rust/target/fixed
+          python3 -B -X utf8 tools/gates/b3-tutorials.py runtime --target "${{ matrix.target }}" \
+            --output-dir "$RUNNER_TEMP/b3-7a-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT/runtime"
           cargo build --manifest-path core/rust/Cargo.toml -p xiao-diagnostics
           export XIAO_RUNTIME_LIBRARY="$PWD/core/rust/target/release/libxiao_runtime.a"
           export XIAO_FIXED_RUNTIME_LIBRARY="$PWD/core/rust/target/fixed/release/libxiao_runtime.a"
@@ -410,7 +431,7 @@ jobs:
             --skip text_path_candidates_match_native_golden_outputs \
             --skip text_path_interfaces_match_native_golden_outputs \
             --skip b1_capabilities_match_native_golden_outputs \
-            --skip log_tutorial_matches_native_golden \
+            --skip tutorial_matches_native_golden \
             --skip log_native_enforces_each_bit_and_releases_inputs \
             --skip native_concurrency_vm_native_differential_matches_from_same_ir
           cargo test --manifest-path core/rust/Cargo.toml -p xiao-driver --test 22c_vm_concurrency
@@ -445,11 +466,13 @@ jobs:
             lscpu
             cargo run --manifest-path core/rust/Cargo.toml --release -p xiao-driver --example b1_library_performance -- --backend native --case all --phase all --output b1-f10-native.json
           fi
-          python3 -X utf8 tools/gates/b3-log-tutorial.py --target "${{ matrix.target }}" --output-dir "$RUNNER_TEMP/b3-5d-log"
+          python3 -X utf8 tools/gates/b3-log-tutorial.py --capabilities-only --target "${{ matrix.target }}" --output-dir "$RUNNER_TEMP/b3-5d-log-capabilities"
 
       - name: Build runtime and run macOS native gates
         if: runner.os == 'macOS'
         shell: bash
+        env:
+          XIAO_B3_JOB_ID: ${{ job.check_run_id }}
         run: |
           set -euo pipefail
           brew install llvm
@@ -464,9 +487,8 @@ jobs:
           test -x "$XIAO_LLC"
           test -x "$XIAO_STRIP"
           printf '%s\n' "XIAO_CLANG=$XIAO_CLANG" "XIAO_LLVM_AS=$XIAO_LLVM_AS" "XIAO_LLC=$XIAO_LLC" >> "$GITHUB_ENV"
-          cargo build --manifest-path core/rust/Cargo.toml --release -p xiao-runtime
-          # 固定时钟教程与配额对照使用独立 test-failpoints Runtime，不替换发布档。
-          cargo build --manifest-path core/rust/Cargo.toml --release -p xiao-runtime --features test-failpoints --target-dir core/rust/target/fixed
+          python3 -B -X utf8 tools/gates/b3-tutorials.py runtime --target "${{ matrix.target }}" \
+            --output-dir "$RUNNER_TEMP/b3-7a-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT/runtime"
           cargo build --manifest-path core/rust/Cargo.toml -p xiao-diagnostics
           export XIAO_RUNTIME_LIBRARY="$PWD/core/rust/target/release/libxiao_runtime.a"
           export XIAO_FIXED_RUNTIME_LIBRARY="$PWD/core/rust/target/fixed/release/libxiao_runtime.a"
@@ -494,7 +516,7 @@ jobs:
             --skip text_path_candidates_match_native_golden_outputs \
             --skip text_path_interfaces_match_native_golden_outputs \
             --skip b1_capabilities_match_native_golden_outputs \
-            --skip log_tutorial_matches_native_golden \
+            --skip tutorial_matches_native_golden \
             --skip log_native_enforces_each_bit_and_releases_inputs \
             --skip native_concurrency_vm_native_differential_matches_from_same_ir
           cargo test --manifest-path core/rust/Cargo.toml -p xiao-driver --test 22c_vm_concurrency
@@ -529,22 +551,59 @@ jobs:
             sysctl -n machdep.cpu.brand_string
             cargo run --manifest-path core/rust/Cargo.toml --release -p xiao-driver --example b1_library_performance -- --backend native --case all --phase all --output b1-f10-native.json
           fi
-          python3 -X utf8 tools/gates/b3-log-tutorial.py --target "${{ matrix.target }}" --output-dir "$RUNNER_TEMP/b3-5d-log"
+          python3 -X utf8 tools/gates/b3-log-tutorial.py --capabilities-only --target "${{ matrix.target }}" --output-dir "$RUNNER_TEMP/b3-5d-log-capabilities"
 
-      - name: Pack B3-5D log tutorial evidence
+      - name: Run B3-7A VM tutorial entries
+        if: ${{ !cancelled() }}
+        env:
+          XIAO_B3_JOB_ID: ${{ job.check_run_id }}
+        run: |
+          $tutorialRoot = Join-Path $env:RUNNER_TEMP "b3-7a-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+          python -B -X utf8 tools/gates/b3-tutorials.py vm --target "${{ matrix.target }}" --output-dir "$tutorialRoot/vm"
+
+      - name: Run B3-7A controlled native tutorial entries
+        if: ${{ !cancelled() }}
+        env:
+          XIAO_B3_JOB_ID: ${{ job.check_run_id }}
+        run: |
+          $tutorialRoot = Join-Path $env:RUNNER_TEMP "b3-7a-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+          $library = if ($IsWindows) { 'xiao_runtime.lib' } else { 'libxiao_runtime.a' }
+          $env:XIAO_RUNTIME_LIBRARY = Join-Path $pwd "core/rust/target/release/$library"
+          $env:XIAO_FIXED_RUNTIME_LIBRARY = Join-Path $pwd "core/rust/target/fixed/release/$library"
+          python -B -X utf8 tools/gates/b3-tutorials.py native --target "${{ matrix.target }}" --output-dir "$tutorialRoot/native"
+
+      - name: Pack B3-7A tutorial evidence
         if: always()
         run: |
-          if (Test-Path (Join-Path $env:RUNNER_TEMP 'b3-5d-log')) {
-            tar -czf (Join-Path $env:RUNNER_TEMP 'b3-5d-log.tar.gz') -C $env:RUNNER_TEMP b3-5d-log
+          $name = "b3-7a-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+          if (Test-Path (Join-Path $env:RUNNER_TEMP $name)) {
+            Push-Location $env:RUNNER_TEMP
+            try { python -m tarfile -c "$name.tar.gz" $name }
+            finally { Pop-Location }
+          }
+
+      - name: Upload B3-7A tutorial evidence
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: b3-7a-${{ matrix.name }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/b3-7a-${{ github.run_id }}-${{ github.run_attempt }}.tar.gz
+          if-no-files-found: warn
+
+      - name: Pack B3-5D log capability evidence
+        if: always()
+        run: |
+          if (Test-Path (Join-Path $env:RUNNER_TEMP 'b3-5d-log-capabilities')) {
+            tar -czf (Join-Path $env:RUNNER_TEMP 'b3-5d-log-capabilities.tar.gz') -C $env:RUNNER_TEMP b3-5d-log-capabilities
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           }
 
-      - name: Upload B3-5D log tutorial evidence
+      - name: Upload B3-5D log capability evidence
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: b3-5d-log-${{ matrix.name }}-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/b3-5d-log.tar.gz
+          name: b3-5d-log-capabilities-${{ matrix.name }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/b3-5d-log-capabilities.tar.gz
           if-no-files-found: warn
 
       - name: Run and audit B3-5E release log performance
@@ -644,7 +703,6 @@ jobs:
           export XIAO_TARGET_TRIPLE="$(rustc -vV | sed -n 's/^host: //p')"
           export XIAO_RUNTIME_LIBRARY="$PWD/core/rust/target/release/libxiao_runtime.a"
           test -f "$XIAO_RUNTIME_LIBRARY"
-          cargo test --manifest-path core/rust/Cargo.toml -p xiao-driver --test 20o_b3_env_tutorial env_tutorial_matches_vm_golden -- --exact --nocapture
           perf_root="$RUNNER_TEMP/b3-env-perf-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
           mkdir -p "$perf_root"
           runtime_sha="$(shasum -a 256 "$XIAO_RUNTIME_LIBRARY" | awk '{print $1}')"

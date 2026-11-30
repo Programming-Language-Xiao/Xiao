@@ -1,0 +1,311 @@
+{
+  "archive": "workspace-gates.zip",
+  "workspace_test": {
+    "groups": 203,
+    "passed": 1863,
+    "failed": 0,
+    "ignored": 70,
+    "filtered_out": 26
+  },
+  "commands": {
+    "rust-gates-attempt-1/clippy": {
+      "exit": 0,
+      "argv": [
+        "cargo",
+        "+1.96.0",
+        "clippy",
+        "--locked",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "--workspace",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "command": "rust-gates-attempt-1/clippy/command.json",
+      "shell": "pwsh"
+    },
+    "rust-gates-attempt-1/clippy-native-features": {
+      "exit": 0,
+      "argv": [
+        "cargo",
+        "+1.96.0",
+        "clippy",
+        "--locked",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-p",
+        "xiao-driver",
+        "--tests",
+        "--features",
+        "args-cli-native-test,fs-native-test,time-native-test",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "command": "rust-gates-attempt-1/clippy-native-features/command.json",
+      "shell": "pwsh"
+    },
+    "rust-gates-attempt-1/fmt": {
+      "exit": 0,
+      "argv": [
+        "cargo",
+        "+1.96.0",
+        "fmt",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "command": "rust-gates-attempt-1/fmt/command.json",
+      "shell": "pwsh"
+    },
+    "rust-gates-attempt-1/workspace": {
+      "exit": 0,
+      "argv": [
+        "cargo",
+        "+1.96.0",
+        "test",
+        "--locked",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "--workspace",
+        "--no-fail-fast"
+      ],
+      "command": "rust-gates-attempt-1/workspace/command.json",
+      "shell": "pwsh"
+    },
+    "doc-gates-attempt-1/b1-guards": {
+      "exit": 0,
+      "argv": [
+        "pwsh",
+        "-NoProfile",
+        "-File",
+        "tools/gates/b1-probe-guards.ps1",
+        "-BashPath",
+        "D:/msys64/usr/bin/bash.exe",
+        "-ReportPath",
+        "D:\\project\\Xiao\\Xiao\\target\\b3-7a-20261201\\doc-gates-attempt-1/b1-guards.json"
+      ],
+      "command": "doc-gates-attempt-1/b1-guards/command.json",
+      "shell": "pwsh"
+    },
+    "doc-gates-attempt-1/coverage": {
+      "exit": 0,
+      "argv": [
+        "bun",
+        "run",
+        "check:coverage"
+      ],
+      "command": "doc-gates-attempt-1/coverage/command.json",
+      "shell": "pwsh"
+    },
+    "doc-gates-attempt-1/diff-check": {
+      "exit": 0,
+      "argv": [
+        "cmd",
+        "/c",
+        "git",
+        "diff",
+        "--check"
+      ],
+      "command": "doc-gates-attempt-1/diff-check/command.json",
+      "shell": "pwsh"
+    },
+    "doc-gates-attempt-1/docs": {
+      "exit": 0,
+      "argv": [
+        "bun",
+        "run",
+        "check:docs"
+      ],
+      "command": "doc-gates-attempt-1/docs/command.json",
+      "shell": "pwsh"
+    },
+    "doc-gates-attempt-1/layout": {
+      "exit": 0,
+      "argv": [
+        "bun",
+        "run",
+        "check:layout"
+      ],
+      "command": "doc-gates-attempt-1/layout/command.json",
+      "shell": "pwsh"
+    },
+    "doc-gates-attempt-1/usedocs": {
+      "exit": 0,
+      "argv": [
+        "bun",
+        "run",
+        "check:usedocs"
+      ],
+      "command": "doc-gates-attempt-1/usedocs/command.json",
+      "shell": "pwsh"
+    },
+    "doc-gates-attempt-1/workflow": {
+      "exit": 0,
+      "argv": [
+        "actionlint",
+        "-color=false",
+        ".github/workflows/maintenance-regression.yml"
+      ],
+      "command": "doc-gates-attempt-1/workflow/command.json",
+      "shell": "pwsh"
+    },
+    "extra-gates-attempt-1/bun-tests": {
+      "exit": 0,
+      "argv": [
+        "bun",
+        "test"
+      ],
+      "command": "extra-gates-attempt-1/bun-tests/command.json",
+      "shell": "pwsh"
+    },
+    "extra-gates-attempt-1/protected-files": {
+      "exit": 0,
+      "argv": [
+        "cmd",
+        "/c",
+        "git",
+        "diff",
+        "--exit-code",
+        "HEAD",
+        "--",
+        "docs/module-registry.json",
+        "stdlib",
+        "tests/fixtures/docs",
+        "docs/DevDocs/assets/20o-b3/entry-20261124-b3-0e",
+        "core/rust/crates/*/src",
+        "core/rust/Cargo.lock",
+        "core/rust/Cargo.toml"
+      ],
+      "command": "extra-gates-attempt-1/protected-files/command.json",
+      "shell": "pwsh"
+    },
+    "extra-gates-attempt-1/typescript": {
+      "exit": 0,
+      "argv": [
+        "bunx",
+        "tsc",
+        "--noEmit",
+        "-p",
+        "tsconfig.json"
+      ],
+      "command": "extra-gates-attempt-1/typescript/command.json",
+      "shell": "pwsh"
+    },
+    "doc-gates-attempt-2/b1-guards": {
+      "exit": 0,
+      "argv": [
+        "pwsh",
+        "-NoProfile",
+        "-File",
+        "tools/gates/b1-probe-guards.ps1",
+        "-BashPath",
+        "D:/msys64/usr/bin/bash.exe",
+        "-ReportPath",
+        "D:\\project\\Xiao\\Xiao\\target\\b3-7a-20261201\\doc-gates-attempt-2/b1-guards.json"
+      ],
+      "command": "doc-gates-attempt-2/b1-guards/command.json",
+      "shell": "pwsh"
+    },
+    "doc-gates-attempt-2/coverage": {
+      "exit": 0,
+      "argv": [
+        "bun",
+        "run",
+        "check:coverage"
+      ],
+      "command": "doc-gates-attempt-2/coverage/command.json",
+      "shell": "pwsh"
+    },
+    "doc-gates-attempt-2/diff-check": {
+      "exit": 0,
+      "argv": [
+        "cmd",
+        "/c",
+        "git",
+        "diff",
+        "--check"
+      ],
+      "command": "doc-gates-attempt-2/diff-check/command.json",
+      "shell": "pwsh"
+    },
+    "doc-gates-attempt-2/docs": {
+      "exit": 0,
+      "argv": [
+        "bun",
+        "run",
+        "check:docs"
+      ],
+      "command": "doc-gates-attempt-2/docs/command.json",
+      "shell": "pwsh"
+    },
+    "doc-gates-attempt-2/empty-index": {
+      "exit": 0,
+      "argv": [
+        "cmd",
+        "/c",
+        "git",
+        "diff",
+        "--cached",
+        "--exit-code"
+      ],
+      "command": "doc-gates-attempt-2/empty-index/command.json",
+      "shell": "pwsh"
+    },
+    "doc-gates-attempt-2/layout": {
+      "exit": 0,
+      "argv": [
+        "bun",
+        "run",
+        "check:layout"
+      ],
+      "command": "doc-gates-attempt-2/layout/command.json",
+      "shell": "pwsh"
+    },
+    "doc-gates-attempt-2/protected-files": {
+      "exit": 0,
+      "argv": [
+        "cmd",
+        "/c",
+        "git",
+        "diff",
+        "--exit-code",
+        "HEAD",
+        "--",
+        "docs/module-registry.json",
+        "stdlib",
+        "tests/fixtures/docs",
+        "docs/DevDocs/assets/20o-b3/entry-20261124-b3-0e",
+        "core/rust/crates/*/src",
+        "core/rust/Cargo.lock",
+        "core/rust/Cargo.toml"
+      ],
+      "command": "doc-gates-attempt-2/protected-files/command.json",
+      "shell": "pwsh"
+    },
+    "doc-gates-attempt-2/usedocs": {
+      "exit": 0,
+      "argv": [
+        "bun",
+        "run",
+        "check:usedocs"
+      ],
+      "command": "doc-gates-attempt-2/usedocs/command.json",
+      "shell": "pwsh"
+    },
+    "doc-gates-attempt-2/workflow": {
+      "exit": 0,
+      "argv": [
+        "actionlint",
+        "-color=false",
+        ".github/workflows/maintenance-regression.yml"
+      ],
+      "command": "doc-gates-attempt-2/workflow/command.json",
+      "shell": "pwsh"
+    }
+  }
+}

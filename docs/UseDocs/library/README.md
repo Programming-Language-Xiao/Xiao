@@ -30,9 +30,16 @@ ABI 1.19、生成器 22 提供 `cmath` 的 15 个浮点包装，以及全局函�
 
 `lint`、`lfloat` 属于语言数值基础。内核、显式除法和转换的证据范围见[转换说明](../language/basics/types/conversions.md)。
 
-程序参数快照 `args` 和纯 Xiao 分组 `cli` 已进入 B3-2 实施。教程登记为 `planned`。[args 教程](../../DevDocs/assets/20o-b3/entry-20261124-b3-0e/tutorials/args.md) · [cli 教程](../../DevDocs/assets/20o-b3/entry-20261124-b3-0e/tutorials/cli.md)
+## B3 宿主库与参数分组
 
-文件系统路径操作 `fs` 的普通宿主模式已通过三平台内部验收，教程登记为 `planned`。[fs 教程候选](../../DevDocs/assets/20o-b3/entry-20261124-b3-0e/tutorials/fs.md) · [当前验收记录](../../DevDocs/assets/20o-b3/entry-20261126-b3-3-rename-fix/README.md)
+以下六份草稿包含与冻结夹具逐字一致的完整示例，发布状态为 `planned`。
+
+- [time 时间与时钟](time.md)
+- [args 程序参数](args.md)
+- [cli 按参数终止符分组](cli.md)
+- [fs 文件系统路径操作](fs.md)
+- [env 运行环境变量](env.md)
+- [log 标准输出日志](log.md)
 
 ## 首批模块
 

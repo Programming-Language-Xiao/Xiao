@@ -79,7 +79,7 @@ fn log_native_enforces_each_bit_and_releases_inputs() {
             let build = request(&root, &name, LOG_ONLY, mask, level, false);
             let artifact = FrontendNativeDriver::new().build(&build).unwrap().native;
             let trace = root.join(format!("{name}.release.tsv"));
-            let output = run_captured(&artifact, &trace, "", None, "UTC0");
+            let (_, output) = run_captured(&artifact, &trace, "", None, "UTC0");
             record(&build, &artifact, output.status.code());
             let diagnostic = String::from_utf8(output.stderr).unwrap();
             assert_eq!(output.status.code(), Some(3), "{diagnostic}");
@@ -110,7 +110,8 @@ fn log_native_tasks_share_run_quota() {
         let artifact = FrontendNativeDriver::new().build(&build).unwrap().native;
         for pass in 1..=2 {
             let trace = root.join(format!("{name}-{pass}.release.tsv"));
-            let output = run_captured(&artifact, &trace, &format!("{pass}."), Some(WALL), "UTC0");
+            let (_, output) =
+                run_captured(&artifact, &trace, &format!("{pass}."), Some(WALL), "UTC0");
             record(&build, &artifact, output.status.code());
             assert_eq!(output.status.code(), Some(3), "{:?}", output.stderr);
             assert_eq!(output.stdout, stdout);

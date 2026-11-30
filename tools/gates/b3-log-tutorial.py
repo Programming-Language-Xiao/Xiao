@@ -61,6 +61,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--target")
+    parser.add_argument("--capabilities-only", action="store_true")
     args = parser.parse_args()
     root = args.output_dir.resolve()
     root.mkdir(parents=True)
@@ -82,12 +83,10 @@ def main():
         "ci": {key: env[key] for key in ("GITHUB_SHA", "GITHUB_WORKFLOW_SHA", "GITHUB_RUN_ID",
                "GITHUB_RUN_ATTEMPT", "GITHUB_JOB", "RUNNER_OS", "RUNNER_ARCH") if key in env},
     })
-    for test_file, name, ignored in (
-        ("20o_b3_log_tutorial", "log_tutorial_matches_vm_golden", False),
-        ("20o_b3_log_tutorial", "log_tutorial_matches_native_golden", True),
-        ("20o_b3_log_native", "log_native_enforces_each_bit_and_releases_inputs", True),
-    ):
-        run_exact(repo, root, env, target, test_file, name, ignored)
+    if not args.capabilities_only:
+        run_exact(repo, root, env, target, "20o_b3_log_tutorial", "log_tutorial_matches_vm_golden", False)
+        run_exact(repo, root, env, target, "20o_b3_log_tutorial", "log_tutorial_matches_native_golden", True)
+    run_exact(repo, root, env, target, "20o_b3_log_native", "log_native_enforces_each_bit_and_releases_inputs", True)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,67 @@
+{
+  "workflow": ".github/workflows/maintenance-regression.yml",
+  "base_commit": "f634e819b0b18f92fe9451b227ad2e70a0cd5138",
+  "candidate_has_commit": false,
+  "query": {
+    "exit": 0,
+    "argv": [
+      "gh",
+      "run",
+      "list",
+      "--repo",
+      "Programming-Language-Xiao/Xiao",
+      "--workflow",
+      "maintenance-regression.yml",
+      "--commit",
+      "f634e819b0b18f92fe9451b227ad2e70a0cd5138",
+      "--json",
+      "databaseId,headSha,attempt,conclusion,status,url"
+    ],
+    "archive": "logs.zip",
+    "stdout": "windows/github/stdout.log",
+    "stderr": "windows/github/stderr.log",
+    "result": []
+  },
+  "jobs": [
+    {
+      "platform": "linux",
+      "target": "x86_64-unknown-linux-gnu",
+      "object_format": "elf",
+      "configured_job": "workspace-default-tests",
+      "run_id": null,
+      "job_id": null,
+      "attempt": null,
+      "state": "not_run"
+    },
+    {
+      "platform": "windows",
+      "target": "x86_64-pc-windows-msvc",
+      "object_format": "coff",
+      "configured_job": "native-regression",
+      "run_id": null,
+      "job_id": null,
+      "attempt": null,
+      "state": "not_run"
+    },
+    {
+      "platform": "linux",
+      "target": "x86_64-unknown-linux-gnu",
+      "object_format": "elf",
+      "configured_job": "native-regression",
+      "run_id": null,
+      "job_id": null,
+      "attempt": null,
+      "state": "not_run"
+    },
+    {
+      "platform": "macos",
+      "target": "aarch64-apple-darwin",
+      "object_format": "macho",
+      "configured_job": "native-regression",
+      "run_id": null,
+      "job_id": null,
+      "attempt": null,
+      "state": "not_run"
+    }
+  ]
+}
