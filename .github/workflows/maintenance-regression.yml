@@ -598,13 +598,13 @@ jobs:
           fi
           test -f "$XIAO_RUNTIME_LIBRARY"
           test -f "$XIAO_FIXED_RUNTIME_LIBRARY"
-          export XIAO_B3_6C_TASK="$RUNNER_TEMP/b3-6-native-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
-          mkdir -p "$XIAO_B3_6C_TASK"
+          export XIAO_B3_6C_EVIDENCE="$RUNNER_TEMP/b3-6-native-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          mkdir -p "$XIAO_B3_6C_EVIDENCE"
           cargo test --manifest-path core/rust/Cargo.toml -p xiao-driver --test 20o_b3_carrier -- --ignored carrier_native_matches_vm --exact --nocapture
           if [ "$RUNNER_OS" = "Windows" ]; then
-            tar --force-local -czf "$XIAO_B3_6C_TASK.tar.gz" -C "$XIAO_B3_6C_TASK" .
+            tar --force-local -czf "$XIAO_B3_6C_EVIDENCE.tar.gz" -C "$XIAO_B3_6C_EVIDENCE" .
           else
-            tar -czf "$XIAO_B3_6C_TASK.tar.gz" -C "$XIAO_B3_6C_TASK" .
+            tar -czf "$XIAO_B3_6C_EVIDENCE.tar.gz" -C "$XIAO_B3_6C_EVIDENCE" .
           fi
       - name: Upload B3-6 carrier native evidence
         if: always()
