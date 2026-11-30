@@ -326,6 +326,12 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           cargo test --manifest-path core/rust/Cargo.toml -p xiao-driver --test 22c_vm_concurrency
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          foreach ($carrierTest in @('carrier_imports_exports_and_isolation', 'carrier_types_ir_tac', 'carrier_replays_xiaoc_and_xar', 'carrier_capabilities_and_run_control', 'official_qualified_member_missing_export_is_source_rejected')) {
+            cargo test --manifest-path core/rust/Cargo.toml -p xiao-driver --test 20o_b3_carrier -- $carrierTest --exact --nocapture
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+          cargo test --manifest-path core/rust/Cargo.toml -p xiao-driver --test 20o_b3_carrier -- --ignored carrier_native_matches_vm --exact --nocapture
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           foreach ($testName in @('native_concurrency_llvm_assembly_fixtures', 'native_concurrency_shared_c_layout_probe', 'native_concurrency_vm_native_differential_matches_from_same_ir')) {
             $testOutput = cargo test --manifest-path core/rust/Cargo.toml -p xiao-driver --test 22d_llvm_concurrency -- --ignored $testName --exact --nocapture 2>&1
             $testExit = $LASTEXITCODE
@@ -410,6 +416,9 @@ jobs:
             --skip log_native_enforces_each_bit_and_releases_inputs \
             --skip native_concurrency_vm_native_differential_matches_from_same_ir
           cargo test --manifest-path core/rust/Cargo.toml -p xiao-driver --test 22c_vm_concurrency
+          for carrier_test in carrier_imports_exports_and_isolation carrier_types_ir_tac carrier_replays_xiaoc_and_xar carrier_capabilities_and_run_control official_qualified_member_missing_export_is_source_rejected; do
+            cargo test --manifest-path core/rust/Cargo.toml -p xiao-driver --test 20o_b3_carrier -- "$carrier_test" --exact --nocapture
+          done
           run_exact_native_test() {
             local test_name="$1"
             local test_file="${2:-22d_llvm_concurrency}"
@@ -491,6 +500,9 @@ jobs:
             --skip log_native_enforces_each_bit_and_releases_inputs \
             --skip native_concurrency_vm_native_differential_matches_from_same_ir
           cargo test --manifest-path core/rust/Cargo.toml -p xiao-driver --test 22c_vm_concurrency
+          for carrier_test in carrier_imports_exports_and_isolation carrier_types_ir_tac carrier_replays_xiaoc_and_xar carrier_capabilities_and_run_control official_qualified_member_missing_export_is_source_rejected; do
+            cargo test --manifest-path core/rust/Cargo.toml -p xiao-driver --test 20o_b3_carrier -- "$carrier_test" --exact --nocapture
+          done
           run_exact_native_test() {
             local test_name="$1"
             local test_file="${2:-22d_llvm_concurrency}"
