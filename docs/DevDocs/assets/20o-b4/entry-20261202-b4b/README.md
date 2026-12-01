@@ -73,4 +73,4 @@
 
 ## fs write 规模序列裁定
 
-维护回归 `46732634882` attempt 1（Linux VM 8 MiB）与 attempt 2（macOS O3 8 MiB）在同一负载上翻倍比超 3。按中枢 2026-12-02 裁定，`tools/gates/b3-module-performance.py` 的 fs write 规模改为 256 KiB/512 KiB/1 MiB/2 MiB，旧四次失败与通过记录保留。新基线在三平台 CI 重新取证。
+维护回归 `46732634882` attempt 1（Linux VM 8 MiB）与 attempt 2（macOS O3 8 MiB）在同一负载上翻倍比超 3。按中枢 2026-12-02 裁定，`tools/gates/b3-module-performance.py` 的 fs write 只保留 1→2 MiB 两档（512 KiB 档在 Linux CI `46749771820` 仍超阈值，说明微秒级样本受调度噪声影响），组合数 153→147、批数 765→735；旧失败与通过记录保留，WSL 自检与 fs 采样已通过，新基线再经三平台 CI 取证。

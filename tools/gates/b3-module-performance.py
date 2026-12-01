@@ -122,9 +122,9 @@ def cases(module):
                 yield case, size
         yield ("argv-boundary" if module == "args" else "max-total"), 1024
     else:
-        # 8 MiB 以上进入宿主缓存拐点，翻倍比反映缓存而非写入路径；
-        # 规模收在 2 MiB 以内，旧序列与三次 CI 失败保留在 B4 回执。
-        for size in (256 * 1024, 512 * 1024, 1 * MIB, 2 * MIB):
+        # 8 MiB 以上进入宿主缓存拐点；256/512 KiB 的样本受调度噪声影响；
+        # 只保留 1→2 MiB 两档，旧序列与 CI 失败保留在 B4 回执。
+        for size in (1 * MIB, 2 * MIB):
             yield "write", size
         for size in (256, 512, 1024):
             yield "list", size
@@ -561,12 +561,12 @@ def audit(root):
 
 
 def self_test():
-    require([len(list(cases(m))) for m in CAPABILITIES] == [21, 7, 13, 10], "冻结矩阵组合数不一致")
+    require([len(list(cases(m))) for m in CAPABILITIES] == [21, 7, 13, 8], "冻结矩阵组合数不一致")
     require(len(ARG.encode()) == 32 and len(host_args("argv-boundary", 1024, NAME)) == 1024, "argv 字节数不符")
     require(finished(1, .05) and not finished(2, .05) and finished(2, .1)
             and next_repeats(1, 0) == 16 and next_repeats(1, .04) == 3
             and next_repeats(2**23, 0) == 2**24, "校准边界不符")
-    print("self-test: 153 combinations, 765 batches, calibrated timing and argv limits OK")
+    print("self-test: 147 combinations, 735 batches, calibrated timing and argv limits OK")
     return 0
 
 

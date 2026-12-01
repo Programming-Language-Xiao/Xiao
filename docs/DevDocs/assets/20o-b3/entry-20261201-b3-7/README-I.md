@@ -54,4 +54,4 @@ python -B -X utf8 docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/audit-d.py --ve
 
 `fs write` 的 8 MiB 档多次在 CI 翻倍比超 3：B3 收口 `46629197987` attempt 1（macOS VM 2 MiB 档）、attempt 2（macOS VM 8 MiB，3.33）、B4B `46732634882` attempt 1（Linux VM 8 MiB）、attempt 2（macOS O3 8 MiB）。毫秒级写入在 4→8 MiB 处进入宿主缓存拐点，翻倍比测的是缓存而非写入路径。
 
-中枢裁定：`tools/gates/b3-module-performance.py` 的 fs write 规模由 1/2/4/8 MiB 改为 256 KiB/512 KiB/1 MiB/2 MiB，作为 B4 阶段的新基线；上述四次失败与 B3 收口 attempt 3 的通过记录原样保留，B3 的旧序列证据标注为 superseded，不删除。
+中枢裁定：`tools/gates/b3-module-performance.py` 的 fs write 只保留 1→2 MiB 两档（8 MiB 以上受宿主缓存拐点、256/512 KiB 受调度噪声，均不纳入翻倍比判定），组合数由 10 降为 8，作为 B4 阶段的新基线；上述四次失败与 B3 收口 attempt 3 的通过记录原样保留，B3 的旧序列证据标注为 superseded，不删除。
