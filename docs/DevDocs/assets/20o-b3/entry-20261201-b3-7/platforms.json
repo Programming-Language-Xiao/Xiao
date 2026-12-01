@@ -11380,5 +11380,1423 @@
         "stderr": "logs/c/linux-workspace-lf.stderr.log"
       }
     }
+  },
+  "b3_7h": {
+    "run": {
+      "id": 46597752831,
+      "run_attempt": 1,
+      "head_sha": "1bc177fb86beacb3d440ba4b28079c229764c64a",
+      "path": ".github/workflows/maintenance-regression.yml",
+      "html_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46597752831",
+      "conclusion": "success",
+      "successful_jobs": 6
+    },
+    "macos_resources": {
+      "run_id": 46597752831,
+      "job_id": 142471021494,
+      "attempt": 1,
+      "commit": "1bc177fb86beacb3d440ba4b28079c229764c64a",
+      "artifact_id": 15463579272,
+      "artifact": {
+        "file": "b3-7g-resources-macOS-46597752831-1.zip",
+        "bytes": 7935788,
+        "sha256": "d9d064733d7e4eb7d72d8f57b4b56ffd45a31f38e90772e8e4941deca0c76b94"
+      },
+      "artifact_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46597752831/artifacts/15463579272",
+      "status": "passed",
+      "target": "aarch64-apple-darwin",
+      "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: aarch64-apple-darwin\nrelease: 1.96.0\nLLVM version: 22.1.2\n",
+      "archive_member": "macOS/resources.json",
+      "proof_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/supplement-originals.zip",
+      "fixture": {
+        "archive_path": "docs/DevDocs/assets/20o-b3/entry-20261124-b3-1/macos.zip",
+        "archive": {
+          "path": "/Users/runner/work/Xiao/Xiao/docs/DevDocs/assets/20o-b3/entry-20261124-b3-1/macos.zip",
+          "bytes": 3432065,
+          "sha256": "015ee0df5eb6197055bf1d7e7565ac9c8aa46fd2d5e7ca5f89b3361e80551fc6"
+        },
+        "member": "temp/xiao-b3-1-tutorial-4062/std-o0/tutorial",
+        "file": {
+          "path": "/Users/runner/work/_temp/b3-7g-resources-46597752831-1/b3-1-g23",
+          "bytes": 1567304,
+          "sha256": "b24945763e89216d4176ed8f3918775f16da7a5e876b139558082afb20b38fee"
+        }
+      },
+      "suites": {
+        "runtime": {
+          "exit": 0,
+          "counts": {
+            "passed": 321,
+            "failed": 0,
+            "ignored": 1
+          },
+          "command": {
+            "archive_member": "macOS/runtime/command.json",
+            "bytes": 695,
+            "sha256": "85084f94d83bc82ece4d1a8709e0650a832483a4039f235565fb658cbbc31b28"
+          },
+          "stdout": {
+            "archive_member": "macOS/runtime/stdout.log",
+            "bytes": 183212,
+            "sha256": "56e0c4d9f82ceeab91052df16e002206d30e62576b9235ff391b94419fe71aba"
+          },
+          "stderr": {
+            "archive_member": "macOS/runtime/stderr.log",
+            "bytes": 953,
+            "sha256": "760f14022f93c034c24bc9bb3344159734168208744879404fa166218a97e50f"
+          }
+        },
+        "20o_b3_time_tutorial": {
+          "exit": 0,
+          "counts": {
+            "passed": 4,
+            "failed": 0,
+            "ignored": 0
+          },
+          "command": {
+            "archive_member": "macOS/20o_b3_time_tutorial/command.json",
+            "bytes": 746,
+            "sha256": "5120da26760fa8878db6b9b575ec8e040740e5da5db63c5f9911e0ff94716e08"
+          },
+          "stdout": {
+            "archive_member": "macOS/20o_b3_time_tutorial/stdout.log",
+            "bytes": 703,
+            "sha256": "66ff0ca7bc8fca4b0a60dc574d9492c58992b2042b3a618da44834dc9ff37808"
+          },
+          "stderr": {
+            "archive_member": "macOS/20o_b3_time_tutorial/stderr.log",
+            "bytes": 228,
+            "sha256": "dd12fae32f8f0187d910aee5cd7d606d00a553562d31043de2f509815d31e77e"
+          }
+        },
+        "20o_b3_args_cli": {
+          "exit": 0,
+          "counts": {
+            "passed": 7,
+            "failed": 0,
+            "ignored": 1
+          },
+          "command": {
+            "archive_member": "macOS/20o_b3_args_cli/command.json",
+            "bytes": 778,
+            "sha256": "858d6a8d8a862184f4a000320c30751965535ffd05434cc1f959be4e4a611826"
+          },
+          "stdout": {
+            "archive_member": "macOS/20o_b3_args_cli/stdout.log",
+            "bytes": 1335,
+            "sha256": "c28f964b23cf530a12307d603ac3090b5a7a124fd435fa5f9e8f4136a95023dc"
+          },
+          "stderr": {
+            "archive_member": "macOS/20o_b3_args_cli/stderr.log",
+            "bytes": 310,
+            "sha256": "aa88309157655c4fcadcb0da56ffc8d42d4f407cdfe2db6a0550051f96096f6b"
+          }
+        },
+        "20o_b3_fs_tutorial": {
+          "exit": 0,
+          "counts": {
+            "passed": 2,
+            "failed": 0,
+            "ignored": 0
+          },
+          "command": {
+            "archive_member": "macOS/20o_b3_fs_tutorial/command.json",
+            "bytes": 740,
+            "sha256": "5f44729793744f206a25d8514f4ae643df029bd5994a9538641062cc55f1e63e"
+          },
+          "stdout": {
+            "archive_member": "macOS/20o_b3_fs_tutorial/stdout.log",
+            "bytes": 489,
+            "sha256": "c034c29a7a6ae178c15ad831adb5047b3286b639c9ad1c2d5d9cc1768fd9f285"
+          },
+          "stderr": {
+            "archive_member": "macOS/20o_b3_fs_tutorial/stderr.log",
+            "bytes": 224,
+            "sha256": "1483bc826af8c4e0c430dd2454a68c4c07637e53284b24630bb1aef6b851cf29"
+          }
+        },
+        "20o_b3_env": {
+          "exit": 0,
+          "counts": {
+            "passed": 7,
+            "failed": 0,
+            "ignored": 8
+          },
+          "command": {
+            "archive_member": "macOS/20o_b3_env/command.json",
+            "bytes": 717,
+            "sha256": "95602fb89ed76447e5e7ab2141d60fcb5e126abbeef62225501e934e856831b5"
+          },
+          "stdout": {
+            "archive_member": "macOS/20o_b3_env/stdout.log",
+            "bytes": 2864,
+            "sha256": "0399f043ae347aaa7fd2fabb791734f465057a0c80b7a407018b5797dfc17ae2"
+          },
+          "stderr": {
+            "archive_member": "macOS/20o_b3_env/stderr.log",
+            "bytes": 208,
+            "sha256": "e567dcc3922b2c2e6d78a27ad296262bd5a0666844d8adf5a9236b5eb3cea5b9"
+          }
+        },
+        "20o_b3_log_vm": {
+          "exit": 0,
+          "counts": {
+            "passed": 6,
+            "failed": 0,
+            "ignored": 0
+          },
+          "command": {
+            "archive_member": "macOS/20o_b3_log_vm/command.json",
+            "bytes": 725,
+            "sha256": "a1f0e3556f16d2f10740c3a0ad41a895f2782f993eef4f7fe1fb7afa01d0058f"
+          },
+          "stdout": {
+            "archive_member": "macOS/20o_b3_log_vm/stdout.log",
+            "bytes": 967,
+            "sha256": "cd211774d0ddb8c6a512cb56c00aee7f5d34b39fa80ac62349c7d6dbd40449c8"
+          },
+          "stderr": {
+            "archive_member": "macOS/20o_b3_log_vm/stderr.log",
+            "bytes": 214,
+            "sha256": "98b465e4fdf09a1a59c1b306f4d353969595a94302cad8ceba349b114f7611ec"
+          }
+        },
+        "args-cli-native": {
+          "exit": 0,
+          "counts": {
+            "passed": 1,
+            "failed": 0,
+            "ignored": 0
+          },
+          "command": {
+            "archive_member": "macOS/args-cli-native/command.json",
+            "bytes": 872,
+            "sha256": "57d280d97a3a3899b6e9434372a1a67abcd47907d783a03690e37b36670d523e"
+          },
+          "stdout": {
+            "archive_member": "macOS/args-cli-native/stdout.log",
+            "bytes": 6980,
+            "sha256": "bd47b50064b8aabb6a22a4c829339a5204e894c8f93d9095abd3e56ece4a88f7"
+          },
+          "stderr": {
+            "archive_member": "macOS/args-cli-native/stderr.log",
+            "bytes": 218,
+            "sha256": "4756759487e0a1385c44aefa6038b0095c0dd3e6143441ded1ad11256e00946c"
+          }
+        }
+      },
+      "required": {
+        "time": {
+          "abi::abi_time::tests::host_wait_respects_duration_and_cooperative_cancel": {
+            "suite": "runtime",
+            "status": "ok"
+          },
+          "abi::abi_time::tests::validates_borrowed_inputs_and_preserves_owned_output_on_failure": {
+            "suite": "runtime",
+            "status": "ok"
+          },
+          "time::tests::controlled_sleep_checks_control_before_completion": {
+            "suite": "runtime",
+            "status": "ok"
+          },
+          "time::tests::formats_frozen_bounds_and_negative_fractions": {
+            "suite": "runtime",
+            "status": "ok"
+          },
+          "time_driver_control_interrupts_a_long_sleep": {
+            "suite": "20o_b3_time_tutorial",
+            "status": "ok"
+          },
+          "time_vm_errors_and_child_clock_follow_the_frozen_contract": {
+            "suite": "20o_b3_time_tutorial",
+            "status": "ok"
+          }
+        },
+        "args": {
+          "abi::abi_args::tests::abi_validates_before_replacing_owned_output": {
+            "suite": "runtime",
+            "status": "ok"
+          },
+          "args_snapshot_is_shared_with_children_and_scoped_to_one_run": {
+            "suite": "20o_b3_args_cli",
+            "status": "ok"
+          },
+          "arguments::tests::admission_checks_count_then_each_item_in_order": {
+            "suite": "runtime",
+            "status": "ok"
+          },
+          "arguments::tests::allocation_failure_does_not_publish_a_partial_result": {
+            "suite": "runtime",
+            "status": "ok"
+          },
+          "arguments::tests::host_encoding_is_strict_and_checks_items_in_order": {
+            "suite": "runtime",
+            "status": "ok"
+          },
+          "arguments::tests::owned_results_keep_the_snapshot_private_and_independent": {
+            "suite": "runtime",
+            "status": "ok"
+          },
+          "native::args_cli_matches_native_goldens_and_boundaries": {
+            "suite": "args-cli-native",
+            "status": "ok"
+          },
+          "protocol_rejects_invalid_and_oversized_arguments_without_echoing_them": {
+            "suite": "20o_b3_args_cli",
+            "status": "ok"
+          },
+          "protocol_replays_frozen_args_from_all_three_entries": {
+            "suite": "20o_b3_args_cli",
+            "status": "ok"
+          }
+        },
+        "cli": {
+          "cli_checks_static_and_dynamic_argument_types": {
+            "suite": "20o_b3_args_cli",
+            "status": "ok"
+          },
+          "cli_limits_count_and_utf8_bytes_before_grouping": {
+            "suite": "20o_b3_args_cli",
+            "status": "ok"
+          },
+          "cli_returns_two_fresh_groups_and_keeps_nul": {
+            "suite": "20o_b3_args_cli",
+            "status": "ok"
+          },
+          "native::args_cli_matches_native_goldens_and_boundaries": {
+            "suite": "args-cli-native",
+            "status": "ok"
+          }
+        },
+        "fs": {
+          "filesystem::tests::fs_atomic_no_replace_has_one_winner_and_no_staging_files": {
+            "suite": "runtime",
+            "status": "ok"
+          },
+          "filesystem::tests::fs_enumeration_sorts_and_is_all_or_nothing": {
+            "suite": "runtime",
+            "status": "ok"
+          },
+          "filesystem::tests::fs_error_order_and_budgets_precede_host_calls": {
+            "suite": "runtime",
+            "status": "ok"
+          },
+          "filesystem::tests::fs_operations_handle_the_link_entry_and_preserve_its_target": {
+            "suite": "runtime",
+            "status": "ok"
+          },
+          "filesystem::tests::fs_rename_and_remove_preserve_nonempty_directories": {
+            "suite": "runtime",
+            "status": "ok"
+          },
+          "filesystem::tests::fs_write_precommit_cancel_and_deadline_clean_up": {
+            "suite": "runtime",
+            "status": "ok"
+          },
+          "fs_permission_and_validation_precede_host_access": {
+            "suite": "20o_b3_fs_tutorial",
+            "status": "ok"
+          }
+        },
+        "env": {
+          "cli_process_captures_only_authorized_omitted_environment": {
+            "suite": "20o_b3_env",
+            "status": "ok"
+          },
+          "environment::tests::byte_limits_include_exact_name_and_value_boundaries": {
+            "suite": "runtime",
+            "status": "ok"
+          },
+          "environment::tests::gates_host_source_and_keeps_distinct_snapshots": {
+            "suite": "runtime",
+            "status": "ok"
+          },
+          "environment::tests::interruptions_preserve_entries_and_budget": {
+            "suite": "runtime",
+            "status": "ok"
+          },
+          "environment::tests::output_allocation_failure_preserves_the_snapshot": {
+            "suite": "runtime",
+            "status": "ok"
+          },
+          "environment::tests::pair_budget_counts_only_committed_names": {
+            "suite": "runtime",
+            "status": "ok"
+          },
+          "environment::tests::platform_name_equivalence_governs_duplicate_lookup_and_removal": {
+            "suite": "runtime",
+            "status": "ok"
+          },
+          "environment::tests::rejects_invalid_names_and_values": {
+            "suite": "runtime",
+            "status": "ok"
+          },
+          "environment::tests::rejects_invalid_native_unicode": {
+            "suite": "runtime",
+            "status": "ok"
+          },
+          "environment::tests::shares_committed_mutations_only_within_one_run": {
+            "suite": "runtime",
+            "status": "ok"
+          },
+          "environment::tests::total_budget_accounts_for_replacement_and_failure": {
+            "suite": "runtime",
+            "status": "ok"
+          },
+          "environment::tests::validates_types_authorization_arguments_and_budget_before_checkpoint": {
+            "suite": "runtime",
+            "status": "ok"
+          },
+          "vm_environment_errors_and_byte_limits": {
+            "suite": "20o_b3_env",
+            "status": "ok"
+          },
+          "vm_environment_is_shared_with_workers_and_uses_run_control": {
+            "suite": "20o_b3_env",
+            "status": "ok"
+          },
+          "vm_snapshots_are_distinct_and_invalid_input_is_rejected_before_execution": {
+            "suite": "20o_b3_env",
+            "status": "ok"
+          }
+        },
+        "log": {
+          "child_writes_use_one_run_quota_and_capture_even_with_one_debug_event": {
+            "suite": "20o_b3_log_vm",
+            "status": "ok"
+          },
+          "driver_control_uses_cancellation_before_an_expired_run": {
+            "suite": "20o_b3_log_vm",
+            "status": "ok"
+          },
+          "log::tests::attempts_include_1023_and_1024_and_reject_1025": {
+            "suite": "runtime",
+            "status": "ok"
+          },
+          "log::tests::concurrent_writers_share_quotas_and_flush_whole_records_in_delivery_order": {
+            "suite": "runtime",
+            "status": "ok"
+          },
+          "log::tests::controls_and_operation_timeout_apply_before_and_after_delivery_starts": {
+            "suite": "runtime",
+            "status": "ok"
+          },
+          "log::tests::cumulative_bytes_include_separators_and_reject_one_over": {
+            "suite": "runtime",
+            "status": "ok"
+          },
+          "log::tests::four_levels_empty_and_multibyte_messages_use_fixed_utc_and_flush": {
+            "suite": "runtime",
+            "status": "ok"
+          },
+          "log::tests::message_and_encoded_byte_limits_include_the_boundary": {
+            "suite": "runtime",
+            "status": "ok"
+          },
+          "log::tests::rejected_admission_and_failed_io_keep_the_right_quota_and_bytes": {
+            "suite": "runtime",
+            "status": "ok"
+          },
+          "log::tests::signature_capabilities_parameters_and_budget_precede_host_access": {
+            "suite": "runtime",
+            "status": "ok"
+          },
+          "log::tests::waiting_for_output_checks_control_and_deadline_without_reading_wall_clock": {
+            "suite": "runtime",
+            "status": "ok"
+          },
+          "log::tests::wall_samples_can_go_back_and_clock_conversion_and_allocation_errors_propagate": {
+            "suite": "runtime",
+            "status": "ok"
+          },
+          "table_drop_uses_the_same_log_output_and_catch_finally_keep_release_order": {
+            "suite": "20o_b3_log_vm",
+            "status": "ok"
+          }
+        }
+      },
+      "suite_ignored": {
+        "abi::abi_env::log_tests::native_log_operation_timeout_keeps_written_bytes": {
+          "status": "ignored",
+          "reason": "原生 ABI 专项使用真实十秒期限",
+          "suite": "runtime",
+          "followup": {
+            "status": "passed",
+            "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/jobs/142198034737.log",
+            "run_id": 46510958596,
+            "job_id": 142198034737,
+            "attempt": 2
+          }
+        },
+        "native::args_cli_matches_native_goldens_and_boundaries": {
+          "status": "ignored",
+          "reason": "需要独立任务根、发布版 Runtime 和指定 LLVM 工具链",
+          "suite": "20o_b3_args_cli",
+          "followup": {
+            "suite": "args-cli-native",
+            "status": "passed"
+          }
+        },
+        "native::native_env_driver_injects_snapshot_with_random_nonce": {
+          "status": "ignored",
+          "reason": "需要本批 release Runtime 和固定 LLVM 工具",
+          "suite": "20o_b3_env",
+          "followup": {
+            "status": "passed",
+            "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/jobs/142198034737.log",
+            "run_id": 46510958596,
+            "job_id": 142198034737,
+            "attempt": 2
+          }
+        },
+        "native::native_env_entry_resolves_host_and_explicit_inputs": {
+          "status": "ignored",
+          "reason": "需要本批 release Runtime 和固定 LLVM 工具",
+          "suite": "20o_b3_env",
+          "followup": {
+            "status": "passed",
+            "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/jobs/142198034737.log",
+            "run_id": 46510958596,
+            "job_id": 142198034737,
+            "attempt": 2
+          }
+        },
+        "native::native_env_o0_o3_matches_vm_and_owns_outputs": {
+          "status": "ignored",
+          "reason": "需要本批 release Runtime 和固定 LLVM 工具",
+          "suite": "20o_b3_env",
+          "followup": {
+            "status": "passed",
+            "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/jobs/142198034737.log",
+            "run_id": 46510958596,
+            "job_id": 142198034737,
+            "attempt": 2
+          }
+        },
+        "native::native_env_preserves_legacy_marker_as_first_argument": {
+          "status": "ignored",
+          "reason": "需要本批 release Runtime 和固定 LLVM 工具",
+          "suite": "20o_b3_env",
+          "followup": {
+            "status": "passed",
+            "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/jobs/142198034737.log",
+            "run_id": 46510958596,
+            "job_id": 142198034737,
+            "attempt": 2
+          }
+        },
+        "native::native_env_run_control_before_build_and_spawn": {
+          "status": "ignored",
+          "reason": "需要本批 release Runtime 和固定 LLVM 工具",
+          "suite": "20o_b3_env",
+          "followup": {
+            "status": "passed",
+            "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/jobs/142198034737.log",
+            "run_id": 46510958596,
+            "job_id": 142198034737,
+            "attempt": 2
+          }
+        },
+        "native::native_env_run_control_preserves_set_and_unset_budgets": {
+          "status": "ignored",
+          "reason": "需要本批 release Runtime 和固定 LLVM 工具",
+          "suite": "20o_b3_env",
+          "followup": {
+            "status": "passed",
+            "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/jobs/142198034737.log",
+            "run_id": 46510958596,
+            "job_id": 142198034737,
+            "attempt": 2
+          }
+        },
+        "native::native_env_running_control_reaches_generated_code": {
+          "status": "ignored",
+          "reason": "需要本批 release Runtime 和固定 LLVM 工具",
+          "suite": "20o_b3_env",
+          "followup": {
+            "status": "passed",
+            "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/jobs/142198034737.log",
+            "run_id": 46510958596,
+            "job_id": 142198034737,
+            "attempt": 2
+          }
+        },
+        "native::native_env_worker_shares_snapshot_and_cancels_like_vm": {
+          "status": "ignored",
+          "reason": "需要本批 release Runtime 和固定 LLVM 工具",
+          "suite": "20o_b3_env",
+          "followup": {
+            "status": "passed",
+            "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/jobs/142198034737.log",
+            "run_id": 46510958596,
+            "job_id": 142198034737,
+            "attempt": 2
+          }
+        }
+      },
+      "platform_ignored": {
+        "filesystem::tests::fs_rename_refuses_cross_volume_copy": {
+          "module": "fs",
+          "status": "ignored",
+          "reason": "用例使用 Linux 的 /dev/shm 作为第二个文件系统"
+        },
+        "filesystem::tests::fs_windows_long_paths_allow_atomic_no_replace": {
+          "module": "fs",
+          "status": "ignored",
+          "reason": "用例使用 Windows 长路径与目录项提交接口"
+        }
+      }
+    },
+    "windows_carrier": {
+      "run_id": 46597752831,
+      "job_id": 142471021573,
+      "attempt": 1,
+      "commit": "1bc177fb86beacb3d440ba4b28079c229764c64a",
+      "artifact_id": 15464467122,
+      "artifact": {
+        "file": "b3-6-carrier-native-Windows-46597752831-1.zip",
+        "bytes": 23405475,
+        "sha256": "3545f9cf85530f11389579c5fcf6e51ce265ca2edde8ac324e6b671f5e6d5aaa"
+      },
+      "artifact_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46597752831/artifacts/15464467122",
+      "status": "passed",
+      "target": "x86_64-pc-windows-msvc",
+      "archive_member": "b3-6-native-46597752831-1.tar.gz",
+      "carrier_tar": {
+        "bytes": 23405297,
+        "sha256": "cfdfa113b66ded09979afb971b1cb341962e5bb142a1315d2c94479561dde958"
+      },
+      "proof_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/supplement-originals.zip",
+      "trace_member": "Windows/clang.log",
+      "streams": {
+        "cargo.exit": {
+          "archive_member": "Windows/cargo.exit",
+          "bytes": 2,
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "cargo.stdout.log": {
+          "archive_member": "Windows/cargo.stdout.log",
+          "bytes": 6609,
+          "sha256": "06f32f1fad3eabb6253695af2a6fca86c055d5561708201b415e679879af760b"
+        },
+        "cargo.stderr.log": {
+          "archive_member": "Windows/cargo.stderr.log",
+          "bytes": 293,
+          "sha256": "336546fa4a1b27f72ee9132b425881f3d73f418abd01f062cdec4ac90a4b0a81"
+        },
+        "clang.log": {
+          "archive_member": "Windows/clang.log",
+          "bytes": 58285,
+          "sha256": "9a9cf4da6e78372510509bba07919da99584e4be367b95f00ece6e717d6b87fe"
+        },
+        "carrier-links.json": {
+          "archive_member": "Windows/carrier-links.json",
+          "bytes": 64509,
+          "sha256": "4617b274040cdd654bcf77e0d22a7b77f38e8184fee69ca65d3f2985ae90f92a"
+        }
+      },
+      "cargo_counts": [
+        1,
+        0,
+        0
+      ],
+      "complete": 28,
+      "link_commands": 28,
+      "links": {
+        "target": "x86_64-pc-windows-msvc",
+        "trace": {
+          "path": "clang.log",
+          "bytes": 58285,
+          "sha256": "9a9cf4da6e78372510509bba07919da99584e4be367b95f00ece6e717d6b87fe"
+        },
+        "complete": 28,
+        "products": {
+          "args-std/release-o0": {
+            "verification_member": "xiao-b3-6c-7244-1796111873873368100/args-std/release-o0/verification.json",
+            "verification_sha256": "a0e4db88e73942f0cc2c08f8be95aebb152ccdc9edd93b01cd4fd3ffd4105d38",
+            "verification": "complete",
+            "target": "x86_64-pc-windows-msvc",
+            "optimization": 0,
+            "capabilities": 36,
+            "binary": {
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\args-std\\release-o0\\carrier.exe",
+              "sha256": "f0d826411872816b5a302842babfec670ce245a668330cdd313c8e6c4eb79056"
+            },
+            "llvm": {
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\args-std\\release-o0\\carrier.ll",
+              "sha256": "4ab27ca77bad01b504ae60e3fca10586040544195bbc72957affa7c194ec28e7"
+            },
+            "map": {
+              "artifact_sha256": "f0d826411872816b5a302842babfec670ce245a668330cdd313c8e6c4eb79056",
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\args-std\\release-o0\\carrier.exe.map",
+              "sha256": "946c804b22e91b6cbf1669e693017050e1e8737107dd04353be44f736488895f"
+            },
+            "runtime": {
+              "path": "D:/a/Xiao/Xiao/core/rust/target/release/xiao_runtime.lib",
+              "sha256": "9e32325c8c9e35ad7550243becc54b0d666f34ae6c8fae41ca0cc667fe9f1052"
+            },
+            "trace_line": 36,
+            "link_command": " \"C:\\\\Program Files\\\\Microsoft Visual Studio\\\\18\\\\Enterprise\\\\VC\\\\Tools\\\\MSVC\\\\14.52.37025/bin/Hostx64/x64/link.exe\" \"-out:D:\\\\a\\\\_temp\\\\b3-6-native-46597752831-1\\\\xiao-b3-6c-7244-1796111873873368100\\\\args-std\\\\release-o0\\\\carrier.exe\" \"-defaultlib:libcmt\" \"-defaultlib:oldnames\" \"-nologo\" \"C:/Users/RUNNER~1/AppData/Local/Temp/xiao-build-4860-1796111897965725200-28-6fe141.o\" \"/include:xiao_native_metadata\" \"/MAP:C:\\\\Users\\\\RUNNER~1\\\\AppData\\\\Local\\\\Temp\\\\xiao-coff-link-4860-1796111897939379500-26.map\" \"/INCREMENTAL:NO\" \"/OPT:REF\" \"D:/a/Xiao/Xiao/core/rust/target/release/xiao_runtime.lib\" \"kernel32.lib\" \"ntdll.lib\" \"userenv.lib\" \"ws2_32.lib\" \"dbghelp.lib\"",
+            "linker_map_argument": "C:\\\\Users\\\\RUNNER~1\\\\AppData\\\\Local\\\\Temp\\\\xiao-coff-link-4860-1796111897939379500-26.map"
+          },
+          "args-std/release-o3": {
+            "verification_member": "xiao-b3-6c-7244-1796111873873368100/args-std/release-o3/verification.json",
+            "verification_sha256": "2896e3188cab8b5e4709d3d7866b4d1bd7a3805d9390a8e779bcfedb504e6174",
+            "verification": "complete",
+            "target": "x86_64-pc-windows-msvc",
+            "optimization": 3,
+            "capabilities": 36,
+            "binary": {
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\args-std\\release-o3\\carrier.exe",
+              "sha256": "6834fd8d5f692608fad88a037d07d372fdc89f023eca55adb6e3d9cf64b11658"
+            },
+            "llvm": {
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\args-std\\release-o3\\carrier.ll",
+              "sha256": "4ab27ca77bad01b504ae60e3fca10586040544195bbc72957affa7c194ec28e7"
+            },
+            "map": {
+              "artifact_sha256": "6834fd8d5f692608fad88a037d07d372fdc89f023eca55adb6e3d9cf64b11658",
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\args-std\\release-o3\\carrier.exe.map",
+              "sha256": "0a52f250c1734bf6a11ef3bd34aaac47ac50119eedae81854c9764a0c86f9007"
+            },
+            "runtime": {
+              "path": "D:/a/Xiao/Xiao/core/rust/target/release/xiao_runtime.lib",
+              "sha256": "9e32325c8c9e35ad7550243becc54b0d666f34ae6c8fae41ca0cc667fe9f1052"
+            },
+            "trace_line": 40,
+            "link_command": " \"C:\\\\Program Files\\\\Microsoft Visual Studio\\\\18\\\\Enterprise\\\\VC\\\\Tools\\\\MSVC\\\\14.52.37025/bin/Hostx64/x64/link.exe\" \"-out:D:\\\\a\\\\_temp\\\\b3-6-native-46597752831-1\\\\xiao-b3-6c-7244-1796111873873368100\\\\args-std\\\\release-o3\\\\carrier.exe\" \"-defaultlib:libcmt\" \"-defaultlib:oldnames\" \"-nologo\" \"C:/Users/RUNNER~1/AppData/Local/Temp/xiao-build-4860-1796111899905889200-31-0c8400.o\" \"/include:xiao_native_metadata\" \"/MAP:C:\\\\Users\\\\RUNNER~1\\\\AppData\\\\Local\\\\Temp\\\\xiao-coff-link-4860-1796111899873477100-29.map\" \"/INCREMENTAL:NO\" \"/OPT:REF\" \"D:/a/Xiao/Xiao/core/rust/target/release/xiao_runtime.lib\" \"kernel32.lib\" \"ntdll.lib\" \"userenv.lib\" \"ws2_32.lib\" \"dbghelp.lib\"",
+            "linker_map_argument": "C:\\\\Users\\\\RUNNER~1\\\\AppData\\\\Local\\\\Temp\\\\xiao-coff-link-4860-1796111899873477100-29.map"
+          },
+          "args-stdlib/release-o0": {
+            "verification_member": "xiao-b3-6c-7244-1796111873873368100/args-stdlib/release-o0/verification.json",
+            "verification_sha256": "a6476ca172caa5898d3497ad374fa3b0b74eb928e0b0865820aac7ce3ed50761",
+            "verification": "complete",
+            "target": "x86_64-pc-windows-msvc",
+            "optimization": 0,
+            "capabilities": 36,
+            "binary": {
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\args-stdlib\\release-o0\\carrier.exe",
+              "sha256": "8a6fb1a490069e9514d079df3e72c6a0c6d5defee1ee4b29eec112b99de48dde"
+            },
+            "llvm": {
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\args-stdlib\\release-o0\\carrier.ll",
+              "sha256": "c7ea698391c96f6bfa3ea4d6fc7c6cd6fbd696073b7b1a4c4097a029948aee0c"
+            },
+            "map": {
+              "artifact_sha256": "8a6fb1a490069e9514d079df3e72c6a0c6d5defee1ee4b29eec112b99de48dde",
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\args-stdlib\\release-o0\\carrier.exe.map",
+              "sha256": "e3b95e112150666e98c3d385d5b5c2f813759ccdbd37488f8468d9cbcd2919af"
+            },
+            "runtime": {
+              "path": "D:/a/Xiao/Xiao/core/rust/target/release/xiao_runtime.lib",
+              "sha256": "9e32325c8c9e35ad7550243becc54b0d666f34ae6c8fae41ca0cc667fe9f1052"
+            },
+            "trace_line": 44,
+            "link_command": " \"C:\\\\Program Files\\\\Microsoft Visual Studio\\\\18\\\\Enterprise\\\\VC\\\\Tools\\\\MSVC\\\\14.52.37025/bin/Hostx64/x64/link.exe\" \"-out:D:\\\\a\\\\_temp\\\\b3-6-native-46597752831-1\\\\xiao-b3-6c-7244-1796111873873368100\\\\args-stdlib\\\\release-o0\\\\carrier.exe\" \"-defaultlib:libcmt\" \"-defaultlib:oldnames\" \"-nologo\" \"C:/Users/RUNNER~1/AppData/Local/Temp/xiao-build-4860-1796111902555567200-34-175096.o\" \"/include:xiao_native_metadata\" \"/MAP:C:\\\\Users\\\\RUNNER~1\\\\AppData\\\\Local\\\\Temp\\\\xiao-coff-link-4860-1796111902529045500-32.map\" \"/INCREMENTAL:NO\" \"/OPT:REF\" \"D:/a/Xiao/Xiao/core/rust/target/release/xiao_runtime.lib\" \"kernel32.lib\" \"ntdll.lib\" \"userenv.lib\" \"ws2_32.lib\" \"dbghelp.lib\"",
+            "linker_map_argument": "C:\\\\Users\\\\RUNNER~1\\\\AppData\\\\Local\\\\Temp\\\\xiao-coff-link-4860-1796111902529045500-32.map"
+          },
+          "args-stdlib/release-o3": {
+            "verification_member": "xiao-b3-6c-7244-1796111873873368100/args-stdlib/release-o3/verification.json",
+            "verification_sha256": "918c04b59dfad66505a3e09a4fa877e60eb3d8468fbe041059fb9a4dce621a60",
+            "verification": "complete",
+            "target": "x86_64-pc-windows-msvc",
+            "optimization": 3,
+            "capabilities": 36,
+            "binary": {
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\args-stdlib\\release-o3\\carrier.exe",
+              "sha256": "2c402aeaaaff1ae4c2bdde10aded3cd4b847d9ebcba38a8348dfd289b8473247"
+            },
+            "llvm": {
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\args-stdlib\\release-o3\\carrier.ll",
+              "sha256": "c7ea698391c96f6bfa3ea4d6fc7c6cd6fbd696073b7b1a4c4097a029948aee0c"
+            },
+            "map": {
+              "artifact_sha256": "2c402aeaaaff1ae4c2bdde10aded3cd4b847d9ebcba38a8348dfd289b8473247",
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\args-stdlib\\release-o3\\carrier.exe.map",
+              "sha256": "9c884010874683e4510063040d6fbfde33604f953b1c11d62f7aa594a794f62d"
+            },
+            "runtime": {
+              "path": "D:/a/Xiao/Xiao/core/rust/target/release/xiao_runtime.lib",
+              "sha256": "9e32325c8c9e35ad7550243becc54b0d666f34ae6c8fae41ca0cc667fe9f1052"
+            },
+            "trace_line": 48,
+            "link_command": " \"C:\\\\Program Files\\\\Microsoft Visual Studio\\\\18\\\\Enterprise\\\\VC\\\\Tools\\\\MSVC\\\\14.52.37025/bin/Hostx64/x64/link.exe\" \"-out:D:\\\\a\\\\_temp\\\\b3-6-native-46597752831-1\\\\xiao-b3-6c-7244-1796111873873368100\\\\args-stdlib\\\\release-o3\\\\carrier.exe\" \"-defaultlib:libcmt\" \"-defaultlib:oldnames\" \"-nologo\" \"C:/Users/RUNNER~1/AppData/Local/Temp/xiao-build-4860-1796111904484677900-37-6a2638.o\" \"/include:xiao_native_metadata\" \"/MAP:C:\\\\Users\\\\RUNNER~1\\\\AppData\\\\Local\\\\Temp\\\\xiao-coff-link-4860-1796111904458035500-35.map\" \"/INCREMENTAL:NO\" \"/OPT:REF\" \"D:/a/Xiao/Xiao/core/rust/target/release/xiao_runtime.lib\" \"kernel32.lib\" \"ntdll.lib\" \"userenv.lib\" \"ws2_32.lib\" \"dbghelp.lib\"",
+            "linker_map_argument": "C:\\\\Users\\\\RUNNER~1\\\\AppData\\\\Local\\\\Temp\\\\xiao-coff-link-4860-1796111904458035500-35.map"
+          },
+          "cli-std/release-o0": {
+            "verification_member": "xiao-b3-6c-7244-1796111873873368100/cli-std/release-o0/verification.json",
+            "verification_sha256": "3e9dba12d02b1a0f28def9fb3b6e0389ca3a601f94042544bdffc87c4c086fc6",
+            "verification": "complete",
+            "target": "x86_64-pc-windows-msvc",
+            "optimization": 0,
+            "capabilities": 32,
+            "binary": {
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\cli-std\\release-o0\\carrier.exe",
+              "sha256": "1dcc8d947e9fc10926970e5e2ea40a690e0d0e004c70129c6e822b9d65bdd50e"
+            },
+            "llvm": {
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\cli-std\\release-o0\\carrier.ll",
+              "sha256": "e6d619e3df1c79f09a7b24bf22d8bed047326dbdc1e6a1b27fe850538d74140d"
+            },
+            "map": {
+              "artifact_sha256": "1dcc8d947e9fc10926970e5e2ea40a690e0d0e004c70129c6e822b9d65bdd50e",
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\cli-std\\release-o0\\carrier.exe.map",
+              "sha256": "9c66ac788a168520f618a4a094fa16ef3286a4cdb317ce1746bf8f3ac2d9331b"
+            },
+            "runtime": {
+              "path": "D:/a/Xiao/Xiao/core/rust/target/release/xiao_runtime.lib",
+              "sha256": "9e32325c8c9e35ad7550243becc54b0d666f34ae6c8fae41ca0cc667fe9f1052"
+            },
+            "trace_line": 52,
+            "link_command": " \"C:\\\\Program Files\\\\Microsoft Visual Studio\\\\18\\\\Enterprise\\\\VC\\\\Tools\\\\MSVC\\\\14.52.37025/bin/Hostx64/x64/link.exe\" \"-out:D:\\\\a\\\\_temp\\\\b3-6-native-46597752831-1\\\\xiao-b3-6c-7244-1796111873873368100\\\\cli-std\\\\release-o0\\\\carrier.exe\" \"-defaultlib:libcmt\" \"-defaultlib:oldnames\" \"-nologo\" \"C:/Users/RUNNER~1/AppData/Local/Temp/xiao-build-4860-1796111907208123300-40-432556.o\" \"/include:xiao_native_metadata\" \"/MAP:C:\\\\Users\\\\RUNNER~1\\\\AppData\\\\Local\\\\Temp\\\\xiao-coff-link-4860-1796111907176361800-38.map\" \"/INCREMENTAL:NO\" \"/OPT:REF\" \"D:/a/Xiao/Xiao/core/rust/target/release/xiao_runtime.lib\" \"kernel32.lib\" \"ntdll.lib\" \"userenv.lib\" \"ws2_32.lib\" \"dbghelp.lib\"",
+            "linker_map_argument": "C:\\\\Users\\\\RUNNER~1\\\\AppData\\\\Local\\\\Temp\\\\xiao-coff-link-4860-1796111907176361800-38.map"
+          },
+          "cli-std/release-o3": {
+            "verification_member": "xiao-b3-6c-7244-1796111873873368100/cli-std/release-o3/verification.json",
+            "verification_sha256": "9e6a28e78ce37b5a3b7041fcc8534124255bc05ba900152b24db5f211aa0fa0c",
+            "verification": "complete",
+            "target": "x86_64-pc-windows-msvc",
+            "optimization": 3,
+            "capabilities": 32,
+            "binary": {
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\cli-std\\release-o3\\carrier.exe",
+              "sha256": "998bf97221ed4e3f173c7412f37be8a9a350270f341c71470eb8b90ea93b7616"
+            },
+            "llvm": {
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\cli-std\\release-o3\\carrier.ll",
+              "sha256": "e6d619e3df1c79f09a7b24bf22d8bed047326dbdc1e6a1b27fe850538d74140d"
+            },
+            "map": {
+              "artifact_sha256": "998bf97221ed4e3f173c7412f37be8a9a350270f341c71470eb8b90ea93b7616",
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\cli-std\\release-o3\\carrier.exe.map",
+              "sha256": "acc3de1e640c3349f7c9faddfd78709d3e4c49d4f882b42f6bb242beacdf1272"
+            },
+            "runtime": {
+              "path": "D:/a/Xiao/Xiao/core/rust/target/release/xiao_runtime.lib",
+              "sha256": "9e32325c8c9e35ad7550243becc54b0d666f34ae6c8fae41ca0cc667fe9f1052"
+            },
+            "trace_line": 56,
+            "link_command": " \"C:\\\\Program Files\\\\Microsoft Visual Studio\\\\18\\\\Enterprise\\\\VC\\\\Tools\\\\MSVC\\\\14.52.37025/bin/Hostx64/x64/link.exe\" \"-out:D:\\\\a\\\\_temp\\\\b3-6-native-46597752831-1\\\\xiao-b3-6c-7244-1796111873873368100\\\\cli-std\\\\release-o3\\\\carrier.exe\" \"-defaultlib:libcmt\" \"-defaultlib:oldnames\" \"-nologo\" \"C:/Users/RUNNER~1/AppData/Local/Temp/xiao-build-4860-1796111909190073700-43-804975.o\" \"/include:xiao_native_metadata\" \"/MAP:C:\\\\Users\\\\RUNNER~1\\\\AppData\\\\Local\\\\Temp\\\\xiao-coff-link-4860-1796111909156682600-41.map\" \"/INCREMENTAL:NO\" \"/OPT:REF\" \"D:/a/Xiao/Xiao/core/rust/target/release/xiao_runtime.lib\" \"kernel32.lib\" \"ntdll.lib\" \"userenv.lib\" \"ws2_32.lib\" \"dbghelp.lib\"",
+            "linker_map_argument": "C:\\\\Users\\\\RUNNER~1\\\\AppData\\\\Local\\\\Temp\\\\xiao-coff-link-4860-1796111909156682600-41.map"
+          },
+          "cli-stdlib/release-o0": {
+            "verification_member": "xiao-b3-6c-7244-1796111873873368100/cli-stdlib/release-o0/verification.json",
+            "verification_sha256": "67334a206a87e84e07a9ce16e8f99a38a025607ba8e05c02315a94ba19e4f97e",
+            "verification": "complete",
+            "target": "x86_64-pc-windows-msvc",
+            "optimization": 0,
+            "capabilities": 32,
+            "binary": {
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\cli-stdlib\\release-o0\\carrier.exe",
+              "sha256": "a8e7226089608663be7bf2547e8d539f722a4a7c615cdce8f9d710db23d0b2ed"
+            },
+            "llvm": {
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\cli-stdlib\\release-o0\\carrier.ll",
+              "sha256": "91bc9fffbca8c0ad7dda07d8d9d108d87714d8da97a2f27fdf48721f38ce395c"
+            },
+            "map": {
+              "artifact_sha256": "a8e7226089608663be7bf2547e8d539f722a4a7c615cdce8f9d710db23d0b2ed",
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\cli-stdlib\\release-o0\\carrier.exe.map",
+              "sha256": "138cdcfd073a4ae34c96899f6562d3fd0dc66aa949181e6041bf592535a4e6e5"
+            },
+            "runtime": {
+              "path": "D:/a/Xiao/Xiao/core/rust/target/release/xiao_runtime.lib",
+              "sha256": "9e32325c8c9e35ad7550243becc54b0d666f34ae6c8fae41ca0cc667fe9f1052"
+            },
+            "trace_line": 60,
+            "link_command": " \"C:\\\\Program Files\\\\Microsoft Visual Studio\\\\18\\\\Enterprise\\\\VC\\\\Tools\\\\MSVC\\\\14.52.37025/bin/Hostx64/x64/link.exe\" \"-out:D:\\\\a\\\\_temp\\\\b3-6-native-46597752831-1\\\\xiao-b3-6c-7244-1796111873873368100\\\\cli-stdlib\\\\release-o0\\\\carrier.exe\" \"-defaultlib:libcmt\" \"-defaultlib:oldnames\" \"-nologo\" \"C:/Users/RUNNER~1/AppData/Local/Temp/xiao-build-4860-1796111912009093900-46-15c7b2.o\" \"/include:xiao_native_metadata\" \"/MAP:C:\\\\Users\\\\RUNNER~1\\\\AppData\\\\Local\\\\Temp\\\\xiao-coff-link-4860-1796111911978595900-44.map\" \"/INCREMENTAL:NO\" \"/OPT:REF\" \"D:/a/Xiao/Xiao/core/rust/target/release/xiao_runtime.lib\" \"kernel32.lib\" \"ntdll.lib\" \"userenv.lib\" \"ws2_32.lib\" \"dbghelp.lib\"",
+            "linker_map_argument": "C:\\\\Users\\\\RUNNER~1\\\\AppData\\\\Local\\\\Temp\\\\xiao-coff-link-4860-1796111911978595900-44.map"
+          },
+          "cli-stdlib/release-o3": {
+            "verification_member": "xiao-b3-6c-7244-1796111873873368100/cli-stdlib/release-o3/verification.json",
+            "verification_sha256": "df415b4859b9e57a79bf6acd05108af242b1c3a9ac84b77f0c987ca75b6a7261",
+            "verification": "complete",
+            "target": "x86_64-pc-windows-msvc",
+            "optimization": 3,
+            "capabilities": 32,
+            "binary": {
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\cli-stdlib\\release-o3\\carrier.exe",
+              "sha256": "c0db55f0d8790f2922b461721a61ac18cfc13cdfbbc6d694b8e554ded0b100f9"
+            },
+            "llvm": {
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\cli-stdlib\\release-o3\\carrier.ll",
+              "sha256": "91bc9fffbca8c0ad7dda07d8d9d108d87714d8da97a2f27fdf48721f38ce395c"
+            },
+            "map": {
+              "artifact_sha256": "c0db55f0d8790f2922b461721a61ac18cfc13cdfbbc6d694b8e554ded0b100f9",
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\cli-stdlib\\release-o3\\carrier.exe.map",
+              "sha256": "643534c9d1e49dc85a1a73a27d31dd5d1105bb500bb98c7ba01cc9266fcaa3c0"
+            },
+            "runtime": {
+              "path": "D:/a/Xiao/Xiao/core/rust/target/release/xiao_runtime.lib",
+              "sha256": "9e32325c8c9e35ad7550243becc54b0d666f34ae6c8fae41ca0cc667fe9f1052"
+            },
+            "trace_line": 64,
+            "link_command": " \"C:\\\\Program Files\\\\Microsoft Visual Studio\\\\18\\\\Enterprise\\\\VC\\\\Tools\\\\MSVC\\\\14.52.37025/bin/Hostx64/x64/link.exe\" \"-out:D:\\\\a\\\\_temp\\\\b3-6-native-46597752831-1\\\\xiao-b3-6c-7244-1796111873873368100\\\\cli-stdlib\\\\release-o3\\\\carrier.exe\" \"-defaultlib:libcmt\" \"-defaultlib:oldnames\" \"-nologo\" \"C:/Users/RUNNER~1/AppData/Local/Temp/xiao-build-4860-1796111913986187200-49-ff9377.o\" \"/include:xiao_native_metadata\" \"/MAP:C:\\\\Users\\\\RUNNER~1\\\\AppData\\\\Local\\\\Temp\\\\xiao-coff-link-4860-1796111913954217900-47.map\" \"/INCREMENTAL:NO\" \"/OPT:REF\" \"D:/a/Xiao/Xiao/core/rust/target/release/xiao_runtime.lib\" \"kernel32.lib\" \"ntdll.lib\" \"userenv.lib\" \"ws2_32.lib\" \"dbghelp.lib\"",
+            "linker_map_argument": "C:\\\\Users\\\\RUNNER~1\\\\AppData\\\\Local\\\\Temp\\\\xiao-coff-link-4860-1796111913954217900-47.map"
+          },
+          "env-std/release-o0": {
+            "verification_member": "xiao-b3-6c-7244-1796111873873368100/env-std/release-o0/verification.json",
+            "verification_sha256": "0fa2132e56e6c8f2701d4c1e6bf9a5a5417c871932426e8f2b5df7f8f6585f84",
+            "verification": "complete",
+            "target": "x86_64-pc-windows-msvc",
+            "optimization": 0,
+            "capabilities": 160,
+            "binary": {
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\env-std\\release-o0\\carrier.exe",
+              "sha256": "198adc0334636cfd6f3b37483c1c6bec4876c832480e5b7a5a9b09b65e99b8ed"
+            },
+            "llvm": {
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\env-std\\release-o0\\carrier.ll",
+              "sha256": "dcbda0d9435708e7edb3322980396ce26f5f61d5de3a1dd7e79e3f3a56a0caab"
+            },
+            "map": {
+              "artifact_sha256": "198adc0334636cfd6f3b37483c1c6bec4876c832480e5b7a5a9b09b65e99b8ed",
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\env-std\\release-o0\\carrier.exe.map",
+              "sha256": "355dcbeaa4b0bb90c9af86075750237a5d05395bc2a61fbb258aad17d1f43bc2"
+            },
+            "runtime": {
+              "path": "D:/a/Xiao/Xiao/core/rust/target/release/xiao_runtime.lib",
+              "sha256": "9e32325c8c9e35ad7550243becc54b0d666f34ae6c8fae41ca0cc667fe9f1052"
+            },
+            "trace_line": 84,
+            "link_command": " \"C:\\\\Program Files\\\\Microsoft Visual Studio\\\\18\\\\Enterprise\\\\VC\\\\Tools\\\\MSVC\\\\14.52.37025/bin/Hostx64/x64/link.exe\" \"-out:D:\\\\a\\\\_temp\\\\b3-6-native-46597752831-1\\\\xiao-b3-6c-7244-1796111873873368100\\\\env-std\\\\release-o0\\\\carrier.exe\" \"-defaultlib:libcmt\" \"-defaultlib:oldnames\" \"-nologo\" \"C:/Users/RUNNER~1/AppData/Local/Temp/xiao-build-4860-1796111926909726900-64-4e5797.o\" \"/include:xiao_native_metadata\" \"/MAP:C:\\\\Users\\\\RUNNER~1\\\\AppData\\\\Local\\\\Temp\\\\xiao-coff-link-4860-1796111926881075000-62.map\" \"/INCREMENTAL:NO\" \"/OPT:REF\" \"D:/a/Xiao/Xiao/core/rust/target/release/xiao_runtime.lib\" \"kernel32.lib\" \"ntdll.lib\" \"userenv.lib\" \"ws2_32.lib\" \"dbghelp.lib\"",
+            "linker_map_argument": "C:\\\\Users\\\\RUNNER~1\\\\AppData\\\\Local\\\\Temp\\\\xiao-coff-link-4860-1796111926881075000-62.map"
+          },
+          "env-std/release-o3": {
+            "verification_member": "xiao-b3-6c-7244-1796111873873368100/env-std/release-o3/verification.json",
+            "verification_sha256": "bc91f564e5a6a327d539a4eb3da082516c0caa3e60785802d6d6c221ed20ac00",
+            "verification": "complete",
+            "target": "x86_64-pc-windows-msvc",
+            "optimization": 3,
+            "capabilities": 160,
+            "binary": {
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\env-std\\release-o3\\carrier.exe",
+              "sha256": "efbccf6e3f97153a10e793eae26389956ebb09410d06cd4c69bf3d27bf097273"
+            },
+            "llvm": {
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\env-std\\release-o3\\carrier.ll",
+              "sha256": "dcbda0d9435708e7edb3322980396ce26f5f61d5de3a1dd7e79e3f3a56a0caab"
+            },
+            "map": {
+              "artifact_sha256": "efbccf6e3f97153a10e793eae26389956ebb09410d06cd4c69bf3d27bf097273",
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\env-std\\release-o3\\carrier.exe.map",
+              "sha256": "44d0bb72c42658bddfbfca1d265334f5a36916e6104acf1f29a83f645e9a1bc7"
+            },
+            "runtime": {
+              "path": "D:/a/Xiao/Xiao/core/rust/target/release/xiao_runtime.lib",
+              "sha256": "9e32325c8c9e35ad7550243becc54b0d666f34ae6c8fae41ca0cc667fe9f1052"
+            },
+            "trace_line": 88,
+            "link_command": " \"C:\\\\Program Files\\\\Microsoft Visual Studio\\\\18\\\\Enterprise\\\\VC\\\\Tools\\\\MSVC\\\\14.52.37025/bin/Hostx64/x64/link.exe\" \"-out:D:\\\\a\\\\_temp\\\\b3-6-native-46597752831-1\\\\xiao-b3-6c-7244-1796111873873368100\\\\env-std\\\\release-o3\\\\carrier.exe\" \"-defaultlib:libcmt\" \"-defaultlib:oldnames\" \"-nologo\" \"C:/Users/RUNNER~1/AppData/Local/Temp/xiao-build-4860-1796111928890062400-67-5da856.o\" \"/include:xiao_native_metadata\" \"/MAP:C:\\\\Users\\\\RUNNER~1\\\\AppData\\\\Local\\\\Temp\\\\xiao-coff-link-4860-1796111928861449300-65.map\" \"/INCREMENTAL:NO\" \"/OPT:REF\" \"D:/a/Xiao/Xiao/core/rust/target/release/xiao_runtime.lib\" \"kernel32.lib\" \"ntdll.lib\" \"userenv.lib\" \"ws2_32.lib\" \"dbghelp.lib\"",
+            "linker_map_argument": "C:\\\\Users\\\\RUNNER~1\\\\AppData\\\\Local\\\\Temp\\\\xiao-coff-link-4860-1796111928861449300-65.map"
+          },
+          "env-stdlib/release-o0": {
+            "verification_member": "xiao-b3-6c-7244-1796111873873368100/env-stdlib/release-o0/verification.json",
+            "verification_sha256": "bae6f30fbb1491626d114947f053f6f91feb22db50a31f9f6da270ea8c010f4e",
+            "verification": "complete",
+            "target": "x86_64-pc-windows-msvc",
+            "optimization": 0,
+            "capabilities": 160,
+            "binary": {
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\env-stdlib\\release-o0\\carrier.exe",
+              "sha256": "22c8d759d5c775c07b0fda52455a6ca307a150aa27851fe032919a1b446ff87c"
+            },
+            "llvm": {
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\env-stdlib\\release-o0\\carrier.ll",
+              "sha256": "27e2aa097ed1792e2f976b0289aea0ded7c7caee549d4fa7ec9fb68143b6436d"
+            },
+            "map": {
+              "artifact_sha256": "22c8d759d5c775c07b0fda52455a6ca307a150aa27851fe032919a1b446ff87c",
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\env-stdlib\\release-o0\\carrier.exe.map",
+              "sha256": "58ef252274ffbe3395d8e9de15b4a805e510bda3dccb70675c30eb594337a2f4"
+            },
+            "runtime": {
+              "path": "D:/a/Xiao/Xiao/core/rust/target/release/xiao_runtime.lib",
+              "sha256": "9e32325c8c9e35ad7550243becc54b0d666f34ae6c8fae41ca0cc667fe9f1052"
+            },
+            "trace_line": 92,
+            "link_command": " \"C:\\\\Program Files\\\\Microsoft Visual Studio\\\\18\\\\Enterprise\\\\VC\\\\Tools\\\\MSVC\\\\14.52.37025/bin/Hostx64/x64/link.exe\" \"-out:D:\\\\a\\\\_temp\\\\b3-6-native-46597752831-1\\\\xiao-b3-6c-7244-1796111873873368100\\\\env-stdlib\\\\release-o0\\\\carrier.exe\" \"-defaultlib:libcmt\" \"-defaultlib:oldnames\" \"-nologo\" \"C:/Users/RUNNER~1/AppData/Local/Temp/xiao-build-4860-1796111931656689600-70-92590b.o\" \"/include:xiao_native_metadata\" \"/MAP:C:\\\\Users\\\\RUNNER~1\\\\AppData\\\\Local\\\\Temp\\\\xiao-coff-link-4860-1796111931627382300-68.map\" \"/INCREMENTAL:NO\" \"/OPT:REF\" \"D:/a/Xiao/Xiao/core/rust/target/release/xiao_runtime.lib\" \"kernel32.lib\" \"ntdll.lib\" \"userenv.lib\" \"ws2_32.lib\" \"dbghelp.lib\"",
+            "linker_map_argument": "C:\\\\Users\\\\RUNNER~1\\\\AppData\\\\Local\\\\Temp\\\\xiao-coff-link-4860-1796111931627382300-68.map"
+          },
+          "env-stdlib/release-o3": {
+            "verification_member": "xiao-b3-6c-7244-1796111873873368100/env-stdlib/release-o3/verification.json",
+            "verification_sha256": "58bb6f325edbc4a712b0c74a7904a75a9985ad27bff28e3f32e76b553a23368e",
+            "verification": "complete",
+            "target": "x86_64-pc-windows-msvc",
+            "optimization": 3,
+            "capabilities": 160,
+            "binary": {
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\env-stdlib\\release-o3\\carrier.exe",
+              "sha256": "4f998d7bf640822cfbb13e08d6c7e203888272f495a033701aad128785d4bafa"
+            },
+            "llvm": {
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\env-stdlib\\release-o3\\carrier.ll",
+              "sha256": "27e2aa097ed1792e2f976b0289aea0ded7c7caee549d4fa7ec9fb68143b6436d"
+            },
+            "map": {
+              "artifact_sha256": "4f998d7bf640822cfbb13e08d6c7e203888272f495a033701aad128785d4bafa",
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\env-stdlib\\release-o3\\carrier.exe.map",
+              "sha256": "a37d8c7f3c1d63c30589aaa97ca3595502d7362bf00644ed9281ba665b3697fb"
+            },
+            "runtime": {
+              "path": "D:/a/Xiao/Xiao/core/rust/target/release/xiao_runtime.lib",
+              "sha256": "9e32325c8c9e35ad7550243becc54b0d666f34ae6c8fae41ca0cc667fe9f1052"
+            },
+            "trace_line": 96,
+            "link_command": " \"C:\\\\Program Files\\\\Microsoft Visual Studio\\\\18\\\\Enterprise\\\\VC\\\\Tools\\\\MSVC\\\\14.52.37025/bin/Hostx64/x64/link.exe\" \"-out:D:\\\\a\\\\_temp\\\\b3-6-native-46597752831-1\\\\xiao-b3-6c-7244-1796111873873368100\\\\env-stdlib\\\\release-o3\\\\carrier.exe\" \"-defaultlib:libcmt\" \"-defaultlib:oldnames\" \"-nologo\" \"C:/Users/RUNNER~1/AppData/Local/Temp/xiao-build-4860-1796111933631822200-73-6776d1.o\" \"/include:xiao_native_metadata\" \"/MAP:C:\\\\Users\\\\RUNNER~1\\\\AppData\\\\Local\\\\Temp\\\\xiao-coff-link-4860-1796111933602798000-71.map\" \"/INCREMENTAL:NO\" \"/OPT:REF\" \"D:/a/Xiao/Xiao/core/rust/target/release/xiao_runtime.lib\" \"kernel32.lib\" \"ntdll.lib\" \"userenv.lib\" \"ws2_32.lib\" \"dbghelp.lib\"",
+            "linker_map_argument": "C:\\\\Users\\\\RUNNER~1\\\\AppData\\\\Local\\\\Temp\\\\xiao-coff-link-4860-1796111933602798000-71.map"
+          },
+          "fs-std/release-o0": {
+            "verification_member": "xiao-b3-6c-7244-1796111873873368100/fs-std/release-o0/verification.json",
+            "verification_sha256": "bfc5c508fba8a4f8aff251ddaa306088d8af632347c6db23ad993a57ecb5534f",
+            "verification": "complete",
+            "target": "x86_64-pc-windows-msvc",
+            "optimization": 0,
+            "capabilities": 33,
+            "binary": {
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\fs-std\\release-o0\\carrier.exe",
+              "sha256": "d2f7edc6f4560d22afe3617e342425ac7cd1bb84c2e6d10a1318c3a504f48283"
+            },
+            "llvm": {
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\fs-std\\release-o0\\carrier.ll",
+              "sha256": "097f6b3b52b7b345bfd4b5f573936a8d954c83519f034ca2db23bb398a4599e4"
+            },
+            "map": {
+              "artifact_sha256": "d2f7edc6f4560d22afe3617e342425ac7cd1bb84c2e6d10a1318c3a504f48283",
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\fs-std\\release-o0\\carrier.exe.map",
+              "sha256": "cf8a1f2420f88d5de23d4894b2546a683d364c1ed5ade0762e3dc43dcdbc48b0"
+            },
+            "runtime": {
+              "path": "D:/a/Xiao/Xiao/core/rust/target/release/xiao_runtime.lib",
+              "sha256": "9e32325c8c9e35ad7550243becc54b0d666f34ae6c8fae41ca0cc667fe9f1052"
+            },
+            "trace_line": 68,
+            "link_command": " \"C:\\\\Program Files\\\\Microsoft Visual Studio\\\\18\\\\Enterprise\\\\VC\\\\Tools\\\\MSVC\\\\14.52.37025/bin/Hostx64/x64/link.exe\" \"-out:D:\\\\a\\\\_temp\\\\b3-6-native-46597752831-1\\\\xiao-b3-6c-7244-1796111873873368100\\\\fs-std\\\\release-o0\\\\carrier.exe\" \"-defaultlib:libcmt\" \"-defaultlib:oldnames\" \"-nologo\" \"C:/Users/RUNNER~1/AppData/Local/Temp/xiao-build-4860-1796111917078853700-52-c818b1.o\" \"/include:xiao_native_metadata\" \"/MAP:C:\\\\Users\\\\RUNNER~1\\\\AppData\\\\Local\\\\Temp\\\\xiao-coff-link-4860-1796111917046772500-50.map\" \"/INCREMENTAL:NO\" \"/OPT:REF\" \"D:/a/Xiao/Xiao/core/rust/target/release/xiao_runtime.lib\" \"kernel32.lib\" \"ntdll.lib\" \"userenv.lib\" \"ws2_32.lib\" \"dbghelp.lib\"",
+            "linker_map_argument": "C:\\\\Users\\\\RUNNER~1\\\\AppData\\\\Local\\\\Temp\\\\xiao-coff-link-4860-1796111917046772500-50.map"
+          },
+          "fs-std/release-o3": {
+            "verification_member": "xiao-b3-6c-7244-1796111873873368100/fs-std/release-o3/verification.json",
+            "verification_sha256": "9743af997485379bd777556cb8e4dd332d05f627d9af32f34c6fda704993ac63",
+            "verification": "complete",
+            "target": "x86_64-pc-windows-msvc",
+            "optimization": 3,
+            "capabilities": 33,
+            "binary": {
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\fs-std\\release-o3\\carrier.exe",
+              "sha256": "0e2e0b7a2b9045eadcc10dc03cae37d12dc9aa9f59b282d02436302d1b0e1cd5"
+            },
+            "llvm": {
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\fs-std\\release-o3\\carrier.ll",
+              "sha256": "097f6b3b52b7b345bfd4b5f573936a8d954c83519f034ca2db23bb398a4599e4"
+            },
+            "map": {
+              "artifact_sha256": "0e2e0b7a2b9045eadcc10dc03cae37d12dc9aa9f59b282d02436302d1b0e1cd5",
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\fs-std\\release-o3\\carrier.exe.map",
+              "sha256": "e6c514864e3eba852dec34805b333a86fc3ebe779ade2cee77a89690a4ce4f15"
+            },
+            "runtime": {
+              "path": "D:/a/Xiao/Xiao/core/rust/target/release/xiao_runtime.lib",
+              "sha256": "9e32325c8c9e35ad7550243becc54b0d666f34ae6c8fae41ca0cc667fe9f1052"
+            },
+            "trace_line": 72,
+            "link_command": " \"C:\\\\Program Files\\\\Microsoft Visual Studio\\\\18\\\\Enterprise\\\\VC\\\\Tools\\\\MSVC\\\\14.52.37025/bin/Hostx64/x64/link.exe\" \"-out:D:\\\\a\\\\_temp\\\\b3-6-native-46597752831-1\\\\xiao-b3-6c-7244-1796111873873368100\\\\fs-std\\\\release-o3\\\\carrier.exe\" \"-defaultlib:libcmt\" \"-defaultlib:oldnames\" \"-nologo\" \"C:/Users/RUNNER~1/AppData/Local/Temp/xiao-build-4860-1796111919050483800-55-247100.o\" \"/include:xiao_native_metadata\" \"/MAP:C:\\\\Users\\\\RUNNER~1\\\\AppData\\\\Local\\\\Temp\\\\xiao-coff-link-4860-1796111919019256900-53.map\" \"/INCREMENTAL:NO\" \"/OPT:REF\" \"D:/a/Xiao/Xiao/core/rust/target/release/xiao_runtime.lib\" \"kernel32.lib\" \"ntdll.lib\" \"userenv.lib\" \"ws2_32.lib\" \"dbghelp.lib\"",
+            "linker_map_argument": "C:\\\\Users\\\\RUNNER~1\\\\AppData\\\\Local\\\\Temp\\\\xiao-coff-link-4860-1796111919019256900-53.map"
+          },
+          "fs-stdlib/release-o0": {
+            "verification_member": "xiao-b3-6c-7244-1796111873873368100/fs-stdlib/release-o0/verification.json",
+            "verification_sha256": "6f14ba550cb8fa8237fe3fbc66532aed3b9e5ff57b69e6ef9a95ca6ae8b675fc",
+            "verification": "complete",
+            "target": "x86_64-pc-windows-msvc",
+            "optimization": 0,
+            "capabilities": 33,
+            "binary": {
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\fs-stdlib\\release-o0\\carrier.exe",
+              "sha256": "2cb96c29ec4c2e2d4ac7f996fe3a9066f550276d3b34d85c3b2285cd533d1701"
+            },
+            "llvm": {
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\fs-stdlib\\release-o0\\carrier.ll",
+              "sha256": "119af14af408bb33bc8a303a27958d4efeeb0a137226e06ce7731247033538b0"
+            },
+            "map": {
+              "artifact_sha256": "2cb96c29ec4c2e2d4ac7f996fe3a9066f550276d3b34d85c3b2285cd533d1701",
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\fs-stdlib\\release-o0\\carrier.exe.map",
+              "sha256": "5364123a6c0720163eaf0596add42641ccbe758474c978456752968e00f65bf3"
+            },
+            "runtime": {
+              "path": "D:/a/Xiao/Xiao/core/rust/target/release/xiao_runtime.lib",
+              "sha256": "9e32325c8c9e35ad7550243becc54b0d666f34ae6c8fae41ca0cc667fe9f1052"
+            },
+            "trace_line": 76,
+            "link_command": " \"C:\\\\Program Files\\\\Microsoft Visual Studio\\\\18\\\\Enterprise\\\\VC\\\\Tools\\\\MSVC\\\\14.52.37025/bin/Hostx64/x64/link.exe\" \"-out:D:\\\\a\\\\_temp\\\\b3-6-native-46597752831-1\\\\xiao-b3-6c-7244-1796111873873368100\\\\fs-stdlib\\\\release-o0\\\\carrier.exe\" \"-defaultlib:libcmt\" \"-defaultlib:oldnames\" \"-nologo\" \"C:/Users/RUNNER~1/AppData/Local/Temp/xiao-build-4860-1796111922121923700-58-deb30f.o\" \"/include:xiao_native_metadata\" \"/MAP:C:\\\\Users\\\\RUNNER~1\\\\AppData\\\\Local\\\\Temp\\\\xiao-coff-link-4860-1796111922088439900-56.map\" \"/INCREMENTAL:NO\" \"/OPT:REF\" \"D:/a/Xiao/Xiao/core/rust/target/release/xiao_runtime.lib\" \"kernel32.lib\" \"ntdll.lib\" \"userenv.lib\" \"ws2_32.lib\" \"dbghelp.lib\"",
+            "linker_map_argument": "C:\\\\Users\\\\RUNNER~1\\\\AppData\\\\Local\\\\Temp\\\\xiao-coff-link-4860-1796111922088439900-56.map"
+          },
+          "fs-stdlib/release-o3": {
+            "verification_member": "xiao-b3-6c-7244-1796111873873368100/fs-stdlib/release-o3/verification.json",
+            "verification_sha256": "693db06fb496dcf4f070bff97693e5d83cf7a8e7e56b724587e9ef858f8b6e36",
+            "verification": "complete",
+            "target": "x86_64-pc-windows-msvc",
+            "optimization": 3,
+            "capabilities": 33,
+            "binary": {
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\fs-stdlib\\release-o3\\carrier.exe",
+              "sha256": "75c3148e876d8254dc49fd5f0f3b0432d2fbe4d5dda1186caedeaffa81943458"
+            },
+            "llvm": {
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\fs-stdlib\\release-o3\\carrier.ll",
+              "sha256": "119af14af408bb33bc8a303a27958d4efeeb0a137226e06ce7731247033538b0"
+            },
+            "map": {
+              "artifact_sha256": "75c3148e876d8254dc49fd5f0f3b0432d2fbe4d5dda1186caedeaffa81943458",
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\fs-stdlib\\release-o3\\carrier.exe.map",
+              "sha256": "c949dd7459949ae90f4f5d09850878b9969d69988a73a337252aae766f987ce5"
+            },
+            "runtime": {
+              "path": "D:/a/Xiao/Xiao/core/rust/target/release/xiao_runtime.lib",
+              "sha256": "9e32325c8c9e35ad7550243becc54b0d666f34ae6c8fae41ca0cc667fe9f1052"
+            },
+            "trace_line": 80,
+            "link_command": " \"C:\\\\Program Files\\\\Microsoft Visual Studio\\\\18\\\\Enterprise\\\\VC\\\\Tools\\\\MSVC\\\\14.52.37025/bin/Hostx64/x64/link.exe\" \"-out:D:\\\\a\\\\_temp\\\\b3-6-native-46597752831-1\\\\xiao-b3-6c-7244-1796111873873368100\\\\fs-stdlib\\\\release-o3\\\\carrier.exe\" \"-defaultlib:libcmt\" \"-defaultlib:oldnames\" \"-nologo\" \"C:/Users/RUNNER~1/AppData/Local/Temp/xiao-build-4860-1796111924115829300-61-6c7649.o\" \"/include:xiao_native_metadata\" \"/MAP:C:\\\\Users\\\\RUNNER~1\\\\AppData\\\\Local\\\\Temp\\\\xiao-coff-link-4860-1796111924084601200-59.map\" \"/INCREMENTAL:NO\" \"/OPT:REF\" \"D:/a/Xiao/Xiao/core/rust/target/release/xiao_runtime.lib\" \"kernel32.lib\" \"ntdll.lib\" \"userenv.lib\" \"ws2_32.lib\" \"dbghelp.lib\"",
+            "linker_map_argument": "C:\\\\Users\\\\RUNNER~1\\\\AppData\\\\Local\\\\Temp\\\\xiao-coff-link-4860-1796111924084601200-59.map"
+          },
+          "log-std/fixed-o0": {
+            "verification_member": "xiao-b3-6c-7244-1796111873873368100/log-std/fixed-o0/verification.json",
+            "verification_sha256": "cc4d6941720db52e41956c45ada80949bfe6287641d1a6bc29cc14f0ccc5d960",
+            "verification": "complete",
+            "target": "x86_64-pc-windows-msvc",
+            "optimization": 0,
+            "capabilities": 34,
+            "binary": {
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\log-std\\fixed-o0\\carrier.exe",
+              "sha256": "76d37779fa05cf6a045ef49f21b365f57afab48e23d4ff18581530f3087182b1"
+            },
+            "llvm": {
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\log-std\\fixed-o0\\carrier.ll",
+              "sha256": "9999f9f0d4d9d5c0ecf4c3305e87a78bce9059b4c0595b4f557c986b25c26037"
+            },
+            "map": {
+              "artifact_sha256": "76d37779fa05cf6a045ef49f21b365f57afab48e23d4ff18581530f3087182b1",
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\log-std\\fixed-o0\\carrier.exe.map",
+              "sha256": "f7d0cf9be4f8cb63800e3c04e7d75ae16b9b17f922d8dc37a07a5c53286b229a"
+            },
+            "runtime": {
+              "path": "D:/a/Xiao/Xiao/core/rust/target/fixed/release/xiao_runtime.lib",
+              "sha256": "4a78bb56bbbb4a12af3109d80f0b7e8207b54135e4ed4ddd6758ca1b4d441619"
+            },
+            "trace_line": 100,
+            "link_command": " \"C:\\\\Program Files\\\\Microsoft Visual Studio\\\\18\\\\Enterprise\\\\VC\\\\Tools\\\\MSVC\\\\14.52.37025/bin/Hostx64/x64/link.exe\" \"-out:D:\\\\a\\\\_temp\\\\b3-6-native-46597752831-1\\\\xiao-b3-6c-7244-1796111873873368100\\\\log-std\\\\fixed-o0\\\\carrier.exe\" \"-defaultlib:libcmt\" \"-defaultlib:oldnames\" \"-nologo\" \"C:/Users/RUNNER~1/AppData/Local/Temp/xiao-build-4860-1796111936349369100-76-5f60d2.o\" \"/include:xiao_native_metadata\" \"/MAP:C:\\\\Users\\\\RUNNER~1\\\\AppData\\\\Local\\\\Temp\\\\xiao-coff-link-4860-1796111936322656700-74.map\" \"/INCREMENTAL:NO\" \"/OPT:REF\" \"D:/a/Xiao/Xiao/core/rust/target/fixed/release/xiao_runtime.lib\" \"kernel32.lib\" \"ntdll.lib\" \"userenv.lib\" \"ws2_32.lib\" \"dbghelp.lib\"",
+            "linker_map_argument": "C:\\\\Users\\\\RUNNER~1\\\\AppData\\\\Local\\\\Temp\\\\xiao-coff-link-4860-1796111936322656700-74.map"
+          },
+          "log-std/fixed-o3": {
+            "verification_member": "xiao-b3-6c-7244-1796111873873368100/log-std/fixed-o3/verification.json",
+            "verification_sha256": "7ab3aa51b7cbd8e484e898e1c06d5f3e2e61d9aebf7790121894c0c596edab83",
+            "verification": "complete",
+            "target": "x86_64-pc-windows-msvc",
+            "optimization": 3,
+            "capabilities": 34,
+            "binary": {
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\log-std\\fixed-o3\\carrier.exe",
+              "sha256": "826f7be32b21ef76d8369ee9b87615e3ebebd2dc9dd9e05633a004cca55a3309"
+            },
+            "llvm": {
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\log-std\\fixed-o3\\carrier.ll",
+              "sha256": "9999f9f0d4d9d5c0ecf4c3305e87a78bce9059b4c0595b4f557c986b25c26037"
+            },
+            "map": {
+              "artifact_sha256": "826f7be32b21ef76d8369ee9b87615e3ebebd2dc9dd9e05633a004cca55a3309",
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\log-std\\fixed-o3\\carrier.exe.map",
+              "sha256": "8f5a658d58322bef6271ba078d042baa4cca9a0337ed2eb99e681a49a9faaf0c"
+            },
+            "runtime": {
+              "path": "D:/a/Xiao/Xiao/core/rust/target/fixed/release/xiao_runtime.lib",
+              "sha256": "4a78bb56bbbb4a12af3109d80f0b7e8207b54135e4ed4ddd6758ca1b4d441619"
+            },
+            "trace_line": 104,
+            "link_command": " \"C:\\\\Program Files\\\\Microsoft Visual Studio\\\\18\\\\Enterprise\\\\VC\\\\Tools\\\\MSVC\\\\14.52.37025/bin/Hostx64/x64/link.exe\" \"-out:D:\\\\a\\\\_temp\\\\b3-6-native-46597752831-1\\\\xiao-b3-6c-7244-1796111873873368100\\\\log-std\\\\fixed-o3\\\\carrier.exe\" \"-defaultlib:libcmt\" \"-defaultlib:oldnames\" \"-nologo\" \"C:/Users/RUNNER~1/AppData/Local/Temp/xiao-build-4860-1796111938282587500-79-df6835.o\" \"/include:xiao_native_metadata\" \"/MAP:C:\\\\Users\\\\RUNNER~1\\\\AppData\\\\Local\\\\Temp\\\\xiao-coff-link-4860-1796111938255019600-77.map\" \"/INCREMENTAL:NO\" \"/OPT:REF\" \"D:/a/Xiao/Xiao/core/rust/target/fixed/release/xiao_runtime.lib\" \"kernel32.lib\" \"ntdll.lib\" \"userenv.lib\" \"ws2_32.lib\" \"dbghelp.lib\"",
+            "linker_map_argument": "C:\\\\Users\\\\RUNNER~1\\\\AppData\\\\Local\\\\Temp\\\\xiao-coff-link-4860-1796111938255019600-77.map"
+          },
+          "log-stdlib/fixed-o0": {
+            "verification_member": "xiao-b3-6c-7244-1796111873873368100/log-stdlib/fixed-o0/verification.json",
+            "verification_sha256": "b283ff8f55b61bb1ede3bbed478726d1c6c57901e0dc17e2da73503557081ea2",
+            "verification": "complete",
+            "target": "x86_64-pc-windows-msvc",
+            "optimization": 0,
+            "capabilities": 34,
+            "binary": {
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\log-stdlib\\fixed-o0\\carrier.exe",
+              "sha256": "ee3c9a7a0f041d848a0d83dc68d7d957b1204abfce9ff01f6b059c5b389a6e8b"
+            },
+            "llvm": {
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\log-stdlib\\fixed-o0\\carrier.ll",
+              "sha256": "e096a722e3dc36a4ff1fd7eadf927c7d418124e92634851e72123e95b22fddbf"
+            },
+            "map": {
+              "artifact_sha256": "ee3c9a7a0f041d848a0d83dc68d7d957b1204abfce9ff01f6b059c5b389a6e8b",
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\log-stdlib\\fixed-o0\\carrier.exe.map",
+              "sha256": "f506fdf591d1d1eea6c3b56b405d9be7c13449c8aefead14cd54f86fd66e8a92"
+            },
+            "runtime": {
+              "path": "D:/a/Xiao/Xiao/core/rust/target/fixed/release/xiao_runtime.lib",
+              "sha256": "4a78bb56bbbb4a12af3109d80f0b7e8207b54135e4ed4ddd6758ca1b4d441619"
+            },
+            "trace_line": 108,
+            "link_command": " \"C:\\\\Program Files\\\\Microsoft Visual Studio\\\\18\\\\Enterprise\\\\VC\\\\Tools\\\\MSVC\\\\14.52.37025/bin/Hostx64/x64/link.exe\" \"-out:D:\\\\a\\\\_temp\\\\b3-6-native-46597752831-1\\\\xiao-b3-6c-7244-1796111873873368100\\\\log-stdlib\\\\fixed-o0\\\\carrier.exe\" \"-defaultlib:libcmt\" \"-defaultlib:oldnames\" \"-nologo\" \"C:/Users/RUNNER~1/AppData/Local/Temp/xiao-build-4860-1796111940932806300-82-3647b4.o\" \"/include:xiao_native_metadata\" \"/MAP:C:\\\\Users\\\\RUNNER~1\\\\AppData\\\\Local\\\\Temp\\\\xiao-coff-link-4860-1796111940903861700-80.map\" \"/INCREMENTAL:NO\" \"/OPT:REF\" \"D:/a/Xiao/Xiao/core/rust/target/fixed/release/xiao_runtime.lib\" \"kernel32.lib\" \"ntdll.lib\" \"userenv.lib\" \"ws2_32.lib\" \"dbghelp.lib\"",
+            "linker_map_argument": "C:\\\\Users\\\\RUNNER~1\\\\AppData\\\\Local\\\\Temp\\\\xiao-coff-link-4860-1796111940903861700-80.map"
+          },
+          "log-stdlib/fixed-o3": {
+            "verification_member": "xiao-b3-6c-7244-1796111873873368100/log-stdlib/fixed-o3/verification.json",
+            "verification_sha256": "dec2cd4fa2543c84c4e9155bcb2fe82ed4deb8eed5a83a4944fd41430ff7b60c",
+            "verification": "complete",
+            "target": "x86_64-pc-windows-msvc",
+            "optimization": 3,
+            "capabilities": 34,
+            "binary": {
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\log-stdlib\\fixed-o3\\carrier.exe",
+              "sha256": "d70c319fc080f5cb90f5bcd21f0e9748ae1fc3ff63f4f7d1a87612785d2a4caa"
+            },
+            "llvm": {
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\log-stdlib\\fixed-o3\\carrier.ll",
+              "sha256": "e096a722e3dc36a4ff1fd7eadf927c7d418124e92634851e72123e95b22fddbf"
+            },
+            "map": {
+              "artifact_sha256": "d70c319fc080f5cb90f5bcd21f0e9748ae1fc3ff63f4f7d1a87612785d2a4caa",
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\log-stdlib\\fixed-o3\\carrier.exe.map",
+              "sha256": "948a82de865efcd2b97b9d96720236f212d5948e05494838e1e03ca8576a1c2d"
+            },
+            "runtime": {
+              "path": "D:/a/Xiao/Xiao/core/rust/target/fixed/release/xiao_runtime.lib",
+              "sha256": "4a78bb56bbbb4a12af3109d80f0b7e8207b54135e4ed4ddd6758ca1b4d441619"
+            },
+            "trace_line": 112,
+            "link_command": " \"C:\\\\Program Files\\\\Microsoft Visual Studio\\\\18\\\\Enterprise\\\\VC\\\\Tools\\\\MSVC\\\\14.52.37025/bin/Hostx64/x64/link.exe\" \"-out:D:\\\\a\\\\_temp\\\\b3-6-native-46597752831-1\\\\xiao-b3-6c-7244-1796111873873368100\\\\log-stdlib\\\\fixed-o3\\\\carrier.exe\" \"-defaultlib:libcmt\" \"-defaultlib:oldnames\" \"-nologo\" \"C:/Users/RUNNER~1/AppData/Local/Temp/xiao-build-4860-1796111942868570900-85-2bb486.o\" \"/include:xiao_native_metadata\" \"/MAP:C:\\\\Users\\\\RUNNER~1\\\\AppData\\\\Local\\\\Temp\\\\xiao-coff-link-4860-1796111942841092600-83.map\" \"/INCREMENTAL:NO\" \"/OPT:REF\" \"D:/a/Xiao/Xiao/core/rust/target/fixed/release/xiao_runtime.lib\" \"kernel32.lib\" \"ntdll.lib\" \"userenv.lib\" \"ws2_32.lib\" \"dbghelp.lib\"",
+            "linker_map_argument": "C:\\\\Users\\\\RUNNER~1\\\\AppData\\\\Local\\\\Temp\\\\xiao-coff-link-4860-1796111942841092600-83.map"
+          },
+          "mixed/fixed-o0": {
+            "verification_member": "xiao-b3-6c-7244-1796111873873368100/mixed/fixed-o0/verification.json",
+            "verification_sha256": "6bc77c2154ad67beddb44246d2326980e0c828d79ca0ce9b5a957a0e344c8e36",
+            "verification": "complete",
+            "target": "x86_64-pc-windows-msvc",
+            "optimization": 0,
+            "capabilities": 167,
+            "binary": {
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\mixed\\fixed-o0\\carrier.exe",
+              "sha256": "e4fbdae6193c98df2e8af21e0e778635b39ccf6eb29e5210c3857d1336152fff"
+            },
+            "llvm": {
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\mixed\\fixed-o0\\carrier.ll",
+              "sha256": "a3d1ad460eae8514f916fffecc2887e1ec26d7c699f7611e40af0f29333a7a48"
+            },
+            "map": {
+              "artifact_sha256": "e4fbdae6193c98df2e8af21e0e778635b39ccf6eb29e5210c3857d1336152fff",
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\mixed\\fixed-o0\\carrier.exe.map",
+              "sha256": "42ed8b6aecf48b8d9f1bc411a109993c16a332ccd809a9dc729105df4ff8aa1f"
+            },
+            "runtime": {
+              "path": "D:/a/Xiao/Xiao/core/rust/target/fixed/release/xiao_runtime.lib",
+              "sha256": "4a78bb56bbbb4a12af3109d80f0b7e8207b54135e4ed4ddd6758ca1b4d441619"
+            },
+            "trace_line": 4,
+            "link_command": " \"C:\\\\Program Files\\\\Microsoft Visual Studio\\\\18\\\\Enterprise\\\\VC\\\\Tools\\\\MSVC\\\\14.52.37025/bin/Hostx64/x64/link.exe\" \"-out:D:\\\\a\\\\_temp\\\\b3-6-native-46597752831-1\\\\xiao-b3-6c-7244-1796111873873368100\\\\mixed\\\\fixed-o0\\\\carrier.exe\" \"-defaultlib:libcmt\" \"-defaultlib:oldnames\" \"-nologo\" \"C:/Users/RUNNER~1/AppData/Local/Temp/xiao-build-4860-1796111876936003700-4-8f3ce3.o\" \"/include:xiao_native_metadata\" \"/MAP:C:\\\\Users\\\\RUNNER~1\\\\AppData\\\\Local\\\\Temp\\\\xiao-coff-link-4860-1796111876897825300-2.map\" \"/INCREMENTAL:NO\" \"/OPT:REF\" \"D:/a/Xiao/Xiao/core/rust/target/fixed/release/xiao_runtime.lib\" \"kernel32.lib\" \"ntdll.lib\" \"userenv.lib\" \"ws2_32.lib\" \"dbghelp.lib\"",
+            "linker_map_argument": "C:\\\\Users\\\\RUNNER~1\\\\AppData\\\\Local\\\\Temp\\\\xiao-coff-link-4860-1796111876897825300-2.map"
+          },
+          "mixed/fixed-o3": {
+            "verification_member": "xiao-b3-6c-7244-1796111873873368100/mixed/fixed-o3/verification.json",
+            "verification_sha256": "c019e8eefbbb4909e0416f0affb040cee53a9137a64afc99f0d77b160bf3d233",
+            "verification": "complete",
+            "target": "x86_64-pc-windows-msvc",
+            "optimization": 3,
+            "capabilities": 167,
+            "binary": {
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\mixed\\fixed-o3\\carrier.exe",
+              "sha256": "d000a859ba8531987365ad9a185a53d0134a9eacd04afb2e7c77b296d5db1a01"
+            },
+            "llvm": {
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\mixed\\fixed-o3\\carrier.ll",
+              "sha256": "a3d1ad460eae8514f916fffecc2887e1ec26d7c699f7611e40af0f29333a7a48"
+            },
+            "map": {
+              "artifact_sha256": "d000a859ba8531987365ad9a185a53d0134a9eacd04afb2e7c77b296d5db1a01",
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\mixed\\fixed-o3\\carrier.exe.map",
+              "sha256": "4cf11b088d4d48b8bcb9690b0f86331b22de1771fae30bdba5ea2591baeda4c1"
+            },
+            "runtime": {
+              "path": "D:/a/Xiao/Xiao/core/rust/target/fixed/release/xiao_runtime.lib",
+              "sha256": "4a78bb56bbbb4a12af3109d80f0b7e8207b54135e4ed4ddd6758ca1b4d441619"
+            },
+            "trace_line": 8,
+            "link_command": " \"C:\\\\Program Files\\\\Microsoft Visual Studio\\\\18\\\\Enterprise\\\\VC\\\\Tools\\\\MSVC\\\\14.52.37025/bin/Hostx64/x64/link.exe\" \"-out:D:\\\\a\\\\_temp\\\\b3-6-native-46597752831-1\\\\xiao-b3-6c-7244-1796111873873368100\\\\mixed\\\\fixed-o3\\\\carrier.exe\" \"-defaultlib:libcmt\" \"-defaultlib:oldnames\" \"-nologo\" \"C:/Users/RUNNER~1/AppData/Local/Temp/xiao-build-4860-1796111879068175200-7-b198db.o\" \"/include:xiao_native_metadata\" \"/MAP:C:\\\\Users\\\\RUNNER~1\\\\AppData\\\\Local\\\\Temp\\\\xiao-coff-link-4860-1796111879028770500-5.map\" \"/INCREMENTAL:NO\" \"/OPT:REF\" \"D:/a/Xiao/Xiao/core/rust/target/fixed/release/xiao_runtime.lib\" \"kernel32.lib\" \"ntdll.lib\" \"userenv.lib\" \"ws2_32.lib\" \"dbghelp.lib\"",
+            "linker_map_argument": "C:\\\\Users\\\\RUNNER~1\\\\AppData\\\\Local\\\\Temp\\\\xiao-coff-link-4860-1796111879028770500-5.map"
+          },
+          "mixed/release-o0": {
+            "verification_member": "xiao-b3-6c-7244-1796111873873368100/mixed/release-o0/verification.json",
+            "verification_sha256": "9c3af097dc2fe654eff17205a77414639ddf5b2badea35158e646234247868cb",
+            "verification": "complete",
+            "target": "x86_64-pc-windows-msvc",
+            "optimization": 0,
+            "capabilities": 167,
+            "binary": {
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\mixed\\release-o0\\carrier.exe",
+              "sha256": "4dba8669591d1d27f923921aff2c2161c8cb9cd925045e5432d26cabf25fbbb0"
+            },
+            "llvm": {
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\mixed\\release-o0\\carrier.ll",
+              "sha256": "a3d1ad460eae8514f916fffecc2887e1ec26d7c699f7611e40af0f29333a7a48"
+            },
+            "map": {
+              "artifact_sha256": "4dba8669591d1d27f923921aff2c2161c8cb9cd925045e5432d26cabf25fbbb0",
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\mixed\\release-o0\\carrier.exe.map",
+              "sha256": "b261babbb82ffb71fc1419bb15e79ae02299069536854121ba9799c71873982f"
+            },
+            "runtime": {
+              "path": "D:/a/Xiao/Xiao/core/rust/target/release/xiao_runtime.lib",
+              "sha256": "9e32325c8c9e35ad7550243becc54b0d666f34ae6c8fae41ca0cc667fe9f1052"
+            },
+            "trace_line": 12,
+            "link_command": " \"C:\\\\Program Files\\\\Microsoft Visual Studio\\\\18\\\\Enterprise\\\\VC\\\\Tools\\\\MSVC\\\\14.52.37025/bin/Hostx64/x64/link.exe\" \"-out:D:\\\\a\\\\_temp\\\\b3-6-native-46597752831-1\\\\xiao-b3-6c-7244-1796111873873368100\\\\mixed\\\\release-o0\\\\carrier.exe\" \"-defaultlib:libcmt\" \"-defaultlib:oldnames\" \"-nologo\" \"C:/Users/RUNNER~1/AppData/Local/Temp/xiao-build-4860-1796111881452699100-10-26ef85.o\" \"/include:xiao_native_metadata\" \"/MAP:C:\\\\Users\\\\RUNNER~1\\\\AppData\\\\Local\\\\Temp\\\\xiao-coff-link-4860-1796111881413276400-8.map\" \"/INCREMENTAL:NO\" \"/OPT:REF\" \"D:/a/Xiao/Xiao/core/rust/target/release/xiao_runtime.lib\" \"kernel32.lib\" \"ntdll.lib\" \"userenv.lib\" \"ws2_32.lib\" \"dbghelp.lib\"",
+            "linker_map_argument": "C:\\\\Users\\\\RUNNER~1\\\\AppData\\\\Local\\\\Temp\\\\xiao-coff-link-4860-1796111881413276400-8.map"
+          },
+          "mixed/release-o3": {
+            "verification_member": "xiao-b3-6c-7244-1796111873873368100/mixed/release-o3/verification.json",
+            "verification_sha256": "7032647ecd8b8f6ff5c7c831745da99b5a1be94ffebdf77f20550710ac517d78",
+            "verification": "complete",
+            "target": "x86_64-pc-windows-msvc",
+            "optimization": 3,
+            "capabilities": 167,
+            "binary": {
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\mixed\\release-o3\\carrier.exe",
+              "sha256": "c758b9b3418eda3f145500e7652221c15f2dafe151046291ca0c9bbfe0f2c011"
+            },
+            "llvm": {
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\mixed\\release-o3\\carrier.ll",
+              "sha256": "a3d1ad460eae8514f916fffecc2887e1ec26d7c699f7611e40af0f29333a7a48"
+            },
+            "map": {
+              "artifact_sha256": "c758b9b3418eda3f145500e7652221c15f2dafe151046291ca0c9bbfe0f2c011",
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\mixed\\release-o3\\carrier.exe.map",
+              "sha256": "f1413cd3a4cfedd8eda98f5e3dd3c32aece1eb3a9f93a7439bb51d8b0e936a81"
+            },
+            "runtime": {
+              "path": "D:/a/Xiao/Xiao/core/rust/target/release/xiao_runtime.lib",
+              "sha256": "9e32325c8c9e35ad7550243becc54b0d666f34ae6c8fae41ca0cc667fe9f1052"
+            },
+            "trace_line": 16,
+            "link_command": " \"C:\\\\Program Files\\\\Microsoft Visual Studio\\\\18\\\\Enterprise\\\\VC\\\\Tools\\\\MSVC\\\\14.52.37025/bin/Hostx64/x64/link.exe\" \"-out:D:\\\\a\\\\_temp\\\\b3-6-native-46597752831-1\\\\xiao-b3-6c-7244-1796111873873368100\\\\mixed\\\\release-o3\\\\carrier.exe\" \"-defaultlib:libcmt\" \"-defaultlib:oldnames\" \"-nologo\" \"C:/Users/RUNNER~1/AppData/Local/Temp/xiao-build-4860-1796111883573928400-13-3bae24.o\" \"/include:xiao_native_metadata\" \"/MAP:C:\\\\Users\\\\RUNNER~1\\\\AppData\\\\Local\\\\Temp\\\\xiao-coff-link-4860-1796111883536543000-11.map\" \"/INCREMENTAL:NO\" \"/OPT:REF\" \"D:/a/Xiao/Xiao/core/rust/target/release/xiao_runtime.lib\" \"kernel32.lib\" \"ntdll.lib\" \"userenv.lib\" \"ws2_32.lib\" \"dbghelp.lib\"",
+            "linker_map_argument": "C:\\\\Users\\\\RUNNER~1\\\\AppData\\\\Local\\\\Temp\\\\xiao-coff-link-4860-1796111883536543000-11.map"
+          },
+          "time-std/fixed-o0": {
+            "verification_member": "xiao-b3-6c-7244-1796111873873368100/time-std/fixed-o0/verification.json",
+            "verification_sha256": "6e71f3567ef926b3172bc946f339697c43c6912a254a9606c89d288d079e1655",
+            "verification": "complete",
+            "target": "x86_64-pc-windows-msvc",
+            "optimization": 0,
+            "capabilities": 34,
+            "binary": {
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\time-std\\fixed-o0\\carrier.exe",
+              "sha256": "38dfa3989d6cdef750c0f1a68941ed2cbe3f49e530d2e665af1be29f337f60c2"
+            },
+            "llvm": {
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\time-std\\fixed-o0\\carrier.ll",
+              "sha256": "c59b86d89da5cea3153d357a992d671037757d7d3d529654169ed85a7a55a938"
+            },
+            "map": {
+              "artifact_sha256": "38dfa3989d6cdef750c0f1a68941ed2cbe3f49e530d2e665af1be29f337f60c2",
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\time-std\\fixed-o0\\carrier.exe.map",
+              "sha256": "fa23ed745b1389aa0de125b78a661a4942bf752f8e4a7cdf837a085963b6fa19"
+            },
+            "runtime": {
+              "path": "D:/a/Xiao/Xiao/core/rust/target/fixed/release/xiao_runtime.lib",
+              "sha256": "4a78bb56bbbb4a12af3109d80f0b7e8207b54135e4ed4ddd6758ca1b4d441619"
+            },
+            "trace_line": 20,
+            "link_command": " \"C:\\\\Program Files\\\\Microsoft Visual Studio\\\\18\\\\Enterprise\\\\VC\\\\Tools\\\\MSVC\\\\14.52.37025/bin/Hostx64/x64/link.exe\" \"-out:D:\\\\a\\\\_temp\\\\b3-6-native-46597752831-1\\\\xiao-b3-6c-7244-1796111873873368100\\\\time-std\\\\fixed-o0\\\\carrier.exe\" \"-defaultlib:libcmt\" \"-defaultlib:oldnames\" \"-nologo\" \"C:/Users/RUNNER~1/AppData/Local/Temp/xiao-build-4860-1796111886929645300-16-b35cb4.o\" \"/include:xiao_native_metadata\" \"/MAP:C:\\\\Users\\\\RUNNER~1\\\\AppData\\\\Local\\\\Temp\\\\xiao-coff-link-4860-1796111886887177200-14.map\" \"/INCREMENTAL:NO\" \"/OPT:REF\" \"D:/a/Xiao/Xiao/core/rust/target/fixed/release/xiao_runtime.lib\" \"kernel32.lib\" \"ntdll.lib\" \"userenv.lib\" \"ws2_32.lib\" \"dbghelp.lib\"",
+            "linker_map_argument": "C:\\\\Users\\\\RUNNER~1\\\\AppData\\\\Local\\\\Temp\\\\xiao-coff-link-4860-1796111886887177200-14.map"
+          },
+          "time-std/fixed-o3": {
+            "verification_member": "xiao-b3-6c-7244-1796111873873368100/time-std/fixed-o3/verification.json",
+            "verification_sha256": "00c52dabe7c6851e168f77a3c995804f1b35239edbfbcb5539cb384433a34abe",
+            "verification": "complete",
+            "target": "x86_64-pc-windows-msvc",
+            "optimization": 3,
+            "capabilities": 34,
+            "binary": {
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\time-std\\fixed-o3\\carrier.exe",
+              "sha256": "8d978a72752a81e7371ead5794e1e1bf4de4c663a727db1d9308b29d63f34878"
+            },
+            "llvm": {
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\time-std\\fixed-o3\\carrier.ll",
+              "sha256": "c59b86d89da5cea3153d357a992d671037757d7d3d529654169ed85a7a55a938"
+            },
+            "map": {
+              "artifact_sha256": "8d978a72752a81e7371ead5794e1e1bf4de4c663a727db1d9308b29d63f34878",
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\time-std\\fixed-o3\\carrier.exe.map",
+              "sha256": "3655e6db59d0659f470d18e54b5a723218a9923b1175f98e0e9ea50ee4ce0bc1"
+            },
+            "runtime": {
+              "path": "D:/a/Xiao/Xiao/core/rust/target/fixed/release/xiao_runtime.lib",
+              "sha256": "4a78bb56bbbb4a12af3109d80f0b7e8207b54135e4ed4ddd6758ca1b4d441619"
+            },
+            "trace_line": 24,
+            "link_command": " \"C:\\\\Program Files\\\\Microsoft Visual Studio\\\\18\\\\Enterprise\\\\VC\\\\Tools\\\\MSVC\\\\14.52.37025/bin/Hostx64/x64/link.exe\" \"-out:D:\\\\a\\\\_temp\\\\b3-6-native-46597752831-1\\\\xiao-b3-6c-7244-1796111873873368100\\\\time-std\\\\fixed-o3\\\\carrier.exe\" \"-defaultlib:libcmt\" \"-defaultlib:oldnames\" \"-nologo\" \"C:/Users/RUNNER~1/AppData/Local/Temp/xiao-build-4860-1796111888991411000-19-402d13.o\" \"/include:xiao_native_metadata\" \"/MAP:C:\\\\Users\\\\RUNNER~1\\\\AppData\\\\Local\\\\Temp\\\\xiao-coff-link-4860-1796111888947737200-17.map\" \"/INCREMENTAL:NO\" \"/OPT:REF\" \"D:/a/Xiao/Xiao/core/rust/target/fixed/release/xiao_runtime.lib\" \"kernel32.lib\" \"ntdll.lib\" \"userenv.lib\" \"ws2_32.lib\" \"dbghelp.lib\"",
+            "linker_map_argument": "C:\\\\Users\\\\RUNNER~1\\\\AppData\\\\Local\\\\Temp\\\\xiao-coff-link-4860-1796111888947737200-17.map"
+          },
+          "time-stdlib/fixed-o0": {
+            "verification_member": "xiao-b3-6c-7244-1796111873873368100/time-stdlib/fixed-o0/verification.json",
+            "verification_sha256": "e46e9a397f4887f97310bc42d6a093f89d465992a15047ff770154b52898fa4a",
+            "verification": "complete",
+            "target": "x86_64-pc-windows-msvc",
+            "optimization": 0,
+            "capabilities": 34,
+            "binary": {
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\time-stdlib\\fixed-o0\\carrier.exe",
+              "sha256": "3a69eff300580eaf616a51bfb509a2dc6d772c98945f7e7017f3a91c6c671cdf"
+            },
+            "llvm": {
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\time-stdlib\\fixed-o0\\carrier.ll",
+              "sha256": "ceac0a2211635245b499e796a540ca67a8da9ae72aa4c5ba75a5f65a3ada7446"
+            },
+            "map": {
+              "artifact_sha256": "3a69eff300580eaf616a51bfb509a2dc6d772c98945f7e7017f3a91c6c671cdf",
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\time-stdlib\\fixed-o0\\carrier.exe.map",
+              "sha256": "27183f1ac6fb0e45de385c03e1cafbedefffe0e09423ef118dcc619b055bd672"
+            },
+            "runtime": {
+              "path": "D:/a/Xiao/Xiao/core/rust/target/fixed/release/xiao_runtime.lib",
+              "sha256": "4a78bb56bbbb4a12af3109d80f0b7e8207b54135e4ed4ddd6758ca1b4d441619"
+            },
+            "trace_line": 28,
+            "link_command": " \"C:\\\\Program Files\\\\Microsoft Visual Studio\\\\18\\\\Enterprise\\\\VC\\\\Tools\\\\MSVC\\\\14.52.37025/bin/Hostx64/x64/link.exe\" \"-out:D:\\\\a\\\\_temp\\\\b3-6-native-46597752831-1\\\\xiao-b3-6c-7244-1796111873873368100\\\\time-stdlib\\\\fixed-o0\\\\carrier.exe\" \"-defaultlib:libcmt\" \"-defaultlib:oldnames\" \"-nologo\" \"C:/Users/RUNNER~1/AppData/Local/Temp/xiao-build-4860-1796111892730324200-22-97ab28.o\" \"/include:xiao_native_metadata\" \"/MAP:C:\\\\Users\\\\RUNNER~1\\\\AppData\\\\Local\\\\Temp\\\\xiao-coff-link-4860-1796111892685169500-20.map\" \"/INCREMENTAL:NO\" \"/OPT:REF\" \"D:/a/Xiao/Xiao/core/rust/target/fixed/release/xiao_runtime.lib\" \"kernel32.lib\" \"ntdll.lib\" \"userenv.lib\" \"ws2_32.lib\" \"dbghelp.lib\"",
+            "linker_map_argument": "C:\\\\Users\\\\RUNNER~1\\\\AppData\\\\Local\\\\Temp\\\\xiao-coff-link-4860-1796111892685169500-20.map"
+          },
+          "time-stdlib/fixed-o3": {
+            "verification_member": "xiao-b3-6c-7244-1796111873873368100/time-stdlib/fixed-o3/verification.json",
+            "verification_sha256": "2bbec98384c884dfaa831d4a305ab2e6d284c56a608ba849df8dae2ea087b18f",
+            "verification": "complete",
+            "target": "x86_64-pc-windows-msvc",
+            "optimization": 3,
+            "capabilities": 34,
+            "binary": {
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\time-stdlib\\fixed-o3\\carrier.exe",
+              "sha256": "eb2ec815ea46a2a7c5757c6cff0a62c701faa86ad26162ecd1118b4232b2874f"
+            },
+            "llvm": {
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\time-stdlib\\fixed-o3\\carrier.ll",
+              "sha256": "ceac0a2211635245b499e796a540ca67a8da9ae72aa4c5ba75a5f65a3ada7446"
+            },
+            "map": {
+              "artifact_sha256": "eb2ec815ea46a2a7c5757c6cff0a62c701faa86ad26162ecd1118b4232b2874f",
+              "path": "D:\\a\\_temp\\b3-6-native-46597752831-1\\xiao-b3-6c-7244-1796111873873368100\\time-stdlib\\fixed-o3\\carrier.exe.map",
+              "sha256": "deced56a9278c455156e223d9934e9c8f2ddb41bb1e5df30576d8e94fa310f41"
+            },
+            "runtime": {
+              "path": "D:/a/Xiao/Xiao/core/rust/target/fixed/release/xiao_runtime.lib",
+              "sha256": "4a78bb56bbbb4a12af3109d80f0b7e8207b54135e4ed4ddd6758ca1b4d441619"
+            },
+            "trace_line": 32,
+            "link_command": " \"C:\\\\Program Files\\\\Microsoft Visual Studio\\\\18\\\\Enterprise\\\\VC\\\\Tools\\\\MSVC\\\\14.52.37025/bin/Hostx64/x64/link.exe\" \"-out:D:\\\\a\\\\_temp\\\\b3-6-native-46597752831-1\\\\xiao-b3-6c-7244-1796111873873368100\\\\time-stdlib\\\\fixed-o3\\\\carrier.exe\" \"-defaultlib:libcmt\" \"-defaultlib:oldnames\" \"-nologo\" \"C:/Users/RUNNER~1/AppData/Local/Temp/xiao-build-4860-1796111894964928900-25-a09e2a.o\" \"/include:xiao_native_metadata\" \"/MAP:C:\\\\Users\\\\RUNNER~1\\\\AppData\\\\Local\\\\Temp\\\\xiao-coff-link-4860-1796111894920218000-23.map\" \"/INCREMENTAL:NO\" \"/OPT:REF\" \"D:/a/Xiao/Xiao/core/rust/target/fixed/release/xiao_runtime.lib\" \"kernel32.lib\" \"ntdll.lib\" \"userenv.lib\" \"ws2_32.lib\" \"dbghelp.lib\"",
+            "linker_map_argument": "C:\\\\Users\\\\RUNNER~1\\\\AppData\\\\Local\\\\Temp\\\\xiao-coff-link-4860-1796111894920218000-23.map"
+          }
+        }
+      }
+    }
   }
 }

@@ -1,7 +1,7 @@
 ---
 id: library.cli
 title: 按参数终止符分组
-status: planned
+status: verified
 audience: learner
 module: stdlib.cli
 stage: 20O-B3-2

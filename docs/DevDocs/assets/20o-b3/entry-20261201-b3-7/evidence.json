@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "batch": "B3-7G-FINAL",
+  "batch": "B3-7H-CLOSE",
   "audit_status": "passed",
   "source": {
-    "commit": "8325bf2b5bef74cdfcd34f5f7797225c77c93e73",
-    "tree": "a9bc963dc727839106a3d888c63a52d04c55cb41",
+    "commit": "1bc177fb86beacb3d440ba4b28079c229764c64a",
+    "tree": "e93d5f6648f935e85e1e6b5358c2c5c88ae8f595",
     "ci_commit": "07b6502fe26fbfc8dff409b5701198e29243bf07",
     "ci_tree": "6d2ed8a7067b08a8c2dd72df81fdad7d5fb3c4de",
     "d_commit": "9ceb281142bf40e568954ac10941ed4f0dc0e23f",
@@ -15,6 +15,11 @@
     "g_checkout_base": {
       "commit": "abdc8cefd2e3c89dec602e57249d291e98303ac9",
       "tree": "d96cbd2581442870e36159f83687e7bfb71e2e84"
+    },
+    "performance_source": {
+      "commit": "8325bf2b5bef74cdfcd34f5f7797225c77c93e73",
+      "tree": "a9bc963dc727839106a3d888c63a52d04c55cb41",
+      "workflow_sha256": "887c9ccf29b0547e33a3487f9587a4d90de05b6aedb8dd9369926d330e965f69"
     },
     "g_worktree_tools": [
       {
@@ -35,7 +40,7 @@
     ],
     "source_files_checked": 41,
     "lock_sha256": "bf213bd5be054be6d0da544d0c7417bab3844581528c024bb521459a07fcac90",
-    "workflow_sha256": "887c9ccf29b0547e33a3487f9587a4d90de05b6aedb8dd9369926d330e965f69",
+    "workflow_sha256": "9dfd0e910b835af7d0e9a2a293ccb8465a75102046ddec997207418aae21f4fc",
     "historical_workflow_sha256": "1aa57573a08ea372275bb9a551f66bcd49c633c8984b1b089f030933718dcf94"
   },
   "versions": {
@@ -113,16 +118,6 @@
       "checkout": {
         "bytes": 189278,
         "sha256": "4d4bfb55193efda21ef95fdab0893896e9cc7d623d30eab47439f98d9e63ebd9"
-      }
-    },
-    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json": {
-      "git": {
-        "bytes": 525515,
-        "sha256": "fb0cc600936af2ac13636521be033e6e8811971c308acc95b153027a636e3e50"
-      },
-      "checkout": {
-        "bytes": 525515,
-        "sha256": "fb0cc600936af2ac13636521be033e6e8811971c308acc95b153027a636e3e50"
       }
     },
     "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/b1.json": {
@@ -301,8 +296,8 @@
         "sha256": "4291aa644daeae4d8ba3c1aa2b9cc7719f901d8b38875b76c19fdcf2576061ac"
       },
       "checkout": {
-        "bytes": 49614,
-        "sha256": "60b77d5dc57611343f5fbf8e31bffed7debd3799eb9673399cff11d48728c3ce"
+        "bytes": 55255,
+        "sha256": "6d939dbea4326f7f35dd7d0f66fbfcda9dd9cdba88e62e148ffb04f9cc4110bf"
       }
     },
     "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json": {
@@ -311,8 +306,18 @@
         "sha256": "f7008da220b37fa166bb036cda8f60c0f9771fe102e6d87ac35135db00565c00"
       },
       "checkout": {
-        "bytes": 4127581,
-        "sha256": "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f"
+        "bytes": 4127769,
+        "sha256": "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638"
+      }
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json": {
+      "git": {
+        "bytes": 525515,
+        "sha256": "fb0cc600936af2ac13636521be033e6e8811971c308acc95b153027a636e3e50"
+      },
+      "checkout": {
+        "bytes": 618466,
+        "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d"
       }
     },
     "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/f/run.json": {
@@ -367,6 +372,36 @@
       "checkout": {
         "bytes": 29361,
         "sha256": "535158db62c167e7ac5176dd32649c41cce74678936ea4f9e37dcc134460606a"
+      }
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/run.json": {
+      "checkout": {
+        "bytes": 15052,
+        "sha256": "17db1343268051eb8d7774b4996a724b549d5e75d4469574a51e467eee0a2434"
+      }
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/jobs.json": {
+      "checkout": {
+        "bytes": 45246,
+        "sha256": "649ebb0388b78db723cb65381761c3307bbc0e3a338c55320ffd5828987ac8c3"
+      }
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/artifacts.json": {
+      "checkout": {
+        "bytes": 1855,
+        "sha256": "20b22eda497dda2c7696e4c4a77d206a38ee55b22450162cac676c60253c074c"
+      }
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/registry-candidate.json": {
+      "checkout": {
+        "bytes": 2900,
+        "sha256": "d84f4891652bfbe1c01fa59a00459f5b1367c9807221a99e4e28804cc57bae8f"
+      }
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/supplement-originals.zip": {
+      "checkout": {
+        "bytes": 661567,
+        "sha256": "adaa942523a7e5db5ba0fa247c59f73a74b5f576f069c431f35b04a91c6a25fb"
       }
     }
   },
@@ -2767,6 +2802,127 @@
           "status": "cancelled"
         }
       ]
+    },
+    "supplement_7h": {
+      "run": {
+        "id": 46597752831,
+        "run_attempt": 1,
+        "head_sha": "1bc177fb86beacb3d440ba4b28079c229764c64a",
+        "path": ".github/workflows/maintenance-regression.yml",
+        "html_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46597752831",
+        "conclusion": "success",
+        "successful_jobs": 6
+      },
+      "macos_resources": {
+        "time": 6,
+        "args": 9,
+        "cli": 4,
+        "fs": 7,
+        "env": 15,
+        "log": 13
+      },
+      "windows_carrier": {
+        "complete": 28,
+        "link_commands": 28
+      },
+      "selector": "/b3_7h"
+    },
+    "registry_candidate_gate": {
+      "changed": [
+        {
+          "module": "stdlib.log",
+          "field": "status",
+          "from": "planned",
+          "to": "verified"
+        },
+        {
+          "module": "stdlib.env",
+          "field": "status",
+          "from": "planned",
+          "to": "verified"
+        },
+        {
+          "module": "stdlib.fs",
+          "field": "status",
+          "from": "planned",
+          "to": "verified"
+        },
+        {
+          "module": "stdlib.args",
+          "field": "status",
+          "from": "planned",
+          "to": "verified"
+        },
+        {
+          "module": "stdlib.cli",
+          "field": "status",
+          "from": "planned",
+          "to": "verified"
+        },
+        {
+          "module": "stdlib.time",
+          "field": "status",
+          "from": "planned",
+          "to": "verified"
+        }
+      ],
+      "diagnostics": [
+        {
+          "code": "A0-DOCS-002",
+          "severity": "error",
+          "path": "stdlib.log",
+          "subject": "stdlib.log",
+          "message": "已完成模块没有 verified UseDocs 页面。",
+          "hint": "更新文档索引、页面元数据或模块登记后重新运行检查。",
+          "message_id": "a0.registry.verified_missing"
+        },
+        {
+          "code": "A0-DOCS-002",
+          "severity": "error",
+          "path": "stdlib.env",
+          "subject": "stdlib.env",
+          "message": "已完成模块没有 verified UseDocs 页面。",
+          "hint": "更新文档索引、页面元数据或模块登记后重新运行检查。",
+          "message_id": "a0.registry.verified_missing"
+        },
+        {
+          "code": "A0-DOCS-002",
+          "severity": "error",
+          "path": "stdlib.fs",
+          "subject": "stdlib.fs",
+          "message": "已完成模块没有 verified UseDocs 页面。",
+          "hint": "更新文档索引、页面元数据或模块登记后重新运行检查。",
+          "message_id": "a0.registry.verified_missing"
+        },
+        {
+          "code": "A0-DOCS-002",
+          "severity": "error",
+          "path": "stdlib.args",
+          "subject": "stdlib.args",
+          "message": "已完成模块没有 verified UseDocs 页面。",
+          "hint": "更新文档索引、页面元数据或模块登记后重新运行检查。",
+          "message_id": "a0.registry.verified_missing"
+        },
+        {
+          "code": "A0-DOCS-002",
+          "severity": "error",
+          "path": "stdlib.cli",
+          "subject": "stdlib.cli",
+          "message": "已完成模块没有 verified UseDocs 页面。",
+          "hint": "更新文档索引、页面元数据或模块登记后重新运行检查。",
+          "message_id": "a0.registry.verified_missing"
+        },
+        {
+          "code": "A0-DOCS-002",
+          "severity": "error",
+          "path": "stdlib.time",
+          "subject": "stdlib.time",
+          "message": "已完成模块没有 verified UseDocs 页面。",
+          "hint": "更新文档索引、页面元数据或模块登记后重新运行检查。",
+          "message_id": "a0.registry.verified_missing"
+        }
+      ],
+      "exit": 1
     },
     "performance": {
       "groups": 612,

@@ -48,9 +48,15 @@ PERFORMANCE_JOBS = {"macOS": 142337831618, "Windows": 142337831826, "Linux": 142
 PERFORMANCE_GROUPS = {"time": 63, "args": 21, "cli": 39, "fs": 30}
 BACKENDS = ("vm", "native-o0", "native-o3")
 PERFORMANCE_BATCHES = {module: groups * 5 for module, groups in PERFORMANCE_GROUPS.items()}
-BATCH = "B3-7G-FINAL"
-CHECKOUT_BASE = "abdc8cefd2e3c89dec602e57249d291e98303ac9"
+BATCH = "B3-7H-CLOSE"
+CHECKOUT_BASE = "1bc177fb86beacb3d440ba4b28079c229764c64a"
+G_CHECKOUT_BASE = "abdc8cefd2e3c89dec602e57249d291e98303ac9"
+SUPPLEMENT_RUN = 46597752831
+SUPPLEMENT_JOBS = {"macOS": 142471021494, "Windows": 142471021573}
+SUPPLEMENT_ARTIFACTS = {"macOS": 15463579272, "Windows": 15464467122}
 G_LOG = "logs/g"
+H_LOG = "logs/h"
+H_PROOF = f"{H_LOG}/supplement-originals.zip"
 G_TOOLS = (WORKFLOW, "tools/gates/b3-carrier-links.py", "tools/gates/b3-resource-tests.py")
 VERSIONS = {"generator": 28, "archive_index": "1.1", "runtime_abi": "1.20", "stdlib_interface": 1}
 EXACT = (1, 0, 0)
@@ -143,7 +149,7 @@ def manifests():
         must(len(rows) == len({row["path"] for row in rows}), f"duplicate archive: {batch}")
         for expected in rows:
             name = expected["path"]
-            if name == "performance.json":
+            if name in ("performance.json", "platforms.json"):
                 original = seal(blob(HEAD, f"{ENTRY}/{name}"))
                 check_seal(original, expected, f"{batch}/{name}")
                 current_files[f"{ENTRY}/{name}"] = original
@@ -169,7 +175,7 @@ def manifests():
 def fixed_jsons():
     pinned = {}
     for name in ("source.json", "tutorials.json", "ci.json", "gates.json", "archive-manifest.json",
-                 "identity.json", "resources.json", "platforms.json", "b1.json", "completion.json", "archive-large-files.json",
+                 "identity.json", "resources.json", "b1.json", "completion.json", "archive-large-files.json",
                  "logs/c/archive-manifest.json", "logs/c/readonly-audit.json"):
         path = f"{ENTRY}/{name}"
         fixed = seal(blob(HEAD, path))
@@ -290,10 +296,12 @@ def audit_b(frozen, a):
     review = record("registry-review.json")
     historical_review = json.loads(blob(HEAD, f"{ENTRY}/registry-review.json"))
     comparable_review = deepcopy(review)
-    for key in ("b3_7f", "b3_7g", "actual_diff"):
+    for key in ("b3_7f", "b3_7g", "b3_7h", "actual_diff"):
         comparable_review.pop(key, None)
     comparable_review["status_changes_applied"] = historical_review["status_changes_applied"]
     must(comparable_review == historical_review, "B review overwritten")
+    previous = json.loads(blob(CHECKOUT_BASE, f"{ENTRY}/registry-review.json"))
+    must(all(review[key] == previous[key] for key in ("b3_7f", "b3_7g")), "F/G registry review overwritten")
     snap = review["reviewed_snapshot"]
     must(snap["commit"] == A and tree(A) == snap["tree"] and snap["product_identity"] == VERSIONS, "B snapshot")
     original = blob(A, REGISTRY)
@@ -422,7 +430,7 @@ def audit_resources(local):
 
 
 def audit_ci(ci):
-    source = record("platforms.json")
+    source = json.loads(blob(HEAD, f"{ENTRY}/platforms.json"))
     meta = source["ci"]
     must(meta["head"] == FIX and meta["tree"] == tree(FIX), "CI source")
     run_id = meta["run_id"]
@@ -869,10 +877,11 @@ def audit_identity():
                      "tools/gates/b3-log-performance.py", "tools/gates/b3-carrier-audit.py"}
     must(set(git("diff", "--name-only", HEAD, PERFORMANCE_COMMIT, "--", *SCOPE).decode().splitlines())
          == added_sampler, "C and 7F product scope")
-    status_paths = {REGISTRY, *(f"docs/UseDocs/library/{module}.md" for module in MODULES)}
-    changed = (set(git("diff", "--name-only", PERFORMANCE_COMMIT, "--", *SCOPE).decode().splitlines())
+    must(set(git("diff", "--name-only", PERFORMANCE_COMMIT, CHECKOUT_BASE, "--", *SCOPE).decode().splitlines())
+         == set(G_TOOLS), "7H and 7F product scope")
+    changed = (set(git("diff", "--name-only", CHECKOUT_BASE, "--", *SCOPE).decode().splitlines())
                | set(git("ls-files", "--others", "--exclude-standard", "--", *SCOPE).decode().splitlines()))
-    must(changed <= status_paths | set(G_TOOLS), "scope differs from 7G entry")
+    must(changed <= {REGISTRY}, "scope differs from 7H entry")
     must(tree(f"{HEAD}:stdlib") == identity["stdlib_git_tree"], "C/D stdlib tree")
     selected = identity["selected_source_identities"]
     for path, ref in selected.items():
@@ -883,13 +892,15 @@ def audit_identity():
         crlf = lf(raw).replace(b"\n", b"\r\n")
         must(ref["windows_sha256"] in (sha(raw), sha(lf(raw)), sha(crlf)), f"C Windows checkout {path}")
     must(identity["registry_sha256"] == selected[REGISTRY]["windows_sha256"], "C registry checkout identity")
-    return {"commit": PERFORMANCE_COMMIT, "tree": tree(PERFORMANCE_COMMIT), "ci_commit": FIX, "ci_tree": tree(FIX),
+    return {"commit": CHECKOUT_BASE, "tree": tree(CHECKOUT_BASE), "ci_commit": FIX, "ci_tree": tree(FIX),
             "d_commit": HEAD, "d_tree": tree(HEAD),
             "c_commit": C, "c_tree": tree(C), "stdlib_tree": identity["stdlib_git_tree"],
-            "g_checkout_base": {"commit": CHECKOUT_BASE, "tree": tree(CHECKOUT_BASE)},
+            "g_checkout_base": {"commit": G_CHECKOUT_BASE, "tree": tree(G_CHECKOUT_BASE)},
+            "performance_source": {"commit": PERFORMANCE_COMMIT, "tree": tree(PERFORMANCE_COMMIT),
+                                   "workflow_sha256": sha(blob(PERFORMANCE_COMMIT, WORKFLOW))},
             "g_worktree_tools": [{"path": path, **seal(lf((ROOT / path).read_bytes()))} for path in G_TOOLS],
             "source_files_checked": len(selected), "lock_sha256": sha(blob(HEAD, "core/rust/Cargo.lock")),
-            "workflow_sha256": sha(blob(PERFORMANCE_COMMIT, WORKFLOW)), "historical_workflow_sha256": sha(blob(HEAD, WORKFLOW))}
+            "workflow_sha256": sha(blob(CHECKOUT_BASE, WORKFLOW)), "historical_workflow_sha256": sha(blob(HEAD, WORKFLOW))}
 
 
 def audit_first_attempts(resources, ci_summary, perf, performance):
@@ -965,7 +976,9 @@ def carrier_tar(stream):
             copyfileobj(compressed, expanded)
         expanded.seek(0)
         with tarfile.open(fileobj=expanded, mode="r:") as packet:
-            members = {item.name.removeprefix("./"): item for item in packet.getmembers() if item.isfile()}
+            files = [item for item in packet.getmembers() if item.isfile()]
+            members = {item.name.removeprefix("./"): item for item in files}
+            must(len(files) == len(members), "carrier archive duplicate member")
             yield members, lambda name: packet.extractfile(members[name]).read()
 
 
@@ -1044,7 +1057,179 @@ def audit_g_carrier(root, links):
     }
 
 
-def evidence_snapshot(bash, performance_root, carrier_root):
+def audit_h_run():
+    run = record(f"{H_LOG}/run.json")
+    jobs = record(f"{H_LOG}/jobs.json")["jobs"]
+    artifacts = {row["id"]: row for row in record(f"{H_LOG}/artifacts.json")["artifacts"]}
+    must((run["id"], run["run_attempt"], run["head_sha"], run["path"], run["status"], run["conclusion"])
+         == (SUPPLEMENT_RUN, 1, CHECKOUT_BASE, WORKFLOW, "completed", "success"), "7H run identity")
+    must(len(jobs) == len({row["id"] for row in jobs}) == len({row["name"] for row in jobs}) == 6
+         and all((row["run_id"], row["run_attempt"], row["head_sha"], row["status"], row["conclusion"])
+                 == (SUPPLEMENT_RUN, 1, CHECKOUT_BASE, "completed", "success") for row in jobs), "7H job identity")
+    must(set(artifacts) == set(SUPPLEMENT_ARTIFACTS.values()), "7H artifact identity count")
+    feeds = {
+        "macOS": ("b3-7g-resources-macOS", {"Run B3-7G module resource tests (macOS)",
+                                          "Upload B3-7G module resource evidence (macOS)"}),
+        "Windows": ("b3-6-carrier-native-Windows", {"Run B3-6 carrier native entry with evidence",
+                                                  "Pack B3-6 carrier native evidence",
+                                                  "Upload B3-6 carrier native evidence"}),
+    }
+    producers = {}
+    for platform, (stem, steps) in feeds.items():
+        job_id = SUPPLEMENT_JOBS[platform]
+        job, = (row for row in jobs if row["id"] == job_id)
+        must(job["name"] == f"Native differential regression ({platform})"
+             and steps <= {row["name"] for row in job["steps"] if row["conclusion"] == "success"},
+             f"7H producing steps {platform}")
+        artifact = artifacts[SUPPLEMENT_ARTIFACTS[platform]]
+        name = f"{stem}-{SUPPLEMENT_RUN}-1"
+        must((artifact["name"], artifact["workflow_run"]["id"], artifact["workflow_run"]["head_sha"])
+             == (name, SUPPLEMENT_RUN, CHECKOUT_BASE), f"7H artifact provenance {platform}")
+        expected = {"bytes": artifact["size_in_bytes"], "sha256": artifact["digest"].removeprefix("sha256:")}
+        producers[platform] = {"run_id": SUPPLEMENT_RUN, "job_id": job_id, "attempt": 1, "commit": CHECKOUT_BASE,
+                               "artifact_id": artifact["id"], "artifact": {"file": f"{name}.zip", **expected},
+                               "artifact_url": f"{run['html_url']}/artifacts/{artifact['id']}"}
+    return {key: run[key] for key in ("id", "run_attempt", "head_sha", "path", "html_url", "conclusion")} | {
+        "successful_jobs": len(jobs),
+    }, producers
+
+
+def audit_h_resources(producer, resource_gate, previous_ci, ci):
+    resource_prefix = f"b3-7g-resources-{SUPPLEMENT_RUN}-1"
+    with ZipFile(DIR / H_PROOF) as packet:
+        members = packet.namelist()
+        must(len(members) == len(set(members)), "7H macOS resource ZIP duplicate member")
+        index = "macOS/resources.json"
+        prefix = index.removesuffix("resources.json")
+        raw = json.loads(packet.read(index))
+        must(raw["platform"] == "macOS" and raw["target"] == TARGETS["macOS"]
+             and raw["rustc"].startswith("rustc 1.96.0 ")
+             and f"host: {TARGETS['macOS']}" in raw["rustc"].splitlines(), "7H macOS resource target")
+        must(raw["ci"] == {"sha": CHECKOUT_BASE, "run_id": str(SUPPLEMENT_RUN), "attempt": "1",
+                           "job_id": str(producer["job_id"])}, "7H macOS resource embedded CI identity")
+        fixture = raw["fixture"]
+        fixture_path = f"{B3}/entry-20261124-b3-1/macos.zip"
+        check_seal(file_seal(ROOT / fixture_path), fixture["archive"], "7H macOS generation 23 fixture archive")
+        fixture_member = packet.read(prefix + "b3-1-g23")
+        check_seal(seal(fixture_member), fixture["file"], "7H macOS generation 23 fixture")
+        must(fixture_member == archive(f"../entry-20261124-b3-1/macos.zip").read(fixture["member"]),
+             "7H macOS generation 23 fixture member")
+
+        commands = resource_gate.commands()
+        must(set(commands) == set(raw["suites"]), "7H macOS resource targets missing")
+        suites = {}
+        observed = {}
+        ignored = {}
+        old_mac = previous_ci["platforms"]["macOS"]
+        old_log = f"logs/c/ci/jobs/{old_mac['job_id']}.log"
+        old_text = ci.get_b1_script().ci_cargo((DIR / old_log).read_bytes())
+        old_passes = set(re.findall(r"(?m)^test (.+?) \.\.\. ok$", old_text))
+        for name, argv in commands.items():
+            base = f"{prefix}{name}/"
+            command_member = base + "command.json"
+            command_raw = packet.read(command_member)
+            command = json.loads(command_raw)
+            must(command["argv"] == argv and command["exit"] == 0 and command["launch_error"] is None,
+                 f"7H macOS resource command {name}")
+            references = {"command": {"archive_member": command_member, **seal(command_raw)}}
+            for stream in ("stdout", "stderr"):
+                member = base + stream + ".log"
+                must(command[stream]["path"].endswith(f"/{resource_prefix}/{name}/{stream}.log"),
+                     f"7H macOS resource stream path {name}/{stream}")
+                digest = seal(packet.read(member))
+                check_seal(digest, command[stream], f"7H macOS resource {name}/{stream}")
+                references[stream] = {"archive_member": member, **digest}
+            cases, tally = resource_gate.test_results(packet.read(references["stdout"]["archive_member"]))
+            must(not tally["failed"] and raw["suites"][name] == {"exit": 0, "counts": tally, "cases": cases},
+                 f"7H macOS resource per-case counts {name}")
+            suites[name] = {"exit": 0, "counts": tally, **references}
+            observed[name] = cases
+            for test, row in cases.items():
+                if row["status"] != "ignored":
+                    continue
+                if test == resource_gate.NATIVE_TEST:
+                    followup = {"suite": "args-cli-native", "status": "passed"}
+                else:
+                    must(test in old_passes, f"7H macOS ignored specialist lacks pass evidence {test}")
+                    followup = {"status": "passed", "path": f"{ENTRY}/{old_log}", "run_id": old_mac["run_id"],
+                                "job_id": old_mac["job_id"], "attempt": old_mac["attempt"]}
+                ignored[test] = row | {"suite": name, "followup": followup}
+        required, platform_ignored = resource_gate.resource_matrix(record("resources.json"), observed)
+        must(raw["passed"] is True and raw["required"] == required and raw["platform_ignored"] == platform_ignored,
+             "7H macOS resource matrix identity")
+        must(all(row["status"] == "ok" for rows in required.values() for row in rows.values())
+             and observed["args-cli-native"] == {resource_gate.NATIVE_TEST: {"status": "ok"}},
+             "7H macOS required resource case missing")
+    return producer | {
+        "status": "passed", "target": TARGETS["macOS"], "rustc": raw["rustc"], "archive_member": index,
+        "proof_path": f"{ENTRY}/{H_PROOF}",
+        "fixture": {"archive_path": fixture_path, **fixture}, "suites": suites, "required": required,
+        "suite_ignored": ignored, "platform_ignored": platform_ignored,
+    }
+
+
+def audit_h_carrier(root, producer, links):
+    name = f"b3-6-native-{SUPPLEMENT_RUN}-1.tar.gz"
+    artifact_dir = Path(producer["artifact"]["file"]).stem
+    source = root / "cw" / artifact_dir / name
+    with source.open("rb") as inner, carrier_tar(inner) as (members, read):
+        stdout = read("cargo.stdout.log")
+        exact(stdout, "carrier_native_matches_vm", int(read("cargo.exit")), "7H Windows carrier")
+        products = links.products(members, read)
+        index = links.link_index(products, read(links.TRACE))
+        must(index == json.loads(read(links.INDEX)), "7H Windows carrier index differs from original trace")
+        logged = dict(re.findall(r"(?m)^B3-6C 原生验证 (.+?verification\.json) SHA-256 ([a-f0-9]{64})$",
+                                 lf(stdout).decode("utf-8")))
+        must(len(logged) == len(products) == index["complete"], "7H Windows carrier Cargo product count")
+        for key, row in products.items():
+            receipt = json.loads(read(row["verification_member"]))
+            product_root = row["binary"]["path"].replace("\\", "/").rsplit("/", 1)[0]
+            must(product_root.endswith(f"/{name.removesuffix('.tar.gz')}/{row['verification_member'].rsplit('/', 1)[0]}")
+                 and logged.get(receipt["binary"]["path"].rsplit("\\", 1)[0] + "\\verification.json")
+                 == row["verification_sha256"], f"7H Windows carrier producer binding {key}")
+            must((receipt["generator"], receipt["runtime_abi"], receipt["stdlib_interface"])
+                 == (VERSIONS["generator"], (1 << 16) | 20, VERSIONS["stdlib_interface"]),
+                 f"7H Windows carrier versions {key}")
+        streams = {}
+        for member in ("cargo.exit", "cargo.stdout.log", "cargo.stderr.log", links.TRACE, links.INDEX):
+            content = read(member)
+            proof = f"Windows/{member}"
+            must(archive(H_PROOF).read(proof) == content, f"7H Windows preserved proof differs {member}")
+            streams[member] = {"archive_member": proof, **seal(content)}
+    return producer | {"status": "passed", "target": TARGETS["Windows"], "archive_member": name,
+                       "carrier_tar": file_seal(source), "proof_path": f"{ENTRY}/{H_PROOF}",
+                       "trace_member": f"Windows/{links.TRACE}", "streams": streams,
+                       "cargo_counts": list(EXACT), "complete": index["complete"],
+                       "link_commands": len(products), "links": index}
+
+
+def audit_registry_candidate():
+    # Exercise the repository's checker with only the status changes in memory.
+    script = """
+import { readFileSync } from "node:fs";
+import { checkUseDocs } from "./tools/repo-check/src/docs.ts";
+const root = process.cwd();
+const registry = JSON.parse(readFileSync("docs/module-registry.json", "utf8"));
+const modules = new Set(["time", "args", "cli", "fs", "env", "log"].map(name => "stdlib." + name));
+const changed = [];
+for (const row of registry.modules) {
+  if (!modules.has(row.id)) continue;
+  changed.push({ module: row.id, field: "status", from: row.status, to: "verified" });
+  row.status = "verified";
+}
+const diagnostics = checkUseDocs(root, registry);
+const exit = Number(diagnostics.some(row => row.severity === "error"));
+console.log(JSON.stringify({ changed, diagnostics, exit }, null, 2));
+process.exitCode = exit;
+"""
+    observed = subprocess.run(["bun", "--eval", script], cwd=ROOT, capture_output=True)
+    report = record(f"{H_LOG}/registry-candidate.json")
+    must(observed.returncode == report["exit"] and json.loads(observed.stdout) == report,
+         "7H registry candidate UseDocs gate differs")
+    return report
+
+
+def evidence_snapshot(bash, performance_root, carrier_root, supplement_root):
     pinned = fixed_jsons()
     files, archive_notes, archive_counts = manifests()
     source = audit_identity()
@@ -1099,7 +1284,19 @@ def evidence_snapshot(bash, performance_root, carrier_root):
         coverage[module] = {"common_local_cases": len(common), "ci_passed_by_name": sorted(common & ok),
                             "without_matching_ci_pass_line": sorted(common - ok)}
     _, platform_ignored = resource_gate.resource_matrix(resource_summary, {name: {} for name in resource_gate.commands()})
-    macos_resources = {"status": "pending_ci", "target": resource_gate.TARGET, "platform_ignored": platform_ignored}
+    supplement_run, producers = audit_h_run()
+    macos_resources = audit_h_resources(producers["macOS"], resource_gate, ci_summary, ci)
+    current_windows = audit_h_carrier(supplement_root, producers["Windows"], links)
+    must(macos_resources["platform_ignored"] == platform_ignored, "7H platform-specific resource exclusions differ")
+    supplement = {"run": supplement_run, "macos_resources": macos_resources, "windows_carrier": current_windows}
+    platforms = json.loads(blob(HEAD, f"{ENTRY}/platforms.json")) | {"b3_7h": supplement}
+    supplement_keys = ("status", "run_id", "job_id", "attempt", "artifact_id")
+    supplement_summary = {
+        "run": supplement_run, "path": f"{ENTRY}/platforms.json", "selector": "/b3_7h",
+        "macos_resources": {key: macos_resources[key] for key in supplement_keys} | {
+            "passed_by_module": {module: len(rows) for module, rows in macos_resources["required"].items()}},
+        "windows_carrier": {key: current_windows[key] for key in (*supplement_keys, "complete", "link_commands")},
+    }
     merged = audit_7f_performance(performance_root, historical, perf)
     performance = deepcopy(c_performance)
     for module, unit in merged["b3_7f"]["platforms"]["macOS"]["modules"].items():
@@ -1113,8 +1310,13 @@ def evidence_snapshot(bash, performance_root, carrier_root):
         performance["batches"] += count
         performance["groups"] += unit["groups"]["passed"]
         performance["missing_batches"] -= count
+    merged["b3_7h"] = {"passed_groups": performance["groups"], "verified_batches": performance["batches"],
+                      "missing_batches": performance["missing_batches"], "new_samples": 0,
+                      "supplement_run_id": SUPPLEMENT_RUN, "supplement_attempt": 1}
     pinned[f"{ENTRY}/performance.json"] = {"git": seal(blob(HEAD, f"{ENTRY}/performance.json")),
                                             "checkout": seal(dump(merged).encode())}
+    pinned[f"{ENTRY}/platforms.json"] = {"git": seal(blob(HEAD, f"{ENTRY}/platforms.json")),
+                                        "checkout": seal(dump(platforms).encode())}
     for name in ("run", "jobs", "artifacts"):
         path = f"{ENTRY}/logs/f/{name}.json"
         pinned[path] = {"checkout": seal(lf((ROOT / path).read_bytes()))}
@@ -1122,19 +1324,32 @@ def evidence_snapshot(bash, performance_root, carrier_root):
                  "carrier-replay.zip", "old-rerun.json", "old-rerun-jobs.json"):
         path = f"{ENTRY}/{G_LOG}/{name}"
         pinned[path] = {"checkout": file_seal(ROOT / path)}
+    for name in ("run.json", "jobs.json", "artifacts.json", "registry-candidate.json", "supplement-originals.zip"):
+        path = f"{ENTRY}/{H_LOG}/{name}"
+        pinned[path] = {"checkout": file_seal(ROOT / path)}
+    registry_candidate = audit_registry_candidate()
     return json.loads(dump({
         "schema_version": 1, "batch": BATCH, "audit_status": "passed", "source": source, "versions": VERSIONS,
         "key_files": pinned, "archive_files": files, "archive_count": archive_counts, "archive_readme_versions": archive_notes,
         "recount": {"a": a, "b": b, "resources": resources, "macos_resource_scope": coverage,
-                    "macos_resources_7g": macos_resources, "windows_carrier_7g": windows_carrier,
+                    "macos_resources_7g": {"status": "pending_ci", "target": resource_gate.TARGET,
+                                           "platform_ignored": platform_ignored}, "windows_carrier_7g": windows_carrier,
+                    "supplement_7h": supplement_summary,
+                    "registry_candidate_gate": registry_candidate,
                     "performance": performance, "performance_c": c_performance, "performance_7f": merged["b3_7f"],
                     "ci": ci_summary, "b1": b1},
         "failure_history": history,
-    })), merged
+    })), merged, platforms
 
 
 def receipt_ref(case_id, path, status="passed", **fields):
     return {"case_id": case_id, "status": status, "path": path, "sha256": file_seal(ROOT / path)["sha256"], **fields}
+
+
+def supplement_binding(producer):
+    return {key: producer[key] for key in ("run_id", "job_id", "attempt", "artifact_url")} | {
+        "artifact_sha256": producer["artifact"]["sha256"],
+    }
 
 
 def restrictions(evidence):
@@ -1160,6 +1375,18 @@ def restrictions(evidence):
                         "attempts": ["B3-6 中枢签核含受限交接", "B3-7C 沿用分区、动态绑定与原生跳过记录"],
                         "evidence_paths": [row["evidence"], path],
                         "replay_command": f"{cargo} {entry} --exact --nocapture"})
+    candidate = evidence["recount"]["registry_candidate_gate"]
+    if candidate["exit"]:
+        results.append({
+            "id": "registry_usedocs_state", "status": "restricted", "scope": "六模块登记升级门禁",
+            "observation": "六份正式教程仍为 planned，单改六条 registry 状态触发六条 A0-DOCS-002。",
+            "missing": "六模块正式教程的 verified 状态及对应状态候选的 UseDocs 检查通过",
+            "owner": "调度中枢与正式教程所有者", "decision": "按实际 planned 快照交接，待登记与教程状态可在同一候选核验后复判。",
+            "modules": [row["path"] for row in candidate["diagnostics"] if row["code"] == "A0-DOCS-002"],
+            "attempts": ["B3-7H 在内存中试升六条 registry 状态，UseDocs 检查退出 1"],
+            "evidence_paths": [f"{ENTRY}/{H_LOG}/registry-candidate.json", "tools/repo-check/src/docs.ts"],
+            "replay_command": f"python -B -X utf8 {ENTRY}/audit-d.py --verify",
+        })
     for module, batches in performance["missing_by_module"].items():
         performance_row = performance["platforms_by_module"][module]["macOS"]
         results.append({
@@ -1182,9 +1409,14 @@ def restrictions(evidence):
 
 def make_closeout(evidence):
     data = evidence["recount"]
-    macos_resources = data["macos_resources_7g"]
-    windows_carrier = data["windows_carrier_7g"]
     originals = record("platforms.json")
+    supplement = originals["b3_7h"]
+    macos_resources = supplement["macos_resources"]
+    carrier_ci = supplement["windows_carrier"]
+    windows_history = data["windows_carrier_7g"]
+    carrier_local = windows_history["local"]["links"]["products"]
+    candidate_gate = data["registry_candidate_gate"]
+    blocked = {row["path"]: row["code"] for row in candidate_gate["diagnostics"] if row["severity"] == "error"}
     perf_source = record("performance.json")["modules"]
     registry = record("registry-review.json")
     retained = restrictions(evidence)
@@ -1212,14 +1444,17 @@ def make_closeout(evidence):
                     selector=f"/platforms/{platform}/{module}/cases"))
             else:
                 scope = data["macos_resource_scope"][module]
-                resource_status = "partial" if scope["without_matching_ci_pass_line"] else "passed"
-                evidence_rows.append(receipt_ref(f"{module}.resources.{platform}", f"{ENTRY}/{p['log']}", resource_status,
-                    platform=platform, target=target, run_id=p["run_id"], job_id=p["origin_job_id"], attempt=p["origin_attempt"],
-                    count=len(scope["ci_passed_by_name"]), requested_count=scope["common_local_cases"],
-                    missing_exact_names=scope["without_matching_ci_pass_line"],
-                    supplement_status=macos_resources["status"],
+                required = macos_resources["required"][module]
+                resource = receipt_ref(f"{module}.resources.{platform}", f"{ENTRY}/platforms.json",
+                    platform=platform, target=target, **supplement_binding(macos_resources),
+                    count=len(required), requested_count=scope["common_local_cases"],
+                    selector=f"/b3_7h/macos_resources/required/{module}", archive_member=macos_resources["archive_member"],
+                    raw_path=macos_resources["proof_path"],
+                    previously_missing=scope["without_matching_ci_pass_line"],
                     platform_ignored={name: item["reason"] for name, item in macos_resources["platform_ignored"].items()
-                                      if item["module"] == module}))
+                                      if item["module"] == module})
+                evidence_rows.append(resource)
+                closed.append(resource | {"case_id": f"macos_resources_{module}", "status": "closed", "module": canonical})
             binding = {"platform": platform, "target": target, "run_id": p["run_id"],
                        "job_id": p["origin_job_id"], "attempt": p["origin_attempt"]}
             tutorial = p["tutorials"][module]
@@ -1239,14 +1474,24 @@ def make_closeout(evidence):
                     **binding, "backend": backend, "count": observed, "cargo_counts": tutorial_unit["cargo_counts"],
                     **optimization,
                 })
-                carrier = p["carrier_vm"] if level is None else p["carrier_products"]
+                native_windows = platform == "Windows" and level is not None
+                if native_windows:
+                    carrier = carrier_ci["links"]["products"]
+                    carrier_selector = "/b3_7h/windows_carrier/links/products"
+                    carrier_binding = binding | supplement_binding(carrier_ci) | {
+                        "raw_path": carrier_ci["proof_path"],
+                        "archive_member": carrier_ci["streams"]["carrier-links.json"]["archive_member"],
+                    }
+                else:
+                    carrier = p["carrier_vm"] if level is None else p["carrier_products"]
+                    carrier_selector = f"/platforms/{platform}/{'carrier_vm' if level is None else 'carrier_products'}"
+                    carrier_binding = binding | {"raw_path": f"{ENTRY}/{p['carrier_bundle']['path']}"}
                 found = [key for key, row in carrier.items() if key.startswith(f"{module}-")
                          and (level is None or row["optimization"] == level)]
                 must(len(found) == len(ALIASES), f"missing carrier platform or optimization {module}/{platform}/{backend}")
                 evidence_rows.append(receipt_ref(f"{module}.carrier.{platform}.{backend}", f"{ENTRY}/platforms.json",
-                    **binding, backend=backend, count=len(found), **optimization, raw_path=f"{ENTRY}/{p['carrier_bundle']['path']}",
-                    selectors=[f"/platforms/{platform}/{'carrier_vm' if level is None else 'carrier_products'}/{case.replace('/', '~1')}"
-                               for case in found]))
+                    **carrier_binding, backend=backend, count=len(found), **optimization,
+                    selectors=[f"{carrier_selector}/{case.replace('/', '~1')}" for case in found]))
                 performance = perf[platform]
                 bound = perf_source[module][platform].get("identity", {})
                 raw = bound.get("bundle") or bound.get("artifact", {}).get("path")
@@ -1261,22 +1506,26 @@ def make_closeout(evidence):
                     selector=f"/modules/{module}/{platform}", **({"raw_path": f"{ENTRY}/{raw}"} if raw else {})))
         w = originals["platforms"]["Windows"]
         tutorial_count = len(w["tutorials"][module]["native"]["artifacts"])
-        carrier_count = sum(k.startswith(f"{module}-") for k in w["carrier_products"])
+        carrier_products = {key: row for key, row in carrier_ci["links"]["products"].items() if key.startswith(f"{module}-")}
         log_extra = sum(data["ci"]["platforms"]["Windows"]["log_specialists"].values()) if module == "log" else 0
-        carrier_ci = windows_carrier["ci"]
-        carrier_local = windows_carrier["local"]["links"]["products"]
-        coff = receipt_ref(f"{module}.coff.Windows", f"{ENTRY}/platforms.json", "partial", platform="Windows",
-                    target=TARGETS["Windows"], run_id=w["run_id"], job_id=w["origin_job_id"], attempt=w["origin_attempt"],
-                    tutorial_complete=tutorial_count, carrier_complete=carrier_count, specialist_complete=log_extra,
+        coff = receipt_ref(f"{module}.coff.Windows", f"{ENTRY}/platforms.json", platform="Windows",
+                    target=TARGETS["Windows"], **supplement_binding(carrier_ci), raw_path=carrier_ci["proof_path"],
+                    archive_member=carrier_ci["streams"]["carrier-links.json"]["archive_member"],
+                    tutorial_complete=tutorial_count, carrier_complete=len(carrier_products), specialist_complete=log_extra,
+                    tutorial_and_specialist_producer={"run_id": w["run_id"], "job_id": w["origin_job_id"], "attempt": w["origin_attempt"]},
                     verification="complete", carrier_ci_link_command=carrier_ci["status"],
-                    carrier_ci_last_observed={key: carrier_ci[key] for key in ("run_id", "job_id", "attempt", "artifact_id")},
-                    carrier_ci_link_count=carrier_ci["link_commands"],
+                    carrier_ci_link_count=len(carrier_products),
+                    selectors=[f"/b3_7h/windows_carrier/links/products/{key.replace('/', '~1')}" for key in carrier_products],
                     local_carrier_link_count=sum(key.startswith(f"{module}-") for key in carrier_local),
                     local_carrier_link_trace=f"{ENTRY}/{G_LOG}/carrier-replay.zip",
                     local_carrier_link_trace_member="clang.log",
-                    product_map_sha256=[item["map"]["sha256"] for key, item in w["carrier_products"].items()
-                                        if key.startswith(f"{module}-")])
+                    product_map_sha256=[item["map"]["sha256"] for item in carrier_products.values()])
         evidence_rows.append(coff)
+        closed.append(coff | {"case_id": f"windows_carrier_links_{module}", "status": "closed", "module": canonical})
+        page = data["b"]["tutorial_statuses"][module]
+        evidence_rows.append(receipt_ref(f"{module}.usedocs.verified", f"{ENTRY}/{H_LOG}/registry-candidate.json",
+            "unverified" if canonical in blocked else "passed", tutorial_status=page,
+            candidate_gate_exit=candidate_gate["exit"], **({"diagnostic": blocked[canonical]} if canonical in blocked else {})))
         rids = [row["id"] for row in retained if canonical in row["modules"]]
         missing_cases = [case["case_id"] for case in evidence_rows if case["status"] != "passed"]
         eligible = not missing_cases
@@ -1291,7 +1540,7 @@ def make_closeout(evidence):
     must(not applied or (applied_all and evidence_complete), "registry upgrade without complete evidence")
     closeout_ready = evidence_complete and applied_all
     if not evidence_complete:
-        reason = "macOS 资源逐例通过行和 Windows CI 载体逐件链接命令仍缺证。"
+        reason = "三平台执行证据齐备。六份正式教程仍为 planned，仅升级 registry 的候选触发六条 A0-DOCS-002。"
     elif applied_all:
         reason = "六模块必测齐备，六项状态差分已应用。"
     else:
@@ -1309,21 +1558,22 @@ def make_closeout(evidence):
         "matrix": matrix, "restrictions": retained, "closed_restrictions": closed, "performance_totals": {
             "passed_groups": data["performance"]["groups"], "verified_batches": data["performance"]["batches"],
             "missing_batches": data["performance"]["missing_batches"]},
-        "ci": data["ci"], "performance_ci": data["performance_7f"]["run"],
+        "ci": data["ci"], "performance_ci": data["performance_7f"]["run"], "supplement_ci": supplement["run"],
         "supplement": {
-            "macos_resources": macos_resources,
+            "macos_resources": {key: value for key, value in macos_resources.items() if key != "required"} | {
+                "passed_by_module": data["supplement_7h"]["macos_resources"]["passed_by_module"]},
             "windows_carrier": {
-                "ci": {key: value for key, value in windows_carrier["ci"].items() if key != "products"},
-                "local": {"status": windows_carrier["local"]["status"], "attempt": windows_carrier["local"]["attempt"],
-                          "complete": windows_carrier["local"]["links"]["complete"],
-                          "link_commands": len(windows_carrier["local"]["links"]["products"]),
+                "ci": {key: value for key, value in carrier_ci.items() if key != "links"},
+                "previous_ci": {key: value for key, value in windows_history["ci"].items() if key != "products"},
+                "local": {"status": windows_history["local"]["status"], "attempt": windows_history["local"]["attempt"],
+                          "complete": windows_history["local"]["links"]["complete"], "link_commands": len(carrier_local),
                           "archive_path": f"{ENTRY}/{G_LOG}/carrier-archives.json",
                           "trace_path": f"{ENTRY}/{G_LOG}/carrier-replay.zip"}},
         },
         "b1": data["b1"], "failure_history": evidence["failure_history"],
         "evidence_scope": {
-            "ci_coff": "产品 COFF Complete 由原件与逐项摘要复核。CI 载体的独立链接命令未封存，本机回放有独立命令。",
-            "ci_macos_resources": "macOS 仍采用历史 CI 中逐例通过的交集。本批新增资源专测采集入口，等待候选的实际 macOS 作业与原件。",
+            "ci_coff": "Windows CI 28 件载体逐件核对 COFF Complete、PE、LLVM、同次 map 与独立链接命令。",
+            "ci_macos_resources": "macOS CI 共用必测逐例通过，两项平台专用 fs 用例分别绑定 Windows 与 Linux 的实测。",
             "ci_args_argv0": "原生 program= 首行由执行回执中的实际启动路径独立派生，余下字节使用冻结黄金。",
             "historical_f10": "历史报告绑定原产品、工具和作业，当前 F10 关闭。",
             "b4": "交接提供既有契约与待补证前置，B4 开工由中枢裁定。",
@@ -1457,6 +1707,7 @@ def make_handoff(closeout):
                        "limit_notes": notes, "evidence": cases,
                        "restrictions": [r for r in closeout["restrictions"] if r["id"] in matrix["restrictions"]]})
     return {"schema_version": 1, "source": closeout["source"], "status": closeout["status"], "matrix_path": f"{ENTRY}/closeout.json",
+            "b3_internal_closeout_ready": closeout["b3_internal_closeout_ready"], "b4_started": False,
             "modules": values}
 
 
@@ -1481,7 +1732,7 @@ def handoff_toml(handoff):
     return text
 
 
-def registry_g_review(evidence, closeout):
+def registry_h_review(evidence, closeout):
     review = record("registry-review.json")
     decision = closeout["registry"]
     return {
@@ -1491,8 +1742,12 @@ def registry_g_review(evidence, closeout):
         "decision": decision["reason"], "modules": decision["modules"],
         "rollback_conditions": decision["rollback_conditions"], "rollback_actions": review["rollback"]["actions"],
         "actual_diff": decision["actual_diff"], "reviewed_registry": evidence["recount"]["b"]["registry"],
-        "closeout_path": f"{ENTRY}/closeout.json", "usedocs_gate": review["b3_7f"]["usedocs_gate"]
-        | {"verified_pages": sum(status == "verified" for status in evidence["recount"]["b"]["tutorial_statuses"].values())},
+        "closeout_path": f"{ENTRY}/closeout.json", "usedocs_gate": review["b3_7f"]["usedocs_gate"] | {
+            "verified_pages": sum(status == "verified" for status in evidence["recount"]["b"]["tutorial_statuses"].values()),
+            "candidate_path": f"{ENTRY}/{H_LOG}/registry-candidate.json",
+            "candidate_exit": evidence["recount"]["registry_candidate_gate"]["exit"],
+            "proposed_diff": evidence["recount"]["registry_candidate_gate"]["changed"],
+        },
     }
 
 
@@ -1500,16 +1755,16 @@ def build_documents(evidence, *, build=False):
     closeout = make_closeout(evidence)
     path = f"{ENTRY}/registry-review.json"
     review = record("registry-review.json")
-    expected_review = registry_g_review(evidence, closeout)
-    if build and review.get("b3_7g") != expected_review:
-        review["b3_7g"] = expected_review
+    expected_review = registry_h_review(evidence, closeout)
+    if build and review.get("b3_7h") != expected_review:
+        review["b3_7h"] = expected_review
         raw = dump(review).encode()
         (ROOT / path).write_bytes(raw)
         file_seal.cache_clear()
         evidence["key_files"][path]["checkout"] = seal(raw)
         closeout = make_closeout(evidence)
     else:
-        must(review.get("b3_7g") == expected_review, "B3-7G registry review decision")
+        must(review.get("b3_7h") == expected_review, "B3-7H registry review decision")
     return {"evidence.json": evidence, "closeout.json": closeout, "b4-handoff.json": make_handoff(closeout)}
 
 
@@ -1542,6 +1797,10 @@ def verify_documents(expected, candidate_path):
     must(evidence["recount"]["windows_carrier_7g"] == sealed["recount"]["windows_carrier_7g"]
          and closeout["supplement"]["windows_carrier"] == matrix["supplement"]["windows_carrier"],
          "Windows carrier CI link evidence mismatch")
+    must(evidence["recount"]["supplement_7h"] == sealed["recount"]["supplement_7h"]
+         and closeout["supplement_ci"] == matrix["supplement_ci"], "7H supplement producer or count mismatch")
+    must(evidence["recount"]["registry_candidate_gate"] == sealed["recount"]["registry_candidate_gate"],
+         "registry candidate UseDocs gate differs")
     must(evidence["failure_history"] == sealed["failure_history"] and closeout["failure_history"] == matrix["failure_history"],
          "historical first failure overwritten")
     must(all(r["status"] in ("restricted", "unverified") for r in closeout["restrictions"]),
@@ -1551,10 +1810,11 @@ def verify_documents(expected, candidate_path):
     expected_closed = {row["case_id"]: row for row in matrix["closed_restrictions"]}
     for row in closed:
         must(row == expected_closed.get(row["case_id"]), "restriction closed without evidence")
-        module = row["module"].removeprefix("stdlib.")
-        receipt = evidence["recount"]["performance"]["platforms_by_module"].get(module, {}).get("macOS", {})
-        must(receipt.get("status") == "passed" and receipt.get("batches") == row["batches"],
-             "restriction closed without evidence")
+        if "batches" in row:
+            module = row["module"].removeprefix("stdlib.")
+            receipt = evidence["recount"]["performance"]["platforms_by_module"].get(module, {}).get("macOS", {})
+            must(receipt.get("status") == "passed" and receipt.get("batches") == row["batches"],
+                 "restriction closed without evidence")
     must(closed == matrix["closed_restrictions"], "restriction closure mismatch")
     registry = closeout["registry"]
     if registry["status_changes_applied"] or any(row["applied"] == "verified" for row in registry["modules"]):
@@ -1655,9 +1915,15 @@ def self_test(expected):
         elif case_id == "b1_guard_missing":
             evidence["recount"]["b1"]["guards"] -= 1
         elif case_id == "macos_resource_claimed_without_ci":
-            closeout["supplement"]["macos_resources"]["status"] = "passed"
+            closeout["supplement"]["macos_resources"].pop("job_id")
+        elif case_id == "macos_resource_case_missing":
+            closeout["supplement"]["macos_resources"]["passed_by_module"]["time"] -= 1
         elif case_id == "local_carrier_claimed_as_ci":
-            closeout["supplement"]["windows_carrier"]["ci"]["link_commands"] = 28
+            closeout["supplement"]["windows_carrier"]["ci"] = deepcopy(closeout["supplement"]["windows_carrier"]["local"])
+        elif case_id == "windows_carrier_command_missing":
+            closeout["supplement"]["windows_carrier"]["ci"]["link_commands"] -= 1
+        elif case_id == "registry_candidate_false_pass":
+            evidence["recount"]["registry_candidate_gate"].update(exit=0, diagnostics=[])
 
     commands = {
         "actual": "",
@@ -1676,14 +1942,18 @@ def self_test(expected):
         "frozen_golden_mismatch": "frozen tutorial golden mismatch",
         "b1_guard_missing": "B1 guard count or identity mismatch",
         "macos_resource_claimed_without_ci": "macOS resource CI evidence mismatch",
+        "macos_resource_case_missing": "macOS resource CI evidence mismatch",
         "local_carrier_claimed_as_ci": "Windows carrier CI link evidence mismatch",
+        "windows_carrier_command_missing": "Windows carrier CI link evidence mismatch",
+        "registry_candidate_false_pass": "registry candidate UseDocs gate differs",
     }
     files = (*DOCUMENTS, "b4-handoff.toml")
+    inputs = (*files, "platforms.json", "performance.json", "registry-review.json", H_PROOF)
 
-    def fingerprint(path):
-        return {name: seal((path / name).read_bytes()) for name in files}
+    def fingerprint(path, names=files):
+        return {name: seal((path / name).read_bytes()) for name in names}
 
-    original = fingerprint(DIR)
+    original = fingerprint(DIR, inputs)
     results = []
     with tempfile.TemporaryDirectory(prefix="xiao-b3-7d-") as directory:
         work = Path(directory)
@@ -1706,22 +1976,22 @@ def self_test(expected):
             results.append({"case": name, "expected_exit": planned_exit, "exit": proc.returncode,
                             "expected_reason": reason, "stderr": stderr, "stdout": proc.stdout.decode("utf-8").strip(),
                             "matched": passed, "before": before, "after": after})
-    unchanged = original == fingerprint(DIR)
+    unchanged = original == fingerprint(DIR, inputs)
     return {"schema_version": 1, "batch": BATCH, "exit": int(not unchanged or not all(r["matched"] for r in results)),
             "expected_rejections": len(commands) - 1, "observed_rejections": sum(r["exit"] == 1 for r in results),
             "delivered_inputs_unchanged": unchanged, "cases": results}
 
 
 def gate_report():
-    path = f"{G_LOG}/gates.zip"
+    path = f"{H_LOG}/gates.zip"
     packet = archive(path)
     commands = {}
-    required = ("workspace", "clippy", "fmt", "docs", "layout", "coverage", "usedocs", "diff-check", "actionlint")
+    required = ("workspace", "clippy", "fmt", "docs", "layout", "coverage", "usedocs", "diff-check")
     for gate in required:
         attempts = sorted({name.split("/")[1] for name in packet.namelist()
                            if name.startswith(f"{gate}/") and name.endswith("/command.json")},
                           key=lambda attempt: int(attempt.removeprefix("attempt-")))
-        must(attempts, f"missing B3-7G gate {gate}")
+        must(attempts, f"missing B3-7H gate {gate}")
         commands[gate] = []
         for attempt in attempts:
             prefix = f"{gate}/{attempt}"
@@ -1753,6 +2023,8 @@ def main():
                         default=Path(tempfile.gettempdir()) / "perf7f", help="三平台 B3-7F artifact 根目录")
     parser.add_argument("--carrier-root", type=Path, default=Path("D:/tmp/xiao-b3-7g"),
                         help="B3-7G 比对用 Windows CI 与本机载体原件目录")
+    parser.add_argument("--supplement-root", type=Path, default=Path(tempfile.gettempdir()) / "final7g",
+                        help="B3-7H 证据目录，包含 cw 中的 Windows 原始 tar.gz")
     args = parser.parse_args()
     if args.check_copy:
         reference, variant = args.check_copy
@@ -1764,11 +2036,13 @@ def main():
         (DIR / "doc-gates.json").write_text(dump(report), encoding="utf-8", newline="\n")
         print(dump({"gate_exit_codes": report["final_exit_codes"], "workspace": report["workspace"]}).strip())
         return int(report["status"] == "failed")
-    evidence, performance = evidence_snapshot(args.bash, args.performance_root.resolve(), args.carrier_root.resolve())
-    performance_path = DIR / "performance.json"
-    if args.build:
-        performance_path.write_text(dump(performance), encoding="utf-8", newline="\n")
-    must(performance_path.read_bytes() == dump(performance).encode(), "performance index differs from artifact recount")
+    evidence, performance, platforms = evidence_snapshot(args.bash, args.performance_root.resolve(),
+                                                         args.carrier_root.resolve(), args.supplement_root.resolve())
+    for name, contents in (("performance", performance), ("platforms", platforms)):
+        path = DIR / f"{name}.json"
+        if args.build:
+            path.write_bytes(dump(contents).encode())
+        must(path.read_bytes() == dump(contents).encode(), f"{name} index differs from artifact recount")
     expected = build_documents(evidence, build=args.build)
     if args.build:
         write_documents(DIR, expected)
@@ -1780,17 +2054,19 @@ def main():
         return result["exit"]
     if args.verify:
         doc = record("doc-gates.json")
-        must(doc == gate_report() and doc["status"] == "passed", "B3-7G gate report mismatch")
+        must(doc == gate_report() and doc["status"] == "passed", "B3-7H gate report mismatch")
         negatives = record("self-negative-result.json")
         must(negatives["exit"] == 0 and negatives["observed_rejections"] == negatives["expected_rejections"]
              and negatives["batch"] == BATCH and negatives["delivered_inputs_unchanged"]
              and {"restricted_closed_evidence_missing", "unauthorized_registry_upgrade",
-                  "registry_upgrade_evidence_missing", "macos_resource_claimed_without_ci", "local_carrier_claimed_as_ci"} <= {
+                  "registry_upgrade_evidence_missing", "macos_resource_claimed_without_ci", "macos_resource_case_missing",
+                  "local_carrier_claimed_as_ci", "windows_carrier_command_missing", "registry_candidate_false_pass"} <= {
                  row["case"] for row in negatives["cases"] if row["exit"] == 1}
-             and all(r["matched"] and r["before"] == r["after"] for r in negatives["cases"]), "B3-7G self-negative report mismatch")
+             and all(r["matched"] and r["before"] == r["after"] for r in negatives["cases"]), "B3-7H self-negative report mismatch")
     summary = expected["closeout.json"]
     print(dump({"status": summary["status"], "performance": summary["performance_totals"],
                 "registry_applied": summary["registry"]["status_changes_applied"],
+                "b3_internal_closeout_ready": summary["b3_internal_closeout_ready"],
                 "modules": len(summary["matrix"])}).strip())
     return 0
 

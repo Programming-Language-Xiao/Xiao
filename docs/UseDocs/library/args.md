@@ -1,7 +1,7 @@
 ---
 id: library.args
 title: 程序参数
-status: planned
+status: verified
 audience: learner
 module: stdlib.args
 stage: 20O-B3-2

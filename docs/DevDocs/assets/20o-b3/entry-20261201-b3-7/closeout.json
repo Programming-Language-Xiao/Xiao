@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "batch": "B3-7G-FINAL",
+  "batch": "B3-7H-CLOSE",
   "status": "restricted",
   "b3_internal_closeout_ready": false,
   "source": {
-    "commit": "8325bf2b5bef74cdfcd34f5f7797225c77c93e73",
-    "tree": "a9bc963dc727839106a3d888c63a52d04c55cb41",
+    "commit": "1bc177fb86beacb3d440ba4b28079c229764c64a",
+    "tree": "e93d5f6648f935e85e1e6b5358c2c5c88ae8f595",
     "ci_commit": "07b6502fe26fbfc8dff409b5701198e29243bf07",
     "ci_tree": "6d2ed8a7067b08a8c2dd72df81fdad7d5fb3c4de",
     "d_commit": "9ceb281142bf40e568954ac10941ed4f0dc0e23f",
@@ -16,6 +16,11 @@
     "g_checkout_base": {
       "commit": "abdc8cefd2e3c89dec602e57249d291e98303ac9",
       "tree": "d96cbd2581442870e36159f83687e7bfb71e2e84"
+    },
+    "performance_source": {
+      "commit": "8325bf2b5bef74cdfcd34f5f7797225c77c93e73",
+      "tree": "a9bc963dc727839106a3d888c63a52d04c55cb41",
+      "workflow_sha256": "887c9ccf29b0547e33a3487f9587a4d90de05b6aedb8dd9369926d330e965f69"
     },
     "g_worktree_tools": [
       {
@@ -36,7 +41,7 @@
     ],
     "source_files_checked": 41,
     "lock_sha256": "bf213bd5be054be6d0da544d0c7417bab3844581528c024bb521459a07fcac90",
-    "workflow_sha256": "887c9ccf29b0547e33a3487f9587a4d90de05b6aedb8dd9369926d330e965f69",
+    "workflow_sha256": "9dfd0e910b835af7d0e9a2a293ccb8465a75102046ddec997207418aae21f4fc",
     "historical_workflow_sha256": "1aa57573a08ea372275bb9a551f66bcd49c633c8984b1b089f030933718dcf94"
   },
   "versions": {
@@ -56,7 +61,7 @@
     "authorization_condition_met": false,
     "status_changes_applied": false,
     "actual_diff": [],
-    "reason": "macOS 资源逐例通过行和 Windows CI 载体逐件链接命令仍缺证。",
+    "reason": "三平台执行证据齐备。六份正式教程仍为 planned，仅升级 registry 的候选触发六条 A0-DOCS-002。",
     "modules": [
       {
         "module": "stdlib.time",
@@ -65,8 +70,7 @@
         "applied": "planned",
         "eligible": false,
         "missing_required_cases": [
-          "time.resources.macOS",
-          "time.coff.Windows"
+          "time.usedocs.verified"
         ],
         "rollback_conditions": [
           "UTC、单调钟或精度、格式化域、能力、错误与取消顺序、等待预算、清理或冻结黄金任一失配。"
@@ -79,8 +83,7 @@
         "applied": "planned",
         "eligible": false,
         "missing_required_cases": [
-          "args.resources.macOS",
-          "args.coff.Windows"
+          "args.usedocs.verified"
         ],
         "rollback_conditions": [
           "程序名或 argv 预期与实际启动路径错绑，二次拆分引号、有损解码、空参数丢失、快照隔离、能力、错误或限额失配。"
@@ -93,8 +96,7 @@
         "applied": "planned",
         "eligible": false,
         "missing_required_cases": [
-          "cli.resources.macOS",
-          "cli.coff.Windows"
+          "cli.usedocs.verified"
         ],
         "rollback_conditions": [
           "返回形状、分组、顺序、保留值、容器归属或限额失配，或分组函数引入宿主能力或新增 intrinsic 依赖。"
@@ -107,8 +109,7 @@
         "applied": "planned",
         "eligible": false,
         "missing_required_cases": [
-          "fs.resources.macOS",
-          "fs.coff.Windows"
+          "fs.usedocs.verified"
         ],
         "rollback_conditions": [
           "覆盖或排他语义、符号链接、权限、原子性、暂存清理、错误或边界预算失配，或教程与登记声称提供未交付的受限文件系统模式。"
@@ -121,8 +122,7 @@
         "applied": "planned",
         "eligible": false,
         "missing_required_cases": [
-          "env.resources.macOS",
-          "env.coff.Windows"
+          "env.usedocs.verified"
         ],
         "rollback_conditions": [
           "权限、空值与缺失、快照或宿主隔离、可见性、严格编码、配额、提交前控制任一失配，或对外声明越过已裁定的能力预检范围。"
@@ -135,8 +135,7 @@
         "applied": "planned",
         "eligible": false,
         "missing_required_cases": [
-          "log.resources.macOS",
-          "log.coff.Windows"
+          "log.usedocs.verified"
         ],
         "rollback_conditions": [
           "授权、UTC 记录、stdout 刷新、已写前缀、错误、配额、操作期限或性能任一失配，或教程/登记中的并发范围超出实际证据。"
@@ -157,14 +156,15 @@
       "restrictions": [
         "ability_preflight_timing",
         "dynamic_indirect_binding",
-        "mixed_concurrency_native_unverified"
+        "mixed_concurrency_native_unverified",
+        "registry_usedocs_state"
       ],
       "cases": [
         {
           "case_id": "time.contract",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/registry-review.json",
-          "sha256": "60b77d5dc57611343f5fbf8e31bffed7debd3799eb9673399cff11d48728c3ce",
+          "sha256": "6d939dbea4326f7f35dd7d0f66fbfcda9dd9cdba88e62e148ffb04f9cc4110bf",
           "selector": "/modules/0"
         },
         {
@@ -203,15 +203,15 @@
           "case_id": "time.carrier.Windows.vm",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
-          "sha256": "fb0cc600936af2ac13636521be033e6e8811971c308acc95b153027a636e3e50",
+          "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d",
           "platform": "Windows",
           "target": "x86_64-pc-windows-msvc",
           "run_id": 46510958596,
           "job_id": 142174103220,
           "attempt": 1,
+          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Windows-46510958596-1.zip",
           "backend": "vm",
           "count": 2,
-          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Windows-46510958596-1.zip",
           "selectors": [
             "/platforms/Windows/carrier_vm/time-std",
             "/platforms/Windows/carrier_vm/time-stdlib"
@@ -221,7 +221,7 @@
           "case_id": "time.performance.Windows.vm",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json",
-          "sha256": "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f",
+          "sha256": "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638",
           "platform": "Windows",
           "target": "x86_64-pc-windows-msvc",
           "backend": "vm",
@@ -257,26 +257,29 @@
           "case_id": "time.carrier.Windows.native-o0",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
-          "sha256": "fb0cc600936af2ac13636521be033e6e8811971c308acc95b153027a636e3e50",
+          "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d",
           "platform": "Windows",
           "target": "x86_64-pc-windows-msvc",
-          "run_id": 46510958596,
-          "job_id": 142174103220,
+          "run_id": 46597752831,
+          "job_id": 142471021573,
           "attempt": 1,
+          "artifact_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46597752831/artifacts/15464467122",
+          "artifact_sha256": "3545f9cf85530f11389579c5fcf6e51ce265ca2edde8ac324e6b671f5e6d5aaa",
+          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/supplement-originals.zip",
+          "archive_member": "Windows/carrier-links.json",
           "backend": "native-o0",
           "count": 2,
           "optimization": 0,
-          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Windows-46510958596-1.zip",
           "selectors": [
-            "/platforms/Windows/carrier_products/time-std~1fixed-o0",
-            "/platforms/Windows/carrier_products/time-stdlib~1fixed-o0"
+            "/b3_7h/windows_carrier/links/products/time-std~1fixed-o0",
+            "/b3_7h/windows_carrier/links/products/time-stdlib~1fixed-o0"
           ]
         },
         {
           "case_id": "time.performance.Windows.native-o0",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json",
-          "sha256": "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f",
+          "sha256": "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638",
           "platform": "Windows",
           "target": "x86_64-pc-windows-msvc",
           "backend": "native-o0",
@@ -313,26 +316,29 @@
           "case_id": "time.carrier.Windows.native-o3",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
-          "sha256": "fb0cc600936af2ac13636521be033e6e8811971c308acc95b153027a636e3e50",
+          "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d",
           "platform": "Windows",
           "target": "x86_64-pc-windows-msvc",
-          "run_id": 46510958596,
-          "job_id": 142174103220,
+          "run_id": 46597752831,
+          "job_id": 142471021573,
           "attempt": 1,
+          "artifact_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46597752831/artifacts/15464467122",
+          "artifact_sha256": "3545f9cf85530f11389579c5fcf6e51ce265ca2edde8ac324e6b671f5e6d5aaa",
+          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/supplement-originals.zip",
+          "archive_member": "Windows/carrier-links.json",
           "backend": "native-o3",
           "count": 2,
           "optimization": 3,
-          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Windows-46510958596-1.zip",
           "selectors": [
-            "/platforms/Windows/carrier_products/time-std~1fixed-o3",
-            "/platforms/Windows/carrier_products/time-stdlib~1fixed-o3"
+            "/b3_7h/windows_carrier/links/products/time-std~1fixed-o3",
+            "/b3_7h/windows_carrier/links/products/time-stdlib~1fixed-o3"
           ]
         },
         {
           "case_id": "time.performance.Windows.native-o3",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json",
-          "sha256": "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f",
+          "sha256": "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638",
           "platform": "Windows",
           "target": "x86_64-pc-windows-msvc",
           "backend": "native-o3",
@@ -378,15 +384,15 @@
           "case_id": "time.carrier.Linux.vm",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
-          "sha256": "fb0cc600936af2ac13636521be033e6e8811971c308acc95b153027a636e3e50",
+          "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d",
           "platform": "Linux",
           "target": "x86_64-unknown-linux-gnu",
           "run_id": 46510958596,
           "job_id": 142174103010,
           "attempt": 1,
+          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Linux-46510958596-1.zip",
           "backend": "vm",
           "count": 2,
-          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Linux-46510958596-1.zip",
           "selectors": [
             "/platforms/Linux/carrier_vm/time-std",
             "/platforms/Linux/carrier_vm/time-stdlib"
@@ -396,7 +402,7 @@
           "case_id": "time.performance.Linux.vm",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json",
-          "sha256": "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f",
+          "sha256": "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638",
           "platform": "Linux",
           "target": "x86_64-unknown-linux-gnu",
           "backend": "vm",
@@ -432,16 +438,16 @@
           "case_id": "time.carrier.Linux.native-o0",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
-          "sha256": "fb0cc600936af2ac13636521be033e6e8811971c308acc95b153027a636e3e50",
+          "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d",
           "platform": "Linux",
           "target": "x86_64-unknown-linux-gnu",
           "run_id": 46510958596,
           "job_id": 142174103010,
           "attempt": 1,
+          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Linux-46510958596-1.zip",
           "backend": "native-o0",
           "count": 2,
           "optimization": 0,
-          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Linux-46510958596-1.zip",
           "selectors": [
             "/platforms/Linux/carrier_products/time-std~1fixed-o0",
             "/platforms/Linux/carrier_products/time-stdlib~1fixed-o0"
@@ -451,7 +457,7 @@
           "case_id": "time.performance.Linux.native-o0",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json",
-          "sha256": "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f",
+          "sha256": "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638",
           "platform": "Linux",
           "target": "x86_64-unknown-linux-gnu",
           "backend": "native-o0",
@@ -488,16 +494,16 @@
           "case_id": "time.carrier.Linux.native-o3",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
-          "sha256": "fb0cc600936af2ac13636521be033e6e8811971c308acc95b153027a636e3e50",
+          "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d",
           "platform": "Linux",
           "target": "x86_64-unknown-linux-gnu",
           "run_id": 46510958596,
           "job_id": 142174103010,
           "attempt": 1,
+          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Linux-46510958596-1.zip",
           "backend": "native-o3",
           "count": 2,
           "optimization": 3,
-          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Linux-46510958596-1.zip",
           "selectors": [
             "/platforms/Linux/carrier_products/time-std~1fixed-o3",
             "/platforms/Linux/carrier_products/time-stdlib~1fixed-o3"
@@ -507,7 +513,7 @@
           "case_id": "time.performance.Linux.native-o3",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json",
-          "sha256": "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f",
+          "sha256": "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638",
           "platform": "Linux",
           "target": "x86_64-unknown-linux-gnu",
           "backend": "native-o3",
@@ -519,21 +525,25 @@
         },
         {
           "case_id": "time.resources.macOS",
-          "status": "partial",
-          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/jobs/142198034737.log",
-          "sha256": "9b9f74127cce73272d61fd08818bf8ce22b4272333bb653651f31aceb0ae5b9f",
+          "status": "passed",
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
+          "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d",
           "platform": "macOS",
           "target": "aarch64-apple-darwin",
-          "run_id": 46510958596,
-          "job_id": 142198034737,
-          "attempt": 2,
-          "count": 4,
+          "run_id": 46597752831,
+          "job_id": 142471021494,
+          "attempt": 1,
+          "artifact_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46597752831/artifacts/15463579272",
+          "artifact_sha256": "d9d064733d7e4eb7d72d8f57b4b56ffd45a31f38e90772e8e4941deca0c76b94",
+          "count": 6,
           "requested_count": 6,
-          "missing_exact_names": [
+          "selector": "/b3_7h/macos_resources/required/time",
+          "archive_member": "macOS/resources.json",
+          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/supplement-originals.zip",
+          "previously_missing": [
             "time_driver_control_interrupts_a_long_sleep",
             "time_vm_errors_and_child_clock_follow_the_frozen_contract"
           ],
-          "supplement_status": "pending_ci",
           "platform_ignored": {}
         },
         {
@@ -562,15 +572,15 @@
           "case_id": "time.carrier.macOS.vm",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
-          "sha256": "fb0cc600936af2ac13636521be033e6e8811971c308acc95b153027a636e3e50",
+          "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d",
           "platform": "macOS",
           "target": "aarch64-apple-darwin",
           "run_id": 46510958596,
           "job_id": 142198034737,
           "attempt": 2,
+          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-macOS-46510958596-2.zip",
           "backend": "vm",
           "count": 2,
-          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-macOS-46510958596-2.zip",
           "selectors": [
             "/platforms/macOS/carrier_vm/time-std",
             "/platforms/macOS/carrier_vm/time-stdlib"
@@ -580,7 +590,7 @@
           "case_id": "time.performance.macOS.vm",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json",
-          "sha256": "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f",
+          "sha256": "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638",
           "platform": "macOS",
           "target": "aarch64-apple-darwin",
           "backend": "vm",
@@ -620,16 +630,16 @@
           "case_id": "time.carrier.macOS.native-o0",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
-          "sha256": "fb0cc600936af2ac13636521be033e6e8811971c308acc95b153027a636e3e50",
+          "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d",
           "platform": "macOS",
           "target": "aarch64-apple-darwin",
           "run_id": 46510958596,
           "job_id": 142198034737,
           "attempt": 2,
+          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-macOS-46510958596-2.zip",
           "backend": "native-o0",
           "count": 2,
           "optimization": 0,
-          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-macOS-46510958596-2.zip",
           "selectors": [
             "/platforms/macOS/carrier_products/time-std~1fixed-o0",
             "/platforms/macOS/carrier_products/time-stdlib~1fixed-o0"
@@ -639,7 +649,7 @@
           "case_id": "time.performance.macOS.native-o0",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json",
-          "sha256": "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f",
+          "sha256": "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638",
           "platform": "macOS",
           "target": "aarch64-apple-darwin",
           "backend": "native-o0",
@@ -680,16 +690,16 @@
           "case_id": "time.carrier.macOS.native-o3",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
-          "sha256": "fb0cc600936af2ac13636521be033e6e8811971c308acc95b153027a636e3e50",
+          "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d",
           "platform": "macOS",
           "target": "aarch64-apple-darwin",
           "run_id": 46510958596,
           "job_id": 142198034737,
           "attempt": 2,
+          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-macOS-46510958596-2.zip",
           "backend": "native-o3",
           "count": 2,
           "optimization": 3,
-          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-macOS-46510958596-2.zip",
           "selectors": [
             "/platforms/macOS/carrier_products/time-std~1fixed-o3",
             "/platforms/macOS/carrier_products/time-stdlib~1fixed-o3"
@@ -699,7 +709,7 @@
           "case_id": "time.performance.macOS.native-o3",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json",
-          "sha256": "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f",
+          "sha256": "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638",
           "platform": "macOS",
           "target": "aarch64-apple-darwin",
           "backend": "native-o3",
@@ -715,35 +725,53 @@
         },
         {
           "case_id": "time.coff.Windows",
-          "status": "partial",
+          "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
-          "sha256": "fb0cc600936af2ac13636521be033e6e8811971c308acc95b153027a636e3e50",
+          "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d",
           "platform": "Windows",
           "target": "x86_64-pc-windows-msvc",
-          "run_id": 46510958596,
-          "job_id": 142174103220,
+          "run_id": 46597752831,
+          "job_id": 142471021573,
           "attempt": 1,
+          "artifact_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46597752831/artifacts/15464467122",
+          "artifact_sha256": "3545f9cf85530f11389579c5fcf6e51ce265ca2edde8ac324e6b671f5e6d5aaa",
+          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/supplement-originals.zip",
+          "archive_member": "Windows/carrier-links.json",
           "tutorial_complete": 6,
           "carrier_complete": 4,
           "specialist_complete": 0,
-          "verification": "complete",
-          "carrier_ci_link_command": "unverified",
-          "carrier_ci_last_observed": {
-            "run_id": 46557998115,
-            "job_id": 142337831826,
-            "attempt": 1,
-            "artifact_id": 15445164750
+          "tutorial_and_specialist_producer": {
+            "run_id": 46510958596,
+            "job_id": 142174103220,
+            "attempt": 1
           },
-          "carrier_ci_link_count": 0,
+          "verification": "complete",
+          "carrier_ci_link_command": "passed",
+          "carrier_ci_link_count": 4,
+          "selectors": [
+            "/b3_7h/windows_carrier/links/products/time-std~1fixed-o0",
+            "/b3_7h/windows_carrier/links/products/time-std~1fixed-o3",
+            "/b3_7h/windows_carrier/links/products/time-stdlib~1fixed-o0",
+            "/b3_7h/windows_carrier/links/products/time-stdlib~1fixed-o3"
+          ],
           "local_carrier_link_count": 4,
           "local_carrier_link_trace": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/g/carrier-replay.zip",
           "local_carrier_link_trace_member": "clang.log",
           "product_map_sha256": [
-            "96e8b1f14e9bd4ac8bdd7191813f49ebdbea88e6390320d6f1f4b44010b73444",
-            "41dfac01a7cda54afaaf789683102924d429f519223f1fae4232146188c3c87b",
-            "c85a0bff6514ad6e3c441addaa213156dcc026106ebaa118e074aa5704efc3e4",
-            "0ef59b647361bd1ae9bd2d957635bd8d0c7ccdda3ba27c7e2e71fbd52bf81a7c"
+            "fa23ed745b1389aa0de125b78a661a4942bf752f8e4a7cdf837a085963b6fa19",
+            "3655e6db59d0659f470d18e54b5a723218a9923b1175f98e0e9ea50ee4ce0bc1",
+            "27183f1ac6fb0e45de385c03e1cafbedefffe0e09423ef118dcc619b055bd672",
+            "deced56a9278c455156e223d9934e9c8f2ddb41bb1e5df30576d8e94fa310f41"
           ]
+        },
+        {
+          "case_id": "time.usedocs.verified",
+          "status": "unverified",
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/registry-candidate.json",
+          "sha256": "d84f4891652bfbe1c01fa59a00459f5b1367c9807221a99e4e28804cc57bae8f",
+          "tutorial_status": "planned",
+          "candidate_gate_exit": 1,
+          "diagnostic": "A0-DOCS-002"
         }
       ]
     },
@@ -754,14 +782,15 @@
       "restrictions": [
         "ability_preflight_timing",
         "dynamic_indirect_binding",
-        "mixed_concurrency_native_unverified"
+        "mixed_concurrency_native_unverified",
+        "registry_usedocs_state"
       ],
       "cases": [
         {
           "case_id": "args.contract",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/registry-review.json",
-          "sha256": "60b77d5dc57611343f5fbf8e31bffed7debd3799eb9673399cff11d48728c3ce",
+          "sha256": "6d939dbea4326f7f35dd7d0f66fbfcda9dd9cdba88e62e148ffb04f9cc4110bf",
           "selector": "/modules/1"
         },
         {
@@ -800,15 +829,15 @@
           "case_id": "args.carrier.Windows.vm",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
-          "sha256": "fb0cc600936af2ac13636521be033e6e8811971c308acc95b153027a636e3e50",
+          "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d",
           "platform": "Windows",
           "target": "x86_64-pc-windows-msvc",
           "run_id": 46510958596,
           "job_id": 142174103220,
           "attempt": 1,
+          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Windows-46510958596-1.zip",
           "backend": "vm",
           "count": 2,
-          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Windows-46510958596-1.zip",
           "selectors": [
             "/platforms/Windows/carrier_vm/args-std",
             "/platforms/Windows/carrier_vm/args-stdlib"
@@ -818,7 +847,7 @@
           "case_id": "args.performance.Windows.vm",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json",
-          "sha256": "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f",
+          "sha256": "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638",
           "platform": "Windows",
           "target": "x86_64-pc-windows-msvc",
           "backend": "vm",
@@ -854,26 +883,29 @@
           "case_id": "args.carrier.Windows.native-o0",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
-          "sha256": "fb0cc600936af2ac13636521be033e6e8811971c308acc95b153027a636e3e50",
+          "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d",
           "platform": "Windows",
           "target": "x86_64-pc-windows-msvc",
-          "run_id": 46510958596,
-          "job_id": 142174103220,
+          "run_id": 46597752831,
+          "job_id": 142471021573,
           "attempt": 1,
+          "artifact_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46597752831/artifacts/15464467122",
+          "artifact_sha256": "3545f9cf85530f11389579c5fcf6e51ce265ca2edde8ac324e6b671f5e6d5aaa",
+          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/supplement-originals.zip",
+          "archive_member": "Windows/carrier-links.json",
           "backend": "native-o0",
           "count": 2,
           "optimization": 0,
-          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Windows-46510958596-1.zip",
           "selectors": [
-            "/platforms/Windows/carrier_products/args-std~1release-o0",
-            "/platforms/Windows/carrier_products/args-stdlib~1release-o0"
+            "/b3_7h/windows_carrier/links/products/args-std~1release-o0",
+            "/b3_7h/windows_carrier/links/products/args-stdlib~1release-o0"
           ]
         },
         {
           "case_id": "args.performance.Windows.native-o0",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json",
-          "sha256": "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f",
+          "sha256": "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638",
           "platform": "Windows",
           "target": "x86_64-pc-windows-msvc",
           "backend": "native-o0",
@@ -910,26 +942,29 @@
           "case_id": "args.carrier.Windows.native-o3",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
-          "sha256": "fb0cc600936af2ac13636521be033e6e8811971c308acc95b153027a636e3e50",
+          "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d",
           "platform": "Windows",
           "target": "x86_64-pc-windows-msvc",
-          "run_id": 46510958596,
-          "job_id": 142174103220,
+          "run_id": 46597752831,
+          "job_id": 142471021573,
           "attempt": 1,
+          "artifact_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46597752831/artifacts/15464467122",
+          "artifact_sha256": "3545f9cf85530f11389579c5fcf6e51ce265ca2edde8ac324e6b671f5e6d5aaa",
+          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/supplement-originals.zip",
+          "archive_member": "Windows/carrier-links.json",
           "backend": "native-o3",
           "count": 2,
           "optimization": 3,
-          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Windows-46510958596-1.zip",
           "selectors": [
-            "/platforms/Windows/carrier_products/args-std~1release-o3",
-            "/platforms/Windows/carrier_products/args-stdlib~1release-o3"
+            "/b3_7h/windows_carrier/links/products/args-std~1release-o3",
+            "/b3_7h/windows_carrier/links/products/args-stdlib~1release-o3"
           ]
         },
         {
           "case_id": "args.performance.Windows.native-o3",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json",
-          "sha256": "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f",
+          "sha256": "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638",
           "platform": "Windows",
           "target": "x86_64-pc-windows-msvc",
           "backend": "native-o3",
@@ -975,15 +1010,15 @@
           "case_id": "args.carrier.Linux.vm",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
-          "sha256": "fb0cc600936af2ac13636521be033e6e8811971c308acc95b153027a636e3e50",
+          "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d",
           "platform": "Linux",
           "target": "x86_64-unknown-linux-gnu",
           "run_id": 46510958596,
           "job_id": 142174103010,
           "attempt": 1,
+          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Linux-46510958596-1.zip",
           "backend": "vm",
           "count": 2,
-          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Linux-46510958596-1.zip",
           "selectors": [
             "/platforms/Linux/carrier_vm/args-std",
             "/platforms/Linux/carrier_vm/args-stdlib"
@@ -993,7 +1028,7 @@
           "case_id": "args.performance.Linux.vm",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json",
-          "sha256": "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f",
+          "sha256": "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638",
           "platform": "Linux",
           "target": "x86_64-unknown-linux-gnu",
           "backend": "vm",
@@ -1029,16 +1064,16 @@
           "case_id": "args.carrier.Linux.native-o0",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
-          "sha256": "fb0cc600936af2ac13636521be033e6e8811971c308acc95b153027a636e3e50",
+          "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d",
           "platform": "Linux",
           "target": "x86_64-unknown-linux-gnu",
           "run_id": 46510958596,
           "job_id": 142174103010,
           "attempt": 1,
+          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Linux-46510958596-1.zip",
           "backend": "native-o0",
           "count": 2,
           "optimization": 0,
-          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Linux-46510958596-1.zip",
           "selectors": [
             "/platforms/Linux/carrier_products/args-std~1release-o0",
             "/platforms/Linux/carrier_products/args-stdlib~1release-o0"
@@ -1048,7 +1083,7 @@
           "case_id": "args.performance.Linux.native-o0",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json",
-          "sha256": "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f",
+          "sha256": "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638",
           "platform": "Linux",
           "target": "x86_64-unknown-linux-gnu",
           "backend": "native-o0",
@@ -1085,16 +1120,16 @@
           "case_id": "args.carrier.Linux.native-o3",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
-          "sha256": "fb0cc600936af2ac13636521be033e6e8811971c308acc95b153027a636e3e50",
+          "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d",
           "platform": "Linux",
           "target": "x86_64-unknown-linux-gnu",
           "run_id": 46510958596,
           "job_id": 142174103010,
           "attempt": 1,
+          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Linux-46510958596-1.zip",
           "backend": "native-o3",
           "count": 2,
           "optimization": 3,
-          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Linux-46510958596-1.zip",
           "selectors": [
             "/platforms/Linux/carrier_products/args-std~1release-o3",
             "/platforms/Linux/carrier_products/args-stdlib~1release-o3"
@@ -1104,7 +1139,7 @@
           "case_id": "args.performance.Linux.native-o3",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json",
-          "sha256": "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f",
+          "sha256": "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638",
           "platform": "Linux",
           "target": "x86_64-unknown-linux-gnu",
           "backend": "native-o3",
@@ -1116,23 +1151,27 @@
         },
         {
           "case_id": "args.resources.macOS",
-          "status": "partial",
-          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/jobs/142198034737.log",
-          "sha256": "9b9f74127cce73272d61fd08818bf8ce22b4272333bb653651f31aceb0ae5b9f",
+          "status": "passed",
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
+          "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d",
           "platform": "macOS",
           "target": "aarch64-apple-darwin",
-          "run_id": 46510958596,
-          "job_id": 142198034737,
-          "attempt": 2,
-          "count": 5,
+          "run_id": 46597752831,
+          "job_id": 142471021494,
+          "attempt": 1,
+          "artifact_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46597752831/artifacts/15463579272",
+          "artifact_sha256": "d9d064733d7e4eb7d72d8f57b4b56ffd45a31f38e90772e8e4941deca0c76b94",
+          "count": 9,
           "requested_count": 9,
-          "missing_exact_names": [
+          "selector": "/b3_7h/macos_resources/required/args",
+          "archive_member": "macOS/resources.json",
+          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/supplement-originals.zip",
+          "previously_missing": [
             "args_snapshot_is_shared_with_children_and_scoped_to_one_run",
             "native::args_cli_matches_native_goldens_and_boundaries",
             "protocol_rejects_invalid_and_oversized_arguments_without_echoing_them",
             "protocol_replays_frozen_args_from_all_three_entries"
           ],
-          "supplement_status": "pending_ci",
           "platform_ignored": {}
         },
         {
@@ -1161,15 +1200,15 @@
           "case_id": "args.carrier.macOS.vm",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
-          "sha256": "fb0cc600936af2ac13636521be033e6e8811971c308acc95b153027a636e3e50",
+          "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d",
           "platform": "macOS",
           "target": "aarch64-apple-darwin",
           "run_id": 46510958596,
           "job_id": 142198034737,
           "attempt": 2,
+          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-macOS-46510958596-2.zip",
           "backend": "vm",
           "count": 2,
-          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-macOS-46510958596-2.zip",
           "selectors": [
             "/platforms/macOS/carrier_vm/args-stdlib",
             "/platforms/macOS/carrier_vm/args-std"
@@ -1179,7 +1218,7 @@
           "case_id": "args.performance.macOS.vm",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json",
-          "sha256": "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f",
+          "sha256": "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638",
           "platform": "macOS",
           "target": "aarch64-apple-darwin",
           "backend": "vm",
@@ -1219,16 +1258,16 @@
           "case_id": "args.carrier.macOS.native-o0",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
-          "sha256": "fb0cc600936af2ac13636521be033e6e8811971c308acc95b153027a636e3e50",
+          "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d",
           "platform": "macOS",
           "target": "aarch64-apple-darwin",
           "run_id": 46510958596,
           "job_id": 142198034737,
           "attempt": 2,
+          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-macOS-46510958596-2.zip",
           "backend": "native-o0",
           "count": 2,
           "optimization": 0,
-          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-macOS-46510958596-2.zip",
           "selectors": [
             "/platforms/macOS/carrier_products/args-stdlib~1release-o0",
             "/platforms/macOS/carrier_products/args-std~1release-o0"
@@ -1238,7 +1277,7 @@
           "case_id": "args.performance.macOS.native-o0",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json",
-          "sha256": "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f",
+          "sha256": "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638",
           "platform": "macOS",
           "target": "aarch64-apple-darwin",
           "backend": "native-o0",
@@ -1279,16 +1318,16 @@
           "case_id": "args.carrier.macOS.native-o3",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
-          "sha256": "fb0cc600936af2ac13636521be033e6e8811971c308acc95b153027a636e3e50",
+          "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d",
           "platform": "macOS",
           "target": "aarch64-apple-darwin",
           "run_id": 46510958596,
           "job_id": 142198034737,
           "attempt": 2,
+          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-macOS-46510958596-2.zip",
           "backend": "native-o3",
           "count": 2,
           "optimization": 3,
-          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-macOS-46510958596-2.zip",
           "selectors": [
             "/platforms/macOS/carrier_products/args-stdlib~1release-o3",
             "/platforms/macOS/carrier_products/args-std~1release-o3"
@@ -1298,7 +1337,7 @@
           "case_id": "args.performance.macOS.native-o3",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json",
-          "sha256": "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f",
+          "sha256": "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638",
           "platform": "macOS",
           "target": "aarch64-apple-darwin",
           "backend": "native-o3",
@@ -1314,35 +1353,53 @@
         },
         {
           "case_id": "args.coff.Windows",
-          "status": "partial",
+          "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
-          "sha256": "fb0cc600936af2ac13636521be033e6e8811971c308acc95b153027a636e3e50",
+          "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d",
           "platform": "Windows",
           "target": "x86_64-pc-windows-msvc",
-          "run_id": 46510958596,
-          "job_id": 142174103220,
+          "run_id": 46597752831,
+          "job_id": 142471021573,
           "attempt": 1,
+          "artifact_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46597752831/artifacts/15464467122",
+          "artifact_sha256": "3545f9cf85530f11389579c5fcf6e51ce265ca2edde8ac324e6b671f5e6d5aaa",
+          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/supplement-originals.zip",
+          "archive_member": "Windows/carrier-links.json",
           "tutorial_complete": 4,
           "carrier_complete": 4,
           "specialist_complete": 0,
-          "verification": "complete",
-          "carrier_ci_link_command": "unverified",
-          "carrier_ci_last_observed": {
-            "run_id": 46557998115,
-            "job_id": 142337831826,
-            "attempt": 1,
-            "artifact_id": 15445164750
+          "tutorial_and_specialist_producer": {
+            "run_id": 46510958596,
+            "job_id": 142174103220,
+            "attempt": 1
           },
-          "carrier_ci_link_count": 0,
+          "verification": "complete",
+          "carrier_ci_link_command": "passed",
+          "carrier_ci_link_count": 4,
+          "selectors": [
+            "/b3_7h/windows_carrier/links/products/args-std~1release-o0",
+            "/b3_7h/windows_carrier/links/products/args-std~1release-o3",
+            "/b3_7h/windows_carrier/links/products/args-stdlib~1release-o0",
+            "/b3_7h/windows_carrier/links/products/args-stdlib~1release-o3"
+          ],
           "local_carrier_link_count": 4,
           "local_carrier_link_trace": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/g/carrier-replay.zip",
           "local_carrier_link_trace_member": "clang.log",
           "product_map_sha256": [
-            "fed361a97176160384fee4660c5b01d3ebf14c2f4b171725b9cf877cb2bf1ebb",
-            "e1fa244336f56cc3b119fd00e98159fd17701a84a0b4bef9167fdef2a9ccc0f3",
-            "55df51045dd61f61ec359d2b87a41b00303ddc035b3c2135dbf63fba860dcbac",
-            "5689d86f7473ca507db9217bdd105b552ccbe8cf3a5978c6f630522923283dec"
+            "946c804b22e91b6cbf1669e693017050e1e8737107dd04353be44f736488895f",
+            "0a52f250c1734bf6a11ef3bd34aaac47ac50119eedae81854c9764a0c86f9007",
+            "e3b95e112150666e98c3d385d5b5c2f813759ccdbd37488f8468d9cbcd2919af",
+            "9c884010874683e4510063040d6fbfde33604f953b1c11d62f7aa594a794f62d"
           ]
+        },
+        {
+          "case_id": "args.usedocs.verified",
+          "status": "unverified",
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/registry-candidate.json",
+          "sha256": "d84f4891652bfbe1c01fa59a00459f5b1367c9807221a99e4e28804cc57bae8f",
+          "tutorial_status": "planned",
+          "candidate_gate_exit": 1,
+          "diagnostic": "A0-DOCS-002"
         }
       ]
     },
@@ -1352,14 +1409,15 @@
       "registry_status": "planned",
       "restrictions": [
         "dynamic_indirect_binding",
-        "mixed_concurrency_native_unverified"
+        "mixed_concurrency_native_unverified",
+        "registry_usedocs_state"
       ],
       "cases": [
         {
           "case_id": "cli.contract",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/registry-review.json",
-          "sha256": "60b77d5dc57611343f5fbf8e31bffed7debd3799eb9673399cff11d48728c3ce",
+          "sha256": "6d939dbea4326f7f35dd7d0f66fbfcda9dd9cdba88e62e148ffb04f9cc4110bf",
           "selector": "/modules/2"
         },
         {
@@ -1398,15 +1456,15 @@
           "case_id": "cli.carrier.Windows.vm",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
-          "sha256": "fb0cc600936af2ac13636521be033e6e8811971c308acc95b153027a636e3e50",
+          "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d",
           "platform": "Windows",
           "target": "x86_64-pc-windows-msvc",
           "run_id": 46510958596,
           "job_id": 142174103220,
           "attempt": 1,
+          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Windows-46510958596-1.zip",
           "backend": "vm",
           "count": 2,
-          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Windows-46510958596-1.zip",
           "selectors": [
             "/platforms/Windows/carrier_vm/cli-std",
             "/platforms/Windows/carrier_vm/cli-stdlib"
@@ -1416,7 +1474,7 @@
           "case_id": "cli.performance.Windows.vm",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json",
-          "sha256": "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f",
+          "sha256": "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638",
           "platform": "Windows",
           "target": "x86_64-pc-windows-msvc",
           "backend": "vm",
@@ -1452,26 +1510,29 @@
           "case_id": "cli.carrier.Windows.native-o0",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
-          "sha256": "fb0cc600936af2ac13636521be033e6e8811971c308acc95b153027a636e3e50",
+          "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d",
           "platform": "Windows",
           "target": "x86_64-pc-windows-msvc",
-          "run_id": 46510958596,
-          "job_id": 142174103220,
+          "run_id": 46597752831,
+          "job_id": 142471021573,
           "attempt": 1,
+          "artifact_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46597752831/artifacts/15464467122",
+          "artifact_sha256": "3545f9cf85530f11389579c5fcf6e51ce265ca2edde8ac324e6b671f5e6d5aaa",
+          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/supplement-originals.zip",
+          "archive_member": "Windows/carrier-links.json",
           "backend": "native-o0",
           "count": 2,
           "optimization": 0,
-          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Windows-46510958596-1.zip",
           "selectors": [
-            "/platforms/Windows/carrier_products/cli-std~1release-o0",
-            "/platforms/Windows/carrier_products/cli-stdlib~1release-o0"
+            "/b3_7h/windows_carrier/links/products/cli-std~1release-o0",
+            "/b3_7h/windows_carrier/links/products/cli-stdlib~1release-o0"
           ]
         },
         {
           "case_id": "cli.performance.Windows.native-o0",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json",
-          "sha256": "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f",
+          "sha256": "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638",
           "platform": "Windows",
           "target": "x86_64-pc-windows-msvc",
           "backend": "native-o0",
@@ -1508,26 +1569,29 @@
           "case_id": "cli.carrier.Windows.native-o3",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
-          "sha256": "fb0cc600936af2ac13636521be033e6e8811971c308acc95b153027a636e3e50",
+          "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d",
           "platform": "Windows",
           "target": "x86_64-pc-windows-msvc",
-          "run_id": 46510958596,
-          "job_id": 142174103220,
+          "run_id": 46597752831,
+          "job_id": 142471021573,
           "attempt": 1,
+          "artifact_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46597752831/artifacts/15464467122",
+          "artifact_sha256": "3545f9cf85530f11389579c5fcf6e51ce265ca2edde8ac324e6b671f5e6d5aaa",
+          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/supplement-originals.zip",
+          "archive_member": "Windows/carrier-links.json",
           "backend": "native-o3",
           "count": 2,
           "optimization": 3,
-          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Windows-46510958596-1.zip",
           "selectors": [
-            "/platforms/Windows/carrier_products/cli-std~1release-o3",
-            "/platforms/Windows/carrier_products/cli-stdlib~1release-o3"
+            "/b3_7h/windows_carrier/links/products/cli-std~1release-o3",
+            "/b3_7h/windows_carrier/links/products/cli-stdlib~1release-o3"
           ]
         },
         {
           "case_id": "cli.performance.Windows.native-o3",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json",
-          "sha256": "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f",
+          "sha256": "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638",
           "platform": "Windows",
           "target": "x86_64-pc-windows-msvc",
           "backend": "native-o3",
@@ -1573,15 +1637,15 @@
           "case_id": "cli.carrier.Linux.vm",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
-          "sha256": "fb0cc600936af2ac13636521be033e6e8811971c308acc95b153027a636e3e50",
+          "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d",
           "platform": "Linux",
           "target": "x86_64-unknown-linux-gnu",
           "run_id": 46510958596,
           "job_id": 142174103010,
           "attempt": 1,
+          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Linux-46510958596-1.zip",
           "backend": "vm",
           "count": 2,
-          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Linux-46510958596-1.zip",
           "selectors": [
             "/platforms/Linux/carrier_vm/cli-std",
             "/platforms/Linux/carrier_vm/cli-stdlib"
@@ -1591,7 +1655,7 @@
           "case_id": "cli.performance.Linux.vm",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json",
-          "sha256": "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f",
+          "sha256": "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638",
           "platform": "Linux",
           "target": "x86_64-unknown-linux-gnu",
           "backend": "vm",
@@ -1627,16 +1691,16 @@
           "case_id": "cli.carrier.Linux.native-o0",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
-          "sha256": "fb0cc600936af2ac13636521be033e6e8811971c308acc95b153027a636e3e50",
+          "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d",
           "platform": "Linux",
           "target": "x86_64-unknown-linux-gnu",
           "run_id": 46510958596,
           "job_id": 142174103010,
           "attempt": 1,
+          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Linux-46510958596-1.zip",
           "backend": "native-o0",
           "count": 2,
           "optimization": 0,
-          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Linux-46510958596-1.zip",
           "selectors": [
             "/platforms/Linux/carrier_products/cli-std~1release-o0",
             "/platforms/Linux/carrier_products/cli-stdlib~1release-o0"
@@ -1646,7 +1710,7 @@
           "case_id": "cli.performance.Linux.native-o0",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json",
-          "sha256": "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f",
+          "sha256": "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638",
           "platform": "Linux",
           "target": "x86_64-unknown-linux-gnu",
           "backend": "native-o0",
@@ -1683,16 +1747,16 @@
           "case_id": "cli.carrier.Linux.native-o3",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
-          "sha256": "fb0cc600936af2ac13636521be033e6e8811971c308acc95b153027a636e3e50",
+          "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d",
           "platform": "Linux",
           "target": "x86_64-unknown-linux-gnu",
           "run_id": 46510958596,
           "job_id": 142174103010,
           "attempt": 1,
+          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Linux-46510958596-1.zip",
           "backend": "native-o3",
           "count": 2,
           "optimization": 3,
-          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Linux-46510958596-1.zip",
           "selectors": [
             "/platforms/Linux/carrier_products/cli-std~1release-o3",
             "/platforms/Linux/carrier_products/cli-stdlib~1release-o3"
@@ -1702,7 +1766,7 @@
           "case_id": "cli.performance.Linux.native-o3",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json",
-          "sha256": "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f",
+          "sha256": "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638",
           "platform": "Linux",
           "target": "x86_64-unknown-linux-gnu",
           "backend": "native-o3",
@@ -1714,23 +1778,27 @@
         },
         {
           "case_id": "cli.resources.macOS",
-          "status": "partial",
-          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/jobs/142198034737.log",
-          "sha256": "9b9f74127cce73272d61fd08818bf8ce22b4272333bb653651f31aceb0ae5b9f",
+          "status": "passed",
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
+          "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d",
           "platform": "macOS",
           "target": "aarch64-apple-darwin",
-          "run_id": 46510958596,
-          "job_id": 142198034737,
-          "attempt": 2,
-          "count": 0,
+          "run_id": 46597752831,
+          "job_id": 142471021494,
+          "attempt": 1,
+          "artifact_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46597752831/artifacts/15463579272",
+          "artifact_sha256": "d9d064733d7e4eb7d72d8f57b4b56ffd45a31f38e90772e8e4941deca0c76b94",
+          "count": 4,
           "requested_count": 4,
-          "missing_exact_names": [
+          "selector": "/b3_7h/macos_resources/required/cli",
+          "archive_member": "macOS/resources.json",
+          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/supplement-originals.zip",
+          "previously_missing": [
             "cli_checks_static_and_dynamic_argument_types",
             "cli_limits_count_and_utf8_bytes_before_grouping",
             "cli_returns_two_fresh_groups_and_keeps_nul",
             "native::args_cli_matches_native_goldens_and_boundaries"
           ],
-          "supplement_status": "pending_ci",
           "platform_ignored": {}
         },
         {
@@ -1759,15 +1827,15 @@
           "case_id": "cli.carrier.macOS.vm",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
-          "sha256": "fb0cc600936af2ac13636521be033e6e8811971c308acc95b153027a636e3e50",
+          "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d",
           "platform": "macOS",
           "target": "aarch64-apple-darwin",
           "run_id": 46510958596,
           "job_id": 142198034737,
           "attempt": 2,
+          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-macOS-46510958596-2.zip",
           "backend": "vm",
           "count": 2,
-          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-macOS-46510958596-2.zip",
           "selectors": [
             "/platforms/macOS/carrier_vm/cli-std",
             "/platforms/macOS/carrier_vm/cli-stdlib"
@@ -1777,7 +1845,7 @@
           "case_id": "cli.performance.macOS.vm",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json",
-          "sha256": "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f",
+          "sha256": "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638",
           "platform": "macOS",
           "target": "aarch64-apple-darwin",
           "backend": "vm",
@@ -1817,16 +1885,16 @@
           "case_id": "cli.carrier.macOS.native-o0",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
-          "sha256": "fb0cc600936af2ac13636521be033e6e8811971c308acc95b153027a636e3e50",
+          "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d",
           "platform": "macOS",
           "target": "aarch64-apple-darwin",
           "run_id": 46510958596,
           "job_id": 142198034737,
           "attempt": 2,
+          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-macOS-46510958596-2.zip",
           "backend": "native-o0",
           "count": 2,
           "optimization": 0,
-          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-macOS-46510958596-2.zip",
           "selectors": [
             "/platforms/macOS/carrier_products/cli-std~1release-o0",
             "/platforms/macOS/carrier_products/cli-stdlib~1release-o0"
@@ -1836,7 +1904,7 @@
           "case_id": "cli.performance.macOS.native-o0",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json",
-          "sha256": "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f",
+          "sha256": "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638",
           "platform": "macOS",
           "target": "aarch64-apple-darwin",
           "backend": "native-o0",
@@ -1877,16 +1945,16 @@
           "case_id": "cli.carrier.macOS.native-o3",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
-          "sha256": "fb0cc600936af2ac13636521be033e6e8811971c308acc95b153027a636e3e50",
+          "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d",
           "platform": "macOS",
           "target": "aarch64-apple-darwin",
           "run_id": 46510958596,
           "job_id": 142198034737,
           "attempt": 2,
+          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-macOS-46510958596-2.zip",
           "backend": "native-o3",
           "count": 2,
           "optimization": 3,
-          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-macOS-46510958596-2.zip",
           "selectors": [
             "/platforms/macOS/carrier_products/cli-std~1release-o3",
             "/platforms/macOS/carrier_products/cli-stdlib~1release-o3"
@@ -1896,7 +1964,7 @@
           "case_id": "cli.performance.macOS.native-o3",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json",
-          "sha256": "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f",
+          "sha256": "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638",
           "platform": "macOS",
           "target": "aarch64-apple-darwin",
           "backend": "native-o3",
@@ -1912,35 +1980,53 @@
         },
         {
           "case_id": "cli.coff.Windows",
-          "status": "partial",
+          "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
-          "sha256": "fb0cc600936af2ac13636521be033e6e8811971c308acc95b153027a636e3e50",
+          "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d",
           "platform": "Windows",
           "target": "x86_64-pc-windows-msvc",
-          "run_id": 46510958596,
-          "job_id": 142174103220,
+          "run_id": 46597752831,
+          "job_id": 142471021573,
           "attempt": 1,
+          "artifact_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46597752831/artifacts/15464467122",
+          "artifact_sha256": "3545f9cf85530f11389579c5fcf6e51ce265ca2edde8ac324e6b671f5e6d5aaa",
+          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/supplement-originals.zip",
+          "archive_member": "Windows/carrier-links.json",
           "tutorial_complete": 4,
           "carrier_complete": 4,
           "specialist_complete": 0,
-          "verification": "complete",
-          "carrier_ci_link_command": "unverified",
-          "carrier_ci_last_observed": {
-            "run_id": 46557998115,
-            "job_id": 142337831826,
-            "attempt": 1,
-            "artifact_id": 15445164750
+          "tutorial_and_specialist_producer": {
+            "run_id": 46510958596,
+            "job_id": 142174103220,
+            "attempt": 1
           },
-          "carrier_ci_link_count": 0,
+          "verification": "complete",
+          "carrier_ci_link_command": "passed",
+          "carrier_ci_link_count": 4,
+          "selectors": [
+            "/b3_7h/windows_carrier/links/products/cli-std~1release-o0",
+            "/b3_7h/windows_carrier/links/products/cli-std~1release-o3",
+            "/b3_7h/windows_carrier/links/products/cli-stdlib~1release-o0",
+            "/b3_7h/windows_carrier/links/products/cli-stdlib~1release-o3"
+          ],
           "local_carrier_link_count": 4,
           "local_carrier_link_trace": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/g/carrier-replay.zip",
           "local_carrier_link_trace_member": "clang.log",
           "product_map_sha256": [
-            "a1d2c49e47fd4fdf409371b0daaf0ad8228995f116a4a271a96ab0606fc008f2",
-            "7ce02ba2fa9e4229163a07b1a1b758d019833c0ca43db03654555ae891e9cb12",
-            "3b7254e9c5665c8cd736591d9d7673eedfed173d015ddaedc97bac2a629ae640",
-            "746a72f13992578634cb150f9ff25d6f79b99784e54715447d473ca77f6f81c6"
+            "9c66ac788a168520f618a4a094fa16ef3286a4cdb317ce1746bf8f3ac2d9331b",
+            "acc3de1e640c3349f7c9faddfd78709d3e4c49d4f882b42f6bb242beacdf1272",
+            "138cdcfd073a4ae34c96899f6562d3fd0dc66aa949181e6041bf592535a4e6e5",
+            "643534c9d1e49dc85a1a73a27d31dd5d1105bb500bb98c7ba01cc9266fcaa3c0"
           ]
+        },
+        {
+          "case_id": "cli.usedocs.verified",
+          "status": "unverified",
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/registry-candidate.json",
+          "sha256": "d84f4891652bfbe1c01fa59a00459f5b1367c9807221a99e4e28804cc57bae8f",
+          "tutorial_status": "planned",
+          "candidate_gate_exit": 1,
+          "diagnostic": "A0-DOCS-002"
         }
       ]
     },
@@ -1951,14 +2037,15 @@
       "restrictions": [
         "ability_preflight_timing",
         "dynamic_indirect_binding",
-        "mixed_concurrency_native_unverified"
+        "mixed_concurrency_native_unverified",
+        "registry_usedocs_state"
       ],
       "cases": [
         {
           "case_id": "fs.contract",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/registry-review.json",
-          "sha256": "60b77d5dc57611343f5fbf8e31bffed7debd3799eb9673399cff11d48728c3ce",
+          "sha256": "6d939dbea4326f7f35dd7d0f66fbfcda9dd9cdba88e62e148ffb04f9cc4110bf",
           "selector": "/modules/3"
         },
         {
@@ -1997,15 +2084,15 @@
           "case_id": "fs.carrier.Windows.vm",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
-          "sha256": "fb0cc600936af2ac13636521be033e6e8811971c308acc95b153027a636e3e50",
+          "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d",
           "platform": "Windows",
           "target": "x86_64-pc-windows-msvc",
           "run_id": 46510958596,
           "job_id": 142174103220,
           "attempt": 1,
+          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Windows-46510958596-1.zip",
           "backend": "vm",
           "count": 2,
-          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Windows-46510958596-1.zip",
           "selectors": [
             "/platforms/Windows/carrier_vm/fs-std",
             "/platforms/Windows/carrier_vm/fs-stdlib"
@@ -2015,7 +2102,7 @@
           "case_id": "fs.performance.Windows.vm",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json",
-          "sha256": "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f",
+          "sha256": "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638",
           "platform": "Windows",
           "target": "x86_64-pc-windows-msvc",
           "backend": "vm",
@@ -2051,26 +2138,29 @@
           "case_id": "fs.carrier.Windows.native-o0",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
-          "sha256": "fb0cc600936af2ac13636521be033e6e8811971c308acc95b153027a636e3e50",
+          "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d",
           "platform": "Windows",
           "target": "x86_64-pc-windows-msvc",
-          "run_id": 46510958596,
-          "job_id": 142174103220,
+          "run_id": 46597752831,
+          "job_id": 142471021573,
           "attempt": 1,
+          "artifact_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46597752831/artifacts/15464467122",
+          "artifact_sha256": "3545f9cf85530f11389579c5fcf6e51ce265ca2edde8ac324e6b671f5e6d5aaa",
+          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/supplement-originals.zip",
+          "archive_member": "Windows/carrier-links.json",
           "backend": "native-o0",
           "count": 2,
           "optimization": 0,
-          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Windows-46510958596-1.zip",
           "selectors": [
-            "/platforms/Windows/carrier_products/fs-std~1release-o0",
-            "/platforms/Windows/carrier_products/fs-stdlib~1release-o0"
+            "/b3_7h/windows_carrier/links/products/fs-std~1release-o0",
+            "/b3_7h/windows_carrier/links/products/fs-stdlib~1release-o0"
           ]
         },
         {
           "case_id": "fs.performance.Windows.native-o0",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json",
-          "sha256": "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f",
+          "sha256": "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638",
           "platform": "Windows",
           "target": "x86_64-pc-windows-msvc",
           "backend": "native-o0",
@@ -2107,26 +2197,29 @@
           "case_id": "fs.carrier.Windows.native-o3",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
-          "sha256": "fb0cc600936af2ac13636521be033e6e8811971c308acc95b153027a636e3e50",
+          "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d",
           "platform": "Windows",
           "target": "x86_64-pc-windows-msvc",
-          "run_id": 46510958596,
-          "job_id": 142174103220,
+          "run_id": 46597752831,
+          "job_id": 142471021573,
           "attempt": 1,
+          "artifact_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46597752831/artifacts/15464467122",
+          "artifact_sha256": "3545f9cf85530f11389579c5fcf6e51ce265ca2edde8ac324e6b671f5e6d5aaa",
+          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/supplement-originals.zip",
+          "archive_member": "Windows/carrier-links.json",
           "backend": "native-o3",
           "count": 2,
           "optimization": 3,
-          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Windows-46510958596-1.zip",
           "selectors": [
-            "/platforms/Windows/carrier_products/fs-std~1release-o3",
-            "/platforms/Windows/carrier_products/fs-stdlib~1release-o3"
+            "/b3_7h/windows_carrier/links/products/fs-std~1release-o3",
+            "/b3_7h/windows_carrier/links/products/fs-stdlib~1release-o3"
           ]
         },
         {
           "case_id": "fs.performance.Windows.native-o3",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json",
-          "sha256": "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f",
+          "sha256": "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638",
           "platform": "Windows",
           "target": "x86_64-pc-windows-msvc",
           "backend": "native-o3",
@@ -2172,15 +2265,15 @@
           "case_id": "fs.carrier.Linux.vm",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
-          "sha256": "fb0cc600936af2ac13636521be033e6e8811971c308acc95b153027a636e3e50",
+          "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d",
           "platform": "Linux",
           "target": "x86_64-unknown-linux-gnu",
           "run_id": 46510958596,
           "job_id": 142174103010,
           "attempt": 1,
+          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Linux-46510958596-1.zip",
           "backend": "vm",
           "count": 2,
-          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Linux-46510958596-1.zip",
           "selectors": [
             "/platforms/Linux/carrier_vm/fs-std",
             "/platforms/Linux/carrier_vm/fs-stdlib"
@@ -2190,7 +2283,7 @@
           "case_id": "fs.performance.Linux.vm",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json",
-          "sha256": "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f",
+          "sha256": "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638",
           "platform": "Linux",
           "target": "x86_64-unknown-linux-gnu",
           "backend": "vm",
@@ -2226,16 +2319,16 @@
           "case_id": "fs.carrier.Linux.native-o0",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
-          "sha256": "fb0cc600936af2ac13636521be033e6e8811971c308acc95b153027a636e3e50",
+          "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d",
           "platform": "Linux",
           "target": "x86_64-unknown-linux-gnu",
           "run_id": 46510958596,
           "job_id": 142174103010,
           "attempt": 1,
+          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Linux-46510958596-1.zip",
           "backend": "native-o0",
           "count": 2,
           "optimization": 0,
-          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Linux-46510958596-1.zip",
           "selectors": [
             "/platforms/Linux/carrier_products/fs-std~1release-o0",
             "/platforms/Linux/carrier_products/fs-stdlib~1release-o0"
@@ -2245,7 +2338,7 @@
           "case_id": "fs.performance.Linux.native-o0",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json",
-          "sha256": "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f",
+          "sha256": "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638",
           "platform": "Linux",
           "target": "x86_64-unknown-linux-gnu",
           "backend": "native-o0",
@@ -2282,16 +2375,16 @@
           "case_id": "fs.carrier.Linux.native-o3",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
-          "sha256": "fb0cc600936af2ac13636521be033e6e8811971c308acc95b153027a636e3e50",
+          "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d",
           "platform": "Linux",
           "target": "x86_64-unknown-linux-gnu",
           "run_id": 46510958596,
           "job_id": 142174103010,
           "attempt": 1,
+          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Linux-46510958596-1.zip",
           "backend": "native-o3",
           "count": 2,
           "optimization": 3,
-          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Linux-46510958596-1.zip",
           "selectors": [
             "/platforms/Linux/carrier_products/fs-std~1release-o3",
             "/platforms/Linux/carrier_products/fs-stdlib~1release-o3"
@@ -2301,7 +2394,7 @@
           "case_id": "fs.performance.Linux.native-o3",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json",
-          "sha256": "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f",
+          "sha256": "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638",
           "platform": "Linux",
           "target": "x86_64-unknown-linux-gnu",
           "backend": "native-o3",
@@ -2313,20 +2406,24 @@
         },
         {
           "case_id": "fs.resources.macOS",
-          "status": "partial",
-          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/jobs/142198034737.log",
-          "sha256": "9b9f74127cce73272d61fd08818bf8ce22b4272333bb653651f31aceb0ae5b9f",
+          "status": "passed",
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
+          "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d",
           "platform": "macOS",
           "target": "aarch64-apple-darwin",
-          "run_id": 46510958596,
-          "job_id": 142198034737,
-          "attempt": 2,
-          "count": 6,
+          "run_id": 46597752831,
+          "job_id": 142471021494,
+          "attempt": 1,
+          "artifact_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46597752831/artifacts/15463579272",
+          "artifact_sha256": "d9d064733d7e4eb7d72d8f57b4b56ffd45a31f38e90772e8e4941deca0c76b94",
+          "count": 7,
           "requested_count": 7,
-          "missing_exact_names": [
+          "selector": "/b3_7h/macos_resources/required/fs",
+          "archive_member": "macOS/resources.json",
+          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/supplement-originals.zip",
+          "previously_missing": [
             "fs_permission_and_validation_precede_host_access"
           ],
-          "supplement_status": "pending_ci",
           "platform_ignored": {
             "filesystem::tests::fs_rename_refuses_cross_volume_copy": "用例使用 Linux 的 /dev/shm 作为第二个文件系统",
             "filesystem::tests::fs_windows_long_paths_allow_atomic_no_replace": "用例使用 Windows 长路径与目录项提交接口"
@@ -2358,15 +2455,15 @@
           "case_id": "fs.carrier.macOS.vm",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
-          "sha256": "fb0cc600936af2ac13636521be033e6e8811971c308acc95b153027a636e3e50",
+          "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d",
           "platform": "macOS",
           "target": "aarch64-apple-darwin",
           "run_id": 46510958596,
           "job_id": 142198034737,
           "attempt": 2,
+          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-macOS-46510958596-2.zip",
           "backend": "vm",
           "count": 2,
-          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-macOS-46510958596-2.zip",
           "selectors": [
             "/platforms/macOS/carrier_vm/fs-std",
             "/platforms/macOS/carrier_vm/fs-stdlib"
@@ -2376,7 +2473,7 @@
           "case_id": "fs.performance.macOS.vm",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json",
-          "sha256": "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f",
+          "sha256": "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638",
           "platform": "macOS",
           "target": "aarch64-apple-darwin",
           "backend": "vm",
@@ -2416,16 +2513,16 @@
           "case_id": "fs.carrier.macOS.native-o0",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
-          "sha256": "fb0cc600936af2ac13636521be033e6e8811971c308acc95b153027a636e3e50",
+          "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d",
           "platform": "macOS",
           "target": "aarch64-apple-darwin",
           "run_id": 46510958596,
           "job_id": 142198034737,
           "attempt": 2,
+          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-macOS-46510958596-2.zip",
           "backend": "native-o0",
           "count": 2,
           "optimization": 0,
-          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-macOS-46510958596-2.zip",
           "selectors": [
             "/platforms/macOS/carrier_products/fs-std~1release-o0",
             "/platforms/macOS/carrier_products/fs-stdlib~1release-o0"
@@ -2435,7 +2532,7 @@
           "case_id": "fs.performance.macOS.native-o0",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json",
-          "sha256": "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f",
+          "sha256": "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638",
           "platform": "macOS",
           "target": "aarch64-apple-darwin",
           "backend": "native-o0",
@@ -2476,16 +2573,16 @@
           "case_id": "fs.carrier.macOS.native-o3",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
-          "sha256": "fb0cc600936af2ac13636521be033e6e8811971c308acc95b153027a636e3e50",
+          "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d",
           "platform": "macOS",
           "target": "aarch64-apple-darwin",
           "run_id": 46510958596,
           "job_id": 142198034737,
           "attempt": 2,
+          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-macOS-46510958596-2.zip",
           "backend": "native-o3",
           "count": 2,
           "optimization": 3,
-          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-macOS-46510958596-2.zip",
           "selectors": [
             "/platforms/macOS/carrier_products/fs-std~1release-o3",
             "/platforms/macOS/carrier_products/fs-stdlib~1release-o3"
@@ -2495,7 +2592,7 @@
           "case_id": "fs.performance.macOS.native-o3",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json",
-          "sha256": "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f",
+          "sha256": "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638",
           "platform": "macOS",
           "target": "aarch64-apple-darwin",
           "backend": "native-o3",
@@ -2511,35 +2608,53 @@
         },
         {
           "case_id": "fs.coff.Windows",
-          "status": "partial",
+          "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
-          "sha256": "fb0cc600936af2ac13636521be033e6e8811971c308acc95b153027a636e3e50",
+          "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d",
           "platform": "Windows",
           "target": "x86_64-pc-windows-msvc",
-          "run_id": 46510958596,
-          "job_id": 142174103220,
+          "run_id": 46597752831,
+          "job_id": 142471021573,
           "attempt": 1,
+          "artifact_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46597752831/artifacts/15464467122",
+          "artifact_sha256": "3545f9cf85530f11389579c5fcf6e51ce265ca2edde8ac324e6b671f5e6d5aaa",
+          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/supplement-originals.zip",
+          "archive_member": "Windows/carrier-links.json",
           "tutorial_complete": 4,
           "carrier_complete": 4,
           "specialist_complete": 0,
-          "verification": "complete",
-          "carrier_ci_link_command": "unverified",
-          "carrier_ci_last_observed": {
-            "run_id": 46557998115,
-            "job_id": 142337831826,
-            "attempt": 1,
-            "artifact_id": 15445164750
+          "tutorial_and_specialist_producer": {
+            "run_id": 46510958596,
+            "job_id": 142174103220,
+            "attempt": 1
           },
-          "carrier_ci_link_count": 0,
+          "verification": "complete",
+          "carrier_ci_link_command": "passed",
+          "carrier_ci_link_count": 4,
+          "selectors": [
+            "/b3_7h/windows_carrier/links/products/fs-std~1release-o0",
+            "/b3_7h/windows_carrier/links/products/fs-std~1release-o3",
+            "/b3_7h/windows_carrier/links/products/fs-stdlib~1release-o0",
+            "/b3_7h/windows_carrier/links/products/fs-stdlib~1release-o3"
+          ],
           "local_carrier_link_count": 4,
           "local_carrier_link_trace": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/g/carrier-replay.zip",
           "local_carrier_link_trace_member": "clang.log",
           "product_map_sha256": [
-            "a5a3a053f19187b631c155984da34d2db405c5f9ea42e3bae2da3eb0e283674a",
-            "187a7f360b28901bd08bc196fe51a8238aae86fd39b6cc6e41c12c6965b44317",
-            "f0ed9c2ec2e01d60f7681dcd30a69541474a6ab4919a487cd0190cb971bd21ac",
-            "8ca5fb6f0347eb625d04965f892bf672a2b6c6ce9faf3fc755a5d9ef5cee794c"
+            "cf8a1f2420f88d5de23d4894b2546a683d364c1ed5ade0762e3dc43dcdbc48b0",
+            "e6c514864e3eba852dec34805b333a86fc3ebe779ade2cee77a89690a4ce4f15",
+            "5364123a6c0720163eaf0596add42641ccbe758474c978456752968e00f65bf3",
+            "c949dd7459949ae90f4f5d09850878b9969d69988a73a337252aae766f987ce5"
           ]
+        },
+        {
+          "case_id": "fs.usedocs.verified",
+          "status": "unverified",
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/registry-candidate.json",
+          "sha256": "d84f4891652bfbe1c01fa59a00459f5b1367c9807221a99e4e28804cc57bae8f",
+          "tutorial_status": "planned",
+          "candidate_gate_exit": 1,
+          "diagnostic": "A0-DOCS-002"
         }
       ]
     },
@@ -2550,14 +2665,15 @@
       "restrictions": [
         "ability_preflight_timing",
         "dynamic_indirect_binding",
-        "mixed_concurrency_native_unverified"
+        "mixed_concurrency_native_unverified",
+        "registry_usedocs_state"
       ],
       "cases": [
         {
           "case_id": "env.contract",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/registry-review.json",
-          "sha256": "60b77d5dc57611343f5fbf8e31bffed7debd3799eb9673399cff11d48728c3ce",
+          "sha256": "6d939dbea4326f7f35dd7d0f66fbfcda9dd9cdba88e62e148ffb04f9cc4110bf",
           "selector": "/modules/4"
         },
         {
@@ -2596,15 +2712,15 @@
           "case_id": "env.carrier.Windows.vm",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
-          "sha256": "fb0cc600936af2ac13636521be033e6e8811971c308acc95b153027a636e3e50",
+          "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d",
           "platform": "Windows",
           "target": "x86_64-pc-windows-msvc",
           "run_id": 46510958596,
           "job_id": 142174103220,
           "attempt": 1,
+          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Windows-46510958596-1.zip",
           "backend": "vm",
           "count": 2,
-          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Windows-46510958596-1.zip",
           "selectors": [
             "/platforms/Windows/carrier_vm/env-std",
             "/platforms/Windows/carrier_vm/env-stdlib"
@@ -2614,7 +2730,7 @@
           "case_id": "env.performance.Windows.vm",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json",
-          "sha256": "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f",
+          "sha256": "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638",
           "platform": "Windows",
           "target": "x86_64-pc-windows-msvc",
           "backend": "vm",
@@ -2650,26 +2766,29 @@
           "case_id": "env.carrier.Windows.native-o0",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
-          "sha256": "fb0cc600936af2ac13636521be033e6e8811971c308acc95b153027a636e3e50",
+          "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d",
           "platform": "Windows",
           "target": "x86_64-pc-windows-msvc",
-          "run_id": 46510958596,
-          "job_id": 142174103220,
+          "run_id": 46597752831,
+          "job_id": 142471021573,
           "attempt": 1,
+          "artifact_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46597752831/artifacts/15464467122",
+          "artifact_sha256": "3545f9cf85530f11389579c5fcf6e51ce265ca2edde8ac324e6b671f5e6d5aaa",
+          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/supplement-originals.zip",
+          "archive_member": "Windows/carrier-links.json",
           "backend": "native-o0",
           "count": 2,
           "optimization": 0,
-          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Windows-46510958596-1.zip",
           "selectors": [
-            "/platforms/Windows/carrier_products/env-std~1release-o0",
-            "/platforms/Windows/carrier_products/env-stdlib~1release-o0"
+            "/b3_7h/windows_carrier/links/products/env-std~1release-o0",
+            "/b3_7h/windows_carrier/links/products/env-stdlib~1release-o0"
           ]
         },
         {
           "case_id": "env.performance.Windows.native-o0",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json",
-          "sha256": "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f",
+          "sha256": "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638",
           "platform": "Windows",
           "target": "x86_64-pc-windows-msvc",
           "backend": "native-o0",
@@ -2706,26 +2825,29 @@
           "case_id": "env.carrier.Windows.native-o3",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
-          "sha256": "fb0cc600936af2ac13636521be033e6e8811971c308acc95b153027a636e3e50",
+          "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d",
           "platform": "Windows",
           "target": "x86_64-pc-windows-msvc",
-          "run_id": 46510958596,
-          "job_id": 142174103220,
+          "run_id": 46597752831,
+          "job_id": 142471021573,
           "attempt": 1,
+          "artifact_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46597752831/artifacts/15464467122",
+          "artifact_sha256": "3545f9cf85530f11389579c5fcf6e51ce265ca2edde8ac324e6b671f5e6d5aaa",
+          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/supplement-originals.zip",
+          "archive_member": "Windows/carrier-links.json",
           "backend": "native-o3",
           "count": 2,
           "optimization": 3,
-          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Windows-46510958596-1.zip",
           "selectors": [
-            "/platforms/Windows/carrier_products/env-std~1release-o3",
-            "/platforms/Windows/carrier_products/env-stdlib~1release-o3"
+            "/b3_7h/windows_carrier/links/products/env-std~1release-o3",
+            "/b3_7h/windows_carrier/links/products/env-stdlib~1release-o3"
           ]
         },
         {
           "case_id": "env.performance.Windows.native-o3",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json",
-          "sha256": "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f",
+          "sha256": "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638",
           "platform": "Windows",
           "target": "x86_64-pc-windows-msvc",
           "backend": "native-o3",
@@ -2771,15 +2893,15 @@
           "case_id": "env.carrier.Linux.vm",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
-          "sha256": "fb0cc600936af2ac13636521be033e6e8811971c308acc95b153027a636e3e50",
+          "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d",
           "platform": "Linux",
           "target": "x86_64-unknown-linux-gnu",
           "run_id": 46510958596,
           "job_id": 142174103010,
           "attempt": 1,
+          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Linux-46510958596-1.zip",
           "backend": "vm",
           "count": 2,
-          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Linux-46510958596-1.zip",
           "selectors": [
             "/platforms/Linux/carrier_vm/env-std",
             "/platforms/Linux/carrier_vm/env-stdlib"
@@ -2789,7 +2911,7 @@
           "case_id": "env.performance.Linux.vm",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json",
-          "sha256": "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f",
+          "sha256": "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638",
           "platform": "Linux",
           "target": "x86_64-unknown-linux-gnu",
           "backend": "vm",
@@ -2825,16 +2947,16 @@
           "case_id": "env.carrier.Linux.native-o0",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
-          "sha256": "fb0cc600936af2ac13636521be033e6e8811971c308acc95b153027a636e3e50",
+          "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d",
           "platform": "Linux",
           "target": "x86_64-unknown-linux-gnu",
           "run_id": 46510958596,
           "job_id": 142174103010,
           "attempt": 1,
+          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Linux-46510958596-1.zip",
           "backend": "native-o0",
           "count": 2,
           "optimization": 0,
-          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Linux-46510958596-1.zip",
           "selectors": [
             "/platforms/Linux/carrier_products/env-std~1release-o0",
             "/platforms/Linux/carrier_products/env-stdlib~1release-o0"
@@ -2844,7 +2966,7 @@
           "case_id": "env.performance.Linux.native-o0",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json",
-          "sha256": "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f",
+          "sha256": "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638",
           "platform": "Linux",
           "target": "x86_64-unknown-linux-gnu",
           "backend": "native-o0",
@@ -2881,16 +3003,16 @@
           "case_id": "env.carrier.Linux.native-o3",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
-          "sha256": "fb0cc600936af2ac13636521be033e6e8811971c308acc95b153027a636e3e50",
+          "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d",
           "platform": "Linux",
           "target": "x86_64-unknown-linux-gnu",
           "run_id": 46510958596,
           "job_id": 142174103010,
           "attempt": 1,
+          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Linux-46510958596-1.zip",
           "backend": "native-o3",
           "count": 2,
           "optimization": 3,
-          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Linux-46510958596-1.zip",
           "selectors": [
             "/platforms/Linux/carrier_products/env-std~1release-o3",
             "/platforms/Linux/carrier_products/env-stdlib~1release-o3"
@@ -2900,7 +3022,7 @@
           "case_id": "env.performance.Linux.native-o3",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json",
-          "sha256": "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f",
+          "sha256": "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638",
           "platform": "Linux",
           "target": "x86_64-unknown-linux-gnu",
           "backend": "native-o3",
@@ -2912,23 +3034,27 @@
         },
         {
           "case_id": "env.resources.macOS",
-          "status": "partial",
-          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/jobs/142198034737.log",
-          "sha256": "9b9f74127cce73272d61fd08818bf8ce22b4272333bb653651f31aceb0ae5b9f",
+          "status": "passed",
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
+          "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d",
           "platform": "macOS",
           "target": "aarch64-apple-darwin",
-          "run_id": 46510958596,
-          "job_id": 142198034737,
-          "attempt": 2,
-          "count": 11,
+          "run_id": 46597752831,
+          "job_id": 142471021494,
+          "attempt": 1,
+          "artifact_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46597752831/artifacts/15463579272",
+          "artifact_sha256": "d9d064733d7e4eb7d72d8f57b4b56ffd45a31f38e90772e8e4941deca0c76b94",
+          "count": 15,
           "requested_count": 15,
-          "missing_exact_names": [
+          "selector": "/b3_7h/macos_resources/required/env",
+          "archive_member": "macOS/resources.json",
+          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/supplement-originals.zip",
+          "previously_missing": [
             "cli_process_captures_only_authorized_omitted_environment",
             "vm_environment_errors_and_byte_limits",
             "vm_environment_is_shared_with_workers_and_uses_run_control",
             "vm_snapshots_are_distinct_and_invalid_input_is_rejected_before_execution"
           ],
-          "supplement_status": "pending_ci",
           "platform_ignored": {}
         },
         {
@@ -2957,15 +3083,15 @@
           "case_id": "env.carrier.macOS.vm",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
-          "sha256": "fb0cc600936af2ac13636521be033e6e8811971c308acc95b153027a636e3e50",
+          "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d",
           "platform": "macOS",
           "target": "aarch64-apple-darwin",
           "run_id": 46510958596,
           "job_id": 142198034737,
           "attempt": 2,
+          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-macOS-46510958596-2.zip",
           "backend": "vm",
           "count": 2,
-          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-macOS-46510958596-2.zip",
           "selectors": [
             "/platforms/macOS/carrier_vm/env-std",
             "/platforms/macOS/carrier_vm/env-stdlib"
@@ -2975,7 +3101,7 @@
           "case_id": "env.performance.macOS.vm",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json",
-          "sha256": "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f",
+          "sha256": "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638",
           "platform": "macOS",
           "target": "aarch64-apple-darwin",
           "backend": "vm",
@@ -3014,16 +3140,16 @@
           "case_id": "env.carrier.macOS.native-o0",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
-          "sha256": "fb0cc600936af2ac13636521be033e6e8811971c308acc95b153027a636e3e50",
+          "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d",
           "platform": "macOS",
           "target": "aarch64-apple-darwin",
           "run_id": 46510958596,
           "job_id": 142198034737,
           "attempt": 2,
+          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-macOS-46510958596-2.zip",
           "backend": "native-o0",
           "count": 2,
           "optimization": 0,
-          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-macOS-46510958596-2.zip",
           "selectors": [
             "/platforms/macOS/carrier_products/env-std~1release-o0",
             "/platforms/macOS/carrier_products/env-stdlib~1release-o0"
@@ -3033,7 +3159,7 @@
           "case_id": "env.performance.macOS.native-o0",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json",
-          "sha256": "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f",
+          "sha256": "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638",
           "platform": "macOS",
           "target": "aarch64-apple-darwin",
           "backend": "native-o0",
@@ -3073,16 +3199,16 @@
           "case_id": "env.carrier.macOS.native-o3",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
-          "sha256": "fb0cc600936af2ac13636521be033e6e8811971c308acc95b153027a636e3e50",
+          "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d",
           "platform": "macOS",
           "target": "aarch64-apple-darwin",
           "run_id": 46510958596,
           "job_id": 142198034737,
           "attempt": 2,
+          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-macOS-46510958596-2.zip",
           "backend": "native-o3",
           "count": 2,
           "optimization": 3,
-          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-macOS-46510958596-2.zip",
           "selectors": [
             "/platforms/macOS/carrier_products/env-std~1release-o3",
             "/platforms/macOS/carrier_products/env-stdlib~1release-o3"
@@ -3092,7 +3218,7 @@
           "case_id": "env.performance.macOS.native-o3",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json",
-          "sha256": "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f",
+          "sha256": "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638",
           "platform": "macOS",
           "target": "aarch64-apple-darwin",
           "backend": "native-o3",
@@ -3107,35 +3233,53 @@
         },
         {
           "case_id": "env.coff.Windows",
-          "status": "partial",
+          "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
-          "sha256": "fb0cc600936af2ac13636521be033e6e8811971c308acc95b153027a636e3e50",
+          "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d",
           "platform": "Windows",
           "target": "x86_64-pc-windows-msvc",
-          "run_id": 46510958596,
-          "job_id": 142174103220,
+          "run_id": 46597752831,
+          "job_id": 142471021573,
           "attempt": 1,
+          "artifact_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46597752831/artifacts/15464467122",
+          "artifact_sha256": "3545f9cf85530f11389579c5fcf6e51ce265ca2edde8ac324e6b671f5e6d5aaa",
+          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/supplement-originals.zip",
+          "archive_member": "Windows/carrier-links.json",
           "tutorial_complete": 4,
           "carrier_complete": 4,
           "specialist_complete": 0,
-          "verification": "complete",
-          "carrier_ci_link_command": "unverified",
-          "carrier_ci_last_observed": {
-            "run_id": 46557998115,
-            "job_id": 142337831826,
-            "attempt": 1,
-            "artifact_id": 15445164750
+          "tutorial_and_specialist_producer": {
+            "run_id": 46510958596,
+            "job_id": 142174103220,
+            "attempt": 1
           },
-          "carrier_ci_link_count": 0,
+          "verification": "complete",
+          "carrier_ci_link_command": "passed",
+          "carrier_ci_link_count": 4,
+          "selectors": [
+            "/b3_7h/windows_carrier/links/products/env-std~1release-o0",
+            "/b3_7h/windows_carrier/links/products/env-std~1release-o3",
+            "/b3_7h/windows_carrier/links/products/env-stdlib~1release-o0",
+            "/b3_7h/windows_carrier/links/products/env-stdlib~1release-o3"
+          ],
           "local_carrier_link_count": 4,
           "local_carrier_link_trace": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/g/carrier-replay.zip",
           "local_carrier_link_trace_member": "clang.log",
           "product_map_sha256": [
-            "511ac4b023fc953fdf0cd43db2a6aef808ccf243751da54b6e3a20cf75e334cc",
-            "2017dd2760c9458780809d0494696b9a1a787e566484ae26a0909f70ffff7370",
-            "c8780e0aed5e058653782efdaec301cfea2f8176bbc7b9c24bae64279279dab5",
-            "63211bb49eb19c265fe38735699d5d0697a72e2789689f5691471d104c043656"
+            "355dcbeaa4b0bb90c9af86075750237a5d05395bc2a61fbb258aad17d1f43bc2",
+            "44d0bb72c42658bddfbfca1d265334f5a36916e6104acf1f29a83f645e9a1bc7",
+            "58ef252274ffbe3395d8e9de15b4a805e510bda3dccb70675c30eb594337a2f4",
+            "a37d8c7f3c1d63c30589aaa97ca3595502d7362bf00644ed9281ba665b3697fb"
           ]
+        },
+        {
+          "case_id": "env.usedocs.verified",
+          "status": "unverified",
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/registry-candidate.json",
+          "sha256": "d84f4891652bfbe1c01fa59a00459f5b1367c9807221a99e4e28804cc57bae8f",
+          "tutorial_status": "planned",
+          "candidate_gate_exit": 1,
+          "diagnostic": "A0-DOCS-002"
         }
       ]
     },
@@ -3146,14 +3290,15 @@
       "restrictions": [
         "ability_preflight_timing",
         "dynamic_indirect_binding",
-        "mixed_concurrency_native_unverified"
+        "mixed_concurrency_native_unverified",
+        "registry_usedocs_state"
       ],
       "cases": [
         {
           "case_id": "log.contract",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/registry-review.json",
-          "sha256": "60b77d5dc57611343f5fbf8e31bffed7debd3799eb9673399cff11d48728c3ce",
+          "sha256": "6d939dbea4326f7f35dd7d0f66fbfcda9dd9cdba88e62e148ffb04f9cc4110bf",
           "selector": "/modules/5"
         },
         {
@@ -3192,15 +3337,15 @@
           "case_id": "log.carrier.Windows.vm",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
-          "sha256": "fb0cc600936af2ac13636521be033e6e8811971c308acc95b153027a636e3e50",
+          "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d",
           "platform": "Windows",
           "target": "x86_64-pc-windows-msvc",
           "run_id": 46510958596,
           "job_id": 142174103220,
           "attempt": 1,
+          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Windows-46510958596-1.zip",
           "backend": "vm",
           "count": 2,
-          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Windows-46510958596-1.zip",
           "selectors": [
             "/platforms/Windows/carrier_vm/log-std",
             "/platforms/Windows/carrier_vm/log-stdlib"
@@ -3210,7 +3355,7 @@
           "case_id": "log.performance.Windows.vm",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json",
-          "sha256": "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f",
+          "sha256": "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638",
           "platform": "Windows",
           "target": "x86_64-pc-windows-msvc",
           "backend": "vm",
@@ -3249,26 +3394,29 @@
           "case_id": "log.carrier.Windows.native-o0",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
-          "sha256": "fb0cc600936af2ac13636521be033e6e8811971c308acc95b153027a636e3e50",
+          "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d",
           "platform": "Windows",
           "target": "x86_64-pc-windows-msvc",
-          "run_id": 46510958596,
-          "job_id": 142174103220,
+          "run_id": 46597752831,
+          "job_id": 142471021573,
           "attempt": 1,
+          "artifact_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46597752831/artifacts/15464467122",
+          "artifact_sha256": "3545f9cf85530f11389579c5fcf6e51ce265ca2edde8ac324e6b671f5e6d5aaa",
+          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/supplement-originals.zip",
+          "archive_member": "Windows/carrier-links.json",
           "backend": "native-o0",
           "count": 2,
           "optimization": 0,
-          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Windows-46510958596-1.zip",
           "selectors": [
-            "/platforms/Windows/carrier_products/log-std~1fixed-o0",
-            "/platforms/Windows/carrier_products/log-stdlib~1fixed-o0"
+            "/b3_7h/windows_carrier/links/products/log-std~1fixed-o0",
+            "/b3_7h/windows_carrier/links/products/log-stdlib~1fixed-o0"
           ]
         },
         {
           "case_id": "log.performance.Windows.native-o0",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json",
-          "sha256": "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f",
+          "sha256": "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638",
           "platform": "Windows",
           "target": "x86_64-pc-windows-msvc",
           "backend": "native-o0",
@@ -3308,26 +3456,29 @@
           "case_id": "log.carrier.Windows.native-o3",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
-          "sha256": "fb0cc600936af2ac13636521be033e6e8811971c308acc95b153027a636e3e50",
+          "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d",
           "platform": "Windows",
           "target": "x86_64-pc-windows-msvc",
-          "run_id": 46510958596,
-          "job_id": 142174103220,
+          "run_id": 46597752831,
+          "job_id": 142471021573,
           "attempt": 1,
+          "artifact_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46597752831/artifacts/15464467122",
+          "artifact_sha256": "3545f9cf85530f11389579c5fcf6e51ce265ca2edde8ac324e6b671f5e6d5aaa",
+          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/supplement-originals.zip",
+          "archive_member": "Windows/carrier-links.json",
           "backend": "native-o3",
           "count": 2,
           "optimization": 3,
-          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Windows-46510958596-1.zip",
           "selectors": [
-            "/platforms/Windows/carrier_products/log-std~1fixed-o3",
-            "/platforms/Windows/carrier_products/log-stdlib~1fixed-o3"
+            "/b3_7h/windows_carrier/links/products/log-std~1fixed-o3",
+            "/b3_7h/windows_carrier/links/products/log-stdlib~1fixed-o3"
           ]
         },
         {
           "case_id": "log.performance.Windows.native-o3",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json",
-          "sha256": "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f",
+          "sha256": "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638",
           "platform": "Windows",
           "target": "x86_64-pc-windows-msvc",
           "backend": "native-o3",
@@ -3376,15 +3527,15 @@
           "case_id": "log.carrier.Linux.vm",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
-          "sha256": "fb0cc600936af2ac13636521be033e6e8811971c308acc95b153027a636e3e50",
+          "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d",
           "platform": "Linux",
           "target": "x86_64-unknown-linux-gnu",
           "run_id": 46510958596,
           "job_id": 142174103010,
           "attempt": 1,
+          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Linux-46510958596-1.zip",
           "backend": "vm",
           "count": 2,
-          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Linux-46510958596-1.zip",
           "selectors": [
             "/platforms/Linux/carrier_vm/log-stdlib",
             "/platforms/Linux/carrier_vm/log-std"
@@ -3394,7 +3545,7 @@
           "case_id": "log.performance.Linux.vm",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json",
-          "sha256": "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f",
+          "sha256": "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638",
           "platform": "Linux",
           "target": "x86_64-unknown-linux-gnu",
           "backend": "vm",
@@ -3433,16 +3584,16 @@
           "case_id": "log.carrier.Linux.native-o0",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
-          "sha256": "fb0cc600936af2ac13636521be033e6e8811971c308acc95b153027a636e3e50",
+          "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d",
           "platform": "Linux",
           "target": "x86_64-unknown-linux-gnu",
           "run_id": 46510958596,
           "job_id": 142174103010,
           "attempt": 1,
+          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Linux-46510958596-1.zip",
           "backend": "native-o0",
           "count": 2,
           "optimization": 0,
-          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Linux-46510958596-1.zip",
           "selectors": [
             "/platforms/Linux/carrier_products/log-stdlib~1fixed-o0",
             "/platforms/Linux/carrier_products/log-std~1fixed-o0"
@@ -3452,7 +3603,7 @@
           "case_id": "log.performance.Linux.native-o0",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json",
-          "sha256": "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f",
+          "sha256": "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638",
           "platform": "Linux",
           "target": "x86_64-unknown-linux-gnu",
           "backend": "native-o0",
@@ -3492,16 +3643,16 @@
           "case_id": "log.carrier.Linux.native-o3",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
-          "sha256": "fb0cc600936af2ac13636521be033e6e8811971c308acc95b153027a636e3e50",
+          "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d",
           "platform": "Linux",
           "target": "x86_64-unknown-linux-gnu",
           "run_id": 46510958596,
           "job_id": 142174103010,
           "attempt": 1,
+          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Linux-46510958596-1.zip",
           "backend": "native-o3",
           "count": 2,
           "optimization": 3,
-          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Linux-46510958596-1.zip",
           "selectors": [
             "/platforms/Linux/carrier_products/log-stdlib~1fixed-o3",
             "/platforms/Linux/carrier_products/log-std~1fixed-o3"
@@ -3511,7 +3662,7 @@
           "case_id": "log.performance.Linux.native-o3",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json",
-          "sha256": "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f",
+          "sha256": "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638",
           "platform": "Linux",
           "target": "x86_64-unknown-linux-gnu",
           "backend": "native-o3",
@@ -3526,22 +3677,26 @@
         },
         {
           "case_id": "log.resources.macOS",
-          "status": "partial",
-          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/jobs/142198034737.log",
-          "sha256": "9b9f74127cce73272d61fd08818bf8ce22b4272333bb653651f31aceb0ae5b9f",
+          "status": "passed",
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
+          "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d",
           "platform": "macOS",
           "target": "aarch64-apple-darwin",
-          "run_id": 46510958596,
-          "job_id": 142198034737,
-          "attempt": 2,
-          "count": 10,
+          "run_id": 46597752831,
+          "job_id": 142471021494,
+          "attempt": 1,
+          "artifact_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46597752831/artifacts/15463579272",
+          "artifact_sha256": "d9d064733d7e4eb7d72d8f57b4b56ffd45a31f38e90772e8e4941deca0c76b94",
+          "count": 13,
           "requested_count": 13,
-          "missing_exact_names": [
+          "selector": "/b3_7h/macos_resources/required/log",
+          "archive_member": "macOS/resources.json",
+          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/supplement-originals.zip",
+          "previously_missing": [
             "child_writes_use_one_run_quota_and_capture_even_with_one_debug_event",
             "driver_control_uses_cancellation_before_an_expired_run",
             "table_drop_uses_the_same_log_output_and_catch_finally_keep_release_order"
           ],
-          "supplement_status": "pending_ci",
           "platform_ignored": {}
         },
         {
@@ -3570,15 +3725,15 @@
           "case_id": "log.carrier.macOS.vm",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
-          "sha256": "fb0cc600936af2ac13636521be033e6e8811971c308acc95b153027a636e3e50",
+          "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d",
           "platform": "macOS",
           "target": "aarch64-apple-darwin",
           "run_id": 46510958596,
           "job_id": 142198034737,
           "attempt": 2,
+          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-macOS-46510958596-2.zip",
           "backend": "vm",
           "count": 2,
-          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-macOS-46510958596-2.zip",
           "selectors": [
             "/platforms/macOS/carrier_vm/log-stdlib",
             "/platforms/macOS/carrier_vm/log-std"
@@ -3588,7 +3743,7 @@
           "case_id": "log.performance.macOS.vm",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json",
-          "sha256": "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f",
+          "sha256": "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638",
           "platform": "macOS",
           "target": "aarch64-apple-darwin",
           "backend": "vm",
@@ -3627,16 +3782,16 @@
           "case_id": "log.carrier.macOS.native-o0",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
-          "sha256": "fb0cc600936af2ac13636521be033e6e8811971c308acc95b153027a636e3e50",
+          "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d",
           "platform": "macOS",
           "target": "aarch64-apple-darwin",
           "run_id": 46510958596,
           "job_id": 142198034737,
           "attempt": 2,
+          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-macOS-46510958596-2.zip",
           "backend": "native-o0",
           "count": 2,
           "optimization": 0,
-          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-macOS-46510958596-2.zip",
           "selectors": [
             "/platforms/macOS/carrier_products/log-stdlib~1fixed-o0",
             "/platforms/macOS/carrier_products/log-std~1fixed-o0"
@@ -3646,7 +3801,7 @@
           "case_id": "log.performance.macOS.native-o0",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json",
-          "sha256": "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f",
+          "sha256": "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638",
           "platform": "macOS",
           "target": "aarch64-apple-darwin",
           "backend": "native-o0",
@@ -3686,16 +3841,16 @@
           "case_id": "log.carrier.macOS.native-o3",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
-          "sha256": "fb0cc600936af2ac13636521be033e6e8811971c308acc95b153027a636e3e50",
+          "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d",
           "platform": "macOS",
           "target": "aarch64-apple-darwin",
           "run_id": 46510958596,
           "job_id": 142198034737,
           "attempt": 2,
+          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-macOS-46510958596-2.zip",
           "backend": "native-o3",
           "count": 2,
           "optimization": 3,
-          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-macOS-46510958596-2.zip",
           "selectors": [
             "/platforms/macOS/carrier_products/log-stdlib~1fixed-o3",
             "/platforms/macOS/carrier_products/log-std~1fixed-o3"
@@ -3705,7 +3860,7 @@
           "case_id": "log.performance.macOS.native-o3",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json",
-          "sha256": "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f",
+          "sha256": "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638",
           "platform": "macOS",
           "target": "aarch64-apple-darwin",
           "backend": "native-o3",
@@ -3720,35 +3875,53 @@
         },
         {
           "case_id": "log.coff.Windows",
-          "status": "partial",
+          "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
-          "sha256": "fb0cc600936af2ac13636521be033e6e8811971c308acc95b153027a636e3e50",
+          "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d",
           "platform": "Windows",
           "target": "x86_64-pc-windows-msvc",
-          "run_id": 46510958596,
-          "job_id": 142174103220,
+          "run_id": 46597752831,
+          "job_id": 142471021573,
           "attempt": 1,
+          "artifact_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46597752831/artifacts/15464467122",
+          "artifact_sha256": "3545f9cf85530f11389579c5fcf6e51ce265ca2edde8ac324e6b671f5e6d5aaa",
+          "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/supplement-originals.zip",
+          "archive_member": "Windows/carrier-links.json",
           "tutorial_complete": 4,
           "carrier_complete": 4,
           "specialist_complete": 12,
-          "verification": "complete",
-          "carrier_ci_link_command": "unverified",
-          "carrier_ci_last_observed": {
-            "run_id": 46557998115,
-            "job_id": 142337831826,
-            "attempt": 1,
-            "artifact_id": 15445164750
+          "tutorial_and_specialist_producer": {
+            "run_id": 46510958596,
+            "job_id": 142174103220,
+            "attempt": 1
           },
-          "carrier_ci_link_count": 0,
+          "verification": "complete",
+          "carrier_ci_link_command": "passed",
+          "carrier_ci_link_count": 4,
+          "selectors": [
+            "/b3_7h/windows_carrier/links/products/log-std~1fixed-o0",
+            "/b3_7h/windows_carrier/links/products/log-std~1fixed-o3",
+            "/b3_7h/windows_carrier/links/products/log-stdlib~1fixed-o0",
+            "/b3_7h/windows_carrier/links/products/log-stdlib~1fixed-o3"
+          ],
           "local_carrier_link_count": 4,
           "local_carrier_link_trace": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/g/carrier-replay.zip",
           "local_carrier_link_trace_member": "clang.log",
           "product_map_sha256": [
-            "386104f93d6c7ede4546c8846c93b9cf9981f74d8eedba1bb12324f83ff89657",
-            "603a0d3a3274ba5e2b75b1502a20ab009cc4b533ee070b46227eee60b031a33b",
-            "44c428697b42049c3595b5e6db69963554fd61afed1003f0f16e8c0109942c0e",
-            "ddc7dab9d56a3d1a89c4d0cf58268531912b01d900d71871d480831634b5576e"
+            "f7d0cf9be4f8cb63800e3c04e7d75ae16b9b17f922d8dc37a07a5c53286b229a",
+            "8f5a658d58322bef6271ba078d042baa4cca9a0337ed2eb99e681a49a9faaf0c",
+            "f506fdf591d1d1eea6c3b56b405d9be7c13449c8aefead14cd54f86fd66e8a92",
+            "948a82de865efcd2b97b9d96720236f212d5948e05494838e1e03ca8576a1c2d"
           ]
+        },
+        {
+          "case_id": "log.usedocs.verified",
+          "status": "unverified",
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/registry-candidate.json",
+          "sha256": "d84f4891652bfbe1c01fa59a00459f5b1367c9807221a99e4e28804cc57bae8f",
+          "tutorial_status": "planned",
+          "candidate_gate_exit": 1,
+          "diagnostic": "A0-DOCS-002"
         }
       ]
     }
@@ -3830,6 +4003,31 @@
         "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
       ],
       "replay_command": "cargo +1.96.0 test --locked --manifest-path core/rust/Cargo.toml -p xiao-driver --test 20o_b3_carrier -- carrier_native_matches_vm --ignored --exact --nocapture"
+    },
+    {
+      "id": "registry_usedocs_state",
+      "status": "restricted",
+      "scope": "六模块登记升级门禁",
+      "observation": "六份正式教程仍为 planned，单改六条 registry 状态触发六条 A0-DOCS-002。",
+      "missing": "六模块正式教程的 verified 状态及对应状态候选的 UseDocs 检查通过",
+      "owner": "调度中枢与正式教程所有者",
+      "decision": "按实际 planned 快照交接，待登记与教程状态可在同一候选核验后复判。",
+      "modules": [
+        "stdlib.log",
+        "stdlib.env",
+        "stdlib.fs",
+        "stdlib.args",
+        "stdlib.cli",
+        "stdlib.time"
+      ],
+      "attempts": [
+        "B3-7H 在内存中试升六条 registry 状态，UseDocs 检查退出 1"
+      ],
+      "evidence_paths": [
+        "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/registry-candidate.json",
+        "tools/repo-check/src/docs.ts"
+      ],
+      "replay_command": "python -B -X utf8 docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/audit-d.py --verify"
     }
   ],
   "closed_restrictions": [
@@ -3837,7 +4035,7 @@
       "case_id": "macos_performance_time",
       "status": "closed",
       "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json",
-      "sha256": "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f",
+      "sha256": "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638",
       "module": "stdlib.time",
       "selector": "/modules/time/macOS",
       "run_id": 46557998115,
@@ -3849,7 +4047,7 @@
       "case_id": "macos_performance_args",
       "status": "closed",
       "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json",
-      "sha256": "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f",
+      "sha256": "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638",
       "module": "stdlib.args",
       "selector": "/modules/args/macOS",
       "run_id": 46557998115,
@@ -3861,7 +4059,7 @@
       "case_id": "macos_performance_cli",
       "status": "closed",
       "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json",
-      "sha256": "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f",
+      "sha256": "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638",
       "module": "stdlib.cli",
       "selector": "/modules/cli/macOS",
       "run_id": 46557998115,
@@ -3873,13 +4071,418 @@
       "case_id": "macos_performance_fs",
       "status": "closed",
       "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json",
-      "sha256": "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f",
+      "sha256": "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638",
       "module": "stdlib.fs",
       "selector": "/modules/fs/macOS",
       "run_id": 46557998115,
       "attempt": 1,
       "job_id": 142337831618,
       "batches": 150
+    },
+    {
+      "case_id": "macos_resources_time",
+      "status": "closed",
+      "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
+      "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d",
+      "platform": "macOS",
+      "target": "aarch64-apple-darwin",
+      "run_id": 46597752831,
+      "job_id": 142471021494,
+      "attempt": 1,
+      "artifact_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46597752831/artifacts/15463579272",
+      "artifact_sha256": "d9d064733d7e4eb7d72d8f57b4b56ffd45a31f38e90772e8e4941deca0c76b94",
+      "count": 6,
+      "requested_count": 6,
+      "selector": "/b3_7h/macos_resources/required/time",
+      "archive_member": "macOS/resources.json",
+      "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/supplement-originals.zip",
+      "previously_missing": [
+        "time_driver_control_interrupts_a_long_sleep",
+        "time_vm_errors_and_child_clock_follow_the_frozen_contract"
+      ],
+      "platform_ignored": {},
+      "module": "stdlib.time"
+    },
+    {
+      "case_id": "windows_carrier_links_time",
+      "status": "closed",
+      "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
+      "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d",
+      "platform": "Windows",
+      "target": "x86_64-pc-windows-msvc",
+      "run_id": 46597752831,
+      "job_id": 142471021573,
+      "attempt": 1,
+      "artifact_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46597752831/artifacts/15464467122",
+      "artifact_sha256": "3545f9cf85530f11389579c5fcf6e51ce265ca2edde8ac324e6b671f5e6d5aaa",
+      "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/supplement-originals.zip",
+      "archive_member": "Windows/carrier-links.json",
+      "tutorial_complete": 6,
+      "carrier_complete": 4,
+      "specialist_complete": 0,
+      "tutorial_and_specialist_producer": {
+        "run_id": 46510958596,
+        "job_id": 142174103220,
+        "attempt": 1
+      },
+      "verification": "complete",
+      "carrier_ci_link_command": "passed",
+      "carrier_ci_link_count": 4,
+      "selectors": [
+        "/b3_7h/windows_carrier/links/products/time-std~1fixed-o0",
+        "/b3_7h/windows_carrier/links/products/time-std~1fixed-o3",
+        "/b3_7h/windows_carrier/links/products/time-stdlib~1fixed-o0",
+        "/b3_7h/windows_carrier/links/products/time-stdlib~1fixed-o3"
+      ],
+      "local_carrier_link_count": 4,
+      "local_carrier_link_trace": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/g/carrier-replay.zip",
+      "local_carrier_link_trace_member": "clang.log",
+      "product_map_sha256": [
+        "fa23ed745b1389aa0de125b78a661a4942bf752f8e4a7cdf837a085963b6fa19",
+        "3655e6db59d0659f470d18e54b5a723218a9923b1175f98e0e9ea50ee4ce0bc1",
+        "27183f1ac6fb0e45de385c03e1cafbedefffe0e09423ef118dcc619b055bd672",
+        "deced56a9278c455156e223d9934e9c8f2ddb41bb1e5df30576d8e94fa310f41"
+      ],
+      "module": "stdlib.time"
+    },
+    {
+      "case_id": "macos_resources_args",
+      "status": "closed",
+      "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
+      "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d",
+      "platform": "macOS",
+      "target": "aarch64-apple-darwin",
+      "run_id": 46597752831,
+      "job_id": 142471021494,
+      "attempt": 1,
+      "artifact_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46597752831/artifacts/15463579272",
+      "artifact_sha256": "d9d064733d7e4eb7d72d8f57b4b56ffd45a31f38e90772e8e4941deca0c76b94",
+      "count": 9,
+      "requested_count": 9,
+      "selector": "/b3_7h/macos_resources/required/args",
+      "archive_member": "macOS/resources.json",
+      "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/supplement-originals.zip",
+      "previously_missing": [
+        "args_snapshot_is_shared_with_children_and_scoped_to_one_run",
+        "native::args_cli_matches_native_goldens_and_boundaries",
+        "protocol_rejects_invalid_and_oversized_arguments_without_echoing_them",
+        "protocol_replays_frozen_args_from_all_three_entries"
+      ],
+      "platform_ignored": {},
+      "module": "stdlib.args"
+    },
+    {
+      "case_id": "windows_carrier_links_args",
+      "status": "closed",
+      "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
+      "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d",
+      "platform": "Windows",
+      "target": "x86_64-pc-windows-msvc",
+      "run_id": 46597752831,
+      "job_id": 142471021573,
+      "attempt": 1,
+      "artifact_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46597752831/artifacts/15464467122",
+      "artifact_sha256": "3545f9cf85530f11389579c5fcf6e51ce265ca2edde8ac324e6b671f5e6d5aaa",
+      "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/supplement-originals.zip",
+      "archive_member": "Windows/carrier-links.json",
+      "tutorial_complete": 4,
+      "carrier_complete": 4,
+      "specialist_complete": 0,
+      "tutorial_and_specialist_producer": {
+        "run_id": 46510958596,
+        "job_id": 142174103220,
+        "attempt": 1
+      },
+      "verification": "complete",
+      "carrier_ci_link_command": "passed",
+      "carrier_ci_link_count": 4,
+      "selectors": [
+        "/b3_7h/windows_carrier/links/products/args-std~1release-o0",
+        "/b3_7h/windows_carrier/links/products/args-std~1release-o3",
+        "/b3_7h/windows_carrier/links/products/args-stdlib~1release-o0",
+        "/b3_7h/windows_carrier/links/products/args-stdlib~1release-o3"
+      ],
+      "local_carrier_link_count": 4,
+      "local_carrier_link_trace": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/g/carrier-replay.zip",
+      "local_carrier_link_trace_member": "clang.log",
+      "product_map_sha256": [
+        "946c804b22e91b6cbf1669e693017050e1e8737107dd04353be44f736488895f",
+        "0a52f250c1734bf6a11ef3bd34aaac47ac50119eedae81854c9764a0c86f9007",
+        "e3b95e112150666e98c3d385d5b5c2f813759ccdbd37488f8468d9cbcd2919af",
+        "9c884010874683e4510063040d6fbfde33604f953b1c11d62f7aa594a794f62d"
+      ],
+      "module": "stdlib.args"
+    },
+    {
+      "case_id": "macos_resources_cli",
+      "status": "closed",
+      "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
+      "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d",
+      "platform": "macOS",
+      "target": "aarch64-apple-darwin",
+      "run_id": 46597752831,
+      "job_id": 142471021494,
+      "attempt": 1,
+      "artifact_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46597752831/artifacts/15463579272",
+      "artifact_sha256": "d9d064733d7e4eb7d72d8f57b4b56ffd45a31f38e90772e8e4941deca0c76b94",
+      "count": 4,
+      "requested_count": 4,
+      "selector": "/b3_7h/macos_resources/required/cli",
+      "archive_member": "macOS/resources.json",
+      "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/supplement-originals.zip",
+      "previously_missing": [
+        "cli_checks_static_and_dynamic_argument_types",
+        "cli_limits_count_and_utf8_bytes_before_grouping",
+        "cli_returns_two_fresh_groups_and_keeps_nul",
+        "native::args_cli_matches_native_goldens_and_boundaries"
+      ],
+      "platform_ignored": {},
+      "module": "stdlib.cli"
+    },
+    {
+      "case_id": "windows_carrier_links_cli",
+      "status": "closed",
+      "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
+      "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d",
+      "platform": "Windows",
+      "target": "x86_64-pc-windows-msvc",
+      "run_id": 46597752831,
+      "job_id": 142471021573,
+      "attempt": 1,
+      "artifact_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46597752831/artifacts/15464467122",
+      "artifact_sha256": "3545f9cf85530f11389579c5fcf6e51ce265ca2edde8ac324e6b671f5e6d5aaa",
+      "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/supplement-originals.zip",
+      "archive_member": "Windows/carrier-links.json",
+      "tutorial_complete": 4,
+      "carrier_complete": 4,
+      "specialist_complete": 0,
+      "tutorial_and_specialist_producer": {
+        "run_id": 46510958596,
+        "job_id": 142174103220,
+        "attempt": 1
+      },
+      "verification": "complete",
+      "carrier_ci_link_command": "passed",
+      "carrier_ci_link_count": 4,
+      "selectors": [
+        "/b3_7h/windows_carrier/links/products/cli-std~1release-o0",
+        "/b3_7h/windows_carrier/links/products/cli-std~1release-o3",
+        "/b3_7h/windows_carrier/links/products/cli-stdlib~1release-o0",
+        "/b3_7h/windows_carrier/links/products/cli-stdlib~1release-o3"
+      ],
+      "local_carrier_link_count": 4,
+      "local_carrier_link_trace": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/g/carrier-replay.zip",
+      "local_carrier_link_trace_member": "clang.log",
+      "product_map_sha256": [
+        "9c66ac788a168520f618a4a094fa16ef3286a4cdb317ce1746bf8f3ac2d9331b",
+        "acc3de1e640c3349f7c9faddfd78709d3e4c49d4f882b42f6bb242beacdf1272",
+        "138cdcfd073a4ae34c96899f6562d3fd0dc66aa949181e6041bf592535a4e6e5",
+        "643534c9d1e49dc85a1a73a27d31dd5d1105bb500bb98c7ba01cc9266fcaa3c0"
+      ],
+      "module": "stdlib.cli"
+    },
+    {
+      "case_id": "macos_resources_fs",
+      "status": "closed",
+      "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
+      "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d",
+      "platform": "macOS",
+      "target": "aarch64-apple-darwin",
+      "run_id": 46597752831,
+      "job_id": 142471021494,
+      "attempt": 1,
+      "artifact_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46597752831/artifacts/15463579272",
+      "artifact_sha256": "d9d064733d7e4eb7d72d8f57b4b56ffd45a31f38e90772e8e4941deca0c76b94",
+      "count": 7,
+      "requested_count": 7,
+      "selector": "/b3_7h/macos_resources/required/fs",
+      "archive_member": "macOS/resources.json",
+      "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/supplement-originals.zip",
+      "previously_missing": [
+        "fs_permission_and_validation_precede_host_access"
+      ],
+      "platform_ignored": {
+        "filesystem::tests::fs_rename_refuses_cross_volume_copy": "用例使用 Linux 的 /dev/shm 作为第二个文件系统",
+        "filesystem::tests::fs_windows_long_paths_allow_atomic_no_replace": "用例使用 Windows 长路径与目录项提交接口"
+      },
+      "module": "stdlib.fs"
+    },
+    {
+      "case_id": "windows_carrier_links_fs",
+      "status": "closed",
+      "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
+      "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d",
+      "platform": "Windows",
+      "target": "x86_64-pc-windows-msvc",
+      "run_id": 46597752831,
+      "job_id": 142471021573,
+      "attempt": 1,
+      "artifact_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46597752831/artifacts/15464467122",
+      "artifact_sha256": "3545f9cf85530f11389579c5fcf6e51ce265ca2edde8ac324e6b671f5e6d5aaa",
+      "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/supplement-originals.zip",
+      "archive_member": "Windows/carrier-links.json",
+      "tutorial_complete": 4,
+      "carrier_complete": 4,
+      "specialist_complete": 0,
+      "tutorial_and_specialist_producer": {
+        "run_id": 46510958596,
+        "job_id": 142174103220,
+        "attempt": 1
+      },
+      "verification": "complete",
+      "carrier_ci_link_command": "passed",
+      "carrier_ci_link_count": 4,
+      "selectors": [
+        "/b3_7h/windows_carrier/links/products/fs-std~1release-o0",
+        "/b3_7h/windows_carrier/links/products/fs-std~1release-o3",
+        "/b3_7h/windows_carrier/links/products/fs-stdlib~1release-o0",
+        "/b3_7h/windows_carrier/links/products/fs-stdlib~1release-o3"
+      ],
+      "local_carrier_link_count": 4,
+      "local_carrier_link_trace": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/g/carrier-replay.zip",
+      "local_carrier_link_trace_member": "clang.log",
+      "product_map_sha256": [
+        "cf8a1f2420f88d5de23d4894b2546a683d364c1ed5ade0762e3dc43dcdbc48b0",
+        "e6c514864e3eba852dec34805b333a86fc3ebe779ade2cee77a89690a4ce4f15",
+        "5364123a6c0720163eaf0596add42641ccbe758474c978456752968e00f65bf3",
+        "c949dd7459949ae90f4f5d09850878b9969d69988a73a337252aae766f987ce5"
+      ],
+      "module": "stdlib.fs"
+    },
+    {
+      "case_id": "macos_resources_env",
+      "status": "closed",
+      "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
+      "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d",
+      "platform": "macOS",
+      "target": "aarch64-apple-darwin",
+      "run_id": 46597752831,
+      "job_id": 142471021494,
+      "attempt": 1,
+      "artifact_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46597752831/artifacts/15463579272",
+      "artifact_sha256": "d9d064733d7e4eb7d72d8f57b4b56ffd45a31f38e90772e8e4941deca0c76b94",
+      "count": 15,
+      "requested_count": 15,
+      "selector": "/b3_7h/macos_resources/required/env",
+      "archive_member": "macOS/resources.json",
+      "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/supplement-originals.zip",
+      "previously_missing": [
+        "cli_process_captures_only_authorized_omitted_environment",
+        "vm_environment_errors_and_byte_limits",
+        "vm_environment_is_shared_with_workers_and_uses_run_control",
+        "vm_snapshots_are_distinct_and_invalid_input_is_rejected_before_execution"
+      ],
+      "platform_ignored": {},
+      "module": "stdlib.env"
+    },
+    {
+      "case_id": "windows_carrier_links_env",
+      "status": "closed",
+      "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
+      "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d",
+      "platform": "Windows",
+      "target": "x86_64-pc-windows-msvc",
+      "run_id": 46597752831,
+      "job_id": 142471021573,
+      "attempt": 1,
+      "artifact_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46597752831/artifacts/15464467122",
+      "artifact_sha256": "3545f9cf85530f11389579c5fcf6e51ce265ca2edde8ac324e6b671f5e6d5aaa",
+      "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/supplement-originals.zip",
+      "archive_member": "Windows/carrier-links.json",
+      "tutorial_complete": 4,
+      "carrier_complete": 4,
+      "specialist_complete": 0,
+      "tutorial_and_specialist_producer": {
+        "run_id": 46510958596,
+        "job_id": 142174103220,
+        "attempt": 1
+      },
+      "verification": "complete",
+      "carrier_ci_link_command": "passed",
+      "carrier_ci_link_count": 4,
+      "selectors": [
+        "/b3_7h/windows_carrier/links/products/env-std~1release-o0",
+        "/b3_7h/windows_carrier/links/products/env-std~1release-o3",
+        "/b3_7h/windows_carrier/links/products/env-stdlib~1release-o0",
+        "/b3_7h/windows_carrier/links/products/env-stdlib~1release-o3"
+      ],
+      "local_carrier_link_count": 4,
+      "local_carrier_link_trace": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/g/carrier-replay.zip",
+      "local_carrier_link_trace_member": "clang.log",
+      "product_map_sha256": [
+        "355dcbeaa4b0bb90c9af86075750237a5d05395bc2a61fbb258aad17d1f43bc2",
+        "44d0bb72c42658bddfbfca1d265334f5a36916e6104acf1f29a83f645e9a1bc7",
+        "58ef252274ffbe3395d8e9de15b4a805e510bda3dccb70675c30eb594337a2f4",
+        "a37d8c7f3c1d63c30589aaa97ca3595502d7362bf00644ed9281ba665b3697fb"
+      ],
+      "module": "stdlib.env"
+    },
+    {
+      "case_id": "macos_resources_log",
+      "status": "closed",
+      "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
+      "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d",
+      "platform": "macOS",
+      "target": "aarch64-apple-darwin",
+      "run_id": 46597752831,
+      "job_id": 142471021494,
+      "attempt": 1,
+      "artifact_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46597752831/artifacts/15463579272",
+      "artifact_sha256": "d9d064733d7e4eb7d72d8f57b4b56ffd45a31f38e90772e8e4941deca0c76b94",
+      "count": 13,
+      "requested_count": 13,
+      "selector": "/b3_7h/macos_resources/required/log",
+      "archive_member": "macOS/resources.json",
+      "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/supplement-originals.zip",
+      "previously_missing": [
+        "child_writes_use_one_run_quota_and_capture_even_with_one_debug_event",
+        "driver_control_uses_cancellation_before_an_expired_run",
+        "table_drop_uses_the_same_log_output_and_catch_finally_keep_release_order"
+      ],
+      "platform_ignored": {},
+      "module": "stdlib.log"
+    },
+    {
+      "case_id": "windows_carrier_links_log",
+      "status": "closed",
+      "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
+      "sha256": "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d",
+      "platform": "Windows",
+      "target": "x86_64-pc-windows-msvc",
+      "run_id": 46597752831,
+      "job_id": 142471021573,
+      "attempt": 1,
+      "artifact_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46597752831/artifacts/15464467122",
+      "artifact_sha256": "3545f9cf85530f11389579c5fcf6e51ce265ca2edde8ac324e6b671f5e6d5aaa",
+      "raw_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/supplement-originals.zip",
+      "archive_member": "Windows/carrier-links.json",
+      "tutorial_complete": 4,
+      "carrier_complete": 4,
+      "specialist_complete": 12,
+      "tutorial_and_specialist_producer": {
+        "run_id": 46510958596,
+        "job_id": 142174103220,
+        "attempt": 1
+      },
+      "verification": "complete",
+      "carrier_ci_link_command": "passed",
+      "carrier_ci_link_count": 4,
+      "selectors": [
+        "/b3_7h/windows_carrier/links/products/log-std~1fixed-o0",
+        "/b3_7h/windows_carrier/links/products/log-std~1fixed-o3",
+        "/b3_7h/windows_carrier/links/products/log-stdlib~1fixed-o0",
+        "/b3_7h/windows_carrier/links/products/log-stdlib~1fixed-o3"
+      ],
+      "local_carrier_link_count": 4,
+      "local_carrier_link_trace": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/g/carrier-replay.zip",
+      "local_carrier_link_trace_member": "clang.log",
+      "product_map_sha256": [
+        "f7d0cf9be4f8cb63800e3c04e7d75ae16b9b17f922d8dc37a07a5c53286b229a",
+        "8f5a658d58322bef6271ba078d042baa4cca9a0337ed2eb99e681a49a9faaf0c",
+        "f506fdf591d1d1eea6c3b56b405d9be7c13449c8aefead14cd54f86fd66e8a92",
+        "948a82de865efcd2b97b9d96720236f212d5948e05494838e1e03ca8576a1c2d"
+      ],
+      "module": "stdlib.log"
     }
   ],
   "performance_totals": {
@@ -3967,10 +4570,329 @@
     "name": "Xiao maintenance regression",
     "run_attempt": 1
   },
+  "supplement_ci": {
+    "id": 46597752831,
+    "run_attempt": 1,
+    "head_sha": "1bc177fb86beacb3d440ba4b28079c229764c64a",
+    "path": ".github/workflows/maintenance-regression.yml",
+    "html_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46597752831",
+    "conclusion": "success",
+    "successful_jobs": 6
+  },
   "supplement": {
     "macos_resources": {
-      "status": "pending_ci",
+      "run_id": 46597752831,
+      "job_id": 142471021494,
+      "attempt": 1,
+      "commit": "1bc177fb86beacb3d440ba4b28079c229764c64a",
+      "artifact_id": 15463579272,
+      "artifact": {
+        "file": "b3-7g-resources-macOS-46597752831-1.zip",
+        "bytes": 7935788,
+        "sha256": "d9d064733d7e4eb7d72d8f57b4b56ffd45a31f38e90772e8e4941deca0c76b94"
+      },
+      "artifact_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46597752831/artifacts/15463579272",
+      "status": "passed",
       "target": "aarch64-apple-darwin",
+      "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: aarch64-apple-darwin\nrelease: 1.96.0\nLLVM version: 22.1.2\n",
+      "archive_member": "macOS/resources.json",
+      "proof_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/supplement-originals.zip",
+      "fixture": {
+        "archive_path": "docs/DevDocs/assets/20o-b3/entry-20261124-b3-1/macos.zip",
+        "archive": {
+          "path": "/Users/runner/work/Xiao/Xiao/docs/DevDocs/assets/20o-b3/entry-20261124-b3-1/macos.zip",
+          "bytes": 3432065,
+          "sha256": "015ee0df5eb6197055bf1d7e7565ac9c8aa46fd2d5e7ca5f89b3361e80551fc6"
+        },
+        "member": "temp/xiao-b3-1-tutorial-4062/std-o0/tutorial",
+        "file": {
+          "path": "/Users/runner/work/_temp/b3-7g-resources-46597752831-1/b3-1-g23",
+          "bytes": 1567304,
+          "sha256": "b24945763e89216d4176ed8f3918775f16da7a5e876b139558082afb20b38fee"
+        }
+      },
+      "suites": {
+        "runtime": {
+          "exit": 0,
+          "counts": {
+            "passed": 321,
+            "failed": 0,
+            "ignored": 1
+          },
+          "command": {
+            "archive_member": "macOS/runtime/command.json",
+            "bytes": 695,
+            "sha256": "85084f94d83bc82ece4d1a8709e0650a832483a4039f235565fb658cbbc31b28"
+          },
+          "stdout": {
+            "archive_member": "macOS/runtime/stdout.log",
+            "bytes": 183212,
+            "sha256": "56e0c4d9f82ceeab91052df16e002206d30e62576b9235ff391b94419fe71aba"
+          },
+          "stderr": {
+            "archive_member": "macOS/runtime/stderr.log",
+            "bytes": 953,
+            "sha256": "760f14022f93c034c24bc9bb3344159734168208744879404fa166218a97e50f"
+          }
+        },
+        "20o_b3_time_tutorial": {
+          "exit": 0,
+          "counts": {
+            "passed": 4,
+            "failed": 0,
+            "ignored": 0
+          },
+          "command": {
+            "archive_member": "macOS/20o_b3_time_tutorial/command.json",
+            "bytes": 746,
+            "sha256": "5120da26760fa8878db6b9b575ec8e040740e5da5db63c5f9911e0ff94716e08"
+          },
+          "stdout": {
+            "archive_member": "macOS/20o_b3_time_tutorial/stdout.log",
+            "bytes": 703,
+            "sha256": "66ff0ca7bc8fca4b0a60dc574d9492c58992b2042b3a618da44834dc9ff37808"
+          },
+          "stderr": {
+            "archive_member": "macOS/20o_b3_time_tutorial/stderr.log",
+            "bytes": 228,
+            "sha256": "dd12fae32f8f0187d910aee5cd7d606d00a553562d31043de2f509815d31e77e"
+          }
+        },
+        "20o_b3_args_cli": {
+          "exit": 0,
+          "counts": {
+            "passed": 7,
+            "failed": 0,
+            "ignored": 1
+          },
+          "command": {
+            "archive_member": "macOS/20o_b3_args_cli/command.json",
+            "bytes": 778,
+            "sha256": "858d6a8d8a862184f4a000320c30751965535ffd05434cc1f959be4e4a611826"
+          },
+          "stdout": {
+            "archive_member": "macOS/20o_b3_args_cli/stdout.log",
+            "bytes": 1335,
+            "sha256": "c28f964b23cf530a12307d603ac3090b5a7a124fd435fa5f9e8f4136a95023dc"
+          },
+          "stderr": {
+            "archive_member": "macOS/20o_b3_args_cli/stderr.log",
+            "bytes": 310,
+            "sha256": "aa88309157655c4fcadcb0da56ffc8d42d4f407cdfe2db6a0550051f96096f6b"
+          }
+        },
+        "20o_b3_fs_tutorial": {
+          "exit": 0,
+          "counts": {
+            "passed": 2,
+            "failed": 0,
+            "ignored": 0
+          },
+          "command": {
+            "archive_member": "macOS/20o_b3_fs_tutorial/command.json",
+            "bytes": 740,
+            "sha256": "5f44729793744f206a25d8514f4ae643df029bd5994a9538641062cc55f1e63e"
+          },
+          "stdout": {
+            "archive_member": "macOS/20o_b3_fs_tutorial/stdout.log",
+            "bytes": 489,
+            "sha256": "c034c29a7a6ae178c15ad831adb5047b3286b639c9ad1c2d5d9cc1768fd9f285"
+          },
+          "stderr": {
+            "archive_member": "macOS/20o_b3_fs_tutorial/stderr.log",
+            "bytes": 224,
+            "sha256": "1483bc826af8c4e0c430dd2454a68c4c07637e53284b24630bb1aef6b851cf29"
+          }
+        },
+        "20o_b3_env": {
+          "exit": 0,
+          "counts": {
+            "passed": 7,
+            "failed": 0,
+            "ignored": 8
+          },
+          "command": {
+            "archive_member": "macOS/20o_b3_env/command.json",
+            "bytes": 717,
+            "sha256": "95602fb89ed76447e5e7ab2141d60fcb5e126abbeef62225501e934e856831b5"
+          },
+          "stdout": {
+            "archive_member": "macOS/20o_b3_env/stdout.log",
+            "bytes": 2864,
+            "sha256": "0399f043ae347aaa7fd2fabb791734f465057a0c80b7a407018b5797dfc17ae2"
+          },
+          "stderr": {
+            "archive_member": "macOS/20o_b3_env/stderr.log",
+            "bytes": 208,
+            "sha256": "e567dcc3922b2c2e6d78a27ad296262bd5a0666844d8adf5a9236b5eb3cea5b9"
+          }
+        },
+        "20o_b3_log_vm": {
+          "exit": 0,
+          "counts": {
+            "passed": 6,
+            "failed": 0,
+            "ignored": 0
+          },
+          "command": {
+            "archive_member": "macOS/20o_b3_log_vm/command.json",
+            "bytes": 725,
+            "sha256": "a1f0e3556f16d2f10740c3a0ad41a895f2782f993eef4f7fe1fb7afa01d0058f"
+          },
+          "stdout": {
+            "archive_member": "macOS/20o_b3_log_vm/stdout.log",
+            "bytes": 967,
+            "sha256": "cd211774d0ddb8c6a512cb56c00aee7f5d34b39fa80ac62349c7d6dbd40449c8"
+          },
+          "stderr": {
+            "archive_member": "macOS/20o_b3_log_vm/stderr.log",
+            "bytes": 214,
+            "sha256": "98b465e4fdf09a1a59c1b306f4d353969595a94302cad8ceba349b114f7611ec"
+          }
+        },
+        "args-cli-native": {
+          "exit": 0,
+          "counts": {
+            "passed": 1,
+            "failed": 0,
+            "ignored": 0
+          },
+          "command": {
+            "archive_member": "macOS/args-cli-native/command.json",
+            "bytes": 872,
+            "sha256": "57d280d97a3a3899b6e9434372a1a67abcd47907d783a03690e37b36670d523e"
+          },
+          "stdout": {
+            "archive_member": "macOS/args-cli-native/stdout.log",
+            "bytes": 6980,
+            "sha256": "bd47b50064b8aabb6a22a4c829339a5204e894c8f93d9095abd3e56ece4a88f7"
+          },
+          "stderr": {
+            "archive_member": "macOS/args-cli-native/stderr.log",
+            "bytes": 218,
+            "sha256": "4756759487e0a1385c44aefa6038b0095c0dd3e6143441ded1ad11256e00946c"
+          }
+        }
+      },
+      "suite_ignored": {
+        "abi::abi_env::log_tests::native_log_operation_timeout_keeps_written_bytes": {
+          "status": "ignored",
+          "reason": "原生 ABI 专项使用真实十秒期限",
+          "suite": "runtime",
+          "followup": {
+            "status": "passed",
+            "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/jobs/142198034737.log",
+            "run_id": 46510958596,
+            "job_id": 142198034737,
+            "attempt": 2
+          }
+        },
+        "native::args_cli_matches_native_goldens_and_boundaries": {
+          "status": "ignored",
+          "reason": "需要独立任务根、发布版 Runtime 和指定 LLVM 工具链",
+          "suite": "20o_b3_args_cli",
+          "followup": {
+            "suite": "args-cli-native",
+            "status": "passed"
+          }
+        },
+        "native::native_env_driver_injects_snapshot_with_random_nonce": {
+          "status": "ignored",
+          "reason": "需要本批 release Runtime 和固定 LLVM 工具",
+          "suite": "20o_b3_env",
+          "followup": {
+            "status": "passed",
+            "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/jobs/142198034737.log",
+            "run_id": 46510958596,
+            "job_id": 142198034737,
+            "attempt": 2
+          }
+        },
+        "native::native_env_entry_resolves_host_and_explicit_inputs": {
+          "status": "ignored",
+          "reason": "需要本批 release Runtime 和固定 LLVM 工具",
+          "suite": "20o_b3_env",
+          "followup": {
+            "status": "passed",
+            "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/jobs/142198034737.log",
+            "run_id": 46510958596,
+            "job_id": 142198034737,
+            "attempt": 2
+          }
+        },
+        "native::native_env_o0_o3_matches_vm_and_owns_outputs": {
+          "status": "ignored",
+          "reason": "需要本批 release Runtime 和固定 LLVM 工具",
+          "suite": "20o_b3_env",
+          "followup": {
+            "status": "passed",
+            "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/jobs/142198034737.log",
+            "run_id": 46510958596,
+            "job_id": 142198034737,
+            "attempt": 2
+          }
+        },
+        "native::native_env_preserves_legacy_marker_as_first_argument": {
+          "status": "ignored",
+          "reason": "需要本批 release Runtime 和固定 LLVM 工具",
+          "suite": "20o_b3_env",
+          "followup": {
+            "status": "passed",
+            "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/jobs/142198034737.log",
+            "run_id": 46510958596,
+            "job_id": 142198034737,
+            "attempt": 2
+          }
+        },
+        "native::native_env_run_control_before_build_and_spawn": {
+          "status": "ignored",
+          "reason": "需要本批 release Runtime 和固定 LLVM 工具",
+          "suite": "20o_b3_env",
+          "followup": {
+            "status": "passed",
+            "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/jobs/142198034737.log",
+            "run_id": 46510958596,
+            "job_id": 142198034737,
+            "attempt": 2
+          }
+        },
+        "native::native_env_run_control_preserves_set_and_unset_budgets": {
+          "status": "ignored",
+          "reason": "需要本批 release Runtime 和固定 LLVM 工具",
+          "suite": "20o_b3_env",
+          "followup": {
+            "status": "passed",
+            "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/jobs/142198034737.log",
+            "run_id": 46510958596,
+            "job_id": 142198034737,
+            "attempt": 2
+          }
+        },
+        "native::native_env_running_control_reaches_generated_code": {
+          "status": "ignored",
+          "reason": "需要本批 release Runtime 和固定 LLVM 工具",
+          "suite": "20o_b3_env",
+          "followup": {
+            "status": "passed",
+            "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/jobs/142198034737.log",
+            "run_id": 46510958596,
+            "job_id": 142198034737,
+            "attempt": 2
+          }
+        },
+        "native::native_env_worker_shares_snapshot_and_cancels_like_vm": {
+          "status": "ignored",
+          "reason": "需要本批 release Runtime 和固定 LLVM 工具",
+          "suite": "20o_b3_env",
+          "followup": {
+            "status": "passed",
+            "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/jobs/142198034737.log",
+            "run_id": 46510958596,
+            "job_id": 142198034737,
+            "attempt": 2
+          }
+        }
+      },
       "platform_ignored": {
         "filesystem::tests::fs_rename_refuses_cross_volume_copy": {
           "module": "fs",
@@ -3982,10 +4904,74 @@
           "status": "ignored",
           "reason": "用例使用 Windows 长路径与目录项提交接口"
         }
+      },
+      "passed_by_module": {
+        "time": 6,
+        "args": 9,
+        "cli": 4,
+        "fs": 7,
+        "env": 15,
+        "log": 13
       }
     },
     "windows_carrier": {
       "ci": {
+        "run_id": 46597752831,
+        "job_id": 142471021573,
+        "attempt": 1,
+        "commit": "1bc177fb86beacb3d440ba4b28079c229764c64a",
+        "artifact_id": 15464467122,
+        "artifact": {
+          "file": "b3-6-carrier-native-Windows-46597752831-1.zip",
+          "bytes": 23405475,
+          "sha256": "3545f9cf85530f11389579c5fcf6e51ce265ca2edde8ac324e6b671f5e6d5aaa"
+        },
+        "artifact_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46597752831/artifacts/15464467122",
+        "status": "passed",
+        "target": "x86_64-pc-windows-msvc",
+        "archive_member": "b3-6-native-46597752831-1.tar.gz",
+        "carrier_tar": {
+          "bytes": 23405297,
+          "sha256": "cfdfa113b66ded09979afb971b1cb341962e5bb142a1315d2c94479561dde958"
+        },
+        "proof_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/supplement-originals.zip",
+        "trace_member": "Windows/clang.log",
+        "streams": {
+          "cargo.exit": {
+            "archive_member": "Windows/cargo.exit",
+            "bytes": 2,
+            "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+          },
+          "cargo.stdout.log": {
+            "archive_member": "Windows/cargo.stdout.log",
+            "bytes": 6609,
+            "sha256": "06f32f1fad3eabb6253695af2a6fca86c055d5561708201b415e679879af760b"
+          },
+          "cargo.stderr.log": {
+            "archive_member": "Windows/cargo.stderr.log",
+            "bytes": 293,
+            "sha256": "336546fa4a1b27f72ee9132b425881f3d73f418abd01f062cdec4ac90a4b0a81"
+          },
+          "clang.log": {
+            "archive_member": "Windows/clang.log",
+            "bytes": 58285,
+            "sha256": "9a9cf4da6e78372510509bba07919da99584e4be367b95f00ece6e717d6b87fe"
+          },
+          "carrier-links.json": {
+            "archive_member": "Windows/carrier-links.json",
+            "bytes": 64509,
+            "sha256": "4617b274040cdd654bcf77e0d22a7b77f38e8184fee69ca65d3f2985ae90f92a"
+          }
+        },
+        "cargo_counts": [
+          1,
+          0,
+          0
+        ],
+        "complete": 28,
+        "link_commands": 28
+      },
+      "previous_ci": {
         "status": "unverified",
         "run_id": 46557998115,
         "job_id": 142337831826,
@@ -4542,8 +5528,8 @@
     ]
   },
   "evidence_scope": {
-    "ci_coff": "产品 COFF Complete 由原件与逐项摘要复核。CI 载体的独立链接命令未封存，本机回放有独立命令。",
-    "ci_macos_resources": "macOS 仍采用历史 CI 中逐例通过的交集。本批新增资源专测采集入口，等待候选的实际 macOS 作业与原件。",
+    "ci_coff": "Windows CI 28 件载体逐件核对 COFF Complete、PE、LLVM、同次 map 与独立链接命令。",
+    "ci_macos_resources": "macOS CI 共用必测逐例通过，两项平台专用 fs 用例分别绑定 Windows 与 Linux 的实测。",
     "ci_args_argv0": "原生 program= 首行由执行回执中的实际启动路径独立派生，余下字节使用冻结黄金。",
     "historical_f10": "历史报告绑定原产品、工具和作业，当前 F10 关闭。",
     "b4": "交接提供既有契约与待补证前置，B4 开工由中枢裁定。"

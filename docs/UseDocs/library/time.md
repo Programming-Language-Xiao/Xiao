@@ -1,7 +1,7 @@
 ---
 id: library.time
 title: 时间与时钟
-status: planned
+status: verified
 audience: learner
 module: stdlib.time
 stage: 20O-B3-1

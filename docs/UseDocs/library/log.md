@@ -1,7 +1,7 @@
 ---
 id: library.log
 title: 标准输出日志
-status: planned
+status: verified
 audience: learner
 module: stdlib.log
 stage: 20O-B3-5

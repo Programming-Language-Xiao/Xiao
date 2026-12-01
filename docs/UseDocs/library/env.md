@@ -1,7 +1,7 @@
 ---
 id: library.env
 title: 运行环境变量
-status: planned
+status: verified
 audience: learner
 module: stdlib.env
 stage: 20O-B3-4

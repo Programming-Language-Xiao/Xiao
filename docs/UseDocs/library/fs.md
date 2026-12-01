@@ -1,7 +1,7 @@
 ---
 id: library.fs
 title: 文件系统路径操作
-status: planned
+status: verified
 audience: learner
 module: stdlib.fs
 stage: 20O-B3-3

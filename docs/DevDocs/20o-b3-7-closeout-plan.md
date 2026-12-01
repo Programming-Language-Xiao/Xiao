@@ -1,6 +1,6 @@
 # 20O-B3-7. 证据、教程与最终收口规划
 
-> **状态（2026-12-01）**　六模块三平台累计 612 组、3,060 批性能通过。B3-7G 已接入 macOS 资源采集和 Windows 链接追踪，本机 Bash 复验 28 件 COFF 均有链接命令与 `Complete`。两项补证等待含本批改动的 CI，六项登记为 `planned`，`b3_internal_closeout_ready=false`。[B3-7G-FINAL 回执](assets/20o-b3/entry-20261201-b3-7/README-G.md) · [B3-7F-CLOSE 回执](assets/20o-b3/entry-20261201-b3-7/README-F.md) · [B3 总规划](20o-b3-host-libraries-plan.md)
+> **状态（2026-12-01）**　B3-7H 已并入维护回归 `46597752831` 第 1 次尝试的 macOS 资源逐例和 Windows 载体链接原件。六模块三平台累计 612 组、3,060 批性能通过，Windows CI 28 件载体均有链接命令和 COFF `Complete`。六份正式教程仍为 `planned`，登记试升触发六条 `A0-DOCS-002`。六项登记维持 `planned`，`b3_internal_closeout_ready=false`，B4 尚未开工。[B3-7H-CLOSE 回执](assets/20o-b3/entry-20261201-b3-7/README-H.md) · [B3 总规划](20o-b3-host-libraries-plan.md)
 
 ## 一、入口与前置
 

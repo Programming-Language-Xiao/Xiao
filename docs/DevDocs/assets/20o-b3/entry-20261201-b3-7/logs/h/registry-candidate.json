@@ -1,0 +1,97 @@
+{
+  "changed": [
+    {
+      "module": "stdlib.log",
+      "field": "status",
+      "from": "planned",
+      "to": "verified"
+    },
+    {
+      "module": "stdlib.env",
+      "field": "status",
+      "from": "planned",
+      "to": "verified"
+    },
+    {
+      "module": "stdlib.fs",
+      "field": "status",
+      "from": "planned",
+      "to": "verified"
+    },
+    {
+      "module": "stdlib.args",
+      "field": "status",
+      "from": "planned",
+      "to": "verified"
+    },
+    {
+      "module": "stdlib.cli",
+      "field": "status",
+      "from": "planned",
+      "to": "verified"
+    },
+    {
+      "module": "stdlib.time",
+      "field": "status",
+      "from": "planned",
+      "to": "verified"
+    }
+  ],
+  "diagnostics": [
+    {
+      "code": "A0-DOCS-002",
+      "severity": "error",
+      "path": "stdlib.log",
+      "subject": "stdlib.log",
+      "message": "已完成模块没有 verified UseDocs 页面。",
+      "hint": "更新文档索引、页面元数据或模块登记后重新运行检查。",
+      "message_id": "a0.registry.verified_missing"
+    },
+    {
+      "code": "A0-DOCS-002",
+      "severity": "error",
+      "path": "stdlib.env",
+      "subject": "stdlib.env",
+      "message": "已完成模块没有 verified UseDocs 页面。",
+      "hint": "更新文档索引、页面元数据或模块登记后重新运行检查。",
+      "message_id": "a0.registry.verified_missing"
+    },
+    {
+      "code": "A0-DOCS-002",
+      "severity": "error",
+      "path": "stdlib.fs",
+      "subject": "stdlib.fs",
+      "message": "已完成模块没有 verified UseDocs 页面。",
+      "hint": "更新文档索引、页面元数据或模块登记后重新运行检查。",
+      "message_id": "a0.registry.verified_missing"
+    },
+    {
+      "code": "A0-DOCS-002",
+      "severity": "error",
+      "path": "stdlib.args",
+      "subject": "stdlib.args",
+      "message": "已完成模块没有 verified UseDocs 页面。",
+      "hint": "更新文档索引、页面元数据或模块登记后重新运行检查。",
+      "message_id": "a0.registry.verified_missing"
+    },
+    {
+      "code": "A0-DOCS-002",
+      "severity": "error",
+      "path": "stdlib.cli",
+      "subject": "stdlib.cli",
+      "message": "已完成模块没有 verified UseDocs 页面。",
+      "hint": "更新文档索引、页面元数据或模块登记后重新运行检查。",
+      "message_id": "a0.registry.verified_missing"
+    },
+    {
+      "code": "A0-DOCS-002",
+      "severity": "error",
+      "path": "stdlib.time",
+      "subject": "stdlib.time",
+      "message": "已完成模块没有 verified UseDocs 页面。",
+      "hint": "更新文档索引、页面元数据或模块登记后重新运行检查。",
+      "message_id": "a0.registry.verified_missing"
+    }
+  ],
+  "exit": 1
+}
