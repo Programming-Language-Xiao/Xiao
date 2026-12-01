@@ -4,7 +4,7 @@
 
 ## 资源与边界
 
-计数为 Windows、Ubuntu WSL 各模块实际命中的精确入口。每行的退出码为 0，唯一 Cargo 汇总为 `1 passed / 0 failed / 0 ignored`。`args` 与 `cli` 共有一条原生边界入口，分别计入各模块的覆盖。失败首轮及替代命令见逐条记录。 [资源矩阵](resources.json) · [Windows 原件](logs/c/windows-local.zip) · [Linux 原件](logs/c/linux-local.zip)
+计数为 Windows、Ubuntu WSL 各模块实际命中的精确入口。每行的退出码为 0，唯一 Cargo 汇总为 `1 passed / 0 failed / 0 ignored`。`args` 与 `cli` 共有一条原生边界入口，分别计入各模块的覆盖。失败首轮及替代命令见逐条记录。 [资源矩阵](resources.json) · `logs/c/windows-local.zip` · `logs/c/linux-local.zip`
 
 | 模块 | Windows | Linux | 冻结边界及本期观察 | 专项入口 |
 | --- | ---: | ---: | --- | --- |
@@ -21,11 +21,11 @@
 
 每个组合运行五个独立进程，各用独占工作目录。每进程预热一次，校准目标 100 ms，接受的末轮至少 50 ms，单轮重复增长最多 16 倍，总重复上限 `2^24`。按原始末轮时长/实际重复数算五批中位数，驻留高水位减去同进程基线。以未舍入结果判定 VM ≤10 s、原生各档 ≤2 s、驻留增量 ≤64 MiB、适用翻倍比 ≤3。真实 sleep 使用独立判据。Windows 用 PowerShell 启动，时间取自产物中的宿主单调钟。 [逐组合及五批原始索引](performance.json) · [采样与复算脚本](logs/c/scripts.zip)
 
-`time` 在毫秒和纳秒两种单位测 UTC、单调钟和格式化，档位各为 4,096、8,192、16,384 次。真实 sleep 在三种后端各测 1、10、100 ms，每档五次，均达到请求期限。Windows 本地 C ABI 的取消响应中位数/最大值为 0.0308/0.1324 ms，Ubuntu WSL 为 0.017836/0.140558 ms。 [Windows 时间原件](logs/c/performance-windows-time.zip) · [Linux 时间原件](logs/c/performance-linux-time.zip) · [C ABI 样本入口](resources.json)
+`time` 在毫秒和纳秒两种单位测 UTC、单调钟和格式化，档位各为 4,096、8,192、16,384 次。真实 sleep 在三种后端各测 1、10、100 ms，每档五次，均达到请求期限。Windows 本地 C ABI 的取消响应中位数/最大值为 0.0308/0.1324 ms，Ubuntu WSL 为 0.017836/0.140558 ms。 `logs/c/performance-windows-time.zip` · `logs/c/performance-linux-time.zip` · [C ABI 样本入口](resources.json)
 
-`args` 使用 256、512、1,024 个 32 字节 UTF-8 参数及恰好 65,536 字节的边界输入。计时窗口位于快照接纳之后，程序名在同一运行快照里连续读取 64 次，`performance.json` 同时给出批负载和单次调用口径。原生以宿主参数启动，VM 注入合成程序名和相同参数字节。`cli` 先准备输入，再对首项、中部、尾项和无分隔符计时，逐次核对两组元素数，并额外执行 65,536 字节档。 [Windows args](logs/c/performance-windows-args.zip) · [Linux args](logs/c/performance-linux-args.zip) · [Windows cli](logs/c/performance-windows-cli.zip) · [Linux cli](logs/c/performance-linux-cli.zip)
+`args` 使用 256、512、1,024 个 32 字节 UTF-8 参数及恰好 65,536 字节的边界输入。计时窗口位于快照接纳之后，程序名在同一运行快照里连续读取 64 次，`performance.json` 同时给出批负载和单次调用口径。原生以宿主参数启动，VM 注入合成程序名和相同参数字节。`cli` 先准备输入，再对首项、中部、尾项和无分隔符计时，逐次核对两组元素数，并额外执行 65,536 字节档。 `logs/c/performance-windows-args.zip` · `logs/c/performance-linux-args.zip` · `logs/c/performance-windows-cli.zip` · `logs/c/performance-linux-cli.zip`
 
-`fs` 的同目录原子写覆盖 1、2、4、8 MiB，枚举覆盖 256、512、1,024 项，另测删除、排他重命名和元数据。计时窗口位于各操作前后，准备文件、计算输出数量和验证写入字节在窗口外。`env` 在 Windows 和 Linux 用当前提交重跑 B3-4E 原入口，macOS 引用同产品 CI。三端 `log` 采用指定 CI 的正式原件，复核源码身份、每批交付行数、实际 stdout 刷新、驻留和阈值。 [Windows fs](logs/c/performance-windows-fs.zip) · [Linux fs](logs/c/performance-linux-fs.zip) · [Windows env](logs/c/performance-windows-env.zip) · [Linux env](logs/c/performance-linux-env.zip) · [B3-4E 协议](../entry-20261127-b3-4/REPORT-1D-RERUN.md) · [B3-5E 协议](../entry-20261128-b3-5/REPORT-E.md)
+`fs` 的同目录原子写覆盖 1、2、4、8 MiB，枚举覆盖 256、512、1,024 项，另测删除、排他重命名和元数据。计时窗口位于各操作前后，准备文件、计算输出数量和验证写入字节在窗口外。`env` 在 Windows 和 Linux 用当前提交重跑 B3-4E 原入口，macOS 引用同产品 CI。三端 `log` 采用指定 CI 的正式原件，复核源码身份、每批交付行数、实际 stdout 刷新、驻留和阈值。 `logs/c/performance-windows-fs.zip` · `logs/c/performance-linux-fs.zip` · `logs/c/performance-windows-env.zip` · `logs/c/performance-linux-env.zip` · [B3-4E 协议](../entry-20261127-b3-4/REPORT-1D-RERUN.md) · [B3-5E 协议](../entry-20261128-b3-5/REPORT-E.md)
 
 表内中位数是该平台模块各后端的最大值，单位 ms。驻留为五批中的最大增量，翻倍比取各适用档位的最大值。sleep 延迟逐档见 JSON。
 
@@ -50,7 +50,7 @@
 | `log` | Linux | 9/9 | 45 | 8.750 / 2.678 / 2.668 | 13.449 | 2.006 |
 | `log` | macOS | 9/9 | 45 | 10.398 / 6.320 / 6.384 | 26.828 | 2.242 |
 
-归档 **2,295** 个正式进程样本，覆盖 **459** 个达标组合。CI 复用对象的产品源码和锁与当前一致。Windows 和 Linux 的 `log` 原件绑定第 1 次尝试的作业 142174103220、142174103010，macOS 的 `env` 和 `log` 绑定第 2 次尝试的作业 142198034737。 [macOS env 原件](logs/c/ci/artifacts/b3-4e-env-performance-macos-46510958596-2.zip) · [Windows log 原件](logs/c/ci/artifacts/b3-5e-log-perf-Windows-46510958596-1.zip) · [Linux log 原件](logs/c/ci/artifacts/b3-5e-log-perf-Linux-46510958596-1.zip) · [macOS log 原件](logs/c/ci/artifacts/b3-5e-log-perf-macOS-46510958596-2.zip)
+归档 **2,295** 个正式进程样本，覆盖 **459** 个达标组合。CI 复用对象的产品源码和锁与当前一致。Windows 和 Linux 的 `log` 原件绑定第 1 次尝试的作业 142174103220、142174103010，macOS 的 `env` 和 `log` 绑定第 2 次尝试的作业 142198034737。 `logs/c/ci/artifacts/b3-4e-env-performance-macos-46510958596-2.zip` · `logs/c/ci/artifacts/b3-5e-log-perf-Windows-46510958596-1.zip` · `logs/c/ci/artifacts/b3-5e-log-perf-Linux-46510958596-1.zip` · `logs/c/ci/artifacts/b3-5e-log-perf-macOS-46510958596-2.zip`
 
 ## 三平台作业与产物
 
@@ -82,7 +82,7 @@
 | Linux `x86_64-unknown-linux-gnu` | 142174103010 / 1 | 12 / 12 / 12 | 13 / 14 / 14 | ELF `Complete` 54 件 |
 | macOS `aarch64-apple-darwin` | 142198034737 / 2 | 12 / 12 / 12 | 13 / 14 / 14 | Mach-O `Complete` 54 件 |
 
-每平台教程另有 `time` 两件探针，因此原生共 26 件。每平台 `log` 的四次 JST 对照复用已有映像。默认 Linux 作业 142174102902/1 还有 12 次教程 VM 执行。日志专项的能力和性能原件各含 O0/O3 各三件，Windows 对应 6 + 6 件 COFF `Complete`。三平台归档核对映像、LLVM、Runtime 与产物回执。Windows 教程从实际 Clang 链接行核对 map 参数，载体从产品回执和同一映像的 map 重算 SHA-256，同提交的本机复跑另保留逐件 Clang 命令。 [CI 产物索引](platforms.json) · [Windows 本机载体及链接](logs/c/windows-carrier-native.zip) · [Linux 本机载体及链接](logs/c/linux-carrier-native.zip)
+每平台教程另有 `time` 两件探针，因此原生共 26 件。每平台 `log` 的四次 JST 对照复用已有映像。默认 Linux 作业 142174102902/1 还有 12 次教程 VM 执行。日志专项的能力和性能原件各含 O0/O3 各三件，Windows 对应 6 + 6 件 COFF `Complete`。三平台归档核对映像、LLVM、Runtime 与产物回执。Windows 教程从实际 Clang 链接行核对 map 参数，载体从产品回执和同一映像的 map 重算 SHA-256，同提交的本机复跑另保留逐件 Clang 命令。 [CI 产物索引](platforms.json) · `logs/c/windows-carrier-native.zip` · `logs/c/linux-carrier-native.zip`
 
 ## B1 与工作区门禁
 
@@ -97,9 +97,9 @@ B1 产品入口 **20/20**，契约目标 **9/9**，资源 **18/18**。本机 Win
 ## 失败、重试与未验证项
 
 - 维护回归第 1 次尝试的 macOS 等候约 15 分钟后取消。该作业的日志下载返回 HTTP 404。第 2 次尝试的 macOS 作业已补齐教程、载体和 `env`/`log` 五批原件。 [第 1 次运行](logs/c/ci/run-1.json) · [第 2 次运行](logs/c/ci/run-2.json)
-- 两端首次用省略 `abi::` 的三个 Rust 精确名，Cargo 退出 0、零匹配。补全模块路径后各为 1/0/0。`args`/`cli` 的共享原生边界首次缺生成器 23 的前置映像，Cargo 退出 101，取对应 B3-1 原件后通过。Ubuntu 首次工作区执行的包裹命令丢失退出码，正式轮以 LF 源树、独立退出码与原始流通过。Linux 教程准备也补齐了非登录 shell 的 Cargo 路径与 Git 对象解析。 [Windows 首败与复验](logs/c/windows-local.zip) · [Linux 首败与复验](logs/c/linux-local.zip) · [准备阶段](logs/c/retries.zip)
-- 性能探针补齐发布依赖的实际 `--extern` 和本机链接路径，修正 fs VM 的预加载列表。cli 首轮在样例下标赋值处触发 `selector_bounds` 降低错误，用同一输入改为逐项追加后完成覆盖。args/cli 最终计时窗口移动到快照或输入准备之后。 [采样首败与前轮原件](logs/c/retries.zip)
-- Windows VM `args.argv` 的 1,024/512 翻倍比首轮为 3.251。首轮与本批其他测试有重叠，待其结束后独占复测 Windows `args` 全部 21 个组合，VM 该比值为 2.632，三档最高为 2.975。两轮各保留五批原件。 [首轮](logs/c/retries.zip) · [复测](logs/c/performance-windows-args.zip)
+- 两端首次用省略 `abi::` 的三个 Rust 精确名，Cargo 退出 0、零匹配。补全模块路径后各为 1/0/0。`args`/`cli` 的共享原生边界首次缺生成器 23 的前置映像，Cargo 退出 101，取对应 B3-1 原件后通过。Ubuntu 首次工作区执行的包裹命令丢失退出码，正式轮以 LF 源树、独立退出码与原始流通过。Linux 教程准备也补齐了非登录 shell 的 Cargo 路径与 Git 对象解析。 `logs/c/windows-local.zip` · `logs/c/linux-local.zip` · `logs/c/retries.zip`
+- 性能探针补齐发布依赖的实际 `--extern` 和本机链接路径，修正 fs VM 的预加载列表。cli 首轮在样例下标赋值处触发 `selector_bounds` 降低错误，用同一输入改为逐项追加后完成覆盖。args/cli 最终计时窗口移动到快照或输入准备之后。 `logs/c/retries.zip`
+- Windows VM `args.argv` 的 1,024/512 翻倍比首轮为 3.251。首轮与本批其他测试有重叠，待其结束后独占复测 Windows `args` 全部 21 个组合，VM 该比值为 2.632，三档最高为 2.975。两轮各保留五批原件。 `logs/c/retries.zip` · `logs/c/performance-windows-args.zip`
 - 文档门禁首次报告 C 回执缺少入链。收口方案补入 C 回执链接。临时索引的差异检查使用归档专用属性识别原始 CRLF。 [门禁和复验原件](logs/c/gates-windows.zip)
 - macOS 的 `time`、`args`、`cli`、`fs` 普通发布性能共缺 765 批。现有维护回归只有 `env`/`log` 的发布采样入口，本机可用主机为 Windows 与 Ubuntu WSL。四模块的教程和原生载体差分已有三平台原件。 [性能缺证](performance.json) · [三平台产物](platforms.json)
 - 原生 `mixed-concurrency` 在三平台均保留 `native-skipped.json`。源码 VM、`.xiaoc` 的能力检查时机与 `.xar` 索引预检分区，以及动态间接调用绑定，沿用 B3-6 的受限交接。 [受限交接](../entry-20261130-b3-6/README-E.md) · [冻结差异](../../../20o-b3-7-closeout-plan.md#三项受限交接的判定)
