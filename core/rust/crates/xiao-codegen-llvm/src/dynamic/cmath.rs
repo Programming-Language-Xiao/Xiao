@@ -22,6 +22,30 @@ impl<'a> DynamicGenerator<'a> {
         self.emit_borrowed_intrinsic(&symbol, "cmath", arguments, order, span, true, None)
     }
 
+    /// 降低 JSON/TOML 的必填借读参数及独立拥有输出槽。
+    pub(super) fn emit_data(
+        &mut self,
+        operation: xiao_intrinsics::DataOperation,
+        arguments: &[IrCallArgument],
+        span: IrSpan,
+    ) -> Result<String> {
+        let order = crate::cmath::intrinsic_argument_order(operation.parameters(), arguments)
+            .ok_or_else(|| CodegenError::Unsupported {
+                feature: format!("{} 参数形态", operation.symbol()),
+                span: Some(span),
+            })?;
+        self.emit_borrowed_intrinsic(
+            operation.symbol(),
+            "data",
+            arguments,
+            order,
+            span,
+            true,
+            None,
+        )
+    }
+
+    /// 降低具有固定签名和显式授权掩码的宿主入口。
     pub(super) fn emit_host_intrinsic(
         &mut self,
         declaration: &xiao_intrinsics::IntrinsicDecl,
@@ -155,13 +179,13 @@ impl<'a> DynamicGenerator<'a> {
         let ok = self.next_label(&format!("{label}.ok"));
         let error = self.next_label(&format!("{label}.error"));
         let fatal = self.next_label(&format!("{label}.abi.failure"));
-        let fatal_error = if matches!(label, "env" | "log") {
-            format!(" i32 8, label %{error}")
-        } else {
-            String::new()
+        let extra_errors = match label {
+            "data" => format!(" i32 5, label %{error} i32 8, label %{error}"),
+            "env" | "log" => format!(" i32 8, label %{error}"),
+            _ => String::new(),
         };
         self.emit(format!(
-            "  switch i32 {status}, label %{fatal} [ i32 0, label %{ok} i32 6, label %{error}{fatal_error} ]"
+            "  switch i32 {status}, label %{fatal} [ i32 0, label %{ok} i32 6, label %{error}{extra_errors} ]"
         ));
         self.terminated = true;
         self.emit_label(&fatal);

@@ -117,6 +117,7 @@ pub fn restore_type(ty: &IrType) -> Option<Type> {
     Some(match ty {
         IrType::None => Type::None,
         IrType::Dynamic => Type::Dynamic,
+        IrType::JsonValue => Type::JsonValue,
         IrType::Variable { id } => Type::Variable(TypeVarId::new(*id)),
         IrType::Scalar { name } => Type::scalar(match name.as_str() {
             "int" => ScalarType::Int,

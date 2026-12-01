@@ -157,6 +157,8 @@ struct DynamicGenerator<'a> {
     function_definitions: BTreeMap<String, &'a IrStatement>,
     /// 按标准库模块和导出名称保存函数定义，避免不同模块的同名导出互相覆盖。
     module_function_definitions: BTreeMap<(String, String), &'a IrStatement>,
+    /// 仅包含静态导出的数据模块，以词法导入名称指向规范身份。
+    data_module_bindings: BTreeMap<(String, Option<String>), String>,
     /// 表名与规范成员名共同定位方法，隔离不同表的同名函数。
     method_definitions: BTreeMap<(String, String), &'a IrStatement>,
     /// 当前回调上下文；字段初始化使用合成帧，其余方法消费原函数释放计划。
@@ -218,6 +220,7 @@ impl<'a> DynamicGenerator<'a> {
             finally_stack_saves: Vec::new(),
             function_definitions: BTreeMap::new(),
             module_function_definitions: BTreeMap::new(),
+            data_module_bindings: BTreeMap::new(),
             method_definitions: BTreeMap::new(),
             callback: None,
             function_texts: Vec::new(),
@@ -281,9 +284,11 @@ impl<'a> DynamicGenerator<'a> {
                 let xiao_ir::IrStatementKind::Function { name, .. } = &statement.kind else {
                     continue;
                 };
-                self.function_definitions
-                    .entry(name.text.clone())
-                    .or_insert(statement);
+                if !matches!(module.name.as_str(), "stdlib.json" | "stdlib.toml") {
+                    self.function_definitions
+                        .entry(name.text.clone())
+                        .or_insert(statement);
+                }
                 self.module_function_definitions
                     .insert((module.name.clone(), name.text.clone()), statement);
             }
@@ -550,6 +555,7 @@ impl<'a> DynamicGenerator<'a> {
             }
         }
         generator.module_function_definitions = self.module_function_definitions.clone();
+        generator.data_module_bindings = self.data_module_bindings.clone();
         generator.method_definitions = self.method_definitions.clone();
         generator.table_initializers = self.table_initializers.clone();
         generator.concurrency_trampolines = self.concurrency_trampolines.clone();
@@ -743,6 +749,8 @@ impl<'a> DynamicGenerator<'a> {
                         || declaration.starts_with("declare i32 @xiao_runtime_fs_")
                         || declaration.starts_with("declare i32 @xiao_runtime_env_")
                         || declaration.starts_with("declare i32 @xiao_runtime_log_write(")
+                        || declaration.starts_with("declare i32 @xiao_runtime_json_")
+                        || declaration.starts_with("declare i32 @xiao_runtime_toml_")
                 })
                 .cloned(),
         );
@@ -750,14 +758,6 @@ impl<'a> DynamicGenerator<'a> {
         self.globals.extend(generator.globals);
         self.function_texts.push(generator.lines.join("\n"));
         Ok(())
-    }
-
-    /// 为顶层函数生成稳定的 LLVM 符号名。
-    fn function_symbol(&self, name: &str) -> String {
-        let Some(statement) = self.function_definitions.get(name).copied() else {
-            return format!("xiao.fn.0.{}", stable_hash(name.as_bytes()));
-        };
-        self.function_symbol_for_statement(statement)
     }
 
     /// 为一份具体函数定义生成稳定且不冲突的 LLVM 符号名。

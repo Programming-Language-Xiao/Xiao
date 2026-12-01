@@ -1084,6 +1084,7 @@ fn decode_type(reader: &mut Reader<'_>) -> Result<IrType, EncodeError> {
             value: Box::new(decode_type(reader)?),
         },
         19 => IrType::OrdinaryHandle,
+        20 => IrType::JsonValue,
         tag => {
             return Err(EncodeError::InvalidEnum {
                 field: "type.tag".to_owned(),

@@ -266,7 +266,8 @@ pub(super) fn protocol_value(value: &RuntimeValue) -> ProtocolValue {
         | RuntimeValue::DictColumn(_)
         | RuntimeValue::Set(_)
         | RuntimeValue::Error(_)
-        | RuntimeValue::Concurrency(_) => format!("<{kind}>"),
+        | RuntimeValue::Concurrency(_)
+        | RuntimeValue::JsonValue(_) => format!("<{kind}>"),
     };
     ProtocolValue { kind, value: text }
 }

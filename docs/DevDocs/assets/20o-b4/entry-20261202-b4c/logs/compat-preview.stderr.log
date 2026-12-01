@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "D:\project\Xiao\Xiao\docs\DevDocs\assets\20o-b4\entry-20261202-b4c\replay-matrix.py", line 180, in <module>
+    main()
+  File "D:\project\Xiao\Xiao\docs\DevDocs\assets\20o-b4\entry-20261202-b4c\replay-matrix.py", line 123, in main
+    archive, built = build_archive(core, output, f"control-{version}", source, envs[version])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\project\Xiao\Xiao\docs\DevDocs\assets\20o-b4\entry-20261202-b4c\replay-matrix.py", line 54, in build_archive
+    _, result = call(core, output, label, "build_archive", env, path=str(source),
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: call() got multiple values for argument 'output'

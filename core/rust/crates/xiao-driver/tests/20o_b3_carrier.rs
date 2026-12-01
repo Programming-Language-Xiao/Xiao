@@ -754,11 +754,11 @@ fn check_module_removal(
             index.schema_minor,
             index.generator_version
         ),
-        (1, 1, Some(28))
+        (1, 1, Some(29))
     );
     assert_eq!(
         index.runtime_abi_min,
-        xiao_runtime_abi::encoded_abi_version(1, 20)
+        xiao_runtime_abi::encoded_abi_version(1, 21)
     );
     assert_eq!(index.runtime_abi_max, index.runtime_abi_min);
     assert_eq!(index.stdlib_interface_version, 1);

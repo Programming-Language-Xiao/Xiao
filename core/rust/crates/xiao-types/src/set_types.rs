@@ -330,7 +330,8 @@ pub fn hashability(ty: &Type) -> Hashability {
         | Type::Shared(_)
         | Type::SharedMut(_)
         | Type::LockGuard(_)
-        | Type::OrdinaryHandle => Hashability::Unhashable,
+        | Type::OrdinaryHandle
+        | Type::JsonValue => Hashability::Unhashable,
     }
 }
 

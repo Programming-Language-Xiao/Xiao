@@ -1277,6 +1277,7 @@ impl<'source> EscapeAnalyzer<'source> {
                             xiao_syntax::FunctionTypeAnnotation::Resource(resource) => {
                                 Type::Resource(*resource)
                             }
+                            xiao_syntax::FunctionTypeAnnotation::JsonValue => Type::JsonValue,
                             xiao_syntax::FunctionTypeAnnotation::Set(_)
                             | xiao_syntax::FunctionTypeAnnotation::Array(_)
                             | xiao_syntax::FunctionTypeAnnotation::Dict(_)
@@ -2037,6 +2038,7 @@ impl<'source> EscapeAnalyzer<'source> {
         match declared {
             DeclaredType::Scalar(scalar) => Some(Type::scalar(*scalar)),
             DeclaredType::Resource(resource) => Some(Type::Resource(*resource)),
+            DeclaredType::JsonValue => Some(Type::JsonValue),
             DeclaredType::Set(annotation) => {
                 let members = annotation
                     .members
@@ -2070,6 +2072,7 @@ fn annotation_type(annotation: &xiao_syntax::FunctionTypeAnnotation) -> Type {
         xiao_syntax::FunctionTypeAnnotation::Scalar(scalar) => Type::scalar(*scalar),
         xiao_syntax::FunctionTypeAnnotation::None => Type::None,
         xiao_syntax::FunctionTypeAnnotation::Resource(resource) => Type::Resource(*resource),
+        xiao_syntax::FunctionTypeAnnotation::JsonValue => Type::JsonValue,
         xiao_syntax::FunctionTypeAnnotation::Set(_) => Type::Dynamic,
         xiao_syntax::FunctionTypeAnnotation::Array(element) => {
             Type::array(annotation_type(element))
@@ -2120,6 +2123,7 @@ pub(crate) fn storage_for_type(ty: Option<&Type>) -> StorageClass {
         | Some(Type::Set(_))
         | Some(Type::Table(_))
         | Some(Type::Resource(_))
+        | Some(Type::JsonValue)
         | Some(
             Type::Thread(_)
             | Type::Task(_)

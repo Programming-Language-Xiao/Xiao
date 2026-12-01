@@ -112,10 +112,11 @@ impl<'a> DynamicGenerator<'a> {
     /// 等函数和回调都已发射后，为使用日志的应用安装共享运行入口。
     pub(super) fn emit_main_adapter(&mut self, capture_arguments: bool) {
         let run_context = self.options.capabilities & xiao_intrinsics::CAPABILITY_ENVIRONMENT != 0
-            || self
-                .declarations
-                .iter()
-                .any(|declaration| declaration.starts_with("declare i32 @xiao_runtime_log_write("));
+            || self.declarations.iter().any(|declaration| {
+                declaration.starts_with("declare i32 @xiao_runtime_log_write(")
+                    || declaration.starts_with("declare i32 @xiao_runtime_json_")
+                    || declaration.starts_with("declare i32 @xiao_runtime_toml_")
+            });
         if run_context {
             self.declarations
                 .insert(crate::NATIVE_ENV_ENTRY_DECLARATION.to_owned());

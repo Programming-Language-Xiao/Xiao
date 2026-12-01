@@ -1,0 +1,252 @@
+F7-CARGO command=test locked=true removed=0
+   Compiling unicode-ident v1.0.24
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling xiao-platform v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-platform)
+   Compiling xiao-driver v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-driver)
+   Compiling syn v2.0.119
+   Compiling xiao-doc-coverage-rust v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-doc-coverage-rust)
+   Compiling xiao-bytecode v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-bytecode)
+   Compiling xiao-vm v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-vm)
+   Compiling xiao-xar v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-xar)
+   Compiling xiao-artifacts v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-artifacts)
+   Compiling xiao-runtime v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-runtime)
+   Compiling xiao-package v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-package)
+   Compiling xiao-codegen-llvm v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-codegen-llvm)
+   Compiling xiao-optimizer v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-optimizer)
+   Compiling xiao-ir v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-ir)
+   Compiling xiao-lifetime v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-lifetime)
+   Compiling xiao-types v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-types)
+   Compiling xiao-modules v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-modules)
+   Compiling xiao-config v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-config)
+   Compiling xiao-syntax v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-syntax)
+   Compiling xiao-intrinsics v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-intrinsics)
+   Compiling xiao-diagnostics v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-diagnostics)
+   Compiling xiao-i18n v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-i18n)
+   Compiling xiao-standard-library v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-standard-library)
+   Compiling xiao-lock v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-lock)
+   Compiling xiao-runtime-abi v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-runtime-abi)
+   Compiling xiao-source v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-source)
+    Finished `test` profile [optimized] target(s) in 5m 17s
+     Running unittests src\lib.rs (target\b4b-20261202\cargo\debug\deps\xiao_artifacts-3fb44ad8cb20efea.exe)
+     Running unittests src\lib.rs (target\b4b-20261202\cargo\debug\deps\xiao_bytecode-8ffd030c5a0468f4.exe)
+     Running unittests src\bin\xiaoc-check.rs (target\b4b-20261202\cargo\debug\deps\xiaoc_check-6608e992dfba6f44.exe)
+     Running tests\b0_a_api.rs (target\b4b-20261202\cargo\debug\deps\b0_a_api-4e41b3f42bf5bf95.exe)
+     Running tests\b4_cmath_tac.rs (target\b4b-20261202\cargo\debug\deps\b4_cmath_tac-f4287ce92dec1972.exe)
+     Running tests\fuzz_xiaoc.rs (target\b4b-20261202\cargo\debug\deps\fuzz_xiaoc-49af9b1919ca0908.exe)
+     Running tests\r2_tac.rs (target\b4b-20261202\cargo\debug\deps\r2_tac-0ea85e72b12f5949.exe)
+     Running unittests src\lib.rs (target\b4b-20261202\cargo\debug\deps\xiao_codegen_llvm-4ade0cfaedd3c943.exe)
+     Running tests\15e_ci_gated.rs (target\b4b-20261202\cargo\debug\deps\15e_ci_gated-ec7cefb4113b4c60.exe)
+     Running tests\n0_a.rs (target\b4b-20261202\cargo\debug\deps\n0_a-3f106dbbe9aa14fb.exe)
+     Running tests\n0_b_dynamic.rs (target\b4b-20261202\cargo\debug\deps\n0_b_dynamic-ca61961fa47b1a1d.exe)
+     Running tests\n0_c_errors.rs (target\b4b-20261202\cargo\debug\deps\n0_c_errors-23889065f5d81de1.exe)
+     Running tests\stdlib_bindings.rs (target\b4b-20261202\cargo\debug\deps\stdlib_bindings-49c984e22ff8d62b.exe)
+     Running unittests src\lib.rs (target\b4b-20261202\cargo\debug\deps\xiao_config-189c7c23e14e0193.exe)
+     Running tests\d05_config.rs (target\b4b-20261202\cargo\debug\deps\d05_config-6aed469564b8b19a.exe)
+     Running tests\spec_snapshots.rs (target\b4b-20261202\cargo\debug\deps\spec_snapshots-2ebeb29a4dc8b527.exe)
+     Running unittests src\lib.rs (target\b4b-20261202\cargo\debug\deps\xiao_diagnostics-8dc5b406571f3c86.exe)
+     Running unittests src\bin\xiao-diagnostics.rs (target\b4b-20261202\cargo\debug\deps\xiao_diagnostics-87250525c8b7fb56.exe)
+     Running unittests src\lib.rs (target\b4b-20261202\cargo\debug\deps\xiao_doc_coverage_rust-6f370790f0a00959.exe)
+     Running unittests src\main.rs (target\b4b-20261202\cargo\debug\deps\xiao_doc_coverage_rust-126fbeb6ce0e05a4.exe)
+     Running unittests src\lib.rs (target\b4b-20261202\cargo\debug\deps\xiao_driver-99bc3ceb11d3b026.exe)
+     Running unittests src\protocol_main.rs (target\b4b-20261202\cargo\debug\deps\xiao_core-ef9e71ff18c555e0.exe)
+     Running tests\18b_build_archive.rs (target\b4b-20261202\cargo\debug\deps\18b_build_archive-ec7cd260a30d156f.exe)
+     Running tests\20c_first_modules.rs (target\b4b-20261202\cargo\debug\deps\20c_first_modules-0c8d7a29c8f70e42.exe)
+     Running tests\20d_first_api.rs (target\b4b-20261202\cargo\debug\deps\20d_first_api-0929ad0c39091257.exe)
+     Running tests\20d_process_api.rs (target\b4b-20261202\cargo\debug\deps\20d_process_api-44d48fecc05d06e5.exe)
+     Running tests\20e_archive_wiring.rs (target\b4b-20261202\cargo\debug\deps\20e_archive_wiring-7364fc858b14377c.exe)
+     Running tests\20f_container_parameters.rs (target\b4b-20261202\cargo\debug\deps\20f_container_parameters-7a92926a2ec6ff69.exe)
+     Running tests\20g_set_mutation.rs (target\b4b-20261202\cargo\debug\deps\20g_set_mutation-e27895d4dbe010dc.exe)
+     Running tests\20h_set_methods.rs (target\b4b-20261202\cargo\debug\deps\20h_set_methods-f467ec8c1a026f3c.exe)
+     Running tests\20i_indexing_and_text.rs (target\b4b-20261202\cargo\debug\deps\20i_indexing_and_text-2745fbbdfc8edc59.exe)
+     Running tests\20j_dynamic_dict_keys.rs (target\b4b-20261202\cargo\debug\deps\20j_dynamic_dict_keys-62a9bc43a7842d98.exe)
+     Running tests\20k_dict_write.rs (target\b4b-20261202\cargo\debug\deps\20k_dict_write-ba53e9738cd445f2.exe)
+     Running tests\20l_dict_methods.rs (target\b4b-20261202\cargo\debug\deps\20l_dict_methods-77f1f116c56a8057.exe)
+     Running tests\20m_text_and_path.rs (target\b4b-20261202\cargo\debug\deps\20m_text_and_path-9074c4268c31b4a1.exe)
+     Running tests\20o_b1_imp_contract.rs (target\b4b-20261202\cargo\debug\deps\20o_b1_imp_contract-7f00197a2f8f35d3.exe)
+     Running tests\20o_b1_imp_resources.rs (target\b4b-20261202\cargo\debug\deps\20o_b1_imp_resources-5230382814c0670f.exe)
+     Running tests\20o_b1_imp_vm_performance.rs (target\b4b-20261202\cargo\debug\deps\20o_b1_imp_vm_performance-0ea77aa5fcc320f9.exe)
+     Running tests\20o_b1_probe.rs (target\b4b-20261202\cargo\debug\deps\20o_b1_probe-11586263db8aae10.exe)
+     Running tests\20o_b2_a1_identity.rs (target\b4b-20261202\cargo\debug\deps\20o_b2_a1_identity-7d4ddfd90743c82f.exe)
+     Running tests\20o_b2_a_contract.rs (target\b4b-20261202\cargo\debug\deps\20o_b2_a_contract-54bf23d38e9cb17c.exe)
+     Running tests\20o_b2_a_performance_protocol.rs (target\b4b-20261202\cargo\debug\deps\20o_b2_a_performance_protocol-ddbeb7fa39a91858.exe)
+     Running tests\20o_b2_a_resources.rs (target\b4b-20261202\cargo\debug\deps\20o_b2_a_resources-66d78ad7fb9e68ce.exe)
+     Running tests\20o_b2_b2_divide.rs (target\b4b-20261202\cargo\debug\deps\20o_b2_b2_divide-d9be753c16a247b4.exe)
+     Running tests\20o_b2_b3_wrapper.rs (target\b4b-20261202\cargo\debug\deps\20o_b2_b3_wrapper-9651573b146f8398.exe)
+     Running tests\20o_b2_b4_cmath_boundary.rs (target\b4b-20261202\cargo\debug\deps\20o_b2_b4_cmath_boundary-49ac623bccb5cba6.exe)
+error: test failed, to rerun pass `-p xiao-driver --test 20o_b2_b4_cmath_boundary`
+     Running tests\20o_b2_b4_cmath_library.rs (target\b4b-20261202\cargo\debug\deps\20o_b2_b4_cmath_library-1d61526df7e7965d.exe)
+     Running tests\20o_b2_b4_cmath_llvm.rs (target\b4b-20261202\cargo\debug\deps\20o_b2_b4_cmath_llvm-1e1e4a945b6db8b3.exe)
+     Running tests\20o_b2_b4_cmath_vm.rs (target\b4b-20261202\cargo\debug\deps\20o_b2_b4_cmath_vm-3f7ca864d77ce688.exe)
+     Running tests\20o_b2_b4_frontend.rs (target\b4b-20261202\cargo\debug\deps\20o_b2_b4_frontend-a23c3f0162de453a.exe)
+     Running tests\20o_b2_b4_numeric_range_routing.rs (target\b4b-20261202\cargo\debug\deps\20o_b2_b4_numeric_range_routing-91f40c486cd7202b.exe)
+     Running tests\20o_b2_b5_versions.rs (target\b4b-20261202\cargo\debug\deps\20o_b2_b5_versions-f5bf7525702b1f82.exe)
+     Running tests\20o_b2_b6_resources.rs (target\b4b-20261202\cargo\debug\deps\20o_b2_b6_resources-b43a4f22b1aa5542.exe)
+     Running tests\20o_b3_args_cli.rs (target\b4b-20261202\cargo\debug\deps\20o_b3_args_cli-c105998e91bebb82.exe)
+     Running tests\20o_b3_args_tutorial.rs (target\b4b-20261202\cargo\debug\deps\20o_b3_args_tutorial-84dcf3673d0c6f5f.exe)
+     Running tests\20o_b3_carrier.rs (target\b4b-20261202\cargo\debug\deps\20o_b3_carrier-7763986c4ebb29f6.exe)
+     Running tests\20o_b3_cli_tutorial.rs (target\b4b-20261202\cargo\debug\deps\20o_b3_cli_tutorial-96fe6212dc313039.exe)
+     Running tests\20o_b3_env.rs (target\b4b-20261202\cargo\debug\deps\20o_b3_env-c7f49de0189645c7.exe)
+     Running tests\20o_b3_env_tutorial.rs (target\b4b-20261202\cargo\debug\deps\20o_b3_env_tutorial-f61f91fa321679f8.exe)
+     Running tests\20o_b3_fs_tutorial.rs (target\b4b-20261202\cargo\debug\deps\20o_b3_fs_tutorial-fd010e78f668d2de.exe)
+     Running tests\20o_b3_log_native.rs (target\b4b-20261202\cargo\debug\deps\20o_b3_log_native-7a4ff64676be74de.exe)
+     Running tests\20o_b3_log_tutorial.rs (target\b4b-20261202\cargo\debug\deps\20o_b3_log_tutorial-9ffb460f0b4fd71c.exe)
+     Running tests\20o_b3_log_vm.rs (target\b4b-20261202\cargo\debug\deps\20o_b3_log_vm-887fede444ea9e08.exe)
+     Running tests\20o_b3_time_tutorial.rs (target\b4b-20261202\cargo\debug\deps\20o_b3_time_tutorial-5dcedb2981b998f7.exe)
+     Running tests\20o_b4_carrier.rs (target\b4b-20261202\cargo\debug\deps\20o_b4_carrier-c09793c7eed5ff51.exe)
+error: test failed, to rerun pass `-p xiao-driver --test 20o_b4_carrier`
+     Running tests\20o_static_float_equality.rs (target\b4b-20261202\cargo\debug\deps\20o_static_float_equality-663b0fc26be670c2.exe)
+     Running tests\22b_concurrency_wiring.rs (target\b4b-20261202\cargo\debug\deps\22b_concurrency_wiring-dabc8f228091c50b.exe)
+     Running tests\22c_runtime_gates.rs (target\b4b-20261202\cargo\debug\deps\22c_runtime_gates-6138904f423da40c.exe)
+     Running tests\22c_vm_concurrency.rs (target\b4b-20261202\cargo\debug\deps\22c_vm_concurrency-f97845ececdab8db.exe)
+     Running tests\22d_llvm_concurrency.rs (target\b4b-20261202\cargo\debug\deps\22d_llvm_concurrency-a8cce5e5f6e43e0c.exe)
+     Running tests\22e_release.rs (target\b4b-20261202\cargo\debug\deps\22e_release-bace5f2370cb3151.exe)
+     Running tests\artifact_size_regression.rs (target\b4b-20261202\cargo\debug\deps\artifact_size_regression-c85c216e7a5d5066.exe)
+error: test failed, to rerun pass `-p xiao-driver --test artifact_size_regression`
+     Running tests\b0_c_driver.rs (target\b4b-20261202\cargo\debug\deps\b0_c_driver-48fedb44fb9218a6.exe)
+     Running tests\b0_d_exit_codes.rs (target\b4b-20261202\cargo\debug\deps\b0_d_exit_codes-5892a1e2e8969b43.exe)
+     Running tests\c20_capability_probe.rs (target\b4b-20261202\cargo\debug\deps\c20_capability_probe-3e911e7f0796d59c.exe)
+     Running tests\compatibility_matrix.rs (target\b4b-20261202\cargo\debug\deps\compatibility_matrix-b7f43bc9c260670b.exe)
+     Running tests\cross_platform_release.rs (target\b4b-20261202\cargo\debug\deps\cross_platform_release-85696c79a051a29b.exe)
+     Running tests\d17c_archive.rs (target\b4b-20261202\cargo\debug\deps\d17c_archive-366b777ccb07e705.exe)
+     Running tests\d19a_differential.rs (target\b4b-20261202\cargo\debug\deps\d19a_differential-48ecb790ccf12a8a.exe)
+     Running tests\d19a_regression.rs (target\b4b-20261202\cargo\debug\deps\d19a_regression-b417bfb4a66357bc.exe)
+     Running tests\eighth_batch.rs (target\b4b-20261202\cargo\debug\deps\eighth_batch-c82944b43f9ce066.exe)
+     Running tests\i4a2_module_loading.rs (target\b4b-20261202\cargo\debug\deps\i4a2_module_loading-5fe2e434c610e116.exe)
+     Running tests\i4a2_retry.rs (target\b4b-20261202\cargo\debug\deps\i4a2_retry-1338fb2877602098.exe)
+     Running tests\i4b_session.rs (target\b4b-20261202\cargo\debug\deps\i4b_session-a0bef0462ef4d430.exe)
+     Running tests\n0_a_native_driver.rs (target\b4b-20261202\cargo\debug\deps\n0_a_native_driver-83fc8de1dab11170.exe)
+     Running tests\n0_b_dynamic_native.rs (target\b4b-20261202\cargo\debug\deps\n0_b_dynamic_native-d9fe18e260ee99a1.exe)
+     Running tests\native_benchmark_probe.rs (target\b4b-20261202\cargo\debug\deps\native_benchmark_probe-af65c17760f43d4b.exe)
+     Running tests\ninth_batch.rs (target\b4b-20261202\cargo\debug\deps\ninth_batch-54480feabdc9a213.exe)
+     Running tests\release_report.rs (target\b4b-20261202\cargo\debug\deps\release_report-428df5a83904fc66.exe)
+     Running tests\seventh_batch.rs (target\b4b-20261202\cargo\debug\deps\seventh_batch-7220888f3f0a848b.exe)
+     Running tests\u0_frontend.rs (target\b4b-20261202\cargo\debug\deps\u0_frontend-361b5519330dd0f7.exe)
+     Running tests\x0_a_protocol.rs (target\b4b-20261202\cargo\debug\deps\x0_a_protocol-94a36743c0d3599b.exe)
+     Running tests\y3_selector_plan.rs (target\b4b-20261202\cargo\debug\deps\y3_selector_plan-8a8259302fc70cd3.exe)
+     Running unittests src\lib.rs (target\b4b-20261202\cargo\debug\deps\xiao_i18n-efdb9824bf6bccae.exe)
+     Running tests\catalog.rs (target\b4b-20261202\cargo\debug\deps\catalog-e0237c78415d82f6.exe)
+     Running tests\language_pack.rs (target\b4b-20261202\cargo\debug\deps\language_pack-e9d89349a77e7fbd.exe)
+     Running unittests src\lib.rs (target\b4b-20261202\cargo\debug\deps\xiao_intrinsics-c237459a56893306.exe)
+     Running unittests src\lib.rs (target\b4b-20261202\cargo\debug\deps\xiao_ir-3001818062f6b9b3.exe)
+     Running tests\fuzz_snapshots.rs (target\b4b-20261202\cargo\debug\deps\fuzz_snapshots-488dfaf03854e75a.exe)
+     Running tests\r2_release_reconciliation.rs (target\b4b-20261202\cargo\debug\deps\r2_release_reconciliation-e5bca0da35b17980.exe)
+     Running tests\structure_snapshots.rs (target\b4b-20261202\cargo\debug\deps\structure_snapshots-757507571fd7cf7f.exe)
+     Running tests\u0_ir.rs (target\b4b-20261202\cargo\debug\deps\u0_ir-e9c3b29790dfdcf0.exe)
+     Running unittests src\lib.rs (target\b4b-20261202\cargo\debug\deps\xiao_lifetime-e24deddf177585c3.exe)
+     Running tests\a06_lifetime.rs (target\b4b-20261202\cargo\debug\deps\a06_lifetime-40edf7ed3eee2481.exe)
+     Running unittests src\lib.rs (target\b4b-20261202\cargo\debug\deps\xiao_lock-0183c0b6bc027090.exe)
+     Running unittests src\lib.rs (target\b4b-20261202\cargo\debug\deps\xiao_modules-9aa077f68ad71784.exe)
+     Running tests\c05_tables.rs (target\b4b-20261202\cargo\debug\deps\c05_tables-f1dd5fb20f9456e3.exe)
+     Running tests\d0_modules.rs (target\b4b-20261202\cargo\debug\deps\d0_modules-451d75b3536c249e.exe)
+     Running unittests src\lib.rs (target\b4b-20261202\cargo\debug\deps\xiao_optimizer-0106a652203b291f.exe)
+     Running tests\boundary_inputs.rs (target\b4b-20261202\cargo\debug\deps\boundary_inputs-bdd0596be2b70b22.exe)
+     Running unittests src\lib.rs (target\b4b-20261202\cargo\debug\deps\xiao_package-0bd1c44af8664a7f.exe)
+     Running tests\d1_package.rs (target\b4b-20261202\cargo\debug\deps\d1_package-45e2f98cfd3b6186.exe)
+     Running tests\e0_environment.rs (target\b4b-20261202\cargo\debug\deps\e0_environment-b9ba6e262aa00208.exe)
+     Running tests\e1_cache.rs (target\b4b-20261202\cargo\debug\deps\e1_cache-809d6cf3dce55736.exe)
+     Running tests\e2a_lockfile.rs (target\b4b-20261202\cargo\debug\deps\e2a_lockfile-e34d5e20f36fa859.exe)
+     Running tests\e2b_sync.rs (target\b4b-20261202\cargo\debug\deps\e2b_sync-8ea06c5b1dbb6fa4.exe)
+     Running tests\e3a_source.rs (target\b4b-20261202\cargo\debug\deps\e3a_source-7b2a2ddc7daab97e.exe)
+     Running tests\e3b_cache.rs (target\b4b-20261202\cargo\debug\deps\e3b_cache-cb7f1a191197ffdc.exe)
+     Running tests\e3c_remote.rs (target\b4b-20261202\cargo\debug\deps\e3c_remote-4cf57e96c522a59e.exe)
+     Running tests\e3d1_remote.rs (target\b4b-20261202\cargo\debug\deps\e3d1_remote-39d04603de62c99e.exe)
+     Running tests\e3d_config_edit.rs (target\b4b-20261202\cargo\debug\deps\e3d_config_edit-9f7d9c473af17786.exe)
+     Running tests\e3d_operations.rs (target\b4b-20261202\cargo\debug\deps\e3d_operations-7312e9d5ca5537d2.exe)
+     Running tests\e3d_solver.rs (target\b4b-20261202\cargo\debug\deps\e3d_solver-6c8c1e3007c36d2d.exe)
+     Running tests\e3d_version.rs (target\b4b-20261202\cargo\debug\deps\e3d_version-b6fb7e55e1dd83d3.exe)
+     Running tests\e4_language_pack.rs (target\b4b-20261202\cargo\debug\deps\e4_language_pack-2f9a7215b3cb179a.exe)
+     Running unittests src\lib.rs (target\b4b-20261202\cargo\debug\deps\xiao_platform-3d9a7e12581562e8.exe)
+     Running unittests src\lib.rs (target\b4b-20261202\cargo\debug\deps\xiao_runtime-806d0d71af4d3acf.exe)
+X09-DRIVER-006: 环境快照含无效的宿主编码
+X09-DRIVER-006: 环境快照含无效的宿主编码
+X09-DRIVER-006: 环境名称为空或含等号或 NUL
+X06-RUNTIME-012: 能力掩码含未知位（收到 0x0000000000000180，已知掩码 0x00000000000000ff）
+X09-DRIVER-007: 环境快照超过接纳上限
+X09-DRIVER-007: 环境快照超过接纳上限
+X09-DRIVER-007: 环境快照超过接纳上限
+X09-DRIVER-007: 环境快照超过接纳上限
+X09-DRIVER-006: 环境快照含无效的宿主编码
+X09-DRIVER-007: 环境快照超过接纳上限
+xiao-error class=recoverable code=X06-RUNTIME-009 message_id=runtime.user_error params={"message": Text("overflow")} span=4..9 exit_code=3
+error [X06-RUNTIME-009]: overflow
+at bytes 4..9
+     Running tests\b06_runtime.rs (target\b4b-20261202\cargo\debug\deps\b06_runtime-251bc2f479c67ad4.exe)
+     Running tests\b1_string_bridge.rs (target\b4b-20261202\cargo\debug\deps\b1_string_bridge-a9b73cf4bd0b912d.exe)
+     Running tests\b2_a1_identity_allocations.rs (target\b4b-20261202\cargo\debug\deps\b2_a1_identity_allocations-10c7ce61539a0758.exe)
+     Running tests\n0_c2_error_boundary.rs (target\b4b-20261202\cargo\debug\deps\n0_c2_error_boundary-b9f2fe747be2198b.exe)
+     Running tests\r2a_containers.rs (target\b4b-20261202\cargo\debug\deps\r2a_containers-0ca2a0a4035937e4.exe)
+     Running unittests src\lib.rs (target\b4b-20261202\cargo\debug\deps\xiao_runtime_abi-fc07d072e3b8f589.exe)
+     Running unittests src\lib.rs (target\b4b-20261202\cargo\debug\deps\xiao_source-4e8a1a1f2fc32909.exe)
+     Running unittests src\lib.rs (target\b4b-20261202\cargo\debug\deps\xiao_standard_library-5f002089b17ebad5.exe)
+     Running unittests src\lib.rs (target\b4b-20261202\cargo\debug\deps\xiao_syntax-3e5bbaf970c5f07b.exe)
+     Running tests\c05_tables.rs (target\b4b-20261202\cargo\debug\deps\c05_tables-df14d51fba79b3c8.exe)
+     Running tests\c0_containers.rs (target\b4b-20261202\cargo\debug\deps\c0_containers-474dd2d6f1638622.exe)
+     Running tests\c0_snapshots.rs (target\b4b-20261202\cargo\debug\deps\c0_snapshots-8d0027ddea6e4b46.exe)
+     Running tests\c2a_sets.rs (target\b4b-20261202\cargo\debug\deps\c2a_sets-8cc181bfac5a5675.exe)
+     Running tests\c2b_sets.rs (target\b4b-20261202\cargo\debug\deps\c2b_sets-f30e89c5cb9f53c3.exe)
+     Running tests\c2c_set_operations.rs (target\b4b-20261202\cargo\debug\deps\c2c_set_operations-f0adacf9dc39903f.exe)
+     Running tests\concurrency_annotations.rs (target\b4b-20261202\cargo\debug\deps\concurrency_annotations-903ef4289d8efaea.exe)
+     Running tests\d0_imports.rs (target\b4b-20261202\cargo\debug\deps\d0_imports-a9780337492e9d5d.exe)
+     Running tests\f04_functions.rs (target\b4b-20261202\cargo\debug\deps\f04_functions-fcc401bc2a7f3d9f.exe)
+     Running tests\lexical_snapshots.rs (target\b4b-20261202\cargo\debug\deps\lexical_snapshots-c82bdc5b0582c2b0.exe)
+     Running tests\p1_expression.rs (target\b4b-20261202\cargo\debug\deps\p1_expression-2b51fe068bf634f5.exe)
+     Running tests\p2_declarations.rs (target\b4b-20261202\cargo\debug\deps\p2_declarations-439cf9ce11673e4c.exe)
+     Running tests\p2_snapshots.rs (target\b4b-20261202\cargo\debug\deps\p2_snapshots-5ef57db21081d9fa.exe)
+     Running tests\p2_type_parameters.rs (target\b4b-20261202\cargo\debug\deps\p2_type_parameters-815caf1b35c1a593.exe)
+     Running tests\parser_snapshots.rs (target\b4b-20261202\cargo\debug\deps\parser_snapshots-c62229e039bbc6c9.exe)
+     Running unittests src\lib.rs (target\b4b-20261202\cargo\debug\deps\xiao_types-e56a06470eaacb17.exe)
+     Running tests\c05_tables.rs (target\b4b-20261202\cargo\debug\deps\c05_tables-cfcb277bdf829b08.exe)
+     Running tests\c0_containers.rs (target\b4b-20261202\cargo\debug\deps\c0_containers-46abef0b765590e7.exe)
+     Running tests\c0c1_snapshots.rs (target\b4b-20261202\cargo\debug\deps\c0c1_snapshots-c4cf49d3702fb99c.exe)
+     Running tests\c1_selectors.rs (target\b4b-20261202\cargo\debug\deps\c1_selectors-c1c360e5c07c715a.exe)
+     Running tests\c2a_sets.rs (target\b4b-20261202\cargo\debug\deps\c2a_sets-d1d30198cdf8d5e0.exe)
+     Running tests\c2a_snapshots.rs (target\b4b-20261202\cargo\debug\deps\c2a_snapshots-e24201f089ebb61b.exe)
+     Running tests\c2b_heterogeneous_sets.rs (target\b4b-20261202\cargo\debug\deps\c2b_heterogeneous_sets-849cbe6cfefa6552.exe)
+     Running tests\c2b_snapshots.rs (target\b4b-20261202\cargo\debug\deps\c2b_snapshots-0eab4b2b35ec37de.exe)
+     Running tests\c2c_set_operations.rs (target\b4b-20261202\cargo\debug\deps\c2c_set_operations-e6f843c2813efa98.exe)
+     Running tests\c2c_snapshots.rs (target\b4b-20261202\cargo\debug\deps\c2c_snapshots-c3de5177db09fb3a.exe)
+     Running tests\control_flow_snapshots.rs (target\b4b-20261202\cargo\debug\deps\control_flow_snapshots-1590a8eaea9b8b81.exe)
+     Running tests\d19a_fixed_random.rs (target\b4b-20261202\cargo\debug\deps\d19a_fixed_random-20ff0ff6df2cfc90.exe)
+     Running tests\f04_functions.rs (target\b4b-20261202\cargo\debug\deps\f04_functions-9f56f6d376243315.exe)
+     Running tests\i4a2_external_namespaces.rs (target\b4b-20261202\cargo\debug\deps\i4a2_external_namespaces-2213acaa6589e9fe.exe)
+     Running tests\s0_types.rs (target\b4b-20261202\cargo\debug\deps\s0_types-eeddfb1eea0d72cf.exe)
+     Running unittests src\lib.rs (target\b4b-20261202\cargo\debug\deps\xiao_vm-43d9b435c2549f78.exe)
+     Running tests\b0_b_production.rs (target\b4b-20261202\cargo\debug\deps\b0_b_production-84daf6625d73d42c.exe)
+     Running tests\b0_e_checkpoint_performance.rs (target\b4b-20261202\cargo\debug\deps\b0_e_checkpoint_performance-c80f3a67141cad16.exe)
+     Running tests\r2_iteration_values.rs (target\b4b-20261202\cargo\debug\deps\r2_iteration_values-14601ded3876df3b.exe)
+     Running tests\r2_selector_values.rs (target\b4b-20261202\cargo\debug\deps\r2_selector_values-178472e7c5fff5ea.exe)
+     Running tests\r2_set_values.rs (target\b4b-20261202\cargo\debug\deps\r2_set_values-cbe7451fb0b529ea.exe)
+     Running tests\r2_stack.rs (target\b4b-20261202\cargo\debug\deps\r2_stack-d6bfe44fed8cf815.exe)
+     Running tests\r2_table_values.rs (target\b4b-20261202\cargo\debug\deps\r2_table_values-e4657888f6a9034e.exe)
+     Running tests\r2_vectors.rs (target\b4b-20261202\cargo\debug\deps\r2_vectors-9804331819552728.exe)
+     Running unittests src\lib.rs (target\b4b-20261202\cargo\debug\deps\xiao_xar-a20f3f283c6bfd50.exe)
+     Running tests\fuzz_archive.rs (target\b4b-20261202\cargo\debug\deps\fuzz_archive-fcb986547f8ddf92.exe)
+   Doc-tests xiao_artifacts
+   Doc-tests xiao_bytecode
+   Doc-tests xiao_codegen_llvm
+   Doc-tests xiao_config
+   Doc-tests xiao_diagnostics
+   Doc-tests xiao_doc_coverage_rust
+   Doc-tests xiao_driver
+   Doc-tests xiao_i18n
+   Doc-tests xiao_intrinsics
+   Doc-tests xiao_ir
+   Doc-tests xiao_lifetime
+   Doc-tests xiao_lock
+   Doc-tests xiao_modules
+   Doc-tests xiao_optimizer
+   Doc-tests xiao_package
+   Doc-tests xiao_platform
+   Doc-tests xiao_runtime
+   Doc-tests xiao_runtime_abi
+   Doc-tests xiao_source
+   Doc-tests xiao_standard_library
+   Doc-tests xiao_syntax
+   Doc-tests xiao_types
+   Doc-tests xiao_vm
+   Doc-tests xiao_xar
+error: 3 targets failed:
+    `-p xiao-driver --test 20o_b2_b4_cmath_boundary`
+    `-p xiao-driver --test 20o_b4_carrier`
+    `-p xiao-driver --test artifact_size_regression`

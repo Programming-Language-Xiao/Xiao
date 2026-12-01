@@ -1,0 +1,33 @@
+F7-CARGO command=build locked=true removed=0
+   Compiling xiao-codegen-llvm v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-codegen-llvm)
+error[E0425]: cannot find type `IrStatement` in this scope
+    --> crates\xiao-codegen-llvm\src\dynamic\expression.rs:1358:21
+     |
+1358 |         statement: &IrStatement,
+     |                     ^^^^^^^^^^^ not found in this scope
+
+error[E0308]: mismatched types
+    --> crates\xiao-codegen-llvm\src\dynamic\expression.rs:1368:52
+     |
+1368 |             crate::arguments::fixed_argument_order(parameters, arguments).ok_or_else(|| {
+     |             -------------------------------------- ^^^^^^^^^^ expected `&[IrParameter]`, found `Vec<IrParameter>`
+     |             |
+     |             arguments to this function are incorrect
+     |
+     = note: expected reference `&[IrParameter]`
+                   found struct `Vec<IrParameter>`
+note: function defined here
+    --> crates\xiao-codegen-llvm\src\arguments.rs:9:15
+     |
+   9 | pub(crate) fn fixed_argument_order(
+     |               ^^^^^^^^^^^^^^^^^^^^
+  10 |     parameters: &[IrParameter],
+     |     --------------------------
+help: consider borrowing here
+     |
+1368 |             crate::arguments::fixed_argument_order(&parameters, arguments).ok_or_else(|| {
+     |                                                    +
+
+Some errors have detailed explanations: E0308, E0425.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `xiao-codegen-llvm` (lib) due to 2 previous errors

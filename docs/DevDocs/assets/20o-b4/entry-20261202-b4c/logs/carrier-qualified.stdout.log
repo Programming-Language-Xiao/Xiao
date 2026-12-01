@@ -1,0 +1,19 @@
+
+running 4 tests
+test carrier_capabilities_and_run_control ... B4C D:\project\Xiao\Xiao\target\b4c\evidence\b4c-carrier_capabilities_and_run_control-51264-1796158235948866900
+FAILED
+test carrier_native_matches_vm ... ignored, 需要显式 LLVM 工具链与本批发布 Runtime
+test carrier_replays_xiaoc_and_xar ... B4C D:\project\Xiao\Xiao\target\b4c\evidence\b4c-carrier_replays_xiaoc_and_xar-51264-1796158237750604000
+FAILED
+test carrier_types_ir_tac ... B4C D:\project\Xiao\Xiao\target\b4c\evidence\b4c-carrier_types_ir_tac-51264-1796158237838333800
+B4C 26 项导出、编号 64～89、墓碑 100、静态签名、双宽度 TAC 与隔离通过
+ok
+
+failures:
+
+failures:
+    carrier_capabilities_and_run_control
+    carrier_replays_xiaoc_and_xar
+
+test result: FAILED. 1 passed; 2 failed; 1 ignored; 0 measured; 0 filtered out; finished in 13.10s
+

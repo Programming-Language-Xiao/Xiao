@@ -704,6 +704,8 @@ pub enum IrType {
         /// 资源种类稳定名称。
         kind: String,
     },
+    /// JSON/TOML 的同线程拥有句柄。
+    JsonValue,
     /// 动态类型。
     Dynamic,
     /// 可跨任务边界传递的线程句柄类型。

@@ -222,6 +222,10 @@ impl<'source> Parser<'source> {
             && self.lookahead_kind(1) != Some(TokenKind::LeftParen))
             || self.starts_set_type()
             || self.starts_concurrency_declaration()
+            || (self.at_json_value_type()
+                && self
+                    .lookahead_kind(1)
+                    .is_some_and(is_declaration_name_token))
     }
 
     /// 解析 `type name [= expression]` 或 `const [type] name = expression`。
@@ -395,8 +399,17 @@ impl<'source> Parser<'source> {
         }
     }
 
+    /// 专用类型名仅在声明和注解位置具有类型含义。
+    pub(super) fn at_json_value_type(&self) -> bool {
+        self.at(TokenKind::Identifier) && self.current().text(self.source) == "json_value"
+    }
+
     /// 解析标量或 `set<T | U>` 类型注解；`const` 的集合限制由调用方处理。
     fn parse_declared_type(&mut self) -> Option<DeclaredType> {
+        if self.at_json_value_type() {
+            self.bump();
+            return Some(DeclaredType::JsonValue);
+        }
         if is_scalar_type_token(self.current().kind()) {
             let token = self.bump();
             let scalar = ScalarType::from_keyword(
@@ -542,7 +555,10 @@ impl<'source> Parser<'source> {
                 DeclaredType::Shared(inner) => FunctionTypeAnnotation::Shared(inner),
                 DeclaredType::SharedMut(inner) => FunctionTypeAnnotation::SharedMut(inner),
                 DeclaredType::LockGuard(inner) => FunctionTypeAnnotation::LockGuard(inner),
-                DeclaredType::Scalar(_) | DeclaredType::Set(_) | DeclaredType::Resource(_) => {
+                DeclaredType::Scalar(_)
+                | DeclaredType::Set(_)
+                | DeclaredType::Resource(_)
+                | DeclaredType::JsonValue => {
                     return None;
                 }
             });

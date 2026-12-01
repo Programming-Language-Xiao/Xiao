@@ -1,0 +1,13 @@
+F7-CARGO command=test locked=true removed=0
+   Compiling xiao-driver v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-driver)
+    Finished `test` profile [unoptimized] target(s) in 3.82s
+     Running tests\20o_b4_carrier.rs (target\b4b-20261202\cargo\debug\deps\20o_b4_carrier-1218285fb456ba19.exe)
+
+thread 'carrier_types_ir_tac' (79424) panicked at crates\xiao-driver\tests\20o_b4_carrier.rs:391:5:
+ExitStatus(ExitStatus(101)) 
+thread 'carrier_types_ir_tac' (17660) panicked at crates\xiao-driver\tests\20o_b4_carrier\isolation.rs:49:14:
+called `Result::unwrap()` on an `Err` value: Error("expected value", line: 1, column: 1)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+error: test failed, to rerun pass `-p xiao-driver --test 20o_b4_carrier`

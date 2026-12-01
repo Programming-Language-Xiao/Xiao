@@ -762,6 +762,7 @@ impl FrontendVmDriver {
             return DriverOutcome::Rejected(error);
         }
         let cache = cache_xiaoc(
+            ir,
             &program,
             request,
             optimization_fingerprint,
@@ -827,6 +828,7 @@ impl FrontendVmDriver {
 
 /// 将完整源码模块物化到全局内容寻址缓存；无项目根时保持会话隔离。
 fn cache_xiaoc(
+    ir: &xiao_ir::IrProgram,
     program: &TacProgram,
     request: &DriverRequest,
     optimization_fingerprint: Option<String>,
@@ -847,6 +849,7 @@ fn cache_xiaoc(
     let mut metadata = XiaocMetadata::new(request.resolved_module_name()).with_source_digest(
         Digest256::of_bytes(request.frontend.source.text().as_bytes()).as_hex(),
     );
+    metadata.dependencies = crate::data_dependencies::from_program(ir, program);
     if let Some(fingerprint) = optimization_fingerprint {
         metadata = metadata.with_optimization_fingerprint(fingerprint);
     }

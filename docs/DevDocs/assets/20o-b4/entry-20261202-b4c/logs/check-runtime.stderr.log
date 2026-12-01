@@ -1,0 +1,53 @@
+F7-CARGO command=check locked=true removed=0
+    Checking xiao-bytecode v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-bytecode)
+    Checking xiao-runtime v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-runtime)
+    Checking xiao-codegen-llvm v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-codegen-llvm)
+    Checking xiao-doc-coverage-rust v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-doc-coverage-rust)
+    Checking xiao-diagnostics v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-diagnostics)
+    Checking xiao-platform v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-platform)
+error[E0004]: non-exhaustive patterns: `&IrType::JsonValue` not covered
+   --> crates\xiao-codegen-llvm\src\dynamic\methods.rs:27:21
+    |
+ 27 |     let tag = match ty {
+    |                     ^^ pattern `&IrType::JsonValue` not covered
+    |
+note: `IrType` defined here
+   --> crates\xiao-ir\src\model.rs:644:1
+    |
+644 | pub enum IrType {
+    | ^^^^^^^^^^^^^^^
+...
+708 |     JsonValue,
+    |     --------- not covered
+    = note: the matched value is of type `&IrType`
+help: ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown
+    |
+ 70 ~         },
+ 71 +         &IrType::JsonValue => todo!()
+    |
+
+    Checking xiao-artifacts v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-artifacts)
+error[E0004]: non-exhaustive patterns: `&IrType::JsonValue` not covered
+   --> crates\xiao-codegen-llvm\src\dynamic\predicate.rs:86:11
+    |
+ 86 |     match ty {
+    |           ^^ pattern `&IrType::JsonValue` not covered
+    |
+note: `IrType` defined here
+   --> crates\xiao-ir\src\model.rs:644:1
+    |
+644 | pub enum IrType {
+    | ^^^^^^^^^^^^^^^
+...
+708 |     JsonValue,
+    |     --------- not covered
+    = note: the matched value is of type `&IrType`
+help: ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown
+    |
+107 ~         IrType::Runtime | IrType::Pool | IrType::OrdinaryHandle => true,
+108 ~         &IrType::JsonValue => todo!(),
+    |
+
+For more information about this error, try `rustc --explain E0004`.
+error: could not compile `xiao-codegen-llvm` (lib) due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...

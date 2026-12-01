@@ -686,6 +686,15 @@ impl<'source> Parser<'source> {
         if self.starts_concurrency_type() {
             return self.parse_concurrency_function_annotation();
         }
+        if self.at_json_value_type()
+            && !matches!(
+                self.lookahead_kind(1),
+                Some(TokenKind::Comma | TokenKind::RightParen | TokenKind::Equal)
+            )
+        {
+            self.bump();
+            return Some(FunctionTypeAnnotation::JsonValue);
+        }
         if self.current().kind() == TokenKind::None {
             self.bump();
             return Some(FunctionTypeAnnotation::None);
@@ -945,6 +954,7 @@ impl<'source> Parser<'source> {
                 | FunctionTypeAnnotation::Scalar(_)
                 | FunctionTypeAnnotation::None
                 | FunctionTypeAnnotation::Resource(_)
+                | FunctionTypeAnnotation::JsonValue
                 | FunctionTypeAnnotation::Dict(_)
                 | FunctionTypeAnnotation::Runtime
                 | FunctionTypeAnnotation::Pool
@@ -979,6 +989,7 @@ impl<'source> Parser<'source> {
                 FunctionTypeAnnotation::Scalar(_)
                 | FunctionTypeAnnotation::None
                 | FunctionTypeAnnotation::Resource(_)
+                | FunctionTypeAnnotation::JsonValue
                 | FunctionTypeAnnotation::Dict(_)
                 | FunctionTypeAnnotation::Runtime
                 | FunctionTypeAnnotation::Pool
@@ -991,6 +1002,7 @@ impl<'source> Parser<'source> {
             FunctionTypeAnnotation::Scalar(_)
             | FunctionTypeAnnotation::None
             | FunctionTypeAnnotation::Resource(_)
+            | FunctionTypeAnnotation::JsonValue
             | FunctionTypeAnnotation::Runtime
             | FunctionTypeAnnotation::Pool => {}
             FunctionTypeAnnotation::Thread(element)

@@ -39,7 +39,7 @@ impl<'source> TypeChecker<'source> {
 
     /// 检查 C0 容器字面量，并将 C2-A 集合交给独立集合模块。
     pub(super) fn check_container_expression(&mut self, expression: &Expression) -> Type {
-        match expression {
+        let ty = match expression {
             Expression::ArrayLiteral { elements, .. } => {
                 let types = elements
                     .iter()
@@ -65,6 +65,27 @@ impl<'source> TypeChecker<'source> {
             }
             Expression::SetLiteral { elements, span } => self.check_set_literal(elements, *span),
             _ => Type::Dynamic,
+        };
+        self.check_data_storage(&ty, expression.span());
+        ty
+    }
+
+    /// 禁止把 JSON/TOML 值放进通用容器或表字段。
+    pub(super) fn check_data_storage(&mut self, ty: &Type, span: SourceSpan) {
+        let ty = self.context.apply(ty);
+        if ty.contains_data_value() {
+            self.call_error(span, "json_value 只能由变量和静态函数签名承载");
+        } else if !ty.free_vars().is_empty() {
+            self.data_storage_checks.push((span, ty));
+        }
+    }
+
+    /// 函数及容器可先记录类型变量，约束收集结束后再决定能否承载。
+    pub(super) fn finalize_data_storage(&mut self) {
+        for (span, ty) in std::mem::take(&mut self.data_storage_checks) {
+            if self.context.apply(&ty).contains_data_value() {
+                self.call_error(span, "json_value 只能由变量和静态函数签名承载");
+            }
         }
     }
 
@@ -641,7 +662,8 @@ fn direct_children(
         | Type::Shared(_)
         | Type::SharedMut(_)
         | Type::LockGuard(_)
-        | Type::OrdinaryHandle => {}
+        | Type::OrdinaryHandle
+        | Type::JsonValue => {}
     }
     children
 }

@@ -2,7 +2,50 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use xiao_ir::{IrModule, IrProgram, IrStatement, IrStatementKind};
+use xiao_ir::{
+    IrExpression, IrExpressionKind, IrImportItem, IrModule, IrProgram, IrStatement, IrStatementKind,
+};
+
+/// 返回数据值库的真实模块及其在根命名空间下的限定名。
+pub(super) fn data_module_binding<'a>(
+    item: &IrImportItem,
+    canonical: &'a str,
+    modules: &[IrModule],
+) -> Option<(&'a str, Option<&'a str>)> {
+    let (identity, member) = match (&item.selected, canonical) {
+        (None, "stdlib.json" | "stdlib.toml") => {
+            let (_, short) = canonical.split_once('.').unwrap();
+            (
+                canonical,
+                (item.binding_module != item.module).then_some(short),
+            )
+        }
+        (Some(selected), "stdlib") if selected.text == "json" => ("stdlib.json", None),
+        (Some(selected), "stdlib") if selected.text == "toml" => ("stdlib.toml", None),
+        _ => return None,
+    };
+    modules
+        .iter()
+        .any(|module| module.name == identity)
+        .then_some((identity, member))
+}
+
+/// 提取模块别名或根命名空间成员的源码路径。
+pub(super) fn data_module_reference(
+    expression: &IrExpression,
+) -> Option<(&xiao_ir::IrName, Option<&str>)> {
+    match &expression.kind {
+        IrExpressionKind::Name { name } => Some((name, None)),
+        IrExpressionKind::Member { object, member } => {
+            let (name, None) = data_module_reference(object)? else {
+                return None;
+            };
+            Some((name, Some(&member.text)))
+        }
+        IrExpressionKind::Group { expression } => data_module_reference(expression),
+        _ => None,
+    }
+}
 
 /// 从入口导入出发计算模块闭包；模块索引仅用于查找，每个可达模块体至多访问一次。
 ///
@@ -91,7 +134,7 @@ fn collect_imports(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use xiao_ir::{IrEntryMode, IrImportItem, IrName, IrSpan};
+    use xiao_ir::{IrEntryMode, IrName, IrSpan};
 
     #[test]
     /// 命名空间选择导入只展开所选子模块，不把同级未选模块的依赖纳入闭包。

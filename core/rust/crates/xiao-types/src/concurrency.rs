@@ -99,7 +99,8 @@ pub fn concurrency_capabilities(ty: &Type) -> ConcurrencyCapabilities {
         | Type::Runtime
         | Type::Pool
         | Type::LockGuard(_)
-        | Type::OrdinaryHandle => ConcurrencyCapabilities::rejected(),
+        | Type::OrdinaryHandle
+        | Type::JsonValue => ConcurrencyCapabilities::rejected(),
     }
 }
 

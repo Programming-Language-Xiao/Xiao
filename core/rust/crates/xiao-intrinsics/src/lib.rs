@@ -10,6 +10,9 @@ use std::fmt;
 /// `0` 永远不是有效 intrinsic。
 pub const INVALID_INTRINSIC_ID: u32 = 0;
 
+/// 构建 intrinsic 表的声明原文，供产物计算稳定摘要。
+pub const DECLARATION_SOURCE: &str = include_str!("../intrinsics.json");
+
 /// 稳定的内置函数数字身份，固定为 `u32`。
 #[derive(Clone, Copy, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
 pub struct IntrinsicId(u32);
@@ -66,6 +69,8 @@ pub enum IntrinsicKind {
     Fs,
     Env,
     Log,
+    /// JSON 与 TOML 内存数据操作。
+    Data,
     Print,
     Input,
     ResourceOpenFile,
@@ -114,6 +119,10 @@ pub enum ValueType {
     TwoStrings,
     TwoStringsAndBool,
     ThreeStrings,
+    /// JSON 和 TOML 共用的值类型。
+    JsonValue,
+    /// 由各数据操作声明的多个必填参数。
+    DataParameters,
     Error,
     File,
     Directory,
@@ -256,6 +265,8 @@ pub const fn validate_capability_mask(value: u64) -> Result<(), CapabilityMaskEr
 /// VM 绑定键；实现层再把它映射为函数。
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum VmBinding {
+    /// JSON 或 TOML 数据操作。
+    Data(DataOperation),
     ScalarCast,
     CharConstructor,
     SetNew,
@@ -309,6 +320,8 @@ pub enum VmBinding {
 /// Runtime ABI 绑定键。
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum AbiBinding {
+    /// 借读输入并交付独立拥有输出槽的数据操作。
+    Data(DataOperation),
     ErrorNew,
     ErrorCode,
     LfloatDivide,
@@ -616,6 +629,16 @@ pub fn validate_table() -> Result<(), ContractError> {
                 return Err(ContractError::MissingAbiBinding(declaration.id));
             }
             match declaration.kind {
+                IntrinsicKind::Data => {
+                    let VmBinding::Data(operation) = declaration.vm_binding else {
+                        return Err(ContractError::MissingVmBinding(declaration.id));
+                    };
+                    if declaration.abi_binding != AbiBinding::Data(operation)
+                        || declaration.capability != Capability::None
+                    {
+                        return Err(ContractError::SignatureMismatch(declaration.id));
+                    }
+                }
                 IntrinsicKind::ScalarConversion => {
                     if declaration.signature.arity != Arity::One
                         || declaration.signature.parameter != ValueType::Dynamic
@@ -948,7 +971,7 @@ mod tests {
             .map(|d| d.id.get())
             .collect();
         active.sort_unstable();
-        assert_eq!(active, (1..=63).collect::<Vec<_>>());
+        assert_eq!(active, (1..=89).collect::<Vec<_>>());
         for (index, &(name, vm, abi)) in CMATH_DECLARATIONS.iter().enumerate() {
             let id = IntrinsicId::new(34 + index as u32).unwrap();
             let declaration = active_by_id(id).unwrap();
@@ -1051,7 +1074,6 @@ mod tests {
         assert_eq!(declaration.abi_binding, AbiBinding::ErrorCode);
         assert_eq!(declaration.effects, Effects::Allocates);
         assert_eq!(declaration.capability, Capability::None);
-        assert_eq!(declarations().len(), 64);
         assert_eq!(
             declarations()
                 .iter()

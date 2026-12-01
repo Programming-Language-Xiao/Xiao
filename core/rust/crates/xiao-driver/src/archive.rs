@@ -270,6 +270,7 @@ pub fn build_archive(
         Err(error) => return Err(failure(error)),
     };
     let identity = xiao_standard_library::current_standard_library_identity();
+    let data_modules = &closure.stdlib_modules;
     let mut builder = XarBuilder::new(ArchiveIndex {
         schema_major: INDEX_SCHEMA_MAJOR,
         schema_minor: ARCHIVE_INDEX_SCHEMA_MINOR,
@@ -288,7 +289,7 @@ pub fn build_archive(
         required_capabilities: 0,
         required_features: 0,
     })
-    .with_requirements(&identity, closure.stdlib_modules, closure.intrinsics)
+    .with_requirements(&identity, data_modules.iter().cloned(), closure.intrinsics)
     .map_err(xar_failure)?;
     let mut records = Vec::new();
     let mut observations = Vec::new();
@@ -297,8 +298,15 @@ pub fn build_archive(
             continue;
         }
         check_cancelled(cancellation)?;
-        let (bytes, record, hit) =
-            cached_module(module, compiled, request, &lock_digest, &store, &cached)?;
+        let (bytes, record, hit) = cached_module(
+            module,
+            compiled,
+            request,
+            &lock_digest,
+            &store,
+            &cached,
+            data_modules,
+        )?;
         let logical_path = if module == "entry" {
             "entry.xiaoc".to_owned()
         } else {
@@ -395,6 +403,7 @@ fn cached_module(
     lock_digest: &str,
     store: &ArtifactStore,
     cached: &[GlobalRecord],
+    data_modules: &std::collections::BTreeSet<String>,
 ) -> Result<(Vec<u8>, GlobalRecord, bool), ArchiveBuildError> {
     let mut optimization =
         OptimizationConfig::baseline("portable").with_level(request.optimization_level);
@@ -405,11 +414,14 @@ fn cached_module(
         .as_str()
         .to_owned();
     let source_digest = Digest256::of_bytes(compiled.request.source.text().as_bytes()).as_hex();
+    let dependencies = crate::data_dependencies::for_modules(&compiled.artifact.ir, |name| {
+        data_modules.contains(name)
+    });
     let request_key = Digest256::of_bytes(
         &serde_json::to_vec(&json!({
             "archive_cache_version": 1, "generator": xiao_codegen_llvm::CODEGEN_VERSION,
             "runtime_abi": xiao_runtime_abi::ABI_ENCODED_VERSION,
-            "stdlib": xiao_standard_library::STDLIB_INTERFACE_VERSION,
+            "stdlib": xiao_standard_library::STDLIB_INTERFACE_VERSION, "data_dependencies": dependencies,
             "ir": compiled.artifact.ir, "module": module,
             "source": source_digest, "optimization": fingerprint, "lock": lock_digest,
             "debug": request.debug, "toolchain": xiao_xar::toolchain_fingerprint(),
@@ -432,6 +444,7 @@ fn cached_module(
             || file.metadata.optimization_fingerprint != fingerprint
             || file.metadata.dependency_lock_digest != lock_digest
             || file.metadata.debug_active != request.debug
+            || file.metadata.dependencies != dependencies
         {
             return Err(failure("归档缓存记录与已验证对象的构建身份不一致"));
         }
@@ -444,6 +457,7 @@ fn cached_module(
         .with_source_digest(source_digest)
         .with_optimization_fingerprint(fingerprint)
         .with_dependency_lock_digest(lock_digest);
+    metadata.dependencies = dependencies;
     if request.debug {
         metadata = metadata.with_debug("0.1.0");
     }

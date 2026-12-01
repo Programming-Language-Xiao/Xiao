@@ -7,6 +7,10 @@
 //! `order` 逐条释放。动态错误发生时按同一份计划展开当前作用域栈。
 
 use super::constants::constant_value;
+#[path = "resource_intrinsics.rs"]
+/// 资源与进程的原语调用契约。
+mod resource_intrinsics;
+use resource_intrinsics::{resource_argument, validate_resource_contract};
 #[path = "call_arguments.rs"]
 mod call_arguments;
 use call_arguments::bind_arguments;
@@ -36,6 +40,9 @@ mod array_intrinsics;
 /// 并发计划、隔离子 VM 和边界错误。
 #[path = "concurrent.rs"]
 mod concurrent;
+/// JSON/TOML 原语的绑定及控制转发。
+#[path = "data_intrinsics.rs"]
+mod data_intrinsics;
 #[path = "env_intrinsics.rs"]
 mod env_intrinsics;
 #[path = "fs_intrinsics.rs"]
@@ -1879,6 +1886,9 @@ impl<'p, C: Carrier, S: VmEventSink> Vm<'p, C, S> {
         let declaration = active_by_id(id).ok_or_else(|| {
             Fault::Error(XiaoError::invalid_value(format!("未知 intrinsic ID {id}")))
         })?;
+        if let VmBinding::Data(operation) = declaration.vm_binding {
+            return self.execute_data(operation, arguments, span);
+        }
         if declaration.kind == xiao_intrinsics::IntrinsicKind::Time {
             return self.execute_time(declaration, arguments, span);
         }
@@ -2255,43 +2265,6 @@ impl<'p, C: Carrier, S: VmEventSink> Vm<'p, C, S> {
 /// 将 intrinsic 输出值格式化为稳定文本，并把 Runtime 错误转成 VM 故障。
 fn intrinsic_value_text(value: &RuntimeValue) -> Result<String, Fault> {
     value.display_text().map_err(Fault::Error)
-}
-
-/// 校验资源 intrinsic 的静态契约，避免 VM 绑定与生成表漂移。
-fn validate_resource_contract(
-    declaration: &xiao_intrinsics::IntrinsicDecl,
-    parameter: xiao_intrinsics::ValueType,
-    return_type: xiao_intrinsics::ValueType,
-    effects: xiao_intrinsics::Effects,
-) -> Result<(), Fault> {
-    if declaration.abi_binding == xiao_intrinsics::AbiBinding::None
-        || declaration.capability
-            != match declaration.vm_binding {
-                xiao_intrinsics::VmBinding::ProcessSpawn
-                | xiao_intrinsics::VmBinding::ProcessWait
-                | xiao_intrinsics::VmBinding::ProcessClose => xiao_intrinsics::Capability::Process,
-                _ => xiao_intrinsics::Capability::Filesystem,
-            }
-        || declaration.signature.arity != xiao_intrinsics::Arity::One
-        || declaration.signature.parameter != parameter
-        || declaration.signature.return_type != return_type
-        || declaration.effects != effects
-    {
-        return Err(Fault::Error(XiaoError::invalid_value(
-            "资源 intrinsic 契约与 VM/ABI 绑定不一致",
-        )));
-    }
-    Ok(())
-}
-
-/// 保留资源入口的一元位置参数形状；类型与宿主访问交给共用 Runtime。
-fn resource_argument(arguments: &[BoundArgument]) -> Result<&RuntimeValue, Fault> {
-    match arguments {
-        [argument] if argument.keyword.is_none() => Ok(&argument.value),
-        _ => Err(Fault::Error(XiaoError::invalid_value(
-            "资源入口必须接收一个位置参数",
-        ))),
-    }
 }
 
 /// 将契约签名的标量结果类别映射为 Runtime 转换目标。

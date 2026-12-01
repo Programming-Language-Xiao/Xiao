@@ -1,0 +1,18 @@
+F7-CARGO command=build locked=true removed=0
+   Compiling xiao-codegen-llvm v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-codegen-llvm)
+warning: method `function_symbol` is never used
+   --> crates\xiao-codegen-llvm\src\dynamic.rs:764:8
+    |
+193 | impl<'a> DynamicGenerator<'a> {
+    | ----------------------------- method in this implementation
+...
+764 |     fn function_symbol(&self, name: &str) -> String {
+    |        ^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+   Compiling xiao-package v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-package)
+   Compiling xiao-xar v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-xar)
+warning: `xiao-codegen-llvm` (lib) generated 1 warning
+   Compiling xiao-driver v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-driver)
+    Finished `dev` profile [unoptimized] target(s) in 17.20s

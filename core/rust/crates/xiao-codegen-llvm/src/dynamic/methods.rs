@@ -26,6 +26,7 @@ pub(super) struct CallbackContext {
 pub(super) fn method_type(ty: &IrType) -> Result<u32> {
     let tag = match ty {
         IrType::None => XiaoValueTag::None,
+        IrType::JsonValue => XiaoValueTag::JsonValue,
         IrType::Dynamic | IrType::Variable { .. } => return Ok(TABLE_METHOD_DYNAMIC_TYPE),
         IrType::Scalar { name } => match name.as_str() {
             "bool" => XiaoValueTag::Bool,

@@ -566,7 +566,8 @@ impl<'source> TypeChecker<'source> {
                 self.reject_resource_constraint_path(constraint_path);
                 self.check_resource_declaration(target, *resource, value);
             }
-            DeclaredType::Thread(_)
+            DeclaredType::JsonValue
+            | DeclaredType::Thread(_)
             | DeclaredType::Task(_)
             | DeclaredType::Runtime
             | DeclaredType::Pool
@@ -591,7 +592,7 @@ impl<'source> TypeChecker<'source> {
                 INVALID_DECLARATION_PATH_CODE,
                 "x03.type.invalid_path",
                 path.span(),
-                "并发句柄类型不能携带容器路径约束".to_owned(),
+                "句柄类型不能携带容器路径约束".to_owned(),
             );
         }
         let expected = declared_type_to_type(declared_type);
@@ -741,6 +742,7 @@ impl<'source> TypeChecker<'source> {
                 false
             }
             Some(DeclaredType::Resource(_))
+            | Some(DeclaredType::JsonValue)
             | Some(DeclaredType::Set(_))
             | Some(DeclaredType::Thread(_))
             | Some(DeclaredType::Task(_))
@@ -804,6 +806,7 @@ impl<'source> TypeChecker<'source> {
                 DeclaredType::Scalar(scalar) => Type::scalar(*scalar),
                 DeclaredType::Resource(resource) => Type::Resource(*resource),
                 DeclaredType::Set(_) => Type::Dynamic,
+                DeclaredType::JsonValue => Type::JsonValue,
                 DeclaredType::Thread(_)
                 | DeclaredType::Task(_)
                 | DeclaredType::Runtime
@@ -911,6 +914,7 @@ fn declared_type_to_type(declared: &DeclaredType) -> Type {
     match declared {
         DeclaredType::Scalar(scalar) => Type::scalar(*scalar),
         DeclaredType::Resource(resource) => Type::Resource(*resource),
+        DeclaredType::JsonValue => Type::JsonValue,
         DeclaredType::Set(annotation) => Type::Set(crate::SetType::heterogeneous(
             annotation
                 .members
@@ -939,6 +943,7 @@ fn annotation_to_type(annotation: &FunctionTypeAnnotation) -> Type {
         FunctionTypeAnnotation::Scalar(scalar) => Type::scalar(*scalar),
         FunctionTypeAnnotation::None => Type::None,
         FunctionTypeAnnotation::Resource(resource) => Type::Resource(*resource),
+        FunctionTypeAnnotation::JsonValue => Type::JsonValue,
         FunctionTypeAnnotation::Set(_) => Type::set(Type::Dynamic),
         FunctionTypeAnnotation::Array(element) => Type::array(annotation_to_type(element)),
         FunctionTypeAnnotation::Dict(annotation) => {

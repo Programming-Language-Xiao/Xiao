@@ -112,8 +112,8 @@ pub(super) fn record(build: &NativeBuildRequest, artifact: &NativeArtifact, exit
     assert_eq!(evidence.verification, ArtifactVerification::Complete);
     assert_eq!(evidence.object_format, build.target.object_format);
     assert_eq!(metadata.target, build.target.triple);
-    assert_eq!(metadata.runtime_abi_min, 0x0001_0014);
-    assert_eq!(metadata.runtime_abi_max, 0x0001_0014);
+    assert_eq!(metadata.runtime_abi_min, 0x0001_0015);
+    assert_eq!(metadata.runtime_abi_max, 0x0001_0015);
     assert_eq!(metadata.generator_version, 28);
     assert_eq!(metadata.stdlib.stdlib_interface_version, 1);
     assert_eq!(

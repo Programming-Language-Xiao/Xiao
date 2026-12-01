@@ -218,6 +218,7 @@ impl<'a> Lowerer<'a> {
                 declared_type: declared_type.as_ref().map(|ty| match ty {
                     DeclaredType::Scalar(scalar) => scalar.as_str().to_owned(),
                     DeclaredType::Resource(resource) => resource.as_str().to_owned(),
+                    DeclaredType::JsonValue => "json_value".to_owned(),
                     DeclaredType::Set(_) => "set".to_owned(),
                     DeclaredType::Thread(_) => "thread".to_owned(),
                     DeclaredType::Task(_) => "task".to_owned(),
@@ -777,6 +778,7 @@ pub fn lower_type(ty: &Type) -> IrType {
         Type::None => IrType::None,
         Type::Variable(id) => IrType::Variable { id: id.get() },
         Type::Dynamic => IrType::Dynamic,
+        Type::JsonValue => IrType::JsonValue,
         Type::Function {
             parameters,
             return_type,
@@ -958,6 +960,7 @@ fn lower_declared_type(declared: &DeclaredType) -> IrType {
         DeclaredType::Scalar(scalar) => IrType::Scalar {
             name: scalar.as_str().to_owned(),
         },
+        DeclaredType::JsonValue => IrType::JsonValue,
         DeclaredType::Resource(resource) => IrType::Resource {
             kind: resource.as_str().to_owned(),
         },
@@ -1092,6 +1095,7 @@ fn lower_function_annotation(annotation: &FunctionTypeAnnotation) -> IrType {
             name: scalar.as_str().to_owned(),
         },
         FunctionTypeAnnotation::None => IrType::None,
+        FunctionTypeAnnotation::JsonValue => IrType::JsonValue,
         FunctionTypeAnnotation::Resource(resource) => IrType::Resource {
             kind: resource.as_str().to_owned(),
         },
@@ -1222,10 +1226,12 @@ fn lower_modules(project: &ProjectModuleResult, source: &SourceFile) -> Vec<IrMo
                 // own source so scalar/`chr` intrinsic IDs survive lowering;
                 // ordinary project modules retain the historical summary-only
                 // lowering boundary.
-                let checked_types = name
-                    .to_string()
-                    .starts_with("stdlib.")
-                    .then(|| xiao_types::check(module_source, program));
+                let identity = name.to_string();
+                let checked_types = identity.starts_with("stdlib.").then(|| {
+                    xiao_types::TypeChecker::new(module_source)
+                        .with_official_module(&identity)
+                        .check_program(program)
+                });
                 let mut lowerer = Lowerer {
                     source: module_source,
                     type_result: checked_types.as_ref().unwrap_or(&empty_types),

@@ -116,6 +116,7 @@ const EXECUTABLE_STANDARD_MODULES: &[&str] = &[
     "env",
     "fs",
     "hex",
+    "json",
     "log",
     "math",
     "os",
@@ -124,6 +125,7 @@ const EXECUTABLE_STANDARD_MODULES: &[&str] = &[
     "statistics",
     "text",
     "time",
+    "toml",
     "url",
 ];
 
@@ -262,11 +264,13 @@ mod tests {
     }
 
     #[test]
-    /// cmath仅开放冻结模块；未知/后置源码不能因索引存在而自动执行。
+    /// 已接线模块开放双导入，未登记源码不能因索引存在而自动执行。
     fn executable_standard_module_registration_is_explicit() {
         for prefix in ["std", "stdlib"] {
-            assert!(require_executable_standard_module(&format!("{prefix}.cmath")).is_ok());
-            for module in ["json", "toml", "cmath.unknown", "missing"] {
+            for module in ["cmath", "json", "toml"] {
+                assert!(require_executable_standard_module(&format!("{prefix}.{module}")).is_ok());
+            }
+            for module in ["future_data", "cmath.unknown", "missing"] {
                 let identity = format!("{prefix}.{module}");
                 assert_eq!(
                     require_executable_standard_module(&identity).unwrap_err(),
@@ -295,7 +299,7 @@ mod tests {
             let modified = format!("{}{}", &original[..start], &original[end..]);
             fs::write(root.0.join("cmath.xiao"), modified).unwrap();
             fs::write(
-                root.0.join("json.xiao"),
+                root.0.join("future_data.xiao"),
                 "def fake() -> int\n    return 1\n",
             )
             .unwrap();
@@ -305,10 +309,10 @@ mod tests {
                 standard_library_root: root.0.clone(),
                 standard_library: OnceLock::new(),
             };
-            assert!(loader.contains("stdlib.json"));
+            assert!(loader.contains("stdlib.future_data"));
             assert!(
                 loader
-                    .compile("stdlib.json")
+                    .compile("stdlib.future_data")
                     .unwrap_err()
                     .contains("尚未接通执行入口")
             );

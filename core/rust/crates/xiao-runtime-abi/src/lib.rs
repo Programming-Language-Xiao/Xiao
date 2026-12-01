@@ -23,7 +23,7 @@
 /// 当前 ABI 的主版本。
 pub const ABI_MAJOR_VERSION: u32 = 1;
 /// 当前 ABI 的次版本；新增兼容入口只递增此字段。
-pub const ABI_MINOR_VERSION: u32 = 20;
+pub const ABI_MINOR_VERSION: u32 = 21;
 
 /// 原生驱动向启动适配器传递单次 stdin 注入随机数的参数前缀。
 #[doc(hidden)]
@@ -32,9 +32,13 @@ pub const NATIVE_ENVIRONMENT_STDIN_PREFIX: &str = "--__xiao-run-environment-stdi
 #[doc(hidden)]
 pub const NATIVE_ENVIRONMENT_NONCE_ENV: &str = "XIAO_INTERNAL_RUN_ENVIRONMENT_NONCE";
 
+/// 共享 JSON/TOML 值的 ABI 入口。
+mod data;
 /// 原生驱动与静态 Runtime 的私有启动约定。
 #[doc(hidden)]
 pub mod native_control;
+/// JSON/TOML 的借读调用与字节解析入口。
+pub use data::*;
 /// 兼容旧调用方的主版本常量。
 pub const ABI_VERSION: u32 = ABI_MAJOR_VERSION;
 /// ABI 版本编码的高位宽度。
@@ -484,6 +488,8 @@ impl XiaoValueTag {
     pub const ExternalResource: Self = Self(17);
     /// Runtime 管理的不透明并发句柄；种类由 `XiaoConcurrencyKind` 区分。
     pub const Concurrency: Self = Self(18);
+    /// 同一 Runtime 线程持有的 JSON/TOML 不可变值。
+    pub const JsonValue: Self = Self(19);
 
     /// 从 ABI 原始标签构造值；未知标签由 Runtime 入口拒绝。
     #[must_use]
@@ -500,7 +506,7 @@ impl XiaoValueTag {
     /// 判断标签是否属于当前 ABI 版本。
     #[must_use]
     pub const fn is_known(self) -> bool {
-        self.0 <= Self::Concurrency.0
+        self.0 <= Self::JsonValue.0
     }
 }
 
@@ -566,6 +572,7 @@ impl XiaoValueTag {
                 | Self::Lint
                 | Self::Lfloat
                 | Self::ExternalResource
+                | Self::JsonValue
         )
     }
 
@@ -1518,9 +1525,9 @@ mod tests {
     #[test]
     /// 版本编码能区分主版本并保留次版本比较空间。
     fn version_encoding_is_stable() {
-        assert_eq!(ABI_ENCODED_VERSION, 0x0001_0014);
+        assert_eq!(ABI_ENCODED_VERSION, 0x0001_0015);
         assert_eq!(ABI_MAJOR_VERSION, 1);
-        assert_eq!(ABI_MINOR_VERSION, 20);
+        assert_eq!(ABI_MINOR_VERSION, 21);
     }
 
     #[test]
@@ -1529,6 +1536,8 @@ mod tests {
         assert_eq!(XiaoValueTag::ExternalResource.raw(), 17);
         assert_eq!(XiaoValueTag::Concurrency.raw(), 18);
         assert!(XiaoValueTag::Concurrency.is_known());
+        assert_eq!(XiaoValueTag::JsonValue.raw(), 19);
+        assert!(XiaoValueTag::JsonValue.owns_strong_handle());
         assert_eq!(XiaoConcurrencyKind::Runtime.raw(), 1);
         assert_eq!(XiaoConcurrencyKind::LockGuard.raw(), 7);
         assert_eq!(

@@ -3,6 +3,34 @@
   "schemaVersion": 1,
   "modules": [
     {
+      "id": "stdlib.json",
+      "stage": "20O-B4",
+      "status": "planned",
+      "code": [
+        "stdlib/json.xiao"
+      ],
+      "tests": [
+        "core/rust/crates/xiao-driver/tests/20o_b4_carrier.rs"
+      ],
+      "usedocs": [
+        "docs/DevDocs/assets/20o-b4/entry-20261201-b4-0/tutorials/json.md"
+      ]
+    },
+    {
+      "id": "stdlib.toml",
+      "stage": "20O-B4",
+      "status": "planned",
+      "code": [
+        "stdlib/toml.xiao"
+      ],
+      "tests": [
+        "core/rust/crates/xiao-driver/tests/20o_b4_carrier.rs"
+      ],
+      "usedocs": [
+        "docs/DevDocs/assets/20o-b4/entry-20261201-b4-0/tutorials/toml.md"
+      ]
+    },
+    {
       "id": "stdlib.log",
       "stage": "20O-B3-5",
       "status": "verified",

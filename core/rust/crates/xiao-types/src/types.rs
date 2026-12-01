@@ -61,6 +61,8 @@ pub enum Type {
     Table(TableType),
     /// 外部资源类型；`file`/`directory` 是名义子类型，`resource` 是父类型。
     Resource(ResourceKind),
+    /// 同 Runtime 线程的不可变 JSON/TOML 值。
+    JsonValue,
     /// 动态值边界或错误恢复类型。
     Dynamic,
     /// 线程句柄，携带线程返回值类型。
@@ -266,6 +268,28 @@ impl Type {
         }
     }
 
+    /// 检查数据值是否直接出现或嵌入通用容器类型。
+    pub(crate) fn contains_data_value(&self) -> bool {
+        match self {
+            Self::JsonValue => true,
+            Self::Array(ArrayType::Homogeneous { element, .. }) => element.contains_data_value(),
+            Self::Array(ArrayType::Heterogeneous { elements }) | Self::Tuple(elements) => {
+                elements.iter().any(Self::contains_data_value)
+            }
+            Self::DictTable(dictionary) | Self::DictColumn(dictionary) => dictionary
+                .entries
+                .iter()
+                .any(|entry| entry.value.contains_data_value()),
+            Self::Set(set) => set.member_types().any(Self::contains_data_value),
+            Self::Thread(value)
+            | Self::Task(value)
+            | Self::Shared(value)
+            | Self::SharedMut(value)
+            | Self::LockGuard(value) => value.contains_data_value(),
+            _ => false,
+        }
+    }
+
     /// 收集类型中自由出现的变量。
     pub fn collect_free_vars(&self, output: &mut BTreeSet<TypeVarId>) {
         match self {
@@ -315,7 +339,7 @@ impl Type {
             | Self::Runtime
             | Self::Pool
             | Self::OrdinaryHandle => {}
-            Self::Scalar(_) | Self::None | Self::Dynamic => {}
+            Self::Scalar(_) | Self::None | Self::Dynamic | Self::JsonValue => {}
         }
     }
 
@@ -365,6 +389,7 @@ impl Display for Type {
             Self::Table(table) => table.fmt(formatter),
             Self::Resource(resource) => formatter.write_str(resource.as_str()),
             Self::Dynamic => formatter.write_str("dynamic"),
+            Self::JsonValue => formatter.write_str("json_value"),
             Self::Thread(value) => write!(formatter, "thread<{value}>"),
             Self::Task(value) => write!(formatter, "task<{value}>"),
             Self::Runtime => formatter.write_str("runtime"),

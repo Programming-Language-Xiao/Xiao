@@ -485,6 +485,8 @@ pub enum DeclaredType {
     Set(SetTypeAnnotation),
     /// `file`、`directory` 或 `resource` 资源声明。
     Resource(ResourceKind),
+    /// 同线程的共享 JSON/TOML 值。
+    JsonValue,
     /// 并发线程句柄 `thread<T>`。
     Thread(Box<FunctionTypeAnnotation>),
     /// 并发任务句柄 `task<T>`。
@@ -508,7 +510,7 @@ impl DeclaredType {
         match self {
             Self::Scalar(scalar) => Some(*scalar),
             Self::Set(_) => None,
-            Self::Resource(_) => None,
+            Self::Resource(_) | Self::JsonValue => None,
             Self::Thread(_)
             | Self::Task(_)
             | Self::Runtime
@@ -525,7 +527,7 @@ impl DeclaredType {
         match self {
             Self::Scalar(_) => None,
             Self::Set(annotation) => Some(annotation),
-            Self::Resource(_) => None,
+            Self::Resource(_) | Self::JsonValue => None,
             Self::Thread(_)
             | Self::Task(_)
             | Self::Runtime
@@ -585,6 +587,8 @@ pub enum FunctionTypeAnnotation {
     None,
     /// 一个资源类型。
     Resource(ResourceKind),
+    /// JSON/TOML 的专用类型注解。
+    JsonValue,
     /// `set<T>` 或 `set<T | U>` 集合类型。
     Set(SetTypeAnnotation),
     /// 一层数组类型注解 `[T]`。
@@ -617,6 +621,7 @@ impl FunctionTypeAnnotation {
             Self::Scalar(scalar) => scalar.as_str().to_owned(),
             Self::None => "none".to_owned(),
             Self::Resource(resource) => resource.as_str().to_owned(),
+            Self::JsonValue => "json_value".to_owned(),
             Self::Set(annotation) => {
                 let members = annotation
                     .members
@@ -1120,6 +1125,7 @@ impl Statement {
                 Some(
                     DeclaredType::Set(_)
                     | DeclaredType::Resource(_)
+                    | DeclaredType::JsonValue
                     | DeclaredType::Thread(_)
                     | DeclaredType::Task(_)
                     | DeclaredType::Runtime

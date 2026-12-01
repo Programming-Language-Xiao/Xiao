@@ -94,6 +94,7 @@ fn type_uses_runtime(ty: &IrType) -> bool {
         | IrType::Set { .. }
         | IrType::Table { .. }
         | IrType::Resource { .. }
+        | IrType::JsonValue
         | IrType::Variable { .. } => true,
         IrType::Function {
             parameters,
@@ -377,6 +378,7 @@ fn expression_uses_runtime(expression: &IrExpression) -> bool {
                                 | xiao_intrinsics::IntrinsicKind::Fs
                                 | xiao_intrinsics::IntrinsicKind::Env
                                 | xiao_intrinsics::IntrinsicKind::Log
+                                | xiao_intrinsics::IntrinsicKind::Data
                         )
                     });
                 intrinsic_requires_runtime

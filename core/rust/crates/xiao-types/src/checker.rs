@@ -93,11 +93,15 @@ pub struct TypeChecker<'source> {
         xiao_syntax::FunctionParameterKind,
         Type,
     )>,
+    /// 等类型推断完成后核对容器和擦除类型参数中的值。
+    data_storage_checks: Vec<(SourceSpan, Type)>,
     diagnostics: Vec<Diagnostic>,
     nodes: Vec<TypedNode>,
     /// 已确定为lint/lfloat的表达式区间；值求值只能交给共享Runtime。
     runtime_numeric_spans: BTreeSet<(usize, usize)>,
     runtime_checks: Vec<RuntimeCheck>,
+    /// 加载器已解析的官方模块身份。
+    official_module: Option<String>,
     intrinsic_calls: BTreeMap<(usize, usize), xiao_intrinsics::IntrinsicId>,
     materialization_plans: Vec<ContainerMaterializationPlan>,
     selection_plans: Vec<crate::selection_model::SelectionPlan>,
@@ -181,10 +185,12 @@ impl<'source> TypeChecker<'source> {
             module_functions: BTreeMap::new(),
             module_member_check: None,
             resource_parameters: Vec::new(),
+            data_storage_checks: Vec::new(),
             diagnostics: Vec::new(),
             nodes: Vec::new(),
             runtime_numeric_spans: BTreeSet::new(),
             runtime_checks: Vec::new(),
+            official_module: None,
             intrinsic_calls: BTreeMap::new(),
             materialization_plans: Vec::new(),
             selection_plans: Vec::new(),
@@ -210,6 +216,13 @@ impl<'source> TypeChecker<'source> {
             mutating_functions: BTreeSet::new(),
             loop_depth: 0,
         }
+    }
+
+    /// 按官方源码模块身份开启该模块使用的内部原语。
+    #[must_use]
+    pub fn with_official_module(mut self, identity: &str) -> Self {
+        self.official_module = Some(identity.to_owned());
+        self
     }
 
     /// 进入一个与类型环境同步的词法作用域，并保存并发消费状态。
@@ -524,6 +537,7 @@ impl<'source> TypeChecker<'source> {
         let _ = self.check_statement_sequence(&program.statements);
         self.finalize_function_inference();
         self.finalize_resource_parameter_boundaries();
+        self.finalize_data_storage();
         // 表达式节点是在约束收集期间记录的；函数调用或函数体返回值可能在
         // 后续语句才把类型变量绑定到具体标量。对外发布结果前统一应用最终
         // 替换，确保 IR 消费者看到的节点类型与函数签名使用同一份结论。

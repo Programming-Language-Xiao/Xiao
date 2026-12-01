@@ -50,6 +50,9 @@ mod abi_args;
 mod abi_cmath;
 #[path = "abi_concurrency.rs"]
 mod abi_concurrency;
+#[path = "abi_data.rs"]
+/// JSON/TOML 值槽、运行控制与诊断。
+mod abi_data;
 #[path = "abi_diagnostics.rs"]
 mod abi_diagnostics;
 #[path = "abi_dynamic.rs"]
@@ -247,6 +250,8 @@ struct AbiStrong {
     kind: u32,
     _reserved: u32,
     inners: RefCell<Vec<StrongHandle>>,
+    // 普通 ABI 盒子沿用既有契约；数据节点另登记其线程和 Runtime。
+    data_owner: Option<(std::thread::ThreadId, Option<u64>)>,
 }
 
 /// ABI 弱句柄的内部盒子；它不拥有目标载荷。
@@ -394,6 +399,12 @@ fn box_strong(inner: StrongHandle) -> XiaoHandle {
         magic: ABI_HANDLE_MAGIC,
         kind: ABI_KIND_STRONG,
         _reserved: 0,
+        data_owner: (inner.type_tag() == RuntimeTypeTag::JsonValue).then(|| {
+            (
+                std::thread::current().id(),
+                crate::scheduler::current_runtime_context(),
+            )
+        }),
         inners: RefCell::new(vec![inner]),
     }))
     .cast::<XiaoOpaqueHandle>()
@@ -428,9 +439,22 @@ unsafe fn strong_ref<'a>(handle: XiaoHandle) -> Result<&'a AbiStrong, i32> {
     if handle.is_null() {
         return Err(XiaoAbiStatus::Null.code());
     }
-    let strong = unsafe { &*handle.cast::<AbiStrong>() };
-    if strong.magic != ABI_HANDLE_MAGIC || strong.kind != ABI_KIND_STRONG {
+    let raw = handle.cast::<AbiStrong>();
+    // 三类 ABI 盒子有相同前缀，先验证它，再借用完整的强句柄布局。
+    if unsafe { std::ptr::addr_of!((*raw).magic).read() } != ABI_HANDLE_MAGIC
+        || unsafe { std::ptr::addr_of!((*raw).kind).read() } != ABI_KIND_STRONG
+    {
         return Err(XiaoAbiStatus::InvalidHandle.code());
+    }
+    let strong = unsafe { &*raw };
+    if strong.data_owner.is_some_and(|owner| {
+        owner
+            != (
+                std::thread::current().id(),
+                crate::scheduler::current_runtime_context(),
+            )
+    }) {
+        return Err(status_from_error(&RuntimeError::cross_thread()));
     }
     Ok(strong)
 }
@@ -645,6 +669,12 @@ unsafe fn value_to_runtime(value: &XiaoValue) -> Result<RuntimeValue, i32> {
                 ExternalResourceHandle::from_strong_handle(handle),
             )?))
         }
+        XiaoValueTag::JsonValue => {
+            let handle = unsafe { expect_strong(payload.handle, RuntimeTypeTag::JsonValue) }?;
+            Ok(RuntimeValue::JsonValue(
+                crate::json_value::JsonValue::from_strong_handle(handle),
+            ))
+        }
         XiaoValueTag::Concurrency => abi_concurrency::runtime_value_from_value(value),
         XiaoValueTag::Error => Ok(RuntimeValue::error(unsafe { clone_error(payload.handle) }?)),
         XiaoValueTag::TableDropView => Err(XiaoAbiStatus::InvalidArgument.code()),
@@ -717,6 +747,10 @@ fn runtime_to_value(value: &RuntimeValue) -> Result<XiaoValue, i32> {
         )),
         RuntimeValue::Error(error) => Ok(value_from_owned_error((**error).clone())),
         RuntimeValue::Concurrency(_) => abi_concurrency::value_from_runtime(value),
+        RuntimeValue::JsonValue(value) => Ok(value_from_owned_handle(
+            XiaoValueTag::JsonValue,
+            value.clone().into_strong_handle(),
+        )),
         RuntimeValue::TableDropView(_)
         | RuntimeValue::Module(_)
         | RuntimeValue::ModuleFunction(_, _) => Err(XiaoAbiStatus::InvalidArgument.code()),
@@ -796,6 +830,10 @@ unsafe fn write_value_any(out: *mut XiaoValue, value: XiaoValue) -> Result<(), i
 
 /// 释放任意 ABI 值槽；内部覆盖路径也可能接收到表析构观察值。
 fn release_value_slot(value: &mut XiaoValue) {
+    if value.tag == XiaoValueTag::JsonValue && unsafe { strong_ref(value.payload.handle) }.is_err()
+    {
+        return;
+    }
     match value.tag {
         XiaoValueTag::Str
         | XiaoValueTag::Lint
@@ -806,7 +844,8 @@ fn release_value_slot(value: &mut XiaoValue) {
         | XiaoValueTag::DictTable
         | XiaoValueTag::DictColumn
         | XiaoValueTag::Set
-        | XiaoValueTag::ExternalResource => xiao_runtime_release(unsafe { value.payload.handle }),
+        | XiaoValueTag::ExternalResource
+        | XiaoValueTag::JsonValue => xiao_runtime_release(unsafe { value.payload.handle }),
         XiaoValueTag::Concurrency => {
             abi_concurrency::release_handle(unsafe { value.payload.handle }.cast())
         }
@@ -1592,6 +1631,10 @@ pub extern "C" fn xiao_runtime_weak(handle: XiaoHandle) -> XiaoWeakHandle {
     let Ok(strong) = (unsafe { strong_ref(handle) }) else {
         return std::ptr::null_mut();
     };
+    if strong.data_owner.is_some() {
+        set_pending_runtime_error(RuntimeError::type_mismatch("可弱引用对象", "json_value"));
+        return std::ptr::null_mut();
+    }
     let Ok(inner) = strong
         .inners
         .borrow()
@@ -1719,6 +1762,22 @@ pub extern "C" fn xiao_runtime_value_copy(value: *const XiaoValue, out: *mut Xia
                 Ok(())
             }
         }
+        XiaoValueTag::JsonValue => {
+            let handle = unsafe { value.payload.handle };
+            if let Err(status) = unsafe {
+                abi_value_validation::validate_structure(value, false)
+                    .and_then(|()| abi_value_validation::validate_structure(&*out, false))
+            } {
+                return status;
+            }
+            let handle = xiao_runtime_retain(handle);
+            if handle.is_null() {
+                Err(XiaoAbiStatus::InvalidHandle.code())
+            } else {
+                copied.payload = XiaoValuePayload { handle };
+                Ok(())
+            }
+        }
         XiaoValueTag::Concurrency => {
             let handle = abi_concurrency::retain_handle(unsafe { value.payload.handle }.cast());
             if handle.is_null() {
@@ -1774,6 +1833,10 @@ pub extern "C" fn xiao_runtime_value_release_strong(value: *mut XiaoValue) {
         return;
     }
     let value = unsafe { &mut *value };
+    if value.tag == XiaoValueTag::JsonValue && unsafe { strong_ref(value.payload.handle) }.is_err()
+    {
+        return;
+    }
     let should_clear = match value.tag {
         XiaoValueTag::Str
         | XiaoValueTag::Lint
@@ -1784,6 +1847,7 @@ pub extern "C" fn xiao_runtime_value_release_strong(value: *mut XiaoValue) {
         | XiaoValueTag::DictTable
         | XiaoValueTag::DictColumn
         | XiaoValueTag::Set
+        | XiaoValueTag::JsonValue
         | XiaoValueTag::ExternalResource => {
             xiao_runtime_release(unsafe { value.payload.handle });
             true

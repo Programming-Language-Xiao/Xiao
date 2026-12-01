@@ -12,6 +12,8 @@ mod archive_closure;
 mod archive_output;
 /// 归档执行时的固定官方加载器接线。
 mod archive_run;
+/// 便携产物中的数据模块工具及源码身份。
+mod data_dependencies;
 /// 统一前端请求、上下文、结果和编排器。
 mod frontend;
 /// 统一前端向 VM 提供按需模块编译的接线。

@@ -450,6 +450,22 @@ impl ObjectPayload for Node {
 pub struct JsonValue(StrongHandle);
 
 impl JsonValue {
+    /// 恢复同 Runtime 的已校验强句柄。
+    pub(crate) fn from_strong_handle(handle: StrongHandle) -> Self {
+        debug_assert_eq!(handle.type_tag(), RuntimeTypeTag::JsonValue);
+        Self(handle)
+    }
+
+    /// 将拥有节点转入 C ABI 槽。
+    pub(crate) fn into_strong_handle(self) -> StrongHandle {
+        self.0
+    }
+
+    /// 内部值容器按句柄身份比较，公开内容比较由 equal 提供。
+    pub(crate) fn same_object(&self, other: &Self) -> bool {
+        self.0.same_object(&other.0)
+    }
+
     /// 为给定形状和展开统计分配 Runtime 节点，返回其拥有句柄。
     fn store(shape: Shape, footprint: Footprint) -> RuntimeResult<Self> {
         allocation_point()?;

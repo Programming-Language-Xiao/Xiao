@@ -118,7 +118,7 @@ impl TypeChecker<'_> {
             return None;
         };
         let concurrent_module = self.imported_function_module(callee);
-        let signature = self.instantiate_function_signature(&signature);
+        let signature = self.instantiate_function_signature(&signature, span);
         self.check_expression(callee);
         let operation = signature
             .name

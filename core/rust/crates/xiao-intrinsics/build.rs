@@ -25,6 +25,9 @@ struct Row {
     capability: String,
     error: String,
     status: String,
+    #[serde(default)]
+    parameters: Vec<(String, String)>,
+    module: Option<String>,
 }
 
 fn main() {
@@ -46,6 +49,10 @@ fn main() {
             assert_eq!(row.kind, "log");
             assert_eq!(row.status, "active");
         }
+        if (64..=89).contains(&row.id) {
+            assert_eq!(row.kind, "data");
+            assert_eq!(row.status, "active");
+        }
         if row.status == "active" {
             assert_ne!(
                 row.vm_binding, "none",
@@ -60,6 +67,35 @@ fn main() {
                 );
             }
             match row.kind.as_str() {
+                "data" => {
+                    let module = match row.id {
+                        64..=87 => "json",
+                        88..=89 => "toml",
+                        _ => panic!("数据 intrinsic ID 必须为 64～89"),
+                    };
+                    assert_eq!(
+                        row.module.as_deref(),
+                        Some(format!("stdlib.{module}").as_str())
+                    );
+                    assert!(row.name.starts_with(&format!("{module}_")));
+                    assert_eq!(
+                        row.arity,
+                        ["zero", "one", "two", "three"][row.parameters.len()]
+                    );
+                    assert_eq!(
+                        row.parameter_type,
+                        match row.parameters.as_slice() {
+                            [] => "none",
+                            [(_, ty)] => ty.as_str(),
+                            _ => "data_parameters",
+                        }
+                    );
+                    let names: BTreeSet<_> = row.parameters.iter().map(|(name, _)| name).collect();
+                    assert_eq!(names.len(), row.parameters.len());
+                    assert_eq!(row.vm_binding, "data");
+                    assert_eq!(row.abi_binding, "data");
+                    assert_eq!(row.capability, "none");
+                }
                 "scalar_conversion" => {
                     assert_eq!(row.arity, "one", "标量转换必须是一元: {}", row.name);
                     assert_eq!(
@@ -442,14 +478,86 @@ fn main() {
         }
     }
     assert!(ids.contains(&63), "缺少日志 intrinsic 63");
+    assert!(
+        (64..=89).all(|id| ids.contains(&id)),
+        "数据 intrinsic 编号缺失"
+    );
     let out = PathBuf::from(env::var_os("OUT_DIR").expect("OUT_DIR 缺失"));
     let mut generated = String::new();
     generated.push_str("pub static DECLARATIONS: &[IntrinsicDecl] = &[\n");
     for row in &model.intrinsics {
-        generated.push_str(&format!("    IntrinsicDecl {{ id: IntrinsicId::new_unchecked({}), public_name: {:?}, kind: IntrinsicKind::{}, signature: Signature {{ arity: Arity::{}, parameter: ValueType::{}, return_type: ValueType::{} }}, effects: Effects::{}, capability: Capability::{}, error_code: {:?}, vm_binding: VmBinding::{}, abi_binding: AbiBinding::{}, status: DeclarationStatus::{}, }},\n", row.id, row.name, pascal(&row.kind), pascal(&row.arity), pascal(&row.parameter_type), pascal(&row.return_type), pascal(&row.effect), pascal(&row.capability), row.error, pascal(&row.vm_binding), pascal(&row.abi_binding), pascal(&row.status)));
+        let binding = |name: &str| {
+            if row.kind == "data" {
+                format!("Data(DataOperation::{})", pascal(&row.name))
+            } else {
+                pascal(name)
+            }
+        };
+        generated.push_str(&format!("    IntrinsicDecl {{ id: IntrinsicId::new_unchecked({}), public_name: {:?}, kind: IntrinsicKind::{}, signature: Signature {{ arity: Arity::{}, parameter: ValueType::{}, return_type: ValueType::{} }}, effects: Effects::{}, capability: Capability::{}, error_code: {:?}, vm_binding: VmBinding::{}, abi_binding: AbiBinding::{}, status: DeclarationStatus::{}, }},\n", row.id, row.name, pascal(&row.kind), pascal(&row.arity), pascal(&row.parameter_type), pascal(&row.return_type), pascal(&row.effect), pascal(&row.capability), row.error, binding(&row.vm_binding), binding(&row.abi_binding), pascal(&row.status)));
     }
     generated.push_str("] ;\n");
+    generate_data_operations(&mut generated, &model.intrinsics);
     fs::write(out.join("intrinsics_generated.rs"), generated).expect("写入 intrinsic 生成产物失败");
+}
+
+/// 从同一声明生成数据入口的形参、官方身份与 C 符号。
+fn generate_data_operations(output: &mut String, rows: &[Row]) {
+    use std::fmt::Write as _;
+    let data: Vec<_> = rows.iter().filter(|row| row.kind == "data").collect();
+    output.push_str(
+        "/// 冻结的 JSON/TOML 操作。\n#[derive(Clone, Copy, Debug, Eq, PartialEq)]\npub enum DataOperation {\n",
+    );
+    for row in &data {
+        writeln!(
+            output,
+            "    /// `{}` 的 Runtime 入口。\n    {},",
+            row.name,
+            pascal(&row.name)
+        )
+        .unwrap();
+    }
+    output.push_str("}\nimpl DataOperation {\n");
+    for (method, doc, result) in [
+        (
+            "parameters",
+            "按声明顺序返回必填参数的名称与类型。",
+            "&'static [(&'static str, ValueType)]",
+        ),
+        (
+            "module",
+            "返回可以在源码中调用该原语的官方模块身份。",
+            "&'static str",
+        ),
+        ("symbol", "返回借读 C ABI 的稳定符号。", "&'static str"),
+    ] {
+        writeln!(
+            output,
+            "    /// {doc}\n    pub const fn {method}(self) -> {result} {{\n        match self {{"
+        )
+        .unwrap();
+        for row in &data {
+            let value = match method {
+                "parameters" => format!(
+                    "&[{}]",
+                    row.parameters
+                        .iter()
+                        .map(|(name, ty)| { format!("({name:?}, ValueType::{})", pascal(ty)) })
+                        .collect::<Vec<_>>()
+                        .join(", ")
+                ),
+                "module" => format!("{:?}", row.module.as_deref().unwrap()),
+                _ => format!("{:?}", format!("xiao_runtime_{}", row.name)),
+            };
+            writeln!(
+                output,
+                "            Self::{} => {value},",
+                pascal(&row.name)
+            )
+            .unwrap();
+        }
+        output.push_str("        }\n    }\n");
+    }
+    output.push_str("}\n");
 }
 
 fn pascal(value: &str) -> String {

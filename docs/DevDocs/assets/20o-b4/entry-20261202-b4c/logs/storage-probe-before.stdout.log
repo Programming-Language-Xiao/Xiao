@@ -1,0 +1,22 @@
+{"case": "generic-typed", "process": 0, "exit": 0, "events": 24, "diagnostics": [{"code": "X06-LIFETIME-005", "message": "值 1 的生命周期需要运行时检查：值的具体类型需要运行时检查", "key": null}, {"code": "X06-LIFETIME-005", "message": "值 expression 的生命周期需要运行时检查：函数返回值跨越生命周期边界", "key": null}], "protocol": null, "stderr": ""}
+{"case": "generic-aliased", "process": 0, "exit": 0, "events": 26, "diagnostics": [{"code": "X06-LIFETIME-005", "message": "值 1 的生命周期需要运行时检查：值的具体类型需要运行时检查", "key": null}, {"code": "X06-LIFETIME-005", "message": "值 expression 的生命周期需要运行时检查：函数返回值跨越生命周期边界", "key": null}], "protocol": null, "stderr": ""}
+{"case": "typed-alias", "process": 0, "exit": 0, "events": 26, "diagnostics": [], "protocol": null, "stderr": ""}
+{"case": "typed-kw", "process": 0, "exit": 1, "events": 0, "diagnostics": [{"code": "X04-PARSE-002", "message": "参数必须是普通或反引号名称", "key": null}, {"code": "X01-PARSE-007", "message": "缺少配对分隔符 RightParen", "key": null}, {"code": "X04-PARSE-001", "message": "函数头后存在未预期内容", "key": null}, {"code": "X01-PARSE-003", "message": "P0 尚不支持缩进代码块", "key": null}], "protocol": null, "stderr": ""}
+{"case": "typed-kw2", "process": 0, "exit": 1, "events": 0, "diagnostics": [{"code": "X04-PARSE-002", "message": "参数必须是普通或反引号名称", "key": null}], "protocol": null, "stderr": ""}
+{"case": "method-kw", "process": 0, "exit": 0, "events": 31, "diagnostics": [], "protocol": null, "stderr": ""}
+{"case": "method-dynamic-member", "process": 0, "exit": 1, "events": 0, "diagnostics": [{"code": "X01-PARSE-005", "message": "表达式后存在未预期的语法内容", "key": null}, {"code": "X05-PARSE-007", "message": "表体不能为空", "key": null}], "protocol": null, "stderr": ""}
+{"case": "init-varargs", "process": 0, "exit": 0, "events": 31, "diagnostics": [], "protocol": null, "stderr": ""}
+{"case": "literal-before-inference", "process": 0, "exit": 0, "events": 33, "diagnostics": [], "protocol": null, "stderr": ""}
+{"case": "untyped-ret", "process": 0, "exit": 0, "events": 24, "diagnostics": [], "protocol": null, "stderr": ""}
+{"case": "method-data", "process": 0, "exit": 0, "events": 31, "diagnostics": [], "protocol": null, "stderr": ""}
+{"case": "ordinary-parameter", "process": 0, "exit": 0, "events": 24, "diagnostics": [], "protocol": null, "stderr": ""}
+{"case": "ordinary-dict-field", "process": 0, "exit": 1, "events": 0, "diagnostics": [{"code": "X03-TYPE-029", "message": "字典没有方法 field", "key": null}], "protocol": null, "stderr": ""}
+{"case": "ordinary-column-field", "process": 0, "exit": 1, "events": 0, "diagnostics": [{"code": "X03-TYPE-029", "message": "字典没有方法 field", "key": null}], "protocol": null, "stderr": ""}
+{"case": "table-dynamic-field", "process": 0, "exit": 1, "events": 0, "diagnostics": [{"code": "X05-TYPE-006", "message": "表字段初始化器必须是静态纯表达式", "key": null}, {"code": "X05-TYPE-002", "message": "字段写入类型 json_value 不符合 int", "key": null}], "protocol": null, "stderr": ""}
+{"case": "dict-set", "process": 0, "exit": 1, "events": 0, "diagnostics": [{"code": "X04-TYPE-002", "message": "cannot unify int with json_value", "key": null}], "protocol": null, "stderr": ""}
+{"case": "dict-method-set", "process": 0, "exit": 1, "events": 0, "diagnostics": [{"code": "X04-TYPE-002", "message": "cannot unify int with json_value", "key": null}], "protocol": null, "stderr": ""}
+{"case": "varargs", "process": 0, "exit": 0, "events": 24, "diagnostics": [], "protocol": null, "stderr": ""}
+{"case": "kw-varargs", "process": 0, "exit": 0, "events": 24, "diagnostics": [], "protocol": null, "stderr": ""}
+{"case": "kw-varargs-name", "process": 0, "exit": 2, "events": 0, "diagnostics": [], "protocol": {"code": "X09-BYTECODE-002", "message_id": "x11.driver.rejected", "message": "functions[0].blocks[0].instructions[7].arguments[0].name: 形参 kwargs 不接受关键字实参", "phase": "verification", "next_step": "检查源码、产物或取消状态后重试", "details": {"code": "X09-BYTECODE-002", "path": "program"}}, "stderr": ""}
+{"case": "generic-identity", "process": 0, "exit": 0, "events": 24, "diagnostics": [], "protocol": null, "stderr": ""}
+{"case": "generic-collect", "process": 0, "exit": 0, "events": 24, "diagnostics": [], "protocol": null, "stderr": ""}

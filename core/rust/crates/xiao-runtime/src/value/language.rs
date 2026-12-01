@@ -84,6 +84,9 @@ fn perform(
     right: &RuntimeValue,
 ) -> RuntimeResult<RuntimeValue> {
     use BinaryOperator::*;
+    if matches!(left, RuntimeValue::JsonValue(_)) || matches!(right, RuntimeValue::JsonValue(_)) {
+        return Err(RuntimeError::type_mismatch("运算符接受的值", "json_value"));
+    }
     match operator {
         Add => left.add(right),
         Subtract => left.subtract(right),

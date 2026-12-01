@@ -711,6 +711,7 @@ fn standard_module_function_signatures(
         match annotation {
             FunctionTypeAnnotation::Scalar(scalar) => Type::Scalar(*scalar),
             FunctionTypeAnnotation::Resource(resource) => Type::Resource(*resource),
+            FunctionTypeAnnotation::JsonValue => Type::JsonValue,
             FunctionTypeAnnotation::None => Type::None,
             FunctionTypeAnnotation::Set(annotation) => Type::Set(SetType::heterogeneous(
                 annotation
@@ -924,7 +925,7 @@ fn plan_standard_link(
             .collect::<Vec<_>>();
         let module_name = ModuleName::new(module_name);
         // 宿主库的公开函数沿规范模块入口调用，保留入口检查和模块身份。
-        if matches!(module_name.segments(), [name] if matches!(name.as_str(), "args" | "cli" | "env" | "fs" | "log"))
+        if matches!(module_name.segments(), [name] if matches!(name.as_str(), "args" | "cli" | "env" | "fs" | "json" | "log" | "toml"))
         {
             continue;
         }
@@ -1330,6 +1331,9 @@ impl FrontendCompiler {
         };
         let type_check = |source: &SourceFile, program: &Program| {
             let mut checker = TypeChecker::new(source);
+            if let Some(identity) = module_identity {
+                checker = checker.with_official_module(identity);
+            }
             if let Some(namespaces) = package_namespaces {
                 checker = checker.with_external_namespaces(namespaces.clone());
             }
@@ -1540,7 +1544,7 @@ fn standard_import_target_exists(diagnostic: &Diagnostic, standard: &ProjectModu
     let Some(DiagnosticParam::Text(target)) = diagnostic.params().get("target") else {
         return false;
     };
-    if target == STANDARD_LIBRARY_NAMESPACE {
+    if matches!(target.as_str(), "std" | STANDARD_LIBRARY_NAMESPACE) {
         return true;
     }
     let suffix = target

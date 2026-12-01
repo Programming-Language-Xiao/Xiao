@@ -1,5 +1,9 @@
 # `xiao-runtime-abi`
 
+## ABI 1.21
+
+B4C 追加 `XiaoValueTag::JsonValue = 19` 和 JSON/TOML 的 26 个值槽调用、两个 UTF-8 字节解析入口。值由当前 Runtime 线程持有。输入槽借读，独立且已初始化的输出槽只在成功时替换，随后由调用者释放。狭义 ABI 状态及错误位置由既有挂起错误桥接交付。 [ABI 声明](src/data.rs)
+
 ## ABI 1.20
 
 B3-1 使用 ABI 1.20、生成器 23 和标准库接口 1，激活 time 原语 49～52。两种取钟和

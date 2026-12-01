@@ -34,6 +34,7 @@ fn host_intrinsic_type(value: ValueType) -> Type {
         ValueType::StrArray => Type::array(Type::scalar(ScalarType::Str)),
         ValueType::StrIntDict => Type::DictTable(DictType::open(Type::scalar(ScalarType::Int))),
         ValueType::None => Type::None,
+        ValueType::JsonValue => Type::JsonValue,
         _ => unreachable!("固定的宿主库类型"),
     }
 }
@@ -192,7 +193,7 @@ impl<'source> TypeChecker<'source> {
                 format!("名称 {} 在赋值前不能读取", self.display_name(name)),
             );
         }
-        let instantiated = self.context.instantiate(binding.scheme());
+        let instantiated = self.instantiate_checked(binding.scheme(), name.span);
         self.context.apply(&instantiated)
     }
 
@@ -279,7 +280,10 @@ impl<'source> TypeChecker<'source> {
         }
         let left_type = self.check_expression(left);
         let right_type = self.check_expression(right);
-        if matches!(operator, BinaryOperator::Is | BinaryOperator::IsNot) {
+        if matches!(operator, BinaryOperator::Is | BinaryOperator::IsNot)
+            || matches!(left_type, Type::JsonValue)
+            || matches!(right_type, Type::JsonValue)
+        {
             self.type_error(
                 INVALID_OPERANDS_CODE,
                 "x02.type.invalid_binary_operands",
@@ -293,6 +297,8 @@ impl<'source> TypeChecker<'source> {
             );
             return Type::Dynamic;
         }
+        self.check_data_storage(&left_type, left.span());
+        self.check_data_storage(&right_type, right.span());
         if super::set_operations::should_attempt_set_semantics(operator, &left_type, &right_type) {
             return self
                 .check_set_operation_types(operator, &left_type, &right_type, span)
@@ -670,7 +676,11 @@ impl<'source> TypeChecker<'source> {
         if let Some(declaration) = self.intrinsic_decl(callee)
             && matches!(
                 declaration.kind,
-                IntrinsicKind::Time | IntrinsicKind::Fs | IntrinsicKind::Env | IntrinsicKind::Log
+                IntrinsicKind::Time
+                    | IntrinsicKind::Fs
+                    | IntrinsicKind::Env
+                    | IntrinsicKind::Log
+                    | IntrinsicKind::Data
             )
         {
             self.record_intrinsic_call(callee, span);
@@ -678,6 +688,10 @@ impl<'source> TypeChecker<'source> {
                 .or_else(|| fs_parameters(declaration.id))
                 .or_else(|| env_parameters(declaration.id))
                 .or_else(|| log_parameters(declaration.id))
+                .or_else(|| match declaration.vm_binding {
+                    xiao_intrinsics::VmBinding::Data(operation) => Some(operation.parameters()),
+                    _ => None,
+                })
                 .expect("宿主库形参已在契约表校验");
             let parameters: Vec<_> = parameters
                 .iter()
@@ -760,7 +774,8 @@ impl<'source> TypeChecker<'source> {
         {
             self.record_intrinsic_call(callee, span);
             for argument in arguments {
-                self.check_expression(&argument.value);
+                let actual = self.check_expression(&argument.value);
+                self.check_data_storage(&actual, argument.span);
             }
             return Type::None;
         }
@@ -1086,6 +1101,7 @@ impl<'source> TypeChecker<'source> {
         }
         let array_type = self.check_expression(&arguments[0].value);
         let value_type = self.check_expression(&arguments[1].value);
+        self.check_data_storage(&value_type, arguments[1].value.span());
         if !matches!(
             array_type,
             Type::Array(_) | Type::Dynamic | Type::Variable(_)
@@ -1460,10 +1476,19 @@ impl<'source> TypeChecker<'source> {
         span: SourceSpan,
     ) -> Type {
         let callee_type = self.check_expression(callee);
+        let static_signature = matches!(callee_type, Type::Function { .. });
         let argument_types = arguments
             .iter()
             .map(|argument| {
                 let ty = self.check_expression(&argument.value);
+                if !static_signature
+                    || matches!(
+                        argument.kind,
+                        CallArgumentKind::Star | CallArgumentKind::DoubleStar
+                    )
+                {
+                    self.check_data_storage(&ty, argument.span);
+                }
                 if matches!(ty, Type::Array(_)) {
                     self.invalidate_array_length_after_mutation(&argument.value);
                 }

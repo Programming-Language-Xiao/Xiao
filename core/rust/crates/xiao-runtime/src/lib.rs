@@ -22,6 +22,8 @@ pub mod arguments;
 pub mod concurrency;
 /// 平台级未处理异常的最小机器报告入口。
 mod crash;
+/// 在 Runtime 值与共享 JSON/TOML 操作之间借读适配。
+pub mod data_intrinsics;
 /// 单次运行共享的环境快照及局部读写。
 pub mod environment;
 /// 22C Runtime/线程/任务池生命周期骨架。

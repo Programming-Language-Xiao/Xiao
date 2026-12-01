@@ -579,6 +579,9 @@ impl<'a> DynamicGenerator<'a> {
             .ok_or_else(|| CodegenError::InvalidIr {
                 message: format!("未知或已废弃的 intrinsic ID {id}"),
             })?;
+        if let xiao_intrinsics::AbiBinding::Data(operation) = declaration.abi_binding {
+            return self.emit_data(operation, arguments, span);
+        }
         if declaration.kind == xiao_intrinsics::IntrinsicKind::Cmath {
             return self.emit_cmath(declaration, arguments, span);
         }
@@ -1173,6 +1176,23 @@ impl<'a> DynamicGenerator<'a> {
         {
             return self.emit_table_method_call(object, member, arguments, span);
         }
+        if let IrExpressionKind::Member { object, member } = &callee.kind
+            && let Some((binding, suffix)) = super::imports::data_module_reference(object)
+            && let Some(module) = self.data_module_bindings.get(&(
+                super::predicate::name_key(binding),
+                suffix.map(str::to_owned),
+            ))
+        {
+            let function = self
+                .module_function_definitions
+                .get(&(module.clone(), member.text.clone()))
+                .copied()
+                .ok_or_else(|| CodegenError::Unsupported {
+                    feature: format!("官方函数 {module}.{} 未静态链接", member.text),
+                    span: Some(span),
+                })?;
+            return self.emit_bound_function_call(&member.text, function, arguments, span);
+        }
         let IrExpressionKind::Name { name } = &callee.kind else {
             return Err(CodegenError::Unsupported {
                 feature: "动态函数调用".to_owned(),
@@ -1326,11 +1346,22 @@ impl<'a> DynamicGenerator<'a> {
         arguments: &[IrCallArgument],
         span: IrSpan,
     ) -> Result<String> {
-        let Some(statement) = self.function_definitions.get(name) else {
+        let Some(statement) = self.function_definitions.get(name).copied() else {
             return Err(CodegenError::InvalidIr {
                 message: format!("函数 {name} 未登记"),
             });
         };
+        self.emit_bound_function_call(name, statement, arguments, span)
+    }
+
+    /// 以实际定义节点绑定模块或普通函数，保持来源及参数求值顺序。
+    fn emit_bound_function_call(
+        &mut self,
+        name: &str,
+        statement: &xiao_ir::IrStatement,
+        arguments: &[IrCallArgument],
+        span: IrSpan,
+    ) -> Result<String> {
         let xiao_ir::IrStatementKind::Function { parameters, .. } = &statement.kind else {
             return Err(CodegenError::InvalidIr {
                 message: format!("符号 {name} 不是函数"),
@@ -1373,7 +1404,7 @@ impl<'a> DynamicGenerator<'a> {
         self.emit(format!(
             "  store {VALUE_TYPE} zeroinitializer, ptr {output}"
         ));
-        let symbol = self.function_symbol(name);
+        let symbol = self.function_symbol_for_statement(statement);
         let mut call = format!("  call void @{symbol}(ptr {output}");
         for index in order {
             let slot = &argument_slots[index];

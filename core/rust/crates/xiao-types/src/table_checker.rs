@@ -237,6 +237,9 @@ impl<'source> TypeChecker<'source> {
                 | FunctionParameterKind::PositionalOrKeyword
                 | FunctionParameterKind::KeywordOnly => base,
             };
+            if !matches!(ty, Type::JsonValue | Type::Variable(_)) {
+                self.check_data_storage(&ty, parameter.span);
+            }
             signatures.push(FunctionParameterSignature {
                 name: self.name_key(parameter.name),
                 kind: parameter.kind,
@@ -247,6 +250,9 @@ impl<'source> TypeChecker<'source> {
         let return_type = return_annotation
             .map(|annotation| annotation_type(&annotation))
             .unwrap_or_else(|| self.context.fresh_type());
+        if !matches!(return_type, Type::JsonValue | Type::Variable(_)) {
+            self.check_data_storage(&return_type, span);
+        }
         FunctionSignature::new(name, signatures, return_type, span)
     }
 
@@ -362,6 +368,7 @@ impl<'source> TypeChecker<'source> {
         value: &Expression,
     ) {
         let value_type = self.check_expression(value);
+        self.check_data_storage(&value_type, value.span());
         self.require_pure_initializer(value);
         let key = self.name_key(target);
         if let Some(member) = signature.members.get_mut(&key) {
@@ -382,11 +389,13 @@ impl<'source> TypeChecker<'source> {
         value: Option<&Expression>,
     ) {
         let expected = declared_type_to_type(declared_type, &mut self.context);
+        self.check_data_storage(&expected, target.span);
         if let (DeclaredType::Set(annotation), Type::Set(set)) = (declared_type, &expected) {
             self.check_set_annotation_members(set, annotation.span);
         }
         if let Some(value) = value {
             let actual = self.check_expression(value);
+            self.check_data_storage(&actual, value.span());
             self.require_pure_initializer(value);
             if !crate::conversion::can_assign(&actual, &expected)
                 && !actual.is_dynamic()
@@ -734,7 +743,7 @@ impl<'source> TypeChecker<'source> {
             }
             return Some(Type::Dynamic);
         }
-        let mut signature = self.instantiate_function_signature(&signature);
+        let mut signature = self.instantiate_function_signature(&signature, span);
         if let Some(receiver) = signature
             .parameters
             .first()
@@ -762,7 +771,7 @@ impl<'source> TypeChecker<'source> {
         let object_span = object.span();
         match object_type {
             Type::Set(_) => {
-                let mut signature = self.instantiate_function_signature(&signature);
+                let mut signature = self.instantiate_function_signature(&signature, span);
                 let receiver = signature
                     .parameters
                     .first()
@@ -1075,6 +1084,7 @@ impl<'source> TypeChecker<'source> {
         } else {
             self.check_expression(value)
         };
+        self.check_data_storage(&actual, value.span());
         if !actual.is_dynamic()
             && !expected.is_dynamic()
             && !self.types_compatible_for_assignment_at(&actual, &expected, target.span())
@@ -1190,6 +1200,12 @@ impl<'source> TypeChecker<'source> {
                     let parameter = &parameters[positional];
                     positional += 1;
                     used[positional - 1] = true;
+                    if matches!(
+                        parameter.kind,
+                        FunctionParameterKind::VarArgs | FunctionParameterKind::VarKeywords
+                    ) {
+                        self.check_data_storage(&actual, argument.span);
+                    }
                     self.unify_or_report(
                         &method_argument_type(parameter),
                         &actual,
@@ -1217,6 +1233,12 @@ impl<'source> TypeChecker<'source> {
                         continue;
                     }
                     used[index] = true;
+                    if matches!(
+                        parameter.kind,
+                        FunctionParameterKind::VarArgs | FunctionParameterKind::VarKeywords
+                    ) {
+                        self.check_data_storage(&actual, argument.span);
+                    }
                     self.unify_or_report(
                         &method_argument_type(parameter),
                         &actual,
@@ -1326,6 +1348,7 @@ fn declared_type_to_type(declared: &DeclaredType, _context: &mut super::TypeCont
     match declared {
         DeclaredType::Scalar(scalar) => Type::scalar(*scalar),
         DeclaredType::Resource(resource) => Type::Resource(*resource),
+        DeclaredType::JsonValue => Type::JsonValue,
         DeclaredType::Set(annotation) => {
             let members = annotation
                 .members
@@ -1355,6 +1378,7 @@ fn annotation_type(annotation: &FunctionTypeAnnotation) -> Type {
         FunctionTypeAnnotation::Scalar(scalar) => Type::scalar(*scalar),
         FunctionTypeAnnotation::None => Type::None,
         FunctionTypeAnnotation::Resource(resource) => Type::Resource(*resource),
+        FunctionTypeAnnotation::JsonValue => Type::JsonValue,
         FunctionTypeAnnotation::Set(_) => Type::set(Type::Dynamic),
         FunctionTypeAnnotation::Array(element) => {
             Type::Array(ArrayType::homogeneous(annotation_type(element)))

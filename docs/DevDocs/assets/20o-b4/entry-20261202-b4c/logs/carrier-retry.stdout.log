@@ -1,0 +1,20 @@
+
+running 4 tests
+test carrier_capabilities_and_run_control ... B4C D:\project\Xiao\Xiao\target\b4c\evidence\b4c-carrier_capabilities_and_run_control-15384-1796157592314451200
+B4C 授权 0、字节位置、取消优先及重试通过
+ok
+test carrier_native_matches_vm ... ignored, 需要显式 LLVM 工具链与本批发布 Runtime
+test carrier_replays_xiaoc_and_xar ... B4C D:\project\Xiao\Xiao\target\b4c\evidence\b4c-carrier_replays_xiaoc_and_xar-15384-1796157595534827600
+B4C short-json 索引 1.1 能力 0 删源回放 xiaoc=28e2a7c62798e6b971e163287e660833d8133b36f71baf3dbc21021708019e99 xar=aa08a231a840506e6b475695e6e8440fcd81b9712ab9820ef23a63fec7c35782
+B4C short-toml 索引 1.1 能力 0 删源回放 xiaoc=d9aa920d1972e7c5fcefdaca0468026c79e2191a02326ac494758dc247b29ea4 xar=23b781dde248fa7e5369a1f61ee991123b4a2cc1c4024f1e755b57c2e15a0c98
+ok
+test carrier_types_ir_tac ... B4C D:\project\Xiao\Xiao\target\b4c\evidence\b4c-carrier_types_ir_tac-15384-1796157617140477400
+FAILED
+
+failures:
+
+failures:
+    carrier_types_ir_tac
+
+test result: FAILED. 2 passed; 1 failed; 1 ignored; 0 measured; 0 filtered out; finished in 33.97s
+

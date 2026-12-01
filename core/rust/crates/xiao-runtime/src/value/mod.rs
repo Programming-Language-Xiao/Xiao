@@ -549,6 +549,8 @@ pub enum RuntimeValue {
     Error(Box<XiaoError>),
     /// VM 使用的不透明并发句柄；句柄内容不参与普通值运算。
     Concurrency(crate::VmConcurrencyValue),
+    /// JSON/TOML 的线程局部不可变值。
+    JsonValue(crate::json_value::JsonValue),
     /// 空值。
     None,
 }
@@ -594,6 +596,7 @@ impl PartialEq for RuntimeValue {
             }
             (Self::Error(left), Self::Error(right)) => left == right,
             (Self::Concurrency(left), Self::Concurrency(right)) => left == right,
+            (Self::JsonValue(left), Self::JsonValue(right)) => left.same_object(right),
             (Self::None, Self::None) => true,
             _ => false,
         }
@@ -640,6 +643,7 @@ impl std::hash::Hash for RuntimeValue {
             | Self::Set(_)
             | Self::ExternalResource(_)
             | Self::Error(_)
+            | Self::JsonValue(_)
             | Self::Concurrency(_)
             | Self::None => {}
         }
@@ -677,6 +681,9 @@ impl RuntimeValue {
             }
             Self::Error(_) => "error".to_owned(),
             Self::Concurrency(handle) => handle.type_name().to_owned(),
+            Self::JsonValue(_) => {
+                return Err(RuntimeError::type_mismatch("可显示值", "json_value"));
+            }
             Self::Table(_)
             | Self::TableDropView(_)
             | Self::Array(_)
@@ -711,6 +718,7 @@ impl RuntimeValue {
             | Self::ExternalResource(_)
             | Self::Error(_)
             | Self::Concurrency(_)
+            | Self::JsonValue(_)
             | Self::None => return None,
         })
     }
@@ -722,6 +730,7 @@ impl RuntimeValue {
     #[must_use]
     pub fn type_name(&self) -> String {
         match self {
+            Self::JsonValue(_) => "json_value".to_owned(),
             Self::Module(_) => "module".to_owned(),
             Self::ModuleFunction(_, _) => "function".to_owned(),
             Self::Concurrency(handle) => handle.type_name().to_owned(),

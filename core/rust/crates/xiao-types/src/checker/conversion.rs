@@ -3,7 +3,7 @@
 //! 本模块集中处理转换规则依赖的检查器状态；无状态的常量运算仍由
 //! [`super::constant`] 提供，避免把表达式检查和声明检查耦合到同一文件。
 
-use xiao_intrinsics::{IntrinsicDecl, IntrinsicKind, by_name};
+use xiao_intrinsics::{IntrinsicDecl, IntrinsicKind, VmBinding, by_name};
 use xiao_syntax::{BinaryOperator, Expression, LiteralKind, ScalarType};
 
 use crate::conversion::{is_float, is_integer};
@@ -38,7 +38,14 @@ impl<'source> TypeChecker<'source> {
         let Expression::Name(name) = callee else {
             return None;
         };
-        (!name.backticked).then(|| by_name(name.unquoted_text(self.source)))?
+        (!name.backticked)
+            .then(|| by_name(name.unquoted_text(self.source)))?
+            .filter(|declaration| match declaration.vm_binding {
+                VmBinding::Data(operation) => {
+                    self.official_module.as_deref() == Some(operation.module())
+                }
+                _ => true,
+            })
     }
 
     /// 检查已知常量是否满足转换的内容约束；动态值留给运行时检查。

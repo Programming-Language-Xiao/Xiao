@@ -200,7 +200,7 @@ impl Analyzer {
             .map_err(|error| error.to_string())?
             .with_context(context);
         let artifact = FrontendCompiler::new()
-            .compile(&request)
+            .compile_module(&request, Some(identity))
             .map_err(|error| error.to_string())?;
         check_official_archive_imports(&artifact.ir.body, identity)?;
         let program = lower_program(&artifact.ir);

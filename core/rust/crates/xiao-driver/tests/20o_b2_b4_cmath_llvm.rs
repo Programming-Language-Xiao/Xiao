@@ -70,8 +70,8 @@ fn both_lowerings_use_fifteen_shared_abi_symbols_and_current_version() {
             assert!(module.text.contains("define double @xiao_fn_0_probe0"));
         }
     }
-    assert_eq!(xiao_codegen_llvm::CODEGEN_VERSION, 28);
-    assert_eq!(xiao_runtime_abi::ABI_MINOR_VERSION, 20);
+    assert_eq!(xiao_codegen_llvm::CODEGEN_VERSION, 29);
+    assert_eq!(xiao_runtime_abi::ABI_MINOR_VERSION, 21);
 }
 
 #[test]

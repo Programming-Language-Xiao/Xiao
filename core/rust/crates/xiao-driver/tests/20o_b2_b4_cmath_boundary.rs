@@ -164,7 +164,7 @@ fn archive_executes_cmath_without_source_or_bundled_official_bodies() {
 /// 未知及后置官方模块仍在归档写出前拒绝，无部分输出或缓存残留。
 fn unknown_official_imports_fail_without_output_or_temporary_residue() {
     for prefix in ["std", "stdlib"] {
-        for module in ["json", "toml", "missing_b4_4"] {
+        for module in ["json.missing", "toml.missing", "missing_b4_4"] {
             let root = workspace();
             let input = root.join("main.xiao");
             std::fs::write(&input, format!("import {prefix}.{module}\nprint(1)\n")).unwrap();
