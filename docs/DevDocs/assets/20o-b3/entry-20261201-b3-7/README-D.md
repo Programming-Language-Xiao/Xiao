@@ -56,3 +56,7 @@ CI 结果为维护回归 `46510958596/2` 六作业成功。原始产物的作业
 python -B -X utf8 docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/audit-d.py --verify
 python -B -X utf8 docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/audit-d.py --self-test
 ```
+
+## 审计工具编码修复
+
+本地复算 `audit-d.py --verify` 时，`tools/gates/b3-carrier-audit.py` 的 `normalized` 只接受 UTF-8，Windows 子进程的本地化 stderr（GBK 字节 0xa1）导致解码失败。改为先按 UTF-8 解码、失败回退 `gb18030`（`errors="replace"`），不影响正常 UTF-8 路径与已归档摘要。复算结果见提交记录。

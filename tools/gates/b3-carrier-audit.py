@@ -106,7 +106,12 @@ def frozen(path, commit=BASE):
 
 
 def normalized(raw):
-    return raw.decode("utf-8-sig").replace("\r\n", "\n")
+    # 子进程的本地化错误输出可能是系统代码页（GBK），先按 UTF-8 解码再回退。
+    try:
+        text = raw.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        text = raw.decode("gb18030", errors="replace")
+    return text.replace("\r\n", "\n")
 
 
 def counts(output):
