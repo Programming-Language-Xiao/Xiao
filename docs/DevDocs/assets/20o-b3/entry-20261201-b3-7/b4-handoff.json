@@ -3,6 +3,10 @@
   "source": {
     "commit": "1bc177fb86beacb3d440ba4b28079c229764c64a",
     "tree": "e93d5f6648f935e85e1e6b5358c2c5c88ae8f595",
+    "rebuild_base": {
+      "commit": "a7c8d730c30e3fe8916366f9e4ce4acb44449a0a",
+      "tree": "56a9bc430e7e1e71570f6ba9f57bfbf63fc27df1"
+    },
     "ci_commit": "07b6502fe26fbfc8dff409b5701198e29243bf07",
     "ci_tree": "6d2ed8a7067b08a8c2dd72df81fdad7d5fb3c4de",
     "d_commit": "9ceb281142bf40e568954ac10941ed4f0dc0e23f",
@@ -41,9 +45,9 @@
     "workflow_sha256": "9dfd0e910b835af7d0e9a2a293ccb8465a75102046ddec997207418aae21f4fc",
     "historical_workflow_sha256": "1aa57573a08ea372275bb9a551f66bcd49c633c8984b1b089f030933718dcf94"
   },
-  "status": "restricted",
+  "status": "passed",
   "matrix_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/closeout.json",
-  "b3_internal_closeout_ready": false,
+  "b3_internal_closeout_ready": true,
   "b4_started": false,
   "modules": [
     {
@@ -82,8 +86,8 @@
           "intrinsic": "os_time_sleep"
         }
       ],
-      "status": "restricted",
-      "registry_status": "planned",
+      "status": "verified",
+      "registry_status": "verified",
       "versions": {
         "generator": 28,
         "archive_index": "1.1",
@@ -395,7 +399,7 @@
           "case_id": "time.contract",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/registry-review.json",
-          "sha256": "6d939dbea4326f7f35dd7d0f66fbfcda9dd9cdba88e62e148ffb04f9cc4110bf",
+          "sha256": "57ea0c9aa99d6b6e45db51825906d75c4095002c0dcd7f84d40e4ac626424355",
           "selector": "/modules/0"
         },
         {
@@ -878,9 +882,9 @@
         },
         {
           "case_id": "time.usedocs.verified",
-          "status": "unverified",
-          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/registry-candidate.json",
-          "sha256": "d84f4891652bfbe1c01fa59a00459f5b1367c9807221a99e4e28804cc57bae8f"
+          "status": "passed",
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/registry-candidate.json",
+          "sha256": "1a4cbf22cc84be4e37f6c65335df6f74bac58f255b433c72c49b0bb138fc85d7"
         }
       ],
       "restrictions": [
@@ -960,31 +964,6 @@
             "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
           ],
           "replay_command": "cargo +1.96.0 test --locked --manifest-path core/rust/Cargo.toml -p xiao-driver --test 20o_b3_carrier -- carrier_native_matches_vm --ignored --exact --nocapture"
-        },
-        {
-          "id": "registry_usedocs_state",
-          "status": "restricted",
-          "scope": "六模块登记升级门禁",
-          "observation": "六份正式教程仍为 planned，单改六条 registry 状态触发六条 A0-DOCS-002。",
-          "missing": "六模块正式教程的 verified 状态及对应状态候选的 UseDocs 检查通过",
-          "owner": "调度中枢与正式教程所有者",
-          "decision": "按实际 planned 快照交接，待登记与教程状态可在同一候选核验后复判。",
-          "modules": [
-            "stdlib.log",
-            "stdlib.env",
-            "stdlib.fs",
-            "stdlib.args",
-            "stdlib.cli",
-            "stdlib.time"
-          ],
-          "attempts": [
-            "B3-7H 在内存中试升六条 registry 状态，UseDocs 检查退出 1"
-          ],
-          "evidence_paths": [
-            "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/registry-candidate.json",
-            "tools/repo-check/src/docs.ts"
-          ],
-          "replay_command": "python -B -X utf8 docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/audit-d.py --verify"
         }
       ]
     },
@@ -1010,8 +989,8 @@
           "intrinsic": "os_args_argv"
         }
       ],
-      "status": "restricted",
-      "registry_status": "planned",
+      "status": "verified",
+      "registry_status": "verified",
       "versions": {
         "generator": 28,
         "archive_index": "1.1",
@@ -1255,7 +1234,7 @@
           "case_id": "args.contract",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/registry-review.json",
-          "sha256": "6d939dbea4326f7f35dd7d0f66fbfcda9dd9cdba88e62e148ffb04f9cc4110bf",
+          "sha256": "57ea0c9aa99d6b6e45db51825906d75c4095002c0dcd7f84d40e4ac626424355",
           "selector": "/modules/1"
         },
         {
@@ -1738,9 +1717,9 @@
         },
         {
           "case_id": "args.usedocs.verified",
-          "status": "unverified",
-          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/registry-candidate.json",
-          "sha256": "d84f4891652bfbe1c01fa59a00459f5b1367c9807221a99e4e28804cc57bae8f"
+          "status": "passed",
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/registry-candidate.json",
+          "sha256": "1a4cbf22cc84be4e37f6c65335df6f74bac58f255b433c72c49b0bb138fc85d7"
         }
       ],
       "restrictions": [
@@ -1820,31 +1799,6 @@
             "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
           ],
           "replay_command": "cargo +1.96.0 test --locked --manifest-path core/rust/Cargo.toml -p xiao-driver --test 20o_b3_carrier -- carrier_native_matches_vm --ignored --exact --nocapture"
-        },
-        {
-          "id": "registry_usedocs_state",
-          "status": "restricted",
-          "scope": "六模块登记升级门禁",
-          "observation": "六份正式教程仍为 planned，单改六条 registry 状态触发六条 A0-DOCS-002。",
-          "missing": "六模块正式教程的 verified 状态及对应状态候选的 UseDocs 检查通过",
-          "owner": "调度中枢与正式教程所有者",
-          "decision": "按实际 planned 快照交接，待登记与教程状态可在同一候选核验后复判。",
-          "modules": [
-            "stdlib.log",
-            "stdlib.env",
-            "stdlib.fs",
-            "stdlib.args",
-            "stdlib.cli",
-            "stdlib.time"
-          ],
-          "attempts": [
-            "B3-7H 在内存中试升六条 registry 状态，UseDocs 检查退出 1"
-          ],
-          "evidence_paths": [
-            "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/registry-candidate.json",
-            "tools/repo-check/src/docs.ts"
-          ],
-          "replay_command": "python -B -X utf8 docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/audit-d.py --verify"
         }
       ]
     },
@@ -1861,8 +1815,8 @@
           "effect": "xiao_array_construction_and_allocation"
         }
       ],
-      "status": "restricted",
-      "registry_status": "planned",
+      "status": "verified",
+      "registry_status": "verified",
       "versions": {
         "generator": 28,
         "archive_index": "1.1",
@@ -2077,7 +2031,7 @@
           "case_id": "cli.contract",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/registry-review.json",
-          "sha256": "6d939dbea4326f7f35dd7d0f66fbfcda9dd9cdba88e62e148ffb04f9cc4110bf",
+          "sha256": "57ea0c9aa99d6b6e45db51825906d75c4095002c0dcd7f84d40e4ac626424355",
           "selector": "/modules/2"
         },
         {
@@ -2560,9 +2514,9 @@
         },
         {
           "case_id": "cli.usedocs.verified",
-          "status": "unverified",
-          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/registry-candidate.json",
-          "sha256": "d84f4891652bfbe1c01fa59a00459f5b1367c9807221a99e4e28804cc57bae8f"
+          "status": "passed",
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/registry-candidate.json",
+          "sha256": "1a4cbf22cc84be4e37f6c65335df6f74bac58f255b433c72c49b0bb138fc85d7"
         }
       ],
       "restrictions": [
@@ -2617,31 +2571,6 @@
             "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
           ],
           "replay_command": "cargo +1.96.0 test --locked --manifest-path core/rust/Cargo.toml -p xiao-driver --test 20o_b3_carrier -- carrier_native_matches_vm --ignored --exact --nocapture"
-        },
-        {
-          "id": "registry_usedocs_state",
-          "status": "restricted",
-          "scope": "六模块登记升级门禁",
-          "observation": "六份正式教程仍为 planned，单改六条 registry 状态触发六条 A0-DOCS-002。",
-          "missing": "六模块正式教程的 verified 状态及对应状态候选的 UseDocs 检查通过",
-          "owner": "调度中枢与正式教程所有者",
-          "decision": "按实际 planned 快照交接，待登记与教程状态可在同一候选核验后复判。",
-          "modules": [
-            "stdlib.log",
-            "stdlib.env",
-            "stdlib.fs",
-            "stdlib.args",
-            "stdlib.cli",
-            "stdlib.time"
-          ],
-          "attempts": [
-            "B3-7H 在内存中试升六条 registry 状态，UseDocs 检查退出 1"
-          ],
-          "evidence_paths": [
-            "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/registry-candidate.json",
-            "tools/repo-check/src/docs.ts"
-          ],
-          "replay_command": "python -B -X utf8 docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/audit-d.py --verify"
         }
       ]
     },
@@ -2688,8 +2617,8 @@
           "intrinsic": "os_fs_metadata"
         }
       ],
-      "status": "restricted",
-      "registry_status": "planned",
+      "status": "verified",
+      "registry_status": "verified",
       "versions": {
         "generator": 28,
         "archive_index": "1.1",
@@ -3033,7 +2962,7 @@
           "case_id": "fs.contract",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/registry-review.json",
-          "sha256": "6d939dbea4326f7f35dd7d0f66fbfcda9dd9cdba88e62e148ffb04f9cc4110bf",
+          "sha256": "57ea0c9aa99d6b6e45db51825906d75c4095002c0dcd7f84d40e4ac626424355",
           "selector": "/modules/3"
         },
         {
@@ -3516,9 +3445,9 @@
         },
         {
           "case_id": "fs.usedocs.verified",
-          "status": "unverified",
-          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/registry-candidate.json",
-          "sha256": "d84f4891652bfbe1c01fa59a00459f5b1367c9807221a99e4e28804cc57bae8f"
+          "status": "passed",
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/registry-candidate.json",
+          "sha256": "1a4cbf22cc84be4e37f6c65335df6f74bac58f255b433c72c49b0bb138fc85d7"
         }
       ],
       "restrictions": [
@@ -3598,31 +3527,6 @@
             "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
           ],
           "replay_command": "cargo +1.96.0 test --locked --manifest-path core/rust/Cargo.toml -p xiao-driver --test 20o_b3_carrier -- carrier_native_matches_vm --ignored --exact --nocapture"
-        },
-        {
-          "id": "registry_usedocs_state",
-          "status": "restricted",
-          "scope": "六模块登记升级门禁",
-          "observation": "六份正式教程仍为 planned，单改六条 registry 状态触发六条 A0-DOCS-002。",
-          "missing": "六模块正式教程的 verified 状态及对应状态候选的 UseDocs 检查通过",
-          "owner": "调度中枢与正式教程所有者",
-          "decision": "按实际 planned 快照交接，待登记与教程状态可在同一候选核验后复判。",
-          "modules": [
-            "stdlib.log",
-            "stdlib.env",
-            "stdlib.fs",
-            "stdlib.args",
-            "stdlib.cli",
-            "stdlib.time"
-          ],
-          "attempts": [
-            "B3-7H 在内存中试升六条 registry 状态，UseDocs 检查退出 1"
-          ],
-          "evidence_paths": [
-            "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/registry-candidate.json",
-            "tools/repo-check/src/docs.ts"
-          ],
-          "replay_command": "python -B -X utf8 docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/audit-d.py --verify"
         }
       ]
     },
@@ -3655,8 +3559,8 @@
           "intrinsic": "os_env_unset"
         }
       ],
-      "status": "restricted",
-      "registry_status": "planned",
+      "status": "verified",
+      "registry_status": "verified",
       "versions": {
         "generator": 28,
         "archive_index": "1.1",
@@ -3942,7 +3846,7 @@
           "case_id": "env.contract",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/registry-review.json",
-          "sha256": "6d939dbea4326f7f35dd7d0f66fbfcda9dd9cdba88e62e148ffb04f9cc4110bf",
+          "sha256": "57ea0c9aa99d6b6e45db51825906d75c4095002c0dcd7f84d40e4ac626424355",
           "selector": "/modules/4"
         },
         {
@@ -4422,9 +4326,9 @@
         },
         {
           "case_id": "env.usedocs.verified",
-          "status": "unverified",
-          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/registry-candidate.json",
-          "sha256": "d84f4891652bfbe1c01fa59a00459f5b1367c9807221a99e4e28804cc57bae8f"
+          "status": "passed",
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/registry-candidate.json",
+          "sha256": "1a4cbf22cc84be4e37f6c65335df6f74bac58f255b433c72c49b0bb138fc85d7"
         }
       ],
       "restrictions": [
@@ -4504,31 +4408,6 @@
             "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
           ],
           "replay_command": "cargo +1.96.0 test --locked --manifest-path core/rust/Cargo.toml -p xiao-driver --test 20o_b3_carrier -- carrier_native_matches_vm --ignored --exact --nocapture"
-        },
-        {
-          "id": "registry_usedocs_state",
-          "status": "restricted",
-          "scope": "六模块登记升级门禁",
-          "observation": "六份正式教程仍为 planned，单改六条 registry 状态触发六条 A0-DOCS-002。",
-          "missing": "六模块正式教程的 verified 状态及对应状态候选的 UseDocs 检查通过",
-          "owner": "调度中枢与正式教程所有者",
-          "decision": "按实际 planned 快照交接，待登记与教程状态可在同一候选核验后复判。",
-          "modules": [
-            "stdlib.log",
-            "stdlib.env",
-            "stdlib.fs",
-            "stdlib.args",
-            "stdlib.cli",
-            "stdlib.time"
-          ],
-          "attempts": [
-            "B3-7H 在内存中试升六条 registry 状态，UseDocs 检查退出 1"
-          ],
-          "evidence_paths": [
-            "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/registry-candidate.json",
-            "tools/repo-check/src/docs.ts"
-          ],
-          "replay_command": "python -B -X utf8 docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/audit-d.py --verify"
         }
       ]
     },
@@ -4547,8 +4426,8 @@
           "intrinsic": "os_log_write"
         }
       ],
-      "status": "restricted",
-      "registry_status": "planned",
+      "status": "verified",
+      "registry_status": "verified",
       "versions": {
         "generator": 28,
         "archive_index": "1.1",
@@ -4833,7 +4712,7 @@
           "case_id": "log.contract",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/registry-review.json",
-          "sha256": "6d939dbea4326f7f35dd7d0f66fbfcda9dd9cdba88e62e148ffb04f9cc4110bf",
+          "sha256": "57ea0c9aa99d6b6e45db51825906d75c4095002c0dcd7f84d40e4ac626424355",
           "selector": "/modules/5"
         },
         {
@@ -5331,9 +5210,9 @@
         },
         {
           "case_id": "log.usedocs.verified",
-          "status": "unverified",
-          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/registry-candidate.json",
-          "sha256": "d84f4891652bfbe1c01fa59a00459f5b1367c9807221a99e4e28804cc57bae8f"
+          "status": "passed",
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/registry-candidate.json",
+          "sha256": "1a4cbf22cc84be4e37f6c65335df6f74bac58f255b433c72c49b0bb138fc85d7"
         }
       ],
       "restrictions": [
@@ -5413,31 +5292,6 @@
             "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
           ],
           "replay_command": "cargo +1.96.0 test --locked --manifest-path core/rust/Cargo.toml -p xiao-driver --test 20o_b3_carrier -- carrier_native_matches_vm --ignored --exact --nocapture"
-        },
-        {
-          "id": "registry_usedocs_state",
-          "status": "restricted",
-          "scope": "六模块登记升级门禁",
-          "observation": "六份正式教程仍为 planned，单改六条 registry 状态触发六条 A0-DOCS-002。",
-          "missing": "六模块正式教程的 verified 状态及对应状态候选的 UseDocs 检查通过",
-          "owner": "调度中枢与正式教程所有者",
-          "decision": "按实际 planned 快照交接，待登记与教程状态可在同一候选核验后复判。",
-          "modules": [
-            "stdlib.log",
-            "stdlib.env",
-            "stdlib.fs",
-            "stdlib.args",
-            "stdlib.cli",
-            "stdlib.time"
-          ],
-          "attempts": [
-            "B3-7H 在内存中试升六条 registry 状态，UseDocs 检查退出 1"
-          ],
-          "evidence_paths": [
-            "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/registry-candidate.json",
-            "tools/repo-check/src/docs.ts"
-          ],
-          "replay_command": "python -B -X utf8 docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/audit-d.py --verify"
         }
       ]
     }

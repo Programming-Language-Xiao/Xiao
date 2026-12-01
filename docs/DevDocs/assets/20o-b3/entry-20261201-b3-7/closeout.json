@@ -1,11 +1,15 @@
 {
   "schema_version": 1,
-  "batch": "B3-7H-CLOSE",
-  "status": "restricted",
-  "b3_internal_closeout_ready": false,
+  "batch": "B3-7I-REBUILD",
+  "status": "passed",
+  "b3_internal_closeout_ready": true,
   "source": {
     "commit": "1bc177fb86beacb3d440ba4b28079c229764c64a",
     "tree": "e93d5f6648f935e85e1e6b5358c2c5c88ae8f595",
+    "rebuild_base": {
+      "commit": "a7c8d730c30e3fe8916366f9e4ce4acb44449a0a",
+      "tree": "56a9bc430e7e1e71570f6ba9f57bfbf63fc27df1"
+    },
     "ci_commit": "07b6502fe26fbfc8dff409b5701198e29243bf07",
     "ci_tree": "6d2ed8a7067b08a8c2dd72df81fdad7d5fb3c4de",
     "d_commit": "9ceb281142bf40e568954ac10941ed4f0dc0e23f",
@@ -58,20 +62,55 @@
     "review_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/registry-review.json",
     "decision_owner": "调度中枢",
     "authorized_when_complete": true,
-    "authorization_condition_met": false,
-    "status_changes_applied": false,
-    "actual_diff": [],
-    "reason": "三平台执行证据齐备。六份正式教程仍为 planned，仅升级 registry 的候选触发六条 A0-DOCS-002。",
+    "authorization_condition_met": true,
+    "status_changes_applied": true,
+    "actual_diff": [
+      {
+        "module": "stdlib.time",
+        "field": "status",
+        "from": "planned",
+        "to": "verified"
+      },
+      {
+        "module": "stdlib.args",
+        "field": "status",
+        "from": "planned",
+        "to": "verified"
+      },
+      {
+        "module": "stdlib.cli",
+        "field": "status",
+        "from": "planned",
+        "to": "verified"
+      },
+      {
+        "module": "stdlib.fs",
+        "field": "status",
+        "from": "planned",
+        "to": "verified"
+      },
+      {
+        "module": "stdlib.env",
+        "field": "status",
+        "from": "planned",
+        "to": "verified"
+      },
+      {
+        "module": "stdlib.log",
+        "field": "status",
+        "from": "planned",
+        "to": "verified"
+      }
+    ],
+    "reason": "六模块必测齐备，六项状态差分已应用。",
     "modules": [
       {
         "module": "stdlib.time",
         "from": "planned",
         "candidate": "verified",
-        "applied": "planned",
-        "eligible": false,
-        "missing_required_cases": [
-          "time.usedocs.verified"
-        ],
+        "applied": "verified",
+        "eligible": true,
+        "missing_required_cases": [],
         "rollback_conditions": [
           "UTC、单调钟或精度、格式化域、能力、错误与取消顺序、等待预算、清理或冻结黄金任一失配。"
         ]
@@ -80,11 +119,9 @@
         "module": "stdlib.args",
         "from": "planned",
         "candidate": "verified",
-        "applied": "planned",
-        "eligible": false,
-        "missing_required_cases": [
-          "args.usedocs.verified"
-        ],
+        "applied": "verified",
+        "eligible": true,
+        "missing_required_cases": [],
         "rollback_conditions": [
           "程序名或 argv 预期与实际启动路径错绑，二次拆分引号、有损解码、空参数丢失、快照隔离、能力、错误或限额失配。"
         ]
@@ -93,11 +130,9 @@
         "module": "stdlib.cli",
         "from": "planned",
         "candidate": "verified",
-        "applied": "planned",
-        "eligible": false,
-        "missing_required_cases": [
-          "cli.usedocs.verified"
-        ],
+        "applied": "verified",
+        "eligible": true,
+        "missing_required_cases": [],
         "rollback_conditions": [
           "返回形状、分组、顺序、保留值、容器归属或限额失配，或分组函数引入宿主能力或新增 intrinsic 依赖。"
         ]
@@ -106,11 +141,9 @@
         "module": "stdlib.fs",
         "from": "planned",
         "candidate": "verified",
-        "applied": "planned",
-        "eligible": false,
-        "missing_required_cases": [
-          "fs.usedocs.verified"
-        ],
+        "applied": "verified",
+        "eligible": true,
+        "missing_required_cases": [],
         "rollback_conditions": [
           "覆盖或排他语义、符号链接、权限、原子性、暂存清理、错误或边界预算失配，或教程与登记声称提供未交付的受限文件系统模式。"
         ]
@@ -119,11 +152,9 @@
         "module": "stdlib.env",
         "from": "planned",
         "candidate": "verified",
-        "applied": "planned",
-        "eligible": false,
-        "missing_required_cases": [
-          "env.usedocs.verified"
-        ],
+        "applied": "verified",
+        "eligible": true,
+        "missing_required_cases": [],
         "rollback_conditions": [
           "权限、空值与缺失、快照或宿主隔离、可见性、严格编码、配额、提交前控制任一失配，或对外声明越过已裁定的能力预检范围。"
         ]
@@ -132,11 +163,9 @@
         "module": "stdlib.log",
         "from": "planned",
         "candidate": "verified",
-        "applied": "planned",
-        "eligible": false,
-        "missing_required_cases": [
-          "log.usedocs.verified"
-        ],
+        "applied": "verified",
+        "eligible": true,
+        "missing_required_cases": [],
         "rollback_conditions": [
           "授权、UTC 记录、stdout 刷新、已写前缀、错误、配额、操作期限或性能任一失配，或教程/登记中的并发范围超出实际证据。"
         ]
@@ -151,20 +180,19 @@
   "matrix": [
     {
       "module": "stdlib.time",
-      "status": "restricted",
-      "registry_status": "planned",
+      "status": "verified",
+      "registry_status": "verified",
       "restrictions": [
         "ability_preflight_timing",
         "dynamic_indirect_binding",
-        "mixed_concurrency_native_unverified",
-        "registry_usedocs_state"
+        "mixed_concurrency_native_unverified"
       ],
       "cases": [
         {
           "case_id": "time.contract",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/registry-review.json",
-          "sha256": "6d939dbea4326f7f35dd7d0f66fbfcda9dd9cdba88e62e148ffb04f9cc4110bf",
+          "sha256": "57ea0c9aa99d6b6e45db51825906d75c4095002c0dcd7f84d40e4ac626424355",
           "selector": "/modules/0"
         },
         {
@@ -766,31 +794,29 @@
         },
         {
           "case_id": "time.usedocs.verified",
-          "status": "unverified",
-          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/registry-candidate.json",
-          "sha256": "d84f4891652bfbe1c01fa59a00459f5b1367c9807221a99e4e28804cc57bae8f",
-          "tutorial_status": "planned",
-          "candidate_gate_exit": 1,
-          "diagnostic": "A0-DOCS-002"
+          "status": "passed",
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/registry-candidate.json",
+          "sha256": "1a4cbf22cc84be4e37f6c65335df6f74bac58f255b433c72c49b0bb138fc85d7",
+          "tutorial_status": "verified",
+          "candidate_gate_exit": 0
         }
       ]
     },
     {
       "module": "stdlib.args",
-      "status": "restricted",
-      "registry_status": "planned",
+      "status": "verified",
+      "registry_status": "verified",
       "restrictions": [
         "ability_preflight_timing",
         "dynamic_indirect_binding",
-        "mixed_concurrency_native_unverified",
-        "registry_usedocs_state"
+        "mixed_concurrency_native_unverified"
       ],
       "cases": [
         {
           "case_id": "args.contract",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/registry-review.json",
-          "sha256": "6d939dbea4326f7f35dd7d0f66fbfcda9dd9cdba88e62e148ffb04f9cc4110bf",
+          "sha256": "57ea0c9aa99d6b6e45db51825906d75c4095002c0dcd7f84d40e4ac626424355",
           "selector": "/modules/1"
         },
         {
@@ -1394,30 +1420,28 @@
         },
         {
           "case_id": "args.usedocs.verified",
-          "status": "unverified",
-          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/registry-candidate.json",
-          "sha256": "d84f4891652bfbe1c01fa59a00459f5b1367c9807221a99e4e28804cc57bae8f",
-          "tutorial_status": "planned",
-          "candidate_gate_exit": 1,
-          "diagnostic": "A0-DOCS-002"
+          "status": "passed",
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/registry-candidate.json",
+          "sha256": "1a4cbf22cc84be4e37f6c65335df6f74bac58f255b433c72c49b0bb138fc85d7",
+          "tutorial_status": "verified",
+          "candidate_gate_exit": 0
         }
       ]
     },
     {
       "module": "stdlib.cli",
-      "status": "restricted",
-      "registry_status": "planned",
+      "status": "verified",
+      "registry_status": "verified",
       "restrictions": [
         "dynamic_indirect_binding",
-        "mixed_concurrency_native_unverified",
-        "registry_usedocs_state"
+        "mixed_concurrency_native_unverified"
       ],
       "cases": [
         {
           "case_id": "cli.contract",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/registry-review.json",
-          "sha256": "6d939dbea4326f7f35dd7d0f66fbfcda9dd9cdba88e62e148ffb04f9cc4110bf",
+          "sha256": "57ea0c9aa99d6b6e45db51825906d75c4095002c0dcd7f84d40e4ac626424355",
           "selector": "/modules/2"
         },
         {
@@ -2021,31 +2045,29 @@
         },
         {
           "case_id": "cli.usedocs.verified",
-          "status": "unverified",
-          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/registry-candidate.json",
-          "sha256": "d84f4891652bfbe1c01fa59a00459f5b1367c9807221a99e4e28804cc57bae8f",
-          "tutorial_status": "planned",
-          "candidate_gate_exit": 1,
-          "diagnostic": "A0-DOCS-002"
+          "status": "passed",
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/registry-candidate.json",
+          "sha256": "1a4cbf22cc84be4e37f6c65335df6f74bac58f255b433c72c49b0bb138fc85d7",
+          "tutorial_status": "verified",
+          "candidate_gate_exit": 0
         }
       ]
     },
     {
       "module": "stdlib.fs",
-      "status": "restricted",
-      "registry_status": "planned",
+      "status": "verified",
+      "registry_status": "verified",
       "restrictions": [
         "ability_preflight_timing",
         "dynamic_indirect_binding",
-        "mixed_concurrency_native_unverified",
-        "registry_usedocs_state"
+        "mixed_concurrency_native_unverified"
       ],
       "cases": [
         {
           "case_id": "fs.contract",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/registry-review.json",
-          "sha256": "6d939dbea4326f7f35dd7d0f66fbfcda9dd9cdba88e62e148ffb04f9cc4110bf",
+          "sha256": "57ea0c9aa99d6b6e45db51825906d75c4095002c0dcd7f84d40e4ac626424355",
           "selector": "/modules/3"
         },
         {
@@ -2649,31 +2671,29 @@
         },
         {
           "case_id": "fs.usedocs.verified",
-          "status": "unverified",
-          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/registry-candidate.json",
-          "sha256": "d84f4891652bfbe1c01fa59a00459f5b1367c9807221a99e4e28804cc57bae8f",
-          "tutorial_status": "planned",
-          "candidate_gate_exit": 1,
-          "diagnostic": "A0-DOCS-002"
+          "status": "passed",
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/registry-candidate.json",
+          "sha256": "1a4cbf22cc84be4e37f6c65335df6f74bac58f255b433c72c49b0bb138fc85d7",
+          "tutorial_status": "verified",
+          "candidate_gate_exit": 0
         }
       ]
     },
     {
       "module": "stdlib.env",
-      "status": "restricted",
-      "registry_status": "planned",
+      "status": "verified",
+      "registry_status": "verified",
       "restrictions": [
         "ability_preflight_timing",
         "dynamic_indirect_binding",
-        "mixed_concurrency_native_unverified",
-        "registry_usedocs_state"
+        "mixed_concurrency_native_unverified"
       ],
       "cases": [
         {
           "case_id": "env.contract",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/registry-review.json",
-          "sha256": "6d939dbea4326f7f35dd7d0f66fbfcda9dd9cdba88e62e148ffb04f9cc4110bf",
+          "sha256": "57ea0c9aa99d6b6e45db51825906d75c4095002c0dcd7f84d40e4ac626424355",
           "selector": "/modules/4"
         },
         {
@@ -3274,31 +3294,29 @@
         },
         {
           "case_id": "env.usedocs.verified",
-          "status": "unverified",
-          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/registry-candidate.json",
-          "sha256": "d84f4891652bfbe1c01fa59a00459f5b1367c9807221a99e4e28804cc57bae8f",
-          "tutorial_status": "planned",
-          "candidate_gate_exit": 1,
-          "diagnostic": "A0-DOCS-002"
+          "status": "passed",
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/registry-candidate.json",
+          "sha256": "1a4cbf22cc84be4e37f6c65335df6f74bac58f255b433c72c49b0bb138fc85d7",
+          "tutorial_status": "verified",
+          "candidate_gate_exit": 0
         }
       ]
     },
     {
       "module": "stdlib.log",
-      "status": "restricted",
-      "registry_status": "planned",
+      "status": "verified",
+      "registry_status": "verified",
       "restrictions": [
         "ability_preflight_timing",
         "dynamic_indirect_binding",
-        "mixed_concurrency_native_unverified",
-        "registry_usedocs_state"
+        "mixed_concurrency_native_unverified"
       ],
       "cases": [
         {
           "case_id": "log.contract",
           "status": "passed",
           "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/registry-review.json",
-          "sha256": "6d939dbea4326f7f35dd7d0f66fbfcda9dd9cdba88e62e148ffb04f9cc4110bf",
+          "sha256": "57ea0c9aa99d6b6e45db51825906d75c4095002c0dcd7f84d40e4ac626424355",
           "selector": "/modules/5"
         },
         {
@@ -3916,12 +3934,11 @@
         },
         {
           "case_id": "log.usedocs.verified",
-          "status": "unverified",
-          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/registry-candidate.json",
-          "sha256": "d84f4891652bfbe1c01fa59a00459f5b1367c9807221a99e4e28804cc57bae8f",
-          "tutorial_status": "planned",
-          "candidate_gate_exit": 1,
-          "diagnostic": "A0-DOCS-002"
+          "status": "passed",
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/registry-candidate.json",
+          "sha256": "1a4cbf22cc84be4e37f6c65335df6f74bac58f255b433c72c49b0bb138fc85d7",
+          "tutorial_status": "verified",
+          "candidate_gate_exit": 0
         }
       ]
     }
@@ -4003,31 +4020,6 @@
         "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
       ],
       "replay_command": "cargo +1.96.0 test --locked --manifest-path core/rust/Cargo.toml -p xiao-driver --test 20o_b3_carrier -- carrier_native_matches_vm --ignored --exact --nocapture"
-    },
-    {
-      "id": "registry_usedocs_state",
-      "status": "restricted",
-      "scope": "六模块登记升级门禁",
-      "observation": "六份正式教程仍为 planned，单改六条 registry 状态触发六条 A0-DOCS-002。",
-      "missing": "六模块正式教程的 verified 状态及对应状态候选的 UseDocs 检查通过",
-      "owner": "调度中枢与正式教程所有者",
-      "decision": "按实际 planned 快照交接，待登记与教程状态可在同一候选核验后复判。",
-      "modules": [
-        "stdlib.log",
-        "stdlib.env",
-        "stdlib.fs",
-        "stdlib.args",
-        "stdlib.cli",
-        "stdlib.time"
-      ],
-      "attempts": [
-        "B3-7H 在内存中试升六条 registry 状态，UseDocs 检查退出 1"
-      ],
-      "evidence_paths": [
-        "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/registry-candidate.json",
-        "tools/repo-check/src/docs.ts"
-      ],
-      "replay_command": "python -B -X utf8 docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/audit-d.py --verify"
     }
   ],
   "closed_restrictions": [

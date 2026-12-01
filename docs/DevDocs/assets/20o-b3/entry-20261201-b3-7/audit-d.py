@@ -33,6 +33,7 @@ PLAN = f"{DEV}/20o-b3-7-closeout-plan.md"
 REGISTRY = "docs/module-registry.json"
 WORKFLOW = ".github/workflows/maintenance-regression.yml"
 TESTS = "core/rust/crates/xiao-driver/tests"
+CARRIER_TEST = f"{TESTS}/20o_b3_carrier.rs"
 INTRINSICS = "core/rust/crates/xiao-intrinsics/intrinsics.json"
 A = "c2a293447258fcd2b77f700512157fc9b928b0dc"
 FIX = "07b6502fe26fbfc8dff409b5701198e29243bf07"
@@ -48,7 +49,8 @@ PERFORMANCE_JOBS = {"macOS": 142337831618, "Windows": 142337831826, "Linux": 142
 PERFORMANCE_GROUPS = {"time": 63, "args": 21, "cli": 39, "fs": 30}
 BACKENDS = ("vm", "native-o0", "native-o3")
 PERFORMANCE_BATCHES = {module: groups * 5 for module, groups in PERFORMANCE_GROUPS.items()}
-BATCH = "B3-7H-CLOSE"
+BATCH = "B3-7I-REBUILD"
+REBUILD_BASE = "a7c8d730c30e3fe8916366f9e4ce4acb44449a0a"
 CHECKOUT_BASE = "1bc177fb86beacb3d440ba4b28079c229764c64a"
 G_CHECKOUT_BASE = "abdc8cefd2e3c89dec602e57249d291e98303ac9"
 SUPPLEMENT_RUN = 46597752831
@@ -56,7 +58,10 @@ SUPPLEMENT_JOBS = {"macOS": 142471021494, "Windows": 142471021573}
 SUPPLEMENT_ARTIFACTS = {"macOS": 15463579272, "Windows": 15464467122}
 G_LOG = "logs/g"
 H_LOG = "logs/h"
+I_LOG = "logs/i"
 H_PROOF = f"{H_LOG}/supplement-originals.zip"
+H_REGISTRY_CANDIDATE = f"{H_LOG}/registry-candidate.json"
+REGISTRY_CANDIDATE = f"{I_LOG}/registry-candidate.json"
 G_TOOLS = (WORKFLOW, "tools/gates/b3-carrier-links.py", "tools/gates/b3-resource-tests.py")
 VERSIONS = {"generator": 28, "archive_index": "1.1", "runtime_abi": "1.20", "stdlib_interface": 1}
 EXACT = (1, 0, 0)
@@ -296,12 +301,14 @@ def audit_b(frozen, a):
     review = record("registry-review.json")
     historical_review = json.loads(blob(HEAD, f"{ENTRY}/registry-review.json"))
     comparable_review = deepcopy(review)
-    for key in ("b3_7f", "b3_7g", "b3_7h", "actual_diff"):
+    for key in ("b3_7f", "b3_7g", "b3_7h", "b3_7i", "actual_diff"):
         comparable_review.pop(key, None)
     comparable_review["status_changes_applied"] = historical_review["status_changes_applied"]
     must(comparable_review == historical_review, "B review overwritten")
     previous = json.loads(blob(CHECKOUT_BASE, f"{ENTRY}/registry-review.json"))
     must(all(review[key] == previous[key] for key in ("b3_7f", "b3_7g")), "F/G registry review overwritten")
+    before_rebuild = json.loads(blob(REBUILD_BASE, f"{ENTRY}/registry-review.json"))
+    must(review["b3_7h"] == before_rebuild["b3_7h"], "H registry review overwritten")
     snap = review["reviewed_snapshot"]
     must(snap["commit"] == A and tree(A) == snap["tree"] and snap["product_identity"] == VERSIONS, "B snapshot")
     original = blob(A, REGISTRY)
@@ -882,9 +889,9 @@ def audit_identity():
     changed = (set(git("diff", "--name-only", CHECKOUT_BASE, "--", *SCOPE).decode().splitlines())
                | set(git("ls-files", "--others", "--exclude-standard", "--", *SCOPE).decode().splitlines()))
     final_pages = {f"docs/UseDocs/library/{name}.md" for name in ("time", "args", "cli", "fs", "env", "log")}
-    # 收口允许项：六页正式教程、registry 状态，以及 E 守卫脚本的封存兼容修复。
-    must(changed <= {REGISTRY, "tools/gates/b3-carrier-audit.py"} | final_pages,
-         "scope differs from 7H entry")
+    # 收口允许六页教程、registry、E 守卫修补及载体测试的状态核对。
+    must(changed <= {REGISTRY, "tools/gates/b3-carrier-audit.py", CARRIER_TEST} | final_pages,
+         "scope differs from B3 closeout")
     must(tree(f"{HEAD}:stdlib") == identity["stdlib_git_tree"], "C/D stdlib tree")
     selected = identity["selected_source_identities"]
     for path, ref in selected.items():
@@ -895,7 +902,8 @@ def audit_identity():
         crlf = lf(raw).replace(b"\n", b"\r\n")
         must(ref["windows_sha256"] in (sha(raw), sha(lf(raw)), sha(crlf)), f"C Windows checkout {path}")
     must(identity["registry_sha256"] == selected[REGISTRY]["windows_sha256"], "C registry checkout identity")
-    return {"commit": CHECKOUT_BASE, "tree": tree(CHECKOUT_BASE), "ci_commit": FIX, "ci_tree": tree(FIX),
+    return {"commit": CHECKOUT_BASE, "tree": tree(CHECKOUT_BASE),
+            "rebuild_base": {"commit": REBUILD_BASE, "tree": tree(REBUILD_BASE)}, "ci_commit": FIX, "ci_tree": tree(FIX),
             "d_commit": HEAD, "d_tree": tree(HEAD),
             "c_commit": C, "c_tree": tree(C), "stdlib_tree": identity["stdlib_git_tree"],
             "g_checkout_base": {"commit": G_CHECKOUT_BASE, "tree": tree(G_CHECKOUT_BASE)},
@@ -1206,7 +1214,7 @@ def audit_h_carrier(root, producer, links):
                        "link_commands": len(products), "links": index}
 
 
-def audit_registry_candidate():
+def audit_registry_candidate(*, build):
     # Exercise the repository's checker with only the status changes in memory.
     script = """
 import { readFileSync } from "node:fs";
@@ -1216,7 +1224,7 @@ const registry = JSON.parse(readFileSync("docs/module-registry.json", "utf8"));
 const modules = new Set(["time", "args", "cli", "fs", "env", "log"].map(name => "stdlib." + name));
 const changed = [];
 for (const row of registry.modules) {
-  if (!modules.has(row.id)) continue;
+  if (!modules.has(row.id) || row.status === "verified") continue;
   changed.push({ module: row.id, field: "status", from: row.status, to: "verified" });
   row.status = "verified";
 }
@@ -1226,13 +1234,17 @@ console.log(JSON.stringify({ changed, diagnostics, exit }, null, 2));
 process.exitCode = exit;
 """
     observed = subprocess.run(["bun", "--eval", script], cwd=ROOT, capture_output=True)
-    report = record(f"{H_LOG}/registry-candidate.json")
-    must(observed.returncode == report["exit"] and json.loads(observed.stdout) == report,
-         "7H registry candidate UseDocs gate differs")
+    report = json.loads(observed.stdout)
+    must(observed.returncode == report["exit"], "7I registry candidate UseDocs exit differs")
+    path = DIR / REGISTRY_CANDIDATE
+    if build:
+        path.parent.mkdir(exist_ok=True)
+        path.write_text(dump(report), encoding="utf-8", newline="\n")
+    must(path.is_file() and report == record(REGISTRY_CANDIDATE), "7I registry candidate UseDocs gate differs")
     return report
 
 
-def evidence_snapshot(bash, performance_root, carrier_root, supplement_root):
+def evidence_snapshot(bash, performance_root, carrier_root, supplement_root, *, build):
     pinned = fixed_jsons()
     files, archive_notes, archive_counts = manifests()
     source = audit_identity()
@@ -1277,6 +1289,8 @@ def evidence_snapshot(bash, performance_root, carrier_root, supplement_root):
         if path not in (PLAN, REGISTRY, WORKFLOW, f"{ENTRY}/registry-review.json") and observed != fixed:
             check_seal(seal(lf((ROOT / path).read_bytes())), fixed, path)
         pinned[path] = {"git": fixed, "checkout": observed}
+    pinned[CARRIER_TEST] = {"git": seal(blob(REBUILD_BASE, CARRIER_TEST)),
+                            "checkout": seal(lf((ROOT / CARRIER_TEST).read_bytes()))}
     coverage = {}
     mac_job = ci_summary["platforms"]["macOS"]["job_id"]
     log = ci.get_b1_script().ci_cargo((DIR / f"logs/c/ci/jobs/{mac_job}.log").read_bytes())
@@ -1327,10 +1341,15 @@ def evidence_snapshot(bash, performance_root, carrier_root, supplement_root):
                  "carrier-replay.zip", "old-rerun.json", "old-rerun-jobs.json"):
         path = f"{ENTRY}/{G_LOG}/{name}"
         pinned[path] = {"checkout": file_seal(ROOT / path)}
-    for name in ("run.json", "jobs.json", "artifacts.json", "registry-candidate.json", "supplement-originals.zip"):
+    for name in ("run.json", "jobs.json", "artifacts.json", "supplement-originals.zip"):
         path = f"{ENTRY}/{H_LOG}/{name}"
         pinned[path] = {"checkout": file_seal(ROOT / path)}
-    registry_candidate = audit_registry_candidate()
+    path = f"{ENTRY}/{H_REGISTRY_CANDIDATE}"
+    fixed = seal(blob(REBUILD_BASE, path))
+    check_seal(seal(lf((ROOT / path).read_bytes())), fixed, path)
+    pinned[path] = {"git": fixed, "checkout": file_seal(ROOT / path)}
+    registry_candidate = audit_registry_candidate(build=build)
+    pinned[f"{ENTRY}/{REGISTRY_CANDIDATE}"] = {"checkout": file_seal(DIR / REGISTRY_CANDIDATE)}
     return json.loads(dump({
         "schema_version": 1, "batch": BATCH, "audit_status": "passed", "source": source, "versions": VERSIONS,
         "key_files": pinned, "archive_files": files, "archive_count": archive_counts, "archive_readme_versions": archive_notes,
@@ -1339,6 +1358,7 @@ def evidence_snapshot(bash, performance_root, carrier_root, supplement_root):
                                            "platform_ignored": platform_ignored}, "windows_carrier_7g": windows_carrier,
                     "supplement_7h": supplement_summary,
                     "registry_candidate_gate": registry_candidate,
+                    "registry_candidate_gate_7h": record(H_REGISTRY_CANDIDATE),
                     "performance": performance, "performance_c": c_performance, "performance_7f": merged["b3_7f"],
                     "ci": ci_summary, "b1": b1},
         "failure_history": history,
@@ -1387,7 +1407,7 @@ def restrictions(evidence):
             "owner": "调度中枢与正式教程所有者", "decision": "按实际 planned 快照交接，待登记与教程状态可在同一候选核验后复判。",
             "modules": [row["path"] for row in candidate["diagnostics"] if row["code"] == "A0-DOCS-002"],
             "attempts": ["B3-7H 在内存中试升六条 registry 状态，UseDocs 检查退出 1"],
-            "evidence_paths": [f"{ENTRY}/{H_LOG}/registry-candidate.json", "tools/repo-check/src/docs.ts"],
+            "evidence_paths": [f"{ENTRY}/{REGISTRY_CANDIDATE}", "tools/repo-check/src/docs.ts"],
             "replay_command": f"python -B -X utf8 {ENTRY}/audit-d.py --verify",
         })
     for module, batches in performance["missing_by_module"].items():
@@ -1526,7 +1546,7 @@ def make_closeout(evidence):
         evidence_rows.append(coff)
         closed.append(coff | {"case_id": f"windows_carrier_links_{module}", "status": "closed", "module": canonical})
         page = data["b"]["tutorial_statuses"][module]
-        evidence_rows.append(receipt_ref(f"{module}.usedocs.verified", f"{ENTRY}/{H_LOG}/registry-candidate.json",
+        evidence_rows.append(receipt_ref(f"{module}.usedocs.verified", f"{ENTRY}/{REGISTRY_CANDIDATE}",
             "unverified" if canonical in blocked else "passed", tutorial_status=page,
             candidate_gate_exit=candidate_gate["exit"], **({"diagnostic": blocked[canonical]} if canonical in blocked else {})))
         rids = [row["id"] for row in retained if canonical in row["modules"]]
@@ -1735,7 +1755,7 @@ def handoff_toml(handoff):
     return text
 
 
-def registry_h_review(evidence, closeout):
+def registry_i_review(evidence, closeout):
     review = record("registry-review.json")
     decision = closeout["registry"]
     return {
@@ -1747,7 +1767,7 @@ def registry_h_review(evidence, closeout):
         "actual_diff": decision["actual_diff"], "reviewed_registry": evidence["recount"]["b"]["registry"],
         "closeout_path": f"{ENTRY}/closeout.json", "usedocs_gate": review["b3_7f"]["usedocs_gate"] | {
             "verified_pages": sum(status == "verified" for status in evidence["recount"]["b"]["tutorial_statuses"].values()),
-            "candidate_path": f"{ENTRY}/{H_LOG}/registry-candidate.json",
+            "candidate_path": f"{ENTRY}/{REGISTRY_CANDIDATE}",
             "candidate_exit": evidence["recount"]["registry_candidate_gate"]["exit"],
             "proposed_diff": evidence["recount"]["registry_candidate_gate"]["changed"],
         },
@@ -1758,16 +1778,16 @@ def build_documents(evidence, *, build=False):
     closeout = make_closeout(evidence)
     path = f"{ENTRY}/registry-review.json"
     review = record("registry-review.json")
-    expected_review = registry_h_review(evidence, closeout)
-    if build and review.get("b3_7h") != expected_review:
-        review["b3_7h"] = expected_review
+    expected_review = registry_i_review(evidence, closeout)
+    if build and review.get("b3_7i") != expected_review:
+        review["b3_7i"] = expected_review
         raw = dump(review).encode()
         (ROOT / path).write_bytes(raw)
         file_seal.cache_clear()
         evidence["key_files"][path]["checkout"] = seal(raw)
         closeout = make_closeout(evidence)
     else:
-        must(review.get("b3_7h") == expected_review, "B3-7H registry review decision")
+        must(review.get("b3_7i") == expected_review, "B3-7I registry review decision")
     return {"evidence.json": evidence, "closeout.json": closeout, "b4-handoff.json": make_handoff(closeout)}
 
 
@@ -1802,7 +1822,8 @@ def verify_documents(expected, candidate_path):
          "Windows carrier CI link evidence mismatch")
     must(evidence["recount"]["supplement_7h"] == sealed["recount"]["supplement_7h"]
          and closeout["supplement_ci"] == matrix["supplement_ci"], "7H supplement producer or count mismatch")
-    must(evidence["recount"]["registry_candidate_gate"] == sealed["recount"]["registry_candidate_gate"],
+    must(all(evidence["recount"][key] == sealed["recount"][key]
+             for key in ("registry_candidate_gate", "registry_candidate_gate_7h")),
          "registry candidate UseDocs gate differs")
     must(evidence["failure_history"] == sealed["failure_history"] and closeout["failure_history"] == matrix["failure_history"],
          "historical first failure overwritten")
@@ -1899,6 +1920,9 @@ def self_test(expected):
             for row in closeout["matrix"]:
                 row.update(status="verified", registry_status="verified")
             closeout.update(status="passed", b3_internal_closeout_ready=True)
+            if case_id == "registry_upgrade_evidence_missing":
+                registry["modules"][0]["eligible"] = False
+                registry["modules"][0]["missing_required_cases"] = ["time.usedocs.verified"]
         elif case_id == "handoff_field_missing":
             handoff["modules"][0]["limits"][0].pop("scope")
         elif case_id == "evidence_digest_mismatch":
@@ -1912,7 +1936,8 @@ def self_test(expected):
         elif case_id == "missing_optimization":
             first[:] = [row for row in first if row["case_id"] != "time.tutorial.macOS.native-o3"]
         elif case_id == "coff_map_mismatch":
-            next(row for row in first if "product_map_sha256" in row)["product_map_sha256"][0] = "0" * 64
+            row = next(row for row in first if "product_map_sha256" in row)
+            row["product_map_sha256"] = ["0" * 64, *row["product_map_sha256"][1:]]
         elif case_id == "frozen_golden_mismatch":
             evidence["recount"]["a"]["pages"]["time"]["golden"]["sha256"] = "0" * 64
         elif case_id == "b1_guard_missing":
@@ -1926,7 +1951,9 @@ def self_test(expected):
         elif case_id == "windows_carrier_command_missing":
             closeout["supplement"]["windows_carrier"]["ci"]["link_commands"] -= 1
         elif case_id == "registry_candidate_false_pass":
-            evidence["recount"]["registry_candidate_gate"].update(exit=0, diagnostics=[])
+            evidence["recount"]["registry_candidate_gate_7h"].update(exit=0, diagnostics=[])
+        elif case_id == "current_registry_candidate_mismatch":
+            evidence["recount"]["registry_candidate_gate"]["exit"] ^= 1
 
     commands = {
         "actual": "",
@@ -1949,9 +1976,11 @@ def self_test(expected):
         "local_carrier_claimed_as_ci": "Windows carrier CI link evidence mismatch",
         "windows_carrier_command_missing": "Windows carrier CI link evidence mismatch",
         "registry_candidate_false_pass": "registry candidate UseDocs gate differs",
+        "current_registry_candidate_mismatch": "registry candidate UseDocs gate differs",
     }
     files = (*DOCUMENTS, "b4-handoff.toml")
-    inputs = (*files, "platforms.json", "performance.json", "registry-review.json", H_PROOF)
+    inputs = (*files, "platforms.json", "performance.json", "registry-review.json",
+              H_PROOF, H_REGISTRY_CANDIDATE, REGISTRY_CANDIDATE)
 
     def fingerprint(path, names=files):
         return {name: seal((path / name).read_bytes()) for name in names}
@@ -1986,7 +2015,8 @@ def self_test(expected):
 
 
 def gate_report():
-    path = f"{H_LOG}/gates.zip"
+    path = f"{I_LOG}/gates.zip"
+    must((DIR / path).is_file(), "missing B3-7I gate archive")
     packet = archive(path)
     commands = {}
     required = ("workspace", "clippy", "fmt", "docs", "layout", "coverage", "usedocs", "diff-check")
@@ -1994,7 +2024,7 @@ def gate_report():
         attempts = sorted({name.split("/")[1] for name in packet.namelist()
                            if name.startswith(f"{gate}/") and name.endswith("/command.json")},
                           key=lambda attempt: int(attempt.removeprefix("attempt-")))
-        must(attempts, f"missing B3-7H gate {gate}")
+        must(attempts, f"missing B3-7I gate {gate}")
         commands[gate] = []
         for attempt in attempts:
             prefix = f"{gate}/{attempt}"
@@ -2006,7 +2036,7 @@ def gate_report():
     data = counts(packet.read(workspace).decode("utf-8"))
     must(data, "workspace Cargo count missing")
     exits = {gate: attempts[-1]["exit"] for gate, attempts in commands.items()}
-    return {"schema_version": 1, "batch": BATCH, "source_commit": CHECKOUT_BASE, "source_tree": tree(CHECKOUT_BASE),
+    return {"schema_version": 1, "batch": BATCH, "source_commit": REBUILD_BASE, "source_tree": tree(REBUILD_BASE),
             "status": "failed" if any(exits.values()) else "passed",
             "workspace": {"groups": len(data), "passed": sum(x[0] for x in data),
                           "failed": sum(x[1] for x in data), "ignored": sum(x[2] for x in data)},
@@ -2040,7 +2070,7 @@ def main():
         print(dump({"gate_exit_codes": report["final_exit_codes"], "workspace": report["workspace"]}).strip())
         return int(report["status"] == "failed")
     evidence, performance, platforms = evidence_snapshot(args.bash, args.performance_root.resolve(),
-                                                         args.carrier_root.resolve(), args.supplement_root.resolve())
+                                                         args.carrier_root.resolve(), args.supplement_root.resolve(), build=args.build)
     for name, contents in (("performance", performance), ("platforms", platforms)):
         path = DIR / f"{name}.json"
         if args.build:
@@ -2057,15 +2087,16 @@ def main():
         return result["exit"]
     if args.verify:
         doc = record("doc-gates.json")
-        must(doc == gate_report() and doc["status"] == "passed", "B3-7H gate report mismatch")
+        must(doc == gate_report() and doc["status"] == "passed", "B3-7I gate report mismatch")
         negatives = record("self-negative-result.json")
         must(negatives["exit"] == 0 and negatives["observed_rejections"] == negatives["expected_rejections"]
              and negatives["batch"] == BATCH and negatives["delivered_inputs_unchanged"]
              and {"restricted_closed_evidence_missing", "unauthorized_registry_upgrade",
                   "registry_upgrade_evidence_missing", "macos_resource_claimed_without_ci", "macos_resource_case_missing",
-                  "local_carrier_claimed_as_ci", "windows_carrier_command_missing", "registry_candidate_false_pass"} <= {
+                  "local_carrier_claimed_as_ci", "windows_carrier_command_missing", "registry_candidate_false_pass",
+                  "current_registry_candidate_mismatch"} <= {
                  row["case"] for row in negatives["cases"] if row["exit"] == 1}
-             and all(r["matched"] and r["before"] == r["after"] for r in negatives["cases"]), "B3-7H self-negative report mismatch")
+             and all(r["matched"] and r["before"] == r["after"] for r in negatives["cases"]), "B3-7I self-negative report mismatch")
     summary = expected["closeout.json"]
     print(dump({"status": summary["status"], "performance": summary["performance_totals"],
                 "registry_applied": summary["registry"]["status_changes_applied"],

@@ -1,7 +1,7 @@
 schema_version = 1
-status = "restricted"
+status = "passed"
 matrix_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/closeout.json"
-b3_internal_closeout_ready = false
+b3_internal_closeout_ready = true
 b4_started = false
 
 [source]
@@ -18,6 +18,10 @@ source_files_checked = 41
 lock_sha256 = "bf213bd5be054be6d0da544d0c7417bab3844581528c024bb521459a07fcac90"
 workflow_sha256 = "9dfd0e910b835af7d0e9a2a293ccb8465a75102046ddec997207418aae21f4fc"
 historical_workflow_sha256 = "1aa57573a08ea372275bb9a551f66bcd49c633c8984b1b089f030933718dcf94"
+
+[source.rebuild_base]
+commit = "a7c8d730c30e3fe8916366f9e4ce4acb44449a0a"
+tree = "56a9bc430e7e1e71570f6ba9f57bfbf63fc27df1"
 
 [source.g_checkout_base]
 commit = "abdc8cefd2e3c89dec602e57249d291e98303ac9"
@@ -46,8 +50,8 @@ sha256 = "f884643b4db023e5f35d6796e76f1b6aee976dfa2be4e2d1cad2914d694e86cb"
 [[modules]]
 module = "stdlib.time"
 aliases = ["std.time", "stdlib.time"]
-status = "restricted"
-registry_status = "planned"
+status = "verified"
+registry_status = "verified"
 limit_notes = ["units = ['ms', 'ns']"]
 
 [[modules.exports]]
@@ -370,7 +374,7 @@ scope = "host_sleep_cancel_samples"
 case_id = "time.contract"
 status = "passed"
 path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/registry-review.json"
-sha256 = "6d939dbea4326f7f35dd7d0f66fbfcda9dd9cdba88e62e148ffb04f9cc4110bf"
+sha256 = "57ea0c9aa99d6b6e45db51825906d75c4095002c0dcd7f84d40e4ac626424355"
 selector = "/modules/0"
 
 [[modules.evidence]]
@@ -821,9 +825,9 @@ artifact_sha256 = "3545f9cf85530f11389579c5fcf6e51ce265ca2edde8ac324e6b671f5e6d5
 
 [[modules.evidence]]
 case_id = "time.usedocs.verified"
-status = "unverified"
-path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/registry-candidate.json"
-sha256 = "d84f4891652bfbe1c01fa59a00459f5b1367c9807221a99e4e28804cc57bae8f"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/registry-candidate.json"
+sha256 = "1a4cbf22cc84be4e37f6c65335df6f74bac58f255b433c72c49b0bb138fc85d7"
 
 [[modules.restrictions]]
 id = "ability_preflight_timing"
@@ -864,24 +868,11 @@ attempts = ["B3-6 中枢签核含受限交接", "B3-7C 沿用分区、动态绑�
 evidence_paths = ["docs/DevDocs/assets/20o-b3/entry-20261130-b3-6/README-E.md", "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"]
 replay_command = "cargo +1.96.0 test --locked --manifest-path core/rust/Cargo.toml -p xiao-driver --test 20o_b3_carrier -- carrier_native_matches_vm --ignored --exact --nocapture"
 
-[[modules.restrictions]]
-id = "registry_usedocs_state"
-status = "restricted"
-scope = "六模块登记升级门禁"
-observation = "六份正式教程仍为 planned，单改六条 registry 状态触发六条 A0-DOCS-002。"
-missing = "六模块正式教程的 verified 状态及对应状态候选的 UseDocs 检查通过"
-owner = "调度中枢与正式教程所有者"
-decision = "按实际 planned 快照交接，待登记与教程状态可在同一候选核验后复判。"
-modules = ["stdlib.log", "stdlib.env", "stdlib.fs", "stdlib.args", "stdlib.cli", "stdlib.time"]
-attempts = ["B3-7H 在内存中试升六条 registry 状态，UseDocs 检查退出 1"]
-evidence_paths = ["docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/registry-candidate.json", "tools/repo-check/src/docs.ts"]
-replay_command = "python -B -X utf8 docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/audit-d.py --verify"
-
 [[modules]]
 module = "stdlib.args"
 aliases = ["std.args", "stdlib.args"]
-status = "restricted"
-registry_status = "planned"
+status = "verified"
+registry_status = "verified"
 limit_notes = []
 
 [[modules.exports]]
@@ -1126,7 +1117,7 @@ scope = "ordinary_release_where_applicable"
 case_id = "args.contract"
 status = "passed"
 path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/registry-review.json"
-sha256 = "6d939dbea4326f7f35dd7d0f66fbfcda9dd9cdba88e62e148ffb04f9cc4110bf"
+sha256 = "57ea0c9aa99d6b6e45db51825906d75c4095002c0dcd7f84d40e4ac626424355"
 selector = "/modules/1"
 
 [[modules.evidence]]
@@ -1577,9 +1568,9 @@ artifact_sha256 = "3545f9cf85530f11389579c5fcf6e51ce265ca2edde8ac324e6b671f5e6d5
 
 [[modules.evidence]]
 case_id = "args.usedocs.verified"
-status = "unverified"
-path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/registry-candidate.json"
-sha256 = "d84f4891652bfbe1c01fa59a00459f5b1367c9807221a99e4e28804cc57bae8f"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/registry-candidate.json"
+sha256 = "1a4cbf22cc84be4e37f6c65335df6f74bac58f255b433c72c49b0bb138fc85d7"
 
 [[modules.restrictions]]
 id = "ability_preflight_timing"
@@ -1620,24 +1611,11 @@ attempts = ["B3-6 中枢签核含受限交接", "B3-7C 沿用分区、动态绑�
 evidence_paths = ["docs/DevDocs/assets/20o-b3/entry-20261130-b3-6/README-E.md", "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"]
 replay_command = "cargo +1.96.0 test --locked --manifest-path core/rust/Cargo.toml -p xiao-driver --test 20o_b3_carrier -- carrier_native_matches_vm --ignored --exact --nocapture"
 
-[[modules.restrictions]]
-id = "registry_usedocs_state"
-status = "restricted"
-scope = "六模块登记升级门禁"
-observation = "六份正式教程仍为 planned，单改六条 registry 状态触发六条 A0-DOCS-002。"
-missing = "六模块正式教程的 verified 状态及对应状态候选的 UseDocs 检查通过"
-owner = "调度中枢与正式教程所有者"
-decision = "按实际 planned 快照交接，待登记与教程状态可在同一候选核验后复判。"
-modules = ["stdlib.log", "stdlib.env", "stdlib.fs", "stdlib.args", "stdlib.cli", "stdlib.time"]
-attempts = ["B3-7H 在内存中试升六条 registry 状态，UseDocs 检查退出 1"]
-evidence_paths = ["docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/registry-candidate.json", "tools/repo-check/src/docs.ts"]
-replay_command = "python -B -X utf8 docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/audit-d.py --verify"
-
 [[modules]]
 module = "stdlib.cli"
 aliases = ["std.cli", "stdlib.cli"]
-status = "restricted"
-registry_status = "planned"
+status = "verified"
+registry_status = "verified"
 limit_notes = ["output_budget = 元素数为输入数减去移除的首个分隔符数（0 或 1），两组累计字节最多为输入字节数。"]
 
 [[modules.exports]]
@@ -1847,7 +1825,7 @@ scope = "ordinary_release_where_applicable"
 case_id = "cli.contract"
 status = "passed"
 path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/registry-review.json"
-sha256 = "6d939dbea4326f7f35dd7d0f66fbfcda9dd9cdba88e62e148ffb04f9cc4110bf"
+sha256 = "57ea0c9aa99d6b6e45db51825906d75c4095002c0dcd7f84d40e4ac626424355"
 selector = "/modules/2"
 
 [[modules.evidence]]
@@ -2298,9 +2276,9 @@ artifact_sha256 = "3545f9cf85530f11389579c5fcf6e51ce265ca2edde8ac324e6b671f5e6d5
 
 [[modules.evidence]]
 case_id = "cli.usedocs.verified"
-status = "unverified"
-path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/registry-candidate.json"
-sha256 = "d84f4891652bfbe1c01fa59a00459f5b1367c9807221a99e4e28804cc57bae8f"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/registry-candidate.json"
+sha256 = "1a4cbf22cc84be4e37f6c65335df6f74bac58f255b433c72c49b0bb138fc85d7"
 
 [[modules.restrictions]]
 id = "dynamic_indirect_binding"
@@ -2328,24 +2306,11 @@ attempts = ["B3-6 中枢签核含受限交接", "B3-7C 沿用分区、动态绑�
 evidence_paths = ["docs/DevDocs/assets/20o-b3/entry-20261130-b3-6/README-E.md", "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"]
 replay_command = "cargo +1.96.0 test --locked --manifest-path core/rust/Cargo.toml -p xiao-driver --test 20o_b3_carrier -- carrier_native_matches_vm --ignored --exact --nocapture"
 
-[[modules.restrictions]]
-id = "registry_usedocs_state"
-status = "restricted"
-scope = "六模块登记升级门禁"
-observation = "六份正式教程仍为 planned，单改六条 registry 状态触发六条 A0-DOCS-002。"
-missing = "六模块正式教程的 verified 状态及对应状态候选的 UseDocs 检查通过"
-owner = "调度中枢与正式教程所有者"
-decision = "按实际 planned 快照交接，待登记与教程状态可在同一候选核验后复判。"
-modules = ["stdlib.log", "stdlib.env", "stdlib.fs", "stdlib.args", "stdlib.cli", "stdlib.time"]
-attempts = ["B3-7H 在内存中试升六条 registry 状态，UseDocs 检查退出 1"]
-evidence_paths = ["docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/registry-candidate.json", "tools/repo-check/src/docs.ts"]
-replay_command = "python -B -X utf8 docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/audit-d.py --verify"
-
 [[modules]]
 module = "stdlib.fs"
 aliases = ["std.fs", "stdlib.fs"]
-status = "restricted"
-registry_status = "planned"
+status = "verified"
+registry_status = "verified"
 limit_notes = []
 
 [[modules.exports]]
@@ -2705,7 +2670,7 @@ scope = "ordinary_release_where_applicable"
 case_id = "fs.contract"
 status = "passed"
 path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/registry-review.json"
-sha256 = "6d939dbea4326f7f35dd7d0f66fbfcda9dd9cdba88e62e148ffb04f9cc4110bf"
+sha256 = "57ea0c9aa99d6b6e45db51825906d75c4095002c0dcd7f84d40e4ac626424355"
 selector = "/modules/3"
 
 [[modules.evidence]]
@@ -3156,9 +3121,9 @@ artifact_sha256 = "3545f9cf85530f11389579c5fcf6e51ce265ca2edde8ac324e6b671f5e6d5
 
 [[modules.evidence]]
 case_id = "fs.usedocs.verified"
-status = "unverified"
-path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/registry-candidate.json"
-sha256 = "d84f4891652bfbe1c01fa59a00459f5b1367c9807221a99e4e28804cc57bae8f"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/registry-candidate.json"
+sha256 = "1a4cbf22cc84be4e37f6c65335df6f74bac58f255b433c72c49b0bb138fc85d7"
 
 [[modules.restrictions]]
 id = "ability_preflight_timing"
@@ -3199,24 +3164,11 @@ attempts = ["B3-6 中枢签核含受限交接", "B3-7C 沿用分区、动态绑�
 evidence_paths = ["docs/DevDocs/assets/20o-b3/entry-20261130-b3-6/README-E.md", "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"]
 replay_command = "cargo +1.96.0 test --locked --manifest-path core/rust/Cargo.toml -p xiao-driver --test 20o_b3_carrier -- carrier_native_matches_vm --ignored --exact --nocapture"
 
-[[modules.restrictions]]
-id = "registry_usedocs_state"
-status = "restricted"
-scope = "六模块登记升级门禁"
-observation = "六份正式教程仍为 planned，单改六条 registry 状态触发六条 A0-DOCS-002。"
-missing = "六模块正式教程的 verified 状态及对应状态候选的 UseDocs 检查通过"
-owner = "调度中枢与正式教程所有者"
-decision = "按实际 planned 快照交接，待登记与教程状态可在同一候选核验后复判。"
-modules = ["stdlib.log", "stdlib.env", "stdlib.fs", "stdlib.args", "stdlib.cli", "stdlib.time"]
-attempts = ["B3-7H 在内存中试升六条 registry 状态，UseDocs 检查退出 1"]
-evidence_paths = ["docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/registry-candidate.json", "tools/repo-check/src/docs.ts"]
-replay_command = "python -B -X utf8 docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/audit-d.py --verify"
-
 [[modules]]
 module = "stdlib.env"
 aliases = ["std.env", "stdlib.env"]
-status = "restricted"
-registry_status = "planned"
+status = "verified"
+registry_status = "verified"
 limit_notes = []
 
 [[modules.exports]]
@@ -3508,7 +3460,7 @@ scope = "ordinary_release_where_applicable"
 case_id = "env.contract"
 status = "passed"
 path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/registry-review.json"
-sha256 = "6d939dbea4326f7f35dd7d0f66fbfcda9dd9cdba88e62e148ffb04f9cc4110bf"
+sha256 = "57ea0c9aa99d6b6e45db51825906d75c4095002c0dcd7f84d40e4ac626424355"
 selector = "/modules/4"
 
 [[modules.evidence]]
@@ -3956,9 +3908,9 @@ artifact_sha256 = "3545f9cf85530f11389579c5fcf6e51ce265ca2edde8ac324e6b671f5e6d5
 
 [[modules.evidence]]
 case_id = "env.usedocs.verified"
-status = "unverified"
-path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/registry-candidate.json"
-sha256 = "d84f4891652bfbe1c01fa59a00459f5b1367c9807221a99e4e28804cc57bae8f"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/registry-candidate.json"
+sha256 = "1a4cbf22cc84be4e37f6c65335df6f74bac58f255b433c72c49b0bb138fc85d7"
 
 [[modules.restrictions]]
 id = "ability_preflight_timing"
@@ -3999,24 +3951,11 @@ attempts = ["B3-6 中枢签核含受限交接", "B3-7C 沿用分区、动态绑�
 evidence_paths = ["docs/DevDocs/assets/20o-b3/entry-20261130-b3-6/README-E.md", "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"]
 replay_command = "cargo +1.96.0 test --locked --manifest-path core/rust/Cargo.toml -p xiao-driver --test 20o_b3_carrier -- carrier_native_matches_vm --ignored --exact --nocapture"
 
-[[modules.restrictions]]
-id = "registry_usedocs_state"
-status = "restricted"
-scope = "六模块登记升级门禁"
-observation = "六份正式教程仍为 planned，单改六条 registry 状态触发六条 A0-DOCS-002。"
-missing = "六模块正式教程的 verified 状态及对应状态候选的 UseDocs 检查通过"
-owner = "调度中枢与正式教程所有者"
-decision = "按实际 planned 快照交接，待登记与教程状态可在同一候选核验后复判。"
-modules = ["stdlib.log", "stdlib.env", "stdlib.fs", "stdlib.args", "stdlib.cli", "stdlib.time"]
-attempts = ["B3-7H 在内存中试升六条 registry 状态，UseDocs 检查退出 1"]
-evidence_paths = ["docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/registry-candidate.json", "tools/repo-check/src/docs.ts"]
-replay_command = "python -B -X utf8 docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/audit-d.py --verify"
-
 [[modules]]
 module = "stdlib.log"
 aliases = ["std.log", "stdlib.log"]
-status = "restricted"
-registry_status = "planned"
+status = "verified"
+registry_status = "verified"
 limit_notes = []
 
 [[modules.exports]]
@@ -4296,7 +4235,7 @@ scope = "ordinary_release_where_applicable"
 case_id = "log.contract"
 status = "passed"
 path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/registry-review.json"
-sha256 = "6d939dbea4326f7f35dd7d0f66fbfcda9dd9cdba88e62e148ffb04f9cc4110bf"
+sha256 = "57ea0c9aa99d6b6e45db51825906d75c4095002c0dcd7f84d40e4ac626424355"
 selector = "/modules/5"
 
 [[modules.evidence]]
@@ -4762,9 +4701,9 @@ artifact_sha256 = "3545f9cf85530f11389579c5fcf6e51ce265ca2edde8ac324e6b671f5e6d5
 
 [[modules.evidence]]
 case_id = "log.usedocs.verified"
-status = "unverified"
-path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/registry-candidate.json"
-sha256 = "d84f4891652bfbe1c01fa59a00459f5b1367c9807221a99e4e28804cc57bae8f"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/registry-candidate.json"
+sha256 = "1a4cbf22cc84be4e37f6c65335df6f74bac58f255b433c72c49b0bb138fc85d7"
 
 [[modules.restrictions]]
 id = "ability_preflight_timing"
@@ -4804,16 +4743,3 @@ modules = ["stdlib.time", "stdlib.args", "stdlib.cli", "stdlib.fs", "stdlib.env"
 attempts = ["B3-6 中枢签核含受限交接", "B3-7C 沿用分区、动态绑定与原生跳过记录"]
 evidence_paths = ["docs/DevDocs/assets/20o-b3/entry-20261130-b3-6/README-E.md", "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"]
 replay_command = "cargo +1.96.0 test --locked --manifest-path core/rust/Cargo.toml -p xiao-driver --test 20o_b3_carrier -- carrier_native_matches_vm --ignored --exact --nocapture"
-
-[[modules.restrictions]]
-id = "registry_usedocs_state"
-status = "restricted"
-scope = "六模块登记升级门禁"
-observation = "六份正式教程仍为 planned，单改六条 registry 状态触发六条 A0-DOCS-002。"
-missing = "六模块正式教程的 verified 状态及对应状态候选的 UseDocs 检查通过"
-owner = "调度中枢与正式教程所有者"
-decision = "按实际 planned 快照交接，待登记与教程状态可在同一候选核验后复判。"
-modules = ["stdlib.log", "stdlib.env", "stdlib.fs", "stdlib.args", "stdlib.cli", "stdlib.time"]
-attempts = ["B3-7H 在内存中试升六条 registry 状态，UseDocs 检查退出 1"]
-evidence_paths = ["docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/registry-candidate.json", "tools/repo-check/src/docs.ts"]
-replay_command = "python -B -X utf8 docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/audit-d.py --verify"

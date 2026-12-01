@@ -656,7 +656,25 @@ fn check_carrier(task: &Path) {
             .iter()
             .find(|entry| entry["id"] == identity)
             .unwrap();
-        assert_eq!(entry["status"], "planned");
+        let status = entry["status"].as_str().expect("模块登记状态");
+        assert!(
+            matches!(status, "planned" | "verified"),
+            "{identity}: {status}"
+        );
+        let page =
+            fs::read_to_string(repository().join(format!("docs/UseDocs/library/{module}.md")))
+                .expect("读取正式教程");
+        let page = page.replace("\r\n", "\n");
+        let front_matter = page
+            .strip_prefix("---\n")
+            .and_then(|page| page.split_once("\n---\n"))
+            .expect("读取正式教程元数据")
+            .0;
+        let mut page_statuses = front_matter
+            .lines()
+            .filter_map(|line| line.strip_prefix("status: "));
+        assert_eq!(page_statuses.next(), Some(status), "{identity}");
+        assert!(page_statuses.next().is_none(), "{identity}");
         assert!(
             entry["code"]
                 .as_array()

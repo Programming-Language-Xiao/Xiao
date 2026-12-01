@@ -1,10 +1,14 @@
 {
   "schema_version": 1,
-  "batch": "B3-7H-CLOSE",
+  "batch": "B3-7I-REBUILD",
   "audit_status": "passed",
   "source": {
     "commit": "1bc177fb86beacb3d440ba4b28079c229764c64a",
     "tree": "e93d5f6648f935e85e1e6b5358c2c5c88ae8f595",
+    "rebuild_base": {
+      "commit": "a7c8d730c30e3fe8916366f9e4ce4acb44449a0a",
+      "tree": "56a9bc430e7e1e71570f6ba9f57bfbf63fc27df1"
+    },
     "ci_commit": "07b6502fe26fbfc8dff409b5701198e29243bf07",
     "ci_tree": "6d2ed8a7067b08a8c2dd72df81fdad7d5fb3c4de",
     "d_commit": "9ceb281142bf40e568954ac10941ed4f0dc0e23f",
@@ -196,8 +200,8 @@
         "sha256": "96c5c2e7b9904fbe2635758fcd3750d5844928eb1e253e7405e499f6795b6995"
       },
       "checkout": {
-        "bytes": 37812,
-        "sha256": "7df7cd5acd142e0e2344089076a95eda8759af1f309347056f5a90c616d0caef"
+        "bytes": 37843,
+        "sha256": "594b0719909dfd693aeabe59903c4835bd2e1ed993c9fe649c43f5e5db4be60c"
       }
     },
     "docs/DevDocs/20o-b3-host-libraries-plan.md": {
@@ -276,8 +280,8 @@
         "sha256": "52edc916f5169c218d8e8a7a7483a9d2dde7c40e6954dda85bc59a154fc7e298"
       },
       "checkout": {
-        "bytes": 82992,
-        "sha256": "51765d470668c5a75d97ffa706607e82a2171deb8c911ee7d0674494948de44d"
+        "bytes": 82998,
+        "sha256": "af92800502142a44147dc498b477a5d410794dd39376110f0277cabc4d9e75cf"
       }
     },
     ".github/workflows/maintenance-regression.yml": {
@@ -296,8 +300,18 @@
         "sha256": "4291aa644daeae4d8ba3c1aa2b9cc7719f901d8b38875b76c19fdcf2576061ac"
       },
       "checkout": {
-        "bytes": 55255,
-        "sha256": "6d939dbea4326f7f35dd7d0f66fbfcda9dd9cdba88e62e148ffb04f9cc4110bf"
+        "bytes": 61202,
+        "sha256": "57ea0c9aa99d6b6e45db51825906d75c4095002c0dcd7f84d40e4ac626424355"
+      }
+    },
+    "core/rust/crates/xiao-driver/tests/20o_b3_carrier.rs": {
+      "git": {
+        "bytes": 39126,
+        "sha256": "ff483aa81242061f6a9cfe2cd038416e1135c804b8d8bb2eefce1792219b055a"
+      },
+      "checkout": {
+        "bytes": 39932,
+        "sha256": "283ad0ce5c92fd1a8e595cbfa6aacc50ab2017b1964e826dcd577da205bb1b38"
       }
     },
     "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json": {
@@ -392,16 +406,26 @@
         "sha256": "20b22eda497dda2c7696e4c4a77d206a38ee55b22450162cac676c60253c074c"
       }
     },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/supplement-originals.zip": {
+      "checkout": {
+        "bytes": 661567,
+        "sha256": "adaa942523a7e5db5ba0fa247c59f73a74b5f576f069c431f35b04a91c6a25fb"
+      }
+    },
     "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/registry-candidate.json": {
+      "git": {
+        "bytes": 2803,
+        "sha256": "e818de02906fac0f58470eaed5c4892d1f552380a157211e09f2ff33db9c292c"
+      },
       "checkout": {
         "bytes": 2900,
         "sha256": "d84f4891652bfbe1c01fa59a00459f5b1367c9807221a99e4e28804cc57bae8f"
       }
     },
-    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/supplement-originals.zip": {
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/registry-candidate.json": {
       "checkout": {
-        "bytes": 661567,
-        "sha256": "adaa942523a7e5db5ba0fa247c59f73a74b5f576f069c431f35b04a91c6a25fb"
+        "bytes": 54,
+        "sha256": "1a4cbf22cc84be4e37f6c65335df6f74bac58f255b433c72c49b0bb138fc85d7"
       }
     }
   },
@@ -896,10 +920,10 @@
         "time": {
           "path": "docs/UseDocs/library/time.md",
           "fixture_dir": "tests/fixtures/docs/time",
-          "status": "planned",
+          "status": "verified",
           "current_page": {
-            "bytes": 2566,
-            "sha256": "3bfb8bb4c9ba5abf4a48169b057291b6ff1dd54b6e7e8b1904e803eb20b458e7"
+            "bytes": 2567,
+            "sha256": "43949d4d09d6094a38c280e591b3fbc756acd7d03bbb807704b78137ba256e61"
           },
           "page": {
             "bytes": 2566,
@@ -925,10 +949,10 @@
         "args": {
           "path": "docs/UseDocs/library/args.md",
           "fixture_dir": "tests/fixtures/docs/args",
-          "status": "planned",
+          "status": "verified",
           "current_page": {
-            "bytes": 2175,
-            "sha256": "827f798fc9f3c2877cab3f9859ce9ddba28985cd8bc9dbd9087081f7d948363d"
+            "bytes": 2176,
+            "sha256": "a8a025b9e6d402110242c9226454ae2e7d599ba33be8761c5ca0ac5df83d5128"
           },
           "page": {
             "bytes": 2175,
@@ -954,10 +978,10 @@
         "cli": {
           "path": "docs/UseDocs/library/cli.md",
           "fixture_dir": "tests/fixtures/docs/cli",
-          "status": "planned",
+          "status": "verified",
           "current_page": {
-            "bytes": 1852,
-            "sha256": "4296105c3f24b7a34c7d30e92dc26527eec45bd251cad0f1b5e14c1302f6a4c4"
+            "bytes": 1853,
+            "sha256": "557e7a8a5de509ffa6cdf4bf60895b608a88694a06305be5e4fd3d3c657a6044"
           },
           "page": {
             "bytes": 1852,
@@ -980,10 +1004,10 @@
         "fs": {
           "path": "docs/UseDocs/library/fs.md",
           "fixture_dir": "tests/fixtures/docs/fs",
-          "status": "planned",
+          "status": "verified",
           "current_page": {
-            "bytes": 2945,
-            "sha256": "4d363441a208a3565ded0512b14ede626075f34c2108b7e973f44521b7420aad"
+            "bytes": 2946,
+            "sha256": "a874158be8c7692028fd386422ee94f8f4e1a35797934b1a0e6e29fb1384edeb"
           },
           "page": {
             "bytes": 2528,
@@ -1006,10 +1030,10 @@
         "env": {
           "path": "docs/UseDocs/library/env.md",
           "fixture_dir": "tests/fixtures/docs/env",
-          "status": "planned",
+          "status": "verified",
           "current_page": {
-            "bytes": 2804,
-            "sha256": "3f5ad8a6c43601937f5465d0ebdc079e64114ff832528e7ff294b9f3c7843c58"
+            "bytes": 2805,
+            "sha256": "c97721bc12f89c59397342fa00e405816f12fadea1ffa3d3472e2eee022271a1"
           },
           "page": {
             "bytes": 2655,
@@ -1035,10 +1059,10 @@
         "log": {
           "path": "docs/UseDocs/library/log.md",
           "fixture_dir": "tests/fixtures/docs/log",
-          "status": "planned",
+          "status": "verified",
           "current_page": {
-            "bytes": 2261,
-            "sha256": "fc4385f8a1218bd29d8d57ff450fa659b8cd8048f93a2f39bf88cc09309d986e"
+            "bytes": 2262,
+            "sha256": "a2d7a744553f4e672008c4226f1f6c8bc23397fd999e45f5ad45ef5311de534e"
           },
           "page": {
             "bytes": 2052,
@@ -1107,18 +1131,55 @@
         "usedocs": 16
       },
       "registry": {
-        "bytes": 82992,
-        "sha256": "51765d470668c5a75d97ffa706607e82a2171deb8c911ee7d0674494948de44d"
+        "bytes": 82998,
+        "sha256": "af92800502142a44147dc498b477a5d410794dd39376110f0277cabc4d9e75cf"
       },
       "tutorial_statuses": {
-        "time": "planned",
-        "args": "planned",
-        "cli": "planned",
-        "fs": "planned",
-        "env": "planned",
-        "log": "planned"
+        "time": "verified",
+        "args": "verified",
+        "cli": "verified",
+        "fs": "verified",
+        "env": "verified",
+        "log": "verified"
       },
-      "actual_diff": []
+      "actual_diff": [
+        {
+          "module": "stdlib.time",
+          "field": "status",
+          "from": "planned",
+          "to": "verified"
+        },
+        {
+          "module": "stdlib.args",
+          "field": "status",
+          "from": "planned",
+          "to": "verified"
+        },
+        {
+          "module": "stdlib.cli",
+          "field": "status",
+          "from": "planned",
+          "to": "verified"
+        },
+        {
+          "module": "stdlib.fs",
+          "field": "status",
+          "from": "planned",
+          "to": "verified"
+        },
+        {
+          "module": "stdlib.env",
+          "field": "status",
+          "from": "planned",
+          "to": "verified"
+        },
+        {
+          "module": "stdlib.log",
+          "field": "status",
+          "from": "planned",
+          "to": "verified"
+        }
+      ]
     },
     "resources": {
       "Windows": {
@@ -2813,21 +2874,39 @@
         "conclusion": "success",
         "successful_jobs": 6
       },
+      "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json",
+      "selector": "/b3_7h",
       "macos_resources": {
-        "time": 6,
-        "args": 9,
-        "cli": 4,
-        "fs": 7,
-        "env": 15,
-        "log": 13
+        "status": "passed",
+        "run_id": 46597752831,
+        "job_id": 142471021494,
+        "attempt": 1,
+        "artifact_id": 15463579272,
+        "passed_by_module": {
+          "time": 6,
+          "args": 9,
+          "cli": 4,
+          "fs": 7,
+          "env": 15,
+          "log": 13
+        }
       },
       "windows_carrier": {
+        "status": "passed",
+        "run_id": 46597752831,
+        "job_id": 142471021573,
+        "attempt": 1,
+        "artifact_id": 15464467122,
         "complete": 28,
         "link_commands": 28
-      },
-      "selector": "/b3_7h"
+      }
     },
     "registry_candidate_gate": {
+      "changed": [],
+      "diagnostics": [],
+      "exit": 0
+    },
+    "registry_candidate_gate_7h": {
       "changed": [
         {
           "module": "stdlib.log",

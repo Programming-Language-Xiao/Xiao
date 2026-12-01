@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "batch": "B3-7G-FINAL",
-  "source_commit": "abdc8cefd2e3c89dec602e57249d291e98303ac9",
-  "source_tree": "d96cbd2581442870e36159f83687e7bfb71e2e84",
+  "batch": "B3-7I-REBUILD",
+  "source_commit": "a7c8d730c30e3fe8916366f9e4ce4acb44449a0a",
+  "source_tree": "56a9bc430e7e1e71570f6ba9f57bfbf63fc27df1",
   "status": "passed",
   "workspace": {
     "groups": 203,
@@ -18,8 +18,7 @@
     "layout": 0,
     "coverage": 0,
     "usedocs": 0,
-    "diff-check": 0,
-    "actionlint": 0
+    "diff-check": 0
   },
   "commands": {
     "workspace": [
@@ -33,28 +32,195 @@
           "core/rust/Cargo.toml",
           "--workspace"
         ],
-        "cwd": "D:\\project\\Xiao\\Xiao",
-        "started_at": "2026-12-01T14:11:20.040080+08:00",
-        "finished_at": "2026-12-01T14:34:20.779682+08:00",
-        "exit": 0,
+        "exit": 101,
+        "seconds": 817.36,
         "stdout": {
-          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/g/gates.zip",
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/gates.zip",
           "archive_member": "workspace/attempt-1/stdout.log",
-          "bytes": 157136,
-          "sha256": "e57529e3c9677410e38893bc6b6dcf5f2cb20dacd90f83bcdf5f61a2fcce32e6"
+          "bytes": 50971,
+          "sha256": "8c4e8237ba75b7ddbe297f908545f30ebc9380844bf3601e4a2f2531a4063273"
         },
         "stderr": {
-          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/g/gates.zip",
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/gates.zip",
           "archive_member": "workspace/attempt-1/stderr.log",
-          "bytes": 20453,
-          "sha256": "df959b7cff5698791ad5aed53ff68ac82d31825c7571e37478c0f972e25c0682"
+          "bytes": 6035,
+          "sha256": "2d09a898626630bafe8dddeaa6c79e3635d20b73ca3def9429349680eb0a5f8f"
         },
         "attempt": "attempt-1",
         "receipt": {
-          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/g/gates.zip",
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/gates.zip",
           "archive_member": "workspace/attempt-1/command.json",
-          "bytes": 299,
-          "sha256": "b52b448ce2e89b8199701e8ebe02aba594daa9dfca7d814b321a5941db11b298"
+          "bytes": 194,
+          "sha256": "b025a270bf08d794d52686dab7fd30a45afe5dee4454e671715f1c7b24e2b031"
+        }
+      },
+      {
+        "seconds": 1091.79,
+        "cwd": "D:\\project\\Xiao\\Xiao",
+        "started_at": "2026-12-01T17:05:01.9474416+08:00",
+        "argv": [
+          "cargo",
+          "+1.96.0",
+          "test",
+          "--locked",
+          "--manifest-path",
+          "core/rust/Cargo.toml",
+          "--workspace"
+        ],
+        "environment": {
+          "XIAO_B1_F10": "0",
+          "XIAO_HOME": "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-b3-7i-rebuild-hqwr5n3y\\xiao-home",
+          "CARGO_TERM_COLOR": "never"
+        },
+        "exit": 101,
+        "stdout": {
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/gates.zip",
+          "archive_member": "workspace/attempt-2/stdout.log",
+          "bytes": 54086,
+          "sha256": "09bcf25b2425d041342301fbbfb00ae493d9253ad472b26bcdaa51465006ace8"
+        },
+        "stderr": {
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/gates.zip",
+          "archive_member": "workspace/attempt-2/stderr.log",
+          "bytes": 6225,
+          "sha256": "50ad149c8c2c91c60a49d3fe243458439403e180e29d8427e338b2d65c63c525"
+        },
+        "attempt": "attempt-2",
+        "receipt": {
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/gates.zip",
+          "archive_member": "workspace/attempt-2/command.json",
+          "bytes": 470,
+          "sha256": "ec1bd433a365a02b392ae9c0483aae224886010ba3f2cb8b802d5e0c30d0e9a0"
+        }
+      },
+      {
+        "argv": [
+          "cargo",
+          "+1.96.0",
+          "test",
+          "--locked",
+          "--manifest-path",
+          "core/rust/Cargo.toml",
+          "--workspace"
+        ],
+        "cwd": "D:\\project\\Xiao\\Xiao",
+        "started_at": "2026-12-01T17:27:05.608727+08:00",
+        "finished_at": "2026-12-01T17:51:26.636932+08:00",
+        "environment": {
+          "XIAO_B1_F10": "0",
+          "XIAO_HOME": "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-b3-7i-rebuild-hqwr5n3y\\xiao-home-3",
+          "CARGO_TERM_COLOR": "never",
+          "RUST_TEST_THREADS": "2"
+        },
+        "seconds": 1461.03,
+        "exit": 101,
+        "stdout": {
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/gates.zip",
+          "archive_member": "workspace/attempt-3/stdout.log",
+          "bytes": 53314,
+          "sha256": "4bc923bf35622e61e51ab15b3b0c343e712becf41ba3bea4a33fc9bd5776c9dd"
+        },
+        "stderr": {
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/gates.zip",
+          "archive_member": "workspace/attempt-3/stderr.log",
+          "bytes": 6252,
+          "sha256": "445108a63965336fd060cdd530ff3133d4c13ccfb5318090481e056b4620644a"
+        },
+        "attempt": "attempt-3",
+        "receipt": {
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/gates.zip",
+          "archive_member": "workspace/attempt-3/command.json",
+          "bytes": 556,
+          "sha256": "1b2ed1c9263c699a6e471fe64d221e312693db9be6c94b9b4afe9db02808b73b"
+        }
+      },
+      {
+        "argv": [
+          "cargo",
+          "+1.96.0",
+          "test",
+          "--locked",
+          "--manifest-path",
+          "core/rust/Cargo.toml",
+          "--workspace",
+          "--no-fail-fast"
+        ],
+        "cwd": "D:\\project\\Xiao\\Xiao",
+        "started_at": "2026-12-01T17:51:29.392389+08:00",
+        "finished_at": "2026-12-01T18:20:48.409062+08:00",
+        "exit": 101,
+        "environment": {
+          "XIAO_B1_F10": "0",
+          "XIAO_HOME": "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-b3-7i-rebuild-hqwr5n3y\\xiao-home-4",
+          "CARGO_TERM_COLOR": "never",
+          "CARGO_PROFILE_TEST_OPT_LEVEL": "2",
+          "RUST_TEST_THREADS": "2"
+        },
+        "seconds": 1759.02,
+        "stdout": {
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/gates.zip",
+          "archive_member": "workspace/attempt-4/stdout.log",
+          "bytes": 157656,
+          "sha256": "cc5a3b8fc7683bb5b8beab0bf643bd0ca115e9fc67de7122d44a5488208a0aa0"
+        },
+        "stderr": {
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/gates.zip",
+          "archive_member": "workspace/attempt-4/stderr.log",
+          "bytes": 23864,
+          "sha256": "4a25b913a6d1bf69ab7e9f6d7b0580849f28ceacdff1e1e5530e8e4ae895b72d"
+        },
+        "attempt": "attempt-4",
+        "receipt": {
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/gates.zip",
+          "archive_member": "workspace/attempt-4/command.json",
+          "bytes": 621,
+          "sha256": "2331d2dc99555a77842a8d160530619e4d854282d1190e4a9f01fc7b1e763007"
+        }
+      },
+      {
+        "argv": [
+          "cargo",
+          "+1.96.0",
+          "test",
+          "--locked",
+          "--manifest-path",
+          "core/rust/Cargo.toml",
+          "--workspace",
+          "--no-fail-fast"
+        ],
+        "cwd": "D:\\project\\Xiao\\Xiao",
+        "started_at": "2026-12-01T18:20:54.811412+08:00",
+        "finished_at": "2026-12-01T18:27:54.992313+08:00",
+        "environment": {
+          "XIAO_B1_F10": "0",
+          "XIAO_HOME": "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\b37i-r2z1oddq\\xiao-home",
+          "TMP": "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\b37i-r2z1oddq\\tmp",
+          "TEMP": "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\b37i-r2z1oddq\\tmp",
+          "CARGO_TERM_COLOR": "never",
+          "CARGO_PROFILE_TEST_OPT_LEVEL": "2",
+          "RUST_TEST_THREADS": "2"
+        },
+        "carrier_test_sha256": "283ad0ce5c92fd1a8e595cbfa6aacc50ab2017b1964e826dcd577da205bb1b38",
+        "seconds": 420.18,
+        "exit": 0,
+        "stdout": {
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/gates.zip",
+          "archive_member": "workspace/attempt-5/stdout.log",
+          "bytes": 156130,
+          "sha256": "cae44f9d3dbd7eadeaae00472b9de9d84f09416c37aa74f970768d9272627e8f"
+        },
+        "stderr": {
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/gates.zip",
+          "archive_member": "workspace/attempt-5/stderr.log",
+          "bytes": 19998,
+          "sha256": "fe52198200b2becaaaf79bc8203c85d22cec29f701e7fc8129863b2d8827fd79"
+        },
+        "attempt": "attempt-5",
+        "receipt": {
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/gates.zip",
+          "archive_member": "workspace/attempt-5/command.json",
+          "bytes": 845,
+          "sha256": "e0fb91c156dd1c95864c635800622c7c6390f51c869cff471ef5bb46ed00caf9"
         }
       }
     ],
@@ -73,28 +239,66 @@
           "-D",
           "warnings"
         ],
-        "cwd": "D:\\project\\Xiao\\Xiao",
-        "started_at": "2026-12-01T14:11:20.040080+08:00",
-        "finished_at": "2026-12-01T14:13:46.820405+08:00",
         "exit": 0,
+        "seconds": 36.4,
         "stdout": {
-          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/g/gates.zip",
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/gates.zip",
           "archive_member": "clippy/attempt-1/stdout.log",
           "bytes": 0,
           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         "stderr": {
-          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/g/gates.zip",
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/gates.zip",
           "archive_member": "clippy/attempt-1/stderr.log",
-          "bytes": 579,
-          "sha256": "e38d14d026b65653edb4af3c9687eb12d08e687de48337f34260089db3d11e03"
+          "bytes": 525,
+          "sha256": "b28df9a0f033e8bfbbfe557c796f60b2f45aa1d27ca887c174d9f6d1c721ecb0"
         },
         "attempt": "attempt-1",
         "receipt": {
-          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/g/gates.zip",
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/gates.zip",
           "archive_member": "clippy/attempt-1/command.json",
-          "bytes": 358,
-          "sha256": "e5b40a52b3ef8eb267f316fcce59c16ee21c187849e1871cf7b6cd55ed19446a"
+          "bytes": 253,
+          "sha256": "256e5d6ddb99a0d124667c9879d11bfb6711c2c3401a6ea9bb6b7e754625bacd"
+        }
+      },
+      {
+        "argv": [
+          "cargo",
+          "+1.96.0",
+          "clippy",
+          "--locked",
+          "--manifest-path",
+          "core/rust/Cargo.toml",
+          "--workspace",
+          "--all-targets",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "cwd": "D:\\project\\Xiao\\Xiao",
+        "started_at": "2026-12-01T18:20:48.419473+08:00",
+        "finished_at": "2026-12-01T18:20:53.316050+08:00",
+        "exit": 0,
+        "environment": {},
+        "seconds": 4.9,
+        "stdout": {
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/gates.zip",
+          "archive_member": "clippy/attempt-2/stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/gates.zip",
+          "archive_member": "clippy/attempt-2/stderr.log",
+          "bytes": 156,
+          "sha256": "89bf36fe07f88cd22fbb54600a21326e12075e4915c5b5ca3bae065fd9110349"
+        },
+        "attempt": "attempt-2",
+        "receipt": {
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/gates.zip",
+          "archive_member": "clippy/attempt-2/command.json",
+          "bytes": 418,
+          "sha256": "f99fead325ba1e88e6ea52e37d6c0a7065fac43f8c119d74d22a2dad710a85dc"
         }
       }
     ],
@@ -111,27 +315,62 @@
           "--check"
         ],
         "cwd": "D:\\project\\Xiao\\Xiao",
-        "started_at": "2026-12-01T14:11:20.040080+08:00",
-        "finished_at": "2026-12-01T14:11:27.421866+08:00",
         "exit": 0,
+        "seconds": 7.19,
         "stdout": {
-          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/g/gates.zip",
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/gates.zip",
           "archive_member": "fmt/attempt-1/stdout.log",
           "bytes": 0,
           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         "stderr": {
-          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/g/gates.zip",
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/gates.zip",
           "archive_member": "fmt/attempt-1/stderr.log",
           "bytes": 0,
           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         "attempt": "attempt-1",
         "receipt": {
-          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/g/gates.zip",
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/gates.zip",
           "archive_member": "fmt/attempt-1/command.json",
-          "bytes": 301,
-          "sha256": "0cefb1cbe74432ca232d9ac0c05ccfaa7f5403a0f242c1d737852462a6031cec"
+          "bytes": 230,
+          "sha256": "b776dc545da1c3963a05818877dcf900232a5ee85c13e0f633793326596f12ef"
+        }
+      },
+      {
+        "argv": [
+          "cargo",
+          "+1.96.0",
+          "fmt",
+          "--manifest-path",
+          "core/rust/Cargo.toml",
+          "--all",
+          "--",
+          "--check"
+        ],
+        "cwd": "D:\\project\\Xiao\\Xiao",
+        "started_at": "2026-12-01T17:27:52.407036+08:00",
+        "finished_at": "2026-12-01T17:27:59.749306+08:00",
+        "seconds": 7.34,
+        "exit": 0,
+        "stdout": {
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/gates.zip",
+          "archive_member": "fmt/attempt-2/stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/gates.zip",
+          "archive_member": "fmt/attempt-2/stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "attempt": "attempt-2",
+        "receipt": {
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/gates.zip",
+          "archive_member": "fmt/attempt-2/command.json",
+          "bytes": 337,
+          "sha256": "d028182e103743bd3bfc20b0b94b8d5978db668d5419b62904936615a8ed04d1"
         }
       }
     ],
@@ -143,27 +382,118 @@
           "docs"
         ],
         "cwd": "D:\\project\\Xiao\\Xiao",
-        "started_at": "2026-12-01T14:57:35.527803+08:00",
-        "finished_at": "2026-12-01T14:57:50.751274+08:00",
         "exit": 0,
+        "seconds": 16.81,
         "stdout": {
-          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/g/gates.zip",
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/gates.zip",
           "archive_member": "docs/attempt-1/stdout.log",
           "bytes": 38,
           "sha256": "180356f92b7614b5407933a144d2548c550f051e9a8cfaa506373f6a4f09bc2b"
         },
         "stderr": {
-          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/g/gates.zip",
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/gates.zip",
           "archive_member": "docs/attempt-1/stderr.log",
           "bytes": 0,
           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         "attempt": "attempt-1",
         "receipt": {
-          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/g/gates.zip",
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/gates.zip",
           "archive_member": "docs/attempt-1/command.json",
-          "bytes": 231,
-          "sha256": "94622f6bfe0e043474ac496a1b4153c84418af3f47795c649074a36b92696199"
+          "bytes": 156,
+          "sha256": "bf3b61fac5205f86b893b6f0dfc9b9ff8a6f068790aaf52cc014a54d2d8bcccc"
+        }
+      },
+      {
+        "argv": [
+          "bun",
+          "tools/repo-check/src/cli.ts",
+          "docs"
+        ],
+        "cwd": "D:\\project\\Xiao\\Xiao",
+        "started_at": "2026-12-01T17:16:43.526423+08:00",
+        "finished_at": "2026-12-01T17:16:59.253101+08:00",
+        "seconds": 15.73,
+        "exit": 0,
+        "stdout": {
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/gates.zip",
+          "archive_member": "docs/attempt-2/stdout.log",
+          "bytes": 38,
+          "sha256": "180356f92b7614b5407933a144d2548c550f051e9a8cfaa506373f6a4f09bc2b"
+        },
+        "stderr": {
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/gates.zip",
+          "archive_member": "docs/attempt-2/stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "attempt": "attempt-2",
+        "receipt": {
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/gates.zip",
+          "archive_member": "docs/attempt-2/command.json",
+          "bytes": 263,
+          "sha256": "3c4a0761f65f8a9657b21eae3d821824492d9c2e17631ae931e9e9861e52de65"
+        }
+      },
+      {
+        "argv": [
+          "bun",
+          "tools/repo-check/src/cli.ts",
+          "docs"
+        ],
+        "cwd": "D:\\project\\Xiao\\Xiao",
+        "started_at": "2026-12-01T17:27:52.407361+08:00",
+        "finished_at": "2026-12-01T17:28:08.496922+08:00",
+        "seconds": 16.09,
+        "exit": 0,
+        "stdout": {
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/gates.zip",
+          "archive_member": "docs/attempt-3/stdout.log",
+          "bytes": 38,
+          "sha256": "180356f92b7614b5407933a144d2548c550f051e9a8cfaa506373f6a4f09bc2b"
+        },
+        "stderr": {
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/gates.zip",
+          "archive_member": "docs/attempt-3/stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "attempt": "attempt-3",
+        "receipt": {
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/gates.zip",
+          "archive_member": "docs/attempt-3/command.json",
+          "bytes": 263,
+          "sha256": "1676bf3014d480f9e420107bef3142e874438f40a04f57fbe349b9bf55669260"
+        }
+      },
+      {
+        "argv": [
+          "bun",
+          "tools/repo-check/src/cli.ts",
+          "docs"
+        ],
+        "finished_at": "2026-12-01T18:31:14.8963478+08:00",
+        "started_at": "2026-12-01T18:31:01.2630962+08:00",
+        "cwd": "D:\\project\\Xiao\\Xiao",
+        "exit": 0,
+        "stdout": {
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/gates.zip",
+          "archive_member": "docs/attempt-4/stdout.log",
+          "bytes": 38,
+          "sha256": "180356f92b7614b5407933a144d2548c550f051e9a8cfaa506373f6a4f09bc2b"
+        },
+        "stderr": {
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/gates.zip",
+          "archive_member": "docs/attempt-4/stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "attempt": "attempt-4",
+        "receipt": {
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/gates.zip",
+          "archive_member": "docs/attempt-4/command.json",
+          "bytes": 244,
+          "sha256": "f8212e8a79d4d8578c1128ca9f2318192bc08b5c61397383c46b9021ea2995ae"
         }
       }
     ],
@@ -175,27 +505,88 @@
           "layout"
         ],
         "cwd": "D:\\project\\Xiao\\Xiao",
-        "started_at": "2026-12-01T14:57:35.527803+08:00",
-        "finished_at": "2026-12-01T14:57:48.122023+08:00",
         "exit": 0,
+        "seconds": 12.73,
         "stdout": {
-          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/g/gates.zip",
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/gates.zip",
           "archive_member": "layout/attempt-1/stdout.log",
           "bytes": 38,
           "sha256": "180356f92b7614b5407933a144d2548c550f051e9a8cfaa506373f6a4f09bc2b"
         },
         "stderr": {
-          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/g/gates.zip",
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/gates.zip",
           "archive_member": "layout/attempt-1/stderr.log",
           "bytes": 0,
           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         "attempt": "attempt-1",
         "receipt": {
-          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/g/gates.zip",
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/gates.zip",
           "archive_member": "layout/attempt-1/command.json",
-          "bytes": 233,
-          "sha256": "cba4bf7b0105ceaa35371194eb507592dda64aa43eb8e4b3c9bffa600b06d207"
+          "bytes": 158,
+          "sha256": "3540120b37c62f88558ea7a7c1574154de97f789b095367ab839b56885cf3acd"
+        }
+      },
+      {
+        "argv": [
+          "bun",
+          "tools/repo-check/src/cli.ts",
+          "layout"
+        ],
+        "cwd": "D:\\project\\Xiao\\Xiao",
+        "started_at": "2026-12-01T17:16:43.526654+08:00",
+        "finished_at": "2026-12-01T17:16:56.216711+08:00",
+        "seconds": 12.69,
+        "exit": 0,
+        "stdout": {
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/gates.zip",
+          "archive_member": "layout/attempt-2/stdout.log",
+          "bytes": 38,
+          "sha256": "180356f92b7614b5407933a144d2548c550f051e9a8cfaa506373f6a4f09bc2b"
+        },
+        "stderr": {
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/gates.zip",
+          "archive_member": "layout/attempt-2/stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "attempt": "attempt-2",
+        "receipt": {
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/gates.zip",
+          "archive_member": "layout/attempt-2/command.json",
+          "bytes": 265,
+          "sha256": "724ccedb116efec8452abdd6a0f1c48fd1b4cdd5d5b275b17fade905fb907991"
+        }
+      },
+      {
+        "argv": [
+          "bun",
+          "tools/repo-check/src/cli.ts",
+          "layout"
+        ],
+        "cwd": "D:\\project\\Xiao\\Xiao",
+        "started_at": "2026-12-01T17:27:52.407687+08:00",
+        "finished_at": "2026-12-01T17:28:04.888011+08:00",
+        "seconds": 12.48,
+        "exit": 0,
+        "stdout": {
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/gates.zip",
+          "archive_member": "layout/attempt-3/stdout.log",
+          "bytes": 38,
+          "sha256": "180356f92b7614b5407933a144d2548c550f051e9a8cfaa506373f6a4f09bc2b"
+        },
+        "stderr": {
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/gates.zip",
+          "archive_member": "layout/attempt-3/stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "attempt": "attempt-3",
+        "receipt": {
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/gates.zip",
+          "archive_member": "layout/attempt-3/command.json",
+          "bytes": 265,
+          "sha256": "5bccc8ccab34d819fbea9a5501e53842bd32fc42aa8e76863cf0bd6c39e97a38"
         }
       }
     ],
@@ -207,27 +598,26 @@
           "check:coverage"
         ],
         "cwd": "D:\\project\\Xiao\\Xiao",
-        "started_at": "2026-12-01T14:11:20.040080+08:00",
-        "finished_at": "2026-12-01T14:13:32.019987+08:00",
-        "exit": 1,
+        "exit": 0,
+        "seconds": 23.2,
         "stdout": {
-          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/g/gates.zip",
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/gates.zip",
           "archive_member": "coverage/attempt-1/stdout.log",
-          "bytes": 4685,
-          "sha256": "0ab2d28e1c4af153e1ae68a8d7979d07cbbc62ff446cb4c7624bb597f6a4f0ff"
+          "bytes": 199565,
+          "sha256": "255598c5e0e58563db1e3a4ef7afd366ea20c1b7b878ed9b33874551e4bc69b4"
         },
         "stderr": {
-          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/g/gates.zip",
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/gates.zip",
           "archive_member": "coverage/attempt-1/stderr.log",
-          "bytes": 86,
-          "sha256": "aa77bbb781ea168af487c980401fa3ec4abefdc0ac78534128d3457e5dcab7ef"
+          "bytes": 36,
+          "sha256": "38a2b8c294a7b893e480723a43969e5a9140857972e95fe5414b1cc4684afab0"
         },
         "attempt": "attempt-1",
         "receipt": {
-          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/g/gates.zip",
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/gates.zip",
           "archive_member": "coverage/attempt-1/command.json",
-          "bytes": 217,
-          "sha256": "e997a38bc392e82ca2544075feef97df67a3f5e966ce011ae1840f8ba0ba2a0c"
+          "bytes": 141,
+          "sha256": "ccb32df868d675fd48eb4198c06845e056486340b4dd00b9031bc28ad1fb19e9"
         }
       },
       {
@@ -237,27 +627,59 @@
           "check:coverage"
         ],
         "cwd": "D:\\project\\Xiao\\Xiao",
-        "started_at": "2026-12-01T14:35:55.585538+08:00",
-        "finished_at": "2026-12-01T14:36:17.373122+08:00",
+        "started_at": "2026-12-01T17:16:43.527074+08:00",
+        "finished_at": "2026-12-01T17:17:06.516677+08:00",
+        "seconds": 22.99,
         "exit": 0,
         "stdout": {
-          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/g/gates.zip",
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/gates.zip",
           "archive_member": "coverage/attempt-2/stdout.log",
           "bytes": 199565,
           "sha256": "255598c5e0e58563db1e3a4ef7afd366ea20c1b7b878ed9b33874551e4bc69b4"
         },
         "stderr": {
-          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/g/gates.zip",
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/gates.zip",
           "archive_member": "coverage/attempt-2/stderr.log",
           "bytes": 36,
           "sha256": "38a2b8c294a7b893e480723a43969e5a9140857972e95fe5414b1cc4684afab0"
         },
         "attempt": "attempt-2",
         "receipt": {
-          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/g/gates.zip",
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/gates.zip",
           "archive_member": "coverage/attempt-2/command.json",
-          "bytes": 217,
-          "sha256": "783db9d650e7b143a7767a9316e7acea8d0d657e6f6b32650a7c0a7d087b81d9"
+          "bytes": 249,
+          "sha256": "dda4b74190b5cf41263cda7387f189d2b7fa797c4512f0fc9aa46f68c3a0c532"
+        }
+      },
+      {
+        "argv": [
+          "bun",
+          "run",
+          "check:coverage"
+        ],
+        "cwd": "D:\\project\\Xiao\\Xiao",
+        "started_at": "2026-12-01T17:27:52.408820+08:00",
+        "finished_at": "2026-12-01T17:28:15.018723+08:00",
+        "seconds": 22.61,
+        "exit": 0,
+        "stdout": {
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/gates.zip",
+          "archive_member": "coverage/attempt-3/stdout.log",
+          "bytes": 199565,
+          "sha256": "255598c5e0e58563db1e3a4ef7afd366ea20c1b7b878ed9b33874551e4bc69b4"
+        },
+        "stderr": {
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/gates.zip",
+          "archive_member": "coverage/attempt-3/stderr.log",
+          "bytes": 36,
+          "sha256": "38a2b8c294a7b893e480723a43969e5a9140857972e95fe5414b1cc4684afab0"
+        },
+        "attempt": "attempt-3",
+        "receipt": {
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/gates.zip",
+          "archive_member": "coverage/attempt-3/command.json",
+          "bytes": 249,
+          "sha256": "99d7a7a09e01d81ac55fa0f6b52f13bb06df701a63bb0324388f4973b4bb82c9"
         }
       }
     ],
@@ -269,27 +691,88 @@
           "usedocs"
         ],
         "cwd": "D:\\project\\Xiao\\Xiao",
-        "started_at": "2026-12-01T14:57:35.527294+08:00",
-        "finished_at": "2026-12-01T14:57:39.385277+08:00",
         "exit": 0,
+        "seconds": 4.36,
         "stdout": {
-          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/g/gates.zip",
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/gates.zip",
           "archive_member": "usedocs/attempt-1/stdout.log",
           "bytes": 38,
           "sha256": "180356f92b7614b5407933a144d2548c550f051e9a8cfaa506373f6a4f09bc2b"
         },
         "stderr": {
-          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/g/gates.zip",
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/gates.zip",
           "archive_member": "usedocs/attempt-1/stderr.log",
           "bytes": 0,
           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         "attempt": "attempt-1",
         "receipt": {
-          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/g/gates.zip",
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/gates.zip",
           "archive_member": "usedocs/attempt-1/command.json",
-          "bytes": 234,
-          "sha256": "ea145fb25fdb70ba84864ea4f3f1eaa7fa907f13038e402f0bd586bd3422373e"
+          "bytes": 158,
+          "sha256": "d4dc4256703d356cec243a776586ec55104940842d65a11498a2f85a62d9900c"
+        }
+      },
+      {
+        "argv": [
+          "bun",
+          "tools/repo-check/src/cli.ts",
+          "usedocs"
+        ],
+        "cwd": "D:\\project\\Xiao\\Xiao",
+        "started_at": "2026-12-01T17:16:43.526779+08:00",
+        "finished_at": "2026-12-01T17:16:47.572988+08:00",
+        "seconds": 4.05,
+        "exit": 0,
+        "stdout": {
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/gates.zip",
+          "archive_member": "usedocs/attempt-2/stdout.log",
+          "bytes": 38,
+          "sha256": "180356f92b7614b5407933a144d2548c550f051e9a8cfaa506373f6a4f09bc2b"
+        },
+        "stderr": {
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/gates.zip",
+          "archive_member": "usedocs/attempt-2/stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "attempt": "attempt-2",
+        "receipt": {
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/gates.zip",
+          "archive_member": "usedocs/attempt-2/command.json",
+          "bytes": 265,
+          "sha256": "83211d109670d368fcf39a1d1646199c8666510e99844db5a84d665dec212462"
+        }
+      },
+      {
+        "argv": [
+          "bun",
+          "tools/repo-check/src/cli.ts",
+          "usedocs"
+        ],
+        "cwd": "D:\\project\\Xiao\\Xiao",
+        "started_at": "2026-12-01T17:27:52.409879+08:00",
+        "finished_at": "2026-12-01T17:27:56.629116+08:00",
+        "seconds": 4.22,
+        "exit": 0,
+        "stdout": {
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/gates.zip",
+          "archive_member": "usedocs/attempt-3/stdout.log",
+          "bytes": 38,
+          "sha256": "180356f92b7614b5407933a144d2548c550f051e9a8cfaa506373f6a4f09bc2b"
+        },
+        "stderr": {
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/gates.zip",
+          "archive_member": "usedocs/attempt-3/stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "attempt": "attempt-3",
+        "receipt": {
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/gates.zip",
+          "archive_member": "usedocs/attempt-3/command.json",
+          "bytes": 265,
+          "sha256": "f6ee8440a7138b5d04d710a0b0d9e7442619cf77f032ca6c68f210ce0225bc87"
         }
       }
     ],
@@ -303,58 +786,93 @@
           "--check"
         ],
         "cwd": "D:\\project\\Xiao\\Xiao",
-        "started_at": "2026-12-01T14:57:35.527294+08:00",
-        "finished_at": "2026-12-01T14:57:36.026025+08:00",
+        "started_at": "2026-12-01T17:16:43.530797+08:00",
+        "finished_at": "2026-12-01T17:16:43.833369+08:00",
+        "seconds": 0.3,
         "exit": 0,
         "stdout": {
-          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/g/gates.zip",
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/gates.zip",
           "archive_member": "diff-check/attempt-1/stdout.log",
           "bytes": 0,
           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         "stderr": {
-          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/g/gates.zip",
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/gates.zip",
           "archive_member": "diff-check/attempt-1/stderr.log",
-          "bytes": 1513,
-          "sha256": "34fa391510a1a40f3e79a3421f7bcdb38287b8eb2e613dd1d9dd439381f05afb"
+          "bytes": 1072,
+          "sha256": "f6209305e4c92e59dcb34d4f19e143a18e82cc79611dc6bf386b664f7a27f958"
         },
         "attempt": "attempt-1",
         "receipt": {
-          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/g/gates.zip",
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/gates.zip",
           "archive_member": "diff-check/attempt-1/command.json",
-          "bytes": 232,
-          "sha256": "13566854b9618adcc32b1515e7d224450728516599eac1ac74bc07e000cfb570"
+          "bytes": 264,
+          "sha256": "a422650de29b39ed617b55e382f205de101c70dc015ba5a8a8adf9d9a52bd92d"
         }
-      }
-    ],
-    "actionlint": [
+      },
       {
         "argv": [
-          "actionlint",
-          ".github/workflows/maintenance-regression.yml"
+          "cmd",
+          "/c",
+          "git",
+          "diff",
+          "--check"
         ],
         "cwd": "D:\\project\\Xiao\\Xiao",
-        "started_at": "2026-12-01T14:57:35.527294+08:00",
-        "finished_at": "2026-12-01T14:57:35.855621+08:00",
+        "started_at": "2026-12-01T17:27:52.413516+08:00",
+        "finished_at": "2026-12-01T17:27:52.771720+08:00",
+        "seconds": 0.36,
         "exit": 0,
         "stdout": {
-          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/g/gates.zip",
-          "archive_member": "actionlint/attempt-1/stdout.log",
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/gates.zip",
+          "archive_member": "diff-check/attempt-2/stdout.log",
           "bytes": 0,
           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         "stderr": {
-          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/g/gates.zip",
-          "archive_member": "actionlint/attempt-1/stderr.log",
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/gates.zip",
+          "archive_member": "diff-check/attempt-2/stderr.log",
+          "bytes": 1217,
+          "sha256": "fb99a4e1cef5286691399959811c8cb2b109c747376e03fbf1041d013a109d9c"
+        },
+        "attempt": "attempt-2",
+        "receipt": {
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/gates.zip",
+          "archive_member": "diff-check/attempt-2/command.json",
+          "bytes": 265,
+          "sha256": "c52be8ea61eb2d8f126a8e34d3c35ed6e23bbd2a43999a7e7f15bb7b801a3e8f"
+        }
+      },
+      {
+        "started_at": "2026-12-01T18:31:01.2630848+08:00",
+        "argv": [
+          "cmd",
+          "/c",
+          "git",
+          "diff",
+          "--check"
+        ],
+        "exit": 0,
+        "finished_at": "2026-12-01T18:31:01.6943645+08:00",
+        "cwd": "D:\\project\\Xiao\\Xiao",
+        "stdout": {
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/gates.zip",
+          "archive_member": "diff-check/attempt-3/stdout.log",
           "bytes": 0,
           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
-        "attempt": "attempt-1",
+        "stderr": {
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/gates.zip",
+          "archive_member": "diff-check/attempt-3/stderr.log",
+          "bytes": 1225,
+          "sha256": "e9f71ca5df27b9af79a3a38f0b9b12ebd17583763b81d4877f63236e6388bbc8"
+        },
+        "attempt": "attempt-3",
         "receipt": {
-          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/g/gates.zip",
-          "archive_member": "actionlint/attempt-1/command.json",
-          "bytes": 243,
-          "sha256": "877601b10cf6000137361c8df784b2657dca62d7ec4b524c8727d0c00f305faf"
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/gates.zip",
+          "archive_member": "diff-check/attempt-3/command.json",
+          "bytes": 247,
+          "sha256": "a30871d6fd3dc27141ec2652f525ca3600a8f401bab106c85cfbc7e95e749432"
         }
       }
     ]
