@@ -28,7 +28,8 @@ PLATFORMS = {
     "Linux": ("x86_64-unknown-linux-gnu", "elf", "proc-vmrss-vmhwm", "KiB"),
     "macOS": ("aarch64-apple-darwin", "macho", "resident-size/getrusage-ru-maxrss", "bytes"),
 }
-VERSIONS = {"codegen": 28, "archive_index": [1, 1], "abi": 65556, "stdlib_interface": 1}
+VERSIONS = {"codegen": 29, "archive_index": [1, 1], "abi": 65557, "stdlib_interface": 1}
+HISTORY_VERSIONS = {"codegen": 28, "archive_index": [1, 1], "abi": 65556, "stdlib_interface": 1}
 BACKENDS = {"vm": (None, 10), "native-o0": (0, 2), "native-o3": (3, 2)}
 SIZES = (256, 512, 1024)
 MAX_REPEATS = 1 << 24
@@ -132,11 +133,11 @@ def windows_map(binary, map_data, label):
     require(offset < size and address == image_base + rva + offset, MAP, f"PE 与 map 的 log 符号地址不符 {label}")
 
 
-def verify_composition(report, fmt):
+def verify_composition(report, fmt, versions):
     require(report["verification"].lower() == "complete" and report["object_format"] == fmt
             and report["declared"] == report["observed"] and not report["unclassified"]
             and "log" in report["observed"] and "xiao_runtime_log_write" in report["symbols"]
-            and report["abi"] == VERSIONS["abi"] and report["stdlib_interface"] == VERSIONS["stdlib_interface"],
+            and report["abi"] == versions["abi"] and report["stdlib_interface"] == versions["stdlib_interface"],
             IDENTITY, "产品级组件或 ABI 校验回执不符")
 
 
@@ -271,8 +272,8 @@ def native_artifacts(root, identity, original_root, trace, fmt):
             name = f"{folder}/log-o{level}"
             report = load(root / f"{name}.verification.json")
             require(report["optimization"] == level, OPT, f"产物 O0/O3 标注不符 {name}")
-            verify_composition(report, fmt)
-            require(report["codegen"] == 28 and report["target"] == identity["target"]
+            verify_composition(report, fmt, VERSIONS)
+            require(report["codegen"] == VERSIONS["codegen"] and report["target"] == identity["target"]
                     and report["capabilities"] == 34 and report["runtime"] == runtime, IDENTITY, f"产物身份不符 {name}")
             binary = bind(root, report["binary"], name + suffix).read_bytes()
             ir = bind(root, report["ir"], name + ".ll").read_bytes()
@@ -468,8 +469,9 @@ def history_matrix(cases, os, runtime=None):
         require(report["optimization"] == level, OPT, f"D 批实际产物 O0/O3 调换 {case}")
         require(report["capabilities"] == mask and report["exit"] == (0 if tutorial else 3),
                 MATRIX, f"D 批单缺位被放行或运行权限不符 {case}")
-        verify_composition(report, fmt)
-        require(report["generator"] == 28 and report["target"] == target, IDENTITY, f"D 批版本或平台不符 {case}")
+        verify_composition(report, fmt, HISTORY_VERSIONS)
+        require(report["generator"] == HISTORY_VERSIONS["codegen"] and report["target"] == target,
+                IDENTITY, f"D 批版本或平台不符 {case}")
         if runtime is not None:
             role = runtime["fixed" if tutorial else "release"]
             require(report["runtime"]["sha256"] == role["sha256"] and role["features"] == (

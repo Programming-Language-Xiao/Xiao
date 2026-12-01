@@ -1,0 +1,145 @@
+{
+  "platform": "Linux",
+  "target": "x86_64-unknown-linux-gnu",
+  "status": "measured",
+  "batches": 45,
+  "identity_sha256": "77d10a8822a7c013eb28e05c2b4d50ea9bf722ec40d130125d495641d1cd9f11",
+  "source": {
+    "commit": "0f2fcbbe17968d5ccd3f7c4ef0b5912cb91974af",
+    "tree": "5f026784aaed2104b63003916a5cc06c55585583",
+    "sha256": "858e7979572c94adefd648cb7b53d977e1a4f87cc5bff7f39d9ca2aab1c2b2dd"
+  },
+  "runtime": {
+    "native": "efa8d1d52f21ace18ef70b1677e8f1421418151668ee5a50d493d1ebea29368a",
+    "vm": "213c0633ab2649d620451a6314f78a4691af7892e058088c2260690d5900a196"
+  },
+  "ci": {},
+  "metrics": [
+    {
+      "backend": "vm",
+      "records": 256,
+      "seconds": [
+        0.00428737928125,
+        0.004000972125,
+        0.00402992,
+        0.00433973865625,
+        0.00400041203125
+      ],
+      "median_seconds": 0.00402992,
+      "peak_increment_bytes": 11628544,
+      "doubling_ratio": null
+    },
+    {
+      "backend": "vm",
+      "records": 512,
+      "seconds": [
+        0.007840242333333334,
+        0.0076781628333333326,
+        0.00838904659090909,
+        0.008767736615384615,
+        0.008410713833333333
+      ],
+      "median_seconds": 0.00838904659090909,
+      "peak_increment_bytes": 12988416,
+      "doubling_ratio": 2.081690602024132
+    },
+    {
+      "backend": "vm",
+      "records": 1024,
+      "seconds": [
+        0.016339499142857143,
+        0.015923769714285715,
+        0.015866786,
+        0.01570221642857143,
+        0.015476776857142856
+      ],
+      "median_seconds": 0.015866786,
+      "peak_increment_bytes": 14462976,
+      "doubling_ratio": 1.8913693979473507
+    },
+    {
+      "backend": "native-o0",
+      "records": 256,
+      "seconds": [
+        0.0014995085624875,
+        0.001377069749925,
+        0.0013267569062265624,
+        0.001397252537475,
+        0.001334686412525
+      ],
+      "median_seconds": 0.001377069749925,
+      "peak_increment_bytes": 1036288,
+      "doubling_ratio": null
+    },
+    {
+      "backend": "native-o0",
+      "records": 512,
+      "seconds": [
+        0.0026608908331875003,
+        0.002622797354125,
+        0.0026630498333958335,
+        0.0027152258332291666,
+        0.0026589250208750004
+      ],
+      "median_seconds": 0.0026608908331875003,
+      "peak_increment_bytes": 1056768,
+      "doubling_ratio": 1.9322847178455715
+    },
+    {
+      "backend": "native-o0",
+      "records": 1024,
+      "seconds": [
+        0.005961797125125,
+        0.005532752718875,
+        0.00543098203115625,
+        0.0052986599061875,
+        0.00521844093759375
+      ],
+      "median_seconds": 0.00543098203115625,
+      "peak_increment_bytes": 1052672,
+      "doubling_ratio": 2.0410390247578993
+    },
+    {
+      "backend": "native-o3",
+      "records": 256,
+      "seconds": [
+        0.0012716395500375001,
+        0.001314622624975,
+        0.00138656260005,
+        0.001310795075,
+        0.0012893182374625
+      ],
+      "median_seconds": 0.001310795075,
+      "peak_increment_bytes": 1044480,
+      "doubling_ratio": null
+    },
+    {
+      "backend": "native-o3",
+      "records": 512,
+      "seconds": [
+        0.0026091847709375,
+        0.0026084355833125,
+        0.0025232867083125,
+        0.0025389168123749997,
+        0.002570352416729167
+      ],
+      "median_seconds": 0.002570352416729167,
+      "peak_increment_bytes": 1064960,
+      "doubling_ratio": 1.9609109507290199
+    },
+    {
+      "backend": "native-o3",
+      "records": 1024,
+      "seconds": [
+        0.00525631734375,
+        0.00517160396884375,
+        0.0054445476250625,
+        0.00527806865625,
+        0.0052168570311875
+      ],
+      "median_seconds": 0.00525631734375,
+      "peak_increment_bytes": 1048576,
+      "doubling_ratio": 2.044979244690028
+    }
+  ]
+}

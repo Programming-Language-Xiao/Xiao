@@ -1,0 +1,26 @@
+
+running 1 test
+释放 "/home/xiaoczx/xiao-b4c-maintenance-46761300685/after-native/xiao-b3-log-3870-tutorial/std-o0/std-o0.release.tsv" 的 10 个对象各销毁一次
+log 原生 std-o0 TZ=UTC0 退出 0，stdout 103 字节，stderr 0 字节
+释放 "/home/xiaoczx/xiao-b4c-maintenance-46761300685/after-native/xiao-b3-log-3870-tutorial/std-o0/std-o0.jst.release.tsv" 的 10 个对象各销毁一次
+log 原生 std-o0 TZ=JST-9 退出 0，stdout 103 字节，stderr 0 字节
+验证 "/home/xiaoczx/xiao-b4c-maintenance-46761300685/after-native/xiao-b3-log-3870-tutorial/std-o0/std-o0.verification.json" SHA-256 2aab2a5f586608c3a433d5e8c817514506d5ed4800dead3fd7e1f16108515a32 退出 Some(0)
+释放 "/home/xiaoczx/xiao-b4c-maintenance-46761300685/after-native/xiao-b3-log-3870-tutorial/std-o3/std-o3.release.tsv" 的 10 个对象各销毁一次
+log 原生 std-o3 TZ=UTC0 退出 0，stdout 103 字节，stderr 0 字节
+释放 "/home/xiaoczx/xiao-b4c-maintenance-46761300685/after-native/xiao-b3-log-3870-tutorial/std-o3/std-o3.jst.release.tsv" 的 10 个对象各销毁一次
+log 原生 std-o3 TZ=JST-9 退出 0，stdout 103 字节，stderr 0 字节
+验证 "/home/xiaoczx/xiao-b4c-maintenance-46761300685/after-native/xiao-b3-log-3870-tutorial/std-o3/std-o3.verification.json" SHA-256 326df3adaa93dcc36282f0f10b4bcb2ee9b007442d8d9a6d7736a3a8f1d19904 退出 Some(0)
+释放 "/home/xiaoczx/xiao-b4c-maintenance-46761300685/after-native/xiao-b3-log-3870-tutorial/stdlib-o0/stdlib-o0.release.tsv" 的 10 个对象各销毁一次
+log 原生 stdlib-o0 TZ=UTC0 退出 0，stdout 103 字节，stderr 0 字节
+释放 "/home/xiaoczx/xiao-b4c-maintenance-46761300685/after-native/xiao-b3-log-3870-tutorial/stdlib-o0/stdlib-o0.jst.release.tsv" 的 10 个对象各销毁一次
+log 原生 stdlib-o0 TZ=JST-9 退出 0，stdout 103 字节，stderr 0 字节
+验证 "/home/xiaoczx/xiao-b4c-maintenance-46761300685/after-native/xiao-b3-log-3870-tutorial/stdlib-o0/stdlib-o0.verification.json" SHA-256 8780ceee90bcbdd8144f748877c70d2978892b66ae7d2882ef4b368f2a3f6ebd 退出 Some(0)
+释放 "/home/xiaoczx/xiao-b4c-maintenance-46761300685/after-native/xiao-b3-log-3870-tutorial/stdlib-o3/stdlib-o3.release.tsv" 的 10 个对象各销毁一次
+log 原生 stdlib-o3 TZ=UTC0 退出 0，stdout 103 字节，stderr 0 字节
+释放 "/home/xiaoczx/xiao-b4c-maintenance-46761300685/after-native/xiao-b3-log-3870-tutorial/stdlib-o3/stdlib-o3.jst.release.tsv" 的 10 个对象各销毁一次
+log 原生 stdlib-o3 TZ=JST-9 退出 0，stdout 103 字节，stderr 0 字节
+验证 "/home/xiaoczx/xiao-b4c-maintenance-46761300685/after-native/xiao-b3-log-3870-tutorial/stdlib-o3/stdlib-o3.verification.json" SHA-256 78a69398b6c2a21594c6efd42bad1713dd18b859980ae9fc312c11b6c2d88265 退出 Some(0)
+test log_tutorial_matches_native_golden ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 4.52s
+

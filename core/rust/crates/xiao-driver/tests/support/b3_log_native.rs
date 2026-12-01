@@ -6,10 +6,11 @@ use std::process::{Command, Output};
 
 use xiao_artifacts::Digest256;
 use xiao_codegen_llvm::{
-    ArtifactVerification, CodegenOptions, NativeArtifact, ObjectFormat, TargetDescription,
-    Toolchain,
+    ArtifactVerification, CODEGEN_VERSION, CodegenOptions, NativeArtifact, ObjectFormat,
+    TargetDescription, Toolchain,
 };
 use xiao_driver::{FrontendRequest, NativeBuildRequest};
+use xiao_runtime_abi::ABI_ENCODED_VERSION;
 
 /// 将各专项的产物写到独立目录，可供验收脚本逐件核对。
 pub(super) fn case_dir(name: &str) -> PathBuf {
@@ -112,9 +113,9 @@ pub(super) fn record(build: &NativeBuildRequest, artifact: &NativeArtifact, exit
     assert_eq!(evidence.verification, ArtifactVerification::Complete);
     assert_eq!(evidence.object_format, build.target.object_format);
     assert_eq!(metadata.target, build.target.triple);
-    assert_eq!(metadata.runtime_abi_min, 0x0001_0015);
-    assert_eq!(metadata.runtime_abi_max, 0x0001_0015);
-    assert_eq!(metadata.generator_version, 28);
+    assert_eq!(metadata.runtime_abi_min, ABI_ENCODED_VERSION);
+    assert_eq!(metadata.runtime_abi_max, ABI_ENCODED_VERSION);
+    assert_eq!(metadata.generator_version, CODEGEN_VERSION);
     assert_eq!(metadata.stdlib.stdlib_interface_version, 1);
     assert_eq!(
         artifact.optimization_level,

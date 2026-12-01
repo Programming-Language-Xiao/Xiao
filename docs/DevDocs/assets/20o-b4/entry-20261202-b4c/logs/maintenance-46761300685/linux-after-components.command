@@ -1,0 +1,1 @@
+python3 -X utf8 tools/gates/controlled-cargo.py --delegate cargo test --manifest-path core/rust/Cargo.toml -p xiao-codegen-llvm --lib -- --ignored artifact::link_tests::runtime_components_match_release_archive_exports --exact --nocapture 

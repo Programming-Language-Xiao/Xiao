@@ -1,0 +1,25 @@
+{
+  "cwd": "D:\\project\\Xiao\\Xiao",
+  "sample": [
+    "-3",
+    "-B",
+    "-X",
+    "utf8",
+    "tools/gates/b3-log-performance.py",
+    "--target",
+    "x86_64-pc-windows-msvc",
+    "--output-dir",
+    "D:\\project\\Xiao\\Xiao\\target\\maintenance-46761300685/windows-performance-full"
+  ],
+  "audit": [
+    "-3",
+    "-B",
+    "-X",
+    "utf8",
+    "tools/gates/b3-log-audit.py",
+    "--platform",
+    "D:\\project\\Xiao\\Xiao\\target\\maintenance-46761300685/windows-performance-full",
+    "--expect-target",
+    "x86_64-pc-windows-msvc"
+  ]
+}

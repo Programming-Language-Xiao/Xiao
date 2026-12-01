@@ -1,0 +1,1 @@
+python3 -X utf8 tools/gates/controlled-cargo.py --delegate cargo test --manifest-path core/rust/Cargo.toml -p xiao-driver --test 20o_b4_carrier -- --ignored carrier_native_matches_vm --exact --nocapture 

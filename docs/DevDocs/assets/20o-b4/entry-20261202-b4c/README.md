@@ -87,7 +87,7 @@ C 探针从原生运行入口内部设取消标记，再进入 TOML 字节解析
 
 ## 验证门禁
 
-下列日志均保存原始 stdout、stderr 及退出码。Windows 使用 `pwsh`，Rust 通过受控 Cargo `--locked` 执行，测试优化级别 1、关闭调试信息。原生测试使用明确配置的发布 Runtime。此次原生产物在 Windows 实测，Linux 和 macOS 的 B4 原生交付未在本批运行。
+下列日志均保存原始 stdout、stderr 及退出码。Windows 使用 `pwsh`，Rust 通过受控 Cargo `--locked` 执行，测试优化级别 1、关闭调试信息。原生测试使用明确配置的发布 Runtime。首批原生产物在 Windows 实测，维护回归补跑覆盖 Windows 和 WSL Linux。 [维护回归复跑](#维护回归-46761300685)
 
 | 验证 | 结果与原始日志 |
 | --- | --- |
@@ -122,3 +122,27 @@ C 探针从原生运行入口内部设取消标记，再进入 TOML 字节解析
 | registry 首轮核对发现基线缺少两条 `planned` 登记。补录后，一个 B1 用例因过滤名错误命中零项。 | 按实施规划补登记，按源码里的完整名称重跑，B1 入口精确通过。 [首次核对](logs/source-audit-first.stderr.log) · [零命中](logs/b1-registry-contract-filter.stdout.log) · [最终核对](logs/source-audit.stdout.log) · [B1 重试](logs/b1-registry-contract.stdout.log) |
 
 Windows 封存逐件重读核对 386 项。ZIP SHA-256 为 `6c8d850eba7c51561f5e735c45d2082e5ad0d646293fdcefa0bc6dcbe5b0872b`。旧版本二进制和控制产物用于兼容对照，B4 的映像、回放和诊断均来自 B4C 精确入口。 [封存脚本](pack-evidence.py) · [封存日志](logs/pack-evidence.stdout.log) · [逐件清单](windows-artifact-manifest.json)
+
+### 维护回归 46761300685
+
+第 1 次运行的源码为 `0f2fcbbe`。Linux 与 Windows 原生作业失败，macOS 作业取消，Linux 默认 workspace 测试通过。原始日志 ZIP 的 SHA-256 为 `03e451969f6aa0b8b4f6e31fc9d1e14dd15af7e489ea2560c365ba32475d4fe6`。 [CI 运行](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46761300685) · [原始日志 ZIP](logs/maintenance-46761300685/ci-attempt-1.zip) · [作业状态](logs/maintenance-46761300685/ci-jobs.json)
+
+| 首败 | 同步内容 |
+| --- | --- |
+| Linux 发布库逐符号链接核对报告 46 项失配。本机 WSL 用相同门禁复现 46 项，退出 101。 | 对 28 个 JSON/TOML 导出和 17 个既有输出槽入口登记 `xiao_runtime_value_release_strong` 的链接依赖。并发入口按观测登记强、弱释放符号。门禁继续逐项核对组件集合相等、依赖存在及零未分类符号。 [WSL 首败](logs/maintenance-46761300685/linux-before-components.stderr.log) · [复跑](logs/maintenance-46761300685/linux-after-components.stdout.log) |
+| Windows 与 Linux 的日志配额、运行控制和原生教程共用生成器断言，实测 `29`、期望 `28`。两端本地的配额和运行控制首跑均退出 101。 | 生成器和 ABI 上下界逐项与当前版本常量做精确比较。版本为 ABI 1.21、生成器 29。配额、运行控制、产品组件和 COFF 链接映射继续执行原有断言。 [Windows 首败](logs/maintenance-46761300685/windows-before-quota.stderr.log) · [WSL 首败](logs/maintenance-46761300685/linux-before-control.stderr.log) · [共用断言](../../../../../core/rust/crates/xiao-driver/tests/support/b3_log_native.rs) |
+| B3-5E 日志性能步骤以退出 18 拒绝新产物身份。 | 采样和现场审计同步为 ABI 1.21、生成器 29。三平台 B3-5D 历史产物按封存的 ABI 1.20、生成器 28 复核通过，原有九项负例自测通过。 [历史审计](logs/maintenance-46761300685/audit-history-three-platforms.stdout.json) · [负例自测](logs/maintenance-46761300685/audit-history.stdout.json) |
+| WSL 的 B3 原生补跑首轮缺少源码快照中的历史清单，编译退出 101。 | 补齐同一源码树的清单后，原入口精确通过。 [首次编译](logs/maintenance-46761300685/linux-after-b3-native.stderr.log) · [重试](logs/maintenance-46761300685/linux-after-b3-native-retry.stdout.log) |
+
+Windows MSVC 与 WSL Ubuntu 26.04 均使用 Rust 1.96.0，Clang 分别为 22.1.2 和 21.1.8。修复前后各自使用同一普通发布库和固定时钟库。下表的精确入口每次均为 1 通过、0 失败、0 忽略，原始 stdout、stderr、命令和退出码同目录保存。两端均通过 Mach-O 组件夹具和 ARM64 对象读取测试。macOS 作业取消，本次无该宿主的原生复跑。 [Windows 工具及库摘要](logs/maintenance-46761300685/windows-toolchain.log) · [WSL 工具及库摘要](logs/maintenance-46761300685/linux-toolchain.log)
+
+| 验证 | Windows MSVC | WSL Linux |
+| --- | --- | --- |
+| 发布库组件 | LLVM 单元测试 61 通过，含 ELF、COFF、Mach-O 夹具。 [stdout](logs/maintenance-46761300685/windows-after-codegen.stdout.log) | 逐一链接 210 个实际导出，另跑 LLVM 单元测试 61 通过。 [导出](logs/maintenance-46761300685/linux-after-components.stdout.log) · [单元测试](logs/maintenance-46761300685/linux-after-codegen.stdout.log) |
+| 日志共享配额、运行控制 | [配额](logs/maintenance-46761300685/windows-after-quota.stdout.log) · [控制](logs/maintenance-46761300685/windows-after-control.stdout.log) | [配额](logs/maintenance-46761300685/linux-after-quota.stdout.log) · [控制](logs/maintenance-46761300685/linux-after-control.stdout.log) |
+| 日志教程、能力拒绝及释放 | [教程](logs/maintenance-46761300685/windows-after-tutorial.stdout.log) · [能力](logs/maintenance-46761300685/windows-after-capabilities.stdout.log) | [教程](logs/maintenance-46761300685/linux-after-tutorial.stdout.log) · [能力](logs/maintenance-46761300685/linux-after-capabilities.stdout.log) |
+| B3 原生载体 | [stdout](logs/maintenance-46761300685/windows-after-b3-native.stdout.log) | [stdout](logs/maintenance-46761300685/linux-after-b3-native-retry.stdout.log) |
+| B4 双导入原生载体 | O0/O3 共四份 COFF `Complete`。 [stdout](logs/maintenance-46761300685/windows-after-b4-native.stdout.log) · [验证回执](logs/maintenance-46761300685/windows-b4-native-verification.json) | O0/O3 共四份 ELF `Complete`。 [stdout](logs/maintenance-46761300685/linux-after-b4-native.stdout.log) · [验证回执](logs/maintenance-46761300685/linux-b4-native-verification.json) |
+| B3-5E 日志性能 | 九个组合各五批，采样与审计均退出 0。 [审计](logs/maintenance-46761300685/windows-performance-full-audit.stdout.json) | 九个组合各五批，采样与审计均退出 0。 [审计](logs/maintenance-46761300685/linux-performance-full-audit.stdout.json) |
+
+格式、文档链接、目录、文档覆盖率及工作区差异检查退出 0。 [格式](logs/maintenance-46761300685/fmt.exit) · [文档](logs/maintenance-46761300685/docs.stdout.log) · [目录](logs/maintenance-46761300685/layout.stdout.log) · [文档覆盖率](logs/maintenance-46761300685/coverage.stdout.log) · [差异](logs/maintenance-46761300685/git-diff-check.exit)

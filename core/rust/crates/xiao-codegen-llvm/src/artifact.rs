@@ -1443,32 +1443,35 @@ fn runtime_link_dependencies(symbol: &str) -> &'static [&'static str] {
         // cmath 共享 write_value，输出槽原有的强值经 xiao_runtime_release 释放。
         return &["xiao_runtime_release"];
     }
+    if symbol.starts_with("xiao_runtime_json_") || symbol.starts_with("xiao_runtime_toml_") {
+        return &["xiao_runtime_value_release_strong"];
+    }
     match symbol {
-        // 拥有输出槽替换和持有句柄的构造路径会链接强引用释放。
+        // 发布库中这些输出槽写入保留了强值释放入口。
         "xiao_runtime_array_get"
         | "xiao_runtime_args_argv"
         | "xiao_runtime_args_program_name"
-        | "xiao_runtime_array_new"
         | "xiao_runtime_concurrency_detached_error_take"
         | "xiao_runtime_dict_get"
-        | "xiao_runtime_dict_new"
         | "xiao_runtime_dynamic_member_get"
-        | "xiao_runtime_error_take"
         | "xiao_runtime_env_get"
         | "xiao_runtime_env_unset"
         | "xiao_runtime_fs_list_dir"
         | "xiao_runtime_fs_metadata"
         | "xiao_runtime_fs_remove"
-        | "xiao_runtime_lfloat_divide"
-        | "xiao_runtime_set_new"
-        | "xiao_runtime_string_new"
         | "xiao_runtime_table_get"
         | "xiao_runtime_table_get_value"
-        | "xiao_runtime_table_new"
         | "xiao_runtime_time_format_utc"
         | "xiao_runtime_time_monotonic"
         | "xiao_runtime_time_utc_now"
-        | "xiao_runtime_tuple_get"
+        | "xiao_runtime_tuple_get" => &["xiao_runtime_value_release_strong"],
+        "xiao_runtime_array_new"
+        | "xiao_runtime_dict_new"
+        | "xiao_runtime_error_take"
+        | "xiao_runtime_lfloat_divide"
+        | "xiao_runtime_set_new"
+        | "xiao_runtime_string_new"
+        | "xiao_runtime_table_new"
         | "xiao_runtime_tuple_new"
         | "xiao_runtime_value_binary"
         | "xiao_runtime_value_cast"
@@ -1479,6 +1482,7 @@ fn runtime_link_dependencies(symbol: &str) -> &'static [&'static str] {
         | "xiao_runtime_value_iter_get"
         | "xiao_runtime_value_iter_snapshot"
         | "xiao_runtime_value_select"
+        | "xiao_runtime_value_release_strong"
         | "xiao_runtime_value_unary" => &["xiao_runtime_release"],
         "xiao_runtime_value_copy"
         | "xiao_runtime_value_release"
@@ -1502,7 +1506,10 @@ fn runtime_link_dependencies(symbol: &str) -> &'static [&'static str] {
         | "xiao_runtime_concurrency_spawn"
         | "xiao_runtime_concurrency_submit"
         | "xiao_runtime_concurrency_wait" => &["xiao_runtime_concurrency_call_with_entry"],
-        "xiao_runtime_concurrency_call_with_entry" => &["xiao_runtime_value_release"],
+        "xiao_runtime_concurrency_call_with_entry" => &[
+            "xiao_runtime_value_release_strong",
+            "xiao_runtime_weak_release",
+        ],
         "xiao_runtime_table_new_v2" => &["xiao_runtime_table_new_v2_with_args"],
         "xiao_runtime_table_new_v2_with_args" => &[
             "xiao_runtime_error_checkpoint_finish",
@@ -1764,13 +1771,26 @@ entry:
                 &["concurrency", "rc", "value", "weak"][..],
             ),
             ("xiao_runtime_error_raise_numeric", &["value"][..]),
-            ("xiao_runtime_time_format_utc", &["rc", "time"][..]),
-            ("xiao_runtime_time_monotonic", &["rc", "time"][..]),
-            ("xiao_runtime_time_utc_now", &["rc", "time"][..]),
+            ("xiao_runtime_time_format_utc", &["rc", "time", "value"][..]),
+            ("xiao_runtime_time_monotonic", &["rc", "time", "value"][..]),
+            ("xiao_runtime_time_utc_now", &["rc", "time", "value"][..]),
             ("xiao_runtime_time_sleep", &["time"][..]),
-            ("xiao_runtime_args_program_name", &["args", "rc"][..]),
-            ("xiao_runtime_args_argv", &["args", "rc"][..]),
-            ("xiao_runtime_fs_remove", &["fs", "rc"][..]),
+            (
+                "xiao_runtime_args_program_name",
+                &["args", "rc", "value"][..],
+            ),
+            ("xiao_runtime_args_argv", &["args", "rc", "value"][..]),
+            ("xiao_runtime_fs_remove", &["fs", "rc", "value"][..]),
+            ("xiao_runtime_json_parse", &["json", "rc", "value"][..]),
+            (
+                "xiao_runtime_json_parse_bytes",
+                &["json", "rc", "value"][..],
+            ),
+            ("xiao_runtime_toml_parse", &["rc", "toml", "value"][..]),
+            (
+                "xiao_runtime_toml_parse_bytes",
+                &["rc", "toml", "value"][..],
+            ),
             ("no_runtime", &[][..]),
         ] {
             let text = format!(

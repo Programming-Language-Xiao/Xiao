@@ -1,0 +1,27 @@
+{
+  "exe": "C:\\Windows\\py.exe",
+  "runtime": "D:\\project\\Xiao\\Xiao\\target\\b4c\\xiao_runtime_release.lib",
+  "target": "x86_64-pc-windows-msvc",
+  "cwd": "D:\\project\\Xiao\\Xiao",
+  "fixed_runtime": "D:\\project\\Xiao\\Xiao\\target\\b4c\\release\\release\\xiao_runtime.lib",
+  "argv": [
+    "-3",
+    "-X",
+    "utf8",
+    "tools/gates/controlled-cargo.py",
+    "--delegate",
+    "D:\\Program Files\\.cargo\\bin\\cargo.exe",
+    "test",
+    "--manifest-path",
+    "core/rust/Cargo.toml",
+    "-p",
+    "xiao-driver",
+    "--test",
+    "20o_b3_log_native",
+    "--",
+    "--ignored",
+    "log_native_tasks_share_run_quota",
+    "--exact",
+    "--nocapture"
+  ]
+}
