@@ -14,7 +14,7 @@
     }
   },
   "status_decision_owner": "B3-7D",
-  "status_changes_applied": false,
+  "status_changes_applied": true,
   "evidence": {
     "plan": "docs/DevDocs/20o-b3-7-closeout-plan.md",
     "export_baseline": "docs/DevDocs/assets/20o-b3/entry-20261130-b3-6/README-A.md",
@@ -995,7 +995,44 @@
       ]
     }
   ],
-  "actual_diff": [],
+  "actual_diff": [
+    {
+      "module": "stdlib.time",
+      "field": "status",
+      "from": "planned",
+      "to": "verified"
+    },
+    {
+      "module": "stdlib.args",
+      "field": "status",
+      "from": "planned",
+      "to": "verified"
+    },
+    {
+      "module": "stdlib.cli",
+      "field": "status",
+      "from": "planned",
+      "to": "verified"
+    },
+    {
+      "module": "stdlib.fs",
+      "field": "status",
+      "from": "planned",
+      "to": "verified"
+    },
+    {
+      "module": "stdlib.env",
+      "field": "status",
+      "from": "planned",
+      "to": "verified"
+    },
+    {
+      "module": "stdlib.log",
+      "field": "status",
+      "from": "planned",
+      "to": "verified"
+    }
+  ],
   "b3_7f": {
     "batch": "B3-7F-CLOSE",
     "decision_owner": "调度中枢",

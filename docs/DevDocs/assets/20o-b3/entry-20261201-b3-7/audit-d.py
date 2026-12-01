@@ -585,7 +585,7 @@ def audit_b1(ci, attempts, bash):
         workflow.parent.mkdir(parents=True)
         workflow.write_bytes(blob(FIX, WORKFLOW))
         try:
-            new_guards = script.replay_guards(guard_sources, bash)
+            new_guards = script.replay_guards(guard_sources, bash, current_required=False)
         finally:
             script.ROOT = saved_root
     def normalized(report):
@@ -881,7 +881,8 @@ def audit_identity():
          == set(G_TOOLS), "7H and 7F product scope")
     changed = (set(git("diff", "--name-only", CHECKOUT_BASE, "--", *SCOPE).decode().splitlines())
                | set(git("ls-files", "--others", "--exclude-standard", "--", *SCOPE).decode().splitlines()))
-    must(changed <= {REGISTRY}, "scope differs from 7H entry")
+    final_pages = {f"docs/UseDocs/library/{name}.md" for name in ("time", "args", "cli", "fs", "env", "log")}
+    must(changed <= {REGISTRY} | final_pages, "scope differs from 7H entry")
     must(tree(f"{HEAD}:stdlib") == identity["stdlib_git_tree"], "C/D stdlib tree")
     selected = identity["selected_source_identities"]
     for path, ref in selected.items():

@@ -309,9 +309,10 @@ def workflow_step(workflow, name):
     return "\n".join(line[10:] for line in step[0].splitlines()).rstrip() + "\n"
 
 
-def guard_bodies():
+def guard_bodies(current_required=True):
     raw = frozen(WORKFLOW)
-    require(raw == frozen(WORKFLOW, CI_HEAD) and normalized(raw) == normalized((ROOT / WORKFLOW).read_bytes()),
+    require(raw == frozen(WORKFLOW, CI_HEAD)
+            and (not current_required or normalized(raw) == normalized((ROOT / WORKFLOW).read_bytes())),
             "本期工作流与 CI 运行的计数守卫有差异")
     workflow = normalized(raw)
     bodies = {}
@@ -359,8 +360,8 @@ def expected_guard_rows(sources, bodies):
             }
 
 
-def replay_guards(sources, bash):
-    workflow, bodies = guard_bodies()
+def replay_guards(sources, bash, current_required=True):
+    workflow, bodies = guard_bodies(current_required)
     result = []
     bash = str(Path(bash).resolve()) if bash else "bash"
     env = os.environ.copy()
