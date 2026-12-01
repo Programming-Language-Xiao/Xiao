@@ -3,16 +3,38 @@ status = "restricted"
 matrix_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/closeout.json"
 
 [source]
-commit = "9ceb281142bf40e568954ac10941ed4f0dc0e23f"
-tree = "1c1a64d537e6d6f2c8a86427b7e63d2714ea09bd"
+commit = "8325bf2b5bef74cdfcd34f5f7797225c77c93e73"
+tree = "a9bc963dc727839106a3d888c63a52d04c55cb41"
 ci_commit = "07b6502fe26fbfc8dff409b5701198e29243bf07"
 ci_tree = "6d2ed8a7067b08a8c2dd72df81fdad7d5fb3c4de"
+d_commit = "9ceb281142bf40e568954ac10941ed4f0dc0e23f"
+d_tree = "1c1a64d537e6d6f2c8a86427b7e63d2714ea09bd"
 c_commit = "24e7d6afe8a41ba3abf41357752691513ab862e6"
 c_tree = "ba49bea2b39e95e85a2488855a519055a20c2d59"
 stdlib_tree = "104ae4a53c4051c7506630687920efcc245f34d8"
 source_files_checked = 41
 lock_sha256 = "bf213bd5be054be6d0da544d0c7417bab3844581528c024bb521459a07fcac90"
-workflow_sha256 = "1aa57573a08ea372275bb9a551f66bcd49c633c8984b1b089f030933718dcf94"
+workflow_sha256 = "887c9ccf29b0547e33a3487f9587a4d90de05b6aedb8dd9369926d330e965f69"
+historical_workflow_sha256 = "1aa57573a08ea372275bb9a551f66bcd49c633c8984b1b089f030933718dcf94"
+
+[source.g_checkout_base]
+commit = "abdc8cefd2e3c89dec602e57249d291e98303ac9"
+tree = "d96cbd2581442870e36159f83687e7bfb71e2e84"
+
+[[source.g_worktree_tools]]
+path = ".github/workflows/maintenance-regression.yml"
+bytes = 43410
+sha256 = "9dfd0e910b835af7d0e9a2a293ccb8465a75102046ddec997207418aae21f4fc"
+
+[[source.g_worktree_tools]]
+path = "tools/gates/b3-carrier-links.py"
+bytes = 5210
+sha256 = "146f8dd33fd27b983bbe45d1aedcfefcb6c460bd4732bd0573efd69abfc19c75"
+
+[[source.g_worktree_tools]]
+path = "tools/gates/b3-resource-tests.py"
+bytes = 6269
+sha256 = "f884643b4db023e5f35d6796e76f1b6aee976dfa2be4e2d1cad2914d694e86cb"
 
 [[modules]]
 module = "stdlib.time"
@@ -341,7 +363,7 @@ scope = "host_sleep_cancel_samples"
 case_id = "time.contract"
 status = "passed"
 path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/registry-review.json"
-sha256 = "4291aa644daeae4d8ba3c1aa2b9cc7719f901d8b38875b76c19fdcf2576061ac"
+sha256 = "60b77d5dc57611343f5fbf8e31bffed7debd3799eb9673399cff11d48728c3ce"
 selector = "/modules/0"
 
 [[modules.evidence]]
@@ -389,7 +411,7 @@ target = "x86_64-pc-windows-msvc"
 backend = "vm"
 status = "passed"
 path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
-sha256 = "f7008da220b37fa166bb036cda8f60c0f9771fe102e6d87ac35135db00565c00"
+sha256 = "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f"
 raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/performance-windows-time.zip"
 selector = "/modules/time/Windows"
 
@@ -432,7 +454,7 @@ backend = "native-o0"
 optimization = 0
 status = "passed"
 path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
-sha256 = "f7008da220b37fa166bb036cda8f60c0f9771fe102e6d87ac35135db00565c00"
+sha256 = "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f"
 raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/performance-windows-time.zip"
 selector = "/modules/time/Windows"
 
@@ -475,7 +497,7 @@ backend = "native-o3"
 optimization = 3
 status = "passed"
 path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
-sha256 = "f7008da220b37fa166bb036cda8f60c0f9771fe102e6d87ac35135db00565c00"
+sha256 = "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f"
 raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/performance-windows-time.zip"
 selector = "/modules/time/Windows"
 
@@ -524,7 +546,7 @@ target = "x86_64-unknown-linux-gnu"
 backend = "vm"
 status = "passed"
 path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
-sha256 = "f7008da220b37fa166bb036cda8f60c0f9771fe102e6d87ac35135db00565c00"
+sha256 = "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f"
 raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/performance-linux-time.zip"
 selector = "/modules/time/Linux"
 
@@ -567,7 +589,7 @@ backend = "native-o0"
 optimization = 0
 status = "passed"
 path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
-sha256 = "f7008da220b37fa166bb036cda8f60c0f9771fe102e6d87ac35135db00565c00"
+sha256 = "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f"
 raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/performance-linux-time.zip"
 selector = "/modules/time/Linux"
 
@@ -610,7 +632,7 @@ backend = "native-o3"
 optimization = 3
 status = "passed"
 path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
-sha256 = "f7008da220b37fa166bb036cda8f60c0f9771fe102e6d87ac35135db00565c00"
+sha256 = "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f"
 raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/performance-linux-time.zip"
 selector = "/modules/time/Linux"
 
@@ -659,10 +681,15 @@ case_id = "time.performance.macOS.vm"
 platform = "macOS"
 target = "aarch64-apple-darwin"
 backend = "vm"
-status = "unverified"
+status = "passed"
 path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
-sha256 = "f7008da220b37fa166bb036cda8f60c0f9771fe102e6d87ac35135db00565c00"
+sha256 = "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f"
+run_id = 46557998115
+job_id = 142337831618
+attempt = 1
 selector = "/modules/time/macOS"
+artifact_url = "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46557998115/artifacts/15447381968"
+artifact_sha256 = "d406e9b567d10413a86ed01c110f53deaeb1404ace906c205b8b75b99d86da1e"
 
 [[modules.evidence]]
 case_id = "time.tutorial.macOS.native-o0"
@@ -701,10 +728,15 @@ platform = "macOS"
 target = "aarch64-apple-darwin"
 backend = "native-o0"
 optimization = 0
-status = "unverified"
+status = "passed"
 path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
-sha256 = "f7008da220b37fa166bb036cda8f60c0f9771fe102e6d87ac35135db00565c00"
+sha256 = "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f"
+run_id = 46557998115
+job_id = 142337831618
+attempt = 1
 selector = "/modules/time/macOS"
+artifact_url = "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46557998115/artifacts/15447381968"
+artifact_sha256 = "d406e9b567d10413a86ed01c110f53deaeb1404ace906c205b8b75b99d86da1e"
 
 [[modules.evidence]]
 case_id = "time.tutorial.macOS.native-o3"
@@ -743,10 +775,15 @@ platform = "macOS"
 target = "aarch64-apple-darwin"
 backend = "native-o3"
 optimization = 3
-status = "unverified"
+status = "passed"
 path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
-sha256 = "f7008da220b37fa166bb036cda8f60c0f9771fe102e6d87ac35135db00565c00"
+sha256 = "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f"
+run_id = 46557998115
+job_id = 142337831618
+attempt = 1
 selector = "/modules/time/macOS"
+artifact_url = "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46557998115/artifacts/15447381968"
+artifact_sha256 = "d406e9b567d10413a86ed01c110f53deaeb1404ace906c205b8b75b99d86da1e"
 
 [[modules.evidence]]
 case_id = "time.coff.Windows"
@@ -797,28 +834,6 @@ modules = ["stdlib.time", "stdlib.args", "stdlib.cli", "stdlib.fs", "stdlib.env"
 attempts = ["B3-6 中枢签核含受限交接", "B3-7C 沿用分区、动态绑定与原生跳过记录"]
 evidence_paths = ["docs/DevDocs/assets/20o-b3/entry-20261130-b3-6/README-E.md", "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"]
 replay_command = "cargo +1.96.0 test --locked --manifest-path core/rust/Cargo.toml -p xiao-driver --test 20o_b3_carrier -- carrier_native_matches_vm --ignored --exact --nocapture"
-
-[[modules.restrictions]]
-id = "macos_performance_time"
-status = "unverified"
-scope = "stdlib.time macOS 普通发布"
-platform = "macOS"
-target = "aarch64-apple-darwin"
-backends = ["vm", "native-o0", "native-o3"]
-groups_missing = 63
-batches_missing = 315
-batches_per_backend = 105
-modules = ["stdlib.time"]
-observation = "指定作业已归档教程和载体。正式性能入口仅覆盖 env 与 log。"
-missing = "VM 与受支持的原生 O0/O3 各组合五个独立进程，包括原始测量与完整身份。"
-owner = "B3 性能与维护回归所有者"
-decision = "按中枢授权维持受限交接，补证须在后续授权的 arm64 候选中执行。"
-attempts = ["46510958596/1 macOS 作业取消", "46510958596/2 macOS 作业完成，未调度该模块性能"]
-run_id = 46510958596
-job_id = 142198034737
-attempt = 2
-evidence_paths = ["docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json", "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/completion.json", "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/README-C.md", "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/scripts.zip"]
-replay_command = "python3 -B -X utf8 measure.py <独占任务根> <新采样目录> <普通发布Cargo事件JSON> --module time"
 
 [[modules]]
 module = "stdlib.args"
@@ -1069,7 +1084,7 @@ scope = "ordinary_release_where_applicable"
 case_id = "args.contract"
 status = "passed"
 path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/registry-review.json"
-sha256 = "4291aa644daeae4d8ba3c1aa2b9cc7719f901d8b38875b76c19fdcf2576061ac"
+sha256 = "60b77d5dc57611343f5fbf8e31bffed7debd3799eb9673399cff11d48728c3ce"
 selector = "/modules/1"
 
 [[modules.evidence]]
@@ -1117,7 +1132,7 @@ target = "x86_64-pc-windows-msvc"
 backend = "vm"
 status = "passed"
 path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
-sha256 = "f7008da220b37fa166bb036cda8f60c0f9771fe102e6d87ac35135db00565c00"
+sha256 = "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f"
 raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/performance-windows-args.zip"
 selector = "/modules/args/Windows"
 
@@ -1160,7 +1175,7 @@ backend = "native-o0"
 optimization = 0
 status = "passed"
 path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
-sha256 = "f7008da220b37fa166bb036cda8f60c0f9771fe102e6d87ac35135db00565c00"
+sha256 = "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f"
 raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/performance-windows-args.zip"
 selector = "/modules/args/Windows"
 
@@ -1203,7 +1218,7 @@ backend = "native-o3"
 optimization = 3
 status = "passed"
 path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
-sha256 = "f7008da220b37fa166bb036cda8f60c0f9771fe102e6d87ac35135db00565c00"
+sha256 = "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f"
 raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/performance-windows-args.zip"
 selector = "/modules/args/Windows"
 
@@ -1252,7 +1267,7 @@ target = "x86_64-unknown-linux-gnu"
 backend = "vm"
 status = "passed"
 path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
-sha256 = "f7008da220b37fa166bb036cda8f60c0f9771fe102e6d87ac35135db00565c00"
+sha256 = "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f"
 raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/performance-linux-args.zip"
 selector = "/modules/args/Linux"
 
@@ -1295,7 +1310,7 @@ backend = "native-o0"
 optimization = 0
 status = "passed"
 path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
-sha256 = "f7008da220b37fa166bb036cda8f60c0f9771fe102e6d87ac35135db00565c00"
+sha256 = "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f"
 raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/performance-linux-args.zip"
 selector = "/modules/args/Linux"
 
@@ -1338,7 +1353,7 @@ backend = "native-o3"
 optimization = 3
 status = "passed"
 path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
-sha256 = "f7008da220b37fa166bb036cda8f60c0f9771fe102e6d87ac35135db00565c00"
+sha256 = "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f"
 raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/performance-linux-args.zip"
 selector = "/modules/args/Linux"
 
@@ -1387,10 +1402,15 @@ case_id = "args.performance.macOS.vm"
 platform = "macOS"
 target = "aarch64-apple-darwin"
 backend = "vm"
-status = "unverified"
+status = "passed"
 path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
-sha256 = "f7008da220b37fa166bb036cda8f60c0f9771fe102e6d87ac35135db00565c00"
+sha256 = "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f"
+run_id = 46557998115
+job_id = 142337831618
+attempt = 1
 selector = "/modules/args/macOS"
+artifact_url = "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46557998115/artifacts/15447381968"
+artifact_sha256 = "d406e9b567d10413a86ed01c110f53deaeb1404ace906c205b8b75b99d86da1e"
 
 [[modules.evidence]]
 case_id = "args.tutorial.macOS.native-o0"
@@ -1429,10 +1449,15 @@ platform = "macOS"
 target = "aarch64-apple-darwin"
 backend = "native-o0"
 optimization = 0
-status = "unverified"
+status = "passed"
 path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
-sha256 = "f7008da220b37fa166bb036cda8f60c0f9771fe102e6d87ac35135db00565c00"
+sha256 = "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f"
+run_id = 46557998115
+job_id = 142337831618
+attempt = 1
 selector = "/modules/args/macOS"
+artifact_url = "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46557998115/artifacts/15447381968"
+artifact_sha256 = "d406e9b567d10413a86ed01c110f53deaeb1404ace906c205b8b75b99d86da1e"
 
 [[modules.evidence]]
 case_id = "args.tutorial.macOS.native-o3"
@@ -1471,10 +1496,15 @@ platform = "macOS"
 target = "aarch64-apple-darwin"
 backend = "native-o3"
 optimization = 3
-status = "unverified"
+status = "passed"
 path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
-sha256 = "f7008da220b37fa166bb036cda8f60c0f9771fe102e6d87ac35135db00565c00"
+sha256 = "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f"
+run_id = 46557998115
+job_id = 142337831618
+attempt = 1
 selector = "/modules/args/macOS"
+artifact_url = "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46557998115/artifacts/15447381968"
+artifact_sha256 = "d406e9b567d10413a86ed01c110f53deaeb1404ace906c205b8b75b99d86da1e"
 
 [[modules.evidence]]
 case_id = "args.coff.Windows"
@@ -1525,28 +1555,6 @@ modules = ["stdlib.time", "stdlib.args", "stdlib.cli", "stdlib.fs", "stdlib.env"
 attempts = ["B3-6 中枢签核含受限交接", "B3-7C 沿用分区、动态绑定与原生跳过记录"]
 evidence_paths = ["docs/DevDocs/assets/20o-b3/entry-20261130-b3-6/README-E.md", "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"]
 replay_command = "cargo +1.96.0 test --locked --manifest-path core/rust/Cargo.toml -p xiao-driver --test 20o_b3_carrier -- carrier_native_matches_vm --ignored --exact --nocapture"
-
-[[modules.restrictions]]
-id = "macos_performance_args"
-status = "unverified"
-scope = "stdlib.args macOS 普通发布"
-platform = "macOS"
-target = "aarch64-apple-darwin"
-backends = ["vm", "native-o0", "native-o3"]
-groups_missing = 21
-batches_missing = 105
-batches_per_backend = 35
-modules = ["stdlib.args"]
-observation = "指定作业已归档教程和载体。正式性能入口仅覆盖 env 与 log。"
-missing = "VM 与受支持的原生 O0/O3 各组合五个独立进程，包括原始测量与完整身份。"
-owner = "B3 性能与维护回归所有者"
-decision = "按中枢授权维持受限交接，补证须在后续授权的 arm64 候选中执行。"
-attempts = ["46510958596/1 macOS 作业取消", "46510958596/2 macOS 作业完成，未调度该模块性能"]
-run_id = 46510958596
-job_id = 142198034737
-attempt = 2
-evidence_paths = ["docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json", "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/completion.json", "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/README-C.md", "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/scripts.zip"]
-replay_command = "python3 -B -X utf8 measure.py <独占任务根> <新采样目录> <普通发布Cargo事件JSON> --module args"
 
 [[modules]]
 module = "stdlib.cli"
@@ -1762,7 +1770,7 @@ scope = "ordinary_release_where_applicable"
 case_id = "cli.contract"
 status = "passed"
 path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/registry-review.json"
-sha256 = "4291aa644daeae4d8ba3c1aa2b9cc7719f901d8b38875b76c19fdcf2576061ac"
+sha256 = "60b77d5dc57611343f5fbf8e31bffed7debd3799eb9673399cff11d48728c3ce"
 selector = "/modules/2"
 
 [[modules.evidence]]
@@ -1810,7 +1818,7 @@ target = "x86_64-pc-windows-msvc"
 backend = "vm"
 status = "passed"
 path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
-sha256 = "f7008da220b37fa166bb036cda8f60c0f9771fe102e6d87ac35135db00565c00"
+sha256 = "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f"
 raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/performance-windows-cli.zip"
 selector = "/modules/cli/Windows"
 
@@ -1853,7 +1861,7 @@ backend = "native-o0"
 optimization = 0
 status = "passed"
 path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
-sha256 = "f7008da220b37fa166bb036cda8f60c0f9771fe102e6d87ac35135db00565c00"
+sha256 = "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f"
 raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/performance-windows-cli.zip"
 selector = "/modules/cli/Windows"
 
@@ -1896,7 +1904,7 @@ backend = "native-o3"
 optimization = 3
 status = "passed"
 path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
-sha256 = "f7008da220b37fa166bb036cda8f60c0f9771fe102e6d87ac35135db00565c00"
+sha256 = "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f"
 raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/performance-windows-cli.zip"
 selector = "/modules/cli/Windows"
 
@@ -1945,7 +1953,7 @@ target = "x86_64-unknown-linux-gnu"
 backend = "vm"
 status = "passed"
 path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
-sha256 = "f7008da220b37fa166bb036cda8f60c0f9771fe102e6d87ac35135db00565c00"
+sha256 = "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f"
 raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/performance-linux-cli.zip"
 selector = "/modules/cli/Linux"
 
@@ -1988,7 +1996,7 @@ backend = "native-o0"
 optimization = 0
 status = "passed"
 path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
-sha256 = "f7008da220b37fa166bb036cda8f60c0f9771fe102e6d87ac35135db00565c00"
+sha256 = "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f"
 raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/performance-linux-cli.zip"
 selector = "/modules/cli/Linux"
 
@@ -2031,7 +2039,7 @@ backend = "native-o3"
 optimization = 3
 status = "passed"
 path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
-sha256 = "f7008da220b37fa166bb036cda8f60c0f9771fe102e6d87ac35135db00565c00"
+sha256 = "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f"
 raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/performance-linux-cli.zip"
 selector = "/modules/cli/Linux"
 
@@ -2080,10 +2088,15 @@ case_id = "cli.performance.macOS.vm"
 platform = "macOS"
 target = "aarch64-apple-darwin"
 backend = "vm"
-status = "unverified"
+status = "passed"
 path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
-sha256 = "f7008da220b37fa166bb036cda8f60c0f9771fe102e6d87ac35135db00565c00"
+sha256 = "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f"
+run_id = 46557998115
+job_id = 142337831618
+attempt = 1
 selector = "/modules/cli/macOS"
+artifact_url = "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46557998115/artifacts/15447381968"
+artifact_sha256 = "d406e9b567d10413a86ed01c110f53deaeb1404ace906c205b8b75b99d86da1e"
 
 [[modules.evidence]]
 case_id = "cli.tutorial.macOS.native-o0"
@@ -2122,10 +2135,15 @@ platform = "macOS"
 target = "aarch64-apple-darwin"
 backend = "native-o0"
 optimization = 0
-status = "unverified"
+status = "passed"
 path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
-sha256 = "f7008da220b37fa166bb036cda8f60c0f9771fe102e6d87ac35135db00565c00"
+sha256 = "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f"
+run_id = 46557998115
+job_id = 142337831618
+attempt = 1
 selector = "/modules/cli/macOS"
+artifact_url = "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46557998115/artifacts/15447381968"
+artifact_sha256 = "d406e9b567d10413a86ed01c110f53deaeb1404ace906c205b8b75b99d86da1e"
 
 [[modules.evidence]]
 case_id = "cli.tutorial.macOS.native-o3"
@@ -2164,10 +2182,15 @@ platform = "macOS"
 target = "aarch64-apple-darwin"
 backend = "native-o3"
 optimization = 3
-status = "unverified"
+status = "passed"
 path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
-sha256 = "f7008da220b37fa166bb036cda8f60c0f9771fe102e6d87ac35135db00565c00"
+sha256 = "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f"
+run_id = 46557998115
+job_id = 142337831618
+attempt = 1
 selector = "/modules/cli/macOS"
+artifact_url = "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46557998115/artifacts/15447381968"
+artifact_sha256 = "d406e9b567d10413a86ed01c110f53deaeb1404ace906c205b8b75b99d86da1e"
 
 [[modules.evidence]]
 case_id = "cli.coff.Windows"
@@ -2205,28 +2228,6 @@ modules = ["stdlib.time", "stdlib.args", "stdlib.cli", "stdlib.fs", "stdlib.env"
 attempts = ["B3-6 中枢签核含受限交接", "B3-7C 沿用分区、动态绑定与原生跳过记录"]
 evidence_paths = ["docs/DevDocs/assets/20o-b3/entry-20261130-b3-6/README-E.md", "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"]
 replay_command = "cargo +1.96.0 test --locked --manifest-path core/rust/Cargo.toml -p xiao-driver --test 20o_b3_carrier -- carrier_native_matches_vm --ignored --exact --nocapture"
-
-[[modules.restrictions]]
-id = "macos_performance_cli"
-status = "unverified"
-scope = "stdlib.cli macOS 普通发布"
-platform = "macOS"
-target = "aarch64-apple-darwin"
-backends = ["vm", "native-o0", "native-o3"]
-groups_missing = 39
-batches_missing = 195
-batches_per_backend = 65
-modules = ["stdlib.cli"]
-observation = "指定作业已归档教程和载体。正式性能入口仅覆盖 env 与 log。"
-missing = "VM 与受支持的原生 O0/O3 各组合五个独立进程，包括原始测量与完整身份。"
-owner = "B3 性能与维护回归所有者"
-decision = "按中枢授权维持受限交接，补证须在后续授权的 arm64 候选中执行。"
-attempts = ["46510958596/1 macOS 作业取消", "46510958596/2 macOS 作业完成，未调度该模块性能"]
-run_id = 46510958596
-job_id = 142198034737
-attempt = 2
-evidence_paths = ["docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json", "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/completion.json", "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/README-C.md", "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/scripts.zip"]
-replay_command = "python3 -B -X utf8 measure.py <独占任务根> <新采样目录> <普通发布Cargo事件JSON> --module cli"
 
 [[modules]]
 module = "stdlib.fs"
@@ -2592,7 +2593,7 @@ scope = "ordinary_release_where_applicable"
 case_id = "fs.contract"
 status = "passed"
 path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/registry-review.json"
-sha256 = "4291aa644daeae4d8ba3c1aa2b9cc7719f901d8b38875b76c19fdcf2576061ac"
+sha256 = "60b77d5dc57611343f5fbf8e31bffed7debd3799eb9673399cff11d48728c3ce"
 selector = "/modules/3"
 
 [[modules.evidence]]
@@ -2640,7 +2641,7 @@ target = "x86_64-pc-windows-msvc"
 backend = "vm"
 status = "passed"
 path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
-sha256 = "f7008da220b37fa166bb036cda8f60c0f9771fe102e6d87ac35135db00565c00"
+sha256 = "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f"
 raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/performance-windows-fs.zip"
 selector = "/modules/fs/Windows"
 
@@ -2683,7 +2684,7 @@ backend = "native-o0"
 optimization = 0
 status = "passed"
 path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
-sha256 = "f7008da220b37fa166bb036cda8f60c0f9771fe102e6d87ac35135db00565c00"
+sha256 = "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f"
 raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/performance-windows-fs.zip"
 selector = "/modules/fs/Windows"
 
@@ -2726,7 +2727,7 @@ backend = "native-o3"
 optimization = 3
 status = "passed"
 path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
-sha256 = "f7008da220b37fa166bb036cda8f60c0f9771fe102e6d87ac35135db00565c00"
+sha256 = "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f"
 raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/performance-windows-fs.zip"
 selector = "/modules/fs/Windows"
 
@@ -2775,7 +2776,7 @@ target = "x86_64-unknown-linux-gnu"
 backend = "vm"
 status = "passed"
 path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
-sha256 = "f7008da220b37fa166bb036cda8f60c0f9771fe102e6d87ac35135db00565c00"
+sha256 = "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f"
 raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/performance-linux-fs.zip"
 selector = "/modules/fs/Linux"
 
@@ -2818,7 +2819,7 @@ backend = "native-o0"
 optimization = 0
 status = "passed"
 path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
-sha256 = "f7008da220b37fa166bb036cda8f60c0f9771fe102e6d87ac35135db00565c00"
+sha256 = "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f"
 raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/performance-linux-fs.zip"
 selector = "/modules/fs/Linux"
 
@@ -2861,7 +2862,7 @@ backend = "native-o3"
 optimization = 3
 status = "passed"
 path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
-sha256 = "f7008da220b37fa166bb036cda8f60c0f9771fe102e6d87ac35135db00565c00"
+sha256 = "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f"
 raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/performance-linux-fs.zip"
 selector = "/modules/fs/Linux"
 
@@ -2910,10 +2911,15 @@ case_id = "fs.performance.macOS.vm"
 platform = "macOS"
 target = "aarch64-apple-darwin"
 backend = "vm"
-status = "unverified"
+status = "passed"
 path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
-sha256 = "f7008da220b37fa166bb036cda8f60c0f9771fe102e6d87ac35135db00565c00"
+sha256 = "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f"
+run_id = 46557998115
+job_id = 142337831618
+attempt = 1
 selector = "/modules/fs/macOS"
+artifact_url = "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46557998115/artifacts/15447381968"
+artifact_sha256 = "d406e9b567d10413a86ed01c110f53deaeb1404ace906c205b8b75b99d86da1e"
 
 [[modules.evidence]]
 case_id = "fs.tutorial.macOS.native-o0"
@@ -2952,10 +2958,15 @@ platform = "macOS"
 target = "aarch64-apple-darwin"
 backend = "native-o0"
 optimization = 0
-status = "unverified"
+status = "passed"
 path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
-sha256 = "f7008da220b37fa166bb036cda8f60c0f9771fe102e6d87ac35135db00565c00"
+sha256 = "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f"
+run_id = 46557998115
+job_id = 142337831618
+attempt = 1
 selector = "/modules/fs/macOS"
+artifact_url = "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46557998115/artifacts/15447381968"
+artifact_sha256 = "d406e9b567d10413a86ed01c110f53deaeb1404ace906c205b8b75b99d86da1e"
 
 [[modules.evidence]]
 case_id = "fs.tutorial.macOS.native-o3"
@@ -2994,10 +3005,15 @@ platform = "macOS"
 target = "aarch64-apple-darwin"
 backend = "native-o3"
 optimization = 3
-status = "unverified"
+status = "passed"
 path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
-sha256 = "f7008da220b37fa166bb036cda8f60c0f9771fe102e6d87ac35135db00565c00"
+sha256 = "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f"
+run_id = 46557998115
+job_id = 142337831618
+attempt = 1
 selector = "/modules/fs/macOS"
+artifact_url = "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46557998115/artifacts/15447381968"
+artifact_sha256 = "d406e9b567d10413a86ed01c110f53deaeb1404ace906c205b8b75b99d86da1e"
 
 [[modules.evidence]]
 case_id = "fs.coff.Windows"
@@ -3048,28 +3064,6 @@ modules = ["stdlib.time", "stdlib.args", "stdlib.cli", "stdlib.fs", "stdlib.env"
 attempts = ["B3-6 中枢签核含受限交接", "B3-7C 沿用分区、动态绑定与原生跳过记录"]
 evidence_paths = ["docs/DevDocs/assets/20o-b3/entry-20261130-b3-6/README-E.md", "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"]
 replay_command = "cargo +1.96.0 test --locked --manifest-path core/rust/Cargo.toml -p xiao-driver --test 20o_b3_carrier -- carrier_native_matches_vm --ignored --exact --nocapture"
-
-[[modules.restrictions]]
-id = "macos_performance_fs"
-status = "unverified"
-scope = "stdlib.fs macOS 普通发布"
-platform = "macOS"
-target = "aarch64-apple-darwin"
-backends = ["vm", "native-o0", "native-o3"]
-groups_missing = 30
-batches_missing = 150
-batches_per_backend = 50
-modules = ["stdlib.fs"]
-observation = "指定作业已归档教程和载体。正式性能入口仅覆盖 env 与 log。"
-missing = "VM 与受支持的原生 O0/O3 各组合五个独立进程，包括原始测量与完整身份。"
-owner = "B3 性能与维护回归所有者"
-decision = "按中枢授权维持受限交接，补证须在后续授权的 arm64 候选中执行。"
-attempts = ["46510958596/1 macOS 作业取消", "46510958596/2 macOS 作业完成，未调度该模块性能"]
-run_id = 46510958596
-job_id = 142198034737
-attempt = 2
-evidence_paths = ["docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json", "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/completion.json", "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/README-C.md", "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/scripts.zip"]
-replay_command = "python3 -B -X utf8 measure.py <独占任务根> <新采样目录> <普通发布Cargo事件JSON> --module fs"
 
 [[modules]]
 module = "stdlib.env"
@@ -3367,7 +3361,7 @@ scope = "ordinary_release_where_applicable"
 case_id = "env.contract"
 status = "passed"
 path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/registry-review.json"
-sha256 = "4291aa644daeae4d8ba3c1aa2b9cc7719f901d8b38875b76c19fdcf2576061ac"
+sha256 = "60b77d5dc57611343f5fbf8e31bffed7debd3799eb9673399cff11d48728c3ce"
 selector = "/modules/4"
 
 [[modules.evidence]]
@@ -3415,7 +3409,7 @@ target = "x86_64-pc-windows-msvc"
 backend = "vm"
 status = "passed"
 path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
-sha256 = "f7008da220b37fa166bb036cda8f60c0f9771fe102e6d87ac35135db00565c00"
+sha256 = "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f"
 raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/performance-windows-env.zip"
 selector = "/modules/env/Windows"
 
@@ -3458,7 +3452,7 @@ backend = "native-o0"
 optimization = 0
 status = "passed"
 path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
-sha256 = "f7008da220b37fa166bb036cda8f60c0f9771fe102e6d87ac35135db00565c00"
+sha256 = "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f"
 raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/performance-windows-env.zip"
 selector = "/modules/env/Windows"
 
@@ -3501,7 +3495,7 @@ backend = "native-o3"
 optimization = 3
 status = "passed"
 path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
-sha256 = "f7008da220b37fa166bb036cda8f60c0f9771fe102e6d87ac35135db00565c00"
+sha256 = "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f"
 raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/performance-windows-env.zip"
 selector = "/modules/env/Windows"
 
@@ -3550,7 +3544,7 @@ target = "x86_64-unknown-linux-gnu"
 backend = "vm"
 status = "passed"
 path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
-sha256 = "f7008da220b37fa166bb036cda8f60c0f9771fe102e6d87ac35135db00565c00"
+sha256 = "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f"
 raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/performance-linux-env.zip"
 selector = "/modules/env/Linux"
 
@@ -3593,7 +3587,7 @@ backend = "native-o0"
 optimization = 0
 status = "passed"
 path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
-sha256 = "f7008da220b37fa166bb036cda8f60c0f9771fe102e6d87ac35135db00565c00"
+sha256 = "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f"
 raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/performance-linux-env.zip"
 selector = "/modules/env/Linux"
 
@@ -3636,7 +3630,7 @@ backend = "native-o3"
 optimization = 3
 status = "passed"
 path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
-sha256 = "f7008da220b37fa166bb036cda8f60c0f9771fe102e6d87ac35135db00565c00"
+sha256 = "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f"
 raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/performance-linux-env.zip"
 selector = "/modules/env/Linux"
 
@@ -3687,7 +3681,7 @@ target = "aarch64-apple-darwin"
 backend = "vm"
 status = "passed"
 path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
-sha256 = "f7008da220b37fa166bb036cda8f60c0f9771fe102e6d87ac35135db00565c00"
+sha256 = "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f"
 run_id = 46510958596
 job_id = 142198034737
 attempt = 2
@@ -3733,7 +3727,7 @@ backend = "native-o0"
 optimization = 0
 status = "passed"
 path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
-sha256 = "f7008da220b37fa166bb036cda8f60c0f9771fe102e6d87ac35135db00565c00"
+sha256 = "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f"
 run_id = 46510958596
 job_id = 142198034737
 attempt = 2
@@ -3779,7 +3773,7 @@ backend = "native-o3"
 optimization = 3
 status = "passed"
 path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
-sha256 = "f7008da220b37fa166bb036cda8f60c0f9771fe102e6d87ac35135db00565c00"
+sha256 = "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f"
 run_id = 46510958596
 job_id = 142198034737
 attempt = 2
@@ -4120,7 +4114,7 @@ scope = "ordinary_release_where_applicable"
 case_id = "log.contract"
 status = "passed"
 path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/registry-review.json"
-sha256 = "4291aa644daeae4d8ba3c1aa2b9cc7719f901d8b38875b76c19fdcf2576061ac"
+sha256 = "60b77d5dc57611343f5fbf8e31bffed7debd3799eb9673399cff11d48728c3ce"
 selector = "/modules/5"
 
 [[modules.evidence]]
@@ -4168,7 +4162,7 @@ target = "x86_64-pc-windows-msvc"
 backend = "vm"
 status = "passed"
 path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
-sha256 = "f7008da220b37fa166bb036cda8f60c0f9771fe102e6d87ac35135db00565c00"
+sha256 = "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f"
 run_id = 46510958596
 job_id = 142174103220
 attempt = 1
@@ -4214,7 +4208,7 @@ backend = "native-o0"
 optimization = 0
 status = "passed"
 path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
-sha256 = "f7008da220b37fa166bb036cda8f60c0f9771fe102e6d87ac35135db00565c00"
+sha256 = "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f"
 run_id = 46510958596
 job_id = 142174103220
 attempt = 1
@@ -4260,7 +4254,7 @@ backend = "native-o3"
 optimization = 3
 status = "passed"
 path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
-sha256 = "f7008da220b37fa166bb036cda8f60c0f9771fe102e6d87ac35135db00565c00"
+sha256 = "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f"
 run_id = 46510958596
 job_id = 142174103220
 attempt = 1
@@ -4312,7 +4306,7 @@ target = "x86_64-unknown-linux-gnu"
 backend = "vm"
 status = "passed"
 path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
-sha256 = "f7008da220b37fa166bb036cda8f60c0f9771fe102e6d87ac35135db00565c00"
+sha256 = "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f"
 run_id = 46510958596
 job_id = 142174103010
 attempt = 1
@@ -4358,7 +4352,7 @@ backend = "native-o0"
 optimization = 0
 status = "passed"
 path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
-sha256 = "f7008da220b37fa166bb036cda8f60c0f9771fe102e6d87ac35135db00565c00"
+sha256 = "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f"
 run_id = 46510958596
 job_id = 142174103010
 attempt = 1
@@ -4404,7 +4398,7 @@ backend = "native-o3"
 optimization = 3
 status = "passed"
 path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
-sha256 = "f7008da220b37fa166bb036cda8f60c0f9771fe102e6d87ac35135db00565c00"
+sha256 = "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f"
 run_id = 46510958596
 job_id = 142174103010
 attempt = 1
@@ -4458,7 +4452,7 @@ target = "aarch64-apple-darwin"
 backend = "vm"
 status = "passed"
 path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
-sha256 = "f7008da220b37fa166bb036cda8f60c0f9771fe102e6d87ac35135db00565c00"
+sha256 = "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f"
 run_id = 46510958596
 job_id = 142198034737
 attempt = 2
@@ -4504,7 +4498,7 @@ backend = "native-o0"
 optimization = 0
 status = "passed"
 path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
-sha256 = "f7008da220b37fa166bb036cda8f60c0f9771fe102e6d87ac35135db00565c00"
+sha256 = "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f"
 run_id = 46510958596
 job_id = 142198034737
 attempt = 2
@@ -4550,7 +4544,7 @@ backend = "native-o3"
 optimization = 3
 status = "passed"
 path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
-sha256 = "f7008da220b37fa166bb036cda8f60c0f9771fe102e6d87ac35135db00565c00"
+sha256 = "b29c5eb98f7a8594057f3d5c46830a51784c95eeb148de0f136132b14038f16f"
 run_id = 46510958596
 job_id = 142198034737
 attempt = 2

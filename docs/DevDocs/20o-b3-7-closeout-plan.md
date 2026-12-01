@@ -1,6 +1,6 @@
 # 20O-B3-7. 证据、教程与最终收口规划
 
-> **规划稿（2026-12-01）**　B3-7 尚未开工。调度中枢为 Claude 会话。本页以 B3 总规划 §B3-7、§四、§五为验收依据。B3-6 的阶段签核为 `b3_6_passed=true`，附三项受限交接。六份教程候选与六条模块登记均为 `planned`，B3 内部收口和 B4 开工待后续裁定。[B3 总规划](20o-b3-host-libraries-plan.md) · [B3-6 状态与交接](20o-b3-6-carrier-plan.md)
+> **状态（2026-12-01）**　六模块三平台累计 612 组、3,060 批性能通过。B3-7G 已接入 macOS 资源采集和 Windows 链接追踪，本机 Bash 复验 28 件 COFF 均有链接命令与 `Complete`。两项补证等待含本批改动的 CI，六项登记为 `planned`，`b3_internal_closeout_ready=false`。[B3-7G-FINAL 回执](assets/20o-b3/entry-20261201-b3-7/README-G.md) · [B3-7F-CLOSE 回执](assets/20o-b3/entry-20261201-b3-7/README-F.md) · [B3 总规划](20o-b3-host-libraries-plan.md)
 
 ## 一、入口与前置
 

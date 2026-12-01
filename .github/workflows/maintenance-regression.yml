@@ -12,8 +12,10 @@ on:
       - "tools/gates/b1-probe-guards.ps1"
       - "tools/gates/controlled-cargo.py"
       - "tools/gates/b2-a6-selection.py"
+      - "tools/gates/b3-carrier-links.py"
       - "tools/gates/b3-log-*.py"
       - "tools/gates/b3-module-performance.py"
+      - "tools/gates/b3-resource-tests.py"
       - "tools/gates/b3-tutorials.py"
       - "docs/DevDocs/assets/20o-b3/entry-20261124-b3-0e/tutorials.json"
       - "stdlib/**"
@@ -29,8 +31,10 @@ on:
       - "tools/gates/b1-probe-guards.ps1"
       - "tools/gates/controlled-cargo.py"
       - "tools/gates/b2-a6-selection.py"
+      - "tools/gates/b3-carrier-links.py"
       - "tools/gates/b3-log-*.py"
       - "tools/gates/b3-module-performance.py"
+      - "tools/gates/b3-resource-tests.py"
       - "tools/gates/b3-tutorials.py"
       - "docs/DevDocs/assets/20o-b3/entry-20261124-b3-0e/tutorials.json"
       - "stdlib/**"
@@ -295,6 +299,7 @@ jobs:
           $env:XIAO_TARGET_TRIPLE = ((& rustc -vV | Select-String '^host:').ToString().Split(':', 2)[1]).Trim()
           if ($LASTEXITCODE -ne 0) { throw 'rustc host probe failed' }
           $linkerBin >> $env:GITHUB_PATH
+          "XIAO_MSVC_LINKER_BIN=$linkerBin" >> $env:GITHUB_ENV
           foreach ($name in @('INCLUDE', 'LIB', 'LIBPATH', 'XIAO_CLANG', 'XIAO_LLVM_AS', 'XIAO_LLC')) {
             "$name=$([Environment]::GetEnvironmentVariable($name))" >> $env:GITHUB_ENV
           }
@@ -650,29 +655,50 @@ jobs:
           set -euo pipefail
           export XIAO_TARGET_TRIPLE="$(rustc -vV | sed -n 's/^host: //p')"
           test -n "$XIAO_TARGET_TRIPLE"
+          evidence="$RUNNER_TEMP/b3-6-native-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          mkdir "$evidence"
           if [ "$RUNNER_OS" = "Windows" ]; then
-            export XIAO_RUNTIME_LIBRARY="$PWD/core/rust/target/release/xiao_runtime.lib"
-            export XIAO_FIXED_RUNTIME_LIBRARY="$PWD/core/rust/target/fixed/release/xiao_runtime.lib"
+            export PATH="$(cygpath -au "$XIAO_MSVC_LINKER_BIN"):$PATH"
+            evidence="$(cygpath -am "$evidence")"
+            export XIAO_RUNTIME_LIBRARY="$(cygpath -am "$PWD/core/rust/target/release/xiao_runtime.lib")"
+            export XIAO_FIXED_RUNTIME_LIBRARY="$(cygpath -am "$PWD/core/rust/target/fixed/release/xiao_runtime.lib")"
+            export CC_PRINT_OPTIONS=1
+            export CC_PRINT_OPTIONS_FILE="$evidence/clang.log"
           else
             export XIAO_RUNTIME_LIBRARY="$PWD/core/rust/target/release/libxiao_runtime.a"
             export XIAO_FIXED_RUNTIME_LIBRARY="$PWD/core/rust/target/fixed/release/libxiao_runtime.a"
           fi
+          export XIAO_B3_6C_EVIDENCE="$evidence"
           test -f "$XIAO_RUNTIME_LIBRARY"
           test -f "$XIAO_FIXED_RUNTIME_LIBRARY"
-          export XIAO_B3_6C_EVIDENCE="$RUNNER_TEMP/b3-6-native-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
-          mkdir -p "$XIAO_B3_6C_EVIDENCE"
-          cargo test --manifest-path core/rust/Cargo.toml -p xiao-driver --test 20o_b3_carrier -- --ignored carrier_native_matches_vm --exact --nocapture
+          code=0
+          cargo test --manifest-path core/rust/Cargo.toml -p xiao-driver --test 20o_b3_carrier -- --ignored carrier_native_matches_vm --exact --nocapture \
+            > "$evidence/cargo.stdout.log" 2> "$evidence/cargo.stderr.log" || code=$?
+          printf '%s\n' "$code" > "$evidence/cargo.exit"
+          cat "$evidence/cargo.stdout.log"
+          cat "$evidence/cargo.stderr.log" >&2
+          if [ "$code" -eq 0 ] && [ "$RUNNER_OS" = "Windows" ]; then
+            python -B -X utf8 tools/gates/b3-carrier-links.py "$evidence"
+          fi
+          exit "$code"
+
+      - name: Pack B3-6 carrier native evidence
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/b3-6-native-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           if [ "$RUNNER_OS" = "Windows" ]; then
-            tar --force-local -czf "$XIAO_B3_6C_EVIDENCE.tar.gz" -C "$XIAO_B3_6C_EVIDENCE" .
+            tar --force-local -czf "$evidence.tar.gz" -C "$evidence" .
           else
-            tar -czf "$XIAO_B3_6C_EVIDENCE.tar.gz" -C "$XIAO_B3_6C_EVIDENCE" .
+            tar -czf "$evidence.tar.gz" -C "$evidence" .
           fi
       - name: Upload B3-6 carrier native evidence
-        if: always()
+        if: always() && !cancelled()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: b3-6-carrier-native-${{ matrix.name }}-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/b3-6-native-*.tar.gz
+          path: ${{ runner.temp }}/b3-6-native-${{ github.run_id }}-${{ github.run_attempt }}.tar.gz
           if-no-files-found: error
           compression-level: 0
       - name: Upload B2-A6 native measurements
@@ -728,6 +754,23 @@ jobs:
         if: runner.os != 'Windows'
         shell: bash
         run: cargo test --manifest-path core/rust/Cargo.toml -p xiao-driver --test 20d_first_api --test 20d_process_api --test 20e_archive_wiring
+
+      - name: Run B3-7G module resource tests (macOS)
+        if: always() && !cancelled() && runner.os == 'macOS'
+        shell: bash
+        env:
+          XIAO_B3_JOB_ID: ${{ job.check_run_id }}
+        run: |
+          python3 -B -X utf8 tools/gates/b3-resource-tests.py \
+            "$RUNNER_TEMP/b3-7g-resources-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+
+      - name: Upload B3-7G module resource evidence (macOS)
+        if: always() && !cancelled() && runner.os == 'macOS'
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: b3-7g-resources-macOS-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/b3-7g-resources-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: error
 
       - name: Measure B3-7F release module performance
         if: always() && !cancelled()

@@ -319,6 +319,8 @@
 | 20O-B3-7A | [B3-7 收口规划](20o-b3-7-closeout-plan.md) / [教程与精确入口回执](assets/20o-b3/entry-20261201-b3-7/README-A.md) / [教程与登记补齐回执](assets/20o-b3/entry-20261201-b3-7/README-A-FIX.md) | 六模块 UseDocs 草稿与双导入逐字验证、维护回归接线 | Windows 与 Linux 本机取证，macOS 与远端 CI 待运行 |
 | 20O-B3-7B | [模块登记与回滚回执](assets/20o-b3/entry-20261201-b3-7/README-B.md) | 六模块双路径、16 个导出、登记字段和回滚条件 | 六项候选保持 `planned`，升级资格待 A/C 证据和 D 复核 |
 | 20O-B3-7D | [最终矩阵与 B4 交接](assets/20o-b3/entry-20261201-b3-7/README-D.md) | 六模块证据复算、登记资格和 JSON/TOML 交接 | 受限交接，macOS 四模块性能待补证，六项候选保持 `planned` |
+| 20O-B3-7F-CLOSE | [三平台性能补证与收口](assets/20o-b3/entry-20261201-b3-7/README-F.md) | 四模块 macOS 性能并入、六模块验收复算、B4 交接 | **受限交接**。612 组、3,060 批性能通过。macOS 资源及 Windows CI 载体链接记录缺证，六项登记为 `planned` |
+| 20O-B3-7G-FINAL | [资源与载体链接补证](assets/20o-b3/entry-20261201-b3-7/README-G.md) | macOS 资源逐例采集，Windows 载体链接与 `Complete` 逐件核对 | **受限交接**。Windows 本机 28/28 通过，待收录新候选的两项 CI 原件 |
 | 20O-B4 | [B4 JSON/TOML规划](20o-b4-json-toml-plan.md) | 专用值模型、JSON/TOML解析/序列化、双路径/教程 | **规划稿（2026-11-11）**：B4未开始；与B5数值类型分开，B5-B9后置 |
 | 20O-B5 | [B5数值库规划](20o-b5-numeric-libraries-plan.md) | decimal/fractions/statistics浮点/确定性random、精度/三平台 | **规划稿（2026-11-11）**：B5未开始；复用B2底座，CSPRNG/B6-B9后置 |
 | 20O-B6 | [B6原生工具规划](20o-b6-native-tools-plan.md) | regex线性时间、gzip/zlib整块、fmt扩展与依赖锁定 | **规划稿（2026-11-11）**：B6未开始；B7-B9与流式后置 |

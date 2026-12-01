@@ -1,16 +1,22 @@
-"""Recompute the B3-7D receipts from sealed evidence without rerunning products."""
+"""Recompute the B3-7 receipts from sealed evidence without rerunning products."""
 
 import argparse
 from collections import Counter
+from contextlib import contextmanager
 from copy import deepcopy
 from functools import cache
+import gzip
 from hashlib import file_digest, sha256
 import json
+from importlib import import_module
+from io import BytesIO
 from pathlib import Path, PurePosixPath
 import re
+from shutil import copyfileobj
 from statistics import median
 import subprocess
 import sys
+import tarfile
 import tempfile
 import tomllib
 from zipfile import ZipFile
@@ -36,7 +42,16 @@ MODULES = ("time", "args", "cli", "fs", "env", "log")
 ALIASES = ("std", "stdlib")
 TARGETS = {"Windows": "x86_64-pc-windows-msvc", "Linux": "x86_64-unknown-linux-gnu",
            "macOS": "aarch64-apple-darwin"}
+PERFORMANCE_RUN = 46557998115
+PERFORMANCE_COMMIT = "8325bf2b5bef74cdfcd34f5f7797225c77c93e73"
+PERFORMANCE_JOBS = {"macOS": 142337831618, "Windows": 142337831826, "Linux": 142337831976}
+PERFORMANCE_GROUPS = {"time": 63, "args": 21, "cli": 39, "fs": 30}
 BACKENDS = ("vm", "native-o0", "native-o3")
+PERFORMANCE_BATCHES = {module: groups * 5 for module, groups in PERFORMANCE_GROUPS.items()}
+BATCH = "B3-7G-FINAL"
+CHECKOUT_BASE = "abdc8cefd2e3c89dec602e57249d291e98303ac9"
+G_LOG = "logs/g"
+G_TOOLS = (WORKFLOW, "tools/gates/b3-carrier-links.py", "tools/gates/b3-resource-tests.py")
 VERSIONS = {"generator": 28, "archive_index": "1.1", "runtime_abi": "1.20", "stdlib_interface": 1}
 EXACT = (1, 0, 0)
 SUMMARY = re.compile(r"(?m)^test result: (?:ok|FAILED)\. (\d+) passed; (\d+) failed; (\d+) ignored;")
@@ -128,6 +143,11 @@ def manifests():
         must(len(rows) == len({row["path"] for row in rows}), f"duplicate archive: {batch}")
         for expected in rows:
             name = expected["path"]
+            if name == "performance.json":
+                original = seal(blob(HEAD, f"{ENTRY}/{name}"))
+                check_seal(original, expected, f"{batch}/{name}")
+                current_files[f"{ENTRY}/{name}"] = original
+                continue
             current = file_seal(DIR / name)
             current_files[f"{ENTRY}/{name}"] = current
             actual = current
@@ -149,8 +169,7 @@ def manifests():
 def fixed_jsons():
     pinned = {}
     for name in ("source.json", "tutorials.json", "ci.json", "gates.json", "archive-manifest.json",
-                 "registry-review.json", "identity.json", "resources.json", "platforms.json",
-                 "performance.json", "b1.json", "completion.json", "archive-large-files.json",
+                 "identity.json", "resources.json", "platforms.json", "b1.json", "completion.json", "archive-large-files.json",
                  "logs/c/archive-manifest.json", "logs/c/readonly-audit.json"):
         path = f"{ENTRY}/{name}"
         fixed = seal(blob(HEAD, path))
@@ -185,8 +204,11 @@ def audit_a():
     for module, row in tutorials["cases"].items():
         fixture_dir = f"tests/fixtures/docs/{module}"
         page = blob(A, row["page"])
-        current_page = blob(HEAD, row["page"])
-        must(lf((ROOT / row["page"]).read_bytes()) == current_page, f"page working tree {module}")
+        planned_page = blob(HEAD, row["page"])
+        current_page = lf((ROOT / row["page"]).read_bytes())
+        status = "planned" if current_page == planned_page else "verified"
+        expected_page = planned_page.replace(b"\nstatus: planned\n", f"\nstatus: {status}\n".encode(), 1)
+        must(current_page == expected_page, f"page working tree {module}")
         example = blob(HEAD, f"{fixture_dir}/tutorial.xiao")
         golden = blob(HEAD, f"{fixture_dir}/tutorial.stdout")
         for version in (page, current_page):
@@ -209,7 +231,7 @@ def audit_a():
                 must(refs[field] is None, f"frozen {module}/{field} absent")
         must(refs["alias_source"] == frozen_row["alias_source"] and row["capabilities"] == frozen_row["capabilities"],
              f"frozen alias and capabilities {module}")
-        page_data[module] = {"path": row["page"], "fixture_dir": fixture_dir,
+        page_data[module] = {"path": row["page"], "fixture_dir": fixture_dir, "status": status,
                              "current_page": seal(current_page), **refs}
         for platform, result in row["platforms"].items():
             if platform == "macos":
@@ -266,14 +288,22 @@ def audit_a():
 
 def audit_b(frozen, a):
     review = record("registry-review.json")
+    historical_review = json.loads(blob(HEAD, f"{ENTRY}/registry-review.json"))
+    comparable_review = deepcopy(review)
+    for key in ("b3_7f", "b3_7g", "actual_diff"):
+        comparable_review.pop(key, None)
+    comparable_review["status_changes_applied"] = historical_review["status_changes_applied"]
+    must(comparable_review == historical_review, "B review overwritten")
     snap = review["reviewed_snapshot"]
     must(snap["commit"] == A and tree(A) == snap["tree"] and snap["product_identity"] == VERSIONS, "B snapshot")
     original = blob(A, REGISTRY)
     must(snap["registry_sha256"] in (sha(original), sha(lf(original).replace(b"\n", b"\r\n"))), "B registry digest")
-    registry = json.loads(blob(HEAD, REGISTRY))
-    must(lf((ROOT / REGISTRY).read_bytes()) == blob(HEAD, REGISTRY), "registry working tree")
+    baseline = json.loads(blob(PERFORMANCE_COMMIT, REGISTRY))
+    registry = json.loads((ROOT / REGISTRY).read_bytes())
     before = {item["id"]: item for item in json.loads(original)["modules"]}
     after = {item["id"]: item for item in registry["modules"]}
+    tutorial_statuses = {}
+    changes = []
     paths = ("code", "tests", "usedocs")
     verified = {k: 0 for k in ("modules", "import_paths", "exports", "active_intrinsic_wrappers", "pure_xiao_exports")}
     historic_paths, current_paths = Counter(), Counter()
@@ -285,8 +315,13 @@ def audit_b(frozen, a):
         first, current = before[id_], after[id_]
         plan = row["status_diff"]["conditional_upgrade"]
         must(row["import_paths"] == [f"std.{module}", id_], f"B aliases {module}")
-        must(first["status"] == current["status"] == row["status_diff"]["candidate"] == "planned", f"B status {module}")
-        must("status: planned\n" in blob(HEAD, a["pages"][module]["path"]).decode(), f"tutorial state {module}")
+        must(first["status"] == row["status_diff"]["candidate"] == "planned"
+             and current["status"] in ("planned", "verified"), f"B status {module}")
+        tutorial_status = a["pages"][module]["status"]
+        tutorial_statuses[module] = tutorial_status
+        if current["status"] == "verified":
+            changes.append({"module": id_, "field": "status", "from": "planned", "to": "verified"})
+        must(tutorial_status == current["status"], f"registry and tutorial status mismatch {module}")
         for key in paths:
             must(all((ROOT / path).exists() for path in current[key]), f"B registered paths {id_}/{key}")
             expected = first[key] + plan.get(f"{key}_add", [])
@@ -319,7 +354,16 @@ def audit_b(frozen, a):
                  "matching_tutorial_source_and_golden_pairs": len(a["pages"]),
                  "matching_b3_0e_fixture_sets": len(a["pages"])}
     must(verified == review["audit_counts"], "B count mismatch")
-    return verified | {"current_registry_path_references": dict(current_paths), "registry": seal(blob(HEAD, REGISTRY))}
+    normalized = deepcopy(registry)
+    changed_ids = {row["module"] for row in changes}
+    for row in normalized["modules"]:
+        if row["id"] in changed_ids:
+            row["status"] = "planned"
+    must(normalized == baseline, "registry changes outside six statuses")
+    must(review["actual_diff"] == changes, "registry review actual diff")
+    must(review["status_changes_applied"] is bool(changes), "registry review status change record")
+    return verified | {"current_registry_path_references": dict(current_paths), "registry": file_seal(ROOT / REGISTRY),
+                       "tutorial_statuses": tutorial_statuses, "actual_diff": changes}
 
 
 def c_modules():
@@ -525,7 +569,17 @@ def audit_b1(ci, attempts, bash):
         guard_sources[route] = (row, chunk)
     must(set(guard_sources) == set(script.ROUTES), "B1 four CI routes")
     old_guards = source["guards"]
-    new_guards = script.replay_guards(guard_sources, bash)
+    with tempfile.TemporaryDirectory(prefix="xiao-b3-7-workflow-") as directory:
+        # Replay against the workflow that produced the historical CI logs.
+        saved_root = script.ROOT
+        script.ROOT = Path(directory)
+        workflow = script.ROOT / WORKFLOW
+        workflow.parent.mkdir(parents=True)
+        workflow.write_bytes(blob(FIX, WORKFLOW))
+        try:
+            new_guards = script.replay_guards(guard_sources, bash)
+        finally:
+            script.ROOT = saved_root
     def normalized(report):
         copy = deepcopy(report)
         for case in copy["cases"]:
@@ -587,8 +641,129 @@ def sample_row(perf, packet, module, row, sample):
     return result | {"receipt": ref, "stdout_sha256": sha(stdout), "stderr_sha256": sha(stderr)}
 
 
-def audit_performance(ci, perf):
-    source = record("performance.json")
+def audit_7f_performance(root, historical, perf):
+    """Replay the release sampler on every B3-7F platform artifact."""
+    run = record("logs/f/run.json")
+    jobs = record("logs/f/jobs.json")["jobs"]
+    artifacts = {row["name"]: row for row in record("logs/f/artifacts.json")}
+    attempt = run["run_attempt"]
+    must((run["id"], attempt, run["head_sha"], run["conclusion"])
+         == (PERFORMANCE_RUN, 1, PERFORMANCE_COMMIT, "success"), "B3-7F run identity")
+    must(len(jobs) == len({row["id"] for row in jobs}) == 6
+         and all((row["run_id"], row["run_attempt"], row["head_sha"], row["conclusion"])
+                 == (PERFORMANCE_RUN, attempt, PERFORMANCE_COMMIT, "success") for row in jobs), "B3-7F jobs")
+    must(len(artifacts) == len(TARGETS), "B3-7F artifact count")
+    steps = {"Measure B3-7F release module performance", "Pack B3-7F module performance evidence",
+             "Upload B3-7F module performance evidence"}
+    sys.path.insert(0, str(ROOT / "tools/gates"))
+    try:
+        sampler = import_module("b3-module-performance")
+    finally:
+        sys.path.pop(0)
+
+    merged = json.loads(blob(PERFORMANCE_COMMIT, f"{ENTRY}/performance.json"))
+    local_baseline = record("logs/e/local-performance.json")["local"]
+    totals = {}
+    for platform, target in TARGETS.items():
+        job_id = PERFORMANCE_JOBS[platform]
+        job, = (row for row in jobs if row["id"] == job_id)
+        must(job["name"] == f"Native differential regression ({platform})"
+             and {row["name"] for row in job["steps"] if row["conclusion"] == "success"} == steps,
+             f"B3-7F job steps {platform}")
+        folder = f"b3-7f-perf-{PERFORMANCE_RUN}-{attempt}"
+        name = f"b3-7f-perf-{platform}-{PERFORMANCE_RUN}-{attempt}"
+        artifact = artifacts[name]
+        must(artifact["workflow_run"]["id"] == PERFORMANCE_RUN
+             and artifact["workflow_run"]["head_sha"] == PERFORMANCE_COMMIT
+             and artifact["expired"] is False, f"B3-7F artifact {platform}")
+        unpacked = root / {"Windows": "x-win", "Linux": "x-lin", "macOS": "x-mac"}[platform] / folder
+        measurements = unpacked / "performance"
+        bundle = root / platform / name / f"{folder}.tar.gz"
+        members = ("ci.json", "runner.exit", "performance/performance.json", "performance/identity.json")
+        remaining = {f"{folder}/{member}": (unpacked / member).read_bytes() for member in members}
+        with tarfile.open(bundle, mode="r|gz") as archive:
+            for item in archive:
+                if item.name in remaining:
+                    must(remaining.pop(item.name) == archive.extractfile(item).read(),
+                         f"B3-7F archive member {platform}/{item.name}")
+                    if not remaining:
+                        break
+        must(not remaining, f"B3-7F archive missing indexes {platform}")
+        must(json.loads((unpacked / "ci.json").read_bytes()) == {
+            "job_id": str(job_id), "platform": platform, "attempt": str(attempt),
+            "sha": PERFORMANCE_COMMIT, "job": "native-regression", "run_id": str(PERFORMANCE_RUN),
+        } and int((unpacked / "runner.exit").read_bytes()) == 0, f"B3-7F runner receipt {platform}")
+
+        report_path = measurements / "performance.json"
+        report = json.loads(report_path.read_bytes())
+        identity = json.loads((measurements / "identity.json").read_bytes())
+        invocation = json.loads((measurements / "run.json").read_bytes())
+        source = json.loads((measurements / "source-before.json").read_bytes())
+        must((source["commit"], source["tree"], source["status"]) == (PERFORMANCE_COMMIT, tree(PERFORMANCE_COMMIT), []),
+             f"B3-7F source snapshot {platform}")
+        ci_binding = {
+            "GITHUB_SHA": PERFORMANCE_COMMIT, "GITHUB_WORKFLOW_SHA": PERFORMANCE_COMMIT, "RUNNER_OS": platform,
+            "GITHUB_RUN_ID": str(PERFORMANCE_RUN), "GITHUB_RUN_ATTEMPT": str(attempt), "XIAO_B3_JOB_ID": str(job_id),
+            "GITHUB_REPOSITORY": "Programming-Language-Xiao/Xiao", "GITHUB_JOB": "native-regression",
+        }
+        must(invocation["ci"] == identity["ci"] and all(identity["ci"].get(k) == v for k, v in ci_binding.items())
+             and invocation["modules"] == list(PERFORMANCE_GROUPS) and report["target"] == target
+             and report["schema"] == 1 and report["protocol"] == historical["protocol"] and report["passed"] is True,
+             f"B3-7F protocol and identity {platform}")
+        must((measurements / "rustc.stdout.log").read_text(encoding="utf-8").splitlines().count("release: 1.96.0") == 1,
+             f"B3-7F Rust toolchain {platform}")
+        must(sampler.audit(measurements) == 0, f"B3-7F raw performance audit {platform}")
+        runtime = sampler.evidence.cargo_assets(measurements, sampler.BIN)
+        runtime_names = [path.name for path in runtime]
+        expected_names = [Path(identity["runtime"][key]["path"]).name for key in ("vm", "native")]
+        expected_names.append(identity["workers"][0]["path"])
+        must(runtime_names == expected_names, f"B3-7F Cargo release artifacts {platform}")
+        producer = {
+            "commit": PERFORMANCE_COMMIT, "run_id": PERFORMANCE_RUN, "job_id": job_id, "attempt": attempt,
+            "identity": report["identity"], "runtime": identity["runtime"],
+            "artifact": {"id": artifact["id"], "name": name,
+                         "sha256": artifact["digest"].removeprefix("sha256:"), "bytes": artifact["size_in_bytes"],
+                         "url": f'{run["html_url"]}/artifacts/{artifact["id"]}'},
+            "archive": {"path": bundle.relative_to(root).as_posix(), **file_seal(bundle)},
+            "report": {"path": report_path.relative_to(unpacked).as_posix(), **file_seal(report_path)},
+        }
+        summaries = {}
+        for module, unit in report["modules"].items():
+            original_rows = unit["rows"]
+            loads = {(case, size, backend) for case, size in perf.cases(module) for backend in BACKENDS}
+            must(len(original_rows) == len(loads) == PERFORMANCE_GROUPS[module]
+                 and {(row["case"], row["size"], row["backend"]) for row in original_rows} == loads
+                 and unit["groups"] == {"passed": len(original_rows)} and unit["status"] == "passed"
+                 and unit["batch_count"] == PERFORMANCE_BATCHES[module],
+                 f"B3-7F load matrix {platform}/{module}")
+            if platform in local_baseline:
+                local_unit = local_baseline[platform]["modules"][module]
+                local_rows = local_unit["per_group_comparison"]
+                timed_loads = {(row["case"], row["size"], row["backend"]) for row in original_rows
+                               if "median_seconds" in row}
+                must(local_baseline[platform]["target"] == target
+                     and {(row["case"], row["size"], row["backend"]) for row in local_rows} == timed_loads
+                     and local_unit["case_sources_byte_identical"] * len(BACKENDS) == len(loads)
+                     and local_unit["batch_count"] == unit["batch_count"]
+                     and local_unit["groups"] == unit["groups"], f"B3-7F local protocol {platform}/{module}")
+            for case, size in perf.cases(module):
+                load = measurements / module / f"{case}-{size}" / "workload.xiao"
+                must(load.read_bytes() == perf.workload(module, case, size)[0].encode(),
+                     f"B3-7F frozen workload {platform}/{module}/{case}/{size}")
+            summaries[module] = {key: value for key, value in unit.items() if key != "rows"}
+            if platform == "macOS":
+                previous = merged["modules"][module][platform]
+                merged["modules"][module][platform] = {"target": target, "identity": producer, **unit, "previous": previous}
+        must(set(summaries) == set(PERFORMANCE_GROUPS), f"B3-7F module set {platform}")
+        totals[platform] = {"target": target, "identity": producer,
+                            "modules": summaries,
+                            "groups": sum(row["groups"]["passed"] for row in summaries.values()),
+                            "batches": sum(row["batch_count"] for row in summaries.values())}
+    merged["b3_7f"] = {"run": run, "platforms": totals}
+    return merged
+
+
+def audit_performance(ci, perf, source):
     groups, batches, missing = 0, 0, {}
     summaries = {}
     infos = {item["name"]: item for item in record("logs/c/ci/artifacts.json")}
@@ -688,23 +863,33 @@ def audit_identity():
     must(versions == VERSIONS, "C versions")
     must(git("diff", "--name-only", FIX, C).decode().splitlines() == [f"{ENTRY}/README-A.md"], "C/CI source equivalence")
     must(not git("diff", "--name-only", C, HEAD, "--", *SCOPE), "C/D product equivalence")
-    must(not git("diff", "--name-only", "HEAD", "--", *SCOPE)
-         and not git("ls-files", "--others", "--exclude-standard", "--", *SCOPE), "scope differs from D entry")
+    added_sampler = {WORKFLOW, "core/rust/crates/xiao-driver/Cargo.toml",
+                     "core/rust/crates/xiao-driver/src/bin/b3_module_performance.rs",
+                     "core/rust/crates/xiao-driver/src/bin/b3_module_worker.c", "tools/gates/b3-module-performance.py",
+                     "tools/gates/b3-log-performance.py", "tools/gates/b3-carrier-audit.py"}
+    must(set(git("diff", "--name-only", HEAD, PERFORMANCE_COMMIT, "--", *SCOPE).decode().splitlines())
+         == added_sampler, "C and 7F product scope")
+    status_paths = {REGISTRY, *(f"docs/UseDocs/library/{module}.md" for module in MODULES)}
+    changed = (set(git("diff", "--name-only", PERFORMANCE_COMMIT, "--", *SCOPE).decode().splitlines())
+               | set(git("ls-files", "--others", "--exclude-standard", "--", *SCOPE).decode().splitlines()))
+    must(changed <= status_paths | set(G_TOOLS), "scope differs from 7G entry")
     must(tree(f"{HEAD}:stdlib") == identity["stdlib_git_tree"], "C/D stdlib tree")
     selected = identity["selected_source_identities"]
     for path, ref in selected.items():
         must(git("rev-parse", f"{C}:{path}").decode().strip() == ref["git_blob"], f"C source blob {path}")
         must(sha(blob(C, path)) == ref["canonical_sha256"], f"C source SHA-256 {path}")
-        raw = (ROOT / path).read_bytes()
+        raw = blob(HEAD, path)
         # A checkout can use either newline convention. The recorded Windows form is pinned separately.
         crlf = lf(raw).replace(b"\n", b"\r\n")
-        must(ref["windows_sha256"] in (sha(raw), sha(lf(raw)), sha(crlf))
-             and lf(raw) == lf(blob(HEAD, path)), f"C Windows checkout {path}")
+        must(ref["windows_sha256"] in (sha(raw), sha(lf(raw)), sha(crlf)), f"C Windows checkout {path}")
     must(identity["registry_sha256"] == selected[REGISTRY]["windows_sha256"], "C registry checkout identity")
-    return {"commit": HEAD, "tree": tree(HEAD), "ci_commit": FIX, "ci_tree": tree(FIX),
+    return {"commit": PERFORMANCE_COMMIT, "tree": tree(PERFORMANCE_COMMIT), "ci_commit": FIX, "ci_tree": tree(FIX),
+            "d_commit": HEAD, "d_tree": tree(HEAD),
             "c_commit": C, "c_tree": tree(C), "stdlib_tree": identity["stdlib_git_tree"],
+            "g_checkout_base": {"commit": CHECKOUT_BASE, "tree": tree(CHECKOUT_BASE)},
+            "g_worktree_tools": [{"path": path, **seal(lf((ROOT / path).read_bytes()))} for path in G_TOOLS],
             "source_files_checked": len(selected), "lock_sha256": sha(blob(HEAD, "core/rust/Cargo.lock")),
-            "workflow_sha256": sha(blob(HEAD, WORKFLOW))}
+            "workflow_sha256": sha(blob(PERFORMANCE_COMMIT, WORKFLOW)), "historical_workflow_sha256": sha(blob(HEAD, WORKFLOW))}
 
 
 def audit_first_attempts(resources, ci_summary, perf, performance):
@@ -759,7 +944,7 @@ def audit_first_attempts(resources, ci_summary, perf, performance):
             seconds.append(perf.derive(stderr, raw, timing)["seconds_per_workload"])
         first[size] = median(seconds)
     ratio = first[1024] / first[512]
-    original = record("performance.json")["modules"]["args"]["Windows"]
+    original = json.loads(blob(HEAD, f"{ENTRY}/performance.json"))["modules"]["args"]["Windows"]
     rerun = next(row["doubling_ratio"] for row in original["rows"] if
                  (row["case"], row["size"], row["backend"]) == ("argv", 1024, "vm"))
     must(ratio > 3 >= rerun, "Windows args performance first failure")
@@ -773,18 +958,108 @@ def audit_first_attempts(resources, ci_summary, perf, performance):
     return history
 
 
-def evidence_snapshot(bash):
+@contextmanager
+def carrier_tar(stream):
+    with tempfile.TemporaryFile() as expanded:
+        with gzip.GzipFile(fileobj=stream) as compressed:
+            copyfileobj(compressed, expanded)
+        expanded.seek(0)
+        with tarfile.open(fileobj=expanded, mode="r:") as packet:
+            members = {item.name.removeprefix("./"): item for item in packet.getmembers() if item.isfile()}
+            yield members, lambda name: packet.extractfile(members[name]).read()
+
+
+def gate_modules():
+    sys.path.insert(0, str(ROOT / "tools/gates"))
+    try:
+        return import_module("b3-carrier-links"), import_module("b3-resource-tests")
+    finally:
+        sys.path.pop(0)
+
+
+def audit_g_carrier(root, links):
+    manifest = record(f"{G_LOG}/carrier-archives.json")
+    ci_bundle, local_bundle = (root / manifest[name]["file"] for name in ("ci", "local"))
+    for name, path in (("ci", ci_bundle), ("local", local_bundle)):
+        check_seal(file_seal(path), manifest[name], f"7G carrier {name}")
+
+    artifact = record(f"{G_LOG}/carrier-ci-artifact.json")
+    job = record(f"{G_LOG}/carrier-ci-job.json")
+    build = "Run B3-6 carrier native entry with evidence"
+    must((artifact["id"], artifact["workflow_run"]["id"], artifact["workflow_run"]["head_sha"],
+          artifact["size_in_bytes"], artifact["digest"])
+         == (15445164750, PERFORMANCE_RUN, PERFORMANCE_COMMIT,
+             manifest["ci"]["bytes"], f"sha256:{manifest['ci']['sha256']}"), "7G old Windows artifact identity")
+    must((job["id"], job["run_id"], job["run_attempt"], job["head_sha"], job["name"], job["conclusion"])
+         == (PERFORMANCE_JOBS["Windows"], PERFORMANCE_RUN, 1, PERFORMANCE_COMMIT,
+             "Native differential regression (Windows)", "success")
+         and {build, "Upload B3-6 carrier native evidence"}
+         <= {step["name"] for step in job["steps"] if step["conclusion"] == "success"}, "7G old Windows producer")
+    rerun = record(f"{G_LOG}/old-rerun.json")
+    must((rerun["id"], rerun["run_attempt"], rerun["head_sha"], rerun["conclusion"])
+         == (PERFORMANCE_RUN, 2, PERFORMANCE_COMMIT, "cancelled"), "7G cancelled old rerun identity")
+    retry, = [j for j in record(f"{G_LOG}/old-rerun-jobs.json")["jobs"]
+              if j["name"] == job["name"]]
+    must(retry["conclusion"] == "cancelled" and retry["id"] != job["id"], "7G cancelled old Windows job")
+
+    with ZipFile(ci_bundle) as envelope:
+        inner, = envelope.namelist()
+        must(inner == f"b3-6-native-{PERFORMANCE_RUN}-1.tar.gz", "7G old Windows artifact member")
+        with carrier_tar(BytesIO(envelope.read(inner))) as (members, read):
+            ci_products = links.products(members, read)
+            missing = all(PurePosixPath(name).name not in (links.TRACE, links.INDEX) for name in members)
+        must(missing, "7G old Windows carrier trace absence differs")
+
+    proof_path = f"{G_LOG}/carrier-replay.zip"
+    proof = archive(proof_path)
+    for number, run_exit, pack_exit in ((1, 101, 127), (2, 0, 0)):
+        for step, expected in (("Run", run_exit), ("Pack", pack_exit)):
+            must(int(proof.read(f"carrier-{step}-{number}.exit")) == expected,
+                 f"7G local replay exit {step}/{number}")
+    must(b"/usr/bin/link: missing operand" in proof.read("carrier-Run-1.stderr.log"),
+         "7G local first Windows failure overwritten")
+    workflow = lf((ROOT / WORKFLOW).read_bytes()).decode()
+    for step, title in (("Run", build), ("Pack", "Pack B3-6 carrier native evidence")):
+        body = re.search(rf"(?m)^      - name: {re.escape(title)}\n(?:^        [^\n]*\n)*?^        run: \|\n"
+                         r"((?:^ {10}[^\n]*\n)+)", workflow)[1]
+        must(lf(proof.read(f"carrier-{step}-2.sh")).decode() == re.sub(r"(?m)^ {10}", "", body),
+             f"7G local replay step mismatch {step}")
+    with local_bundle.open("rb") as stream, carrier_tar(stream) as (members, read):
+        exact(read("cargo.stdout.log"), "carrier_native_matches_vm", int(read("cargo.exit")), "7G local carrier")
+        must(all(proof.read(name) == read(name) for name in (links.TRACE, links.INDEX, "cargo.exit")),
+             "7G local carrier archived trace mismatch")
+        local_products = links.link_index(links.products(members, read), read(links.TRACE))
+        must(local_products == json.loads(read(links.INDEX)), "7G local carrier index differs from original trace")
+
+    return {
+        "ci": {"status": "unverified", "run_id": PERFORMANCE_RUN, "job_id": job["id"], "attempt": 1,
+               "artifact_id": artifact["id"], "artifact": manifest["ci"], "complete": len(ci_products),
+               "link_commands": 0, "products": ci_products},
+        "local": {"status": "passed", "attempt": 2, "artifact": manifest["local"], "links": local_products},
+        "attempts": [member_record(proof_path, "carrier-Run-1.stderr.log") | {"exit": 101},
+                     member_record(proof_path, "carrier-Pack-1.stderr.log") | {"exit": 127},
+                     member_record(proof_path, "carrier-Run-2.stdout.log") | {"exit": 0},
+                     {"path": f"{ENTRY}/{G_LOG}/old-rerun.json", "run_id": PERFORMANCE_RUN,
+                      "job_id": retry["id"], "attempt": 2, "status": retry["conclusion"]}],
+    }
+
+
+def evidence_snapshot(bash, performance_root, carrier_root):
     pinned = fixed_jsons()
     files, archive_notes, archive_counts = manifests()
     source = audit_identity()
     a, frozen = audit_a()
     b = audit_b(frozen, a)
     ci, local, perf = c_modules()
+    links, resource_gate = gate_modules()
+    windows_carrier = audit_g_carrier(carrier_root, links)
     resources, retries = audit_resources(local)
     ci_summary, attempts = audit_ci(ci)
     b1 = audit_b1(ci, attempts, bash)
-    performance = audit_performance(ci, perf)
-    history = audit_first_attempts(retries, ci_summary, perf, performance)
+    historical = json.loads(blob(HEAD, f"{ENTRY}/performance.json"))
+    c_performance = audit_performance(ci, perf, historical)
+    history = audit_first_attempts(retries, ci_summary, perf, c_performance)
+    history["g_windows_carrier"] = windows_carrier["attempts"]
     completion = record("completion.json")
     resource_summary = record("resources.json")
     review = record("registry-review.json")
@@ -795,23 +1070,23 @@ def evidence_snapshot(bash):
                 "windows_tutorial_carrier_coff_complete": ci_summary["platforms"]["Windows"]["coff_complete"],
                 "windows_log_specialist_coff_complete": sum(ci_summary["platforms"]["Windows"]["log_specialists"].values())}
     must(resources == completion["resources"] and all(b1[k] == v for k, v in completion["b1"].items())
-         and performance["batches"] == completion["performance_batches"]
-         and performance["groups"] == completion["performance_groups"]["passed"]
-         and performance["missing_by_module"] == completion["unverified_performance"]
-         and performance["missing_batches"] == completion["unverified_batch_count"]
+         and c_performance["batches"] == completion["performance_batches"]
+         and c_performance["groups"] == completion["performance_groups"]["passed"]
+         and c_performance["missing_by_module"] == completion["unverified_performance"]
+         and c_performance["missing_batches"] == completion["unverified_batch_count"]
          and ci_tally == completion["ci"], "C closeout count mismatch")
     readonly = record("logs/c/readonly-audit.json")
     must(readonly["files_verified"] == archive_counts["C"] and readonly["exit"] == 0
-         and readonly["performance_batches"] == performance["batches"] and readonly["performance_groups"] == performance["groups"]
+         and readonly["performance_batches"] == c_performance["batches"] and readonly["performance_groups"] == c_performance["groups"]
          and readonly["b1_guard_cases"] == b1["guards"] and readonly["ci_jobs"] == ci_summary["successful_jobs"],
          "C readonly summary count mismatch")
     paths = (f"{ENTRY}/a-fix-logs.zip", FROZEN, PLAN, f"{DEV}/20o-b3-host-libraries-plan.md",
              f"{B36}/README-E.md", f"{B36}/README-B.md", f"{B36}/README-D.md", f"{B36}/README-FIX-A.md",
              f"{B36}/README-C.md", f"{B36}/logs/e/closeout.json", REGISTRY, WORKFLOW)
-    for path in paths:
-        fixed = seal(blob(HEAD, path))
+    for path in (*paths, f"{ENTRY}/registry-review.json"):
+        fixed = seal(blob(PERFORMANCE_COMMIT, path))
         observed = file_seal(ROOT / path)
-        if observed != fixed:
+        if path not in (PLAN, REGISTRY, WORKFLOW, f"{ENTRY}/registry-review.json") and observed != fixed:
             check_seal(seal(lf((ROOT / path).read_bytes())), fixed, path)
         pinned[path] = {"git": fixed, "checkout": observed}
     coverage = {}
@@ -823,13 +1098,39 @@ def evidence_snapshot(bash):
                                     for p in ("Windows", "Linux")))
         coverage[module] = {"common_local_cases": len(common), "ci_passed_by_name": sorted(common & ok),
                             "without_matching_ci_pass_line": sorted(common - ok)}
+    _, platform_ignored = resource_gate.resource_matrix(resource_summary, {name: {} for name in resource_gate.commands()})
+    macos_resources = {"status": "pending_ci", "target": resource_gate.TARGET, "platform_ignored": platform_ignored}
+    merged = audit_7f_performance(performance_root, historical, perf)
+    performance = deepcopy(c_performance)
+    for module, unit in merged["b3_7f"]["platforms"]["macOS"]["modules"].items():
+        count = unit["batch_count"]
+        must(count == performance["missing_by_module"].pop(module), f"C macOS gap {module}")
+        performance["platforms_by_module"][module]["macOS"] = {
+            "status": unit["status"], "groups": unit["groups"]["passed"], "batches": count,
+            "max_median_s": unit["worst_median_seconds"], "max_rss_increment_bytes": unit["maximum_resident_increment_bytes"],
+            "max_doubling_ratio": unit["maximum_doubling_ratio"],
+        }
+        performance["batches"] += count
+        performance["groups"] += unit["groups"]["passed"]
+        performance["missing_batches"] -= count
+    pinned[f"{ENTRY}/performance.json"] = {"git": seal(blob(HEAD, f"{ENTRY}/performance.json")),
+                                            "checkout": seal(dump(merged).encode())}
+    for name in ("run", "jobs", "artifacts"):
+        path = f"{ENTRY}/logs/f/{name}.json"
+        pinned[path] = {"checkout": seal(lf((ROOT / path).read_bytes()))}
+    for name in ("carrier-archives.json", "carrier-ci-artifact.json", "carrier-ci-job.json",
+                 "carrier-replay.zip", "old-rerun.json", "old-rerun-jobs.json"):
+        path = f"{ENTRY}/{G_LOG}/{name}"
+        pinned[path] = {"checkout": file_seal(ROOT / path)}
     return json.loads(dump({
-        "schema_version": 1, "batch": "B3-7D", "audit_status": "passed", "source": source, "versions": VERSIONS,
+        "schema_version": 1, "batch": BATCH, "audit_status": "passed", "source": source, "versions": VERSIONS,
         "key_files": pinned, "archive_files": files, "archive_count": archive_counts, "archive_readme_versions": archive_notes,
         "recount": {"a": a, "b": b, "resources": resources, "macos_resource_scope": coverage,
-                    "performance": performance, "ci": ci_summary, "b1": b1},
+                    "macos_resources_7g": macos_resources, "windows_carrier_7g": windows_carrier,
+                    "performance": performance, "performance_c": c_performance, "performance_7f": merged["b3_7f"],
+                    "ci": ci_summary, "b1": b1},
         "failure_history": history,
-    }))
+    })), merged
 
 
 def receipt_ref(case_id, path, status="passed", **fields):
@@ -881,12 +1182,22 @@ def restrictions(evidence):
 
 def make_closeout(evidence):
     data = evidence["recount"]
+    macos_resources = data["macos_resources_7g"]
+    windows_carrier = data["windows_carrier_7g"]
     originals = record("platforms.json")
     perf_source = record("performance.json")["modules"]
     registry = record("registry-review.json")
     retained = restrictions(evidence)
-    missing = [row["id"] for row in retained if row["id"].startswith("macos_performance_")]
-    reason = "macOS 四模块普通发布性能缺必测五批，依据 B3-7 规划 §四/§八和总规划 §B3-7，六条状态候选统一保持 planned。"
+    closed = [
+        receipt_ref(f"macos_performance_{module}", f"{ENTRY}/performance.json", "closed",
+                    module=f"stdlib.{module}", selector=f"/modules/{module}/macOS", run_id=PERFORMANCE_RUN,
+                    attempt=data["performance_7f"]["run"]["run_attempt"], job_id=PERFORMANCE_JOBS["macOS"],
+                    batches=data["performance"]["platforms_by_module"][module]["macOS"]["batches"])
+        for module in data["performance_c"]["missing_by_module"]
+        if data["performance"]["platforms_by_module"][module]["macOS"]["status"] == "passed"
+    ]
+    registry_diff = evidence["recount"]["b"]["actual_diff"]
+    applied = {row["module"]: "verified" for row in registry_diff}
     matrix = []
     decision_rows = []
     for module, candidate in zip(MODULES, registry["modules"], strict=True):
@@ -901,10 +1212,14 @@ def make_closeout(evidence):
                     selector=f"/platforms/{platform}/{module}/cases"))
             else:
                 scope = data["macos_resource_scope"][module]
-                evidence_rows.append(receipt_ref(f"{module}.resources.{platform}", f"{ENTRY}/{p['log']}", "partial",
+                resource_status = "partial" if scope["without_matching_ci_pass_line"] else "passed"
+                evidence_rows.append(receipt_ref(f"{module}.resources.{platform}", f"{ENTRY}/{p['log']}", resource_status,
                     platform=platform, target=target, run_id=p["run_id"], job_id=p["origin_job_id"], attempt=p["origin_attempt"],
                     count=len(scope["ci_passed_by_name"]), requested_count=scope["common_local_cases"],
-                    missing_exact_names=scope["without_matching_ci_pass_line"]))
+                    missing_exact_names=scope["without_matching_ci_pass_line"],
+                    supplement_status=macos_resources["status"],
+                    platform_ignored={name: item["reason"] for name, item in macos_resources["platform_ignored"].items()
+                                      if item["module"] == module}))
             binding = {"platform": platform, "target": target, "run_id": p["run_id"],
                        "job_id": p["origin_job_id"], "attempt": p["origin_attempt"]}
             tutorial = p["tutorials"][module]
@@ -936,6 +1251,9 @@ def make_closeout(evidence):
                 bound = perf_source[module][platform].get("identity", {})
                 raw = bound.get("bundle") or bound.get("artifact", {}).get("path")
                 perf_binding = {k: bound[k] for k in ("run_id", "job_id", "attempt") if isinstance(bound.get(k), int)}
+                if bound.get("run_id") == PERFORMANCE_RUN:
+                    perf_binding["artifact_url"] = bound["artifact"]["url"]
+                    perf_binding["artifact_sha256"] = bound["artifact"]["sha256"]
                 count = (performance["batches"] // len(BACKENDS) if performance["status"] == "passed" else 0)
                 evidence_rows.append(receipt_ref(f"{module}.performance.{platform}.{backend}", f"{ENTRY}/performance.json",
                     performance["status"], platform=platform, target=target, backend=backend, count=count,
@@ -945,36 +1263,67 @@ def make_closeout(evidence):
         tutorial_count = len(w["tutorials"][module]["native"]["artifacts"])
         carrier_count = sum(k.startswith(f"{module}-") for k in w["carrier_products"])
         log_extra = sum(data["ci"]["platforms"]["Windows"]["log_specialists"].values()) if module == "log" else 0
+        carrier_ci = windows_carrier["ci"]
+        carrier_local = windows_carrier["local"]["links"]["products"]
         coff = receipt_ref(f"{module}.coff.Windows", f"{ENTRY}/platforms.json", "partial", platform="Windows",
                     target=TARGETS["Windows"], run_id=w["run_id"], job_id=w["origin_job_id"], attempt=w["origin_attempt"],
                     tutorial_complete=tutorial_count, carrier_complete=carrier_count, specialist_complete=log_extra,
-                    verification="complete", carrier_ci_link_command="unverified",
-                    local_carrier_link_trace=f"{ENTRY}/logs/c/windows-carrier-native.zip",
-                    local_carrier_link_trace_member="native-trace-1/clang.log",
+                    verification="complete", carrier_ci_link_command=carrier_ci["status"],
+                    carrier_ci_last_observed={key: carrier_ci[key] for key in ("run_id", "job_id", "attempt", "artifact_id")},
+                    carrier_ci_link_count=carrier_ci["link_commands"],
+                    local_carrier_link_count=sum(key.startswith(f"{module}-") for key in carrier_local),
+                    local_carrier_link_trace=f"{ENTRY}/{G_LOG}/carrier-replay.zip",
+                    local_carrier_link_trace_member="clang.log",
                     product_map_sha256=[item["map"]["sha256"] for key, item in w["carrier_products"].items()
                                         if key.startswith(f"{module}-")])
         evidence_rows.append(coff)
         rids = [row["id"] for row in retained if canonical in row["modules"]]
-        decision_rows.append({"module": canonical, "from": "planned", "candidate": "verified", "applied": "planned",
-                              "eligible": False, "reason": reason, "blocking_restrictions": missing,
+        missing_cases = [case["case_id"] for case in evidence_rows if case["status"] != "passed"]
+        eligible = not missing_cases
+        registry_status = applied.get(canonical, "planned")
+        decision_rows.append({"module": canonical, "from": "planned", "candidate": "verified",
+                              "applied": registry_status, "eligible": eligible, "missing_required_cases": missing_cases,
                               "rollback_conditions": candidate["rollback_conditions"]})
-        matrix.append({"module": canonical, "status": "restricted", "registry_status": "planned",
-                       "restrictions": rids, "cases": evidence_rows})
+        matrix.append({"module": canonical, "status": "verified" if eligible else "restricted",
+                       "registry_status": registry_status, "restrictions": rids, "cases": evidence_rows})
+    evidence_complete = all(row["eligible"] for row in decision_rows)
+    applied_all = len(applied) == len(MODULES)
+    must(not applied or (applied_all and evidence_complete), "registry upgrade without complete evidence")
+    closeout_ready = evidence_complete and applied_all
+    if not evidence_complete:
+        reason = "macOS 资源逐例通过行和 Windows CI 载体逐件链接命令仍缺证。"
+    elif applied_all:
+        reason = "六模块必测齐备，六项状态差分已应用。"
+    else:
+        reason = "UseDocs 门禁要求正式教程与 registry 状态同步，本批限定教程文件原样交付。"
     return {
-        "schema_version": 1, "batch": "B3-7D", "status": "restricted", "b3_internal_closeout_ready": False,
+        "schema_version": 1, "batch": BATCH, "status": "passed" if closeout_ready else "restricted",
+        "b3_internal_closeout_ready": closeout_ready,
         "source": evidence["source"], "versions": VERSIONS, "evidence_path": f"{ENTRY}/evidence.json",
         "doc_gates_path": f"{ENTRY}/doc-gates.json", "self_negative_path": f"{ENTRY}/self-negative-result.json",
         "registry": {"path": REGISTRY, "review_path": f"{ENTRY}/registry-review.json",
-            "decision_owner": "调度中枢", "authorized_when_complete": True, "authorization_condition_met": False,
-            "status_changes_applied": False, "actual_diff": [], "reason": reason, "modules": decision_rows,
+            "decision_owner": "调度中枢", "authorized_when_complete": True, "authorization_condition_met": evidence_complete,
+            "status_changes_applied": applied_all, "actual_diff": registry_diff,
+            "reason": reason, "modules": decision_rows,
             "rollback_conditions": registry["rollback"]["conditions"]},
-        "matrix": matrix, "restrictions": retained, "performance_totals": {
+        "matrix": matrix, "restrictions": retained, "closed_restrictions": closed, "performance_totals": {
             "passed_groups": data["performance"]["groups"], "verified_batches": data["performance"]["batches"],
             "missing_batches": data["performance"]["missing_batches"]},
-        "ci": data["ci"], "b1": data["b1"], "failure_history": evidence["failure_history"],
+        "ci": data["ci"], "performance_ci": data["performance_7f"]["run"],
+        "supplement": {
+            "macos_resources": macos_resources,
+            "windows_carrier": {
+                "ci": {key: value for key, value in windows_carrier["ci"].items() if key != "products"},
+                "local": {"status": windows_carrier["local"]["status"], "attempt": windows_carrier["local"]["attempt"],
+                          "complete": windows_carrier["local"]["links"]["complete"],
+                          "link_commands": len(windows_carrier["local"]["links"]["products"]),
+                          "archive_path": f"{ENTRY}/{G_LOG}/carrier-archives.json",
+                          "trace_path": f"{ENTRY}/{G_LOG}/carrier-replay.zip"}},
+        },
+        "b1": data["b1"], "failure_history": evidence["failure_history"],
         "evidence_scope": {
             "ci_coff": "产品 COFF Complete 由原件与逐项摘要复核。CI 载体的独立链接命令未封存，本机回放有独立命令。",
-            "ci_macos_resources": "资源专测显式列表来自 Windows/Linux。macOS 以实际 CI 测试命中、教程和载体作为各自范围的证据。",
+            "ci_macos_resources": "macOS 仍采用历史 CI 中逐例通过的交集。本批新增资源专测采集入口，等待候选的实际 macOS 作业与原件。",
             "ci_args_argv0": "原生 program= 首行由执行回执中的实际启动路径独立派生，余下字节使用冻结黄金。",
             "historical_f10": "历史报告绑定原产品、工具和作业，当前 F10 关闭。",
             "b4": "交接提供既有契约与待补证前置，B4 开工由中枢裁定。",
@@ -1096,7 +1445,7 @@ def make_handoff(closeout):
             # Keep each case's stable reference and observed producer. The matrix carries detailed evidence.
             keys = ("case_id", "platform", "target", "backend", "optimization", "status", "path",
                     "archive_member", "sha256", "run_id", "job_id", "attempt", "raw_path", "index_path",
-                    "selector", "selectors")
+                    "selector", "selectors", "artifact_url", "artifact_sha256")
             cases.append({k: case[k] for k in keys if k in case})
         limits = handoff_limits(module, row)
         notes = [f"{k} = {v}" for k, v in row["limits"].items() if k in ("units", "output_budget")]
@@ -1132,15 +1481,43 @@ def handoff_toml(handoff):
     return text
 
 
-def build_documents(evidence):
+def registry_g_review(evidence, closeout):
+    review = record("registry-review.json")
+    decision = closeout["registry"]
+    return {
+        "batch": BATCH, "decision_owner": decision["decision_owner"],
+        "authorized_when_complete": decision["authorized_when_complete"],
+        "authorization_condition_met": decision["authorization_condition_met"],
+        "decision": decision["reason"], "modules": decision["modules"],
+        "rollback_conditions": decision["rollback_conditions"], "rollback_actions": review["rollback"]["actions"],
+        "actual_diff": decision["actual_diff"], "reviewed_registry": evidence["recount"]["b"]["registry"],
+        "closeout_path": f"{ENTRY}/closeout.json", "usedocs_gate": review["b3_7f"]["usedocs_gate"]
+        | {"verified_pages": sum(status == "verified" for status in evidence["recount"]["b"]["tutorial_statuses"].values())},
+    }
+
+
+def build_documents(evidence, *, build=False):
     closeout = make_closeout(evidence)
+    path = f"{ENTRY}/registry-review.json"
+    review = record("registry-review.json")
+    expected_review = registry_g_review(evidence, closeout)
+    if build and review.get("b3_7g") != expected_review:
+        review["b3_7g"] = expected_review
+        raw = dump(review).encode()
+        (ROOT / path).write_bytes(raw)
+        file_seal.cache_clear()
+        evidence["key_files"][path]["checkout"] = seal(raw)
+        closeout = make_closeout(evidence)
+    else:
+        must(review.get("b3_7g") == expected_review, "B3-7G registry review decision")
     return {"evidence.json": evidence, "closeout.json": closeout, "b4-handoff.json": make_handoff(closeout)}
 
 
 def write_documents(path, docs):
+    handoff = handoff_toml(docs["b4-handoff.json"])
     for file, value in docs.items():
         (path / file).write_text(dump(value), encoding="utf-8", newline="\n")
-    (path / "b4-handoff.toml").write_text(handoff_toml(docs["b4-handoff.json"]), encoding="utf-8", newline="\n")
+    (path / "b4-handoff.toml").write_text(handoff, encoding="utf-8", newline="\n")
 
 
 def read_documents(path):
@@ -1159,20 +1536,44 @@ def verify_documents(expected, candidate_path):
     must(evidence["recount"]["performance"] == sealed["recount"]["performance"]
          and closeout["performance_totals"] == matrix["performance_totals"], "performance count mismatch")
     must(evidence["recount"]["b1"] == sealed["recount"]["b1"], "B1 guard count or identity mismatch")
+    must(evidence["recount"]["macos_resources_7g"] == sealed["recount"]["macos_resources_7g"]
+         and closeout["supplement"]["macos_resources"] == matrix["supplement"]["macos_resources"],
+         "macOS resource CI evidence mismatch")
+    must(evidence["recount"]["windows_carrier_7g"] == sealed["recount"]["windows_carrier_7g"]
+         and closeout["supplement"]["windows_carrier"] == matrix["supplement"]["windows_carrier"],
+         "Windows carrier CI link evidence mismatch")
     must(evidence["failure_history"] == sealed["failure_history"] and closeout["failure_history"] == matrix["failure_history"],
          "historical first failure overwritten")
     must(all(r["status"] in ("restricted", "unverified") for r in closeout["restrictions"]),
          "restricted item marked passed")
     must(closeout["restrictions"] == matrix["restrictions"], "restriction missing or altered")
+    closed = closeout["closed_restrictions"]
+    expected_closed = {row["case_id"]: row for row in matrix["closed_restrictions"]}
+    for row in closed:
+        must(row == expected_closed.get(row["case_id"]), "restriction closed without evidence")
+        module = row["module"].removeprefix("stdlib.")
+        receipt = evidence["recount"]["performance"]["platforms_by_module"].get(module, {}).get("macOS", {})
+        must(receipt.get("status") == "passed" and receipt.get("batches") == row["batches"],
+             "restriction closed without evidence")
+    must(closed == matrix["closed_restrictions"], "restriction closure mismatch")
     registry = closeout["registry"]
     if registry["status_changes_applied"] or any(row["applied"] == "verified" for row in registry["modules"]):
-        must(registry["authorized_when_complete"] and registry["authorization_condition_met"]
-             and not sealed["recount"]["performance"]["missing_batches"], "registry upgrade without authorization")
+        must(registry["authorized_when_complete"] and matrix["registry"]["authorized_when_complete"],
+             "registry upgrade without authorization")
+        must(all(row["applied"] == "verified" for row in registry["modules"])
+             and all(row["eligible"] for row in registry["modules"])
+             and matrix["registry"]["authorization_condition_met"] and registry["authorization_condition_met"],
+             "registry upgrade without complete evidence")
     must(registry == matrix["registry"], "registry candidate decision mismatch")
-    must(closeout["status"] == "restricted" and not closeout["b3_internal_closeout_ready"], "closeout status mismatch")
+    ready = registry["status_changes_applied"] and registry["authorization_condition_met"]
+    must(closeout["b3_internal_closeout_ready"] == ready
+         and closeout["status"] == ("passed" if ready else "restricted"), "closeout status mismatch")
     must(len(closeout["matrix"]) == len(MODULES), "matrix module count")
     for module, row, ref in zip(MODULES, closeout["matrix"], matrix["matrix"], strict=True):
         must(row["module"] == ref["module"], "matrix module identity")
+        decision = next(item for item in registry["modules"] if item["module"] == row["module"])
+        must(row["registry_status"] == decision["applied"]
+             and (row["status"] == "verified") == decision["eligible"], "module registry status mismatch")
         for stage in ("tutorial", "carrier", "performance"):
             cases = [c for c in row["cases"] if c["case_id"].startswith(f"{module}.{stage}.")]
             must({c["platform"] for c in cases} == set(TARGETS), f"missing platform {module}/{stage}")
@@ -1198,7 +1599,8 @@ def verify_documents(expected, candidate_path):
                     "evidence": {"case_id", "status", "path", "sha256"},
                     "restrictions": {"id", "scope", "observation", "missing", "owner", "decision", "attempts",
                                      "evidence_paths", "replay_command"}}[field]
-            must(module[field] and all(keys <= row.keys() for row in module[field]), "B4 handoff field missing")
+            must((field == "restrictions" or module[field]) and all(keys <= row.keys() for row in module[field]),
+                 "B4 handoff field missing")
     must(tomllib.loads((candidate_path / "b4-handoff.toml").read_text(encoding="utf-8")) == handoff,
          "B4 JSON and TOML disagree")
     must(handoff == bridge, "B4 handoff differs from evidence and matrix")
@@ -1214,14 +1616,26 @@ def self_test(expected):
             closeout["performance_totals"]["verified_batches"] -= 1
         elif case_id == "missing_platform_declared_complete":
             first[:] = [row for row in first if row.get("platform") != "macOS"]
-            closeout["matrix"][0]["status"] = "passed"
         elif case_id == "restricted_marked_passed":
             closeout["restrictions"][0]["status"] = "passed"
-        elif case_id == "unauthorized_registry_upgrade":
+        elif case_id == "restricted_closed_evidence_missing":
+            row = closeout["closed_restrictions"][0]
+            del row["path"], row["sha256"]
+        elif case_id in ("unauthorized_registry_upgrade", "registry_upgrade_evidence_missing"):
             registry = closeout["registry"]
-            registry["authorized_when_complete"] = False
+            registry["authorized_when_complete"] = case_id != "unauthorized_registry_upgrade"
+            registry["authorization_condition_met"] = True
             registry["status_changes_applied"] = True
-            registry["modules"][0]["applied"] = "verified"
+            registry["actual_diff"] = []
+            for module in registry["modules"]:
+                module["applied"] = "verified"
+                module["eligible"] = True
+                module["missing_required_cases"] = []
+                registry["actual_diff"].append(
+                    {"module": module["module"], "field": "status", "from": "planned", "to": "verified"})
+            for row in closeout["matrix"]:
+                row.update(status="verified", registry_status="verified")
+            closeout.update(status="passed", b3_internal_closeout_ready=True)
         elif case_id == "handoff_field_missing":
             handoff["modules"][0]["limits"][0].pop("scope")
         elif case_id == "evidence_digest_mismatch":
@@ -1240,13 +1654,19 @@ def self_test(expected):
             evidence["recount"]["a"]["pages"]["time"]["golden"]["sha256"] = "0" * 64
         elif case_id == "b1_guard_missing":
             evidence["recount"]["b1"]["guards"] -= 1
+        elif case_id == "macos_resource_claimed_without_ci":
+            closeout["supplement"]["macos_resources"]["status"] = "passed"
+        elif case_id == "local_carrier_claimed_as_ci":
+            closeout["supplement"]["windows_carrier"]["ci"]["link_commands"] = 28
 
     commands = {
         "actual": "",
         "count_missing_one": "performance count mismatch",
         "missing_platform_declared_complete": "missing platform",
         "restricted_marked_passed": "restricted item marked passed",
+        "restricted_closed_evidence_missing": "restriction closed without evidence",
         "unauthorized_registry_upgrade": "registry upgrade without authorization",
+        "registry_upgrade_evidence_missing": "registry upgrade without complete evidence",
         "handoff_field_missing": "B4 handoff field missing",
         "evidence_digest_mismatch": "evidence digest mismatch",
         "ci_attempt_missing": "CI attempt identity missing",
@@ -1255,6 +1675,8 @@ def self_test(expected):
         "coff_map_mismatch": "COFF map digest mismatch",
         "frozen_golden_mismatch": "frozen tutorial golden mismatch",
         "b1_guard_missing": "B1 guard count or identity mismatch",
+        "macos_resource_claimed_without_ci": "macOS resource CI evidence mismatch",
+        "local_carrier_claimed_as_ci": "Windows carrier CI link evidence mismatch",
     }
     files = (*DOCUMENTS, "b4-handoff.toml")
 
@@ -1285,37 +1707,37 @@ def self_test(expected):
                             "expected_reason": reason, "stderr": stderr, "stdout": proc.stdout.decode("utf-8").strip(),
                             "matched": passed, "before": before, "after": after})
     unchanged = original == fingerprint(DIR)
-    return {"schema_version": 1, "batch": "B3-7D", "exit": int(not unchanged or not all(r["matched"] for r in results)),
+    return {"schema_version": 1, "batch": BATCH, "exit": int(not unchanged or not all(r["matched"] for r in results)),
             "expected_rejections": len(commands) - 1, "observed_rejections": sum(r["exit"] == 1 for r in results),
             "delivered_inputs_unchanged": unchanged, "cases": results}
 
 
 def gate_report():
+    path = f"{G_LOG}/gates.zip"
+    packet = archive(path)
     commands = {}
-    expected = {"workspace", "clippy", "fmt", "docs", "layout", "usedocs", "coverage", "diff-check", "archive-diff-check"}
-    for folder in sorted((DIR / "logs/d").iterdir()):
-        records = []
-        if folder.name not in expected | {"build", "self-test"} or not folder.is_dir():
-            continue
-        for path in sorted(folder.glob("attempt-*/command.json"), key=lambda p: int(p.parent.name.split("-")[-1])):
-            receipt = json.loads(path.read_bytes())
-            output = {key: {"path": path.with_name(f"{key}.log").relative_to(ROOT).as_posix(),
-                            **file_seal(path.with_name(f"{key}.log"))} for key in ("stdout", "stderr")}
-            records.append(receipt | output | {"record": path.relative_to(ROOT).as_posix(),
-                                              "record_sha256": file_seal(path)["sha256"], "attempt": path.parent.name})
-        if records:
-            commands[folder.name] = records
-    pending = sorted(expected - commands.keys())
-    workspace = ROOT / commands["workspace"][-1]["stdout"]["path"]
-    data = counts(workspace.read_text(encoding="utf-8"))
+    required = ("workspace", "clippy", "fmt", "docs", "layout", "coverage", "usedocs", "diff-check", "actionlint")
+    for gate in required:
+        attempts = sorted({name.split("/")[1] for name in packet.namelist()
+                           if name.startswith(f"{gate}/") and name.endswith("/command.json")},
+                          key=lambda attempt: int(attempt.removeprefix("attempt-")))
+        must(attempts, f"missing B3-7G gate {gate}")
+        commands[gate] = []
+        for attempt in attempts:
+            prefix = f"{gate}/{attempt}"
+            member = f"{prefix}/command.json"
+            receipt = json.loads(packet.read(member))
+            streams = {name: member_record(path, f"{prefix}/{name}.log") for name in ("stdout", "stderr")}
+            commands[gate].append(receipt | streams | {"attempt": attempt, "receipt": member_record(path, member)})
+    workspace = commands["workspace"][-1]["stdout"]["archive_member"]
+    data = counts(packet.read(workspace).decode("utf-8"))
     must(data, "workspace Cargo count missing")
-    final = {k: v[-1]["exit"] for k, v in commands.items()}
-    status = "pending" if pending else "failed" if any(final.values()) else "passed"
-    return {"schema_version": 1, "batch": "B3-7D", "source_commit": HEAD, "source_tree": tree(HEAD),
-            "status": status, "pending": pending,
+    exits = {gate: attempts[-1]["exit"] for gate, attempts in commands.items()}
+    return {"schema_version": 1, "batch": BATCH, "source_commit": CHECKOUT_BASE, "source_tree": tree(CHECKOUT_BASE),
+            "status": "failed" if any(exits.values()) else "passed",
             "workspace": {"groups": len(data), "passed": sum(x[0] for x in data),
                           "failed": sum(x[1] for x in data), "ignored": sum(x[2] for x in data)},
-            "final_exit_codes": final, "commands": commands}
+            "final_exit_codes": exits, "commands": commands}
 
 
 def main():
@@ -1327,6 +1749,10 @@ def main():
     mode.add_argument("--write-gates", action="store_true")
     mode.add_argument("--check-copy", type=Path, nargs=2, help=argparse.SUPPRESS)
     parser.add_argument("--bash", default="D:/msys64/usr/bin/bash.exe")
+    parser.add_argument("--performance-root", type=Path,
+                        default=Path(tempfile.gettempdir()) / "perf7f", help="三平台 B3-7F artifact 根目录")
+    parser.add_argument("--carrier-root", type=Path, default=Path("D:/tmp/xiao-b3-7g"),
+                        help="B3-7G 比对用 Windows CI 与本机载体原件目录")
     args = parser.parse_args()
     if args.check_copy:
         reference, variant = args.check_copy
@@ -1338,7 +1764,12 @@ def main():
         (DIR / "doc-gates.json").write_text(dump(report), encoding="utf-8", newline="\n")
         print(dump({"gate_exit_codes": report["final_exit_codes"], "workspace": report["workspace"]}).strip())
         return int(report["status"] == "failed")
-    expected = build_documents(evidence_snapshot(args.bash))
+    evidence, performance = evidence_snapshot(args.bash, args.performance_root.resolve(), args.carrier_root.resolve())
+    performance_path = DIR / "performance.json"
+    if args.build:
+        performance_path.write_text(dump(performance), encoding="utf-8", newline="\n")
+    must(performance_path.read_bytes() == dump(performance).encode(), "performance index differs from artifact recount")
+    expected = build_documents(evidence, build=args.build)
     if args.build:
         write_documents(DIR, expected)
     verify_documents(expected, DIR)
@@ -1349,11 +1780,14 @@ def main():
         return result["exit"]
     if args.verify:
         doc = record("doc-gates.json")
-        must(doc == gate_report() and doc["status"] == "passed", "D gate report mismatch")
+        must(doc == gate_report() and doc["status"] == "passed", "B3-7G gate report mismatch")
         negatives = record("self-negative-result.json")
         must(negatives["exit"] == 0 and negatives["observed_rejections"] == negatives["expected_rejections"]
-             and negatives["observed_rejections"] >= 8
-             and all(r["matched"] and r["before"] == r["after"] for r in negatives["cases"]), "D self-negative report mismatch")
+             and negatives["batch"] == BATCH and negatives["delivered_inputs_unchanged"]
+             and {"restricted_closed_evidence_missing", "unauthorized_registry_upgrade",
+                  "registry_upgrade_evidence_missing", "macos_resource_claimed_without_ci", "local_carrier_claimed_as_ci"} <= {
+                 row["case"] for row in negatives["cases"] if row["exit"] == 1}
+             and all(r["matched"] and r["before"] == r["after"] for r in negatives["cases"]), "B3-7G self-negative report mismatch")
     summary = expected["closeout.json"]
     print(dump({"status": summary["status"], "performance": summary["performance_totals"],
                 "registry_applied": summary["registry"]["status_changes_applied"],

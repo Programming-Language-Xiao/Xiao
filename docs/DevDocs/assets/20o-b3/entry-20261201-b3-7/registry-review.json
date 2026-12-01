@@ -994,5 +994,230 @@
         "授权、UTC 记录、stdout 刷新、已写前缀、错误、配额、操作期限或性能任一失配，或教程/登记中的并发范围超出实际证据。"
       ]
     }
-  ]
+  ],
+  "actual_diff": [],
+  "b3_7f": {
+    "batch": "B3-7F-CLOSE",
+    "decision_owner": "调度中枢",
+    "authorized_when_complete": true,
+    "authorization_condition_met": false,
+    "decision": "macOS 资源逐例通过行和 Windows CI 载体逐件链接命令仍缺证。",
+    "modules": [
+      {
+        "module": "stdlib.time",
+        "from": "planned",
+        "candidate": "verified",
+        "applied": "planned",
+        "eligible": false,
+        "missing_required_cases": [
+          "time.resources.macOS",
+          "time.coff.Windows"
+        ],
+        "rollback_conditions": [
+          "UTC、单调钟或精度、格式化域、能力、错误与取消顺序、等待预算、清理或冻结黄金任一失配。"
+        ]
+      },
+      {
+        "module": "stdlib.args",
+        "from": "planned",
+        "candidate": "verified",
+        "applied": "planned",
+        "eligible": false,
+        "missing_required_cases": [
+          "args.resources.macOS",
+          "args.coff.Windows"
+        ],
+        "rollback_conditions": [
+          "程序名或 argv 预期与实际启动路径错绑，二次拆分引号、有损解码、空参数丢失、快照隔离、能力、错误或限额失配。"
+        ]
+      },
+      {
+        "module": "stdlib.cli",
+        "from": "planned",
+        "candidate": "verified",
+        "applied": "planned",
+        "eligible": false,
+        "missing_required_cases": [
+          "cli.resources.macOS",
+          "cli.coff.Windows"
+        ],
+        "rollback_conditions": [
+          "返回形状、分组、顺序、保留值、容器归属或限额失配，或分组函数引入宿主能力或新增 intrinsic 依赖。"
+        ]
+      },
+      {
+        "module": "stdlib.fs",
+        "from": "planned",
+        "candidate": "verified",
+        "applied": "planned",
+        "eligible": false,
+        "missing_required_cases": [
+          "fs.resources.macOS",
+          "fs.coff.Windows"
+        ],
+        "rollback_conditions": [
+          "覆盖或排他语义、符号链接、权限、原子性、暂存清理、错误或边界预算失配，或教程与登记声称提供未交付的受限文件系统模式。"
+        ]
+      },
+      {
+        "module": "stdlib.env",
+        "from": "planned",
+        "candidate": "verified",
+        "applied": "planned",
+        "eligible": false,
+        "missing_required_cases": [
+          "env.resources.macOS",
+          "env.coff.Windows"
+        ],
+        "rollback_conditions": [
+          "权限、空值与缺失、快照或宿主隔离、可见性、严格编码、配额、提交前控制任一失配，或对外声明越过已裁定的能力预检范围。"
+        ]
+      },
+      {
+        "module": "stdlib.log",
+        "from": "planned",
+        "candidate": "verified",
+        "applied": "planned",
+        "eligible": false,
+        "missing_required_cases": [
+          "log.resources.macOS",
+          "log.coff.Windows"
+        ],
+        "rollback_conditions": [
+          "授权、UTC 记录、stdout 刷新、已写前缀、错误、配额、操作期限或性能任一失配，或教程/登记中的并发范围超出实际证据。"
+        ]
+      }
+    ],
+    "rollback_conditions": [
+      "任一已冻结必测失败、缺证或不可验证，包括教程/黄金失配、精确入口零或多命中、缺平台/档位、产品产物验证不完整。",
+      "当前候选与证据的版本、提交/tree、工具链、夹具、Runtime、产物或同次链接 map 摘要错绑。",
+      "登记状态与教程 front matter 错配，核对入口不可达，状态候选的既有门禁失败，或出现模块专项撤回条件。"
+    ],
+    "reviewed_registry": {
+      "bytes": 82992,
+      "sha256": "51765d470668c5a75d97ffa706607e82a2171deb8c911ee7d0674494948de44d"
+    },
+    "closeout_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/closeout.json",
+    "usedocs_gate": {
+      "code": "A0-DOCS-002",
+      "checker": "tools/repo-check/src/docs.ts",
+      "requirement": "登记为 verified 的模块至少对应一个 verified UseDocs 页面。",
+      "verified_pages": 0
+    }
+  },
+  "b3_7g": {
+    "batch": "B3-7G-FINAL",
+    "decision_owner": "调度中枢",
+    "authorized_when_complete": true,
+    "authorization_condition_met": false,
+    "decision": "macOS 资源逐例通过行和 Windows CI 载体逐件链接命令仍缺证。",
+    "modules": [
+      {
+        "module": "stdlib.time",
+        "from": "planned",
+        "candidate": "verified",
+        "applied": "planned",
+        "eligible": false,
+        "missing_required_cases": [
+          "time.resources.macOS",
+          "time.coff.Windows"
+        ],
+        "rollback_conditions": [
+          "UTC、单调钟或精度、格式化域、能力、错误与取消顺序、等待预算、清理或冻结黄金任一失配。"
+        ]
+      },
+      {
+        "module": "stdlib.args",
+        "from": "planned",
+        "candidate": "verified",
+        "applied": "planned",
+        "eligible": false,
+        "missing_required_cases": [
+          "args.resources.macOS",
+          "args.coff.Windows"
+        ],
+        "rollback_conditions": [
+          "程序名或 argv 预期与实际启动路径错绑，二次拆分引号、有损解码、空参数丢失、快照隔离、能力、错误或限额失配。"
+        ]
+      },
+      {
+        "module": "stdlib.cli",
+        "from": "planned",
+        "candidate": "verified",
+        "applied": "planned",
+        "eligible": false,
+        "missing_required_cases": [
+          "cli.resources.macOS",
+          "cli.coff.Windows"
+        ],
+        "rollback_conditions": [
+          "返回形状、分组、顺序、保留值、容器归属或限额失配，或分组函数引入宿主能力或新增 intrinsic 依赖。"
+        ]
+      },
+      {
+        "module": "stdlib.fs",
+        "from": "planned",
+        "candidate": "verified",
+        "applied": "planned",
+        "eligible": false,
+        "missing_required_cases": [
+          "fs.resources.macOS",
+          "fs.coff.Windows"
+        ],
+        "rollback_conditions": [
+          "覆盖或排他语义、符号链接、权限、原子性、暂存清理、错误或边界预算失配，或教程与登记声称提供未交付的受限文件系统模式。"
+        ]
+      },
+      {
+        "module": "stdlib.env",
+        "from": "planned",
+        "candidate": "verified",
+        "applied": "planned",
+        "eligible": false,
+        "missing_required_cases": [
+          "env.resources.macOS",
+          "env.coff.Windows"
+        ],
+        "rollback_conditions": [
+          "权限、空值与缺失、快照或宿主隔离、可见性、严格编码、配额、提交前控制任一失配，或对外声明越过已裁定的能力预检范围。"
+        ]
+      },
+      {
+        "module": "stdlib.log",
+        "from": "planned",
+        "candidate": "verified",
+        "applied": "planned",
+        "eligible": false,
+        "missing_required_cases": [
+          "log.resources.macOS",
+          "log.coff.Windows"
+        ],
+        "rollback_conditions": [
+          "授权、UTC 记录、stdout 刷新、已写前缀、错误、配额、操作期限或性能任一失配，或教程/登记中的并发范围超出实际证据。"
+        ]
+      }
+    ],
+    "rollback_conditions": [
+      "任一已冻结必测失败、缺证或不可验证，包括教程/黄金失配、精确入口零或多命中、缺平台/档位、产品产物验证不完整。",
+      "当前候选与证据的版本、提交/tree、工具链、夹具、Runtime、产物或同次链接 map 摘要错绑。",
+      "登记状态与教程 front matter 错配，核对入口不可达，状态候选的既有门禁失败，或出现模块专项撤回条件。"
+    ],
+    "rollback_actions": [
+      "撤回本轮状态差分。若后续已应用状态候选，逐模块把已改字段恢复至 reviewed_snapshot 的 planned 快照，包括 registry 与教程 front matter 中本轮改动的状态、stage 和登记路径。",
+      "若任一冻结必测缺项或不可验证，按计划第八节以六模块 planned 快照交付受限回执，保留已取得原件、实际阻塞、首败、复跑命令和归属。",
+      "由原所有者补齐产品或证据后，用新的固定身份复验受影响行，再由 D 核对资格与同一状态候选的门禁。"
+    ],
+    "actual_diff": [],
+    "reviewed_registry": {
+      "bytes": 82992,
+      "sha256": "51765d470668c5a75d97ffa706607e82a2171deb8c911ee7d0674494948de44d"
+    },
+    "closeout_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/closeout.json",
+    "usedocs_gate": {
+      "code": "A0-DOCS-002",
+      "checker": "tools/repo-check/src/docs.ts",
+      "requirement": "登记为 verified 的模块至少对应一个 verified UseDocs 页面。",
+      "verified_pages": 0
+    }
+  }
 }
