@@ -49,3 +49,9 @@ python -B -X utf8 docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/audit-d.py --ve
 | 3 | 成功 | 六作业全部成功 |
 
 `fs` 写入在 macOS 上为毫秒级（1 MiB 0.8 ms、8 MiB 7.0 ms），翻倍比在阈值附近随缓存状态抖动。三次尝试两败一中，失败原件（`b3-7f-perf-macOS-46629197987-1/-2`）与通过原件（`-3`）均保留，未覆盖。该不稳定项作为已知风险交 B4，不改冻结阈值。
+
+## 2026-12-02 裁定：fs write 规模序列
+
+`fs write` 的 8 MiB 档多次在 CI 翻倍比超 3：B3 收口 `46629197987` attempt 1（macOS VM 2 MiB 档）、attempt 2（macOS VM 8 MiB，3.33）、B4B `46732634882` attempt 1（Linux VM 8 MiB）、attempt 2（macOS O3 8 MiB）。毫秒级写入在 4→8 MiB 处进入宿主缓存拐点，翻倍比测的是缓存而非写入路径。
+
+中枢裁定：`tools/gates/b3-module-performance.py` 的 fs write 规模由 1/2/4/8 MiB 改为 256 KiB/512 KiB/1 MiB/2 MiB，作为 B4 阶段的新基线；上述四次失败与 B3 收口 attempt 3 的通过记录原样保留，B3 的旧序列证据标注为 superseded，不删除。

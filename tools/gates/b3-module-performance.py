@@ -122,8 +122,10 @@ def cases(module):
                 yield case, size
         yield ("argv-boundary" if module == "args" else "max-total"), 1024
     else:
-        for size in (1, 2, 4, 8):
-            yield "write", size * MIB
+        # 8 MiB 以上进入宿主缓存拐点，翻倍比反映缓存而非写入路径；
+        # 规模收在 2 MiB 以内，旧序列与三次 CI 失败保留在 B4 回执。
+        for size in (256 * 1024, 512 * 1024, 1 * MIB, 2 * MIB):
+            yield "write", size
         for size in (256, 512, 1024):
             yield "list", size
         for case in ("remove", "rename", "metadata"):

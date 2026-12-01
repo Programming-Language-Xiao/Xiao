@@ -70,3 +70,7 @@
 - 早期精确测试修正了三项输入或位置断言，首轮 Clippy 退出 101 后修正了多余解包和测试写法。定稿的 11 项精确用例及 Clippy 均退出 0。 [早期 Clippy](logs/clippy.stderr.log) · [Clippy 复跑](logs/clippy-retry1.exit)
 - 裁定前 workspace 首轮退出 0，修订轮因 `carrier_concurrency_value_boundaries` 返回 `X09-DRIVER-002`，退出 101。该用例在后续全仓复跑、裁定后全仓和独立 B3 carrier 复跑均通过。 [首轮退出码](logs/workspace.exit) · [超时输出](logs/final-workspace.stdout.log) · [超时退出码](logs/final-workspace.exit) · [首次复跑退出码](logs/final2-workspace.exit) · [裁定后全仓输出](logs/ruling-workspace.stdout.log) · [独立复跑输出](logs/ruling-b3-carrier.stdout.log)
 
+
+## fs write 规模序列裁定
+
+维护回归 `46732634882` attempt 1（Linux VM 8 MiB）与 attempt 2（macOS O3 8 MiB）在同一负载上翻倍比超 3。按中枢 2026-12-02 裁定，`tools/gates/b3-module-performance.py` 的 fs write 规模改为 256 KiB/512 KiB/1 MiB/2 MiB，旧四次失败与通过记录保留。新基线在三平台 CI 重新取证。
