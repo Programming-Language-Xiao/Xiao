@@ -882,7 +882,9 @@ def audit_identity():
     changed = (set(git("diff", "--name-only", CHECKOUT_BASE, "--", *SCOPE).decode().splitlines())
                | set(git("ls-files", "--others", "--exclude-standard", "--", *SCOPE).decode().splitlines()))
     final_pages = {f"docs/UseDocs/library/{name}.md" for name in ("time", "args", "cli", "fs", "env", "log")}
-    must(changed <= {REGISTRY} | final_pages, "scope differs from 7H entry")
+    # 收口允许项：六页正式教程、registry 状态，以及 E 守卫脚本的封存兼容修复。
+    must(changed <= {REGISTRY, "tools/gates/b3-carrier-audit.py"} | final_pages,
+         "scope differs from 7H entry")
     must(tree(f"{HEAD}:stdlib") == identity["stdlib_git_tree"], "C/D stdlib tree")
     selected = identity["selected_source_identities"]
     for path, ref in selected.items():
