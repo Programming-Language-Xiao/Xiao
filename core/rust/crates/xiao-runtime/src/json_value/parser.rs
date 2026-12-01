@@ -50,7 +50,7 @@ pub fn new_number<C>(
 }
 
 /// 检查输入字节数，并在第一个超限字节处报告错误。
-fn check_input(input: &[u8]) -> RuntimeResult<()> {
+pub(super) fn check_input(input: &[u8]) -> RuntimeResult<()> {
     if input.len() > MAX_INPUT_BYTES {
         return Err(at(Limit::Input.error(), input, MAX_INPUT_BYTES));
     }
@@ -68,7 +68,10 @@ pub(super) fn parse_with_payload(text: &str, payload: usize) -> Result<JsonValue
 }
 
 /// 按运行控制允许的字节块校验 UTF-8，并定位第一个无效序列。
-fn validate_utf8<'a, C>(input: &'a [u8], control: &mut Control<'_, C>) -> Result<&'a str, C> {
+pub(super) fn validate_utf8<'a, C>(
+    input: &'a [u8],
+    control: &mut Control<'_, C>,
+) -> Result<&'a str, C> {
     let mut start = 0;
     while start < input.len() {
         let end = input.len().min(start + control.remaining_bytes());
@@ -558,7 +561,7 @@ impl PartialEq for ByKey {
 impl Eq for ByKey {}
 
 /// 通过支持节点安全点的堆排序生成有序表项，并累计键容量。
-fn ordered_table<C>(
+pub(super) fn ordered_table<C>(
     entries: HashMap<String, JsonValue>,
     control: &mut Control<'_, C>,
 ) -> Result<Table, C> {

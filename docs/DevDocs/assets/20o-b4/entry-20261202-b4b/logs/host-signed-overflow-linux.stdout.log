@@ -1,0 +1,16 @@
+
+running 1 test
+"x = 1e309" ERR span=4..5 message="invalid floating-point number"
+"x = +1e309" ERR span=4..5 message="invalid floating-point number"
+"x = -1e309" OK bits=0xfff0000000000000
+"x = -1.8e308" OK bits=0xfff0000000000000
+"x = -1.7976931348623157e308" OK bits=0xffefffffffffffff
+"x = -inf" OK bits=0xfff0000000000000
+"x = -1e-9999" OK bits=0x8000000000000000
+"x = 5e-324" OK bits=0x0000000000000001
+"x=1e309\nx=0" ERR span=2..3 message="invalid floating-point number"
+"x=-1e309\nx=0" ERR span=9..10 message="duplicate key `x` in document root"
+test signed_overflow_and_error_order ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+

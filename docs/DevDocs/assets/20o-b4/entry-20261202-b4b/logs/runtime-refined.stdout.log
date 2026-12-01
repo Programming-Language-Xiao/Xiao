@@ -1,0 +1,18 @@
+
+running 10 tests
+test json_value::tests::toml_tests::toml_datetime_errors_and_positions ... ok
+test json_value::tests::toml_tests::toml_failure_atomicity_and_retry ... ok
+TOML i64 范围、进制规范化、浮点文本、次正规和负溢出错误分类通过
+test json_value::tests::toml_tests::toml_number_tokens_and_ranges ... ok
+test json_value::tests::toml_tests::toml_syntax_conflicts_and_spans ... ok
+test json_value::tests::toml_tests::toml_unrepresentable_json_values ... ok
+TOML 表、隐式/显式表、数组表、内联表、字符串和数值与 JSON 共用值
+test json_value::tests::toml_tests::toml_value_shapes_and_json_mapping ... ok
+test json_value::tests::toml_tests::toml_values_reuse_json_access_and_updates ... ok
+test json_value::tests::toml_tests::toml_stringify_escaping_and_output_limits ... ok
+test json_value::tests::toml_tests::toml_error_precedence ... ok
+TOML 输入、深度、节点、键、字符串和原始数字 token 的限额边界通过
+test json_value::tests::toml_tests::toml_input_tree_and_item_limits ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 332 filtered out; finished in 4.75s
+

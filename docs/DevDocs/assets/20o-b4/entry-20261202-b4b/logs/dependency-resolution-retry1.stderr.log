@@ -1,0 +1,141 @@
+    Updating crates.io index
+     Locking 6 packages to latest Rust 1.85 compatible versions
+      Adding equivalent v1.0.3
+      Adding hashbrown v0.17.2
+      Adding indexmap v2.14.2
+      Adding toml_datetime v0.6.11
+      Adding toml_edit v0.22.27 (available: v0.25.21+spec-1.1.0)
+      Adding winnow v0.7.15
+ Downloading crates ...
+  Downloaded equivalent v1.0.3
+  Downloaded toml_datetime v0.6.11
+  Downloaded toml_edit v0.22.27
+  Downloaded winnow v0.7.15
+  Downloaded indexmap v2.14.2
+  Downloaded hashbrown v0.17.2
+    Checking xiao-i18n v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-i18n)
+    Checking xiao-intrinsics v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-intrinsics)
+    Checking hashbrown v0.17.2
+    Checking equivalent v1.0.3
+    Checking winnow v0.7.15
+    Checking toml_datetime v0.6.11
+    Checking xiao-diagnostics v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-diagnostics)
+    Checking indexmap v2.14.2
+    Checking xiao-syntax v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-syntax)
+    Checking xiao-types v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-types)
+    Checking toml_edit v0.22.27
+    Checking xiao-lifetime v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-lifetime)
+    Checking xiao-runtime v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-runtime)
+error[E0603]: function `ordered_table` is private
+    --> crates\xiao-runtime\src\json_value\toml_parser.rs:1053:34
+     |
+1053 |     let ordered = super::parser::ordered_table(entries, control)?;
+     |                                  ^^^^^^^^^^^^^ private function
+     |
+note: the function `ordered_table` is defined here
+    --> crates\xiao-runtime\src\json_value\parser.rs:561:1
+     |
+ 561 | / fn ordered_table<C>(
+ 562 | |     entries: HashMap<String, JsonValue>,
+ 563 | |     control: &mut Control<'_, C>,
+ 564 | | ) -> Result<Table, C> {
+...    |
+ 586 | |     })
+ 587 | | }
+     | |_^
+
+error[E0603]: function `ordered_table` is private
+    --> crates\xiao-runtime\src\json_value\toml_parser.rs:1133:38
+     |
+1133 |         let ordered = super::parser::ordered_table(entries, control)?;
+     |                                      ^^^^^^^^^^^^^ private function
+     |
+note: the function `ordered_table` is defined here
+    --> crates\xiao-runtime\src\json_value\parser.rs:561:1
+     |
+ 561 | / fn ordered_table<C>(
+ 562 | |     entries: HashMap<String, JsonValue>,
+ 563 | |     control: &mut Control<'_, C>,
+ 564 | | ) -> Result<Table, C> {
+...    |
+ 586 | |     })
+ 587 | | }
+     | |_^
+
+error[E0308]: mismatched types
+   --> crates\xiao-runtime\src\json_value\toml_parser.rs:960:24
+    |
+960 |             return Err(unsupported_number(text, event.offset));
+    |                    --- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Failure<C>`, found `XiaoError`
+    |                    |
+    |                    arguments to this enum variant are incorrect
+    |
+    = note: expected enum `json_value::Failure<C>`
+             found struct `XiaoError`
+help: the type constructed contains `XiaoError` due to the type of the argument passed
+   --> crates\xiao-runtime\src\json_value\toml_parser.rs:960:20
+    |
+960 |             return Err(unsupported_number(text, event.offset));
+    |                    ^^^^--------------------------------------^
+    |                        |
+    |                        this argument influences the type of `Err`
+note: tuple variant defined here
+   --> /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library\core\src\result.rs:566:4
+help: try wrapping the expression in `json_value::Failure::Runtime`
+    |
+960 |             return Err(json_value::Failure::Runtime(unsupported_number(text, event.offset)));
+    |                        +++++++++++++++++++++++++++++                                      +
+
+error[E0283]: type annotations needed
+  --> crates\xiao-runtime\src\json_value\toml_writer.rs:27:20
+   |
+27 |             return Err(unrepresentable().into());
+   |                    ^^^                   ---- type must be known at this point
+   |                    |
+   |                    cannot infer type of the type parameter `E` declared on the enum `Result`
+   |
+   = note: the type must implement `std::convert::From<XiaoError>`
+   = note: required for `XiaoError` to implement `Into<_>`
+help: consider specifying the generic arguments
+   |
+27 |             return Err::<(), E>(unrepresentable().into());
+   |                       +++++++++
+
+error[E0283]: type annotations needed
+  --> crates\xiao-runtime\src\json_value\toml_writer.rs:27:20
+   |
+27 |             return Err(unrepresentable().into());
+   |                    ^^^ cannot infer type of the type parameter `E` declared on the enum `Result`
+...
+36 |     })??;
+   |        - type must be known at this point
+   |
+note: multiple `impl`s satisfying `json_value::Failure<C>: std::convert::From<_>` found
+  --> crates\xiao-runtime\src\json_value\mod.rs:57:1
+   |
+57 | impl<C> From<RuntimeError> for Failure<C> {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   = note: and another `impl` found in the `core` crate: `impl<T> std::convert::From<T> for T;`
+help: consider specifying the generic arguments
+   |
+27 |             return Err::<(), E>(unrepresentable().into());
+   |                       +++++++++
+
+warning: unused variable: `start`
+   --> crates\xiao-runtime\src\json_value\toml_parser.rs:398:13
+    |
+398 |         let start = self.offset;
+    |             ^^^^^ help: if this is intentional, prefix it with an underscore: `_start`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `float`
+    --> crates\xiao-runtime\src\json_value\toml_parser.rs:1095:17
+     |
+1095 |     if let Some(float) = value.as_float() {
+     |                 ^^^^^ help: if this is intentional, prefix it with an underscore: `_float`
+
+Some errors have detailed explanations: E0283, E0308, E0603.
+For more information about an error, try `rustc --explain E0283`.
+warning: `xiao-runtime` (lib) generated 2 warnings
+error: could not compile `xiao-runtime` (lib) due to 5 previous errors; 2 warnings emitted

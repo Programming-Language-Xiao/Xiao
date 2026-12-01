@@ -8,6 +8,10 @@ use xiao_runtime_abi::native_control::Interruption;
 use super::*;
 use crate::{ReleaseAction, start_release_trace, take_release_events};
 
+/// 验证 TOML 解析、写出及其与共享值的交互。
+#[path = "toml_tests.rs"]
+mod toml_tests;
+
 thread_local! {
     /// 当前线程在下次注入失败前允许通过的分配检查数，空值表示停用注入。
     static ALLOCATIONS_UNTIL_FAILURE: Cell<Option<usize>> = const { Cell::new(None) };

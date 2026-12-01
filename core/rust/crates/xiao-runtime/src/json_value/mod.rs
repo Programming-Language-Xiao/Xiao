@@ -1,7 +1,13 @@
-//! JSON 和 TOML 共用的 Runtime 值及 JSON 的内存文本入口。
+//! JSON 和 TOML 共用的 Runtime 值与内存文本入口。
 
 /// 从有界的 JSON 文本或字节输入中解析共享值。
 mod parser;
+/// 从 TOML 文档映射共享值并校验有界预扫描。
+mod toml_parser;
+/// 对 TOML 记号进行有界预扫并定位超限字符串。
+mod toml_scan;
+/// 按键序输出 TOML 并拒绝跨格式不可表示的值。
+mod toml_writer;
 /// 把共享值写成有字节限额且顺序确定的紧凑 JSON。
 mod writer;
 
@@ -14,6 +20,10 @@ use crate::{ALLOCATION_CODE, DiagnosticParam, RuntimeError, RuntimeErrorKind, Ru
 
 /// 按 JSON 语法和输入限额接纳文本根值或单个数字 token，保留数字的原始拼写。
 pub use parser::{new_number, parse, parse_bytes};
+/// 从 UTF-8 文本或字节解析 TOML 1.0 子集，交付共享表根。
+pub use toml_parser::{parse_toml, parse_toml_bytes};
+/// 仅将 TOML 可表示的表根值写成有字节限额的确定性 TOML。
+pub use toml_writer::stringify_toml;
 /// 将共享值写成有字节限额的紧凑 JSON，表键按解码后的 UTF-8 字节升序输出。
 pub use writer::stringify;
 
