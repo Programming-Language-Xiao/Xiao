@@ -1,0 +1,1901 @@
+{
+  "schema_version": 1,
+  "batch": "B3-7D",
+  "audit_status": "passed",
+  "source": {
+    "commit": "9ceb281142bf40e568954ac10941ed4f0dc0e23f",
+    "tree": "1c1a64d537e6d6f2c8a86427b7e63d2714ea09bd",
+    "ci_commit": "07b6502fe26fbfc8dff409b5701198e29243bf07",
+    "ci_tree": "6d2ed8a7067b08a8c2dd72df81fdad7d5fb3c4de",
+    "c_commit": "24e7d6afe8a41ba3abf41357752691513ab862e6",
+    "c_tree": "ba49bea2b39e95e85a2488855a519055a20c2d59",
+    "stdlib_tree": "104ae4a53c4051c7506630687920efcc245f34d8",
+    "source_files_checked": 41,
+    "lock_sha256": "bf213bd5be054be6d0da544d0c7417bab3844581528c024bb521459a07fcac90",
+    "workflow_sha256": "1aa57573a08ea372275bb9a551f66bcd49c633c8984b1b089f030933718dcf94"
+  },
+  "versions": {
+    "generator": 28,
+    "archive_index": "1.1",
+    "runtime_abi": "1.20",
+    "stdlib_interface": 1
+  },
+  "key_files": {
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/source.json": {
+      "git": {
+        "bytes": 5209,
+        "sha256": "f089f17a0f433b5b10238e62d062d95df41053c89b3444bea985e0b78bc98c6d"
+      },
+      "checkout": {
+        "bytes": 5209,
+        "sha256": "f089f17a0f433b5b10238e62d062d95df41053c89b3444bea985e0b78bc98c6d"
+      }
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/tutorials.json": {
+      "git": {
+        "bytes": 20147,
+        "sha256": "3763cc86324f7d332981ee38ed67b1ca01aeafad317af3f6f59248cea77df178"
+      },
+      "checkout": {
+        "bytes": 20147,
+        "sha256": "3763cc86324f7d332981ee38ed67b1ca01aeafad317af3f6f59248cea77df178"
+      }
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/ci.json": {
+      "git": {
+        "bytes": 1660,
+        "sha256": "eac5d8a0be259031345bc1747b2fe353c46f637972f6ee71cc02ccc0001e5808"
+      },
+      "checkout": {
+        "bytes": 1660,
+        "sha256": "eac5d8a0be259031345bc1747b2fe353c46f637972f6ee71cc02ccc0001e5808"
+      }
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/gates.json": {
+      "git": {
+        "bytes": 7328,
+        "sha256": "2cc14d7754ebeb9394994d22a50e55571c41c27e2f98d97b89322d308651fb52"
+      },
+      "checkout": {
+        "bytes": 7328,
+        "sha256": "2cc14d7754ebeb9394994d22a50e55571c41c27e2f98d97b89322d308651fb52"
+      }
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/archive-manifest.json": {
+      "git": {
+        "bytes": 1374,
+        "sha256": "371ba4b77a9798ae6f576302d0dc31a199037d7535fcef55e59bf5fd394190b5"
+      },
+      "checkout": {
+        "bytes": 1374,
+        "sha256": "371ba4b77a9798ae6f576302d0dc31a199037d7535fcef55e59bf5fd394190b5"
+      }
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/registry-review.json": {
+      "git": {
+        "bytes": 40686,
+        "sha256": "4291aa644daeae4d8ba3c1aa2b9cc7719f901d8b38875b76c19fdcf2576061ac"
+      },
+      "checkout": {
+        "bytes": 40686,
+        "sha256": "4291aa644daeae4d8ba3c1aa2b9cc7719f901d8b38875b76c19fdcf2576061ac"
+      }
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/identity.json": {
+      "git": {
+        "bytes": 12342,
+        "sha256": "3e6882253b8ffb548295d8e885c4f815d6988a14523c01cb7ffa9d2d6de99640"
+      },
+      "checkout": {
+        "bytes": 12342,
+        "sha256": "3e6882253b8ffb548295d8e885c4f815d6988a14523c01cb7ffa9d2d6de99640"
+      }
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/resources.json": {
+      "git": {
+        "bytes": 189278,
+        "sha256": "4d4bfb55193efda21ef95fdab0893896e9cc7d623d30eab47439f98d9e63ebd9"
+      },
+      "checkout": {
+        "bytes": 189278,
+        "sha256": "4d4bfb55193efda21ef95fdab0893896e9cc7d623d30eab47439f98d9e63ebd9"
+      }
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json": {
+      "git": {
+        "bytes": 525515,
+        "sha256": "fb0cc600936af2ac13636521be033e6e8811971c308acc95b153027a636e3e50"
+      },
+      "checkout": {
+        "bytes": 525515,
+        "sha256": "fb0cc600936af2ac13636521be033e6e8811971c308acc95b153027a636e3e50"
+      }
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json": {
+      "git": {
+        "bytes": 2823186,
+        "sha256": "f7008da220b37fa166bb036cda8f60c0f9771fe102e6d87ac35135db00565c00"
+      },
+      "checkout": {
+        "bytes": 2823186,
+        "sha256": "f7008da220b37fa166bb036cda8f60c0f9771fe102e6d87ac35135db00565c00"
+      }
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/b1.json": {
+      "git": {
+        "bytes": 37552,
+        "sha256": "f98b97f7f4696f56f39ccd7c4f9e5145e12cedbf84e3fa273f86dd27428ea909"
+      },
+      "checkout": {
+        "bytes": 37552,
+        "sha256": "f98b97f7f4696f56f39ccd7c4f9e5145e12cedbf84e3fa273f86dd27428ea909"
+      }
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/completion.json": {
+      "git": {
+        "bytes": 2286,
+        "sha256": "d761fe586038d3a667e9bf7112e8e822b28d46424ae2eba2c65ba503e49d44cd"
+      },
+      "checkout": {
+        "bytes": 2286,
+        "sha256": "d761fe586038d3a667e9bf7112e8e822b28d46424ae2eba2c65ba503e49d44cd"
+      }
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/archive-large-files.json": {
+      "git": {
+        "bytes": 5874,
+        "sha256": "4ce7639655c53cf549686951e0f48f4ef21ce4bd5a8b73cfa49efa376d670562"
+      },
+      "checkout": {
+        "bytes": 6038,
+        "sha256": "f7ef6d50d1a4de3eddbfdeb82977cd3e00fa3298da43bfd0fbdfa6ee825e78f0"
+      }
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/archive-manifest.json": {
+      "git": {
+        "bytes": 16996,
+        "sha256": "badf4289a11e908155a5fd6780b602e29e40f147cea8abefcc22b7d05c9f1f51"
+      },
+      "checkout": {
+        "bytes": 16996,
+        "sha256": "badf4289a11e908155a5fd6780b602e29e40f147cea8abefcc22b7d05c9f1f51"
+      }
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/readonly-audit.json": {
+      "git": {
+        "bytes": 307,
+        "sha256": "057ffca69a69c9e8f31069c08c6452d9a3f62c7619d9ae014c3fb92358b439f4"
+      },
+      "checkout": {
+        "bytes": 323,
+        "sha256": "53a7baf032e63603d8090c08d9e01387161f44c17255a469b603ae0efc53d164"
+      }
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/a-fix-logs.zip": {
+      "git": {
+        "bytes": 116639,
+        "sha256": "1a0fa1d26e4855b486a34e4d1f2bac2f88e625f59435714fa407d7b43d403a15"
+      },
+      "checkout": {
+        "bytes": 116639,
+        "sha256": "1a0fa1d26e4855b486a34e4d1f2bac2f88e625f59435714fa407d7b43d403a15"
+      }
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261124-b3-0e/tutorials.json": {
+      "git": {
+        "bytes": 10750,
+        "sha256": "25665474f2f3df3783f19e244d6151b46f4c690c5cc4fc3d7ceb050656543f6a"
+      },
+      "checkout": {
+        "bytes": 10750,
+        "sha256": "25665474f2f3df3783f19e244d6151b46f4c690c5cc4fc3d7ceb050656543f6a"
+      }
+    },
+    "docs/DevDocs/20o-b3-7-closeout-plan.md": {
+      "git": {
+        "bytes": 37720,
+        "sha256": "96c5c2e7b9904fbe2635758fcd3750d5844928eb1e253e7405e499f6795b6995"
+      },
+      "checkout": {
+        "bytes": 37720,
+        "sha256": "96c5c2e7b9904fbe2635758fcd3750d5844928eb1e253e7405e499f6795b6995"
+      }
+    },
+    "docs/DevDocs/20o-b3-host-libraries-plan.md": {
+      "git": {
+        "bytes": 15758,
+        "sha256": "781178e671690139a6c11571d219839673e3daed413a9910f363a9d54ca1409f"
+      },
+      "checkout": {
+        "bytes": 15978,
+        "sha256": "33b5b9c08e71a3465cbf3a8a1aaf79d530ca1f0cb489807faf6368961198bce1"
+      }
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261130-b3-6/README-E.md": {
+      "git": {
+        "bytes": 18353,
+        "sha256": "21f5a0e4ea2cd26da35d1c414c4d126ef82a4b7442f80698098e910fab896a3d"
+      },
+      "checkout": {
+        "bytes": 18502,
+        "sha256": "31b2f989b127c6d5c0be42e7e326691c13aa81172324f935af736a55862f542f"
+      }
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261130-b3-6/README-B.md": {
+      "git": {
+        "bytes": 13973,
+        "sha256": "74ffc55b234663e63e3b036799774dcd0c0506fc905535360ce23cf5e461d228"
+      },
+      "checkout": {
+        "bytes": 13973,
+        "sha256": "74ffc55b234663e63e3b036799774dcd0c0506fc905535360ce23cf5e461d228"
+      }
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261130-b3-6/README-D.md": {
+      "git": {
+        "bytes": 14255,
+        "sha256": "ffd43a7aa98b14d88f3b178066146ac25cd16dd32278cc02d57e9dda3eb7ebf0"
+      },
+      "checkout": {
+        "bytes": 14255,
+        "sha256": "ffd43a7aa98b14d88f3b178066146ac25cd16dd32278cc02d57e9dda3eb7ebf0"
+      }
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261130-b3-6/README-FIX-A.md": {
+      "git": {
+        "bytes": 8868,
+        "sha256": "9592087932cbb9790e2edb53524f18f6383c1ec09d1f1aff3eacf3f5342302e9"
+      },
+      "checkout": {
+        "bytes": 8926,
+        "sha256": "aa5f570a70dbbcc4af7586e8fa95a66ce7105ed3f45653076a25c473332a765a"
+      }
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261130-b3-6/README-C.md": {
+      "git": {
+        "bytes": 16731,
+        "sha256": "24c5c371133836e6e2ec1064392cfade8cad88ed169f283531e99ce1488998b8"
+      },
+      "checkout": {
+        "bytes": 16910,
+        "sha256": "d99ded1d5f14155255f01d2320920540d5da7ce270402d981801840457ba3e14"
+      }
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261130-b3-6/logs/e/closeout.json": {
+      "git": {
+        "bytes": 954,
+        "sha256": "a44e6320cdb382774f3492306ac76a8251a5087dffddf2b60094862549fa4a9d"
+      },
+      "checkout": {
+        "bytes": 954,
+        "sha256": "a44e6320cdb382774f3492306ac76a8251a5087dffddf2b60094862549fa4a9d"
+      }
+    },
+    "docs/module-registry.json": {
+      "git": {
+        "bytes": 80909,
+        "sha256": "52edc916f5169c218d8e8a7a7483a9d2dde7c40e6954dda85bc59a154fc7e298"
+      },
+      "checkout": {
+        "bytes": 82992,
+        "sha256": "51765d470668c5a75d97ffa706607e82a2171deb8c911ee7d0674494948de44d"
+      }
+    },
+    ".github/workflows/maintenance-regression.yml": {
+      "git": {
+        "bytes": 39458,
+        "sha256": "1aa57573a08ea372275bb9a551f66bcd49c633c8984b1b089f030933718dcf94"
+      },
+      "checkout": {
+        "bytes": 39458,
+        "sha256": "1aa57573a08ea372275bb9a551f66bcd49c633c8984b1b089f030933718dcf94"
+      }
+    }
+  },
+  "archive_files": {
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/ci.json": {
+      "bytes": 1660,
+      "sha256": "eac5d8a0be259031345bc1747b2fe353c46f637972f6ee71cc02ccc0001e5808"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/gates.json": {
+      "bytes": 7328,
+      "sha256": "2cc14d7754ebeb9394994d22a50e55571c41c27e2f98d97b89322d308651fb52"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/linux-native.zip": {
+      "bytes": 55929285,
+      "sha256": "69cd06f61780a1f306538fa8ebecf7987d9433d2929ff2494d583c1997749ed0"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs.zip": {
+      "bytes": 1162786,
+      "sha256": "6879c8fc6b0e1eb268fa5aeb9268ffb22b059d8f0b2b46b6e76cfd729c7022c2"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/README-A.md": {
+      "bytes": 7584,
+      "sha256": "9f614f4437bcbab1923c8e14a4d6c0b438d59787343046611ffd9dc93a5e902b"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/source.json": {
+      "bytes": 5209,
+      "sha256": "f089f17a0f433b5b10238e62d062d95df41053c89b3444bea985e0b78bc98c6d"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/tutorials.json": {
+      "bytes": 20147,
+      "sha256": "3763cc86324f7d332981ee38ed67b1ca01aeafad317af3f6f59248cea77df178"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/windows-native.zip": {
+      "bytes": 35683202,
+      "sha256": "94fdb3a7b91c10eba23180301cfcda06ded70df85ead7120b93452b5b2611f1d"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/workspace-gates.zip": {
+      "bytes": 112946,
+      "sha256": "d337db02d51f84d44af5573abcc7232d58b7b0dc41f13095d55c51ab39efef3d"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/.gitattributes": {
+      "bytes": 351,
+      "sha256": "ce54ec228bdce87b311be8c60aaa0dc25e9c19730b80e23bec21f70001fcf1b4"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/actions-1.zip": {
+      "bytes": 432683,
+      "sha256": "b4df4dbaf74c994e41db1e320c0b557d0679cd92d962b8b81d6bfc54d4a0433b"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/actions-2.zip": {
+      "bytes": 211418,
+      "sha256": "de6f012cf132c3c0ec3d927dc44c5ef3e43a9e512198b50bcd7305488edcbfe9"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-4e-env-performance-macos-46510958596-2.zip": {
+      "bytes": 21734726,
+      "sha256": "3359bc6791c9bd898dc4f02dc23c7efcd9f065d826dc27f45e75a1681f19c1fc"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-5d-log-capabilities-Linux-46510958596-1.zip": {
+      "bytes": 7927191,
+      "sha256": "31ce97937fe17e5eb98acad03fa42876934c3491d408148cddbbf8d236389594"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-5d-log-capabilities-macOS-46510958596-2.zip": {
+      "bytes": 2878574,
+      "sha256": "a952c0c87848ebd08fb8aa373edebf117fb5fa2f8d42580821c6a543ce181f9a"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-5d-log-capabilities-Windows-46510958596-1.zip": {
+      "bytes": 3626545,
+      "sha256": "b13e005d582c73a657a02a12f07a134689a7acddb8922e6a7ac03f7f129bcb1a"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-5e-log-perf-Linux-46510958596-1.zip": {
+      "bytes": 27882885,
+      "sha256": "cdd13a16ee7c187e80356dcddb503b634b18d8ef03f87f039c0a819f17bfaf34"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-5e-log-perf-macOS-46510958596-2.zip": {
+      "bytes": 20637604,
+      "sha256": "b7b09886231e3a90922c70135012af2779d70732faa3c49722f7da85c3d21395"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-5e-log-perf-Windows-46510958596-1.zip": {
+      "bytes": 20152210,
+      "sha256": "f2cc9116e743d3039aaabb7f8d46b612acee73b862f91a60dd2e8a5f2a98bfb7"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Linux-46510958596-1.zip": {
+      "bytes": 42320423,
+      "sha256": "e3ea9a9c32b562aca14d26956380d4b05def898ff2133c9c8de0edac96f5fc24"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-macOS-46510958596-2.zip": {
+      "bytes": 18302015,
+      "sha256": "7dd97dc82819c75e51124f38974cb15d30be019773e884e3a9158942c79bd37e"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Windows-46510958596-1.zip": {
+      "bytes": 23396946,
+      "sha256": "09497e37a3688378c8e0d752cc4a53b1d079f8de4ab8a089fe412979420b4bd1"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-7a-default-Linux-46510958596-1.zip": {
+      "bytes": 43006,
+      "sha256": "8d1da2f456837c2b3e64652b02dc20ab52cd11baac29460a11511940fcc65235"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-7a-Linux-46510958596-1.zip": {
+      "bytes": 37423981,
+      "sha256": "9386a394cd9864dba38c9e5e424b396a8711b3b1af6178fb9c8e769fad3353f3"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-7a-macOS-46510958596-2.zip": {
+      "bytes": 15665793,
+      "sha256": "5fbab292444bae36f2954a4972b9ecaef14e8d0408db0718d96831eddc8d82ff"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-7a-Windows-46510958596-1.zip": {
+      "bytes": 19730311,
+      "sha256": "3d08f43e58beca3ebbfb902284288b9951d9f39477aed160ad2bdbaff49e5e5e"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts.json": {
+      "bytes": 12513,
+      "sha256": "b39a786979ffabbfe500a4180c58bde4a08c9d014a1e84780b8beea04cdabd03"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/jobs/142174102579.log": {
+      "bytes": 52177,
+      "sha256": "fdff06b828bcea53bdf1abc578da23de1ef06e59e8215979c76b1056147ca148"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/jobs/142174102579.log.exit": {
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/jobs/142174102579.log.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/jobs/142174102902.log": {
+      "bytes": 350247,
+      "sha256": "0b9c9cbf418e820c8ee0368fc0ab73fe2a4b38d3497a1bc539a327da72216f05"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/jobs/142174102902.log.exit": {
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/jobs/142174102902.log.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/jobs/142174103010.log": {
+      "bytes": 634562,
+      "sha256": "88b9ffa2b6f4abc2ab652dad2cd7ec69bbb8ff441dab046e183dc01958b2459e"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/jobs/142174103010.log.exit": {
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/jobs/142174103010.log.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/jobs/142174103100.log": {
+      "bytes": 215,
+      "sha256": "a078e5a78adbd8fb8c3515d37ebf42c6ae5906e8c1e96ff837cb5d57713b08b6"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/jobs/142174103100.log.exit": {
+      "bytes": 3,
+      "sha256": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/jobs/142174103100.log.stderr": {
+      "bytes": 14,
+      "sha256": "2c822daeb6415170c5b75da59dde289d6541566fb97c7ea79bcd79d606d4d895"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/jobs/142174103185.log": {
+      "bytes": 61935,
+      "sha256": "9d83f745051d90bd4c1142ae57326a9bae9edc312427d66ef17a334969c01182"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/jobs/142174103185.log.exit": {
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/jobs/142174103185.log.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/jobs/142174103220.log": {
+      "bytes": 625023,
+      "sha256": "d55a74bc2d5e6a57ddfc02b65c93b4a665a0b7462f47ac347531eb8635a95685"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/jobs/142174103220.log.exit": {
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/jobs/142174103220.log.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/jobs/142198034737.log": {
+      "bytes": 600138,
+      "sha256": "9b9f74127cce73272d61fd08818bf8ce22b4272333bb653651f31aceb0ae5b9f"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/jobs/142198034737.log.exit": {
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/jobs/142198034737.log.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/jobs/142198036993.log": {
+      "bytes": 625023,
+      "sha256": "d55a74bc2d5e6a57ddfc02b65c93b4a665a0b7462f47ac347531eb8635a95685"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/jobs/142198036993.log.exit": {
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/jobs/142198036993.log.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/jobs/142198038743.log": {
+      "bytes": 61935,
+      "sha256": "9d83f745051d90bd4c1142ae57326a9bae9edc312427d66ef17a334969c01182"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/jobs/142198038743.log.exit": {
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/jobs/142198038743.log.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/jobs/142198105326.log": {
+      "bytes": 634562,
+      "sha256": "88b9ffa2b6f4abc2ab652dad2cd7ec69bbb8ff441dab046e183dc01958b2459e"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/jobs/142198105326.log.exit": {
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/jobs/142198105326.log.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/jobs/142198120057.log": {
+      "bytes": 350247,
+      "sha256": "0b9c9cbf418e820c8ee0368fc0ab73fe2a4b38d3497a1bc539a327da72216f05"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/jobs/142198120057.log.exit": {
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/jobs/142198120057.log.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/jobs/142198133534.log": {
+      "bytes": 52177,
+      "sha256": "fdff06b828bcea53bdf1abc578da23de1ef06e59e8215979c76b1056147ca148"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/jobs/142198133534.log.exit": {
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/jobs/142198133534.log.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/jobs-1.json": {
+      "bytes": 22605,
+      "sha256": "d49b9d6edc9ee98d25fe279fb6ba7ed7fb42cffa486acfe57496cc800282d101"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/jobs-2.json": {
+      "bytes": 27725,
+      "sha256": "302b4f6ede5488b8e4cd2835c8355905a96958fdffcaf274d463d3eee18493cb"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/run-1.json": {
+      "bytes": 13694,
+      "sha256": "c05d048ebdfffe1446fdb50f385475d799d50c2bfe58705edc86fa2f41113312"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/run-2.json": {
+      "bytes": 13787,
+      "sha256": "3b8a5cb6d8fd6342094fa8c34391eeaffd8875e1c1934827e2ad706be896c0d1"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/gates-windows.zip": {
+      "bytes": 77744,
+      "sha256": "ae36ad07846af7d86b9039381853ef40209bc534ca957763cc421e76264aa238"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/linux-carrier-native.zip": {
+      "bytes": 42997108,
+      "sha256": "20c4d628c3f9a0264fc200b95f1864449de561c03ca0dbae35376d7b963fde50"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/linux-local.zip": {
+      "bytes": 22950850,
+      "sha256": "62fb708ac326f6cc0627c133346044657796ac2f074959064caad36584d8dec8"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/linux-processor.json": {
+      "bytes": 4526,
+      "sha256": "838807ef72cb0b5263c52264b7ffcf5edab3c954eb1146220fe25390b8d2f80a"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/linux-tutorial-native.zip": {
+      "bytes": 38493507,
+      "sha256": "2f5adf0ba61756c7ce5129bbc597092d532102060d0188927f3d194d8e3300b9"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/linux-workspace-lf.exit": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/linux-workspace-lf.stderr.log": {
+      "bytes": 22655,
+      "sha256": "c396d07426f36b00e2bc47ccd94058cb2334895da40df7d8b872315cf5b084d6"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/linux-workspace-lf.stdout.log": {
+      "bytes": 157295,
+      "sha256": "09b0ad12942a9952016a24712ae0c217cea044a699cd8d4dd09f9af65502e9fe"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/package-2.exit": {
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/package-2.stderr.log": {
+      "bytes": 912,
+      "sha256": "27eace135b168467090bef99870eacea6443415235b341f6b462ff9a7ef93a0c"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/package-2.stdout.log": {
+      "bytes": 513,
+      "sha256": "697a4a9b12d6dc775246730c0d982feddf90689c093a83017c38397c3826b515"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/package.exit": {
+      "bytes": 3,
+      "sha256": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/package.stderr.log": {
+      "bytes": 1155,
+      "sha256": "3825d8fb5e75e85e3cd0bd3dd5e0445c84ed0b572911be296a00500259058b03"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/package.stdout.log": {
+      "bytes": 313,
+      "sha256": "4eec82e8d061f37b415ce18983e7bef9ca882268fb10d67bee40297a61795b56"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/performance-linux-args.zip": {
+      "bytes": 27514882,
+      "sha256": "21baa0735ac44b30c9a496e491ed3819d903a6d9389afe38e6ad69ef45d56a0f"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/performance-linux-cli.zip": {
+      "bytes": 50067102,
+      "sha256": "5cf6df92f3699b849421ee332d4c714ff8e935104b2702368062abb59944bfb2"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/performance-linux-env.zip": {
+      "bytes": 32830485,
+      "sha256": "66aa15a5faa1e7e1c14071db03b4f5fa97e2be1cb35d37382655720469c692e4"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/performance-linux-fs.zip": {
+      "bytes": 41619897,
+      "sha256": "237f0292ac5aabe142df112dcb96463586b2144b1d814c38810c3d41e91a4324"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/performance-linux-time.zip": {
+      "bytes": 78663183,
+      "sha256": "0cb78f2af177c7e1c9930606cec5847d3561ff3b94fa35b6184bcec5326990b8"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/performance-windows-args.zip": {
+      "bytes": 11991935,
+      "sha256": "e7a7d7533b2dcfd86cb0358f3d32ad3f073471d338078cd19f0abf0a8880e5b8"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/performance-windows-cli.zip": {
+      "bytes": 22487348,
+      "sha256": "4ab49bfd3398e5d5a3bec1979af109abf0b4bf8e22f3faaeb3ff08705a5e38c7"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/performance-windows-env.zip": {
+      "bytes": 7501308,
+      "sha256": "fa9a2ebd6f0a703ea805f7a85b6d7f6dee54b9a835d748d3656320a596fb21f1"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/performance-windows-fs.zip": {
+      "bytes": 17372504,
+      "sha256": "edae26f2ef901268cfcdb7681c2769eb43a148be389256375b2066394c3ff871"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/performance-windows-time.zip": {
+      "bytes": 33694713,
+      "sha256": "66da932c4fe2d2e9893b0a45d4a8e02d0256e9139b069885c3fe67d365db0dbe"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/retries.zip": {
+      "bytes": 30638925,
+      "sha256": "06ae084d361af035e6d30864fb763f18c81653d4e316c5f01210d14e122179ef"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/runtime-linux.zip": {
+      "bytes": 24851709,
+      "sha256": "653e8aab215afc3ff8c4fa26e02c898cefb2ba250ed50e93a0c88a57104e1094"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/runtime-windows.zip": {
+      "bytes": 22218069,
+      "sha256": "0e1d238b467ef56046bddb2bd475853fec8aff2040690e4422fe10a2cbfcd9eb"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/scripts.zip": {
+      "bytes": 37633,
+      "sha256": "8f7092f9fd0692b05f83d87ce1dbe23b801c1e6a6bd4d65987f99ca807a4716f"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/windows-carrier-native.zip": {
+      "bytes": 23671110,
+      "sha256": "a95d5445451557e5e6a33be8761ed3026073da119377b8bdfaaae79788034ebd"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/windows-local.zip": {
+      "bytes": 13694010,
+      "sha256": "6b9eb631da00d1210e90bd085d545fcc1f2cae111cda808a4e48c0cf08cfe125"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/windows-processor.json": {
+      "bytes": 127,
+      "sha256": "31ec97c5316d0850a5caba13009f52242594f33239095760b7f15abf988e05fb"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/windows-tutorial-native.zip": {
+      "bytes": 20388788,
+      "sha256": "701f5a5df576ac94e62f8da00c0aa0628417a6e3b1b43e007e298e28bb1d0376"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/windows-workspace.exit": {
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/windows-workspace.stderr.log": {
+      "bytes": 28636,
+      "sha256": "3f0059d9d30454b09006c63bb819f1be9daf08f1f7dfaf546437db47a3c3ef9d"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/windows-workspace.stdout.log": {
+      "bytes": 157026,
+      "sha256": "9489864b02b62e8e42885f14420629af8bd203603be0e144b7c0f7c3d704995c"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json": {
+      "bytes": 525515,
+      "sha256": "fb0cc600936af2ac13636521be033e6e8811971c308acc95b153027a636e3e50"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json": {
+      "bytes": 2823186,
+      "sha256": "f7008da220b37fa166bb036cda8f60c0f9771fe102e6d87ac35135db00565c00"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/b1.json": {
+      "bytes": 37552,
+      "sha256": "f98b97f7f4696f56f39ccd7c4f9e5145e12cedbf84e3fa273f86dd27428ea909"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/resources.json": {
+      "bytes": 189278,
+      "sha256": "4d4bfb55193efda21ef95fdab0893896e9cc7d623d30eab47439f98d9e63ebd9"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/identity.json": {
+      "bytes": 12342,
+      "sha256": "3e6882253b8ffb548295d8e885c4f815d6988a14523c01cb7ffa9d2d6de99640"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/completion.json": {
+      "bytes": 2286,
+      "sha256": "d761fe586038d3a667e9bf7112e8e822b28d46424ae2eba2c65ba503e49d44cd"
+    },
+    "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/README-C.md": {
+      "bytes": 15763,
+      "sha256": "eec84c38902e00783850cb8bae1c28be9de13ba3093c2e0de5e08dea07bba05f"
+    }
+  },
+  "archive_count": {
+    "A": 9,
+    "C": 100,
+    "large": 32
+  },
+  "archive_readme_versions": {
+    "README-A.md": {
+      "archived": {
+        "bytes": 7028,
+        "sha256": "74c6ab294d90f1a474993405a46d4af108311e3cebf025496be00d94fd729e83"
+      },
+      "archived_commit": "c2a293447258fcd2b77f700512157fc9b928b0dc",
+      "current_checkout": {
+        "bytes": 7584,
+        "sha256": "9f614f4437bcbab1923c8e14a4d6c0b438d59787343046611ffd9dc93a5e902b"
+      },
+      "current_git": {
+        "bytes": 7527,
+        "sha256": "58cfc38fdb32170254943a08c4e59c7f86f6fd5ba2fee071783848063089d875"
+      }
+    },
+    "README-C.md": {
+      "archived": {
+        "bytes": 15169,
+        "sha256": "ba508f446918a4ee6ceafb7fddf96db10b7be4862cbadda0643c1ea38417901d"
+      },
+      "current_checkout": {
+        "bytes": 15763,
+        "sha256": "eec84c38902e00783850cb8bae1c28be9de13ba3093c2e0de5e08dea07bba05f"
+      },
+      "current_git": {
+        "bytes": 15652,
+        "sha256": "bdabe15b32160a21fd6c8e08f2326b33d1d3cadb10f9089ce11b8b0d1c14a01a"
+      },
+      "suffix_heading": "入库策略"
+    }
+  },
+  "recount": {
+    "a": {
+      "source_inputs": {
+        "working_tree": 25,
+        "fixed_inputs": 4
+      },
+      "source_crlf_reconstruction": [
+        ".gitattributes",
+        "docs/DevDocs/README.md",
+        "docs/UseDocs/library/README.md",
+        "docs/module-registry.json"
+      ],
+      "pages": {
+        "time": {
+          "path": "docs/UseDocs/library/time.md",
+          "fixture_dir": "tests/fixtures/docs/time",
+          "current_page": {
+            "bytes": 2566,
+            "sha256": "3bfb8bb4c9ba5abf4a48169b057291b6ff1dd54b6e7e8b1904e803eb20b458e7"
+          },
+          "page": {
+            "bytes": 2566,
+            "sha256": "3bfb8bb4c9ba5abf4a48169b057291b6ff1dd54b6e7e8b1904e803eb20b458e7"
+          },
+          "example": {
+            "bytes": 417,
+            "sha256": "c6428b1cc52184b94f0d52f6d4f9b8d1b1ee0be32fcab5e9f053a069a9b25bae"
+          },
+          "alias_source": {
+            "bytes": 420,
+            "sha256": "6de58d4f0af613627dda60d3a629212277f1702ec6bd36039a8c2c684c73ee1a"
+          },
+          "golden": {
+            "bytes": 80,
+            "sha256": "04daeb08b0984613c379ddaeb427203830739f08a8789446c2a0989a7f5cdd7a"
+          },
+          "input": {
+            "bytes": 70,
+            "sha256": "a2bd4cfa9a0308d560bd6201498c5587d257d940a6a1c09edce0a62b6fd09e1f"
+          }
+        },
+        "args": {
+          "path": "docs/UseDocs/library/args.md",
+          "fixture_dir": "tests/fixtures/docs/args",
+          "current_page": {
+            "bytes": 2175,
+            "sha256": "827f798fc9f3c2877cab3f9859ce9ddba28985cd8bc9dbd9087081f7d948363d"
+          },
+          "page": {
+            "bytes": 2175,
+            "sha256": "827f798fc9f3c2877cab3f9859ce9ddba28985cd8bc9dbd9087081f7d948363d"
+          },
+          "example": {
+            "bytes": 165,
+            "sha256": "2f2a011b76b5d7da81e9490ce1fe4c237df8b3fce49558ca83b239cf78cc3c7e"
+          },
+          "alias_source": {
+            "bytes": 168,
+            "sha256": "0a3217c567688dfc03be206f15cedd31a9c40e6ca38ed4a326f193c1a8be67b9"
+          },
+          "golden": {
+            "bytes": 54,
+            "sha256": "f2fad87f2ca39515df3e9fe9d9465e01d8952535f8f99932b6cfb4b39bdf0a4e"
+          },
+          "input": {
+            "bytes": 87,
+            "sha256": "e1818dc6cac4b4490715bd2adceea20748feed06c48c99b3ca0b34085dab9c4b"
+          }
+        },
+        "cli": {
+          "path": "docs/UseDocs/library/cli.md",
+          "fixture_dir": "tests/fixtures/docs/cli",
+          "current_page": {
+            "bytes": 1852,
+            "sha256": "4296105c3f24b7a34c7d30e92dc26527eec45bd251cad0f1b5e14c1302f6a4c4"
+          },
+          "page": {
+            "bytes": 1852,
+            "sha256": "4296105c3f24b7a34c7d30e92dc26527eec45bd251cad0f1b5e14c1302f6a4c4"
+          },
+          "example": {
+            "bytes": 324,
+            "sha256": "9fc32dc59264b05dd4a42f7b37413e883f781ca81e996d48ad9022acb170014b"
+          },
+          "alias_source": {
+            "bytes": 327,
+            "sha256": "dfada2122347ece49829ca9c845a4f4472ba9e64d3bf83f5d210dac30cab7fce"
+          },
+          "golden": {
+            "bytes": 58,
+            "sha256": "ac22e3177752387df8d20a2947b5578008c24a006a4127b95dcd506ffe890d78"
+          },
+          "input": null
+        },
+        "fs": {
+          "path": "docs/UseDocs/library/fs.md",
+          "fixture_dir": "tests/fixtures/docs/fs",
+          "current_page": {
+            "bytes": 2945,
+            "sha256": "4d363441a208a3565ded0512b14ede626075f34c2108b7e973f44521b7420aad"
+          },
+          "page": {
+            "bytes": 2528,
+            "sha256": "e8544eff8bd8800479b84ddcdd1ad7fd97afd8893a570595e3beb9f24f5a48a0"
+          },
+          "example": {
+            "bytes": 679,
+            "sha256": "c3a8f4f86dab34642760cef14797be9995627aa3754381c6d5a014c4ace38c67"
+          },
+          "alias_source": {
+            "bytes": 682,
+            "sha256": "bff575cb6a59b233b047ad513127c7de9d861013118ece4a94a8b1a694203da1"
+          },
+          "golden": {
+            "bytes": 32,
+            "sha256": "053479491ffccf00a77d1be6910e693615423a493c10008d780e3d4fb9822bfb"
+          },
+          "input": null
+        },
+        "env": {
+          "path": "docs/UseDocs/library/env.md",
+          "fixture_dir": "tests/fixtures/docs/env",
+          "current_page": {
+            "bytes": 2804,
+            "sha256": "3f5ad8a6c43601937f5465d0ebdc079e64114ff832528e7ff294b9f3c7843c58"
+          },
+          "page": {
+            "bytes": 2655,
+            "sha256": "63d3fe676277252fac5beddcac92111559a87099dca2d6c52368f2d9fbb75069"
+          },
+          "example": {
+            "bytes": 467,
+            "sha256": "9ab09cf88eb5e4c16bc08a712f25e14739fee027074e014c8ff0e2ac7beedeeb"
+          },
+          "alias_source": {
+            "bytes": 470,
+            "sha256": "a8cb3149daec0193db2de4b6d42752c38812965de8e624f4a106c879de5c6e1d"
+          },
+          "golden": {
+            "bytes": 55,
+            "sha256": "2420b27b0eac750657ba5909a8928fdb74674104601c62ae2ef6d273f2ae5491"
+          },
+          "input": {
+            "bytes": 69,
+            "sha256": "f5233cf1df7c282e2e490cb092b835898882477c2cffe4c084ec194bac780522"
+          }
+        },
+        "log": {
+          "path": "docs/UseDocs/library/log.md",
+          "fixture_dir": "tests/fixtures/docs/log",
+          "current_page": {
+            "bytes": 2261,
+            "sha256": "fc4385f8a1218bd29d8d57ff450fa659b8cd8048f93a2f39bf88cc09309d986e"
+          },
+          "page": {
+            "bytes": 2052,
+            "sha256": "d4f350d3268a754f337adb5076c0c522b639e83316c7f924adb103665029ad60"
+          },
+          "example": {
+            "bytes": 264,
+            "sha256": "d7ec578f5f0177355a04f054831a5d1aac1b7ab0c24757e05f494992eedf5a8b"
+          },
+          "alias_source": {
+            "bytes": 267,
+            "sha256": "8e8097c106c0719b7cc568e6afc09c40c3dae0facc539a8f596dae6a02f01195"
+          },
+          "golden": {
+            "bytes": 103,
+            "sha256": "267d7726181b9bd4d38d57e4edd26f853ba09ed8aa400db46b589b3c73c27146"
+          },
+          "input": {
+            "bytes": 41,
+            "sha256": "30cf24e7a51b3e75a7ccda7f6448818dcbd4acb0b84e939e9e7083eeb019f129"
+          }
+        }
+      },
+      "a_local": {
+        "windows": {
+          "vm_entries": 6,
+          "vm_import_executions": 12,
+          "native_entries": 6,
+          "native_tutorial_artifacts": 24,
+          "extra_time_artifacts": 2,
+          "extra_log_timezone_executions": 4
+        },
+        "linux": {
+          "vm_entries": 6,
+          "vm_import_executions": 12,
+          "native_entries": 6,
+          "native_tutorial_artifacts": 24,
+          "extra_time_artifacts": 2,
+          "extra_log_timezone_executions": 4
+        }
+      },
+      "a_fix_windows": {
+        "vm_commands": 6,
+        "native_commands": 2,
+        "coff_complete": 8
+      },
+      "a_original_ci_slots": 4
+    },
+    "b": {
+      "modules": 6,
+      "import_paths": 12,
+      "exports": 16,
+      "active_intrinsic_wrappers": 15,
+      "pure_xiao_exports": 1,
+      "existing_registry_path_references": {
+        "code": 18,
+        "tests": 20,
+        "usedocs": 10
+      },
+      "matching_a_recorded_source_digests": 25,
+      "matching_tutorial_source_and_golden_pairs": 6,
+      "matching_b3_0e_fixture_sets": 6,
+      "current_registry_path_references": {
+        "code": 18,
+        "tests": 22,
+        "usedocs": 16
+      },
+      "registry": {
+        "bytes": 80909,
+        "sha256": "52edc916f5169c218d8e8a7a7483a9d2dde7c40e6954dda85bc59a154fc7e298"
+      }
+    },
+    "resources": {
+      "Windows": {
+        "time": 6,
+        "args": 9,
+        "cli": 4,
+        "fs": 8,
+        "env": 15,
+        "log": 13
+      },
+      "Linux": {
+        "time": 6,
+        "args": 9,
+        "cli": 4,
+        "fs": 8,
+        "env": 15,
+        "log": 13
+      }
+    },
+    "macos_resource_scope": {
+      "time": {
+        "common_local_cases": 6,
+        "ci_passed_by_name": [
+          "abi::abi_time::tests::host_wait_respects_duration_and_cooperative_cancel",
+          "abi::abi_time::tests::validates_borrowed_inputs_and_preserves_owned_output_on_failure",
+          "time::tests::controlled_sleep_checks_control_before_completion",
+          "time::tests::formats_frozen_bounds_and_negative_fractions"
+        ],
+        "without_matching_ci_pass_line": [
+          "time_driver_control_interrupts_a_long_sleep",
+          "time_vm_errors_and_child_clock_follow_the_frozen_contract"
+        ]
+      },
+      "args": {
+        "common_local_cases": 9,
+        "ci_passed_by_name": [
+          "abi::abi_args::tests::abi_validates_before_replacing_owned_output",
+          "arguments::tests::admission_checks_count_then_each_item_in_order",
+          "arguments::tests::allocation_failure_does_not_publish_a_partial_result",
+          "arguments::tests::host_encoding_is_strict_and_checks_items_in_order",
+          "arguments::tests::owned_results_keep_the_snapshot_private_and_independent"
+        ],
+        "without_matching_ci_pass_line": [
+          "args_snapshot_is_shared_with_children_and_scoped_to_one_run",
+          "native::args_cli_matches_native_goldens_and_boundaries",
+          "protocol_rejects_invalid_and_oversized_arguments_without_echoing_them",
+          "protocol_replays_frozen_args_from_all_three_entries"
+        ]
+      },
+      "cli": {
+        "common_local_cases": 4,
+        "ci_passed_by_name": [],
+        "without_matching_ci_pass_line": [
+          "cli_checks_static_and_dynamic_argument_types",
+          "cli_limits_count_and_utf8_bytes_before_grouping",
+          "cli_returns_two_fresh_groups_and_keeps_nul",
+          "native::args_cli_matches_native_goldens_and_boundaries"
+        ]
+      },
+      "fs": {
+        "common_local_cases": 7,
+        "ci_passed_by_name": [
+          "filesystem::tests::fs_atomic_no_replace_has_one_winner_and_no_staging_files",
+          "filesystem::tests::fs_enumeration_sorts_and_is_all_or_nothing",
+          "filesystem::tests::fs_error_order_and_budgets_precede_host_calls",
+          "filesystem::tests::fs_operations_handle_the_link_entry_and_preserve_its_target",
+          "filesystem::tests::fs_rename_and_remove_preserve_nonempty_directories",
+          "filesystem::tests::fs_write_precommit_cancel_and_deadline_clean_up"
+        ],
+        "without_matching_ci_pass_line": [
+          "fs_permission_and_validation_precede_host_access"
+        ]
+      },
+      "env": {
+        "common_local_cases": 15,
+        "ci_passed_by_name": [
+          "environment::tests::byte_limits_include_exact_name_and_value_boundaries",
+          "environment::tests::gates_host_source_and_keeps_distinct_snapshots",
+          "environment::tests::interruptions_preserve_entries_and_budget",
+          "environment::tests::output_allocation_failure_preserves_the_snapshot",
+          "environment::tests::pair_budget_counts_only_committed_names",
+          "environment::tests::platform_name_equivalence_governs_duplicate_lookup_and_removal",
+          "environment::tests::rejects_invalid_names_and_values",
+          "environment::tests::rejects_invalid_native_unicode",
+          "environment::tests::shares_committed_mutations_only_within_one_run",
+          "environment::tests::total_budget_accounts_for_replacement_and_failure",
+          "environment::tests::validates_types_authorization_arguments_and_budget_before_checkpoint"
+        ],
+        "without_matching_ci_pass_line": [
+          "cli_process_captures_only_authorized_omitted_environment",
+          "vm_environment_errors_and_byte_limits",
+          "vm_environment_is_shared_with_workers_and_uses_run_control",
+          "vm_snapshots_are_distinct_and_invalid_input_is_rejected_before_execution"
+        ]
+      },
+      "log": {
+        "common_local_cases": 13,
+        "ci_passed_by_name": [
+          "log::tests::attempts_include_1023_and_1024_and_reject_1025",
+          "log::tests::concurrent_writers_share_quotas_and_flush_whole_records_in_delivery_order",
+          "log::tests::controls_and_operation_timeout_apply_before_and_after_delivery_starts",
+          "log::tests::cumulative_bytes_include_separators_and_reject_one_over",
+          "log::tests::four_levels_empty_and_multibyte_messages_use_fixed_utc_and_flush",
+          "log::tests::message_and_encoded_byte_limits_include_the_boundary",
+          "log::tests::rejected_admission_and_failed_io_keep_the_right_quota_and_bytes",
+          "log::tests::signature_capabilities_parameters_and_budget_precede_host_access",
+          "log::tests::waiting_for_output_checks_control_and_deadline_without_reading_wall_clock",
+          "log::tests::wall_samples_can_go_back_and_clock_conversion_and_allocation_errors_propagate"
+        ],
+        "without_matching_ci_pass_line": [
+          "child_writes_use_one_run_quota_and_capture_even_with_one_debug_event",
+          "driver_control_uses_cancellation_before_an_expired_run",
+          "table_drop_uses_the_same_log_output_and_catch_finally_keep_release_order"
+        ]
+      }
+    },
+    "performance": {
+      "groups": 459,
+      "batches": 2295,
+      "missing_by_module": {
+        "time": 315,
+        "args": 105,
+        "cli": 195,
+        "fs": 150
+      },
+      "missing_batches": 765,
+      "platforms_by_module": {
+        "time": {
+          "Windows": {
+            "status": "passed",
+            "groups": 63,
+            "batches": 315,
+            "max_median_s": {
+              "vm": 0.7835915,
+              "native-o0": 0.054573799978,
+              "native-o3": 0.05023593333333334
+            },
+            "max_rss_increment_bytes": 7319552,
+            "max_doubling_ratio": 2.239331280539973
+          },
+          "Linux": {
+            "status": "passed",
+            "groups": 63,
+            "batches": 315,
+            "max_median_s": {
+              "vm": 0.527959242,
+              "native-o0": 0.037178237999999995,
+              "native-o3": 0.035240941500000005
+            },
+            "max_rss_increment_bytes": 2564096,
+            "max_doubling_ratio": 2.34671159130839
+          },
+          "macOS": {
+            "status": "unverified",
+            "groups": 63,
+            "missing_batches": 315,
+            "batches_per_backend": 105
+          }
+        },
+        "args": {
+          "Windows": {
+            "status": "passed",
+            "groups": 21,
+            "batches": 105,
+            "max_median_s": {
+              "vm": 0.0014661087499999999,
+              "native-o0": 0.00046233839285714283,
+              "native-o3": 0.00045433705357142857
+            },
+            "max_rss_increment_bytes": 8130560,
+            "max_doubling_ratio": 2.9747729138567203
+          },
+          "Linux": {
+            "status": "passed",
+            "groups": 21,
+            "batches": 105,
+            "max_median_s": {
+              "vm": 0.0009682247946428571,
+              "native-o0": 0.000200507283203125,
+              "native-o3": 0.0001992114287109375
+            },
+            "max_rss_increment_bytes": 3866624,
+            "max_doubling_ratio": 2.0075603051167277
+          },
+          "macOS": {
+            "status": "unverified",
+            "groups": 21,
+            "missing_batches": 105,
+            "batches_per_backend": 35
+          }
+        },
+        "cli": {
+          "Windows": {
+            "status": "passed",
+            "groups": 39,
+            "batches": 195,
+            "max_median_s": {
+              "vm": 0.8662156,
+              "native-o0": 0.1215134,
+              "native-o3": 0.1202231
+            },
+            "max_rss_increment_bytes": 8294400,
+            "max_doubling_ratio": 2.1381711308282108
+          },
+          "Linux": {
+            "status": "passed",
+            "groups": 39,
+            "batches": 195,
+            "max_median_s": {
+              "vm": 0.302613165,
+              "native-o0": 0.097675893,
+              "native-o3": 0.086742515
+            },
+            "max_rss_increment_bytes": 3932160,
+            "max_doubling_ratio": 2.4199567974242044
+          },
+          "macOS": {
+            "status": "unverified",
+            "groups": 39,
+            "missing_batches": 195,
+            "batches_per_backend": 65
+          }
+        },
+        "fs": {
+          "Windows": {
+            "status": "passed",
+            "groups": 30,
+            "batches": 150,
+            "max_median_s": {
+              "vm": 0.00809593846153846,
+              "native-o0": 0.007671653846153846,
+              "native-o3": 0.009604845454545456
+            },
+            "max_rss_increment_bytes": 9347072,
+            "max_doubling_ratio": 2.174413601092008
+          },
+          "Linux": {
+            "status": "passed",
+            "groups": 30,
+            "batches": 150,
+            "max_median_s": {
+              "vm": 0.00610503725,
+              "native-o0": 0.00622258925,
+              "native-o3": 0.006489989291666667
+            },
+            "max_rss_increment_bytes": 17821696,
+            "max_doubling_ratio": 2.140523057354947
+          },
+          "macOS": {
+            "status": "unverified",
+            "groups": 30,
+            "missing_batches": 150,
+            "batches_per_backend": 50
+          }
+        },
+        "env": {
+          "Windows": {
+            "status": "passed",
+            "groups": 42,
+            "batches": 210,
+            "max_median_s": {
+              "vm": 0.003920803125,
+              "native-o0": 0.0012703337492,
+              "native-o3": 0.0011659333331458333
+            },
+            "max_rss_increment_bytes": 10461184,
+            "max_doubling_ratio": 2.354304315743938
+          },
+          "Linux": {
+            "status": "passed",
+            "groups": 42,
+            "batches": 210,
+            "max_median_s": {
+              "vm": 0.0019574651874999997,
+              "native-o0": 0.0005242905874958333,
+              "native-o3": 0.00048188918750961536
+            },
+            "max_rss_increment_bytes": 14319616,
+            "max_doubling_ratio": 2.1565206135327615
+          },
+          "macOS": {
+            "status": "passed",
+            "groups": 42,
+            "batches": 210,
+            "max_median_s": {
+              "vm": 0.0008644013749999998,
+              "native-o0": 0.000270181640625,
+              "native-o3": 0.00026408398436914064
+            },
+            "max_rss_increment_bytes": 21135360,
+            "max_doubling_ratio": 2.2437666647562144
+          }
+        },
+        "log": {
+          "Windows": {
+            "status": "passed",
+            "groups": 9,
+            "batches": 45,
+            "max_median_s": {
+              "vm": 0.01938248,
+              "native-o0": 0.007180621428571428,
+              "native-o3": 0.007014833333333333
+            },
+            "max_rss_increment_bytes": 9019392,
+            "max_doubling_ratio": 2.036059354945857
+          },
+          "Linux": {
+            "status": "passed",
+            "groups": 9,
+            "batches": 45,
+            "max_median_s": {
+              "vm": 0.008749615136363636,
+              "native-o0": 0.0026784882708333333,
+              "native-o3": 0.0026678289166666667
+            },
+            "max_rss_increment_bytes": 14102528,
+            "max_doubling_ratio": 2.0060423277265684
+          },
+          "macOS": {
+            "status": "passed",
+            "groups": 9,
+            "batches": 45,
+            "max_median_s": {
+              "vm": 0.0103981041,
+              "native-o0": 0.00632,
+              "native-o3": 0.00638425
+            },
+            "max_rss_increment_bytes": 28131328,
+            "max_doubling_ratio": 2.2416608146067416
+          }
+        }
+      }
+    },
+    "ci": {
+      "run_id": 46510958596,
+      "result_attempt": 2,
+      "successful_jobs": 6,
+      "first_attempt": {
+        "run_id": 46510958596,
+        "job_id": 142174103100,
+        "attempt": 1,
+        "conclusion": "cancelled",
+        "log_download_exit": 1,
+        "http_status": 404,
+        "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/jobs/142174103100.log"
+      },
+      "default_linux_vm_executions": 12,
+      "platforms": {
+        "Windows": {
+          "tutorial_vm": 12,
+          "tutorial_o0": 12,
+          "tutorial_o3": 12,
+          "tutorial_time_extra": 2,
+          "tutorial_repeated_log_invocations": 4,
+          "carrier_vm": 13,
+          "carrier_o0": 14,
+          "carrier_o3": 14,
+          "coff_complete": 54,
+          "log_specialists": {
+            "capabilities": 6,
+            "performance": 6
+          },
+          "run_id": 46510958596,
+          "job_id": 142174103220,
+          "attempt": 1
+        },
+        "Linux": {
+          "tutorial_vm": 12,
+          "tutorial_o0": 12,
+          "tutorial_o3": 12,
+          "tutorial_time_extra": 2,
+          "tutorial_repeated_log_invocations": 4,
+          "carrier_vm": 13,
+          "carrier_o0": 14,
+          "carrier_o3": 14,
+          "coff_complete": null,
+          "log_specialists": {
+            "capabilities": 6,
+            "performance": 6
+          },
+          "run_id": 46510958596,
+          "job_id": 142174103010,
+          "attempt": 1
+        },
+        "macOS": {
+          "tutorial_vm": 12,
+          "tutorial_o0": 12,
+          "tutorial_o3": 12,
+          "tutorial_time_extra": 2,
+          "tutorial_repeated_log_invocations": 4,
+          "carrier_vm": 13,
+          "carrier_o0": 14,
+          "carrier_o3": 14,
+          "coff_complete": null,
+          "log_specialists": {
+            "capabilities": 6,
+            "performance": 6
+          },
+          "run_id": 46510958596,
+          "job_id": 142198034737,
+          "attempt": 2
+        }
+      }
+    },
+    "b1": {
+      "products": 20,
+      "contracts": 9,
+      "resources": 18,
+      "ci_paths": 4,
+      "guards": 28,
+      "guard_exit_codes": {
+        "0": 4,
+        "1": 22,
+        "101": 2
+      },
+      "historical_f10": {
+        "path": "docs/DevDocs/assets/20o-b1-imp/rem-identity-final-41464439400/evidence.json",
+        "run_id": 41464439400,
+        "attempt": 2,
+        "current_enabled": false,
+        "historical_samples": 721,
+        "manifest_sha256": "2bb810546b2400b4a20942859772ce99e2ce24e4cc052c0b2f0ba8cce623f307",
+        "product": "44dc9d6efa5e636ee6d83aa9db3722237aae7c43",
+        "tools": "df27ca75670cf30bee696bec8c4d96fea31bcf40"
+      }
+    }
+  },
+  "failure_history": {
+    "a_local": [
+      {
+        "platform": "windows",
+        "attempt": "first-probe",
+        "archive": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs.zip",
+        "member_prefix": "windows/first-probe",
+        "command_receipts": [
+          {
+            "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs.zip",
+            "archive_member": "windows/first-probe/command.json",
+            "bytes": 568,
+            "sha256": "89711a63f3aaf968e623b55eab981416904f15277a0904569814eb9398540a75",
+            "exit": 101
+          }
+        ],
+        "recorded": {
+          "cargo_exit": 101,
+          "failed_cases": [
+            "time",
+            "fs",
+            "log"
+          ],
+          "path": "windows/first-probe"
+        }
+      },
+      {
+        "platform": "windows",
+        "attempt": "exact-attempt-1",
+        "archive": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs.zip",
+        "member_prefix": "windows/exact-attempt-1",
+        "command_receipts": [],
+        "recorded": {
+          "exit": {
+            "runtime": 0,
+            "vm": 0,
+            "native": 0
+          },
+          "path": "windows/exact-attempt-1"
+        }
+      },
+      {
+        "platform": "windows",
+        "attempt": "exact-attempt-2",
+        "archive": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs.zip",
+        "member_prefix": "windows/exact-attempt-2",
+        "command_receipts": [
+          {
+            "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs.zip",
+            "archive_member": "windows/exact-attempt-2/native-launch/command.json",
+            "bytes": 398,
+            "sha256": "e90414188b53012411d56d37e7c11019875bb9fe3f6807afdcd17b6d9045f48b",
+            "exit": 0
+          }
+        ],
+        "recorded": {
+          "exit": {
+            "runtime": 0,
+            "vm": 0,
+            "native": 0
+          },
+          "path": "windows/exact-attempt-2"
+        }
+      },
+      {
+        "platform": "windows",
+        "attempt": "exact-attempt-3",
+        "archive": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs.zip",
+        "member_prefix": "windows/exact-attempt-3",
+        "command_receipts": [
+          {
+            "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs.zip",
+            "archive_member": "windows/exact-attempt-3/native-launch/command.json",
+            "bytes": 398,
+            "sha256": "1f7e7318b821bd0da1b6ba2f60e9ad43f48a85ca5538143c52a4e6987dc2c75f",
+            "exit": 1
+          }
+        ],
+        "recorded": {
+          "exit": {
+            "runtime": 0,
+            "vm": 0,
+            "native": 1
+          },
+          "path": "windows/exact-attempt-3"
+        }
+      },
+      {
+        "platform": "windows",
+        "attempt": "exact-attempt-4",
+        "archive": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs.zip",
+        "member_prefix": "windows/exact-attempt-4",
+        "command_receipts": [
+          {
+            "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs.zip",
+            "archive_member": "windows/exact-attempt-4/native-launch/command.json",
+            "bytes": 398,
+            "sha256": "b6da41caa74b95f7ef7fedb6ba6e3db383f39c9391f916e9d6f83ce0b18c05aa",
+            "exit": 0
+          }
+        ],
+        "recorded": {
+          "exit": {
+            "runtime": 0,
+            "vm": 0,
+            "native": 0
+          },
+          "path": "windows/exact-attempt-4"
+        }
+      },
+      {
+        "platform": "linux",
+        "attempt": "first-probe",
+        "archive": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs.zip",
+        "member_prefix": "linux/first-probe",
+        "command_receipts": [],
+        "recorded": {
+          "cargo_exit": 101,
+          "failed_cases": [
+            "time",
+            "fs",
+            "log"
+          ],
+          "path": "linux/first-probe"
+        }
+      },
+      {
+        "platform": "linux",
+        "attempt": "exact-attempt-1",
+        "archive": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs.zip",
+        "member_prefix": "linux/exact-attempt-1",
+        "command_receipts": [],
+        "recorded": {
+          "exit": {
+            "runtime": 0,
+            "vm": 0,
+            "native": 0
+          },
+          "path": "linux/exact-attempt-1"
+        }
+      },
+      {
+        "platform": "linux",
+        "attempt": "exact-attempt-2",
+        "archive": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs.zip",
+        "member_prefix": "linux/exact-attempt-2",
+        "command_receipts": [],
+        "recorded": {
+          "exit": {
+            "runtime": 0,
+            "vm": 0,
+            "native": 0
+          },
+          "path": "linux/exact-attempt-2"
+        }
+      },
+      {
+        "platform": "linux",
+        "attempt": "exact-attempt-3",
+        "archive": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs.zip",
+        "member_prefix": "linux/exact-attempt-3",
+        "command_receipts": [],
+        "recorded": {
+          "exit": {
+            "runtime": 0,
+            "vm": 0,
+            "native": 0
+          },
+          "path": "linux/exact-attempt-3"
+        }
+      },
+      {
+        "platform": "linux",
+        "attempt": "exact-attempt-4",
+        "archive": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs.zip",
+        "member_prefix": "linux/exact-attempt-4",
+        "command_receipts": [],
+        "recorded": {
+          "exit": {
+            "runtime": 0,
+            "vm": 0,
+            "native": 0
+          },
+          "path": "linux/exact-attempt-4"
+        }
+      }
+    ],
+    "a_fix_docs": [
+      {
+        "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/a-fix-logs.zip",
+        "archive_member": "gates/docs/command.json",
+        "bytes": 590,
+        "sha256": "2f84ac7a6b4bcbd26b42d0f4706446a9ae95d4bd48c4648cccbe23e247a0b5c4",
+        "exit": 1
+      },
+      {
+        "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/a-fix-logs.zip",
+        "archive_member": "gates/docs-retry-1/command.json",
+        "bytes": 605,
+        "sha256": "10cbe18c50d8b1d5cee74068dc72e85f11c1d7d69d4677ec27bc3d73cfe6a1ea",
+        "exit": 0
+      }
+    ],
+    "b_review": {
+      "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/README-B.md",
+      "registry_status_changes": 0
+    },
+    "c_first_ci": {
+      "run_id": 46510958596,
+      "job_id": 142174103100,
+      "attempt": 1,
+      "conclusion": "cancelled",
+      "log_download_exit": 1,
+      "http_status": 404,
+      "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/jobs/142174103100.log"
+    },
+    "c_resource_retries": [
+      {
+        "first": {
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/windows-local.zip",
+          "archive_member": "tests-1/resource/time/host_wait_respects_duration_and_cooperative_cancel/command.json",
+          "bytes": 862,
+          "sha256": "d0b40e48b5b19b0f221f9a93a70be9f891c91032a93ae8f1de9c8c6e150903b0",
+          "exit": 0,
+          "counts": [
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "retry": {
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/windows-local.zip",
+          "archive_member": "supplement-1/resource/time/host_wait_respects_duration_and_cooperative_cancel/command.json",
+          "bytes": 871,
+          "sha256": "4e6c1f3600f641f58806cfd3510c637525136920bdac3caa06e69f30028ba2f2",
+          "exit": 0
+        }
+      },
+      {
+        "first": {
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/windows-local.zip",
+          "archive_member": "tests-1/resource/time/validates_borrowed_inputs_and_preserves_owned_output_on_failure/command.json",
+          "bytes": 888,
+          "sha256": "4ece0f851af7af91cd0a8ab19560220df844610ca6c36f0fd97ca5afc1313fcf",
+          "exit": 0,
+          "counts": [
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "retry": {
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/windows-local.zip",
+          "archive_member": "supplement-1/resource/time/validates_borrowed_inputs_and_preserves_owned_output_on_failure/command.json",
+          "bytes": 897,
+          "sha256": "0f81a15304e7b203d052861afbb7ca52d05b0c3bdee403f02412bf9366a32ca6",
+          "exit": 0
+        }
+      },
+      {
+        "first": {
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/windows-local.zip",
+          "archive_member": "tests-1/resource/args/abi_validates_before_replacing_owned_output/command.json",
+          "bytes": 848,
+          "sha256": "c8bdbeef04ebe6f8900f4267f4913c7d3b950d8b5b07f655e660bea21c8dd63b",
+          "exit": 0,
+          "counts": [
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "retry": {
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/windows-local.zip",
+          "archive_member": "supplement-1/resource/args/abi_validates_before_replacing_owned_output/command.json",
+          "bytes": 857,
+          "sha256": "a8f6cc62c72b5a628b1726f88ce8e1d94dc82b5e068aefb9106e225cf30334a7",
+          "exit": 0
+        }
+      },
+      {
+        "first": {
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/windows-local.zip",
+          "archive_member": "tests-1/resource/args/args_cli_matches_native_goldens_and_boundaries/command.json",
+          "bytes": 926,
+          "sha256": "9728252cb1b63741a4eee8660a73e2eb681c21be3a64806abc57464a53c2923e",
+          "exit": 101,
+          "counts": [
+            [
+              0,
+              1,
+              0
+            ]
+          ]
+        },
+        "retry": {
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/windows-local.zip",
+          "archive_member": "args-native-2/entry/command.json",
+          "bytes": 921,
+          "sha256": "7f479cde4aea99678b1574fad3cc6b18def33f8c3fe5a01583e6f58fea904344",
+          "exit": 0
+        }
+      },
+      {
+        "first": {
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/windows-local.zip",
+          "archive_member": "tests-1/resource/cli/args_cli_matches_native_goldens_and_boundaries/command.json",
+          "bytes": 926,
+          "sha256": "795ec279d02f7ed68147e0bb92c708143ced557f11d6078213e419ae55ebc733",
+          "exit": 101,
+          "counts": [
+            [
+              0,
+              1,
+              0
+            ]
+          ]
+        },
+        "retry": {
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/windows-local.zip",
+          "archive_member": "args-native-2/entry/command.json",
+          "bytes": 921,
+          "sha256": "7f479cde4aea99678b1574fad3cc6b18def33f8c3fe5a01583e6f58fea904344",
+          "exit": 0
+        }
+      },
+      {
+        "first": {
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/linux-local.zip",
+          "archive_member": "tests-3/resource/time/host_wait_respects_duration_and_cooperative_cancel/command.json",
+          "bytes": 877,
+          "sha256": "3321a23f7db50e4e52eaf236d2d3b4b4215f7905270c8fd86adbac24ebf09d7f",
+          "exit": 0,
+          "counts": [
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "retry": {
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/linux-local.zip",
+          "archive_member": "supplement-1/resource/time/host_wait_respects_duration_and_cooperative_cancel/command.json",
+          "bytes": 886,
+          "sha256": "fe41683c10c5ba201e3e2572db5067a449349a5841938532bf95dc8e1294c905",
+          "exit": 0
+        }
+      },
+      {
+        "first": {
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/linux-local.zip",
+          "archive_member": "tests-3/resource/time/validates_borrowed_inputs_and_preserves_owned_output_on_failure/command.json",
+          "bytes": 903,
+          "sha256": "9d7d5c984861a5040789b3b3cd4a81dc689470d269ea8206d08ac6a8e78924e3",
+          "exit": 0,
+          "counts": [
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "retry": {
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/linux-local.zip",
+          "archive_member": "supplement-1/resource/time/validates_borrowed_inputs_and_preserves_owned_output_on_failure/command.json",
+          "bytes": 912,
+          "sha256": "d78996363482df62fba60f40e97331049dcf91b5610ce4d50911bfbe886363da",
+          "exit": 0
+        }
+      },
+      {
+        "first": {
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/linux-local.zip",
+          "archive_member": "tests-3/resource/args/abi_validates_before_replacing_owned_output/command.json",
+          "bytes": 863,
+          "sha256": "2e747bc1738c3f72774c1b8e9d0f336603471ee1198679000f5e2f40eba641cf",
+          "exit": 0,
+          "counts": [
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "retry": {
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/linux-local.zip",
+          "archive_member": "supplement-1/resource/args/abi_validates_before_replacing_owned_output/command.json",
+          "bytes": 872,
+          "sha256": "21e6da086434609738dd6b99d10bdc473bd0aa4802124c7766ee93782bbc1218",
+          "exit": 0
+        }
+      },
+      {
+        "first": {
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/linux-local.zip",
+          "archive_member": "tests-3/resource/args/args_cli_matches_native_goldens_and_boundaries/command.json",
+          "bytes": 941,
+          "sha256": "a8ce1cdaeef676198002b3190fe7b78c79a7e1c1100eaa017b51bc233010789c",
+          "exit": 101,
+          "counts": [
+            [
+              0,
+              1,
+              0
+            ]
+          ]
+        },
+        "retry": {
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/linux-local.zip",
+          "archive_member": "args-native-2/entry/command.json",
+          "bytes": 936,
+          "sha256": "22217b24f0816fafeccfa66b6113d86df975cf314274fdc795d7ecb69863d579",
+          "exit": 0
+        }
+      },
+      {
+        "first": {
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/linux-local.zip",
+          "archive_member": "tests-3/resource/cli/args_cli_matches_native_goldens_and_boundaries/command.json",
+          "bytes": 941,
+          "sha256": "9fd9c3f24532a56692b192f55ff23336b981bcb47fc06c7380031792398ad5cd",
+          "exit": 101,
+          "counts": [
+            [
+              0,
+              1,
+              0
+            ]
+          ]
+        },
+        "retry": {
+          "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/linux-local.zip",
+          "archive_member": "args-native-2/entry/command.json",
+          "bytes": 936,
+          "sha256": "22217b24f0816fafeccfa66b6113d86df975cf314274fdc795d7ecb69863d579",
+          "exit": 0
+        }
+      }
+    ],
+    "c_docs": [
+      {
+        "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/gates-windows.zip",
+        "archive_member": "gates-final/docs/command.json",
+        "bytes": 412,
+        "sha256": "cc036637c68581934d73bf585988060d9d6463ab1c174162912041634f4c5592",
+        "exit": 1
+      },
+      {
+        "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/gates-windows.zip",
+        "archive_member": "gates-final/docs-retry/command.json",
+        "bytes": 411,
+        "sha256": "4df61410f0c477b98fe760c3bf556cfe658c20033661074d726a153baf77146f",
+        "exit": 0
+      }
+    ],
+    "c_windows_args": {
+      "first": {
+        "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/retries.zip",
+        "archive_prefix": "windows/sample-args-2/args",
+        "doubling_ratio": 3.250536778077885,
+        "status": "failed"
+      },
+      "retry": {
+        "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/performance-windows-args.zip",
+        "archive_prefix": "sample-args-3",
+        "doubling_ratio": 2.6316468734704617,
+        "groups": 21,
+        "status": "passed"
+      }
+    }
+  }
+}
