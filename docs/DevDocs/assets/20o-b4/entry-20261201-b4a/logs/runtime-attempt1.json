@@ -1,0 +1,49 @@
+{
+  "argv": [
+    "D:\\Programs\\Python\\Python312\\python.exe",
+    "D:\\project\\Xiao\\Xiao\\tools\\gates\\controlled-cargo.py",
+    "--delegate",
+    "D:\\Program Files\\.cargo\\bin\\cargo.exe",
+    "+1.96.0",
+    "test",
+    "--locked",
+    "-p",
+    "xiao-runtime",
+    "--lib",
+    "json_value::tests::",
+    "--",
+    "--nocapture"
+  ],
+  "cwd": "D:\\project\\Xiao\\Xiao\\core\\rust",
+  "shell": "PowerShell 7.6.10",
+  "started_utc": "2026-12-01T14:54:41.4368971+00:00",
+  "elapsed_seconds": 82.6537961,
+  "exit": 0,
+  "exact_match": null,
+  "tests": {
+    "groups": 1,
+    "passed": 9,
+    "failed": 0,
+    "ignored": 0,
+    "filtered_out": 323
+  },
+  "environment": {
+    "CARGO_TARGET_DIR": "D:\\project\\Xiao\\Xiao\\target\\b4a-20261201\\cargo",
+    "CARGO_PROFILE_TEST_OPT_LEVEL": "1",
+    "CARGO_PROFILE_TEST_DEBUG": "0",
+    "CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER": "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.51.36231\\bin\\Hostx64\\x64\\link.exe",
+    "WindowsSDKVersion": "10.0.26100.0\\",
+    "XIAO_HOME": "D:\\project\\Xiao\\Xiao\\target\\b4a-20261201\\xiao",
+    "XIAO_RUST_DOC_ADAPTER": null
+  },
+  "stdout": {
+    "sha256": "dbe4306a146845c61fd73869f18d4fc83f448c71ceefc038b8a9fe122e1604c7",
+    "bytes": 1087,
+    "path": "runtime-attempt1.stdout.log"
+  },
+  "stderr": {
+    "sha256": "61c11aafd00dd1ffab1969452809218f40123148b19a37f828b8ca4e797421b8",
+    "bytes": 2128,
+    "path": "runtime-attempt1.stderr.log"
+  }
+}
