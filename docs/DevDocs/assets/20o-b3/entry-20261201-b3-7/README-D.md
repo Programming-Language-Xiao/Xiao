@@ -59,4 +59,9 @@ python -B -X utf8 docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/audit-d.py --se
 
 ## 审计工具编码修复
 
+本地复算 `audit-d.py --verify` 时，`tools/gates/b3-carrier-audit.py` 的 `normalized` 只接受 UTF-8，Windows 子进程的本地化 stderr（GBK 字节 0xa1）导致解码失败。改为先按 UTF-8 解码、失败回退 `gb18030`（`errors="replace"`），不影响正常 UTF-8 路径与已归档摘要。
+
+修复后复算仍被 `guard_bodies` 拒绝：它要求当前 `maintenance-regression.yml` 与 E 批封存的 CI_HEAD 逐字节一致，而 B3-6 之后该工作流已加入 carrier 步骤并调整超时，E 的守卫自检只能在其 CI_HEAD 上下文复跑。D 的 `doc-gates.json` 是 D 生成时（工作流尚未变更）的原始记录；该绑定限制不影响 D 已归档证据。
+
+
 本地复算 `audit-d.py --verify` 时，`tools/gates/b3-carrier-audit.py` 的 `normalized` 只接受 UTF-8，Windows 子进程的本地化 stderr（GBK 字节 0xa1）导致解码失败。改为先按 UTF-8 解码、失败回退 `gb18030`（`errors="replace"`），不影响正常 UTF-8 路径与已归档摘要。复算结果见提交记录。
