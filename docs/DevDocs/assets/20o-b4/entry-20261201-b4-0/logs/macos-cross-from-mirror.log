@@ -1,0 +1,17 @@
++ entry_dir=/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/20o-b4/entry-20261201-b4-0
++ transfer=/mnt/c/Users/xiaoc/AppData/Local/Temp/xiao-b4-0-lock-27a2a953-0eed-438d-97d7-9c2a586c535a
+++ mktemp -d -t xiao-b4-0-macos.XXXXXXXX
++ task_root=/tmp/xiao-b4-0-macos.WFWp2J6U
+++ rustc +1.96.0 --print sysroot
++ toolchain_root=/home/xiaoczx/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu
++ std_package=rust-std-1.96.0-aarch64-apple-darwin
++ cd /mnt/c/Users/xiaoc/AppData/Local/Temp/xiao-b4-0-lock-27a2a953-0eed-438d-97d7-9c2a586c535a
++ sha256sum -c rust-std-1.96.0-aarch64-apple-darwin.tar.xz.sha256
+rust-std-1.96.0-aarch64-apple-darwin.tar.xz: OK
++ tar -xJf rust-std-1.96.0-aarch64-apple-darwin.tar.xz -C /tmp/xiao-b4-0-macos.WFWp2J6U rust-std-1.96.0-aarch64-apple-darwin/rust-std-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin
++ cd /tmp/xiao-b4-0-macos.WFWp2J6U
++ mkdir -p sysroot/lib/rustlib
++ ln -s /home/xiaoczx/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu sysroot/lib/rustlib/x86_64-unknown-linux-gnu
++ ln -s /tmp/xiao-b4-0-macos.WFWp2J6U/rust-std-1.96.0-aarch64-apple-darwin/rust-std-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin sysroot/lib/rustlib/aarch64-apple-darwin
++ cd /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/20o-b4/entry-20261201-b4-0
++ python3 -B -X utf8 probe/run.py aarch64-apple-darwin logs/macos-cross-check.log --check-only --sysroot /tmp/xiao-b4-0-macos.WFWp2J6U/sysroot --vendor /mnt/c/Users/xiaoc/AppData/Local/Temp/xiao-b4-0-lock-27a2a953-0eed-438d-97d7-9c2a586c535a/vendor

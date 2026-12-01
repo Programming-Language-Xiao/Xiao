@@ -1,0 +1,44 @@
+system=Linux release=6.6.114.1-microsoft-standard-WSL2 machine=x86_64
+cwd=/tmp/xiao-b4-0-8w4odb79
+CARGO_HOME=/tmp/xiao-b4-0-8w4odb79/cache
+CARGO_TARGET_DIR=/tmp/xiao-b4-0-8w4odb79/target
+vendor=/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/20o-b4/entry-20261201-b4-0
+$ rustc +1.96.0 -vV
+[stdout]
+rustc 1.96.0 (ac68faa20 2026-05-25)
+binary: rustc
+commit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96
+commit-date: 2026-05-25
+host: x86_64-unknown-linux-gnu
+release: 1.96.0
+LLVM version: 22.1.2
+[stderr]
+[exit 0]
+$ cargo +1.96.0 --version
+[stdout]
+cargo 1.96.0 (30a34c682 2026-05-25)
+[stderr]
+[exit 0]
+$ cargo +1.96.0 tree --locked --target x86_64-unknown-linux-gnu -e features --features lossless
+[stdout]
+[stderr]
+error: failed to get `serde_json` as a dependency of package `xiao-b4-0-host-probe v0.0.0 (/tmp/xiao-b4-0-8w4odb79)`
+
+Caused by:
+  failed to load source for dependency `serde_json`
+
+Caused by:
+  unable to update registry `crates-io`
+
+Caused by:
+  failed to query replaced source registry `crates-io`
+
+Caused by:
+  failed to load checksum `.cargo-checksum.json` of xiao-b4-0-host-probe v0.0.0
+
+Caused by:
+  failed to read `/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/20o-b4/entry-20261201-b4-0/probe/.cargo-checksum.json`
+
+Caused by:
+  No such file or directory (os error 2)
+[exit 101]

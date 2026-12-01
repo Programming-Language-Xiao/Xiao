@@ -1,0 +1,19 @@
+import std.json as json
+
+document = json.parse("{\"city\":\"雪\",\"exact\":9007199254740993,\"items\":[null,true]}")
+items = json.table_get(document, "items")
+updated_items = json.array_push(items, json.new_bool(false))
+updated = json.table_set(document, "items", updated_items)
+
+print(json.kind(document))
+print(json.as_string(json.table_get(document, "city")))
+print(json.number_text(json.table_get(document, "exact")))
+print(json.kind(json.array_get(items, 0)))
+print(json.table_has(document, "missing"))
+print(json.stringify(document))
+print(json.stringify(updated))
+
+try
+    json.parse("{\"a\":1,\"a\":2}")
+catch failure as TypeError
+    print(error_code(failure))

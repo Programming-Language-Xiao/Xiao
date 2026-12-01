@@ -1,0 +1,355 @@
+{
+  "schema_version": 1,
+  "stage": "B4-0",
+  "recorded_on": "2026-12-01",
+  "status": "pending_hub_signoff_and_macos_native_probe",
+  "b4_0_started": true,
+  "b4_0_passed": false,
+  "b4_a_entry_ready": false,
+  "decisions_approved": false,
+  "contract_candidate_recorded": true,
+  "tutorial_candidates_recorded": true,
+  "b4_started": false,
+  "b4_product_started": false,
+  "no_product_change": true,
+  "registry_entries_created": false,
+  "official_tutorials_changed": false,
+  "test_fixtures_installed": false,
+  "old_721_executed": false,
+  "committed": false,
+  "pushed": false,
+  "baseline": {
+    "commit": "bbd6cb630f84533b84034ed1cc6a344d28fa586c",
+    "tree": "7cd8b93eb7b55370060fcd0982a9965659edd6c5",
+    "b3_handoff": {
+      "path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/b4-handoff.json",
+      "bytes": 221143,
+      "sha256": "20751a721c4938e92b1bcf3c6a8d406013266d34432d57f146f07eb8c051c6cb"
+    },
+    "runtime_abi": "1.20",
+    "generator": 28,
+    "stdlib_interface": 1,
+    "archive_index": "1.1",
+    "logs": [
+      "docs/DevDocs/assets/20o-b4/entry-20261201-b4-0/logs/baseline.log"
+    ]
+  },
+  "contract": {
+    "path": "docs/DevDocs/20o-b4-0-freeze.md",
+    "bytes": 22307,
+    "sha256": "106bc8eb8ed60a2a6f8de7f59dbd1133c617b09349f0fb1648549f7ad6696426"
+  },
+  "planning": {
+    "path": "docs/DevDocs/20o-b4-json-toml-plan.md",
+    "bytes": 12472,
+    "sha256": "f35916192bbc1ac0686a03723666b27f00a32ef2de42bc46ba998dae7b2bd88f"
+  },
+  "accepted_direction": "D-7",
+  "host_probe": {
+    "windows": {
+      "target": "x86_64-pc-windows-msvc",
+      "kind": "native",
+      "status": "passed",
+      "mode_exit_codes": [
+        0,
+        0
+      ],
+      "log": "docs/DevDocs/assets/20o-b4/entry-20261201-b4-0/logs/windows.log",
+      "timings_1_mib": [
+        {
+          "feature_mode": "workspace",
+          "format": "json",
+          "median_ns": 4370750
+        },
+        {
+          "feature_mode": "workspace",
+          "format": "toml",
+          "median_ns": 14745950
+        },
+        {
+          "feature_mode": "extra",
+          "format": "json",
+          "median_ns": 4809925
+        },
+        {
+          "feature_mode": "extra",
+          "format": "toml",
+          "median_ns": 15250550
+        }
+      ]
+    },
+    "linux": {
+      "target": "x86_64-unknown-linux-gnu",
+      "kind": "WSL2",
+      "status": "passed",
+      "mode_exit_codes": [
+        0,
+        0
+      ],
+      "log": "docs/DevDocs/assets/20o-b4/entry-20261201-b4-0/logs/linux-wsl.log",
+      "timings_1_mib": [
+        {
+          "feature_mode": "workspace",
+          "format": "json",
+          "median_ns": 2280901
+        },
+        {
+          "feature_mode": "workspace",
+          "format": "toml",
+          "median_ns": 10122936
+        },
+        {
+          "feature_mode": "extra",
+          "format": "json",
+          "median_ns": 2539593
+        },
+        {
+          "feature_mode": "extra",
+          "format": "toml",
+          "median_ns": 10039022
+        }
+      ],
+      "alternative_vendor_attempt": {
+        "status": "failed",
+        "exit_code": 101,
+        "reason": "传入的替代源目录解析到了错误路径，联网执行已通过",
+        "log": "docs/DevDocs/assets/20o-b4/entry-20261201-b4-0/logs/linux-wsl-vendor.log"
+      }
+    },
+    "macos": {
+      "target": "aarch64-apple-darwin",
+      "cross": {
+        "kind": "cargo check in WSL2",
+        "status": "passed",
+        "mode_exit_codes": [
+          0,
+          0
+        ],
+        "rust_std_sha256": "439c4f71060b913e00db3a2e01340b2da0aa49978b843e36871f3250267c63f8",
+        "log": "docs/DevDocs/assets/20o-b4/entry-20261201-b4-0/logs/macos-cross-check.log",
+        "setup": "docs/DevDocs/assets/20o-b4/entry-20261201-b4-0/logs/macos-cross-from-mirror.log"
+      },
+      "native": {
+        "status": "unverifiable",
+        "reason": "当前会话无 macOS ARM64 原生执行环境",
+        "replay": "python3 -B -X utf8 probe/run.py aarch64-apple-darwin macos-replay.log"
+      },
+      "attempt_logs": [
+        "docs/DevDocs/assets/20o-b4/entry-20261201-b4-0/logs/macos-cross-setup.log",
+        "docs/DevDocs/assets/20o-b4/entry-20261201-b4-0/logs/macos-download-windows.log",
+        "docs/DevDocs/assets/20o-b4/entry-20261201-b4-0/logs/macos-download-mirrors.log",
+        "docs/DevDocs/assets/20o-b4/entry-20261201-b4-0/logs/macos-download-resume.log",
+        "docs/DevDocs/assets/20o-b4/entry-20261201-b4-0/logs/vendor.log"
+      ]
+    },
+    "windows_linux_semantic_comparison": {
+      "status": "passed",
+      "identical_lines": 294,
+      "sha256_utf8_lf": "1ad0b6bd6eec7aea48303e1595ad33e206097f27648d47d0353f2e29062e6f35",
+      "scope": "json、json-raw、toml 行，覆盖两组特性，排除平台标识与计时"
+    }
+  },
+  "tutorials": {
+    "status": "planned",
+    "manifest": "docs/DevDocs/assets/20o-b4/entry-20261201-b4-0/tutorials.json",
+    "syntax_checked": 2,
+    "independent_goldens": 2,
+    "product_execution": false,
+    "initial_log": "docs/DevDocs/assets/20o-b4/entry-20261201-b4-0/logs/tutorial-syntax-initial.log",
+    "initial_correction": "早期候选的 json_value 显式注解在基线前端报 X04-PARSE-007。定稿使用推断，使用现有 TypeError 捕获类型"
+  },
+  "verification": {
+    "bun": "1.4.0",
+    "doc_gates": {
+      "docs": {
+        "command": "bun run check:docs",
+        "status": "passed",
+        "exit_code": 0,
+        "log": "docs/DevDocs/assets/20o-b4/entry-20261201-b4-0/logs/docs.log"
+      },
+      "layout": {
+        "command": "bun run check:layout",
+        "status": "passed",
+        "exit_code": 0,
+        "log": "docs/DevDocs/assets/20o-b4/entry-20261201-b4-0/logs/layout.log"
+      }
+    },
+    "linked_documents_checked": true,
+    "contract_crosscheck": {
+      "signatures": 26,
+      "limits": 7,
+      "error_codes": 22
+    },
+    "git_diff_check": 0,
+    "protected_scope_diff": 0,
+    "product_locks_match_baseline": true
+  },
+  "handoff": {
+    "waiting_for": [
+      "B4-0-API",
+      "B4-0-TOML",
+      "B4-0-LIMITS",
+      "B4-0-CARRIER",
+      "B4-0-MACOS"
+    ],
+    "recommended_batches": {
+      "B4A": "共享值与 JSON，原规划 B4-1",
+      "B4B": "TOML 及跨格式，原规划 B4-2",
+      "B4C": "语言及载体，原规划 B4-3",
+      "B4D": "三平台产品、教程与收口，原规划 B4-4"
+    },
+    "implementation_versions": {
+      "runtime_abi": "1.21",
+      "generator": 29,
+      "stdlib_interface": 1,
+      "archive_index": "1.1"
+    }
+  },
+  "artifacts": [
+    {
+      "path": "docs/DevDocs/assets/20o-b4/entry-20261201-b4-0/candidates/tests/fixtures/docs/json/tutorial.stdout",
+      "bytes": 183,
+      "sha256": "7b255c4b64710c748559c9fb8117567f53dbc6f16b836a268312b3d0a173c77d"
+    },
+    {
+      "path": "docs/DevDocs/assets/20o-b4/entry-20261201-b4-0/candidates/tests/fixtures/docs/json/tutorial.xiao",
+      "bytes": 671,
+      "sha256": "b2ea123c87346d33ea9d8ae17abbd4c5b84f9d003e4f2d213cf2254597d1f788"
+    },
+    {
+      "path": "docs/DevDocs/assets/20o-b4/entry-20261201-b4-0/candidates/tests/fixtures/docs/toml/tutorial.stdout",
+      "bytes": 166,
+      "sha256": "7689b6d7304fc424c52431d92b264cf338febd17650f68f0ec9ff11e58311e5d"
+    },
+    {
+      "path": "docs/DevDocs/assets/20o-b4/entry-20261201-b4-0/candidates/tests/fixtures/docs/toml/tutorial.xiao",
+      "bytes": 766,
+      "sha256": "cf0d8e3e31ce2ffe4c0113ec0da150485eea847b830a7a7a0dfb0325183619cd"
+    },
+    {
+      "path": "docs/DevDocs/assets/20o-b4/entry-20261201-b4-0/freeze.json",
+      "bytes": 22116,
+      "sha256": "5de273fbe048452f9834ce6ca688198709278c270a6c8859c57d4c07a7a9ca12"
+    },
+    {
+      "path": "docs/DevDocs/assets/20o-b4/entry-20261201-b4-0/logs/baseline.log",
+      "bytes": 10969,
+      "sha256": "f6c54ad53f5d5b12fc567c0a29c9de5578fdb555d21cb87214b1c79f03ebe451"
+    },
+    {
+      "path": "docs/DevDocs/assets/20o-b4/entry-20261201-b4-0/logs/docs.log",
+      "bytes": 108,
+      "sha256": "3e15f4e7781399c1098fc908742c31b191d86ee69d9f4c78b1c00cf1e930b023"
+    },
+    {
+      "path": "docs/DevDocs/assets/20o-b4/entry-20261201-b4-0/logs/layout.log",
+      "bytes": 112,
+      "sha256": "bda32cfc4086e7f0166e3eac2a4448d9f2ea069b997ce1e22f26da28371eb553"
+    },
+    {
+      "path": "docs/DevDocs/assets/20o-b4/entry-20261201-b4-0/logs/linux-wsl-vendor.log",
+      "bytes": 1298,
+      "sha256": "bd5ff6c88da20df9fc685aee6179d46befc4831332f4023dd31b410bc4ffe6b7"
+    },
+    {
+      "path": "docs/DevDocs/assets/20o-b4/entry-20261201-b4-0/logs/linux-wsl.log",
+      "bytes": 32707,
+      "sha256": "635628afebfaa12b5e7779ffae247d28d8bb52290c8795d7f726196ad4e222c4"
+    },
+    {
+      "path": "docs/DevDocs/assets/20o-b4/entry-20261201-b4-0/logs/macos-cross-check.log",
+      "bytes": 3194,
+      "sha256": "c86ac8e226b779439d396998a51f83c48281258c6013f78d81265e8ab933591c"
+    },
+    {
+      "path": "docs/DevDocs/assets/20o-b4/entry-20261201-b4-0/logs/macos-cross-from-mirror.log",
+      "bytes": 1557,
+      "sha256": "573cfbb6f3992e831058db3d7c2f8738d25163554c5659654029237fe4c91df4"
+    },
+    {
+      "path": "docs/DevDocs/assets/20o-b4/entry-20261201-b4-0/logs/macos-cross-setup.log",
+      "bytes": 620,
+      "sha256": "b4ddeed44d0c7048d424b9a1a4b7947747e3c29458877702da3c660e1263e72c"
+    },
+    {
+      "path": "docs/DevDocs/assets/20o-b4/entry-20261201-b4-0/logs/macos-download-mirrors.log",
+      "bytes": 956,
+      "sha256": "aba3ac4cad2a6f5a1a795b42d0fbbc0b9775a3a68bf12aeb3474352dfadea064"
+    },
+    {
+      "path": "docs/DevDocs/assets/20o-b4/entry-20261201-b4-0/logs/macos-download-resume.log",
+      "bytes": 523,
+      "sha256": "89f7558c79c83d68d216fb431d3c17c903e910bbe5524323e35af966db96c491"
+    },
+    {
+      "path": "docs/DevDocs/assets/20o-b4/entry-20261201-b4-0/logs/macos-download-windows.log",
+      "bytes": 501,
+      "sha256": "c2266236f52b1f666f4f29e87ae9910dedae92b1ebfb8b50f1506304b9d9b011"
+    },
+    {
+      "path": "docs/DevDocs/assets/20o-b4/entry-20261201-b4-0/logs/tutorial-syntax-initial.log",
+      "bytes": 2933,
+      "sha256": "afaa020f8859ce1d39f01d7dc09ca461914d3d3f405e448bfd1a33acfc817842"
+    },
+    {
+      "path": "docs/DevDocs/assets/20o-b4/entry-20261201-b4-0/logs/tutorial-syntax.log",
+      "bytes": 2731,
+      "sha256": "640e320613d6e6fbacb092764dc358f2bfab35ed43d137114cc946daa3d49742"
+    },
+    {
+      "path": "docs/DevDocs/assets/20o-b4/entry-20261201-b4-0/logs/vendor.log",
+      "bytes": 4524,
+      "sha256": "161bfb9454b1565ec8acac7d51adc4d772137a2c04e750fcdb6977f8f129f040"
+    },
+    {
+      "path": "docs/DevDocs/assets/20o-b4/entry-20261201-b4-0/logs/windows.log",
+      "bytes": 33177,
+      "sha256": "2825cb0c049ee2918bcc99f2c6c049b59c6ccab8c8ffc2cd744531be6f48eec9"
+    },
+    {
+      "path": "docs/DevDocs/assets/20o-b4/entry-20261201-b4-0/probe/Cargo.lock",
+      "bytes": 3968,
+      "sha256": "f7cbae46ede61a1b675d7413d44898aa54017395de764fabd6241f048be6854e"
+    },
+    {
+      "path": "docs/DevDocs/assets/20o-b4/entry-20261201-b4-0/probe/Cargo.toml",
+      "bytes": 344,
+      "sha256": "ffc795ae5d441adecc956e58ad2efa5662eaf64d29c978cd26533ba14cf4a3d1"
+    },
+    {
+      "path": "docs/DevDocs/assets/20o-b4/entry-20261201-b4-0/probe/dependencies.json",
+      "bytes": 3399,
+      "sha256": "19989ce1b63053006b34268f2553c0530bf89850bd313238d1f6150652e0cbe8"
+    },
+    {
+      "path": "docs/DevDocs/assets/20o-b4/entry-20261201-b4-0/probe/run.py",
+      "bytes": 3500,
+      "sha256": "7a42da3b042e3f73305573b215e862fee6dfd59fc6f634f8d0b44cd647d5f41c"
+    },
+    {
+      "path": "docs/DevDocs/assets/20o-b4/entry-20261201-b4-0/probe/src/main.rs",
+      "bytes": 10887,
+      "sha256": "3d2791b8b64800616c636152ef24a6862ab31cf35359051d3051edf3d4f4f42e"
+    },
+    {
+      "path": "docs/DevDocs/assets/20o-b4/entry-20261201-b4-0/README.md",
+      "bytes": 3274,
+      "sha256": "385e4c03ec3e70cc8410e3e62738e755d4359b5cf9b31b0feda52181f304b088"
+    },
+    {
+      "path": "docs/DevDocs/assets/20o-b4/entry-20261201-b4-0/tutorials/json.md",
+      "bytes": 2304,
+      "sha256": "f6dec9dcbc9a86a374f161150d79f0d107d7537a9ff0b0ad819600e065ceafb3"
+    },
+    {
+      "path": "docs/DevDocs/assets/20o-b4/entry-20261201-b4-0/tutorials/toml.md",
+      "bytes": 2400,
+      "sha256": "c4b8aa6556ef1e47123f87a5d7e988158104b2b2eefdb7b5af534fb7b8a3f28b"
+    },
+    {
+      "path": "docs/DevDocs/assets/20o-b4/entry-20261201-b4-0/tutorials.json",
+      "bytes": 2841,
+      "sha256": "afba8ffd7abc372e2ff05634a4c4973d435ecdcc528c9440b93289f1d70eeb04"
+    }
+  ]
+}

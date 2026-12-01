@@ -1,0 +1,12 @@
+[package]
+name = "xiao-b4-0-host-probe"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[features]
+lossless = ["serde_json/arbitrary_precision", "serde_json/raw_value"]
+
+[dependencies]
+serde_json = { version = "=1.0.151", features = ["float_roundtrip"] }
+toml_edit = { version = "=0.22.27", default-features = false, features = ["parse"] }

@@ -1,0 +1,64 @@
+$ rustc +1.96.0 -vV
+[stdout]
+rustc 1.96.0 (ac68faa20 2026-05-25)
+binary: rustc
+commit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96
+commit-date: 2026-05-25
+host: x86_64-pc-windows-msvc
+release: 1.96.0
+LLVM version: 22.1.2
+[stderr]
+[exit 0]
+$ cargo +1.96.0 build --offline --locked --manifest-path core/rust/Cargo.toml -p xiao-syntax --target-dir C:\Users\xiaoc\AppData\Local\Temp\xiao-b4-0-syntax-ueqldtwt
+[stdout]
+[stderr]
+   Compiling version_check v0.9.5
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.24
+   Compiling quote v1.0.47
+   Compiling typenum v1.20.1
+   Compiling generic-array v0.14.7
+   Compiling serde_core v1.0.229
+   Compiling zmij v1.0.23
+   Compiling crypto-common v0.1.7
+   Compiling syn v3.0.5
+   Compiling block-buffer v0.10.4
+   Compiling serde v1.0.229
+   Compiling serde_json v1.0.151
+   Compiling digest v0.10.7
+   Compiling cpufeatures v0.2.17
+   Compiling itoa v1.0.18
+   Compiling cfg-if v1.0.5
+   Compiling memchr v2.8.3
+   Compiling sha2 v0.10.9
+   Compiling xiao-runtime-abi v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-runtime-abi)
+   Compiling xiao-source v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-source)
+   Compiling serde_derive v1.0.229
+   Compiling xiao-i18n v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-i18n)
+   Compiling xiao-diagnostics v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-diagnostics)
+   Compiling xiao-syntax v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-syntax)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 13.33s
+[exit 0]
+$ rustc +1.96.0 --edition=2024 D:\project\Xiao\Xiao\docs\DevDocs\assets\20o-b3\entry-20261123-b3-0c\tutorial_parse.rs -L dependency=C:\Users\xiaoc\AppData\Local\Temp\xiao-b4-0-syntax-ueqldtwt\debug\deps --extern xiao_source=C:\Users\xiaoc\AppData\Local\Temp\xiao-b4-0-syntax-ueqldtwt\debug\deps\libxiao_source-7d1fe06ebb54935a.rlib --extern xiao_syntax=C:\Users\xiaoc\AppData\Local\Temp\xiao-b4-0-syntax-ueqldtwt\debug\deps\libxiao_syntax-53d6de72529a82f8.rlib -o C:\Users\xiaoc\AppData\Local\Temp\xiao-b4-0-syntax-ueqldtwt\tutorial_parse.exe
+[stdout]
+[stderr]
+[exit 0]
+$ C:\Users\xiaoc\AppData\Local\Temp\xiao-b4-0-syntax-ueqldtwt\tutorial_parse.exe D:\project\Xiao\Xiao\docs\DevDocs\assets\20o-b4\entry-20261201-b4-0\candidates\tests\fixtures\docs\json\tutorial.xiao D:\project\Xiao\Xiao\docs\DevDocs\assets\20o-b4\entry-20261201-b4-0\candidates\tests\fixtures\docs\toml\tutorial.xiao
+[stdout]
+[stderr]
+D:\project\Xiao\Xiao\docs\DevDocs\assets\20o-b4\entry-20261201-b4-0\candidates\tests\fixtures\docs\json\tutorial.xiao: [
+    Diagnostic {
+        code: "X04-PARSE-007",
+        message_id: "x04.parse.unknown_type_parameter",
+        params: {},
+        severity: Error,
+        span: Some(
+            SourceSpan {
+                start: 29,
+                end: 41,
+            },
+        ),
+        message: "类型参数 json_value 未在函数头声明",
+    },
+]
+[exit 1]
