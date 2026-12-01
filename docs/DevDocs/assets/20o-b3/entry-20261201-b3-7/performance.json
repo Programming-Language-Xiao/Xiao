@@ -16142,7 +16142,17 @@
         "target": "aarch64-apple-darwin",
         "status": "unverified",
         "reason": "指定维护回归未执行此模块正式性能，当前宿主只有 Windows 和 Ubuntu WSL",
-        "expected_batches": 315
+        "expected_batches": 315,
+        "follow_up": {
+          "batch": "B3-7E-FIX",
+          "status": "awaiting_ci",
+          "workflow": ".github/workflows/maintenance-regression.yml",
+          "artifact_name_pattern": "b3-7f-perf-<平台>-<run>-<attempt>",
+          "run_id": null,
+          "job_id": null,
+          "attempt": null,
+          "verified_batches": 0
+        }
       }
     },
     "args": {
@@ -21508,7 +21518,17 @@
         "target": "aarch64-apple-darwin",
         "status": "unverified",
         "reason": "指定维护回归未执行此模块正式性能，当前宿主只有 Windows 和 Ubuntu WSL",
-        "expected_batches": 105
+        "expected_batches": 105,
+        "follow_up": {
+          "batch": "B3-7E-FIX",
+          "status": "awaiting_ci",
+          "workflow": ".github/workflows/maintenance-regression.yml",
+          "artifact_name_pattern": "b3-7f-perf-<平台>-<run>-<attempt>",
+          "run_id": null,
+          "job_id": null,
+          "attempt": null,
+          "verified_batches": 0
+        }
       }
     },
     "cli": {
@@ -31350,7 +31370,17 @@
         "target": "aarch64-apple-darwin",
         "status": "unverified",
         "reason": "指定维护回归未执行此模块正式性能，当前宿主只有 Windows 和 Ubuntu WSL",
-        "expected_batches": 195
+        "expected_batches": 195,
+        "follow_up": {
+          "batch": "B3-7E-FIX",
+          "status": "awaiting_ci",
+          "workflow": ".github/workflows/maintenance-regression.yml",
+          "artifact_name_pattern": "b3-7f-perf-<平台>-<run>-<attempt>",
+          "run_id": null,
+          "job_id": null,
+          "attempt": null,
+          "verified_batches": 0
+        }
       }
     },
     "fs": {
@@ -38936,7 +38966,17 @@
         "target": "aarch64-apple-darwin",
         "status": "unverified",
         "reason": "指定维护回归未执行此模块正式性能，当前宿主只有 Windows 和 Ubuntu WSL",
-        "expected_batches": 150
+        "expected_batches": 150,
+        "follow_up": {
+          "batch": "B3-7E-FIX",
+          "status": "awaiting_ci",
+          "workflow": ".github/workflows/maintenance-regression.yml",
+          "artifact_name_pattern": "b3-7f-perf-<平台>-<run>-<attempt>",
+          "run_id": null,
+          "job_id": null,
+          "attempt": null,
+          "verified_batches": 0
+        }
       }
     },
     "env": {

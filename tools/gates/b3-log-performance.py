@@ -33,7 +33,7 @@ def write_json(path, value):
         stream.write("\n")
 
 
-def run(root, label, argv, cwd, env):
+def run(root, label, argv, cwd, env, *, timeout=None):
     """即使命令失败也保留原始 stdout、stderr、命令和退出码。"""
     stdout = root / f"{label}.stdout.log"
     stderr = root / f"{label}.stderr.log"
@@ -41,8 +41,12 @@ def run(root, label, argv, cwd, env):
     start = time.monotonic()
     with stdout.open("xb") as out, stderr.open("xb") as err:
         try:
-            status = subprocess.run(argv, cwd=cwd, env=env, stdout=out, stderr=err, check=False)
+            status = subprocess.run(argv, cwd=cwd, env=env, stdout=out, stderr=err, check=False,
+                                    timeout=timeout)
             exit_code = status.returncode
+        except subprocess.TimeoutExpired as error:
+            err.write(str(error).encode("utf-8"))
+            exit_code = 124
         except OSError as error:
             err.write(str(error).encode("utf-8"))
             exit_code = 127
@@ -60,18 +64,18 @@ def git(*args):
     return subprocess.check_output([*prefix, "git", *args], cwd=REPO)
 
 
-def source_snapshot():
+def source_snapshot(paths=SOURCE_PATHS):
     """记录基线 Git 对象，逐个哈希实际检出和本批新增的测量输入。"""
     head = git("rev-parse", "HEAD").strip().decode()
     tree = git("cat-file", "-p", "HEAD").splitlines()[0].split()[1].decode()
-    status_args = ("status", "--porcelain=v1", "--untracked-files=all", "-z", "--", *SOURCE_PATHS)
-    files = git("ls-files", "-z", "--cached", "--others", "--exclude-standard", "--", *SOURCE_PATHS)
+    status_args = ("status", "--porcelain=v1", "--untracked-files=all", "-z", "--", *paths)
+    files = git("ls-files", "-z", "--cached", "--others", "--exclude-standard", "--", *paths)
     paths = sorted(set(files.decode("utf-8").strip("\0").split("\0")))
     return {"commit": head, "tree": tree, "status": git(*status_args).decode("utf-8").split("\0")[:-1],
             "files": [descriptor(REPO / path, REPO) for path in paths]}
 
 
-def cargo_assets(root):
+def cargo_assets(root, binary_name=BIN):
     """从本次 Cargo 编译事件定位 VM 实际对应的 rlib 和 native staticlib。"""
     events = []
     for line in (root / "cargo.stdout.log").read_bytes().splitlines():
@@ -80,7 +84,7 @@ def cargo_assets(root):
             if event["reason"] == "compiler-artifact":
                 events.append(event)
     runtime, = (event for event in events if event["target"]["name"] == "xiao_runtime")
-    binary, = (event for event in events if event["target"]["name"] == BIN)
+    binary, = (event for event in events if event["target"]["name"] == binary_name)
     for event in (runtime, binary):
         profile = event["profile"]
         if (event["features"] != [] or profile["opt_level"] != "3"

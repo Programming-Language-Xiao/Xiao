@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "batch": "B3-7D",
+  "batch": "B3-7E-FIX",
   "status": "restricted",
   "b3_internal_closeout_ready": false,
   "source": {
@@ -3740,7 +3740,16 @@
         "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/README-C.md",
         "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/scripts.zip"
       ],
-      "replay_command": "python3 -B -X utf8 measure.py <独占任务根> <新采样目录> <普通发布Cargo事件JSON> --module time"
+      "replay_command": "python3 -B -X utf8 measure.py <独占任务根> <新采样目录> <普通发布Cargo事件JSON> --module time",
+      "follow_up": {
+        "status": "awaiting_ci",
+        "workflow": ".github/workflows/maintenance-regression.yml",
+        "artifact_name_pattern": "b3-7f-perf-<平台>-<run>-<attempt>",
+        "run_id": null,
+        "job_id": null,
+        "attempt": null,
+        "replay_command": "python -B -X utf8 tools/gates/b3-module-performance.py --target aarch64-apple-darwin --output-dir <新采样目录> --module time"
+      }
     },
     {
       "id": "macos_performance_args",
@@ -3776,7 +3785,16 @@
         "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/README-C.md",
         "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/scripts.zip"
       ],
-      "replay_command": "python3 -B -X utf8 measure.py <独占任务根> <新采样目录> <普通发布Cargo事件JSON> --module args"
+      "replay_command": "python3 -B -X utf8 measure.py <独占任务根> <新采样目录> <普通发布Cargo事件JSON> --module args",
+      "follow_up": {
+        "status": "awaiting_ci",
+        "workflow": ".github/workflows/maintenance-regression.yml",
+        "artifact_name_pattern": "b3-7f-perf-<平台>-<run>-<attempt>",
+        "run_id": null,
+        "job_id": null,
+        "attempt": null,
+        "replay_command": "python -B -X utf8 tools/gates/b3-module-performance.py --target aarch64-apple-darwin --output-dir <新采样目录> --module args"
+      }
     },
     {
       "id": "macos_performance_cli",
@@ -3812,7 +3830,16 @@
         "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/README-C.md",
         "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/scripts.zip"
       ],
-      "replay_command": "python3 -B -X utf8 measure.py <独占任务根> <新采样目录> <普通发布Cargo事件JSON> --module cli"
+      "replay_command": "python3 -B -X utf8 measure.py <独占任务根> <新采样目录> <普通发布Cargo事件JSON> --module cli",
+      "follow_up": {
+        "status": "awaiting_ci",
+        "workflow": ".github/workflows/maintenance-regression.yml",
+        "artifact_name_pattern": "b3-7f-perf-<平台>-<run>-<attempt>",
+        "run_id": null,
+        "job_id": null,
+        "attempt": null,
+        "replay_command": "python -B -X utf8 tools/gates/b3-module-performance.py --target aarch64-apple-darwin --output-dir <新采样目录> --module cli"
+      }
     },
     {
       "id": "macos_performance_fs",
@@ -3848,7 +3875,16 @@
         "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/README-C.md",
         "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/scripts.zip"
       ],
-      "replay_command": "python3 -B -X utf8 measure.py <独占任务根> <新采样目录> <普通发布Cargo事件JSON> --module fs"
+      "replay_command": "python3 -B -X utf8 measure.py <独占任务根> <新采样目录> <普通发布Cargo事件JSON> --module fs",
+      "follow_up": {
+        "status": "awaiting_ci",
+        "workflow": ".github/workflows/maintenance-regression.yml",
+        "artifact_name_pattern": "b3-7f-perf-<平台>-<run>-<attempt>",
+        "run_id": null,
+        "job_id": null,
+        "attempt": null,
+        "replay_command": "python -B -X utf8 tools/gates/b3-module-performance.py --target aarch64-apple-darwin --output-dir <新采样目录> --module fs"
+      }
     }
   ],
   "performance_totals": {
@@ -4435,5 +4471,26 @@
     "ci_args_argv0": "原生 program= 首行由执行回执中的实际启动路径独立派生，余下字节使用冻结黄金。",
     "historical_f10": "历史报告绑定原产品、工具和作业，当前 F10 关闭。",
     "b4": "交接提供既有契约与待补证前置，B4 开工由中枢裁定。"
+  },
+  "performance_follow_up": {
+    "baseline_batch": "B3-7D",
+    "receipt": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/README-E.md",
+    "macos_missing_batches": {
+      "time": 315,
+      "args": 105,
+      "cli": 195,
+      "fs": 150
+    },
+    "ci": {
+      "status": "awaiting_ci",
+      "workflow": ".github/workflows/maintenance-regression.yml",
+      "artifact_name_pattern": "b3-7f-perf-<平台>-<run>-<attempt>",
+      "run_id": null,
+      "job_id": null,
+      "attempt": null
+    },
+    "local_evidence": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/e/local-performance.json",
+    "local_verified_groups": 306,
+    "local_verified_batches": 1530
   }
 }

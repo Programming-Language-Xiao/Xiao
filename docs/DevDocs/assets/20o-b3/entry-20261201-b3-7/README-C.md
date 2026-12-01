@@ -106,6 +106,10 @@ B1 产品入口 **20/20**，契约目标 **9/9**，资源 **18/18**。本机 Win
 
 原件清单逐包记录大小和 SHA-256。运行号、作业号和尝试号均追溯到归档中的 GitHub API 记录。 [汇签状态](completion.json) · [封存清单](logs/c/archive-manifest.json) · [只读检查](logs/c/readonly-audit.json)
 
+## B3-7E-FIX macOS 补证
+
+四模块普通发布采样已接入三平台维护回归。macOS arm64 待运行，当前仍缺 `time` 315 批、`args` 105 批、`cli` 195 批、`fs` 150 批。 [补证回执](README-E.md) · [判定](closeout.json)
+
 ## 入库策略
 
 证据目录共 885 MiB，其中 32 个大于 5 MiB 的原始包合计 868 MiB（性能五批、原生产物、CI artifact 副本）。这些包不入库，原件保留在本机证据目录与对应 CI artifact；字节数与 SHA-256 逐项登记在 [archive-large-files.json](archive-large-files.json)，入库内容为摘要、日志与清单（约 8.1 MiB）。复核时以清单摘要为准，需要原始样本时从 CI artifact 或本机原件重新解包。
