@@ -37,3 +37,15 @@ python -B -X utf8 docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/audit-d.py --bu
 python -B -X utf8 docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/audit-d.py --self-test
 python -B -X utf8 docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/audit-d.py --verify
 ```
+
+## 收口 CI 回执
+
+提交 `6158e30a` 的工作区门禁 `46629197902` attempt 1 成功。维护回归 `46629197987`：
+
+| 尝试 | 结果 | 说明 |
+| --- | --- | --- |
+| 1 | 失败 | macOS `fs/write/2097152/vm` 翻倍比超 3，其余五作业成功 |
+| 2 | 失败 | macOS `fs/write/8388608/vm` 中位数 7.0 ms、翻倍比 3.33 超 3，其余五作业成功 |
+| 3 | 成功 | 六作业全部成功 |
+
+`fs` 写入在 macOS 上为毫秒级（1 MiB 0.8 ms、8 MiB 7.0 ms），翻倍比在阈值附近随缓存状态抖动。三次尝试两败一中，失败原件（`b3-7f-perf-macOS-46629197987-1/-2`）与通过原件（`-3`）均保留，未覆盖。该不稳定项作为已知风险交 B4，不改冻结阈值。
