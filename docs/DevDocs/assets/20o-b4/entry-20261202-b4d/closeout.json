@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "stage": "B4D",
+  "recorded_on": "2026-12-02",
+  "status": "restricted",
+  "b4_internal_closeout_ready": false,
+  "b5_started": false,
+  "versions": {
+    "runtime_abi": "1.21",
+    "generator": 29,
+    "stdlib_interface": 1,
+    "archive_index": "1.1",
+    "xiaoc_container": "1.0",
+    "xar_container": "1.0"
+  },
+  "evidence": "evidence.json",
+  "platforms": "platforms.json",
+  "self_negative": "self-negative-result.json",
+  "handoff": [
+    "b5-handoff.json",
+    "b5-handoff.toml"
+  ],
+  "missing_ci": [
+    "aarch64-apple-darwin",
+    "x86_64-pc-windows-msvc",
+    "x86_64-unknown-linux-gnu"
+  ],
+  "other_missing": [
+    "b4_product_performance",
+    "macos_standalone_host_probe"
+  ],
+  "registry": {
+    "authorized_if_complete": true,
+    "decision": "keep_planned",
+    "path": "docs/module-registry.json",
+    "modules": {
+      "stdlib.json": {
+        "before": {
+          "id": "stdlib.json",
+          "stage": "20O-B4",
+          "status": "planned",
+          "code": [
+            "stdlib/json.xiao"
+          ],
+          "tests": [
+            "core/rust/crates/xiao-driver/tests/20o_b4_carrier.rs"
+          ],
+          "usedocs": [
+            "docs/DevDocs/assets/20o-b4/entry-20261201-b4-0/tutorials/json.md"
+          ]
+        },
+        "after": {
+          "id": "stdlib.json",
+          "stage": "20O-B4",
+          "status": "planned",
+          "code": [
+            "stdlib/json.xiao"
+          ],
+          "tests": [
+            "core/rust/crates/xiao-driver/tests/20o_b4_carrier.rs",
+            "core/rust/crates/xiao-driver/tests/20o_b4_tutorial.rs",
+            "tests/fixtures/docs/json"
+          ],
+          "usedocs": [
+            "docs/DevDocs/assets/20o-b4/entry-20261201-b4-0/tutorials/json.md",
+            "docs/UseDocs/library/json.md"
+          ]
+        }
+      },
+      "stdlib.toml": {
+        "before": {
+          "id": "stdlib.toml",
+          "stage": "20O-B4",
+          "status": "planned",
+          "code": [
+            "stdlib/toml.xiao"
+          ],
+          "tests": [
+            "core/rust/crates/xiao-driver/tests/20o_b4_carrier.rs"
+          ],
+          "usedocs": [
+            "docs/DevDocs/assets/20o-b4/entry-20261201-b4-0/tutorials/toml.md"
+          ]
+        },
+        "after": {
+          "id": "stdlib.toml",
+          "stage": "20O-B4",
+          "status": "planned",
+          "code": [
+            "stdlib/toml.xiao"
+          ],
+          "tests": [
+            "core/rust/crates/xiao-driver/tests/20o_b4_carrier.rs",
+            "core/rust/crates/xiao-driver/tests/20o_b4_tutorial.rs",
+            "tests/fixtures/docs/toml"
+          ],
+          "usedocs": [
+            "docs/DevDocs/assets/20o-b4/entry-20261201-b4-0/tutorials/toml.md",
+            "docs/UseDocs/library/toml.md"
+          ]
+        }
+      }
+    },
+    "rollback_conditions": [
+      "若未来升级后发现目标、作业或尝试记录失配，退回两项受影响的登记和页面状态至 planned。",
+      "若未来升级后发现精确计数、示例黄金、版本、原生映像与链接映射或必测门禁失配，退回受影响范围至 planned。",
+      "保留教程、精确入口、首败和重试原件，将收口及交接重新标为 restricted。"
+    ]
+  }
+}

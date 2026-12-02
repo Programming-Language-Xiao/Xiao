@@ -10,10 +10,13 @@
         "stdlib/json.xiao"
       ],
       "tests": [
-        "core/rust/crates/xiao-driver/tests/20o_b4_carrier.rs"
+        "core/rust/crates/xiao-driver/tests/20o_b4_carrier.rs",
+        "core/rust/crates/xiao-driver/tests/20o_b4_tutorial.rs",
+        "tests/fixtures/docs/json"
       ],
       "usedocs": [
-        "docs/DevDocs/assets/20o-b4/entry-20261201-b4-0/tutorials/json.md"
+        "docs/DevDocs/assets/20o-b4/entry-20261201-b4-0/tutorials/json.md",
+        "docs/UseDocs/library/json.md"
       ]
     },
     {
@@ -24,10 +27,13 @@
         "stdlib/toml.xiao"
       ],
       "tests": [
-        "core/rust/crates/xiao-driver/tests/20o_b4_carrier.rs"
+        "core/rust/crates/xiao-driver/tests/20o_b4_carrier.rs",
+        "core/rust/crates/xiao-driver/tests/20o_b4_tutorial.rs",
+        "tests/fixtures/docs/toml"
       ],
       "usedocs": [
-        "docs/DevDocs/assets/20o-b4/entry-20261201-b4-0/tutorials/toml.md"
+        "docs/DevDocs/assets/20o-b4/entry-20261201-b4-0/tutorials/toml.md",
+        "docs/UseDocs/library/toml.md"
       ]
     },
     {

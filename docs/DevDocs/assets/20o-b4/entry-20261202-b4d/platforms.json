@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "ci_complete": false,
+  "baseline_ci": {
+    "maintenance": 46802051322,
+    "workspace": 46802051417,
+    "attempt": 1,
+    "head_sha": "56a0c3ca56d86fadeac641deb5dbd1d948add88d",
+    "scope": "B4C 基线"
+  },
+  "targets": {
+    "x86_64-pc-windows-msvc": {
+      "local": {
+        "attempt": 3,
+        "runner": "Windows MSVC x64",
+        "counts": {
+          "json-vm": [
+            1,
+            0,
+            0
+          ],
+          "json-native": [
+            1,
+            0,
+            0
+          ],
+          "toml-vm": [
+            1,
+            0,
+            0
+          ],
+          "toml-native": [
+            1,
+            0,
+            0
+          ]
+        },
+        "archive": "tutorial-evidence.zip",
+        "prefix": "windows/attempt-3/tutorials"
+      },
+      "ci": null,
+      "ci_reason": "尚无执行本批工作区改动的维护回归工件"
+    },
+    "x86_64-unknown-linux-gnu": {
+      "local": {
+        "attempt": 4,
+        "runner": "Ubuntu 26.04 WSL，Linux GNU x64",
+        "counts": {
+          "json-vm": [
+            1,
+            0,
+            0
+          ],
+          "json-native": [
+            1,
+            0,
+            0
+          ],
+          "toml-vm": [
+            1,
+            0,
+            0
+          ],
+          "toml-native": [
+            1,
+            0,
+            0
+          ]
+        },
+        "archive": "tutorial-evidence.zip",
+        "prefix": "linux/attempt-4/tutorials"
+      },
+      "ci": null,
+      "ci_reason": "尚无执行本批工作区改动的维护回归工件"
+    },
+    "aarch64-apple-darwin": {
+      "local": null,
+      "ci": null,
+      "ci_reason": "当前工作区无 macOS 宿主，维护回归 46802051322 是 B4C 基线"
+    }
+  },
+  "coverage_per_target": {
+    "precise_tests": 4,
+    "vm_executions": 4,
+    "native_executions": 8
+  }
+}

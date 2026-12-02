@@ -1,6 +1,6 @@
 # 20O-B4. JSON/TOML 值模型与解析器实施规划
 
-> **状态（2026-12-01）**　B3 已内部收口。B4-0 的探测证据、冻结稿和两份教程候选已归档，待补 macOS 原生探测及中枢签收。B4 产品批尚未启动。[冻结契约](20o-b4-0-freeze.md) · [B4-0 回执](assets/20o-b4/entry-20261201-b4-0/closeout.json)
+> **状态（2026-12-02）**　B4A/B/C 已实现共享值、JSON/TOML、两种导入与产物承载。B4D 的正式教程和精确入口已接入维护回归，当前为受限交接。两库登记为 `planned`，B5 未开始。[冻结契约](20o-b4-0-freeze.md) · [B4D 回执](assets/20o-b4/entry-20261202-b4d/README.md)
 > **Windows 产物政策（2026-11-22）**　自 B3 起，所有 Windows 公共/发布产物必须产品级 COFF `Complete`；B2-C 同链接补验是历史例外，不得继承。
 > B4 使用一个专用 `json_value` 表示 JSON/TOML 值（20O D-7、20P §五），不另造 `toml_value`，也不并入公开 `dynamic`。
 > B4 不实现 B5 decimal/fractions/random、B6 regex/compression、B7安全、B8网络、B9数据库。
@@ -16,7 +16,7 @@
 | 本批目标 | JSON/TOML 值模型、解析、序列化、错误/资源、语言承载、教程 |
 | 版本基线 | 开工时记录B2-C/B3最终验证的ABI、生成器和标准库接口身份；不得只凭版本号复用旧Runtime/缓存 |
 | 未做 | B5数值库、B6原生工具、B7安全、B8网络、B9数据库 |
-| 状态 | 当前registry无json/toml条目，UseDocs教程也未建立；B4-0冻结后登记planned，完整验收后才按范围升级 |
+| 状态 | JSON、TOML 的正式 UseDocs 和精确测试入口已登记。两库状态为 `planned`，待三平台 CI 和剩余收口证据齐备后升级 |
 
 B4 是 **数据格式批**，不是数值批。JSON/TOML 的 number 表示、精度和转换必须在 B4-0 冻结，不能借用 B2 的 lfloat/decimal 语义。值模型须与B5分离；一个共享 `json_value` 是否提供跨格式表示，由冻结表定义。
 
@@ -150,7 +150,7 @@ B4 是 **数据格式批**，不是数值批。JSON/TOML 的 number 表示、精
 
 ## 七、交接
 
-B4完成后进入[B5数值库规划](20o-b5-numeric-libraries-plan.md)：decimal/fractions/statistics浮点/random。B4值模型与B5数值类型分开评审；流式解析/JSON Pointer等后置；XML不属于本批范围。
+B4 完成后进入 B5 数值库规划，覆盖 decimal、fractions、浮点 statistics 与 random。B4 值模型与 B5 数值类型分开评审。流式解析和 JSON Pointer 延期，XML 另行规划。[B5 规划](20o-b5-numeric-libraries-plan.md) · [交接 JSON](assets/20o-b4/entry-20261202-b4d/b5-handoff.json) · [交接 TOML](assets/20o-b4/entry-20261202-b4d/b5-handoff.toml)
 
 新 Agent 先读：
 

@@ -41,6 +41,13 @@ ABI 1.19、生成器 22 提供 `cmath` 的 15 个浮点包装，以及全局函�
 - [env 运行环境变量](env.md)
 - [log 标准输出日志](log.md)
 
+## B4 JSON 与 TOML
+
+两个模块共用 `json_value`，可在内存中读取、更新和转换结构化数据。完整示例与冻结黄金逐字一致，平台验收状态见 [B4D 回执](../../DevDocs/assets/20o-b4/entry-20261202-b4d/README.md)。
+
+- [JSON 解析与不可变更新](json.md)
+- [TOML 解析与跨格式转换](toml.md)
+
 ## 首批模块
 
 - [`text`](text.md) —— 字符扫描、码点长度、查找/切片/切分；20M 增加 ASCII 首尾空白剥除、替换、重复与 ASCII 大写转换。

@@ -17,6 +17,9 @@ on:
       - "tools/gates/b3-module-performance.py"
       - "tools/gates/b3-resource-tests.py"
       - "tools/gates/b3-tutorials.py"
+      - "tools/gates/b4-tutorials.py"
+      - "docs/DevDocs/assets/20o-b4/entry-20261201-b4-0/tutorials.json"
+      - "docs/DevDocs/assets/20o-b4/entry-20261201-b4-0/candidates/**"
       - "docs/DevDocs/assets/20o-b3/entry-20261124-b3-0e/tutorials.json"
       - "stdlib/**"
       - ".gitattributes"
@@ -36,6 +39,9 @@ on:
       - "tools/gates/b3-module-performance.py"
       - "tools/gates/b3-resource-tests.py"
       - "tools/gates/b3-tutorials.py"
+      - "tools/gates/b4-tutorials.py"
+      - "docs/DevDocs/assets/20o-b4/entry-20261201-b4-0/tutorials.json"
+      - "docs/DevDocs/assets/20o-b4/entry-20261201-b4-0/candidates/**"
       - "docs/DevDocs/assets/20o-b3/entry-20261124-b3-0e/tutorials.json"
       - "stdlib/**"
       - ".gitattributes"
@@ -595,6 +601,37 @@ jobs:
         with:
           name: b3-7a-${{ matrix.name }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/b3-7a-${{ github.run_id }}-${{ github.run_attempt }}.tar.gz
+          if-no-files-found: warn
+
+      - name: Run B4D JSON and TOML tutorial entries
+        if: ${{ !cancelled() }}
+        env:
+          XIAO_B4_JOB_ID: ${{ job.check_run_id }}
+        run: |
+          $run = "$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+          $library = if ($IsWindows) { 'xiao_runtime.lib' } else { 'libxiao_runtime.a' }
+          $env:XIAO_RUNTIME_LIBRARY = Join-Path $pwd "core/rust/target/release/$library"
+          $runtimeLog = Join-Path $env:RUNNER_TEMP "b3-7a-$run/runtime/release/stdout.log"
+          python -B -X utf8 tools/gates/b4-tutorials.py --target "${{ matrix.target }}" --runtime-build-log "$runtimeLog" --output-dir "$env:RUNNER_TEMP/b4d-$run"
+
+      - name: Pack B4D tutorial evidence
+        if: always()
+        run: |
+          $name = "b4d-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+          if (Test-Path (Join-Path $env:RUNNER_TEMP $name)) {
+            Push-Location $env:RUNNER_TEMP
+            try {
+              python -m tarfile -c "$name.tar.gz" $name
+              if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            } finally { Pop-Location }
+          }
+
+      - name: Upload B4D tutorial evidence
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: b4d-${{ matrix.name }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/b4d-${{ github.run_id }}-${{ github.run_attempt }}.tar.gz
           if-no-files-found: warn
 
       - name: Pack B3-5D log capability evidence

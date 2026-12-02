@@ -1,0 +1,406 @@
+{
+  "schema_version": 1,
+  "source": {
+    "base_commit": "56a0c3ca56d86fadeac641deb5dbd1d948add88d",
+    "base_tree": "c967f497a806d70b15b96debb27c5383767fc6dd",
+    "stdlib_tree": "0f2e91c36f088e4625c865e70d433cd6bf023f09",
+    "core_lock_sha256": "1d29b7a7d6ebf3d80278aa1d41e9c22f8aa7cdc4f99fa58fbd87f0d8d21c80a2",
+    "benchmark_lock_sha256": "f3b68023a16c42bc68aa7c168a6cd7e1f904dfb1760985321ba01b6a9821af6a",
+    "workflow_sha256": "8d1c59dd2a96b79349cd93cbc43afab5762a6e1095a2c39e532c4e4f78911b9f"
+  },
+  "tutorials": {
+    "json": {
+      "source": {
+        "path": "tests/fixtures/docs/json/tutorial.xiao",
+        "sha256": "b2ea123c87346d33ea9d8ae17abbd4c5b84f9d003e4f2d213cf2254597d1f788",
+        "bytes": 671
+      },
+      "stdout": {
+        "path": "tests/fixtures/docs/json/tutorial.stdout",
+        "sha256": "7b255c4b64710c748559c9fb8117567f53dbc6f16b836a268312b3d0a173c77d",
+        "bytes": 183
+      }
+    },
+    "toml": {
+      "source": {
+        "path": "tests/fixtures/docs/toml/tutorial.xiao",
+        "sha256": "cf0d8e3e31ce2ffe4c0113ec0da150485eea847b830a7a7a0dfb0325183619cd",
+        "bytes": 766
+      },
+      "stdout": {
+        "path": "tests/fixtures/docs/toml/tutorial.stdout",
+        "sha256": "7689b6d7304fc424c52431d92b264cf338febd17650f68f0ec9ff11e58311e5d",
+        "bytes": 166
+      }
+    }
+  },
+  "tutorial_inputs": [
+    ".github/workflows/maintenance-regression.yml",
+    "docs/DevDocs/assets/20o-b4/entry-20261201-b4-0/tutorials.json",
+    "core/rust/Cargo.lock",
+    "tests/benchmarks/Cargo.lock",
+    "tools/gates/b4-tutorials.py",
+    "core/rust/crates/xiao-driver/tests/20o_b4_tutorial.rs",
+    "core/rust/crates/xiao-driver/tests/support/b4_tutorial.rs",
+    "core/rust/crates/xiao-driver/tests/support/b3_tutorial_artifact.rs",
+    "docs/UseDocs/library/json.md",
+    "stdlib/json.xiao",
+    "tests/fixtures/docs/json/tutorial.xiao",
+    "tests/fixtures/docs/json/tutorial.stdout",
+    "docs/UseDocs/library/toml.md",
+    "stdlib/toml.xiao",
+    "tests/fixtures/docs/toml/tutorial.xiao",
+    "tests/fixtures/docs/toml/tutorial.stdout"
+  ],
+  "files": {
+    ".github/workflows/maintenance-regression.yml": {
+      "scope": "repo",
+      "sha256": "8d1c59dd2a96b79349cd93cbc43afab5762a6e1095a2c39e532c4e4f78911b9f",
+      "bytes": 45247
+    },
+    "docs/DevDocs/assets/20o-b4/entry-20261201-b4-0/tutorials.json": {
+      "scope": "repo",
+      "sha256": "afba8ffd7abc372e2ff05634a4c4973d435ecdcc528c9440b93289f1d70eeb04",
+      "bytes": 2841
+    },
+    "core/rust/Cargo.lock": {
+      "scope": "repo",
+      "sha256": "1d29b7a7d6ebf3d80278aa1d41e9c22f8aa7cdc4f99fa58fbd87f0d8d21c80a2",
+      "bytes": 21000
+    },
+    "tests/benchmarks/Cargo.lock": {
+      "scope": "repo",
+      "sha256": "f3b68023a16c42bc68aa7c168a6cd7e1f904dfb1760985321ba01b6a9821af6a",
+      "bytes": 20604
+    },
+    "tools/gates/b4-tutorials.py": {
+      "scope": "repo",
+      "sha256": "0a077413413717df5e0bbde9226d0dbe43991c81523b43beb80f9b0075fced36",
+      "bytes": 7884
+    },
+    "core/rust/crates/xiao-driver/tests/20o_b4_tutorial.rs": {
+      "scope": "repo",
+      "sha256": "5094722923281bccdd4b321d3ac3026e3a12d4b0245c8ca1193d27dc8e6778d4",
+      "bytes": 4034
+    },
+    "core/rust/crates/xiao-driver/tests/support/b4_tutorial.rs": {
+      "scope": "repo",
+      "sha256": "bd94a80201080f1ab0f5542996879ccdd69f99b1723af4b7ee3e02289bbf410f",
+      "bytes": 7150
+    },
+    "core/rust/crates/xiao-driver/tests/support/b3_tutorial_artifact.rs": {
+      "scope": "repo",
+      "sha256": "a303843a36720dade987a240a9a6057a7edd8afa6586a32b1ad2107f712a3fce",
+      "bytes": 5652
+    },
+    "docs/UseDocs/library/json.md": {
+      "scope": "repo",
+      "sha256": "78081c8d76da1012f0607495dd3962df4c48fa779259da6933a9c673ae30c3f1",
+      "bytes": 2278
+    },
+    "stdlib/json.xiao": {
+      "scope": "repo",
+      "sha256": "6e38e8c93ae7a1c2be4f605f9175ce14c311951a7e9e5b0eacfc711508f812bc",
+      "bytes": 1978
+    },
+    "tests/fixtures/docs/json/tutorial.xiao": {
+      "scope": "repo",
+      "sha256": "b2ea123c87346d33ea9d8ae17abbd4c5b84f9d003e4f2d213cf2254597d1f788",
+      "bytes": 671
+    },
+    "tests/fixtures/docs/json/tutorial.stdout": {
+      "scope": "repo",
+      "sha256": "7b255c4b64710c748559c9fb8117567f53dbc6f16b836a268312b3d0a173c77d",
+      "bytes": 183
+    },
+    "docs/UseDocs/library/toml.md": {
+      "scope": "repo",
+      "sha256": "14dbb0ef1ed0371b8443559911624a52f5eeb8034ac2071298d50cc523fe0177",
+      "bytes": 2578
+    },
+    "stdlib/toml.xiao": {
+      "scope": "repo",
+      "sha256": "5284221ecef2ce3c989ce8eee34954ef3ce45b5f65586cef485969f3a0168c09",
+      "bytes": 135
+    },
+    "tests/fixtures/docs/toml/tutorial.xiao": {
+      "scope": "repo",
+      "sha256": "cf0d8e3e31ce2ffe4c0113ec0da150485eea847b830a7a7a0dfb0325183619cd",
+      "bytes": 766
+    },
+    "tests/fixtures/docs/toml/tutorial.stdout": {
+      "scope": "repo",
+      "sha256": "7689b6d7304fc424c52431d92b264cf338febd17650f68f0ec9ff11e58311e5d",
+      "bytes": 166
+    },
+    "docs/module-registry.json": {
+      "scope": "repo",
+      "sha256": "e50f071fef0770a571856fb64d41803e1f575857b8ecb07f71fea42a9ff4b077",
+      "bytes": 81867
+    },
+    "docs/DevDocs/20o-b4-0-freeze.md": {
+      "scope": "repo",
+      "sha256": "2eef1493e1d29ebd20e4fe4ccf4e1f7659e577a6b1afdb3b93c96af6be3f8762",
+      "bytes": 23479
+    },
+    "docs/DevDocs/assets/20o-b4/entry-20261201-b4-0/freeze.json": {
+      "scope": "repo",
+      "sha256": "5de273fbe048452f9834ce6ca688198709278c270a6c8859c57d4c07a7a9ca12",
+      "bytes": 22116
+    },
+    "tutorial-evidence.zip": {
+      "scope": "receipt",
+      "sha256": "dc5cb5a9c536754e84504c3a4a450323b5e43c3b9ba6d623478d532073834ad2",
+      "bytes": 20840335
+    },
+    "baseline-ci.zip": {
+      "scope": "receipt",
+      "sha256": "8b2139ee83621f32cc4ab41a931ef24739a5023a888765d7cbf4bb8ca06ec0ba",
+      "bytes": 167274
+    },
+    "gate-logs.zip": {
+      "scope": "receipt",
+      "sha256": "40d31cbd97af669db0bd6cffd1a54d7c7dbfa570f8d4f64e9c90cba29ff921ee",
+      "bytes": 193682
+    }
+  },
+  "gates": {
+    "actionlint": {
+      "exit": 0,
+      "exit_file": "windows/attempt-1/actionlint.exit",
+      "stdout": "windows/attempt-1/actionlint.stdout.log",
+      "stderr": "windows/attempt-1/actionlint.stderr.log"
+    },
+    "b1-guards": {
+      "exit": 0,
+      "exit_file": "windows/attempt-2/b1-guards.exit",
+      "stdout": "windows/attempt-2/b1-guards.stdout.log",
+      "stderr": "windows/attempt-2/b1-guards.stderr.log"
+    },
+    "b1-native": {
+      "exit": 0,
+      "exit_file": "windows/attempt-2/b1-native.exit",
+      "stdout": "windows/attempt-2/b1-native.stdout.log",
+      "stderr": "windows/attempt-2/b1-native.stderr.log"
+    },
+    "b1-vm": {
+      "exit": 0,
+      "exit_file": "windows/attempt-1/b1-vm.exit",
+      "stdout": "windows/attempt-1/b1-vm.stdout.log",
+      "stderr": "windows/attempt-1/b1-vm.stderr.log"
+    },
+    "benchmark": {
+      "exit": 0,
+      "exit_file": "windows/attempt-1/benchmark.exit",
+      "stdout": "windows/attempt-1/benchmark.stdout.log",
+      "stderr": "windows/attempt-1/benchmark.stderr.log"
+    },
+    "benchmark-driver": {
+      "exit": 0,
+      "exit_file": "windows/attempt-1/benchmark-driver.exit",
+      "stdout": "windows/attempt-1/benchmark-driver.stdout.log",
+      "stderr": "windows/attempt-1/benchmark-driver.stderr.log"
+    },
+    "clippy": {
+      "exit": 0,
+      "exit_file": "windows/attempt-1/clippy.exit",
+      "stdout": "windows/attempt-1/clippy.stdout.log",
+      "stderr": "windows/attempt-1/clippy.stderr.log"
+    },
+    "coverage": {
+      "exit": 0,
+      "exit_file": "docs-attempt-2/coverage.exit",
+      "stdout": "docs-attempt-2/coverage.stdout.log",
+      "stderr": "docs-attempt-2/coverage.stderr.log"
+    },
+    "diff-check": {
+      "exit": 0,
+      "exit_file": "docs-attempt-2/diff-check.exit",
+      "stdout": "docs-attempt-2/diff-check.stdout.log",
+      "stderr": "docs-attempt-2/diff-check.stderr.log"
+    },
+    "docs": {
+      "exit": 0,
+      "exit_file": "docs-attempt-2/docs.exit",
+      "stdout": "docs-attempt-2/docs.stdout.log",
+      "stderr": "docs-attempt-2/docs.stderr.log"
+    },
+    "fmt": {
+      "exit": 0,
+      "exit_file": "windows/attempt-1/fmt.exit",
+      "stdout": "windows/attempt-1/fmt.stdout.log",
+      "stderr": "windows/attempt-1/fmt.stderr.log"
+    },
+    "layout": {
+      "exit": 0,
+      "exit_file": "docs-attempt-2/layout.exit",
+      "stdout": "docs-attempt-2/layout.stdout.log",
+      "stderr": "docs-attempt-2/layout.stderr.log"
+    },
+    "lock-bench": {
+      "exit": 0,
+      "exit_file": "windows/attempt-1/lock-bench.exit",
+      "stdout": "windows/attempt-1/lock-bench.stdout.log",
+      "stderr": "windows/attempt-1/lock-bench.stderr.log"
+    },
+    "lock-core": {
+      "exit": 0,
+      "exit_file": "windows/attempt-1/lock-core.exit",
+      "stdout": "windows/attempt-1/lock-core.stdout.log",
+      "stderr": "windows/attempt-1/lock-core.stderr.log"
+    },
+    "lock-diff": {
+      "exit": 0,
+      "exit_file": "windows/attempt-1/lock-diff.exit",
+      "stdout": "windows/attempt-1/lock-diff.stdout.log",
+      "stderr": "windows/attempt-1/lock-diff.stderr.log"
+    },
+    "usedocs": {
+      "exit": 0,
+      "exit_file": "docs-attempt-2/usedocs.exit",
+      "stdout": "docs-attempt-2/usedocs.stdout.log",
+      "stderr": "docs-attempt-2/usedocs.stderr.log"
+    },
+    "workspace": {
+      "exit": 0,
+      "exit_file": "windows/attempt-4/workspace.exit",
+      "stdout": "windows/attempt-4/workspace.stdout.log",
+      "stderr": "windows/attempt-4/workspace.stderr.log"
+    }
+  },
+  "gate_archive": "gate-logs.zip",
+  "coverage": {
+    "total": [
+      13060,
+      14483
+    ],
+    "public": [
+      6362,
+      6362
+    ]
+  },
+  "workspace_counts": {
+    "passed": 1894,
+    "failed": 0,
+    "ignored": 73,
+    "filtered": 26
+  },
+  "baseline_ci": {
+    "maintenance": 46802051322,
+    "workspace": 46802051417,
+    "attempt": 1,
+    "head_sha": "56a0c3ca56d86fadeac641deb5dbd1d948add88d",
+    "scope": "B4C 基线"
+  },
+  "b1": {
+    "guards": 28,
+    "vm_exact": [
+      1,
+      0,
+      0
+    ],
+    "native_exact": [
+      1,
+      0,
+      0
+    ],
+    "resources": 18,
+    "contracts": 9,
+    "f10_executed": false
+  },
+  "limits_and_errors": [
+    "../entry-20261201-b4a/README.md",
+    "../entry-20261202-b4b/README.md",
+    "../entry-20261202-b4c/README.md"
+  ],
+  "open_evidence": {
+    "b4_product_performance": "缺同源 VM、原生 O0/O3 解析、写出和更新的性能、RSS 及扩展比完整证据与阈值签收",
+    "macos_standalone_host_probe": "macOS 已有 B4C 的 Runtime 单测、TOML 堆预算和载体运行证据，独立 B4-0/B4B 宿主探针未归档"
+  },
+  "failures_and_retries": [
+    {
+      "scope": "WSL",
+      "attempt": 1,
+      "exit": 1,
+      "archive_prefix": "linux/attempt-1",
+      "reason": "启动命令路径引用错误"
+    },
+    {
+      "scope": "WSL",
+      "attempt": 2,
+      "exit": 1,
+      "archive_prefix": "linux/attempt-2",
+      "reason": "非登录 Bash 的 PATH 缺 Cargo"
+    },
+    {
+      "scope": "WSL",
+      "attempt": 3,
+      "exit": 1,
+      "archive_prefix": "linux/attempt-3",
+      "reason": "两条 VM 精确通过，临时发布 Runtime 路径缺失，原生受限"
+    },
+    {
+      "scope": "WSL",
+      "attempt": 4,
+      "exit": 0,
+      "reason": "在持久任务目录内同次构建发布 Runtime、执行四条教程"
+    },
+    {
+      "scope": "Windows B1 守卫",
+      "attempt": 1,
+      "exit": 1,
+      "archive_prefix": "windows/attempt-1",
+      "reason": "缺显式 Bash 路径，指定 Git Bash 后 28/28"
+    },
+    {
+      "scope": "Windows B1 原生",
+      "attempt": 1,
+      "exit": 101,
+      "archive_prefix": "windows/attempt-1",
+      "reason": "缺目标三元组，补齐后精确通过"
+    },
+    {
+      "scope": "docs",
+      "attempt": 1,
+      "exit": 1,
+      "archive_prefix": "docs-attempt-1",
+      "reason": "交接文件尚未生成，落盘后复跑"
+    },
+    {
+      "scope": "Windows workspace",
+      "attempt": 1,
+      "exit": 101,
+      "archive_prefix": "windows/attempt-1",
+      "reason": "单线程配置让子进程日志插进旧 B3 测试断言的文本，按仓库默认四线程复跑"
+    },
+    {
+      "scope": "B4D 回执校验",
+      "attempt": 1,
+      "exit": 1,
+      "archive_prefix": "self-negative-attempt-1.stderr.log",
+      "reason": "B1 单线程探针将测试名称和 ok 分行，兼容原始格式后对照及七个反例均通过"
+    }
+  ],
+  "linux_workspace": {
+    "exit": 0,
+    "exit_file": "linux/attempt-4/workspace.exit",
+    "stdout": "linux/attempt-4/workspace.stdout.log",
+    "stderr": "linux/attempt-4/workspace.stderr.log",
+    "counts": {
+      "passed": 1893,
+      "failed": 0,
+      "ignored": 75,
+      "filtered": 0
+    },
+    "argv": [
+      "cargo",
+      "+1.96.0",
+      "test",
+      "--locked",
+      "--manifest-path",
+      "core/rust/Cargo.toml",
+      "--workspace",
+      "--no-fail-fast"
+    ]
+  }
+}
