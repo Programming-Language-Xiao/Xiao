@@ -1,7 +1,7 @@
 ---
 id: library.toml
 title: 解析和转换 TOML
-status: planned
+status: verified
 audience: learner
 module: stdlib.toml
 stage: 20O-B4

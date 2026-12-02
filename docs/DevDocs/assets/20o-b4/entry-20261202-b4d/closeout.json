@@ -2,8 +2,8 @@
   "schema_version": 1,
   "stage": "B4E",
   "recorded_on": "2026-12-02",
-  "status": "restricted",
-  "b4_internal_closeout_ready": false,
+  "status": "passed",
+  "b4_internal_closeout_ready": true,
   "b5_started": false,
   "versions": {
     "runtime_abi": "1.21",
@@ -110,5 +110,37 @@
       "保留教程、精确入口、首败和重试原件，将收口及交接重新标为 restricted。"
     ]
   },
-  "performance": "b4e-performance.json"
+  "performance": "b4e-performance.json",
+  "ci_receipt": {
+    "tutorials": {
+      "run": 46813619073,
+      "attempt": 1,
+      "jobs": 6,
+      "conclusion": "success"
+    },
+    "performance": {
+      "run": 46852865920,
+      "attempt": 1,
+      "jobs": 6,
+      "conclusion": "success"
+    },
+    "workspace": {
+      "run": 46852865840,
+      "attempt": 1,
+      "conclusion": "success"
+    }
+  },
+  "registry_upgrade": {
+    "modules": [
+      "stdlib.json",
+      "stdlib.toml"
+    ],
+    "from": "planned",
+    "to": "verified",
+    "pages": [
+      "docs/UseDocs/library/json.md",
+      "docs/UseDocs/library/toml.md"
+    ],
+    "basis": "三平台教程入口与性能五批、COFF/ELF/Mach-O Complete、workspace 全量与自反例"
+  }
 }

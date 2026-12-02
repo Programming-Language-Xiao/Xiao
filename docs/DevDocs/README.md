@@ -323,7 +323,7 @@
 | 20O-B3-7G-FINAL | [资源与载体链接补证](assets/20o-b3/entry-20261201-b3-7/README-G.md) | macOS 资源逐例采集，Windows 载体链接与 `Complete` 逐件核对 | **受限交接**。Windows 本机 28/28 通过，待收录新候选的两项 CI 原件 |
 | 20O-B3-7H-CLOSE | [最终收口与登记判定](assets/20o-b3/entry-20261201-b3-7/README-H.md) | macOS 资源逐例、Windows CI 载体链接 28/28、六模块三平台性能 3,060 批 | **受限交接**。两项 CI 补证齐备，六份正式教程仍为 `planned`，六项登记试升触发 `A0-DOCS-002`，`b3_internal_closeout_ready=false` |
 | 20O-B3-7I-REBUILD | [收口证据重建与最终判定](assets/20o-b3/entry-20261201-b3-7/README-I.md) | 六项 registry 与六份 UseDocs 升级复核，三平台证据及 B4 交接复算 | **B3 内部收口**（2026-12-01）。六项登记和六份教程均为 `verified`，`b3_internal_closeout_ready=true`。三项限制保留，B4 交接已同步 |
-| 20O-B4 | [实施规划](20o-b4-json-toml-plan.md) / [冻结契约](20o-b4-0-freeze.md) / [B4E 回执](assets/20o-b4/entry-20261202-b4d/README.md) | 共享 `json_value`、JSON/TOML、两种导入、产物承载与正式教程 | **受限交接（2026-12-02）**。B4D 三平台教程 CI 已归档，性能 CI 和独立 macOS 宿主探针待归档，registry 为 `planned`，B5 未开始 |
+| 20O-B4 | [实施规划](20o-b4-json-toml-plan.md) / [冻结契约](20o-b4-0-freeze.md) / [B4E 回执](assets/20o-b4/entry-20261202-b4d/README.md) | 共享 `json_value`、JSON/TOML、两种导入、产物承载与正式教程 | **B4 通过（2026-12-03）**　`b4_passed=true`；三平台教程与性能回执齐备，`stdlib.json`/`stdlib.toml` 与正式教程升 `verified`；B5 未开始 |
 | 20O-B5 | [B5数值库规划](20o-b5-numeric-libraries-plan.md) | decimal/fractions/statistics浮点/确定性random、精度/三平台 | **规划稿（2026-11-11）**：B5未开始；复用B2底座，CSPRNG/B6-B9后置 |
 | 20O-B6 | [B6原生工具规划](20o-b6-native-tools-plan.md) | regex线性时间、gzip/zlib整块、fmt扩展与依赖锁定 | **规划稿（2026-11-11）**：B6未开始；B7-B9与流式后置 |
 | 20O-B7 | [B7安全批规划](20o-b7-security-plan.md) | hash/hmac/CSPRNG/AEAD/TLS基础、安全审阅与依赖审计 | **规划稿（2026-11-11）**：B7未开始；不自研算法、无HTTP/B8，审阅前不verified |

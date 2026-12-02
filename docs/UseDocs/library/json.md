@@ -1,7 +1,7 @@
 ---
 id: library.json
 title: 解析和更新 JSON
-status: planned
+status: verified
 audience: learner
 module: stdlib.json
 stage: 20O-B4

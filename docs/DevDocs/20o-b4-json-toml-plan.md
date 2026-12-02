@@ -1,6 +1,6 @@
 # 20O-B4. JSON/TOML 值模型与解析器实施规划
 
-> **状态（2026-12-02）**　B4A/B/C 已实现共享值、JSON/TOML、两种导入与产物承载。B4D 三平台教程工件已在 B4E 复核，性能矩阵已接入维护回归。三平台性能工件和独立 macOS 宿主探针待归档，交接为 `restricted`，两库为 `planned`，B5 未开始。[冻结契约](20o-b4-0-freeze.md) · [B4E 回执](assets/20o-b4/entry-20261202-b4d/README.md)
+> **状态（2026-12-03）**　`b4_passed=true`。JSON 64～87、TOML 88～89、ABI 1.21、生成器 29、归档索引 1.1；三平台教程（`46813619073`）与性能（`46852865920`，192 MiB 数据负载预算）回执齐备，`stdlib.json`/`stdlib.toml` 与两份正式教程升 `verified`；B5 未开始（`b5_started=false`）。[冻结契约](20o-b4-0-freeze.md) · [B4E 回执](assets/20o-b4/entry-20261202-b4d/README.md)
 > **Windows 产物政策（2026-11-22）**　自 B3 起，所有 Windows 公共/发布产物必须产品级 COFF `Complete`；B2-C 同链接补验是历史例外，不得继承。
 > B4 使用一个专用 `json_value` 表示 JSON/TOML 值（20O D-7、20P §五），不另造 `toml_value`，也不并入公开 `dynamic`。
 > B4 不实现 B5 decimal/fractions/random、B6 regex/compression、B7安全、B8网络、B9数据库。
