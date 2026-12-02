@@ -238,3 +238,13 @@ bun tools/repo-check/src/cli.ts docs
 bun tools/repo-check/src/cli.ts layout
 cmd /c git diff --check
 ```
+
+## 2026-12-03 裁定：翻倍比判据范围
+
+性能翻倍比在毫秒级样本上多次抖动（fs 8 MiB/512 KiB、args argv 1024、cli last 1024、toml stringify 128 KiB、fractions gcd-coprime 2048）。中枢裁定：
+
+1. 每个负载只有**最小相邻对**承担翻倍比判据，更大档记录比值但只判时限与内存；
+2. 较小档中位数低于 1 ms 时，比值只记录不判定；
+3. 10 ms 以下的比值按 5% 容差判定。
+
+多次抖动与首败原样保留。规则由 `b3-module-performance.py` 统一实现，B5 判据共用同一容差。
