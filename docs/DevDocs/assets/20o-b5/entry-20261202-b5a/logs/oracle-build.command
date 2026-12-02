@@ -1,0 +1,1 @@
+rustc --edition=2024 --crate-name xiao_b5a_oracle --extern xiao_runtime=core\rust\target\debug\deps\libxiao_runtime-e4ccc29d5e968b21.rlib -L dependency=core/rust/target/debug/deps C:\Users\xiaoc\AppData\Local\Temp\xiao-b5a-oracle.rs -o C:\Users\xiaoc\AppData\Local\Temp\xiao_b5a_oracle.exe

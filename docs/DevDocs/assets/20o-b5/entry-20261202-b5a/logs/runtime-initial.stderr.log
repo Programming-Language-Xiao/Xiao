@@ -1,0 +1,19 @@
+   Compiling xiao-runtime v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-runtime)
+error[E0716]: temporary value dropped while borrowed
+   --> crates\xiao-runtime\src\numeric_values\tests.rs:617:69
+    |
+617 |     let mut control = crate::operation_control::Control::begin(&mut ready).unwrap();
+    |                                                                     ^^^^^          - temporary value is freed at the end of this statement
+    |                                                                     |
+    |                                                                     creates a temporary value which is freed while still in use
+618 |     let largest_power = super::integer::power_of_ten(16_383, &mut control).unwrap();
+    |                                                              ------------ borrow later used here
+    |
+help: consider using a `let` binding to create a longer lived value
+    |
+617 ~     let mut binding = ready;
+618 ~     let mut control = crate::operation_control::Control::begin(&mut binding).unwrap();
+    |
+
+For more information about this error, try `rustc --explain E0716`.
+error: could not compile `xiao-runtime` (lib test) due to 1 previous error

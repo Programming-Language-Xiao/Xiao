@@ -1,0 +1,46 @@
+diff --git a/core/rust/Cargo.lock b/core/rust/Cargo.lock
+index 96341f59..0068df8f 100644
+--- a/core/rust/Cargo.lock
++++ b/core/rust/Cargo.lock
+@@ -822,6 +822,7 @@ dependencies = [
+  "libc",
+  "libm",
+  "num-bigint",
++ "num-integer",
+  "serde",
+  "serde_json",
+  "toml_edit",
+diff --git a/core/rust/Cargo.toml b/core/rust/Cargo.toml
+index 70b3ca42..8f8599bd 100644
+--- a/core/rust/Cargo.toml
++++ b/core/rust/Cargo.toml
+@@ -50,4 +50,5 @@ debug = false
+ bigdecimal = { version = "=0.4.11", default-features = false, features = ["std"] }
+ libm = { version = "=0.2.16" }
+ num-bigint = { version = "=0.4.8", default-features = false, features = ["std"] }
++num-integer = { version = "=0.1.47", default-features = false, features = ["std"] }
+ toml_edit = { version = "=0.22.27", default-features = false, features = ["parse"] }
+diff --git a/core/rust/crates/xiao-runtime/Cargo.toml b/core/rust/crates/xiao-runtime/Cargo.toml
+index 8c404abc..5f83d452 100644
+--- a/core/rust/crates/xiao-runtime/Cargo.toml
++++ b/core/rust/crates/xiao-runtime/Cargo.toml
+@@ -21,6 +21,7 @@ test-failpoints = []
+ bigdecimal.workspace = true
+ libm.workspace = true
+ num-bigint.workspace = true
++num-integer.workspace = true
+ libc = "0.2"
+ serde = "1.0"
+ serde_json = "1.0"
+diff --git a/tests/benchmarks/Cargo.lock b/tests/benchmarks/Cargo.lock
+index 0a9e272d..1d014daa 100644
+--- a/tests/benchmarks/Cargo.lock
++++ b/tests/benchmarks/Cargo.lock
+@@ -806,6 +806,7 @@ dependencies = [
+  "libc",
+  "libm",
+  "num-bigint",
++ "num-integer",
+  "serde",
+  "serde_json",
+  "toml_edit",

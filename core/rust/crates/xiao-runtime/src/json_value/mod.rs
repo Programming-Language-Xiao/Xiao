@@ -42,95 +42,12 @@ pub const MAX_PAYLOAD_BYTES: usize = 1_048_576;
 /// 序列化后的 UTF-8 字节限额。
 pub const MAX_OUTPUT_BYTES: usize = 4_194_304;
 
-/// 两次成功安全点之间累计处理的字节上限。
-const CHECKPOINT_BYTES: usize = 4_096;
-/// 两次成功安全点之间累计处理的节点上限。
-const CHECKPOINT_NODES: usize = 1_024;
+#[cfg(test)]
+use crate::operation_control::CHECKPOINT_NODES;
+use crate::operation_control::{CHECKPOINT_BYTES, CheckpointResult, Control};
 
-/// 值错误和调用方提供的运行控制错误沿各自通道返回。
-#[derive(Debug)]
-pub enum Failure<C> {
-    /// 可恢复的 Runtime 类型或资源错误。
-    Runtime(RuntimeError),
-    /// 调用方原有的运行中断。
-    Interrupted(C),
-}
-
-impl<C> From<RuntimeError> for Failure<C> {
-    /// 把 Runtime 错误装入值操作结果的 Runtime 错误通道。
-    fn from(error: RuntimeError) -> Self {
-        Self::Runtime(error)
-    }
-}
-
-/// 数据操作的结果，保留 VM 或原生入口的运行中断类型。
-pub type Result<T, C> = std::result::Result<T, Failure<C>>;
-/// 运行控制回调的结果，错误类型由调用方提供。
-type CheckpointResult<C> = std::result::Result<(), C>;
-
-/// 持有运行控制回调并累计安全点之间处理的字节和节点。
-struct Control<'a, C> {
-    /// 由调用方提供、可在安全点中断操作的回调。
-    checkpoint: &'a mut dyn FnMut() -> CheckpointResult<C>,
-    /// 自上次成功安全点以来已记账的字节数。
-    bytes: usize,
-    /// 自上次成功安全点以来已记账的节点数。
-    nodes: usize,
-}
-
-impl<'a, C> Control<'a, C> {
-    /// 初始化计数并执行入口安全点，通过后才开始操作。
-    fn begin(checkpoint: &'a mut dyn FnMut() -> CheckpointResult<C>) -> Result<Self, C> {
-        let mut control = Self {
-            checkpoint,
-            bytes: 0,
-            nodes: 0,
-        };
-        control.check()?;
-        Ok(control)
-    }
-
-    /// 执行运行控制回调，通过后清零字节和节点计数。
-    fn check(&mut self) -> Result<(), C> {
-        (self.checkpoint)().map_err(Failure::Interrupted)?;
-        self.bytes = 0;
-        self.nodes = 0;
-        Ok(())
-    }
-
-    /// 返回到下一次字节安全点前可处理的字节数。
-    fn remaining_bytes(&self) -> usize {
-        CHECKPOINT_BYTES - self.bytes
-    }
-
-    /// 累计处理字节，在本批次跨过或恰好达到累计上限时执行安全点。
-    fn bytes(&mut self, count: usize) -> Result<(), C> {
-        debug_assert!(count <= CHECKPOINT_BYTES);
-        if count > self.remaining_bytes() {
-            self.check()?;
-        }
-        self.bytes += count;
-        if self.bytes == CHECKPOINT_BYTES {
-            self.check()?;
-        }
-        Ok(())
-    }
-
-    /// 累计一个已访问的节点，在达到节点间隔时执行安全点。
-    fn node(&mut self) -> Result<(), C> {
-        self.nodes += 1;
-        if self.nodes == CHECKPOINT_NODES {
-            self.check()?;
-        }
-        Ok(())
-    }
-
-    /// 通过最终安全点后交付暂存的结果。
-    fn finish<T>(&mut self, result: T) -> Result<T, C> {
-        self.check()?;
-        Ok(result)
-    }
-}
+/// 运行数据操作时的 Runtime 错误或调用方中断。
+pub use crate::operation_control::{Failure, Result};
 
 /// 标识共享值操作中各项资源限额对应的错误类别。
 #[derive(Clone, Copy)]

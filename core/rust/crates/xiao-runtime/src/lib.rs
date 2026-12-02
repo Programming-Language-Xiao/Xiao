@@ -45,6 +45,10 @@ pub mod json_value;
 pub mod log;
 /// 不透明对象头、强/弱句柄和引用计数策略。
 pub mod memory;
+/// decimal 与 fraction 的单线程不可变值及显式运算。
+pub mod numeric_values;
+/// 共享值运算的安全点和错误通道。
+mod operation_control;
 /// VM 与 Runtime ABI 共用的资源操作与能力检查。
 pub mod resources;
 /// 由 05-C 签名驱动的表对象和状态机。

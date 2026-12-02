@@ -402,6 +402,10 @@ pub enum RuntimeTypeTag {
     Set,
     /// JSON 与 TOML 共用的不可变值节点。
     JsonValue,
+    /// 规范系数与 scale 组成的 B5 十进制值。
+    Decimal,
+    /// 正分母最简分数组成的 B5 有理数值。
+    Fraction,
     /// 为后续 Runtime 扩展保留的用户对象标签。
     Custom(u32),
 }
@@ -419,6 +423,8 @@ impl RuntimeTypeTag {
             Self::DictColumn => "dict_column",
             Self::Set => "set",
             Self::JsonValue => "json_value",
+            Self::Decimal => "decimal",
+            Self::Fraction => "fraction",
             Self::Custom(_) => "custom",
         }
     }
