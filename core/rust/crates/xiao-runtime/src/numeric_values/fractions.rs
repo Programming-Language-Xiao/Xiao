@@ -1,13 +1,13 @@
 //! B5 最简分数、精确算术和显式转换。
 
-use std::{borrow::Cow, cmp::Ordering};
+use std::borrow::Cow;
 
-use bigdecimal::{One, ToPrimitive, Zero};
+use bigdecimal::{One, Zero};
 use num_bigint::{BigInt, Sign};
 use num_integer::Integer;
 
 use super::decimal::{self, DecimalValue};
-use super::integer::{Rounding, power_of_ten, rounded_quotient, scaled};
+use super::integer::{power_of_ten, scaled};
 use super::text::{self, append_ascii};
 use super::{Component, Result, binary, comparison, lint_text, store, text_buffer, unary};
 use crate::operation_control::{CheckpointResult, Control};
@@ -336,73 +336,15 @@ impl FractionValue {
             &self.0,
             RuntimeTypeTag::Fraction,
             checkpoint,
-            |value: &Fraction, control| float_bits(value, control).map(f64::from_bits),
+            |value: &Fraction, control| {
+                super::binary64::ratio(
+                    &value.numerator.value,
+                    &value.denominator.value,
+                    "分数舍入结果超出有限 binary64 范围",
+                    control,
+                )
+                .map(f64::from_bits)
+            },
         )
     }
-}
-
-/// 直接对有理数商编码 IEEE binary64，正常数和次正规数共用商余舍入。
-fn float_bits<C>(value: &Fraction, control: &mut Control<'_, C>) -> Result<u64, C> {
-    const MIN_NORMAL_EXPONENT: i32 = -1022;
-    const MAX_EXPONENT: i32 = 1023;
-    const EXPONENT_BIAS: i32 = 1023;
-    const FRACTION_BITS: i32 = 52;
-    const HIDDEN_BIT: u64 = 1 << FRACTION_BITS;
-    let numerator = &value.numerator.value;
-    let denominator = &value.denominator.value;
-    if numerator.is_zero() {
-        return Ok(0);
-    }
-    let sign = u64::from(numerator.sign() == Sign::Minus) << 63;
-    // 精确指数等于位数差或小一。远超两个边界时无需展开移位。
-    let guess = numerator.bits() as i32 - denominator.bits() as i32;
-    if guess < MIN_NORMAL_EXPONENT - FRACTION_BITS - 1 {
-        return Ok(sign);
-    }
-    if guess > MAX_EXPONENT + 1 {
-        return Err(float_overflow().into());
-    }
-    let order = if guess >= 0 {
-        let shifted = control.host(|| denominator.magnitude() << guess as u32)?;
-        control.host(|| numerator.magnitude().cmp(&shifted))?
-    } else {
-        let shifted = control.host(|| numerator.magnitude() << (-guess) as u32)?;
-        control.host(|| shifted.cmp(denominator.magnitude()))?
-    };
-    let mut exponent = guess - i32::from(order == Ordering::Less);
-    if exponent > MAX_EXPONENT {
-        return Err(float_overflow().into());
-    }
-
-    // 额外移位至多 1,074 位，即至多增加 324 个十进制位。
-    let quantum = exponent.max(MIN_NORMAL_EXPONENT) - FRACTION_BITS;
-    let rounded = if quantum < 0 {
-        let shifted = control.host(|| numerator << (-quantum) as u32)?;
-        rounded_quotient(&shifted, denominator, Rounding::HalfEven, control)?
-    } else {
-        let shifted = control.host(|| denominator << quantum as u32)?;
-        rounded_quotient(numerator, &shifted, Rounding::HalfEven, control)?
-    };
-    let mut significand = rounded
-        .magnitude()
-        .to_u64()
-        .expect("binary64 尾数最多 54 位");
-    if exponent < MIN_NORMAL_EXPONENT {
-        // 次正规数舍入进位时，此位模式恰好是最小正常数。
-        return Ok(sign | significand);
-    }
-    if significand == HIDDEN_BIT << 1 {
-        significand >>= 1;
-        exponent += 1;
-        if exponent > MAX_EXPONENT {
-            return Err(float_overflow().into());
-        }
-    }
-    let biased = (exponent + EXPONENT_BIAS) as u64;
-    Ok(sign | (biased << FRACTION_BITS) | (significand - HIDDEN_BIT))
-}
-
-/// 只在正确舍入的最终结果超出有限 binary64 时交付 009。
-fn float_overflow() -> RuntimeError {
-    RuntimeError::numeric_overflow("分数舍入结果超出有限 binary64 范围")
 }

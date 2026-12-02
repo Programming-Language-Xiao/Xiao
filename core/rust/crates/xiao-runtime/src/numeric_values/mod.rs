@@ -1,11 +1,17 @@
 //! 由 VM 与原生适配共用的 B5 数值内核。
 
+/// 精确比值及其平方根的 binary64 舍入。
+mod binary64;
 /// 规范十进制值和逐次显式舍入。
 pub mod decimal;
 /// 最简分数和精确转换。
 pub mod fractions;
 /// 受限十进制幂和精确商余舍入。
 mod integer;
+/// 显式状态的 SplitMix64 伪随机数。
+pub mod random;
+/// 一维浮点数组的精确统计。
+pub mod statistics;
 /// 十进制语法、B2 文本桥接与受控文本暂存。
 mod text;
 

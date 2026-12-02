@@ -406,6 +406,8 @@ pub enum RuntimeTypeTag {
     Decimal,
     /// 正分母最简分数组成的 B5 有理数值。
     Fraction,
+    /// 显式的 B5 无符号 64 位随机状态。
+    RandomState,
     /// 为后续 Runtime 扩展保留的用户对象标签。
     Custom(u32),
 }
@@ -425,6 +427,7 @@ impl RuntimeTypeTag {
             Self::JsonValue => "json_value",
             Self::Decimal => "decimal",
             Self::Fraction => "fraction",
+            Self::RandomState => "random_state",
             Self::Custom(_) => "custom",
         }
     }

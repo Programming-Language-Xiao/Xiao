@@ -45,7 +45,7 @@ pub(super) fn check_allocation() -> RuntimeResult<()> {
 }
 
 /// 临时开启分配失败注入，退出时恢复原作用域。
-fn fail_after<T>(count: usize, action: impl FnOnce() -> T) -> T {
+pub(super) fn fail_after<T>(count: usize, action: impl FnOnce() -> T) -> T {
     /// 用析构保证展开时也恢复线程局部状态。
     struct Restore(Option<usize>);
     impl Drop for Restore {
@@ -58,12 +58,12 @@ fn fail_after<T>(count: usize, action: impl FnOnce() -> T) -> T {
 }
 
 /// 提供正常运行的控制回调。
-fn ready() -> std::result::Result<(), Interruption> {
+pub(super) fn ready() -> std::result::Result<(), Interruption> {
     Ok(())
 }
 
 /// 取得可恢复错误并检查其身份。
-fn assert_code<T: Debug>(result: Result<T, Interruption>, code: &str) -> RuntimeError {
+pub(super) fn assert_code<T: Debug>(result: Result<T, Interruption>, code: &str) -> RuntimeError {
     match result.unwrap_err() {
         Failure::Runtime(error) => {
             assert_eq!(error.code(), code, "{error:?}");
@@ -74,7 +74,10 @@ fn assert_code<T: Debug>(result: Result<T, Interruption>, code: &str) -> Runtime
 }
 
 /// 检查运行控制原样送回中断身份。
-fn assert_interruption<T: Debug>(result: Result<T, Interruption>, expected: Interruption) {
+pub(super) fn assert_interruption<T: Debug>(
+    result: Result<T, Interruption>,
+    expected: Interruption,
+) {
     match result.unwrap_err() {
         Failure::Interrupted(actual) => assert_eq!(actual.code(), expected.code()),
         Failure::Runtime(error) => panic!("意外 Runtime 错误 {error:?}"),
@@ -82,8 +85,16 @@ fn assert_interruption<T: Debug>(result: Result<T, Interruption>, expected: Inte
 }
 
 /// 构造已通过 B2 接纳的整数。
-fn lint(text: &str) -> RuntimeValue {
+pub(super) fn lint(text: &str) -> RuntimeValue {
     RuntimeValue::new_lint(text).unwrap()
+}
+
+/// 读取数值内核共用的机器冻结表。
+pub(super) fn freeze_manifest() -> Value {
+    serde_json::from_str(include_str!(
+        "../../../../../../docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/freeze.json"
+    ))
+    .unwrap()
 }
 
 /// 解析合法 decimal 并返回拥有句柄。
@@ -509,10 +520,7 @@ fn fraction_float_rounds_exact_binary64_boundaries() {
 /// 逐项核对机器冻结表的配额、错误码和错误类别。
 #[test]
 fn frozen_errors_and_limits_match_manifest() {
-    let contract: Value = serde_json::from_str(include_str!(
-        "../../../../../../docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/freeze.json"
-    ))
-    .unwrap();
+    let contract = freeze_manifest();
     let errors = &contract["errors"];
     let observed = [
         (
