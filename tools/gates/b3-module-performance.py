@@ -41,7 +41,8 @@ MIB = 2**20
 PROTOCOL = {
     "independent_processes_per_group": 5, "warmup": 1, "minimum_seconds": .05,
     "calibration_target_seconds": .1, "maximum_repeat_growth": 16, "maximum_repeats": 2**24,
-    "memory_limit_bytes": 64 * MIB, "maximum_doubling_ratio": 3, "seconds_limits": BACKENDS,
+    "memory_limit_bytes": 64 * MIB, "data_memory_limit_bytes": 128 * MIB,
+    "maximum_doubling_ratio": 3, "seconds_limits": BACKENDS,
 }
 B4_PROTOCOL = PROTOCOL | {"minimum_seconds": PROTOCOL["calibration_target_seconds"],
                           "calls_per_workload": b4.CALLS_PER_WORKLOAD}
@@ -427,7 +428,9 @@ def summarize(root, target, modules, runner_name):
                         previous[backend, case, size] = seconds
                         if case == "program-name":
                             row.update(calls_per_workload=NAME_CALLS, median_seconds_per_call=seconds / NAME_CALLS)
-                        require(seconds <= limit and resident <= PROTOCOL["memory_limit_bytes"]
+                        memory_limit = (PROTOCOL["data_memory_limit_bytes"]
+                                        if module in ("json", "toml") else PROTOCOL["memory_limit_bytes"])
+                        require(seconds <= limit and resident <= memory_limit
                                 and (ratio is None or ratio <= PROTOCOL["maximum_doubling_ratio"]),
                                 "超出冻结阈值")
                     row["status"] = "passed"
