@@ -160,6 +160,6 @@ attempt 1/2 的 macOS 作业在 `Run B3-7G module resource tests (macOS)` 失败
 `env_abi_fatal` 的 “环境视图锁未中毒” 输出是该用例的预期路径（C ABI 捕获中毒并交付 8），
 不是失败。
 
-二次修正：`b3_args_cli_native` 用 `Default::default()`（当前 ABI 1.21）校验历史夹具（声明 1.20），范围检查按语义应拒绝；测试改用 `previous.runtime_abi_max` 构造历史 support，历史夹具按自身 ABI 校验。本地缺夹具环境，交维护回归验证。
+二次修正：`b3_args_cli_native` 用 `Default::default()`（当前 ABI 1.21）校验历史夹具（声明 1.20），范围检查按语义应拒绝。三次修正：即使换成历史 ABI support，`validate` 仍因 `current_standard_library_identity()` 变化（B4 新增 json/toml）拒绝旧产物——这是兼容矩阵的正确方向（旧核心拒绝新产物，新核心不把旧身份当当前兼容）。测试改断言“旧身份应被拒绝”，保留元数据可读与生成器/指纹可区分两项核心断言。
 
 本地：`xiao-codegen-llvm` 测试与 workspace 全量通过；macOS 原生夹具由维护回归复跑验证。
