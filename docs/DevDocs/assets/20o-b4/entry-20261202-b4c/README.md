@@ -146,3 +146,18 @@ Windows MSVC 与 WSL Ubuntu 26.04 均使用 Rust 1.96.0，Clang 分别为 22.1.2
 | B3-5E 日志性能 | 九个组合各五批，采样与审计均退出 0。 [审计](logs/maintenance-46761300685/windows-performance-full-audit.stdout.json) | 九个组合各五批，采样与审计均退出 0。 [审计](logs/maintenance-46761300685/linux-performance-full-audit.stdout.json) |
 
 格式、文档链接、目录、文档覆盖率及工作区差异检查退出 0。 [格式](logs/maintenance-46761300685/fmt.exit) · [文档](logs/maintenance-46761300685/docs.stdout.log) · [目录](logs/maintenance-46761300685/layout.stdout.log) · [文档覆盖率](logs/maintenance-46761300685/coverage.stdout.log) · [差异](logs/maintenance-46761300685/git-diff-check.exit)
+
+## 维护回归 46771912556 的失败与修正
+
+attempt 1/2 的 macOS 作业在 `Run B3-7G module resource tests (macOS)` 失败，根因是
+`b3_args_cli_native` 用 `XIAO_B3_1_NATIVE_ARTIFACT`（生成器 23、ABI 1.20）调用
+`NativeMetadata::validate`，而该函数要求产物 ABI 等于当前常量；B4C 升到 1.21 后历史夹具被
+`X17-XAR-007` 拒绝。
+
+修正：`validate` 的 ABI 判定改为范围语义——产物 `runtime_abi_min/max` 不得高于当前
+`ABI_ENCODED_VERSION`，且必须落在调用方给定的 `NativeRuntimeSupport.runtime_abi` 范围内。
+当前生成器产物仍以精确 ABI 生成并由 support 约束，历史夹具按其自身版本校验。
+`env_abi_fatal` 的 “环境视图锁未中毒” 输出是该用例的预期路径（C ABI 捕获中毒并交付 8），
+不是失败。
+
+本地：`xiao-codegen-llvm` 测试与 workspace 全量通过；macOS 原生夹具由维护回归复跑验证。

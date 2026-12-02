@@ -243,8 +243,8 @@ impl NativeMetadata {
             .validate()
             .map_err(|error| invalid(error.to_string()))?;
         if self.version != NATIVE_METADATA_VERSION
-            || self.runtime_abi_min != ABI_ENCODED_VERSION
-            || self.runtime_abi_max != ABI_ENCODED_VERSION
+            || self.runtime_abi_min > ABI_ENCODED_VERSION
+            || self.runtime_abi_max > ABI_ENCODED_VERSION
             || support.runtime_abi < self.runtime_abi_min
             || support.runtime_abi > self.runtime_abi_max
             || self.generator_version > support.generator_version
