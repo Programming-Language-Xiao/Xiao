@@ -1444,11 +1444,18 @@ fn runtime_link_dependencies(symbol: &str) -> &'static [&'static str] {
         return &["xiao_runtime_release"];
     }
     if value_slot_component(symbol).is_some() {
-        // 数据与数值类型都用弱引用存储大对象，链接时同时带入 weak 释放入口。
-        return &[
-            "xiao_runtime_value_release_strong",
-            "xiao_runtime_weak_release",
-        ];
+        // 数据与数值类型都用弱引用存储大对象并链接 weak 释放；字节解析入口在
+        // 发布库中只走强释放，实测不携带 weak 符号。
+        return if symbol == "xiao_runtime_json_parse_bytes"
+            || symbol == "xiao_runtime_toml_parse_bytes"
+        {
+            &["xiao_runtime_value_release_strong"]
+        } else {
+            &[
+                "xiao_runtime_value_release_strong",
+                "xiao_runtime_weak_release",
+            ]
+        };
     }
     match symbol {
         // 发布库中这些输出槽写入保留了强值释放入口。
@@ -1792,7 +1799,7 @@ entry:
             ),
             (
                 "xiao_runtime_json_parse_bytes",
-                &["json", "rc", "value", "weak"][..],
+                &["json", "rc", "value"][..],
             ),
             (
                 "xiao_runtime_toml_parse",
@@ -1800,7 +1807,7 @@ entry:
             ),
             (
                 "xiao_runtime_toml_parse_bytes",
-                &["rc", "toml", "value", "weak"][..],
+                &["rc", "toml", "value"][..],
             ),
             ("no_runtime", &[][..]),
         ] {

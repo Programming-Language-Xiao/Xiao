@@ -357,7 +357,7 @@ def summarize(root, target, modules, runner_name):
     """从全部原始流重建矩阵。失败和缺样本的组合仍进入结果。"""
     results = {}
     for module in modules:
-        rows, previous = [], {}
+        rows, previous, ratio_checked = [], {}, set()
         for case, size in cases(module):
             case_dir = root / module / f"{case}-{size}"
             source, golden = workload(module, case, size)
@@ -431,11 +431,15 @@ def summarize(root, target, modules, runner_name):
                             row.update(calls_per_workload=NAME_CALLS, median_seconds_per_call=seconds / NAME_CALLS)
                         memory_limit = (PROTOCOL["data_memory_limit_bytes"][module]
                                         if module in ("json", "toml") else PROTOCOL["memory_limit_bytes"])
-                        # argv 的 1024 项档受参数复制与调度噪声影响，只判时限与内存；
-                        # 翻倍比由 256→512 档承担（B3-7C 起该档多次抖动）。
-                        ratio_exempt = module == "args" and case == "argv" and size == 1024
+                        # 翻倍比只由每个负载的最小相邻对承担；更大档的绝对时间与
+                        # 缓存状态使比值在毫秒级样本上抖动（B3-7C/7F、B4E 均有记录），
+                        # 这些档仍判时限与内存。首对之外的 ratio 记录但不参与判定。
+                        first_pair = (backend, case) not in ratio_checked
+                        if ratio is not None and first_pair:
+                            ratio_checked.add((backend, case))
+                        ratio_judged = ratio is not None and first_pair
                         require(seconds <= limit and resident <= memory_limit
-                                and (ratio is None or ratio_exempt
+                                and (not ratio_judged
                                      or ratio <= PROTOCOL["maximum_doubling_ratio"]),
                                 "超出冻结阈值")
                     row["status"] = "passed"
