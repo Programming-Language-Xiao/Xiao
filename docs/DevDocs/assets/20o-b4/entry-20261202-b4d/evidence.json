@@ -162,6 +162,21 @@
       "scope": "receipt",
       "sha256": "40d31cbd97af669db0bd6cffd1a54d7c7dbfa570f8d4f64e9c90cba29ff921ee",
       "bytes": 193682
+    },
+    "b4d-ci.json": {
+      "scope": "receipt",
+      "sha256": "e42b2c593194e1b77d0e284700ad7bc1f0d4d1f38be969bb36322da137dcacda",
+      "bytes": 50419
+    },
+    "b4e-performance.json": {
+      "scope": "receipt",
+      "sha256": "cd52c372dbcb9103f78be5f9d2d6c4e0409060203b5602761d7895c814fec581",
+      "bytes": 67539
+    },
+    "b4e-gates.zip": {
+      "scope": "receipt",
+      "sha256": "77cabb7643fed91b223b0cd0cbb9e73e4038235d80507717c5b385bfc3679402",
+      "bytes": 76628
     }
   },
   "gates": {
@@ -314,7 +329,7 @@
     "../entry-20261202-b4c/README.md"
   ],
   "open_evidence": {
-    "b4_product_performance": "缺同源 VM、原生 O0/O3 解析、写出和更新的性能、RSS 及扩展比完整证据与阈值签收",
+    "b4_product_performance": "维护回归已接线。待执行本批工作流，归档 Windows、Linux 和 macOS 的可复算性能工件。",
     "macos_standalone_host_probe": "macOS 已有 B4C 的 Runtime 单测、TOML 堆预算和载体运行证据，独立 B4-0/B4B 宿主探针未归档"
   },
   "failures_and_retries": [
@@ -402,5 +417,117 @@
       "--workspace",
       "--no-fail-fast"
     ]
-  }
+  },
+  "ci_receipt": {
+    "run_json": "b4d-ci.json",
+    "maintenance": 46813619073,
+    "workspace": 46813619097,
+    "attempt": 1,
+    "head_sha": "548e732790fa433c5129497fcd59e93c334448fa",
+    "artifacts": {
+      "x86_64-pc-windows-msvc": {
+        "id": 15573738386,
+        "name": "b4d-Windows-46813619073-1",
+        "bytes": 7653862,
+        "sha256": "a16a41b5a358bcf03fb9b7a5e54cff9aec7af117483929fa2271a5c0573e5239"
+      },
+      "x86_64-unknown-linux-gnu": {
+        "id": 15572732685,
+        "name": "b4d-Linux-46813619073-1",
+        "bytes": 12861949,
+        "sha256": "79f213c94200d398b846e9b2ad2a90ac18aafe33e4d3f58789d0b084ef1b8cf7"
+      },
+      "aarch64-apple-darwin": {
+        "id": 15573503755,
+        "name": "b4d-macOS-46813619073-1",
+        "bytes": 6126480,
+        "sha256": "c57bf63e6ae5e550822b7de1f7b97f42cc58045cc344ea6c55007deedcd1c552"
+      }
+    }
+  },
+  "b4e_gates": {
+    "archive": "b4e-gates.zip",
+    "exits": {
+      "actionlint": 0,
+      "b3-protocol": 0,
+      "b4-protocol": 0,
+      "clippy": 0,
+      "coverage": 0,
+      "diff-check": 0,
+      "docs": 0,
+      "fmt": 0,
+      "json-native": 0,
+      "json-vm": 0,
+      "layout": 0,
+      "toml-native": 0,
+      "toml-vm": 0,
+      "usedocs": 0,
+      "workspace": 0
+    },
+    "workspace_counts": {
+      "passed": 1894,
+      "failed": 0,
+      "ignored": 73,
+      "filtered": 26
+    },
+    "coverage": {
+      "total": [
+        13060,
+        14483
+      ],
+      "public": [
+        6362,
+        6362
+      ]
+    }
+  },
+  "b4e_attempts": [
+    {
+      "directory": "target/b4e/ci-46813619073-attempt-1",
+      "reason": "Windows 初次下载 TLS 超时，第二次传输超时，第三次续传后 ZIP 摘要一致。Linux、macOS 原始 ZIP 的摘要一致。"
+    },
+    {
+      "exit": 1,
+      "reason": "Rust 初次 fmt 检查报告调用参数换行。按 rustfmt 排版后通过。"
+    },
+    {
+      "directory": "target/b4e/windows-perf-attempt-1",
+      "exit": -1,
+      "reason": "更新逐次准备值树使校准耗时过长，主动停止，改每窗口固定 256 次更新。"
+    },
+    {
+      "directory": "target/b4e/linux-perf-attempt-1",
+      "exit": 101,
+      "reason": "WSL 共享 Cargo 产物目录写入被拒，改用 WSL 自己的 Cargo 目录。"
+    },
+    {
+      "directory": "target/b4e/windows-perf-attempt-2",
+      "exit": 1,
+      "reason": "450 批取样齐备，64→128 KiB 的四组序列化翻倍比超过 3。保留原样本，另以每窗口 16 次序列化验证。",
+      "report": {
+        "sha256": "ef57dcae7a93b824cb3f84d8dcdaede21cc128ece88c570f854327086e95b816",
+        "bytes": 730360
+      }
+    },
+    {
+      "directory": "target/b4e/linux-perf-attempt-2",
+      "exit": 143,
+      "reason": "保留旧序列化负载的局部采样，统一协议后另起尝试。"
+    },
+    {
+      "directory": "target/b4e/linux-perf-attempt-3",
+      "exit": 143,
+      "reason": "WSL 共享盘链接每组约 39 秒，本地文件系统实测 2.4 秒，保留局部采样后转到本地目录。"
+    },
+    {
+      "directory": "target/b4e/docs-gates-attempt-1",
+      "exit": 1,
+      "reason": "文档首跑缺尚未落盘的自反例链接目标。改用文件名说明后复跑。"
+    },
+    {
+      "directory": "target/b4e/receipt-check-final",
+      "exit": 1,
+      "reason": "归档提前于覆盖率进程完成，等待最后一份退出回执落盘后重建。"
+    }
+  ]
 }

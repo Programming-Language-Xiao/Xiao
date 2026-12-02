@@ -1,4 +1,4 @@
-//! B3 四模块普通发布采样的构建入口与生产 VM 子进程。
+//! B3/B4 普通发布采样的构建入口与生产 VM 子进程。
 
 #[path = "../../examples/numeric_perf/memory.rs"]
 mod memory;
@@ -19,7 +19,7 @@ use xiao_codegen_llvm::{
 use xiao_driver::{FrontendCompiler, FrontendRequest};
 use xiao_vm::{ArgumentsSnapshot, RunResult, VmEvent, VmOptions};
 
-const HELP: &str = "b3_module_performance build DIR MASK WORKER | vm BYTECODE MASK MODULES [PROGRAM ARG ...]\n\
+const HELP: &str = "b3_module_performance build DIR MASK WORKER [PROJECT] | vm BYTECODE MASK MODULES [PROGRAM ARG ...]\n\
     由 tools/gates/b3-module-performance.py 构建并采样普通 release。";
 
 fn required(name: &str) -> PathBuf {
@@ -34,7 +34,7 @@ fn file_info(path: &Path) -> Value {
            "sha256": Digest256::of_bytes(&bytes).as_hex()})
 }
 
-fn build(root: &Path, mask: u64, worker: &Path) {
+fn build(root: &Path, mask: u64, worker: &Path, project: &str) {
     let source = root.join("workload.xiao");
     let artifact = FrontendCompiler::new()
         .compile(&FrontendRequest::from_text_at(
@@ -44,7 +44,7 @@ fn build(root: &Path, mask: u64, worker: &Path) {
         .unwrap();
     let bytecode = xiao_bytecode::encode_xiaoc(
         &xiao_bytecode::lower_program(&artifact.ir),
-        xiao_bytecode::XiaocMetadata::new("b3-7c"),
+        xiao_bytecode::XiaocMetadata::new(project),
     )
     .unwrap();
     fs::write(root.join("workload.xiaoc"), bytecode).unwrap();
@@ -146,6 +146,8 @@ fn vm_worker(args: &[String]) {
         "cli" => "stdlib.cli",
         "fs" => "stdlib.fs",
         "os" => "stdlib.os",
+        "json" => "stdlib.json",
+        "toml" => "stdlib.toml",
         _ => panic!("未知模块 {name}"),
     });
     let loader = modules::VmModules::prepare(modules);
@@ -211,8 +213,14 @@ fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
     match args.as_slice() {
         [flag] if flag == "--help" => println!("{HELP}"),
-        [flag, root, mask, worker] if flag == "build" => {
-            build(Path::new(root), mask.parse().unwrap(), Path::new(worker));
+        [flag, root, mask, worker, rest @ ..] if flag == "build" && rest.len() <= 1 => {
+            let project = rest.first().map_or("b3-7c", String::as_str);
+            build(
+                Path::new(root),
+                mask.parse().unwrap(),
+                Path::new(worker),
+                project,
+            );
         }
         [flag, rest @ ..] if flag == "vm" && rest.len() >= 3 => vm_worker(rest),
         _ => panic!("{HELP}"),

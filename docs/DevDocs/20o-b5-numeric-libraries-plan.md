@@ -10,7 +10,7 @@
 | 项 | 当前状态 |
 | --- | --- |
 | B2 | B2-C 最终公共收口尚未完成；B5 产品须绑定其最终数值底座 |
-| B4 | JSON/TOML 尚未完成；B5 值类型与 B4 共享值的边界由 B5-0 固定 |
+| B4 | JSON/TOML 三平台教程回执已归档，交接为 `restricted`。B5 值类型与 B4 共享值的边界由 B5-0 固定。[B4E 交接](assets/20o-b4/entry-20261202-b4d/b5-handoff.json) |
 | B0 | D-2 decimal、D-3 fractions、D-5 statistics、D-6 random 方向已确认 |
 | 本批目标 | decimal/fractions/statistics浮点/确定性random |
 | 未做 | CSPRNG、网络、数据库、压缩、正则、B4值模型 |

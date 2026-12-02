@@ -1,6 +1,6 @@
 # 20O-B4. JSON/TOML 值模型与解析器实施规划
 
-> **状态（2026-12-02）**　B4A/B/C 已实现共享值、JSON/TOML、两种导入与产物承载。B4D 的正式教程和精确入口已接入维护回归，当前为受限交接。两库登记为 `planned`，B5 未开始。[冻结契约](20o-b4-0-freeze.md) · [B4D 回执](assets/20o-b4/entry-20261202-b4d/README.md)
+> **状态（2026-12-02）**　B4A/B/C 已实现共享值、JSON/TOML、两种导入与产物承载。B4D 三平台教程工件已在 B4E 复核，性能矩阵已接入维护回归。三平台性能工件和独立 macOS 宿主探针待归档，交接为 `restricted`，两库为 `planned`，B5 未开始。[冻结契约](20o-b4-0-freeze.md) · [B4E 回执](assets/20o-b4/entry-20261202-b4d/README.md)
 > **Windows 产物政策（2026-11-22）**　自 B3 起，所有 Windows 公共/发布产物必须产品级 COFF `Complete`；B2-C 同链接补验是历史例外，不得继承。
 > B4 使用一个专用 `json_value` 表示 JSON/TOML 值（20O D-7、20P §五），不另造 `toml_value`，也不并入公开 `dynamic`。
 > B4 不实现 B5 decimal/fractions/random、B6 regex/compression、B7安全、B8网络、B9数据库。
@@ -16,7 +16,7 @@
 | 本批目标 | JSON/TOML 值模型、解析、序列化、错误/资源、语言承载、教程 |
 | 版本基线 | 开工时记录B2-C/B3最终验证的ABI、生成器和标准库接口身份；不得只凭版本号复用旧Runtime/缓存 |
 | 未做 | B5数值库、B6原生工具、B7安全、B8网络、B9数据库 |
-| 状态 | JSON、TOML 的正式 UseDocs 和精确测试入口已登记。两库状态为 `planned`，待三平台 CI 和剩余收口证据齐备后升级 |
+| 状态 | 两库的正式 UseDocs 和精确测试入口已登记，B4D 三平台教程工件已齐。性能 CI 和独立 macOS 宿主探针归档后，按收口判定升级登记 |
 
 B4 是 **数据格式批**，不是数值批。JSON/TOML 的 number 表示、精度和转换必须在 B4-0 冻结，不能借用 B2 的 lfloat/decimal 语义。值模型须与B5分离；一个共享 `json_value` 是否提供跨格式表示，由冻结表定义。
 

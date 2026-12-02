@@ -18,6 +18,7 @@ on:
       - "tools/gates/b3-resource-tests.py"
       - "tools/gates/b3-tutorials.py"
       - "tools/gates/b4-tutorials.py"
+      - "tools/gates/b4-data-workloads.py"
       - "docs/DevDocs/assets/20o-b4/entry-20261201-b4-0/tutorials.json"
       - "docs/DevDocs/assets/20o-b4/entry-20261201-b4-0/candidates/**"
       - "docs/DevDocs/assets/20o-b3/entry-20261124-b3-0e/tutorials.json"
@@ -40,6 +41,7 @@ on:
       - "tools/gates/b3-resource-tests.py"
       - "tools/gates/b3-tutorials.py"
       - "tools/gates/b4-tutorials.py"
+      - "tools/gates/b4-data-workloads.py"
       - "docs/DevDocs/assets/20o-b4/entry-20261201-b4-0/tutorials.json"
       - "docs/DevDocs/assets/20o-b4/entry-20261201-b4-0/candidates/**"
       - "docs/DevDocs/assets/20o-b3/entry-20261124-b3-0e/tutorials.json"
@@ -846,5 +848,46 @@ jobs:
         with:
           name: b3-7f-perf-${{ matrix.name }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/b3-7f-perf-${{ github.run_id }}-${{ github.run_attempt }}.tar.gz
+          if-no-files-found: error
+          compression-level: 0
+
+      - name: Run and audit B4E JSON and TOML release performance
+        if: always() && !cancelled()
+        env:
+          XIAO_B4_JOB_ID: ${{ job.check_run_id }}
+          XIAO_B4_TARGET: ${{ matrix.target }}
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $false
+          $bundle = Join-Path $env:RUNNER_TEMP "b4e-perf-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+          New-Item -ItemType Directory -Path $bundle | Out-Null
+          $samples = Join-Path $bundle 'performance'
+          $driver = 'tools/gates/b3-module-performance.py'
+          python -B -X utf8 $driver --suite b4 --target $env:XIAO_B4_TARGET --output-dir $samples 1> "$bundle/runner.stdout.log" 2> "$bundle/runner.stderr.log"
+          $code = $LASTEXITCODE
+          Set-Content "$bundle/runner.exit" $code
+          Get-Content "$bundle/runner.stderr.log"
+          if ($code -ne 0) { exit $code }
+          python -B -X utf8 $driver --suite b4 --audit $samples 1> "$bundle/audit.stdout.log" 2> "$bundle/audit.stderr.log"
+          $code = $LASTEXITCODE
+          Set-Content "$bundle/audit.exit" $code
+          Get-Content "$bundle/audit.stdout.log", "$bundle/audit.stderr.log"
+          exit $code
+
+      - name: Pack B4E performance evidence
+        if: always() && !cancelled()
+        run: |
+          $name = "b4e-perf-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+          Push-Location $env:RUNNER_TEMP
+          try {
+            python -m tarfile -c "$name.tar.gz" $name
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          } finally { Pop-Location }
+
+      - name: Upload B4E performance evidence
+        if: always() && !cancelled()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: b4e-perf-${{ matrix.name }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/b4e-perf-${{ github.run_id }}-${{ github.run_attempt }}.tar.gz
           if-no-files-found: error
           compression-level: 0
