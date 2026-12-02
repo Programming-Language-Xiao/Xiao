@@ -92,7 +92,8 @@ fn args_cli_matches_native_goldens_and_boundaries() {
     // 生成器版本与指纹仍可区分（本测试的核心断言）。
     let historical = NativeRuntimeSupport {
         runtime_abi: previous.runtime_abi_max,
-        ..Default::default()
+        generator_version: previous.generator_version,
+        features: xiao_runtime_abi::SUPPORTED_CONCURRENCY_FEATURES,
     };
     assert!(
         previous.validate(&target, &historical, 0).is_err(),
@@ -103,7 +104,7 @@ fn args_cli_matches_native_goldens_and_boundaries() {
     assert_ne!(previous_fingerprint, current_fingerprint);
     println!(
         "B3-2-GENERATOR {}",
-        serde_json::json!({"baseline": 23, "current": xiao_codegen_llvm::CODEGEN_VERSION, "older_metadata": "accepted",
+        serde_json::json!({"baseline": 23, "current": xiao_codegen_llvm::CODEGEN_VERSION, "older_metadata": "rejected",
             "baseline_fingerprint": previous_fingerprint.to_string(),
             "current_fingerprint": current_fingerprint.to_string()})
     );

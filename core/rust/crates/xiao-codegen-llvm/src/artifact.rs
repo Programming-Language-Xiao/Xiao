@@ -1443,7 +1443,7 @@ fn runtime_link_dependencies(symbol: &str) -> &'static [&'static str] {
         // cmath 共享 write_value，输出槽原有的强值经 xiao_runtime_release 释放。
         return &["xiao_runtime_release"];
     }
-    if symbol.starts_with("xiao_runtime_json_") || symbol.starts_with("xiao_runtime_toml_") {
+    if value_slot_component(symbol).is_some() {
         return &["xiao_runtime_value_release_strong"];
     }
     match symbol {
@@ -1529,6 +1529,7 @@ mod link_tests;
 /// Runtime 符号的组件映射。
 mod artifact_components;
 use artifact_components::add_components_for_symbol;
+pub(crate) use artifact_components::value_slot_component;
 
 /// 返回无法映射到已知组件且不属于调试诊断钩子的 Runtime 符号。
 fn unclassified_runtime_symbols(symbols: &[String]) -> Vec<String> {

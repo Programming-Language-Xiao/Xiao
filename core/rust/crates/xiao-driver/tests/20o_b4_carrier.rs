@@ -247,7 +247,7 @@ fn carrier_replays_xiaoc_and_xar() {
             assert_eq!(decoded.header.runtime_abi_max as u64, ABI_ENCODED_VERSION);
             let deps = &decoded.metadata.dependencies;
             assert_eq!(deps.len(), 5, "{deps:?}");
-            assert!(deps.contains(&"generator:29".to_owned()));
+            assert!(deps.contains(&format!("generator:{}", xiao_codegen_llvm::CODEGEN_VERSION)));
             for prefix in [
                 "intrinsics:sha256=",
                 "stdlib.json:sha256=",
@@ -272,7 +272,7 @@ fn carrier_replays_xiaoc_and_xar() {
                     index.schema_minor,
                     index.generator_version
                 ),
-                (1, 1, Some(29))
+                (1, 1, Some(xiao_codegen_llvm::CODEGEN_VERSION))
             );
             assert_eq!(
                 (index.runtime_abi_min, index.runtime_abi_max),
@@ -286,7 +286,7 @@ fn carrier_replays_xiaoc_and_xar() {
             let entry = decode_xiaoc(&archived.read_entry().unwrap()).unwrap();
             assert_eq!(&entry.metadata.dependencies, deps);
             let old = xiao_xar::XarRunOptions {
-                runtime_abi: xiao_runtime_abi::encoded_abi_version(1, 20),
+                runtime_abi: xiao_runtime_abi::encoded_abi_version(1, 21),
                 capabilities: 0,
                 ..Default::default()
             };

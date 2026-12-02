@@ -1,7 +1,8 @@
-//! VM 与 C ABI 共用的数据操作适配，输入在调用期间借读。
+//! VM 与 C ABI 共用的值槽操作适配，输入在调用期间借读。
 
 use xiao_intrinsics::DataOperation;
 
+use crate::numeric_values::{decimal::DecimalValue, fractions::FractionValue, random, statistics};
 use crate::{RuntimeError, RuntimeValue, StringHandle, json_value as data};
 
 /// 以源码签名核对借用参数，调用同一份配额、形状及安全点实现。
@@ -11,7 +12,9 @@ pub fn execute<C>(
     mut checkpoint: impl FnMut() -> std::result::Result<(), C>,
 ) -> data::Result<RuntimeValue, C> {
     use DataOperation::*;
-    use RuntimeValue::{Bool, Int, JsonValue, Str};
+    use RuntimeValue::{
+        Bool, Decimal, Float, Fraction, Int, JsonValue, Lfloat, Lint, RandomState, Str,
+    };
 
     let result = match (operation, arguments) {
         (JsonParse, [Str(text)]) => text.with_str(|s| data::parse(s, &mut checkpoint))??,
@@ -70,6 +73,109 @@ pub fn execute<C>(
         (JsonEqual, [JsonValue(left), JsonValue(right)]) => {
             return Ok(Bool(left.equal(right, checkpoint)?));
         }
+        (DecimalParse, [Str(text)]) => {
+            return Ok(Decimal(
+                text.with_str(|s| DecimalValue::parse(s, checkpoint))??,
+            ));
+        }
+        (DecimalFromLint, [coefficient @ Lint(_), Int(scale)]) => {
+            return Ok(Decimal(DecimalValue::from_lint(
+                coefficient,
+                *scale,
+                checkpoint,
+            )?));
+        }
+        (DecimalFromLfloat, [value @ Lfloat(_)]) => {
+            return Ok(Decimal(DecimalValue::from_lfloat(value, checkpoint)?));
+        }
+        (DecimalToLfloat, [Decimal(value)]) => return value.to_lfloat(checkpoint),
+        (DecimalFormat, [Decimal(value)]) => {
+            return string(value.format(&mut checkpoint)?, checkpoint);
+        }
+        (DecimalAdd, [Decimal(left), Decimal(right)]) => {
+            return Ok(Decimal(left.add(right, checkpoint)?));
+        }
+        (DecimalSub, [Decimal(left), Decimal(right)]) => {
+            return Ok(Decimal(left.sub(right, checkpoint)?));
+        }
+        (DecimalMul, [Decimal(left), Decimal(right)]) => {
+            return Ok(Decimal(left.mul(right, checkpoint)?));
+        }
+        (DecimalDiv, [Decimal(left), Decimal(right), Int(precision), Str(rounding)]) => {
+            return Ok(Decimal(rounding.with_str(|mode| {
+                left.div(right, *precision, mode, checkpoint)
+            })??));
+        }
+        (DecimalRound, [Decimal(value), Int(precision), Str(rounding)]) => {
+            return Ok(Decimal(
+                rounding.with_str(|mode| value.round(*precision, mode, checkpoint))??,
+            ));
+        }
+        (DecimalQuantize, [Decimal(value), Int(scale), Str(rounding)]) => {
+            return Ok(Decimal(
+                rounding.with_str(|mode| value.quantize(*scale, mode, checkpoint))??,
+            ));
+        }
+        (DecimalCompare, [Decimal(left), Decimal(right)]) => {
+            return Ok(Int(left.compare(right, checkpoint)?));
+        }
+        (DecimalEqual, [Decimal(left), Decimal(right)]) => {
+            return Ok(Bool(left.equal(right, checkpoint)?));
+        }
+        (DecimalHash, [Decimal(value)]) => return value.hash(checkpoint),
+        (FractionsMake, [numerator @ Lint(_), denominator @ Lint(_)]) => {
+            return Ok(Fraction(FractionValue::make(
+                numerator,
+                denominator,
+                checkpoint,
+            )?));
+        }
+        (FractionsNumerator, [Fraction(value)]) => return value.numerator(checkpoint),
+        (FractionsDenominator, [Fraction(value)]) => return value.denominator(checkpoint),
+        (FractionsFormat, [Fraction(value)]) => {
+            return string(value.format(&mut checkpoint)?, checkpoint);
+        }
+        (FractionsAdd, [Fraction(left), Fraction(right)]) => {
+            return Ok(Fraction(left.add(right, checkpoint)?));
+        }
+        (FractionsSub, [Fraction(left), Fraction(right)]) => {
+            return Ok(Fraction(left.sub(right, checkpoint)?));
+        }
+        (FractionsMul, [Fraction(left), Fraction(right)]) => {
+            return Ok(Fraction(left.mul(right, checkpoint)?));
+        }
+        (FractionsDiv, [Fraction(left), Fraction(right)]) => {
+            return Ok(Fraction(left.div(right, checkpoint)?));
+        }
+        (FractionsCompare, [Fraction(left), Fraction(right)]) => {
+            return Ok(Int(left.compare(right, checkpoint)?));
+        }
+        (FractionsFromDecimal, [Decimal(value)]) => {
+            return Ok(Fraction(FractionValue::from_decimal(value, checkpoint)?));
+        }
+        (FractionsToDecimal, [Fraction(value), Int(precision), Str(rounding)]) => {
+            return Ok(Decimal(rounding.with_str(|mode| {
+                value.to_decimal(*precision, mode, checkpoint)
+            })??));
+        }
+        (FractionsToFloatLossy, [Fraction(value)]) => {
+            return Ok(Float(value.to_float_lossy(checkpoint)?));
+        }
+        (StatisticsMean, [values]) => return Ok(Float(statistics::mean(values, checkpoint)?)),
+        (StatisticsMedian, [values]) => return Ok(Float(statistics::median(values, checkpoint)?)),
+        (StatisticsVariance, [values, sample]) => {
+            return Ok(Float(statistics::variance(values, sample, checkpoint)?));
+        }
+        (StatisticsStddev, [values, sample]) => {
+            return Ok(Float(statistics::stddev(values, sample, checkpoint)?));
+        }
+        (RandomAlgorithm, []) => return string(random::algorithm(&mut checkpoint)?, checkpoint),
+        (RandomSeed, [value @ Lint(_)]) => {
+            return Ok(RandomState(random::seed(value, checkpoint)?));
+        }
+        (RandomNext, [RandomState(state)]) => return Ok(RandomState(state.next(checkpoint)?)),
+        (RandomUint64, [RandomState(state)]) => return state.uint64(checkpoint),
+        (RandomUnitFloat, [RandomState(state)]) => return Ok(Float(state.unit_float(checkpoint)?)),
         _ => {
             let expected = operation
                 .parameters()

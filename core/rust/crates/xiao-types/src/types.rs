@@ -63,6 +63,12 @@ pub enum Type {
     Resource(ResourceKind),
     /// 同 Runtime 线程的不可变 JSON/TOML 值。
     JsonValue,
+    /// 同一 Runtime 线程持有的规范十进制值。
+    Decimal,
+    /// 同一 Runtime 线程持有的最简分数值。
+    Fraction,
+    /// 同一 Runtime 线程持有的显式随机状态。
+    RandomState,
     /// 动态值边界或错误恢复类型。
     Dynamic,
     /// 线程句柄，携带线程返回值类型。
@@ -268,10 +274,18 @@ impl Type {
         }
     }
 
-    /// 检查数据值是否直接出现或嵌入通用容器类型。
+    /// 判断类型是否为直接持有的线程局部数据值。
+    pub(crate) const fn is_data_value(&self) -> bool {
+        matches!(
+            self,
+            Self::JsonValue | Self::Decimal | Self::Fraction | Self::RandomState
+        )
+    }
+
+    /// 在容器与并发包装中递归查找线程局部值类型。
     pub(crate) fn contains_data_value(&self) -> bool {
         match self {
-            Self::JsonValue => true,
+            ty if ty.is_data_value() => true,
             Self::Array(ArrayType::Homogeneous { element, .. }) => element.contains_data_value(),
             Self::Array(ArrayType::Heterogeneous { elements }) | Self::Tuple(elements) => {
                 elements.iter().any(Self::contains_data_value)
@@ -339,7 +353,13 @@ impl Type {
             | Self::Runtime
             | Self::Pool
             | Self::OrdinaryHandle => {}
-            Self::Scalar(_) | Self::None | Self::Dynamic | Self::JsonValue => {}
+            Self::Scalar(_)
+            | Self::None
+            | Self::Dynamic
+            | Self::JsonValue
+            | Self::Decimal
+            | Self::Fraction
+            | Self::RandomState => {}
         }
     }
 
@@ -390,6 +410,9 @@ impl Display for Type {
             Self::Resource(resource) => formatter.write_str(resource.as_str()),
             Self::Dynamic => formatter.write_str("dynamic"),
             Self::JsonValue => formatter.write_str("json_value"),
+            Self::Decimal => formatter.write_str("decimal"),
+            Self::Fraction => formatter.write_str("fraction"),
+            Self::RandomState => formatter.write_str("random_state"),
             Self::Thread(value) => write!(formatter, "thread<{value}>"),
             Self::Task(value) => write!(formatter, "task<{value}>"),
             Self::Runtime => formatter.write_str("runtime"),

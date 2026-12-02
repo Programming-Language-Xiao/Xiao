@@ -107,7 +107,7 @@ impl<'source> TypeChecker<'source> {
         let mut signatures = Vec::with_capacity(parameters.len());
         for parameter in parameters {
             let ty = self.parameter_type(parameter, &generic_types);
-            if !matches!(ty, Type::JsonValue | Type::Variable(_)) {
+            if !ty.is_data_value() && !matches!(ty, Type::Variable(_)) {
                 self.check_data_storage(&ty, parameter.span);
             }
             parameter_types.push(ty.clone());
@@ -121,7 +121,7 @@ impl<'source> TypeChecker<'source> {
         let return_type = return_annotation
             .map(|annotation| annotation_type(&annotation, &generic_types))
             .unwrap_or_else(|| self.context.fresh_type());
-        if !matches!(return_type, Type::JsonValue | Type::Variable(_)) {
+        if !return_type.is_data_value() && !matches!(return_type, Type::Variable(_)) {
             self.check_data_storage(&return_type, span);
         }
         let function_type = Type::Function {
@@ -816,6 +816,9 @@ fn annotation_type(
         FunctionTypeAnnotation::None => Type::None,
         FunctionTypeAnnotation::Resource(resource) => Type::Resource(*resource),
         FunctionTypeAnnotation::JsonValue => Type::JsonValue,
+        FunctionTypeAnnotation::Decimal => Type::Decimal,
+        FunctionTypeAnnotation::Fraction => Type::Fraction,
+        FunctionTypeAnnotation::RandomState => Type::RandomState,
         FunctionTypeAnnotation::Set(annotation) => Type::Set(SetType::heterogeneous(
             annotation
                 .members
@@ -904,7 +907,10 @@ fn contains_unresolved_variable(ty: &Type, quantified: &BTreeSet<crate::types::T
         | Type::Runtime
         | Type::Pool
         | Type::OrdinaryHandle
-        | Type::JsonValue => false,
+        | Type::JsonValue
+        | Type::Decimal
+        | Type::Fraction
+        | Type::RandomState => false,
     }
 }
 

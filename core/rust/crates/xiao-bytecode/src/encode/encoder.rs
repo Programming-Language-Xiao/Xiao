@@ -834,6 +834,9 @@ fn encode_type(writer: &mut Writer, ty: &IrType) -> Result<(), EncodeError> {
         }
         IrType::OrdinaryHandle => writer.byte(19),
         IrType::JsonValue => writer.byte(20),
+        IrType::Decimal => writer.byte(21),
+        IrType::Fraction => writer.byte(22),
+        IrType::RandomState => writer.byte(23),
     }
     Ok(())
 }

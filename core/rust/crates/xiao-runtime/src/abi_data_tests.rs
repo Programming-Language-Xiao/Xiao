@@ -109,3 +109,118 @@ fn data_abi_borrows_and_preserves_output() {
         .count();
     assert_eq!(destroyed, 3);
 }
+
+#[test]
+/// 新标签按 Runtime 线程隔离，错误、分配失败后可用原槽继续构造和读值。
+fn numeric_abi_borrows_and_preserves_output() {
+    let mut text = runtime_to_value(&RuntimeValue::Str(StringHandle::new("0.5").unwrap())).unwrap();
+    let mut lint = runtime_to_value(&RuntimeValue::new_lint("0").unwrap()).unwrap();
+    let mut decimal = XiaoValue::none();
+    let mut fraction = XiaoValue::none();
+    let mut random = XiaoValue::none();
+    assert_eq!(
+        unsafe { xiao_runtime_decimal_parse(&text, &mut decimal) },
+        0
+    );
+    assert_eq!(
+        unsafe { xiao_runtime_fractions_from_decimal(&decimal, &mut fraction) },
+        0
+    );
+    assert_eq!(
+        unsafe { xiao_runtime_random_seed_value(&lint, &mut random) },
+        0
+    );
+    for (slot, tag, read) in [
+        (
+            &decimal,
+            XiaoValueTag::Decimal,
+            xiao_runtime_decimal_format as unsafe extern "C" fn(_, _) -> _,
+        ),
+        (
+            &fraction,
+            XiaoValueTag::Fraction,
+            xiao_runtime_fractions_format,
+        ),
+        (
+            &random,
+            XiaoValueTag::RandomState,
+            xiao_runtime_random_unit_float,
+        ),
+    ] {
+        assert_eq!(slot.tag, tag);
+        let address = std::ptr::from_ref(slot).expose_provenance();
+        std::thread::spawn(move || {
+            let input = std::ptr::with_exposed_provenance::<XiaoValue>(address);
+            let mut out = XiaoValue::int(42);
+            assert_eq!(unsafe { read(input, &mut out) }, 6);
+            assert_eq!(pending().code(), "X06-RUNTIME-010");
+            assert_eq!(out.tag, XiaoValueTag::Int);
+            assert_eq!(unsafe { out.payload.i64_value }, 42);
+        })
+        .join()
+        .unwrap();
+    }
+
+    let mut alias = XiaoValue::none();
+    assert_eq!(xiao_runtime_value_copy(&decimal, &mut alias), 0);
+    xiao_runtime_value_release_strong(&mut decimal);
+    assert_eq!(decimal.tag, XiaoValueTag::None);
+    assert_eq!(
+        unsafe { xiao_runtime_decimal_format(std::ptr::null(), &mut text) },
+        1
+    );
+    assert_eq!(pending().code(), "X06-RUNTIME-012");
+    xiao_runtime_error_clear();
+    assert_eq!(
+        unsafe { xiao_runtime_decimal_format(&fraction, &mut text) },
+        6
+    );
+    assert_eq!(pending().code(), "X06-RUNTIME-002");
+    xiao_runtime_error_clear();
+    let overlapping = &raw mut alias;
+    assert_eq!(
+        unsafe { xiao_runtime_decimal_format(overlapping, overlapping) },
+        2
+    );
+    xiao_runtime_error_clear();
+
+    let failure = crate::allocation_testing::StringAllocationFailure::after(0);
+    assert_eq!(
+        unsafe { xiao_runtime_fractions_format(&fraction, &mut text) },
+        6
+    );
+    assert!(failure.was_triggered());
+    assert_eq!(pending().code(), "X06-RUNTIME-011");
+    xiao_runtime_error_clear();
+    drop(failure);
+    assert_eq!(
+        unsafe { value_to_runtime(&text) }
+            .unwrap()
+            .display_text()
+            .unwrap(),
+        "0.5"
+    );
+    assert_eq!(
+        unsafe { xiao_runtime_fractions_format(&fraction, &mut text) },
+        0
+    );
+    assert_eq!(
+        unsafe { value_to_runtime(&text) }
+            .unwrap()
+            .display_text()
+            .unwrap(),
+        "1/2"
+    );
+    assert_eq!(unsafe { xiao_runtime_decimal_format(&alias, &mut text) }, 0);
+    assert_eq!(
+        unsafe { value_to_runtime(&text) }
+            .unwrap()
+            .display_text()
+            .unwrap(),
+        "0.5"
+    );
+    for slot in [&mut alias, &mut fraction, &mut random, &mut lint, &mut text] {
+        xiao_runtime_value_release_strong(slot);
+        assert_eq!(slot.tag, XiaoValueTag::None);
+    }
+}

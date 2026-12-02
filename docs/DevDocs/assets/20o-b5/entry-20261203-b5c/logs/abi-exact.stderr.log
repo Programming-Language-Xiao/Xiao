@@ -1,0 +1,16 @@
+   Compiling serde_json v1.0.151
+   Compiling xiao-i18n v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-i18n)
+   Compiling xiao-diagnostics v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-diagnostics)
+   Compiling xiao-syntax v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-syntax)
+   Compiling xiao-types v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-types)
+   Compiling xiao-lifetime v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-lifetime)
+   Compiling xiao-runtime v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-runtime)
+    Finished `test` profile [optimized] target(s) in 1m 25s
+     Running unittests src\lib.rs (core\rust\target\debug\deps\xiao_runtime-39cb9d8db63526c0.exe)
+
+thread 'abi::abi_data::tests::numeric_abi_borrows_and_preserves_output' (22860) panicked at crates\xiao-runtime\src\abi_data_tests.rs:147:5:
+assertion `left == right` failed
+  left: "X06-RUNTIME-012"
+ right: "X06-RUNTIME-002"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+error: test failed, to rerun pass `-p xiao-runtime --lib`

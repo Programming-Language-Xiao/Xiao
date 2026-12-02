@@ -100,7 +100,10 @@ pub fn concurrency_capabilities(ty: &Type) -> ConcurrencyCapabilities {
         | Type::Pool
         | Type::LockGuard(_)
         | Type::OrdinaryHandle
-        | Type::JsonValue => ConcurrencyCapabilities::rejected(),
+        | Type::JsonValue
+        | Type::Decimal
+        | Type::Fraction
+        | Type::RandomState => ConcurrencyCapabilities::rejected(),
     }
 }
 

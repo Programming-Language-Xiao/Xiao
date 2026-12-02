@@ -63,13 +63,21 @@ fn fs_tutorial_matches_native_golden() {
     for (generator, previous) in baselines {
         let metadata = read_native_metadata(&previous, &target).unwrap().unwrap();
         assert_eq!(metadata.generator_version, generator);
-        metadata.validate(&target, &Default::default(), 0).unwrap();
+        let historical = NativeRuntimeSupport {
+            runtime_abi: metadata.runtime_abi_max,
+            generator_version: generator,
+            features: xiao_runtime_abi::SUPPORTED_CONCURRENCY_FEATURES,
+        };
+        assert_eq!(
+            metadata.validate(&target, &historical, 0).unwrap_err().code,
+            "X17-XAR-007"
+        );
         let previous_fingerprint = toolchain.fingerprint(&target, generator);
         assert_ne!(previous_fingerprint, current_fingerprint);
         println!(
             "B3-3-VERSION {}",
             serde_json::json!({
-                "baseline": generator, "current": CODEGEN_VERSION, "older_metadata": "accepted",
+                "baseline": generator, "current": CODEGEN_VERSION, "older_metadata": "rejected",
                 "baseline_fingerprint": previous_fingerprint.to_string(),
                 "current_fingerprint": current_fingerprint.to_string()
             })

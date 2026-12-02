@@ -22,7 +22,7 @@ impl<'a> DynamicGenerator<'a> {
         self.emit_borrowed_intrinsic(&symbol, "cmath", arguments, order, span, true, None)
     }
 
-    /// 降低 JSON/TOML 的必填借读参数及独立拥有输出槽。
+    /// 降低数据与数值操作的必填借读参数及独立拥有输出槽。
     pub(super) fn emit_data(
         &mut self,
         operation: xiao_intrinsics::DataOperation,

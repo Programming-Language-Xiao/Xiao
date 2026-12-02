@@ -6,18 +6,34 @@ use xiao_artifacts::Digest256;
 use xiao_bytecode::{TacOp, TacProgram};
 use xiao_ir::IrProgram;
 
-/// 从实际导入指令选出数据模块。根命名空间需保留已安装的两个候选模块。
+/// 从实际导入指令选出数据模块。直接保留根命名空间时覆盖其候选模块。
 pub(super) fn from_program(ir: &IrProgram, program: &TacProgram) -> Vec<String> {
     let imports: BTreeSet<_> = program
         .functions
         .iter()
         .flat_map(|function| &function.blocks)
-        .flat_map(|block| &block.instructions)
-        .filter_map(|instruction| match &instruction.op {
-            TacOp::ImportModule { module, .. } => {
-                xiao_standard_library::canonical_module_identity(module)
-            }
-            _ => None,
+        .flat_map(|block| {
+            block
+                .instructions
+                .iter()
+                .enumerate()
+                .filter_map(|(index, instruction)| {
+                    let TacOp::ImportModule { module, .. } = &instruction.op else {
+                        return None;
+                    };
+                    let identity = xiao_standard_library::canonical_module_identity(module)?;
+                    // 选择导入的两条指令共用源码跨度和导入结果寄存器。
+                    if identity == xiao_standard_library::STANDARD_LIBRARY_NAMESPACE
+                        && let Some(selection) = block.instructions.get(index + 1)
+                        && selection.span == instruction.span
+                        && let TacOp::MemberGet { object, member } = &selection.op
+                        && Some(*object) == instruction.dst
+                        && let Some(name) = member.strip_prefix("ascii:")
+                    {
+                        return Some(format!("{identity}.{name}"));
+                    }
+                    Some(identity)
+                })
         })
         .collect();
     let includes_root = imports.contains(xiao_standard_library::STANDARD_LIBRARY_NAMESPACE);
@@ -30,7 +46,7 @@ pub(super) fn for_modules(ir: &IrProgram, included: impl Fn(&str) -> bool) -> Ve
         .modules
         .iter()
         .filter(|module| {
-            matches!(module.name.as_str(), "stdlib.json" | "stdlib.toml") && included(&module.name)
+            xiao_intrinsics::value_slot_module(&module.name).is_some() && included(&module.name)
         })
         .map(|module| {
             let definition = serde_json::to_vec(&(&module.body, &module.symbols))

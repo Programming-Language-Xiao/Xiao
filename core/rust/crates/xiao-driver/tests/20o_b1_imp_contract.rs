@@ -367,7 +367,7 @@ fn every_implemented_module_is_in_the_active_contract_matrix() {
 }
 
 #[test]
-/// 每个模块逐字执行黄金，并经真实模块接口核对完整公开名称和来源。
+/// 每个模块逐字执行 B1 黄金，并经真实模块接口核对冻结的公开名称和来源。
 fn products_execute_and_export_only_the_frozen_names() {
     for &(module, names) in PRODUCTS {
         let (request, expected) = product(module);
@@ -386,6 +386,9 @@ fn products_execute_and_export_only_the_frozen_names() {
             .map(|symbol| symbol.name.as_str())
             .collect();
         let mut expected_names = names.to_vec();
+        if module == "statistics" {
+            expected_names.extend(["mean", "median", "variance", "stddev"]);
+        }
         actual.sort();
         expected_names.sort();
         assert_eq!(actual, expected_names, "{module} 实际导出集合");

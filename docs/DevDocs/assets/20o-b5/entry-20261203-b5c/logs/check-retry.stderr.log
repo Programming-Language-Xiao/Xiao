@@ -1,0 +1,29 @@
+    Checking xiao-bytecode v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-bytecode)
+    Checking xiao-runtime v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-runtime)
+    Checking xiao-codegen-llvm v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-codegen-llvm)
+error[E0433]: cannot find `artifact_components` in `crate`
+    --> crates\xiao-codegen-llvm\src\artifact.rs:1446:15
+     |
+1446 |     if crate::artifact_components::value_slot_component(symbol).is_some() {
+     |               ^^^^^^^^^^^^^^^^^^^ could not find `artifact_components` in the crate root
+
+error[E0433]: cannot find `artifact_components` in `crate`
+    --> crates\xiao-codegen-llvm\src\dynamic\entry.rs:120:56
+     |
+ 120 |                         .and_then(|(symbol, _)| crate::artifact_components::value_slot_component(symbol))
+     |                                                        ^^^^^^^^^^^^^^^^^^^ unresolved import
+     |
+note: module `crate::artifact::artifact_components` exists but is inaccessible
+    --> crates\xiao-codegen-llvm\src\artifact.rs:1530:1
+     |
+1530 | mod artifact_components;
+     | ^^^^^^^^^^^^^^^^^^^^^^^^ not accessible
+help: a similar path exists
+     |
+ 120 |                         .and_then(|(symbol, _)| crate::artifact::artifact_components::value_slot_component(symbol))
+     |                                                        ++++++++++
+
+    Checking xiao-artifacts v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-artifacts)
+For more information about this error, try `rustc --explain E0433`.
+error: could not compile `xiao-codegen-llvm` (lib) due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...

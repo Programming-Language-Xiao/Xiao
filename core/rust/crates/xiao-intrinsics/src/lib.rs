@@ -82,6 +82,19 @@ pub enum IntrinsicKind {
     ProcessClose,
     Reserved,
 }
+/// 规范值槽模块身份，由活动 intrinsic 的私有包装归属确定。
+#[must_use]
+pub fn value_slot_module(identity: &str) -> Option<&'static str> {
+    DECLARATIONS
+        .iter()
+        .find_map(|declaration| match declaration.vm_binding {
+            VmBinding::Data(operation) if operation.module() == identity => {
+                Some(operation.module())
+            }
+            _ => None,
+        })
+}
+
 /// 参数数量规则。
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum Arity {
@@ -121,6 +134,14 @@ pub enum ValueType {
     ThreeStrings,
     /// JSON 和 TOML 共用的值类型。
     JsonValue,
+    /// 规范十进制值。
+    Decimal,
+    /// 最简分数值。
+    Fraction,
+    /// 显式随机状态。
+    RandomState,
+    /// 一维 binary64 数组。
+    FloatArray,
     /// 由各数据操作声明的多个必填参数。
     DataParameters,
     Error,
@@ -971,7 +992,10 @@ mod tests {
             .map(|d| d.id.get())
             .collect();
         active.sort_unstable();
-        assert_eq!(active, (1..=89).collect::<Vec<_>>());
+        assert_eq!(
+            active,
+            (1..=125).filter(|&id| id != 100).collect::<Vec<_>>()
+        );
         for (index, &(name, vm, abi)) in CMATH_DECLARATIONS.iter().enumerate() {
             let id = IntrinsicId::new(34 + index as u32).unwrap();
             let declaration = active_by_id(id).unwrap();

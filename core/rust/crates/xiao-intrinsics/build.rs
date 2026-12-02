@@ -28,6 +28,7 @@ struct Row {
     #[serde(default)]
     parameters: Vec<(String, String)>,
     module: Option<String>,
+    abi_symbol: Option<String>,
 }
 
 fn main() {
@@ -37,6 +38,7 @@ fn main() {
     assert_eq!(model.schema_version, 1, "不支持的 intrinsic 声明版本");
     let mut ids = BTreeSet::new();
     let mut names = BTreeSet::new();
+    let mut slot_symbols = BTreeSet::new();
     for row in &model.intrinsics {
         assert_ne!(row.id, 0, "IntrinsicId 0 保留为无效哨兵");
         assert!(ids.insert(row.id), "重复的 IntrinsicId {}", row.id);
@@ -49,7 +51,7 @@ fn main() {
             assert_eq!(row.kind, "log");
             assert_eq!(row.status, "active");
         }
-        if (64..=89).contains(&row.id) {
+        if (64..=125).contains(&row.id) && row.id != 100 {
             assert_eq!(row.kind, "data");
             assert_eq!(row.status, "active");
         }
@@ -71,16 +73,24 @@ fn main() {
                     let module = match row.id {
                         64..=87 => "json",
                         88..=89 => "toml",
-                        _ => panic!("数据 intrinsic ID 必须为 64～89"),
+                        90..=99 | 101..=104 => "decimal",
+                        105..=116 => "fractions",
+                        117..=120 => "statistics",
+                        121..=125 => "random",
+                        _ => panic!("值槽 intrinsic 编号超出已分配范围"),
                     };
                     assert_eq!(
                         row.module.as_deref(),
                         Some(format!("stdlib.{module}").as_str())
                     );
                     assert!(row.name.starts_with(&format!("{module}_")));
+                    assert!(
+                        slot_symbols.insert(row.slot_symbol()),
+                        "重复的值槽 ABI 符号"
+                    );
                     assert_eq!(
                         row.arity,
-                        ["zero", "one", "two", "three"][row.parameters.len()]
+                        ["zero", "one", "two", "three", "four"][row.parameters.len()]
                     );
                     assert_eq!(
                         row.parameter_type,
@@ -479,8 +489,14 @@ fn main() {
     }
     assert!(ids.contains(&63), "缺少日志 intrinsic 63");
     assert!(
-        (64..=89).all(|id| ids.contains(&id)),
+        (64..=125).all(|id| ids.contains(&id)),
         "数据 intrinsic 编号缺失"
+    );
+    assert!(
+        model
+            .intrinsics
+            .iter()
+            .any(|row| row.id == 100 && row.status == "tombstone")
     );
     let out = PathBuf::from(env::var_os("OUT_DIR").expect("OUT_DIR 缺失"));
     let mut generated = String::new();
@@ -500,12 +516,21 @@ fn main() {
     fs::write(out.join("intrinsics_generated.rs"), generated).expect("写入 intrinsic 生成产物失败");
 }
 
-/// 从同一声明生成数据入口的形参、官方身份与 C 符号。
+impl Row {
+    /// 返回值槽入口的稳定符号，允许与既有 ABI 名称冲突时使用专名。
+    fn slot_symbol(&self) -> String {
+        self.abi_symbol
+            .clone()
+            .unwrap_or_else(|| format!("xiao_runtime_{}", self.name))
+    }
+}
+
+/// 从同一声明生成值槽入口的形参、官方身份与 C 符号。
 fn generate_data_operations(output: &mut String, rows: &[Row]) {
     use std::fmt::Write as _;
     let data: Vec<_> = rows.iter().filter(|row| row.kind == "data").collect();
     output.push_str(
-        "/// 冻结的 JSON/TOML 操作。\n#[derive(Clone, Copy, Debug, Eq, PartialEq)]\npub enum DataOperation {\n",
+        "/// 官方库中采用借读实参和拥有结果槽的操作。\n#[derive(Clone, Copy, Debug, Eq, PartialEq)]\npub enum DataOperation {\n",
     );
     for row in &data {
         writeln!(
@@ -546,7 +571,7 @@ fn generate_data_operations(output: &mut String, rows: &[Row]) {
                         .join(", ")
                 ),
                 "module" => format!("{:?}", row.module.as_deref().unwrap()),
-                _ => format!("{:?}", format!("xiao_runtime_{}", row.name)),
+                _ => format!("{:?}", row.slot_symbol()),
             };
             writeln!(
                 output,

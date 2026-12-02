@@ -869,7 +869,7 @@ fn check_shared_mut() {
 
 /// 对账保留编号，并让生产验证器在用户指令执行前拒绝未知号和墓碑。
 fn check_intrinsic_rejections() {
-    for id in 90..100 {
+    for id in 126..136 {
         assert_eq!(by_id(IntrinsicId::new(id).unwrap()), None);
     }
     let tombstone = by_id(IntrinsicId::new(100).unwrap()).unwrap();
@@ -881,7 +881,7 @@ fn check_intrinsic_rejections() {
     let ir = compile(&source);
     let original = xiao_bytecode::lower_program(&ir);
     verify_production(&ir, &original).unwrap();
-    for id in [90, 100] {
+    for id in [126, 100] {
         let mut tac = original.clone();
         let signature_id = tac.signatures.intern(CallSig::intrinsic(id));
         let call_span = exact_span(&source, "os_time_utc_now(\"ms\")");

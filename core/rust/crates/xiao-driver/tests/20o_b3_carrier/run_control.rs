@@ -218,7 +218,11 @@ impl Sample {
         let archive = fs::read(&built.output).unwrap();
         let checked = xiao_xar::decode_xar(&archive).unwrap();
         assert_eq!(checked.index().required_capabilities, mask, "{name}");
-        assert_eq!(checked.index().generator_version, Some(29), "{name}");
+        assert_eq!(
+            checked.index().generator_version,
+            Some(xiao_codegen_llvm::CODEGEN_VERSION),
+            "{name}"
+        );
         write_json(
             &directory.join("artifacts.json"),
             &json!({

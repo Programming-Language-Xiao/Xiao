@@ -303,7 +303,10 @@ fn encode_value(
     }
     let scalar = match value {
         RuntimeValue::None => XconValue::None,
-        RuntimeValue::JsonValue(_) => return Err(crate::RuntimeError::cross_thread()),
+        RuntimeValue::JsonValue(_)
+        | RuntimeValue::Decimal(_)
+        | RuntimeValue::Fraction(_)
+        | RuntimeValue::RandomState(_) => return Err(crate::RuntimeError::cross_thread()),
         RuntimeValue::Int(value) => XconValue::Int(*value),
         RuntimeValue::Sint(value) => XconValue::Sint(*value),
         RuntimeValue::Lint(value) => XconValue::Lint(value.clone()),

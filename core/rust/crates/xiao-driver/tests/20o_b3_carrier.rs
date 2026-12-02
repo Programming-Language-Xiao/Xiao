@@ -754,12 +754,9 @@ fn check_module_removal(
             index.schema_minor,
             index.generator_version
         ),
-        (1, 1, Some(29))
+        (1, 1, Some(xiao_codegen_llvm::CODEGEN_VERSION))
     );
-    assert_eq!(
-        index.runtime_abi_min,
-        xiao_runtime_abi::encoded_abi_version(1, 21)
-    );
+    assert_eq!(index.runtime_abi_min, xiao_runtime_abi::ABI_ENCODED_VERSION);
     assert_eq!(index.runtime_abi_max, index.runtime_abi_min);
     assert_eq!(index.stdlib_interface_version, 1);
     assert_eq!(index.stdlib_modules, [identity]);

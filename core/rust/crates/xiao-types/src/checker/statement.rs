@@ -567,6 +567,9 @@ impl<'source> TypeChecker<'source> {
                 self.check_resource_declaration(target, *resource, value);
             }
             DeclaredType::JsonValue
+            | DeclaredType::Decimal
+            | DeclaredType::Fraction
+            | DeclaredType::RandomState
             | DeclaredType::Thread(_)
             | DeclaredType::Task(_)
             | DeclaredType::Runtime
@@ -742,7 +745,12 @@ impl<'source> TypeChecker<'source> {
                 false
             }
             Some(DeclaredType::Resource(_))
-            | Some(DeclaredType::JsonValue)
+            | Some(
+                DeclaredType::JsonValue
+                | DeclaredType::Decimal
+                | DeclaredType::Fraction
+                | DeclaredType::RandomState,
+            )
             | Some(DeclaredType::Set(_))
             | Some(DeclaredType::Thread(_))
             | Some(DeclaredType::Task(_))
@@ -807,6 +815,9 @@ impl<'source> TypeChecker<'source> {
                 DeclaredType::Resource(resource) => Type::Resource(*resource),
                 DeclaredType::Set(_) => Type::Dynamic,
                 DeclaredType::JsonValue => Type::JsonValue,
+                DeclaredType::Decimal => Type::Decimal,
+                DeclaredType::Fraction => Type::Fraction,
+                DeclaredType::RandomState => Type::RandomState,
                 DeclaredType::Thread(_)
                 | DeclaredType::Task(_)
                 | DeclaredType::Runtime
@@ -915,6 +926,9 @@ fn declared_type_to_type(declared: &DeclaredType) -> Type {
         DeclaredType::Scalar(scalar) => Type::scalar(*scalar),
         DeclaredType::Resource(resource) => Type::Resource(*resource),
         DeclaredType::JsonValue => Type::JsonValue,
+        DeclaredType::Decimal => Type::Decimal,
+        DeclaredType::Fraction => Type::Fraction,
+        DeclaredType::RandomState => Type::RandomState,
         DeclaredType::Set(annotation) => Type::Set(crate::SetType::heterogeneous(
             annotation
                 .members
@@ -944,6 +958,9 @@ fn annotation_to_type(annotation: &FunctionTypeAnnotation) -> Type {
         FunctionTypeAnnotation::None => Type::None,
         FunctionTypeAnnotation::Resource(resource) => Type::Resource(*resource),
         FunctionTypeAnnotation::JsonValue => Type::JsonValue,
+        FunctionTypeAnnotation::Decimal => Type::Decimal,
+        FunctionTypeAnnotation::Fraction => Type::Fraction,
+        FunctionTypeAnnotation::RandomState => Type::RandomState,
         FunctionTypeAnnotation::Set(_) => Type::set(Type::Dynamic),
         FunctionTypeAnnotation::Array(element) => Type::array(annotation_to_type(element)),
         FunctionTypeAnnotation::Dict(annotation) => {

@@ -1,0 +1,2 @@
+
+python -B -X utf8 docs/DevDocs/assets/20o-b5/entry-20261203-b5c/pack-evidence.py --native target/b5c/evidence/b5c-carrier_native_matches_vm-44008-1796229780773266200 --replay target/b5c/evidence/b5c-carrier_replays_xiaoc_and_xar-36516-1796229755207505800 --isolation target/b5c/evidence/b5c-carrier_types_ir_tac-64384-1796229742535471700 --control target/b5c/evidence/b5c-carrier_capabilities_and_run_control-67340-1796229770589681400 --compatibility target/b5c/matrix-final --pre-version target/b5c/pre-version --c-probe target/b5c/c-probe

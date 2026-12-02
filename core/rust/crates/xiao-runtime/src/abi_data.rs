@@ -1,4 +1,4 @@
-//! JSON/TOML 的借读值槽与字节入口。
+//! 官方库的借读值槽与 JSON/TOML 字节入口。
 
 use super::{abi_env::entry_environment, abi_value_validation::validate_structure, *};
 use crate::{data_intrinsics, json_value};
@@ -53,6 +53,7 @@ unsafe fn execute<const N: usize>(
     out: *mut XiaoValue,
 ) -> i32 {
     let run = || {
+        let numeric = !matches!(operation.module(), "stdlib.json" | "stdlib.toml");
         if inputs
             .iter()
             .any(|input| input.is_null() || !input.is_aligned())
@@ -77,6 +78,12 @@ unsafe fn execute<const N: usize>(
                 ValueType::Int => (XiaoValueTag::Int, "int"),
                 ValueType::Bool => (XiaoValueTag::Bool, "bool"),
                 ValueType::JsonValue => (XiaoValueTag::JsonValue, "json_value"),
+                ValueType::Lint => (XiaoValueTag::Lint, "lint"),
+                ValueType::Lfloat => (XiaoValueTag::Lfloat, "lfloat"),
+                ValueType::FloatArray => (XiaoValueTag::Array, "[float]"),
+                ValueType::Decimal => (XiaoValueTag::Decimal, "decimal"),
+                ValueType::Fraction => (XiaoValueTag::Fraction, "fraction"),
+                ValueType::RandomState => (XiaoValueTag::RandomState, "random_state"),
                 _ => unreachable!("固定数据形参"),
             };
             if input.tag != tag {
@@ -93,12 +100,25 @@ unsafe fn execute<const N: usize>(
             &values.each_ref(),
             || checkpoint(entry.as_deref()),
         ))?;
-        let owned = match result {
+        let mut owned = match result {
             RuntimeValue::JsonValue(value) => {
                 value_from_owned_handle(XiaoValueTag::JsonValue, value.into_strong_handle())
             }
+            RuntimeValue::Decimal(value) => {
+                value_from_owned_handle(XiaoValueTag::Decimal, value.into_strong_handle())
+            }
+            RuntimeValue::Fraction(value) => {
+                value_from_owned_handle(XiaoValueTag::Fraction, value.into_strong_handle())
+            }
+            RuntimeValue::RandomState(value) => {
+                value_from_owned_handle(XiaoValueTag::RandomState, value.into_strong_handle())
+            }
             value => runtime_to_value(&value)?,
         };
+        if numeric && let Err(interrupted) = checkpoint(entry.as_deref()) {
+            release_value_slot(&mut owned);
+            return Err(interrupted);
+        }
         unsafe { write_value(out, owned) }
     };
     guarded(run)
@@ -161,6 +181,41 @@ data_abi! {
     xiao_runtime_json_equal => JsonEqual(left, right);
     xiao_runtime_toml_parse => TomlParse(text);
     xiao_runtime_toml_stringify => TomlStringify(value);
+    xiao_runtime_decimal_parse => DecimalParse(text);
+    xiao_runtime_decimal_from_lint => DecimalFromLint(coefficient, scale);
+    xiao_runtime_decimal_from_lfloat => DecimalFromLfloat(value);
+    xiao_runtime_decimal_to_lfloat => DecimalToLfloat(value);
+    xiao_runtime_decimal_format => DecimalFormat(value);
+    xiao_runtime_decimal_add => DecimalAdd(left, right);
+    xiao_runtime_decimal_sub => DecimalSub(left, right);
+    xiao_runtime_decimal_mul => DecimalMul(left, right);
+    xiao_runtime_decimal_div => DecimalDiv(left, right, precision, rounding);
+    xiao_runtime_decimal_round => DecimalRound(value, precision, rounding);
+    xiao_runtime_decimal_quantize => DecimalQuantize(value, scale, rounding);
+    xiao_runtime_decimal_compare => DecimalCompare(left, right);
+    xiao_runtime_decimal_equal => DecimalEqual(left, right);
+    xiao_runtime_decimal_hash => DecimalHash(value);
+    xiao_runtime_fractions_make => FractionsMake(numerator, denominator);
+    xiao_runtime_fractions_numerator => FractionsNumerator(value);
+    xiao_runtime_fractions_denominator => FractionsDenominator(value);
+    xiao_runtime_fractions_format => FractionsFormat(value);
+    xiao_runtime_fractions_add => FractionsAdd(left, right);
+    xiao_runtime_fractions_sub => FractionsSub(left, right);
+    xiao_runtime_fractions_mul => FractionsMul(left, right);
+    xiao_runtime_fractions_div => FractionsDiv(left, right);
+    xiao_runtime_fractions_compare => FractionsCompare(left, right);
+    xiao_runtime_fractions_from_decimal => FractionsFromDecimal(value);
+    xiao_runtime_fractions_to_decimal => FractionsToDecimal(value, precision, rounding);
+    xiao_runtime_fractions_to_float_lossy => FractionsToFloatLossy(value);
+    xiao_runtime_statistics_mean => StatisticsMean(values);
+    xiao_runtime_statistics_median => StatisticsMedian(values);
+    xiao_runtime_statistics_variance => StatisticsVariance(values, sample);
+    xiao_runtime_statistics_stddev => StatisticsStddev(values, sample);
+    xiao_runtime_random_algorithm => RandomAlgorithm();
+    xiao_runtime_random_seed_value => RandomSeed(value);
+    xiao_runtime_random_next => RandomNext(state);
+    xiao_runtime_random_uint64 => RandomUint64(state);
+    xiao_runtime_random_unit_float => RandomUnitFloat(state);
 }
 
 /// 借读 UTF-8 字节并将格式解析结果写入独立输出槽。

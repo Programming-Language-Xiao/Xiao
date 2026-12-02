@@ -712,6 +712,9 @@ fn standard_module_function_signatures(
             FunctionTypeAnnotation::Scalar(scalar) => Type::Scalar(*scalar),
             FunctionTypeAnnotation::Resource(resource) => Type::Resource(*resource),
             FunctionTypeAnnotation::JsonValue => Type::JsonValue,
+            FunctionTypeAnnotation::Decimal => Type::Decimal,
+            FunctionTypeAnnotation::Fraction => Type::Fraction,
+            FunctionTypeAnnotation::RandomState => Type::RandomState,
             FunctionTypeAnnotation::None => Type::None,
             FunctionTypeAnnotation::Set(annotation) => Type::Set(SetType::heterogeneous(
                 annotation
@@ -924,8 +927,10 @@ fn plan_standard_link(
             .map(|name| name.unquoted_text(source).to_owned())
             .collect::<Vec<_>>();
         let module_name = ModuleName::new(module_name);
+        let identity = module_name.to_string();
         // 宿主库的公开函数沿规范模块入口调用，保留入口检查和模块身份。
-        if matches!(module_name.segments(), [name] if matches!(name.as_str(), "args" | "cli" | "env" | "fs" | "json" | "log" | "toml"))
+        if matches!(identity.as_str(), "args" | "cli" | "env" | "fs" | "log")
+            || xiao_intrinsics::value_slot_module(&format!("stdlib.{identity}")).is_some()
         {
             continue;
         }
@@ -949,7 +954,6 @@ fn plan_standard_link(
         let Some(module_source) = &record.source else {
             continue;
         };
-        let identity = module_name.to_string();
         let isolate_set_method_functions = module_name == ModuleName::new(vec!["set".to_owned()])
             && local_functions
                 .iter()

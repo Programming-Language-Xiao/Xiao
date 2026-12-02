@@ -1,5 +1,9 @@
 # `xiao-runtime-abi`
 
+## ABI 1.22
+
+B5C 追加 `Decimal = 20`、`Fraction = 21`、`RandomState = 22` 三个线程局部强句柄标签，以及 35 个值槽入口。输入槽按声明顺序借读。成功替换独立且已初始化的输出槽，失败时调用者继续拥有原值。状态 0 表示成功，1 表示槽指针为空或未对齐，2 表示槽重叠或标签结构无效，3 表示无效句柄。状态 6 对应挂起的 Runtime 错误，8 对应根运行中断或内部致命错误。显式随机种子使用 `xiao_runtime_random_seed_value`，选择器继续使用其既有一元入口。 [数值 ABI 声明](src/numeric_values.rs)
+
 ## ABI 1.21
 
 B4C 追加 `XiaoValueTag::JsonValue = 19` 和 JSON/TOML 的 26 个值槽调用、两个 UTF-8 字节解析入口。值由当前 Runtime 线程持有。输入槽借读，独立且已初始化的输出槽只在成功时替换，随后由调用者释放。狭义 ABI 状态及错误位置由既有挂起错误桥接交付。 [ABI 声明](src/data.rs)
@@ -25,7 +29,7 @@ B3-2 增加 `xiao_runtime_args_program_name(out, capabilities)` 和 `xiao_runtim
 22D 内部原生路径追加 `XiaoValueTag::Concurrency = 18`、`XiaoConcurrencyKind`、不透明并发句柄和线程 trampoline C ABI；并发盒子仍由 Runtime 管理，不暴露 Rust 类型布局。此入口供 LLVM 内部差分使用，22E 再冻结原生产物 required-feature/元数据语义。
 20AB 新增 `xiao_runtime_print_values` 与 `xiao_runtime_input` 输出/输入入口；10T 追加表方法与确定性随机种子入口；20D-能力上下文追加带能力掩码的
 `xiao_runtime_print_values_with_capabilities` 与 `xiao_runtime_input_with_capabilities`，
-当前 ABI 主版本 1、次版本 18。1.14 接入文件/目录 API，1.15 新增带能力的
+该阶段 ABI 为 1.18。1.14 接入文件/目录 API，1.15 新增带能力的
 `xiao_runtime_process_spawn_with_capabilities`、`xiao_runtime_process_wait_with_capabilities`、
 `xiao_runtime_process_close_with_capabilities`；仍只借用 `XiaoValue`，返回拥有值或 i32 状态。
 process 不新增值标签，也不暴露宿主 Child/进程句柄。改变布局或所有权契约必须升主版本。

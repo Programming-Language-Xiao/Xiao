@@ -629,7 +629,10 @@ fn validate_type(ty: &IrType, path: &str, result: &mut IrValidationResult) {
         | IrType::Runtime
         | IrType::Pool
         | IrType::OrdinaryHandle
-        | IrType::JsonValue => {}
+        | IrType::JsonValue
+        | IrType::Decimal
+        | IrType::Fraction
+        | IrType::RandomState => {}
     }
 }
 
@@ -1101,7 +1104,10 @@ fn contains_non_send_handle(ty: &IrType) -> bool {
         | IrType::Runtime
         | IrType::Pool
         | IrType::OrdinaryHandle
-        | IrType::JsonValue => true,
+        | IrType::JsonValue
+        | IrType::Decimal
+        | IrType::Fraction
+        | IrType::RandomState => true,
         IrType::LockGuard { .. } => true,
         IrType::Shared { value } | IrType::SharedMut { value } => contains_non_send_handle(value),
         IrType::Function {

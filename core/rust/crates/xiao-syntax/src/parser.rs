@@ -222,7 +222,7 @@ impl<'source> Parser<'source> {
             && self.lookahead_kind(1) != Some(TokenKind::LeftParen))
             || self.starts_set_type()
             || self.starts_concurrency_declaration()
-            || (self.at_json_value_type()
+            || (self.opaque_value_type().is_some()
                 && self
                     .lookahead_kind(1)
                     .is_some_and(is_declaration_name_token))
@@ -400,15 +400,24 @@ impl<'source> Parser<'source> {
     }
 
     /// 专用类型名仅在声明和注解位置具有类型含义。
-    pub(super) fn at_json_value_type(&self) -> bool {
-        self.at(TokenKind::Identifier) && self.current().text(self.source) == "json_value"
+    pub(super) fn opaque_value_type(&self) -> Option<DeclaredType> {
+        if !self.at(TokenKind::Identifier) {
+            return None;
+        }
+        Some(match self.current().text(self.source) {
+            "json_value" => DeclaredType::JsonValue,
+            "decimal" => DeclaredType::Decimal,
+            "fraction" => DeclaredType::Fraction,
+            "random_state" => DeclaredType::RandomState,
+            _ => return None,
+        })
     }
 
     /// 解析标量或 `set<T | U>` 类型注解；`const` 的集合限制由调用方处理。
     fn parse_declared_type(&mut self) -> Option<DeclaredType> {
-        if self.at_json_value_type() {
+        if let Some(ty) = self.opaque_value_type() {
             self.bump();
-            return Some(DeclaredType::JsonValue);
+            return Some(ty);
         }
         if is_scalar_type_token(self.current().kind()) {
             let token = self.bump();
@@ -558,7 +567,10 @@ impl<'source> Parser<'source> {
                 DeclaredType::Scalar(_)
                 | DeclaredType::Set(_)
                 | DeclaredType::Resource(_)
-                | DeclaredType::JsonValue => {
+                | DeclaredType::JsonValue
+                | DeclaredType::Decimal
+                | DeclaredType::Fraction
+                | DeclaredType::RandomState => {
                     return None;
                 }
             });

@@ -1,0 +1,99 @@
+import std.decimal as d
+import stdlib.fractions as f
+import std.statistics as s
+import stdlib.random as r
+import std.decimal, stdlib.fractions
+from stdlib import statistics as stats_namespace
+from std import random as random_namespace
+from stdlib.decimal import parse as decimal_parse
+from std.fractions import make as fraction_make
+from stdlib.statistics import mean as mean_float
+from std.random import next as next_state
+
+def identity_decimal(decimal value) -> decimal
+    return value
+
+def identity_fraction(fraction value) -> fraction
+    return value
+
+def identity_state(random_state value) -> random_state
+    return value
+
+def require(bool ok) -> none
+    if not ok
+        raise TypeError(code = "B5_CARRIER_ASSERT")
+
+decimal amount = identity_decimal(decimal_parse("1.2500"))
+decimal saved = amount
+amount = d.add(right = d.parse("0.75"), left = amount)
+require(d.format(saved) == "1.25")
+require(d.format(amount) == "2")
+require(d.equal(std.decimal.parse("2.0"), amount))
+require(d.equal(d.from_lint(scale = 2, coefficient = lint(125)), saved))
+require(d.equal(d.from_lfloat(d.to_lfloat(saved)), saved))
+require(d.format(d.sub(amount, saved)) == "0.75")
+require(d.format(d.mul(saved, amount)) == "2.5")
+require(d.format(d.div(rounding = "half_even", precision = 3, right = d.parse("3"), left = d.parse("1"))) == "0.333")
+require(d.format(d.round(d.parse("1.2451"), 3, "half_even")) == "1.25")
+require(d.format(d.quantize(d.parse("-1.245"), 2, "floor")) == "-1.25")
+require(d.compare(saved, amount) == -1)
+require(d.hash(d.parse("1")) == 12638134423997487868)
+
+fraction rate = identity_fraction(fraction_make(lint(2), lint(-4)))
+fraction saved_rate = rate
+fraction half = stdlib.fractions.from_decimal(d.parse("0.50"))
+rate = f.add(rate, half)
+require(f.format(saved_rate) == "-1/2")
+require(f.format(rate) == "0/1")
+require(f.numerator(saved_rate) == lint(-1))
+require(f.denominator(saved_rate) == lint(2))
+require(f.format(f.sub(saved_rate, half)) == "-1/1")
+require(f.format(f.mul(saved_rate, half)) == "-1/4")
+require(f.format(f.div(saved_rate, half)) == "-1/1")
+require(f.compare(saved_rate, half) == -1)
+require(d.format(f.to_decimal(half, 1, "half_even")) == "0.5")
+require(f.to_float_lossy(half) == 0.5)
+
+values = [3.0, 1.0, 2.0]
+require(s.median(values) == 2.0)
+require(mean_float(values = values) == 2.0)
+require(stats_namespace.variance(sample = true, values = values) == 1.0)
+require(s.stddev([1.0, 3.0], false) == 1.0)
+require(mean_float([1e16, 1.0, -1e16]) == 0.3333333333333333)
+require(values[0] == 3.0 and values[1] == 1.0 and values[2] == 2.0)
+require(s.sum([1, 2, 3]) == 6)
+require(s.min([3, 1, 2]) == 1)
+require(s.max([1, 2, 3]) == 3)
+
+random_state origin = identity_state(r.seed(lint(0)))
+random_state saved_state = origin
+origin = next_state(state = origin)
+require(random_namespace.algorithm() == "splitmix64-v1")
+require(r.uint64(saved_state) == lint(0))
+require(r.uint64(origin) == 16294208416658607535)
+require(r.uint64(r.next(saved_state)) == r.uint64(origin))
+require(r.uint64(r.next(origin)) == 7960286522194355700)
+require(r.unit_float(origin) == 0.8833108082136426)
+
+try
+    amount = d.div(amount, d.parse("0"), 3, "half_even")
+    raise TypeError(code = "B5_CARRIER_ASSERT")
+catch failure as ArithmeticError
+    require(error_code(failure) == "X06-RUNTIME-013")
+require(d.format(amount) == "2")
+try
+    f.make(lint(1), lint(0))
+    raise TypeError(code = "B5_CARRIER_ASSERT")
+catch failure as ArithmeticError
+    require(error_code(failure) == "X06-RUNTIME-013")
+try
+    s.variance([1.0], true)
+    raise TypeError(code = "B5_CARRIER_ASSERT")
+catch failure as TypeError
+    require(error_code(failure) == "X06-RUNTIME-012")
+try
+    origin = r.seed(lint(-1))
+    raise TypeError(code = "B5_CARRIER_ASSERT")
+catch failure as TypeError
+    require(error_code(failure) == "X06-RUNTIME-012")
+require(r.uint64(origin) == 16294208416658607535)

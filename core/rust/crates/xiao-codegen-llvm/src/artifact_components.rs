@@ -2,16 +2,20 @@
 
 use std::collections::BTreeSet;
 
+/// 返回值槽符号的链接组件，保留旧选择器种子的独立身份。
+pub(crate) fn value_slot_component(symbol: &str) -> Option<&str> {
+    let (component, _) = symbol.strip_prefix("xiao_runtime_")?.split_once('_')?;
+    (matches!(
+        component,
+        "json" | "toml" | "decimal" | "fractions" | "statistics" | "random"
+    ) && symbol != "xiao_runtime_random_seed")
+        .then_some(component)
+}
+
 /// 将一个 Runtime 符号登记到它所属的组件集合。
 pub(super) fn add_components_for_symbol(symbol: &str, components: &mut BTreeSet<String>) {
-    for component in ["json", "toml"] {
-        if symbol
-            .strip_prefix("xiao_runtime_")
-            .and_then(|suffix| suffix.split_once('_'))
-            .is_some_and(|(prefix, _)| prefix == component)
-        {
-            components.insert(component.to_owned());
-        }
+    if let Some(component) = value_slot_component(symbol) {
+        components.insert(component.to_owned());
     }
     if matches!(
         symbol,

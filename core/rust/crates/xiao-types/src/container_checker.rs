@@ -74,7 +74,7 @@ impl<'source> TypeChecker<'source> {
     pub(super) fn check_data_storage(&mut self, ty: &Type, span: SourceSpan) {
         let ty = self.context.apply(ty);
         if ty.contains_data_value() {
-            self.call_error(span, "json_value 只能由变量和静态函数签名承载");
+            self.call_error(span, "线程局部数据值只能由变量和静态函数签名承载");
         } else if !ty.free_vars().is_empty() {
             self.data_storage_checks.push((span, ty));
         }
@@ -84,7 +84,7 @@ impl<'source> TypeChecker<'source> {
     pub(super) fn finalize_data_storage(&mut self) {
         for (span, ty) in std::mem::take(&mut self.data_storage_checks) {
             if self.context.apply(&ty).contains_data_value() {
-                self.call_error(span, "json_value 只能由变量和静态函数签名承载");
+                self.call_error(span, "线程局部数据值只能由变量和静态函数签名承载");
             }
         }
     }
@@ -663,7 +663,10 @@ fn direct_children(
         | Type::SharedMut(_)
         | Type::LockGuard(_)
         | Type::OrdinaryHandle
-        | Type::JsonValue => {}
+        | Type::JsonValue
+        | Type::Decimal
+        | Type::Fraction
+        | Type::RandomState => {}
     }
     children
 }

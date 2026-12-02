@@ -686,14 +686,14 @@ impl<'source> Parser<'source> {
         if self.starts_concurrency_type() {
             return self.parse_concurrency_function_annotation();
         }
-        if self.at_json_value_type()
+        if let Some(ty) = self.opaque_value_type()
             && !matches!(
                 self.lookahead_kind(1),
                 Some(TokenKind::Comma | TokenKind::RightParen | TokenKind::Equal)
             )
         {
             self.bump();
-            return Some(FunctionTypeAnnotation::JsonValue);
+            return Some(FunctionTypeAnnotation::from_opaque_declaration(ty));
         }
         if self.current().kind() == TokenKind::None {
             self.bump();
@@ -955,6 +955,9 @@ impl<'source> Parser<'source> {
                 | FunctionTypeAnnotation::None
                 | FunctionTypeAnnotation::Resource(_)
                 | FunctionTypeAnnotation::JsonValue
+                | FunctionTypeAnnotation::Decimal
+                | FunctionTypeAnnotation::Fraction
+                | FunctionTypeAnnotation::RandomState
                 | FunctionTypeAnnotation::Dict(_)
                 | FunctionTypeAnnotation::Runtime
                 | FunctionTypeAnnotation::Pool
@@ -990,6 +993,9 @@ impl<'source> Parser<'source> {
                 | FunctionTypeAnnotation::None
                 | FunctionTypeAnnotation::Resource(_)
                 | FunctionTypeAnnotation::JsonValue
+                | FunctionTypeAnnotation::Decimal
+                | FunctionTypeAnnotation::Fraction
+                | FunctionTypeAnnotation::RandomState
                 | FunctionTypeAnnotation::Dict(_)
                 | FunctionTypeAnnotation::Runtime
                 | FunctionTypeAnnotation::Pool
@@ -1003,6 +1009,9 @@ impl<'source> Parser<'source> {
             | FunctionTypeAnnotation::None
             | FunctionTypeAnnotation::Resource(_)
             | FunctionTypeAnnotation::JsonValue
+            | FunctionTypeAnnotation::Decimal
+            | FunctionTypeAnnotation::Fraction
+            | FunctionTypeAnnotation::RandomState
             | FunctionTypeAnnotation::Runtime
             | FunctionTypeAnnotation::Pool => {}
             FunctionTypeAnnotation::Thread(element)

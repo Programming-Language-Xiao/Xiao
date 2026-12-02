@@ -838,7 +838,10 @@ pub(crate) fn runtime_value_matches(value: &RuntimeValue, expected: &Type) -> bo
         | Type::SharedMut(_)
         | Type::LockGuard(_)
         | Type::OrdinaryHandle
-        | Type::JsonValue => false,
+        | Type::JsonValue
+        | Type::Decimal
+        | Type::Fraction
+        | Type::RandomState => false,
     }
 }
 

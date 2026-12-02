@@ -1085,6 +1085,9 @@ fn decode_type(reader: &mut Reader<'_>) -> Result<IrType, EncodeError> {
         },
         19 => IrType::OrdinaryHandle,
         20 => IrType::JsonValue,
+        21 => IrType::Decimal,
+        22 => IrType::Fraction,
+        23 => IrType::RandomState,
         tag => {
             return Err(EncodeError::InvalidEnum {
                 field: "type.tag".to_owned(),

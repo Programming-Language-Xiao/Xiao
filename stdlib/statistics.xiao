@@ -38,3 +38,15 @@ def max([int] values) -> int
         if value > result
             result = value
     return result
+
+def mean([float] values) -> float
+    return statistics_mean(values)
+
+def median([float] values) -> float
+    return statistics_median(values)
+
+def variance([float] values, bool sample) -> float
+    return statistics_variance(values, sample)
+
+def stddev([float] values, bool sample) -> float
+    return statistics_stddev(values, sample)

@@ -60,7 +60,7 @@ pub(super) fn check(root: &Path) {
             assert!(verify.observed_components.iter().any(|name| name == "toml"));
             assert_eq!(
                 artifact.native_metadata.as_ref().unwrap().generator_version,
-                29
+                xiao_codegen_llvm::CODEGEN_VERSION
             );
             let map = verify.coff_link_identity.as_ref().map(|evidence| {
                 assert_eq!(evidence.artifact_sha256, digest(&output));
@@ -113,7 +113,7 @@ pub(super) fn check(root: &Path) {
                     "map":map,"declared":verify.declared_components,"observed":verify.observed_components,
                     "unclassified":verify.unclassified_runtime_symbols,"symbols":verify.runtime_symbols,
                     "runtime_abi":artifact.native_metadata.as_ref().unwrap().runtime_abi_min,
-                    "generator":29,"capabilities":0,"optimization":level,
+                    "generator":xiao_codegen_llvm::CODEGEN_VERSION,"capabilities":0,"optimization":level,
                     "codegen_fingerprint":artifact.module.codegen_fingerprint,
                     "toolchain_fingerprint":artifact.toolchain_fingerprint.to_string(),
                     "runs":runs,

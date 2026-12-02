@@ -26,6 +26,9 @@ pub(super) unsafe fn validate_structure(value: &XiaoValue, owned: bool) -> Resul
         XiaoValueTag::DictColumn => RuntimeTypeTag::DictColumn,
         XiaoValueTag::Set => RuntimeTypeTag::Set,
         XiaoValueTag::JsonValue => RuntimeTypeTag::JsonValue,
+        XiaoValueTag::Decimal => RuntimeTypeTag::Decimal,
+        XiaoValueTag::Fraction => RuntimeTypeTag::Fraction,
+        XiaoValueTag::RandomState => RuntimeTypeTag::RandomState,
         XiaoValueTag::ExternalResource => EXTERNAL_RESOURCE_RUNTIME_TAG,
         XiaoValueTag::Error => {
             let boxed = unsafe { error_ref(value.payload.handle) }.map_err(|_| invalid)?;
@@ -60,7 +63,7 @@ pub(super) unsafe fn validate_structure(value: &XiaoValue, owned: bool) -> Resul
         _ => return Err(XiaoAbiStatus::InvalidArgument.code()),
     };
     let boxed = unsafe { strong_ref(value.payload.handle) }.map_err(|status| {
-        if value.tag == XiaoValueTag::JsonValue && status == XiaoAbiStatus::RuntimeError.code() {
+        if value.tag.is_thread_local_data() && status == XiaoAbiStatus::RuntimeError.code() {
             status
         } else {
             invalid

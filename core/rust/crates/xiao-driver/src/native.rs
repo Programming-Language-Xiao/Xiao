@@ -269,13 +269,9 @@ fn strip_static_standard_imports(program: &mut IrProgram) {
         if !item.module.starts_with("stdlib.")
             || matches!(
                 item.module.as_str(),
-                "stdlib.args"
-                    | "stdlib.cli"
-                    | "stdlib.env"
-                    | "stdlib.fs"
-                    | "stdlib.json"
-                    | "stdlib.toml"
+                "stdlib.args" | "stdlib.cli" | "stdlib.env" | "stdlib.fs"
             )
+            || xiao_intrinsics::value_slot_module(&item.module).is_some()
             || selected.text != item.binding.text
             || selected.backticked != item.binding.backticked
         {

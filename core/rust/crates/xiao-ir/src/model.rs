@@ -706,6 +706,12 @@ pub enum IrType {
     },
     /// JSON/TOML 的同线程拥有句柄。
     JsonValue,
+    /// 同一 Runtime 线程持有的规范十进制值。
+    Decimal,
+    /// 同一 Runtime 线程持有的最简分数值。
+    Fraction,
+    /// 同一 Runtime 线程持有的显式随机状态。
+    RandomState,
     /// 动态类型。
     Dynamic,
     /// 可跨任务边界传递的线程句柄类型。

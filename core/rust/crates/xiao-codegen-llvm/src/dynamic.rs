@@ -59,6 +59,15 @@ mod slot;
 mod text;
 pub(crate) use self::predicate::program_uses_runtime;
 
+/// 识别需要借读值槽调用并继承原生运行控制的 ABI 声明。
+fn is_value_slot_declaration(declaration: &str) -> bool {
+    declaration
+        .strip_prefix("declare i32 @")
+        .and_then(|declaration| declaration.split_once('('))
+        .and_then(|(symbol, _)| crate::artifact::value_slot_component(symbol))
+        .is_some()
+}
+
 /// 动态值的固定 `{ i32, i64 }` LLVM 结构名；它对应 C ABI 的 tag 和 union payload 两个字段。
 const VALUE_TYPE: &str = "%xiao.value";
 /// 不拥有输入内存的 UTF-8 字节视图结构名。
@@ -749,8 +758,7 @@ impl<'a> DynamicGenerator<'a> {
                         || declaration.starts_with("declare i32 @xiao_runtime_fs_")
                         || declaration.starts_with("declare i32 @xiao_runtime_env_")
                         || declaration.starts_with("declare i32 @xiao_runtime_log_write(")
-                        || declaration.starts_with("declare i32 @xiao_runtime_json_")
-                        || declaration.starts_with("declare i32 @xiao_runtime_toml_")
+                        || is_value_slot_declaration(declaration)
                 })
                 .cloned(),
         );

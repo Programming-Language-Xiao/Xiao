@@ -1,0 +1,14 @@
+def algorithm() -> str
+    return random_algorithm()
+
+def seed(lint value) -> random_state
+    return random_seed(value)
+
+def next(random_state state) -> random_state
+    return random_next(state)
+
+def uint64(random_state state) -> lint
+    return random_uint64(state)
+
+def unit_float(random_state state) -> float
+    return random_unit_float(state)

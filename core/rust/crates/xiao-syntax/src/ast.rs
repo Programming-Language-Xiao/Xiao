@@ -487,6 +487,12 @@ pub enum DeclaredType {
     Resource(ResourceKind),
     /// 同线程的共享 JSON/TOML 值。
     JsonValue,
+    /// 同一 Runtime 线程持有的规范十进制值。
+    Decimal,
+    /// 同一 Runtime 线程持有的最简分数值。
+    Fraction,
+    /// 同一 Runtime 线程持有的显式随机状态。
+    RandomState,
     /// 并发线程句柄 `thread<T>`。
     Thread(Box<FunctionTypeAnnotation>),
     /// 并发任务句柄 `task<T>`。
@@ -510,7 +516,11 @@ impl DeclaredType {
         match self {
             Self::Scalar(scalar) => Some(*scalar),
             Self::Set(_) => None,
-            Self::Resource(_) | Self::JsonValue => None,
+            Self::Resource(_)
+            | Self::JsonValue
+            | Self::Decimal
+            | Self::Fraction
+            | Self::RandomState => None,
             Self::Thread(_)
             | Self::Task(_)
             | Self::Runtime
@@ -527,7 +537,11 @@ impl DeclaredType {
         match self {
             Self::Scalar(_) => None,
             Self::Set(annotation) => Some(annotation),
-            Self::Resource(_) | Self::JsonValue => None,
+            Self::Resource(_)
+            | Self::JsonValue
+            | Self::Decimal
+            | Self::Fraction
+            | Self::RandomState => None,
             Self::Thread(_)
             | Self::Task(_)
             | Self::Runtime
@@ -589,6 +603,12 @@ pub enum FunctionTypeAnnotation {
     Resource(ResourceKind),
     /// JSON/TOML 的专用类型注解。
     JsonValue,
+    /// 同一 Runtime 线程持有的规范十进制值。
+    Decimal,
+    /// 同一 Runtime 线程持有的最简分数值。
+    Fraction,
+    /// 同一 Runtime 线程持有的显式随机状态。
+    RandomState,
     /// `set<T>` 或 `set<T | U>` 集合类型。
     Set(SetTypeAnnotation),
     /// 一层数组类型注解 `[T]`。
@@ -614,6 +634,17 @@ pub enum FunctionTypeAnnotation {
 }
 
 impl FunctionTypeAnnotation {
+    /// 将变量的线程局部类型转换为对应的函数签名类型。
+    pub(crate) fn from_opaque_declaration(ty: DeclaredType) -> Self {
+        match ty {
+            DeclaredType::JsonValue => Self::JsonValue,
+            DeclaredType::Decimal => Self::Decimal,
+            DeclaredType::Fraction => Self::Fraction,
+            DeclaredType::RandomState => Self::RandomState,
+            _ => unreachable!("只接受线程局部值的类型"),
+        }
+    }
+
     /// 返回注解的稳定 Xiao 拼写。
     #[must_use]
     pub fn as_string(&self) -> String {
@@ -622,6 +653,9 @@ impl FunctionTypeAnnotation {
             Self::None => "none".to_owned(),
             Self::Resource(resource) => resource.as_str().to_owned(),
             Self::JsonValue => "json_value".to_owned(),
+            Self::Decimal => "decimal".to_owned(),
+            Self::Fraction => "fraction".to_owned(),
+            Self::RandomState => "random_state".to_owned(),
             Self::Set(annotation) => {
                 let members = annotation
                     .members
@@ -1126,6 +1160,9 @@ impl Statement {
                     DeclaredType::Set(_)
                     | DeclaredType::Resource(_)
                     | DeclaredType::JsonValue
+                    | DeclaredType::Decimal
+                    | DeclaredType::Fraction
+                    | DeclaredType::RandomState
                     | DeclaredType::Thread(_)
                     | DeclaredType::Task(_)
                     | DeclaredType::Runtime

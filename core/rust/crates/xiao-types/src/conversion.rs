@@ -134,7 +134,7 @@ pub fn classify_conversion(
 /// 判断源类型能否隐式赋给目标类型槽。
 #[must_use]
 pub fn can_assign(source: &Type, target: &Type) -> bool {
-    if matches!(source, Type::JsonValue) || matches!(target, Type::JsonValue) {
+    if source.is_data_value() || target.is_data_value() {
         return source == target;
     }
     if source == target || source.is_dynamic() || target.is_dynamic() {

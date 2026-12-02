@@ -114,8 +114,7 @@ impl<'a> DynamicGenerator<'a> {
         let run_context = self.options.capabilities & xiao_intrinsics::CAPABILITY_ENVIRONMENT != 0
             || self.declarations.iter().any(|declaration| {
                 declaration.starts_with("declare i32 @xiao_runtime_log_write(")
-                    || declaration.starts_with("declare i32 @xiao_runtime_json_")
-                    || declaration.starts_with("declare i32 @xiao_runtime_toml_")
+                    || super::is_value_slot_declaration(declaration)
             });
         if run_context {
             self.declarations

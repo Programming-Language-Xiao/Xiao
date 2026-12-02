@@ -551,6 +551,12 @@ pub enum RuntimeValue {
     Concurrency(crate::VmConcurrencyValue),
     /// JSON/TOML 的线程局部不可变值。
     JsonValue(crate::json_value::JsonValue),
+    /// 线程局部 decimal 强句柄。
+    Decimal(crate::numeric_values::decimal::DecimalValue),
+    /// 线程局部 fraction 强句柄。
+    Fraction(crate::numeric_values::fractions::FractionValue),
+    /// 线程局部 random_state 强句柄。
+    RandomState(crate::numeric_values::random::RandomState),
     /// 空值。
     None,
 }
@@ -597,6 +603,9 @@ impl PartialEq for RuntimeValue {
             (Self::Error(left), Self::Error(right)) => left == right,
             (Self::Concurrency(left), Self::Concurrency(right)) => left == right,
             (Self::JsonValue(left), Self::JsonValue(right)) => left.same_object(right),
+            (Self::Decimal(left), Self::Decimal(right)) => left.same_object(right),
+            (Self::Fraction(left), Self::Fraction(right)) => left.same_object(right),
+            (Self::RandomState(left), Self::RandomState(right)) => left.same_object(right),
             (Self::None, Self::None) => true,
             _ => false,
         }
@@ -644,6 +653,9 @@ impl std::hash::Hash for RuntimeValue {
             | Self::ExternalResource(_)
             | Self::Error(_)
             | Self::JsonValue(_)
+            | Self::Decimal(_)
+            | Self::Fraction(_)
+            | Self::RandomState(_)
             | Self::Concurrency(_)
             | Self::None => {}
         }
@@ -651,6 +663,14 @@ impl std::hash::Hash for RuntimeValue {
 }
 
 impl RuntimeValue {
+    /// 判断值是否仅支持显式的同线程库操作。
+    pub(crate) const fn is_thread_local_data(&self) -> bool {
+        matches!(
+            self,
+            Self::JsonValue(_) | Self::Decimal(_) | Self::Fraction(_) | Self::RandomState(_)
+        )
+    }
+
     /// 从受信任的整数文本入口接纳并创建lint；不改变str到lint的码点转换。
     pub fn new_lint(text: &str) -> RuntimeResult<Self> {
         numeric::integer_text(text).map(Self::Lint)
@@ -681,8 +701,8 @@ impl RuntimeValue {
             }
             Self::Error(_) => "error".to_owned(),
             Self::Concurrency(handle) => handle.type_name().to_owned(),
-            Self::JsonValue(_) => {
-                return Err(RuntimeError::type_mismatch("可显示值", "json_value"));
+            Self::JsonValue(_) | Self::Decimal(_) | Self::Fraction(_) | Self::RandomState(_) => {
+                return Err(RuntimeError::type_mismatch("可显示值", self.type_name()));
             }
             Self::Table(_)
             | Self::TableDropView(_)
@@ -719,6 +739,9 @@ impl RuntimeValue {
             | Self::Error(_)
             | Self::Concurrency(_)
             | Self::JsonValue(_)
+            | Self::Decimal(_)
+            | Self::Fraction(_)
+            | Self::RandomState(_)
             | Self::None => return None,
         })
     }
@@ -731,6 +754,9 @@ impl RuntimeValue {
     pub fn type_name(&self) -> String {
         match self {
             Self::JsonValue(_) => "json_value".to_owned(),
+            Self::Decimal(_) => "decimal".to_owned(),
+            Self::Fraction(_) => "fraction".to_owned(),
+            Self::RandomState(_) => "random_state".to_owned(),
             Self::Module(_) => "module".to_owned(),
             Self::ModuleFunction(_, _) => "function".to_owned(),
             Self::Concurrency(handle) => handle.type_name().to_owned(),

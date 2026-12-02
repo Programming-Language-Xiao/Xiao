@@ -34,7 +34,14 @@ fn host_intrinsic_type(value: ValueType) -> Type {
         ValueType::StrArray => Type::array(Type::scalar(ScalarType::Str)),
         ValueType::StrIntDict => Type::DictTable(DictType::open(Type::scalar(ScalarType::Int))),
         ValueType::None => Type::None,
+        ValueType::Lint => Type::scalar(ScalarType::Lint),
+        ValueType::Lfloat => Type::scalar(ScalarType::Lfloat),
+        ValueType::Float => Type::scalar(ScalarType::Float),
+        ValueType::FloatArray => Type::array(Type::scalar(ScalarType::Float)),
         ValueType::JsonValue => Type::JsonValue,
+        ValueType::Decimal => Type::Decimal,
+        ValueType::Fraction => Type::Fraction,
+        ValueType::RandomState => Type::RandomState,
         _ => unreachable!("固定的宿主库类型"),
     }
 }
@@ -281,8 +288,8 @@ impl<'source> TypeChecker<'source> {
         let left_type = self.check_expression(left);
         let right_type = self.check_expression(right);
         if matches!(operator, BinaryOperator::Is | BinaryOperator::IsNot)
-            || matches!(left_type, Type::JsonValue)
-            || matches!(right_type, Type::JsonValue)
+            || left_type.is_data_value()
+            || right_type.is_data_value()
         {
             self.type_error(
                 INVALID_OPERANDS_CODE,

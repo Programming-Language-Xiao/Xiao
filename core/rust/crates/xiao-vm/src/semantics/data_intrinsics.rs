@@ -15,7 +15,7 @@ impl<C: Carrier, S: VmEventSink> Vm<'_, C, S> {
         let result = (|| {
             let mismatch = || {
                 Fault::Error(RuntimeError::type_mismatch(
-                    "JSON/TOML 必填参数",
+                    "值槽操作的必填参数",
                     "调用形态",
                 ))
             };
@@ -23,7 +23,7 @@ impl<C: Carrier, S: VmEventSink> Vm<'_, C, S> {
             if arguments.len() != parameters.len() {
                 return Err(mismatch());
             }
-            let mut values = [None; 3];
+            let mut values = [None; 4];
             let mut named = false;
             for (position, argument) in arguments.iter().enumerate() {
                 let slot = match argument.keyword.as_deref() {

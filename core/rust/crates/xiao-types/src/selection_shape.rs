@@ -65,7 +65,10 @@ pub fn direct_selection_children(root: &Type) -> Option<Vec<(ContainerPathSegmen
         | Type::SharedMut(_)
         | Type::LockGuard(_)
         | Type::OrdinaryHandle
-        | Type::JsonValue => None,
+        | Type::JsonValue
+        | Type::Decimal
+        | Type::Fraction
+        | Type::RandomState => None,
     }
 }
 

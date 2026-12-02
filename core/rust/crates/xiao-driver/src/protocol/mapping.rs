@@ -267,7 +267,10 @@ pub(super) fn protocol_value(value: &RuntimeValue) -> ProtocolValue {
         | RuntimeValue::Set(_)
         | RuntimeValue::Error(_)
         | RuntimeValue::Concurrency(_)
-        | RuntimeValue::JsonValue(_) => format!("<{kind}>"),
+        | RuntimeValue::JsonValue(_)
+        | RuntimeValue::Decimal(_)
+        | RuntimeValue::Fraction(_)
+        | RuntimeValue::RandomState(_) => format!("<{kind}>"),
     };
     ProtocolValue { kind, value: text }
 }

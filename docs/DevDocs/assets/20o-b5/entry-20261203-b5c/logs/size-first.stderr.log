@@ -1,0 +1,11 @@
+    Blocking waiting for file lock on build directory
+   Compiling xiao-driver v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-driver)
+    Finished `test` profile [optimized] target(s) in 15.79s
+     Running tests\artifact_size_regression.rs (core\rust\target\debug\deps\artifact_size_regression-cf820cb645028200.exe)
+
+thread 'deterministic_artifacts_do_not_grow_past_committed_baseline' (19812) panicked at crates\xiao-driver\tests\artifact_size_regression.rs:68:5:
+assertion `left == right` failed: xar 基线变化需显式审查
+  left: 1169
+ right: 1167
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+error: test failed, to rerun pass `-p xiao-driver --test artifact_size_regression`

@@ -1,0 +1,41 @@
+def parse(str text) -> decimal
+    return decimal_parse(text)
+
+def from_lint(lint coefficient, int scale) -> decimal
+    return decimal_from_lint(coefficient, scale)
+
+def from_lfloat(lfloat value) -> decimal
+    return decimal_from_lfloat(value)
+
+def to_lfloat(decimal value) -> lfloat
+    return decimal_to_lfloat(value)
+
+def format(decimal value) -> str
+    return decimal_format(value)
+
+def add(decimal left, decimal right) -> decimal
+    return decimal_add(left, right)
+
+def sub(decimal left, decimal right) -> decimal
+    return decimal_sub(left, right)
+
+def mul(decimal left, decimal right) -> decimal
+    return decimal_mul(left, right)
+
+def div(decimal left, decimal right, int precision, str rounding) -> decimal
+    return decimal_div(left, right, precision, rounding)
+
+def round(decimal value, int precision, str rounding) -> decimal
+    return decimal_round(value, precision, rounding)
+
+def quantize(decimal value, int scale, str rounding) -> decimal
+    return decimal_quantize(value, scale, rounding)
+
+def compare(decimal left, decimal right) -> int
+    return decimal_compare(left, right)
+
+def equal(decimal left, decimal right) -> bool
+    return decimal_equal(left, right)
+
+def hash(decimal value) -> lint
+    return decimal_hash(value)

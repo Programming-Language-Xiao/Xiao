@@ -237,7 +237,7 @@ impl<'source> TypeChecker<'source> {
                 | FunctionParameterKind::PositionalOrKeyword
                 | FunctionParameterKind::KeywordOnly => base,
             };
-            if !matches!(ty, Type::JsonValue | Type::Variable(_)) {
+            if !ty.is_data_value() && !matches!(ty, Type::Variable(_)) {
                 self.check_data_storage(&ty, parameter.span);
             }
             signatures.push(FunctionParameterSignature {
@@ -250,7 +250,7 @@ impl<'source> TypeChecker<'source> {
         let return_type = return_annotation
             .map(|annotation| annotation_type(&annotation))
             .unwrap_or_else(|| self.context.fresh_type());
-        if !matches!(return_type, Type::JsonValue | Type::Variable(_)) {
+        if !return_type.is_data_value() && !matches!(return_type, Type::Variable(_)) {
             self.check_data_storage(&return_type, span);
         }
         FunctionSignature::new(name, signatures, return_type, span)
@@ -1349,6 +1349,9 @@ fn declared_type_to_type(declared: &DeclaredType, _context: &mut super::TypeCont
         DeclaredType::Scalar(scalar) => Type::scalar(*scalar),
         DeclaredType::Resource(resource) => Type::Resource(*resource),
         DeclaredType::JsonValue => Type::JsonValue,
+        DeclaredType::Decimal => Type::Decimal,
+        DeclaredType::Fraction => Type::Fraction,
+        DeclaredType::RandomState => Type::RandomState,
         DeclaredType::Set(annotation) => {
             let members = annotation
                 .members
@@ -1379,6 +1382,9 @@ fn annotation_type(annotation: &FunctionTypeAnnotation) -> Type {
         FunctionTypeAnnotation::None => Type::None,
         FunctionTypeAnnotation::Resource(resource) => Type::Resource(*resource),
         FunctionTypeAnnotation::JsonValue => Type::JsonValue,
+        FunctionTypeAnnotation::Decimal => Type::Decimal,
+        FunctionTypeAnnotation::Fraction => Type::Fraction,
+        FunctionTypeAnnotation::RandomState => Type::RandomState,
         FunctionTypeAnnotation::Set(_) => Type::set(Type::Dynamic),
         FunctionTypeAnnotation::Array(element) => {
             Type::Array(ArrayType::homogeneous(annotation_type(element)))

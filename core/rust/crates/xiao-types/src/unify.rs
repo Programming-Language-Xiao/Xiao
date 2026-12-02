@@ -185,7 +185,13 @@ impl Substitution {
             Type::Table(_) | Type::Resource(_) | Type::Scalar(_) | Type::None | Type::Dynamic => {
                 ty.clone()
             }
-            Type::Runtime | Type::Pool | Type::OrdinaryHandle | Type::JsonValue => ty.clone(),
+            Type::Runtime
+            | Type::Pool
+            | Type::OrdinaryHandle
+            | Type::JsonValue
+            | Type::Decimal
+            | Type::Fraction
+            | Type::RandomState => ty.clone(),
         }
     }
 
@@ -229,7 +235,7 @@ impl Substitution {
                     ty: candidate.clone(),
                 })
             }
-            (Type::Dynamic, Type::JsonValue) | (Type::JsonValue, Type::Dynamic) => {
+            (Type::Dynamic, other) | (other, Type::Dynamic) if other.is_data_value() => {
                 Err(UnifyError::Mismatch { left, right })
             }
             (Type::Dynamic, other) | (other, Type::Dynamic) => Ok(other.clone()),
@@ -296,7 +302,6 @@ impl Substitution {
             (Type::Runtime, Type::Runtime) => Ok(Type::Runtime),
             (Type::Pool, Type::Pool) => Ok(Type::Pool),
             (Type::OrdinaryHandle, Type::OrdinaryHandle) => Ok(Type::OrdinaryHandle),
-            (Type::JsonValue, Type::JsonValue) => Ok(Type::JsonValue),
             (Type::Table(left), Type::Table(right)) if left == right => {
                 Ok(Type::Table(left.clone()))
             }
@@ -483,7 +488,13 @@ fn substitute_quantified(ty: &Type, replacements: &BTreeMap<TypeVarId, Type>) ->
         Type::Table(_) | Type::Resource(_) | Type::Scalar(_) | Type::None | Type::Dynamic => {
             ty.clone()
         }
-        Type::Runtime | Type::Pool | Type::OrdinaryHandle | Type::JsonValue => ty.clone(),
+        Type::Runtime
+        | Type::Pool
+        | Type::OrdinaryHandle
+        | Type::JsonValue
+        | Type::Decimal
+        | Type::Fraction
+        | Type::RandomState => ty.clone(),
     }
 }
 

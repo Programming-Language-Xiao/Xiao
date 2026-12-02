@@ -399,7 +399,14 @@ fn box_strong(inner: StrongHandle) -> XiaoHandle {
         magic: ABI_HANDLE_MAGIC,
         kind: ABI_KIND_STRONG,
         _reserved: 0,
-        data_owner: (inner.type_tag() == RuntimeTypeTag::JsonValue).then(|| {
+        data_owner: matches!(
+            inner.type_tag(),
+            RuntimeTypeTag::JsonValue
+                | RuntimeTypeTag::Decimal
+                | RuntimeTypeTag::Fraction
+                | RuntimeTypeTag::RandomState
+        )
+        .then(|| {
             (
                 std::thread::current().id(),
                 crate::scheduler::current_runtime_context(),
@@ -675,6 +682,24 @@ unsafe fn value_to_runtime(value: &XiaoValue) -> Result<RuntimeValue, i32> {
                 crate::json_value::JsonValue::from_strong_handle(handle),
             ))
         }
+        XiaoValueTag::Decimal => {
+            let handle = unsafe { expect_strong(payload.handle, RuntimeTypeTag::Decimal) }?;
+            Ok(RuntimeValue::Decimal(
+                crate::numeric_values::decimal::DecimalValue::from_strong_handle(handle),
+            ))
+        }
+        XiaoValueTag::Fraction => {
+            let handle = unsafe { expect_strong(payload.handle, RuntimeTypeTag::Fraction) }?;
+            Ok(RuntimeValue::Fraction(
+                crate::numeric_values::fractions::FractionValue::from_strong_handle(handle),
+            ))
+        }
+        XiaoValueTag::RandomState => {
+            let handle = unsafe { expect_strong(payload.handle, RuntimeTypeTag::RandomState) }?;
+            Ok(RuntimeValue::RandomState(
+                crate::numeric_values::random::RandomState::from_strong_handle(handle),
+            ))
+        }
         XiaoValueTag::Concurrency => abi_concurrency::runtime_value_from_value(value),
         XiaoValueTag::Error => Ok(RuntimeValue::error(unsafe { clone_error(payload.handle) }?)),
         XiaoValueTag::TableDropView => Err(XiaoAbiStatus::InvalidArgument.code()),
@@ -749,6 +774,18 @@ fn runtime_to_value(value: &RuntimeValue) -> Result<XiaoValue, i32> {
         RuntimeValue::Concurrency(_) => abi_concurrency::value_from_runtime(value),
         RuntimeValue::JsonValue(value) => Ok(value_from_owned_handle(
             XiaoValueTag::JsonValue,
+            value.clone().into_strong_handle(),
+        )),
+        RuntimeValue::Decimal(value) => Ok(value_from_owned_handle(
+            XiaoValueTag::Decimal,
+            value.clone().into_strong_handle(),
+        )),
+        RuntimeValue::Fraction(value) => Ok(value_from_owned_handle(
+            XiaoValueTag::Fraction,
+            value.clone().into_strong_handle(),
+        )),
+        RuntimeValue::RandomState(value) => Ok(value_from_owned_handle(
+            XiaoValueTag::RandomState,
             value.clone().into_strong_handle(),
         )),
         RuntimeValue::TableDropView(_)
@@ -830,8 +867,7 @@ unsafe fn write_value_any(out: *mut XiaoValue, value: XiaoValue) -> Result<(), i
 
 /// 释放任意 ABI 值槽；内部覆盖路径也可能接收到表析构观察值。
 fn release_value_slot(value: &mut XiaoValue) {
-    if value.tag == XiaoValueTag::JsonValue && unsafe { strong_ref(value.payload.handle) }.is_err()
-    {
+    if value.tag.is_thread_local_data() && unsafe { strong_ref(value.payload.handle) }.is_err() {
         return;
     }
     match value.tag {
@@ -845,7 +881,10 @@ fn release_value_slot(value: &mut XiaoValue) {
         | XiaoValueTag::DictColumn
         | XiaoValueTag::Set
         | XiaoValueTag::ExternalResource
-        | XiaoValueTag::JsonValue => xiao_runtime_release(unsafe { value.payload.handle }),
+        | XiaoValueTag::JsonValue
+        | XiaoValueTag::Decimal
+        | XiaoValueTag::Fraction
+        | XiaoValueTag::RandomState => xiao_runtime_release(unsafe { value.payload.handle }),
         XiaoValueTag::Concurrency => {
             abi_concurrency::release_handle(unsafe { value.payload.handle }.cast())
         }
@@ -1632,7 +1671,12 @@ pub extern "C" fn xiao_runtime_weak(handle: XiaoHandle) -> XiaoWeakHandle {
         return std::ptr::null_mut();
     };
     if strong.data_owner.is_some() {
-        set_pending_runtime_error(RuntimeError::type_mismatch("可弱引用对象", "json_value"));
+        let kind = strong
+            .inners
+            .borrow()
+            .last()
+            .map_or("data", |inner| inner.type_tag().as_str());
+        set_pending_runtime_error(RuntimeError::type_mismatch("可弱引用对象", kind));
         return std::ptr::null_mut();
     }
     let Ok(inner) = strong
@@ -1762,7 +1806,10 @@ pub extern "C" fn xiao_runtime_value_copy(value: *const XiaoValue, out: *mut Xia
                 Ok(())
             }
         }
-        XiaoValueTag::JsonValue => {
+        XiaoValueTag::JsonValue
+        | XiaoValueTag::Decimal
+        | XiaoValueTag::Fraction
+        | XiaoValueTag::RandomState => {
             let handle = unsafe { value.payload.handle };
             if let Err(status) = unsafe {
                 abi_value_validation::validate_structure(value, false)
@@ -1833,8 +1880,7 @@ pub extern "C" fn xiao_runtime_value_release_strong(value: *mut XiaoValue) {
         return;
     }
     let value = unsafe { &mut *value };
-    if value.tag == XiaoValueTag::JsonValue && unsafe { strong_ref(value.payload.handle) }.is_err()
-    {
+    if value.tag.is_thread_local_data() && unsafe { strong_ref(value.payload.handle) }.is_err() {
         return;
     }
     let should_clear = match value.tag {
@@ -1848,6 +1894,9 @@ pub extern "C" fn xiao_runtime_value_release_strong(value: *mut XiaoValue) {
         | XiaoValueTag::DictColumn
         | XiaoValueTag::Set
         | XiaoValueTag::JsonValue
+        | XiaoValueTag::Decimal
+        | XiaoValueTag::Fraction
+        | XiaoValueTag::RandomState
         | XiaoValueTag::ExternalResource => {
             xiao_runtime_release(unsafe { value.payload.handle });
             true

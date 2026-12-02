@@ -13,15 +13,17 @@ pub(super) fn data_module_binding<'a>(
     modules: &[IrModule],
 ) -> Option<(&'a str, Option<&'a str>)> {
     let (identity, member) = match (&item.selected, canonical) {
-        (None, "stdlib.json" | "stdlib.toml") => {
+        (None, _) if xiao_intrinsics::value_slot_module(canonical).is_some() => {
             let (_, short) = canonical.split_once('.').unwrap();
             (
                 canonical,
                 (item.binding_module != item.module).then_some(short),
             )
         }
-        (Some(selected), "stdlib") if selected.text == "json" => ("stdlib.json", None),
-        (Some(selected), "stdlib") if selected.text == "toml" => ("stdlib.toml", None),
+        (Some(selected), "stdlib") => (
+            xiao_intrinsics::value_slot_module(&format!("stdlib.{}", selected.text))?,
+            None,
+        ),
         _ => return None,
     };
     modules

@@ -95,6 +95,9 @@ fn type_uses_runtime(ty: &IrType) -> bool {
         | IrType::Table { .. }
         | IrType::Resource { .. }
         | IrType::JsonValue
+        | IrType::Decimal
+        | IrType::Fraction
+        | IrType::RandomState
         | IrType::Variable { .. } => true,
         IrType::Function {
             parameters,

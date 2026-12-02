@@ -221,7 +221,10 @@ fn resolve_segment(
         | Type::SharedMut(_)
         | Type::LockGuard(_)
         | Type::OrdinaryHandle
-        | Type::JsonValue => Err(PathResolutionError {
+        | Type::JsonValue
+        | Type::Decimal
+        | Type::Fraction
+        | Type::RandomState => Err(PathResolutionError {
             segment,
             kind: PathResolutionErrorKind::WrongSegment,
         }),
