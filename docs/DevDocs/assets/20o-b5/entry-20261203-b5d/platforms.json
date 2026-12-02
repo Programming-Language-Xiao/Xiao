@@ -1,0 +1,1687 @@
+{
+  "schema_version": 1,
+  "stage": "B5D",
+  "expected_per_target": {
+    "precise_entries": 8,
+    "vm_executions": 8,
+    "native_executions": 16,
+    "performance_combinations": 72,
+    "independent_batches": 360
+  },
+  "targets": {
+    "x86_64-pc-windows-msvc": {
+      "name": "Windows",
+      "object_format": "coff",
+      "ci": {
+        "state": "missing",
+        "artifact_name_template": "b5d-Windows-{run_id}-{run_attempt}"
+      },
+      "local_location": "D:\\project\\Xiao\\Xiao\\target\\b5d\\windows",
+      "tutorials": {
+        "state": "passed",
+        "entries": {
+          "b5d_decimal_tutorial_vm": {
+            "state": "passed",
+            "test": "b5d_decimal_tutorial_vm",
+            "exit": 0,
+            "counts": [
+              1,
+              0,
+              0
+            ],
+            "exact_name_passes": 1
+          },
+          "b5d_decimal_tutorial_native": {
+            "state": "passed",
+            "test": "b5d_decimal_tutorial_native",
+            "exit": 0,
+            "counts": [
+              1,
+              0,
+              0
+            ],
+            "exact_name_passes": 1
+          },
+          "b5d_fractions_tutorial_vm": {
+            "state": "passed",
+            "test": "b5d_fractions_tutorial_vm",
+            "exit": 0,
+            "counts": [
+              1,
+              0,
+              0
+            ],
+            "exact_name_passes": 1
+          },
+          "b5d_fractions_tutorial_native": {
+            "state": "passed",
+            "test": "b5d_fractions_tutorial_native",
+            "exit": 0,
+            "counts": [
+              1,
+              0,
+              0
+            ],
+            "exact_name_passes": 1
+          },
+          "b5d_statistics_tutorial_vm": {
+            "state": "passed",
+            "test": "b5d_statistics_tutorial_vm",
+            "exit": 0,
+            "counts": [
+              1,
+              0,
+              0
+            ],
+            "exact_name_passes": 1
+          },
+          "b5d_statistics_tutorial_native": {
+            "state": "passed",
+            "test": "b5d_statistics_tutorial_native",
+            "exit": 0,
+            "counts": [
+              1,
+              0,
+              0
+            ],
+            "exact_name_passes": 1
+          },
+          "b5d_random_tutorial_vm": {
+            "state": "passed",
+            "test": "b5d_random_tutorial_vm",
+            "exit": 0,
+            "counts": [
+              1,
+              0,
+              0
+            ],
+            "exact_name_passes": 1
+          },
+          "b5d_random_tutorial_native": {
+            "state": "passed",
+            "test": "b5d_random_tutorial_native",
+            "exit": 0,
+            "counts": [
+              1,
+              0,
+              0
+            ],
+            "exact_name_passes": 1
+          }
+        },
+        "vm_executions": 8,
+        "native": [
+          {
+            "module": "stdlib.decimal",
+            "alias": "as-written",
+            "target": "x86_64-pc-windows-msvc",
+            "optimization": 0,
+            "object_format": "coff",
+            "verification": "complete",
+            "declared": [
+              "decimal",
+              "env",
+              "rc",
+              "value",
+              "weak"
+            ],
+            "observed": [
+              "decimal",
+              "env",
+              "rc",
+              "value",
+              "weak"
+            ],
+            "unclassified": [],
+            "generator": 30,
+            "runtime_abi": 65558,
+            "stdlib_interface": 1,
+            "capabilities": 32,
+            "binary": {
+              "bytes": 1999872,
+              "path": "D:\\project\\Xiao\\Xiao\\target\\b5d\\windows\\attempt-2\\tutorials\\decimal-native\\as-written-o0\\program.exe",
+              "sha256": "bcbe955aad8a50acc9b2da9653c9ef77ae61bd9968f5fed02cbdbdf9ff33e51c"
+            },
+            "map": {
+              "artifact_sha256": "bcbe955aad8a50acc9b2da9653c9ef77ae61bd9968f5fed02cbdbdf9ff33e51c",
+              "file": {
+                "bytes": 3392508,
+                "path": "D:\\project\\Xiao\\Xiao\\target\\b5d\\windows\\attempt-2\\tutorials\\decimal-native\\as-written-o0\\program.exe.map",
+                "sha256": "851580a75dad0547977c41220066ffa1fe916cc5f37ffbfbc71237ee24fa141e"
+              }
+            }
+          },
+          {
+            "module": "stdlib.decimal",
+            "alias": "as-written",
+            "target": "x86_64-pc-windows-msvc",
+            "optimization": 3,
+            "object_format": "coff",
+            "verification": "complete",
+            "declared": [
+              "decimal",
+              "env",
+              "rc",
+              "value",
+              "weak"
+            ],
+            "observed": [
+              "decimal",
+              "env",
+              "rc",
+              "value",
+              "weak"
+            ],
+            "unclassified": [],
+            "generator": 30,
+            "runtime_abi": 65558,
+            "stdlib_interface": 1,
+            "capabilities": 32,
+            "binary": {
+              "bytes": 1994240,
+              "path": "D:\\project\\Xiao\\Xiao\\target\\b5d\\windows\\attempt-2\\tutorials\\decimal-native\\as-written-o3\\program.exe",
+              "sha256": "ccbf21bdc430dbb3cb1ad2962537fcdeac2b61f1fa9578f8c3fe12ba4710b04a"
+            },
+            "map": {
+              "artifact_sha256": "ccbf21bdc430dbb3cb1ad2962537fcdeac2b61f1fa9578f8c3fe12ba4710b04a",
+              "file": {
+                "bytes": 3391328,
+                "path": "D:\\project\\Xiao\\Xiao\\target\\b5d\\windows\\attempt-2\\tutorials\\decimal-native\\as-written-o3\\program.exe.map",
+                "sha256": "ab9074e9bfc5536594f11d3a8a34ba601f6c8e1b4178f53984985d2b85545689"
+              }
+            }
+          },
+          {
+            "module": "stdlib.decimal",
+            "alias": "swapped",
+            "target": "x86_64-pc-windows-msvc",
+            "optimization": 0,
+            "object_format": "coff",
+            "verification": "complete",
+            "declared": [
+              "decimal",
+              "env",
+              "rc",
+              "value",
+              "weak"
+            ],
+            "observed": [
+              "decimal",
+              "env",
+              "rc",
+              "value",
+              "weak"
+            ],
+            "unclassified": [],
+            "generator": 30,
+            "runtime_abi": 65558,
+            "stdlib_interface": 1,
+            "capabilities": 32,
+            "binary": {
+              "bytes": 1999872,
+              "path": "D:\\project\\Xiao\\Xiao\\target\\b5d\\windows\\attempt-2\\tutorials\\decimal-native\\swapped-o0\\program.exe",
+              "sha256": "96db92f947dfe18193c1849a2cc9bfe73fdee94b140177cb2b16bbbc401e7f95"
+            },
+            "map": {
+              "artifact_sha256": "96db92f947dfe18193c1849a2cc9bfe73fdee94b140177cb2b16bbbc401e7f95",
+              "file": {
+                "bytes": 3392508,
+                "path": "D:\\project\\Xiao\\Xiao\\target\\b5d\\windows\\attempt-2\\tutorials\\decimal-native\\swapped-o0\\program.exe.map",
+                "sha256": "4fef8116d2753eebddf135c2ae5d4b895e7c94c921626350c4935fee2393b66e"
+              }
+            }
+          },
+          {
+            "module": "stdlib.decimal",
+            "alias": "swapped",
+            "target": "x86_64-pc-windows-msvc",
+            "optimization": 3,
+            "object_format": "coff",
+            "verification": "complete",
+            "declared": [
+              "decimal",
+              "env",
+              "rc",
+              "value",
+              "weak"
+            ],
+            "observed": [
+              "decimal",
+              "env",
+              "rc",
+              "value",
+              "weak"
+            ],
+            "unclassified": [],
+            "generator": 30,
+            "runtime_abi": 65558,
+            "stdlib_interface": 1,
+            "capabilities": 32,
+            "binary": {
+              "bytes": 1994240,
+              "path": "D:\\project\\Xiao\\Xiao\\target\\b5d\\windows\\attempt-2\\tutorials\\decimal-native\\swapped-o3\\program.exe",
+              "sha256": "c4daacf1bbaf336a4c0517c070d96a74c84921cca6d73f759e7a109d2b0e54a1"
+            },
+            "map": {
+              "artifact_sha256": "c4daacf1bbaf336a4c0517c070d96a74c84921cca6d73f759e7a109d2b0e54a1",
+              "file": {
+                "bytes": 3391363,
+                "path": "D:\\project\\Xiao\\Xiao\\target\\b5d\\windows\\attempt-2\\tutorials\\decimal-native\\swapped-o3\\program.exe.map",
+                "sha256": "a1c3c8fc182d5326a3dd83acadc78183c5d8dd6202e2c378bc90e20dc21f51c5"
+              }
+            }
+          },
+          {
+            "module": "stdlib.fractions",
+            "alias": "as-written",
+            "target": "x86_64-pc-windows-msvc",
+            "optimization": 0,
+            "object_format": "coff",
+            "verification": "complete",
+            "declared": [
+              "decimal",
+              "env",
+              "fractions",
+              "rc",
+              "value",
+              "weak"
+            ],
+            "observed": [
+              "decimal",
+              "env",
+              "fractions",
+              "rc",
+              "value",
+              "weak"
+            ],
+            "unclassified": [],
+            "generator": 30,
+            "runtime_abi": 65558,
+            "stdlib_interface": 1,
+            "capabilities": 32,
+            "binary": {
+              "bytes": 1932288,
+              "path": "D:\\project\\Xiao\\Xiao\\target\\b5d\\windows\\attempt-2\\tutorials\\fractions-native\\as-written-o0\\program.exe",
+              "sha256": "cfbd7f0b81e51e05147693a566d09544757e9f9efe04c4898182f5df9c6ac36e"
+            },
+            "map": {
+              "artifact_sha256": "cfbd7f0b81e51e05147693a566d09544757e9f9efe04c4898182f5df9c6ac36e",
+              "file": {
+                "bytes": 3323053,
+                "path": "D:\\project\\Xiao\\Xiao\\target\\b5d\\windows\\attempt-2\\tutorials\\fractions-native\\as-written-o0\\program.exe.map",
+                "sha256": "579296b292e69f1ec42b9bd2ab29173803fb2c7355189742eef77670ea58e72c"
+              }
+            }
+          },
+          {
+            "module": "stdlib.fractions",
+            "alias": "as-written",
+            "target": "x86_64-pc-windows-msvc",
+            "optimization": 3,
+            "object_format": "coff",
+            "verification": "complete",
+            "declared": [
+              "decimal",
+              "env",
+              "fractions",
+              "rc",
+              "value",
+              "weak"
+            ],
+            "observed": [
+              "decimal",
+              "env",
+              "fractions",
+              "rc",
+              "value",
+              "weak"
+            ],
+            "unclassified": [],
+            "generator": 30,
+            "runtime_abi": 65558,
+            "stdlib_interface": 1,
+            "capabilities": 32,
+            "binary": {
+              "bytes": 1927680,
+              "path": "D:\\project\\Xiao\\Xiao\\target\\b5d\\windows\\attempt-2\\tutorials\\fractions-native\\as-written-o3\\program.exe",
+              "sha256": "95fc262cd33d56ab232a6c1c6d6e46d35ead56fad75ee57474958d6a214dbfeb"
+            },
+            "map": {
+              "artifact_sha256": "95fc262cd33d56ab232a6c1c6d6e46d35ead56fad75ee57474958d6a214dbfeb",
+              "file": {
+                "bytes": 3321401,
+                "path": "D:\\project\\Xiao\\Xiao\\target\\b5d\\windows\\attempt-2\\tutorials\\fractions-native\\as-written-o3\\program.exe.map",
+                "sha256": "e7754bf4ca0d2e8dd3cc35d894cd3021a72a3046ee839cb89a6e2f38036c03d2"
+              }
+            }
+          },
+          {
+            "module": "stdlib.fractions",
+            "alias": "swapped",
+            "target": "x86_64-pc-windows-msvc",
+            "optimization": 0,
+            "object_format": "coff",
+            "verification": "complete",
+            "declared": [
+              "decimal",
+              "env",
+              "fractions",
+              "rc",
+              "value",
+              "weak"
+            ],
+            "observed": [
+              "decimal",
+              "env",
+              "fractions",
+              "rc",
+              "value",
+              "weak"
+            ],
+            "unclassified": [],
+            "generator": 30,
+            "runtime_abi": 65558,
+            "stdlib_interface": 1,
+            "capabilities": 32,
+            "binary": {
+              "bytes": 1932288,
+              "path": "D:\\project\\Xiao\\Xiao\\target\\b5d\\windows\\attempt-2\\tutorials\\fractions-native\\swapped-o0\\program.exe",
+              "sha256": "46b4fd433e99cf388c346a415893925c1ef29e5f6e4906287adbcac1011c766b"
+            },
+            "map": {
+              "artifact_sha256": "46b4fd433e99cf388c346a415893925c1ef29e5f6e4906287adbcac1011c766b",
+              "file": {
+                "bytes": 3323053,
+                "path": "D:\\project\\Xiao\\Xiao\\target\\b5d\\windows\\attempt-2\\tutorials\\fractions-native\\swapped-o0\\program.exe.map",
+                "sha256": "a6b7a1f330ddcd749f4e864eddbfa7a584c9a5a4f99cfc2e3cf964d321a1c294"
+              }
+            }
+          },
+          {
+            "module": "stdlib.fractions",
+            "alias": "swapped",
+            "target": "x86_64-pc-windows-msvc",
+            "optimization": 3,
+            "object_format": "coff",
+            "verification": "complete",
+            "declared": [
+              "decimal",
+              "env",
+              "fractions",
+              "rc",
+              "value",
+              "weak"
+            ],
+            "observed": [
+              "decimal",
+              "env",
+              "fractions",
+              "rc",
+              "value",
+              "weak"
+            ],
+            "unclassified": [],
+            "generator": 30,
+            "runtime_abi": 65558,
+            "stdlib_interface": 1,
+            "capabilities": 32,
+            "binary": {
+              "bytes": 1927680,
+              "path": "D:\\project\\Xiao\\Xiao\\target\\b5d\\windows\\attempt-2\\tutorials\\fractions-native\\swapped-o3\\program.exe",
+              "sha256": "1a67b8673343efbffc5a829fbcf494840431e86e9b9a839a4436326ed1aa8c20"
+            },
+            "map": {
+              "artifact_sha256": "1a67b8673343efbffc5a829fbcf494840431e86e9b9a839a4436326ed1aa8c20",
+              "file": {
+                "bytes": 3321426,
+                "path": "D:\\project\\Xiao\\Xiao\\target\\b5d\\windows\\attempt-2\\tutorials\\fractions-native\\swapped-o3\\program.exe.map",
+                "sha256": "21a50cd5a30d50e157cbddf5353b3df750cfc7da15e023bf52a71c27553ad039"
+              }
+            }
+          },
+          {
+            "module": "stdlib.statistics",
+            "alias": "as-written",
+            "target": "x86_64-pc-windows-msvc",
+            "optimization": 0,
+            "object_format": "coff",
+            "verification": "complete",
+            "declared": [
+              "containers",
+              "env",
+              "rc",
+              "statistics",
+              "value",
+              "weak"
+            ],
+            "observed": [
+              "containers",
+              "env",
+              "rc",
+              "statistics",
+              "value",
+              "weak"
+            ],
+            "unclassified": [],
+            "generator": 30,
+            "runtime_abi": 65558,
+            "stdlib_interface": 1,
+            "capabilities": 32,
+            "binary": {
+              "bytes": 1840640,
+              "path": "D:\\project\\Xiao\\Xiao\\target\\b5d\\windows\\attempt-2\\tutorials\\statistics-native\\as-written-o0\\program.exe",
+              "sha256": "aa4f5c1656f65864c4dfa961cfc860c5472c5b6e1d02cd2f8a5823e191684ac9"
+            },
+            "map": {
+              "artifact_sha256": "aa4f5c1656f65864c4dfa961cfc860c5472c5b6e1d02cd2f8a5823e191684ac9",
+              "file": {
+                "bytes": 3235345,
+                "path": "D:\\project\\Xiao\\Xiao\\target\\b5d\\windows\\attempt-2\\tutorials\\statistics-native\\as-written-o0\\program.exe.map",
+                "sha256": "93085e10b955c19a1950809891f1270979468c97ac70729248d4c1e9b3c69e0e"
+              }
+            }
+          },
+          {
+            "module": "stdlib.statistics",
+            "alias": "as-written",
+            "target": "x86_64-pc-windows-msvc",
+            "optimization": 3,
+            "object_format": "coff",
+            "verification": "complete",
+            "declared": [
+              "containers",
+              "env",
+              "rc",
+              "statistics",
+              "value",
+              "weak"
+            ],
+            "observed": [
+              "containers",
+              "env",
+              "rc",
+              "statistics",
+              "value",
+              "weak"
+            ],
+            "unclassified": [],
+            "generator": 30,
+            "runtime_abi": 65558,
+            "stdlib_interface": 1,
+            "capabilities": 32,
+            "binary": {
+              "bytes": 1837568,
+              "path": "D:\\project\\Xiao\\Xiao\\target\\b5d\\windows\\attempt-2\\tutorials\\statistics-native\\as-written-o3\\program.exe",
+              "sha256": "b27a8c0fafac7483125c0273ed78bfa25c7cd35648d44af08dea8e58483c2241"
+            },
+            "map": {
+              "artifact_sha256": "b27a8c0fafac7483125c0273ed78bfa25c7cd35648d44af08dea8e58483c2241",
+              "file": {
+                "bytes": 3234637,
+                "path": "D:\\project\\Xiao\\Xiao\\target\\b5d\\windows\\attempt-2\\tutorials\\statistics-native\\as-written-o3\\program.exe.map",
+                "sha256": "cb69b619ba9dc19d8101d0d45c6a84c08a9894dba9c3bc3a8dd5eb22c6f84941"
+              }
+            }
+          },
+          {
+            "module": "stdlib.statistics",
+            "alias": "swapped",
+            "target": "x86_64-pc-windows-msvc",
+            "optimization": 0,
+            "object_format": "coff",
+            "verification": "complete",
+            "declared": [
+              "containers",
+              "env",
+              "rc",
+              "statistics",
+              "value",
+              "weak"
+            ],
+            "observed": [
+              "containers",
+              "env",
+              "rc",
+              "statistics",
+              "value",
+              "weak"
+            ],
+            "unclassified": [],
+            "generator": 30,
+            "runtime_abi": 65558,
+            "stdlib_interface": 1,
+            "capabilities": 32,
+            "binary": {
+              "bytes": 1840640,
+              "path": "D:\\project\\Xiao\\Xiao\\target\\b5d\\windows\\attempt-2\\tutorials\\statistics-native\\swapped-o0\\program.exe",
+              "sha256": "f09842b43e35a3e02af27e7be2299bed43e6e7f0a9d131a71f5b2c7282032597"
+            },
+            "map": {
+              "artifact_sha256": "f09842b43e35a3e02af27e7be2299bed43e6e7f0a9d131a71f5b2c7282032597",
+              "file": {
+                "bytes": 3235345,
+                "path": "D:\\project\\Xiao\\Xiao\\target\\b5d\\windows\\attempt-2\\tutorials\\statistics-native\\swapped-o0\\program.exe.map",
+                "sha256": "e1d2f7bed77c8aa1b294643e894fc076aa6b044c52e5a654aa4194e0781a71cd"
+              }
+            }
+          },
+          {
+            "module": "stdlib.statistics",
+            "alias": "swapped",
+            "target": "x86_64-pc-windows-msvc",
+            "optimization": 3,
+            "object_format": "coff",
+            "verification": "complete",
+            "declared": [
+              "containers",
+              "env",
+              "rc",
+              "statistics",
+              "value",
+              "weak"
+            ],
+            "observed": [
+              "containers",
+              "env",
+              "rc",
+              "statistics",
+              "value",
+              "weak"
+            ],
+            "unclassified": [],
+            "generator": 30,
+            "runtime_abi": 65558,
+            "stdlib_interface": 1,
+            "capabilities": 32,
+            "binary": {
+              "bytes": 1837568,
+              "path": "D:\\project\\Xiao\\Xiao\\target\\b5d\\windows\\attempt-2\\tutorials\\statistics-native\\swapped-o3\\program.exe",
+              "sha256": "259759e2f0ed61deac2fae2dab81ea1bb27c17daf8cbc349f5125bfc37348b90"
+            },
+            "map": {
+              "artifact_sha256": "259759e2f0ed61deac2fae2dab81ea1bb27c17daf8cbc349f5125bfc37348b90",
+              "file": {
+                "bytes": 3234660,
+                "path": "D:\\project\\Xiao\\Xiao\\target\\b5d\\windows\\attempt-2\\tutorials\\statistics-native\\swapped-o3\\program.exe.map",
+                "sha256": "b7122105d9600a3b0ba6d8ea6741db2049c411154d251cb172ffaecf292398a2"
+              }
+            }
+          },
+          {
+            "module": "stdlib.random",
+            "alias": "as-written",
+            "target": "x86_64-pc-windows-msvc",
+            "optimization": 0,
+            "object_format": "coff",
+            "verification": "complete",
+            "declared": [
+              "env",
+              "random",
+              "rc",
+              "value",
+              "weak"
+            ],
+            "observed": [
+              "env",
+              "random",
+              "rc",
+              "value",
+              "weak"
+            ],
+            "unclassified": [],
+            "generator": 30,
+            "runtime_abi": 65558,
+            "stdlib_interface": 1,
+            "capabilities": 32,
+            "binary": {
+              "bytes": 1985536,
+              "path": "D:\\project\\Xiao\\Xiao\\target\\b5d\\windows\\attempt-2\\tutorials\\random-native\\as-written-o0\\program.exe",
+              "sha256": "c42c9a7c6f3b586332f33204ef9d97809c6fa4b3bb9ad54f239d732733de4265"
+            },
+            "map": {
+              "artifact_sha256": "c42c9a7c6f3b586332f33204ef9d97809c6fa4b3bb9ad54f239d732733de4265",
+              "file": {
+                "bytes": 3424845,
+                "path": "D:\\project\\Xiao\\Xiao\\target\\b5d\\windows\\attempt-2\\tutorials\\random-native\\as-written-o0\\program.exe.map",
+                "sha256": "2d3bebaef1520c6996c956ee04c699cfd0c2414cacc1464b74ec844a9f5afb7b"
+              }
+            }
+          },
+          {
+            "module": "stdlib.random",
+            "alias": "as-written",
+            "target": "x86_64-pc-windows-msvc",
+            "optimization": 3,
+            "object_format": "coff",
+            "verification": "complete",
+            "declared": [
+              "env",
+              "random",
+              "rc",
+              "value",
+              "weak"
+            ],
+            "observed": [
+              "env",
+              "random",
+              "rc",
+              "value",
+              "weak"
+            ],
+            "unclassified": [],
+            "generator": 30,
+            "runtime_abi": 65558,
+            "stdlib_interface": 1,
+            "capabilities": 32,
+            "binary": {
+              "bytes": 1982976,
+              "path": "D:\\project\\Xiao\\Xiao\\target\\b5d\\windows\\attempt-2\\tutorials\\random-native\\as-written-o3\\program.exe",
+              "sha256": "6676a5e90e58d92c677788d18c06de0005283438775699538b553791aa69ac1f"
+            },
+            "map": {
+              "artifact_sha256": "6676a5e90e58d92c677788d18c06de0005283438775699538b553791aa69ac1f",
+              "file": {
+                "bytes": 3424255,
+                "path": "D:\\project\\Xiao\\Xiao\\target\\b5d\\windows\\attempt-2\\tutorials\\random-native\\as-written-o3\\program.exe.map",
+                "sha256": "84479f03f2dec01989641c4f94ae90b140ccf40706627604d81c843c2e6d961f"
+              }
+            }
+          },
+          {
+            "module": "stdlib.random",
+            "alias": "swapped",
+            "target": "x86_64-pc-windows-msvc",
+            "optimization": 0,
+            "object_format": "coff",
+            "verification": "complete",
+            "declared": [
+              "env",
+              "random",
+              "rc",
+              "value",
+              "weak"
+            ],
+            "observed": [
+              "env",
+              "random",
+              "rc",
+              "value",
+              "weak"
+            ],
+            "unclassified": [],
+            "generator": 30,
+            "runtime_abi": 65558,
+            "stdlib_interface": 1,
+            "capabilities": 32,
+            "binary": {
+              "bytes": 1985536,
+              "path": "D:\\project\\Xiao\\Xiao\\target\\b5d\\windows\\attempt-2\\tutorials\\random-native\\swapped-o0\\program.exe",
+              "sha256": "7d015b2bdd06db2bb6bfefdf724881b4306c1df1c7ecbcac15244c3506f84cd8"
+            },
+            "map": {
+              "artifact_sha256": "7d015b2bdd06db2bb6bfefdf724881b4306c1df1c7ecbcac15244c3506f84cd8",
+              "file": {
+                "bytes": 3424845,
+                "path": "D:\\project\\Xiao\\Xiao\\target\\b5d\\windows\\attempt-2\\tutorials\\random-native\\swapped-o0\\program.exe.map",
+                "sha256": "fc9fe2d7921df665736dc12f0d5d8d5195165fa0228b3c1ace7f8717c52a8bc0"
+              }
+            }
+          },
+          {
+            "module": "stdlib.random",
+            "alias": "swapped",
+            "target": "x86_64-pc-windows-msvc",
+            "optimization": 3,
+            "object_format": "coff",
+            "verification": "complete",
+            "declared": [
+              "env",
+              "random",
+              "rc",
+              "value",
+              "weak"
+            ],
+            "observed": [
+              "env",
+              "random",
+              "rc",
+              "value",
+              "weak"
+            ],
+            "unclassified": [],
+            "generator": 30,
+            "runtime_abi": 65558,
+            "stdlib_interface": 1,
+            "capabilities": 32,
+            "binary": {
+              "bytes": 1982976,
+              "path": "D:\\project\\Xiao\\Xiao\\target\\b5d\\windows\\attempt-2\\tutorials\\random-native\\swapped-o3\\program.exe",
+              "sha256": "d637ed982f68cc47ae2aaab81c1c26eb353c84475a6ec70924ddc485a58971be"
+            },
+            "map": {
+              "artifact_sha256": "d637ed982f68cc47ae2aaab81c1c26eb353c84475a6ec70924ddc485a58971be",
+              "file": {
+                "bytes": 3424278,
+                "path": "D:\\project\\Xiao\\Xiao\\target\\b5d\\windows\\attempt-2\\tutorials\\random-native\\swapped-o3\\program.exe.map",
+                "sha256": "bbee59ea429ef5f9097aa15079380351367feef7c4b6492448ead4919f946cf2"
+              }
+            }
+          }
+        ],
+        "attempt": "attempt-2"
+      },
+      "performance": {
+        "state": "passed",
+        "sample_exit": 0,
+        "audit_exit": 0,
+        "protocol": {
+          "calibration_target_seconds": 0.1,
+          "calls_per_workload": {
+            "decimal": {
+              "above-limit": 16,
+              "align": 32,
+              "carry": 32
+            },
+            "fractions": {
+              "above-limit": 16,
+              "gcd-coprime": 8,
+              "gcd-shared": 32
+            },
+            "random": {
+              "replay": 1
+            },
+            "statistics": {
+              "above-limit": 4096,
+              "median": 8,
+              "stddev-wide": 4
+            }
+          },
+          "data_memory_limit_bytes": {
+            "decimal": 201326592,
+            "fractions": 201326592,
+            "random": 201326592,
+            "statistics": 201326592
+          },
+          "doubling_ratio_rule": "smallest-adjacent-pair",
+          "independent_processes_per_group": 5,
+          "maximum_doubling_ratio": 3,
+          "maximum_repeat_growth": 16,
+          "maximum_repeats": 16777216,
+          "memory_limit_bytes": 67108864,
+          "minimum_seconds": 0.05,
+          "seconds_limits": {
+            "native-o0": 2,
+            "native-o3": 2,
+            "vm": 10
+          },
+          "warmup": 1
+        },
+        "same_source_before_after": true,
+        "report": {
+          "path": "Windows/attempt-2/performance/performance.json",
+          "sha256": "4d4cf6072d676201a0919573d92411be9a3f67c83df24e9bdf3ad69eb9eb1048",
+          "bytes": 601510
+        },
+        "groups_passed": 72,
+        "groups_total": 72,
+        "batches": 360,
+        "modules": {
+          "decimal": {
+            "groups": {
+              "passed": 21
+            },
+            "batches": 105,
+            "worst_median_ms": {
+              "native-o0": 4.3032625,
+              "native-o3": 3.92956875,
+              "vm": 7.0645999999999995
+            },
+            "peak_increment_bytes": 9138176,
+            "highest_measured_ratio": 2.5474161294201436,
+            "highest_judged_ratio": 2.511679429122411
+          },
+          "fractions": {
+            "groups": {
+              "passed": 21
+            },
+            "batches": 105,
+            "worst_median_ms": {
+              "native-o0": 15.386814285714285,
+              "native-o3": 15.369157142857143,
+              "vm": 15.4427
+            },
+            "peak_increment_bytes": 9080832,
+            "highest_measured_ratio": 3.1040734088258035,
+            "highest_judged_ratio": 2.6975014348574704
+          },
+          "random": {
+            "groups": {
+              "passed": 9
+            },
+            "batches": 45,
+            "worst_median_ms": {
+              "native-o0": 178.8909,
+              "native-o3": 173.4281,
+              "vm": 6212.984600000001
+            },
+            "peak_increment_bytes": 9433088,
+            "highest_measured_ratio": 2.557929431141913,
+            "highest_judged_ratio": 2.557929431141913
+          },
+          "statistics": {
+            "groups": {
+              "passed": 21
+            },
+            "batches": 105,
+            "worst_median_ms": {
+              "native-o0": 68.2791,
+              "native-o3": 67.2734,
+              "vm": 523.5264
+            },
+            "peak_increment_bytes": 12939264,
+            "highest_measured_ratio": 2.317666697423939,
+            "highest_judged_ratio": 2.317666697423939
+          }
+        },
+        "failed": []
+      },
+      "host_probe": {
+        "state": "passed",
+        "exit": 0,
+        "matched_frozen": true,
+        "release_configurations": 2,
+        "semantic_rows_per_configuration": 108
+      }
+    },
+    "x86_64-unknown-linux-gnu": {
+      "name": "Linux",
+      "object_format": "elf",
+      "ci": {
+        "state": "missing",
+        "artifact_name_template": "b5d-Linux-{run_id}-{run_attempt}"
+      },
+      "local_location": "\\\\wsl.localhost\\Ubuntu-26.04\\home\\xiaoczx\\.b5d-20261203",
+      "tutorials": {
+        "state": "passed",
+        "entries": {
+          "b5d_decimal_tutorial_vm": {
+            "state": "passed",
+            "test": "b5d_decimal_tutorial_vm",
+            "exit": 0,
+            "counts": [
+              1,
+              0,
+              0
+            ],
+            "exact_name_passes": 1
+          },
+          "b5d_decimal_tutorial_native": {
+            "state": "passed",
+            "test": "b5d_decimal_tutorial_native",
+            "exit": 0,
+            "counts": [
+              1,
+              0,
+              0
+            ],
+            "exact_name_passes": 1
+          },
+          "b5d_fractions_tutorial_vm": {
+            "state": "passed",
+            "test": "b5d_fractions_tutorial_vm",
+            "exit": 0,
+            "counts": [
+              1,
+              0,
+              0
+            ],
+            "exact_name_passes": 1
+          },
+          "b5d_fractions_tutorial_native": {
+            "state": "passed",
+            "test": "b5d_fractions_tutorial_native",
+            "exit": 0,
+            "counts": [
+              1,
+              0,
+              0
+            ],
+            "exact_name_passes": 1
+          },
+          "b5d_statistics_tutorial_vm": {
+            "state": "passed",
+            "test": "b5d_statistics_tutorial_vm",
+            "exit": 0,
+            "counts": [
+              1,
+              0,
+              0
+            ],
+            "exact_name_passes": 1
+          },
+          "b5d_statistics_tutorial_native": {
+            "state": "passed",
+            "test": "b5d_statistics_tutorial_native",
+            "exit": 0,
+            "counts": [
+              1,
+              0,
+              0
+            ],
+            "exact_name_passes": 1
+          },
+          "b5d_random_tutorial_vm": {
+            "state": "passed",
+            "test": "b5d_random_tutorial_vm",
+            "exit": 0,
+            "counts": [
+              1,
+              0,
+              0
+            ],
+            "exact_name_passes": 1
+          },
+          "b5d_random_tutorial_native": {
+            "state": "passed",
+            "test": "b5d_random_tutorial_native",
+            "exit": 0,
+            "counts": [
+              1,
+              0,
+              0
+            ],
+            "exact_name_passes": 1
+          }
+        },
+        "vm_executions": 8,
+        "native": [
+          {
+            "module": "stdlib.decimal",
+            "alias": "as-written",
+            "target": "x86_64-unknown-linux-gnu",
+            "optimization": 0,
+            "object_format": "elf",
+            "verification": "complete",
+            "declared": [
+              "decimal",
+              "env",
+              "rc",
+              "value",
+              "weak"
+            ],
+            "observed": [
+              "decimal",
+              "env",
+              "rc",
+              "value",
+              "weak"
+            ],
+            "unclassified": [],
+            "generator": 30,
+            "runtime_abi": 65558,
+            "stdlib_interface": 1,
+            "capabilities": 32,
+            "binary": {
+              "bytes": 6401736,
+              "path": "/home/xiaoczx/.b5d-20261203/attempt-2/tutorials/decimal-native/as-written-o0/program",
+              "sha256": "906fd72602496b9beb546881b48ffecb8ee82099b52922571643664b9a29f96c"
+            },
+            "map": null
+          },
+          {
+            "module": "stdlib.decimal",
+            "alias": "as-written",
+            "target": "x86_64-unknown-linux-gnu",
+            "optimization": 3,
+            "object_format": "elf",
+            "verification": "complete",
+            "declared": [
+              "decimal",
+              "env",
+              "rc",
+              "value",
+              "weak"
+            ],
+            "observed": [
+              "decimal",
+              "env",
+              "rc",
+              "value",
+              "weak"
+            ],
+            "unclassified": [],
+            "generator": 30,
+            "runtime_abi": 65558,
+            "stdlib_interface": 1,
+            "capabilities": 32,
+            "binary": {
+              "bytes": 6397640,
+              "path": "/home/xiaoczx/.b5d-20261203/attempt-2/tutorials/decimal-native/as-written-o3/program",
+              "sha256": "54810057431aa42b360f97d3117fed6d29a695b606d568970280ef5f66b9523e"
+            },
+            "map": null
+          },
+          {
+            "module": "stdlib.decimal",
+            "alias": "swapped",
+            "target": "x86_64-unknown-linux-gnu",
+            "optimization": 0,
+            "object_format": "elf",
+            "verification": "complete",
+            "declared": [
+              "decimal",
+              "env",
+              "rc",
+              "value",
+              "weak"
+            ],
+            "observed": [
+              "decimal",
+              "env",
+              "rc",
+              "value",
+              "weak"
+            ],
+            "unclassified": [],
+            "generator": 30,
+            "runtime_abi": 65558,
+            "stdlib_interface": 1,
+            "capabilities": 32,
+            "binary": {
+              "bytes": 6401736,
+              "path": "/home/xiaoczx/.b5d-20261203/attempt-2/tutorials/decimal-native/swapped-o0/program",
+              "sha256": "cacaffcbc203c3bb5140f5f63a7d5faf13ab90a2468f618172828d13d444862d"
+            },
+            "map": null
+          },
+          {
+            "module": "stdlib.decimal",
+            "alias": "swapped",
+            "target": "x86_64-unknown-linux-gnu",
+            "optimization": 3,
+            "object_format": "elf",
+            "verification": "complete",
+            "declared": [
+              "decimal",
+              "env",
+              "rc",
+              "value",
+              "weak"
+            ],
+            "observed": [
+              "decimal",
+              "env",
+              "rc",
+              "value",
+              "weak"
+            ],
+            "unclassified": [],
+            "generator": 30,
+            "runtime_abi": 65558,
+            "stdlib_interface": 1,
+            "capabilities": 32,
+            "binary": {
+              "bytes": 6397640,
+              "path": "/home/xiaoczx/.b5d-20261203/attempt-2/tutorials/decimal-native/swapped-o3/program",
+              "sha256": "41c4d9e634390686ad4f8a0d4dfe84a05e39d45fd1e6d738a579e09d0f30735a"
+            },
+            "map": null
+          },
+          {
+            "module": "stdlib.fractions",
+            "alias": "as-written",
+            "target": "x86_64-unknown-linux-gnu",
+            "optimization": 0,
+            "object_format": "elf",
+            "verification": "complete",
+            "declared": [
+              "decimal",
+              "env",
+              "fractions",
+              "rc",
+              "value",
+              "weak"
+            ],
+            "observed": [
+              "decimal",
+              "env",
+              "fractions",
+              "rc",
+              "value",
+              "weak"
+            ],
+            "unclassified": [],
+            "generator": 30,
+            "runtime_abi": 65558,
+            "stdlib_interface": 1,
+            "capabilities": 32,
+            "binary": {
+              "bytes": 6327176,
+              "path": "/home/xiaoczx/.b5d-20261203/attempt-2/tutorials/fractions-native/as-written-o0/program",
+              "sha256": "b19f0a5b813ed53f8571cb4f88dd579f0c4a45e3805bf617975ff195a02f5465"
+            },
+            "map": null
+          },
+          {
+            "module": "stdlib.fractions",
+            "alias": "as-written",
+            "target": "x86_64-unknown-linux-gnu",
+            "optimization": 3,
+            "object_format": "elf",
+            "verification": "complete",
+            "declared": [
+              "decimal",
+              "env",
+              "fractions",
+              "rc",
+              "value",
+              "weak"
+            ],
+            "observed": [
+              "decimal",
+              "env",
+              "fractions",
+              "rc",
+              "value",
+              "weak"
+            ],
+            "unclassified": [],
+            "generator": 30,
+            "runtime_abi": 65558,
+            "stdlib_interface": 1,
+            "capabilities": 32,
+            "binary": {
+              "bytes": 6323080,
+              "path": "/home/xiaoczx/.b5d-20261203/attempt-2/tutorials/fractions-native/as-written-o3/program",
+              "sha256": "ec36038406c3e1ff1f3b472c2f3a448c205eed83db5c44e4bdc55020b0ef4057"
+            },
+            "map": null
+          },
+          {
+            "module": "stdlib.fractions",
+            "alias": "swapped",
+            "target": "x86_64-unknown-linux-gnu",
+            "optimization": 0,
+            "object_format": "elf",
+            "verification": "complete",
+            "declared": [
+              "decimal",
+              "env",
+              "fractions",
+              "rc",
+              "value",
+              "weak"
+            ],
+            "observed": [
+              "decimal",
+              "env",
+              "fractions",
+              "rc",
+              "value",
+              "weak"
+            ],
+            "unclassified": [],
+            "generator": 30,
+            "runtime_abi": 65558,
+            "stdlib_interface": 1,
+            "capabilities": 32,
+            "binary": {
+              "bytes": 6327176,
+              "path": "/home/xiaoczx/.b5d-20261203/attempt-2/tutorials/fractions-native/swapped-o0/program",
+              "sha256": "c688f1f0b849cc7a3ef6f84595c2c3ae3ac5dcdcbae5c7873a2796994bce6580"
+            },
+            "map": null
+          },
+          {
+            "module": "stdlib.fractions",
+            "alias": "swapped",
+            "target": "x86_64-unknown-linux-gnu",
+            "optimization": 3,
+            "object_format": "elf",
+            "verification": "complete",
+            "declared": [
+              "decimal",
+              "env",
+              "fractions",
+              "rc",
+              "value",
+              "weak"
+            ],
+            "observed": [
+              "decimal",
+              "env",
+              "fractions",
+              "rc",
+              "value",
+              "weak"
+            ],
+            "unclassified": [],
+            "generator": 30,
+            "runtime_abi": 65558,
+            "stdlib_interface": 1,
+            "capabilities": 32,
+            "binary": {
+              "bytes": 6323080,
+              "path": "/home/xiaoczx/.b5d-20261203/attempt-2/tutorials/fractions-native/swapped-o3/program",
+              "sha256": "3834a6788129c8da325a6f812fbcae92bb224443ca2085ac08f76f3d0a2e17a6"
+            },
+            "map": null
+          },
+          {
+            "module": "stdlib.statistics",
+            "alias": "as-written",
+            "target": "x86_64-unknown-linux-gnu",
+            "optimization": 0,
+            "object_format": "elf",
+            "verification": "complete",
+            "declared": [
+              "containers",
+              "env",
+              "rc",
+              "statistics",
+              "value",
+              "weak"
+            ],
+            "observed": [
+              "containers",
+              "env",
+              "rc",
+              "statistics",
+              "value",
+              "weak"
+            ],
+            "unclassified": [],
+            "generator": 30,
+            "runtime_abi": 65558,
+            "stdlib_interface": 1,
+            "capabilities": 32,
+            "binary": {
+              "bytes": 6231360,
+              "path": "/home/xiaoczx/.b5d-20261203/attempt-2/tutorials/statistics-native/as-written-o0/program",
+              "sha256": "b2c7e53f2f030abcc77bad48674634366f9dca32449fd58bd18e2a14859a20a9"
+            },
+            "map": null
+          },
+          {
+            "module": "stdlib.statistics",
+            "alias": "as-written",
+            "target": "x86_64-unknown-linux-gnu",
+            "optimization": 3,
+            "object_format": "elf",
+            "verification": "complete",
+            "declared": [
+              "containers",
+              "env",
+              "rc",
+              "statistics",
+              "value",
+              "weak"
+            ],
+            "observed": [
+              "containers",
+              "env",
+              "rc",
+              "statistics",
+              "value",
+              "weak"
+            ],
+            "unclassified": [],
+            "generator": 30,
+            "runtime_abi": 65558,
+            "stdlib_interface": 1,
+            "capabilities": 32,
+            "binary": {
+              "bytes": 6231360,
+              "path": "/home/xiaoczx/.b5d-20261203/attempt-2/tutorials/statistics-native/as-written-o3/program",
+              "sha256": "590a5d560b7ad3c8c5870ce01e2c669839ae6682736b9d3f5acb2c9ec47b9fa5"
+            },
+            "map": null
+          },
+          {
+            "module": "stdlib.statistics",
+            "alias": "swapped",
+            "target": "x86_64-unknown-linux-gnu",
+            "optimization": 0,
+            "object_format": "elf",
+            "verification": "complete",
+            "declared": [
+              "containers",
+              "env",
+              "rc",
+              "statistics",
+              "value",
+              "weak"
+            ],
+            "observed": [
+              "containers",
+              "env",
+              "rc",
+              "statistics",
+              "value",
+              "weak"
+            ],
+            "unclassified": [],
+            "generator": 30,
+            "runtime_abi": 65558,
+            "stdlib_interface": 1,
+            "capabilities": 32,
+            "binary": {
+              "bytes": 6231360,
+              "path": "/home/xiaoczx/.b5d-20261203/attempt-2/tutorials/statistics-native/swapped-o0/program",
+              "sha256": "b37030d47d78c6639694240e57442557d1a01d49797b719f6448fd97a0964fe5"
+            },
+            "map": null
+          },
+          {
+            "module": "stdlib.statistics",
+            "alias": "swapped",
+            "target": "x86_64-unknown-linux-gnu",
+            "optimization": 3,
+            "object_format": "elf",
+            "verification": "complete",
+            "declared": [
+              "containers",
+              "env",
+              "rc",
+              "statistics",
+              "value",
+              "weak"
+            ],
+            "observed": [
+              "containers",
+              "env",
+              "rc",
+              "statistics",
+              "value",
+              "weak"
+            ],
+            "unclassified": [],
+            "generator": 30,
+            "runtime_abi": 65558,
+            "stdlib_interface": 1,
+            "capabilities": 32,
+            "binary": {
+              "bytes": 6231360,
+              "path": "/home/xiaoczx/.b5d-20261203/attempt-2/tutorials/statistics-native/swapped-o3/program",
+              "sha256": "caf859b3a5a74e30895735dad7d60266db0d9ad3c45077a81a1e4b4636dbb1b3"
+            },
+            "map": null
+          },
+          {
+            "module": "stdlib.random",
+            "alias": "as-written",
+            "target": "x86_64-unknown-linux-gnu",
+            "optimization": 0,
+            "object_format": "elf",
+            "verification": "complete",
+            "declared": [
+              "env",
+              "random",
+              "rc",
+              "value",
+              "weak"
+            ],
+            "observed": [
+              "env",
+              "random",
+              "rc",
+              "value",
+              "weak"
+            ],
+            "unclassified": [],
+            "generator": 30,
+            "runtime_abi": 65558,
+            "stdlib_interface": 1,
+            "capabilities": 32,
+            "binary": {
+              "bytes": 6376448,
+              "path": "/home/xiaoczx/.b5d-20261203/attempt-2/tutorials/random-native/as-written-o0/program",
+              "sha256": "80591dc3a656974bc091ad09155071528cd4b0805e331fd056591e2f6e883a90"
+            },
+            "map": null
+          },
+          {
+            "module": "stdlib.random",
+            "alias": "as-written",
+            "target": "x86_64-unknown-linux-gnu",
+            "optimization": 3,
+            "object_format": "elf",
+            "verification": "complete",
+            "declared": [
+              "env",
+              "random",
+              "rc",
+              "value",
+              "weak"
+            ],
+            "observed": [
+              "env",
+              "random",
+              "rc",
+              "value",
+              "weak"
+            ],
+            "unclassified": [],
+            "generator": 30,
+            "runtime_abi": 65558,
+            "stdlib_interface": 1,
+            "capabilities": 32,
+            "binary": {
+              "bytes": 6376448,
+              "path": "/home/xiaoczx/.b5d-20261203/attempt-2/tutorials/random-native/as-written-o3/program",
+              "sha256": "678697660b19060775b06911b0a3275165a8f98d79402c54390902a94ffda310"
+            },
+            "map": null
+          },
+          {
+            "module": "stdlib.random",
+            "alias": "swapped",
+            "target": "x86_64-unknown-linux-gnu",
+            "optimization": 0,
+            "object_format": "elf",
+            "verification": "complete",
+            "declared": [
+              "env",
+              "random",
+              "rc",
+              "value",
+              "weak"
+            ],
+            "observed": [
+              "env",
+              "random",
+              "rc",
+              "value",
+              "weak"
+            ],
+            "unclassified": [],
+            "generator": 30,
+            "runtime_abi": 65558,
+            "stdlib_interface": 1,
+            "capabilities": 32,
+            "binary": {
+              "bytes": 6376448,
+              "path": "/home/xiaoczx/.b5d-20261203/attempt-2/tutorials/random-native/swapped-o0/program",
+              "sha256": "c2e4071354b651f3e927a8e0ff7465820eef587f0e14b931f480b1bb45b8cfdf"
+            },
+            "map": null
+          },
+          {
+            "module": "stdlib.random",
+            "alias": "swapped",
+            "target": "x86_64-unknown-linux-gnu",
+            "optimization": 3,
+            "object_format": "elf",
+            "verification": "complete",
+            "declared": [
+              "env",
+              "random",
+              "rc",
+              "value",
+              "weak"
+            ],
+            "observed": [
+              "env",
+              "random",
+              "rc",
+              "value",
+              "weak"
+            ],
+            "unclassified": [],
+            "generator": 30,
+            "runtime_abi": 65558,
+            "stdlib_interface": 1,
+            "capabilities": 32,
+            "binary": {
+              "bytes": 6376448,
+              "path": "/home/xiaoczx/.b5d-20261203/attempt-2/tutorials/random-native/swapped-o3/program",
+              "sha256": "ac9178ef33f69f524ee5bf870dd6419c9237b96d3bc04095bd7778aeccc71e83"
+            },
+            "map": null
+          }
+        ],
+        "attempt": "attempt-2"
+      },
+      "performance": {
+        "state": "passed",
+        "sample_exit": 0,
+        "audit_exit": 0,
+        "protocol": {
+          "calibration_target_seconds": 0.1,
+          "calls_per_workload": {
+            "decimal": {
+              "above-limit": 16,
+              "align": 32,
+              "carry": 32
+            },
+            "fractions": {
+              "above-limit": 16,
+              "gcd-coprime": 8,
+              "gcd-shared": 32
+            },
+            "random": {
+              "replay": 1
+            },
+            "statistics": {
+              "above-limit": 4096,
+              "median": 8,
+              "stddev-wide": 4
+            }
+          },
+          "data_memory_limit_bytes": {
+            "decimal": 201326592,
+            "fractions": 201326592,
+            "random": 201326592,
+            "statistics": 201326592
+          },
+          "doubling_ratio_rule": "smallest-adjacent-pair",
+          "independent_processes_per_group": 5,
+          "maximum_doubling_ratio": 3,
+          "maximum_repeat_growth": 16,
+          "maximum_repeats": 16777216,
+          "memory_limit_bytes": 67108864,
+          "minimum_seconds": 0.05,
+          "seconds_limits": {
+            "native-o0": 2,
+            "native-o3": 2,
+            "vm": 10
+          },
+          "warmup": 1
+        },
+        "same_source_before_after": true,
+        "report": {
+          "path": "Linux/attempt-2/performance/performance.json",
+          "sha256": "36ddd2d3c25a0a0bf16c6808ebc79a36ef58cf9cc581bc7645ccfbe5220d035f",
+          "bytes": 587789
+        },
+        "groups_passed": 72,
+        "groups_total": 72,
+        "batches": 360,
+        "modules": {
+          "decimal": {
+            "groups": {
+              "passed": 21
+            },
+            "batches": 105,
+            "worst_median_ms": {
+              "native-o0": 3.8549119999999997,
+              "native-o3": 3.75118021875,
+              "vm": 6.451602875
+            },
+            "peak_increment_bytes": 4501504,
+            "highest_measured_ratio": 2.620043118627326,
+            "highest_judged_ratio": 2.4371195159093104
+          },
+          "fractions": {
+            "groups": {
+              "passed": 21
+            },
+            "batches": 105,
+            "worst_median_ms": {
+              "native-o0": 15.778889428571429,
+              "native-o3": 16.09824928571429,
+              "vm": 16.709016166666668
+            },
+            "peak_increment_bytes": 4415488,
+            "highest_measured_ratio": 3.1356292028269213,
+            "highest_judged_ratio": 2.810790741807617
+          },
+          "random": {
+            "groups": {
+              "passed": 9
+            },
+            "batches": 45,
+            "worst_median_ms": {
+              "native-o0": 153.509241,
+              "native-o3": 142.11804,
+              "vm": 2914.125021
+            },
+            "peak_increment_bytes": 4423680,
+            "highest_measured_ratio": 2.0382331056580334,
+            "highest_judged_ratio": 2.0217113655447503
+          },
+          "statistics": {
+            "groups": {
+              "passed": 21
+            },
+            "batches": 105,
+            "worst_median_ms": {
+              "native-o0": 48.63419533333333,
+              "native-o3": 49.010194,
+              "vm": 441.013309
+            },
+            "peak_increment_bytes": 11862016,
+            "highest_measured_ratio": 2.225437061455392,
+            "highest_judged_ratio": 2.225437061455392
+          }
+        },
+        "failed": []
+      },
+      "host_probe": {
+        "state": "passed",
+        "exit": 0,
+        "matched_frozen": true,
+        "release_configurations": 2,
+        "semantic_rows_per_configuration": 108
+      }
+    },
+    "aarch64-apple-darwin": {
+      "name": "macOS",
+      "object_format": "macho",
+      "ci": {
+        "state": "missing",
+        "artifact_name_template": "b5d-macOS-{run_id}-{run_attempt}"
+      },
+      "tutorials": {
+        "state": "unverified"
+      },
+      "performance": {
+        "state": "unverified"
+      },
+      "host_probe": {
+        "state": "unverified",
+        "reason": "尚无 macOS ARM64 原生宿主原件"
+      }
+    }
+  }
+}

@@ -16,9 +16,9 @@ related:
 
 ## 适用范围与状态
 
-整数数组的顺序求和、最小值与最大值；不包含均值、方差、浮点或高精度统计。
+本节介绍整数数组的顺序求和、最小值与最大值。浮点用法见本页「B5 浮点统计」。
 
-本页与stdlib.statistics登记为verified。适用Xiao 0.1.0、Runtime ABI 1.18、标准库接口版本1。
+B1 整数接口与教程登记为 `verified`。适用Xiao 0.1.0、Runtime ABI 1.18、标准库接口版本1。
 已验证范围覆盖VM及Windows/Linux/macOS原生O0/O3、资源边界与稳定错误；
 [收口记录](../../DevDocs/20o-b1-closeout.md)列出运行号、源码身份与限制。
 
@@ -198,6 +198,57 @@ cargo test --manifest-path core/rust/Cargo.toml -p xiao-driver --test 20o_b1_pro
 原生测试缺少LLVM、Runtime或目标平台配置时应明确失败，不能把环境跳过当成功。
 遇到数据错误按上表修正参数，遇到资源超限按完整输入与输出预算拆分。
 继续阅读[官方库索引](README.md)、[冻结契约](../../DevDocs/20o-b1-freeze-draft.md)和[收口记录](../../DevDocs/20o-b1-closeout.md)。
+
+## B5 浮点统计
+
+用 `std.statistics` 对一组浮点观测值求均值和中位数。计算方差或标准差时，通过 `sample` 明确指定总体或样本口径。
+
+浮点扩展以 `stdlib.statistics.float` 单独登记，验收状态为 `planned`。
+
+使用带有 B5 数值库（Runtime ABI 1.22）的工具链，在仓库根执行下列示例。`stdlib.statistics` 是同一模块的完整导入路径。
+
+```powershell
+xiao run tests/fixtures/docs/statistics/tutorial.xiao
+```
+
+<!-- b5-executable-example -->
+```xiao
+import std.statistics as stats
+
+values = [1.0, 2.0, 3.0, 4.0]
+print(stats.mean(values))
+print(stats.median(values))
+print(stats.variance(values, sample = false))
+print(stats.variance([1.0, 2.0, 3.0], sample = true))
+print(stats.stddev([1.0, 3.0], sample = false))
+
+try
+    stats.mean([])
+catch failure as Error
+    print(error_code(failure))
+
+try
+    stats.variance([1.0], sample = true)
+catch failure as TypeError
+    print(error_code(failure))
+```
+
+预期退出码为 0，stderr 为空，stdout 如下。
+
+<!-- b5-expected-stdout -->
+```text
+2.5
+2.5
+1.25
+1
+1
+STATISTICS_EMPTY
+X06-RUNTIME-012
+```
+
+总体方差除以 `n`，样本方差除以 `n-1`，因此样本至少需要两项。四个浮点入口接收最多 65,536 个有限 `float`。所有输出按 binary64 最近值、同距取偶一次舍入。均值和中位数可用于一个元素的数组。
+
+[B5-0 契约](../../DevDocs/20o-b5-0-freeze.md) · [冻结 stdout](../../../tests/fixtures/docs/statistics/tutorial.stdout) · [B5D 验收](../../DevDocs/assets/20o-b5/entry-20261203-b5d/README.md)
 
 ## 附：B0历史探测
 

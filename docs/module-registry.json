@@ -7,32 +7,61 @@
       "stage": "20O-B5",
       "status": "planned",
       "code": ["stdlib/decimal.xiao"],
-      "tests": ["core/rust/crates/xiao-driver/tests/20o_b5_carrier.rs"],
-      "usedocs": ["docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/tutorials/decimal.md"]
+      "tests": [
+        "core/rust/crates/xiao-driver/tests/20o_b5_carrier.rs",
+        "core/rust/crates/xiao-driver/tests/20o_b5_tutorial.rs",
+        "tests/fixtures/docs/decimal"
+      ],
+      "usedocs": [
+        "docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/tutorials/decimal.md",
+        "docs/UseDocs/library/decimal.md"
+      ]
     },
     {
       "id": "stdlib.fractions",
       "stage": "20O-B5",
       "status": "planned",
       "code": ["stdlib/fractions.xiao"],
-      "tests": ["core/rust/crates/xiao-driver/tests/20o_b5_carrier.rs"],
-      "usedocs": ["docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/tutorials/fractions.md"]
+      "tests": [
+        "core/rust/crates/xiao-driver/tests/20o_b5_carrier.rs",
+        "core/rust/crates/xiao-driver/tests/20o_b5_tutorial.rs",
+        "tests/fixtures/docs/fractions"
+      ],
+      "usedocs": [
+        "docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/tutorials/fractions.md",
+        "docs/UseDocs/library/fractions.md"
+      ]
     },
     {
       "id": "stdlib.statistics.float",
       "stage": "20O-B5",
       "status": "planned",
       "code": ["stdlib/statistics.xiao"],
-      "tests": ["core/rust/crates/xiao-driver/tests/20o_b5_carrier.rs"],
-      "usedocs": ["docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/tutorials/statistics.md"]
+      "tests": [
+        "core/rust/crates/xiao-driver/tests/20o_b5_carrier.rs",
+        "core/rust/crates/xiao-driver/tests/20o_b5_tutorial.rs",
+        "tests/fixtures/docs/statistics/tutorial.xiao",
+        "tests/fixtures/docs/statistics/tutorial.stdout"
+      ],
+      "usedocs": [
+        "docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/tutorials/statistics.md",
+        "docs/UseDocs/library/statistics.md"
+      ]
     },
     {
       "id": "stdlib.random",
       "stage": "20O-B5",
       "status": "planned",
       "code": ["stdlib/random.xiao"],
-      "tests": ["core/rust/crates/xiao-driver/tests/20o_b5_carrier.rs"],
-      "usedocs": ["docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/tutorials/random.md"]
+      "tests": [
+        "core/rust/crates/xiao-driver/tests/20o_b5_carrier.rs",
+        "core/rust/crates/xiao-driver/tests/20o_b5_tutorial.rs",
+        "tests/fixtures/docs/random"
+      ],
+      "usedocs": [
+        "docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/tutorials/random.md",
+        "docs/UseDocs/library/random.md"
+      ]
     },
     {
       "id": "stdlib.json",

@@ -1,4 +1,4 @@
-"""复跑 B3-7C 四模块普通发布性能，保留可离线复算的原始记录。"""
+"""复跑 B3～B5 模块的普通发布性能，保留可离线复算的原始记录。"""
 
 import argparse
 from collections import Counter
@@ -19,11 +19,13 @@ import time
 
 evidence = import_module("b3-log-performance")
 b4 = import_module("b4-data-workloads")
+b5 = import_module("b5-numeric-workloads")
 REPO = evidence.REPO
 DRIVER_BIN = REPO / "core/rust/crates/xiao-driver/src/bin"
 BIN = "b3_module_performance"
 SOURCE_PATHS = (*evidence.SOURCE_PATHS, "tools/gates/b3-module-performance.py")
 B4_SOURCE_PATHS = (*SOURCE_PATHS, "tools/gates/b4-data-workloads.py")
+B5_SOURCE_PATHS = (*B4_SOURCE_PATHS, "tools/gates/b5-numeric-workloads.py", b5.FREEZE)
 TARGETS = {"Windows": "x86_64-pc-windows-msvc", "Linux": "x86_64-unknown-linux-gnu",
            "Darwin": "aarch64-apple-darwin"}
 FORMATS = dict(zip(TARGETS.values(), ("coff", "elf", "macho"), strict=True))
@@ -35,6 +37,8 @@ VM_MODULES = {"time": "time", "args": "args,time", "cli": "cli,time", "fs": "fs,
 B3_MODULES = tuple(CAPABILITIES)
 CAPABILITIES.update(dict.fromkeys(b4.MODULES, 0x22))  # 采样器使用计时与标准输出。
 VM_MODULES.update(json="json,time", toml="toml,json,time")
+CAPABILITIES.update(dict.fromkeys(b5.MODULES, 0x22))
+VM_MODULES.update({module: f"{module},time" for module in b5.MODULES})
 BACKENDS = {"vm": 10, "native-o0": 2, "native-o3": 2}
 NAME_CALLS = 64
 MIB = 2**20
@@ -47,6 +51,23 @@ PROTOCOL = {
 }
 B4_PROTOCOL = PROTOCOL | {"minimum_seconds": PROTOCOL["calibration_target_seconds"],
                           "calls_per_workload": b4.CALLS_PER_WORKLOAD}
+B5_PROTOCOL = PROTOCOL | {
+    "independent_processes_per_group": b5.PERFORMANCE["processes"],
+    "warmup": b5.PERFORMANCE["warmups"],
+    "minimum_seconds": b5.PERFORMANCE["min_window_ms"] / 1000,
+    "calibration_target_seconds": b5.PERFORMANCE["calibration_target_ms"] / 1000,
+    "maximum_repeats": b5.PERFORMANCE["max_repeat"],
+    "seconds_limits": {"vm": b5.PERFORMANCE["vm_seconds"],
+                       "native-o0": b5.PERFORMANCE["native_seconds"],
+                       "native-o3": b5.PERFORMANCE["native_seconds"]},
+    # B5-0 状态行签收 B4 数据负载预算和翻倍比，候选 JSON 保留原值。
+    "data_memory_limit_bytes": dict.fromkeys(b5.MODULES, PROTOCOL["data_memory_limit_bytes"]["json"]),
+    "doubling_ratio_rule": "smallest-adjacent-pair",
+    "calls_per_workload": b5.CALLS_PER_WORKLOAD,
+}
+SUITES = {"b3": (B3_MODULES, PROTOCOL, SOURCE_PATHS),
+          "b4": (b4.MODULES, B4_PROTOCOL, B4_SOURCE_PATHS),
+          "b5": (b5.MODULES, B5_PROTOCOL, B5_SOURCE_PATHS)}
 PROCESS_TIMEOUT = 120
 
 
@@ -55,10 +76,18 @@ def require(condition, message):
         raise ValueError(message)
 
 
+def module_protocol(module):
+    if module in b5.MODULES:
+        return B5_PROTOCOL
+    return B4_PROTOCOL if module in b4.MODULES else PROTOCOL
+
+
 def workload(module, case, size):
     """生成样例及黄金，沿用 B3 C 批的计时窗口。"""
     if module in b4.MODULES:
         return b4.workload(module, case, size)
+    if module in b5.MODULES:
+        return b5.workload(module, case, size)
     if module == "time":
         if case == "sleep":
             return (f'from std.time import sleep, monotonic\nfirst = monotonic("ns")\n'
@@ -123,6 +152,8 @@ def workload(module, case, size):
 def cases(module):
     if module in b4.MODULES:
         yield from b4.cases()
+    elif module in b5.MODULES:
+        yield from b5.cases(module)
     elif module == "time":
         for case in ("utc-ms", "utc-ns", "monotonic-ms", "monotonic-ns", "format-ms", "format-ns"):
             for size in (4096, 8192, 16384):
@@ -199,20 +230,20 @@ def read_round(sample, repeats, stdout, module, case, expected):
 
 def finished(repeats, seconds, protocol=PROTOCOL):
     return ((repeats == 1 and seconds >= protocol["minimum_seconds"])
-            or seconds >= PROTOCOL["calibration_target_seconds"]
-            or repeats == PROTOCOL["maximum_repeats"])
+            or seconds >= protocol["calibration_target_seconds"]
+            or repeats == protocol["maximum_repeats"])
 
 
-def next_repeats(repeats, seconds):
-    growth = PROTOCOL["maximum_repeat_growth"]
-    target = PROTOCOL["calibration_target_seconds"]
+def next_repeats(repeats, seconds, protocol=PROTOCOL):
+    growth = protocol["maximum_repeat_growth"]
+    target = protocol["calibration_target_seconds"]
     factor = growth if seconds == 0 else min(growth, max(2, math.ceil(target / seconds)))
-    return min(repeats * factor, PROTOCOL["maximum_repeats"])
+    return min(repeats * factor, protocol["maximum_repeats"])
 
 
 def derive_batch(task, batch, module, case, size, expected):
     """用原始 stdout/stderr 重算并核对一次退出成功的采样。"""
-    protocol = B4_PROTOCOL if module in b4.MODULES else PROTOCOL
+    protocol = module_protocol(module)
     for key in ("stdout", "stderr"):
         require(batch[key] == evidence.descriptor(task / f"{key}.log", task), f"{key} 摘要不一致")
     frames = [json.loads(line) for line in (task / "stderr.log").read_bytes().splitlines()]
@@ -237,13 +268,13 @@ def derive_batch(task, batch, module, case, size, expected):
         require(not calibration or not finished(calibration[-1]["repeats"], calibration[-1]["seconds"], protocol),
                 "校准停止后仍有测量")
         calibration.append(row)
-        repeats = next_repeats(repeats, row["seconds"])
+        repeats = next_repeats(repeats, row["seconds"], protocol)
     require(offset == len(all_lines), "采样输出行数不一致")
     require(batch["baseline"] == baseline and batch["warmup"] == warmup
             and batch["calibration"] == calibration, "采样回执与原始协议不一致")
     samples = [baseline, warmup, *calibration]
     total_repetitions = sum(sample["repeats"] for sample in samples[1:])
-    require(total_repetitions <= PROTOCOL["maximum_repeats"], "累计重复数超限")
+    require(total_repetitions <= protocol["maximum_repeats"], "累计重复数超限")
     peak = max(row["memory"]["peak_bytes"] for row in samples)
     memory = baseline["memory"]
     final = calibration[-1]
@@ -268,7 +299,7 @@ def derive_batch(task, batch, module, case, size, expected):
 
 def measure(task, argv, env, module, case, size, expected):
     """调度一个进程及其轮次。失败时保留已收到的协议、日志和退出码。"""
-    protocol = B4_PROTOCOL if module in b4.MODULES else PROTOCOL
+    protocol = module_protocol(module)
     stdout_path, stderr_path = task / "stdout.log", task / "stderr.log"
     receipt = {"argv": argv, "cwd": str(task / "cwd"), "started_unix_ns": str(time.time_ns()),
                "pid": None, "exit": None, "error": None, "baseline": None, "warmup": None, "calibration": []}
@@ -322,7 +353,7 @@ def measure(task, argv, env, module, case, size, expected):
                         receipt["calibration"].append(row)
                         if case == "sleep" or finished(repeats, row["seconds"], protocol):
                             break
-                        repeats = next_repeats(repeats, row["seconds"])
+                        repeats = next_repeats(repeats, row["seconds"], protocol)
                 child.stdin.write(b"0\n")
                 child.stdin.flush()
                 receipt["exit"] = child.wait(timeout=max(1, deadline - time.monotonic()))
@@ -357,12 +388,13 @@ def summarize(root, target, modules, runner_name):
     """从全部原始流重建矩阵。失败和缺样本的组合仍进入结果。"""
     results = {}
     for module in modules:
+        protocol = module_protocol(module)
         rows, previous, ratio_checked = [], {}, set()
         for case, size in cases(module):
             case_dir = root / module / f"{case}-{size}"
             source, golden = workload(module, case, size)
             source_ok = (case_dir / "workload.xiao").read_bytes() == source.encode()
-            for backend, limit in BACKENDS.items():
+            for backend, limit in protocol["seconds_limits"].items():
                 native = None
                 row = {"case": case, "size": size, "backend": backend, "batches": [], "status": "failed"}
                 rows.append(row)
@@ -385,7 +417,7 @@ def summarize(root, target, modules, runner_name):
                             require(native[key] == evidence.descriptor(case_dir / name, case_dir),
                                     f"原生 {key} 摘要不一致")
                         row["native"] = native | {"receipt": evidence.descriptor(path, root)}
-                    for number in range(1, PROTOCOL["independent_processes_per_group"] + 1):
+                    for number in range(1, protocol["independent_processes_per_group"] + 1):
                         task = case_dir / backend / str(number)
                         receipt_name = task / "batch.json"
                         require(receipt_name.is_file(), f"第 {number} 批性能样本缺失")
@@ -407,12 +439,15 @@ def summarize(root, target, modules, runner_name):
                             vm_args = [str(CAPABILITIES[module]), VM_MODULES[module]]
                             require(batch["argv"][1] == "vm" and batch["argv"][3:5] == vm_args,
                                     "VM 命令行不符")
+                            if module in b5.MODULES:
+                                require(batch["argv"][2].replace("\\", "/").endswith(
+                                    f"/{module}/{case}-{size}/workload.xiaoc"), "VM 字节码路径与负载不符")
                         derived = derive_batch(task, batch, module, case, size, str(expected).encode())
                         if module == "fs" and case == "write":
                             require(batch["output_file"]["bytes"] == size, "原子写字节数不符")
                         row["batches"].append(derived | {"receipt": evidence.descriptor(task / "batch.json", root)})
                     samples = row["batches"]
-                    count = PROTOCOL["independent_processes_per_group"]
+                    count = protocol["independent_processes_per_group"]
                     require(len({(s["pid"], s["started_unix_ns"]) for s in samples}) == count
                             and len({s["cwd"] for s in samples}) == count, "批次进程或工作目录重复")
                     resident = max(s["peak_increment_bytes"] for s in samples)
@@ -429,8 +464,7 @@ def summarize(root, target, modules, runner_name):
                         previous[backend, case, size] = seconds
                         if case == "program-name":
                             row.update(calls_per_workload=NAME_CALLS, median_seconds_per_call=seconds / NAME_CALLS)
-                        memory_limit = (PROTOCOL["data_memory_limit_bytes"][module]
-                                        if module in ("json", "toml") else PROTOCOL["memory_limit_bytes"])
+                        memory_limit = protocol["data_memory_limit_bytes"].get(module, protocol["memory_limit_bytes"])
                         # 翻倍比只由每个负载的最小相邻对承担；更大档的绝对时间与
                         # 缓存状态使比值在毫秒级样本上抖动（B3-7C/7F、B4E 均有记录），
                         # 这些档仍判时限与内存。首对之外的 ratio 记录但不参与判定。
@@ -438,10 +472,17 @@ def summarize(root, target, modules, runner_name):
                         if ratio is not None and first_pair:
                             ratio_checked.add((backend, case))
                         ratio_judged = ratio is not None and first_pair
+                        threshold_error = "超出冻结阈值"
+                        if module in b5.MODULES:
+                            calls = b5.CALLS_PER_WORKLOAD[module][case]
+                            ratio_judged = ratio is not None and size == b5.scales(module)[1]
+                            row.update(calls_per_workload=calls, median_seconds_per_call=seconds / calls,
+                                       doubling_ratio_judged=ratio_judged)
+                            threshold_error += f"：{seconds:.6g}s / {resident} bytes / ratio={ratio}"
                         require(seconds <= limit and resident <= memory_limit
                                 and (not ratio_judged
-                                     or ratio <= PROTOCOL["maximum_doubling_ratio"]),
-                                "超出冻结阈值")
+                                     or ratio <= protocol["maximum_doubling_ratio"]),
+                                threshold_error)
                     row["status"] = "passed"
                 except (OSError, ValueError, KeyError) as error:
                     row["error"] = str(error)
@@ -456,6 +497,9 @@ def summarize(root, target, modules, runner_name):
             "maximum_resident_increment_bytes": max((r["maximum_resident_increment_bytes"] for r in measured), default=None),
             "maximum_doubling_ratio": max((r["doubling_ratio"] for r in measured if r["doubling_ratio"] is not None), default=None),
         }
+        if module in b5.MODULES:
+            results[module]["maximum_judged_doubling_ratio"] = max(
+                (r["doubling_ratio"] for r in measured if r["doubling_ratio_judged"]), default=None)
     return results
 
 
@@ -480,13 +524,15 @@ def sample_matrix(root, worker, native_worker, env, modules):
             argv = [str(worker), "build", str(task), str(CAPABILITIES[module]), str(native_worker)]
             if module in b4.MODULES:
                 argv.append("b4e")
+            if module in b5.MODULES:
+                argv.append("b5d")
             if evidence.run(task, "build", argv, REPO, build_env, timeout=PROCESS_TIMEOUT):
                 continue
             for backend in BACKENDS:
                 argv = command_for(worker, task, module, case, size, backend)
                 expected = (NAME if backend == "vm" else argv[0]) if case == "program-name" else golden
                 child_env = {k: env[k] for k in ("SYSTEMROOT", "WINDIR") if k in env}
-                for number in range(1, PROTOCOL["independent_processes_per_group"] + 1):
+                for number in range(1, module_protocol(module)["independent_processes_per_group"] + 1):
                     batch = task / backend / str(number)
                     prepare(batch / "cwd", module, case, size)
                     measure(batch, argv, child_env, module, case, size, str(expected).encode())
@@ -494,9 +540,8 @@ def sample_matrix(root, worker, native_worker, env, modules):
 
 def run(root, target, modules, suite):
     root.mkdir(parents=True)
-    job_key = "XIAO_B4_JOB_ID" if suite == "b4" else "XIAO_B3_JOB_ID"
-    source_paths = B4_SOURCE_PATHS if suite == "b4" else SOURCE_PATHS
-    protocol = B4_PROTOCOL if suite == "b4" else PROTOCOL
+    job_key = f"XIAO_{suite.upper()}_JOB_ID"
+    _, protocol, source_paths = SUITES[suite]
     ci = {key: os.environ[key] for key in ("GITHUB_SHA", "GITHUB_WORKFLOW_SHA", "GITHUB_RUN_ID",
           "GITHUB_RUN_ATTEMPT", "GITHUB_JOB", job_key, "GITHUB_REPOSITORY", "GITHUB_SERVER_URL",
           "RUNNER_OS", "RUNNER_ARCH", "ImageOS", "ImageVersion") if key in os.environ}
@@ -575,9 +620,9 @@ def audit(root, suite):
     report = json.loads((root / "performance.json").read_bytes())
     run_info = json.loads((root / "run.json").read_bytes())
     identity = json.loads((root / "identity.json").read_bytes())
-    protocol = B4_PROTOCOL if suite == "b4" else PROTOCOL
+    suite_modules, protocol, _ = SUITES[suite]
     modules = run_info["modules"]
-    require((modules == list(b4.MODULES) if suite == "b4" else
+    require((modules == list(suite_modules) if suite != "b3" else
              bool(modules) and set(modules) <= set(B3_MODULES) and len(set(modules)) == len(modules)),
             "性能模块缺项或重复")
     require(report["target"] == run_info["target"] == identity["target"] and report["protocol"] == protocol,
@@ -613,21 +658,25 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--target", choices=TARGETS.values())
     parser.add_argument("--output-dir", type=Path)
-    parser.add_argument("--suite", choices=("b3", "b4"), default="b3")
+    parser.add_argument("--suite", choices=SUITES, default="b3")
     parser.add_argument("--module", choices=B3_MODULES, action="append", help="仅缩小 B3 矩阵")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--self-test", action="store_true")
     mode.add_argument("--audit", type=Path, help="从现有采样目录复算并核对原始记录")
     args = parser.parse_args()
-    if args.suite == "b4" and args.module:
-        parser.error("B4 需要 JSON/TOML 完整矩阵")
+    if args.suite != "b3" and args.module:
+        parser.error(f"{args.suite.upper()} 需要完整模块矩阵")
     if args.self_test:
-        return b4.self_test(B4_PROTOCOL, finished) if args.suite == "b4" else self_test()
+        if args.suite == "b4":
+            return b4.self_test(B4_PROTOCOL, finished)
+        if args.suite == "b5":
+            return b5.self_test(B5_PROTOCOL, finished)
+        return self_test()
     if args.audit:
         return audit(args.audit.resolve(), args.suite)
     if not args.output_dir or not args.target:
         parser.error("采样需要 --target 和 --output-dir")
-    modules = b4.MODULES if args.suite == "b4" else dict.fromkeys(args.module or B3_MODULES)
+    modules = dict.fromkeys(args.module) if args.module else SUITES[args.suite][0]
     return run(args.output_dir.resolve(), args.target, list(modules), args.suite)
 
 

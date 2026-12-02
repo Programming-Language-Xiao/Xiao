@@ -1,0 +1,15 @@
+import std.random as prng
+
+start = prng.seed(lint(0))
+first = prng.next(start)
+second = prng.next(first)
+replay = prng.next(start)
+print(prng.algorithm())
+print(prng.uint64(first))
+print(prng.uint64(second))
+print(prng.unit_float(first) == prng.unit_float(replay))
+
+try
+    prng.seed(lint(-1))
+catch failure as TypeError
+    print(error_code(failure))

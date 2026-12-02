@@ -1,6 +1,6 @@
 # 20O-B5. 数值库、统计与确定性随机实施规划
 
-> **B5-0 已归档探测与冻结稿（2026-12-02），产品待开工。** Windows/MSVC、WSL Linux 已执行宿主探测，macOS ARM64 已交叉检查。中枢签收及 macOS 原生宿主回放待补。 [冻结契约](20o-b5-0-freeze.md) · [收口回执](assets/20o-b5/entry-20261202-b5-0/closeout.json)
+> **B5D 已接入教程与维护回归（2026-12-03），收口受限。** B5A/B/C 已交付。四项 B5 登记为 `planned`，三平台远端工件待补，`b5_passed=false`，`b6_started=false`。 [冻结契约](20o-b5-0-freeze.md) · [B5D 收口回执](assets/20o-b5/entry-20261203-b5d/README.md)
 > B5 覆盖 `decimal`、`fractions`、`statistics` 浮点扩展和确定性 `random`；不实现 CSPRNG（B7）。
 > B5 复用 B2 的 lint/lfloat 底座，不重开 B2 数值语义；B4 的 json_value 与 B5 数值类型分开。
 > 不实现 B6 regex/compression、B7安全、B8网络、B9数据库；不跑旧721。
@@ -14,7 +14,7 @@
 | B0 | D-2 decimal、D-3 fractions、D-5 statistics、D-6 random 方向已确认 |
 | 本批目标 | decimal/fractions/statistics浮点/确定性random |
 | 未做 | CSPRNG、网络、数据库、压缩、正则、B4值模型 |
-| 状态 | B5-0 冻结稿及四份教程候选已归档。B1 的整数统计已验证，B5 新接口与教程等待产品验收 |
+| 状态 | 四份 B5 教程已接入精确入口，Windows 和 WSL Linux 产品执行已有本机证据。分平台结论与剩余门禁见 [B5D 收口](assets/20o-b5/entry-20261203-b5d/closeout.json) |
 
 B5 是 **数值库批**，不是 B2 数值运行时重复。lfloat/lint 的解析/算术/转换已由 B2 交付；B5 只在其上增加公开数值库 API，不能改变 B2 语义。
 

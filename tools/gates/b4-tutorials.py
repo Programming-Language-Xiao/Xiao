@@ -42,6 +42,9 @@ def controlled_native(env, build_log):
     if not any(event["reason"] == "compiler-artifact"
                and event["target"]["name"] == "xiao_runtime"
                and not event["features"]
+               and event["profile"]["opt_level"] == "3"
+               and not event["profile"]["debug_assertions"]
+               and not event["profile"]["test"]
                and runtime in (Path(path).resolve() for path in event["filenames"])
                for event in messages):
         raise ValueError("发布 Runtime 与构建输出不匹配")
@@ -49,11 +52,12 @@ def controlled_native(env, build_log):
     return result
 
 
-def run_entry(root, module, backend, env, blocked):
+def run_entry(root, module, backend, env, blocked, *, test_name=None,
+              test_target="20o_b4_tutorial", evidence_env="XIAO_B4_TUTORIAL_EVIDENCE"):
     root.mkdir()
-    name = f"{module}_tutorial_matches_{backend}_golden"
+    name = test_name or f"{module}_tutorial_matches_{backend}_golden"
     argv = ["cargo", f"+{RUST}", "test", "--locked", "--manifest-path", MANIFEST,
-            "-p", "xiao-driver", "--test", "20o_b4_tutorial", "--", name, "--exact", "--nocapture"]
+            "-p", "xiao-driver", "--test", test_target, "--", name, "--exact", "--nocapture"]
     if backend == "native":
         argv += ["--ignored"]
     record = {"test": name, "argv": argv, "cwd": str(REPO), "exit": None,
@@ -61,8 +65,9 @@ def run_entry(root, module, backend, env, blocked):
     if not blocked:
         for dirname in ("home", "tmp"):
             (root / dirname).mkdir()
-        run_env = dict(env, XIAO_B4_TUTORIAL_EVIDENCE=str(root), XIAO_HOME=str(root / "home"),
+        run_env = dict(env, XIAO_HOME=str(root / "home"),
                        TMPDIR=str(root / "tmp"), TEMP=str(root / "tmp"), TMP=str(root / "tmp"))
+        run_env[evidence_env] = str(root)
         stdout, stderr = root / "stdout.log", root / "stderr.log"
         try:
             with stdout.open("xb") as out, stderr.open("xb") as err:
@@ -130,6 +135,7 @@ def main():
              "tools/gates/b4-tutorials.py",
              "core/rust/crates/xiao-driver/tests/20o_b4_tutorial.rs",
              "core/rust/crates/xiao-driver/tests/support/b4_tutorial.rs",
+             "core/rust/crates/xiao-driver/tests/support/tutorial_execution.rs",
              "core/rust/crates/xiao-driver/tests/support/b3_tutorial_artifact.rs"]
     for module in ("json", "toml"):
         files += [f"docs/UseDocs/library/{module}.md", f"stdlib/{module}.xiao",

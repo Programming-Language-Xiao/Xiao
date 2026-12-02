@@ -48,6 +48,15 @@ ABI 1.19、生成器 22 提供 `cmath` 的 15 个浮点包装，以及全局函�
 - [JSON 解析与不可变更新](json.md)
 - [TOML 解析与跨格式转换](toml.md)
 
+## B5 数值库
+
+以下教程可用 Runtime ABI 1.22 的工具链运行。四项 B5 登记当前为 `planned`，平台与性能验收见 [B5D 回执](../../DevDocs/assets/20o-b5/entry-20261203-b5d/README.md)。
+
+- [精确十进制](decimal.md)
+- [精确分数](fractions.md)
+- [浮点统计](statistics.md#b5-浮点统计)
+- [确定性随机](random.md)
+
 ## 首批模块
 
 - [`text`](text.md) —— 字符扫描、码点长度、查找/切片/切分；20M 增加 ASCII 首尾空白剥除、替换、重复与 ASCII 大写转换。

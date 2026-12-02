@@ -1,0 +1,213 @@
+{
+  "schema_version": 1,
+  "stage": "B5D",
+  "source": {
+    "base_commit": "91dc8d92f1d5fd32fe7448ce88f043084d2937fe",
+    "base_tree": "914c5d98d86e8bfbeddc0fc1655d8694953575f9",
+    "stdlib_tree": "7ab0a0260bbe4a9b421f2dece93d25b1600b7bcb",
+    "core_lock_sha256": "eb3657b674ee2e58f7355f766f6472e97e06282ef8d75d1b95b8194be30242c8",
+    "benchmark_lock_sha256": "9de4fcd31ea32513f73606f8f7695be1a19904d94048890acbb81fe31310572e",
+    "workflow_sha256": "2836496be6b051cebb551b6aa37572c7eb050c47f334cd0544a42cb94a7b6b41",
+    "freeze_sha256": "017ba5d8e12d674555c4b5dd1da62b79262b1aa60a75874cc93a90be1cf8e5b6",
+    "tutorials_manifest_sha256": "ce0ac18b1bb87c8fda9acd69f42a9fa2fca256594fbd9877a426bf16fca5b862"
+  },
+  "archive": {
+    "path": "local-evidence.zip",
+    "sha256": "aa89b038be668059bd6629da3354121e6449e2e3c79d0127a4c549eb4f653285",
+    "bytes": 4216632
+  },
+  "archive_scope": "含门禁与探针日志、计数、源码、输出、性能各批协议和验证回执；完整映像、映射和库见平台本机目录及回执中的摘要。",
+  "gates": {
+    "workspace": {
+      "exit": 0,
+      "host": "WSL Linux GNU x64",
+      "stdout": "Linux/workspace/workspace.stdout.log",
+      "stderr": "Linux/workspace/workspace.stderr.log",
+      "snapshot_sha256": "e6136a00a30274175f0374296bfe451805fb34b00cc49b726e2ac827de7010da",
+      "passed": 1937,
+      "failed": 0,
+      "ignored": 80,
+      "suites": 207
+    },
+    "clippy": {
+      "exit": 0,
+      "receipt": "gates-fast/clippy.json"
+    },
+    "b5-carrier-native": {
+      "exit": 0,
+      "receipt": "gates-fast/b5-carrier-native.json"
+    },
+    "b1-guards": {
+      "exit": 0,
+      "receipt": "gates-fast/b1-guards.json"
+    },
+    "workspace_windows": {
+      "exit": 101,
+      "receipt": "gates/workspace.json",
+      "host": "Windows MSVC x64",
+      "failed_tests": [
+        "carrier_capabilities_and_run_control",
+        "carrier_concurrency_value_boundaries"
+      ]
+    },
+    "workspace_linux": {
+      "exit": 0,
+      "host": "WSL Linux GNU x64",
+      "stdout": "Linux/workspace/workspace.stdout.log",
+      "stderr": "Linux/workspace/workspace.stderr.log",
+      "snapshot_sha256": "e6136a00a30274175f0374296bfe451805fb34b00cc49b726e2ac827de7010da",
+      "passed": 1937,
+      "failed": 0,
+      "ignored": 80,
+      "suites": 207
+    },
+    "fmt": {
+      "exit": 0,
+      "exit_log": "static/fmt.exit"
+    },
+    "actionlint": {
+      "exit": 0,
+      "exit_log": "static/actionlint-final.exit"
+    },
+    "docs": {
+      "exit": 0,
+      "exit_log": "static/docs.exit"
+    },
+    "layout": {
+      "exit": 0,
+      "exit_log": "static/layout-final.exit"
+    },
+    "coverage": {
+      "exit": 0,
+      "exit_log": "static/coverage.exit",
+      "public": {
+        "documented": 6431,
+        "items": 6431,
+        "percent": 100.0
+      },
+      "total": {
+        "documented": 13322,
+        "items": 14763,
+        "percent": 90.24
+      }
+    },
+    "git-diff-check": {
+      "exit": 0,
+      "exit_log": "static/git-diff-check.exit"
+    },
+    "protected-source": {
+      "exit": 0,
+      "exit_log": "static/protected-source.exit"
+    },
+    "b4-tutorial-regression": {
+      "exit": 0,
+      "exact": 4,
+      "stdout": "b4-tutorial-regression.stdout.log"
+    },
+    "linux-b5-carrier-native": {
+      "exit": 0,
+      "stdout": "Linux/attempt-2/b5-carrier-native.stdout.log"
+    },
+    "source-agreement": {
+      "exit": 0,
+      "exit_log": "static/source-agreement.exit"
+    },
+    "git-untracked-check": {
+      "exit": 0,
+      "exit_log": "static/git-untracked-check.exit"
+    },
+    "b3-protocol": {
+      "exit": 0,
+      "exit_log": "static/b3-protocol.exit"
+    },
+    "b4-protocol": {
+      "exit": 0,
+      "exit_log": "static/b4-protocol.exit"
+    },
+    "b5-protocol": {
+      "exit": 0,
+      "exit_log": "static/b5-protocol.exit"
+    },
+    "usedocs": {
+      "exit": 0,
+      "exit_log": "static/usedocs.exit"
+    },
+    "baseline_ci": {
+      "exit": 0,
+      "run_id": 46961834755,
+      "run_attempt": 1,
+      "head": "91dc8d92f1d5fd32fe7448ce88f043084d2937fe",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 143751740600,
+          "name": "Rust workspace default tests (Linux)",
+          "conclusion": "success"
+        },
+        {
+          "id": 143751741041,
+          "name": "Deterministic parser and artifact security regression",
+          "conclusion": "success"
+        },
+        {
+          "id": 143751741091,
+          "name": "Native differential regression (Linux)",
+          "conclusion": "success"
+        },
+        {
+          "id": 143751741095,
+          "name": "Deterministic artifact size regression (Windows baseline)",
+          "conclusion": "success"
+        },
+        {
+          "id": 143751741228,
+          "name": "Native differential regression (Windows)",
+          "conclusion": "success"
+        },
+        {
+          "id": 143751741458,
+          "name": "Native differential regression (macOS)",
+          "conclusion": "success"
+        }
+      ],
+      "qualifies_for_b5d": false,
+      "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46961834755"
+    }
+  },
+  "attempts": [
+    {
+      "scope": "Windows 全仓",
+      "state": "failed",
+      "reason": "既有 B3 并发用例报 X09-DRIVER-002，运行控制用例缺预期 control.txt",
+      "log": "gates/workspace.stdout.log",
+      "retry": "同一源码快照在 WSL 本地文件系统复跑全仓"
+    },
+    {
+      "scope": "Windows 教程首次编译",
+      "state": "failed",
+      "reason": "stdout 能力常量导入路径错误",
+      "log": "windows-tutorial-compile/stderr.log",
+      "retry": "Windows/attempt-1/tutorials"
+    },
+    {
+      "scope": "Windows 与 WSL Linux 性能首跑",
+      "state": "interrupted",
+      "reason": "分数语料 lint(str) 触发 X06-RUNTIME-012，保留已采样批次",
+      "logs": [
+        "Windows/attempt-1/performance/fractions/gcd-coprime-1024/vm/1/stderr.log",
+        "Linux/attempt-1/performance/fractions/gcd-coprime-1024/vm/1/stderr.log"
+      ],
+      "retry": "两平台 attempt-2 使用显式 lint 字面量，统计在一次准备后重复采样"
+    },
+    {
+      "scope": "布局首跑",
+      "state": "failed",
+      "reason": "新夹具目录缺职责与工程期信息",
+      "logs": [
+        "static/layout.log",
+        "static/layout-retry.stdout.log"
+      ],
+      "retry": "static/layout-final.exit"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+import std.statistics as stats
+
+values = [1.0, 2.0, 3.0, 4.0]
+print(stats.mean(values))
+print(stats.median(values))
+print(stats.variance(values, sample = false))
+print(stats.variance([1.0, 2.0, 3.0], sample = true))
+print(stats.stddev([1.0, 3.0], sample = false))
+
+try
+    stats.mean([])
+catch failure as Error
+    print(error_code(failure))
+
+try
+    stats.variance([1.0], sample = true)
+catch failure as TypeError
+    print(error_code(failure))
