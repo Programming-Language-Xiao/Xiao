@@ -42,7 +42,7 @@ PROTOCOL = {
     "independent_processes_per_group": 5, "warmup": 1, "minimum_seconds": .05,
     "calibration_target_seconds": .1, "maximum_repeat_growth": 16, "maximum_repeats": 2**24,
     "memory_limit_bytes": 64 * MIB,
-    "data_memory_limit_bytes": {"json": 128 * MIB, "toml": 192 * MIB},
+    "data_memory_limit_bytes": {"json": 192 * MIB, "toml": 192 * MIB},
     "maximum_doubling_ratio": 3, "seconds_limits": BACKENDS,
 }
 B4_PROTOCOL = PROTOCOL | {"minimum_seconds": PROTOCOL["calibration_target_seconds"],
