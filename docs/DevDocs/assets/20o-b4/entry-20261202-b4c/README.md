@@ -160,4 +160,6 @@ attempt 1/2 的 macOS 作业在 `Run B3-7G module resource tests (macOS)` 失败
 `env_abi_fatal` 的 “环境视图锁未中毒” 输出是该用例的预期路径（C ABI 捕获中毒并交付 8），
 不是失败。
 
+二次修正：`b3_args_cli_native` 用 `Default::default()`（当前 ABI 1.21）校验历史夹具（声明 1.20），范围检查按语义应拒绝；测试改用 `previous.runtime_abi_max` 构造历史 support，历史夹具按自身 ABI 校验。本地缺夹具环境，交维护回归验证。
+
 本地：`xiao-codegen-llvm` 测试与 workspace 全量通过；macOS 原生夹具由维护回归复跑验证。

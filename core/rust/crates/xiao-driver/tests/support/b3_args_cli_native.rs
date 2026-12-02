@@ -87,7 +87,12 @@ fn args_cli_matches_native_goldens_and_boundaries() {
         .unwrap()
         .unwrap();
     assert_eq!(previous.generator_version, 23);
-    previous.validate(&target, &Default::default(), 0).unwrap();
+    // 历史夹具按自身 ABI 声明的支持范围校验；当前 Runtime 的更高 ABI 不再冒充旧 Runtime。
+    let historical = NativeRuntimeSupport {
+        runtime_abi: previous.runtime_abi_max,
+        ..Default::default()
+    };
+    previous.validate(&target, &historical, 0).unwrap();
     let previous_fingerprint = toolchain.fingerprint(&target, 23);
     let current_fingerprint = toolchain.fingerprint(&target, xiao_codegen_llvm::CODEGEN_VERSION);
     assert_ne!(previous_fingerprint, current_fingerprint);
