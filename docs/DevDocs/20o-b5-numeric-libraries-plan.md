@@ -1,6 +1,6 @@
 # 20O-B5. 数值库、统计与确定性随机实施规划
 
-> **B5 尚未开始；B4 完成或明确授权后才有 B5-0 探测/冻结入口。**
+> **B5-0 已归档探测与冻结稿（2026-12-02），产品待开工。** Windows/MSVC、WSL Linux 已执行宿主探测，macOS ARM64 已交叉检查。中枢签收及 macOS 原生宿主回放待补。 [冻结契约](20o-b5-0-freeze.md) · [收口回执](assets/20o-b5/entry-20261202-b5-0/closeout.json)
 > B5 覆盖 `decimal`、`fractions`、`statistics` 浮点扩展和确定性 `random`；不实现 CSPRNG（B7）。
 > B5 复用 B2 的 lint/lfloat 底座，不重开 B2 数值语义；B4 的 json_value 与 B5 数值类型分开。
 > 不实现 B6 regex/compression、B7安全、B8网络、B9数据库；不跑旧721。
@@ -9,12 +9,12 @@
 
 | 项 | 当前状态 |
 | --- | --- |
-| B2 | B2-C 最终公共收口尚未完成；B5 产品须绑定其最终数值底座 |
-| B4 | JSON/TOML 三平台教程回执已归档，交接为 `restricted`。B5 值类型与 B4 共享值的边界由 B5-0 固定。[B4E 交接](assets/20o-b4/entry-20261202-b4d/b5-handoff.json) |
+| B2 | B2-C 已公共收口，最终数值底座为 1.19/22。B5 复用已交付的 `lint`、`lfloat` 与 Rust 依赖 |
+| B4 | `c10c6853` 已内部收口，JSON/TOML 与教程为 `verified`，当前 ABI/生成器/归档索引为 1.21/29/1.1。交接原件记录生成时的 `restricted` 和 `b5_started=false`。 [B4 状态](20o-b4-json-toml-plan.md) · [交接原件](assets/20o-b4/entry-20261202-b4d/b5-handoff.json) |
 | B0 | D-2 decimal、D-3 fractions、D-5 statistics、D-6 random 方向已确认 |
 | 本批目标 | decimal/fractions/statistics浮点/确定性random |
 | 未做 | CSPRNG、网络、数据库、压缩、正则、B4值模型 |
-| 状态 | 四模块registry/教程初始未交付；验证后按范围升级 |
+| 状态 | B5-0 冻结稿及四份教程候选已归档。B1 的整数统计已验证，B5 新接口与教程等待产品验收 |
 
 B5 是 **数值库批**，不是 B2 数值运行时重复。lfloat/lint 的解析/算术/转换已由 B2 交付；B5 只在其上增加公开数值库 API，不能改变 B2 语义。
 
@@ -41,7 +41,7 @@ B5 是 **数值库批**，不是 B2 数值运行时重复。lfloat/lint 的解�
 ## 二、开工闸门
 
 1. B4 完成或明确授权 B5-0 探测/冻结；产品实施等待 B4 收口；
-2. B2-C 最终公共收口完成，lfloat/lint 底座/ABI1.19/21稳定；
+2. B2-C 公共收口已完成，以 B2-C 的 lfloat/lint 契约和当前 B4 1.21/29 载体为基线；
 3. D-2/D-3/D-5/D-6 方向、20P Day-1 标准、错误/能力/取消可读；
 4. 当前标准库加载器/类型/IR/VM/LLVM/归档可复现；
 5. B1七库20入口/17资源/双精确/28守卫可复现；
@@ -50,6 +50,8 @@ B5 是 **数值库批**，不是 B2 数值运行时重复。lfloat/lint 的解�
 8. 四模块精确API/错误/资源/算法/教程未冻结项列入B5-0，不得先写产品后补冻结。
 
 ## 三、分批执行
+
+中枢调度采用 B5A～D。B5A 合并 B5-1/2 的 decimal 与 fractions 内核，B5B 合并 B5-3/4 的统计与随机内核，B5C 对应 B5-5 的语言与产物接线，B5D 对应 B5-6 的三平台教程与收口。 [各批退出标准](20o-b5-0-freeze.md#八版本与实施批)
 
 ### B5-0：探测、冻结与教程草案
 
@@ -77,7 +79,7 @@ B5 是 **数值库批**，不是 B2 数值运行时重复。lfloat/lint 的解�
 8. 四份教程草案、固定示例、registry候选（planned）；
 9. 记录延期API/平台。
 
-退出：四模块契约/算法/错误/资源/教程冻结；未写产品。
+回执：四模块冻结稿与四份候选教程齐备，具体待裁定项和平台覆盖按 B5-0 收口回执执行。 [冻结表](assets/20o-b5/entry-20261202-b5-0/freeze.json) · [教程夹具矩阵](assets/20o-b5/entry-20261202-b5-0/tutorials.json)
 
 ### B5-1：`decimal`
 
@@ -121,7 +123,7 @@ B5 是 **数值库批**，不是 B2 数值运行时重复。lfloat/lint 的解�
 
 1. 四模块类型/IR/TAC/VM/LLVM/归档；
 2. `std.*`/`stdlib.*`双路径、导出/移除/隔离；
-3. 常量/归档/XCON/并发承载；
+3. 既有标量常量与归档执行承载，新值快照和 XCON/跨线程拒绝；
 4. 能力/错误/取消/资源；
 5. B1七库20/17/双精确/28守卫；
 6. 三平台VM/原生O0/O3。

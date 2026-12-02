@@ -1,0 +1,68 @@
+$ py -3 -B -X utf8 docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/probe/audit.py
+$ cmd /c git rev-parse HEAD
+c10c68539b8a1a0e18654eb3e2ff377195f46a9a
+[exit 0]
+$ cmd /c git status --porcelain=v1 -z --untracked-files=all
+ M docs/DevDocs/20o-b5-numeric-libraries-plan.md
+ M docs/DevDocs/README.md
+?? docs/DevDocs/20o-b5-0-freeze.md
+?? docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/README.md
+?? docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/candidates/tests/fixtures/docs/decimal/tutorial.stdout
+?? docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/candidates/tests/fixtures/docs/decimal/tutorial.xiao
+?? docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/candidates/tests/fixtures/docs/fractions/tutorial.stdout
+?? docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/candidates/tests/fixtures/docs/fractions/tutorial.xiao
+?? docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/candidates/tests/fixtures/docs/random/tutorial.stdout
+?? docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/candidates/tests/fixtures/docs/random/tutorial.xiao
+?? docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/candidates/tests/fixtures/docs/statistics/tutorial.stdout
+?? docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/candidates/tests/fixtures/docs/statistics/tutorial.xiao
+?? docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/closeout.json
+?? docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/freeze.json
+?? docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/logs/audit-initial.log
+?? docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/logs/audit.log
+?? docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/logs/baseline.log
+?? docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/logs/docs.log
+?? docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/logs/layout.log
+?? docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/logs/linux-wsl-initial.log
+?? docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/logs/linux-wsl-typing-rerun.log
+?? docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/logs/linux-wsl-typing.log
+?? docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/logs/linux-wsl.log
+?? docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/logs/macos-cross-check-typing-rerun.log
+?? docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/logs/macos-cross-check-typing.log
+?? docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/logs/macos-cross-check.log
+?? docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/logs/macos-cross-setup-initial.log
+?? docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/logs/macos-cross-setup-typing-rerun.log
+?? docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/logs/macos-cross-setup-typing.log
+?? docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/logs/macos-cross-setup.log
+?? docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/logs/reference.log
+?? docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/logs/runtime-build.log
+?? docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/logs/runtime.log
+?? docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/logs/tutorial-syntax.log
+?? docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/logs/windows-decimal-env.log
+?? docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/logs/windows-initial.log
+?? docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/logs/windows-typing-rerun.log
+?? docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/logs/windows-typing.log
+?? docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/logs/windows.log
+?? docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/probe/Cargo.lock
+?? docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/probe/Cargo.toml
+?? docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/probe/audit.py
+?? docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/probe/dependencies.json
+?? docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/probe/macos-cross.sh
+?? docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/probe/reference.py
+?? docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/probe/run.py
+?? docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/probe/runtime.rs
+?? docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/probe/src/main.rs
+?? docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/tutorials.json
+?? docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/tutorials/decimal.md
+?? docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/tutorials/fractions.md
+?? docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/tutorials/random.md
+?? docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/tutorials/statistics.md
+[exit 0]
+$ cmd /c git diff --check HEAD
+[exit 0]
+$ cmd /c git diff --exit-code HEAD -- core/rust stdlib docs/UseDocs docs/module-registry.json tests .github
+[exit 0]
+product_locks_match_b4=true
+local_markdown_links=94
+signatures=35 errors=12 limits=12
+locked_packages=6 tutorial_pairs=4 parser_runs=8
+[exit 0]

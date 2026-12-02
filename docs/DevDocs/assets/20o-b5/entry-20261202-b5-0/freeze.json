@@ -1,0 +1,907 @@
+{
+  "schema_version": 1,
+  "stage": "B5-0",
+  "recorded_on": "2026-12-02",
+  "status": "candidate_pending_hub_signoff",
+  "directions": [
+    "D-2",
+    "D-3",
+    "D-5",
+    "D-6"
+  ],
+  "b4_entry_commit": "c10c68539b8a1a0e18654eb3e2ff377195f46a9a",
+  "common": {
+    "parameters": "全部必传，直接调用支持位置和同名参数",
+    "ownership": "借读输入；成功时原子交付拥有的结果；失败释放暂存",
+    "carrier": "decimal/fraction/random_state 仅同 Runtime 线程变量、赋值和函数签名",
+    "postponed": [
+      "隐式算术和显示",
+      "容器键与元素",
+      "动态装箱",
+      "值常量",
+      "值快照",
+      "XCON",
+      "跨线程状态"
+    ],
+    "json_value": "独立 B4 类型；调用方可通过原 token 文本显式解析",
+    "common_errors": [
+      "X04-TYPE-002",
+      "X06-RUNTIME-002",
+      "X06-RUNTIME-010",
+      "X06-RUNTIME-011",
+      "X09-DRIVER-001",
+      "X09-DRIVER-002"
+    ],
+    "error_order": [
+      "静态签名",
+      "Runtime 类型与线程",
+      "运行控制",
+      "显式数值参数",
+      "输入检查",
+      "域/除零",
+      "中间预算",
+      "最终预算",
+      "运行控制并原子交付"
+    ],
+    "exit_codes": {
+      "uncaught_runtime": 3,
+      "static_diagnostic": 1,
+      "root_run_control": 2
+    },
+    "checkpoint": {
+      "bytes": 4096,
+      "elements_or_comparisons": 1024,
+      "host_bigint_call": "前后各检查一次",
+      "cancel_before_deadline": true
+    }
+  },
+  "modules": [
+    {
+      "canonical": "stdlib.decimal",
+      "aliases": [
+        "std.decimal",
+        "stdlib.decimal"
+      ],
+      "capability_mask": 0,
+      "value_types": [
+        "decimal"
+      ],
+      "exports": [
+        {
+          "signature": "parse(str text) -> decimal",
+          "behavior": "按 ASCII 十进制语法输入并规范化",
+          "effect": "allocates",
+          "additional_errors": [
+            "X06-RUNTIME-012",
+            "X06-RUNTIME-033"
+          ]
+        },
+        {
+          "signature": "from_lint(lint coefficient, int scale) -> decimal",
+          "behavior": "精确构造 C × 10^-s",
+          "effect": "allocates",
+          "additional_errors": [
+            "X06-RUNTIME-012",
+            "X06-RUNTIME-033"
+          ]
+        },
+        {
+          "signature": "from_lfloat(lfloat value) -> decimal",
+          "behavior": "精确使用已接纳的 B2 数值并按 B5 规范化",
+          "effect": "allocates",
+          "additional_errors": [
+            "X06-RUNTIME-033"
+          ]
+        },
+        {
+          "signature": "to_lfloat(decimal value) -> lfloat",
+          "behavior": "从规范文本精确构造 B2 的 lfloat",
+          "effect": "allocates",
+          "additional_errors": []
+        },
+        {
+          "signature": "format(decimal value) -> str",
+          "behavior": "规范 ASCII 文本，可以精确解析回原值",
+          "effect": "allocates",
+          "additional_errors": []
+        },
+        {
+          "signature": "add(decimal left, decimal right) -> decimal",
+          "behavior": "精确加",
+          "effect": "allocates",
+          "additional_errors": [
+            "X06-RUNTIME-033"
+          ]
+        },
+        {
+          "signature": "sub(decimal left, decimal right) -> decimal",
+          "behavior": "精确减",
+          "effect": "allocates",
+          "additional_errors": [
+            "X06-RUNTIME-033"
+          ]
+        },
+        {
+          "signature": "mul(decimal left, decimal right) -> decimal",
+          "behavior": "精确乘",
+          "effect": "allocates",
+          "additional_errors": [
+            "X06-RUNTIME-033"
+          ]
+        },
+        {
+          "signature": "div(decimal left, decimal right, int precision, str rounding) -> decimal",
+          "behavior": "对精确商按有效位舍入一次",
+          "effect": "allocates",
+          "additional_errors": [
+            "X06-RUNTIME-012",
+            "X06-RUNTIME-013",
+            "X06-RUNTIME-033"
+          ]
+        },
+        {
+          "signature": "round(decimal value, int precision, str rounding) -> decimal",
+          "behavior": "按有效位舍入一次",
+          "effect": "allocates",
+          "additional_errors": [
+            "X06-RUNTIME-012",
+            "X06-RUNTIME-033"
+          ]
+        },
+        {
+          "signature": "quantize(decimal value, int scale, str rounding) -> decimal",
+          "behavior": "按步长 10^-scale 舍入并规范化",
+          "effect": "allocates",
+          "additional_errors": [
+            "X06-RUNTIME-012",
+            "X06-RUNTIME-033"
+          ]
+        },
+        {
+          "signature": "compare(decimal left, decimal right) -> int",
+          "behavior": "精确比较，返回 -1/0/1",
+          "effect": "allocates",
+          "additional_errors": []
+        },
+        {
+          "signature": "equal(decimal left, decimal right) -> bool",
+          "behavior": "比较规范数值",
+          "effect": "pure",
+          "additional_errors": []
+        },
+        {
+          "signature": "hash(decimal value) -> lint",
+          "behavior": "对规范 ASCII 文本执行 FNV-1a-64",
+          "effect": "allocates",
+          "additional_errors": []
+        }
+      ],
+      "contract": {
+        "representation": "规范 (C,s)，C × 10^-s；非零 C 无前导和末尾零，零为 (0,0)",
+        "parse_ascii_regex": "[+-]?[0-9]+(\\.[0-9]+)?([eE][+-]?[0-9]+)?",
+        "parse_order": [
+          "总字节预算",
+          "全串语法",
+          "原始系数位数",
+          "原始指数",
+          "规范结果"
+        ],
+        "plain_format_max_digits": 4096,
+        "format_max_bytes": 4103,
+        "format_exponent": "<C>e<-s>，小写 e，正指数无 +",
+        "context": "按次显式参数；add/sub/mul 精确；无隐式传播",
+        "rounding": {
+          "half_even": "最近，同距取偶",
+          "half_up": "最近，同距远离零",
+          "half_down": "最近，同距靠近零",
+          "toward_zero": "向零",
+          "away_from_zero": "远离零",
+          "floor": "向负无穷",
+          "ceiling": "向正无穷"
+        },
+        "significant_quantum": "10^(floor(log10(abs(exact_value)))-precision+1)",
+        "quantize_quantum": "10^-scale",
+        "hash": {
+          "algorithm": "FNV-1a-64",
+          "input": "按 format 生成的 ASCII 字节",
+          "offset_hex": "cbf29ce484222325",
+          "prime_hex": "00000100000001b3",
+          "wrap_bits": 64
+        },
+        "b2": "显式数值转换，显示尾零不参与 B5 身份"
+      }
+    },
+    {
+      "canonical": "stdlib.fractions",
+      "aliases": [
+        "std.fractions",
+        "stdlib.fractions"
+      ],
+      "capability_mask": 0,
+      "value_types": [
+        "fraction"
+      ],
+      "exports": [
+        {
+          "signature": "make(lint numerator, lint denominator) -> fraction",
+          "behavior": "符号归一、约分、检查分量",
+          "effect": "allocates",
+          "additional_errors": [
+            "X06-RUNTIME-033",
+            "X06-RUNTIME-013"
+          ]
+        },
+        {
+          "signature": "numerator(fraction value) -> lint",
+          "behavior": "返回规范分子",
+          "effect": "allocates",
+          "additional_errors": []
+        },
+        {
+          "signature": "denominator(fraction value) -> lint",
+          "behavior": "返回规范正分母",
+          "effect": "allocates",
+          "additional_errors": []
+        },
+        {
+          "signature": "format(fraction value) -> str",
+          "behavior": "输出 p/q",
+          "effect": "allocates",
+          "additional_errors": []
+        },
+        {
+          "signature": "add(fraction left, fraction right) -> fraction",
+          "behavior": "精确加后归一",
+          "effect": "allocates",
+          "additional_errors": [
+            "X06-RUNTIME-033"
+          ]
+        },
+        {
+          "signature": "sub(fraction left, fraction right) -> fraction",
+          "behavior": "精确减后归一",
+          "effect": "allocates",
+          "additional_errors": [
+            "X06-RUNTIME-033"
+          ]
+        },
+        {
+          "signature": "mul(fraction left, fraction right) -> fraction",
+          "behavior": "精确乘后归一",
+          "effect": "allocates",
+          "additional_errors": [
+            "X06-RUNTIME-033"
+          ]
+        },
+        {
+          "signature": "div(fraction left, fraction right) -> fraction",
+          "behavior": "精确除后归一",
+          "effect": "allocates",
+          "additional_errors": [
+            "X06-RUNTIME-013",
+            "X06-RUNTIME-033"
+          ]
+        },
+        {
+          "signature": "compare(fraction left, fraction right) -> int",
+          "behavior": "精确交叉乘积比较，返回 -1/0/1",
+          "effect": "allocates",
+          "additional_errors": []
+        },
+        {
+          "signature": "from_decimal(decimal value) -> fraction",
+          "behavior": "精确构造，约分后检查结果域",
+          "effect": "allocates",
+          "additional_errors": [
+            "X06-RUNTIME-033"
+          ]
+        },
+        {
+          "signature": "to_decimal(fraction value, int precision, str rounding) -> decimal",
+          "behavior": "精确商用 decimal 的显式舍入",
+          "effect": "allocates",
+          "additional_errors": [
+            "X06-RUNTIME-012",
+            "X06-RUNTIME-033"
+          ]
+        },
+        {
+          "signature": "to_float_lossy(fraction value) -> float",
+          "behavior": "精确商直接舍入为最近 binary64，同距取偶",
+          "effect": "allocates",
+          "additional_errors": [
+            "X06-RUNTIME-009"
+          ]
+        }
+      ],
+      "contract": {
+        "representation": "(p,q)，q>0，gcd(abs(p),q)=1，零 (0,1)",
+        "format": "p/q",
+        "format_max_bytes": 8194,
+        "arithmetic": "精确运算与约分，规范结果两侧分别检查",
+        "float_rounding": "对准确 p/q 一次舍入，最近同距取偶；允许次正规和有符号零，溢出使用 009",
+        "new_dependency_edge": "num-integer =0.1.47 / std"
+      }
+    },
+    {
+      "canonical": "stdlib.statistics",
+      "aliases": [
+        "std.statistics",
+        "stdlib.statistics"
+      ],
+      "capability_mask": 0,
+      "value_types": [],
+      "exports": [
+        {
+          "signature": "mean([float] values) -> float",
+          "behavior": "精确算术均值一次舍入",
+          "effect": "allocates",
+          "additional_errors": [
+            "STATISTICS_LIMIT_EXCEEDED",
+            "STATISTICS_EMPTY",
+            "X06-RUNTIME-012"
+          ]
+        },
+        {
+          "signature": "median([float] values) -> float",
+          "behavior": "中央项或两项精确平均一次舍入",
+          "effect": "allocates",
+          "additional_errors": [
+            "STATISTICS_LIMIT_EXCEEDED",
+            "STATISTICS_EMPTY",
+            "X06-RUNTIME-012"
+          ]
+        },
+        {
+          "signature": "variance([float] values, bool sample) -> float",
+          "behavior": "用样本或总体口径，精确方差一次舍入",
+          "effect": "allocates",
+          "additional_errors": [
+            "STATISTICS_LIMIT_EXCEEDED",
+            "STATISTICS_EMPTY",
+            "X06-RUNTIME-012",
+            "X06-RUNTIME-009"
+          ]
+        },
+        {
+          "signature": "stddev([float] values, bool sample) -> float",
+          "behavior": "精确方差的平方根一次舍入",
+          "effect": "allocates",
+          "additional_errors": [
+            "STATISTICS_LIMIT_EXCEEDED",
+            "STATISTICS_EMPTY",
+            "X06-RUNTIME-012",
+            "X06-RUNTIME-009"
+          ]
+        }
+      ],
+      "contract": {
+        "existing_b1_exports": [
+          "sum([int] values) -> int",
+          "min([int] values) -> int",
+          "max([int] values) -> int"
+        ],
+        "input_shape": "一维 [float]，只读，所有项有限",
+        "count_order": [
+          "超过上限",
+          "空数组",
+          "样本仅一项",
+          "按索引验每项"
+        ],
+        "normalization": "所有输出零规范为 +0.0",
+        "algorithm": {
+          "version": 1,
+          "units": "I_i = x_i * 2^1074",
+          "sum": "S = sum(I_i)",
+          "squares": "Q = sum(I_i^2)",
+          "mean": "S / (n * 2^1074)",
+          "median": "中位，偶数长度用精确两项平均",
+          "variance": "(n*Q-S^2)/(n*(n-sample)*2^2148)",
+          "stddev": "round_binary64(sqrt(exact_variance))，整数比值的平方中点比较",
+          "median_sort": "归并排序，最多 n*ceil(log2(n)) 次比较"
+        },
+        "error_bound": "最近 binary64，同距取偶；绝对误差至多相邻间距的一半；次正规间距 2^-1074",
+        "platform_comparison": "Windows/Linux/macOS 与 VM/O0/O3 成功值 64 位逐位一致"
+      }
+    },
+    {
+      "canonical": "stdlib.random",
+      "aliases": [
+        "std.random",
+        "stdlib.random"
+      ],
+      "capability_mask": 0,
+      "value_types": [
+        "random_state"
+      ],
+      "exports": [
+        {
+          "signature": "algorithm() -> str",
+          "behavior": "固定的 splitmix64-v1 算法标识",
+          "effect": "allocates",
+          "additional_errors": []
+        },
+        {
+          "signature": "seed(lint value) -> random_state",
+          "behavior": "按 u64 区间接纳种子，含零",
+          "effect": "allocates",
+          "additional_errors": [
+            "X06-RUNTIME-012"
+          ]
+        },
+        {
+          "signature": "next(random_state state) -> random_state",
+          "behavior": "返回推进后的独立值",
+          "effect": "allocates",
+          "additional_errors": []
+        },
+        {
+          "signature": "uint64(random_state state) -> lint",
+          "behavior": "读取当前混合词，无状态推进",
+          "effect": "allocates",
+          "additional_errors": []
+        },
+        {
+          "signature": "unit_float(random_state state) -> float",
+          "behavior": "从当前混合词高 53 位生成 [0,1) 内浮点",
+          "effect": "pure",
+          "additional_errors": []
+        }
+      ],
+      "contract": {
+        "algorithm": "SplitMix64",
+        "algorithm_version": "splitmix64-v1",
+        "state_bits": 64,
+        "seed_range_inclusive": [
+          "0",
+          "18446744073709551615"
+        ],
+        "increment_hex": "9e3779b97f4a7c15",
+        "first_multiplier_hex": "bf58476d1ce4e5b9",
+        "second_multiplier_hex": "94d049bb133111eb",
+        "shifts": [
+          30,
+          27,
+          31
+        ],
+        "arithmetic": "所有乘加按 u64 回绕，右移逻辑补零",
+        "draw_rule": "读取前先用 next 推进；直接读 seed 值等于 mix(seed)",
+        "unit_float": "(uint64(state) >> 11) * 2^-53",
+        "state_copy": "不可变、确定性地从旧状态分支",
+        "concurrency": "每个任务以显式种子创建自己的同线程状态",
+        "cryptographic": false
+      }
+    }
+  ],
+  "errors": {
+    "X04-TYPE-002": {
+      "kind": "static_call_error",
+      "trigger": "静态签名"
+    },
+    "X06-RUNTIME-002": {
+      "kind": "TypeError",
+      "trigger": "Runtime 类型/数组元素类型不符"
+    },
+    "X06-RUNTIME-009": {
+      "kind": "ArithmeticError",
+      "trigger": "binary64 最终结果为无穷大"
+    },
+    "X06-RUNTIME-010": {
+      "kind": "ConcurrencyError",
+      "trigger": "Runtime 拒绝跨线程"
+    },
+    "X06-RUNTIME-011": {
+      "kind": "ResourceError",
+      "trigger": "受控分配失败"
+    },
+    "X06-RUNTIME-012": {
+      "kind": "TypeError",
+      "trigger": "输入语法、显式参数、种子或统计输入域"
+    },
+    "X06-RUNTIME-013": {
+      "kind": "ArithmeticError",
+      "trigger": "decimal 除零、fraction 零分母或除以零分数"
+    },
+    "X06-RUNTIME-033": {
+      "kind": "ResourceError",
+      "trigger": "decimal/fraction 数值超预算"
+    },
+    "STATISTICS_EMPTY": {
+      "kind": "Error",
+      "trigger": "浮点统计数组为空"
+    },
+    "STATISTICS_LIMIT_EXCEEDED": {
+      "kind": "ResourceError",
+      "trigger": "统计数组超过 65536 项"
+    },
+    "X09-DRIVER-001": {
+      "kind": "run_cancelled",
+      "trigger": "根运行取消"
+    },
+    "X09-DRIVER-002": {
+      "kind": "run_deadline",
+      "trigger": "根运行截止"
+    }
+  },
+  "limits": [
+    {
+      "id": "decimal_parse_bytes",
+      "min": 0,
+      "max": 8192,
+      "unit": "UTF-8 字节",
+      "error": "X06-RUNTIME-033",
+      "scope": "parse 输入"
+    },
+    {
+      "id": "decimal_coefficient_digits",
+      "min": 1,
+      "max": 4096,
+      "unit": "十进制位",
+      "error": "X06-RUNTIME-033",
+      "scope": "原始解析系数、from_lint 输入系数与规范结果；from_lfloat 查规范系数"
+    },
+    {
+      "id": "decimal_exponent_and_canonical_scale",
+      "min": -4096,
+      "max": 4096,
+      "unit": "整数",
+      "error": "X06-RUNTIME-033",
+      "scope": "原始指数与规范 scale"
+    },
+    {
+      "id": "decimal_scale_argument",
+      "min": -4096,
+      "max": 4096,
+      "unit": "整数",
+      "error": "X06-RUNTIME-012",
+      "scope": "from_lint、quantize"
+    },
+    {
+      "id": "decimal_precision",
+      "min": 1,
+      "max": 4096,
+      "unit": "有效十进制位",
+      "error": "X06-RUNTIME-012",
+      "scope": "div、round、fractions.to_decimal"
+    },
+    {
+      "id": "fraction_component_digits",
+      "min": 1,
+      "max": 4096,
+      "unit": "十进制位",
+      "error": "X06-RUNTIME-033",
+      "scope": "构造两侧与规范结果两侧"
+    },
+    {
+      "id": "decimal_fraction_work_digits",
+      "min": 1,
+      "max": 16384,
+      "unit": "十进制位",
+      "error": "X06-RUNTIME-033",
+      "scope": "单个中间整数"
+    },
+    {
+      "id": "statistics_input_items",
+      "min": 0,
+      "max": 65536,
+      "unit": "项",
+      "error": "STATISTICS_LIMIT_EXCEEDED",
+      "scope": "一维数组；0 项有单独空集错误"
+    },
+    {
+      "id": "statistics_median_scratch_bytes",
+      "min": 0,
+      "max": 1048576,
+      "unit": "字节",
+      "error": "X06-RUNTIME-011",
+      "scope": "两个紧凑 64 位归并缓冲区；结构上界，错误仅用于真实分配失败"
+    },
+    {
+      "id": "statistics_integer_work_bits",
+      "min": 0,
+      "max": 8192,
+      "unit": "位",
+      "error": "X06-RUNTIME-011",
+      "scope": "单个精确归约或中点整数；结构上界，错误仅用于真实分配失败"
+    },
+    {
+      "id": "random_seed",
+      "min": "0",
+      "max": "18446744073709551615",
+      "unit": "整数",
+      "error": "X06-RUNTIME-012",
+      "scope": "随机种子域，字符串保存全宽整数"
+    },
+    {
+      "id": "random_advance",
+      "min": 1,
+      "max": 1,
+      "unit": "步",
+      "error": null,
+      "scope": "固定单步，无次数参数"
+    }
+  ],
+  "versions": {
+    "baseline": {
+      "runtime_abi": "1.21",
+      "generator": 29,
+      "archive_index": "1.1",
+      "stdlib_interface": 1,
+      "xiaoc_container": "1.0",
+      "xar_container": "1.0",
+      "tac_bytecode_abi": 1
+    },
+    "candidate": {
+      "runtime_abi": "1.22",
+      "generator": 30,
+      "archive_index": "1.1",
+      "stdlib_interface": 1,
+      "xiaoc_container": "1.0",
+      "xar_container": "1.0",
+      "tac_bytecode_abi": 1
+    },
+    "grounds": {
+      "runtime_abi": "新增 3 种不透明值、所有权边界、标签与宿主调用",
+      "generator": "新增类型和 intrinsic 降低",
+      "archive_index": "沿用现有身份字段；新增必需字段再评审 1.2",
+      "tac_bytecode_abi": "由既有指令和类型身份表达；若编码结构发生不兼容变化单独评审"
+    },
+    "intrinsic": {
+      "active_id_max": 89,
+      "tombstones": [
+        100
+      ],
+      "candidate_first": 90,
+      "assigned": false
+    },
+    "matrix": [
+      "B5→B5 执行",
+      "B5→B4 预检拒绝、零用户事件",
+      "B4→B5 按载体原有兼容谓词验收或拒绝",
+      "旧源重建",
+      "冷热缓存",
+      "原生元数据与 COFF 导出"
+    ]
+  },
+  "performance": {
+    "status": "candidate",
+    "processes": 5,
+    "warmups": 1,
+    "min_window_ms": 50,
+    "calibration_target_ms": 100,
+    "max_repeat": 16777216,
+    "vm_seconds": 10,
+    "native_seconds": 2,
+    "peak_rss_increment_bytes": 67108864,
+    "numeric_digit_scales": [
+      1024,
+      2048,
+      4096
+    ],
+    "statistics_items": [
+      16384,
+      32768,
+      65536
+    ],
+    "random_draws": [
+      16384,
+      32768,
+      65536
+    ],
+    "doubling_ratio": {
+      "decimal": 4,
+      "fractions": 4,
+      "statistics": 3,
+      "random": 3
+    }
+  },
+  "vectors": {
+    "decimal": [
+      {
+        "expression": "format(parse(\"1.2500\"))",
+        "value": "1.25"
+      },
+      {
+        "expression": "div(1,3,3,half_even)",
+        "value": "0.333"
+      },
+      {
+        "expression": "round(-1.245,3,half_even)",
+        "value": "-1.24"
+      },
+      {
+        "expression": "round(-1.245,3,floor)",
+        "value": "-1.25"
+      },
+      {
+        "expression": "quantize(1.2451,2,half_even)",
+        "value": "1.25"
+      },
+      {
+        "expression": "round(1,0,half_even)",
+        "error": "X06-RUNTIME-012"
+      },
+      {
+        "expression": "div(1,0,3,half_even)",
+        "error": "X06-RUNTIME-013"
+      },
+      {
+        "expression": "parse(\".5\")",
+        "error": "X06-RUNTIME-012"
+      },
+      {
+        "expression": "parse(\"1e4096\")",
+        "value": "1e4096"
+      },
+      {
+        "expression": "parse(\"1e4097\")",
+        "error": "X06-RUNTIME-033"
+      }
+    ],
+    "fractions": [
+      {
+        "expression": "make(2,-4)",
+        "value": "-1/2"
+      },
+      {
+        "expression": "make(0,-6)",
+        "value": "0/1"
+      },
+      {
+        "expression": "make(1,0)",
+        "error": "X06-RUNTIME-013"
+      },
+      {
+        "expression": "from_decimal(1e-4096)",
+        "error": "X06-RUNTIME-033"
+      },
+      {
+        "expression": "to_float_lossy((10^4000+1)/10^4000)",
+        "bits": "3ff0000000000000"
+      },
+      {
+        "expression": "to_float_lossy(-1/10^4000)",
+        "bits": "8000000000000000"
+      },
+      {
+        "expression": "to_float_lossy(2^1024)",
+        "error": "X06-RUNTIME-009"
+      }
+    ],
+    "statistics": [
+      {
+        "expression": "mean([1e16,1,-1e16])",
+        "bits": "3fd5555555555555"
+      },
+      {
+        "expression": "mean([1e16,-1e16,1])",
+        "bits": "3fd5555555555555"
+      },
+      {
+        "expression": "variance([1,2,3],false)",
+        "bits": "3fe5555555555555"
+      },
+      {
+        "expression": "stddev([1,2,3],false)",
+        "bits": "3fea20bd700c2c3e"
+      },
+      {
+        "expression": "variance([-MAX,MAX],false)",
+        "error": "X06-RUNTIME-009"
+      },
+      {
+        "expression": "stddev([-MAX,MAX],false)",
+        "bits": "7fefffffffffffff"
+      },
+      {
+        "expression": "variance([-MIN_SUBNORMAL,MIN_SUBNORMAL],false)",
+        "bits": "0000000000000000"
+      },
+      {
+        "expression": "stddev([-MIN_SUBNORMAL,MIN_SUBNORMAL],false)",
+        "bits": "0000000000000001"
+      },
+      {
+        "expression": "mean([])",
+        "error": "STATISTICS_EMPTY"
+      },
+      {
+        "expression": "variance([1],true)",
+        "error": "X06-RUNTIME-012"
+      },
+      {
+        "expression": "mean([NaN])",
+        "error": "X06-RUNTIME-012"
+      },
+      {
+        "expression": "mean(65537 finite items)",
+        "error": "STATISTICS_LIMIT_EXCEEDED"
+      }
+    ],
+    "random": {
+      "seed_zero_first_four_word_hex": [
+        "e220a8397b1dcdaf",
+        "6e789e6aa1b965f4",
+        "06c45d188009454f",
+        "f88bb8a8724c81ec"
+      ],
+      "first_unit_float_hex": "3fec4415072f63b9",
+      "errors": [
+        {
+          "seed": "-1",
+          "error": "X06-RUNTIME-012"
+        },
+        {
+          "seed": "18446744073709551616",
+          "error": "X06-RUNTIME-012"
+        }
+      ]
+    }
+  },
+  "batches": {
+    "B5A": {
+      "original": [
+        "B5-1",
+        "B5-2"
+      ],
+      "scope": "decimal 与 fractions 内核及 B2 复验"
+    },
+    "B5B": {
+      "original": [
+        "B5-3",
+        "B5-4"
+      ],
+      "scope": "统计与随机内核及 B1/选择器复验"
+    },
+    "B5C": {
+      "original": [
+        "B5-5"
+      ],
+      "scope": "语言、VM/LLVM/C ABI、归档、移除与隔离"
+    },
+    "B5D": {
+      "original": [
+        "B5-6"
+      ],
+      "scope": "三平台宿主/产品、教程、性能、收口与 B6 交接"
+    }
+  },
+  "decisions": [
+    {
+      "id": "B5-0-API",
+      "item": "35 项新增签名、三种值类型、显式上下文、转换与延期边界",
+      "status": "pending"
+    },
+    {
+      "id": "B5-0-DEPS",
+      "item": "锁定依赖、num-integer 直依赖和同源三平台回放",
+      "status": "pending"
+    },
+    {
+      "id": "B5-0-LIMITS",
+      "item": "配额、运行检查点、性能与正确舍入误差契约",
+      "status": "pending"
+    },
+    {
+      "id": "B5-0-CARRIER",
+      "item": "版本候选、intrinsic/C 符号和载体矩阵",
+      "status": "pending"
+    },
+    {
+      "id": "B5-0-MACOS",
+      "item": "同锁同特性的 macOS ARM64 原生回放",
+      "status": "pending"
+    }
+  ],
+  "evidence": {
+    "contract": "../../../20o-b5-0-freeze.md",
+    "dependencies": "probe/dependencies.json",
+    "windows": "logs/windows.log",
+    "linux": "logs/linux-wsl.log",
+    "macos_cross": "logs/macos-cross-check.log",
+    "macos_native_status": "pending",
+    "runtime": "logs/runtime.log",
+    "independent_reference": "logs/reference.log",
+    "tutorials": "tutorials.json"
+  }
+}

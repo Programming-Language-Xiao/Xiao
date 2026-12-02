@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "manifests": {
+    "probe": "Cargo.toml",
+    "probe_lock": "Cargo.lock",
+    "product": "core/rust/Cargo.toml",
+    "product_locks": [
+      "core/rust/Cargo.lock",
+      "tests/benchmarks/Cargo.lock"
+    ]
+  },
+  "notes": [
+    "探针六个包按锁定的包版本、来源和 SHA-256 核对两份产品锁",
+    "候选新增 num-integer 直依赖边，未引入新锁定包",
+    "getrandom 已在两份产品锁中，B5 四库没有该依赖边"
+  ],
+  "packages": [
+    {
+      "name": "autocfg",
+      "version": "1.5.1",
+      "scope": "build",
+      "license": "Apache-2.0 OR MIT",
+      "rust_version": "1.0",
+      "features": [
+        "default"
+      ],
+      "checksum": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
+    },
+    {
+      "name": "bigdecimal",
+      "version": "0.4.11",
+      "scope": "direct",
+      "license": "MIT/Apache-2.0",
+      "rust_version": null,
+      "features": [
+        "std"
+      ],
+      "default_features": false,
+      "checksum": "8fa3f3d8cbf4dffcfe4991de61d012bef509a409ecbe9dd41049bfe32b4d4653"
+    },
+    {
+      "name": "libm",
+      "version": "0.2.16",
+      "scope": "direct",
+      "license": "MIT",
+      "rust_version": "1.63",
+      "features": [
+        "arch"
+      ],
+      "default_features": true,
+      "probe_only_extra_feature": "force-soft-floats",
+      "checksum": "b6d2cec3eae94f9f509c767b45932f1ada8350c4bdb85af2fcab4a3c14807981"
+    },
+    {
+      "name": "num-bigint",
+      "version": "0.4.8",
+      "scope": "direct",
+      "license": "MIT OR Apache-2.0",
+      "rust_version": "1.60",
+      "features": [
+        "std"
+      ],
+      "default_features": false,
+      "checksum": "c89e69e7e0f03bea5ef08013795c25018e101932225a656383bd384495ecc367"
+    },
+    {
+      "name": "num-integer",
+      "version": "0.1.47",
+      "scope": "product_transitive_candidate_direct",
+      "license": "MIT OR Apache-2.0",
+      "rust_version": "1.31",
+      "features": [
+        "i128",
+        "std"
+      ],
+      "default_features": false,
+      "checksum": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b"
+    },
+    {
+      "name": "num-traits",
+      "version": "0.2.19",
+      "scope": "transitive",
+      "license": "MIT OR Apache-2.0",
+      "rust_version": "1.60",
+      "features": [
+        "i128",
+        "std"
+      ],
+      "checksum": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841"
+    }
+  ]
+}

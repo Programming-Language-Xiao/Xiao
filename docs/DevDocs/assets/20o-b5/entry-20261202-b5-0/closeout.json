@@ -1,0 +1,469 @@
+{
+  "schema_version": 1,
+  "stage": "B5-0",
+  "recorded_on": "2026-12-02",
+  "status": "pending_hub_signoff_and_macos_native_probe",
+  "b5_0_started": true,
+  "b5_0_local_deliverables_complete": true,
+  "b5_0_passed": false,
+  "b5_a_entry_ready": false,
+  "decisions_approved": false,
+  "contract_candidate_recorded": true,
+  "tutorial_candidates_recorded": true,
+  "b5_started": false,
+  "b5_product_started": false,
+  "no_product_change": true,
+  "registry_entries_created": false,
+  "official_tutorials_changed": false,
+  "test_fixtures_installed": false,
+  "old_721_executed": false,
+  "committed": false,
+  "pushed": false,
+  "baseline": {
+    "commit": "c10c68539b8a1a0e18654eb3e2ff377195f46a9a",
+    "tree": "6fb0cd215b0663ffcc8cbac2eb17ec12ba712b8f",
+    "stdlib_tree": "0f2e91c36f088e4625c865e70d433cd6bf023f09",
+    "b4_passed": true,
+    "b4_handoff": {
+      "path": "docs/DevDocs/assets/20o-b4/entry-20261202-b4d/b5-handoff.json",
+      "status_at_recording": "restricted",
+      "b5_started": false,
+      "bytes": 4066,
+      "sha256": "53f7cf0dca1c2678bad83042f0030801d643612a360c2725524b74a983298868"
+    },
+    "b2_c_public_closeout": {
+      "runtime_abi": "1.19",
+      "generator": 22
+    },
+    "runtime_abi": "1.21",
+    "generator": 29,
+    "archive_index": "1.1",
+    "stdlib_interface": 1,
+    "xiaoc_container": "1.0",
+    "xar_container": "1.0",
+    "tac_bytecode_abi": 1,
+    "logs": [
+      "docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/logs/baseline.log",
+      "docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/logs/runtime-build.log",
+      "docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/logs/runtime.log"
+    ],
+    "product_locks": [
+      {
+        "path": "core/rust/Cargo.lock",
+        "bytes": 21000,
+        "sha256": "1d29b7a7d6ebf3d80278aa1d41e9c22f8aa7cdc4f99fa58fbd87f0d8d21c80a2"
+      },
+      {
+        "path": "tests/benchmarks/Cargo.lock",
+        "bytes": 20604,
+        "sha256": "f3b68023a16c42bc68aa7c168a6cd7e1f904dfb1760985321ba01b6a9821af6a"
+      }
+    ]
+  },
+  "host_probe": {
+    "toolchain": "1.96.0",
+    "probe_profiles": [
+      "default",
+      "generic-libm"
+    ],
+    "windows": {
+      "target": "x86_64-pc-windows-msvc",
+      "kind": "native",
+      "status": "passed",
+      "mode_exit_codes": [
+        0,
+        0
+      ],
+      "log": "docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/logs/windows.log",
+      "decimal_environment_override": {
+        "mode_exit_codes": [
+          0,
+          0
+        ],
+        "log": "docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/logs/windows-decimal-env.log"
+      }
+    },
+    "linux": {
+      "target": "x86_64-unknown-linux-gnu",
+      "kind": "WSL2 native Linux executable",
+      "status": "passed",
+      "mode_exit_codes": [
+        0,
+        0
+      ],
+      "log": "docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/logs/linux-wsl.log"
+    },
+    "macos": {
+      "target": "aarch64-apple-darwin",
+      "cross": {
+        "kind": "cargo check in WSL2",
+        "status": "passed",
+        "mode_exit_codes": [
+          0,
+          0
+        ],
+        "rust_std_sha256": "439c4f71060b913e00db3a2e01340b2da0aa49978b843e36871f3250267c63f8",
+        "log": "docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/logs/macos-cross-check.log",
+        "setup": "docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/logs/macos-cross-setup.log"
+      },
+      "native": {
+        "status": "unverifiable_in_current_session",
+        "replay": "python3 -B -X utf8 probe/run.py aarch64-apple-darwin macos-replay.log"
+      }
+    },
+    "comparison": {
+      "semantic_lines_per_run": 108,
+      "equal_configurations": 4,
+      "independent_vectors": {
+        "random": 20,
+        "statistics": 16
+      },
+      "log": "docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/logs/reference.log"
+    }
+  },
+  "tutorials": {
+    "status": "planned",
+    "modules": 4,
+    "parsed_import_variants": 8,
+    "syntax_diagnostics": 0,
+    "independent_goldens": 4,
+    "stderr_utf8": "",
+    "exit_code_expected": 0,
+    "product_execution": "pending_B5D",
+    "matrix": "docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/tutorials.json",
+    "log": "docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/logs/tutorial-syntax.log"
+  },
+  "handoff": {
+    "waiting_for": [
+      "B5-0-API",
+      "B5-0-DEPS",
+      "B5-0-LIMITS",
+      "B5-0-CARRIER",
+      "B5-0-MACOS"
+    ],
+    "recommended_batches": {
+      "B5A": {
+        "original": [
+          "B5-1",
+          "B5-2"
+        ],
+        "scope": "decimal 与 fractions 内核及 B2 复验"
+      },
+      "B5B": {
+        "original": [
+          "B5-3",
+          "B5-4"
+        ],
+        "scope": "统计与随机内核及 B1/选择器复验"
+      },
+      "B5C": {
+        "original": [
+          "B5-5"
+        ],
+        "scope": "语言、VM/LLVM/C ABI、归档、移除与隔离"
+      },
+      "B5D": {
+        "original": [
+          "B5-6"
+        ],
+        "scope": "三平台宿主/产品、教程、性能、收口与 B6 交接"
+      }
+    },
+    "implementation_versions": {
+      "runtime_abi": "1.22",
+      "generator": 30,
+      "archive_index": "1.1",
+      "stdlib_interface": 1,
+      "xiaoc_container": "1.0",
+      "xar_container": "1.0",
+      "tac_bytecode_abi": 1
+    }
+  },
+  "verification": {
+    "bun": "1.4.0",
+    "doc_gates": {
+      "docs": {
+        "command": "bun run check:docs",
+        "exit_code": 0,
+        "status": "passed",
+        "log": "docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/logs/docs.log"
+      },
+      "layout": {
+        "command": "bun run check:layout",
+        "exit_code": 0,
+        "status": "passed",
+        "log": "docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/logs/layout.log"
+      }
+    },
+    "linked_documents_checked": true,
+    "local_markdown_links": 94,
+    "contract_crosscheck": {
+      "signatures": 35,
+      "limits": 12,
+      "error_codes": 12,
+      "locked_packages": 6,
+      "tutorial_pairs": 4
+    },
+    "git_diff_check": 0,
+    "protected_scope_diff": 0,
+    "product_locks_match_baseline": true,
+    "audit_log": "docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/logs/audit.log"
+  },
+  "artifacts": [
+    {
+      "path": "docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/candidates/tests/fixtures/docs/decimal/tutorial.stdout",
+      "bytes": 47,
+      "sha256": "af5922b1601788eb232d19e052d6852140866accf92c06c8528df8145d9a362f"
+    },
+    {
+      "path": "docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/candidates/tests/fixtures/docs/decimal/tutorial.xiao",
+      "bytes": 538,
+      "sha256": "13b4a1fcc4b953dba9a7193bc51dbfd8cc2d7f4dd89db65674684189643bef3b"
+    },
+    {
+      "path": "docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/candidates/tests/fixtures/docs/fractions/tutorial.stdout",
+      "bytes": 40,
+      "sha256": "6b907fd134186c3a7adf20df6facfabab0a7aec2409927def6c98352d417d0a9"
+    },
+    {
+      "path": "docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/candidates/tests/fixtures/docs/fractions/tutorial.xiao",
+      "bytes": 446,
+      "sha256": "53f35af1db465b0447c2ec5cabcc86f006adad1f61575c7c87d3b1a667b72962"
+    },
+    {
+      "path": "docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/candidates/tests/fixtures/docs/random/tutorial.stdout",
+      "bytes": 76,
+      "sha256": "c92ce80b75515b19040a72130b871da795bdfb012568f2db35d6956655461b16"
+    },
+    {
+      "path": "docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/candidates/tests/fixtures/docs/random/tutorial.xiao",
+      "bytes": 352,
+      "sha256": "3b54548be139d6d961b29a88bd9550b886dee00fc10c37dc9d81216efe953494"
+    },
+    {
+      "path": "docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/candidates/tests/fixtures/docs/statistics/tutorial.stdout",
+      "bytes": 50,
+      "sha256": "cdf3f57501a364f3f134310ade6206dfc2ce749bfcdd007235c1ec1710bbe27f"
+    },
+    {
+      "path": "docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/candidates/tests/fixtures/docs/statistics/tutorial.xiao",
+      "bytes": 446,
+      "sha256": "1b835b59fb81fa07bf340055ea8c6ffdf481794856b53c02d4ee062177a8745f"
+    },
+    {
+      "path": "docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/freeze.json",
+      "bytes": 26026,
+      "sha256": "017ba5d8e12d674555c4b5dd1da62b79262b1aa60a75874cc93a90be1cf8e5b6"
+    },
+    {
+      "path": "docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/logs/audit-initial.log",
+      "bytes": 4929,
+      "sha256": "15b2610357766abd384f0e9a6722543741db638f9814b7d7e0cbdc47c9c0da32"
+    },
+    {
+      "path": "docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/logs/audit.log",
+      "bytes": 4583,
+      "sha256": "66afdb7b047cf115ea696e6da625ed43f4c3d1da897269ea9360c525b39d9d4a"
+    },
+    {
+      "path": "docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/logs/baseline.log",
+      "bytes": 19547,
+      "sha256": "47691f497f466c424cc8d29dbf824f49b4c33767a107238e2cd4e60097b8fd11"
+    },
+    {
+      "path": "docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/logs/docs.log",
+      "bytes": 111,
+      "sha256": "72601f88ac21c2c8123c0aa60df0ed6b839830186a20ca4c29c0d189dae08284"
+    },
+    {
+      "path": "docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/logs/layout.log",
+      "bytes": 115,
+      "sha256": "252aac7b13874dece91366b0ed5efb88a36f2ea4e8127c0a33936ff2c822aa7d"
+    },
+    {
+      "path": "docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/logs/linux-wsl-initial.log",
+      "bytes": 5016,
+      "sha256": "64d7fb63120e2d75f3998cf30910891902d9926300749cc4b45f04db6cf163bc"
+    },
+    {
+      "path": "docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/logs/linux-wsl-typing-rerun.log",
+      "bytes": 4324,
+      "sha256": "2d4ae9bdabb05a77403880a17331ebb68bdcc00c0a7a2de629ae11916dba0163"
+    },
+    {
+      "path": "docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/logs/linux-wsl-typing.log",
+      "bytes": 4284,
+      "sha256": "84aee9316efa3e39d51468d087cb862d5beefa0a1e6875751976dfdf50613d06"
+    },
+    {
+      "path": "docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/logs/linux-wsl.log",
+      "bytes": 19533,
+      "sha256": "1a32caf45c19c13c14b0d9a8e0b29061a31028501fd78eeb4dcc5c82f1f60096"
+    },
+    {
+      "path": "docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/logs/macos-cross-check-typing-rerun.log",
+      "bytes": 4409,
+      "sha256": "ea123d82bf704c8b0668f5d8c0f1f65fcf59363e5916fa2e8eb98a0e2f335985"
+    },
+    {
+      "path": "docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/logs/macos-cross-check-typing.log",
+      "bytes": 4369,
+      "sha256": "0b7befbd606e6793d8fe9710bf0287b204622cd27170c6eb02cb5dd8c399e62f"
+    },
+    {
+      "path": "docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/logs/macos-cross-check.log",
+      "bytes": 3049,
+      "sha256": "3253c54d32f88759f30640a44044bfd8f5ff48e6b8841b1c2cd579b140482c22"
+    },
+    {
+      "path": "docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/logs/macos-cross-setup-initial.log",
+      "bytes": 2182,
+      "sha256": "d7c89ecd12197a6923e6f5fc22d48f846d7814acf4ad8bdd2842a4e1ef7574f2"
+    },
+    {
+      "path": "docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/logs/macos-cross-setup-typing-rerun.log",
+      "bytes": 3241,
+      "sha256": "2a355d1e2772ca88f1fb7c04a7a47d524ecd9d9effe78c5b55c9ff024b1138fd"
+    },
+    {
+      "path": "docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/logs/macos-cross-setup-typing.log",
+      "bytes": 3241,
+      "sha256": "df48b09488915ef698d44b59b1adedf0a3585db4b56208c155b12d0ece9c5ff3"
+    },
+    {
+      "path": "docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/logs/macos-cross-setup.log",
+      "bytes": 3239,
+      "sha256": "81d5c227d369d3b73ae839480713dc214252e0227448b83436274831019b111c"
+    },
+    {
+      "path": "docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/logs/reference.log",
+      "bytes": 472,
+      "sha256": "1068199ea953317d53717b8808deb903c8b79c0b89f1253a822aa016004f3a00"
+    },
+    {
+      "path": "docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/logs/runtime-build.log",
+      "bytes": 2114,
+      "sha256": "5f9edc5a672c49d3bc68ecaf3e0f57a6467b6083235b4558a3ab74d73d3ff9e9"
+    },
+    {
+      "path": "docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/logs/runtime.log",
+      "bytes": 1529,
+      "sha256": "565b2c0cb9f6f43dd6dc65ca5e10a201149cbc23be067b8d7019bf7353e7d872"
+    },
+    {
+      "path": "docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/logs/tutorial-syntax.log",
+      "bytes": 2612,
+      "sha256": "0bcf9163c8f393fb53b322113ab8807d4a2b4f86e3f7f7531a719566d5d48520"
+    },
+    {
+      "path": "docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/logs/windows-decimal-env.log",
+      "bytes": 19752,
+      "sha256": "349e3d2eef299a797ab163016595ca5d08ba11801deae480ed10026f9104ed66"
+    },
+    {
+      "path": "docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/logs/windows-initial.log",
+      "bytes": 5144,
+      "sha256": "9ffe4cbcaebd681d169c2688779d6dfa4341a3efeaa1030536681f68e805be6e"
+    },
+    {
+      "path": "docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/logs/windows-typing-rerun.log",
+      "bytes": 4431,
+      "sha256": "c7d8f8fc1918d8d97e51185cd714c7db64e1bc64f3974e20e2894bb08e9b76c5"
+    },
+    {
+      "path": "docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/logs/windows-typing.log",
+      "bytes": 4391,
+      "sha256": "801da67440cc6a6b41f82119464aa8ca3f796fa1264ae74ae7eb8d8dcfcb4528"
+    },
+    {
+      "path": "docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/logs/windows.log",
+      "bytes": 19904,
+      "sha256": "f4bdd74443fc5764465c2d9127f56c13bca32e65f6212d6412b96c8d42040125"
+    },
+    {
+      "path": "docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/probe/audit.py",
+      "bytes": 6274,
+      "sha256": "b4f89eafbb5ff3fa86a2866df7b2e36f86142277c29ae7daac0da87d1501e49e"
+    },
+    {
+      "path": "docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/probe/Cargo.lock",
+      "bytes": 1599,
+      "sha256": "311b8c09844b6d5a62c5953c38a38b4927b20bd5394f5ea1e3aa358be976225e"
+    },
+    {
+      "path": "docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/probe/Cargo.toml",
+      "bytes": 440,
+      "sha256": "ba0b62cbdaaac468a96cb4359950f42a278a9588f808f0b8bbac19dc94ed044b"
+    },
+    {
+      "path": "docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/probe/dependencies.json",
+      "bytes": 2464,
+      "sha256": "4701692352b45d9442872cee8418ffebc7ffec58fb14faa1180fb5cc7facb4ef"
+    },
+    {
+      "path": "docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/probe/macos-cross.sh",
+      "bytes": 933,
+      "sha256": "1d45f66faf6f74d8600bdec5767c3cbec936de5cf423a02ca433c700db85c592"
+    },
+    {
+      "path": "docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/probe/reference.py",
+      "bytes": 6340,
+      "sha256": "c5cde034454c14760a7ae0e6fdf26f6a46a79f994d5c557f621ba154251c0612"
+    },
+    {
+      "path": "docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/probe/run.py",
+      "bytes": 3401,
+      "sha256": "880db879fc74d3192f8e15221204625a73c984446a6440f3072055e840a58ed5"
+    },
+    {
+      "path": "docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/probe/runtime.rs",
+      "bytes": 2130,
+      "sha256": "8d57411241f469e0ae868507b0b835140c3889281d9f32ed0e17d689cf2be6ca"
+    },
+    {
+      "path": "docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/probe/src/main.rs",
+      "bytes": 11288,
+      "sha256": "91bd5fb2942181abda0aae7f26ce5b54a833955e863c9272151508a28c58f287"
+    },
+    {
+      "path": "docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/README.md",
+      "bytes": 4625,
+      "sha256": "51328056272909e8216062a25679916d347333854577102dcdc34d819c3eeb79"
+    },
+    {
+      "path": "docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/tutorials/decimal.md",
+      "bytes": 1646,
+      "sha256": "cf9eccfc8e352fad276b0165444ae0f6b332f37ec3c2fb636cb186e316f3ab18"
+    },
+    {
+      "path": "docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/tutorials/fractions.md",
+      "bytes": 1458,
+      "sha256": "a75e0e60c4c03b60c4697ba895353c46a3a148f90381b0f26fc0f392c0950c4a"
+    },
+    {
+      "path": "docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/tutorials/random.md",
+      "bytes": 1442,
+      "sha256": "c7cf0765e276d9effcfcfd9866a1fe7703f2bda7db7cdb858e091833a726b43e"
+    },
+    {
+      "path": "docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/tutorials/statistics.md",
+      "bytes": 1505,
+      "sha256": "9c26fa52b3a2961d6dd550060be47f052bf23fd6144060f731047a2a465188c1"
+    },
+    {
+      "path": "docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/tutorials.json",
+      "bytes": 3138,
+      "sha256": "ce0ac18b1bb87c8fda9acd69f42a9fa2fca256594fbd9877a426bf16fca5b862"
+    }
+  ],
+  "contract": {
+    "path": "docs/DevDocs/20o-b5-0-freeze.md",
+    "bytes": 24207,
+    "sha256": "eb8590cf9e90d95b9e2dd3707d1b987221c58795ab600289bec9b289d1bd78fd"
+  },
+  "planning": {
+    "path": "docs/DevDocs/20o-b5-numeric-libraries-plan.md",
+    "bytes": 9099,
+    "sha256": "6f4cb3a7f14daf51097dbe7bbf6ce829fb4d9fff00dcbd16708f8ffc6fb17c0e"
+  }
+}

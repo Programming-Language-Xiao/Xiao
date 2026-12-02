@@ -1,0 +1,327 @@
+system=Windows release=11 machine=AMD64
+cwd=C:\Users\xiaoc\AppData\Local\Temp\xiao-b5-0-vsrw6mbc
+CARGO_TARGET_DIR=C:\Users\xiaoc\AppData\Local\Temp\xiao-b5-0-vsrw6mbc\target
+RUST_BIGDECIMAL_DEFAULT_PRECISION=7
+RUST_BIGDECIMAL_DEFAULT_ROUNDING_MODE=HalfUp
+$ rustc +1.96.0 -vV
+[stdout]
+rustc 1.96.0 (ac68faa20 2026-05-25)
+binary: rustc
+commit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96
+commit-date: 2026-05-25
+host: x86_64-pc-windows-msvc
+release: 1.96.0
+LLVM version: 22.1.2
+[stderr]
+[exit 0]
+$ cargo +1.96.0 -V
+[stdout]
+cargo 1.96.0 (30a34c682 2026-05-25)
+[stderr]
+[exit 0]
+$ cargo +1.96.0 tree --locked --target x86_64-pc-windows-msvc --offline -e features
+[stdout]
+xiao-b5-0-host-probe v0.0.0 (C:\Users\xiaoc\AppData\Local\Temp\xiao-b5-0-vsrw6mbc)
+├── bigdecimal feature "std"
+│   ├── bigdecimal v0.4.11
+│   │   ├── num-bigint v0.4.8
+│   │   │   ├── num-integer feature "i128"
+│   │   │   │   └── num-integer v0.1.47
+│   │   │   │       └── num-traits feature "i128"
+│   │   │   │           └── num-traits v0.2.19
+│   │   │   │               [build-dependencies]
+│   │   │   │               └── autocfg feature "default"
+│   │   │   │                   └── autocfg v1.5.1
+│   │   │   └── num-traits feature "i128" (*)
+│   │   ├── num-integer v0.1.47 (*)
+│   │   ├── num-traits v0.2.19 (*)
+│   │   └── libm feature "default"
+│   │       ├── libm v0.2.16
+│   │       └── libm feature "arch"
+│   │           └── libm v0.2.16
+│   │   [build-dependencies]
+│   │   └── autocfg feature "default" (*)
+│   ├── num-bigint feature "std"
+│   │   ├── num-bigint v0.4.8 (*)
+│   │   ├── num-integer feature "std"
+│   │   │   ├── num-integer v0.1.47 (*)
+│   │   │   └── num-traits feature "std"
+│   │   │       └── num-traits v0.2.19 (*)
+│   │   └── num-traits feature "std" (*)
+│   ├── num-integer feature "std" (*)
+│   └── num-traits feature "std" (*)
+├── libm feature "default" (*)
+├── num-bigint feature "std" (*)
+└── num-integer feature "std" (*)
+[stderr]
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+[exit 0]
+$ cargo +1.96.0 run --locked --target x86_64-pc-windows-msvc --offline --release
+[stdout]
+D host_default=Context { precision: 7, rounding: HalfUp } divide_1_3=0.3333333
+D parse="1.2500" coefficient=12500 scale=4
+D parse="125e-2" coefficient=125 scale=2
+D parse="-0.00" coefficient=0 scale=2
+D parse="1e4096" coefficient=1 scale=-4096
+D parse="1e4097" coefficient=1 scale=-4097
+D parse="1e-1000000" coefficient=1 scale=1000000
+D parse=".5" coefficient=5 scale=1
+D parse="1." coefficient=1 scale=0
+D parse="+01" coefficient=1 scale=0
+D parse="1_0.2" coefficient=102 scale=1
+D parse=" 1" error=invalid digit found in string
+D parse="NaN" error=invalid digit found in string
+D parse="1e9223372036854775808" coefficient=1 scale=-9223372036854775808
+D precision=3 mode=HalfEven input=1.2451 value=1.25
+D precision=3 mode=HalfEven input=-1.245 value=-1.24
+D precision=3 mode=HalfEven input=1.245 value=1.24
+D precision=3 mode=HalfEven input=9.995 value=10
+D precision=3 mode=HalfEven input=0.001255 value=0.00126
+D precision=3 mode=HalfUp input=1.2451 value=1.25
+D precision=3 mode=HalfUp input=-1.245 value=-1.25
+D precision=3 mode=HalfUp input=1.245 value=1.25
+D precision=3 mode=HalfUp input=9.995 value=10
+D precision=3 mode=HalfUp input=0.001255 value=0.00126
+D precision=3 mode=HalfDown input=1.2451 value=1.25
+D precision=3 mode=HalfDown input=-1.245 value=-1.24
+D precision=3 mode=HalfDown input=1.245 value=1.24
+D precision=3 mode=HalfDown input=9.995 value=9.99
+D precision=3 mode=HalfDown input=0.001255 value=0.00125
+D precision=3 mode=Down input=1.2451 value=1.24
+D precision=3 mode=Down input=-1.245 value=-1.24
+D precision=3 mode=Down input=1.245 value=1.24
+D precision=3 mode=Down input=9.995 value=9.99
+D precision=3 mode=Down input=0.001255 value=0.00125
+D precision=3 mode=Up input=1.2451 value=1.25
+D precision=3 mode=Up input=-1.245 value=-1.25
+D precision=3 mode=Up input=1.245 value=1.25
+D precision=3 mode=Up input=9.995 value=10
+D precision=3 mode=Up input=0.001255 value=0.00126
+D precision=3 mode=Floor input=1.2451 value=1.24
+D precision=3 mode=Floor input=-1.245 value=-1.25
+D precision=3 mode=Floor input=1.245 value=1.24
+D precision=3 mode=Floor input=9.995 value=9.99
+D precision=3 mode=Floor input=0.001255 value=0.00125
+D precision=3 mode=Ceiling input=1.2451 value=1.25
+D precision=3 mode=Ceiling input=-1.245 value=-1.24
+D precision=3 mode=Ceiling input=1.245 value=1.25
+D precision=3 mode=Ceiling input=9.995 value=10
+D precision=3 mode=Ceiling input=0.001255 value=0.00126
+D double_round direct=1.25 twice=1.24
+D equal_scales=true ordinary_display=1.2500 f64_lift=0.1000000000000000055511151231257827021181583404541015625
+F normalized=-1/2
+F normalized=1/2
+F normalized=0/1
+F normalized=2/3
+F exact_intermediate_digits=8191 reduced=1/1
+F component_f64_fails=true exact_ratio=3ff0000000000000
+S cancel naive_mean=0000000000000000 exact_sum_sign=Plus exact_sum_bits=1075 variance_numerator_bits=2257
+S reordered naive_mean=3fd5555555555555 exact_sum_sign=Plus exact_sum_bits=1075 variance_numerator_bits=2257
+S max naive_mean=7ff0000000000000 exact_sum_sign=Plus exact_sum_bits=2100 variance_numerator_bits=0
+S sqrt x=0000000000000000 std=0000000000000000 libm=0000000000000000
+S sqrt x=8000000000000000 std=8000000000000000 libm=8000000000000000
+S sqrt x=4000000000000000 std=3ff6a09e667f3bcd libm=3ff6a09e667f3bcd
+S sqrt x=0000000000000001 std=1e60000000000000 libm=1e60000000000000
+S sqrt x=0010000000000000 std=2000000000000000 libm=2000000000000000
+S sqrt x=7fefffffffffffff std=5fefffffffffffff libm=5fefffffffffffff
+S intermediate tiny_variance=0000000000000000 tiny_stddev=0000000000000001 huge_variance_inf=true huge_stddev=7fefffffffffffff
+S int_sqrt_bits=2102 square=true
+S exact tutorial sample=false mean=4000000000000000 median=4000000000000000 variance=3fe5555555555555 stddev=3fea20bd700c2c3e
+S exact tutorial sample=true mean=4000000000000000 median=4000000000000000 variance=3ff0000000000000 stddev=3ff0000000000000
+S exact cancel sample=false mean=3fd5555555555555 median=3ff0000000000000 variance=468a4b9cf15c92c9 stddev=433d01fe3eaa494c
+S exact cancel sample=true mean=3fd5555555555555 median=3ff0000000000000 variance=4693b8b5b5056e17 stddev=4341c37937e08000
+S exact reordered sample=false mean=3fd5555555555555 median=3ff0000000000000 variance=468a4b9cf15c92c9 stddev=433d01fe3eaa494c
+S exact reordered sample=true mean=3fd5555555555555 median=3ff0000000000000 variance=4693b8b5b5056e17 stddev=4341c37937e08000
+S exact tie sample=false mean=3ff0000000000000 median=3ff0000000000000 variance=3950000000000000 stddev=3ca0000000000000
+S exact tie sample=true mean=3ff0000000000000 median=3ff0000000000000 variance=3960000000000000 stddev=3ca6a09e667f3bcd
+S exact tiny sample=false mean=0000000000000000 median=0000000000000000 variance=0000000000000000 stddev=0000000000000001
+S exact tiny sample=true mean=0000000000000000 median=0000000000000000 variance=0000000000000000 stddev=0000000000000001
+S exact negative_zero sample=false mean=0000000000000000 median=0000000000000000 variance=0000000000000000 stddev=0000000000000000
+S exact negative_zero sample=true mean=0000000000000000 median=0000000000000000 variance=0000000000000000 stddev=0000000000000001
+S exact huge sample=false mean=0000000000000000 median=0000000000000000 variance=7ff0000000000000 stddev=7fefffffffffffff
+S exact huge sample=true mean=0000000000000000 median=0000000000000000 variance=7ff0000000000000 stddev=7ff0000000000000
+S exact constant_huge sample=false mean=7fefffffffffffff median=7fefffffffffffff variance=0000000000000000 stddev=0000000000000000
+S exact constant_huge sample=true mean=7fefffffffffffff median=7fefffffffffffff variance=0000000000000000 stddev=0000000000000000
+R selector seed=0 first=0d83b3e29a21487a
+R selector seed=11400714819323198485 first=0d83b3e29a21487a
+R selector seed=1 first=47e4ce4b896cdd1d
+R selector seed=18446744073709551616 first=47e4ce4b896cdd1d
+R seed=0 draw=1 state=9e3779b97f4a7c15 word=e220a8397b1dcdaf unit=3fec4415072f63b9
+R seed=0 draw=2 state=3c6ef372fe94f82a word=6e789e6aa1b965f4 unit=3fdb9e279aa86e58
+R seed=0 draw=3 state=daa66d2c7ddf743f word=06c45d188009454f unit=3f9b117462002500
+R seed=0 draw=4 state=78dde6e5fd29f054 word=f88bb8a8724c81ec unit=3fef1177150e4990
+R seed=1 draw=1 state=9e3779b97f4a7c16 word=910a2dec89025cc1 unit=3fe22145bd91204b
+R seed=1 draw=2 state=3c6ef372fe94f82b word=beeb8da1658eec67 unit=3fe7dd71b42cb1dd
+R seed=1 draw=3 state=daa66d2c7ddf7440 word=f893a2eefb32555e unit=3fef12745ddf664a
+R seed=1 draw=4 state=78dde6e5fd29f055 word=71c18690ee42c90b unit=3fdc7061a43b90b2
+R seed=7 draw=1 state=9e3779b97f4a7c1c word=63cbe1e459320dd7 unit=3fd8f2f879164c82
+R seed=7 draw=2 state=3c6ef372fe94f831 word=044c3cd7f43c661c unit=3f9130f35fd0f180
+R seed=7 draw=3 state=daa66d2c7ddf7446 word=e6984080bab12a02 unit=3fecd30810175625
+R seed=7 draw=4 state=78dde6e5fd29f05b word=953aeb70673e29cb unit=3fe2a75d6e0ce7c5
+R seed=11400714819323198485 draw=1 state=3c6ef372fe94f82a word=6e789e6aa1b965f4 unit=3fdb9e279aa86e58
+R seed=11400714819323198485 draw=2 state=daa66d2c7ddf743f word=06c45d188009454f unit=3f9b117462002500
+R seed=11400714819323198485 draw=3 state=78dde6e5fd29f054 word=f88bb8a8724c81ec unit=3fef1177150e4990
+R seed=11400714819323198485 draw=4 state=1715609f7c746c69 word=1b39896a51a8749b unit=3fbb39896a51a870
+R seed=18446744073709551615 draw=1 state=9e3779b97f4a7c14 word=e4d971771b652c20 unit=3fec9b2e2ee36ca5
+R seed=18446744073709551615 draw=2 state=3c6ef372fe94f829 word=e99ff867dbf682c9 unit=3fed33ff0cfb7ed0
+R seed=18446744073709551615 draw=3 state=daa66d2c7ddf743e word=382ff84cb27281e9 unit=3fcc17fc26593940
+R seed=18446744073709551615 draw=4 state=78dde6e5fd29f053 word=6d1db36ccba982d2 unit=3fdb476cdb32ea60
+T decimal_parse digits=1024 ns=5900
+T decimal_multiply digits=1024 ns=4100
+T gcd digits=1024 ns=98900
+T decimal_parse digits=2048 ns=15300
+T decimal_multiply digits=2048 ns=11600
+T gcd digits=2048 ns=247900
+T decimal_parse digits=4096 ns=44700
+T decimal_multiply digits=4096 ns=35100
+T gcd digits=4096 ns=696300
+T statistics_sums length=16384 ns=3609300
+T statistics_sums length=32768 ns=7861000
+T statistics_sums length=65536 ns=14524300
+T splitmix64 draws=65536 ns=99200
+[stderr]
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+   Compiling autocfg v1.5.1
+   Compiling libm v0.2.16
+   Compiling num-traits v0.2.19
+   Compiling bigdecimal v0.4.11
+   Compiling num-integer v0.1.47
+   Compiling num-bigint v0.4.8
+   Compiling xiao-b5-0-host-probe v0.0.0 (C:\Users\xiaoc\AppData\Local\Temp\xiao-b5-0-vsrw6mbc)
+    Finished `release` profile [optimized] target(s) in 19.24s
+     Running `target\x86_64-pc-windows-msvc\release\xiao-b5-0-host-probe.exe`
+[exit 0]
+$ cargo +1.96.0 run --locked --target x86_64-pc-windows-msvc --offline --release --features generic-libm
+[stdout]
+D host_default=Context { precision: 7, rounding: HalfUp } divide_1_3=0.3333333
+D parse="1.2500" coefficient=12500 scale=4
+D parse="125e-2" coefficient=125 scale=2
+D parse="-0.00" coefficient=0 scale=2
+D parse="1e4096" coefficient=1 scale=-4096
+D parse="1e4097" coefficient=1 scale=-4097
+D parse="1e-1000000" coefficient=1 scale=1000000
+D parse=".5" coefficient=5 scale=1
+D parse="1." coefficient=1 scale=0
+D parse="+01" coefficient=1 scale=0
+D parse="1_0.2" coefficient=102 scale=1
+D parse=" 1" error=invalid digit found in string
+D parse="NaN" error=invalid digit found in string
+D parse="1e9223372036854775808" coefficient=1 scale=-9223372036854775808
+D precision=3 mode=HalfEven input=1.2451 value=1.25
+D precision=3 mode=HalfEven input=-1.245 value=-1.24
+D precision=3 mode=HalfEven input=1.245 value=1.24
+D precision=3 mode=HalfEven input=9.995 value=10
+D precision=3 mode=HalfEven input=0.001255 value=0.00126
+D precision=3 mode=HalfUp input=1.2451 value=1.25
+D precision=3 mode=HalfUp input=-1.245 value=-1.25
+D precision=3 mode=HalfUp input=1.245 value=1.25
+D precision=3 mode=HalfUp input=9.995 value=10
+D precision=3 mode=HalfUp input=0.001255 value=0.00126
+D precision=3 mode=HalfDown input=1.2451 value=1.25
+D precision=3 mode=HalfDown input=-1.245 value=-1.24
+D precision=3 mode=HalfDown input=1.245 value=1.24
+D precision=3 mode=HalfDown input=9.995 value=9.99
+D precision=3 mode=HalfDown input=0.001255 value=0.00125
+D precision=3 mode=Down input=1.2451 value=1.24
+D precision=3 mode=Down input=-1.245 value=-1.24
+D precision=3 mode=Down input=1.245 value=1.24
+D precision=3 mode=Down input=9.995 value=9.99
+D precision=3 mode=Down input=0.001255 value=0.00125
+D precision=3 mode=Up input=1.2451 value=1.25
+D precision=3 mode=Up input=-1.245 value=-1.25
+D precision=3 mode=Up input=1.245 value=1.25
+D precision=3 mode=Up input=9.995 value=10
+D precision=3 mode=Up input=0.001255 value=0.00126
+D precision=3 mode=Floor input=1.2451 value=1.24
+D precision=3 mode=Floor input=-1.245 value=-1.25
+D precision=3 mode=Floor input=1.245 value=1.24
+D precision=3 mode=Floor input=9.995 value=9.99
+D precision=3 mode=Floor input=0.001255 value=0.00125
+D precision=3 mode=Ceiling input=1.2451 value=1.25
+D precision=3 mode=Ceiling input=-1.245 value=-1.24
+D precision=3 mode=Ceiling input=1.245 value=1.25
+D precision=3 mode=Ceiling input=9.995 value=10
+D precision=3 mode=Ceiling input=0.001255 value=0.00126
+D double_round direct=1.25 twice=1.24
+D equal_scales=true ordinary_display=1.2500 f64_lift=0.1000000000000000055511151231257827021181583404541015625
+F normalized=-1/2
+F normalized=1/2
+F normalized=0/1
+F normalized=2/3
+F exact_intermediate_digits=8191 reduced=1/1
+F component_f64_fails=true exact_ratio=3ff0000000000000
+S cancel naive_mean=0000000000000000 exact_sum_sign=Plus exact_sum_bits=1075 variance_numerator_bits=2257
+S reordered naive_mean=3fd5555555555555 exact_sum_sign=Plus exact_sum_bits=1075 variance_numerator_bits=2257
+S max naive_mean=7ff0000000000000 exact_sum_sign=Plus exact_sum_bits=2100 variance_numerator_bits=0
+S sqrt x=0000000000000000 std=0000000000000000 libm=0000000000000000
+S sqrt x=8000000000000000 std=8000000000000000 libm=8000000000000000
+S sqrt x=4000000000000000 std=3ff6a09e667f3bcd libm=3ff6a09e667f3bcd
+S sqrt x=0000000000000001 std=1e60000000000000 libm=1e60000000000000
+S sqrt x=0010000000000000 std=2000000000000000 libm=2000000000000000
+S sqrt x=7fefffffffffffff std=5fefffffffffffff libm=5fefffffffffffff
+S intermediate tiny_variance=0000000000000000 tiny_stddev=0000000000000001 huge_variance_inf=true huge_stddev=7fefffffffffffff
+S int_sqrt_bits=2102 square=true
+S exact tutorial sample=false mean=4000000000000000 median=4000000000000000 variance=3fe5555555555555 stddev=3fea20bd700c2c3e
+S exact tutorial sample=true mean=4000000000000000 median=4000000000000000 variance=3ff0000000000000 stddev=3ff0000000000000
+S exact cancel sample=false mean=3fd5555555555555 median=3ff0000000000000 variance=468a4b9cf15c92c9 stddev=433d01fe3eaa494c
+S exact cancel sample=true mean=3fd5555555555555 median=3ff0000000000000 variance=4693b8b5b5056e17 stddev=4341c37937e08000
+S exact reordered sample=false mean=3fd5555555555555 median=3ff0000000000000 variance=468a4b9cf15c92c9 stddev=433d01fe3eaa494c
+S exact reordered sample=true mean=3fd5555555555555 median=3ff0000000000000 variance=4693b8b5b5056e17 stddev=4341c37937e08000
+S exact tie sample=false mean=3ff0000000000000 median=3ff0000000000000 variance=3950000000000000 stddev=3ca0000000000000
+S exact tie sample=true mean=3ff0000000000000 median=3ff0000000000000 variance=3960000000000000 stddev=3ca6a09e667f3bcd
+S exact tiny sample=false mean=0000000000000000 median=0000000000000000 variance=0000000000000000 stddev=0000000000000001
+S exact tiny sample=true mean=0000000000000000 median=0000000000000000 variance=0000000000000000 stddev=0000000000000001
+S exact negative_zero sample=false mean=0000000000000000 median=0000000000000000 variance=0000000000000000 stddev=0000000000000000
+S exact negative_zero sample=true mean=0000000000000000 median=0000000000000000 variance=0000000000000000 stddev=0000000000000001
+S exact huge sample=false mean=0000000000000000 median=0000000000000000 variance=7ff0000000000000 stddev=7fefffffffffffff
+S exact huge sample=true mean=0000000000000000 median=0000000000000000 variance=7ff0000000000000 stddev=7ff0000000000000
+S exact constant_huge sample=false mean=7fefffffffffffff median=7fefffffffffffff variance=0000000000000000 stddev=0000000000000000
+S exact constant_huge sample=true mean=7fefffffffffffff median=7fefffffffffffff variance=0000000000000000 stddev=0000000000000000
+R selector seed=0 first=0d83b3e29a21487a
+R selector seed=11400714819323198485 first=0d83b3e29a21487a
+R selector seed=1 first=47e4ce4b896cdd1d
+R selector seed=18446744073709551616 first=47e4ce4b896cdd1d
+R seed=0 draw=1 state=9e3779b97f4a7c15 word=e220a8397b1dcdaf unit=3fec4415072f63b9
+R seed=0 draw=2 state=3c6ef372fe94f82a word=6e789e6aa1b965f4 unit=3fdb9e279aa86e58
+R seed=0 draw=3 state=daa66d2c7ddf743f word=06c45d188009454f unit=3f9b117462002500
+R seed=0 draw=4 state=78dde6e5fd29f054 word=f88bb8a8724c81ec unit=3fef1177150e4990
+R seed=1 draw=1 state=9e3779b97f4a7c16 word=910a2dec89025cc1 unit=3fe22145bd91204b
+R seed=1 draw=2 state=3c6ef372fe94f82b word=beeb8da1658eec67 unit=3fe7dd71b42cb1dd
+R seed=1 draw=3 state=daa66d2c7ddf7440 word=f893a2eefb32555e unit=3fef12745ddf664a
+R seed=1 draw=4 state=78dde6e5fd29f055 word=71c18690ee42c90b unit=3fdc7061a43b90b2
+R seed=7 draw=1 state=9e3779b97f4a7c1c word=63cbe1e459320dd7 unit=3fd8f2f879164c82
+R seed=7 draw=2 state=3c6ef372fe94f831 word=044c3cd7f43c661c unit=3f9130f35fd0f180
+R seed=7 draw=3 state=daa66d2c7ddf7446 word=e6984080bab12a02 unit=3fecd30810175625
+R seed=7 draw=4 state=78dde6e5fd29f05b word=953aeb70673e29cb unit=3fe2a75d6e0ce7c5
+R seed=11400714819323198485 draw=1 state=3c6ef372fe94f82a word=6e789e6aa1b965f4 unit=3fdb9e279aa86e58
+R seed=11400714819323198485 draw=2 state=daa66d2c7ddf743f word=06c45d188009454f unit=3f9b117462002500
+R seed=11400714819323198485 draw=3 state=78dde6e5fd29f054 word=f88bb8a8724c81ec unit=3fef1177150e4990
+R seed=11400714819323198485 draw=4 state=1715609f7c746c69 word=1b39896a51a8749b unit=3fbb39896a51a870
+R seed=18446744073709551615 draw=1 state=9e3779b97f4a7c14 word=e4d971771b652c20 unit=3fec9b2e2ee36ca5
+R seed=18446744073709551615 draw=2 state=3c6ef372fe94f829 word=e99ff867dbf682c9 unit=3fed33ff0cfb7ed0
+R seed=18446744073709551615 draw=3 state=daa66d2c7ddf743e word=382ff84cb27281e9 unit=3fcc17fc26593940
+R seed=18446744073709551615 draw=4 state=78dde6e5fd29f053 word=6d1db36ccba982d2 unit=3fdb476cdb32ea60
+T decimal_parse digits=1024 ns=6500
+T decimal_multiply digits=1024 ns=4200
+T gcd digits=1024 ns=97900
+T decimal_parse digits=2048 ns=16500
+T decimal_multiply digits=2048 ns=12500
+T gcd digits=2048 ns=258800
+T decimal_parse digits=4096 ns=47900
+T decimal_multiply digits=4096 ns=35500
+T gcd digits=4096 ns=794700
+T statistics_sums length=16384 ns=3637200
+T statistics_sums length=32768 ns=7490700
+T statistics_sums length=65536 ns=16348400
+T splitmix64 draws=65536 ns=98900
+[stderr]
+   Compiling libm v0.2.16
+   Compiling bigdecimal v0.4.11
+   Compiling xiao-b5-0-host-probe v0.0.0 (C:\Users\xiaoc\AppData\Local\Temp\xiao-b5-0-vsrw6mbc)
+    Finished `release` profile [optimized] target(s) in 12.68s
+     Running `target\x86_64-pc-windows-msvc\release\xiao-b5-0-host-probe.exe`
+[exit 0]

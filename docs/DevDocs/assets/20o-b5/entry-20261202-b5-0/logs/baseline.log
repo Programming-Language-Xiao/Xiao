@@ -1,0 +1,311 @@
+recorded_at=2026-12-02T20:42:36.1533794+08:00
+$ cmd /c git log -1 --format=fuller
+commit c10c68539b8a1a0e18654eb3e2ff377195f46a9a
+Author:     xiaoCZX <xiaochengzhixue@outlook.com>
+AuthorDate: Wed Dec 2 18:34:02 2026 +0800
+Commit:     xiaoCZX <xiaochengzhixue@outlook.com>
+CommitDate: Wed Dec 2 18:34:02 2026 +0800
+
+    docs: 收口 B4 并升级 json/toml 为 verified
+    
+    三平台教程 46813619073 与性能 46852865920 回执齐备；两模块与正式教程同批升 verified；closeout passed、b4_internal_closeout_ready=true；B5 未开始。
+[exit 0]
+$ cmd /c git rev-parse HEAD HEAD^{tree} HEAD:stdlib
+c10c68539b8a1a0e18654eb3e2ff377195f46a9a
+fatal: ambiguous argument 'HEAD{tree}': unknown revision or path not in the working tree.
+HEAD{tree}
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+[exit 128]
+$ cmd /c git status --short --branch
+## codex/b1-imp-seven-libraries...origin/codex/b1-imp-seven-libraries
+?? docs/DevDocs/assets/20o-b5/
+[exit 0]
+$ Get-FileHash -Algorithm SHA256 product lock files and B4 handoff
+
+Hash : 1D29B7A7D6EBF3D80278AA1D41E9C22F8AA7CDC4F99FA58FBD87F0D8D21C80A2
+Path : D:\project\Xiao\Xiao\core\rust\Cargo.lock
+
+Hash : F3B68023A16C42BC68AA7C168A6CD7E1F904DFB1760985321BA01B6A9821AF6A
+Path : D:\project\Xiao\Xiao\tests\benchmarks\Cargo.lock
+
+Hash : 53F7CF0DCA1C2678BAD83042F0030801D643612A360C2725524B74A983298868
+Path : D:\project\Xiao\Xiao\docs\DevDocs\assets\20o-b4\entry-20261202-b4d\b5-handoff.json
+
+[exit 0]
+$ rg -n B4 final state and historical handoff
+docs/DevDocs/assets/20o-b4/entry-20261202-b4d/b5-handoff.json:3:  "status": "restricted",
+docs/DevDocs/assets/20o-b4/entry-20261202-b4d/b5-handoff.json:4:  "b5_started": false,
+docs/DevDocs/assets/20o-b4/entry-20261202-b4d/b5-handoff.json:5:  "b4_internal_closeout_ready": false,
+docs/DevDocs/assets/20o-b4/entry-20261202-b4d/closeout.json:5:  "status": "passed",
+docs/DevDocs/assets/20o-b4/entry-20261202-b4d/closeout.json:6:  "b4_internal_closeout_ready": true,
+docs/DevDocs/assets/20o-b4/entry-20261202-b4d/closeout.json:7:  "b5_started": false,
+docs/DevDocs/20o-b4-json-toml-plan.md:3:> **状态（2026-12-03）**　`b4_passed=true`。JSON 64～87、TOML 88～89、ABI 1.21、生成器 29、归档索引 1.1；三平台教程（`46813619073`）与性能（`46852865920`，192 MiB 数据负载预算）回执齐备，`stdlib.json`/`stdlib.toml` 与两份正式教程升 `verified`；B5 未开始（`b5_started=false`）。[冻结契约](20o-b4-0-freeze.md) · [B4E 回执](assets/20o-b4/entry-20261202-b4d/README.md)
+[exit 0]
+$ rg -n registry identities: statistics, json, toml, decimal, fractions, random
+4-  "modules": [
+5-    {
+6:      "id": "stdlib.json",
+7-      "stage": "20O-B4",
+8-      "status": "verified",
+--
+21-    },
+22-    {
+23:      "id": "stdlib.toml",
+24-      "stage": "20O-B4",
+25-      "status": "verified",
+--
+380-    },
+381-    {
+382:      "id": "stdlib.statistics",
+383-      "stage": "20O-B0/B1-FIX-A/B1-IMP/20P/20O-B1-CLOSE",
+384-      "status": "verified",
+[exit 0]
+$ rg --files stdlib | rg numeric module filenames
+stdlib\statistics.xiao
+stdlib\statistics.md
+stdlib\cmath.xiao
+stdlib\cmath.md
+[exit 0]
+$ rg -n statistics public definitions and selection seed implementation
+3:def sum([int] values) -> int
+8:            raise ResourceError(code = "STATISTICS_LIMIT_EXCEEDED")
+14:def min([int] values) -> int
+19:            raise ResourceError(code = "STATISTICS_LIMIT_EXCEEDED")
+21:        raise Error(code = "STATISTICS_EMPTY")
+28:def max([int] values) -> int
+33:            raise ResourceError(code = "STATISTICS_LIMIT_EXCEEDED")
+35:        raise Error(code = "STATISTICS_EMPTY")
+19:pub struct SeededRandom {
+23:impl SeededRandom {
+27:        let folded = (seed as u64) ^ ((seed >> 64) as u64);
+29:            state: if folded == 0 {
+32:                folded
+55:        value.wrapping_mul(2_685_821_657_736_338_717)
+59:impl RandomSource for SeededRandom {
+136:    (value % upper as u64) as usize
+142:    use super::{RandomSelectionError, SeededRandom, sample_indices};
+148:        let mut first = SeededRandom::new(7);
+149:        let mut second = SeededRandom::new(7);
+157:        let mut random = SeededRandom::new(11);
+172:        let mut random = SeededRandom::new(1);
+[exit 0]
+$ rg -n numeric value variants and B2 text limits
+521:    Lint(String),
+523:    Float(f64),
+527:    Lfloat(String),
+553:    JsonValue(crate::json_value::JsonValue),
+core/rust/crates/xiao-runtime/src/value/arithmetic/explicit_division.rs:56:    if !(1..=32_768).contains(&precision) {
+core/rust/crates/xiao-types/src/numeric_text.rs:9:pub const NUMERIC_TEXT_LIMIT: usize = 65_536;
+core/rust/crates/xiao-types/src/numeric_text.rs:11:pub const NUMERIC_DIGIT_LIMIT: usize = 32_768;
+core/rust/crates/xiao-types/src/numeric_text.rs:13:pub const NUMERIC_WORK_DIGIT_LIMIT: usize = 65_536;
+core/rust/crates/xiao-types/src/numeric_text.rs:15:pub const NUMERIC_SCALE_LIMIT: i32 = 100_000;
+[exit 0]
+$ rg -n product ABI/generator/archive/stdlib version definitions
+core/rust/crates/xiao-xar/src/lib.rs:31:pub const XAR_FORMAT_MINOR: u16 = 0;
+core/rust/crates/xiao-bytecode/src/xiaoc.rs:22:pub const XIAOC_FORMAT_MINOR: u16 = 0;
+core/rust/crates/xiao-artifacts/src/lib.rs:24:pub const ARCHIVE_INDEX_SCHEMA_MINOR: u32 = 1;
+core/rust/crates/xiao-runtime-abi/src/lib.rs:26:pub const ABI_MINOR_VERSION: u32 = 21;
+core/rust/crates/xiao-codegen-llvm/src/lib.rs:110:pub const CODEGEN_VERSION: u32 = 29;
+core/rust/crates/xiao-standard-library/src/lib.rs:53:pub const STDLIB_INTERFACE_VERSION: u32 = 1;
+[exit 0]
+$ rg -n pinned packages in both product locks
+tests/benchmarks/Cargo.lock:12:name = "autocfg"
+tests/benchmarks/Cargo.lock-13-version = "1.5.1"
+tests/benchmarks/Cargo.lock-14-source = "registry+https://github.com/rust-lang/crates.io-index"
+tests/benchmarks/Cargo.lock-15-checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
+tests/benchmarks/Cargo.lock-16-
+--
+tests/benchmarks/Cargo.lock:24:name = "bigdecimal"
+tests/benchmarks/Cargo.lock-25-version = "0.4.11"
+tests/benchmarks/Cargo.lock-26-source = "registry+https://github.com/rust-lang/crates.io-index"
+tests/benchmarks/Cargo.lock-27-checksum = "8fa3f3d8cbf4dffcfe4991de61d012bef509a409ecbe9dd41049bfe32b4d4653"
+tests/benchmarks/Cargo.lock-28-dependencies = [
+--
+tests/benchmarks/Cargo.lock:148:name = "getrandom"
+tests/benchmarks/Cargo.lock-149-version = "0.2.17"
+tests/benchmarks/Cargo.lock-150-source = "registry+https://github.com/rust-lang/crates.io-index"
+tests/benchmarks/Cargo.lock-151-checksum = "ff2abc00be7fca6ebc474524697ae276ad847ad0a6b3faa4bcb027e9a4614ad0"
+tests/benchmarks/Cargo.lock-152-dependencies = [
+--
+tests/benchmarks/Cargo.lock:203:name = "libm"
+tests/benchmarks/Cargo.lock-204-version = "0.2.16"
+tests/benchmarks/Cargo.lock-205-source = "registry+https://github.com/rust-lang/crates.io-index"
+tests/benchmarks/Cargo.lock-206-checksum = "b6d2cec3eae94f9f509c767b45932f1ada8350c4bdb85af2fcab4a3c14807981"
+tests/benchmarks/Cargo.lock-207-
+--
+tests/benchmarks/Cargo.lock:231:name = "num-bigint"
+tests/benchmarks/Cargo.lock-232-version = "0.4.8"
+tests/benchmarks/Cargo.lock-233-source = "registry+https://github.com/rust-lang/crates.io-index"
+tests/benchmarks/Cargo.lock-234-checksum = "c89e69e7e0f03bea5ef08013795c25018e101932225a656383bd384495ecc367"
+tests/benchmarks/Cargo.lock-235-dependencies = [
+--
+tests/benchmarks/Cargo.lock:241:name = "num-integer"
+tests/benchmarks/Cargo.lock-242-version = "0.1.47"
+tests/benchmarks/Cargo.lock-243-source = "registry+https://github.com/rust-lang/crates.io-index"
+tests/benchmarks/Cargo.lock-244-checksum = "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b"
+tests/benchmarks/Cargo.lock-245-dependencies = [
+--
+tests/benchmarks/Cargo.lock:250:name = "num-traits"
+tests/benchmarks/Cargo.lock-251-version = "0.2.19"
+tests/benchmarks/Cargo.lock-252-source = "registry+https://github.com/rust-lang/crates.io-index"
+tests/benchmarks/Cargo.lock-253-checksum = "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841"
+tests/benchmarks/Cargo.lock-254-dependencies = [
+--
+core/rust/Cargo.lock:12:name = "autocfg"
+core/rust/Cargo.lock-13-version = "1.5.1"
+core/rust/Cargo.lock-14-source = "registry+https://github.com/rust-lang/crates.io-index"
+core/rust/Cargo.lock-15-checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
+core/rust/Cargo.lock-16-
+--
+core/rust/Cargo.lock:24:name = "bigdecimal"
+core/rust/Cargo.lock-25-version = "0.4.11"
+core/rust/Cargo.lock-26-source = "registry+https://github.com/rust-lang/crates.io-index"
+core/rust/Cargo.lock-27-checksum = "8fa3f3d8cbf4dffcfe4991de61d012bef509a409ecbe9dd41049bfe32b4d4653"
+core/rust/Cargo.lock-28-dependencies = [
+--
+core/rust/Cargo.lock:148:name = "getrandom"
+core/rust/Cargo.lock-149-version = "0.2.17"
+core/rust/Cargo.lock-150-source = "registry+https://github.com/rust-lang/crates.io-index"
+core/rust/Cargo.lock-151-checksum = "ff2abc00be7fca6ebc474524697ae276ad847ad0a6b3faa4bcb027e9a4614ad0"
+core/rust/Cargo.lock-152-dependencies = [
+--
+core/rust/Cargo.lock:203:name = "libm"
+core/rust/Cargo.lock-204-version = "0.2.16"
+core/rust/Cargo.lock-205-source = "registry+https://github.com/rust-lang/crates.io-index"
+core/rust/Cargo.lock-206-checksum = "b6d2cec3eae94f9f509c767b45932f1ada8350c4bdb85af2fcab4a3c14807981"
+core/rust/Cargo.lock-207-
+--
+core/rust/Cargo.lock:231:name = "num-bigint"
+core/rust/Cargo.lock-232-version = "0.4.8"
+core/rust/Cargo.lock-233-source = "registry+https://github.com/rust-lang/crates.io-index"
+core/rust/Cargo.lock-234-checksum = "c89e69e7e0f03bea5ef08013795c25018e101932225a656383bd384495ecc367"
+core/rust/Cargo.lock-235-dependencies = [
+--
+core/rust/Cargo.lock:241:name = "num-integer"
+core/rust/Cargo.lock-242-version = "0.1.47"
+core/rust/Cargo.lock-243-source = "registry+https://github.com/rust-lang/crates.io-index"
+core/rust/Cargo.lock-244-checksum = "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b"
+core/rust/Cargo.lock-245-dependencies = [
+--
+core/rust/Cargo.lock:250:name = "num-traits"
+core/rust/Cargo.lock-251-version = "0.2.19"
+core/rust/Cargo.lock-252-source = "registry+https://github.com/rust-lang/crates.io-index"
+core/rust/Cargo.lock-253-checksum = "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841"
+core/rust/Cargo.lock-254-dependencies = [
+[exit 0]
+$ cargo +1.96.0 tree --locked --offline --manifest-path core/rust/Cargo.toml -e features -p xiao-runtime -i bigdecimal
+bigdecimal v0.4.11
+└── bigdecimal feature "std"
+    └── xiao-runtime v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-runtime)
+        └── xiao-runtime feature "default" (command-line)
+[exit 0]
+$ cargo +1.96.0 tree --locked --offline --manifest-path core/rust/Cargo.toml -e features -p xiao-runtime -i libm
+libm v0.2.16
+├── libm feature "arch"
+│   └── libm feature "default"
+│       ├── bigdecimal v0.4.11
+│       │   └── bigdecimal feature "std"
+│       │       └── xiao-runtime v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-runtime)
+│       │           └── xiao-runtime feature "default" (command-line)
+│       └── xiao-runtime v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-runtime) (*)
+└── libm feature "default" (*)
+[exit 0]
+$ cargo +1.96.0 tree --locked --offline --manifest-path core/rust/Cargo.toml -e features -p xiao-runtime -i num-bigint
+num-bigint v0.4.8
+└── bigdecimal v0.4.11
+    └── bigdecimal feature "std"
+        └── xiao-runtime v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-runtime)
+            └── xiao-runtime feature "default" (command-line)
+└── num-bigint feature "std"
+    └── xiao-runtime v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-runtime) (*)
+    └── bigdecimal feature "std" (*)
+[exit 0]
+$ rg -n published package license, supported Rust and feature declarations
+C:/Users/xiaoc/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/autocfg-1.5.1/Cargo.toml:13:rust-version = "1.0"
+C:/Users/xiaoc/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/autocfg-1.5.1/Cargo.toml:33:license = "Apache-2.0 OR MIT"
+C:/Users/xiaoc/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/num-traits-0.2.19/Cargo.toml:14:rust-version = "1.60"
+C:/Users/xiaoc/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/num-traits-0.2.19/Cargo.toml:36:license = "MIT OR Apache-2.0"
+C:/Users/xiaoc/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/num-traits-0.2.19/Cargo.toml:51:default = ["std"]
+C:/Users/xiaoc/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/num-bigint-0.4.8/Cargo.toml:14:rust-version = "1.60"
+C:/Users/xiaoc/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/num-bigint-0.4.8/Cargo.toml:42:license = "MIT OR Apache-2.0"
+C:/Users/xiaoc/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/num-bigint-0.4.8/Cargo.toml:60:default = ["std"]
+C:/Users/xiaoc/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/num-integer-0.1.47/Cargo.toml:14:rust-version = "1.31"
+C:/Users/xiaoc/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/num-integer-0.1.47/Cargo.toml:41:license = "MIT OR Apache-2.0"
+C:/Users/xiaoc/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/num-integer-0.1.47/Cargo.toml:48:default = ["std"]
+C:/Users/xiaoc/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bigdecimal-0.4.11/Cargo.toml:45:license = "MIT/Apache-2.0"
+C:/Users/xiaoc/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bigdecimal-0.4.11/Cargo.toml:49:default = ["std"]
+C:/Users/xiaoc/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libm-0.2.16/Cargo.toml:14:rust-version = "1.63"
+C:/Users/xiaoc/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libm-0.2.16/Cargo.toml:36:license = "MIT"
+C:/Users/xiaoc/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libm-0.2.16/Cargo.toml:41:default = ["arch"]
+C:/Users/xiaoc/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libm-0.2.16/Cargo.toml:42:force-soft-floats = []
+C:/Users/xiaoc/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libm-0.2.16/src/math/arch/mod.rs:21:        any(target_arch = "aarch64", target_arch = "arm64ec"),
+C:/Users/xiaoc/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libm-0.2.16/configure.rs:85:    // Disabled by default; `unstable-intrinsics` enables again; `force-soft-floats` overrides
+C:/Users/xiaoc/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libm-0.2.16/configure.rs:87:    if cfg!(feature = "unstable-intrinsics") && !cfg!(feature = "force-soft-floats") {
+C:/Users/xiaoc/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libm-0.2.16/configure.rs:97:    // Enabled by default via the "arch" feature, `force-soft-floats` overrides to disable.
+C:/Users/xiaoc/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libm-0.2.16/configure.rs:98:    if cfg!(feature = "arch") && !cfg!(feature = "force-soft-floats") {
+C:/Users/xiaoc/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bigdecimal-0.4.11/build.rs:51:    let env_var = load_env!(env, "RUST_BIGDECIMAL_DEFAULT_PRECISION", DEFAULT_PRECISION);
+C:/Users/xiaoc/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bigdecimal-0.4.11/build.rs:56:        .expect("$RUST_BIGDECIMAL_DEFAULT_PRECISION must be an integer > 0")
+C:/Users/xiaoc/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bigdecimal-0.4.11/build.rs:64:/// Create default_rounding_mode.rs, using value of RUST_BIGDECIMAL_DEFAULT_ROUNDING_MODE environment variable
+C:/Users/xiaoc/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bigdecimal-0.4.11/build.rs:66:    let rounding_mode_name = load_env!(env, "RUST_BIGDECIMAL_DEFAULT_ROUNDING_MODE", DEFAULT_ROUNDING_MODE);
+C:/Users/xiaoc/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bigdecimal-0.4.11/build.rs:76:    let low_value = load_env!(env, "RUST_BIGDECIMAL_FMT_EXPONENTIAL_LOWER_THRESHOLD", FMT_EXPONENTIAL_LOWER_THRESHOLD);
+C:/Users/xiaoc/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bigdecimal-0.4.11/build.rs:77:    let high_value = load_env!(env, "RUST_BIGDECIMAL_FMT_EXPONENTIAL_UPPER_THRESHOLD", FMT_EXPONENTIAL_UPPER_THRESHOLD);
+C:/Users/xiaoc/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bigdecimal-0.4.11/build.rs:78:    let max_padding = load_env!(env, "RUST_BIGDECIMAL_FMT_MAX_INTEGER_PADDING", FMT_MAX_INTEGER_PADDING);
+C:/Users/xiaoc/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bigdecimal-0.4.11/build.rs:82:        .expect("$RUST_BIGDECIMAL_FMT_EXPONENTIAL_LOWER_THRESHOLD must be an integer > 0")
+C:/Users/xiaoc/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bigdecimal-0.4.11/build.rs:87:        .expect("$RUST_BIGDECIMAL_FMT_EXPONENTIAL_UPPER_THRESHOLD must be valid u32");
+C:/Users/xiaoc/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bigdecimal-0.4.11/build.rs:91:        .expect("$RUST_BIGDECIMAL_FMT_MAX_INTEGER_PADDING must be valid u32");
+[exit 0]
+$ cmd /c git log -1 --format=%H%n%T
+c10c68539b8a1a0e18654eb3e2ff377195f46a9a
+6fb0cd215b0663ffcc8cbac2eb17ec12ba712b8f
+[exit 0]
+$ cmd /c git rev-parse HEAD:stdlib
+0f2e91c36f088e4625c865e70d433cd6bf023f09
+[exit 0]
+$ curl.exe -fLsS --max-time 20 https://prng.di.unimi.it/splitmix64.c
+/*  Written in 2015 by Sebastiano Vigna (vigna@acm.org)
+
+To the extent possible under law, the author has dedicated all copyright
+and related and neighboring rights to this software to the public domain
+worldwide.
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR
+IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE. */
+
+#include <stdint.h>
+
+/* This is a fixed-increment version of Java 8's SplittableRandom generator
+   See http://dx.doi.org/10.1145/2714064.2660195 and 
+   http://docs.oracle.com/javase/8/docs/api/java/util/SplittableRandom.html
+
+   It is a very fast generator passing BigCrush, and it can be useful if
+   for some reason you absolutely want 64 bits of state.
+
+   Since the state is incremented by an odd constant and the output function
+   is a bijection (xorshifts and multiplications by odd constants are
+   invertible), over its period of 2^64 the output of SplitMix is a
+   permutation of the 2^64 64-bit integers: no value is ever repeated,
+   whereas a random sequence of 2^32 64-bit values contains a repeated value
+   with probability about 40%. SplitMix thus fails tests based on collisions.
+   For the same reason, it is an excellent choice to fill the state of
+   other generators starting from a seed: a state filled with consecutive
+   outputs never contains the same value twice (e.g., two zeroes), and in
+   particular it is never everywhere zero. */
+
+static uint64_t x; /* The state can be seeded with any value. */
+
+uint64_t next() {
+	uint64_t z = (x += 0x9e3779b97f4a7c15);
+	z = (z ^ (z >> 30)) * 0xbf58476d1ce4e5b9;
+	z = (z ^ (z >> 27)) * 0x94d049bb133111eb;
+	return z ^ (z >> 31);
+}
+[exit 0]
