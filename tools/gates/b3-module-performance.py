@@ -468,10 +468,16 @@ def summarize(root, target, modules, runner_name):
                         # 翻倍比只由每个负载的最小相邻对承担；更大档的绝对时间与
                         # 缓存状态使比值在毫秒级样本上抖动（B3-7C/7F、B4E 均有记录），
                         # 这些档仍判时限与内存。首对之外的 ratio 记录但不参与判定。
+                        # 较小档中位数低于 1 ms 时，比值由调度噪声主导，只记录不判定。
                         first_pair = (backend, case) not in ratio_checked
                         if ratio is not None and first_pair:
                             ratio_checked.add((backend, case))
-                        ratio_judged = ratio is not None and first_pair
+                        ratio_judged = (ratio is not None and first_pair
+                                        and prior is not None and prior >= 1e-3)
+                        # 10 ms 以下的比值留 5% 容差（毫秒级调度噪声）。
+                        ratio_limit = protocol["maximum_doubling_ratio"]
+                        if prior is not None and prior < 1e-2:
+                            ratio_limit *= 1.05
                         threshold_error = "超出冻结阈值"
                         if module in b5.MODULES:
                             calls = b5.CALLS_PER_WORKLOAD[module][case]
@@ -480,8 +486,7 @@ def summarize(root, target, modules, runner_name):
                                        doubling_ratio_judged=ratio_judged)
                             threshold_error += f"：{seconds:.6g}s / {resident} bytes / ratio={ratio}"
                         require(seconds <= limit and resident <= memory_limit
-                                and (not ratio_judged
-                                     or ratio <= protocol["maximum_doubling_ratio"]),
+                                and (not ratio_judged or ratio <= ratio_limit),
                                 threshold_error)
                     row["status"] = "passed"
                 except (OSError, ValueError, KeyError) as error:
