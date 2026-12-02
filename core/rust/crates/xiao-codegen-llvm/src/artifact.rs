@@ -1443,8 +1443,16 @@ fn runtime_link_dependencies(symbol: &str) -> &'static [&'static str] {
         // cmath 共享 write_value，输出槽原有的强值经 xiao_runtime_release 释放。
         return &["xiao_runtime_release"];
     }
-    if value_slot_component(symbol).is_some() {
-        return &["xiao_runtime_value_release_strong"];
+    if let Some(component) = value_slot_component(symbol) {
+        // 数值类型用弱引用存储大对象，链接时同时带入 weak 释放入口。
+        return if matches!(component, "decimal" | "fractions" | "statistics" | "random") {
+            &[
+                "xiao_runtime_value_release_strong",
+                "xiao_runtime_weak_release",
+            ]
+        } else {
+            &["xiao_runtime_value_release_strong"]
+        };
     }
     match symbol {
         // 发布库中这些输出槽写入保留了强值释放入口。
