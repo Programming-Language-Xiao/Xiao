@@ -1786,15 +1786,21 @@ entry:
             ),
             ("xiao_runtime_args_argv", &["args", "rc", "value"][..]),
             ("xiao_runtime_fs_remove", &["fs", "rc", "value"][..]),
-            ("xiao_runtime_json_parse", &["json", "rc", "value"][..]),
+            (
+                "xiao_runtime_json_parse",
+                &["json", "rc", "value", "weak"][..],
+            ),
             (
                 "xiao_runtime_json_parse_bytes",
-                &["json", "rc", "value"][..],
+                &["json", "rc", "value", "weak"][..],
             ),
-            ("xiao_runtime_toml_parse", &["rc", "toml", "value"][..]),
+            (
+                "xiao_runtime_toml_parse",
+                &["rc", "toml", "value", "weak"][..],
+            ),
             (
                 "xiao_runtime_toml_parse_bytes",
-                &["rc", "toml", "value"][..],
+                &["rc", "toml", "value", "weak"][..],
             ),
             ("no_runtime", &[][..]),
         ] {
