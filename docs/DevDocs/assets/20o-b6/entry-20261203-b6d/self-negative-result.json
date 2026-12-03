@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "total": 8,
+  "cases": [
+    {
+      "case": "exact-count",
+      "state": "rejected",
+      "reason": "精确入口计数失配"
+    },
+    {
+      "case": "golden-bytes",
+      "state": "rejected",
+      "reason": "教程输出或退出码失配"
+    },
+    {
+      "case": "coff-map",
+      "state": "rejected",
+      "reason": "COFF 映射未绑定同次链接"
+    },
+    {
+      "case": "duplicate-processes",
+      "state": "rejected",
+      "reason": "需要五个独立性能进程"
+    },
+    {
+      "case": "missing-platform",
+      "state": "rejected",
+      "reason": "三平台清单缺项"
+    },
+    {
+      "case": "premature-registry",
+      "state": "rejected",
+      "reason": "registry 证据不足"
+    },
+    {
+      "case": "handoff-field",
+      "state": "rejected",
+      "reason": "B7 交接两种格式字段失配"
+    },
+    {
+      "case": "b7-started",
+      "state": "rejected",
+      "reason": "B7 误记为已开始"
+    }
+  ]
+}

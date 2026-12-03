@@ -1,0 +1,730 @@
+{
+  "schema_version": 1,
+  "workflow": ".github/workflows/maintenance-regression.yml",
+  "targets": {
+    "x86_64-pc-windows-msvc": {
+      "host": "本机 Windows MSVC x64",
+      "ci": {
+        "state": "unverified",
+        "run_id": null,
+        "run_attempt": null,
+        "job_id": null,
+        "artifact_name_format": "b6d-Windows-<run_id>-<run_attempt>"
+      },
+      "tutorials": {
+        "state": "failed",
+        "archive_root": "windows/tutorial-attempt2",
+        "entries": {
+          "b6d_regex_tutorial_vm": {
+            "test": "b6d_regex_tutorial_vm",
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-driver",
+              "--test",
+              "20o_b6_tutorial",
+              "--",
+              "b6d_regex_tutorial_vm",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "D:\\project\\Xiao\\Xiao",
+            "exit": 0,
+            "counts": [
+              1,
+              0,
+              0
+            ],
+            "exact_name_passes": 1,
+            "state": "passed",
+            "reason": null,
+            "stdout": {
+              "path": "D:\\project\\Xiao\\Xiao\\target\\b6d\\windows\\tutorial-attempt2\\regex-vm\\stdout.log",
+              "bytes": 146,
+              "sha256": "2e9df31f1409eb0d9eb1f0b904e360ea8d48e933713ebe415b69aac740510946"
+            },
+            "stderr": {
+              "path": "D:\\project\\Xiao\\Xiao\\target\\b6d\\windows\\tutorial-attempt2\\regex-vm\\stderr.log",
+              "bytes": 467,
+              "sha256": "c0393a25347a523f041a1e70ef5887bc90f677e31211cfd258ae8d664cb602ef"
+            }
+          },
+          "b6d_regex_tutorial_native": {
+            "test": "b6d_regex_tutorial_native",
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-driver",
+              "--test",
+              "20o_b6_tutorial",
+              "--",
+              "b6d_regex_tutorial_native",
+              "--exact",
+              "--nocapture",
+              "--ignored"
+            ],
+            "cwd": "D:\\project\\Xiao\\Xiao",
+            "exit": 0,
+            "counts": [
+              1,
+              0,
+              0
+            ],
+            "exact_name_passes": 1,
+            "state": "passed",
+            "reason": null,
+            "stdout": {
+              "path": "D:\\project\\Xiao\\Xiao\\target\\b6d\\windows\\tutorial-attempt2\\regex-native\\stdout.log",
+              "bytes": 151,
+              "sha256": "c93102f8dca8fc8187e318683a3f10fef3043d7e0beef04e3783d358eaa96d05"
+            },
+            "stderr": {
+              "path": "D:\\project\\Xiao\\Xiao\\target\\b6d\\windows\\tutorial-attempt2\\regex-native\\stderr.log",
+              "bytes": 178,
+              "sha256": "d2cf96f6fd3c68a71358df79c66157414059f3944361c165d3ac03476ce2676c"
+            }
+          },
+          "b6d_compression_tutorial_vm": {
+            "test": "b6d_compression_tutorial_vm",
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-driver",
+              "--test",
+              "20o_b6_tutorial",
+              "--",
+              "b6d_compression_tutorial_vm",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "D:\\project\\Xiao\\Xiao",
+            "exit": 0,
+            "counts": [
+              1,
+              0,
+              0
+            ],
+            "exact_name_passes": 1,
+            "state": "passed",
+            "reason": null,
+            "stdout": {
+              "path": "D:\\project\\Xiao\\Xiao\\target\\b6d\\windows\\tutorial-attempt2\\compression-vm\\stdout.log",
+              "bytes": 152,
+              "sha256": "cc1ed6a1b597e6dd97deb592134e697e61ed1b5eeb5773370c5e9de4b792fba7"
+            },
+            "stderr": {
+              "path": "D:\\project\\Xiao\\Xiao\\target\\b6d\\windows\\tutorial-attempt2\\compression-vm\\stderr.log",
+              "bytes": 178,
+              "sha256": "77e55c0e4f723020b46ed6489c54dbd1ad9960af53b851f7d8b65b589899c737"
+            }
+          },
+          "b6d_compression_tutorial_native": {
+            "test": "b6d_compression_tutorial_native",
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-driver",
+              "--test",
+              "20o_b6_tutorial",
+              "--",
+              "b6d_compression_tutorial_native",
+              "--exact",
+              "--nocapture",
+              "--ignored"
+            ],
+            "cwd": "D:\\project\\Xiao\\Xiao",
+            "exit": 101,
+            "counts": [
+              0,
+              1,
+              0
+            ],
+            "exact_name_passes": 0,
+            "state": "failed",
+            "reason": "精确测试名称、计数、退出码或执行回执不符",
+            "stdout": {
+              "path": "D:\\project\\Xiao\\Xiao\\target\\b6d\\windows\\tutorial-attempt2\\compression-native\\stdout.log",
+              "bytes": 222,
+              "sha256": "71247f67feb0a0402b4369a291c431beaf31b747b92bd1f76117d1399ab22469"
+            },
+            "stderr": {
+              "path": "D:\\project\\Xiao\\Xiao\\target\\b6d\\windows\\tutorial-attempt2\\compression-native\\stderr.log",
+              "bytes": 641,
+              "sha256": "bd1e5d12cc4f83c362c03a3356ffedcb3268420be9b5e23b75f59a3aebca5e92"
+            }
+          },
+          "b6d_fmt_tutorial_vm": {
+            "test": "b6d_fmt_tutorial_vm",
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-driver",
+              "--test",
+              "20o_b6_tutorial",
+              "--",
+              "b6d_fmt_tutorial_vm",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "D:\\project\\Xiao\\Xiao",
+            "exit": 0,
+            "counts": [
+              1,
+              0,
+              0
+            ],
+            "exact_name_passes": 1,
+            "state": "passed",
+            "reason": null,
+            "stdout": {
+              "path": "D:\\project\\Xiao\\Xiao\\target\\b6d\\windows\\tutorial-attempt2\\fmt-vm\\stdout.log",
+              "bytes": 144,
+              "sha256": "c2af92e1de75ef50459dc40fe0600d66dc1b99177818b98b70f6243d19901f0a"
+            },
+            "stderr": {
+              "path": "D:\\project\\Xiao\\Xiao\\target\\b6d\\windows\\tutorial-attempt2\\fmt-vm\\stderr.log",
+              "bytes": 178,
+              "sha256": "dd313da6142effd6ec8c3c1b91ddaa1ec8941e060c491e73f2268e0c530da32a"
+            }
+          },
+          "b6d_fmt_tutorial_native": {
+            "test": "b6d_fmt_tutorial_native",
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-driver",
+              "--test",
+              "20o_b6_tutorial",
+              "--",
+              "b6d_fmt_tutorial_native",
+              "--exact",
+              "--nocapture",
+              "--ignored"
+            ],
+            "cwd": "D:\\project\\Xiao\\Xiao",
+            "exit": 0,
+            "counts": [
+              1,
+              0,
+              0
+            ],
+            "exact_name_passes": 1,
+            "state": "passed",
+            "reason": null,
+            "stdout": {
+              "path": "D:\\project\\Xiao\\Xiao\\target\\b6d\\windows\\tutorial-attempt2\\fmt-native\\stdout.log",
+              "bytes": 149,
+              "sha256": "05f00a0afaca7bfceba6c2498e04e8ebeca19e6eda4b7a835d7cdc0edc372b85"
+            },
+            "stderr": {
+              "path": "D:\\project\\Xiao\\Xiao\\target\\b6d\\windows\\tutorial-attempt2\\fmt-native\\stderr.log",
+              "bytes": 178,
+              "sha256": "2a6cb555ceb52a92f06df7776d79b9d29b53e5dc70930489838c60e3934fa61a"
+            }
+          }
+        },
+        "runtime": {
+          "path": "D:\\project\\Xiao\\Xiao\\core\\rust\\target\\release\\xiao_runtime.lib",
+          "bytes": 37645902,
+          "sha256": "6eaa0f105d24f7ac15a8ecd34dd99330bfdd73e98d9b4c813d348224bea110d4"
+        }
+      },
+      "performance": {
+        "state": "failed",
+        "groups_passed": 98,
+        "groups_total": 99,
+        "batches": 495,
+        "report": {
+          "path": "windows/perf-attempt2/performance.json",
+          "bytes": 875894,
+          "sha256": "7da3a0f6df54438c2fd1479b74e68fd68259b77a2b79f1941112c6ba34fe3f65"
+        },
+        "sample_exit": 1,
+        "audit_exit": 1,
+        "identity_unchanged": false,
+        "source_commit_before": "bb46e5909ecddcedc9a11ba7795d636399805f0d",
+        "source_commit_after": "364c3cd46ef22f58119810c7dd9b7a7d4b74071b",
+        "workflow_sha256_measured": "acd61b48fc1388a19bc6bd175a8458f0c57e62e1443916549ff47f5b51763f9b",
+        "modules": {
+          "compression": {
+            "groups": {
+              "failed": 1,
+              "passed": 44
+            },
+            "batch_count": 225,
+            "worst_median_seconds": {
+              "native-o0": 0.1654379,
+              "native-o3": 0.1902806,
+              "vm": 0.1855211
+            },
+            "maximum_resident_increment_bytes": 170274816,
+            "maximum_judged_doubling_ratio": 3.826486359999608
+          },
+          "fmt": {
+            "groups": {
+              "passed": 27
+            },
+            "batch_count": 135,
+            "worst_median_seconds": {
+              "native-o0": 0.0604148,
+              "native-o3": 0.0585086,
+              "vm": 0.107101
+            },
+            "maximum_resident_increment_bytes": 9560064,
+            "maximum_judged_doubling_ratio": 2.1908765651421596
+          },
+          "regex": {
+            "groups": {
+              "passed": 27
+            },
+            "batch_count": 135,
+            "worst_median_seconds": {
+              "native-o0": 0.1591037,
+              "native-o3": 0.1590431,
+              "vm": 0.162786
+            },
+            "maximum_resident_increment_bytes": 9592832,
+            "maximum_judged_doubling_ratio": 2.2400893878378603
+          }
+        }
+      },
+      "host_probe": {
+        "state": "passed",
+        "exit": 0,
+        "reference_exit": 0,
+        "logs": [
+          "windows/host-probe-reference.stderr.log",
+          "windows/host-probe-reference.stdout.log",
+          "windows/host-probe.log",
+          "windows/host-probe.stderr.log",
+          "windows/host-probe.stdout.log"
+        ]
+      },
+      "regex_pause": {
+        "state": "passed",
+        "budget_ms": 250,
+        "tests": {
+          "max_legal_host_pause_and_cache": {
+            "exit": 0,
+            "log": "windows/max_legal_host_pause_and_cache.stdout.log",
+            "observation": [
+              "最大模式字节间隔 780.8µs，最大状态与工作量间隔 39.4544ms，缓存路径堆峰值 1147760 字节"
+            ]
+          },
+          "large_empty_alternation_host_pause": {
+            "exit": 0,
+            "log": "windows/large_empty_alternation_host_pause.stdout.log",
+            "observation": [
+              "空分支压力最大安全点间隔 15.1645ms"
+            ]
+          }
+        }
+      }
+    },
+    "x86_64-unknown-linux-gnu": {
+      "host": "本机 Ubuntu WSL2 GNU x64",
+      "ci": {
+        "state": "unverified",
+        "run_id": null,
+        "run_attempt": null,
+        "job_id": null,
+        "artifact_name_format": "b6d-Linux-<run_id>-<run_attempt>"
+      },
+      "tutorials": {
+        "state": "failed",
+        "archive_root": "linux/tutorial-attempt3",
+        "entries": {
+          "b6d_regex_tutorial_vm": {
+            "test": "b6d_regex_tutorial_vm",
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-driver",
+              "--test",
+              "20o_b6_tutorial",
+              "--",
+              "b6d_regex_tutorial_vm",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "/mnt/d/project/Xiao/Xiao",
+            "exit": 0,
+            "counts": [
+              1,
+              0,
+              0
+            ],
+            "exact_name_passes": 1,
+            "state": "passed",
+            "reason": null,
+            "stdout": {
+              "path": "/mnt/d/project/Xiao/Xiao/target/b6d/linux/tutorial-attempt3/regex-vm/stdout.log",
+              "bytes": 146,
+              "sha256": "a65804139a4a45abe944747c5ba9c2b15f530b9a1190e44f59ba857d14762bc3"
+            },
+            "stderr": {
+              "path": "/mnt/d/project/Xiao/Xiao/target/b6d/linux/tutorial-attempt3/regex-vm/stderr.log",
+              "bytes": 179,
+              "sha256": "528aac211971f1f53271b481afc5272913b2760c6ddfc9a4cf293b6718f5f4f3"
+            }
+          },
+          "b6d_regex_tutorial_native": {
+            "test": "b6d_regex_tutorial_native",
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-driver",
+              "--test",
+              "20o_b6_tutorial",
+              "--",
+              "b6d_regex_tutorial_native",
+              "--exact",
+              "--nocapture",
+              "--ignored"
+            ],
+            "cwd": "/mnt/d/project/Xiao/Xiao",
+            "exit": 0,
+            "counts": [
+              1,
+              0,
+              0
+            ],
+            "exact_name_passes": 1,
+            "state": "passed",
+            "reason": null,
+            "stdout": {
+              "path": "/mnt/d/project/Xiao/Xiao/target/b6d/linux/tutorial-attempt3/regex-native/stdout.log",
+              "bytes": 219,
+              "sha256": "4c1ec2db6a33408ded4f6020aee5935f465b9fe447d03a02095e3e3daf92ba57"
+            },
+            "stderr": {
+              "path": "/mnt/d/project/Xiao/Xiao/target/b6d/linux/tutorial-attempt3/regex-native/stderr.log",
+              "bytes": 179,
+              "sha256": "71af55b168ff01bf959d5c601ce6d22478a6c1efabf39d2328ed9be3daad5c37"
+            }
+          },
+          "b6d_compression_tutorial_vm": {
+            "test": "b6d_compression_tutorial_vm",
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-driver",
+              "--test",
+              "20o_b6_tutorial",
+              "--",
+              "b6d_compression_tutorial_vm",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "/mnt/d/project/Xiao/Xiao",
+            "exit": 0,
+            "counts": [
+              1,
+              0,
+              0
+            ],
+            "exact_name_passes": 1,
+            "state": "passed",
+            "reason": null,
+            "stdout": {
+              "path": "/mnt/d/project/Xiao/Xiao/target/b6d/linux/tutorial-attempt3/compression-vm/stdout.log",
+              "bytes": 152,
+              "sha256": "be16c2760ccde68d12ebce576759910ddda8e1a6a7bc88cc38ab89a1b153e3ae"
+            },
+            "stderr": {
+              "path": "/mnt/d/project/Xiao/Xiao/target/b6d/linux/tutorial-attempt3/compression-vm/stderr.log",
+              "bytes": 179,
+              "sha256": "82ac1504ce6e75f01e780ce84e6715e6bcf3caaad3b35d968c840e57ffaddfe1"
+            }
+          },
+          "b6d_compression_tutorial_native": {
+            "test": "b6d_compression_tutorial_native",
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-driver",
+              "--test",
+              "20o_b6_tutorial",
+              "--",
+              "b6d_compression_tutorial_native",
+              "--exact",
+              "--nocapture",
+              "--ignored"
+            ],
+            "cwd": "/mnt/d/project/Xiao/Xiao",
+            "exit": 101,
+            "counts": [
+              0,
+              1,
+              0
+            ],
+            "exact_name_passes": 0,
+            "state": "failed",
+            "reason": "精确测试名称、计数、退出码或执行回执不符",
+            "stdout": {
+              "path": "/mnt/d/project/Xiao/Xiao/target/b6d/linux/tutorial-attempt3/compression-native/stdout.log",
+              "bytes": 222,
+              "sha256": "a72d33ddb75a6d109b1ed877db4074b045834362f328d67922bed0f5f7531335"
+            },
+            "stderr": {
+              "path": "/mnt/d/project/Xiao/Xiao/target/b6d/linux/tutorial-attempt3/compression-native/stderr.log",
+              "bytes": 635,
+              "sha256": "b8924baabe548b8f6f38971d74a625881c0041c6395db7012623cf17d002c60f"
+            }
+          },
+          "b6d_fmt_tutorial_vm": {
+            "test": "b6d_fmt_tutorial_vm",
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-driver",
+              "--test",
+              "20o_b6_tutorial",
+              "--",
+              "b6d_fmt_tutorial_vm",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "/mnt/d/project/Xiao/Xiao",
+            "exit": 0,
+            "counts": [
+              1,
+              0,
+              0
+            ],
+            "exact_name_passes": 1,
+            "state": "passed",
+            "reason": null,
+            "stdout": {
+              "path": "/mnt/d/project/Xiao/Xiao/target/b6d/linux/tutorial-attempt3/fmt-vm/stdout.log",
+              "bytes": 144,
+              "sha256": "527d10fd643ffd3ed67d1638a44e0c81715f3d947e5e815596d66a978b27bcf9"
+            },
+            "stderr": {
+              "path": "/mnt/d/project/Xiao/Xiao/target/b6d/linux/tutorial-attempt3/fmt-vm/stderr.log",
+              "bytes": 179,
+              "sha256": "6be1ec0ce9cc7eb10771911a1e540cfe03a770e6906d3bc1bedd73ad5a726bfd"
+            }
+          },
+          "b6d_fmt_tutorial_native": {
+            "test": "b6d_fmt_tutorial_native",
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-driver",
+              "--test",
+              "20o_b6_tutorial",
+              "--",
+              "b6d_fmt_tutorial_native",
+              "--exact",
+              "--nocapture",
+              "--ignored"
+            ],
+            "cwd": "/mnt/d/project/Xiao/Xiao",
+            "exit": 0,
+            "counts": [
+              1,
+              0,
+              0
+            ],
+            "exact_name_passes": 1,
+            "state": "passed",
+            "reason": null,
+            "stdout": {
+              "path": "/mnt/d/project/Xiao/Xiao/target/b6d/linux/tutorial-attempt3/fmt-native/stdout.log",
+              "bytes": 149,
+              "sha256": "114432e2af26002a4037b354207d249f47e3fc8dd32b12f497aa482ce64a29a8"
+            },
+            "stderr": {
+              "path": "/mnt/d/project/Xiao/Xiao/target/b6d/linux/tutorial-attempt3/fmt-native/stderr.log",
+              "bytes": 179,
+              "sha256": "a951e01ea7efa4cd4026fb88fea547ad73ae55f874164a97d2c6195b94e3efa4"
+            }
+          }
+        },
+        "runtime": {
+          "path": "/tmp/xiao-b6c-product/release/libxiao_runtime.a",
+          "bytes": 41855892,
+          "sha256": "999a1d5ea0cf7fdb8b06623e38eae04c90a8235d3fa6147568fbf88dd6b3ca9a"
+        }
+      },
+      "performance": {
+        "state": "failed",
+        "groups_passed": 93,
+        "groups_total": 99,
+        "batches": 495,
+        "report": {
+          "path": "linux/perf-attempt4/performance.json",
+          "bytes": 864190,
+          "sha256": "df98fb17f3c51fc1a48070fc20d2bb257a5e7473b7895f07c00550f854d9aa2e"
+        },
+        "sample_exit": 1,
+        "audit_exit": 1,
+        "identity_unchanged": true,
+        "source_commit_before": "364c3cd46ef22f58119810c7dd9b7a7d4b74071b",
+        "source_commit_after": "364c3cd46ef22f58119810c7dd9b7a7d4b74071b",
+        "workflow_sha256_measured": "b55c97f0bc89f5e77719e24136964a987c4d63c9bb7dbb0f593d8e16615b683b",
+        "modules": {
+          "compression": {
+            "groups": {
+              "failed": 6,
+              "passed": 39
+            },
+            "batch_count": 225,
+            "worst_median_seconds": {
+              "native-o0": 0.184184614,
+              "native-o3": 0.175148139,
+              "vm": 0.209215717
+            },
+            "maximum_resident_increment_bytes": 171687936,
+            "maximum_judged_doubling_ratio": 7.055979735137641
+          },
+          "fmt": {
+            "groups": {
+              "passed": 27
+            },
+            "batch_count": 135,
+            "worst_median_seconds": {
+              "native-o0": 0.054965795,
+              "native-o3": 0.052673158,
+              "vm": 0.069534143
+            },
+            "maximum_resident_increment_bytes": 4435968,
+            "maximum_judged_doubling_ratio": 2.0121889526525902
+          },
+          "regex": {
+            "groups": {
+              "passed": 27
+            },
+            "batch_count": 135,
+            "worst_median_seconds": {
+              "native-o0": 0.166142685,
+              "native-o3": 0.165520281,
+              "vm": 0.170563853
+            },
+            "maximum_resident_increment_bytes": 6451200,
+            "maximum_judged_doubling_ratio": 2.023164834997056
+          }
+        }
+      },
+      "host_probe": {
+        "state": "passed",
+        "exit": 0,
+        "reference_exit": 0,
+        "logs": [
+          "linux/host-probe-reference.stderr.log",
+          "linux/host-probe-reference.stdout.log",
+          "linux/host-probe.log",
+          "linux/host-probe.stderr.log",
+          "linux/host-probe.stdout.log"
+        ]
+      },
+      "regex_pause": {
+        "state": "passed",
+        "budget_ms": 250,
+        "tests": {
+          "max_legal_host_pause_and_cache": {
+            "exit": 0,
+            "log": "linux/max_legal_host_pause_and_cache.stdout.log",
+            "observation": [
+              "最大模式字节间隔 537.941µs，最大状态与工作量间隔 44.749077ms，缓存路径堆峰值 1147760 字节"
+            ]
+          },
+          "large_empty_alternation_host_pause": {
+            "exit": 0,
+            "log": "linux/large_empty_alternation_host_pause.stdout.log",
+            "observation": [
+              "空分支压力最大安全点间隔 17.958088ms"
+            ]
+          }
+        }
+      }
+    },
+    "aarch64-apple-darwin": {
+      "host": null,
+      "ci": {
+        "state": "unverified",
+        "run_id": null,
+        "run_attempt": null,
+        "job_id": null,
+        "artifact_name_format": "b6d-macOS-<run_id>-<run_attempt>"
+      },
+      "tutorials": {
+        "state": "unverified",
+        "reason": "缺少 macOS ARM64 本机及本批 CI 执行原件"
+      },
+      "performance": {
+        "state": "unverified",
+        "reason": "缺少 macOS ARM64 本机及本批 CI 执行原件"
+      },
+      "host_probe": {
+        "state": "unverified",
+        "reason": "缺少 macOS ARM64 本机及本批 CI 执行原件"
+      },
+      "regex_pause": {
+        "state": "unverified",
+        "reason": "缺少 macOS ARM64 本机及本批 CI 执行原件"
+      }
+    }
+  }
+}

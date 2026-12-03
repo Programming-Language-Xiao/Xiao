@@ -1,0 +1,21 @@
+import std.regex as rx
+
+program = rx.compile("(\\p{L}+)=([0-9]+)")
+source = "🙂猫=42"
+span = rx.find(program, source)
+print(span[0])
+print(span[1])
+groups = rx.captures(program, source)
+print(groups[2])
+print(groups[3])
+print(groups[4])
+print(groups[5])
+print(rx.is_full_match(program, "猫=42"))
+print(rx.is_full_match(program, source))
+print(rx.replace_all(program, "猫=42 Ω=7", "${2}:${1}$$"))
+print(rx.replace_all(rx.compile(""), "猫🙂", "-"))
+
+try
+    rx.compile("(a+)+")
+catch failure as Error
+    print(error_code(failure))

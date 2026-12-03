@@ -1,4 +1,4 @@
-"""复跑 B3～B5 模块的普通发布性能，保留可离线复算的原始记录。"""
+"""复跑 B3～B6 模块的普通发布性能，保留可离线复算的原始记录。"""
 
 import argparse
 from collections import Counter
@@ -20,12 +20,14 @@ import time
 evidence = import_module("b3-log-performance")
 b4 = import_module("b4-data-workloads")
 b5 = import_module("b5-numeric-workloads")
+b6 = import_module("b6-workloads")
 REPO = evidence.REPO
 DRIVER_BIN = REPO / "core/rust/crates/xiao-driver/src/bin"
 BIN = "b3_module_performance"
 SOURCE_PATHS = (*evidence.SOURCE_PATHS, "tools/gates/b3-module-performance.py")
 B4_SOURCE_PATHS = (*SOURCE_PATHS, "tools/gates/b4-data-workloads.py")
 B5_SOURCE_PATHS = (*B4_SOURCE_PATHS, "tools/gates/b5-numeric-workloads.py", b5.FREEZE)
+B6_SOURCE_PATHS = (*SOURCE_PATHS, "tools/gates/b6-workloads.py", b6.FREEZE)
 TARGETS = {"Windows": "x86_64-pc-windows-msvc", "Linux": "x86_64-unknown-linux-gnu",
            "Darwin": "aarch64-apple-darwin"}
 FORMATS = dict(zip(TARGETS.values(), ("coff", "elf", "macho"), strict=True))
@@ -39,6 +41,8 @@ CAPABILITIES.update(dict.fromkeys(b4.MODULES, 0x22))  # 采样器使用计时与
 VM_MODULES.update(json="json,time", toml="toml,json,time")
 CAPABILITIES.update(dict.fromkeys(b5.MODULES, 0x22))
 VM_MODULES.update({module: f"{module},time" for module in b5.MODULES})
+CAPABILITIES.update(dict.fromkeys(b6.MODULES, 0x22))
+VM_MODULES.update({module: f"{module},time" for module in b6.MODULES})
 BACKENDS = {"vm": 10, "native-o0": 2, "native-o3": 2}
 NAME_CALLS = 64
 MIB = 2**20
@@ -65,9 +69,26 @@ B5_PROTOCOL = PROTOCOL | {
     "doubling_ratio_rule": "smallest-adjacent-pair",
     "calls_per_workload": b5.CALLS_PER_WORKLOAD,
 }
+B6_FROZEN = b6.PERFORMANCE
+B6_PROTOCOL = PROTOCOL | {
+    "independent_processes_per_group": B6_FROZEN["independent_processes"],
+    "warmup": B6_FROZEN["warmup"],
+    "minimum_seconds": B6_FROZEN["calibration_min_ms"] / 1000,
+    "calibration_target_seconds": B6_FROZEN["calibration_target_ms"] / 1000,
+    "maximum_repeats": B6_FROZEN["max_repeats_per_window"],
+    "seconds_limits": {"vm": B6_FROZEN["vm_window_max_seconds"],
+                       "native-o0": B6_FROZEN["native_window_max_seconds"],
+                       "native-o3": B6_FROZEN["native_window_max_seconds"]},
+    "data_memory_limit_bytes": {name: size * MIB for name, size in B6_FROZEN["rss_delta_mib"].items()},
+    "maximum_doubling_ratio": B6_FROZEN["adjacent_doubling_max"],
+    "doubling_ratio_rule": "smallest-adjacent-pair-of-linear-loads",
+    "doubling_ratio_minimum_prior_seconds": .001,
+    "calls_per_workload": b6.CALLS,
+}
 SUITES = {"b3": (B3_MODULES, PROTOCOL, SOURCE_PATHS),
           "b4": (b4.MODULES, B4_PROTOCOL, B4_SOURCE_PATHS),
-          "b5": (b5.MODULES, B5_PROTOCOL, B5_SOURCE_PATHS)}
+          "b5": (b5.MODULES, B5_PROTOCOL, B5_SOURCE_PATHS),
+          "b6": (b6.MODULES, B6_PROTOCOL, B6_SOURCE_PATHS)}
 PROCESS_TIMEOUT = 120
 
 
@@ -77,6 +98,8 @@ def require(condition, message):
 
 
 def module_protocol(module):
+    if module in b6.MODULES:
+        return B6_PROTOCOL
     if module in b5.MODULES:
         return B5_PROTOCOL
     return B4_PROTOCOL if module in b4.MODULES else PROTOCOL
@@ -88,6 +111,8 @@ def workload(module, case, size):
         return b4.workload(module, case, size)
     if module in b5.MODULES:
         return b5.workload(module, case, size)
+    if module in b6.MODULES:
+        return b6.workload(module, case, size)
     if module == "time":
         if case == "sleep":
             return (f'from std.time import sleep, monotonic\nfirst = monotonic("ns")\n'
@@ -154,6 +179,8 @@ def cases(module):
         yield from b4.cases()
     elif module in b5.MODULES:
         yield from b5.cases(module)
+    elif module in b6.MODULES:
+        yield from b6.cases(module)
     elif module == "time":
         for case in ("utc-ms", "utc-ns", "monotonic-ms", "monotonic-ns", "format-ms", "format-ns"):
             for size in (4096, 8192, 16384):
@@ -274,7 +301,11 @@ def derive_batch(task, batch, module, case, size, expected):
             and batch["calibration"] == calibration, "采样回执与原始协议不一致")
     samples = [baseline, warmup, *calibration]
     total_repetitions = sum(sample["repeats"] for sample in samples[1:])
-    require(total_repetitions <= protocol["maximum_repeats"], "累计重复数超限")
+    if module in b6.MODULES:
+        require(all(0 < row["repeats"] <= protocol["maximum_repeats"] for row in samples[1:]),
+                "单窗重复数超限")
+    else:
+        require(total_repetitions <= protocol["maximum_repeats"], "累计重复数超限")
     peak = max(row["memory"]["peak_bytes"] for row in samples)
     memory = baseline["memory"]
     final = calibration[-1]
@@ -294,6 +325,8 @@ def derive_batch(task, batch, module, case, size, expected):
         require(finished(final["repeats"], final["seconds"], protocol)
                 and final["seconds"] >= protocol["minimum_seconds"], "未达到最小正式采样时长")
         result["seconds_per_workload"] = final["seconds"] / final["repeats"]
+        if module in b6.MODULES:
+            result["window_seconds"] = final["seconds"]
     return result
 
 
@@ -402,6 +435,8 @@ def summarize(root, target, modules, runner_name):
                     require(source_ok, "负载源码与冻结内容不符")
                     build = json.loads((case_dir / "build.json").read_bytes())
                     require(build["exit"] == 0, "构建失败")
+                    if module in b6.MODULES:
+                        row["bytecode"] = evidence.descriptor(case_dir / "workload.xiaoc", root)
                     if backend != "vm":
                         level = int(backend[-1])
                         path = case_dir / f"o{level}.json"
@@ -439,7 +474,7 @@ def summarize(root, target, modules, runner_name):
                             vm_args = [str(CAPABILITIES[module]), VM_MODULES[module]]
                             require(batch["argv"][1] == "vm" and batch["argv"][3:5] == vm_args,
                                     "VM 命令行不符")
-                            if module in b5.MODULES:
+                            if module in (*b5.MODULES, *b6.MODULES):
                                 require(batch["argv"][2].replace("\\", "/").endswith(
                                     f"/{module}/{case}-{size}/workload.xiaoc"), "VM 字节码路径与负载不符")
                         derived = derive_batch(task, batch, module, case, size, str(expected).encode())
@@ -488,6 +523,16 @@ def summarize(root, target, modules, runner_name):
                             row.update(calls_per_workload=calls, median_seconds_per_call=seconds / calls,
                                        doubling_ratio_judged=ratio_judged)
                             threshold_error += f"：{seconds:.6g}s / {resident} bytes / ratio={ratio}"
+                        if module in b6.MODULES:
+                            calls = b6.CALLS[case]
+                            ratio_judged = b6.ratio_judged(module, case, size, prior)
+                            ratio_limit = protocol["maximum_doubling_ratio"]
+                            window = median(s["window_seconds"] for s in samples)
+                            row.update(calls_per_workload=calls, median_seconds_per_call=seconds / calls,
+                                       median_window_seconds=window, doubling_ratio_judged=ratio_judged)
+                            require(max(s["window_seconds"] for s in samples) <= limit,
+                                    f"正式采样窗超出 {limit}s")
+                            threshold_error += f"：{seconds:.6g}s / {resident} bytes / ratio={ratio}"
                         require(seconds <= limit and resident <= memory_limit
                                 and (not ratio_judged or ratio <= ratio_limit),
                                 threshold_error)
@@ -505,7 +550,7 @@ def summarize(root, target, modules, runner_name):
             "maximum_resident_increment_bytes": max((r["maximum_resident_increment_bytes"] for r in measured), default=None),
             "maximum_doubling_ratio": max((r["doubling_ratio"] for r in measured if r["doubling_ratio"] is not None), default=None),
         }
-        if module in b5.MODULES:
+        if module in (*b5.MODULES, *b6.MODULES):
             results[module]["maximum_judged_doubling_ratio"] = max(
                 (r["doubling_ratio"] for r in measured if r["doubling_ratio_judged"]), default=None)
     return results
@@ -534,6 +579,8 @@ def sample_matrix(root, worker, native_worker, env, modules):
                 argv.append("b4e")
             if module in b5.MODULES:
                 argv.append("b5d")
+            if module in b6.MODULES:
+                argv.append("b6d")
             if evidence.run(task, "build", argv, REPO, build_env, timeout=PROCESS_TIMEOUT):
                 continue
             for backend in BACKENDS:
@@ -679,6 +726,8 @@ def main():
             return b4.self_test(B4_PROTOCOL, finished)
         if args.suite == "b5":
             return b5.self_test(B5_PROTOCOL, finished)
+        if args.suite == "b6":
+            return b6.self_test(B6_PROTOCOL, finished)
         return self_test()
     if args.audit:
         return audit(args.audit.resolve(), args.suite)

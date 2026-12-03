@@ -1,0 +1,541 @@
+{
+  "schema_version": 1,
+  "recorded_on": "2026-12-03",
+  "archive": {
+    "path": "local-evidence.zip",
+    "bytes": 42691720,
+    "sha256": "9d78c841c773020138673682bda43502d04db523b01b4f400945157bf39fd1a3"
+  },
+  "gates": {
+    "clippy": {
+      "exit": 0,
+      "command": "cargo clippy --locked --manifest-path core/rust/Cargo.toml --workspace --all-targets -- -D warnings",
+      "logs": [
+        "gates/clippy.stdout.log",
+        "gates/clippy.stderr.log"
+      ]
+    },
+    "fmt": {
+      "exit": 0,
+      "command": "cargo fmt --manifest-path core/rust/Cargo.toml --all -- --check",
+      "logs": [
+        "gates/fmt.stdout.log",
+        "gates/fmt.stderr.log"
+      ]
+    },
+    "docs": {
+      "exit": 0,
+      "command": "bun run check:docs",
+      "logs": [
+        "gates/docs.stdout.log",
+        "gates/docs.stderr.log"
+      ]
+    },
+    "usedocs": {
+      "exit": 0,
+      "command": "bun run check:usedocs",
+      "logs": [
+        "gates/usedocs.stdout.log",
+        "gates/usedocs.stderr.log"
+      ]
+    },
+    "layout": {
+      "exit": 0,
+      "command": "bun run check:layout",
+      "logs": [
+        "gates/layout.stdout.log",
+        "gates/layout.stderr.log"
+      ]
+    },
+    "coverage": {
+      "exit": 0,
+      "command": "bun run check:coverage --public-threshold 100 --total-threshold 90 --rust-adapter target/b6a-doc-adapter/debug/xiao-doc-coverage-rust.exe",
+      "logs": [
+        "gates/coverage.stdout.log",
+        "gates/coverage.stderr.log"
+      ],
+      "summary": [
+        "总体：13541/15025（90.12%）",
+        "公共 API：6473/6473（100.00%）"
+      ]
+    },
+    "lock": {
+      "exit": 0,
+      "command": "cmd /c git diff --exit-code -- core/rust/Cargo.lock tests/benchmarks/Cargo.lock",
+      "logs": [
+        "gates/lock.stdout.log",
+        "gates/lock.stderr.log"
+      ]
+    },
+    "lock-workspace": {
+      "exit": 0,
+      "command": "cargo check --locked --manifest-path core/rust/Cargo.toml --workspace",
+      "logs": [
+        "gates/lock-workspace.stdout.log",
+        "gates/lock-workspace.stderr.log"
+      ]
+    },
+    "lock-benchmark": {
+      "exit": 0,
+      "command": "cargo check --locked --manifest-path tests/benchmarks/Cargo.toml",
+      "logs": [
+        "gates/lock-benchmark.stdout.log",
+        "gates/lock-benchmark.stderr.log"
+      ]
+    },
+    "workflow": {
+      "exit": 0,
+      "command": "actionlint .github/workflows/maintenance-regression.yml",
+      "logs": [
+        "gates/workflow.stdout.log",
+        "gates/workflow.stderr.log"
+      ]
+    },
+    "git-diff-check": {
+      "exit": 0,
+      "command": "cmd /c git diff --check",
+      "logs": [
+        "gates/git-diff-check.stdout.log",
+        "gates/git-diff-check.stderr.log"
+      ]
+    },
+    "freeze-diff": {
+      "exit": 0,
+      "command": "cmd /c git diff --exit-code -- 冻结件、标准库、双锁",
+      "logs": [
+        "gates/freeze-diff.stdout.log",
+        "gates/freeze-diff.stderr.log"
+      ]
+    },
+    "b1-guards": {
+      "exit": 0,
+      "command": "pwsh -NoProfile -File tools/gates/b1-probe-guards.ps1 -BashPath D:/msys64/usr/bin/bash.exe",
+      "logs": [
+        "gates/b1-guards.stdout.log",
+        "gates/b1-guards.stderr.log"
+      ]
+    },
+    "performance-self-test": {
+      "exit": 0,
+      "command": "python -B -X utf8 tools/gates/b3-module-performance.py --suite b6 --self-test",
+      "logs": [
+        "gates/performance-self-test.stdout.log",
+        "gates/performance-self-test.stderr.log"
+      ]
+    },
+    "workspace": {
+      "host": "linux-retry",
+      "exit": 0,
+      "command": "cargo test --locked --release --manifest-path core/rust/Cargo.toml --workspace --no-fail-fast",
+      "logs": [
+        "gates/workspace-linux-retry.stdout.log",
+        "gates/workspace-linux-retry.stderr.log"
+      ],
+      "counts": {
+        "passed": 1977,
+        "failed": 0,
+        "ignored": 84
+      }
+    }
+  },
+  "workspace_attempts": {
+    "windows": {
+      "exit": -1,
+      "command": "cargo test --locked --release --manifest-path core/rust/Cargo.toml --workspace --no-fail-fast",
+      "logs": [
+        "gates/workspace-windows.stdout.log",
+        "gates/workspace-windows.stderr.log"
+      ],
+      "state": "interrupted",
+      "reason": "Windows 全仓重复验证已停止，完整 workspace 门禁已由 WSL 复跑通过。释放构建锁后继续 Windows 发布性能。",
+      "counts": {
+        "passed": 0,
+        "failed": 0,
+        "ignored": 0
+      }
+    },
+    "linux": {
+      "exit": 101,
+      "command": "cargo test --locked --release --manifest-path core/rust/Cargo.toml --workspace --no-fail-fast",
+      "logs": [
+        "gates/workspace-linux.stdout.log",
+        "gates/workspace-linux.stderr.log"
+      ],
+      "counts": {
+        "passed": 0,
+        "failed": 0,
+        "ignored": 0
+      }
+    },
+    "linux-retry": {
+      "exit": 0,
+      "command": "cargo test --locked --release --manifest-path core/rust/Cargo.toml --workspace --no-fail-fast",
+      "logs": [
+        "gates/workspace-linux-retry.stdout.log",
+        "gates/workspace-linux-retry.stderr.log"
+      ],
+      "counts": {
+        "passed": 1977,
+        "failed": 0,
+        "ignored": 84
+      }
+    }
+  },
+  "platform_attempts": {
+    "windows": {
+      "tutorial-attempt1": {
+        "state": "failed",
+        "archive_root": "windows/tutorial-attempt1",
+        "entries": {
+          "regex-vm": "passed",
+          "regex-native": "passed",
+          "compression-vm": "passed",
+          "compression-native": "failed",
+          "fmt-vm": "passed",
+          "fmt-native": "passed"
+        }
+      },
+      "tutorial-attempt2": {
+        "state": "failed",
+        "archive_root": "windows/tutorial-attempt2",
+        "entries": {
+          "regex-vm": "passed",
+          "regex-native": "passed",
+          "compression-vm": "passed",
+          "compression-native": "failed",
+          "fmt-vm": "passed",
+          "fmt-native": "passed"
+        }
+      },
+      "perf-attempt1": {
+        "state": "failed",
+        "groups_passed": 51,
+        "groups_total": 99,
+        "batches": 255,
+        "report": {
+          "path": "windows/perf-attempt1/performance.json",
+          "bytes": 454544,
+          "sha256": "de5308e7fb210495c6742e00fee5e7a06cc50d2d6842d6bb1147756d9c90217e"
+        },
+        "sample_exit": 1,
+        "audit_exit": null,
+        "identity_unchanged": false,
+        "source_commit_before": "bb46e5909ecddcedc9a11ba7795d636399805f0d",
+        "source_commit_after": "bb46e5909ecddcedc9a11ba7795d636399805f0d",
+        "workflow_sha256_measured": "acd61b48fc1388a19bc6bd175a8458f0c57e62e1443916549ff47f5b51763f9b",
+        "modules": {
+          "compression": {
+            "groups": {
+              "failed": 36,
+              "passed": 9
+            },
+            "batch_count": 45,
+            "worst_median_seconds": {
+              "native-o0": 0.007507728571428571,
+              "native-o3": 0.007408592857142857,
+              "vm": 0.009278699999999999
+            },
+            "maximum_resident_increment_bytes": 9555968,
+            "maximum_judged_doubling_ratio": 2.8475709972457177
+          },
+          "fmt": {
+            "groups": {
+              "passed": 27
+            },
+            "batch_count": 135,
+            "worst_median_seconds": {
+              "native-o0": 0.0672645,
+              "native-o3": 0.0617202,
+              "vm": 0.133931
+            },
+            "maximum_resident_increment_bytes": 9572352,
+            "maximum_judged_doubling_ratio": 2.3247843728283994
+          },
+          "regex": {
+            "groups": {
+              "failed": 12,
+              "passed": 15
+            },
+            "batch_count": 75,
+            "worst_median_seconds": {
+              "native-o0": 0.021237416666666665,
+              "native-o3": 0.02038656,
+              "vm": 0.020860919999999998
+            },
+            "maximum_resident_increment_bytes": 9822208,
+            "maximum_judged_doubling_ratio": 2.2243043908114966
+          }
+        }
+      },
+      "perf-attempt2": {
+        "state": "failed",
+        "groups_passed": 98,
+        "groups_total": 99,
+        "batches": 495,
+        "report": {
+          "path": "windows/perf-attempt2/performance.json",
+          "bytes": 875894,
+          "sha256": "7da3a0f6df54438c2fd1479b74e68fd68259b77a2b79f1941112c6ba34fe3f65"
+        },
+        "sample_exit": 1,
+        "audit_exit": 1,
+        "identity_unchanged": false,
+        "source_commit_before": "bb46e5909ecddcedc9a11ba7795d636399805f0d",
+        "source_commit_after": "364c3cd46ef22f58119810c7dd9b7a7d4b74071b",
+        "workflow_sha256_measured": "acd61b48fc1388a19bc6bd175a8458f0c57e62e1443916549ff47f5b51763f9b",
+        "modules": {
+          "compression": {
+            "groups": {
+              "failed": 1,
+              "passed": 44
+            },
+            "batch_count": 225,
+            "worst_median_seconds": {
+              "native-o0": 0.1654379,
+              "native-o3": 0.1902806,
+              "vm": 0.1855211
+            },
+            "maximum_resident_increment_bytes": 170274816,
+            "maximum_judged_doubling_ratio": 3.826486359999608
+          },
+          "fmt": {
+            "groups": {
+              "passed": 27
+            },
+            "batch_count": 135,
+            "worst_median_seconds": {
+              "native-o0": 0.0604148,
+              "native-o3": 0.0585086,
+              "vm": 0.107101
+            },
+            "maximum_resident_increment_bytes": 9560064,
+            "maximum_judged_doubling_ratio": 2.1908765651421596
+          },
+          "regex": {
+            "groups": {
+              "passed": 27
+            },
+            "batch_count": 135,
+            "worst_median_seconds": {
+              "native-o0": 0.1591037,
+              "native-o3": 0.1590431,
+              "vm": 0.162786
+            },
+            "maximum_resident_increment_bytes": 9592832,
+            "maximum_judged_doubling_ratio": 2.2400893878378603
+          }
+        }
+      },
+      "checksum-retry": {
+        "state": "observed",
+        "scope": "gzip-checksum",
+        "identity_unchanged": true,
+        "ratios": {
+          "native-o0": {
+            "judged": true,
+            "value": 1.4678344478065017
+          },
+          "native-o3": {
+            "judged": true,
+            "value": 1.9630236414365574
+          },
+          "vm": {
+            "judged": true,
+            "value": 3.3459667251862344
+          }
+        },
+        "archive": "windows/checksum-retry/result.json"
+      }
+    },
+    "linux": {
+      "tutorial-attempt1": {
+        "state": "failed",
+        "archive_root": "linux/tutorial-attempt1",
+        "entries": {
+          "regex-vm": "passed",
+          "regex-native": "passed",
+          "compression-vm": "passed",
+          "compression-native": "failed",
+          "fmt-vm": "passed",
+          "fmt-native": "passed"
+        }
+      },
+      "tutorial-attempt2": {
+        "state": "unverified",
+        "archive_root": "linux/tutorial-attempt2",
+        "entries": {
+          "regex-vm": "passed",
+          "regex-native": "unverified",
+          "compression-vm": "passed",
+          "compression-native": "unverified",
+          "fmt-vm": "passed",
+          "fmt-native": "unverified"
+        }
+      },
+      "tutorial-attempt3": {
+        "state": "failed",
+        "archive_root": "linux/tutorial-attempt3",
+        "entries": {
+          "regex-vm": "passed",
+          "regex-native": "passed",
+          "compression-vm": "passed",
+          "compression-native": "failed",
+          "fmt-vm": "passed",
+          "fmt-native": "passed"
+        }
+      },
+      "perf-attempt1": {
+        "state": "failed",
+        "sample_exit": 1,
+        "stderr": "linux/perf-attempt1.stderr.log"
+      },
+      "perf-attempt2": {
+        "state": "failed",
+        "qualifying_groups": 92,
+        "groups_total": 99,
+        "recorded_batches": 495,
+        "receipt_scope": "保留初次复算摘要，WSL 临时目录重启后清空",
+        "audit_stdout": "linux/audit-attempt2-original.stdout.log",
+        "stderr": "linux/perf-attempt2.stderr.log"
+      },
+      "perf-attempt3": {
+        "state": "failed",
+        "groups_passed": 93,
+        "groups_total": 99,
+        "batches": 495,
+        "report": {
+          "path": "linux/perf-attempt3/performance.json",
+          "bytes": 864058,
+          "sha256": "9d1d185b145448c48c7eee0c083570fcb0386c6cf15427e7f65d7ced53c121ab"
+        },
+        "sample_exit": 1,
+        "audit_exit": 1,
+        "identity_unchanged": false,
+        "source_commit_before": "bb46e5909ecddcedc9a11ba7795d636399805f0d",
+        "source_commit_after": "364c3cd46ef22f58119810c7dd9b7a7d4b74071b",
+        "workflow_sha256_measured": "acd61b48fc1388a19bc6bd175a8458f0c57e62e1443916549ff47f5b51763f9b",
+        "modules": {
+          "compression": {
+            "groups": {
+              "failed": 6,
+              "passed": 39
+            },
+            "batch_count": 225,
+            "worst_median_seconds": {
+              "native-o0": 0.184164791,
+              "native-o3": 0.188533313,
+              "vm": 0.192882454
+            },
+            "maximum_resident_increment_bytes": 171671552,
+            "maximum_judged_doubling_ratio": 6.572633126026883
+          },
+          "fmt": {
+            "groups": {
+              "passed": 27
+            },
+            "batch_count": 135,
+            "worst_median_seconds": {
+              "native-o0": 0.053705761,
+              "native-o3": 0.054167354,
+              "vm": 0.07371191
+            },
+            "maximum_resident_increment_bytes": 4460544,
+            "maximum_judged_doubling_ratio": 1.964361203600835
+          },
+          "regex": {
+            "groups": {
+              "passed": 27
+            },
+            "batch_count": 135,
+            "worst_median_seconds": {
+              "native-o0": 0.170579505,
+              "native-o3": 0.174554147,
+              "vm": 0.173794783
+            },
+            "maximum_resident_increment_bytes": 6373376,
+            "maximum_judged_doubling_ratio": 2.179516056783693
+          }
+        }
+      },
+      "perf-attempt4": {
+        "state": "failed",
+        "groups_passed": 93,
+        "groups_total": 99,
+        "batches": 495,
+        "report": {
+          "path": "linux/perf-attempt4/performance.json",
+          "bytes": 864190,
+          "sha256": "df98fb17f3c51fc1a48070fc20d2bb257a5e7473b7895f07c00550f854d9aa2e"
+        },
+        "sample_exit": 1,
+        "audit_exit": 1,
+        "identity_unchanged": true,
+        "source_commit_before": "364c3cd46ef22f58119810c7dd9b7a7d4b74071b",
+        "source_commit_after": "364c3cd46ef22f58119810c7dd9b7a7d4b74071b",
+        "workflow_sha256_measured": "b55c97f0bc89f5e77719e24136964a987c4d63c9bb7dbb0f593d8e16615b683b",
+        "modules": {
+          "compression": {
+            "groups": {
+              "failed": 6,
+              "passed": 39
+            },
+            "batch_count": 225,
+            "worst_median_seconds": {
+              "native-o0": 0.184184614,
+              "native-o3": 0.175148139,
+              "vm": 0.209215717
+            },
+            "maximum_resident_increment_bytes": 171687936,
+            "maximum_judged_doubling_ratio": 7.055979735137641
+          },
+          "fmt": {
+            "groups": {
+              "passed": 27
+            },
+            "batch_count": 135,
+            "worst_median_seconds": {
+              "native-o0": 0.054965795,
+              "native-o3": 0.052673158,
+              "vm": 0.069534143
+            },
+            "maximum_resident_increment_bytes": 4435968,
+            "maximum_judged_doubling_ratio": 2.0121889526525902
+          },
+          "regex": {
+            "groups": {
+              "passed": 27
+            },
+            "batch_count": 135,
+            "worst_median_seconds": {
+              "native-o0": 0.166142685,
+              "native-o3": 0.165520281,
+              "vm": 0.170563853
+            },
+            "maximum_resident_increment_bytes": 6451200,
+            "maximum_judged_doubling_ratio": 2.023164834997056
+          }
+        }
+      }
+    }
+  },
+  "predecessor_evidence": {
+    "B6A": "../entry-20261203-b6a/README.md",
+    "B6B": "../entry-20261203-b6b/README.md",
+    "B6C": "../entry-20261203-b6c/README.md"
+  },
+  "remote_predecessor": {
+    "run_id": 47063822528,
+    "run_attempt": 1,
+    "head_sha": "bb46e5909ecddcedc9a11ba7795d636399805f0d",
+    "scope": "B6C",
+    "conclusion": "failure",
+    "native_jobs": {
+      "Windows": "cancelled",
+      "Linux": "failure",
+      "macOS": "failure"
+    },
+    "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/47063822528/attempts/1"
+  },
+  "archive_scope": "教程保留源码、输出和映像。性能保留协议日志、采样报告与构建摘要。完整性能原件留在本机原采样目录。",
+  "old_721_run": false
+}

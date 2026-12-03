@@ -1,4 +1,4 @@
-//! B3～B5 普通发布采样的构建入口与生产 VM 子进程。
+//! B3～B6 普通发布采样的构建入口与生产 VM 子进程。
 
 #[path = "../../examples/numeric_perf/memory.rs"]
 mod memory;
@@ -152,6 +152,9 @@ fn vm_worker(args: &[String]) {
         "fractions" => "stdlib.fractions",
         "statistics" => "stdlib.statistics",
         "random" => "stdlib.random",
+        "regex" => "stdlib.regex",
+        "compression" => "stdlib.compression",
+        "fmt" => "stdlib.fmt",
         _ => panic!("未知模块 {name}"),
     });
     let loader = modules::VmModules::prepare(modules);

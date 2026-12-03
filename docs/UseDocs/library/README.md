@@ -57,6 +57,14 @@ ABI 1.19、生成器 22 提供 `cmath` 的 15 个浮点包装，以及全局函�
 - [浮点统计](statistics.md#b5-浮点统计)
 - [确定性随机](random.md)
 
+## B6 原生工具
+
+以下教程使用 Runtime ABI 1.23。各页的可执行示例和标准输出来自 B6-0 冻结清单。平台验收及登记见 [B6D 回执](../../DevDocs/assets/20o-b6/entry-20261203-b6d/README.md)。
+
+- [Unicode 正则表达式](regex.md)
+- [整块 gzip 与 zlib](compression.md)
+- [fmt 模板格式化](fmt-extensions.md)
+
 ## 首批模块
 
 - [`text`](text.md) —— 字符扫描、码点长度、查找/切片/切分；20M 增加 ASCII 首尾空白剥除、替换、重复与 ASCII 大写转换。

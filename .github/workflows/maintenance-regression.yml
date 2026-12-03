@@ -20,6 +20,8 @@ on:
       - "tools/gates/b4-tutorials.py"
       - "tools/gates/b4-data-workloads.py"
       - "tools/gates/b5-*.py"
+      - "tools/gates/b6-*.py"
+      - "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/**"
       - "docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/**"
       - "docs/DevDocs/assets/20o-b4/entry-20261201-b4-0/tutorials.json"
       - "docs/DevDocs/assets/20o-b4/entry-20261201-b4-0/candidates/**"
@@ -45,6 +47,8 @@ on:
       - "tools/gates/b4-tutorials.py"
       - "tools/gates/b4-data-workloads.py"
       - "tools/gates/b5-*.py"
+      - "tools/gates/b6-*.py"
+      - "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/**"
       - "docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/**"
       - "docs/DevDocs/assets/20o-b4/entry-20261201-b4-0/tutorials.json"
       - "docs/DevDocs/assets/20o-b4/entry-20261201-b4-0/candidates/**"
@@ -246,7 +250,7 @@ jobs:
             os: macos-15
             target: aarch64-apple-darwin
     runs-on: ${{ matrix.os }}
-    timeout-minutes: ${{ github.event_name == 'workflow_dispatch' && inputs.b1_f10 && 75 || github.event_name == 'workflow_dispatch' && inputs.b2_a_perf && 60 || 60 }}
+    timeout-minutes: 150
     defaults:
       run:
         shell: pwsh
@@ -958,5 +962,97 @@ jobs:
         with:
           name: b5d-${{ matrix.name }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/b5d-${{ github.run_id }}-${{ github.run_attempt }}.tar.gz
+          if-no-files-found: error
+          compression-level: 0
+
+      - name: Run B6D tutorials and native host probe
+        if: ${{ !cancelled() }}
+        env:
+          XIAO_B6_JOB_ID: ${{ job.check_run_id }}
+          XIAO_B6_TARGET: ${{ matrix.target }}
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $false
+          $run = "$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+          $bundle = Join-Path $env:RUNNER_TEMP "b6d-$run"
+          New-Item -ItemType Directory -Path $bundle | Out-Null
+          $library = if ($IsWindows) { 'xiao_runtime.lib' } else { 'libxiao_runtime.a' }
+          $env:XIAO_RUNTIME_LIBRARY = Join-Path $pwd "core/rust/target/release/$library"
+          $runtimeLog = Join-Path $env:RUNNER_TEMP "b3-7a-$run/runtime/release/stdout.log"
+          python -B -X utf8 tools/gates/b6-tutorials.py --target $env:XIAO_B6_TARGET --runtime-build-log "$runtimeLog" --output-dir "$bundle/tutorials"
+          $tutorialExit = $LASTEXITCODE
+          Set-Content "$bundle/tutorials.exit" $tutorialExit
+          $freeze = 'docs/DevDocs/assets/20o-b6/entry-20261203-b6-0'
+          python -B -X utf8 "$freeze/probe/run.py" $env:XIAO_B6_TARGET "$bundle/host-probe.log"
+          $probeExit = $LASTEXITCODE
+          Set-Content "$bundle/host-probe.exit" $probeExit
+          if ($probeExit -eq 0) {
+            python -B -X utf8 "$freeze/probe/reference.py" "$freeze/logs/windows.log" "$bundle/host-probe.log" > "$bundle/host-probe-reference.log"
+            $probeExit = $LASTEXITCODE
+            Set-Content "$bundle/host-probe-reference.exit" $probeExit
+          }
+          if ($tutorialExit -ne 0) { exit $tutorialExit }
+          exit $probeExit
+
+      - name: Measure B6D regex host primitive pauses
+        if: ${{ !cancelled() }}
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $false
+          $bundle = Join-Path $env:RUNNER_TEMP "b6d-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+          New-Item -ItemType Directory -Force -Path $bundle | Out-Null
+          $status = 0
+          foreach ($name in @('max_legal_host_pause_and_cache', 'large_empty_alternation_host_pause')) {
+            $test = "regex::tests::$name"
+            cargo test --locked --manifest-path core/rust/Cargo.toml --release -p xiao-runtime --lib $test -- --exact --nocapture 1> "$bundle/$name.stdout.log" 2> "$bundle/$name.stderr.log"
+            $code = $LASTEXITCODE
+            Set-Content "$bundle/$name.exit" $code
+            $output = Get-Content -Raw "$bundle/$name.stdout.log"
+            Write-Output $output
+            $exact = [regex]::Escape("test $test ... ok")
+            if ($code -ne 0 -or $output -notmatch "(?m)^$exact\r?$" -or
+                $output -notmatch 'test result: ok\. 1 passed; 0 failed; 0 ignored;') { $status = 1 }
+          }
+          exit $status
+
+      - name: Run and audit B6D release performance
+        if: ${{ !cancelled() }}
+        env:
+          XIAO_B6_JOB_ID: ${{ job.check_run_id }}
+          XIAO_B6_TARGET: ${{ matrix.target }}
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $false
+          $bundle = Join-Path $env:RUNNER_TEMP "b6d-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+          New-Item -ItemType Directory -Force -Path $bundle | Out-Null
+          $samples = Join-Path $bundle 'performance'
+          $driver = 'tools/gates/b3-module-performance.py'
+          python -B -X utf8 $driver --suite b6 --target $env:XIAO_B6_TARGET --output-dir $samples
+          $measureExit = $LASTEXITCODE
+          Set-Content "$bundle/performance.exit" $measureExit
+          if (!(Test-Path "$samples/performance.json")) {
+            if ($measureExit -ne 0) { exit $measureExit }
+            throw 'B6D performance report is missing'
+          }
+          python -B -X utf8 $driver --suite b6 --audit $samples 1> "$bundle/audit.stdout.log" 2> "$bundle/audit.stderr.log"
+          $auditExit = $LASTEXITCODE
+          Set-Content "$bundle/audit.exit" $auditExit
+          Get-Content "$bundle/audit.stdout.log", "$bundle/audit.stderr.log"
+          if ($measureExit -ne 0) { exit $measureExit }
+          exit $auditExit
+
+      - name: Pack B6D evidence
+        if: ${{ !cancelled() }}
+        run: |
+          $name = "b6d-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+          Push-Location $env:RUNNER_TEMP
+          try {
+            python -m tarfile -c "$name.tar.gz" $name
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          } finally { Pop-Location }
+
+      - name: Upload B6D evidence
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: b6d-${{ matrix.name }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/b6d-${{ github.run_id }}-${{ github.run_attempt }}.tar.gz
           if-no-files-found: error
           compression-level: 0

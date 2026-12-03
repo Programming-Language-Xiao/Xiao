@@ -1,0 +1,311 @@
+{
+  "schema_version": 1,
+  "stage": "B6D",
+  "recorded_on": "2026-12-03",
+  "status": "restricted",
+  "b6_started": true,
+  "b6_passed": false,
+  "b6_internal_closeout_ready": false,
+  "b7_started": false,
+  "versions": {
+    "runtime_abi": "1.23",
+    "generator": 31,
+    "archive_index": "1.1",
+    "stdlib_interface": 1,
+    "xiaoc_container": "1.0",
+    "xar_container": "1.0",
+    "tac_bytecode_abi": 1
+  },
+  "source": {
+    "base_commit": "364c3cd46ef22f58119810c7dd9b7a7d4b74071b",
+    "base_tree": "9a5dd243f4798ebf603a65830288c61a6944d2b7",
+    "stdlib_tree": "a9d562b31d3e6428974cb41389f868fd0156a244",
+    "files": {
+      ".gitattributes": {
+        "path": ".gitattributes",
+        "bytes": 1339,
+        "sha256": "f20c7b3de2c3a3dbdc8959b68fc0b2af6759379d2408106028c1e588234338e5"
+      },
+      ".github/workflows/maintenance-regression.yml": {
+        "path": ".github/workflows/maintenance-regression.yml",
+        "bytes": 55761,
+        "sha256": "b55c97f0bc89f5e77719e24136964a987c4d63c9bb7dbb0f593d8e16615b683b"
+      },
+      "docs/module-registry.json": {
+        "path": "docs/module-registry.json",
+        "bytes": 87989,
+        "sha256": "37a6dd08dc28f8677f0e90b5b85724beb1eb3072a3f00c756b17ac4ea5090690"
+      },
+      "docs/UseDocs/library/regex.md": {
+        "path": "docs/UseDocs/library/regex.md",
+        "bytes": 2725,
+        "sha256": "f6bf48eddb007372994a1c4ed184c812369c665f2d0f2db3342cb3f072694867"
+      },
+      "docs/UseDocs/library/compression.md": {
+        "path": "docs/UseDocs/library/compression.md",
+        "bytes": 2290,
+        "sha256": "4de949feef9343834ee1b21bb5762d708772339cc6093b342bf276c6da8c9d93"
+      },
+      "docs/UseDocs/library/fmt-extensions.md": {
+        "path": "docs/UseDocs/library/fmt-extensions.md",
+        "bytes": 2279,
+        "sha256": "32a837c8c5e874af00e068830b19bbccd1ec6d4548afc99798270b4ae66f0630"
+      },
+      "core/rust/Cargo.lock": {
+        "path": "core/rust/Cargo.lock",
+        "bytes": 21977,
+        "sha256": "c19086dd44cba031fd3ff98ff5412f5da13079fcec92fa0a1d9c647ac5c76493"
+      },
+      "tests/benchmarks/Cargo.lock": {
+        "path": "tests/benchmarks/Cargo.lock",
+        "bytes": 21581,
+        "sha256": "ba1e9a673dd616bd52709bb32152b025d32e094bc357c53db271d8ed9726fcfc"
+      },
+      "core/rust/crates/xiao-driver/src/bin/b3_module_performance.rs": {
+        "path": "core/rust/crates/xiao-driver/src/bin/b3_module_performance.rs",
+        "bytes": 8757,
+        "sha256": "aaceb1a3570260b930c80d54a33c442756a6d3f2fe62908c15f0c38aec1c6fcd"
+      },
+      "core/rust/crates/xiao-driver/tests/20o_b6_tutorial.rs": {
+        "path": "core/rust/crates/xiao-driver/tests/20o_b6_tutorial.rs",
+        "bytes": 1217,
+        "sha256": "e0f5a216c6d871d591e79014f73c21d3502b3e29d301de18b5a68c74a1bede3f"
+      },
+      "core/rust/crates/xiao-driver/tests/support/b6_tutorial.rs": {
+        "path": "core/rust/crates/xiao-driver/tests/support/b6_tutorial.rs",
+        "bytes": 3883,
+        "sha256": "e5b74a56a6142188e5be98396c3ac1ec02603259f838d0fbc2e4078cf510ab5d"
+      },
+      "tools/gates/b3-module-performance.py": {
+        "path": "tools/gates/b3-module-performance.py",
+        "bytes": 42795,
+        "sha256": "a71740c6359fce7edff91753b96f32acbd4a5c24cffa60e0d0c3fd501277e02f"
+      },
+      "tools/gates/b6-workloads.py": {
+        "path": "tools/gates/b6-workloads.py",
+        "bytes": 8778,
+        "sha256": "4f9eb22dc2cb0d1250602587d571ed1857afccc5a602ed9b5aff1c3ce4b3a93d"
+      },
+      "tools/gates/b6-tutorials.py": {
+        "path": "tools/gates/b6-tutorials.py",
+        "bytes": 3950,
+        "sha256": "2f3b8296592eebaf85a97239e3225fed4e1b16fdc3782f06d0f4db808aa29c87"
+      },
+      "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/freeze.json": {
+        "path": "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/freeze.json",
+        "bytes": 24382,
+        "sha256": "2ac34a2883d9e8eab3e3e32d39680d08e3ced9a87af5e180ee2cafedfaf4e1ec"
+      },
+      "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/tutorials.json": {
+        "path": "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/tutorials.json",
+        "bytes": 2407,
+        "sha256": "5962907a262fec2b834d0f477b2125654d2de4759018364a41bfcfbc43827b8b"
+      },
+      "tests/fixtures/docs/regex/tutorial.xiao": {
+        "path": "tests/fixtures/docs/regex/tutorial.xiao",
+        "bytes": 539,
+        "sha256": "acb6e7179aa34043868d82103c1037b95072fe9f63bc367c292fe62961474a9c"
+      },
+      "tests/fixtures/docs/regex/tutorial.stdout": {
+        "path": "tests/fixtures/docs/regex/tutorial.stdout",
+        "bytes": 73,
+        "sha256": "2f1471a9d532ca1c3b6484b7e65e7825d2051a18f05a4df59e1be6b36230d1c6"
+      },
+      "tests/fixtures/docs/compression/tutorial.xiao": {
+        "path": "tests/fixtures/docs/compression/tutorial.xiao",
+        "bytes": 425,
+        "sha256": "d7642c7f551e4d22231249bbc2091a188e4172de4a6d894d62b73c3c2e81037e"
+      },
+      "tests/fixtures/docs/compression/tutorial.stdout": {
+        "path": "tests/fixtures/docs/compression/tutorial.stdout",
+        "bytes": 52,
+        "sha256": "fb7469f4b0f753339fcf9e4ab003537394bee44c2aaf1892c65f11592130a69b"
+      },
+      "tests/fixtures/docs/fmt/extensions.xiao": {
+        "path": "tests/fixtures/docs/fmt/extensions.xiao",
+        "bytes": 364,
+        "sha256": "78b85efcf39bbb88f52987d210dfa114edab0645fb48072300fabbc2bc6b8327"
+      },
+      "tests/fixtures/docs/fmt/extensions.stdout": {
+        "path": "tests/fixtures/docs/fmt/extensions.stdout",
+        "bytes": 79,
+        "sha256": "c6f71eb600d589c9666630b0cc2505ce5a9860604abba9616b2405a0c37e8d25"
+      }
+    }
+  },
+  "predecessors": {
+    "B6A": "8aa1a813",
+    "B6B": "3bfab051",
+    "B6C": "bb46e590"
+  },
+  "evidence": "evidence.json",
+  "platforms": "platforms.json",
+  "self_negative": "self-negative-result.json",
+  "handoff": [
+    "b7-handoff.json",
+    "b7-handoff.toml"
+  ],
+  "missing_ci": [
+    "x86_64-pc-windows-msvc",
+    "x86_64-unknown-linux-gnu",
+    "aarch64-apple-darwin"
+  ],
+  "open_items": [
+    "压缩教程的完整冻结示例在本机 Windows 和 Linux 原生 O0 构建报 hex 模块成员缺少动态值槽，需裁定后复验两种导入与 O0/O3",
+    "当前 B6D 工作树缺三平台维护回归 run、job、attempt 和工件原件",
+    "macOS ARM64 原生宿主探针、教程、回调停顿与性能矩阵待执行",
+    "Windows 或 Linux 的产品性能矩阵仍有失败或缺项，见平台与原始样本"
+  ],
+  "registry": {
+    "path": "docs/module-registry.json",
+    "decision": "keep_planned",
+    "authorized_if_complete": true,
+    "modules": {
+      "stdlib.regex": {
+        "before": {
+          "id": "stdlib.regex",
+          "stage": "20O-B6",
+          "status": "planned",
+          "code": [
+            "stdlib/regex.xiao",
+            "stdlib/regex.md",
+            "core/rust/crates/xiao-runtime/src/regex/mod.rs"
+          ],
+          "tests": [
+            "core/rust/crates/xiao-driver/tests/20o_b6_carrier.rs"
+          ],
+          "usedocs": [
+            "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/tutorials/regex.md"
+          ]
+        },
+        "after": {
+          "id": "stdlib.regex",
+          "stage": "20O-B6",
+          "status": "planned",
+          "code": [
+            "stdlib/regex.xiao",
+            "stdlib/regex.md",
+            "core/rust/crates/xiao-runtime/src/regex/mod.rs"
+          ],
+          "tests": [
+            "core/rust/crates/xiao-driver/tests/20o_b6_carrier.rs",
+            "core/rust/crates/xiao-driver/tests/20o_b6_tutorial.rs",
+            "tests/fixtures/docs/regex"
+          ],
+          "usedocs": [
+            "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/tutorials/regex.md",
+            "docs/UseDocs/library/regex.md"
+          ]
+        }
+      },
+      "stdlib.compression": {
+        "before": {
+          "id": "stdlib.compression",
+          "stage": "20O-B6",
+          "status": "planned",
+          "code": [
+            "stdlib/compression.xiao",
+            "stdlib/compression.md",
+            "core/rust/crates/xiao-runtime/src/compression/mod.rs"
+          ],
+          "tests": [
+            "core/rust/crates/xiao-driver/tests/20o_b6_carrier.rs"
+          ],
+          "usedocs": [
+            "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/tutorials/compression.md"
+          ]
+        },
+        "after": {
+          "id": "stdlib.compression",
+          "stage": "20O-B6",
+          "status": "planned",
+          "code": [
+            "stdlib/compression.xiao",
+            "stdlib/compression.md",
+            "core/rust/crates/xiao-runtime/src/compression/mod.rs"
+          ],
+          "tests": [
+            "core/rust/crates/xiao-driver/tests/20o_b6_carrier.rs",
+            "core/rust/crates/xiao-driver/tests/20o_b6_tutorial.rs",
+            "tests/fixtures/docs/compression"
+          ],
+          "usedocs": [
+            "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/tutorials/compression.md",
+            "docs/UseDocs/library/compression.md"
+          ]
+        }
+      },
+      "stdlib.fmt.template": {
+        "before": {
+          "id": "stdlib.fmt.template",
+          "stage": "20O-B6",
+          "status": "planned",
+          "code": [
+            "stdlib/fmt.xiao",
+            "stdlib/fmt.md",
+            "core/rust/crates/xiao-runtime/src/fmt.rs"
+          ],
+          "tests": [
+            "core/rust/crates/xiao-driver/tests/20o_b6_carrier.rs"
+          ],
+          "usedocs": [
+            "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/tutorials/fmt.md"
+          ]
+        },
+        "after": {
+          "id": "stdlib.fmt.template",
+          "stage": "20O-B6",
+          "status": "planned",
+          "code": [
+            "stdlib/fmt.xiao",
+            "stdlib/fmt.md",
+            "core/rust/crates/xiao-runtime/src/fmt.rs"
+          ],
+          "tests": [
+            "core/rust/crates/xiao-driver/tests/20o_b6_carrier.rs",
+            "core/rust/crates/xiao-driver/tests/20o_b6_tutorial.rs",
+            "tests/fixtures/docs/fmt/extensions.xiao",
+            "tests/fixtures/docs/fmt/extensions.stdout"
+          ],
+          "usedocs": [
+            "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/tutorials/fmt.md",
+            "docs/UseDocs/library/fmt-extensions.md"
+          ]
+        }
+      }
+    },
+    "b1_fmt": {
+      "id": "stdlib.fmt",
+      "stage": "20O-B0/B1-FIX-A/B1-IMP/20P/20O-B1-CLOSE",
+      "status": "verified",
+      "code": [
+        "stdlib/fmt.xiao",
+        "stdlib/fmt.md"
+      ],
+      "tests": [
+        "tests/fixtures/docs/fmt",
+        "core/rust/crates/xiao-driver/tests/20o_b1_probe.rs",
+        "tests/fixtures/20o-b1/fix-a/fmt-int-min.xiao",
+        "tests/fixtures/20o-b1/fix-a/golden.json",
+        "tests/fixtures/20o-b1/imp/fmt",
+        "core/rust/crates/xiao-driver/tests/20o_b1_imp_contract.rs",
+        "core/rust/crates/xiao-driver/tests/20o_b1_imp_resources.rs",
+        "core/rust/crates/xiao-driver/tests/20o_b1_imp_vm_performance.rs"
+      ],
+      "usedocs": [
+        "docs/UseDocs/library/fmt.md",
+        "docs/DevDocs/20o-b0-baseline-and-b1-draft.md",
+        "docs/DevDocs/20o-b1-freeze-draft.md",
+        "docs/DevDocs/20o-b1-fix-a-contract-closeout.md",
+        "docs/DevDocs/20o-b1-imp-seven-libraries.md",
+        "docs/DevDocs/20o-b1-closeout-plan.md",
+        "docs/DevDocs/20o-b1-closeout.md"
+      ]
+    },
+    "rollback_conditions": [
+      "目标平台、运行身份、黄金或预算复核失配时，撤销相关范围的 verified 并恢复 planned",
+      "ABI、产品降级、冻结件或依赖身份发生影响本证据的变更时，重新运行相应矩阵再作发布判定",
+      "撤销本批教程或验证入口时，按逐项 before 恢复登记链接"
+    ]
+  }
+}

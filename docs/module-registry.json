@@ -12,10 +12,13 @@
         "core/rust/crates/xiao-runtime/src/regex/mod.rs"
       ],
       "tests": [
-        "core/rust/crates/xiao-driver/tests/20o_b6_carrier.rs"
+        "core/rust/crates/xiao-driver/tests/20o_b6_carrier.rs",
+        "core/rust/crates/xiao-driver/tests/20o_b6_tutorial.rs",
+        "tests/fixtures/docs/regex"
       ],
       "usedocs": [
-        "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/tutorials/regex.md"
+        "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/tutorials/regex.md",
+        "docs/UseDocs/library/regex.md"
       ]
     },
     {
@@ -28,10 +31,13 @@
         "core/rust/crates/xiao-runtime/src/compression/mod.rs"
       ],
       "tests": [
-        "core/rust/crates/xiao-driver/tests/20o_b6_carrier.rs"
+        "core/rust/crates/xiao-driver/tests/20o_b6_carrier.rs",
+        "core/rust/crates/xiao-driver/tests/20o_b6_tutorial.rs",
+        "tests/fixtures/docs/compression"
       ],
       "usedocs": [
-        "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/tutorials/compression.md"
+        "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/tutorials/compression.md",
+        "docs/UseDocs/library/compression.md"
       ]
     },
     {
@@ -44,10 +50,14 @@
         "core/rust/crates/xiao-runtime/src/fmt.rs"
       ],
       "tests": [
-        "core/rust/crates/xiao-driver/tests/20o_b6_carrier.rs"
+        "core/rust/crates/xiao-driver/tests/20o_b6_carrier.rs",
+        "core/rust/crates/xiao-driver/tests/20o_b6_tutorial.rs",
+        "tests/fixtures/docs/fmt/extensions.xiao",
+        "tests/fixtures/docs/fmt/extensions.stdout"
       ],
       "usedocs": [
-        "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/tutorials/fmt.md"
+        "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/tutorials/fmt.md",
+        "docs/UseDocs/library/fmt-extensions.md"
       ]
     },
     {
