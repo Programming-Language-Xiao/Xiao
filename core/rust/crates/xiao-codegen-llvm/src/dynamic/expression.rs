@@ -1177,8 +1177,8 @@ impl<'a> DynamicGenerator<'a> {
             return self.emit_table_method_call(object, member, arguments, span);
         }
         if let IrExpressionKind::Member { object, member } = &callee.kind
-            && let Some((binding, suffix)) = super::imports::data_module_reference(object)
-            && let Some(module) = self.data_module_bindings.get(&(
+            && let Some((binding, suffix)) = super::imports::static_module_reference(object)
+            && let Some(module) = self.static_module_bindings.get(&(
                 super::predicate::name_key(binding),
                 suffix.map(str::to_owned),
             ))

@@ -183,7 +183,7 @@ impl<'a> DynamicGenerator<'a> {
                     let module_identity =
                         xiao_standard_library::canonical_module_identity(&item.module)
                             .unwrap_or_else(|| item.module.clone());
-                    if let Some((identity, member)) = super::imports::data_module_binding(
+                    if let Some((identity, member)) = super::imports::static_module_binding(
                         item,
                         &module_identity,
                         &self.program.modules,
@@ -192,7 +192,7 @@ impl<'a> DynamicGenerator<'a> {
                             super::predicate::name_key(&item.binding),
                             member.map(str::to_owned),
                         );
-                        self.data_module_bindings.insert(key, identity.to_owned());
+                        self.static_module_bindings.insert(key, identity.to_owned());
                         continue;
                     }
                     if self.initialized_modules.insert(module_identity.clone()) {

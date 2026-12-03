@@ -166,8 +166,8 @@ struct DynamicGenerator<'a> {
     function_definitions: BTreeMap<String, &'a IrStatement>,
     /// 按标准库模块和导出名称保存函数定义，避免不同模块的同名导出互相覆盖。
     module_function_definitions: BTreeMap<(String, String), &'a IrStatement>,
-    /// 仅包含静态导出的数据模块，以词法导入名称指向规范身份。
-    data_module_bindings: BTreeMap<(String, Option<String>), String>,
+    /// 支持限定调用的静态模块，以词法导入名称指向规范身份。
+    static_module_bindings: BTreeMap<(String, Option<String>), String>,
     /// 表名与规范成员名共同定位方法，隔离不同表的同名函数。
     method_definitions: BTreeMap<(String, String), &'a IrStatement>,
     /// 当前回调上下文；字段初始化使用合成帧，其余方法消费原函数释放计划。
@@ -229,7 +229,7 @@ impl<'a> DynamicGenerator<'a> {
             finally_stack_saves: Vec::new(),
             function_definitions: BTreeMap::new(),
             module_function_definitions: BTreeMap::new(),
-            data_module_bindings: BTreeMap::new(),
+            static_module_bindings: BTreeMap::new(),
             method_definitions: BTreeMap::new(),
             callback: None,
             function_texts: Vec::new(),
@@ -564,7 +564,7 @@ impl<'a> DynamicGenerator<'a> {
             }
         }
         generator.module_function_definitions = self.module_function_definitions.clone();
-        generator.data_module_bindings = self.data_module_bindings.clone();
+        generator.static_module_bindings = self.static_module_bindings.clone();
         generator.method_definitions = self.method_definitions.clone();
         generator.table_initializers = self.table_initializers.clone();
         generator.concurrency_trampolines = self.concurrency_trampolines.clone();

@@ -6,22 +6,31 @@ use xiao_ir::{
     IrExpression, IrExpressionKind, IrImportItem, IrModule, IrProgram, IrStatement, IrStatementKind,
 };
 
-/// 返回数据值库的真实模块及其在根命名空间下的限定名。
-pub(super) fn data_module_binding<'a>(
+/// 返回限定调用走静态函数表的官方模块身份。
+fn static_module_identity(identity: &str) -> Option<&'static str> {
+    match identity {
+        "stdlib.hex" => Some("stdlib.hex"),
+        _ => xiao_intrinsics::value_slot_module(identity),
+    }
+}
+
+/// 返回静态链接模块的真实身份及其在根命名空间下的限定名。
+pub(super) fn static_module_binding(
     item: &IrImportItem,
-    canonical: &'a str,
+    canonical: &str,
     modules: &[IrModule],
-) -> Option<(&'a str, Option<&'a str>)> {
+) -> Option<(&'static str, Option<&'static str>)> {
     let (identity, member) = match (&item.selected, canonical) {
-        (None, _) if xiao_intrinsics::value_slot_module(canonical).is_some() => {
-            let (_, short) = canonical.split_once('.').unwrap();
+        (None, _) => {
+            let identity = static_module_identity(canonical)?;
+            let (_, short) = identity.split_once('.')?;
             (
-                canonical,
+                identity,
                 (item.binding_module != item.module).then_some(short),
             )
         }
         (Some(selected), "stdlib") => (
-            xiao_intrinsics::value_slot_module(&format!("stdlib.{}", selected.text))?,
+            static_module_identity(&format!("stdlib.{}", selected.text))?,
             None,
         ),
         _ => return None,
@@ -33,18 +42,18 @@ pub(super) fn data_module_binding<'a>(
 }
 
 /// 提取模块别名或根命名空间成员的源码路径。
-pub(super) fn data_module_reference(
+pub(super) fn static_module_reference(
     expression: &IrExpression,
 ) -> Option<(&xiao_ir::IrName, Option<&str>)> {
     match &expression.kind {
         IrExpressionKind::Name { name } => Some((name, None)),
         IrExpressionKind::Member { object, member } => {
-            let (name, None) = data_module_reference(object)? else {
+            let (name, None) = static_module_reference(object)? else {
                 return None;
             };
             Some((name, Some(&member.text)))
         }
-        IrExpressionKind::Group { expression } => data_module_reference(expression),
+        IrExpressionKind::Group { expression } => static_module_reference(expression),
         _ => None,
     }
 }
