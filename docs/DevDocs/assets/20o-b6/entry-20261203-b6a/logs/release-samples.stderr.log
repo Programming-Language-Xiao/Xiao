@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "D:\project\Xiao\Xiao\target\b6a-release.py", line 36, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "D:\project\Xiao\Xiao\target\b6a-release.py", line 31, in main
+    print(f"{name} {line}")
+    ~~~~~^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'gbk' codec can't encode character '\xb5' in position 29: illegal multibyte sequence

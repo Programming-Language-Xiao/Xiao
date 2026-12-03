@@ -1,0 +1,1 @@
+cargo test --locked --manifest-path target/b6a-baseline/core/rust/Cargo.toml --target-dir target/b6a-baseline-build -p xiao-driver --test 20o_b3_carrier -- carrier_concurrency_value_boundaries --exact --nocapture

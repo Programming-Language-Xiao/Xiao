@@ -35,7 +35,9 @@ use xiao_syntax::ScalarType;
 use crate::errors::{RuntimeError, RuntimeResult, XiaoError};
 use crate::memory::{
     ObjectLayout, ObjectPayload, RuntimeTypeTag, StrongHandle, WeakHandle, allocate_payload,
+    try_allocate_payload,
 };
+use crate::operation_control::{self, Control};
 use crate::resources::io_error as resource_io_error;
 
 /// Xiao `str` 的堆载荷。
@@ -147,6 +149,53 @@ impl StringHandle {
             scalar_offsets,
         }))?;
         Ok(Self { inner })
+    }
+
+    /// 以可恢复分配接收有界运算的输出，构造标量索引时持续检查运行控制。
+    pub(crate) fn try_new_controlled<C>(
+        value: String,
+        control: &mut Control<'_, C>,
+    ) -> operation_control::Result<Self, C> {
+        #[cfg(any(test, feature = "test-failpoints"))]
+        crate::allocation_testing::check_string_allocation()?;
+        let mut bytes = value.as_bytes();
+        let mut scalar_offsets = None;
+        while !bytes.is_empty() {
+            let (chunk, rest) = bytes.split_at(bytes.len().min(control.remaining_bytes()));
+            let ascii = chunk.is_ascii();
+            control.bytes(chunk.len())?;
+            if !ascii {
+                let mut offsets = Vec::new();
+                for (offset, scalar) in value.char_indices() {
+                    control.bytes(scalar.len_utf8())?;
+                    control.node()?;
+                    offsets.try_reserve(1).map_err(|_| {
+                        RuntimeError::new(
+                            crate::RuntimeErrorKind::Resource,
+                            crate::ALLOCATION_CODE,
+                            "runtime.allocation",
+                            "无法分配字符串字符索引",
+                        )
+                    })?;
+                    offsets.push(offset);
+                }
+                scalar_offsets = Some(offsets);
+                break;
+            }
+            bytes = rest;
+        }
+        let inner = try_allocate_payload(StringObject {
+            value,
+            scalar_offsets,
+        })?;
+        Ok(Self { inner })
+    }
+
+    /// 可恢复地为同一字符串对象取得独立拥有引用。
+    pub(crate) fn try_clone(&self) -> RuntimeResult<Self> {
+        Ok(Self {
+            inner: self.inner.try_clone()?,
+        })
     }
 
     /// 返回字符串内容的拥有副本。

@@ -49,6 +49,8 @@ pub mod memory;
 pub mod numeric_values;
 /// 共享值运算的安全点和错误通道。
 mod operation_control;
+/// Unicode 正则程序与共享 PikeVM 运算。
+pub mod regex;
 /// VM 与 Runtime ABI 共用的资源操作与能力检查。
 pub mod resources;
 /// 由 05-C 签名驱动的表对象和状态机。

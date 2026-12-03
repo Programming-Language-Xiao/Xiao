@@ -1,0 +1,53 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.20s
+   Doc-tests xiao_runtime
+error[E0277]: `NonNull<memory::ObjectHeader>` cannot be shared between threads safely
+   --> crates\xiao-runtime\src\regex\mod.rs:44:16
+    |
+ 44 | require_sync::<RegexProgram>();
+    |                ^^^^^^^^^^^^ `NonNull<memory::ObjectHeader>` cannot be shared between threads safely
+    |
+    = help: within `xiao_runtime::regex::RegexProgram`, the trait `Sync` is not implemented for `NonNull<memory::ObjectHeader>`
+note: required because it appears within the type `StrongHandle`
+   --> crates\xiao-runtime\src\memory\mod.rs:640:12
+    |
+640 | pub struct StrongHandle {
+    |            ^^^^^^^^^^^^
+note: required because it appears within the type `xiao_runtime::regex::RegexProgram`
+   --> crates\xiao-runtime\src\regex\mod.rs:46:12
+    |
+ 46 | pub struct RegexProgram(StrongHandle);
+    |            ^^^^^^^^^^^^
+note: required by a bound in `require_sync`
+   --> crates\xiao-runtime\src\regex\mod.rs:43:20
+    |
+ 43 | fn require_sync<T: Sync>() {}
+    |                    ^^^^ required by this bound in `require_sync`
+
+error[E0277]: `Rc<()>` cannot be shared between threads safely
+   --> crates\xiao-runtime\src\regex\mod.rs:44:16
+    |
+ 44 | require_sync::<RegexProgram>();
+    |                ^^^^^^^^^^^^ `Rc<()>` cannot be shared between threads safely
+    |
+    = help: within `xiao_runtime::regex::RegexProgram`, the trait `Sync` is not implemented for `Rc<()>`
+note: required because it appears within the type `PhantomData<Rc<()>>`
+   --> /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library\core\src\marker.rs:811:11
+note: required because it appears within the type `StrongHandle`
+   --> crates\xiao-runtime\src\memory\mod.rs:640:12
+    |
+640 | pub struct StrongHandle {
+    |            ^^^^^^^^^^^^
+note: required because it appears within the type `xiao_runtime::regex::RegexProgram`
+   --> crates\xiao-runtime\src\regex\mod.rs:46:12
+    |
+ 46 | pub struct RegexProgram(StrongHandle);
+    |            ^^^^^^^^^^^^
+note: required by a bound in `require_sync`
+   --> crates\xiao-runtime\src\regex\mod.rs:43:20
+    |
+ 43 | fn require_sync<T: Sync>() {}
+    |                    ^^^^ required by this bound in `require_sync`
+
+error: aborting due to 2 previous errors
+
+For more information about this error, try `rustc --explain E0277`.

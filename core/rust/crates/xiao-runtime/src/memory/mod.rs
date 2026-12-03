@@ -408,6 +408,8 @@ pub enum RuntimeTypeTag {
     Fraction,
     /// 显式的 B5 无符号 64 位随机状态。
     RandomState,
+    /// 持有查找和整串匹配 NFA 的不可变正则程序。
+    RegexProgram,
     /// 为后续 Runtime 扩展保留的用户对象标签。
     Custom(u32),
 }
@@ -428,6 +430,7 @@ impl RuntimeTypeTag {
             Self::Decimal => "decimal",
             Self::Fraction => "fraction",
             Self::RandomState => "random_state",
+            Self::RegexProgram => "regex_program",
             Self::Custom(_) => "custom",
         }
     }
