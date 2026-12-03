@@ -1,7 +1,7 @@
 ---
 id: library.compression
 title: 整块 gzip 与 zlib
-status: planned
+status: verified
 audience: learner
 module: stdlib.compression
 stage: 20O-B6

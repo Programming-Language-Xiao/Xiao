@@ -1,17 +1,12 @@
 {
   "schema_version": 1,
-  "status": "restricted",
-  "b6_passed": false,
+  "status": "passed",
+  "b6_passed": true,
   "b7_started": false,
   "b7_security_review_performed": false,
   "closeout": "docs/DevDocs/assets/20o-b6/entry-20261203-b6d/closeout.json",
   "b7_plan": "docs/DevDocs/20o-b7-security-plan.md",
-  "open_items": [
-    "压缩教程的完整冻结示例在本机 Windows 和 Linux 原生 O0 构建报 hex 模块成员缺少动态值槽，需裁定后复验两种导入与 O0/O3",
-    "当前 B6D 工作树缺三平台维护回归 run、job、attempt 和工件原件",
-    "macOS ARM64 原生宿主探针、教程、回调停顿与性能矩阵待执行",
-    "Windows 或 Linux 的产品性能矩阵仍有失败或缺项，见平台与原始样本"
-  ],
+  "open_items": [],
   "versions": {
     "runtime_abi": "1.23",
     "generator": 31,
@@ -132,12 +127,12 @@
     ]
   },
   "registry": {
-    "stdlib.regex": "planned",
-    "stdlib.compression": "planned",
-    "stdlib.fmt.template": "planned"
+    "stdlib.regex": "verified",
+    "stdlib.compression": "verified",
+    "stdlib.fmt.template": "verified"
   },
   "source": {
-    "base_commit": "364c3cd46ef22f58119810c7dd9b7a7d4b74071b",
+    "base_commit": "621b9958d09cc1eec8f255737411f0e77d3105e4",
     "stdlib_tree": "a9d562b31d3e6428974cb41389f868fd0156a244",
     "freeze_sha256": "2ac34a2883d9e8eab3e3e32d39680d08e3ced9a87af5e180ee2cafedfaf4e1ec"
   }

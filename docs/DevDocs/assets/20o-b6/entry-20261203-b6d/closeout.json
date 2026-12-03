@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "stage": "B6D",
-  "recorded_on": "2026-12-03",
-  "status": "restricted",
+  "recorded_on": "2026-12-04",
+  "status": "passed",
   "b6_started": true,
-  "b6_passed": false,
-  "b6_internal_closeout_ready": false,
+  "b6_passed": true,
+  "b6_internal_closeout_ready": true,
   "b7_started": false,
   "versions": {
     "runtime_abi": "1.23",
@@ -17,8 +17,8 @@
     "tac_bytecode_abi": 1
   },
   "source": {
-    "base_commit": "364c3cd46ef22f58119810c7dd9b7a7d4b74071b",
-    "base_tree": "9a5dd243f4798ebf603a65830288c61a6944d2b7",
+    "base_commit": "621b9958d09cc1eec8f255737411f0e77d3105e4",
+    "base_tree": "1825f86b9da427e83aeab5d74341be9ec285f43e",
     "stdlib_tree": "a9d562b31d3e6428974cb41389f868fd0156a244",
     "files": {
       ".gitattributes": {
@@ -28,28 +28,28 @@
       },
       ".github/workflows/maintenance-regression.yml": {
         "path": ".github/workflows/maintenance-regression.yml",
-        "bytes": 55761,
-        "sha256": "b55c97f0bc89f5e77719e24136964a987c4d63c9bb7dbb0f593d8e16615b683b"
+        "bytes": 55762,
+        "sha256": "bb7ff0fcbf87f024b5ad110283bd1e553570fc2759714c741a8cde6172179a05"
       },
       "docs/module-registry.json": {
         "path": "docs/module-registry.json",
-        "bytes": 87989,
-        "sha256": "37a6dd08dc28f8677f0e90b5b85724beb1eb3072a3f00c756b17ac4ea5090690"
+        "bytes": 85748,
+        "sha256": "afb651af8ae9c18477488b0e46a96030d4d4db9effec85a593e92108890565e3"
       },
       "docs/UseDocs/library/regex.md": {
         "path": "docs/UseDocs/library/regex.md",
-        "bytes": 2725,
-        "sha256": "f6bf48eddb007372994a1c4ed184c812369c665f2d0f2db3342cb3f072694867"
+        "bytes": 2726,
+        "sha256": "6731f8663fb080e8f22f1ca7533ac94070775198057b17782a13c2fb85f37f8c"
       },
       "docs/UseDocs/library/compression.md": {
         "path": "docs/UseDocs/library/compression.md",
-        "bytes": 2290,
-        "sha256": "4de949feef9343834ee1b21bb5762d708772339cc6093b342bf276c6da8c9d93"
+        "bytes": 2291,
+        "sha256": "bdf1b42d682aed722c88d2d948a8cf8b766413ca03fffe6f0283bc87354e33dc"
       },
       "docs/UseDocs/library/fmt-extensions.md": {
         "path": "docs/UseDocs/library/fmt-extensions.md",
-        "bytes": 2279,
-        "sha256": "32a837c8c5e874af00e068830b19bbccd1ec6d4548afc99798270b4ae66f0630"
+        "bytes": 2280,
+        "sha256": "9b336a9c8e6f6b62033dc6fc394a734a2f3fd832e402bb2a2d8ada6ba62a36c2"
       },
       "core/rust/Cargo.lock": {
         "path": "core/rust/Cargo.lock",
@@ -78,13 +78,13 @@
       },
       "tools/gates/b3-module-performance.py": {
         "path": "tools/gates/b3-module-performance.py",
-        "bytes": 42795,
-        "sha256": "a71740c6359fce7edff91753b96f32acbd4a5c24cffa60e0d0c3fd501277e02f"
+        "bytes": 43911,
+        "sha256": "ed2d399e6be4400beb2fed7dbb654b92d20ed53c7c47e3f3a34a37e4c9cda0ef"
       },
       "tools/gates/b6-workloads.py": {
         "path": "tools/gates/b6-workloads.py",
-        "bytes": 8778,
-        "sha256": "4f9eb22dc2cb0d1250602587d571ed1857afccc5a602ed9b5aff1c3ce4b3a93d"
+        "bytes": 10199,
+        "sha256": "f218cc7a50abe6279f2931484b6f90c0048dc2c1acd997fe007d220bc8dcd19d"
       },
       "tools/gates/b6-tutorials.py": {
         "path": "tools/gates/b6-tutorials.py",
@@ -145,20 +145,11 @@
     "b7-handoff.json",
     "b7-handoff.toml"
   ],
-  "missing_ci": [
-    "x86_64-pc-windows-msvc",
-    "x86_64-unknown-linux-gnu",
-    "aarch64-apple-darwin"
-  ],
-  "open_items": [
-    "压缩教程的完整冻结示例在本机 Windows 和 Linux 原生 O0 构建报 hex 模块成员缺少动态值槽，需裁定后复验两种导入与 O0/O3",
-    "当前 B6D 工作树缺三平台维护回归 run、job、attempt 和工件原件",
-    "macOS ARM64 原生宿主探针、教程、回调停顿与性能矩阵待执行",
-    "Windows 或 Linux 的产品性能矩阵仍有失败或缺项，见平台与原始样本"
-  ],
+  "missing_ci": [],
+  "open_items": [],
   "registry": {
     "path": "docs/module-registry.json",
-    "decision": "keep_planned",
+    "decision": "upgrade_verified",
     "authorized_if_complete": true,
     "modules": {
       "stdlib.regex": {
@@ -181,7 +172,7 @@
         "after": {
           "id": "stdlib.regex",
           "stage": "20O-B6",
-          "status": "planned",
+          "status": "verified",
           "code": [
             "stdlib/regex.xiao",
             "stdlib/regex.md",
@@ -218,7 +209,7 @@
         "after": {
           "id": "stdlib.compression",
           "stage": "20O-B6",
-          "status": "planned",
+          "status": "verified",
           "code": [
             "stdlib/compression.xiao",
             "stdlib/compression.md",
@@ -255,7 +246,7 @@
         "after": {
           "id": "stdlib.fmt.template",
           "stage": "20O-B6",
-          "status": "planned",
+          "status": "verified",
           "code": [
             "stdlib/fmt.xiao",
             "stdlib/fmt.md",

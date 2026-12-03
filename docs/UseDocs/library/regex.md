@@ -1,7 +1,7 @@
 ---
 id: library.regex
 title: Unicode 正则表达式
-status: planned
+status: verified
 audience: learner
 module: stdlib.regex
 stage: 20O-B6

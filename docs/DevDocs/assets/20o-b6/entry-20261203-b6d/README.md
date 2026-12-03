@@ -1,5 +1,7 @@
 # B6D 教程、验收与 B7 交接
 
+**B6D 通过（2026-12-04）**　三平台维护回归 `47141746146`（head `621b9958`）全绿：每平台六条教程精确入口全过、99/99 性能组合、宿主探针与两项正则停顿通过。三项 B6 登记升 `verified`，`b6_passed=true`，`b7_started=false`。
+
 三篇 UseDocs 逐字保留 B6-0 的 UTF-8/LF 源码及标准输出。六条精确入口直接提取页面的代码围栏，使用两种导入拼写。受控原生入口分别链接并执行 O0/O3，验证产物组件、映像摘要和 Windows 的同次链接映射。 [正则](../../../../UseDocs/library/regex.md) · [压缩](../../../../UseDocs/library/compression.md) · [fmt 扩展](../../../../UseDocs/library/fmt-extensions.md) · [冻结矩阵](../entry-20261203-b6-0/tutorials.json)
 
 B6A/B/C 分别交付正则 Runtime、压缩 Runtime 以及 fmt 与全链路承载。产品版本为 ABI 1.23、生成器 31、归档索引 1.1。 [B6A](../entry-20261203-b6a/README.md) · [B6B](../entry-20261203-b6b/README.md) · [B6C](../entry-20261203-b6c/README.md)
@@ -14,23 +16,33 @@ B6A/B/C 分别交付正则 Runtime、压缩 Runtime 以及 fmt 与全链路承�
 
 | 实际宿主 | 六条教程精确入口 | 核验映像 | 压缩教程映像 SHA-256 前缀，按 O0/O3 排列 |
 | --- | --- | --- | --- |
-| Windows MSVC x64 | 6/6，各为 `1 passed / 0 failed / 0 ignored` | 12 件 COFF，全部 `Complete`，各有同次链接映射 | `std` 为 `7ff559ec` / `e70d8486`，`stdlib` 为 `f65a12dc` / `08d84d06` |
-| Arch WSL Linux GNU x64 | 6/6，各为 `1 passed / 0 failed / 0 ignored` | 12 件 ELF，全部 `Complete` | `std` 为 `12203321` / `e70fd3a0`，`stdlib` 为 `5c59fa18` / `f484c1ad` |
-| macOS ARM64 | 待远端执行 | Mach-O 待取证 | — |
+| Windows CI | 6/6，各为 `1 passed / 0 failed / 0 ignored` | 12 件 COFF，全部 `Complete`，各有同次链接映射 | 由 `platforms.json` 绑定工件 |
+| Linux CI | 6/6，各为 `1 passed / 0 failed / 0 ignored` | 12 件 ELF，全部 `Complete` | 由 `platforms.json` 绑定工件 |
+| macOS CI | 6/6，各为 `1 passed / 0 failed / 0 ignored` | 12 件 Mach-O，全部 `Complete` | 由 `platforms.json` 绑定工件 |
 
-各映像实际执行均退出 0，stderr 为空，stdout 与冻结黄金逐字一致。WSL 补测了 `std.hex.encode` 和 `std.hex.decode` 的限定调用、选择导入模块、函数别名和用户同名 `encode`，四项均构建并执行通过。
+各映像实际执行均退出 0，stderr 为空，stdout 与冻结黄金逐字一致。Windows 与 WSL 另补测了 `std.hex.encode` 和 `std.hex.decode` 的限定调用、选择导入模块、函数别名和用户同名 `encode`，四项均构建并执行通过。
 
-三平台共用 `maintenance-regression.yml` 的 `native-regression` 矩阵，可由已有路径触发条件或 `workflow_dispatch` 进入。入口接好六条精确教程、宿主探针、正则停顿检查、性能采样和复算，`actionlint` 退出 0。本批在本地工作树完成验证，远端 run、attempt、job 与工件待取证。 [维护回归](../../../../../.github/workflows/maintenance-regression.yml)
+三平台共用 `maintenance-regression.yml` 的 `native-regression` 矩阵，可由已有路径触发条件或 `workflow_dispatch` 进入。入口接好六条精确教程、宿主探针、正则停顿检查、性能采样和复算，`actionlint` 退出 0。 [维护回归](../../../../../.github/workflows/maintenance-regression.yml)
+
+### 三平台 CI 收口
+
+| 平台 | 运行与作业 | 工件（字节） | 教程 | 性能 | 探针 / 停顿 |
+| --- | --- | ---: | --- | --- | --- |
+| Windows MSVC x64 | run `47141746146` attempt 1，job `144378859769` | `b6d-Windows-47141746146-1`（153,845,289） | 6/6 | 99/99 | 通过 / 通过 |
+| Linux GNU x64 | run `47141746146` attempt 1，job `144378860395` | `b6d-Linux-47141746146-1`（237,152,895） | 6/6 | 99/99 | 通过 / 通过 |
+| macOS ARM64 | run `47141746146` attempt 2，job `144444263254` | `b6d-macOS-47141746146-2`（158,217,166） | 6/6 | 99/99 | 通过 / 通过 |
+
+macOS 作业前两次因 GitHub arm64 容量限制未取得机器（`The job was not acquired by Runner of type hosted`），attempt 2 于 2026-12-04 完成；三份工件已下载并按摘要绑定，原件由 `evidence.json` 与 `platforms.json` 记录。
 
 ### 性能与工程门禁
 
-| 实际宿主 | 通过组合 | 独立进程 | 压缩最大正式窗口 | 压缩最大 RSS 增量 | 压缩最大记录比值 | 正则 / fmt 最大判定比值 | 采样 / 复算退出码 |
+| 实际宿主 | 通过组合 | 独立进程 | 压缩最大正式窗口 | 压缩单次 RSS 增量（判定） | 压缩最大记录比值 | 正则 / fmt 最大判定比值 | 采样 / 复算退出码 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Windows MSVC x64 | 99/99 | 495 | 261.85 ms | 162.49 MiB | 3.615 | 2.107 / 2.467 | 0 / 0 |
-| Arch WSL Linux GNU x64 | 99/99 | 495 | 217.04 ms | 163.48 MiB | 6.624 | 1.996 / 2.009 | 0 / 0 |
-| macOS ARM64 | 待远端执行 | — | — | — | — | — | — |
+| Windows MSVC x64 | 99/99 | 495 | 197.6 ms | 162.4 MiB | 3.242 | 2.430 / 2.072 | 0 / 0 |
+| Linux GNU x64 | 99/99 | 495 | 225.7 ms | 163.8 MiB | 9.934 | 1.998 / 1.996 | 0 / 0 |
+| macOS ARM64 | 99/99 | 495 | 189.9 ms | 209.1 MiB | 3.199 | 2.101 / 2.180 | 0 / 0 |
 
-两平台采样前后的四份源码身份逐字相同，SHA-256 为 `35d2afb58f849cf07dec6b8a51e351dbaf1ad339f4bc0b3faada011a4f3fce01`。报告均为 `identity_unchanged=true`。Windows 报告 SHA-256 为 `2ff76df9a5f7cbc5c2aedc77b769f5406bd26cbf23a3ae7bb2c71bddeef1572b`，WSL 为 `3035a01c9d4d5df93a59adc8bd86c862b52f81ff766acac53ba2bff8d17cffcd`。
+三平台报告的 `identity_unchanged` 均为 `true`，采样前后源码提交均为 `621b9958d09cc1eec8f255737411f0e77d3105e4`；报告摘要、逐档读数与 Runtime 身份见 `platforms.json`。压缩判定值为预热窗单次增量，全程峰值 162.5 / 164.0 / 595.7 MB 保留作诊断，原因见下条裁定。
 
 Arch WSL 的 `cargo test --locked --release --workspace --no-fail-fast` 共 209 组，1,977 项通过、0 项失败、84 项忽略。Windows 的 workspace 全目标 Clippy、fmt、docs、UseDocs、layout、coverage、`git diff --check` 均退出 0。文档覆盖率为公共 API 6,473/6,473（100.00%），全仓 13,542/15,026（90.12%）。性能驱动 B3 至 B6 自检和冻结件差异检查均退出 0。
 
@@ -43,6 +55,8 @@ Arch WSL 的 `cargo test --locked --release --workspace --no-fail-fast` 共 209 
 | Windows 压缩教程原生入口首次复现退出 101，首个 O0 构建缺少 `decode` 值槽。两代对照脚本首轮协议请求也缺少工具链的 `versions` 字段。 | 补齐协议字段后复现旧核心相同失败。产品修复后重跑精确入口和六条矩阵，O0/O3 均产出并执行通过。 |
 | Ubuntu WSL 的六条教程复跑通过，性能采样中途写日志报 `EIO`，workspace 和 Clippy 无法启动。随后 WSL 挂载该虚拟磁盘失败。 | 使用 Arch WSL 和 D 盘独立缓存。在线索引更新停滞后改用本机缓存，按 `Cargo.lock` 核验 78 个依赖包的 SHA-256 后离线构建。 |
 | Arch WSL 首次调用 `cmd.exe` 报 `Exec format error`。启用互操作后，性能工具探测 Rust 时又等待补装组件。 | 临时恢复 WSL 可执行文件互操作，教程六条复跑通过。性能复跑显式选择已安装的 Rust 1.96.0。 |
+| 上一轮维护回归 `47102709471` 的 Linux 作业在既有 B3-7F `fs/write/2097152/native-o3` 上超出冻结阈值（B6 各项已通过）。 | 单独重跑 Linux 作业，attempt 2 成功；最终收口改用 `47141746146` 的整轮结果。 |
+| `47141746146` 的 macOS 作业前两次因 GitHub arm64 容量限制未取得机器，队列 15 分钟后被取消。 | 重跑该作业，attempt 2 取得机器并完成 82 分钟验收，三平台证书齐备。 |
 
 ## 修复前的平台与维护回归
 
@@ -54,7 +68,7 @@ Arch WSL 的 `cargo test --locked --release --workspace --no-fail-fast` 共 209 
 | WSL Linux GNU x64 | 5/6 通过 | 正则和 fmt 共 8 件 ELF `Complete` | 159 条语义及结构记录一致 |
 | macOS ARM64 | 待执行 | 原生 Mach-O 待执行 | 待执行 |
 
-两平台的三个 VM 精确入口以及正则、fmt 原生入口均各得 `1 passed / 0 failed / 0 ignored`。压缩教程的第一个原生构建在冻结示例的 `hex` 模块限定调用处报 `名称 decode 没有动态值槽`，未产出可执行文件。B6C 的 macOS ARM64 归档对象头证据见原回执。对当前 B6D 工作树，三平台远端 run、attempt、job 及工件待取证。 [平台回执](platforms.json) · [B6C 产物](../entry-20261203-b6c/README.md)
+两平台的三个 VM 精确入口以及正则、fmt 原生入口均各得 `1 passed / 0 failed / 0 ignored`。压缩教程的第一个原生构建在冻结示例的 `hex` 模块限定调用处报 `名称 decode 没有动态值槽`，未产出可执行文件。B6C 的 macOS ARM64 归档对象头证据见原回执。修复后的三平台远端 run、attempt、job 及工件见上节。 [平台回执](platforms.json) · [B6C 产物](../entry-20261203-b6c/README.md)
 
 ## 修复前的性能记录
 
@@ -83,13 +97,13 @@ python -B -X utf8 tools/gates/b3-module-performance.py --suite b6 --audit target
 
 ## 登记与交接
 
-B6D 为受限交接，`b6_passed=false`。三项 B6 登记已补齐教程与测试链接，发布状态为 `planned`，B1 三项 fmt 沿用原登记。回执列出逐项差分和回滚条件。B7 的 JSON 与 TOML 交接逐字段一致，`b7_started=false`。 [收口回执](closeout.json) · [B7 JSON](b7-handoff.json) · [B7 TOML](b7-handoff.toml) · [B7 规划](../../../20o-b7-security-plan.md)
+B6D 通过，`b6_passed=true`、`b6_internal_closeout_ready=true`。三项 B6 登记连同教程升 `verified`（`stdlib.regex`、`stdlib.compression`、`stdlib.fmt.template`），B1 三项 fmt 沿用原登记；回执保留逐项前后差分与回滚条件。B7 的 JSON 与 TOML 交接逐字段一致，`b7_started=false`，交接状态由 `restricted` 改为 `passed`。 [收口回执](closeout.json) · [B7 JSON](b7-handoff.json) · [B7 TOML](b7-handoff.toml) · [B7 规划](../../../20o-b7-security-plan.md)
 
 ## 失败与复核
 
-性能首轮使用了 Xiao 不接受的数组声明。复跑改用返回值推断，压缩夹具用两个元素初始化帧结果以避免固定长度索引拒绝。WSL 临时目录重启后清空，旧运行保留可用日志，最后一次采样放在持久目录。Linux workspace 首轮的临时源码快照缺少冻结文档，补齐文档路径后完整复跑退出 0。Linux 教程第二轮缺少发布 Runtime 静态库，重新生成带构建回执的发布库后再次执行。 [验证日志索引](evidence.json) · 本机证据归档 `local-evidence.zip`（42,691,720 字节，不入库） · [原件清单](archive-large-files.json)
+性能首轮使用了 Xiao 不接受的数组声明。复跑改用返回值推断，压缩夹具用两个元素初始化帧结果以避免固定长度索引拒绝。WSL 临时目录重启后清空，旧运行保留可用日志，最后一次采样放在持久目录。Linux workspace 首轮的临时源码快照缺少冻结文档，补齐文档路径后完整复跑退出 0。Linux 教程第二轮缺少发布 Runtime 静态库，重新生成带构建回执的发布库后再次执行。 [验证日志索引](evidence.json) · 本机证据归档 `local-evidence.zip`（677,984,972 字节，不入库） · [原件清单](archive-large-files.json)
 
-Linux 完整 workspace 复跑为 1,977 项通过、0 项失败、84 项忽略。Windows 的重复全仓构建在 WSL 已通过后停止，释放构建锁继续本机性能测量。Clippy、fmt、锁、docs、UseDocs、layout、工作流语法、性能驱动自检和 Git 差异检查退出 0。文档覆盖率为公共 API 6,473/6,473（100%）、全仓 13,541/15,025（90.12%）。B1 计数守卫 28/28。 [工程门禁](evidence.json) · 本机证据归档 `local-evidence.zip`（42,691,720 字节，不入库） · [原件清单](archive-large-files.json)
+Linux 完整 workspace 复跑为 1,977 项通过、0 项失败、84 项忽略。Windows 的重复全仓构建在 WSL 已通过后停止，释放构建锁继续本机性能测量。Clippy、fmt、锁、docs、UseDocs、layout、工作流语法、性能驱动自检和 Git 差异检查退出 0。文档覆盖率为公共 API 6,473/6,473（100%）、全仓 13,541/15,025（90.12%）。B1 计数守卫 28/28。 [工程门禁](evidence.json) · 本机证据归档 `local-evidence.zip`（677,984,972 字节，不入库） · [原件清单](archive-large-files.json)
 
 八个自反例覆盖精确计数、黄金字节、COFF 映射、重复进程、缺少平台、提前升级登记、交接失配和 B7 开工标记。 [自反例回执](self-negative-result.json) · [复核入口](validate.py)
 

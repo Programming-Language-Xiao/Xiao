@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "recorded_on": "2026-12-03",
+  "recorded_on": "2026-12-04",
   "archive": {
     "path": "local-evidence.zip",
-    "bytes": 42691720,
-    "sha256": "9d78c841c773020138673682bda43502d04db523b01b4f400945157bf39fd1a3"
+    "bytes": 677984972,
+    "sha256": "9183e4d83edec92bfe7853b03b096570005b0232410862dd4bb2843eaf91d773"
   },
   "gates": {
     "clippy": {
@@ -513,6 +513,104 @@
             },
             "maximum_resident_increment_bytes": 6451200,
             "maximum_judged_doubling_ratio": 2.023164834997056
+          }
+        }
+      }
+    },
+    "ci-final": {
+      "windows": {
+        "state": "passed",
+        "archive_root": "ci/windows",
+        "tutorials": {
+          "regex-vm": "passed",
+          "regex-native": "passed",
+          "compression-vm": "passed",
+          "compression-native": "passed",
+          "fmt-vm": "passed",
+          "fmt-native": "passed"
+        },
+        "performance": {
+          "state": "passed",
+          "groups_passed": 99,
+          "groups_total": 99,
+          "batches": 495,
+          "report": {
+            "path": "ci/windows/performance/performance.json",
+            "bytes": 897152,
+            "sha256": "e261c941305b105109c6e5d38991136ae41d226d6633353cb1643e7c7a2686cc"
+          },
+          "sample_exit": 0,
+          "audit_exit": 0,
+          "identity_unchanged": true,
+          "ci": {
+            "run_id": 47141746146,
+            "run_attempt": 1,
+            "job_id": 144378859769,
+            "artifact_name": "b6d-Windows-47141746146-1"
+          }
+        }
+      },
+      "linux": {
+        "state": "passed",
+        "archive_root": "ci/linux",
+        "tutorials": {
+          "regex-vm": "passed",
+          "regex-native": "passed",
+          "compression-vm": "passed",
+          "compression-native": "passed",
+          "fmt-vm": "passed",
+          "fmt-native": "passed"
+        },
+        "performance": {
+          "state": "passed",
+          "groups_passed": 99,
+          "groups_total": 99,
+          "batches": 495,
+          "report": {
+            "path": "ci/linux/performance/performance.json",
+            "bytes": 895420,
+            "sha256": "970e1feb9be575d1beedd224332861c5e5f4e8b0ad796815d993198885768f13"
+          },
+          "sample_exit": 0,
+          "audit_exit": 0,
+          "identity_unchanged": true,
+          "ci": {
+            "run_id": 47141746146,
+            "run_attempt": 1,
+            "job_id": 144378860395,
+            "artifact_name": "b6d-Linux-47141746146-1"
+          }
+        }
+      },
+      "macos": {
+        "state": "passed",
+        "archive_root": "ci/macos",
+        "tutorials": {
+          "regex-vm": "passed",
+          "regex-native": "passed",
+          "compression-vm": "passed",
+          "compression-native": "passed",
+          "fmt-vm": "passed",
+          "fmt-native": "passed"
+        },
+        "performance": {
+          "state": "passed",
+          "groups_passed": 99,
+          "groups_total": 99,
+          "batches": 495,
+          "report": {
+            "path": "ci/macos/performance/performance.json",
+            "bytes": 905499,
+            "sha256": "fbd49f888735cd07eff9268ead7dddc48739475daadf61a86d7ae89ace65a89a"
+          },
+          "sample_exit": 0,
+          "audit_exit": 0,
+          "identity_unchanged": true,
+          "ci": {
+            "run_id": 47141746146,
+            "run_attempt": 2,
+            "job_id": 144444263254,
+            "artifact_name": "b6d-macOS-47141746146-2"
           }
         }
       }

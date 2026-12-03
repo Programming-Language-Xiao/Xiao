@@ -1,6 +1,6 @@
 # 20O-B6. 正则、压缩与 fmt 扩展实施规划
 
-> **状态（2026-12-03）**　B6A/B/C 已交付，B6D 受限交接，`b6_passed=false`。B6-FIX-A 修复压缩教程的原生限定调用，并落实压缩性能裁定。三平台维护回归入口已接入，远端工件及 macOS ARM64 本机原生证据待补。三项 B6 登记为 `planned`，`b7_started=false`。Runtime ABI 1.23、生成器 31、归档索引 1.1。 [冻结契约](20o-b6-0-freeze.md) · [B6D 回执](assets/20o-b6/entry-20261203-b6d/README.md)
+> **状态（2026-12-04）**　**B6 通过**　`b6_passed=true`、`b6_internal_closeout_ready=true`。B6A/B/C 已交付，B6D 三平台维护回归 `47141746146` 全绿（教程 6/6、性能 99/99、探针与停顿通过）；B6-FIX-A 修复压缩教程的原生限定调用并落实压缩性能裁定。三项 B6 登记升 `verified`，`b7_started=false`。Runtime ABI 1.23、生成器 31、归档索引 1.1。 [冻结契约](20o-b6-0-freeze.md) · [B6D 回执](assets/20o-b6/entry-20261203-b6d/README.md)
 > B6 覆盖成熟线性时间正则引擎、整块 gzip/zlib `compression` 和 `fmt` 扩展；不实现流式/安全/网络。
 > 不改 B5 数值语义、B4 `json_value` 或回写 B2 历史快照；新增 intrinsic/值类型/ABI/生成器增量须先在 B6-0 冻结。
 > CSPRNG/TLS/HTTP/数据库仍后置；不跑旧721。
@@ -13,7 +13,7 @@
 | B0 | D-11 regex/compression 方向已确认：成熟线性时间引擎；gzip/zlib 整块；输入/编译/输出/解压上限必备，流式后置 |
 | 本批目标 | regex、compression、fmt扩展 |
 | 未做 | 流式压缩、zip/tar、TLS/加密、HTTP、数据库、CSPRNG |
-| 当前状态 | regex、compression、fmt 扩展已登记并有完整教程，发布状态为 `planned`。B1 三项 fmt 仍属原 `verified` 范围。 |
+| 当前状态 | regex、compression、fmt 扩展已登记并有完整教程，三平台验收后发布状态为 `verified`。B1 三项 fmt 仍属原 `verified` 范围。 |
 
 B6 是 **原生工具批**，不是B7安全/网络批。正则和压缩仍须按不可信输入处理：先执行有界接纳，不能把宿主库默认行为直接暴露成语言契约。B6的实现/测试不得声称完成B7安全审阅。
 

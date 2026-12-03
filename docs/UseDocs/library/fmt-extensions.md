@@ -1,7 +1,7 @@
 ---
 id: library.fmt-extensions
 title: fmt 模板格式化
-status: planned
+status: verified
 audience: learner
 module: stdlib.fmt
 stage: 20O-B6

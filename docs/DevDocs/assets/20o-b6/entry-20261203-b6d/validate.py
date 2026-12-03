@@ -162,7 +162,10 @@ def audit_performance(archive, target, performance):
             batches += len(row["batches"])
             if row["status"] == "passed":
                 batch_count(row["batches"])
-                require(row["maximum_resident_increment_bytes"] <= protocol["data_memory_limit_bytes"][module]
+                resident = (row["maximum_warmup_increment_bytes"]
+                            if performance_gate.b6.single_run_memory(module, row["case"])
+                            else row["maximum_resident_increment_bytes"])
+                require(resident <= protocol["data_memory_limit_bytes"][module]
                         and max(batch["window_seconds"] for batch in row["batches"])
                         <= protocol["seconds_limits"][row["backend"]]
                         and (not row["doubling_ratio_judged"] or
@@ -245,7 +248,7 @@ def self_negative(closeout, platforms, evidence, data, toml, archive):
     missing_platform = deepcopy(platforms)
     missing_platform["targets"].pop("aarch64-apple-darwin")
     upgraded = deepcopy(closeout)
-    upgraded["registry"]["modules"][IDS[0]]["after"]["status"] = "verified"
+    upgraded["registry"]["decision"] = "keep_planned"
     started = dict(data, b7_started=True)
     cases = (
         ("exact-count", exact, (entry | {"counts": [0, 0, 0]}, log, entry["test"])),
@@ -254,7 +257,7 @@ def self_negative(closeout, platforms, evidence, data, toml, archive):
         ("duplicate-processes", batch_count, (duplicate,)),
         ("missing-platform", claims, (closeout, missing_platform, evidence)),
         ("premature-registry", claims, (upgraded, platforms, evidence)),
-        ("handoff-field", handoff, (data, toml | {"open_items": []}, closeout)),
+        ("handoff-field", handoff, (data, toml | {"open_items": ["占位差异"]}, closeout)),
         ("b7-started", handoff, (started, started, closeout)),
     )
     results = []

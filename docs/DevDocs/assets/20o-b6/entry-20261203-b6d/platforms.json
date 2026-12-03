@@ -3,17 +3,25 @@
   "workflow": ".github/workflows/maintenance-regression.yml",
   "targets": {
     "x86_64-pc-windows-msvc": {
-      "host": "本机 Windows MSVC x64",
+      "host": "Windows",
       "ci": {
-        "state": "unverified",
-        "run_id": null,
-        "run_attempt": null,
-        "job_id": null,
+        "state": "passed",
+        "run_id": 47141746146,
+        "run_attempt": 1,
+        "job_id": 144378859769,
+        "artifact_id": 15753745449,
+        "artifact_name": "b6d-Windows-47141746146-1",
+        "head_sha": "621b9958d09cc1eec8f255737411f0e77d3105e4",
         "artifact_name_format": "b6d-Windows-<run_id>-<run_attempt>"
       },
       "tutorials": {
-        "state": "failed",
-        "archive_root": "windows/tutorial-attempt2",
+        "state": "passed",
+        "archive_root": "ci/windows/tutorials",
+        "runtime": {
+          "path": "D:\\a\\Xiao\\Xiao\\core\\rust\\target\\release\\xiao_runtime.lib",
+          "bytes": 37663062,
+          "sha256": "e874e1f80ad9e4b2144d1e9128b2a74a6caec6e1f82c5910dadf740fe57d4e71"
+        },
         "entries": {
           "b6d_regex_tutorial_vm": {
             "test": "b6d_regex_tutorial_vm",
@@ -33,7 +41,7 @@
               "--exact",
               "--nocapture"
             ],
-            "cwd": "D:\\project\\Xiao\\Xiao",
+            "cwd": "D:\\a\\Xiao\\Xiao",
             "exit": 0,
             "counts": [
               1,
@@ -44,14 +52,14 @@
             "state": "passed",
             "reason": null,
             "stdout": {
-              "path": "D:\\project\\Xiao\\Xiao\\target\\b6d\\windows\\tutorial-attempt2\\regex-vm\\stdout.log",
+              "path": "D:\\a\\_temp\\b6d-47141746146-1\\tutorials\\regex-vm\\stdout.log",
               "bytes": 146,
-              "sha256": "2e9df31f1409eb0d9eb1f0b904e360ea8d48e933713ebe415b69aac740510946"
+              "sha256": "f6a272669340d7d3b5cba32b1336736837585fd295097ff71163d1685ca3d88c"
             },
             "stderr": {
-              "path": "D:\\project\\Xiao\\Xiao\\target\\b6d\\windows\\tutorial-attempt2\\regex-vm\\stderr.log",
-              "bytes": 467,
-              "sha256": "c0393a25347a523f041a1e70ef5887bc90f677e31211cfd258ae8d664cb602ef"
+              "path": "D:\\a\\_temp\\b6d-47141746146-1\\tutorials\\regex-vm\\stderr.log",
+              "bytes": 256,
+              "sha256": "62222a424b9796cab3af3277d1f0c5e939551f5cbfce39f4eb816da3c3992666"
             }
           },
           "b6d_regex_tutorial_native": {
@@ -73,7 +81,7 @@
               "--nocapture",
               "--ignored"
             ],
-            "cwd": "D:\\project\\Xiao\\Xiao",
+            "cwd": "D:\\a\\Xiao\\Xiao",
             "exit": 0,
             "counts": [
               1,
@@ -84,14 +92,14 @@
             "state": "passed",
             "reason": null,
             "stdout": {
-              "path": "D:\\project\\Xiao\\Xiao\\target\\b6d\\windows\\tutorial-attempt2\\regex-native\\stdout.log",
+              "path": "D:\\a\\_temp\\b6d-47141746146-1\\tutorials\\regex-native\\stdout.log",
               "bytes": 151,
-              "sha256": "c93102f8dca8fc8187e318683a3f10fef3043d7e0beef04e3783d358eaa96d05"
+              "sha256": "551ef76cd9bff76a1f693e93a6771832b2bbd3330978ce9b0c6b764986566680"
             },
             "stderr": {
-              "path": "D:\\project\\Xiao\\Xiao\\target\\b6d\\windows\\tutorial-attempt2\\regex-native\\stderr.log",
+              "path": "D:\\a\\_temp\\b6d-47141746146-1\\tutorials\\regex-native\\stderr.log",
               "bytes": 178,
-              "sha256": "d2cf96f6fd3c68a71358df79c66157414059f3944361c165d3ac03476ce2676c"
+              "sha256": "2a483c7015737599677140cdc4203c3b34d76dae0451c1fe03654f12ce9049b0"
             }
           },
           "b6d_compression_tutorial_vm": {
@@ -112,7 +120,7 @@
               "--exact",
               "--nocapture"
             ],
-            "cwd": "D:\\project\\Xiao\\Xiao",
+            "cwd": "D:\\a\\Xiao\\Xiao",
             "exit": 0,
             "counts": [
               1,
@@ -123,14 +131,14 @@
             "state": "passed",
             "reason": null,
             "stdout": {
-              "path": "D:\\project\\Xiao\\Xiao\\target\\b6d\\windows\\tutorial-attempt2\\compression-vm\\stdout.log",
+              "path": "D:\\a\\_temp\\b6d-47141746146-1\\tutorials\\compression-vm\\stdout.log",
               "bytes": 152,
-              "sha256": "cc1ed6a1b597e6dd97deb592134e697e61ed1b5eeb5773370c5e9de4b792fba7"
+              "sha256": "71b8e6b70d513b896d9d370cefee4b365a45a204a1211d39b0ec6e3532755d34"
             },
             "stderr": {
-              "path": "D:\\project\\Xiao\\Xiao\\target\\b6d\\windows\\tutorial-attempt2\\compression-vm\\stderr.log",
+              "path": "D:\\a\\_temp\\b6d-47141746146-1\\tutorials\\compression-vm\\stderr.log",
               "bytes": 178,
-              "sha256": "77e55c0e4f723020b46ed6489c54dbd1ad9960af53b851f7d8b65b589899c737"
+              "sha256": "2a483c7015737599677140cdc4203c3b34d76dae0451c1fe03654f12ce9049b0"
             }
           },
           "b6d_compression_tutorial_native": {
@@ -152,25 +160,25 @@
               "--nocapture",
               "--ignored"
             ],
-            "cwd": "D:\\project\\Xiao\\Xiao",
-            "exit": 101,
+            "cwd": "D:\\a\\Xiao\\Xiao",
+            "exit": 0,
             "counts": [
-              0,
               1,
+              0,
               0
             ],
-            "exact_name_passes": 0,
-            "state": "failed",
-            "reason": "精确测试名称、计数、退出码或执行回执不符",
+            "exact_name_passes": 1,
+            "state": "passed",
+            "reason": null,
             "stdout": {
-              "path": "D:\\project\\Xiao\\Xiao\\target\\b6d\\windows\\tutorial-attempt2\\compression-native\\stdout.log",
-              "bytes": 222,
-              "sha256": "71247f67feb0a0402b4369a291c431beaf31b747b92bd1f76117d1399ab22469"
+              "path": "D:\\a\\_temp\\b6d-47141746146-1\\tutorials\\compression-native\\stdout.log",
+              "bytes": 157,
+              "sha256": "fc02f75098e99343ca3bb5a37010584d6b0fd5b26d841a43e9e0d3042b593dba"
             },
             "stderr": {
-              "path": "D:\\project\\Xiao\\Xiao\\target\\b6d\\windows\\tutorial-attempt2\\compression-native\\stderr.log",
-              "bytes": 641,
-              "sha256": "bd1e5d12cc4f83c362c03a3356ffedcb3268420be9b5e23b75f59a3aebca5e92"
+              "path": "D:\\a\\_temp\\b6d-47141746146-1\\tutorials\\compression-native\\stderr.log",
+              "bytes": 178,
+              "sha256": "bfa385259c37042b45ab1f9dc872b6cfa9e61fbe7b599194cf3eabbd7f937769"
             }
           },
           "b6d_fmt_tutorial_vm": {
@@ -191,7 +199,7 @@
               "--exact",
               "--nocapture"
             ],
-            "cwd": "D:\\project\\Xiao\\Xiao",
+            "cwd": "D:\\a\\Xiao\\Xiao",
             "exit": 0,
             "counts": [
               1,
@@ -202,14 +210,14 @@
             "state": "passed",
             "reason": null,
             "stdout": {
-              "path": "D:\\project\\Xiao\\Xiao\\target\\b6d\\windows\\tutorial-attempt2\\fmt-vm\\stdout.log",
+              "path": "D:\\a\\_temp\\b6d-47141746146-1\\tutorials\\fmt-vm\\stdout.log",
               "bytes": 144,
-              "sha256": "c2af92e1de75ef50459dc40fe0600d66dc1b99177818b98b70f6243d19901f0a"
+              "sha256": "47aa19267ebff5c58591ec6874f981e898119f60943e4be796bc36730e6f74a4"
             },
             "stderr": {
-              "path": "D:\\project\\Xiao\\Xiao\\target\\b6d\\windows\\tutorial-attempt2\\fmt-vm\\stderr.log",
+              "path": "D:\\a\\_temp\\b6d-47141746146-1\\tutorials\\fmt-vm\\stderr.log",
               "bytes": 178,
-              "sha256": "dd313da6142effd6ec8c3c1b91ddaa1ec8941e060c491e73f2268e0c530da32a"
+              "sha256": "2a483c7015737599677140cdc4203c3b34d76dae0451c1fe03654f12ce9049b0"
             }
           },
           "b6d_fmt_tutorial_native": {
@@ -231,7 +239,7 @@
               "--nocapture",
               "--ignored"
             ],
-            "cwd": "D:\\project\\Xiao\\Xiao",
+            "cwd": "D:\\a\\Xiao\\Xiao",
             "exit": 0,
             "counts": [
               1,
@@ -242,79 +250,85 @@
             "state": "passed",
             "reason": null,
             "stdout": {
-              "path": "D:\\project\\Xiao\\Xiao\\target\\b6d\\windows\\tutorial-attempt2\\fmt-native\\stdout.log",
+              "path": "D:\\a\\_temp\\b6d-47141746146-1\\tutorials\\fmt-native\\stdout.log",
               "bytes": 149,
-              "sha256": "05f00a0afaca7bfceba6c2498e04e8ebeca19e6eda4b7a835d7cdc0edc372b85"
+              "sha256": "532b097b07f39a21ebb9694db9390214c223cbd3345162c12bfa363c09f5bc82"
             },
             "stderr": {
-              "path": "D:\\project\\Xiao\\Xiao\\target\\b6d\\windows\\tutorial-attempt2\\fmt-native\\stderr.log",
+              "path": "D:\\a\\_temp\\b6d-47141746146-1\\tutorials\\fmt-native\\stderr.log",
               "bytes": 178,
-              "sha256": "2a6cb555ceb52a92f06df7776d79b9d29b53e5dc70930489838c60e3934fa61a"
+              "sha256": "2a483c7015737599677140cdc4203c3b34d76dae0451c1fe03654f12ce9049b0"
             }
           }
-        },
-        "runtime": {
-          "path": "D:\\project\\Xiao\\Xiao\\core\\rust\\target\\release\\xiao_runtime.lib",
-          "bytes": 37645902,
-          "sha256": "6eaa0f105d24f7ac15a8ecd34dd99330bfdd73e98d9b4c813d348224bea110d4"
         }
       },
       "performance": {
-        "state": "failed",
-        "groups_passed": 98,
+        "state": "passed",
+        "groups_passed": 99,
         "groups_total": 99,
         "batches": 495,
         "report": {
-          "path": "windows/perf-attempt2/performance.json",
-          "bytes": 875894,
-          "sha256": "7da3a0f6df54438c2fd1479b74e68fd68259b77a2b79f1941112c6ba34fe3f65"
+          "path": "ci/windows/performance/performance.json",
+          "bytes": 897152,
+          "sha256": "e261c941305b105109c6e5d38991136ae41d226d6633353cb1643e7c7a2686cc"
         },
-        "sample_exit": 1,
-        "audit_exit": 1,
-        "identity_unchanged": false,
-        "source_commit_before": "bb46e5909ecddcedc9a11ba7795d636399805f0d",
-        "source_commit_after": "364c3cd46ef22f58119810c7dd9b7a7d4b74071b",
-        "workflow_sha256_measured": "acd61b48fc1388a19bc6bd175a8458f0c57e62e1443916549ff47f5b51763f9b",
+        "sample_exit": 0,
+        "audit_exit": 0,
+        "identity_unchanged": true,
+        "source_commit_before": "621b9958d09cc1eec8f255737411f0e77d3105e4",
+        "source_commit_after": "621b9958d09cc1eec8f255737411f0e77d3105e4",
+        "workflow_sha256_measured": "bb7ff0fcbf87f024b5ad110283bd1e553570fc2759714c741a8cde6172179a05",
         "modules": {
           "compression": {
-            "groups": {
-              "failed": 1,
-              "passed": 44
-            },
             "batch_count": 225,
-            "worst_median_seconds": {
-              "native-o0": 0.1654379,
-              "native-o3": 0.1902806,
-              "vm": 0.1855211
+            "groups": {
+              "passed": 45
             },
-            "maximum_resident_increment_bytes": 170274816,
-            "maximum_judged_doubling_ratio": 3.826486359999608
+            "maximum_doubling_ratio": 3.2420038759379533,
+            "maximum_judged_doubling_ratio": null,
+            "maximum_judged_resident_increment_bytes": 170315776,
+            "maximum_resident_increment_bytes": 170414080,
+            "status": "passed",
+            "target": "x86_64-pc-windows-msvc",
+            "worst_median_seconds": {
+              "native-o0": 0.108084,
+              "native-o3": 0.1076965,
+              "vm": 0.1098866
+            }
           },
           "fmt": {
+            "batch_count": 135,
             "groups": {
               "passed": 27
             },
-            "batch_count": 135,
+            "maximum_doubling_ratio": 2.2705164653699477,
+            "maximum_judged_doubling_ratio": 2.0716680280687676,
+            "maximum_judged_resident_increment_bytes": 9572352,
+            "maximum_resident_increment_bytes": 9572352,
+            "status": "passed",
+            "target": "x86_64-pc-windows-msvc",
             "worst_median_seconds": {
-              "native-o0": 0.0604148,
-              "native-o3": 0.0585086,
-              "vm": 0.107101
-            },
-            "maximum_resident_increment_bytes": 9560064,
-            "maximum_judged_doubling_ratio": 2.1908765651421596
+              "native-o0": 0.0549518,
+              "native-o3": 0.0564936,
+              "vm": 0.0801613
+            }
           },
           "regex": {
+            "batch_count": 135,
             "groups": {
               "passed": 27
             },
-            "batch_count": 135,
+            "maximum_doubling_ratio": 2.4297589586869672,
+            "maximum_judged_doubling_ratio": 2.4297589586869672,
+            "maximum_judged_resident_increment_bytes": 9498624,
+            "maximum_resident_increment_bytes": 9498624,
+            "status": "passed",
+            "target": "x86_64-pc-windows-msvc",
             "worst_median_seconds": {
-              "native-o0": 0.1591037,
-              "native-o3": 0.1590431,
-              "vm": 0.162786
-            },
-            "maximum_resident_increment_bytes": 9592832,
-            "maximum_judged_doubling_ratio": 2.2400893878378603
+              "native-o0": 0.1284008,
+              "native-o3": 0.1254387,
+              "vm": 0.1331848
+            }
           }
         }
       },
@@ -323,11 +337,8 @@
         "exit": 0,
         "reference_exit": 0,
         "logs": [
-          "windows/host-probe-reference.stderr.log",
-          "windows/host-probe-reference.stdout.log",
-          "windows/host-probe.log",
-          "windows/host-probe.stderr.log",
-          "windows/host-probe.stdout.log"
+          "ci/windows/host-probe.log",
+          "ci/windows/host-probe-reference.log"
         ]
       },
       "regex_pause": {
@@ -336,33 +347,41 @@
         "tests": {
           "max_legal_host_pause_and_cache": {
             "exit": 0,
-            "log": "windows/max_legal_host_pause_and_cache.stdout.log",
+            "log": "ci/windows/max_legal_host_pause_and_cache.stdout.log",
             "observation": [
-              "最大模式字节间隔 780.8µs，最大状态与工作量间隔 39.4544ms，缓存路径堆峰值 1147760 字节"
+              "最大模式字节间隔 561.6µs，最大状态与工作量间隔 32.9756ms，缓存路径堆峰值 1147760 字节"
             ]
           },
           "large_empty_alternation_host_pause": {
             "exit": 0,
-            "log": "windows/large_empty_alternation_host_pause.stdout.log",
+            "log": "ci/windows/large_empty_alternation_host_pause.stdout.log",
             "observation": [
-              "空分支压力最大安全点间隔 15.1645ms"
+              "空分支压力最大安全点间隔 12.8221ms"
             ]
           }
         }
       }
     },
     "x86_64-unknown-linux-gnu": {
-      "host": "本机 Ubuntu WSL2 GNU x64",
+      "host": "Linux",
       "ci": {
-        "state": "unverified",
-        "run_id": null,
-        "run_attempt": null,
-        "job_id": null,
+        "state": "passed",
+        "run_id": 47141746146,
+        "run_attempt": 1,
+        "job_id": 144378860395,
+        "artifact_id": 15751801542,
+        "artifact_name": "b6d-Linux-47141746146-1",
+        "head_sha": "621b9958d09cc1eec8f255737411f0e77d3105e4",
         "artifact_name_format": "b6d-Linux-<run_id>-<run_attempt>"
       },
       "tutorials": {
-        "state": "failed",
-        "archive_root": "linux/tutorial-attempt3",
+        "state": "passed",
+        "archive_root": "ci/linux/tutorials",
+        "runtime": {
+          "path": "/home/runner/work/Xiao/Xiao/core/rust/target/release/libxiao_runtime.a",
+          "bytes": 41848958,
+          "sha256": "92ec4e99fccbebe7194d04ba04e6c3f06ea44611ed9e9961cbc5324716a768ef"
+        },
         "entries": {
           "b6d_regex_tutorial_vm": {
             "test": "b6d_regex_tutorial_vm",
@@ -382,7 +401,7 @@
               "--exact",
               "--nocapture"
             ],
-            "cwd": "/mnt/d/project/Xiao/Xiao",
+            "cwd": "/home/runner/work/Xiao/Xiao",
             "exit": 0,
             "counts": [
               1,
@@ -393,14 +412,14 @@
             "state": "passed",
             "reason": null,
             "stdout": {
-              "path": "/mnt/d/project/Xiao/Xiao/target/b6d/linux/tutorial-attempt3/regex-vm/stdout.log",
+              "path": "/home/runner/work/_temp/b6d-47141746146-1/tutorials/regex-vm/stdout.log",
               "bytes": 146,
-              "sha256": "a65804139a4a45abe944747c5ba9c2b15f530b9a1190e44f59ba857d14762bc3"
+              "sha256": "10b2f479e41e05d776b795499c8b01bf8ea8cc8bc5dea72c28859916e76731d0"
             },
             "stderr": {
-              "path": "/mnt/d/project/Xiao/Xiao/target/b6d/linux/tutorial-attempt3/regex-vm/stderr.log",
-              "bytes": 179,
-              "sha256": "528aac211971f1f53271b481afc5272913b2760c6ddfc9a4cf293b6718f5f4f3"
+              "path": "/home/runner/work/_temp/b6d-47141746146-1/tutorials/regex-vm/stderr.log",
+              "bytes": 218,
+              "sha256": "321f1f9c7b3939882601254c833c4be200be29da2da44292dc8fc7161024bc30"
             }
           },
           "b6d_regex_tutorial_native": {
@@ -422,7 +441,7 @@
               "--nocapture",
               "--ignored"
             ],
-            "cwd": "/mnt/d/project/Xiao/Xiao",
+            "cwd": "/home/runner/work/Xiao/Xiao",
             "exit": 0,
             "counts": [
               1,
@@ -433,14 +452,14 @@
             "state": "passed",
             "reason": null,
             "stdout": {
-              "path": "/mnt/d/project/Xiao/Xiao/target/b6d/linux/tutorial-attempt3/regex-native/stdout.log",
-              "bytes": 219,
-              "sha256": "4c1ec2db6a33408ded4f6020aee5935f465b9fe447d03a02095e3e3daf92ba57"
+              "path": "/home/runner/work/_temp/b6d-47141746146-1/tutorials/regex-native/stdout.log",
+              "bytes": 151,
+              "sha256": "2a0f829679f6912c06ad347efe785717389637e6c58128636ba10ac62177e8d8"
             },
             "stderr": {
-              "path": "/mnt/d/project/Xiao/Xiao/target/b6d/linux/tutorial-attempt3/regex-native/stderr.log",
-              "bytes": 179,
-              "sha256": "71af55b168ff01bf959d5c601ce6d22478a6c1efabf39d2328ed9be3daad5c37"
+              "path": "/home/runner/work/_temp/b6d-47141746146-1/tutorials/regex-native/stderr.log",
+              "bytes": 218,
+              "sha256": "7f40e7f698c0b2964f367095cd8334c91ee91f0b6464dd0f53686a4fedeac35e"
             }
           },
           "b6d_compression_tutorial_vm": {
@@ -461,7 +480,7 @@
               "--exact",
               "--nocapture"
             ],
-            "cwd": "/mnt/d/project/Xiao/Xiao",
+            "cwd": "/home/runner/work/Xiao/Xiao",
             "exit": 0,
             "counts": [
               1,
@@ -472,14 +491,14 @@
             "state": "passed",
             "reason": null,
             "stdout": {
-              "path": "/mnt/d/project/Xiao/Xiao/target/b6d/linux/tutorial-attempt3/compression-vm/stdout.log",
+              "path": "/home/runner/work/_temp/b6d-47141746146-1/tutorials/compression-vm/stdout.log",
               "bytes": 152,
-              "sha256": "be16c2760ccde68d12ebce576759910ddda8e1a6a7bc88cc38ab89a1b153e3ae"
+              "sha256": "d342543817a3dff911ed9e6b55b8c954b3f35552a3f97aa829fd5c5877429afa"
             },
             "stderr": {
-              "path": "/mnt/d/project/Xiao/Xiao/target/b6d/linux/tutorial-attempt3/compression-vm/stderr.log",
-              "bytes": 179,
-              "sha256": "82ac1504ce6e75f01e780ce84e6715e6bcf3caaad3b35d968c840e57ffaddfe1"
+              "path": "/home/runner/work/_temp/b6d-47141746146-1/tutorials/compression-vm/stderr.log",
+              "bytes": 218,
+              "sha256": "7f40e7f698c0b2964f367095cd8334c91ee91f0b6464dd0f53686a4fedeac35e"
             }
           },
           "b6d_compression_tutorial_native": {
@@ -501,25 +520,25 @@
               "--nocapture",
               "--ignored"
             ],
-            "cwd": "/mnt/d/project/Xiao/Xiao",
-            "exit": 101,
+            "cwd": "/home/runner/work/Xiao/Xiao",
+            "exit": 0,
             "counts": [
-              0,
               1,
+              0,
               0
             ],
-            "exact_name_passes": 0,
-            "state": "failed",
-            "reason": "精确测试名称、计数、退出码或执行回执不符",
+            "exact_name_passes": 1,
+            "state": "passed",
+            "reason": null,
             "stdout": {
-              "path": "/mnt/d/project/Xiao/Xiao/target/b6d/linux/tutorial-attempt3/compression-native/stdout.log",
-              "bytes": 222,
-              "sha256": "a72d33ddb75a6d109b1ed877db4074b045834362f328d67922bed0f5f7531335"
+              "path": "/home/runner/work/_temp/b6d-47141746146-1/tutorials/compression-native/stdout.log",
+              "bytes": 157,
+              "sha256": "93933dba7b5f33e4132467de81da4cc5f0ca16374e4b52bcbd09a07a0e79ea40"
             },
             "stderr": {
-              "path": "/mnt/d/project/Xiao/Xiao/target/b6d/linux/tutorial-attempt3/compression-native/stderr.log",
-              "bytes": 635,
-              "sha256": "b8924baabe548b8f6f38971d74a625881c0041c6395db7012623cf17d002c60f"
+              "path": "/home/runner/work/_temp/b6d-47141746146-1/tutorials/compression-native/stderr.log",
+              "bytes": 218,
+              "sha256": "f57b481d1b0a5bfb0cab115f677bf6552d67f4fbdaba9671d57f4671e64e90a9"
             }
           },
           "b6d_fmt_tutorial_vm": {
@@ -540,7 +559,7 @@
               "--exact",
               "--nocapture"
             ],
-            "cwd": "/mnt/d/project/Xiao/Xiao",
+            "cwd": "/home/runner/work/Xiao/Xiao",
             "exit": 0,
             "counts": [
               1,
@@ -551,14 +570,14 @@
             "state": "passed",
             "reason": null,
             "stdout": {
-              "path": "/mnt/d/project/Xiao/Xiao/target/b6d/linux/tutorial-attempt3/fmt-vm/stdout.log",
+              "path": "/home/runner/work/_temp/b6d-47141746146-1/tutorials/fmt-vm/stdout.log",
               "bytes": 144,
-              "sha256": "527d10fd643ffd3ed67d1638a44e0c81715f3d947e5e815596d66a978b27bcf9"
+              "sha256": "a6131e74a5f3b94c6b7dc5f01c43ec50f5df8846b3c56fc5fb2a38b0cf450998"
             },
             "stderr": {
-              "path": "/mnt/d/project/Xiao/Xiao/target/b6d/linux/tutorial-attempt3/fmt-vm/stderr.log",
-              "bytes": 179,
-              "sha256": "6be1ec0ce9cc7eb10771911a1e540cfe03a770e6906d3bc1bedd73ad5a726bfd"
+              "path": "/home/runner/work/_temp/b6d-47141746146-1/tutorials/fmt-vm/stderr.log",
+              "bytes": 218,
+              "sha256": "7f40e7f698c0b2964f367095cd8334c91ee91f0b6464dd0f53686a4fedeac35e"
             }
           },
           "b6d_fmt_tutorial_native": {
@@ -580,7 +599,7 @@
               "--nocapture",
               "--ignored"
             ],
-            "cwd": "/mnt/d/project/Xiao/Xiao",
+            "cwd": "/home/runner/work/Xiao/Xiao",
             "exit": 0,
             "counts": [
               1,
@@ -591,79 +610,85 @@
             "state": "passed",
             "reason": null,
             "stdout": {
-              "path": "/mnt/d/project/Xiao/Xiao/target/b6d/linux/tutorial-attempt3/fmt-native/stdout.log",
+              "path": "/home/runner/work/_temp/b6d-47141746146-1/tutorials/fmt-native/stdout.log",
               "bytes": 149,
-              "sha256": "114432e2af26002a4037b354207d249f47e3fc8dd32b12f497aa482ce64a29a8"
+              "sha256": "9f519cccd2dee2f0de95876e872161ac0c7cfa15f7a75dfb7e3b346163a59581"
             },
             "stderr": {
-              "path": "/mnt/d/project/Xiao/Xiao/target/b6d/linux/tutorial-attempt3/fmt-native/stderr.log",
-              "bytes": 179,
-              "sha256": "a951e01ea7efa4cd4026fb88fea547ad73ae55f874164a97d2c6195b94e3efa4"
+              "path": "/home/runner/work/_temp/b6d-47141746146-1/tutorials/fmt-native/stderr.log",
+              "bytes": 218,
+              "sha256": "7f40e7f698c0b2964f367095cd8334c91ee91f0b6464dd0f53686a4fedeac35e"
             }
           }
-        },
-        "runtime": {
-          "path": "/tmp/xiao-b6c-product/release/libxiao_runtime.a",
-          "bytes": 41855892,
-          "sha256": "999a1d5ea0cf7fdb8b06623e38eae04c90a8235d3fa6147568fbf88dd6b3ca9a"
         }
       },
       "performance": {
-        "state": "failed",
-        "groups_passed": 93,
+        "state": "passed",
+        "groups_passed": 99,
         "groups_total": 99,
         "batches": 495,
         "report": {
-          "path": "linux/perf-attempt4/performance.json",
-          "bytes": 864190,
-          "sha256": "df98fb17f3c51fc1a48070fc20d2bb257a5e7473b7895f07c00550f854d9aa2e"
+          "path": "ci/linux/performance/performance.json",
+          "bytes": 895420,
+          "sha256": "970e1feb9be575d1beedd224332861c5e5f4e8b0ad796815d993198885768f13"
         },
-        "sample_exit": 1,
-        "audit_exit": 1,
+        "sample_exit": 0,
+        "audit_exit": 0,
         "identity_unchanged": true,
-        "source_commit_before": "364c3cd46ef22f58119810c7dd9b7a7d4b74071b",
-        "source_commit_after": "364c3cd46ef22f58119810c7dd9b7a7d4b74071b",
-        "workflow_sha256_measured": "b55c97f0bc89f5e77719e24136964a987c4d63c9bb7dbb0f593d8e16615b683b",
+        "source_commit_before": "621b9958d09cc1eec8f255737411f0e77d3105e4",
+        "source_commit_after": "621b9958d09cc1eec8f255737411f0e77d3105e4",
+        "workflow_sha256_measured": "bb7ff0fcbf87f024b5ad110283bd1e553570fc2759714c741a8cde6172179a05",
         "modules": {
           "compression": {
-            "groups": {
-              "failed": 6,
-              "passed": 39
-            },
             "batch_count": 225,
-            "worst_median_seconds": {
-              "native-o0": 0.184184614,
-              "native-o3": 0.175148139,
-              "vm": 0.209215717
+            "groups": {
+              "passed": 45
             },
-            "maximum_resident_increment_bytes": 171687936,
-            "maximum_judged_doubling_ratio": 7.055979735137641
+            "maximum_doubling_ratio": 9.93425798345332,
+            "maximum_judged_doubling_ratio": null,
+            "maximum_judged_resident_increment_bytes": 171782144,
+            "maximum_resident_increment_bytes": 172003328,
+            "status": "passed",
+            "target": "x86_64-unknown-linux-gnu",
+            "worst_median_seconds": {
+              "native-o0": 0.217339444,
+              "native-o3": 0.219346763,
+              "vm": 0.225729841
+            }
           },
           "fmt": {
+            "batch_count": 135,
             "groups": {
               "passed": 27
             },
-            "batch_count": 135,
+            "maximum_doubling_ratio": 1.9962097445101867,
+            "maximum_judged_doubling_ratio": 1.9962097445101867,
+            "maximum_judged_resident_increment_bytes": 4472832,
+            "maximum_resident_increment_bytes": 4472832,
+            "status": "passed",
+            "target": "x86_64-unknown-linux-gnu",
             "worst_median_seconds": {
-              "native-o0": 0.054965795,
-              "native-o3": 0.052673158,
-              "vm": 0.069534143
-            },
-            "maximum_resident_increment_bytes": 4435968,
-            "maximum_judged_doubling_ratio": 2.0121889526525902
+              "native-o0": 0.048107312000000006,
+              "native-o3": 0.04809134166666667,
+              "vm": 0.053167985
+            }
           },
           "regex": {
+            "batch_count": 135,
             "groups": {
               "passed": 27
             },
-            "batch_count": 135,
+            "maximum_doubling_ratio": 1.9980756995274387,
+            "maximum_judged_doubling_ratio": 1.9980756995274387,
+            "maximum_judged_resident_increment_bytes": 6033408,
+            "maximum_resident_increment_bytes": 6033408,
+            "status": "passed",
+            "target": "x86_64-unknown-linux-gnu",
             "worst_median_seconds": {
-              "native-o0": 0.166142685,
-              "native-o3": 0.165520281,
-              "vm": 0.170563853
-            },
-            "maximum_resident_increment_bytes": 6451200,
-            "maximum_judged_doubling_ratio": 2.023164834997056
+              "native-o0": 0.12529952,
+              "native-o3": 0.128516222,
+              "vm": 0.122158328
+            }
           }
         }
       },
@@ -672,11 +697,8 @@
         "exit": 0,
         "reference_exit": 0,
         "logs": [
-          "linux/host-probe-reference.stderr.log",
-          "linux/host-probe-reference.stdout.log",
-          "linux/host-probe.log",
-          "linux/host-probe.stderr.log",
-          "linux/host-probe.stdout.log"
+          "ci/linux/host-probe.log",
+          "ci/linux/host-probe-reference.log"
         ]
       },
       "regex_pause": {
@@ -685,45 +707,379 @@
         "tests": {
           "max_legal_host_pause_and_cache": {
             "exit": 0,
-            "log": "linux/max_legal_host_pause_and_cache.stdout.log",
+            "log": "ci/linux/max_legal_host_pause_and_cache.stdout.log",
             "observation": [
-              "最大模式字节间隔 537.941µs，最大状态与工作量间隔 44.749077ms，缓存路径堆峰值 1147760 字节"
+              "最大模式字节间隔 825.699µs，最大状态与工作量间隔 30.926735ms，缓存路径堆峰值 1147760 字节"
             ]
           },
           "large_empty_alternation_host_pause": {
             "exit": 0,
-            "log": "linux/large_empty_alternation_host_pause.stdout.log",
+            "log": "ci/linux/large_empty_alternation_host_pause.stdout.log",
             "observation": [
-              "空分支压力最大安全点间隔 17.958088ms"
+              "空分支压力最大安全点间隔 12.508939ms"
             ]
           }
         }
       }
     },
     "aarch64-apple-darwin": {
-      "host": null,
+      "host": "macOS",
       "ci": {
-        "state": "unverified",
-        "run_id": null,
-        "run_attempt": null,
-        "job_id": null,
+        "state": "passed",
+        "run_id": 47141746146,
+        "run_attempt": 2,
+        "job_id": 144444263254,
+        "artifact_id": 15760823141,
+        "artifact_name": "b6d-macOS-47141746146-2",
+        "head_sha": "621b9958d09cc1eec8f255737411f0e77d3105e4",
         "artifact_name_format": "b6d-macOS-<run_id>-<run_attempt>"
       },
       "tutorials": {
-        "state": "unverified",
-        "reason": "缺少 macOS ARM64 本机及本批 CI 执行原件"
+        "state": "passed",
+        "archive_root": "ci/macos/tutorials",
+        "runtime": {
+          "path": "/Users/runner/work/Xiao/Xiao/core/rust/target/release/libxiao_runtime.a",
+          "bytes": 31243008,
+          "sha256": "2af2fe170515b4673dbe0a6c1bfe18a16ccdc3977093f5417ad5423eef39314a"
+        },
+        "entries": {
+          "b6d_regex_tutorial_vm": {
+            "test": "b6d_regex_tutorial_vm",
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-driver",
+              "--test",
+              "20o_b6_tutorial",
+              "--",
+              "b6d_regex_tutorial_vm",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "/Users/runner/work/Xiao/Xiao",
+            "exit": 0,
+            "counts": [
+              1,
+              0,
+              0
+            ],
+            "exact_name_passes": 1,
+            "state": "passed",
+            "reason": null,
+            "stdout": {
+              "path": "/Users/runner/work/_temp/b6d-47141746146-2/tutorials/regex-vm/stdout.log",
+              "bytes": 146,
+              "sha256": "01c1fac8b2cdd2a5d2242f7c0e401f1f27290cdf4036d088e515cca0fbf5ec38"
+            },
+            "stderr": {
+              "path": "/Users/runner/work/_temp/b6d-47141746146-2/tutorials/regex-vm/stderr.log",
+              "bytes": 218,
+              "sha256": "d276951ff501a7f09fb8b24f17af54229fa34238ab956efe195dafec883e1289"
+            }
+          },
+          "b6d_regex_tutorial_native": {
+            "test": "b6d_regex_tutorial_native",
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-driver",
+              "--test",
+              "20o_b6_tutorial",
+              "--",
+              "b6d_regex_tutorial_native",
+              "--exact",
+              "--nocapture",
+              "--ignored"
+            ],
+            "cwd": "/Users/runner/work/Xiao/Xiao",
+            "exit": 0,
+            "counts": [
+              1,
+              0,
+              0
+            ],
+            "exact_name_passes": 1,
+            "state": "passed",
+            "reason": null,
+            "stdout": {
+              "path": "/Users/runner/work/_temp/b6d-47141746146-2/tutorials/regex-native/stdout.log",
+              "bytes": 151,
+              "sha256": "e1df48017b69fdad97c69b4a8158943f537d521a628443cd8ed2c76a5520d260"
+            },
+            "stderr": {
+              "path": "/Users/runner/work/_temp/b6d-47141746146-2/tutorials/regex-native/stderr.log",
+              "bytes": 218,
+              "sha256": "961be1d069ee8bf2e808c3bdf526b03b3e465c3f4148ff28deafe8d74d4793a9"
+            }
+          },
+          "b6d_compression_tutorial_vm": {
+            "test": "b6d_compression_tutorial_vm",
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-driver",
+              "--test",
+              "20o_b6_tutorial",
+              "--",
+              "b6d_compression_tutorial_vm",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "/Users/runner/work/Xiao/Xiao",
+            "exit": 0,
+            "counts": [
+              1,
+              0,
+              0
+            ],
+            "exact_name_passes": 1,
+            "state": "passed",
+            "reason": null,
+            "stdout": {
+              "path": "/Users/runner/work/_temp/b6d-47141746146-2/tutorials/compression-vm/stdout.log",
+              "bytes": 152,
+              "sha256": "aa76a7b424258ed712b0ddbcb529a2b09d7974157969e430178e0939517a9c5b"
+            },
+            "stderr": {
+              "path": "/Users/runner/work/_temp/b6d-47141746146-2/tutorials/compression-vm/stderr.log",
+              "bytes": 218,
+              "sha256": "961be1d069ee8bf2e808c3bdf526b03b3e465c3f4148ff28deafe8d74d4793a9"
+            }
+          },
+          "b6d_compression_tutorial_native": {
+            "test": "b6d_compression_tutorial_native",
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-driver",
+              "--test",
+              "20o_b6_tutorial",
+              "--",
+              "b6d_compression_tutorial_native",
+              "--exact",
+              "--nocapture",
+              "--ignored"
+            ],
+            "cwd": "/Users/runner/work/Xiao/Xiao",
+            "exit": 0,
+            "counts": [
+              1,
+              0,
+              0
+            ],
+            "exact_name_passes": 1,
+            "state": "passed",
+            "reason": null,
+            "stdout": {
+              "path": "/Users/runner/work/_temp/b6d-47141746146-2/tutorials/compression-native/stdout.log",
+              "bytes": 157,
+              "sha256": "26b04e22e0da2c3230eca2972c8c8c563e63f227cbe8f1ee37af100df95a39a6"
+            },
+            "stderr": {
+              "path": "/Users/runner/work/_temp/b6d-47141746146-2/tutorials/compression-native/stderr.log",
+              "bytes": 218,
+              "sha256": "05f5ab824ef15cad42edc7fe1d87590d68ca47c71c33df8886efe4711717bb79"
+            }
+          },
+          "b6d_fmt_tutorial_vm": {
+            "test": "b6d_fmt_tutorial_vm",
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-driver",
+              "--test",
+              "20o_b6_tutorial",
+              "--",
+              "b6d_fmt_tutorial_vm",
+              "--exact",
+              "--nocapture"
+            ],
+            "cwd": "/Users/runner/work/Xiao/Xiao",
+            "exit": 0,
+            "counts": [
+              1,
+              0,
+              0
+            ],
+            "exact_name_passes": 1,
+            "state": "passed",
+            "reason": null,
+            "stdout": {
+              "path": "/Users/runner/work/_temp/b6d-47141746146-2/tutorials/fmt-vm/stdout.log",
+              "bytes": 144,
+              "sha256": "771daf142cae317b453a92d484e1e625aa15ec5732891d396f494c315c84ae52"
+            },
+            "stderr": {
+              "path": "/Users/runner/work/_temp/b6d-47141746146-2/tutorials/fmt-vm/stderr.log",
+              "bytes": 218,
+              "sha256": "48dfc8a967f400f80e5e489c26df38080778f66b62329e0ffea76648ebbb05a6"
+            }
+          },
+          "b6d_fmt_tutorial_native": {
+            "test": "b6d_fmt_tutorial_native",
+            "argv": [
+              "cargo",
+              "+1.96.0",
+              "test",
+              "--locked",
+              "--manifest-path",
+              "core/rust/Cargo.toml",
+              "-p",
+              "xiao-driver",
+              "--test",
+              "20o_b6_tutorial",
+              "--",
+              "b6d_fmt_tutorial_native",
+              "--exact",
+              "--nocapture",
+              "--ignored"
+            ],
+            "cwd": "/Users/runner/work/Xiao/Xiao",
+            "exit": 0,
+            "counts": [
+              1,
+              0,
+              0
+            ],
+            "exact_name_passes": 1,
+            "state": "passed",
+            "reason": null,
+            "stdout": {
+              "path": "/Users/runner/work/_temp/b6d-47141746146-2/tutorials/fmt-native/stdout.log",
+              "bytes": 149,
+              "sha256": "3cb0746f80f174488a84d532eeec25f672b851c48d169502ebbf62fd17c3ec96"
+            },
+            "stderr": {
+              "path": "/Users/runner/work/_temp/b6d-47141746146-2/tutorials/fmt-native/stderr.log",
+              "bytes": 218,
+              "sha256": "05f5ab824ef15cad42edc7fe1d87590d68ca47c71c33df8886efe4711717bb79"
+            }
+          }
+        }
       },
       "performance": {
-        "state": "unverified",
-        "reason": "缺少 macOS ARM64 本机及本批 CI 执行原件"
+        "state": "passed",
+        "groups_passed": 99,
+        "groups_total": 99,
+        "batches": 495,
+        "report": {
+          "path": "ci/macos/performance/performance.json",
+          "bytes": 905499,
+          "sha256": "fbd49f888735cd07eff9268ead7dddc48739475daadf61a86d7ae89ace65a89a"
+        },
+        "sample_exit": 0,
+        "audit_exit": 0,
+        "identity_unchanged": true,
+        "source_commit_before": "621b9958d09cc1eec8f255737411f0e77d3105e4",
+        "source_commit_after": "621b9958d09cc1eec8f255737411f0e77d3105e4",
+        "workflow_sha256_measured": "bb7ff0fcbf87f024b5ad110283bd1e553570fc2759714c741a8cde6172179a05",
+        "modules": {
+          "compression": {
+            "batch_count": 225,
+            "groups": {
+              "passed": 45
+            },
+            "maximum_doubling_ratio": 3.1994621185931034,
+            "maximum_judged_doubling_ratio": null,
+            "maximum_judged_resident_increment_bytes": 219267072,
+            "maximum_resident_increment_bytes": 624656384,
+            "status": "passed",
+            "target": "aarch64-apple-darwin",
+            "worst_median_seconds": {
+              "native-o0": 0.110034875,
+              "native-o3": 0.097835042,
+              "vm": 0.119079542
+            }
+          },
+          "fmt": {
+            "batch_count": 135,
+            "groups": {
+              "passed": 27
+            },
+            "maximum_doubling_ratio": 2.409442982934379,
+            "maximum_judged_doubling_ratio": 2.180416499251912,
+            "maximum_judged_resident_increment_bytes": 11157504,
+            "maximum_resident_increment_bytes": 11157504,
+            "status": "passed",
+            "target": "aarch64-apple-darwin",
+            "worst_median_seconds": {
+              "native-o0": 0.038670097,
+              "native-o3": 0.0381760935,
+              "vm": 0.05201975
+            }
+          },
+          "regex": {
+            "batch_count": 135,
+            "groups": {
+              "passed": 27
+            },
+            "maximum_doubling_ratio": 2.228471918383401,
+            "maximum_judged_doubling_ratio": 2.1008374659249283,
+            "maximum_judged_resident_increment_bytes": 18481152,
+            "maximum_resident_increment_bytes": 18481152,
+            "status": "passed",
+            "target": "aarch64-apple-darwin",
+            "worst_median_seconds": {
+              "native-o0": 0.099146291,
+              "native-o3": 0.096885791,
+              "vm": 0.09792475
+            }
+          }
+        }
       },
       "host_probe": {
-        "state": "unverified",
-        "reason": "缺少 macOS ARM64 本机及本批 CI 执行原件"
+        "state": "passed",
+        "exit": 0,
+        "reference_exit": 0,
+        "logs": [
+          "ci/macos/host-probe.log",
+          "ci/macos/host-probe-reference.log"
+        ]
       },
       "regex_pause": {
-        "state": "unverified",
-        "reason": "缺少 macOS ARM64 本机及本批 CI 执行原件"
+        "state": "passed",
+        "budget_ms": 250,
+        "tests": {
+          "max_legal_host_pause_and_cache": {
+            "exit": 0,
+            "log": "ci/macos/max_legal_host_pause_and_cache.stdout.log",
+            "observation": [
+              "最大模式字节间隔 706.083µs，最大状态与工作量间隔 21.394708ms，缓存路径堆峰值 1147760 字节"
+            ]
+          },
+          "large_empty_alternation_host_pause": {
+            "exit": 0,
+            "log": "ci/macos/large_empty_alternation_host_pause.stdout.log",
+            "observation": [
+              "空分支压力最大安全点间隔 8.762917ms"
+            ]
+          }
+        }
       }
     }
   }
