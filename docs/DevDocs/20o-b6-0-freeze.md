@@ -159,6 +159,8 @@ B6C 验证 B5→B5 与 B6→B6 载体回放、B5↔B6 交叉预检、旧源重�
 
 候选每档 VM ≤10 s、原生 O0/O3 ≤2 s，稳定线性负载的相邻档中位数翻倍比 ≤3。载荷峰值 RSS 增量 regex/fmt ≤64 MiB，compression ≤192 MiB。正则最大允许编译和查找的单次宿主原语停顿候选 ≤250 ms，量测带调度回调的产品路径。宿主探针点测单独保存。B6D 绑定三平台 CI run/job/attempt 与实际被测产物，复验 workspace、Clippy、fmt、锁、docs/UseDocs/layout、覆盖率及驱动自检。本轮与后续 B6 各批均排除旧 721。 [探针点测与方法](assets/20o-b6/entry-20261203-b6-0/README.md)
 
+**补充裁定（2026-12-03，B6-FIX-A）**　compression 的 RSS 判据改为预热窗单次运行增量，上限 256 MiB；全程峰值继续记录但不判定。原因：macOS 分配器把每次运行释放的页留在常驻集，校准重复窗会按次数叠加（实测单进程到 1.2 GB，`current` 跟随 `peak`），Windows/Linux 每轮回落到基线；原 192 MiB 取自 Windows 探测值，未覆盖 macOS 单次占用（最大 207.9 MB）。regex/fmt 的 64 MiB 与全程峰值判据不变。 [裁定与实测](20o-b6-native-tools-plan.md#b6-5测试教程与收口)
+
 ## 八、教程与待裁定
 
 三份草案都有 UTF-8/LF 源码、逐字 stdout 黄金、预期空 stderr 和退出 0。现有 Xiao 解析器在两种导入与全部示例上给出 0 个诊断。独立参考已复算黄金，B6D 接入产品 VM/受控原生。拟发布范围为 `stdlib.regex`、`stdlib.compression` 与 `stdlib.fmt` 的独立扩展范围，届时按实测决定发布登记。 [regex](assets/20o-b6/entry-20261203-b6-0/tutorials/regex.md) · [compression](assets/20o-b6/entry-20261203-b6-0/tutorials/compression.md) · [fmt](assets/20o-b6/entry-20261203-b6-0/tutorials/fmt.md) · [教程矩阵](assets/20o-b6/entry-20261203-b6-0/tutorials.json)

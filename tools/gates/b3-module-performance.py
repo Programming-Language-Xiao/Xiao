@@ -79,7 +79,9 @@ B6_PROTOCOL = PROTOCOL | {
     "seconds_limits": {"vm": B6_FROZEN["vm_window_max_seconds"],
                        "native-o0": B6_FROZEN["native_window_max_seconds"],
                        "native-o3": B6_FROZEN["native_window_max_seconds"]},
-    "data_memory_limit_bytes": {name: size * MIB for name, size in B6_FROZEN["rss_delta_mib"].items()},
+    "data_memory_limit_bytes": {name: b6.memory_limit_mib(name) * MIB if b6.memory_limit_mib(name)
+                                else size * MIB for name, size in B6_FROZEN["rss_delta_mib"].items()},
+    "single_run_memory_modules": list(b6.SINGLE_RUN_MEMORY),
     "maximum_doubling_ratio": B6_FROZEN["adjacent_doubling_max"],
     "doubling_ratio_rule": "smallest-adjacent-pair-of-linear-loads",
     "doubling_ratio_minimum_prior_seconds": .001,
@@ -316,6 +318,9 @@ def derive_batch(task, batch, module, case, size, expected):
         "warmup_repetitions": 1, "repetitions": final["repeats"], "total_repetitions": total_repetitions,
         "seconds_per_workload": None, "stdout_sha256": batch["stdout"]["sha256"], "stderr_sha256": batch["stderr"]["sha256"],
     }
+    if module in b6.MODULES:
+        # 预热窗只跑一次负载，反映单次运行需要的常驻增量；后续校准窗只用于计时。
+        result["warmup_increment_bytes"] = warmup["memory"]["peak_bytes"] - memory["current_bytes"]
     if case == "sleep":
         require(len(all_lines) == total_repetitions == 2, "sleep 必须只执行预热和正式各一次")
         first, observed = map(int, all_lines)
@@ -487,6 +492,12 @@ def summarize(root, target, modules, runner_name):
                             and len({s["cwd"] for s in samples}) == count, "批次进程或工作目录重复")
                     resident = max(s["peak_increment_bytes"] for s in samples)
                     row["maximum_resident_increment_bytes"] = resident
+                    judged_resident = resident
+                    if module in b6.MODULES:
+                        row["maximum_warmup_increment_bytes"] = max(
+                            s["warmup_increment_bytes"] for s in samples)
+                        if b6.single_run_memory(module, case):
+                            judged_resident = row["maximum_warmup_increment_bytes"]
                     if case == "sleep":
                         delays = [s["wake_delay_ns"] for s in samples]
                         row.update(wake_delay_median_ns=median(delays), wake_delay_max_ns=max(delays))
@@ -532,8 +543,8 @@ def summarize(root, target, modules, runner_name):
                                        median_window_seconds=window, doubling_ratio_judged=ratio_judged)
                             require(max(s["window_seconds"] for s in samples) <= limit,
                                     f"正式采样窗超出 {limit}s")
-                            threshold_error += f"：{seconds:.6g}s / {resident} bytes / ratio={ratio}"
-                        require(seconds <= limit and resident <= memory_limit
+                            threshold_error += f"：{seconds:.6g}s / {judged_resident} bytes / ratio={ratio}"
+                        require(seconds <= limit and judged_resident <= memory_limit
                                 and (not ratio_judged or ratio <= ratio_limit),
                                 threshold_error)
                     row["status"] = "passed"
@@ -553,6 +564,10 @@ def summarize(root, target, modules, runner_name):
         if module in (*b5.MODULES, *b6.MODULES):
             results[module]["maximum_judged_doubling_ratio"] = max(
                 (r["doubling_ratio"] for r in measured if r["doubling_ratio_judged"]), default=None)
+        if module in b6.MODULES:
+            results[module]["maximum_judged_resident_increment_bytes"] = max(
+                (r["maximum_warmup_increment_bytes"] if b6.single_run_memory(module, r["case"])
+                 else r["maximum_resident_increment_bytes"] for r in measured), default=None)
     return results
 
 

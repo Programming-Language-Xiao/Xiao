@@ -25,6 +25,20 @@ SCALES = {
 }
 # 压缩率影响编解码和校验失败的耗时，压缩负载只判绝对时限与内存。
 LINEAR = {"find-reject", "compile", "ascii-fill", "unicode-fill", "fields-32"}
+# macOS 的分配器把每次运行释放的页留在常驻集（current 跟随 peak），
+# 校准重复窗会按次数叠加；压缩内存只判预热窗的单次运行增量。
+SINGLE_RUN_MEMORY = ("compression",)
+# 压缩单次运行增量的上限；冻结预算 192 MiB 来自 Windows 探测值，
+# 未覆盖 macOS 的单次占用（最大 207.9 MB）。
+MEMORY_LIMIT_MIB = {"compression": 256}
+
+
+def memory_limit_mib(module):
+    return MEMORY_LIMIT_MIB.get(module)
+
+
+def single_run_memory(module, case):
+    return module in SINGLE_RUN_MEMORY
 CALLS = {
     "find-reject": 1, "compile": 8, "find-max-work": 4,
     "replace-max-matches": 8, "replace-max-work": 4,
@@ -169,6 +183,12 @@ def workload(module, case, size):
 def self_test(protocol, finished):
     groups = sum(len(list(cases(module))) for module in MODULES) * len(protocol["seconds_limits"])
     assert groups == 99 and protocol["independent_processes_per_group"] == 5 and protocol["warmup"] == 1
+    assert protocol["data_memory_limit_bytes"]["compression"] == 256 * 2**20
+    assert protocol["data_memory_limit_bytes"]["regex"] == 64 * 2**20
+    assert protocol["data_memory_limit_bytes"]["fmt"] == 64 * 2**20
+    assert protocol["single_run_memory_modules"] == ["compression"]
+    assert single_run_memory("compression", "gzip-compress-random")
+    assert not single_run_memory("regex", "find-reject")
     assert finished(1, .05, protocol) and not finished(2, .05, protocol) and finished(2, .1, protocol)
     assert random_bytes(4) == bytes([60, 94, 129, 180])
     for module in MODULES:

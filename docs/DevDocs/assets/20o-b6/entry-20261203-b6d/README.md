@@ -7,7 +7,7 @@ B6A/B/C 分别交付正则 Runtime、压缩 Runtime 以及 fmt 与全链路承�
 ## B6-FIX-A 修正
 
 - Windows 上用 `import std.hex as hex` 和 `hex.encode([88, 105])` 对照两代核心。B6C 入口基线（ABI 1.22、生成器 30）与交付核心（ABI 1.23、生成器 31）的原生构建响应均以退出码 2 报告 `名称 decode 没有动态值槽`，均未写出映像。两代都把 `hex` 落入通用模块字典构造，按导出读取 `decode` 的值槽，而 `decode` 和 `encode` 只有静态定义。修复将 `stdlib.hex` 纳入 LLVM 已有的静态模块绑定，按规范模块身份和成员名选取函数定义。 [导入绑定](../../../../../core/rust/crates/xiao-codegen-llvm/src/dynamic/imports.rs) · [调用降低](../../../../../core/rust/crates/xiao-codegen-llvm/src/dynamic/expression.rs)
-- gzip/zlib 编解码及 gzip 校验失败继续采样和记录比值，性能门禁判正式窗口、每档中位耗时及 RSS 增量。正则与 fmt 仍按既有稳定线性规则判翻倍比。 [裁定](../../../20o-b6-native-tools-plan.md#b6-5测试教程与收口) · [负载分类](../../../../../tools/gates/b6-workloads.py)
+- gzip/zlib 编解码及 gzip 校验失败继续采样和记录比值，性能门禁判正式窗口、每档中位耗时及 RSS 增量。压缩的 RSS 只判预热窗单次运行增量，上限 256 MiB：macOS 分配器把释放页留在常驻集，校准重复窗按次数叠加（`current` 跟随 `peak`，单进程到 1.2 GB），Windows/Linux 每轮回落到基线；三平台单次增量实测最大 162.4/163.8/207.9 MB，全程峰值保留作诊断。正则与 fmt 仍判全程峰值 64 MiB 并按既有稳定线性规则判翻倍比。 [裁定](../../../20o-b6-native-tools-plan.md#b6-5测试教程与收口) · [负载分类](../../../../../tools/gates/b6-workloads.py)
 - Windows 与 WSL 从同一份隔离工作树读取源码。快照以 `364c3cd46ef22f58119810c7dd9b7a7d4b74071b` 为基线，包含原 B6D 未提交内容和本批修复。每次采样前后核对实际文件、基线提交和树，并校验被测 Runtime 与采样器摘要。 [采样与复算](../../../../../tools/gates/b3-module-performance.py)
 
 ### 教程与三平台入口
