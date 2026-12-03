@@ -101,3 +101,9 @@ ZIP 收录 Windows、Linux 原生映像、Windows 链接映射及元数据节、
 | Git 空白检查 | 已跟踪差分和新增源文档均通过。 [差分](logs/git-diff-check.exit) · [新增文件](logs/git-new-files-check.exit) |
 
 Windows 工程门禁由 `pwsh` 执行。各门禁按名称并列保存原始命令、stdout、stderr 和退出码。汇总逐项核对精确命中、兼容矩阵、归档校验及全仓计数。 [验收对账](logs/evidence-audit.stdout.log) · [退出码](logs/evidence-audit.exit)
+
+## 维护回归 47063822528 的失败与修正
+
+attempt 1 的 Linux 与 macOS 在 `Run and audit B3-5E release log performance` 退出 1：B6C 把生成器升到 31、ABI 升到 1.23 后，`tools/gates/b3-log-{audit,performance}.py` 中硬编码的期望仍为 30 / 65558，审计与采样身份不符。
+
+修正：两个工具的当前版本期望同步为 31 / 65559（历史版本仍为 28 / 65556）。版本升级的连锁维护清单应包含全部性能与审计工具的硬编码期望。
