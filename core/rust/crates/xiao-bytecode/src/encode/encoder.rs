@@ -837,6 +837,7 @@ fn encode_type(writer: &mut Writer, ty: &IrType) -> Result<(), EncodeError> {
         IrType::Decimal => writer.byte(21),
         IrType::Fraction => writer.byte(22),
         IrType::RandomState => writer.byte(23),
+        IrType::RegexProgram => writer.byte(24),
     }
     Ok(())
 }

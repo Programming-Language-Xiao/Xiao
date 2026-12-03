@@ -191,7 +191,8 @@ impl Substitution {
             | Type::JsonValue
             | Type::Decimal
             | Type::Fraction
-            | Type::RandomState => ty.clone(),
+            | Type::RandomState
+            | Type::RegexProgram => ty.clone(),
         }
     }
 
@@ -494,7 +495,8 @@ fn substitute_quantified(ty: &Type, replacements: &BTreeMap<TypeVarId, Type>) ->
         | Type::JsonValue
         | Type::Decimal
         | Type::Fraction
-        | Type::RandomState => ty.clone(),
+        | Type::RandomState
+        | Type::RegexProgram => ty.clone(),
     }
 }
 

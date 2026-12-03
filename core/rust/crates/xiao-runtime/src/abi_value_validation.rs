@@ -4,6 +4,15 @@ use super::*;
 
 /// 只校验载荷结构和句柄种类，不解析lint/lfloat文本或读写挂起错误。
 pub(super) unsafe fn validate_structure(value: &XiaoValue, owned: bool) -> Result<(), i32> {
+    unsafe { validate_structure_checked(value, owned, false) }
+}
+
+/// B6 调用还检查借读字符串、数组和独立输出的拥有线程。
+pub(super) unsafe fn validate_structure_checked(
+    value: &XiaoValue,
+    owned: bool,
+    require_owner: bool,
+) -> Result<(), i32> {
     let invalid = XiaoAbiStatus::InvalidHandle.code();
     let expected = match value.tag {
         XiaoValueTag::None
@@ -29,6 +38,7 @@ pub(super) unsafe fn validate_structure(value: &XiaoValue, owned: bool) -> Resul
         XiaoValueTag::Decimal => RuntimeTypeTag::Decimal,
         XiaoValueTag::Fraction => RuntimeTypeTag::Fraction,
         XiaoValueTag::RandomState => RuntimeTypeTag::RandomState,
+        XiaoValueTag::RegexProgram => RuntimeTypeTag::RegexProgram,
         XiaoValueTag::ExternalResource => EXTERNAL_RESOURCE_RUNTIME_TAG,
         XiaoValueTag::Error => {
             let boxed = unsafe { error_ref(value.payload.handle) }.map_err(|_| invalid)?;
@@ -62,13 +72,16 @@ pub(super) unsafe fn validate_structure(value: &XiaoValue, owned: bool) -> Resul
         }
         _ => return Err(XiaoAbiStatus::InvalidArgument.code()),
     };
-    let boxed = unsafe { strong_ref(value.payload.handle) }.map_err(|status| {
-        if value.tag.is_thread_local_data() && status == XiaoAbiStatus::RuntimeError.code() {
-            status
-        } else {
-            invalid
-        }
-    })?;
+    let boxed =
+        unsafe { strong_ref_checked(value.payload.handle, require_owner) }.map_err(|status| {
+            if (require_owner || value.tag.is_thread_local_data())
+                && status == XiaoAbiStatus::RuntimeError.code()
+            {
+                status
+            } else {
+                invalid
+            }
+        })?;
     if boxed
         .inners
         .borrow()

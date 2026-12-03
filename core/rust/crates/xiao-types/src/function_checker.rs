@@ -819,6 +819,7 @@ fn annotation_type(
         FunctionTypeAnnotation::Decimal => Type::Decimal,
         FunctionTypeAnnotation::Fraction => Type::Fraction,
         FunctionTypeAnnotation::RandomState => Type::RandomState,
+        FunctionTypeAnnotation::RegexProgram => Type::RegexProgram,
         FunctionTypeAnnotation::Set(annotation) => Type::Set(SetType::heterogeneous(
             annotation
                 .members
@@ -910,7 +911,8 @@ fn contains_unresolved_variable(ty: &Type, quantified: &BTreeSet<crate::types::T
         | Type::JsonValue
         | Type::Decimal
         | Type::Fraction
-        | Type::RandomState => false,
+        | Type::RandomState
+        | Type::RegexProgram => false,
     }
 }
 

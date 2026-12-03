@@ -1,0 +1,119 @@
+wsl: 检测到 localhost 代理配置，但未镜像到 WSL。NAT 模式下的 WSL 不支持 localhost 代理。
+   Compiling serde_core v1.0.229
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.24
+   Compiling quote v1.0.47
+   Compiling zmij v1.0.23
+   Compiling serde_json v1.0.151
+   Compiling serde v1.0.229
+   Compiling version_check v0.9.5
+   Compiling generic-array v0.14.7
+   Compiling libc v0.2.189
+   Compiling syn v3.0.5
+   Compiling typenum v1.20.1
+   Compiling autocfg v1.5.1
+   Compiling cfg-if v1.0.5
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling cpufeatures v0.2.17
+   Compiling digest v0.10.7
+   Compiling memchr v2.8.3
+   Compiling serde_derive v1.0.229
+   Compiling itoa v1.0.18
+   Compiling sha2 v0.10.9
+   Compiling xiao-runtime-abi v0.1.0 (/mnt/d/project/Xiao/Xiao/core/rust/crates/xiao-runtime-abi)
+   Compiling num-traits v0.2.19
+   Compiling xiao-source v0.1.0 (/mnt/d/project/Xiao/Xiao/core/rust/crates/xiao-source)
+   Compiling libm v0.2.16
+   Compiling xiao-i18n v0.1.0 (/mnt/d/project/Xiao/Xiao/core/rust/crates/xiao-i18n)
+   Compiling crc32fast v1.5.2
+   Compiling num-integer v0.1.47
+   Compiling xiao-intrinsics v0.1.0 (/mnt/d/project/Xiao/Xiao/core/rust/crates/xiao-intrinsics)
+   Compiling bigdecimal v0.4.11
+   Compiling simd-adler32 v0.3.10
+   Compiling xiao-diagnostics v0.1.0 (/mnt/d/project/Xiao/Xiao/core/rust/crates/xiao-diagnostics)
+   Compiling equivalent v1.0.3
+   Compiling adler2 v2.0.1
+   Compiling hashbrown v0.17.2
+   Compiling xiao-syntax v0.1.0 (/mnt/d/project/Xiao/Xiao/core/rust/crates/xiao-syntax)
+   Compiling indexmap v2.14.2
+   Compiling xiao-types v0.1.0 (/mnt/d/project/Xiao/Xiao/core/rust/crates/xiao-types)
+   Compiling miniz_oxide v0.9.1
+   Compiling num-bigint v0.4.8
+   Compiling winnow v0.7.15
+   Compiling regex-syntax v0.8.12
+   Compiling toml_datetime v0.6.11
+   Compiling toml_edit v0.22.27
+   Compiling regex-automata v0.4.19
+   Compiling xiao-lifetime v0.1.0 (/mnt/d/project/Xiao/Xiao/core/rust/crates/xiao-lifetime)
+   Compiling flate2 v1.1.10
+   Compiling zlib-rs v0.6.9
+   Compiling xiao-runtime v0.1.0 (/mnt/d/project/Xiao/Xiao/core/rust/crates/xiao-runtime)
+    Finished `release` profile [optimized] target(s) in 1m 18s
+llvm-nm: error: /tmp/xiao-b6c-darwin-product/aarch64-apple-darwin/release/libxiao_runtime.a(std-9cc64aabf2d9c512.std.7d7552da0923e8b2-cgu.0.rcgu.o): Unknown attribute kind (105) (Producer: 'LLVM22.1.2-rust-1.96.0-stable' Reader: 'LLVM 21.1.8')
+
+llvm-nm: error: /tmp/xiao-b6c-darwin-product/aarch64-apple-darwin/release/libxiao_runtime.a(object-6fe84aae5e693cdc.object.beab8a3a29f778ab-cgu.0.rcgu.o): Unknown attribute kind (105) (Producer: 'LLVM22.1.2-rust-1.96.0-stable' Reader: 'LLVM 21.1.8')
+
+llvm-nm: error: /tmp/xiao-b6c-darwin-product/aarch64-apple-darwin/release/libxiao_runtime.a(memchr-885d1a1f957a425e.memchr.d4ece1f9d8c1e508-cgu.0.rcgu.o): Unknown attribute kind (105) (Producer: 'LLVM22.1.2-rust-1.96.0-stable' Reader: 'LLVM 21.1.8')
+
+llvm-nm: error: /tmp/xiao-b6c-darwin-product/aarch64-apple-darwin/release/libxiao_runtime.a(gimli-a5cd4700dd78ef8e.gimli.d7ea72ececb50ab2-cgu.0.rcgu.o): Unknown attribute kind (105) (Producer: 'LLVM22.1.2-rust-1.96.0-stable' Reader: 'LLVM 21.1.8')
+
+/tmp/xiao-b6c-darwin-product/aarch64-apple-darwin/release/libxiao_runtime.a[cfg_if-d5af2b774562630e.cfg_if.7de9c12eb7a3ba2d-cgu.0.rcgu.o]: no symbols
+llvm-nm: error: /tmp/xiao-b6c-darwin-product/aarch64-apple-darwin/release/libxiao_runtime.a(rustc_demangle-3425cca1cc81fe74.rustc_demangle.d76ad3b24dae5362-cgu.0.rcgu.o): Unknown attribute kind (105) (Producer: 'LLVM22.1.2-rust-1.96.0-stable' Reader: 'LLVM 21.1.8')
+
+/tmp/xiao-b6c-darwin-product/aarch64-apple-darwin/release/libxiao_runtime.a[rustc_std_workspace_alloc-458cd96b757afe02.rustc_std_workspace_alloc.100152db48db28ed-cgu.0.rcgu.o]: no symbols
+llvm-nm: error: /tmp/xiao-b6c-darwin-product/aarch64-apple-darwin/release/libxiao_runtime.a(miniz_oxide-4afee05e9c62a9ad.miniz_oxide.7ce68c63b10f9dd5-cgu.0.rcgu.o): Unknown attribute kind (105) (Producer: 'LLVM22.1.2-rust-1.96.0-stable' Reader: 'LLVM 21.1.8')
+
+/tmp/xiao-b6c-darwin-product/aarch64-apple-darwin/release/libxiao_runtime.a[unwind-77ad253c30d1dfb4.unwind.279b9b2216ecad83-cgu.0.rcgu.o]: no symbols
+/tmp/xiao-b6c-darwin-product/aarch64-apple-darwin/release/libxiao_runtime.a[rustc_std_workspace_core-49a94c2deaefa424.rustc_std_workspace_core.6f29d4bbf194c4d3-cgu.0.rcgu.o]: no symbols
+llvm-nm: error: /tmp/xiao-b6c-darwin-product/aarch64-apple-darwin/release/libxiao_runtime.a(alloc-c014868534000b1e.alloc.5fb21198b8c4fd0a-cgu.0.rcgu.o): Unknown attribute kind (105) (Producer: 'LLVM22.1.2-rust-1.96.0-stable' Reader: 'LLVM 21.1.8')
+
+llvm-nm: error: /tmp/xiao-b6c-darwin-product/aarch64-apple-darwin/release/libxiao_runtime.a(core-3a29aa9df1ce1393.core.4b39a0a778b8475a-cgu.0.rcgu.o): Unknown attribute kind (105) (Producer: 'LLVM22.1.2-rust-1.96.0-stable' Reader: 'LLVM 21.1.8')
+
+llvm-nm: error: /tmp/xiao-b6c-darwin-product/aarch64-apple-darwin/release/libxiao_runtime.a(compiler_builtins-a3b0c64e605d713b.compiler_builtins.8d60f5bf3199eb17-cgu.000.rcgu.o): Unknown attribute kind (105) (Producer: 'LLVM22.1.2-rust-1.96.0-stable' Reader: 'LLVM 21.1.8')
+
+llvm-nm: error: /tmp/xiao-b6c-darwin-product/aarch64-apple-darwin/release/libxiao_runtime.a(compiler_builtins-a3b0c64e605d713b.compiler_builtins.8d60f5bf3199eb17-cgu.001.rcgu.o): Unknown attribute kind (105) (Producer: 'LLVM22.1.2-rust-1.96.0-stable' Reader: 'LLVM 21.1.8')
+
+llvm-nm: error: /tmp/xiao-b6c-darwin-product/aarch64-apple-darwin/release/libxiao_runtime.a(compiler_builtins-a3b0c64e605d713b.compiler_builtins.8d60f5bf3199eb17-cgu.002.rcgu.o): Unknown attribute kind (105) (Producer: 'LLVM22.1.2-rust-1.96.0-stable' Reader: 'LLVM 21.1.8')
+
+llvm-nm: error: /tmp/xiao-b6c-darwin-product/aarch64-apple-darwin/release/libxiao_runtime.a(compiler_builtins-a3b0c64e605d713b.compiler_builtins.8d60f5bf3199eb17-cgu.003.rcgu.o): Unknown attribute kind (105) (Producer: 'LLVM22.1.2-rust-1.96.0-stable' Reader: 'LLVM 21.1.8')
+
+llvm-nm: error: /tmp/xiao-b6c-darwin-product/aarch64-apple-darwin/release/libxiao_runtime.a(compiler_builtins-a3b0c64e605d713b.compiler_builtins.8d60f5bf3199eb17-cgu.004.rcgu.o): Unknown attribute kind (105) (Producer: 'LLVM22.1.2-rust-1.96.0-stable' Reader: 'LLVM 21.1.8')
+
+llvm-nm: error: /tmp/xiao-b6c-darwin-product/aarch64-apple-darwin/release/libxiao_runtime.a(compiler_builtins-a3b0c64e605d713b.compiler_builtins.8d60f5bf3199eb17-cgu.005.rcgu.o): Unknown attribute kind (105) (Producer: 'LLVM22.1.2-rust-1.96.0-stable' Reader: 'LLVM 21.1.8')
+
+llvm-nm: error: /tmp/xiao-b6c-darwin-product/aarch64-apple-darwin/release/libxiao_runtime.a(compiler_builtins-a3b0c64e605d713b.compiler_builtins.8d60f5bf3199eb17-cgu.006.rcgu.o): Unknown attribute kind (105) (Producer: 'LLVM22.1.2-rust-1.96.0-stable' Reader: 'LLVM 21.1.8')
+
+llvm-nm: error: /tmp/xiao-b6c-darwin-product/aarch64-apple-darwin/release/libxiao_runtime.a(compiler_builtins-a3b0c64e605d713b.compiler_builtins.8d60f5bf3199eb17-cgu.007.rcgu.o): Unknown attribute kind (105) (Producer: 'LLVM22.1.2-rust-1.96.0-stable' Reader: 'LLVM 21.1.8')
+
+llvm-nm: error: /tmp/xiao-b6c-darwin-product/aarch64-apple-darwin/release/libxiao_runtime.a(compiler_builtins-a3b0c64e605d713b.compiler_builtins.8d60f5bf3199eb17-cgu.008.rcgu.o): Unknown attribute kind (105) (Producer: 'LLVM22.1.2-rust-1.96.0-stable' Reader: 'LLVM 21.1.8')
+
+llvm-nm: error: /tmp/xiao-b6c-darwin-product/aarch64-apple-darwin/release/libxiao_runtime.a(compiler_builtins-a3b0c64e605d713b.compiler_builtins.8d60f5bf3199eb17-cgu.015.rcgu.o): Unknown attribute kind (105) (Producer: 'LLVM22.1.2-rust-1.96.0-stable' Reader: 'LLVM 21.1.8')
+
+llvm-nm: error: /tmp/xiao-b6c-darwin-product/aarch64-apple-darwin/release/libxiao_runtime.a(compiler_builtins-a3b0c64e605d713b.compiler_builtins.8d60f5bf3199eb17-cgu.016.rcgu.o): Unknown attribute kind (105) (Producer: 'LLVM22.1.2-rust-1.96.0-stable' Reader: 'LLVM 21.1.8')
+
+llvm-nm: error: /tmp/xiao-b6c-darwin-product/aarch64-apple-darwin/release/libxiao_runtime.a(compiler_builtins-a3b0c64e605d713b.compiler_builtins.8d60f5bf3199eb17-cgu.028.rcgu.o): Unknown attribute kind (105) (Producer: 'LLVM22.1.2-rust-1.96.0-stable' Reader: 'LLVM 21.1.8')
+
+llvm-nm: error: /tmp/xiao-b6c-darwin-product/aarch64-apple-darwin/release/libxiao_runtime.a(compiler_builtins-a3b0c64e605d713b.compiler_builtins.8d60f5bf3199eb17-cgu.029.rcgu.o): Unknown attribute kind (105) (Producer: 'LLVM22.1.2-rust-1.96.0-stable' Reader: 'LLVM 21.1.8')
+
+llvm-nm: error: /tmp/xiao-b6c-darwin-product/aarch64-apple-darwin/release/libxiao_runtime.a(compiler_builtins-a3b0c64e605d713b.compiler_builtins.8d60f5bf3199eb17-cgu.037.rcgu.o): Unknown attribute kind (105) (Producer: 'LLVM22.1.2-rust-1.96.0-stable' Reader: 'LLVM 21.1.8')
+
+llvm-nm: error: /tmp/xiao-b6c-darwin-product/aarch64-apple-darwin/release/libxiao_runtime.a(compiler_builtins-a3b0c64e605d713b.compiler_builtins.8d60f5bf3199eb17-cgu.038.rcgu.o): Unknown attribute kind (105) (Producer: 'LLVM22.1.2-rust-1.96.0-stable' Reader: 'LLVM 21.1.8')
+
+llvm-nm: error: /tmp/xiao-b6c-darwin-product/aarch64-apple-darwin/release/libxiao_runtime.a(compiler_builtins-a3b0c64e605d713b.compiler_builtins.8d60f5bf3199eb17-cgu.058.rcgu.o): Unknown attribute kind (105) (Producer: 'LLVM22.1.2-rust-1.96.0-stable' Reader: 'LLVM 21.1.8')
+
+llvm-nm: error: /tmp/xiao-b6c-darwin-product/aarch64-apple-darwin/release/libxiao_runtime.a(compiler_builtins-a3b0c64e605d713b.compiler_builtins.8d60f5bf3199eb17-cgu.061.rcgu.o): Unknown attribute kind (105) (Producer: 'LLVM22.1.2-rust-1.96.0-stable' Reader: 'LLVM 21.1.8')
+
+llvm-nm: error: /tmp/xiao-b6c-darwin-product/aarch64-apple-darwin/release/libxiao_runtime.a(compiler_builtins-a3b0c64e605d713b.compiler_builtins.8d60f5bf3199eb17-cgu.083.rcgu.o): Unknown attribute kind (105) (Producer: 'LLVM22.1.2-rust-1.96.0-stable' Reader: 'LLVM 21.1.8')
+
+llvm-nm: error: /tmp/xiao-b6c-darwin-product/aarch64-apple-darwin/release/libxiao_runtime.a(compiler_builtins-a3b0c64e605d713b.compiler_builtins.8d60f5bf3199eb17-cgu.084.rcgu.o): Unknown attribute kind (105) (Producer: 'LLVM22.1.2-rust-1.96.0-stable' Reader: 'LLVM 21.1.8')
+
+llvm-nm: error: /tmp/xiao-b6c-darwin-product/aarch64-apple-darwin/release/libxiao_runtime.a(compiler_builtins-a3b0c64e605d713b.compiler_builtins.8d60f5bf3199eb17-cgu.170.rcgu.o): Unknown attribute kind (105) (Producer: 'LLVM22.1.2-rust-1.96.0-stable' Reader: 'LLVM 21.1.8')
+
+llvm-nm: error: /tmp/xiao-b6c-darwin-product/aarch64-apple-darwin/release/libxiao_runtime.a(compiler_builtins-a3b0c64e605d713b.compiler_builtins.8d60f5bf3199eb17-cgu.181.rcgu.o): Unknown attribute kind (105) (Producer: 'LLVM22.1.2-rust-1.96.0-stable' Reader: 'LLVM 21.1.8')
+
+llvm-nm: error: /tmp/xiao-b6c-darwin-product/aarch64-apple-darwin/release/libxiao_runtime.a(compiler_builtins-a3b0c64e605d713b.compiler_builtins.8d60f5bf3199eb17-cgu.194.rcgu.o): Unknown attribute kind (105) (Producer: 'LLVM22.1.2-rust-1.96.0-stable' Reader: 'LLVM 21.1.8')
+
+/tmp/xiao-b6c-darwin-product/aarch64-apple-darwin/release/libxiao_runtime.a[compiler_builtins-a3b0c64e605d713b.compiler_builtins.8d60f5bf3199eb17-cgu.227.rcgu.o]: no symbols
+/tmp/xiao-b6c-darwin-product/aarch64-apple-darwin/release/libxiao_runtime.a[compiler_builtins-a3b0c64e605d713b.compiler_builtins.8d60f5bf3199eb17-cgu.228.rcgu.o]: no symbols
+/tmp/xiao-b6c-darwin-product/aarch64-apple-darwin/release/libxiao_runtime.a[compiler_builtins-a3b0c64e605d713b.compiler_builtins.8d60f5bf3199eb17-cgu.230.rcgu.o]: no symbols

@@ -666,7 +666,8 @@ fn direct_children(
         | Type::JsonValue
         | Type::Decimal
         | Type::Fraction
-        | Type::RandomState => {}
+        | Type::RandomState
+        | Type::RegexProgram => {}
     }
     children
 }

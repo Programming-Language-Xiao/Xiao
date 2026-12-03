@@ -7,7 +7,15 @@ pub(crate) fn value_slot_component(symbol: &str) -> Option<&str> {
     let (component, _) = symbol.strip_prefix("xiao_runtime_")?.split_once('_')?;
     (matches!(
         component,
-        "json" | "toml" | "decimal" | "fractions" | "statistics" | "random"
+        "json"
+            | "toml"
+            | "decimal"
+            | "fractions"
+            | "statistics"
+            | "random"
+            | "regex"
+            | "compression"
+            | "fmt"
     ) && symbol != "xiao_runtime_random_seed")
         .then_some(component)
 }

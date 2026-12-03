@@ -98,6 +98,7 @@ fn type_uses_runtime(ty: &IrType) -> bool {
         | IrType::Decimal
         | IrType::Fraction
         | IrType::RandomState
+        | IrType::RegexProgram
         | IrType::Variable { .. } => true,
         IrType::Function {
             parameters,

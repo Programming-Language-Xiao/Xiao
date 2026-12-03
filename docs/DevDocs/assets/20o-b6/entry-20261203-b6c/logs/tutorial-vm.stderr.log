@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "D:\project\Xiao\Xiao\target\b6c\tutorial-vm.py", line 37, in <module>
+    assert result["exit_code"] == 0, result
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'type': 'result', 'request_id': 'regex-std', 'operation': 'run', 'exit_code': 1, 'exit_name': 'source_rejected', 'diagnostics': [{'code': 'X05-MODULE-002', 'message_id': 'x05.module.invalid_file_name', 'severity': 'error', 'span': None, 'params': {'path': {'type': 'text', 'value': '\\\\?\\D:\\project\\Xiao\\Xiao\\target\\b6c\\tutorial-vm\\regex-std.xiao'}}, 'message': '文件不能映射为模块名称: regex-std.xiao'}, {'code': 'X06-LIFETIME-005', 'message_id': 'x06.lifetime.dynamic_check', 'severity': 'warning', 'span': {'start': 529, 'end': 536}, 'params': {'reason': {'type': 'text', 'value': '值的具体类型需要运行时检查'}, 'value': {'type': 'text', 'value': '29'}}, 'message': '值 29 的生命周期需要运行时检查：值的具体类型需要运行时检查'}], 'report': None, 'events': [], 'metrics': None, 'value': None, 'artifact': None}

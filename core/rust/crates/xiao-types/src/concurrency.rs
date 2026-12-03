@@ -103,7 +103,8 @@ pub fn concurrency_capabilities(ty: &Type) -> ConcurrencyCapabilities {
         | Type::JsonValue
         | Type::Decimal
         | Type::Fraction
-        | Type::RandomState => ConcurrencyCapabilities::rejected(),
+        | Type::RandomState
+        | Type::RegexProgram => ConcurrencyCapabilities::rejected(),
     }
 }
 

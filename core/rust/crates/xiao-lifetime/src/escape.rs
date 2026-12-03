@@ -1281,6 +1281,7 @@ impl<'source> EscapeAnalyzer<'source> {
                             xiao_syntax::FunctionTypeAnnotation::Decimal => Type::Decimal,
                             xiao_syntax::FunctionTypeAnnotation::Fraction => Type::Fraction,
                             xiao_syntax::FunctionTypeAnnotation::RandomState => Type::RandomState,
+                            xiao_syntax::FunctionTypeAnnotation::RegexProgram => Type::RegexProgram,
                             xiao_syntax::FunctionTypeAnnotation::Set(_)
                             | xiao_syntax::FunctionTypeAnnotation::Array(_)
                             | xiao_syntax::FunctionTypeAnnotation::Dict(_)
@@ -2045,6 +2046,7 @@ impl<'source> EscapeAnalyzer<'source> {
             DeclaredType::Decimal => Some(Type::Decimal),
             DeclaredType::Fraction => Some(Type::Fraction),
             DeclaredType::RandomState => Some(Type::RandomState),
+            DeclaredType::RegexProgram => Some(Type::RegexProgram),
             DeclaredType::Set(annotation) => {
                 let members = annotation
                     .members
@@ -2082,6 +2084,7 @@ fn annotation_type(annotation: &xiao_syntax::FunctionTypeAnnotation) -> Type {
         xiao_syntax::FunctionTypeAnnotation::Decimal => Type::Decimal,
         xiao_syntax::FunctionTypeAnnotation::Fraction => Type::Fraction,
         xiao_syntax::FunctionTypeAnnotation::RandomState => Type::RandomState,
+        xiao_syntax::FunctionTypeAnnotation::RegexProgram => Type::RegexProgram,
         xiao_syntax::FunctionTypeAnnotation::Set(_) => Type::Dynamic,
         xiao_syntax::FunctionTypeAnnotation::Array(element) => {
             Type::array(annotation_type(element))
@@ -2132,7 +2135,13 @@ pub(crate) fn storage_for_type(ty: Option<&Type>) -> StorageClass {
         | Some(Type::Set(_))
         | Some(Type::Table(_))
         | Some(Type::Resource(_))
-        | Some(Type::JsonValue | Type::Decimal | Type::Fraction | Type::RandomState)
+        | Some(
+            Type::JsonValue
+            | Type::Decimal
+            | Type::Fraction
+            | Type::RandomState
+            | Type::RegexProgram,
+        )
         | Some(
             Type::Thread(_)
             | Type::Task(_)

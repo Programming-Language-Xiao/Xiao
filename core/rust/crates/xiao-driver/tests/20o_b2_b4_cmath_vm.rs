@@ -138,8 +138,8 @@ fn all_direct_primitives_execute_in_source_and_production_xiaoc() {
     let result = xiao_vm::run_xiaoc_production(&bytes, Default::default(), 4096, None).unwrap();
     assert!(result.result.is_success(), "{result:?}");
     assert_eq!(output(&result.events), golden);
-    assert_eq!(xiao_runtime_abi::ABI_MINOR_VERSION, 22);
-    assert_eq!(xiao_codegen_llvm::CODEGEN_VERSION, 30);
+    assert_eq!(xiao_runtime_abi::ABI_MINOR_VERSION, 23);
+    assert_eq!(xiao_codegen_llvm::CODEGEN_VERSION, 31);
     println!("B4-2B-VM primitives=15 source=O0,O3 xiaoc=production result=passed");
 }
 
@@ -249,7 +249,7 @@ fn vm_rejects_invalid_shapes_types_and_unknown_ids() {
         for mutation in 0..6 {
             let mut program = base.clone();
             let unknown =
-                (mutation == 5).then(|| program.signatures.intern(CallSig::intrinsic(126)));
+                (mutation == 5).then(|| program.signatures.intern(CallSig::intrinsic(138)));
             let mut changed = false;
             for instruction in program.functions[0]
                 .blocks
@@ -305,7 +305,7 @@ fn vm_rejects_invalid_shapes_types_and_unknown_ids() {
         }
     }
     println!(
-        "B4-2B-VM-NEGATIVE ids=15 dynamic_types=8 shape=checked unknown=126-rejected result=passed"
+        "B4-2B-VM-NEGATIVE ids=15 dynamic_types=8 shape=checked unknown=138-rejected result=passed"
     );
 }
 

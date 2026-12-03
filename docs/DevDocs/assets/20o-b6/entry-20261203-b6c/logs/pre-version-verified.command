@@ -1,0 +1,1 @@
+python -X utf8 docs/DevDocs/assets/20o-b6/entry-20261203-b6c/replay-matrix.py pre --baseline target/b6c/baseline-build/release/xiao-core.exe --candidate target/b6c/xiao-core-pre.exe --baseline-stdlib target/b6c/baseline-source/stdlib --output target/b6c/pre-version-verified

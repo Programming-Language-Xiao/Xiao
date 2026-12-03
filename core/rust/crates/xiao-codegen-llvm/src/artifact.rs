@@ -1444,8 +1444,8 @@ fn runtime_link_dependencies(symbol: &str) -> &'static [&'static str] {
         return &["xiao_runtime_release"];
     }
     if value_slot_component(symbol).is_some() {
-        // 数据与数值类型都用弱引用存储大对象并链接 weak 释放；字节解析入口在
-        // 发布库中只走强释放，实测不携带 weak 符号。
+        // 借读值槽共享取消后回收和写入路径，发布库保留弱值释放入口。
+        // JSON/TOML 的字节解析直接走强槽写入，只链接强释放。
         return if symbol == "xiao_runtime_json_parse_bytes"
             || symbol == "xiao_runtime_toml_parse_bytes"
         {

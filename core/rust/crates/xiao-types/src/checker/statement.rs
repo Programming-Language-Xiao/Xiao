@@ -570,6 +570,7 @@ impl<'source> TypeChecker<'source> {
             | DeclaredType::Decimal
             | DeclaredType::Fraction
             | DeclaredType::RandomState
+            | DeclaredType::RegexProgram
             | DeclaredType::Thread(_)
             | DeclaredType::Task(_)
             | DeclaredType::Runtime
@@ -749,7 +750,8 @@ impl<'source> TypeChecker<'source> {
                 DeclaredType::JsonValue
                 | DeclaredType::Decimal
                 | DeclaredType::Fraction
-                | DeclaredType::RandomState,
+                | DeclaredType::RandomState
+                | DeclaredType::RegexProgram,
             )
             | Some(DeclaredType::Set(_))
             | Some(DeclaredType::Thread(_))
@@ -818,6 +820,7 @@ impl<'source> TypeChecker<'source> {
                 DeclaredType::Decimal => Type::Decimal,
                 DeclaredType::Fraction => Type::Fraction,
                 DeclaredType::RandomState => Type::RandomState,
+                DeclaredType::RegexProgram => Type::RegexProgram,
                 DeclaredType::Thread(_)
                 | DeclaredType::Task(_)
                 | DeclaredType::Runtime
@@ -929,6 +932,7 @@ fn declared_type_to_type(declared: &DeclaredType) -> Type {
         DeclaredType::Decimal => Type::Decimal,
         DeclaredType::Fraction => Type::Fraction,
         DeclaredType::RandomState => Type::RandomState,
+        DeclaredType::RegexProgram => Type::RegexProgram,
         DeclaredType::Set(annotation) => Type::Set(crate::SetType::heterogeneous(
             annotation
                 .members
@@ -961,6 +965,7 @@ fn annotation_to_type(annotation: &FunctionTypeAnnotation) -> Type {
         FunctionTypeAnnotation::Decimal => Type::Decimal,
         FunctionTypeAnnotation::Fraction => Type::Fraction,
         FunctionTypeAnnotation::RandomState => Type::RandomState,
+        FunctionTypeAnnotation::RegexProgram => Type::RegexProgram,
         FunctionTypeAnnotation::Set(_) => Type::set(Type::Dynamic),
         FunctionTypeAnnotation::Array(element) => Type::array(annotation_to_type(element)),
         FunctionTypeAnnotation::Dict(annotation) => {

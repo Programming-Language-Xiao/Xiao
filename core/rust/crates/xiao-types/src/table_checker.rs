@@ -1352,6 +1352,7 @@ fn declared_type_to_type(declared: &DeclaredType, _context: &mut super::TypeCont
         DeclaredType::Decimal => Type::Decimal,
         DeclaredType::Fraction => Type::Fraction,
         DeclaredType::RandomState => Type::RandomState,
+        DeclaredType::RegexProgram => Type::RegexProgram,
         DeclaredType::Set(annotation) => {
             let members = annotation
                 .members
@@ -1385,6 +1386,7 @@ fn annotation_type(annotation: &FunctionTypeAnnotation) -> Type {
         FunctionTypeAnnotation::Decimal => Type::Decimal,
         FunctionTypeAnnotation::Fraction => Type::Fraction,
         FunctionTypeAnnotation::RandomState => Type::RandomState,
+        FunctionTypeAnnotation::RegexProgram => Type::RegexProgram,
         FunctionTypeAnnotation::Set(_) => Type::set(Type::Dynamic),
         FunctionTypeAnnotation::Array(element) => {
             Type::Array(ArrayType::homogeneous(annotation_type(element)))

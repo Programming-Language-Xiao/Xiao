@@ -30,6 +30,7 @@ pub(super) fn method_type(ty: &IrType) -> Result<u32> {
         IrType::Decimal => XiaoValueTag::Decimal,
         IrType::Fraction => XiaoValueTag::Fraction,
         IrType::RandomState => XiaoValueTag::RandomState,
+        IrType::RegexProgram => XiaoValueTag::RegexProgram,
         IrType::Dynamic | IrType::Variable { .. } => return Ok(TABLE_METHOD_DYNAMIC_TYPE),
         IrType::Scalar { name } => match name.as_str() {
             "bool" => XiaoValueTag::Bool,

@@ -51,7 +51,7 @@ fn main() {
             assert_eq!(row.kind, "log");
             assert_eq!(row.status, "active");
         }
-        if (64..=125).contains(&row.id) && row.id != 100 {
+        if (64..=137).contains(&row.id) && row.id != 100 {
             assert_eq!(row.kind, "data");
             assert_eq!(row.status, "active");
         }
@@ -77,6 +77,9 @@ fn main() {
                         105..=116 => "fractions",
                         117..=120 => "statistics",
                         121..=125 => "random",
+                        126..=130 => "regex",
+                        131..=134 => "compression",
+                        135..=137 => "fmt",
                         _ => panic!("值槽 intrinsic 编号超出已分配范围"),
                     };
                     assert_eq!(
@@ -489,7 +492,7 @@ fn main() {
     }
     assert!(ids.contains(&63), "缺少日志 intrinsic 63");
     assert!(
-        (64..=125).all(|id| ids.contains(&id)),
+        (64..=137).all(|id| ids.contains(&id)),
         "数据 intrinsic 编号缺失"
     );
     assert!(

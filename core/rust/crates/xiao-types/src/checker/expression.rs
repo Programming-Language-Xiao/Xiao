@@ -38,10 +38,12 @@ fn host_intrinsic_type(value: ValueType) -> Type {
         ValueType::Lfloat => Type::scalar(ScalarType::Lfloat),
         ValueType::Float => Type::scalar(ScalarType::Float),
         ValueType::FloatArray => Type::array(Type::scalar(ScalarType::Float)),
+        ValueType::IntArray => Type::array(Type::scalar(ScalarType::Int)),
         ValueType::JsonValue => Type::JsonValue,
         ValueType::Decimal => Type::Decimal,
         ValueType::Fraction => Type::Fraction,
         ValueType::RandomState => Type::RandomState,
+        ValueType::RegexProgram => Type::RegexProgram,
         _ => unreachable!("固定的宿主库类型"),
     }
 }

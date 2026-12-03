@@ -1,0 +1,7 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.30s
+     Running tests\20o_b1_probe.rs (core\rust\target\debug\deps\20o_b1_probe-925c82ada20aea53.exe)
+
+thread 'b1_capabilities_match_native_golden_outputs' (71432) panicked at crates\xiao-driver\tests\20o_b1_probe.rs:671:45:
+需要 XIAO_TARGET_TRIPLE: NotPresent
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+error: test failed, to rerun pass `-p xiao-driver --test 20o_b1_probe`

@@ -142,6 +142,10 @@ pub enum ValueType {
     RandomState,
     /// 一维 binary64 数组。
     FloatArray,
+    /// 一维整数数组。
+    IntArray,
+    /// Runtime 线程内的不可变正则程序。
+    RegexProgram,
     /// 由各数据操作声明的多个必填参数。
     DataParameters,
     Error,
@@ -994,7 +998,7 @@ mod tests {
         active.sort_unstable();
         assert_eq!(
             active,
-            (1..=125).filter(|&id| id != 100).collect::<Vec<_>>()
+            (1..=137).filter(|&id| id != 100).collect::<Vec<_>>()
         );
         for (index, &(name, vm, abi)) in CMATH_DECLARATIONS.iter().enumerate() {
             let id = IntrinsicId::new(34 + index as u32).unwrap();

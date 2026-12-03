@@ -224,7 +224,8 @@ fn resolve_segment(
         | Type::JsonValue
         | Type::Decimal
         | Type::Fraction
-        | Type::RandomState => Err(PathResolutionError {
+        | Type::RandomState
+        | Type::RegexProgram => Err(PathResolutionError {
             segment,
             kind: PathResolutionErrorKind::WrongSegment,
         }),

@@ -93,6 +93,21 @@ pub fn compile<C>(
 }
 
 impl RegexProgram {
+    /// 接收经 ABI 核对标签和归属的强句柄。
+    pub(crate) fn from_strong_handle(handle: StrongHandle) -> Self {
+        Self(handle)
+    }
+
+    /// 将独立拥有的强引用转入 ABI 值槽。
+    pub(crate) fn into_strong_handle(self) -> StrongHandle {
+        self.0
+    }
+
+    /// 比较 Runtime 对象身份，用于内部保留与释放的验证。
+    pub(crate) fn same_object(&self, other: &Self) -> bool {
+        self.0.same_object(&other.0)
+    }
+
     /// 返回首次命中的零基 Unicode 标量半开区间。未命中时返回空数组。
     pub fn find<C>(
         &self,

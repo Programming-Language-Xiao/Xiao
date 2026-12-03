@@ -3,17 +3,26 @@
 use xiao_intrinsics::DataOperation;
 
 use crate::numeric_values::{decimal::DecimalValue, fractions::FractionValue, random, statistics};
-use crate::{RuntimeError, RuntimeValue, StringHandle, json_value as data};
+use crate::{
+    RuntimeError, RuntimeValue, StringHandle, compression, fmt, json_value as data, regex,
+};
+
+/// 官方值槽调用的 Runtime 错误、内部故障或中断。
+pub use crate::operation_control::ExecutionFailure as Failure;
+
+/// 保留调用方运行控制结果的值槽调用返回值。
+pub type Result<T, C> = std::result::Result<T, Failure<C>>;
 
 /// 以源码签名核对借用参数，调用同一份配额、形状及安全点实现。
 pub fn execute<C>(
     operation: DataOperation,
     arguments: &[&RuntimeValue],
     mut checkpoint: impl FnMut() -> std::result::Result<(), C>,
-) -> data::Result<RuntimeValue, C> {
+) -> Result<RuntimeValue, C> {
     use DataOperation::*;
     use RuntimeValue::{
-        Bool, Decimal, Float, Fraction, Int, JsonValue, Lfloat, Lint, RandomState, Str,
+        Array, Bool, Decimal, Float, Fraction, Int, JsonValue, Lfloat, Lint, RandomState,
+        RegexProgram, Str,
     };
 
     let result = match (operation, arguments) {
@@ -88,7 +97,7 @@ pub fn execute<C>(
         (DecimalFromLfloat, [value @ Lfloat(_)]) => {
             return Ok(Decimal(DecimalValue::from_lfloat(value, checkpoint)?));
         }
-        (DecimalToLfloat, [Decimal(value)]) => return value.to_lfloat(checkpoint),
+        (DecimalToLfloat, [Decimal(value)]) => return Ok(value.to_lfloat(checkpoint)?),
         (DecimalFormat, [Decimal(value)]) => {
             return string(value.format(&mut checkpoint)?, checkpoint);
         }
@@ -122,7 +131,7 @@ pub fn execute<C>(
         (DecimalEqual, [Decimal(left), Decimal(right)]) => {
             return Ok(Bool(left.equal(right, checkpoint)?));
         }
-        (DecimalHash, [Decimal(value)]) => return value.hash(checkpoint),
+        (DecimalHash, [Decimal(value)]) => return Ok(value.hash(checkpoint)?),
         (FractionsMake, [numerator @ Lint(_), denominator @ Lint(_)]) => {
             return Ok(Fraction(FractionValue::make(
                 numerator,
@@ -130,8 +139,8 @@ pub fn execute<C>(
                 checkpoint,
             )?));
         }
-        (FractionsNumerator, [Fraction(value)]) => return value.numerator(checkpoint),
-        (FractionsDenominator, [Fraction(value)]) => return value.denominator(checkpoint),
+        (FractionsNumerator, [Fraction(value)]) => return Ok(value.numerator(checkpoint)?),
+        (FractionsDenominator, [Fraction(value)]) => return Ok(value.denominator(checkpoint)?),
         (FractionsFormat, [Fraction(value)]) => {
             return string(value.format(&mut checkpoint)?, checkpoint);
         }
@@ -174,8 +183,48 @@ pub fn execute<C>(
             return Ok(RandomState(random::seed(value, checkpoint)?));
         }
         (RandomNext, [RandomState(state)]) => return Ok(RandomState(state.next(checkpoint)?)),
-        (RandomUint64, [RandomState(state)]) => return state.uint64(checkpoint),
+        (RandomUint64, [RandomState(state)]) => return Ok(state.uint64(checkpoint)?),
         (RandomUnitFloat, [RandomState(state)]) => return Ok(Float(state.unit_float(checkpoint)?)),
+        (RegexCompile, [Str(pattern)]) => {
+            return Ok(RegexProgram(regex::compile(pattern, checkpoint)?));
+        }
+        (RegexFind, [RegexProgram(program), Str(text)]) => {
+            return Ok(Array(program.find(text, checkpoint)?));
+        }
+        (RegexIsFullMatch, [RegexProgram(program), Str(text)]) => {
+            return Ok(Bool(program.is_full_match(text, checkpoint)?));
+        }
+        (RegexCaptures, [RegexProgram(program), Str(text)]) => {
+            return Ok(Array(program.captures(text, checkpoint)?));
+        }
+        (RegexReplaceAll, [RegexProgram(program), Str(text), Str(replacement)]) => {
+            return Ok(Str(program.replace_all(text, replacement, checkpoint)?));
+        }
+        (CompressionGzipCompress, [Array(bytes), Int(level)]) => {
+            return Ok(Array(compression::gzip_compress(
+                bytes, *level, checkpoint,
+            )?));
+        }
+        (CompressionGzipDecompress, [Array(bytes)]) => {
+            return Ok(Array(compression::gzip_decompress(bytes, checkpoint)?));
+        }
+        (CompressionZlibCompress, [Array(bytes), Int(level)]) => {
+            return Ok(Array(compression::zlib_compress(
+                bytes, *level, checkpoint,
+            )?));
+        }
+        (CompressionZlibDecompress, [Array(bytes)]) => {
+            return Ok(Array(compression::zlib_decompress(bytes, checkpoint)?));
+        }
+        (FmtFormatText, [Str(template), Str(value)]) => {
+            return Ok(Str(fmt::format_text(template, value, checkpoint)?));
+        }
+        (FmtFormatInteger, [Str(template), Int(value)]) => {
+            return Ok(Str(fmt::format_integer(template, *value, checkpoint)?));
+        }
+        (FmtFormatFloat, [Str(template), Float(value)]) => {
+            return Ok(Str(fmt::format_float(template, *value, checkpoint)?));
+        }
         _ => {
             let expected = operation
                 .parameters()
@@ -197,9 +246,9 @@ pub fn execute<C>(
 /// 在最后一次安全点之后交付已分配的 Runtime 字符串。
 fn string<C>(
     text: impl Into<String>,
-    mut checkpoint: impl FnMut() -> Result<(), C>,
-) -> data::Result<RuntimeValue, C> {
+    mut checkpoint: impl FnMut() -> std::result::Result<(), C>,
+) -> Result<RuntimeValue, C> {
     let string = StringHandle::new(text)?;
-    checkpoint().map_err(data::Failure::Interrupted)?;
+    checkpoint().map_err(Failure::Interrupted)?;
     Ok(RuntimeValue::Str(string))
 }

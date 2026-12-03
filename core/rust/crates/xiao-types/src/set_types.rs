@@ -334,7 +334,8 @@ pub fn hashability(ty: &Type) -> Hashability {
         | Type::JsonValue
         | Type::Decimal
         | Type::Fraction
-        | Type::RandomState => Hashability::Unhashable,
+        | Type::RandomState
+        | Type::RegexProgram => Hashability::Unhashable,
     }
 }
 

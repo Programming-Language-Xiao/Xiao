@@ -11,7 +11,10 @@ mod frame;
 mod tests;
 
 use crate::operation_control::{self, CheckpointResult, Control};
-use crate::{ALLOCATION_CODE, ArrayHandle, FatalError, RuntimeError, RuntimeErrorKind};
+use crate::{ALLOCATION_CODE, ArrayHandle, RuntimeError, RuntimeErrorKind};
+
+/// 压缩操作的可恢复错误、内部故障或调用方中断。
+pub use operation_control::ExecutionFailure as Failure;
 
 use frame::Format;
 
@@ -22,36 +25,8 @@ const MAX_FRAME: usize = 1_114_112;
 /// 后端每次调用的输入或输出字节上限。
 const CHUNK: usize = operation_control::CHECKPOINT_BYTES;
 
-/// 压缩操作的可恢复错误、内部故障或调用方中断。
-#[derive(Debug)]
-pub enum Failure<C> {
-    /// 可由语言捕获的值或资源错误。
-    Runtime(RuntimeError),
-    /// 后端故障，沿已有 Runtime 致命错误通道传播。
-    Fatal(FatalError),
-    /// 调用方的运行控制结果。
-    Interrupted(C),
-}
-
 /// 压缩操作的结果，保留调用方提供的中断类型。
 pub type Result<T, C> = std::result::Result<T, Failure<C>>;
-
-impl<C> From<operation_control::Failure<C>> for Failure<C> {
-    /// 保留共享安全点的原始中断或 Runtime 错误。
-    fn from(failure: operation_control::Failure<C>) -> Self {
-        match failure {
-            operation_control::Failure::Runtime(error) => Self::Runtime(error),
-            operation_control::Failure::Interrupted(reason) => Self::Interrupted(reason),
-        }
-    }
-}
-
-impl<C> From<RuntimeError> for Failure<C> {
-    /// 将共享数组或分配错误转发到可恢复通道。
-    fn from(error: RuntimeError) -> Self {
-        Self::Runtime(error)
-    }
-}
 
 /// 以指定级别压缩字节数组，返回独立拥有的单成员 gzip 帧。
 pub fn gzip_compress<C>(

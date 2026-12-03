@@ -606,6 +606,8 @@ pub enum RuntimeValue {
     Fraction(crate::numeric_values::fractions::FractionValue),
     /// 线程局部 random_state 强句柄。
     RandomState(crate::numeric_values::random::RandomState),
+    /// 线程局部 regex_program 强句柄。
+    RegexProgram(crate::regex::RegexProgram),
     /// 空值。
     None,
 }
@@ -655,6 +657,7 @@ impl PartialEq for RuntimeValue {
             (Self::Decimal(left), Self::Decimal(right)) => left.same_object(right),
             (Self::Fraction(left), Self::Fraction(right)) => left.same_object(right),
             (Self::RandomState(left), Self::RandomState(right)) => left.same_object(right),
+            (Self::RegexProgram(left), Self::RegexProgram(right)) => left.same_object(right),
             (Self::None, Self::None) => true,
             _ => false,
         }
@@ -705,6 +708,7 @@ impl std::hash::Hash for RuntimeValue {
             | Self::Decimal(_)
             | Self::Fraction(_)
             | Self::RandomState(_)
+            | Self::RegexProgram(_)
             | Self::Concurrency(_)
             | Self::None => {}
         }
@@ -716,7 +720,11 @@ impl RuntimeValue {
     pub(crate) const fn is_thread_local_data(&self) -> bool {
         matches!(
             self,
-            Self::JsonValue(_) | Self::Decimal(_) | Self::Fraction(_) | Self::RandomState(_)
+            Self::JsonValue(_)
+                | Self::Decimal(_)
+                | Self::Fraction(_)
+                | Self::RandomState(_)
+                | Self::RegexProgram(_)
         )
     }
 
@@ -750,7 +758,11 @@ impl RuntimeValue {
             }
             Self::Error(_) => "error".to_owned(),
             Self::Concurrency(handle) => handle.type_name().to_owned(),
-            Self::JsonValue(_) | Self::Decimal(_) | Self::Fraction(_) | Self::RandomState(_) => {
+            Self::JsonValue(_)
+            | Self::Decimal(_)
+            | Self::Fraction(_)
+            | Self::RandomState(_)
+            | Self::RegexProgram(_) => {
                 return Err(RuntimeError::type_mismatch("可显示值", self.type_name()));
             }
             Self::Table(_)
@@ -791,6 +803,7 @@ impl RuntimeValue {
             | Self::Decimal(_)
             | Self::Fraction(_)
             | Self::RandomState(_)
+            | Self::RegexProgram(_)
             | Self::None => return None,
         })
     }
@@ -806,6 +819,7 @@ impl RuntimeValue {
             Self::Decimal(_) => "decimal".to_owned(),
             Self::Fraction(_) => "fraction".to_owned(),
             Self::RandomState(_) => "random_state".to_owned(),
+            Self::RegexProgram(_) => "regex_program".to_owned(),
             Self::Module(_) => "module".to_owned(),
             Self::ModuleFunction(_, _) => "function".to_owned(),
             Self::Concurrency(handle) => handle.type_name().to_owned(),

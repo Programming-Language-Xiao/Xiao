@@ -68,7 +68,8 @@ pub fn direct_selection_children(root: &Type) -> Option<Vec<(ContainerPathSegmen
         | Type::JsonValue
         | Type::Decimal
         | Type::Fraction
-        | Type::RandomState => None,
+        | Type::RandomState
+        | Type::RegexProgram => None,
     }
 }
 

@@ -123,3 +123,12 @@ def format_int(int value, int radix) -> str
     if negative
         return "-" + result
     return result
+
+def format_text(str template, str value) -> str
+    return fmt_format_text(template, value)
+
+def format_integer(str template, int value) -> str
+    return fmt_format_integer(template, value)
+
+def format_float(str template, float value) -> str
+    return fmt_format_float(template, value)

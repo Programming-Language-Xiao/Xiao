@@ -493,6 +493,8 @@ pub enum DeclaredType {
     Fraction,
     /// 同一 Runtime 线程持有的显式随机状态。
     RandomState,
+    /// 同一 Runtime 线程持有的不可变正则程序。
+    RegexProgram,
     /// 并发线程句柄 `thread<T>`。
     Thread(Box<FunctionTypeAnnotation>),
     /// 并发任务句柄 `task<T>`。
@@ -520,7 +522,8 @@ impl DeclaredType {
             | Self::JsonValue
             | Self::Decimal
             | Self::Fraction
-            | Self::RandomState => None,
+            | Self::RandomState
+            | Self::RegexProgram => None,
             Self::Thread(_)
             | Self::Task(_)
             | Self::Runtime
@@ -541,7 +544,8 @@ impl DeclaredType {
             | Self::JsonValue
             | Self::Decimal
             | Self::Fraction
-            | Self::RandomState => None,
+            | Self::RandomState
+            | Self::RegexProgram => None,
             Self::Thread(_)
             | Self::Task(_)
             | Self::Runtime
@@ -609,6 +613,8 @@ pub enum FunctionTypeAnnotation {
     Fraction,
     /// 同一 Runtime 线程持有的显式随机状态。
     RandomState,
+    /// 同一 Runtime 线程持有的不可变正则程序。
+    RegexProgram,
     /// `set<T>` 或 `set<T | U>` 集合类型。
     Set(SetTypeAnnotation),
     /// 一层数组类型注解 `[T]`。
@@ -641,6 +647,7 @@ impl FunctionTypeAnnotation {
             DeclaredType::Decimal => Self::Decimal,
             DeclaredType::Fraction => Self::Fraction,
             DeclaredType::RandomState => Self::RandomState,
+            DeclaredType::RegexProgram => Self::RegexProgram,
             _ => unreachable!("只接受线程局部值的类型"),
         }
     }
@@ -656,6 +663,7 @@ impl FunctionTypeAnnotation {
             Self::Decimal => "decimal".to_owned(),
             Self::Fraction => "fraction".to_owned(),
             Self::RandomState => "random_state".to_owned(),
+            Self::RegexProgram => "regex_program".to_owned(),
             Self::Set(annotation) => {
                 let members = annotation
                     .members
@@ -1163,6 +1171,7 @@ impl Statement {
                     | DeclaredType::Decimal
                     | DeclaredType::Fraction
                     | DeclaredType::RandomState
+                    | DeclaredType::RegexProgram
                     | DeclaredType::Thread(_)
                     | DeclaredType::Task(_)
                     | DeclaredType::Runtime

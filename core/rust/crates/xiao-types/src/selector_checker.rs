@@ -1324,7 +1324,8 @@ impl<'source> TypeChecker<'source> {
                 | Type::JsonValue
                 | Type::Decimal
                 | Type::Fraction
-                | Type::RandomState => {
+                | Type::RandomState
+                | Type::RegexProgram => {
                     self.path_kind_error(part, segment, diagnostic_span);
                     return None;
                 }
@@ -1757,7 +1758,8 @@ fn canonical_order_key(source: &Type, path: &SelectionPath) -> Option<Vec<usize>
             | Type::JsonValue
             | Type::Decimal
             | Type::Fraction
-            | Type::RandomState => return None,
+            | Type::RandomState
+            | Type::RegexProgram => return None,
         }
     }
     Some(order)

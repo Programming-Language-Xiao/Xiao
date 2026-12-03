@@ -222,6 +222,7 @@ impl<'a> Lowerer<'a> {
                     DeclaredType::Decimal => "decimal".to_owned(),
                     DeclaredType::Fraction => "fraction".to_owned(),
                     DeclaredType::RandomState => "random_state".to_owned(),
+                    DeclaredType::RegexProgram => "regex_program".to_owned(),
                     DeclaredType::Set(_) => "set".to_owned(),
                     DeclaredType::Thread(_) => "thread".to_owned(),
                     DeclaredType::Task(_) => "task".to_owned(),
@@ -785,6 +786,7 @@ pub fn lower_type(ty: &Type) -> IrType {
         Type::Decimal => IrType::Decimal,
         Type::Fraction => IrType::Fraction,
         Type::RandomState => IrType::RandomState,
+        Type::RegexProgram => IrType::RegexProgram,
         Type::Function {
             parameters,
             return_type,
@@ -970,6 +972,7 @@ fn lower_declared_type(declared: &DeclaredType) -> IrType {
         DeclaredType::Decimal => IrType::Decimal,
         DeclaredType::Fraction => IrType::Fraction,
         DeclaredType::RandomState => IrType::RandomState,
+        DeclaredType::RegexProgram => IrType::RegexProgram,
         DeclaredType::Resource(resource) => IrType::Resource {
             kind: resource.as_str().to_owned(),
         },
@@ -1108,6 +1111,7 @@ fn lower_function_annotation(annotation: &FunctionTypeAnnotation) -> IrType {
         FunctionTypeAnnotation::Decimal => IrType::Decimal,
         FunctionTypeAnnotation::Fraction => IrType::Fraction,
         FunctionTypeAnnotation::RandomState => IrType::RandomState,
+        FunctionTypeAnnotation::RegexProgram => IrType::RegexProgram,
         FunctionTypeAnnotation::Resource(resource) => IrType::Resource {
             kind: resource.as_str().to_owned(),
         },

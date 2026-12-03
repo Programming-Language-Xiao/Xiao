@@ -715,6 +715,7 @@ fn standard_module_function_signatures(
             FunctionTypeAnnotation::Decimal => Type::Decimal,
             FunctionTypeAnnotation::Fraction => Type::Fraction,
             FunctionTypeAnnotation::RandomState => Type::RandomState,
+            FunctionTypeAnnotation::RegexProgram => Type::RegexProgram,
             FunctionTypeAnnotation::None => Type::None,
             FunctionTypeAnnotation::Set(annotation) => Type::Set(SetType::heterogeneous(
                 annotation

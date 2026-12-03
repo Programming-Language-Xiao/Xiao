@@ -32,6 +32,7 @@
 
 - [`fs`](fs.md) 提供普通宿主模式下的路径操作，登记为 `planned`。[实施进度](../docs/DevDocs/20o-b3-3-fs-implementation-plan.md)
 - `std.log` 和 `stdlib.log` 共用规范身份 `stdlib.log`，提供 `write(str level, str message, str target) -> none`。VM 与原生运行共享运行级配额，按记录写入并刷新 stdout，登记为 `planned`。[标准库源码](log.xiao) · [实施进度](../docs/DevDocs/20o-b3-5-log-implementation-plan.md)
+- B6 的 Unicode 正则、整块压缩和单实参格式模板使用双导入，新增范围登记为 `planned`。 [正则](regex.md) · [压缩](compression.md) · [格式化](fmt.md) · [B6C 回执](../docs/DevDocs/assets/20o-b6/entry-20261203-b6c/README.md)
 
 `stdlib.xiao-standard-library` 的 registry 条目是工具链骨架登记，维持 `draft`；它不适用
 `verified` 状态。20C/20M 可交付模块登记在 `stdlib.xiao-standard-library-first-modules`；

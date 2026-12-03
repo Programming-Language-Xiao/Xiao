@@ -41,6 +41,8 @@ pub mod containers;
 pub mod errors;
 /// 由 VM 和 C ABI 共用的文件系统路径操作。
 pub mod filesystem;
+/// Unicode 标量宽度的文本、整数和定点浮点格式化。
+pub mod fmt;
 /// JSON 与 TOML 共用的不可变值，以及两种格式的 Rust 文本入口。
 pub mod json_value;
 /// 单次运行的日志配额与串行输出。

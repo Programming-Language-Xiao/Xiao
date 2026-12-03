@@ -958,6 +958,7 @@ impl<'source> Parser<'source> {
                 | FunctionTypeAnnotation::Decimal
                 | FunctionTypeAnnotation::Fraction
                 | FunctionTypeAnnotation::RandomState
+                | FunctionTypeAnnotation::RegexProgram
                 | FunctionTypeAnnotation::Dict(_)
                 | FunctionTypeAnnotation::Runtime
                 | FunctionTypeAnnotation::Pool
@@ -996,6 +997,7 @@ impl<'source> Parser<'source> {
                 | FunctionTypeAnnotation::Decimal
                 | FunctionTypeAnnotation::Fraction
                 | FunctionTypeAnnotation::RandomState
+                | FunctionTypeAnnotation::RegexProgram
                 | FunctionTypeAnnotation::Dict(_)
                 | FunctionTypeAnnotation::Runtime
                 | FunctionTypeAnnotation::Pool
@@ -1012,6 +1014,7 @@ impl<'source> Parser<'source> {
             | FunctionTypeAnnotation::Decimal
             | FunctionTypeAnnotation::Fraction
             | FunctionTypeAnnotation::RandomState
+            | FunctionTypeAnnotation::RegexProgram
             | FunctionTypeAnnotation::Runtime
             | FunctionTypeAnnotation::Pool => {}
             FunctionTypeAnnotation::Thread(element)

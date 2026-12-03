@@ -1,6 +1,6 @@
 //! 官方库的借读值槽与 JSON/TOML 字节入口。
 
-use super::{abi_env::entry_environment, abi_value_validation::validate_structure, *};
+use super::{abi_env::entry_environment, abi_value_validation::validate_structure_checked, *};
 use crate::{data_intrinsics, json_value};
 use xiao_intrinsics::{DataOperation, ValueType};
 
@@ -19,31 +19,34 @@ fn checkpoint(entry: Option<&abi_env::NativeEnvironment>) -> Result<(), i32> {
 fn data_status<T>(result: json_value::Result<T, i32>) -> Result<T, i32> {
     result.map_err(|failure| match failure {
         json_value::Failure::Interrupted(status) => status,
-        json_value::Failure::Runtime(error) => {
-            let status = status_from_error(&error);
-            if error.code() == "DATA_INVALID_UTF8" {
-                XiaoAbiStatus::InvalidUtf8.code()
-            } else {
-                status
-            }
-        }
+        json_value::Failure::Runtime(error) => runtime_status(&error),
     })
+}
+
+/// 保留字节解析专用的 UTF-8 状态。
+fn runtime_status(error: &RuntimeError) -> i32 {
+    let status = status_from_error(error);
+    if error.code() == "DATA_INVALID_UTF8" {
+        XiaoAbiStatus::InvalidUtf8.code()
+    } else {
+        status
+    }
 }
 
 /// 拒绝非法值槽，保持输出中已有的拥有值。
 fn invalid_slot(status: i32) -> i32 {
     if status != XiaoAbiStatus::RuntimeError.code() {
-        set_pending_runtime_error(RuntimeError::invalid_value("JSON/TOML 值槽无效"));
+        set_pending_runtime_error(RuntimeError::invalid_value("官方库值槽无效"));
     }
     status
 }
 
 /// 验证独立输出槽，调用者持有该槽内的旧值。
-unsafe fn validate_output(out: *mut XiaoValue) -> Result<(), i32> {
+unsafe fn validate_output(out: *mut XiaoValue, require_owner: bool) -> Result<(), i32> {
     if out.is_null() || !out.is_aligned() {
         return Err(invalid_slot(XiaoAbiStatus::Null.code()));
     }
-    unsafe { validate_structure(&*out, true) }.map_err(invalid_slot)
+    unsafe { validate_structure_checked(&*out, true, require_owner) }.map_err(invalid_slot)
 }
 
 /// 分派借读调用，成功时才用新拥有值覆盖输出。
@@ -53,7 +56,11 @@ unsafe fn execute<const N: usize>(
     out: *mut XiaoValue,
 ) -> i32 {
     let run = || {
-        let numeric = !matches!(operation.module(), "stdlib.json" | "stdlib.toml");
+        let check_publication = !matches!(operation.module(), "stdlib.json" | "stdlib.toml");
+        let native_tools = matches!(
+            operation.module(),
+            "stdlib.regex" | "stdlib.compression" | "stdlib.fmt"
+        );
         if inputs
             .iter()
             .any(|input| input.is_null() || !input.is_aligned())
@@ -66,24 +73,28 @@ unsafe fn execute<const N: usize>(
         {
             return Err(invalid_slot(XiaoAbiStatus::InvalidArgument.code()));
         }
-        unsafe { validate_output(out) }?;
+        unsafe { validate_output(out, native_tools) }?;
         let mut values = std::array::from_fn::<_, N, _>(|_| RuntimeValue::None);
         for ((slot, input), (_, parameter)) in
             values.iter_mut().zip(inputs).zip(operation.parameters())
         {
             let input = unsafe { &*input };
-            unsafe { validate_structure(input, false) }.map_err(invalid_slot)?;
+            unsafe { validate_structure_checked(input, false, native_tools) }
+                .map_err(invalid_slot)?;
             let (tag, name) = match parameter {
                 ValueType::Str => (XiaoValueTag::Str, "str"),
                 ValueType::Int => (XiaoValueTag::Int, "int"),
                 ValueType::Bool => (XiaoValueTag::Bool, "bool"),
+                ValueType::Float => (XiaoValueTag::Float, "float"),
                 ValueType::JsonValue => (XiaoValueTag::JsonValue, "json_value"),
                 ValueType::Lint => (XiaoValueTag::Lint, "lint"),
                 ValueType::Lfloat => (XiaoValueTag::Lfloat, "lfloat"),
                 ValueType::FloatArray => (XiaoValueTag::Array, "[float]"),
+                ValueType::IntArray => (XiaoValueTag::Array, "[int]"),
                 ValueType::Decimal => (XiaoValueTag::Decimal, "decimal"),
                 ValueType::Fraction => (XiaoValueTag::Fraction, "fraction"),
                 ValueType::RandomState => (XiaoValueTag::RandomState, "random_state"),
+                ValueType::RegexProgram => (XiaoValueTag::RegexProgram, "regex_program"),
                 _ => unreachable!("固定数据形参"),
             };
             if input.tag != tag {
@@ -95,12 +106,27 @@ unsafe fn execute<const N: usize>(
             *slot = unsafe { value_to_runtime(input) }.map_err(invalid_slot)?;
         }
         let entry = entry_environment();
-        let result = data_status(data_intrinsics::execute(
-            operation,
-            &values.each_ref(),
-            || checkpoint(entry.as_deref()),
-        ))?;
+        let result = data_intrinsics::execute(operation, &values.each_ref(), || {
+            checkpoint(entry.as_deref())
+        })
+        .map_err(|failure| match failure {
+            data_intrinsics::Failure::Interrupted(status) => status,
+            data_intrinsics::Failure::Runtime(error) => runtime_status(&error),
+            data_intrinsics::Failure::Fatal(error) => {
+                set_pending_error(PendingError::Fatal(error));
+                XiaoAbiStatus::Fatal.code()
+            }
+        })?;
         let mut owned = match result {
+            RuntimeValue::RegexProgram(value) => {
+                boxed_output(XiaoValueTag::RegexProgram, value.into_strong_handle())?
+            }
+            RuntimeValue::Array(value) if native_tools => {
+                boxed_output(XiaoValueTag::Array, value.into_strong_handle())?
+            }
+            RuntimeValue::Str(value) if native_tools => {
+                boxed_output(XiaoValueTag::Str, value.into_strong_handle())?
+            }
             RuntimeValue::JsonValue(value) => {
                 value_from_owned_handle(XiaoValueTag::JsonValue, value.into_strong_handle())
             }
@@ -115,7 +141,7 @@ unsafe fn execute<const N: usize>(
             }
             value => runtime_to_value(&value)?,
         };
-        if numeric && let Err(interrupted) = checkpoint(entry.as_deref()) {
+        if check_publication && let Err(interrupted) = checkpoint(entry.as_deref()) {
             release_value_slot(&mut owned);
             return Err(interrupted);
         }
@@ -124,13 +150,35 @@ unsafe fn execute<const N: usize>(
     guarded(run)
 }
 
+/// 为有界操作包装拥有的结果，分配失败时原输出槽仍由调用者持有。
+fn boxed_output(tag: XiaoValueTag, handle: StrongHandle) -> Result<XiaoValue, i32> {
+    let mut inners = Vec::new();
+    status(inners.try_reserve_exact(1).map_err(|_| {
+        RuntimeError::new(
+            XiaoErrorKind::Resource,
+            crate::ALLOCATION_CODE,
+            "runtime.allocation",
+            "无法分配值槽结果句柄",
+        )
+    }))?;
+    let object_tag = handle.type_tag();
+    inners.push(handle);
+    let mut slot = status(crate::memory::try_boxed_slot())?;
+    slot.write(abi_strong(object_tag, inners));
+    let handle = Box::into_raw(slot).cast();
+    Ok(XiaoValue {
+        tag,
+        payload: XiaoValuePayload { handle },
+    })
+}
+
 /// 防止内部 Rust panic 越过 C 边界。
 fn guarded(run: impl FnOnce() -> Result<(), i32>) -> i32 {
     match std::panic::catch_unwind(std::panic::AssertUnwindSafe(run)) {
         Ok(result) => result.map_or_else(|status| status, |()| XiaoAbiStatus::Ok.code()),
         Err(_) => {
             set_pending_error(PendingError::Fatal(FatalError::internal(
-                "JSON/TOML C ABI 内部故障",
+                "官方库 C ABI 内部故障",
             )));
             XiaoAbiStatus::Fatal.code()
         }
@@ -155,6 +203,18 @@ macro_rules! data_abi {
 }
 
 data_abi! {
+    xiao_runtime_regex_compile => RegexCompile(pattern);
+    xiao_runtime_regex_find => RegexFind(program, text);
+    xiao_runtime_regex_is_full_match => RegexIsFullMatch(program, text);
+    xiao_runtime_regex_captures => RegexCaptures(program, text);
+    xiao_runtime_regex_replace_all => RegexReplaceAll(program, text, replacement);
+    xiao_runtime_compression_gzip_compress => CompressionGzipCompress(bytes, level);
+    xiao_runtime_compression_gzip_decompress => CompressionGzipDecompress(bytes);
+    xiao_runtime_compression_zlib_compress => CompressionZlibCompress(bytes, level);
+    xiao_runtime_compression_zlib_decompress => CompressionZlibDecompress(bytes);
+    xiao_runtime_fmt_format_text => FmtFormatText(template, value);
+    xiao_runtime_fmt_format_integer => FmtFormatInteger(template, value);
+    xiao_runtime_fmt_format_float => FmtFormatFloat(template, value);
     xiao_runtime_json_parse => JsonParse(text);
     xiao_runtime_json_stringify => JsonStringify(value);
     xiao_runtime_json_new_null => JsonNewNull();
@@ -234,7 +294,7 @@ unsafe fn parse_bytes(input: *const u8, len: usize, out: *mut XiaoValue, toml: b
                 return Err(invalid_slot(XiaoAbiStatus::InvalidArgument.code()));
             }
         }
-        unsafe { validate_output(out) }?;
+        unsafe { validate_output(out, false) }?;
         let text = if len == 0 {
             &[]
         } else {

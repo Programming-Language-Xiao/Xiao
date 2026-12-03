@@ -69,6 +69,8 @@ pub enum Type {
     Fraction,
     /// 同一 Runtime 线程持有的显式随机状态。
     RandomState,
+    /// 同一 Runtime 线程持有的不可变正则程序。
+    RegexProgram,
     /// 动态值边界或错误恢复类型。
     Dynamic,
     /// 线程句柄，携带线程返回值类型。
@@ -278,7 +280,11 @@ impl Type {
     pub(crate) const fn is_data_value(&self) -> bool {
         matches!(
             self,
-            Self::JsonValue | Self::Decimal | Self::Fraction | Self::RandomState
+            Self::JsonValue
+                | Self::Decimal
+                | Self::Fraction
+                | Self::RandomState
+                | Self::RegexProgram
         )
     }
 
@@ -359,7 +365,8 @@ impl Type {
             | Self::JsonValue
             | Self::Decimal
             | Self::Fraction
-            | Self::RandomState => {}
+            | Self::RandomState
+            | Self::RegexProgram => {}
         }
     }
 
@@ -413,6 +420,7 @@ impl Display for Type {
             Self::Decimal => formatter.write_str("decimal"),
             Self::Fraction => formatter.write_str("fraction"),
             Self::RandomState => formatter.write_str("random_state"),
+            Self::RegexProgram => formatter.write_str("regex_program"),
             Self::Thread(value) => write!(formatter, "thread<{value}>"),
             Self::Task(value) => write!(formatter, "task<{value}>"),
             Self::Runtime => formatter.write_str("runtime"),

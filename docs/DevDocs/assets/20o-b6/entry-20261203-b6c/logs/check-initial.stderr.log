@@ -1,0 +1,28 @@
+    Checking xiao-runtime-abi v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-runtime-abi)
+   Compiling xiao-intrinsics v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-intrinsics)
+    Checking xiao-lock v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-lock)
+    Checking xiao-doc-coverage-rust v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-doc-coverage-rust)
+    Checking xiao-i18n v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-i18n)
+    Checking xiao-standard-library v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-standard-library)
+    Checking xiao-diagnostics v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-diagnostics)
+    Checking xiao-syntax v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-syntax)
+    Checking xiao-types v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-types)
+    Checking xiao-modules v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-modules)
+    Checking xiao-config v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-config)
+    Checking xiao-lifetime v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-lifetime)
+error[E0369]: no implementation for `xiao_types::Type | xiao_types::Type`
+    --> crates\xiao-lifetime\src\escape.rs:2048:65
+     |
+2048 |             DeclaredType::RandomState => Some(Type::RandomState | Type::RegexProgram),
+     |                                               ----------------- ^ ------------------ xiao_types::Type
+     |                                               |
+     |                                               xiao_types::Type
+     |
+note: `xiao_types::Type` does not implement `BitOr`
+    --> crates\xiao-types\src\types.rs:36:1
+     |
+  36 | pub enum Type {
+     | ^^^^^^^^^^^^^ `xiao_types::Type` is defined in another crate
+
+For more information about this error, try `rustc --explain E0369`.
+error: could not compile `xiao-lifetime` (lib) due to 1 previous error

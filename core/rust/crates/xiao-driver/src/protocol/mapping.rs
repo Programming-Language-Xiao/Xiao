@@ -270,7 +270,8 @@ pub(super) fn protocol_value(value: &RuntimeValue) -> ProtocolValue {
         | RuntimeValue::JsonValue(_)
         | RuntimeValue::Decimal(_)
         | RuntimeValue::Fraction(_)
-        | RuntimeValue::RandomState(_) => format!("<{kind}>"),
+        | RuntimeValue::RandomState(_)
+        | RuntimeValue::RegexProgram(_) => format!("<{kind}>"),
     };
     ProtocolValue { kind, value: text }
 }

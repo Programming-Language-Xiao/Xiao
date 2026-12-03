@@ -23,7 +23,7 @@
 /// 当前 ABI 的主版本。
 pub const ABI_MAJOR_VERSION: u32 = 1;
 /// 当前 ABI 的次版本；新增兼容入口只递增此字段。
-pub const ABI_MINOR_VERSION: u32 = 22;
+pub const ABI_MINOR_VERSION: u32 = 23;
 
 /// 原生驱动向启动适配器传递单次 stdin 注入随机数的参数前缀。
 #[doc(hidden)]
@@ -34,6 +34,10 @@ pub const NATIVE_ENVIRONMENT_NONCE_ENV: &str = "XIAO_INTERNAL_RUN_ENVIRONMENT_NO
 
 /// 共享 JSON/TOML 值的 ABI 入口。
 mod data;
+/// B6 正则、压缩和模板格式化的借读调用。
+mod native_tools;
+/// B6 的 C ABI 入口。
+pub use native_tools::*;
 /// B5 数值的借读调用和拥有结果槽。
 mod numeric_values;
 /// B5 数值的 C ABI 入口。
@@ -500,6 +504,8 @@ impl XiaoValueTag {
     pub const Fraction: Self = Self(21);
     /// 显式随机状态强句柄。
     pub const RandomState: Self = Self(22);
+    /// 线程局部不可变正则程序强句柄。
+    pub const RegexProgram: Self = Self(23);
 
     /// 从 ABI 原始标签构造值；未知标签由 Runtime 入口拒绝。
     #[must_use]
@@ -516,7 +522,7 @@ impl XiaoValueTag {
     /// 判断标签是否属于当前 ABI 版本。
     #[must_use]
     pub const fn is_known(self) -> bool {
-        self.0 <= Self::RandomState.0
+        self.0 <= Self::RegexProgram.0
     }
 }
 
@@ -572,7 +578,11 @@ impl XiaoValueTag {
     pub const fn is_thread_local_data(self) -> bool {
         matches!(
             self,
-            Self::JsonValue | Self::Decimal | Self::Fraction | Self::RandomState
+            Self::JsonValue
+                | Self::Decimal
+                | Self::Fraction
+                | Self::RandomState
+                | Self::RegexProgram
         )
     }
 
@@ -595,6 +605,7 @@ impl XiaoValueTag {
                 | Self::Decimal
                 | Self::Fraction
                 | Self::RandomState
+                | Self::RegexProgram
         )
     }
 
@@ -1547,9 +1558,9 @@ mod tests {
     #[test]
     /// 版本编码能区分主版本并保留次版本比较空间。
     fn version_encoding_is_stable() {
-        assert_eq!(ABI_ENCODED_VERSION, 0x0001_0016);
+        assert_eq!(ABI_ENCODED_VERSION, 0x0001_0017);
         assert_eq!(ABI_MAJOR_VERSION, 1);
-        assert_eq!(ABI_MINOR_VERSION, 22);
+        assert_eq!(ABI_MINOR_VERSION, 23);
     }
 
     #[test]

@@ -409,6 +409,7 @@ impl<'source> Parser<'source> {
             "decimal" => DeclaredType::Decimal,
             "fraction" => DeclaredType::Fraction,
             "random_state" => DeclaredType::RandomState,
+            "regex_program" => DeclaredType::RegexProgram,
             _ => return None,
         })
     }
@@ -570,7 +571,8 @@ impl<'source> Parser<'source> {
                 | DeclaredType::JsonValue
                 | DeclaredType::Decimal
                 | DeclaredType::Fraction
-                | DeclaredType::RandomState => {
+                | DeclaredType::RandomState
+                | DeclaredType::RegexProgram => {
                     return None;
                 }
             });

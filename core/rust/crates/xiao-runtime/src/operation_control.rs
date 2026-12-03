@@ -1,6 +1,6 @@
 //! 共享不可变值运算的运行控制和错误通道。
 
-use crate::RuntimeError;
+use crate::{FatalError, RuntimeError};
 
 /// 两次安全点之间累计处理的字节上限。
 pub(crate) const CHECKPOINT_BYTES: usize = 4_096;
@@ -25,6 +25,35 @@ impl<C> From<RuntimeError> for Failure<C> {
 
 /// 值操作的结果，保留 VM 或原生入口的运行中断类型。
 pub type Result<T, C> = std::result::Result<T, Failure<C>>;
+
+/// 错误通道可额外交付不可恢复的宿主故障，保留已识别的根中断。
+#[derive(Debug)]
+pub enum ExecutionFailure<C> {
+    /// 可由 Xiao 捕获的值或资源错误。
+    Runtime(RuntimeError),
+    /// 已识别但无法恢复的内部故障。
+    Fatal(FatalError),
+    /// 调用方提供的运行中断。
+    Interrupted(C),
+}
+
+impl<C> From<Failure<C>> for ExecutionFailure<C> {
+    /// 保留原有的中断或 Runtime 错误。
+    fn from(failure: Failure<C>) -> Self {
+        match failure {
+            Failure::Runtime(error) => Self::Runtime(error),
+            Failure::Interrupted(reason) => Self::Interrupted(reason),
+        }
+    }
+}
+
+impl<C> From<RuntimeError> for ExecutionFailure<C> {
+    /// 将 Runtime 错误送入可恢复通道。
+    fn from(error: RuntimeError) -> Self {
+        Self::Runtime(error)
+    }
+}
+
 /// 运行控制回调的结果，错误类型由调用方提供。
 pub(crate) type CheckpointResult<C> = std::result::Result<(), C>;
 

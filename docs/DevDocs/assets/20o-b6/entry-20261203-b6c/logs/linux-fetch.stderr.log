@@ -1,0 +1,19 @@
+wsl: Duplicated config key 'boot.systemd' in /etc/wsl.conf:7 (Conflicting key: 'boot.systemd' in /etc/wsl.conf:2)
+wsl: 检测到 localhost 代理配置，但未镜像到 WSL。NAT 模式下的 WSL 不支持 localhost 代理。
+    Updating crates.io index
+error: failed to get `zlib-rs` as a dependency of package `xiao-runtime v0.1.0 (/mnt/d/project/Xiao/Xiao/core/rust/crates/xiao-runtime)`
+
+Caused by:
+  failed to load source for dependency `zlib-rs`
+
+Caused by:
+  unable to update registry `crates-io`
+
+Caused by:
+  download of zl/ib/zlib-rs failed
+
+Caused by:
+  curl failed
+
+Caused by:
+  [28] Timeout was reached (Connection timed out after 30002 milliseconds)

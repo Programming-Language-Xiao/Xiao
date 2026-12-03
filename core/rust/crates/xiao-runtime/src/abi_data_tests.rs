@@ -224,3 +224,101 @@ fn numeric_abi_borrows_and_preserves_output() {
         assert_eq!(slot.tag, XiaoValueTag::None);
     }
 }
+
+/// B6 的正则程序、文本和数组均校验归属，成功发布独立拥有值。
+#[test]
+fn native_tools_abi_owns_results_and_preserves_slots() {
+    let _trace = start_release_trace();
+    let string =
+        |text| runtime_to_value(&RuntimeValue::Str(StringHandle::new(text).unwrap())).unwrap();
+    let mut pattern = string("猫");
+    let mut template = string("{:🧊^4s}");
+    let mut text = string("猫");
+    let mut program = XiaoValue::none();
+    let mut alias = XiaoValue::none();
+    let mut out = XiaoValue::int(42);
+    assert_eq!(
+        unsafe { xiao_runtime_regex_compile(&pattern, &mut program) },
+        0
+    );
+    assert_eq!(program.tag.raw(), 23);
+    assert_eq!(xiao_runtime_value_copy(&program, &mut alias), 0);
+    xiao_runtime_value_release_strong(&mut program);
+    assert_eq!(program.tag, XiaoValueTag::None);
+    assert_eq!(
+        unsafe { xiao_runtime_regex_is_full_match(&alias, &text, &mut out) },
+        0
+    );
+    assert_eq!(out.tag, XiaoValueTag::Bool);
+    assert_eq!(unsafe { out.payload.bool_value }, 1);
+
+    let mut empty = runtime_to_value(&RuntimeValue::Array(
+        crate::ArrayHandle::try_new(vec![]).unwrap(),
+    ))
+    .unwrap();
+    for (value, probe) in [(&alias, 0), (&template, 1), (&empty, 2)] {
+        let address = std::ptr::from_ref(value).expose_provenance();
+        std::thread::spawn(move || {
+            let input = std::ptr::with_exposed_provenance::<XiaoValue>(address);
+            let mut out = XiaoValue::int(42);
+            let status = unsafe {
+                match probe {
+                    0 => xiao_runtime_regex_find(input, input, &mut out),
+                    1 => xiao_runtime_fmt_format_text(input, input, &mut out),
+                    _ => xiao_runtime_compression_zlib_decompress(input, &mut out),
+                }
+            };
+            assert_eq!(status, 6);
+            assert_eq!(pending().code(), "X06-RUNTIME-010");
+            assert_eq!(out.tag, XiaoValueTag::Int);
+            assert_eq!(unsafe { out.payload.i64_value }, 42);
+        })
+        .join()
+        .unwrap();
+    }
+
+    let failure = crate::allocation_testing::StringAllocationFailure::after(0);
+    assert_eq!(
+        unsafe { xiao_runtime_fmt_format_text(&template, &text, &mut alias) },
+        6
+    );
+    assert_eq!(pending().code(), crate::ALLOCATION_CODE);
+    assert_eq!(alias.tag, XiaoValueTag::RegexProgram);
+    assert!(failure.was_triggered());
+    xiao_runtime_error_clear();
+    drop(failure);
+    assert_eq!(
+        unsafe { xiao_runtime_fmt_format_text(&template, &text, &mut out) },
+        0
+    );
+    assert_eq!(
+        unsafe { value_to_runtime(&out) }
+            .unwrap()
+            .display_text()
+            .unwrap(),
+        "🧊猫🧊🧊"
+    );
+    assert_eq!(
+        unsafe { xiao_runtime_regex_find(&alias, &text, &mut out) },
+        0
+    );
+    assert_eq!(out.tag, XiaoValueTag::Array);
+    for value in [
+        &mut pattern,
+        &mut template,
+        &mut text,
+        &mut empty,
+        &mut alias,
+        &mut out,
+    ] {
+        xiao_runtime_value_release_strong(value);
+        assert_eq!(value.tag, XiaoValueTag::None);
+    }
+    assert_eq!(
+        take_release_events()
+            .into_iter()
+            .filter(|event| event.action == ReleaseAction::Destroy)
+            .count(),
+        7
+    );
+}

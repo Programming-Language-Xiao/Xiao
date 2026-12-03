@@ -10,7 +10,8 @@ use serde_json::{Value, json};
 use xiao_artifacts::{ArtifactStore, Digest256, ObjectKind};
 use xiao_bytecode::{decode_xiaoc, lower_program, verify_production};
 use xiao_codegen_llvm::{
-    ArtifactVerification, CodegenOptions, ObjectFormat, TargetDescription, Toolchain,
+    ArtifactVerification, CODEGEN_VERSION, CodegenOptions, ObjectFormat, TargetDescription,
+    Toolchain,
 };
 use xiao_driver::{
     ArchiveBuildRequest, CancellationToken, FrontendCompiler, FrontendNativeDriver,
@@ -59,7 +60,7 @@ pub(super) fn replay(root: &Path) {
         );
         let deps = &decoded.metadata.dependencies;
         assert!(
-            deps.contains(&"generator:30".to_owned())
+            deps.contains(&format!("generator:{CODEGEN_VERSION}"))
                 && deps.contains(&"stdlib-interface:1".to_owned()),
             "{deps:?}"
         );
@@ -85,7 +86,7 @@ pub(super) fn replay(root: &Path) {
                 index.schema_minor,
                 index.generator_version
             ),
-            (1, 1, Some(30))
+            (1, 1, Some(CODEGEN_VERSION))
         );
         assert_eq!(
             (index.runtime_abi_min, index.runtime_abi_max),
@@ -120,7 +121,8 @@ pub(super) fn replay(root: &Path) {
             super::write_json(&case.join(format!("{name}.json")), &result);
         }
         println!(
-            "B5C {label} 索引 1.1 与删源回放 xiaoc={digest} xar={}",
+            "{} {label} 索引 1.1 与删源回放 xiaoc={digest} xar={}",
+            super::BATCH,
             second.digest
         );
     }
@@ -167,7 +169,7 @@ pub(super) fn native(root: &Path) {
             .with_codegen_options(options);
             let artifact = FrontendNativeDriver::new().build(&request).unwrap().native;
             let metadata = artifact.native_metadata.unwrap();
-            assert_eq!(metadata.generator_version, 30);
+            assert_eq!(metadata.generator_version, CODEGEN_VERSION);
             assert_eq!(
                 (metadata.runtime_abi_min, metadata.runtime_abi_max),
                 (ABI_ENCODED_VERSION, ABI_ENCODED_VERSION)
@@ -216,7 +218,8 @@ pub(super) fn native(root: &Path) {
                 }),
             );
             println!(
-                "B5C {label} O{level} {} {}",
+                "{} {label} O{level} {} {}",
+                super::BATCH,
                 verify.verification.as_str(),
                 digest(&output)
             );

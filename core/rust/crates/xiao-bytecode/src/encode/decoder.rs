@@ -1088,6 +1088,7 @@ fn decode_type(reader: &mut Reader<'_>) -> Result<IrType, EncodeError> {
         21 => IrType::Decimal,
         22 => IrType::Fraction,
         23 => IrType::RandomState,
+        24 => IrType::RegexProgram,
         tag => {
             return Err(EncodeError::InvalidEnum {
                 field: "type.tag".to_owned(),

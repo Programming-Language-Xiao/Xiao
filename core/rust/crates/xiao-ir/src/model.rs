@@ -712,6 +712,8 @@ pub enum IrType {
     Fraction,
     /// 同一 Runtime 线程持有的显式随机状态。
     RandomState,
+    /// 同一 Runtime 线程持有的不可变正则程序。
+    RegexProgram,
     /// 动态类型。
     Dynamic,
     /// 可跨任务边界传递的线程句柄类型。

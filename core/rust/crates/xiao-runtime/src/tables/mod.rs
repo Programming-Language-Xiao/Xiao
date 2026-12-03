@@ -841,7 +841,8 @@ pub(crate) fn runtime_value_matches(value: &RuntimeValue, expected: &Type) -> bo
         | Type::JsonValue
         | Type::Decimal
         | Type::Fraction
-        | Type::RandomState => false,
+        | Type::RandomState
+        | Type::RegexProgram => false,
     }
 }
 

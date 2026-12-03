@@ -71,10 +71,10 @@ fn lfloat_divide_requires_the_frozen_public_contract() {
         assert_eq!(internal.capability, xiao_intrinsics::Capability::None);
     }
     assert!(
-        xiao_intrinsics::active_by_id(xiao_intrinsics::IntrinsicId::new(126).unwrap()).is_none()
+        xiao_intrinsics::active_by_id(xiao_intrinsics::IntrinsicId::new(138).unwrap()).is_none()
     );
     assert!(
         xiao_intrinsics::active_by_id(xiao_intrinsics::IntrinsicId::new(100).unwrap()).is_none()
     );
-    assert_eq!(xiao_runtime_abi::ABI_MINOR_VERSION, 22);
+    assert_eq!(xiao_runtime_abi::ABI_MINOR_VERSION, 23);
 }

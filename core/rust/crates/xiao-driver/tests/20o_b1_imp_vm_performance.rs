@@ -69,7 +69,7 @@ impl VmEventSink for TimedSink {
     }
 }
 
-/// 读取原样产品正文，重复次数只在测试 wrapper 中变化，输入与比较始终在计时外。
+/// 读取本次测量的 B1 产品函数正文，输入与比较始终在计时外。
 fn measure_fmt(
     function: &str,
     text: &str,
@@ -84,11 +84,18 @@ fn measure_fmt(
         .nth(4)
         .unwrap();
     let library = fs::read_to_string(root.join("stdlib/fmt.xiao")).unwrap();
+    let start = library
+        .find(&format!("def {function}("))
+        .expect("标准库缺少被测 B1 函数");
+    let definition = &library[start..];
+    let definition = definition
+        .split_once("\ndef ")
+        .map_or(definition, |(body, _)| body);
     let input = serde_json::to_string(text).unwrap();
     let expected = serde_json::to_string(expected).unwrap();
     let fill = serde_json::to_string(fill).unwrap();
     let source = format!(
-        "{library}\ndef __b1_measure(str text) -> str\n    index = 0\n    actual = text\n    while index < {repeats}\n        actual = {function}(text, {width}, {fill})\n        index = index + 1\n    return actual\nprepared = {input}\nexpected = {expected}\nsample = 0\nwhile sample < {sample_count}\n    actual = __b1_measure(prepared)\n    print(actual == expected)\n    sample = sample + 1\n"
+        "{definition}\ndef __b1_measure(str text) -> str\n    index = 0\n    actual = text\n    while index < {repeats}\n        actual = {function}(text, {width}, {fill})\n        index = index + 1\n    return actual\nprepared = {input}\nexpected = {expected}\nsample = 0\nwhile sample < {sample_count}\n    actual = __b1_measure(prepared)\n    print(actual == expected)\n    sample = sample + 1\n"
     );
     let artifact = FrontendCompiler::new()
         .compile(&FrontendRequest::from_text(source))

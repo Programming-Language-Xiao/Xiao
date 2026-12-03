@@ -306,7 +306,8 @@ fn encode_value(
         RuntimeValue::JsonValue(_)
         | RuntimeValue::Decimal(_)
         | RuntimeValue::Fraction(_)
-        | RuntimeValue::RandomState(_) => return Err(crate::RuntimeError::cross_thread()),
+        | RuntimeValue::RandomState(_)
+        | RuntimeValue::RegexProgram(_) => return Err(crate::RuntimeError::cross_thread()),
         RuntimeValue::Int(value) => XconValue::Int(*value),
         RuntimeValue::Sint(value) => XconValue::Sint(*value),
         RuntimeValue::Lint(value) => XconValue::Lint(value.clone()),

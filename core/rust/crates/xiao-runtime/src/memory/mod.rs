@@ -948,7 +948,7 @@ fn install_payload(
     }
 }
 
-fn try_boxed_slot<T>() -> RuntimeResult<Box<MaybeUninit<T>>> {
+pub(crate) fn try_boxed_slot<T>() -> RuntimeResult<Box<MaybeUninit<T>>> {
     let layout = Layout::new::<T>();
     if layout.size() == 0 {
         return Ok(Box::new(MaybeUninit::uninit()));

@@ -3,6 +3,54 @@
   "schemaVersion": 1,
   "modules": [
     {
+      "id": "stdlib.regex",
+      "stage": "20O-B6",
+      "status": "planned",
+      "code": [
+        "stdlib/regex.xiao",
+        "stdlib/regex.md",
+        "core/rust/crates/xiao-runtime/src/regex/mod.rs"
+      ],
+      "tests": [
+        "core/rust/crates/xiao-driver/tests/20o_b6_carrier.rs"
+      ],
+      "usedocs": [
+        "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/tutorials/regex.md"
+      ]
+    },
+    {
+      "id": "stdlib.compression",
+      "stage": "20O-B6",
+      "status": "planned",
+      "code": [
+        "stdlib/compression.xiao",
+        "stdlib/compression.md",
+        "core/rust/crates/xiao-runtime/src/compression/mod.rs"
+      ],
+      "tests": [
+        "core/rust/crates/xiao-driver/tests/20o_b6_carrier.rs"
+      ],
+      "usedocs": [
+        "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/tutorials/compression.md"
+      ]
+    },
+    {
+      "id": "stdlib.fmt.template",
+      "stage": "20O-B6",
+      "status": "planned",
+      "code": [
+        "stdlib/fmt.xiao",
+        "stdlib/fmt.md",
+        "core/rust/crates/xiao-runtime/src/fmt.rs"
+      ],
+      "tests": [
+        "core/rust/crates/xiao-driver/tests/20o_b6_carrier.rs"
+      ],
+      "usedocs": [
+        "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/tutorials/fmt.md"
+      ]
+    },
+    {
       "id": "stdlib.decimal",
       "stage": "20O-B5",
       "status": "verified",

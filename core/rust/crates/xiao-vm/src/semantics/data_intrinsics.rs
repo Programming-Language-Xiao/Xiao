@@ -2,7 +2,7 @@
 
 use super::{BoundArgument, Carrier, Fault, Vm, VmEventSink, attach_fault_span};
 use xiao_intrinsics::DataOperation;
-use xiao_runtime::{RuntimeError, RuntimeValue, json_value::Failure};
+use xiao_runtime::{RuntimeError, RuntimeValue, data_intrinsics::Failure};
 
 impl<C: Carrier, S: VmEventSink> Vm<'_, C, S> {
     /// 以必填参数的声明顺序借读值，保留错误和根中断的原始身份。
@@ -48,6 +48,7 @@ impl<C: Carrier, S: VmEventSink> Vm<'_, C, S> {
             .map(Some)
             .map_err(|error| match error {
                 Failure::Runtime(error) => Fault::Error(error),
+                Failure::Fatal(error) => Fault::Fatal(error),
                 Failure::Interrupted(control) => control,
             })
         })();

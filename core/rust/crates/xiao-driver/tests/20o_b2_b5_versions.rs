@@ -53,8 +53,8 @@ fn frozen_abi18_baselines_are_rejected_before_entry() {
 #[test]
 /// 新头、指令流和原生元数据沿用精确 ABI，归档索引记录当前生成器。
 fn current_artifacts_bind_exact_abi_and_codegen() {
-    assert_eq!(ABI_MINOR_VERSION, 22);
-    assert_eq!(CODEGEN_VERSION, 30);
+    assert_eq!(ABI_MINOR_VERSION, 23);
+    assert_eq!(CODEGEN_VERSION, 31);
     let source = "print(\"B5-current\")\n";
     let product = FrontendCompiler::new()
         .compile(&FrontendRequest::from_text(source))

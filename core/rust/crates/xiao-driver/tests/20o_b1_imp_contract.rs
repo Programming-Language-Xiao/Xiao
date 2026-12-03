@@ -386,8 +386,10 @@ fn products_execute_and_export_only_the_frozen_names() {
             .map(|symbol| symbol.name.as_str())
             .collect();
         let mut expected_names = names.to_vec();
-        if module == "statistics" {
-            expected_names.extend(["mean", "median", "variance", "stddev"]);
+        match module {
+            "statistics" => expected_names.extend(["mean", "median", "variance", "stddev"]),
+            "fmt" => expected_names.extend(["format_text", "format_integer", "format_float"]),
+            _ => {}
         }
         actual.sort();
         expected_names.sort();
