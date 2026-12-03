@@ -1,25 +1,16 @@
 //! B7 整块 SHA-2 摘要内核，接收已核对外层类型的借读值。
 
 use std::panic::{UnwindSafe, catch_unwind};
-use std::sync::atomic::{AtomicUsize, Ordering};
 
 use ring::digest::{self as ring_digest, Algorithm, Digest};
 
+use crate::crypto::{MAX_INPUT_BYTES, Reservation, copy_bytes, reserve, validate_bytes};
 use crate::operation_control::{CheckpointResult, Control, Result};
-use crate::{ALLOCATION_CODE, RuntimeError, RuntimeErrorKind, RuntimeResult, RuntimeValue};
+use crate::{RuntimeError, RuntimeErrorKind, RuntimeResult, RuntimeValue};
 
 /// 冻结向量、验证顺序与失败回收。
 #[cfg(test)]
 mod tests;
-
-/// 单块输入的字节上限，按整数元素计数。
-const MAX_INPUT_BYTES: usize = 65_536;
-/// 每次操作的私有暂存上限。
-const MAX_OPERATION_BYTES: usize = 8 * 1024 * 1024;
-/// 进程内同时预约的保护内存总上限。
-const MAX_PROTECTED_BYTES: usize = 128 * 1024 * 1024;
-/// 已预约、仍由摘要调用持有的暂存字节数。
-static PROTECTED_BYTES: AtomicUsize = AtomicUsize::new(0);
 
 /// 计算完整摘要，交付独立拥有的整数槽。
 pub(crate) fn digest<C>(
@@ -66,24 +57,22 @@ fn execute<T, R, C>(
     if data.len() > MAX_INPUT_BYTES {
         return Err(limit_error().into());
     }
-    for value in data {
-        byte_value(value)?;
-        control.node()?;
-    }
+    validate_bytes(data, &mut control)?;
 
     let output_slots = digest_len * output_slots_per_byte;
     let requested = output_slots
         .checked_mul(size_of::<T>())
         .and_then(|output_bytes| output_bytes.checked_add(data.len()))
         .ok_or_else(limit_error)?;
-    let _reservation = Reservation::acquire(requested)?;
+    let _reservation = Reservation::acquire(requested).ok_or_else(limit_error)?;
     let (mut input, output) = control.host(|| {
-        Ok::<_, RuntimeError>((reserve::<u8>(data.len())?, reserve::<T>(output_slots)?))
+        const MESSAGE: &str = "无法分配摘要暂存或结果缓冲区";
+        Ok::<_, RuntimeError>((
+            reserve::<u8>(data.len(), MESSAGE)?,
+            reserve::<T>(output_slots, MESSAGE)?,
+        ))
     })??;
-    for value in data {
-        input.push(byte_value(value)?);
-        control.node()?;
-    }
+    copy_bytes(data, &mut input, &mut control)?;
 
     let digest = checked_backend(algorithm, digest_len, &mut control, || {
         ring_digest::digest(algorithm, &input)
@@ -107,21 +96,6 @@ fn algorithm_spec(name: &str) -> RuntimeResult<(&'static Algorithm, usize)> {
     }
 }
 
-/// 逐项区分错误的 Runtime 类型和越界整数。
-fn byte_value(value: &RuntimeValue) -> RuntimeResult<u8> {
-    let RuntimeValue::Int(value) = value else {
-        return Err(RuntimeError::type_mismatch("int", value.type_name()));
-    };
-    u8::try_from(*value).map_err(|_| {
-        RuntimeError::new(
-            RuntimeErrorKind::Other,
-            "CRYPTO_INVALID_BYTE",
-            "runtime.crypto_invalid_byte",
-            "字节值必须在 0～255",
-        )
-    })
-}
-
 /// 在引擎调用前后检查运行控制，核对完整摘要的算法和宽度。
 fn checked_backend<C>(
     algorithm: &'static Algorithm,
@@ -136,47 +110,6 @@ fn checked_backend<C>(
         return Err(internal_error().into());
     }
     Ok(digest)
-}
-
-/// 在处理数据前一次申请缓冲，沿用 Runtime 的受控分配错误。
-fn reserve<T>(capacity: usize) -> RuntimeResult<Vec<T>> {
-    let mut buffer = Vec::new();
-    buffer.try_reserve_exact(capacity).map_err(|_| {
-        RuntimeError::new(
-            RuntimeErrorKind::Resource,
-            ALLOCATION_CODE,
-            "runtime.allocation",
-            "无法分配摘要暂存或结果缓冲区",
-        )
-    })?;
-    Ok(buffer)
-}
-
-/// 调用独占的字节预约，离开作用域时归还。
-#[derive(Debug)]
-struct Reservation(usize);
-
-impl Reservation {
-    /// 先核对单次上限，再原子预约进程内额度。
-    fn acquire(bytes: usize) -> RuntimeResult<Self> {
-        if bytes > MAX_OPERATION_BYTES {
-            return Err(limit_error());
-        }
-        PROTECTED_BYTES
-            .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |used| {
-                used.checked_add(bytes)
-                    .filter(|&total| total <= MAX_PROTECTED_BYTES)
-            })
-            .map_err(|_| limit_error())?;
-        Ok(Self(bytes))
-    }
-}
-
-impl Drop for Reservation {
-    /// 归还该调用预扣的全部暂存字节。
-    fn drop(&mut self) {
-        PROTECTED_BYTES.fetch_sub(self.0, Ordering::Relaxed);
-    }
 }
 
 /// 输入或暂存超出冻结资源上限。

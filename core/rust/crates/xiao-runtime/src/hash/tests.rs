@@ -4,8 +4,9 @@ use std::fmt::Debug;
 
 use super::*;
 use crate::allocation_testing::heap_observation::HeapCallScope;
+use crate::crypto::{BUDGET_TEST_LOCK, MAX_OPERATION_BYTES, MAX_PROTECTED_BYTES, protected_bytes};
 use crate::operation_control::{CHECKPOINT_NODES, Failure};
-use crate::{CONCURRENCY_CANCELLED_CODE, TYPE_MISMATCH_CODE};
+use crate::{ALLOCATION_CODE, CONCURRENCY_CANCELLED_CODE, TYPE_MISMATCH_CODE};
 
 /// NIST CAVP 在 B7-0 固定的三条 24 位向量。
 const FROZEN_VECTORS: &str = include_str!(concat!(
@@ -22,6 +23,7 @@ const EXTRA_VECTORS: &str = include_str!(concat!(
 /// 一次执行两种输出的向量、拒绝顺序、故障原子性与预算测试。
 #[test]
 fn frozen_contract() {
+    let _guard = BUDGET_TEST_LOCK.lock().unwrap();
     known_answers();
     validation_order();
     resource_budget();
@@ -174,14 +176,12 @@ fn validation_order() {
 /// 核对单次和进程限额、先验字节再预约，以及归还额度后的重试。
 fn resource_budget() {
     let limit = "CRYPTO_LIMIT_EXCEEDED";
-    let error = Reservation::acquire(8 * 1024 * 1024 + 1).unwrap_err();
-    assert_eq!(error.code(), limit);
-    assert_eq!(error.kind(), RuntimeErrorKind::Resource);
+    assert!(Reservation::acquire(MAX_OPERATION_BYTES + 1).is_none());
 
-    let held: Vec<_> = (0..16)
-        .map(|_| Reservation::acquire(8 * 1024 * 1024).unwrap())
+    let held: Vec<_> = (0..MAX_PROTECTED_BYTES / MAX_OPERATION_BYTES)
+        .map(|_| Reservation::acquire(MAX_OPERATION_BYTES).unwrap())
         .collect();
-    assert_eq!(PROTECTED_BYTES.load(Ordering::Relaxed), 128 * 1024 * 1024);
+    assert_eq!(protected_bytes(), 128 * 1024 * 1024);
     assert_rejected(
         "sha256",
         &[RuntimeValue::Int(256)],
@@ -190,7 +190,7 @@ fn resource_budget() {
     );
     assert_rejected("sha256", &[], limit, RuntimeErrorKind::Resource);
     drop(held);
-    assert_eq!(PROTECTED_BYTES.load(Ordering::Relaxed), 0);
+    assert_eq!(protected_bytes(), 0);
     assert!(digest("sha256", &[], ready).is_ok());
     assert!(hex_digest("sha256", &[], ready).is_ok());
 }
@@ -203,7 +203,7 @@ fn assert_allocation_atomic<T: Debug>(sizes: &[usize], hash: impl Fn() -> Result
         assert_error(hash(), ALLOCATION_CODE, RuntimeErrorKind::Resource);
         assert!(heap.injected_failure());
         assert_eq!(heap.live_bytes(), 0);
-        assert_eq!(PROTECTED_BYTES.load(Ordering::Relaxed), 0);
+        assert_eq!(protected_bytes(), 0);
     }
     assert!(hash().is_ok());
 }
@@ -242,7 +242,7 @@ fn assert_interruption_atomic<T: Debug>(
         assert!(matches!(result, Err(Failure::Interrupted(actual)) if actual == reason));
         assert_eq!(calls, stop_at);
         assert_eq!(heap.live_bytes(), 0);
-        assert_eq!(PROTECTED_BYTES.load(Ordering::Relaxed), 0);
+        assert_eq!(protected_bytes(), 0);
     }
     assert!(hash(&mut ready).is_ok());
 }

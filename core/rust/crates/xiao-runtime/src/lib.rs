@@ -37,6 +37,8 @@ mod vm_concurrency;
 pub mod compression;
 /// 数组、元组、字典表、字典列和集合的运行对象。
 pub mod containers;
+/// B7 整块密码运算的共用字节检查和保护内存预约。
+mod crypto;
 /// 稳定 Runtime 错误、原因链和结构化参数。
 pub mod errors;
 /// 由 VM 和 C ABI 共用的文件系统路径操作。
@@ -46,6 +48,9 @@ pub mod fmt;
 /// B7 整块 SHA-2 摘要内核。
 #[allow(dead_code, reason = "B7-1 的内核由后续批次接入运行入口")]
 mod hash;
+/// B7 整块 SHA-2 HMAC 内核。
+#[allow(dead_code, reason = "B7-2 的内核由 B7-6 接入运行入口")]
+mod hmac;
 /// JSON 与 TOML 共用的不可变值，以及两种格式的 Rust 文本入口。
 pub mod json_value;
 /// 单次运行的日志配额与串行输出。
