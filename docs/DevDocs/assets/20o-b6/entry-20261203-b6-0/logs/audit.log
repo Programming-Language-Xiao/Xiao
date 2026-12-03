@@ -1,0 +1,98 @@
+$ py -3 -B -X utf8 probe/audit.py
+$ ["cmd.exe", "/c", "git", "log", "-1", "--format=%H%n%T"]
+355991a484220aece28e4e57213130cd398436a5
+2ed7171a21b73e55b196c27633dc0c0a1c8bc35f
+[exit 0]
+$ ["cmd.exe", "/c", "git", "rev-parse", "HEAD:stdlib"]
+7ab0a0260bbe4a9b421f2dece93d25b1600b7bcb
+[exit 0]
+$ ["cmd.exe", "/c", "git", "status", "--porcelain=v1", "--untracked-files=all"]
+ M docs/DevDocs/20o-b6-native-tools-plan.md
+?? docs/DevDocs/20o-b6-0-freeze.md
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/.gitattributes
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/README.md
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/candidates/tests/fixtures/docs/compression/tutorial.stdout
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/candidates/tests/fixtures/docs/compression/tutorial.xiao
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/candidates/tests/fixtures/docs/fmt/tutorial.stdout
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/candidates/tests/fixtures/docs/fmt/tutorial.xiao
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/candidates/tests/fixtures/docs/regex/tutorial.stdout
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/candidates/tests/fixtures/docs/regex/tutorial.xiao
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/closeout.json
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/freeze.json
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/logs/audit.log
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/logs/baseline.log
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/logs/dependencies.log
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/logs/docs-first-pass.log
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/logs/docs-initial.log
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/logs/docs.log
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/logs/fmt-b1.log
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/logs/layout-first-pass.log
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/logs/layout.log
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/logs/linux-wsl.log
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/logs/lock-generate.log
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/logs/macos-cross-initial.log
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/logs/macos-cross-object-tool.log
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/logs/macos-cross-setup-initial.log
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/logs/macos-cross-setup-object-tool.log
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/logs/macos-cross-setup.log
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/logs/macos-cross.log
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/logs/reference.log
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/logs/runtime-build.log
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/logs/runtime-shape.log
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/logs/tutorial-syntax.log
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/logs/vectors.log
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/logs/windows.log
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/Cargo.lock
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/Cargo.toml
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/audit.py
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/dependencies.json
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/dependencies.py
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/licenses/adler2-2.0.1/LICENSE-0BSD
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/licenses/adler2-2.0.1/LICENSE-APACHE
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/licenses/adler2-2.0.1/LICENSE-MIT
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/licenses/aho-corasick-1.1.5/COPYING
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/licenses/aho-corasick-1.1.5/LICENSE-MIT
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/licenses/aho-corasick-1.1.5/UNLICENSE
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/licenses/cfg-if-1.0.5/LICENSE-APACHE
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/licenses/cfg-if-1.0.5/LICENSE-MIT
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/licenses/crc32fast-1.5.2/LICENSE-APACHE
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/licenses/crc32fast-1.5.2/LICENSE-MIT
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/licenses/flate2-1.1.10/LICENSE-APACHE
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/licenses/flate2-1.1.10/LICENSE-MIT
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/licenses/memchr-2.8.3/COPYING
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/licenses/memchr-2.8.3/LICENSE-MIT
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/licenses/memchr-2.8.3/UNLICENSE
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/licenses/miniz_oxide-0.9.1/LICENSE
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/licenses/miniz_oxide-0.9.1/LICENSE-APACHE.md
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/licenses/miniz_oxide-0.9.1/LICENSE-MIT.md
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/licenses/miniz_oxide-0.9.1/LICENSE-ZLIB.md
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/licenses/regex-1.13.2/LICENSE-APACHE
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/licenses/regex-1.13.2/LICENSE-MIT
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/licenses/regex-automata-0.4.19/LICENSE-APACHE
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/licenses/regex-automata-0.4.19/LICENSE-MIT
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/licenses/regex-syntax-0.8.12/LICENSE-APACHE
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/licenses/regex-syntax-0.8.12/LICENSE-MIT
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/licenses/regex-syntax-0.8.12/src/unicode_tables/LICENSE-UNICODE
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/licenses/simd-adler32-0.3.10/LICENSE.md
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/macos-cross.sh
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/reference.py
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/run.py
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/runtime_shape.rs
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/src/codec.rs
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/src/lib.rs
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/src/main.rs
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/src/patterns.rs
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/vectors.py
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/vectors.tsv
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/tutorials.json
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/tutorials/compression.md
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/tutorials/fmt.md
+?? docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/tutorials/regex.md
+[exit 0]
+$ ["cmd.exe", "/c", "git", "diff", "--check"]
+[exit 0]
+scope: 81 paths, only B6 planning and evidence
+contract: 12 signatures, 23 unique errors, limits and baseline versions checked
+dependencies: 8 selected crates, 27 original license files
+evidence: 79 SHA-256 entries, gates, 6 syntax checks and 3 tutorial goldens
+[exit 0]

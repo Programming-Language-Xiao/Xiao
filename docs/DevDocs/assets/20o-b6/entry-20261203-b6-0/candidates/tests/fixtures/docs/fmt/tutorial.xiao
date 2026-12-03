@@ -1,0 +1,12 @@
+import std.fmt as fmt
+
+print(fmt.format_text("{{{:界^6s}}}", "猫"))
+print(fmt.format_integer("{:0>6X}", 255))
+minimum = -9223372036854775807 - 1
+print(fmt.format_integer("{:x}", minimum))
+print(fmt.format_float("{:.1f}", 1.25) + " / " + fmt.format_float("{:.2f}", -0.0))
+
+try
+    fmt.format_text("}", "猫")
+catch failure as Error
+    print(error_code(failure))

@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "status": "planned",
+  "encoding": "UTF-8",
+  "line_endings": "LF",
+  "stdout_comparison": "byte_for_byte",
+  "stderr_utf8": "",
+  "exit_code": 0,
+  "syntax_validation": "xiao_syntax::parse for both import forms",
+  "semantic_validation": "pinned Rust host and independent Python golden; Xiao product execution at B6D",
+  "examples": [
+    {
+      "module": "stdlib.regex",
+      "tutorial": "tutorials/regex.md",
+      "source": "candidates/tests/fixtures/docs/regex/tutorial.xiao",
+      "stdout": "candidates/tests/fixtures/docs/regex/tutorial.stdout",
+      "target_source": "tests/fixtures/docs/regex/tutorial.xiao",
+      "target_stdout": "tests/fixtures/docs/regex/tutorial.stdout",
+      "imports": {
+        "std": [
+          "std.regex"
+        ],
+        "stdlib": [
+          "stdlib.regex"
+        ]
+      },
+      "vm_exact": "b6d_regex_tutorial_vm",
+      "native_exact": "b6d_regex_tutorial_native",
+      "native_profiles": [
+        "O0",
+        "O3"
+      ]
+    },
+    {
+      "module": "stdlib.compression",
+      "tutorial": "tutorials/compression.md",
+      "source": "candidates/tests/fixtures/docs/compression/tutorial.xiao",
+      "stdout": "candidates/tests/fixtures/docs/compression/tutorial.stdout",
+      "target_source": "tests/fixtures/docs/compression/tutorial.xiao",
+      "target_stdout": "tests/fixtures/docs/compression/tutorial.stdout",
+      "imports": {
+        "std": [
+          "std.compression",
+          "std.hex"
+        ],
+        "stdlib": [
+          "stdlib.compression",
+          "stdlib.hex"
+        ]
+      },
+      "vm_exact": "b6d_compression_tutorial_vm",
+      "native_exact": "b6d_compression_tutorial_native",
+      "native_profiles": [
+        "O0",
+        "O3"
+      ]
+    },
+    {
+      "module": "stdlib.fmt",
+      "tutorial": "tutorials/fmt.md",
+      "source": "candidates/tests/fixtures/docs/fmt/tutorial.xiao",
+      "stdout": "candidates/tests/fixtures/docs/fmt/tutorial.stdout",
+      "target_source": "tests/fixtures/docs/fmt/extensions.xiao",
+      "target_stdout": "tests/fixtures/docs/fmt/extensions.stdout",
+      "imports": {
+        "std": [
+          "std.fmt"
+        ],
+        "stdlib": [
+          "stdlib.fmt"
+        ]
+      },
+      "vm_exact": "b6d_fmt_tutorial_vm",
+      "native_exact": "b6d_fmt_tutorial_native",
+      "native_profiles": [
+        "O0",
+        "O3"
+      ]
+    }
+  ]
+}
