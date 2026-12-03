@@ -39,6 +39,14 @@ pub mod compression;
 pub mod containers;
 /// B7 整块密码运算的共用字节检查和保护内存预约。
 mod crypto;
+/// B7 三平台系统熵与私有秘密缓冲内核。
+#[cfg(any(
+    all(target_os = "windows", target_arch = "x86_64", target_env = "msvc"),
+    all(target_os = "linux", target_arch = "x86_64", target_env = "gnu"),
+    all(target_os = "macos", target_arch = "aarch64"),
+))]
+#[allow(dead_code, reason = "B7-3 的内核由 B7-6 接入运行入口")]
+mod csprng;
 /// 稳定 Runtime 错误、原因链和结构化参数。
 pub mod errors;
 /// 由 VM 和 C ABI 共用的文件系统路径操作。

@@ -40,4 +40,9 @@ xiao-lifetime = { path = "../xiao-lifetime" }
 xiao-source = { path = "../xiao-source" }
 xiao-syntax = { path = "../xiao-syntax" }
 xiao-types = { path = "../xiao-types" }
+zeroize = { version = "=1.9.0", default-features = false }
 zlib-rs = { version = "=0.6.9", default-features = false, features = ["rust-allocator"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+# 为 ring 间接使用的 getrandom 关闭 /dev/urandom 路径。
+getrandom = { version = "=0.2.17", default-features = false, features = ["linux_disable_fallback"] }
