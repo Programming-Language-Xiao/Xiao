@@ -263,7 +263,11 @@ fn vm_snapshots_are_distinct_and_invalid_input_is_rejected_before_execution() {
         );
     }
     rejected(
-        dispatch(request(marker, options(None, 0x100))),
+        dispatch(request(marker, options(None, 0x200))),
+        "X11-PROTOCOL-002",
+    );
+    rejected(
+        cli_run(marker, options(None, STDOUT | 0x200), false),
         "X11-PROTOCOL-002",
     );
 }
@@ -431,7 +435,9 @@ fn cli_run(source: &str, options: RunOptions, invalid_host: bool) -> ProtocolRes
     let mut reader = Cursor::new(output.stdout);
     let _: ProtocolResponse =
         serde_json::from_slice(&read_frame(&mut reader).unwrap().unwrap()).unwrap();
-    serde_json::from_slice(&read_frame(&mut reader).unwrap().unwrap()).unwrap()
+    let response = serde_json::from_slice(&read_frame(&mut reader).unwrap().unwrap()).unwrap();
+    assert!(read_frame(&mut reader).unwrap().is_none());
+    response
 }
 
 /// 验证 CLI 只在授权且省略时捕获一次宿主环境。

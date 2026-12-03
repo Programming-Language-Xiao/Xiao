@@ -1,5 +1,7 @@
 # 20D-能力上下文. 能力上下文的载体与校验
 
+现行能力位表见下文「B7 修订（2026-12-04）」。此前各节保留 2026-10-17 的实施记录。
+
 > **背景**：[20D-冻结](20d-freeze-resource-contract.md) §2.7（G）已把能力上下文的**形状**定死：
 > 驱动器创建、**随一次 Runtime 请求携带**、执行期间不可变、**不作为 Xiao 用户值暴露**；
 > `u64` 位集，**位 0–6** 固定为 `filesystem`/`clock`/`process`/`network`/`native_extension`/
@@ -192,6 +194,50 @@ docs/DevDocs/README.md                                阶段索引加本文一�
 
 **验收状态：已满足。** 资源承载和首批 `os` API 仍按 20D 顺序后置，本批只提供能力上下文
 载体、校验和两条外部入口的负面证据。
+
+## B7 修订（2026-12-04）
+
+B3-4 已分配位 7 `environment`，用于环境快照，须显式授予。B7-0 在 `fbfa8c68` 签收的提案为
+位 8 `crypto`，授权获取宿主密码学熵。本次落实位表、掩码和检查原语。 [B3-4 环境接入](20o-b3-4-env-implementation-plan.md) · [B7-0 冻结件](20o-b7-0-freeze.md) · [能力提案](assets/20o-b7/entry-20261204-b7-0/freeze.json)
+
+| 位 | 掩码 | 能力 | 缺省授予 |
+| --- | --- | --- | --- |
+| 0 | `0x001` | `filesystem` | 是 |
+| 1 | `0x002` | `clock` | 是 |
+| 2 | `0x004` | `process` | 是 |
+| 3 | `0x008` | `network` | 是 |
+| 4 | `0x010` | `native_extension` | 是 |
+| 5 | `0x020` | `stdout` | 是 |
+| 6 | `0x040` | `stdin` | 是 |
+| 7 | `0x080` | `environment` | 否 |
+| 8 | `0x100` | `crypto` | 否 |
+
+驱动器创建随单次 Runtime 请求携带的 `u64` 掩码，执行期间只读，载体对 Xiao 用户值不可见。
+缺省掩码沿用 `0x7f`，已知掩码由 `0xff` 扩为 `0x1ff`。显式的 `0x7f`、`0xff`、单独
+`0x100`、`environment | crypto`（`0x180`）及 `0x1ff` 均有效。
+
+`validate_capability_mask` 拒绝含位 9–63 的掩码。协议请求在 `options.capabilities` 预检报
+`X11-PROTOCOL-002`，退出 2，用户事件为零。运行时按声明检查授权，缺少 `crypto` 时沿用
+`X06-RUNTIME-026`（`runtime.capability_unavailable`），能力名为 `crypto`，检查先于宿主访问。
+
+TLS 字节传输由调用方交付和取走。冻结件中同时需要取时和密码学熵的 TLS 操作依次查位 1
+`clock` 和位 8 `crypto`。B8 的 DNS、TCP 和传输等待由位 3 `network` 独立授权。 [B7-0 冻结件](20o-b7-0-freeze.md)
+
+### 归档兼容
+
+`.xar` 索引的 `required_capabilities` 仍使用字段 16 和 `u64` varint。下表比较本修订前后
+的能力声明检查，其他格式、ABI、生成器和标准库身份须相容。 [20E 归档接线](20e-archive-wiring.md) · [17 归档规范](17-xar-archive.md)
+
+| 归档声明 | 修订前读取器（已知 `0xff`） | 本次读取器（已知 `0x1ff`） |
+| --- | --- | --- |
+| 仅使用位 0–7 | 接纳 | 接纳 |
+| 含位 8，位 9–63 为零 | `X17-XAR-011` | 接纳 |
+| 含位 9–63 中任一位 | `X17-XAR-011` | `X17-XAR-011` |
+
+声明接纳后，启动仍要求本次请求授予声明中的每一位。已知位缺失时在模块初始化前报
+`X06-RUNTIME-026`，退出 2，用户事件为零。
+
+本次使用 ABI 1.23、生成器 31 和现行归档版本。ABI 1.24 与生成器 32 的载体升版归 B7-6。
 
 ## 相关页面
 

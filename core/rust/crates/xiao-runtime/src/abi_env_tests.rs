@@ -74,7 +74,7 @@ fn env_abi_status_output_and_ownership() {
         assert_eq!(read(&name.0, std::ptr::null_mut(), ENV), 1);
         assert_eq!(read(&invalid_tag, &mut out.0, ENV), 2);
         assert_eq!(read(alias, alias, ENV), 2);
-        assert_eq!(read(&name.0, &mut out.0, ENV | 0x100), 2);
+        assert_eq!(read(&name.0, &mut out.0, ENV | 0x200), 2);
         assert_eq!(read(&invalid_handle, &mut out.0, ENV), 3);
         let mut invalid_out = XiaoValue {
             tag: XiaoValueTag::Str,
@@ -97,7 +97,7 @@ fn env_abi_status_output_and_ownership() {
     }
     assert_eq!(xiao_runtime_env_set(&name.0, std::ptr::null(), ENV), 1);
     assert_eq!(xiao_runtime_env_set(&invalid_tag, &name.0, ENV), 2);
-    assert_eq!(xiao_runtime_env_set(&name.0, &empty.0, ENV | 0x100), 2);
+    assert_eq!(xiao_runtime_env_set(&name.0, &empty.0, ENV | 0x200), 2);
     assert_eq!(xiao_runtime_env_set(&name.0, &name.0, ENV), 2);
     assert_eq!(xiao_runtime_env_set(&name.0, &invalid_handle, ENV), 3);
     assert_eq!(xiao_runtime_env_set(&name.0, &XiaoValue::int(0), 0), 6);
@@ -237,7 +237,7 @@ fn env_native_injection_distinguishes_omission_empty_and_explicit_bytes() {
     assert_eq!(invoke(b"\xff", ENV), 2);
     assert_eq!(invoke(br#"[["Name","\ud800"]]"#, ENV), 2);
     assert_eq!(invoke(br#"[["=C:","drive"]]"#, ENV), 2);
-    assert_eq!(invoke(b"[]", ENV | 0x100), 2);
+    assert_eq!(invoke(b"[]", ENV | 0x200), 2);
     assert_eq!(inspect(), 11);
 }
 

@@ -123,7 +123,7 @@ fn run_environment_admission_has_stable_diagnostics() {
     }
     let error = RunOptions {
         environment: Some(invalid),
-        capabilities: 1 << 8,
+        capabilities: 1 << 9,
         ..RunOptions::default()
     }
     .environment_snapshot()

@@ -115,7 +115,7 @@ mod tests {
             xiao_runtime_args_argv(std::ptr::null_mut(), CAPABILITY_PROCESS),
             1
         );
-        assert_eq!(xiao_runtime_args_argv(&mut out, 1 << 8), 2);
+        assert_eq!(xiao_runtime_args_argv(&mut out, 1 << 9), 2);
         let mut invalid = XiaoValue {
             tag: XiaoValueTag::Str,
             payload: XiaoValuePayload {

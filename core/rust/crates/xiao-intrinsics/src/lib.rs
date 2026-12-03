@@ -187,6 +187,7 @@ pub enum Capability {
     Clock,
     Environment,
     ClockAndStdout,
+    Crypto,
 }
 
 /// 文件系统能力位。
@@ -205,6 +206,8 @@ pub const CAPABILITY_STDOUT: u64 = 1 << 5;
 pub const CAPABILITY_STDIN: u64 = 1 << 6;
 /// 环境快照能力位。
 pub const CAPABILITY_ENVIRONMENT: u64 = 1 << 7;
+/// 获取宿主密码学熵的能力位。
+pub const CAPABILITY_CRYPTO: u64 = 1 << 8;
 /// 省略授权时沿用 ABI 1.19 的默认范围。
 pub const DEFAULT_CAPABILITY_MASK: u64 = CAPABILITY_FILESYSTEM
     | CAPABILITY_CLOCK
@@ -214,7 +217,8 @@ pub const DEFAULT_CAPABILITY_MASK: u64 = CAPABILITY_FILESYSTEM
     | CAPABILITY_STDOUT
     | CAPABILITY_STDIN;
 /// 当前允许显式请求的能力位掩码。
-pub const KNOWN_CAPABILITY_MASK: u64 = DEFAULT_CAPABILITY_MASK | CAPABILITY_ENVIRONMENT;
+pub const KNOWN_CAPABILITY_MASK: u64 =
+    DEFAULT_CAPABILITY_MASK | CAPABILITY_ENVIRONMENT | CAPABILITY_CRYPTO;
 
 /// 能力掩码越界错误。
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -249,6 +253,7 @@ impl Capability {
             Self::Clock => Some(CAPABILITY_CLOCK),
             Self::Environment => Some(CAPABILITY_ENVIRONMENT),
             Self::ClockAndStdout => Some(CAPABILITY_CLOCK | CAPABILITY_STDOUT),
+            Self::Crypto => Some(CAPABILITY_CRYPTO),
         }
     }
 
@@ -275,6 +280,7 @@ impl Capability {
             Self::Clock => "clock",
             Self::Environment => "environment",
             Self::ClockAndStdout => "clock_and_stdout",
+            Self::Crypto => "crypto",
         }
     }
 }
@@ -1116,15 +1122,33 @@ mod tests {
     fn capability_bits_cover_standard_streams_and_reject_unknown_bits() {
         assert_eq!(Capability::Stdout.bit(), Some(CAPABILITY_STDOUT));
         assert_eq!(Capability::Stdin.bit(), Some(CAPABILITY_STDIN));
-        assert!(validate_capability_mask(KNOWN_CAPABILITY_MASK).is_ok());
         assert_eq!(DEFAULT_CAPABILITY_MASK, 0x7f);
-        assert_eq!(KNOWN_CAPABILITY_MASK, 0xff);
+        assert_eq!(KNOWN_CAPABILITY_MASK, 0x1ff);
         assert_eq!(Capability::Clock.bit(), Some(CAPABILITY_CLOCK));
         assert_eq!(Capability::Environment.bit(), Some(1 << 7));
         assert_eq!(Capability::Environment.as_str(), "environment");
-        assert_eq!(DEFAULT_CAPABILITY_MASK & CAPABILITY_ENVIRONMENT, 0);
-        assert!(validate_capability_mask(CAPABILITY_ENVIRONMENT).is_ok());
-        assert!(validate_capability_mask(1 << 8).is_err());
+        assert_eq!(CAPABILITY_CRYPTO, 0x100);
+        assert_eq!(Capability::Crypto.bit(), Some(CAPABILITY_CRYPTO));
+        assert_eq!(Capability::Crypto.as_str(), "crypto");
+        assert_eq!(
+            Capability::Crypto.missing_from(DEFAULT_CAPABILITY_MASK),
+            Some(Capability::Crypto)
+        );
+        assert_eq!(
+            Capability::Crypto.missing_from(0xff),
+            Some(Capability::Crypto)
+        );
+        assert_eq!(Capability::Crypto.missing_from(CAPABILITY_CRYPTO), None);
+
+        for mask in [0x7f, 0xff, CAPABILITY_ENVIRONMENT, 0x100, 0x180, 0x1ff] {
+            assert_eq!(validate_capability_mask(mask), Ok(()));
+        }
+        for value in [0x200, 0x3ff, 1 << 63] {
+            assert_eq!(
+                validate_capability_mask(value),
+                Err(CapabilityMaskError { value })
+            );
+        }
     }
     #[test]
     /// 校验活动绑定及联合能力的首个缺位。

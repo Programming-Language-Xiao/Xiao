@@ -537,6 +537,13 @@ fn archive_requirements_round_trip_is_canonical() {
         ArchiveIndex::decode(&without_archive_field(&bytes, 6)),
         Err(ArtifactError::ArchiveVersionIncompatible(_))
     ));
+    for mask in [0x7f, 0xff, 0x100, 0x180, 0x1ff] {
+        index.required_capabilities = mask;
+        assert_eq!(
+            ArchiveIndex::decode(&index.encode().unwrap()).unwrap(),
+            index
+        );
+    }
 }
 
 #[test]
@@ -605,7 +612,7 @@ fn new_archive_feature_rejects_legacy_reader_without_changing_global_index() {
 #[test]
 /// 低位和最高位的未知能力均拒绝；标准库接口版本不能被截断为 u32。
 fn archive_rejects_unknown_capabilities_and_overflowing_interface_version() {
-    for bit in [8, 63] {
+    for bit in [9, 63] {
         let mut index = requirements_index();
         index.required_capabilities = 1 << bit;
         assert!(matches!(

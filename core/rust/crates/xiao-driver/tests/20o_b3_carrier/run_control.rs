@@ -481,7 +481,7 @@ fn check_admission(root: &Path) {
         assert_call_span(&invalid, source, call);
         assert!(stdout(&missing).is_empty() && stdout(&invalid).is_empty());
         assert_rejected(
-            &sample.run(entry, "unknown-bit", options(0x122)),
+            &sample.run(entry, "unknown-bit", options(0x222)),
             "X11-PROTOCOL-002",
         );
         assert_rejected(
@@ -621,7 +621,7 @@ fn check_sealed_archive(root: &Path, archive: &Path) {
 
 /// 运行能力、控制与可选的 C 批产品复验。
 pub(super) fn check(root: &Path) {
-    assert_eq!(xiao_intrinsics::KNOWN_CAPABILITY_MASK, 0xff);
+    assert_eq!(xiao_intrinsics::KNOWN_CAPABILITY_MASK, 0x1ff);
     assert_eq!(RunOptions::default().capabilities, 0x7f);
     if let Some(products) = std::env::var_os("XIAO_B3_6D_NATIVE") {
         native::check(root, Path::new(&products));

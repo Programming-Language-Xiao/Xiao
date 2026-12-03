@@ -118,7 +118,7 @@ fn validates_types_authorization_arguments_and_budget_before_checkpoint() {
         runtime_error(snapshot.execute(
             Operation::Get,
             &[&name],
-            CAPABILITY_ENVIRONMENT | (1 << 8),
+            CAPABILITY_ENVIRONMENT | (1 << 9),
             never
         ))
         .code(),
@@ -189,7 +189,7 @@ fn gates_host_source_and_keeps_distinct_snapshots() {
     assert_eq!(calls.get(), 0);
     assert!(array(run(&empty, Operation::Get, &["Name"]).unwrap()).is_empty());
     assert!(matches!(
-        EnvironmentSnapshot::from_host(CAPABILITY_ENVIRONMENT | (1 << 8), read),
+        EnvironmentSnapshot::from_host(CAPABILITY_ENVIRONMENT | (1 << 9), read),
         Err(SnapshotError::InvalidCapabilities(_))
     ));
     assert_eq!(calls.get(), 0);

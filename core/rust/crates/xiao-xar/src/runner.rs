@@ -572,6 +572,7 @@ fn validate_requirements(
             (5, "stdout"),
             (6, "stdin"),
             (7, "environment"),
+            (8, xiao_intrinsics::Capability::Crypto.as_str()),
         ]
         .into_iter()
         .filter_map(|(bit, name)| (missing & (1 << bit) != 0).then_some(name))

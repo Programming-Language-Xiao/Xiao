@@ -197,7 +197,7 @@ mod tests {
                 1,
             ),
             (aliased.cast_const(), aliased, CAPABILITY_FILESYSTEM, 2),
-            (&raw const current, &raw mut out, 0x100, 2),
+            (&raw const current, &raw mut out, 0x200, 2),
             (
                 &raw const bad_handle,
                 &raw mut out,
