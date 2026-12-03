@@ -43,6 +43,9 @@ pub mod errors;
 pub mod filesystem;
 /// Unicode 标量宽度的文本、整数和定点浮点格式化。
 pub mod fmt;
+/// B7 整块 SHA-2 摘要内核。
+#[allow(dead_code, reason = "B7-1 的内核由后续批次接入运行入口")]
+mod hash;
 /// JSON 与 TOML 共用的不可变值，以及两种格式的 Rust 文本入口。
 pub mod json_value;
 /// 单次运行的日志配额与串行输出。
