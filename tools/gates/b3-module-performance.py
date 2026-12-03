@@ -481,7 +481,10 @@ def summarize(root, target, modules, runner_name):
                         threshold_error = "超出冻结阈值"
                         if module in b5.MODULES:
                             calls = b5.CALLS_PER_WORKLOAD[module][case]
-                            ratio_judged = ratio is not None and size == b5.scales(module)[1]
+                            # GCD 的复杂度随位数超线性增长，倍率不适用于该负载；
+                            # 其余 B5 负载只判第二档的比值。
+                            ratio_judged = (ratio is not None and size == b5.scales(module)[1]
+                                            and case not in ("gcd-coprime", "gcd-shared"))
                             row.update(calls_per_workload=calls, median_seconds_per_call=seconds / calls,
                                        doubling_ratio_judged=ratio_judged)
                             threshold_error += f"：{seconds:.6g}s / {resident} bytes / ratio={ratio}"

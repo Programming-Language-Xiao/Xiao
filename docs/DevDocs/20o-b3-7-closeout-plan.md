@@ -247,4 +247,4 @@ cmd /c git diff --check
 2. 较小档中位数低于 1 ms 时，比值只记录不判定；
 3. 10 ms 以下的比值按 5% 容差判定。
 
-多次抖动与首败原样保留。规则由 `b3-module-performance.py` 统一实现，B5 判据共用同一容差。
+多次抖动与首败原样保留。规则由 `b3-module-performance.py` 统一实现，B5 判据共用同一容差。补充：`fractions/gcd-*` 的复杂度随位数超线性增长（macOS 2048 位实测倍率 3.33），该负载只判时限与内存。
