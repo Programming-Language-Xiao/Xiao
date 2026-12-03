@@ -476,7 +476,19 @@
       "trailing": "COMPRESSION_TRAILING_DATA"
     },
     "encoding": "输入分块，FlushCompress::None，空输入 Finish 至 StreamEnd；头尾计入预算；三目标逐字相同",
-    "decoding": "raw DEFLATE 的 StreamEnd 与 total_in 决定帧尾，额外一个输出字节只进入 scratch",
+    "decoding": "raw DEFLATE 的 StreamEnd 与 total_in 决定帧尾，额外一个输出字节只进入 scratch，越界回溯为 COMPRESSION_INVALID_DATA",
+    "backend": {
+      "encode": {
+        "crate": "flate2",
+        "version": "1.1.10",
+        "features": ["rust_backend"]
+      },
+      "decode": {
+        "crate": "zlib-rs",
+        "version": "0.6.9",
+        "features": ["rust-allocator"]
+      }
+    },
     "memory_inclusive": [
       "紧凑字节输入输出容量",
       "扩容时并存缓冲",
@@ -682,7 +694,7 @@
     {
       "code": "COMPRESSION_INVALID_DATA",
       "kind": "Error",
-      "trigger": "非法头、raw 格式错误，或非末端无进展"
+      "trigger": "非法头、raw 格式错误（含越界回溯），或非末端无进展"
     },
     {
       "code": "COMPRESSION_TRUNCATED",
@@ -791,6 +803,14 @@
       "features": [
         "rust_backend"
       ]
+    },
+    "runtime_b6b_addition": {
+      "crate": "zlib-rs",
+      "version": "0.6.9",
+      "features": ["rust-allocator"],
+      "default_features": false,
+      "license": "Zlib",
+      "sha256": "aa76918995d776d9dd34d371030be228d021137449771493d56e29f77e4148ac"
     },
     "transitive": {
       "miniz_oxide": "0.9.1",

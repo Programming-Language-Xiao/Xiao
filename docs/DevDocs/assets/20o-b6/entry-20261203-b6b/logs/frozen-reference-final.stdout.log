@@ -1,0 +1,64 @@
+
+running 1 test
+V|codec|vector|gzip-rfc1952-binary gzip ok:5869616f00ff
+V|codec|vector|gzip-all-options gzip ok:5869616f00ff
+V|codec|vector|gzip-header-crc gzip COMPRESSION_CHECKSUM_MISMATCH
+V|codec|vector|gzip-extra-short gzip COMPRESSION_TRUNCATED
+V|codec|vector|gzip-name-short gzip COMPRESSION_TRUNCATED
+V|codec|vector|gzip-reserved-flag gzip COMPRESSION_INVALID_DATA
+V|codec|vector|gzip-method gzip COMPRESSION_INVALID_DATA
+V|codec|vector|gzip-short-header gzip COMPRESSION_TRUNCATED
+V|codec|vector|gzip-short-deflate gzip COMPRESSION_TRUNCATED
+V|codec|vector|gzip-invalid-block gzip COMPRESSION_INVALID_DATA
+V|codec|vector|gzip-short-trailer gzip COMPRESSION_TRUNCATED
+V|codec|vector|gzip-bad-crc gzip COMPRESSION_CHECKSUM_MISMATCH
+V|codec|vector|gzip-bad-isize gzip COMPRESSION_CHECKSUM_MISMATCH
+V|codec|vector|gzip-second-member gzip COMPRESSION_TRAILING_DATA
+V|codec|host-multi-gzip|5869616f00ff5869616f00ff
+V|codec|vector|gzip-zero-tail gzip COMPRESSION_TRAILING_DATA
+V|codec|vector|zlib-rfc1950-binary zlib ok:5869616f00ff
+V|codec|vector|zlib-small-window zlib COMPRESSION_UNSUPPORTED_WINDOW
+V|codec|host-window-9|5869616f00ff
+V|codec|vector|zlib-fdict zlib COMPRESSION_DICTIONARY_REQUIRED
+V|codec|vector|zlib-fdict-short zlib COMPRESSION_TRUNCATED
+V|codec|vector|zlib-bad-fcheck zlib COMPRESSION_INVALID_DATA
+V|codec|vector|zlib-short-header zlib COMPRESSION_TRUNCATED
+V|codec|vector|zlib-invalid-block zlib COMPRESSION_INVALID_DATA
+V|codec|vector|zlib-short-trailer zlib COMPRESSION_TRUNCATED
+V|codec|vector|zlib-bad-adler zlib COMPRESSION_CHECKSUM_MISMATCH
+V|codec|vector|zlib-tail zlib COMPRESSION_TRAILING_DATA
+V|codec|vector|zlib-raw-deflate zlib COMPRESSION_INVALID_DATA
+V|codec|packed|gzip 0 1f8b08000000000000ff010400fbff5869616fd12e10c904000000
+V|codec|packed|zlib 0 7801010400fbff5869616f03d00192
+V|codec|packed|gzip 1 1f8b08000000000004ff8bc84ccc0700d12e10c904000000
+V|codec|packed|zlib 1 78018bc84ccc070003d00192
+V|codec|packed|gzip 2 1f8b08000000000000ff8bc84ccc0700d12e10c904000000
+V|codec|packed|zlib 2 785e8bc84ccc070003d00192
+V|codec|packed|gzip 3 1f8b08000000000000ff8bc84ccc0700d12e10c904000000
+V|codec|packed|zlib 3 785e8bc84ccc070003d00192
+V|codec|packed|gzip 4 1f8b08000000000000ff8bc84ccc0700d12e10c904000000
+V|codec|packed|zlib 4 785e8bc84ccc070003d00192
+V|codec|packed|gzip 5 1f8b08000000000000ff8bc84ccc0700d12e10c904000000
+V|codec|packed|zlib 5 785e8bc84ccc070003d00192
+V|codec|packed|gzip 6 1f8b08000000000000ff8bc84ccc0700d12e10c904000000
+V|codec|packed|zlib 6 789c8bc84ccc070003d00192
+V|codec|packed|gzip 7 1f8b08000000000000ff8bc84ccc0700d12e10c904000000
+V|codec|packed|zlib 7 78da8bc84ccc070003d00192
+V|codec|packed|gzip 8 1f8b08000000000000ff8bc84ccc0700d12e10c904000000
+V|codec|packed|zlib 8 78da8bc84ccc070003d00192
+V|codec|packed|gzip 9 1f8b08000000000002ff8bc84ccc0700d12e10c904000000
+V|codec|packed|zlib 9 78da8bc84ccc070003d00192
+V|codec|expansion-bound|gzip 1051 1051 COMPRESSION_LIMIT_EXCEEDED
+V|codec|bounded-fuzz|gzip 2048 1810
+V|codec|expansion-bound|zlib 1039 1039 COMPRESSION_LIMIT_EXCEEDED
+V|codec|bounded-fuzz|zlib 2048 2048
+V|codec|incompressible|262144 262207 756d3726
+M|codec|incompressible|262144 69719100 1734600 ns
+V|codec|incompressible|524288 524391 12adcf48
+M|codec|incompressible|524288 119053800 3116100 ns
+V|codec|incompressible|1048576 1048764 c77d57fe
+M|codec|incompressible|1048576 247121500 4384500 ns
+test probe::frozen_reference_matrix ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.98s
+

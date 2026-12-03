@@ -1,0 +1,34 @@
+flate2 v1.1.10
+├── flate2 feature "any_impl"
+│   ├── flate2 feature "miniz_oxide"
+│   │   └── flate2 feature "rust_backend"
+│   │       ├── xiao-runtime v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-runtime)
+│   │       │   ├── xiao-runtime feature "default" (command-line)
+│   │       │   │   ├── xiao-driver v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-driver)
+│   │       │   │   │   └── xiao-driver feature "default" (command-line)
+│   │       │   │   │       [dev-dependencies]
+│   │       │   │   │       ├── xiao-bytecode v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-bytecode)
+│   │       │   │   │       │   └── xiao-bytecode feature "default" (command-line)
+│   │       │   │   │       │       ├── xiao-artifacts v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-artifacts)
+│   │       │   │   │       │       │   └── xiao-artifacts feature "default" (command-line)
+│   │       │   │   │       │       │       ├── xiao-driver v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-driver) (*)
+│   │       │   │   │       │       │       └── xiao-xar v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-xar)
+│   │       │   │   │       │       │           └── xiao-xar feature "default" (command-line)
+│   │       │   │   │       │       │               └── xiao-driver v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-driver) (*)
+│   │       │   │   │       │       ├── xiao-driver v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-driver) (*)
+│   │       │   │   │       │       ├── xiao-vm v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-vm)
+│   │       │   │   │       │       │   └── xiao-vm feature "default" (command-line)
+│   │       │   │   │       │       │       ├── xiao-driver v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-driver) (*)
+│   │       │   │   │       │       │       └── xiao-xar v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-xar) (*)
+│   │       │   │   │       │       └── xiao-xar v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-xar) (*)
+│   │       │   │   │       └── xiao-vm v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-vm) (*)
+│   │       │   │   └── xiao-vm v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-vm) (*)
+│   │       │   │   [dev-dependencies]
+│   │       │   │   └── xiao-driver v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-driver) (*)
+│   │       │   └── xiao-runtime feature "test-failpoints"
+│   │       │       [dev-dependencies]
+│   │       │       └── xiao-driver v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-driver) (*)
+│   │       └── xiao-xar v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-xar) (*)
+│   └── flate2 feature "rust_backend" (*)
+├── flate2 feature "miniz_oxide" (*)
+└── flate2 feature "rust_backend" (*)

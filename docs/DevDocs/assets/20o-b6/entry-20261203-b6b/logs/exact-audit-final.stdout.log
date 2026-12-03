@@ -1,0 +1,14 @@
+compression::tests::frozen_error_identities_and_limits 确切命中并通过，退出 0
+compression::tests::frozen_decode_vectors 确切命中并通过，退出 0
+compression::tests::deterministic_levels_match_frozen_goldens 确切命中并通过，退出 0
+compression::tests::empty_and_binary_arrays_have_independent_ownership 确切命中并通过，退出 0
+compression::tests::byte_type_level_and_array_length_precede_frames 确切命中并通过，退出 0
+compression::tests::gzip_optional_fields_and_frame_error_priority 确切命中并通过，退出 0
+compression::tests::zlib_window_method_and_dictionary_precedence 确切命中并通过，退出 0
+compression::tests::invalid_backreferences_are_rejected_across_chunks 确切命中并通过，退出 0
+compression::tests::codec_byte_limits_include_exact_input_and_output 确切命中并通过，退出 0
+compression::tests::expansion_limit_precedes_trailer_validation 确切命中并通过，退出 0
+compression::tests::output_trailer_headroom_and_private_capacity_are_charged_before_reserve 确切命中并通过，退出 0
+compression::tests::failed_validation_allocation_and_publication_are_atomic 确切命中并通过，退出 0
+compression::tests::checkpoints_precede_validation_and_cover_byte_scans 确切命中并通过，退出 0
+用例总数 13

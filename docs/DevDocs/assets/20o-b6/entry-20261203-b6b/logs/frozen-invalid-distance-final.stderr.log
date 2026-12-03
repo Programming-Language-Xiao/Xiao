@@ -1,0 +1,9 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.06s
+     Running unittests src\bin\b6b-contract.rs (target\b6b-probe\target\debug\deps\b6b_contract-f53274f4c285e263.exe)
+
+thread 'probe::invalid_distance_reports_data_error' (57564) panicked at src\bin\..\..\..\..\docs\DevDocs\assets\20o-b6\entry-20261203-b6b\probe.rs:35:5:
+assertion `left == right` failed
+  left: [Ok([0, 0, 0]), Ok([0, 0, 0])]
+ right: [Err("COMPRESSION_INVALID_DATA"), Err("COMPRESSION_INVALID_DATA")]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+error: test failed, to rerun pass `--bin b6b-contract`

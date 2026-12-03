@@ -1,0 +1,66 @@
+
+running 13 tests
+test compression::tests::checkpoints_precede_validation_and_cover_byte_scans ... ok
+gzip 0 1f8b08000000000000ff010400fbff5869616fd12e10c904000000
+zlib 0 7801010400fbff5869616f03d00192
+gzip 1 1f8b08000000000004ff8bc84ccc0700d12e10c904000000
+zlib 1 78018bc84ccc070003d00192
+gzip 2 1f8b08000000000000ff8bc84ccc0700d12e10c904000000
+zlib 2 785e8bc84ccc070003d00192
+test compression::tests::empty_and_binary_arrays_have_independent_ownership ... ok
+gzip 3 1f8b08000000000000ff8bc84ccc0700d12e10c904000000
+zlib 3 785e8bc84ccc070003d00192
+gzip 4 1f8b08000000000000ff8bc84ccc0700d12e10c904000000
+zlib 4 785e8bc84ccc070003d00192
+gzip 5 1f8b08000000000000ff8bc84ccc0700d12e10c904000000
+zlib 5 785e8bc84ccc070003d00192
+gzip 6 1f8b08000000000000ff8bc84ccc0700d12e10c904000000
+zlib 6 789c8bc84ccc070003d00192
+gzip 7 1f8b08000000000000ff8bc84ccc0700d12e10c904000000
+zlib 7 78da8bc84ccc070003d00192
+gzip 8 1f8b08000000000000ff8bc84ccc0700d12e10c904000000
+zlib 8 78da8bc84ccc070003d00192
+gzip 9 1f8b08000000000002ff8bc84ccc0700d12e10c904000000
+zlib 9 78da8bc84ccc070003d00192
+test compression::tests::deterministic_levels_match_frozen_goldens ... ok
+test compression::tests::failed_validation_allocation_and_publication_are_atomic ... ok
+gzip-rfc1952-binary gzip ok:5869616f00ff
+gzip-all-options gzip ok:5869616f00ff
+gzip-header-crc gzip COMPRESSION_CHECKSUM_MISMATCH
+gzip-extra-short gzip COMPRESSION_TRUNCATED
+gzip-name-short gzip COMPRESSION_TRUNCATED
+gzip-reserved-flag gzip COMPRESSION_INVALID_DATA
+gzip-method gzip COMPRESSION_INVALID_DATA
+gzip-short-header gzip COMPRESSION_TRUNCATED
+gzip-short-deflate gzip COMPRESSION_TRUNCATED
+gzip-invalid-block gzip COMPRESSION_INVALID_DATA
+gzip-short-trailer gzip COMPRESSION_TRUNCATED
+gzip-bad-crc gzip COMPRESSION_CHECKSUM_MISMATCH
+gzip-bad-isize gzip COMPRESSION_CHECKSUM_MISMATCH
+gzip-second-member gzip COMPRESSION_TRAILING_DATA
+gzip-zero-tail gzip COMPRESSION_TRAILING_DATA
+zlib-rfc1950-binary zlib ok:5869616f00ff
+zlib-small-window zlib COMPRESSION_UNSUPPORTED_WINDOW
+zlib-fdict zlib COMPRESSION_DICTIONARY_REQUIRED
+zlib-fdict-short zlib COMPRESSION_TRUNCATED
+zlib-bad-fcheck zlib COMPRESSION_INVALID_DATA
+zlib-short-header zlib COMPRESSION_TRUNCATED
+zlib-invalid-block zlib COMPRESSION_INVALID_DATA
+zlib-short-trailer zlib COMPRESSION_TRUNCATED
+zlib-bad-adler zlib COMPRESSION_CHECKSUM_MISMATCH
+zlib-tail zlib COMPRESSION_TRAILING_DATA
+zlib-raw-deflate zlib COMPRESSION_INVALID_DATA
+test compression::tests::frozen_decode_vectors ... ok
+test compression::tests::frozen_error_identities_and_limits ... ok
+test compression::tests::gzip_optional_fields_and_frame_error_priority ... ok
+test compression::tests::invalid_backreferences_are_rejected_across_chunks ... ok
+test compression::tests::output_trailer_headroom_and_private_capacity_are_charged_before_reserve ... ok
+test compression::tests::zlib_window_method_and_dictionary_precedence ... ok
+test compression::tests::byte_type_level_and_array_length_precede_frames ... ok
+test compression::tests::expansion_limit_precedes_trailer_validation ... ok
+帧字节 1048764，编码堆峰值 84954304，解码堆峰值 84934656
+帧字节 1048752，编码堆峰值 84950272，解码堆峰值 84934656
+test compression::tests::codec_byte_limits_include_exact_input_and_output ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 388 filtered out; finished in 1.30s
+

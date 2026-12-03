@@ -98,6 +98,11 @@ impl ArrayHandle {
         Ok(Self { inner })
     }
 
+    /// 返回数组对象头与固定载荷的堆字节数，元素槽单独计。
+    pub(crate) const fn allocation_overhead() -> usize {
+        ObjectLayout::for_type::<ArrayObject>(RuntimeTypeTag::Array).allocation_overhead()
+    }
+
     /// 返回元素数量。
     #[must_use]
     pub fn len(&self) -> usize {

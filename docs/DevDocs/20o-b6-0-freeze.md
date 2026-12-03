@@ -1,6 +1,6 @@
 # 20O-B6-0 原生工具探测与冻结
 
-> **状态（2026-12-03）**　中枢已签收：版本候选 `1.23 / 31 / 1.1` 采用；PikeVM + Unicode 16.0.0 语法子集（拒绝反向引用、环视、嵌套量词）；`flate2 1.1.10` Rust 后端、单成员 gzip 与 32 KiB 窗口 zlib；公开接口、资源预算与依赖闭包按冻结稿执行。macOS ARM64 原生链接与执行并入 B6D。B6A 待开工。
+> **状态（2026-12-03）**　中枢已签收版本候选 `1.23 / 31 / 1.1`、PikeVM + Unicode 16.0.0 语法子集（拒绝反向引用、环视、嵌套量词）、单成员 gzip 与 32 KiB 窗口 zlib。B6B 后端裁定使用 `flate2 1.1.10` 的 Rust 后端编码，使用 `zlib-rs 0.6.9` 解码并拒绝越界回溯。公开接口、资源预算与依赖闭包按冻结稿执行。macOS ARM64 原生链接与执行并入 B6D。
 
 ## 一、入口与实测
 
@@ -9,7 +9,7 @@
 | 探测面 | 观察与候选选择 |
 | --- | --- |
 | regex | 高层 `regex 1.13.2` 接纳 `(a+)+`，拒绝先行断言、数字反向引用，默认返回字节偏移，未识别的替换引用可展开为空。`a.*z\|a` 的全量迭代在 1,024、2,048、4,096 个 `a` 上随输入翻倍约增至四倍耗时。候选直接使用 `regex-automata 0.4.19` 的 Thompson NFA/PikeVM，加 `regex-syntax 0.8.12` 的 AST/HIR 接纳层。PikeVM 对同一固定模式的单次失败查找随输入接近线性。 [Windows](assets/20o-b6/entry-20261203-b6-0/logs/windows.log) · [Linux](assets/20o-b6/entry-20261203-b6-0/logs/linux-wsl.log) |
-| compression | `xiao-xar` 已锁 `flate2 1.1.10` 与 `rust_backend`。宿主的多成员 gzip 和较小窗口 zlib 可被通用解码入口接受。候选用同一 Rust 后端的 raw DEFLATE 内核及显式帧校验区分尾随、数据损坏、截断与校验失败。1 MiB 全零输出接纳，增加一字节后在交付前拒绝。Python zlib 复验 20 份各级别编码，并生成 26 份独立输入向量。 [向量](assets/20o-b6/entry-20261203-b6-0/probe/vectors.tsv) · [互操作](assets/20o-b6/entry-20261203-b6-0/logs/reference.log) |
+| compression | `xiao-xar` 已锁 `flate2 1.1.10` 与 `rust_backend`。宿主的多成员 gzip 和较小窗口 zlib 可被通用解码入口接受。B6-0 探针使用 raw DEFLATE 及显式帧校验区分尾随、数据损坏、截断与校验失败。1 MiB 全零输出接纳，增加一字节后在交付前拒绝。Python zlib 复验 20 份各级别编码，并生成 26 份独立输入向量。B6B 复跑时发现原后端接纳越界回溯，解码改用 `zlib-rs 0.6.9`。 [原向量](assets/20o-b6/entry-20261203-b6-0/probe/vectors.tsv) · [互操作](assets/20o-b6/entry-20261203-b6-0/logs/reference.log) · [B6B 裁定与验证](assets/20o-b6/entry-20261203-b6b/README.md) |
 | fmt | B1 填充按 Unicode 标量计宽，输入上限 65,536 UTF-8 字节。B1 整数进制使用符号和绝对值语义。Rust 直接以十六进制显示 `i64::MIN` 会省略负号。探针验证显式加符号、补齐、有限浮点最近偶数舍入和负零。存量 B1 fmt 的参数域测试通过。 [B1 契约](../UseDocs/library/fmt.md) · [存量测试](assets/20o-b6/entry-20261203-b6-0/logs/fmt-b1.log) · [宿主输出](assets/20o-b6/entry-20261203-b6-0/logs/windows.log) |
 
 Windows MSVC x64 和 WSL Linux GNU x64 用 Rust/Cargo 1.96.0 release 执行，159 条语义及结构数据逐字一致。macOS ARM64 用校验过的目标标准库完成三组 release 交叉构建，并核验 Mach-O ARM64 目标文件头。macOS 可执行文件链接、原生运行与体积补入 B6D。Windows 与 Linux 留存各组可执行文件的大小、SHA-256 和原始输出。正则生成 2,048 个有界模式，压缩对 gzip/zlib 各变异 2,048 次。后续产品矩阵覆盖 Runtime 取消、积累上限、跨边界生命周期、长语料与性能。 [复算](assets/20o-b6/entry-20261203-b6-0/logs/reference.log) · [macOS 构建](assets/20o-b6/entry-20261203-b6-0/logs/macos-cross.log) · [证据索引](assets/20o-b6/entry-20261203-b6-0/README.md)
@@ -76,13 +76,15 @@ Windows MSVC x64 和 WSL Linux GNU x64 用 Rust/Cargo 1.96.0 release 执行，15
 
 编码锁定纯 Rust 后端，同一输入和级别用固定 4,096 字节内部分段。每段 `FlushCompress::None`，末尾用空输入 `Finish` 至 `StreamEnd`，输出每次最多 4,096 字节。gzip 头不取时钟、路径和平台信息。三目标的输出字节（含帧）作为验收契约。解码依据低层 raw DEFLATE 的实际消费位置定位尾部，按 4,096 字节以内的输入与输出分段推进。两个公开格式均为整块；裸 DEFLATE、预置字典、多 gzip 成员、流式和 zip/tar 延期。B1 `fmt` 处理文本格式；压缩字节可以显式交给 `hex/base64`，输入输出没有文本转码。 [压缩探针](assets/20o-b6/entry-20261203-b6-0/probe/src/codec.rs) · [RFC 1950](https://www.rfc-editor.org/rfc/rfc1950) · [RFC 1952](https://www.rfc-editor.org/rfc/rfc1952)
 
+B6B 裁定越界回溯必须拒绝，回溯距离最多为已产出的字节数和 32 KiB 窗口两者的较小值。编码继续用 `flate2[rust_backend]`。解码直接调用 `zlib-rs[rust-allocator]` 的 raw 接口。锁定探针验证了 `flate2[zlib-rs]` 的解码行为，直接依赖避免 Cargo 特性合并切换归档和既有编码的后端。 [首败与复跑](assets/20o-b6/entry-20261203-b6b/README.md) · [RFC 1951](https://www.rfc-editor.org/rfc/rfc1951#section-3.2.3)
+
 ### 错误与内存
 
 | 身份 | 类别 | 触发 |
 | --- | --- | --- |
 | `COMPRESSION_INVALID_LEVEL` | `Error` | 压缩级别在 0～9 之外 |
 | `COMPRESSION_INVALID_BYTE` | `Error` | `int` 元素超出 0～255 |
-| `COMPRESSION_INVALID_DATA` | `Error` | 完整帧头的字段非法、已判明的 DEFLATE 格式错误，或非输入末端解码无进展 |
+| `COMPRESSION_INVALID_DATA` | `Error` | 完整帧头的字段非法、已判明的 DEFLATE 格式错误（含越界回溯），或非输入末端解码无进展 |
 | `COMPRESSION_TRUNCATED` | `Error` | 固定头、可选字段、DICTID 或校验尾缺失，或 raw 解码在输入末端无进展且未到 `StreamEnd` |
 | `COMPRESSION_CHECKSUM_MISMATCH` | `Error` | FHCRC、CRC32、ISIZE 或 Adler-32 不符 |
 | `COMPRESSION_DICTIONARY_REQUIRED` | `Error` | 头部合法且 `FDICT=1`，完整 DICTID 已读 |
@@ -123,11 +125,12 @@ B1 现有 `pad_left(str text, int width, str fill) -> str`、`pad_right(str text
 | 用途 | 精确版本与许可 |
 | --- | --- |
 | 解析与执行 | `regex-syntax =0.8.12`、`regex-automata =0.4.19`，MIT OR Apache-2.0。Unicode 16 表另附 Unicode 许可原文 |
-| 编解码与帧校验 | `flate2 =1.1.10`、`crc32fast =1.5.2`（MIT OR Apache-2.0），`adler2 =2.0.1`（0BSD OR MIT OR Apache-2.0） |
+| 编码与帧校验 | `flate2 =1.1.10`、`crc32fast =1.5.2`（MIT OR Apache-2.0），`adler2 =2.0.1`（0BSD OR MIT OR Apache-2.0） |
+| 解码 | `zlib-rs =0.6.9`（Zlib）。 [许可原文](assets/20o-b6/entry-20261203-b6b/zlib-rs-LICENSE) |
 | 传递闭包 | `miniz_oxide 0.9.1`（MIT OR Zlib OR Apache-2.0）、`simd-adler32 0.3.10`（MIT）、`cfg-if 1.0.5`（MIT OR Apache-2.0）。正则解析 crate 同时是 PikeVM 依赖 |
 | 对照组 | `regex 1.13.2`（MIT OR Apache-2.0），使用 `aho-corasick 1.1.5` 和 `memchr 2.8.3`（均为 Unlicense OR MIT）。对照组独立构建 |
 
-五个直接依赖均关默认特性。显式开启 `regex-automata[std,syntax,nfa-pikevm,unicode]`、`regex-syntax[std,unicode]`、`flate2[rust_backend]`、`crc32fast[std]`、`adler2[std]`。锁表和实际特性树/许可证原文在回执。产品候选向两份产品锁合并正则两包并绑定实际闭包。压缩六包沿用现有版本，Runtime 增加直接依赖边。B6C 用 `--locked` 分平台构建，核对两份锁和特性合并。Rust 1.96.0 首批固定目标为 Windows x64 MSVC、Linux x64 GNU、macOS ARM64。 [锁](assets/20o-b6/entry-20261203-b6-0/probe/Cargo.lock) · [依赖与许可](assets/20o-b6/entry-20261203-b6-0/probe/dependencies.json) · [D-15](20p-day1-library-architecture.md#46-原生扩展与交付d-15)
+六个产品直接依赖均关默认特性。显式开启 `regex-automata[std,syntax,nfa-pikevm,unicode]`、`regex-syntax[std,unicode]`、`flate2[rust_backend]`、`crc32fast[std]`、`adler2[std]` 和 `zlib-rs[rust-allocator]`。两份产品锁追加 `zlib-rs` 并绑定实际闭包，原有压缩六包沿用锁定版本。B6C 用 `--locked` 分平台构建，核对两份锁和特性合并。Rust 1.96.0 首批固定目标为 Windows x64 MSVC、Linux x64 GNU、macOS ARM64。 [B6-0 探针锁](assets/20o-b6/entry-20261203-b6-0/probe/Cargo.lock) · [B6-0 依赖与许可](assets/20o-b6/entry-20261203-b6-0/probe/dependencies.json) · [B6B 产品闭包](assets/20o-b6/entry-20261203-b6b/README.md) · [D-15](20p-day1-library-architecture.md#46-原生扩展与交付d-15)
 
 静态内置依赖由 `xiao-runtime` 持有，VM 调用共享操作，LLVM 走同一组借读 `const XiaoValue*`、独立拥有 `XiaoValue*` 输出与 `i32` 状态的 C ABI 入口。Xiao 公开包装映射到私有 intrinsic，普通包同名模块分开解析。三平台检查链接器符号清单。Windows 验证 COFF 组件声明与实际映射一致，Linux、macOS 检查可见符号和动态依赖。依赖内部符号只在静态实现中使用，公开白名单只含 Runtime ABI。遵循 20D 现有能力映射。
 

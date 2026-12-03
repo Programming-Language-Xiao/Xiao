@@ -33,6 +33,8 @@ pub mod serialization;
 /// VM 使用的不透明 Runtime/Thread/Task/Pool 句柄适配。
 mod vm_concurrency;
 
+/// gzip 与 zlib 的整块压缩和解压。
+pub mod compression;
 /// 数组、元组、字典表、字典列和集合的运行对象。
 pub mod containers;
 /// 稳定 Runtime 错误、原因链和结构化参数。

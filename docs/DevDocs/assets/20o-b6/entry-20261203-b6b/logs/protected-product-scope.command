@@ -1,0 +1,1 @@
+cmd /c git diff --exit-code 8aa1a813 -- core/rust/Cargo.toml core/rust/crates/xiao-xar core/rust/crates/xiao-runtime-abi core/rust/crates/xiao-intrinsics core/rust/crates/xiao-bytecode core/rust/crates/xiao-driver core/rust/crates/xiao-vm core/rust/crates/xiao-codegen-llvm stdlib docs/module-registry.json

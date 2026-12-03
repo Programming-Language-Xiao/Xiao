@@ -457,6 +457,11 @@ impl ObjectLayout {
             payload_align: std::mem::align_of::<T>(),
         }
     }
+
+    /// 返回对象头与固定载荷的分配字节数。
+    pub(crate) const fn allocation_overhead(self) -> usize {
+        std::mem::size_of::<ObjectHeader>().saturating_add(self.payload_size)
+    }
 }
 
 /// 引用计数的可插拔算术策略。
@@ -1014,8 +1019,9 @@ fn with_payload_mut<T: Any, R>(
 
 /// 计算对象头、静态载荷与载荷额外拥有的堆存储。
 fn object_bytes(payload: &dyn ObjectPayload) -> u64 {
-    let bytes = std::mem::size_of::<ObjectHeader>()
-        .saturating_add(payload.layout().payload_size)
+    let bytes = payload
+        .layout()
+        .allocation_overhead()
         .saturating_add(payload.owned_bytes());
     u64::try_from(bytes).unwrap_or(u64::MAX)
 }

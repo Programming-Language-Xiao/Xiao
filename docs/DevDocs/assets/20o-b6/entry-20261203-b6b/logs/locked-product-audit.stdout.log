@@ -1,0 +1,4 @@
+core/rust/Cargo.lock 新增锁定 zlib-rs 0.6.9，增加四条 Runtime 直接依赖
+tests/benchmarks/Cargo.lock 新增锁定 zlib-rs 0.6.9，增加四条 Runtime 直接依赖
+Runtime 选中 Rust 编码、Rust 解码与 Rust 分配器，归档沿用 rust_backend
+原始探针、锁和向量逐字核验通过
