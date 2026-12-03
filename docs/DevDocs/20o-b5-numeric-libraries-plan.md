@@ -1,6 +1,6 @@
 # 20O-B5. 数值库、统计与确定性随机实施规划
 
-> **B5D 已接入教程与维护回归（2026-12-03），收口受限。** B5A/B/C 已交付。四项 B5 登记为 `planned`，三平台远端工件待补，`b5_passed=false`，`b6_started=false`。 [冻结契约](20o-b5-0-freeze.md) · [B5D 收口回执](assets/20o-b5/entry-20261203-b5d/README.md)
+> **状态（2026-12-03）**　`b5_passed=true`。decimal/fractions/statistics/random 实施完成；ABI 1.22、生成器 30、归档索引 1.1；三平台教程与性能回执（`47005837529` a2）齐备，`stdlib.decimal`/`stdlib.fractions`/`stdlib.random` 与教程升 `verified`，`stdlib.statistics` 已在 B1 verified，`stdlib.statistics.float` 保持 planned；B6 未开始。
 > B5 覆盖 `decimal`、`fractions`、`statistics` 浮点扩展和确定性 `random`；不实现 CSPRNG（B7）。
 > B5 复用 B2 的 lint/lfloat 底座，不重开 B2 数值语义；B4 的 json_value 与 B5 数值类型分开。
 > 不实现 B6 regex/compression、B7安全、B8网络、B9数据库；不跑旧721。

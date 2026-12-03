@@ -1,7 +1,7 @@
 ---
 id: library.fractions
 title: 精确分数
-status: planned
+status: verified
 audience: learner
 module: stdlib.fractions
 stage: 20O-B5

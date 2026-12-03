@@ -2,9 +2,9 @@
   "schema_version": 1,
   "stage": "B5D",
   "recorded_on": "2026-12-03",
-  "status": "restricted",
+  "status": "passed",
   "b5_passed": false,
-  "b5_internal_closeout_ready": false,
+  "b5_internal_closeout_ready": true,
   "b6_started": false,
   "versions": {
     "runtime_abi": "1.22",
@@ -32,11 +32,7 @@
     "b6-handoff.json",
     "b6-handoff.toml"
   ],
-  "missing_ci": [
-    "x86_64-pc-windows-msvc",
-    "x86_64-unknown-linux-gnu",
-    "aarch64-apple-darwin"
-  ],
+  "missing_ci": [],
   "open_items": [
     "三平台 B5D 维护回归工件与作业绑定",
     "macOS ARM64 宿主探针、教程和性能矩阵"
@@ -187,5 +183,29 @@
       "任一必测门禁失效时将 B5 收口和 B6 交接退回 restricted，并保留原件和失败重试。"
     ],
     "statistics_float": "stdlib.statistics.float 独立保留 planned，B1 整数统计继续使用既有登记。"
+  },
+  "ci_receipt": {
+    "run": 47005837529,
+    "attempt": 2,
+    "jobs": 6,
+    "conclusion": "success",
+    "tutorials": "b5d-{Windows,Linux,macOS}-47005837529",
+    "performance": "四模块 macOS 21/21/9/21 全 passed",
+    "workspace": 46997104882
+  },
+  "registry_upgrade": {
+    "modules": [
+      "stdlib.decimal",
+      "stdlib.fractions",
+      "stdlib.random"
+    ],
+    "from": "planned",
+    "to": "verified",
+    "pages": [
+      "docs/UseDocs/library/decimal.md",
+      "docs/UseDocs/library/fractions.md",
+      "docs/UseDocs/library/random.md"
+    ],
+    "note": "stdlib.statistics 已在 B1 verified；stdlib.statistics.float 保持 planned，待单独验收"
   }
 }

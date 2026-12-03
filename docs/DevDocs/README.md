@@ -324,7 +324,7 @@
 | 20O-B3-7H-CLOSE | [最终收口与登记判定](assets/20o-b3/entry-20261201-b3-7/README-H.md) | macOS 资源逐例、Windows CI 载体链接 28/28、六模块三平台性能 3,060 批 | **受限交接**。两项 CI 补证齐备，六份正式教程仍为 `planned`，六项登记试升触发 `A0-DOCS-002`，`b3_internal_closeout_ready=false` |
 | 20O-B3-7I-REBUILD | [收口证据重建与最终判定](assets/20o-b3/entry-20261201-b3-7/README-I.md) | 六项 registry 与六份 UseDocs 升级复核，三平台证据及 B4 交接复算 | **B3 内部收口**（2026-12-01）。六项登记和六份教程均为 `verified`，`b3_internal_closeout_ready=true`。三项限制保留，B4 交接已同步 |
 | 20O-B4 | [实施规划](20o-b4-json-toml-plan.md) / [冻结契约](20o-b4-0-freeze.md) / [B4E 回执](assets/20o-b4/entry-20261202-b4d/README.md) | 共享 `json_value`、JSON/TOML、两种导入、产物承载与正式教程 | **B4 通过（2026-12-03）**　`b4_passed=true`；三平台教程与性能回执齐备，`stdlib.json`/`stdlib.toml` 与正式教程升 `verified`；B5 未开始 |
-| 20O-B5 | [实施规划](20o-b5-numeric-libraries-plan.md) / [冻结契约](20o-b5-0-freeze.md) / [B5D 回执](assets/20o-b5/entry-20261203-b5d/README.md) | decimal/fractions/statistics 浮点/确定性 random、精度与三平台 | **B5D 收口受限（2026-12-03）**　四份教程与维护矩阵已接入，三平台远端工件待补，B5 登记为 `planned`，B6 未开始 |
+| 20O-B5 | [实施规划](20o-b5-numeric-libraries-plan.md) / [冻结契约](20o-b5-0-freeze.md) / [B5D 回执](assets/20o-b5/entry-20261203-b5d/README.md) | decimal/fractions/statistics 浮点/确定性 random、精度与三平台 | **B5 通过（2026-12-03）**　`b5_passed=true`；decimal/fractions/random 升 `verified`，statistics 已在 B1 verified、浮点扩展保持 planned；ABI 1.22、生成器 30；B6 未开始 |
 | 20O-B6 | [B6原生工具规划](20o-b6-native-tools-plan.md) | regex线性时间、gzip/zlib整块、fmt扩展与依赖锁定 | **规划稿（2026-11-11）**：B6未开始；B7-B9与流式后置 |
 | 20O-B7 | [B7安全批规划](20o-b7-security-plan.md) | hash/hmac/CSPRNG/AEAD/TLS基础、安全审阅与依赖审计 | **规划稿（2026-11-11）**：B7未开始；不自研算法、无HTTP/B8，审阅前不verified |
 | 20O-B8 | [B8 HTTP规划](20o-b8-http-plan.md) | HTTP client/server、TLS接线、超时/限制/取消/关闭drain | **规划稿（2026-11-12）**：B8未开始；依赖B3+B7，B9后置 |

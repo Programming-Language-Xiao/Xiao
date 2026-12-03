@@ -1,7 +1,7 @@
 ---
 id: library.random
 title: 确定性随机
-status: planned
+status: verified
 audience: learner
 module: stdlib.random
 stage: 20O-B5

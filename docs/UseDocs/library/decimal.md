@@ -1,7 +1,7 @@
 ---
 id: library.decimal
 title: 精确十进制
-status: planned
+status: verified
 audience: learner
 module: stdlib.decimal
 stage: 20O-B5
