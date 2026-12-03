@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "gates": {
+    "check:docs": {
+      "command": [
+        "bun",
+        "run",
+        "check:docs"
+      ],
+      "exit": 0,
+      "stdout": {
+        "bytes": 38,
+        "sha256": "180356f92b7614b5407933a144d2548c550f051e9a8cfaa506373f6a4f09bc2b",
+        "text": "通过：未发现 A0 规则问题。\n"
+      },
+      "stderr": {
+        "bytes": 39,
+        "sha256": "3c0d7a02ef66c8fd45e55269144c131b8c773524f2d1155794924526fe4fcbac",
+        "text": "$ bun tools/repo-check/src/cli.ts docs\n"
+      }
+    },
+    "check:usedocs": {
+      "command": [
+        "bun",
+        "run",
+        "check:usedocs"
+      ],
+      "exit": 0,
+      "stdout": {
+        "bytes": 38,
+        "sha256": "180356f92b7614b5407933a144d2548c550f051e9a8cfaa506373f6a4f09bc2b",
+        "text": "通过：未发现 A0 规则问题。\n"
+      },
+      "stderr": {
+        "bytes": 42,
+        "sha256": "02033b06a17499d938d03b52015dea853d526492a32028e4837999f248f0be68",
+        "text": "$ bun tools/repo-check/src/cli.ts usedocs\n"
+      }
+    },
+    "check:layout": {
+      "command": [
+        "bun",
+        "run",
+        "check:layout"
+      ],
+      "exit": 0,
+      "stdout": {
+        "bytes": 38,
+        "sha256": "180356f92b7614b5407933a144d2548c550f051e9a8cfaa506373f6a4f09bc2b",
+        "text": "通过：未发现 A0 规则问题。\n"
+      },
+      "stderr": {
+        "bytes": 41,
+        "sha256": "b0d71635939588cd258f38802796f4250bc121eb18e6e83ea0f240df5e09af63",
+        "text": "$ bun tools/repo-check/src/cli.ts layout\n"
+      }
+    },
+    "git diff --check": {
+      "command": [
+        "cmd",
+        "/c",
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit": 0,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": ""
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": ""
+      }
+    },
+    "freeze/sources": {
+      "command": [
+        "python",
+        "-B",
+        "-X",
+        "utf8",
+        "docs\\DevDocs\\assets\\20o-b7\\entry-20261204-b7-0\\verify.py",
+        "--source-dir",
+        "target/b7-0/sources"
+      ],
+      "exit": 0,
+      "stdout": {
+        "bytes": 137,
+        "sha256": "210120a07c6633633937a5688b7097eef9ea34da4b7e37619c235d7eee767417",
+        "text": "B7-0: 5 modules, 22 signatures, 3 locks, 5 UTF-8/LF tutorials; SHA-256 71c234c27dfe2fab356c4d63cbea85cb1e693d05f1f41e15a831e4ee66b4d276\r\n"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": ""
+      }
+    }
+  },
+  "assembly_retries": [
+    {
+      "first_exit": 1,
+      "cause": "临时验证回执为 CRLF，外层 LF 检查拒绝",
+      "fix": "先将临时件转为 LF，再复跑全部验证"
+    }
+  ],
+  "scope": {
+    "head": "1c73064fc4f21b9b9ac1e2b32482840432d87bd5",
+    "staged_paths": [],
+    "worktree_paths": [
+      " M docs/DevDocs/20o-b7-security-plan.md",
+      "?? docs/DevDocs/20o-b7-0-freeze.md",
+      "?? docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/.gitattributes",
+      "?? docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/README.md",
+      "?? docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/advisories.json",
+      "?? docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/candidates.json",
+      "?? docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/freeze.json",
+      "?? docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/freeze.sha256",
+      "?? docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/logs/probe-raw.zip",
+      "?? docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/logs/probe.json",
+      "?? docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/logs/resolve-openssl.log",
+      "?? docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/logs/resolve-rustcrypto.log",
+      "?? docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/logs/resolve-selected.log",
+      "?? docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/logs/verification.json",
+      "?? docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/probe/licenses.zip",
+      "?? docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/probe/macos-cross.sh",
+      "?? docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/probe/openssl/Cargo.lock",
+      "?? docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/probe/openssl/Cargo.toml",
+      "?? docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/probe/openssl/src/main.rs",
+      "?? docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/probe/run.py",
+      "?? docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/probe/rustcrypto/Cargo.lock",
+      "?? docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/probe/rustcrypto/Cargo.toml",
+      "?? docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/probe/rustcrypto/src/main.rs",
+      "?? docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/probe/selected/Cargo.lock",
+      "?? docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/probe/selected/Cargo.toml",
+      "?? docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/probe/selected/src/main.rs",
+      "?? docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/probe/supply.py",
+      "?? docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/tutorials.json",
+      "?? docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/tutorials/aead.md",
+      "?? docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/tutorials/csprng.md",
+      "?? docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/tutorials/hash.md",
+      "?? docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/tutorials/hmac.md",
+      "?? docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/tutorials/tls.md",
+      "?? docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/vectors/known-answer.tsv",
+      "?? docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/vectors/sources.json",
+      "?? docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/verify.py"
+    ],
+    "new_text_utf8_lf": true
+  },
+  "tutorial_parser": {
+    "baseline": "1c73064fc4f21b9b9ac1e2b32482840432d87bd5",
+    "drafts": 5,
+    "import_spellings": [
+      "std",
+      "stdlib"
+    ],
+    "checked": 10,
+    "log": {
+      "bytes": 968,
+      "sha256": "207439b8a635c539959deefb450ededcbd877d332b5386cef7dd5ed65f0125cb",
+      "text": "['target\\\\b7-0\\\\parser\\\\tutorial-parse.exe', 'target\\\\b7-0\\\\parser\\\\aead-std.xiao', 'target\\\\b7-0\\\\parser\\\\aead-stdlib.xiao', 'target\\\\b7-0\\\\parser\\\\csprng-std.xiao', 'target\\\\b7-0\\\\parser\\\\csprng-stdlib.xiao', 'target\\\\b7-0\\\\parser\\\\hash-std.xiao', 'target\\\\b7-0\\\\parser\\\\hash-stdlib.xiao', 'target\\\\b7-0\\\\parser\\\\hmac-std.xiao', 'target\\\\b7-0\\\\parser\\\\hmac-stdlib.xiao', 'target\\\\b7-0\\\\parser\\\\tls-std.xiao', 'target\\\\b7-0\\\\parser\\\\tls-stdlib.xiao']\r\ntarget\\b7-0\\parser\\aead-std.xiao: diagnostics=0\r\ntarget\\b7-0\\parser\\aead-stdlib.xiao: diagnostics=0\r\ntarget\\b7-0\\parser\\csprng-std.xiao: diagnostics=0\r\ntarget\\b7-0\\parser\\csprng-stdlib.xiao: diagnostics=0\r\ntarget\\b7-0\\parser\\hash-std.xiao: diagnostics=0\r\ntarget\\b7-0\\parser\\hash-stdlib.xiao: diagnostics=0\r\ntarget\\b7-0\\parser\\hmac-std.xiao: diagnostics=0\r\ntarget\\b7-0\\parser\\hmac-stdlib.xiao: diagnostics=0\r\ntarget\\b7-0\\parser\\tls-std.xiao: diagnostics=0\r\ntarget\\b7-0\\parser\\tls-stdlib.xiao: diagnostics=0\r\nexit=0\r\n"
+    },
+    "exit": 0
+  },
+  "freeze_sha256": "71c234c27dfe2fab356c4d63cbea85cb1e693d05f1f41e15a831e4ee66b4d276"
+}

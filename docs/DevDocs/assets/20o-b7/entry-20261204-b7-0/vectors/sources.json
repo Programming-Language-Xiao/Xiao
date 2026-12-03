@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "known_answers": {
+    "path": "vectors/known-answer.tsv",
+    "rows": 7,
+    "bytes": 1550,
+    "sha256": "2a320695333fd8028296762d2dd04d4cac0fd5eb7cf68835489ad9426f734875"
+  },
+  "hash": {
+    "version": "NIST CAVP SHA byte-oriented short-message 发布包，以上游 ZIP 摘要固定",
+    "upstream": {
+      "path": "shabytetestvectors.zip",
+      "url": "https://csrc.nist.gov/CSRC/media/Projects/Cryptographic-Algorithm-Validation-Program/documents/shs/shabytetestvectors.zip",
+      "bytes": 4909729,
+      "sha256": "929ef80b7b3418aca026643f6f248815913b60e01741a44bba9e118067f4c9b8",
+      "attempt": 1,
+      "http_date": "Thu, 03 Dec 2026 20:25:28 GMT",
+      "failed_attempts": []
+    },
+    "selectors": [
+      {
+        "member": "shabytetestvectors/SHA256ShortMsg.rsp",
+        "length_bits": 24,
+        "member_sha256": "75e1cb83994638481808e225b9eb0c1ebd0c232d952ac42b61abce6363be283c"
+      },
+      {
+        "member": "shabytetestvectors/SHA384ShortMsg.rsp",
+        "length_bits": 24,
+        "member_sha256": "7ea7bcf00fadc20949fae63703e40681ddf288fea808471cb3cbc95f3ec16811"
+      },
+      {
+        "member": "shabytetestvectors/SHA512ShortMsg.rsp",
+        "length_bits": 24,
+        "member_sha256": "e53a36c03609e5a3e3cc4b6e117a499db7864c23ec825c6cec99503a45f40764"
+      }
+    ]
+  },
+  "hmac": {
+    "version": "RFC 4231 (2005-12) §4.2 case 1",
+    "upstream": {
+      "path": "rfc4231.txt",
+      "url": "https://www.rfc-editor.org/rfc/rfc4231.txt",
+      "bytes": 17725,
+      "sha256": "72178527ce93500e730bc8eb182b857e583096d652b64ece0879c52ba1df973b",
+      "attempt": 1,
+      "http_date": "Thu, 03 Dec 2026 20:25:28 GMT",
+      "failed_attempts": []
+    },
+    "tags": 3
+  },
+  "aead": {
+    "version": "RFC 8439 (2018-06) §2.8.2",
+    "upstream": {
+      "path": "rfc8439.txt",
+      "url": "https://www.rfc-editor.org/rfc/rfc8439.txt",
+      "bytes": 88847,
+      "sha256": "25bef70fbf7a07ff45c2fe4cb7c6ce954eac687413d8610603268b4e4415324c",
+      "attempt": 1,
+      "http_date": "Thu, 03 Dec 2026 20:25:28 GMT",
+      "failed_attempts": []
+    },
+    "tag_bytes": 16
+  },
+  "csprng": {
+    "deterministic_kat": false,
+    "source": "getrandom 0.2.17 backend contract",
+    "test_plan": "真实系统源，短读、失败和取消注入，检查零部分发布"
+  },
+  "tls": {
+    "version": "RFC 8448 (2019-01) §3 Simple 1-RTT Handshake",
+    "upstream": {
+      "path": "rfc8448.txt",
+      "url": "https://www.rfc-editor.org/rfc/rfc8448.txt",
+      "bytes": 159343,
+      "sha256": "6564d1376d1ec744fc7a9993da15ebc1b9be361908b166091f47ef605c537fba",
+      "attempt": 1,
+      "http_date": "Thu, 03 Dec 2026 20:25:28 GMT",
+      "failed_attempts": []
+    },
+    "transcript": [
+      {
+        "message": "ClientHello",
+        "bytes": 196,
+        "sha256": "4db255f30da09a407c841720be831a06a5aa9b3662a5f44267d37706b73c2b8c"
+      },
+      {
+        "message": "ServerHello",
+        "bytes": 90,
+        "sha256": "ed88d69f6adbcad682d3ba8cb92bf5692f0f2e9fb9279bce54673bbd0b08d5f9"
+      }
+    ],
+    "interop_plan": {
+      "tag": "openssl-4.0.4",
+      "commit": "17b1bb350226597ba99c8670164dc63576f0d715",
+      "archive_url": "https://github.com/openssl/openssl/releases/download/openssl-4.0.4/openssl-4.0.4.tar.gz",
+      "sha256": "88224ea8adb1e1802465e2c9095decc7ab8b44b55b9bcf734745bfc2acfa4cd2",
+      "evidence": "上游发布条目，互操作执行待 B7 产品批，执行前刷新公告"
+    },
+    "fixture_scope": "标准转录用于内部按字节的协议校核，私有受控 CA 用于同一验证路径的独立互操作"
+  }
+}
