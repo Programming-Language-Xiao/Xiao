@@ -1,0 +1,61 @@
+{
+  "request": {
+    "type": "verify",
+    "request_id": "verify-native-32-on-32",
+    "protocol_version": 1,
+    "core_version": 1,
+    "path": "D:\\project\\Xiao\\Xiao\\target\\b7-sec\\s-lf\\target\\b7-sec\\tutorials\\release-b7b_tls_tutorial_native-720a5b86\\as-written-o0\\program.exe",
+    "detail": true
+  },
+  "responses": [
+    {
+      "type": "hello",
+      "request_id": "hello",
+      "accepted": true,
+      "protocol_version": 1,
+      "core_version": 1,
+      "versions": {
+        "protocol": 1,
+        "core": 1,
+        "language": "0.1.0",
+        "runtime_abi": 65560,
+        "frontend": 1,
+        "driver": 1,
+        "bytecode_format": 4,
+        "codegen": 32
+      },
+      "capabilities": [
+        "run",
+        "run_archive",
+        "run_xiaoc",
+        "arguments",
+        "verify",
+        "cache",
+        "test",
+        "build",
+        "build_archive",
+        "environment",
+        "package",
+        "repl_packages",
+        "cancel"
+      ],
+      "error": null
+    },
+    {
+      "type": "result",
+      "request_id": "verify-native-32-on-32",
+      "operation": "verify",
+      "exit_code": 0,
+      "exit_name": "success",
+      "diagnostics": [],
+      "report": null,
+      "events": [],
+      "metrics": null,
+      "value": {
+        "kind": "verification",
+        "value": "{\"bytes\":2870784,\"kind\":\"native\",\"native_metadata\":{\"generator_version\":32,\"pointer_width\":64,\"required_capabilities\":258,\"required_features\":0,\"runtime_abi_max\":65560,\"runtime_abi_min\":65560,\"stdlib\":{\"language_version\":\"0.1.0\",\"runtime_abi_major\":1,\"runtime_abi_minor\":24,\"stdlib_interface_version\":1,\"target\":\"portable\"},\"target\":\"x86_64-pc-windows-msvc\",\"version\":1},\"release_report\":{\"artifact_sha256\":\"3a1e17cd4352dab628a380d45716b5d3fbeafdde83d11c6d8dc7a9ccedc704f7\",\"concurrency_matrix\":[{\"action\":{\"Reject\":{\"code\":\"XIAOC-005\"}},\"artifact\":\".xiaoc/concurrency/abi=1.20\",\"axis\":\"ConcurrentXiaoc\",\"evidence\":\"Verified\",\"runtime\":\"1.16\",\"status\":\"Current\"},{\"action\":{\"Reject\":{\"code\":\"XIAOC-005\"}},\"artifact\":\".xiaoc/concurrency/abi=1.20\",\"axis\":\"ConcurrentXiaoc\",\"evidence\":\"Verified\",\"runtime\":\"1.17\",\"status\":\"Current\"},{\"action\":{\"Reject\":{\"code\":\"XIAOC-005\"}},\"artifact\":\".xiaoc/concurrency/abi=1.20\",\"axis\":\"ConcurrentXiaoc\",\"evidence\":\"Verified\",\"runtime\":\"1.18\",\"status\":\"Current\"},{\"action\":{\"Reject\":{\"code\":\"XIAOC-005\"}},\"artifact\":\".xiaoc/concurrency/abi=1.20\",\"axis\":\"ConcurrentXiaoc\",\"evidence\":\"Verified\",\"runtime\":\"1.19\",\"status\":\"Current\"},{\"action\":\"Direct\",\"artifact\":\".xiaoc/concurrency/abi=1.20\",\"axis\":\"ConcurrentXiaoc\",\"evidence\":\"Verified\",\"runtime\":\"1.20\",\"status\":\"Current\"},{\"action\":{\"Reject\":{\"code\":\"X17-XAR-007\"}},\"artifact\":\".xar/concurrency/abi=1.20\",\"axis\":\"ConcurrentArchive\",\"evidence\":\"Verified\",\"runtime\":\"1.16\",\"status\":\"Current\"},{\"action\":{\"Reject\":{\"code\":\"X17-XAR-007\"}},\"artifact\":\".xar/concurrency/abi=1.20\",\"axis\":\"ConcurrentArchive\",\"evidence\":\"Verified\",\"runtime\":\"1.17\",\"status\":\"Current\"},{\"action\":{\"Reject\":{\"code\":\"X17-XAR-007\"}},\"artifact\":\".xar/concurrency/abi=1.20\",\"axis\":\"ConcurrentArchive\",\"evidence\":\"Verified\",\"runtime\":\"1.18\",\"status\":\"Current\"},{\"action\":{\"Reject\":{\"code\":\"X17-XAR-007\"}},\"artifact\":\".xar/concurrency/abi=1.20\",\"axis\":\"ConcurrentArchive\",\"evidence\":\"Verified\",\"runtime\":\"1.19\",\"status\":\"Current\"},{\"action\":\"Direct\",\"artifact\":\".xar/concurrency/abi=1.20\",\"axis\":\"ConcurrentArchive\",\"evidence\":\"Verified\",\"runtime\":\"1.20\",\"status\":\"Current\"},{\"action\":{\"Reject\":{\"code\":\"X17-XAR-007\"}},\"artifact\":\"native/concurrency/abi=1.20\",\"axis\":\"ConcurrentNative\",\"evidence\":\"Verified\",\"runtime\":\"1.16\",\"status\":\"Current\"},{\"action\":{\"Reject\":{\"code\":\"X17-XAR-007\"}},\"artifact\":\"native/concurrency/abi=1.20\",\"axis\":\"ConcurrentNative\",\"evidence\":\"Verified\",\"runtime\":\"1.17\",\"status\":\"Current\"},{\"action\":{\"Reject\":{\"code\":\"X17-XAR-007\"}},\"artifact\":\"native/concurrency/abi=1.20\",\"axis\":\"ConcurrentNative\",\"evidence\":\"Verified\",\"runtime\":\"1.18\",\"status\":\"Current\"},{\"action\":{\"Reject\":{\"code\":\"X17-XAR-007\"}},\"artifact\":\"native/concurrency/abi=1.20\",\"axis\":\"ConcurrentNative\",\"evidence\":\"Verified\",\"runtime\":\"1.19\",\"status\":\"Current\"},{\"action\":\"Direct\",\"artifact\":\"native/concurrency/abi=1.20\",\"axis\":\"ConcurrentNative\",\"evidence\":\"Verified\",\"runtime\":\"1.20\",\"status\":\"Current\"}],\"generator_version\":32,\"metadata_validation\":\"verified\",\"reproducibility\":{\"status\":\"not-measured\"},\"required_capabilities\":258,\"required_features\":0,\"runtime_abi\":{\"max\":65560,\"min\":65560},\"schema_version\":1,\"signature\":{\"status\":\"unsigned\"},\"standard_library\":{\"language_version\":\"0.1.0\",\"runtime_abi_major\":1,\"runtime_abi_minor\":24,\"stdlib_interface_version\":1,\"target\":\"portable\"},\"target_platform\":\"x86_64-pc-windows-msvc\"},\"valid\":true}"
+      },
+      "artifact": null
+    }
+  ]
+}

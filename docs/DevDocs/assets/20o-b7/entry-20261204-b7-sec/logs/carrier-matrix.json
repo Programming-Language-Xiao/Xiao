@@ -1,0 +1,424 @@
+{
+  "baseline": "ad4cf9c7",
+  "cores": {
+    "31": "58a1fda6a4c0ab69014078f4ba6ef06a7d0072dd7f324afb8743dfb381a02bc7",
+    "32": "0d9ac5bc686940513e2b43dd7ba73abbeab492e1acba1e86005141332e44191b"
+  },
+  "shared_source_sha256": "d6d6ce5a5d7a9af2e1b8425f40e901d7b216878ecc963f9d2424d3cebc9ffdbb",
+  "shared_archive_cache": {
+    "31": {
+      "cold": [
+        {
+          "digest": "b3758b11270ad12424c29111874bca6877ec5351315dce9ab98a71689c776b18",
+          "module": "entry",
+          "object_kind": "xiaoc",
+          "reason": "cache_miss",
+          "recompile_reason": "cache_miss",
+          "recompiled": true,
+          "status": "written",
+          "verified": true
+        }
+      ],
+      "warm": [
+        {
+          "digest": "b3758b11270ad12424c29111874bca6877ec5351315dce9ab98a71689c776b18",
+          "module": "entry",
+          "object_kind": "xiaoc",
+          "reason": "cache_hit_verified",
+          "recompile_reason": null,
+          "recompiled": false,
+          "status": "hit",
+          "verified": true
+        }
+      ],
+      "archive_sha256": "c2960e13c6a7847c330f779f5d52bc5ea304471cf19c1f78f466a4c52e737e77",
+      "dependency_lock_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generator": 31,
+      "runtime_abi": {
+        "max": 65559,
+        "min": 65559
+      },
+      "archive_index": [
+        1,
+        1
+      ],
+      "optimization": "xiao-opt-fnv1a64-c9a51e2f812cc552"
+    },
+    "32": {
+      "cold": [
+        {
+          "digest": "82ac885e39037a7b905173afae9f07fae63197ee0c8f629f0f51d31e97ec3535",
+          "module": "entry",
+          "object_kind": "xiaoc",
+          "reason": "cache_miss",
+          "recompile_reason": "cache_miss",
+          "recompiled": true,
+          "status": "written",
+          "verified": true
+        }
+      ],
+      "warm": [
+        {
+          "digest": "82ac885e39037a7b905173afae9f07fae63197ee0c8f629f0f51d31e97ec3535",
+          "module": "entry",
+          "object_kind": "xiaoc",
+          "reason": "cache_hit_verified",
+          "recompile_reason": null,
+          "recompiled": false,
+          "status": "hit",
+          "verified": true
+        }
+      ],
+      "archive_sha256": "3a37c85e86a2d777027a52976755f2c563d5c507c161e7b0c5799f9af24af244",
+      "dependency_lock_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generator": 32,
+      "runtime_abi": {
+        "max": 65560,
+        "min": 65560
+      },
+      "archive_index": [
+        1,
+        1
+      ],
+      "optimization": "xiao-opt-fnv1a64-c9a51e2f812cc552"
+    }
+  },
+  "rows": [
+    {
+      "producer": 31,
+      "consumer": 31,
+      "artifact": "shared.xiaoc",
+      "operation": "run_xiaoc",
+      "sha256": "b3758b11270ad12424c29111874bca6877ec5351315dce9ab98a71689c776b18",
+      "capabilities": 32,
+      "exit": 0,
+      "code": null,
+      "events": 27,
+      "stdout_utf8_bytes": 5
+    },
+    {
+      "producer": 31,
+      "consumer": 31,
+      "artifact": "shared.xar",
+      "operation": "run_archive",
+      "sha256": "c2960e13c6a7847c330f779f5d52bc5ea304471cf19c1f78f466a4c52e737e77",
+      "capabilities": 32,
+      "exit": 0,
+      "code": null,
+      "events": 27,
+      "stdout_utf8_bytes": 5
+    },
+    {
+      "producer": 32,
+      "consumer": 31,
+      "artifact": "shared.xiaoc",
+      "operation": "run_xiaoc",
+      "sha256": "82ac885e39037a7b905173afae9f07fae63197ee0c8f629f0f51d31e97ec3535",
+      "capabilities": 32,
+      "exit": 2,
+      "code": "X11-XIAOC-001",
+      "events": 0,
+      "stdout_utf8_bytes": 0
+    },
+    {
+      "producer": 32,
+      "consumer": 31,
+      "artifact": "shared.xar",
+      "operation": "run_archive",
+      "sha256": "3a37c85e86a2d777027a52976755f2c563d5c507c161e7b0c5799f9af24af244",
+      "capabilities": 32,
+      "exit": 2,
+      "code": "X17-XAR-007",
+      "events": 0,
+      "stdout_utf8_bytes": 0
+    },
+    {
+      "producer": 32,
+      "consumer": 31,
+      "artifact": "hash-std",
+      "operation": "run_xiaoc",
+      "sha256": "5c0618608c96987996a646b8ca1f3a7cbb9dae22ad46c497bcaf5ff8a9c3243b",
+      "capabilities": 32,
+      "exit": 2,
+      "code": "X11-XIAOC-001",
+      "events": 0,
+      "stdout_utf8_bytes": 0
+    },
+    {
+      "producer": 32,
+      "consumer": 31,
+      "artifact": "hash-stdlib",
+      "operation": "run_xiaoc",
+      "sha256": "b77be1fab989b8331b548147d7b5cc0e4f922a411976ea10a66ed0f318fb20c5",
+      "capabilities": 32,
+      "exit": 2,
+      "code": "X11-XIAOC-001",
+      "events": 0,
+      "stdout_utf8_bytes": 0
+    },
+    {
+      "producer": 32,
+      "consumer": 31,
+      "artifact": "hmac-std",
+      "operation": "run_xiaoc",
+      "sha256": "397aca1a9a64e90168e0497df9fd8e45f018000fc043f9b21e4e8521486c3c5f",
+      "capabilities": 288,
+      "exit": 2,
+      "code": "X11-XIAOC-001",
+      "events": 0,
+      "stdout_utf8_bytes": 0
+    },
+    {
+      "producer": 32,
+      "consumer": 31,
+      "artifact": "hmac-stdlib",
+      "operation": "run_xiaoc",
+      "sha256": "2cf35c9337907e9f2de94a7f7f023c2ad0aef78b43088640c841304af00909c4",
+      "capabilities": 288,
+      "exit": 2,
+      "code": "X11-XIAOC-001",
+      "events": 0,
+      "stdout_utf8_bytes": 0
+    },
+    {
+      "producer": 32,
+      "consumer": 31,
+      "artifact": "csprng-std",
+      "operation": "run_xiaoc",
+      "sha256": "d709a8e7a12ad6425fe89c8636003170024dfdc97504323a79e67235fc403219",
+      "capabilities": 288,
+      "exit": 2,
+      "code": "X11-XIAOC-001",
+      "events": 0,
+      "stdout_utf8_bytes": 0
+    },
+    {
+      "producer": 32,
+      "consumer": 31,
+      "artifact": "csprng-stdlib",
+      "operation": "run_xiaoc",
+      "sha256": "4a033dd8fbe4de76ceb31f36132ea897e45ec0f381ac7f7e23ab0e7460b793f6",
+      "capabilities": 288,
+      "exit": 2,
+      "code": "X11-XIAOC-001",
+      "events": 0,
+      "stdout_utf8_bytes": 0
+    },
+    {
+      "producer": 32,
+      "consumer": 31,
+      "artifact": "aead-std",
+      "operation": "run_xiaoc",
+      "sha256": "650eb5d02314a9713db9f166a3fd78d55b34b21b99bb2a12ca4bece3f51ad6f2",
+      "capabilities": 288,
+      "exit": 2,
+      "code": "X11-XIAOC-001",
+      "events": 0,
+      "stdout_utf8_bytes": 0
+    },
+    {
+      "producer": 32,
+      "consumer": 31,
+      "artifact": "aead-stdlib",
+      "operation": "run_xiaoc",
+      "sha256": "141fe7eed2a59a3d84741f910b7b1308adf4fe44c0e538f53f1b95e7db1a50af",
+      "capabilities": 288,
+      "exit": 2,
+      "code": "X11-XIAOC-001",
+      "events": 0,
+      "stdout_utf8_bytes": 0
+    },
+    {
+      "producer": 32,
+      "consumer": 31,
+      "artifact": "tls-std",
+      "operation": "run_xiaoc",
+      "sha256": "a2c36861675f5a82917124b8915b01692fc0a9851be22d216f9cd133ce9972ac",
+      "capabilities": 290,
+      "exit": 2,
+      "code": "X11-XIAOC-001",
+      "events": 0,
+      "stdout_utf8_bytes": 0
+    },
+    {
+      "producer": 32,
+      "consumer": 31,
+      "artifact": "tls-stdlib",
+      "operation": "run_xiaoc",
+      "sha256": "0b7e23ef632cf3bf732a8b15e8b8ae0cd5057b23db30b95fb706bd519db2cf24",
+      "capabilities": 290,
+      "exit": 2,
+      "code": "X11-XIAOC-001",
+      "events": 0,
+      "stdout_utf8_bytes": 0
+    },
+    {
+      "producer": 31,
+      "consumer": 32,
+      "artifact": "shared.xiaoc",
+      "operation": "run_xiaoc",
+      "sha256": "b3758b11270ad12424c29111874bca6877ec5351315dce9ab98a71689c776b18",
+      "capabilities": 32,
+      "exit": 2,
+      "code": "X11-XIAOC-001",
+      "events": 0,
+      "stdout_utf8_bytes": 0
+    },
+    {
+      "producer": 31,
+      "consumer": 32,
+      "artifact": "shared.xar",
+      "operation": "run_archive",
+      "sha256": "c2960e13c6a7847c330f779f5d52bc5ea304471cf19c1f78f466a4c52e737e77",
+      "capabilities": 32,
+      "exit": 2,
+      "code": "X17-XAR-007",
+      "events": 0,
+      "stdout_utf8_bytes": 0
+    },
+    {
+      "producer": 32,
+      "consumer": 32,
+      "artifact": "shared.xiaoc",
+      "operation": "run_xiaoc",
+      "sha256": "82ac885e39037a7b905173afae9f07fae63197ee0c8f629f0f51d31e97ec3535",
+      "capabilities": 32,
+      "exit": 0,
+      "code": null,
+      "events": 27,
+      "stdout_utf8_bytes": 5
+    },
+    {
+      "producer": 32,
+      "consumer": 32,
+      "artifact": "shared.xar",
+      "operation": "run_archive",
+      "sha256": "3a37c85e86a2d777027a52976755f2c563d5c507c161e7b0c5799f9af24af244",
+      "capabilities": 32,
+      "exit": 0,
+      "code": null,
+      "events": 27,
+      "stdout_utf8_bytes": 5
+    },
+    {
+      "producer": 32,
+      "consumer": 32,
+      "artifact": "hash-std",
+      "operation": "run_xiaoc",
+      "sha256": "5c0618608c96987996a646b8ca1f3a7cbb9dae22ad46c497bcaf5ff8a9c3243b",
+      "capabilities": 32,
+      "exit": 0,
+      "code": null,
+      "events": 30,
+      "stdout_utf8_bytes": 68
+    },
+    {
+      "producer": 32,
+      "consumer": 32,
+      "artifact": "hash-stdlib",
+      "operation": "run_xiaoc",
+      "sha256": "b77be1fab989b8331b548147d7b5cc0e4f922a411976ea10a66ed0f318fb20c5",
+      "capabilities": 32,
+      "exit": 0,
+      "code": null,
+      "events": 30,
+      "stdout_utf8_bytes": 68
+    },
+    {
+      "producer": 32,
+      "consumer": 32,
+      "artifact": "hmac-std",
+      "operation": "run_xiaoc",
+      "sha256": "397aca1a9a64e90168e0497df9fd8e45f018000fc043f9b21e4e8521486c3c5f",
+      "capabilities": 288,
+      "exit": 0,
+      "code": null,
+      "events": 63,
+      "stdout_utf8_bytes": 11
+    },
+    {
+      "producer": 32,
+      "consumer": 32,
+      "artifact": "hmac-stdlib",
+      "operation": "run_xiaoc",
+      "sha256": "2cf35c9337907e9f2de94a7f7f023c2ad0aef78b43088640c841304af00909c4",
+      "capabilities": 288,
+      "exit": 0,
+      "code": null,
+      "events": 63,
+      "stdout_utf8_bytes": 11
+    },
+    {
+      "producer": 32,
+      "consumer": 32,
+      "artifact": "csprng-std",
+      "operation": "run_xiaoc",
+      "sha256": "d709a8e7a12ad6425fe89c8636003170024dfdc97504323a79e67235fc403219",
+      "capabilities": 288,
+      "exit": 0,
+      "code": null,
+      "events": 47,
+      "stdout_utf8_bytes": 25
+    },
+    {
+      "producer": 32,
+      "consumer": 32,
+      "artifact": "csprng-stdlib",
+      "operation": "run_xiaoc",
+      "sha256": "4a033dd8fbe4de76ceb31f36132ea897e45ec0f381ac7f7e23ab0e7460b793f6",
+      "capabilities": 288,
+      "exit": 0,
+      "code": null,
+      "events": 47,
+      "stdout_utf8_bytes": 25
+    },
+    {
+      "producer": 32,
+      "consumer": 32,
+      "artifact": "aead-std",
+      "operation": "run_xiaoc",
+      "sha256": "650eb5d02314a9713db9f166a3fd78d55b34b21b99bb2a12ca4bece3f51ad6f2",
+      "capabilities": 288,
+      "exit": 0,
+      "code": null,
+      "events": 101,
+      "stdout_utf8_bytes": 24
+    },
+    {
+      "producer": 32,
+      "consumer": 32,
+      "artifact": "aead-stdlib",
+      "operation": "run_xiaoc",
+      "sha256": "141fe7eed2a59a3d84741f910b7b1308adf4fe44c0e538f53f1b95e7db1a50af",
+      "capabilities": 288,
+      "exit": 0,
+      "code": null,
+      "events": 101,
+      "stdout_utf8_bytes": 24
+    },
+    {
+      "producer": 32,
+      "consumer": 32,
+      "artifact": "tls-std",
+      "operation": "run_xiaoc",
+      "sha256": "a2c36861675f5a82917124b8915b01692fc0a9851be22d216f9cd133ce9972ac",
+      "capabilities": 290,
+      "exit": 0,
+      "code": null,
+      "events": 44,
+      "stdout_utf8_bytes": 17
+    },
+    {
+      "producer": 32,
+      "consumer": 32,
+      "artifact": "tls-stdlib",
+      "operation": "run_xiaoc",
+      "sha256": "0b7e23ef632cf3bf732a8b15e8b8ae0cd5057b23db30b95fb706bd519db2cf24",
+      "capabilities": 290,
+      "exit": 0,
+      "code": null,
+      "events": 44,
+      "stdout_utf8_bytes": 17
+    }
+  ]
+}

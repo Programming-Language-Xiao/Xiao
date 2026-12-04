@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "batch": "B7-REVIEW-DELTA",
+  "date": "2026-12-05",
+  "local_execution_time": "2026-12-04T15:44:26+08:00",
+  "base_commit": "05cc16c004c851e915f614ced385f37ce214ff60",
+  "base_tree": "ad8c7d47913cf7061f5a3508056f4362421b5368",
+  "reviewed_commit": "8ca9d1959d89d111e6a3ca9767483a819bf65fa9",
+  "reviewed_tree": "6db634f591a157f47707b2f92cad4c8f57dffb57",
+  "worktree_head": "8ca9d1959d89d111e6a3ca9767483a819bf65fa9",
+  "worktree_tracked_clean": true,
+  "previous_identity": {
+    "path": "identity-05cc16c0.json",
+    "sha256": "efa9718b7ac5b8eee4a6647fb0e92739f8ee9625ecbed758f7fd5acbe0a587a4"
+  },
+  "snapshot": {
+    "relative_path": "target/b7-review-delta-8ca9d195/src",
+    "archive": {
+      "path": "target/b7-review-delta-8ca9d195/8ca9d195.tar",
+      "bytes": 1256366080,
+      "sha256": "2d78b18f74bf72fe6c1fc1f5ec4eb2f6c9207d149428131a4befbc39c3f4ecd7"
+    },
+    "command": [
+      "cmd",
+      "/c",
+      "git",
+      "-c",
+      "core.autocrlf=false",
+      "-c",
+      "core.eol=lf",
+      "archive",
+      "--format=tar",
+      "--output=target/b7-review-delta-8ca9d195/8ca9d195.tar",
+      "8ca9d1959d89d111e6a3ca9767483a819bf65fa9"
+    ]
+  },
+  "locks": {
+    "core/rust/Cargo.lock": {
+      "git_blob": "e95b0373aae1b02988bbd999e21787e397c39ee9",
+      "bytes": 22052,
+      "sha256": "bcd99652cad35fd81f02fcab219e4f5268155306a7041421a1d2a5bb0279f625"
+    },
+    "tests/benchmarks/Cargo.lock": {
+      "git_blob": "073a7ab3f45de58bdfd5de53998d2887ea7598c7",
+      "bytes": 21656,
+      "sha256": "3dae0024138d33444017d08c42ce40380c66f064e0cc6321ae28206b91346d6c"
+    }
+  },
+  "frozen_contracts": {
+    "docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/freeze.json": {
+      "git_blob": "3ea11f60378fed00b8e4842f1b41690b398ed6ce",
+      "bytes": 68018,
+      "sha256": "71c234c27dfe2fab356c4d63cbea85cb1e693d05f1f41e15a831e4ee66b4d276"
+    },
+    "docs/DevDocs/20o-b7-0-freeze.md": {
+      "git_blob": "fac58c615fc6b0469256f421e2e8811d644b14fd",
+      "bytes": 30514,
+      "sha256": "39bc8cbea1d6add72fc44c62686af37ec3898c253241db43214cac9f1862faee"
+    }
+  },
+  "platform": {
+    "target": "x86_64-pc-windows-msvc",
+    "host": "Windows-11-10.0.26200-SP0",
+    "machine": "AMD64",
+    "ci_run_job_attempt": null
+  },
+  "tools": {
+    "rustc": {
+      "version": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: x86_64-pc-windows-msvc\nrelease: 1.96.0\nLLVM version: 22.1.2",
+      "path": "C:\\Users\\xiaoc\\.rustup\\toolchains\\1.96.0-x86_64-pc-windows-msvc\\bin\\rustc.exe",
+      "bytes": 111104,
+      "sha256": "acb138286bbe20c6cf3ec39a7e0a68c3fab0cd949baa2912cf466514d0d531ab"
+    },
+    "cargo": {
+      "version": "cargo 1.96.0 (30a34c682 2026-05-25)"
+    }
+  },
+  "commits": [
+    "ff004b07c1ebd46b5b6f0d8f46d453c78cf88e7f",
+    "40dd31558cec3f4b8e33f0e65c4a56bb61e261c3",
+    "8ca9d1959d89d111e6a3ca9767483a819bf65fa9"
+  ],
+  "diff_files": [
+    {
+      "status": "M",
+      "path": ".gitattributes",
+      "git_blob": "c6ee4eef4f3dde584e4c168282c69aeade90307f",
+      "bytes": 1582,
+      "sha256": "ce9cd38df48a85689ed0c45d5c088ea8627137e7103d100b209fb51f37f74dfe"
+    },
+    {
+      "status": "M",
+      "path": "core/rust/crates/xiao-codegen-llvm/src/toolchain.rs",
+      "git_blob": "e6d9dc5d00805894f4871ad1464b075841531a0f",
+      "bytes": 53260,
+      "sha256": "82b7430a04164c9cf364c6a1ea2c5a9957f4fa0fba576796c90909db3a9b8c88"
+    },
+    {
+      "status": "M",
+      "path": "core/rust/crates/xiao-runtime/src/aead/mod.rs",
+      "git_blob": "01510c563a5d18c8e2e3ebca490c94a93a7f8828",
+      "bytes": 19111,
+      "sha256": "e661bc65ad0b006589a7b99eec661779b06cd9ebbab117cf3bb343fb69d660a5"
+    },
+    {
+      "status": "M",
+      "path": "core/rust/crates/xiao-runtime/src/aead/tests.rs",
+      "git_blob": "14c12cf6e3a05b8921139cf2026c5c958496e8ef",
+      "bytes": 27863,
+      "sha256": "8d378861a81c477d9970bba433f7bc00e2e4bbfeef6ba9b4a8465d643f09d8e1"
+    },
+    {
+      "status": "M",
+      "path": "core/rust/crates/xiao-runtime/src/crypto.rs",
+      "git_blob": "25b2f64b74f175d7da6ff77f438023882a7f01e4",
+      "bytes": 5267,
+      "sha256": "3bf610a6ea05948986e91a79e364067e1352adbf1272e5f7c71a6b81a57cdc36"
+    },
+    {
+      "status": "A",
+      "path": "core/rust/crates/xiao-runtime/src/crypto_tests.rs",
+      "git_blob": "65e072aab934ed3f516f684340721490dfcaf1fe",
+      "bytes": 5232,
+      "sha256": "8bba0f1bf092520d7eb04642c96952549403cd2d305116131eaae7f9765ad5b5"
+    },
+    {
+      "status": "M",
+      "path": "core/rust/crates/xiao-runtime/src/hash/mod.rs",
+      "git_blob": "dfa8dc4d468084208ecc5054dd3056b07184de10",
+      "bytes": 4833,
+      "sha256": "daed392591b350cfd3da6865596fd3fc16b4ff6519b2e700d3e4b232d527043e"
+    },
+    {
+      "status": "M",
+      "path": "core/rust/crates/xiao-runtime/src/hmac/mod.rs",
+      "git_blob": "d1db05d25086bb0bd2768cf98e20b53cbd1e2753",
+      "bytes": 6204,
+      "sha256": "8b7820f4306a6716030d32251d23f816e3dda4e9f34f87edd6fa9ee90cb2aa5e"
+    },
+    {
+      "status": "A",
+      "path": "docs/DevDocs/assets/20o-b7/entry-20261204-b7-fix-sec/README.md",
+      "git_blob": "fd49f22295d80e48e9e15675a9f0729958ba3555",
+      "bytes": 4491,
+      "sha256": "57374accc1240fb1cfba0a417c39b029c86cd84318dc86dd0cccee23a062e18f"
+    }
+  ],
+  "products": {
+    "runtime_release_rlib": {
+      "path": "target/b7-review-delta-8ca9d195/build/release/libxiao_runtime.rlib",
+      "sha256": "8b5e3d3663f000b550f23076e43ecfcf71080edbdb1e9db3514f176c53334d15"
+    },
+    "runtime_lib_test_executables": {
+      "dev": {
+        "path": "target/b7-review-delta-8ca9d195/build/debug/deps/xiao_runtime-4ffb1f99f33c582d.exe",
+        "sha256": "d9bfe762fdd57af0459ee2190f349110f841a3232beaa82ca2175a559179b3b5"
+      },
+      "release": {
+        "path": "target/b7-review-delta-8ca9d195/build/release/deps/xiao_runtime-e7a687c32371e1f2.exe",
+        "sha256": "bb910e4d644ec04aa3b166f35a95fa97acb047e0c43632ff957ea875ed9d8fa3"
+      }
+    },
+    "hash_copy_cancel_probe": {
+      "path": "target/b7-review-delta-8ca9d195/hash_copy_cancel.exe",
+      "sha256": "7f238aab5fca36d3e6efeeb0cd79d249fb378cc430838aded6e9b73d255e2416"
+    },
+    "release_core_executable": null
+  },
+  "evidence": {
+    "logs/delta/exact-replay.json": {
+      "bytes": 7153,
+      "sha256": "ad458948838587a549a37e1dbbbe23a33a4f5f50ff9d24f1b8d53d2695be1c31"
+    },
+    "logs/delta/hash-copy-cancel.json": {
+      "bytes": 2313,
+      "sha256": "9dca93feebab7f4551ee7052fbdc290ffb799a9adaa60bedbc4f2b00cb4241d4"
+    },
+    "logs/delta/tls-features.json": {
+      "bytes": 3446,
+      "sha256": "84b6c9ca5cbf47afb952bb24f672c3be16a0d41395864698d6786609cc1e6d82"
+    },
+    "probes/delta/hash_copy_cancel.rs": {
+      "bytes": 3897,
+      "sha256": "17cfe0b60c9746ab2b6a12615016e1b1412ee58813b6186a4a7af28df8bba4ac"
+    }
+  }
+}

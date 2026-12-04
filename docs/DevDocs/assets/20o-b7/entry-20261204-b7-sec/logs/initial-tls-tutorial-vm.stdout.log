@@ -1,0 +1,18 @@
+
+running 1 test
+test b7b_tls_tutorial_vm ... FAILED
+
+failures:
+
+---- b7b_tls_tutorial_vm stdout ----
+
+thread 'b7b_tls_tutorial_vm' (47400) panicked at crates\xiao-driver\tests\support\tutorial_execution.rs:71:39:
+called `Result::unwrap()` on an `Err` value: Os { code: 183, kind: AlreadyExists, message: "当文件已存在时，无法创建该文件。" }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    b7b_tls_tutorial_vm
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.24s
+

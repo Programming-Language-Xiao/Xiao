@@ -1,0 +1,20 @@
+warning: use of deprecated function `rustls::crypto::ring::default_provider`: no support for post-quantum algorithms
+   --> D:\project\Xiao\Xiao\docs\DevDocs\assets\20o-b7\entry-20261204-b7-sec\probes\kernel.rs:106:97
+    |
+106 |     WebPkiServerVerifier::builder_with_provider(Arc::new(roots), Arc::new(rustls::crypto::ring::default_provider()))
+    |                                                                                                 ^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(deprecated)]` on by default
+
+warning: use of deprecated function `rustls::crypto::ring::default_provider`: no support for post-quantum algorithms
+   --> D:\project\Xiao\Xiao\docs\DevDocs\assets\20o-b7\entry-20261204-b7-sec\probes\kernel.rs:117:85
+    |
+117 |     let config = ServerConfig::builder_with_provider(Arc::new(rustls::crypto::ring::default_provider()))
+    |                                                                                     ^^^^^^^^^^^^^^^^
+
+error: crate `ring` required to be available in rlib format, but was not found in this form
+
+error: crate `webpki` required to be available in rlib format, but was not found in this form
+
+error: aborting due to 2 previous errors; 2 warnings emitted
+

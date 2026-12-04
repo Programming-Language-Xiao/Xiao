@@ -1,0 +1,36 @@
+0000000000000000 <_ZN54_$LT$$u5b$T$u5d$$u20$as$u20$subtle..ConstantTimeEq$GT$5ct_eq17h94c2dd711c0d0a2dE>:
+       0: 41 57                        	pushq	%r15
+       2: 41 56                        	pushq	%r14
+       4: 56                           	pushq	%rsi
+       5: 57                           	pushq	%rdi
+       6: 53                           	pushq	%rbx
+       7: 48 83 ec 20                  	subq	$0x20, %rsp
+       b: 4c 39 ca                     	cmpq	%r9, %rdx
+       e: 75 31                        	jne	0x41 <_ZN54_$LT$$u5b$T$u5d$$u20$as$u20$subtle..ConstantTimeEq$GT$5ct_eq17h94c2dd711c0d0a2dE+0x41>
+      10: 4c 89 c6                     	movq	%r8, %rsi
+      13: 48 89 d3                     	movq	%rdx, %rbx
+      16: 49 89 ce                     	movq	%rcx, %r14
+      19: 40 b7 01                     	movb	$0x1, %dil
+      1c: 31 c0                        	xorl	%eax, %eax
+      1e: 66 90                        	nop
+      20: 4c 8d 78 01                  	leaq	0x1(%rax), %r15
+      24: 41 0f b6 0c 06               	movzbl	(%r14,%rax), %ecx
+      29: 3a 0c 06                     	cmpb	(%rsi,%rax), %cl
+      2c: 0f 94 c1                     	sete	%cl
+      2f: e8 00 00 00 00               	callq	0x34 <_ZN54_$LT$$u5b$T$u5d$$u20$as$u20$subtle..ConstantTimeEq$GT$5ct_eq17h94c2dd711c0d0a2dE+0x34>
+		0000000000000030:  IMAGE_REL_AMD64_REL32	_ZN6subtle9black_box17hede518d7b71e1b01E
+      34: 40 20 c7                     	andb	%al, %dil
+      37: 4c 89 f8                     	movq	%r15, %rax
+      3a: 4c 39 fb                     	cmpq	%r15, %rbx
+      3d: 75 e1                        	jne	0x20 <_ZN54_$LT$$u5b$T$u5d$$u20$as$u20$subtle..ConstantTimeEq$GT$5ct_eq17h94c2dd711c0d0a2dE+0x20>
+      3f: eb 02                        	jmp	0x43 <_ZN54_$LT$$u5b$T$u5d$$u20$as$u20$subtle..ConstantTimeEq$GT$5ct_eq17h94c2dd711c0d0a2dE+0x43>
+      41: 31 ff                        	xorl	%edi, %edi
+      43: 89 f9                        	movl	%edi, %ecx
+      45: 48 83 c4 20                  	addq	$0x20, %rsp
+      49: 5b                           	popq	%rbx
+      4a: 5f                           	popq	%rdi
+      4b: 5e                           	popq	%rsi
+      4c: 41 5e                        	popq	%r14
+      4e: 41 5f                        	popq	%r15
+      50: e9 00 00 00 00               	jmp	0x55 <_ZN54_$LT$$u5b$T$u5d$$u20$as$u20$subtle..ConstantTimeEq$GT$5ct_eq17h94c2dd711c0d0a2dE+0x55>
+		0000000000000051:  IMAGE_REL_AMD64_REL32	_ZN6subtle9black_box17hede518d7b71e1b01E

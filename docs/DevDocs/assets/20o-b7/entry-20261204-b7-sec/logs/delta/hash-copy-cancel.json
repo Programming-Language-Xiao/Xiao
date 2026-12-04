@@ -1,0 +1,67 @@
+{
+  "build_runtime": {
+    "argv": [
+      "cargo",
+      "+1.96.0",
+      "build",
+      "--release",
+      "--frozen",
+      "--manifest-path",
+      "core/rust/Cargo.toml",
+      "--target-dir",
+      "D:\\project\\Xiao\\Xiao\\target\\b7-review-delta-8ca9d195\\build",
+      "-p",
+      "xiao-runtime",
+      "--lib",
+      "--message-format=json-render-diagnostics"
+    ],
+    "exit": 0
+  },
+  "link_libraries": {
+    "xiao_intrinsics": {
+      "path": "target/b7-review-delta-8ca9d195/build/release/deps/libxiao_intrinsics-6cba299481431f5a.rlib",
+      "sha256": "e38b68c4eea61a90ae5d16787bcaa6fe327acd130090117c84deda57915ca239"
+    },
+    "xiao_runtime": {
+      "path": "target/b7-review-delta-8ca9d195/build/release/libxiao_runtime.rlib",
+      "sha256": "8b5e3d3663f000b550f23076e43ecfcf71080edbdb1e9db3514f176c53334d15"
+    }
+  },
+  "source": {
+    "path": "docs/DevDocs/assets/20o-b7/entry-20261204-b7-sec/probes/delta/hash_copy_cancel.rs",
+    "sha256": "17cfe0b60c9746ab2b6a12615016e1b1412ee58813b6186a4a7af28df8bba4ac"
+  },
+  "build_probe": {
+    "argv": [
+      "rustc",
+      "+1.96.0",
+      "--edition=2024",
+      "-C",
+      "opt-level=2",
+      "-L",
+      "dependency=D:\\project\\Xiao\\Xiao\\target\\b7-review-delta-8ca9d195\\build\\release\\deps",
+      "--extern",
+      "xiao_runtime=D:\\project\\Xiao\\Xiao\\target\\b7-review-delta-8ca9d195\\build\\release\\libxiao_runtime.rlib",
+      "--extern",
+      "xiao_intrinsics=D:\\project\\Xiao\\Xiao\\target\\b7-review-delta-8ca9d195\\build\\release\\deps\\libxiao_intrinsics-6cba299481431f5a.rlib",
+      "D:\\project\\Xiao\\Xiao\\docs\\DevDocs\\assets\\20o-b7\\entry-20261204-b7-sec\\probes\\delta\\hash_copy_cancel.rs",
+      "-o",
+      "D:\\project\\Xiao\\Xiao\\target\\b7-review-delta-8ca9d195\\hash_copy_cancel.exe"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "binary": {
+    "path": "target/b7-review-delta-8ca9d195/hash_copy_cancel.exe",
+    "sha256": "7f238aab5fca36d3e6efeeb0cd79d249fb378cc430838aded6e9b73d255e2416"
+  },
+  "run": {
+    "argv": [
+      "D:\\project\\Xiao\\Xiao\\target\\b7-review-delta-8ca9d195\\hash_copy_cancel.exe"
+    ],
+    "exit": 0,
+    "stdout": "hash.digest 复制中断，匹配分配 1 次，释放前全零前缀 1024 字节，尾部标记 2049 字节\n",
+    "stderr": ""
+  }
+}

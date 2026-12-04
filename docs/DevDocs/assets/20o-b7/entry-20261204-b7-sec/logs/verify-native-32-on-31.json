@@ -1,0 +1,61 @@
+{
+  "request": {
+    "type": "verify",
+    "request_id": "verify-native-32-on-31",
+    "protocol_version": 1,
+    "core_version": 1,
+    "path": "D:\\project\\Xiao\\Xiao\\target\\b7-sec\\s-lf\\target\\b7-sec\\tutorials\\release-b7b_tls_tutorial_native-720a5b86\\as-written-o0\\program.exe",
+    "detail": true
+  },
+  "responses": [
+    {
+      "type": "hello",
+      "request_id": "hello",
+      "accepted": true,
+      "protocol_version": 1,
+      "core_version": 1,
+      "versions": {
+        "protocol": 1,
+        "core": 1,
+        "language": "0.1.0",
+        "runtime_abi": 65559,
+        "frontend": 1,
+        "driver": 1,
+        "bytecode_format": 4,
+        "codegen": 31
+      },
+      "capabilities": [
+        "run",
+        "run_archive",
+        "run_xiaoc",
+        "arguments",
+        "verify",
+        "cache",
+        "test",
+        "build",
+        "build_archive",
+        "environment",
+        "package",
+        "repl_packages",
+        "cancel"
+      ],
+      "error": null
+    },
+    {
+      "type": "error",
+      "request_id": "verify-native-32-on-31",
+      "error": {
+        "code": "X17-XAR-007",
+        "message_id": "x11.verify.failed",
+        "message": "元数据版本或保留字段无效",
+        "phase": "verification",
+        "next_step": "检查输入路径和产物完整性后重试",
+        "details": {
+          "path": "D:\\project\\Xiao\\Xiao\\target\\b7-sec\\s-lf\\target\\b7-sec\\tutorials\\release-b7b_tls_tutorial_native-720a5b86\\as-written-o0\\program.exe"
+        }
+      },
+      "report": null,
+      "exit_code": 2
+    }
+  ]
+}

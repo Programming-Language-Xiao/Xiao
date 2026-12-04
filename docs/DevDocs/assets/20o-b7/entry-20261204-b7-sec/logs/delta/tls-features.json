@@ -1,0 +1,39 @@
+{
+  "snapshot": "target/b7-review-delta-8ca9d195/src",
+  "feature_tree": {
+    "argv": [
+      "cargo",
+      "+1.96.0",
+      "tree",
+      "--frozen",
+      "--manifest-path",
+      "core/rust/Cargo.toml",
+      "-p",
+      "xiao-driver",
+      "--target",
+      "x86_64-pc-windows-msvc",
+      "-e",
+      "features,no-dev",
+      "-i",
+      "rustls"
+    ],
+    "exit": 0,
+    "stdout": "rustls v0.23.48\n├── rustls feature \"log\"\n│   └── rustls feature \"logging\"\n│       └── ureq v3.4.2\n│           ├── ureq feature \"_ring\"\n│           │   └── ureq feature \"rustls\"\n│           │       └── xiao-package v0.1.0 (D:\\project\\Xiao\\Xiao\\target\\b7-review-delta-8ca9d195\\src\\core\\rust\\crates\\xiao-package)\n│           │           └── xiao-package feature \"default\"\n│           │               └── xiao-driver v0.1.0 (D:\\project\\Xiao\\Xiao\\target\\b7-review-delta-8ca9d195\\src\\core\\rust\\crates\\xiao-driver)\n│           │                   └── xiao-driver feature \"default\" (command-line)\n│           ├── ureq feature \"_rustls\"\n│           │   └── ureq feature \"rustls-no-provider\"\n│           │       └── ureq feature \"rustls\" (*)\n│           ├── ureq feature \"_tls\"\n│           │   └── ureq feature \"rustls-no-provider\" (*)\n│           ├── ureq feature \"rustls\" (*)\n│           ├── ureq feature \"rustls-no-provider\" (*)\n│           └── ureq feature \"rustls-webpki-roots\"\n│               └── ureq feature \"rustls\" (*)\n├── rustls feature \"logging\" (*)\n├── rustls feature \"ring\"\n│   └── xiao-runtime v0.1.0 (D:\\project\\Xiao\\Xiao\\target\\b7-review-delta-8ca9d195\\src\\core\\rust\\crates\\xiao-runtime)\n│       └── xiao-runtime feature \"default\"\n│           ├── xiao-driver v0.1.0 (D:\\project\\Xiao\\Xiao\\target\\b7-review-delta-8ca9d195\\src\\core\\rust\\crates\\xiao-driver) (*)\n│           └── xiao-vm v0.1.0 (D:\\project\\Xiao\\Xiao\\target\\b7-review-delta-8ca9d195\\src\\core\\rust\\crates\\xiao-vm)\n│               └── xiao-vm feature \"default\"\n│                   ├── xiao-driver v0.1.0 (D:\\project\\Xiao\\Xiao\\target\\b7-review-delta-8ca9d195\\src\\core\\rust\\crates\\xiao-driver) (*)\n│                   └── xiao-xar v0.1.0 (D:\\project\\Xiao\\Xiao\\target\\b7-review-delta-8ca9d195\\src\\core\\rust\\crates\\xiao-xar)\n│                       └── xiao-xar feature \"default\"\n│                           └── xiao-driver v0.1.0 (D:\\project\\Xiao\\Xiao\\target\\b7-review-delta-8ca9d195\\src\\core\\rust\\crates\\xiao-driver) (*)\n│   └── ureq feature \"_ring\" (*)\n├── rustls feature \"std\"\n│   ├── ureq v3.4.2 (*)\n│   └── xiao-runtime v0.1.0 (D:\\project\\Xiao\\Xiao\\target\\b7-review-delta-8ca9d195\\src\\core\\rust\\crates\\xiao-runtime) (*)\n└── rustls feature \"tls12\"\n    └── ureq v3.4.2 (*)\n",
+    "stderr": ""
+  },
+  "logger_initializer_search": {
+    "argv": [
+      "rg",
+      "-n",
+      "set_logger|set_boxed_logger|set_max_level|init_logger|env_logger|tracing_subscriber|log4rs|simplelog",
+      "core/rust/crates",
+      "--glob",
+      "*.rs",
+      "--glob",
+      "Cargo.toml"
+    ],
+    "exit": 1,
+    "stdout": "",
+    "stderr": ""
+  }
+}

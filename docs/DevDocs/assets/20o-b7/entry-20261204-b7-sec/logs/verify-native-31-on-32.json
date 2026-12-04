@@ -1,0 +1,61 @@
+{
+  "request": {
+    "type": "verify",
+    "request_id": "verify-native-31-on-32",
+    "protocol_version": 1,
+    "core_version": 1,
+    "path": "D:\\project\\Xiao\\Xiao\\target\\b6c\\evidence\\b6c-carrier_native_matches_vm-1624-1796282532838083500\\short\\o0.exe",
+    "detail": true
+  },
+  "responses": [
+    {
+      "type": "hello",
+      "request_id": "hello",
+      "accepted": true,
+      "protocol_version": 1,
+      "core_version": 1,
+      "versions": {
+        "protocol": 1,
+        "core": 1,
+        "language": "0.1.0",
+        "runtime_abi": 65560,
+        "frontend": 1,
+        "driver": 1,
+        "bytecode_format": 4,
+        "codegen": 32
+      },
+      "capabilities": [
+        "run",
+        "run_archive",
+        "run_xiaoc",
+        "arguments",
+        "verify",
+        "cache",
+        "test",
+        "build",
+        "build_archive",
+        "environment",
+        "package",
+        "repl_packages",
+        "cancel"
+      ],
+      "error": null
+    },
+    {
+      "type": "error",
+      "request_id": "verify-native-31-on-32",
+      "error": {
+        "code": "X17-XAR-007",
+        "message_id": "x11.verify.failed",
+        "message": "原生产物的版本、特性要求、目标或标准库身份不满足",
+        "phase": "verification",
+        "next_step": "检查输入路径和产物完整性后重试",
+        "details": {
+          "path": "D:\\project\\Xiao\\Xiao\\target\\b6c\\evidence\\b6c-carrier_native_matches_vm-1624-1796282532838083500\\short\\o0.exe"
+        }
+      },
+      "report": null,
+      "exit_code": 2
+    }
+  ]
+}

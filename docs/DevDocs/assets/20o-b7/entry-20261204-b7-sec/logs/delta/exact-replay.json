@@ -1,0 +1,186 @@
+{
+  "snapshot": "target/b7-review-delta-8ca9d195/src",
+  "test_cwd": "src/core/rust/crates/xiao-runtime",
+  "test_paths_relative_to": "target/b7-review-delta-8ca9d195",
+  "profiles": [
+    {
+      "profile": "dev",
+      "build_command": [
+        "cargo",
+        "+1.96.0",
+        "test",
+        "--frozen",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "--target-dir",
+        "D:\\project\\Xiao\\Xiao\\target\\b7-review-delta-8ca9d195\\build",
+        "-p",
+        "xiao-runtime",
+        "--lib",
+        "--no-run",
+        "--message-format=json-render-diagnostics"
+      ],
+      "build_exit": 0,
+      "binary": "build/debug/deps/xiao_runtime-4ffb1f99f33c582d.exe",
+      "binary_sha256": "d9bfe762fdd57af0459ee2190f349110f841a3232beaa82ca2175a559179b3b5",
+      "tests": [
+        {
+          "name": "crypto::tests::message_scratch_zeroized",
+          "argv": [
+            "build/debug/deps/xiao_runtime-4ffb1f99f33c582d.exe",
+            "crypto::tests::message_scratch_zeroized",
+            "--exact"
+          ],
+          "exit": 0,
+          "stdout": "\nrunning 1 test\ntest crypto::tests::message_scratch_zeroized ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 417 filtered out; finished in 0.01s\n\n",
+          "stderr": ""
+        },
+        {
+          "name": "hash::tests::frozen_contract",
+          "argv": [
+            "build/debug/deps/xiao_runtime-4ffb1f99f33c582d.exe",
+            "hash::tests::frozen_contract",
+            "--exact"
+          ],
+          "exit": 0,
+          "stdout": "\nrunning 1 test\ntest hash::tests::frozen_contract ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 417 filtered out; finished in 0.06s\n\n",
+          "stderr": ""
+        },
+        {
+          "name": "hmac::tests::frozen_contract",
+          "argv": [
+            "build/debug/deps/xiao_runtime-4ffb1f99f33c582d.exe",
+            "hmac::tests::frozen_contract",
+            "--exact"
+          ],
+          "exit": 0,
+          "stdout": "\nrunning 1 test\ntest hmac::tests::frozen_contract ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 417 filtered out; finished in 0.05s\n\n",
+          "stderr": ""
+        },
+        {
+          "name": "aead::tests::frozen_contract",
+          "argv": [
+            "build/debug/deps/xiao_runtime-4ffb1f99f33c582d.exe",
+            "aead::tests::frozen_contract",
+            "--exact"
+          ],
+          "exit": 0,
+          "stdout": "\nrunning 1 test\ntest aead::tests::frozen_contract ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 417 filtered out; finished in 0.03s\n\n",
+          "stderr": ""
+        },
+        {
+          "name": "csprng::tests::frozen_contract",
+          "argv": [
+            "build/debug/deps/xiao_runtime-4ffb1f99f33c582d.exe",
+            "csprng::tests::frozen_contract",
+            "--exact"
+          ],
+          "exit": 0,
+          "stdout": "\nrunning 1 test\ntest csprng::tests::frozen_contract ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 417 filtered out; finished in 0.02s\n\n",
+          "stderr": ""
+        },
+        {
+          "name": "tls::tests::frozen_contract",
+          "argv": [
+            "build/debug/deps/xiao_runtime-4ffb1f99f33c582d.exe",
+            "tls::tests::frozen_contract",
+            "--exact"
+          ],
+          "exit": 0,
+          "stdout": "\nrunning 1 test\ntest tls::tests::frozen_contract ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 417 filtered out; finished in 0.17s\n\n",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "profile": "release",
+      "build_command": [
+        "cargo",
+        "+1.96.0",
+        "test",
+        "--release",
+        "--frozen",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "--target-dir",
+        "D:\\project\\Xiao\\Xiao\\target\\b7-review-delta-8ca9d195\\build",
+        "-p",
+        "xiao-runtime",
+        "--lib",
+        "--no-run",
+        "--message-format=json-render-diagnostics"
+      ],
+      "build_exit": 0,
+      "binary": "build/release/deps/xiao_runtime-e7a687c32371e1f2.exe",
+      "binary_sha256": "bb910e4d644ec04aa3b166f35a95fa97acb047e0c43632ff957ea875ed9d8fa3",
+      "tests": [
+        {
+          "name": "crypto::tests::message_scratch_zeroized",
+          "argv": [
+            "build/release/deps/xiao_runtime-e7a687c32371e1f2.exe",
+            "crypto::tests::message_scratch_zeroized",
+            "--exact"
+          ],
+          "exit": 0,
+          "stdout": "\nrunning 1 test\ntest crypto::tests::message_scratch_zeroized ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 417 filtered out; finished in 0.00s\n\n",
+          "stderr": ""
+        },
+        {
+          "name": "hash::tests::frozen_contract",
+          "argv": [
+            "build/release/deps/xiao_runtime-e7a687c32371e1f2.exe",
+            "hash::tests::frozen_contract",
+            "--exact"
+          ],
+          "exit": 0,
+          "stdout": "\nrunning 1 test\ntest hash::tests::frozen_contract ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 417 filtered out; finished in 0.02s\n\n",
+          "stderr": ""
+        },
+        {
+          "name": "hmac::tests::frozen_contract",
+          "argv": [
+            "build/release/deps/xiao_runtime-e7a687c32371e1f2.exe",
+            "hmac::tests::frozen_contract",
+            "--exact"
+          ],
+          "exit": 0,
+          "stdout": "\nrunning 1 test\ntest hmac::tests::frozen_contract ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 417 filtered out; finished in 0.01s\n\n",
+          "stderr": ""
+        },
+        {
+          "name": "aead::tests::frozen_contract",
+          "argv": [
+            "build/release/deps/xiao_runtime-e7a687c32371e1f2.exe",
+            "aead::tests::frozen_contract",
+            "--exact"
+          ],
+          "exit": 0,
+          "stdout": "\nrunning 1 test\ntest aead::tests::frozen_contract ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 417 filtered out; finished in 0.01s\n\n",
+          "stderr": ""
+        },
+        {
+          "name": "csprng::tests::frozen_contract",
+          "argv": [
+            "build/release/deps/xiao_runtime-e7a687c32371e1f2.exe",
+            "csprng::tests::frozen_contract",
+            "--exact"
+          ],
+          "exit": 0,
+          "stdout": "\nrunning 1 test\ntest csprng::tests::frozen_contract ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 417 filtered out; finished in 0.01s\n\n",
+          "stderr": ""
+        },
+        {
+          "name": "tls::tests::frozen_contract",
+          "argv": [
+            "build/release/deps/xiao_runtime-e7a687c32371e1f2.exe",
+            "tls::tests::frozen_contract",
+            "--exact"
+          ],
+          "exit": 0,
+          "stdout": "\nrunning 1 test\ntest tls::tests::frozen_contract ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 417 filtered out; finished in 0.04s\n\n",
+          "stderr": ""
+        }
+      ]
+    }
+  ]
+}

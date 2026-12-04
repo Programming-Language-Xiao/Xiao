@@ -1,0 +1,3385 @@
+{
+  "schema_version": 1,
+  "reviewed_utc": "2026-12-04T06:54:11.862261+00:00",
+  "reviewed_commit": "05cc16c004c851e915f614ced385f37ce214ff60",
+  "reviewed_tree": "ad8c7d47913cf7061f5a3508056f4362421b5368",
+  "worktree_head": "40dd31558cec3f4b8e33f0e65c4a56bb61e261c3",
+  "worktree_tree": "756b85d5f87b5e469ef5ade5e50b9c0e1a052fc1",
+  "worktree_tracked_clean": true,
+  "head_delta": [
+    "M\t.gitattributes",
+    "M\tcore/rust/crates/xiao-codegen-llvm/src/toolchain.rs"
+  ],
+  "snapshot": {
+    "relative_path": "target/b7-sec/s-lf",
+    "archive": {
+      "bytes": 1256355840,
+      "sha256": "ee95f0b886c7ca9f2c20d91db59c91e38fd6d8580f0eb336c9e024141f77c346"
+    },
+    "command": [
+      "cmd /c git -c core.autocrlf=false -c core.eol=lf archive",
+      "05cc16c004c851e915f614ced385f37ce214ff60"
+    ]
+  },
+  "locks": {
+    "core/rust/Cargo.lock": {
+      "git_blob": "e95b0373aae1b02988bbd999e21787e397c39ee9",
+      "snapshot_matches_blob": true,
+      "bytes": 22052,
+      "sha256": "bcd99652cad35fd81f02fcab219e4f5268155306a7041421a1d2a5bb0279f625",
+      "worktree_sha256": "bcd99652cad35fd81f02fcab219e4f5268155306a7041421a1d2a5bb0279f625"
+    },
+    "tests/benchmarks/Cargo.lock": {
+      "git_blob": "073a7ab3f45de58bdfd5de53998d2887ea7598c7",
+      "snapshot_matches_blob": true,
+      "bytes": 21656,
+      "sha256": "3dae0024138d33444017d08c42ce40380c66f064e0cc6321ae28206b91346d6c",
+      "worktree_sha256": "3dae0024138d33444017d08c42ce40380c66f064e0cc6321ae28206b91346d6c"
+    }
+  },
+  "platform": {
+    "target": "x86_64-pc-windows-msvc",
+    "host": "Windows-11-10.0.26200-SP0",
+    "machine": "AMD64",
+    "ci_run_job_attempt": null
+  },
+  "tools": {
+    "rustc": {
+      "path": "D:\\Program Files\\.cargo\\bin\\rustc.EXE",
+      "bytes": 12814336,
+      "sha256": "86478e53f769379d7f0ebfa7c9aa97cb76ca92233f79aa2cc0dbee2efaac73c7",
+      "exit": 0,
+      "version": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: x86_64-pc-windows-msvc\nrelease: 1.96.0\nLLVM version: 22.1.2"
+    },
+    "cargo": {
+      "path": "D:\\Program Files\\.cargo\\bin\\cargo.EXE",
+      "bytes": 12814336,
+      "sha256": "86478e53f769379d7f0ebfa7c9aa97cb76ca92233f79aa2cc0dbee2efaac73c7",
+      "exit": 0,
+      "version": "cargo 1.96.0 (30a34c682 2026-05-25)"
+    },
+    "clang": {
+      "path": "D:\\msys64\\ucrt64\\bin\\clang.EXE",
+      "bytes": 157296,
+      "sha256": "574047f1b98d62bea1da8ae9340fea1ef06d262c3186e1d72d87e5401166c833",
+      "exit": 0,
+      "version": "clang version 22.1.2 (https://github.com/msys2/MINGW-packages 4f19d31560faf73257116b7c95f0b322ba83d720)\nTarget: x86_64-w64-windows-gnu\nThread model: posix\nInstalledDir: D:/msys64/ucrt64/bin"
+    },
+    "llvm-as": {
+      "path": "D:\\msys64\\ucrt64\\bin\\llvm-as.EXE",
+      "bytes": 40741,
+      "sha256": "63f559db3d87798fa4f26923c4cd5839ddc41b40905d884ee341c74a8bd858e9",
+      "exit": 0,
+      "version": "LLVM (http://llvm.org/):\n  LLVM version 22.1.2\n  Optimized build."
+    },
+    "llc": {
+      "path": "D:\\msys64\\ucrt64\\bin\\llc.EXE",
+      "bytes": 211961,
+      "sha256": "df1409fabacdc625b2c2fefe50712de4ba140e07bf2bb4192101189498152869",
+      "exit": 0,
+      "version": "LLVM (http://llvm.org/):\n  LLVM version 22.1.2\n  Optimized build.\n  Default target: x86_64-w64-windows-gnu\n  Host CPU: znver5\n\n  Registered Targets:\n    aarch64     - AArch64 (little endian)\n    aarch64_32  - AArch64 (little endian ILP32)\n    aarch64_be  - AArch64 (big endian)\n    amdgcn      - AMD GCN GPUs\n    arm         - ARM\n    arm64       - ARM64 (little endian)\n    arm64_32    - ARM64 (little endian ILP32)\n    armeb       - ARM (big endian)\n    avr         - Atmel AVR Microcontroller\n    bpf         - BPF (host endian)\n    bpfeb       - BPF (big endian)\n    bpfel       - BPF (little endian)\n    hexagon     - Hexagon\n    lanai       - Lanai\n    loongarch32 - 32-bit LoongArch\n    loongarch64 - 64-bit LoongArch\n    mips        - MIPS (32-bit big endian)\n    mips64      - MIPS (64-bit big endian)\n    mips64el    - MIPS (64-bit little endian)\n    mipsel      - MIPS (32-bit little endian)\n    msp430      - MSP430 [experimental]\n    nvptx       - NVIDIA PTX 32-bit\n    nvptx64     - NVIDIA PTX 64-bit\n    ppc32       - PowerPC 32\n    ppc32le     - PowerPC 32 LE\n    ppc64       - PowerPC 64\n    ppc64le     - PowerPC 64 LE\n    r600        - AMD GPUs HD2XXX-HD6XXX\n    riscv32     - 32-bit RISC-V\n    riscv32be   - 32-bit big endian RISC-V\n    riscv64     - 64-bit RISC-V\n    riscv64be   - 64-bit big endian RISC-V\n    sparc       - Sparc\n    sparcel     - Sparc LE\n    sparcv9     - Sparc V9\n    spirv       - SPIR-V Logical\n    spirv32     - SPIR-V 32-bit\n    spirv64     - SPIR-V 64-bit\n    systemz     - SystemZ\n    thumb       - Thumb\n    thumbeb     - Thumb (big endian)\n    ve          - VE\n    wasm32      - WebAssembly 32-bit\n    wasm64      - WebAssembly 64-bit\n    x86         - 32-bit X86: Pentium-Pro and above\n    x86-64      - 64-bit X86: EM64T and AMD64\n    xcore       - XCore"
+    },
+    "llvm-nm": {
+      "path": "D:\\msys64\\ucrt64\\bin\\llvm-nm.EXE",
+      "bytes": 187169,
+      "sha256": "297b4fa9e633e861f6be676f6923e13729c977bab6337d6dd78f47babc0003e3",
+      "exit": 0,
+      "version": "llvm-nm, compatible with GNU nm\nLLVM (http://llvm.org/):\n  LLVM version 22.1.2\n  Optimized build."
+    },
+    "llvm-objdump": {
+      "path": "D:\\msys64\\ucrt64\\bin\\llvm-objdump.EXE",
+      "bytes": 1009300,
+      "sha256": "e0da2ec1b39fd6d9a9051781b1095021e06424c51b04d31e01147e4855e7876a",
+      "exit": 0,
+      "version": "LLVM (http://llvm.org/):\n  LLVM version 22.1.2\n  Optimized build.\n\n\n  Registered Targets:\n    aarch64     - AArch64 (little endian)\n    aarch64_32  - AArch64 (little endian ILP32)\n    aarch64_be  - AArch64 (big endian)\n    amdgcn      - AMD GCN GPUs\n    arm         - ARM\n    arm64       - ARM64 (little endian)\n    arm64_32    - ARM64 (little endian ILP32)\n    armeb       - ARM (big endian)\n    avr         - Atmel AVR Microcontroller\n    bpf         - BPF (host endian)\n    bpfeb       - BPF (big endian)\n    bpfel       - BPF (little endian)\n    hexagon     - Hexagon\n    lanai       - Lanai\n    loongarch32 - 32-bit LoongArch\n    loongarch64 - 64-bit LoongArch\n    mips        - MIPS (32-bit big endian)\n    mips64      - MIPS (64-bit big endian)\n    mips64el    - MIPS (64-bit little endian)\n    mipsel      - MIPS (32-bit little endian)\n    msp430      - MSP430 [experimental]\n    nvptx       - NVIDIA PTX 32-bit\n    nvptx64     - NVIDIA PTX 64-bit\n    ppc32       - PowerPC 32\n    ppc32le     - PowerPC 32 LE\n    ppc64       - PowerPC 64\n    ppc64le     - PowerPC 64 LE\n    r600        - AMD GPUs HD2XXX-HD6XXX\n    riscv32     - 32-bit RISC-V\n    riscv32be   - 32-bit big endian RISC-V\n    riscv64     - 64-bit RISC-V\n    riscv64be   - 64-bit big endian RISC-V\n    sparc       - Sparc\n    sparcel     - Sparc LE\n    sparcv9     - Sparc V9\n    spirv       - SPIR-V Logical\n    spirv32     - SPIR-V 32-bit\n    spirv64     - SPIR-V 64-bit\n    systemz     - SystemZ\n    thumb       - Thumb\n    thumbeb     - Thumb (big endian)\n    ve          - VE\n    wasm32      - WebAssembly 32-bit\n    wasm64      - WebAssembly 64-bit\n    x86         - 32-bit X86: Pentium-Pro and above\n    x86-64      - 64-bit X86: EM64T and AMD64\n    xcore       - XCore"
+    },
+    "llvm-ar": {
+      "path": "D:\\msys64\\ucrt64\\bin\\llvm-ar.EXE",
+      "bytes": 119899,
+      "sha256": "6bf2577e47f1c39cb612ac4c11f7e10627bc910f00701cbac3d319497cc897a9",
+      "exit": 0,
+      "version": "LLVM (http://llvm.org/):\n  LLVM version 22.1.2\n  Optimized build."
+    },
+    "python": {
+      "path": "D:\\msys64\\ucrt64\\bin\\python.EXE",
+      "bytes": 96242,
+      "sha256": "21741a89655d01e476444db4f1122d528e58f6bb33914b00bc489f4a0ffc7a41",
+      "exit": 0,
+      "version": "Python 3.14.10"
+    }
+  },
+  "rustc_binary": {
+    "bytes": 111104,
+    "sha256": "acb138286bbe20c6cf3ec39a7e0a68c3fab0cd949baa2912cf466514d0d531ab"
+  },
+  "files": {
+    ".cargo/config.toml": {
+      "git_blob": "373bc62d82ef32fbc2ba3ea6c00922064e62b995",
+      "snapshot_matches_blob": true,
+      "bytes": 545,
+      "sha256": "b4d5008510b89327c36282231bb9c11620c2469508ab1d7192cf106ed6b2025f",
+      "worktree_sha256": "b4d5008510b89327c36282231bb9c11620c2469508ab1d7192cf106ed6b2025f"
+    },
+    ".gitattributes": {
+      "git_blob": "199b5989ea91a7a5f2f2634c8bc8506523ff8a93",
+      "snapshot_matches_blob": true,
+      "bytes": 1314,
+      "sha256": "616cb844270310ed01cdb0fe1527dcf98c23f7c5a9abbe77ea5ff614a45bd7b1",
+      "worktree_sha256": "411c212166b8ea4178eb7d1be5a41b59f6abc2eb17838272b00169b895afea13"
+    },
+    "core/rust/Cargo.lock": {
+      "git_blob": "e95b0373aae1b02988bbd999e21787e397c39ee9",
+      "snapshot_matches_blob": true,
+      "bytes": 22052,
+      "sha256": "bcd99652cad35fd81f02fcab219e4f5268155306a7041421a1d2a5bb0279f625",
+      "worktree_sha256": "bcd99652cad35fd81f02fcab219e4f5268155306a7041421a1d2a5bb0279f625"
+    },
+    "core/rust/Cargo.toml": {
+      "git_blob": "4c3067189a771254cd166f7bb63bd7eefa8d63ea",
+      "snapshot_matches_blob": true,
+      "bytes": 1848,
+      "sha256": "9aa57ea743c5f41797e0c5d7f8c81197335532f36df027fa07ae297bd36be3b6",
+      "worktree_sha256": "ff86a1223f922d84178afc1ffea2adb68b7b09eb2dee39f948ed457a05fa36b3"
+    },
+    "core/rust/crates/xiao-artifacts/src/tests.rs": {
+      "git_blob": "519373c760756ba2440cc85b36f514f9f9c3668a",
+      "snapshot_matches_blob": true,
+      "bytes": 33092,
+      "sha256": "15782e2f1cc5dd15a088653e0c6dec13777587db25b7aab3b93c889ca2461f73",
+      "worktree_sha256": "15782e2f1cc5dd15a088653e0c6dec13777587db25b7aab3b93c889ca2461f73"
+    },
+    "core/rust/crates/xiao-bytecode/src/encode/decoder.rs": {
+      "git_blob": "5059f0f7ae2ef7b3cc7981c1a7c21b9a44d7ffa5",
+      "snapshot_matches_blob": true,
+      "bytes": 46388,
+      "sha256": "29c70a060ef0aab55b1975ac4cd81751eb1c377975005dc51b69b6fa27845354",
+      "worktree_sha256": "29c70a060ef0aab55b1975ac4cd81751eb1c377975005dc51b69b6fa27845354"
+    },
+    "core/rust/crates/xiao-bytecode/src/encode/encoder.rs": {
+      "git_blob": "234da74c27d842a0f2a5d53d6ec089dc69e75b2f",
+      "snapshot_matches_blob": true,
+      "bytes": 34349,
+      "sha256": "1fe3afb55154847b8269f500e1867705c62c221db951855c81dd7c0c3e567743",
+      "worktree_sha256": "1fe3afb55154847b8269f500e1867705c62c221db951855c81dd7c0c3e567743"
+    },
+    "core/rust/crates/xiao-bytecode/src/encode/tests.rs": {
+      "git_blob": "443265926e4492d5ef185d411d19b947a6f249c5",
+      "snapshot_matches_blob": true,
+      "bytes": 34472,
+      "sha256": "b691afd0a869b82d04df22fa57d2e681f1525361e4482753bb27492569725fc7",
+      "worktree_sha256": "b691afd0a869b82d04df22fa57d2e681f1525361e4482753bb27492569725fc7"
+    },
+    "core/rust/crates/xiao-bytecode/src/lower/expr.rs": {
+      "git_blob": "e4f72c7121b28895956d44d0844f8932df99a8f0",
+      "snapshot_matches_blob": true,
+      "bytes": 40641,
+      "sha256": "51d9a8634f178021a9e5c16df064c3db9143b1893e85982cf83d09a25828f8fd",
+      "worktree_sha256": "51d9a8634f178021a9e5c16df064c3db9143b1893e85982cf83d09a25828f8fd"
+    },
+    "core/rust/crates/xiao-bytecode/src/lower/stmt.rs": {
+      "git_blob": "0c31d980b8aa05130a7668fe94ddf7592da5731a",
+      "snapshot_matches_blob": true,
+      "bytes": 30166,
+      "sha256": "419e774f153a743f844c8683acbd43ddc4343b99d8e9546fd9e68a5b8495d599",
+      "worktree_sha256": "419e774f153a743f844c8683acbd43ddc4343b99d8e9546fd9e68a5b8495d599"
+    },
+    "core/rust/crates/xiao-bytecode/tests/b4_cmath_tac.rs": {
+      "git_blob": "eebe65e3b1e9d6e5af4948c09a4961c5325e49ac",
+      "snapshot_matches_blob": true,
+      "bytes": 13107,
+      "sha256": "43f9f82571d34beaf15ef9824c5d9c24f646cd9d2659b0e02c2aa19f2a554187",
+      "worktree_sha256": "43f9f82571d34beaf15ef9824c5d9c24f646cd9d2659b0e02c2aa19f2a554187"
+    },
+    "core/rust/crates/xiao-codegen-llvm/src/artifact.rs": {
+      "git_blob": "430653646cd26640fa1c7f70f01f15ea8253c711",
+      "snapshot_matches_blob": true,
+      "bytes": 96086,
+      "sha256": "c0d3601342b607e1192d4168d9288453ab505633a429e59b2fc467cb06f73121",
+      "worktree_sha256": "7580792e911359976baf3172b0214e0b5576b195e4a85f841d07216cf1b5a79c"
+    },
+    "core/rust/crates/xiao-codegen-llvm/src/artifact_components.rs": {
+      "git_blob": "1a1aa7703f85260508390082564da8a57352b19f",
+      "snapshot_matches_blob": true,
+      "bytes": 4986,
+      "sha256": "08e587b04652bc6cdd103c106f23441855db832d18fc3b5d207c510ac7bf3a7d",
+      "worktree_sha256": "08e587b04652bc6cdd103c106f23441855db832d18fc3b5d207c510ac7bf3a7d"
+    },
+    "core/rust/crates/xiao-codegen-llvm/src/build.rs": {
+      "git_blob": "475ab7b3619118854b14b57378bc5e7131832bfc",
+      "snapshot_matches_blob": true,
+      "bytes": 23052,
+      "sha256": "08fb46eba9d2ab66140aa1c1a4e2f9cfee01d37beed182217f123ecb4fc08b7d",
+      "worktree_sha256": "08fb46eba9d2ab66140aa1c1a4e2f9cfee01d37beed182217f123ecb4fc08b7d"
+    },
+    "core/rust/crates/xiao-codegen-llvm/src/dynamic/cmath.rs": {
+      "git_blob": "becfd991c9ad4c2d000a1de9e410e1573e7b10bd",
+      "snapshot_matches_blob": true,
+      "bytes": 9144,
+      "sha256": "33ad37e9abee56f1cc1a04848671694f5ea703823cbb5014fb960b2ff7f6b7b6",
+      "worktree_sha256": "33ad37e9abee56f1cc1a04848671694f5ea703823cbb5014fb960b2ff7f6b7b6"
+    },
+    "core/rust/crates/xiao-codegen-llvm/src/dynamic/control.rs": {
+      "git_blob": "b15b410e431e492d4639df01ab93f59f8256ffff",
+      "snapshot_matches_blob": true,
+      "bytes": 54149,
+      "sha256": "7d95a55978777342123f56897404bb898c54dd06faeb9c37ae2c5069eac8d2a1",
+      "worktree_sha256": "7d95a55978777342123f56897404bb898c54dd06faeb9c37ae2c5069eac8d2a1"
+    },
+    "core/rust/crates/xiao-codegen-llvm/src/dynamic/expression.rs": {
+      "git_blob": "365371b90f3dbeba8aad807701914b1361059859",
+      "snapshot_matches_blob": true,
+      "bytes": 80976,
+      "sha256": "bf1b73a8b847a23aa5feb8a572b74477ac7c97ae561f0477aa9c0712ead37d5d",
+      "worktree_sha256": "bf1b73a8b847a23aa5feb8a572b74477ac7c97ae561f0477aa9c0712ead37d5d"
+    },
+    "core/rust/crates/xiao-codegen-llvm/src/dynamic/imports.rs": {
+      "git_blob": "5d91237f969f3b5a5b5b3a3d7c86af68bcc58c74",
+      "snapshot_matches_blob": true,
+      "bytes": 7393,
+      "sha256": "3550b1caf05233ab3b30fd95145afbc66f2bec9aba79d0a354e921f21c5c6bb6",
+      "worktree_sha256": "3550b1caf05233ab3b30fd95145afbc66f2bec9aba79d0a354e921f21c5c6bb6"
+    },
+    "core/rust/crates/xiao-codegen-llvm/src/dynamic/methods.rs": {
+      "git_blob": "4558f0aefa2f0a27c8c6c2b4ddee9e9aa88b30f6",
+      "snapshot_matches_blob": true,
+      "bytes": 28311,
+      "sha256": "4fa0bf3aed4cf71257c0067ada7783afb4ee2d66c833cc1ec05fa6199fa79dc4",
+      "worktree_sha256": "4fa0bf3aed4cf71257c0067ada7783afb4ee2d66c833cc1ec05fa6199fa79dc4"
+    },
+    "core/rust/crates/xiao-codegen-llvm/src/dynamic/predicate.rs": {
+      "git_blob": "ca6342c8c8a4611994091e033b5187c37961d7d4",
+      "snapshot_matches_blob": true,
+      "bytes": 16483,
+      "sha256": "4b6ec1b33eda20d3a3119fa4011226a199db44efa608f289954506354a6b7bd9",
+      "worktree_sha256": "4b6ec1b33eda20d3a3119fa4011226a199db44efa608f289954506354a6b7bd9"
+    },
+    "core/rust/crates/xiao-codegen-llvm/src/ir.rs": {
+      "git_blob": "ab10588852fb9f5d8ae99b246875b16480d7dd82",
+      "snapshot_matches_blob": true,
+      "bytes": 89243,
+      "sha256": "1794b4197843315876b4804be0854ea0b5ed3120a3fa576badc97aafea270b74",
+      "worktree_sha256": "1794b4197843315876b4804be0854ea0b5ed3120a3fa576badc97aafea270b74"
+    },
+    "core/rust/crates/xiao-codegen-llvm/src/lib.rs": {
+      "git_blob": "3837de7ed5b1f5f4f699b4f87698f4976de07ede",
+      "snapshot_matches_blob": true,
+      "bytes": 12467,
+      "sha256": "45bdf2092998a272c7621df420e63789fc58ff6d7f0a5cbd0d4a49665ee77e29",
+      "worktree_sha256": "45bdf2092998a272c7621df420e63789fc58ff6d7f0a5cbd0d4a49665ee77e29"
+    },
+    "core/rust/crates/xiao-codegen-llvm/src/native_concurrency.rs": {
+      "git_blob": "8a1dc15ecaa2b01abb2240f4b07b61dd53f1bc10",
+      "snapshot_matches_blob": true,
+      "bytes": 27827,
+      "sha256": "83dd98afc907140de39be225adf2aa41f0fbfa1f1202f5d663bdff6fe1785390",
+      "worktree_sha256": "83dd98afc907140de39be225adf2aa41f0fbfa1f1202f5d663bdff6fe1785390"
+    },
+    "core/rust/crates/xiao-codegen-llvm/src/native_metadata.rs": {
+      "git_blob": "6f72cb61151894ab969240d783ddda3f2c483720",
+      "snapshot_matches_blob": true,
+      "bytes": 17599,
+      "sha256": "47c749b341afe7247d7d974446a0e62a9f88a966dc6677b17af0de4962ee7b1b",
+      "worktree_sha256": "47c749b341afe7247d7d974446a0e62a9f88a966dc6677b17af0de4962ee7b1b"
+    },
+    "core/rust/crates/xiao-codegen-llvm/src/native_metadata_tests.rs": {
+      "git_blob": "64104bdde7f34684532b3f199c4d6255a464ffc6",
+      "snapshot_matches_blob": true,
+      "bytes": 5709,
+      "sha256": "37f97a489a4709f1f643df67e330c21806b100acaf0029903dead83ac2622729",
+      "worktree_sha256": "37f97a489a4709f1f643df67e330c21806b100acaf0029903dead83ac2622729"
+    },
+    "core/rust/crates/xiao-codegen-llvm/src/toolchain.rs": {
+      "git_blob": "e5feb81e39c6b966595a27a21e1764b572e3718a",
+      "snapshot_matches_blob": true,
+      "bytes": 53278,
+      "sha256": "30a3e466dd61bf3e6dcc9ccdba22a3db29b7b913e20753e8c7b80e5a337e9d90",
+      "worktree_sha256": "82b7430a04164c9cf364c6a1ea2c5a9957f4fa0fba576796c90909db3a9b8c88"
+    },
+    "core/rust/crates/xiao-driver/src/data_dependencies.rs": {
+      "git_blob": "fe33297c55a65877e5c106160df1677b2f24de01",
+      "snapshot_matches_blob": true,
+      "bytes": 3776,
+      "sha256": "ffea36b8953d234685f6d2f4731c8f31aae6094f2dcbc31fb10d96a09302b1ce",
+      "worktree_sha256": "ffea36b8953d234685f6d2f4731c8f31aae6094f2dcbc31fb10d96a09302b1ce"
+    },
+    "core/rust/crates/xiao-driver/src/frontend.rs": {
+      "git_blob": "6edf35fbdaddcb7c5f49581b54e08324a99cc5da",
+      "snapshot_matches_blob": true,
+      "bytes": 75130,
+      "sha256": "cb6d5302a75d29806114124e55ee731b2ecf4c9e13569014aae126cd074d16f9",
+      "worktree_sha256": "cb6d5302a75d29806114124e55ee731b2ecf4c9e13569014aae126cd074d16f9"
+    },
+    "core/rust/crates/xiao-driver/src/module_loader.rs": {
+      "git_blob": "80eef3ab5f031888c66e2840ce50160d0aea71d4",
+      "snapshot_matches_blob": true,
+      "bytes": 14952,
+      "sha256": "b1e59435c8f05c557aeb46d49206dc80c169f999ab265d7c11ebc70c342497cb",
+      "worktree_sha256": "b1e59435c8f05c557aeb46d49206dc80c169f999ab265d7c11ebc70c342497cb"
+    },
+    "core/rust/crates/xiao-driver/src/native.rs": {
+      "git_blob": "a082e1424bbf39c109ea624612e01c93650a0c07",
+      "snapshot_matches_blob": true,
+      "bytes": 12690,
+      "sha256": "d98acd4ecfeaa1f4726fdca2b7f5f3dfb8cbbe8414cf13d22bea431dd39f8a1f",
+      "worktree_sha256": "d98acd4ecfeaa1f4726fdca2b7f5f3dfb8cbbe8414cf13d22bea431dd39f8a1f"
+    },
+    "core/rust/crates/xiao-driver/src/protocol/mapping.rs": {
+      "git_blob": "fe027d61a287db9ab441900bee98f235fc17f0d2",
+      "snapshot_matches_blob": true,
+      "bytes": 11440,
+      "sha256": "9c4aba2232728fe015fa88d7f38c0a5f1f98303906a411d3f60cc4703b75860c",
+      "worktree_sha256": "9c4aba2232728fe015fa88d7f38c0a5f1f98303906a411d3f60cc4703b75860c"
+    },
+    "core/rust/crates/xiao-driver/src/protocol/run.rs": {
+      "git_blob": "79217a1a37e57b6c064fb40b24b43fd5128399a2",
+      "snapshot_matches_blob": true,
+      "bytes": 39916,
+      "sha256": "ca5649d25fa246bce147a304c16aba9dabf989a7bbdcab039a3182c98ff4079d",
+      "worktree_sha256": "ca5649d25fa246bce147a304c16aba9dabf989a7bbdcab039a3182c98ff4079d"
+    },
+    "core/rust/crates/xiao-driver/src/protocol/verify.rs": {
+      "git_blob": "06899295cca35df0d571f8f855dd88a243b6aaa1",
+      "snapshot_matches_blob": true,
+      "bytes": 27448,
+      "sha256": "4384c0fa1afc5e8fc5f42c19170f671e1797647f4791c2318fd553df6d14ca58",
+      "worktree_sha256": "4384c0fa1afc5e8fc5f42c19170f671e1797647f4791c2318fd553df6d14ca58"
+    },
+    "core/rust/crates/xiao-driver/src/protocol_tests.rs": {
+      "git_blob": "13650b908a6b4984aa032c12a83f7d4ed7af0bbb",
+      "snapshot_matches_blob": true,
+      "bytes": 54232,
+      "sha256": "d6facf5f3a22e1d4fac6c71e97159b9e918c22b44a3f5798b7bb43a1cbc82956",
+      "worktree_sha256": "d6facf5f3a22e1d4fac6c71e97159b9e918c22b44a3f5798b7bb43a1cbc82956"
+    },
+    "core/rust/crates/xiao-driver/src/run.rs": {
+      "git_blob": "c559d150c38e55c35ec4ade173d25b18eacea947",
+      "snapshot_matches_blob": true,
+      "bytes": 46494,
+      "sha256": "9b1a43673c308244e861c87689e5897eb2c8ca63e59028483304bb76c976077a",
+      "worktree_sha256": "9b1a43673c308244e861c87689e5897eb2c8ca63e59028483304bb76c976077a"
+    },
+    "core/rust/crates/xiao-driver/tests/20e_archive_wiring.rs": {
+      "git_blob": "e690dafe987a2b100e13fdf206e05bf692956500",
+      "snapshot_matches_blob": true,
+      "bytes": 20694,
+      "sha256": "d8ab9913654ff9d8e657b30182618f046e19ebd0bdd4bb77a6352226eabc7bf7",
+      "worktree_sha256": "d8ab9913654ff9d8e657b30182618f046e19ebd0bdd4bb77a6352226eabc7bf7"
+    },
+    "core/rust/crates/xiao-driver/tests/20o_b2_b2_divide.rs": {
+      "git_blob": "6fc4577bc4bc8cb58c58427c1322b608bdf6177b",
+      "snapshot_matches_blob": true,
+      "bytes": 3267,
+      "sha256": "c55ef86420f4dbd96a3f695ce78c4648a58521afba6e851968af91cca0f34309",
+      "worktree_sha256": "c55ef86420f4dbd96a3f695ce78c4648a58521afba6e851968af91cca0f34309"
+    },
+    "core/rust/crates/xiao-driver/tests/20o_b2_b4_cmath_llvm.rs": {
+      "git_blob": "832280c549a7ff3b2bc4671dea681375cd1b5048",
+      "snapshot_matches_blob": true,
+      "bytes": 7518,
+      "sha256": "ca89eb527b0516eba8e69e0da2dc8bb26a2316afbaa2cc83e9976b0d834c9531",
+      "worktree_sha256": "ca89eb527b0516eba8e69e0da2dc8bb26a2316afbaa2cc83e9976b0d834c9531"
+    },
+    "core/rust/crates/xiao-driver/tests/20o_b2_b4_cmath_vm.rs": {
+      "git_blob": "45de380518ed1e7bcddc4a9e2b560e27b227f13c",
+      "snapshot_matches_blob": true,
+      "bytes": 20603,
+      "sha256": "555037e85764aeaea93466a883d8dbcf555ec555866bedf35d046d4bcf9d2fa3",
+      "worktree_sha256": "555037e85764aeaea93466a883d8dbcf555ec555866bedf35d046d4bcf9d2fa3"
+    },
+    "core/rust/crates/xiao-driver/tests/20o_b2_b4_frontend.rs": {
+      "git_blob": "3f160c267874a674ccbaa42bd5ec66573d4b6b39",
+      "snapshot_matches_blob": true,
+      "bytes": 7976,
+      "sha256": "29ed849243d13fa895c2202175070b49314a94e25bbec132d0f0e34105815ea6",
+      "worktree_sha256": "29ed849243d13fa895c2202175070b49314a94e25bbec132d0f0e34105815ea6"
+    },
+    "core/rust/crates/xiao-driver/tests/20o_b2_b4_numeric_range_routing.rs": {
+      "git_blob": "84ebf0b763755025f913b053a5da8507a4fc2d14",
+      "snapshot_matches_blob": true,
+      "bytes": 7385,
+      "sha256": "8c255df7a16dab5066d71893a664c5d6289ffdc2b5343b1656fb5c28ccc65206",
+      "worktree_sha256": "8c255df7a16dab5066d71893a664c5d6289ffdc2b5343b1656fb5c28ccc65206"
+    },
+    "core/rust/crates/xiao-driver/tests/20o_b2_b5_versions.rs": {
+      "git_blob": "812ac8516c6e3b006333207cde162dc441ad5992",
+      "snapshot_matches_blob": true,
+      "bytes": 4201,
+      "sha256": "c5229dd90a1729b8ad9d0dd2724f32c78d967af4b661044c9a918c0970a0631e",
+      "worktree_sha256": "c5229dd90a1729b8ad9d0dd2724f32c78d967af4b661044c9a918c0970a0631e"
+    },
+    "core/rust/crates/xiao-driver/tests/20o_b3_carrier/run_control.rs": {
+      "git_blob": "7a71e8c4bdbaf32f4a5d0fe34c382645af995354",
+      "snapshot_matches_blob": true,
+      "bytes": 22272,
+      "sha256": "f873bdf410b9b45d40f4e28809e5cd4ec9c6b475f930c46b7fa658fe0573cc96",
+      "worktree_sha256": "f873bdf410b9b45d40f4e28809e5cd4ec9c6b475f930c46b7fa658fe0573cc96"
+    },
+    "core/rust/crates/xiao-driver/tests/20o_b3_carrier/types_ir_tac.rs": {
+      "git_blob": "b88119886a3b15c3f6049efa60b29be82c483e31",
+      "snapshot_matches_blob": true,
+      "bytes": 35372,
+      "sha256": "bcf67913776a328f86dd44c2be5fa1531e7a89120daedf5739a8eb0b1d00fef2",
+      "worktree_sha256": "bcf67913776a328f86dd44c2be5fa1531e7a89120daedf5739a8eb0b1d00fef2"
+    },
+    "core/rust/crates/xiao-driver/tests/20o_b3_env.rs": {
+      "git_blob": "4cf59efe1379f4ab713ccf1de58ee9babc3f20ab",
+      "snapshot_matches_blob": true,
+      "bytes": 15806,
+      "sha256": "1b24dc478dba166dc8636f6ef62ad5b86ec107a07f139b6458bd59ab8f673754",
+      "worktree_sha256": "1b24dc478dba166dc8636f6ef62ad5b86ec107a07f139b6458bd59ab8f673754"
+    },
+    "core/rust/crates/xiao-driver/tests/20o_b3_time_tutorial.rs": {
+      "git_blob": "e949bdbd8be1170c5d9c96db3473a137393946e8",
+      "snapshot_matches_blob": true,
+      "bytes": 11190,
+      "sha256": "0743feac3ca7e653cf2452436fc9f5305631ea32cb4f0670f53c50d5e84d6df0",
+      "worktree_sha256": "0743feac3ca7e653cf2452436fc9f5305631ea32cb4f0670f53c50d5e84d6df0"
+    },
+    "core/rust/crates/xiao-driver/tests/20o_b7_carrier.rs": {
+      "git_blob": "4c2236aacc2669a3212ecfeccd300672dc51b4b9",
+      "snapshot_matches_blob": true,
+      "bytes": 11568,
+      "sha256": "8ffc9cb7c7758c3d06f816e4dea120f9c0a8ab51810724d02bfe27cc38974247",
+      "worktree_sha256": "8ffc9cb7c7758c3d06f816e4dea120f9c0a8ab51810724d02bfe27cc38974247"
+    },
+    "core/rust/crates/xiao-driver/tests/20o_b7_tutorial.rs": {
+      "git_blob": "3d30fb645a43dec46b7574f0fa0674039e32dd69",
+      "snapshot_matches_blob": true,
+      "bytes": 4485,
+      "sha256": "7e6868cb01409ac6d10072efb44952c73ce820261e42c1b451316dcf03176347",
+      "worktree_sha256": "7e6868cb01409ac6d10072efb44952c73ce820261e42c1b451316dcf03176347"
+    },
+    "core/rust/crates/xiao-driver/tests/20o_b7_vm.rs": {
+      "git_blob": "11a790f136624c8426d52f419df1de4ce0852167",
+      "snapshot_matches_blob": true,
+      "bytes": 25059,
+      "sha256": "18e382efe5ba0a3da7789d0496596196c97d8e61c12e6e810cb8672750c31659",
+      "worktree_sha256": "18e382efe5ba0a3da7789d0496596196c97d8e61c12e6e810cb8672750c31659"
+    },
+    "core/rust/crates/xiao-driver/tests/20o_static_float_equality.rs": {
+      "git_blob": "1fd7963fba32d2b94f13db3be277fe74eaddf464",
+      "snapshot_matches_blob": true,
+      "bytes": 9848,
+      "sha256": "827c36e366c4ef3b718c34d9349736b3c1cd22a8c502bc70aa1dd6885c262414",
+      "worktree_sha256": "827c36e366c4ef3b718c34d9349736b3c1cd22a8c502bc70aa1dd6885c262414"
+    },
+    "core/rust/crates/xiao-driver/tests/b0_c_driver.rs": {
+      "git_blob": "7056a71e37ff8c6f03f55dc3f95b70d78d801eef",
+      "snapshot_matches_blob": true,
+      "bytes": 5696,
+      "sha256": "16ff6c823c98ce9746dc20208b516d470c74ad83501886df607fb63f9c06b76b",
+      "worktree_sha256": "16ff6c823c98ce9746dc20208b516d470c74ad83501886df607fb63f9c06b76b"
+    },
+    "core/rust/crates/xiao-driver/tests/compatibility_matrix.rs": {
+      "git_blob": "f9e50e09a9dee48e33be688293c51bd3103e65e5",
+      "snapshot_matches_blob": true,
+      "bytes": 7905,
+      "sha256": "ca946a47bebef660b09dbb679aaeb484bb0f3ae06cc1fc054012ea7281061825",
+      "worktree_sha256": "ca946a47bebef660b09dbb679aaeb484bb0f3ae06cc1fc054012ea7281061825"
+    },
+    "core/rust/crates/xiao-intrinsics/build.rs": {
+      "git_blob": "9ba348a44ad6c3eef679599cdce7f80f1106553a",
+      "snapshot_matches_blob": true,
+      "bytes": 29710,
+      "sha256": "07bb37c58e86dc938732b2e818eeb14b8b6bc0bf3d6c3df6a5a3ea5815be22b9",
+      "worktree_sha256": "07bb37c58e86dc938732b2e818eeb14b8b6bc0bf3d6c3df6a5a3ea5815be22b9"
+    },
+    "core/rust/crates/xiao-intrinsics/intrinsics.json": {
+      "git_blob": "574d5334fceaa6aec9971f078927f17403c38556",
+      "snapshot_matches_blob": true,
+      "bytes": 56544,
+      "sha256": "a1f42a01012c8f46cfbd129e29ee4f017105276257e9ba060ea4efcc44b33d98",
+      "worktree_sha256": "a1f42a01012c8f46cfbd129e29ee4f017105276257e9ba060ea4efcc44b33d98"
+    },
+    "core/rust/crates/xiao-intrinsics/src/lib.rs": {
+      "git_blob": "d44760e7a225121810b51369668a68c98037411f",
+      "snapshot_matches_blob": true,
+      "bytes": 50366,
+      "sha256": "914566439dc6de08a21c0bf000320944772ee072648cdeba750246ce42d6d7f3",
+      "worktree_sha256": "914566439dc6de08a21c0bf000320944772ee072648cdeba750246ce42d6d7f3"
+    },
+    "core/rust/crates/xiao-ir/src/lower.rs": {
+      "git_blob": "1b1138638823537720e2cdcfc623ff2c6c7b3298",
+      "snapshot_matches_blob": true,
+      "bytes": 68908,
+      "sha256": "a6841b02278101d56a1bdd643a606ea283751da1c865d0f5d9a93194b37336f8",
+      "worktree_sha256": "a6841b02278101d56a1bdd643a606ea283751da1c865d0f5d9a93194b37336f8"
+    },
+    "core/rust/crates/xiao-ir/src/model.rs": {
+      "git_blob": "6cc48a82cd16d6f4b18833b7ed74bc43c1946daa",
+      "snapshot_matches_blob": true,
+      "bytes": 36335,
+      "sha256": "a2cf205eea31e0594cb27e30e3b8f1d26e831405b4328e0148aa03f7faf81de0",
+      "worktree_sha256": "a2cf205eea31e0594cb27e30e3b8f1d26e831405b4328e0148aa03f7faf81de0"
+    },
+    "core/rust/crates/xiao-ir/src/tables.rs": {
+      "git_blob": "869bd7fa9f7bdea756e4e2fb0a3ebd9a4c71fe8d",
+      "snapshot_matches_blob": true,
+      "bytes": 8518,
+      "sha256": "5f68d97d7cb05b3143ad5844cb94a6affcd26c3b04e238efccebeeccd9af655e",
+      "worktree_sha256": "5f68d97d7cb05b3143ad5844cb94a6affcd26c3b04e238efccebeeccd9af655e"
+    },
+    "core/rust/crates/xiao-ir/src/validate.rs": {
+      "git_blob": "5af36d79b5c1ede6598d9ac15d27ce31186aa0ab",
+      "snapshot_matches_blob": true,
+      "bytes": 48561,
+      "sha256": "844a21a5db2712c599630c4777b5e9c085a232e13df0ea5c50c6f0143ceaecae",
+      "worktree_sha256": "844a21a5db2712c599630c4777b5e9c085a232e13df0ea5c50c6f0143ceaecae"
+    },
+    "core/rust/crates/xiao-lifetime/src/escape.rs": {
+      "git_blob": "4e503cdb7b05195c40e6adfacc2bb6893cf7a228",
+      "snapshot_matches_blob": true,
+      "bytes": 89610,
+      "sha256": "c2fa5fe2ef43732401f04c2e56afcb85cd5a8d00064032d59ad67c81de9a14a9",
+      "worktree_sha256": "c2fa5fe2ef43732401f04c2e56afcb85cd5a8d00064032d59ad67c81de9a14a9"
+    },
+    "core/rust/crates/xiao-package/Cargo.toml": {
+      "git_blob": "4e362938f41ca2b04b097abb135d2a3465aa43b2",
+      "snapshot_matches_blob": true,
+      "bytes": 933,
+      "sha256": "856df4b089a21100846d9b4ba6d96a1ffe4366548727700ae930cafe2050aaed",
+      "worktree_sha256": "856df4b089a21100846d9b4ba6d96a1ffe4366548727700ae930cafe2050aaed"
+    },
+    "core/rust/crates/xiao-runtime-abi/src/lib.rs": {
+      "git_blob": "56871fda487f5007060d291446ec18ed18e29f29",
+      "snapshot_matches_blob": true,
+      "bytes": 75908,
+      "sha256": "ce848ebdb884a0823ee3f0d10cb56d6fec0d97bc69a2c6b44ecf99704a6f00f4",
+      "worktree_sha256": "ce848ebdb884a0823ee3f0d10cb56d6fec0d97bc69a2c6b44ecf99704a6f00f4"
+    },
+    "core/rust/crates/xiao-runtime-abi/src/native_crypto.rs": {
+      "git_blob": "3e73245fc10e01190b0b0ab5133f484cffcfbfbf",
+      "snapshot_matches_blob": true,
+      "bytes": 9762,
+      "sha256": "11e97040dba9e562c1afd939efd24c54487b74fafb9a6b907387203f973a42a3",
+      "worktree_sha256": "11e97040dba9e562c1afd939efd24c54487b74fafb9a6b907387203f973a42a3"
+    },
+    "core/rust/crates/xiao-runtime/Cargo.toml": {
+      "git_blob": "03a6d1d6fd5e2d89234285a9cda03de2cbfb722e",
+      "snapshot_matches_blob": true,
+      "bytes": 2409,
+      "sha256": "4eeaf2cb69619206eed18032bc5871c46236d6e71f18fcfe8c428bab38b6ee80",
+      "worktree_sha256": "d053e43038a253c67d71f1ab86321f39bbe966e3576286855a46cfeba0683bd3"
+    },
+    "core/rust/crates/xiao-runtime/src/abi.rs": {
+      "git_blob": "8e68c73d48df861b7d4dcc523c54ed1d1fe49fa2",
+      "snapshot_matches_blob": true,
+      "bytes": 86203,
+      "sha256": "fdfdae2bb2f7a852bc063a28febf6cd8850f404bcc632bd3ce72f5dce6f933c9",
+      "worktree_sha256": "fdfdae2bb2f7a852bc063a28febf6cd8850f404bcc632bd3ce72f5dce6f933c9"
+    },
+    "core/rust/crates/xiao-runtime/src/abi_args.rs": {
+      "git_blob": "2b664e857a77a2e2908037683016597cb0179a92",
+      "snapshot_matches_blob": true,
+      "bytes": 5976,
+      "sha256": "d212dec7d72ca66043d02d42fe978ffe0f26b5f9387056d0e24c93c73e83083b",
+      "worktree_sha256": "d212dec7d72ca66043d02d42fe978ffe0f26b5f9387056d0e24c93c73e83083b"
+    },
+    "core/rust/crates/xiao-runtime/src/abi_crypto.rs": {
+      "git_blob": "b90cdb2278e7c284c8cd118e8e8fcae7e2bbcc38",
+      "snapshot_matches_blob": true,
+      "bytes": 9058,
+      "sha256": "a8af7ce0688c9b536798fb209b4a7249f28a1618427172f921411b4e8ff44f1f",
+      "worktree_sha256": "a8af7ce0688c9b536798fb209b4a7249f28a1618427172f921411b4e8ff44f1f"
+    },
+    "core/rust/crates/xiao-runtime/src/abi_crypto_tests.rs": {
+      "git_blob": "19c5f4b8d3677b1091f5aa3ed5ca56c76fd71529",
+      "snapshot_matches_blob": true,
+      "bytes": 9282,
+      "sha256": "a2c093a33e6b722e99f7f64ecfe21298c303eeaf041cf36c22414cc133bc7ae9",
+      "worktree_sha256": "a2c093a33e6b722e99f7f64ecfe21298c303eeaf041cf36c22414cc133bc7ae9"
+    },
+    "core/rust/crates/xiao-runtime/src/abi_data.rs": {
+      "git_blob": "dcd09ecef988cc7a79ffabcf19a5d08cdf5881ac",
+      "snapshot_matches_blob": true,
+      "bytes": 15435,
+      "sha256": "45cf11bfedf1127d592abd150e517bbdf3cb478a8df21cc43d717f871d31e9f5",
+      "worktree_sha256": "45cf11bfedf1127d592abd150e517bbdf3cb478a8df21cc43d717f871d31e9f5"
+    },
+    "core/rust/crates/xiao-runtime/src/abi_env.rs": {
+      "git_blob": "1b206b283d90b9a2a4a11a080d596608e0e74a61",
+      "snapshot_matches_blob": true,
+      "bytes": 15641,
+      "sha256": "71af7f25b8fd9245c25aa2d3f124daf5c33079121c3b5cef860475d739f30d25",
+      "worktree_sha256": "71af7f25b8fd9245c25aa2d3f124daf5c33079121c3b5cef860475d739f30d25"
+    },
+    "core/rust/crates/xiao-runtime/src/abi_env_tests.rs": {
+      "git_blob": "075e8c78247df7fd676dc48df0e02b309aca1191",
+      "snapshot_matches_blob": true,
+      "bytes": 13379,
+      "sha256": "f40c62cf9536c55007e9112d170818f6a1865cba39a8bdbbb87cb7ec6f6ad315",
+      "worktree_sha256": "f40c62cf9536c55007e9112d170818f6a1865cba39a8bdbbb87cb7ec6f6ad315"
+    },
+    "core/rust/crates/xiao-runtime/src/abi_fs.rs": {
+      "git_blob": "958d115718e59d3bc746e69da9f7d98de2850b02",
+      "snapshot_matches_blob": true,
+      "bytes": 8472,
+      "sha256": "e45ac8d7976d158d7e8771bb9872f6200a28b77a9b725a304e168a9429116518",
+      "worktree_sha256": "e45ac8d7976d158d7e8771bb9872f6200a28b77a9b725a304e168a9429116518"
+    },
+    "core/rust/crates/xiao-runtime/src/abi_time.rs": {
+      "git_blob": "d132147df7df1d68c2e60862e49c4a3bef3485f8",
+      "snapshot_matches_blob": true,
+      "bytes": 13120,
+      "sha256": "f3e706aacd43bd76d6110d901a522379203eada40a902065345bf5e95e8d9314",
+      "worktree_sha256": "f3e706aacd43bd76d6110d901a522379203eada40a902065345bf5e95e8d9314"
+    },
+    "core/rust/crates/xiao-runtime/src/abi_value_validation.rs": {
+      "git_blob": "2ff6a11abd0883ebe79ae91bd5e13b87b094a4c3",
+      "snapshot_matches_blob": true,
+      "bytes": 3684,
+      "sha256": "7acca1f7e1fc4128e12dff19f68305f8c7d06e1427720b269e99ddb39607afcd",
+      "worktree_sha256": "7acca1f7e1fc4128e12dff19f68305f8c7d06e1427720b269e99ddb39607afcd"
+    },
+    "core/rust/crates/xiao-runtime/src/aead/README.md": {
+      "git_blob": "4d32f34514d83d14475f5d64f13b7835a7f28d72",
+      "snapshot_matches_blob": true,
+      "bytes": 564,
+      "sha256": "6616fdd9f2935939b6435fc7d455b52159ef99f5833802373e50d9e64f81ee7c",
+      "worktree_sha256": "6616fdd9f2935939b6435fc7d455b52159ef99f5833802373e50d9e64f81ee7c"
+    },
+    "core/rust/crates/xiao-runtime/src/aead/mod.rs": {
+      "git_blob": "f17e25dcd20398437733a8b1212e2b96cdaaba11",
+      "snapshot_matches_blob": true,
+      "bytes": 19371,
+      "sha256": "c9f4fa1f902c14e049a6bf36ce62582d07d812e561c32502fcdbfb3ec5c46092",
+      "worktree_sha256": "c9f4fa1f902c14e049a6bf36ce62582d07d812e561c32502fcdbfb3ec5c46092"
+    },
+    "core/rust/crates/xiao-runtime/src/aead/tests.rs": {
+      "git_blob": "262399da0db53b52647b5604abd43d17168f279f",
+      "snapshot_matches_blob": true,
+      "bytes": 28190,
+      "sha256": "3f1c39f1a83eaf152a9655a814e376102a207e8427dfbdb8901a672cec214f1f",
+      "worktree_sha256": "3f1c39f1a83eaf152a9655a814e376102a207e8427dfbdb8901a672cec214f1f"
+    },
+    "core/rust/crates/xiao-runtime/src/crypto.rs": {
+      "git_blob": "80d2f0b009fbaae0d13b95c76999fbf3ef7b3271",
+      "snapshot_matches_blob": true,
+      "bytes": 3365,
+      "sha256": "0e56aa88ecdfa635d9759ad98730ceb64e21c28e734ac4ac87226e01ffd6c2d4",
+      "worktree_sha256": "0e56aa88ecdfa635d9759ad98730ceb64e21c28e734ac4ac87226e01ffd6c2d4"
+    },
+    "core/rust/crates/xiao-runtime/src/crypto_intrinsics.rs": {
+      "git_blob": "f767249b6d9ce341773d285225c0420c022cd780",
+      "snapshot_matches_blob": true,
+      "bytes": 3280,
+      "sha256": "b6c52df7dd99fb9ccfd58efee77e16f4ce94e668a3d97fc66b2e5fe1e0af966b",
+      "worktree_sha256": "b6c52df7dd99fb9ccfd58efee77e16f4ce94e668a3d97fc66b2e5fe1e0af966b"
+    },
+    "core/rust/crates/xiao-runtime/src/crypto_vm.rs": {
+      "git_blob": "fd4988db1b443abc7235c4abcbfd830793fea794",
+      "snapshot_matches_blob": true,
+      "bytes": 25692,
+      "sha256": "7c0676cc8ad5a632848bbfeb70e880665a2a71e75eee53c282fc672ad9a91b04",
+      "worktree_sha256": "7c0676cc8ad5a632848bbfeb70e880665a2a71e75eee53c282fc672ad9a91b04"
+    },
+    "core/rust/crates/xiao-runtime/src/crypto_vm_tests.rs": {
+      "git_blob": "279bfc7e5f57ccb4f101bb23ee678a27d024051f",
+      "snapshot_matches_blob": true,
+      "bytes": 8086,
+      "sha256": "6385ba01d5671f95eda82368bf45e1bc576e9adc460028b5c59a7bf3e5630602",
+      "worktree_sha256": "6385ba01d5671f95eda82368bf45e1bc576e9adc460028b5c59a7bf3e5630602"
+    },
+    "core/rust/crates/xiao-runtime/src/csprng/README.md": {
+      "git_blob": "1e1260af780dfe21f9e2e447ab062e5ab29532b8",
+      "snapshot_matches_blob": true,
+      "bytes": 463,
+      "sha256": "3737f1b825c6869581e1e9f251f18fb41759d54094fc0da1bbdc236697848b05",
+      "worktree_sha256": "3737f1b825c6869581e1e9f251f18fb41759d54094fc0da1bbdc236697848b05"
+    },
+    "core/rust/crates/xiao-runtime/src/csprng/mod.rs": {
+      "git_blob": "91d2e7c00835984e3ebac66253b9269a7ded71c4",
+      "snapshot_matches_blob": true,
+      "bytes": 7181,
+      "sha256": "2f83142ba6228762cbbc8b9236f72970deafbd6244cbd08eccc7c1bcc4648cac",
+      "worktree_sha256": "2f83142ba6228762cbbc8b9236f72970deafbd6244cbd08eccc7c1bcc4648cac"
+    },
+    "core/rust/crates/xiao-runtime/src/csprng/tests.rs": {
+      "git_blob": "209fa9dd902065d6ab8ee1e3b6e1be2c241cd46d",
+      "snapshot_matches_blob": true,
+      "bytes": 12071,
+      "sha256": "2d090ce181a3e69f811e6518755e086019818c5586b6c7dd2ab62c6b30f9c4a1",
+      "worktree_sha256": "2d090ce181a3e69f811e6518755e086019818c5586b6c7dd2ab62c6b30f9c4a1"
+    },
+    "core/rust/crates/xiao-runtime/src/environment_tests.rs": {
+      "git_blob": "58357eca41db09734d6653eebe4b417ed4107f27",
+      "snapshot_matches_blob": true,
+      "bytes": 18478,
+      "sha256": "fac8db484980b89ea6cd196f8de223efbf80460b10e374f49426426b933a29da",
+      "worktree_sha256": "fac8db484980b89ea6cd196f8de223efbf80460b10e374f49426426b933a29da"
+    },
+    "core/rust/crates/xiao-runtime/src/hash/README.md": {
+      "git_blob": "7bb541ef7e4f9bdd4cd03e165aa610fd9b1e4bb0",
+      "snapshot_matches_blob": true,
+      "bytes": 432,
+      "sha256": "ec38977bd1a4fff3403fffe5869de2d043f5b437f6b503f3f6468c13019398fe",
+      "worktree_sha256": "ec38977bd1a4fff3403fffe5869de2d043f5b437f6b503f3f6468c13019398fe"
+    },
+    "core/rust/crates/xiao-runtime/src/hash/mod.rs": {
+      "git_blob": "245cbe45d91f2bbcf752748751775b02c2b2c039",
+      "snapshot_matches_blob": true,
+      "bytes": 4727,
+      "sha256": "e3dfc81af1a00ff1c9224498aee647c32af52759b33ebe34320b04311c5c3223",
+      "worktree_sha256": "e3dfc81af1a00ff1c9224498aee647c32af52759b33ebe34320b04311c5c3223"
+    },
+    "core/rust/crates/xiao-runtime/src/hash/tests.rs": {
+      "git_blob": "f6a017fb4ede7f14362082832521138d8ae5d0e0",
+      "snapshot_matches_blob": true,
+      "bytes": 9819,
+      "sha256": "8ac42d145f4730fca581d458c653b23b62eb5a398d9d689c70c81dccbe71eb4a",
+      "worktree_sha256": "8ac42d145f4730fca581d458c653b23b62eb5a398d9d689c70c81dccbe71eb4a"
+    },
+    "core/rust/crates/xiao-runtime/src/hmac/README.md": {
+      "git_blob": "a9e086ffa1b31e3b505aba0365a264563d344897",
+      "snapshot_matches_blob": true,
+      "bytes": 537,
+      "sha256": "68bc8342666a45c3f8abe2cc10822b7983fbe3347afa4c8e88af7708efc52796",
+      "worktree_sha256": "68bc8342666a45c3f8abe2cc10822b7983fbe3347afa4c8e88af7708efc52796"
+    },
+    "core/rust/crates/xiao-runtime/src/hmac/mod.rs": {
+      "git_blob": "28eab354a038303f05b7202c0cabb311b5593dd1",
+      "snapshot_matches_blob": true,
+      "bytes": 6011,
+      "sha256": "d71e94c4659dafdb7e6026162c21e495ebf8fe98ca72356675ebd8a5e11db89b",
+      "worktree_sha256": "d71e94c4659dafdb7e6026162c21e495ebf8fe98ca72356675ebd8a5e11db89b"
+    },
+    "core/rust/crates/xiao-runtime/src/hmac/tests.rs": {
+      "git_blob": "deb36ee1af3d5d576592def90758784f13e3d0a3",
+      "snapshot_matches_blob": true,
+      "bytes": 15198,
+      "sha256": "b91693acd2a294bbf513dc6d0a7fc0fa7e4b5a63f11442b1ff9cf899abc110fe",
+      "worktree_sha256": "b91693acd2a294bbf513dc6d0a7fc0fa7e4b5a63f11442b1ff9cf899abc110fe"
+    },
+    "core/rust/crates/xiao-runtime/src/lib.rs": {
+      "git_blob": "f640f5bfadb6aca56fb93c20d958a0e925826746",
+      "snapshot_matches_blob": true,
+      "bytes": 10789,
+      "sha256": "51e43cd8a7171da0ae3a6cb0528b81235ce0e206bf809fff2fe2366e1fa1ec6b",
+      "worktree_sha256": "51e43cd8a7171da0ae3a6cb0528b81235ce0e206bf809fff2fe2366e1fa1ec6b"
+    },
+    "core/rust/crates/xiao-runtime/src/memory/mod.rs": {
+      "git_blob": "a6a23ee5faceed94c56ac1362373504098b9eccb",
+      "snapshot_matches_blob": true,
+      "bytes": 44678,
+      "sha256": "186350c54b71b4772078055afc659a6d01fa16ed32820069c51dc3eaa79ea9d1",
+      "worktree_sha256": "186350c54b71b4772078055afc659a6d01fa16ed32820069c51dc3eaa79ea9d1"
+    },
+    "core/rust/crates/xiao-runtime/src/operation_control.rs": {
+      "git_blob": "97ac6d51da3eef3a29621f127293c6681c59f738",
+      "snapshot_matches_blob": true,
+      "bytes": 3969,
+      "sha256": "e3727f101c1a33783c1bb3ec9c8704daf3d87eb0b88b5dab7d81a0fb780fa557",
+      "worktree_sha256": "e3727f101c1a33783c1bb3ec9c8704daf3d87eb0b88b5dab7d81a0fb780fa557"
+    },
+    "core/rust/crates/xiao-runtime/src/resources.rs": {
+      "git_blob": "910bdd85170397147da1b03342a56b4cff5eaaf2",
+      "snapshot_matches_blob": true,
+      "bytes": 10529,
+      "sha256": "983169e00b54d0b87b11dc5e4ab9c7f5a2bd37e54e62d5f877030325dac7f33b",
+      "worktree_sha256": "df09a908543326f6e2aed3f68c18e680d56193a16e86442e4e41a641ae7b3e58"
+    },
+    "core/rust/crates/xiao-runtime/src/tables/mod.rs": {
+      "git_blob": "2ee121df591859d5191d8248ee3e191cec6ca5d9",
+      "snapshot_matches_blob": true,
+      "bytes": 33440,
+      "sha256": "c3dc54eccc3e339ad1538e6bff34139c38eb57713d36bfd86335340f7cd40773",
+      "worktree_sha256": "c3dc54eccc3e339ad1538e6bff34139c38eb57713d36bfd86335340f7cd40773"
+    },
+    "core/rust/crates/xiao-runtime/src/time.rs": {
+      "git_blob": "a88ed35a9f15b80ca29a2c5007efd24416fef067",
+      "snapshot_matches_blob": true,
+      "bytes": 13410,
+      "sha256": "479682371438230ada4a0f1cb5fd1c3b0fc6421f2715714a6cd1e4a882d3f6b5",
+      "worktree_sha256": "479682371438230ada4a0f1cb5fd1c3b0fc6421f2715714a6cd1e4a882d3f6b5"
+    },
+    "core/rust/crates/xiao-runtime/src/tls/README.md": {
+      "git_blob": "75163ad290c648e0e8c25d0f504be7dad9f15c4c",
+      "snapshot_matches_blob": true,
+      "bytes": 558,
+      "sha256": "f824e59ef4f45d9ed3d0f3b3cd95c9fc7143990f8f061d95dce2eb36d063f838",
+      "worktree_sha256": "f824e59ef4f45d9ed3d0f3b3cd95c9fc7143990f8f061d95dce2eb36d063f838"
+    },
+    "core/rust/crates/xiao-runtime/src/tls/buffer.rs": {
+      "git_blob": "202a47199ba2b95ffb61b7747a83c6362d746269",
+      "snapshot_matches_blob": true,
+      "bytes": 7950,
+      "sha256": "fe0ed0661ef5face23e549a7e13f04b2cab4560f780824c6c9229f4129a6fcb5",
+      "worktree_sha256": "fe0ed0661ef5face23e549a7e13f04b2cab4560f780824c6c9229f4129a6fcb5"
+    },
+    "core/rust/crates/xiao-runtime/src/tls/config.rs": {
+      "git_blob": "e1a557cf0deb5de32b5999040ea07371b5d4e6c6",
+      "snapshot_matches_blob": true,
+      "bytes": 5585,
+      "sha256": "7eecf3ca45811bf8a64c76ec6308232b4620a5954da85be951ebaa6e62642005",
+      "worktree_sha256": "7eecf3ca45811bf8a64c76ec6308232b4620a5954da85be951ebaa6e62642005"
+    },
+    "core/rust/crates/xiao-runtime/src/tls/mod.rs": {
+      "git_blob": "5e234b3ea724d9eb18a93ef844c1cdd8589f2d11",
+      "snapshot_matches_blob": true,
+      "bytes": 31964,
+      "sha256": "2bf9061aeff9c8f7af1889c4eb18b679b642ba1ada43896c6aa66840bdc6f35e",
+      "worktree_sha256": "2bf9061aeff9c8f7af1889c4eb18b679b642ba1ada43896c6aa66840bdc6f35e"
+    },
+    "core/rust/crates/xiao-runtime/src/tls/tests.rs": {
+      "git_blob": "15a0c3a11ba8204075dd2788b05470bdec4d2cbe",
+      "snapshot_matches_blob": true,
+      "bytes": 39836,
+      "sha256": "fa1492433c0bff73a380541adeea97d70c973d8758789a105d3d4f9ba8b3b7c8",
+      "worktree_sha256": "fa1492433c0bff73a380541adeea97d70c973d8758789a105d3d4f9ba8b3b7c8"
+    },
+    "core/rust/crates/xiao-runtime/src/value/mod.rs": {
+      "git_blob": "9a09fe1d93241ec05bd9f0248af50fd895496692",
+      "snapshot_matches_blob": true,
+      "bytes": 36687,
+      "sha256": "75445b59be91bf40022e062503f6c8ca71a8ba05d37b011fa50b21b3af9eccef",
+      "worktree_sha256": "75445b59be91bf40022e062503f6c8ca71a8ba05d37b011fa50b21b3af9eccef"
+    },
+    "core/rust/crates/xiao-runtime/src/vm_concurrency.rs": {
+      "git_blob": "35e95417a84f9cfe28afc0dd0c823cb468c75cea",
+      "snapshot_matches_blob": true,
+      "bytes": 25128,
+      "sha256": "ff9fcddd7430f838d0a08480c3b42ebd4f7560a70d8d56399b4c800d8bec0d1e",
+      "worktree_sha256": "ff9fcddd7430f838d0a08480c3b42ebd4f7560a70d8d56399b4c800d8bec0d1e"
+    },
+    "core/rust/crates/xiao-syntax/src/ast.rs": {
+      "git_blob": "c3ee9c8bcd84c931eb396a928c6067ea336c69a3",
+      "snapshot_matches_blob": true,
+      "bytes": 59688,
+      "sha256": "4f1ea7339c8d81822cd3abdd189af278d5f110c67f3c5672b3fb623c9ec978d5",
+      "worktree_sha256": "4f1ea7339c8d81822cd3abdd189af278d5f110c67f3c5672b3fb623c9ec978d5"
+    },
+    "core/rust/crates/xiao-syntax/src/parser.rs": {
+      "git_blob": "eca5d7dd4c2d7a969ead78cefd3e79f77e935fce",
+      "snapshot_matches_blob": true,
+      "bytes": 88051,
+      "sha256": "f9b52d83c68371956065c3dca117e4841960a1105f1b1d2c8484b8b076ef26d0",
+      "worktree_sha256": "f9b52d83c68371956065c3dca117e4841960a1105f1b1d2c8484b8b076ef26d0"
+    },
+    "core/rust/crates/xiao-syntax/src/parser/statements.rs": {
+      "git_blob": "565046ac30966bab1206f2fe9e7416fb05a8da90",
+      "snapshot_matches_blob": true,
+      "bytes": 62195,
+      "sha256": "f5ec75e77c3e5ae9c0f29bc00d422d4c78a985a585f767740843a91181419aed",
+      "worktree_sha256": "f5ec75e77c3e5ae9c0f29bc00d422d4c78a985a585f767740843a91181419aed"
+    },
+    "core/rust/crates/xiao-types/src/checker.rs": {
+      "git_blob": "efe6768490cd51c99494453f482c795d8bba9109",
+      "snapshot_matches_blob": true,
+      "bytes": 38268,
+      "sha256": "de2ba80d2eba4a86dba93a88cbd0c3e621a83d17aaafc6e99e44ab20cc45e67f",
+      "worktree_sha256": "0c532474d9baf25552613f11992aeb8e7e5dae1f7c6c642ca43946431ff0069f"
+    },
+    "core/rust/crates/xiao-types/src/checker/conversion.rs": {
+      "git_blob": "398ea4e07148b3fbc9c6afdc98b47a5baf3a0462",
+      "snapshot_matches_blob": true,
+      "bytes": 10844,
+      "sha256": "ac8a597ca8f24e94c404d1520ca6d2d3f794f1a9d13e1d052fd4e06df8e530fb",
+      "worktree_sha256": "ac8a597ca8f24e94c404d1520ca6d2d3f794f1a9d13e1d052fd4e06df8e530fb"
+    },
+    "core/rust/crates/xiao-types/src/checker/expression.rs": {
+      "git_blob": "dc4ff38ce53d890c8f78a83e226edbc1f9b067d3",
+      "snapshot_matches_blob": true,
+      "bytes": 65840,
+      "sha256": "81dfc3a0d958578ab5c2b4946807cf9b7d7415a011e0a2f665fe228b27d1241e",
+      "worktree_sha256": "81dfc3a0d958578ab5c2b4946807cf9b7d7415a011e0a2f665fe228b27d1241e"
+    },
+    "core/rust/crates/xiao-types/src/checker/result.rs": {
+      "git_blob": "cd07d3e1570619c8d0c29ec5d2217572f65aea36",
+      "snapshot_matches_blob": true,
+      "bytes": 11286,
+      "sha256": "ead339edacfeec4d78f13df5c78c6a0a79fbb25192bf1d9785d7d302cad941a0",
+      "worktree_sha256": "ead339edacfeec4d78f13df5c78c6a0a79fbb25192bf1d9785d7d302cad941a0"
+    },
+    "core/rust/crates/xiao-types/src/checker/statement.rs": {
+      "git_blob": "c8f6418bc91b6af3d06d5721bd3e72e521266b37",
+      "snapshot_matches_blob": true,
+      "bytes": 43536,
+      "sha256": "924bb6bb8fb58c03ab57766bb03d63903b757c5b0ac6b2f12f71dec00ecf067a",
+      "worktree_sha256": "924bb6bb8fb58c03ab57766bb03d63903b757c5b0ac6b2f12f71dec00ecf067a"
+    },
+    "core/rust/crates/xiao-types/src/concurrency.rs": {
+      "git_blob": "a69f477c32e6316849af7ad551306bb172f5b201",
+      "snapshot_matches_blob": true,
+      "bytes": 15133,
+      "sha256": "4b4ef52a63753a8499066040b9a8d455aa8d1b9c0a227e19510d2936558a6a99",
+      "worktree_sha256": "4b4ef52a63753a8499066040b9a8d455aa8d1b9c0a227e19510d2936558a6a99"
+    },
+    "core/rust/crates/xiao-types/src/container_checker.rs": {
+      "git_blob": "54d9889ef4716722a85e5d87425691fb263094ec",
+      "snapshot_matches_blob": true,
+      "bytes": 27429,
+      "sha256": "d8dad34c02bb6fcb51cca29f919b39cd970fab9ca8db23b996b854ffb1b7b0d7",
+      "worktree_sha256": "d8dad34c02bb6fcb51cca29f919b39cd970fab9ca8db23b996b854ffb1b7b0d7"
+    },
+    "core/rust/crates/xiao-types/src/conversion.rs": {
+      "git_blob": "4e370e3e798122c64e713e810f383ddb74499f9d",
+      "snapshot_matches_blob": true,
+      "bytes": 14312,
+      "sha256": "2ff699a64dcb8824218c2ed1a2cdcb6d367ce6a4ac327ba8ae0b466b324d1ffa",
+      "worktree_sha256": "2ff699a64dcb8824218c2ed1a2cdcb6d367ce6a4ac327ba8ae0b466b324d1ffa"
+    },
+    "core/rust/crates/xiao-types/src/environment.rs": {
+      "git_blob": "81238b4132b3d98b12a8c1963582fec8a67829b5",
+      "snapshot_matches_blob": true,
+      "bytes": 14767,
+      "sha256": "2d6f28fb362ce08f0a162c513122e3f3b55f341991af246872c8b9a6733e3170",
+      "worktree_sha256": "2d6f28fb362ce08f0a162c513122e3f3b55f341991af246872c8b9a6733e3170"
+    },
+    "core/rust/crates/xiao-types/src/function_checker.rs": {
+      "git_blob": "80ab18f1213b74600ee30863e241ff79678a85f9",
+      "snapshot_matches_blob": true,
+      "bytes": 40726,
+      "sha256": "0b5aa7a8d416bee08abb99ff419b71e6f64c8710970161c938ce8e101e1ea54e",
+      "worktree_sha256": "0b5aa7a8d416bee08abb99ff419b71e6f64c8710970161c938ce8e101e1ea54e"
+    },
+    "core/rust/crates/xiao-types/src/path_constraints.rs": {
+      "git_blob": "13c8c1e0cd5ea5637ea0dd53a128b81f49563b22",
+      "snapshot_matches_blob": true,
+      "bytes": 11763,
+      "sha256": "0fe89ba00df8954b1cc080a6535c0c67d11211300e23486dacfb1463dd51bfce",
+      "worktree_sha256": "0fe89ba00df8954b1cc080a6535c0c67d11211300e23486dacfb1463dd51bfce"
+    },
+    "core/rust/crates/xiao-types/src/selection_shape.rs": {
+      "git_blob": "3fc5dadd201ae614ec8a3d3133bc0e7d5fac8c62",
+      "snapshot_matches_blob": true,
+      "bytes": 11964,
+      "sha256": "ada7cbfeea49cc56d480839245073e73f1bd7785eb863e5f5f02279246062600",
+      "worktree_sha256": "ada7cbfeea49cc56d480839245073e73f1bd7785eb863e5f5f02279246062600"
+    },
+    "core/rust/crates/xiao-types/src/selector_checker.rs": {
+      "git_blob": "16adf9beb9b3df623246d4345d8d10ece2db9c8e",
+      "snapshot_matches_blob": true,
+      "bytes": 72822,
+      "sha256": "4112b281a4b3e7d8d58a8a18a5414f26295781feee378b7693497856379b3622",
+      "worktree_sha256": "4112b281a4b3e7d8d58a8a18a5414f26295781feee378b7693497856379b3622"
+    },
+    "core/rust/crates/xiao-types/src/set_types.rs": {
+      "git_blob": "a9ea8aa5e7caed270509bb7d022a0577239cf8d3",
+      "snapshot_matches_blob": true,
+      "bytes": 16869,
+      "sha256": "42929c995de286c3320ff67fd3c329b6abb56dea9616c8ccd758427a903ebfb7",
+      "worktree_sha256": "42929c995de286c3320ff67fd3c329b6abb56dea9616c8ccd758427a903ebfb7"
+    },
+    "core/rust/crates/xiao-types/src/table_checker.rs": {
+      "git_blob": "4ed1cdcfb76cb8e9ef56f07603b3402368ab2bad",
+      "snapshot_matches_blob": true,
+      "bytes": 56918,
+      "sha256": "75e0bed85d89e8e06f666282de48aed527329a2e808b16233dfeb719978db929",
+      "worktree_sha256": "75e0bed85d89e8e06f666282de48aed527329a2e808b16233dfeb719978db929"
+    },
+    "core/rust/crates/xiao-types/src/types.rs": {
+      "git_blob": "b1a4e6d2e1f9bdf4c73d5529fda954bccfb98551",
+      "snapshot_matches_blob": true,
+      "bytes": 17623,
+      "sha256": "ae557d07e43df14cc130f5c5cd3d2855526b00efaf7f1a6c13fa87130c8b0e28",
+      "worktree_sha256": "ae557d07e43df14cc130f5c5cd3d2855526b00efaf7f1a6c13fa87130c8b0e28"
+    },
+    "core/rust/crates/xiao-types/src/unify.rs": {
+      "git_blob": "70cc83a4f3c8bee1732f831b8abf30ce94f697b8",
+      "snapshot_matches_blob": true,
+      "bytes": 34169,
+      "sha256": "b9f3d33b86056896b545dca5d89ebd2f85f3ae03bacfb1068efb94bb8d544608",
+      "worktree_sha256": "b9f3d33b86056896b545dca5d89ebd2f85f3ae03bacfb1068efb94bb8d544608"
+    },
+    "core/rust/crates/xiao-vm/src/semantics/README.md": {
+      "git_blob": "884006909d46f65268276f425fa015ff9998a37d",
+      "snapshot_matches_blob": true,
+      "bytes": 2294,
+      "sha256": "7efdeefb67fbac30c06574190d96ee4c6567732de6f676e5473e5f497920ddf2",
+      "worktree_sha256": "71d785e7f66e8c3d6526a6c7b4d6a0dfae3ec364aaf0f9d3dc611180e02c2b90"
+    },
+    "core/rust/crates/xiao-vm/src/semantics/array_intrinsics.rs": {
+      "git_blob": "585942a7ee4e09a6a0917489690c03740c9fc82d",
+      "snapshot_matches_blob": true,
+      "bytes": 1395,
+      "sha256": "a79eed2a7b937ab768280b51f41c3c1fd92727ca6f2a82da393eb70ae89b7e98",
+      "worktree_sha256": "a79eed2a7b937ab768280b51f41c3c1fd92727ca6f2a82da393eb70ae89b7e98"
+    },
+    "core/rust/crates/xiao-vm/src/semantics/call_arguments.rs": {
+      "git_blob": "117aab2678a293f025e7be02233da7add78258b1",
+      "snapshot_matches_blob": true,
+      "bytes": 4902,
+      "sha256": "f2ff1c36687daee3e15520e0c2421e4a27db7fca5c766aef9e30775ce328e34d",
+      "worktree_sha256": "f2ff1c36687daee3e15520e0c2421e4a27db7fca5c766aef9e30775ce328e34d"
+    },
+    "core/rust/crates/xiao-vm/src/semantics/data_intrinsics.rs": {
+      "git_blob": "456de3c58577869627d059da19f1ad1fe0db249e",
+      "snapshot_matches_blob": true,
+      "bytes": 4158,
+      "sha256": "dc06c4b165891ace7f5ff68c6a04431aa708c624d78a4aef74139534c2b4aea1",
+      "worktree_sha256": "dc06c4b165891ace7f5ff68c6a04431aa708c624d78a4aef74139534c2b4aea1"
+    },
+    "core/rust/crates/xiao-vm/src/semantics/exec.rs": {
+      "git_blob": "c14400d0152fece74c27fe485c6069b6591ba40e",
+      "snapshot_matches_blob": true,
+      "bytes": 102329,
+      "sha256": "acb79de831e44fddf2cbb100d5e49607bc2d95d5660d86ce7a010f9027e717cf",
+      "worktree_sha256": "acb79de831e44fddf2cbb100d5e49607bc2d95d5660d86ce7a010f9027e717cf"
+    },
+    "core/rust/crates/xiao-vm/src/semantics/runtime_checks.rs": {
+      "git_blob": "d1713ede86cb89aa219a5b0a4c9eecf12ce017a7",
+      "snapshot_matches_blob": true,
+      "bytes": 6141,
+      "sha256": "bb1ae19e4ecbbd1c13b350354c471105dc7795109c05190f96ff709673a8c1b8",
+      "worktree_sha256": "bb1ae19e4ecbbd1c13b350354c471105dc7795109c05190f96ff709673a8c1b8"
+    },
+    "core/rust/crates/xiao-xar/src/lib.rs": {
+      "git_blob": "b4436718547f4a6429b74783bbe485ff3b58f47d",
+      "snapshot_matches_blob": true,
+      "bytes": 76546,
+      "sha256": "fc0e0e1d5973921ceffdf1ee9c2c534482fcc4bcc383c9dfd6e93c447605fe1a",
+      "worktree_sha256": "fc0e0e1d5973921ceffdf1ee9c2c534482fcc4bcc383c9dfd6e93c447605fe1a"
+    },
+    "core/rust/crates/xiao-xar/src/runner.rs": {
+      "git_blob": "02f3403385bd54d3ad705e5687d925825baf2978",
+      "snapshot_matches_blob": true,
+      "bytes": 22585,
+      "sha256": "521677b7cf551b40cb8170795c2b74c7dc452a93298c4079e830d81c1b3d0ae1",
+      "worktree_sha256": "521677b7cf551b40cb8170795c2b74c7dc452a93298c4079e830d81c1b3d0ae1"
+    },
+    "core/rust/crates/xiao-xar/src/tests.rs": {
+      "git_blob": "4e6686f5608327bb198121ad28e19fcc0a37d30a",
+      "snapshot_matches_blob": true,
+      "bytes": 26102,
+      "sha256": "2f1d5fdb71f63c6cd964da368e4a5029d623a026f40bc71bbaa6c7a2db8ce303",
+      "worktree_sha256": "2f1d5fdb71f63c6cd964da368e4a5029d623a026f40bc71bbaa6c7a2db8ce303"
+    },
+    "docs/DevDocs/20d-capability-context.md": {
+      "git_blob": "4fb39cde52484390fe0a95942764f69cf6ad166e",
+      "snapshot_matches_blob": true,
+      "bytes": 16339,
+      "sha256": "65055f8484be409c151c053cc45fce80d7c013ecc7f1272c79d81d117ee11557",
+      "worktree_sha256": "65055f8484be409c151c053cc45fce80d7c013ecc7f1272c79d81d117ee11557"
+    },
+    "docs/DevDocs/20o-b7-0-freeze.md": {
+      "git_blob": "fac58c615fc6b0469256f421e2e8811d644b14fd",
+      "snapshot_matches_blob": true,
+      "bytes": 30514,
+      "sha256": "39bc8cbea1d6add72fc44c62686af37ec3898c253241db43214cac9f1862faee",
+      "worktree_sha256": "39bc8cbea1d6add72fc44c62686af37ec3898c253241db43214cac9f1862faee"
+    },
+    "docs/DevDocs/20o-b7-security-plan.md": {
+      "git_blob": "0e5d8a4fd12bb33732a7da57a1d257c0a0fd38e2",
+      "snapshot_matches_blob": true,
+      "bytes": 16272,
+      "sha256": "da0fc7a50402569d5b1fdfbc718795552fee869fe1ebbdda31b080ced31abbf3",
+      "worktree_sha256": "da0fc7a50402569d5b1fdfbc718795552fee869fe1ebbdda31b080ced31abbf3"
+    },
+    "docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/.gitattributes": {
+      "git_blob": "76f4d3ee28c5b3aba2bcaf37d78af6e590a1c729",
+      "snapshot_matches_blob": true,
+      "bytes": 31,
+      "sha256": "f58ca8e5cf499622b61403461fb4cb99047b282972861c0dc81d2c4c0f7eb5fd",
+      "worktree_sha256": "f58ca8e5cf499622b61403461fb4cb99047b282972861c0dc81d2c4c0f7eb5fd"
+    },
+    "docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/README.md": {
+      "git_blob": "fef4cb61b8827b25854891f96e9d02e1c75e178e",
+      "snapshot_matches_blob": true,
+      "bytes": 6215,
+      "sha256": "d371f41722661b53a1b3d8654f63d1cff3ebda5750bf9882cf5391f313c174ff",
+      "worktree_sha256": "d371f41722661b53a1b3d8654f63d1cff3ebda5750bf9882cf5391f313c174ff"
+    },
+    "docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/advisories.json": {
+      "git_blob": "a79973191207beeb31f801d24ba78e96d2a4927d",
+      "snapshot_matches_blob": true,
+      "bytes": 40392,
+      "sha256": "922130927c356ef1bff3a05a5ace31de33995e3b9ee453d91b83cdc816d95a56",
+      "worktree_sha256": "922130927c356ef1bff3a05a5ace31de33995e3b9ee453d91b83cdc816d95a56"
+    },
+    "docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/candidates.json": {
+      "git_blob": "18778443847525be39db8b75993921beec9cff34",
+      "snapshot_matches_blob": true,
+      "bytes": 108267,
+      "sha256": "24cde4a0819c81d2adea57c2365dabdb6734b9488f45db844e8ee5f6ad27aefb",
+      "worktree_sha256": "24cde4a0819c81d2adea57c2365dabdb6734b9488f45db844e8ee5f6ad27aefb"
+    },
+    "docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/freeze.json": {
+      "git_blob": "3ea11f60378fed00b8e4842f1b41690b398ed6ce",
+      "snapshot_matches_blob": true,
+      "bytes": 68018,
+      "sha256": "71c234c27dfe2fab356c4d63cbea85cb1e693d05f1f41e15a831e4ee66b4d276",
+      "worktree_sha256": "71c234c27dfe2fab356c4d63cbea85cb1e693d05f1f41e15a831e4ee66b4d276"
+    },
+    "docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/freeze.sha256": {
+      "git_blob": "0754930e2b7422faa370e202e7542f11fdfa9750",
+      "snapshot_matches_blob": true,
+      "bytes": 78,
+      "sha256": "bcf19bdb57862f375601f12cb6c3e9984d9da48c2dd5a4e97c9f2ab6fdd393f3",
+      "worktree_sha256": "bcf19bdb57862f375601f12cb6c3e9984d9da48c2dd5a4e97c9f2ab6fdd393f3"
+    },
+    "docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/logs/probe-raw.zip": {
+      "git_blob": "c4818a8ff38ff112b65605058edb5ecf1782daf6",
+      "snapshot_matches_blob": true,
+      "bytes": 279268,
+      "sha256": "116bac93470a7d2c75e9235526dcc4752cbcdbc0d75db9b881f654e32bdc76d1",
+      "worktree_sha256": "116bac93470a7d2c75e9235526dcc4752cbcdbc0d75db9b881f654e32bdc76d1"
+    },
+    "docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/logs/probe.json": {
+      "git_blob": "2920fbffc369f12f2af2418e580a2f8b21e80e9e",
+      "snapshot_matches_blob": true,
+      "bytes": 92127,
+      "sha256": "b1c30cfa236e3a798af62c44b7254b08d3357c44e5876e69fc4abe99b4811477",
+      "worktree_sha256": "b1c30cfa236e3a798af62c44b7254b08d3357c44e5876e69fc4abe99b4811477"
+    },
+    "docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/logs/resolve-openssl.log": {
+      "git_blob": "dc86c856340796a89cc4645b023727c4759baf5f",
+      "snapshot_matches_blob": true,
+      "bytes": 178,
+      "sha256": "4ef973b6815c0d2e25038c1ba5dc4de5ac05f625d3aac7af75d0f2379dd193de",
+      "worktree_sha256": "4ef973b6815c0d2e25038c1ba5dc4de5ac05f625d3aac7af75d0f2379dd193de"
+    },
+    "docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/logs/resolve-rustcrypto.log": {
+      "git_blob": "aa1566bb639006edf7c7dcd0239293689a76102c",
+      "snapshot_matches_blob": true,
+      "bytes": 181,
+      "sha256": "bad6bee129bc3b69a9f2dbe9f774076ac04482a04832a1df6fd48b2c0732944c",
+      "worktree_sha256": "bad6bee129bc3b69a9f2dbe9f774076ac04482a04832a1df6fd48b2c0732944c"
+    },
+    "docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/logs/resolve-selected.log": {
+      "git_blob": "ce3b90a7a4cfbc59a09bc28f0859a71af45a03e2",
+      "snapshot_matches_blob": true,
+      "bytes": 230,
+      "sha256": "7560907d2f0bc8205ded33c34e4ef454f99111ab1ffe08c62847895857d9c6bf",
+      "worktree_sha256": "7560907d2f0bc8205ded33c34e4ef454f99111ab1ffe08c62847895857d9c6bf"
+    },
+    "docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/logs/verification.json": {
+      "git_blob": "ddc3ed457f619addd9ebecec924617e7a6df7fea",
+      "snapshot_matches_blob": true,
+      "bytes": 7429,
+      "sha256": "a519074b44c63d96b02a263e928ae9f3ddd1e0aaa178fc6ee357e666fcde60ea",
+      "worktree_sha256": "a519074b44c63d96b02a263e928ae9f3ddd1e0aaa178fc6ee357e666fcde60ea"
+    },
+    "docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/probe/licenses.zip": {
+      "git_blob": "be58e30a17ddd9244100062a880c4b030e4d103a",
+      "snapshot_matches_blob": true,
+      "bytes": 277960,
+      "sha256": "7a4244a2d202361c0cc9b1107544e846ba6b818e3112e13c7070e76618fc042b",
+      "worktree_sha256": "7a4244a2d202361c0cc9b1107544e846ba6b818e3112e13c7070e76618fc042b"
+    },
+    "docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/probe/macos-cross.sh": {
+      "git_blob": "e2bd2a4b1e1e98c40c6d8cba1708507811669387",
+      "snapshot_matches_blob": true,
+      "bytes": 1017,
+      "sha256": "3019e1b8c4438d87ff19d4ccc1d6516391cbccd02c2534ac241ffcc3693e41f2",
+      "worktree_sha256": "3019e1b8c4438d87ff19d4ccc1d6516391cbccd02c2534ac241ffcc3693e41f2"
+    },
+    "docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/probe/openssl/Cargo.lock": {
+      "git_blob": "7414ad90c955ae47738c0404765079763b811c9c",
+      "snapshot_matches_blob": true,
+      "bytes": 4179,
+      "sha256": "14c4c2bd540ca561755d2549c42760193f2cd077cd9ba14c471350a34f73d436",
+      "worktree_sha256": "14c4c2bd540ca561755d2549c42760193f2cd077cd9ba14c471350a34f73d436"
+    },
+    "docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/probe/openssl/Cargo.toml": {
+      "git_blob": "60251a792284651f5e7b62c1dc11b43b4893793d",
+      "snapshot_matches_blob": true,
+      "bytes": 189,
+      "sha256": "a50ec1fa75714c109e8a477059b43ea1cf522f24a5d67d6b9eb4a33815d9adb5",
+      "worktree_sha256": "a50ec1fa75714c109e8a477059b43ea1cf522f24a5d67d6b9eb4a33815d9adb5"
+    },
+    "docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/probe/openssl/src/main.rs": {
+      "git_blob": "5afbcd9705e3ef23bda8ce4da5b48f0af09945f6",
+      "snapshot_matches_blob": true,
+      "bytes": 585,
+      "sha256": "4f159cc4136db7a7fe2e60d5dee909eff119d46b7806e2862496a6516968adc2",
+      "worktree_sha256": "4f159cc4136db7a7fe2e60d5dee909eff119d46b7806e2862496a6516968adc2"
+    },
+    "docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/probe/run.py": {
+      "git_blob": "ae7b644da8eb5122fa6b14c557a84cfc58fb7c2c",
+      "snapshot_matches_blob": true,
+      "bytes": 3342,
+      "sha256": "c3aa2fc7a107ff64aa6e8d4313fcb4f63a795c5a0e24eb32ab69a8774a798249",
+      "worktree_sha256": "c3aa2fc7a107ff64aa6e8d4313fcb4f63a795c5a0e24eb32ab69a8774a798249"
+    },
+    "docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/probe/rustcrypto/Cargo.lock": {
+      "git_blob": "7128372e1cf00408387ba90fa61a2fb6ef26c4bd",
+      "snapshot_matches_blob": true,
+      "bytes": 5222,
+      "sha256": "fdb44fffa8c03ef36b346bc500d6184db7d808346a87b8cb4f2844c9ca44d976",
+      "worktree_sha256": "fdb44fffa8c03ef36b346bc500d6184db7d808346a87b8cb4f2844c9ca44d976"
+    },
+    "docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/probe/rustcrypto/Cargo.toml": {
+      "git_blob": "5ae60645bf19330bb749a135c563018d32a8c002",
+      "snapshot_matches_blob": true,
+      "bytes": 396,
+      "sha256": "f2423a3f838339a5dccd79986da04f73580864fef65bb24fbb7e504d80c6db95",
+      "worktree_sha256": "f2423a3f838339a5dccd79986da04f73580864fef65bb24fbb7e504d80c6db95"
+    },
+    "docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/probe/rustcrypto/src/main.rs": {
+      "git_blob": "beafb1906c8b4ff8a6f074c00b0cfe499eae7758",
+      "snapshot_matches_blob": true,
+      "bytes": 783,
+      "sha256": "ad36bed8779c5fffbb67627c47df7804b977de9936d495939b300d7db5ea15ad",
+      "worktree_sha256": "ad36bed8779c5fffbb67627c47df7804b977de9936d495939b300d7db5ea15ad"
+    },
+    "docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/probe/selected/Cargo.lock": {
+      "git_blob": "63aaeb033b37ce644f252484e929929a0ff9392e",
+      "snapshot_matches_blob": true,
+      "bytes": 6073,
+      "sha256": "00790fbc6e87e3403a3d630f0366331d021bcb280332a498f84ebe026df8cc87",
+      "worktree_sha256": "00790fbc6e87e3403a3d630f0366331d021bcb280332a498f84ebe026df8cc87"
+    },
+    "docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/probe/selected/Cargo.toml": {
+      "git_blob": "d0ba17315bac0eaac10acff6e4f9654f955ff8eb",
+      "snapshot_matches_blob": true,
+      "bytes": 575,
+      "sha256": "8cef3f6c8f727fc843e2b5f46e140a9f9256a9a245f6a5fcda9cd2869e995aa3",
+      "worktree_sha256": "8cef3f6c8f727fc843e2b5f46e140a9f9256a9a245f6a5fcda9cd2869e995aa3"
+    },
+    "docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/probe/selected/src/main.rs": {
+      "git_blob": "4a8d6cf0c4dbbec1609ec0e3b7ae248c82ed2389",
+      "snapshot_matches_blob": true,
+      "bytes": 4274,
+      "sha256": "bede63bdefe2195efc10fb779643308343ebb74e177006b0325f7fa9bf4c2a55",
+      "worktree_sha256": "bede63bdefe2195efc10fb779643308343ebb74e177006b0325f7fa9bf4c2a55"
+    },
+    "docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/probe/supply.py": {
+      "git_blob": "8a2c3c42b8d86db18927ede530b83a142551ace8",
+      "snapshot_matches_blob": true,
+      "bytes": 6989,
+      "sha256": "0571571764fc0bd8f8084fd0ac114d6f3ca981782855785d35aed5a8d746979c",
+      "worktree_sha256": "0571571764fc0bd8f8084fd0ac114d6f3ca981782855785d35aed5a8d746979c"
+    },
+    "docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/signoff.json": {
+      "git_blob": "d70271fcb6accd28ea6c98c16eaad912d756c9c7",
+      "snapshot_matches_blob": true,
+      "bytes": 1631,
+      "sha256": "087d41486c093f119ea3e7c72997cbc23afcb279dbc915121ad5ee04c1bfff20",
+      "worktree_sha256": "087d41486c093f119ea3e7c72997cbc23afcb279dbc915121ad5ee04c1bfff20"
+    },
+    "docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/tutorials.json": {
+      "git_blob": "bc37b89486ef684b8b5df447ba59a719733cebd6",
+      "snapshot_matches_blob": true,
+      "bytes": 4378,
+      "sha256": "ab15e363fef0628959f727ca73202ad1b8ec3339e75970b7f970dd3bd2bae582",
+      "worktree_sha256": "ab15e363fef0628959f727ca73202ad1b8ec3339e75970b7f970dd3bd2bae582"
+    },
+    "docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/tutorials/aead.md": {
+      "git_blob": "fd48da051211276f1d3bb0b8d30d423569f32702",
+      "snapshot_matches_blob": true,
+      "bytes": 1305,
+      "sha256": "9478c23d6040f039777633d1a4ec0c15d52925d5bf5dbd33821b83a23c3a76ed",
+      "worktree_sha256": "9478c23d6040f039777633d1a4ec0c15d52925d5bf5dbd33821b83a23c3a76ed"
+    },
+    "docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/tutorials/csprng.md": {
+      "git_blob": "77eef01f4084ac88f50f51d5e929a679421c4451",
+      "snapshot_matches_blob": true,
+      "bytes": 733,
+      "sha256": "f66e14a71e1252965782496429a75ada068ebc48d08f8103c5ee3c629680061f",
+      "worktree_sha256": "f66e14a71e1252965782496429a75ada068ebc48d08f8103c5ee3c629680061f"
+    },
+    "docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/tutorials/hash.md": {
+      "git_blob": "6408479549e133e271bd09219f15411395e9f72c",
+      "snapshot_matches_blob": true,
+      "bytes": 799,
+      "sha256": "b6684cba2b887e25d47809e8702651932f4cbf3eae5c6091f7a75e2af80d7b10",
+      "worktree_sha256": "b6684cba2b887e25d47809e8702651932f4cbf3eae5c6091f7a75e2af80d7b10"
+    },
+    "docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/tutorials/hmac.md": {
+      "git_blob": "55232beeef5157f6d21ea20d57b78009afcd96a4",
+      "snapshot_matches_blob": true,
+      "bytes": 841,
+      "sha256": "61ca2da0e0a1b9b3c13428fe5ffe464b435770916357907f0e4f5e7b8f2a976a",
+      "worktree_sha256": "61ca2da0e0a1b9b3c13428fe5ffe464b435770916357907f0e4f5e7b8f2a976a"
+    },
+    "docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/tutorials/tls.md": {
+      "git_blob": "3dd1c9f664835f0724f4a51d3afd8f98dcec3866",
+      "snapshot_matches_blob": true,
+      "bytes": 912,
+      "sha256": "436aaf34013dd0195d26041a5be7f2a6b7e4d99fd3b4d80e976bd8f936b8d4f1",
+      "worktree_sha256": "436aaf34013dd0195d26041a5be7f2a6b7e4d99fd3b4d80e976bd8f936b8d4f1"
+    },
+    "docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/vectors/known-answer.tsv": {
+      "git_blob": "1defa565140004c9b3b05993531aa7014f0afaf4",
+      "snapshot_matches_blob": true,
+      "bytes": 1550,
+      "sha256": "2a320695333fd8028296762d2dd04d4cac0fd5eb7cf68835489ad9426f734875",
+      "worktree_sha256": "2a320695333fd8028296762d2dd04d4cac0fd5eb7cf68835489ad9426f734875"
+    },
+    "docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/vectors/sources.json": {
+      "git_blob": "4b018744437a264349078d94faba067f056c0ad7",
+      "snapshot_matches_blob": true,
+      "bytes": 3624,
+      "sha256": "3f0a655be735597217441572df0568a48a485b5f7b11d405ad79ebd3a74c8c03",
+      "worktree_sha256": "3f0a655be735597217441572df0568a48a485b5f7b11d405ad79ebd3a74c8c03"
+    },
+    "docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/verify.py": {
+      "git_blob": "11842f1883f2f9d2aa5ee9f80f7b68acae3a90bd",
+      "snapshot_matches_blob": true,
+      "bytes": 10743,
+      "sha256": "5064d5698fe340844902420092b37111f013bb1842a0075f69726b18bf97894e",
+      "worktree_sha256": "5064d5698fe340844902420092b37111f013bb1842a0075f69726b18bf97894e"
+    },
+    "docs/DevDocs/assets/20o-b7/entry-20261204-b7-1/README.md": {
+      "git_blob": "72703ec36aeb981048e79a2e920beff40329fa22",
+      "snapshot_matches_blob": true,
+      "bytes": 5490,
+      "sha256": "e3360807742d8de3be26902e52c43f53ef41b2542c52ba889067c3d10e1860bb",
+      "worktree_sha256": "e3360807742d8de3be26902e52c43f53ef41b2542c52ba889067c3d10e1860bb"
+    },
+    "docs/DevDocs/assets/20o-b7/entry-20261204-b7-1/vectors.tsv": {
+      "git_blob": "1c16881756153775d7b20376d6154c31858ecaaf",
+      "snapshot_matches_blob": true,
+      "bytes": 1039,
+      "sha256": "73237c1bd6062fe14075e1984c8b0cba31c4fd293594511f44236ccc4c65780b",
+      "worktree_sha256": "73237c1bd6062fe14075e1984c8b0cba31c4fd293594511f44236ccc4c65780b"
+    },
+    "docs/DevDocs/assets/20o-b7/entry-20261204-b7-1/verification.json": {
+      "git_blob": "abea5941595f912db2bd851fdb5a9e9fa6f7b6e6",
+      "snapshot_matches_blob": true,
+      "bytes": 15460,
+      "sha256": "820a1cd51e30db4e2d473118fafdfe714ef3a270d021cb99a18e6ceb7dfe8463",
+      "worktree_sha256": "820a1cd51e30db4e2d473118fafdfe714ef3a270d021cb99a18e6ceb7dfe8463"
+    },
+    "docs/DevDocs/assets/20o-b7/entry-20261204-b7-2/README.md": {
+      "git_blob": "a1e87ede9248883b7c568e91a75d3850ebdf3596",
+      "snapshot_matches_blob": true,
+      "bytes": 6154,
+      "sha256": "6f87aecb2de571a50e940a6725e204225d1f4a9dd66c985a80869820b7d18dd1",
+      "worktree_sha256": "6f87aecb2de571a50e940a6725e204225d1f4a9dd66c985a80869820b7d18dd1"
+    },
+    "docs/DevDocs/assets/20o-b7/entry-20261204-b7-2/rfc4231-case-6.tsv": {
+      "git_blob": "32c95b6ae9ea45eb102411a33aadb81091c48454",
+      "snapshot_matches_blob": true,
+      "bytes": 382,
+      "sha256": "105607bd81e21d44cdf450816160e33edf192ff8f4ff90b0d52ad284c0274aee",
+      "worktree_sha256": "105607bd81e21d44cdf450816160e33edf192ff8f4ff90b0d52ad284c0274aee"
+    },
+    "docs/DevDocs/assets/20o-b7/entry-20261204-b7-3/README.md": {
+      "git_blob": "8419b3d547c4c9f93054dffa37dac461aabd5684",
+      "snapshot_matches_blob": true,
+      "bytes": 7427,
+      "sha256": "b2fdd6bb8626b52e3dd938f5e50b0e33b640f69c33e80bf4f0e0a5177b927190",
+      "worktree_sha256": "b2fdd6bb8626b52e3dd938f5e50b0e33b640f69c33e80bf4f0e0a5177b927190"
+    },
+    "docs/DevDocs/assets/20o-b7/entry-20261204-b7-4/README.md": {
+      "git_blob": "76e590d07478de3d3150a3e81b161cbb186aaa7a",
+      "snapshot_matches_blob": true,
+      "bytes": 8772,
+      "sha256": "79fce6125d50509e5459d7f3269d316c091712a9e5cf04051664a378296dd40a",
+      "worktree_sha256": "79fce6125d50509e5459d7f3269d316c091712a9e5cf04051664a378296dd40a"
+    },
+    "docs/DevDocs/assets/20o-b7/entry-20261204-b7-5/README.md": {
+      "git_blob": "0e9b391ec90030c873b0424ef0f88803384ce3c1",
+      "snapshot_matches_blob": true,
+      "bytes": 10280,
+      "sha256": "962ecc5e792d28a0a96265265310744209df84ba85dba7385cf04feba0b412ac",
+      "worktree_sha256": "962ecc5e792d28a0a96265265310744209df84ba85dba7385cf04feba0b412ac"
+    },
+    "docs/DevDocs/assets/20o-b7/entry-20261204-b7-5/fixtures/root.der": {
+      "git_blob": "971aecb0c4448dd7df21efc2b1ea7c9d24443f59",
+      "snapshot_matches_blob": true,
+      "bytes": 427,
+      "sha256": "64006ad810aff3ca12c6018cff2c35e3622391b4c7095efc4282d76c8efe0fcc",
+      "worktree_sha256": "64006ad810aff3ca12c6018cff2c35e3622391b4c7095efc4282d76c8efe0fcc"
+    },
+    "docs/DevDocs/assets/20o-b7/entry-20261204-b7-5/fixtures/server-key.pk8": {
+      "git_blob": "fa1f8b8ae650ac53fb1e120fa7d5008d7cb6bd48",
+      "snapshot_matches_blob": true,
+      "bytes": 138,
+      "sha256": "78c9863b424a5756b5ebc8f02ae8716079df8d0dd7ad4a2e43d700d592baea11",
+      "worktree_sha256": "78c9863b424a5756b5ebc8f02ae8716079df8d0dd7ad4a2e43d700d592baea11"
+    },
+    "docs/DevDocs/assets/20o-b7/entry-20261204-b7-5/fixtures/server.der": {
+      "git_blob": "7d86741c26d0c51c7b35962e68ce9ce3c1a0831d",
+      "snapshot_matches_blob": true,
+      "bytes": 452,
+      "sha256": "ad8e6ce5e899bac74c245dc01708dbfffebb5445d3e20c9f88293d54bba680d5",
+      "worktree_sha256": "ad8e6ce5e899bac74c245dc01708dbfffebb5445d3e20c9f88293d54bba680d5"
+    },
+    "docs/DevDocs/assets/20o-b7/entry-20261204-b7-6a/README.md": {
+      "git_blob": "4fc18dc8abc28ddce1fdea1ed64708944b19dc86",
+      "snapshot_matches_blob": true,
+      "bytes": 5030,
+      "sha256": "e51b160b11d5999adb1bead9fc716162379abfd1c7b6a4485169fe479e760bb7",
+      "worktree_sha256": "e51b160b11d5999adb1bead9fc716162379abfd1c7b6a4485169fe479e760bb7"
+    },
+    "docs/DevDocs/assets/20o-b7/entry-20261204-b7-6a/replay-matrix.py": {
+      "git_blob": "b243287234f3d9b546e1e7848f8c911765024564",
+      "snapshot_matches_blob": true,
+      "bytes": 8668,
+      "sha256": "694ca1fec9757c621f9cb3e2f0395a861cfa207f5f9dad6c26bf2edaeff227e3",
+      "worktree_sha256": "694ca1fec9757c621f9cb3e2f0395a861cfa207f5f9dad6c26bf2edaeff227e3"
+    },
+    "docs/DevDocs/assets/20o-b7/entry-20261204-b7-6b/README.md": {
+      "git_blob": "4ab8d8cb35d152b2a455efe1e71db7da39c749a3",
+      "snapshot_matches_blob": true,
+      "bytes": 10884,
+      "sha256": "c5b030e48c32771e9cf8234e4cd4fdd5bd71566755fe5f5776eb49abf2ec1343",
+      "worktree_sha256": "c5b030e48c32771e9cf8234e4cd4fdd5bd71566755fe5f5776eb49abf2ec1343"
+    },
+    "docs/DevDocs/assets/20o-b7/entry-20261204-b7-6b/audit-coff.py": {
+      "git_blob": "8ee9ce81563cb0188d1096df79efa42f55f962ad",
+      "snapshot_matches_blob": true,
+      "bytes": 3711,
+      "sha256": "799a5436999740f105de4417cea31bb87b5f5269c9e1bfda084d56da62abe35a",
+      "worktree_sha256": "799a5436999740f105de4417cea31bb87b5f5269c9e1bfda084d56da62abe35a"
+    },
+    "docs/DevDocs/assets/20o-b7/entry-20261204-b7-6b/probe.c": {
+      "git_blob": "b8a5feb01368d6d58c62be7224e591bed0191c62",
+      "snapshot_matches_blob": true,
+      "bytes": 10220,
+      "sha256": "1ba216b21d10533ad94f2b884896cb9b6694e37ce5ada4c7445eda09256d0e49",
+      "worktree_sha256": "1ba216b21d10533ad94f2b884896cb9b6694e37ce5ada4c7445eda09256d0e49"
+    },
+    "docs/DevDocs/assets/20o-b7/entry-20261204-b7-6b/validation.json": {
+      "git_blob": "2428a1301ccc1c407a1840b5a6cbe752b278cda4",
+      "snapshot_matches_blob": true,
+      "bytes": 27186,
+      "sha256": "0be576db3f536cbd3d56575d6afab16575b721c5f419725c00d188da507d102d",
+      "worktree_sha256": "0be576db3f536cbd3d56575d6afab16575b721c5f419725c00d188da507d102d"
+    },
+    "docs/DevDocs/assets/20o-b7/entry-20261204-b7-6b/windows-artifacts.json": {
+      "git_blob": "7a935faa0158371c86e190c8a331ed454067cb98",
+      "snapshot_matches_blob": true,
+      "bytes": 79492,
+      "sha256": "99eac24f553820e14d5f45bebe9607afe12e15b056747aede644512f9ccc5049",
+      "worktree_sha256": "7d868ac5f44fb9128221a0d23649d910d0f181d53dce1a9232ba99675ade04e6"
+    },
+    "docs/DevDocs/assets/20o-b7/entry-20261204-b7-contract/README.md": {
+      "git_blob": "9c2410f13b54c4ae7e0a6d9c830544ae439140a9",
+      "snapshot_matches_blob": true,
+      "bytes": 5649,
+      "sha256": "d2869111591b88e7dea97788e4419200ee501a0a229fbedd30c55f256f6f4b0e",
+      "worktree_sha256": "d2869111591b88e7dea97788e4419200ee501a0a229fbedd30c55f256f6f4b0e"
+    },
+    "docs/UseDocs/library/README.md": {
+      "git_blob": "de0c465388bc4b790dc6462c91bbcaba5a9ee8d1",
+      "snapshot_matches_blob": true,
+      "bytes": 4877,
+      "sha256": "10d19ab790d661bba4514669e48115ba179e0924f2d838f7b0561a9933f34d7f",
+      "worktree_sha256": "5bad3dcbb5acb28f5cca4f69571fd2381ae187fd75936173161f38847e2aa69f"
+    },
+    "docs/UseDocs/library/aead.md": {
+      "git_blob": "abb052909c0d5979a45095e8d99305a3233d390e",
+      "snapshot_matches_blob": true,
+      "bytes": 1716,
+      "sha256": "7aa45b52748b676dccf54a94b501b5efa1172e32dfaca3e2f816adea2d8c9fd8",
+      "worktree_sha256": "7aa45b52748b676dccf54a94b501b5efa1172e32dfaca3e2f816adea2d8c9fd8"
+    },
+    "docs/UseDocs/library/csprng.md": {
+      "git_blob": "1421f277d353f403329114d87094baac7e9e896d",
+      "snapshot_matches_blob": true,
+      "bytes": 1146,
+      "sha256": "628858e7f677f01940fa7a108a1e5e0ef0ca7e4cc48c029a6632fb4b7fbc82ce",
+      "worktree_sha256": "628858e7f677f01940fa7a108a1e5e0ef0ca7e4cc48c029a6632fb4b7fbc82ce"
+    },
+    "docs/UseDocs/library/hash.md": {
+      "git_blob": "a4dafc3ef2cff8730606a14d0c75da7f4c194b56",
+      "snapshot_matches_blob": true,
+      "bytes": 1200,
+      "sha256": "bfb4580f734a2a1f29aa052faa6640f1cd7af1722254477fa4b3ab06e5dcc16e",
+      "worktree_sha256": "bfb4580f734a2a1f29aa052faa6640f1cd7af1722254477fa4b3ab06e5dcc16e"
+    },
+    "docs/UseDocs/library/hmac.md": {
+      "git_blob": "ada84eb50eafffe9e1c444634a544de6c7ed4a5c",
+      "snapshot_matches_blob": true,
+      "bytes": 1242,
+      "sha256": "a3acc4b7367735963e002d2fbba693fc68edfe1c86734f718c25b31608d0b983",
+      "worktree_sha256": "a3acc4b7367735963e002d2fbba693fc68edfe1c86734f718c25b31608d0b983"
+    },
+    "docs/UseDocs/library/tls.md": {
+      "git_blob": "d329d154f7d2ead07fa4a68ab33587cb9bcd5645",
+      "snapshot_matches_blob": true,
+      "bytes": 1325,
+      "sha256": "455ca23f3f55bf7e0b62e248486c5878d0c3d077792dc211f40b0b6c07a2816b",
+      "worktree_sha256": "455ca23f3f55bf7e0b62e248486c5878d0c3d077792dc211f40b0b6c07a2816b"
+    },
+    "stdlib/aead.xiao": {
+      "git_blob": "f80f323baf5210593de634c29b725318dcf7abc1",
+      "snapshot_matches_blob": true,
+      "bytes": 453,
+      "sha256": "4393ecbb321dc255ab0a1b799d40e51eb4549536060871072027d6c74ce2c653",
+      "worktree_sha256": "4393ecbb321dc255ab0a1b799d40e51eb4549536060871072027d6c74ce2c653"
+    },
+    "stdlib/csprng.xiao": {
+      "git_blob": "a1369425c4af6a0f7e43f52c7c8b895777c95954",
+      "snapshot_matches_blob": true,
+      "bytes": 186,
+      "sha256": "ad7fd434ca0e81d92e7ce847d87ef6d3af8d1e4f48b099a58c1cefea1f3b6141",
+      "worktree_sha256": "ad7fd434ca0e81d92e7ce847d87ef6d3af8d1e4f48b099a58c1cefea1f3b6141"
+    },
+    "stdlib/hash.xiao": {
+      "git_blob": "c862e95145fb48bd1ee5babcde24baef0bbf32cd",
+      "snapshot_matches_blob": true,
+      "bytes": 181,
+      "sha256": "342ed5766c02b01f097ba1d2848e032092a3f99a9db07401b8ebf7aaee9125d3",
+      "worktree_sha256": "342ed5766c02b01f097ba1d2848e032092a3f99a9db07401b8ebf7aaee9125d3"
+    },
+    "stdlib/hmac.xiao": {
+      "git_blob": "de5ed1da7b96fbfd44b2a846f394b2fb11c1b606",
+      "snapshot_matches_blob": true,
+      "bytes": 220,
+      "sha256": "fce6d382be2b00a93e15c4da986578906f2112882d83a4e5e019bb68ddc27063",
+      "worktree_sha256": "fce6d382be2b00a93e15c4da986578906f2112882d83a4e5e019bb68ddc27063"
+    },
+    "stdlib/tls.xiao": {
+      "git_blob": "0ae2f2396222d8b78dc1b1ba65bb7cd0c3c65c20",
+      "snapshot_matches_blob": true,
+      "bytes": 831,
+      "sha256": "198fe44b38b15dbbba05a2222213e6cc3542e19f4136fb1916a0169780a41ebe",
+      "worktree_sha256": "198fe44b38b15dbbba05a2222213e6cc3542e19f4136fb1916a0169780a41ebe"
+    },
+    "tests/benchmarks/Cargo.lock": {
+      "git_blob": "073a7ab3f45de58bdfd5de53998d2887ea7598c7",
+      "snapshot_matches_blob": true,
+      "bytes": 21656,
+      "sha256": "3dae0024138d33444017d08c42ce40380c66f064e0cc6321ae28206b91346d6c",
+      "worktree_sha256": "3dae0024138d33444017d08c42ce40380c66f064e0cc6321ae28206b91346d6c"
+    },
+    "tests/benchmarks/Cargo.toml": {
+      "git_blob": "379002297b9373cacd65db39eae253f12e51ec9a",
+      "snapshot_matches_blob": true,
+      "bytes": 758,
+      "sha256": "be95b9d163b99e497a113989f6ce772659ab4c41c757d8ef64c3b82e280a0c67",
+      "worktree_sha256": "be95b9d163b99e497a113989f6ce772659ab4c41c757d8ef64c3b82e280a0c67"
+    },
+    "tests/fixtures/compatibility/b7/README.md": {
+      "git_blob": "8eb83ada06708a059467a9ff55d745d989d532f9",
+      "snapshot_matches_blob": true,
+      "bytes": 702,
+      "sha256": "ed81e2becbff1fba5f03fcf6d58f9808da5e79fff90aefdb2608f396357638b2",
+      "worktree_sha256": "ed81e2becbff1fba5f03fcf6d58f9808da5e79fff90aefdb2608f396357638b2"
+    },
+    "tests/fixtures/compatibility/b7/previous.xar": {
+      "git_blob": "6f8eacf387b6d5f06a9fe01f5a3a23b59984a20e",
+      "snapshot_matches_blob": true,
+      "bytes": 1606,
+      "sha256": "c2960e13c6a7847c330f779f5d52bc5ea304471cf19c1f78f466a4c52e737e77",
+      "worktree_sha256": "c2960e13c6a7847c330f779f5d52bc5ea304471cf19c1f78f466a4c52e737e77"
+    },
+    "tests/fixtures/compatibility/b7/previous.xiao.txt": {
+      "git_blob": "f3f0abe71a48b4e87d2d24b42fdcd54e68adf0aa",
+      "snapshot_matches_blob": true,
+      "bytes": 73,
+      "sha256": "d6d6ce5a5d7a9af2e1b8425f40e901d7b216878ecc963f9d2424d3cebc9ffdbb",
+      "worktree_sha256": "d6d6ce5a5d7a9af2e1b8425f40e901d7b216878ecc963f9d2424d3cebc9ffdbb"
+    },
+    "tests/fixtures/compatibility/b7/previous.xiaoc": {
+      "git_blob": "1255ea32fb1bafb714fbb0ce3175f81f18853148",
+      "snapshot_matches_blob": true,
+      "bytes": 2016,
+      "sha256": "b3758b11270ad12424c29111874bca6877ec5351315dce9ab98a71689c776b18",
+      "worktree_sha256": "b3758b11270ad12424c29111874bca6877ec5351315dce9ab98a71689c776b18"
+    },
+    "tools/gates/b3-log-audit.py": {
+      "git_blob": "8476e2f5369cd3624990d63eb8e99ba5b7e68a74",
+      "snapshot_matches_blob": true,
+      "bytes": 40233,
+      "sha256": "ded424a23dda5c1da3c909c6c774ac37b9dd49788d1e376461ba6cca9940b621",
+      "worktree_sha256": "68a8300341766e8ac3b16bf60df4cac0de8bf6836f8eb020caecb0d98e8446ac"
+    },
+    "tools/gates/b3-log-performance.py": {
+      "git_blob": "80caad167c2215b8c2052f5ad3eb021bea65d194",
+      "snapshot_matches_blob": true,
+      "bytes": 10313,
+      "sha256": "50e87a00987a933a1078ccd1465c5849ee8c852be140c1abe14217a2b907be44",
+      "worktree_sha256": "0d1510cef4f2a54895f87e98be2d7e8fe5b865bea36ca95b957b39c50b75b257"
+    },
+    "tools/gates/b7-tutorials.py": {
+      "git_blob": "36e6f883d07827e53563e3c8de5314f59da2610a",
+      "snapshot_matches_blob": true,
+      "bytes": 3274,
+      "sha256": "15d60a4d3fb08a316ee9ee2c63623db0a96dad8f147b692974edfa324ff90b57",
+      "worktree_sha256": "15d60a4d3fb08a316ee9ee2c63623db0a96dad8f147b692974edfa324ff90b57"
+    }
+  },
+  "registry_sources": {
+    "ring-0.17.14/Cargo.toml": {
+      "bytes": 8680,
+      "sha256": "b81a19b27cc744410b056eb1d1195ecd41e25a163acadfca3c6457e96b797d3f"
+    },
+    "ring-0.17.14/src/rand.rs": {
+      "bytes": 5414,
+      "sha256": "fb8708fe62706fe7f7c7aad5f7df9f65ca19def5fabac9616375e9f1e532f4b8"
+    },
+    "ring-0.17.14/src/aead/less_safe_key.rs": {
+      "bytes": 5444,
+      "sha256": "466cc41a383dccc09ff37e9ca8bf212061563077a9b418f8f9a31ac30e5c8a58"
+    },
+    "getrandom-0.2.17/Cargo.toml": {
+      "bytes": 2823,
+      "sha256": "032d84ffe843860402ec2339ae4179be20fd6f432109e595a3fa83be54893ec7"
+    },
+    "getrandom-0.2.17/src/lib.rs": {
+      "bytes": 20300,
+      "sha256": "50dbe3913bc42b354bfedd773b54540d569215cc4615140f549fd6be7266f24d"
+    },
+    "getrandom-0.2.17/src/getrandom.rs": {
+      "bytes": 938,
+      "sha256": "aad70b8e54710deef974d04d6f5473bf1b47b6fef16c751046b87f2a30a1dbe2"
+    },
+    "getrandom-0.2.17/src/windows.rs": {
+      "bytes": 2048,
+      "sha256": "695666d2bf31257e4a02cf970dee50a9a1f83c118b88b67d1a261cc5f7c1a66f"
+    },
+    "getrandom-0.2.17/src/getentropy.rs": {
+      "bytes": 632,
+      "sha256": "5beb52344a9b71c75426bbc56eb989f5fcb81642772737d52e92578b315615a1"
+    },
+    "rustls-0.23.48/Cargo.toml": {
+      "bytes": 4165,
+      "sha256": "5c32ed3fc6965556fa3a9ee64393af3b38b9b2b817c2fca45e87cebc2262d4da"
+    },
+    "rustls-0.23.48/src/lib.rs": {
+      "bytes": 29188,
+      "sha256": "da2e317e90455bb843aaddc0a8cdfc74b2d0475c275fc87ee4512559bf4de676"
+    },
+    "rustls-0.23.48/src/client/tls13.rs": {
+      "bytes": 58934,
+      "sha256": "56836a69cf31a6e9fffd28c8720c735e7949445f4bb8ad29302917305aa77ce9"
+    },
+    "rustls-0.23.48/src/common_state.rs": {
+      "bytes": 40718,
+      "sha256": "bec621395a64bbc3caecabb521ff6921e4f7818b4e7a35ec50fdce64847c400b"
+    },
+    "ureq-3.4.2/Cargo.toml": {
+      "bytes": 5014,
+      "sha256": "184861cdcf58b53479583c66ee69a346bdb1c8f045822e347f0051cd8d1a8584"
+    },
+    "subtle-2.6.1/Cargo.toml": {
+      "bytes": 1532,
+      "sha256": "a3b9aefa358b0cd742de62e880ea080414ead838847a95892acaa58575dfc4cf"
+    },
+    "subtle-2.6.1/src/lib.rs": {
+      "bytes": 32497,
+      "sha256": "ced6ebd3622af527cbbbb09feb57a2894751ff07e7ca8f97f22bad89401e5c8d"
+    },
+    "zeroize-1.9.2/Cargo.toml": {
+      "bytes": 3052,
+      "sha256": "7f7ef31a1110e829ef7ec101bafe66bee5b1e2521213c7c4b6da89156d14b4de"
+    },
+    "zeroize-1.9.2/src/lib.rs": {
+      "bytes": 26687,
+      "sha256": "008472abf4a0d15108dbd7c286b7390634bf9985aea0520b50afaf2af51d33ba"
+    },
+    "webpki-roots-1.0.12/Cargo.toml": {
+      "bytes": 1646,
+      "sha256": "8ce323a7d75ff61c571bcb353639d31e6adfddae928c2fc18140526ffe51b36b"
+    },
+    "webpki-roots-1.0.12/src/lib.rs": {
+      "bytes": 371284,
+      "sha256": "450571c348b121e61b516aaaaf3f3754354faabaf67f24b6bb3f18ca007b360b"
+    }
+  },
+  "products": {
+    "core/rust/target/release/xiao_runtime.lib": {
+      "bytes": 44645362,
+      "sha256": "2510488b5dcddeb0a433301b21a469722b700466f75fa15059bf356d543eedc1"
+    },
+    "core/rust/target/release/libxiao_runtime.rlib": {
+      "bytes": 14984490,
+      "sha256": "d76dd73a344f564f49d8adc1d06fdd65dea6bc379d860ed90f03b999937d54ba"
+    },
+    "core/rust/target/release/xiao-core.exe": {
+      "bytes": 20020736,
+      "sha256": "39a622b3cc199d7b014921fedbf5639e156b0a3421724afd815bf5d785d5da43"
+    },
+    "target/b7-sec/tutorials/release-b7b_aead_tutorial_native-6b26991d/as-written-o0/program.exe": {
+      "bytes": 2926592,
+      "sha256": "6901b805614bf69ce54e517a612ac2f07e87a68d298bed5f5a605d424d12da7a"
+    },
+    "target/b7-sec/tutorials/release-b7b_aead_tutorial_native-6b26991d/as-written-o3/program.exe": {
+      "bytes": 2923008,
+      "sha256": "fd11ec4a1f56c6bd2164be5a6065076b0392a71fdbebd4e39853d4cfcdebb5c5"
+    },
+    "target/b7-sec/tutorials/release-b7b_aead_tutorial_native-6b26991d/swapped-o0/program.exe": {
+      "bytes": 2926592,
+      "sha256": "f4b03ea618a90ddc10adbf254d4410c25be2e5223beb826bf108dca1b901a2fd"
+    },
+    "target/b7-sec/tutorials/release-b7b_aead_tutorial_native-6b26991d/swapped-o3/program.exe": {
+      "bytes": 2923008,
+      "sha256": "9b61012d96c49212bc84ef312abc558a9fd055659b6bbe5c31b707f5d5029c84"
+    },
+    "target/b7-sec/tutorials/release-b7b_csprng_tutorial_native-3a6d5704/as-written-o0/program.exe": {
+      "bytes": 2713600,
+      "sha256": "28d6979e47148f9de007e08ac1fd31844b1547318db774567a53f8d7b2db542f"
+    },
+    "target/b7-sec/tutorials/release-b7b_csprng_tutorial_native-3a6d5704/as-written-o3/program.exe": {
+      "bytes": 2712064,
+      "sha256": "43f9b266f07077254630e4b0ee1cfd4bf51ac63c4d127aa373e17b77348cb989"
+    },
+    "target/b7-sec/tutorials/release-b7b_csprng_tutorial_native-3a6d5704/swapped-o0/program.exe": {
+      "bytes": 2713600,
+      "sha256": "31469127f2a1ea16b8f0e2e5f0508bdb41be95baa35d74167acc45b60113c5d7"
+    },
+    "target/b7-sec/tutorials/release-b7b_csprng_tutorial_native-3a6d5704/swapped-o3/program.exe": {
+      "bytes": 2712064,
+      "sha256": "6c4b57d3b811b289881779ced275685e1978206269c0f716e391dfcf680fe79d"
+    },
+    "target/b7-sec/tutorials/release-b7b_hash_tutorial_native-f1f38c66/as-written-o0/program.exe": {
+      "bytes": 2508800,
+      "sha256": "8f6b840bb2d9c2d6ad0e3e6d150b5b561cb7117dd397ef2981fda54483e39826"
+    },
+    "target/b7-sec/tutorials/release-b7b_hash_tutorial_native-f1f38c66/as-written-o3/program.exe": {
+      "bytes": 2507264,
+      "sha256": "57227b23d768dbaea91f23230cb30bd74802c1f47792029ff71e7c0ad1f252bf"
+    },
+    "target/b7-sec/tutorials/release-b7b_hash_tutorial_native-f1f38c66/swapped-o0/program.exe": {
+      "bytes": 2508800,
+      "sha256": "78cff0f37f757edabf57e1b501731740da74394cea26e4bfe4a58cce401f672e"
+    },
+    "target/b7-sec/tutorials/release-b7b_hash_tutorial_native-f1f38c66/swapped-o3/program.exe": {
+      "bytes": 2507264,
+      "sha256": "010cf7e77c8de505fa75adbb53c31c6a9bcd9d87f9c58f1c2ecf1b3a09e02c48"
+    },
+    "target/b7-sec/tutorials/release-b7b_hmac_tutorial_native-42071994/as-written-o0/program.exe": {
+      "bytes": 2900480,
+      "sha256": "7ea8fc747ac7241c052e32f0aa3931f86b60f577419f76361545610e513577c6"
+    },
+    "target/b7-sec/tutorials/release-b7b_hmac_tutorial_native-42071994/as-written-o3/program.exe": {
+      "bytes": 2897920,
+      "sha256": "24ef9cc92f7d10e28443fd486d9e5eb732a45411dcd7c60d74884de5230942b0"
+    },
+    "target/b7-sec/tutorials/release-b7b_hmac_tutorial_native-42071994/swapped-o0/program.exe": {
+      "bytes": 2900480,
+      "sha256": "3b48619b04e0b457e6cd593cc12172eb42a0f6a422eed9c352400f2d0ce2f44f"
+    },
+    "target/b7-sec/tutorials/release-b7b_hmac_tutorial_native-42071994/swapped-o3/program.exe": {
+      "bytes": 2897920,
+      "sha256": "90a123464dc37166d28a568e6702ecc97fd3f90350450bf11837a43ae345c980"
+    },
+    "target/b7-sec/tutorials/release-b7b_tls_tutorial_native-720a5b86/as-written-o0/program.exe": {
+      "bytes": 2870784,
+      "sha256": "3a1e17cd4352dab628a380d45716b5d3fbeafdde83d11c6d8dc7a9ccedc704f7"
+    },
+    "target/b7-sec/tutorials/release-b7b_tls_tutorial_native-720a5b86/as-written-o3/program.exe": {
+      "bytes": 2868736,
+      "sha256": "02f942191be4d56f07f24d8796cd5e2f22b59287ac762ca10713b65ecb2f7c23"
+    },
+    "target/b7-sec/tutorials/release-b7b_tls_tutorial_native-720a5b86/swapped-o0/program.exe": {
+      "bytes": 2870784,
+      "sha256": "b14e55f740faf352257f80102ec1da84b5e64d001fbd3960a78471820f966fe6"
+    },
+    "target/b7-sec/tutorials/release-b7b_tls_tutorial_native-720a5b86/swapped-o3/program.exe": {
+      "bytes": 2868736,
+      "sha256": "d04018e7629cfa9c8c8e7c175b9b7bc44ba43d211fab52bcd158b3868dd00880"
+    },
+    "target/b7-sec/tutorials/release-b7b_aead_tutorial_native-6b26991d/as-written-o0/program.exe.map": {
+      "bytes": 4396549,
+      "sha256": "325674f56a83a79681cc5faedd5004f4d828a93597305902c6cc61aaa1aa4c06"
+    },
+    "target/b7-sec/tutorials/release-b7b_aead_tutorial_native-6b26991d/as-written-o3/program.exe.map": {
+      "bytes": 4396085,
+      "sha256": "5d95c94dda0923ff8a88ff1cc4e53b5db67752e9f7e20e330e42036c186a968c"
+    },
+    "target/b7-sec/tutorials/release-b7b_aead_tutorial_native-6b26991d/swapped-o0/program.exe.map": {
+      "bytes": 4396549,
+      "sha256": "b4587861fed7611681b695bf671f3548145894ef617104108db5b43714df83b4"
+    },
+    "target/b7-sec/tutorials/release-b7b_aead_tutorial_native-6b26991d/swapped-o3/program.exe.map": {
+      "bytes": 4396108,
+      "sha256": "3f8d788fe5d3b2af317394c11db4678b33164cdaaf0e1cf5e128974aaac2dffc"
+    },
+    "target/b7-sec/tutorials/release-b7b_csprng_tutorial_native-3a6d5704/as-written-o0/program.exe.map": {
+      "bytes": 4120573,
+      "sha256": "28fdf373de97492aa03015acdd5ab88cbae079448abbad9c175545bf84374ec3"
+    },
+    "target/b7-sec/tutorials/release-b7b_csprng_tutorial_native-3a6d5704/as-written-o3/program.exe.map": {
+      "bytes": 4120337,
+      "sha256": "5df2a726c6c4eb985b8205ece30b2eae3b3402a1e842fcb521eb9261d3b0263d"
+    },
+    "target/b7-sec/tutorials/release-b7b_csprng_tutorial_native-3a6d5704/swapped-o0/program.exe.map": {
+      "bytes": 4120573,
+      "sha256": "2a0f428d8860fc28502090c9aba4a54403e60be3d40b665e8ecb54b7599ff35d"
+    },
+    "target/b7-sec/tutorials/release-b7b_csprng_tutorial_native-3a6d5704/swapped-o3/program.exe.map": {
+      "bytes": 4120353,
+      "sha256": "69713a6e67e562e46ad3c67324a35957ce706b891320f2af6af66590334b03f5"
+    },
+    "target/b7-sec/tutorials/release-b7b_hash_tutorial_native-f1f38c66/as-written-o0/program.exe.map": {
+      "bytes": 3879384,
+      "sha256": "6e7a86a578bd41e97dff3dbc8ce88c87b996c368cba75414f72be6449e08eaf7"
+    },
+    "target/b7-sec/tutorials/release-b7b_hash_tutorial_native-f1f38c66/as-written-o3/program.exe.map": {
+      "bytes": 3879148,
+      "sha256": "cacc6aa53fb553f5d3cfaf5f1ae31e5b6b411f729c6477ce3fa6e1e48f93fedf"
+    },
+    "target/b7-sec/tutorials/release-b7b_hash_tutorial_native-f1f38c66/swapped-o0/program.exe.map": {
+      "bytes": 3879384,
+      "sha256": "7787e0b57b8a7034e87a0c0b34d7f670adfaa729ed38299f0a43681fd2452eb2"
+    },
+    "target/b7-sec/tutorials/release-b7b_hash_tutorial_native-f1f38c66/swapped-o3/program.exe.map": {
+      "bytes": 3879159,
+      "sha256": "6ae930b09bffb2d592d21ed54deaa409ed7aa7aa578d050334ad754af5ed2a05"
+    },
+    "target/b7-sec/tutorials/release-b7b_hmac_tutorial_native-42071994/as-written-o0/program.exe.map": {
+      "bytes": 4364078,
+      "sha256": "55d6d88b61671d3fc63d9331850e04d393735f64cd24e5ea09e28574884d7939"
+    },
+    "target/b7-sec/tutorials/release-b7b_hmac_tutorial_native-42071994/as-written-o3/program.exe.map": {
+      "bytes": 4363610,
+      "sha256": "8cacc552dd0331fd1f8775b68f3da34b1d5af07777ba0ed8b434e0384ee289e4"
+    },
+    "target/b7-sec/tutorials/release-b7b_hmac_tutorial_native-42071994/swapped-o0/program.exe.map": {
+      "bytes": 4364078,
+      "sha256": "cd2bd2078d7b81b500367c66ecfa9491320b87ed9316a744632b81a28450e5b7"
+    },
+    "target/b7-sec/tutorials/release-b7b_hmac_tutorial_native-42071994/swapped-o3/program.exe.map": {
+      "bytes": 4363628,
+      "sha256": "1a8e4eec3a32d154183a31c38e99652d7a2f4351a7a13798bfd951e1a0dc576f"
+    },
+    "target/b7-sec/tutorials/release-b7b_tls_tutorial_native-720a5b86/as-written-o0/program.exe.map": {
+      "bytes": 4324899,
+      "sha256": "1fcc0aefe0b9063ad6196be19d727fabb7bb703d9d4be3bd7f0d348553158221"
+    },
+    "target/b7-sec/tutorials/release-b7b_tls_tutorial_native-720a5b86/as-written-o3/program.exe.map": {
+      "bytes": 4324545,
+      "sha256": "de8607d57ebc7229d84bbbee346e03d97ed4f7617a92a1168edf2c0bb24a6558"
+    },
+    "target/b7-sec/tutorials/release-b7b_tls_tutorial_native-720a5b86/swapped-o0/program.exe.map": {
+      "bytes": 4324899,
+      "sha256": "b4ac0d4b19a88a78fdc661c4deaae57a98ed28ef4cb9f1aeb8b6294990da2b83"
+    },
+    "target/b7-sec/tutorials/release-b7b_tls_tutorial_native-720a5b86/swapped-o3/program.exe.map": {
+      "bytes": 4324562,
+      "sha256": "5b4e17f9c1d8752a8043d554531c5e2cec2de13d028c9edcb622973e498a4142"
+    },
+    "target/b7-sec/tutorials/release-b7b_aead_tutorial_native-6b26991d/as-written-o0/program.ll": {
+      "bytes": 92187,
+      "sha256": "084ea295ce3d03278566aeed9bf7ac279af7c019e6ce17c5a340141c6836c76b"
+    },
+    "target/b7-sec/tutorials/release-b7b_aead_tutorial_native-6b26991d/as-written-o3/program.ll": {
+      "bytes": 92187,
+      "sha256": "084ea295ce3d03278566aeed9bf7ac279af7c019e6ce17c5a340141c6836c76b"
+    },
+    "target/b7-sec/tutorials/release-b7b_aead_tutorial_native-6b26991d/swapped-o0/program.ll": {
+      "bytes": 92187,
+      "sha256": "dd48a40b169ebf46c23b76c74580acb7fd842185ba75bd5bbbc5b7c1c959fc1a"
+    },
+    "target/b7-sec/tutorials/release-b7b_aead_tutorial_native-6b26991d/swapped-o3/program.ll": {
+      "bytes": 92187,
+      "sha256": "dd48a40b169ebf46c23b76c74580acb7fd842185ba75bd5bbbc5b7c1c959fc1a"
+    },
+    "target/b7-sec/tutorials/release-b7b_csprng_tutorial_native-3a6d5704/as-written-o0/program.ll": {
+      "bytes": 37666,
+      "sha256": "94c7effa0f3123857efe333846a8f3f3ac28b9ef97d9c4fe97b60cba13cf840f"
+    },
+    "target/b7-sec/tutorials/release-b7b_csprng_tutorial_native-3a6d5704/as-written-o3/program.ll": {
+      "bytes": 37666,
+      "sha256": "94c7effa0f3123857efe333846a8f3f3ac28b9ef97d9c4fe97b60cba13cf840f"
+    },
+    "target/b7-sec/tutorials/release-b7b_csprng_tutorial_native-3a6d5704/swapped-o0/program.ll": {
+      "bytes": 37666,
+      "sha256": "c7abd6610c6b361da388afdbd1c49a3bed1b5c113d41a836be390b49822a0304"
+    },
+    "target/b7-sec/tutorials/release-b7b_csprng_tutorial_native-3a6d5704/swapped-o3/program.ll": {
+      "bytes": 37666,
+      "sha256": "c7abd6610c6b361da388afdbd1c49a3bed1b5c113d41a836be390b49822a0304"
+    },
+    "target/b7-sec/tutorials/release-b7b_hash_tutorial_native-f1f38c66/as-written-o0/program.ll": {
+      "bytes": 33235,
+      "sha256": "328d1eded16452f1785634aaa41dc9550a7cc6f0a97ea68921551f35cd8de6d9"
+    },
+    "target/b7-sec/tutorials/release-b7b_hash_tutorial_native-f1f38c66/as-written-o3/program.ll": {
+      "bytes": 33235,
+      "sha256": "328d1eded16452f1785634aaa41dc9550a7cc6f0a97ea68921551f35cd8de6d9"
+    },
+    "target/b7-sec/tutorials/release-b7b_hash_tutorial_native-f1f38c66/swapped-o0/program.ll": {
+      "bytes": 33235,
+      "sha256": "52f1687a7d11c9a2adbcc38a5df24b9ab02ba8d858e83ecd81d1fdd43a9d30b9"
+    },
+    "target/b7-sec/tutorials/release-b7b_hash_tutorial_native-f1f38c66/swapped-o3/program.ll": {
+      "bytes": 33235,
+      "sha256": "52f1687a7d11c9a2adbcc38a5df24b9ab02ba8d858e83ecd81d1fdd43a9d30b9"
+    },
+    "target/b7-sec/tutorials/release-b7b_hmac_tutorial_native-42071994/as-written-o0/program.ll": {
+      "bytes": 65696,
+      "sha256": "4775bfd2190e00715d795918d132a46b5c40072a06aebaa42e38a0a5fdfba440"
+    },
+    "target/b7-sec/tutorials/release-b7b_hmac_tutorial_native-42071994/as-written-o3/program.ll": {
+      "bytes": 65696,
+      "sha256": "4775bfd2190e00715d795918d132a46b5c40072a06aebaa42e38a0a5fdfba440"
+    },
+    "target/b7-sec/tutorials/release-b7b_hmac_tutorial_native-42071994/swapped-o0/program.ll": {
+      "bytes": 65699,
+      "sha256": "e7dd3fdeb23db11e05aeea5dc7b0137026da5e35061930db5e1f3724529626f1"
+    },
+    "target/b7-sec/tutorials/release-b7b_hmac_tutorial_native-42071994/swapped-o3/program.ll": {
+      "bytes": 65699,
+      "sha256": "e7dd3fdeb23db11e05aeea5dc7b0137026da5e35061930db5e1f3724529626f1"
+    },
+    "target/b7-sec/tutorials/release-b7b_tls_tutorial_native-720a5b86/as-written-o0/program.ll": {
+      "bytes": 78708,
+      "sha256": "3ff4acdabc2660c7e01fb63bbce172f84b9b5cf0796aa71d8139d746fd08f683"
+    },
+    "target/b7-sec/tutorials/release-b7b_tls_tutorial_native-720a5b86/as-written-o3/program.ll": {
+      "bytes": 78708,
+      "sha256": "3ff4acdabc2660c7e01fb63bbce172f84b9b5cf0796aa71d8139d746fd08f683"
+    },
+    "target/b7-sec/tutorials/release-b7b_tls_tutorial_native-720a5b86/swapped-o0/program.ll": {
+      "bytes": 78708,
+      "sha256": "a6799c0c1b11844710551df825b7005f3bffeeadda279bdc8484edcc406be516"
+    },
+    "target/b7-sec/tutorials/release-b7b_tls_tutorial_native-720a5b86/swapped-o3/program.ll": {
+      "bytes": 78708,
+      "sha256": "a6799c0c1b11844710551df825b7005f3bffeeadda279bdc8484edcc406be516"
+    },
+    "target/b7-sec/tutorials/release-b7b_aead_tutorial_vm-f30d084e/as-written/stderr.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "target/b7-sec/tutorials/release-b7b_aead_tutorial_vm-f30d084e/as-written/stdout.bin": {
+      "bytes": 24,
+      "sha256": "ddaa4b6698f13bf9a95b19034d46636de3dd467c886783c85aa769b528c24589"
+    },
+    "target/b7-sec/tutorials/release-b7b_aead_tutorial_vm-f30d084e/swapped/stderr.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "target/b7-sec/tutorials/release-b7b_aead_tutorial_vm-f30d084e/swapped/stdout.bin": {
+      "bytes": 24,
+      "sha256": "ddaa4b6698f13bf9a95b19034d46636de3dd467c886783c85aa769b528c24589"
+    },
+    "target/b7-sec/tutorials/release-b7b_csprng_tutorial_vm-7b6debfd/as-written/stderr.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "target/b7-sec/tutorials/release-b7b_csprng_tutorial_vm-7b6debfd/as-written/stdout.bin": {
+      "bytes": 25,
+      "sha256": "d70d0554cd4030b7c9fda26c6ea9fa35f5d42dc5e240b4509807fbce90c74655"
+    },
+    "target/b7-sec/tutorials/release-b7b_csprng_tutorial_vm-7b6debfd/swapped/stderr.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "target/b7-sec/tutorials/release-b7b_csprng_tutorial_vm-7b6debfd/swapped/stdout.bin": {
+      "bytes": 25,
+      "sha256": "d70d0554cd4030b7c9fda26c6ea9fa35f5d42dc5e240b4509807fbce90c74655"
+    },
+    "target/b7-sec/tutorials/release-b7b_hash_tutorial_vm-04ffe728/as-written/stderr.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "target/b7-sec/tutorials/release-b7b_hash_tutorial_vm-04ffe728/as-written/stdout.bin": {
+      "bytes": 68,
+      "sha256": "1e32cc848366f801f86c2fcb3a9f8f4a00f92c1effc360744f37e558c97d6ed9"
+    },
+    "target/b7-sec/tutorials/release-b7b_hash_tutorial_vm-04ffe728/swapped/stderr.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "target/b7-sec/tutorials/release-b7b_hash_tutorial_vm-04ffe728/swapped/stdout.bin": {
+      "bytes": 68,
+      "sha256": "1e32cc848366f801f86c2fcb3a9f8f4a00f92c1effc360744f37e558c97d6ed9"
+    },
+    "target/b7-sec/tutorials/release-b7b_hmac_tutorial_vm-6a097833/as-written/stderr.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "target/b7-sec/tutorials/release-b7b_hmac_tutorial_vm-6a097833/as-written/stdout.bin": {
+      "bytes": 11,
+      "sha256": "acb2b288b9f028830645d94e3a4417e5ffc574a024576d6f69b53d989e9d93ea"
+    },
+    "target/b7-sec/tutorials/release-b7b_hmac_tutorial_vm-6a097833/swapped/stderr.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "target/b7-sec/tutorials/release-b7b_hmac_tutorial_vm-6a097833/swapped/stdout.bin": {
+      "bytes": 11,
+      "sha256": "acb2b288b9f028830645d94e3a4417e5ffc574a024576d6f69b53d989e9d93ea"
+    },
+    "target/b7-sec/tutorials/release-b7b_tls_tutorial_vm-63b6f69d/as-written/stderr.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "target/b7-sec/tutorials/release-b7b_tls_tutorial_vm-63b6f69d/as-written/stdout.bin": {
+      "bytes": 17,
+      "sha256": "fd06ed57f11d9ad8cb723998db013009b23c4148572582f64f9fefa239c21114"
+    },
+    "target/b7-sec/tutorials/release-b7b_tls_tutorial_vm-63b6f69d/swapped/stderr.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "target/b7-sec/tutorials/release-b7b_tls_tutorial_vm-63b6f69d/swapped/stdout.bin": {
+      "bytes": 17,
+      "sha256": "fd06ed57f11d9ad8cb723998db013009b23c4148572582f64f9fefa239c21114"
+    },
+    "target/b7-sec/tutorials/release-b7b_aead_tutorial_native-6b26991d/as-written-o0/program.xiao": {
+      "bytes": 618,
+      "sha256": "881a0c8da0a6b00afbe623373b88ec669a3f5e7ef47d64ff4571ae65f287a75c"
+    },
+    "target/b7-sec/tutorials/release-b7b_aead_tutorial_native-6b26991d/as-written-o3/program.xiao": {
+      "bytes": 618,
+      "sha256": "881a0c8da0a6b00afbe623373b88ec669a3f5e7ef47d64ff4571ae65f287a75c"
+    },
+    "target/b7-sec/tutorials/release-b7b_aead_tutorial_native-6b26991d/swapped-o0/program.xiao": {
+      "bytes": 621,
+      "sha256": "ed60047d94b2aae001d5e9bb74a582c9e54160d02a25d30633eccfabbc1ba4c9"
+    },
+    "target/b7-sec/tutorials/release-b7b_aead_tutorial_native-6b26991d/swapped-o3/program.xiao": {
+      "bytes": 621,
+      "sha256": "ed60047d94b2aae001d5e9bb74a582c9e54160d02a25d30633eccfabbc1ba4c9"
+    },
+    "target/b7-sec/tutorials/release-b7b_aead_tutorial_vm-f30d084e/as-written/source.xiao": {
+      "bytes": 618,
+      "sha256": "881a0c8da0a6b00afbe623373b88ec669a3f5e7ef47d64ff4571ae65f287a75c"
+    },
+    "target/b7-sec/tutorials/release-b7b_aead_tutorial_vm-f30d084e/swapped/source.xiao": {
+      "bytes": 621,
+      "sha256": "ed60047d94b2aae001d5e9bb74a582c9e54160d02a25d30633eccfabbc1ba4c9"
+    },
+    "target/b7-sec/tutorials/release-b7b_csprng_tutorial_native-3a6d5704/as-written-o0/program.xiao": {
+      "bytes": 182,
+      "sha256": "b24c9a994f5dea667d11d54f09b5da16263614904a5820a75e37001b6568d974"
+    },
+    "target/b7-sec/tutorials/release-b7b_csprng_tutorial_native-3a6d5704/as-written-o3/program.xiao": {
+      "bytes": 182,
+      "sha256": "b24c9a994f5dea667d11d54f09b5da16263614904a5820a75e37001b6568d974"
+    },
+    "target/b7-sec/tutorials/release-b7b_csprng_tutorial_native-3a6d5704/swapped-o0/program.xiao": {
+      "bytes": 185,
+      "sha256": "e0ea6301d8ec58e9ce7d551d9a1f2653164b7d4b7af965e8a6d52c5cb6ba1c44"
+    },
+    "target/b7-sec/tutorials/release-b7b_csprng_tutorial_native-3a6d5704/swapped-o3/program.xiao": {
+      "bytes": 185,
+      "sha256": "e0ea6301d8ec58e9ce7d551d9a1f2653164b7d4b7af965e8a6d52c5cb6ba1c44"
+    },
+    "target/b7-sec/tutorials/release-b7b_csprng_tutorial_vm-7b6debfd/as-written/source.xiao": {
+      "bytes": 182,
+      "sha256": "b24c9a994f5dea667d11d54f09b5da16263614904a5820a75e37001b6568d974"
+    },
+    "target/b7-sec/tutorials/release-b7b_csprng_tutorial_vm-7b6debfd/swapped/source.xiao": {
+      "bytes": 185,
+      "sha256": "e0ea6301d8ec58e9ce7d551d9a1f2653164b7d4b7af965e8a6d52c5cb6ba1c44"
+    },
+    "target/b7-sec/tutorials/release-b7b_hash_tutorial_native-f1f38c66/as-written-o0/program.xiao": {
+      "bytes": 133,
+      "sha256": "1787e6d76a2bd0bb9a3a54170dbc90b400417b7088032257e5cb80bb95229b98"
+    },
+    "target/b7-sec/tutorials/release-b7b_hash_tutorial_native-f1f38c66/as-written-o3/program.xiao": {
+      "bytes": 133,
+      "sha256": "1787e6d76a2bd0bb9a3a54170dbc90b400417b7088032257e5cb80bb95229b98"
+    },
+    "target/b7-sec/tutorials/release-b7b_hash_tutorial_native-f1f38c66/swapped-o0/program.xiao": {
+      "bytes": 136,
+      "sha256": "aad87092e12e1deb464375e491b7d0ebcf851946c83dbdaabd6da15d2bd0b987"
+    },
+    "target/b7-sec/tutorials/release-b7b_hash_tutorial_native-f1f38c66/swapped-o3/program.xiao": {
+      "bytes": 136,
+      "sha256": "aad87092e12e1deb464375e491b7d0ebcf851946c83dbdaabd6da15d2bd0b987"
+    },
+    "target/b7-sec/tutorials/release-b7b_hash_tutorial_vm-04ffe728/as-written/source.xiao": {
+      "bytes": 133,
+      "sha256": "1787e6d76a2bd0bb9a3a54170dbc90b400417b7088032257e5cb80bb95229b98"
+    },
+    "target/b7-sec/tutorials/release-b7b_hash_tutorial_vm-04ffe728/swapped/source.xiao": {
+      "bytes": 136,
+      "sha256": "aad87092e12e1deb464375e491b7d0ebcf851946c83dbdaabd6da15d2bd0b987"
+    },
+    "target/b7-sec/tutorials/release-b7b_hmac_tutorial_native-42071994/as-written-o0/program.xiao": {
+      "bytes": 279,
+      "sha256": "b2bd799b2aef4a70a95be1880d54fdf6de12f9b1305a0a710dab7631467e2127"
+    },
+    "target/b7-sec/tutorials/release-b7b_hmac_tutorial_native-42071994/as-written-o3/program.xiao": {
+      "bytes": 279,
+      "sha256": "b2bd799b2aef4a70a95be1880d54fdf6de12f9b1305a0a710dab7631467e2127"
+    },
+    "target/b7-sec/tutorials/release-b7b_hmac_tutorial_native-42071994/swapped-o0/program.xiao": {
+      "bytes": 285,
+      "sha256": "6fd70991a740724926afde41971225561ac40f50328cf3c7cbdb7e86188fb921"
+    },
+    "target/b7-sec/tutorials/release-b7b_hmac_tutorial_native-42071994/swapped-o3/program.xiao": {
+      "bytes": 285,
+      "sha256": "6fd70991a740724926afde41971225561ac40f50328cf3c7cbdb7e86188fb921"
+    },
+    "target/b7-sec/tutorials/release-b7b_hmac_tutorial_vm-6a097833/as-written/source.xiao": {
+      "bytes": 279,
+      "sha256": "b2bd799b2aef4a70a95be1880d54fdf6de12f9b1305a0a710dab7631467e2127"
+    },
+    "target/b7-sec/tutorials/release-b7b_hmac_tutorial_vm-6a097833/swapped/source.xiao": {
+      "bytes": 285,
+      "sha256": "6fd70991a740724926afde41971225561ac40f50328cf3c7cbdb7e86188fb921"
+    },
+    "target/b7-sec/tutorials/release-b7b_tls_tutorial_native-720a5b86/as-written-o0/program.xiao": {
+      "bytes": 184,
+      "sha256": "37bebb3b1b3ad46c730296c14e108759a89a59ca10c3cec8e9ddf560bb3afb33"
+    },
+    "target/b7-sec/tutorials/release-b7b_tls_tutorial_native-720a5b86/as-written-o3/program.xiao": {
+      "bytes": 184,
+      "sha256": "37bebb3b1b3ad46c730296c14e108759a89a59ca10c3cec8e9ddf560bb3afb33"
+    },
+    "target/b7-sec/tutorials/release-b7b_tls_tutorial_native-720a5b86/swapped-o0/program.xiao": {
+      "bytes": 187,
+      "sha256": "474f80e4139ea44538252d2c81fec4818a9a4fc0836c3aed92a89a5984e3e1b9"
+    },
+    "target/b7-sec/tutorials/release-b7b_tls_tutorial_native-720a5b86/swapped-o3/program.xiao": {
+      "bytes": 187,
+      "sha256": "474f80e4139ea44538252d2c81fec4818a9a4fc0836c3aed92a89a5984e3e1b9"
+    },
+    "target/b7-sec/tutorials/release-b7b_tls_tutorial_vm-63b6f69d/as-written/source.xiao": {
+      "bytes": 184,
+      "sha256": "37bebb3b1b3ad46c730296c14e108759a89a59ca10c3cec8e9ddf560bb3afb33"
+    },
+    "target/b7-sec/tutorials/release-b7b_tls_tutorial_vm-63b6f69d/swapped/source.xiao": {
+      "bytes": 187,
+      "sha256": "474f80e4139ea44538252d2c81fec4818a9a4fc0836c3aed92a89a5984e3e1b9"
+    },
+    "target/b7-sec/tutorials/release-b7b_aead_tutorial_native-6b26991d/as-written-o0/program.actual.stdout": {
+      "bytes": 24,
+      "sha256": "ddaa4b6698f13bf9a95b19034d46636de3dd467c886783c85aa769b528c24589"
+    },
+    "target/b7-sec/tutorials/release-b7b_aead_tutorial_native-6b26991d/as-written-o0/program.expected.stdout": {
+      "bytes": 24,
+      "sha256": "ddaa4b6698f13bf9a95b19034d46636de3dd467c886783c85aa769b528c24589"
+    },
+    "target/b7-sec/tutorials/release-b7b_aead_tutorial_native-6b26991d/as-written-o3/program.actual.stdout": {
+      "bytes": 24,
+      "sha256": "ddaa4b6698f13bf9a95b19034d46636de3dd467c886783c85aa769b528c24589"
+    },
+    "target/b7-sec/tutorials/release-b7b_aead_tutorial_native-6b26991d/as-written-o3/program.expected.stdout": {
+      "bytes": 24,
+      "sha256": "ddaa4b6698f13bf9a95b19034d46636de3dd467c886783c85aa769b528c24589"
+    },
+    "target/b7-sec/tutorials/release-b7b_aead_tutorial_native-6b26991d/swapped-o0/program.actual.stdout": {
+      "bytes": 24,
+      "sha256": "ddaa4b6698f13bf9a95b19034d46636de3dd467c886783c85aa769b528c24589"
+    },
+    "target/b7-sec/tutorials/release-b7b_aead_tutorial_native-6b26991d/swapped-o0/program.expected.stdout": {
+      "bytes": 24,
+      "sha256": "ddaa4b6698f13bf9a95b19034d46636de3dd467c886783c85aa769b528c24589"
+    },
+    "target/b7-sec/tutorials/release-b7b_aead_tutorial_native-6b26991d/swapped-o3/program.actual.stdout": {
+      "bytes": 24,
+      "sha256": "ddaa4b6698f13bf9a95b19034d46636de3dd467c886783c85aa769b528c24589"
+    },
+    "target/b7-sec/tutorials/release-b7b_aead_tutorial_native-6b26991d/swapped-o3/program.expected.stdout": {
+      "bytes": 24,
+      "sha256": "ddaa4b6698f13bf9a95b19034d46636de3dd467c886783c85aa769b528c24589"
+    },
+    "target/b7-sec/tutorials/release-b7b_csprng_tutorial_native-3a6d5704/as-written-o0/program.actual.stdout": {
+      "bytes": 25,
+      "sha256": "d70d0554cd4030b7c9fda26c6ea9fa35f5d42dc5e240b4509807fbce90c74655"
+    },
+    "target/b7-sec/tutorials/release-b7b_csprng_tutorial_native-3a6d5704/as-written-o0/program.expected.stdout": {
+      "bytes": 25,
+      "sha256": "d70d0554cd4030b7c9fda26c6ea9fa35f5d42dc5e240b4509807fbce90c74655"
+    },
+    "target/b7-sec/tutorials/release-b7b_csprng_tutorial_native-3a6d5704/as-written-o3/program.actual.stdout": {
+      "bytes": 25,
+      "sha256": "d70d0554cd4030b7c9fda26c6ea9fa35f5d42dc5e240b4509807fbce90c74655"
+    },
+    "target/b7-sec/tutorials/release-b7b_csprng_tutorial_native-3a6d5704/as-written-o3/program.expected.stdout": {
+      "bytes": 25,
+      "sha256": "d70d0554cd4030b7c9fda26c6ea9fa35f5d42dc5e240b4509807fbce90c74655"
+    },
+    "target/b7-sec/tutorials/release-b7b_csprng_tutorial_native-3a6d5704/swapped-o0/program.actual.stdout": {
+      "bytes": 25,
+      "sha256": "d70d0554cd4030b7c9fda26c6ea9fa35f5d42dc5e240b4509807fbce90c74655"
+    },
+    "target/b7-sec/tutorials/release-b7b_csprng_tutorial_native-3a6d5704/swapped-o0/program.expected.stdout": {
+      "bytes": 25,
+      "sha256": "d70d0554cd4030b7c9fda26c6ea9fa35f5d42dc5e240b4509807fbce90c74655"
+    },
+    "target/b7-sec/tutorials/release-b7b_csprng_tutorial_native-3a6d5704/swapped-o3/program.actual.stdout": {
+      "bytes": 25,
+      "sha256": "d70d0554cd4030b7c9fda26c6ea9fa35f5d42dc5e240b4509807fbce90c74655"
+    },
+    "target/b7-sec/tutorials/release-b7b_csprng_tutorial_native-3a6d5704/swapped-o3/program.expected.stdout": {
+      "bytes": 25,
+      "sha256": "d70d0554cd4030b7c9fda26c6ea9fa35f5d42dc5e240b4509807fbce90c74655"
+    },
+    "target/b7-sec/tutorials/release-b7b_hash_tutorial_native-f1f38c66/as-written-o0/program.actual.stdout": {
+      "bytes": 68,
+      "sha256": "1e32cc848366f801f86c2fcb3a9f8f4a00f92c1effc360744f37e558c97d6ed9"
+    },
+    "target/b7-sec/tutorials/release-b7b_hash_tutorial_native-f1f38c66/as-written-o0/program.expected.stdout": {
+      "bytes": 68,
+      "sha256": "1e32cc848366f801f86c2fcb3a9f8f4a00f92c1effc360744f37e558c97d6ed9"
+    },
+    "target/b7-sec/tutorials/release-b7b_hash_tutorial_native-f1f38c66/as-written-o3/program.actual.stdout": {
+      "bytes": 68,
+      "sha256": "1e32cc848366f801f86c2fcb3a9f8f4a00f92c1effc360744f37e558c97d6ed9"
+    },
+    "target/b7-sec/tutorials/release-b7b_hash_tutorial_native-f1f38c66/as-written-o3/program.expected.stdout": {
+      "bytes": 68,
+      "sha256": "1e32cc848366f801f86c2fcb3a9f8f4a00f92c1effc360744f37e558c97d6ed9"
+    },
+    "target/b7-sec/tutorials/release-b7b_hash_tutorial_native-f1f38c66/swapped-o0/program.actual.stdout": {
+      "bytes": 68,
+      "sha256": "1e32cc848366f801f86c2fcb3a9f8f4a00f92c1effc360744f37e558c97d6ed9"
+    },
+    "target/b7-sec/tutorials/release-b7b_hash_tutorial_native-f1f38c66/swapped-o0/program.expected.stdout": {
+      "bytes": 68,
+      "sha256": "1e32cc848366f801f86c2fcb3a9f8f4a00f92c1effc360744f37e558c97d6ed9"
+    },
+    "target/b7-sec/tutorials/release-b7b_hash_tutorial_native-f1f38c66/swapped-o3/program.actual.stdout": {
+      "bytes": 68,
+      "sha256": "1e32cc848366f801f86c2fcb3a9f8f4a00f92c1effc360744f37e558c97d6ed9"
+    },
+    "target/b7-sec/tutorials/release-b7b_hash_tutorial_native-f1f38c66/swapped-o3/program.expected.stdout": {
+      "bytes": 68,
+      "sha256": "1e32cc848366f801f86c2fcb3a9f8f4a00f92c1effc360744f37e558c97d6ed9"
+    },
+    "target/b7-sec/tutorials/release-b7b_hmac_tutorial_native-42071994/as-written-o0/program.actual.stdout": {
+      "bytes": 11,
+      "sha256": "acb2b288b9f028830645d94e3a4417e5ffc574a024576d6f69b53d989e9d93ea"
+    },
+    "target/b7-sec/tutorials/release-b7b_hmac_tutorial_native-42071994/as-written-o0/program.expected.stdout": {
+      "bytes": 11,
+      "sha256": "acb2b288b9f028830645d94e3a4417e5ffc574a024576d6f69b53d989e9d93ea"
+    },
+    "target/b7-sec/tutorials/release-b7b_hmac_tutorial_native-42071994/as-written-o3/program.actual.stdout": {
+      "bytes": 11,
+      "sha256": "acb2b288b9f028830645d94e3a4417e5ffc574a024576d6f69b53d989e9d93ea"
+    },
+    "target/b7-sec/tutorials/release-b7b_hmac_tutorial_native-42071994/as-written-o3/program.expected.stdout": {
+      "bytes": 11,
+      "sha256": "acb2b288b9f028830645d94e3a4417e5ffc574a024576d6f69b53d989e9d93ea"
+    },
+    "target/b7-sec/tutorials/release-b7b_hmac_tutorial_native-42071994/swapped-o0/program.actual.stdout": {
+      "bytes": 11,
+      "sha256": "acb2b288b9f028830645d94e3a4417e5ffc574a024576d6f69b53d989e9d93ea"
+    },
+    "target/b7-sec/tutorials/release-b7b_hmac_tutorial_native-42071994/swapped-o0/program.expected.stdout": {
+      "bytes": 11,
+      "sha256": "acb2b288b9f028830645d94e3a4417e5ffc574a024576d6f69b53d989e9d93ea"
+    },
+    "target/b7-sec/tutorials/release-b7b_hmac_tutorial_native-42071994/swapped-o3/program.actual.stdout": {
+      "bytes": 11,
+      "sha256": "acb2b288b9f028830645d94e3a4417e5ffc574a024576d6f69b53d989e9d93ea"
+    },
+    "target/b7-sec/tutorials/release-b7b_hmac_tutorial_native-42071994/swapped-o3/program.expected.stdout": {
+      "bytes": 11,
+      "sha256": "acb2b288b9f028830645d94e3a4417e5ffc574a024576d6f69b53d989e9d93ea"
+    },
+    "target/b7-sec/tutorials/release-b7b_tls_tutorial_native-720a5b86/as-written-o0/program.actual.stdout": {
+      "bytes": 17,
+      "sha256": "fd06ed57f11d9ad8cb723998db013009b23c4148572582f64f9fefa239c21114"
+    },
+    "target/b7-sec/tutorials/release-b7b_tls_tutorial_native-720a5b86/as-written-o0/program.expected.stdout": {
+      "bytes": 17,
+      "sha256": "fd06ed57f11d9ad8cb723998db013009b23c4148572582f64f9fefa239c21114"
+    },
+    "target/b7-sec/tutorials/release-b7b_tls_tutorial_native-720a5b86/as-written-o3/program.actual.stdout": {
+      "bytes": 17,
+      "sha256": "fd06ed57f11d9ad8cb723998db013009b23c4148572582f64f9fefa239c21114"
+    },
+    "target/b7-sec/tutorials/release-b7b_tls_tutorial_native-720a5b86/as-written-o3/program.expected.stdout": {
+      "bytes": 17,
+      "sha256": "fd06ed57f11d9ad8cb723998db013009b23c4148572582f64f9fefa239c21114"
+    },
+    "target/b7-sec/tutorials/release-b7b_tls_tutorial_native-720a5b86/swapped-o0/program.actual.stdout": {
+      "bytes": 17,
+      "sha256": "fd06ed57f11d9ad8cb723998db013009b23c4148572582f64f9fefa239c21114"
+    },
+    "target/b7-sec/tutorials/release-b7b_tls_tutorial_native-720a5b86/swapped-o0/program.expected.stdout": {
+      "bytes": 17,
+      "sha256": "fd06ed57f11d9ad8cb723998db013009b23c4148572582f64f9fefa239c21114"
+    },
+    "target/b7-sec/tutorials/release-b7b_tls_tutorial_native-720a5b86/swapped-o3/program.actual.stdout": {
+      "bytes": 17,
+      "sha256": "fd06ed57f11d9ad8cb723998db013009b23c4148572582f64f9fefa239c21114"
+    },
+    "target/b7-sec/tutorials/release-b7b_tls_tutorial_native-720a5b86/swapped-o3/program.expected.stdout": {
+      "bytes": 17,
+      "sha256": "fd06ed57f11d9ad8cb723998db013009b23c4148572582f64f9fefa239c21114"
+    },
+    "target/b7-sec/tutorials/release-b7b_aead_tutorial_native-6b26991d/as-written-o0/program.actual.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "target/b7-sec/tutorials/release-b7b_aead_tutorial_native-6b26991d/as-written-o3/program.actual.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "target/b7-sec/tutorials/release-b7b_aead_tutorial_native-6b26991d/swapped-o0/program.actual.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "target/b7-sec/tutorials/release-b7b_aead_tutorial_native-6b26991d/swapped-o3/program.actual.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "target/b7-sec/tutorials/release-b7b_csprng_tutorial_native-3a6d5704/as-written-o0/program.actual.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "target/b7-sec/tutorials/release-b7b_csprng_tutorial_native-3a6d5704/as-written-o3/program.actual.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "target/b7-sec/tutorials/release-b7b_csprng_tutorial_native-3a6d5704/swapped-o0/program.actual.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "target/b7-sec/tutorials/release-b7b_csprng_tutorial_native-3a6d5704/swapped-o3/program.actual.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "target/b7-sec/tutorials/release-b7b_hash_tutorial_native-f1f38c66/as-written-o0/program.actual.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "target/b7-sec/tutorials/release-b7b_hash_tutorial_native-f1f38c66/as-written-o3/program.actual.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "target/b7-sec/tutorials/release-b7b_hash_tutorial_native-f1f38c66/swapped-o0/program.actual.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "target/b7-sec/tutorials/release-b7b_hash_tutorial_native-f1f38c66/swapped-o3/program.actual.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "target/b7-sec/tutorials/release-b7b_hmac_tutorial_native-42071994/as-written-o0/program.actual.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "target/b7-sec/tutorials/release-b7b_hmac_tutorial_native-42071994/as-written-o3/program.actual.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "target/b7-sec/tutorials/release-b7b_hmac_tutorial_native-42071994/swapped-o0/program.actual.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "target/b7-sec/tutorials/release-b7b_hmac_tutorial_native-42071994/swapped-o3/program.actual.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "target/b7-sec/tutorials/release-b7b_tls_tutorial_native-720a5b86/as-written-o0/program.actual.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "target/b7-sec/tutorials/release-b7b_tls_tutorial_native-720a5b86/as-written-o3/program.actual.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "target/b7-sec/tutorials/release-b7b_tls_tutorial_native-720a5b86/swapped-o0/program.actual.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "target/b7-sec/tutorials/release-b7b_tls_tutorial_native-720a5b86/swapped-o3/program.actual.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "target/b7-sec/tutorials/release-b7b_aead_tutorial_native-6b26991d/as-written-o0/program.tutorial-artifact.json": {
+      "bytes": 3787,
+      "sha256": "74e860ad1956aa86b6abaa71b29c34a002ed515d56db51f252cbc90f968a60e5"
+    },
+    "target/b7-sec/tutorials/release-b7b_aead_tutorial_native-6b26991d/as-written-o0/program.tutorial-run.json": {
+      "bytes": 1248,
+      "sha256": "9c6bc23f6310ce6601c0d47469715eb17eabefb5250d60da4576ab3b0f5b98cc"
+    },
+    "target/b7-sec/tutorials/release-b7b_aead_tutorial_native-6b26991d/as-written-o3/program.tutorial-artifact.json": {
+      "bytes": 3787,
+      "sha256": "579bda6e6a3aed0ad70802ce2cb84b96122a2bc0453ade502ffa9a8002ba8ec2"
+    },
+    "target/b7-sec/tutorials/release-b7b_aead_tutorial_native-6b26991d/as-written-o3/program.tutorial-run.json": {
+      "bytes": 1248,
+      "sha256": "7c862a3249d8f2a90f53f83a2b50aa896f31c9244555f25b177bc01bd23ae961"
+    },
+    "target/b7-sec/tutorials/release-b7b_aead_tutorial_native-6b26991d/swapped-o0/program.tutorial-artifact.json": {
+      "bytes": 3772,
+      "sha256": "b147c0c6e8ba4349ccace7aec2ea6cac2aa381bd67d501bb67cbfc8760ba90bf"
+    },
+    "target/b7-sec/tutorials/release-b7b_aead_tutorial_native-6b26991d/swapped-o0/program.tutorial-run.json": {
+      "bytes": 1233,
+      "sha256": "595884950259ec9d70ee81ef2a89f948599ae776237d3df0b706999d562a80ed"
+    },
+    "target/b7-sec/tutorials/release-b7b_aead_tutorial_native-6b26991d/swapped-o3/program.tutorial-artifact.json": {
+      "bytes": 3772,
+      "sha256": "72bf142b94801a72eaee723b5558a91b95a6d1ef72546f8f2dfb2e5d1e376397"
+    },
+    "target/b7-sec/tutorials/release-b7b_aead_tutorial_native-6b26991d/swapped-o3/program.tutorial-run.json": {
+      "bytes": 1233,
+      "sha256": "4c9ca21a877ce93506473f9c7e423e9512ca61b90a303165e9e4d4e03cea6316"
+    },
+    "target/b7-sec/tutorials/release-b7b_aead_tutorial_native-6b26991d/test-process.json": {
+      "bytes": 312,
+      "sha256": "d19c6562a2906234cdd526730493d9994f44026eca0153ba06bafdb80eb449d6"
+    },
+    "target/b7-sec/tutorials/release-b7b_aead_tutorial_vm-f30d084e/as-written/vm.json": {
+      "bytes": 140,
+      "sha256": "9cfee9d86c9da22e8e920f034bc9abdf3ee7b464bda3caf39cca1441e6f03b97"
+    },
+    "target/b7-sec/tutorials/release-b7b_aead_tutorial_vm-f30d084e/swapped/vm.json": {
+      "bytes": 137,
+      "sha256": "bd785943bbd5307cb2f087e784ecb48d63ace00450c335446370b489e13d0926"
+    },
+    "target/b7-sec/tutorials/release-b7b_aead_tutorial_vm-f30d084e/test-process.json": {
+      "bytes": 310,
+      "sha256": "a689c506f0f50209b25414b576fb71ae8227ab2e780af126972ab572e6d936fd"
+    },
+    "target/b7-sec/tutorials/release-b7b_csprng_tutorial_native-3a6d5704/as-written-o0/program.tutorial-artifact.json": {
+      "bytes": 3522,
+      "sha256": "a058485b383703f2889536c3dac4f6a02740446c15939a4e21ffefe3f2d564bf"
+    },
+    "target/b7-sec/tutorials/release-b7b_csprng_tutorial_native-3a6d5704/as-written-o0/program.tutorial-run.json": {
+      "bytes": 1258,
+      "sha256": "2ea6f7225654e97d88ec231f3a7671c7e7f8dbdb2c0d08e80e34cc2c7d275e06"
+    },
+    "target/b7-sec/tutorials/release-b7b_csprng_tutorial_native-3a6d5704/as-written-o3/program.tutorial-artifact.json": {
+      "bytes": 3522,
+      "sha256": "a5e6e3a72ac0ed3d7041b198dcf1f477d371d7333a8922e38490813b05a7f31c"
+    },
+    "target/b7-sec/tutorials/release-b7b_csprng_tutorial_native-3a6d5704/as-written-o3/program.tutorial-run.json": {
+      "bytes": 1258,
+      "sha256": "2da6574ea6047fb34ce92f18ad56d28abdc4a4eec92b73d275b0e8498c01a0ac"
+    },
+    "target/b7-sec/tutorials/release-b7b_csprng_tutorial_native-3a6d5704/swapped-o0/program.tutorial-artifact.json": {
+      "bytes": 3507,
+      "sha256": "a30bc1c6684d556c29f28433b97431d01b299ccef4c6de25f2c195e7cc11506f"
+    },
+    "target/b7-sec/tutorials/release-b7b_csprng_tutorial_native-3a6d5704/swapped-o0/program.tutorial-run.json": {
+      "bytes": 1243,
+      "sha256": "c30d6a707c08fe84537eb76f883e427b445325c4b2e92b76a06f83ea99f47c12"
+    },
+    "target/b7-sec/tutorials/release-b7b_csprng_tutorial_native-3a6d5704/swapped-o3/program.tutorial-artifact.json": {
+      "bytes": 3507,
+      "sha256": "c4cea7ff44b7a084f313a54290feaf0cf493588dadb47c8f7c8783af0b061587"
+    },
+    "target/b7-sec/tutorials/release-b7b_csprng_tutorial_native-3a6d5704/swapped-o3/program.tutorial-run.json": {
+      "bytes": 1243,
+      "sha256": "5d9e044ccbd832b623197aa9d099c12a83273357625b188f61886ae28052788a"
+    },
+    "target/b7-sec/tutorials/release-b7b_csprng_tutorial_native-3a6d5704/test-process.json": {
+      "bytes": 316,
+      "sha256": "f44c8ef8db52c71e77aae10c362a1c0f68faac1274616635f455490f4d6a24c5"
+    },
+    "target/b7-sec/tutorials/release-b7b_csprng_tutorial_vm-7b6debfd/as-written/vm.json": {
+      "bytes": 142,
+      "sha256": "1de4d7d4ebac3a635cd798d41864c91ed90665d4b86910dbf2e88889bcc6331b"
+    },
+    "target/b7-sec/tutorials/release-b7b_csprng_tutorial_vm-7b6debfd/swapped/vm.json": {
+      "bytes": 139,
+      "sha256": "5d506002b436fd1a74c846b2f21a73ed6ad66f8abbe6c1494025009c075c2418"
+    },
+    "target/b7-sec/tutorials/release-b7b_csprng_tutorial_vm-7b6debfd/test-process.json": {
+      "bytes": 312,
+      "sha256": "e599ed2a8bc47dac965ea1aed08cbd323aa52448f02425b46a343e1c09d3f7f0"
+    },
+    "target/b7-sec/tutorials/release-b7b_hash_tutorial_native-f1f38c66/as-written-o0/program.tutorial-artifact.json": {
+      "bytes": 3384,
+      "sha256": "bdf94619b219c762763dacda7e186a0e9f02891715ed805dd758da859aa8c161"
+    },
+    "target/b7-sec/tutorials/release-b7b_hash_tutorial_native-f1f38c66/as-written-o0/program.tutorial-run.json": {
+      "bytes": 1248,
+      "sha256": "85018406995f4f27326233a2d732e27f491501dfa779f635248c7a87e748bf6c"
+    },
+    "target/b7-sec/tutorials/release-b7b_hash_tutorial_native-f1f38c66/as-written-o3/program.tutorial-artifact.json": {
+      "bytes": 3384,
+      "sha256": "a85e67b08da3b78ed39ed679ce59d65d47ebf051ce351f552bc65c35f0f85d43"
+    },
+    "target/b7-sec/tutorials/release-b7b_hash_tutorial_native-f1f38c66/as-written-o3/program.tutorial-run.json": {
+      "bytes": 1248,
+      "sha256": "0c129df428e8627025fada2bb240a054bdbf6b25b64430f4f611b441afb4ded5"
+    },
+    "target/b7-sec/tutorials/release-b7b_hash_tutorial_native-f1f38c66/swapped-o0/program.tutorial-artifact.json": {
+      "bytes": 3369,
+      "sha256": "4cf636ddd4205d7e06e46ad2cb94bde80ef4ea0f3f33bc6c86ee7b65b8f29b88"
+    },
+    "target/b7-sec/tutorials/release-b7b_hash_tutorial_native-f1f38c66/swapped-o0/program.tutorial-run.json": {
+      "bytes": 1233,
+      "sha256": "165dfddaa1117c49a1e9ce48a4684ad9869d850de327a4cd541694c9df769a7d"
+    },
+    "target/b7-sec/tutorials/release-b7b_hash_tutorial_native-f1f38c66/swapped-o3/program.tutorial-artifact.json": {
+      "bytes": 3369,
+      "sha256": "d94525c7687ec580406de10a41fa7541de121c316cecc8a07ff971eb0cbeaed8"
+    },
+    "target/b7-sec/tutorials/release-b7b_hash_tutorial_native-f1f38c66/swapped-o3/program.tutorial-run.json": {
+      "bytes": 1233,
+      "sha256": "aebc7e69ba7b06be6e48bd2f63d2d2da7aca778c7e665e9f5cdd8bbf6f27690c"
+    },
+    "target/b7-sec/tutorials/release-b7b_hash_tutorial_native-f1f38c66/test-process.json": {
+      "bytes": 314,
+      "sha256": "e85b40da7e2c7b4491d6ef5cbdad3f50a4ec1d551e67b839ee082ce624e0cfa6"
+    },
+    "target/b7-sec/tutorials/release-b7b_hash_tutorial_vm-04ffe728/as-written/vm.json": {
+      "bytes": 139,
+      "sha256": "5f8e42a2ac78463ffca1f6e9897bf441329b017b44cad11a4b727637f2e9246f"
+    },
+    "target/b7-sec/tutorials/release-b7b_hash_tutorial_vm-04ffe728/swapped/vm.json": {
+      "bytes": 136,
+      "sha256": "94a2de0c0bd83d9cb1c5dff4f9647792eeab044d6314e7226286055eebe0a895"
+    },
+    "target/b7-sec/tutorials/release-b7b_hash_tutorial_vm-04ffe728/test-process.json": {
+      "bytes": 309,
+      "sha256": "181ddb959cfecd59e89349ce63cd672d3e575e40fcb3b2d085e69b1e59d8ac97"
+    },
+    "target/b7-sec/tutorials/release-b7b_hmac_tutorial_native-42071994/as-written-o0/program.tutorial-artifact.json": {
+      "bytes": 3523,
+      "sha256": "81ded3010f2ad4c58093bdc69394baf314212fff7ccf1889c1f9c63a4cbe756d"
+    },
+    "target/b7-sec/tutorials/release-b7b_hmac_tutorial_native-42071994/as-written-o0/program.tutorial-run.json": {
+      "bytes": 1248,
+      "sha256": "7143f6cb0a6c17f46667016c57fedc650980265b8f1ca359da765a33b432710b"
+    },
+    "target/b7-sec/tutorials/release-b7b_hmac_tutorial_native-42071994/as-written-o3/program.tutorial-artifact.json": {
+      "bytes": 3523,
+      "sha256": "6424a941cfae76929cfefb859cadce5abc01ad7393b2693303534a0c5a33312b"
+    },
+    "target/b7-sec/tutorials/release-b7b_hmac_tutorial_native-42071994/as-written-o3/program.tutorial-run.json": {
+      "bytes": 1248,
+      "sha256": "f134cc27f34bbb02135a1e98318dedc7f02313b86251e210f042f800aaf41ce0"
+    },
+    "target/b7-sec/tutorials/release-b7b_hmac_tutorial_native-42071994/swapped-o0/program.tutorial-artifact.json": {
+      "bytes": 3508,
+      "sha256": "40304aa90000d5bc422a90dc2d2f6d3954bd32c6784e8bfcc40748342e9c5378"
+    },
+    "target/b7-sec/tutorials/release-b7b_hmac_tutorial_native-42071994/swapped-o0/program.tutorial-run.json": {
+      "bytes": 1233,
+      "sha256": "84f7422e2167cd2f4e0ac8187d2c1e72461b0ceeec3b06cb70c45f3c7bbddfd5"
+    },
+    "target/b7-sec/tutorials/release-b7b_hmac_tutorial_native-42071994/swapped-o3/program.tutorial-artifact.json": {
+      "bytes": 3508,
+      "sha256": "47751929c96f807f710acefc9fba5281ba3ac516efd6f8d2e2dd552a4e04ee8e"
+    },
+    "target/b7-sec/tutorials/release-b7b_hmac_tutorial_native-42071994/swapped-o3/program.tutorial-run.json": {
+      "bytes": 1233,
+      "sha256": "a5f14b0dc732e3b26df66812692d70d4e3a88f3166f21b26e7cdee25337d1668"
+    },
+    "target/b7-sec/tutorials/release-b7b_hmac_tutorial_native-42071994/test-process.json": {
+      "bytes": 313,
+      "sha256": "41c45045c0878882c4b61a4178b945c9c055413e0864fe417b34457430b5c00e"
+    },
+    "target/b7-sec/tutorials/release-b7b_hmac_tutorial_vm-6a097833/as-written/vm.json": {
+      "bytes": 161,
+      "sha256": "44e4abbd1f95cc91f977ff2ad3b018aeba50a2df8895777b83b81a702b5ba2e0"
+    },
+    "target/b7-sec/tutorials/release-b7b_hmac_tutorial_vm-6a097833/swapped/vm.json": {
+      "bytes": 158,
+      "sha256": "af528c9ee13d18b358c1859346719e98bf80ee9e3a9e2c24216666a3eabbffec"
+    },
+    "target/b7-sec/tutorials/release-b7b_hmac_tutorial_vm-6a097833/test-process.json": {
+      "bytes": 310,
+      "sha256": "a4357b76fbf3e8fb3e8514210e44802517eecc61e28c477ddaf5dbcd24d5434d"
+    },
+    "target/b7-sec/tutorials/release-b7b_tls_tutorial_native-720a5b86/as-written-o0/program.tutorial-artifact.json": {
+      "bytes": 3370,
+      "sha256": "edb5cf7e9059a257f7e15cddecf9e2e407ec27a8c8076c07c0077c21dcdba12e"
+    },
+    "target/b7-sec/tutorials/release-b7b_tls_tutorial_native-720a5b86/as-written-o0/program.tutorial-run.json": {
+      "bytes": 1243,
+      "sha256": "ac205d8229bbe29e90044107e78e801212cf72c58d3ad80f58fbe904d4f3d7be"
+    },
+    "target/b7-sec/tutorials/release-b7b_tls_tutorial_native-720a5b86/as-written-o3/program.tutorial-artifact.json": {
+      "bytes": 3370,
+      "sha256": "272af252cd62a2fa426d960cacb9af29a1b9026b3c989736296b0f4b29208069"
+    },
+    "target/b7-sec/tutorials/release-b7b_tls_tutorial_native-720a5b86/as-written-o3/program.tutorial-run.json": {
+      "bytes": 1243,
+      "sha256": "30529b77e630274c3014d4ccd0452d76ce844098b1fd8909f150b6105964dba1"
+    },
+    "target/b7-sec/tutorials/release-b7b_tls_tutorial_native-720a5b86/swapped-o0/program.tutorial-artifact.json": {
+      "bytes": 3355,
+      "sha256": "78bbaeb6bc92342602573cc9a4a643a48b1bfb278f823491e7aedc44e43158d9"
+    },
+    "target/b7-sec/tutorials/release-b7b_tls_tutorial_native-720a5b86/swapped-o0/program.tutorial-run.json": {
+      "bytes": 1228,
+      "sha256": "1a50d580769f8e5e0d1e21395029ca557a3fec967e94140d4b11e99eb2cbc991"
+    },
+    "target/b7-sec/tutorials/release-b7b_tls_tutorial_native-720a5b86/swapped-o3/program.tutorial-artifact.json": {
+      "bytes": 3355,
+      "sha256": "ceb03786f98cd1044ff48300bdfc033ffe9a18de99e545370f2ed0acc5bd5cf8"
+    },
+    "target/b7-sec/tutorials/release-b7b_tls_tutorial_native-720a5b86/swapped-o3/program.tutorial-run.json": {
+      "bytes": 1228,
+      "sha256": "cfd2b8b0201fb74243a18466ee4531c0b092f62f2f4a16262871a098ce6f2934"
+    },
+    "target/b7-sec/tutorials/release-b7b_tls_tutorial_native-720a5b86/test-process.json": {
+      "bytes": 313,
+      "sha256": "2cbef08032dbc6e72681d62eac5d5fa619cfc5b1c1ba53f4e6294376bb325c56"
+    },
+    "target/b7-sec/tutorials/release-b7b_tls_tutorial_vm-63b6f69d/as-written/vm.json": {
+      "bytes": 139,
+      "sha256": "3cec373ca814adbd12fac7ab56c38031b1df7eb94940b698ce297987bb6f12ee"
+    },
+    "target/b7-sec/tutorials/release-b7b_tls_tutorial_vm-63b6f69d/swapped/vm.json": {
+      "bytes": 136,
+      "sha256": "d974f71e0d419bd5e68e72c7421ba86aaabbe4606b909cc2cda4a830feeb3c94"
+    },
+    "target/b7-sec/tutorials/release-b7b_tls_tutorial_vm-63b6f69d/test-process.json": {
+      "bytes": 309,
+      "sha256": "6e07335f4e079ab21789e48cd452009c0cdf63ef0bc2c6ffbbd062d63a8efd92"
+    }
+  },
+  "evidence": {
+    "logs/carrier-matrix-raw.zip": {
+      "bytes": 64257,
+      "sha256": "59222efd64f1250b5dfb9900626da25e572d682e7df5cc1fd154c7f4063b88f9"
+    },
+    "logs/carrier-matrix.exit": {
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "logs/carrier-matrix.json": {
+      "bytes": 12104,
+      "sha256": "bfe6e3f8197d9c2357745dd4427ca13d8b942a184fe8be648ee545e32734617c"
+    },
+    "logs/carrier-matrix.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "logs/carrier-matrix.stdout.log": {
+      "bytes": 1036,
+      "sha256": "d5f71e5c73df14f8b7cc037cc79634aa1cbf11373fd7dd605e63595ab779f075"
+    },
+    "logs/core-build.stderr.log": {
+      "bytes": 696,
+      "sha256": "f777ab94a7f53c4894abc53f8fc18f3e1e768b4b40cffdcd6fea088ede31e45f"
+    },
+    "logs/core-build.stdout.log": {
+      "bytes": 110391,
+      "sha256": "d483f1493542f1f28bd5d6b56bd9df72f4e1444032dd1800205bdb0e4eab854e"
+    },
+    "logs/dynamic-process.log": {
+      "bytes": 199,
+      "sha256": "06b6764b7e84181da95b3c2cf340b77e92325b9ed3a8214d1d84707beebc5774"
+    },
+    "logs/dynamic.json": {
+      "bytes": 6712,
+      "sha256": "be47d8979bea2e90eccfe97cc8bd82809df8f4b638a8bfcfa4ea06e879264ce1"
+    },
+    "logs/exact-dev-aead.stderr.log": {
+      "bytes": 171,
+      "sha256": "0db244e8d5ac64f37e78b5394f1c8e32cc6f5739596b30a78afb0f54169697d9"
+    },
+    "logs/exact-dev-aead.stdout.log": {
+      "bytes": 155,
+      "sha256": "ab5628447685d0da9112107a99f9e26cacead92510d93104f1affe4d25ca1f3b"
+    },
+    "logs/exact-dev-csprng.stderr.log": {
+      "bytes": 171,
+      "sha256": "c9baa5bd6ec2acc070b7d555fa5e1846da3318f45d4f890d2a167a95d22ca2f7"
+    },
+    "logs/exact-dev-csprng.stdout.log": {
+      "bytes": 157,
+      "sha256": "84d3a4d294dc37c0beb7c7aa5f5b7a0c2b61b62a1d65c9958891de73a9fc5578"
+    },
+    "logs/exact-dev-hash.stderr.log": {
+      "bytes": 171,
+      "sha256": "fcf16329ea2f40f600a43d52690f1cc44b35c5a0f952cc00b51eeb0a416db91e"
+    },
+    "logs/exact-dev-hash.stdout.log": {
+      "bytes": 155,
+      "sha256": "437e1a4a94281907f8916c892cfa076ce2143aea9cffa872b35f7a62ec3cff38"
+    },
+    "logs/exact-dev-hmac.stderr.log": {
+      "bytes": 171,
+      "sha256": "0db244e8d5ac64f37e78b5394f1c8e32cc6f5739596b30a78afb0f54169697d9"
+    },
+    "logs/exact-dev-hmac.stdout.log": {
+      "bytes": 155,
+      "sha256": "d60a4d7433bf42d0a722ed8c4710c78c073b193bda7a249702075a3d91daae07"
+    },
+    "logs/exact-dev-tls.stderr.log": {
+      "bytes": 171,
+      "sha256": "0db244e8d5ac64f37e78b5394f1c8e32cc6f5739596b30a78afb0f54169697d9"
+    },
+    "logs/exact-dev-tls.stdout.log": {
+      "bytes": 154,
+      "sha256": "8fe8ffe4e8762a7fe526b59cff3628f568b10c1cc8d4a7cd78c4782e45229dba"
+    },
+    "logs/exact-release-abi_output_allocation_can_retry.stderr.log": {
+      "bytes": 162,
+      "sha256": "2d73440ae0fabe0df6b261d2511c4921ae4e4582dbf2350df6157c66ccc7a1d2"
+    },
+    "logs/exact-release-abi_output_allocation_can_retry.stdout.log": {
+      "bytes": 186,
+      "sha256": "03884b9acfadb315e9071cb1f249c16128a0bed7aea4697648eeffa6cad50822"
+    },
+    "logs/exact-release-abi_owned_borrowed_and_boundaries.stderr.log": {
+      "bytes": 162,
+      "sha256": "2d73440ae0fabe0df6b261d2511c4921ae4e4582dbf2350df6157c66ccc7a1d2"
+    },
+    "logs/exact-release-abi_owned_borrowed_and_boundaries.stdout.log": {
+      "bytes": 188,
+      "sha256": "c7be08b70d7af30afd2343e578060cf45d2dac503dcc2af9c4974be16eccc68f"
+    },
+    "logs/exact-release-abi_tls_queue_and_deadline.stderr.log": {
+      "bytes": 162,
+      "sha256": "228f18dc0b432f0632087239bec82e45215f8019694c6dc076ef0d809d074d7f"
+    },
+    "logs/exact-release-abi_tls_queue_and_deadline.stdout.log": {
+      "bytes": 181,
+      "sha256": "edef07cf95ba4d42cc0e08b072aaec4ed50dfd127c8962cfe5809391980b4f22"
+    },
+    "logs/exact-release-aead.stderr.log": {
+      "bytes": 162,
+      "sha256": "228f18dc0b432f0632087239bec82e45215f8019694c6dc076ef0d809d074d7f"
+    },
+    "logs/exact-release-aead.stdout.log": {
+      "bytes": 155,
+      "sha256": "917df975f530aadc338e8222eb6180985ed6d44b8fc36a9e3fbe33738086b545"
+    },
+    "logs/exact-release-archive_required_capabilities.stderr.log": {
+      "bytes": 271,
+      "sha256": "182cf7491381e497a1cdc8668abd4988241b86bc7992dddebc023c7c9de2fafa"
+    },
+    "logs/exact-release-archive_required_capabilities.stdout.log": {
+      "bytes": 159,
+      "sha256": "b1f24937e161671091d16ad35f30a313d8fe9807ef7213eb704fd0a1c072872f"
+    },
+    "logs/exact-release-b7b_aead_tutorial_native.stderr.log": {
+      "bytes": 169,
+      "sha256": "e8fedf00690353d6e79ab2cae4c4c378fbcca8b8e5a056911b66d8922fb009a7"
+    },
+    "logs/exact-release-b7b_aead_tutorial_native.stdout.log": {
+      "bytes": 149,
+      "sha256": "26a9a494fe3a8ff7f19f5b6bbb40381d293438df6135434598ee4669da781198"
+    },
+    "logs/exact-release-b7b_aead_tutorial_vm.stderr.log": {
+      "bytes": 169,
+      "sha256": "8b9a096c1f5bec6370107e4153f573cf5735e7daf63067fb971d29efc1dce79d"
+    },
+    "logs/exact-release-b7b_aead_tutorial_vm.stdout.log": {
+      "bytes": 145,
+      "sha256": "76cdf6f444397b3f1efa4ce1e5ad870dc24060c13e0f1d846d172c2319dc1d6d"
+    },
+    "logs/exact-release-b7b_csprng_tutorial_native.stderr.log": {
+      "bytes": 169,
+      "sha256": "8b9a096c1f5bec6370107e4153f573cf5735e7daf63067fb971d29efc1dce79d"
+    },
+    "logs/exact-release-b7b_csprng_tutorial_native.stdout.log": {
+      "bytes": 151,
+      "sha256": "9b07e8f1d7a27de84fd9662cbff2132e89d79e7f9951bdc45b62e2228363ef95"
+    },
+    "logs/exact-release-b7b_csprng_tutorial_vm.stderr.log": {
+      "bytes": 169,
+      "sha256": "8b9a096c1f5bec6370107e4153f573cf5735e7daf63067fb971d29efc1dce79d"
+    },
+    "logs/exact-release-b7b_csprng_tutorial_vm.stdout.log": {
+      "bytes": 147,
+      "sha256": "e645a5d0dd4853300545375b88ede4b792d8a754464a16ef1171e7556ee0db42"
+    },
+    "logs/exact-release-b7b_hash_tutorial_native.stderr.log": {
+      "bytes": 169,
+      "sha256": "37343bed69f08c35d1ee7c5bc420d624539c0735530cefdbb573d0f3190326ea"
+    },
+    "logs/exact-release-b7b_hash_tutorial_native.stdout.log": {
+      "bytes": 149,
+      "sha256": "48c1d33f64a6d0dba60191f49edfad21f36da66ff82d536f3c7cb5d4fbc88aba"
+    },
+    "logs/exact-release-b7b_hash_tutorial_vm.stderr.log": {
+      "bytes": 272,
+      "sha256": "f2e6ea2ce1c8ead204b54270cb71eae299c2b489da73c05488af1e3ddd985308"
+    },
+    "logs/exact-release-b7b_hash_tutorial_vm.stdout.log": {
+      "bytes": 145,
+      "sha256": "48cf5fdd58c4a1ded765a390025f0c549ce323d92cca9ee7e8ce1c997e08fc25"
+    },
+    "logs/exact-release-b7b_hmac_tutorial_native.stderr.log": {
+      "bytes": 169,
+      "sha256": "37343bed69f08c35d1ee7c5bc420d624539c0735530cefdbb573d0f3190326ea"
+    },
+    "logs/exact-release-b7b_hmac_tutorial_native.stdout.log": {
+      "bytes": 149,
+      "sha256": "9c6a14631a112c77c4ae3cc3f72d5186377b48d49b765b3b7a45340c2315b0d6"
+    },
+    "logs/exact-release-b7b_hmac_tutorial_vm.stderr.log": {
+      "bytes": 169,
+      "sha256": "8b9a096c1f5bec6370107e4153f573cf5735e7daf63067fb971d29efc1dce79d"
+    },
+    "logs/exact-release-b7b_hmac_tutorial_vm.stdout.log": {
+      "bytes": 145,
+      "sha256": "bd7deb2c70897d1f865b52b51f6a6c87b5cc6d81cb63f4cae42cdb32672f0ccc"
+    },
+    "logs/exact-release-b7b_tls_tutorial_native.stderr.log": {
+      "bytes": 169,
+      "sha256": "8b9a096c1f5bec6370107e4153f573cf5735e7daf63067fb971d29efc1dce79d"
+    },
+    "logs/exact-release-b7b_tls_tutorial_native.stdout.log": {
+      "bytes": 148,
+      "sha256": "eba7143b5dc3dd4966f4f2fd99124c7f071694a82a5fba756130250d4e9dc7b7"
+    },
+    "logs/exact-release-b7b_tls_tutorial_vm.stderr.log": {
+      "bytes": 169,
+      "sha256": "8b9a096c1f5bec6370107e4153f573cf5735e7daf63067fb971d29efc1dce79d"
+    },
+    "logs/exact-release-b7b_tls_tutorial_vm.stdout.log": {
+      "bytes": 144,
+      "sha256": "adad5ad021ba5f1b8f5f0b6a07cfcdca824ced78094f4c491052c33ce3a564e1"
+    },
+    "logs/exact-release-capability_precedes_checkpoint.stderr.log": {
+      "bytes": 162,
+      "sha256": "228f18dc0b432f0632087239bec82e45215f8019694c6dc076ef0d809d074d7f"
+    },
+    "logs/exact-release-capability_precedes_checkpoint.stdout.log": {
+      "bytes": 196,
+      "sha256": "80653b74c6bf07d50c17de25c54199af420c771da16f59607374ca39a15ae298"
+    },
+    "logs/exact-release-csprng.stderr.log": {
+      "bytes": 162,
+      "sha256": "228f18dc0b432f0632087239bec82e45215f8019694c6dc076ef0d809d074d7f"
+    },
+    "logs/exact-release-csprng.stdout.log": {
+      "bytes": 157,
+      "sha256": "84d3a4d294dc37c0beb7c7aa5f5b7a0c2b61b62a1d65c9958891de73a9fc5578"
+    },
+    "logs/exact-release-hash.stderr.log": {
+      "bytes": 297,
+      "sha256": "79ca5871b2f84909dc3bc9e97788c096e75353c79c70629c9f50853bec2a63ce"
+    },
+    "logs/exact-release-hash.stdout.log": {
+      "bytes": 155,
+      "sha256": "266da3d961dd30d155df51b4591b51179832460e13f43cb9ab0187f9aac697f8"
+    },
+    "logs/exact-release-hmac.stderr.log": {
+      "bytes": 162,
+      "sha256": "390d6a03352ca61cc4ea96ecf730bf7b488dec9bcd5352b7543720456be882db"
+    },
+    "logs/exact-release-hmac.stdout.log": {
+      "bytes": 155,
+      "sha256": "6e33f659c6425a9eea1bdd855a90ed71ca512d245ecfad7396c34973b50f1af0"
+    },
+    "logs/exact-release-native_product_preflight_and_metadata.stderr.log": {
+      "bytes": 167,
+      "sha256": "4025e457aa7cf76950fe8618f7d4bfe62ebd7b7c42f5f11397e336a2e471585e"
+    },
+    "logs/exact-release-native_product_preflight_and_metadata.stdout.log": {
+      "bytes": 166,
+      "sha256": "eeeb04df47d6fe488ba651f7c55ba826af6781430787ccb23e34ed81dc2aadec"
+    },
+    "logs/exact-release-output_allocation_can_retry.stderr.log": {
+      "bytes": 162,
+      "sha256": "f580ddeb9fa7799c8953e565d7936791d6f30477e0975358724cce383719c8b4"
+    },
+    "logs/exact-release-output_allocation_can_retry.stdout.log": {
+      "bytes": 193,
+      "sha256": "0118ebd9cebdb99b848c00253d22f0e40768f25a0af528e44563378bfe5c6505"
+    },
+    "logs/exact-release-previous_artifacts_rejected.stderr.log": {
+      "bytes": 282,
+      "sha256": "47d1e242391926b4aa5e25339ca1e8fb1a1d55457400650e7d22f80596df80b2"
+    },
+    "logs/exact-release-previous_artifacts_rejected.stdout.log": {
+      "bytes": 176,
+      "sha256": "c47b80492c518e9b739e81bf147e48778bba51b115fad1d0a35f92b5df68dc3e"
+    },
+    "logs/exact-release-request_limits_and_cancellation.stderr.log": {
+      "bytes": 162,
+      "sha256": "1b8354a7296568fe05672355794e362b3a7a54442ffeb7a175d1292cbe295c49"
+    },
+    "logs/exact-release-request_limits_and_cancellation.stdout.log": {
+      "bytes": 197,
+      "sha256": "11f14ab234b46dcb47bcddd3c5e4c6c7d4eaa5dd8c5ded044dc9d60c518ff884"
+    },
+    "logs/exact-release-request_owner_and_generation.stderr.log": {
+      "bytes": 162,
+      "sha256": "2d73440ae0fabe0df6b261d2511c4921ae4e4582dbf2350df6157c66ccc7a1d2"
+    },
+    "logs/exact-release-request_owner_and_generation.stdout.log": {
+      "bytes": 194,
+      "sha256": "6bcfc4069c6834e7edeb011f243c53f633a36013d43134221294634411710bf9"
+    },
+    "logs/exact-release-tls.stderr.log": {
+      "bytes": 162,
+      "sha256": "228f18dc0b432f0632087239bec82e45215f8019694c6dc076ef0d809d074d7f"
+    },
+    "logs/exact-release-tls.stdout.log": {
+      "bytes": 154,
+      "sha256": "643572a562841809245e6c1dbe7e87c7a6b73e2a2b3c2a4dae773be2dea6133f"
+    },
+    "logs/exact-release-types_ir_tac_native.stderr.log": {
+      "bytes": 167,
+      "sha256": "e9125296e80f4a60a2a0acf8b4419d5d08f7a642b5bcc7397a2752394239fdcf"
+    },
+    "logs/exact-release-types_ir_tac_native.stdout.log": {
+      "bytes": 148,
+      "sha256": "b39935ed827cc1f23e924badc4d71206f4c3a06a3ed123ae8729eaf35ad4b12e"
+    },
+    "logs/exact-release-vm_aead_tutorial_vm.stderr.log": {
+      "bytes": 157,
+      "sha256": "f8b2fab24d6567e05c3aa467df47ab09dfcb654c6b34e4268c74d07a63560eb6"
+    },
+    "logs/exact-release-vm_aead_tutorial_vm.stdout.log": {
+      "bytes": 144,
+      "sha256": "253e6997d812ac712cb8315d263b0a881c20497698a8e95f7d3551063849bd2b"
+    },
+    "logs/exact-release-vm_csprng_tutorial_vm.stderr.log": {
+      "bytes": 157,
+      "sha256": "a24cabb857b6181023f393b2ccddb31f1b7678c671a10ef5c2029c6ad54bdf5f"
+    },
+    "logs/exact-release-vm_csprng_tutorial_vm.stdout.log": {
+      "bytes": 146,
+      "sha256": "33579d6a80a5d7aac143525040a53cdadc2183e45f1b6850c0b573dcb721dbb4"
+    },
+    "logs/exact-release-vm_driver_capabilities.stderr.log": {
+      "bytes": 157,
+      "sha256": "a94894a450c18946aa326fd5b6053eba16ff4380e72b208f3ee4153fbe53dcea"
+    },
+    "logs/exact-release-vm_driver_capabilities.stdout.log": {
+      "bytes": 147,
+      "sha256": "30c3619f7ddc85bc64df420996f833a6686cc49104b8dee88777b91fa3fc5003"
+    },
+    "logs/exact-release-vm_dual_imports_and_isolation.stderr.log": {
+      "bytes": 157,
+      "sha256": "bcf8139b6b0fb273068dccf5cb086a4c995adea026627c636071a05aa26c1277"
+    },
+    "logs/exact-release-vm_dual_imports_and_isolation.stdout.log": {
+      "bytes": 155,
+      "sha256": "a6e1242b683e99af4fa61369d001ec0b21d9843522298eec5edb491a3b8f4b28"
+    },
+    "logs/exact-release-vm_handle_lifecycle_vm.stderr.log": {
+      "bytes": 157,
+      "sha256": "a24cabb857b6181023f393b2ccddb31f1b7678c671a10ef5c2029c6ad54bdf5f"
+    },
+    "logs/exact-release-vm_handle_lifecycle_vm.stdout.log": {
+      "bytes": 147,
+      "sha256": "0bf1320d9b417b8961405f3587739d8cc1837a2a4c846e2ba91305aa73994330"
+    },
+    "logs/exact-release-vm_handle_type_boundaries.stderr.log": {
+      "bytes": 157,
+      "sha256": "a94894a450c18946aa326fd5b6053eba16ff4380e72b208f3ee4153fbe53dcea"
+    },
+    "logs/exact-release-vm_handle_type_boundaries.stdout.log": {
+      "bytes": 150,
+      "sha256": "ace8d15cddf5a21df0d6fee8d7190a5389dd35ca30c1e64ee5517af66281be8b"
+    },
+    "logs/exact-release-vm_hash_tutorial_vm.stderr.log": {
+      "bytes": 717,
+      "sha256": "9f9dccdc60399dd8ccfd3a311d89aa5501831a5b7dcb8698d1daa9481e302f92"
+    },
+    "logs/exact-release-vm_hash_tutorial_vm.stdout.log": {
+      "bytes": 144,
+      "sha256": "eca71668d6da7dfaa8c13e76369fe960c950e6796912bc9eb5f9fbd7b1f78063"
+    },
+    "logs/exact-release-vm_hmac_tutorial_vm.stderr.log": {
+      "bytes": 157,
+      "sha256": "a94894a450c18946aa326fd5b6053eba16ff4380e72b208f3ee4153fbe53dcea"
+    },
+    "logs/exact-release-vm_hmac_tutorial_vm.stdout.log": {
+      "bytes": 144,
+      "sha256": "85de8fc79b706e093013b669d3e88b568319a7d9c146448e36728abd63219e02"
+    },
+    "logs/exact-release-vm_tls_tutorial_vm.stderr.log": {
+      "bytes": 157,
+      "sha256": "e4d7d51c4e3f886eb3a6829775029e39a5eea6b118fe574869b44d82fee600cd"
+    },
+    "logs/exact-release-vm_tls_tutorial_vm.stdout.log": {
+      "bytes": 143,
+      "sha256": "d848444a9b8fc70941000f3a232fed7cde97bd31220c6a49e02849420ad22bcf"
+    },
+    "logs/exact-release-vm_types_ir_tac.stderr.log": {
+      "bytes": 157,
+      "sha256": "a24cabb857b6181023f393b2ccddb31f1b7678c671a10ef5c2029c6ad54bdf5f"
+    },
+    "logs/exact-release-vm_types_ir_tac.stdout.log": {
+      "bytes": 140,
+      "sha256": "0cb7af51df98b0e55fd834f6e6703837018f2e4edcfe9993f59d036c026f3c4d"
+    },
+    "logs/exact-runtime-release.stderr.log": {
+      "bytes": 315,
+      "sha256": "06211842e7eaad2adcdd87a58ded422df08fc98d19ded1f9349af9dfcce0b1d1"
+    },
+    "logs/exact-runtime-release.stdout.log": {
+      "bytes": 82469,
+      "sha256": "cdc98b2e155935b3d90fde2acb3c9ed6adbe3c9c22f450241b828dcac952449a"
+    },
+    "logs/hmac-call-site-disassembly.log": {
+      "bytes": 31613,
+      "sha256": "d2fc630a9912ccf2d63340f678e6713b8bc006a9727161f32855948f151ccb0f"
+    },
+    "logs/hmac-call-site.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "logs/hmac-coff.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "logs/hmac-comparison-disassembly.log": {
+      "bytes": 2499,
+      "sha256": "32883065f98d1ad3bcb4567330efb96e7937695f1cf198f8f8a6fd4c8fa9c752"
+    },
+    "logs/hmac-objdump.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "logs/initial-aead-tutorial-vm.stdout.log": {
+      "bytes": 575,
+      "sha256": "a1878d65eb517c5508791c5a3b9bb99375f76b8ab3a9d53676565a8e9aa3016c"
+    },
+    "logs/initial-c-link.stderr.log": {
+      "bytes": 146,
+      "sha256": "5a05d5a7607bacefee9050a980cd5a865f1d03f0d06ab4c0817ada3a22342a51"
+    },
+    "logs/initial-c-system-libs.stdout.log": {
+      "bytes": 9305,
+      "sha256": "2dcbbe36dba99ecb6d4b1d01dd809c918cd1ad80add48aa555ede4348a184342"
+    },
+    "logs/initial-csprng-tutorial-vm.stdout.log": {
+      "bytes": 583,
+      "sha256": "72217873b146d264ab3fdca7344cca2b553be897fbb1d3a7e4b5b71a87c8805b"
+    },
+    "logs/initial-hmac-tutorial-vm.stdout.log": {
+      "bytes": 575,
+      "sha256": "b7f20ffe1535f3e49960603429c27bb0516c33e7c2290ee6d49e42d4df94edd4"
+    },
+    "logs/initial-replay.json": {
+      "bytes": 28907,
+      "sha256": "1ce117adba3274c2822cd5c206bcb6ccea6b6eb0895e4d6a62b125fcd470f02d"
+    },
+    "logs/initial-rust-link.stderr.log": {
+      "bytes": 1214,
+      "sha256": "9a69a2b1401ab3bab436c258cfb33a19ca6e2ac00e0d7688ce6f5635b68b3afd"
+    },
+    "logs/initial-selector-zero.stdout.log": {
+      "bytes": 115,
+      "sha256": "98fcc23dc5cbb203233ebde01c97721e3ca8ba39cf2efc7a6409ff7f8c952077"
+    },
+    "logs/initial-tls-tutorial-vm.stdout.log": {
+      "bytes": 571,
+      "sha256": "484522b35ed9d833559021de556f9e400f22f9e7e7f060618bf216efadd34fd1"
+    },
+    "logs/native-compatibility.json": {
+      "bytes": 1988,
+      "sha256": "655cd23a5fca184aad9ba81a38482bcf4c958a27bb83ece1418b168a108e075a"
+    },
+    "logs/probe-c-abi-build.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "logs/probe-c-abi-build.stdout.log": {
+      "bytes": 108,
+      "sha256": "7b785e25a75b8a2a783950319974b79b344656b5d06b9d107592f4defa1aa097"
+    },
+    "logs/probe-c-abi.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "logs/probe-c-abi.stdout.log": {
+      "bytes": 444,
+      "sha256": "c88ba7484d5d5a839a72c6e542a05e1b3551edf2c2f0ec55f773eb160aa99edc"
+    },
+    "logs/probe-c-fixed-build.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "logs/probe-c-fixed-build.stdout.log": {
+      "bytes": 108,
+      "sha256": "7b785e25a75b8a2a783950319974b79b344656b5d06b9d107592f4defa1aa097"
+    },
+    "logs/probe-c-fixed-cancel.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "logs/probe-c-fixed-cancel.stdout.log": {
+      "bytes": 52,
+      "sha256": "6e43c5d3a1e46b16d6297b938d76772ef5816f1abaf77b352e76b80ef5743659"
+    },
+    "logs/probe-c-fixed.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "logs/probe-c-fixed.stdout.log": {
+      "bytes": 61,
+      "sha256": "48f35ea1e4e64655438d1d3ee16fb66ad12a4ff24b498e8f834d641bac9b6c27"
+    },
+    "logs/probe-kernel-build.stderr.log": {
+      "bytes": 861,
+      "sha256": "6a87999aef7388e8c3797e31c49d8eb182a3ebe7120fd6e1a90ce640a1700897"
+    },
+    "logs/probe-kernel-build.stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "logs/probe-kernel-merged-build.stderr.log": {
+      "bytes": 861,
+      "sha256": "6a87999aef7388e8c3797e31c49d8eb182a3ebe7120fd6e1a90ce640a1700897"
+    },
+    "logs/probe-kernel-merged-build.stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "logs/probe-kernel-merged.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "logs/probe-kernel-merged.stdout.log": {
+      "bytes": 1217,
+      "sha256": "17ac2e2cb5755ba5e9e850e8c269d280cfc8f3e1d7adfd81d584223fcdedf9e9"
+    },
+    "logs/probe-kernel.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "logs/probe-kernel.stdout.log": {
+      "bytes": 1130,
+      "sha256": "6a908be183bf6218a64d5d092d30955080ac59f0cfa38e78bc83d3c87202576e"
+    },
+    "logs/replay-process.log": {
+      "bytes": 1198,
+      "sha256": "87910ae624bf83ff539f98cd493f23317086b38ad0d3209c578876f4049c5f41"
+    },
+    "logs/replay.json": {
+      "bytes": 30776,
+      "sha256": "c3d0b231e885c865133f4471f167e23426ddc78e406309a82065bc3331e93240"
+    },
+    "logs/rustsec-benchmarks.exit": {
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "logs/rustsec-benchmarks.json": {
+      "bytes": 314,
+      "sha256": "7cf73b096462db652d3b14ec3668b3436d715ac321876746bfa4fde18c76cb9e"
+    },
+    "logs/rustsec-benchmarks.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "logs/rustsec-final-benchmarks.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "logs/rustsec-final-benchmarks.stdout.log": {
+      "bytes": 314,
+      "sha256": "7cf73b096462db652d3b14ec3668b3436d715ac321876746bfa4fde18c76cb9e"
+    },
+    "logs/rustsec-final-workspace.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "logs/rustsec-final-workspace.stdout.log": {
+      "bytes": 314,
+      "sha256": "3688b08ad38deb6dc6618762619e30c041377ec3864ce4e383f71ac4a283c3ec"
+    },
+    "logs/rustsec-upstream.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "logs/rustsec-upstream.stdout.log": {
+      "bytes": 46,
+      "sha256": "c5689744d15da9b5978eec9d87c10dd5451b5869a1b9efeb55598f74c53c118d"
+    },
+    "logs/rustsec-workspace.exit": {
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "logs/rustsec-workspace.json": {
+      "bytes": 314,
+      "sha256": "3688b08ad38deb6dc6618762619e30c041377ec3864ce4e383f71ac4a283c3ec"
+    },
+    "logs/rustsec-workspace.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "logs/supply-process.log": {
+      "bytes": 32,
+      "sha256": "793ba88eaf02208eb39ec3db2138979af6dcd3de4f74380c655d5923e7111740"
+    },
+    "logs/supply.json": {
+      "bytes": 414575,
+      "sha256": "2f3577d3022e1be54110d49c5fdb42a3a4c4f296f99148b3ecc8632328351540"
+    },
+    "logs/tree-benchmarks-aarch64-apple-darwin.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "logs/tree-benchmarks-aarch64-apple-darwin.stdout.log": {
+      "bytes": 16187,
+      "sha256": "c2effc2c3dd6ef2502544939a240823cf8858c8463c31b2f403b0ca899e16b1c"
+    },
+    "logs/tree-benchmarks-x86_64-pc-windows-msvc.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "logs/tree-benchmarks-x86_64-pc-windows-msvc.stdout.log": {
+      "bytes": 16091,
+      "sha256": "710b28bbc1cb12f217fcac7b69c782b56447b4a12ce57443b104b8c81635a78a"
+    },
+    "logs/tree-benchmarks-x86_64-unknown-linux-gnu.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "logs/tree-benchmarks-x86_64-unknown-linux-gnu.stdout.log": {
+      "bytes": 16224,
+      "sha256": "13d5db4eb1e7a49e628bd2d420bc5180535f9d054b8d11326361adc7a900a96c"
+    },
+    "logs/tree-core-aarch64-apple-darwin.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "logs/tree-core-aarch64-apple-darwin.stdout.log": {
+      "bytes": 15309,
+      "sha256": "dd39504a5ff41b088788990757a1ffcdfe1789d0eca4592721b9213eddd11619"
+    },
+    "logs/tree-core-rustls-inverse.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "logs/tree-core-rustls-inverse.stdout.log": {
+      "bytes": 2369,
+      "sha256": "cf698c0f7957d56c518edb13a81e9bc11f2608dd68802cbcec51232712f77f91"
+    },
+    "logs/tree-core-x86_64-pc-windows-msvc.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "logs/tree-core-x86_64-pc-windows-msvc.stdout.log": {
+      "bytes": 15213,
+      "sha256": "82a16a333d0894e44ad2db841f171474bde673b9e3f19ca9c6967296a4678b98"
+    },
+    "logs/tree-core-x86_64-unknown-linux-gnu.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "logs/tree-core-x86_64-unknown-linux-gnu.stdout.log": {
+      "bytes": 15346,
+      "sha256": "294053656fa549acdb95cca5cee528a769692fba96bb44c8f1c8de2ccd3d50be"
+    },
+    "logs/tree-runtime-aarch64-apple-darwin.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "logs/tree-runtime-aarch64-apple-darwin.stdout.log": {
+      "bytes": 5336,
+      "sha256": "10882a19bf9a63946995a9749cb6449df298b8e5a42ed14ddc802fabd6dfdacd"
+    },
+    "logs/tree-runtime-x86_64-pc-windows-msvc.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "logs/tree-runtime-x86_64-pc-windows-msvc.stdout.log": {
+      "bytes": 5228,
+      "sha256": "d717e4771d29b59eae21f9a320f2c78744611ab5dc23e2d583de69e8a2a86d56"
+    },
+    "logs/tree-runtime-x86_64-unknown-linux-gnu.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "logs/tree-runtime-x86_64-unknown-linux-gnu.stdout.log": {
+      "bytes": 5351,
+      "sha256": "6852b7fd0324770452b94d46ef0ab5d317a9e68bfd18651b3d0bbbfe2d367605"
+    },
+    "logs/tree-workspace-aarch64-apple-darwin.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "logs/tree-workspace-aarch64-apple-darwin.stdout.log": {
+      "bytes": 18011,
+      "sha256": "b3d0a20d817e74aecb26e1d7259b1a7cd00a23a0ecaf82d3be2ad5e7a5839939"
+    },
+    "logs/tree-workspace-x86_64-pc-windows-msvc.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "logs/tree-workspace-x86_64-pc-windows-msvc.stdout.log": {
+      "bytes": 17911,
+      "sha256": "a4d274167742ec06f93368e6326d22d0cfd66b9eb235f55f82b36ce9f826b9d5"
+    },
+    "logs/tree-workspace-x86_64-unknown-linux-gnu.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "logs/tree-workspace-x86_64-unknown-linux-gnu.stdout.log": {
+      "bytes": 18048,
+      "sha256": "84bc9e00e73671b735ea55d4d6d7ae18a135d41923476cff84beb287c38a5136"
+    },
+    "logs/verify-native-31-on-31.exit": {
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "logs/verify-native-31-on-31.json": {
+      "bytes": 5253,
+      "sha256": "a206d8b2b9da119f08024c9711342d24857fe1128496d91b9b550c3a80c4bbff"
+    },
+    "logs/verify-native-31-on-31.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "logs/verify-native-31-on-31.stdout.bin": {
+      "bytes": 4484,
+      "sha256": "ae3e201bc9642f04e7e0ae8cca3d24f84d22a22fbe8d414d0e69bc5b04baaf5e"
+    },
+    "logs/verify-native-31-on-32.exit": {
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "logs/verify-native-31-on-32.json": {
+      "bytes": 1644,
+      "sha256": "1d24fe2cc38ae0a667b0900675ef8f7cd134232fcadfcd0caa1e0318093de854"
+    },
+    "logs/verify-native-31-on-32.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "logs/verify-native-31-on-32.stdout.bin": {
+      "bytes": 862,
+      "sha256": "83faaccdbf297cbb81fdd06a6b08b02a67e0383e846bdca509302b07d7d85ed3"
+    },
+    "logs/verify-native-32-on-31.exit": {
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "logs/verify-native-32-on-31.json": {
+      "bytes": 1658,
+      "sha256": "64c29717a8f5932eaca290b8102fec6031534a26744da369e0ac1835f8c96162"
+    },
+    "logs/verify-native-32-on-31.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "logs/verify-native-32-on-31.stdout.bin": {
+      "bytes": 851,
+      "sha256": "c7f7599e121aa2c329d4816ee3fe172ad2e39f432fd5112d961c4fb19c06bc91"
+    },
+    "logs/verify-native-32-on-32.exit": {
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    "logs/verify-native-32-on-32.json": {
+      "bytes": 5338,
+      "sha256": "886b955abbe074ab739ec43211672912b47a81a9a4ad2c3918549597c6721c0f"
+    },
+    "logs/verify-native-32-on-32.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "logs/verify-native-32-on-32.stdout.bin": {
+      "bytes": 4544,
+      "sha256": "81f3738dda4a3fc009abb4690096be82a1c64d6591e9e99315c282300276f669"
+    },
+    "logs/worktree-head-delta.log": {
+      "bytes": 71,
+      "sha256": "c5505045b35d20d82f9a312ee132e1bb5b12d393d0fb870f510b2db93ab2e41d"
+    },
+    "logs/worktree-head-linker.diff": {
+      "bytes": 1077,
+      "sha256": "f1c61edc299db978893e62a229fc50953ed51ccbda3c3ac84a836dd832bbd8e9"
+    },
+    "logs/worktree-tracked-status.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "probes/c_abi.c": {
+      "bytes": 9620,
+      "sha256": "f36fcb0d7e9e85ad932aabd291cdf75af87776aa2ed9d7cc75e9a16344202854"
+    },
+    "probes/coff_hmac.py": {
+      "bytes": 1527,
+      "sha256": "6c37e209a1f9f326e3c900e3eaae664fbfb98a5eb4223e97252a55b0d60957fc"
+    },
+    "probes/dynamic.py": {
+      "bytes": 5925,
+      "sha256": "2f27e4db8357f00b4ce180052d395662c6217dc5bd747e764c44d9749356b56c"
+    },
+    "probes/identity.py": {
+      "bytes": 7855,
+      "sha256": "d814da91bb90df319ef6a4d08e6fed709812b43dbc1ca90c9f0bc7747e26107e"
+    },
+    "probes/kernel.rs": {
+      "bytes": 14441,
+      "sha256": "c193c5e8197f02e9aaf60446ec73186fcd8d87455412e46eb0e175147158657f"
+    },
+    "probes/native_verify.py": {
+      "bytes": 3098,
+      "sha256": "414a8feb46a1509f3702084d8b66d645687d8f7b157fe52b49d2bda44918272f"
+    },
+    "probes/replay.py": {
+      "bytes": 6471,
+      "sha256": "037eb4555cfcaae3e8b704562094b77d99f4501094444985c499275e436cdcfa"
+    },
+    "probes/replay_snapshot.py": {
+      "bytes": 3433,
+      "sha256": "eda4d1ce907cd8147b816b0e6a8827038589b719bfcd67424f2ca8db481272b5"
+    },
+    "probes/supply.py": {
+      "bytes": 9459,
+      "sha256": "9aeb5c107fa69bb0744d2ed0308e193c7e8b04e4544380fc2efb5be4ab1d8930"
+    }
+  }
+}
