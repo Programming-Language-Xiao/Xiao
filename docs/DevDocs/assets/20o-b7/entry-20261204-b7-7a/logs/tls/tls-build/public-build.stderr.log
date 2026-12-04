@@ -1,0 +1,12 @@
+error[E0599]: no method named `with_str` found for enum `RuntimeValue` in the current scope
+  --> D:\project\Xiao\Xiao\docs\DevDocs\assets\20o-b7\entry-20261204-b7-7a/probes/tls-public.rs:79:18
+   |
+79 |         if state.with_str(|name| name == "open").expect("读取状态") {
+   |                  ^^^^^^^^ method not found in `RuntimeValue`
+   |
+note: the method `with_str` exists on the type `StringHandle`
+  --> crates\xiao-runtime\src\value\mod.rs:266:4
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0599`.

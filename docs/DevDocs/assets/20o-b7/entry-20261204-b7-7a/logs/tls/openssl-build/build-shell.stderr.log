@@ -1,0 +1,86 @@
+DEBUG: all keys: APPLINKDIR, BINDIR, CMAKECONFIGDIR, COMMENT, INCLUDEDIR, LDLIBS, LIBDIR, MODULESDIR, PKGCONFIGDIR, PREFIX, VERSION, libdir
+DEBUG: LIBDIR = , libdir =  => LIBDIR = 
+DEBUG: PREFIX = . => PREFIX = /d/project/Xiao/Xiao/target/b7-7a/openssl-build/openssl-4.0.4
+DEBUG: libdir =  => libdir = /d/project/Xiao/Xiao/target/b7-7a/openssl-build/openssl-4.0.4
+DEBUG: BINDIR = apps => BINDIR = /d/project/Xiao/Xiao/target/b7-7a/openssl-build/openssl-4.0.4/apps, BINDIR_REL_PREFIX = apps
+DEBUG: LIBDIR =  => LIBDIR = /d/project/Xiao/Xiao/target/b7-7a/openssl-build/openssl-4.0.4, LIBDIR_REL_PREFIX = 
+DEBUG: INCLUDEDIR = [ include, ./include ] => INCLUDEDIR = [ /d/project/Xiao/Xiao/target/b7-7a/openssl-build/openssl-4.0.4/include, /d/project/Xiao/Xiao/target/b7-7a/openssl-build/openssl-4.0.4/include ], INCLUDEDIR_REL_PREFIX = [ include, ./include ]
+DEBUG: APPLINKDIR = ./ms => APPLINKDIR = /d/project/Xiao/Xiao/target/b7-7a/openssl-build/openssl-4.0.4/ms, APPLINKDIR_REL_PREFIX = ./ms
+DEBUG: MODULESDIR = providers => MODULESDIR = /d/project/Xiao/Xiao/target/b7-7a/openssl-build/openssl-4.0.4/providers, MODULESDIR_REL_LIBDIR = providers
+DEBUG: PKGCONFIGDIR =  => PKGCONFIGDIR = /d/project/Xiao/Xiao/target/b7-7a/openssl-build/openssl-4.0.4, PKGCONFIGDIR_REL_LIBDIR = 
+DEBUG: CMAKECONFIGDIR =  => CMAKECONFIGDIR = /d/project/Xiao/Xiao/target/b7-7a/openssl-build/openssl-4.0.4, CMAKECONFIGDIR_REL_LIBDIR = 
+DEBUG: all keys: APPLINKDIR, BINDIR, CMAKECONFIGDIR, COMMENT, INCLUDEDIR, LDLIBS, LIBDIR, MODULESDIR, PKGCONFIGDIR, PREFIX, VERSION, libdir
+DEBUG: LIBDIR = lib64, libdir = /usr/local/lib64 => LIBDIR = lib64
+No value given for COMMENT
+DEBUG: PREFIX = /usr/local => PREFIX = /usr/local
+DEBUG: libdir = /usr/local/lib64 => libdir = /usr/local/lib64
+DEBUG: BINDIR = bin => BINDIR = /usr/local/bin, BINDIR_REL_PREFIX = bin
+DEBUG: LIBDIR = lib64 => LIBDIR = /usr/local/lib64, LIBDIR_REL_PREFIX = lib64
+DEBUG: INCLUDEDIR = include => INCLUDEDIR = /usr/local/include, INCLUDEDIR_REL_PREFIX = include
+DEBUG: APPLINKDIR = include/openssl => APPLINKDIR = /usr/local/include/openssl, APPLINKDIR_REL_PREFIX = include/openssl
+DEBUG: MODULESDIR = /usr/local/lib64/ossl-modules => MODULESDIR = /usr/local/lib64/ossl-modules, MODULESDIR_REL_LIBDIR = ossl-modules
+DEBUG: PKGCONFIGDIR = /usr/local/lib64/pkgconfig => PKGCONFIGDIR = /usr/local/lib64/pkgconfig, PKGCONFIGDIR_REL_LIBDIR = pkgconfig
+DEBUG: CMAKECONFIGDIR = /usr/local/lib64/cmake/OpenSSL => CMAKECONFIGDIR = /usr/local/lib64/cmake/OpenSSL, CMAKECONFIGDIR_REL_LIBDIR = cmake/OpenSSL
+Use of uninitialized value in concatenation (.) or string at util/mkinstallvars.pl line 137.
+apps/lib/s_socket.c: In function 'init_client':
+apps/lib/s_socket.c:141:25: warning: overflow in conversion from 'long long unsigned int' to 'int' changes value from '18446744073709551615' to '-1' [-Woverflow]
+  141 |                 *sock = INVALID_SOCKET;
+      |                         ^~~~~~~~~~~~~~
+apps/lib/s_socket.c:172:21: warning: overflow in conversion from 'long long unsigned int' to 'int' changes value from '18446744073709551615' to '-1' [-Woverflow]
+  172 |             *sock = INVALID_SOCKET;
+      |                     ^~~~~~~~~~~~~~
+apps/lib/s_socket.c:181:25: warning: overflow in conversion from 'long long unsigned int' to 'int' changes value from '18446744073709551615' to '-1' [-Woverflow]
+  181 |                 *sock = INVALID_SOCKET;
+      |                         ^~~~~~~~~~~~~~
+apps/lib/s_socket.c: In function 'do_server':
+apps/lib/s_socket.c:468:21: warning: overflow in conversion from 'long long unsigned int' to 'int' changes value from '18446744073709551615' to '-1' [-Woverflow]
+  468 |             asock = INVALID_SOCKET;
+      |                     ^~~~~~~~~~~~~~
+crypto/bio/bio_sock.c: In function 'BIO_get_accept_socket':
+crypto/bio/bio_sock.c:256:13: warning: overflow in conversion from 'long long unsigned int' to 'int' changes value from '18446744073709551615' to '-1' [-Woverflow]
+  256 |     int s = INVALID_SOCKET;
+      |             ^~~~~~~~~~~~~~
+crypto/bio/bio_sock.c:261:16: warning: overflow in conversion from 'long long unsigned int' to 'int' changes value from '18446744073709551615' to '-1' [-Woverflow]
+  261 |         return INVALID_SOCKET;
+      |                ^~~~~~~~~~~~~~
+crypto/bio/bio_sock.c:272:13: warning: overflow in conversion from 'long long unsigned int' to 'int' changes value from '18446744073709551615' to '-1' [-Woverflow]
+  272 |         s = INVALID_SOCKET;
+      |             ^~~~~~~~~~~~~~
+crypto/bio/bio_sock.c:279:13: warning: overflow in conversion from 'long long unsigned int' to 'int' changes value from '18446744073709551615' to '-1' [-Woverflow]
+  279 |         s = INVALID_SOCKET;
+      |             ^~~~~~~~~~~~~~
+crypto/bio/bio_sock2.c: In function 'BIO_socket':
+crypto/bio/bio_sock2.c:47:16: warning: overflow in conversion from 'long long unsigned int' to 'int' changes value from '18446744073709551615' to '-1' [-Woverflow]
+   47 |         return INVALID_SOCKET;
+      |                ^~~~~~~~~~~~~~
+crypto/bio/bio_sock2.c:54:16: warning: overflow in conversion from 'long long unsigned int' to 'int' changes value from '18446744073709551615' to '-1' [-Woverflow]
+   54 |         return INVALID_SOCKET;
+      |                ^~~~~~~~~~~~~~
+crypto/bio/bio_sock2.c: In function 'BIO_accept_ex':
+crypto/bio/bio_sock2.c:434:16: warning: overflow in conversion from 'long long unsigned int' to 'int' changes value from '18446744073709551615' to '-1' [-Woverflow]
+  434 |         return INVALID_SOCKET;
+      |                ^~~~~~~~~~~~~~
+crypto/bio/bio_sock2.c:439:16: warning: overflow in conversion from 'long long unsigned int' to 'int' changes value from '18446744073709551615' to '-1' [-Woverflow]
+  439 |         return INVALID_SOCKET;
+      |                ^~~~~~~~~~~~~~
+Number found where operator expected (Missing operator before "144"?) at (eval 5321) line 1, near "$-144"
+crypto/x509/x509_def.c: In function 'get_windows_default_path':
+crypto/x509/x509_def.c:35:13: warning: assignment discards 'const' qualifier from pointer target type [-Wdiscarded-qualifiers]
+   35 |     ossldir = ossl_get_openssldir();
+      |             ^
+ssl/quic/quic_reactor.c: In function 'poll_descriptor_to_fd':
+ssl/quic/quic_reactor.c:407:15: warning: overflow in conversion from 'long long unsigned int' to 'int' changes value from '18446744073709551615' to '-1' [-Woverflow]
+  407 |         *fd = INVALID_SOCKET;
+      |               ^~~~~~~~~~~~~~
+ssl/rio/rio_notifier.c: In function 'create_socket':
+ssl/rio/rio_notifier.c:97:16: warning: overflow in conversion from 'long long unsigned int' to 'int' changes value from '18446744073709551615' to '-1' [-Woverflow]
+   97 |         return INVALID_SOCKET;
+      |                ^~~~~~~~~~~~~~
+ssl/rio/rio_notifier.c:105:16: warning: overflow in conversion from 'long long unsigned int' to 'int' changes value from '18446744073709551615' to '-1' [-Woverflow]
+  105 |         return INVALID_SOCKET;
+      |                ^~~~~~~~~~~~~~
+ssl/rio/rio_notifier.c: At top level:
+ssl/rio/rio_notifier.c:19:12: warning: 'set_cloexec' defined but not used [-Wunused-function]
+   19 | static int set_cloexec(int fd)
+      |            ^~~~~~~~~~~
+providers/legacy.def:4: Warning: path components stripped from LIBRARY, 'providers/legacy'

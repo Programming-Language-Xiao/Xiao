@@ -1,0 +1,1123 @@
+{
+  "schema": 1,
+  "batch": "B7-7A",
+  "captured_at": "2026-12-04T16:45:18.395885+08:00",
+  "product_candidate": {
+    "commit": "8ca9d1959d89d111e6a3ca9767483a819bf65fa9",
+    "tree": "6db634f591a157f47707b2f92cad4c8f57dffb57"
+  },
+  "worktree": {
+    "head": "f326f7cb16b8bf71b4d2f6552701f4eae4c4b973",
+    "tree": "e0fe74595a0702d17d4eb68f2a1dc1fe96836df1",
+    "post_candidate_commits": [
+      "f326f7cb test: 放宽 B3 并发载体驱动时限",
+      "b0d9d3c6 docs: B7 独立安全复审与差异裁定"
+    ]
+  },
+  "inputs": [
+    {
+      "path": "docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/freeze.json",
+      "bytes": 68018,
+      "sha256": "71c234c27dfe2fab356c4d63cbea85cb1e693d05f1f41e15a831e4ee66b4d276"
+    },
+    {
+      "path": "core/rust/Cargo.lock",
+      "bytes": 22052,
+      "sha256": "bcd99652cad35fd81f02fcab219e4f5268155306a7041421a1d2a5bb0279f625"
+    },
+    {
+      "path": "tests/benchmarks/Cargo.lock",
+      "bytes": 21656,
+      "sha256": "3dae0024138d33444017d08c42ce40380c66f064e0cc6321ae28206b91346d6c"
+    },
+    {
+      "path": "tools/gates/b7-tutorials.py",
+      "bytes": 3274,
+      "sha256": "15d60a4d3fb08a316ee9ee2c63623db0a96dad8f147b692974edfa324ff90b57"
+    },
+    {
+      "path": "tools/gates/b7-performance.py",
+      "bytes": 17682,
+      "sha256": "ba0c9d84072084a8e82eab2ff00c33e848b41f28afe4784338bed742aaeb9726"
+    },
+    {
+      "path": ".github/workflows/maintenance-regression.yml",
+      "bytes": 58788,
+      "sha256": "bd40c214366b218d7ce32e28f830ef18f47f0abfe2013248ec91b729724b633b"
+    }
+  ],
+  "pr_checks": {
+    "actionlint": {
+      "exit": 0,
+      "logs": [
+        {
+          "path": "logs/pr/actionlint.stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "logs/pr/actionlint.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "logs/pr/actionlint.exit",
+          "bytes": 3,
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        }
+      ]
+    },
+    "git-diff-check": {
+      "exit": 0,
+      "logs": [
+        {
+          "path": "logs/pr/git-diff-check.stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "logs/pr/git-diff-check.stderr.log",
+          "bytes": 293,
+          "sha256": "6fa75e944bb3601284c59079b0ecc0a948937a8b7165c75bb1fbd24c2ee7f2fa"
+        },
+        {
+          "path": "logs/pr/git-diff-check.exit",
+          "bytes": 3,
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        }
+      ]
+    },
+    "rustfmt": {
+      "exit": 0,
+      "logs": [
+        {
+          "path": "logs/pr/rustfmt.stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "logs/pr/rustfmt.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "logs/pr/rustfmt.exit",
+          "bytes": 3,
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        }
+      ]
+    },
+    "frozen-scope": {
+      "exit": 0,
+      "logs": [
+        {
+          "path": "logs/pr/frozen-scope.stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "logs/pr/frozen-scope.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "logs/pr/frozen-scope.exit",
+          "bytes": 3,
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        }
+      ]
+    },
+    "path-filters": {
+      "exit": 0,
+      "logs": [
+        {
+          "path": "logs/pr/path-filters.stdout.log",
+          "bytes": 950,
+          "sha256": "faa98fcef614e753364b148bc1ecbcdecd14e720f625129c2aab4c4222d1a594"
+        },
+        {
+          "path": "logs/pr/path-filters.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "logs/pr/path-filters.exit",
+          "bytes": 3,
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        }
+      ]
+    },
+    "b3-self-test": {
+      "exit": 0,
+      "logs": [
+        {
+          "path": "logs/pr/b3-self-test.stdout.log",
+          "bytes": 80,
+          "sha256": "b3417b26a6f49e4ca5e5fbf2f39d1abd38217d60d3bbaf7c7f1aec328f96f61c"
+        },
+        {
+          "path": "logs/pr/b3-self-test.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "logs/pr/b3-self-test.exit",
+          "bytes": 3,
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        }
+      ]
+    },
+    "b6-self-test": {
+      "exit": 0,
+      "logs": [
+        {
+          "path": "logs/pr/b6-self-test.stdout.log",
+          "bytes": 123,
+          "sha256": "66fc4092dca9bcf2dfd7af7b8554f7756d75e93a14a94ecc984e5e9723049bec"
+        },
+        {
+          "path": "logs/pr/b6-self-test.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "logs/pr/b6-self-test.exit",
+          "bytes": 3,
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        }
+      ]
+    }
+  },
+  "platforms": {
+    "windows": {
+      "target": "x86_64-pc-windows-msvc",
+      "published_ci": "not_run",
+      "tutorials": {
+        "status": "passed",
+        "exit": 0,
+        "entries": {
+          "hash-vm": "passed",
+          "hash-native": "passed",
+          "hmac-vm": "passed",
+          "hmac-native": "passed",
+          "csprng-vm": "passed",
+          "csprng-native": "passed",
+          "aead-vm": "passed",
+          "aead-native": "passed",
+          "tls-vm": "passed",
+          "tls-native": "passed"
+        },
+        "verified_executions": {
+          "vm": 10,
+          "native": 20
+        },
+        "runtime": {
+          "path": "D:\\project\\Xiao\\Xiao\\core\\rust\\target\\release\\xiao_runtime.lib",
+          "bytes": 44580890,
+          "sha256": "c82ac3631f8869a21c5e3163068d35078034470f433e52a959a393b5e439b6b7"
+        },
+        "report": "tutorials/tutorials.json",
+        "archive": {
+          "path": "logs/windows-tutorials.zip",
+          "bytes": 91681,
+          "sha256": "fbd098a8672db7ac11422e8bf097b5d3a0915ef987fa2e81f6044be931769ed9",
+          "files": 189
+        }
+      },
+      "performance": {
+        "status": "passed",
+        "exit": 0,
+        "report": "samples/performance.json",
+        "modules": {
+          "aead": {
+            "batches_run": 45,
+            "batches_passed": 45,
+            "max_rss_increment_bytes": 23015424,
+            "max_host_call_upper_bound_ns": 4147600,
+            "max_entropy_bearing_call_upper_bound_ns": 2400700,
+            "max_adjacent_ratio": 2.017245185744892,
+            "failures": []
+          },
+          "csprng": {
+            "batches_run": 45,
+            "batches_passed": 45,
+            "max_rss_increment_bytes": 9871360,
+            "max_host_call_upper_bound_ns": 989000,
+            "max_entropy_bearing_call_upper_bound_ns": 989000,
+            "max_adjacent_ratio": 1.883004444177526,
+            "failures": []
+          },
+          "hash": {
+            "batches_run": 45,
+            "batches_passed": 45,
+            "max_rss_increment_bytes": 10248192,
+            "max_host_call_upper_bound_ns": 964500,
+            "max_entropy_bearing_call_upper_bound_ns": 0,
+            "max_adjacent_ratio": 1.9804360618675416,
+            "failures": []
+          },
+          "hmac": {
+            "batches_run": 45,
+            "batches_passed": 45,
+            "max_rss_increment_bytes": 9777152,
+            "max_host_call_upper_bound_ns": 800100,
+            "max_entropy_bearing_call_upper_bound_ns": 733300,
+            "max_adjacent_ratio": 1.9666500779757186,
+            "failures": []
+          },
+          "tls": {
+            "batches_run": 45,
+            "batches_passed": 45,
+            "max_rss_increment_bytes": 10047488,
+            "max_host_call_upper_bound_ns": 1341800,
+            "max_entropy_bearing_call_upper_bound_ns": 1341800,
+            "max_adjacent_ratio": 2.3253000947491396,
+            "failures": []
+          }
+        },
+        "archive": {
+          "path": "logs/windows-performance.zip",
+          "bytes": 429476,
+          "sha256": "d043b2e81d2f8d2c2af57bea487e0e480282833ede092c446f3c9361774fbf63",
+          "files": 796
+        },
+        "source_base": "f326f7cb16b8bf71b4d2f6552701f4eae4c4b973",
+        "sample_workers_and_vm_runtime": [
+          {
+            "bytes": 14620672,
+            "path": "b3_module_performance.exe",
+            "sha256": "4124c913147ab53c92a93c38ec3745371d3768771e1d68d460f07e0d5ce50485"
+          },
+          {
+            "bytes": 15044430,
+            "path": "libxiao_runtime-c6031f4122b8ff3c.rlib",
+            "sha256": "dfefabe61a7460d081ef186ede0c635b53fc316b619303f5a5af6f29a45ccb95"
+          },
+          {
+            "bytes": 6187,
+            "path": "worker.o",
+            "sha256": "89b90fd24f92ac29b76f060805b9bf846cd908a3dabf1574efd14c98e85b5746"
+          }
+        ],
+        "native_runtime": {
+          "bytes": 44580890,
+          "path": "D:\\project\\Xiao\\Xiao\\core\\rust\\target\\release\\xiao_runtime.lib",
+          "sha256": "c82ac3631f8869a21c5e3163068d35078034470f433e52a959a393b5e439b6b7"
+        },
+        "batch_count": 225,
+        "batches_passed": 225,
+        "failed_checks": {},
+        "window_range_ms": [
+          75.0,
+          78.9638
+        ],
+        "max_batch_seconds": {
+          "vm": 0.4636329,
+          "native-o0": 0.5608077,
+          "native-o3": 0.6121932
+        }
+      },
+      "performance_first": {
+        "status": "passed",
+        "exit": 0,
+        "report": "samples/performance.json",
+        "modules": {
+          "aead": {
+            "batches_run": 45,
+            "batches_passed": 45,
+            "max_rss_increment_bytes": 23015424,
+            "max_host_call_upper_bound_ns": 4130700,
+            "max_entropy_bearing_call_upper_bound_ns": 1089500,
+            "max_adjacent_ratio": 2.0903151637562596,
+            "failures": []
+          },
+          "csprng": {
+            "batches_run": 45,
+            "batches_passed": 45,
+            "max_rss_increment_bytes": 9977856,
+            "max_host_call_upper_bound_ns": 3076400,
+            "max_entropy_bearing_call_upper_bound_ns": 3076400,
+            "max_adjacent_ratio": 1.8456324017606054,
+            "failures": []
+          },
+          "hash": {
+            "batches_run": 45,
+            "batches_passed": 45,
+            "max_rss_increment_bytes": 10055680,
+            "max_host_call_upper_bound_ns": 1070400,
+            "max_entropy_bearing_call_upper_bound_ns": 0,
+            "max_adjacent_ratio": 2.1900364963083456,
+            "failures": []
+          },
+          "hmac": {
+            "batches_run": 45,
+            "batches_passed": 45,
+            "max_rss_increment_bytes": 9650176,
+            "max_host_call_upper_bound_ns": 1451700,
+            "max_entropy_bearing_call_upper_bound_ns": 881600,
+            "max_adjacent_ratio": 2.0002817017442918,
+            "failures": []
+          },
+          "tls": {
+            "batches_run": 45,
+            "batches_passed": 45,
+            "max_rss_increment_bytes": 10063872,
+            "max_host_call_upper_bound_ns": 1787700,
+            "max_entropy_bearing_call_upper_bound_ns": 1787700,
+            "max_adjacent_ratio": 2.1040988220838126,
+            "failures": []
+          }
+        },
+        "archive": {
+          "path": "logs/windows-performance-first.zip",
+          "bytes": 380970,
+          "sha256": "54b96ee4e343ba233be03cffca5252b3dbd39e327fd2eebb0ee844950ba7c533",
+          "files": 795
+        },
+        "source_base": "b0d9d3c6cbcc13111620043a51bc6ece52f466a5",
+        "sample_workers_and_vm_runtime": [
+          {
+            "bytes": 14620672,
+            "path": "D:\\project\\Xiao\\Xiao\\core\\rust\\target\\x86_64-pc-windows-msvc\\release\\b3_module_performance.exe",
+            "sha256": "4124c913147ab53c92a93c38ec3745371d3768771e1d68d460f07e0d5ce50485"
+          },
+          {
+            "bytes": 15044430,
+            "path": "D:\\project\\Xiao\\Xiao\\core\\rust\\target\\x86_64-pc-windows-msvc\\release\\deps\\libxiao_runtime-c6031f4122b8ff3c.rlib",
+            "sha256": "dfefabe61a7460d081ef186ede0c635b53fc316b619303f5a5af6f29a45ccb95"
+          },
+          {
+            "bytes": 6187,
+            "path": "D:\\project\\Xiao\\Xiao\\target\\b7-7a\\performance-attempt-1\\samples\\worker.o",
+            "sha256": "8f6239e1e25c96e3da62c633a28d20eb9cd09c5079553edf4870751ab9b9f5e7"
+          }
+        ],
+        "native_runtime": {
+          "bytes": 44580890,
+          "path": "D:\\project\\Xiao\\Xiao\\core\\rust\\target\\release\\xiao_runtime.lib",
+          "sha256": "c82ac3631f8869a21c5e3163068d35078034470f433e52a959a393b5e439b6b7"
+        },
+        "batch_count": 225,
+        "batches_passed": 225,
+        "failed_checks": {},
+        "window_range_ms": [
+          75.0001,
+          78.688
+        ],
+        "max_batch_seconds": {
+          "vm": 0.4702358,
+          "native-o0": 0.5551867,
+          "native-o3": 0.588275499999
+        }
+      },
+      "interop_openssl": "passed",
+      "public_mozilla_chain": "passed"
+    },
+    "linux": {
+      "target": "x86_64-unknown-linux-gnu",
+      "environment": "WSL2 Ubuntu 26.04",
+      "published_ci": "not_run",
+      "tutorials": {
+        "status": "passed",
+        "exit": 0,
+        "entries": {
+          "hash-vm": "passed",
+          "hash-native": "passed",
+          "hmac-vm": "passed",
+          "hmac-native": "passed",
+          "csprng-vm": "passed",
+          "csprng-native": "passed",
+          "aead-vm": "passed",
+          "aead-native": "passed",
+          "tls-vm": "passed",
+          "tls-native": "passed"
+        },
+        "verified_executions": {
+          "vm": 10,
+          "native": 20
+        },
+        "runtime": {
+          "path": "/home/xiaoczx/.cache/xiao-b7-7a/linux-target/release/libxiao_runtime.a",
+          "bytes": 52473186,
+          "sha256": "8b939c99c8f74ba361d56f2e8c8b3ec57918611b1a12b6b95c0d018d35b0ff10"
+        },
+        "report": "tutorials/tutorials.json",
+        "archive": {
+          "path": "logs/linux-wsl-tutorials.zip",
+          "bytes": 92039,
+          "sha256": "fef0270b31bd5e4a424782a5e38c2379f639e405f2c7b071de6222eb55a4a8a6",
+          "files": 191
+        }
+      },
+      "performance": {
+        "status": "passed",
+        "exit": 0,
+        "report": "performance/performance.json",
+        "modules": {
+          "aead": {
+            "batches_run": 45,
+            "batches_passed": 45,
+            "max_rss_increment_bytes": 27770880,
+            "max_host_call_upper_bound_ns": 7647601,
+            "max_entropy_bearing_call_upper_bound_ns": 5262338,
+            "max_adjacent_ratio": 2.1995849145085207,
+            "failures": []
+          },
+          "csprng": {
+            "batches_run": 45,
+            "batches_passed": 45,
+            "max_rss_increment_bytes": 4677632,
+            "max_host_call_upper_bound_ns": 4716255,
+            "max_entropy_bearing_call_upper_bound_ns": 4716255,
+            "max_adjacent_ratio": 2.058959732603005,
+            "failures": []
+          },
+          "hash": {
+            "batches_run": 45,
+            "batches_passed": 45,
+            "max_rss_increment_bytes": 6971392,
+            "max_host_call_upper_bound_ns": 8484190,
+            "max_entropy_bearing_call_upper_bound_ns": 0,
+            "max_adjacent_ratio": 2.052008016741719,
+            "failures": []
+          },
+          "hmac": {
+            "batches_run": 45,
+            "batches_passed": 45,
+            "max_rss_increment_bytes": 6979584,
+            "max_host_call_upper_bound_ns": 4678058,
+            "max_entropy_bearing_call_upper_bound_ns": 4678058,
+            "max_adjacent_ratio": 2.0609633337096045,
+            "failures": []
+          },
+          "tls": {
+            "batches_run": 45,
+            "batches_passed": 45,
+            "max_rss_increment_bytes": 4661248,
+            "max_host_call_upper_bound_ns": 21865507,
+            "max_entropy_bearing_call_upper_bound_ns": 21865507,
+            "max_adjacent_ratio": 2.5559101984104573,
+            "failures": []
+          }
+        },
+        "archive": {
+          "path": "logs/linux-wsl-performance.zip",
+          "bytes": 446814,
+          "sha256": "dd9e22e06e997cb065d35cc655cb02e4c8cc6db6f1f9f47b819dfd0676e2e609",
+          "files": 801
+        },
+        "source_base": "f326f7cb16b8bf71b4d2f6552701f4eae4c4b973",
+        "sample_workers_and_vm_runtime": [
+          {
+            "bytes": 17081128,
+            "path": "b3_module_performance",
+            "sha256": "83cceccc82546481f2023d7ec3b503deef5cd2e8d1b05366d9ae9b71de1b3c2a"
+          },
+          {
+            "bytes": 13156088,
+            "path": "libxiao_runtime-c310fd9cee839938.rlib",
+            "sha256": "35ac1c2f3dbed72d022c3ba19c48acedd47a64171dde1820323a1b1ab9744ac7"
+          },
+          {
+            "bytes": 5240,
+            "path": "worker.o",
+            "sha256": "912bb2a817b48471a51263c222699d416a7708b9786eb1ce61e4ef3e1da5721d"
+          }
+        ],
+        "native_runtime": {
+          "bytes": 52473186,
+          "path": "/home/xiaoczx/.cache/xiao-b7-7a/linux-target/release/libxiao_runtime.a",
+          "sha256": "8b939c99c8f74ba361d56f2e8c8b3ec57918611b1a12b6b95c0d018d35b0ff10"
+        },
+        "batch_count": 225,
+        "batches_passed": 225,
+        "failed_checks": {},
+        "window_range_ms": [
+          75.000364,
+          79.584579
+        ],
+        "max_batch_seconds": {
+          "vm": 0.396882291,
+          "native-o0": 0.418108367,
+          "native-o3": 0.387150341
+        }
+      },
+      "first_attempt": {
+        "exit": 127,
+        "reason": "非登录 bash 的 PATH 缺 Cargo，补路径后重试",
+        "logs": {
+          "runtime.exit": {
+            "path": "logs/linux-wsl-first/runtime.exit",
+            "bytes": 4,
+            "sha256": "743c7850cccfba5e53a9002663ec1ddd1079315a98bdbfdde10e6044f56abefe"
+          },
+          "runtime.stdout.log": {
+            "path": "logs/linux-wsl-first/runtime.stdout.log",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "runtime.stderr.log": {
+            "path": "logs/linux-wsl-first/runtime.stderr.log",
+            "bytes": 86,
+            "sha256": "632ae3a45e57dd63f21087be77745f70099cffc42ccb4b60ff02ce47733a5492"
+          },
+          "uname.log": {
+            "path": "logs/linux-wsl-first/uname.log",
+            "bytes": 117,
+            "sha256": "be745b8c469d7b404ed3a7095e618080b983965a2937d2e0e097b432d1a060d6"
+          },
+          "os-release.log": {
+            "path": "logs/linux-wsl-first/os-release.log",
+            "bytes": 402,
+            "sha256": "fb8b42d368e509d8b012d009dd626d0a1f860cccc105e8806da5c2ab9e59a237"
+          }
+        }
+      },
+      "interop_openssl": "not_run",
+      "public_mozilla_chain": "not_run"
+    },
+    "macos": {
+      "target": "aarch64-apple-darwin",
+      "published_ci": "not_run",
+      "tutorials": "not_run",
+      "performance": "not_run",
+      "interop_openssl": "not_run",
+      "public_mozilla_chain": "not_run",
+      "reason": "本机没有 macOS ARM64 执行环境"
+    }
+  },
+  "measurement_scope": {
+    "increase": "OS RSS high-water mark minus pre-workload current RSS",
+    "host": "Wall time of one complete intrinsic call as an upper bound, including checkpoints",
+    "entropy": "Entropy-bearing call upper bound, overlapping host bound. OS wait not isolated.",
+    "transport_in_perf": "offline; no socket wait",
+    "tls_scaling": "1, 2, 4 accepted 4 KiB fragments held in one incomplete handshake record",
+    "uncovered": [
+      "128 MiB aggregate multi-request pressure",
+      "TLS worst-case certificate and queue stress",
+      "isolated kernel entropy wait and zero publication after interruption"
+    ]
+  },
+  "tls": {
+    "openssl_local": {
+      "status": "passed",
+      "address": "127.0.0.1:57757",
+      "openssl": {
+        "path": "D:\\project\\Xiao\\Xiao\\target\\b7-7a\\openssl-build\\openssl-4.0.4\\apps\\openssl.exe",
+        "sha256": "9e542fe373fbf5a9f6969042c1a119ec5fa582bf585cfcec346fecc05b33114a",
+        "bytes": 8878095
+      },
+      "client_test_binary": {
+        "path": "D:\\project\\Xiao\\Xiao\\target\\b7-7a\\tls-build\\build\\release\\deps\\xiao_runtime-e7a687c32371e1f2.exe",
+        "sha256": "897e4764f288fb785fb03290673525c1ef1f0c117647d3af1e2e1976a296f78e",
+        "bytes": 15054336
+      },
+      "argv": {
+        "client": [
+          "D:\\project\\Xiao\\Xiao\\target\\b7-7a\\tls-build\\build\\release\\deps\\xiao_runtime-e7a687c32371e1f2.exe",
+          "tls::tests::b7_7a_openssl_interop",
+          "--exact",
+          "--nocapture"
+        ],
+        "server": [
+          "D:\\project\\Xiao\\Xiao\\target\\b7-7a\\openssl-build\\openssl-4.0.4\\apps\\openssl.exe",
+          "s_server",
+          "-accept",
+          "127.0.0.1:57757",
+          "-tls1_3",
+          "-alpn",
+          "xiao-test/1.0",
+          "-cert",
+          "D:\\project\\Xiao\\Xiao\\docs\\DevDocs\\assets\\20o-b7\\entry-20261204-b7-5\\fixtures\\server.der",
+          "-certform",
+          "DER",
+          "-key",
+          "D:\\project\\Xiao\\Xiao\\docs\\DevDocs\\assets\\20o-b7\\entry-20261204-b7-5\\fixtures\\server-key.pk8",
+          "-keyform",
+          "DER",
+          "-no_ticket",
+          "-num_tickets",
+          "0",
+          "-rev",
+          "-brief",
+          "-naccept",
+          "1"
+        ]
+      },
+      "exit": {
+        "client": 0,
+        "server": 0
+      },
+      "test_root": {
+        "path": "D:\\project\\Xiao\\Xiao\\docs\\DevDocs\\assets\\20o-b7\\entry-20261204-b7-5\\fixtures\\root.der",
+        "sha256": "64006ad810aff3ca12c6018cff2c35e3622391b4c7095efc4282d76c8efe0fcc",
+        "bytes": 427
+      },
+      "test_leaf": {
+        "path": "D:\\project\\Xiao\\Xiao\\docs\\DevDocs\\assets\\20o-b7\\entry-20261204-b7-5\\fixtures\\server.der",
+        "sha256": "ad8e6ce5e899bac74c245dc01708dbfffebb5445d3e20c9f88293d54bba680d5",
+        "bytes": 452
+      },
+      "source": {
+        "path": "target/b7-7a/openssl-build/official.tar.gz",
+        "bytes": 55309766,
+        "sha256": "88224ea8adb1e1802465e2c9095decc7ab8b44b55b9bcf734745bfc2acfa4cd2"
+      },
+      "source_commit": "17b1bb350226597ba99c8670164dc63576f0d715",
+      "source_release": "https://github.com/openssl/openssl/releases/tag/openssl-4.0.4",
+      "protocol": "TLSv1.3",
+      "tested": [
+        "ALPN",
+        "application echo",
+        "bidirectional close_notify"
+      ],
+      "test_config": "isolated candidate snapshot, pre-existing B7-5 test CA, fixed UTC"
+    },
+    "mozilla_public": {
+      "started_unix_ns": "1796372233520131900",
+      "hostname": "www.mozilla.org",
+      "address": "[2a04:4e42:7b::787]:443",
+      "client": {
+        "path": "target\\b7-7a\\tls-build\\tls-public.exe",
+        "sha256": "d6feffe741892238727c4ce76d7af1c06be118eefa906930a8ab605497afa07b",
+        "bytes": 1949184
+      },
+      "argv": [
+        "D:\\project\\Xiao\\Xiao\\target\\b7-7a\\tls-build\\tls-public.exe",
+        "[2a04:4e42:7b::787]:443"
+      ],
+      "exit": 0,
+      "status": "passed",
+      "companion": {
+        "observed_unix_ns": "1796372234158255700",
+        "address": "[2a04:4e42:7b::787]:443",
+        "provider": "OpenSSL 3.0.15 3 Sep 2024",
+        "version": "TLSv1.3",
+        "alpn": "http/1.1",
+        "cipher": "TLS_AES_128_GCM_SHA256",
+        "served_chain": [
+          {
+            "sha256": "40be2aa7a5d985d9160112076df14fbfd42fffd1eca7c9920b6c2be06550dacd",
+            "der_bytes": 1277,
+            "subject": {
+              "commonName": "www.mozilla.org"
+            },
+            "issuer": {
+              "countryName": "US",
+              "organizationName": "Let's Encrypt",
+              "commonName": "YR1"
+            },
+            "not_before": "Oct 21 01:53:21 2026 GMT",
+            "not_after": "Jan 19 01:53:20 2027 GMT"
+          },
+          {
+            "sha256": "13949634d99cd6fd6aa80bc034fefacceb1969feef986586713ecdbb05758d3f",
+            "der_bytes": 1247,
+            "subject": {
+              "countryName": "US",
+              "organizationName": "Let's Encrypt",
+              "commonName": "YR1"
+            },
+            "issuer": {
+              "countryName": "US",
+              "organizationName": "ISRG",
+              "commonName": "Root YR"
+            },
+            "not_before": "Sep  3 00:00:00 2025 GMT",
+            "not_after": "Sep  2 23:59:59 2028 GMT"
+          },
+          {
+            "sha256": "072639d0b140d5bffae16ad9c3f6cc6086040621f51ee61a6d46a8915c07cf76",
+            "der_bytes": 1528,
+            "subject": {
+              "countryName": "US",
+              "organizationName": "ISRG",
+              "commonName": "Root YR"
+            },
+            "issuer": {
+              "countryName": "US",
+              "organizationName": "Internet Security Research Group",
+              "commonName": "ISRG Root X1"
+            },
+            "not_before": "May 13 00:00:00 2026 GMT",
+            "not_after": "Sep  2 23:59:59 2032 GMT"
+          }
+        ],
+        "verified_chain": [
+          {
+            "sha256": "40be2aa7a5d985d9160112076df14fbfd42fffd1eca7c9920b6c2be06550dacd",
+            "der_bytes": 1277,
+            "subject": {
+              "commonName": "www.mozilla.org"
+            },
+            "issuer": {
+              "countryName": "US",
+              "organizationName": "Let's Encrypt",
+              "commonName": "YR1"
+            },
+            "not_before": "Oct 21 01:53:21 2026 GMT",
+            "not_after": "Jan 19 01:53:20 2027 GMT"
+          },
+          {
+            "sha256": "13949634d99cd6fd6aa80bc034fefacceb1969feef986586713ecdbb05758d3f",
+            "der_bytes": 1247,
+            "subject": {
+              "countryName": "US",
+              "organizationName": "Let's Encrypt",
+              "commonName": "YR1"
+            },
+            "issuer": {
+              "countryName": "US",
+              "organizationName": "ISRG",
+              "commonName": "Root YR"
+            },
+            "not_before": "Sep  3 00:00:00 2025 GMT",
+            "not_after": "Sep  2 23:59:59 2028 GMT"
+          },
+          {
+            "sha256": "072639d0b140d5bffae16ad9c3f6cc6086040621f51ee61a6d46a8915c07cf76",
+            "der_bytes": 1528,
+            "subject": {
+              "countryName": "US",
+              "organizationName": "ISRG",
+              "commonName": "Root YR"
+            },
+            "issuer": {
+              "countryName": "US",
+              "organizationName": "Internet Security Research Group",
+              "commonName": "ISRG Root X1"
+            },
+            "not_before": "May 13 00:00:00 2026 GMT",
+            "not_after": "Sep  2 23:59:59 2032 GMT"
+          },
+          {
+            "sha256": "96bcec06264976f37460779acf28c5a7cfe8a3c0aae11a8ffcee05c0bddf08c6",
+            "der_bytes": 1391,
+            "subject": {
+              "countryName": "US",
+              "organizationName": "Internet Security Research Group",
+              "commonName": "ISRG Root X1"
+            },
+            "issuer": {
+              "countryName": "US",
+              "organizationName": "Internet Security Research Group",
+              "commonName": "ISRG Root X1"
+            },
+            "not_before": "Jun  4 11:04:38 2015 GMT",
+            "not_after": "Jun  4 11:04:38 2035 GMT"
+          }
+        ]
+      },
+      "runtime_rlib": {
+        "path": "target/b7-review-delta-8ca9d195/build/release/libxiao_runtime.rlib",
+        "bytes": 14927918,
+        "sha256": "8b5e3d3663f000b550f23076e43ecfcf71080edbdb1e9db3514f176c53334d15"
+      },
+      "runtime_build_log": {
+        "path": "target/b7-review-delta-8ca9d195/runtime-build.stdout.jsonl",
+        "bytes": 82805,
+        "sha256": "02976af86e0f90fad784074950cd36ce6b865ec2af12cff1d3345eedb5528aa8"
+      },
+      "root_package_source": {
+        "path": "C:\\Users\\xiaoc\\.cargo\\registry\\src\\index.crates.io-1949cf8c6b5b557f\\webpki-roots-1.0.12\\src\\lib.rs",
+        "bytes": 371284,
+        "sha256": "450571c348b121e61b516aaaaf3f3754354faabaf67f24b6bb3f18ca007b360b"
+      },
+      "matching_frozen_anchor": "96bcec06264976f37460779acf28c5a7cfe8a3c0aae11a8ffcee05c0bddf08c6",
+      "isolated_same_session_chain": {
+        "status": "passed",
+        "argv": [
+          "D:\\project\\Xiao\\Xiao\\target\\b7-7a\\tls-build\\build\\release\\deps\\xiao_runtime-e7a687c32371e1f2.exe",
+          "tls::tests::b7_7a_public_chain",
+          "--exact",
+          "--nocapture"
+        ],
+        "endpoint": "[2a04:4e42:7b::787]:443",
+        "peer_observed_der_digests": [
+          {
+            "position": 0,
+            "der_bytes": 1277,
+            "sha256": "40be2aa7a5d985d9160112076df14fbfd42fffd1eca7c9920b6c2be06550dacd"
+          },
+          {
+            "position": 1,
+            "der_bytes": 1247,
+            "sha256": "13949634d99cd6fd6aa80bc034fefacceb1969feef986586713ecdbb05758d3f"
+          },
+          {
+            "position": 2,
+            "der_bytes": 1528,
+            "sha256": "072639d0b140d5bffae16ad9c3f6cc6086040621f51ee61a6d46a8915c07cf76"
+          }
+        ],
+        "matches_companion_same_endpoint": true
+      }
+    },
+    "probes": [
+      {
+        "path": "probes/tls-openssl-test.rs",
+        "bytes": 5539,
+        "sha256": "b8eac58e28124fc99f2fb8ff875adc98c90471425a13cbbe79f7028aa3dfc961"
+      },
+      {
+        "path": "probes/tls-public.rs",
+        "bytes": 3942,
+        "sha256": "2394d48312a8adff9b7d801a87ad3fa82a85f97f17cee478aa6ab5ec3647d173"
+      },
+      {
+        "path": "probes/tls.py",
+        "bytes": 7075,
+        "sha256": "6dff45843f58226623a09787410e473138d612c8d3e053d196d1b53d67953caa"
+      }
+    ],
+    "failures_and_retries": {
+      "official_asset_direct": "curl 56，连接重置，GitHub Release API 下载成功",
+      "openssl_make_bootstrap": [
+        "归档外启动 MSYS make 未解析可执行文件，退出 127",
+        "直启 make 后 /bin/sh 未解析，退出 2",
+        "为该命令传入 MSYS sh 绝对路径，构建退出 0"
+      ],
+      "release_client_compile": "首次将字符串借读用在 RuntimeValue，改探针的解包方式后退出 0",
+      "isolated_client_compile": "首次快照缺共享夹具及测试探针可变借用，补同提交夹具并修正探针后退出 0"
+    },
+    "logs": {
+      "interop-final/result.json": {
+        "path": "logs/tls/interop-final/result.json",
+        "bytes": 2007,
+        "sha256": "1da59cf1609fa0244d13f317d6cf25917564fbe4507f75e18043173f1a8964cd"
+      },
+      "interop-final/server-summary.log": {
+        "path": "logs/tls/interop-final/server-summary.log",
+        "bytes": 103,
+        "sha256": "2aff2d28a14220b4f8f532f7402a431b3a23518bfad428406955a1a0f711cdad"
+      },
+      "interop-final/client.stdout.log": {
+        "path": "logs/tls/interop-final/client.stdout.log",
+        "bytes": 337,
+        "sha256": "6ea90e06729137528d8bbab71b716878c033a3eb02f03e2286ae50e8620637f6"
+      },
+      "interop-final/client.stderr.log": {
+        "path": "logs/tls/interop-final/client.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "interop-final/version.stdout.log": {
+        "path": "logs/tls/interop-final/version.stdout.log",
+        "bytes": 582,
+        "sha256": "4595843afa56fccaaf408a6ef3d712f6571fbbe215c254b9e537e777d43ebda7"
+      },
+      "interop-attempt-1/result.json": {
+        "path": "logs/tls/interop-attempt-1/result.json",
+        "bytes": 2007,
+        "sha256": "f80aa5fb8cc5e250e919ceff2182bd9b310a7160153a47cc04ace98365dbe5ca"
+      },
+      "interop-attempt-1/server-summary.log": {
+        "path": "logs/tls/interop-attempt-1/server-summary.log",
+        "bytes": 103,
+        "sha256": "2aff2d28a14220b4f8f532f7402a431b3a23518bfad428406955a1a0f711cdad"
+      },
+      "interop-attempt-1/client.stdout.log": {
+        "path": "logs/tls/interop-attempt-1/client.stdout.log",
+        "bytes": 338,
+        "sha256": "93fb3cd171e2b0769d2c35874c87333c3353e4fd996dc3bc0105c8d0e80ae492"
+      },
+      "public-attempt-1/result.json": {
+        "path": "logs/tls/public-attempt-1/result.json",
+        "bytes": 4401,
+        "sha256": "844f0edd0d36044ad9573fce2b78f0989e2e806f6a73c5035821e351dce06a0d"
+      },
+      "public-attempt-1/public-chain.log": {
+        "path": "logs/tls/public-attempt-1/public-chain.log",
+        "bytes": 3678,
+        "sha256": "778988684c28cdca6323faf813bdb102e1b02e6eb9ba8c58656580ddaa22d0ed"
+      },
+      "public-attempt-1/client.stdout.log": {
+        "path": "logs/tls/public-attempt-1/client.stdout.log",
+        "bytes": 186,
+        "sha256": "69baaacfb75eacee344af3b5724994a240cb1476b253e247d4cdd1ecae5a55e2"
+      },
+      "public-attempt-1/client.stderr.log": {
+        "path": "logs/tls/public-attempt-1/client.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "public-snapshot/client.stdout.log": {
+        "path": "logs/tls/public-snapshot/client.stdout.log",
+        "bytes": 554,
+        "sha256": "ee564cecaf5e14c6949ebea594aa452485cab17e9383e8a83d6fc5acd35b31ee"
+      },
+      "public-snapshot/client.stderr.log": {
+        "path": "logs/tls/public-snapshot/client.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "public-snapshot/client.exit": {
+        "path": "logs/tls/public-snapshot/client.exit",
+        "bytes": 3,
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      },
+      "tls-build/public-build.stdout.log": {
+        "path": "logs/tls/tls-build/public-build.stdout.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "tls-build/public-build.stderr.log": {
+        "path": "logs/tls/tls-build/public-build.stderr.log",
+        "bytes": 582,
+        "sha256": "103f65d6a550a05a3918bcd405fd09d7d8dfbbec74f905425cbd7bebb5592365"
+      },
+      "tls-build/public-build.exit": {
+        "path": "logs/tls/tls-build/public-build.exit",
+        "bytes": 3,
+        "sha256": "f1b2f662800122bed0ff255693df89c4487fbdcf453d3524a42d4ec20c3d9c04"
+      },
+      "tls-build/public-retry.stdout.log": {
+        "path": "logs/tls/tls-build/public-retry.stdout.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "tls-build/public-retry.stderr.log": {
+        "path": "logs/tls/tls-build/public-retry.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "tls-build/public-retry.exit": {
+        "path": "logs/tls/tls-build/public-retry.exit",
+        "bytes": 3,
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      },
+      "tls-build/interop-build.stdout.jsonl": {
+        "path": "logs/tls/tls-build/interop-build.stdout.jsonl",
+        "bytes": 131790,
+        "sha256": "f738a01c39f7e552fba892006f9d7ccc789ddbeb408fb63108961833fd7c41e1"
+      },
+      "tls-build/interop-build.stderr.log": {
+        "path": "logs/tls/tls-build/interop-build.stderr.log",
+        "bytes": 2819,
+        "sha256": "195c6a6c5410314d97f43a05319b0de770f03bc6382afc78e663d68235a2d4c6"
+      },
+      "tls-build/interop-build.exit": {
+        "path": "logs/tls/tls-build/interop-build.exit",
+        "bytes": 5,
+        "sha256": "bdc830287616dae1818ced3e7c186e1387155900ad30d5983ec02da1519c4a95"
+      },
+      "tls-build/interop-retry.stdout.jsonl": {
+        "path": "logs/tls/tls-build/interop-retry.stdout.jsonl",
+        "bytes": 80994,
+        "sha256": "1353020db2ea2943790054119f536e3fa042a808cbc56552ea4d3562be57e985"
+      },
+      "tls-build/interop-retry.stderr.log": {
+        "path": "logs/tls/tls-build/interop-retry.stderr.log",
+        "bytes": 178,
+        "sha256": "c66ff1d6b464c94ca0f219b257babcff1094ad73cb32cad55c0bf5f139202422"
+      },
+      "tls-build/interop-retry.exit": {
+        "path": "logs/tls/tls-build/interop-retry.exit",
+        "bytes": 3,
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      },
+      "tls-build/interop-final.stdout.jsonl": {
+        "path": "logs/tls/tls-build/interop-final.stdout.jsonl",
+        "bytes": 80994,
+        "sha256": "34e17c474e4a1d3f8a0a2d9a72c47191d7ff31c1c3a9f25ea260f91c851f1fc9"
+      },
+      "tls-build/interop-final.stderr.log": {
+        "path": "logs/tls/tls-build/interop-final.stderr.log",
+        "bytes": 178,
+        "sha256": "d9d04590a19e750acf726141b7697780bdccc8280769e3fee7aaf7f6b2849ce0"
+      },
+      "tls-build/interop-final.exit": {
+        "path": "logs/tls/tls-build/interop-final.exit",
+        "bytes": 3,
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      },
+      "openssl-build/download.stderr.log": {
+        "path": "logs/tls/openssl-build/download.stderr.log",
+        "bytes": 47,
+        "sha256": "60beb8e6b9477c3e1578614979934379dd171f3f5ca5428d9631c533440ee26e"
+      },
+      "openssl-build/official.exit": {
+        "path": "logs/tls/openssl-build/official.exit",
+        "bytes": 3,
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      },
+      "openssl-build/official.stderr.log": {
+        "path": "logs/tls/openssl-build/official.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "openssl-build/configure.stdout.log": {
+        "path": "logs/tls/openssl-build/configure.stdout.log",
+        "bytes": 1206,
+        "sha256": "ed04cacf6ab016625d664b8c4777e3b2383bce431ff87b8c34655d7e8d50a6d6"
+      },
+      "openssl-build/configure.stderr.log": {
+        "path": "logs/tls/openssl-build/configure.stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "openssl-build/configure.exit": {
+        "path": "logs/tls/openssl-build/configure.exit",
+        "bytes": 3,
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      },
+      "openssl-build/build.exit": {
+        "path": "logs/tls/openssl-build/build.exit",
+        "bytes": 5,
+        "sha256": "da3f6868f09ca69bfc05b0c2ccf93739e50b4802369828ce65bbe658f5711a4a"
+      },
+      "openssl-build/build-retry.exit": {
+        "path": "logs/tls/openssl-build/build-retry.exit",
+        "bytes": 5,
+        "sha256": "da3f6868f09ca69bfc05b0c2ccf93739e50b4802369828ce65bbe658f5711a4a"
+      },
+      "openssl-build/build-direct.exit": {
+        "path": "logs/tls/openssl-build/build-direct.exit",
+        "bytes": 3,
+        "sha256": "df4e26a04a444901b95afef44e4a96cfae34690fff2ad2c66389c70079cdff2b"
+      },
+      "openssl-build/build-direct.stdout.log": {
+        "path": "logs/tls/openssl-build/build-direct.stdout.log",
+        "bytes": 698,
+        "sha256": "1c13154f1c68e4865e7a98939be55472be6f4749191dad8317f03b0848f29bb0"
+      },
+      "openssl-build/build-direct.stderr.log": {
+        "path": "logs/tls/openssl-build/build-direct.stderr.log",
+        "bytes": 231,
+        "sha256": "a9d92dcad75eb09d61b561e558e8606ff40bb0346556dc5a70cb273aa043e1c6"
+      },
+      "openssl-build/build-shell.exit": {
+        "path": "logs/tls/openssl-build/build-shell.exit",
+        "bytes": 3,
+        "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+      },
+      "openssl-build/build-shell.stdout.log": {
+        "path": "logs/tls/openssl-build/build-shell.stdout.log",
+        "bytes": 1021114,
+        "sha256": "75f3f84be5ea24c563cdb36111b644afb2c2ab472da6a5372d66e289d5dd208b"
+      },
+      "openssl-build/build-shell.stderr.log": {
+        "path": "logs/tls/openssl-build/build-shell.stderr.log",
+        "bytes": 7394,
+        "sha256": "9fc28e3bdff24aa8e9cfdf9ef77aee5b9a059b9b3081f1720d1791c2979cabee"
+      }
+    }
+  },
+  "handoff": {
+    "registry_eligible_now": [],
+    "retain_planned": [
+      "hash",
+      "hmac",
+      "csprng",
+      "aead",
+      "tls"
+    ],
+    "missing": [
+      "正式三平台 CI run/job/attempt、发布产物和目标生成物审查",
+      "三平台载体与跨线程/请求拒绝、取消与期限竞争、Linux fork、熵故障与归还",
+      "128 MiB 多请求压力、最坏 TLS 证书链与队列、熵等待独立计量及中断后零发布",
+      "RFC 8448 固定交互、字节边界/nonce/TLS 记录与证书有界模糊",
+      "正式候选 HMAC 比较生成物复核、双锁公告终扫、发布人签收与 SEC-001 整改登记"
+    ]
+  }
+}

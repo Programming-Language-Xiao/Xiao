@@ -155,6 +155,11 @@ fn vm_worker(args: &[String]) {
         "regex" => "stdlib.regex",
         "compression" => "stdlib.compression",
         "fmt" => "stdlib.fmt",
+        "hash" => "stdlib.hash",
+        "hmac" => "stdlib.hmac",
+        "csprng" => "stdlib.csprng",
+        "aead" => "stdlib.aead",
+        "tls" => "stdlib.tls",
         _ => panic!("未知模块 {name}"),
     });
     let loader = modules::VmModules::prepare(modules);
