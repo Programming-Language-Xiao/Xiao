@@ -65,6 +65,16 @@ ABI 1.19、生成器 22 提供 `cmath` 的 15 个浮点包装，以及全局函�
 - [整块 gzip 与 zlib](compression.md)
 - [fmt 模板格式化](fmt-extensions.md)
 
+## B7 密码与 TLS
+
+以下示例使用 Runtime ABI 1.24，各页标明运行所需的能力。文档状态为 `planned`。 [冻结契约](../../DevDocs/20o-b7-0-freeze.md)
+
+- [SHA-2 摘要](hash.md)
+- [HMAC 签名与核验](hmac.md)
+- [生成和销毁随机秘密](csprng.md)
+- [AEAD 封装与打开](aead.md)
+- [TLS 客户端和待发记录](tls.md)
+
 ## 首批模块
 
 - [`text`](text.md) —— 字符扫描、码点长度、查找/切片/切分；20M 增加 ASCII 首尾空白剥除、替换、重复与 ASCII 大写转换。

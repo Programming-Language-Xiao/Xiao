@@ -8,6 +8,46 @@ use xiao_ir::{
 use super::{CleanupContext, DynamicGenerator, LoopLabels, VALUE_TYPE};
 use crate::error::{CodegenError, Result};
 
+/// 单槽赋值接受动态下标和长度未知数组的常量整数路径。
+enum DirectWriteIndex<'a> {
+    /// 类型化的动态下标表达式。
+    Expression(&'a IrExpression),
+    /// 已解析的单段整数路径，仍由 Runtime 结合实际长度检查。
+    Integer(i64),
+}
+
+/// 选择同一原生数组写入入口可以接收的下标。
+fn direct_write_index<'a>(
+    source: &IrExpression,
+    item: &'a xiao_ir::IrSelectorItem,
+) -> Option<DirectWriteIndex<'a>> {
+    use xiao_ir::{IrArrayShape, IrPathSegmentKind, IrSelectorItem};
+    match item {
+        IrSelectorItem::ExactExpression { expression, .. } => {
+            Some(DirectWriteIndex::Expression(expression))
+        }
+        IrSelectorItem::Exact { path, .. }
+            if matches!(
+                source.ty,
+                IrType::Array {
+                    shape: IrArrayShape::Unknown | IrArrayShape::Homogeneous { length: None, .. },
+                }
+            ) =>
+        {
+            let [segment] = path.segments.as_slice() else {
+                return None;
+            };
+            let IrPathSegmentKind::Index { text, negative } = &segment.kind else {
+                return None;
+            };
+            let magnitude = text.trim_start_matches('-').parse::<i128>().ok()?;
+            let index = if *negative { -magnitude } else { magnitude };
+            Some(DirectWriteIndex::Integer(i64::try_from(index).ok()?))
+        }
+        _ => None,
+    }
+}
+
 /// 一个控制转移的最终目的地。
 #[derive(Clone, Debug)]
 enum ControlExitTarget {
@@ -293,12 +333,15 @@ impl<'a> DynamicGenerator<'a> {
                         ..
                     } = &target.kind
                     && selector.items.len() == 1
-                    && let xiao_ir::IrSelectorItem::ExactExpression {
-                        expression: index, ..
-                    } = &selector.items[0]
+                    && let Some(index) = direct_write_index(source, &selector.items[0])
                 {
                     let source_value = self.emit_expression(source)?;
-                    let index_value = self.emit_expression(index)?;
+                    let index_value = match index {
+                        DirectWriteIndex::Expression(index) => self.emit_expression(index)?,
+                        DirectWriteIndex::Integer(index) => {
+                            self.emit_value_call("xiao_runtime_value_int", &format!("i64 {index}"))
+                        }
+                    };
                     let item_value = self.emit_expression(value)?;
                     self.emit_dynamic_index_set(
                         &source_value,

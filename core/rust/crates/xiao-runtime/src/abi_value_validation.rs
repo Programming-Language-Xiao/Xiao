@@ -39,6 +39,9 @@ pub(super) unsafe fn validate_structure_checked(
         XiaoValueTag::Fraction => RuntimeTypeTag::Fraction,
         XiaoValueTag::RandomState => RuntimeTypeTag::RandomState,
         XiaoValueTag::RegexProgram => RuntimeTypeTag::RegexProgram,
+        XiaoValueTag::Secret => RuntimeTypeTag::Secret,
+        XiaoValueTag::AeadKey => RuntimeTypeTag::AeadKey,
+        XiaoValueTag::TlsSession => RuntimeTypeTag::TlsSession,
         XiaoValueTag::ExternalResource => EXTERNAL_RESOURCE_RUNTIME_TAG,
         XiaoValueTag::Error => {
             let boxed = unsafe { error_ref(value.payload.handle) }.map_err(|_| invalid)?;

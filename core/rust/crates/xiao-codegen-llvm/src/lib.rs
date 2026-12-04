@@ -108,8 +108,36 @@ pub use xiao_optimizer::OptimizationReport;
 /// 版本 30 接通 ABI 1.22 的数值句柄、借读原语与安全点。
 /// 版本 31 接通 ABI 1.23 的正则程序句柄与正则、压缩、格式化借读入口。
 /// 当前版本进入工具链/产物指纹。
-/// 版本 32 接通 ABI 1.24 的 VM 密码入口及三种 TAC 句柄类型。
+/// 版本 32 接通 ABI 1.24 的密码入口及三种 TAC 句柄类型。
 pub const CODEGEN_VERSION: u32 = 32;
+
+/// 便携载体共用的密码依赖身份，锁文件的包摘要覆盖随构建固定的根数据。
+#[must_use]
+pub fn crypto_dependency_fingerprint() -> String {
+    use sha2::{Digest, Sha256};
+    let mut hash = Sha256::new();
+    for input in [
+        xiao_intrinsics::DECLARATION_SOURCE,
+        include_str!("../../../Cargo.lock"),
+        include_str!("../../xiao-runtime/Cargo.toml"),
+    ] {
+        let normalized = input.replace("\r\n", "\n");
+        hash.update((normalized.len() as u64).to_le_bytes());
+        hash.update(normalized.as_bytes());
+    }
+    format!("crypto-dependencies:sha256={:x}", hash.finalize())
+}
+
+/// 兼容无此指纹的历史载体，对携带指纹的对象核对密码依赖身份。
+#[must_use]
+pub fn crypto_dependencies_match(dependencies: &[String]) -> bool {
+    let mut digests = dependencies
+        .iter()
+        .filter(|entry| entry.starts_with("crypto-dependencies:"));
+    digests
+        .next()
+        .is_none_or(|digest| digest == &crypto_dependency_fingerprint() && digests.next().is_none())
+}
 
 /// 两种降低器用同一个启动适配器安装原生运行上下文。
 const NATIVE_ENV_ENTRY_DECLARATION: &str =
@@ -124,10 +152,12 @@ fn native_env_main(capabilities: u64, capture_arguments: bool) -> String {
 
 /// B3 宿主库原生产物需要版本元数据及 Windows COFF 完整性证据。
 fn requires_b3_native_evidence(module: &LlvmModule) -> bool {
-    module
-        .runtime_components
-        .iter()
-        .any(|component| matches!(component.as_str(), "time" | "args" | "fs" | "env" | "log"))
+    module.runtime_components.iter().any(|component| {
+        matches!(
+            component.as_str(),
+            "time" | "args" | "fs" | "env" | "log" | "crypto"
+        )
+    })
 }
 
 /// 将同一份类型化 IR 降低为静态标量或 Runtime ABI LLVM 模块。
@@ -189,12 +219,46 @@ pub fn lower_program(program: &xiao_ir::IrProgram, options: &CodegenOptions) -> 
     module.native_optimization_report =
         LlvmOptimizationReport::from_plan(plan, &module.runtime_components);
     if requires_metadata || requires_b3_native_evidence(&module) {
-        let metadata = NativeMetadata::for_program(program, &options.target).map_err(|error| {
-            CodegenError::NativeMetadata {
+        let mut metadata =
+            NativeMetadata::for_program(program, &options.target).map_err(|error| {
+                CodegenError::NativeMetadata {
+                    code: error.code.to_owned(),
+                    message: error.message,
+                }
+            })?;
+        if module
+            .runtime_components
+            .iter()
+            .any(|component| component == "crypto")
+        {
+            if !matches!(
+                options.target.triple.as_str(),
+                "x86_64-pc-windows-msvc" | "x86_64-unknown-linux-gnu" | "aarch64-apple-darwin"
+            ) {
+                return Err(CodegenError::NativeMetadata {
+                    code: "CRYPTO_UNSUPPORTED_PLATFORM".to_owned(),
+                    message: "当前目标不支持密码标准库".to_owned(),
+                });
+            }
+            metadata.required_capabilities = artifact::required_crypto_capabilities(&module.text);
+            use sha2::{Digest, Sha256};
+            let mut hash = Sha256::new();
+            hash.update(module.codegen_fingerprint.as_bytes());
+            hash.update(crypto_dependency_fingerprint().as_bytes());
+            hash.update(module.text.as_bytes());
+            for component in &module.runtime_components {
+                hash.update(component.as_bytes());
+                hash.update([0]);
+            }
+            module.codegen_fingerprint =
+                format!("xiao-codegen-{CODEGEN_VERSION}-{:x}", hash.finalize());
+        }
+        metadata
+            .validate_capabilities(options.capabilities)
+            .map_err(|error| CodegenError::NativeMetadata {
                 code: error.code.to_owned(),
                 message: error.message,
-            }
-        })?;
+            })?;
         module.text.push_str(
             &native_metadata::emit(&metadata, options.target.object_format).map_err(|error| {
                 CodegenError::NativeMetadata {

@@ -26,10 +26,7 @@ impl<'a> DynamicGenerator<'a> {
             }
             IrExpressionKind::Name { name } => self.load_slot(name),
             IrExpressionKind::Group { expression } => self.emit_expression(expression),
-            IrExpressionKind::Length { .. } => Err(CodegenError::Unsupported {
-                feature: "VM 长度表达式".to_owned(),
-                span: Some(expression.span),
-            }),
+            IrExpressionKind::Length { value } => self.emit_length(value, expression.span),
             IrExpressionKind::Array { elements } => self.emit_sequence(elements, false),
             IrExpressionKind::Tuple { elements } => self.emit_sequence(elements, true),
             IrExpressionKind::Set { elements } => self.emit_set(elements),
@@ -376,6 +373,25 @@ impl<'a> DynamicGenerator<'a> {
         Ok(selected)
     }
 
+    /// 借读原生可迭代值的长度，两条出边都归还输入。
+    fn emit_length(&mut self, input: &IrExpression, span: IrSpan) -> Result<String> {
+        let value = self.emit_expression(input)?;
+        let failure = self.next_label("dynamic.length.fail");
+        let ready = self.next_label("dynamic.length.ready");
+        self.push_error_context(failure.clone());
+        let length = self.emit_iter_len(&value, span);
+        self.pop_error_context();
+        self.release_value(value.clone());
+        self.emit(format!("  br label %{ready}"));
+        self.terminated = true;
+        self.emit_label(&failure);
+        self.release_value(value);
+        self.emit(format!("  br label %{}", self.error_target()));
+        self.terminated = true;
+        self.emit_label(&ready);
+        self.constructor_call("xiao_runtime_value_int", "i64", &length)
+    }
+
     /// 将选择器读取的拥有输入移入已置空的帧槽，不增加引用；成功和错误边各消费一次。
     fn hold_selector_operand(&mut self, value: &str, owners: &mut Vec<String>) {
         owners.push(self.own_generated_temporary(value));
@@ -585,6 +601,9 @@ impl<'a> DynamicGenerator<'a> {
             })?;
         if let xiao_intrinsics::AbiBinding::Data(operation) = declaration.abi_binding {
             return self.emit_data(operation, arguments, span);
+        }
+        if let xiao_intrinsics::AbiBinding::Crypto(operation) = declaration.abi_binding {
+            return self.emit_crypto(operation, arguments, span);
         }
         if declaration.kind == xiao_intrinsics::IntrinsicKind::Cmath {
             return self.emit_cmath(declaration, arguments, span);

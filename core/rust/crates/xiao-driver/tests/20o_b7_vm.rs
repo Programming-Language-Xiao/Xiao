@@ -262,7 +262,7 @@ fn b7_types_ir_tac() {
             let VmBinding::Crypto(operation) = declaration.vm_binding else {
                 panic!("错误的 VM 入口 {declaration:?}");
             };
-            assert_eq!(declaration.abi_binding, AbiBinding::None);
+            assert_eq!(declaration.abi_binding, AbiBinding::Crypto(operation));
             assert_eq!(
                 declaration.capability.bit().unwrap_or(0),
                 function["capability_mask_proposal"].as_u64().unwrap()

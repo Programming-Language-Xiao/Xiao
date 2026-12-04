@@ -1363,6 +1363,22 @@ pub(crate) fn components_for_symbols(symbols: &[String]) -> Vec<String> {
 
 /// 从 main 可达的 LLVM 调用出发，按手工维护的 ABI 依赖表推导组件。
 pub(crate) fn reachable_runtime_components(text: &str) -> Vec<String> {
+    let mut symbols = reachable_runtime_symbols(text);
+    let mut components = BTreeSet::new();
+    let mut pending_symbols = symbols.iter().copied().collect::<Vec<_>>();
+    while let Some(symbol) = pending_symbols.pop() {
+        add_components_for_symbol(symbol, &mut components);
+        for &dependency in runtime_link_dependencies(symbol) {
+            if symbols.insert(dependency) {
+                pending_symbols.push(dependency);
+            }
+        }
+    }
+    components.into_iter().collect()
+}
+
+/// 从 main 开始仅跟踪可达的 ABI 调用和回调。
+fn reachable_runtime_symbols(text: &str) -> BTreeSet<&str> {
     let mut blocks: BTreeMap<(&str, &str), Vec<&str>> = BTreeMap::new();
     let mut function = None;
     let mut current = None;
@@ -1424,17 +1440,16 @@ pub(crate) fn reachable_runtime_components(text: &str) -> Vec<String> {
             }
         }
     }
-    let mut components = BTreeSet::new();
-    let mut pending_symbols = symbols.iter().copied().collect::<Vec<_>>();
-    while let Some(symbol) = pending_symbols.pop() {
-        add_components_for_symbol(symbol, &mut components);
-        for &dependency in runtime_link_dependencies(symbol) {
-            if symbols.insert(dependency) {
-                pending_symbols.push(dependency);
-            }
-        }
-    }
-    components.into_iter().collect()
+    symbols
+}
+
+/// 用可达的密码符号推导产物实际要求的 clock 和 crypto 位。
+pub(crate) fn required_crypto_capabilities(text: &str) -> u64 {
+    reachable_runtime_symbols(text)
+        .into_iter()
+        .filter_map(artifact_components::crypto_operation)
+        .filter_map(|operation| operation.capability().bit())
+        .fold(0, |mask, bits| mask | bits)
 }
 
 /// 手工登记 ABI 入口的跨组件依赖，由 Linux 原生门禁逐个链接静态库导出核对。
@@ -1443,10 +1458,11 @@ fn runtime_link_dependencies(symbol: &str) -> &'static [&'static str] {
         // cmath 共享 write_value，输出槽原有的强值经 xiao_runtime_release 释放。
         return &["xiao_runtime_release"];
     }
-    if value_slot_component(symbol).is_some() {
+    if let Some(component) = value_slot_component(symbol) {
         // 借读值槽共享取消后回收和写入路径，发布库保留弱值释放入口。
-        // JSON/TOML 的字节解析直接走强槽写入，只链接强释放。
-        return if symbol == "xiao_runtime_json_parse_bytes"
+        // JSON/TOML 的字节解析和密码入口直接走强槽写入，只链接强释放。
+        return if component == "crypto"
+            || symbol == "xiao_runtime_json_parse_bytes"
             || symbol == "xiao_runtime_toml_parse_bytes"
         {
             &["xiao_runtime_value_release_strong"]

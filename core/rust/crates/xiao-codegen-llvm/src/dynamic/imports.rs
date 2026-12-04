@@ -10,7 +10,8 @@ use xiao_ir::{
 fn static_module_identity(identity: &str) -> Option<&'static str> {
     match identity {
         "stdlib.hex" => Some("stdlib.hex"),
-        _ => xiao_intrinsics::value_slot_module(identity),
+        _ => xiao_intrinsics::value_slot_module(identity)
+            .or_else(|| xiao_intrinsics::crypto_module_identity(identity)),
     }
 }
 

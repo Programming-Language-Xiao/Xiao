@@ -214,6 +214,7 @@ impl NativeBuild {
                             &crate::NativeRuntimeSupport::default(),
                             required,
                         )?;
+                        metadata.validate_capabilities(request.options.capabilities)?;
                     } else if required != 0
                         || !request.program.concurrency_calls.is_empty()
                         || requires_b3_evidence

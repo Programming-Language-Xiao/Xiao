@@ -5,7 +5,7 @@ use crate::{data_intrinsics, json_value};
 use xiao_intrinsics::{DataOperation, ValueType};
 
 /// 在共享数据操作的安全点读取原生运行控制。
-fn checkpoint(entry: Option<&abi_env::NativeEnvironment>) -> Result<(), i32> {
+pub(super) fn checkpoint(entry: Option<&abi_env::NativeEnvironment>) -> Result<(), i32> {
     match entry {
         Some(entry) => entry.checkpoint(),
         None => {
@@ -34,7 +34,7 @@ fn runtime_status(error: &RuntimeError) -> i32 {
 }
 
 /// 拒绝非法值槽，保持输出中已有的拥有值。
-fn invalid_slot(status: i32) -> i32 {
+pub(super) fn invalid_slot(status: i32) -> i32 {
     if status != XiaoAbiStatus::RuntimeError.code() {
         set_pending_runtime_error(RuntimeError::invalid_value("官方库值槽无效"));
     }
@@ -42,7 +42,7 @@ fn invalid_slot(status: i32) -> i32 {
 }
 
 /// 验证独立输出槽，调用者持有该槽内的旧值。
-unsafe fn validate_output(out: *mut XiaoValue, require_owner: bool) -> Result<(), i32> {
+pub(super) unsafe fn validate_output(out: *mut XiaoValue, require_owner: bool) -> Result<(), i32> {
     if out.is_null() || !out.is_aligned() {
         return Err(invalid_slot(XiaoAbiStatus::Null.code()));
     }
@@ -173,7 +173,7 @@ fn boxed_output(tag: XiaoValueTag, handle: StrongHandle) -> Result<XiaoValue, i3
 }
 
 /// 防止内部 Rust panic 越过 C 边界。
-fn guarded(run: impl FnOnce() -> Result<(), i32>) -> i32 {
+pub(super) fn guarded(run: impl FnOnce() -> Result<(), i32>) -> i32 {
     match std::panic::catch_unwind(std::panic::AssertUnwindSafe(run)) {
         Ok(result) => result.map_or_else(|status| status, |()| XiaoAbiStatus::Ok.code()),
         Err(_) => {

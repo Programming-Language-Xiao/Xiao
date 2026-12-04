@@ -5,6 +5,9 @@ use std::collections::BTreeSet;
 /// 返回值槽符号的链接组件，保留旧选择器种子的独立身份。
 pub(crate) fn value_slot_component(symbol: &str) -> Option<&str> {
     let (component, _) = symbol.strip_prefix("xiao_runtime_")?.split_once('_')?;
+    if matches!(component, "hash" | "hmac" | "csprng" | "aead" | "tls") {
+        return crypto_operation(symbol).map(|_| "crypto");
+    }
     (matches!(
         component,
         "json"
@@ -18,6 +21,18 @@ pub(crate) fn value_slot_component(symbol: &str) -> Option<&str> {
             | "fmt"
     ) && symbol != "xiao_runtime_random_seed")
         .then_some(component)
+}
+
+/// 仅把冻结声明绑定的实际 C 符号归入密码组件。
+pub(crate) fn crypto_operation(symbol: &str) -> Option<xiao_intrinsics::CryptoOperation> {
+    xiao_intrinsics::declarations()
+        .iter()
+        .find_map(|declaration| match declaration.abi_binding {
+            xiao_intrinsics::AbiBinding::Crypto(operation) if operation.symbol() == symbol => {
+                Some(operation)
+            }
+            _ => None,
+        })
 }
 
 /// 将一个 Runtime 符号登记到它所属的组件集合。

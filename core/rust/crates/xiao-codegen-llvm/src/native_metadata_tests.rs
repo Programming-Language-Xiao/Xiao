@@ -9,6 +9,7 @@ fn current() -> NativeMetadata {
         runtime_abi_min: ABI_ENCODED_VERSION,
         runtime_abi_max: ABI_ENCODED_VERSION,
         required_features: xiao_runtime_abi::REQUIRED_FEATURE_THREADS,
+        required_capabilities: 0,
         generator_version: CODEGEN_VERSION,
         target: TargetDescription::host().triple,
         pointer_width: 64,

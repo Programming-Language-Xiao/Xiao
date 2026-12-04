@@ -31,12 +31,9 @@ pub(super) fn method_type(ty: &IrType) -> Result<u32> {
         IrType::Fraction => XiaoValueTag::Fraction,
         IrType::RandomState => XiaoValueTag::RandomState,
         IrType::RegexProgram => XiaoValueTag::RegexProgram,
-        IrType::Secret | IrType::AeadKey | IrType::TlsSession => {
-            return Err(CodegenError::Unsupported {
-                feature: "密码句柄原生 ABI".to_owned(),
-                span: None,
-            });
-        }
+        IrType::Secret => XiaoValueTag::Secret,
+        IrType::AeadKey => XiaoValueTag::AeadKey,
+        IrType::TlsSession => XiaoValueTag::TlsSession,
         IrType::Dynamic | IrType::Variable { .. } => return Ok(TABLE_METHOD_DYNAMIC_TYPE),
         IrType::Scalar { name } => match name.as_str() {
             "bool" => XiaoValueTag::Bool,

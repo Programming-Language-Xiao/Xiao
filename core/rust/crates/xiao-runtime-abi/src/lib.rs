@@ -38,6 +38,10 @@ mod data;
 mod native_tools;
 /// B6 的 C ABI 入口。
 pub use native_tools::*;
+/// B7 密码标准库的稳定借读入口。
+mod native_crypto;
+/// B7 密码标准库的 C 函数声明。
+pub use native_crypto::*;
 /// B5 数值的借读调用和拥有结果槽。
 mod numeric_values;
 /// B5 数值的 C ABI 入口。
@@ -506,6 +510,12 @@ impl XiaoValueTag {
     pub const RandomState: Self = Self(22);
     /// 线程局部不可变正则程序强句柄。
     pub const RegexProgram: Self = Self(23);
+    /// 不透明的随机秘密强句柄。
+    pub const Secret: Self = Self(24);
+    /// 不透明的 AEAD 密钥强句柄。
+    pub const AeadKey: Self = Self(25);
+    /// 不透明的 TLS 会话强句柄。
+    pub const TlsSession: Self = Self(26);
 
     /// 从 ABI 原始标签构造值；未知标签由 Runtime 入口拒绝。
     #[must_use]
@@ -522,7 +532,7 @@ impl XiaoValueTag {
     /// 判断标签是否属于当前 ABI 版本。
     #[must_use]
     pub const fn is_known(self) -> bool {
-        self.0 <= Self::RegexProgram.0
+        self.0 <= Self::TlsSession.0
     }
 }
 
@@ -583,6 +593,9 @@ impl XiaoValueTag {
                 | Self::Fraction
                 | Self::RandomState
                 | Self::RegexProgram
+                | Self::Secret
+                | Self::AeadKey
+                | Self::TlsSession
         )
     }
 
@@ -606,6 +619,9 @@ impl XiaoValueTag {
                 | Self::Fraction
                 | Self::RandomState
                 | Self::RegexProgram
+                | Self::Secret
+                | Self::AeadKey
+                | Self::TlsSession
         )
     }
 

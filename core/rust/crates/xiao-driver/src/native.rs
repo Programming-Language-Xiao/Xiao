@@ -191,13 +191,24 @@ impl FrontendNativeDriver {
         let cancellation_check = control
             .cancellation()
             .map(|_| &cancelled as &dyn Fn() -> bool);
-        let artifact = artifact?.native;
+        let artifact = match artifact {
+            Ok(artifact) => artifact.native,
+            Err(NativeDriverError::Backend(CodegenError::NativeMetadata { code, message }))
+                if matches!(
+                    code.as_str(),
+                    xiao_diagnostics::CAPABILITY_UNAVAILABLE_CODE | "CRYPTO_UNSUPPORTED_PLATFORM"
+                ) =>
+            {
+                return Ok(rejected_run(&code, &message));
+            }
+            Err(error) => return Err(error),
+        };
         let control_entry = env_entry
             || artifact
                 .module
                 .runtime_components
                 .iter()
-                .any(|name| name == "log");
+                .any(|name| matches!(name.as_str(), "log" | "crypto"));
         NativeRun::new(&artifact)
             .run_with_control(
                 args,
@@ -272,6 +283,7 @@ fn strip_static_standard_imports(program: &mut IrProgram) {
                 "stdlib.args" | "stdlib.cli" | "stdlib.env" | "stdlib.fs"
             )
             || xiao_intrinsics::value_slot_module(&item.module).is_some()
+            || xiao_intrinsics::crypto_module(&item.module)
             || selected.text != item.binding.text
             || selected.backticked != item.binding.backticked
         {

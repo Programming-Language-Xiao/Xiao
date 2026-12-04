@@ -317,6 +317,13 @@ pub(super) fn run_xiaoc_request_response(
             return xiaoc_error_response(request_id, path, format!("`.xiaoc` 校验失败：{error}"));
         }
     };
+    if !xiao_codegen_llvm::crypto_dependencies_match(&file.metadata.dependencies) {
+        return xiaoc_error_response(
+            request_id,
+            path,
+            "`.xiaoc` 的密码依赖指纹与工具链不一致".to_owned(),
+        );
+    }
     if cancellation.is_cancelled() {
         return cancelled_error_response(request_id);
     }

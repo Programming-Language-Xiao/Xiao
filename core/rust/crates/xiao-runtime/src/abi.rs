@@ -50,6 +50,8 @@ mod abi_args;
 mod abi_cmath;
 #[path = "abi_concurrency.rs"]
 mod abi_concurrency;
+#[path = "abi_crypto.rs"]
+mod abi_crypto;
 #[path = "abi_data.rs"]
 /// JSON/TOML 值槽、运行控制与诊断。
 mod abi_data;
@@ -252,6 +254,7 @@ struct AbiStrong {
     inners: RefCell<Vec<StrongHandle>>,
     owner: (std::thread::ThreadId, Option<u64>),
     thread_local_data: bool,
+    crypto_process: Option<u32>,
 }
 
 /// ABI 弱句柄的内部盒子；它不拥有目标载荷。
@@ -405,6 +408,11 @@ fn abi_strong(tag: RuntimeTypeTag, inners: Vec<StrongHandle>) -> AbiStrong {
         kind: ABI_KIND_STRONG,
         _reserved: 0,
         owner: abi_owner(),
+        crypto_process: matches!(
+            tag,
+            RuntimeTypeTag::Secret | RuntimeTypeTag::AeadKey | RuntimeTypeTag::TlsSession
+        )
+        .then(std::process::id),
         thread_local_data: matches!(
             tag,
             RuntimeTypeTag::JsonValue
@@ -412,6 +420,9 @@ fn abi_strong(tag: RuntimeTypeTag, inners: Vec<StrongHandle>) -> AbiStrong {
                 | RuntimeTypeTag::Fraction
                 | RuntimeTypeTag::RandomState
                 | RuntimeTypeTag::RegexProgram
+                | RuntimeTypeTag::Secret
+                | RuntimeTypeTag::AeadKey
+                | RuntimeTypeTag::TlsSession
         ),
         inners: RefCell::new(inners),
     }
@@ -470,6 +481,12 @@ unsafe fn strong_ref_checked<'a>(
         return Err(XiaoAbiStatus::InvalidHandle.code());
     }
     let strong = unsafe { &*raw };
+    if strong
+        .crypto_process
+        .is_some_and(|pid| pid != std::process::id())
+    {
+        return Err(status_from_error(&RuntimeError::resource_closed()));
+    }
     if (require_owner || strong.thread_local_data) && strong.owner != abi_owner() {
         return Err(status_from_error(&RuntimeError::cross_thread()));
     }
@@ -908,7 +925,10 @@ fn release_value_slot(value: &mut XiaoValue) {
         | XiaoValueTag::Decimal
         | XiaoValueTag::Fraction
         | XiaoValueTag::RandomState
-        | XiaoValueTag::RegexProgram => xiao_runtime_release(unsafe { value.payload.handle }),
+        | XiaoValueTag::RegexProgram
+        | XiaoValueTag::Secret
+        | XiaoValueTag::AeadKey
+        | XiaoValueTag::TlsSession => xiao_runtime_release(unsafe { value.payload.handle }),
         XiaoValueTag::Concurrency => {
             abi_concurrency::release_handle(unsafe { value.payload.handle }.cast())
         }
@@ -1834,7 +1854,10 @@ pub extern "C" fn xiao_runtime_value_copy(value: *const XiaoValue, out: *mut Xia
         | XiaoValueTag::Decimal
         | XiaoValueTag::Fraction
         | XiaoValueTag::RandomState
-        | XiaoValueTag::RegexProgram => {
+        | XiaoValueTag::RegexProgram
+        | XiaoValueTag::Secret
+        | XiaoValueTag::AeadKey
+        | XiaoValueTag::TlsSession => {
             let handle = unsafe { value.payload.handle };
             if let Err(status) = unsafe {
                 abi_value_validation::validate_structure(value, false)
@@ -1923,6 +1946,9 @@ pub extern "C" fn xiao_runtime_value_release_strong(value: *mut XiaoValue) {
         | XiaoValueTag::Fraction
         | XiaoValueTag::RandomState
         | XiaoValueTag::RegexProgram
+        | XiaoValueTag::Secret
+        | XiaoValueTag::AeadKey
+        | XiaoValueTag::TlsSession
         | XiaoValueTag::ExternalResource => {
             xiao_runtime_release(unsafe { value.payload.handle });
             true

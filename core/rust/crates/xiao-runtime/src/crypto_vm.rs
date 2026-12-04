@@ -125,6 +125,16 @@ impl fmt::Debug for CryptoHandle {
 }
 
 impl CryptoHandle {
+    /// 接收原生借读槽保留的一份同种句柄。
+    pub(crate) fn from_strong_handle(handle: StrongHandle) -> Self {
+        Self(handle)
+    }
+
+    /// 把一次拥有引用移交给原生结果槽。
+    pub(crate) fn into_strong_handle(self) -> StrongHandle {
+        self.0
+    }
+
     /// 在借出材料前读取固定大小的身份信息。
     fn identity(&self) -> RuntimeResult<Identity> {
         match Kind::from_tag(self.0.type_tag()) {
@@ -307,7 +317,27 @@ impl CryptoRequest {
         values: &[&RuntimeValue],
         capabilities: u64,
         clock: Arc<TimeContext>,
+        checkpoint: impl FnMut() -> CheckpointResult<C>,
+    ) -> Result<RuntimeValue, C> {
+        self.execute_with_output(
+            operation,
+            values,
+            capabilities,
+            || clock.clone(),
+            checkpoint,
+            || Ok(()),
+        )
+    }
+
+    /// 在内核现有的结果预留点同步预留原生 ABI 盒子。
+    pub(crate) fn execute_with_output<C>(
+        &self,
+        operation: CryptoOperation,
+        values: &[&RuntimeValue],
+        capabilities: u64,
+        clock: impl Fn() -> Arc<TimeContext>,
         mut checkpoint: impl FnMut() -> CheckpointResult<C>,
+        mut prepare_output: impl FnMut() -> RuntimeResult<()>,
     ) -> Result<RuntimeValue, C> {
         let parameters = operation.parameters();
         if values.len() != parameters.len() {
@@ -324,7 +354,14 @@ impl CryptoRequest {
         }
         require_capability(capabilities, operation.capability())?;
         borrow_arrays(values, &[], &mut |args| {
-            self.dispatch(operation, args, capabilities, &clock, &mut checkpoint)
+            self.dispatch(
+                operation,
+                args,
+                capabilities,
+                &clock,
+                &mut checkpoint,
+                &mut prepare_output,
+            )
         })
     }
 
@@ -352,6 +389,7 @@ impl CryptoRequest {
     fn create<T: 'static, C>(
         &self,
         kind: Kind,
+        prepare_output: &mut dyn FnMut() -> RuntimeResult<()>,
         initialize: impl FnOnce(&mut dyn FnMut() -> RuntimeResult<()>) -> Result<T, C>,
     ) -> Result<CryptoHandle, C> {
         let mut reserved = None;
@@ -366,7 +404,7 @@ impl CryptoRequest {
                 self.slots(kind)
                     .prepare::<T>(self.owner, kind, generation)?,
             );
-            Ok(())
+            prepare_output()
         })?;
         let handle = reserved.expect("内核在启动前预留句柄");
         handle
@@ -428,8 +466,9 @@ impl CryptoRequest {
         operation: CryptoOperation,
         args: &[Argument<'_>],
         capabilities: u64,
-        clock: &Arc<TimeContext>,
+        clock: &dyn Fn() -> Arc<TimeContext>,
         checkpoint: &mut dyn FnMut() -> CheckpointResult<C>,
+        prepare_output: &mut dyn FnMut() -> RuntimeResult<()>,
     ) -> Result<RuntimeValue, C> {
         use Argument::{Array, Handle, Value};
         use CryptoOperation::*;
@@ -438,19 +477,19 @@ impl CryptoRequest {
             (HashDigest, [Value(Str(algorithm)), Array(data)]) => {
                 let bytes =
                     algorithm.with_str(|name| hash::digest(name, data, &mut *checkpoint))??;
-                array(bytes, checkpoint)
+                array(bytes, checkpoint, prepare_output)
             }
             (HashHexDigest, [Value(Str(algorithm)), Array(data)]) => {
                 let text =
                     algorithm.with_str(|name| hash::hex_digest(name, data, &mut *checkpoint))??;
-                string(text, checkpoint)
+                string(text, checkpoint, prepare_output)
             }
             (HmacSign, [Value(Str(algorithm)), Handle(key), Array(data)]) => {
                 let bytes = self.borrow(key, checkpoint, |secret: &mut SecretBytes, check| {
                     check().map_err(Failure::Interrupted)?;
                     algorithm.with_str(|name| hmac::sign(name, secret.as_bytes(), data, check))?
                 })?;
-                array(bytes, checkpoint)
+                array(bytes, checkpoint, prepare_output)
             }
             (HmacVerify, [Value(Str(algorithm)), Handle(key), Array(data), Array(tag)]) => self
                 .borrow(key, checkpoint, |secret: &mut SecretBytes, check| {
@@ -460,7 +499,7 @@ impl CryptoRequest {
                         .map(Bool)
                 }),
             (CsprngRead, [Value(count)]) => self
-                .create(Kind::Secret, |prepare| {
+                .create(Kind::Secret, prepare_output, |prepare| {
                     csprng::read_in(count, capabilities, checkpoint, prepare)
                 })
                 .map(Secret),
@@ -474,36 +513,40 @@ impl CryptoRequest {
                 self.destroy::<SecretBytes, _>(secret, checkpoint, |_| Ok(()))
             }
             (AeadNewKey, [Value(mode)]) => self
-                .create(Kind::AeadKey, |prepare| {
+                .create(Kind::AeadKey, prepare_output, |prepare| {
                     aead::new_key_in(mode, capabilities, checkpoint, prepare)
                 })
                 .map(AeadKey),
             (AeadSeal, [Handle(key), Array(plaintext), Array(ad)]) => {
                 self.borrow(key, checkpoint, |key, check| {
-                    staged_array(|prepare| aead::seal_in(key, None, plaintext, ad, check, prepare))
+                    staged_array(prepare_output, |prepare| {
+                        aead::seal_in(key, None, plaintext, ad, check, prepare)
+                    })
                 })
             }
             (AeadSealWithNonce, [Handle(key), Array(nonce), Array(plaintext), Array(ad)]) => self
                 .borrow(key, checkpoint, |key, check| {
-                    staged_array(|prepare| {
+                    staged_array(prepare_output, |prepare| {
                         aead::seal_in(key, Some(nonce), plaintext, ad, check, prepare)
                     })
                 }),
             (AeadOpen, [Handle(key), Array(frame), Array(ad)]) => {
                 self.borrow(key, checkpoint, |key, check| {
-                    staged_array(|prepare| aead::open_in(key, frame, ad, check, prepare))
+                    staged_array(prepare_output, |prepare| {
+                        aead::open_in(key, frame, ad, check, prepare)
+                    })
                 })
             }
             (AeadDestroy, [Handle(key)]) => {
                 self.destroy(key, checkpoint, |key| aead::destroy(key, || Ok(())))
             }
             (TlsClient, [Value(name), Value(alpn), Value(timeout)]) => self
-                .create(Kind::TlsSession, |prepare| {
+                .create(Kind::TlsSession, prepare_output, |prepare| {
                     tls::client_in(
                         name,
                         alpn,
                         timeout,
-                        Arc::clone(clock),
+                        clock(),
                         capabilities,
                         checkpoint,
                         prepare,
@@ -515,7 +558,7 @@ impl CryptoRequest {
                     let mut output = None;
                     let phase = tls::feed_in(session, wire, capabilities, &mut *check, || {
                         output = Some(StringHandle::try_ascii_slot("handshaking".len())?);
-                        Ok(())
+                        prepare_output()
                     })?;
                     let output = output.expect("内核在更新前预留阶段字符串");
                     output.write_ascii(phase)?;
@@ -524,7 +567,7 @@ impl CryptoRequest {
             }
             (TlsTakeOutput | TlsRead, [Handle(session), Value(max)]) => {
                 self.borrow(session, checkpoint, |session, check| {
-                    staged_array(|prepare| {
+                    staged_array(prepare_output, |prepare| {
                         tls::take_in(
                             session,
                             max,
@@ -556,7 +599,7 @@ impl CryptoRequest {
                 let phase = self.borrow(session, checkpoint, |session, check| {
                     tls::state(session, check)
                 })?;
-                string(phase.to_owned(), checkpoint)
+                string(phase.to_owned(), checkpoint, prepare_output)
             }
             (TlsDestroy, [Handle(session)]) => self.destroy(session, checkpoint, |session| {
                 tls::destroy(session, || Ok(()))
@@ -645,20 +688,23 @@ fn borrow_argument<R, C>(
 fn array<C>(
     bytes: Vec<RuntimeValue>,
     checkpoint: &mut dyn FnMut() -> CheckpointResult<C>,
+    prepare_output: &mut dyn FnMut() -> RuntimeResult<()>,
 ) -> Result<RuntimeValue, C> {
     let mut control = Control::begin(checkpoint)?;
     let output = ArrayHandle::try_new(bytes)?;
+    prepare_output()?;
     control.finish(RuntimeValue::Array(output))
 }
 
 /// 在可观察状态改变前预分配数组对象头。
 fn staged_array<C>(
+    prepare_output: &mut dyn FnMut() -> RuntimeResult<()>,
     execute: impl FnOnce(&mut dyn FnMut() -> RuntimeResult<()>) -> Result<Vec<RuntimeValue>, C>,
 ) -> Result<RuntimeValue, C> {
     let mut output = None;
     let values = execute(&mut || {
         output = Some(ArrayHandle::try_new(Vec::new())?);
-        Ok(())
+        prepare_output()
     })?;
     let output = output.expect("内核在更新前预留数组对象");
     output.with_elements_mut(|storage| *storage = values)?;
@@ -669,8 +715,10 @@ fn staged_array<C>(
 fn string<C>(
     text: String,
     checkpoint: &mut dyn FnMut() -> CheckpointResult<C>,
+    prepare_output: &mut dyn FnMut() -> RuntimeResult<()>,
 ) -> Result<RuntimeValue, C> {
     let mut control = Control::begin(checkpoint)?;
     let output = StringHandle::try_new_controlled(text, &mut control)?;
+    prepare_output()?;
     control.finish(RuntimeValue::Str(output))
 }

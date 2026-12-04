@@ -1,5 +1,6 @@
 //! 原生环境入口、线程上下文与 env 借读 C ABI。
 
+use std::any::Any;
 use std::io::BufRead;
 use std::path::PathBuf;
 use std::sync::Arc;
@@ -19,6 +20,8 @@ use xiao_runtime_abi::{NATIVE_ENVIRONMENT_NONCE_ENV, NATIVE_ENVIRONMENT_STDIN_PR
 
 thread_local! {
     static ENTRY_ENVIRONMENT: RefCell<Option<Arc<NativeEnvironment>>> = const { RefCell::new(None) };
+    /// 延迟建立当前线程的密码请求，环境入口本身无需链接密码内核。
+    pub(super) static ENTRY_CRYPTO: RefCell<Option<Box<dyn Any>>> = const { RefCell::new(None) };
 }
 
 /// 启动入口固定的快照和授权，在线程之间一起传递。
@@ -102,18 +105,25 @@ pub(super) fn entry_environment() -> Option<Arc<NativeEnvironment>> {
 }
 
 /// 入口或任务结束时恢复调用者的上下文。
-pub(super) struct EnvironmentGuard(Option<Arc<NativeEnvironment>>);
+pub(super) struct EnvironmentGuard {
+    environment: Option<Arc<NativeEnvironment>>,
+    crypto: Option<Box<dyn Any>>,
+}
 
 impl Drop for EnvironmentGuard {
     /// 恢复进入前保存的线程上下文。
     fn drop(&mut self) {
-        ENTRY_ENVIRONMENT.replace(self.0.take());
+        ENTRY_CRYPTO.replace(self.crypto.take());
+        ENTRY_ENVIRONMENT.replace(self.environment.take());
     }
 }
 
 /// 在当前线程安装一次运行的共享快照。
 pub(super) fn enter_environment(environment: Option<Arc<NativeEnvironment>>) -> EnvironmentGuard {
-    EnvironmentGuard(ENTRY_ENVIRONMENT.replace(environment))
+    EnvironmentGuard {
+        environment: ENTRY_ENVIRONMENT.replace(environment),
+        crypto: ENTRY_CRYPTO.replace(None),
+    }
 }
 
 /// 安装已接纳快照和运行控制后进入用户代码。

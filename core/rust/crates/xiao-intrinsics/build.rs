@@ -117,7 +117,7 @@ fn main() {
                     assert_eq!(row.vm_binding, row.kind);
                     if row.id >= 138 {
                         assert_eq!(row.kind, "crypto");
-                        assert_eq!(row.abi_binding, "none");
+                        assert_eq!(row.abi_binding, "crypto");
                         assert_eq!(row.slot_symbol(), format!("xiao_runtime_{}", row.name));
                         assert!(!row.effects.is_empty());
                         assert_eq!(

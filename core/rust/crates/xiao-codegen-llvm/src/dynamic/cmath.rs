@@ -45,6 +45,28 @@ impl<'a> DynamicGenerator<'a> {
         )
     }
 
+    /// 从冻结形参表绑定借读槽，原生入口使用当前授权掩码。
+    pub(super) fn emit_crypto(
+        &mut self,
+        operation: xiao_intrinsics::CryptoOperation,
+        arguments: &[IrCallArgument],
+        span: IrSpan,
+    ) -> Result<String> {
+        let order = crate::cmath::intrinsic_argument_order(operation.parameters(), arguments)
+            .ok_or_else(|| CodegenError::InvalidIr {
+                message: format!("{} 参数形态无效", operation.symbol()),
+            })?;
+        self.emit_borrowed_intrinsic(
+            operation.symbol(),
+            "crypto",
+            arguments,
+            order,
+            span,
+            true,
+            Some(self.options.capabilities),
+        )
+    }
+
     /// 降低具有固定签名和显式授权掩码的宿主入口。
     pub(super) fn emit_host_intrinsic(
         &mut self,
@@ -181,7 +203,7 @@ impl<'a> DynamicGenerator<'a> {
         let fatal = self.next_label(&format!("{label}.abi.failure"));
         let extra_errors = match label {
             "data" => format!(" i32 5, label %{error} i32 8, label %{error}"),
-            "env" | "log" => format!(" i32 8, label %{error}"),
+            "env" | "log" | "crypto" => format!(" i32 8, label %{error}"),
             _ => String::new(),
         };
         self.emit(format!(

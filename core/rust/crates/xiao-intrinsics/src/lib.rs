@@ -97,12 +97,23 @@ pub fn value_slot_module(identity: &str) -> Option<&'static str> {
         })
 }
 
-/// 查找具有 B7 VM 入口的规范模块。
+/// 查询密码模块是否登记了冻结的值槽操作。
 #[must_use]
 pub fn crypto_module(identity: &str) -> bool {
-    DECLARATIONS.iter().any(|declaration| {
-        matches!(declaration.vm_binding, VmBinding::Crypto(operation) if operation.module() == identity)
-    })
+    crypto_module_identity(identity).is_some()
+}
+
+/// 由活动操作提供可供各后端静态绑定的密码模块规范身份。
+#[must_use]
+pub fn crypto_module_identity(identity: &str) -> Option<&'static str> {
+    DECLARATIONS
+        .iter()
+        .find_map(|declaration| match declaration.vm_binding {
+            VmBinding::Crypto(operation) if operation.module() == identity => {
+                Some(operation.module())
+            }
+            _ => None,
+        })
 }
 
 /// 参数数量规则。
@@ -387,6 +398,8 @@ pub enum VmBinding {
 pub enum AbiBinding {
     /// 借读输入并交付独立拥有输出槽的数据操作。
     Data(DataOperation),
+    /// 借读输入并携带当前授权掩码的密码操作。
+    Crypto(CryptoOperation),
     ErrorNew,
     ErrorCode,
     LfloatDivide,
@@ -708,7 +721,7 @@ pub fn validate_table() -> Result<(), ContractError> {
                     let VmBinding::Crypto(operation) = declaration.vm_binding else {
                         return Err(ContractError::MissingVmBinding(declaration.id));
                     };
-                    if declaration.abi_binding != AbiBinding::None
+                    if declaration.abi_binding != AbiBinding::Crypto(operation)
                         || declaration.capability != operation.capability()
                     {
                         return Err(ContractError::SignatureMismatch(declaration.id));

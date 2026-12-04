@@ -189,7 +189,8 @@ pub(super) fn verify_response(
                 "release_report": { "schema_version": 1, "artifact_sha256": Digest256::of_bytes(&bytes).as_hex(),
                     "target_platform": target.triple, "metadata_validation": "verified",
                     "runtime_abi": { "min": metadata.runtime_abi_min, "max": metadata.runtime_abi_max },
-                    "required_features": metadata.required_features, "generator_version": metadata.generator_version,
+                    "required_features": metadata.required_features, "required_capabilities": metadata.required_capabilities,
+                    "generator_version": metadata.generator_version,
                     "standard_library": metadata.stdlib,
                     "concurrency_matrix": crate::concurrency_compatibility_matrix(),
                     "signature": { "status": "unsigned" }, "reproducibility": { "status": "not-measured" } } })

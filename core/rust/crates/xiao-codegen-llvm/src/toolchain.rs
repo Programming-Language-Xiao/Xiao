@@ -600,6 +600,14 @@ impl Toolchain {
             }
             args.push(path_text(runtime_library));
             args.extend(self.native_static_libraries.iter().cloned());
+            if target.object_format == ObjectFormat::Coff
+                && runtime_components
+                    .iter()
+                    .any(|component| component == "crypto")
+            {
+                // getrandom 0.2 的 MSVC 系统源和后备系统源。
+                args.extend(["-Wl,bcrypt.lib,advapi32.lib".to_owned()]);
+            }
         }
         let arg_refs = args.iter().map(String::as_str).collect::<Vec<_>>();
         let result = match run_command(&self.clang, &arg_refs, "clang") {
