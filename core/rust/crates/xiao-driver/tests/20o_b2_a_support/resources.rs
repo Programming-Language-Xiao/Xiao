@@ -152,16 +152,16 @@ pub(super) fn native_resources() {
             let llvm = root.join(format!("{name}-o{level}.ll"));
             fs::write(&llvm, text).unwrap();
             let executable = root.join(format!("{name}-o{level}{}", std::env::consts::EXE_SUFFIX));
-            let linked = Command::new(&toolchain.clang)
-                .args(["-target", target.triple.as_str(), &format!("-O{level}")])
+            let mut link = Command::new(&toolchain.clang);
+            link.args(["-target", target.triple.as_str(), &format!("-O{level}")])
                 .arg(&llvm)
                 .arg(&object)
                 .arg(toolchain.runtime_library.as_ref().unwrap())
-                .args(&toolchain.native_static_libraries)
-                .arg("-o")
-                .arg(&executable)
-                .output()
-                .unwrap();
+                .args(&toolchain.native_static_libraries);
+            if target.object_format == xiao_codegen_llvm::ObjectFormat::Coff {
+                link.args(["-Wl,bcrypt.lib,advapi32.lib"]);
+            }
+            let linked = link.arg("-o").arg(&executable).output().unwrap();
             assert!(linked.status.success(), "{name}: {linked:?}");
             let output = native_output(&executable);
             assert!(!output.status.success(), "{name}必须运行时失败");
@@ -255,16 +255,16 @@ fn native_lifetimes(target: &TargetDescription, toolchain: &Toolchain, root: &st
                 "lifetime-{name}-o{level}{}",
                 std::env::consts::EXE_SUFFIX
             ));
-            let linked = Command::new(&toolchain.clang)
-                .args(["-target", target.triple.as_str(), &format!("-O{level}")])
+            let mut link = Command::new(&toolchain.clang);
+            link.args(["-target", target.triple.as_str(), &format!("-O{level}")])
                 .arg(&llvm)
                 .arg(&object)
                 .arg(toolchain.runtime_library.as_ref().unwrap())
-                .args(&toolchain.native_static_libraries)
-                .arg("-o")
-                .arg(&executable)
-                .output()
-                .unwrap();
+                .args(&toolchain.native_static_libraries);
+            if target.object_format == xiao_codegen_llvm::ObjectFormat::Coff {
+                link.args(["-Wl,bcrypt.lib,advapi32.lib"]);
+            }
+            let linked = link.arg("-o").arg(&executable).output().unwrap();
             assert!(linked.status.success(), "{name}: {linked:?}");
             let output = native_output(&executable);
             assert_eq!(output.status.code(), Some(0), "{name} O{level}: {output:?}");

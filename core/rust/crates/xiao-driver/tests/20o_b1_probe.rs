@@ -847,8 +847,8 @@ fn assert_native_error_code_failure_cleanup(
             let llvm_path = root.join(format!("injected-{case}-o{level}.ll"));
             fs::write(&llvm_path, &text).expect("写测试专用 LLVM");
             // 将 shim 对象置于静态库之前，避免 ELF 链接器的一次扫描漏掉它的 Runtime 引用。
-            let linked = Command::new(&toolchain.clang)
-                .args(["-target", target.triple.as_str(), &format!("-O{level}")])
+            let mut link = Command::new(&toolchain.clang);
+            link.args(["-target", target.triple.as_str(), &format!("-O{level}")])
                 .arg(&llvm_path)
                 .arg(&object)
                 .arg(
@@ -857,7 +857,12 @@ fn assert_native_error_code_failure_cleanup(
                         .as_ref()
                         .expect("真实 Runtime staticlib"),
                 )
-                .args(&toolchain.native_static_libraries)
+                .args(&toolchain.native_static_libraries);
+            if target.object_format == xiao_codegen_llvm::ObjectFormat::Coff {
+                // Rust 静态库按 CGU 合并，非密码程序也会拉入 getrandom 的 BCrypt 引用。
+                link.args(["-Wl,bcrypt.lib,advapi32.lib"]);
+            }
+            let linked = link
                 .arg("-o")
                 .arg(&executable)
                 .output()

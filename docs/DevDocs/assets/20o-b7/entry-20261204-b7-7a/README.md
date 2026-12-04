@@ -12,7 +12,7 @@
 | Linux x64 GNU，WSL2 Ubuntu 26.04 | 10 条精确入口通过，10 次 VM / 20 次原生执行 | 45 组、225 进程通过 | 待运行 | 待运行 |
 | macOS ARM64 | 待运行 | 待运行 | 待运行 | 待运行 |
 
-Windows 首轮教程退出 0。性能首测和最终版复验均退出 0，后者补全每调用计时和采样器身份。Linux 首轮非登录 Bash 缺 Cargo 路径，构建前退出 127，补路径后教程与性能均退出 0。macOS ARM64 本机无可用宿主。actionlint 1.7.11、`git diff --check`、采样器 rustfmt、路径对账、冻结范围核对和 B3/B6 性能协议自检均退出 0。 [Windows 教程](logs/windows-tutorials.zip) · [Windows 首次性能](logs/windows-performance-first.zip) · [Linux 首轮](logs/linux-wsl-first/runtime.stderr.log) · [Linux 教程](logs/linux-wsl-tutorials.zip) · [本地检查](logs/pr/)
+Windows 首轮教程退出 0。性能首测和最终版复验均退出 0，后者补全每调用计时和采样器身份。Linux 首轮非登录 Bash 缺 Cargo 路径，构建前退出 127，补路径后教程与性能均退出 0。macOS ARM64 本机无可用宿主。actionlint 1.7.11、`git diff --check`、采样器 rustfmt、路径对账、冻结范围核对和 B3/B6 性能协议自检均退出 0。 [Windows 教程](logs/windows-tutorials.zip) · [Windows 首次性能](logs/windows-performance-first.zip) · [Linux 首轮](logs/linux-wsl-first/runtime.stderr.log) · [Linux 教程](logs/linux-wsl-tutorials.zip) · [本地检查](logs/pr/actionlint-version.log)
 
 ## 性能与 RSS
 
