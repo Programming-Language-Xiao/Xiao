@@ -9,7 +9,7 @@ use ring::aead::{self as ring_aead, Aad, LessSafeKey, Nonce, UnboundKey};
 use xiao_intrinsics::Capability;
 use zeroize::{Zeroize, Zeroizing};
 
-use crate::crypto::{Reservation, byte_value, copy_bytes, reserve, validate_bytes};
+use crate::crypto::{Reservation, SensitiveBytes, byte_value, reserve, validate_bytes};
 #[cfg(test)]
 use crate::csprng::TestEntropy;
 use crate::csprng::{Slot, fill_entropy, reserve_entropy};
@@ -95,7 +95,7 @@ struct LiveKey {
 impl LiveKey {
     /// 仅借出后端所需的密钥字节。
     fn raw(&self) -> &[u8] {
-        &self.material.0[..KEY_BYTES]
+        &self.material.as_slice()[..KEY_BYTES]
     }
 }
 
@@ -200,10 +200,10 @@ fn new_key_inner<C>(
     let protected = Reservation::acquire(material_len).ok_or_else(limit_error)?;
     let mut live = control.host(|| {
         prepare()?;
-        let mut material = reserve(material_len, "无法分配 AEAD 密钥缓冲区")?;
-        material.resize(material_len, 0);
+        let mut material = SensitiveBytes::reserve(material_len, "无法分配 AEAD 密钥缓冲区")?;
+        material.resize_zeroed(material_len);
         Ok::<_, RuntimeError>(LiveKey {
-            material: SensitiveBytes(material),
+            material,
             nonces,
             sealing: Usage::default(),
             opening: Usage::default(),
@@ -212,7 +212,7 @@ fn new_key_inner<C>(
         })
     })??;
     fill_entropy(
-        &mut live.material.0,
+        live.material.as_mut_slice(),
         &mut control,
         #[cfg(test)]
         test_entropy,
@@ -286,7 +286,7 @@ pub(crate) fn seal_in<C>(
     match &key.nonces {
         NonceState::Auto(next) => {
             let counter = u32::try_from(*next).map_err(|_| key_limit_error())?;
-            nonce[..PREFIX_BYTES].copy_from_slice(&key.material.0[KEY_BYTES..]);
+            nonce[..PREFIX_BYTES].copy_from_slice(&key.material.as_slice()[KEY_BYTES..]);
             nonce[PREFIX_BYTES..].copy_from_slice(&counter.to_be_bytes());
         }
         NonceState::Caller(frontier) => {
@@ -300,11 +300,11 @@ pub(crate) fn seal_in<C>(
     let frame_len = ciphertext_end + TAG_BYTES;
     let mut buffers = Buffers::allocate(frame_len, ad.len(), frame_len, &mut control)?;
     prepare()?;
-    let scratch = &mut buffers.scratch.0;
+    let scratch = &mut buffers.scratch;
     scratch.extend_from_slice(nonce.as_ref());
-    copy_bytes(plaintext, scratch, &mut control)?;
-    scratch.resize(frame_len, 0);
-    copy_bytes(ad, scratch, &mut control)?;
+    scratch.extend_from_values(plaintext, &mut control)?;
+    scratch.resize_zeroed(frame_len);
+    scratch.extend_from_values(ad, &mut control)?;
 
     control.host(|| {
         // 检查点通过后预约，后端失败和此后的中断均保留用量与前沿。
@@ -313,7 +313,7 @@ pub(crate) fn seal_in<C>(
             NonceState::Auto(next) => *next += 1,
             NonceState::Caller(frontier) => *frontier = Some(*nonce),
         }
-        let (frame, ad) = scratch.split_at_mut(frame_len);
+        let (frame, ad) = scratch.as_mut_slice().split_at_mut(frame_len);
         let tag = run_backend(|| {
             backend_key(key.raw())?
                 .seal_in_place_separate_tag(
@@ -366,13 +366,13 @@ pub(crate) fn open_in<C>(
     let usage = key.opening.checked_next(payload_len, ad.len())?;
     let mut buffers = Buffers::allocate(frame.len(), ad.len(), payload_len, &mut control)?;
     prepare()?;
-    let scratch = &mut buffers.scratch.0;
-    copy_bytes(frame, scratch, &mut control)?;
-    copy_bytes(ad, scratch, &mut control)?;
+    let scratch = &mut buffers.scratch;
+    scratch.extend_from_values(frame, &mut control)?;
+    scratch.extend_from_values(ad, &mut control)?;
 
     control.host(|| {
         key.opening = usage;
-        let (frame, ad) = scratch.split_at_mut(frame.len());
+        let (frame, ad) = scratch.as_mut_slice().split_at_mut(frame.len());
         let (nonce, body) = frame.split_at_mut(NONCE_BYTES);
         let plaintext_len = run_backend(|| {
             let nonce = Nonce::try_assume_unique_for_key(nonce).map_err(|_| internal_error())?;
@@ -389,18 +389,6 @@ pub(crate) fn open_in<C>(
     })??;
 
     buffers.publish(NONCE_BYTES..NONCE_BYTES + payload_len, &mut control)
-}
-
-/// 独占持有密钥材料或操作暂存，释放前擦除其中的敏感字节。
-struct SensitiveBytes(Vec<u8>);
-
-impl Drop for SensitiveBytes {
-    /// 在底层缓冲释放前将已写入字节全部置零。
-    fn drop(&mut self) {
-        self.0.as_mut_slice().zeroize();
-        #[cfg(test)]
-        tests::observe_bytes(&self.0);
-    }
 }
 
 /// 暂存待交付的整数槽，失败退出时负责擦除已写入内容。
@@ -444,7 +432,7 @@ impl Buffers {
             /// AEAD 暂存与结果槽共用的分配失败消息。
             const MESSAGE: &str = "无法分配 AEAD 暂存或结果缓冲区";
             Ok::<_, RuntimeError>(Self {
-                scratch: SensitiveBytes(reserve(scratch_len, MESSAGE)?),
+                scratch: SensitiveBytes::reserve(scratch_len, MESSAGE)?,
                 output: PendingOutput(reserve(output_len, MESSAGE)?),
                 _protected: protected,
             })
@@ -457,7 +445,7 @@ impl Buffers {
         range: Range<usize>,
         control: &mut Control<'_, C>,
     ) -> Result<Vec<RuntimeValue>, C> {
-        for &byte in &self.scratch.0[range] {
+        for &byte in &self.scratch.as_slice()[range] {
             self.output.0.push(RuntimeValue::Int(i64::from(byte)));
             control.node()?;
         }

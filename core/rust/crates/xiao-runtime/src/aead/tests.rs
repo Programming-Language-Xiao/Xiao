@@ -8,6 +8,7 @@ use xiao_intrinsics::CAPABILITY_CRYPTO;
 
 use super::*;
 use crate::allocation_testing::heap_observation::HeapCallScope;
+use crate::crypto::tests::BYTES_CLEANUP;
 use crate::crypto::{BUDGET_TEST_LOCK, MAX_OPERATION_BYTES, MAX_PROTECTED_BYTES, protected_bytes};
 use crate::operation_control::CHECKPOINT_NODES;
 use crate::{
@@ -27,17 +28,10 @@ const INTERRUPTS: [&str; 3] = [
 ];
 
 thread_local! {
-    /// 记录本线程最近一次敏感字节缓冲擦除的长度与全零标记。
-    static BYTES_CLEANUP: Cell<Option<(usize, bool)>> = const { Cell::new(None) };
     /// 记录本线程最近一次待交付整数槽擦除的长度与全零标记。
     static OUTPUT_CLEANUP: Cell<Option<(usize, bool)>> = const { Cell::new(None) };
     /// 控制下一次后端密钥构造是否注入失败。
     static REJECT_BACKEND_KEY: Cell<bool> = const { Cell::new(false) };
-}
-
-/// 在敏感缓冲释放前记录长度及是否已全部擦除。
-pub(super) fn observe_bytes(bytes: &[u8]) {
-    BYTES_CLEANUP.set(Some((bytes.len(), bytes.iter().all(|&value| value == 0))));
 }
 
 /// 在待发布结果释放前记录槽数及是否全部为零值整数。

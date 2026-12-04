@@ -2,8 +2,15 @@
 
 use std::sync::atomic::{AtomicUsize, Ordering};
 
+use zeroize::Zeroize;
+
 use crate::operation_control::{Control, Result};
 use crate::{ALLOCATION_CODE, RuntimeError, RuntimeErrorKind, RuntimeResult, RuntimeValue};
+
+/// 共用的敏感缓冲观测与 hash、HMAC 的消息擦除回归。
+#[cfg(test)]
+#[path = "crypto_tests.rs"]
+pub(crate) mod tests;
 
 /// 整块 SHA-2 输入的字节上限，按整数元素计数。
 pub(crate) const MAX_INPUT_BYTES: usize = 65_536;
@@ -48,6 +55,57 @@ impl Drop for Reservation {
     /// 归还该调用预扣的全部暂存字节。
     fn drop(&mut self) {
         PROTECTED_BYTES.fetch_sub(self.0, Ordering::Relaxed);
+    }
+}
+
+/// 独占持有密钥材料或操作暂存，释放前擦除全部已写入字节。
+pub(crate) struct SensitiveBytes(Vec<u8>);
+
+impl SensitiveBytes {
+    /// 一次预留所需空间，从分配成功起负责擦除。
+    pub(crate) fn reserve(capacity: usize, message: &'static str) -> RuntimeResult<Self> {
+        reserve(capacity, message).map(Self)
+    }
+
+    /// 借读已经初始化的字节。
+    pub(crate) fn as_slice(&self) -> &[u8] {
+        self.0.as_slice()
+    }
+
+    /// 借写已经初始化的字节，保留缓冲所有权。
+    pub(crate) fn as_mut_slice(&mut self) -> &mut [u8] {
+        self.0.as_mut_slice()
+    }
+
+    /// 在预留空间中追加连续字节。
+    pub(crate) fn extend_from_slice(&mut self, bytes: &[u8]) {
+        debug_assert!(bytes.len() <= self.0.capacity() - self.0.len());
+        self.0.extend_from_slice(bytes);
+    }
+
+    /// 在预留空间中将未用区间初始化为零，保留已初始化字节。
+    pub(crate) fn resize_zeroed(&mut self, len: usize) {
+        debug_assert!((self.0.len()..=self.0.capacity()).contains(&len));
+        self.0.resize(len, 0);
+    }
+
+    /// 逐项追加输入，复制中断时仍持有已经写入的前缀。
+    pub(crate) fn extend_from_values<C>(
+        &mut self,
+        values: &[RuntimeValue],
+        control: &mut Control<'_, C>,
+    ) -> Result<(), C> {
+        debug_assert!(values.len() <= self.0.capacity() - self.0.len());
+        copy_bytes(values, &mut self.0, control)
+    }
+}
+
+impl Drop for SensitiveBytes {
+    /// 先将已初始化的字节置零，再由字段的析构释放内存。
+    fn drop(&mut self) {
+        self.0.as_mut_slice().zeroize();
+        #[cfg(test)]
+        tests::observe_bytes(&self.0);
     }
 }
 

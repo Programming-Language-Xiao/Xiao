@@ -4,7 +4,9 @@ use std::panic::{UnwindSafe, catch_unwind};
 
 use ring::hmac::{self as ring_hmac, Algorithm, Tag};
 
-use crate::crypto::{MAX_INPUT_BYTES, Reservation, copy_bytes, reserve, validate_bytes};
+use crate::crypto::{
+    MAX_INPUT_BYTES, Reservation, SensitiveBytes, copy_bytes, reserve, validate_bytes,
+};
 use crate::operation_control::{CheckpointResult, Control, Result};
 use crate::{RuntimeError, RuntimeErrorKind, RuntimeResult, RuntimeValue};
 
@@ -24,8 +26,10 @@ pub(crate) fn sign<C>(
     validate_bytes(data, &mut control)?;
 
     let (_reservation, mut input, mut output) = buffers(data.len(), tag_len, &mut control)?;
-    copy_bytes(data, &mut input, &mut control)?;
-    let tag = call_backend(&mut control, || compute_tag(algorithm, key, &input))?;
+    input.extend_from_values(data, &mut control)?;
+    let tag = call_backend(&mut control, || {
+        compute_tag(algorithm, key, input.as_slice())
+    })?;
     let tag = tag.as_ref();
     if tag.len() != tag_len {
         return Err(internal_error().into());
@@ -69,9 +73,9 @@ fn verify_with_backend<C>(
     validate_bytes(tag, &mut control)?;
 
     let (_reservation, mut input, mut received) = buffers(data.len(), tag_len, &mut control)?;
-    copy_bytes(data, &mut input, &mut control)?;
+    input.extend_from_values(data, &mut control)?;
     copy_bytes(tag, &mut received, &mut control)?;
-    let computed = call_backend(&mut control, || compute(algorithm, key, &input))?;
+    let computed = call_backend(&mut control, || compute(algorithm, key, input.as_slice()))?;
     let computed = computed.as_ref();
     if computed.len() != tag_len || received.len() != tag_len {
         return Err(internal_error().into());
@@ -119,7 +123,7 @@ fn buffers<T, C>(
     input_len: usize,
     other_len: usize,
     control: &mut Control<'_, C>,
-) -> Result<(Reservation, Vec<u8>, Vec<T>), C> {
+) -> Result<(Reservation, SensitiveBytes, Vec<T>), C> {
     let requested = other_len
         .checked_mul(size_of::<T>())
         .and_then(|bytes| bytes.checked_add(input_len))
@@ -128,13 +132,18 @@ fn buffers<T, C>(
     let (input, other) = control.host(|| {
         /// 紧凑输入与标签缓冲共用的分配失败消息。
         const MESSAGE: &str = "无法分配 HMAC 暂存或结果缓冲区";
-        Ok::<_, RuntimeError>((reserve(input_len, MESSAGE)?, reserve(other_len, MESSAGE)?))
+        Ok::<_, RuntimeError>((
+            SensitiveBytes::reserve(input_len, MESSAGE)?,
+            reserve(other_len, MESSAGE)?,
+        ))
     })??;
     Ok((reservation, input, other))
 }
 
 /// 使用唯一的后端计算完整标签。密钥字节只借给 ring。
 fn compute_tag(algorithm: Algorithm, key: &[u8], data: &[u8]) -> Tag {
+    #[cfg(test)]
+    crate::crypto::tests::fail_backend_if_requested();
     ring_hmac::sign(&ring_hmac::Key::new(algorithm, key), data)
 }
 

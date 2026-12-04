@@ -4,7 +4,7 @@ use std::panic::{UnwindSafe, catch_unwind};
 
 use ring::digest::{self as ring_digest, Algorithm, Digest};
 
-use crate::crypto::{MAX_INPUT_BYTES, Reservation, copy_bytes, reserve, validate_bytes};
+use crate::crypto::{MAX_INPUT_BYTES, Reservation, SensitiveBytes, reserve, validate_bytes};
 use crate::operation_control::{CheckpointResult, Control, Result};
 use crate::{RuntimeError, RuntimeErrorKind, RuntimeResult, RuntimeValue};
 
@@ -70,14 +70,16 @@ fn execute<T, R, C>(
         /// 摘要输入暂存和结果槽共用的分配失败消息。
         const MESSAGE: &str = "无法分配摘要暂存或结果缓冲区";
         Ok::<_, RuntimeError>((
-            reserve::<u8>(data.len(), MESSAGE)?,
+            SensitiveBytes::reserve(data.len(), MESSAGE)?,
             reserve::<T>(output_slots, MESSAGE)?,
         ))
     })??;
-    copy_bytes(data, &mut input, &mut control)?;
+    input.extend_from_values(data, &mut control)?;
 
     let digest = checked_backend(algorithm, digest_len, &mut control, || {
-        ring_digest::digest(algorithm, &input)
+        #[cfg(test)]
+        crate::crypto::tests::fail_backend_if_requested();
+        ring_digest::digest(algorithm, input.as_slice())
     })?;
     let result = encode(output, digest.as_ref())?;
     control.finish(result)
