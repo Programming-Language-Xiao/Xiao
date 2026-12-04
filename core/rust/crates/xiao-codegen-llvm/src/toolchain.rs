@@ -600,12 +600,9 @@ impl Toolchain {
             }
             args.push(path_text(runtime_library));
             args.extend(self.native_static_libraries.iter().cloned());
-            if target.object_format == ObjectFormat::Coff
-                && runtime_components
-                    .iter()
-                    .any(|component| component == "crypto")
-            {
-                // getrandom 0.2 的 MSVC 系统源和后备系统源。
+            if target.object_format == ObjectFormat::Coff {
+                // Rust 静态库按 CGU 合并对象，非密码程序的基础符号也可能拉入
+                // getrandom 0.2 的 BCrypt/RtlGenRandom 引用，统一追加系统库。
                 args.extend(["-Wl,bcrypt.lib,advapi32.lib".to_owned()]);
             }
         }
