@@ -14,10 +14,12 @@ use crate::{
     ALLOCATION_CODE, CONCURRENCY_CANCELLED_CODE, RESOURCE_CLOSED_CODE, TYPE_MISMATCH_CODE,
 };
 
+/// B7-0 固定的已知答案向量，包含完整 AEAD 对照数据。
 const FROZEN_VECTORS: &str = include_str!(concat!(
     env!("CARGO_MANIFEST_DIR"),
     "/../../../../docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/vectors/known-answer.tsv"
 ));
+/// 契约测试覆盖的两类驱动中断与并发取消身份。
 const INTERRUPTS: [&str; 3] = [
     "X09-DRIVER-001",
     "X09-DRIVER-002",
@@ -25,15 +27,20 @@ const INTERRUPTS: [&str; 3] = [
 ];
 
 thread_local! {
+    /// 记录本线程最近一次敏感字节缓冲擦除的长度与全零标记。
     static BYTES_CLEANUP: Cell<Option<(usize, bool)>> = const { Cell::new(None) };
+    /// 记录本线程最近一次待交付整数槽擦除的长度与全零标记。
     static OUTPUT_CLEANUP: Cell<Option<(usize, bool)>> = const { Cell::new(None) };
+    /// 控制下一次后端密钥构造是否注入失败。
     static REJECT_BACKEND_KEY: Cell<bool> = const { Cell::new(false) };
 }
 
+/// 在敏感缓冲释放前记录长度及是否已全部擦除。
 pub(super) fn observe_bytes(bytes: &[u8]) {
     BYTES_CLEANUP.set(Some((bytes.len(), bytes.iter().all(|&value| value == 0))));
 }
 
+/// 在待发布结果释放前记录槽数及是否全部为零值整数。
 pub(super) fn observe_output(output: &[RuntimeValue]) {
     OUTPUT_CLEANUP.set(Some((
         output.len(),
@@ -43,10 +50,12 @@ pub(super) fn observe_output(output: &[RuntimeValue]) {
     )));
 }
 
+/// 读取并清除单次后端密钥构造故障的注入标记。
 pub(super) fn reject_backend_key() -> bool {
     REJECT_BACKEND_KEY.replace(false)
 }
 
+/// 串行回放 AEAD 的冻结向量、校验、资源及失败收口契约。
 #[test]
 fn frozen_contract() {
     let _guard = BUDGET_TEST_LOCK.lock().unwrap();
@@ -60,10 +69,12 @@ fn frozen_contract() {
     assert_released();
 }
 
+/// 模拟始终允许继续执行的运行检查点。
 fn ready() -> CheckpointResult<&'static str> {
     Ok(())
 }
 
+/// 核对错误身份与类别，并确认认证失败的参数为空。
 fn assert_error<T>(result: Result<T, &str>, code: &str, kind: RuntimeErrorKind) {
     let Err(Failure::Runtime(error)) = result else {
         panic!("预期 Runtime 错误 {code}");
@@ -75,15 +86,18 @@ fn assert_error<T>(result: Result<T, &str>, code: &str, kind: RuntimeErrorKind) 
     }
 }
 
+/// 断言操作返回指定身份的运行中断。
 fn assert_interrupted<T>(result: Result<T, &str>, reason: &str) {
     assert!(matches!(result, Err(Failure::Interrupted(actual)) if actual == reason));
 }
 
+/// 核对 AEAD 密钥槽与进程保护内存预约均已归还。
 fn assert_released() {
     assert_eq!(LIVE_KEYS.load(Ordering::Relaxed), 0);
     assert_eq!(protected_bytes(), 0);
 }
 
+/// 将原始测试字节转换为内核接收的整数槽序列。
 fn runtime_bytes(bytes: &[u8]) -> Vec<RuntimeValue> {
     bytes
         .iter()
@@ -91,6 +105,7 @@ fn runtime_bytes(bytes: &[u8]) -> Vec<RuntimeValue> {
         .collect()
 }
 
+/// 将公开向量的十六进制文本恢复为字节序列。
 fn unhex(hex: &str) -> Vec<u8> {
     assert_eq!(hex.len() % 2, 0);
     hex.as_bytes()
@@ -104,6 +119,7 @@ fn unhex(hex: &str) -> Vec<u8> {
         .collect()
 }
 
+/// 以已授权的模式和指定测试熵源执行密钥创建内核。
 fn run_key(
     mode: &RuntimeValue,
     checkpoint: impl FnMut() -> CheckpointResult<&'static str>,
@@ -112,30 +128,36 @@ fn run_key(
     new_key_inner(mode, CAPABILITY_CRYPTO, checkpoint, Some(&mut entropy))
 }
 
+/// 用固定字节填满目标切片，模拟一次完整的熵源写入。
 fn full(dest: &mut [u8]) -> Option<usize> {
     dest.fill(0xa5);
     Some(dest.len())
 }
 
+/// 在意外访问熵源时立即令测试失败。
 fn forbidden_source(_: &mut [u8]) -> Option<usize> {
     panic!("不应访问熵源");
 }
 
+/// 使用确定性测试熵源创建指定模式的存活密钥。
 fn fixture(mode: &str) -> AeadKeyState {
     run_key(&RuntimeValue::new_string(mode).unwrap(), ready, full).unwrap()
 }
 
+/// 分别核对封装与解封方向的尝试次数及累计字节数。
 fn assert_usage(key: &AeadKeyState, sealing: (u64, u64), opening: (u64, u64)) {
     let key = key.live.as_ref().unwrap();
     assert_eq!((key.sealing.attempts, key.sealing.bytes), sealing);
     assert_eq!((key.opening.attempts, key.opening.bytes), opening);
 }
 
+/// 消费两类清理记录，断言指定数量的字节与输出槽均已擦除。
 fn assert_cleanup(bytes: usize, output: usize) {
     assert_eq!(BYTES_CLEANUP.take(), Some((bytes, true)));
     assert_eq!(OUTPUT_CLEANUP.take(), Some((output, true)));
 }
 
+/// 回放 RFC 认证加密向量，核对完整帧、认证结果与双向用量。
 fn known_answer_and_authentication() {
     let (input, key, nonce, ad, ciphertext_and_tag) = FROZEN_VECTORS
         .lines()
@@ -196,6 +218,7 @@ fn known_answer_and_authentication() {
     assert_usage(&key, (1, charged), (6, 6 * charged));
 }
 
+/// 翻转测试整数槽的最低位以构造篡改样本。
 fn flip(value: &mut RuntimeValue) {
     let RuntimeValue::Int(byte) = value else {
         panic!("只篡改整数槽");
@@ -203,6 +226,7 @@ fn flip(value: &mut RuntimeValue) {
     *byte ^= 1;
 }
 
+/// 核对统一的认证失败身份及暂存擦除，确认没有明文槽交付。
 fn assert_auth_failure(key: &mut AeadKeyState, frame: &[RuntimeValue], ad: &[RuntimeValue]) {
     assert_error(
         open(key, frame, ad, ready),
@@ -212,6 +236,7 @@ fn assert_auth_failure(key: &mut AeadKeyState, frame: &[RuntimeValue], ad: &[Run
     assert_cleanup(frame.len() + ad.len(), 0);
 }
 
+/// 核对创建、封装和解封的拒绝优先级以及销毁后的错误身份。
 fn validation_order() {
     let invalid_mode = RuntimeValue::new_string("Auto").unwrap();
     let no_checkpoint =
@@ -357,6 +382,7 @@ fn validation_order() {
     assert!(matches!(caller.raw(), Err(error) if error.code() == RESOURCE_CLOSED_CODE));
 }
 
+/// 核对自动 nonce 的计数边界与调用方 nonce 的严格递增约束。
 fn nonce_modes() {
     let mut auto = fixture("auto");
     for counter in [0, 1] {
@@ -404,12 +430,14 @@ fn nonce_modes() {
     assert_usage(&caller, (3, 0), (0, 0));
 }
 
+/// 封装空帧并核对 nonce 的固定测试前缀与大端计数值。
 fn assert_auto_nonce(key: &mut AeadKeyState, counter: u32) {
     let frame = seal(key, &[], &[], ready).unwrap();
     assert!(frame[..PREFIX_BYTES] == runtime_bytes(&[0xa5; PREFIX_BYTES]));
     assert!(frame[PREFIX_BYTES..NONCE_BYTES] == runtime_bytes(&counter.to_be_bytes()));
 }
 
+/// 核对单次长度上限与密钥双向累计额度的独立计费边界。
 fn length_and_key_limits() {
     let mut key = fixture("auto");
     let mut plaintext = vec![RuntimeValue::Int(0x5b); MAX_PLAINTEXT_BYTES];
@@ -496,6 +524,7 @@ fn length_and_key_limits() {
     );
 }
 
+/// 验证密钥槽、共用取熵槽及保护内存额度的超限拒绝和释放后重试。
 fn shared_resources() {
     let mode = RuntimeValue::new_string("caller").unwrap();
     let mut keys: Vec<_> = (0..MAX_PROCESS_KEYS)
@@ -563,6 +592,7 @@ fn shared_resources() {
     assert_eq!(protected_bytes(), KEY_BYTES);
 }
 
+/// 注入分配和后端故障，核对资源回收、用量登记边界与后续重试。
 fn allocation_and_backend_failures() {
     let mode = RuntimeValue::new_string("auto").unwrap();
     {
@@ -653,6 +683,7 @@ fn allocation_and_backend_failures() {
     assert!(open(&mut key, &frame, &ad, ready).unwrap() == plaintext);
 }
 
+/// 构造在指定检查点序号返回给定中断身份的运行控制闭包。
 fn interrupt_at(at: usize, reason: &'static str) -> impl FnMut() -> CheckpointResult<&'static str> {
     let mut checks = 0;
     move || {
@@ -661,6 +692,7 @@ fn interrupt_at(at: usize, reason: &'static str) -> impl FnMut() -> CheckpointRe
     }
 }
 
+/// 核对各操作中断后的用量、缓冲擦除及密钥释放契约。
 fn interruptions_and_cleanup() {
     let mode = RuntimeValue::new_string("auto").unwrap();
     for reason in INTERRUPTS {

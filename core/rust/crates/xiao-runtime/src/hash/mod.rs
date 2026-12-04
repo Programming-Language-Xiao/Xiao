@@ -35,6 +35,7 @@ pub(crate) fn hex_digest<C>(
     checkpoint: impl FnMut() -> CheckpointResult<C>,
 ) -> Result<String, C> {
     execute(algorithm, data, checkpoint, 2, |mut output, digest| {
+        /// 十六进制编码中按半字节索引的小写字符表。
         const HEX: &[u8; 16] = b"0123456789abcdef";
         for &byte in digest {
             output.push(HEX[usize::from(byte >> 4)]);
@@ -66,6 +67,7 @@ fn execute<T, R, C>(
         .ok_or_else(limit_error)?;
     let _reservation = Reservation::acquire(requested).ok_or_else(limit_error)?;
     let (mut input, output) = control.host(|| {
+        /// 摘要输入暂存和结果槽共用的分配失败消息。
         const MESSAGE: &str = "无法分配摘要暂存或结果缓冲区";
         Ok::<_, RuntimeError>((
             reserve::<u8>(data.len(), MESSAGE)?,

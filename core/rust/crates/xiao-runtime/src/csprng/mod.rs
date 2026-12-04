@@ -12,13 +12,19 @@ use crate::operation_control::{CHECKPOINT_BYTES, CheckpointResult, Control, Resu
 use crate::resources::require_capability;
 use crate::{RuntimeError, RuntimeErrorKind, RuntimeValue};
 
+/// 冻结的熵源、校验顺序、并发额度和失败清理测试。
 #[cfg(test)]
 mod tests;
 
+/// 单次读取可交付的最大秘密字节数。
 const MAX_READ_BYTES: usize = 65_536;
+/// 进程内允许同时存活的秘密缓冲数量上限。
 const MAX_PROCESS_SECRETS: usize = 256;
+/// CSPRNG 与 AEAD 共用的进程取熵并发数上限。
 const MAX_ENTROPY_OPERATIONS: usize = 64;
+/// 进程内已预约的秘密槽数。
 static LIVE_SECRETS: AtomicUsize = AtomicUsize::new(0);
+/// 进程内已预约的取熵槽数。
 static ENTROPY_OPERATIONS: AtomicUsize = AtomicUsize::new(0);
 
 /// 持有进程级秘密槽和保护预算。所拥有的缓冲在释放前擦除。
@@ -41,12 +47,14 @@ impl SecretBytes {
 }
 
 impl fmt::Debug for SecretBytes {
+    /// 输出固定类型名称，避免调试信息泄露秘密字节。
     fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
         formatter.write_str("SecretBytes")
     }
 }
 
 impl Drop for SecretBytes {
+    /// 在释放秘密缓冲前擦除内容，再由持有的预约归还额度。
     fn drop(&mut self) {
         self.bytes.as_mut_slice().zeroize();
         #[cfg(test)]
@@ -70,6 +78,7 @@ impl Slot {
 }
 
 impl Drop for Slot {
+    /// 离开作用域时原子归还一个已预约的资源槽。
     fn drop(&mut self) {
         self.0.fetch_sub(1, Ordering::Relaxed);
     }
@@ -99,6 +108,7 @@ pub(crate) fn read<C>(
 #[cfg(test)]
 pub(crate) type TestEntropy<'a> = dyn FnMut(&mut [u8]) -> Option<usize> + 'a;
 
+/// 按类型、能力、控制和长度顺序校验，预约额度并交付完整秘密缓冲。
 fn read_inner<C>(
     count: &RuntimeValue,
     granted_capabilities: u64,
@@ -164,6 +174,7 @@ pub(crate) fn fill_entropy<C>(
     Ok(())
 }
 
+/// 请求长度超出允许范围时的冻结错误。
 fn length_error() -> RuntimeError {
     RuntimeError::new(
         RuntimeErrorKind::Other,
@@ -173,6 +184,7 @@ fn length_error() -> RuntimeError {
     )
 }
 
+/// 秘密槽、取熵槽或保护内存额度耗尽时的资源错误。
 fn limit_error() -> RuntimeError {
     RuntimeError::new(
         RuntimeErrorKind::Resource,
@@ -182,6 +194,7 @@ fn limit_error() -> RuntimeError {
     )
 }
 
+/// 熵源失败或报告无效写入长度时的统一错误。
 fn entropy_error() -> RuntimeError {
     RuntimeError::new(
         RuntimeErrorKind::Resource,

@@ -15,6 +15,7 @@ use crate::operation_control::Failure;
 use crate::{ALLOCATION_CODE, CONCURRENCY_CANCELLED_CODE, TYPE_MISMATCH_CODE};
 
 thread_local! {
+    /// 记录本测试线程最近一次秘密缓冲擦除的长度与全零标记。
     static CLEANUP: Cell<Option<(usize, bool)>> = const { Cell::new(None) };
 }
 
@@ -23,6 +24,7 @@ pub(super) fn observe_cleanup(bytes: &[u8]) {
     CLEANUP.set(Some((bytes.len(), bytes.iter().all(|&byte| byte == 0))));
 }
 
+/// 串行回放 CSPRNG 的校验、熵源、并发和失败清理契约。
 #[test]
 fn frozen_contract() {
     let _guard = BUDGET_TEST_LOCK.lock().unwrap();
@@ -35,10 +37,12 @@ fn frozen_contract() {
     interruptions();
 }
 
+/// 模拟始终允许继续执行的运行检查点。
 fn ready() -> CheckpointResult<&'static str> {
     Ok(())
 }
 
+/// 以已授权的整数请求和指定测试熵源执行取熵内核。
 fn run(
     count: i64,
     checkpoint: impl FnMut() -> CheckpointResult<&'static str>,
@@ -52,15 +56,18 @@ fn run(
     )
 }
 
+/// 用固定字节填满请求切片，模拟一次完整的熵源写入。
 fn full(dest: &mut [u8]) -> Option<usize> {
     dest.fill(0xa5);
     Some(dest.len())
 }
 
+/// 在意外访问熵源时立即令测试失败。
 fn forbidden_source(_: &mut [u8]) -> Option<usize> {
     panic!("不应访问熵源");
 }
 
+/// 断言取熵失败的稳定错误码与 Runtime 错误类别。
 fn assert_error(result: Result<SecretBytes, &'static str>, code: &str, kind: RuntimeErrorKind) {
     let Err(Failure::Runtime(error)) = result else {
         panic!("预期 Runtime 错误 {code}");
@@ -69,12 +76,14 @@ fn assert_error(result: Result<SecretBytes, &'static str>, code: &str, kind: Run
     assert_eq!(error.kind(), kind);
 }
 
+/// 核对秘密槽、取熵槽和保护内存预约均已归还。
 fn assert_released() {
     assert_eq!(LIVE_SECRETS.load(Ordering::Relaxed), 0);
     assert_eq!(ENTROPY_OPERATIONS.load(Ordering::Relaxed), 0);
     assert_eq!(protected_bytes(), 0);
 }
 
+/// 核对类型、能力、入口中断和长度检查的优先级。
 fn validation_order() {
     for (count, code, kind) in [
         (
@@ -118,6 +127,7 @@ fn validation_order() {
     assert_released();
 }
 
+/// 验证实际系统熵读取的长度边界、释放擦除和调试文本约定。
 fn system_source() {
     for count in [1, 65_536] {
         let heap = HeapCallScope::new();
@@ -141,6 +151,7 @@ fn system_source() {
     );
 }
 
+/// 填满秘密槽或保护内存预算，核对拒绝和释放后的重试。
 fn resource_limits() {
     let mut secrets: Vec<_> = (0..256).map(|_| run(1, ready, full).unwrap()).collect();
     assert_eq!(protected_bytes(), 256);
@@ -170,6 +181,7 @@ fn resource_limits() {
     assert_released();
 }
 
+/// 占满并发取熵槽，验证超限拒绝及工作线程退出后的额度回收。
 fn concurrent_entropy() {
     thread::scope(|scope| {
         let (entered, signals) = mpsc::channel();
@@ -214,6 +226,7 @@ fn concurrent_entropy() {
     assert_eq!(run(1, ready, full).unwrap().len(), 1);
 }
 
+/// 模拟短读、非法写入量和异常，核对补齐行为与失败回收。
 fn short_reads_and_failures() {
     let heap = HeapCallScope::new();
     let mut lengths = [0; 3];
@@ -266,6 +279,7 @@ fn short_reads_and_failures() {
     assert_eq!(run(11, ready, full).unwrap().len(), 11);
 }
 
+/// 注入秘密缓冲申请失败，验证额度归还且重试成功。
 fn allocation_failure() {
     let heap = HeapCallScope::new();
     heap.fail_once_at_size(73);
@@ -286,8 +300,11 @@ fn short(dest: &mut [u8]) -> Option<usize> {
     full(&mut dest[..len])
 }
 
+/// 逐个中断取熵检查点，核对中断身份、擦除、额度回收及后续重试。
 fn interruptions() {
+    /// 跨过两个完整取熵分块并带一个尾字节的请求长度。
     const COUNT: i64 = 8193;
+    /// 短读夹具一次成功读取应经过的运行检查点总数。
     const CHECKPOINTS: usize = 14;
     let mut checks = 0;
     drop(

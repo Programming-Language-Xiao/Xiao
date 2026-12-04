@@ -126,6 +126,7 @@ fn buffers<T, C>(
         .ok_or_else(limit_error)?;
     let reservation = Reservation::acquire(requested).ok_or_else(limit_error)?;
     let (input, other) = control.host(|| {
+        /// 紧凑输入与标签缓冲共用的分配失败消息。
         const MESSAGE: &str = "无法分配 HMAC 暂存或结果缓冲区";
         Ok::<_, RuntimeError>((reserve(input_len, MESSAGE)?, reserve(other_len, MESSAGE)?))
     })??;
