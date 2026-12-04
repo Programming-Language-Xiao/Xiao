@@ -54,11 +54,12 @@ impl Drop for SecretBytes {
     }
 }
 
-/// 预约进程内的一个秘密槽或取熵操作，离开作用域时归还。
-struct Slot(&'static AtomicUsize);
+/// 预约进程内的一个密码资源槽，离开作用域时归还。
+pub(crate) struct Slot(&'static AtomicUsize);
 
 impl Slot {
-    fn acquire(counter: &'static AtomicUsize, limit: usize) -> Option<Self> {
+    /// 按指定资源的进程上限预约一个槽。
+    pub(crate) fn acquire(counter: &'static AtomicUsize, limit: usize) -> Option<Self> {
         counter
             .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |used| {
                 (used < limit).then_some(used + 1)
@@ -72,6 +73,11 @@ impl Drop for Slot {
     fn drop(&mut self) {
         self.0.fetch_sub(1, Ordering::Relaxed);
     }
+}
+
+/// 预约 CSPRNG 与 AEAD 共用的进程取熵槽。
+pub(crate) fn reserve_entropy() -> Option<Slot> {
+    Slot::acquire(&ENTROPY_OPERATIONS, MAX_ENTROPY_OPERATIONS)
 }
 
 /// 读取完整的秘密缓冲。调用方传入一个整数槽及当前请求的运行控制。
@@ -91,13 +97,13 @@ pub(crate) fn read<C>(
 
 /// 测试夹具报告本次写入的长度，`None` 表示源失败。
 #[cfg(test)]
-type TestEntropy<'a> = dyn FnMut(&mut [u8]) -> Option<usize> + 'a;
+pub(crate) type TestEntropy<'a> = dyn FnMut(&mut [u8]) -> Option<usize> + 'a;
 
 fn read_inner<C>(
     count: &RuntimeValue,
     granted_capabilities: u64,
     mut checkpoint: impl FnMut() -> CheckpointResult<C>,
-    #[cfg(test)] mut test_entropy: Option<&mut TestEntropy<'_>>,
+    #[cfg(test)] test_entropy: Option<&mut TestEntropy<'_>>,
 ) -> Result<SecretBytes, C> {
     let RuntimeValue::Int(count) = count else {
         return Err(RuntimeError::type_mismatch("int", count.type_name()).into());
@@ -110,8 +116,7 @@ fn read_inner<C>(
         .ok_or_else(length_error)?;
 
     let slot = Slot::acquire(&LIVE_SECRETS, MAX_PROCESS_SECRETS).ok_or_else(limit_error)?;
-    let _entropy_slot =
-        Slot::acquire(&ENTROPY_OPERATIONS, MAX_ENTROPY_OPERATIONS).ok_or_else(limit_error)?;
+    let _entropy_slot = reserve_entropy().ok_or_else(limit_error)?;
     let protected = Reservation::acquire(count).ok_or_else(limit_error)?;
     let mut secret = control.host(|| {
         let mut bytes = reserve(count, "无法分配秘密缓冲区")?;
@@ -123,8 +128,23 @@ fn read_inner<C>(
         })
     })??;
 
+    fill_entropy(
+        &mut secret.bytes,
+        &mut control,
+        #[cfg(test)]
+        test_entropy,
+    )?;
+    control.finish(secret)
+}
+
+/// 通过同一系统源原地填满缓冲。调用方持有取熵槽并负责擦除失败缓冲。
+pub(crate) fn fill_entropy<C>(
+    bytes: &mut [u8],
+    control: &mut Control<'_, C>,
+    #[cfg(test)] mut test_entropy: Option<&mut TestEntropy<'_>>,
+) -> Result<(), C> {
     let source = SystemRandom::new();
-    for mut remaining in secret.bytes.chunks_mut(CHECKPOINT_BYTES) {
+    for mut remaining in bytes.chunks_mut(CHECKPOINT_BYTES) {
         while !remaining.is_empty() {
             let written = control.host(|| {
                 #[cfg(test)]
@@ -141,7 +161,7 @@ fn read_inner<C>(
             remaining = &mut remaining[written..];
         }
     }
-    control.finish(secret)
+    Ok(())
 }
 
 fn length_error() -> RuntimeError {

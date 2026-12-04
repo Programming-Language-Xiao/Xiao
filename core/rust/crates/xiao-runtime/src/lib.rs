@@ -33,6 +33,14 @@ pub mod serialization;
 /// VM 使用的不透明 Runtime/Thread/Task/Pool 句柄适配。
 mod vm_concurrency;
 
+/// B7 整块 ChaCha20-Poly1305 与密钥配额内核。
+#[cfg(any(
+    all(target_os = "windows", target_arch = "x86_64", target_env = "msvc"),
+    all(target_os = "linux", target_arch = "x86_64", target_env = "gnu"),
+    all(target_os = "macos", target_arch = "aarch64"),
+))]
+#[allow(dead_code, reason = "B7-4 的内核由 B7-6 接入运行入口")]
+mod aead;
 /// gzip 与 zlib 的整块压缩和解压。
 pub mod compression;
 /// 数组、元组、字典表、字典列和集合的运行对象。

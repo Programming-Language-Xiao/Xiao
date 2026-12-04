@@ -77,7 +77,7 @@ pub(crate) fn copy_bytes<C>(
 }
 
 /// 逐项区分错误的 Runtime 类型和越界整数。
-fn byte_value(value: &RuntimeValue) -> RuntimeResult<u8> {
+pub(crate) fn byte_value(value: &RuntimeValue) -> RuntimeResult<u8> {
     let RuntimeValue::Int(value) = value else {
         return Err(RuntimeError::type_mismatch("int", value.type_name()));
     };
