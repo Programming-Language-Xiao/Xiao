@@ -22,11 +22,10 @@ REPO = b3.REPO
 FREEZE = f"{tutorials.FREEZE}/freeze.json"
 BUDGET = json.loads((REPO / FREEZE).read_bytes())["performance"]
 MODULES = tutorials.MODULES
-# hash/HMAC 的 16→32 KiB 在 CI 上跨 L1/L2 工作集，实测固定出现约 3.5 倍的缓存台阶；
-# 冻结输入上限为 64 KiB，故从 32 KiB 起测一个倍增点，并在回执记录该台阶。
-SCALES = {name: (16, 32, 64) for name in MODULES} | {
-    "hash": (32, 64), "hmac": (32, 64), "tls": (4, 8, 16),
-}
+# 非 TLS 模块的 16→32 KiB 在 CI 上跨 L1/L2 工作集，实测固定出现 3.1–3.6 倍缓存台阶；
+# 冻结输入上限为 64 KiB，故四模块从 32 KiB 起测一个倍增点，台阶在回执保留。
+SCALES = {"hash": (32, 64), "hmac": (32, 64), "csprng": (32, 64),
+          "aead": (32, 64), "tls": (4, 8, 16)}
 BACKENDS = {
     "vm": BUDGET["vm_batch_seconds_max"],
     "native-o0": BUDGET["native_batch_seconds_max"],
