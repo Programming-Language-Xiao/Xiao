@@ -1,0 +1,5 @@
+def digest(str algorithm, [int] data) -> [int]
+    return hash_digest(algorithm, data)
+
+def hex_digest(str algorithm, [int] data) -> str
+    return hash_hex_digest(algorithm, data)

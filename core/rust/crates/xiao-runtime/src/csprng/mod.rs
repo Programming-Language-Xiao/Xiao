@@ -10,7 +10,7 @@ use zeroize::Zeroize;
 use crate::crypto::{Reservation, reserve};
 use crate::operation_control::{CHECKPOINT_BYTES, CheckpointResult, Control, Result};
 use crate::resources::require_capability;
-use crate::{RuntimeError, RuntimeErrorKind, RuntimeValue};
+use crate::{RuntimeError, RuntimeErrorKind, RuntimeResult, RuntimeValue};
 
 /// 冻结的熵源、校验顺序、并发额度和失败清理测试。
 #[cfg(test)]
@@ -90,15 +90,27 @@ pub(crate) fn reserve_entropy() -> Option<Slot> {
 }
 
 /// 读取完整的秘密缓冲。调用方传入一个整数槽及当前请求的运行控制。
+#[cfg(test)]
 pub(crate) fn read<C>(
     count: &RuntimeValue,
     granted_capabilities: u64,
     checkpoint: impl FnMut() -> CheckpointResult<C>,
 ) -> Result<SecretBytes, C> {
+    read_in(count, granted_capabilities, checkpoint, || Ok(()))
+}
+
+/// 交付前先调用请求的句柄预留。
+pub(crate) fn read_in<C>(
+    count: &RuntimeValue,
+    granted_capabilities: u64,
+    checkpoint: impl FnMut() -> CheckpointResult<C>,
+    prepare: impl FnOnce() -> RuntimeResult<()>,
+) -> Result<SecretBytes, C> {
     read_inner(
         count,
         granted_capabilities,
         checkpoint,
+        prepare,
         #[cfg(test)]
         None,
     )
@@ -113,6 +125,7 @@ fn read_inner<C>(
     count: &RuntimeValue,
     granted_capabilities: u64,
     mut checkpoint: impl FnMut() -> CheckpointResult<C>,
+    prepare: impl FnOnce() -> RuntimeResult<()>,
     #[cfg(test)] test_entropy: Option<&mut TestEntropy<'_>>,
 ) -> Result<SecretBytes, C> {
     let RuntimeValue::Int(count) = count else {
@@ -129,6 +142,7 @@ fn read_inner<C>(
     let _entropy_slot = reserve_entropy().ok_or_else(limit_error)?;
     let protected = Reservation::acquire(count).ok_or_else(limit_error)?;
     let mut secret = control.host(|| {
+        prepare()?;
         let mut bytes = reserve(count, "无法分配秘密缓冲区")?;
         bytes.resize(count, 0);
         Ok::<_, RuntimeError>(SecretBytes {

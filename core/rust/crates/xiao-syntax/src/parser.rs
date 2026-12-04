@@ -410,6 +410,9 @@ impl<'source> Parser<'source> {
             "fraction" => DeclaredType::Fraction,
             "random_state" => DeclaredType::RandomState,
             "regex_program" => DeclaredType::RegexProgram,
+            "Secret" => DeclaredType::Secret,
+            "AeadKey" => DeclaredType::AeadKey,
+            "TlsSession" => DeclaredType::TlsSession,
             _ => return None,
         })
     }
@@ -572,7 +575,10 @@ impl<'source> Parser<'source> {
                 | DeclaredType::Decimal
                 | DeclaredType::Fraction
                 | DeclaredType::RandomState
-                | DeclaredType::RegexProgram => {
+                | DeclaredType::RegexProgram
+                | DeclaredType::Secret
+                | DeclaredType::AeadKey
+                | DeclaredType::TlsSession => {
                     return None;
                 }
             });

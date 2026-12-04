@@ -495,6 +495,12 @@ pub enum DeclaredType {
     RandomState,
     /// 同一 Runtime 线程持有的不可变正则程序。
     RegexProgram,
+    /// 请求所属的系统随机秘密句柄。
+    Secret,
+    /// 请求所属的 AEAD 密钥句柄。
+    AeadKey,
+    /// 请求所属的 TLS 会话句柄。
+    TlsSession,
     /// 并发线程句柄 `thread<T>`。
     Thread(Box<FunctionTypeAnnotation>),
     /// 并发任务句柄 `task<T>`。
@@ -523,7 +529,10 @@ impl DeclaredType {
             | Self::Decimal
             | Self::Fraction
             | Self::RandomState
-            | Self::RegexProgram => None,
+            | Self::RegexProgram
+            | Self::Secret
+            | Self::AeadKey
+            | Self::TlsSession => None,
             Self::Thread(_)
             | Self::Task(_)
             | Self::Runtime
@@ -545,7 +554,10 @@ impl DeclaredType {
             | Self::Decimal
             | Self::Fraction
             | Self::RandomState
-            | Self::RegexProgram => None,
+            | Self::RegexProgram
+            | Self::Secret
+            | Self::AeadKey
+            | Self::TlsSession => None,
             Self::Thread(_)
             | Self::Task(_)
             | Self::Runtime
@@ -615,6 +627,12 @@ pub enum FunctionTypeAnnotation {
     RandomState,
     /// 同一 Runtime 线程持有的不可变正则程序。
     RegexProgram,
+    /// 请求所属的系统随机秘密句柄。
+    Secret,
+    /// 请求所属的 AEAD 密钥句柄。
+    AeadKey,
+    /// 请求所属的 TLS 会话句柄。
+    TlsSession,
     /// `set<T>` 或 `set<T | U>` 集合类型。
     Set(SetTypeAnnotation),
     /// 一层数组类型注解 `[T]`。
@@ -648,6 +666,9 @@ impl FunctionTypeAnnotation {
             DeclaredType::Fraction => Self::Fraction,
             DeclaredType::RandomState => Self::RandomState,
             DeclaredType::RegexProgram => Self::RegexProgram,
+            DeclaredType::Secret => Self::Secret,
+            DeclaredType::AeadKey => Self::AeadKey,
+            DeclaredType::TlsSession => Self::TlsSession,
             _ => unreachable!("只接受线程局部值的类型"),
         }
     }
@@ -664,6 +685,9 @@ impl FunctionTypeAnnotation {
             Self::Fraction => "fraction".to_owned(),
             Self::RandomState => "random_state".to_owned(),
             Self::RegexProgram => "regex_program".to_owned(),
+            Self::Secret => "Secret".to_owned(),
+            Self::AeadKey => "AeadKey".to_owned(),
+            Self::TlsSession => "TlsSession".to_owned(),
             Self::Set(annotation) => {
                 let members = annotation
                     .members
@@ -1172,6 +1196,9 @@ impl Statement {
                     | DeclaredType::Fraction
                     | DeclaredType::RandomState
                     | DeclaredType::RegexProgram
+                    | DeclaredType::Secret
+                    | DeclaredType::AeadKey
+                    | DeclaredType::TlsSession
                     | DeclaredType::Thread(_)
                     | DeclaredType::Task(_)
                     | DeclaredType::Runtime

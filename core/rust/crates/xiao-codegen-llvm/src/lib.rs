@@ -108,7 +108,8 @@ pub use xiao_optimizer::OptimizationReport;
 /// 版本 30 接通 ABI 1.22 的数值句柄、借读原语与安全点。
 /// 版本 31 接通 ABI 1.23 的正则程序句柄与正则、压缩、格式化借读入口。
 /// 当前版本进入工具链/产物指纹。
-pub const CODEGEN_VERSION: u32 = 31;
+/// 版本 32 接通 ABI 1.24 的 VM 密码入口及三种 TAC 句柄类型。
+pub const CODEGEN_VERSION: u32 = 32;
 
 /// 两种降低器用同一个启动适配器安装原生运行上下文。
 const NATIVE_ENV_ENTRY_DECLARATION: &str =

@@ -959,6 +959,9 @@ impl<'source> Parser<'source> {
                 | FunctionTypeAnnotation::Fraction
                 | FunctionTypeAnnotation::RandomState
                 | FunctionTypeAnnotation::RegexProgram
+                | FunctionTypeAnnotation::Secret
+                | FunctionTypeAnnotation::AeadKey
+                | FunctionTypeAnnotation::TlsSession
                 | FunctionTypeAnnotation::Dict(_)
                 | FunctionTypeAnnotation::Runtime
                 | FunctionTypeAnnotation::Pool
@@ -998,6 +1001,9 @@ impl<'source> Parser<'source> {
                 | FunctionTypeAnnotation::Fraction
                 | FunctionTypeAnnotation::RandomState
                 | FunctionTypeAnnotation::RegexProgram
+                | FunctionTypeAnnotation::Secret
+                | FunctionTypeAnnotation::AeadKey
+                | FunctionTypeAnnotation::TlsSession
                 | FunctionTypeAnnotation::Dict(_)
                 | FunctionTypeAnnotation::Runtime
                 | FunctionTypeAnnotation::Pool
@@ -1015,6 +1021,9 @@ impl<'source> Parser<'source> {
             | FunctionTypeAnnotation::Fraction
             | FunctionTypeAnnotation::RandomState
             | FunctionTypeAnnotation::RegexProgram
+            | FunctionTypeAnnotation::Secret
+            | FunctionTypeAnnotation::AeadKey
+            | FunctionTypeAnnotation::TlsSession
             | FunctionTypeAnnotation::Runtime
             | FunctionTypeAnnotation::Pool => {}
             FunctionTypeAnnotation::Thread(element)

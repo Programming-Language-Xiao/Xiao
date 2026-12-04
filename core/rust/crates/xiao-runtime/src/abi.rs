@@ -810,7 +810,10 @@ fn runtime_to_value(value: &RuntimeValue) -> Result<XiaoValue, i32> {
         )),
         RuntimeValue::TableDropView(_)
         | RuntimeValue::Module(_)
-        | RuntimeValue::ModuleFunction(_, _) => Err(XiaoAbiStatus::InvalidArgument.code()),
+        | RuntimeValue::ModuleFunction(_, _)
+        | RuntimeValue::Secret(_)
+        | RuntimeValue::AeadKey(_)
+        | RuntimeValue::TlsSession(_) => Err(XiaoAbiStatus::InvalidArgument.code()),
     }
 }
 

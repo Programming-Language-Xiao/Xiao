@@ -25,3 +25,6 @@ B4-2B 的 `numeric_intrinsics.rs` 将 34～48 依 `cmath_parameters` 绑定到�
 校验完整调用形状与 `float` 类型，再调用 crate 根的 15 个 Runtime Rust 门面。
 `exec.rs` 按 Cmath 声明类别委派数值模块；后者附原调用 span 并转为 `Fault::Error` 展开，不经过 C ABI 挂起槽；
 源码实参求值顺序、释放计划及 planned 模块门控保持既有规则。
+
+B7-6A 的密码调用沿用值槽参数绑定器，并在 Runtime 的请求上下文借读或移交句柄。
+`runtime_checks.rs` 保存 TAC 运行时检查的操作数判定和稳定错误码，故障路由由解释循环负责。

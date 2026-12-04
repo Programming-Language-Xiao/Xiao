@@ -296,6 +296,7 @@ impl<'source> TypeChecker<'source> {
         let previous_loop_depth = self.loop_depth;
         let previous_loop_concurrency_handles = std::mem::take(&mut self.loop_concurrency_handles);
         self.current_function = Some(FunctionFrame {
+            scope_depth: self.environment.depth() + 1,
             return_type: signature.return_type.clone(),
             saw_return: false,
         });
@@ -820,6 +821,9 @@ fn annotation_type(
         FunctionTypeAnnotation::Fraction => Type::Fraction,
         FunctionTypeAnnotation::RandomState => Type::RandomState,
         FunctionTypeAnnotation::RegexProgram => Type::RegexProgram,
+        FunctionTypeAnnotation::Secret => Type::Secret,
+        FunctionTypeAnnotation::AeadKey => Type::AeadKey,
+        FunctionTypeAnnotation::TlsSession => Type::TlsSession,
         FunctionTypeAnnotation::Set(annotation) => Type::Set(SetType::heterogeneous(
             annotation
                 .members
@@ -912,7 +916,10 @@ fn contains_unresolved_variable(ty: &Type, quantified: &BTreeSet<crate::types::T
         | Type::Decimal
         | Type::Fraction
         | Type::RandomState
-        | Type::RegexProgram => false,
+        | Type::RegexProgram
+        | Type::Secret
+        | Type::AeadKey
+        | Type::TlsSession => false,
     }
 }
 

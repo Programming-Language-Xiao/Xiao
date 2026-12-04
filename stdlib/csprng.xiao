@@ -1,0 +1,8 @@
+def read(int count) -> Secret
+    return csprng_read(count)
+
+def size(Secret secret) -> int
+    return csprng_size(secret)
+
+def destroy(Secret secret) -> none
+    csprng_destroy(secret)

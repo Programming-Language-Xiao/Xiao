@@ -842,7 +842,10 @@ pub(crate) fn runtime_value_matches(value: &RuntimeValue, expected: &Type) -> bo
         | Type::Decimal
         | Type::Fraction
         | Type::RandomState
-        | Type::RegexProgram => false,
+        | Type::RegexProgram
+        | Type::Secret
+        | Type::AeadKey
+        | Type::TlsSession => false,
     }
 }
 

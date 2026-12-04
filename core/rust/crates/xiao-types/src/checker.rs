@@ -103,6 +103,8 @@ pub struct TypeChecker<'source> {
     /// 加载器已解析的官方模块身份。
     official_module: Option<String>,
     intrinsic_calls: BTreeMap<(usize, usize), xiao_intrinsics::IntrinsicId>,
+    /// 由前端解析到长度指令的调用跨度。
+    length_calls: BTreeSet<(usize, usize)>,
     materialization_plans: Vec<ContainerMaterializationPlan>,
     selection_plans: Vec<crate::selection_model::SelectionPlan>,
     broadcast_assignment_plans: Vec<crate::selection_model::BroadcastAssignmentPlan>,
@@ -144,6 +146,8 @@ pub struct TypeChecker<'source> {
 /// 正在检查的函数上下文；只存静态返回约束，不持有运行时栈。
 #[derive(Clone, Debug)]
 struct FunctionFrame {
+    /// 函数的首个作用域层级，用于拒绝捕获外层密码句柄。
+    scope_depth: usize,
     /// 返回类型约束。
     return_type: Type,
     /// 是否已经遇到返回语句。
@@ -192,6 +196,7 @@ impl<'source> TypeChecker<'source> {
             runtime_checks: Vec::new(),
             official_module: None,
             intrinsic_calls: BTreeMap::new(),
+            length_calls: BTreeSet::new(),
             materialization_plans: Vec::new(),
             selection_plans: Vec::new(),
             broadcast_assignment_plans: Vec::new(),
@@ -549,6 +554,7 @@ impl<'source> TypeChecker<'source> {
             diagnostics: self.diagnostics,
             runtime_checks: self.runtime_checks,
             intrinsic_calls: self.intrinsic_calls,
+            length_calls: self.length_calls,
             environment: self.environment,
             materialization_plans: self.materialization_plans,
             selection_plans: self.selection_plans,

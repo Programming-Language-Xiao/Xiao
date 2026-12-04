@@ -29,6 +29,10 @@ struct Row {
     parameters: Vec<(String, String)>,
     module: Option<String>,
     abi_symbol: Option<String>,
+    #[serde(default)]
+    effects: Vec<String>,
+    #[serde(default)]
+    errors_in_order: Vec<String>,
 }
 
 fn main() {
@@ -69,7 +73,7 @@ fn main() {
                 );
             }
             match row.kind.as_str() {
-                "data" => {
+                "data" | "crypto" => {
                     let module = match row.id {
                         64..=87 => "json",
                         88..=89 => "toml",
@@ -80,6 +84,11 @@ fn main() {
                         126..=130 => "regex",
                         131..=134 => "compression",
                         135..=137 => "fmt",
+                        138..=139 => "hash",
+                        140..=141 => "hmac",
+                        142..=144 => "csprng",
+                        145..=149 => "aead",
+                        150..=159 => "tls",
                         _ => panic!("值槽 intrinsic 编号超出已分配范围"),
                     };
                     assert_eq!(
@@ -105,9 +114,20 @@ fn main() {
                     );
                     let names: BTreeSet<_> = row.parameters.iter().map(|(name, _)| name).collect();
                     assert_eq!(names.len(), row.parameters.len());
-                    assert_eq!(row.vm_binding, "data");
-                    assert_eq!(row.abi_binding, "data");
-                    assert_eq!(row.capability, "none");
+                    assert_eq!(row.vm_binding, row.kind);
+                    if row.id >= 138 {
+                        assert_eq!(row.kind, "crypto");
+                        assert_eq!(row.abi_binding, "none");
+                        assert_eq!(row.slot_symbol(), format!("xiao_runtime_{}", row.name));
+                        assert!(!row.effects.is_empty());
+                        assert_eq!(
+                            row.errors_in_order.first().map(String::as_str),
+                            Some("X06-RUNTIME-002")
+                        );
+                    } else {
+                        assert_eq!(row.abi_binding, "data");
+                        assert_eq!(row.capability, "none");
+                    }
                 }
                 "scalar_conversion" => {
                     assert_eq!(row.arity, "one", "标量转换必须是一元: {}", row.name);
@@ -492,7 +512,7 @@ fn main() {
     }
     assert!(ids.contains(&63), "缺少日志 intrinsic 63");
     assert!(
-        (64..=137).all(|id| ids.contains(&id)),
+        (64..=159).all(|id| ids.contains(&id)),
         "数据 intrinsic 编号缺失"
     );
     assert!(
@@ -505,17 +525,21 @@ fn main() {
     let mut generated = String::new();
     generated.push_str("pub static DECLARATIONS: &[IntrinsicDecl] = &[\n");
     for row in &model.intrinsics {
-        let binding = |name: &str| {
-            if row.kind == "data" {
-                format!("Data(DataOperation::{})", pascal(&row.name))
-            } else {
-                pascal(name)
-            }
+        let binding = |name: &str| match name {
+            "data" => format!("Data(DataOperation::{})", pascal(&row.name)),
+            "crypto" => format!("Crypto(CryptoOperation::{})", pascal(&row.name)),
+            _ => pascal(name),
         };
         generated.push_str(&format!("    IntrinsicDecl {{ id: IntrinsicId::new_unchecked({}), public_name: {:?}, kind: IntrinsicKind::{}, signature: Signature {{ arity: Arity::{}, parameter: ValueType::{}, return_type: ValueType::{} }}, effects: Effects::{}, capability: Capability::{}, error_code: {:?}, vm_binding: VmBinding::{}, abi_binding: AbiBinding::{}, status: DeclarationStatus::{}, }},\n", row.id, row.name, pascal(&row.kind), pascal(&row.arity), pascal(&row.parameter_type), pascal(&row.return_type), pascal(&row.effect), pascal(&row.capability), row.error, binding(&row.vm_binding), binding(&row.abi_binding), pascal(&row.status)));
     }
     generated.push_str("] ;\n");
-    generate_data_operations(&mut generated, &model.intrinsics);
+    generate_slot_operations(&mut generated, &model.intrinsics, "data", "DataOperation");
+    generate_slot_operations(
+        &mut generated,
+        &model.intrinsics,
+        "crypto",
+        "CryptoOperation",
+    );
     fs::write(out.join("intrinsics_generated.rs"), generated).expect("写入 intrinsic 生成产物失败");
 }
 
@@ -529,12 +553,14 @@ impl Row {
 }
 
 /// 从同一声明生成值槽入口的形参、官方身份与 C 符号。
-fn generate_data_operations(output: &mut String, rows: &[Row]) {
+fn generate_slot_operations(output: &mut String, rows: &[Row], kind: &str, name: &str) {
     use std::fmt::Write as _;
-    let data: Vec<_> = rows.iter().filter(|row| row.kind == "data").collect();
-    output.push_str(
-        "/// 官方库中采用借读实参和拥有结果槽的操作。\n#[derive(Clone, Copy, Debug, Eq, PartialEq)]\npub enum DataOperation {\n",
-    );
+    let data: Vec<_> = rows.iter().filter(|row| row.kind == kind).collect();
+    writeln!(
+        output,
+        "/// 官方库中采用借读实参和拥有结果槽的操作。\n#[derive(Clone, Copy, Debug, Eq, PartialEq)]\npub enum {name} {{",
+    )
+    .unwrap();
     for row in &data {
         writeln!(
             output,
@@ -544,8 +570,8 @@ fn generate_data_operations(output: &mut String, rows: &[Row]) {
         )
         .unwrap();
     }
-    output.push_str("}\nimpl DataOperation {\n");
-    for (method, doc, result) in [
+    writeln!(output, "}}\nimpl {name} {{").unwrap();
+    let mut methods = vec![
         (
             "parameters",
             "按声明顺序返回必填参数的名称与类型。",
@@ -557,7 +583,19 @@ fn generate_data_operations(output: &mut String, rows: &[Row]) {
             "&'static str",
         ),
         ("symbol", "返回借读 C ABI 的稳定符号。", "&'static str"),
-    ] {
+    ];
+    if kind == "crypto" {
+        methods.extend([
+            ("capability", "返回生效前必须具备的能力。", "Capability"),
+            ("effects", "返回冻结的操作效果。", "&'static [&'static str]"),
+            (
+                "errors_in_order",
+                "按冻结的校验阶段返回可能的错误。",
+                "&'static [&'static str]",
+            ),
+        ]);
+    }
+    for (method, doc, result) in methods {
         writeln!(
             output,
             "    /// {doc}\n    pub const fn {method}(self) -> {result} {{\n        match self {{"
@@ -574,6 +612,9 @@ fn generate_data_operations(output: &mut String, rows: &[Row]) {
                         .join(", ")
                 ),
                 "module" => format!("{:?}", row.module.as_deref().unwrap()),
+                "capability" => format!("Capability::{}", pascal(&row.capability)),
+                "effects" => format!("&{:?}", row.effects),
+                "errors_in_order" => format!("&{:?}", row.errors_in_order),
                 _ => format!("{:?}", row.slot_symbol()),
             };
             writeln!(

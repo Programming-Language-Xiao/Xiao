@@ -122,6 +122,9 @@ pub fn restore_type(ty: &IrType) -> Option<Type> {
         IrType::Fraction => Type::Fraction,
         IrType::RandomState => Type::RandomState,
         IrType::RegexProgram => Type::RegexProgram,
+        IrType::Secret => Type::Secret,
+        IrType::AeadKey => Type::AeadKey,
+        IrType::TlsSession => Type::TlsSession,
         IrType::Variable { id } => Type::Variable(TypeVarId::new(*id)),
         IrType::Scalar { name } => Type::scalar(match name.as_str() {
             "int" => ScalarType::Int,

@@ -37,17 +37,26 @@ pub(super) fn from_program(ir: &IrProgram, program: &TacProgram) -> Vec<String> 
         })
         .collect();
     let includes_root = imports.contains(xiao_standard_library::STANDARD_LIBRARY_NAMESPACE);
-    for_modules(ir, |name| includes_root || imports.contains(name))
+    fingerprints(ir, |name| {
+        (includes_root || imports.contains(name))
+            && (xiao_intrinsics::value_slot_module(name).is_some()
+                || xiao_intrinsics::crypto_module(name))
+    })
 }
 
 /// 从已编译模块的类型化函数体和导出生成与宿主路径无关的身份。
 pub(super) fn for_modules(ir: &IrProgram, included: impl Fn(&str) -> bool) -> Vec<String> {
+    fingerprints(ir, |name| {
+        xiao_intrinsics::value_slot_module(name).is_some() && included(name)
+    })
+}
+
+/// 汇总当前载体选中的标准库定义及其共享工具身份。
+fn fingerprints(ir: &IrProgram, included: impl Fn(&str) -> bool) -> Vec<String> {
     let mut fingerprints = ir
         .modules
         .iter()
-        .filter(|module| {
-            xiao_intrinsics::value_slot_module(&module.name).is_some() && included(&module.name)
-        })
+        .filter(|module| included(&module.name))
         .map(|module| {
             let definition = serde_json::to_vec(&(&module.body, &module.symbols))
                 .expect("类型化模块包含可序列化定义");

@@ -716,6 +716,9 @@ fn standard_module_function_signatures(
             FunctionTypeAnnotation::Fraction => Type::Fraction,
             FunctionTypeAnnotation::RandomState => Type::RandomState,
             FunctionTypeAnnotation::RegexProgram => Type::RegexProgram,
+            FunctionTypeAnnotation::Secret => Type::Secret,
+            FunctionTypeAnnotation::AeadKey => Type::AeadKey,
+            FunctionTypeAnnotation::TlsSession => Type::TlsSession,
             FunctionTypeAnnotation::None => Type::None,
             FunctionTypeAnnotation::Set(annotation) => Type::Set(SetType::heterogeneous(
                 annotation
@@ -932,6 +935,7 @@ fn plan_standard_link(
         // 宿主库的公开函数沿规范模块入口调用，保留入口检查和模块身份。
         if matches!(identity.as_str(), "args" | "cli" | "env" | "fs" | "log")
             || xiao_intrinsics::value_slot_module(&format!("stdlib.{identity}")).is_some()
+            || xiao_intrinsics::crypto_module(&format!("stdlib.{identity}"))
         {
             continue;
         }

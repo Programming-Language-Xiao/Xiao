@@ -1161,6 +1161,7 @@ impl<'a, 'b> FunctionGenerator<'a, 'b> {
                 Ok((value, target))
             }
             IrExpressionKind::Array { .. }
+            | IrExpressionKind::Length { .. }
             | IrExpressionKind::Tuple { .. }
             | IrExpressionKind::DictTable { .. }
             | IrExpressionKind::Set { .. }

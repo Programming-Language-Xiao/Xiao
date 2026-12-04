@@ -414,6 +414,14 @@ pub(super) fn run_xiaoc_request_response(
         diagnostics,
         cache: Some(cache),
     };
+    if execution.outcome.events.is_empty()
+        && let Some(error) = DriverError::from_vm_outcome(&execution.outcome)
+    {
+        if let Some(session) = diagnostic_session.take() {
+            session.finish();
+        }
+        return rejected_response(request_id, ExitCode::ArtifactRejected, &error);
+    }
     if let Some(mut session) = diagnostic_session.take() {
         for event in &execution.outcome.events {
             session.record(event);

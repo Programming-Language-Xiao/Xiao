@@ -1325,7 +1325,10 @@ impl<'source> TypeChecker<'source> {
                 | Type::Decimal
                 | Type::Fraction
                 | Type::RandomState
-                | Type::RegexProgram => {
+                | Type::RegexProgram
+                | Type::Secret
+                | Type::AeadKey
+                | Type::TlsSession => {
                     self.path_kind_error(part, segment, diagnostic_span);
                     return None;
                 }
@@ -1759,7 +1762,10 @@ fn canonical_order_key(source: &Type, path: &SelectionPath) -> Option<Vec<usize>
             | Type::Decimal
             | Type::Fraction
             | Type::RandomState
-            | Type::RegexProgram => return None,
+            | Type::RegexProgram
+            | Type::Secret
+            | Type::AeadKey
+            | Type::TlsSession => return None,
         }
     }
     Some(order)

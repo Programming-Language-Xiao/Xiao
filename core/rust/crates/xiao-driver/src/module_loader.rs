@@ -105,6 +105,7 @@ pub(crate) fn standard_library_root() -> PathBuf {
 /// VM和归档共用的可执行官方模块集合；文档registry的planned状态不替代执行接线。
 /// 新增官方模块须在接线与验收齐备时同步登记；未登记源码不能被预载索引意外开放。
 const EXECUTABLE_STANDARD_MODULES: &[&str] = &[
+    "aead",
     "args",
     "base64",
     "cli",
@@ -113,12 +114,15 @@ const EXECUTABLE_STANDARD_MODULES: &[&str] = &[
     "concurrent",
     "csv",
     "decimal",
+    "csprng",
     "dict",
     "fmt",
     "env",
     "fractions",
     "fs",
+    "hash",
     "hex",
+    "hmac",
     "json",
     "log",
     "math",
@@ -130,6 +134,7 @@ const EXECUTABLE_STANDARD_MODULES: &[&str] = &[
     "statistics",
     "text",
     "time",
+    "tls",
     "toml",
     "url",
 ];

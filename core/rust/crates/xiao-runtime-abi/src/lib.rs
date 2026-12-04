@@ -23,7 +23,7 @@
 /// 当前 ABI 的主版本。
 pub const ABI_MAJOR_VERSION: u32 = 1;
 /// 当前 ABI 的次版本；新增兼容入口只递增此字段。
-pub const ABI_MINOR_VERSION: u32 = 23;
+pub const ABI_MINOR_VERSION: u32 = 24;
 
 /// 原生驱动向启动适配器传递单次 stdin 注入随机数的参数前缀。
 #[doc(hidden)]
@@ -1558,9 +1558,9 @@ mod tests {
     #[test]
     /// 版本编码能区分主版本并保留次版本比较空间。
     fn version_encoding_is_stable() {
-        assert_eq!(ABI_ENCODED_VERSION, 0x0001_0017);
+        assert_eq!(ABI_ENCODED_VERSION, 0x0001_0018);
         assert_eq!(ABI_MAJOR_VERSION, 1);
-        assert_eq!(ABI_MINOR_VERSION, 23);
+        assert_eq!(ABI_MINOR_VERSION, 24);
     }
 
     #[test]

@@ -1282,6 +1282,9 @@ impl<'source> EscapeAnalyzer<'source> {
                             xiao_syntax::FunctionTypeAnnotation::Fraction => Type::Fraction,
                             xiao_syntax::FunctionTypeAnnotation::RandomState => Type::RandomState,
                             xiao_syntax::FunctionTypeAnnotation::RegexProgram => Type::RegexProgram,
+                            xiao_syntax::FunctionTypeAnnotation::Secret => Type::Secret,
+                            xiao_syntax::FunctionTypeAnnotation::AeadKey => Type::AeadKey,
+                            xiao_syntax::FunctionTypeAnnotation::TlsSession => Type::TlsSession,
                             xiao_syntax::FunctionTypeAnnotation::Set(_)
                             | xiao_syntax::FunctionTypeAnnotation::Array(_)
                             | xiao_syntax::FunctionTypeAnnotation::Dict(_)
@@ -1709,7 +1712,12 @@ impl<'source> EscapeAnalyzer<'source> {
                     .then(|| self.types.intrinsic_id_at(expression.span()))
                     .flatten()
                     .and_then(xiao_intrinsics::active_by_id);
-                let mut facts = if intrinsic.is_some() {
+                let span = expression.span();
+                let length = self
+                    .types
+                    .length_calls
+                    .contains(&(span.start(), span.end()));
+                let mut facts = if intrinsic.is_some() || length {
                     ExpressionFacts {
                         ty: ty.clone(),
                         ..ExpressionFacts::default()
@@ -2047,6 +2055,9 @@ impl<'source> EscapeAnalyzer<'source> {
             DeclaredType::Fraction => Some(Type::Fraction),
             DeclaredType::RandomState => Some(Type::RandomState),
             DeclaredType::RegexProgram => Some(Type::RegexProgram),
+            DeclaredType::Secret => Some(Type::Secret),
+            DeclaredType::AeadKey => Some(Type::AeadKey),
+            DeclaredType::TlsSession => Some(Type::TlsSession),
             DeclaredType::Set(annotation) => {
                 let members = annotation
                     .members
@@ -2085,6 +2096,9 @@ fn annotation_type(annotation: &xiao_syntax::FunctionTypeAnnotation) -> Type {
         xiao_syntax::FunctionTypeAnnotation::Fraction => Type::Fraction,
         xiao_syntax::FunctionTypeAnnotation::RandomState => Type::RandomState,
         xiao_syntax::FunctionTypeAnnotation::RegexProgram => Type::RegexProgram,
+        xiao_syntax::FunctionTypeAnnotation::Secret => Type::Secret,
+        xiao_syntax::FunctionTypeAnnotation::AeadKey => Type::AeadKey,
+        xiao_syntax::FunctionTypeAnnotation::TlsSession => Type::TlsSession,
         xiao_syntax::FunctionTypeAnnotation::Set(_) => Type::Dynamic,
         xiao_syntax::FunctionTypeAnnotation::Array(element) => {
             Type::array(annotation_type(element))
@@ -2140,7 +2154,10 @@ pub(crate) fn storage_for_type(ty: Option<&Type>) -> StorageClass {
             | Type::Decimal
             | Type::Fraction
             | Type::RandomState
-            | Type::RegexProgram,
+            | Type::RegexProgram
+            | Type::Secret
+            | Type::AeadKey
+            | Type::TlsSession,
         )
         | Some(
             Type::Thread(_)

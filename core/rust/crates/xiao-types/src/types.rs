@@ -71,6 +71,12 @@ pub enum Type {
     RandomState,
     /// 同一 Runtime 线程持有的不可变正则程序。
     RegexProgram,
+    /// 请求所属的系统随机秘密句柄。
+    Secret,
+    /// 请求所属的 AEAD 密钥句柄。
+    AeadKey,
+    /// 请求所属的 TLS 会话句柄。
+    TlsSession,
     /// 动态值边界或错误恢复类型。
     Dynamic,
     /// 线程句柄，携带线程返回值类型。
@@ -285,7 +291,15 @@ impl Type {
                 | Self::Fraction
                 | Self::RandomState
                 | Self::RegexProgram
+                | Self::Secret
+                | Self::AeadKey
+                | Self::TlsSession
         )
+    }
+
+    /// 判断类型是否为当前密码请求内的不透明句柄。
+    pub(crate) const fn is_crypto_handle(&self) -> bool {
+        matches!(self, Self::Secret | Self::AeadKey | Self::TlsSession)
     }
 
     /// 在容器与并发包装中递归查找线程局部值类型。
@@ -366,7 +380,10 @@ impl Type {
             | Self::Decimal
             | Self::Fraction
             | Self::RandomState
-            | Self::RegexProgram => {}
+            | Self::RegexProgram
+            | Self::Secret
+            | Self::AeadKey
+            | Self::TlsSession => {}
         }
     }
 
@@ -421,6 +438,9 @@ impl Display for Type {
             Self::Fraction => formatter.write_str("fraction"),
             Self::RandomState => formatter.write_str("random_state"),
             Self::RegexProgram => formatter.write_str("regex_program"),
+            Self::Secret => formatter.write_str("Secret"),
+            Self::AeadKey => formatter.write_str("AeadKey"),
+            Self::TlsSession => formatter.write_str("TlsSession"),
             Self::Thread(value) => write!(formatter, "thread<{value}>"),
             Self::Task(value) => write!(formatter, "task<{value}>"),
             Self::Runtime => formatter.write_str("runtime"),

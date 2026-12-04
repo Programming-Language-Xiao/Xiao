@@ -104,7 +104,10 @@ pub fn concurrency_capabilities(ty: &Type) -> ConcurrencyCapabilities {
         | Type::Decimal
         | Type::Fraction
         | Type::RandomState
-        | Type::RegexProgram => ConcurrencyCapabilities::rejected(),
+        | Type::RegexProgram
+        | Type::Secret
+        | Type::AeadKey
+        | Type::TlsSession => ConcurrencyCapabilities::rejected(),
     }
 }
 

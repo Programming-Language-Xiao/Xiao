@@ -44,6 +44,9 @@ fn host_intrinsic_type(value: ValueType) -> Type {
         ValueType::Fraction => Type::Fraction,
         ValueType::RandomState => Type::RandomState,
         ValueType::RegexProgram => Type::RegexProgram,
+        ValueType::Secret => Type::Secret,
+        ValueType::AeadKey => Type::AeadKey,
+        ValueType::TlsSession => Type::TlsSession,
         _ => unreachable!("固定的宿主库类型"),
     }
 }
@@ -203,7 +206,14 @@ impl<'source> TypeChecker<'source> {
             );
         }
         let instantiated = self.instantiate_checked(binding.scheme(), name.span);
-        self.context.apply(&instantiated)
+        let ty = self.context.apply(&instantiated);
+        if ty.is_crypto_handle()
+            && let Some(frame) = &self.current_function
+            && !self.environment.has_binding_since(&key, frame.scope_depth)
+        {
+            self.check_data_storage(&ty, name.span);
+        }
+        ty
     }
 
     /// 检查一元运算的操作数和结果类型。
@@ -627,6 +637,24 @@ impl<'source> TypeChecker<'source> {
         }
     }
 
+    /// 检查并登记长度调用，复用 VM 已有的容器长度指令。
+    fn check_length_call(&mut self, arguments: &[CallArgument], span: SourceSpan) -> Type {
+        if let [argument] = arguments
+            && argument.kind == CallArgumentKind::Positional
+        {
+            let value = self.check_expression(&argument.value);
+            if value.is_container() || value.is_dynamic() || value == Type::scalar(ScalarType::Str)
+            {
+                self.length_calls.insert((span.start(), span.end()));
+            } else {
+                self.call_error(span, "len 需要字符串或容器");
+            }
+        } else {
+            self.call_error(span, "len 需要一个位置参数");
+        }
+        Type::scalar(ScalarType::Int)
+    }
+
     /// 检查标量转换、预留内建函数和 HM 函数调用。
     fn check_call(
         &mut self,
@@ -676,6 +704,13 @@ impl<'source> TypeChecker<'source> {
             self.record_intrinsic_call(callee, span);
             return self.check_scalar_call(target, arguments, span);
         }
+        if let Expression::Name(name) = callee
+            && !name.backticked
+            && name.unquoted_text(self.source) == "len"
+            && self.environment.lookup(&self.name_key(*name)).is_none()
+        {
+            return self.check_length_call(arguments, span);
+        }
         if let Some(declaration) = self.intrinsic_decl(callee)
             && declaration.kind == IntrinsicKind::Cmath
         {
@@ -690,6 +725,7 @@ impl<'source> TypeChecker<'source> {
                     | IntrinsicKind::Env
                     | IntrinsicKind::Log
                     | IntrinsicKind::Data
+                    | IntrinsicKind::Crypto
             )
         {
             self.record_intrinsic_call(callee, span);
@@ -699,6 +735,7 @@ impl<'source> TypeChecker<'source> {
                 .or_else(|| log_parameters(declaration.id))
                 .or_else(|| match declaration.vm_binding {
                     xiao_intrinsics::VmBinding::Data(operation) => Some(operation.parameters()),
+                    xiao_intrinsics::VmBinding::Crypto(operation) => Some(operation.parameters()),
                     _ => None,
                 })
                 .expect("宿主库形参已在契约表校验");
@@ -1367,7 +1404,10 @@ impl<'source> TypeChecker<'source> {
         }
         if error_kind_of(name).is_some() {
             for argument in arguments {
-                self.check_expression(&argument.value);
+                let value = self.check_expression(&argument.value);
+                if value.is_crypto_handle() {
+                    self.check_data_storage(&value, argument.span);
+                }
             }
             return Some(Type::Dynamic);
         }

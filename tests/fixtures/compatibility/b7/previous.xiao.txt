@@ -1,0 +1,2 @@
+import std.regex as rx
+print(rx.is_full_match(rx.compile("ab+"), "abb"))

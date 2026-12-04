@@ -71,6 +71,8 @@ pub enum IntrinsicKind {
     Log,
     /// JSON 与 TOML 内存数据操作。
     Data,
+    /// B7 密码与 TLS 的值槽操作。
+    Crypto,
     Print,
     Input,
     ResourceOpenFile,
@@ -93,6 +95,14 @@ pub fn value_slot_module(identity: &str) -> Option<&'static str> {
             }
             _ => None,
         })
+}
+
+/// 查找具有 B7 VM 入口的规范模块。
+#[must_use]
+pub fn crypto_module(identity: &str) -> bool {
+    DECLARATIONS.iter().any(|declaration| {
+        matches!(declaration.vm_binding, VmBinding::Crypto(operation) if operation.module() == identity)
+    })
 }
 
 /// 参数数量规则。
@@ -146,6 +156,12 @@ pub enum ValueType {
     IntArray,
     /// Runtime 线程内的不可变正则程序。
     RegexProgram,
+    /// 请求所属的系统随机秘密。
+    Secret,
+    /// 请求所属的 AEAD 密钥。
+    AeadKey,
+    /// 请求所属的 TLS 会话。
+    TlsSession,
     /// 由各数据操作声明的多个必填参数。
     DataParameters,
     Error,
@@ -174,6 +190,14 @@ pub enum Effects {
     ReadsEnvironmentAndAllocates,
     WritesEnvironment,
     Sleeps,
+    ReadsEntropyAndAllocates,
+    ReadsState,
+    DestroysHandle,
+    MutatesStateAndAllocates,
+    ReadsClockAndEntropyAndAllocates,
+    ReadsClockAndEntropyAndMutatesState,
+    ReadsClockAndMutatesState,
+    ReadsClockAndMutatesStateAndAllocates,
     None,
 }
 /// 能力需求。
@@ -188,6 +212,7 @@ pub enum Capability {
     Environment,
     ClockAndStdout,
     Crypto,
+    ClockAndCrypto,
 }
 
 /// 文件系统能力位。
@@ -254,16 +279,22 @@ impl Capability {
             Self::Environment => Some(CAPABILITY_ENVIRONMENT),
             Self::ClockAndStdout => Some(CAPABILITY_CLOCK | CAPABILITY_STDOUT),
             Self::Crypto => Some(CAPABILITY_CRYPTO),
+            Self::ClockAndCrypto => Some(CAPABILITY_CLOCK | CAPABILITY_CRYPTO),
         }
     }
 
     /// 返回首项缺失的能力，联合要求依次核对 clock 与 stdout。
     #[must_use]
     pub fn missing_from(self, granted: u64) -> Option<Self> {
-        if self == Self::ClockAndStdout {
+        let secondary = match self {
+            Self::ClockAndStdout => Some(Self::Stdout),
+            Self::ClockAndCrypto => Some(Self::Crypto),
+            _ => None,
+        };
+        if let Some(secondary) = secondary {
             return Self::Clock
                 .missing_from(granted)
-                .or_else(|| Self::Stdout.missing_from(granted));
+                .or_else(|| secondary.missing_from(granted));
         }
         self.bit().filter(|&bit| granted & bit != bit).map(|_| self)
     }
@@ -281,6 +312,7 @@ impl Capability {
             Self::Environment => "environment",
             Self::ClockAndStdout => "clock_and_stdout",
             Self::Crypto => "crypto",
+            Self::ClockAndCrypto => "clock_and_crypto",
         }
     }
 }
@@ -298,6 +330,8 @@ pub const fn validate_capability_mask(value: u64) -> Result<(), CapabilityMaskEr
 pub enum VmBinding {
     /// JSON 或 TOML 数据操作。
     Data(DataOperation),
+    /// B7 值槽操作的 VM 入口。
+    Crypto(CryptoOperation),
     ScalarCast,
     CharConstructor,
     SetNew,
@@ -670,6 +704,16 @@ pub fn validate_table() -> Result<(), ContractError> {
                         return Err(ContractError::SignatureMismatch(declaration.id));
                     }
                 }
+                IntrinsicKind::Crypto => {
+                    let VmBinding::Crypto(operation) = declaration.vm_binding else {
+                        return Err(ContractError::MissingVmBinding(declaration.id));
+                    };
+                    if declaration.abi_binding != AbiBinding::None
+                        || declaration.capability != operation.capability()
+                    {
+                        return Err(ContractError::SignatureMismatch(declaration.id));
+                    }
+                }
                 IntrinsicKind::ScalarConversion => {
                     if declaration.signature.arity != Arity::One
                         || declaration.signature.parameter != ValueType::Dynamic
@@ -1004,7 +1048,7 @@ mod tests {
         active.sort_unstable();
         assert_eq!(
             active,
-            (1..=137).filter(|&id| id != 100).collect::<Vec<_>>()
+            (1..=159).filter(|&id| id != 100).collect::<Vec<_>>()
         );
         for (index, &(name, vm, abi)) in CMATH_DECLARATIONS.iter().enumerate() {
             let id = IntrinsicId::new(34 + index as u32).unwrap();

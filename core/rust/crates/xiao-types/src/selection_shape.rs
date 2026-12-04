@@ -69,7 +69,10 @@ pub fn direct_selection_children(root: &Type) -> Option<Vec<(ContainerPathSegmen
         | Type::Decimal
         | Type::Fraction
         | Type::RandomState
-        | Type::RegexProgram => None,
+        | Type::RegexProgram
+        | Type::Secret
+        | Type::AeadKey
+        | Type::TlsSession => None,
     }
 }
 

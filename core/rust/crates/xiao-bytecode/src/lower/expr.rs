@@ -39,6 +39,16 @@ pub(super) fn lower(lowerer: &mut Lowerer<'_>, expression: &IrExpression) -> VRe
         IrExpressionKind::IntrinsicCall { id, arguments } => {
             lower_intrinsic_call(lowerer, *id, arguments, expression)
         }
+        IrExpressionKind::Length { value } => {
+            let source = lowerer.lower_expression(value);
+            let register = lowerer.new_register(RegisterClass::Int, expression.span);
+            lowerer.emit(TacInstr::with_dst(
+                TacOp::Len { source },
+                register,
+                expression.span,
+            ));
+            register
+        }
         IrExpressionKind::DictBuiltin {
             operation,
             arguments,
@@ -367,7 +377,7 @@ fn lower_selection_path(path: &xiao_ir::IrSelectionPath) -> Option<Vec<PathStep>
 
 /// 将 IR 的精确路径镜像为字节码路径；未解析的数字索引仍保留原始值，
 /// 由 Runtime 统一完成长度和边界检查。
-fn lower_ir_path(path: &xiao_ir::IrPath) -> Option<Vec<PathStep>> {
+pub(super) fn lower_ir_path(path: &xiao_ir::IrPath) -> Option<Vec<PathStep>> {
     path.segments
         .iter()
         .map(|segment| match &segment.kind {

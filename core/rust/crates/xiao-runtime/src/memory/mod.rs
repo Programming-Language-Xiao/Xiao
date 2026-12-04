@@ -410,6 +410,12 @@ pub enum RuntimeTypeTag {
     RandomState,
     /// 持有查找和整串匹配 NFA 的不可变正则程序。
     RegexProgram,
+    /// VM 随机秘密的内部载荷。
+    Secret,
+    /// VM AEAD 密钥的内部载荷。
+    AeadKey,
+    /// VM TLS 会话的内部载荷。
+    TlsSession,
     /// 为后续 Runtime 扩展保留的用户对象标签。
     Custom(u32),
 }
@@ -431,6 +437,9 @@ impl RuntimeTypeTag {
             Self::Fraction => "fraction",
             Self::RandomState => "random_state",
             Self::RegexProgram => "regex_program",
+            Self::Secret => "Secret",
+            Self::AeadKey => "AeadKey",
+            Self::TlsSession => "TlsSession",
             Self::Custom(_) => "custom",
         }
     }

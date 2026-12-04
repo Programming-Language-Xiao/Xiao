@@ -53,11 +53,13 @@ pub(crate) struct AeadKeyState {
 
 impl AeadKeyState {
     /// 读取存活密钥的长度元数据。
+    #[cfg(test)]
     pub(crate) fn len(&self) -> RuntimeResult<usize> {
         Ok(self.raw()?.len())
     }
 
     /// 借读存活密钥的 32 字节材料，供 crate 内部调用。
+    #[cfg(test)]
     pub(crate) fn raw(&self) -> RuntimeResult<&[u8]> {
         let live = self
             .live
@@ -148,15 +150,27 @@ impl Usage {
 }
 
 /// 在检查参数类型、能力和运行控制后创建模式固定的密钥。
+#[cfg(test)]
 pub(crate) fn new_key<C>(
     mode: &RuntimeValue,
     granted_capabilities: u64,
     checkpoint: impl FnMut() -> CheckpointResult<C>,
 ) -> Result<AeadKeyState, C> {
+    new_key_in(mode, granted_capabilities, checkpoint, || Ok(()))
+}
+
+/// 在生成材料前预留请求句柄。
+pub(crate) fn new_key_in<C>(
+    mode: &RuntimeValue,
+    granted_capabilities: u64,
+    checkpoint: impl FnMut() -> CheckpointResult<C>,
+    prepare: impl FnOnce() -> RuntimeResult<()>,
+) -> Result<AeadKeyState, C> {
     new_key_inner(
         mode,
         granted_capabilities,
         checkpoint,
+        prepare,
         #[cfg(test)]
         None,
     )
@@ -167,6 +181,7 @@ fn new_key_inner<C>(
     mode: &RuntimeValue,
     granted_capabilities: u64,
     mut checkpoint: impl FnMut() -> CheckpointResult<C>,
+    prepare: impl FnOnce() -> RuntimeResult<()>,
     #[cfg(test)] test_entropy: Option<&mut TestEntropy<'_>>,
 ) -> Result<AeadKeyState, C> {
     let RuntimeValue::Str(mode) = mode else {
@@ -184,6 +199,7 @@ fn new_key_inner<C>(
     let _entropy_slot = reserve_entropy().ok_or_else(limit_error)?;
     let protected = Reservation::acquire(material_len).ok_or_else(limit_error)?;
     let mut live = control.host(|| {
+        prepare()?;
         let mut material = reserve(material_len, "无法分配 AEAD 密钥缓冲区")?;
         material.resize(material_len, 0);
         Ok::<_, RuntimeError>(LiveKey {
@@ -214,16 +230,18 @@ pub(crate) fn destroy<C>(
 }
 
 /// 使用密钥内置计数器生成 nonce，并封装完整帧。
+#[cfg(test)]
 pub(crate) fn seal<C>(
     key: &mut AeadKeyState,
     plaintext: &[RuntimeValue],
     ad: &[RuntimeValue],
     checkpoint: impl FnMut() -> CheckpointResult<C>,
 ) -> Result<Vec<RuntimeValue>, C> {
-    seal_inner(key, None, plaintext, ad, checkpoint)
+    seal_in(key, None, plaintext, ad, checkpoint, || Ok(()))
 }
 
 /// 接收调用方提供的 nonce，核对其严格大于此前预约的最大值。
+#[cfg(test)]
 pub(crate) fn seal_with_nonce<C>(
     key: &mut AeadKeyState,
     nonce: &[RuntimeValue],
@@ -231,16 +249,17 @@ pub(crate) fn seal_with_nonce<C>(
     ad: &[RuntimeValue],
     checkpoint: impl FnMut() -> CheckpointResult<C>,
 ) -> Result<Vec<RuntimeValue>, C> {
-    seal_inner(key, Some(nonce), plaintext, ad, checkpoint)
+    seal_in(key, Some(nonce), plaintext, ad, checkpoint, || Ok(()))
 }
 
 /// 统一校验两种封装入口，在后端调用前登记 nonce 与用量，成功后交付完整帧。
-fn seal_inner<C>(
+pub(crate) fn seal_in<C>(
     key: &mut AeadKeyState,
     caller_nonce: Option<&[RuntimeValue]>,
     plaintext: &[RuntimeValue],
     ad: &[RuntimeValue],
     mut checkpoint: impl FnMut() -> CheckpointResult<C>,
+    prepare: impl FnOnce() -> RuntimeResult<()>,
 ) -> Result<Vec<RuntimeValue>, C> {
     let mut control = Control::begin(&mut checkpoint)?;
     let key = key.live_mut()?;
@@ -280,6 +299,7 @@ fn seal_inner<C>(
     let ciphertext_end = NONCE_BYTES + plaintext.len();
     let frame_len = ciphertext_end + TAG_BYTES;
     let mut buffers = Buffers::allocate(frame_len, ad.len(), frame_len, &mut control)?;
+    prepare()?;
     let scratch = &mut buffers.scratch.0;
     scratch.extend_from_slice(nonce.as_ref());
     copy_bytes(plaintext, scratch, &mut control)?;
@@ -314,11 +334,23 @@ fn seal_inner<C>(
 }
 
 /// 使用帧内 nonce 完整认证，成功后才写入待发布的明文槽。
+#[cfg(test)]
 pub(crate) fn open<C>(
     key: &mut AeadKeyState,
     frame: &[RuntimeValue],
     ad: &[RuntimeValue],
+    checkpoint: impl FnMut() -> CheckpointResult<C>,
+) -> Result<Vec<RuntimeValue>, C> {
+    open_in(key, frame, ad, checkpoint, || Ok(()))
+}
+
+/// 在预约打开额度前预留调用方的数组对象。
+pub(crate) fn open_in<C>(
+    key: &mut AeadKeyState,
+    frame: &[RuntimeValue],
+    ad: &[RuntimeValue],
     mut checkpoint: impl FnMut() -> CheckpointResult<C>,
+    prepare: impl FnOnce() -> RuntimeResult<()>,
 ) -> Result<Vec<RuntimeValue>, C> {
     let mut control = Control::begin(&mut checkpoint)?;
     let key = key.live_mut()?;
@@ -333,6 +365,7 @@ pub(crate) fn open<C>(
         .ok_or_else(auth_error)?;
     let usage = key.opening.checked_next(payload_len, ad.len())?;
     let mut buffers = Buffers::allocate(frame.len(), ad.len(), payload_len, &mut control)?;
+    prepare()?;
     let scratch = &mut buffers.scratch.0;
     copy_bytes(frame, scratch, &mut control)?;
     copy_bytes(ad, scratch, &mut control)?;

@@ -667,7 +667,10 @@ fn direct_children(
         | Type::Decimal
         | Type::Fraction
         | Type::RandomState
-        | Type::RegexProgram => {}
+        | Type::RegexProgram
+        | Type::Secret
+        | Type::AeadKey
+        | Type::TlsSession => {}
     }
     children
 }

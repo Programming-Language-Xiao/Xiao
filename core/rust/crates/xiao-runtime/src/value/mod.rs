@@ -191,6 +191,27 @@ impl StringHandle {
         Ok(Self { inner })
     }
 
+    /// 预留固定容量的 ASCII 字符串输出，供更新引擎前完成分配。
+    pub(crate) fn try_ascii_slot(capacity: usize) -> RuntimeResult<Self> {
+        let bytes = crate::crypto::reserve(capacity, "无法分配阶段字符串")?;
+        let value = String::from_utf8(bytes).expect("空 UTF-8 缓冲");
+        let inner = try_allocate_payload(StringObject {
+            value,
+            scalar_offsets: None,
+        })?;
+        Ok(Self { inner })
+    }
+
+    /// 将静态阶段写入预留缓冲。
+    pub(crate) fn write_ascii(&self, text: &str) -> RuntimeResult<()> {
+        self.inner
+            .with_payload_mut(RuntimeTypeTag::String, |slot: &mut StringObject| {
+                debug_assert!(text.is_ascii() && text.len() <= slot.value.capacity());
+                slot.value.clear();
+                slot.value.push_str(text);
+            })
+    }
+
     /// 可恢复地为同一字符串对象取得独立拥有引用。
     pub(crate) fn try_clone(&self) -> RuntimeResult<Self> {
         Ok(Self {
@@ -608,6 +629,12 @@ pub enum RuntimeValue {
     RandomState(crate::numeric_values::random::RandomState),
     /// 线程局部 regex_program 强句柄。
     RegexProgram(crate::regex::RegexProgram),
+    /// 当前请求的系统随机秘密。
+    Secret(crate::crypto_intrinsics::CryptoHandle),
+    /// 当前请求的 AEAD 密钥。
+    AeadKey(crate::crypto_intrinsics::CryptoHandle),
+    /// 当前请求的 TLS 会话。
+    TlsSession(crate::crypto_intrinsics::CryptoHandle),
     /// 空值。
     None,
 }
@@ -674,6 +701,9 @@ impl std::hash::Hash for RuntimeValue {
     /// 判别式——不相等的值允许哈希相同，符合 `Hash`/`Eq` 契约。它们本来就被
     /// 判为不可哈希，不会成为集合元素或字典键。
     fn hash<H: std::hash::Hasher>(&self, state: &mut H) {
+        if self.is_crypto_handle() {
+            return;
+        }
         std::mem::discriminant(self).hash(state);
         match self {
             Self::Module(name) => name.hash(state),
@@ -709,6 +739,9 @@ impl std::hash::Hash for RuntimeValue {
             | Self::Fraction(_)
             | Self::RandomState(_)
             | Self::RegexProgram(_)
+            | Self::Secret(_)
+            | Self::AeadKey(_)
+            | Self::TlsSession(_)
             | Self::Concurrency(_)
             | Self::None => {}
         }
@@ -725,6 +758,18 @@ impl RuntimeValue {
                 | Self::Fraction(_)
                 | Self::RandomState(_)
                 | Self::RegexProgram(_)
+                | Self::Secret(_)
+                | Self::AeadKey(_)
+                | Self::TlsSession(_)
+        )
+    }
+
+    /// 判断是否为受请求所有权约束的密码句柄。
+    #[must_use]
+    pub const fn is_crypto_handle(&self) -> bool {
+        matches!(
+            self,
+            Self::Secret(_) | Self::AeadKey(_) | Self::TlsSession(_)
         )
     }
 
@@ -762,7 +807,10 @@ impl RuntimeValue {
             | Self::Decimal(_)
             | Self::Fraction(_)
             | Self::RandomState(_)
-            | Self::RegexProgram(_) => {
+            | Self::RegexProgram(_)
+            | Self::Secret(_)
+            | Self::AeadKey(_)
+            | Self::TlsSession(_) => {
                 return Err(RuntimeError::type_mismatch("可显示值", self.type_name()));
             }
             Self::Table(_)
@@ -804,6 +852,9 @@ impl RuntimeValue {
             | Self::Fraction(_)
             | Self::RandomState(_)
             | Self::RegexProgram(_)
+            | Self::Secret(_)
+            | Self::AeadKey(_)
+            | Self::TlsSession(_)
             | Self::None => return None,
         })
     }
@@ -820,6 +871,9 @@ impl RuntimeValue {
             Self::Fraction(_) => "fraction".to_owned(),
             Self::RandomState(_) => "random_state".to_owned(),
             Self::RegexProgram(_) => "regex_program".to_owned(),
+            Self::Secret(_) => "Secret".to_owned(),
+            Self::AeadKey(_) => "AeadKey".to_owned(),
+            Self::TlsSession(_) => "TlsSession".to_owned(),
             Self::Module(_) => "module".to_owned(),
             Self::ModuleFunction(_, _) => "function".to_owned(),
             Self::Concurrency(handle) => handle.type_name().to_owned(),

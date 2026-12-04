@@ -571,6 +571,9 @@ impl<'source> TypeChecker<'source> {
             | DeclaredType::Fraction
             | DeclaredType::RandomState
             | DeclaredType::RegexProgram
+            | DeclaredType::Secret
+            | DeclaredType::AeadKey
+            | DeclaredType::TlsSession
             | DeclaredType::Thread(_)
             | DeclaredType::Task(_)
             | DeclaredType::Runtime
@@ -751,7 +754,10 @@ impl<'source> TypeChecker<'source> {
                 | DeclaredType::Decimal
                 | DeclaredType::Fraction
                 | DeclaredType::RandomState
-                | DeclaredType::RegexProgram,
+                | DeclaredType::RegexProgram
+                | DeclaredType::Secret
+                | DeclaredType::AeadKey
+                | DeclaredType::TlsSession,
             )
             | Some(DeclaredType::Set(_))
             | Some(DeclaredType::Thread(_))
@@ -821,6 +827,9 @@ impl<'source> TypeChecker<'source> {
                 DeclaredType::Fraction => Type::Fraction,
                 DeclaredType::RandomState => Type::RandomState,
                 DeclaredType::RegexProgram => Type::RegexProgram,
+                DeclaredType::Secret => Type::Secret,
+                DeclaredType::AeadKey => Type::AeadKey,
+                DeclaredType::TlsSession => Type::TlsSession,
                 DeclaredType::Thread(_)
                 | DeclaredType::Task(_)
                 | DeclaredType::Runtime
@@ -933,6 +942,9 @@ fn declared_type_to_type(declared: &DeclaredType) -> Type {
         DeclaredType::Fraction => Type::Fraction,
         DeclaredType::RandomState => Type::RandomState,
         DeclaredType::RegexProgram => Type::RegexProgram,
+        DeclaredType::Secret => Type::Secret,
+        DeclaredType::AeadKey => Type::AeadKey,
+        DeclaredType::TlsSession => Type::TlsSession,
         DeclaredType::Set(annotation) => Type::Set(crate::SetType::heterogeneous(
             annotation
                 .members
@@ -966,6 +978,9 @@ fn annotation_to_type(annotation: &FunctionTypeAnnotation) -> Type {
         FunctionTypeAnnotation::Fraction => Type::Fraction,
         FunctionTypeAnnotation::RandomState => Type::RandomState,
         FunctionTypeAnnotation::RegexProgram => Type::RegexProgram,
+        FunctionTypeAnnotation::Secret => Type::Secret,
+        FunctionTypeAnnotation::AeadKey => Type::AeadKey,
+        FunctionTypeAnnotation::TlsSession => Type::TlsSession,
         FunctionTypeAnnotation::Set(_) => Type::set(Type::Dynamic),
         FunctionTypeAnnotation::Array(element) => Type::array(annotation_to_type(element)),
         FunctionTypeAnnotation::Dict(annotation) => {

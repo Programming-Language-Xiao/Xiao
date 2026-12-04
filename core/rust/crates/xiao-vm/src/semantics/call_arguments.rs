@@ -30,6 +30,7 @@ pub(super) fn bind_arguments<C: Carrier>(
     arguments: &[BoundArgument],
 ) -> Result<(), Fault> {
     use xiao_bytecode::sig::ParamKind;
+    use xiao_ir::IrType;
     use xiao_runtime::{ArrayHandle, DictHandle, DictKind};
 
     let signature = function.signature.and_then(|id| program.signatures.get(id));
@@ -42,6 +43,8 @@ pub(super) fn bind_arguments<C: Carrier>(
                 if signature
                     .is_some_and(|signature| signature.var_args_slot == Some(next_positional))
                 {
+                    super::array_intrinsics::reject_crypto_element(&argument.value)
+                        .map_err(Fault::Error)?;
                     var_args.push(argument.value.clone());
                     continue;
                 }
@@ -66,12 +69,34 @@ pub(super) fn bind_arguments<C: Carrier>(
                 if slot.is_none()
                     && signature.is_some_and(|signature| signature.kw_args_slot.is_some())
                 {
+                    super::array_intrinsics::reject_crypto_element(&argument.value)
+                        .map_err(Fault::Error)?;
                     keyword_args.push((name.clone(), argument.value.clone()));
                     continue;
                 }
                 slot.unwrap_or(usize::MAX)
             }
         };
+        let crypto_type = match signature.and_then(|signature| signature.parameter_types.get(slot))
+        {
+            Some(IrType::Secret) => Some("Secret"),
+            Some(IrType::AeadKey) => Some("AeadKey"),
+            Some(IrType::TlsSession) => Some("TlsSession"),
+            _ => None,
+        };
+        if let Some(expected) = crypto_type {
+            if argument.value.type_name() != expected {
+                return Err(Fault::Error(xiao_runtime::RuntimeError::type_mismatch(
+                    expected,
+                    "实参槽",
+                )));
+            }
+        } else if argument.value.is_crypto_handle() {
+            return Err(Fault::Error(xiao_runtime::RuntimeError::type_mismatch(
+                "静态密码句柄参数",
+                argument.value.type_name(),
+            )));
+        }
         if let Some(register) = function.parameters.get(slot) {
             frame.carrier.write(*register, argument.value.clone());
         }

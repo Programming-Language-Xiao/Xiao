@@ -39,7 +39,6 @@ mod vm_concurrency;
     all(target_os = "linux", target_arch = "x86_64", target_env = "gnu"),
     all(target_os = "macos", target_arch = "aarch64"),
 ))]
-#[allow(dead_code, reason = "B7-4 的内核由 B7-6 接入运行入口")]
 mod aead;
 /// gzip 与 zlib 的整块压缩和解压。
 pub mod compression;
@@ -47,13 +46,14 @@ pub mod compression;
 pub mod containers;
 /// B7 整块密码运算的共用字节检查和保护内存预约。
 mod crypto;
+/// B7 密码 VM 操作、请求归属和句柄生命周期。
+pub mod crypto_intrinsics;
 /// B7 三平台系统熵与私有秘密缓冲内核。
 #[cfg(any(
     all(target_os = "windows", target_arch = "x86_64", target_env = "msvc"),
     all(target_os = "linux", target_arch = "x86_64", target_env = "gnu"),
     all(target_os = "macos", target_arch = "aarch64"),
 ))]
-#[allow(dead_code, reason = "B7-3 的内核由 B7-6 接入运行入口")]
 mod csprng;
 /// 稳定 Runtime 错误、原因链和结构化参数。
 pub mod errors;
@@ -62,10 +62,8 @@ pub mod filesystem;
 /// Unicode 标量宽度的文本、整数和定点浮点格式化。
 pub mod fmt;
 /// B7 整块 SHA-2 摘要内核。
-#[allow(dead_code, reason = "B7-1 的内核由后续批次接入运行入口")]
 mod hash;
 /// B7 整块 SHA-2 HMAC 内核。
-#[allow(dead_code, reason = "B7-2 的内核由 B7-6 接入运行入口")]
 mod hmac;
 /// JSON 与 TOML 共用的不可变值，以及两种格式的 Rust 文本入口。
 pub mod json_value;
@@ -93,7 +91,6 @@ pub mod time;
     all(target_os = "linux", target_arch = "x86_64", target_env = "gnu"),
     all(target_os = "macos", target_arch = "aarch64"),
 ))]
-#[allow(dead_code, reason = "B7-5 的内核由 B7-6 接入运行入口")]
 mod tls;
 /// 标量、字符串和统一 Runtime 值。
 pub mod value;

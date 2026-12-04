@@ -223,6 +223,9 @@ impl<'a> Lowerer<'a> {
                     DeclaredType::Fraction => "fraction".to_owned(),
                     DeclaredType::RandomState => "random_state".to_owned(),
                     DeclaredType::RegexProgram => "regex_program".to_owned(),
+                    DeclaredType::Secret => "Secret".to_owned(),
+                    DeclaredType::AeadKey => "AeadKey".to_owned(),
+                    DeclaredType::TlsSession => "TlsSession".to_owned(),
                     DeclaredType::Set(_) => "set".to_owned(),
                     DeclaredType::Thread(_) => "thread".to_owned(),
                     DeclaredType::Task(_) => "task".to_owned(),
@@ -538,6 +541,19 @@ impl<'a> Lowerer<'a> {
             Expression::Call {
                 callee, arguments, ..
             } => {
+                if self
+                    .type_result
+                    .length_calls
+                    .contains(&(expression.span().start(), expression.span().end()))
+                {
+                    return IrExpression {
+                        kind: IrExpressionKind::Length {
+                            value: Box::new(self.expression(&arguments[0].value)),
+                        },
+                        ty,
+                        span,
+                    };
+                }
                 let lowered_arguments = arguments
                     .iter()
                     .map(|argument| self.call_argument(argument))
@@ -787,6 +803,9 @@ pub fn lower_type(ty: &Type) -> IrType {
         Type::Fraction => IrType::Fraction,
         Type::RandomState => IrType::RandomState,
         Type::RegexProgram => IrType::RegexProgram,
+        Type::Secret => IrType::Secret,
+        Type::AeadKey => IrType::AeadKey,
+        Type::TlsSession => IrType::TlsSession,
         Type::Function {
             parameters,
             return_type,
@@ -973,6 +992,9 @@ fn lower_declared_type(declared: &DeclaredType) -> IrType {
         DeclaredType::Fraction => IrType::Fraction,
         DeclaredType::RandomState => IrType::RandomState,
         DeclaredType::RegexProgram => IrType::RegexProgram,
+        DeclaredType::Secret => IrType::Secret,
+        DeclaredType::AeadKey => IrType::AeadKey,
+        DeclaredType::TlsSession => IrType::TlsSession,
         DeclaredType::Resource(resource) => IrType::Resource {
             kind: resource.as_str().to_owned(),
         },
@@ -1112,6 +1134,9 @@ fn lower_function_annotation(annotation: &FunctionTypeAnnotation) -> IrType {
         FunctionTypeAnnotation::Fraction => IrType::Fraction,
         FunctionTypeAnnotation::RandomState => IrType::RandomState,
         FunctionTypeAnnotation::RegexProgram => IrType::RegexProgram,
+        FunctionTypeAnnotation::Secret => IrType::Secret,
+        FunctionTypeAnnotation::AeadKey => IrType::AeadKey,
+        FunctionTypeAnnotation::TlsSession => IrType::TlsSession,
         FunctionTypeAnnotation::Resource(resource) => IrType::Resource {
             kind: resource.as_str().to_owned(),
         },
@@ -1227,6 +1252,7 @@ fn lower_modules(project: &ProjectModuleResult, source: &SourceFile) -> Vec<IrMo
                     diagnostics: Vec::new(),
                     runtime_checks: Vec::new(),
                     intrinsic_calls: BTreeMap::new(),
+                    length_calls: Default::default(),
                     environment: xiao_types::TypeEnvironment::new(),
                     materialization_plans: Vec::new(),
                     selection_plans: Vec::new(),

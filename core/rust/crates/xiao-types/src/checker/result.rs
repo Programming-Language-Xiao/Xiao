@@ -180,6 +180,8 @@ pub struct TypeCheckResult {
     pub runtime_checks: Vec<RuntimeCheck>,
     /// 按调用源码区间登记的稳定 intrinsic ID；后端不重新解析源码名称。
     pub intrinsic_calls: BTreeMap<(usize, usize), xiao_intrinsics::IntrinsicId>,
+    /// 已解析为 VM 长度指令的调用跨度。
+    pub length_calls: std::collections::BTreeSet<(usize, usize)>,
     /// 检查结束时的环境快照，供后续 IR 阶段消费。
     pub environment: TypeEnvironment,
     /// 空数组路径声明对应的静态物化计划。

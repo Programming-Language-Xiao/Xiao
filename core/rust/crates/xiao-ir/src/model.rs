@@ -459,6 +459,11 @@ pub enum IrExpressionKind {
         /// 已求值参数描述。
         arguments: Vec<IrCallArgument>,
     },
+    /// 字符串或容器的逻辑长度。
+    Length {
+        /// 被计数的值。
+        value: Box<IrExpression>,
+    },
     /// 标准库字典查询的编译器私有动作；不进入 intrinsic 契约表。
     DictBuiltin {
         /// `remove`、`keys` 或 `values`。
@@ -714,6 +719,12 @@ pub enum IrType {
     RandomState,
     /// 同一 Runtime 线程持有的不可变正则程序。
     RegexProgram,
+    /// 请求所属的系统随机秘密句柄。
+    Secret,
+    /// 请求所属的 AEAD 密钥句柄。
+    AeadKey,
+    /// 请求所属的 TLS 会话句柄。
+    TlsSession,
     /// 动态类型。
     Dynamic,
     /// 可跨任务边界传递的线程句柄类型。

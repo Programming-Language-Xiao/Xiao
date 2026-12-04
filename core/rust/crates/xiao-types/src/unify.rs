@@ -192,7 +192,10 @@ impl Substitution {
             | Type::Decimal
             | Type::Fraction
             | Type::RandomState
-            | Type::RegexProgram => ty.clone(),
+            | Type::RegexProgram
+            | Type::Secret
+            | Type::AeadKey
+            | Type::TlsSession => ty.clone(),
         }
     }
 
@@ -496,7 +499,10 @@ fn substitute_quantified(ty: &Type, replacements: &BTreeMap<TypeVarId, Type>) ->
         | Type::Decimal
         | Type::Fraction
         | Type::RandomState
-        | Type::RegexProgram => ty.clone(),
+        | Type::RegexProgram
+        | Type::Secret
+        | Type::AeadKey
+        | Type::TlsSession => ty.clone(),
     }
 }
 

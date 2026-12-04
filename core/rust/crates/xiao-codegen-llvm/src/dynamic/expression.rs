@@ -26,6 +26,10 @@ impl<'a> DynamicGenerator<'a> {
             }
             IrExpressionKind::Name { name } => self.load_slot(name),
             IrExpressionKind::Group { expression } => self.emit_expression(expression),
+            IrExpressionKind::Length { .. } => Err(CodegenError::Unsupported {
+                feature: "VM 长度表达式".to_owned(),
+                span: Some(expression.span),
+            }),
             IrExpressionKind::Array { elements } => self.emit_sequence(elements, false),
             IrExpressionKind::Tuple { elements } => self.emit_sequence(elements, true),
             IrExpressionKind::Set { elements } => self.emit_set(elements),

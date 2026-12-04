@@ -99,6 +99,9 @@ fn type_uses_runtime(ty: &IrType) -> bool {
         | IrType::Fraction
         | IrType::RandomState
         | IrType::RegexProgram
+        | IrType::Secret
+        | IrType::AeadKey
+        | IrType::TlsSession
         | IrType::Variable { .. } => true,
         IrType::Function {
             parameters,
@@ -149,6 +152,7 @@ fn floating_pow_check_spans(program: &IrProgram) -> BTreeSet<xiao_ir::IrSpan> {
                 expression(right, output);
             }
             E::Group { expression: inner }
+            | E::Length { value: inner }
             | E::Unary { operand: inner, .. }
             | E::Cast {
                 expression: inner, ..
@@ -346,6 +350,7 @@ fn expression_uses_runtime(expression: &IrExpression) -> bool {
                     .any(|entry| expression_uses_runtime(&entry.value))
             }
             IrExpressionKind::Group { expression }
+            | IrExpressionKind::Length { value: expression }
             | IrExpressionKind::Cast { expression, .. }
             | IrExpressionKind::Unary {
                 operand: expression,

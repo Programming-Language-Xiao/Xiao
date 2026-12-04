@@ -125,7 +125,13 @@ fn run_key(
     checkpoint: impl FnMut() -> CheckpointResult<&'static str>,
     mut entropy: impl FnMut(&mut [u8]) -> Option<usize>,
 ) -> Result<AeadKeyState, &'static str> {
-    new_key_inner(mode, CAPABILITY_CRYPTO, checkpoint, Some(&mut entropy))
+    new_key_inner(
+        mode,
+        CAPABILITY_CRYPTO,
+        checkpoint,
+        || Ok(()),
+        Some(&mut entropy),
+    )
 }
 
 /// 用固定字节填满目标切片，模拟一次完整的熵源写入。

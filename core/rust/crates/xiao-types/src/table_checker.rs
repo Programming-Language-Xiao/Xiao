@@ -568,6 +568,7 @@ impl<'source> TypeChecker<'source> {
             method_signature.return_type.clone()
         };
         self.current_function = Some(FunctionFrame {
+            scope_depth: self.environment.depth() + 1,
             return_type: return_type.clone(),
             saw_return: false,
         });
@@ -1353,6 +1354,9 @@ fn declared_type_to_type(declared: &DeclaredType, _context: &mut super::TypeCont
         DeclaredType::Fraction => Type::Fraction,
         DeclaredType::RandomState => Type::RandomState,
         DeclaredType::RegexProgram => Type::RegexProgram,
+        DeclaredType::Secret => Type::Secret,
+        DeclaredType::AeadKey => Type::AeadKey,
+        DeclaredType::TlsSession => Type::TlsSession,
         DeclaredType::Set(annotation) => {
             let members = annotation
                 .members
@@ -1387,6 +1391,9 @@ fn annotation_type(annotation: &FunctionTypeAnnotation) -> Type {
         FunctionTypeAnnotation::Fraction => Type::Fraction,
         FunctionTypeAnnotation::RandomState => Type::RandomState,
         FunctionTypeAnnotation::RegexProgram => Type::RegexProgram,
+        FunctionTypeAnnotation::Secret => Type::Secret,
+        FunctionTypeAnnotation::AeadKey => Type::AeadKey,
+        FunctionTypeAnnotation::TlsSession => Type::TlsSession,
         FunctionTypeAnnotation::Set(_) => Type::set(Type::Dynamic),
         FunctionTypeAnnotation::Array(element) => {
             Type::Array(ArrayType::homogeneous(annotation_type(element)))

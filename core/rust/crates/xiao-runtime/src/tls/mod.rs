@@ -405,6 +405,7 @@ impl TlsSession {
 }
 
 /// 固定 TLS 1.3 配置，预留会话资源并生成首段待发密文。
+#[cfg(test)]
 pub(crate) fn client<C>(
     server_name: &RuntimeValue,
     alpn: &RuntimeValue,
@@ -413,6 +414,27 @@ pub(crate) fn client<C>(
     capabilities: u64,
     checkpoint: impl FnMut() -> CheckpointResult<C>,
 ) -> Result<TlsSession, C> {
+    client_in(
+        server_name,
+        alpn,
+        timeout_ms,
+        clock,
+        capabilities,
+        checkpoint,
+        || Ok(()),
+    )
+}
+
+/// 在读取时钟与启动引擎前预留请求句柄。
+pub(crate) fn client_in<C>(
+    server_name: &RuntimeValue,
+    alpn: &RuntimeValue,
+    timeout_ms: &RuntimeValue,
+    clock: Arc<TimeContext>,
+    capabilities: u64,
+    checkpoint: impl FnMut() -> CheckpointResult<C>,
+    prepare: impl FnOnce() -> RuntimeResult<()>,
+) -> Result<TlsSession, C> {
     client_inner(
         server_name,
         alpn,
@@ -420,12 +442,17 @@ pub(crate) fn client<C>(
         clock,
         capabilities,
         checkpoint,
+        prepare,
         #[cfg(test)]
         None,
     )
 }
 
 /// 按冻结顺序校验并预约，单测可替换信任快照验证证书路径。
+#[allow(
+    clippy::too_many_arguments,
+    reason = "测试专用信任快照和生产入口共用检查路径"
+)]
 fn client_inner<C>(
     server_name: &RuntimeValue,
     alpn: &RuntimeValue,
@@ -433,6 +460,7 @@ fn client_inner<C>(
     clock: Arc<TimeContext>,
     capabilities: u64,
     mut checkpoint: impl FnMut() -> CheckpointResult<C>,
+    prepare: impl FnOnce() -> RuntimeResult<()>,
     #[cfg(test)] test_roots: Option<rustls::RootCertStore>,
 ) -> Result<TlsSession, C> {
     let name = unit_argument(server_name)?;
@@ -457,6 +485,7 @@ fn client_inner<C>(
                 .map_or(0, |bytes| bytes.len() + size_of::<Vec<u8>>());
         let _temporary = temporary(option_bytes)?;
         let (mut live, (name, protocols)) = control.host(|| {
+            prepare()?;
             let options = config::options(raw, &alpn)?;
             Ok::<_, RuntimeError>((Live::allocate(alpn, protected)?, options))
         })??;
@@ -494,11 +523,23 @@ fn client_inner<C>(
 }
 
 /// 接纳一个完整调用片段，认证和协商检查结束后返回已提交阶段。
+#[cfg(test)]
 pub(crate) fn feed<C>(
     session: &mut TlsSession,
     wire: &[RuntimeValue],
     capabilities: u64,
     checkpoint: impl FnMut() -> CheckpointResult<C>,
+) -> Result<&'static str, C> {
+    feed_in(session, wire, capabilities, checkpoint, || Ok(()))
+}
+
+/// 在引擎接纳输入前完成阶段输出的分配。
+pub(crate) fn feed_in<C>(
+    session: &mut TlsSession,
+    wire: &[RuntimeValue],
+    capabilities: u64,
+    checkpoint: impl FnMut() -> CheckpointResult<C>,
+    prepare: impl FnOnce() -> RuntimeResult<()>,
 ) -> Result<&'static str, C> {
     require_clock(capabilities)?;
     require_capability(capabilities, Capability::Crypto)?;
@@ -538,6 +579,7 @@ pub(crate) fn feed<C>(
             return Err(backpressure_error().into());
         }
         let (scratch, _temporary) = stage_input(wire, control)?;
+        prepare()?;
         session.check(control)?;
         session.inbound.add(wire.len(), false);
         let mut wire = scratch.0.as_slice();
@@ -606,34 +648,33 @@ pub(crate) fn write<C>(
 }
 
 /// 取出供调用方按顺序交付的密文。
+#[cfg(test)]
 pub(crate) fn take_output<C>(
     session: &mut TlsSession,
     max_bytes: &RuntimeValue,
     capabilities: u64,
     checkpoint: impl FnMut() -> CheckpointResult<C>,
 ) -> Result<Vec<RuntimeValue>, C> {
-    take(
-        session,
-        max_bytes,
-        capabilities,
-        Output::Ciphertext,
-        checkpoint,
-    )
+    take_in(session, max_bytes, capabilities, false, checkpoint, || {
+        Ok(())
+    })
 }
 
 /// 取出已认证的应用明文。
+#[cfg(test)]
 pub(crate) fn read<C>(
     session: &mut TlsSession,
     max_bytes: &RuntimeValue,
     capabilities: u64,
     checkpoint: impl FnMut() -> CheckpointResult<C>,
 ) -> Result<Vec<RuntimeValue>, C> {
-    take(
+    take_in(
         session,
         max_bytes,
         capabilities,
-        Output::Plaintext,
+        true,
         checkpoint,
+        || Ok(()),
     )
 }
 
@@ -655,13 +696,19 @@ impl Output {
 }
 
 /// 共用取出顺序，分配失败时保留队列，根中断时禁止交付结果。
-fn take<C>(
+pub(crate) fn take_in<C>(
     session: &mut TlsSession,
     max_bytes: &RuntimeValue,
     capabilities: u64,
-    output: Output,
+    plaintext: bool,
     checkpoint: impl FnMut() -> CheckpointResult<C>,
+    prepare: impl FnOnce() -> RuntimeResult<()>,
 ) -> Result<Vec<RuntimeValue>, C> {
+    let output = if plaintext {
+        Output::Plaintext
+    } else {
+        Output::Ciphertext
+    };
     let max_bytes = int_argument(max_bytes)?;
     require_clock(capabilities)?;
     session.controlled(checkpoint, |session, control| {
@@ -684,6 +731,7 @@ fn take<C>(
             }
             None => (0, None, None),
         };
+        prepare()?;
         session.check(control)?;
         if let Some(live) = session.live.as_mut() {
             output.queue(live).consume(count);

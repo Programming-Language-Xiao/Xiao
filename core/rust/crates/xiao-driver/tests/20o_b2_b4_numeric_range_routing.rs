@@ -26,9 +26,9 @@ fn pow_spans(expression: &IrExpression, spans: &mut Vec<xiao_ir::IrSpan>) {
             pow_spans(left, spans);
             pow_spans(right, spans);
         }
-        IrExpressionKind::Group { expression } | IrExpressionKind::Cast { expression, .. } => {
-            pow_spans(expression, spans)
-        }
+        IrExpressionKind::Group { expression }
+        | IrExpressionKind::Length { value: expression }
+        | IrExpressionKind::Cast { expression, .. } => pow_spans(expression, spans),
         IrExpressionKind::Unary { operand, .. } => pow_spans(operand, spans),
         IrExpressionKind::Call { callee, arguments }
         | IrExpressionKind::NewCall { callee, arguments } => {

@@ -52,6 +52,7 @@ fn run(
         &RuntimeValue::Int(count),
         CAPABILITY_CRYPTO,
         checkpoint,
+        || Ok(()),
         Some(&mut source),
     )
 }
@@ -107,6 +108,7 @@ fn validation_order() {
                 &count,
                 DEFAULT_CAPABILITY_MASK,
                 || panic!("不应进入运行检查点"),
+                || Ok(()),
                 Some(&mut forbidden_source),
             ),
             code,

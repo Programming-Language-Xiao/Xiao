@@ -225,7 +225,10 @@ fn resolve_segment(
         | Type::Decimal
         | Type::Fraction
         | Type::RandomState
-        | Type::RegexProgram => Err(PathResolutionError {
+        | Type::RegexProgram
+        | Type::Secret
+        | Type::AeadKey
+        | Type::TlsSession => Err(PathResolutionError {
             segment,
             kind: PathResolutionErrorKind::WrongSegment,
         }),

@@ -320,6 +320,14 @@ impl TypeEnvironment {
         self.scopes.iter().rev().find_map(|scope| scope.get(name))
     }
 
+    /// 判断名称是否绑定于指定深度及其内层作用域。
+    pub(crate) fn has_binding_since(&self, name: &str, depth: usize) -> bool {
+        self.scopes
+            .iter()
+            .skip(depth - 1)
+            .any(|scope| scope.contains_key(name))
+    }
+
     /// 只在当前最内层作用域查找绑定，不穿透外层作用域。
     #[must_use]
     pub fn lookup_current(&self, name: &str) -> Option<&Binding> {

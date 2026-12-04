@@ -9,6 +9,57 @@ use xiao_driver::{
 };
 use xiao_runtime_abi::ABI_ENCODED_VERSION;
 
+/// 真实的生成器 31 产物在当前驱动器进入 VM 之前被拒绝。
+#[test]
+fn b7_previous_artifacts_are_rejected_before_execution() {
+    use xiao_driver::{CORE_VERSION, PROTOCOL_VERSION, ProtocolRequest, RunOptions, dispatch};
+
+    let fixture = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("../../../../tests/fixtures/compatibility/b7");
+    let archive = fixture.join("previous.xar");
+    let bytecode = fixture.join("previous.xiaoc");
+    let paths = [archive, bytecode];
+    let options = RunOptions {
+        capabilities: xiao_intrinsics::CAPABILITY_STDOUT,
+        ..RunOptions::default()
+    };
+    for (index, (path, code)) in paths
+        .iter()
+        .zip(["X17-XAR-007", "X11-XIAOC-001"])
+        .enumerate()
+    {
+        assert!(path.is_file(), "{path:?}");
+        let path = path.to_str().unwrap().to_owned();
+        let request = if index == 0 {
+            ProtocolRequest::RunArchive {
+                request_id: "b7-previous".into(),
+                protocol_version: PROTOCOL_VERSION,
+                core_version: CORE_VERSION,
+                locale: None,
+                path,
+                options: options.clone(),
+                diagnostics: None,
+                debug: false,
+            }
+        } else {
+            ProtocolRequest::RunXiaoc {
+                request_id: "b7-previous".into(),
+                protocol_version: PROTOCOL_VERSION,
+                core_version: CORE_VERSION,
+                locale: None,
+                path,
+                options: options.clone(),
+                diagnostics: None,
+                debug: false,
+            }
+        };
+        let response = serde_json::to_value(dispatch(request)).unwrap();
+        assert_eq!(response["exit_code"], 2, "{response}");
+        assert_eq!(response["error"]["code"], code, "{response}");
+        assert!(response["events"].as_array().is_none_or(Vec::is_empty));
+    }
+}
+
 #[test]
 /// 每格都必须携带版本标签和四选一行为。
 fn every_generated_cell_has_an_explicit_action_and_stable_axis() {

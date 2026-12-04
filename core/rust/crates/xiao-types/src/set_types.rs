@@ -335,7 +335,10 @@ pub fn hashability(ty: &Type) -> Hashability {
         | Type::Decimal
         | Type::Fraction
         | Type::RandomState
-        | Type::RegexProgram => Hashability::Unhashable,
+        | Type::RegexProgram
+        | Type::Secret
+        | Type::AeadKey
+        | Type::TlsSession => Hashability::Unhashable,
     }
 }
 

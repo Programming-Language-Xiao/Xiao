@@ -271,7 +271,10 @@ pub(super) fn protocol_value(value: &RuntimeValue) -> ProtocolValue {
         | RuntimeValue::Decimal(_)
         | RuntimeValue::Fraction(_)
         | RuntimeValue::RandomState(_)
-        | RuntimeValue::RegexProgram(_) => format!("<{kind}>"),
+        | RuntimeValue::RegexProgram(_)
+        | RuntimeValue::Secret(_)
+        | RuntimeValue::AeadKey(_)
+        | RuntimeValue::TlsSession(_) => format!("<{kind}>"),
     };
     ProtocolValue { kind, value: text }
 }

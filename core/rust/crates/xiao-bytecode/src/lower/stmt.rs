@@ -11,7 +11,7 @@ use xiao_ir::{
 
 use crate::lower::Lowerer;
 use crate::tac::{
-    ArithOp, CompareOp, RegisterClass, TacConstant, TacHandler, TacInstr, TacOp, VReg,
+    ArithOp, CompareOp, PathStep, RegisterClass, TacConstant, TacHandler, TacInstr, TacOp, VReg,
 };
 use crate::verify::RESOURCE_CONSTANT_PREFIX;
 
@@ -468,12 +468,15 @@ fn lower_extended_assignment(
         } = &target.kind
             && operator == "="
             && selector.items.len() == 1
-            && let xiao_ir::IrSelectorItem::ExactExpression {
-                expression: index, ..
-            } = &selector.items[0]
+            && let Some(index) = exact_write_index(source, &selector.items[0])
         {
             let source_register = lowerer.lower_expression(source);
-            let index_register = lowerer.lower_expression(index);
+            let index_register = match index {
+                ExactWriteIndex::Expression(index) => lowerer.lower_expression(index),
+                ExactWriteIndex::Integer(index) => {
+                    lowerer.emit_constant(TacConstant::Int(index), target.span)
+                }
+            };
             let value_register = lowerer.lower_expression(value);
             // 动态字典/位置写入消费选择器阶段登记的边界检查；运行时入口
             // 自身仍会统一处理缺失键 015 与越界 017。
@@ -530,6 +533,43 @@ fn lower_extended_assignment(
     };
     let source = lowerer.lower_expression(&combined);
     store_into(lowerer, &name.text, name.backticked, name.span, source);
+}
+
+/// 直接下标写入接受表达式或长度未知数组的单段整数路径。
+enum ExactWriteIndex<'a> {
+    /// 类型层登记的动态下标。
+    Expression(&'a IrExpression),
+    /// 需要从实际长度解析的精确整数。
+    Integer(i64),
+}
+
+/// 识别可用现有单槽写入指令执行的选择项。
+fn exact_write_index<'a>(
+    source: &IrExpression,
+    item: &'a xiao_ir::IrSelectorItem,
+) -> Option<ExactWriteIndex<'a>> {
+    match item {
+        xiao_ir::IrSelectorItem::ExactExpression { expression, .. } => {
+            Some(ExactWriteIndex::Expression(expression))
+        }
+        xiao_ir::IrSelectorItem::Exact { path, .. }
+            if matches!(
+                source.ty,
+                IrType::Array {
+                    shape: xiao_ir::IrArrayShape::Unknown
+                        | xiao_ir::IrArrayShape::Homogeneous { length: None, .. },
+                }
+            ) =>
+        {
+            let path = super::expr::lower_ir_path(path)?;
+            let [PathStep::Index(index)] = path.as_slice() else {
+                return None;
+            };
+            let index = i64::try_from(*index).ok()?;
+            Some(ExactWriteIndex::Integer(index))
+        }
+        _ => None,
+    }
 }
 
 /// 降低 `if`/`elif`/`else`。

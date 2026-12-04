@@ -170,6 +170,7 @@ fn fixture(name: &str, alpn: &[u8], clock: Arc<TimeContext>, timeout: i64) -> Tl
         clock,
         BOTH,
         ready,
+        || Ok(()),
         Some(roots()),
     )
     .unwrap()
@@ -493,6 +494,7 @@ fn verification_and_negotiation() {
             fixed_clock(wall),
             BOTH,
             ready,
+            || Ok(()),
             trust.then(roots),
         )
         .unwrap();
@@ -1060,8 +1062,17 @@ fn private_peak() {
     let timeout = RuntimeValue::Int(MAX_TIMEOUT_MS);
     let roots = roots();
     let heap = HeapCallScope::new();
-    let mut session =
-        client_inner(&name, &alpn, &timeout, clock, BOTH, ready, Some(roots)).unwrap();
+    let mut session = client_inner(
+        &name,
+        &alpn,
+        &timeout,
+        clock,
+        BOTH,
+        ready,
+        || Ok(()),
+        Some(roots),
+    )
+    .unwrap();
     let wire = drain_output(&mut session);
     drop(heap);
     assert!(accept_peer(&mut server, &wire));

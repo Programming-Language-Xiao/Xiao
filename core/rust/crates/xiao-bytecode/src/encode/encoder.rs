@@ -838,6 +838,9 @@ fn encode_type(writer: &mut Writer, ty: &IrType) -> Result<(), EncodeError> {
         IrType::Fraction => writer.byte(22),
         IrType::RandomState => writer.byte(23),
         IrType::RegexProgram => writer.byte(24),
+        IrType::Secret => writer.byte(25),
+        IrType::AeadKey => writer.byte(26),
+        IrType::TlsSession => writer.byte(27),
     }
     Ok(())
 }

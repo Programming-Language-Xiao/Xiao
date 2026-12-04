@@ -313,8 +313,17 @@ impl DriverError {
     }
 
     /// 从 B0-B 的结构化运行报告识别执行前拒绝。
-    fn from_vm_outcome(outcome: &VmRunOutcome) -> Option<Self> {
+    pub(crate) fn from_vm_outcome(outcome: &VmRunOutcome) -> Option<Self> {
         let report = outcome.report.as_ref()?;
+        if report.code == "CRYPTO_UNSUPPORTED_PLATFORM" && outcome.events.is_empty() {
+            return Some(Self {
+                phase: DriverPhase::Verification,
+                code: report.code.clone(),
+                path: None,
+                message: report.message.clone(),
+                report: Some(report.clone()),
+            });
+        }
         let (phase, code_key, path_key, message_key) =
             if report.params.contains_key("verification_code") {
                 (
