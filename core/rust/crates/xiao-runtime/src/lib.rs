@@ -87,6 +87,14 @@ pub mod tables;
 pub mod testing;
 /// UTC、运行内单调钟和可中断等待。
 pub mod time;
+/// B7 三平台 TLS 1.3 客户端与有界字节传输内核。
+#[cfg(any(
+    all(target_os = "windows", target_arch = "x86_64", target_env = "msvc"),
+    all(target_os = "linux", target_arch = "x86_64", target_env = "gnu"),
+    all(target_os = "macos", target_arch = "aarch64"),
+))]
+#[allow(dead_code, reason = "B7-5 的内核由 B7-6 接入运行入口")]
+mod tls;
 /// 标量、字符串和统一 Runtime 值。
 pub mod value;
 
