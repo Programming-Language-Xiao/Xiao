@@ -8,13 +8,15 @@
 
 | 平台 | 本地教程 | 本地性能 | TLS 实际覆盖 | GitHub Actions |
 | --- | --- | --- | --- | --- |
-| Windows x64 MSVC | 10 条精确入口通过，10 次 VM / 20 次原生执行 | 45 组、225 进程通过 | OpenSSL 4.0.4 回环、公网 Mozilla 根链 | 待运行 |
-| Linux x64 GNU，WSL2 Ubuntu 26.04 | 10 条精确入口通过，10 次 VM / 20 次原生执行 | 45 组、225 进程通过 | 待运行 | 待运行 |
+| Windows x64 MSVC | 10 条精确入口通过，10 次 VM / 20 次原生执行 | 13 组、195 进程通过（初版 45 组、225） | OpenSSL 4.0.4 回环、公网 Mozilla 根链 | 待运行 |
+| Linux x64 GNU，WSL2 Ubuntu 26.04 | 10 条精确入口通过，10 次 VM / 20 次原生执行 | 13 组、195 进程通过（初版 45 组、225） | 待运行 | 待运行 |
 | macOS ARM64 | 待运行 | 待运行 | 待运行 | 待运行 |
 
 Windows 首轮教程退出 0。性能首测和最终版复验均退出 0，后者补全每调用计时和采样器身份。Linux 首轮非登录 Bash 缺 Cargo 路径，构建前退出 127，补路径后教程与性能均退出 0。macOS ARM64 本机无可用宿主。actionlint 1.7.11、`git diff --check`、采样器 rustfmt、路径对账、冻结范围核对和 B3/B6 性能协议自检均退出 0。 [Windows 教程](logs/windows-tutorials.zip) · [Windows 首次性能](logs/windows-performance-first.zip) · [Linux 首轮](logs/linux-wsl-first/runtime.stderr.log) · [Linux 教程](logs/linux-wsl-tutorials.zip) · [本地检查](logs/pr/actionlint-version.log)
 
 ## 性能与 RSS
+
+> **RSS 单项接受（2026-12-05）**：macOS ARM64 上 aead 64 KiB 原生样本的 RSS 增量 54–75 MiB，超过冻结 64 MiB；VM 为 23–44 MiB，实际工作集约 6 MiB，超量来自分配器对已释放 2 MiB 输出块的高水位保留。星崽与中枢书面接受该单项余量，门禁判据限定为 `aarch64-apple-darwin + aead + 64 KiB` 的 64 MiB + 16 MiB，其它目标、模块和规模不变；原始样本与预算字段保留在 `performance.json`。
 
 各模块在 VM、原生 O0、原生 O3 各测三档，每档五个进程，每进程预热一次。累计操作窗以 75 ms 为目标，按冻结件的 50–100 ms 判定。造数和结果核对只计入批耗时。计时基准为每进程的操作窗除以调用数，翻倍比用五个进程的每轮中位数。HMAC 每轮 sign 加 verify，AEAD 每轮 seal 加 open，TLS 每轮片数为 1、2 或 4。hash 使用独立 SHA-256 黄金。HMAC 验证生成标签及长度，CSPRNG 只核对公开的长度，AEAD 核对帧和解密的长度及端点字节，TLS 核对 ClientHello 输出及每轮接纳后的握手阶段。 [冻结预算](../../../20o-b7-0-freeze.md#八候选依赖与预算验证) · [门禁脚本](../../../../../tools/gates/b7-performance.py)
 

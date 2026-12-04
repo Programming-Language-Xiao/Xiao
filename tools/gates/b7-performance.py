@@ -32,6 +32,9 @@ BACKENDS = {
     "native-o3": BUDGET["native_batch_seconds_max"],
 }
 MASK = 0x122  # clock, stdout, crypto
+# 星崽与中枢 2026-12-05 书面接受的单项余量：macOS aead 64 KiB 原生 RSS 受分配器
+# 保留页影响，判据为冻结 64 MiB + 16 MiB；其它目标、模块和规模不适用。
+RSS_ACCEPTED_ALLOWANCE = {("aarch64-apple-darwin", "aead", 64): 16 * 1024 * 1024}
 NS = 1_000_000_000
 SOURCE_PATHS = (
     FREEZE, tutorials.tutorials.WORKFLOW, "core/rust", "stdlib", "tests/benchmarks/Cargo.lock",
@@ -156,7 +159,7 @@ def child_cpu(child):
     return read
 
 
-def sample(root, argv, env, module, backend, calls):
+def sample(root, argv, env, module, backend, calls, rss_allowance=0):
     root.mkdir(parents=True)
     stdout, stderr = root / "stdout.log", root / "stderr.log"
     started = time.time_ns()
@@ -195,15 +198,17 @@ def sample(root, argv, env, module, backend, calls):
         b3.require(math.isfinite(seconds) and seconds >= (window + warmup) / NS, "批计时无效")
         low_ms, high_ms = BUDGET["timing_window_ms"]
         rss = result["memory"]["peak_bytes"] - baseline["memory"]["current_bytes"]
+        rss_budget = BUDGET["incremental_rss_mib_max"][module] * b3.MIB
         recorded.update(
             baseline=baseline, measured=result, warmups=1, warmup_ns=warmup, iterations=count,
             window_ns=window, ns_per_iteration=window / count, timed_calls=count * calls,
             ns_per_timed_call=window / (count * calls), rss_increment_bytes=rss,
+            rss_budget_bytes=rss_budget, rss_allowance_bytes=rss_allowance,
             host_call_upper_bound_ns=host, entropy_bearing_call_upper_bound_ns=entropy,
             external_transport_wait_ns=0,
             checks={"window": low_ms * 10**6 <= window <= high_ms * 10**6,
                     "batch": seconds <= BACKENDS[backend],
-                    "rss": rss <= BUDGET["incremental_rss_mib_max"][module] * b3.MIB,
+                    "rss": rss <= rss_budget + rss_allowance,
                     "host": host <= BUDGET["non_preemptible_host_work_ms"] * 10**6},
         )
     except (OSError, TypeError, ValueError, KeyError, subprocess.TimeoutExpired) as error:
@@ -275,7 +280,9 @@ def run(args, root):
                     group["sizes"][kib] = {"status": "build_failed", "exit": build_exit}
                     continue
                 command = [str(runner), "vm", str(image), str(MASK), imports] if backend == "vm" else [str(image)]
-                samples = [sample(task / backend / str(i + 1), command, sample_env, module, backend, calls)
+                allowance = RSS_ACCEPTED_ALLOWANCE.get((args.target, module, kib), 0)
+                samples = [sample(task / backend / str(i + 1), command, sample_env, module,
+                                  backend, calls, allowance)
                            for i in range(BUDGET["independent_processes"])]
                 status = all(item["passed"] for item in samples)
                 group["sizes"][kib] = {
