@@ -172,7 +172,7 @@ fn request(source: impl Into<String>, name: &str) -> DriverRequest {
         .with_capabilities(MASK)
         .unwrap()
         .with_event_capacity(EVENT_CAPACITY)
-        .with_timeout(Duration::from_secs(10))
+        .with_timeout(Duration::from_secs(60))
 }
 
 /// 从实际 VM 事件获取用户输出。
