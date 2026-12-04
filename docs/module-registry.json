@@ -3,6 +3,96 @@
   "schemaVersion": 1,
   "modules": [
     {
+      "id": "stdlib.hash",
+      "stage": "20O-B7",
+      "status": "planned",
+      "code": [
+        "stdlib/hash.xiao",
+        "core/rust/crates/xiao-runtime/src/hash/mod.rs"
+      ],
+      "tests": [
+        "core/rust/crates/xiao-driver/tests/20o_b7_carrier.rs",
+        "core/rust/crates/xiao-driver/tests/20o_b7_tutorial.rs",
+        "core/rust/crates/xiao-runtime/src/hash/tests.rs"
+      ],
+      "usedocs": [
+        "docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/tutorials/hash.md",
+        "docs/UseDocs/library/hash.md"
+      ]
+    },
+    {
+      "id": "stdlib.hmac",
+      "stage": "20O-B7",
+      "status": "planned",
+      "code": [
+        "stdlib/hmac.xiao",
+        "core/rust/crates/xiao-runtime/src/hmac/mod.rs"
+      ],
+      "tests": [
+        "core/rust/crates/xiao-driver/tests/20o_b7_carrier.rs",
+        "core/rust/crates/xiao-driver/tests/20o_b7_tutorial.rs",
+        "core/rust/crates/xiao-runtime/src/hmac/tests.rs"
+      ],
+      "usedocs": [
+        "docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/tutorials/hmac.md",
+        "docs/UseDocs/library/hmac.md"
+      ]
+    },
+    {
+      "id": "stdlib.csprng",
+      "stage": "20O-B7",
+      "status": "planned",
+      "code": [
+        "stdlib/csprng.xiao",
+        "core/rust/crates/xiao-runtime/src/csprng/mod.rs"
+      ],
+      "tests": [
+        "core/rust/crates/xiao-driver/tests/20o_b7_carrier.rs",
+        "core/rust/crates/xiao-driver/tests/20o_b7_tutorial.rs",
+        "core/rust/crates/xiao-runtime/src/csprng/tests.rs"
+      ],
+      "usedocs": [
+        "docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/tutorials/csprng.md",
+        "docs/UseDocs/library/csprng.md"
+      ]
+    },
+    {
+      "id": "stdlib.aead",
+      "stage": "20O-B7",
+      "status": "planned",
+      "code": [
+        "stdlib/aead.xiao",
+        "core/rust/crates/xiao-runtime/src/aead/mod.rs"
+      ],
+      "tests": [
+        "core/rust/crates/xiao-driver/tests/20o_b7_carrier.rs",
+        "core/rust/crates/xiao-driver/tests/20o_b7_tutorial.rs",
+        "core/rust/crates/xiao-runtime/src/aead/tests.rs"
+      ],
+      "usedocs": [
+        "docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/tutorials/aead.md",
+        "docs/UseDocs/library/aead.md"
+      ]
+    },
+    {
+      "id": "stdlib.tls",
+      "stage": "20O-B7",
+      "status": "planned",
+      "code": [
+        "stdlib/tls.xiao",
+        "core/rust/crates/xiao-runtime/src/tls/mod.rs"
+      ],
+      "tests": [
+        "core/rust/crates/xiao-driver/tests/20o_b7_carrier.rs",
+        "core/rust/crates/xiao-driver/tests/20o_b7_tutorial.rs",
+        "core/rust/crates/xiao-runtime/src/tls/tests.rs"
+      ],
+      "usedocs": [
+        "docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/tutorials/tls.md",
+        "docs/UseDocs/library/tls.md"
+      ]
+    },
+    {
       "id": "stdlib.regex",
       "stage": "20O-B6",
       "status": "verified",

@@ -1,0 +1,3985 @@
+{
+  "schema_version": 1,
+  "stage": "B7-7B",
+  "recorded_on": "2026-12-05",
+  "status": "restricted",
+  "b7_passed": false,
+  "b7_internal_closeout_ready": false,
+  "b8_started": false,
+  "source": {
+    "head": "e28381f239351651eaada77a7f11a5544c5de383",
+    "tree": "80296eefc3916360b7aa1b05611f32fcaeab3e0d",
+    "stdlib_tree": "e28d82bb322e1ea16c28d37645e9418579b9cad4",
+    "locks": {
+      "core/rust/Cargo.lock": {
+        "path": "core/rust/Cargo.lock",
+        "bytes": 22052,
+        "sha256": "bcd99652cad35fd81f02fcab219e4f5268155306a7041421a1d2a5bb0279f625"
+      },
+      "tests/benchmarks/Cargo.lock": {
+        "path": "tests/benchmarks/Cargo.lock",
+        "bytes": 21656,
+        "sha256": "3dae0024138d33444017d08c42ce40380c66f064e0cc6321ae28206b91346d6c"
+      }
+    },
+    "rustc": {
+      "version": "1.96.0",
+      "commit": "ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96",
+      "llvm": "22.1.2"
+    },
+    "versions": {
+      "runtime_abi": "1.24",
+      "generator": 32,
+      "archive_index": "1.1",
+      "stdlib_interface": 1
+    },
+    "freeze": {
+      "path": "docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/freeze.json",
+      "bytes": 68018,
+      "sha256": "71c234c27dfe2fab356c4d63cbea85cb1e693d05f1f41e15a831e4ee66b4d276"
+    },
+    "freeze_contract": {
+      "path": "docs/DevDocs/20o-b7-0-freeze.md",
+      "bytes": 30514,
+      "sha256": "39bc8cbea1d6add72fc44c62686af37ec3898c253241db43214cac9f1862faee"
+    },
+    "freeze_signoff": {
+      "path": "docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/signoff.json",
+      "bytes": 1631,
+      "sha256": "087d41486c093f119ea3e7c72997cbc23afcb279dbc915121ad5ee04c1bfff20"
+    },
+    "reviewed_commit": "8ca9d1959d89d111e6a3ca9767483a819bf65fa9",
+    "commits_since_review": [
+      "e28381f239351651eaada77a7f11a5544c5de383 fix(perf): HMAC 性能批只计时签名",
+      "73b4af59f71afddb57dfcea30c15f48c56a5cc97 fix(perf): macOS aead RSS 单项余量",
+      "c3e99ee9d7f11f37ef879efacfc9074cbe29f6a1 fix(perf): 非 TLS 模块统一从 32 KiB 起测",
+      "614906fd21f375b3caaf20ef2656bcb352112c7b fix(perf): 调整 B7 哈希性能起测规模",
+      "2a94c6bab350cc16648310e7e4d86cd9139a8ee6 fix(test): 手动原生链接补 COFF 系统库",
+      "b5058bd8c2b8397f5c9db53f969987c8a13c3117 chore(ci): 接入 B7 三平台教程与性能门禁",
+      "f326f7cb16b8bf71b4d2f6552701f4eae4c4b973 test: 放宽 B3 并发载体驱动时限",
+      "b0d9d3c6cbcc13111620043a51bc6ece52f466a5 docs: B7 独立安全复审与差异裁定"
+    ],
+    "non_documentation_paths_changed_after_review": [
+      ".github/workflows/maintenance-regression.yml",
+      "core/rust/crates/xiao-driver/src/bin/b3_module_performance.rs",
+      "core/rust/crates/xiao-driver/tests/20o_b1_probe.rs",
+      "core/rust/crates/xiao-driver/tests/20o_b2_a_support/resources.rs",
+      "core/rust/crates/xiao-driver/tests/20o_b3_carrier/concurrency.rs",
+      "core/rust/crates/xiao-driver/tests/support/b3_env_native.rs",
+      "tools/gates/b7-performance.py"
+    ]
+  },
+  "ci": {
+    "gate_passed": true,
+    "maintenance": {
+      "id": 47399277374,
+      "name": "Xiao maintenance regression",
+      "path": ".github/workflows/maintenance-regression.yml",
+      "html_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/47399277374",
+      "head_sha": "e28381f239351651eaada77a7f11a5544c5de383",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 2,
+      "created_at": "2026-12-04T18:35:04Z",
+      "updated_at": "2026-12-04T21:38:01Z",
+      "raw": {
+        "path": "target/b7-7b/ci/maintenance-47399277374.json",
+        "bytes": 13843,
+        "sha256": "d233c9b643371ed76a1f93bad268410c74224e84bb43c84dfc42e694030adb43"
+      },
+      "final_jobs": {
+        "raw": {
+          "path": "target/b7-7b/ci/maintenance-47399277374-attempt-2-jobs.json",
+          "bytes": 41336,
+          "sha256": "4219fbfc47e27350ddaf94860d70437382ff7dc938473da4b01a772d4a803219"
+        },
+        "jobs": [
+          {
+            "id": 145333940269,
+            "name": "Native differential regression (macOS)",
+            "head_sha": "e28381f239351651eaada77a7f11a5544c5de383",
+            "html_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/47399277374/job/145333940269",
+            "status": "completed",
+            "conclusion": "success",
+            "run_attempt": 2,
+            "labels": [
+              "macos-15"
+            ],
+            "started_at": "2026-12-04T20:15:03Z",
+            "completed_at": "2026-12-04T21:38:01Z",
+            "b7_steps": {
+              "Run B7 tutorials (Linux and macOS)": "success",
+              "Measure B7 release performance and RSS": "success",
+              "Pack B7 evidence": "success",
+              "Upload B7 evidence": "success"
+            },
+            "failed_or_cancelled_steps": []
+          },
+          {
+            "id": 145333942803,
+            "name": "Native differential regression (Windows)",
+            "head_sha": "e28381f239351651eaada77a7f11a5544c5de383",
+            "html_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/47399277374/job/145333942803",
+            "status": "completed",
+            "conclusion": "success",
+            "run_attempt": 2,
+            "labels": [
+              "windows-2025"
+            ],
+            "started_at": "2026-12-04T18:35:06Z",
+            "completed_at": "2026-12-04T20:14:19Z",
+            "b7_steps": {
+              "Run B7 tutorials (Windows)": "success",
+              "Measure B7 release performance and RSS": "success",
+              "Pack B7 evidence": "success",
+              "Upload B7 evidence": "success"
+            },
+            "failed_or_cancelled_steps": []
+          },
+          {
+            "id": 145333943378,
+            "name": "Deterministic artifact size regression (Windows baseline)",
+            "head_sha": "e28381f239351651eaada77a7f11a5544c5de383",
+            "html_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/47399277374/job/145333943378",
+            "status": "completed",
+            "conclusion": "success",
+            "run_attempt": 2,
+            "labels": [
+              "windows-2025"
+            ],
+            "started_at": "2026-12-04T18:35:08Z",
+            "completed_at": "2026-12-04T18:37:44Z",
+            "b7_steps": {},
+            "failed_or_cancelled_steps": []
+          },
+          {
+            "id": 145333943628,
+            "name": "Rust workspace default tests (Linux)",
+            "head_sha": "e28381f239351651eaada77a7f11a5544c5de383",
+            "html_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/47399277374/job/145333943628",
+            "status": "completed",
+            "conclusion": "success",
+            "run_attempt": 2,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "started_at": "2026-12-04T18:35:06Z",
+            "completed_at": "2026-12-04T18:48:10Z",
+            "b7_steps": {},
+            "failed_or_cancelled_steps": []
+          },
+          {
+            "id": 145334014779,
+            "name": "Deterministic parser and artifact security regression",
+            "head_sha": "e28381f239351651eaada77a7f11a5544c5de383",
+            "html_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/47399277374/job/145334014779",
+            "status": "completed",
+            "conclusion": "success",
+            "run_attempt": 2,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "started_at": "2026-12-04T18:35:06Z",
+            "completed_at": "2026-12-04T18:36:45Z",
+            "b7_steps": {},
+            "failed_or_cancelled_steps": []
+          },
+          {
+            "id": 145334046449,
+            "name": "Native differential regression (Linux)",
+            "head_sha": "e28381f239351651eaada77a7f11a5544c5de383",
+            "html_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/47399277374/job/145334046449",
+            "status": "completed",
+            "conclusion": "success",
+            "run_attempt": 2,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "started_at": "2026-12-04T18:35:06Z",
+            "completed_at": "2026-12-04T19:33:15Z",
+            "b7_steps": {
+              "Run B7 tutorials (Linux and macOS)": "success",
+              "Measure B7 release performance and RSS": "success",
+              "Pack B7 evidence": "success",
+              "Upload B7 evidence": "success"
+            },
+            "failed_or_cancelled_steps": []
+          }
+        ]
+      },
+      "first_attempt": {
+        "id": 47399277374,
+        "name": "Xiao maintenance regression",
+        "path": ".github/workflows/maintenance-regression.yml",
+        "html_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/47399277374",
+        "head_sha": "e28381f239351651eaada77a7f11a5544c5de383",
+        "status": "completed",
+        "conclusion": "failure",
+        "run_attempt": 1,
+        "created_at": "2026-12-04T18:35:04Z",
+        "updated_at": "2026-12-04T20:14:20Z",
+        "raw": {
+          "path": "target/b7-7b/ci/maintenance-47399277374-attempt-1.json",
+          "bytes": 13772,
+          "sha256": "9ee7c24a001c4f7d911d2880d7251bf706e3a28ded3de96c13a18ec3c2a92c9c"
+        }
+      },
+      "first_attempt_jobs": {
+        "raw": {
+          "path": "target/b7-7b/ci/maintenance-47399277374-attempt-1-jobs.json",
+          "bytes": 31679,
+          "sha256": "9a8a174f6c4bac7d99c4a12e65171ecc02330e9e4dada8d30c2e166d231db47f"
+        },
+        "jobs": [
+          {
+            "id": 145273005747,
+            "name": "Rust workspace default tests (Linux)",
+            "head_sha": "e28381f239351651eaada77a7f11a5544c5de383",
+            "html_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/47399277374/job/145273005747",
+            "status": "completed",
+            "conclusion": "success",
+            "run_attempt": 1,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "started_at": "2026-12-04T18:35:06Z",
+            "completed_at": "2026-12-04T18:48:10Z",
+            "b7_steps": {},
+            "failed_or_cancelled_steps": []
+          },
+          {
+            "id": 145273006355,
+            "name": "Deterministic artifact size regression (Windows baseline)",
+            "head_sha": "e28381f239351651eaada77a7f11a5544c5de383",
+            "html_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/47399277374/job/145273006355",
+            "status": "completed",
+            "conclusion": "success",
+            "run_attempt": 1,
+            "labels": [
+              "windows-2025"
+            ],
+            "started_at": "2026-12-04T18:35:08Z",
+            "completed_at": "2026-12-04T18:37:44Z",
+            "b7_steps": {},
+            "failed_or_cancelled_steps": []
+          },
+          {
+            "id": 145273006392,
+            "name": "Native differential regression (Linux)",
+            "head_sha": "e28381f239351651eaada77a7f11a5544c5de383",
+            "html_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/47399277374/job/145273006392",
+            "status": "completed",
+            "conclusion": "success",
+            "run_attempt": 1,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "started_at": "2026-12-04T18:35:06Z",
+            "completed_at": "2026-12-04T19:33:15Z",
+            "b7_steps": {
+              "Run B7 tutorials (Linux and macOS)": "success",
+              "Measure B7 release performance and RSS": "success",
+              "Pack B7 evidence": "success",
+              "Upload B7 evidence": "success"
+            },
+            "failed_or_cancelled_steps": []
+          },
+          {
+            "id": 145273006457,
+            "name": "Deterministic parser and artifact security regression",
+            "head_sha": "e28381f239351651eaada77a7f11a5544c5de383",
+            "html_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/47399277374/job/145273006457",
+            "status": "completed",
+            "conclusion": "success",
+            "run_attempt": 1,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "started_at": "2026-12-04T18:35:06Z",
+            "completed_at": "2026-12-04T18:36:45Z",
+            "b7_steps": {},
+            "failed_or_cancelled_steps": []
+          },
+          {
+            "id": 145273006534,
+            "name": "Native differential regression (macOS)",
+            "head_sha": "e28381f239351651eaada77a7f11a5544c5de383",
+            "html_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/47399277374/job/145273006534",
+            "status": "completed",
+            "conclusion": "cancelled",
+            "run_attempt": 1,
+            "labels": [
+              "macos-15"
+            ],
+            "started_at": "2026-12-04T18:35:04Z",
+            "completed_at": "2026-12-04T18:50:05Z",
+            "b7_steps": {},
+            "failed_or_cancelled_steps": []
+          },
+          {
+            "id": 145273006705,
+            "name": "Native differential regression (Windows)",
+            "head_sha": "e28381f239351651eaada77a7f11a5544c5de383",
+            "html_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/47399277374/job/145273006705",
+            "status": "completed",
+            "conclusion": "success",
+            "run_attempt": 1,
+            "labels": [
+              "windows-2025"
+            ],
+            "started_at": "2026-12-04T18:35:06Z",
+            "completed_at": "2026-12-04T20:14:19Z",
+            "b7_steps": {
+              "Run B7 tutorials (Windows)": "success",
+              "Measure B7 release performance and RSS": "success",
+              "Pack B7 evidence": "success",
+              "Upload B7 evidence": "success"
+            },
+            "failed_or_cancelled_steps": []
+          }
+        ]
+      },
+      "artifact_metadata": {
+        "path": "target/b7-7b/ci/maintenance-47399277374-artifacts.json",
+        "bytes": 24639,
+        "sha256": "8911b07e611599ee0c22557ac6c5399d1ba9b293b8f403a01e55d3166e52e104"
+      },
+      "first_attempt_macos_annotations": {
+        "path": "target/b7-7b/ci/macos-first-145273006534-check-annotations.json",
+        "bytes": 722,
+        "sha256": "21d45481d8441ff3b72488d85e7cf68f2bc5d2a89f3828ef3efb49be1e745ce4"
+      }
+    },
+    "workspace_gates": {
+      "id": 47399277248,
+      "name": "Xiao workspace gates",
+      "path": ".github/workflows/workspace-gates.yml",
+      "html_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/47399277248",
+      "head_sha": "e28381f239351651eaada77a7f11a5544c5de383",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "created_at": "2026-12-04T18:35:04Z",
+      "updated_at": "2026-12-04T18:48:17Z",
+      "raw": {
+        "path": "target/b7-7b/ci/workspace-47399277248.json",
+        "bytes": 13736,
+        "sha256": "af6df72ac5d7d8e176e66abfeb7c79e5227b9a1c721e567fe3063ca27746795f"
+      },
+      "jobs": {
+        "raw": {
+          "path": "target/b7-7b/ci/workspace-47399277248-jobs.json",
+          "bytes": 2413,
+          "sha256": "0f50a60b99bc46552ab940d8ab9ce12c2fdc98c4b97a623fa6f760a3612444e6"
+        },
+        "jobs": [
+          {
+            "id": 145273004831,
+            "name": "Linux workspace gates",
+            "head_sha": "e28381f239351651eaada77a7f11a5544c5de383",
+            "html_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/47399277248/job/145273004831",
+            "status": "completed",
+            "conclusion": "success",
+            "run_attempt": 1,
+            "labels": [
+              "ubuntu-24.04"
+            ],
+            "started_at": "2026-12-04T18:35:07Z",
+            "completed_at": "2026-12-04T18:48:16Z",
+            "b7_steps": {},
+            "failed_or_cancelled_steps": []
+          }
+        ]
+      },
+      "log": {
+        "path": "target/b7-7b/ci/workspace-47399277248-job-145273004831.log",
+        "bytes": 944572,
+        "sha256": "6524713416d5ce41c25598e1e0b9e84ec79bb6eb9cea5d067ecb8266603565c5"
+      }
+    },
+    "previous_head": {
+      "head": "73b4af59f71afddb57dfcea30c15f48c56a5cc97",
+      "maintenance_run": 47380057897,
+      "maintenance_attempt": 1,
+      "maintenance_conclusion": "failure",
+      "macos_job": 145205422335,
+      "failed_step": "Measure B7 release performance and RSS",
+      "workspace_gates_run": 47380057902,
+      "workspace_gates_attempt": 1,
+      "workspace_gates_conclusion": "success",
+      "macos_log": {
+        "path": "target/b7-7b/ci/macos-old-145205422335.log",
+        "bytes": 1018549,
+        "sha256": "8c2bef48128496b7b324aa422ff904813b46ae04c4dd6aa7b1251578e533189f"
+      }
+    },
+    "platforms": {
+      "Windows": {
+        "target": "x86_64-pc-windows-msvc",
+        "runner_arch": "X64",
+        "rustc_vv": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: x86_64-pc-windows-msvc\nrelease: 1.96.0\nLLVM version: 22.1.2",
+        "run": 47399277374,
+        "producing_attempt": 1,
+        "producing_job": 145273006705,
+        "final_api_job": 145333942803,
+        "job_log": {
+          "path": "target/b7-7b/ci/windows-145333942803.log",
+          "bytes": 795949,
+          "sha256": "faa1df8a75dd57242864828196474786e10c128b113d129da3da2b86b78e3581"
+        },
+        "original_job_log": {
+          "path": "target/b7-7b/ci/windows-original-145273006705.log",
+          "bytes": 795949,
+          "sha256": "faa1df8a75dd57242864828196474786e10c128b113d129da3da2b86b78e3581"
+        },
+        "locks": {
+          "core/rust/Cargo.lock": {
+            "bytes": 23026,
+            "path": "core/rust/Cargo.lock",
+            "sha256": "e4a41fb4f123f8c66edca43da0c03e7325a78fa8e80bd45a10e8833b8f3872ef",
+            "line_endings": "CRLF"
+          },
+          "tests/benchmarks/Cargo.lock": {
+            "bytes": 22607,
+            "path": "tests/benchmarks/Cargo.lock",
+            "sha256": "04e41b29c4dbac74ff3b4b1ac44ac1f3bc4c4aadaab563bd1959a388c6b54ba1",
+            "line_endings": "CRLF"
+          }
+        },
+        "runtime": {
+          "bytes": 44588430,
+          "path": "D:\\a\\Xiao\\Xiao\\core\\rust\\target\\release\\xiao_runtime.lib",
+          "sha256": "341c037dd9310ddb0aac23ade0e2f17b0398a0709453ae5c4bc7f651bf3e63e4"
+        },
+        "runtime_build_log": {
+          "archive_member": "b7-7a-47399277374-1/performance/runtime-build.jsonl",
+          "bytes": 77282,
+          "sha256": "7337c7c38a49374d200bc306594aad58f7d5429eb640ad658b8d3103415e53de"
+        },
+        "artifact": {
+          "path": "target/b7-7b/ci/b7-7a-Windows-47399277374-1.zip",
+          "bytes": 81962400,
+          "sha256": "2060ca5495e9dfe2572b80e8493d9b29906cdaebdca3e02fe728f0552c069820",
+          "id": 15883652946,
+          "name": "b7-7a-Windows-47399277374-1",
+          "expires_utc": "2027-03-04T18:35:04Z",
+          "download_api": "https://api.github.com/repos/Programming-Language-Xiao/Xiao/actions/artifacts/15883652946/zip",
+          "inner_tar": "b7-7a-47399277374-1.tar.gz",
+          "file_members": 938
+        },
+        "tutorials": {
+          "identity": {
+            "archive_member": "b7-7a-47399277374-1/tutorials/identity.json",
+            "bytes": 6890,
+            "sha256": "8d0ad9f642f1675700cc7828ba60b9b1b96c5302b9cbf30d352d5d9617fc8fd0"
+          },
+          "exit": 0,
+          "entries_passed": 10,
+          "vm_runs": 10,
+          "native_runs": 20,
+          "entries": {
+            "b7b_hash_tutorial_vm": {
+              "archive_member": "b7-7a-47399277374-1/tutorials/hash-vm/entry.json",
+              "bytes": 843,
+              "sha256": "0aa5904b12a602daac6ec4daa0635a6cede46bc4343b19df4bc4caceb456a485"
+            },
+            "b7b_hash_tutorial_native": {
+              "archive_member": "b7-7a-47399277374-1/tutorials/hash-native/entry.json",
+              "bytes": 876,
+              "sha256": "ff6a0b8ebe42b02508fee0539a31636ba954b665afd6436053aba96cb254acd8"
+            },
+            "b7b_hmac_tutorial_vm": {
+              "archive_member": "b7-7a-47399277374-1/tutorials/hmac-vm/entry.json",
+              "bytes": 843,
+              "sha256": "05b35415ea87c44a380b182718b9c0ad6d0ee91366d19b45ee91c5d4a9ae21a2"
+            },
+            "b7b_hmac_tutorial_native": {
+              "archive_member": "b7-7a-47399277374-1/tutorials/hmac-native/entry.json",
+              "bytes": 876,
+              "sha256": "78dd75d239be2da445c50b26ed1f2b53ed02fe978802a74b60b7f05c6441543c"
+            },
+            "b7b_csprng_tutorial_vm": {
+              "archive_member": "b7-7a-47399277374-1/tutorials/csprng-vm/entry.json",
+              "bytes": 851,
+              "sha256": "9831f9a570a4811b42b2c3578f7c783b4ea1ab1443025ee2cfbce18d2f1f0b19"
+            },
+            "b7b_csprng_tutorial_native": {
+              "archive_member": "b7-7a-47399277374-1/tutorials/csprng-native/entry.json",
+              "bytes": 884,
+              "sha256": "8b3a24c19f8692b4d3858776ff324209f797b94788e75107eab2bdbf421c8fa6"
+            },
+            "b7b_aead_tutorial_vm": {
+              "archive_member": "b7-7a-47399277374-1/tutorials/aead-vm/entry.json",
+              "bytes": 843,
+              "sha256": "7bfb4d2e71213d3720f9a754938335ca981911fb214f1ebf458584ab2ece0443"
+            },
+            "b7b_aead_tutorial_native": {
+              "archive_member": "b7-7a-47399277374-1/tutorials/aead-native/entry.json",
+              "bytes": 876,
+              "sha256": "261a4def7b26de689b54a4997cb7751cadcc542600bac7fe9cae7ddbddb46029"
+            },
+            "b7b_tls_tutorial_vm": {
+              "archive_member": "b7-7a-47399277374-1/tutorials/tls-vm/entry.json",
+              "bytes": 839,
+              "sha256": "df05c7b347d8597bbae3619626c65a1003df3845bd6d0219bcc54f9fcec1a605"
+            },
+            "b7b_tls_tutorial_native": {
+              "archive_member": "b7-7a-47399277374-1/tutorials/tls-native/entry.json",
+              "bytes": 872,
+              "sha256": "3faf41b4f20bff263474662f3b18373ffe498b14943861d52e0c9f5c1690c21f"
+            }
+          },
+          "object_format": "coff",
+          "images": [
+            {
+              "module": "hash",
+              "import": "std",
+              "optimization": 0,
+              "verification": "complete",
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/tutorials/hash-native/as-written-o0/program.exe",
+                "bytes": 2495488,
+                "sha256": "e7d77d4050875fb875bc6952557aedcf9510a1f19594669ccec78ca608ff827c"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-1/tutorials/hash-native/as-written-o0/program.exe.map",
+                "bytes": 3873878,
+                "sha256": "36a039246a2273e46cb9bf077a29bc191a4267c6e18a4ac4a61abf512c13fca0"
+              }
+            },
+            {
+              "module": "hash",
+              "import": "std",
+              "optimization": 3,
+              "verification": "complete",
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/tutorials/hash-native/as-written-o3/program.exe",
+                "bytes": 2493952,
+                "sha256": "3a6d13ef30693751f51a08c610264c460d26c295d0d12c15066aba469c3896f6"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-1/tutorials/hash-native/as-written-o3/program.exe.map",
+                "bytes": 3873646,
+                "sha256": "3606145e2ab529260d71879c1f619e12da468897e6b0329ae2da2e2ad854f079"
+              }
+            },
+            {
+              "module": "hash",
+              "import": "stdlib",
+              "optimization": 0,
+              "verification": "complete",
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/tutorials/hash-native/swapped-o0/program.exe",
+                "bytes": 2495488,
+                "sha256": "1ad65d0c56d1c83e4f3bed3d577ee27119271f2a385f6605bac9fd5bc6e788a8"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-1/tutorials/hash-native/swapped-o0/program.exe.map",
+                "bytes": 3873878,
+                "sha256": "1b26d826571ed25ab5ada5456be559acf1ec01119deed40ddeaa532236f3e351"
+              }
+            },
+            {
+              "module": "hash",
+              "import": "stdlib",
+              "optimization": 3,
+              "verification": "complete",
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/tutorials/hash-native/swapped-o3/program.exe",
+                "bytes": 2493952,
+                "sha256": "eb9fcd767f0c110434f07b4832c06f7a427593596b830c07f22f645b1472c905"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-1/tutorials/hash-native/swapped-o3/program.exe.map",
+                "bytes": 3873657,
+                "sha256": "2fd77536485ec0ee921c5fb005ea472b700c33237f263a241ddee8e91888ecd7"
+              }
+            },
+            {
+              "module": "hmac",
+              "import": "std",
+              "optimization": 0,
+              "verification": "complete",
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/tutorials/hmac-native/as-written-o0/program.exe",
+                "bytes": 2877952,
+                "sha256": "64e04702083685f54cf3b42951dbfd9ecd2c13892621d26bfd182be6df6af846"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-1/tutorials/hmac-native/as-written-o0/program.exe.map",
+                "bytes": 4349748,
+                "sha256": "0c367c7165447c31c60e31dc8f1d076230d074bd7ec804599b244e68c2b62533"
+              }
+            },
+            {
+              "module": "hmac",
+              "import": "std",
+              "optimization": 3,
+              "verification": "complete",
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/tutorials/hmac-native/as-written-o3/program.exe",
+                "bytes": 2875392,
+                "sha256": "de4f3681d582e5565f28eaf41eda28613bee3d6fb3cfeec6beb94bcd74277fda"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-1/tutorials/hmac-native/as-written-o3/program.exe.map",
+                "bytes": 4349280,
+                "sha256": "83293c198b66beda9f6bc94466cc34178631e9db85acc6981f3071ea0678372b"
+              }
+            },
+            {
+              "module": "hmac",
+              "import": "stdlib",
+              "optimization": 0,
+              "verification": "complete",
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/tutorials/hmac-native/swapped-o0/program.exe",
+                "bytes": 2877952,
+                "sha256": "7bb0b1dc40ea83aaa081529bb24c5b5907412acd75be5ebfd9eaa7dbf8157c9e"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-1/tutorials/hmac-native/swapped-o0/program.exe.map",
+                "bytes": 4349748,
+                "sha256": "a20442c892b6502719f2922ac9ed652e656b4eec46cbb1ed5fb864b9fe62b383"
+              }
+            },
+            {
+              "module": "hmac",
+              "import": "stdlib",
+              "optimization": 3,
+              "verification": "complete",
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/tutorials/hmac-native/swapped-o3/program.exe",
+                "bytes": 2875392,
+                "sha256": "fb761086cbcef9feae64188bf02a239194dc6089a332c20ef0e007e0ca1953ea"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-1/tutorials/hmac-native/swapped-o3/program.exe.map",
+                "bytes": 4349298,
+                "sha256": "c4169756b0f52be285aef50d59b2c1dd8fc66bb91e26195f19280ed9ba14e003"
+              }
+            },
+            {
+              "module": "csprng",
+              "import": "std",
+              "optimization": 0,
+              "verification": "complete",
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/tutorials/csprng-native/as-written-o0/program.exe",
+                "bytes": 2692608,
+                "sha256": "4cfe0e19da0c9c173eabeae8868045aeae78d1c24dc28b82c9999163aeb62c1d"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-1/tutorials/csprng-native/as-written-o0/program.exe.map",
+                "bytes": 4110502,
+                "sha256": "fbaa2d75d7026c41b1d9f1ed0006253b0470659a828de8a4ea9eed03b2300407"
+              }
+            },
+            {
+              "module": "csprng",
+              "import": "std",
+              "optimization": 3,
+              "verification": "complete",
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/tutorials/csprng-native/as-written-o3/program.exe",
+                "bytes": 2691072,
+                "sha256": "012987b64f79d22d8d2e432e47bbd30b2caa4c692ac63913e965ffbe43136842"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-1/tutorials/csprng-native/as-written-o3/program.exe.map",
+                "bytes": 4110268,
+                "sha256": "8217c7c95ab370e0556467458c8f420dce69547da2c6aa3000abcb9ffca2c22d"
+              }
+            },
+            {
+              "module": "csprng",
+              "import": "stdlib",
+              "optimization": 0,
+              "verification": "complete",
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/tutorials/csprng-native/swapped-o0/program.exe",
+                "bytes": 2692608,
+                "sha256": "dbfda9302fb030924ee89b0a32950e3fc346cdca768bca26cfcee153ba84e1af"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-1/tutorials/csprng-native/swapped-o0/program.exe.map",
+                "bytes": 4110502,
+                "sha256": "1e8ed99495b01b728638c9e11f63e4b97978ce2972fd80a673cda878b2393ada"
+              }
+            },
+            {
+              "module": "csprng",
+              "import": "stdlib",
+              "optimization": 3,
+              "verification": "complete",
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/tutorials/csprng-native/swapped-o3/program.exe",
+                "bytes": 2691072,
+                "sha256": "a47f0a393150891168caf55f7efc68c6fbf809c373615b6d7080dd0fb2a6104d"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-1/tutorials/csprng-native/swapped-o3/program.exe.map",
+                "bytes": 4110284,
+                "sha256": "ac0d6cf31901482c7310ee912d66ce5c02605d40596b6f08f072e62a492da404"
+              }
+            },
+            {
+              "module": "aead",
+              "import": "std",
+              "optimization": 0,
+              "verification": "complete",
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/tutorials/aead-native/as-written-o0/program.exe",
+                "bytes": 2904064,
+                "sha256": "61b798b43830dcf684dc5b327efe71679b24f85d66dfa18c6196c7ab9a7c62bb"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-1/tutorials/aead-native/as-written-o0/program.exe.map",
+                "bytes": 4383311,
+                "sha256": "722e03bfce30f712aadf302cc18551fa5a00e41625c8e5a535ea6cbf1c7a3279"
+              }
+            },
+            {
+              "module": "aead",
+              "import": "std",
+              "optimization": 3,
+              "verification": "complete",
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/tutorials/aead-native/as-written-o3/program.exe",
+                "bytes": 2900480,
+                "sha256": "453ad9cdda2917552ef4c9e4f1228c888fa2800f64321bee1ff86b20c7415ab2"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-1/tutorials/aead-native/as-written-o3/program.exe.map",
+                "bytes": 4382843,
+                "sha256": "ca6481f8ea734ea0b2964de6a1b904dd48557f59395fb05d945a54792b7d7f98"
+              }
+            },
+            {
+              "module": "aead",
+              "import": "stdlib",
+              "optimization": 0,
+              "verification": "complete",
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/tutorials/aead-native/swapped-o0/program.exe",
+                "bytes": 2904064,
+                "sha256": "487ef4f8daab17964a43ab4fe2aea49d992a55fc0fc1a7eda22f36b82bf09075"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-1/tutorials/aead-native/swapped-o0/program.exe.map",
+                "bytes": 4383311,
+                "sha256": "5d84dcc9dd77af1c10eda101182663e2905c67ae9b3f1d0b557283986c4509f5"
+              }
+            },
+            {
+              "module": "aead",
+              "import": "stdlib",
+              "optimization": 3,
+              "verification": "complete",
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/tutorials/aead-native/swapped-o3/program.exe",
+                "bytes": 2900480,
+                "sha256": "762f2767ffc5f6dd37366100208ce69d8fa51c5798f8cfe374401c2e9b8a932b"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-1/tutorials/aead-native/swapped-o3/program.exe.map",
+                "bytes": 4382866,
+                "sha256": "4ab7a97adda9e0dd710b3437fb0b14141ce9a8aa9084931f7d8ae9e75748b35d"
+              }
+            },
+            {
+              "module": "tls",
+              "import": "std",
+              "optimization": 0,
+              "verification": "complete",
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/tutorials/tls-native/as-written-o0/program.exe",
+                "bytes": 2849280,
+                "sha256": "98c98d09e3984fd198b4b097e47afccd25cf9d85891fd48f642c6e3148f590d8"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-1/tutorials/tls-native/as-written-o0/program.exe.map",
+                "bytes": 4311539,
+                "sha256": "ffb5e4014a62e2cc33709148922da8eebe4fe518869adaf9ddaa10a85b8bb734"
+              }
+            },
+            {
+              "module": "tls",
+              "import": "std",
+              "optimization": 3,
+              "verification": "complete",
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/tutorials/tls-native/as-written-o3/program.exe",
+                "bytes": 2847232,
+                "sha256": "d994dc6849738d22dc819ea03465fa16ce0fd337ace6f6da1acc3f6cd7256cfd"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-1/tutorials/tls-native/as-written-o3/program.exe.map",
+                "bytes": 4311191,
+                "sha256": "a827400b5cd2085174d77564dec1705e1b87e0f26578c777f97c2a8adadf9a06"
+              }
+            },
+            {
+              "module": "tls",
+              "import": "stdlib",
+              "optimization": 0,
+              "verification": "complete",
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/tutorials/tls-native/swapped-o0/program.exe",
+                "bytes": 2849280,
+                "sha256": "d7f71396dced8cd0f6aea68f46ffaaf214a08e6c4c674a9e1cf666fd61700122"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-1/tutorials/tls-native/swapped-o0/program.exe.map",
+                "bytes": 4311539,
+                "sha256": "6f5b9bb9ef19ee33104dfb542b002a4b652f7383c89b2415f7633040312ddcf6"
+              }
+            },
+            {
+              "module": "tls",
+              "import": "stdlib",
+              "optimization": 3,
+              "verification": "complete",
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/tutorials/tls-native/swapped-o3/program.exe",
+                "bytes": 2847232,
+                "sha256": "306b29ed6bc6ffc7871da001e0267b0411ee60eea3fcb3b47746ee33de18cc39"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-1/tutorials/tls-native/swapped-o3/program.exe.map",
+                "bytes": 4311208,
+                "sha256": "e3b0deaec44d4f02bfad3b2459753226ff7bca6c7fcf374efe76af247dd6bd5d"
+              }
+            }
+          ]
+        },
+        "performance": {
+          "report": {
+            "archive_member": "b7-7a-47399277374-1/performance/performance.json",
+            "bytes": 53290,
+            "sha256": "f88f87e71a0c1a5608095ecdc295188904330e071f2ff379fa158ddb8444feaa"
+          },
+          "identity": {
+            "archive_member": "b7-7a-47399277374-1/performance/identity.json",
+            "bytes": 5104,
+            "sha256": "f31f18dfcb519cc446aa11cfd36f4314417c039d9b5f0365cc138825d8405e09"
+          },
+          "source_snapshot": {
+            "archive_member": "b7-7a-47399277374-1/performance/source-before.json",
+            "bytes": 154026,
+            "sha256": "1965322d59007e98f535672e787d65d602b1d87c439e29cc16613f2fee97993d"
+          },
+          "exit": 0,
+          "combinations_passed": 33,
+          "processes": 165,
+          "processes_per_module": {
+            "hash": 30,
+            "hmac": 30,
+            "csprng": 30,
+            "aead": 30,
+            "tls": 45
+          },
+          "sizes_kib": {
+            "hash": [
+              32,
+              64
+            ],
+            "hmac": [
+              32,
+              64
+            ],
+            "csprng": [
+              32,
+              64
+            ],
+            "aead": [
+              32,
+              64
+            ],
+            "tls": [
+              4,
+              8,
+              16
+            ]
+          },
+          "max_batch_seconds": 0.3770936,
+          "window_ms": [
+            75.0,
+            78.307
+          ],
+          "max_adjacent_ratio": 2.122048,
+          "adjacent_ratios": {
+            "aead/native-o0": {
+              "32->64": 2.0058984077231026
+            },
+            "aead/native-o3": {
+              "32->64": 2.045061055661402
+            },
+            "aead/vm": {
+              "32->64": 1.9766895416580252
+            },
+            "csprng/native-o0": {
+              "32->64": 1.8200526051368757
+            },
+            "csprng/native-o3": {
+              "32->64": 1.8023793517540165
+            },
+            "csprng/vm": {
+              "32->64": 1.1767249976261305
+            },
+            "hash/native-o0": {
+              "32->64": 2.0777458990371653
+            },
+            "hash/native-o3": {
+              "32->64": 2.12204808341917
+            },
+            "hash/vm": {
+              "32->64": 1.798689346358184
+            },
+            "hmac/native-o0": {
+              "32->64": 1.895655445543354
+            },
+            "hmac/native-o3": {
+              "32->64": 1.881159537334999
+            },
+            "hmac/vm": {
+              "32->64": 1.816292677934528
+            },
+            "tls/native-o0": {
+              "4->8": 2.0619679014234897,
+              "8->16": 1.8682155618056435
+            },
+            "tls/native-o3": {
+              "4->8": 2.076166712988199,
+              "8->16": 1.9012375648922653
+            },
+            "tls/vm": {
+              "4->8": 2.0046800548393775,
+              "8->16": 1.9686634686845708
+            }
+          },
+          "rss_increment_mib_max": {
+            "hash": 9.625,
+            "hmac": 9.539,
+            "csprng": 9.422,
+            "aead": 21.891,
+            "tls": 9.535
+          },
+          "max_host_call_upper_bound_ms": 5.335,
+          "max_entropy_bearing_call_upper_bound_ms": 5.335,
+          "macos_aead_64kib_allowance_processes": 0,
+          "rss_above_frozen_with_allowance": 0,
+          "images": [
+            {
+              "module": "aead",
+              "backend": "native-o0",
+              "kib": 32,
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/performance/aead/32/o0.exe",
+                "bytes": 2942464,
+                "sha256": "b57c0f283312c6a65f4b93365bdcbf8f012ca913a62f7542fc5c1a42d7d2b427"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-1/performance/aead/32/o0.exe.map",
+                "bytes": 4399291,
+                "sha256": "5db63ea43e039e557779f928132d6cbbf57047f43672e87fc51baf790d6fe939"
+              }
+            },
+            {
+              "module": "aead",
+              "backend": "native-o3",
+              "kib": 32,
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/performance/aead/32/o3.exe",
+                "bytes": 2934784,
+                "sha256": "158d6dc350ccef5a3755f61f01ffee37328820e3c38b75745b0f644abdc8841f"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-1/performance/aead/32/o3.exe.map",
+                "bytes": 4396132,
+                "sha256": "9ab09f911f001dd9da422174110ca30438c03facd83025aaa90aec3a17a5fe9c"
+              }
+            },
+            {
+              "module": "aead",
+              "backend": "native-o0",
+              "kib": 64,
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/performance/aead/64/o0.exe",
+                "bytes": 2942464,
+                "sha256": "c9d353ef964c06b03eb0e1e978e82993e36a6b2389ea2d94adb8a7fd71b9a912"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-1/performance/aead/64/o0.exe.map",
+                "bytes": 4399291,
+                "sha256": "8e83efa9a367da69a49d32d20aeeecb4ebf3cd2d710a81d8cb150970426ef548"
+              }
+            },
+            {
+              "module": "aead",
+              "backend": "native-o3",
+              "kib": 64,
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/performance/aead/64/o3.exe",
+                "bytes": 2934784,
+                "sha256": "e1e5fc5990dc6a6cf14f35ea61e0cb3200ddd1637939f430d2b022da375f762e"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-1/performance/aead/64/o3.exe.map",
+                "bytes": 4396132,
+                "sha256": "a75e652f4cb33bf2b04fe1ca4f49d84deb807f50b426b4b59e3518db1a428833"
+              }
+            },
+            {
+              "module": "csprng",
+              "backend": "native-o0",
+              "kib": 32,
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/performance/csprng/32/o0.exe",
+                "bytes": 2900480,
+                "sha256": "0146f58cb0319363f6c3d78cb41e6856daf2cba03a52d3b55b766b290918d605"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-1/performance/csprng/32/o0.exe.map",
+                "bytes": 4351497,
+                "sha256": "b5268ef2bf2eb140b54193b94d5d47a11ccca96bf76c1de7539800556ffdc3ce"
+              }
+            },
+            {
+              "module": "csprng",
+              "backend": "native-o3",
+              "kib": 32,
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/performance/csprng/32/o3.exe",
+                "bytes": 2895872,
+                "sha256": "c096fa004688a895313aac61c8fc73d87bf30aac91146839e68115eb3de99adc"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-1/performance/csprng/32/o3.exe.map",
+                "bytes": 4349625,
+                "sha256": "974579abaedd18d330b8acbf1e8c518995632844a1754476175eacf443a00466"
+              }
+            },
+            {
+              "module": "csprng",
+              "backend": "native-o0",
+              "kib": 64,
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/performance/csprng/64/o0.exe",
+                "bytes": 2900480,
+                "sha256": "769b7d194e98f73c6766f6c5b14c7c5a97efe3d86a4062140cf1529f4665cad3"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-1/performance/csprng/64/o0.exe.map",
+                "bytes": 4351497,
+                "sha256": "3f7bbc0088d2046a3c535abd2af0a648ed957738a2b7110b2297c577d4265a63"
+              }
+            },
+            {
+              "module": "csprng",
+              "backend": "native-o3",
+              "kib": 64,
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/performance/csprng/64/o3.exe",
+                "bytes": 2895872,
+                "sha256": "c4f4df9b4d5645bd03e9dd4c12cb73d1916c54ca885f57ec2df6931b03e1463f"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-1/performance/csprng/64/o3.exe.map",
+                "bytes": 4349625,
+                "sha256": "b3d31b82969d3142a873702f7ca0d0ccaa3128553b652a6c0e16acda2bc037ec"
+              }
+            },
+            {
+              "module": "hash",
+              "backend": "native-o0",
+              "kib": 32,
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/performance/hash/32/o0.exe",
+                "bytes": 2905600,
+                "sha256": "2e0506b6e6cd2a9640fe84cf952f8e6bb1c376375969b3df35309632e4ad013b"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-1/performance/hash/32/o0.exe.map",
+                "bytes": 4371679,
+                "sha256": "cb402e771cc336c43d5e8cca8d938f957094f3d5d071e974012ef1827a6a70b0"
+              }
+            },
+            {
+              "module": "hash",
+              "backend": "native-o3",
+              "kib": 32,
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/performance/hash/32/o3.exe",
+                "bytes": 2902016,
+                "sha256": "0409a534cec3b0081840dbd0ebf9ea4dc1233358cdc197ba61ca9a98b04720fc"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-1/performance/hash/32/o3.exe.map",
+                "bytes": 4370860,
+                "sha256": "10a4b2e11f968df2a5ebd4e63002f37fbdd9c0d5aaebfc71990b894554f711a7"
+              }
+            },
+            {
+              "module": "hash",
+              "backend": "native-o0",
+              "kib": 64,
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/performance/hash/64/o0.exe",
+                "bytes": 2905600,
+                "sha256": "4ebed9836859cd9a2ef71f1feb224901e20ac109cc9142ea3ef2ddb75b6d2a77"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-1/performance/hash/64/o0.exe.map",
+                "bytes": 4371679,
+                "sha256": "97fc074248fc38bf01a3fbb4da0fd97eaba695cbf601cf27152d3a2db290302d"
+              }
+            },
+            {
+              "module": "hash",
+              "backend": "native-o3",
+              "kib": 64,
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/performance/hash/64/o3.exe",
+                "bytes": 2902016,
+                "sha256": "14f47e82d42886cdb42432b4e8845f065a32330f792409e3b5028b92095dfc0b"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-1/performance/hash/64/o3.exe.map",
+                "bytes": 4370860,
+                "sha256": "1bc1adfe7978c4190d8cb0a51982bc49e26376e4c0bd508abe884e7f1581f1a0"
+              }
+            },
+            {
+              "module": "hmac",
+              "backend": "native-o0",
+              "kib": 32,
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/performance/hmac/32/o0.exe",
+                "bytes": 2924544,
+                "sha256": "1c74e375938e490a57963dd5f72fd04739025bb943ac38d5ffd765a60c931a9f"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-1/performance/hmac/32/o0.exe.map",
+                "bytes": 4386086,
+                "sha256": "99638baa1b215432a904987b4b530c555e38db8e7171aebba2939af72d074d03"
+              }
+            },
+            {
+              "module": "hmac",
+              "backend": "native-o3",
+              "kib": 32,
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/performance/hmac/32/o3.exe",
+                "bytes": 2919424,
+                "sha256": "048c993caebcbfe932ccb9ec8ef35d33015cabc58fdd34c3cdced1bca7641056"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-1/performance/hmac/32/o3.exe.map",
+                "bytes": 4384097,
+                "sha256": "18fe3aaa8b8db2da691f2efd28fd59f19cf19f0189c6fa566b76b88978b8d43b"
+              }
+            },
+            {
+              "module": "hmac",
+              "backend": "native-o0",
+              "kib": 64,
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/performance/hmac/64/o0.exe",
+                "bytes": 2924544,
+                "sha256": "927914107b29605a6c309858ad7f2ed08a0f8ae41dd98c2b414a47c238c4302e"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-1/performance/hmac/64/o0.exe.map",
+                "bytes": 4386086,
+                "sha256": "58f833165e8a7389a87a6dfdfe289e9210c07b5d7ecaa23a0f4c3c6c1b61fd4d"
+              }
+            },
+            {
+              "module": "hmac",
+              "backend": "native-o3",
+              "kib": 64,
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/performance/hmac/64/o3.exe",
+                "bytes": 2919424,
+                "sha256": "8644a514eb5c47dc7330ffb19a6d1ca385c5ce71f8321b72000059a66ffe06e4"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-1/performance/hmac/64/o3.exe.map",
+                "bytes": 4384097,
+                "sha256": "fab66c23200d72c0ecbef40bcd273bc0ead24b4ed7522aab2db21c0f413d3adb"
+              }
+            },
+            {
+              "module": "tls",
+              "backend": "native-o0",
+              "kib": 4,
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/performance/tls/4/o0.exe",
+                "bytes": 2942464,
+                "sha256": "ebe51ce9432fcd0939036442433919ee212b4b457ca907a1da72f2cf35983e63"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-1/performance/tls/4/o0.exe.map",
+                "bytes": 4397574,
+                "sha256": "84d2fbe31c4ea1701539f3b26ddb6cd7f93199d2531bb9c1092d65a82d70ad11"
+              }
+            },
+            {
+              "module": "tls",
+              "backend": "native-o3",
+              "kib": 4,
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/performance/tls/4/o3.exe",
+                "bytes": 2934784,
+                "sha256": "6a3eee8ea4edc06e80cd64728fa48e8199f5dd854770fe9f7e518bb0e89fe075"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-1/performance/tls/4/o3.exe.map",
+                "bytes": 4394532,
+                "sha256": "68e6f22495d6e12c4040c0cb7b5e6019260a56031cf61c92a1b8cf37856ff612"
+              }
+            },
+            {
+              "module": "tls",
+              "backend": "native-o0",
+              "kib": 8,
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/performance/tls/8/o0.exe",
+                "bytes": 2945536,
+                "sha256": "5175cf52b2ed9925c0985d1823643dad058d9394985e0191741c9c1f71366007"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-1/performance/tls/8/o0.exe.map",
+                "bytes": 4398159,
+                "sha256": "25bc185bba42d5e3b09c5bb9e8a6367e659435d7b3423adfaec8f02f027116c4"
+              }
+            },
+            {
+              "module": "tls",
+              "backend": "native-o3",
+              "kib": 8,
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/performance/tls/8/o3.exe",
+                "bytes": 2937344,
+                "sha256": "67b3e7dd7b238e3df7c96320d42290569c830ac1dd1e2d1902b46253ad83e4e0"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-1/performance/tls/8/o3.exe.map",
+                "bytes": 4394532,
+                "sha256": "bac83933baeb0bfdaa1613cc013c866b7198e6cb20f8c84e3f962c2fa1ad4a61"
+              }
+            },
+            {
+              "module": "tls",
+              "backend": "native-o0",
+              "kib": 16,
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/performance/tls/16/o0.exe",
+                "bytes": 2952192,
+                "sha256": "4d2152be884e4e6037023acdec6decd04163e43d012ad13af087efd3bf6cc3be"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-1/performance/tls/16/o0.exe.map",
+                "bytes": 4399329,
+                "sha256": "1945dcd901ba142ab9d8a7b9aec8308a606acf213704b784b4f3b8b5dfe25327"
+              }
+            },
+            {
+              "module": "tls",
+              "backend": "native-o3",
+              "kib": 16,
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/performance/tls/16/o3.exe",
+                "bytes": 2942464,
+                "sha256": "2e3d2c4526238d7f7839d2e5e3ed757833fd43a49502e2f5241110a38ad03f89"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-1/performance/tls/16/o3.exe.map",
+                "bytes": 4394532,
+                "sha256": "66856bff59a519597c30f846af433dba62d3785d142172216d8113ceec65b5e8"
+              }
+            }
+          ]
+        }
+      },
+      "Linux": {
+        "target": "x86_64-unknown-linux-gnu",
+        "runner_arch": "X64",
+        "rustc_vv": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.96.0\nLLVM version: 22.1.2",
+        "run": 47399277374,
+        "producing_attempt": 1,
+        "producing_job": 145273006392,
+        "final_api_job": 145334046449,
+        "job_log": {
+          "path": "target/b7-7b/ci/linux-145334046449.log",
+          "bytes": 762071,
+          "sha256": "2e3651b704c5673c3f4870064b1bd5eeef6f7afc05c2f78a1a824921575f970f"
+        },
+        "original_job_log": {
+          "path": "target/b7-7b/ci/linux-original-145273006392.log",
+          "bytes": 762071,
+          "sha256": "2e3651b704c5673c3f4870064b1bd5eeef6f7afc05c2f78a1a824921575f970f"
+        },
+        "locks": {
+          "core/rust/Cargo.lock": {
+            "bytes": 22052,
+            "path": "core/rust/Cargo.lock",
+            "sha256": "bcd99652cad35fd81f02fcab219e4f5268155306a7041421a1d2a5bb0279f625",
+            "line_endings": "LF"
+          },
+          "tests/benchmarks/Cargo.lock": {
+            "bytes": 21656,
+            "path": "tests/benchmarks/Cargo.lock",
+            "sha256": "3dae0024138d33444017d08c42ce40380c66f064e0cc6321ae28206b91346d6c",
+            "line_endings": "LF"
+          }
+        },
+        "runtime": {
+          "bytes": 52353580,
+          "path": "/home/runner/work/Xiao/Xiao/core/rust/target/release/libxiao_runtime.a",
+          "sha256": "da59fb6b96884cfea1c7f550b02c3ed772179b583bdda9861c0984c61266d620"
+        },
+        "runtime_build_log": {
+          "archive_member": "b7-7a-47399277374-1/performance/runtime-build.jsonl",
+          "bytes": 73790,
+          "sha256": "77a085059eadca79114e2962a817991f68f50edc9fca6b23d65f959eb6013b28"
+        },
+        "artifact": {
+          "path": "target/b7-7b/ci/b7-7a-Linux-47399277374-1.zip",
+          "bytes": 145000785,
+          "sha256": "c9bb30a51bc249dd703025b34e053447070547bb66519ed69ab3fdbe224ca0a2",
+          "id": 15882455427,
+          "name": "b7-7a-Linux-47399277374-1",
+          "expires_utc": "2027-03-04T18:35:04Z",
+          "download_api": "https://api.github.com/repos/Programming-Language-Xiao/Xiao/actions/artifacts/15882455427/zip",
+          "inner_tar": "b7-7a-47399277374-1.tar.gz",
+          "file_members": 918
+        },
+        "tutorials": {
+          "identity": {
+            "archive_member": "b7-7a-47399277374-1/tutorials/identity.json",
+            "bytes": 6976,
+            "sha256": "2aa48ffb3caebaede577c6fb2d6fc81bbf88831201f666c89dfd81a15fef9aeb"
+          },
+          "exit": 0,
+          "entries_passed": 10,
+          "vm_runs": 10,
+          "native_runs": 20,
+          "entries": {
+            "b7b_hash_tutorial_vm": {
+              "archive_member": "b7-7a-47399277374-1/tutorials/hash-vm/entry.json",
+              "bytes": 867,
+              "sha256": "90f03f28cd5e1d614c161ca2307ff815a0dc6170ba5caebb4446cef3ab08abb8"
+            },
+            "b7b_hash_tutorial_native": {
+              "archive_member": "b7-7a-47399277374-1/tutorials/hash-native/entry.json",
+              "bytes": 900,
+              "sha256": "39dd016618cef2a2766b6d0b27033b066648449eb4afa2ff80b10f38bd7e588e"
+            },
+            "b7b_hmac_tutorial_vm": {
+              "archive_member": "b7-7a-47399277374-1/tutorials/hmac-vm/entry.json",
+              "bytes": 867,
+              "sha256": "6caf4fb6f1a24feba9da0eb878eb1ab211810ef574874cf82792de398f7d93be"
+            },
+            "b7b_hmac_tutorial_native": {
+              "archive_member": "b7-7a-47399277374-1/tutorials/hmac-native/entry.json",
+              "bytes": 900,
+              "sha256": "abbcfaa307bd51e8597986cc4c390decc399a75801414df047239427c4314fd5"
+            },
+            "b7b_csprng_tutorial_vm": {
+              "archive_member": "b7-7a-47399277374-1/tutorials/csprng-vm/entry.json",
+              "bytes": 875,
+              "sha256": "c9cf818f95519c16e6996f8660acdc6a91f387d0625d0378e0aae01a6245b012"
+            },
+            "b7b_csprng_tutorial_native": {
+              "archive_member": "b7-7a-47399277374-1/tutorials/csprng-native/entry.json",
+              "bytes": 908,
+              "sha256": "083f236e0fefae73f1d250a38e00d45342183ed91e6f082d06ba2bcf066d05a4"
+            },
+            "b7b_aead_tutorial_vm": {
+              "archive_member": "b7-7a-47399277374-1/tutorials/aead-vm/entry.json",
+              "bytes": 867,
+              "sha256": "18edf3ea1de8d6456a94881d02c965027b833f37020eae68f78b816f1655aab6"
+            },
+            "b7b_aead_tutorial_native": {
+              "archive_member": "b7-7a-47399277374-1/tutorials/aead-native/entry.json",
+              "bytes": 900,
+              "sha256": "5c848cd83ca8d22125144df74c602ffe38dfdcfdd2be376a7d24f18fbadcf979"
+            },
+            "b7b_tls_tutorial_vm": {
+              "archive_member": "b7-7a-47399277374-1/tutorials/tls-vm/entry.json",
+              "bytes": 863,
+              "sha256": "f18e8bed1ea30a789447d8fa70b3776791adf69548db9b4dd724162c016f7e4b"
+            },
+            "b7b_tls_tutorial_native": {
+              "archive_member": "b7-7a-47399277374-1/tutorials/tls-native/entry.json",
+              "bytes": 896,
+              "sha256": "bab0e144e189ba7f4fce8f2f56d8bbfc8959b0d39ddeeee46183bdfa0e7bf743"
+            }
+          },
+          "object_format": "elf",
+          "images": [
+            {
+              "module": "hash",
+              "import": "std",
+              "optimization": 0,
+              "verification": "complete",
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/tutorials/hash-native/as-written-o0/program",
+                "bytes": 9083048,
+                "sha256": "9dd0754beaa0554c9bce82e8d13a99abeb4541b7ea7bd2d9209f0d6bb39922f4"
+              }
+            },
+            {
+              "module": "hash",
+              "import": "std",
+              "optimization": 3,
+              "verification": "complete",
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/tutorials/hash-native/as-written-o3/program",
+                "bytes": 9078952,
+                "sha256": "e34a073b00c68a5d01b113c1d0850cd18ed8be8f6f8059d3f9e1c3fb82dbd430"
+              }
+            },
+            {
+              "module": "hash",
+              "import": "stdlib",
+              "optimization": 0,
+              "verification": "complete",
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/tutorials/hash-native/swapped-o0/program",
+                "bytes": 9083048,
+                "sha256": "865b584a5623afba05bac4deb782500b26378fe0e2965b4851704723a59e22b4"
+              }
+            },
+            {
+              "module": "hash",
+              "import": "stdlib",
+              "optimization": 3,
+              "verification": "complete",
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/tutorials/hash-native/swapped-o3/program",
+                "bytes": 9078952,
+                "sha256": "35aa6f1769ec76f30d59efed44a9d13775ecfa0a282f35359a4fc97fff044956"
+              }
+            },
+            {
+              "module": "hmac",
+              "import": "std",
+              "optimization": 0,
+              "verification": "complete",
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/tutorials/hmac-native/as-written-o0/program",
+                "bytes": 9448632,
+                "sha256": "d082072fc0a102f165945a60245cf3c5a69636b4f0c2aaee90979c5f0688c223"
+              }
+            },
+            {
+              "module": "hmac",
+              "import": "std",
+              "optimization": 3,
+              "verification": "complete",
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/tutorials/hmac-native/as-written-o3/program",
+                "bytes": 9444536,
+                "sha256": "1edd4c892365bed16ebb7257a8e15f92bfe848a8fe42b1e866bd9caaadbb2930"
+              }
+            },
+            {
+              "module": "hmac",
+              "import": "stdlib",
+              "optimization": 0,
+              "verification": "complete",
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/tutorials/hmac-native/swapped-o0/program",
+                "bytes": 9448632,
+                "sha256": "f5123195aa49b08154d3da3de69eb4552eefea055409676c324d005efe0322ac"
+              }
+            },
+            {
+              "module": "hmac",
+              "import": "stdlib",
+              "optimization": 3,
+              "verification": "complete",
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/tutorials/hmac-native/swapped-o3/program",
+                "bytes": 9444536,
+                "sha256": "9186130db5be41014dadfa13d9fd08b3d882a3bab76fc9644fa0e141662b7f52"
+              }
+            },
+            {
+              "module": "csprng",
+              "import": "std",
+              "optimization": 0,
+              "verification": "complete",
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/tutorials/csprng-native/as-written-o0/program",
+                "bytes": 9265752,
+                "sha256": "b7166539b10a8ed35046e776e59d48aed6998046c580578d4bbe9ea459bdad42"
+              }
+            },
+            {
+              "module": "csprng",
+              "import": "std",
+              "optimization": 3,
+              "verification": "complete",
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/tutorials/csprng-native/as-written-o3/program",
+                "bytes": 9261656,
+                "sha256": "9f91d0d35d817d6b5c5647cbd58f8b0cc31d7139359367750704ccf2f9e0a84e"
+              }
+            },
+            {
+              "module": "csprng",
+              "import": "stdlib",
+              "optimization": 0,
+              "verification": "complete",
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/tutorials/csprng-native/swapped-o0/program",
+                "bytes": 9265752,
+                "sha256": "a669fe0572d68aa75cea6ba4fc3b0f143ca80687e777664d2aaecb3b40d43b8f"
+              }
+            },
+            {
+              "module": "csprng",
+              "import": "stdlib",
+              "optimization": 3,
+              "verification": "complete",
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/tutorials/csprng-native/swapped-o3/program",
+                "bytes": 9261656,
+                "sha256": "40c1413f23f86f5d3077dd82c8743961a5ad200ed636d75aa9eb7abf931649f2"
+              }
+            },
+            {
+              "module": "aead",
+              "import": "std",
+              "optimization": 0,
+              "verification": "complete",
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/tutorials/aead-native/as-written-o0/program",
+                "bytes": 9466392,
+                "sha256": "083233f8db8d73c9b06dcd1915697590be375de88d367cfc42ad2ed6148d14e7"
+              }
+            },
+            {
+              "module": "aead",
+              "import": "std",
+              "optimization": 3,
+              "verification": "complete",
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/tutorials/aead-native/as-written-o3/program",
+                "bytes": 9462296,
+                "sha256": "4402703b286b639f1372dd71ee7d1915cfc33d93845a5fc65f264897d1ff2ec6"
+              }
+            },
+            {
+              "module": "aead",
+              "import": "stdlib",
+              "optimization": 0,
+              "verification": "complete",
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/tutorials/aead-native/swapped-o0/program",
+                "bytes": 9466392,
+                "sha256": "f9a0cc2691fcc064d0fa3a1d24099d3b6b4b5c101aea7c06506720dff5ffb63e"
+              }
+            },
+            {
+              "module": "aead",
+              "import": "stdlib",
+              "optimization": 3,
+              "verification": "complete",
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/tutorials/aead-native/swapped-o3/program",
+                "bytes": 9462296,
+                "sha256": "75ffde7940fac2b9c12fffc21298e18ab0fc49b2878ea87dd5d565ffa7124cd4"
+              }
+            },
+            {
+              "module": "tls",
+              "import": "std",
+              "optimization": 0,
+              "verification": "complete",
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/tutorials/tls-native/as-written-o0/program",
+                "bytes": 9419496,
+                "sha256": "37a8122bc7d585691539e8bc99923d4741d0e8b9b1c8a1487dd569cf7d6a0dab"
+              }
+            },
+            {
+              "module": "tls",
+              "import": "std",
+              "optimization": 3,
+              "verification": "complete",
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/tutorials/tls-native/as-written-o3/program",
+                "bytes": 9419496,
+                "sha256": "bf24c14e24382fdae6b6974def83b18d0234a1105a5dfded0cde0132c9d9e64f"
+              }
+            },
+            {
+              "module": "tls",
+              "import": "stdlib",
+              "optimization": 0,
+              "verification": "complete",
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/tutorials/tls-native/swapped-o0/program",
+                "bytes": 9419496,
+                "sha256": "b804b7ce68984ea63183fb0eba157470c44a32fadf425feee86982117f480354"
+              }
+            },
+            {
+              "module": "tls",
+              "import": "stdlib",
+              "optimization": 3,
+              "verification": "complete",
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/tutorials/tls-native/swapped-o3/program",
+                "bytes": 9419496,
+                "sha256": "0edf9a5786a2470d51f111fd18a9cb34054904126cf37694a58cf932bac6b509"
+              }
+            }
+          ]
+        },
+        "performance": {
+          "report": {
+            "archive_member": "b7-7a-47399277374-1/performance/performance.json",
+            "bytes": 53184,
+            "sha256": "4663a309dea028cfa3a01f69f3fdc48a4a54fcaeed4492b9fc59fa19442e4aa4"
+          },
+          "identity": {
+            "archive_member": "b7-7a-47399277374-1/performance/identity.json",
+            "bytes": 4860,
+            "sha256": "d889d5f685f06a4d9735722699794372d5b5a4e76186829efe5c71bee8eeb110"
+          },
+          "source_snapshot": {
+            "archive_member": "b7-7a-47399277374-1/performance/source-before.json",
+            "bytes": 154014,
+            "sha256": "de80e350ddbf581fab56e4e267d93e0b253142fb902bbfc007d04ec837e7ff25"
+          },
+          "exit": 0,
+          "combinations_passed": 33,
+          "processes": 165,
+          "processes_per_module": {
+            "hash": 30,
+            "hmac": 30,
+            "csprng": 30,
+            "aead": 30,
+            "tls": 45
+          },
+          "sizes_kib": {
+            "hash": [
+              32,
+              64
+            ],
+            "hmac": [
+              32,
+              64
+            ],
+            "csprng": [
+              32,
+              64
+            ],
+            "aead": [
+              32,
+              64
+            ],
+            "tls": [
+              4,
+              8,
+              16
+            ]
+          },
+          "max_batch_seconds": 0.351972384,
+          "window_ms": [
+            75.0,
+            78.336
+          ],
+          "max_adjacent_ratio": 2.861594,
+          "adjacent_ratios": {
+            "aead/native-o0": {
+              "32->64": 2.2781064748882356
+            },
+            "aead/native-o3": {
+              "32->64": 2.2265285405442796
+            },
+            "aead/vm": {
+              "32->64": 2.200052366683286
+            },
+            "csprng/native-o0": {
+              "32->64": 1.9814166613095427
+            },
+            "csprng/native-o3": {
+              "32->64": 1.9738070411041786
+            },
+            "csprng/vm": {
+              "32->64": 1.7516490011671448
+            },
+            "hash/native-o0": {
+              "32->64": 2.8615939384611946
+            },
+            "hash/native-o3": {
+              "32->64": 2.7879036136957063
+            },
+            "hash/vm": {
+              "32->64": 2.030101997883768
+            },
+            "hmac/native-o0": {
+              "32->64": 2.62029878252269
+            },
+            "hmac/native-o3": {
+              "32->64": 2.7825408158352736
+            },
+            "hmac/vm": {
+              "32->64": 2.0717479347844834
+            },
+            "tls/native-o0": {
+              "4->8": 1.9847976253996114,
+              "8->16": 1.9898815392309395
+            },
+            "tls/native-o3": {
+              "4->8": 1.955832061048824,
+              "8->16": 1.9737819856647536
+            },
+            "tls/vm": {
+              "4->8": 2.017928213552344,
+              "8->16": 1.994643670424741
+            }
+          },
+          "rss_increment_mib_max": {
+            "hash": 7.191,
+            "hmac": 7.25,
+            "csprng": 4.438,
+            "aead": 27.188,
+            "tls": 4.438
+          },
+          "max_host_call_upper_bound_ms": 3.466,
+          "max_entropy_bearing_call_upper_bound_ms": 0.385,
+          "macos_aead_64kib_allowance_processes": 0,
+          "rss_above_frozen_with_allowance": 0,
+          "images": [
+            {
+              "module": "aead",
+              "backend": "native-o0",
+              "kib": 32,
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/performance/aead/32/o0",
+                "bytes": 9452312,
+                "sha256": "28be54d9a0b613a40dbfd18fd4306323137fc0b836378c668ea542fbb78e6003"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-1/performance/aead/32/o0.map",
+                "bytes": 11757396,
+                "sha256": "771af194e2ff3b202b3bd00ce48dabee3ccec0c20e76b11fcb2c6cc47d231a95"
+              }
+            },
+            {
+              "module": "aead",
+              "backend": "native-o3",
+              "kib": 32,
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/performance/aead/32/o3",
+                "bytes": 9444120,
+                "sha256": "01f5076097fa0841da83344430cf884970f6cd0e463d6e09c6e78d0f264c6642"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-1/performance/aead/32/o3.map",
+                "bytes": 11757396,
+                "sha256": "3302ab602e1a6a172273c3ded58f70cbeb0674faeb5cf882a24d713b7ab1b752"
+              }
+            },
+            {
+              "module": "aead",
+              "backend": "native-o0",
+              "kib": 64,
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/performance/aead/64/o0",
+                "bytes": 9452312,
+                "sha256": "0d99f4b6d74af83bf2a8e63c6315b388b6d90d16f59d9ae6d8230850199c9391"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-1/performance/aead/64/o0.map",
+                "bytes": 11757396,
+                "sha256": "d0ea78e38595a31549f43c70bb43320dca9281295e34b301ae937500417c7368"
+              }
+            },
+            {
+              "module": "aead",
+              "backend": "native-o3",
+              "kib": 64,
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/performance/aead/64/o3",
+                "bytes": 9444120,
+                "sha256": "dfeded04f9d218a72b685266cfc97fe0e8065ea9bef527b077d5de37ddd80360"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-1/performance/aead/64/o3.map",
+                "bytes": 11757396,
+                "sha256": "46cbacc7576261f32e846888a8cd4aa493bc54ebb10fd3080a94c2b795b31f91"
+              }
+            },
+            {
+              "module": "csprng",
+              "backend": "native-o0",
+              "kib": 32,
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/performance/csprng/32/o0",
+                "bytes": 9419424,
+                "sha256": "55e22c0c310a7c1a1992ec95636c5070f63789cbb001833fb745195f1f57b528"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-1/performance/csprng/32/o0.map",
+                "bytes": 11751765,
+                "sha256": "25d33c4664680d11c72385a1d1c0e6f11a09bd9395d49bc1d06cf7c2d867e943"
+              }
+            },
+            {
+              "module": "csprng",
+              "backend": "native-o3",
+              "kib": 32,
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/performance/csprng/32/o3",
+                "bytes": 9415328,
+                "sha256": "372765978f9d115fee78e30c7675f5dd8f70e4f38e40500d68d828fb33131cab"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-1/performance/csprng/32/o3.map",
+                "bytes": 11751765,
+                "sha256": "a9e26b9bb012e034d955d74e43171c1ede4f2da70acfb25c406d2788a0d723af"
+              }
+            },
+            {
+              "module": "csprng",
+              "backend": "native-o0",
+              "kib": 64,
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/performance/csprng/64/o0",
+                "bytes": 9419424,
+                "sha256": "04c410a0064ad50c2fc1ece4c9580090453bb57c170ddd5c6db00aaf98dc888b"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-1/performance/csprng/64/o0.map",
+                "bytes": 11751765,
+                "sha256": "a49e1392b7e6d855eeca7dd1908f55e489cbe724a24d07a164a36f02a9169638"
+              }
+            },
+            {
+              "module": "csprng",
+              "backend": "native-o3",
+              "kib": 64,
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/performance/csprng/64/o3",
+                "bytes": 9415328,
+                "sha256": "aaf86512cbca9009dbff9ac35d6ab0d18acc6ac70352188bce521640618a6c85"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-1/performance/csprng/64/o3.map",
+                "bytes": 11751765,
+                "sha256": "f83c39e3613b738f4f599345a5b6c4e18a6d53017d50ed1e56c4ce5f2c0f1d91"
+              }
+            },
+            {
+              "module": "hash",
+              "backend": "native-o0",
+              "kib": 32,
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/performance/hash/32/o0",
+                "bytes": 9421392,
+                "sha256": "b115b34151059932342e6f7e66a275201813e3d2d5536d3a00b370af7fcda0c9"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-1/performance/hash/32/o0.map",
+                "bytes": 11753937,
+                "sha256": "a4c4c43c958ecc669ee1013dec381d31ff17ff4099d65002ddfd625b15ae871b"
+              }
+            },
+            {
+              "module": "hash",
+              "backend": "native-o3",
+              "kib": 32,
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/performance/hash/32/o3",
+                "bytes": 9417296,
+                "sha256": "e2f00e8566cd05fedfd3f8d9d8d917f765883ad54d94b24df8a613f09d49682c"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-1/performance/hash/32/o3.map",
+                "bytes": 11753937,
+                "sha256": "ac5eac4dc2e3063eee451ce806ff07fd47dfcd874d59d38ba8ea1b191223595f"
+              }
+            },
+            {
+              "module": "hash",
+              "backend": "native-o0",
+              "kib": 64,
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/performance/hash/64/o0",
+                "bytes": 9421392,
+                "sha256": "cc980333cdeb7f291ccd8058995259bc02dd20f0759c5083aefba59ee5b0dd70"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-1/performance/hash/64/o0.map",
+                "bytes": 11753937,
+                "sha256": "57078d9533a50d5df4229e81cc7edff7c1ca092f44a3acb25721748b04331956"
+              }
+            },
+            {
+              "module": "hash",
+              "backend": "native-o3",
+              "kib": 64,
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/performance/hash/64/o3",
+                "bytes": 9417296,
+                "sha256": "0a96b31281dee9a4cf620e27c10aca2e42666fd9491386aeb4dc945be53e8120"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-1/performance/hash/64/o3.map",
+                "bytes": 11753937,
+                "sha256": "a255d17efcaa9c79c73b11bb6e59ea822696bce006b9302f2794607d7083dabf"
+              }
+            },
+            {
+              "module": "hmac",
+              "backend": "native-o0",
+              "kib": 32,
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/performance/hmac/32/o0",
+                "bytes": 9438968,
+                "sha256": "4f41c80abea998d937df5e5138b0e36165b82251861d64342f45d627f7d1f9ec"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-1/performance/hmac/32/o0.map",
+                "bytes": 11756050,
+                "sha256": "8e860735e0c7870f97d7ce3769d80dfd68908fe0c73cc4c33073df2cf0955dd8"
+              }
+            },
+            {
+              "module": "hmac",
+              "backend": "native-o3",
+              "kib": 32,
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/performance/hmac/32/o3",
+                "bytes": 9430776,
+                "sha256": "e7552d276ab3140c3ef6fb1f60461417ec98d18d3554113671deaf3297fe5140"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-1/performance/hmac/32/o3.map",
+                "bytes": 11756050,
+                "sha256": "c608e495022f91079666aceaace7e5887687ddde88e2ad42c67b21deaa6515e9"
+              }
+            },
+            {
+              "module": "hmac",
+              "backend": "native-o0",
+              "kib": 64,
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/performance/hmac/64/o0",
+                "bytes": 9438968,
+                "sha256": "59207bbcff66a5f3de9c4bab6801e4e435b54ac523072c098da97968d97e6642"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-1/performance/hmac/64/o0.map",
+                "bytes": 11756050,
+                "sha256": "58588eab2564704b1f23422f988251d5cecc1e99a11f959c6b30df28f4bd0a8f"
+              }
+            },
+            {
+              "module": "hmac",
+              "backend": "native-o3",
+              "kib": 64,
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/performance/hmac/64/o3",
+                "bytes": 9430776,
+                "sha256": "e776cf7f12a372a4059fa6b95ec57098ef899605257f84e8fd973dcf3b204f93"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-1/performance/hmac/64/o3.map",
+                "bytes": 11756050,
+                "sha256": "4584c9939da388a3a5ee7b29bfb6daedefa19b5e4a882b05e3c63d7d84f7ebad"
+              }
+            },
+            {
+              "module": "tls",
+              "backend": "native-o0",
+              "kib": 4,
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/performance/tls/4/o0",
+                "bytes": 9452184,
+                "sha256": "da39f1100e3b51f816cbb2a90f361b16cd2266807937e3a4dbaa45a23702c265"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-1/performance/tls/4/o0.map",
+                "bytes": 11758122,
+                "sha256": "37f628fc76c553c0a915c10350a6a96ffaaac3641bc6b19d8448b2cb48d60178"
+              }
+            },
+            {
+              "module": "tls",
+              "backend": "native-o3",
+              "kib": 4,
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/performance/tls/4/o3",
+                "bytes": 9443992,
+                "sha256": "c03816ac953100369e1c046426cb1d2f8be64c90b395ffcd502ed3a548852d72"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-1/performance/tls/4/o3.map",
+                "bytes": 11758122,
+                "sha256": "69ee0a21d3658f80aa4e948c41a7f185147924f7a9fa0d51b913ba9c81f26fc1"
+              }
+            },
+            {
+              "module": "tls",
+              "backend": "native-o0",
+              "kib": 8,
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/performance/tls/8/o0",
+                "bytes": 9456280,
+                "sha256": "45007425f8a2d22635487783a3b97735b5b249675b8a6bb5e9aca84d71fa00ed"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-1/performance/tls/8/o0.map",
+                "bytes": 11758122,
+                "sha256": "8161c97d277e042fdd9291c260e403c29e7cb610180655d08d7279954016fc5b"
+              }
+            },
+            {
+              "module": "tls",
+              "backend": "native-o3",
+              "kib": 8,
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/performance/tls/8/o3",
+                "bytes": 9448088,
+                "sha256": "45a649be0aa1bda46d231ff712257acdee6122211be9538909b4dbcf1bff29eb"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-1/performance/tls/8/o3.map",
+                "bytes": 11758122,
+                "sha256": "36a66cf568f72a5da4a31ce5311e3bcf2536ed950c02067084ac4db55363b0dc"
+              }
+            },
+            {
+              "module": "tls",
+              "backend": "native-o0",
+              "kib": 16,
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/performance/tls/16/o0",
+                "bytes": 9464472,
+                "sha256": "c6994a1997a2b6f4413343e2d2f17933a239ddc27e0f6db6f54835a740f653e3"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-1/performance/tls/16/o0.map",
+                "bytes": 11758123,
+                "sha256": "8ed2fd8a9fe1bd296397e3fcd287cb4b920a463fb50c60c5249a82b821305a9b"
+              }
+            },
+            {
+              "module": "tls",
+              "backend": "native-o3",
+              "kib": 16,
+              "image": {
+                "archive_member": "b7-7a-47399277374-1/performance/tls/16/o3",
+                "bytes": 9452184,
+                "sha256": "0268195f6a928d7a04ffd4f3cf0dbec984dc5f41cb9946aeb9ed42f5b9eae646"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-1/performance/tls/16/o3.map",
+                "bytes": 11758123,
+                "sha256": "2c8dd3474ab0cbbf857828e2fe0e96925d9c418251f4cc917d67a5cd3592c0d8"
+              }
+            }
+          ]
+        }
+      },
+      "macOS": {
+        "target": "aarch64-apple-darwin",
+        "runner_arch": "ARM64",
+        "rustc_vv": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: aarch64-apple-darwin\nrelease: 1.96.0\nLLVM version: 22.1.2",
+        "run": 47399277374,
+        "producing_attempt": 2,
+        "producing_job": 145333940269,
+        "final_api_job": 145333940269,
+        "job_log": {
+          "path": "target/b7-7b/ci/macos-145333940269.log",
+          "bytes": 1018758,
+          "sha256": "57d1de24499aecbf9444a3c3c5aa39efbe3730cde224f407b0d5a4380c77203b"
+        },
+        "original_job_log": null,
+        "locks": {
+          "core/rust/Cargo.lock": {
+            "bytes": 22052,
+            "path": "core/rust/Cargo.lock",
+            "sha256": "bcd99652cad35fd81f02fcab219e4f5268155306a7041421a1d2a5bb0279f625",
+            "line_endings": "LF"
+          },
+          "tests/benchmarks/Cargo.lock": {
+            "bytes": 21656,
+            "path": "tests/benchmarks/Cargo.lock",
+            "sha256": "3dae0024138d33444017d08c42ce40380c66f064e0cc6321ae28206b91346d6c",
+            "line_endings": "LF"
+          }
+        },
+        "runtime": {
+          "bytes": 35526360,
+          "path": "/Users/runner/work/Xiao/Xiao/core/rust/target/release/libxiao_runtime.a",
+          "sha256": "18e12050c1163dc7a7fcc17e51449adb3fbe2b5939ec41253e4f456aa5b5c26d"
+        },
+        "runtime_build_log": {
+          "archive_member": "b7-7a-47399277374-2/performance/runtime-build.jsonl",
+          "bytes": 74368,
+          "sha256": "fa65e27421cb5560dca38a3b162ff9d8bfab8f48d5fc152faeb5bc39be8cebe5"
+        },
+        "artifact": {
+          "path": "target/b7-7b/ci/b7-7a-macOS-47399277374-2.zip",
+          "bytes": 82425790,
+          "sha256": "2b31e096aea10bdfe79094dfdb46de1156e6cdeee9b2372bd2824043fd948c67",
+          "id": 15891717726,
+          "name": "b7-7a-macOS-47399277374-2",
+          "expires_utc": "2027-03-04T20:14:55Z",
+          "download_api": "https://api.github.com/repos/Programming-Language-Xiao/Xiao/actions/artifacts/15891717726/zip",
+          "inner_tar": "b7-7a-47399277374-2.tar.gz",
+          "file_members": 918
+        },
+        "tutorials": {
+          "identity": {
+            "archive_member": "b7-7a-47399277374-2/tutorials/identity.json",
+            "bytes": 7041,
+            "sha256": "1fb4ab27b54988878be4617e45cd53d8c300abb63c223e3a7e9c30a21503c807"
+          },
+          "exit": 0,
+          "entries_passed": 10,
+          "vm_runs": 10,
+          "native_runs": 20,
+          "entries": {
+            "b7b_hash_tutorial_vm": {
+              "archive_member": "b7-7a-47399277374-2/tutorials/hash-vm/entry.json",
+              "bytes": 870,
+              "sha256": "303da4c2ed06901894ad5ddd94b455e89ca6f9f2aef6bcc8ebb179f0d7fffb0a"
+            },
+            "b7b_hash_tutorial_native": {
+              "archive_member": "b7-7a-47399277374-2/tutorials/hash-native/entry.json",
+              "bytes": 903,
+              "sha256": "bf05e31f6521fb5f6d9295450a7c52752e4b8a27be7bc03d69b9f50df1af089a"
+            },
+            "b7b_hmac_tutorial_vm": {
+              "archive_member": "b7-7a-47399277374-2/tutorials/hmac-vm/entry.json",
+              "bytes": 870,
+              "sha256": "efd6dd7dc98c2c452aabbfe8d9ddfe90070b37eb7f33eea8617f10bb227c3794"
+            },
+            "b7b_hmac_tutorial_native": {
+              "archive_member": "b7-7a-47399277374-2/tutorials/hmac-native/entry.json",
+              "bytes": 903,
+              "sha256": "629c08597613c9597360e84b5af6262af418eb0fda3beaa78fd8b06eb965f7de"
+            },
+            "b7b_csprng_tutorial_vm": {
+              "archive_member": "b7-7a-47399277374-2/tutorials/csprng-vm/entry.json",
+              "bytes": 878,
+              "sha256": "cfea031f23e6ef2e189638f03a91b410fcc60d8a8ff67e254406c6556b83bb08"
+            },
+            "b7b_csprng_tutorial_native": {
+              "archive_member": "b7-7a-47399277374-2/tutorials/csprng-native/entry.json",
+              "bytes": 911,
+              "sha256": "db03c7fe457e3aba02a24794031062e2e071a96212cc4ad9e7214d1727754ef0"
+            },
+            "b7b_aead_tutorial_vm": {
+              "archive_member": "b7-7a-47399277374-2/tutorials/aead-vm/entry.json",
+              "bytes": 870,
+              "sha256": "2196ec9a10d59e76dbfa4381c6ecd8da2713f754daae973aaace4a1b4cf0cf73"
+            },
+            "b7b_aead_tutorial_native": {
+              "archive_member": "b7-7a-47399277374-2/tutorials/aead-native/entry.json",
+              "bytes": 903,
+              "sha256": "eb6870115a82eaacf771ef4a89ab5d67cdc96c7a8bc3ea8ba073cbdbb355bd16"
+            },
+            "b7b_tls_tutorial_vm": {
+              "archive_member": "b7-7a-47399277374-2/tutorials/tls-vm/entry.json",
+              "bytes": 866,
+              "sha256": "5ccc14ac5ad88eccc22434752e0d2ce8365082c6f6f7fe9d6ff91a1774f4034c"
+            },
+            "b7b_tls_tutorial_native": {
+              "archive_member": "b7-7a-47399277374-2/tutorials/tls-native/entry.json",
+              "bytes": 899,
+              "sha256": "3bc3873eaf6e04e960a4ff54d63050b45e3486b81e4ea2aa3e839b7ff73a48e8"
+            }
+          },
+          "object_format": "macho",
+          "images": [
+            {
+              "module": "hash",
+              "import": "std",
+              "optimization": 0,
+              "verification": "complete",
+              "image": {
+                "archive_member": "b7-7a-47399277374-2/tutorials/hash-native/as-written-o0/program",
+                "bytes": 2900904,
+                "sha256": "8f9257ad7cdd84a3bf93440210bdde702199f865b938cb1e08bb105c427b3e5d"
+              }
+            },
+            {
+              "module": "hash",
+              "import": "std",
+              "optimization": 3,
+              "verification": "complete",
+              "image": {
+                "archive_member": "b7-7a-47399277374-2/tutorials/hash-native/as-written-o3/program",
+                "bytes": 2900904,
+                "sha256": "5b321647bce06975ec49687359f3a5f51b3827ba2ea1143036175c24050b2007"
+              }
+            },
+            {
+              "module": "hash",
+              "import": "stdlib",
+              "optimization": 0,
+              "verification": "complete",
+              "image": {
+                "archive_member": "b7-7a-47399277374-2/tutorials/hash-native/swapped-o0/program",
+                "bytes": 2900904,
+                "sha256": "e1ad41cb13737329c64f589695d22dff687a601363c3b5aff328b76d62020fae"
+              }
+            },
+            {
+              "module": "hash",
+              "import": "stdlib",
+              "optimization": 3,
+              "verification": "complete",
+              "image": {
+                "archive_member": "b7-7a-47399277374-2/tutorials/hash-native/swapped-o3/program",
+                "bytes": 2900904,
+                "sha256": "1f7fd29cfd5e66fb861cd37202717b2474baa22bae4b27a5b952164d30088e49"
+              }
+            },
+            {
+              "module": "hmac",
+              "import": "std",
+              "optimization": 0,
+              "verification": "complete",
+              "image": {
+                "archive_member": "b7-7a-47399277374-2/tutorials/hmac-native/as-written-o0/program",
+                "bytes": 3248600,
+                "sha256": "ce185adb4fcc93b84c43d6fe86ad1e259536251e15bc52f837b3f9faed0bdc39"
+              }
+            },
+            {
+              "module": "hmac",
+              "import": "std",
+              "optimization": 3,
+              "verification": "complete",
+              "image": {
+                "archive_member": "b7-7a-47399277374-2/tutorials/hmac-native/as-written-o3/program",
+                "bytes": 3232088,
+                "sha256": "dd848602c373e6a60a3f3b2eab1a27b0adac48172e6843bdafeb8cb2eab3e699"
+              }
+            },
+            {
+              "module": "hmac",
+              "import": "stdlib",
+              "optimization": 0,
+              "verification": "complete",
+              "image": {
+                "archive_member": "b7-7a-47399277374-2/tutorials/hmac-native/swapped-o0/program",
+                "bytes": 3248600,
+                "sha256": "7295d642172b91a1ff1e68fab271ff48237b08ebd3effef3ae1b3fef29b7be3a"
+              }
+            },
+            {
+              "module": "hmac",
+              "import": "stdlib",
+              "optimization": 3,
+              "verification": "complete",
+              "image": {
+                "archive_member": "b7-7a-47399277374-2/tutorials/hmac-native/swapped-o3/program",
+                "bytes": 3232088,
+                "sha256": "77b800ca3d9401b74d76f4913a0b0ce1c4db0a1e5ec6349394f9e979c8af62d4"
+              }
+            },
+            {
+              "module": "csprng",
+              "import": "std",
+              "optimization": 0,
+              "verification": "complete",
+              "image": {
+                "archive_member": "b7-7a-47399277374-2/tutorials/csprng-native/as-written-o0/program",
+                "bytes": 3072856,
+                "sha256": "688a523474f10ca11368b97028a2e8b5308c8fd5f5814dd46137a9c1eb651749"
+              }
+            },
+            {
+              "module": "csprng",
+              "import": "std",
+              "optimization": 3,
+              "verification": "complete",
+              "image": {
+                "archive_member": "b7-7a-47399277374-2/tutorials/csprng-native/as-written-o3/program",
+                "bytes": 3072856,
+                "sha256": "f14c659584e0452612257a2a14755ff76341f1f152e66048f8a739417cf22e4f"
+              }
+            },
+            {
+              "module": "csprng",
+              "import": "stdlib",
+              "optimization": 0,
+              "verification": "complete",
+              "image": {
+                "archive_member": "b7-7a-47399277374-2/tutorials/csprng-native/swapped-o0/program",
+                "bytes": 3072856,
+                "sha256": "d32b9bfc8b5daff3e326f898a1b26d3477d53cf7eac7ec1f1fe94e97830d4c5f"
+              }
+            },
+            {
+              "module": "csprng",
+              "import": "stdlib",
+              "optimization": 3,
+              "verification": "complete",
+              "image": {
+                "archive_member": "b7-7a-47399277374-2/tutorials/csprng-native/swapped-o3/program",
+                "bytes": 3072856,
+                "sha256": "4a64535f923c59edea14ad4dd102d94c52771e759ade14b5f94c2bf5b2e3e6ef"
+              }
+            },
+            {
+              "module": "aead",
+              "import": "std",
+              "optimization": 0,
+              "verification": "complete",
+              "image": {
+                "archive_member": "b7-7a-47399277374-2/tutorials/aead-native/as-written-o0/program",
+                "bytes": 3250280,
+                "sha256": "c195dfd2af7d68243ea04092dc68e60ad03260a789a1e08d8d43d414beed8866"
+              }
+            },
+            {
+              "module": "aead",
+              "import": "std",
+              "optimization": 3,
+              "verification": "complete",
+              "image": {
+                "archive_member": "b7-7a-47399277374-2/tutorials/aead-native/as-written-o3/program",
+                "bytes": 3250280,
+                "sha256": "fc66e15883fca4eeb55271df99c5136dcf0a61bd39fb446f49675e2458fb83d7"
+              }
+            },
+            {
+              "module": "aead",
+              "import": "stdlib",
+              "optimization": 0,
+              "verification": "complete",
+              "image": {
+                "archive_member": "b7-7a-47399277374-2/tutorials/aead-native/swapped-o0/program",
+                "bytes": 3250280,
+                "sha256": "29f444f3c8f61ee271e662c33f3cd12345afa023b80989ea21a49912f453bd4f"
+              }
+            },
+            {
+              "module": "aead",
+              "import": "stdlib",
+              "optimization": 3,
+              "verification": "complete",
+              "image": {
+                "archive_member": "b7-7a-47399277374-2/tutorials/aead-native/swapped-o3/program",
+                "bytes": 3250280,
+                "sha256": "9d8ecd89892f579f60faac0cd971cd82c06a5710be8ad6bbf44b4e6b32f8084d"
+              }
+            },
+            {
+              "module": "tls",
+              "import": "std",
+              "optimization": 0,
+              "verification": "complete",
+              "image": {
+                "archive_member": "b7-7a-47399277374-2/tutorials/tls-native/as-written-o0/program",
+                "bytes": 3211128,
+                "sha256": "04299371bcfb432aae271ff41f90055c7c91d053c4911fff531379808da445de"
+              }
+            },
+            {
+              "module": "tls",
+              "import": "std",
+              "optimization": 3,
+              "verification": "complete",
+              "image": {
+                "archive_member": "b7-7a-47399277374-2/tutorials/tls-native/as-written-o3/program",
+                "bytes": 3211128,
+                "sha256": "0840f762a94f750eb29328bbfad0f293d6e63714ab899f4d67368634e257ad00"
+              }
+            },
+            {
+              "module": "tls",
+              "import": "stdlib",
+              "optimization": 0,
+              "verification": "complete",
+              "image": {
+                "archive_member": "b7-7a-47399277374-2/tutorials/tls-native/swapped-o0/program",
+                "bytes": 3211128,
+                "sha256": "66bb077e6958d91f2bdee340846c423924f94a490e7b741a2af1313defacaf56"
+              }
+            },
+            {
+              "module": "tls",
+              "import": "stdlib",
+              "optimization": 3,
+              "verification": "complete",
+              "image": {
+                "archive_member": "b7-7a-47399277374-2/tutorials/tls-native/swapped-o3/program",
+                "bytes": 3211128,
+                "sha256": "cf41f7223c335184cdb3dcb0652352bb2c1bef2160f8c9d0a015ffab513806d2"
+              }
+            }
+          ]
+        },
+        "performance": {
+          "report": {
+            "archive_member": "b7-7a-47399277374-2/performance/performance.json",
+            "bytes": 53218,
+            "sha256": "e17f54f867014bf2d077fabe95cb2ece275d4b268089d1a03c00a533414ff067"
+          },
+          "identity": {
+            "archive_member": "b7-7a-47399277374-2/performance/identity.json",
+            "bytes": 4918,
+            "sha256": "1efc36daec8aac6e6e7cad745da7b30ab7d509fcd6c7883fdfbf7f7b12317a56"
+          },
+          "source_snapshot": {
+            "archive_member": "b7-7a-47399277374-2/performance/source-before.json",
+            "bytes": 154014,
+            "sha256": "de80e350ddbf581fab56e4e267d93e0b253142fb902bbfc007d04ec837e7ff25"
+          },
+          "exit": 0,
+          "combinations_passed": 33,
+          "processes": 165,
+          "processes_per_module": {
+            "hash": 30,
+            "hmac": 30,
+            "csprng": 30,
+            "aead": 30,
+            "tls": 45
+          },
+          "sizes_kib": {
+            "hash": [
+              32,
+              64
+            ],
+            "hmac": [
+              32,
+              64
+            ],
+            "csprng": [
+              32,
+              64
+            ],
+            "aead": [
+              32,
+              64
+            ],
+            "tls": [
+              4,
+              8,
+              16
+            ]
+          },
+          "max_batch_seconds": 0.339227792,
+          "window_ms": [
+            75.001,
+            78.134
+          ],
+          "max_adjacent_ratio": 2.808015,
+          "adjacent_ratios": {
+            "aead/native-o0": {
+              "32->64": 2.6556669527678376
+            },
+            "aead/native-o3": {
+              "32->64": 2.5691625908037596
+            },
+            "aead/vm": {
+              "32->64": 2.6196533208451527
+            },
+            "csprng/native-o0": {
+              "32->64": 1.9889502575655738
+            },
+            "csprng/native-o3": {
+              "32->64": 1.8648381159597702
+            },
+            "csprng/vm": {
+              "32->64": 1.9200164942288946
+            },
+            "hash/native-o0": {
+              "32->64": 2.808015259356904
+            },
+            "hash/native-o3": {
+              "32->64": 2.233338359170163
+            },
+            "hash/vm": {
+              "32->64": 1.9419943970638047
+            },
+            "hmac/native-o0": {
+              "32->64": 1.1607935728784504
+            },
+            "hmac/native-o3": {
+              "32->64": 0.9458357916093044
+            },
+            "hmac/vm": {
+              "32->64": 0.9738488370784905
+            },
+            "tls/native-o0": {
+              "4->8": 2.3138167530051823,
+              "8->16": 1.9537944488837653
+            },
+            "tls/native-o3": {
+              "4->8": 2.40918380339301,
+              "8->16": 1.9122681749034864
+            },
+            "tls/vm": {
+              "4->8": 2.373241721985258,
+              "8->16": 1.8163943263651756
+            }
+          },
+          "rss_increment_mib_max": {
+            "hash": 6.891,
+            "hmac": 6.672,
+            "csprng": 1.375,
+            "aead": 67.234,
+            "tls": 3.0
+          },
+          "max_host_call_upper_bound_ms": 5.45,
+          "max_entropy_bearing_call_upper_bound_ms": 3.317,
+          "macos_aead_64kib_allowance_processes": 15,
+          "rss_above_frozen_with_allowance": 2,
+          "images": [
+            {
+              "module": "aead",
+              "backend": "native-o0",
+              "kib": 32,
+              "image": {
+                "archive_member": "b7-7a-47399277374-2/performance/aead/32/o0",
+                "bytes": 3247776,
+                "sha256": "fd80ed4427d94fa48a18823adede814837281b1d29eb68a0e8aa9f4faabd2d5b"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-2/performance/aead/32/o0.map",
+                "bytes": 4769442,
+                "sha256": "a46f7b93383819403cd098f1f772419fb8c513fe58fccf42dd9c2af88b7a24ed"
+              }
+            },
+            {
+              "module": "aead",
+              "backend": "native-o3",
+              "kib": 32,
+              "image": {
+                "archive_member": "b7-7a-47399277374-2/performance/aead/32/o3",
+                "bytes": 3247776,
+                "sha256": "be457328ebf089e8c4ce353848b8642f97cfd4991703b16a11f18a02f30f0aae"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-2/performance/aead/32/o3.map",
+                "bytes": 4767932,
+                "sha256": "5a884ca11c9bfb282cbc997512a687a946b323a810f0d395cbd87bd45f56d8fd"
+              }
+            },
+            {
+              "module": "aead",
+              "backend": "native-o0",
+              "kib": 64,
+              "image": {
+                "archive_member": "b7-7a-47399277374-2/performance/aead/64/o0",
+                "bytes": 3247776,
+                "sha256": "6916b9360dde39e71c4673cf1622471b7e7adef4d66efa52e688927dd33655f7"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-2/performance/aead/64/o0.map",
+                "bytes": 4769442,
+                "sha256": "f5ad9d53e7ee86382e65531c5d3f31c3b73c1471688ca3264e1e545f39768031"
+              }
+            },
+            {
+              "module": "aead",
+              "backend": "native-o3",
+              "kib": 64,
+              "image": {
+                "archive_member": "b7-7a-47399277374-2/performance/aead/64/o3",
+                "bytes": 3247776,
+                "sha256": "d8182a9d9d1cba6c0d824553ffb2cb2c5d76f2f587d0b716a727f936f43da8b3"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-2/performance/aead/64/o3.map",
+                "bytes": 4767932,
+                "sha256": "56fc4237e9c3bca15acd4470cf5df2dd2f909f180e360f765f1ed0d9d8300184"
+              }
+            },
+            {
+              "module": "csprng",
+              "backend": "native-o0",
+              "kib": 32,
+              "image": {
+                "archive_member": "b7-7a-47399277374-2/performance/csprng/32/o0",
+                "bytes": 3210608,
+                "sha256": "30b00bfa6ca260a99d25a5e3dc1d964ce0bb2e07bd560ba4c0c5cd7ededeed0e"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-2/performance/csprng/32/o0.map",
+                "bytes": 4765739,
+                "sha256": "4dd548521d9d93bb4c0be0b51122533b651d2a154fde4b292d1f50ffe34b59e6"
+              }
+            },
+            {
+              "module": "csprng",
+              "backend": "native-o3",
+              "kib": 32,
+              "image": {
+                "archive_member": "b7-7a-47399277374-2/performance/csprng/32/o3",
+                "bytes": 3210608,
+                "sha256": "df87284f098c9dc892ec82c5a5a22936d66c06c4352d49fec45cfcd12b043ea0"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-2/performance/csprng/32/o3.map",
+                "bytes": 4764786,
+                "sha256": "fd7302fb79ec34d60104394467a1618678d9216665aa69ac5a3e14f4bf15d86e"
+              }
+            },
+            {
+              "module": "csprng",
+              "backend": "native-o0",
+              "kib": 64,
+              "image": {
+                "archive_member": "b7-7a-47399277374-2/performance/csprng/64/o0",
+                "bytes": 3210608,
+                "sha256": "99050fe792360f78e15f3bcebddc247c2ca23dfa6aab6bfc7ff1e80d48b0be39"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-2/performance/csprng/64/o0.map",
+                "bytes": 4765739,
+                "sha256": "46af78002115418b14359a3f5740b84dcd252849cb0a99444065563d76c2a3f8"
+              }
+            },
+            {
+              "module": "csprng",
+              "backend": "native-o3",
+              "kib": 64,
+              "image": {
+                "archive_member": "b7-7a-47399277374-2/performance/csprng/64/o3",
+                "bytes": 3210608,
+                "sha256": "35d0b4479469ecb07414459e0cb68a324dc8caf33aeedf62547940ed7cc1d817"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-2/performance/csprng/64/o3.map",
+                "bytes": 4764786,
+                "sha256": "cea8db7db73d8c5417364e465f243758fe69374ead9b98f097a37b8c1f69af2d"
+              }
+            },
+            {
+              "module": "hash",
+              "backend": "native-o0",
+              "kib": 32,
+              "image": {
+                "archive_member": "b7-7a-47399277374-2/performance/hash/32/o0",
+                "bytes": 3212416,
+                "sha256": "0b4c31a0c28cfeaea00f59f7563636c78e040a529c963ffcb49eaa81a14a5daa"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-2/performance/hash/32/o0.map",
+                "bytes": 4766665,
+                "sha256": "5acfe8d0d17fc346c3c776ab89f7b25ca87fca80c0ed1a7bff0da6a79e508985"
+              }
+            },
+            {
+              "module": "hash",
+              "backend": "native-o3",
+              "kib": 32,
+              "image": {
+                "archive_member": "b7-7a-47399277374-2/performance/hash/32/o3",
+                "bytes": 3212416,
+                "sha256": "ceb4db2c4b699ba8626bcf0189228e2df2b0ed81b7a3b620ef3e4e3f2b0eedac"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-2/performance/hash/32/o3.map",
+                "bytes": 4766172,
+                "sha256": "226646067bd3596b8a68d5f9c409423c36a73860921e6c9294f7e58aba880718"
+              }
+            },
+            {
+              "module": "hash",
+              "backend": "native-o0",
+              "kib": 64,
+              "image": {
+                "archive_member": "b7-7a-47399277374-2/performance/hash/64/o0",
+                "bytes": 3212416,
+                "sha256": "07f784a07b597d58ff2894408a996b57802742aaaf88febb1029843c5c1d0307"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-2/performance/hash/64/o0.map",
+                "bytes": 4766665,
+                "sha256": "d41751029864999ef7b3abde4e63299e0d0b72bfa2cb6cf283a1b577e1aa94f0"
+              }
+            },
+            {
+              "module": "hash",
+              "backend": "native-o3",
+              "kib": 64,
+              "image": {
+                "archive_member": "b7-7a-47399277374-2/performance/hash/64/o3",
+                "bytes": 3212416,
+                "sha256": "9987d5a5645238faef214a0ec02e92011677edf02f8188110829db245c287304"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-2/performance/hash/64/o3.map",
+                "bytes": 4766172,
+                "sha256": "500e09917351e39245a638cca2e9ec35fbf15d21d9c372b9a05470dd8c667894"
+              }
+            },
+            {
+              "module": "hmac",
+              "backend": "native-o0",
+              "kib": 32,
+              "image": {
+                "archive_member": "b7-7a-47399277374-2/performance/hmac/32/o0",
+                "bytes": 3230112,
+                "sha256": "c12a1eff2871d08882d2fe8f58c389c323cc85046d8756c8230be0029a46facb"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-2/performance/hmac/32/o0.map",
+                "bytes": 4768059,
+                "sha256": "516cb43a5353bde302659ac86871e09417d0315793942df03b062ef029aee5da"
+              }
+            },
+            {
+              "module": "hmac",
+              "backend": "native-o3",
+              "kib": 32,
+              "image": {
+                "archive_member": "b7-7a-47399277374-2/performance/hmac/32/o3",
+                "bytes": 3230112,
+                "sha256": "c2ff41003708a96284d14a3564d0519b02a9a39eca61d498398308c136770c73"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-2/performance/hmac/32/o3.map",
+                "bytes": 4766961,
+                "sha256": "8e0a51f43ca726187cb4fc651cbf5e7b0b0d795e3ab7777590c144940f4021a9"
+              }
+            },
+            {
+              "module": "hmac",
+              "backend": "native-o0",
+              "kib": 64,
+              "image": {
+                "archive_member": "b7-7a-47399277374-2/performance/hmac/64/o0",
+                "bytes": 3230112,
+                "sha256": "75794dc76a55b3ec6527bb6c99a3a1d118c62b8c4e1af6c8beb24264a5dab1a0"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-2/performance/hmac/64/o0.map",
+                "bytes": 4768059,
+                "sha256": "8f46f278421b5aad1e5c3f1aee409c69590072516a9485af31c3312b2dfccbae"
+              }
+            },
+            {
+              "module": "hmac",
+              "backend": "native-o3",
+              "kib": 64,
+              "image": {
+                "archive_member": "b7-7a-47399277374-2/performance/hmac/64/o3",
+                "bytes": 3230112,
+                "sha256": "f396e8a3d95b6807872e4d7df402f51c92e72ffd58b4a843e19fa39d248d827d"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-2/performance/hmac/64/o3.map",
+                "bytes": 4766961,
+                "sha256": "73f08acbd955cd7d07f76596df4bc5d4b75fda05b952c236254c49118b0336fc"
+              }
+            },
+            {
+              "module": "tls",
+              "backend": "native-o0",
+              "kib": 4,
+              "image": {
+                "archive_member": "b7-7a-47399277374-2/performance/tls/4/o0",
+                "bytes": 3247536,
+                "sha256": "e9d178c546eec2328b38d972dda3f430b003348def3b194fab7086c241219cc9"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-2/performance/tls/4/o0.map",
+                "bytes": 4770420,
+                "sha256": "8f829a3b0adbd3704acde7099de49b578a175445f10d3abf584dc435eff6086e"
+              }
+            },
+            {
+              "module": "tls",
+              "backend": "native-o3",
+              "kib": 4,
+              "image": {
+                "archive_member": "b7-7a-47399277374-2/performance/tls/4/o3",
+                "bytes": 3247520,
+                "sha256": "8195b3ee0245c5cd41f43d872d7198f9e19ca579c3b1199b32977fed35796f17"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-2/performance/tls/4/o3.map",
+                "bytes": 4768737,
+                "sha256": "d1a24d057928f64f219e46fa0f91162cb52ff1669fbf5a2a7f8c42197f5e66f2"
+              }
+            },
+            {
+              "module": "tls",
+              "backend": "native-o0",
+              "kib": 8,
+              "image": {
+                "archive_member": "b7-7a-47399277374-2/performance/tls/8/o0",
+                "bytes": 3247536,
+                "sha256": "91824d9709522e91be6257c1d3e912c698bf85aad3b20ff16a96498fdd8aaaa9"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-2/performance/tls/8/o0.map",
+                "bytes": 4770647,
+                "sha256": "cab006bbfd1b1a063d571034af580fbe719b5941650bda3d065b36ce0130a0fa"
+              }
+            },
+            {
+              "module": "tls",
+              "backend": "native-o3",
+              "kib": 8,
+              "image": {
+                "archive_member": "b7-7a-47399277374-2/performance/tls/8/o3",
+                "bytes": 3247520,
+                "sha256": "93e6c0801d56c1018a9a365cba7da1cf7a62be3d71deb5aa519205487bfcc0b2"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-2/performance/tls/8/o3.map",
+                "bytes": 4768737,
+                "sha256": "599ddd15696fd9c7fc7aa7753fa9b09fbbcff1d305f8a22b71605d1d6d08e30b"
+              }
+            },
+            {
+              "module": "tls",
+              "backend": "native-o0",
+              "kib": 16,
+              "image": {
+                "archive_member": "b7-7a-47399277374-2/performance/tls/16/o0",
+                "bytes": 3247536,
+                "sha256": "29a4a311b01954ad7b3e29987ff5a404cfef07fb438185c1f014ab156247d605"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-2/performance/tls/16/o0.map",
+                "bytes": 4771102,
+                "sha256": "51f86390ccb22212648012d279939fb043ece3bffd548a0e4ba947f1975f92da"
+              }
+            },
+            {
+              "module": "tls",
+              "backend": "native-o3",
+              "kib": 16,
+              "image": {
+                "archive_member": "b7-7a-47399277374-2/performance/tls/16/o3",
+                "bytes": 3247536,
+                "sha256": "b486673b65db36d6d271abc08bb51fe6a2df3a7ca81d07c95895513bc3e71fe5"
+              },
+              "link_map": {
+                "archive_member": "b7-7a-47399277374-2/performance/tls/16/o3.map",
+                "bytes": 4768738,
+                "sha256": "6ab880e0878c5761e51b676f9e7ca9a2ad1a79d84a7ec077b38065a9db8ef71e"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "platform_archive_summary": {
+      "path": "target/b7-7b/ci/platforms.json",
+      "bytes": 92950,
+      "sha256": "c63eb462d03035a983cb1189b18b56618d36f4adb673efc0f53fc0e50cdaa069"
+    },
+    "b1_regression": {
+      "default_workspace_job": 145333943628,
+      "default_workspace_log": {
+        "path": "target/b7-7b/ci/default-workspace-145333943628.log",
+        "bytes": 371417,
+        "sha256": "a7e71a338e09064e450d58b6bbf38d4212872354fd592c9fdde3435705ad4d46"
+      },
+      "count_guards_passed": 28,
+      "vm_exact_entry": "b1_capabilities_have_vm_golden_outputs",
+      "native_exact_entry": "b1_capabilities_match_native_golden_outputs",
+      "native_exact_passed_targets": [
+        "x86_64-pc-windows-msvc",
+        "x86_64-unknown-linux-gnu",
+        "aarch64-apple-darwin"
+      ],
+      "golden_entries": 20,
+      "resource_cases": 17
+    }
+  },
+  "dependency_audit": {
+    "passed": true,
+    "captured_utc": "2026-12-04T21:45:03.023020+00:00",
+    "snapshot": {
+      "commit": "8dd68b7c17215d78c6e099d5b13e1443128276df",
+      "commit_date_utc": "2026-12-04T13:35:07Z",
+      "url": "https://codeload.github.com/RustSec/advisory-db/tar.gz/8dd68b7c17215d78c6e099d5b13e1443128276df",
+      "bytes": 627871,
+      "sha256": "cc145fe0bc66f6b08c994ee5f7dad3ab242879c20a617bd827547b2e23f4557b",
+      "http_date": "Fri, 04 Dec 2026 21:44:56 GMT",
+      "upstream_lookup": {
+        "path": "target/b7-7b/supply/rustsec-upstream.stdout.log",
+        "bytes": 46,
+        "sha256": "06c7013b56832675a2a4e225e9a8c4a03258ca1f99fbf8d7d492e62ef35f4dde"
+      },
+      "advisory_count": 1597,
+      "archive": {
+        "path": "target/b7-7b/supply/rustsec.tar.gz",
+        "bytes": 627871,
+        "sha256": "cc145fe0bc66f6b08c994ee5f7dad3ab242879c20a617bd827547b2e23f4557b"
+      },
+      "upstream_commit_metadata": {
+        "path": "target/b7-7b/supply/rustsec-commit.stdout.log",
+        "bytes": 4532,
+        "sha256": "0ecf21621616a02b3e45e8e13ffcc99d08a950dc8acb99cf5f2457557c2f7aee"
+      }
+    },
+    "scanner": {
+      "version": "0.23.0",
+      "sha256": "da6176c4ff085a66c3c56053d373b9599f72dabad90fc8e318f0f054929cbb5a",
+      "mode": "--no-fetch --no-yanked --db <固定快照目录> --json --file <锁>"
+    },
+    "locks": {
+      "workspace": {
+        "path": "core/rust/Cargo.lock",
+        "sha256": "bcd99652cad35fd81f02fcab219e4f5268155306a7041421a1d2a5bb0279f625",
+        "packages": 102,
+        "registry_packages": 78,
+        "patch_unused": [],
+        "exit": 0,
+        "vulnerabilities": 0,
+        "warnings": 0,
+        "settings": {
+          "target_arch": [],
+          "target_os": [],
+          "severity": null,
+          "ignore": [],
+          "informational_warnings": [
+            "unmaintained",
+            "unsound",
+            "notice"
+          ]
+        },
+        "stdout": {
+          "path": "target/b7-7b/supply/audit-workspace.stdout.log",
+          "bytes": 314,
+          "sha256": "3688b08ad38deb6dc6618762619e30c041377ec3864ce4e383f71ac4a283c3ec"
+        },
+        "stderr": {
+          "path": "target/b7-7b/supply/audit-workspace.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "benchmarks": {
+        "path": "tests/benchmarks/Cargo.lock",
+        "sha256": "3dae0024138d33444017d08c42ce40380c66f064e0cc6321ae28206b91346d6c",
+        "packages": 100,
+        "registry_packages": 77,
+        "patch_unused": [],
+        "exit": 0,
+        "vulnerabilities": 0,
+        "warnings": 0,
+        "settings": {
+          "target_arch": [],
+          "target_os": [],
+          "severity": null,
+          "ignore": [],
+          "informational_warnings": [
+            "unmaintained",
+            "unsound",
+            "notice"
+          ]
+        },
+        "stdout": {
+          "path": "target/b7-7b/supply/audit-benchmarks.stdout.log",
+          "bytes": 314,
+          "sha256": "7cf73b096462db652d3b14ec3668b3436d715ac321876746bfa4fde18c76cb9e"
+        },
+        "stderr": {
+          "path": "target/b7-7b/supply/audit-benchmarks.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "selected": {
+        "path": "docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/probe/selected/Cargo.lock",
+        "sha256": "00790fbc6e87e3403a3d630f0366331d021bcb280332a498f84ebe026df8cc87",
+        "packages": 27,
+        "registry_packages": 26,
+        "patch_unused": [],
+        "exit": 0,
+        "vulnerabilities": 0,
+        "warnings": 0,
+        "settings": {
+          "target_arch": [],
+          "target_os": [],
+          "severity": null,
+          "ignore": [],
+          "informational_warnings": [
+            "unmaintained",
+            "unsound",
+            "notice"
+          ]
+        },
+        "stdout": {
+          "path": "target/b7-7b/supply/audit-selected.stdout.log",
+          "bytes": 313,
+          "sha256": "9b9461ef45d744c1fb23a82c481830e4f0925dbaf547ad418ba727b8d076d81f"
+        },
+        "stderr": {
+          "path": "target/b7-7b/supply/audit-selected.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "rustcrypto": {
+        "path": "docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/probe/rustcrypto/Cargo.lock",
+        "sha256": "fdb44fffa8c03ef36b346bc500d6184db7d808346a87b8cb4f2844c9ca44d976",
+        "packages": 23,
+        "registry_packages": 22,
+        "patch_unused": [],
+        "exit": 0,
+        "vulnerabilities": 0,
+        "warnings": 0,
+        "settings": {
+          "target_arch": [],
+          "target_os": [],
+          "severity": null,
+          "ignore": [],
+          "informational_warnings": [
+            "unmaintained",
+            "unsound",
+            "notice"
+          ]
+        },
+        "stdout": {
+          "path": "target/b7-7b/supply/audit-rustcrypto.stdout.log",
+          "bytes": 313,
+          "sha256": "9b7e41bdd8533b2d9b104af963ad504724f3c70c782aa01998b0905faee3ce94"
+        },
+        "stderr": {
+          "path": "target/b7-7b/supply/audit-rustcrypto.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "openssl": {
+        "path": "docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/probe/openssl/Cargo.lock",
+        "sha256": "14c4c2bd540ca561755d2549c42760193f2cd077cd9ba14c471350a34f73d436",
+        "packages": 19,
+        "registry_packages": 18,
+        "patch_unused": [],
+        "exit": 0,
+        "vulnerabilities": 0,
+        "warnings": 0,
+        "settings": {
+          "target_arch": [],
+          "target_os": [],
+          "severity": null,
+          "ignore": [],
+          "informational_warnings": [
+            "unmaintained",
+            "unsound",
+            "notice"
+          ]
+        },
+        "stdout": {
+          "path": "target/b7-7b/supply/audit-openssl.stdout.log",
+          "bytes": 313,
+          "sha256": "93b16682f0747a7a4110f6329e52a885f19e1ac8ca0ef205c43d4303c979f1c4"
+        },
+        "stderr": {
+          "path": "target/b7-7b/supply/audit-openssl.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    "crates_io": {
+      "unique_registry_packages": 80,
+      "yanked": [],
+      "license_files_checked": 164,
+      "license_expressions_count": {
+        "(MIT OR Apache-2.0) AND Unicode-3.0": 2,
+        "0BSD OR MIT OR Apache-2.0": 1,
+        "Apache-2.0 AND ISC": 1,
+        "Apache-2.0 OR ISC OR MIT": 1,
+        "Apache-2.0 OR MIT": 4,
+        "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT": 1,
+        "BSD-3-Clause": 1,
+        "CDLA-Permissive-2.0": 1,
+        "ISC": 2,
+        "MIT": 6,
+        "MIT OR Apache-2.0": 53,
+        "MIT OR Zlib OR Apache-2.0": 1,
+        "MIT/Apache-2.0": 3,
+        "Unlicense OR MIT": 2,
+        "Zlib": 1
+      },
+      "license_archive": {
+        "path": "target/b7-7b/supply/licenses.zip",
+        "bytes": 348504,
+        "sha256": "db131358953abac16aee1ad18d99ba5378bf28341906e6490d2a738a08109ba4"
+      },
+      "sparse_index_and_per_package_license_details": {
+        "path": "target/b7-7b/supply/supply.json",
+        "bytes": 520959,
+        "sha256": "5852ebea1adebc807cf3d508b70aa5612ead9fc6ef708e397c222a8421233da5"
+      }
+    },
+    "unused_locked_entries": {
+      "workspace": {
+        "outside_normal_three_targets": [
+          "aho-corasick@1.1.5",
+          "wasi@0.11.1+wasi-snapshot-preview1",
+          "windows_aarch64_gnullvm@0.52.6",
+          "windows_aarch64_msvc@0.52.6",
+          "windows_i686_gnu@0.52.6",
+          "windows_i686_gnullvm@0.52.6",
+          "windows_i686_msvc@0.52.6",
+          "windows_x86_64_gnu@0.52.6",
+          "windows_x86_64_gnullvm@0.52.6"
+        ],
+        "outside_three_targets_including_dev": [
+          "aho-corasick@1.1.5",
+          "wasi@0.11.1+wasi-snapshot-preview1",
+          "windows_aarch64_gnullvm@0.52.6",
+          "windows_aarch64_msvc@0.52.6",
+          "windows_i686_gnu@0.52.6",
+          "windows_i686_gnullvm@0.52.6",
+          "windows_i686_msvc@0.52.6",
+          "windows_x86_64_gnu@0.52.6",
+          "windows_x86_64_gnullvm@0.52.6"
+        ]
+      },
+      "benchmarks": {
+        "outside_normal_three_targets": [
+          "aho-corasick@1.1.5",
+          "wasi@0.11.1+wasi-snapshot-preview1",
+          "windows_aarch64_gnullvm@0.52.6",
+          "windows_aarch64_msvc@0.52.6",
+          "windows_i686_gnu@0.52.6",
+          "windows_i686_gnullvm@0.52.6",
+          "windows_i686_msvc@0.52.6",
+          "windows_x86_64_gnu@0.52.6",
+          "windows_x86_64_gnullvm@0.52.6"
+        ],
+        "outside_three_targets_including_dev": [
+          "aho-corasick@1.1.5",
+          "wasi@0.11.1+wasi-snapshot-preview1",
+          "windows_aarch64_gnullvm@0.52.6",
+          "windows_aarch64_msvc@0.52.6",
+          "windows_i686_gnu@0.52.6",
+          "windows_i686_gnullvm@0.52.6",
+          "windows_i686_msvc@0.52.6",
+          "windows_x86_64_gnu@0.52.6",
+          "windows_x86_64_gnullvm@0.52.6"
+        ]
+      }
+    },
+    "cargo_resolution": {
+      "normal_and_dev_tree_scope": [
+        "Windows",
+        "Linux",
+        "macOS"
+      ],
+      "tree_logs": {
+        "tree-runtime-x86_64-pc-windows-msvc": {
+          "path": "target/b7-7b/supply/tree-runtime-x86_64-pc-windows-msvc.stdout.log",
+          "bytes": 4810,
+          "sha256": "316ddb9446f22b40c5ce6b9c788a713cae3699d397c06722cd95c16ea76121d6"
+        },
+        "tree-runtime-x86_64-unknown-linux-gnu": {
+          "path": "target/b7-7b/supply/tree-runtime-x86_64-unknown-linux-gnu.stdout.log",
+          "bytes": 4933,
+          "sha256": "e3950c2ababbadb10b7f883904ef36e1b363f6379152e77934c9d41cb9c36d37"
+        },
+        "tree-runtime-aarch64-apple-darwin": {
+          "path": "target/b7-7b/supply/tree-runtime-aarch64-apple-darwin.stdout.log",
+          "bytes": 4918,
+          "sha256": "9585a0018f524d17cff333f52ffe4338fc04fc17a3f6c1f66a72c36e0fe538b6"
+        },
+        "tree-core-x86_64-pc-windows-msvc": {
+          "path": "target/b7-7b/supply/tree-core-x86_64-pc-windows-msvc.stdout.log",
+          "bytes": 13199,
+          "sha256": "6557d5b9948306e96ab12264e94f4b6b65f74482f73225ca42ad27b2e27b0cdc"
+        },
+        "tree-core-x86_64-unknown-linux-gnu": {
+          "path": "target/b7-7b/supply/tree-core-x86_64-unknown-linux-gnu.stdout.log",
+          "bytes": 13332,
+          "sha256": "a64bad5b453f42c4e2c6a5c041c9ce10d27b1f9b1b966dfff7939da954cc843f"
+        },
+        "tree-core-aarch64-apple-darwin": {
+          "path": "target/b7-7b/supply/tree-core-aarch64-apple-darwin.stdout.log",
+          "bytes": 13295,
+          "sha256": "0a470eb75dbc28d9bcfc37b8508cb4c9f25e8fe1305c0c6f6323cda70f53c999"
+        },
+        "tree-workspace-x86_64-pc-windows-msvc": {
+          "path": "target/b7-7b/supply/tree-workspace-x86_64-pc-windows-msvc.stdout.log",
+          "bytes": 15460,
+          "sha256": "a0fe61cf729bc2fc9899ec721ba9ae3a8dd5d84273898ccdce0160fea2ef1fdc"
+        },
+        "tree-workspace-x86_64-unknown-linux-gnu": {
+          "path": "target/b7-7b/supply/tree-workspace-x86_64-unknown-linux-gnu.stdout.log",
+          "bytes": 15597,
+          "sha256": "5566867a4b398bef0079e23032b294eedfca22fb831fb273444386347999fa61"
+        },
+        "tree-workspace-aarch64-apple-darwin": {
+          "path": "target/b7-7b/supply/tree-workspace-aarch64-apple-darwin.stdout.log",
+          "bytes": 15560,
+          "sha256": "67d6102ed178ee7230c0996441ce27a7db4e8e908435e6775867970b44086815"
+        },
+        "tree-benchmarks-x86_64-pc-windows-msvc": {
+          "path": "target/b7-7b/supply/tree-benchmarks-x86_64-pc-windows-msvc.stdout.log",
+          "bytes": 13925,
+          "sha256": "af2716cb0df49183a8ef4060f5ea32ebca865087010553902b756c904564bc7d"
+        },
+        "tree-benchmarks-x86_64-unknown-linux-gnu": {
+          "path": "target/b7-7b/supply/tree-benchmarks-x86_64-unknown-linux-gnu.stdout.log",
+          "bytes": 14058,
+          "sha256": "50cc4919c7d07a3a3569f48265286540967b3eb4bdea3134fbffd97a94227382"
+        },
+        "tree-benchmarks-aarch64-apple-darwin": {
+          "path": "target/b7-7b/supply/tree-benchmarks-aarch64-apple-darwin.stdout.log",
+          "bytes": 14021,
+          "sha256": "701972cb4b1a2b1ed80ec88da19c655c414b8ccac2611a79cdd3cebc2ac3ca8c"
+        },
+        "tree-workspace-x86_64-pc-windows-msvc-with-dev": {
+          "path": "target/b7-7b/supply/tree-workspace-x86_64-pc-windows-msvc-with-dev.stdout.log",
+          "bytes": 16598,
+          "sha256": "ef0abfc6bb89a824168b57306db293cd76bddad0f136712fb368e76a031b44e1"
+        },
+        "tree-workspace-x86_64-unknown-linux-gnu-with-dev": {
+          "path": "target/b7-7b/supply/tree-workspace-x86_64-unknown-linux-gnu-with-dev.stdout.log",
+          "bytes": 16735,
+          "sha256": "cf44d53e1926d96d30c6679e1f3445c70984569eb1b6a2cc04e122272ccc53e5"
+        },
+        "tree-workspace-aarch64-apple-darwin-with-dev": {
+          "path": "target/b7-7b/supply/tree-workspace-aarch64-apple-darwin-with-dev.stdout.log",
+          "bytes": 16698,
+          "sha256": "205d995f7489fa07ea46789301a2d0a01f2ce9610c6450a081fa19a5df1e8782"
+        },
+        "tree-benchmarks-x86_64-pc-windows-msvc-with-dev": {
+          "path": "target/b7-7b/supply/tree-benchmarks-x86_64-pc-windows-msvc-with-dev.stdout.log",
+          "bytes": 13925,
+          "sha256": "af2716cb0df49183a8ef4060f5ea32ebca865087010553902b756c904564bc7d"
+        },
+        "tree-benchmarks-x86_64-unknown-linux-gnu-with-dev": {
+          "path": "target/b7-7b/supply/tree-benchmarks-x86_64-unknown-linux-gnu-with-dev.stdout.log",
+          "bytes": 14058,
+          "sha256": "50cc4919c7d07a3a3569f48265286540967b3eb4bdea3134fbffd97a94227382"
+        },
+        "tree-benchmarks-aarch64-apple-darwin-with-dev": {
+          "path": "target/b7-7b/supply/tree-benchmarks-aarch64-apple-darwin-with-dev.stdout.log",
+          "bytes": 14021,
+          "sha256": "701972cb4b1a2b1ed80ec88da19c655c414b8ccac2611a79cdd3cebc2ac3ca8c"
+        }
+      },
+      "rustls_inverse_tree_logs": {
+        "inverse-core-x86_64-pc-windows-msvc": {
+          "path": "target/b7-7b/supply/inverse-core-x86_64-pc-windows-msvc.stdout.log",
+          "bytes": 2198,
+          "sha256": "1ae24b5f4e4daf7ef76b6dc3742e3572f45d0b7e18402e45839c260f51d42afd"
+        },
+        "inverse-core-x86_64-unknown-linux-gnu": {
+          "path": "target/b7-7b/supply/inverse-core-x86_64-unknown-linux-gnu.stdout.log",
+          "bytes": 2198,
+          "sha256": "1ae24b5f4e4daf7ef76b6dc3742e3572f45d0b7e18402e45839c260f51d42afd"
+        },
+        "inverse-core-aarch64-apple-darwin": {
+          "path": "target/b7-7b/supply/inverse-core-aarch64-apple-darwin.stdout.log",
+          "bytes": 2198,
+          "sha256": "1ae24b5f4e4daf7ef76b6dc3742e3572f45d0b7e18402e45839c260f51d42afd"
+        },
+        "inverse-benchmarks-x86_64-pc-windows-msvc": {
+          "path": "target/b7-7b/supply/inverse-benchmarks-x86_64-pc-windows-msvc.stdout.log",
+          "bytes": 2601,
+          "sha256": "39c6fc98354dc5320969c67ba93fccfd37c06834e7a09261bf36a9a0c5b23425"
+        },
+        "inverse-benchmarks-x86_64-unknown-linux-gnu": {
+          "path": "target/b7-7b/supply/inverse-benchmarks-x86_64-unknown-linux-gnu.stdout.log",
+          "bytes": 2601,
+          "sha256": "39c6fc98354dc5320969c67ba93fccfd37c06834e7a09261bf36a9a0c5b23425"
+        },
+        "inverse-benchmarks-aarch64-apple-darwin": {
+          "path": "target/b7-7b/supply/inverse-benchmarks-aarch64-apple-darwin.stdout.log",
+          "bytes": 2601,
+          "sha256": "39c6fc98354dc5320969c67ba93fccfd37c06834e7a09261bf36a9a0c5b23425"
+        },
+        "inverse-runtime-x86_64-pc-windows-msvc": {
+          "path": "target/b7-7b/supply/inverse-runtime-x86_64-pc-windows-msvc.stdout.log",
+          "bytes": 325,
+          "sha256": "eca5bd35e8de1b232fd2025b92ad7158e275513338847320e76a2a5e5aa1366d"
+        },
+        "inverse-runtime-x86_64-unknown-linux-gnu": {
+          "path": "target/b7-7b/supply/inverse-runtime-x86_64-unknown-linux-gnu.stdout.log",
+          "bytes": 325,
+          "sha256": "eca5bd35e8de1b232fd2025b92ad7158e275513338847320e76a2a5e5aa1366d"
+        },
+        "inverse-runtime-aarch64-apple-darwin": {
+          "path": "target/b7-7b/supply/inverse-runtime-aarch64-apple-darwin.stdout.log",
+          "bytes": 325,
+          "sha256": "eca5bd35e8de1b232fd2025b92ad7158e275513338847320e76a2a5e5aa1366d"
+        }
+      },
+      "independent_runtime_rustls_features": [
+        "ring",
+        "std"
+      ],
+      "core_workspace_benchmarks_rustls_features": [
+        "log",
+        "logging",
+        "ring",
+        "std",
+        "tls12"
+      ],
+      "ureq_features": [
+        "_ring",
+        "_rustls",
+        "_tls",
+        "rustls",
+        "rustls-no-provider",
+        "rustls-webpki-roots"
+      ],
+      "feature_origin": "xiao-package → ureq 3.4.2 → rustls"
+    },
+    "b7_0_selected_lock_comparison": {
+      "workspace": {
+        "same_version_and_checksum": [
+          "cfg-if@1.0.5",
+          "getrandom@0.2.17",
+          "once_cell@1.21.4",
+          "ring@0.17.14",
+          "rustls-webpki@0.103.17",
+          "rustls@0.23.48",
+          "shlex@2.0.1",
+          "subtle@2.6.1",
+          "untrusted@0.9.0",
+          "wasi@0.11.1+wasi-snapshot-preview1",
+          "webpki-roots@1.0.12",
+          "windows-sys@0.52.0",
+          "windows-targets@0.52.6",
+          "windows_aarch64_gnullvm@0.52.6",
+          "windows_aarch64_msvc@0.52.6",
+          "windows_i686_gnu@0.52.6",
+          "windows_i686_gnullvm@0.52.6",
+          "windows_i686_msvc@0.52.6",
+          "windows_x86_64_gnu@0.52.6",
+          "windows_x86_64_gnullvm@0.52.6",
+          "windows_x86_64_msvc@0.52.6",
+          "zeroize@1.9.2"
+        ],
+        "same_version_different_checksum": [],
+        "only_in_candidate": [
+          "cc@1.12.0",
+          "find-msvc-tools@0.1.16",
+          "libc@0.2.191",
+          "rustls-pki-types@1.16.0"
+        ],
+        "only_in_product_lock": [
+          "adler2@2.0.1",
+          "aho-corasick@1.1.5",
+          "autocfg@1.5.1",
+          "base64@0.23.1",
+          "bigdecimal@0.4.11",
+          "block-buffer@0.10.4",
+          "bytes@1.12.1",
+          "cc@1.5.1",
+          "cpufeatures@0.2.17",
+          "crc32fast@1.5.2",
+          "crypto-common@0.1.7",
+          "digest@0.10.7",
+          "equivalent@1.0.3",
+          "filetime@0.2.29",
+          "find-msvc-tools@0.1.14",
+          "flate2@1.1.10",
+          "generic-array@0.14.7",
+          "hashbrown@0.17.2",
+          "http@1.5.0",
+          "httparse@1.10.1",
+          "indexmap@2.14.2",
+          "itoa@1.0.18",
+          "libc@0.2.189",
+          "libm@0.2.16",
+          "log@0.4.34",
+          "memchr@2.8.3",
+          "miniz_oxide@0.9.1",
+          "num-bigint@0.4.8",
+          "num-integer@0.1.47",
+          "num-traits@0.2.19",
+          "percent-encoding@2.3.2",
+          "proc-macro2@1.0.107",
+          "quote@1.0.47",
+          "regex-automata@0.4.19",
+          "regex-syntax@0.8.12",
+          "rustls-pki-types@1.15.1",
+          "serde@1.0.229",
+          "serde_core@1.0.229",
+          "serde_derive@1.0.229",
+          "serde_json@1.0.151",
+          "sha2@0.10.9",
+          "simd-adler32@0.3.10",
+          "syn@2.0.119",
+          "syn@3.0.5",
+          "tar@0.4.46",
+          "toml_datetime@0.6.11",
+          "toml_edit@0.22.27",
+          "typenum@1.20.1",
+          "unicode-ident@1.0.24",
+          "ureq-proto@0.6.4",
+          "ureq@3.4.2",
+          "utf8-zero@0.8.1",
+          "version_check@0.9.5",
+          "winnow@0.7.15",
+          "zlib-rs@0.6.9",
+          "zmij@1.0.23"
+        ]
+      },
+      "benchmarks": {
+        "same_version_and_checksum": [
+          "cfg-if@1.0.5",
+          "getrandom@0.2.17",
+          "once_cell@1.21.4",
+          "ring@0.17.14",
+          "rustls-webpki@0.103.17",
+          "rustls@0.23.48",
+          "shlex@2.0.1",
+          "subtle@2.6.1",
+          "untrusted@0.9.0",
+          "wasi@0.11.1+wasi-snapshot-preview1",
+          "webpki-roots@1.0.12",
+          "windows-sys@0.52.0",
+          "windows-targets@0.52.6",
+          "windows_aarch64_gnullvm@0.52.6",
+          "windows_aarch64_msvc@0.52.6",
+          "windows_i686_gnu@0.52.6",
+          "windows_i686_gnullvm@0.52.6",
+          "windows_i686_msvc@0.52.6",
+          "windows_x86_64_gnu@0.52.6",
+          "windows_x86_64_gnullvm@0.52.6",
+          "windows_x86_64_msvc@0.52.6",
+          "zeroize@1.9.2"
+        ],
+        "same_version_different_checksum": [],
+        "only_in_candidate": [
+          "cc@1.12.0",
+          "find-msvc-tools@0.1.16",
+          "libc@0.2.191",
+          "rustls-pki-types@1.16.0"
+        ],
+        "only_in_product_lock": [
+          "adler2@2.0.1",
+          "aho-corasick@1.1.5",
+          "autocfg@1.5.1",
+          "base64@0.23.1",
+          "bigdecimal@0.4.11",
+          "block-buffer@0.10.4",
+          "bytes@1.12.1",
+          "cc@1.5.1",
+          "cpufeatures@0.2.17",
+          "crc32fast@1.5.2",
+          "crypto-common@0.1.7",
+          "digest@0.10.7",
+          "equivalent@1.0.3",
+          "filetime@0.2.29",
+          "find-msvc-tools@0.1.14",
+          "flate2@1.1.10",
+          "generic-array@0.14.7",
+          "hashbrown@0.17.2",
+          "http@1.5.0",
+          "httparse@1.10.1",
+          "indexmap@2.14.2",
+          "itoa@1.0.18",
+          "libc@0.2.189",
+          "libm@0.2.16",
+          "log@0.4.34",
+          "memchr@2.8.3",
+          "miniz_oxide@0.9.1",
+          "num-bigint@0.4.8",
+          "num-integer@0.1.47",
+          "num-traits@0.2.19",
+          "percent-encoding@2.3.2",
+          "proc-macro2@1.0.107",
+          "quote@1.0.47",
+          "regex-automata@0.4.19",
+          "regex-syntax@0.8.12",
+          "rustls-pki-types@1.15.1",
+          "serde@1.0.229",
+          "serde_core@1.0.229",
+          "serde_derive@1.0.229",
+          "serde_json@1.0.151",
+          "sha2@0.10.9",
+          "simd-adler32@0.3.10",
+          "syn@3.0.6",
+          "tar@0.4.46",
+          "toml_datetime@0.6.11",
+          "toml_edit@0.22.27",
+          "typenum@1.20.1",
+          "unicode-ident@1.0.26",
+          "ureq-proto@0.6.4",
+          "ureq@3.4.2",
+          "utf8-zero@0.8.1",
+          "version_check@0.9.5",
+          "winnow@0.7.15",
+          "zlib-rs@0.6.9",
+          "zmij@1.0.23"
+        ]
+      }
+    },
+    "candidate_version_differences": {
+      "cc": [
+        "1.12.0",
+        "1.5.1"
+      ],
+      "find-msvc-tools": [
+        "0.1.16",
+        "0.1.14"
+      ],
+      "libc": [
+        "0.2.191",
+        "0.2.189"
+      ],
+      "rustls-pki-types": [
+        "1.16.0",
+        "1.15.1"
+      ]
+    },
+    "key_versions": {
+      "getrandom": "0.2.17",
+      "ring": "0.17.14",
+      "rustls": "0.23.48",
+      "rustls-pki-types": "1.15.1",
+      "rustls-webpki": "0.103.17",
+      "subtle": "2.6.1",
+      "ureq": "3.4.2",
+      "webpki-roots": "1.0.12",
+      "zeroize": "1.9.2"
+    },
+    "mozilla_anchor_source_sha256": "450571c348b121e61b516aaaaf3f3754354faabaf67f24b6bb3f18ca007b360b",
+    "excluded_candidate": {
+      "openssl": "B7-0 以独立上游公告 CVE-2026-84782 排除 vendored OpenSSL 3.6.3",
+      "rustcrypto": "B7-0 仅作为原语对照"
+    },
+    "interpretation": "RustSec 结果仅说明本快照内公告未命中，撤回状态取本次 crates.io 查询。编译面和记录器残余风险见 SEC-001。"
+  },
+  "probes": {
+    "windows_c_abi_and_hmac": {
+      "head": "e28381f239351651eaada77a7f11a5544c5de383",
+      "target": "x86_64-pc-windows-msvc",
+      "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: x86_64-pc-windows-msvc\nrelease: 1.96.0\nLLVM version: 22.1.2",
+      "runtime_sha256": "84fdae994ae6e6390eba0b70b194aca72592eef44756f87cba4f0b5178191d1d",
+      "runtime_bytes": 44581146,
+      "runtime_build_log_sha256": "4bc5f0441d8fa729290928f4b7476de94704271326695b717db21663b723ab8d",
+      "probes": {
+        "c-abi": {
+          "source": "docs/DevDocs/assets/20o-b7/entry-20261204-b7-sec/probes/c_abi.c",
+          "source_sha256": "f36fcb0d7e9e85ad932aabd291cdf75af87776aa2ed9d7cc75e9a16344202854",
+          "build": {
+            "command": [
+              "D:\\msys64\\ucrt64\\bin\\clang.EXE",
+              "--target=x86_64-pc-windows-msvc",
+              "-std=c17",
+              "-fms-runtime-lib=static",
+              "-O2",
+              "D:\\project\\Xiao\\Xiao\\docs\\DevDocs\\assets\\20o-b7\\entry-20261204-b7-sec\\probes\\c_abi.c",
+              "D:\\project\\Xiao\\Xiao\\target\\b7-7b\\local\\build\\release\\xiao_runtime.lib",
+              "-Wl,ntdll.lib,userenv.lib,ws2_32.lib,dbghelp.lib,bcrypt.lib,advapi32.lib",
+              "-o",
+              "D:\\project\\Xiao\\Xiao\\target\\b7-7b\\local\\c-abi.exe"
+            ],
+            "exit": 0,
+            "stdout": "c-abi-build.stdout.log",
+            "stderr": "c-abi-build.stderr.log"
+          },
+          "binary_sha256": "bf3d80fdd79983f3563b80541e1b5f529675ab0c4e918a3aaefe22d8ad93d189",
+          "run": {
+            "command": [
+              "D:\\project\\Xiao\\Xiao\\target\\b7-7b\\local\\c-abi.exe"
+            ],
+            "exit": 0,
+            "stdout": "c-abi.stdout.log",
+            "stderr": "c-abi.stderr.log"
+          }
+        },
+        "c-fixed": {
+          "source": "docs/DevDocs/assets/20o-b7/entry-20261204-b7-6b/probe.c",
+          "source_sha256": "1ba216b21d10533ad94f2b884896cb9b6694e37ce5ada4c7445eda09256d0e49",
+          "build": {
+            "command": [
+              "D:\\msys64\\ucrt64\\bin\\clang.EXE",
+              "--target=x86_64-pc-windows-msvc",
+              "-std=c17",
+              "-fms-runtime-lib=static",
+              "-O2",
+              "D:\\project\\Xiao\\Xiao\\docs\\DevDocs\\assets\\20o-b7\\entry-20261204-b7-6b\\probe.c",
+              "D:\\project\\Xiao\\Xiao\\target\\b7-7b\\local\\build\\release\\xiao_runtime.lib",
+              "-Wl,ntdll.lib,userenv.lib,ws2_32.lib,dbghelp.lib,bcrypt.lib,advapi32.lib",
+              "-o",
+              "D:\\project\\Xiao\\Xiao\\target\\b7-7b\\local\\c-fixed.exe"
+            ],
+            "exit": 0,
+            "stdout": "c-fixed-build.stdout.log",
+            "stderr": "c-fixed-build.stderr.log"
+          },
+          "binary_sha256": "fcb9d074739a92a5e463954434562b8785c1b66214827f07e0125ea1497e4f47",
+          "run": {
+            "command": [
+              "D:\\project\\Xiao\\Xiao\\target\\b7-7b\\local\\c-fixed.exe"
+            ],
+            "exit": 0,
+            "stdout": "c-fixed.stdout.log",
+            "stderr": "c-fixed.stderr.log"
+          },
+          "cancel": {
+            "command": [
+              "D:\\project\\Xiao\\Xiao\\target\\b7-7b\\local\\c-fixed.exe",
+              "--__xiao-run-control=<test control token>"
+            ],
+            "exit": 2,
+            "stdout": "c-fixed-cancel.stdout.log",
+            "stderr": "c-fixed-cancel.stderr.log"
+          }
+        }
+      },
+      "hmac_disassembly": {
+        "hmac-call-site-disassembly.log": "904dc86388eb25adbcf77cf7898ccc8177aed3736b376629611861e363d57ffb",
+        "hmac-comparison-disassembly.log": "32883065f98d1ad3bcb4567330efb96e7937695f1cf198f8f8a6fd4c8fa9c752"
+      },
+      "summary": {
+        "path": "target/b7-7b/local/local-probes.json",
+        "bytes": 3580,
+        "sha256": "94f3f8e02fbc56698ee692392c1be2c8c79f4603d75f3e8278a43878eb93f7f5"
+      },
+      "raw": {
+        "runtime-build.jsonl": {
+          "path": "target/b7-7b/local/runtime-build.jsonl",
+          "bytes": 79430,
+          "sha256": "4bc5f0441d8fa729290928f4b7476de94704271326695b717db21663b723ab8d"
+        },
+        "runtime-build.stderr.log": {
+          "path": "target/b7-7b/local/runtime-build.stderr.log",
+          "bytes": 2498,
+          "sha256": "c2c48fce4bf3abcf9309fd6e4cbaede282306c0fdc02938b9591cfee79e54685"
+        },
+        "runtime-build.exit": {
+          "path": "target/b7-7b/local/runtime-build.exit",
+          "bytes": 3,
+          "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+        },
+        "c-abi.stdout.log": {
+          "path": "target/b7-7b/local/c-abi.stdout.log",
+          "bytes": 444,
+          "sha256": "c88ba7484d5d5a839a72c6e542a05e1b3551edf2c2f0ec55f773eb160aa99edc"
+        },
+        "c-abi.stderr.log": {
+          "path": "target/b7-7b/local/c-abi.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "c-fixed.stdout.log": {
+          "path": "target/b7-7b/local/c-fixed.stdout.log",
+          "bytes": 61,
+          "sha256": "48f35ea1e4e64655438d1d3ee16fb66ad12a4ff24b498e8f834d641bac9b6c27"
+        },
+        "c-fixed.stderr.log": {
+          "path": "target/b7-7b/local/c-fixed.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "c-fixed-cancel.stdout.log": {
+          "path": "target/b7-7b/local/c-fixed-cancel.stdout.log",
+          "bytes": 52,
+          "sha256": "6e43c5d3a1e46b16d6297b938d76772ef5816f1abaf77b352e76b80ef5743659"
+        },
+        "c-fixed-cancel.stderr.log": {
+          "path": "target/b7-7b/local/c-fixed-cancel.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "hmac-call-site-disassembly.log": {
+          "path": "target/b7-7b/local/hmac-call-site-disassembly.log",
+          "bytes": 32020,
+          "sha256": "904dc86388eb25adbcf77cf7898ccc8177aed3736b376629611861e363d57ffb"
+        },
+        "hmac-comparison-disassembly.log": {
+          "path": "target/b7-7b/local/hmac-comparison-disassembly.log",
+          "bytes": 2499,
+          "sha256": "32883065f98d1ad3bcb4567330efb96e7937695f1cf198f8f8a6fd4c8fa9c752"
+        }
+      },
+      "findings": [
+        "C ABI 0/1/2/3/6 和取消 8，跨线程和缺能力零宿主调用",
+        "HMAC Windows 本机 Runtime 比较路径逐字节累积，循环分支基于长度"
+      ]
+    },
+    "tls_interop": {
+      "scope": "B7-7A Windows 产品候选 8ca9d195，OpenSSL 4.0.4 回环与一条公网 Mozilla 根链",
+      "openssl_evidence": {
+        "path": "docs/DevDocs/assets/20o-b7/entry-20261204-b7-7a/logs/tls/interop-final/result.json",
+        "bytes": 2007,
+        "sha256": "1da59cf1609fa0244d13f317d6cf25917564fbe4507f75e18043173f1a8964cd"
+      },
+      "public_chain_evidence": {
+        "path": "docs/DevDocs/assets/20o-b7/entry-20261204-b7-7a/logs/tls/public-attempt-1/result.json",
+        "bytes": 4401,
+        "sha256": "844f0edd0d36044ad9573fce2b78f0989e2e806f6a73c5035821e351dce06a0d"
+      }
+    },
+    "carrier": {
+      "b7_6a": {
+        "path": "docs/DevDocs/assets/20o-b7/entry-20261204-b7-6a/README.md",
+        "bytes": 5030,
+        "sha256": "e51b160b11d5999adb1bead9fc716162379abfd1c7b6a4485169fe479e760bb7"
+      },
+      "b7_6b": {
+        "path": "docs/DevDocs/assets/20o-b7/entry-20261204-b7-6b/validation.json",
+        "bytes": 27186,
+        "sha256": "0be576db3f536cbd3d56575d6afab16575b721c5f419725c00d188da507d102d"
+      },
+      "b7_6b_windows_artifacts": {
+        "path": "docs/DevDocs/assets/20o-b7/entry-20261204-b7-6b/windows-artifacts.json",
+        "bytes": 81641,
+        "sha256": "7d868ac5f44fb9128221a0d23649d910d0f181d53dce1a9232ba99675ade04e6"
+      },
+      "security_review_replay": {
+        "path": "docs/DevDocs/assets/20o-b7/entry-20261204-b7-sec/logs/carrier-matrix.json",
+        "bytes": 12104,
+        "sha256": "bfe6e3f8197d9c2357745dd4427ca13d8b942a184fe8be648ee545e32734617c"
+      }
+    }
+  },
+  "security_review": {
+    "previous_record": {
+      "path": "docs/DevDocs/assets/20o-b7/entry-20261204-b7-sec/review.json",
+      "bytes": 13873,
+      "sha256": "ba11dd037ce5d7afd10c457bd07fe52a138feaa434b3e99317dabfd69dbfd2c5"
+    },
+    "independently_reviewed_commit": "8ca9d1959d89d111e6a3ca9767483a819bf65fa9",
+    "current_published_candidate_signed_off": false,
+    "sec_002": {
+      "status": "CLOSED",
+      "decision_date": "2026-12-05"
+    },
+    "sec_001": {
+      "status": "ACCEPTED",
+      "remediation_status": "tracked",
+      "acceptance_date": "2026-12-05",
+      "accepted_scope": "8ca9d195 的 B7 客户端及整核产品默认入口",
+      "product_owner": "星崽",
+      "implementation_owner": "调度中枢",
+      "absolute_deadline": "2026-12-31",
+      "deadline_timezone": "Asia/Shanghai",
+      "deadline_status": "provisional",
+      "deadline_rule": "绝对截止日期与下一依赖刷新批取较早者，仓库暂无刷新排期",
+      "action": "跟踪 ureq/rustls 上游。若 tls12 或 logging 可以关闭，或相关版本被安全公告波及，则升级或关闭相应特性并复验。",
+      "triggers": [
+        "ureq 或日志策略变化",
+        "产品引入 logger",
+        "相关上游安全公告"
+      ],
+      "recheck": [
+        "独立 Runtime 与整核特性图",
+        "TLS 1.2 对端被拒绝",
+        "TLS 1.3 正例",
+        "logger 条件下诊断脱敏"
+      ],
+      "residual_risk": "B7 客户端只协商 TLS 1.3。整核仍编入 TLS 1.2 路径，宿主允许 rustls 对应 trace 时可能在证书验证前记录对端证书链。"
+    }
+  },
+  "registry": {
+    "path": "docs/module-registry.json",
+    "promoted": [],
+    "decision": "冻结必测和最终发布签收未齐，五项保留 planned。正式 registry 补录冻结候选的 planned 行。",
+    "modules": [
+      {
+        "id": "stdlib.hash",
+        "registry_before": null,
+        "registry_after": "planned",
+        "usedocs": "docs/UseDocs/library/hash.md",
+        "usedocs_before": "planned",
+        "usedocs_after": "planned",
+        "outstanding": [
+          "字节边界有界模糊",
+          "冻结的 16→32 KiB 性能档"
+        ]
+      },
+      {
+        "id": "stdlib.hmac",
+        "registry_before": null,
+        "registry_after": "planned",
+        "usedocs": "docs/UseDocs/library/hmac.md",
+        "usedocs_before": "planned",
+        "usedocs_after": "planned",
+        "outstanding": [
+          "字节边界有界模糊",
+          "最终 CI 产物比较路径的完整生成物复核",
+          "冻结的 16→32 KiB 性能档"
+        ]
+      },
+      {
+        "id": "stdlib.csprng",
+        "registry_before": null,
+        "registry_after": "planned",
+        "usedocs": "docs/UseDocs/library/csprng.md",
+        "usedocs_before": "planned",
+        "usedocs_after": "planned",
+        "outstanding": [
+          "Linux fork",
+          "实际熵等待独立计量和中断后零发布的完整证据",
+          "冻结的 16→32 KiB 性能档"
+        ]
+      },
+      {
+        "id": "stdlib.aead",
+        "registry_before": null,
+        "registry_after": "planned",
+        "usedocs": "docs/UseDocs/library/aead.md",
+        "usedocs_before": "planned",
+        "usedocs_after": "planned",
+        "outstanding": [
+          "nonce 状态机有界模糊",
+          "多请求及总预算压力",
+          "冻结的 16→32 KiB 性能档"
+        ]
+      },
+      {
+        "id": "stdlib.tls",
+        "registry_before": null,
+        "registry_after": "planned",
+        "usedocs": "docs/UseDocs/library/tls.md",
+        "usedocs_before": "planned",
+        "usedocs_after": "planned",
+        "outstanding": [
+          "RFC 8448 固定回放",
+          "TLS 记录及证书有界模糊",
+          "最坏证书链及队列压力"
+        ]
+      }
+    ]
+  },
+  "remaining_required_evidence": {
+    "hash": [
+      "字节边界有界模糊",
+      "冻结的 16→32 KiB 性能档"
+    ],
+    "hmac": [
+      "字节边界有界模糊",
+      "最终 CI 产物比较路径的完整生成物复核",
+      "冻结的 16→32 KiB 性能档"
+    ],
+    "csprng": [
+      "Linux fork",
+      "实际熵等待独立计量和中断后零发布的完整证据",
+      "冻结的 16→32 KiB 性能档"
+    ],
+    "aead": [
+      "nonce 状态机有界模糊",
+      "多请求及总预算压力",
+      "冻结的 16→32 KiB 性能档"
+    ],
+    "tls": [
+      "RFC 8448 固定回放",
+      "TLS 记录及证书有界模糊",
+      "最坏证书链及队列压力"
+    ],
+    "common": [
+      "128 MiB 多请求总预算压力",
+      "三平台根取消与期限竞争完整实测",
+      "独立主审绑定最终候选与产物",
+      "具名发布责任人登记与签收"
+    ]
+  },
+  "handoff": "b8-handoff.json",
+  "raw_logs_summary": "logs-summary.md",
+  "documentation_verification": {
+    "docs": {
+      "command": [
+        "bun",
+        "run",
+        "check:docs"
+      ],
+      "exit": 0,
+      "stdout": {
+        "path": "target/b7-7b/gates/docs.stdout.log",
+        "bytes": 38,
+        "sha256": "180356f92b7614b5407933a144d2548c550f051e9a8cfaa506373f6a4f09bc2b"
+      },
+      "stderr": {
+        "path": "target/b7-7b/gates/docs.stderr.log",
+        "bytes": 39,
+        "sha256": "3c0d7a02ef66c8fd45e55269144c131b8c773524f2d1155794924526fe4fcbac"
+      }
+    },
+    "usedocs": {
+      "command": [
+        "bun",
+        "run",
+        "check:usedocs"
+      ],
+      "exit": 0,
+      "stdout": {
+        "path": "target/b7-7b/gates/usedocs.stdout.log",
+        "bytes": 38,
+        "sha256": "180356f92b7614b5407933a144d2548c550f051e9a8cfaa506373f6a4f09bc2b"
+      },
+      "stderr": {
+        "path": "target/b7-7b/gates/usedocs.stderr.log",
+        "bytes": 42,
+        "sha256": "02033b06a17499d938d03b52015dea853d526492a32028e4837999f248f0be68"
+      }
+    },
+    "layout": {
+      "command": [
+        "bun",
+        "run",
+        "check:layout"
+      ],
+      "exit": 0,
+      "stdout": {
+        "path": "target/b7-7b/gates/layout.stdout.log",
+        "bytes": 38,
+        "sha256": "180356f92b7614b5407933a144d2548c550f051e9a8cfaa506373f6a4f09bc2b"
+      },
+      "stderr": {
+        "path": "target/b7-7b/gates/layout.stderr.log",
+        "bytes": 41,
+        "sha256": "b0d71635939588cd258f38802796f4250bc121eb18e6e83ea0f240df5e09af63"
+      }
+    },
+    "coverage": {
+      "command": [
+        "bun",
+        "run",
+        "check:coverage"
+      ],
+      "exit": 0,
+      "stdout": {
+        "path": "target/b7-7b/gates/coverage.stdout.log",
+        "bytes": 209894,
+        "sha256": "1c239be31cf6ee84f02403b49f1fadbbc60f0243dee98a2e6fdb0b8763953496"
+      },
+      "stderr": {
+        "path": "target/b7-7b/gates/coverage.stderr.log",
+        "bytes": 36,
+        "sha256": "38a2b8c294a7b893e480723a43969e5a9140857972e95fe5414b1cc4684afab0"
+      }
+    },
+    "git_diff_check": {
+      "command": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit": 0,
+      "stdout": {
+        "path": "target/b7-7b/gates/git_diff_check.stdout.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "target/b7-7b/gates/git_diff_check.stderr.log",
+        "bytes": 247,
+        "sha256": "8895d88a2a060143139790acee0acdbb295b54a2c12ec6de333955d2dd27ecb4"
+      }
+    }
+  }
+}

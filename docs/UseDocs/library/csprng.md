@@ -17,6 +17,8 @@ related:
 
 掩码 `0x120` 授予取熵与标准输出。随机数据只驻留于 `Secret` 句柄，`size` 返回公开长度。可在同一请求中将匹配长度的句柄交给 HMAC。取熵失败时按 `CSPRNG_ENTROPY_FAILED` 结束敏感操作，勿改用普通随机 API。销毁后同一身份的所有别名均失效。
 
+三平台教程已调用系统熵源，并核对公开长度与错误输出。验收范围是请求内不透明 `Secret` 的取熵、长度和销毁。用户种子、秘密字节导出与可预测回退均在排除范围内。Linux fork 和独立熵等待复验仍待补齐，本页保持 `planned`。 [B7 验收裁定](../../DevDocs/20o-b7-closeout.md#验收裁定)
+
 <!-- b7-source -->
 ```xiao
 import std.csprng as csprng
