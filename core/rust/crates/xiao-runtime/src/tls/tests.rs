@@ -1,8 +1,5 @@
 //! 通过同一字节入口验证冻结契约。夹具仅用于本模块的进程内对端。
 
-/// 补冻结的固定语料、并发账本和最坏工况。
-mod evidence;
-
 use std::cell::Cell;
 use std::io::Read;
 use std::sync::atomic::Ordering;

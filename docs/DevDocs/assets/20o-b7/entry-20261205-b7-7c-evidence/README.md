@@ -11,7 +11,7 @@
 
 ## 未通过/暂挂
 
-- `tls::tests::evidence::{b7_tls_corpus,b7_rfc8448_messages,b7_tls_worst_case,b7_protected_budget}` 标为 `#[ignore]`：证书消息夹具在 65,535 字节体时被 rustls 以 `message buffer full` 拒绝，说明夹具上限假设不成立；需重做消息体上限/重组夹具后再作为 128 MiB 压力与最坏链证据。当前不计入任何通过项。
+- `tls::tests::evidence::{b7_tls_corpus,b7_rfc8448_messages,b7_tls_worst_case,b7_protected_budget}` 暂不编译：证书消息夹具在 65,535 字节体时被 rustls 以 `message buffer full` 拒绝，说明夹具上限假设不成立；需重做消息体上限/重组夹具后再作为 128 MiB 压力与最坏链证据。当前不计入任何通过项。夹具与生成脚本保留在证据目录。
 - RFC 8448 固定回放：已存 client/server 二进制夹具与失败身份检查，但会话 ID/密钥调度无法在公开 API 内复现，尚需可行性结论。
 - 本批未新增 CI 接线；上述 `#[ignore]` 用例由后续批修正后再接入。
 
