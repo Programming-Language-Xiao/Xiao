@@ -24,6 +24,7 @@ on:
       - "tools/gates/b7-*.py"
       - "docs/DevDocs/20o-b7-0-freeze.md"
       - "docs/DevDocs/assets/20o-b7/entry-*-b7-0/**"
+      - "docs/DevDocs/assets/20o-b7/entry-*-b7-7c-evidence/**"
       - "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/**"
       - "docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/**"
       - "docs/DevDocs/assets/20o-b4/entry-20261201-b4-0/tutorials.json"
@@ -1071,6 +1072,40 @@ jobs:
           Set-Content "$bundle/performance.exit" $code
           Get-Content "$bundle/performance.stdout.log", "$bundle/performance.stderr.log"
           exit $code
+
+      - name: Run B7 evidence probes
+        if: ${{ !cancelled() }}
+        env:
+          XIAO_B7_TARGET: ${{ matrix.target }}
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $false
+          $run = "$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+          $bundle = Join-Path $env:RUNNER_TEMP "b7-evidence-$run"
+          New-Item -ItemType Directory -Force -Path $bundle | Out-Null
+          python -B -X utf8 tools/gates/b7-evidence.py --target $env:XIAO_B7_TARGET --output-dir "$bundle" 1> "$bundle/evidence.stdout.log" 2> "$bundle/evidence.stderr.log"
+          $code = $LASTEXITCODE
+          Set-Content "$bundle/evidence.exit" $code
+          Get-Content "$bundle/evidence.stdout.log", "$bundle/evidence.stderr.log"
+          if ($code -ne 0) { exit $code }
+
+      - name: Pack B7 evidence
+        if: ${{ !cancelled() }}
+        run: |
+          $name = "b7-evidence-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+          Push-Location $env:RUNNER_TEMP
+          try {
+            python -m tarfile -c "$name.tar.gz" $name
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          } finally { Pop-Location }
+
+      - name: Upload B7 evidence
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: b7-evidence-${{ matrix.name }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/b7-evidence-${{ github.run_id }}-${{ github.run_attempt }}.tar.gz
+          if-no-files-found: error
+          compression-level: 0
 
       - name: Pack B6D evidence
         if: ${{ !cancelled() }}
