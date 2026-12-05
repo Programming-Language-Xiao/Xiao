@@ -24,7 +24,11 @@ BUDGET = json.loads((REPO / FREEZE).read_bytes())["performance"]
 MODULES = tutorials.MODULES
 # 星崽 2026-12-06 批准的冻结修订 2：16→32 KiB 在 CI 上跨 runner 方差 3.0–4.6，
 # 被 per-call 分配/缓存/宿主负载主导；所有密码模块只判 32→64，原生 ≤3.5、VM ≤3。
-SCALES = {name: (32, 64) for name in MODULES} | {"tls": (4, 8, 16)}
+SCALES = {name: (16, 32, 64) for name in MODULES} | {"tls": (4, 8, 16)}
+# 16 KiB 仅记录；线性判据只取下列相邻对。
+JUDGED_PAIRS = {name: ((32, 64),) for name in MODULES} | {
+    "tls": ((4, 8), (8, 16)),
+}
 DOUBLING_MAX = {"vm": 3.0, "native-o0": 3.5, "native-o3": 3.5}
 BACKENDS = {
     "vm": BUDGET["vm_batch_seconds_max"],
@@ -296,10 +300,10 @@ def run(args, root):
                     if all("ns_per_timed_call" in item for item in samples) else None,
                 }
                 print(f"{module}/{kib}KiB/{backend}: {group['sizes'][kib]['status']}", flush=True)
-        for group in module_report.values():
+        for backend, group in module_report.items():
             sizes = group["sizes"]
             ratios = {}
-            for small, large in zip(SCALES[module], SCALES[module][1:]):
+            for small, large in JUDGED_PAIRS[module]:
                 denominator, numerator = (sizes[k].get("median_ns_per_iteration") for k in (small, large))
                 ratio = numerator / denominator if numerator and denominator else None
                 ratios[f"{small}->{large}"] = {
