@@ -24,7 +24,7 @@ def main():
     parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
     root = args.output_dir.resolve()
-    root.mkdir(parents=True)
+    root.mkdir(parents=True, exist_ok=True)
     cargo = ["cargo", "test", "--locked", "--manifest-path", "core/rust/Cargo.toml",
              "-p", "xiao-runtime"]
     entries = [run("tls-evidence",
