@@ -280,8 +280,8 @@ pub(crate) fn seal_in<C>(
             control.node()?;
         }
     }
-    validate_bytes(plaintext, &mut control)?;
-    validate_bytes(ad, &mut control)?;
+    let plaintext = validate_bytes(plaintext, &mut control)?;
+    let ad = validate_bytes(ad, &mut control)?;
 
     match &key.nonces {
         NonceState::Auto(next) => {
@@ -357,14 +357,14 @@ pub(crate) fn open_in<C>(
     if frame.len() > MAX_FRAME_BYTES || ad.len() > MAX_AD_BYTES {
         return Err(limit_error().into());
     }
-    validate_bytes(frame, &mut control)?;
-    validate_bytes(ad, &mut control)?;
-    let payload_len = frame
-        .len()
+    let frame = validate_bytes(frame, &mut control)?;
+    let ad = validate_bytes(ad, &mut control)?;
+    let frame_len = frame.len();
+    let payload_len = frame_len
         .checked_sub(FRAME_OVERHEAD)
         .ok_or_else(auth_error)?;
     let usage = key.opening.checked_next(payload_len, ad.len())?;
-    let mut buffers = Buffers::allocate(frame.len(), ad.len(), payload_len, &mut control)?;
+    let mut buffers = Buffers::allocate(frame_len, ad.len(), payload_len, &mut control)?;
     prepare()?;
     let scratch = &mut buffers.scratch;
     scratch.extend_from_values(frame, &mut control)?;
@@ -372,7 +372,7 @@ pub(crate) fn open_in<C>(
 
     control.host(|| {
         key.opening = usage;
-        let (frame, ad) = scratch.as_mut_slice().split_at_mut(frame.len());
+        let (frame, ad) = scratch.as_mut_slice().split_at_mut(frame_len);
         let (nonce, body) = frame.split_at_mut(NONCE_BYTES);
         let plaintext_len = run_backend(|| {
             let nonce = Nonce::try_assume_unique_for_key(nonce).map_err(|_| internal_error())?;
@@ -445,10 +445,12 @@ impl Buffers {
         range: Range<usize>,
         control: &mut Control<'_, C>,
     ) -> Result<Vec<RuntimeValue>, C> {
-        for &byte in &self.scratch.as_slice()[range] {
-            self.output.0.push(RuntimeValue::Int(i64::from(byte)));
-            control.node()?;
-        }
+        control.node_chunks(&self.scratch.as_slice()[range], |chunk| {
+            self.output
+                .0
+                .extend(chunk.iter().map(|&byte| RuntimeValue::Int(i64::from(byte))));
+            Ok(())
+        })?;
         control.check()?;
         Ok(std::mem::take(&mut self.output.0))
     }

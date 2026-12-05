@@ -4,9 +4,7 @@ use std::panic::{UnwindSafe, catch_unwind};
 
 use ring::hmac::{self as ring_hmac, Algorithm, Tag};
 
-use crate::crypto::{
-    MAX_INPUT_BYTES, Reservation, SensitiveBytes, copy_bytes, reserve, validate_bytes,
-};
+use crate::crypto::{MAX_INPUT_BYTES, Reservation, SensitiveBytes, reserve, validate_bytes};
 use crate::operation_control::{CheckpointResult, Control, Result};
 use crate::{RuntimeError, RuntimeErrorKind, RuntimeResult, RuntimeValue};
 
@@ -23,7 +21,7 @@ pub(crate) fn sign<C>(
 ) -> Result<Vec<RuntimeValue>, C> {
     let mut control = Control::begin(&mut checkpoint)?;
     let (algorithm, tag_len) = validate_lengths(algorithm, key, data)?;
-    validate_bytes(data, &mut control)?;
+    let data = validate_bytes(data, &mut control)?;
 
     let (_reservation, mut input, mut output) = buffers(data.len(), tag_len, &mut control)?;
     input.extend_from_values(data, &mut control)?;
@@ -69,12 +67,12 @@ fn verify_with_backend<C>(
         )
         .into());
     }
-    validate_bytes(data, &mut control)?;
-    validate_bytes(tag, &mut control)?;
+    let data = validate_bytes(data, &mut control)?;
+    let tag = validate_bytes(tag, &mut control)?;
 
     let (_reservation, mut input, mut received) = buffers(data.len(), tag_len, &mut control)?;
     input.extend_from_values(data, &mut control)?;
-    copy_bytes(tag, &mut received, &mut control)?;
+    tag.copy_to(&mut received, &mut control)?;
     let computed = call_backend(&mut control, || compute(algorithm, key, input.as_slice()))?;
     let computed = computed.as_ref();
     if computed.len() != tag_len || received.len() != tag_len {

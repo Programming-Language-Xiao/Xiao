@@ -104,9 +104,30 @@ impl<'a, C> Control<'a, C> {
 
     /// 累计一个已访问的节点，在达到节点间隔时执行安全点。
     pub(crate) fn node(&mut self) -> Result<(), C> {
-        self.nodes += 1;
+        self.add_nodes(1)
+    }
+
+    /// 累计已处理的节点，调用方保证这一批没有跨过下一个安全点。
+    fn add_nodes(&mut self, count: usize) -> Result<(), C> {
+        self.nodes += count;
         if self.nodes == CHECKPOINT_NODES {
             self.check()?;
+        }
+        Ok(())
+    }
+
+    /// 按当前节点计数切片，前一段写完才检查中断。
+    pub(crate) fn node_chunks<T>(
+        &mut self,
+        mut values: &[T],
+        mut visit: impl FnMut(&[T]) -> crate::RuntimeResult<()>,
+    ) -> Result<(), C> {
+        while !values.is_empty() {
+            let count = values.len().min(CHECKPOINT_NODES - self.nodes);
+            let (chunk, rest) = values.split_at(count);
+            visit(chunk)?;
+            self.add_nodes(count)?;
+            values = rest;
         }
         Ok(())
     }

@@ -92,11 +92,10 @@ impl SensitiveBytes {
     /// 逐项追加输入，复制中断时仍持有已经写入的前缀。
     pub(crate) fn extend_from_values<C>(
         &mut self,
-        values: &[RuntimeValue],
+        values: ValidatedBytes<'_>,
         control: &mut Control<'_, C>,
     ) -> Result<(), C> {
-        debug_assert!(values.len() <= self.0.capacity() - self.0.len());
-        copy_bytes(values, &mut self.0, control)
+        values.copy_to(&mut self.0, control)
     }
 }
 
@@ -109,29 +108,46 @@ impl Drop for SensitiveBytes {
     }
 }
 
-/// 按索引检查元素类型和值域，每 1,024 项检查运行控制。
-pub(crate) fn validate_bytes<C>(
-    values: &[RuntimeValue],
-    control: &mut Control<'_, C>,
-) -> Result<(), C> {
-    for value in values {
-        byte_value(value)?;
-        control.node()?;
+/// 已完成类型和值域校验的不可变借读切片。
+pub(crate) struct ValidatedBytes<'a>(&'a [RuntimeValue]);
+
+impl ValidatedBytes<'_> {
+    /// 返回原始输入的字节数。
+    pub(crate) fn len(&self) -> usize {
+        self.0.len()
     }
-    Ok(())
+
+    /// 复制到预分配缓冲，保留每个检查点前已写入的前缀。
+    pub(crate) fn copy_to<C>(
+        self,
+        buffer: &mut Vec<u8>,
+        control: &mut Control<'_, C>,
+    ) -> Result<(), C> {
+        debug_assert!(self.len() <= buffer.capacity() - buffer.len());
+        control.node_chunks(self.0, |chunk| {
+            buffer.extend(chunk.iter().map(|value| {
+                let RuntimeValue::Int(value) = value else {
+                    unreachable!("已校验的字节切片只含 int");
+                };
+                *value as u8
+            }));
+            Ok(())
+        })
+    }
 }
 
-/// 将已校验的整数槽复制到预分配的紧凑字节缓冲。
-pub(crate) fn copy_bytes<C>(
-    values: &[RuntimeValue],
-    buffer: &mut Vec<u8>,
+/// 按索引检查元素类型和值域，每 1,024 项检查运行控制。
+pub(crate) fn validate_bytes<'a, C>(
+    values: &'a [RuntimeValue],
     control: &mut Control<'_, C>,
-) -> Result<(), C> {
-    for value in values {
-        buffer.push(byte_value(value)?);
-        control.node()?;
-    }
-    Ok(())
+) -> Result<ValidatedBytes<'a>, C> {
+    control.node_chunks(values, |chunk| {
+        for value in chunk {
+            byte_value(value)?;
+        }
+        Ok(())
+    })?;
+    Ok(ValidatedBytes(values))
 }
 
 /// 逐项区分错误的 Runtime 类型和越界整数。

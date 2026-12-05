@@ -15,6 +15,8 @@
 Windows 首轮教程退出 0。性能首测和最终版复验均退出 0，后者补全每调用计时和采样器身份。Linux 首轮非登录 Bash 缺 Cargo 路径，构建前退出 127，补路径后教程与性能均退出 0。macOS ARM64 本机无可用宿主。actionlint 1.7.11、`git diff --check`、采样器 rustfmt、路径对账、冻结范围核对和 B3/B6 性能协议自检均退出 0。 [Windows 教程](logs/windows-tutorials.zip) · [Windows 首次性能](logs/windows-performance-first.zip) · [Linux 首轮](logs/linux-wsl-first/runtime.stderr.log) · [Linux 教程](logs/linux-wsl-tutorials.zip) · [本地检查](logs/pr/actionlint-version.log)
 
 ## 性能与 RSS
+> **后续修订**：B7-7C-PERF 已恢复冻结的 16→32→64 KiB 三档与 HMAC 签+验计时，并以热路径修正通过；本页的 32→64/只计签名为当时过程证据，最终口径见 [B7-7C 回执](../entry-20261205-b7-7c-perf/README.md)。
+
 
 > **RSS 单项接受（2026-12-05）**：macOS ARM64 上 aead 64 KiB 原生样本的 RSS 增量 54–75 MiB，超过冻结 64 MiB；VM 为 23–44 MiB，实际工作集约 6 MiB，超量来自分配器对已释放 2 MiB 输出块的高水位保留。星崽与中枢书面接受该单项余量，门禁判据限定为 `aarch64-apple-darwin + aead + 64 KiB` 的 64 MiB + 16 MiB，其它目标、模块和规模不变；原始样本与预算字段保留在 `performance.json`。
 

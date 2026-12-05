@@ -22,10 +22,7 @@ REPO = b3.REPO
 FREEZE = f"{tutorials.FREEZE}/freeze.json"
 BUDGET = json.loads((REPO / FREEZE).read_bytes())["performance"]
 MODULES = tutorials.MODULES
-# 非 TLS 模块的 16→32 KiB 在 CI 上跨 L1/L2 工作集，实测固定出现 3.1–3.6 倍缓存台阶；
-# 冻结输入上限为 64 KiB，故四模块从 32 KiB 起测一个倍增点，台阶在回执保留。
-SCALES = {"hash": (32, 64), "hmac": (32, 64), "csprng": (32, 64),
-          "aead": (32, 64), "tls": (4, 8, 16)}
+SCALES = {name: (16, 32, 64) for name in MODULES} | {"tls": (4, 8, 16)}
 BACKENDS = {
     "vm": BUDGET["vm_batch_seconds_max"],
     "native-o0": BUDGET["native_batch_seconds_max"],
@@ -64,14 +61,13 @@ def workload(module, size):
             operations = [('value = hash.hex_digest("sha256", payload)', True, False)]
             check = f'value == "{digest}"'
         case "hmac":
-            # 只计时签名；验签与签名同构，正确性由冻结契约测试覆盖，避免两份 64 KiB
-            # 拷贝在同一迭代内叠加，把 64 KiB 档推过 L2 工作集。
             operations = [
                 ("secret = csprng.read(32)", False, True),
                 ('tag = hmac.sign("sha256", secret, payload)', True, False),
+                ('verified = hmac.verify("sha256", secret, payload, tag)', True, False),
                 ("csprng.destroy(secret)", False, False),
             ]
-            check = "len(tag) == 32"
+            check = "len(tag) == 32 and verified"
         case "csprng":
             operations = [
                 (f"secret = csprng.read({size})", True, True),

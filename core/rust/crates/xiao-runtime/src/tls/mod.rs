@@ -17,7 +17,7 @@ use rustls::{ClientConnection, IoState};
 use xiao_intrinsics::Capability;
 use zeroize::Zeroize;
 
-use crate::crypto::{Reservation, copy_bytes, reserve, validate_bytes};
+use crate::crypto::{Reservation, ValidatedBytes, reserve, validate_bytes};
 use crate::csprng::{Slot, reserve_entropy};
 use crate::operation_control::{CheckpointResult, Control, Failure, Result};
 use crate::resources::require_capability;
@@ -546,7 +546,7 @@ pub(crate) fn feed_in<C>(
     session.controlled(checkpoint, |session, control| {
         let phase = session.phase()?;
         validate_length(wire.len(), 0)?;
-        validate_bytes(wire, control)?;
+        let validated_wire = validate_bytes(wire, control)?;
         session.check(control)?;
         if phase.terminal() || (!wire.is_empty() && session.live_mut().peer_closed) {
             return Err(state_error().into());
@@ -578,7 +578,7 @@ pub(crate) fn feed_in<C>(
         {
             return Err(backpressure_error().into());
         }
-        let (scratch, _temporary) = stage_input(wire, control)?;
+        let (scratch, _temporary) = stage_input(validated_wire, control)?;
         prepare()?;
         session.check(control)?;
         session.inbound.add(wire.len(), false);
@@ -614,7 +614,7 @@ pub(crate) fn write<C>(
     session.controlled(checkpoint, |session, control| {
         let phase = session.phase()?;
         validate_length(data.len(), 1)?;
-        validate_bytes(data, control)?;
+        let validated_data = validate_bytes(data, control)?;
         session.check(control)?;
         if phase != Phase::Open {
             return Err(state_error().into());
@@ -626,7 +626,7 @@ pub(crate) fn write<C>(
         if wire_bytes > session.live_mut().ciphertext.room() {
             return Err(backpressure_error().into());
         }
-        let (scratch, _temporary) = stage_input(data, control)?;
+        let (scratch, _temporary) = stage_input(validated_data, control)?;
         session.update(control, |session| {
             let sent = session.outbound.wire;
             let count = session
@@ -864,12 +864,12 @@ impl Drop for Scratch {
 
 /// 在引擎更新前完成保护预算、预分配与受控复制。
 fn stage_input<C>(
-    values: &[RuntimeValue],
+    values: ValidatedBytes<'_>,
     control: &mut Control<'_, C>,
 ) -> Result<(Scratch, Reservation), C> {
     let protected = temporary(values.len())?;
     let mut scratch = Scratch(reserve(values.len(), "无法分配 TLS 片段暂存区")?);
-    copy_bytes(values, &mut scratch.0, control)?;
+    values.copy_to(&mut scratch.0, control)?;
     Ok((scratch, protected))
 }
 

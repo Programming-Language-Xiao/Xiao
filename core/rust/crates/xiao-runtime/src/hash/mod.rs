@@ -58,7 +58,7 @@ fn execute<T, R, C>(
     if data.len() > MAX_INPUT_BYTES {
         return Err(limit_error().into());
     }
-    validate_bytes(data, &mut control)?;
+    let data = validate_bytes(data, &mut control)?;
 
     let output_slots = digest_len * output_slots_per_byte;
     let requested = output_slots
