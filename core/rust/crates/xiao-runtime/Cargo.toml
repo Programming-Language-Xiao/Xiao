@@ -20,6 +20,7 @@ harness = false
 
 [features]
 test-failpoints = []
+b7-evidence = []
 
 [dependencies]
 adler2 = { version = "=2.0.1", default-features = false, features = ["std"] }

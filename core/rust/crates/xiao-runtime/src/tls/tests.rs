@@ -1,6 +1,9 @@
 //! 通过同一字节入口验证冻结契约。夹具仅用于本模块的进程内对端。
 
 use std::cell::Cell;
+
+#[cfg(feature = "b7-evidence")]
+mod evidence;
 use std::io::Read;
 use std::sync::atomic::Ordering;
 use std::time::Duration;

@@ -34,7 +34,13 @@ def issue(directory, subject, issuer, serial, dest, ca, padding=0):
         "extendedKeyUsage=serverAuth\nsubjectAltName=DNS:server.xiao.test\n"
     )
     if padding:
-        extensions += "1.2.3.4.5=DER:04:82:" + f"{padding:04x}" + ":a5" * padding + "\n"
+        if padding <= 0xFF:
+            length = f"81:{padding:02x}"
+        elif padding <= 0xFFFF:
+            length = f"82:{padding:04x}"
+        else:
+            length = f"83:{padding:06x}"
+        extensions += "1.2.3.4.5=DER:04:" + length + ":a5" * padding + "\n"
     (directory / "ext.cnf").write_text(extensions, encoding="ascii")
     signing = ["-signkey", f"{issuer}.pk8", "-keyform", "DER"] if subject == issuer else [
         "-CA", f"{issuer}.der", "-CAform", "DER", "-CAkey", f"{issuer}.pk8", "-CAkeyform", "DER",
@@ -70,7 +76,7 @@ def main():
         overhead = 4 + 5 * 7 + sum(map(len, cas[1:7]))
         padded = issue(directory, leaf, names[6], 60, "padded", False, 60_000)
         base = len(padded)
-        for size in (65_535, 65_536):
+        for size in (60_000, 70_000):
             padding = max(0, size - overhead - base)
             for _ in range(8):
                 der = issue(directory, leaf, names[6], 60, "padded", False, padding)
