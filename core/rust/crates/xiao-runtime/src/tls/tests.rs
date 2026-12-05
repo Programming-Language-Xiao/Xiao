@@ -1,5 +1,8 @@
 //! 通过同一字节入口验证冻结契约。夹具仅用于本模块的进程内对端。
 
+/// 补冻结的固定语料、并发账本和最坏工况。
+mod evidence;
+
 use std::cell::Cell;
 use std::io::Read;
 use std::sync::atomic::Ordering;
@@ -163,6 +166,17 @@ fn roots() -> RootCertStore {
 
 /// 以测试根启动使用产品配置的客户端。
 fn fixture(name: &str, alpn: &[u8], clock: Arc<TimeContext>, timeout: i64) -> TlsSession {
+    fixture_with_roots(name, alpn, clock, timeout, roots())
+}
+
+/// 使用指定测试根，沿冻结验证路径启动客户端。
+fn fixture_with_roots(
+    name: &str,
+    alpn: &[u8],
+    clock: Arc<TimeContext>,
+    timeout: i64,
+    roots: RootCertStore,
+) -> TlsSession {
     client_inner(
         &text(name),
         &text(std::str::from_utf8(alpn).unwrap()),
@@ -171,7 +185,7 @@ fn fixture(name: &str, alpn: &[u8], clock: Arc<TimeContext>, timeout: i64) -> Tl
         BOTH,
         ready,
         || Ok(()),
-        Some(roots()),
+        Some(roots),
     )
     .unwrap()
 }
@@ -192,14 +206,25 @@ fn peer(alpn: &[u8], tls12: bool, retry_group: bool, chain_len: usize) -> Server
     }
     let mut chain = vec![CertificateDer::from(CERT)];
     chain.extend(std::iter::repeat_n(CertificateDer::from(ROOT), chain_len));
+    peer_with_chain(alpn, provider, version, chain, KEY)
+}
+
+/// 用内存对端发送指定证书链，不改变客户端的验证配置。
+fn peer_with_chain(
+    alpn: &[u8],
+    provider: rustls::crypto::CryptoProvider,
+    version: &'static rustls::SupportedProtocolVersion,
+    chain: Vec<CertificateDer<'static>>,
+    key: &[u8],
+) -> ServerConnection {
     let mut config = ServerConfig::builder_with_provider(Arc::new(provider))
         .with_protocol_versions(&[version])
         .unwrap_or_else(|_| panic!("测试对端协议配置失败"))
         .with_no_client_auth()
-        .with_single_cert(chain, PrivatePkcs8KeyDer::from(KEY).into())
+        .with_single_cert(chain, PrivatePkcs8KeyDer::from(key.to_vec()).into())
         .unwrap_or_else(|_| panic!("测试对端身份加载失败"));
     config.send_tls13_tickets = 0;
-    config.send_half_rtt_data = !tls12;
+    config.send_half_rtt_data = version.version == ProtocolVersion::TLSv1_3;
     if !alpn.is_empty() {
         config.alpn_protocols = vec![alpn.to_vec()];
     }
@@ -257,10 +282,9 @@ fn read_bytes(session: &mut TlsSession, max: usize) -> Vec<u8> {
 /// 按给定分片粒度将对端字节交给客户端入口。
 fn send_bytes(session: &mut TlsSession, wire: &[u8], chunk: usize) {
     for part in wire.chunks(chunk) {
-        assert!(
-            feed(session, &values(part), BOTH, ready).is_ok(),
-            "测试对端记录未被接纳"
-        );
+        if let Err(error) = feed(session, &values(part), BOTH, ready) {
+            panic!("测试对端记录未被接纳: {error:?}");
+        }
     }
 }
 

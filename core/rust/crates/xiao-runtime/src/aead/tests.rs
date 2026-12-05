@@ -63,6 +63,91 @@ fn frozen_contract() {
     assert_released();
 }
 
+/// 用固定语料检查调用方 nonce 跳变、自动计数耗尽和拒绝后的状态。
+#[test]
+fn b7_aead_corpus() {
+    use crate::crypto::tests::Corpus;
+    const SEED: u64 = 0x7c0e_ae4d_116d_0001;
+    const CASES: usize = 24;
+    let _guard = BUDGET_TEST_LOCK.lock().unwrap();
+    let mut corpus = Corpus::new(SEED);
+    for case in 0..CASES {
+        let mut caller = fixture("caller");
+        let mut nonce = corpus.bytes(NONCE_BYTES);
+        nonce[NONCE_BYTES - 1] = 0x40;
+        let data_len = 1 + corpus.below(512);
+        let data = runtime_bytes(&corpus.bytes(data_len));
+        let ad_len = [0, 1, MAX_AD_BYTES - 1, MAX_AD_BYTES, MAX_AD_BYTES + 1][case % 5];
+        let ad = runtime_bytes(&corpus.bytes(ad_len));
+        let mut slots = runtime_bytes(&nonce);
+        for wrong in [
+            &slots[..NONCE_BYTES - 1],
+            &[slots.as_slice(), &[RuntimeValue::Int(0)]].concat(),
+        ] {
+            assert_error(
+                seal_with_nonce(&mut caller, wrong, &data, &[], ready),
+                "AEAD_NONCE_LENGTH",
+                RuntimeErrorKind::Other,
+            );
+        }
+        if ad_len > MAX_AD_BYTES {
+            assert_error(
+                seal_with_nonce(&mut caller, &slots, &data, &ad, ready),
+                "CRYPTO_LIMIT_EXCEEDED",
+                RuntimeErrorKind::Resource,
+            );
+        }
+        let ad = &ad[..ad_len.min(MAX_AD_BYTES)];
+        let first = seal_with_nonce(&mut caller, &slots, &data, ad, ready).unwrap();
+        let delta = 1 + corpus.below(0x80) as i64;
+        slots[NONCE_BYTES - 1] = RuntimeValue::Int(0x40 + delta);
+        let second = seal_with_nonce(&mut caller, &slots, &data, ad, ready).unwrap();
+        assert_eq!(second[..NONCE_BYTES], slots);
+        for invalid in [&slots[..], &first[..NONCE_BYTES]] {
+            assert_error(
+                seal_with_nonce(&mut caller, invalid, &data, ad, ready),
+                "AEAD_NONCE_ORDER",
+                RuntimeErrorKind::Other,
+            );
+        }
+        assert_eq!(open(&mut caller, &first, ad, ready).unwrap(), data);
+        assert_eq!(open(&mut caller, &second, ad, ready).unwrap(), data);
+        let cut = FRAME_OVERHEAD + corpus.below(data_len);
+        assert_auth_failure(&mut caller, &second[..cut], ad);
+        let mut tampered = second;
+        let index = match case % 3 {
+            0 => corpus.below(NONCE_BYTES),
+            1 => NONCE_BYTES + corpus.below(data_len),
+            _ => NONCE_BYTES + data_len + corpus.below(TAG_BYTES),
+        };
+        flip(&mut tampered[index]);
+        assert_auth_failure(&mut caller, &tampered, ad);
+
+        let mut auto = fixture("auto");
+        let steps = corpus.below(4) as u32;
+        let start = u32::MAX - steps;
+        auto.live_mut().unwrap().nonces = NonceState::Auto(u64::from(start));
+        for counter in start..=u32::MAX {
+            let frame = seal(&mut auto, &data, ad, ready).unwrap();
+            assert_eq!(
+                frame[PREFIX_BYTES..NONCE_BYTES],
+                runtime_bytes(&counter.to_be_bytes())
+            );
+            assert_eq!(open(&mut auto, &frame, ad, ready).unwrap(), data);
+        }
+        assert_error(
+            seal(&mut auto, &data, ad, ready),
+            "AEAD_KEY_LIMIT",
+            RuntimeErrorKind::Resource,
+        );
+        assert!(
+            matches!(auto.live_mut().unwrap().nonces, NonceState::Auto(next) if next == 1 << 32)
+        );
+    }
+    assert_released();
+    corpus.report("aead", CASES);
+}
+
 /// 模拟始终允许继续执行的运行检查点。
 fn ready() -> CheckpointResult<&'static str> {
     Ok(())
