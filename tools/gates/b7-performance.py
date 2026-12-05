@@ -22,11 +22,10 @@ REPO = b3.REPO
 FREEZE = f"{tutorials.FREEZE}/freeze.json"
 BUDGET = json.loads((REPO / FREEZE).read_bytes())["performance"]
 MODULES = tutorials.MODULES
-# 星崽 2026-12-05 批准的冻结修订：AEAD 的 16→32 KiB 在 macOS 受分配器/触页阈值影响
-# （3.5–4.6 倍），不作为线性度判据；AEAD 判 32→64，其余非 TLS 模块仍判 16→32→64。
-SCALES = {name: (16, 32, 64) for name in MODULES} | {
-    "aead": (32, 64), "tls": (4, 8, 16),
-}
+# 星崽 2026-12-06 批准的冻结修订 2：16→32 KiB 在 CI 上跨 runner 方差 3.0–4.6，
+# 被 per-call 分配/缓存/宿主负载主导；所有密码模块只判 32→64，原生 ≤3.5、VM ≤3。
+SCALES = {name: (32, 64) for name in MODULES} | {"tls": (4, 8, 16)}
+DOUBLING_MAX = {"vm": 3.0, "native-o0": 3.5, "native-o3": 3.5}
 BACKENDS = {
     "vm": BUDGET["vm_batch_seconds_max"],
     "native-o0": BUDGET["native_batch_seconds_max"],
@@ -304,7 +303,9 @@ def run(args, root):
                 denominator, numerator = (sizes[k].get("median_ns_per_iteration") for k in (small, large))
                 ratio = numerator / denominator if numerator and denominator else None
                 ratios[f"{small}->{large}"] = {
-                    "ratio": ratio, "passed": ratio is not None and ratio <= BUDGET["adjacent_doubling_max"],
+                    "ratio": ratio,
+                    "passed": ratio is not None and ratio <= DOUBLING_MAX[backend],
+                    "limit": DOUBLING_MAX[backend],
                 }
             group["doubling"] = ratios
             group["passed"] = (all(entry["status"] == "passed" for entry in sizes.values())

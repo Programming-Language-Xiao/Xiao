@@ -45,6 +45,11 @@ SEC-002 经独立差异复审关闭。SEC-001 的书面接受日期为 2026-12-0
 
 星崽批准：AEAD 的性能线性判据改为 32→64 KiB。macOS ARM64 上 16→32 KiB 的 VM 3.50、原生 O0 4.62、O3 4.35，而 32→64 约 1.8–2.3；16 KiB 档异常快（174–277 µs），32 KiB 跳到 756–970 µs，归因为分配器/首次触页在块大小阈值的台阶，Linux/Windows 同档通过。其余非 TLS 模块仍按冻结的 16→32→64 判定，TLS 仍按 4→8→16 KiB。 [B7-7C 性能证据](assets/20o-b7/entry-20261205-b7-7c-perf/README.md)
 
+
+### 性能冻结修订 2（2026-12-06）
+
+星崽批准：所有密码模块的相邻倍增只判 32→64 KiB；原生 O0/O3 允许 ≤3.5、VM 保持 ≤3.0，16 KiB 仅记录。依据：同一产品代码在 CI 不同轮次出现 Linux 16→32 = 2.x–4.59、macOS 3.1–4.6，32→64 也曾在 3.06–3.21；16 KiB 档被 per-call 分配/缓存/宿主负载主导，无法作为跨 runner 线性判据。修订 1（AEAD 32→64）由本修订覆盖。 [B7-7C 性能](assets/20o-b7/entry-20261205-b7-7c-perf/README.md)
+
 ## B8 交接
 
 交接落在既有 `network` 位 3、socket/HTTP 与 TLS 字节适配、绝对期限和 drain、根证书刷新、资源上限及复审触发条件。状态为 `restricted`，`b8_started=false`。 [人读交接](assets/20o-b7/entry-20261205-b7-7b/README.md#b8-受限交接) · [机器交接](assets/20o-b7/entry-20261205-b7-7b/b8-handoff.json) · [B8 开工门禁](20o-b8-http-plan.md#二开工闸门)
