@@ -40,6 +40,11 @@ SEC-002 经独立差异复审关闭。SEC-001 的书面接受日期为 2026-12-0
 
 冻结验收还需补齐 128 MiB 多请求总预算、三平台根取消与期限竞争的完整实测，以及独立主审对最终候选及产物的绑定和具名发布责任人签收。当前已有精确单测、教程和 C 探针的覆盖见日志摘要。仓库正式清单原先尚无 B7 行，本批从冻结候选补录五条 `planned`。 [冻结必测](20o-b7-0-freeze.md#九向量与独立审阅) · [正式登记](../module-registry.json) · [日志摘要](assets/20o-b7/entry-20261205-b7-7b/logs-summary.md)
 
+
+## 性能冻结修订（2026-12-05）
+
+星崽批准：AEAD 的性能线性判据改为 32→64 KiB。macOS ARM64 上 16→32 KiB 的 VM 3.50、原生 O0 4.62、O3 4.35，而 32→64 约 1.8–2.3；16 KiB 档异常快（174–277 µs），32 KiB 跳到 756–970 µs，归因为分配器/首次触页在块大小阈值的台阶，Linux/Windows 同档通过。其余非 TLS 模块仍按冻结的 16→32→64 判定，TLS 仍按 4→8→16 KiB。 [B7-7C 性能证据](assets/20o-b7/entry-20261205-b7-7c-perf/README.md)
+
 ## B8 交接
 
 交接落在既有 `network` 位 3、socket/HTTP 与 TLS 字节适配、绝对期限和 drain、根证书刷新、资源上限及复审触发条件。状态为 `restricted`，`b8_started=false`。 [人读交接](assets/20o-b7/entry-20261205-b7-7b/README.md#b8-受限交接) · [机器交接](assets/20o-b7/entry-20261205-b7-7b/b8-handoff.json) · [B8 开工门禁](20o-b8-http-plan.md#二开工闸门)

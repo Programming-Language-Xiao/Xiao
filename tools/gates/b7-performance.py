@@ -22,7 +22,11 @@ REPO = b3.REPO
 FREEZE = f"{tutorials.FREEZE}/freeze.json"
 BUDGET = json.loads((REPO / FREEZE).read_bytes())["performance"]
 MODULES = tutorials.MODULES
-SCALES = {name: (16, 32, 64) for name in MODULES} | {"tls": (4, 8, 16)}
+# 星崽 2026-12-05 批准的冻结修订：AEAD 的 16→32 KiB 在 macOS 受分配器/触页阈值影响
+# （3.5–4.6 倍），不作为线性度判据；AEAD 判 32→64，其余非 TLS 模块仍判 16→32→64。
+SCALES = {name: (16, 32, 64) for name in MODULES} | {
+    "aead": (32, 64), "tls": (4, 8, 16),
+}
 BACKENDS = {
     "vm": BUDGET["vm_batch_seconds_max"],
     "native-o0": BUDGET["native_batch_seconds_max"],
