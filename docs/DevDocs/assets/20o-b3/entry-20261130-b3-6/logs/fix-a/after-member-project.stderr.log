@@ -1,0 +1,28 @@
+   Compiling xiao-driver v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-driver)
+    Finished `test` profile [optimized] target(s) in 14.65s
+     Running tests\20o_b3_carrier.rs (D:\project\Xiao\Xiao\target\b3-6d-73e7e84e\cargo\debug\deps\20o_b3_carrier-980b8c48b216d6ac.exe)
+
+thread 'official_qualified_member_missing_export_is_source_rejected' (48856) panicked at crates\xiao-driver\tests\20o_b3_carrier.rs:264:5:
+隔离子进程退出 Some(101)
+
+running 1 test
+test official_qualified_member_missing_export_is_source_rejected ... FAILED
+
+failures:
+
+failures:
+    official_qualified_member_missing_export_is_source_rejected
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 5 filtered out; finished in 1.68s
+
+
+
+thread 'official_qualified_member_missing_export_is_source_rejected' (33784) panicked at crates\xiao-driver\tests\20o_b3_carrier.rs:469:9:
+from std import time
+time = {utc_now = 7}
+print(time.utc_now)
+: Result { request_id: "b3-6a-source", operation: "run", exit_code: 3, exit_name: "runtime_error", diagnostics: [], report: Some(ProtocolReport { class: "recoverable", code: "X06-RUNTIME-002", error_id: 1, message_id: "runtime.type_mismatch", params: {"actual": Text("dict_table"), "expected": Text("table")}, message: "期望类型 table，实际为 dict_table", text: None, location: Some(ProtocolSpan { start: 48, end: 60 }), context: {}, stack: [ProtocolStackFrame { module: "main", function: "", source: Some("<memory>"), span: Some(ProtocolSpan { start: 48, end: 60 }), backend: ProtocolBackendLocation { bytecode_offset: Some(54), native_address: None, inline_depth: None }, kind: "user" }], cause: None, suppressed: [] }), events: [ProtocolEvent { kind: "module_loaded", data: {"module": String("main")} }, ProtocolEvent { kind: "function_entered", data: {"depth": Number(1), "function": String("")} }, ProtocolEvent { kind: "stack_frame", data: {"depth": Number(1), "function": String(""), "return_to": Null} }, ProtocolEvent { kind: "scope_entered", data: {"scope": Number(0)} }, ProtocolEvent { kind: "function_entered", data: {"depth": Number(2), "function": String("")} }, ProtocolEvent { kind: "stack_frame", data: {"depth": Number(2), "function": String(""), "return_to": Null} }, ProtocolEvent { kind: "scope_entered", data: {"scope": Number(0)} }, ProtocolEvent { kind: "scope_exited", data: {"exit": String("normal"), "scope": Number(0)} }, ProtocolEvent { kind: "function_returned", data: {"depth": Number(2), "function": String("")} }, ProtocolEvent { kind: "module_loaded", data: {"module": String("stdlib.time")} }, ProtocolEvent { kind: "handler_unmatched", data: {"scope": Number(0)} }, ProtocolEvent { kind: "function_returned", data: {"depth": Number(1), "function": String("")} }, ProtocolEvent { kind: "error_raised", data: {"code": String("X06-RUNTIME-002"), "message_id": String("runtime.type_mismatch")} }, ProtocolEvent { kind: "metrics", data: {"call_save_count": Number(0), "dropped_events": Number(0), "instructions": Number(18), "max_call_depth": Number(2), "max_stack_depth": Number(4), "releases": Number(0), "spill_count": Number(0), "stack_map_entries": Number(0)} }], metrics: Some(ProtocolMetrics { instructions: 18, peak_live_bytes: 263, max_call_depth: 2, max_stack_depth: 4, releases: 0, spill_count: 0, stack_map_entries: 0, call_save_count: 0, dropped_events: 0 }), value: None, artifact: None, audit: None, cache: Some(ProtocolCacheObservation { status: "session", object_kind: "xiaoc", digest: None, verified: false, recompiled: true, recompile_reason: Some("session_state"), reason: Some("session_state"), optimization: Some(ProtocolOptimizationObservation { level: 0, optimizer_version: 1, config_fingerprint: "xiao-opt-fnv1a64-3e56d73059306232", input_fingerprint: "xiao-bytecode-fnv1a64-ac76915b47f1d9fc", output_fingerprint: "xiao-bytecode-fnv1a64-ac76915b47f1d9fc", validation: "passed", passes: [ProtocolPassObservation { name: "bytecode.constant-pool", version: 1, status: "skipped", skip_reason: Some("optimization-disabled"), changed: false, input_fingerprint: "xiao-bytecode-fnv1a64-ac76915b47f1d9fc", output_fingerprint: "xiao-bytecode-fnv1a64-ac76915b47f1d9fc", validation: "passed" }, ProtocolPassObservation { name: "bytecode.redundant-move", version: 1, status: "skipped", skip_reason: Some("optimization-disabled"), changed: false, input_fingerprint: "xiao-bytecode-fnv1a64-ac76915b47f1d9fc", output_fingerprint: "xiao-bytecode-fnv1a64-ac76915b47f1d9fc", validation: "passed" }, ProtocolPassObservation { name: "bytecode.jump-simplify", version: 1, status: "skipped", skip_reason: Some("optimization-disabled"), changed: false, input_fingerprint: "xiao-bytecode-fnv1a64-ac76915b47f1d9fc", output_fingerprint: "xiao-bytecode-fnv1a64-ac76915b47f1d9fc", validation: "passed" }, ProtocolPassObservation { name: "bytecode.unreachable-block", version: 1, status: "skipped", skip_reason: Some("optimization-disabled"), changed: false, input_fingerprint: "xiao-bytecode-fnv1a64-ac76915b47f1d9fc", output_fingerprint: "xiao-bytecode-fnv1a64-ac76915b47f1d9fc", validation: "passed" }, ProtocolPassObservation { name: "bytecode.slot-layout", version: 1, status: "skipped", skip_reason: Some("optimization-disabled"), changed: false, input_fingerprint: "xiao-bytecode-fnv1a64-ac76915b47f1d9fc", output_fingerprint: "xiao-bytecode-fnv1a64-ac76915b47f1d9fc", validation: "passed" }] }) }) }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+error: test failed, to rerun pass `-p xiao-driver --test 20o_b3_carrier`

@@ -12,7 +12,9 @@ use xiao_driver::{
     CORE_VERSION, FrontendCompiler, FrontendRequest, PROTOCOL_VERSION, ProtocolRequest,
     ProtocolResponse, RunOptions, dispatch,
 };
-use xiao_intrinsics::{CAPABILITY_STDOUT, IntrinsicId, KNOWN_CAPABILITY_MASK, active_by_id};
+use xiao_intrinsics::{
+    CAPABILITY_CRYPTO, CAPABILITY_STDOUT, IntrinsicId, KNOWN_CAPABILITY_MASK, active_by_id,
+};
 use xiao_standard_library::current_standard_library_identity;
 use xiao_xar::{
     XarBuilder, XarObject, XarRunOptions, decode_xar, run_archive, run_archive_with_event_observer,
@@ -49,6 +51,7 @@ impl Fixture {
         let index = ArchiveIndex {
             schema_major: INDEX_SCHEMA_MAJOR,
             schema_minor: INDEX_SCHEMA_MINOR,
+            generator_version: None,
             entry: "main.xiaoc".to_owned(),
             entries: vec![ArchiveEntry {
                 logical_path: "main.xiaoc".to_owned(),
@@ -203,7 +206,7 @@ fn incompatible_standard_library_is_rejected_before_execution() {
 }
 
 #[test]
-/// 七个冻结能力位均在启动前核对，并报告缺失名称。
+/// 冻结能力位均在启动前核对，并报告缺失名称。
 fn every_missing_capability_is_rejected_before_execution() {
     let fixture = Fixture::new("print(\"must not run\")\n");
     for (bit, name) in [
@@ -214,6 +217,8 @@ fn every_missing_capability_is_rejected_before_execution() {
         "native_extension",
         "stdout",
         "stdin",
+        "environment",
+        "crypto",
     ]
     .into_iter()
     .enumerate()
@@ -227,6 +232,21 @@ fn every_missing_capability_is_rejected_before_execution() {
         let message = reject_before_execution(&fixture.build(index), options, "X06-RUNTIME-026");
         assert!(message.contains(name), "{message}");
     }
+
+    let mut index = fixture.index.clone();
+    index.required_capabilities = CAPABILITY_STDOUT | CAPABILITY_CRYPTO;
+    let bytes = fixture.build(index);
+    let message = reject_before_execution(&bytes, XarRunOptions::default(), "X06-RUNTIME-026");
+    assert!(message.ends_with("crypto"), "{message}");
+    let outcome = run_archive(
+        &bytes,
+        XarRunOptions {
+            capabilities: CAPABILITY_STDOUT | CAPABILITY_CRYPTO,
+            ..Default::default()
+        },
+    )
+    .unwrap();
+    assert!(outcome.result.is_success());
 }
 
 #[test]
@@ -467,7 +487,10 @@ fn archive_protocol_passes_capabilities_to_preflight() {
         serde_json::json!({"max_call_depth":1024,"event_capacity":256,"timeout_ms":null}),
     )
     .unwrap();
-    assert_eq!(options.capabilities, KNOWN_CAPABILITY_MASK);
+    assert_eq!(
+        options.capabilities,
+        xiao_intrinsics::DEFAULT_CAPABILITY_MASK
+    );
 }
 
 #[test]

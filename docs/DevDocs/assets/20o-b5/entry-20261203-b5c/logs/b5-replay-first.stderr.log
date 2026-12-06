@@ -1,0 +1,26 @@
+    Finished `test` profile [optimized] target(s) in 0.35s
+     Running tests\20o_b5_carrier.rs (core\rust\target\debug\deps\20o_b5_carrier-35353673300d45d5.exe)
+
+thread 'carrier_replays_xiaoc_and_xar' (37856) panicked at crates\xiao-driver\tests\20o_b5_carrier.rs:145:5:
+ExitStatus(ExitStatus(101))
+
+running 1 test
+test carrier_replays_xiaoc_and_xar ... FAILED
+
+failures:
+
+failures:
+    carrier_replays_xiaoc_and_xar
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 3 filtered out; finished in 2.74s
+
+
+
+thread 'carrier_replays_xiaoc_and_xar' (14108) panicked at crates\xiao-driver\tests\20o_b5_carrier\products.rs:102:9:
+assertion `left == right` failed
+  left: ["generator:30", "intrinsics:sha256=6f02e6c61a8487af63bd71df631fe3dfe2da482bf0f5831fbb82e8a990982b57", "stdlib-interface:1", "stdlib.decimal:sha256=c953e7ce12c3a4d0b4a22f3fd9dc8ed8bfe47181eada887b6c09cb6200f270f4", "stdlib.fractions:sha256=29b11cdae600e19681e412ac870fd9e69586fa377e5b32c9afcdf70356b9e2a2", "stdlib.random:sha256=dd638cd986f8595fb3a827289c22280cbf7b286dbdd46090e7048b453c92d9a9", "stdlib.statistics:sha256=827e057fa1aa9fa4843dfdfd0a9ccc16bfef420836e9783c054aa8bb517d5d0f"]
+ right: ["generator:30", "intrinsics:sha256=6f02e6c61a8487af63bd71df631fe3dfe2da482bf0f5831fbb82e8a990982b57", "stdlib-interface:1", "stdlib.decimal:sha256=c953e7ce12c3a4d0b4a22f3fd9dc8ed8bfe47181eada887b6c09cb6200f270f4", "stdlib.fractions:sha256=29b11cdae600e19681e412ac870fd9e69586fa377e5b32c9afcdf70356b9e2a2", "stdlib.json:sha256=bde6986f78c2722f1df162b5f9c95d2adb4fdb3139dc92fdcf20dc57689ba8cb", "stdlib.random:sha256=dd638cd986f8595fb3a827289c22280cbf7b286dbdd46090e7048b453c92d9a9", "stdlib.statistics:sha256=827e057fa1aa9fa4843dfdfd0a9ccc16bfef420836e9783c054aa8bb517d5d0f", "stdlib.toml:sha256=a50465d289ee754612ec78fe3d259e268b6a386173ed34a21bacf72a585abb78"]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+error: test failed, to rerun pass `-p xiao-driver --test 20o_b5_carrier`

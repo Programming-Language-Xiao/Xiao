@@ -1,0 +1,37 @@
+{
+  "argv": [
+    "cargo",
+    "test",
+    "--locked",
+    "--release",
+    "--target",
+    "x86_64-pc-windows-msvc",
+    "-p",
+    "xiao-driver",
+    "--test",
+    "20o_b3_log_tutorial",
+    "log_tutorial_matches_vm_golden",
+    "--",
+    "--exact",
+    "--nocapture"
+  ],
+  "cwd": "D:\\a\\Xiao\\Xiao\\core\\rust",
+  "exit": 0,
+  "exact_pass": true,
+  "environment": {
+    "XIAO_TARGET_TRIPLE": "x86_64-pc-windows-msvc",
+    "XIAO_B3_LOG_TEST_ROOT": "D:\\a\\_temp\\b3-5d-log\\log_tutorial_matches_vm_golden",
+    "CC_PRINT_OPTIONS": "1",
+    "CC_PRINT_OPTIONS_FILE": "D:\\a\\_temp\\b3-5d-log\\log_tutorial_matches_vm_golden\\clang.log"
+  },
+  "stdout": {
+    "path": "D:\\a\\_temp\\b3-5d-log\\log_tutorial_matches_vm_golden\\stdout.log",
+    "bytes": 462,
+    "sha256": "f5bbfdd3e51c68a1faf6addc52a87a9a444d208de42510f60ebc52d450af37b0"
+  },
+  "stderr": {
+    "path": "D:\\a\\_temp\\b3-5d-log\\log_tutorial_matches_vm_golden\\stderr.log",
+    "bytes": 3533,
+    "sha256": "a1d82a9581b74fc2dd8c2ddf7b697174bc6e822a95973bdcf20fe157a9cb29ce"
+  }
+}

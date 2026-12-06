@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "status": "planned",
+  "candidate_root": "candidates/tests/fixtures/docs",
+  "product_execution": false,
+  "checked": {
+    "source_parser": "logs/tutorial-syntax.log",
+    "byte_equal": true,
+    "goldens_independently_checked": true
+  },
+  "targets": [
+    "x86_64-pc-windows-msvc",
+    "x86_64-unknown-linux-gnu",
+    "aarch64-apple-darwin"
+  ],
+  "backends": [
+    "vm",
+    "native-o0",
+    "native-o3"
+  ],
+  "future_execution": "每条导入身份和后端单列，逐字核对 UTF-8/LF stdout、空 stderr、退出 0，Windows 原生记录产品级 COFF Complete",
+  "cases": [
+    {
+      "id": "json.tutorial",
+      "status": "planned",
+      "source": {
+        "path": "candidates/tests/fixtures/docs/json/tutorial.xiao",
+        "sha256": "b2ea123c87346d33ea9d8ae17abbd4c5b84f9d003e4f2d213cf2254597d1f788",
+        "bytes": 671
+      },
+      "stdout": {
+        "path": "candidates/tests/fixtures/docs/json/tutorial.stdout",
+        "sha256": "7b255c4b64710c748559c9fb8117567f53dbc6f16b836a268312b3d0a173c77d",
+        "bytes": 183
+      },
+      "page": {
+        "path": "tutorials/json.md",
+        "sha256": "f6dec9dcbc9a86a374f161150d79f0d107d7537a9ff0b0ad819600e065ceafb3",
+        "bytes": 2304
+      },
+      "future_fixture": {
+        "source": "tests/fixtures/docs/json/tutorial.xiao",
+        "stdout": "tests/fixtures/docs/json/tutorial.stdout"
+      },
+      "import_aliases": {
+        "json": [
+          "std.json",
+          "stdlib.json"
+        ]
+      },
+      "private_fixture_inputs": [],
+      "module_capability_mask": 0,
+      "runner_capability_mask": 32,
+      "golden_exit": 0,
+      "golden_stderr_bytes": 0
+    },
+    {
+      "id": "toml.tutorial",
+      "status": "planned",
+      "source": {
+        "path": "candidates/tests/fixtures/docs/toml/tutorial.xiao",
+        "sha256": "cf0d8e3e31ce2ffe4c0113ec0da150485eea847b830a7a7a0dfb0325183619cd",
+        "bytes": 766
+      },
+      "stdout": {
+        "path": "candidates/tests/fixtures/docs/toml/tutorial.stdout",
+        "sha256": "7689b6d7304fc424c52431d92b264cf338febd17650f68f0ec9ff11e58311e5d",
+        "bytes": 166
+      },
+      "page": {
+        "path": "tutorials/toml.md",
+        "sha256": "c4b8aa6556ef1e47123f87a5d7e988158104b2b2eefdb7b5af534fb7b8a3f28b",
+        "bytes": 2400
+      },
+      "future_fixture": {
+        "source": "tests/fixtures/docs/toml/tutorial.xiao",
+        "stdout": "tests/fixtures/docs/toml/tutorial.stdout"
+      },
+      "import_aliases": {
+        "toml": [
+          "stdlib.toml",
+          "std.toml"
+        ],
+        "json": [
+          "std.json",
+          "stdlib.json"
+        ]
+      },
+      "private_fixture_inputs": [],
+      "module_capability_mask": 0,
+      "runner_capability_mask": 32,
+      "golden_exit": 0,
+      "golden_stderr_bytes": 0
+    }
+  ]
+}

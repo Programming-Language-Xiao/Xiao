@@ -4,6 +4,7 @@ use crate::{CODEGEN_VERSION, ObjectFormat, TargetDescription};
 use serde::{Deserialize, Serialize};
 use std::fmt;
 use std::path::Path;
+use xiao_intrinsics::{CAPABILITY_CLOCK, CAPABILITY_CRYPTO, Capability};
 use xiao_runtime_abi::{ABI_ENCODED_VERSION, SUPPORTED_CONCURRENCY_FEATURES};
 use xiao_standard_library::{StandardLibraryIdentity, current_standard_library_identity};
 
@@ -21,6 +22,10 @@ pub const NATIVE_METADATA_VERSION: u16 = 1;
 const MAX_METADATA_BYTES: usize = 64 * 1024;
 /// 只在指定对象节中接受的固定标识，不对可执行文件全文搜索。
 const MAGIC: &[u8; 8] = b"XIAOMETA";
+/// B7 原生元数据仅登记实际密码操作要求的外部能力。
+const CRYPTO_CAPABILITIES: u64 = CAPABILITY_CLOCK | CAPABILITY_CRYPTO;
+/// 密码 ABI 槽与入口开始可用的版本。
+const CRYPTO_ABI: u64 = xiao_runtime_abi::encoded_abi_version(1, 24);
 
 /// 可独立校验的原生产物要求；required-feature 沿用 `.xar` 位表，bit 0 不允许出现。
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
@@ -29,10 +34,13 @@ pub struct NativeMetadata {
     pub version: u16,
     /// 必需 Runtime ABI 范围下界。
     pub runtime_abi_min: u64,
-    /// 必需 Runtime ABI 范围上界；当前精确为 1.18，不隐式扩大。
+    /// 必需 Runtime ABI 范围上界，精确绑定生成产物的 ABI。
     pub runtime_abi_max: u64,
     /// 冻结并发能力位，不含 archive_requirements。
     pub required_features: u64,
+    /// 可达密码操作实际要求的能力位。
+    #[serde(default)]
+    pub required_capabilities: u64,
     /// LLVM 生成器版本。
     pub generator_version: u32,
     /// 规范目标 triple。
@@ -109,6 +117,7 @@ impl NativeMetadata {
             runtime_abi_min: ABI_ENCODED_VERSION,
             runtime_abi_max: ABI_ENCODED_VERSION,
             required_features: xiao_ir::required_concurrency_features(program).map_err(invalid)?,
+            required_capabilities: 0,
             generator_version: CODEGEN_VERSION,
             target: target.triple.clone(),
             pointer_width: target.pointer_width,
@@ -135,7 +144,7 @@ impl NativeMetadata {
         self.validate(&target, &NativeRuntimeSupport::default(), 0)?;
         let mut bytes = MAGIC.to_vec();
         bytes.extend(self.version.to_le_bytes());
-        bytes.extend(0_u16.to_le_bytes());
+        bytes.extend((self.required_capabilities as u16).to_le_bytes());
         bytes.extend(0_u32.to_le_bytes());
         bytes.extend(self.runtime_abi_min.to_le_bytes());
         bytes.extend(self.runtime_abi_max.to_le_bytes());
@@ -177,8 +186,9 @@ impl NativeMetadata {
         }
         let mut reader = Reader { bytes, offset: 8 };
         let version = reader.u16()?;
-        if version != NATIVE_METADATA_VERSION || reader.u16()? != 0 {
-            return Err(invalid("元数据版本或保留字段无效"));
+        let required_capabilities = u64::from(reader.u16()?);
+        if version != NATIVE_METADATA_VERSION || required_capabilities & !CRYPTO_CAPABILITIES != 0 {
+            return Err(invalid("元数据版本或能力字段无效"));
         }
         if reader.u32()? as usize != bytes.len() {
             return Err(invalid("元数据总长度不符"));
@@ -207,6 +217,7 @@ impl NativeMetadata {
             runtime_abi_min,
             runtime_abi_max,
             required_features,
+            required_capabilities,
             generator_version,
             target,
             pointer_width,
@@ -243,8 +254,11 @@ impl NativeMetadata {
             .validate()
             .map_err(|error| invalid(error.to_string()))?;
         if self.version != NATIVE_METADATA_VERSION
-            || self.runtime_abi_min != ABI_ENCODED_VERSION
-            || self.runtime_abi_max != ABI_ENCODED_VERSION
+            || self.required_capabilities & !CRYPTO_CAPABILITIES != 0
+            || (self.required_capabilities != 0
+                && (self.runtime_abi_min < CRYPTO_ABI || self.generator_version < 32))
+            || self.runtime_abi_min > ABI_ENCODED_VERSION
+            || self.runtime_abi_max > ABI_ENCODED_VERSION
             || support.runtime_abi < self.runtime_abi_min
             || support.runtime_abi > self.runtime_abi_max
             || self.generator_version > support.generator_version
@@ -255,6 +269,22 @@ impl NativeMetadata {
             || self.stdlib != current_standard_library_identity()
         {
             return Err(invalid("原生产物的版本、特性要求、目标或标准库身份不满足"));
+        }
+        Ok(())
+    }
+
+    /// 在启动用户映像前按冻结顺序核对 clock、crypto 两位。
+    pub fn validate_capabilities(&self, granted: u64) -> Result<(), NativeMetadataError> {
+        for (mask, capability) in [
+            (CAPABILITY_CLOCK, Capability::Clock),
+            (CAPABILITY_CRYPTO, Capability::Crypto),
+        ] {
+            if self.required_capabilities & mask != 0 && granted & mask == 0 {
+                return Err(NativeMetadataError {
+                    code: xiao_diagnostics::CAPABILITY_UNAVAILABLE_CODE,
+                    message: format!("原生产物缺少能力 {}", capability.as_str()),
+                });
+            }
         }
         Ok(())
     }

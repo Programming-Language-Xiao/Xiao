@@ -5,16 +5,41 @@
 > 本文件把“官方库要做什么、按什么顺序做、每批的边界和证据是什么”写成可交接的总纲，
 > 并对数值计算做专项研究。新接手的 Agent 必须从本文件开始读。
 >
-> 状态：**规划中（2026-11-01）**。基线为 `6dc0773` 之后的仓库状态（开工时以
-> `git log`/`git status` 为准）。本文件只做研究和拆分，不写产品函数体、不新增 intrinsic、
-> 不改变 ABI 1.17。**已确认（2026-11-01）：D-1 取甲（成熟 Rust 数值库）、B1 首批范围、
+> 状态：**总纲与B1契约已确认；七库IMP/REM已交付，CLOSE已收口、七库教程/registry为verified，106b99c7的41498029910/41498029872通过（2026-11-03）**。
+> B2 数值基础批的 30 条裁定已由星崽确认，F-D 已签字。B2-C 已完成公共收口，ABI 1.19、生成器 22、标准库接口 1。B6 的受限交接按原字段保留。[B2-C 收口证据](assets/20o-b2-c/entry-20261122-b2-c/README.md)
+> **Windows 产物政策（2026-11-22）**　自 B3 起，所有 Windows 公共/发布产物必须产品级 COFF `Complete`，声明组件=观察组件；B2-C 的同链接 10 份候选只是历史例外。`UnverifiedCoffExports`、同链接映射或导出表抽查不得替代。
+> B1进度见[B1-CLOSE收口](20o-b1-closeout.md)，B2精确裁定见[冻结草案](20o-b2-freeze-draft.md)。原规划基线为6dc0773，原规划/B0/FIX-A只做研究、探测与拆分，
+> 当时未改变ABI1.17；后续FIX-B实现ABI1.18，B4-3前历史生成器为20；B5固定证据为ABI1.19/21历史快照，当前产品为ABI1.19/22。本总纲不写产品函数体。
+> **2026-11-16 B5历史记录：星崽批准方案2，以106b99c7固定源码和工具链重建并标记B1 1.18/20基线；历史原件缺口仍保留。** B5当时升ABI1.19并沿用生成器21；版本/缓存/C ABI和串行workspace通过，当时默认workspace的URL超时使B5未封存。后续比较修复和URL优化见随后收口记录；该时点 B6/B7/B2-C 尚未开始，公共 cmath 为 planned。
+> **2026-11-17 B5收口时点记录：** B5固定产物和版本/缓存矩阵为1.19/21历史证据；静态比较独立修复后的当前产品为1.19/22。按星崽裁定优化URL测试负载后，18项资源目标及当前版本完整默认workspace通过（191个测试目标、1,809个测试用例：1,754 passed、0 failed、55 ignored），未改60秒timeout或预算；B5已完成[四类证据联合收口](assets/20o-b2-b/entry-20261117-b5-closeout/README.md)，B6的B5前置已满足；该收口快照形成时B6尚未开始。
+> **2026-11-18 B6-1首轮历史审定：** Windows与Linux Runtime测试均305 passed、0 failed、1 ignored；A6资源/原子性8/8。Windows规定范围通过；Linux VM/归档、Cmath核心原生及数值原生回归通过，但官方Cmath包装原生被Runtime组件完整性校验阻断，诊断确认IR调用数组Runtime入口而组件清单漏记；B6-1保持blocked，B6-2、macOS、远端CI和完整721未执行。详见[B6-1证据](assets/20o-b2-b/entry-20261117-b6/README.md)。
+> **2026-11-18 B4-3-FIX.2交接时点：** LLVM Runtime组件推导修复已在Windows/Linux真实包装两别名O0/O3验证；B6-1历史状态不改写，需由B6-1在自有任务根重跑后再决定是否收口。详见[FIX.2证据](assets/20o-b2-b/entry-20261118-b4-component-fix/README.md)。
+> **2026-11-18 B6-1自身重跑：** [限定重跑证据](assets/20o-b2-b/entry-20261118-b6-1-rerun/README.md)绑定固定产品43f18274及新任务根/Runtime，Windows/Linux包装与相关回归通过；Linux ELF Complete且原阻断解除，Windows COFF导出完整性未验证、macOS未验证。RERUN本批完成，B6-1以restricted/stage_passed=false交接；B6-2性能未开始，后续只具备Windows/Linux受限入口，不能记三平台通过。
+> **2026-11-18 macOS补验及B6-2**　macOS 专项两项作业通过，四格 Mach-O 均为 `Complete`。B6-1 仍为 `restricted`，`stage_passed=false`。三平台功能通过，Windows COFF 导出完整性未验证，Linux Clippy 未执行。B6-2 按星崽裁定启动，固定 `79ea0375` 的三平台 VM、O0、O3 共 1,647 项通过。[macOS 专项](assets/20o-b2-b/entry-20261118-b6-1-macos/README.md)与[B6-2 实测](assets/20o-b2-b/entry-20261118-b6-2/README.md)
+> **2026-11-18 B6-3 边界验收**　固定 `58176ff5`，三平台共 765 次语言执行通过，每平台 11 项 C ABI 观察通过。B1/B4 回归及 28 条计数守卫通过。[B6-3 归档](assets/20o-b2-b/entry-20261118-b6-3/README.md)
+> **2026-11-19 B6-4 门禁实测**　Linux 仓库门禁和默认 workspace 通过。Linux/macOS 原生作业被 `rc` 组件校验拒绝，Windows 原生作业在 22D 释放顺序断言失败。B1 四条精确入口及计数守卫通过，`b6_4_passed=false`，B6-5 尚未开始。[B6-4 执行证据](assets/20o-b2-b/entry-20261119-b6-4/README.md)
+> **2026-11-19 B6-4 后续**　修复快照的三平台原生功能和 Linux 工程门禁验证通过，Windows COFF 导出完整性未验证，`followup_passed=false`。B6-4 受限交接，`b6_4_passed=false`，22D 三处间歇性释放差分未关闭。[交接状态](assets/20o-b2-b/entry-20261119-b6-4-followup/status.json) · [修复及复跑证据](assets/20o-b2-b/entry-20261119-b6-4-followup/README.md)
+> **2026-11-20 B6-5 收口**　B6-5 已完成内部收口，`b6_5_passed=true`、`b6_accepted=false`。最终产品 `e79fab3c` 的本机 Linux 工程门禁通过。[B6-5 收口证据](assets/20o-b2-b/entry-20261120-b6-5/README.md)
+> **2026-11-22 B7 收口**　固定 1.19/22 快照的三平台 B1、数值回归及完整默认 workspace 通过。`b7_passed=true`、`b2c_entry_ready=true`。22D 与 Windows COFF 缺项分别交接，`stdlib.cmath` 在该快照为 planned。[B7 封存状态](assets/20o-b2-b/entry-20261122-b7/closeout.json)
+> **2026-11-22 B2-C 收口**　721 条 F10 和 1,647 项 F-3 使用最终产品重跑。三平台公共候选、教程和最终工程门禁通过。Windows 同链接补验 10 份，B6 COFF 历史字段保留。[B2-C 收口证据](assets/20o-b2-c/entry-20261122-b2-c/README.md)
+> **2026-11-22 B3-0A**　固定 B2-C 产品复核三平台宿主探测和 B1 前置。[实测与台账](assets/20o-b3/entry-20261122-b3-0/README.md)
+> **2026-11-23 B3-0B**　time、args、cli 已冻结，B3-0C 入口就绪。实际基线 1.19/22，联合版本候选 1.20/23。[B3-0B 收口证据](assets/20o-b3/entry-20261123-b3-0b/README.md)
+> **2026-11-23 B3-0C**　九项实际答复已登记，fs、env、log 精确契约与三份教程候选已冻结。六模块以 ABI 1.20、生成器 23、标准库接口 1 的候选交接 B3-0D。[B3-0C 收口证据](assets/20o-b3/entry-20261123-b3-0c/README.md)
+> **2026-11-24 B3-0D 收口**　星崽已批准并冻结 15 个原语编号 49～63、`environment` 位 7 与旧请求默认掩码 0x7F、ABI 1.20/生成器 23、C ABI、`arguments` 协议和 Windows COFF `Complete` 判据。B3-0E 入口已就绪，产品实现和 Windows 产品级 COFF 验收仍未开始。[B3-0D 收口证据](assets/20o-b3/entry-20261124-b3-0d/README.md)
+> **2026-11-24 B3-0E 收口**　六份 `planned` 教程及对应源码、合成输入、独立黄金与 VM/原生精确入口已按五项批准冻结。十二份双导入示例在 Windows 通过语法解析，教程/registry 仍未升级，B3-0F 入口已就绪。[B3-0E 规划](20o-b3-0e-tutorials-fixtures-plan.md) · [收口证据](assets/20o-b3/entry-20261124-b3-0e/README.md)
+> **2026-11-24 B3-0F 收口快照**　A～E 五批 129 项证据完成联合审计，`b3_0_passed=true`、`b3_1_entry_ready=true`。该签收时 B3-1 time 实施裁定待答、Windows 产品 COFF 为 `pending`；后续 B3-1 已于 `8d1c09f0` 完成内部收口，三平台 time 通过、Windows COFF 为 `Complete`，B3-2 入口就绪但尚未开始。[联合冻结交接](assets/20o-b3/entry-20261124-b3-0f/README.md) · [B3-1 收口证据](assets/20o-b3/entry-20261124-b3-1/README.md)
+> **2026-11-26 B3-2 验收**　args 53～54、纯 Xiao 分组、运行协议与生成器 24 的原生入口在 `879ce625` 通过三平台验证，Windows 12 份产物获产品级 COFF `Complete`。B3-3 入口由回执派生，教程和 registry 为 `planned`。[B3-2 args/cli 实施规划](20o-b3-2-args-cli-implementation-plan.md) · [验收回执](assets/20o-b3/entry-20261125-b3-2-final/README.md)
+> **2026-11-26 B3-3 收口**　产品 `4e480ebe` 已通过 fs 三平台、Windows 产品级 COFF 和 CI 门禁。ABI 1.20、生成器 25、标准库接口 1。B3-4 的 env 实施入口就绪。[B3-3 收口](assets/20o-b3/entry-20261125-b3-3-final/README.md)
+> **2026-11-26 B3-3 自审修复**　`2460e75f` 修复 Windows 和 macOS 同目录项无覆盖重命名的结果。三平台复验及 CI 门禁通过，B3-4 从该产品接续。[排他重命名复验](assets/20o-b3/entry-20261126-b3-3-rename-fix/README.md)
+> **2026-11-27 B3-3 产品复验**　并发释放修复 `3506455e` 使用生成器 26 并通过三平台 fs 复验。B3-4 入口更新为该产品。[新产品复验](assets/22d-fix2/entry-20261126/README.md)
+> **已确认（2026-11-01）：D-1 取甲（成熟 Rust 数值库）、B1 首批范围、
 > D-7 取专用 `json_value` 类型、B7→B8→B9 后置**。B0 已逐条询问并记录其余方向裁定，
 > 见 §五及 20P §六；具体 API 不因此自动冻结。基线、探测、教程与待审草案见
 > [20O-B0](20o-b0-baseline-and-b1-draft.md)。
-> B1 的 [精确契约](20o-b1-freeze-draft.md) 已在本轮 FIX-A 逐条确认：20 个库入口、error_code
-> 前置、错误/资源/性能目标与内联策略。Base64 首批含必填 url_safe，error_code 独立前置规划为
+> B1 的 [精确契约](20o-b1-freeze-draft.md) 已在独立FIX-A阶段逐条确认：20 个库入口、error_code
+> 前置、错误/资源/性能目标与内联策略。Base64 首批含必填 url_safe，error_code独立前置已实现为
 > intrinsic 32 / ABI 1.18；当前独立 FIX-B 已经门禁与三平台验收，见
-> [FIX-B 收口](20o-b1-fix-b-closeout.md)。FIX-A 的历史 ABI 为 1.17；七库仍为 planned。
+> [FIX-B收口](20o-b1-fix-b-closeout.md)。FIX-A的历史ABI为1.17；七库20/20、资源/性能、移除/归档和三平台证据已由IMP/REM交付，当前状态升级归独立CLOSE。
 
 ## 一、工程目标与边界
 
@@ -40,10 +65,10 @@
 
 | 项 | 事实 |
 | --- | --- |
-| 已交付 stdlib | `text` 11 项、`path` 4 项、`set`、`dict`、`os`（读/目录/进程）、虚拟 `std.concurrent` |
+| 已交付 stdlib | `text` 11项、`path` 4项、`set`、`dict`、`os`（读/目录/进程）、虚拟`std.concurrent`；B1七库20项已有同源证据，教程/registry在CLOSE同步verified |
 | 标准库接口版本 | 1 |
-| Runtime ABI | 当前 1.18（独立 FIX-B）；原规划/B0/FIX-A 取证时为 1.17 |
-| 语言数值 | `int`/`sint`/`float`/`sfloat` 已实现；`lint`/`lfloat` 是不限位宽文本表示，但算术/转换仍不完整 |
+| Runtime ABI | 当前B5内部1.19；B4历史快照为1.18，原规划/B0/FIX-A取证时为1.17 |
+| 语言数值 | int/sint/float/sfloat 沿用既有入口。B2-C 已验收 lint/lfloat 的精确算术与转换、显式精度除法和 15 项 cmath。[B2-C 收口证据](assets/20o-b2-c/entry-20261122-b2-c/README.md) |
 | 容器 | 公开同质注解 `[T]`、`dict<str,T>`、`set<T>` 已有；内部异构容器不等于公开动态/嵌套签名已冻结 |
 | 动态值 | 类型层内部有 `dynamic` 退化，但公开注解/边界未冻结 |
 | 宿主能力 | 能力位 `filesystem/clock/process/network/native_extension/stdout/stdin` 已存在；没有 time/argv/网络/文件写入 intrinsic |
@@ -203,15 +228,15 @@ Rust 数值底座；字符串往返精确，除法需显式精度与舍入。精
 
 | 批次 | 内容 | 前置 | 交付证据 |
 | --- | --- | --- | --- |
-| B0 | 总纲/目录复核、D-1～D-22 逐条裁定、基线门禁、B1 探测/教程与冻结草案 | 无 | [B0 记录](20o-b0-baseline-and-b1-draft.md)；方向已确认，API 草案待审 |
-| B1 | 七项一起冻结：math、hex、base64、url、csv 记录子集、fmt、statistics 整数子集 | error_code 共同前置、精确契约确认与三平台探测 | [精确草案](20o-b1-freeze-draft.md)；实现后补移除/归档、教程与 registry |
-| B2 | 数值基础批：`lint`/`lfloat` 算术与转换、浮点原语、`cmath`（首批含超越函数） | B0；ABI 次版本 | intrinsic/ABI 四处 + 版本拒绝 + 三平台 |
-| B3 | 简单宿主批：`time`（UTC + sleep）、`args`/`cli`、`fs` 扩展、`env`、`log` 时间戳 | B0；ABI | 能力/错误/取消/三平台 |
-| B4 | JSON/TOML 值模型 + `json`/`toml` 解析器 | B0；语言冻结 | 类型/IR/两后端/生命周期 |
-| B5 | 数值库批：`decimal`、`fractions`、`statistics` 浮点、确定性 `random` | B2 | 精度/舍入/边界/三平台 |
-| B6 | 原生工具批：`regex`、`compression`、`fmt` 扩展 | B0；原生库策略 | 上限/模糊/依赖锁定 |
-| B7 | 安全批：`hash`/`hmac`/CSPRNG/AEAD/TLS 基础 | B2；安全审阅 | 测试向量/侧信道/能力位 |
-| B8 | 网络批：HTTP client/server | B3+B7 | 超时/限制/取消/关闭 drain |
+| B0 | 总纲/目录复核、D-1～D-22 逐条裁定、基线门禁、B1 探测/教程与冻结草案 | 无 | [B0记录](20o-b0-baseline-and-b1-draft.md)；方向确认完成，B1细项随后在FIX-A逐条冻结 |
+| B1 | 七项一起冻结：math、hex、base64、url、csv 记录子集、fmt、statistics 整数子集 | error_code共同前置、精确契约确认与三平台探测已完成 | [冻结契约](20o-b1-freeze-draft.md)；IMP/REM已交付20/20及721条F10，教程/registry在[CLOSE](20o-b1-closeout.md)同步verified，新状态门禁另记 |
+| B2 | 数值基础批：`lint`/`lfloat` 算术与转换、浮点原语、`cmath`（首批含超越函数） | B0；ABI 次版本 | [规划](20o-b2-numeric-foundation-plan.md) / [冻结草案](20o-b2-freeze-draft.md) / [收口规划](20o-b2-freeze-closeout-plan.md) / [F-A](20o-b2-freeze-a-numeric-semantics-plan.md) / [F-A收口](20o-b2-freeze-a-closeout-plan.md) / [F-B](20o-b2-freeze-b-contract-plan.md) / [F-B1](20o-b2-freeze-b1-closeout-plan.md) / [F-B2](20o-b2-freeze-b2-version-matrix-plan.md) / [F-B3](20o-b2-freeze-b3-error-table-plan.md) / [F-C](20o-b2-freeze-c-resource-dependency-plan.md) / [F-D](20o-b2-freeze-d-signature-plan.md) / [B2-A](20o-b2-a-implementation-plan.md) / [A0](20o-b2-a0-baseline-plan.md) / [A1](20o-b2-a1-dependency-value-identity-plan.md) / [A2-A3](20o-b2-a2-a3-arithmetic-plan.md) / [A4](20o-b2-a4-conversions-plan.md) / [A5](20o-b2-a5-language-integration-plan.md) / [A6](20o-b2-a6-resource-performance-plan.md) / [A7](20o-b2-a7-b1-regression-b2a-closeout-plan.md) / [B2-B](20o-b2-b-implementation-plan.md)；F-A/F-B/F-C裁定30/0，F-D已签字并激活联合冻结；A0 Windows本地基线已通过，A1已退出；A2/A3内核已完成本批验收，B2-A内部范围已收口，B2-B已在37b92c53接通lfloat_divide/intrinsic33内部单入口，B3及B4-0/1/2/3已完成Windows内部验收（B4-3产品e0d5993e，ABI1.18/生成器21），B4-4与B4-3-FIX.1已完成Windows内部验收；B4-5已按FIX.1登记Windows内部收口，最终签收见重开证据；B5矩阵固定1.19/21；当前产品1.19/22的默认workspace在URL用例优化后通过，B5四类证据已联合收口；B6-1为 `restricted`，`stage_passed=false`，三平台功能通过，Windows COFF导出完整性未验证，Linux Clippy未执行；B6-2 三平台性能结果绑定 `79ea0375`；B7 已完成内部 1.19/22 收口，B2-C 已完成公共收口，cmath 与对应数值教程为 verified，见[B2-C 收口证据](assets/20o-b2-c/entry-20261122-b2-c/README.md) |
+| B3 | 简单宿主批：`time`（UTC + sleep）、`args`/`cli`、`fs` 扩展、`env`、`log` 时间戳 | B0；ABI | [规划](20o-b3-host-libraries-plan.md) / [B3-1 time 实施](20o-b3-1-time-implementation-plan.md)；能力/错误/取消/三平台 |
+| B4 | JSON/TOML 值模型 + `json`/`toml` 解析器 | B0；语言冻结 | [规划](20o-b4-json-toml-plan.md)；类型/IR/两后端/生命周期 |
+| B5 | 数值库批：`decimal`、`fractions`、`statistics` 浮点、确定性 `random` | B2 | [规划](20o-b5-numeric-libraries-plan.md)；精度/舍入/边界/三平台 |
+| B6 | 原生工具批：`regex`、`compression`、`fmt` 扩展 | B0；原生库策略 | [规划](20o-b6-native-tools-plan.md)；上限/模糊/依赖锁定 |
+| B7 | 安全批：`hash`/`hmac`/CSPRNG/AEAD/TLS 基础 | B2；安全审阅 | [规划](20o-b7-security-plan.md)；测试向量/侧信道/能力位 |
+| B8 | 网络批：HTTP client/server | B3+B7 | [规划](20o-b8-http-plan.md)；超时/限制/取消/关闭 drain |
 | B9 | 原生扩展/数据库批：SQLite → PostgreSQL → Redis → MySQL；首批有界连接池；每驱动必须有教程和示例 | 原生扩展契约；B7 的 TLS/crypto | 独立数据库能力/隔离/凭据/审计/池关闭/服务测试 |
 
 **已确认（2026-11-01）**：B7→B8→B9 的先后顺序保持不变；安全、HTTP 和数据库后置，
@@ -230,7 +255,7 @@ Rust 数值底座；字符串往返精确，除法需显式精度与舍入。精
 | D-2 decimal | 任意精度十进制，共用 lfloat 底座；文本往返精确，除法显式精度/舍入 | B2/B5 的表示、错误身份与舍入参数 |
 | D-3 fractions | lint 分子分母、自动约分、正分母、零分母报错；转 decimal 指定精度/舍入，转 float 显式允许精度损失 | 精确 API、错误与资源边界 |
 | D-4 cmath | **首批包含超越函数** | 具体函数集合、NaN/Inf/域错误/舍入/平台一致性 |
-| D-5 statistics | B1 仅 int 数组 sum/min/max；sum([])=0，空 min/max 报错，溢出沿用现有错误 | 均值/中位数/方差/标准差、浮点/NaN/精度在 B5 冻结；B1 错误身份待审 |
+| D-5 statistics | B1 仅 int 数组 sum/min/max；sum([])=0，空 min/max 报错，溢出沿用现有错误 | 均值/中位数/方差/标准差、浮点/NaN/精度在B5冻结；B1错误身份已在F11确认 |
 | D-6 random | 显式生成器/种子、固定算法版本以复现序列；不依赖隐式全局/线程局部状态；CSPRNG 归 B7 | 算法、种子范围、状态表示与并发边界 |
 | D-7 值模型 | 专用 json_value，不扩大公开 dynamic | B4 的类型/生命周期/两后端契约 |
 | D-8 time | UTC 墙钟/单调钟/格式化，**首批增加 sleep**；本地时区/日历/解析后置 | sleep 的单位/负值/零值/取消/能力与错误 |
@@ -238,14 +263,15 @@ Rust 数值底座；字符串往返精确，除法需显式精度与舍入。精
 | D-10 argv | 数组不含程序名，程序名另取；保留空参数，Windows 不二次拆引号；非法 Unicode 报错，不有损替换 | 精确入口/错误与平台测试 |
 | D-11 regex/compression | 成熟线性时间引擎；gzip/zlib 整块；输入/编译/输出/解压上限必备，流式后置 | B6 的依赖与具体限额 |
 | D-12 安全/HTTP/数据库 | 成熟依赖、TLS 默认校验、参数绑定、强制限额/超时、未经安全审阅不发布 | **明确延期**：算法、能力位、HTTP/1.1 子集、原生扩展契约分别在 B7/B8/B9 再逐项确认 |
-| D-23 CSV 形状 | 记录子集，全文/嵌套签名后置；64 KiB/E 预算及严格行尾/BOM/空值/阈值已在 P3-1/F6/F9 确认 | [编码预算](20o-b1-freeze-draft.md#41-csv-编码预算)；实现/性能仍须验证 |
+| D-23 CSV 形状 | 记录子集，全文/嵌套签名后置；64 KiB/E 预算及严格行尾/BOM/空值/阈值已在 P3-1/F6/F9 确认 | [编码预算](20o-b1-freeze-draft.md#41-csv-编码预算)；实现、资源与全量性能已由REM取证，状态见CLOSE |
 | D-24 错误访问 | F1/F13 选择全局 error_code；intrinsic 32 / ABI 1.18 的只读视图后复制，不开放成员语法 | [B1 §二](20o-b1-freeze-draft.md#二error_code-的名称位置与签名) 已冻结；独立 FIX-B 由 41310926623 三平台验收 |
-| D-25 B1 冻结 | 20 项签名、错误表、限额、性能验收目标与内联导出策略已逐条确认 | FIX-A 与独立 FIX-B 已验收；七库产品及完整性能仍待 IMP/CLOSE |
-| D-26 CI 证据 | 默认和原生探测都加维护回归精确执行点，断言恰好 1 passed | 已接默认与三平台原生精确入口；实际运行号按 [B1 §八](20o-b1-freeze-draft.md#八本轮-ci-接线与验证) 登记 |
+| D-25 B1 冻结 | 20 项签名、错误表、限额、性能验收目标与内联导出策略已逐条确认 | FIX-A/FIX-B与IMP/REM已交付；七库20/20及完整F10同源，CLOSE同步教程/registry并取状态提交门禁 |
+| D-26 CI 证据 | 默认和原生探测都加维护回归精确执行点，断言恰好 1 passed | 默认与三平台原生精确入口、28/28守卫保持；历史接线见[B1 §八](20o-b1-freeze-draft.md#八本轮-ci-接线与验证)，状态提交运行号见[CLOSE](20o-b1-closeout.md) |
+| D-27 生成器版本 | 2026-11-13裁定B4-3生成器20→21、ABI仍1.18；B5固定阶段升ABI1.19并沿用21，当前产品由独立比较修复升至22。B5按方案2用标记重建的B1源快照执行接受/拒绝与缓存矩阵；原默认workspace失败保留历史；URL优化后当前22默认workspace已通过，B5四类证据已联合收口 | B4-3冷构建不作拒绝/缓存证据；B1原件缺口保留，重建不冒称历史；签署冻结正文与旧预检不改写；见[B5实施规划](20o-b2-b5-version-matrix-plan.md)与[证据](assets/20o-b2-b/entry-20261116-b5-rebuild/README.md) |
 
 D-13～D-22 的本次答复见 [20P §六](20p-day1-library-architecture.md#六架构决策)。
-B0 的探测边界见 [20O-B0](20o-b0-baseline-and-b1-draft.md)；当前只推进
-[B1-FIX-A 契约收口](20o-b1-fix-a-contract-closeout.md)，本批不写产品函数或新增运行时 intrinsic/ABI。
+B0探测边界与FIX-A裁定保留原历史记录；B1-CLOSE已收口，B2按[数值基础批规划](20o-b2-numeric-foundation-plan.md)
+先冻结依赖、值表示、舍入、NaN/域错误、限额和ABI；本总纲不因B2规划存在就自动授权产品实现。
 
 ## 六、新 Agent 交接（无上下文必读）
 
@@ -263,7 +289,8 @@ B0 的探测边界见 [20O-B0](20o-b0-baseline-and-b1-draft.md)；当前只推�
 9. `docs/DevDocs/README.md`、`docs/module-registry.json`、`docs/UseDocs/library/`。
 
 接 B1 时先复核 [B0 已确认决定](20o-b0-baseline-and-b1-draft.md#42-b1-开工前的裁定2026-11-01)，
-再读 [B1 精确草案](20o-b1-freeze-draft.md)。未取得细项确认与三平台证据前，教程保持 planned。
+再读[B1冻结契约](20o-b1-freeze-draft.md)、[REM证据](20o-b1-rem-evidence.md)和[CLOSE实际记录](20o-b1-closeout.md)。
+未取得细项确认与三平台证据的后续模块仍保持planned，不能把B1的verified外推给其它库。
 
 ### 6.2 仓库与门禁（开工时复核）
 
@@ -326,7 +353,8 @@ D-1～D-26 及 B1-F 细项；新增 intrinsic/ABI/能力位；引入新的第三
    整数子集；不重问已确认方向，只逐项提交尚未冻结的具体契约；
 5. 读 [20P](20p-day1-library-architecture.md) 的教程模板、数据库驱动架构与 D-13～D-22
    已确认方向，精确细项留对应批次逐条询问；
-6. 为 B1 写探测夹具和冻结草案，同时先写教程/示例草稿；不要直接写产品函数体。
+6. B1探测、冻结和产品已由FIX-A/FIX-B/IMP/REM完成；按当前任务进入CLOSE证据复核，
+   不重做已验收批次，也不自动开始未冻结的后续产品。新库仍须先探测、冻结与教程，再写产品。
 
 ## 七、本规划批的退出条件
 

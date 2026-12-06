@@ -1,0 +1,8 @@
+$ py -3 -B -X utf8 probe/reference.py logs/windows.log logs/linux-wsl.log
+Windows and WSL Linux have 159 identical semantic/size rows
+Python=3.12.8 zlib=1.3.1
+Independent decoder verified 20 exact host frames
+stdlib.regex 11 lines 2f1471a9d532ca1c3b6484b7e65e7825d2051a18f05a4df59e1be6b36230d1c6
+stdlib.compression 5 lines fb7469f4b0f753339fcf9e4ab003537394bee44c2aaf1892c65f11592130a69b
+stdlib.fmt 5 lines c6f71eb600d589c9666630b0cc2505ce5a9860604abba9616b2405a0c37e8d25
+[exit 0]

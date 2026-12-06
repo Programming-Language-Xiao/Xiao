@@ -1,0 +1,117 @@
+system=Windows release=11 machine=AMD64
+cwd=C:\Users\xiaoc\AppData\Local\Temp\xiao-b5-0-za4_7ejr
+CARGO_TARGET_DIR=C:\Users\xiaoc\AppData\Local\Temp\xiao-b5-0-za4_7ejr\target
+RUST_BIGDECIMAL_DEFAULT_PRECISION=<unset>
+RUST_BIGDECIMAL_DEFAULT_ROUNDING_MODE=<unset>
+$ rustc +1.96.0 -vV
+[stdout]
+rustc 1.96.0 (ac68faa20 2026-05-25)
+binary: rustc
+commit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96
+commit-date: 2026-05-25
+host: x86_64-pc-windows-msvc
+release: 1.96.0
+LLVM version: 22.1.2
+[stderr]
+[exit 0]
+$ cargo +1.96.0 -V
+[stdout]
+cargo 1.96.0 (30a34c682 2026-05-25)
+[stderr]
+[exit 0]
+$ cargo +1.96.0 tree --locked --target x86_64-pc-windows-msvc --offline -e features
+[stdout]
+xiao-b5-0-host-probe v0.0.0 (C:\Users\xiaoc\AppData\Local\Temp\xiao-b5-0-za4_7ejr)
+├── bigdecimal feature "std"
+│   ├── bigdecimal v0.4.11
+│   │   ├── num-bigint v0.4.8
+│   │   │   ├── num-integer feature "i128"
+│   │   │   │   └── num-integer v0.1.47
+│   │   │   │       └── num-traits feature "i128"
+│   │   │   │           └── num-traits v0.2.19
+│   │   │   │               [build-dependencies]
+│   │   │   │               └── autocfg feature "default"
+│   │   │   │                   └── autocfg v1.5.1
+│   │   │   └── num-traits feature "i128" (*)
+│   │   ├── num-integer v0.1.47 (*)
+│   │   ├── num-traits v0.2.19 (*)
+│   │   └── libm feature "default"
+│   │       ├── libm v0.2.16
+│   │       └── libm feature "arch"
+│   │           └── libm v0.2.16
+│   │   [build-dependencies]
+│   │   └── autocfg feature "default" (*)
+│   ├── num-bigint feature "std"
+│   │   ├── num-bigint v0.4.8 (*)
+│   │   ├── num-integer feature "std"
+│   │   │   ├── num-integer v0.1.47 (*)
+│   │   │   └── num-traits feature "std"
+│   │   │       └── num-traits v0.2.19 (*)
+│   │   └── num-traits feature "std" (*)
+│   ├── num-integer feature "std" (*)
+│   └── num-traits feature "std" (*)
+├── libm feature "default" (*)
+├── num-bigint feature "std" (*)
+└── num-integer feature "std" (*)
+[stderr]
+[exit 0]
+$ cargo +1.96.0 run --locked --target x86_64-pc-windows-msvc --offline --release
+[stdout]
+[stderr]
+   Compiling autocfg v1.5.1
+   Compiling libm v0.2.16
+   Compiling num-traits v0.2.19
+   Compiling bigdecimal v0.4.11
+   Compiling num-integer v0.1.47
+   Compiling num-bigint v0.4.8
+   Compiling xiao-b5-0-host-probe v0.0.0 (C:\Users\xiaoc\AppData\Local\Temp\xiao-b5-0-za4_7ejr)
+error[E0277]: the trait bound `BigUint: From<i32>` is not satisfied
+   --> src\main.rs:122:13
+    |
+122 |     let n = BigUint::from(9) << 4200usize;
+    |             ^^^^^^^ the trait `From<i32>` is not implemented for `BigUint`
+    |
+    = help: `BigUint` implements trait `From<T>`:
+              From<&DigitVec<RADIX_u64, LittleEndian>>
+              From<DigitVec<RADIX_10p19_u64, LittleEndian>>
+              From<DigitVec<RADIX_u32, LittleEndian>>
+              From<DigitVec<RADIX_u64, LittleEndian>>
+              From<bool>
+              From<u128>
+              From<u16>
+              From<u32>
+            and 3 others
+    = note: the full name for the type has been written to 'C:\Users\xiaoc\AppData\Local\Temp\xiao-b5-0-za4_7ejr\target\x86_64-pc-windows-msvc\release\deps\xiao_b5_0_host_probe.long-type-5010159228744371193.txt'
+    = note: consider using `--verbose` to print the full type name to the console
+
+For more information about this error, try `rustc --explain E0277`.
+error: could not compile `xiao-b5-0-host-probe` (bin "xiao-b5-0-host-probe") due to 1 previous error
+[exit 101]
+$ cargo +1.96.0 run --locked --target x86_64-pc-windows-msvc --offline --release --features generic-libm
+[stdout]
+[stderr]
+   Compiling libm v0.2.16
+   Compiling bigdecimal v0.4.11
+   Compiling xiao-b5-0-host-probe v0.0.0 (C:\Users\xiaoc\AppData\Local\Temp\xiao-b5-0-za4_7ejr)
+error[E0277]: the trait bound `BigUint: From<i32>` is not satisfied
+   --> src\main.rs:122:13
+    |
+122 |     let n = BigUint::from(9) << 4200usize;
+    |             ^^^^^^^ the trait `From<i32>` is not implemented for `BigUint`
+    |
+    = help: `BigUint` implements trait `From<T>`:
+              From<&DigitVec<RADIX_u64, LittleEndian>>
+              From<DigitVec<RADIX_10p19_u64, LittleEndian>>
+              From<DigitVec<RADIX_u32, LittleEndian>>
+              From<DigitVec<RADIX_u64, LittleEndian>>
+              From<bool>
+              From<u128>
+              From<u16>
+              From<u32>
+            and 3 others
+    = note: the full name for the type has been written to 'C:\Users\xiaoc\AppData\Local\Temp\xiao-b5-0-za4_7ejr\target\x86_64-pc-windows-msvc\release\deps\xiao_b5_0_host_probe.long-type-12431078274976180845.txt'
+    = note: consider using `--verbose` to print the full type name to the console
+
+For more information about this error, try `rustc --explain E0277`.
+error: could not compile `xiao-b5-0-host-probe` (bin "xiao-b5-0-host-probe") due to 1 previous error
+[exit 101]

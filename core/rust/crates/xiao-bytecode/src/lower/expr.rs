@@ -39,6 +39,16 @@ pub(super) fn lower(lowerer: &mut Lowerer<'_>, expression: &IrExpression) -> VRe
         IrExpressionKind::IntrinsicCall { id, arguments } => {
             lower_intrinsic_call(lowerer, *id, arguments, expression)
         }
+        IrExpressionKind::Length { value } => {
+            let source = lowerer.lower_expression(value);
+            let register = lowerer.new_register(RegisterClass::Int, expression.span);
+            lowerer.emit(TacInstr::with_dst(
+                TacOp::Len { source },
+                register,
+                expression.span,
+            ));
+            register
+        }
         IrExpressionKind::DictBuiltin {
             operation,
             arguments,
@@ -367,7 +377,7 @@ fn lower_selection_path(path: &xiao_ir::IrSelectionPath) -> Option<Vec<PathStep>
 
 /// 将 IR 的精确路径镜像为字节码路径；未解析的数字索引仍保留原始值，
 /// 由 Runtime 统一完成长度和边界检查。
-fn lower_ir_path(path: &xiao_ir::IrPath) -> Option<Vec<PathStep>> {
+pub(super) fn lower_ir_path(path: &xiao_ir::IrPath) -> Option<Vec<PathStep>> {
     path.segments
         .iter()
         .map(|segment| match &segment.kind {
@@ -558,37 +568,11 @@ fn lower_unary(
             register
         }
         "-" => {
-            // 一元负号等价于 `0 - x`；零常量必须与操作数同宽度，否则运行时会
-            // 以「宽度不一致」拒绝——那正是不做隐式提升的代价。
-            let Some(scalar) = scalar_of(&operand.ty) else {
-                return lower_unsupported(lowerer, "unary minus", expression.span);
-            };
-            if matches!(scalar, ScalarType::Lint | ScalarType::Lfloat) {
-                let register =
-                    lowerer.new_register(Lowerer::class_of_type(&expression.ty), expression.span);
-                lowerer.emit(TacInstr::with_dst(
-                    TacOp::Negate(operand_register),
-                    register,
-                    expression.span,
-                ));
-                return register;
-            }
-            let zero = match scalar {
-                ScalarType::Sint => TacConstant::Sint(0),
-                ScalarType::Int => TacConstant::Int(0),
-                ScalarType::Sfloat => TacConstant::Sfloat(0.0),
-                ScalarType::Float => TacConstant::Float(0.0),
-                _ => return lower_unsupported(lowerer, "unary minus", expression.span),
-            };
-            let zero_register = lowerer.emit_constant(zero, expression.span);
-            let class = Lowerer::class_of_type(&expression.ty);
-            let register = lowerer.new_register(class, expression.span);
+            // 复用既有Negate标签；0-x会把固定浮点的-0错误改为+0。
+            let register =
+                lowerer.new_register(Lowerer::class_of_type(&expression.ty), expression.span);
             lowerer.emit(TacInstr::with_dst(
-                TacOp::Arith {
-                    op: ArithOp::Subtract,
-                    left: zero_register,
-                    right: operand_register,
-                },
+                TacOp::Negate(operand_register),
                 register,
                 expression.span,
             ));
@@ -659,9 +643,7 @@ fn lower_binary(
     let Some(op) = arith_op(operator) else {
         return lower_unsupported(lowerer, "operator", expression.span);
     };
-    // 运行时不做隐式宽度提升，后端的这一步之前是缺失的：静态允许 `int + sint`
-    // 并提升为 `int`，运行时却会以「宽度不一致」拒绝。宽度由类型层的提升规则
-    // 决定，这里不自行推断。
+    // 正式IR已带转换；手造IR也复用类型层规则，不能将lfloat商余降回lint。
     let (left_register, right_register) = promote_operands(
         lowerer,
         op,
@@ -828,8 +810,7 @@ fn set_compare(operator: &str) -> Option<SetCompareOp> {
 
 /// 把二元数值运算的两个操作数提升到同一宽度，必要时插入显式转换。
 ///
-/// 非标量操作数（动态值等）原样返回，交给运行时检查。`lint`/`lfloat` 的算术
-/// 尚无运行时实现，同样原样返回让它明确报错，而不是先转成一个假宽度。
+/// 非标量操作数（动态值等）原样返回，交给共享Runtime语言入口检查。
 fn promote_operands(
     lowerer: &mut Lowerer<'_>,
     op: ArithOp,
@@ -843,20 +824,20 @@ fn promote_operands(
     else {
         return (left_register, right_register);
     };
-    let Some(promoted) = xiao_types::promote_numeric_scalars(left_scalar, right_scalar) else {
+    use xiao_syntax::BinaryOperator;
+    let operator = match op {
+        ArithOp::Add => BinaryOperator::Add,
+        ArithOp::Subtract => BinaryOperator::Subtract,
+        ArithOp::Multiply => BinaryOperator::Multiply,
+        ArithOp::Divide => BinaryOperator::Divide,
+        ArithOp::FloorDivide => BinaryOperator::FloorDivide,
+        ArithOp::Remainder => BinaryOperator::Remainder,
+        ArithOp::Power => BinaryOperator::Power,
+    };
+    let Ok(Some(target)) = xiao_types::binary_operand_scalar(operator, left_scalar, right_scalar)
+    else {
         return (left_register, right_register);
     };
-    let rank = xiao_types::numeric_rank(promoted);
-    let target = match op {
-        // `/` 的静态结果类型是浮点，两侧都要先转成浮点。
-        ArithOp::Divide => xiao_types::float_for_rank(rank),
-        // `//` 与 `%` 只接受整数。
-        ArithOp::FloorDivide | ArithOp::Remainder => xiao_types::integer_for_rank(rank),
-        _ => promoted,
-    };
-    if matches!(target, ScalarType::Lint | ScalarType::Lfloat) {
-        return (left_register, right_register);
-    }
     (
         cast_if_needed(lowerer, left_register, left_scalar, target, span),
         cast_if_needed(lowerer, right_register, right_scalar, target, span),

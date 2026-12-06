@@ -686,6 +686,15 @@ impl<'source> Parser<'source> {
         if self.starts_concurrency_type() {
             return self.parse_concurrency_function_annotation();
         }
+        if let Some(ty) = self.opaque_value_type()
+            && !matches!(
+                self.lookahead_kind(1),
+                Some(TokenKind::Comma | TokenKind::RightParen | TokenKind::Equal)
+            )
+        {
+            self.bump();
+            return Some(FunctionTypeAnnotation::from_opaque_declaration(ty));
+        }
         if self.current().kind() == TokenKind::None {
             self.bump();
             return Some(FunctionTypeAnnotation::None);
@@ -945,6 +954,14 @@ impl<'source> Parser<'source> {
                 | FunctionTypeAnnotation::Scalar(_)
                 | FunctionTypeAnnotation::None
                 | FunctionTypeAnnotation::Resource(_)
+                | FunctionTypeAnnotation::JsonValue
+                | FunctionTypeAnnotation::Decimal
+                | FunctionTypeAnnotation::Fraction
+                | FunctionTypeAnnotation::RandomState
+                | FunctionTypeAnnotation::RegexProgram
+                | FunctionTypeAnnotation::Secret
+                | FunctionTypeAnnotation::AeadKey
+                | FunctionTypeAnnotation::TlsSession
                 | FunctionTypeAnnotation::Dict(_)
                 | FunctionTypeAnnotation::Runtime
                 | FunctionTypeAnnotation::Pool
@@ -979,6 +996,14 @@ impl<'source> Parser<'source> {
                 FunctionTypeAnnotation::Scalar(_)
                 | FunctionTypeAnnotation::None
                 | FunctionTypeAnnotation::Resource(_)
+                | FunctionTypeAnnotation::JsonValue
+                | FunctionTypeAnnotation::Decimal
+                | FunctionTypeAnnotation::Fraction
+                | FunctionTypeAnnotation::RandomState
+                | FunctionTypeAnnotation::RegexProgram
+                | FunctionTypeAnnotation::Secret
+                | FunctionTypeAnnotation::AeadKey
+                | FunctionTypeAnnotation::TlsSession
                 | FunctionTypeAnnotation::Dict(_)
                 | FunctionTypeAnnotation::Runtime
                 | FunctionTypeAnnotation::Pool
@@ -991,6 +1016,14 @@ impl<'source> Parser<'source> {
             FunctionTypeAnnotation::Scalar(_)
             | FunctionTypeAnnotation::None
             | FunctionTypeAnnotation::Resource(_)
+            | FunctionTypeAnnotation::JsonValue
+            | FunctionTypeAnnotation::Decimal
+            | FunctionTypeAnnotation::Fraction
+            | FunctionTypeAnnotation::RandomState
+            | FunctionTypeAnnotation::RegexProgram
+            | FunctionTypeAnnotation::Secret
+            | FunctionTypeAnnotation::AeadKey
+            | FunctionTypeAnnotation::TlsSession
             | FunctionTypeAnnotation::Runtime
             | FunctionTypeAnnotation::Pool => {}
             FunctionTypeAnnotation::Thread(element)

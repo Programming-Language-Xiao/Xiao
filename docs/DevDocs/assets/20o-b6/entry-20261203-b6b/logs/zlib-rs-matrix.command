@@ -1,0 +1,1 @@
+rustup run 1.96.0 cargo test --locked --manifest-path target/b6b-zlib-rs/Cargo.toml --no-default-features --features compression --bin b6b-contract probe::frozen_reference_matrix -- --exact --nocapture

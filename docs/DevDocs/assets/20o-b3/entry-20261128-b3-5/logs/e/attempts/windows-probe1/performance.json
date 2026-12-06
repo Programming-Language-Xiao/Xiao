@@ -1,0 +1,183 @@
+{
+  "abi": 65556,
+  "archive_index": [
+    1,
+    1
+  ],
+  "capabilities": 34,
+  "codegen": 28,
+  "identity": {
+    "bytes": 4100,
+    "path": "identity.json",
+    "sha256": "b90e39ab73bf7198c18b9d472aa0428f2fbcaf55be800d02541e140336e922e9"
+  },
+  "passed": false,
+  "probe": true,
+  "protocol": {
+    "batches": 1,
+    "maximum_growth": 16,
+    "maximum_repeats": 16777216,
+    "minimum_seconds": 0.05,
+    "target_seconds": 0.1,
+    "warmup": 1
+  },
+  "rows": [
+    {
+      "backend": "vm",
+      "batches": [
+        {
+          "bytes": 2999,
+          "path": "batches/vm-256/1/sample.json",
+          "sha256": "3b44a49aff104562bf5871e33d04b0c5c1df41d6df2da5a1a2fc5efbaaa44015"
+        }
+      ],
+      "doubling_ratio": null,
+      "median_seconds": null,
+      "optimization": null,
+      "passed": true,
+      "records_per_workload": 256,
+      "resident_increment_upper_bytes": 9019392,
+      "seconds_per_workload": []
+    },
+    {
+      "backend": "vm",
+      "batches": [
+        {
+          "bytes": 2999,
+          "path": "batches/vm-512/1/sample.json",
+          "sha256": "855acea56037df81de42d0a2f5b806540530bbcafb37b10925b44a261f8c31e4"
+        }
+      ],
+      "doubling_ratio": null,
+      "median_seconds": null,
+      "optimization": null,
+      "passed": true,
+      "records_per_workload": 512,
+      "resident_increment_upper_bytes": 9347072,
+      "seconds_per_workload": []
+    },
+    {
+      "backend": "vm",
+      "batches": [
+        {
+          "bytes": 2774,
+          "path": "batches/vm-1024/1/sample.json",
+          "sha256": "84c50096c64917470efb86715042c2a1caa1d7087dd4317e295d06174e49fb5e"
+        }
+      ],
+      "doubling_ratio": null,
+      "median_seconds": null,
+      "optimization": null,
+      "passed": false,
+      "records_per_workload": 1024,
+      "resident_increment_upper_bytes": null,
+      "seconds_per_workload": []
+    },
+    {
+      "backend": "native-o0",
+      "batches": [
+        {
+          "bytes": 1482,
+          "path": "batches/native-o0-256/1/sample.json",
+          "sha256": "d44dd550a2e78078c71307f8c1d42c4d8463f195c63981af962fc2850dc7e8f3"
+        }
+      ],
+      "doubling_ratio": null,
+      "median_seconds": null,
+      "optimization": 0,
+      "passed": true,
+      "records_per_workload": 256,
+      "resident_increment_upper_bytes": 446464,
+      "seconds_per_workload": []
+    },
+    {
+      "backend": "native-o0",
+      "batches": [
+        {
+          "bytes": 1482,
+          "path": "batches/native-o0-512/1/sample.json",
+          "sha256": "a15cd6b4d6e3fdf13268b20dbcfbca465ca7f426220f431fcfdd82e5027c3bda"
+        }
+      ],
+      "doubling_ratio": null,
+      "median_seconds": null,
+      "optimization": 0,
+      "passed": true,
+      "records_per_workload": 512,
+      "resident_increment_upper_bytes": 446464,
+      "seconds_per_workload": []
+    },
+    {
+      "backend": "native-o0",
+      "batches": [
+        {
+          "bytes": 1487,
+          "path": "batches/native-o0-1024/1/sample.json",
+          "sha256": "973497d82cf19e942225f4e31c156c4510897df45c2d292a3f07712186677e17"
+        }
+      ],
+      "doubling_ratio": null,
+      "median_seconds": null,
+      "optimization": 0,
+      "passed": true,
+      "records_per_workload": 1024,
+      "resident_increment_upper_bytes": 454656,
+      "seconds_per_workload": []
+    },
+    {
+      "backend": "native-o3",
+      "batches": [
+        {
+          "bytes": 1482,
+          "path": "batches/native-o3-256/1/sample.json",
+          "sha256": "5993690033311686ba89988c825ea4dc5d8457bdb27b02e1bf977cecf7ed7ea3"
+        }
+      ],
+      "doubling_ratio": null,
+      "median_seconds": null,
+      "optimization": 3,
+      "passed": true,
+      "records_per_workload": 256,
+      "resident_increment_upper_bytes": 421888,
+      "seconds_per_workload": []
+    },
+    {
+      "backend": "native-o3",
+      "batches": [
+        {
+          "bytes": 1482,
+          "path": "batches/native-o3-512/1/sample.json",
+          "sha256": "901407fe5a50c2a9bfeab5c38b1956de7f20ab9ddc436aae6a6cf897eb7144a5"
+        }
+      ],
+      "doubling_ratio": null,
+      "median_seconds": null,
+      "optimization": 3,
+      "passed": true,
+      "records_per_workload": 512,
+      "resident_increment_upper_bytes": 421888,
+      "seconds_per_workload": []
+    },
+    {
+      "backend": "native-o3",
+      "batches": [
+        {
+          "bytes": 1487,
+          "path": "batches/native-o3-1024/1/sample.json",
+          "sha256": "9baeb036a96aea263b06de1ab1e0e3e705b145a19854f4f431221f662e62ce4f"
+        }
+      ],
+      "doubling_ratio": null,
+      "median_seconds": null,
+      "optimization": 3,
+      "passed": true,
+      "records_per_workload": 1024,
+      "resident_increment_upper_bytes": 430080,
+      "seconds_per_workload": []
+    }
+  ],
+  "runtime_unchanged": true,
+  "schema": 1,
+  "stdlib_interface": 1,
+  "target": "x86_64-pc-windows-msvc"
+}

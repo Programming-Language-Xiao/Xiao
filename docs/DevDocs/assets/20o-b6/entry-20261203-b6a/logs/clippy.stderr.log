@@ -1,0 +1,70 @@
+    Blocking waiting for file lock on build directory
+    Checking xiao-runtime-abi v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-runtime-abi)
+    Checking xiao-source v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-source)
+   Compiling xiao-intrinsics v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-intrinsics)
+    Checking xiao-lock v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-lock)
+    Checking ring v0.17.14
+    Checking xiao-i18n v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-i18n)
+    Checking xiao-standard-library v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-standard-library)
+    Checking xiao-doc-coverage-rust v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-doc-coverage-rust)
+    Checking xiao-diagnostics v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-diagnostics)
+    Checking xiao-syntax v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-syntax)
+    Checking rustls-webpki v0.103.15
+    Checking rustls v0.23.45
+    Checking xiao-types v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-types)
+    Checking xiao-modules v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-modules)
+    Checking xiao-config v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-config)
+    Checking xiao-lifetime v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-lifetime)
+    Checking xiao-ir v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-ir)
+    Checking xiao-runtime v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-runtime)
+    Checking ureq v3.4.2
+    Checking xiao-optimizer v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-optimizer)
+error: the `Err`-variant returned from this closure is very large
+  --> crates\xiao-runtime\src\regex\pattern.rs:36:15
+   |
+36 |           .host(|| {
+   |  _______________^
+37 | |             ParserBuilder::new()
+38 | |                 .octal(false)
+39 | |                 .nest_limit(MAX_NESTING)
+40 | |                 .build()
+41 | |                 .parse(source)
+42 | |         })?
+   | |_________^ the `Err`-variant is at least 128 bytes
+   |
+   = help: try reducing the size of `regex_syntax::ast::Error`, for example by boxing large elements or replacing it with `Box<regex_syntax::ast::Error>`
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#result_large_err
+   = note: `-D clippy::result-large-err` implied by `-D warnings`
+   = help: to override `-D warnings` add `#[allow(clippy::result_large_err)]`
+
+error: the `Err`-variant returned from this closure is very large
+   --> crates\xiao-runtime\src\regex\pattern.rs:175:15
+    |
+175 |           .host(|| {
+    |  _______________^
+176 | |             PikeVM::builder()
+177 | |                 .configure(PikeVM::config().match_kind(MatchKind::LeftmostFirst))
+178 | |                 .build_from_nfa(nfa)
+179 | |         })?
+    | |_________^ the `Err`-variant is at least 128 bytes
+    |
+    = help: try reducing the size of `regex_automata::nfa::thompson::BuildError`, for example by boxing large elements or replacing it with `Box<regex_automata::nfa::thompson::BuildError>`
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#result_large_err
+
+error: the `Err`-variant returned from this closure is very large
+   --> crates\xiao-runtime\src\regex\pattern.rs:187:15
+    |
+187 |           .host(|| {
+    |  _______________^
+188 | |             NFA::compiler()
+189 | |                 .configure(NFA::config().nfa_size_limit(Some(MAX_NFA_BYTES)))
+190 | |                 .build_from_hir(hir)
+191 | |         })?
+    | |_________^ the `Err`-variant is at least 128 bytes
+    |
+    = help: try reducing the size of `regex_automata::nfa::thompson::BuildError`, for example by boxing large elements or replacing it with `Box<regex_automata::nfa::thompson::BuildError>`
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#result_large_err
+
+error: could not compile `xiao-runtime` (lib) due to 3 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `xiao-runtime` (lib test) due to 3 previous errors

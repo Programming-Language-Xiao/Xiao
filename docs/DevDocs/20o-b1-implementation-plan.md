@@ -6,7 +6,8 @@
 > 新增边界已由 4d34767 的 maintenance 41285853958 / workspace gates 41285853953 取证，
 > 默认 VM 与三平台原生均实际执行 14 场景；逐作业链接与未覆盖项见 [FIX-A 记录](20o-b1-fix-a-contract-closeout.md#31-同一提交的远端逐作业证据)。
 >
-> 状态：**FIX-A 与 FIX-B 已收口；七库未实现（2026-11-01）**。
+> 状态：**FIX-A/FIX-B与IMP/REM已交付；CLOSE已同步七库教程/registry为verified，状态提交门禁与证据已收齐（2026-11-03）**。
+> 当前进度见[收口记录](20o-b1-closeout.md)。下文保留各批实施规划，planned是IMP/REM当时的出口状态。
 > FIX-B 的维护回归 41310926623 / 工作区门禁 41310926525 全绿，详见 [实际证据](20o-b1-fix-b-closeout.md)。
 > FIX-A 保留 ABI 1.17 历史证据；独立 FIX-B 当前已实现 intrinsic 32 与 ABI 1.18，
 > 不因本轮确认自动执行产品实现，不认领 19/11/22 债务。
@@ -22,7 +23,7 @@
 | B1 三平台原生探测 | 同次维护回归 [Windows](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/41285853958/job/124786889338) / [Linux](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/41285853958/job/124786889309) / [macOS](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/41285853958/job/124786889367)：各七旧+七新、各 1 passed |
 | 同提交工作区门禁 | [41285853953](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/41285853953)，head=4d347670cdfa05fac2f01888f9d5ff6e3a5db37e，success |
 | 计数守卫 | `tools/gates/b1-probe-guards.ps1` 28/28；已修复 Ubuntu 上 `Get-Command bash` 多入口的路径 bug |
-| 教程代码一致性 | `b1_tutorials_embed_the_executed_sources` 通过；七页教程仍为 `planned` |
+| 教程代码一致性 | B0与产品完整源码均逐字绑定CI；CLOSE当前七页与registry同步verified |
 | 文档门禁 | docs/usedocs/layout 通过 |
 
 ### 1.2 前置状态与七库剩余门槛
@@ -32,8 +33,8 @@
 | E-1 | error_code 真实前置 | id 32、ABI 1.18 已实现并经本地/三平台验收，阻塞解除 | 独立证据见 FIX-B 收口记录 |
 | E-2 | helper 导出面 | 已确认 B1 内联，只新增冻结 20 项；不加内部模块/私有语法 | IMP 核对真实模块导出集合与导入 |
 | E-3 | 签名/错误/限额/性能验收 | F2～F12 已确认；Base64 两入口含必填 url_safe；限额/预算是契约而非成绩 | IMP 按契约实现并验证资源/性能 |
-| E-4 | 教程执行与状态 | 七页 planned，示例已执行；还没有产品导出/移除/归档证据 | 实现批完成后再升级 verified |
-| E-5 | 三平台产品证据 | 当前只有探测；产品函数尚不存在 | 实现批后的三平台维护回归与 job 链接 |
+| E-4 | 教程执行与状态 | 七页与七项registry已同步verified；20/20参数、移除/归档、别名、包隔离和三平台已有证据 | CLOSE状态提交106b99c7的门禁与证据已收齐 |
+| E-5 | 三平台产品证据 | 44dc9d6e的41464439400第二次尝试 / 41464421187成功；固定源码身份工具新721条F10、六组释放与三平台精确点取证，旧报告为历史快照，22D债务保留 | [最终证据](20o-b1-rem-evidence.md)；CLOSE状态已同步verified，新提交门禁见[收口记录](20o-b1-closeout.md) |
 
 ## 二、下一批的拆分
 
@@ -79,7 +80,8 @@ Runtime/ABI 1.18/测试/证据的逐层步骤）。本页只保留批次边界�
 ### B1-IMP：七库实现（纯 Xiao）
 
 **执行细则**：[七库产品实现规划](20o-b1-imp-seven-libraries.md)（模块顺序、导出陷阱、
-逐模块算法/错误/限额、测试与证据、CSV 性能风险）。本页只保留批次边界。
+逐模块算法/错误/限额、测试与证据、CSV 性能风险）。[剩余四库与收口规划](20o-b1-imp-remainder.md)
+已推进至 20/20 草稿与 REM-C 测量，记录 REM-A/B/C 和 CLOSE 门槛；本页只保留批次边界。
 
 前置：B1-FIX-A 契约收口；**B1-FIX-B 必须完成**。F13 已选新读取通路，不再是可选前置。
 
@@ -101,6 +103,9 @@ Runtime/ABI 1.18/测试/证据的逐层步骤）。本页只保留批次边界�
 升级 UseDocs/registry 为 verified。
 
 ### B1-CLOSE：证据收口
+
+**执行细则**：[七库收口规划](20o-b1-closeout-plan.md)（最终证据、教程/registry 升级、
+完整门禁与收口边界）。本页只保留收口条件。
 
 1. 三平台维护回归：默认 workspace、VM 精确、原生精确、移除/归档/教程示例；
 2. 完整 workspace gates、clippy、fmt、docs/usedocs/layout、覆盖率；

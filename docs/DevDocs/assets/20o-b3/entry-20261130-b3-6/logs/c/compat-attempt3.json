@@ -1,0 +1,58 @@
+{
+  "argv": [
+    "D:\\msys64\\ucrt64\\bin\\python.exe",
+    "D:\\project\\Xiao\\Xiao\\docs\\DevDocs\\assets\\20o-b3\\entry-20261130-b3-6\\logs\\c\\compare_versions.py",
+    "--out",
+    "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\compat-attempt3",
+    "--fixture",
+    "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\replays\\xiao-b3-6c-55456-1796028946528727700\\mixed",
+    "--current",
+    "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\core-release\\release\\xiao-core.exe",
+    "--previous",
+    "D:\\project\\Xiao\\.xiao-orchestrator\\worktrees\\b3-5c-28\\target-tools\\debug\\xiao-core.exe",
+    "--previous27",
+    "D:\\project\\Xiao\\.xiao-orchestrator\\worktrees\\b3-5c-28\\target-old27\\debug\\xiao-core.exe",
+    "--previous-cases",
+    "D:\\project\\Xiao\\.xiao-orchestrator\\worktrees\\b3-5c-28\\cases",
+    "--runtime",
+    "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\runtime\\x86_64-pc-windows-msvc\\release\\xiao_runtime.lib",
+    "--abi119-core",
+    "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\abi119-cargo\\debug\\xiao-core.exe",
+    "--abi119-runtime",
+    "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\abi119-cargo\\x86_64-pc-windows-msvc\\release\\xiao_runtime.lib",
+    "--abi119-stdlib",
+    "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\abi119\\stdlib"
+  ],
+  "cwd": "D:/project/Xiao/Xiao",
+  "environment": {
+    "RUSTUP_TOOLCHAIN": "1.96.0",
+    "CARGO_TARGET_DIR": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\cargo",
+    "CARGO_PROFILE_DEV_DEBUG": "0",
+    "CARGO_PROFILE_TEST_DEBUG": "0",
+    "CARGO_PROFILE_TEST_OPT_LEVEL": "1",
+    "CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER": "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.51.36231\\bin\\Hostx64\\x64\\link.exe",
+    "XIAO_HOME": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\home",
+    "XIAO_STDLIB_ROOT": "D:\\project\\Xiao\\Xiao\\stdlib",
+    "XIAO_TARGET_TRIPLE": "x86_64-pc-windows-msvc",
+    "XIAO_CLANG": "D:\\msys64\\ucrt64\\bin\\clang.exe",
+    "XIAO_LLVM_AS": "D:\\msys64\\ucrt64\\bin\\llvm-as.exe",
+    "XIAO_LLC": "D:\\msys64\\ucrt64\\bin\\llc.exe",
+    "XIAO_RUNTIME_LIBRARY": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\runtime\\x86_64-pc-windows-msvc\\release\\xiao_runtime.lib",
+    "XIAO_FIXED_RUNTIME_LIBRARY": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\runtime-fixed\\x86_64-pc-windows-msvc\\release\\xiao_runtime.lib"
+  },
+  "shell": "7.6.10",
+  "stdin": "",
+  "started_utc": "2026-11-30T09:07:54.5865968+00:00",
+  "elapsed_seconds": 59.4468516,
+  "exit": 0,
+  "stdout": {
+    "path": "compat-attempt3.stdout.log",
+    "bytes": 1596,
+    "sha256": "6a7bd27d56cd15b3600bab2b2c68a96b17d6f9b0929d31344646341a52ffc3a3"
+  },
+  "stderr": {
+    "path": "compat-attempt3.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

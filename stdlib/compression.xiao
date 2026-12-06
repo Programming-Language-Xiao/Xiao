@@ -1,0 +1,11 @@
+def gzip_compress([int] bytes, int level) -> [int]
+    return compression_gzip_compress(bytes, level)
+
+def gzip_decompress([int] bytes) -> [int]
+    return compression_gzip_decompress(bytes)
+
+def zlib_compress([int] bytes, int level) -> [int]
+    return compression_zlib_compress(bytes, level)
+
+def zlib_decompress([int] bytes) -> [int]
+    return compression_zlib_decompress(bytes)

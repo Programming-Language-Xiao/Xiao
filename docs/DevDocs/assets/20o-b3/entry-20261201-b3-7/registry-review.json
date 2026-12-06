@@ -1,0 +1,1546 @@
+{
+  "schema_version": 1,
+  "batch": "B3-7B",
+  "reviewed_snapshot": {
+    "commit": "c2a293447258fcd2b77f700512157fc9b928b0dc",
+    "tree": "174f876c137c100bb35ba7622e28610d450ca8cc",
+    "registry": "docs/module-registry.json",
+    "registry_sha256": "f909cced355e6a21a03a99b1ecd54c070402859b09df3bcb7c1a9f0ab30f791c",
+    "product_identity": {
+      "generator": 28,
+      "archive_index": "1.1",
+      "runtime_abi": "1.20",
+      "stdlib_interface": 1
+    }
+  },
+  "status_decision_owner": "B3-7D",
+  "status_changes_applied": true,
+  "evidence": {
+    "plan": "docs/DevDocs/20o-b3-7-closeout-plan.md",
+    "export_baseline": "docs/DevDocs/assets/20o-b3/entry-20261130-b3-6/README-A.md",
+    "signatures_and_effects": "docs/DevDocs/assets/20o-b3/entry-20261130-b3-6/README-B.md",
+    "capability_and_control": "docs/DevDocs/assets/20o-b3/entry-20261130-b3-6/README-D.md",
+    "qualified_member_fix": "docs/DevDocs/assets/20o-b3/entry-20261130-b3-6/README-FIX-A.md",
+    "concurrency_followup": "docs/DevDocs/assets/20o-b3/entry-20261130-b3-6/README-E.md",
+    "time_args_cli_contract": "docs/DevDocs/assets/20o-b3/entry-20261123-b3-0b/contract-draft.md",
+    "fs_env_log_contract": "docs/DevDocs/assets/20o-b3/entry-20261123-b3-0c/contract-draft.md",
+    "frozen_tutorials": "docs/DevDocs/assets/20o-b3/entry-20261124-b3-0e/tutorials.json",
+    "canonical_loader": "core/rust/crates/xiao-standard-library/src/lib.rs",
+    "intrinsic_declarations": "core/rust/crates/xiao-intrinsics/intrinsics.json",
+    "carrier_test": "core/rust/crates/xiao-driver/tests/20o_b3_carrier.rs",
+    "tutorial_receipt": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/README-A.md",
+    "tutorial_matrix": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/tutorials.json",
+    "tutorial_ci": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/ci.json",
+    "tutorial_tested_source": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/source.json",
+    "tutorial_artifact_manifest": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/archive-manifest.json"
+  },
+  "audit_counts": {
+    "modules": 6,
+    "import_paths": 12,
+    "exports": 16,
+    "active_intrinsic_wrappers": 15,
+    "pure_xiao_exports": 1,
+    "existing_registry_path_references": {
+      "code": 18,
+      "tests": 20,
+      "usedocs": 10
+    },
+    "matching_a_recorded_source_digests": 25,
+    "matching_tutorial_source_and_golden_pairs": 6,
+    "matching_b3_0e_fixture_sets": 6
+  },
+  "common_contract": {
+    "capability_bits": {
+      "filesystem": "0x01",
+      "clock": "0x02",
+      "process": "0x04",
+      "stdout": "0x20",
+      "environment": "0x80"
+    },
+    "default_capability_mask": "0x7F",
+    "known_capability_mask": "0xFF",
+    "limits_inclusive": true,
+    "call_errors": {
+      "X04-TYPE-002": "B3-6B 的直接调用静态拒绝",
+      "X06-RUNTIME-002": "B3-6B 的 14 个有参导出的动态错型",
+      "X06-RUNTIME-026": "缺有效能力位。源码 VM 和 .xiaoc 调用时可捕获，未捕获退出 3。.xar 索引预检退出 2，零用户事件。",
+      "X11-PROTOCOL-002": "载体拒绝未知能力位，退出 2"
+    },
+    "runtime_control_errors": {
+      "X09-DRIVER-001": "根取消，驱动边界退出 2",
+      "X09-DRIVER-002": "根运行截止，驱动边界退出 2",
+      "X06-RUNTIME-027": "独立任务取消，按 wait/join 通道交付",
+      "X11-PROTOCOL-005": "归档服务 Cancel 帧的终局，退出 2"
+    },
+    "import_removal_and_isolation": [
+      "短、长导入独立解析到同一 stdlib 规范身份。B3-6A 的普通包 std 同名成员不被官方导入加载，carrier 的独立包导出可用，普通包占用 stdlib 根报 X05-MODULE-003、退出 1。",
+      "缺模块选择导入报 X05-MODULE-004，缺导出选择导入报 X05-MODULE-005，未声明别名报 X02-TYPE-001，均退出 1，零用户输出。限定成员缺失的现行前端结果以 B3-6 FIX-A 的 X05-MODULE-005、退出 1、零用户输出为准。",
+      "已编译 VM 在缺加载器、模块或导出时报告 X06-RUNTIME-012。真实 .xar 缺官方模块时预检报 X17-XAR-008、退出 2，恢复同一模块后同字节归档正常回放。",
+      "静态降低在克隆 IR 缺官方函数体时返回 CodegenError::Unsupported，保留规范名与精确导入区间。"
+    ]
+  },
+  "upgrade_preconditions": {
+    "A": {
+      "state": "incomplete",
+      "observed": "A 归档记录 Windows 本机和 Ubuntu WSL2 每模块各两次 VM、四份常规原生产物。macOS 未运行，四个配置作业的 run/job/attempt 为空。A 原件保留其 f634e819 基线加当时工作树身份，25 项记录的文件摘要与 B 入口相符。",
+      "required": [
+        "核对 Windows x86_64-pc-windows-msvc、Linux x86_64-unknown-linux-gnu、macOS aarch64-apple-darwin 的同一候选教程证据。",
+        "逐页保存带末尾 LF 的冻结源码、仅替换首条模块导入后的源码、黄金及适用输入的长度与 SHA-256，独立比较预期和实测输出。",
+        "每平台每模块 VM 双导入各一次，原生双导入 × O0/O3 各一次。每条精确命令退出 0，合格汇总恰好一条且 1 passed、0 failed、0 ignored。核对规范身份、输出和诊断，附加执行独立计数。",
+        "取得实际 run/job/attempt 与首败、每次复跑及原始输出。逐件绑定 Runtime、LLVM、目标、能力、档位、映像和链接命令。Windows 的 PE 与同次 map 绑定产品 COFF Complete 回执，声明与观察组件相等，未分类 Runtime 符号为零。"
+      ]
+    },
+    "C": {
+      "state": "awaiting_batch_evidence",
+      "observed": "本批入口的证据目录尚无 B3-7C 的 platforms.json 或当期 C 回执。",
+      "required": [
+        "以每模块专项为必测，核对单元、边界、错误优先级、资源及运行控制，保留宿主状态和释放证据。",
+        "当期三平台逐行核对类型/IR/TAC、源码 VM、删源 .xiaoc、真实 .xar、LLVM、双路径、移除与隔离、旧新读取端、拒绝/缓存/回放、FIX-A 与并发。签核受支持的原生 O0/O3，绑定 COFF/ELF/Mach-O 和可回放原件。",
+        "按冻结负载使用 Rust 1.96.0 锁定的普通 release。每组合五个独立进程，各预热一次，测量批 ≥50 ms、校准目标 100 ms、单轮增长 ≤16 倍、总重复 ≤2^24。用可复算样本核对 VM ≤10 s、原生各档 ≤2 s、峰值驻留增量 ≤64 MiB、适用相邻翻倍比 ≤3，真实等待按 time 专项。",
+        "同候选归档 platforms.json、五批原件、实际产物与独立只读审计，补齐 B1 20/20 产品入口、18/18 资源、四路双精确入口及 28/28 守卫。F10 721 条保留历史受测身份。"
+      ]
+    },
+    "D": {
+      "state": "awaiting_review",
+      "required": [
+        "逐模块以固定提交/tree、锁、标准库根、测试工具、夹具、工作流和 Runtime 摘要重算 A/C 行、B 登记差分、首败与复跑，核对实际平台/后端/档位和真实作业身份。",
+        "核实三项 B3-6 受限交接的必测范围与归属，审定能力预检分区、动态绑定和同源原生并发缺口。核对 args 原生程序名口径及实际受测范围。",
+        "核对每模块的 code/tests/usedocs、教程状态和最终证据路径。资格核对后在同一状态候选运行既有工作区与维护门禁，包含 docs、UseDocs、layout、格式、Clippy、覆盖率和范围审计。",
+        "复算最终矩阵、自反例和 B4 交接，签核实际状态快照及门禁。必测失败、缺项或不可验证时按第八节交付受限回执。"
+      ]
+    }
+  },
+  "inherited_restrictions": [
+    {
+      "scope": "能力预检时机",
+      "observed": "源码 VM/.xiaoc 在调用时报 X06-RUNTIME-026，可捕获，未捕获退出 3，先前提交的效果保留。.xar 预检同码退出 2、零用户事件。",
+      "disposition": "以实际入口分区核对。若中枢确认统一为必测，交语言/运行入口所有者并复跑受影响的 B3-4/5/6 行。",
+      "evidence": "docs/DevDocs/assets/20o-b3/entry-20261130-b3-6/README-FIX-A.md"
+    },
+    {
+      "scope": "动态间接绑定",
+      "observed": "历史双路径记录额外位置参数、未知关键字和重复绑定可被接纳，缺必填项报 X06-RUNTIME-001、退出 3。",
+      "disposition": "由语言批裁定绑定规则、诊断和拒绝阶段，在新身份复验双导入及可达载体。",
+      "evidence": "docs/DevDocs/assets/20o-b3/entry-20261130-b3-6/README-B.md"
+    },
+    {
+      "scope": "六模块并发的同源原生对照",
+      "observed": "B3-6 补证有三平台 VM 的并发值与回放。原生有 LLVM Unsupported 及 native-skipped.json。",
+      "disposition": "按实际范围保留不可验证项。若属于必测，交语言/原生后端，在同源候选补齐三平台 O0/O3 逐件证据。",
+      "evidence": "docs/DevDocs/assets/20o-b3/entry-20261130-b3-6/README-E.md"
+    }
+  ],
+  "rollback": {
+    "conditions": [
+      "任一已冻结必测失败、缺证或不可验证，包括教程/黄金失配、精确入口零或多命中、缺平台/档位、产品产物验证不完整。",
+      "当前候选与证据的版本、提交/tree、工具链、夹具、Runtime、产物或同次链接 map 摘要错绑。",
+      "登记状态与教程 front matter 错配，核对入口不可达，状态候选的既有门禁失败，或出现模块专项撤回条件。"
+    ],
+    "actions": [
+      "撤回本轮状态差分。若后续已应用状态候选，逐模块把已改字段恢复至 reviewed_snapshot 的 planned 快照，包括 registry 与教程 front matter 中本轮改动的状态、stage 和登记路径。",
+      "若任一冻结必测缺项或不可验证，按计划第八节以六模块 planned 快照交付受限回执，保留已取得原件、实际阻塞、首败、复跑命令和归属。",
+      "由原所有者补齐产品或证据后，用新的固定身份复验受影响行，再由 D 核对资格与同一状态候选的门禁。"
+    ]
+  },
+  "findings": [
+    {
+      "field": "usedocs",
+      "modules": [
+        "stdlib.time",
+        "stdlib.args",
+        "stdlib.cli",
+        "stdlib.fs",
+        "stdlib.env",
+        "stdlib.log"
+      ],
+      "observation": "六份正式路径草稿存在，登记仍仅指向历史 DevDocs。升级候选需覆盖已核对的正式路径，否则单独升级状态会触发 A0-DOCS-002。",
+      "evidence": "tools/repo-check/src/docs.ts"
+    },
+    {
+      "field": "tests",
+      "modules": [
+        "stdlib.args",
+        "stdlib.cli"
+      ],
+      "observation": "共享目标 20o_b3_args_cli 可执行，A 批新增的两个独立教程目标已存在，未进入各自 tests。",
+      "paths": [
+        "core/rust/crates/xiao-driver/tests/20o_b3_args_tutorial.rs",
+        "core/rust/crates/xiao-driver/tests/20o_b3_cli_tutorial.rs"
+      ]
+    },
+    {
+      "field": "tutorial_signatures",
+      "modules": [
+        "stdlib.fs",
+        "stdlib.env",
+        "stdlib.log"
+      ],
+      "observation": "九个导出均在示例中使用。页面省略 fs 五项、env 三项和 log 一项的完整形参与返回型声明，核对签名以公开源码和 B3-6A 表为据。"
+    },
+    {
+      "field": "tutorial_limits_and_errors",
+      "modules": [
+        "stdlib.log"
+      ],
+      "observation": "草稿写明 4,096 字节消息上限及次数/累计字节超限错误，未明确超长消息同样触发 LOG_LIMIT_EXCEEDED，也未列单条编码 4,128 字节及操作期限 10 秒的数值。",
+      "evidence": "core/rust/crates/xiao-runtime/src/log.rs"
+    }
+  ],
+  "modules": [
+    {
+      "module": "stdlib.time",
+      "import_paths": [
+        "std.time",
+        "stdlib.time"
+      ],
+      "registry_fields": {
+        "current_stage": "20O-B3-1",
+        "code": [
+          "stdlib/time.xiao",
+          "core/rust/crates/xiao-runtime/src/time.rs",
+          "core/rust/crates/xiao-runtime/src/abi_time.rs"
+        ],
+        "tests": [
+          "core/rust/crates/xiao-driver/tests/20o_b3_time_tutorial.rs",
+          "tests/fixtures/docs/time"
+        ],
+        "usedocs": [
+          "docs/DevDocs/20o-b3-1-time-implementation-plan.md",
+          "docs/DevDocs/assets/20o-b3/entry-20261124-b3-0e/tutorials/time.md"
+        ]
+      },
+      "status_diff": {
+        "current": "planned",
+        "candidate": "planned",
+        "conditional_upgrade": {
+          "decision": "仅在共同与专项前提齐备、D 复核后纳入同一状态候选",
+          "registry_status": {
+            "from": "planned",
+            "to": "verified"
+          },
+          "tutorial_status": {
+            "path": "docs/UseDocs/library/time.md",
+            "from": "planned",
+            "to": "verified"
+          },
+          "stage": {
+            "from": "20O-B3-1",
+            "to": "20O-B3-1/20O-B3-7",
+            "applies_to": [
+              "registry",
+              "tutorial_front_matter"
+            ]
+          },
+          "usedocs_add": [
+            "docs/UseDocs/library/time.md"
+          ],
+          "tests_add": []
+        }
+      },
+      "exports": [
+        {
+          "name": "utc_now",
+          "signature": "(str unit) -> int",
+          "intrinsic_id": 49,
+          "intrinsic": "os_time_utc_now",
+          "capability_mask": "0x02",
+          "effect": "reads_clock"
+        },
+        {
+          "name": "monotonic",
+          "signature": "(str unit) -> int",
+          "intrinsic_id": 50,
+          "intrinsic": "os_time_monotonic",
+          "capability_mask": "0x02",
+          "effect": "reads_clock"
+        },
+        {
+          "name": "format_utc",
+          "signature": "(int unix_time, str unit) -> str",
+          "intrinsic_id": 51,
+          "intrinsic": "os_time_format_utc",
+          "capability_mask": "0x00",
+          "effect": "allocates"
+        },
+        {
+          "name": "sleep",
+          "signature": "(int duration, str unit) -> none",
+          "intrinsic_id": 52,
+          "intrinsic": "os_time_sleep",
+          "capability_mask": "0x02",
+          "effect": "sleeps"
+        }
+      ],
+      "errors": {
+        "X06-RUNTIME-026": "取钟或等待缺少 clock",
+        "X06-RUNTIME-012": "非法单位、负时长、UTC 格式域越界或宿主时钟失败",
+        "X06-RUNTIME-009": "取钟结果或时间期限无法表示",
+        "X06-RUNTIME-011": "受控字符串分配失败",
+        "TIME_SLEEP_LIMIT_EXCEEDED": "合法非负时长超过 60 秒"
+      },
+      "limits": {
+        "units": [
+          "ms",
+          "ns"
+        ],
+        "sleep_max_ms": 60000,
+        "sleep_max_ns": 60000000000,
+        "utc_format_ms_min": -62135596800000,
+        "utc_format_ms_max": 253402300799999,
+        "utc_format_ns_domain": "有符号 64 位整数全域",
+        "utc_format_ms_bytes": 24,
+        "utc_format_ns_bytes": 30
+      },
+      "registered_test_entries": {
+        "20o_b3_time_tutorial.rs": [
+          "time_tutorial_matches_vm_golden",
+          "time_tutorial_matches_native_golden"
+        ]
+      },
+      "tutorial_matrix": {
+        "page": "docs/UseDocs/library/time.md",
+        "cargo_target": "20o_b3_time_tutorial",
+        "vm": "time_tutorial_matches_vm_golden",
+        "native": "time_tutorial_matches_native_golden",
+        "native_features": [
+          "time-native-test"
+        ],
+        "golden_bytes": 80,
+        "capabilities": {
+          "mask": "0x22",
+          "names": [
+            "clock",
+            "stdout"
+          ]
+        },
+        "planned_front_matter": true,
+        "exact_test_registered": true
+      },
+      "module_upgrade_checks": {
+        "A": [
+          "固定墙钟输入和单调起点，逐字核对冻结黄金及示例捕获的 X06-RUNTIME-012。边界产物单独计数。"
+        ],
+        "C": [
+          "核对 UTC 的 ms/ns、Epoch 前向下取整、墙钟回拨、单调钳制和共享起点，零授权格式化，非法参数、表示溢出和分配错误。",
+          "核对 sleep 0、1 ns、1 ms、60 s 及上限加一，以及取消优先于运行截止与自然完成，finally 与释放各一次。",
+          "取钟与格式化各测 4,096/8,192/16,384 次。真实等待 1/10/100 ms 各五个样本，返回不早于期限，取消响应中位数 ≤100 ms，最大 ≤1 s。"
+        ]
+      },
+      "rollback_conditions": [
+        "UTC、单调钟或精度、格式化域、能力、错误与取消顺序、等待预算、清理或冻结黄金任一失配。"
+      ]
+    },
+    {
+      "module": "stdlib.args",
+      "import_paths": [
+        "std.args",
+        "stdlib.args"
+      ],
+      "registry_fields": {
+        "current_stage": "20O-B3-2",
+        "code": [
+          "stdlib/args.xiao",
+          "core/rust/crates/xiao-runtime/src/arguments.rs"
+        ],
+        "tests": [
+          "core/rust/crates/xiao-driver/tests/20o_b3_args_cli.rs",
+          "tests/fixtures/docs/args"
+        ],
+        "usedocs": [
+          "docs/DevDocs/assets/20o-b3/entry-20261124-b3-0e/tutorials/args.md"
+        ]
+      },
+      "status_diff": {
+        "current": "planned",
+        "candidate": "planned",
+        "conditional_upgrade": {
+          "decision": "仅在共同与专项前提齐备、D 复核后纳入同一状态候选",
+          "registry_status": {
+            "from": "planned",
+            "to": "verified"
+          },
+          "tutorial_status": {
+            "path": "docs/UseDocs/library/args.md",
+            "from": "planned",
+            "to": "verified"
+          },
+          "stage": {
+            "from": "20O-B3-2",
+            "to": "20O-B3-2/20O-B3-7",
+            "applies_to": [
+              "registry",
+              "tutorial_front_matter"
+            ]
+          },
+          "usedocs_add": [
+            "docs/UseDocs/library/args.md"
+          ],
+          "tests_add": [
+            "core/rust/crates/xiao-driver/tests/20o_b3_args_tutorial.rs"
+          ]
+        }
+      },
+      "exports": [
+        {
+          "name": "program_name",
+          "signature": "() -> str",
+          "intrinsic_id": 53,
+          "intrinsic": "os_args_program_name",
+          "capability_mask": "0x04",
+          "effect": "reads_arguments"
+        },
+        {
+          "name": "argv",
+          "signature": "() -> [str]",
+          "intrinsic_id": 54,
+          "intrinsic": "os_args_argv",
+          "capability_mask": "0x04",
+          "effect": "reads_arguments"
+        }
+      ],
+      "errors": {
+        "X06-RUNTIME-026": "读取快照缺少 process",
+        "X09-DRIVER-004": "快照含非法原生编码或 NUL，应用执行前拒绝并退出 2",
+        "X09-DRIVER-005": "快照超过接纳预算，应用执行前拒绝并退出 2",
+        "X06-RUNTIME-011": "受控结果分配失败"
+      },
+      "limits": {
+        "argv_max_items": 1024,
+        "per_argument_max_utf8_bytes": 4096,
+        "program_name_max_utf8_bytes": 4096,
+        "total_with_program_name_max_utf8_bytes": 65536
+      },
+      "registered_test_entries": {
+        "20o_b3_args_cli.rs": [
+          "both_import_paths_match_the_vm_tutorials",
+          "native::args_cli_matches_native_goldens_and_boundaries",
+          "args_snapshot_is_shared_with_children_and_scoped_to_one_run",
+          "protocol_rejects_invalid_and_oversized_arguments_without_echoing_them"
+        ]
+      },
+      "tutorial_matrix": {
+        "page": "docs/UseDocs/library/args.md",
+        "cargo_target": "20o_b3_args_tutorial",
+        "vm": "args_tutorial_matches_vm_golden",
+        "native": "args_tutorial_matches_native_golden",
+        "native_features": [
+          "args-cli-native-test"
+        ],
+        "golden_bytes": 54,
+        "capabilities": {
+          "mask": "0x24",
+          "names": [
+            "process",
+            "stdout"
+          ]
+        },
+        "planned_front_matter": true,
+        "exact_test_registered": false
+      },
+      "module_upgrade_checks": {
+        "A": [
+          "VM 使用冻结的 demo.xiao。原生按 A 已归档的实际启动路径独立派生 program= 行，余下字节使用冻结黄金，保留预期与实测原件。三平台最终口径待 D 核对中枢裁定。"
+        ],
+        "C": [
+          "核对程序名与 argv 分离、顺序、空项和重复值，Windows 宿主拆分引号与空参，原生严格 Unicode 与 NUL 拒绝，同运行子任务共享快照及跨运行隔离，process 授权、各项接纳上限及 004/005。",
+          "以 256/512/1,024 个 32 字节参数测程序名与 argv 的读取，在单项及合计边界消费实际返回值。"
+        ]
+      },
+      "rollback_conditions": [
+        "程序名或 argv 预期与实际启动路径错绑，二次拆分引号、有损解码、空参数丢失、快照隔离、能力、错误或限额失配。"
+      ]
+    },
+    {
+      "module": "stdlib.cli",
+      "import_paths": [
+        "std.cli",
+        "stdlib.cli"
+      ],
+      "registry_fields": {
+        "current_stage": "20O-B3-2",
+        "code": [
+          "stdlib/cli.xiao"
+        ],
+        "tests": [
+          "core/rust/crates/xiao-driver/tests/20o_b3_args_cli.rs",
+          "tests/fixtures/docs/cli"
+        ],
+        "usedocs": [
+          "docs/DevDocs/assets/20o-b3/entry-20261124-b3-0e/tutorials/cli.md"
+        ]
+      },
+      "status_diff": {
+        "current": "planned",
+        "candidate": "planned",
+        "conditional_upgrade": {
+          "decision": "仅在共同与专项前提齐备、D 复核后纳入同一状态候选",
+          "registry_status": {
+            "from": "planned",
+            "to": "verified"
+          },
+          "tutorial_status": {
+            "path": "docs/UseDocs/library/cli.md",
+            "from": "planned",
+            "to": "verified"
+          },
+          "stage": {
+            "from": "20O-B3-2",
+            "to": "20O-B3-2/20O-B3-7",
+            "applies_to": [
+              "registry",
+              "tutorial_front_matter"
+            ]
+          },
+          "usedocs_add": [
+            "docs/UseDocs/library/cli.md"
+          ],
+          "tests_add": [
+            "core/rust/crates/xiao-driver/tests/20o_b3_cli_tutorial.rs"
+          ]
+        }
+      },
+      "exports": [
+        {
+          "name": "split_terminator",
+          "signature": "([str] values) -> [[str]]",
+          "intrinsic_id": null,
+          "intrinsic": null,
+          "capability_mask": "0x00",
+          "effect": "xiao_array_construction_and_allocation"
+        }
+      ],
+      "errors": {
+        "X04-TYPE-002": "静态调用签名不符",
+        "X06-RUNTIME-002": "动态实参类型不符",
+        "CLI_LIMIT_EXCEEDED": "条目数、单项或累计 UTF-8 字节超限，整份结果未交付",
+        "X06-RUNTIME-011": "受控结果分配失败"
+      },
+      "limits": {
+        "input_max_items": 1024,
+        "per_item_max_utf8_bytes": 4096,
+        "total_max_utf8_bytes": 65536,
+        "result_groups": 2,
+        "output_budget": "元素数为输入数减去移除的首个分隔符数（0 或 1），两组累计字节最多为输入字节数。"
+      },
+      "registered_test_entries": {
+        "20o_b3_args_cli.rs": [
+          "both_import_paths_match_the_vm_tutorials",
+          "native::args_cli_matches_native_goldens_and_boundaries",
+          "cli_returns_two_fresh_groups_and_keeps_nul",
+          "cli_checks_static_and_dynamic_argument_types",
+          "cli_limits_count_and_utf8_bytes_before_grouping"
+        ]
+      },
+      "tutorial_matrix": {
+        "page": "docs/UseDocs/library/cli.md",
+        "cargo_target": "20o_b3_cli_tutorial",
+        "vm": "cli_tutorial_matches_vm_golden",
+        "native": "cli_tutorial_matches_native_golden",
+        "native_features": [
+          "args-cli-native-test"
+        ],
+        "golden_bytes": 58,
+        "capabilities": {
+          "mask": "0x20",
+          "names": [
+            "stdout"
+          ]
+        },
+        "planned_front_matter": true,
+        "exact_test_registered": false
+      },
+      "module_upgrade_checks": {
+        "A": [
+          "固定源码数组逐字对账。辅助入口零宿主能力，教程的 print 单独需要 stdout。"
+        ],
+        "C": [
+          "核对空输入、分隔符首/中/尾/无，保留后续分隔符及空项、重复值和 NUL。校验两组新结果、静态与动态类型、输入与输出预算、零宿主能力及纯 Xiao 实现。",
+          "以 256/512/1,024 项分别测分隔符首/中/尾/无，并核对最大总字节和输出预算。"
+        ]
+      },
+      "rollback_conditions": [
+        "返回形状、分组、顺序、保留值、容器归属或限额失配，或分组函数引入宿主能力或新增 intrinsic 依赖。"
+      ]
+    },
+    {
+      "module": "stdlib.fs",
+      "import_paths": [
+        "std.fs",
+        "stdlib.fs"
+      ],
+      "registry_fields": {
+        "current_stage": "20O-B3-3",
+        "code": [
+          "stdlib/fs.xiao",
+          "core/rust/crates/xiao-runtime/src/filesystem.rs",
+          "core/rust/crates/xiao-runtime/src/abi_fs.rs"
+        ],
+        "tests": [
+          "core/rust/crates/xiao-driver/tests/20o_b3_fs_tutorial.rs",
+          "core/rust/crates/xiao-runtime/src/filesystem_tests.rs",
+          "tests/fixtures/docs/fs"
+        ],
+        "usedocs": [
+          "docs/DevDocs/assets/20o-b3/entry-20261124-b3-0e/tutorials/fs.md"
+        ]
+      },
+      "status_diff": {
+        "current": "planned",
+        "candidate": "planned",
+        "conditional_upgrade": {
+          "decision": "仅在共同与专项前提齐备、D 复核后纳入同一状态候选",
+          "registry_status": {
+            "from": "planned",
+            "to": "verified"
+          },
+          "tutorial_status": {
+            "path": "docs/UseDocs/library/fs.md",
+            "from": "planned",
+            "to": "verified"
+          },
+          "stage": {
+            "from": "20O-B3-3",
+            "to": "20O-B3-3/20O-B3-7",
+            "applies_to": [
+              "registry",
+              "tutorial_front_matter"
+            ]
+          },
+          "usedocs_add": [
+            "docs/UseDocs/library/fs.md"
+          ],
+          "tests_add": []
+        }
+      },
+      "exports": [
+        {
+          "name": "write_text",
+          "signature": "(str path, str text, bool overwrite) -> none",
+          "intrinsic_id": 55,
+          "intrinsic": "os_fs_write_text",
+          "capability_mask": "0x01",
+          "effect": "writes_filesystem"
+        },
+        {
+          "name": "list_dir",
+          "signature": "(str path) -> [str]",
+          "intrinsic_id": 56,
+          "intrinsic": "os_fs_list_dir",
+          "capability_mask": "0x01",
+          "effect": "reads_filesystem_and_allocates"
+        },
+        {
+          "name": "remove",
+          "signature": "(str path) -> none",
+          "intrinsic_id": 57,
+          "intrinsic": "os_fs_remove",
+          "capability_mask": "0x01",
+          "effect": "writes_filesystem"
+        },
+        {
+          "name": "rename",
+          "signature": "(str source, str destination, bool overwrite) -> none",
+          "intrinsic_id": 58,
+          "intrinsic": "os_fs_rename",
+          "capability_mask": "0x01",
+          "effect": "writes_filesystem"
+        },
+        {
+          "name": "metadata",
+          "signature": "(str path) -> dict<str, int>",
+          "intrinsic_id": 59,
+          "intrinsic": "os_fs_metadata",
+          "capability_mask": "0x01",
+          "effect": "reads_filesystem_and_allocates"
+        }
+      ],
+      "errors": {
+        "X06-RUNTIME-026": "缺少 filesystem",
+        "X06-RUNTIME-012": "非法路径或原生名称编码",
+        "X06-RUNTIME-009": "文件时间或尺寸无法表示",
+        "X06-RUNTIME-011": "受控结果分配失败",
+        "FS_LIMIT_EXCEEDED": "路径、文本或枚举预算超限",
+        "FS_EXISTS": "禁止覆盖时目标目录项已存在",
+        "FS_UNSUPPORTED": "宿主无法提供所需原子语义",
+        "FS_IO_FAILED": "宿主 I/O 失败，附带可观察清理原因",
+        "FS_TIMEOUT": "10 秒操作期限"
+      },
+      "limits": {
+        "per_path_max_utf8_bytes": 4096,
+        "write_text_max_bytes": 8388608,
+        "list_dir_max_items": 1024,
+        "list_dir_item_max_utf8_bytes": 4096,
+        "list_dir_total_max_utf8_bytes": 65536,
+        "operation_timeout_seconds": 10
+      },
+      "registered_test_entries": {
+        "20o_b3_fs_tutorial.rs": [
+          "fs_tutorial_matches_vm_golden",
+          "fs_tutorial_matches_native_golden",
+          "native::fs_tutorial_matches_native_golden"
+        ],
+        "filesystem_tests.rs": [
+          "fs_error_order_and_budgets_precede_host_calls"
+        ]
+      },
+      "tutorial_matrix": {
+        "page": "docs/UseDocs/library/fs.md",
+        "cargo_target": "20o_b3_fs_tutorial",
+        "vm": "fs_tutorial_matches_vm_golden",
+        "native": "fs_tutorial_matches_native_golden",
+        "native_features": [
+          "fs-native-test"
+        ],
+        "golden_bytes": 32,
+        "capabilities": {
+          "mask": "0x21",
+          "names": [
+            "filesystem",
+            "stdout"
+          ]
+        },
+        "planned_front_matter": true,
+        "exact_test_registered": true
+      },
+      "module_upgrade_checks": {
+        "A": [
+          "单独准备空 demo，双路径捕获 FS_EXISTS，保留完整 stdout，退出后检查 demo 为空。"
+        ],
+        "C": [
+          "核对 cwd、绝对路径、..、中间与末段链接、宿主权限、与 stdlib.os 句柄入口分工。",
+          "核对同目录原子写、覆盖与排他重命名、提交前旧目录项与暂存清理、提交后保留、枚举/元数据、错误优先级和运行控制。",
+          "在独占目录测 1/2/4/8 MiB 原子写和 256/512/1,024 项枚举，另测删除、重命名和元数据。"
+        ]
+      },
+      "rollback_conditions": [
+        "覆盖或排他语义、符号链接、权限、原子性、暂存清理、错误或边界预算失配，或教程与登记声称提供未交付的受限文件系统模式。"
+      ]
+    },
+    {
+      "module": "stdlib.env",
+      "import_paths": [
+        "std.env",
+        "stdlib.env"
+      ],
+      "registry_fields": {
+        "current_stage": "20O-B3-4",
+        "code": [
+          "stdlib/env.xiao",
+          "core/rust/crates/xiao-runtime/src/environment.rs",
+          "core/rust/crates/xiao-runtime/src/abi_env.rs",
+          "core/rust/crates/xiao-driver/src/bin/b3_env_performance.rs"
+        ],
+        "tests": [
+          "core/rust/crates/xiao-driver/tests/20o_b3_env.rs",
+          "core/rust/crates/xiao-driver/tests/20o_b3_env_tutorial.rs",
+          "core/rust/crates/xiao-runtime/src/abi_env_tests.rs",
+          "tests/fixtures/docs/env"
+        ],
+        "usedocs": [
+          "docs/DevDocs/20o-b3-4-env-implementation-plan.md",
+          "docs/DevDocs/assets/20o-b3/entry-20261124-b3-0e/tutorials/env.md"
+        ]
+      },
+      "status_diff": {
+        "current": "planned",
+        "candidate": "planned",
+        "conditional_upgrade": {
+          "decision": "仅在共同与专项前提齐备、D 复核后纳入同一状态候选",
+          "registry_status": {
+            "from": "planned",
+            "to": "verified"
+          },
+          "tutorial_status": {
+            "path": "docs/UseDocs/library/env.md",
+            "from": "planned",
+            "to": "verified"
+          },
+          "stage": {
+            "from": "20O-B3-4",
+            "to": "20O-B3-4/20O-B3-7",
+            "applies_to": [
+              "registry",
+              "tutorial_front_matter"
+            ]
+          },
+          "usedocs_add": [
+            "docs/UseDocs/library/env.md"
+          ],
+          "tests_add": []
+        }
+      },
+      "exports": [
+        {
+          "name": "get",
+          "signature": "(str name) -> [str]",
+          "intrinsic_id": 60,
+          "intrinsic": "os_env_get",
+          "capability_mask": "0x80",
+          "effect": "reads_environment_and_allocates"
+        },
+        {
+          "name": "set",
+          "signature": "(str name, str value) -> none",
+          "intrinsic_id": 61,
+          "intrinsic": "os_env_set",
+          "capability_mask": "0x80",
+          "effect": "writes_environment"
+        },
+        {
+          "name": "unset",
+          "signature": "(str name) -> bool",
+          "intrinsic_id": 62,
+          "intrinsic": "os_env_unset",
+          "capability_mask": "0x80",
+          "effect": "writes_environment"
+        }
+      ],
+      "errors": {
+        "X06-RUNTIME-026": "访问运行快照缺少 environment",
+        "X06-RUNTIME-012": "调用的名称非法或值含 NUL",
+        "X06-RUNTIME-011": "受控结果分配失败",
+        "X09-DRIVER-006": "入口快照非法，应用执行前拒绝并退出 2",
+        "X09-DRIVER-007": "入口快照超限，应用执行前拒绝并退出 2",
+        "ENV_LIMIT_EXCEEDED": "运行内更新将超过预算，保留旧值"
+      },
+      "limits": {
+        "environment_bit": 7,
+        "max_pairs": 1024,
+        "name_max_utf8_bytes": 256,
+        "value_max_utf8_bytes": 65536,
+        "total_max_utf8_bytes": 1048576
+      },
+      "registered_test_entries": {
+        "20o_b3_env.rs": [
+          "vm_environment_errors_and_byte_limits",
+          "vm_snapshots_are_distinct_and_invalid_input_is_rejected_before_execution",
+          "vm_environment_is_shared_with_workers_and_uses_run_control"
+        ],
+        "20o_b3_env_tutorial.rs": [
+          "env_tutorial_matches_vm_golden",
+          "env_tutorial_matches_native_golden"
+        ],
+        "abi_env_tests.rs": [
+          "env_abi_status_output_and_ownership"
+        ]
+      },
+      "tutorial_matrix": {
+        "page": "docs/UseDocs/library/env.md",
+        "cargo_target": "20o_b3_env_tutorial",
+        "vm": "env_tutorial_matches_vm_golden",
+        "native": "env_tutorial_matches_native_golden",
+        "native_features": [],
+        "golden_bytes": 55,
+        "capabilities": {
+          "mask": "0xA0",
+          "names": [
+            "environment",
+            "stdout"
+          ]
+        },
+        "planned_front_matter": true,
+        "exact_test_registered": true
+      },
+      "module_upgrade_checks": {
+        "A": [
+          "固定合成环境对，受控原生入口保留注入原件并逐字核对缺失、空值及删改输出。"
+        ],
+        "C": [
+          "核对 bit 7 与默认掩码、快照接纳和宿主隔离、Windows 名称大小写、严格编码、缺失与空值、并发可见性和提交前控制。",
+          "核对各档预算、006/007 和运行内超限保留旧值。以 256/512/1,024 对测快照构建和固定次数读/替换/删，复核满额同名替换与超限。"
+        ]
+      },
+      "rollback_conditions": [
+        "权限、空值与缺失、快照或宿主隔离、可见性、严格编码、配额、提交前控制任一失配，或对外声明越过已裁定的能力预检范围。"
+      ]
+    },
+    {
+      "module": "stdlib.log",
+      "import_paths": [
+        "std.log",
+        "stdlib.log"
+      ],
+      "registry_fields": {
+        "current_stage": "20O-B3-5",
+        "code": [
+          "stdlib/log.xiao",
+          "core/rust/crates/xiao-runtime/src/log.rs",
+          "core/rust/crates/xiao-vm/src/semantics/log_intrinsics.rs",
+          "core/rust/crates/xiao-runtime/src/abi_log.rs",
+          "core/rust/crates/xiao-runtime/src/abi_log_stdout.rs"
+        ],
+        "tests": [
+          "core/rust/crates/xiao-runtime/src/log_tests.rs",
+          "core/rust/crates/xiao-vm/src/semantics/log_intrinsics_tests.rs",
+          "core/rust/crates/xiao-driver/tests/20o_b3_log_vm.rs",
+          "core/rust/crates/xiao-runtime/src/abi_log_tests.rs",
+          "core/rust/crates/xiao-driver/tests/20o_b3_log_native.rs",
+          "core/rust/crates/xiao-driver/tests/20o_b3_log_tutorial.rs",
+          "tests/fixtures/docs/log"
+        ],
+        "usedocs": [
+          "docs/DevDocs/20o-b3-5-log-implementation-plan.md",
+          "docs/DevDocs/assets/20o-b3/entry-20261124-b3-0e/tutorials/log.md",
+          "docs/DevDocs/assets/20o-b3/entry-20261128-b3-5/REPORT-C.md"
+        ]
+      },
+      "status_diff": {
+        "current": "planned",
+        "candidate": "planned",
+        "conditional_upgrade": {
+          "decision": "仅在共同与专项前提齐备、D 复核后纳入同一状态候选",
+          "registry_status": {
+            "from": "planned",
+            "to": "verified"
+          },
+          "tutorial_status": {
+            "path": "docs/UseDocs/library/log.md",
+            "from": "planned",
+            "to": "verified"
+          },
+          "stage": {
+            "from": "20O-B3-5",
+            "to": "20O-B3-5/20O-B3-7",
+            "applies_to": [
+              "registry",
+              "tutorial_front_matter"
+            ]
+          },
+          "usedocs_add": [
+            "docs/UseDocs/library/log.md"
+          ],
+          "tests_add": []
+        }
+      },
+      "exports": [
+        {
+          "name": "write",
+          "signature": "(str level, str message, str target) -> none",
+          "intrinsic_id": 63,
+          "intrinsic": "os_log_write",
+          "capability_mask": "0x22",
+          "effect": "reads_clock_and_writes_stdout"
+        }
+      ],
+      "errors": {
+        "X06-RUNTIME-026": "写日志缺少 clock 或 stdout，按 clock 后 stdout 检查",
+        "X06-RUNTIME-012": "级别或目标非法，消息含 CR、LF 或 NUL，或宿主时钟失败",
+        "X06-RUNTIME-009": "时间或相关转换溢出",
+        "X06-RUNTIME-011": "受控分配失败",
+        "LOG_LIMIT_EXCEEDED": "消息字节数、运行交付次数或累计编码字节超限",
+        "LOG_OUTPUT_FAILED": "运行输出端写入或刷新失败，保留已交付前缀",
+        "LOG_TIMEOUT": "10 秒操作期限，保留已交付前缀"
+      },
+      "limits": {
+        "message_max_utf8_bytes": 4096,
+        "encoded_record_max_bytes": 4128,
+        "per_run_max_attempts": 1024,
+        "per_run_max_encoded_bytes": 1048576,
+        "operation_timeout_seconds": 10
+      },
+      "registered_test_entries": {
+        "log_tests.rs": [
+          "four_levels_empty_and_multibyte_messages_use_fixed_utc_and_flush"
+        ],
+        "log_intrinsics_tests.rs": [
+          "vm_reports_admission_write_and_flush_failures_at_the_call_site",
+          "vm_run_controls_leave_written_bytes_and_finish_cleanup"
+        ],
+        "20o_b3_log_vm.rs": [
+          "production_vm_checks_both_bits_and_keeps_the_intrinsic_call_span",
+          "child_writes_use_one_run_quota_and_capture_even_with_one_debug_event"
+        ],
+        "abi_log_tests.rs": [
+          "native_log_checks_both_capabilities_before_admission",
+          "native_log_faults_preserve_bytes_and_attempts"
+        ],
+        "20o_b3_log_native.rs": [
+          "log_native_enforces_each_bit_and_releases_inputs",
+          "log_native_tasks_share_run_quota",
+          "log_native_control_reaches_generated_code"
+        ],
+        "20o_b3_log_tutorial.rs": [
+          "log_tutorial_matches_vm_golden",
+          "log_tutorial_matches_native_golden"
+        ]
+      },
+      "tutorial_matrix": {
+        "page": "docs/UseDocs/library/log.md",
+        "cargo_target": "20o_b3_log_tutorial",
+        "vm": "log_tutorial_matches_vm_golden",
+        "native": "log_tutorial_matches_native_golden",
+        "native_features": [],
+        "golden_bytes": 103,
+        "capabilities": {
+          "mask": "0x22",
+          "names": [
+            "clock",
+            "stdout"
+          ]
+        },
+        "planned_front_matter": true,
+        "exact_test_registered": true
+      },
+      "module_upgrade_checks": {
+        "A": [
+          "按同一固定墙钟逐字核对 stdout 与已捕获的 X06-RUNTIME-012。额外以 TZ=JST-9 复核 UTC 输出，独立计数。"
+        ],
+        "C": [
+          "核对 clock/stdout 单缺位、级别和 UTC 毫秒、时区、记录边界、并发记录的后端范围、刷新、短写、断管、权限与错误顺序及运行控制。",
+          "核对消息、单条编码与运行级次数和累计字节限额，10 秒期限和已写前缀。以 256/512/1,024 条 64 字节消息测实际交付和刷新，每次重复使用新运行视图。"
+        ]
+      },
+      "rollback_conditions": [
+        "授权、UTC 记录、stdout 刷新、已写前缀、错误、配额、操作期限或性能任一失配，或教程/登记中的并发范围超出实际证据。"
+      ]
+    }
+  ],
+  "actual_diff": [
+    {
+      "module": "stdlib.time",
+      "field": "status",
+      "from": "planned",
+      "to": "verified"
+    },
+    {
+      "module": "stdlib.args",
+      "field": "status",
+      "from": "planned",
+      "to": "verified"
+    },
+    {
+      "module": "stdlib.cli",
+      "field": "status",
+      "from": "planned",
+      "to": "verified"
+    },
+    {
+      "module": "stdlib.fs",
+      "field": "status",
+      "from": "planned",
+      "to": "verified"
+    },
+    {
+      "module": "stdlib.env",
+      "field": "status",
+      "from": "planned",
+      "to": "verified"
+    },
+    {
+      "module": "stdlib.log",
+      "field": "status",
+      "from": "planned",
+      "to": "verified"
+    }
+  ],
+  "b3_7f": {
+    "batch": "B3-7F-CLOSE",
+    "decision_owner": "调度中枢",
+    "authorized_when_complete": true,
+    "authorization_condition_met": false,
+    "decision": "macOS 资源逐例通过行和 Windows CI 载体逐件链接命令仍缺证。",
+    "modules": [
+      {
+        "module": "stdlib.time",
+        "from": "planned",
+        "candidate": "verified",
+        "applied": "planned",
+        "eligible": false,
+        "missing_required_cases": [
+          "time.resources.macOS",
+          "time.coff.Windows"
+        ],
+        "rollback_conditions": [
+          "UTC、单调钟或精度、格式化域、能力、错误与取消顺序、等待预算、清理或冻结黄金任一失配。"
+        ]
+      },
+      {
+        "module": "stdlib.args",
+        "from": "planned",
+        "candidate": "verified",
+        "applied": "planned",
+        "eligible": false,
+        "missing_required_cases": [
+          "args.resources.macOS",
+          "args.coff.Windows"
+        ],
+        "rollback_conditions": [
+          "程序名或 argv 预期与实际启动路径错绑，二次拆分引号、有损解码、空参数丢失、快照隔离、能力、错误或限额失配。"
+        ]
+      },
+      {
+        "module": "stdlib.cli",
+        "from": "planned",
+        "candidate": "verified",
+        "applied": "planned",
+        "eligible": false,
+        "missing_required_cases": [
+          "cli.resources.macOS",
+          "cli.coff.Windows"
+        ],
+        "rollback_conditions": [
+          "返回形状、分组、顺序、保留值、容器归属或限额失配，或分组函数引入宿主能力或新增 intrinsic 依赖。"
+        ]
+      },
+      {
+        "module": "stdlib.fs",
+        "from": "planned",
+        "candidate": "verified",
+        "applied": "planned",
+        "eligible": false,
+        "missing_required_cases": [
+          "fs.resources.macOS",
+          "fs.coff.Windows"
+        ],
+        "rollback_conditions": [
+          "覆盖或排他语义、符号链接、权限、原子性、暂存清理、错误或边界预算失配，或教程与登记声称提供未交付的受限文件系统模式。"
+        ]
+      },
+      {
+        "module": "stdlib.env",
+        "from": "planned",
+        "candidate": "verified",
+        "applied": "planned",
+        "eligible": false,
+        "missing_required_cases": [
+          "env.resources.macOS",
+          "env.coff.Windows"
+        ],
+        "rollback_conditions": [
+          "权限、空值与缺失、快照或宿主隔离、可见性、严格编码、配额、提交前控制任一失配，或对外声明越过已裁定的能力预检范围。"
+        ]
+      },
+      {
+        "module": "stdlib.log",
+        "from": "planned",
+        "candidate": "verified",
+        "applied": "planned",
+        "eligible": false,
+        "missing_required_cases": [
+          "log.resources.macOS",
+          "log.coff.Windows"
+        ],
+        "rollback_conditions": [
+          "授权、UTC 记录、stdout 刷新、已写前缀、错误、配额、操作期限或性能任一失配，或教程/登记中的并发范围超出实际证据。"
+        ]
+      }
+    ],
+    "rollback_conditions": [
+      "任一已冻结必测失败、缺证或不可验证，包括教程/黄金失配、精确入口零或多命中、缺平台/档位、产品产物验证不完整。",
+      "当前候选与证据的版本、提交/tree、工具链、夹具、Runtime、产物或同次链接 map 摘要错绑。",
+      "登记状态与教程 front matter 错配，核对入口不可达，状态候选的既有门禁失败，或出现模块专项撤回条件。"
+    ],
+    "reviewed_registry": {
+      "bytes": 82992,
+      "sha256": "51765d470668c5a75d97ffa706607e82a2171deb8c911ee7d0674494948de44d"
+    },
+    "closeout_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/closeout.json",
+    "usedocs_gate": {
+      "code": "A0-DOCS-002",
+      "checker": "tools/repo-check/src/docs.ts",
+      "requirement": "登记为 verified 的模块至少对应一个 verified UseDocs 页面。",
+      "verified_pages": 0
+    }
+  },
+  "b3_7g": {
+    "batch": "B3-7G-FINAL",
+    "decision_owner": "调度中枢",
+    "authorized_when_complete": true,
+    "authorization_condition_met": false,
+    "decision": "macOS 资源逐例通过行和 Windows CI 载体逐件链接命令仍缺证。",
+    "modules": [
+      {
+        "module": "stdlib.time",
+        "from": "planned",
+        "candidate": "verified",
+        "applied": "planned",
+        "eligible": false,
+        "missing_required_cases": [
+          "time.resources.macOS",
+          "time.coff.Windows"
+        ],
+        "rollback_conditions": [
+          "UTC、单调钟或精度、格式化域、能力、错误与取消顺序、等待预算、清理或冻结黄金任一失配。"
+        ]
+      },
+      {
+        "module": "stdlib.args",
+        "from": "planned",
+        "candidate": "verified",
+        "applied": "planned",
+        "eligible": false,
+        "missing_required_cases": [
+          "args.resources.macOS",
+          "args.coff.Windows"
+        ],
+        "rollback_conditions": [
+          "程序名或 argv 预期与实际启动路径错绑，二次拆分引号、有损解码、空参数丢失、快照隔离、能力、错误或限额失配。"
+        ]
+      },
+      {
+        "module": "stdlib.cli",
+        "from": "planned",
+        "candidate": "verified",
+        "applied": "planned",
+        "eligible": false,
+        "missing_required_cases": [
+          "cli.resources.macOS",
+          "cli.coff.Windows"
+        ],
+        "rollback_conditions": [
+          "返回形状、分组、顺序、保留值、容器归属或限额失配，或分组函数引入宿主能力或新增 intrinsic 依赖。"
+        ]
+      },
+      {
+        "module": "stdlib.fs",
+        "from": "planned",
+        "candidate": "verified",
+        "applied": "planned",
+        "eligible": false,
+        "missing_required_cases": [
+          "fs.resources.macOS",
+          "fs.coff.Windows"
+        ],
+        "rollback_conditions": [
+          "覆盖或排他语义、符号链接、权限、原子性、暂存清理、错误或边界预算失配，或教程与登记声称提供未交付的受限文件系统模式。"
+        ]
+      },
+      {
+        "module": "stdlib.env",
+        "from": "planned",
+        "candidate": "verified",
+        "applied": "planned",
+        "eligible": false,
+        "missing_required_cases": [
+          "env.resources.macOS",
+          "env.coff.Windows"
+        ],
+        "rollback_conditions": [
+          "权限、空值与缺失、快照或宿主隔离、可见性、严格编码、配额、提交前控制任一失配，或对外声明越过已裁定的能力预检范围。"
+        ]
+      },
+      {
+        "module": "stdlib.log",
+        "from": "planned",
+        "candidate": "verified",
+        "applied": "planned",
+        "eligible": false,
+        "missing_required_cases": [
+          "log.resources.macOS",
+          "log.coff.Windows"
+        ],
+        "rollback_conditions": [
+          "授权、UTC 记录、stdout 刷新、已写前缀、错误、配额、操作期限或性能任一失配，或教程/登记中的并发范围超出实际证据。"
+        ]
+      }
+    ],
+    "rollback_conditions": [
+      "任一已冻结必测失败、缺证或不可验证，包括教程/黄金失配、精确入口零或多命中、缺平台/档位、产品产物验证不完整。",
+      "当前候选与证据的版本、提交/tree、工具链、夹具、Runtime、产物或同次链接 map 摘要错绑。",
+      "登记状态与教程 front matter 错配，核对入口不可达，状态候选的既有门禁失败，或出现模块专项撤回条件。"
+    ],
+    "rollback_actions": [
+      "撤回本轮状态差分。若后续已应用状态候选，逐模块把已改字段恢复至 reviewed_snapshot 的 planned 快照，包括 registry 与教程 front matter 中本轮改动的状态、stage 和登记路径。",
+      "若任一冻结必测缺项或不可验证，按计划第八节以六模块 planned 快照交付受限回执，保留已取得原件、实际阻塞、首败、复跑命令和归属。",
+      "由原所有者补齐产品或证据后，用新的固定身份复验受影响行，再由 D 核对资格与同一状态候选的门禁。"
+    ],
+    "actual_diff": [],
+    "reviewed_registry": {
+      "bytes": 82992,
+      "sha256": "51765d470668c5a75d97ffa706607e82a2171deb8c911ee7d0674494948de44d"
+    },
+    "closeout_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/closeout.json",
+    "usedocs_gate": {
+      "code": "A0-DOCS-002",
+      "checker": "tools/repo-check/src/docs.ts",
+      "requirement": "登记为 verified 的模块至少对应一个 verified UseDocs 页面。",
+      "verified_pages": 0
+    }
+  },
+  "b3_7h": {
+    "batch": "B3-7H-CLOSE",
+    "decision_owner": "调度中枢",
+    "authorized_when_complete": true,
+    "authorization_condition_met": false,
+    "decision": "三平台执行证据齐备。六份正式教程仍为 planned，仅升级 registry 的候选触发六条 A0-DOCS-002。",
+    "modules": [
+      {
+        "module": "stdlib.time",
+        "from": "planned",
+        "candidate": "verified",
+        "applied": "planned",
+        "eligible": false,
+        "missing_required_cases": [
+          "time.usedocs.verified"
+        ],
+        "rollback_conditions": [
+          "UTC、单调钟或精度、格式化域、能力、错误与取消顺序、等待预算、清理或冻结黄金任一失配。"
+        ]
+      },
+      {
+        "module": "stdlib.args",
+        "from": "planned",
+        "candidate": "verified",
+        "applied": "planned",
+        "eligible": false,
+        "missing_required_cases": [
+          "args.usedocs.verified"
+        ],
+        "rollback_conditions": [
+          "程序名或 argv 预期与实际启动路径错绑，二次拆分引号、有损解码、空参数丢失、快照隔离、能力、错误或限额失配。"
+        ]
+      },
+      {
+        "module": "stdlib.cli",
+        "from": "planned",
+        "candidate": "verified",
+        "applied": "planned",
+        "eligible": false,
+        "missing_required_cases": [
+          "cli.usedocs.verified"
+        ],
+        "rollback_conditions": [
+          "返回形状、分组、顺序、保留值、容器归属或限额失配，或分组函数引入宿主能力或新增 intrinsic 依赖。"
+        ]
+      },
+      {
+        "module": "stdlib.fs",
+        "from": "planned",
+        "candidate": "verified",
+        "applied": "planned",
+        "eligible": false,
+        "missing_required_cases": [
+          "fs.usedocs.verified"
+        ],
+        "rollback_conditions": [
+          "覆盖或排他语义、符号链接、权限、原子性、暂存清理、错误或边界预算失配，或教程与登记声称提供未交付的受限文件系统模式。"
+        ]
+      },
+      {
+        "module": "stdlib.env",
+        "from": "planned",
+        "candidate": "verified",
+        "applied": "planned",
+        "eligible": false,
+        "missing_required_cases": [
+          "env.usedocs.verified"
+        ],
+        "rollback_conditions": [
+          "权限、空值与缺失、快照或宿主隔离、可见性、严格编码、配额、提交前控制任一失配，或对外声明越过已裁定的能力预检范围。"
+        ]
+      },
+      {
+        "module": "stdlib.log",
+        "from": "planned",
+        "candidate": "verified",
+        "applied": "planned",
+        "eligible": false,
+        "missing_required_cases": [
+          "log.usedocs.verified"
+        ],
+        "rollback_conditions": [
+          "授权、UTC 记录、stdout 刷新、已写前缀、错误、配额、操作期限或性能任一失配，或教程/登记中的并发范围超出实际证据。"
+        ]
+      }
+    ],
+    "rollback_conditions": [
+      "任一已冻结必测失败、缺证或不可验证，包括教程/黄金失配、精确入口零或多命中、缺平台/档位、产品产物验证不完整。",
+      "当前候选与证据的版本、提交/tree、工具链、夹具、Runtime、产物或同次链接 map 摘要错绑。",
+      "登记状态与教程 front matter 错配，核对入口不可达，状态候选的既有门禁失败，或出现模块专项撤回条件。"
+    ],
+    "rollback_actions": [
+      "撤回本轮状态差分。若后续已应用状态候选，逐模块把已改字段恢复至 reviewed_snapshot 的 planned 快照，包括 registry 与教程 front matter 中本轮改动的状态、stage 和登记路径。",
+      "若任一冻结必测缺项或不可验证，按计划第八节以六模块 planned 快照交付受限回执，保留已取得原件、实际阻塞、首败、复跑命令和归属。",
+      "由原所有者补齐产品或证据后，用新的固定身份复验受影响行，再由 D 核对资格与同一状态候选的门禁。"
+    ],
+    "actual_diff": [],
+    "reviewed_registry": {
+      "bytes": 82992,
+      "sha256": "51765d470668c5a75d97ffa706607e82a2171deb8c911ee7d0674494948de44d"
+    },
+    "closeout_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/closeout.json",
+    "usedocs_gate": {
+      "code": "A0-DOCS-002",
+      "checker": "tools/repo-check/src/docs.ts",
+      "requirement": "登记为 verified 的模块至少对应一个 verified UseDocs 页面。",
+      "verified_pages": 0,
+      "candidate_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/registry-candidate.json",
+      "candidate_exit": 1,
+      "proposed_diff": [
+        {
+          "module": "stdlib.log",
+          "field": "status",
+          "from": "planned",
+          "to": "verified"
+        },
+        {
+          "module": "stdlib.env",
+          "field": "status",
+          "from": "planned",
+          "to": "verified"
+        },
+        {
+          "module": "stdlib.fs",
+          "field": "status",
+          "from": "planned",
+          "to": "verified"
+        },
+        {
+          "module": "stdlib.args",
+          "field": "status",
+          "from": "planned",
+          "to": "verified"
+        },
+        {
+          "module": "stdlib.cli",
+          "field": "status",
+          "from": "planned",
+          "to": "verified"
+        },
+        {
+          "module": "stdlib.time",
+          "field": "status",
+          "from": "planned",
+          "to": "verified"
+        }
+      ]
+    }
+  },
+  "b3_7i": {
+    "batch": "B3-7I-REBUILD",
+    "decision_owner": "调度中枢",
+    "authorized_when_complete": true,
+    "authorization_condition_met": true,
+    "decision": "六模块必测齐备，六项状态差分已应用。",
+    "modules": [
+      {
+        "module": "stdlib.time",
+        "from": "planned",
+        "candidate": "verified",
+        "applied": "verified",
+        "eligible": true,
+        "missing_required_cases": [],
+        "rollback_conditions": [
+          "UTC、单调钟或精度、格式化域、能力、错误与取消顺序、等待预算、清理或冻结黄金任一失配。"
+        ]
+      },
+      {
+        "module": "stdlib.args",
+        "from": "planned",
+        "candidate": "verified",
+        "applied": "verified",
+        "eligible": true,
+        "missing_required_cases": [],
+        "rollback_conditions": [
+          "程序名或 argv 预期与实际启动路径错绑，二次拆分引号、有损解码、空参数丢失、快照隔离、能力、错误或限额失配。"
+        ]
+      },
+      {
+        "module": "stdlib.cli",
+        "from": "planned",
+        "candidate": "verified",
+        "applied": "verified",
+        "eligible": true,
+        "missing_required_cases": [],
+        "rollback_conditions": [
+          "返回形状、分组、顺序、保留值、容器归属或限额失配，或分组函数引入宿主能力或新增 intrinsic 依赖。"
+        ]
+      },
+      {
+        "module": "stdlib.fs",
+        "from": "planned",
+        "candidate": "verified",
+        "applied": "verified",
+        "eligible": true,
+        "missing_required_cases": [],
+        "rollback_conditions": [
+          "覆盖或排他语义、符号链接、权限、原子性、暂存清理、错误或边界预算失配，或教程与登记声称提供未交付的受限文件系统模式。"
+        ]
+      },
+      {
+        "module": "stdlib.env",
+        "from": "planned",
+        "candidate": "verified",
+        "applied": "verified",
+        "eligible": true,
+        "missing_required_cases": [],
+        "rollback_conditions": [
+          "权限、空值与缺失、快照或宿主隔离、可见性、严格编码、配额、提交前控制任一失配，或对外声明越过已裁定的能力预检范围。"
+        ]
+      },
+      {
+        "module": "stdlib.log",
+        "from": "planned",
+        "candidate": "verified",
+        "applied": "verified",
+        "eligible": true,
+        "missing_required_cases": [],
+        "rollback_conditions": [
+          "授权、UTC 记录、stdout 刷新、已写前缀、错误、配额、操作期限或性能任一失配，或教程/登记中的并发范围超出实际证据。"
+        ]
+      }
+    ],
+    "rollback_conditions": [
+      "任一已冻结必测失败、缺证或不可验证，包括教程/黄金失配、精确入口零或多命中、缺平台/档位、产品产物验证不完整。",
+      "当前候选与证据的版本、提交/tree、工具链、夹具、Runtime、产物或同次链接 map 摘要错绑。",
+      "登记状态与教程 front matter 错配，核对入口不可达，状态候选的既有门禁失败，或出现模块专项撤回条件。"
+    ],
+    "rollback_actions": [
+      "撤回本轮状态差分。若后续已应用状态候选，逐模块把已改字段恢复至 reviewed_snapshot 的 planned 快照，包括 registry 与教程 front matter 中本轮改动的状态、stage 和登记路径。",
+      "若任一冻结必测缺项或不可验证，按计划第八节以六模块 planned 快照交付受限回执，保留已取得原件、实际阻塞、首败、复跑命令和归属。",
+      "由原所有者补齐产品或证据后，用新的固定身份复验受影响行，再由 D 核对资格与同一状态候选的门禁。"
+    ],
+    "actual_diff": [
+      {
+        "module": "stdlib.time",
+        "field": "status",
+        "from": "planned",
+        "to": "verified"
+      },
+      {
+        "module": "stdlib.args",
+        "field": "status",
+        "from": "planned",
+        "to": "verified"
+      },
+      {
+        "module": "stdlib.cli",
+        "field": "status",
+        "from": "planned",
+        "to": "verified"
+      },
+      {
+        "module": "stdlib.fs",
+        "field": "status",
+        "from": "planned",
+        "to": "verified"
+      },
+      {
+        "module": "stdlib.env",
+        "field": "status",
+        "from": "planned",
+        "to": "verified"
+      },
+      {
+        "module": "stdlib.log",
+        "field": "status",
+        "from": "planned",
+        "to": "verified"
+      }
+    ],
+    "reviewed_registry": {
+      "bytes": 82998,
+      "sha256": "af92800502142a44147dc498b477a5d410794dd39376110f0277cabc4d9e75cf"
+    },
+    "closeout_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/closeout.json",
+    "usedocs_gate": {
+      "code": "A0-DOCS-002",
+      "checker": "tools/repo-check/src/docs.ts",
+      "requirement": "登记为 verified 的模块至少对应一个 verified UseDocs 页面。",
+      "verified_pages": 6,
+      "candidate_path": "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/registry-candidate.json",
+      "candidate_exit": 0,
+      "proposed_diff": []
+    }
+  }
+}

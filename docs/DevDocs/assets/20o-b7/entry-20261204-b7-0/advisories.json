@@ -1,0 +1,1355 @@
+{
+  "schema_version": 1,
+  "scope": "候选锁公告匹配、精确版本 yanked 核对及 OpenSSL 上游对照；产品依赖审计待执行",
+  "rustsec_database": {
+    "commit": "7a3b44c6877a878e00632e8177af5636e07403ee",
+    "committer_date_utc": "2026-12-03T17:26:27Z",
+    "archive": {
+      "path": "rustsec.tar.gz",
+      "url": "https://codeload.github.com/RustSec/advisory-db/tar.gz/7a3b44c6877a878e00632e8177af5636e07403ee",
+      "bytes": 627772,
+      "sha256": "00b62256dd65661f344c8e003d22a7ec21099ed0f52b2c354abf174a83830b55",
+      "attempt": 1,
+      "http_date": "Thu, 03 Dec 2026 20:25:28 GMT",
+      "failed_attempts": []
+    },
+    "count": 1597
+  },
+  "scanner": {
+    "name": "cargo-audit",
+    "version": "0.23.0",
+    "binary": {
+      "bytes": 15371776,
+      "sha256": "da6176c4ff085a66c3c56053d373b9599f72dabad90fc8e318f0f054929cbb5a"
+    },
+    "distribution": {
+      "bytes": 6158091,
+      "sha256": "aafeb61206730029601a72e669a12231f8674427e6248d02f6cb382cb36d56b4"
+    },
+    "upstream_release": "https://github.com/rustsec/rustsec/releases/tag/cargo-audit%2Fv0.23.0",
+    "command": "cargo audit --no-fetch --no-yanked --db <固定快照解包目录> --json --file <候选锁>"
+  },
+  "lock_results": {
+    "selected": {
+      "lock_sha256": "00790fbc6e87e3403a3d630f0366331d021bcb280332a498f84ebe026df8cc87",
+      "exit": 0,
+      "result": {
+        "database": {
+          "advisory-count": 1597,
+          "last-commit": null,
+          "last-updated": null
+        },
+        "lockfile": {
+          "dependency-count": 27
+        },
+        "settings": {
+          "target_arch": [],
+          "target_os": [],
+          "severity": null,
+          "ignore": [],
+          "informational_warnings": [
+            "unmaintained",
+            "unsound",
+            "notice"
+          ]
+        },
+        "vulnerabilities": {
+          "found": false,
+          "count": 0,
+          "list": []
+        },
+        "warnings": {}
+      },
+      "raw": "sources/audit-selected-2.stdout",
+      "sparse_index_yanked": []
+    },
+    "rustcrypto": {
+      "lock_sha256": "fdb44fffa8c03ef36b346bc500d6184db7d808346a87b8cb4f2844c9ca44d976",
+      "exit": 0,
+      "result": {
+        "database": {
+          "advisory-count": 1597,
+          "last-commit": null,
+          "last-updated": null
+        },
+        "lockfile": {
+          "dependency-count": 23
+        },
+        "settings": {
+          "target_arch": [],
+          "target_os": [],
+          "severity": null,
+          "ignore": [],
+          "informational_warnings": [
+            "unmaintained",
+            "unsound",
+            "notice"
+          ]
+        },
+        "vulnerabilities": {
+          "found": false,
+          "count": 0,
+          "list": []
+        },
+        "warnings": {}
+      },
+      "raw": "sources/audit-rustcrypto-2.stdout",
+      "sparse_index_yanked": []
+    },
+    "openssl": {
+      "lock_sha256": "14c4c2bd540ca561755d2549c42760193f2cd077cd9ba14c471350a34f73d436",
+      "exit": 0,
+      "result": {
+        "database": {
+          "advisory-count": 1597,
+          "last-commit": null,
+          "last-updated": null
+        },
+        "lockfile": {
+          "dependency-count": 19
+        },
+        "settings": {
+          "target_arch": [],
+          "target_os": [],
+          "severity": null,
+          "ignore": [],
+          "informational_warnings": [
+            "unmaintained",
+            "unsound",
+            "notice"
+          ]
+        },
+        "vulnerabilities": {
+          "found": false,
+          "count": 0,
+          "list": []
+        },
+        "warnings": {}
+      },
+      "raw": "sources/audit-openssl-2.stdout",
+      "sparse_index_yanked": []
+    }
+  },
+  "rustsec_name_matches_in_snapshot": [
+    {
+      "id": "RUSTSEC-2019-0029",
+      "crate": "chacha20",
+      "published": "2019-10-22",
+      "url": "https://github.com/RustCrypto/stream-ciphers/pull/64",
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "withdrawn": null,
+      "informational": null,
+      "ranges": {
+        "patched": [
+          ">= 0.2.3"
+        ]
+      },
+      "database_entry": "crates/chacha20/RUSTSEC-2019-0029.md",
+      "sha256": "f02361318232aa3202c954fd9cde3e2a688b0842f137d16ee22d042fac691c4c"
+    },
+    {
+      "id": "RUSTSEC-2026-0003",
+      "crate": "cmov",
+      "published": "2026-01-14",
+      "url": "https://github.com/RustCrypto/utils/commit/55977257e7c82a309d5e8abfdd380a774f0f9778",
+      "cvss": "CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:H/SI:N/SA:N",
+      "withdrawn": null,
+      "informational": null,
+      "ranges": {
+        "patched": [
+          ">= 0.4.4"
+        ]
+      },
+      "database_entry": "crates/cmov/RUSTSEC-2026-0003.md",
+      "sha256": "8a799904061d06edebf90395831c0b87f4c9b0c184592cd7447b8af80704f8ce"
+    },
+    {
+      "id": "RUSTSEC-2026-0385",
+      "crate": "ctutils",
+      "published": "2026-10-23",
+      "url": "https://github.com/RustCrypto/utils/pull/1569",
+      "cvss": null,
+      "withdrawn": null,
+      "informational": null,
+      "ranges": {
+        "patched": [
+          ">= 0.4.4"
+        ]
+      },
+      "database_entry": "crates/ctutils/RUSTSEC-2026-0385.md",
+      "sha256": "740cda311e8909e11ae85e31df3640168fed7ce4b426fa9987a2b53406ba4a11"
+    },
+    {
+      "id": "RUSTSEC-2019-0017",
+      "crate": "once_cell",
+      "published": "2019-09-01",
+      "url": "https://github.com/matklad/once_cell/issues/46",
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "withdrawn": null,
+      "informational": null,
+      "ranges": {
+        "patched": [
+          ">= 1.0.1"
+        ],
+        "unaffected": [
+          "< 0.2.5"
+        ]
+      },
+      "database_entry": "crates/once_cell/RUSTSEC-2019-0017.md",
+      "sha256": "bc7bd3623f56956b973c731bab193d6c70c0cf6d3ab0fe78005634b0e577b616"
+    },
+    {
+      "id": "RUSTSEC-2016-0001",
+      "crate": "openssl",
+      "published": "2016-11-05",
+      "url": "https://github.com/sfackler/rust-openssl/releases/tag/v0.9.0",
+      "cvss": "CVSS:3.0/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "withdrawn": null,
+      "informational": null,
+      "ranges": {
+        "patched": [
+          ">= 0.9.0"
+        ]
+      },
+      "database_entry": "crates/openssl/RUSTSEC-2016-0001.md",
+      "sha256": "29b4ce151f119045242cf9b55fe567b883db48e61c2d02d623dd0c82961f34d5"
+    },
+    {
+      "id": "RUSTSEC-2018-0010",
+      "crate": "openssl",
+      "published": "2018-06-01",
+      "url": "https://github.com/sfackler/rust-openssl/pull/942",
+      "cvss": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "withdrawn": null,
+      "informational": null,
+      "ranges": {
+        "patched": [
+          ">= 0.10.9"
+        ],
+        "unaffected": [
+          "< 0.10.8"
+        ]
+      },
+      "database_entry": "crates/openssl/RUSTSEC-2018-0010.md",
+      "sha256": "5475a06d2ab0590a60aa72ef49c112e44b48dc9a0f78606b804bce95be0f76f9"
+    },
+    {
+      "id": "RUSTSEC-2023-0022",
+      "crate": "openssl",
+      "published": "2023-03-24",
+      "url": "https://github.com/sfackler/rust-openssl/pull/1854",
+      "cvss": null,
+      "withdrawn": null,
+      "informational": null,
+      "ranges": {
+        "patched": [
+          ">= 0.10.48"
+        ]
+      },
+      "database_entry": "crates/openssl/RUSTSEC-2023-0022.md",
+      "sha256": "efc9ac3046838dfc5027e2a896f4364746c7d326ba76b5aa7bedfd287bf3892e"
+    },
+    {
+      "id": "RUSTSEC-2023-0023",
+      "crate": "openssl",
+      "published": "2023-03-24",
+      "url": "https://github.com/sfackler/rust-openssl/pull/1854",
+      "cvss": null,
+      "withdrawn": null,
+      "informational": null,
+      "ranges": {
+        "patched": [
+          ">= 0.10.48"
+        ]
+      },
+      "database_entry": "crates/openssl/RUSTSEC-2023-0023.md",
+      "sha256": "54e71224e4fcd4bb1436dc225ef7ac07f0897c789bd068c7bd8b32e1528f0509"
+    },
+    {
+      "id": "RUSTSEC-2023-0024",
+      "crate": "openssl",
+      "published": "2023-03-24",
+      "url": "https://github.com/sfackler/rust-openssl/pull/1854",
+      "cvss": null,
+      "withdrawn": null,
+      "informational": null,
+      "ranges": {
+        "patched": [
+          ">= 0.10.48"
+        ]
+      },
+      "database_entry": "crates/openssl/RUSTSEC-2023-0024.md",
+      "sha256": "ccb87123c00772736129ec8d6cec0a10d7ca60e405d5e586d0daba9de6d4d54c"
+    },
+    {
+      "id": "RUSTSEC-2023-0044",
+      "crate": "openssl",
+      "published": "2023-06-20",
+      "url": "https://github.com/sfackler/rust-openssl/issues/1965",
+      "cvss": null,
+      "withdrawn": null,
+      "informational": null,
+      "ranges": {
+        "patched": [
+          ">= 0.10.55"
+        ]
+      },
+      "database_entry": "crates/openssl/RUSTSEC-2023-0044.md",
+      "sha256": "f1efabc56862d52fbdb330c1786070b757b53fdb49de5cbeb193e6c6351d2de0"
+    },
+    {
+      "id": "RUSTSEC-2023-0072",
+      "crate": "openssl",
+      "published": "2023-11-23",
+      "url": "https://github.com/sfackler/rust-openssl/issues/2096",
+      "cvss": null,
+      "withdrawn": null,
+      "informational": "unsound",
+      "ranges": {
+        "patched": [
+          ">= 0.10.60"
+        ]
+      },
+      "database_entry": "crates/openssl/RUSTSEC-2023-0072.md",
+      "sha256": "83cf116cd6418f520bdc2530432a4db5a315b71b9864c5d1de84386620df3597"
+    },
+    {
+      "id": "RUSTSEC-2024-0357",
+      "crate": "openssl",
+      "published": "2024-07-21",
+      "url": "https://github.com/sfackler/rust-openssl/pull/2266",
+      "cvss": null,
+      "withdrawn": null,
+      "informational": null,
+      "ranges": {
+        "patched": [
+          ">= 0.10.66"
+        ]
+      },
+      "database_entry": "crates/openssl/RUSTSEC-2024-0357.md",
+      "sha256": "0115736b47f39bbab1238cef3b1d5cb96dd203810bf946e5303a6cd3b7de9e88"
+    },
+    {
+      "id": "RUSTSEC-2025-0004",
+      "crate": "openssl",
+      "published": "2025-02-02",
+      "url": "https://github.com/sfackler/rust-openssl/pull/2360",
+      "cvss": null,
+      "withdrawn": null,
+      "informational": null,
+      "ranges": {
+        "patched": [
+          ">= 0.10.70"
+        ]
+      },
+      "database_entry": "crates/openssl/RUSTSEC-2025-0004.md",
+      "sha256": "5e46fcd3b56419a2449e41afa28bef934029089f8fc597aa39bbe0922f33274e"
+    },
+    {
+      "id": "RUSTSEC-2025-0022",
+      "crate": "openssl",
+      "published": "2025-04-04",
+      "url": "https://github.com/sfackler/rust-openssl/pull/2390",
+      "cvss": null,
+      "withdrawn": null,
+      "informational": null,
+      "ranges": {
+        "patched": [
+          ">= 0.10.72"
+        ],
+        "unaffected": [
+          "< 0.10.39"
+        ]
+      },
+      "database_entry": "crates/openssl/RUSTSEC-2025-0022.md",
+      "sha256": "1cc11e4d1d3d006afe0820ecd1e31adf76144e440f1f68198e5a0e109b3396ac"
+    },
+    {
+      "id": "RUSTSEC-2026-0463",
+      "crate": "openssl",
+      "published": "2026-04-19",
+      "url": "https://github.com/rust-openssl/rust-openssl/pull/2604",
+      "cvss": null,
+      "withdrawn": null,
+      "informational": null,
+      "ranges": {
+        "patched": [
+          ">= 0.10.78"
+        ],
+        "unaffected": [
+          "< 0.10.24"
+        ]
+      },
+      "database_entry": "crates/openssl/RUSTSEC-2026-0463.md",
+      "sha256": "2089e3648426175bc9d556d4143e42f753e32cc7bd102b28eeb5aa5feae32971"
+    },
+    {
+      "id": "RUSTSEC-2026-0473",
+      "crate": "openssl",
+      "published": "2026-04-19",
+      "url": "https://github.com/rust-openssl/rust-openssl/pull/2606",
+      "cvss": null,
+      "withdrawn": null,
+      "informational": null,
+      "ranges": {
+        "patched": [
+          ">= 0.10.78"
+        ],
+        "unaffected": [
+          "< 0.9.27"
+        ]
+      },
+      "database_entry": "crates/openssl/RUSTSEC-2026-0473.md",
+      "sha256": "572ac6ed90e8c415e9efb372a9501de06237310ba0802e3a18fa44c418262083"
+    },
+    {
+      "id": "RUSTSEC-2026-0474",
+      "crate": "openssl",
+      "published": "2026-05-04",
+      "url": "https://github.com/rust-openssl/rust-openssl/pull/2631",
+      "cvss": null,
+      "withdrawn": null,
+      "informational": null,
+      "ranges": {
+        "patched": [
+          ">= 0.10.79"
+        ],
+        "unaffected": [
+          "< 0.9.7"
+        ]
+      },
+      "database_entry": "crates/openssl/RUSTSEC-2026-0474.md",
+      "sha256": "087943e9d57741f834bf9ab057dff47cee0344964e5c58fb3720517999d74a31"
+    },
+    {
+      "id": "RUSTSEC-2026-0475",
+      "crate": "openssl",
+      "published": "2026-04-19",
+      "url": "https://github.com/rust-openssl/rust-openssl/pull/2608",
+      "cvss": null,
+      "withdrawn": null,
+      "informational": null,
+      "ranges": {
+        "patched": [
+          ">= 0.10.78"
+        ],
+        "unaffected": [
+          "< 0.10.39"
+        ]
+      },
+      "database_entry": "crates/openssl/RUSTSEC-2026-0475.md",
+      "sha256": "e404e5125b6e04b69e4bab3cee4978f227f69ed527aa1d6d2c058e90db628c93"
+    },
+    {
+      "id": "RUSTSEC-2026-0476",
+      "crate": "openssl",
+      "published": "2026-05-04",
+      "url": "https://github.com/rust-openssl/rust-openssl/pull/2630",
+      "cvss": null,
+      "withdrawn": null,
+      "informational": null,
+      "ranges": {
+        "patched": [
+          ">= 0.10.79"
+        ],
+        "unaffected": [
+          "< 0.10.0"
+        ]
+      },
+      "database_entry": "crates/openssl/RUSTSEC-2026-0476.md",
+      "sha256": "faaabcc90d8d741b3145a7f6a1d6ad727e864b667e1f6006ab974c52a7750faa"
+    },
+    {
+      "id": "RUSTSEC-2026-0477",
+      "crate": "openssl",
+      "published": "2026-05-16",
+      "url": "https://github.com/rust-openssl/rust-openssl/pull/2638",
+      "cvss": null,
+      "withdrawn": null,
+      "informational": null,
+      "ranges": {
+        "patched": [
+          ">= 0.10.80"
+        ],
+        "unaffected": [
+          "< 0.10.50"
+        ]
+      },
+      "database_entry": "crates/openssl/RUSTSEC-2026-0477.md",
+      "sha256": "2fc403f04c822bbd8ff9b57b418ee20390b0009069431ee6867097f99b515d0d"
+    },
+    {
+      "id": "RUSTSEC-2026-0478",
+      "crate": "openssl",
+      "published": "2026-04-19",
+      "url": "https://github.com/rust-openssl/rust-openssl/pull/2607",
+      "cvss": null,
+      "withdrawn": null,
+      "informational": null,
+      "ranges": {
+        "patched": [
+          ">= 0.10.78"
+        ],
+        "unaffected": [
+          "< 0.9.24"
+        ]
+      },
+      "database_entry": "crates/openssl/RUSTSEC-2026-0478.md",
+      "sha256": "7dbe4fe4b8e0a774655158ab0bba462af48de07ec85e2798f966c1b8900d883c"
+    },
+    {
+      "id": "RUSTSEC-2026-0479",
+      "crate": "openssl",
+      "published": "2026-04-19",
+      "url": "https://github.com/rust-openssl/rust-openssl/pull/2605",
+      "cvss": null,
+      "withdrawn": null,
+      "informational": null,
+      "ranges": {
+        "patched": [
+          ">= 0.10.78"
+        ],
+        "unaffected": [
+          "< 0.9.0"
+        ]
+      },
+      "database_entry": "crates/openssl/RUSTSEC-2026-0479.md",
+      "sha256": "9bea768802d51347992a03d2a108defc6f07d6df5ea90a42d40e635ec3fc588e"
+    },
+    {
+      "id": "RUSTSEC-2020-0015",
+      "crate": "openssl-src",
+      "published": "2020-04-25",
+      "url": "https://www.openssl.org/news/secadv/20200421.txt",
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "withdrawn": null,
+      "informational": null,
+      "ranges": {
+        "patched": [
+          ">= 111.9"
+        ],
+        "unaffected": [
+          "< 111.6"
+        ]
+      },
+      "database_entry": "crates/openssl-src/RUSTSEC-2020-0015.md",
+      "sha256": "2c7eaafc4628ffe93b8b42c6b026c78a9515a30f00f469b359e8a61b11d06855"
+    },
+    {
+      "id": "RUSTSEC-2021-0055",
+      "crate": "openssl-src",
+      "published": "2021-05-01",
+      "url": "https://www.openssl.org/news/secadv/20210325.txt",
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "withdrawn": null,
+      "informational": null,
+      "ranges": {
+        "patched": [
+          ">= 111.15"
+        ]
+      },
+      "database_entry": "crates/openssl-src/RUSTSEC-2021-0055.md",
+      "sha256": "1645c095a87c5861b0ec7da2355235a7360b6ba6caf66954eda14ef490a5adc6"
+    },
+    {
+      "id": "RUSTSEC-2021-0056",
+      "crate": "openssl-src",
+      "published": "2021-05-01",
+      "url": "https://www.openssl.org/news/secadv/20210325.txt",
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+      "withdrawn": null,
+      "informational": null,
+      "ranges": {
+        "patched": [
+          ">= 111.15"
+        ],
+        "unaffected": [
+          "< 111.11"
+        ]
+      },
+      "database_entry": "crates/openssl-src/RUSTSEC-2021-0056.md",
+      "sha256": "56d11ce7018f8c8cc81282e5d13f07bfa0c89e7c265861fd70e081832496f436"
+    },
+    {
+      "id": "RUSTSEC-2021-0057",
+      "crate": "openssl-src",
+      "published": "2021-05-01",
+      "url": "https://www.openssl.org/news/secadv/20210216.txt",
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "withdrawn": null,
+      "informational": null,
+      "ranges": {
+        "patched": [
+          ">= 111.14"
+        ]
+      },
+      "database_entry": "crates/openssl-src/RUSTSEC-2021-0057.md",
+      "sha256": "3f6dbe4a087de72a6ee4dee6f39b8b2a4a5a2052927baa7c1b449ba139c150a7"
+    },
+    {
+      "id": "RUSTSEC-2021-0058",
+      "crate": "openssl-src",
+      "published": "2021-05-01",
+      "url": "https://www.openssl.org/news/secadv/20210216.txt",
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "withdrawn": null,
+      "informational": null,
+      "ranges": {
+        "patched": [
+          ">= 111.14"
+        ]
+      },
+      "database_entry": "crates/openssl-src/RUSTSEC-2021-0058.md",
+      "sha256": "70ad4d5fe6dc6dc11c4143799a979dabceb6a923888e22baca6c6935b5f46cfb"
+    },
+    {
+      "id": "RUSTSEC-2021-0097",
+      "crate": "openssl-src",
+      "published": "2021-08-24",
+      "url": "https://www.openssl.org/news/secadv/20210824.txt",
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "withdrawn": null,
+      "informational": null,
+      "ranges": {
+        "patched": [
+          ">= 111.16"
+        ]
+      },
+      "database_entry": "crates/openssl-src/RUSTSEC-2021-0097.md",
+      "sha256": "f8e3b3a89bea7f08adfed792732e3e4a4b84c0b13c6a38e000948cac83cce8f3"
+    },
+    {
+      "id": "RUSTSEC-2021-0098",
+      "crate": "openssl-src",
+      "published": "2021-08-24",
+      "url": "https://www.openssl.org/news/secadv/20210824.txt",
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:H",
+      "withdrawn": null,
+      "informational": null,
+      "ranges": {
+        "patched": [
+          ">= 111.16"
+        ]
+      },
+      "database_entry": "crates/openssl-src/RUSTSEC-2021-0098.md",
+      "sha256": "19e5791711c9aa86a6461b82433c4dc408b2c3755dba5c0475e9e6ded0a32727"
+    },
+    {
+      "id": "RUSTSEC-2021-0129",
+      "crate": "openssl-src",
+      "published": "2021-12-14",
+      "url": "https://www.openssl.org/news/secadv/20211214.txt",
+      "cvss": null,
+      "withdrawn": null,
+      "informational": null,
+      "ranges": {
+        "patched": [
+          ">= 300.0.4"
+        ],
+        "unaffected": [
+          "< 300.0.0"
+        ]
+      },
+      "database_entry": "crates/openssl-src/RUSTSEC-2021-0129.md",
+      "sha256": "a2bb71ead6c330d910ac551e5aa0d5a58582b0aecf69a3ace6d0c535ae4c72b8"
+    },
+    {
+      "id": "RUSTSEC-2022-0014",
+      "crate": "openssl-src",
+      "published": "2022-03-15",
+      "url": "https://www.openssl.org/news/secadv/20220315.txt",
+      "cvss": null,
+      "withdrawn": null,
+      "informational": null,
+      "ranges": {
+        "patched": [
+          ">= 111.18, < 300.0",
+          ">= 300.0.5"
+        ]
+      },
+      "database_entry": "crates/openssl-src/RUSTSEC-2022-0014.md",
+      "sha256": "0a55d0ac1c82486609a2c48aa366117427b7a449977a410c75c6d2411ace73f7"
+    },
+    {
+      "id": "RUSTSEC-2022-0025",
+      "crate": "openssl-src",
+      "published": "2022-05-03",
+      "url": "https://www.openssl.org/news/secadv/20220503.txt",
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "withdrawn": null,
+      "informational": null,
+      "ranges": {
+        "patched": [
+          ">= 300.0.6"
+        ],
+        "unaffected": [
+          "< 300.0"
+        ]
+      },
+      "database_entry": "crates/openssl-src/RUSTSEC-2022-0025.md",
+      "sha256": "24e6e8451ed63ca3f44a914532f4f0d1f9e8dacd4c6c0d7ee7004429b981d081"
+    },
+    {
+      "id": "RUSTSEC-2022-0026",
+      "crate": "openssl-src",
+      "published": "2022-05-03",
+      "url": "https://www.openssl.org/news/secadv/20220503.txt",
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:N",
+      "withdrawn": null,
+      "informational": null,
+      "ranges": {
+        "patched": [
+          ">= 300.0.6"
+        ],
+        "unaffected": [
+          "< 300.0"
+        ]
+      },
+      "database_entry": "crates/openssl-src/RUSTSEC-2022-0026.md",
+      "sha256": "03bb85133f6ba362a3e3f04b16f9f4257b2b44db2a9ee0de76b5cf78b7cde7aa"
+    },
+    {
+      "id": "RUSTSEC-2022-0027",
+      "crate": "openssl-src",
+      "published": "2022-05-03",
+      "url": "https://www.openssl.org/news/secadv/20220503.txt",
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "withdrawn": null,
+      "informational": null,
+      "ranges": {
+        "patched": [
+          ">= 300.0.6"
+        ],
+        "unaffected": [
+          "< 300.0"
+        ]
+      },
+      "database_entry": "crates/openssl-src/RUSTSEC-2022-0027.md",
+      "sha256": "82afee632fcc4b365cdb8c4fd2f1da01278d1312f98a05cb19ad77ac9e1185d1"
+    },
+    {
+      "id": "RUSTSEC-2022-0032",
+      "crate": "openssl-src",
+      "published": "2022-07-05",
+      "url": "https://www.openssl.org/news/secadv/20220705.txt",
+      "cvss": null,
+      "withdrawn": null,
+      "informational": null,
+      "ranges": {
+        "patched": [
+          ">= 111.22, < 300.0",
+          ">= 300.0.9"
+        ]
+      },
+      "database_entry": "crates/openssl-src/RUSTSEC-2022-0032.md",
+      "sha256": "7a11857422e7d9d77f816568829b1ececb707959a3ddf567173f1d1421b0f5fa"
+    },
+    {
+      "id": "RUSTSEC-2022-0033",
+      "crate": "openssl-src",
+      "published": "2022-07-05",
+      "url": "https://www.openssl.org/news/secadv/20220705.txt",
+      "cvss": null,
+      "withdrawn": null,
+      "informational": null,
+      "ranges": {
+        "patched": [
+          ">= 300.0.9"
+        ],
+        "unaffected": [
+          "< 300.0.8"
+        ]
+      },
+      "database_entry": "crates/openssl-src/RUSTSEC-2022-0033.md",
+      "sha256": "881e68af79a2206506c3ab2d6b8d7710a9ef438c94f6cfcdb7926a5c92b9fd0b"
+    },
+    {
+      "id": "RUSTSEC-2022-0059",
+      "crate": "openssl-src",
+      "published": "2022-10-11",
+      "url": "https://www.openssl.org/news/secadv/20221011.txt",
+      "cvss": null,
+      "withdrawn": null,
+      "informational": null,
+      "ranges": {
+        "patched": [
+          ">= 300.0.10"
+        ],
+        "unaffected": [
+          "< 300.0.0"
+        ]
+      },
+      "database_entry": "crates/openssl-src/RUSTSEC-2022-0059.md",
+      "sha256": "99502e9f160a48a033fca953b5897105a21496bb55edb703203b950363d07346"
+    },
+    {
+      "id": "RUSTSEC-2022-0064",
+      "crate": "openssl-src",
+      "published": "2022-11-01",
+      "url": "https://www.openssl.org/news/secadv/20221101.txt",
+      "cvss": null,
+      "withdrawn": null,
+      "informational": null,
+      "ranges": {
+        "patched": [
+          ">= 300.0.11"
+        ],
+        "unaffected": [
+          "< 300.0.0"
+        ]
+      },
+      "database_entry": "crates/openssl-src/RUSTSEC-2022-0064.md",
+      "sha256": "b0d114616f47ffbde4da02cd67e0270c44d7b5ee0cdc0b9a177a08d9aee73c46"
+    },
+    {
+      "id": "RUSTSEC-2022-0065",
+      "crate": "openssl-src",
+      "published": "2022-11-01",
+      "url": "https://www.openssl.org/news/secadv/20221101.txt",
+      "cvss": null,
+      "withdrawn": null,
+      "informational": null,
+      "ranges": {
+        "patched": [
+          ">= 300.0.11"
+        ],
+        "unaffected": [
+          "< 300.0.0"
+        ]
+      },
+      "database_entry": "crates/openssl-src/RUSTSEC-2022-0065.md",
+      "sha256": "dd5eb55957b58bf8c4b65f0ead6f8df0bde4d991cf63bebe93e91dce21f4455c"
+    },
+    {
+      "id": "RUSTSEC-2023-0006",
+      "crate": "openssl-src",
+      "published": "2023-02-07",
+      "url": "https://www.openssl.org/news/secadv/20230207.txt",
+      "cvss": null,
+      "withdrawn": null,
+      "informational": null,
+      "ranges": {
+        "patched": [
+          ">= 111.25, < 300.0",
+          ">= 300.0.12"
+        ]
+      },
+      "database_entry": "crates/openssl-src/RUSTSEC-2023-0006.md",
+      "sha256": "1c86d684c084acf287d6d0c283f6df827946e5d26ceab7846cc5d15d3f49a99e"
+    },
+    {
+      "id": "RUSTSEC-2023-0007",
+      "crate": "openssl-src",
+      "published": "2023-02-07",
+      "url": "https://www.openssl.org/news/secadv/20230207.txt",
+      "cvss": null,
+      "withdrawn": null,
+      "informational": null,
+      "ranges": {
+        "patched": [
+          ">= 111.25, < 300.0",
+          ">= 300.0.12"
+        ]
+      },
+      "database_entry": "crates/openssl-src/RUSTSEC-2023-0007.md",
+      "sha256": "c00ea0287ddc5fb1bc9da74e0c610f5586390c91a789efa726ee040c6f050495"
+    },
+    {
+      "id": "RUSTSEC-2023-0008",
+      "crate": "openssl-src",
+      "published": "2023-02-07",
+      "url": "https://www.openssl.org/news/secadv/20230207.txt",
+      "cvss": null,
+      "withdrawn": null,
+      "informational": null,
+      "ranges": {
+        "patched": [
+          ">= 300.0.12"
+        ],
+        "unaffected": [
+          "< 300.0.0"
+        ]
+      },
+      "database_entry": "crates/openssl-src/RUSTSEC-2023-0008.md",
+      "sha256": "63e72c1015d97ebfea75dbe63fe6d50a140f67e3378206a2b3dae1e3f4c6f8e4"
+    },
+    {
+      "id": "RUSTSEC-2023-0009",
+      "crate": "openssl-src",
+      "published": "2023-02-07",
+      "url": "https://www.openssl.org/news/secadv/20230207.txt",
+      "cvss": null,
+      "withdrawn": null,
+      "informational": null,
+      "ranges": {
+        "patched": [
+          ">= 111.25, < 300.0",
+          ">= 300.0.12"
+        ]
+      },
+      "database_entry": "crates/openssl-src/RUSTSEC-2023-0009.md",
+      "sha256": "5d06d0562e98553ff7a420349a1cf6068d6773b11a351de9f9641834644888c1"
+    },
+    {
+      "id": "RUSTSEC-2023-0010",
+      "crate": "openssl-src",
+      "published": "2023-02-07",
+      "url": "https://www.openssl.org/news/secadv/20230207.txt",
+      "cvss": null,
+      "withdrawn": null,
+      "informational": null,
+      "ranges": {
+        "patched": [
+          ">= 111.25, < 300.0",
+          ">= 300.0.12"
+        ]
+      },
+      "database_entry": "crates/openssl-src/RUSTSEC-2023-0010.md",
+      "sha256": "b5e1769217dc08fa4ec4153767652beaff9b986fa854a591c80940fa0720b6c1"
+    },
+    {
+      "id": "RUSTSEC-2023-0011",
+      "crate": "openssl-src",
+      "published": "2023-02-07",
+      "url": "https://www.openssl.org/news/secadv/20230207.txt",
+      "cvss": null,
+      "withdrawn": null,
+      "informational": null,
+      "ranges": {
+        "patched": [
+          ">= 300.0.12"
+        ],
+        "unaffected": [
+          "< 300.0.0"
+        ]
+      },
+      "database_entry": "crates/openssl-src/RUSTSEC-2023-0011.md",
+      "sha256": "b65ca0477f6fbaa670b86d118a8bf5ea00142d59f0a747941d7467ca4314b881"
+    },
+    {
+      "id": "RUSTSEC-2023-0012",
+      "crate": "openssl-src",
+      "published": "2023-02-07",
+      "url": "https://www.openssl.org/news/secadv/20230207.txt",
+      "cvss": null,
+      "withdrawn": null,
+      "informational": null,
+      "ranges": {
+        "patched": [
+          ">= 300.0.12"
+        ],
+        "unaffected": [
+          "< 300.0.0"
+        ]
+      },
+      "database_entry": "crates/openssl-src/RUSTSEC-2023-0012.md",
+      "sha256": "ab4616a9a398ccfa2ce3ec5ffd8ceb31ec82676eaa274fa1b8bd89153a2729b4"
+    },
+    {
+      "id": "RUSTSEC-2023-0013",
+      "crate": "openssl-src",
+      "published": "2023-02-07",
+      "url": "https://www.openssl.org/news/secadv/20230207.txt",
+      "cvss": null,
+      "withdrawn": null,
+      "informational": null,
+      "ranges": {
+        "patched": [
+          ">= 300.0.12"
+        ],
+        "unaffected": [
+          "< 300.0.0"
+        ]
+      },
+      "database_entry": "crates/openssl-src/RUSTSEC-2023-0013.md",
+      "sha256": "2e59359187ddc0d2c2554d04fba89cee7c088bf1905e4de1e83118a4c0a83ef8"
+    },
+    {
+      "id": "RUSTSEC-2025-0007",
+      "crate": "ring",
+      "published": "2025-02-20",
+      "url": "https://github.com/briansmith/ring/discussions/2414",
+      "cvss": null,
+      "withdrawn": "2025-02-22",
+      "informational": "unmaintained",
+      "ranges": {
+        "patched": [],
+        "unaffected": []
+      },
+      "database_entry": "crates/ring/RUSTSEC-2025-0007.md",
+      "sha256": "688d9a5cf26341d04ace8475ebf4f6fcd0321beadf59d4f9ffbc561221600513"
+    },
+    {
+      "id": "RUSTSEC-2025-0009",
+      "crate": "ring",
+      "published": "2025-03-06",
+      "url": "https://github.com/briansmith/ring/blob/main/RELEASES.md#version-01712-2025-03-05",
+      "cvss": null,
+      "withdrawn": null,
+      "informational": null,
+      "ranges": {
+        "patched": [
+          ">= 0.17.12"
+        ],
+        "unaffected": []
+      },
+      "database_entry": "crates/ring/RUSTSEC-2025-0009.md",
+      "sha256": "b852e15ae6476dd63f2c4977aaba42d6bbbe7d7496a4108b4a124a4114b14557"
+    },
+    {
+      "id": "RUSTSEC-2025-0010",
+      "crate": "ring",
+      "published": "2025-03-05",
+      "url": "https://github.com/briansmith/ring/discussions/2450",
+      "cvss": null,
+      "withdrawn": null,
+      "informational": "unmaintained",
+      "ranges": {
+        "patched": [],
+        "unaffected": [
+          ">= 0.17"
+        ]
+      },
+      "database_entry": "crates/ring/RUSTSEC-2025-0010.md",
+      "sha256": "93651240db14ffe29090d2fd052094d5f12ad6a89997642a88a56090bf992d74"
+    },
+    {
+      "id": "RUSTSEC-2024-0336",
+      "crate": "rustls",
+      "published": "2024-04-19",
+      "url": "https://github.com/rustls/rustls/commit/2123576840aa31043a31b0770e6572136fbe0c2d",
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "withdrawn": null,
+      "informational": null,
+      "ranges": {
+        "patched": [
+          ">= 0.23.5",
+          ">= 0.22.4, < 0.23.0",
+          ">= 0.21.11, < 0.22.0"
+        ]
+      },
+      "database_entry": "crates/rustls/RUSTSEC-2024-0336.md",
+      "sha256": "aeb55c91c355388b248526a7c6ec23f72e263cadc051288a69782b7b149c54ea"
+    },
+    {
+      "id": "RUSTSEC-2024-0399",
+      "crate": "rustls",
+      "published": "2024-11-22",
+      "url": "https://github.com/rustls/rustls/issues/2227",
+      "cvss": null,
+      "withdrawn": null,
+      "informational": null,
+      "ranges": {
+        "patched": [
+          ">= 0.23.18"
+        ],
+        "unaffected": [
+          ">= 0.23, < 0.23.13",
+          "< 0.23"
+        ]
+      },
+      "database_entry": "crates/rustls/RUSTSEC-2024-0399.md",
+      "sha256": "5b1b8e54f49158b577d7e593a667e1802fb5499509cdd8dcbc03dbeed9437615"
+    },
+    {
+      "id": "RUSTSEC-2026-0285",
+      "crate": "rustls",
+      "published": "2026-09-14",
+      "url": "https://github.com/rustls/rustls/pull/3265",
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "withdrawn": null,
+      "informational": null,
+      "ranges": {
+        "patched": [
+          ">= 0.23.45"
+        ],
+        "unaffected": [
+          "< 0.23.13"
+        ]
+      },
+      "database_entry": "crates/rustls/RUSTSEC-2026-0285.md",
+      "sha256": "c6cd3d937de2e196239cb1e6c307a9eb1617a43b27f0212e499bde3d9697d3f4"
+    },
+    {
+      "id": "RUSTSEC-2026-0346",
+      "crate": "rustls",
+      "published": "2026-10-14",
+      "url": "https://github.com/rustls/rustls/pull/3299",
+      "cvss": "CVSS:3.1/AV:L/AC:H/PR:H/UI:R/S:U/C:H/I:N/A:N",
+      "withdrawn": null,
+      "informational": null,
+      "ranges": {
+        "patched": [
+          ">= 0.23.46"
+        ],
+        "unaffected": [
+          "< 0.21.0"
+        ]
+      },
+      "database_entry": "crates/rustls/RUSTSEC-2026-0346.md",
+      "sha256": "b697bd44f6d67c02b6412a72b7f07d6642eab287f1f8b793c413c1b49686d081"
+    },
+    {
+      "id": "RUSTSEC-2026-0347",
+      "crate": "rustls",
+      "published": "2026-10-14",
+      "url": "https://github.com/rustls/rustls/pull/3300",
+      "cvss": "CVSS:3.1/AV:L/AC:L/PR:H/UI:N/S:U/C:L/I:N/A:N",
+      "withdrawn": null,
+      "informational": null,
+      "ranges": {
+        "patched": [
+          ">= 0.23.46"
+        ],
+        "unaffected": [
+          "< 0.23.44"
+        ]
+      },
+      "database_entry": "crates/rustls/RUSTSEC-2026-0347.md",
+      "sha256": "e6fb3b9d437bc9693a883c7161ed3fd96e9b37c7c267e717b75c5b46f1fb3338"
+    },
+    {
+      "id": "RUSTSEC-2026-0348",
+      "crate": "rustls",
+      "published": "2026-10-14",
+      "url": "https://github.com/rustls/rustls/pull/3297",
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L",
+      "withdrawn": null,
+      "informational": null,
+      "ranges": {
+        "patched": [
+          ">= 0.23.46"
+        ],
+        "unaffected": [
+          "< 0.23.9"
+        ]
+      },
+      "database_entry": "crates/rustls/RUSTSEC-2026-0348.md",
+      "sha256": "3c98dd39b01a85ad4f932aa92c3e57e55db5ee070a2229ebdce8f9d0025b690a"
+    },
+    {
+      "id": "RUSTSEC-2026-0349",
+      "crate": "rustls",
+      "published": "2026-10-14",
+      "url": "https://github.com/rustls/rustls/pull/3355",
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "withdrawn": null,
+      "informational": null,
+      "ranges": {
+        "patched": [
+          ">= 0.23.46"
+        ]
+      },
+      "database_entry": "crates/rustls/RUSTSEC-2026-0349.md",
+      "sha256": "60733cd13bff0fa7feadf707230564f1923f69881aa069b8a08f1581de7910d1"
+    },
+    {
+      "id": "RUSTSEC-2023-0053",
+      "crate": "rustls-webpki",
+      "published": "2023-08-22",
+      "url": null,
+      "cvss": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "withdrawn": null,
+      "informational": null,
+      "ranges": {
+        "patched": [
+          ">= 0.100.2, < 0.101.0",
+          ">= 0.101.4"
+        ]
+      },
+      "database_entry": "crates/rustls-webpki/RUSTSEC-2023-0053.md",
+      "sha256": "261f8b953ac64f14c9be48a1928f42b7ca1dd9e5ea2eeb2346b8ab47ed9d29d5"
+    },
+    {
+      "id": "RUSTSEC-2026-0049",
+      "crate": "rustls-webpki",
+      "published": "2026-03-20",
+      "url": null,
+      "cvss": null,
+      "withdrawn": null,
+      "informational": null,
+      "ranges": {
+        "patched": [
+          ">= 0.103.10"
+        ],
+        "unaffected": [
+          "< 0.102.0-alpha.0"
+        ]
+      },
+      "database_entry": "crates/rustls-webpki/RUSTSEC-2026-0049.md",
+      "sha256": "4557e169480360baf153d9d8839a62cfd778d43ff082d7a9f4295ced75eda6e3"
+    },
+    {
+      "id": "RUSTSEC-2026-0098",
+      "crate": "rustls-webpki",
+      "published": "2026-04-14",
+      "url": null,
+      "cvss": null,
+      "withdrawn": null,
+      "informational": null,
+      "ranges": {
+        "patched": [
+          ">= 0.103.12, < 0.104.0-alpha.1",
+          ">= 0.104.0-alpha.6"
+        ]
+      },
+      "database_entry": "crates/rustls-webpki/RUSTSEC-2026-0098.md",
+      "sha256": "47541fa7b95bfcefad9b9688a3fce3ccb2655873ea85c77eb662d50782bd9f1f"
+    },
+    {
+      "id": "RUSTSEC-2026-0099",
+      "crate": "rustls-webpki",
+      "published": "2026-04-14",
+      "url": null,
+      "cvss": null,
+      "withdrawn": null,
+      "informational": null,
+      "ranges": {
+        "patched": [
+          ">= 0.103.12, < 0.104.0-alpha.1",
+          ">= 0.104.0-alpha.6"
+        ]
+      },
+      "database_entry": "crates/rustls-webpki/RUSTSEC-2026-0099.md",
+      "sha256": "393ba9d4859d4fbde475f0be947b69b38934f7164768207f873246228141f63b"
+    },
+    {
+      "id": "RUSTSEC-2026-0104",
+      "crate": "rustls-webpki",
+      "published": "2026-04-22",
+      "url": null,
+      "cvss": null,
+      "withdrawn": null,
+      "informational": null,
+      "ranges": {
+        "patched": [
+          ">= 0.103.13, < 0.104.0-alpha.1",
+          ">= 0.104.0-alpha.7"
+        ]
+      },
+      "database_entry": "crates/rustls-webpki/RUSTSEC-2026-0104.md",
+      "sha256": "c0b39baf1a47759e65ebb45fe10d69e1a966d3335328888cb1c485bdf1e00978"
+    },
+    {
+      "id": "RUSTSEC-2026-0382",
+      "crate": "rustls-webpki",
+      "published": "2026-10-20",
+      "url": "https://github.com/rustls/webpki/pull/546",
+      "cvss": null,
+      "withdrawn": null,
+      "informational": null,
+      "ranges": {
+        "patched": [
+          ">= 0.103.16, < 0.104.0-alpha.1",
+          ">= 0.104.0-alpha.8"
+        ]
+      },
+      "database_entry": "crates/rustls-webpki/RUSTSEC-2026-0382.md",
+      "sha256": "525ad607d24f67fd22a20e70b28b3962a9039962340e3ad1f351c9611772e671"
+    },
+    {
+      "id": "RUSTSEC-2021-0100",
+      "crate": "sha2",
+      "published": "2021-09-08",
+      "url": "https://github.com/RustCrypto/hashes/pull/314",
+      "cvss": null,
+      "withdrawn": null,
+      "informational": null,
+      "ranges": {
+        "patched": [
+          ">= 0.9.8"
+        ],
+        "unaffected": [
+          "< 0.9.7"
+        ]
+      },
+      "database_entry": "crates/sha2/RUSTSEC-2021-0100.md",
+      "sha256": "a180ded62423efd28eb3ae52e6284957cc1d846399c94fdc7c33b7b918f1442d"
+    },
+    {
+      "id": "RUSTSEC-2024-0006",
+      "crate": "shlex",
+      "published": "2024-01-21",
+      "url": "https://github.com/comex/rust-shlex/commit/4a0724b0b62ef715467875b040a890ce75a8a829",
+      "cvss": null,
+      "withdrawn": null,
+      "informational": null,
+      "ranges": {
+        "patched": [
+          ">= 1.3.0"
+        ]
+      },
+      "database_entry": "crates/shlex/RUSTSEC-2024-0006.md",
+      "sha256": "8b79767db8a365d15713a86abd61d8dd97aa3d596f397e2edc6e1c6a6522d6ec"
+    },
+    {
+      "id": "RUSTSEC-2018-0001",
+      "crate": "untrusted",
+      "published": "2018-06-21",
+      "url": "https://github.com/briansmith/untrusted/pull/20",
+      "cvss": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "withdrawn": null,
+      "informational": null,
+      "ranges": {
+        "patched": [
+          ">= 0.6.2"
+        ],
+        "unaffected": []
+      },
+      "database_entry": "crates/untrusted/RUSTSEC-2018-0001.md",
+      "sha256": "f51cb7a156cb9f3b941ce5593156146c5d403f6d98d5e622825f72225bcf1458"
+    },
+    {
+      "id": "RUSTSEC-2026-0381",
+      "crate": "webpki-roots",
+      "published": "2026-10-19",
+      "url": "https://github.com/rustls/webpki-roots/pull/133",
+      "cvss": null,
+      "withdrawn": null,
+      "informational": null,
+      "ranges": {
+        "patched": [
+          ">= 1.0.10"
+        ],
+        "unaffected": [
+          "= 0.26.11"
+        ]
+      },
+      "database_entry": "crates/webpki-roots/RUSTSEC-2026-0381.md",
+      "sha256": "9be83b1a3b668d3b3ccb720faf514e1ac5f42754bd03cb2b7900f5f9157a9300"
+    }
+  ],
+  "native_vendor": {
+    "source": {
+      "path": "openssl-vulnerabilities.html",
+      "url": "https://openssl-library.org/news/vulnerabilities/",
+      "bytes": 820237,
+      "sha256": "04460139bb205ea91a1050f8061f3f8366f6b0f34840530cc041d8e824c8f1db",
+      "http_date": "Thu, 03 Dec 2026 20:27:30 GMT",
+      "failures": []
+    },
+    "decision": "openssl 对照闭包淘汰。RustSec 扫描只匹配 crate 锁，Native OpenSSL 需单独复核。",
+    "blocking": [
+      {
+        "id": "CVE-2026-84782",
+        "severity": "High",
+        "affected": ">=3.6.0,<3.6.5",
+        "locked": "3.6.3",
+        "disposition": "exclude",
+        "source": "https://openssl-library.org/news/vulnerabilities/#CVE-2026-84782"
+      }
+    ],
+    "future_interop_only": {
+      "tag": "openssl-4.0.4",
+      "commit": "17b1bb350226597ba99c8670164dc63576f0d715",
+      "archive_url": "https://github.com/openssl/openssl/releases/download/openssl-4.0.4/openssl-4.0.4.tar.gz",
+      "sha256": "88224ea8adb1e1802465e2c9095decc7ab8b44b55b9bcf734745bfc2acfa4cd2",
+      "evidence": "上游发布条目，互操作执行待 B7 产品批，执行前刷新公告"
+    }
+  },
+  "limits": [
+    "公告库只能覆盖收录的已知问题",
+    "所有选用版本、补丁、有效特性与平台在产品冻结和发布前复扫",
+    "中低残余风险由具名责任人承担，发布责任人书面接受"
+  ]
+}

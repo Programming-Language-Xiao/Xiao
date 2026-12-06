@@ -1,0 +1,16 @@
+   Compiling crc32fast v1.5.2
+   Compiling adler2 v2.0.1
+   Compiling simd-adler32 v0.3.10
+   Compiling cfg-if v1.0.5
+   Compiling miniz_oxide v0.9.1
+   Compiling flate2 v1.1.10
+   Compiling xiao-b6-host-probe v0.0.0 (D:\project\Xiao\Xiao\target\b6b-probe)
+    Finished `release` profile [optimized] target(s) in 3.54s
+     Running unittests src\bin\b6b-contract.rs (target\b6b-probe\target\release\deps\b6b_contract-02b807729110d052.exe)
+
+thread 'probe::invalid_distance_reports_data_error' (79636) panicked at src\bin\..\..\..\..\docs\DevDocs\assets\20o-b6\entry-20261203-b6b\probe.rs:35:5:
+assertion `left == right` failed
+  left: [Ok([0, 0, 0]), Ok([0, 0, 0])]
+ right: [Err("COMPRESSION_INVALID_DATA"), Err("COMPRESSION_INVALID_DATA")]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+error: test failed, to rerun pass `--bin b6b-contract`

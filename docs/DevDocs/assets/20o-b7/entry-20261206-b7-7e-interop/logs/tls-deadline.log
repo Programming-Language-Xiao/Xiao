@@ -1,0 +1,10 @@
+argv=["D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay\\win-build\\release\\deps\\xiao_runtime-cd88bc0c4d3b86c6.exe","tls::tests::evidence::b7_tls_worst_case","--exact","--nocapture","--test-threads=1"]
+
+running 1 test
+test tls::tests::evidence::b7_tls_worst_case ... B7-TLS-CERT body=60000 depth=6 flight=60370 accepted=true peak_bytes=433336 feed_us=1421
+B7-TLS-DEADLINE order=cancel-first,timeout-first tail_published=false reclaimed=true
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 426 filtered out; finished in 0.01s
+
+exit=0

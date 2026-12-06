@@ -1,0 +1,23 @@
+import stdlib.toml as toml
+import std.json as json
+
+document = toml.parse("name = '雪'\nport = 0x1f90\nratio = +1_2.300E+02\n[[servers]]\nhost = 'one'\n[[servers]]\nhost = 'two'\n")
+servers = json.table_get(document, "servers")
+second = json.array_get(servers, 1)
+encoded = toml.stringify(document)
+
+print(json.as_string(json.table_get(second, "host")))
+print(json.number_text(json.table_get(document, "port")))
+print(json.number_text(json.table_get(document, "ratio")))
+print(json.equal(document, toml.parse(encoded)))
+print(json.stringify(document))
+
+try
+    toml.parse("when = 2026-12-01")
+catch failure as TypeError
+    print(error_code(failure))
+
+try
+    toml.stringify(json.parse("{\"value\":null}"))
+catch failure as TypeError
+    print(error_code(failure))

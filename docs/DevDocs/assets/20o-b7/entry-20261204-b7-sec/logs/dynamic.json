@@ -1,0 +1,161 @@
+{
+  "runtime_sha256": "2510488b5dcddeb0a433301b21a469722b700466f75fa15059bf356d543eedc1",
+  "runtime_rlib_sha256": "d76dd73a344f564f49d8adc1d06fdd65dea6bc379d860ed90f03b999937d54ba",
+  "peer": {
+    "name": "librustls-0fe2826d5ebbb298.rlib",
+    "sha256": "8ea0f0c0ab10fa383f528029d2098f4cbc580101ab842f0f66e77ca52d9c3568"
+  },
+  "core_graph": {
+    "log": {
+      "name": "liblog-7dc7d0072146e764.rlib",
+      "sha256": "7cd8abe2ef3aa7e83d74f05d1eea0311a9130404bfa0c1d213e766ea1857dbe0"
+    },
+    "rustls": {
+      "name": "librustls-7d8d1bc2601bafda.rlib",
+      "sha256": "8cdceeb023b96813413ca3b6947550ece8249660d3a90b748641e4f6e260ade2"
+    },
+    "xiao_runtime": {
+      "name": "libxiao_runtime-2e654feaf63e9003.rlib",
+      "sha256": "0f9a97ca5a29878d5c9a198e7ec669e6cd692bf9cf5436ef8aa06137467ed045"
+    }
+  },
+  "probes": {
+    "c-abi": {
+      "build": {
+        "command": [
+          "D:\\msys64\\ucrt64\\bin\\clang.EXE",
+          "--target=x86_64-pc-windows-msvc",
+          "-std=c17",
+          "-fms-runtime-lib=static",
+          "-O2",
+          "D:\\project\\Xiao\\Xiao\\docs\\DevDocs\\assets\\20o-b7\\entry-20261204-b7-sec\\probes\\c_abi.c",
+          "D:\\project\\Xiao\\Xiao\\target\\b7-sec\\s-lf\\core\\rust\\target\\release\\xiao_runtime.lib",
+          "-Wl,ntdll.lib,userenv.lib,ws2_32.lib,dbghelp.lib,bcrypt.lib,advapi32.lib",
+          "-o",
+          "D:\\project\\Xiao\\Xiao\\target\\b7-sec\\s-lf\\target\\b7-sec\\c-abi.exe"
+        ],
+        "exit": 0,
+        "stdout": "probe-c-abi-build.stdout.log",
+        "stderr": "probe-c-abi-build.stderr.log"
+      },
+      "sha256": "c7c896de02420382b1183b2218c5af0ac379d7c4aac6713691c9d93207e2eaf8",
+      "run": {
+        "command": [
+          "D:\\project\\Xiao\\Xiao\\target\\b7-sec\\s-lf\\target\\b7-sec\\c-abi.exe"
+        ],
+        "exit": 0,
+        "stdout": "probe-c-abi.stdout.log",
+        "stderr": "probe-c-abi.stderr.log"
+      }
+    },
+    "c-fixed": {
+      "build": {
+        "command": [
+          "D:\\msys64\\ucrt64\\bin\\clang.EXE",
+          "--target=x86_64-pc-windows-msvc",
+          "-std=c17",
+          "-fms-runtime-lib=static",
+          "-O2",
+          "D:\\project\\Xiao\\Xiao\\target\\b7-sec\\s-lf\\docs\\DevDocs\\assets\\20o-b7\\entry-20261204-b7-6b\\probe.c",
+          "D:\\project\\Xiao\\Xiao\\target\\b7-sec\\s-lf\\core\\rust\\target\\release\\xiao_runtime.lib",
+          "-Wl,ntdll.lib,userenv.lib,ws2_32.lib,dbghelp.lib,bcrypt.lib,advapi32.lib",
+          "-o",
+          "D:\\project\\Xiao\\Xiao\\target\\b7-sec\\s-lf\\target\\b7-sec\\c-fixed.exe"
+        ],
+        "exit": 0,
+        "stdout": "probe-c-fixed-build.stdout.log",
+        "stderr": "probe-c-fixed-build.stderr.log"
+      },
+      "sha256": "0df44f82a9d410dbc24d6ec1e75d68bae3c2ee0f4195c4b9273883f24feb8dd7",
+      "run": {
+        "command": [
+          "D:\\project\\Xiao\\Xiao\\target\\b7-sec\\s-lf\\target\\b7-sec\\c-fixed.exe"
+        ],
+        "exit": 0,
+        "stdout": "probe-c-fixed.stdout.log",
+        "stderr": "probe-c-fixed.stderr.log"
+      },
+      "cancel": {
+        "command": [
+          "D:\\project\\Xiao\\Xiao\\target\\b7-sec\\s-lf\\target\\b7-sec\\c-fixed.exe",
+          "--__xiao-run-control=<test control token>"
+        ],
+        "exit": 2,
+        "stdout": "probe-c-fixed-cancel.stdout.log",
+        "stderr": "probe-c-fixed-cancel.stderr.log"
+      }
+    },
+    "kernel": {
+      "build": {
+        "command": [
+          "rustc",
+          "+1.96.0",
+          "--edition=2024",
+          "-C",
+          "opt-level=2",
+          "-L",
+          "dependency=D:\\project\\Xiao\\Xiao\\target\\b7-sec\\s-lf\\core\\rust\\target\\release\\deps",
+          "--extern",
+          "xiao_runtime=D:\\project\\Xiao\\Xiao\\target\\b7-sec\\s-lf\\core\\rust\\target\\release\\libxiao_runtime.rlib",
+          "--extern",
+          "xiao_intrinsics=D:\\project\\Xiao\\Xiao\\target\\b7-sec\\s-lf\\core\\rust\\target\\release\\deps\\libxiao_intrinsics-6cba299481431f5a.rlib",
+          "--extern",
+          "rustls=D:\\project\\Xiao\\Xiao\\target\\b7-sec\\s-lf\\core\\rust\\target\\release\\deps\\librustls-0fe2826d5ebbb298.rlib",
+          "D:\\project\\Xiao\\Xiao\\docs\\DevDocs\\assets\\20o-b7\\entry-20261204-b7-sec\\probes\\kernel.rs",
+          "-o",
+          "D:\\project\\Xiao\\Xiao\\target\\b7-sec\\s-lf\\target\\b7-sec\\kernel.exe"
+        ],
+        "exit": 0,
+        "stdout": "probe-kernel-build.stdout.log",
+        "stderr": "probe-kernel-build.stderr.log"
+      },
+      "sha256": "3f1941000e6b2d5982de6120aed376f44a104a6ffa2f0d683e124a4a33dcced7",
+      "run": {
+        "command": [
+          "D:\\project\\Xiao\\Xiao\\target\\b7-sec\\s-lf\\target\\b7-sec\\kernel.exe"
+        ],
+        "exit": 0,
+        "stdout": "probe-kernel.stdout.log",
+        "stderr": "probe-kernel.stderr.log"
+      }
+    },
+    "kernel-merged": {
+      "build": {
+        "command": [
+          "rustc",
+          "+1.96.0",
+          "--edition=2024",
+          "--cfg",
+          "b7_log",
+          "-C",
+          "opt-level=2",
+          "-L",
+          "dependency=D:\\project\\Xiao\\Xiao\\target\\b7-sec\\s-lf\\core\\rust\\target\\release\\deps",
+          "--extern",
+          "xiao_intrinsics=D:\\project\\Xiao\\Xiao\\target\\b7-sec\\s-lf\\core\\rust\\target\\release\\deps\\libxiao_intrinsics-6cba299481431f5a.rlib",
+          "--extern",
+          "log=D:\\project\\Xiao\\Xiao\\target\\b7-sec\\s-lf\\core\\rust\\target\\release\\deps\\liblog-7dc7d0072146e764.rlib",
+          "--extern",
+          "rustls=D:\\project\\Xiao\\Xiao\\target\\b7-sec\\s-lf\\core\\rust\\target\\release\\deps\\librustls-7d8d1bc2601bafda.rlib",
+          "--extern",
+          "xiao_runtime=D:\\project\\Xiao\\Xiao\\target\\b7-sec\\s-lf\\core\\rust\\target\\release\\deps\\libxiao_runtime-2e654feaf63e9003.rlib",
+          "D:\\project\\Xiao\\Xiao\\docs\\DevDocs\\assets\\20o-b7\\entry-20261204-b7-sec\\probes\\kernel.rs",
+          "-o",
+          "D:\\project\\Xiao\\Xiao\\target\\b7-sec\\s-lf\\target\\b7-sec\\kernel-merged.exe"
+        ],
+        "exit": 0,
+        "stdout": "probe-kernel-merged-build.stdout.log",
+        "stderr": "probe-kernel-merged-build.stderr.log"
+      },
+      "sha256": "71bc64335a31a7314c2d88523b50442e54e5736c7744bed9bb26999c9be6f518",
+      "run": {
+        "command": [
+          "D:\\project\\Xiao\\Xiao\\target\\b7-sec\\s-lf\\target\\b7-sec\\kernel-merged.exe"
+        ],
+        "exit": 0,
+        "stdout": "probe-kernel-merged.stdout.log",
+        "stderr": "probe-kernel-merged.stderr.log"
+      }
+    }
+  }
+}

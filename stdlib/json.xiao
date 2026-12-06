@@ -1,0 +1,71 @@
+def parse(str text) -> json_value
+    return json_parse(text)
+
+def stringify(json_value value) -> str
+    return json_stringify(value)
+
+def new_null() -> json_value
+    return json_new_null()
+
+def new_bool(bool value) -> json_value
+    return json_new_bool(value)
+
+def new_number(str text) -> json_value
+    return json_new_number(text)
+
+def new_string(str value) -> json_value
+    return json_new_string(value)
+
+def new_array() -> json_value
+    return json_new_array()
+
+def new_table() -> json_value
+    return json_new_table()
+
+def kind(json_value value) -> str
+    return json_kind(value)
+
+def as_bool(json_value value) -> bool
+    return json_as_bool(value)
+
+def number_text(json_value value) -> str
+    return json_number_text(value)
+
+def as_string(json_value value) -> str
+    return json_as_string(value)
+
+def array_len(json_value array) -> int
+    return json_array_len(array)
+
+def array_get(json_value array, int index) -> json_value
+    return json_array_get(array, index)
+
+def array_set(json_value array, int index, json_value value) -> json_value
+    return json_array_set(array, index, value)
+
+def array_push(json_value array, json_value value) -> json_value
+    return json_array_push(array, value)
+
+def array_remove(json_value array, int index) -> json_value
+    return json_array_remove(array, index)
+
+def table_len(json_value table) -> int
+    return json_table_len(table)
+
+def table_has(json_value table, str key) -> bool
+    return json_table_has(table, key)
+
+def table_get(json_value table, str key) -> json_value
+    return json_table_get(table, key)
+
+def table_key_at(json_value table, int index) -> str
+    return json_table_key_at(table, index)
+
+def table_set(json_value table, str key, json_value value) -> json_value
+    return json_table_set(table, key, value)
+
+def table_remove(json_value table, str key) -> json_value
+    return json_table_remove(table, key)
+
+def equal(json_value left, json_value right) -> bool
+    return json_equal(left, right)

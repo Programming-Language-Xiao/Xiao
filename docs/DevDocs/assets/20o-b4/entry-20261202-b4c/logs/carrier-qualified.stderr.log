@@ -1,0 +1,23 @@
+F7-CARGO command=test locked=true removed=0
+   Compiling xiao-codegen-llvm v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-codegen-llvm)
+   Compiling xiao-xar v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-xar)
+   Compiling xiao-package v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-package)
+   Compiling xiao-driver v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-driver)
+    Finished `test` profile [unoptimized] target(s) in 20.13s
+     Running tests\20o_b4_carrier.rs (target\b4b-20261202\cargo\debug\deps\20o_b4_carrier-1218285fb456ba19.exe)
+
+thread 'carrier_capabilities_and_run_control' (14088) panicked at crates\xiao-driver\tests\20o_b4_carrier.rs:391:5:
+ExitStatus(ExitStatus(101)) 
+thread 'carrier_capabilities_and_run_control' (68864) panicked at crates\xiao-driver\tests\20o_b4_carrier.rs:342:9:
+assertion failed: run(RunControl::new()).is_success()
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+thread 'carrier_replays_xiaoc_and_xar' (21852) panicked at crates\xiao-driver\tests\20o_b4_carrier.rs:391:5:
+ExitStatus(ExitStatus(101)) 
+thread 'carrier_replays_xiaoc_and_xar' (10504) panicked at crates\xiao-driver\tests\20o_b4_carrier.rs:209:77:
+called `Result::unwrap()` on an `Err` value: FrontendError { diagnostics: [Diagnostic { code: "X05-MODULE-004", message_id: "x05.module.missing_import_target", params: {"target": Text("std")}, severity: Error, span: Some(SourceSpan { start: 187, end: 190 }), message: "导入目标不存在: std" }, Diagnostic { code: "X06-LIFETIME-005", message_id: "x06.lifetime.dynamic_check", params: {"reason": Text("值的具体类型需要运行时检查"), "value": Text("116")}, severity: Warning, span: Some(SourceSpan { start: 1853, end: 1860 }), message: "值 116 的生命周期需要运行时检查：值的具体类型需要运行时检查" }, Diagnostic { code: "X06-LIFETIME-005", message_id: "x06.lifetime.dynamic_check", params: {"reason": Text("值的具体类型需要运行时检查"), "value": Text("123")}, severity: Warning, span: Some(SourceSpan { start: 2010, end: 2017 }), message: "值 123 的生命周期需要运行时检查：值的具体类型需要运行时检查" }, Diagnostic { code: "X06-LIFETIME-005", message_id: "x06.lifetime.dynamic_check", params: {"reason": Text("值的具体类型需要运行时检查"), "value": Text("131")}, severity: Warning, span: Some(SourceSpan { start: 2193, end: 2200 }), message: "值 131 的生命周期需要运行时检查：值的具体类型需要运行时检查" }] }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+error: test failed, to rerun pass `-p xiao-driver --test 20o_b4_carrier`

@@ -1,0 +1,13 @@
+[package]
+name = "b7-probe-selected"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+ring = { version = "=0.17.14", default-features = false, features = ["std"] }
+getrandom = { version = "=0.2.17", default-features = false, features = ["linux_disable_fallback"] }
+rustls = { version = "=0.23.48", default-features = false, features = ["ring", "std"] }
+webpki-roots = { version = "=1.0.12", default-features = false }
+subtle = { version = "=2.6.1", default-features = false }
+zeroize = { version = "=1.9.2", default-features = false, features = ["alloc"] }

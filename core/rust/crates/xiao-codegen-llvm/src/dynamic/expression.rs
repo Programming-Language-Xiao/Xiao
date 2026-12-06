@@ -26,6 +26,7 @@ impl<'a> DynamicGenerator<'a> {
             }
             IrExpressionKind::Name { name } => self.load_slot(name),
             IrExpressionKind::Group { expression } => self.emit_expression(expression),
+            IrExpressionKind::Length { value } => self.emit_length(value, expression.span),
             IrExpressionKind::Array { elements } => self.emit_sequence(elements, false),
             IrExpressionKind::Tuple { elements } => self.emit_sequence(elements, true),
             IrExpressionKind::Set { elements } => self.emit_set(elements),
@@ -42,8 +43,7 @@ impl<'a> DynamicGenerator<'a> {
                 if is_identity_cast(inner, target, &expression.ty) {
                     Ok(value)
                 } else {
-                    let result = self.emit_cast_runtime(target, &value, expression.span);
-                    self.release_value(value);
+                    let result = self.emit_owned_cast_runtime(target, value, expression.span);
                     Ok(result)
                 }
             }
@@ -109,9 +109,13 @@ impl<'a> DynamicGenerator<'a> {
                     self.emit_logical_short_circuit(operator, left, right, expression.span)
                 } else {
                     let left_value = self.emit_expression(left)?;
-                    let right_value = self.emit_expression(right)?;
-                    let operation = self.binary_operation_name(operator, left, right)?;
                     let outer_target = self.error_target();
+                    let left_failure_label = self.next_label("dynamic.binary.left.fail");
+                    // 右侧求值也可能失败；已求出的左侧临时引用必须覆盖它并在失败边归还。
+                    self.push_error_context(left_failure_label.clone());
+                    let right_value = self.emit_expression(right)?;
+                    self.pop_error_context();
+                    let operation = self.binary_operation_name(operator, left, right)?;
                     let failure_label = self.next_label("dynamic.binary.fail");
                     let continuation_label = self.next_label("dynamic.binary.continue");
                     self.push_error_context(failure_label.clone());
@@ -127,8 +131,11 @@ impl<'a> DynamicGenerator<'a> {
                     self.emit(format!("  br label %{continuation_label}"));
                     self.terminated = true;
                     self.emit_label(&failure_label);
-                    self.release_value(left_value);
                     self.release_value(right_value);
+                    self.emit(format!("  br label %{left_failure_label}"));
+                    self.terminated = true;
+                    self.emit_label(&left_failure_label);
+                    self.release_value(left_value);
                     self.emit(format!("  br label %{outer_target}"));
                     self.terminated = true;
                     self.emit_label(&continuation_label);
@@ -148,8 +155,20 @@ impl<'a> DynamicGenerator<'a> {
                         });
                     }
                 };
+                let outer_target = self.error_target();
+                let failure_label = self.next_label("dynamic.unary.fail");
+                let continuation_label = self.next_label("dynamic.unary.continue");
+                self.push_error_context(failure_label.clone());
                 let result = self.emit_unary_runtime(operation, &value, expression.span);
+                self.pop_error_context();
+                self.release_value(value.clone());
+                self.emit(format!("  br label %{continuation_label}"));
+                self.terminated = true;
+                self.emit_label(&failure_label);
                 self.release_value(value);
+                self.emit(format!("  br label %{outer_target}"));
+                self.terminated = true;
+                self.emit_label(&continuation_label);
                 Ok(result)
             }
             IrExpressionKind::Selector {
@@ -257,7 +276,7 @@ impl<'a> DynamicGenerator<'a> {
             }
             if matches!(
                 check.kind.as_str(),
-                "string_boolean" | "set_hashability" | "dynamic_conversion"
+                "array_type" | "string_boolean" | "set_hashability" | "dynamic_conversion"
             ) {
                 self.emit_dynamic_check(&check.kind, value, check.span);
             }
@@ -329,6 +348,65 @@ impl<'a> DynamicGenerator<'a> {
         selection_plan: Option<u32>,
         span: IrSpan,
     ) -> Result<String> {
+        let outer = self.error_target();
+        let failure = self.next_label("dynamic.selector.fail");
+        let continuation = self.next_label("dynamic.selector.continue");
+        let mut owners = Vec::new();
+        self.push_error_context(failure.clone());
+        let selected =
+            self.emit_selector_value(source, selector, _step, selection_plan, span, &mut owners)?;
+        self.pop_error_context();
+        // 每个槽在入口置空；较晚的索引/step 求值失败也能安全经过同一清理边。
+        let release = self.value_release_symbol();
+        for owner in owners.iter().rev() {
+            self.emit(format!("  call void @{release}(ptr {owner})"));
+        }
+        self.emit(format!("  br label %{continuation}"));
+        self.terminated = true;
+        self.emit_label(&failure);
+        for owner in owners.iter().rev() {
+            self.emit(format!("  call void @{release}(ptr {owner})"));
+        }
+        self.emit(format!("  br label %{outer}"));
+        self.terminated = true;
+        self.emit_label(&continuation);
+        Ok(selected)
+    }
+
+    /// 借读原生可迭代值的长度，两条出边都归还输入。
+    fn emit_length(&mut self, input: &IrExpression, span: IrSpan) -> Result<String> {
+        let value = self.emit_expression(input)?;
+        let failure = self.next_label("dynamic.length.fail");
+        let ready = self.next_label("dynamic.length.ready");
+        self.push_error_context(failure.clone());
+        let length = self.emit_iter_len(&value, span);
+        self.pop_error_context();
+        self.release_value(value.clone());
+        self.emit(format!("  br label %{ready}"));
+        self.terminated = true;
+        self.emit_label(&failure);
+        self.release_value(value);
+        self.emit(format!("  br label %{}", self.error_target()));
+        self.terminated = true;
+        self.emit_label(&ready);
+        self.constructor_call("xiao_runtime_value_int", "i64", &length)
+    }
+
+    /// 将选择器读取的拥有输入移入已置空的帧槽，不增加引用；成功和错误边各消费一次。
+    fn hold_selector_operand(&mut self, value: &str, owners: &mut Vec<String>) {
+        owners.push(self.own_generated_temporary(value));
+    }
+
+    /// 发射选择器主体；来源、中间路径及实参的拥有引用由外层统一归还。
+    fn emit_selector_value(
+        &mut self,
+        source: &IrExpression,
+        selector: &xiao_ir::IrSelector,
+        _step: Option<&IrExpression>,
+        selection_plan: Option<u32>,
+        span: IrSpan,
+        owners: &mut Vec<String>,
+    ) -> Result<String> {
         if selector.items.len() != 1 {
             if _step.is_some()
                 || selector
@@ -354,15 +432,16 @@ impl<'a> DynamicGenerator<'a> {
                 })?;
             let paths = plan.selected_paths.clone();
             let value = self.emit_expression(source)?;
+            self.hold_selector_operand(&value, owners);
             let selected = self.emit_selection_paths(&value, &paths, span)?;
-            self.release_value(value);
             return Ok(selected);
         }
         let mut value = self.emit_expression(source)?;
+        self.hold_selector_operand(&value, owners);
         if let Some(step) = _step {
             let step_value = self.emit_expression(step)?;
+            self.hold_selector_operand(&step_value, owners);
             self.emit_dynamic_check("selector_step", &step_value, step.span);
-            self.release_value(step_value);
         }
         let IrSelectorItem::Exact { path, .. } = &selector.items[0] else {
             match &selector.items[0] {
@@ -370,6 +449,7 @@ impl<'a> DynamicGenerator<'a> {
                     expression: index, ..
                 } => {
                     let index_value = self.emit_expression(index)?;
+                    self.hold_selector_operand(&index_value, owners);
                     let dynamic_source = matches!(
                         source.ty,
                         IrType::DictTable { .. }
@@ -381,28 +461,24 @@ impl<'a> DynamicGenerator<'a> {
                         self.emit_dynamic_index_get(&value, &index_value, span)
                     } else {
                         let index_value = self.emit_cast_runtime("int", &index_value, index.span);
+                        self.hold_selector_operand(&index_value, owners);
                         let payload = self.next_temp();
                         self.emit(format!(
                             "  {payload} = extractvalue {VALUE_TYPE} {index_value}, 1"
                         ));
-                        let selected = self.emit_iter_get(&value, &payload, span);
-                        self.release_value(index_value);
-                        selected
+                        self.emit_iter_get(&value, &payload, span)
                     };
-                    self.release_value(index_value);
-                    self.release_value(value);
                     return Ok(selected);
                 }
                 IrSelectorItem::Random { count, mode, .. } => {
                     let count_value = self.emit_expression(count)?;
+                    self.hold_selector_operand(&count_value, owners);
                     self.emit_dynamic_check("random_count", &count_value, count.span);
                     let count_payload = self.next_temp();
                     self.emit(format!(
                         "  {count_payload} = extractvalue {VALUE_TYPE} {count_value}, 1"
                     ));
                     let selected = self.emit_random_select(&value, &count_payload, mode, span);
-                    self.release_value(count_value);
-                    self.release_value(value);
                     return Ok(selected);
                 }
                 IrSelectorItem::Range { .. } | IrSelectorItem::OpenRange { .. } => {
@@ -420,31 +496,38 @@ impl<'a> DynamicGenerator<'a> {
                         .find(|plan| plan.span == span)
                 });
             let Some(plan) = plan else {
-                self.release_value(value);
                 return Err(CodegenError::Unsupported {
                     feature: "动态选择器缺少规范选择计划".to_owned(),
                     span: Some(span),
                 });
             };
             let selected = self.emit_selection_paths(&value, &plan.selected_paths, span)?;
-            self.release_value(value);
             return Ok(selected);
         };
-        for segment in &path.segments {
+        for (position, segment) in path.segments.iter().enumerate() {
             let next = match &segment.kind {
                 IrPathSegmentKind::Name { name } => {
                     self.emit_dict_key_get(&value, &name.text, segment.span)
                 }
                 IrPathSegmentKind::Index { text, negative } => {
-                    let raw = text.parse::<i64>().map_err(|_| CodegenError::InvalidIr {
-                        message: format!("选择器索引无法解析：{text}"),
+                    // IR 文本可能已带负号；与字节码路径一样仅应用一次 negative 标志。
+                    let magnitude = text.trim_start_matches('-').parse::<i128>().map_err(|_| {
+                        CodegenError::InvalidIr {
+                            message: format!("选择器索引无法解析：{text}"),
+                        }
                     })?;
-                    let index = if *negative { -raw } else { raw };
+                    let raw = if *negative { -magnitude } else { magnitude };
+                    let index = i64::try_from(raw).map_err(|_| CodegenError::Unsupported {
+                        feature: format!("选择器索引超出原生 int 范围：{text}"),
+                        span: Some(span),
+                    })?;
                     self.emit_iter_get(&value, &index.to_string(), span)
                 }
             };
-            self.release_value(value);
             value = next;
+            if position + 1 < path.segments.len() {
+                self.hold_selector_operand(&value, owners);
+            }
         }
         Ok(value)
     }
@@ -516,6 +599,30 @@ impl<'a> DynamicGenerator<'a> {
             .ok_or_else(|| CodegenError::InvalidIr {
                 message: format!("未知或已废弃的 intrinsic ID {id}"),
             })?;
+        if let xiao_intrinsics::AbiBinding::Data(operation) = declaration.abi_binding {
+            return self.emit_data(operation, arguments, span);
+        }
+        if let xiao_intrinsics::AbiBinding::Crypto(operation) = declaration.abi_binding {
+            return self.emit_crypto(operation, arguments, span);
+        }
+        if declaration.kind == xiao_intrinsics::IntrinsicKind::Cmath {
+            return self.emit_cmath(declaration, arguments, span);
+        }
+        if declaration.kind == xiao_intrinsics::IntrinsicKind::Time {
+            return self.emit_host_intrinsic(declaration, arguments, span, "time");
+        }
+        if declaration.kind == xiao_intrinsics::IntrinsicKind::Fs {
+            return self.emit_host_intrinsic(declaration, arguments, span, "fs");
+        }
+        if declaration.kind == xiao_intrinsics::IntrinsicKind::Env {
+            return self.emit_host_intrinsic(declaration, arguments, span, "env");
+        }
+        if declaration.kind == xiao_intrinsics::IntrinsicKind::Log {
+            return self.emit_host_intrinsic(declaration, arguments, span, "log");
+        }
+        if declaration.kind == xiao_intrinsics::IntrinsicKind::Args {
+            return self.emit_args(declaration, arguments, span);
+        }
         match declaration.vm_binding {
             xiao_intrinsics::VmBinding::ScalarCast => {
                 if arguments.len() != 1
@@ -528,8 +635,7 @@ impl<'a> DynamicGenerator<'a> {
                     });
                 }
                 let value = self.emit_expression(&arguments[0].value)?;
-                let result = self.emit_cast_runtime(declaration.public_name, &value, span);
-                self.release_value(value);
+                let result = self.emit_owned_cast_runtime(declaration.public_name, value, span);
                 Ok(result)
             }
             xiao_intrinsics::VmBinding::CharConstructor => {
@@ -547,6 +653,7 @@ impl<'a> DynamicGenerator<'a> {
                 self.release_value(value);
                 Ok(result)
             }
+            xiao_intrinsics::VmBinding::LfloatDivide => self.emit_lfloat_divide(arguments, span),
             xiao_intrinsics::VmBinding::ErrorCode => self.emit_error_code(arguments, span),
             xiao_intrinsics::VmBinding::Print => {
                 let mut values = Vec::with_capacity(arguments.len());
@@ -933,6 +1040,64 @@ impl<'a> DynamicGenerator<'a> {
         self.emit_label(&success);
     }
 
+    /// 用拥有槽保留实参，源码顺序求值后才按形参顺序传入；所有失败边均释放临时输入。
+    fn emit_lfloat_divide(&mut self, arguments: &[IrCallArgument], span: IrSpan) -> Result<String> {
+        let shapes: Vec<_> = arguments
+            .iter()
+            .map(|arg| {
+                (
+                    arg.kind.as_str(),
+                    arg.name.as_ref().map(|name| name.text.as_str()),
+                )
+            })
+            .collect();
+        let order = xiao_intrinsics::lfloat_divide_argument_order(&shapes).ok_or_else(|| {
+            CodegenError::Unsupported {
+                feature: "lfloat_divide 四参数形态".to_owned(),
+                span: Some(span),
+            }
+        })?;
+        let mut slots = Vec::new();
+        for _ in arguments {
+            let slot = self.next_temp();
+            self.emit(format!("  {slot} = alloca {VALUE_TYPE}"));
+            self.emit(format!("  store {VALUE_TYPE} zeroinitializer, ptr {slot}"));
+            slots.push(slot);
+        }
+        let failed = self.next_label("lfloat.divide.arguments.fail");
+        let ready = self.next_label("lfloat.divide.arguments.ready");
+        self.push_error_context(failed.clone());
+        for (arg, slot) in arguments.iter().zip(&slots) {
+            let value = self.emit_expression(&arg.value)?;
+            self.store_call_argument(&arg.value, &arg.value, &value, slot);
+        }
+        self.pop_error_context();
+        self.emit(format!("  br label %{ready}"));
+        self.terminated = true;
+        self.emit_label(&failed);
+        let release = self.value_release_symbol();
+        for slot in slots.iter().rev() {
+            self.emit(format!("  call void @{release}(ptr {slot})"));
+        }
+        self.emit(format!("  br label %{}", self.error_target()));
+        self.terminated = true;
+        self.emit_label(&ready);
+        let output = self.next_temp();
+        self.emit(format!("  {output} = alloca {VALUE_TYPE}"));
+        self.emit(format!(
+            "  store {VALUE_TYPE} zeroinitializer, ptr {output}"
+        ));
+        let status = self.next_temp();
+        self.emit(format!("  {status} = call i32 @xiao_runtime_lfloat_divide(ptr {}, ptr {}, ptr {}, ptr {}, ptr {output})",slots[order[0]],slots[order[1]],slots[order[2]],slots[order[3]]));
+        for slot in slots.iter().rev() {
+            self.emit(format!("  call void @{release}(ptr {slot})"));
+        }
+        self.check_status_at(&status, span);
+        let result = self.next_temp();
+        self.emit(format!("  {result} = load {VALUE_TYPE}, ptr {output}"));
+        Ok(result)
+    }
+
     /// 发射已静态解析的顶层函数、表方法与错误构造调用。
     fn emit_call(
         &mut self,
@@ -1034,6 +1199,23 @@ impl<'a> DynamicGenerator<'a> {
         {
             return self.emit_table_method_call(object, member, arguments, span);
         }
+        if let IrExpressionKind::Member { object, member } = &callee.kind
+            && let Some((binding, suffix)) = super::imports::static_module_reference(object)
+            && let Some(module) = self.static_module_bindings.get(&(
+                super::predicate::name_key(binding),
+                suffix.map(str::to_owned),
+            ))
+        {
+            let function = self
+                .module_function_definitions
+                .get(&(module.clone(), member.text.clone()))
+                .copied()
+                .ok_or_else(|| CodegenError::Unsupported {
+                    feature: format!("官方函数 {module}.{} 未静态链接", member.text),
+                    span: Some(span),
+                })?;
+            return self.emit_bound_function_call(&member.text, function, arguments, span);
+        }
         let IrExpressionKind::Name { name } = &callee.kind else {
             return Err(CodegenError::Unsupported {
                 feature: "动态函数调用".to_owned(),
@@ -1105,13 +1287,33 @@ impl<'a> DynamicGenerator<'a> {
             None
         };
 
-        let skipped_count = if skipped_function.is_some() { 1 } else { 0 };
-        let mut values = Vec::with_capacity(arguments.len().saturating_sub(skipped_count));
-        for (index, argument) in arguments.iter().enumerate() {
-            if skipped_function == Some(index) {
-                continue;
-            }
-            values.push(self.emit_expression(&argument.value)?);
+        let arguments = arguments
+            .iter()
+            .enumerate()
+            .filter_map(|(index, argument)| (skipped_function != Some(index)).then_some(argument))
+            .collect::<Vec<_>>();
+        let argument_count = arguments.len();
+        let array = self.next_temp();
+        self.emit(format!(
+            "  {array} = alloca {VALUE_TYPE}, i64 {argument_count}"
+        ));
+        let mut argument_slots = Vec::with_capacity(argument_count);
+        for index in 0..argument_count {
+            let slot = self.next_temp();
+            self.emit(format!(
+                "  {slot} = getelementptr inbounds {VALUE_TYPE}, ptr {array}, i64 {index}"
+            ));
+            self.emit(format!("  store {VALUE_TYPE} zeroinitializer, ptr {slot}"));
+            argument_slots.push(slot);
+        }
+
+        // 先初始化所有拥有槽。后续实参求值、取消检查和 ABI 调用的失败边
+        // 共用清理块，已求值的实参由该块归还，未求值的槽仍为空。
+        let failed = self.next_label("dynamic.concurrency.fail");
+        self.push_error_context(failed.clone());
+        for (argument, slot) in arguments.into_iter().zip(&argument_slots) {
+            let value = self.emit_expression(&argument.value)?;
+            self.emit(format!("  store {VALUE_TYPE} {value}, ptr {slot}"));
         }
         // VM 在绑定并求值并发调用实参后才消费取消检查；原生保持相同顺序，
         // 避免取消与实参求值错误同时发生时改变可观察的错误优先级。
@@ -1122,18 +1324,6 @@ impl<'a> DynamicGenerator<'a> {
                 check.span,
             );
         }
-        let array = self.next_temp();
-        self.emit(format!(
-            "  {array} = alloca {VALUE_TYPE}, i64 {}",
-            values.len()
-        ));
-        for (index, value) in values.iter().enumerate() {
-            let slot = self.next_temp();
-            self.emit(format!(
-                "  {slot} = getelementptr inbounds {VALUE_TYPE}, ptr {array}, i64 {index}"
-            ));
-            self.emit(format!("  store {VALUE_TYPE} {value}, ptr {slot}"));
-        }
         let output = self.next_temp();
         self.emit(format!("  {output} = alloca {VALUE_TYPE}"));
         self.emit(format!(
@@ -1143,38 +1333,29 @@ impl<'a> DynamicGenerator<'a> {
         let status = self.next_temp();
         if let Some(entry) = entry_symbol {
             self.emit(format!(
-                "  {status} = call i32 @xiao_runtime_concurrency_call_with_entry({operation}, ptr @{entry}, ptr null, ptr {array}, i64 {}, ptr {output})",
-                values.len()
+                "  {status} = call i32 @xiao_runtime_concurrency_call_with_entry({operation}, ptr @{entry}, ptr null, ptr {array}, i64 {argument_count}, ptr {output})"
             ));
         } else {
             self.emit(format!(
-                "  {status} = call i32 @xiao_runtime_concurrency_call({operation}, ptr {array}, i64 {}, ptr {output})",
-                values.len()
+                "  {status} = call i32 @xiao_runtime_concurrency_call({operation}, ptr {array}, i64 {argument_count}, ptr {output})"
             ));
         }
-        let ok = self.next_temp();
-        let ok_label = self.next_label("dynamic.concurrency.ok");
-        let fail_label = self.next_label("dynamic.concurrency.fail");
-        self.emit(format!("  {ok} = icmp eq i32 {status}, 0"));
-        self.emit(format!(
-            "  br i1 {ok}, label %{ok_label}, label %{fail_label}"
-        ));
+        self.check_status_at(&status, span);
+        self.pop_error_context();
+        let ready = self.next_label("dynamic.concurrency.ready");
+        self.emit(format!("  br label %{ready}"));
         self.terminated = true;
-        self.emit_label(&fail_label);
-        // IR verifier 已校验 transfer.cleanup_order 是参数顺序的逆序；本地临时槽
-        // 与源码参数逐一对应，因此边界失败也按同一逆序归还，不启动子执行单元。
-        for value in values.iter().rev() {
-            self.release_value(value.clone());
+        self.emit_label(&failed);
+        let release = self.value_release_symbol();
+        // IR verifier 已校验 transfer.cleanup_order 是参数顺序的逆序。
+        for slot in argument_slots.iter().rev() {
+            self.emit(format!("  call void @{release}(ptr {slot})"));
         }
-        self.emit(format!(
-            "  call i32 @xiao_runtime_error_attach_span(i64 {}, i64 {})",
-            span.start, span.end
-        ));
         self.emit(format!("  br label %{}", self.error_target()));
         self.terminated = true;
-        self.emit_label(&ok_label);
-        for value in values {
-            self.release_value(value);
+        self.emit_label(&ready);
+        for slot in &argument_slots {
+            self.emit(format!("  call void @{release}(ptr {slot})"));
         }
         let result = self.next_temp();
         self.emit(format!("  {result} = load {VALUE_TYPE}, ptr {output}"));
@@ -1188,43 +1369,68 @@ impl<'a> DynamicGenerator<'a> {
         arguments: &[IrCallArgument],
         span: IrSpan,
     ) -> Result<String> {
-        let Some(statement) = self.function_definitions.get(name) else {
+        let Some(statement) = self.function_definitions.get(name).copied() else {
             return Err(CodegenError::InvalidIr {
                 message: format!("函数 {name} 未登记"),
             });
         };
+        self.emit_bound_function_call(name, statement, arguments, span)
+    }
+
+    /// 以实际定义节点绑定模块或普通函数，保持来源及参数求值顺序。
+    fn emit_bound_function_call(
+        &mut self,
+        name: &str,
+        statement: &xiao_ir::IrStatement,
+        arguments: &[IrCallArgument],
+        span: IrSpan,
+    ) -> Result<String> {
         let xiao_ir::IrStatementKind::Function { parameters, .. } = &statement.kind else {
             return Err(CodegenError::InvalidIr {
                 message: format!("符号 {name} 不是函数"),
             });
         };
-        if arguments.len() != parameters.len()
-            || arguments
-                .iter()
-                .any(|argument| argument.kind != "positional" || argument.name.is_some())
-        {
-            return Err(CodegenError::Unsupported {
-                feature: format!("动态函数 {name} 的参数形态"),
-                span: Some(span),
-            });
-        }
+        let order =
+            crate::arguments::fixed_argument_order(parameters, arguments).ok_or_else(|| {
+                CodegenError::Unsupported {
+                    feature: format!("动态函数 {name} 的参数形态"),
+                    span: Some(span),
+                }
+            })?;
         let mut argument_slots = Vec::with_capacity(arguments.len());
-        for argument in arguments {
-            let value = self.emit_expression(&argument.value)?;
+        for _ in arguments {
             let slot = self.next_temp();
             self.emit(format!("  {slot} = alloca {VALUE_TYPE}"));
             self.emit(format!("  store {VALUE_TYPE} zeroinitializer, ptr {slot}"));
-            self.store_call_argument(&argument.value, &argument.value, &value, &slot);
             argument_slots.push(slot);
         }
+        let arguments_failed = self.next_label("dynamic.call.arguments.fail");
+        let arguments_ready = self.next_label("dynamic.call.arguments.ready");
+        self.push_error_context(arguments_failed.clone());
+        for (argument, slot) in arguments.iter().zip(&argument_slots) {
+            let value = self.emit_expression(&argument.value)?;
+            self.store_call_argument(&argument.value, &argument.value, &value, slot);
+        }
+        self.pop_error_context();
+        self.emit(format!("  br label %{arguments_ready}"));
+        self.terminated = true;
+        self.emit_label(&arguments_failed);
+        let release = self.value_release_symbol();
+        for slot in &argument_slots {
+            self.emit(format!("  call void @{release}(ptr {slot})"));
+        }
+        self.emit(format!("  br label %{}", self.error_target()));
+        self.terminated = true;
+        self.emit_label(&arguments_ready);
         let output = self.next_temp();
         self.emit(format!("  {output} = alloca {VALUE_TYPE}"));
         self.emit(format!(
             "  store {VALUE_TYPE} zeroinitializer, ptr {output}"
         ));
-        let symbol = self.function_symbol(name);
+        let symbol = self.function_symbol_for_statement(statement);
         let mut call = format!("  call void @{symbol}(ptr {output}");
-        for slot in &argument_slots {
+        for index in order {
+            let slot = &argument_slots[index];
             call.push_str(&format!(", ptr {slot}"));
         }
         call.push(')');
@@ -1333,6 +1539,25 @@ impl<'a> DynamicGenerator<'a> {
         }
         self.check_pending_error_at(span);
         Ok(value)
+    }
+
+    /// 转换成功或抛错时都恰好释放一次输入临时值，强引用覆盖调用和结果复制。
+    fn emit_owned_cast_runtime(&mut self, target: &str, value: String, span: IrSpan) -> String {
+        let outer_target = self.error_target();
+        let failure_label = self.next_label("dynamic.cast.fail");
+        let continuation_label = self.next_label("dynamic.cast.continue");
+        self.push_error_context(failure_label.clone());
+        let result = self.emit_cast_runtime(target, &value, span);
+        self.pop_error_context();
+        self.release_value(value.clone());
+        self.emit(format!("  br label %{continuation_label}"));
+        self.terminated = true;
+        self.emit_label(&failure_label);
+        self.release_value(value);
+        self.emit(format!("  br label %{outer_target}"));
+        self.terminated = true;
+        self.emit_label(&continuation_label);
+        result
     }
 
     /// 返回名称或分组名称对应的现有 ABI 槽，供只读 Runtime 参数直接借用。
@@ -1447,9 +1672,10 @@ impl<'a> DynamicGenerator<'a> {
         match literal {
             "integer" | "int" | "sint" => {
                 if scalar_name == Some("lint") {
-                    return self.emit_text_value(
+                    return self.emit_numeric_text_value(
                         text.replace('_', "").as_bytes(),
                         "xiao_runtime_value_lint_owned",
+                        span,
                     );
                 }
                 if literal == "sint" || scalar_name == Some("sint") {
@@ -1460,9 +1686,10 @@ impl<'a> DynamicGenerator<'a> {
             }
             "float" | "sfloat" => {
                 if scalar_name == Some("lfloat") {
-                    return self.emit_text_value(
+                    return self.emit_numeric_text_value(
                         xiao_types::normalize_decimal_zero(text).as_bytes(),
                         "xiao_runtime_value_lfloat_owned",
+                        span,
                     );
                 }
                 if literal == "sfloat" || scalar_name == Some("sfloat") {
@@ -1512,7 +1739,26 @@ impl<'a> DynamicGenerator<'a> {
         let parsed = unquote(text).ok_or_else(|| CodegenError::InvalidIr {
             message: format!("字符串字面量无法编码（{}..{}）", span.start, span.end),
         })?;
-        self.emit_text_value(parsed.as_bytes(), constructor)
+        if matches!(
+            constructor,
+            "xiao_runtime_value_lint_owned" | "xiao_runtime_value_lfloat_owned"
+        ) {
+            self.emit_numeric_text_value(parsed.as_bytes(), constructor, span)
+        } else {
+            self.emit_text_value(parsed.as_bytes(), constructor)
+        }
+    }
+
+    /// 数值载荷构造可沿既有挂起槽失败，必须在原表达式位置检查并传播。
+    fn emit_numeric_text_value(
+        &mut self,
+        bytes: &[u8],
+        constructor: &str,
+        span: IrSpan,
+    ) -> Result<String> {
+        let value = self.emit_text_value(bytes, constructor)?;
+        self.check_pending_error_at(span);
+        Ok(value)
     }
 
     /// 发射一段已经解码的 UTF-8 文本，并调用指定的字符串类 Runtime 构造器。

@@ -1,0 +1,881 @@
+{
+  "schema_version": 1,
+  "stage": "B6-0",
+  "status": "candidate_pending_hub_signoff",
+  "recorded_on": "2026-12-03",
+  "baseline": {
+    "commit": "355991a484220aece28e4e57213130cd398436a5",
+    "tree": "2ed7171a21b73e55b196c27633dc0c0a1c8bc35f",
+    "stdlib_tree": "7ab0a0260bbe4a9b421f2dece93d25b1600b7bcb",
+    "b2c_public_passed": true,
+    "b5_passed": true,
+    "b6_started": false,
+    "handoff": {
+      "path": "docs/DevDocs/assets/20o-b5/entry-20261203-b5d/b6-handoff.json",
+      "sha256": "c9f3169d9385cef160f7b98f8ba3c6726297db1883bb0eb4d113c8ff8f69ef92",
+      "recorded_status": "restricted",
+      "recorded_b5_passed": false,
+      "recorded_b6_started": false
+    },
+    "versions": {
+      "runtime_abi": "1.22",
+      "generator": 30,
+      "archive_index": "1.1",
+      "stdlib_interface": 1,
+      "xiaoc_container": "1.0",
+      "xar_container": "1.0",
+      "tac_bytecode_abi": 1
+    }
+  },
+  "candidate_versions": {
+    "runtime_abi": "1.23",
+    "generator": 31,
+    "archive_index": "1.1",
+    "stdlib_interface": 1,
+    "xiaoc_container": "1.0",
+    "xar_container": "1.0",
+    "tac_bytecode_abi": 1
+  },
+  "bindings": {
+    "value_type": "regex_program",
+    "runtime_abi_tag": 23,
+    "tac_type_tag": 24,
+    "reserved_intrinsics": [
+      100
+    ],
+    "intrinsic_range": [
+      126,
+      137
+    ],
+    "signature_convention": "int32_t symbol(const XiaoValue* input1, ..., XiaoValue* out)",
+    "effect": "allocates",
+    "capability_mask": 0,
+    "runtime": "xiao-runtime 中静态内置，VM 共享 Runtime 操作，LLVM 走借读 C ABI",
+    "symbol_policy": "公开 ABI 白名单、Windows COFF 组件一致、Linux/macOS 可见符号和动态依赖核对",
+    "cross_version_candidates": {
+      "xiaoc": "X11-XIAOC-001",
+      "xar": "X17-XAR-007",
+      "native_metadata": "X17-XAR-007",
+      "exit": 2,
+      "user_events": 0
+    }
+  },
+  "modules": [
+    {
+      "canonical": "stdlib.regex",
+      "aliases": [
+        "std.regex",
+        "stdlib.regex"
+      ],
+      "capability_mask": 0,
+      "functions": [
+        {
+          "id": 126,
+          "signature": "compile(str pattern) -> regex_program",
+          "intrinsic": "regex_compile",
+          "c_symbol": "xiao_runtime_regex_compile",
+          "coff_component": "regex",
+          "effect": "allocates",
+          "ownership": "borrowed_inputs_owned_result",
+          "result": "查找 NFA 与绝对锚定 NFA"
+        },
+        {
+          "id": 127,
+          "signature": "find(regex_program program, str text) -> [int]",
+          "intrinsic": "regex_find",
+          "c_symbol": "xiao_runtime_regex_find",
+          "coff_component": "regex",
+          "effect": "allocates",
+          "ownership": "borrowed_inputs_owned_result",
+          "result": "首个匹配区间或空数组"
+        },
+        {
+          "id": 128,
+          "signature": "is_full_match(regex_program program, str text) -> bool",
+          "intrinsic": "regex_is_full_match",
+          "c_symbol": "xiao_runtime_regex_is_full_match",
+          "coff_component": "regex",
+          "effect": "allocates",
+          "ownership": "borrowed_inputs_owned_result",
+          "result": "绝对锚定的整串匹配"
+        },
+        {
+          "id": 129,
+          "signature": "captures(regex_program program, str text) -> [int]",
+          "intrinsic": "regex_captures",
+          "c_symbol": "xiao_runtime_regex_captures",
+          "coff_component": "regex",
+          "effect": "allocates",
+          "ownership": "borrowed_inputs_owned_result",
+          "result": "捕获区间按组号展平或空数组"
+        },
+        {
+          "id": 130,
+          "signature": "replace_all(regex_program program, str text, str replacement) -> str",
+          "intrinsic": "regex_replace_all",
+          "c_symbol": "xiao_runtime_regex_replace_all",
+          "coff_component": "regex",
+          "effect": "allocates",
+          "ownership": "borrowed_inputs_owned_result",
+          "result": "非重叠替换后的文本"
+        }
+      ]
+    },
+    {
+      "canonical": "stdlib.compression",
+      "aliases": [
+        "std.compression",
+        "stdlib.compression"
+      ],
+      "capability_mask": 0,
+      "functions": [
+        {
+          "id": 131,
+          "signature": "gzip_compress([int] bytes, int level) -> [int]",
+          "intrinsic": "compression_gzip_compress",
+          "c_symbol": "xiao_runtime_compression_gzip_compress",
+          "coff_component": "compression",
+          "effect": "allocates",
+          "ownership": "borrowed_inputs_owned_result",
+          "result": "确定性 gzip 成员"
+        },
+        {
+          "id": 132,
+          "signature": "gzip_decompress([int] bytes) -> [int]",
+          "intrinsic": "compression_gzip_decompress",
+          "c_symbol": "xiao_runtime_compression_gzip_decompress",
+          "coff_component": "compression",
+          "effect": "allocates",
+          "ownership": "borrowed_inputs_owned_result",
+          "result": "一个 gzip 成员的校验后原文"
+        },
+        {
+          "id": 133,
+          "signature": "zlib_compress([int] bytes, int level) -> [int]",
+          "intrinsic": "compression_zlib_compress",
+          "c_symbol": "xiao_runtime_compression_zlib_compress",
+          "coff_component": "compression",
+          "effect": "allocates",
+          "ownership": "borrowed_inputs_owned_result",
+          "result": "确定性 zlib 帧"
+        },
+        {
+          "id": 134,
+          "signature": "zlib_decompress([int] bytes) -> [int]",
+          "intrinsic": "compression_zlib_decompress",
+          "c_symbol": "xiao_runtime_compression_zlib_decompress",
+          "coff_component": "compression",
+          "effect": "allocates",
+          "ownership": "borrowed_inputs_owned_result",
+          "result": "一个 zlib 帧的校验后原文"
+        }
+      ]
+    },
+    {
+      "canonical": "stdlib.fmt",
+      "aliases": [
+        "std.fmt",
+        "stdlib.fmt"
+      ],
+      "capability_mask": 0,
+      "functions": [
+        {
+          "id": 135,
+          "signature": "format_text(str template, str value) -> str",
+          "intrinsic": "fmt_format_text",
+          "c_symbol": "xiao_runtime_fmt_format_text",
+          "coff_component": "fmt",
+          "effect": "allocates",
+          "ownership": "borrowed_inputs_owned_result",
+          "result": "文本模板"
+        },
+        {
+          "id": 136,
+          "signature": "format_integer(str template, int value) -> str",
+          "intrinsic": "fmt_format_integer",
+          "c_symbol": "xiao_runtime_fmt_format_integer",
+          "coff_component": "fmt",
+          "effect": "allocates",
+          "ownership": "borrowed_inputs_owned_result",
+          "result": "整数模板"
+        },
+        {
+          "id": 137,
+          "signature": "format_float(str template, float value) -> str",
+          "intrinsic": "fmt_format_float",
+          "c_symbol": "xiao_runtime_fmt_format_float",
+          "coff_component": "fmt",
+          "effect": "allocates",
+          "ownership": "borrowed_inputs_owned_result",
+          "result": "有限 binary64 定点模板"
+        }
+      ]
+    }
+  ],
+  "common": {
+    "validation_order": [
+      "静态签名",
+      "ABI 槽、类型、Runtime 线程归属",
+      "运行控制",
+      "模块参数、值域及资源",
+      "发布前运行控制"
+    ],
+    "checkpoint_bytes": 4096,
+    "checkpoint_items": 1024,
+    "host_checkpoint": "每个有界宿主原语前后",
+    "root_cancel_code": "X09-DRIVER-001",
+    "root_deadline_code": "X09-DRIVER-002",
+    "root_priority": "同一检查点先取消再检查截止",
+    "publish": "独立结果成功后一次交付，失败释放暂存并保留原输出槽",
+    "uncaught_exit": {
+      "static": 1,
+      "root_interruption": 2,
+      "runtime": 3
+    }
+  },
+  "regex": {
+    "engine": "regex-automata::nfa::thompson::pikevm::PikeVM",
+    "unicode_version": "16.0.0",
+    "input": "合法 UTF-8 str",
+    "dialect": {
+      "accept": [
+        "普通字符与固定解析器的非八进制转义",
+        "空模式、连接、分支",
+        "普通捕获和非捕获组",
+        "方括号字面值、范围、取反、ASCII POSIX 类",
+        "Perl 字类及反类",
+        "Unicode 属性与反类",
+        "贪婪和惰性量词",
+        "i/m/s 全局与作用域旗标，允许清除",
+        "绝对首尾、行首尾及普通 Unicode 单词边界"
+      ],
+      "reject": [
+        "反向引用",
+        "环视",
+        "嵌套量词",
+        "命名捕获",
+        "嵌套字符类和集合运算",
+        "其它旗标和扩展断言"
+      ],
+      "newline": "LF；默认点排除 LF，s 允许 LF，m 按 LF 增加行锚点",
+      "unicode": "原样匹配，简单大小写折叠；Nd、White_Space、Alphabetic∪Mark∪Nd∪Connector_Punctuation∪Join_Control",
+      "priority": "leftmost-first"
+    },
+    "value_scope": [
+      "线程内变量、赋值和函数签名",
+      "不可变强句柄",
+      "同值独立保留",
+      "运行时编译"
+    ],
+    "deferred_value_uses": [
+      "显示与相等/哈希",
+      "动态装箱",
+      "容器元素和键",
+      "快照/值常量",
+      "XCON 与跨线程"
+    ],
+    "indexing": "0-based Unicode scalar half-open",
+    "capture_whole_index": 0,
+    "capture_absent": [
+      -1,
+      -1
+    ],
+    "no_match": [],
+    "capture_repeat": "选中路径最后一次参与",
+    "full_match": "HIR Start + pattern + End",
+    "replacement": {
+      "escape": "$$",
+      "reference": "${n}",
+      "digits": "ASCII，0 或无前导零的正整数",
+      "missing": "空文本",
+      "empty_progress": "空匹配后原搜索起点向后一个标量，末端空匹配后结束；使用原串边界，允许在前一非空命中末端命中空串"
+    },
+    "clock": "根运行截止，公开签名无模块级超时参数",
+    "work": {
+      "pattern_units": "S*2*(G+1)",
+      "S": "本次 NFA 状态数",
+      "G": "显式组数",
+      "single": "O(P*(N+1))",
+      "per_search_charge": "P*(N-start_utf8+1)",
+      "replace": "min(P*(N+1)*(M+1), 67108864)，另加模板解析、原文复制及输出",
+      "charges_terminal_miss": true
+    },
+    "limits": {
+      "pattern_utf8": {
+        "min": 0,
+        "max": 4096,
+        "unit": "bytes",
+        "error": "REGEX_LIMIT_EXCEEDED"
+      },
+      "nfa_bytes_each": {
+        "min": 0,
+        "max": 262144,
+        "unit": "bytes",
+        "error": "REGEX_LIMIT_EXCEEDED"
+      },
+      "nfa_states_each": {
+        "min": 1,
+        "max": 2048,
+        "unit": "states",
+        "error": "REGEX_LIMIT_EXCEEDED"
+      },
+      "ast_nesting": {
+        "min": 0,
+        "max": 32,
+        "unit": "AST nest_limit",
+        "error": "REGEX_LIMIT_EXCEEDED"
+      },
+      "capture_groups": {
+        "min": 0,
+        "max": 16,
+        "unit": "explicit groups",
+        "error": "REGEX_LIMIT_EXCEEDED"
+      },
+      "counted_repetition_endpoint": {
+        "min": 0,
+        "max": 1024,
+        "unit": "count",
+        "error": "REGEX_LIMIT_EXCEEDED"
+      },
+      "text_utf8": {
+        "min": 0,
+        "max": 262144,
+        "unit": "bytes",
+        "error": "REGEX_LIMIT_EXCEEDED"
+      },
+      "replacement_utf8": {
+        "min": 0,
+        "max": 8192,
+        "unit": "bytes",
+        "error": "REGEX_LIMIT_EXCEEDED"
+      },
+      "replacement_result_utf8": {
+        "min": 0,
+        "max": 1048576,
+        "unit": "bytes",
+        "error": "REGEX_LIMIT_EXCEEDED"
+      },
+      "work_per_search": {
+        "min": 0,
+        "max": 16777216,
+        "unit": "units",
+        "error": "REGEX_LIMIT_EXCEEDED"
+      },
+      "replace_work": {
+        "min": 0,
+        "max": 67108864,
+        "unit": "units",
+        "error": "REGEX_LIMIT_EXCEEDED"
+      },
+      "replace_matches": {
+        "min": 0,
+        "max": 1024,
+        "unit": "matches",
+        "error": "REGEX_LIMIT_EXCEEDED"
+      }
+    },
+    "search_cache_acceptance_bytes": 2097152,
+    "validation_order": {
+      "compile": [
+        "pattern 字节",
+        "AST 解析",
+        "AST 前序语法与限额",
+        "HIR",
+        "查找 NFA",
+        "整串 NFA"
+      ],
+      "search_replace": [
+        "输入与模板字节",
+        "模板",
+        "逐次工作量",
+        "命中数",
+        "复制与展开输出"
+      ]
+    }
+  },
+  "compression": {
+    "input": "一维 [int]，逐项 0..255",
+    "output": "调用方拥有的独立 [int]",
+    "level": {
+      "min": 0,
+      "max": 9,
+      "unit": "整数",
+      "error": "COMPRESSION_INVALID_LEVEL"
+    },
+    "byte": {
+      "min": 0,
+      "max": 255,
+      "unit": "整数",
+      "error": "COMPRESSION_INVALID_BYTE"
+    },
+    "limits": {
+      "compress_input": {
+        "min": 0,
+        "max": 1048576,
+        "unit": "bytes",
+        "error": "COMPRESSION_LIMIT_EXCEEDED"
+      },
+      "compressed_frame": {
+        "min": 0,
+        "max": 1114112,
+        "unit": "bytes",
+        "error": "COMPRESSION_LIMIT_EXCEEDED"
+      },
+      "decompress_output": {
+        "min": 0,
+        "max": 1048576,
+        "unit": "bytes",
+        "error": "COMPRESSION_LIMIT_EXCEEDED"
+      },
+      "private_peak": {
+        "min": 0,
+        "max": 134217728,
+        "unit": "bytes",
+        "error": "COMPRESSION_LIMIT_EXCEEDED"
+      }
+    },
+    "chunk_bytes": 4096,
+    "ratio_limit": null,
+    "gzip": {
+      "members": 1,
+      "method": 8,
+      "encoder_flags": 0,
+      "mtime": 0,
+      "os": 255,
+      "xfl": {
+        "1": 4,
+        "9": 2,
+        "other": 0
+      },
+      "header_options": [
+        "FTEXT",
+        "FEXTRA",
+        "FNAME",
+        "FCOMMENT",
+        "FHCRC"
+      ],
+      "trailer": [
+        "CRC32 little endian",
+        "ISIZE little endian"
+      ],
+      "trailing": "COMPRESSION_TRAILING_DATA"
+    },
+    "zlib": {
+      "frames": 1,
+      "cmf": 120,
+      "window_bytes": 32768,
+      "encoding_fdict": 0,
+      "flevel": {
+        "6": 2,
+        "0..1": 0,
+        "2..5": 1,
+        "7..9": 3
+      },
+      "fcheck": "头部按大端组成整数后为 31 的倍数",
+      "trailer": "Adler-32 big endian",
+      "trailing": "COMPRESSION_TRAILING_DATA"
+    },
+    "encoding": "输入分块，FlushCompress::None，空输入 Finish 至 StreamEnd；头尾计入预算；三目标逐字相同",
+    "decoding": "raw DEFLATE 的 StreamEnd 与 total_in 决定帧尾，额外一个输出字节只进入 scratch，越界回溯为 COMPRESSION_INVALID_DATA",
+    "backend": {
+      "encode": {
+        "crate": "flate2",
+        "version": "1.1.10",
+        "features": ["rust_backend"]
+      },
+      "decode": {
+        "crate": "zlib-rs",
+        "version": "0.6.9",
+        "features": ["rust-allocator"]
+      }
+    },
+    "memory_inclusive": [
+      "紧凑字节输入输出容量",
+      "扩容时并存缓冲",
+      "codec 状态和 scratch",
+      "RuntimeValue 结果槽",
+      "结果句柄"
+    ],
+    "memory_exclusive": [
+      "借入原数组",
+      "共享 Runtime"
+    ],
+    "windows_observed_layout": {
+      "RuntimeValue": 80,
+      "XiaoValue": 16,
+      "max_result_slots_bytes": 89128960
+    },
+    "validation_order": [
+      "级别",
+      "数组长度",
+      "按索引的类型与字节值",
+      "固定帧头",
+      "可选字段",
+      "raw 格式与输出限额",
+      "完整尾部",
+      "校验",
+      "尾随"
+    ],
+    "text_bridge": "显式 std.hex/base64；fmt 负责文本格式",
+    "deferred": [
+      "raw DEFLATE 公共入口",
+      "字典",
+      "多 gzip 成员",
+      "流式",
+      "zip/tar"
+    ]
+  },
+  "fmt": {
+    "type_spec": {
+      "str": [
+        "s"
+      ],
+      "int": [
+        "d",
+        "b",
+        "o",
+        "x",
+        "X"
+      ],
+      "float": [
+        "f"
+      ]
+    },
+    "default_spec": {
+      "str": "s",
+      "int": "d",
+      "float": ".6f"
+    },
+    "default_alignment": {
+      "str": "<",
+      "int": ">",
+      "float": ">"
+    },
+    "field_forms": [
+      "{}",
+      "{:spec}"
+    ],
+    "escapes": {
+      "{{": "{",
+      "}}": "}"
+    },
+    "grammar": "[[fill] align] [width] [precision] kind",
+    "alignment_parse": "优先读两个标量的 fill+align，再尝试单个 align",
+    "unicode": "宽度按标量，居中多余一格放右，不截断，填充为非花括号单标量，默认空格，无 locale",
+    "integer": "带显式负号的绝对值进制表示，零为 0",
+    "float": "有限 binary64 定点最近偶数；保留负零；精度 0 无点",
+    "limits": {
+      "template_utf8": {
+        "min": 0,
+        "max": 8192,
+        "unit": "bytes",
+        "error": "FMT_LIMIT_EXCEEDED"
+      },
+      "text_utf8": {
+        "min": 0,
+        "max": 65536,
+        "unit": "bytes",
+        "error": "FMT_LIMIT_EXCEEDED"
+      },
+      "fields": {
+        "min": 0,
+        "max": 32,
+        "unit": "fields",
+        "error": "FMT_LIMIT_EXCEEDED"
+      },
+      "width": {
+        "min": 0,
+        "max": 65536,
+        "unit": "Unicode scalars",
+        "error": "FMT_LIMIT_EXCEEDED"
+      },
+      "precision": {
+        "min": 0,
+        "max": 17,
+        "unit": "decimal places",
+        "error": "FMT_INVALID_SPEC"
+      },
+      "result_utf8": {
+        "min": 0,
+        "max": 262144,
+        "unit": "bytes",
+        "error": "FMT_LIMIT_EXCEEDED"
+      }
+    },
+    "left_as_existing": [
+      "pad_left(str text, int width, str fill) -> str",
+      "pad_right(str text, int width, str fill) -> str",
+      "format_int(int value, int radix) -> str"
+    ],
+    "existing_errors": [
+      "FMT_INVALID_WIDTH",
+      "FMT_INVALID_FILL",
+      "FMT_INVALID_RADIX",
+      "FMT_LIMIT_EXCEEDED"
+    ],
+    "deferred_types": [
+      "lint",
+      "lfloat",
+      "decimal",
+      "fraction",
+      "random_state"
+    ],
+    "validation_order": [
+      "模板与文本字节",
+      "扫描字段形状",
+      "字段数",
+      "字段格式/类型/精度",
+      "字段宽度",
+      "float 有限性",
+      "输出预算"
+    ]
+  },
+  "error_codes": [
+    {
+      "code": "X04-TYPE-002",
+      "kind": "静态诊断",
+      "trigger": "实参与公开签名不匹配"
+    },
+    {
+      "code": "X06-RUNTIME-002",
+      "kind": "TypeError",
+      "trigger": "Runtime 参数或 compression 元素类型不符"
+    },
+    {
+      "code": "X06-RUNTIME-010",
+      "kind": "ConcurrencyError",
+      "trigger": "跨线程使用 Runtime 句柄"
+    },
+    {
+      "code": "X06-RUNTIME-011",
+      "kind": "ResourceError",
+      "trigger": "受控缓冲区或结果分配失败"
+    },
+    {
+      "code": "X09-DRIVER-001",
+      "kind": "根运行取消",
+      "trigger": "现有取消检查点"
+    },
+    {
+      "code": "X09-DRIVER-002",
+      "kind": "根运行截止",
+      "trigger": "现有截止检查点"
+    },
+    {
+      "code": "REGEX_INVALID_PATTERN",
+      "kind": "Error",
+      "trigger": "其余解析或翻译错误、未知 Unicode 属性"
+    },
+    {
+      "code": "REGEX_UNSUPPORTED_SYNTAX",
+      "kind": "Error",
+      "trigger": "解析器识别的反向引用/环视，或 AST 方言拒绝"
+    },
+    {
+      "code": "REGEX_INVALID_REPLACEMENT",
+      "kind": "Error",
+      "trigger": "非法模板结构或捕获引用"
+    },
+    {
+      "code": "REGEX_LIMIT_EXCEEDED",
+      "kind": "ResourceError",
+      "trigger": "pattern、编译、深度、捕获、量词端点、文本、模板、匹配次数、工作量或输出预算"
+    },
+    {
+      "code": "COMPRESSION_INVALID_LEVEL",
+      "kind": "Error",
+      "trigger": "级别超出 0..9"
+    },
+    {
+      "code": "COMPRESSION_INVALID_BYTE",
+      "kind": "Error",
+      "trigger": "int 元素超出 0..255"
+    },
+    {
+      "code": "COMPRESSION_INVALID_DATA",
+      "kind": "Error",
+      "trigger": "非法头、raw 格式错误（含越界回溯），或非末端无进展"
+    },
+    {
+      "code": "COMPRESSION_TRUNCATED",
+      "kind": "Error",
+      "trigger": "必要字段缺失，或 raw 在末端无进展且未完成"
+    },
+    {
+      "code": "COMPRESSION_CHECKSUM_MISMATCH",
+      "kind": "Error",
+      "trigger": "FHCRC、CRC32、ISIZE 或 Adler-32 不符"
+    },
+    {
+      "code": "COMPRESSION_DICTIONARY_REQUIRED",
+      "kind": "Error",
+      "trigger": "合法 FDICT 且完整 DICTID"
+    },
+    {
+      "code": "COMPRESSION_UNSUPPORTED_WINDOW",
+      "kind": "Error",
+      "trigger": "合法 CINFO 0..6 且无 FDICT"
+    },
+    {
+      "code": "COMPRESSION_TRAILING_DATA",
+      "kind": "Error",
+      "trigger": "校验成功后剩余字节"
+    },
+    {
+      "code": "COMPRESSION_LIMIT_EXCEEDED",
+      "kind": "ResourceError",
+      "trigger": "输入、压缩输出、解压输出或本次私有内存预算"
+    },
+    {
+      "code": "FMT_INVALID_TEMPLATE",
+      "kind": "Error",
+      "trigger": "花括号结构或字段形状非法"
+    },
+    {
+      "code": "FMT_INVALID_SPEC",
+      "kind": "Error",
+      "trigger": "格式、类型或精度非法"
+    },
+    {
+      "code": "FMT_NONFINITE",
+      "kind": "Error",
+      "trigger": "float 为 NaN 或无穷大"
+    },
+    {
+      "code": "FMT_LIMIT_EXCEEDED",
+      "kind": "ResourceError",
+      "trigger": "模板、文本、字段、宽度或输出预算"
+    }
+  ],
+  "dependency_resolution": {
+    "rust_toolchain": "1.96.0",
+    "targets": [
+      "x86_64-pc-windows-msvc",
+      "x86_64-unknown-linux-gnu",
+      "aarch64-apple-darwin"
+    ],
+    "manifest": "probe/Cargo.toml",
+    "lock": "probe/Cargo.lock",
+    "lock_sha256": "7c3fcee801951d697aeb2374d1ab8294513152d9c5c70323b9aadb2fc49bb502",
+    "metadata": "probe/dependencies.json",
+    "selected_profile": "selected",
+    "active_packages": 8,
+    "default_direct_features": false,
+    "direct": {
+      "regex-automata": {
+        "version": "0.4.19",
+        "features": [
+          "std",
+          "syntax",
+          "nfa-pikevm",
+          "unicode"
+        ]
+      },
+      "regex-syntax": {
+        "version": "0.8.12",
+        "features": [
+          "std",
+          "unicode"
+        ]
+      },
+      "flate2": {
+        "version": "1.1.10",
+        "features": [
+          "rust_backend"
+        ]
+      },
+      "crc32fast": {
+        "version": "1.5.2",
+        "features": [
+          "std"
+        ]
+      },
+      "adler2": {
+        "version": "2.0.1",
+        "features": [
+          "std"
+        ]
+      }
+    },
+    "existing_archive_backend": {
+      "crate": "flate2",
+      "version": "1.1.10",
+      "features": [
+        "rust_backend"
+      ]
+    },
+    "runtime_b6b_addition": {
+      "crate": "zlib-rs",
+      "version": "0.6.9",
+      "features": ["rust-allocator"],
+      "default_features": false,
+      "license": "Zlib",
+      "sha256": "aa76918995d776d9dd34d371030be228d021137449771493d56e29f77e4148ac"
+    },
+    "transitive": {
+      "miniz_oxide": "0.9.1",
+      "simd-adler32": "0.3.10",
+      "cfg-if": "1.0.5"
+    }
+  },
+  "performance": {
+    "warmup": 1,
+    "calibration_min_ms": 50,
+    "calibration_target_ms": 100,
+    "max_repeats_per_window": 16777216,
+    "independent_processes": 5,
+    "vm_window_max_seconds": 10,
+    "native_window_max_seconds": 2,
+    "adjacent_doubling_max": 3,
+    "rss_delta_mib": {
+      "regex": 64,
+      "compression": 192,
+      "fmt": 64
+    },
+    "regex_host_primitive_pause_ms": 250,
+    "workloads": {
+      "regex": "64/128/256 KiB 查找、1/2/4 KiB 编译、拒绝模式及替换上界",
+      "compression": "256/512/1024 KiB 随机/全零、最高级别与校验",
+      "fmt": "16/32/64 KiB 文本、ASCII/四字节填充与 32 字段"
+    }
+  },
+  "batches": [
+    {
+      "batch": "B6A",
+      "maps": [
+        "B6-1"
+      ],
+      "deliverable": "regex 内核、方言/资源/性能"
+    },
+    {
+      "batch": "B6B",
+      "maps": [
+        "B6-2"
+      ],
+      "deliverable": "compression 内核、互操作和原子性"
+    },
+    {
+      "batch": "B6C",
+      "maps": [
+        "B6-3",
+        "B6-4"
+      ],
+      "deliverable": "fmt 扩展、三模块承载/版本及 B1 回归"
+    },
+    {
+      "batch": "B6D",
+      "maps": [
+        "B6-5"
+      ],
+      "deliverable": "macOS 原生回放、三平台/教程/收口及 B7 交接"
+    }
+  ],
+  "tutorials": "tutorials.json",
+  "decisions_pending": [
+    "B6-0-API",
+    "B6-0-LIMITS",
+    "B6-0-DEPS",
+    "B6-0-CARRIER",
+    "B6-0-MACOS"
+  ]
+}

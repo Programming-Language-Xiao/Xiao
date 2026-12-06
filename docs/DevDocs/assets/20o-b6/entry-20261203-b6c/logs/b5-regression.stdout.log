@@ -1,0 +1,16 @@
+
+running 4 tests
+test carrier_native_matches_vm ... ignored, 需要显式 LLVM 工具链与本批发布 Runtime
+B5C D:\project\Xiao\Xiao\target\b6c\b5-regression\b5c-carrier_capabilities_and_run_control-56388-1796283272143495100
+B5C 零能力、Runtime 错误、取消优先及运行重试通过
+test carrier_capabilities_and_run_control ... ok
+B5C D:\project\Xiao\Xiao\target\b6c\b5-regression\b5c-carrier_types_ir_tac-56388-1796283272143568400
+B5C 35 项签名、编号与双宽度 TAC，双导入与普通包隔离通过
+test carrier_types_ir_tac ... ok
+B5C D:\project\Xiao\Xiao\target\b6c\b5-regression\b5c-carrier_replays_xiaoc_and_xar-56388-1796283272143503600
+B5C decimal-short 索引 1.1 与删源回放 xiaoc=b4c63dfde53ef36806b645af5bf2a0f878e004c6259534568a50a4c4aeb2015f xar=581ce8e1a993d43ad1eb55ce64701aa1b739e375ee273aee12d0496e6af30875
+B5C decimal-full 索引 1.1 与删源回放 xiaoc=174cb3fc9c15ba4eb135c1262e966d27be40dba57521c92540061214cad4953e xar=ba19b3e23464a6520888a99f88f22ab5baf59981f986eb3b0eb2baeff01ba0f1
+test carrier_replays_xiaoc_and_xar ... ok
+
+test result: ok. 3 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 40.60s
+

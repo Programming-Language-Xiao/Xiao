@@ -1,0 +1,65 @@
+[
+  {
+    "producer": 31,
+    "consumer": 31,
+    "product_sha256": "64e6b4adc2712c6287f318f1d9a97ce36abeb3491abe424938767109af044b3e",
+    "core_sha256": "58a1fda6a4c0ab69014078f4ba6ef06a7d0072dd7f324afb8743dfb381a02bc7",
+    "exit": 0,
+    "metadata": {
+      "generator_version": 31,
+      "pointer_width": 64,
+      "required_features": 0,
+      "runtime_abi_max": 65559,
+      "runtime_abi_min": 65559,
+      "stdlib": {
+        "language_version": "0.1.0",
+        "runtime_abi_major": 1,
+        "runtime_abi_minor": 23,
+        "stdlib_interface_version": 1,
+        "target": "portable"
+      },
+      "target": "x86_64-pc-windows-msvc",
+      "version": 1
+    }
+  },
+  {
+    "producer": 32,
+    "consumer": 31,
+    "product_sha256": "3a1e17cd4352dab628a380d45716b5d3fbeafdde83d11c6d8dc7a9ccedc704f7",
+    "core_sha256": "58a1fda6a4c0ab69014078f4ba6ef06a7d0072dd7f324afb8743dfb381a02bc7",
+    "exit": 2,
+    "code": "X17-XAR-007"
+  },
+  {
+    "producer": 31,
+    "consumer": 32,
+    "product_sha256": "64e6b4adc2712c6287f318f1d9a97ce36abeb3491abe424938767109af044b3e",
+    "core_sha256": "39a622b3cc199d7b014921fedbf5639e156b0a3421724afd815bf5d785d5da43",
+    "exit": 2,
+    "code": "X17-XAR-007"
+  },
+  {
+    "producer": 32,
+    "consumer": 32,
+    "product_sha256": "3a1e17cd4352dab628a380d45716b5d3fbeafdde83d11c6d8dc7a9ccedc704f7",
+    "core_sha256": "39a622b3cc199d7b014921fedbf5639e156b0a3421724afd815bf5d785d5da43",
+    "exit": 0,
+    "metadata": {
+      "generator_version": 32,
+      "pointer_width": 64,
+      "required_capabilities": 258,
+      "required_features": 0,
+      "runtime_abi_max": 65560,
+      "runtime_abi_min": 65560,
+      "stdlib": {
+        "language_version": "0.1.0",
+        "runtime_abi_major": 1,
+        "runtime_abi_minor": 24,
+        "stdlib_interface_version": 1,
+        "target": "portable"
+      },
+      "target": "x86_64-pc-windows-msvc",
+      "version": 1
+    }
+  }
+]

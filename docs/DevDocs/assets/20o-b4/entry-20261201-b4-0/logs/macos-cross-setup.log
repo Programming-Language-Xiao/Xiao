@@ -1,0 +1,9 @@
++ entry_dir=/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/20o-b4/entry-20261201-b4-0
+++ mktemp -d -t xiao-b4-0-macos.XXXXXXXX
++ task_root=/tmp/xiao-b4-0-macos.WeGllfQk
+++ rustc +1.96.0 --print sysroot
++ toolchain_root=/home/xiaoczx/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu
++ std_package=rust-std-1.96.0-aarch64-apple-darwin
++ cd /tmp/xiao-b4-0-macos.WeGllfQk
++ curl --fail --silent --show-error --location --max-time 50 -O https://static.rust-lang.org/dist/2026-05-28/rust-std-1.96.0-aarch64-apple-darwin.tar.xz
+curl: (28) Operation timed out after 50000 milliseconds with 620312 out of 27477148 bytes received

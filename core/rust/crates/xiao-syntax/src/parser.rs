@@ -222,6 +222,10 @@ impl<'source> Parser<'source> {
             && self.lookahead_kind(1) != Some(TokenKind::LeftParen))
             || self.starts_set_type()
             || self.starts_concurrency_declaration()
+            || (self.opaque_value_type().is_some()
+                && self
+                    .lookahead_kind(1)
+                    .is_some_and(is_declaration_name_token))
     }
 
     /// 解析 `type name [= expression]` 或 `const [type] name = expression`。
@@ -395,8 +399,30 @@ impl<'source> Parser<'source> {
         }
     }
 
+    /// 专用类型名仅在声明和注解位置具有类型含义。
+    pub(super) fn opaque_value_type(&self) -> Option<DeclaredType> {
+        if !self.at(TokenKind::Identifier) {
+            return None;
+        }
+        Some(match self.current().text(self.source) {
+            "json_value" => DeclaredType::JsonValue,
+            "decimal" => DeclaredType::Decimal,
+            "fraction" => DeclaredType::Fraction,
+            "random_state" => DeclaredType::RandomState,
+            "regex_program" => DeclaredType::RegexProgram,
+            "Secret" => DeclaredType::Secret,
+            "AeadKey" => DeclaredType::AeadKey,
+            "TlsSession" => DeclaredType::TlsSession,
+            _ => return None,
+        })
+    }
+
     /// 解析标量或 `set<T | U>` 类型注解；`const` 的集合限制由调用方处理。
     fn parse_declared_type(&mut self) -> Option<DeclaredType> {
+        if let Some(ty) = self.opaque_value_type() {
+            self.bump();
+            return Some(ty);
+        }
         if is_scalar_type_token(self.current().kind()) {
             let token = self.bump();
             let scalar = ScalarType::from_keyword(
@@ -542,7 +568,17 @@ impl<'source> Parser<'source> {
                 DeclaredType::Shared(inner) => FunctionTypeAnnotation::Shared(inner),
                 DeclaredType::SharedMut(inner) => FunctionTypeAnnotation::SharedMut(inner),
                 DeclaredType::LockGuard(inner) => FunctionTypeAnnotation::LockGuard(inner),
-                DeclaredType::Scalar(_) | DeclaredType::Set(_) | DeclaredType::Resource(_) => {
+                DeclaredType::Scalar(_)
+                | DeclaredType::Set(_)
+                | DeclaredType::Resource(_)
+                | DeclaredType::JsonValue
+                | DeclaredType::Decimal
+                | DeclaredType::Fraction
+                | DeclaredType::RandomState
+                | DeclaredType::RegexProgram
+                | DeclaredType::Secret
+                | DeclaredType::AeadKey
+                | DeclaredType::TlsSession => {
                     return None;
                 }
             });

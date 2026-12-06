@@ -1,0 +1,249 @@
+$ cmd /c git show -s --format=%H HEAD
+[stdout]
+bbd6cb630f84533b84034ed1cc6a344d28fa586c
+[stderr]
+[exit 0]
+$ cmd /c git show -s --format=%T HEAD
+[stdout]
+7cd8b93eb7b55370060fcd0982a9965659edd6c5
+[stderr]
+[exit 0]
+$ cmd /c git ls-tree HEAD core/rust stdlib tests/benchmarks
+[stdout]
+040000 tree 2bf3fc3203c2b2f774c48be54773ac6797fa4324	core/rust
+040000 tree 104ae4a53c4051c7506630687920efcc245f34d8	stdlib
+040000 tree 20dd0c1d3295f0fcb6dfaeb460a534d6d34a0287	tests/benchmarks
+[stderr]
+[exit 0]
+$ cmd /c git diff --exit-code 6158e30a HEAD -- core/rust stdlib tests/fixtures docs/module-registry.json docs/UseDocs
+[stdout]
+[stderr]
+[exit 0]
+$ rg -n -g Cargo.toml ^serde_json core/rust
+[stdout]
+core/rust\crates\xiao-artifacts\Cargo.toml:23:serde_json = { version = "1.0", features = ["float_roundtrip"] }
+core/rust\crates\xiao-i18n\Cargo.toml:19:serde_json = "1.0"
+core/rust\crates\xiao-diagnostics\Cargo.toml:24:serde_json = "1.0"
+core/rust\crates\xiao-doc-coverage-rust\Cargo.toml:22:serde_json = "1.0"
+core/rust\crates\xiao-intrinsics\Cargo.toml:20:serde_json = "1.0"
+core/rust\crates\xiao-bytecode\Cargo.toml:25:serde_json = "1.0"
+core/rust\crates\xiao-config\Cargo.toml:23:serde_json = "1.0"
+core/rust\crates\xiao-ir\Cargo.toml:26:serde_json = "1.0"
+core/rust\crates\xiao-driver\Cargo.toml:83:serde_json = "1.0"
+core/rust\crates\xiao-modules\Cargo.toml:23:serde_json = "1.0"
+core/rust\crates\xiao-package\Cargo.toml:25:serde_json = { version = "1.0", features = ["float_roundtrip"] }
+core/rust\crates\xiao-runtime\Cargo.toml:26:serde_json = "1.0"
+core/rust\crates\xiao-optimizer\Cargo.toml:19:serde_json = "1.0"
+core/rust\crates\xiao-lock\Cargo.toml:18:serde_json = { version = "1.0", features = ["float_roundtrip"] }
+core/rust\crates\xiao-syntax\Cargo.toml:22:serde_json = "1.0"
+core/rust\crates\xiao-xar\Cargo.toml:30:serde_json = "1.0"
+core/rust\crates\xiao-types\Cargo.toml:24:serde_json = "1.0"
+core/rust\crates\xiao-vm\Cargo.toml:32:serde_json = "1.0"
+[stderr]
+[exit 0]
+$ rg -l -g *.rs serde_json:: core/rust/crates
+[stdout]
+core/rust/crates\xiao-artifacts\src\lib.rs
+core/rust/crates\xiao-config\tests\spec_snapshots.rs
+core/rust/crates\xiao-doc-coverage-rust\src\main.rs
+core/rust/crates\xiao-i18n\tests\language_pack.rs
+core/rust/crates\xiao-diagnostics\src\window.rs
+core/rust/crates\xiao-doc-coverage-rust\src\lib.rs
+core/rust/crates\xiao-intrinsics\build.rs
+core/rust/crates\xiao-driver\tests\20e_archive_wiring.rs
+core/rust/crates\xiao-driver\tests\20c_first_modules.rs
+core/rust/crates\xiao-driver\tests\20m_text_and_path.rs
+core/rust/crates\xiao-driver\tests\18b_build_archive.rs
+core/rust/crates\xiao-modules\tests\d0_modules.rs
+core/rust/crates\xiao-xar\src\runner.rs
+core/rust/crates\xiao-driver\src\protocol_tests.rs
+core/rust/crates\xiao-driver\tests\20o_b2_a_support\replay.rs
+core/rust/crates\xiao-driver\src\protocol.rs
+core/rust/crates\xiao-bytecode\src\encode\encoder.rs
+core/rust/crates\xiao-bytecode\src\encode\decoder.rs
+core/rust/crates\xiao-i18n\src\language_pack.rs
+core/rust/crates\xiao-driver\src\protocol\verify.rs
+core/rust/crates\xiao-driver\src\protocol\service.rs
+core/rust/crates\xiao-driver\src\protocol\run.rs
+core/rust/crates\xiao-driver\src\archive.rs
+core/rust/crates\xiao-driver\src\diagnostics.rs
+core/rust/crates\xiao-driver\src\protocol\package_view.rs
+core/rust/crates\xiao-driver\src\protocol\message.rs
+core/rust/crates\xiao-driver\src\protocol\mapping.rs
+core/rust/crates\xiao-driver\tests\20o_b1_probe.rs
+core/rust/crates\xiao-driver\tests\20o_b1_imp_vm_performance.rs
+core/rust/crates\xiao-driver\src\protocol\frame.rs
+core/rust/crates\xiao-driver\tests\20o_b1_imp_resources.rs
+core/rust/crates\xiao-driver\src\protocol\config.rs
+core/rust/crates\xiao-driver\tests\20o_b1_imp_contract.rs
+core/rust/crates\xiao-driver\tests\x0_a_protocol.rs
+core/rust/crates\xiao-driver\src\protocol\build.rs
+core/rust/crates\xiao-driver\src\protocol\archive.rs
+core/rust/crates\xiao-driver\tests\20o_static_float_equality.rs
+core/rust/crates\xiao-driver\tests\20o_b3_time_tutorial.rs
+core/rust/crates\xiao-driver\src\native.rs
+core/rust/crates\xiao-driver\tests\20o_b3_log_vm.rs
+core/rust/crates\xiao-driver\src\bin\env_perf\process.rs
+core/rust/crates\xiao-driver\tests\20o_b3_log_native.rs
+core/rust/crates\xiao-driver\src\bin\env_perf\native.rs
+core/rust/crates\xiao-driver\tests\20o_b3_fs_tutorial.rs
+core/rust/crates\xiao-driver\tests\20o_b3_env_tutorial.rs
+core/rust/crates\xiao-driver\src\bin\b3_module_performance.rs
+core/rust/crates\xiao-driver\src\bin\b3_log_performance.rs
+core/rust/crates\xiao-driver\examples\perf\cases.rs
+core/rust/crates\xiao-driver\tests\20o_b3_env.rs
+core/rust/crates\xiao-driver\tests\20o_b2_b4_cmath_library.rs
+core/rust/crates\xiao-driver\src\bin\b3_env_performance.rs
+core/rust/crates\xiao-vm\tests\r2_vectors.rs
+core/rust/crates\xiao-driver\examples\b2_b6_performance.rs
+core/rust/crates\xiao-driver\examples\b1_release_diagnostic.rs
+core/rust/crates\xiao-driver\tests\support\b3_tutorial_native.rs
+core/rust/crates\xiao-driver\tests\20o_b3_carrier.rs
+core/rust/crates\xiao-driver\examples\b1_library_performance.rs
+core/rust/crates\xiao-driver\tests\20o_b3_args_cli.rs
+core/rust/crates\xiao-driver\tests\20o_b2_b3_wrapper.rs
+core/rust/crates\xiao-driver\tests\support\b3_tutorial_artifact.rs
+core/rust/crates\xiao-driver\examples\b2_numeric_performance.rs
+core/rust/crates\xiao-driver\tests\support\b3_tutorial.rs
+core/rust/crates\xiao-driver\tests\i4a2_module_loading.rs
+core/rust/crates\xiao-driver\tests\release_report.rs
+core/rust/crates\xiao-driver\examples\numeric_perf\b6_cases.rs
+core/rust/crates\xiao-driver\tests\support\b3_log_native.rs
+core/rust/crates\xiao-driver\tests\support\b3_fs_native.rs
+core/rust/crates\xiao-driver\examples\numeric_perf\cases.rs
+core/rust/crates\xiao-driver\tests\d19a_differential.rs
+core/rust/crates\xiao-driver\examples\numeric_perf\worker.rs
+core/rust/crates\xiao-driver\tests\native_benchmark_probe.rs
+core/rust/crates\xiao-driver\examples\numeric_perf\process.rs
+core/rust/crates\xiao-driver\tests\support\b3_env_native.rs
+core/rust/crates\xiao-driver\tests\d17c_archive.rs
+core/rust/crates\xiao-lock\src\lib.rs
+core/rust/crates\xiao-driver\tests\artifact_size_regression.rs
+core/rust/crates\xiao-driver\tests\20o_b3_carrier\run_control.rs
+core/rust/crates\xiao-driver\tests\i4b_session.rs
+core/rust/crates\xiao-driver\tests\support\b3_env_artifact.rs
+core/rust/crates\xiao-driver\tests\support\b3_args_cli_native.rs
+core/rust/crates\xiao-driver\tests\20o_b3_carrier\replays.rs
+core/rust/crates\xiao-driver\tests\20o_b3_carrier\control_native.rs
+core/rust/crates\xiao-driver\tests\22e_release.rs
+core/rust/crates\xiao-driver\tests\support\b2_divide.rs
+core/rust/crates\xiao-driver\tests\20o_b3_carrier\native.rs
+core/rust/crates\xiao-driver\tests\20o_b3_carrier\control_boundaries.rs
+core/rust/crates\xiao-driver\tests\20o_b3_carrier\control_pipe_windows.rs
+core/rust/crates\xiao-driver\tests\support\b1_release.rs
+core/rust/crates\xiao-driver\tests\20o_b3_carrier\concurrency.rs
+core/rust/crates\xiao-runtime\src\abi_diagnostics.rs
+core/rust/crates\xiao-runtime\src\abi_env_tests.rs
+core/rust/crates\xiao-ir\tests\u0_ir.rs
+core/rust/crates\xiao-ir\tests\structure_snapshots.rs
+core/rust/crates\xiao-ir\src\snapshot.rs
+core/rust/crates\xiao-runtime\src\abi_tests.rs
+core/rust/crates\xiao-package\tests\e4_language_pack.rs
+core/rust/crates\xiao-runtime\src\environment.rs
+core/rust/crates\xiao-optimizer\src\config.rs
+core/rust/crates\xiao-package\src\jcs.rs
+core/rust/crates\xiao-package\tests\e3d1_remote.rs
+core/rust/crates\xiao-package\src\source.rs
+core/rust/crates\xiao-package\tests\e3c_remote.rs
+core/rust/crates\xiao-package\src\federation_cache.rs
+core/rust/crates\xiao-types\tests\c0c1_snapshots.rs
+core/rust/crates\xiao-package\src\federation.rs
+core/rust/crates\xiao-package\tests\e3b_cache.rs
+core/rust/crates\xiao-package\src\snapshot_store.rs
+core/rust/crates\xiao-types\tests\c2a_snapshots.rs
+core/rust/crates\xiao-package\tests\e3a_source.rs
+core/rust/crates\xiao-types\tests\c2c_snapshots.rs
+core/rust/crates\xiao-package\tests\e2b_sync.rs
+core/rust/crates\xiao-types\tests\c2b_snapshots.rs
+core/rust/crates\xiao-package\src\environment.rs
+core/rust/crates\xiao-syntax\tests\parser_snapshots.rs
+core/rust/crates\xiao-package\tests\e2a_lockfile.rs
+core/rust/crates\xiao-syntax\tests\p2_snapshots.rs
+core/rust/crates\xiao-package\src\credentials.rs
+core/rust/crates\xiao-types\tests\control_flow_snapshots.rs
+core/rust/crates\xiao-package\tests\e1_cache.rs
+core/rust/crates\xiao-package\src\config_edit.rs
+core/rust/crates\xiao-package\tests\e0_environment.rs
+core/rust/crates\xiao-syntax\tests\p1_expression.rs
+core/rust/crates\xiao-package\src\adapters.rs
+core/rust/crates\xiao-package\tests\d1_package.rs
+core/rust/crates\xiao-syntax\tests\lexical_snapshots.rs
+core/rust/crates\xiao-package\src\lockfile.rs
+[stderr]
+[exit 0]
+$ rg -n -g *.rs -g Cargo.toml "toml(_edit|_parser|_datetime)?::|^toml[_. =]" core/rust
+[stdout]
+[stderr]
+[exit 1]
+$ rg -n "^name = \"(serde_json|toml|toml_edit|toml_parser)\"$" core/rust/Cargo.lock tests/benchmarks/Cargo.lock
+[stdout]
+tests/benchmarks/Cargo.lock:346:name = "serde_json"
+core/rust/Cargo.lock:346:name = "serde_json"
+[stderr]
+[exit 0]
+$ cargo +1.96.0 tree --offline --locked --manifest-path core/rust/Cargo.toml --target x86_64-pc-windows-msvc -e features -i serde_json --depth 1
+[stdout]
+serde_json v1.0.151
+├── serde_json feature "default"
+│   [dev-dependencies]
+├── serde_json feature "float_roundtrip"
+└── serde_json feature "std"
+
+serde_json v1.0.151
+├── serde_json feature "default"
+│   [build-dependencies]
+└── serde_json feature "std"
+[stderr]
+[exit 0]
+$ rg --files stdlib core/rust/crates/xiao-standard-library
+[stdout]
+stdlib\args.md
+stdlib\base64.xiao
+stdlib\base64.md
+stdlib\args.xiao
+stdlib\cli.md
+stdlib\cli.xiao
+stdlib\cmath.md
+stdlib\url.xiao
+stdlib\url.md
+stdlib\time.xiao
+stdlib\text.xiao
+stdlib\text.md
+stdlib\statistics.xiao
+stdlib\statistics.md
+stdlib\set.xiao
+stdlib\set.md
+stdlib\README.md
+stdlib\path.xiao
+stdlib\path.md
+stdlib\os.xiao
+stdlib\os.md
+stdlib\math.xiao
+stdlib\math.md
+stdlib\log.xiao
+stdlib\hex.xiao
+stdlib\hex.md
+stdlib\fs.xiao
+stdlib\fs.md
+stdlib\fmt.xiao
+stdlib\fmt.md
+stdlib\env.xiao
+stdlib\dict.xiao
+stdlib\dict.md
+stdlib\csv.xiao
+stdlib\csv.md
+stdlib\cmath.xiao
+core/rust/crates/xiao-standard-library\src\README.md
+core/rust/crates/xiao-standard-library\src\lib.rs
+core/rust/crates/xiao-standard-library\README.md
+core/rust/crates/xiao-standard-library\Cargo.toml
+[stderr]
+[exit 0]
+$ rg -n \"(?:stdlib|std)\.(?:json|toml)\" docs/module-registry.json
+[stdout]
+[stderr]
+[exit 1]
+$ sha256 (file bytes)
+bf213bd5be054be6d0da544d0c7417bab3844581528c024bb521459a07fcac90  core/rust/Cargo.lock
+c6268bd7fbb54912f57de27c358670a05ba1cf647c0953633a4efe6ce0837119  tests/benchmarks/Cargo.lock
+20751a721c4938e92b1bcf3c6a8d406013266d34432d57f146f07eb8c051c6cb  docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/b4-handoff.json

@@ -1,0 +1,68 @@
+F7-CARGO command=check locked=true removed=0
+    Checking xiao-types v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-types)
+    Checking toml_edit v0.22.27
+    Checking httparse v1.10.1
+    Checking libc v0.2.189
+    Checking xiao-lock v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-lock)
+    Checking once_cell v1.21.4
+    Checking simd-adler32 v0.3.10
+    Checking subtle v2.6.1
+    Checking base64 v0.23.1
+    Checking adler2 v2.0.1
+    Checking miniz_oxide v0.9.1
+    Checking ureq-proto v0.6.4
+    Checking rustls v0.23.45
+    Checking windows-sys v0.52.0
+    Checking crc32fast v1.5.2
+    Checking xiao-lifetime v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-lifetime)
+    Checking webpki-roots v1.0.9
+    Checking xiao-config v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-config)
+    Checking filetime v0.2.29
+    Checking percent-encoding v2.3.2
+    Checking utf8-zero v0.8.1
+    Checking xiao-ir v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-ir)
+    Checking xiao-runtime v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-runtime)
+    Checking tar v0.4.46
+    Checking flate2 v1.1.10
+   Compiling proc-macro2 v1.0.107
+error[E0433]: cannot find type `RuntimeError` in this scope
+   --> crates\xiao-runtime\src\vm_concurrency.rs:306:50
+    |
+306 |         RuntimeValue::JsonValue(_) => return Err(RuntimeError::cross_thread()),
+    |                                                  ^^^^^^^^^^^^ use of undeclared type `RuntimeError`
+    |
+help: an enum with a similar name exists
+    |
+306 |         RuntimeValue::JsonValue(_) => return Err(RuntimeExecError::cross_thread()),
+    |                                                          ++++
+
+    Checking unicode-ident v1.0.24
+    Checking ureq v3.4.2
+error[E0004]: non-exhaustive patterns: `&xiao_types::Type::JsonValue` not covered
+   --> crates\xiao-runtime\src\tables\mod.rs:700:11
+    |
+700 |     match expected {
+    |           ^^^^^^^^ pattern `&xiao_types::Type::JsonValue` not covered
+    |
+note: `xiao_types::Type` defined here
+   --> crates\xiao-types\src\types.rs:36:1
+    |
+ 36 | pub enum Type {
+    | ^^^^^^^^^^^^^
+...
+ 65 |     JsonValue,
+    |     --------- not covered
+    = note: the matched value is of type `&xiao_types::Type`
+help: ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown
+    |
+840 ~         | Type::OrdinaryHandle => false,
+841 ~         &xiao_types::Type::JsonValue => todo!(),
+    |
+
+    Checking quote v1.0.47
+    Checking xiao-optimizer v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-optimizer)
+    Checking syn v2.0.119
+Some errors have detailed explanations: E0004, E0433.
+For more information about an error, try `rustc --explain E0004`.
+error: could not compile `xiao-runtime` (lib) due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...

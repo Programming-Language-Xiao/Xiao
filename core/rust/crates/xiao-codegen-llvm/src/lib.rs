@@ -4,12 +4,16 @@
 //! 静态标量和控制流写成 LLVM IR 文本。LLVM 开发库不是 Rust 编译期依赖；验证、目标文件
 //! 生成和链接都通过调用方显式注入的外部工具链完成。
 
+/// 固定位置/命名实参的共享绑定计划。
+mod arguments;
 /// 链接后原生产物的对象格式、符号和 Runtime 组成检查。
 mod artifact;
 /// 15B 固定条件性能基线与噪声阈值。
 mod baseline;
 /// 原生产物构建请求和运行观察适配。
 mod build;
+/// cmath 的冻结形参绑定；静态与动态路径共同消费。
+mod cmath;
 /// 动态值、容器、表和正常释放计划的 Runtime ABI 降低。
 mod dynamic;
 /// 后端结构化错误定义。
@@ -39,9 +43,9 @@ mod toolchain;
 /// 产物层符号、依赖和 Runtime 组成验证接口。
 pub use artifact::{
     ArtifactAcceptanceMode, ArtifactInspection, ArtifactModeReport, ArtifactRuntimeComposition,
-    ArtifactVerification, SymbolTableComparison, SymbolTableReport, SymbolTableStatus,
-    compare_symbol_table_reports, inspect_artifact, inspect_symbol_table, verify_artifact,
-    verify_artifact_mode,
+    ArtifactVerification, CoffLinkIdentity, SymbolTableComparison, SymbolTableReport,
+    SymbolTableStatus, compare_symbol_table_reports, inspect_artifact, inspect_symbol_table,
+    verify_artifact, verify_artifact_mode,
 };
 /// 性能基线模型。
 pub use baseline::{
@@ -93,8 +97,68 @@ pub use xiao_optimizer::OptimizationReport;
 /// 版本 14 接入公开并发元数据与最小位集，收紧动态数量分配的移动规则。
 /// 版本 15 接入 intrinsic 32 的只读错误字节视图与 ABI 1.18。
 /// 版本 16 统一 std 别名与规范模块的初始化身份及原生函数绑定。
+/// 版本 17 接通固定参数命名调用，保持源码求值顺序并隔离新绑定指纹。
+/// 版本 21 接通 B4-3 cmath C ABI 调用及 Float ** 共享pow；Runtime ABI仍为1.18。
+/// 版本 22 使静态 Float/Sfloat 相等与不等在数值提升后按位比较，保留异号零语义。
+/// 版本 23 接通 ABI 1.20 的 time。版本 24 接通 args 原生快照和 CLI 数组入口检查。
+/// 版本 25 接通 fs，并为其 Windows 产物验证完整 COFF 组件。
+/// 版本 26 让原生并发调用的取消和求值错误归还已经拥有的实参。
+/// 版本 27 接通 env 借读原语与授权后的原生快照入口。
+/// 版本 28 接通日志借读原语与共享原生运行入口。
+/// 版本 30 接通 ABI 1.22 的数值句柄、借读原语与安全点。
+/// 版本 31 接通 ABI 1.23 的正则程序句柄与正则、压缩、格式化借读入口。
 /// 当前版本进入工具链/产物指纹。
-pub const CODEGEN_VERSION: u32 = 16;
+/// 版本 32 接通 ABI 1.24 的密码入口及三种 TAC 句柄类型。
+pub const CODEGEN_VERSION: u32 = 32;
+
+/// 便携载体共用的密码依赖身份，锁文件的包摘要覆盖随构建固定的根数据。
+#[must_use]
+pub fn crypto_dependency_fingerprint() -> String {
+    use sha2::{Digest, Sha256};
+    let mut hash = Sha256::new();
+    for input in [
+        xiao_intrinsics::DECLARATION_SOURCE,
+        include_str!("../../../Cargo.lock"),
+        include_str!("../../xiao-runtime/Cargo.toml"),
+    ] {
+        let normalized = input.replace("\r\n", "\n");
+        hash.update((normalized.len() as u64).to_le_bytes());
+        hash.update(normalized.as_bytes());
+    }
+    format!("crypto-dependencies:sha256={:x}", hash.finalize())
+}
+
+/// 兼容无此指纹的历史载体，对携带指纹的对象核对密码依赖身份。
+#[must_use]
+pub fn crypto_dependencies_match(dependencies: &[String]) -> bool {
+    let mut digests = dependencies
+        .iter()
+        .filter(|entry| entry.starts_with("crypto-dependencies:"));
+    digests
+        .next()
+        .is_none_or(|digest| digest == &crypto_dependency_fingerprint() && digests.next().is_none())
+}
+
+/// 两种降低器用同一个启动适配器安装原生运行上下文。
+const NATIVE_ENV_ENTRY_DECLARATION: &str =
+    "declare i32 @xiao_runtime_env_run_native(ptr, i64, i32)";
+
+fn native_env_main(capabilities: u64, capture_arguments: bool) -> String {
+    let capture_arguments = u32::from(capture_arguments);
+    format!(
+        "\ndefine i32 @main() {{\nentry:\n  %status = call i32 @xiao_runtime_env_run_native(ptr @xiao_application_main, i64 {capabilities}, i32 {capture_arguments})\n  ret i32 %status\n}}\n"
+    )
+}
+
+/// B3 宿主库原生产物需要版本元数据及 Windows COFF 完整性证据。
+fn requires_b3_native_evidence(module: &LlvmModule) -> bool {
+    module.runtime_components.iter().any(|component| {
+        matches!(
+            component.as_str(),
+            "time" | "args" | "fs" | "env" | "log" | "crypto"
+        )
+    })
+}
 
 /// 将同一份类型化 IR 降低为静态标量或 Runtime ABI LLVM 模块。
 pub fn lower_program(program: &xiao_ir::IrProgram, options: &CodegenOptions) -> Result<LlvmModule> {
@@ -154,13 +218,47 @@ pub fn lower_program(program: &xiao_ir::IrProgram, options: &CodegenOptions) -> 
         .map_err(|message| CodegenError::InvalidIr { message })?;
     module.native_optimization_report =
         LlvmOptimizationReport::from_plan(plan, &module.runtime_components);
-    if requires_metadata {
-        let metadata = NativeMetadata::for_program(program, &options.target).map_err(|error| {
-            CodegenError::NativeMetadata {
+    if requires_metadata || requires_b3_native_evidence(&module) {
+        let mut metadata =
+            NativeMetadata::for_program(program, &options.target).map_err(|error| {
+                CodegenError::NativeMetadata {
+                    code: error.code.to_owned(),
+                    message: error.message,
+                }
+            })?;
+        if module
+            .runtime_components
+            .iter()
+            .any(|component| component == "crypto")
+        {
+            if !matches!(
+                options.target.triple.as_str(),
+                "x86_64-pc-windows-msvc" | "x86_64-unknown-linux-gnu" | "aarch64-apple-darwin"
+            ) {
+                return Err(CodegenError::NativeMetadata {
+                    code: "CRYPTO_UNSUPPORTED_PLATFORM".to_owned(),
+                    message: "当前目标不支持密码标准库".to_owned(),
+                });
+            }
+            metadata.required_capabilities = artifact::required_crypto_capabilities(&module.text);
+            use sha2::{Digest, Sha256};
+            let mut hash = Sha256::new();
+            hash.update(module.codegen_fingerprint.as_bytes());
+            hash.update(crypto_dependency_fingerprint().as_bytes());
+            hash.update(module.text.as_bytes());
+            for component in &module.runtime_components {
+                hash.update(component.as_bytes());
+                hash.update([0]);
+            }
+            module.codegen_fingerprint =
+                format!("xiao-codegen-{CODEGEN_VERSION}-{:x}", hash.finalize());
+        }
+        metadata
+            .validate_capabilities(options.capabilities)
+            .map_err(|error| CodegenError::NativeMetadata {
                 code: error.code.to_owned(),
                 message: error.message,
-            }
-        })?;
+            })?;
         module.text.push_str(
             &native_metadata::emit(&metadata, options.target.object_format).map_err(|error| {
                 CodegenError::NativeMetadata {

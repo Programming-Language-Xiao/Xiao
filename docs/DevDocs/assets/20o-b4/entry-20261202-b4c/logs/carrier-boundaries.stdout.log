@@ -1,0 +1,16 @@
+
+running 4 tests
+test carrier_capabilities_and_run_control ... B4C D:\project\Xiao\Xiao\target\b4c\evidence\b4c-carrier_capabilities_and_run_control-68904-1796158662266088000
+B4C 授权 0、字节位置、取消优先及重试通过
+ok
+test carrier_native_matches_vm ... ignored, 需要显式 LLVM 工具链与本批发布 Runtime
+test carrier_replays_xiaoc_and_xar ... B4C D:\project\Xiao\Xiao\target\b4c\evidence\b4c-carrier_replays_xiaoc_and_xar-68904-1796158665771015200
+B4C short-json 索引 1.1 能力 0 删源回放 xiaoc=021480db0aadc5cf7ea7c52503d9d5b4acff06dce88aa2b3d01469651699a4c5 xar=3522b29e6b598ddfb6ab585431c0a8e6d8a787218db8eb58c93d3e1d38a9cc1e
+B4C short-toml 索引 1.1 能力 0 删源回放 xiaoc=66a0c0a82ea45ad2d72d3da5bfb11c19695682d9a56553b4992a6d5c090c1a9b xar=00c452a7778069a9c1e897f6c77c8cb66c3a42878189e9dd6038abbd7d97474b
+ok
+test carrier_types_ir_tac ... B4C D:\project\Xiao\Xiao\target\b4c\evidence\b4c-carrier_types_ir_tac-68904-1796158688510541400
+B4C 26 项导出、编号 64～89、墓碑 100、静态签名、双宽度 TAC 与隔离通过
+ok
+
+test result: ok. 3 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 37.13s
+

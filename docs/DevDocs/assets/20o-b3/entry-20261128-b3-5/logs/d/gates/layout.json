@@ -1,0 +1,32 @@
+{
+  "argv": [
+    "bun",
+    "run",
+    "check:layout"
+  ],
+  "cwd": "D:\\project\\Xiao\\Xiao",
+  "environment": {
+    "CARGO_TARGET_DIR": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5d\\windows/target",
+    "CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER": "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.51.36231\\bin\\Hostx64\\x64\\link.exe",
+    "XIAO_TARGET_TRIPLE": "x86_64-pc-windows-msvc",
+    "XIAO_CLANG": "D:/msys64/ucrt64/bin/clang.exe",
+    "XIAO_LLVM_AS": "D:/msys64/ucrt64/bin/llvm-as.exe",
+    "XIAO_LLC": "D:/msys64/ucrt64/bin/llc.exe",
+    "XIAO_RUNTIME_LIBRARY": "D:/project/Xiao/.xiao-orchestrator/worktrees/b3-5c-28/target-runtime/x86_64-pc-windows-msvc/release/xiao_runtime.lib",
+    "XIAO_FIXED_RUNTIME_LIBRARY": "D:/project/Xiao/.xiao-orchestrator/worktrees/b3-5c-28/target-runtime-fixed/x86_64-pc-windows-msvc/release/xiao_runtime.lib",
+    "XIAO_RUST_DOC_ADAPTER": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5d\\windows\\target\\debug\\xiao-doc-coverage-rust.exe"
+  },
+  "started_utc": "2026-11-29T03:38:28.952994+00:00",
+  "elapsed_seconds": 11.734,
+  "exit": 1,
+  "stdout": {
+    "file": "layout.stdout.log",
+    "bytes": 238,
+    "sha256": "88a139d73188d44bc2249fbbd6f0491919c6f93e71523a9684cd31026552ca20"
+  },
+  "stderr": {
+    "file": "layout.stderr.log",
+    "bytes": 89,
+    "sha256": "2d3491b2d443932a48664b993532c17eececb3637623b7cddb939ce180f35c51"
+  }
+}

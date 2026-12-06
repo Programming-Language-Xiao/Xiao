@@ -1,0 +1,249 @@
+{
+  "schema_version": 1,
+  "stage": "B6-0",
+  "recorded_on": "2026-12-03",
+  "status": "pending_hub_signoff_and_macos_native_probe",
+  "b6_0_started": true,
+  "b6_0_local_deliverables_complete": true,
+  "b6_0_passed": false,
+  "decisions_approved": false,
+  "b6_a_entry_ready": false,
+  "b6_started": false,
+  "b6_product_started": false,
+  "contract_candidate_recorded": true,
+  "tutorial_candidates_recorded": true,
+  "no_product_change": true,
+  "registry_entries_created": false,
+  "official_tutorials_changed": false,
+  "test_fixtures_installed": false,
+  "old_721_executed": false,
+  "committed": false,
+  "pushed": false,
+  "baseline": {
+    "commit": "355991a484220aece28e4e57213130cd398436a5",
+    "tree": "2ed7171a21b73e55b196c27633dc0c0a1c8bc35f",
+    "stdlib_tree": "7ab0a0260bbe4a9b421f2dece93d25b1600b7bcb",
+    "b2c_public_passed": true,
+    "b5_passed": true,
+    "baseline_log": "logs/baseline.log",
+    "protected_sha256": {
+      "core/rust/Cargo.toml": "f03268efa6c78055b825de8d359e5ecb76088ce93833ccb352d5a825b35d9bad",
+      "core/rust/crates/xiao-runtime/Cargo.toml": "b88b5a0febf1a2c39681ad1b13293145a372b1c78b69f19134dd14ac0a6e3eba",
+      "core/rust/Cargo.lock": "eb3657b674ee2e58f7355f766f6472e97e06282ef8d75d1b95b8194be30242c8",
+      "tests/benchmarks/Cargo.lock": "9de4fcd31ea32513f73606f8f7695be1a19904d94048890acbb81fe31310572e",
+      "stdlib/fmt.xiao": "be54580b6b15d6613c9bb5c74720943e28a49de33029478725022747f3831f40",
+      "docs/module-registry.json": "155c30f339be3ef9386ddf2b31ebedf7858bd533de655d70887769d053366a14",
+      "docs/DevDocs/assets/20o-b5/entry-20261203-b5d/b6-handoff.json": "c9f3169d9385cef160f7b98f8ba3c6726297db1883bb0eb4d113c8ff8f69ef92"
+    }
+  },
+  "host_probe": {
+    "rust_toolchain": "1.96.0",
+    "profiles": [
+      "baseline",
+      "selected",
+      "high-level"
+    ],
+    "windows": {
+      "target": "x86_64-pc-windows-msvc",
+      "kind": "native_release",
+      "profile_exit_codes": [
+        0,
+        0,
+        0
+      ],
+      "log": "logs/windows.log"
+    },
+    "linux": {
+      "target": "x86_64-unknown-linux-gnu",
+      "kind": "native_release_in_wsl2",
+      "profile_exit_codes": [
+        0,
+        0,
+        0
+      ],
+      "log": "logs/linux-wsl.log"
+    },
+    "macos": {
+      "target": "aarch64-apple-darwin",
+      "kind": "release_cross_rlib",
+      "build_exit_codes": [
+        0,
+        0,
+        0
+      ],
+      "macho_object_counts": [
+        1,
+        8,
+        3
+      ],
+      "cross_setup_exit": 0,
+      "rust_std_sha256": "439c4f71060b913e00db3a2e01340b2da0aa49978b843e36871f3250267c63f8",
+      "log": "logs/macos-cross.log",
+      "setup_log": "logs/macos-cross-setup.log",
+      "native": {
+        "status": "pending_b6d",
+        "coverage_gap": "ARM64 宿主链接、可执行文件体积、执行和产品三后端",
+        "replay": "python3 -B -X utf8 probe/run.py aarch64-apple-darwin macos-native-replay.log"
+      }
+    },
+    "comparison": {
+      "semantic_and_structure_rows": 159,
+      "python": "3.12.8",
+      "zlib": "1.3.1",
+      "independent_input_vectors": 26,
+      "encoded_frames_cross_decoded": 20,
+      "log": "logs/reference.log"
+    },
+    "bounded_properties": {
+      "regex_patterns": 2048,
+      "regex_accepted": 164,
+      "gzip_variants": 2048,
+      "gzip_rejected": 1810,
+      "zlib_variants": 2048,
+      "zlib_rejected": 2048
+    },
+    "build_logs": [
+      "logs/lock-generate.log",
+      "logs/runtime-build.log",
+      "logs/runtime-shape.log",
+      "logs/dependencies.log",
+      "logs/vectors.log"
+    ],
+    "retry_logs": [
+      "logs/macos-cross-setup-initial.log",
+      "logs/macos-cross-initial.log",
+      "logs/macos-cross-setup-object-tool.log",
+      "logs/macos-cross-object-tool.log"
+    ]
+  },
+  "tutorials": {
+    "manifest": "tutorials.json",
+    "source_count": 3,
+    "syntax_check_count": 6,
+    "syntax_log": "logs/tutorial-syntax.log",
+    "goldens_verified": true,
+    "product_execution": "pending_b6d"
+  },
+  "dependencies": {
+    "metadata": "probe/dependencies.json",
+    "lock": "probe/Cargo.lock",
+    "selected_packages": 8,
+    "comparison_only_packages": 3,
+    "licenses_preserved": true
+  },
+  "gates": {
+    "docs": {
+      "command": "bun run check:docs",
+      "log": "logs/docs.log",
+      "exit": 0,
+      "first_attempt": {
+        "log": "logs/docs-initial.log",
+        "exit": 1,
+        "reason": "上游 Markdown 许可原文缺入链，已在证据索引补齐"
+      }
+    },
+    "layout": {
+      "command": "bun run check:layout",
+      "log": "logs/layout.log",
+      "exit": 0
+    },
+    "b1_fmt": {
+      "command": "cargo +1.96.0 test --locked --offline --manifest-path core/rust/Cargo.toml -p xiao-driver --test 20o_b1_imp_resources fmt",
+      "log": "logs/fmt-b1.log",
+      "exit": 0
+    },
+    "audit": {
+      "command": "py -3 -B -X utf8 probe/audit.py",
+      "log": "logs/audit.log",
+      "exit": 0
+    }
+  },
+  "decisions_pending": [
+    "B6-0-API",
+    "B6-0-LIMITS",
+    "B6-0-DEPS",
+    "B6-0-CARRIER",
+    "B6-0-MACOS"
+  ],
+  "evidence_sha256": {
+    "docs/DevDocs/20o-b6-0-freeze.md": "326d9ad1fff85a429022f22545c1292b1f5a286bd2e49826c3f7d2931e0161b7",
+    "docs/DevDocs/20o-b6-native-tools-plan.md": "e16483ceeba18007566bd7ae06081fe42edfc80d7a812d85518ac60ebbaa8d55",
+    "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/.gitattributes": "cd11824f91b8941e9471bbbba8415ddc6e25095bfd80a7d972ffdf3630363539",
+    "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/candidates/tests/fixtures/docs/compression/tutorial.stdout": "fb7469f4b0f753339fcf9e4ab003537394bee44c2aaf1892c65f11592130a69b",
+    "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/candidates/tests/fixtures/docs/compression/tutorial.xiao": "d7642c7f551e4d22231249bbc2091a188e4172de4a6d894d62b73c3c2e81037e",
+    "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/candidates/tests/fixtures/docs/fmt/tutorial.stdout": "c6f71eb600d589c9666630b0cc2505ce5a9860604abba9616b2405a0c37e8d25",
+    "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/candidates/tests/fixtures/docs/fmt/tutorial.xiao": "78b85efcf39bbb88f52987d210dfa114edab0645fb48072300fabbc2bc6b8327",
+    "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/candidates/tests/fixtures/docs/regex/tutorial.stdout": "2f1471a9d532ca1c3b6484b7e65e7825d2051a18f05a4df59e1be6b36230d1c6",
+    "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/candidates/tests/fixtures/docs/regex/tutorial.xiao": "acb6e7179aa34043868d82103c1037b95072fe9f63bc367c292fe62961474a9c",
+    "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/freeze.json": "3e00ad7316b5f6fb07cf22f593e5a30f7fbb06ac71187e9a085ccd04c610fc9c",
+    "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/logs/baseline.log": "1c087bf3553116ec4add01b01f8fd697527205907ed4f2f2d9f3b754d584ae14",
+    "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/logs/dependencies.log": "4ccd8fe8643d33a1955e522f056888d16d57cad3c7131f3ef0c7ebcc2e3d5c69",
+    "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/logs/docs-first-pass.log": "72601f88ac21c2c8123c0aa60df0ed6b839830186a20ca4c29c0d189dae08284",
+    "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/logs/docs-initial.log": "fe3ab1606980a3c7946b52d221c0a80d0258e62fdbcc8db249eadfadb2ffd3ae",
+    "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/logs/docs.log": "72601f88ac21c2c8123c0aa60df0ed6b839830186a20ca4c29c0d189dae08284",
+    "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/logs/fmt-b1.log": "b3809509d0c61c538717b541871c329642a763600172248390e6ef2ca1505f96",
+    "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/logs/layout-first-pass.log": "252aac7b13874dece91366b0ed5efb88a36f2ea4e8127c0a33936ff2c822aa7d",
+    "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/logs/layout.log": "252aac7b13874dece91366b0ed5efb88a36f2ea4e8127c0a33936ff2c822aa7d",
+    "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/logs/linux-wsl.log": "b9b3cf6bbe5510a54c36d6dc255661d367efb7fe4dbb8c5f83cf3c3aeb28a1cb",
+    "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/logs/lock-generate.log": "fc3db85c40a9372253a0613916a00cf21750d31150a36b23945ed0b658e696c0",
+    "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/logs/macos-cross-initial.log": "e72cc36f3d9d5df2913cdd9c3b2fd77e13d34b9470d1f4ddff5e4f5310aca8c6",
+    "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/logs/macos-cross-object-tool.log": "aa2e09e7dfce517d65dadd5f324d5982473deb8a1530815650345cde9ae2b5d2",
+    "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/logs/macos-cross-setup-initial.log": "f9cf83a17c0d339fe61f32343afc8f69cd79ee56aac53e056500f3db612f6aa8",
+    "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/logs/macos-cross-setup-object-tool.log": "bc2e5e03e5b573eb8753266bcd0aee451940efa3b065d3edeaa3607806f44a29",
+    "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/logs/macos-cross-setup.log": "34d3eb3e3cb7e3ddfcd1d1c43eee3aa2d75c736ed2c112cccbd8d12e747a8a2b",
+    "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/logs/macos-cross.log": "3ceecde40c495c478ab4cfcfee9c4b6423e934e35af032247713328272d8de20",
+    "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/logs/reference.log": "393056463c4256d9b26a8af61cdcff5b3dd96c47149413b41fa9400fec4adcdc",
+    "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/logs/runtime-build.log": "18ea586d035cae5dc7a44b9feb7e2b580dc32c23d6e14e51a5e9023cae4523f3",
+    "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/logs/runtime-shape.log": "87088610c626dba324506a3239f744e8f3c2c80afc0fd1f192c5c09ac9ebdfd5",
+    "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/logs/tutorial-syntax.log": "9156227bbe973cfd0f3f62a76bf3f02880cd67c9ee06ab697db03be9fe64d626",
+    "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/logs/vectors.log": "9f753995f73b32e3a7f7e66a2d3632ccbf45d7d711b23556033aab1840cf1dcb",
+    "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/logs/windows.log": "9d8fb38e550e755c3b27bf74749c2fd555b7d2a5baeb7390aa81dd2c58657d19",
+    "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/audit.py": "3e94accf79477bdadfff36eded23052a25de6e57da722ad22e71003b5eabb867",
+    "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/Cargo.lock": "7c3fcee801951d697aeb2374d1ab8294513152d9c5c70323b9aadb2fc49bb502",
+    "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/Cargo.toml": "528765d206be152704e0d93758a84de634652e558c907e0d36408d50dc2bc385",
+    "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/dependencies.json": "b4ea3f250f3a1d62b39fb815e761e41d98eb99fac0e23f5098750b80593171cc",
+    "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/dependencies.py": "938b9b53c013c94037c5710d2dada899b69181467f5e6154f482fdde183d31c3",
+    "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/licenses/adler2-2.0.1/LICENSE-0BSD": "861399f8c21c042b110517e76dc6b63a2b334276c8cf17412fc3c8908ca8dc17",
+    "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/licenses/adler2-2.0.1/LICENSE-APACHE": "8ada45cd9f843acf64e4722ae262c622a2b3b3007c7310ef36ac1061a30f6adb",
+    "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/licenses/adler2-2.0.1/LICENSE-MIT": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
+    "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/licenses/aho-corasick-1.1.5/COPYING": "01c266bced4a434da0051174d6bee16a4c82cf634e2679b6155d40d75012390f",
+    "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/licenses/aho-corasick-1.1.5/LICENSE-MIT": "0f96a83840e146e43c0ec96a22ec1f392e0680e6c1226e6f3ba87e0740af850f",
+    "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/licenses/aho-corasick-1.1.5/UNLICENSE": "7e12e5df4bae12cb21581ba157ced20e1986a0508dd10d0e8a4ab9a4cf94e85c",
+    "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/licenses/cfg-if-1.0.5/LICENSE-APACHE": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+    "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/licenses/cfg-if-1.0.5/LICENSE-MIT": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397",
+    "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/licenses/crc32fast-1.5.2/LICENSE-APACHE": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08",
+    "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/licenses/crc32fast-1.5.2/LICENSE-MIT": "61d383b05b87d78f94d2937e2580cce47226d17823c0430fbcad09596537efcf",
+    "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/licenses/flate2-1.1.10/LICENSE-APACHE": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+    "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/licenses/flate2-1.1.10/LICENSE-MIT": "025436edff4cfcdde17a5811fdea78892d8482efd1abdec5a17872d07a4f2112",
+    "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/licenses/memchr-2.8.3/COPYING": "01c266bced4a434da0051174d6bee16a4c82cf634e2679b6155d40d75012390f",
+    "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/licenses/memchr-2.8.3/LICENSE-MIT": "0f96a83840e146e43c0ec96a22ec1f392e0680e6c1226e6f3ba87e0740af850f",
+    "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/licenses/memchr-2.8.3/UNLICENSE": "7e12e5df4bae12cb21581ba157ced20e1986a0508dd10d0e8a4ab9a4cf94e85c",
+    "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/licenses/miniz_oxide-0.9.1/LICENSE": "4108245a1f2df9d4e94df8abed5b4ba0759bb2f9b40a6b939f1be141077ae50b",
+    "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/licenses/miniz_oxide-0.9.1/LICENSE-APACHE.md": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+    "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/licenses/miniz_oxide-0.9.1/LICENSE-MIT.md": "799e9ca9d179295ef372f25d3769cdda7d25bb2668add6a6a1e22d1e4c678b8d",
+    "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/licenses/miniz_oxide-0.9.1/LICENSE-ZLIB.md": "0a54e647fe54104658b5e563c04c6f9edf251710e47bce692e0bd990a4ddaa39",
+    "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/licenses/regex-1.13.2/LICENSE-APACHE": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+    "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/licenses/regex-1.13.2/LICENSE-MIT": "6485b8ed310d3f0340bf1ad1f47645069ce4069dcc6bb46c7d5c6faf41de1fdb",
+    "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/licenses/regex-automata-0.4.19/LICENSE-APACHE": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+    "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/licenses/regex-automata-0.4.19/LICENSE-MIT": "6485b8ed310d3f0340bf1ad1f47645069ce4069dcc6bb46c7d5c6faf41de1fdb",
+    "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/licenses/regex-syntax-0.8.12/LICENSE-APACHE": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+    "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/licenses/regex-syntax-0.8.12/LICENSE-MIT": "6485b8ed310d3f0340bf1ad1f47645069ce4069dcc6bb46c7d5c6faf41de1fdb",
+    "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/licenses/regex-syntax-0.8.12/src/unicode_tables/LICENSE-UNICODE": "74db5baf44a41b1000312c673544b3374e4198af5605c7f9080a402cec42cfa3",
+    "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/licenses/simd-adler32-0.3.10/LICENSE.md": "42a35170233e83e18856792e748de4c1ce4a63b2afce9a370c89ef3fe23f9f2d",
+    "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/macos-cross.sh": "0c9facc240ed71be18e386f2b6d9598097efc54bec2c7354405a97eb0262ada0",
+    "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/reference.py": "b9412ab03e0b2837baeb4eda53d4f01aba210129893481513dfadbf843456f2e",
+    "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/run.py": "2e6ed4d33b086ccc17f71d384eb5953cb7c59a52c3948f333439437b153af95b",
+    "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/runtime_shape.rs": "baf8ce1586f7b8c040f163dd4e9c2923ea7e47cae473dfe22e9a70ba3ab98762",
+    "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/src/codec.rs": "f36dd8fa6f476b3fde034856d54f24a118151d2f49ea4de0ea3ef6749ca2d592",
+    "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/src/lib.rs": "b7c2637416ce8046ec76fd2b0f0062a5527b79cb2a63cf29b9c91b54e76d208f",
+    "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/src/main.rs": "ff47d21d566c58d2f378cb5277904c9a159455c73f325886b4ff208b2bcafbcf",
+    "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/src/patterns.rs": "0511ceca6bd92e176fec72a9d5247acd8d2460e947325209ff8dba801fe4073d",
+    "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/vectors.py": "376fbddbcddcb1eae6a4fc6833ea10d1feaabe44e007b99272aee5795c02c316",
+    "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/vectors.tsv": "44242f51d236d05a98822a6de115ca3543ca4a0c8de7a7b1eb5308a946157978",
+    "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/README.md": "c0027af434c1f26f1c9a4e03d88ba2e9f51c9bacf0204e6af83bc81d0bd33793",
+    "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/tutorials/compression.md": "37988ce94a38fa651c6f349671d744a6d5c39545ac8c7a21b2b9123338dda47b",
+    "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/tutorials/fmt.md": "41cfe8ad43273def978f761be804b1b61b69c3c065f71e484565bc288c7f57cc",
+    "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/tutorials/regex.md": "b75e9d153e98faa50ee09b3d025cc3bc0ccd25c4691320b8b66ed84e7ec92de8",
+    "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/tutorials.json": "5962907a262fec2b834d0f477b2125654d2de4759018364a41bfcfbc43827b8b"
+  }
+}

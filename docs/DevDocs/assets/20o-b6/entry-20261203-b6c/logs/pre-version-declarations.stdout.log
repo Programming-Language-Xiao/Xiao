@@ -1,0 +1,14 @@
+`.xiaoc` 校验失败：XIAOC-011: 指令流验证失败：type.tag 标签 24 未知
+ABI tag 23 TAC type tag 24
+126 stdlib.regex xiao_runtime_regex_compile [['pattern', 'str']] regex_program
+127 stdlib.regex xiao_runtime_regex_find [['program', 'regex_program'], ['text', 'str']] int_array
+128 stdlib.regex xiao_runtime_regex_is_full_match [['program', 'regex_program'], ['text', 'str']] bool
+129 stdlib.regex xiao_runtime_regex_captures [['program', 'regex_program'], ['text', 'str']] int_array
+130 stdlib.regex xiao_runtime_regex_replace_all [['program', 'regex_program'], ['text', 'str'], ['replacement', 'str']] str
+131 stdlib.compression xiao_runtime_compression_gzip_compress [['bytes', 'int_array'], ['level', 'int']] int_array
+132 stdlib.compression xiao_runtime_compression_gzip_decompress [['bytes', 'int_array']] int_array
+133 stdlib.compression xiao_runtime_compression_zlib_compress [['bytes', 'int_array'], ['level', 'int']] int_array
+134 stdlib.compression xiao_runtime_compression_zlib_decompress [['bytes', 'int_array']] int_array
+135 stdlib.fmt xiao_runtime_fmt_format_text [['template', 'str'], ['value', 'str']] str
+136 stdlib.fmt xiao_runtime_fmt_format_integer [['template', 'str'], ['value', 'int']] str
+137 stdlib.fmt xiao_runtime_fmt_format_float [['template', 'str'], ['value', 'float']] str

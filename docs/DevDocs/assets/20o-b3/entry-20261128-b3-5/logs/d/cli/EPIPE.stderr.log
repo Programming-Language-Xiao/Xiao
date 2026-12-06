@@ -1,0 +1,21 @@
+74 | const cli = await runCli(["run", input], {
+75 |   stdout, stderr, isTTY: false, corePath: process.execPath,
+76 |   spawnProcess: () => new FixedResultCore() as never,
+77 |   cwd: process.cwd(), env: { NO_COLOR: "1" },
+78 | });
+79 | assert.equal(runRequests, 1);
+            ^
+AssertionError: Expected values to be strictly equal:
+
+0 !== 1
+
+ generatedMessage: true,
+     actual: 0,
+   expected: 1,
+   operator: "strictEqual",
+       diff: "simple",
+       code: "ERR_ASSERTION"
+
+      at D:\project\Xiao\.xiao-orchestrator\evidence\b3-5d\cli-forwarding.ts:79:8
+
+Bun v1.4.0 (Windows x64)

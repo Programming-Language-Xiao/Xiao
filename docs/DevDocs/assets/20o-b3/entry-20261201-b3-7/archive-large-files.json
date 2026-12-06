@@ -1,0 +1,165 @@
+{
+  "policy": "大于 5 MiB 的原始包不入库；原件保留在本机证据目录与对应的 CI artifact，字节与摘要以下列值为准。",
+  "excluded": [
+    {
+      "path": "logs/c/performance-linux-time.zip",
+      "bytes": 78663183,
+      "sha256": "0cb78f2af177c7e1c9930606cec5847d3561ff3b94fa35b6184bcec5326990b8"
+    },
+    {
+      "path": "linux-native.zip",
+      "bytes": 55929285,
+      "sha256": "69cd06f61780a1f306538fa8ebecf7987d9433d2929ff2494d583c1997749ed0"
+    },
+    {
+      "path": "logs/c/performance-linux-cli.zip",
+      "bytes": 50067102,
+      "sha256": "5cf6df92f3699b849421ee332d4c714ff8e935104b2702368062abb59944bfb2"
+    },
+    {
+      "path": "logs/c/linux-carrier-native.zip",
+      "bytes": 42997108,
+      "sha256": "20c4d628c3f9a0264fc200b95f1864449de561c03ca0dbae35376d7b963fde50"
+    },
+    {
+      "path": "logs/c/ci/artifacts/b3-6-carrier-native-Linux-46510958596-1.zip",
+      "bytes": 42320423,
+      "sha256": "e3ea9a9c32b562aca14d26956380d4b05def898ff2133c9c8de0edac96f5fc24"
+    },
+    {
+      "path": "logs/c/performance-linux-fs.zip",
+      "bytes": 41619897,
+      "sha256": "237f0292ac5aabe142df112dcb96463586b2144b1d814c38810c3d41e91a4324"
+    },
+    {
+      "path": "logs/c/linux-tutorial-native.zip",
+      "bytes": 38493507,
+      "sha256": "2f5adf0ba61756c7ce5129bbc597092d532102060d0188927f3d194d8e3300b9"
+    },
+    {
+      "path": "logs/c/ci/artifacts/b3-7a-Linux-46510958596-1.zip",
+      "bytes": 37423981,
+      "sha256": "9386a394cd9864dba38c9e5e424b396a8711b3b1af6178fb9c8e769fad3353f3"
+    },
+    {
+      "path": "windows-native.zip",
+      "bytes": 35683202,
+      "sha256": "94fdb3a7b91c10eba23180301cfcda06ded70df85ead7120b93452b5b2611f1d"
+    },
+    {
+      "path": "logs/c/performance-windows-time.zip",
+      "bytes": 33694713,
+      "sha256": "66da932c4fe2d2e9893b0a45d4a8e02d0256e9139b069885c3fe67d365db0dbe"
+    },
+    {
+      "path": "logs/c/performance-linux-env.zip",
+      "bytes": 32830485,
+      "sha256": "66aa15a5faa1e7e1c14071db03b4f5fa97e2be1cb35d37382655720469c692e4"
+    },
+    {
+      "path": "logs/c/retries.zip",
+      "bytes": 30638925,
+      "sha256": "06ae084d361af035e6d30864fb763f18c81653d4e316c5f01210d14e122179ef"
+    },
+    {
+      "path": "logs/c/ci/artifacts/b3-5e-log-perf-Linux-46510958596-1.zip",
+      "bytes": 27882885,
+      "sha256": "cdd13a16ee7c187e80356dcddb503b634b18d8ef03f87f039c0a819f17bfaf34"
+    },
+    {
+      "path": "logs/c/performance-linux-args.zip",
+      "bytes": 27514882,
+      "sha256": "21baa0735ac44b30c9a496e491ed3819d903a6d9389afe38e6ad69ef45d56a0f"
+    },
+    {
+      "path": "logs/c/runtime-linux.zip",
+      "bytes": 24851709,
+      "sha256": "653e8aab215afc3ff8c4fa26e02c898cefb2ba250ed50e93a0c88a57104e1094"
+    },
+    {
+      "path": "logs/c/windows-carrier-native.zip",
+      "bytes": 23671110,
+      "sha256": "a95d5445451557e5e6a33be8761ed3026073da119377b8bdfaaae79788034ebd"
+    },
+    {
+      "path": "logs/c/ci/artifacts/b3-6-carrier-native-Windows-46510958596-1.zip",
+      "bytes": 23396946,
+      "sha256": "09497e37a3688378c8e0d752cc4a53b1d079f8de4ab8a089fe412979420b4bd1"
+    },
+    {
+      "path": "logs/c/linux-local.zip",
+      "bytes": 22950850,
+      "sha256": "62fb708ac326f6cc0627c133346044657796ac2f074959064caad36584d8dec8"
+    },
+    {
+      "path": "logs/c/performance-windows-cli.zip",
+      "bytes": 22487348,
+      "sha256": "4ab49bfd3398e5d5a3bec1979af109abf0b4bf8e22f3faaeb3ff08705a5e38c7"
+    },
+    {
+      "path": "logs/c/runtime-windows.zip",
+      "bytes": 22218069,
+      "sha256": "0e1d238b467ef56046bddb2bd475853fec8aff2040690e4422fe10a2cbfcd9eb"
+    },
+    {
+      "path": "logs/c/ci/artifacts/b3-4e-env-performance-macos-46510958596-2.zip",
+      "bytes": 21734726,
+      "sha256": "3359bc6791c9bd898dc4f02dc23c7efcd9f065d826dc27f45e75a1681f19c1fc"
+    },
+    {
+      "path": "logs/c/ci/artifacts/b3-5e-log-perf-macOS-46510958596-2.zip",
+      "bytes": 20637604,
+      "sha256": "b7b09886231e3a90922c70135012af2779d70732faa3c49722f7da85c3d21395"
+    },
+    {
+      "path": "logs/c/windows-tutorial-native.zip",
+      "bytes": 20388788,
+      "sha256": "701f5a5df576ac94e62f8da00c0aa0628417a6e3b1b43e007e298e28bb1d0376"
+    },
+    {
+      "path": "logs/c/ci/artifacts/b3-5e-log-perf-Windows-46510958596-1.zip",
+      "bytes": 20152210,
+      "sha256": "f2cc9116e743d3039aaabb7f8d46b612acee73b862f91a60dd2e8a5f2a98bfb7"
+    },
+    {
+      "path": "logs/c/ci/artifacts/b3-7a-Windows-46510958596-1.zip",
+      "bytes": 19730311,
+      "sha256": "3d08f43e58beca3ebbfb902284288b9951d9f39477aed160ad2bdbaff49e5e5e"
+    },
+    {
+      "path": "logs/c/ci/artifacts/b3-6-carrier-native-macOS-46510958596-2.zip",
+      "bytes": 18302015,
+      "sha256": "7dd97dc82819c75e51124f38974cb15d30be019773e884e3a9158942c79bd37e"
+    },
+    {
+      "path": "logs/c/performance-windows-fs.zip",
+      "bytes": 17372504,
+      "sha256": "edae26f2ef901268cfcdb7681c2769eb43a148be389256375b2066394c3ff871"
+    },
+    {
+      "path": "logs/c/ci/artifacts/b3-7a-macOS-46510958596-2.zip",
+      "bytes": 15665793,
+      "sha256": "5fbab292444bae36f2954a4972b9ecaef14e8d0408db0718d96831eddc8d82ff"
+    },
+    {
+      "path": "logs/c/windows-local.zip",
+      "bytes": 13694010,
+      "sha256": "6b9eb631da00d1210e90bd085d545fcc1f2cae111cda808a4e48c0cf08cfe125"
+    },
+    {
+      "path": "logs/c/performance-windows-args.zip",
+      "bytes": 11991935,
+      "sha256": "e7a7d7533b2dcfd86cb0358f3d32ad3f073471d338078cd19f0abf0a8880e5b8"
+    },
+    {
+      "path": "logs/c/ci/artifacts/b3-5d-log-capabilities-Linux-46510958596-1.zip",
+      "bytes": 7927191,
+      "sha256": "31ce97937fe17e5eb98acad03fa42876934c3491d408148cddbbf8d236389594"
+    },
+    {
+      "path": "logs/c/performance-windows-env.zip",
+      "bytes": 7501308,
+      "sha256": "fa9a2ebd6f0a703ea805f7a85b6d7f6dee54b9a835d748d3656320a596fb21f1"
+    }
+  ]
+}

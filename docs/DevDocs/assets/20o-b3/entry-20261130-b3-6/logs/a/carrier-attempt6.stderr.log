@@ -1,0 +1,149 @@
+   Compiling xiao-driver v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-driver)
+    Finished `test` profile [optimized] target(s) in 5.19s
+     Running tests\20o_b3_carrier.rs (D:\project\Xiao\Xiao\target\b3-6a-897584df\cargo\debug\deps\20o_b3_carrier-980b8c48b216d6ac.exe)
+
+thread 'carrier_imports_exports_and_isolation' (28616) panicked at crates\xiao-driver\tests\20o_b3_carrier.rs:207:5:
+隔离子进程退出 Some(101)
+
+running 1 test
+B3-6A tutorial=std.time canonical=stdlib.time exports=4 stdout_bytes=80 exit=0
+B3-6A tutorial=stdlib.time canonical=stdlib.time exports=4 stdout_bytes=80 exit=0
+B3-6A mixed=stdlib.time vm_loads=1 archive_loads=1 requirements=1 app_removed=true exit=0
+B3-6A reject=std.time code=X05-MODULE-004 exit=1 events=0
+B3-6A reject=stdlib.time code=X05-MODULE-004 exit=1 events=0
+B3-6A removed=stdlib.time carrier=cloned-ir code=X06-RUNTIME-012 exit=3 output=0 loads=0
+B3-6A removed=stdlib.time carrier=archive code=X17-XAR-008 exit=2 preflight=true
+B3-6A restored=stdlib.time archive_loads=1 exit=0
+B3-6A removed=std.time.utc_now carrier=llvm canonical=stdlib.time.utc_now reason=Unsupported span=0..40
+B3-6A reject=std.time.utc_now code=X05-MODULE-005 exit=1 events=0
+B3-6A removed=stdlib.time.utc_now carrier=llvm canonical=stdlib.time.utc_now reason=Unsupported span=0..43
+B3-6A reject=stdlib.time.utc_now code=X05-MODULE-005 exit=1 events=0
+B3-6A removed=std.time.monotonic carrier=llvm canonical=stdlib.time.monotonic reason=Unsupported span=0..42
+B3-6A reject=std.time.monotonic code=X05-MODULE-005 exit=1 events=0
+B3-6A removed=stdlib.time.monotonic carrier=llvm canonical=stdlib.time.monotonic reason=Unsupported span=0..45
+B3-6A reject=stdlib.time.monotonic code=X05-MODULE-005 exit=1 events=0
+B3-6A removed=std.time.format_utc carrier=llvm canonical=stdlib.time.format_utc reason=Unsupported span=0..43
+B3-6A reject=std.time.format_utc code=X05-MODULE-005 exit=1 events=0
+B3-6A removed=stdlib.time.format_utc carrier=llvm canonical=stdlib.time.format_utc reason=Unsupported span=0..46
+B3-6A reject=stdlib.time.format_utc code=X05-MODULE-005 exit=1 events=0
+B3-6A removed=std.time.sleep carrier=llvm canonical=stdlib.time.sleep reason=Unsupported span=0..38
+B3-6A reject=std.time.sleep code=X05-MODULE-005 exit=1 events=0
+B3-6A removed=stdlib.time.sleep carrier=llvm canonical=stdlib.time.sleep reason=Unsupported span=0..41
+B3-6A reject=stdlib.time.sleep code=X05-MODULE-005 exit=1 events=0
+B3-6A reject=std.time:wrong_alias code=X02-TYPE-001 exit=1 events=0
+B3-6A reject=stdlib.time:wrong_alias code=X02-TYPE-001 exit=1 events=0
+B3-6A tutorial=std.args canonical=stdlib.args exports=2 stdout_bytes=54 exit=0
+B3-6A tutorial=stdlib.args canonical=stdlib.args exports=2 stdout_bytes=54 exit=0
+B3-6A mixed=stdlib.args vm_loads=1 archive_loads=1 requirements=1 app_removed=true exit=0
+B3-6A reject=std.args code=X05-MODULE-004 exit=1 events=0
+B3-6A reject=stdlib.args code=X05-MODULE-004 exit=1 events=0
+B3-6A removed=stdlib.args carrier=cloned-ir code=X06-RUNTIME-012 exit=3 output=0 loads=0
+B3-6A removed=stdlib.args carrier=archive code=X17-XAR-008 exit=2 preflight=true
+B3-6A restored=stdlib.args archive_loads=1 exit=0
+B3-6A removed=std.args.program_name carrier=llvm canonical=stdlib.args.program_name reason=Unsupported span=0..45
+B3-6A reject=std.args.program_name code=X05-MODULE-005 exit=1 events=0
+B3-6A removed=stdlib.args.program_name carrier=llvm canonical=stdlib.args.program_name reason=Unsupported span=0..48
+B3-6A reject=stdlib.args.program_name code=X05-MODULE-005 exit=1 events=0
+B3-6A removed=std.args.argv carrier=llvm canonical=stdlib.args.argv reason=Unsupported span=0..37
+B3-6A reject=std.args.argv code=X05-MODULE-005 exit=1 events=0
+B3-6A removed=stdlib.args.argv carrier=llvm canonical=stdlib.args.argv reason=Unsupported span=0..40
+B3-6A reject=stdlib.args.argv code=X05-MODULE-005 exit=1 events=0
+B3-6A reject=std.args:wrong_alias code=X02-TYPE-001 exit=1 events=0
+B3-6A reject=stdlib.args:wrong_alias code=X02-TYPE-001 exit=1 events=0
+B3-6A tutorial=std.cli canonical=stdlib.cli exports=1 stdout_bytes=58 exit=0
+B3-6A tutorial=stdlib.cli canonical=stdlib.cli exports=1 stdout_bytes=58 exit=0
+B3-6A mixed=stdlib.cli vm_loads=1 archive_loads=1 requirements=1 app_removed=true exit=0
+B3-6A reject=std.cli code=X05-MODULE-004 exit=1 events=0
+B3-6A reject=stdlib.cli code=X05-MODULE-004 exit=1 events=0
+B3-6A removed=stdlib.cli carrier=cloned-ir code=X06-RUNTIME-012 exit=3 output=0 loads=0
+B3-6A removed=stdlib.cli carrier=archive code=X17-XAR-008 exit=2 preflight=true
+B3-6A restored=stdlib.cli archive_loads=1 exit=0
+B3-6A removed=std.cli.split_terminator carrier=llvm canonical=stdlib.cli.split_terminator reason=Unsupported span=0..48
+B3-6A reject=std.cli.split_terminator code=X05-MODULE-005 exit=1 events=0
+B3-6A removed=stdlib.cli.split_terminator carrier=llvm canonical=stdlib.cli.split_terminator reason=Unsupported span=0..51
+B3-6A reject=stdlib.cli.split_terminator code=X05-MODULE-005 exit=1 events=0
+B3-6A reject=std.cli:wrong_alias code=X02-TYPE-001 exit=1 events=0
+B3-6A reject=stdlib.cli:wrong_alias code=X02-TYPE-001 exit=1 events=0
+B3-6A tutorial=std.fs canonical=stdlib.fs exports=5 stdout_bytes=32 exit=0
+B3-6A tutorial=stdlib.fs canonical=stdlib.fs exports=5 stdout_bytes=32 exit=0
+B3-6A mixed=stdlib.fs vm_loads=1 archive_loads=1 requirements=1 app_removed=true exit=0
+B3-6A reject=std.fs code=X05-MODULE-004 exit=1 events=0
+B3-6A reject=stdlib.fs code=X05-MODULE-004 exit=1 events=0
+B3-6A removed=stdlib.fs carrier=cloned-ir code=X06-RUNTIME-012 exit=3 output=0 loads=0
+B3-6A removed=stdlib.fs carrier=archive code=X17-XAR-008 exit=2 preflight=true
+B3-6A restored=stdlib.fs archive_loads=1 exit=0
+B3-6A removed=std.fs.list_dir carrier=llvm canonical=stdlib.fs.list_dir reason=Unsupported span=0..39
+B3-6A reject=std.fs.list_dir code=X05-MODULE-005 exit=1 events=0
+B3-6A removed=stdlib.fs.list_dir carrier=llvm canonical=stdlib.fs.list_dir reason=Unsupported span=0..42
+B3-6A reject=stdlib.fs.list_dir code=X05-MODULE-005 exit=1 events=0
+B3-6A removed=std.fs.write_text carrier=llvm canonical=stdlib.fs.write_text reason=Unsupported span=0..41
+B3-6A reject=std.fs.write_text code=X05-MODULE-005 exit=1 events=0
+B3-6A removed=stdlib.fs.write_text carrier=llvm canonical=stdlib.fs.write_text reason=Unsupported span=0..44
+B3-6A reject=stdlib.fs.write_text code=X05-MODULE-005 exit=1 events=0
+B3-6A removed=std.fs.remove carrier=llvm canonical=stdlib.fs.remove reason=Unsupported span=0..37
+B3-6A reject=std.fs.remove code=X05-MODULE-005 exit=1 events=0
+B3-6A removed=stdlib.fs.remove carrier=llvm canonical=stdlib.fs.remove reason=Unsupported span=0..40
+B3-6A reject=stdlib.fs.remove code=X05-MODULE-005 exit=1 events=0
+B3-6A removed=std.fs.rename carrier=llvm canonical=stdlib.fs.rename reason=Unsupported span=0..37
+B3-6A reject=std.fs.rename code=X05-MODULE-005 exit=1 events=0
+B3-6A removed=stdlib.fs.rename carrier=llvm canonical=stdlib.fs.rename reason=Unsupported span=0..40
+B3-6A reject=stdlib.fs.rename code=X05-MODULE-005 exit=1 events=0
+B3-6A removed=std.fs.metadata carrier=llvm canonical=stdlib.fs.metadata reason=Unsupported span=0..39
+B3-6A reject=std.fs.metadata code=X05-MODULE-005 exit=1 events=0
+B3-6A removed=stdlib.fs.metadata carrier=llvm canonical=stdlib.fs.metadata reason=Unsupported span=0..42
+B3-6A reject=stdlib.fs.metadata code=X05-MODULE-005 exit=1 events=0
+B3-6A reject=std.fs:wrong_alias code=X02-TYPE-001 exit=1 events=0
+B3-6A reject=stdlib.fs:wrong_alias code=X02-TYPE-001 exit=1 events=0
+B3-6A tutorial=std.env canonical=stdlib.env exports=3 stdout_bytes=55 exit=0
+B3-6A tutorial=stdlib.env canonical=stdlib.env exports=3 stdout_bytes=55 exit=0
+B3-6A mixed=stdlib.env vm_loads=1 archive_loads=1 requirements=1 app_removed=true exit=0
+B3-6A reject=std.env code=X05-MODULE-004 exit=1 events=0
+B3-6A reject=stdlib.env code=X05-MODULE-004 exit=1 events=0
+B3-6A removed=stdlib.env carrier=cloned-ir code=X06-RUNTIME-012 exit=3 output=0 loads=0
+B3-6A removed=stdlib.env carrier=archive code=X17-XAR-008 exit=2 preflight=true
+B3-6A restored=stdlib.env archive_loads=1 exit=0
+B3-6A removed=std.env.get carrier=llvm canonical=stdlib.env.get reason=Unsupported span=0..35
+B3-6A reject=std.env.get code=X05-MODULE-005 exit=1 events=0
+B3-6A removed=stdlib.env.get carrier=llvm canonical=stdlib.env.get reason=Unsupported span=0..38
+B3-6A reject=stdlib.env.get code=X05-MODULE-005 exit=1 events=0
+B3-6A removed=std.env.set carrier=llvm canonical=stdlib.env.set reason=Unsupported span=0..35
+B3-6A reject=std.env.set code=X05-MODULE-005 exit=1 events=0
+B3-6A removed=stdlib.env.set carrier=llvm canonical=stdlib.env.set reason=Unsupported span=0..38
+B3-6A reject=stdlib.env.set code=X05-MODULE-005 exit=1 events=0
+B3-6A removed=std.env.unset carrier=llvm canonical=stdlib.env.unset reason=Unsupported span=0..37
+B3-6A reject=std.env.unset code=X05-MODULE-005 exit=1 events=0
+B3-6A removed=stdlib.env.unset carrier=llvm canonical=stdlib.env.unset reason=Unsupported span=0..40
+B3-6A reject=stdlib.env.unset code=X05-MODULE-005 exit=1 events=0
+B3-6A reject=std.env:wrong_alias code=X02-TYPE-001 exit=1 events=0
+B3-6A reject=stdlib.env:wrong_alias code=X02-TYPE-001 exit=1 events=0
+B3-6A tutorial=std.log canonical=stdlib.log exports=1 stdout_bytes=103 exit=0
+B3-6A tutorial=stdlib.log canonical=stdlib.log exports=1 stdout_bytes=103 exit=0
+B3-6A mixed=stdlib.log vm_loads=1 archive_loads=1 requirements=1 app_removed=true exit=0
+B3-6A reject=std.log code=X05-MODULE-004 exit=1 events=0
+B3-6A reject=stdlib.log code=X05-MODULE-004 exit=1 events=0
+B3-6A removed=stdlib.log carrier=cloned-ir code=X06-RUNTIME-012 exit=3 output=0 loads=0
+B3-6A removed=stdlib.log carrier=archive code=X17-XAR-008 exit=2 preflight=true
+B3-6A restored=stdlib.log archive_loads=1 exit=0
+B3-6A removed=std.log.write carrier=llvm canonical=stdlib.log.write reason=Unsupported span=0..37
+B3-6A reject=std.log.write code=X05-MODULE-005 exit=1 events=0
+B3-6A removed=stdlib.log.write carrier=llvm canonical=stdlib.log.write reason=Unsupported span=0..40
+B3-6A reject=stdlib.log.write code=X05-MODULE-005 exit=1 events=0
+B3-6A reject=std.log:wrong_alias code=X02-TYPE-001 exit=1 events=0
+B3-6A reject=stdlib.log:wrong_alias code=X02-TYPE-001 exit=1 events=0
+test carrier_imports_exports_and_isolation ... FAILED
+
+failures:
+
+failures:
+    carrier_imports_exports_and_isolation
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 14.62s
+
+
+
+thread 'carrier_imports_exports_and_isolation' (44224) panicked at crates\xiao-driver\tests\20o_b3_carrier.rs:321:9:
+stdlib.time: Result { request_id: "b3-6a-source", operation: "run", exit_code: 3, exit_name: "runtime_error", diagnostics: [], report: Some(ProtocolReport { class: "recoverable", code: "X06-RUNTIME-012", error_id: 13, message_id: "runtime.invalid_value", params: {"message": Text("项目模块 carrier.time 加载失败: 模块 project:carrier.time 不存在")}, message: "项目模块 carrier.time 加载失败: 模块 project:carrier.time 不存在", text: None, location: Some(ProtocolSpan { start: 0, end: 44 }), context: {}, stack: [ProtocolStackFrame { module: "main", function: "", source: Some("<memory>"), span: Some(ProtocolSpan { start: 0, end: 44 }), backend: ProtocolBackendLocation { bytecode_offset: Some(3), native_address: None, inline_depth: None }, kind: "user" }], cause: None, suppressed: [] }), events: [ProtocolEvent { kind: "module_loaded", data: {"module": String("main")} }, ProtocolEvent { kind: "function_entered", data: {"depth": Number(1), "function": String("")} }, ProtocolEvent { kind: "stack_frame", data: {"depth": Number(1), "function": String(""), "return_to": Null} }, ProtocolEvent { kind: "scope_entered", data: {"scope": Number(0)} }, ProtocolEvent { kind: "handler_unmatched", data: {"scope": Number(0)} }, ProtocolEvent { kind: "function_returned", data: {"depth": Number(1), "function": String("")} }, ProtocolEvent { kind: "error_raised", data: {"code": String("X06-RUNTIME-012"), "message_id": String("runtime.invalid_value")} }, ProtocolEvent { kind: "metrics", data: {"call_save_count": Number(0), "dropped_events": Number(0), "instructions": Number(2), "max_call_depth": Number(1), "max_stack_depth": Number(0), "releases": Number(0), "spill_count": Number(0), "stack_map_entries": Number(0)} }], metrics: Some(ProtocolMetrics { instructions: 2, peak_live_bytes: 0, max_call_depth: 1, max_stack_depth: 0, releases: 0, spill_count: 0, stack_map_entries: 0, call_save_count: 0, dropped_events: 0 }), value: None, artifact: None, audit: None, cache: Some(ProtocolCacheObservation { status: "session", object_kind: "xiaoc", digest: None, verified: false, recompiled: true, recompile_reason: Some("session_state"), reason: Some("session_state"), optimization: Some(ProtocolOptimizationObservation { level: 0, optimizer_version: 1, config_fingerprint: "xiao-opt-fnv1a64-3e56d73059306232", input_fingerprint: "xiao-bytecode-fnv1a64-a57d0caea3a90c57", output_fingerprint: "xiao-bytecode-fnv1a64-a57d0caea3a90c57", validation: "passed", passes: [ProtocolPassObservation { name: "bytecode.constant-pool", version: 1, status: "skipped", skip_reason: Some("optimization-disabled"), changed: false, input_fingerprint: "xiao-bytecode-fnv1a64-a57d0caea3a90c57", output_fingerprint: "xiao-bytecode-fnv1a64-a57d0caea3a90c57", validation: "passed" }, ProtocolPassObservation { name: "bytecode.redundant-move", version: 1, status: "skipped", skip_reason: Some("optimization-disabled"), changed: false, input_fingerprint: "xiao-bytecode-fnv1a64-a57d0caea3a90c57", output_fingerprint: "xiao-bytecode-fnv1a64-a57d0caea3a90c57", validation: "passed" }, ProtocolPassObservation { name: "bytecode.jump-simplify", version: 1, status: "skipped", skip_reason: Some("optimization-disabled"), changed: false, input_fingerprint: "xiao-bytecode-fnv1a64-a57d0caea3a90c57", output_fingerprint: "xiao-bytecode-fnv1a64-a57d0caea3a90c57", validation: "passed" }, ProtocolPassObservation { name: "bytecode.unreachable-block", version: 1, status: "skipped", skip_reason: Some("optimization-disabled"), changed: false, input_fingerprint: "xiao-bytecode-fnv1a64-a57d0caea3a90c57", output_fingerprint: "xiao-bytecode-fnv1a64-a57d0caea3a90c57", validation: "passed" }, ProtocolPassObservation { name: "bytecode.slot-layout", version: 1, status: "skipped", skip_reason: Some("optimization-disabled"), changed: false, input_fingerprint: "xiao-bytecode-fnv1a64-a57d0caea3a90c57", output_fingerprint: "xiao-bytecode-fnv1a64-a57d0caea3a90c57", validation: "passed" }] }) }) }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+error: test failed, to rerun pass `-p xiao-driver --test 20o_b3_carrier`

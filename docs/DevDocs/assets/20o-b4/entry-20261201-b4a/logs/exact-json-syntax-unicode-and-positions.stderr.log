@@ -1,0 +1,16 @@
+F7-CARGO command=test locked=true removed=0
+warning: unused return value of `take_release_events` that must be used
+   --> crates\xiao-runtime\src\json_value\tests.rs:943:17
+    |
+943 |                 take_release_events();
+    |                 ^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(unused_must_use)]` (part of `#[warn(unused)]`) on by default
+help: use `let _ = ...` to ignore the resulting value
+    |
+943 |                 let _ = take_release_events();
+    |                 +++++++
+
+warning: `xiao-runtime` (lib test) generated 1 warning
+    Finished `test` profile [optimized] target(s) in 0.21s
+     Running unittests src\lib.rs (D:\project\Xiao\Xiao\target\b4a-20261201\cargo\debug\deps\xiao_runtime-9bfee27a11bf9402.exe)

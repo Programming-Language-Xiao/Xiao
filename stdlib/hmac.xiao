@@ -1,0 +1,5 @@
+def sign(str algorithm, Secret key, [int] data) -> [int]
+    return hmac_sign(algorithm, key, data)
+
+def verify(str algorithm, Secret key, [int] data, [int] tag) -> bool
+    return hmac_verify(algorithm, key, data, tag)

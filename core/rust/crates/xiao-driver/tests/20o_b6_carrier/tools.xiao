@@ -1,0 +1,69 @@
+import std.regex as rx
+import stdlib.compression as codec
+import std.fmt as fmt
+from stdlib.regex import compile as compile_pattern
+from std.compression import gzip_compress
+from stdlib.fmt import format_float as fixed
+
+def keep(regex_program value) -> regex_program
+    return value
+
+def require(bool ok) -> none
+    if not ok
+        raise TypeError(code = "B6_CARRIER_ASSERT")
+
+regex_program original = keep(compile_pattern(pattern = "(雪)?(猫)"))
+regex_program saved = original
+original = rx.compile("a|ab")
+require(rx.is_full_match(text = "ab", program = original))
+require(not rx.is_full_match(original, "abc"))
+span = rx.find(saved, "a雪猫")
+require(span[0] == 1 and span[1] == 3)
+groups = rx.captures(saved, "a猫")
+require(groups[0] == 1 and groups[1] == 2 and groups[2] == -1 and groups[3] == -1)
+require(groups[4] == 1 and groups[5] == 2)
+require(rx.replace_all(replacement = "${2}$$", text = "雪猫猫", program = saved) == "猫$猫$")
+require(rx.replace_all(saved, "unchanged", "${0}") == "unchanged")
+
+bytes = [0, 255, 10, 0]
+gzip = gzip_compress(level = 9, bytes = bytes)
+zipped = codec.zlib_compress(bytes, 1)
+require(gzip[0] == 31 and gzip[1] == 139 and gzip[8] == 2 and gzip[9] == 255)
+require(zipped[0] == 120 and zipped[1] == 1)
+decoded = codec.gzip_decompress(gzip)
+array_push(decoded, 17)
+require(bytes[0] == 0 and decoded[1] == 255 and decoded[4] == 17)
+restored = codec.zlib_decompress(bytes = zipped)
+require(restored[0] == 0 and restored[1] == 255 and restored[2] == 10 and restored[3] == 0)
+
+require(fmt.format_text(value = "猫", template = "{{{:雪^4s}}} {}") == "{雪猫雪雪} 猫")
+require(fmt.format_integer("{:0>6x} {:X} {:b} {:o} {}", -31) == "000-1f -1F -11111 -37 -31")
+int minimum = -9223372036854775807 - 1
+require(fmt.format_integer("{:x}", minimum) == "-8000000000000000")
+require(fixed("{:.0f}", 2.5) == "2")
+require(fixed("{:.0f}", 3.5) == "4")
+require(fixed("{:.0f}", -0.25) == "-0")
+require(fixed("{}", 1.5) == "1.500000")
+require(fmt.pad_left("猫", 2, "雪") == "雪猫")
+require(fmt.pad_right("猫", 2, "雪") == "猫雪")
+require(fmt.format_int(minimum, 16) == "-8000000000000000")
+
+try
+    saved = rx.compile("(a+)+")
+    raise TypeError(code = "B6_CARRIER_ASSERT")
+catch failure as Error
+    require(error_code(failure) == "REGEX_UNSUPPORTED_SYNTAX")
+require(rx.replace_all(saved, "雪猫", "x") == "x")
+try
+    decoded = codec.gzip_decompress([1, 2])
+    raise TypeError(code = "B6_CARRIER_ASSERT")
+catch failure as Error
+    require(error_code(failure) == "COMPRESSION_TRUNCATED")
+require(decoded[4] == 17)
+require(codec.gzip_decompress(gzip)[0] == 0)
+try
+    fmt.format_integer("{:65537d}", 1)
+    raise TypeError(code = "B6_CARRIER_ASSERT")
+catch failure as ResourceError
+    require(error_code(failure) == "FMT_LIMIT_EXCEEDED")
+require(fmt.format_integer("{:d}", 1) == "1")

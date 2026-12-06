@@ -837,7 +837,15 @@ pub(crate) fn runtime_value_matches(value: &RuntimeValue, expected: &Type) -> bo
         | Type::Shared(_)
         | Type::SharedMut(_)
         | Type::LockGuard(_)
-        | Type::OrdinaryHandle => false,
+        | Type::OrdinaryHandle
+        | Type::JsonValue
+        | Type::Decimal
+        | Type::Fraction
+        | Type::RandomState
+        | Type::RegexProgram
+        | Type::Secret
+        | Type::AeadKey
+        | Type::TlsSession => false,
     }
 }
 

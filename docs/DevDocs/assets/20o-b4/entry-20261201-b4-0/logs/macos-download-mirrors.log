@@ -1,0 +1,10 @@
+$ curl.exe --fail --silent --show-error --location --max-time 40 --speed-limit 80000 --speed-time 12 --output C:\Users\xiaoc\AppData\Local\Temp\xiao-b4-0-lock-27a2a953-0eed-438d-97d7-9c2a586c535a\rust-std-1.96.0-aarch64-apple-darwin.tar.xz.mirror0 https://static-rust-lang-org.s3.amazonaws.com/dist/2026-05-28/rust-std-1.96.0-aarch64-apple-darwin.tar.xz
+[stdout]
+[stderr]
+curl: (28) Operation too slow. Less than 80000 bytes/sec transferred the last 12 seconds
+[exit 28]
+$ curl.exe --fail --silent --show-error --location --max-time 40 --speed-limit 80000 --speed-time 12 --output C:\Users\xiaoc\AppData\Local\Temp\xiao-b4-0-lock-27a2a953-0eed-438d-97d7-9c2a586c535a\rust-std-1.96.0-aarch64-apple-darwin.tar.xz.mirror1 https://mirrors.sjtug.sjtu.edu.cn/rust-static/dist/2026-05-28/rust-std-1.96.0-aarch64-apple-darwin.tar.xz
+[stdout]
+[stderr]
+curl: (28) Operation timed out after 40000 milliseconds with 20663448 out of 27477148 bytes received
+[exit 28]

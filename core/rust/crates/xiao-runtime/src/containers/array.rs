@@ -8,6 +8,7 @@ use std::any::Any;
 use crate::errors::RuntimeResult;
 use crate::memory::{
     ObjectLayout, ObjectPayload, RuntimeTypeTag, StrongHandle, WeakHandle, allocate_payload,
+    try_allocate_payload,
 };
 use crate::value::RuntimeValue;
 
@@ -89,6 +90,17 @@ impl ArrayHandle {
     pub fn new(elements: Vec<RuntimeValue>) -> RuntimeResult<Self> {
         let inner = allocate_payload(Box::new(ArrayObject { elements }))?;
         Ok(Self { inner })
+    }
+
+    /// 在有界值运算中以可恢复分配构造数组对象。
+    pub(crate) fn try_new(elements: Vec<RuntimeValue>) -> RuntimeResult<Self> {
+        let inner = try_allocate_payload(ArrayObject { elements })?;
+        Ok(Self { inner })
+    }
+
+    /// 返回数组对象头与固定载荷的堆字节数，元素槽单独计。
+    pub(crate) const fn allocation_overhead() -> usize {
+        ObjectLayout::for_type::<ArrayObject>(RuntimeTypeTag::Array).allocation_overhead()
     }
 
     /// 返回元素数量。

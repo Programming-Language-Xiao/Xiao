@@ -1,0 +1,29 @@
+{
+  "argv": [
+    "uname",
+    "-srvmo"
+  ],
+  "cwd": "/home/xiaoczx/.xiao-b3-5d.4KKmc5/source",
+  "environment": {
+    "CARGO_TARGET_DIR": "/home/xiaoczx/.xiao-b3-5d.4KKmc5/fixed",
+    "XIAO_TARGET_TRIPLE": "x86_64-unknown-linux-gnu",
+    "XIAO_CLANG": "/usr/bin/clang",
+    "XIAO_LLVM_AS": "/usr/bin/llvm-as",
+    "XIAO_LLC": "/usr/bin/llc",
+    "XIAO_RUNTIME_LIBRARY": "/home/xiaoczx/.xiao-b3-5d.4KKmc5/release/x86_64-unknown-linux-gnu/release/libxiao_runtime.a",
+    "XIAO_FIXED_RUNTIME_LIBRARY": "/home/xiaoczx/.xiao-b3-5d.4KKmc5/fixed/x86_64-unknown-linux-gnu/release/libxiao_runtime.a"
+  },
+  "started_utc": "2026-11-29T03:22:16.471099+00:00",
+  "elapsed_seconds": 0.005,
+  "exit": 0,
+  "stdout": {
+    "file": "platform.stdout.log",
+    "bytes": 109,
+    "sha256": "eead95914a10c570c0fc9dd9c8c4e04238e498dc99da545993cac95e179d5a27"
+  },
+  "stderr": {
+    "file": "platform.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

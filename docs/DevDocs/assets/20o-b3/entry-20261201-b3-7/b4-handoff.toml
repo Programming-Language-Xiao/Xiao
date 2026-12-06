@@ -1,0 +1,4745 @@
+schema_version = 1
+status = "passed"
+matrix_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/closeout.json"
+b3_internal_closeout_ready = true
+b4_started = false
+
+[source]
+commit = "1bc177fb86beacb3d440ba4b28079c229764c64a"
+tree = "e93d5f6648f935e85e1e6b5358c2c5c88ae8f595"
+ci_commit = "07b6502fe26fbfc8dff409b5701198e29243bf07"
+ci_tree = "6d2ed8a7067b08a8c2dd72df81fdad7d5fb3c4de"
+d_commit = "9ceb281142bf40e568954ac10941ed4f0dc0e23f"
+d_tree = "1c1a64d537e6d6f2c8a86427b7e63d2714ea09bd"
+c_commit = "24e7d6afe8a41ba3abf41357752691513ab862e6"
+c_tree = "ba49bea2b39e95e85a2488855a519055a20c2d59"
+stdlib_tree = "104ae4a53c4051c7506630687920efcc245f34d8"
+source_files_checked = 41
+lock_sha256 = "bf213bd5be054be6d0da544d0c7417bab3844581528c024bb521459a07fcac90"
+workflow_sha256 = "9dfd0e910b835af7d0e9a2a293ccb8465a75102046ddec997207418aae21f4fc"
+historical_workflow_sha256 = "1aa57573a08ea372275bb9a551f66bcd49c633c8984b1b089f030933718dcf94"
+
+[source.rebuild_base]
+commit = "a7c8d730c30e3fe8916366f9e4ce4acb44449a0a"
+tree = "56a9bc430e7e1e71570f6ba9f57bfbf63fc27df1"
+
+[source.g_checkout_base]
+commit = "abdc8cefd2e3c89dec602e57249d291e98303ac9"
+tree = "d96cbd2581442870e36159f83687e7bfb71e2e84"
+
+[source.performance_source]
+commit = "8325bf2b5bef74cdfcd34f5f7797225c77c93e73"
+tree = "a9bc963dc727839106a3d888c63a52d04c55cb41"
+workflow_sha256 = "887c9ccf29b0547e33a3487f9587a4d90de05b6aedb8dd9369926d330e965f69"
+
+[[source.g_worktree_tools]]
+path = ".github/workflows/maintenance-regression.yml"
+bytes = 43410
+sha256 = "9dfd0e910b835af7d0e9a2a293ccb8465a75102046ddec997207418aae21f4fc"
+
+[[source.g_worktree_tools]]
+path = "tools/gates/b3-carrier-links.py"
+bytes = 5210
+sha256 = "146f8dd33fd27b983bbe45d1aedcfefcb6c460bd4732bd0573efd69abfc19c75"
+
+[[source.g_worktree_tools]]
+path = "tools/gates/b3-resource-tests.py"
+bytes = 6269
+sha256 = "f884643b4db023e5f35d6796e76f1b6aee976dfa2be4e2d1cad2914d694e86cb"
+
+[[modules]]
+module = "stdlib.time"
+aliases = ["std.time", "stdlib.time"]
+status = "verified"
+registry_status = "verified"
+limit_notes = ["units = ['ms', 'ns']"]
+
+[[modules.exports]]
+name = "utc_now"
+signature = "(str unit) -> int"
+effect = "reads_clock"
+intrinsic_id = 49
+intrinsic = "os_time_utc_now"
+
+[[modules.exports]]
+name = "monotonic"
+signature = "(str unit) -> int"
+effect = "reads_clock"
+intrinsic_id = 50
+intrinsic = "os_time_monotonic"
+
+[[modules.exports]]
+name = "format_utc"
+signature = "(int unix_time, str unit) -> str"
+effect = "allocates"
+intrinsic_id = 51
+intrinsic = "os_time_format_utc"
+
+[[modules.exports]]
+name = "sleep"
+signature = "(int duration, str unit) -> none"
+effect = "sleeps"
+intrinsic_id = 52
+intrinsic = "os_time_sleep"
+
+[modules.versions]
+generator = 28
+archive_index = "1.1"
+runtime_abi = "1.20"
+stdlib_interface = 1
+
+[modules.tutorial_capabilities]
+mask = 34
+names = ["clock", "stdout"]
+default_mask = 127
+page = "docs/UseDocs/library/time.md"
+
+[[modules.capabilities]]
+export = "utc_now"
+mask = 2
+default_mask = 127
+names = ["clock"]
+
+[[modules.capabilities]]
+export = "monotonic"
+mask = 2
+default_mask = 127
+names = ["clock"]
+
+[[modules.capabilities]]
+export = "format_utc"
+mask = 0
+default_mask = 127
+names = []
+
+[[modules.capabilities]]
+export = "sleep"
+mask = 2
+default_mask = 127
+names = ["clock"]
+
+[[modules.error_codes]]
+code = "X04-TYPE-002"
+class = "static_type"
+entry = "source_frontend"
+trigger = "直接调用签名不符"
+priority = "执行前"
+case_id = "time.contract"
+catchable = false
+exit_code = 1
+
+[[modules.error_codes]]
+code = "X06-RUNTIME-002"
+class = "TypeError"
+entry = "source_vm/xiaoc"
+trigger = "传入动态错型"
+priority = "类型检查先于授权和参数"
+case_id = "time.contract"
+catchable = true
+exit_code = 3
+
+[[modules.error_codes]]
+code = "X06-RUNTIME-026"
+class = "runtime_capability"
+entry = "source_vm/xiaoc"
+trigger = "取钟或等待缺少 clock"
+priority = "类型后、参数和可观察操作前"
+case_id = "time.contract"
+catchable = true
+exit_code = 3
+
+[[modules.error_codes]]
+code = "X06-RUNTIME-026"
+class = "archive_preflight"
+entry = "xar_index"
+trigger = "取钟或等待缺少 clock"
+priority = "索引校验，用户代码前且零用户事件"
+case_id = "time.contract"
+catchable = false
+exit_code = 2
+
+[[modules.error_codes]]
+code = "X06-RUNTIME-012"
+class = "ValueError"
+entry = "source_vm/xiaoc"
+trigger = "非法单位、负时长、UTC 格式域越界或宿主时钟失败"
+priority = "参数校验在预算与控制安全点前，宿主失败在实际操作时交付"
+case_id = "time.resources.Windows"
+catchable = true
+exit_code = 3
+
+[[modules.error_codes]]
+code = "X06-RUNTIME-009"
+class = "ArithmeticError"
+entry = "source_vm/xiaoc"
+trigger = "取钟结果或时间期限无法表示"
+priority = "定宽换算时检查"
+case_id = "time.resources.Windows"
+catchable = true
+exit_code = 3
+
+[[modules.error_codes]]
+code = "X06-RUNTIME-011"
+class = "ResourceError"
+entry = "source_vm/xiaoc"
+trigger = "受控字符串分配失败"
+priority = "受控分配时检查，未交付结果保持原态"
+case_id = "time.resources.Windows"
+catchable = true
+exit_code = 3
+
+[[modules.error_codes]]
+code = "TIME_SLEEP_LIMIT_EXCEEDED"
+class = "ResourceError"
+entry = "source_vm/xiaoc"
+trigger = "合法非负时长超过 60 秒"
+priority = "预算在运行控制与宿主访问之前检查"
+case_id = "time.resources.Windows"
+catchable = true
+exit_code = 3
+
+[[modules.error_codes]]
+code = "X05-MODULE-004"
+class = "module_resolution"
+entry = "source_frontend"
+trigger = "缺模块选择导入"
+priority = "执行前"
+case_id = "time.contract"
+catchable = false
+exit_code = 1
+
+[[modules.error_codes]]
+code = "X05-MODULE-005"
+class = "module_resolution"
+entry = "source_frontend"
+trigger = "缺导出或限定成员"
+priority = "执行前"
+case_id = "time.contract"
+catchable = false
+exit_code = 1
+
+[[modules.error_codes]]
+code = "X17-XAR-008"
+class = "archive_preflight"
+entry = "xar_index"
+trigger = "真实归档缺官方模块"
+priority = "用户执行前"
+case_id = "time.contract"
+catchable = false
+exit_code = 2
+
+[[modules.error_codes]]
+code = "X11-PROTOCOL-002"
+class = "protocol"
+entry = "carrier_admission"
+trigger = "请求掩码含未知能力位"
+priority = "载体接纳，用户执行前"
+case_id = "time.contract"
+catchable = false
+exit_code = 2
+
+[[modules.error_codes]]
+code = "X09-DRIVER-001"
+class = "driver_control"
+entry = "run_control"
+trigger = "根运行取消"
+priority = "取消先于运行截止"
+case_id = "time.contract"
+catchable = false
+exit_code = 2
+
+[[modules.error_codes]]
+code = "X09-DRIVER-002"
+class = "driver_control"
+entry = "run_control"
+trigger = "根运行截止"
+priority = "取消后、模块操作期限前"
+case_id = "time.contract"
+catchable = false
+exit_code = 2
+
+[[modules.error_codes]]
+code = "X06-RUNTIME-027"
+class = "task_cancel"
+entry = "wait/join"
+trigger = "独立并发任务取消"
+priority = "任务边界交付，未捕获时退出"
+case_id = "time.contract"
+catchable = true
+exit_code = 3
+
+[[modules.error_codes]]
+code = "X11-PROTOCOL-005"
+class = "protocol"
+entry = "xar_service_cancel"
+trigger = "归档服务 Cancel 帧终局"
+priority = "服务取消终局"
+case_id = "time.contract"
+catchable = false
+exit_code = 2
+
+[[modules.limits]]
+name = "sleep_max_ms"
+max = 60000
+unit = "ms"
+inclusive = true
+scope = "operation"
+error_code = "TIME_SLEEP_LIMIT_EXCEEDED"
+
+[[modules.limits]]
+name = "sleep_max_ns"
+max = 60000000000
+unit = "ns"
+inclusive = true
+scope = "operation"
+error_code = "TIME_SLEEP_LIMIT_EXCEEDED"
+
+[[modules.limits]]
+name = "utc_format_ms_max"
+max = 253402300799999
+unit = "ms"
+inclusive = true
+scope = "operation"
+error_code = "X06-RUNTIME-012"
+min = -62135596800000
+
+[[modules.limits]]
+name = "utc_format_ms_bytes"
+max = 24
+unit = "UTF-8 byte"
+inclusive = true
+scope = "operation"
+min = 24
+
+[[modules.limits]]
+name = "utc_format_ns_bytes"
+max = 30
+unit = "UTF-8 byte"
+inclusive = true
+scope = "operation"
+min = 30
+
+[[modules.limits]]
+name = "utc_format_ns_domain"
+min = -9223372036854775808
+max = 9223372036854775807
+unit = "ns"
+inclusive = true
+scope = "format_utc"
+error_code = "X06-RUNTIME-009"
+
+[[modules.limits]]
+name = "performance_vm_median"
+max = 10
+unit = "s"
+inclusive = true
+scope = "ordinary_release_vm_five_batch_median"
+
+[[modules.limits]]
+name = "performance_native_median"
+max = 2
+unit = "s"
+inclusive = true
+scope = "ordinary_release_native_per_optimization_five_batch_median"
+
+[[modules.limits]]
+name = "performance_resident_increment"
+max = 67108864
+unit = "byte"
+inclusive = true
+scope = "ordinary_release_maximum_of_five_batches"
+
+[[modules.limits]]
+name = "performance_adjacent_doubling_ratio"
+max = 3
+unit = "ratio"
+inclusive = true
+scope = "ordinary_release_where_applicable"
+
+[[modules.limits]]
+name = "sleep_cancel_response_median"
+max = 100
+unit = "ms"
+inclusive = true
+scope = "host_sleep_cancel_samples"
+
+[[modules.limits]]
+name = "sleep_cancel_response_max"
+max = 1000
+unit = "ms"
+inclusive = true
+scope = "host_sleep_cancel_samples"
+
+[[modules.evidence]]
+case_id = "time.contract"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/registry-review.json"
+sha256 = "57ea0c9aa99d6b6e45db51825906d75c4095002c0dcd7f84d40e4ac626424355"
+selector = "/modules/0"
+
+[[modules.evidence]]
+case_id = "time.resources.Windows"
+platform = "Windows"
+target = "x86_64-pc-windows-msvc"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/resources.json"
+sha256 = "4d4bfb55193efda21ef95fdab0893896e9cc7d623d30eab47439f98d9e63ebd9"
+selector = "/platforms/Windows/time/cases"
+
+[[modules.evidence]]
+case_id = "time.tutorial.Windows.vm"
+platform = "Windows"
+target = "x86_64-pc-windows-msvc"
+backend = "vm"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-7a-Windows-46510958596-1.zip"
+archive_member = "b3-7a-46510958596-1/vm/time/stdout.log"
+sha256 = "4cd0f0fcc99a65124dd936762a8ced5b5d9a05e95c3515d967520378d54ea9db"
+run_id = 46510958596
+job_id = 142174103220
+attempt = 1
+index_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+selector = "/platforms/Windows/tutorials/time/vm"
+
+[[modules.evidence]]
+case_id = "time.carrier.Windows.vm"
+platform = "Windows"
+target = "x86_64-pc-windows-msvc"
+backend = "vm"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+sha256 = "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d"
+run_id = 46510958596
+job_id = 142174103220
+attempt = 1
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Windows-46510958596-1.zip"
+selectors = ["/platforms/Windows/carrier_vm/time-std", "/platforms/Windows/carrier_vm/time-stdlib"]
+
+[[modules.evidence]]
+case_id = "time.performance.Windows.vm"
+platform = "Windows"
+target = "x86_64-pc-windows-msvc"
+backend = "vm"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
+sha256 = "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638"
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/performance-windows-time.zip"
+selector = "/modules/time/Windows"
+
+[[modules.evidence]]
+case_id = "time.tutorial.Windows.native-o0"
+platform = "Windows"
+target = "x86_64-pc-windows-msvc"
+backend = "native-o0"
+optimization = 0
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-7a-Windows-46510958596-1.zip"
+archive_member = "b3-7a-46510958596-1/native/time/stdout.log"
+sha256 = "00c859776c519407efdd4844b8948d64e0f218e1d432ca1f08579c3d05f059f7"
+run_id = 46510958596
+job_id = 142174103220
+attempt = 1
+index_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+selector = "/platforms/Windows/tutorials/time/native"
+
+[[modules.evidence]]
+case_id = "time.carrier.Windows.native-o0"
+platform = "Windows"
+target = "x86_64-pc-windows-msvc"
+backend = "native-o0"
+optimization = 0
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+archive_member = "Windows/carrier-links.json"
+sha256 = "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d"
+run_id = 46597752831
+job_id = 142471021573
+attempt = 1
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/supplement-originals.zip"
+selectors = ["/b3_7h/windows_carrier/links/products/time-std~1fixed-o0", "/b3_7h/windows_carrier/links/products/time-stdlib~1fixed-o0"]
+artifact_url = "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46597752831/artifacts/15464467122"
+artifact_sha256 = "3545f9cf85530f11389579c5fcf6e51ce265ca2edde8ac324e6b671f5e6d5aaa"
+
+[[modules.evidence]]
+case_id = "time.performance.Windows.native-o0"
+platform = "Windows"
+target = "x86_64-pc-windows-msvc"
+backend = "native-o0"
+optimization = 0
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
+sha256 = "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638"
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/performance-windows-time.zip"
+selector = "/modules/time/Windows"
+
+[[modules.evidence]]
+case_id = "time.tutorial.Windows.native-o3"
+platform = "Windows"
+target = "x86_64-pc-windows-msvc"
+backend = "native-o3"
+optimization = 3
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-7a-Windows-46510958596-1.zip"
+archive_member = "b3-7a-46510958596-1/native/time/stdout.log"
+sha256 = "00c859776c519407efdd4844b8948d64e0f218e1d432ca1f08579c3d05f059f7"
+run_id = 46510958596
+job_id = 142174103220
+attempt = 1
+index_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+selector = "/platforms/Windows/tutorials/time/native"
+
+[[modules.evidence]]
+case_id = "time.carrier.Windows.native-o3"
+platform = "Windows"
+target = "x86_64-pc-windows-msvc"
+backend = "native-o3"
+optimization = 3
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+archive_member = "Windows/carrier-links.json"
+sha256 = "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d"
+run_id = 46597752831
+job_id = 142471021573
+attempt = 1
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/supplement-originals.zip"
+selectors = ["/b3_7h/windows_carrier/links/products/time-std~1fixed-o3", "/b3_7h/windows_carrier/links/products/time-stdlib~1fixed-o3"]
+artifact_url = "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46597752831/artifacts/15464467122"
+artifact_sha256 = "3545f9cf85530f11389579c5fcf6e51ce265ca2edde8ac324e6b671f5e6d5aaa"
+
+[[modules.evidence]]
+case_id = "time.performance.Windows.native-o3"
+platform = "Windows"
+target = "x86_64-pc-windows-msvc"
+backend = "native-o3"
+optimization = 3
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
+sha256 = "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638"
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/performance-windows-time.zip"
+selector = "/modules/time/Windows"
+
+[[modules.evidence]]
+case_id = "time.resources.Linux"
+platform = "Linux"
+target = "x86_64-unknown-linux-gnu"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/resources.json"
+sha256 = "4d4bfb55193efda21ef95fdab0893896e9cc7d623d30eab47439f98d9e63ebd9"
+selector = "/platforms/Linux/time/cases"
+
+[[modules.evidence]]
+case_id = "time.tutorial.Linux.vm"
+platform = "Linux"
+target = "x86_64-unknown-linux-gnu"
+backend = "vm"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-7a-Linux-46510958596-1.zip"
+archive_member = "b3-7a-46510958596-1/vm/time/stdout.log"
+sha256 = "0bc985639e7066226b52fa277ac6a0d033d6f4a235678f147b3b41304adac921"
+run_id = 46510958596
+job_id = 142174103010
+attempt = 1
+index_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+selector = "/platforms/Linux/tutorials/time/vm"
+
+[[modules.evidence]]
+case_id = "time.carrier.Linux.vm"
+platform = "Linux"
+target = "x86_64-unknown-linux-gnu"
+backend = "vm"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+sha256 = "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d"
+run_id = 46510958596
+job_id = 142174103010
+attempt = 1
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Linux-46510958596-1.zip"
+selectors = ["/platforms/Linux/carrier_vm/time-std", "/platforms/Linux/carrier_vm/time-stdlib"]
+
+[[modules.evidence]]
+case_id = "time.performance.Linux.vm"
+platform = "Linux"
+target = "x86_64-unknown-linux-gnu"
+backend = "vm"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
+sha256 = "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638"
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/performance-linux-time.zip"
+selector = "/modules/time/Linux"
+
+[[modules.evidence]]
+case_id = "time.tutorial.Linux.native-o0"
+platform = "Linux"
+target = "x86_64-unknown-linux-gnu"
+backend = "native-o0"
+optimization = 0
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-7a-Linux-46510958596-1.zip"
+archive_member = "b3-7a-46510958596-1/native/time/stdout.log"
+sha256 = "a1e8dadacd223e20bee136c39cc502beabd5aee400ed2c6d0ddd01788fb4f707"
+run_id = 46510958596
+job_id = 142174103010
+attempt = 1
+index_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+selector = "/platforms/Linux/tutorials/time/native"
+
+[[modules.evidence]]
+case_id = "time.carrier.Linux.native-o0"
+platform = "Linux"
+target = "x86_64-unknown-linux-gnu"
+backend = "native-o0"
+optimization = 0
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+sha256 = "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d"
+run_id = 46510958596
+job_id = 142174103010
+attempt = 1
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Linux-46510958596-1.zip"
+selectors = ["/platforms/Linux/carrier_products/time-std~1fixed-o0", "/platforms/Linux/carrier_products/time-stdlib~1fixed-o0"]
+
+[[modules.evidence]]
+case_id = "time.performance.Linux.native-o0"
+platform = "Linux"
+target = "x86_64-unknown-linux-gnu"
+backend = "native-o0"
+optimization = 0
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
+sha256 = "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638"
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/performance-linux-time.zip"
+selector = "/modules/time/Linux"
+
+[[modules.evidence]]
+case_id = "time.tutorial.Linux.native-o3"
+platform = "Linux"
+target = "x86_64-unknown-linux-gnu"
+backend = "native-o3"
+optimization = 3
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-7a-Linux-46510958596-1.zip"
+archive_member = "b3-7a-46510958596-1/native/time/stdout.log"
+sha256 = "a1e8dadacd223e20bee136c39cc502beabd5aee400ed2c6d0ddd01788fb4f707"
+run_id = 46510958596
+job_id = 142174103010
+attempt = 1
+index_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+selector = "/platforms/Linux/tutorials/time/native"
+
+[[modules.evidence]]
+case_id = "time.carrier.Linux.native-o3"
+platform = "Linux"
+target = "x86_64-unknown-linux-gnu"
+backend = "native-o3"
+optimization = 3
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+sha256 = "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d"
+run_id = 46510958596
+job_id = 142174103010
+attempt = 1
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Linux-46510958596-1.zip"
+selectors = ["/platforms/Linux/carrier_products/time-std~1fixed-o3", "/platforms/Linux/carrier_products/time-stdlib~1fixed-o3"]
+
+[[modules.evidence]]
+case_id = "time.performance.Linux.native-o3"
+platform = "Linux"
+target = "x86_64-unknown-linux-gnu"
+backend = "native-o3"
+optimization = 3
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
+sha256 = "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638"
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/performance-linux-time.zip"
+selector = "/modules/time/Linux"
+
+[[modules.evidence]]
+case_id = "time.resources.macOS"
+platform = "macOS"
+target = "aarch64-apple-darwin"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+archive_member = "macOS/resources.json"
+sha256 = "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d"
+run_id = 46597752831
+job_id = 142471021494
+attempt = 1
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/supplement-originals.zip"
+selector = "/b3_7h/macos_resources/required/time"
+artifact_url = "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46597752831/artifacts/15463579272"
+artifact_sha256 = "d9d064733d7e4eb7d72d8f57b4b56ffd45a31f38e90772e8e4941deca0c76b94"
+
+[[modules.evidence]]
+case_id = "time.tutorial.macOS.vm"
+platform = "macOS"
+target = "aarch64-apple-darwin"
+backend = "vm"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-7a-macOS-46510958596-2.zip"
+archive_member = "b3-7a-46510958596-2/vm/time/stdout.log"
+sha256 = "f8304b95f474e5f0eb62c2a4edcbfdd3e1e80953b069af22cd0dfa96b8816d3e"
+run_id = 46510958596
+job_id = 142198034737
+attempt = 2
+index_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+selector = "/platforms/macOS/tutorials/time/vm"
+
+[[modules.evidence]]
+case_id = "time.carrier.macOS.vm"
+platform = "macOS"
+target = "aarch64-apple-darwin"
+backend = "vm"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+sha256 = "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d"
+run_id = 46510958596
+job_id = 142198034737
+attempt = 2
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-macOS-46510958596-2.zip"
+selectors = ["/platforms/macOS/carrier_vm/time-std", "/platforms/macOS/carrier_vm/time-stdlib"]
+
+[[modules.evidence]]
+case_id = "time.performance.macOS.vm"
+platform = "macOS"
+target = "aarch64-apple-darwin"
+backend = "vm"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
+sha256 = "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638"
+run_id = 46557998115
+job_id = 142337831618
+attempt = 1
+selector = "/modules/time/macOS"
+artifact_url = "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46557998115/artifacts/15447381968"
+artifact_sha256 = "d406e9b567d10413a86ed01c110f53deaeb1404ace906c205b8b75b99d86da1e"
+
+[[modules.evidence]]
+case_id = "time.tutorial.macOS.native-o0"
+platform = "macOS"
+target = "aarch64-apple-darwin"
+backend = "native-o0"
+optimization = 0
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-7a-macOS-46510958596-2.zip"
+archive_member = "b3-7a-46510958596-2/native/time/stdout.log"
+sha256 = "8fbdb802ccbc12c39203411d9d5142f97a49a8250123ae01270b710ae1c14c42"
+run_id = 46510958596
+job_id = 142198034737
+attempt = 2
+index_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+selector = "/platforms/macOS/tutorials/time/native"
+
+[[modules.evidence]]
+case_id = "time.carrier.macOS.native-o0"
+platform = "macOS"
+target = "aarch64-apple-darwin"
+backend = "native-o0"
+optimization = 0
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+sha256 = "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d"
+run_id = 46510958596
+job_id = 142198034737
+attempt = 2
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-macOS-46510958596-2.zip"
+selectors = ["/platforms/macOS/carrier_products/time-std~1fixed-o0", "/platforms/macOS/carrier_products/time-stdlib~1fixed-o0"]
+
+[[modules.evidence]]
+case_id = "time.performance.macOS.native-o0"
+platform = "macOS"
+target = "aarch64-apple-darwin"
+backend = "native-o0"
+optimization = 0
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
+sha256 = "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638"
+run_id = 46557998115
+job_id = 142337831618
+attempt = 1
+selector = "/modules/time/macOS"
+artifact_url = "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46557998115/artifacts/15447381968"
+artifact_sha256 = "d406e9b567d10413a86ed01c110f53deaeb1404ace906c205b8b75b99d86da1e"
+
+[[modules.evidence]]
+case_id = "time.tutorial.macOS.native-o3"
+platform = "macOS"
+target = "aarch64-apple-darwin"
+backend = "native-o3"
+optimization = 3
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-7a-macOS-46510958596-2.zip"
+archive_member = "b3-7a-46510958596-2/native/time/stdout.log"
+sha256 = "8fbdb802ccbc12c39203411d9d5142f97a49a8250123ae01270b710ae1c14c42"
+run_id = 46510958596
+job_id = 142198034737
+attempt = 2
+index_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+selector = "/platforms/macOS/tutorials/time/native"
+
+[[modules.evidence]]
+case_id = "time.carrier.macOS.native-o3"
+platform = "macOS"
+target = "aarch64-apple-darwin"
+backend = "native-o3"
+optimization = 3
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+sha256 = "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d"
+run_id = 46510958596
+job_id = 142198034737
+attempt = 2
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-macOS-46510958596-2.zip"
+selectors = ["/platforms/macOS/carrier_products/time-std~1fixed-o3", "/platforms/macOS/carrier_products/time-stdlib~1fixed-o3"]
+
+[[modules.evidence]]
+case_id = "time.performance.macOS.native-o3"
+platform = "macOS"
+target = "aarch64-apple-darwin"
+backend = "native-o3"
+optimization = 3
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
+sha256 = "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638"
+run_id = 46557998115
+job_id = 142337831618
+attempt = 1
+selector = "/modules/time/macOS"
+artifact_url = "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46557998115/artifacts/15447381968"
+artifact_sha256 = "d406e9b567d10413a86ed01c110f53deaeb1404ace906c205b8b75b99d86da1e"
+
+[[modules.evidence]]
+case_id = "time.coff.Windows"
+platform = "Windows"
+target = "x86_64-pc-windows-msvc"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+archive_member = "Windows/carrier-links.json"
+sha256 = "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d"
+run_id = 46597752831
+job_id = 142471021573
+attempt = 1
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/supplement-originals.zip"
+selectors = ["/b3_7h/windows_carrier/links/products/time-std~1fixed-o0", "/b3_7h/windows_carrier/links/products/time-std~1fixed-o3", "/b3_7h/windows_carrier/links/products/time-stdlib~1fixed-o0", "/b3_7h/windows_carrier/links/products/time-stdlib~1fixed-o3"]
+artifact_url = "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46597752831/artifacts/15464467122"
+artifact_sha256 = "3545f9cf85530f11389579c5fcf6e51ce265ca2edde8ac324e6b671f5e6d5aaa"
+
+[[modules.evidence]]
+case_id = "time.usedocs.verified"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/registry-candidate.json"
+sha256 = "1a4cbf22cc84be4e37f6c65335df6f74bac58f255b433c72c49b0bb138fc85d7"
+
+[[modules.restrictions]]
+id = "ability_preflight_timing"
+status = "restricted"
+scope = "能力预检时机"
+observation = "源码 VM/.xiaoc 在调用时报 X06-RUNTIME-026，可捕获，未捕获退出 3，先前提交的效果保留。.xar 预检同码退出 2、零用户事件。"
+missing = "统一预检时机、可捕获语义与副作用的裁定及回归"
+owner = "语言与运行入口所有者"
+decision = "以实际入口分区核对。若中枢确认统一为必测，交语言/运行入口所有者并复跑受影响的 B3-4/5/6 行。"
+modules = ["stdlib.time", "stdlib.args", "stdlib.fs", "stdlib.env", "stdlib.log"]
+attempts = ["B3-6 中枢签核含受限交接", "B3-7C 沿用分区、动态绑定与原生跳过记录"]
+evidence_paths = ["docs/DevDocs/assets/20o-b3/entry-20261130-b3-6/README-FIX-A.md", "docs/DevDocs/assets/20o-b3/entry-20261130-b3-6/logs/d/case-evidence.json"]
+replay_command = "cargo +1.96.0 test --locked --manifest-path core/rust/Cargo.toml -p xiao-driver --test 20o_b3_carrier -- carrier_capabilities_and_run_control --exact --nocapture"
+
+[[modules.restrictions]]
+id = "dynamic_indirect_binding"
+status = "restricted"
+scope = "动态间接绑定"
+observation = "历史双路径记录额外位置参数、未知关键字和重复绑定可被接纳，缺必填项报 X06-RUNTIME-001、退出 3。"
+missing = "间接绑定的拒绝规则、阶段与稳定诊断"
+owner = "语言调用绑定所有者"
+decision = "由语言批裁定绑定规则、诊断和拒绝阶段，在新身份复验双导入及可达载体。"
+modules = ["stdlib.time", "stdlib.args", "stdlib.cli", "stdlib.fs", "stdlib.env", "stdlib.log"]
+attempts = ["B3-6 中枢签核含受限交接", "B3-7C 沿用分区、动态绑定与原生跳过记录"]
+evidence_paths = ["docs/DevDocs/assets/20o-b3/entry-20261130-b3-6/README-B.md", "docs/DevDocs/assets/20o-b3/entry-20261130-b3-6/README-D.md"]
+replay_command = "cargo +1.96.0 test --locked --manifest-path core/rust/Cargo.toml -p xiao-driver --test 20o_b3_carrier -- carrier_types_ir_tac --exact --nocapture"
+
+[[modules.restrictions]]
+id = "mixed_concurrency_native_unverified"
+status = "restricted"
+scope = "六模块并发的同源原生对照"
+observation = "B3-6 补证有三平台 VM 的并发值与回放。原生有 LLVM Unsupported 及 native-skipped.json。"
+missing = "相同并发源码在三平台原生 O0/O3 的值、事件与产物验证"
+owner = "语言与 LLVM 原生后端所有者"
+decision = "按实际范围保留不可验证项。若属于必测，交语言/原生后端，在同源候选补齐三平台 O0/O3 逐件证据。"
+modules = ["stdlib.time", "stdlib.args", "stdlib.cli", "stdlib.fs", "stdlib.env", "stdlib.log"]
+attempts = ["B3-6 中枢签核含受限交接", "B3-7C 沿用分区、动态绑定与原生跳过记录"]
+evidence_paths = ["docs/DevDocs/assets/20o-b3/entry-20261130-b3-6/README-E.md", "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"]
+replay_command = "cargo +1.96.0 test --locked --manifest-path core/rust/Cargo.toml -p xiao-driver --test 20o_b3_carrier -- carrier_native_matches_vm --ignored --exact --nocapture"
+
+[[modules]]
+module = "stdlib.args"
+aliases = ["std.args", "stdlib.args"]
+status = "verified"
+registry_status = "verified"
+limit_notes = []
+
+[[modules.exports]]
+name = "program_name"
+signature = "() -> str"
+effect = "reads_arguments"
+intrinsic_id = 53
+intrinsic = "os_args_program_name"
+
+[[modules.exports]]
+name = "argv"
+signature = "() -> [str]"
+effect = "reads_arguments"
+intrinsic_id = 54
+intrinsic = "os_args_argv"
+
+[modules.versions]
+generator = 28
+archive_index = "1.1"
+runtime_abi = "1.20"
+stdlib_interface = 1
+
+[modules.tutorial_capabilities]
+mask = 36
+names = ["process", "stdout"]
+default_mask = 127
+page = "docs/UseDocs/library/args.md"
+
+[[modules.capabilities]]
+export = "program_name"
+mask = 4
+default_mask = 127
+names = ["process"]
+
+[[modules.capabilities]]
+export = "argv"
+mask = 4
+default_mask = 127
+names = ["process"]
+
+[[modules.error_codes]]
+code = "X04-TYPE-002"
+class = "static_type"
+entry = "source_frontend"
+trigger = "直接调用签名不符"
+priority = "执行前"
+case_id = "args.contract"
+catchable = false
+exit_code = 1
+
+[[modules.error_codes]]
+code = "X06-RUNTIME-026"
+class = "runtime_capability"
+entry = "source_vm/xiaoc"
+trigger = "读取快照缺少 process"
+priority = "类型后、参数和可观察操作前"
+case_id = "args.contract"
+catchable = true
+exit_code = 3
+
+[[modules.error_codes]]
+code = "X06-RUNTIME-026"
+class = "archive_preflight"
+entry = "xar_index"
+trigger = "读取快照缺少 process"
+priority = "索引校验，用户代码前且零用户事件"
+case_id = "args.contract"
+catchable = false
+exit_code = 2
+
+[[modules.error_codes]]
+code = "X09-DRIVER-004"
+class = "driver_admission"
+entry = "run_input_admission"
+trigger = "快照含非法原生编码或 NUL，应用执行前拒绝并退出 2"
+priority = "用户执行前的严格编码与快照预算"
+case_id = "args.resources.Windows"
+catchable = false
+exit_code = 2
+
+[[modules.error_codes]]
+code = "X09-DRIVER-005"
+class = "driver_admission"
+entry = "run_input_admission"
+trigger = "快照超过接纳预算，应用执行前拒绝并退出 2"
+priority = "用户执行前的严格编码与快照预算"
+case_id = "args.resources.Windows"
+catchable = false
+exit_code = 2
+
+[[modules.error_codes]]
+code = "X06-RUNTIME-011"
+class = "ResourceError"
+entry = "source_vm/xiaoc"
+trigger = "受控结果分配失败"
+priority = "受控分配时检查，未交付结果保持原态"
+case_id = "args.resources.Windows"
+catchable = true
+exit_code = 3
+
+[[modules.error_codes]]
+code = "X05-MODULE-004"
+class = "module_resolution"
+entry = "source_frontend"
+trigger = "缺模块选择导入"
+priority = "执行前"
+case_id = "args.contract"
+catchable = false
+exit_code = 1
+
+[[modules.error_codes]]
+code = "X05-MODULE-005"
+class = "module_resolution"
+entry = "source_frontend"
+trigger = "缺导出或限定成员"
+priority = "执行前"
+case_id = "args.contract"
+catchable = false
+exit_code = 1
+
+[[modules.error_codes]]
+code = "X17-XAR-008"
+class = "archive_preflight"
+entry = "xar_index"
+trigger = "真实归档缺官方模块"
+priority = "用户执行前"
+case_id = "args.contract"
+catchable = false
+exit_code = 2
+
+[[modules.error_codes]]
+code = "X11-PROTOCOL-002"
+class = "protocol"
+entry = "carrier_admission"
+trigger = "请求掩码含未知能力位"
+priority = "载体接纳，用户执行前"
+case_id = "args.contract"
+catchable = false
+exit_code = 2
+
+[[modules.error_codes]]
+code = "X09-DRIVER-001"
+class = "driver_control"
+entry = "run_control"
+trigger = "根运行取消"
+priority = "取消先于运行截止"
+case_id = "args.contract"
+catchable = false
+exit_code = 2
+
+[[modules.error_codes]]
+code = "X09-DRIVER-002"
+class = "driver_control"
+entry = "run_control"
+trigger = "根运行截止"
+priority = "取消后、模块操作期限前"
+case_id = "args.contract"
+catchable = false
+exit_code = 2
+
+[[modules.error_codes]]
+code = "X06-RUNTIME-027"
+class = "task_cancel"
+entry = "wait/join"
+trigger = "独立并发任务取消"
+priority = "任务边界交付，未捕获时退出"
+case_id = "args.contract"
+catchable = true
+exit_code = 3
+
+[[modules.error_codes]]
+code = "X11-PROTOCOL-005"
+class = "protocol"
+entry = "xar_service_cancel"
+trigger = "归档服务 Cancel 帧终局"
+priority = "服务取消终局"
+case_id = "args.contract"
+catchable = false
+exit_code = 2
+
+[[modules.limits]]
+name = "argv_max_items"
+max = 1024
+unit = "count"
+inclusive = true
+scope = "invocation_snapshot"
+error_code = "X09-DRIVER-005"
+
+[[modules.limits]]
+name = "per_argument_max_utf8_bytes"
+max = 4096
+unit = "UTF-8 byte"
+inclusive = true
+scope = "invocation_snapshot"
+error_code = "X09-DRIVER-005"
+
+[[modules.limits]]
+name = "program_name_max_utf8_bytes"
+max = 4096
+unit = "UTF-8 byte"
+inclusive = true
+scope = "invocation_snapshot"
+error_code = "X09-DRIVER-005"
+
+[[modules.limits]]
+name = "total_with_program_name_max_utf8_bytes"
+max = 65536
+unit = "UTF-8 byte"
+inclusive = true
+scope = "invocation_snapshot"
+error_code = "X09-DRIVER-005"
+
+[[modules.limits]]
+name = "performance_vm_median"
+max = 10
+unit = "s"
+inclusive = true
+scope = "ordinary_release_vm_five_batch_median"
+
+[[modules.limits]]
+name = "performance_native_median"
+max = 2
+unit = "s"
+inclusive = true
+scope = "ordinary_release_native_per_optimization_five_batch_median"
+
+[[modules.limits]]
+name = "performance_resident_increment"
+max = 67108864
+unit = "byte"
+inclusive = true
+scope = "ordinary_release_maximum_of_five_batches"
+
+[[modules.limits]]
+name = "performance_adjacent_doubling_ratio"
+max = 3
+unit = "ratio"
+inclusive = true
+scope = "ordinary_release_where_applicable"
+
+[[modules.evidence]]
+case_id = "args.contract"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/registry-review.json"
+sha256 = "57ea0c9aa99d6b6e45db51825906d75c4095002c0dcd7f84d40e4ac626424355"
+selector = "/modules/1"
+
+[[modules.evidence]]
+case_id = "args.resources.Windows"
+platform = "Windows"
+target = "x86_64-pc-windows-msvc"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/resources.json"
+sha256 = "4d4bfb55193efda21ef95fdab0893896e9cc7d623d30eab47439f98d9e63ebd9"
+selector = "/platforms/Windows/args/cases"
+
+[[modules.evidence]]
+case_id = "args.tutorial.Windows.vm"
+platform = "Windows"
+target = "x86_64-pc-windows-msvc"
+backend = "vm"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-7a-Windows-46510958596-1.zip"
+archive_member = "b3-7a-46510958596-1/vm/args/stdout.log"
+sha256 = "643767792a82a1e27ec8d5f26b9d3f1370e580dbb5e6aae9a4b86e0c6e069b2c"
+run_id = 46510958596
+job_id = 142174103220
+attempt = 1
+index_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+selector = "/platforms/Windows/tutorials/args/vm"
+
+[[modules.evidence]]
+case_id = "args.carrier.Windows.vm"
+platform = "Windows"
+target = "x86_64-pc-windows-msvc"
+backend = "vm"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+sha256 = "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d"
+run_id = 46510958596
+job_id = 142174103220
+attempt = 1
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Windows-46510958596-1.zip"
+selectors = ["/platforms/Windows/carrier_vm/args-std", "/platforms/Windows/carrier_vm/args-stdlib"]
+
+[[modules.evidence]]
+case_id = "args.performance.Windows.vm"
+platform = "Windows"
+target = "x86_64-pc-windows-msvc"
+backend = "vm"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
+sha256 = "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638"
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/performance-windows-args.zip"
+selector = "/modules/args/Windows"
+
+[[modules.evidence]]
+case_id = "args.tutorial.Windows.native-o0"
+platform = "Windows"
+target = "x86_64-pc-windows-msvc"
+backend = "native-o0"
+optimization = 0
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-7a-Windows-46510958596-1.zip"
+archive_member = "b3-7a-46510958596-1/native/args/stdout.log"
+sha256 = "e1c468ee187b749a177f8cb1919ffba856f72a2130ea146a9795e7a8db96574e"
+run_id = 46510958596
+job_id = 142174103220
+attempt = 1
+index_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+selector = "/platforms/Windows/tutorials/args/native"
+
+[[modules.evidence]]
+case_id = "args.carrier.Windows.native-o0"
+platform = "Windows"
+target = "x86_64-pc-windows-msvc"
+backend = "native-o0"
+optimization = 0
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+archive_member = "Windows/carrier-links.json"
+sha256 = "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d"
+run_id = 46597752831
+job_id = 142471021573
+attempt = 1
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/supplement-originals.zip"
+selectors = ["/b3_7h/windows_carrier/links/products/args-std~1release-o0", "/b3_7h/windows_carrier/links/products/args-stdlib~1release-o0"]
+artifact_url = "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46597752831/artifacts/15464467122"
+artifact_sha256 = "3545f9cf85530f11389579c5fcf6e51ce265ca2edde8ac324e6b671f5e6d5aaa"
+
+[[modules.evidence]]
+case_id = "args.performance.Windows.native-o0"
+platform = "Windows"
+target = "x86_64-pc-windows-msvc"
+backend = "native-o0"
+optimization = 0
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
+sha256 = "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638"
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/performance-windows-args.zip"
+selector = "/modules/args/Windows"
+
+[[modules.evidence]]
+case_id = "args.tutorial.Windows.native-o3"
+platform = "Windows"
+target = "x86_64-pc-windows-msvc"
+backend = "native-o3"
+optimization = 3
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-7a-Windows-46510958596-1.zip"
+archive_member = "b3-7a-46510958596-1/native/args/stdout.log"
+sha256 = "e1c468ee187b749a177f8cb1919ffba856f72a2130ea146a9795e7a8db96574e"
+run_id = 46510958596
+job_id = 142174103220
+attempt = 1
+index_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+selector = "/platforms/Windows/tutorials/args/native"
+
+[[modules.evidence]]
+case_id = "args.carrier.Windows.native-o3"
+platform = "Windows"
+target = "x86_64-pc-windows-msvc"
+backend = "native-o3"
+optimization = 3
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+archive_member = "Windows/carrier-links.json"
+sha256 = "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d"
+run_id = 46597752831
+job_id = 142471021573
+attempt = 1
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/supplement-originals.zip"
+selectors = ["/b3_7h/windows_carrier/links/products/args-std~1release-o3", "/b3_7h/windows_carrier/links/products/args-stdlib~1release-o3"]
+artifact_url = "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46597752831/artifacts/15464467122"
+artifact_sha256 = "3545f9cf85530f11389579c5fcf6e51ce265ca2edde8ac324e6b671f5e6d5aaa"
+
+[[modules.evidence]]
+case_id = "args.performance.Windows.native-o3"
+platform = "Windows"
+target = "x86_64-pc-windows-msvc"
+backend = "native-o3"
+optimization = 3
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
+sha256 = "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638"
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/performance-windows-args.zip"
+selector = "/modules/args/Windows"
+
+[[modules.evidence]]
+case_id = "args.resources.Linux"
+platform = "Linux"
+target = "x86_64-unknown-linux-gnu"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/resources.json"
+sha256 = "4d4bfb55193efda21ef95fdab0893896e9cc7d623d30eab47439f98d9e63ebd9"
+selector = "/platforms/Linux/args/cases"
+
+[[modules.evidence]]
+case_id = "args.tutorial.Linux.vm"
+platform = "Linux"
+target = "x86_64-unknown-linux-gnu"
+backend = "vm"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-7a-Linux-46510958596-1.zip"
+archive_member = "b3-7a-46510958596-1/vm/args/stdout.log"
+sha256 = "d8861b32a78a477bb04db440089916d31e3c9c026330e713eba8108d44bbd130"
+run_id = 46510958596
+job_id = 142174103010
+attempt = 1
+index_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+selector = "/platforms/Linux/tutorials/args/vm"
+
+[[modules.evidence]]
+case_id = "args.carrier.Linux.vm"
+platform = "Linux"
+target = "x86_64-unknown-linux-gnu"
+backend = "vm"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+sha256 = "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d"
+run_id = 46510958596
+job_id = 142174103010
+attempt = 1
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Linux-46510958596-1.zip"
+selectors = ["/platforms/Linux/carrier_vm/args-std", "/platforms/Linux/carrier_vm/args-stdlib"]
+
+[[modules.evidence]]
+case_id = "args.performance.Linux.vm"
+platform = "Linux"
+target = "x86_64-unknown-linux-gnu"
+backend = "vm"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
+sha256 = "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638"
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/performance-linux-args.zip"
+selector = "/modules/args/Linux"
+
+[[modules.evidence]]
+case_id = "args.tutorial.Linux.native-o0"
+platform = "Linux"
+target = "x86_64-unknown-linux-gnu"
+backend = "native-o0"
+optimization = 0
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-7a-Linux-46510958596-1.zip"
+archive_member = "b3-7a-46510958596-1/native/args/stdout.log"
+sha256 = "b8b708e0c1256289cf449839384369498848da59a3960f6daf3c735d031f4172"
+run_id = 46510958596
+job_id = 142174103010
+attempt = 1
+index_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+selector = "/platforms/Linux/tutorials/args/native"
+
+[[modules.evidence]]
+case_id = "args.carrier.Linux.native-o0"
+platform = "Linux"
+target = "x86_64-unknown-linux-gnu"
+backend = "native-o0"
+optimization = 0
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+sha256 = "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d"
+run_id = 46510958596
+job_id = 142174103010
+attempt = 1
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Linux-46510958596-1.zip"
+selectors = ["/platforms/Linux/carrier_products/args-std~1release-o0", "/platforms/Linux/carrier_products/args-stdlib~1release-o0"]
+
+[[modules.evidence]]
+case_id = "args.performance.Linux.native-o0"
+platform = "Linux"
+target = "x86_64-unknown-linux-gnu"
+backend = "native-o0"
+optimization = 0
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
+sha256 = "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638"
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/performance-linux-args.zip"
+selector = "/modules/args/Linux"
+
+[[modules.evidence]]
+case_id = "args.tutorial.Linux.native-o3"
+platform = "Linux"
+target = "x86_64-unknown-linux-gnu"
+backend = "native-o3"
+optimization = 3
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-7a-Linux-46510958596-1.zip"
+archive_member = "b3-7a-46510958596-1/native/args/stdout.log"
+sha256 = "b8b708e0c1256289cf449839384369498848da59a3960f6daf3c735d031f4172"
+run_id = 46510958596
+job_id = 142174103010
+attempt = 1
+index_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+selector = "/platforms/Linux/tutorials/args/native"
+
+[[modules.evidence]]
+case_id = "args.carrier.Linux.native-o3"
+platform = "Linux"
+target = "x86_64-unknown-linux-gnu"
+backend = "native-o3"
+optimization = 3
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+sha256 = "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d"
+run_id = 46510958596
+job_id = 142174103010
+attempt = 1
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Linux-46510958596-1.zip"
+selectors = ["/platforms/Linux/carrier_products/args-std~1release-o3", "/platforms/Linux/carrier_products/args-stdlib~1release-o3"]
+
+[[modules.evidence]]
+case_id = "args.performance.Linux.native-o3"
+platform = "Linux"
+target = "x86_64-unknown-linux-gnu"
+backend = "native-o3"
+optimization = 3
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
+sha256 = "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638"
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/performance-linux-args.zip"
+selector = "/modules/args/Linux"
+
+[[modules.evidence]]
+case_id = "args.resources.macOS"
+platform = "macOS"
+target = "aarch64-apple-darwin"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+archive_member = "macOS/resources.json"
+sha256 = "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d"
+run_id = 46597752831
+job_id = 142471021494
+attempt = 1
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/supplement-originals.zip"
+selector = "/b3_7h/macos_resources/required/args"
+artifact_url = "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46597752831/artifacts/15463579272"
+artifact_sha256 = "d9d064733d7e4eb7d72d8f57b4b56ffd45a31f38e90772e8e4941deca0c76b94"
+
+[[modules.evidence]]
+case_id = "args.tutorial.macOS.vm"
+platform = "macOS"
+target = "aarch64-apple-darwin"
+backend = "vm"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-7a-macOS-46510958596-2.zip"
+archive_member = "b3-7a-46510958596-2/vm/args/stdout.log"
+sha256 = "a6efc167146ceb37ba22a1cdc57b0f89066e5e0df79b65af9b8b03678896cbec"
+run_id = 46510958596
+job_id = 142198034737
+attempt = 2
+index_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+selector = "/platforms/macOS/tutorials/args/vm"
+
+[[modules.evidence]]
+case_id = "args.carrier.macOS.vm"
+platform = "macOS"
+target = "aarch64-apple-darwin"
+backend = "vm"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+sha256 = "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d"
+run_id = 46510958596
+job_id = 142198034737
+attempt = 2
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-macOS-46510958596-2.zip"
+selectors = ["/platforms/macOS/carrier_vm/args-stdlib", "/platforms/macOS/carrier_vm/args-std"]
+
+[[modules.evidence]]
+case_id = "args.performance.macOS.vm"
+platform = "macOS"
+target = "aarch64-apple-darwin"
+backend = "vm"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
+sha256 = "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638"
+run_id = 46557998115
+job_id = 142337831618
+attempt = 1
+selector = "/modules/args/macOS"
+artifact_url = "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46557998115/artifacts/15447381968"
+artifact_sha256 = "d406e9b567d10413a86ed01c110f53deaeb1404ace906c205b8b75b99d86da1e"
+
+[[modules.evidence]]
+case_id = "args.tutorial.macOS.native-o0"
+platform = "macOS"
+target = "aarch64-apple-darwin"
+backend = "native-o0"
+optimization = 0
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-7a-macOS-46510958596-2.zip"
+archive_member = "b3-7a-46510958596-2/native/args/stdout.log"
+sha256 = "19c38ccdb71d053d33618df9af3455e2f94f46f93693cee1c808b290d0532663"
+run_id = 46510958596
+job_id = 142198034737
+attempt = 2
+index_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+selector = "/platforms/macOS/tutorials/args/native"
+
+[[modules.evidence]]
+case_id = "args.carrier.macOS.native-o0"
+platform = "macOS"
+target = "aarch64-apple-darwin"
+backend = "native-o0"
+optimization = 0
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+sha256 = "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d"
+run_id = 46510958596
+job_id = 142198034737
+attempt = 2
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-macOS-46510958596-2.zip"
+selectors = ["/platforms/macOS/carrier_products/args-stdlib~1release-o0", "/platforms/macOS/carrier_products/args-std~1release-o0"]
+
+[[modules.evidence]]
+case_id = "args.performance.macOS.native-o0"
+platform = "macOS"
+target = "aarch64-apple-darwin"
+backend = "native-o0"
+optimization = 0
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
+sha256 = "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638"
+run_id = 46557998115
+job_id = 142337831618
+attempt = 1
+selector = "/modules/args/macOS"
+artifact_url = "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46557998115/artifacts/15447381968"
+artifact_sha256 = "d406e9b567d10413a86ed01c110f53deaeb1404ace906c205b8b75b99d86da1e"
+
+[[modules.evidence]]
+case_id = "args.tutorial.macOS.native-o3"
+platform = "macOS"
+target = "aarch64-apple-darwin"
+backend = "native-o3"
+optimization = 3
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-7a-macOS-46510958596-2.zip"
+archive_member = "b3-7a-46510958596-2/native/args/stdout.log"
+sha256 = "19c38ccdb71d053d33618df9af3455e2f94f46f93693cee1c808b290d0532663"
+run_id = 46510958596
+job_id = 142198034737
+attempt = 2
+index_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+selector = "/platforms/macOS/tutorials/args/native"
+
+[[modules.evidence]]
+case_id = "args.carrier.macOS.native-o3"
+platform = "macOS"
+target = "aarch64-apple-darwin"
+backend = "native-o3"
+optimization = 3
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+sha256 = "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d"
+run_id = 46510958596
+job_id = 142198034737
+attempt = 2
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-macOS-46510958596-2.zip"
+selectors = ["/platforms/macOS/carrier_products/args-stdlib~1release-o3", "/platforms/macOS/carrier_products/args-std~1release-o3"]
+
+[[modules.evidence]]
+case_id = "args.performance.macOS.native-o3"
+platform = "macOS"
+target = "aarch64-apple-darwin"
+backend = "native-o3"
+optimization = 3
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
+sha256 = "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638"
+run_id = 46557998115
+job_id = 142337831618
+attempt = 1
+selector = "/modules/args/macOS"
+artifact_url = "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46557998115/artifacts/15447381968"
+artifact_sha256 = "d406e9b567d10413a86ed01c110f53deaeb1404ace906c205b8b75b99d86da1e"
+
+[[modules.evidence]]
+case_id = "args.coff.Windows"
+platform = "Windows"
+target = "x86_64-pc-windows-msvc"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+archive_member = "Windows/carrier-links.json"
+sha256 = "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d"
+run_id = 46597752831
+job_id = 142471021573
+attempt = 1
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/supplement-originals.zip"
+selectors = ["/b3_7h/windows_carrier/links/products/args-std~1release-o0", "/b3_7h/windows_carrier/links/products/args-std~1release-o3", "/b3_7h/windows_carrier/links/products/args-stdlib~1release-o0", "/b3_7h/windows_carrier/links/products/args-stdlib~1release-o3"]
+artifact_url = "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46597752831/artifacts/15464467122"
+artifact_sha256 = "3545f9cf85530f11389579c5fcf6e51ce265ca2edde8ac324e6b671f5e6d5aaa"
+
+[[modules.evidence]]
+case_id = "args.usedocs.verified"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/registry-candidate.json"
+sha256 = "1a4cbf22cc84be4e37f6c65335df6f74bac58f255b433c72c49b0bb138fc85d7"
+
+[[modules.restrictions]]
+id = "ability_preflight_timing"
+status = "restricted"
+scope = "能力预检时机"
+observation = "源码 VM/.xiaoc 在调用时报 X06-RUNTIME-026，可捕获，未捕获退出 3，先前提交的效果保留。.xar 预检同码退出 2、零用户事件。"
+missing = "统一预检时机、可捕获语义与副作用的裁定及回归"
+owner = "语言与运行入口所有者"
+decision = "以实际入口分区核对。若中枢确认统一为必测，交语言/运行入口所有者并复跑受影响的 B3-4/5/6 行。"
+modules = ["stdlib.time", "stdlib.args", "stdlib.fs", "stdlib.env", "stdlib.log"]
+attempts = ["B3-6 中枢签核含受限交接", "B3-7C 沿用分区、动态绑定与原生跳过记录"]
+evidence_paths = ["docs/DevDocs/assets/20o-b3/entry-20261130-b3-6/README-FIX-A.md", "docs/DevDocs/assets/20o-b3/entry-20261130-b3-6/logs/d/case-evidence.json"]
+replay_command = "cargo +1.96.0 test --locked --manifest-path core/rust/Cargo.toml -p xiao-driver --test 20o_b3_carrier -- carrier_capabilities_and_run_control --exact --nocapture"
+
+[[modules.restrictions]]
+id = "dynamic_indirect_binding"
+status = "restricted"
+scope = "动态间接绑定"
+observation = "历史双路径记录额外位置参数、未知关键字和重复绑定可被接纳，缺必填项报 X06-RUNTIME-001、退出 3。"
+missing = "间接绑定的拒绝规则、阶段与稳定诊断"
+owner = "语言调用绑定所有者"
+decision = "由语言批裁定绑定规则、诊断和拒绝阶段，在新身份复验双导入及可达载体。"
+modules = ["stdlib.time", "stdlib.args", "stdlib.cli", "stdlib.fs", "stdlib.env", "stdlib.log"]
+attempts = ["B3-6 中枢签核含受限交接", "B3-7C 沿用分区、动态绑定与原生跳过记录"]
+evidence_paths = ["docs/DevDocs/assets/20o-b3/entry-20261130-b3-6/README-B.md", "docs/DevDocs/assets/20o-b3/entry-20261130-b3-6/README-D.md"]
+replay_command = "cargo +1.96.0 test --locked --manifest-path core/rust/Cargo.toml -p xiao-driver --test 20o_b3_carrier -- carrier_types_ir_tac --exact --nocapture"
+
+[[modules.restrictions]]
+id = "mixed_concurrency_native_unverified"
+status = "restricted"
+scope = "六模块并发的同源原生对照"
+observation = "B3-6 补证有三平台 VM 的并发值与回放。原生有 LLVM Unsupported 及 native-skipped.json。"
+missing = "相同并发源码在三平台原生 O0/O3 的值、事件与产物验证"
+owner = "语言与 LLVM 原生后端所有者"
+decision = "按实际范围保留不可验证项。若属于必测，交语言/原生后端，在同源候选补齐三平台 O0/O3 逐件证据。"
+modules = ["stdlib.time", "stdlib.args", "stdlib.cli", "stdlib.fs", "stdlib.env", "stdlib.log"]
+attempts = ["B3-6 中枢签核含受限交接", "B3-7C 沿用分区、动态绑定与原生跳过记录"]
+evidence_paths = ["docs/DevDocs/assets/20o-b3/entry-20261130-b3-6/README-E.md", "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"]
+replay_command = "cargo +1.96.0 test --locked --manifest-path core/rust/Cargo.toml -p xiao-driver --test 20o_b3_carrier -- carrier_native_matches_vm --ignored --exact --nocapture"
+
+[[modules]]
+module = "stdlib.cli"
+aliases = ["std.cli", "stdlib.cli"]
+status = "verified"
+registry_status = "verified"
+limit_notes = ["output_budget = 元素数为输入数减去移除的首个分隔符数（0 或 1），两组累计字节最多为输入字节数。"]
+
+[[modules.exports]]
+name = "split_terminator"
+signature = "([str] values) -> [[str]]"
+effect = "xiao_array_construction_and_allocation"
+
+[modules.versions]
+generator = 28
+archive_index = "1.1"
+runtime_abi = "1.20"
+stdlib_interface = 1
+
+[modules.tutorial_capabilities]
+mask = 32
+names = ["stdout"]
+default_mask = 127
+page = "docs/UseDocs/library/cli.md"
+
+[[modules.capabilities]]
+export = "split_terminator"
+mask = 0
+default_mask = 127
+names = []
+
+[[modules.error_codes]]
+code = "X04-TYPE-002"
+class = "static_type"
+entry = "source_frontend"
+trigger = "直接调用签名不符"
+priority = "执行前"
+case_id = "cli.contract"
+catchable = false
+exit_code = 1
+
+[[modules.error_codes]]
+code = "X06-RUNTIME-002"
+class = "TypeError"
+entry = "source_vm/xiaoc"
+trigger = "传入动态错型"
+priority = "类型检查先于授权和参数"
+case_id = "cli.contract"
+catchable = true
+exit_code = 3
+
+[[modules.error_codes]]
+code = "CLI_LIMIT_EXCEEDED"
+class = "ResourceError"
+entry = "source_vm/xiaoc"
+trigger = "条目数、单项或累计 UTF-8 字节超限，整份结果未交付"
+priority = "预算在运行控制与宿主访问之前检查"
+case_id = "cli.resources.Windows"
+catchable = true
+exit_code = 3
+
+[[modules.error_codes]]
+code = "X06-RUNTIME-011"
+class = "ResourceError"
+entry = "source_vm/xiaoc"
+trigger = "受控结果分配失败"
+priority = "受控分配时检查，未交付结果保持原态"
+case_id = "cli.resources.Windows"
+catchable = true
+exit_code = 3
+
+[[modules.error_codes]]
+code = "X05-MODULE-004"
+class = "module_resolution"
+entry = "source_frontend"
+trigger = "缺模块选择导入"
+priority = "执行前"
+case_id = "cli.contract"
+catchable = false
+exit_code = 1
+
+[[modules.error_codes]]
+code = "X05-MODULE-005"
+class = "module_resolution"
+entry = "source_frontend"
+trigger = "缺导出或限定成员"
+priority = "执行前"
+case_id = "cli.contract"
+catchable = false
+exit_code = 1
+
+[[modules.error_codes]]
+code = "X17-XAR-008"
+class = "archive_preflight"
+entry = "xar_index"
+trigger = "真实归档缺官方模块"
+priority = "用户执行前"
+case_id = "cli.contract"
+catchable = false
+exit_code = 2
+
+[[modules.error_codes]]
+code = "X11-PROTOCOL-002"
+class = "protocol"
+entry = "carrier_admission"
+trigger = "请求掩码含未知能力位"
+priority = "载体接纳，用户执行前"
+case_id = "cli.contract"
+catchable = false
+exit_code = 2
+
+[[modules.error_codes]]
+code = "X09-DRIVER-001"
+class = "driver_control"
+entry = "run_control"
+trigger = "根运行取消"
+priority = "取消先于运行截止"
+case_id = "cli.contract"
+catchable = false
+exit_code = 2
+
+[[modules.error_codes]]
+code = "X09-DRIVER-002"
+class = "driver_control"
+entry = "run_control"
+trigger = "根运行截止"
+priority = "取消后、模块操作期限前"
+case_id = "cli.contract"
+catchable = false
+exit_code = 2
+
+[[modules.error_codes]]
+code = "X06-RUNTIME-027"
+class = "task_cancel"
+entry = "wait/join"
+trigger = "独立并发任务取消"
+priority = "任务边界交付，未捕获时退出"
+case_id = "cli.contract"
+catchable = true
+exit_code = 3
+
+[[modules.error_codes]]
+code = "X11-PROTOCOL-005"
+class = "protocol"
+entry = "xar_service_cancel"
+trigger = "归档服务 Cancel 帧终局"
+priority = "服务取消终局"
+case_id = "cli.contract"
+catchable = false
+exit_code = 2
+
+[[modules.limits]]
+name = "input_max_items"
+max = 1024
+unit = "count"
+inclusive = true
+scope = "call"
+error_code = "CLI_LIMIT_EXCEEDED"
+
+[[modules.limits]]
+name = "per_item_max_utf8_bytes"
+max = 4096
+unit = "UTF-8 byte"
+inclusive = true
+scope = "call"
+error_code = "CLI_LIMIT_EXCEEDED"
+
+[[modules.limits]]
+name = "total_max_utf8_bytes"
+max = 65536
+unit = "UTF-8 byte"
+inclusive = true
+scope = "call"
+error_code = "CLI_LIMIT_EXCEEDED"
+
+[[modules.limits]]
+name = "result_groups"
+max = 2
+unit = "count"
+inclusive = true
+scope = "call"
+min = 2
+
+[[modules.limits]]
+name = "performance_vm_median"
+max = 10
+unit = "s"
+inclusive = true
+scope = "ordinary_release_vm_five_batch_median"
+
+[[modules.limits]]
+name = "performance_native_median"
+max = 2
+unit = "s"
+inclusive = true
+scope = "ordinary_release_native_per_optimization_five_batch_median"
+
+[[modules.limits]]
+name = "performance_resident_increment"
+max = 67108864
+unit = "byte"
+inclusive = true
+scope = "ordinary_release_maximum_of_five_batches"
+
+[[modules.limits]]
+name = "performance_adjacent_doubling_ratio"
+max = 3
+unit = "ratio"
+inclusive = true
+scope = "ordinary_release_where_applicable"
+
+[[modules.evidence]]
+case_id = "cli.contract"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/registry-review.json"
+sha256 = "57ea0c9aa99d6b6e45db51825906d75c4095002c0dcd7f84d40e4ac626424355"
+selector = "/modules/2"
+
+[[modules.evidence]]
+case_id = "cli.resources.Windows"
+platform = "Windows"
+target = "x86_64-pc-windows-msvc"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/resources.json"
+sha256 = "4d4bfb55193efda21ef95fdab0893896e9cc7d623d30eab47439f98d9e63ebd9"
+selector = "/platforms/Windows/cli/cases"
+
+[[modules.evidence]]
+case_id = "cli.tutorial.Windows.vm"
+platform = "Windows"
+target = "x86_64-pc-windows-msvc"
+backend = "vm"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-7a-Windows-46510958596-1.zip"
+archive_member = "b3-7a-46510958596-1/vm/cli/stdout.log"
+sha256 = "6288164d78e84ce7f7d8cd39823905c306cd97610df4915edb55abcef8844b43"
+run_id = 46510958596
+job_id = 142174103220
+attempt = 1
+index_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+selector = "/platforms/Windows/tutorials/cli/vm"
+
+[[modules.evidence]]
+case_id = "cli.carrier.Windows.vm"
+platform = "Windows"
+target = "x86_64-pc-windows-msvc"
+backend = "vm"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+sha256 = "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d"
+run_id = 46510958596
+job_id = 142174103220
+attempt = 1
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Windows-46510958596-1.zip"
+selectors = ["/platforms/Windows/carrier_vm/cli-std", "/platforms/Windows/carrier_vm/cli-stdlib"]
+
+[[modules.evidence]]
+case_id = "cli.performance.Windows.vm"
+platform = "Windows"
+target = "x86_64-pc-windows-msvc"
+backend = "vm"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
+sha256 = "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638"
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/performance-windows-cli.zip"
+selector = "/modules/cli/Windows"
+
+[[modules.evidence]]
+case_id = "cli.tutorial.Windows.native-o0"
+platform = "Windows"
+target = "x86_64-pc-windows-msvc"
+backend = "native-o0"
+optimization = 0
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-7a-Windows-46510958596-1.zip"
+archive_member = "b3-7a-46510958596-1/native/cli/stdout.log"
+sha256 = "837ef44fc1da6d281b41b2c7d54d50dd15cee1b03fbb1afb802e4aec7fa420c4"
+run_id = 46510958596
+job_id = 142174103220
+attempt = 1
+index_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+selector = "/platforms/Windows/tutorials/cli/native"
+
+[[modules.evidence]]
+case_id = "cli.carrier.Windows.native-o0"
+platform = "Windows"
+target = "x86_64-pc-windows-msvc"
+backend = "native-o0"
+optimization = 0
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+archive_member = "Windows/carrier-links.json"
+sha256 = "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d"
+run_id = 46597752831
+job_id = 142471021573
+attempt = 1
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/supplement-originals.zip"
+selectors = ["/b3_7h/windows_carrier/links/products/cli-std~1release-o0", "/b3_7h/windows_carrier/links/products/cli-stdlib~1release-o0"]
+artifact_url = "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46597752831/artifacts/15464467122"
+artifact_sha256 = "3545f9cf85530f11389579c5fcf6e51ce265ca2edde8ac324e6b671f5e6d5aaa"
+
+[[modules.evidence]]
+case_id = "cli.performance.Windows.native-o0"
+platform = "Windows"
+target = "x86_64-pc-windows-msvc"
+backend = "native-o0"
+optimization = 0
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
+sha256 = "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638"
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/performance-windows-cli.zip"
+selector = "/modules/cli/Windows"
+
+[[modules.evidence]]
+case_id = "cli.tutorial.Windows.native-o3"
+platform = "Windows"
+target = "x86_64-pc-windows-msvc"
+backend = "native-o3"
+optimization = 3
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-7a-Windows-46510958596-1.zip"
+archive_member = "b3-7a-46510958596-1/native/cli/stdout.log"
+sha256 = "837ef44fc1da6d281b41b2c7d54d50dd15cee1b03fbb1afb802e4aec7fa420c4"
+run_id = 46510958596
+job_id = 142174103220
+attempt = 1
+index_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+selector = "/platforms/Windows/tutorials/cli/native"
+
+[[modules.evidence]]
+case_id = "cli.carrier.Windows.native-o3"
+platform = "Windows"
+target = "x86_64-pc-windows-msvc"
+backend = "native-o3"
+optimization = 3
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+archive_member = "Windows/carrier-links.json"
+sha256 = "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d"
+run_id = 46597752831
+job_id = 142471021573
+attempt = 1
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/supplement-originals.zip"
+selectors = ["/b3_7h/windows_carrier/links/products/cli-std~1release-o3", "/b3_7h/windows_carrier/links/products/cli-stdlib~1release-o3"]
+artifact_url = "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46597752831/artifacts/15464467122"
+artifact_sha256 = "3545f9cf85530f11389579c5fcf6e51ce265ca2edde8ac324e6b671f5e6d5aaa"
+
+[[modules.evidence]]
+case_id = "cli.performance.Windows.native-o3"
+platform = "Windows"
+target = "x86_64-pc-windows-msvc"
+backend = "native-o3"
+optimization = 3
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
+sha256 = "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638"
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/performance-windows-cli.zip"
+selector = "/modules/cli/Windows"
+
+[[modules.evidence]]
+case_id = "cli.resources.Linux"
+platform = "Linux"
+target = "x86_64-unknown-linux-gnu"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/resources.json"
+sha256 = "4d4bfb55193efda21ef95fdab0893896e9cc7d623d30eab47439f98d9e63ebd9"
+selector = "/platforms/Linux/cli/cases"
+
+[[modules.evidence]]
+case_id = "cli.tutorial.Linux.vm"
+platform = "Linux"
+target = "x86_64-unknown-linux-gnu"
+backend = "vm"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-7a-Linux-46510958596-1.zip"
+archive_member = "b3-7a-46510958596-1/vm/cli/stdout.log"
+sha256 = "cb8488656930bc48d8048de7c10770c99223f0f35e98ad4ea377a0539899085e"
+run_id = 46510958596
+job_id = 142174103010
+attempt = 1
+index_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+selector = "/platforms/Linux/tutorials/cli/vm"
+
+[[modules.evidence]]
+case_id = "cli.carrier.Linux.vm"
+platform = "Linux"
+target = "x86_64-unknown-linux-gnu"
+backend = "vm"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+sha256 = "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d"
+run_id = 46510958596
+job_id = 142174103010
+attempt = 1
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Linux-46510958596-1.zip"
+selectors = ["/platforms/Linux/carrier_vm/cli-std", "/platforms/Linux/carrier_vm/cli-stdlib"]
+
+[[modules.evidence]]
+case_id = "cli.performance.Linux.vm"
+platform = "Linux"
+target = "x86_64-unknown-linux-gnu"
+backend = "vm"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
+sha256 = "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638"
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/performance-linux-cli.zip"
+selector = "/modules/cli/Linux"
+
+[[modules.evidence]]
+case_id = "cli.tutorial.Linux.native-o0"
+platform = "Linux"
+target = "x86_64-unknown-linux-gnu"
+backend = "native-o0"
+optimization = 0
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-7a-Linux-46510958596-1.zip"
+archive_member = "b3-7a-46510958596-1/native/cli/stdout.log"
+sha256 = "c5a2301d6a9b58d5a422fca8573009a23c94e4dedd5d27060efd7321e8d786dd"
+run_id = 46510958596
+job_id = 142174103010
+attempt = 1
+index_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+selector = "/platforms/Linux/tutorials/cli/native"
+
+[[modules.evidence]]
+case_id = "cli.carrier.Linux.native-o0"
+platform = "Linux"
+target = "x86_64-unknown-linux-gnu"
+backend = "native-o0"
+optimization = 0
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+sha256 = "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d"
+run_id = 46510958596
+job_id = 142174103010
+attempt = 1
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Linux-46510958596-1.zip"
+selectors = ["/platforms/Linux/carrier_products/cli-std~1release-o0", "/platforms/Linux/carrier_products/cli-stdlib~1release-o0"]
+
+[[modules.evidence]]
+case_id = "cli.performance.Linux.native-o0"
+platform = "Linux"
+target = "x86_64-unknown-linux-gnu"
+backend = "native-o0"
+optimization = 0
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
+sha256 = "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638"
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/performance-linux-cli.zip"
+selector = "/modules/cli/Linux"
+
+[[modules.evidence]]
+case_id = "cli.tutorial.Linux.native-o3"
+platform = "Linux"
+target = "x86_64-unknown-linux-gnu"
+backend = "native-o3"
+optimization = 3
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-7a-Linux-46510958596-1.zip"
+archive_member = "b3-7a-46510958596-1/native/cli/stdout.log"
+sha256 = "c5a2301d6a9b58d5a422fca8573009a23c94e4dedd5d27060efd7321e8d786dd"
+run_id = 46510958596
+job_id = 142174103010
+attempt = 1
+index_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+selector = "/platforms/Linux/tutorials/cli/native"
+
+[[modules.evidence]]
+case_id = "cli.carrier.Linux.native-o3"
+platform = "Linux"
+target = "x86_64-unknown-linux-gnu"
+backend = "native-o3"
+optimization = 3
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+sha256 = "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d"
+run_id = 46510958596
+job_id = 142174103010
+attempt = 1
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Linux-46510958596-1.zip"
+selectors = ["/platforms/Linux/carrier_products/cli-std~1release-o3", "/platforms/Linux/carrier_products/cli-stdlib~1release-o3"]
+
+[[modules.evidence]]
+case_id = "cli.performance.Linux.native-o3"
+platform = "Linux"
+target = "x86_64-unknown-linux-gnu"
+backend = "native-o3"
+optimization = 3
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
+sha256 = "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638"
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/performance-linux-cli.zip"
+selector = "/modules/cli/Linux"
+
+[[modules.evidence]]
+case_id = "cli.resources.macOS"
+platform = "macOS"
+target = "aarch64-apple-darwin"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+archive_member = "macOS/resources.json"
+sha256 = "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d"
+run_id = 46597752831
+job_id = 142471021494
+attempt = 1
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/supplement-originals.zip"
+selector = "/b3_7h/macos_resources/required/cli"
+artifact_url = "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46597752831/artifacts/15463579272"
+artifact_sha256 = "d9d064733d7e4eb7d72d8f57b4b56ffd45a31f38e90772e8e4941deca0c76b94"
+
+[[modules.evidence]]
+case_id = "cli.tutorial.macOS.vm"
+platform = "macOS"
+target = "aarch64-apple-darwin"
+backend = "vm"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-7a-macOS-46510958596-2.zip"
+archive_member = "b3-7a-46510958596-2/vm/cli/stdout.log"
+sha256 = "f1876e6c939d3e722b922377a74f8f79d9642dedaad23e6bfff6999b0fb19820"
+run_id = 46510958596
+job_id = 142198034737
+attempt = 2
+index_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+selector = "/platforms/macOS/tutorials/cli/vm"
+
+[[modules.evidence]]
+case_id = "cli.carrier.macOS.vm"
+platform = "macOS"
+target = "aarch64-apple-darwin"
+backend = "vm"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+sha256 = "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d"
+run_id = 46510958596
+job_id = 142198034737
+attempt = 2
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-macOS-46510958596-2.zip"
+selectors = ["/platforms/macOS/carrier_vm/cli-std", "/platforms/macOS/carrier_vm/cli-stdlib"]
+
+[[modules.evidence]]
+case_id = "cli.performance.macOS.vm"
+platform = "macOS"
+target = "aarch64-apple-darwin"
+backend = "vm"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
+sha256 = "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638"
+run_id = 46557998115
+job_id = 142337831618
+attempt = 1
+selector = "/modules/cli/macOS"
+artifact_url = "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46557998115/artifacts/15447381968"
+artifact_sha256 = "d406e9b567d10413a86ed01c110f53deaeb1404ace906c205b8b75b99d86da1e"
+
+[[modules.evidence]]
+case_id = "cli.tutorial.macOS.native-o0"
+platform = "macOS"
+target = "aarch64-apple-darwin"
+backend = "native-o0"
+optimization = 0
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-7a-macOS-46510958596-2.zip"
+archive_member = "b3-7a-46510958596-2/native/cli/stdout.log"
+sha256 = "5522dda666d0bb62e34d32085d2a24a294c05be75837f61221d93e15fa2cdcfb"
+run_id = 46510958596
+job_id = 142198034737
+attempt = 2
+index_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+selector = "/platforms/macOS/tutorials/cli/native"
+
+[[modules.evidence]]
+case_id = "cli.carrier.macOS.native-o0"
+platform = "macOS"
+target = "aarch64-apple-darwin"
+backend = "native-o0"
+optimization = 0
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+sha256 = "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d"
+run_id = 46510958596
+job_id = 142198034737
+attempt = 2
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-macOS-46510958596-2.zip"
+selectors = ["/platforms/macOS/carrier_products/cli-std~1release-o0", "/platforms/macOS/carrier_products/cli-stdlib~1release-o0"]
+
+[[modules.evidence]]
+case_id = "cli.performance.macOS.native-o0"
+platform = "macOS"
+target = "aarch64-apple-darwin"
+backend = "native-o0"
+optimization = 0
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
+sha256 = "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638"
+run_id = 46557998115
+job_id = 142337831618
+attempt = 1
+selector = "/modules/cli/macOS"
+artifact_url = "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46557998115/artifacts/15447381968"
+artifact_sha256 = "d406e9b567d10413a86ed01c110f53deaeb1404ace906c205b8b75b99d86da1e"
+
+[[modules.evidence]]
+case_id = "cli.tutorial.macOS.native-o3"
+platform = "macOS"
+target = "aarch64-apple-darwin"
+backend = "native-o3"
+optimization = 3
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-7a-macOS-46510958596-2.zip"
+archive_member = "b3-7a-46510958596-2/native/cli/stdout.log"
+sha256 = "5522dda666d0bb62e34d32085d2a24a294c05be75837f61221d93e15fa2cdcfb"
+run_id = 46510958596
+job_id = 142198034737
+attempt = 2
+index_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+selector = "/platforms/macOS/tutorials/cli/native"
+
+[[modules.evidence]]
+case_id = "cli.carrier.macOS.native-o3"
+platform = "macOS"
+target = "aarch64-apple-darwin"
+backend = "native-o3"
+optimization = 3
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+sha256 = "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d"
+run_id = 46510958596
+job_id = 142198034737
+attempt = 2
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-macOS-46510958596-2.zip"
+selectors = ["/platforms/macOS/carrier_products/cli-std~1release-o3", "/platforms/macOS/carrier_products/cli-stdlib~1release-o3"]
+
+[[modules.evidence]]
+case_id = "cli.performance.macOS.native-o3"
+platform = "macOS"
+target = "aarch64-apple-darwin"
+backend = "native-o3"
+optimization = 3
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
+sha256 = "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638"
+run_id = 46557998115
+job_id = 142337831618
+attempt = 1
+selector = "/modules/cli/macOS"
+artifact_url = "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46557998115/artifacts/15447381968"
+artifact_sha256 = "d406e9b567d10413a86ed01c110f53deaeb1404ace906c205b8b75b99d86da1e"
+
+[[modules.evidence]]
+case_id = "cli.coff.Windows"
+platform = "Windows"
+target = "x86_64-pc-windows-msvc"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+archive_member = "Windows/carrier-links.json"
+sha256 = "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d"
+run_id = 46597752831
+job_id = 142471021573
+attempt = 1
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/supplement-originals.zip"
+selectors = ["/b3_7h/windows_carrier/links/products/cli-std~1release-o0", "/b3_7h/windows_carrier/links/products/cli-std~1release-o3", "/b3_7h/windows_carrier/links/products/cli-stdlib~1release-o0", "/b3_7h/windows_carrier/links/products/cli-stdlib~1release-o3"]
+artifact_url = "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46597752831/artifacts/15464467122"
+artifact_sha256 = "3545f9cf85530f11389579c5fcf6e51ce265ca2edde8ac324e6b671f5e6d5aaa"
+
+[[modules.evidence]]
+case_id = "cli.usedocs.verified"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/registry-candidate.json"
+sha256 = "1a4cbf22cc84be4e37f6c65335df6f74bac58f255b433c72c49b0bb138fc85d7"
+
+[[modules.restrictions]]
+id = "dynamic_indirect_binding"
+status = "restricted"
+scope = "动态间接绑定"
+observation = "历史双路径记录额外位置参数、未知关键字和重复绑定可被接纳，缺必填项报 X06-RUNTIME-001、退出 3。"
+missing = "间接绑定的拒绝规则、阶段与稳定诊断"
+owner = "语言调用绑定所有者"
+decision = "由语言批裁定绑定规则、诊断和拒绝阶段，在新身份复验双导入及可达载体。"
+modules = ["stdlib.time", "stdlib.args", "stdlib.cli", "stdlib.fs", "stdlib.env", "stdlib.log"]
+attempts = ["B3-6 中枢签核含受限交接", "B3-7C 沿用分区、动态绑定与原生跳过记录"]
+evidence_paths = ["docs/DevDocs/assets/20o-b3/entry-20261130-b3-6/README-B.md", "docs/DevDocs/assets/20o-b3/entry-20261130-b3-6/README-D.md"]
+replay_command = "cargo +1.96.0 test --locked --manifest-path core/rust/Cargo.toml -p xiao-driver --test 20o_b3_carrier -- carrier_types_ir_tac --exact --nocapture"
+
+[[modules.restrictions]]
+id = "mixed_concurrency_native_unverified"
+status = "restricted"
+scope = "六模块并发的同源原生对照"
+observation = "B3-6 补证有三平台 VM 的并发值与回放。原生有 LLVM Unsupported 及 native-skipped.json。"
+missing = "相同并发源码在三平台原生 O0/O3 的值、事件与产物验证"
+owner = "语言与 LLVM 原生后端所有者"
+decision = "按实际范围保留不可验证项。若属于必测，交语言/原生后端，在同源候选补齐三平台 O0/O3 逐件证据。"
+modules = ["stdlib.time", "stdlib.args", "stdlib.cli", "stdlib.fs", "stdlib.env", "stdlib.log"]
+attempts = ["B3-6 中枢签核含受限交接", "B3-7C 沿用分区、动态绑定与原生跳过记录"]
+evidence_paths = ["docs/DevDocs/assets/20o-b3/entry-20261130-b3-6/README-E.md", "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"]
+replay_command = "cargo +1.96.0 test --locked --manifest-path core/rust/Cargo.toml -p xiao-driver --test 20o_b3_carrier -- carrier_native_matches_vm --ignored --exact --nocapture"
+
+[[modules]]
+module = "stdlib.fs"
+aliases = ["std.fs", "stdlib.fs"]
+status = "verified"
+registry_status = "verified"
+limit_notes = []
+
+[[modules.exports]]
+name = "write_text"
+signature = "(str path, str text, bool overwrite) -> none"
+effect = "writes_filesystem"
+intrinsic_id = 55
+intrinsic = "os_fs_write_text"
+
+[[modules.exports]]
+name = "list_dir"
+signature = "(str path) -> [str]"
+effect = "reads_filesystem_and_allocates"
+intrinsic_id = 56
+intrinsic = "os_fs_list_dir"
+
+[[modules.exports]]
+name = "remove"
+signature = "(str path) -> none"
+effect = "writes_filesystem"
+intrinsic_id = 57
+intrinsic = "os_fs_remove"
+
+[[modules.exports]]
+name = "rename"
+signature = "(str source, str destination, bool overwrite) -> none"
+effect = "writes_filesystem"
+intrinsic_id = 58
+intrinsic = "os_fs_rename"
+
+[[modules.exports]]
+name = "metadata"
+signature = "(str path) -> dict<str, int>"
+effect = "reads_filesystem_and_allocates"
+intrinsic_id = 59
+intrinsic = "os_fs_metadata"
+
+[modules.versions]
+generator = 28
+archive_index = "1.1"
+runtime_abi = "1.20"
+stdlib_interface = 1
+
+[modules.tutorial_capabilities]
+mask = 33
+names = ["filesystem", "stdout"]
+default_mask = 127
+page = "docs/UseDocs/library/fs.md"
+
+[[modules.capabilities]]
+export = "write_text"
+mask = 1
+default_mask = 127
+names = ["filesystem"]
+
+[[modules.capabilities]]
+export = "list_dir"
+mask = 1
+default_mask = 127
+names = ["filesystem"]
+
+[[modules.capabilities]]
+export = "remove"
+mask = 1
+default_mask = 127
+names = ["filesystem"]
+
+[[modules.capabilities]]
+export = "rename"
+mask = 1
+default_mask = 127
+names = ["filesystem"]
+
+[[modules.capabilities]]
+export = "metadata"
+mask = 1
+default_mask = 127
+names = ["filesystem"]
+
+[[modules.error_codes]]
+code = "X04-TYPE-002"
+class = "static_type"
+entry = "source_frontend"
+trigger = "直接调用签名不符"
+priority = "执行前"
+case_id = "fs.contract"
+catchable = false
+exit_code = 1
+
+[[modules.error_codes]]
+code = "X06-RUNTIME-002"
+class = "TypeError"
+entry = "source_vm/xiaoc"
+trigger = "传入动态错型"
+priority = "类型检查先于授权和参数"
+case_id = "fs.contract"
+catchable = true
+exit_code = 3
+
+[[modules.error_codes]]
+code = "X06-RUNTIME-026"
+class = "runtime_capability"
+entry = "source_vm/xiaoc"
+trigger = "缺少 filesystem"
+priority = "类型后、参数和可观察操作前"
+case_id = "fs.contract"
+catchable = true
+exit_code = 3
+
+[[modules.error_codes]]
+code = "X06-RUNTIME-026"
+class = "archive_preflight"
+entry = "xar_index"
+trigger = "缺少 filesystem"
+priority = "索引校验，用户代码前且零用户事件"
+case_id = "fs.contract"
+catchable = false
+exit_code = 2
+
+[[modules.error_codes]]
+code = "X06-RUNTIME-012"
+class = "ValueError"
+entry = "source_vm/xiaoc"
+trigger = "非法路径或原生名称编码"
+priority = "参数校验在预算与控制安全点前，宿主失败在实际操作时交付"
+case_id = "fs.resources.Windows"
+catchable = true
+exit_code = 3
+
+[[modules.error_codes]]
+code = "X06-RUNTIME-009"
+class = "ArithmeticError"
+entry = "source_vm/xiaoc"
+trigger = "文件时间或尺寸无法表示"
+priority = "定宽换算时检查"
+case_id = "fs.resources.Windows"
+catchable = true
+exit_code = 3
+
+[[modules.error_codes]]
+code = "X06-RUNTIME-011"
+class = "ResourceError"
+entry = "source_vm/xiaoc"
+trigger = "受控结果分配失败"
+priority = "受控分配时检查，未交付结果保持原态"
+case_id = "fs.resources.Windows"
+catchable = true
+exit_code = 3
+
+[[modules.error_codes]]
+code = "FS_LIMIT_EXCEEDED"
+class = "ResourceError"
+entry = "source_vm/xiaoc"
+trigger = "路径、文本或枚举预算超限"
+priority = "预算在运行控制与宿主访问之前检查"
+case_id = "fs.resources.Windows"
+catchable = true
+exit_code = 3
+
+[[modules.error_codes]]
+code = "FS_EXISTS"
+class = "ResourceError"
+entry = "source_vm/xiaoc"
+trigger = "禁止覆盖时目标目录项已存在"
+priority = "按操作阶段交付，控制安全点依次检查取消、运行截止和操作期限"
+case_id = "fs.resources.Windows"
+catchable = true
+exit_code = 3
+
+[[modules.error_codes]]
+code = "FS_UNSUPPORTED"
+class = "ResourceError"
+entry = "source_vm/xiaoc"
+trigger = "宿主无法提供所需原子语义"
+priority = "按操作阶段交付，控制安全点依次检查取消、运行截止和操作期限"
+case_id = "fs.resources.Windows"
+catchable = true
+exit_code = 3
+
+[[modules.error_codes]]
+code = "FS_IO_FAILED"
+class = "ResourceError"
+entry = "source_vm/xiaoc"
+trigger = "宿主 I/O 失败，附带可观察清理原因"
+priority = "按操作阶段交付，控制安全点依次检查取消、运行截止和操作期限"
+case_id = "fs.resources.Windows"
+catchable = true
+exit_code = 3
+
+[[modules.error_codes]]
+code = "FS_TIMEOUT"
+class = "ResourceError"
+entry = "source_vm/xiaoc"
+trigger = "10 秒操作期限"
+priority = "按操作阶段交付，控制安全点依次检查取消、运行截止和操作期限"
+case_id = "fs.resources.Windows"
+catchable = true
+exit_code = 3
+
+[[modules.error_codes]]
+code = "X05-MODULE-004"
+class = "module_resolution"
+entry = "source_frontend"
+trigger = "缺模块选择导入"
+priority = "执行前"
+case_id = "fs.contract"
+catchable = false
+exit_code = 1
+
+[[modules.error_codes]]
+code = "X05-MODULE-005"
+class = "module_resolution"
+entry = "source_frontend"
+trigger = "缺导出或限定成员"
+priority = "执行前"
+case_id = "fs.contract"
+catchable = false
+exit_code = 1
+
+[[modules.error_codes]]
+code = "X17-XAR-008"
+class = "archive_preflight"
+entry = "xar_index"
+trigger = "真实归档缺官方模块"
+priority = "用户执行前"
+case_id = "fs.contract"
+catchable = false
+exit_code = 2
+
+[[modules.error_codes]]
+code = "X11-PROTOCOL-002"
+class = "protocol"
+entry = "carrier_admission"
+trigger = "请求掩码含未知能力位"
+priority = "载体接纳，用户执行前"
+case_id = "fs.contract"
+catchable = false
+exit_code = 2
+
+[[modules.error_codes]]
+code = "X09-DRIVER-001"
+class = "driver_control"
+entry = "run_control"
+trigger = "根运行取消"
+priority = "取消先于运行截止"
+case_id = "fs.contract"
+catchable = false
+exit_code = 2
+
+[[modules.error_codes]]
+code = "X09-DRIVER-002"
+class = "driver_control"
+entry = "run_control"
+trigger = "根运行截止"
+priority = "取消后、模块操作期限前"
+case_id = "fs.contract"
+catchable = false
+exit_code = 2
+
+[[modules.error_codes]]
+code = "X06-RUNTIME-027"
+class = "task_cancel"
+entry = "wait/join"
+trigger = "独立并发任务取消"
+priority = "任务边界交付，未捕获时退出"
+case_id = "fs.contract"
+catchable = true
+exit_code = 3
+
+[[modules.error_codes]]
+code = "X11-PROTOCOL-005"
+class = "protocol"
+entry = "xar_service_cancel"
+trigger = "归档服务 Cancel 帧终局"
+priority = "服务取消终局"
+case_id = "fs.contract"
+catchable = false
+exit_code = 2
+
+[[modules.limits]]
+name = "per_path_max_utf8_bytes"
+max = 4096
+unit = "UTF-8 byte"
+inclusive = true
+scope = "operation"
+error_code = "FS_LIMIT_EXCEEDED"
+
+[[modules.limits]]
+name = "write_text_max_bytes"
+max = 8388608
+unit = "UTF-8 byte"
+inclusive = true
+scope = "operation"
+error_code = "FS_LIMIT_EXCEEDED"
+
+[[modules.limits]]
+name = "list_dir_max_items"
+max = 1024
+unit = "count"
+inclusive = true
+scope = "operation"
+error_code = "FS_LIMIT_EXCEEDED"
+
+[[modules.limits]]
+name = "list_dir_item_max_utf8_bytes"
+max = 4096
+unit = "UTF-8 byte"
+inclusive = true
+scope = "operation"
+error_code = "FS_LIMIT_EXCEEDED"
+
+[[modules.limits]]
+name = "list_dir_total_max_utf8_bytes"
+max = 65536
+unit = "UTF-8 byte"
+inclusive = true
+scope = "operation"
+error_code = "FS_LIMIT_EXCEEDED"
+
+[[modules.limits]]
+name = "operation_timeout_seconds"
+max = 10
+unit = "s"
+inclusive = false
+scope = "operation_deadline_from_first_runtime_checkpoint"
+error_code = "FS_TIMEOUT"
+
+[[modules.limits]]
+name = "performance_vm_median"
+max = 10
+unit = "s"
+inclusive = true
+scope = "ordinary_release_vm_five_batch_median"
+
+[[modules.limits]]
+name = "performance_native_median"
+max = 2
+unit = "s"
+inclusive = true
+scope = "ordinary_release_native_per_optimization_five_batch_median"
+
+[[modules.limits]]
+name = "performance_resident_increment"
+max = 67108864
+unit = "byte"
+inclusive = true
+scope = "ordinary_release_maximum_of_five_batches"
+
+[[modules.limits]]
+name = "performance_adjacent_doubling_ratio"
+max = 3
+unit = "ratio"
+inclusive = true
+scope = "ordinary_release_where_applicable"
+
+[[modules.evidence]]
+case_id = "fs.contract"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/registry-review.json"
+sha256 = "57ea0c9aa99d6b6e45db51825906d75c4095002c0dcd7f84d40e4ac626424355"
+selector = "/modules/3"
+
+[[modules.evidence]]
+case_id = "fs.resources.Windows"
+platform = "Windows"
+target = "x86_64-pc-windows-msvc"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/resources.json"
+sha256 = "4d4bfb55193efda21ef95fdab0893896e9cc7d623d30eab47439f98d9e63ebd9"
+selector = "/platforms/Windows/fs/cases"
+
+[[modules.evidence]]
+case_id = "fs.tutorial.Windows.vm"
+platform = "Windows"
+target = "x86_64-pc-windows-msvc"
+backend = "vm"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-7a-Windows-46510958596-1.zip"
+archive_member = "b3-7a-46510958596-1/vm/fs/stdout.log"
+sha256 = "94e57bab15021fa76929341dd562e4d0476b6397d38d08c74cb3b88115c0209c"
+run_id = 46510958596
+job_id = 142174103220
+attempt = 1
+index_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+selector = "/platforms/Windows/tutorials/fs/vm"
+
+[[modules.evidence]]
+case_id = "fs.carrier.Windows.vm"
+platform = "Windows"
+target = "x86_64-pc-windows-msvc"
+backend = "vm"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+sha256 = "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d"
+run_id = 46510958596
+job_id = 142174103220
+attempt = 1
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Windows-46510958596-1.zip"
+selectors = ["/platforms/Windows/carrier_vm/fs-std", "/platforms/Windows/carrier_vm/fs-stdlib"]
+
+[[modules.evidence]]
+case_id = "fs.performance.Windows.vm"
+platform = "Windows"
+target = "x86_64-pc-windows-msvc"
+backend = "vm"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
+sha256 = "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638"
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/performance-windows-fs.zip"
+selector = "/modules/fs/Windows"
+
+[[modules.evidence]]
+case_id = "fs.tutorial.Windows.native-o0"
+platform = "Windows"
+target = "x86_64-pc-windows-msvc"
+backend = "native-o0"
+optimization = 0
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-7a-Windows-46510958596-1.zip"
+archive_member = "b3-7a-46510958596-1/native/fs/stdout.log"
+sha256 = "0393a6f293f4205b48120b785c9a6abc3aeb861949ae83c78e164c13837335be"
+run_id = 46510958596
+job_id = 142174103220
+attempt = 1
+index_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+selector = "/platforms/Windows/tutorials/fs/native"
+
+[[modules.evidence]]
+case_id = "fs.carrier.Windows.native-o0"
+platform = "Windows"
+target = "x86_64-pc-windows-msvc"
+backend = "native-o0"
+optimization = 0
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+archive_member = "Windows/carrier-links.json"
+sha256 = "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d"
+run_id = 46597752831
+job_id = 142471021573
+attempt = 1
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/supplement-originals.zip"
+selectors = ["/b3_7h/windows_carrier/links/products/fs-std~1release-o0", "/b3_7h/windows_carrier/links/products/fs-stdlib~1release-o0"]
+artifact_url = "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46597752831/artifacts/15464467122"
+artifact_sha256 = "3545f9cf85530f11389579c5fcf6e51ce265ca2edde8ac324e6b671f5e6d5aaa"
+
+[[modules.evidence]]
+case_id = "fs.performance.Windows.native-o0"
+platform = "Windows"
+target = "x86_64-pc-windows-msvc"
+backend = "native-o0"
+optimization = 0
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
+sha256 = "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638"
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/performance-windows-fs.zip"
+selector = "/modules/fs/Windows"
+
+[[modules.evidence]]
+case_id = "fs.tutorial.Windows.native-o3"
+platform = "Windows"
+target = "x86_64-pc-windows-msvc"
+backend = "native-o3"
+optimization = 3
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-7a-Windows-46510958596-1.zip"
+archive_member = "b3-7a-46510958596-1/native/fs/stdout.log"
+sha256 = "0393a6f293f4205b48120b785c9a6abc3aeb861949ae83c78e164c13837335be"
+run_id = 46510958596
+job_id = 142174103220
+attempt = 1
+index_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+selector = "/platforms/Windows/tutorials/fs/native"
+
+[[modules.evidence]]
+case_id = "fs.carrier.Windows.native-o3"
+platform = "Windows"
+target = "x86_64-pc-windows-msvc"
+backend = "native-o3"
+optimization = 3
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+archive_member = "Windows/carrier-links.json"
+sha256 = "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d"
+run_id = 46597752831
+job_id = 142471021573
+attempt = 1
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/supplement-originals.zip"
+selectors = ["/b3_7h/windows_carrier/links/products/fs-std~1release-o3", "/b3_7h/windows_carrier/links/products/fs-stdlib~1release-o3"]
+artifact_url = "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46597752831/artifacts/15464467122"
+artifact_sha256 = "3545f9cf85530f11389579c5fcf6e51ce265ca2edde8ac324e6b671f5e6d5aaa"
+
+[[modules.evidence]]
+case_id = "fs.performance.Windows.native-o3"
+platform = "Windows"
+target = "x86_64-pc-windows-msvc"
+backend = "native-o3"
+optimization = 3
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
+sha256 = "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638"
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/performance-windows-fs.zip"
+selector = "/modules/fs/Windows"
+
+[[modules.evidence]]
+case_id = "fs.resources.Linux"
+platform = "Linux"
+target = "x86_64-unknown-linux-gnu"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/resources.json"
+sha256 = "4d4bfb55193efda21ef95fdab0893896e9cc7d623d30eab47439f98d9e63ebd9"
+selector = "/platforms/Linux/fs/cases"
+
+[[modules.evidence]]
+case_id = "fs.tutorial.Linux.vm"
+platform = "Linux"
+target = "x86_64-unknown-linux-gnu"
+backend = "vm"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-7a-Linux-46510958596-1.zip"
+archive_member = "b3-7a-46510958596-1/vm/fs/stdout.log"
+sha256 = "b0cff06519f51d1265b63d461bd7adcf6e3c90612f5b9d254c0459778619f176"
+run_id = 46510958596
+job_id = 142174103010
+attempt = 1
+index_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+selector = "/platforms/Linux/tutorials/fs/vm"
+
+[[modules.evidence]]
+case_id = "fs.carrier.Linux.vm"
+platform = "Linux"
+target = "x86_64-unknown-linux-gnu"
+backend = "vm"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+sha256 = "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d"
+run_id = 46510958596
+job_id = 142174103010
+attempt = 1
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Linux-46510958596-1.zip"
+selectors = ["/platforms/Linux/carrier_vm/fs-std", "/platforms/Linux/carrier_vm/fs-stdlib"]
+
+[[modules.evidence]]
+case_id = "fs.performance.Linux.vm"
+platform = "Linux"
+target = "x86_64-unknown-linux-gnu"
+backend = "vm"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
+sha256 = "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638"
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/performance-linux-fs.zip"
+selector = "/modules/fs/Linux"
+
+[[modules.evidence]]
+case_id = "fs.tutorial.Linux.native-o0"
+platform = "Linux"
+target = "x86_64-unknown-linux-gnu"
+backend = "native-o0"
+optimization = 0
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-7a-Linux-46510958596-1.zip"
+archive_member = "b3-7a-46510958596-1/native/fs/stdout.log"
+sha256 = "12058b87271ba2c4316ee09d58d3a8a87b76f9e5448c0f5d7c98a0858df7c725"
+run_id = 46510958596
+job_id = 142174103010
+attempt = 1
+index_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+selector = "/platforms/Linux/tutorials/fs/native"
+
+[[modules.evidence]]
+case_id = "fs.carrier.Linux.native-o0"
+platform = "Linux"
+target = "x86_64-unknown-linux-gnu"
+backend = "native-o0"
+optimization = 0
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+sha256 = "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d"
+run_id = 46510958596
+job_id = 142174103010
+attempt = 1
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Linux-46510958596-1.zip"
+selectors = ["/platforms/Linux/carrier_products/fs-std~1release-o0", "/platforms/Linux/carrier_products/fs-stdlib~1release-o0"]
+
+[[modules.evidence]]
+case_id = "fs.performance.Linux.native-o0"
+platform = "Linux"
+target = "x86_64-unknown-linux-gnu"
+backend = "native-o0"
+optimization = 0
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
+sha256 = "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638"
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/performance-linux-fs.zip"
+selector = "/modules/fs/Linux"
+
+[[modules.evidence]]
+case_id = "fs.tutorial.Linux.native-o3"
+platform = "Linux"
+target = "x86_64-unknown-linux-gnu"
+backend = "native-o3"
+optimization = 3
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-7a-Linux-46510958596-1.zip"
+archive_member = "b3-7a-46510958596-1/native/fs/stdout.log"
+sha256 = "12058b87271ba2c4316ee09d58d3a8a87b76f9e5448c0f5d7c98a0858df7c725"
+run_id = 46510958596
+job_id = 142174103010
+attempt = 1
+index_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+selector = "/platforms/Linux/tutorials/fs/native"
+
+[[modules.evidence]]
+case_id = "fs.carrier.Linux.native-o3"
+platform = "Linux"
+target = "x86_64-unknown-linux-gnu"
+backend = "native-o3"
+optimization = 3
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+sha256 = "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d"
+run_id = 46510958596
+job_id = 142174103010
+attempt = 1
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Linux-46510958596-1.zip"
+selectors = ["/platforms/Linux/carrier_products/fs-std~1release-o3", "/platforms/Linux/carrier_products/fs-stdlib~1release-o3"]
+
+[[modules.evidence]]
+case_id = "fs.performance.Linux.native-o3"
+platform = "Linux"
+target = "x86_64-unknown-linux-gnu"
+backend = "native-o3"
+optimization = 3
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
+sha256 = "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638"
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/performance-linux-fs.zip"
+selector = "/modules/fs/Linux"
+
+[[modules.evidence]]
+case_id = "fs.resources.macOS"
+platform = "macOS"
+target = "aarch64-apple-darwin"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+archive_member = "macOS/resources.json"
+sha256 = "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d"
+run_id = 46597752831
+job_id = 142471021494
+attempt = 1
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/supplement-originals.zip"
+selector = "/b3_7h/macos_resources/required/fs"
+artifact_url = "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46597752831/artifacts/15463579272"
+artifact_sha256 = "d9d064733d7e4eb7d72d8f57b4b56ffd45a31f38e90772e8e4941deca0c76b94"
+
+[[modules.evidence]]
+case_id = "fs.tutorial.macOS.vm"
+platform = "macOS"
+target = "aarch64-apple-darwin"
+backend = "vm"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-7a-macOS-46510958596-2.zip"
+archive_member = "b3-7a-46510958596-2/vm/fs/stdout.log"
+sha256 = "f8bea0e01a3ce3e11280d77ac8b79f78a05676bb14b434bf4fd87b364109ffbb"
+run_id = 46510958596
+job_id = 142198034737
+attempt = 2
+index_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+selector = "/platforms/macOS/tutorials/fs/vm"
+
+[[modules.evidence]]
+case_id = "fs.carrier.macOS.vm"
+platform = "macOS"
+target = "aarch64-apple-darwin"
+backend = "vm"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+sha256 = "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d"
+run_id = 46510958596
+job_id = 142198034737
+attempt = 2
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-macOS-46510958596-2.zip"
+selectors = ["/platforms/macOS/carrier_vm/fs-std", "/platforms/macOS/carrier_vm/fs-stdlib"]
+
+[[modules.evidence]]
+case_id = "fs.performance.macOS.vm"
+platform = "macOS"
+target = "aarch64-apple-darwin"
+backend = "vm"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
+sha256 = "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638"
+run_id = 46557998115
+job_id = 142337831618
+attempt = 1
+selector = "/modules/fs/macOS"
+artifact_url = "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46557998115/artifacts/15447381968"
+artifact_sha256 = "d406e9b567d10413a86ed01c110f53deaeb1404ace906c205b8b75b99d86da1e"
+
+[[modules.evidence]]
+case_id = "fs.tutorial.macOS.native-o0"
+platform = "macOS"
+target = "aarch64-apple-darwin"
+backend = "native-o0"
+optimization = 0
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-7a-macOS-46510958596-2.zip"
+archive_member = "b3-7a-46510958596-2/native/fs/stdout.log"
+sha256 = "26021be324472dc78e69c83f7a5aba9f02f1bbd8dc180466c60dd04188a36931"
+run_id = 46510958596
+job_id = 142198034737
+attempt = 2
+index_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+selector = "/platforms/macOS/tutorials/fs/native"
+
+[[modules.evidence]]
+case_id = "fs.carrier.macOS.native-o0"
+platform = "macOS"
+target = "aarch64-apple-darwin"
+backend = "native-o0"
+optimization = 0
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+sha256 = "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d"
+run_id = 46510958596
+job_id = 142198034737
+attempt = 2
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-macOS-46510958596-2.zip"
+selectors = ["/platforms/macOS/carrier_products/fs-std~1release-o0", "/platforms/macOS/carrier_products/fs-stdlib~1release-o0"]
+
+[[modules.evidence]]
+case_id = "fs.performance.macOS.native-o0"
+platform = "macOS"
+target = "aarch64-apple-darwin"
+backend = "native-o0"
+optimization = 0
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
+sha256 = "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638"
+run_id = 46557998115
+job_id = 142337831618
+attempt = 1
+selector = "/modules/fs/macOS"
+artifact_url = "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46557998115/artifacts/15447381968"
+artifact_sha256 = "d406e9b567d10413a86ed01c110f53deaeb1404ace906c205b8b75b99d86da1e"
+
+[[modules.evidence]]
+case_id = "fs.tutorial.macOS.native-o3"
+platform = "macOS"
+target = "aarch64-apple-darwin"
+backend = "native-o3"
+optimization = 3
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-7a-macOS-46510958596-2.zip"
+archive_member = "b3-7a-46510958596-2/native/fs/stdout.log"
+sha256 = "26021be324472dc78e69c83f7a5aba9f02f1bbd8dc180466c60dd04188a36931"
+run_id = 46510958596
+job_id = 142198034737
+attempt = 2
+index_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+selector = "/platforms/macOS/tutorials/fs/native"
+
+[[modules.evidence]]
+case_id = "fs.carrier.macOS.native-o3"
+platform = "macOS"
+target = "aarch64-apple-darwin"
+backend = "native-o3"
+optimization = 3
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+sha256 = "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d"
+run_id = 46510958596
+job_id = 142198034737
+attempt = 2
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-macOS-46510958596-2.zip"
+selectors = ["/platforms/macOS/carrier_products/fs-std~1release-o3", "/platforms/macOS/carrier_products/fs-stdlib~1release-o3"]
+
+[[modules.evidence]]
+case_id = "fs.performance.macOS.native-o3"
+platform = "macOS"
+target = "aarch64-apple-darwin"
+backend = "native-o3"
+optimization = 3
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
+sha256 = "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638"
+run_id = 46557998115
+job_id = 142337831618
+attempt = 1
+selector = "/modules/fs/macOS"
+artifact_url = "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46557998115/artifacts/15447381968"
+artifact_sha256 = "d406e9b567d10413a86ed01c110f53deaeb1404ace906c205b8b75b99d86da1e"
+
+[[modules.evidence]]
+case_id = "fs.coff.Windows"
+platform = "Windows"
+target = "x86_64-pc-windows-msvc"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+archive_member = "Windows/carrier-links.json"
+sha256 = "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d"
+run_id = 46597752831
+job_id = 142471021573
+attempt = 1
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/supplement-originals.zip"
+selectors = ["/b3_7h/windows_carrier/links/products/fs-std~1release-o0", "/b3_7h/windows_carrier/links/products/fs-std~1release-o3", "/b3_7h/windows_carrier/links/products/fs-stdlib~1release-o0", "/b3_7h/windows_carrier/links/products/fs-stdlib~1release-o3"]
+artifact_url = "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46597752831/artifacts/15464467122"
+artifact_sha256 = "3545f9cf85530f11389579c5fcf6e51ce265ca2edde8ac324e6b671f5e6d5aaa"
+
+[[modules.evidence]]
+case_id = "fs.usedocs.verified"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/registry-candidate.json"
+sha256 = "1a4cbf22cc84be4e37f6c65335df6f74bac58f255b433c72c49b0bb138fc85d7"
+
+[[modules.restrictions]]
+id = "ability_preflight_timing"
+status = "restricted"
+scope = "能力预检时机"
+observation = "源码 VM/.xiaoc 在调用时报 X06-RUNTIME-026，可捕获，未捕获退出 3，先前提交的效果保留。.xar 预检同码退出 2、零用户事件。"
+missing = "统一预检时机、可捕获语义与副作用的裁定及回归"
+owner = "语言与运行入口所有者"
+decision = "以实际入口分区核对。若中枢确认统一为必测，交语言/运行入口所有者并复跑受影响的 B3-4/5/6 行。"
+modules = ["stdlib.time", "stdlib.args", "stdlib.fs", "stdlib.env", "stdlib.log"]
+attempts = ["B3-6 中枢签核含受限交接", "B3-7C 沿用分区、动态绑定与原生跳过记录"]
+evidence_paths = ["docs/DevDocs/assets/20o-b3/entry-20261130-b3-6/README-FIX-A.md", "docs/DevDocs/assets/20o-b3/entry-20261130-b3-6/logs/d/case-evidence.json"]
+replay_command = "cargo +1.96.0 test --locked --manifest-path core/rust/Cargo.toml -p xiao-driver --test 20o_b3_carrier -- carrier_capabilities_and_run_control --exact --nocapture"
+
+[[modules.restrictions]]
+id = "dynamic_indirect_binding"
+status = "restricted"
+scope = "动态间接绑定"
+observation = "历史双路径记录额外位置参数、未知关键字和重复绑定可被接纳，缺必填项报 X06-RUNTIME-001、退出 3。"
+missing = "间接绑定的拒绝规则、阶段与稳定诊断"
+owner = "语言调用绑定所有者"
+decision = "由语言批裁定绑定规则、诊断和拒绝阶段，在新身份复验双导入及可达载体。"
+modules = ["stdlib.time", "stdlib.args", "stdlib.cli", "stdlib.fs", "stdlib.env", "stdlib.log"]
+attempts = ["B3-6 中枢签核含受限交接", "B3-7C 沿用分区、动态绑定与原生跳过记录"]
+evidence_paths = ["docs/DevDocs/assets/20o-b3/entry-20261130-b3-6/README-B.md", "docs/DevDocs/assets/20o-b3/entry-20261130-b3-6/README-D.md"]
+replay_command = "cargo +1.96.0 test --locked --manifest-path core/rust/Cargo.toml -p xiao-driver --test 20o_b3_carrier -- carrier_types_ir_tac --exact --nocapture"
+
+[[modules.restrictions]]
+id = "mixed_concurrency_native_unverified"
+status = "restricted"
+scope = "六模块并发的同源原生对照"
+observation = "B3-6 补证有三平台 VM 的并发值与回放。原生有 LLVM Unsupported 及 native-skipped.json。"
+missing = "相同并发源码在三平台原生 O0/O3 的值、事件与产物验证"
+owner = "语言与 LLVM 原生后端所有者"
+decision = "按实际范围保留不可验证项。若属于必测，交语言/原生后端，在同源候选补齐三平台 O0/O3 逐件证据。"
+modules = ["stdlib.time", "stdlib.args", "stdlib.cli", "stdlib.fs", "stdlib.env", "stdlib.log"]
+attempts = ["B3-6 中枢签核含受限交接", "B3-7C 沿用分区、动态绑定与原生跳过记录"]
+evidence_paths = ["docs/DevDocs/assets/20o-b3/entry-20261130-b3-6/README-E.md", "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"]
+replay_command = "cargo +1.96.0 test --locked --manifest-path core/rust/Cargo.toml -p xiao-driver --test 20o_b3_carrier -- carrier_native_matches_vm --ignored --exact --nocapture"
+
+[[modules]]
+module = "stdlib.env"
+aliases = ["std.env", "stdlib.env"]
+status = "verified"
+registry_status = "verified"
+limit_notes = []
+
+[[modules.exports]]
+name = "get"
+signature = "(str name) -> [str]"
+effect = "reads_environment_and_allocates"
+intrinsic_id = 60
+intrinsic = "os_env_get"
+
+[[modules.exports]]
+name = "set"
+signature = "(str name, str value) -> none"
+effect = "writes_environment"
+intrinsic_id = 61
+intrinsic = "os_env_set"
+
+[[modules.exports]]
+name = "unset"
+signature = "(str name) -> bool"
+effect = "writes_environment"
+intrinsic_id = 62
+intrinsic = "os_env_unset"
+
+[modules.versions]
+generator = 28
+archive_index = "1.1"
+runtime_abi = "1.20"
+stdlib_interface = 1
+
+[modules.tutorial_capabilities]
+mask = 160
+names = ["environment", "stdout"]
+default_mask = 127
+page = "docs/UseDocs/library/env.md"
+
+[[modules.capabilities]]
+export = "get"
+mask = 128
+default_mask = 127
+names = ["environment"]
+
+[[modules.capabilities]]
+export = "set"
+mask = 128
+default_mask = 127
+names = ["environment"]
+
+[[modules.capabilities]]
+export = "unset"
+mask = 128
+default_mask = 127
+names = ["environment"]
+
+[[modules.error_codes]]
+code = "X04-TYPE-002"
+class = "static_type"
+entry = "source_frontend"
+trigger = "直接调用签名不符"
+priority = "执行前"
+case_id = "env.contract"
+catchable = false
+exit_code = 1
+
+[[modules.error_codes]]
+code = "X06-RUNTIME-002"
+class = "TypeError"
+entry = "source_vm/xiaoc"
+trigger = "传入动态错型"
+priority = "类型检查先于授权和参数"
+case_id = "env.contract"
+catchable = true
+exit_code = 3
+
+[[modules.error_codes]]
+code = "X06-RUNTIME-026"
+class = "runtime_capability"
+entry = "source_vm/xiaoc"
+trigger = "访问运行快照缺少 environment"
+priority = "类型后、参数和可观察操作前"
+case_id = "env.contract"
+catchable = true
+exit_code = 3
+
+[[modules.error_codes]]
+code = "X06-RUNTIME-026"
+class = "archive_preflight"
+entry = "xar_index"
+trigger = "访问运行快照缺少 environment"
+priority = "索引校验，用户代码前且零用户事件"
+case_id = "env.contract"
+catchable = false
+exit_code = 2
+
+[[modules.error_codes]]
+code = "X06-RUNTIME-012"
+class = "ValueError"
+entry = "source_vm/xiaoc"
+trigger = "调用的名称非法或值含 NUL"
+priority = "参数校验在预算与控制安全点前，宿主失败在实际操作时交付"
+case_id = "env.resources.Windows"
+catchable = true
+exit_code = 3
+
+[[modules.error_codes]]
+code = "X06-RUNTIME-011"
+class = "ResourceError"
+entry = "source_vm/xiaoc"
+trigger = "受控结果分配失败"
+priority = "受控分配时检查，未交付结果保持原态"
+case_id = "env.resources.Windows"
+catchable = true
+exit_code = 3
+
+[[modules.error_codes]]
+code = "X09-DRIVER-006"
+class = "driver_admission"
+entry = "run_input_admission"
+trigger = "入口快照非法，应用执行前拒绝并退出 2"
+priority = "用户执行前的严格编码与快照预算"
+case_id = "env.resources.Windows"
+catchable = false
+exit_code = 2
+
+[[modules.error_codes]]
+code = "X09-DRIVER-007"
+class = "driver_admission"
+entry = "run_input_admission"
+trigger = "入口快照超限，应用执行前拒绝并退出 2"
+priority = "用户执行前的严格编码与快照预算"
+case_id = "env.resources.Windows"
+catchable = false
+exit_code = 2
+
+[[modules.error_codes]]
+code = "ENV_LIMIT_EXCEEDED"
+class = "ResourceError"
+entry = "source_vm/xiaoc"
+trigger = "运行内更新将超过预算，保留旧值"
+priority = "预算在运行控制与宿主访问之前检查"
+case_id = "env.resources.Windows"
+catchable = true
+exit_code = 3
+
+[[modules.error_codes]]
+code = "X05-MODULE-004"
+class = "module_resolution"
+entry = "source_frontend"
+trigger = "缺模块选择导入"
+priority = "执行前"
+case_id = "env.contract"
+catchable = false
+exit_code = 1
+
+[[modules.error_codes]]
+code = "X05-MODULE-005"
+class = "module_resolution"
+entry = "source_frontend"
+trigger = "缺导出或限定成员"
+priority = "执行前"
+case_id = "env.contract"
+catchable = false
+exit_code = 1
+
+[[modules.error_codes]]
+code = "X17-XAR-008"
+class = "archive_preflight"
+entry = "xar_index"
+trigger = "真实归档缺官方模块"
+priority = "用户执行前"
+case_id = "env.contract"
+catchable = false
+exit_code = 2
+
+[[modules.error_codes]]
+code = "X11-PROTOCOL-002"
+class = "protocol"
+entry = "carrier_admission"
+trigger = "请求掩码含未知能力位"
+priority = "载体接纳，用户执行前"
+case_id = "env.contract"
+catchable = false
+exit_code = 2
+
+[[modules.error_codes]]
+code = "X09-DRIVER-001"
+class = "driver_control"
+entry = "run_control"
+trigger = "根运行取消"
+priority = "取消先于运行截止"
+case_id = "env.contract"
+catchable = false
+exit_code = 2
+
+[[modules.error_codes]]
+code = "X09-DRIVER-002"
+class = "driver_control"
+entry = "run_control"
+trigger = "根运行截止"
+priority = "取消后、模块操作期限前"
+case_id = "env.contract"
+catchable = false
+exit_code = 2
+
+[[modules.error_codes]]
+code = "X06-RUNTIME-027"
+class = "task_cancel"
+entry = "wait/join"
+trigger = "独立并发任务取消"
+priority = "任务边界交付，未捕获时退出"
+case_id = "env.contract"
+catchable = true
+exit_code = 3
+
+[[modules.error_codes]]
+code = "X11-PROTOCOL-005"
+class = "protocol"
+entry = "xar_service_cancel"
+trigger = "归档服务 Cancel 帧终局"
+priority = "服务取消终局"
+case_id = "env.contract"
+catchable = false
+exit_code = 2
+
+[[modules.limits]]
+name = "max_pairs"
+max = 1024
+unit = "pair"
+inclusive = true
+scope = "run_snapshot"
+error_code = "ENV_LIMIT_EXCEEDED"
+admission_error_code = "X09-DRIVER-007"
+
+[[modules.limits]]
+name = "name_max_utf8_bytes"
+max = 256
+unit = "UTF-8 byte"
+inclusive = true
+scope = "run_snapshot"
+error_code = "ENV_LIMIT_EXCEEDED"
+admission_error_code = "X09-DRIVER-007"
+
+[[modules.limits]]
+name = "value_max_utf8_bytes"
+max = 65536
+unit = "UTF-8 byte"
+inclusive = true
+scope = "run_snapshot"
+error_code = "ENV_LIMIT_EXCEEDED"
+admission_error_code = "X09-DRIVER-007"
+
+[[modules.limits]]
+name = "total_max_utf8_bytes"
+max = 1048576
+unit = "UTF-8 byte"
+inclusive = true
+scope = "run_snapshot"
+error_code = "ENV_LIMIT_EXCEEDED"
+admission_error_code = "X09-DRIVER-007"
+
+[[modules.limits]]
+name = "performance_vm_median"
+max = 10
+unit = "s"
+inclusive = true
+scope = "ordinary_release_vm_five_batch_median"
+
+[[modules.limits]]
+name = "performance_native_median"
+max = 2
+unit = "s"
+inclusive = true
+scope = "ordinary_release_native_per_optimization_five_batch_median"
+
+[[modules.limits]]
+name = "performance_resident_increment"
+max = 67108864
+unit = "byte"
+inclusive = true
+scope = "ordinary_release_maximum_of_five_batches"
+
+[[modules.limits]]
+name = "performance_adjacent_doubling_ratio"
+max = 3
+unit = "ratio"
+inclusive = true
+scope = "ordinary_release_where_applicable"
+
+[[modules.evidence]]
+case_id = "env.contract"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/registry-review.json"
+sha256 = "57ea0c9aa99d6b6e45db51825906d75c4095002c0dcd7f84d40e4ac626424355"
+selector = "/modules/4"
+
+[[modules.evidence]]
+case_id = "env.resources.Windows"
+platform = "Windows"
+target = "x86_64-pc-windows-msvc"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/resources.json"
+sha256 = "4d4bfb55193efda21ef95fdab0893896e9cc7d623d30eab47439f98d9e63ebd9"
+selector = "/platforms/Windows/env/cases"
+
+[[modules.evidence]]
+case_id = "env.tutorial.Windows.vm"
+platform = "Windows"
+target = "x86_64-pc-windows-msvc"
+backend = "vm"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-7a-Windows-46510958596-1.zip"
+archive_member = "b3-7a-46510958596-1/vm/env/stdout.log"
+sha256 = "664ae482e3134094645ffcbaf32c4db1111dd4f817122c681c45736d511270c4"
+run_id = 46510958596
+job_id = 142174103220
+attempt = 1
+index_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+selector = "/platforms/Windows/tutorials/env/vm"
+
+[[modules.evidence]]
+case_id = "env.carrier.Windows.vm"
+platform = "Windows"
+target = "x86_64-pc-windows-msvc"
+backend = "vm"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+sha256 = "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d"
+run_id = 46510958596
+job_id = 142174103220
+attempt = 1
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Windows-46510958596-1.zip"
+selectors = ["/platforms/Windows/carrier_vm/env-std", "/platforms/Windows/carrier_vm/env-stdlib"]
+
+[[modules.evidence]]
+case_id = "env.performance.Windows.vm"
+platform = "Windows"
+target = "x86_64-pc-windows-msvc"
+backend = "vm"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
+sha256 = "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638"
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/performance-windows-env.zip"
+selector = "/modules/env/Windows"
+
+[[modules.evidence]]
+case_id = "env.tutorial.Windows.native-o0"
+platform = "Windows"
+target = "x86_64-pc-windows-msvc"
+backend = "native-o0"
+optimization = 0
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-7a-Windows-46510958596-1.zip"
+archive_member = "b3-7a-46510958596-1/native/env/stdout.log"
+sha256 = "4a5a474ce43b878df6052536b752850aea5cd63effd66c8005dc42709873ec70"
+run_id = 46510958596
+job_id = 142174103220
+attempt = 1
+index_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+selector = "/platforms/Windows/tutorials/env/native"
+
+[[modules.evidence]]
+case_id = "env.carrier.Windows.native-o0"
+platform = "Windows"
+target = "x86_64-pc-windows-msvc"
+backend = "native-o0"
+optimization = 0
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+archive_member = "Windows/carrier-links.json"
+sha256 = "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d"
+run_id = 46597752831
+job_id = 142471021573
+attempt = 1
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/supplement-originals.zip"
+selectors = ["/b3_7h/windows_carrier/links/products/env-std~1release-o0", "/b3_7h/windows_carrier/links/products/env-stdlib~1release-o0"]
+artifact_url = "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46597752831/artifacts/15464467122"
+artifact_sha256 = "3545f9cf85530f11389579c5fcf6e51ce265ca2edde8ac324e6b671f5e6d5aaa"
+
+[[modules.evidence]]
+case_id = "env.performance.Windows.native-o0"
+platform = "Windows"
+target = "x86_64-pc-windows-msvc"
+backend = "native-o0"
+optimization = 0
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
+sha256 = "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638"
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/performance-windows-env.zip"
+selector = "/modules/env/Windows"
+
+[[modules.evidence]]
+case_id = "env.tutorial.Windows.native-o3"
+platform = "Windows"
+target = "x86_64-pc-windows-msvc"
+backend = "native-o3"
+optimization = 3
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-7a-Windows-46510958596-1.zip"
+archive_member = "b3-7a-46510958596-1/native/env/stdout.log"
+sha256 = "4a5a474ce43b878df6052536b752850aea5cd63effd66c8005dc42709873ec70"
+run_id = 46510958596
+job_id = 142174103220
+attempt = 1
+index_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+selector = "/platforms/Windows/tutorials/env/native"
+
+[[modules.evidence]]
+case_id = "env.carrier.Windows.native-o3"
+platform = "Windows"
+target = "x86_64-pc-windows-msvc"
+backend = "native-o3"
+optimization = 3
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+archive_member = "Windows/carrier-links.json"
+sha256 = "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d"
+run_id = 46597752831
+job_id = 142471021573
+attempt = 1
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/supplement-originals.zip"
+selectors = ["/b3_7h/windows_carrier/links/products/env-std~1release-o3", "/b3_7h/windows_carrier/links/products/env-stdlib~1release-o3"]
+artifact_url = "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46597752831/artifacts/15464467122"
+artifact_sha256 = "3545f9cf85530f11389579c5fcf6e51ce265ca2edde8ac324e6b671f5e6d5aaa"
+
+[[modules.evidence]]
+case_id = "env.performance.Windows.native-o3"
+platform = "Windows"
+target = "x86_64-pc-windows-msvc"
+backend = "native-o3"
+optimization = 3
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
+sha256 = "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638"
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/performance-windows-env.zip"
+selector = "/modules/env/Windows"
+
+[[modules.evidence]]
+case_id = "env.resources.Linux"
+platform = "Linux"
+target = "x86_64-unknown-linux-gnu"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/resources.json"
+sha256 = "4d4bfb55193efda21ef95fdab0893896e9cc7d623d30eab47439f98d9e63ebd9"
+selector = "/platforms/Linux/env/cases"
+
+[[modules.evidence]]
+case_id = "env.tutorial.Linux.vm"
+platform = "Linux"
+target = "x86_64-unknown-linux-gnu"
+backend = "vm"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-7a-Linux-46510958596-1.zip"
+archive_member = "b3-7a-46510958596-1/vm/env/stdout.log"
+sha256 = "74a3dba3eaa2d873660623a43923bc1a2fe6e5f82000333fe37756b67277363a"
+run_id = 46510958596
+job_id = 142174103010
+attempt = 1
+index_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+selector = "/platforms/Linux/tutorials/env/vm"
+
+[[modules.evidence]]
+case_id = "env.carrier.Linux.vm"
+platform = "Linux"
+target = "x86_64-unknown-linux-gnu"
+backend = "vm"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+sha256 = "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d"
+run_id = 46510958596
+job_id = 142174103010
+attempt = 1
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Linux-46510958596-1.zip"
+selectors = ["/platforms/Linux/carrier_vm/env-std", "/platforms/Linux/carrier_vm/env-stdlib"]
+
+[[modules.evidence]]
+case_id = "env.performance.Linux.vm"
+platform = "Linux"
+target = "x86_64-unknown-linux-gnu"
+backend = "vm"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
+sha256 = "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638"
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/performance-linux-env.zip"
+selector = "/modules/env/Linux"
+
+[[modules.evidence]]
+case_id = "env.tutorial.Linux.native-o0"
+platform = "Linux"
+target = "x86_64-unknown-linux-gnu"
+backend = "native-o0"
+optimization = 0
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-7a-Linux-46510958596-1.zip"
+archive_member = "b3-7a-46510958596-1/native/env/stdout.log"
+sha256 = "3f27f4490a62429771659329a57a8602874d56a635e62defdbdde03a5fbb815e"
+run_id = 46510958596
+job_id = 142174103010
+attempt = 1
+index_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+selector = "/platforms/Linux/tutorials/env/native"
+
+[[modules.evidence]]
+case_id = "env.carrier.Linux.native-o0"
+platform = "Linux"
+target = "x86_64-unknown-linux-gnu"
+backend = "native-o0"
+optimization = 0
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+sha256 = "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d"
+run_id = 46510958596
+job_id = 142174103010
+attempt = 1
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Linux-46510958596-1.zip"
+selectors = ["/platforms/Linux/carrier_products/env-std~1release-o0", "/platforms/Linux/carrier_products/env-stdlib~1release-o0"]
+
+[[modules.evidence]]
+case_id = "env.performance.Linux.native-o0"
+platform = "Linux"
+target = "x86_64-unknown-linux-gnu"
+backend = "native-o0"
+optimization = 0
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
+sha256 = "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638"
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/performance-linux-env.zip"
+selector = "/modules/env/Linux"
+
+[[modules.evidence]]
+case_id = "env.tutorial.Linux.native-o3"
+platform = "Linux"
+target = "x86_64-unknown-linux-gnu"
+backend = "native-o3"
+optimization = 3
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-7a-Linux-46510958596-1.zip"
+archive_member = "b3-7a-46510958596-1/native/env/stdout.log"
+sha256 = "3f27f4490a62429771659329a57a8602874d56a635e62defdbdde03a5fbb815e"
+run_id = 46510958596
+job_id = 142174103010
+attempt = 1
+index_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+selector = "/platforms/Linux/tutorials/env/native"
+
+[[modules.evidence]]
+case_id = "env.carrier.Linux.native-o3"
+platform = "Linux"
+target = "x86_64-unknown-linux-gnu"
+backend = "native-o3"
+optimization = 3
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+sha256 = "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d"
+run_id = 46510958596
+job_id = 142174103010
+attempt = 1
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Linux-46510958596-1.zip"
+selectors = ["/platforms/Linux/carrier_products/env-std~1release-o3", "/platforms/Linux/carrier_products/env-stdlib~1release-o3"]
+
+[[modules.evidence]]
+case_id = "env.performance.Linux.native-o3"
+platform = "Linux"
+target = "x86_64-unknown-linux-gnu"
+backend = "native-o3"
+optimization = 3
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
+sha256 = "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638"
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/performance-linux-env.zip"
+selector = "/modules/env/Linux"
+
+[[modules.evidence]]
+case_id = "env.resources.macOS"
+platform = "macOS"
+target = "aarch64-apple-darwin"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+archive_member = "macOS/resources.json"
+sha256 = "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d"
+run_id = 46597752831
+job_id = 142471021494
+attempt = 1
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/supplement-originals.zip"
+selector = "/b3_7h/macos_resources/required/env"
+artifact_url = "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46597752831/artifacts/15463579272"
+artifact_sha256 = "d9d064733d7e4eb7d72d8f57b4b56ffd45a31f38e90772e8e4941deca0c76b94"
+
+[[modules.evidence]]
+case_id = "env.tutorial.macOS.vm"
+platform = "macOS"
+target = "aarch64-apple-darwin"
+backend = "vm"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-7a-macOS-46510958596-2.zip"
+archive_member = "b3-7a-46510958596-2/vm/env/stdout.log"
+sha256 = "f0ada8596bbb4bf67c4601efd445e6bb2ea8470801141a10f49d79af858a20fb"
+run_id = 46510958596
+job_id = 142198034737
+attempt = 2
+index_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+selector = "/platforms/macOS/tutorials/env/vm"
+
+[[modules.evidence]]
+case_id = "env.carrier.macOS.vm"
+platform = "macOS"
+target = "aarch64-apple-darwin"
+backend = "vm"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+sha256 = "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d"
+run_id = 46510958596
+job_id = 142198034737
+attempt = 2
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-macOS-46510958596-2.zip"
+selectors = ["/platforms/macOS/carrier_vm/env-std", "/platforms/macOS/carrier_vm/env-stdlib"]
+
+[[modules.evidence]]
+case_id = "env.performance.macOS.vm"
+platform = "macOS"
+target = "aarch64-apple-darwin"
+backend = "vm"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
+sha256 = "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638"
+run_id = 46510958596
+job_id = 142198034737
+attempt = 2
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-4e-env-performance-macos-46510958596-2.zip"
+selector = "/modules/env/macOS"
+
+[[modules.evidence]]
+case_id = "env.tutorial.macOS.native-o0"
+platform = "macOS"
+target = "aarch64-apple-darwin"
+backend = "native-o0"
+optimization = 0
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-7a-macOS-46510958596-2.zip"
+archive_member = "b3-7a-46510958596-2/native/env/stdout.log"
+sha256 = "fdb98469aec1a6cc931e02bce0a395afc9f09e972805690cbe34e422a71bea3f"
+run_id = 46510958596
+job_id = 142198034737
+attempt = 2
+index_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+selector = "/platforms/macOS/tutorials/env/native"
+
+[[modules.evidence]]
+case_id = "env.carrier.macOS.native-o0"
+platform = "macOS"
+target = "aarch64-apple-darwin"
+backend = "native-o0"
+optimization = 0
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+sha256 = "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d"
+run_id = 46510958596
+job_id = 142198034737
+attempt = 2
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-macOS-46510958596-2.zip"
+selectors = ["/platforms/macOS/carrier_products/env-std~1release-o0", "/platforms/macOS/carrier_products/env-stdlib~1release-o0"]
+
+[[modules.evidence]]
+case_id = "env.performance.macOS.native-o0"
+platform = "macOS"
+target = "aarch64-apple-darwin"
+backend = "native-o0"
+optimization = 0
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
+sha256 = "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638"
+run_id = 46510958596
+job_id = 142198034737
+attempt = 2
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-4e-env-performance-macos-46510958596-2.zip"
+selector = "/modules/env/macOS"
+
+[[modules.evidence]]
+case_id = "env.tutorial.macOS.native-o3"
+platform = "macOS"
+target = "aarch64-apple-darwin"
+backend = "native-o3"
+optimization = 3
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-7a-macOS-46510958596-2.zip"
+archive_member = "b3-7a-46510958596-2/native/env/stdout.log"
+sha256 = "fdb98469aec1a6cc931e02bce0a395afc9f09e972805690cbe34e422a71bea3f"
+run_id = 46510958596
+job_id = 142198034737
+attempt = 2
+index_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+selector = "/platforms/macOS/tutorials/env/native"
+
+[[modules.evidence]]
+case_id = "env.carrier.macOS.native-o3"
+platform = "macOS"
+target = "aarch64-apple-darwin"
+backend = "native-o3"
+optimization = 3
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+sha256 = "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d"
+run_id = 46510958596
+job_id = 142198034737
+attempt = 2
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-macOS-46510958596-2.zip"
+selectors = ["/platforms/macOS/carrier_products/env-std~1release-o3", "/platforms/macOS/carrier_products/env-stdlib~1release-o3"]
+
+[[modules.evidence]]
+case_id = "env.performance.macOS.native-o3"
+platform = "macOS"
+target = "aarch64-apple-darwin"
+backend = "native-o3"
+optimization = 3
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
+sha256 = "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638"
+run_id = 46510958596
+job_id = 142198034737
+attempt = 2
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-4e-env-performance-macos-46510958596-2.zip"
+selector = "/modules/env/macOS"
+
+[[modules.evidence]]
+case_id = "env.coff.Windows"
+platform = "Windows"
+target = "x86_64-pc-windows-msvc"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+archive_member = "Windows/carrier-links.json"
+sha256 = "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d"
+run_id = 46597752831
+job_id = 142471021573
+attempt = 1
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/supplement-originals.zip"
+selectors = ["/b3_7h/windows_carrier/links/products/env-std~1release-o0", "/b3_7h/windows_carrier/links/products/env-std~1release-o3", "/b3_7h/windows_carrier/links/products/env-stdlib~1release-o0", "/b3_7h/windows_carrier/links/products/env-stdlib~1release-o3"]
+artifact_url = "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46597752831/artifacts/15464467122"
+artifact_sha256 = "3545f9cf85530f11389579c5fcf6e51ce265ca2edde8ac324e6b671f5e6d5aaa"
+
+[[modules.evidence]]
+case_id = "env.usedocs.verified"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/registry-candidate.json"
+sha256 = "1a4cbf22cc84be4e37f6c65335df6f74bac58f255b433c72c49b0bb138fc85d7"
+
+[[modules.restrictions]]
+id = "ability_preflight_timing"
+status = "restricted"
+scope = "能力预检时机"
+observation = "源码 VM/.xiaoc 在调用时报 X06-RUNTIME-026，可捕获，未捕获退出 3，先前提交的效果保留。.xar 预检同码退出 2、零用户事件。"
+missing = "统一预检时机、可捕获语义与副作用的裁定及回归"
+owner = "语言与运行入口所有者"
+decision = "以实际入口分区核对。若中枢确认统一为必测，交语言/运行入口所有者并复跑受影响的 B3-4/5/6 行。"
+modules = ["stdlib.time", "stdlib.args", "stdlib.fs", "stdlib.env", "stdlib.log"]
+attempts = ["B3-6 中枢签核含受限交接", "B3-7C 沿用分区、动态绑定与原生跳过记录"]
+evidence_paths = ["docs/DevDocs/assets/20o-b3/entry-20261130-b3-6/README-FIX-A.md", "docs/DevDocs/assets/20o-b3/entry-20261130-b3-6/logs/d/case-evidence.json"]
+replay_command = "cargo +1.96.0 test --locked --manifest-path core/rust/Cargo.toml -p xiao-driver --test 20o_b3_carrier -- carrier_capabilities_and_run_control --exact --nocapture"
+
+[[modules.restrictions]]
+id = "dynamic_indirect_binding"
+status = "restricted"
+scope = "动态间接绑定"
+observation = "历史双路径记录额外位置参数、未知关键字和重复绑定可被接纳，缺必填项报 X06-RUNTIME-001、退出 3。"
+missing = "间接绑定的拒绝规则、阶段与稳定诊断"
+owner = "语言调用绑定所有者"
+decision = "由语言批裁定绑定规则、诊断和拒绝阶段，在新身份复验双导入及可达载体。"
+modules = ["stdlib.time", "stdlib.args", "stdlib.cli", "stdlib.fs", "stdlib.env", "stdlib.log"]
+attempts = ["B3-6 中枢签核含受限交接", "B3-7C 沿用分区、动态绑定与原生跳过记录"]
+evidence_paths = ["docs/DevDocs/assets/20o-b3/entry-20261130-b3-6/README-B.md", "docs/DevDocs/assets/20o-b3/entry-20261130-b3-6/README-D.md"]
+replay_command = "cargo +1.96.0 test --locked --manifest-path core/rust/Cargo.toml -p xiao-driver --test 20o_b3_carrier -- carrier_types_ir_tac --exact --nocapture"
+
+[[modules.restrictions]]
+id = "mixed_concurrency_native_unverified"
+status = "restricted"
+scope = "六模块并发的同源原生对照"
+observation = "B3-6 补证有三平台 VM 的并发值与回放。原生有 LLVM Unsupported 及 native-skipped.json。"
+missing = "相同并发源码在三平台原生 O0/O3 的值、事件与产物验证"
+owner = "语言与 LLVM 原生后端所有者"
+decision = "按实际范围保留不可验证项。若属于必测，交语言/原生后端，在同源候选补齐三平台 O0/O3 逐件证据。"
+modules = ["stdlib.time", "stdlib.args", "stdlib.cli", "stdlib.fs", "stdlib.env", "stdlib.log"]
+attempts = ["B3-6 中枢签核含受限交接", "B3-7C 沿用分区、动态绑定与原生跳过记录"]
+evidence_paths = ["docs/DevDocs/assets/20o-b3/entry-20261130-b3-6/README-E.md", "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"]
+replay_command = "cargo +1.96.0 test --locked --manifest-path core/rust/Cargo.toml -p xiao-driver --test 20o_b3_carrier -- carrier_native_matches_vm --ignored --exact --nocapture"
+
+[[modules]]
+module = "stdlib.log"
+aliases = ["std.log", "stdlib.log"]
+status = "verified"
+registry_status = "verified"
+limit_notes = []
+
+[[modules.exports]]
+name = "write"
+signature = "(str level, str message, str target) -> none"
+effect = "reads_clock_and_writes_stdout"
+intrinsic_id = 63
+intrinsic = "os_log_write"
+
+[modules.versions]
+generator = 28
+archive_index = "1.1"
+runtime_abi = "1.20"
+stdlib_interface = 1
+
+[modules.tutorial_capabilities]
+mask = 34
+names = ["clock", "stdout"]
+default_mask = 127
+page = "docs/UseDocs/library/log.md"
+
+[[modules.capabilities]]
+export = "write"
+mask = 34
+default_mask = 127
+names = ["clock", "stdout"]
+
+[[modules.error_codes]]
+code = "X04-TYPE-002"
+class = "static_type"
+entry = "source_frontend"
+trigger = "直接调用签名不符"
+priority = "执行前"
+case_id = "log.contract"
+catchable = false
+exit_code = 1
+
+[[modules.error_codes]]
+code = "X06-RUNTIME-002"
+class = "TypeError"
+entry = "source_vm/xiaoc"
+trigger = "传入动态错型"
+priority = "类型检查先于授权和参数"
+case_id = "log.contract"
+catchable = true
+exit_code = 3
+
+[[modules.error_codes]]
+code = "X06-RUNTIME-026"
+class = "runtime_capability"
+entry = "source_vm/xiaoc"
+trigger = "写日志缺少 clock 或 stdout，按 clock 后 stdout 检查"
+priority = "类型后、参数和可观察操作前"
+case_id = "log.contract"
+catchable = true
+exit_code = 3
+
+[[modules.error_codes]]
+code = "X06-RUNTIME-026"
+class = "archive_preflight"
+entry = "xar_index"
+trigger = "写日志缺少 clock 或 stdout，按 clock 后 stdout 检查"
+priority = "索引校验，用户代码前且零用户事件"
+case_id = "log.contract"
+catchable = false
+exit_code = 2
+
+[[modules.error_codes]]
+code = "X06-RUNTIME-012"
+class = "ValueError"
+entry = "source_vm/xiaoc"
+trigger = "级别或目标非法，消息含 CR、LF 或 NUL，或宿主时钟失败"
+priority = "参数校验在预算与控制安全点前，宿主失败在实际操作时交付"
+case_id = "log.resources.Windows"
+catchable = true
+exit_code = 3
+
+[[modules.error_codes]]
+code = "X06-RUNTIME-009"
+class = "ArithmeticError"
+entry = "source_vm/xiaoc"
+trigger = "时间或相关转换溢出"
+priority = "定宽换算时检查"
+case_id = "log.resources.Windows"
+catchable = true
+exit_code = 3
+
+[[modules.error_codes]]
+code = "X06-RUNTIME-011"
+class = "ResourceError"
+entry = "source_vm/xiaoc"
+trigger = "受控分配失败"
+priority = "受控分配时检查，未交付结果保持原态"
+case_id = "log.resources.Windows"
+catchable = true
+exit_code = 3
+
+[[modules.error_codes]]
+code = "LOG_LIMIT_EXCEEDED"
+class = "ResourceError"
+entry = "source_vm/xiaoc"
+trigger = "消息字节数、运行交付次数或累计编码字节超限"
+priority = "预算在运行控制与宿主访问之前检查"
+case_id = "log.resources.Windows"
+catchable = true
+exit_code = 3
+
+[[modules.error_codes]]
+code = "LOG_OUTPUT_FAILED"
+class = "ResourceError"
+entry = "source_vm/xiaoc"
+trigger = "运行输出端写入或刷新失败，保留已交付前缀"
+priority = "按操作阶段交付，控制安全点依次检查取消、运行截止和操作期限"
+case_id = "log.resources.Windows"
+catchable = true
+exit_code = 3
+
+[[modules.error_codes]]
+code = "LOG_TIMEOUT"
+class = "ResourceError"
+entry = "source_vm/xiaoc"
+trigger = "10 秒操作期限，保留已交付前缀"
+priority = "按操作阶段交付，控制安全点依次检查取消、运行截止和操作期限"
+case_id = "log.resources.Windows"
+catchable = true
+exit_code = 3
+
+[[modules.error_codes]]
+code = "X05-MODULE-004"
+class = "module_resolution"
+entry = "source_frontend"
+trigger = "缺模块选择导入"
+priority = "执行前"
+case_id = "log.contract"
+catchable = false
+exit_code = 1
+
+[[modules.error_codes]]
+code = "X05-MODULE-005"
+class = "module_resolution"
+entry = "source_frontend"
+trigger = "缺导出或限定成员"
+priority = "执行前"
+case_id = "log.contract"
+catchable = false
+exit_code = 1
+
+[[modules.error_codes]]
+code = "X17-XAR-008"
+class = "archive_preflight"
+entry = "xar_index"
+trigger = "真实归档缺官方模块"
+priority = "用户执行前"
+case_id = "log.contract"
+catchable = false
+exit_code = 2
+
+[[modules.error_codes]]
+code = "X11-PROTOCOL-002"
+class = "protocol"
+entry = "carrier_admission"
+trigger = "请求掩码含未知能力位"
+priority = "载体接纳，用户执行前"
+case_id = "log.contract"
+catchable = false
+exit_code = 2
+
+[[modules.error_codes]]
+code = "X09-DRIVER-001"
+class = "driver_control"
+entry = "run_control"
+trigger = "根运行取消"
+priority = "取消先于运行截止"
+case_id = "log.contract"
+catchable = false
+exit_code = 2
+
+[[modules.error_codes]]
+code = "X09-DRIVER-002"
+class = "driver_control"
+entry = "run_control"
+trigger = "根运行截止"
+priority = "取消后、模块操作期限前"
+case_id = "log.contract"
+catchable = false
+exit_code = 2
+
+[[modules.error_codes]]
+code = "X06-RUNTIME-027"
+class = "task_cancel"
+entry = "wait/join"
+trigger = "独立并发任务取消"
+priority = "任务边界交付，未捕获时退出"
+case_id = "log.contract"
+catchable = true
+exit_code = 3
+
+[[modules.error_codes]]
+code = "X11-PROTOCOL-005"
+class = "protocol"
+entry = "xar_service_cancel"
+trigger = "归档服务 Cancel 帧终局"
+priority = "服务取消终局"
+case_id = "log.contract"
+catchable = false
+exit_code = 2
+
+[[modules.limits]]
+name = "message_max_utf8_bytes"
+max = 4096
+unit = "UTF-8 byte"
+inclusive = true
+scope = "record"
+error_code = "LOG_LIMIT_EXCEEDED"
+
+[[modules.limits]]
+name = "encoded_record_max_bytes"
+max = 4128
+unit = "UTF-8 byte"
+inclusive = true
+scope = "record"
+error_code = "LOG_LIMIT_EXCEEDED"
+
+[[modules.limits]]
+name = "per_run_max_attempts"
+max = 1024
+unit = "count"
+inclusive = true
+scope = "run"
+error_code = "LOG_LIMIT_EXCEEDED"
+
+[[modules.limits]]
+name = "per_run_max_encoded_bytes"
+max = 1048576
+unit = "UTF-8 byte"
+inclusive = true
+scope = "run"
+error_code = "LOG_LIMIT_EXCEEDED"
+
+[[modules.limits]]
+name = "operation_timeout_seconds"
+max = 10
+unit = "s"
+inclusive = false
+scope = "operation_deadline_from_first_runtime_checkpoint"
+error_code = "LOG_TIMEOUT"
+
+[[modules.limits]]
+name = "performance_vm_median"
+max = 10
+unit = "s"
+inclusive = true
+scope = "ordinary_release_vm_five_batch_median"
+
+[[modules.limits]]
+name = "performance_native_median"
+max = 2
+unit = "s"
+inclusive = true
+scope = "ordinary_release_native_per_optimization_five_batch_median"
+
+[[modules.limits]]
+name = "performance_resident_increment"
+max = 67108864
+unit = "byte"
+inclusive = true
+scope = "ordinary_release_maximum_of_five_batches"
+
+[[modules.limits]]
+name = "performance_adjacent_doubling_ratio"
+max = 3
+unit = "ratio"
+inclusive = true
+scope = "ordinary_release_where_applicable"
+
+[[modules.evidence]]
+case_id = "log.contract"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/registry-review.json"
+sha256 = "57ea0c9aa99d6b6e45db51825906d75c4095002c0dcd7f84d40e4ac626424355"
+selector = "/modules/5"
+
+[[modules.evidence]]
+case_id = "log.resources.Windows"
+platform = "Windows"
+target = "x86_64-pc-windows-msvc"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/resources.json"
+sha256 = "4d4bfb55193efda21ef95fdab0893896e9cc7d623d30eab47439f98d9e63ebd9"
+selector = "/platforms/Windows/log/cases"
+
+[[modules.evidence]]
+case_id = "log.tutorial.Windows.vm"
+platform = "Windows"
+target = "x86_64-pc-windows-msvc"
+backend = "vm"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-7a-Windows-46510958596-1.zip"
+archive_member = "b3-7a-46510958596-1/vm/log/stdout.log"
+sha256 = "543d831e515489bfce89b12983e9b8ecad5fff2332e63ff4e174634e67fc5af4"
+run_id = 46510958596
+job_id = 142174103220
+attempt = 1
+index_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+selector = "/platforms/Windows/tutorials/log/vm"
+
+[[modules.evidence]]
+case_id = "log.carrier.Windows.vm"
+platform = "Windows"
+target = "x86_64-pc-windows-msvc"
+backend = "vm"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+sha256 = "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d"
+run_id = 46510958596
+job_id = 142174103220
+attempt = 1
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Windows-46510958596-1.zip"
+selectors = ["/platforms/Windows/carrier_vm/log-std", "/platforms/Windows/carrier_vm/log-stdlib"]
+
+[[modules.evidence]]
+case_id = "log.performance.Windows.vm"
+platform = "Windows"
+target = "x86_64-pc-windows-msvc"
+backend = "vm"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
+sha256 = "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638"
+run_id = 46510958596
+job_id = 142174103220
+attempt = 1
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-5e-log-perf-Windows-46510958596-1.zip"
+selector = "/modules/log/Windows"
+
+[[modules.evidence]]
+case_id = "log.tutorial.Windows.native-o0"
+platform = "Windows"
+target = "x86_64-pc-windows-msvc"
+backend = "native-o0"
+optimization = 0
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-7a-Windows-46510958596-1.zip"
+archive_member = "b3-7a-46510958596-1/native/log/stdout.log"
+sha256 = "8632030d6db8313b3649875a23e63f865133354367f6a8ee7783bdd787548a20"
+run_id = 46510958596
+job_id = 142174103220
+attempt = 1
+index_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+selector = "/platforms/Windows/tutorials/log/native"
+
+[[modules.evidence]]
+case_id = "log.carrier.Windows.native-o0"
+platform = "Windows"
+target = "x86_64-pc-windows-msvc"
+backend = "native-o0"
+optimization = 0
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+archive_member = "Windows/carrier-links.json"
+sha256 = "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d"
+run_id = 46597752831
+job_id = 142471021573
+attempt = 1
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/supplement-originals.zip"
+selectors = ["/b3_7h/windows_carrier/links/products/log-std~1fixed-o0", "/b3_7h/windows_carrier/links/products/log-stdlib~1fixed-o0"]
+artifact_url = "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46597752831/artifacts/15464467122"
+artifact_sha256 = "3545f9cf85530f11389579c5fcf6e51ce265ca2edde8ac324e6b671f5e6d5aaa"
+
+[[modules.evidence]]
+case_id = "log.performance.Windows.native-o0"
+platform = "Windows"
+target = "x86_64-pc-windows-msvc"
+backend = "native-o0"
+optimization = 0
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
+sha256 = "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638"
+run_id = 46510958596
+job_id = 142174103220
+attempt = 1
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-5e-log-perf-Windows-46510958596-1.zip"
+selector = "/modules/log/Windows"
+
+[[modules.evidence]]
+case_id = "log.tutorial.Windows.native-o3"
+platform = "Windows"
+target = "x86_64-pc-windows-msvc"
+backend = "native-o3"
+optimization = 3
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-7a-Windows-46510958596-1.zip"
+archive_member = "b3-7a-46510958596-1/native/log/stdout.log"
+sha256 = "8632030d6db8313b3649875a23e63f865133354367f6a8ee7783bdd787548a20"
+run_id = 46510958596
+job_id = 142174103220
+attempt = 1
+index_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+selector = "/platforms/Windows/tutorials/log/native"
+
+[[modules.evidence]]
+case_id = "log.carrier.Windows.native-o3"
+platform = "Windows"
+target = "x86_64-pc-windows-msvc"
+backend = "native-o3"
+optimization = 3
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+archive_member = "Windows/carrier-links.json"
+sha256 = "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d"
+run_id = 46597752831
+job_id = 142471021573
+attempt = 1
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/supplement-originals.zip"
+selectors = ["/b3_7h/windows_carrier/links/products/log-std~1fixed-o3", "/b3_7h/windows_carrier/links/products/log-stdlib~1fixed-o3"]
+artifact_url = "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46597752831/artifacts/15464467122"
+artifact_sha256 = "3545f9cf85530f11389579c5fcf6e51ce265ca2edde8ac324e6b671f5e6d5aaa"
+
+[[modules.evidence]]
+case_id = "log.performance.Windows.native-o3"
+platform = "Windows"
+target = "x86_64-pc-windows-msvc"
+backend = "native-o3"
+optimization = 3
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
+sha256 = "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638"
+run_id = 46510958596
+job_id = 142174103220
+attempt = 1
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-5e-log-perf-Windows-46510958596-1.zip"
+selector = "/modules/log/Windows"
+
+[[modules.evidence]]
+case_id = "log.resources.Linux"
+platform = "Linux"
+target = "x86_64-unknown-linux-gnu"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/resources.json"
+sha256 = "4d4bfb55193efda21ef95fdab0893896e9cc7d623d30eab47439f98d9e63ebd9"
+selector = "/platforms/Linux/log/cases"
+
+[[modules.evidence]]
+case_id = "log.tutorial.Linux.vm"
+platform = "Linux"
+target = "x86_64-unknown-linux-gnu"
+backend = "vm"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-7a-Linux-46510958596-1.zip"
+archive_member = "b3-7a-46510958596-1/vm/log/stdout.log"
+sha256 = "76311e7aef9faa6dbf30fbf0a3d7399e20e80a5ef326ed7cc46808debcb518a3"
+run_id = 46510958596
+job_id = 142174103010
+attempt = 1
+index_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+selector = "/platforms/Linux/tutorials/log/vm"
+
+[[modules.evidence]]
+case_id = "log.carrier.Linux.vm"
+platform = "Linux"
+target = "x86_64-unknown-linux-gnu"
+backend = "vm"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+sha256 = "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d"
+run_id = 46510958596
+job_id = 142174103010
+attempt = 1
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Linux-46510958596-1.zip"
+selectors = ["/platforms/Linux/carrier_vm/log-stdlib", "/platforms/Linux/carrier_vm/log-std"]
+
+[[modules.evidence]]
+case_id = "log.performance.Linux.vm"
+platform = "Linux"
+target = "x86_64-unknown-linux-gnu"
+backend = "vm"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
+sha256 = "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638"
+run_id = 46510958596
+job_id = 142174103010
+attempt = 1
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-5e-log-perf-Linux-46510958596-1.zip"
+selector = "/modules/log/Linux"
+
+[[modules.evidence]]
+case_id = "log.tutorial.Linux.native-o0"
+platform = "Linux"
+target = "x86_64-unknown-linux-gnu"
+backend = "native-o0"
+optimization = 0
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-7a-Linux-46510958596-1.zip"
+archive_member = "b3-7a-46510958596-1/native/log/stdout.log"
+sha256 = "5fb9c06c22984f3e359a7f1894ad87311c36c98f24a851ba54b8a22ec93992ee"
+run_id = 46510958596
+job_id = 142174103010
+attempt = 1
+index_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+selector = "/platforms/Linux/tutorials/log/native"
+
+[[modules.evidence]]
+case_id = "log.carrier.Linux.native-o0"
+platform = "Linux"
+target = "x86_64-unknown-linux-gnu"
+backend = "native-o0"
+optimization = 0
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+sha256 = "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d"
+run_id = 46510958596
+job_id = 142174103010
+attempt = 1
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Linux-46510958596-1.zip"
+selectors = ["/platforms/Linux/carrier_products/log-stdlib~1fixed-o0", "/platforms/Linux/carrier_products/log-std~1fixed-o0"]
+
+[[modules.evidence]]
+case_id = "log.performance.Linux.native-o0"
+platform = "Linux"
+target = "x86_64-unknown-linux-gnu"
+backend = "native-o0"
+optimization = 0
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
+sha256 = "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638"
+run_id = 46510958596
+job_id = 142174103010
+attempt = 1
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-5e-log-perf-Linux-46510958596-1.zip"
+selector = "/modules/log/Linux"
+
+[[modules.evidence]]
+case_id = "log.tutorial.Linux.native-o3"
+platform = "Linux"
+target = "x86_64-unknown-linux-gnu"
+backend = "native-o3"
+optimization = 3
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-7a-Linux-46510958596-1.zip"
+archive_member = "b3-7a-46510958596-1/native/log/stdout.log"
+sha256 = "5fb9c06c22984f3e359a7f1894ad87311c36c98f24a851ba54b8a22ec93992ee"
+run_id = 46510958596
+job_id = 142174103010
+attempt = 1
+index_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+selector = "/platforms/Linux/tutorials/log/native"
+
+[[modules.evidence]]
+case_id = "log.carrier.Linux.native-o3"
+platform = "Linux"
+target = "x86_64-unknown-linux-gnu"
+backend = "native-o3"
+optimization = 3
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+sha256 = "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d"
+run_id = 46510958596
+job_id = 142174103010
+attempt = 1
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-Linux-46510958596-1.zip"
+selectors = ["/platforms/Linux/carrier_products/log-stdlib~1fixed-o3", "/platforms/Linux/carrier_products/log-std~1fixed-o3"]
+
+[[modules.evidence]]
+case_id = "log.performance.Linux.native-o3"
+platform = "Linux"
+target = "x86_64-unknown-linux-gnu"
+backend = "native-o3"
+optimization = 3
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
+sha256 = "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638"
+run_id = 46510958596
+job_id = 142174103010
+attempt = 1
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-5e-log-perf-Linux-46510958596-1.zip"
+selector = "/modules/log/Linux"
+
+[[modules.evidence]]
+case_id = "log.resources.macOS"
+platform = "macOS"
+target = "aarch64-apple-darwin"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+archive_member = "macOS/resources.json"
+sha256 = "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d"
+run_id = 46597752831
+job_id = 142471021494
+attempt = 1
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/supplement-originals.zip"
+selector = "/b3_7h/macos_resources/required/log"
+artifact_url = "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46597752831/artifacts/15463579272"
+artifact_sha256 = "d9d064733d7e4eb7d72d8f57b4b56ffd45a31f38e90772e8e4941deca0c76b94"
+
+[[modules.evidence]]
+case_id = "log.tutorial.macOS.vm"
+platform = "macOS"
+target = "aarch64-apple-darwin"
+backend = "vm"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-7a-macOS-46510958596-2.zip"
+archive_member = "b3-7a-46510958596-2/vm/log/stdout.log"
+sha256 = "b7bd9fb7094d5e3151f051db6c9a77b54d1a978b712cd417fc3308e63b85cdea"
+run_id = 46510958596
+job_id = 142198034737
+attempt = 2
+index_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+selector = "/platforms/macOS/tutorials/log/vm"
+
+[[modules.evidence]]
+case_id = "log.carrier.macOS.vm"
+platform = "macOS"
+target = "aarch64-apple-darwin"
+backend = "vm"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+sha256 = "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d"
+run_id = 46510958596
+job_id = 142198034737
+attempt = 2
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-macOS-46510958596-2.zip"
+selectors = ["/platforms/macOS/carrier_vm/log-stdlib", "/platforms/macOS/carrier_vm/log-std"]
+
+[[modules.evidence]]
+case_id = "log.performance.macOS.vm"
+platform = "macOS"
+target = "aarch64-apple-darwin"
+backend = "vm"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
+sha256 = "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638"
+run_id = 46510958596
+job_id = 142198034737
+attempt = 2
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-5e-log-perf-macOS-46510958596-2.zip"
+selector = "/modules/log/macOS"
+
+[[modules.evidence]]
+case_id = "log.tutorial.macOS.native-o0"
+platform = "macOS"
+target = "aarch64-apple-darwin"
+backend = "native-o0"
+optimization = 0
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-7a-macOS-46510958596-2.zip"
+archive_member = "b3-7a-46510958596-2/native/log/stdout.log"
+sha256 = "bdfb7aea133ee4ecfb841c6ed2a90d43eff72026431c2756ab96aea4b4cef350"
+run_id = 46510958596
+job_id = 142198034737
+attempt = 2
+index_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+selector = "/platforms/macOS/tutorials/log/native"
+
+[[modules.evidence]]
+case_id = "log.carrier.macOS.native-o0"
+platform = "macOS"
+target = "aarch64-apple-darwin"
+backend = "native-o0"
+optimization = 0
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+sha256 = "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d"
+run_id = 46510958596
+job_id = 142198034737
+attempt = 2
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-macOS-46510958596-2.zip"
+selectors = ["/platforms/macOS/carrier_products/log-stdlib~1fixed-o0", "/platforms/macOS/carrier_products/log-std~1fixed-o0"]
+
+[[modules.evidence]]
+case_id = "log.performance.macOS.native-o0"
+platform = "macOS"
+target = "aarch64-apple-darwin"
+backend = "native-o0"
+optimization = 0
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
+sha256 = "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638"
+run_id = 46510958596
+job_id = 142198034737
+attempt = 2
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-5e-log-perf-macOS-46510958596-2.zip"
+selector = "/modules/log/macOS"
+
+[[modules.evidence]]
+case_id = "log.tutorial.macOS.native-o3"
+platform = "macOS"
+target = "aarch64-apple-darwin"
+backend = "native-o3"
+optimization = 3
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-7a-macOS-46510958596-2.zip"
+archive_member = "b3-7a-46510958596-2/native/log/stdout.log"
+sha256 = "bdfb7aea133ee4ecfb841c6ed2a90d43eff72026431c2756ab96aea4b4cef350"
+run_id = 46510958596
+job_id = 142198034737
+attempt = 2
+index_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+selector = "/platforms/macOS/tutorials/log/native"
+
+[[modules.evidence]]
+case_id = "log.carrier.macOS.native-o3"
+platform = "macOS"
+target = "aarch64-apple-darwin"
+backend = "native-o3"
+optimization = 3
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+sha256 = "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d"
+run_id = 46510958596
+job_id = 142198034737
+attempt = 2
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-6-carrier-native-macOS-46510958596-2.zip"
+selectors = ["/platforms/macOS/carrier_products/log-stdlib~1fixed-o3", "/platforms/macOS/carrier_products/log-std~1fixed-o3"]
+
+[[modules.evidence]]
+case_id = "log.performance.macOS.native-o3"
+platform = "macOS"
+target = "aarch64-apple-darwin"
+backend = "native-o3"
+optimization = 3
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/performance.json"
+sha256 = "eab4509e47e5db5054bf322888bcf12d8ba4e721b53cf56f538d25dccf294638"
+run_id = 46510958596
+job_id = 142198034737
+attempt = 2
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/c/ci/artifacts/b3-5e-log-perf-macOS-46510958596-2.zip"
+selector = "/modules/log/macOS"
+
+[[modules.evidence]]
+case_id = "log.coff.Windows"
+platform = "Windows"
+target = "x86_64-pc-windows-msvc"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"
+archive_member = "Windows/carrier-links.json"
+sha256 = "cad6aa4d1edb0a71b08b02f6466f5466212cd70c3dc60da357c190805095ca9d"
+run_id = 46597752831
+job_id = 142471021573
+attempt = 1
+raw_path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/h/supplement-originals.zip"
+selectors = ["/b3_7h/windows_carrier/links/products/log-std~1fixed-o0", "/b3_7h/windows_carrier/links/products/log-std~1fixed-o3", "/b3_7h/windows_carrier/links/products/log-stdlib~1fixed-o0", "/b3_7h/windows_carrier/links/products/log-stdlib~1fixed-o3"]
+artifact_url = "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46597752831/artifacts/15464467122"
+artifact_sha256 = "3545f9cf85530f11389579c5fcf6e51ce265ca2edde8ac324e6b671f5e6d5aaa"
+
+[[modules.evidence]]
+case_id = "log.usedocs.verified"
+status = "passed"
+path = "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/logs/i/registry-candidate.json"
+sha256 = "1a4cbf22cc84be4e37f6c65335df6f74bac58f255b433c72c49b0bb138fc85d7"
+
+[[modules.restrictions]]
+id = "ability_preflight_timing"
+status = "restricted"
+scope = "能力预检时机"
+observation = "源码 VM/.xiaoc 在调用时报 X06-RUNTIME-026，可捕获，未捕获退出 3，先前提交的效果保留。.xar 预检同码退出 2、零用户事件。"
+missing = "统一预检时机、可捕获语义与副作用的裁定及回归"
+owner = "语言与运行入口所有者"
+decision = "以实际入口分区核对。若中枢确认统一为必测，交语言/运行入口所有者并复跑受影响的 B3-4/5/6 行。"
+modules = ["stdlib.time", "stdlib.args", "stdlib.fs", "stdlib.env", "stdlib.log"]
+attempts = ["B3-6 中枢签核含受限交接", "B3-7C 沿用分区、动态绑定与原生跳过记录"]
+evidence_paths = ["docs/DevDocs/assets/20o-b3/entry-20261130-b3-6/README-FIX-A.md", "docs/DevDocs/assets/20o-b3/entry-20261130-b3-6/logs/d/case-evidence.json"]
+replay_command = "cargo +1.96.0 test --locked --manifest-path core/rust/Cargo.toml -p xiao-driver --test 20o_b3_carrier -- carrier_capabilities_and_run_control --exact --nocapture"
+
+[[modules.restrictions]]
+id = "dynamic_indirect_binding"
+status = "restricted"
+scope = "动态间接绑定"
+observation = "历史双路径记录额外位置参数、未知关键字和重复绑定可被接纳，缺必填项报 X06-RUNTIME-001、退出 3。"
+missing = "间接绑定的拒绝规则、阶段与稳定诊断"
+owner = "语言调用绑定所有者"
+decision = "由语言批裁定绑定规则、诊断和拒绝阶段，在新身份复验双导入及可达载体。"
+modules = ["stdlib.time", "stdlib.args", "stdlib.cli", "stdlib.fs", "stdlib.env", "stdlib.log"]
+attempts = ["B3-6 中枢签核含受限交接", "B3-7C 沿用分区、动态绑定与原生跳过记录"]
+evidence_paths = ["docs/DevDocs/assets/20o-b3/entry-20261130-b3-6/README-B.md", "docs/DevDocs/assets/20o-b3/entry-20261130-b3-6/README-D.md"]
+replay_command = "cargo +1.96.0 test --locked --manifest-path core/rust/Cargo.toml -p xiao-driver --test 20o_b3_carrier -- carrier_types_ir_tac --exact --nocapture"
+
+[[modules.restrictions]]
+id = "mixed_concurrency_native_unverified"
+status = "restricted"
+scope = "六模块并发的同源原生对照"
+observation = "B3-6 补证有三平台 VM 的并发值与回放。原生有 LLVM Unsupported 及 native-skipped.json。"
+missing = "相同并发源码在三平台原生 O0/O3 的值、事件与产物验证"
+owner = "语言与 LLVM 原生后端所有者"
+decision = "按实际范围保留不可验证项。若属于必测，交语言/原生后端，在同源候选补齐三平台 O0/O3 逐件证据。"
+modules = ["stdlib.time", "stdlib.args", "stdlib.cli", "stdlib.fs", "stdlib.env", "stdlib.log"]
+attempts = ["B3-6 中枢签核含受限交接", "B3-7C 沿用分区、动态绑定与原生跳过记录"]
+evidence_paths = ["docs/DevDocs/assets/20o-b3/entry-20261130-b3-6/README-E.md", "docs/DevDocs/assets/20o-b3/entry-20261201-b3-7/platforms.json"]
+replay_command = "cargo +1.96.0 test --locked --manifest-path core/rust/Cargo.toml -p xiao-driver --test 20o_b3_carrier -- carrier_native_matches_vm --ignored --exact --nocapture"

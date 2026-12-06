@@ -18,6 +18,7 @@ slot.rs             槽收集、表字段初始化、作用域边界和槽读写
 release.rs          临时值释放、所有权释放计划和退出边
 control.rs          顶层语句、条件、if/elif/else、while、break/continue
 expression.rs       表达式、字面量、字符串和表字段读写
+imports.rs          从入口导入出发的模块闭包、标准库别名归一和导入环去重
 container.rs        数组/元组、字典、集合、表构造和表描述符
 methods.rs          表方法与字段回调、参数绑定、弱只读 receiver 和失败清理
 ```
@@ -25,7 +26,7 @@ methods.rs          表方法与字段回调、参数绑定、弱只读 receiver
 ## 依赖边界
 
 `dynamic.rs` 是稳定门面，保存 `DynamicGenerator` 的状态和生成顺序；各职责模块通过
-`impl DynamicGenerator` 扩展实现，不能把实现重新塞回门面。`predicate.rs` 和 `text.rs`
+`impl DynamicGenerator` 扩展实现，不能把实现重新塞回门面。`imports.rs`、`predicate.rs` 和 `text.rs`
 保持无状态，容器/表达式模块只能消费它们的纯辅助；其他子模块可以访问门面提供的内部
 状态、常量和发射原语，但不得互相形成控制流、表达式、容器、释放或 ABI 的反向依赖。
 
@@ -35,6 +36,10 @@ methods.rs          表方法与字段回调、参数绑定、弱只读 receiver
 
 模块导入可以消费 `xiao-standard-library` 的纯身份元数据以统一 std 别名；不依赖
 驱动器或 VM，也不执行 Runtime 来解析模块身份。
+
+标准库函数只为入口导入可达的文件模块建立绑定。`imports.rs` 从 `program.body`
+收集边，再逐个展开可达模块体；完整模块索引只供查找，不能把不可达模块的导入混入闭包。
+函数、表和控制流中的语法导入保守保留，不做运行时分支裁剪；访问集合使导入环有限终止。
 
 ## 验收
 
@@ -61,3 +66,12 @@ Xiao 字符串返回。读取不使用 take/snapshot/clear，普通异常路由�
 
 B1-IMP 的既有 std 别名前置修复将 `control.rs` 的模块初始化及选取函数查找统一到
 `stdlib.` 规范身份；版本 16 隔离更新后的原生降低指纹，Runtime ABI 仍为 1.18。
+
+版本 17 的固定参数命名调用经共享 `arguments.rs` 生成绑定排列；`expression.rs`
+仍按源码顺序求值、保存和释放实参槽，只在实际 call 中按形参顺序传递这些槽。
+
+版本 18 修正精确下标路径中负数字面量的重复反转，与字节码仅应用一次符号的规则一致。
+字符串的常量时间字符读取由 Runtime 私有不可变索引提供，ABI 保持 1.18。
+
+版本 19 对所有选择导入应用模块绑定，包含未改名导入；缺少实际函数体时明确拒绝。
+同名定义按真实节点分别发射，模块函数的内部名称在自己的模块中解析。

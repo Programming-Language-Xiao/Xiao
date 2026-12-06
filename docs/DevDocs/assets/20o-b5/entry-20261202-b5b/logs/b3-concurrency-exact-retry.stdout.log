@@ -1,0 +1,16 @@
+
+running 1 test
+B3-6E 任务目录 C:\Users\xiaoc\AppData\Local\Temp\xiao-b3-6e-16432-1796225281069396400
+B3-6E std/first: spawn/join submit/wait shared_clock=true isolated_inputs=true log_deliveries=1024 quota=LOG_LIMIT_EXCEEDED
+B3-6E std/second: spawn/join submit/wait shared_clock=true isolated_inputs=true log_deliveries=1024 quota=LOG_LIMIT_EXCEEDED
+B3-6E std: container_arguments=12 code=X03-TYPE-030 container_results=12 code=X06-RUNTIME-029 shared_mut_payloads=6
+B3-6E std: queued_body_runs=0 cancel=X06-RUNTIME-027 copies_released_in_order=[33, 29, 25]
+test carrier_concurrency_value_boundaries ... FAILED
+
+failures:
+
+failures:
+    carrier_concurrency_value_boundaries
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 6 filtered out; finished in 51.87s
+

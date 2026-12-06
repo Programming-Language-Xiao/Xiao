@@ -1,0 +1,27 @@
+argv=["py", "-3.12", "D:\\project\\Xiao\\Xiao\\docs\\DevDocs\\assets\\20o-b7\\entry-20261204-b7-7a\\probes\\tls.py", "local", "--client", "D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay\\win-build\\release\\deps\\xiao_runtime-cd88bc0c4d3b86c6.exe", "--openssl", "D:\\project\\Xiao\\Xiao\\target\\b7-7a\\openssl-build\\openssl-4.0.4\\apps\\openssl.exe", "--output-dir", "D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay\\loopback"]
+
+OpenSSL 4.0.4 1 Dec 2026 (Library: OpenSSL 4.0.4 1 Dec 2026)
+built on: Fri Dec  4 08:14:49 2026 UTC
+platform: mingw64
+options:  bn(64,64)
+compiler: gcc -fno-builtin-printf -fno-builtin-fprintf -fno-builtin-sprintf -fno-builtin-snprintf -m64 -Wall -O3 -DL_ENDIAN -DOPENSSL_PIC -DUNICODE -D_UNICODE -DWIN32_LEAN_AND_MEAN -D_MT -DNDEBUG
+OPENSSLDIR: "D:/msys64/usr/local/ssl"
+MODULESDIR: "D:/msys64/usr/local/lib64/ossl-modules"
+Seeding source: os-specific
+CPUINFO: OPENSSL_ia32cap=0xfed8320b078bffff:0x00405fc6f1bf97a9:0x0000003000000110:0x0000000000000000:0x0000000000000000
+
+CONNECTION ESTABLISHED
+Protocol version: TLSv1.3
+Ciphersuite: TLS_AES_128_GCM_SHA256
+CONNECTION CLOSED
+
+
+running 1 test
+protocol=TLS1.3 alpn=xiao-test/1.0 phase=closed echo_bytes=6 feed_count=6
+fixed_utc_ms=1796428800000 test_roots=1 client_ns=1165900 feed_max_ns=489600 socket_read_max_ns=1421400
+test tls::tests::b7_7a_openssl_interop ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 426 filtered out; finished in 0.01s
+
+client_stderr_bytes=0
+client_exit=0 server_exit=0 probe_exit=0

@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "stage": "B7-0",
+  "recorded_on": "2026-12-04",
+  "signer": "调度中枢（Claude 会话）",
+  "freeze_sha256": "71c234c27dfe2fab356c4d63cbea85cb1e693d05f1f41e15a831e4ee66b4d276",
+  "contract_sha256": "39bc8cbea1d6add72fc44c62686af37ec3898c253241db43214cac9f1862faee",
+  "decisions": {
+    "threat_model": "接受",
+    "algorithms": {
+      "hash": [
+        "sha256",
+        "sha384",
+        "sha512"
+      ],
+      "hmac": "完整标签 + 长度先校验后常量时间比较",
+      "csprng": "系统熵源，不透明 Secret，无 seed/导出/回退",
+      "aead": "ChaCha20-Poly1305，自动计数与调用方递增两种 nonce 模式",
+      "tls": "rustls TLS 1.3 客户端，抽象字节传输，不打开 socket"
+    },
+    "capability": "接受位 8（crypto，掩码 0x100）提案；公开接线前须完成 20D 契约修订与兼容矩阵",
+    "carrier": "接受 ABI 1.24 / 生成器 32 / 归档索引 1.1；类型标签 C ABI 24-26、TAC 25-27，intrinsic 138-159，ID 100 墓碑",
+    "dependencies": "选 ring 0.17.14 + rustls 0.23.48 + Mozilla 根快照；排除 vendored OpenSSL 3.6.3（CVE-2026-84782）；RustCrypto 仅作对照",
+    "exclusions": "OpenSSL 对照淘汰；TLS 服务端/1.2/客户端证书/证书固定/完整 IDNA/密钥导入导出等按延期清单",
+    "review": "独立审阅者须为实现者以外；未签收前不得发布或升级 registry",
+    "tutorials": "五份 planned 草案与向量接受"
+  },
+  "next": [
+    "B7-1 hash（纯 CPU，不依赖 crypto 能力位）",
+    "20D 能力契约修订（B7-CSPRNG/AEAD/TLS 公开接线前）"
+  ]
+}

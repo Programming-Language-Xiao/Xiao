@@ -1,0 +1,1174 @@
+{
+  "release_build": {
+    "name": "runtime-release",
+    "utc": "2026-12-04T06:16:24.712965+00:00",
+    "command": [
+      "cargo",
+      "+1.96.0",
+      "build",
+      "--release",
+      "--offline",
+      "--locked",
+      "--manifest-path",
+      "core/rust/Cargo.toml",
+      "-p",
+      "xiao-runtime",
+      "--message-format=json-render-diagnostics"
+    ],
+    "exit": 0,
+    "counts_passed_failed_ignored": null,
+    "stdout": "exact-runtime-release.stdout.log",
+    "stderr": "exact-runtime-release.stderr.log"
+  },
+  "target": "x86_64-pc-windows-msvc",
+  "tests": [
+    {
+      "name": "release-hash",
+      "utc": "2026-12-04T06:18:22.359499+00:00",
+      "command": [
+        "cargo",
+        "+1.96.0",
+        "test",
+        "--release",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-p",
+        "xiao-runtime",
+        "--lib",
+        "hash::tests::frozen_contract",
+        "--",
+        "--exact"
+      ],
+      "exit": 0,
+      "counts_passed_failed_ignored": [
+        1,
+        0,
+        0
+      ],
+      "stdout": "exact-release-hash.stdout.log",
+      "stderr": "exact-release-hash.stderr.log"
+    },
+    {
+      "name": "dev-hash",
+      "utc": "2026-12-04T06:20:04.895542+00:00",
+      "command": [
+        "cargo",
+        "+1.96.0",
+        "test",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-p",
+        "xiao-runtime",
+        "--lib",
+        "hash::tests::frozen_contract",
+        "--",
+        "--exact"
+      ],
+      "exit": 0,
+      "counts_passed_failed_ignored": [
+        1,
+        0,
+        0
+      ],
+      "stdout": "exact-dev-hash.stdout.log",
+      "stderr": "exact-dev-hash.stderr.log"
+    },
+    {
+      "name": "release-hmac",
+      "utc": "2026-12-04T06:20:51.988045+00:00",
+      "command": [
+        "cargo",
+        "+1.96.0",
+        "test",
+        "--release",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-p",
+        "xiao-runtime",
+        "--lib",
+        "hmac::tests::frozen_contract",
+        "--",
+        "--exact"
+      ],
+      "exit": 0,
+      "counts_passed_failed_ignored": [
+        1,
+        0,
+        0
+      ],
+      "stdout": "exact-release-hmac.stdout.log",
+      "stderr": "exact-release-hmac.stderr.log"
+    },
+    {
+      "name": "dev-hmac",
+      "utc": "2026-12-04T06:20:52.636733+00:00",
+      "command": [
+        "cargo",
+        "+1.96.0",
+        "test",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-p",
+        "xiao-runtime",
+        "--lib",
+        "hmac::tests::frozen_contract",
+        "--",
+        "--exact"
+      ],
+      "exit": 0,
+      "counts_passed_failed_ignored": [
+        1,
+        0,
+        0
+      ],
+      "stdout": "exact-dev-hmac.stdout.log",
+      "stderr": "exact-dev-hmac.stderr.log"
+    },
+    {
+      "name": "release-csprng",
+      "utc": "2026-12-04T06:20:53.163352+00:00",
+      "command": [
+        "cargo",
+        "+1.96.0",
+        "test",
+        "--release",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-p",
+        "xiao-runtime",
+        "--lib",
+        "csprng::tests::frozen_contract",
+        "--",
+        "--exact"
+      ],
+      "exit": 0,
+      "counts_passed_failed_ignored": [
+        1,
+        0,
+        0
+      ],
+      "stdout": "exact-release-csprng.stdout.log",
+      "stderr": "exact-release-csprng.stderr.log"
+    },
+    {
+      "name": "dev-csprng",
+      "utc": "2026-12-04T06:20:53.716973+00:00",
+      "command": [
+        "cargo",
+        "+1.96.0",
+        "test",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-p",
+        "xiao-runtime",
+        "--lib",
+        "csprng::tests::frozen_contract",
+        "--",
+        "--exact"
+      ],
+      "exit": 0,
+      "counts_passed_failed_ignored": [
+        1,
+        0,
+        0
+      ],
+      "stdout": "exact-dev-csprng.stdout.log",
+      "stderr": "exact-dev-csprng.stderr.log"
+    },
+    {
+      "name": "release-aead",
+      "utc": "2026-12-04T06:20:54.186197+00:00",
+      "command": [
+        "cargo",
+        "+1.96.0",
+        "test",
+        "--release",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-p",
+        "xiao-runtime",
+        "--lib",
+        "aead::tests::frozen_contract",
+        "--",
+        "--exact"
+      ],
+      "exit": 0,
+      "counts_passed_failed_ignored": [
+        1,
+        0,
+        0
+      ],
+      "stdout": "exact-release-aead.stdout.log",
+      "stderr": "exact-release-aead.stderr.log"
+    },
+    {
+      "name": "dev-aead",
+      "utc": "2026-12-04T06:20:54.755910+00:00",
+      "command": [
+        "cargo",
+        "+1.96.0",
+        "test",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-p",
+        "xiao-runtime",
+        "--lib",
+        "aead::tests::frozen_contract",
+        "--",
+        "--exact"
+      ],
+      "exit": 0,
+      "counts_passed_failed_ignored": [
+        1,
+        0,
+        0
+      ],
+      "stdout": "exact-dev-aead.stdout.log",
+      "stderr": "exact-dev-aead.stderr.log"
+    },
+    {
+      "name": "release-tls",
+      "utc": "2026-12-04T06:20:55.246690+00:00",
+      "command": [
+        "cargo",
+        "+1.96.0",
+        "test",
+        "--release",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-p",
+        "xiao-runtime",
+        "--lib",
+        "tls::tests::frozen_contract",
+        "--",
+        "--exact"
+      ],
+      "exit": 0,
+      "counts_passed_failed_ignored": [
+        1,
+        0,
+        0
+      ],
+      "stdout": "exact-release-tls.stdout.log",
+      "stderr": "exact-release-tls.stderr.log"
+    },
+    {
+      "name": "dev-tls",
+      "utc": "2026-12-04T06:20:55.819017+00:00",
+      "command": [
+        "cargo",
+        "+1.96.0",
+        "test",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-p",
+        "xiao-runtime",
+        "--lib",
+        "tls::tests::frozen_contract",
+        "--",
+        "--exact"
+      ],
+      "exit": 0,
+      "counts_passed_failed_ignored": [
+        1,
+        0,
+        0
+      ],
+      "stdout": "exact-dev-tls.stdout.log",
+      "stderr": "exact-dev-tls.stderr.log"
+    },
+    {
+      "name": "release-request_owner_and_generation",
+      "utc": "2026-12-04T06:20:56.447726+00:00",
+      "command": [
+        "cargo",
+        "+1.96.0",
+        "test",
+        "--release",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-p",
+        "xiao-runtime",
+        "--lib",
+        "crypto_vm::tests::b7_request_owner_and_generation",
+        "--",
+        "--exact"
+      ],
+      "exit": 0,
+      "counts_passed_failed_ignored": [
+        0,
+        0,
+        0
+      ],
+      "stdout": "exact-release-request_owner_and_generation.stdout.log",
+      "stderr": "exact-release-request_owner_and_generation.stderr.log"
+    },
+    {
+      "name": "release-request_limits_and_cancellation",
+      "utc": "2026-12-04T06:20:56.982776+00:00",
+      "command": [
+        "cargo",
+        "+1.96.0",
+        "test",
+        "--release",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-p",
+        "xiao-runtime",
+        "--lib",
+        "crypto_vm::tests::b7_request_limits_and_cancellation",
+        "--",
+        "--exact"
+      ],
+      "exit": 0,
+      "counts_passed_failed_ignored": [
+        0,
+        0,
+        0
+      ],
+      "stdout": "exact-release-request_limits_and_cancellation.stdout.log",
+      "stderr": "exact-release-request_limits_and_cancellation.stderr.log"
+    },
+    {
+      "name": "release-output_allocation_can_retry",
+      "utc": "2026-12-04T06:20:57.522459+00:00",
+      "command": [
+        "cargo",
+        "+1.96.0",
+        "test",
+        "--release",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-p",
+        "xiao-runtime",
+        "--lib",
+        "crypto_vm::tests::b7_output_allocation_can_retry",
+        "--",
+        "--exact"
+      ],
+      "exit": 0,
+      "counts_passed_failed_ignored": [
+        0,
+        0,
+        0
+      ],
+      "stdout": "exact-release-output_allocation_can_retry.stdout.log",
+      "stderr": "exact-release-output_allocation_can_retry.stderr.log"
+    },
+    {
+      "name": "release-capability_precedes_checkpoint",
+      "utc": "2026-12-04T06:20:58.068095+00:00",
+      "command": [
+        "cargo",
+        "+1.96.0",
+        "test",
+        "--release",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-p",
+        "xiao-runtime",
+        "--lib",
+        "crypto_vm::tests::b7_capability_precedes_checkpoint",
+        "--",
+        "--exact"
+      ],
+      "exit": 0,
+      "counts_passed_failed_ignored": [
+        0,
+        0,
+        0
+      ],
+      "stdout": "exact-release-capability_precedes_checkpoint.stdout.log",
+      "stderr": "exact-release-capability_precedes_checkpoint.stderr.log"
+    },
+    {
+      "name": "release-abi_owned_borrowed_and_boundaries",
+      "utc": "2026-12-04T06:20:58.639318+00:00",
+      "command": [
+        "cargo",
+        "+1.96.0",
+        "test",
+        "--release",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-p",
+        "xiao-runtime",
+        "--lib",
+        "abi_crypto::tests::b7b_abi_owned_borrowed_and_boundaries",
+        "--",
+        "--exact"
+      ],
+      "exit": 0,
+      "counts_passed_failed_ignored": [
+        0,
+        0,
+        0
+      ],
+      "stdout": "exact-release-abi_owned_borrowed_and_boundaries.stdout.log",
+      "stderr": "exact-release-abi_owned_borrowed_and_boundaries.stderr.log"
+    },
+    {
+      "name": "release-abi_output_allocation_can_retry",
+      "utc": "2026-12-04T06:20:59.204435+00:00",
+      "command": [
+        "cargo",
+        "+1.96.0",
+        "test",
+        "--release",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-p",
+        "xiao-runtime",
+        "--lib",
+        "abi_crypto::tests::b7b_abi_output_allocation_can_retry",
+        "--",
+        "--exact"
+      ],
+      "exit": 0,
+      "counts_passed_failed_ignored": [
+        0,
+        0,
+        0
+      ],
+      "stdout": "exact-release-abi_output_allocation_can_retry.stdout.log",
+      "stderr": "exact-release-abi_output_allocation_can_retry.stderr.log"
+    },
+    {
+      "name": "release-abi_tls_queue_and_deadline",
+      "utc": "2026-12-04T06:20:59.766271+00:00",
+      "command": [
+        "cargo",
+        "+1.96.0",
+        "test",
+        "--release",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-p",
+        "xiao-runtime",
+        "--lib",
+        "abi_crypto::tests::b7b_abi_tls_queue_and_deadline",
+        "--",
+        "--exact"
+      ],
+      "exit": 0,
+      "counts_passed_failed_ignored": [
+        0,
+        0,
+        0
+      ],
+      "stdout": "exact-release-abi_tls_queue_and_deadline.stdout.log",
+      "stderr": "exact-release-abi_tls_queue_and_deadline.stderr.log"
+    },
+    {
+      "name": "release-vm_hash_tutorial_vm",
+      "utc": "2026-12-04T06:21:00.318030+00:00",
+      "command": [
+        "cargo",
+        "+1.96.0",
+        "test",
+        "--release",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-p",
+        "xiao-driver",
+        "--test",
+        "20o_b7_vm",
+        "b7_hash_tutorial_vm",
+        "--",
+        "--exact"
+      ],
+      "exit": 0,
+      "counts_passed_failed_ignored": [
+        1,
+        0,
+        0
+      ],
+      "stdout": "exact-release-vm_hash_tutorial_vm.stdout.log",
+      "stderr": "exact-release-vm_hash_tutorial_vm.stderr.log"
+    },
+    {
+      "name": "release-vm_hmac_tutorial_vm",
+      "utc": "2026-12-04T06:25:24.706173+00:00",
+      "command": [
+        "cargo",
+        "+1.96.0",
+        "test",
+        "--release",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-p",
+        "xiao-driver",
+        "--test",
+        "20o_b7_vm",
+        "b7_hmac_tutorial_vm",
+        "--",
+        "--exact"
+      ],
+      "exit": 0,
+      "counts_passed_failed_ignored": [
+        1,
+        0,
+        0
+      ],
+      "stdout": "exact-release-vm_hmac_tutorial_vm.stdout.log",
+      "stderr": "exact-release-vm_hmac_tutorial_vm.stderr.log"
+    },
+    {
+      "name": "release-vm_csprng_tutorial_vm",
+      "utc": "2026-12-04T06:25:26.312491+00:00",
+      "command": [
+        "cargo",
+        "+1.96.0",
+        "test",
+        "--release",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-p",
+        "xiao-driver",
+        "--test",
+        "20o_b7_vm",
+        "b7_csprng_tutorial_vm",
+        "--",
+        "--exact"
+      ],
+      "exit": 0,
+      "counts_passed_failed_ignored": [
+        1,
+        0,
+        0
+      ],
+      "stdout": "exact-release-vm_csprng_tutorial_vm.stdout.log",
+      "stderr": "exact-release-vm_csprng_tutorial_vm.stderr.log"
+    },
+    {
+      "name": "release-vm_aead_tutorial_vm",
+      "utc": "2026-12-04T06:25:27.642354+00:00",
+      "command": [
+        "cargo",
+        "+1.96.0",
+        "test",
+        "--release",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-p",
+        "xiao-driver",
+        "--test",
+        "20o_b7_vm",
+        "b7_aead_tutorial_vm",
+        "--",
+        "--exact"
+      ],
+      "exit": 0,
+      "counts_passed_failed_ignored": [
+        1,
+        0,
+        0
+      ],
+      "stdout": "exact-release-vm_aead_tutorial_vm.stdout.log",
+      "stderr": "exact-release-vm_aead_tutorial_vm.stderr.log"
+    },
+    {
+      "name": "release-vm_tls_tutorial_vm",
+      "utc": "2026-12-04T06:25:29.000809+00:00",
+      "command": [
+        "cargo",
+        "+1.96.0",
+        "test",
+        "--release",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-p",
+        "xiao-driver",
+        "--test",
+        "20o_b7_vm",
+        "b7_tls_tutorial_vm",
+        "--",
+        "--exact"
+      ],
+      "exit": 0,
+      "counts_passed_failed_ignored": [
+        1,
+        0,
+        0
+      ],
+      "stdout": "exact-release-vm_tls_tutorial_vm.stdout.log",
+      "stderr": "exact-release-vm_tls_tutorial_vm.stderr.log"
+    },
+    {
+      "name": "release-vm_types_ir_tac",
+      "utc": "2026-12-04T06:25:30.332903+00:00",
+      "command": [
+        "cargo",
+        "+1.96.0",
+        "test",
+        "--release",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-p",
+        "xiao-driver",
+        "--test",
+        "20o_b7_vm",
+        "b7_types_ir_tac",
+        "--",
+        "--exact"
+      ],
+      "exit": 0,
+      "counts_passed_failed_ignored": [
+        1,
+        0,
+        0
+      ],
+      "stdout": "exact-release-vm_types_ir_tac.stdout.log",
+      "stderr": "exact-release-vm_types_ir_tac.stderr.log"
+    },
+    {
+      "name": "release-vm_driver_capabilities",
+      "utc": "2026-12-04T06:25:31.235109+00:00",
+      "command": [
+        "cargo",
+        "+1.96.0",
+        "test",
+        "--release",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-p",
+        "xiao-driver",
+        "--test",
+        "20o_b7_vm",
+        "b7_driver_capabilities",
+        "--",
+        "--exact"
+      ],
+      "exit": 0,
+      "counts_passed_failed_ignored": [
+        1,
+        0,
+        0
+      ],
+      "stdout": "exact-release-vm_driver_capabilities.stdout.log",
+      "stderr": "exact-release-vm_driver_capabilities.stderr.log"
+    },
+    {
+      "name": "release-vm_handle_type_boundaries",
+      "utc": "2026-12-04T06:25:34.117584+00:00",
+      "command": [
+        "cargo",
+        "+1.96.0",
+        "test",
+        "--release",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-p",
+        "xiao-driver",
+        "--test",
+        "20o_b7_vm",
+        "b7_handle_type_boundaries",
+        "--",
+        "--exact"
+      ],
+      "exit": 0,
+      "counts_passed_failed_ignored": [
+        1,
+        0,
+        0
+      ],
+      "stdout": "exact-release-vm_handle_type_boundaries.stdout.log",
+      "stderr": "exact-release-vm_handle_type_boundaries.stderr.log"
+    },
+    {
+      "name": "release-vm_handle_lifecycle_vm",
+      "utc": "2026-12-04T06:25:35.318411+00:00",
+      "command": [
+        "cargo",
+        "+1.96.0",
+        "test",
+        "--release",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-p",
+        "xiao-driver",
+        "--test",
+        "20o_b7_vm",
+        "b7_handle_lifecycle_vm",
+        "--",
+        "--exact"
+      ],
+      "exit": 0,
+      "counts_passed_failed_ignored": [
+        1,
+        0,
+        0
+      ],
+      "stdout": "exact-release-vm_handle_lifecycle_vm.stdout.log",
+      "stderr": "exact-release-vm_handle_lifecycle_vm.stderr.log"
+    },
+    {
+      "name": "release-vm_dual_imports_and_isolation",
+      "utc": "2026-12-04T06:25:36.372569+00:00",
+      "command": [
+        "cargo",
+        "+1.96.0",
+        "test",
+        "--release",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-p",
+        "xiao-driver",
+        "--test",
+        "20o_b7_vm",
+        "b7_dual_imports_and_isolation",
+        "--",
+        "--exact"
+      ],
+      "exit": 0,
+      "counts_passed_failed_ignored": [
+        1,
+        0,
+        0
+      ],
+      "stdout": "exact-release-vm_dual_imports_and_isolation.stdout.log",
+      "stderr": "exact-release-vm_dual_imports_and_isolation.stderr.log"
+    },
+    {
+      "name": "release-archive_required_capabilities",
+      "utc": "2026-12-04T06:25:52.333312+00:00",
+      "command": [
+        "cargo",
+        "+1.96.0",
+        "test",
+        "--release",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-p",
+        "xiao-driver",
+        "--test",
+        "20o_b7_carrier",
+        "b7b_archive_required_capabilities",
+        "--",
+        "--exact"
+      ],
+      "exit": 0,
+      "counts_passed_failed_ignored": [
+        1,
+        0,
+        0
+      ],
+      "stdout": "exact-release-archive_required_capabilities.stdout.log",
+      "stderr": "exact-release-archive_required_capabilities.stderr.log"
+    },
+    {
+      "name": "release-types_ir_tac_native",
+      "utc": "2026-12-04T06:26:17.338392+00:00",
+      "command": [
+        "cargo",
+        "+1.96.0",
+        "test",
+        "--release",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-p",
+        "xiao-driver",
+        "--test",
+        "20o_b7_carrier",
+        "b7b_types_ir_tac_native",
+        "--",
+        "--exact"
+      ],
+      "exit": 0,
+      "counts_passed_failed_ignored": [
+        1,
+        0,
+        0
+      ],
+      "stdout": "exact-release-types_ir_tac_native.stdout.log",
+      "stderr": "exact-release-types_ir_tac_native.stderr.log"
+    },
+    {
+      "name": "release-native_product_preflight_and_metadata",
+      "utc": "2026-12-04T06:26:18.115773+00:00",
+      "command": [
+        "cargo",
+        "+1.96.0",
+        "test",
+        "--release",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-p",
+        "xiao-driver",
+        "--test",
+        "20o_b7_carrier",
+        "b7b_native_product_preflight_and_metadata",
+        "--",
+        "--exact",
+        "--ignored"
+      ],
+      "exit": 0,
+      "counts_passed_failed_ignored": [
+        1,
+        0,
+        0
+      ],
+      "stdout": "exact-release-native_product_preflight_and_metadata.stdout.log",
+      "stderr": "exact-release-native_product_preflight_and_metadata.stderr.log"
+    },
+    {
+      "name": "release-b7b_hash_tutorial_vm",
+      "utc": "2026-12-04T06:26:21.413178+00:00",
+      "command": [
+        "cargo",
+        "+1.96.0",
+        "test",
+        "--release",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-p",
+        "xiao-driver",
+        "--test",
+        "20o_b7_tutorial",
+        "b7b_hash_tutorial_vm",
+        "--",
+        "--exact"
+      ],
+      "exit": 0,
+      "counts_passed_failed_ignored": [
+        1,
+        0,
+        0
+      ],
+      "stdout": "exact-release-b7b_hash_tutorial_vm.stdout.log",
+      "stderr": "exact-release-b7b_hash_tutorial_vm.stderr.log"
+    },
+    {
+      "name": "release-b7b_hash_tutorial_native",
+      "utc": "2026-12-04T06:26:27.623932+00:00",
+      "command": [
+        "cargo",
+        "+1.96.0",
+        "test",
+        "--release",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-p",
+        "xiao-driver",
+        "--test",
+        "20o_b7_tutorial",
+        "b7b_hash_tutorial_native",
+        "--",
+        "--exact",
+        "--ignored"
+      ],
+      "exit": 0,
+      "counts_passed_failed_ignored": [
+        1,
+        0,
+        0
+      ],
+      "stdout": "exact-release-b7b_hash_tutorial_native.stdout.log",
+      "stderr": "exact-release-b7b_hash_tutorial_native.stderr.log"
+    },
+    {
+      "name": "release-b7b_hmac_tutorial_vm",
+      "utc": "2026-12-04T06:26:34.286239+00:00",
+      "command": [
+        "cargo",
+        "+1.96.0",
+        "test",
+        "--release",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-p",
+        "xiao-driver",
+        "--test",
+        "20o_b7_tutorial",
+        "b7b_hmac_tutorial_vm",
+        "--",
+        "--exact"
+      ],
+      "exit": 101,
+      "counts_passed_failed_ignored": [
+        0,
+        1,
+        0
+      ],
+      "stdout": "exact-release-b7b_hmac_tutorial_vm.stdout.log",
+      "stderr": "exact-release-b7b_hmac_tutorial_vm.stderr.log"
+    },
+    {
+      "name": "release-b7b_hmac_tutorial_native",
+      "utc": "2026-12-04T06:26:35.221855+00:00",
+      "command": [
+        "cargo",
+        "+1.96.0",
+        "test",
+        "--release",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-p",
+        "xiao-driver",
+        "--test",
+        "20o_b7_tutorial",
+        "b7b_hmac_tutorial_native",
+        "--",
+        "--exact",
+        "--ignored"
+      ],
+      "exit": 0,
+      "counts_passed_failed_ignored": [
+        1,
+        0,
+        0
+      ],
+      "stdout": "exact-release-b7b_hmac_tutorial_native.stdout.log",
+      "stderr": "exact-release-b7b_hmac_tutorial_native.stderr.log"
+    },
+    {
+      "name": "release-b7b_csprng_tutorial_vm",
+      "utc": "2026-12-04T06:26:42.049157+00:00",
+      "command": [
+        "cargo",
+        "+1.96.0",
+        "test",
+        "--release",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-p",
+        "xiao-driver",
+        "--test",
+        "20o_b7_tutorial",
+        "b7b_csprng_tutorial_vm",
+        "--",
+        "--exact"
+      ],
+      "exit": 101,
+      "counts_passed_failed_ignored": [
+        0,
+        1,
+        0
+      ],
+      "stdout": "exact-release-b7b_csprng_tutorial_vm.stdout.log",
+      "stderr": "exact-release-b7b_csprng_tutorial_vm.stderr.log"
+    },
+    {
+      "name": "release-b7b_csprng_tutorial_native",
+      "utc": "2026-12-04T06:26:42.902644+00:00",
+      "command": [
+        "cargo",
+        "+1.96.0",
+        "test",
+        "--release",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-p",
+        "xiao-driver",
+        "--test",
+        "20o_b7_tutorial",
+        "b7b_csprng_tutorial_native",
+        "--",
+        "--exact",
+        "--ignored"
+      ],
+      "exit": 0,
+      "counts_passed_failed_ignored": [
+        1,
+        0,
+        0
+      ],
+      "stdout": "exact-release-b7b_csprng_tutorial_native.stdout.log",
+      "stderr": "exact-release-b7b_csprng_tutorial_native.stderr.log"
+    },
+    {
+      "name": "release-b7b_aead_tutorial_vm",
+      "utc": "2026-12-04T06:26:49.747653+00:00",
+      "command": [
+        "cargo",
+        "+1.96.0",
+        "test",
+        "--release",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-p",
+        "xiao-driver",
+        "--test",
+        "20o_b7_tutorial",
+        "b7b_aead_tutorial_vm",
+        "--",
+        "--exact"
+      ],
+      "exit": 101,
+      "counts_passed_failed_ignored": [
+        0,
+        1,
+        0
+      ],
+      "stdout": "exact-release-b7b_aead_tutorial_vm.stdout.log",
+      "stderr": "exact-release-b7b_aead_tutorial_vm.stderr.log"
+    },
+    {
+      "name": "release-b7b_aead_tutorial_native",
+      "utc": "2026-12-04T06:26:50.604967+00:00",
+      "command": [
+        "cargo",
+        "+1.96.0",
+        "test",
+        "--release",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-p",
+        "xiao-driver",
+        "--test",
+        "20o_b7_tutorial",
+        "b7b_aead_tutorial_native",
+        "--",
+        "--exact",
+        "--ignored"
+      ],
+      "exit": 0,
+      "counts_passed_failed_ignored": [
+        1,
+        0,
+        0
+      ],
+      "stdout": "exact-release-b7b_aead_tutorial_native.stdout.log",
+      "stderr": "exact-release-b7b_aead_tutorial_native.stderr.log"
+    },
+    {
+      "name": "release-b7b_tls_tutorial_vm",
+      "utc": "2026-12-04T06:26:57.692933+00:00",
+      "command": [
+        "cargo",
+        "+1.96.0",
+        "test",
+        "--release",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-p",
+        "xiao-driver",
+        "--test",
+        "20o_b7_tutorial",
+        "b7b_tls_tutorial_vm",
+        "--",
+        "--exact"
+      ],
+      "exit": 101,
+      "counts_passed_failed_ignored": [
+        0,
+        1,
+        0
+      ],
+      "stdout": "exact-release-b7b_tls_tutorial_vm.stdout.log",
+      "stderr": "exact-release-b7b_tls_tutorial_vm.stderr.log"
+    },
+    {
+      "name": "release-b7b_tls_tutorial_native",
+      "utc": "2026-12-04T06:26:58.554454+00:00",
+      "command": [
+        "cargo",
+        "+1.96.0",
+        "test",
+        "--release",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-p",
+        "xiao-driver",
+        "--test",
+        "20o_b7_tutorial",
+        "b7b_tls_tutorial_native",
+        "--",
+        "--exact",
+        "--ignored"
+      ],
+      "exit": 0,
+      "counts_passed_failed_ignored": [
+        1,
+        0,
+        0
+      ],
+      "stdout": "exact-release-b7b_tls_tutorial_native.stdout.log",
+      "stderr": "exact-release-b7b_tls_tutorial_native.stderr.log"
+    }
+  ],
+  "runtime": {
+    "path": "core\\rust\\target\\release\\xiao_runtime.lib",
+    "sha256": "2510488b5dcddeb0a433301b21a469722b700466f75fa15059bf356d543eedc1"
+  }
+}

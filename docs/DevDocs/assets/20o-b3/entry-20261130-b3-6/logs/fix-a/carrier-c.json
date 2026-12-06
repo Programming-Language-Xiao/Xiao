@@ -1,0 +1,46 @@
+{
+  "argv": [
+    "cargo",
+    "+1.96.0",
+    "test",
+    "--locked",
+    "-p",
+    "xiao-driver",
+    "--test",
+    "20o_b3_carrier",
+    "--",
+    "carrier_replays_xiaoc_and_xar",
+    "--exact",
+    "--nocapture"
+  ],
+  "cwd": "D:\\project\\Xiao\\Xiao\\core\\rust",
+  "environment": {
+    "RUSTUP_TOOLCHAIN": "1.96.0",
+    "CARGO_TARGET_DIR": "D:\\project\\Xiao\\Xiao\\target\\b3-6d-73e7e84e\\cargo",
+    "CARGO_PROFILE_DEV_DEBUG": "0",
+    "CARGO_PROFILE_TEST_DEBUG": "0",
+    "CARGO_PROFILE_TEST_OPT_LEVEL": "1",
+    "CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER": "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.51.36231\\bin\\Hostx64\\x64\\link.exe",
+    "XIAO_HOME": "D:\\project\\Xiao\\Xiao\\target\\b3-6-fix-a\\home",
+    "XIAO_STDLIB_ROOT": "D:\\project\\Xiao\\Xiao\\stdlib",
+    "XIAO_TARGET_TRIPLE": "x86_64-pc-windows-msvc",
+    "XIAO_B3_6D_EVIDENCE": "D:\\project\\Xiao\\Xiao\\target\\b3-6-fix-a\\control",
+    "XIAO_B3_6D_NATIVE": "D:\\project\\Xiao\\Xiao\\target\\b3-6d-73e7e84e\\sealed-c\\native",
+    "XIAO_B3_6D_ARCHIVE": "D:\\project\\Xiao\\Xiao\\target\\b3-6d-73e7e84e\\sealed-c\\windows\\mixed\\main.xar"
+  },
+  "shell": "7.6.10",
+  "stdin": "",
+  "started_utc": "2026-11-30T12:10:03.4444798+00:00",
+  "elapsed_seconds": 41.5511775,
+  "exit": 0,
+  "stdout": {
+    "path": "carrier-c.stdout.log",
+    "bytes": 5387,
+    "sha256": "c252c42bc6c9e11216f659ed88eda88f0e7189b81b9848744488fc807139f0ac"
+  },
+  "stderr": {
+    "path": "carrier-c.stderr.log",
+    "bytes": 194,
+    "sha256": "c20d03b3dbf955c9e030d443a5227c507da8cf7638faf704883e09ae91244eeb"
+  }
+}

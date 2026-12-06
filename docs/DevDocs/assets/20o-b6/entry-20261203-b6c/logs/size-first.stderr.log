@@ -1,0 +1,15 @@
+   Compiling ring v0.17.14
+   Compiling rustls v0.23.45
+   Compiling rustls-webpki v0.103.15
+   Compiling ureq v3.4.2
+   Compiling xiao-package v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-package)
+   Compiling xiao-driver v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-driver)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 29.85s
+     Running tests\artifact_size_regression.rs (core\rust\target\debug\deps\artifact_size_regression-603ac2148a4b0bb3.exe)
+
+thread 'deterministic_artifacts_do_not_grow_past_committed_baseline' (45840) panicked at crates\xiao-driver\tests\artifact_size_regression.rs:68:5:
+assertion `left == right` failed: xar 基线变化需显式审查
+  left: 1168
+ right: 1169
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+error: test failed, to rerun pass `-p xiao-driver --test artifact_size_regression`

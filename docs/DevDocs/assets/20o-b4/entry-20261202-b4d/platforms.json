@@ -1,0 +1,950 @@
+{
+  "schema_version": 1,
+  "ci_complete": true,
+  "baseline_ci": {
+    "maintenance": 46802051322,
+    "workspace": 46802051417,
+    "attempt": 1,
+    "head_sha": "56a0c3ca56d86fadeac641deb5dbd1d948add88d",
+    "scope": "B4C 基线"
+  },
+  "targets": {
+    "x86_64-pc-windows-msvc": {
+      "local": {
+        "attempt": 3,
+        "runner": "Windows MSVC x64",
+        "counts": {
+          "json-vm": [
+            1,
+            0,
+            0
+          ],
+          "json-native": [
+            1,
+            0,
+            0
+          ],
+          "toml-vm": [
+            1,
+            0,
+            0
+          ],
+          "toml-native": [
+            1,
+            0,
+            0
+          ]
+        },
+        "archive": "tutorial-evidence.zip",
+        "prefix": "windows/attempt-3/tutorials"
+      },
+      "ci": {
+        "run": 46813619073,
+        "attempt": 1,
+        "job": 143229692977,
+        "artifact": {
+          "id": 15573738386,
+          "name": "b4d-Windows-46813619073-1",
+          "bytes": 7653862,
+          "sha256": "a16a41b5a358bcf03fb9b7a5e54cff9aec7af117483929fa2271a5c0573e5239"
+        },
+        "counts": {
+          "json-vm": [
+            1,
+            0,
+            0
+          ],
+          "json-native": [
+            1,
+            0,
+            0
+          ],
+          "toml-vm": [
+            1,
+            0,
+            0
+          ],
+          "toml-native": [
+            1,
+            0,
+            0
+          ]
+        },
+        "summary": {
+          "identity": {
+            "sha256": "9ba750eace92cb18d5518b366ad4f2014b798439f0ee37031544073c0afb3510",
+            "bytes": 5656
+          },
+          "runtime": {
+            "path": "D:\\a\\Xiao\\Xiao\\core\\rust\\target\\release\\xiao_runtime.lib",
+            "bytes": 29906730,
+            "sha256": "23b02759b9bd4c8d0c9e5cbb8b072ea86ccfa57833251e6ba7d78bac7618135b"
+          },
+          "vm_executions": 4,
+          "native": [
+            {
+              "module": "stdlib.json",
+              "alias": "as-written",
+              "optimization": 0,
+              "object_format": "coff",
+              "verification": "complete",
+              "declared": [
+                "env",
+                "json",
+                "rc",
+                "value",
+                "weak"
+              ],
+              "observed": [
+                "env",
+                "json",
+                "rc",
+                "value",
+                "weak"
+              ],
+              "binary": {
+                "bytes": 1621504,
+                "path": "D:\\a\\_temp\\b4d-46813619073-1\\json-native\\as-written-o0\\program.exe",
+                "sha256": "03108aed0a64ac03d1a5af09879adb0fb4c90ffa721dac93d5aec66101eeb526"
+              },
+              "map": {
+                "artifact_sha256": "03108aed0a64ac03d1a5af09879adb0fb4c90ffa721dac93d5aec66101eeb526",
+                "file": {
+                  "bytes": 2899625,
+                  "path": "D:\\a\\_temp\\b4d-46813619073-1\\json-native\\as-written-o0\\program.exe.map",
+                  "sha256": "8a08ceeb00883b69fb2bc7203d5eea6dfac2040fbf509be814fe697992c19c86"
+                }
+              }
+            },
+            {
+              "module": "stdlib.json",
+              "alias": "as-written",
+              "optimization": 3,
+              "object_format": "coff",
+              "verification": "complete",
+              "declared": [
+                "env",
+                "json",
+                "rc",
+                "value",
+                "weak"
+              ],
+              "observed": [
+                "env",
+                "json",
+                "rc",
+                "value",
+                "weak"
+              ],
+              "binary": {
+                "bytes": 1615872,
+                "path": "D:\\a\\_temp\\b4d-46813619073-1\\json-native\\as-written-o3\\program.exe",
+                "sha256": "1335a47f5e8d993aadafcd9aea76e14ff85e752d23a3c9ae67b773a81cb10b6c"
+              },
+              "map": {
+                "artifact_sha256": "1335a47f5e8d993aadafcd9aea76e14ff85e752d23a3c9ae67b773a81cb10b6c",
+                "file": {
+                  "bytes": 2898338,
+                  "path": "D:\\a\\_temp\\b4d-46813619073-1\\json-native\\as-written-o3\\program.exe.map",
+                  "sha256": "9c3b2fff1be50727814c29029699597ea8729c4238a05acd61ec00c679da776f"
+                }
+              }
+            },
+            {
+              "module": "stdlib.json",
+              "alias": "swapped",
+              "optimization": 0,
+              "object_format": "coff",
+              "verification": "complete",
+              "declared": [
+                "env",
+                "json",
+                "rc",
+                "value",
+                "weak"
+              ],
+              "observed": [
+                "env",
+                "json",
+                "rc",
+                "value",
+                "weak"
+              ],
+              "binary": {
+                "bytes": 1621504,
+                "path": "D:\\a\\_temp\\b4d-46813619073-1\\json-native\\swapped-o0\\program.exe",
+                "sha256": "917e19722051378fe79621c25d3a766ca370829afbde82a054ad5aa060190590"
+              },
+              "map": {
+                "artifact_sha256": "917e19722051378fe79621c25d3a766ca370829afbde82a054ad5aa060190590",
+                "file": {
+                  "bytes": 2899625,
+                  "path": "D:\\a\\_temp\\b4d-46813619073-1\\json-native\\swapped-o0\\program.exe.map",
+                  "sha256": "61e84bd97d7d2b74958cfb3a289588048d5dad46fa001082a398ff2706a59e27"
+                }
+              }
+            },
+            {
+              "module": "stdlib.json",
+              "alias": "swapped",
+              "optimization": 3,
+              "object_format": "coff",
+              "verification": "complete",
+              "declared": [
+                "env",
+                "json",
+                "rc",
+                "value",
+                "weak"
+              ],
+              "observed": [
+                "env",
+                "json",
+                "rc",
+                "value",
+                "weak"
+              ],
+              "binary": {
+                "bytes": 1615872,
+                "path": "D:\\a\\_temp\\b4d-46813619073-1\\json-native\\swapped-o3\\program.exe",
+                "sha256": "c20e8f25c92b18a2f89d4b25b4156b74d071008508221646f601c82149f7fca3"
+              },
+              "map": {
+                "artifact_sha256": "c20e8f25c92b18a2f89d4b25b4156b74d071008508221646f601c82149f7fca3",
+                "file": {
+                  "bytes": 2898376,
+                  "path": "D:\\a\\_temp\\b4d-46813619073-1\\json-native\\swapped-o3\\program.exe.map",
+                  "sha256": "1b505bcc9b0cc7c277a90d615d279c4e49ea09f8dcd2e7333e1bd85014cf8232"
+                }
+              }
+            },
+            {
+              "module": "stdlib.toml",
+              "alias": "as-written",
+              "optimization": 0,
+              "object_format": "coff",
+              "verification": "complete",
+              "declared": [
+                "env",
+                "json",
+                "rc",
+                "toml",
+                "value",
+                "weak"
+              ],
+              "observed": [
+                "env",
+                "json",
+                "rc",
+                "toml",
+                "value",
+                "weak"
+              ],
+              "binary": {
+                "bytes": 1609728,
+                "path": "D:\\a\\_temp\\b4d-46813619073-1\\toml-native\\as-written-o0\\program.exe",
+                "sha256": "bfbb05541e3998db8cba236cbb68a2335eb193b119b1d9df7cbdf3c0b655676c"
+              },
+              "map": {
+                "artifact_sha256": "bfbb05541e3998db8cba236cbb68a2335eb193b119b1d9df7cbdf3c0b655676c",
+                "file": {
+                  "bytes": 2886365,
+                  "path": "D:\\a\\_temp\\b4d-46813619073-1\\toml-native\\as-written-o0\\program.exe.map",
+                  "sha256": "eb8b07ec05eb67852d88aee1069b67f07456b2b1b77e61bb39d35540c704a30b"
+                }
+              }
+            },
+            {
+              "module": "stdlib.toml",
+              "alias": "as-written",
+              "optimization": 3,
+              "object_format": "coff",
+              "verification": "complete",
+              "declared": [
+                "env",
+                "json",
+                "rc",
+                "toml",
+                "value",
+                "weak"
+              ],
+              "observed": [
+                "env",
+                "json",
+                "rc",
+                "toml",
+                "value",
+                "weak"
+              ],
+              "binary": {
+                "bytes": 1604608,
+                "path": "D:\\a\\_temp\\b4d-46813619073-1\\toml-native\\as-written-o3\\program.exe",
+                "sha256": "8d1e5925ad8916c3b9a391208087b14c5264510eb265005a3fa8a4f2578df517"
+              },
+              "map": {
+                "artifact_sha256": "8d1e5925ad8916c3b9a391208087b14c5264510eb265005a3fa8a4f2578df517",
+                "file": {
+                  "bytes": 2884844,
+                  "path": "D:\\a\\_temp\\b4d-46813619073-1\\toml-native\\as-written-o3\\program.exe.map",
+                  "sha256": "32b1243d9dcc5c091bee8462689d6261d667cf88ce638462c8b826d5e40845a1"
+                }
+              }
+            },
+            {
+              "module": "stdlib.toml",
+              "alias": "swapped",
+              "optimization": 0,
+              "object_format": "coff",
+              "verification": "complete",
+              "declared": [
+                "env",
+                "json",
+                "rc",
+                "toml",
+                "value",
+                "weak"
+              ],
+              "observed": [
+                "env",
+                "json",
+                "rc",
+                "toml",
+                "value",
+                "weak"
+              ],
+              "binary": {
+                "bytes": 1609728,
+                "path": "D:\\a\\_temp\\b4d-46813619073-1\\toml-native\\swapped-o0\\program.exe",
+                "sha256": "c1fb1ea0d837de550f55395dc1af2214104fdf362f0b70d8457b2a5ca62142d1"
+              },
+              "map": {
+                "artifact_sha256": "c1fb1ea0d837de550f55395dc1af2214104fdf362f0b70d8457b2a5ca62142d1",
+                "file": {
+                  "bytes": 2886365,
+                  "path": "D:\\a\\_temp\\b4d-46813619073-1\\toml-native\\swapped-o0\\program.exe.map",
+                  "sha256": "9e28445e1034206b89a71ee4fd19831dd4a12d58a2893014493f1522eca038cd"
+                }
+              }
+            },
+            {
+              "module": "stdlib.toml",
+              "alias": "swapped",
+              "optimization": 3,
+              "object_format": "coff",
+              "verification": "complete",
+              "declared": [
+                "env",
+                "json",
+                "rc",
+                "toml",
+                "value",
+                "weak"
+              ],
+              "observed": [
+                "env",
+                "json",
+                "rc",
+                "toml",
+                "value",
+                "weak"
+              ],
+              "binary": {
+                "bytes": 1604608,
+                "path": "D:\\a\\_temp\\b4d-46813619073-1\\toml-native\\swapped-o3\\program.exe",
+                "sha256": "3d5ed1d70fe117ec5981d0824c7a8226de84e09e4ae464a13b2fbd001f5975f6"
+              },
+              "map": {
+                "artifact_sha256": "3d5ed1d70fe117ec5981d0824c7a8226de84e09e4ae464a13b2fbd001f5975f6",
+                "file": {
+                  "bytes": 2884878,
+                  "path": "D:\\a\\_temp\\b4d-46813619073-1\\toml-native\\swapped-o3\\program.exe.map",
+                  "sha256": "de2fcd8ad16c29cf2afbfa51ad40f23721a0286417ea9ab53d3ad3688bdd9011"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "x86_64-unknown-linux-gnu": {
+      "local": {
+        "attempt": 4,
+        "runner": "Ubuntu 26.04 WSL，Linux GNU x64",
+        "counts": {
+          "json-vm": [
+            1,
+            0,
+            0
+          ],
+          "json-native": [
+            1,
+            0,
+            0
+          ],
+          "toml-vm": [
+            1,
+            0,
+            0
+          ],
+          "toml-native": [
+            1,
+            0,
+            0
+          ]
+        },
+        "archive": "tutorial-evidence.zip",
+        "prefix": "linux/attempt-4/tutorials"
+      },
+      "ci": {
+        "run": 46813619073,
+        "attempt": 1,
+        "job": 143229693002,
+        "artifact": {
+          "id": 15572732685,
+          "name": "b4d-Linux-46813619073-1",
+          "bytes": 12861949,
+          "sha256": "79f213c94200d398b846e9b2ad2a90ac18aafe33e4d3f58789d0b084ef1b8cf7"
+        },
+        "counts": {
+          "json-vm": [
+            1,
+            0,
+            0
+          ],
+          "json-native": [
+            1,
+            0,
+            0
+          ],
+          "toml-vm": [
+            1,
+            0,
+            0
+          ],
+          "toml-native": [
+            1,
+            0,
+            0
+          ]
+        },
+        "summary": {
+          "identity": {
+            "sha256": "764d540b14acf8c365af6e96e08e5d45ef8b5e86f0f356484e2aef2c693fcfab",
+            "bytes": 5719
+          },
+          "runtime": {
+            "path": "/home/runner/work/Xiao/Xiao/core/rust/target/release/libxiao_runtime.a",
+            "bytes": 36181978,
+            "sha256": "45f58c0b90e7f9a4a558e47cfe972598aef6996f2012e607d7033d7961f5ab5d"
+          },
+          "vm_executions": 4,
+          "native": [
+            {
+              "module": "stdlib.json",
+              "alias": "as-written",
+              "optimization": 0,
+              "object_format": "elf",
+              "verification": "complete",
+              "declared": [
+                "env",
+                "json",
+                "rc",
+                "value",
+                "weak"
+              ],
+              "observed": [
+                "env",
+                "json",
+                "rc",
+                "value",
+                "weak"
+              ],
+              "binary": {
+                "bytes": 5978888,
+                "path": "/home/runner/work/_temp/b4d-46813619073-1/json-native/as-written-o0/program",
+                "sha256": "fb27067eaf904559590e60b6905d98fbfa5894fd17868cae6a2b15212577024a"
+              },
+              "map": null
+            },
+            {
+              "module": "stdlib.json",
+              "alias": "as-written",
+              "optimization": 3,
+              "object_format": "elf",
+              "verification": "complete",
+              "declared": [
+                "env",
+                "json",
+                "rc",
+                "value",
+                "weak"
+              ],
+              "observed": [
+                "env",
+                "json",
+                "rc",
+                "value",
+                "weak"
+              ],
+              "binary": {
+                "bytes": 5970696,
+                "path": "/home/runner/work/_temp/b4d-46813619073-1/json-native/as-written-o3/program",
+                "sha256": "35d3048cb1820d92a9bf3f10b2d4f422db5cdc890d1e3aa9ea9935de31978e06"
+              },
+              "map": null
+            },
+            {
+              "module": "stdlib.json",
+              "alias": "swapped",
+              "optimization": 0,
+              "object_format": "elf",
+              "verification": "complete",
+              "declared": [
+                "env",
+                "json",
+                "rc",
+                "value",
+                "weak"
+              ],
+              "observed": [
+                "env",
+                "json",
+                "rc",
+                "value",
+                "weak"
+              ],
+              "binary": {
+                "bytes": 5978888,
+                "path": "/home/runner/work/_temp/b4d-46813619073-1/json-native/swapped-o0/program",
+                "sha256": "e9bfb189c81d64d2d00d7b34a8de218a16a25fcabd810e61dc82264ec8846f07"
+              },
+              "map": null
+            },
+            {
+              "module": "stdlib.json",
+              "alias": "swapped",
+              "optimization": 3,
+              "object_format": "elf",
+              "verification": "complete",
+              "declared": [
+                "env",
+                "json",
+                "rc",
+                "value",
+                "weak"
+              ],
+              "observed": [
+                "env",
+                "json",
+                "rc",
+                "value",
+                "weak"
+              ],
+              "binary": {
+                "bytes": 5970696,
+                "path": "/home/runner/work/_temp/b4d-46813619073-1/json-native/swapped-o3/program",
+                "sha256": "a9d5f30366fb73447bb5038789edab3b003139eebd71b58fb674c0658c73312d"
+              },
+              "map": null
+            },
+            {
+              "module": "stdlib.toml",
+              "alias": "as-written",
+              "optimization": 0,
+              "object_format": "elf",
+              "verification": "complete",
+              "declared": [
+                "env",
+                "json",
+                "rc",
+                "toml",
+                "value",
+                "weak"
+              ],
+              "observed": [
+                "env",
+                "json",
+                "rc",
+                "toml",
+                "value",
+                "weak"
+              ],
+              "binary": {
+                "bytes": 5965656,
+                "path": "/home/runner/work/_temp/b4d-46813619073-1/toml-native/as-written-o0/program",
+                "sha256": "cf78e002980d2f6ede616348dba1543a717374d6299c9bb96503756552888aa9"
+              },
+              "map": null
+            },
+            {
+              "module": "stdlib.toml",
+              "alias": "as-written",
+              "optimization": 3,
+              "object_format": "elf",
+              "verification": "complete",
+              "declared": [
+                "env",
+                "json",
+                "rc",
+                "toml",
+                "value",
+                "weak"
+              ],
+              "observed": [
+                "env",
+                "json",
+                "rc",
+                "toml",
+                "value",
+                "weak"
+              ],
+              "binary": {
+                "bytes": 5961560,
+                "path": "/home/runner/work/_temp/b4d-46813619073-1/toml-native/as-written-o3/program",
+                "sha256": "e2da41e5c86dcbe60209cfa472c4a935112f1cc8de0911fe2ac54b01a82c20ae"
+              },
+              "map": null
+            },
+            {
+              "module": "stdlib.toml",
+              "alias": "swapped",
+              "optimization": 0,
+              "object_format": "elf",
+              "verification": "complete",
+              "declared": [
+                "env",
+                "json",
+                "rc",
+                "toml",
+                "value",
+                "weak"
+              ],
+              "observed": [
+                "env",
+                "json",
+                "rc",
+                "toml",
+                "value",
+                "weak"
+              ],
+              "binary": {
+                "bytes": 5965656,
+                "path": "/home/runner/work/_temp/b4d-46813619073-1/toml-native/swapped-o0/program",
+                "sha256": "9880c545bc43d57d261dab6aa36c511d3eb72917d092df43ffe3399cbc291e4c"
+              },
+              "map": null
+            },
+            {
+              "module": "stdlib.toml",
+              "alias": "swapped",
+              "optimization": 3,
+              "object_format": "elf",
+              "verification": "complete",
+              "declared": [
+                "env",
+                "json",
+                "rc",
+                "toml",
+                "value",
+                "weak"
+              ],
+              "observed": [
+                "env",
+                "json",
+                "rc",
+                "toml",
+                "value",
+                "weak"
+              ],
+              "binary": {
+                "bytes": 5961560,
+                "path": "/home/runner/work/_temp/b4d-46813619073-1/toml-native/swapped-o3/program",
+                "sha256": "4ce388372b0f7592bdcfd592c5dcab276429ac69fa9823800979ac5d9baef85d"
+              },
+              "map": null
+            }
+          ]
+        }
+      }
+    },
+    "aarch64-apple-darwin": {
+      "local": null,
+      "ci": {
+        "run": 46813619073,
+        "attempt": 1,
+        "job": 143229692991,
+        "artifact": {
+          "id": 15573503755,
+          "name": "b4d-macOS-46813619073-1",
+          "bytes": 6126480,
+          "sha256": "c57bf63e6ae5e550822b7de1f7b97f42cc58045cc344ea6c55007deedcd1c552"
+        },
+        "counts": {
+          "json-vm": [
+            1,
+            0,
+            0
+          ],
+          "json-native": [
+            1,
+            0,
+            0
+          ],
+          "toml-vm": [
+            1,
+            0,
+            0
+          ],
+          "toml-native": [
+            1,
+            0,
+            0
+          ]
+        },
+        "summary": {
+          "identity": {
+            "sha256": "01634368e893c4c160cd321580404e8c56e320a914d23a527101059979ad1b5d",
+            "bytes": 5779
+          },
+          "runtime": {
+            "path": "/Users/runner/work/Xiao/Xiao/core/rust/target/release/libxiao_runtime.a",
+            "bytes": 27021728,
+            "sha256": "9e158ae6a81f3810a6a62979c6f7d8247158199077383de366b306d32dde3e76"
+          },
+          "vm_executions": 4,
+          "native": [
+            {
+              "module": "stdlib.json",
+              "alias": "as-written",
+              "optimization": 0,
+              "object_format": "macho",
+              "verification": "complete",
+              "declared": [
+                "env",
+                "json",
+                "rc",
+                "value",
+                "weak"
+              ],
+              "observed": [
+                "env",
+                "json",
+                "rc",
+                "value",
+                "weak"
+              ],
+              "binary": {
+                "bytes": 1956264,
+                "path": "/Users/runner/work/_temp/b4d-46813619073-1/json-native/as-written-o0/program",
+                "sha256": "8d966e0e391a57dc6aaed535e876629109fab0a99fed16e004fceb25cfc071da"
+              },
+              "map": null
+            },
+            {
+              "module": "stdlib.json",
+              "alias": "as-written",
+              "optimization": 3,
+              "object_format": "macho",
+              "verification": "complete",
+              "declared": [
+                "env",
+                "json",
+                "rc",
+                "value",
+                "weak"
+              ],
+              "observed": [
+                "env",
+                "json",
+                "rc",
+                "value",
+                "weak"
+              ],
+              "binary": {
+                "bytes": 1956264,
+                "path": "/Users/runner/work/_temp/b4d-46813619073-1/json-native/as-written-o3/program",
+                "sha256": "d79ac7f8d2a505963189c3e6a2693927132215a803161e9a17c2e49c814a3f70"
+              },
+              "map": null
+            },
+            {
+              "module": "stdlib.json",
+              "alias": "swapped",
+              "optimization": 0,
+              "object_format": "macho",
+              "verification": "complete",
+              "declared": [
+                "env",
+                "json",
+                "rc",
+                "value",
+                "weak"
+              ],
+              "observed": [
+                "env",
+                "json",
+                "rc",
+                "value",
+                "weak"
+              ],
+              "binary": {
+                "bytes": 1956264,
+                "path": "/Users/runner/work/_temp/b4d-46813619073-1/json-native/swapped-o0/program",
+                "sha256": "1e2e507febcc2b9558f8aeb1ac0210b04359e382e8c78947353c8f1722b0c518"
+              },
+              "map": null
+            },
+            {
+              "module": "stdlib.json",
+              "alias": "swapped",
+              "optimization": 3,
+              "object_format": "macho",
+              "verification": "complete",
+              "declared": [
+                "env",
+                "json",
+                "rc",
+                "value",
+                "weak"
+              ],
+              "observed": [
+                "env",
+                "json",
+                "rc",
+                "value",
+                "weak"
+              ],
+              "binary": {
+                "bytes": 1956264,
+                "path": "/Users/runner/work/_temp/b4d-46813619073-1/json-native/swapped-o3/program",
+                "sha256": "7ca729eb42e15f1ec05248ef2e37cf061574b0764a2f190cc745e0f63974f9df"
+              },
+              "map": null
+            },
+            {
+              "module": "stdlib.toml",
+              "alias": "as-written",
+              "optimization": 0,
+              "object_format": "macho",
+              "verification": "complete",
+              "declared": [
+                "env",
+                "json",
+                "rc",
+                "toml",
+                "value",
+                "weak"
+              ],
+              "observed": [
+                "env",
+                "json",
+                "rc",
+                "toml",
+                "value",
+                "weak"
+              ],
+              "binary": {
+                "bytes": 1955160,
+                "path": "/Users/runner/work/_temp/b4d-46813619073-1/toml-native/as-written-o0/program",
+                "sha256": "7371193844f0ba91f9ad0cd1a21ad0b9098604e50acbf11aa660405fcc8fbaff"
+              },
+              "map": null
+            },
+            {
+              "module": "stdlib.toml",
+              "alias": "as-written",
+              "optimization": 3,
+              "object_format": "macho",
+              "verification": "complete",
+              "declared": [
+                "env",
+                "json",
+                "rc",
+                "toml",
+                "value",
+                "weak"
+              ],
+              "observed": [
+                "env",
+                "json",
+                "rc",
+                "toml",
+                "value",
+                "weak"
+              ],
+              "binary": {
+                "bytes": 1955160,
+                "path": "/Users/runner/work/_temp/b4d-46813619073-1/toml-native/as-written-o3/program",
+                "sha256": "5a2d6c743a6531d7a71b51146534a1cec8a8d1417d7cb034cfdfd84c14f00db3"
+              },
+              "map": null
+            },
+            {
+              "module": "stdlib.toml",
+              "alias": "swapped",
+              "optimization": 0,
+              "object_format": "macho",
+              "verification": "complete",
+              "declared": [
+                "env",
+                "json",
+                "rc",
+                "toml",
+                "value",
+                "weak"
+              ],
+              "observed": [
+                "env",
+                "json",
+                "rc",
+                "toml",
+                "value",
+                "weak"
+              ],
+              "binary": {
+                "bytes": 1955160,
+                "path": "/Users/runner/work/_temp/b4d-46813619073-1/toml-native/swapped-o0/program",
+                "sha256": "7371193844f0ba91f9ad0cd1a21ad0b9098604e50acbf11aa660405fcc8fbaff"
+              },
+              "map": null
+            },
+            {
+              "module": "stdlib.toml",
+              "alias": "swapped",
+              "optimization": 3,
+              "object_format": "macho",
+              "verification": "complete",
+              "declared": [
+                "env",
+                "json",
+                "rc",
+                "toml",
+                "value",
+                "weak"
+              ],
+              "observed": [
+                "env",
+                "json",
+                "rc",
+                "toml",
+                "value",
+                "weak"
+              ],
+              "binary": {
+                "bytes": 1955160,
+                "path": "/Users/runner/work/_temp/b4d-46813619073-1/toml-native/swapped-o3/program",
+                "sha256": "5a2d6c743a6531d7a71b51146534a1cec8a8d1417d7cb034cfdfd84c14f00db3"
+              },
+              "map": null
+            }
+          ]
+        }
+      }
+    }
+  },
+  "coverage_per_target": {
+    "precise_tests": 4,
+    "vm_executions": 4,
+    "native_executions": 8
+  }
+}

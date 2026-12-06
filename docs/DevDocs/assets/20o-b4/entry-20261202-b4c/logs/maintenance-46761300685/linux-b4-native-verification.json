@@ -1,0 +1,490 @@
+{
+  "short-json/O0": {
+    "capabilities": 0,
+    "codegen_fingerprint": "xiao-codegen-29-8d4eafdb8512f046",
+    "declared": [
+      "env",
+      "json",
+      "rc",
+      "toml",
+      "value",
+      "weak"
+    ],
+    "generator": 29,
+    "image": {
+      "path": "/home/xiaoczx/xiao-b4c-maintenance-46761300685/b4-native/b4c-carrier_native_matches_vm-4170-1796167415171391141/short-json/o0.exe",
+      "sha256": "0e7fdc5d138ac3b82c08d116bbb5edfa97514da112378e3193b38060d9b32872"
+    },
+    "llvm": {
+      "path": "/home/xiaoczx/xiao-b4c-maintenance-46761300685/b4-native/b4c-carrier_native_matches_vm-4170-1796167415171391141/short-json/o0.ll",
+      "sha256": "5a4d00126ee9bf61c338683ccb7416bfb40fb199407d1d164f34419911ff0e10"
+    },
+    "map": null,
+    "object_format": "elf",
+    "observed": [
+      "env",
+      "json",
+      "rc",
+      "toml",
+      "value",
+      "weak"
+    ],
+    "optimization": 0,
+    "runs": [
+      {
+        "case": "success",
+        "control": null,
+        "exit": 0
+      },
+      {
+        "case": "deadline",
+        "control": "X09-DRIVER-002",
+        "exit": 2
+      },
+      {
+        "case": "cancel",
+        "control": "X09-DRIVER-001",
+        "exit": 2
+      }
+    ],
+    "runtime": {
+      "path": "/home/xiaoczx/xiao-b4c-maintenance-46761300685/runtime/release/libxiao_runtime.a",
+      "sha256": "4cf05664320e41364c8693e3194df772364464edd8ed75a2c3afcacd2f200cb0"
+    },
+    "runtime_abi": 65557,
+    "source": {
+      "path": "/home/xiaoczx/xiao-b4c-maintenance-46761300685/b4-native/b4c-carrier_native_matches_vm-4170-1796167415171391141/short-json/main.xiao",
+      "sha256": "f9e7874c4c18ed0db3e60551f090425dafffcffc45322c3575d35f349f915d5f"
+    },
+    "symbols": [
+      "xiao_runtime_abi_is_compatible",
+      "xiao_runtime_dynamic_check",
+      "xiao_runtime_env_run_native",
+      "xiao_runtime_error_attach_span",
+      "xiao_runtime_error_checkpoint_reset",
+      "xiao_runtime_error_class",
+      "xiao_runtime_error_clear",
+      "xiao_runtime_error_code",
+      "xiao_runtime_error_exit_code",
+      "xiao_runtime_error_matches",
+      "xiao_runtime_error_new",
+      "xiao_runtime_error_new_values",
+      "xiao_runtime_error_push_native_frame",
+      "xiao_runtime_error_raise_value",
+      "xiao_runtime_error_report",
+      "xiao_runtime_error_take",
+      "xiao_runtime_fatal_abi",
+      "xiao_runtime_json_array_get",
+      "xiao_runtime_json_array_len",
+      "xiao_runtime_json_array_push",
+      "xiao_runtime_json_array_remove",
+      "xiao_runtime_json_array_set",
+      "xiao_runtime_json_as_bool",
+      "xiao_runtime_json_as_string",
+      "xiao_runtime_json_equal",
+      "xiao_runtime_json_kind",
+      "xiao_runtime_json_new_array",
+      "xiao_runtime_json_new_bool",
+      "xiao_runtime_json_new_null",
+      "xiao_runtime_json_new_number",
+      "xiao_runtime_json_new_string",
+      "xiao_runtime_json_new_table",
+      "xiao_runtime_json_number_text",
+      "xiao_runtime_json_parse",
+      "xiao_runtime_json_stringify",
+      "xiao_runtime_json_table_get",
+      "xiao_runtime_json_table_has",
+      "xiao_runtime_json_table_key_at",
+      "xiao_runtime_json_table_len",
+      "xiao_runtime_json_table_remove",
+      "xiao_runtime_json_table_set",
+      "xiao_runtime_language_context_set",
+      "xiao_runtime_release",
+      "xiao_runtime_release_trace_begin",
+      "xiao_runtime_release_trace_flush",
+      "xiao_runtime_retain",
+      "xiao_runtime_string_new",
+      "xiao_runtime_toml_parse",
+      "xiao_runtime_toml_stringify",
+      "xiao_runtime_value_binary",
+      "xiao_runtime_value_bool",
+      "xiao_runtime_value_copy",
+      "xiao_runtime_value_int",
+      "xiao_runtime_value_none",
+      "xiao_runtime_value_release_strong",
+      "xiao_runtime_value_str_owned",
+      "xiao_runtime_value_unary",
+      "xiao_runtime_weak_release",
+      "xiao_runtime_weak_retain"
+    ],
+    "toolchain_fingerprint": "xiao-fnv1a64-556bbb149b0974c7",
+    "unclassified": [],
+    "verification": "complete"
+  },
+  "short-json/O3": {
+    "capabilities": 0,
+    "codegen_fingerprint": "xiao-codegen-29-c6f497faa2024fb1",
+    "declared": [
+      "env",
+      "json",
+      "rc",
+      "toml",
+      "value",
+      "weak"
+    ],
+    "generator": 29,
+    "image": {
+      "path": "/home/xiaoczx/xiao-b4c-maintenance-46761300685/b4-native/b4c-carrier_native_matches_vm-4170-1796167415171391141/short-json/o3.exe",
+      "sha256": "a87c42b7326d3fa3872a4a8c14910cfb098ff6ad37dcce3d69b968841ff0900e"
+    },
+    "llvm": {
+      "path": "/home/xiaoczx/xiao-b4c-maintenance-46761300685/b4-native/b4c-carrier_native_matches_vm-4170-1796167415171391141/short-json/o3.ll",
+      "sha256": "5a4d00126ee9bf61c338683ccb7416bfb40fb199407d1d164f34419911ff0e10"
+    },
+    "map": null,
+    "object_format": "elf",
+    "observed": [
+      "env",
+      "json",
+      "rc",
+      "toml",
+      "value",
+      "weak"
+    ],
+    "optimization": 3,
+    "runs": [
+      {
+        "case": "success",
+        "control": null,
+        "exit": 0
+      },
+      {
+        "case": "deadline",
+        "control": "X09-DRIVER-002",
+        "exit": 2
+      },
+      {
+        "case": "cancel",
+        "control": "X09-DRIVER-001",
+        "exit": 2
+      }
+    ],
+    "runtime": {
+      "path": "/home/xiaoczx/xiao-b4c-maintenance-46761300685/runtime/release/libxiao_runtime.a",
+      "sha256": "4cf05664320e41364c8693e3194df772364464edd8ed75a2c3afcacd2f200cb0"
+    },
+    "runtime_abi": 65557,
+    "source": {
+      "path": "/home/xiaoczx/xiao-b4c-maintenance-46761300685/b4-native/b4c-carrier_native_matches_vm-4170-1796167415171391141/short-json/main.xiao",
+      "sha256": "f9e7874c4c18ed0db3e60551f090425dafffcffc45322c3575d35f349f915d5f"
+    },
+    "symbols": [
+      "xiao_runtime_abi_is_compatible",
+      "xiao_runtime_dynamic_check",
+      "xiao_runtime_env_run_native",
+      "xiao_runtime_error_attach_span",
+      "xiao_runtime_error_checkpoint_reset",
+      "xiao_runtime_error_class",
+      "xiao_runtime_error_clear",
+      "xiao_runtime_error_code",
+      "xiao_runtime_error_exit_code",
+      "xiao_runtime_error_matches",
+      "xiao_runtime_error_new",
+      "xiao_runtime_error_new_values",
+      "xiao_runtime_error_push_native_frame",
+      "xiao_runtime_error_raise_value",
+      "xiao_runtime_error_report",
+      "xiao_runtime_error_take",
+      "xiao_runtime_fatal_abi",
+      "xiao_runtime_json_array_get",
+      "xiao_runtime_json_array_len",
+      "xiao_runtime_json_array_push",
+      "xiao_runtime_json_array_remove",
+      "xiao_runtime_json_array_set",
+      "xiao_runtime_json_as_bool",
+      "xiao_runtime_json_as_string",
+      "xiao_runtime_json_equal",
+      "xiao_runtime_json_kind",
+      "xiao_runtime_json_new_array",
+      "xiao_runtime_json_new_bool",
+      "xiao_runtime_json_new_null",
+      "xiao_runtime_json_new_number",
+      "xiao_runtime_json_new_string",
+      "xiao_runtime_json_new_table",
+      "xiao_runtime_json_number_text",
+      "xiao_runtime_json_parse",
+      "xiao_runtime_json_stringify",
+      "xiao_runtime_json_table_get",
+      "xiao_runtime_json_table_has",
+      "xiao_runtime_json_table_key_at",
+      "xiao_runtime_json_table_len",
+      "xiao_runtime_json_table_remove",
+      "xiao_runtime_json_table_set",
+      "xiao_runtime_language_context_set",
+      "xiao_runtime_release",
+      "xiao_runtime_release_trace_begin",
+      "xiao_runtime_release_trace_flush",
+      "xiao_runtime_retain",
+      "xiao_runtime_string_new",
+      "xiao_runtime_toml_parse",
+      "xiao_runtime_toml_stringify",
+      "xiao_runtime_value_binary",
+      "xiao_runtime_value_bool",
+      "xiao_runtime_value_copy",
+      "xiao_runtime_value_int",
+      "xiao_runtime_value_none",
+      "xiao_runtime_value_release_strong",
+      "xiao_runtime_value_str_owned",
+      "xiao_runtime_value_unary",
+      "xiao_runtime_weak_release",
+      "xiao_runtime_weak_retain"
+    ],
+    "toolchain_fingerprint": "xiao-fnv1a64-eebbd5c189089bc4",
+    "unclassified": [],
+    "verification": "complete"
+  },
+  "short-toml/O0": {
+    "capabilities": 0,
+    "codegen_fingerprint": "xiao-codegen-29-8d4eafdb8512f046",
+    "declared": [
+      "env",
+      "json",
+      "rc",
+      "toml",
+      "value",
+      "weak"
+    ],
+    "generator": 29,
+    "image": {
+      "path": "/home/xiaoczx/xiao-b4c-maintenance-46761300685/b4-native/b4c-carrier_native_matches_vm-4170-1796167415171391141/short-toml/o0.exe",
+      "sha256": "abb3c786d5510522c3cc536d4ebb2cf0209e6444f0a26c77cb8512cd6969295f"
+    },
+    "llvm": {
+      "path": "/home/xiaoczx/xiao-b4c-maintenance-46761300685/b4-native/b4c-carrier_native_matches_vm-4170-1796167415171391141/short-toml/o0.ll",
+      "sha256": "48b48bfbfcc3cb66db769aba9cdc5d85570eef6027be58e25cb03890cdc6ccca"
+    },
+    "map": null,
+    "object_format": "elf",
+    "observed": [
+      "env",
+      "json",
+      "rc",
+      "toml",
+      "value",
+      "weak"
+    ],
+    "optimization": 0,
+    "runs": [
+      {
+        "case": "success",
+        "control": null,
+        "exit": 0
+      },
+      {
+        "case": "deadline",
+        "control": "X09-DRIVER-002",
+        "exit": 2
+      },
+      {
+        "case": "cancel",
+        "control": "X09-DRIVER-001",
+        "exit": 2
+      }
+    ],
+    "runtime": {
+      "path": "/home/xiaoczx/xiao-b4c-maintenance-46761300685/runtime/release/libxiao_runtime.a",
+      "sha256": "4cf05664320e41364c8693e3194df772364464edd8ed75a2c3afcacd2f200cb0"
+    },
+    "runtime_abi": 65557,
+    "source": {
+      "path": "/home/xiaoczx/xiao-b4c-maintenance-46761300685/b4-native/b4c-carrier_native_matches_vm-4170-1796167415171391141/short-toml/main.xiao",
+      "sha256": "c53294de7a086fe1228b4ef2565d2f8f07f1e7dcbad85878da26ce98af0cc450"
+    },
+    "symbols": [
+      "xiao_runtime_abi_is_compatible",
+      "xiao_runtime_dynamic_check",
+      "xiao_runtime_env_run_native",
+      "xiao_runtime_error_attach_span",
+      "xiao_runtime_error_checkpoint_reset",
+      "xiao_runtime_error_class",
+      "xiao_runtime_error_clear",
+      "xiao_runtime_error_code",
+      "xiao_runtime_error_exit_code",
+      "xiao_runtime_error_matches",
+      "xiao_runtime_error_new",
+      "xiao_runtime_error_new_values",
+      "xiao_runtime_error_push_native_frame",
+      "xiao_runtime_error_raise_value",
+      "xiao_runtime_error_report",
+      "xiao_runtime_error_take",
+      "xiao_runtime_fatal_abi",
+      "xiao_runtime_json_array_get",
+      "xiao_runtime_json_array_len",
+      "xiao_runtime_json_array_push",
+      "xiao_runtime_json_array_remove",
+      "xiao_runtime_json_array_set",
+      "xiao_runtime_json_as_bool",
+      "xiao_runtime_json_as_string",
+      "xiao_runtime_json_equal",
+      "xiao_runtime_json_kind",
+      "xiao_runtime_json_new_array",
+      "xiao_runtime_json_new_bool",
+      "xiao_runtime_json_new_null",
+      "xiao_runtime_json_new_number",
+      "xiao_runtime_json_new_string",
+      "xiao_runtime_json_new_table",
+      "xiao_runtime_json_number_text",
+      "xiao_runtime_json_parse",
+      "xiao_runtime_json_stringify",
+      "xiao_runtime_json_table_get",
+      "xiao_runtime_json_table_has",
+      "xiao_runtime_json_table_key_at",
+      "xiao_runtime_json_table_len",
+      "xiao_runtime_json_table_remove",
+      "xiao_runtime_json_table_set",
+      "xiao_runtime_language_context_set",
+      "xiao_runtime_release",
+      "xiao_runtime_release_trace_begin",
+      "xiao_runtime_release_trace_flush",
+      "xiao_runtime_retain",
+      "xiao_runtime_string_new",
+      "xiao_runtime_toml_parse",
+      "xiao_runtime_toml_stringify",
+      "xiao_runtime_value_binary",
+      "xiao_runtime_value_bool",
+      "xiao_runtime_value_copy",
+      "xiao_runtime_value_int",
+      "xiao_runtime_value_none",
+      "xiao_runtime_value_release_strong",
+      "xiao_runtime_value_str_owned",
+      "xiao_runtime_value_unary",
+      "xiao_runtime_weak_release",
+      "xiao_runtime_weak_retain"
+    ],
+    "toolchain_fingerprint": "xiao-fnv1a64-556bbb149b0974c7",
+    "unclassified": [],
+    "verification": "complete"
+  },
+  "short-toml/O3": {
+    "capabilities": 0,
+    "codegen_fingerprint": "xiao-codegen-29-c6f497faa2024fb1",
+    "declared": [
+      "env",
+      "json",
+      "rc",
+      "toml",
+      "value",
+      "weak"
+    ],
+    "generator": 29,
+    "image": {
+      "path": "/home/xiaoczx/xiao-b4c-maintenance-46761300685/b4-native/b4c-carrier_native_matches_vm-4170-1796167415171391141/short-toml/o3.exe",
+      "sha256": "482ad8f7f5a484a5189b3327f7943eb5fe9bad1c15d94bbeb15cd903e28d113e"
+    },
+    "llvm": {
+      "path": "/home/xiaoczx/xiao-b4c-maintenance-46761300685/b4-native/b4c-carrier_native_matches_vm-4170-1796167415171391141/short-toml/o3.ll",
+      "sha256": "48b48bfbfcc3cb66db769aba9cdc5d85570eef6027be58e25cb03890cdc6ccca"
+    },
+    "map": null,
+    "object_format": "elf",
+    "observed": [
+      "env",
+      "json",
+      "rc",
+      "toml",
+      "value",
+      "weak"
+    ],
+    "optimization": 3,
+    "runs": [
+      {
+        "case": "success",
+        "control": null,
+        "exit": 0
+      },
+      {
+        "case": "deadline",
+        "control": "X09-DRIVER-002",
+        "exit": 2
+      },
+      {
+        "case": "cancel",
+        "control": "X09-DRIVER-001",
+        "exit": 2
+      }
+    ],
+    "runtime": {
+      "path": "/home/xiaoczx/xiao-b4c-maintenance-46761300685/runtime/release/libxiao_runtime.a",
+      "sha256": "4cf05664320e41364c8693e3194df772364464edd8ed75a2c3afcacd2f200cb0"
+    },
+    "runtime_abi": 65557,
+    "source": {
+      "path": "/home/xiaoczx/xiao-b4c-maintenance-46761300685/b4-native/b4c-carrier_native_matches_vm-4170-1796167415171391141/short-toml/main.xiao",
+      "sha256": "c53294de7a086fe1228b4ef2565d2f8f07f1e7dcbad85878da26ce98af0cc450"
+    },
+    "symbols": [
+      "xiao_runtime_abi_is_compatible",
+      "xiao_runtime_dynamic_check",
+      "xiao_runtime_env_run_native",
+      "xiao_runtime_error_attach_span",
+      "xiao_runtime_error_checkpoint_reset",
+      "xiao_runtime_error_class",
+      "xiao_runtime_error_clear",
+      "xiao_runtime_error_code",
+      "xiao_runtime_error_exit_code",
+      "xiao_runtime_error_matches",
+      "xiao_runtime_error_new",
+      "xiao_runtime_error_new_values",
+      "xiao_runtime_error_push_native_frame",
+      "xiao_runtime_error_raise_value",
+      "xiao_runtime_error_report",
+      "xiao_runtime_error_take",
+      "xiao_runtime_fatal_abi",
+      "xiao_runtime_json_array_get",
+      "xiao_runtime_json_array_len",
+      "xiao_runtime_json_array_push",
+      "xiao_runtime_json_array_remove",
+      "xiao_runtime_json_array_set",
+      "xiao_runtime_json_as_bool",
+      "xiao_runtime_json_as_string",
+      "xiao_runtime_json_equal",
+      "xiao_runtime_json_kind",
+      "xiao_runtime_json_new_array",
+      "xiao_runtime_json_new_bool",
+      "xiao_runtime_json_new_null",
+      "xiao_runtime_json_new_number",
+      "xiao_runtime_json_new_string",
+      "xiao_runtime_json_new_table",
+      "xiao_runtime_json_number_text",
+      "xiao_runtime_json_parse",
+      "xiao_runtime_json_stringify",
+      "xiao_runtime_json_table_get",
+      "xiao_runtime_json_table_has",
+      "xiao_runtime_json_table_key_at",
+      "xiao_runtime_json_table_len",
+      "xiao_runtime_json_table_remove",
+      "xiao_runtime_json_table_set",
+      "xiao_runtime_language_context_set",
+      "xiao_runtime_release",
+      "xiao_runtime_release_trace_begin",
+      "xiao_runtime_release_trace_flush",
+      "xiao_runtime_retain",
+      "xiao_runtime_string_new",
+      "xiao_runtime_toml_parse",
+      "xiao_runtime_toml_stringify",
+      "xiao_runtime_value_binary",
+      "xiao_runtime_value_bool",
+      "xiao_runtime_value_copy",
+      "xiao_runtime_value_int",
+      "xiao_runtime_value_none",
+      "xiao_runtime_value_release_strong",
+      "xiao_runtime_value_str_owned",
+      "xiao_runtime_value_unary",
+      "xiao_runtime_weak_release",
+      "xiao_runtime_weak_retain"
+    ],
+    "toolchain_fingerprint": "xiao-fnv1a64-eebbd5c189089bc4",
+    "unclassified": [],
+    "verification": "complete"
+  }
+}

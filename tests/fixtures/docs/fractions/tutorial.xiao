@@ -1,0 +1,15 @@
+import std.fractions as frac
+import std.decimal as dec
+
+ratio = frac.make(lint(6), lint(-8))
+print(frac.format(ratio))
+print(frac.format(frac.add(ratio, frac.make(lint(1), lint(2)))))
+
+two_thirds = frac.make(lint(2), lint(3))
+print(dec.format(frac.to_decimal(two_thirds, 5, "half_even")))
+print(frac.to_float_lossy(frac.make(lint(1), lint(8))))
+
+try
+    frac.make(lint(1), lint(0))
+catch failure as ArithmeticError
+    print(error_code(failure))

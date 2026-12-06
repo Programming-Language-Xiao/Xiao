@@ -330,7 +330,15 @@ pub fn hashability(ty: &Type) -> Hashability {
         | Type::Shared(_)
         | Type::SharedMut(_)
         | Type::LockGuard(_)
-        | Type::OrdinaryHandle => Hashability::Unhashable,
+        | Type::OrdinaryHandle
+        | Type::JsonValue
+        | Type::Decimal
+        | Type::Fraction
+        | Type::RandomState
+        | Type::RegexProgram
+        | Type::Secret
+        | Type::AeadKey
+        | Type::TlsSession => Hashability::Unhashable,
     }
 }
 

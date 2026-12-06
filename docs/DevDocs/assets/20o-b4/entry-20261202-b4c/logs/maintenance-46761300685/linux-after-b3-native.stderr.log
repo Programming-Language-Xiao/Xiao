@@ -1,0 +1,12 @@
+F7-CARGO command=test locked=true removed=0
+   Compiling xiao-driver v0.1.0 (/home/xiaoczx/xiao-b4c-maintenance-46761300685/source/core/rust/crates/xiao-driver)
+error: couldn't read `crates/xiao-driver/tests/20o_b3_carrier/../../../../../../docs/DevDocs/assets/20o-b3/entry-20261130-b3-6/logs/c/native-products.json`: No such file or directory (os error 2)
+  --> crates/xiao-driver/tests/20o_b3_carrier/control_native.rs:16:22
+   |
+16 |   const SEALED: &str = include_str!(
+   |  ______________________^
+17 | |     "../../../../../../docs/DevDocs/assets/20o-b3/entry-20261130-b3-6/logs/c/native-products.json"
+18 | | );
+   | |_^
+
+error: could not compile `xiao-driver` (test "20o_b3_carrier") due to 1 previous error

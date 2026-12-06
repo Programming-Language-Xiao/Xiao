@@ -26,6 +26,14 @@ pub(super) struct CallbackContext {
 pub(super) fn method_type(ty: &IrType) -> Result<u32> {
     let tag = match ty {
         IrType::None => XiaoValueTag::None,
+        IrType::JsonValue => XiaoValueTag::JsonValue,
+        IrType::Decimal => XiaoValueTag::Decimal,
+        IrType::Fraction => XiaoValueTag::Fraction,
+        IrType::RandomState => XiaoValueTag::RandomState,
+        IrType::RegexProgram => XiaoValueTag::RegexProgram,
+        IrType::Secret => XiaoValueTag::Secret,
+        IrType::AeadKey => XiaoValueTag::AeadKey,
+        IrType::TlsSession => XiaoValueTag::TlsSession,
         IrType::Dynamic | IrType::Variable { .. } => return Ok(TABLE_METHOD_DYNAMIC_TYPE),
         IrType::Scalar { name } => match name.as_str() {
             "bool" => XiaoValueTag::Bool,

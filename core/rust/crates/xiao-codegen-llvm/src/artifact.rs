@@ -4,12 +4,20 @@
 //! 选定的目标描述，并读取最终文件的对象格式元数据，为 Runtime 裁剪和调试启动提供
 //! 产物层事实。
 
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::path::Path;
 
+use sha2::{Digest, Sha256};
+
 use crate::error::{CodegenError, Result};
 use crate::target::{Endian, ObjectFormat, TargetDescription};
+
+mod coff_link;
+
+pub(crate) use coff_link::CoffLinkEvidence;
+/// 公开产物验证报告中的 COFF 映像与链接映射身份。
+pub use coff_link::CoffLinkIdentity;
 
 /// ELF 文件头的魔数。
 const ELF_MAGIC: &[u8; 4] = b"\x7fELF";
@@ -261,12 +269,14 @@ pub struct ArtifactRuntimeComposition {
     pub diagnostic_symbols: Vec<String>,
     /// 产物组件观察的可信度；没有可读 COFF 表时，导出表由链接参数主动写入，不能证明内部节已裁剪。
     pub verification: ArtifactVerification,
+    /// 本次受控链接的映像与清单摘要。
+    pub coff_link_identity: Option<CoffLinkIdentity>,
 }
 
 /// 产物 Runtime 组成观察的可信度。
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum ArtifactVerification {
-    /// ELF/Mach-O 或实际存在的 COFF 符号表提供了链接后事实。
+    /// ELF/Mach-O 符号表、COFF 符号表或绑定映像的 MSVC 链接映射提供了链接后事实。
     Complete,
     /// COFF 没有可读的内部符号表，只能观察由链接参数主动写入的导出表。
     UnverifiedCoffExports,
@@ -289,11 +299,16 @@ pub fn inspect_artifact(
     target: &TargetDescription,
 ) -> Result<ArtifactInspection> {
     let path = path.as_ref();
-    let bytes = fs::read(path).map_err(|error| CodegenError::Io {
+    let bytes = read_artifact_bytes(path)?;
+    parse_artifact(path, &bytes, target)
+}
+
+/// 按原始字节读取链接产物或清单。
+fn read_artifact_bytes(path: &Path) -> Result<Vec<u8>> {
+    fs::read(path).map_err(|error| CodegenError::Io {
         path: path.to_path_buf(),
         message: error.to_string(),
-    })?;
-    parse_artifact(path, &bytes, target)
+    })
 }
 
 /// 验证 Runtime 组件的链接后证据和调试启动符号。
@@ -303,11 +318,41 @@ pub fn verify_artifact(
     declared_components: &[String],
     debug_enabled: bool,
 ) -> Result<ArtifactRuntimeComposition> {
-    let path = path.as_ref();
-    let inspection = inspect_artifact(path, target)?;
+    verify_artifact_with_link_evidence(
+        path.as_ref(),
+        target,
+        declared_components,
+        debug_enabled,
+        None,
+    )
+}
+
+/// COFF 的可信链接证据与映像校验使用同一次读取的字节。
+pub(crate) fn verify_artifact_with_link_evidence(
+    path: &Path,
+    target: &TargetDescription,
+    declared_components: &[String],
+    debug_enabled: bool,
+    evidence: Option<&CoffLinkEvidence>,
+) -> Result<ArtifactRuntimeComposition> {
+    let bytes = read_artifact_bytes(path)?;
+    let inspection = parse_artifact(path, &bytes, target)?;
+    let symbols = match evidence {
+        Some(evidence) => {
+            if inspection.object_format != ObjectFormat::Coff
+                || format!("{:x}", Sha256::digest(&bytes)) != evidence.identity.artifact_sha256
+            {
+                return Err(artifact_error(
+                    path,
+                    "COFF 链接映射与产物摘要不符".to_owned(),
+                ));
+            }
+            &evidence.symbols
+        }
+        None => &inspection.symbols,
+    };
     let declared_components = normalized_components(declared_components);
-    let runtime_symbols = inspection
-        .symbols
+    let runtime_symbols = symbols
         .iter()
         .filter(|symbol| symbol.starts_with(RUNTIME_SYMBOL_PREFIX))
         .cloned()
@@ -320,12 +365,14 @@ pub fn verify_artifact(
         .filter(|dependency| is_runtime_dependency(dependency))
         .cloned()
         .collect::<Vec<_>>();
-    let verification =
-        if inspection.object_format == ObjectFormat::Coff && !inspection.symbol_table_readable {
-            ArtifactVerification::UnverifiedCoffExports
-        } else {
-            ArtifactVerification::Complete
-        };
+    let verification = if inspection.object_format == ObjectFormat::Coff
+        && !inspection.symbol_table_readable
+        && evidence.is_none()
+    {
+        ArtifactVerification::UnverifiedCoffExports
+    } else {
+        ArtifactVerification::Complete
+    };
 
     if declared_components.is_empty() && !runtime_symbols.is_empty() {
         return Err(artifact_error(
@@ -346,6 +393,15 @@ pub fn verify_artifact(
         ));
     }
     if verification == ArtifactVerification::Complete {
+        if inspection.object_format == ObjectFormat::Coff && !unclassified_symbols.is_empty() {
+            return Err(artifact_error(
+                path,
+                format!(
+                    "COFF 映像包含未分类的 Runtime 符号：{}",
+                    unclassified_symbols.join(", ")
+                ),
+            ));
+        }
         let missing = declared_components
             .iter()
             .filter(|component| !observed_components.iter().any(|item| item == *component))
@@ -369,15 +425,17 @@ pub fn verify_artifact(
             return Err(artifact_error(
                 path,
                 format!(
-                    "产物观察到未由 IR 登记的 Runtime 组件：{}",
-                    unexpected.join(", ")
+                    "产物观察到未由 IR 登记的 Runtime 组件：{}；声明={:?}，观察={:?}，Runtime 符号={:?}",
+                    unexpected.join(", "),
+                    declared_components,
+                    observed_components,
+                    runtime_symbols
                 ),
             ));
         }
     }
 
-    let diagnostic_symbols = inspection
-        .symbols
+    let diagnostic_symbols = symbols
         .iter()
         .filter(|symbol| DEBUG_ACTIVATION_SYMBOLS.contains(&symbol.as_str()))
         .cloned()
@@ -410,6 +468,7 @@ pub fn verify_artifact(
         dependencies: inspection.dependencies,
         diagnostic_symbols,
         verification,
+        coff_link_identity: evidence.map(|entry| entry.identity.clone()),
     })
 }
 
@@ -591,6 +650,11 @@ fn parse_elf(path: &Path, bytes: &[u8], target: &TargetDescription) -> Result<Ar
                 )
                 .ok_or_else(|| artifact_error(path, "ELF 符号表偏移溢出".to_owned()))?;
             let entry = checked_range(bytes, entry_offset, entry_size, path, "ELF 符号表项")?;
+            // STT_FILE 记录编译单元名称，不对应映像中的 Runtime 符号。
+            let info = entry[if is_64 { 4 } else { 12 }];
+            if info & 0x0f == 4 {
+                continue;
+            }
             let name_offset = read_u32(entry, 0, endian, path, "ELF symbol name")? as u64;
             if name_offset == 0 {
                 continue;
@@ -1288,7 +1352,7 @@ fn normalized_components(components: &[String]) -> Vec<String> {
         .collect()
 }
 
-/// 按共享 ABI 符号归属映射组件；生成调用图和链接后观测使用同一映射。
+/// 将实际观察到的 ABI 符号映射到所属组件。
 pub(crate) fn components_for_symbols(symbols: &[String]) -> Vec<String> {
     let mut components = BTreeSet::new();
     for symbol in symbols {
@@ -1297,60 +1361,202 @@ pub(crate) fn components_for_symbols(symbols: &[String]) -> Vec<String> {
     components.into_iter().collect()
 }
 
-/// 将一个 Runtime 符号登记到它所属的组件集合。
-fn add_components_for_symbol(symbol: &str, components: &mut BTreeSet<String>) {
-    if symbol.starts_with("xiao_runtime_value_")
-        || symbol.starts_with("xiao_runtime_string_")
-        || symbol.starts_with("xiao_runtime_error_")
-        || symbol.starts_with("xiao_runtime_abi_")
-        || symbol.starts_with("xiao_runtime_language_context_")
-        || symbol.starts_with("xiao_runtime_fatal_")
-        || symbol == "xiao_runtime_random_seed"
-        || symbol == "xiao_runtime_write_i64"
-        || symbol.starts_with("xiao_runtime_print_values")
-        || symbol.starts_with("xiao_runtime_input")
-        || symbol.starts_with("xiao_runtime_resource_")
-        || symbol.starts_with("xiao_runtime_process_")
-    {
-        components.insert("value".to_owned());
+/// 从 main 可达的 LLVM 调用出发，按手工维护的 ABI 依赖表推导组件。
+pub(crate) fn reachable_runtime_components(text: &str) -> Vec<String> {
+    let mut symbols = reachable_runtime_symbols(text);
+    let mut components = BTreeSet::new();
+    let mut pending_symbols = symbols.iter().copied().collect::<Vec<_>>();
+    while let Some(symbol) = pending_symbols.pop() {
+        add_components_for_symbol(symbol, &mut components);
+        for &dependency in runtime_link_dependencies(symbol) {
+            if symbols.insert(dependency) {
+                pending_symbols.push(dependency);
+            }
+        }
     }
-    if symbol.starts_with("xiao_runtime_concurrency_") {
-        components.insert("concurrency".to_owned());
+    components.into_iter().collect()
+}
+
+/// 从 main 开始仅跟踪可达的 ABI 调用和回调。
+fn reachable_runtime_symbols(text: &str) -> BTreeSet<&str> {
+    let mut blocks: BTreeMap<(&str, &str), Vec<&str>> = BTreeMap::new();
+    let mut function = None;
+    let mut current = None;
+    for line in text.lines().map(str::trim) {
+        if line.starts_with("define ") {
+            function = line
+                .split_once('@')
+                .and_then(|(_, rest)| rest.split_once('('))
+                .map(|(name, _)| name);
+            current = None;
+        } else if line == "}" {
+            function = None;
+            current = None;
+        } else if let Some(name) = function {
+            if let Some(label) = line.strip_suffix(':') {
+                current = Some(label);
+                blocks.entry((name, label)).or_default();
+            } else if let Some(label) = current {
+                blocks.entry((name, label)).or_default().push(line);
+            }
+        }
     }
-    if symbol == "xiao_runtime_release"
-        || symbol == "xiao_runtime_retain"
-        || symbol.starts_with("xiao_runtime_release_trace_")
-        || symbol == "xiao_runtime_value_copy"
-        || symbol == "xiao_runtime_value_release"
-        || symbol == "xiao_runtime_value_release_strong"
-        || symbol == "xiao_runtime_value_release_any"
-        || symbol == "xiao_runtime_value_release_weak"
-    {
-        components.insert("rc".to_owned());
+    let mut symbols = BTreeSet::new();
+    let mut pending = vec![("main", "entry")];
+    let mut visited = BTreeSet::new();
+    while let Some(key) = pending.pop() {
+        if !visited.insert(key) {
+            continue;
+        }
+        let Some(lines) = blocks.get(&key) else {
+            continue;
+        };
+        for line in lines {
+            if line.starts_with("br ")
+                || line.starts_with("switch ")
+                || line.starts_with("indirectbr ")
+            {
+                for target in line.split("label %").skip(1) {
+                    let label = target
+                        .split(|c: char| !c.is_ascii_alphanumeric() && c != '_' && c != '.')
+                        .next()
+                        .unwrap_or("");
+                    pending.push((key.0, label));
+                }
+            }
+            // Descriptors can retain callback addresses; following every function reference
+            // in reachable blocks keeps registered callbacks while excluding unused bodies.
+            if !line.starts_with(';') {
+                for reference in line.split('@').skip(1) {
+                    let symbol = reference
+                        .split(|c: char| !c.is_ascii_alphanumeric() && c != '_' && c != '.')
+                        .next()
+                        .unwrap_or("");
+                    if symbol.starts_with("xiao_runtime_") {
+                        symbols.insert(symbol);
+                    }
+                    pending.push((symbol, "entry"));
+                }
+            }
+        }
     }
-    if symbol.starts_with("xiao_runtime_weak_")
-        || symbol == "xiao_runtime_value_weak"
-        || symbol == "xiao_runtime_value_release_weak"
-    {
-        components.insert("weak".to_owned());
+    symbols
+}
+
+/// 用可达的密码符号推导产物实际要求的 clock 和 crypto 位。
+pub(crate) fn required_crypto_capabilities(text: &str) -> u64 {
+    reachable_runtime_symbols(text)
+        .into_iter()
+        .filter_map(artifact_components::crypto_operation)
+        .filter_map(|operation| operation.capability().bit())
+        .fold(0, |mask, bits| mask | bits)
+}
+
+/// 手工登记 ABI 入口的跨组件依赖，由 Linux 原生门禁逐个链接静态库导出核对。
+fn runtime_link_dependencies(symbol: &str) -> &'static [&'static str] {
+    if symbol.starts_with("xiao_runtime_cmath_") {
+        // cmath 共享 write_value，输出槽原有的强值经 xiao_runtime_release 释放。
+        return &["xiao_runtime_release"];
     }
-    if symbol.starts_with("xiao_runtime_array_")
-        || symbol.starts_with("xiao_runtime_tuple_")
-        || symbol.starts_with("xiao_runtime_dict_")
-        || symbol.starts_with("xiao_runtime_set_")
-        || symbol.starts_with("xiao_runtime_value_array_")
-        || symbol.starts_with("xiao_runtime_value_tuple_")
-        || symbol.starts_with("xiao_runtime_value_dict_")
-        || symbol.starts_with("xiao_runtime_value_set_")
-        || symbol == "xiao_runtime_value_select"
-    {
-        components.insert("containers".to_owned());
+    if let Some(component) = value_slot_component(symbol) {
+        // 借读值槽共享取消后回收和写入路径，发布库保留弱值释放入口。
+        // JSON/TOML 的字节解析和密码入口直接走强槽写入，只链接强释放。
+        return if component == "crypto"
+            || symbol == "xiao_runtime_json_parse_bytes"
+            || symbol == "xiao_runtime_toml_parse_bytes"
+        {
+            &["xiao_runtime_value_release_strong"]
+        } else {
+            &[
+                "xiao_runtime_value_release_strong",
+                "xiao_runtime_weak_release",
+            ]
+        };
     }
-    if symbol.starts_with("xiao_runtime_table_") || symbol.starts_with("xiao_runtime_value_table_")
-    {
-        components.insert("tables".to_owned());
+    match symbol {
+        // 发布库中这些输出槽写入保留了强值释放入口。
+        "xiao_runtime_array_get"
+        | "xiao_runtime_args_argv"
+        | "xiao_runtime_args_program_name"
+        | "xiao_runtime_concurrency_detached_error_take"
+        | "xiao_runtime_dict_get"
+        | "xiao_runtime_dynamic_member_get"
+        | "xiao_runtime_env_get"
+        | "xiao_runtime_env_unset"
+        | "xiao_runtime_fs_list_dir"
+        | "xiao_runtime_fs_metadata"
+        | "xiao_runtime_fs_remove"
+        | "xiao_runtime_table_get"
+        | "xiao_runtime_table_get_value"
+        | "xiao_runtime_time_format_utc"
+        | "xiao_runtime_time_monotonic"
+        | "xiao_runtime_time_utc_now"
+        | "xiao_runtime_tuple_get" => &["xiao_runtime_value_release_strong"],
+        "xiao_runtime_array_new"
+        | "xiao_runtime_dict_new"
+        | "xiao_runtime_error_take"
+        | "xiao_runtime_lfloat_divide"
+        | "xiao_runtime_set_new"
+        | "xiao_runtime_string_new"
+        | "xiao_runtime_table_new"
+        | "xiao_runtime_tuple_new"
+        | "xiao_runtime_value_binary"
+        | "xiao_runtime_value_cast"
+        | "xiao_runtime_value_chr"
+        | "xiao_runtime_value_dict_keys"
+        | "xiao_runtime_value_dict_values"
+        | "xiao_runtime_value_index_get_dynamic"
+        | "xiao_runtime_value_iter_get"
+        | "xiao_runtime_value_iter_snapshot"
+        | "xiao_runtime_value_select"
+        | "xiao_runtime_value_release_strong"
+        | "xiao_runtime_value_unary" => &["xiao_runtime_release"],
+        "xiao_runtime_value_copy"
+        | "xiao_runtime_value_release"
+        | "xiao_runtime_value_release_any" => &["xiao_runtime_weak_release"],
+        // 这些 C 入口共用带线程入口参数的调度器。
+        "xiao_runtime_concurrency_call"
+        | "xiao_runtime_concurrency_cancel"
+        | "xiao_runtime_concurrency_current_runtime"
+        | "xiao_runtime_concurrency_detach"
+        | "xiao_runtime_concurrency_join"
+        | "xiao_runtime_concurrency_lock"
+        | "xiao_runtime_concurrency_lock_read"
+        | "xiao_runtime_concurrency_lock_write"
+        | "xiao_runtime_concurrency_pool_create"
+        | "xiao_runtime_concurrency_read"
+        | "xiao_runtime_concurrency_runtime_close"
+        | "xiao_runtime_concurrency_runtime_create"
+        | "xiao_runtime_concurrency_shared_mut_create"
+        | "xiao_runtime_concurrency_shared_read"
+        | "xiao_runtime_concurrency_shutdown"
+        | "xiao_runtime_concurrency_spawn"
+        | "xiao_runtime_concurrency_submit"
+        | "xiao_runtime_concurrency_wait" => &["xiao_runtime_concurrency_call_with_entry"],
+        "xiao_runtime_concurrency_call_with_entry" => &[
+            "xiao_runtime_value_release_strong",
+            "xiao_runtime_weak_release",
+        ],
+        "xiao_runtime_table_new_v2" => &["xiao_runtime_table_new_v2_with_args"],
+        "xiao_runtime_table_new_v2_with_args" => &[
+            "xiao_runtime_error_checkpoint_finish",
+            "xiao_runtime_release",
+            "xiao_runtime_weak_release",
+        ],
+        "xiao_runtime_table_call" => &["xiao_runtime_release", "xiao_runtime_weak_release"],
+        _ => &[],
     }
 }
+
+#[cfg(all(test, target_os = "linux"))]
+#[path = "artifact_link_tests.rs"]
+mod link_tests;
+
+#[path = "artifact_components.rs"]
+/// Runtime 符号的组件映射。
+mod artifact_components;
+use artifact_components::add_components_for_symbol;
+pub(crate) use artifact_components::value_slot_component;
 
 /// 返回无法映射到已知组件且不属于调试诊断钩子的 Runtime 符号。
 fn unclassified_runtime_symbols(symbols: &[String]) -> Vec<String> {
@@ -1496,11 +1702,12 @@ mod tests {
     use std::path::Path;
 
     use super::{
-        ArtifactAcceptanceMode, ArtifactRuntimeComposition, ArtifactVerification,
+        ArtifactAcceptanceMode, ArtifactRuntimeComposition, ArtifactVerification, CoffLinkEvidence,
         SymbolTableComparison, SymbolTableReport, SymbolTableStatus, byte_at,
         compare_symbol_table_reports, components_for_symbols, inspect_symbol_table,
-        normalize_symbol, parse_artifact, unclassified_runtime_symbols, verify_artifact,
-        verify_artifact_mode,
+        normalize_symbol, parse_artifact, reachable_runtime_components,
+        unclassified_runtime_symbols, verify_artifact, verify_artifact_mode,
+        verify_artifact_with_link_evidence,
     };
     use crate::{ObjectFormat, TargetDescription};
 
@@ -1530,6 +1737,108 @@ mod tests {
             ]),
             vec!["containers", "rc", "tables", "value", "weak"]
         );
+    }
+
+    /// 只登记从入口可达的 Runtime 调用，并稳定去重所有组件族。
+    #[test]
+    fn derives_reachable_runtime_components_from_llvm_control_flow() {
+        let text = r#"
+declare i32 @xiao_runtime_array_new(ptr, i64, ptr)
+declare i32 @xiao_runtime_dict_new(ptr, i64, ptr)
+declare i32 @xiao_runtime_set_new(ptr, i64, ptr)
+declare i32 @xiao_runtime_table_new(ptr, ptr)
+declare i32 @xiao_runtime_value_str(ptr, ptr)
+declare i32 @xiao_runtime_value_copy(ptr, ptr)
+declare i32 @xiao_runtime_concurrency_finish()
+define i32 @main() {
+entry:
+  call void @xiao_entry()
+  ret i32 0
+}
+define void @xiao_entry() {
+entry:
+  call i32 @xiao_runtime_array_new(ptr null, i64 0, ptr null)
+  call i32 @xiao_runtime_dict_new(ptr null, i64 0, ptr null)
+  call i32 @xiao_runtime_set_new(ptr null, i64 0, ptr null)
+  call i32 @xiao_runtime_table_new(ptr null, ptr null)
+  call i32 @xiao_runtime_value_str(ptr null, ptr null)
+  call i32 @xiao_runtime_value_copy(ptr null, ptr null)
+  switch i32 0, label %done [ i32 0, label %container.calls ]
+container.calls:
+  call i32 @xiao_runtime_dict_new(ptr null, i64 0, ptr null)
+  call i32 @xiao_runtime_set_new(ptr null, i64 0, ptr null)
+  indirectbr ptr null, [label %done]
+done:
+  ret void
+}
+define void @unused() {
+entry:
+  call i32 @xiao_runtime_concurrency_finish()
+  ret void
+}
+"#;
+        assert_eq!(
+            reachable_runtime_components(text),
+            vec!["containers", "rc", "tables", "value", "weak"]
+        );
+    }
+
+    /// ABI 依赖随可达调用登记，产物观测只使用实际符号。
+    #[test]
+    fn declares_link_dependencies_of_reachable_runtime_symbols() {
+        for (symbol, expected) in [
+            ("xiao_runtime_cmath_pow", &["rc", "value"][..]),
+            ("xiao_runtime_lfloat_divide", &["rc", "value"][..]),
+            ("xiao_runtime_array_new", &["containers", "rc"][..]),
+            (
+                "xiao_runtime_table_new_v2",
+                &["rc", "tables", "value", "weak"][..],
+            ),
+            (
+                "xiao_runtime_concurrency_call",
+                &["concurrency", "rc", "value", "weak"][..],
+            ),
+            ("xiao_runtime_error_raise_numeric", &["value"][..]),
+            ("xiao_runtime_time_format_utc", &["rc", "time", "value"][..]),
+            ("xiao_runtime_time_monotonic", &["rc", "time", "value"][..]),
+            ("xiao_runtime_time_utc_now", &["rc", "time", "value"][..]),
+            ("xiao_runtime_time_sleep", &["time"][..]),
+            (
+                "xiao_runtime_args_program_name",
+                &["args", "rc", "value"][..],
+            ),
+            ("xiao_runtime_args_argv", &["args", "rc", "value"][..]),
+            ("xiao_runtime_fs_remove", &["fs", "rc", "value"][..]),
+            (
+                "xiao_runtime_json_parse",
+                &["json", "rc", "value", "weak"][..],
+            ),
+            (
+                "xiao_runtime_json_parse_bytes",
+                &["json", "rc", "value"][..],
+            ),
+            (
+                "xiao_runtime_toml_parse",
+                &["rc", "toml", "value", "weak"][..],
+            ),
+            (
+                "xiao_runtime_toml_parse_bytes",
+                &["rc", "toml", "value"][..],
+            ),
+            ("no_runtime", &[][..]),
+        ] {
+            let text = format!(
+                "define i32 @main() {{\nentry:\n  call void @{symbol}()\n  ret i32 0\n\
+                 unused:\n  call void @xiao_runtime_table_new_v2()\n  ret i32 1\n}}\n\
+                 define void @unused() {{\nentry:\n  call void @xiao_runtime_cmath_pow()\n  ret void\n}}"
+            );
+            assert_eq!(reachable_runtime_components(&text), expected, "{symbol}");
+        }
+
+        for symbol in ["xiao_runtime_cmath_pow", "xiao_runtime_lfloat_divide"] {
+            assert_eq!(components_for_symbols(&[symbol.to_owned()]), ["value"]);
+            assert!(unclassified_runtime_symbols(&[symbol.to_owned()]).is_empty());
+        }
     }
 
     /// 未知 Runtime 符号不能静默丢失，诊断钩子则由独立字段记录。
@@ -1562,6 +1871,7 @@ mod tests {
     fn composition_keeps_declared_and_observed_components_separate() {
         let composition = ArtifactRuntimeComposition {
             object_format: crate::ObjectFormat::Elf,
+            coff_link_identity: None,
             declared_components: vec!["value".to_owned()],
             observed_components: vec!["value".to_owned()],
             runtime_symbols: vec!["xiao_runtime_value_int".to_owned()],
@@ -1590,6 +1900,27 @@ mod tests {
         assert!(inspection.has_symbol("xiao_runtime_value_int"));
     }
 
+    /// ELF 文件名记录即使带有 Runtime 前缀，也不参与组件核对。
+    #[test]
+    fn skips_elf_file_records_without_hiding_runtime_functions() {
+        let target = TargetDescription::linux_x86_64();
+        let name = "xiao_runtime_abi.203ccd76a79bd061-cgu.0";
+        let mut bytes = elf_fixture(name);
+        let path = Path::new("elf-file-record");
+        bytes[0x200 + 24 + 4] = 4;
+        assert!(
+            !parse_artifact(path, &bytes, &target)
+                .unwrap()
+                .has_symbol(name)
+        );
+        bytes[0x200 + 24 + 4] = 2;
+        let inspection = parse_artifact(path, &bytes, &target).unwrap();
+        assert_eq!(
+            unclassified_runtime_symbols(&inspection.symbols),
+            vec![name.to_owned()]
+        );
+    }
+
     /// 解析受控 Mach-O 夹具并规范化符号前缀。
     #[test]
     fn parses_controlled_macho_symbols_and_normalizes_prefix() {
@@ -1607,7 +1938,7 @@ mod tests {
     /// 解析受控 PE/COFF 夹具中的 Runtime 符号。
     #[test]
     fn parses_controlled_pe_coff_symbols() {
-        let bytes = pe_fixture("xiao_runtime_value_int");
+        let bytes = pe_fixture(&["xiao_runtime_value_int"]);
         let inspection = parse_artifact(
             Path::new("pe-fixture"),
             &bytes,
@@ -1616,6 +1947,71 @@ mod tests {
         .expect("PE/COFF 夹具应通过");
         assert_eq!(inspection.object_format, ObjectFormat::Coff);
         assert!(inspection.has_symbol("xiao_runtime_value_int"));
+    }
+
+    #[test]
+    fn readable_coff_rejects_unclassified_runtime_symbol() {
+        let unknown = "xiao_runtime_future_feature";
+        let bytes = pe_fixture(&["xiao_runtime_env_get", unknown]);
+        let target = TargetDescription::windows_x86_64();
+        let inspection = parse_artifact(Path::new("pe-readable"), &bytes, &target).unwrap();
+        assert!(inspection.symbol_table_readable);
+        assert_eq!(components_for_symbols(&inspection.symbols), ["env"]);
+
+        let error = verify_fixture("pe-unclassified", &bytes, &target, &["env"], false)
+            .expect_err("可读 COFF 符号表中的未分类 Runtime 符号必须被拒绝");
+        assert!(
+            error
+                .to_string()
+                .contains(&format!("未分类的 Runtime 符号：{unknown}"))
+        );
+    }
+
+    #[test]
+    fn bound_coff_map_rejects_unclassified_runtime_symbol() {
+        let unknown = "xiao_runtime_future_feature";
+        let target = TargetDescription::windows_x86_64();
+        let mut bytes = pe_fixture(&[]);
+        put_u16(&mut bytes, 0x46, 1);
+        put_u64(&mut bytes, 0x70, 0x1_4000_0000);
+        put_u32(&mut bytes, 0x148 + 8, 0x100);
+        put_u32(&mut bytes, 0x148 + 12, 0x1000);
+        let inspection = parse_artifact(Path::new("pe-stripped"), &bytes, &target).unwrap();
+        assert!(!inspection.symbol_table_readable);
+
+        let path =
+            std::env::temp_dir().join(format!("xiao-artifact-map-{}.exe", std::process::id()));
+        let map = path.with_extension("map");
+        std::fs::write(&path, bytes).unwrap();
+        std::fs::write(
+            &map,
+            format!(
+                "Timestamp is 0\n\
+                     Preferred load address is 0000000140000000\n\
+                     Address Publics by Value Rva+Base\n\
+                     0001:00000000 xiao_runtime_env_get 0000000140001000\n\
+                     0001:00000010 {unknown} 0000000140001010\n\
+                     entry point at 0001:00000000\n"
+            ),
+        )
+        .unwrap();
+        let evidence = CoffLinkEvidence::read(&path, &map, &map).unwrap();
+        assert_eq!(components_for_symbols(&evidence.symbols), ["env"]);
+        let result = verify_artifact_with_link_evidence(
+            &path,
+            &target,
+            &["env".to_owned()],
+            false,
+            Some(&evidence),
+        );
+        let _ = std::fs::remove_file(&path);
+        let _ = std::fs::remove_file(&map);
+        let error = result.expect_err("绑定 map 中的未分类 Runtime 符号必须被拒绝");
+        assert!(
+            error
+                .to_string()
+                .contains(&format!("未分类的 Runtime 符号：{unknown}"))
+        );
     }
 
     /// 拒绝纯静态产物中意外出现 Runtime 符号。
@@ -1674,7 +2070,7 @@ mod tests {
             ),
             (
                 "pe",
-                pe_fixture("xiao_runtime_array_new"),
+                pe_fixture(&["xiao_runtime_array_new"]),
                 TargetDescription::windows_x86_64(),
             ),
         ];
@@ -1777,13 +2173,13 @@ mod tests {
         let target = TargetDescription::windows_x86_64();
         let readable = inspect_fixture_symbol_table(
             "pe-readable-symbols",
-            &pe_fixture("xiao_runtime_value_int"),
+            &pe_fixture(&["xiao_runtime_value_int"]),
             &target,
         )
         .expect("带 COFF 表的 PE 应可读");
         assert_eq!(readable.status, SymbolTableStatus::Readable);
 
-        let mut stripped = pe_fixture("xiao_runtime_value_int");
+        let mut stripped = pe_fixture(&["xiao_runtime_value_int"]);
         put_u32(&mut stripped, 0x4c, 0);
         put_u32(&mut stripped, 0x50, 0);
         let unavailable = inspect_fixture_symbol_table("pe-no-coff-symbols", &stripped, &target)
@@ -2013,25 +2409,38 @@ mod tests {
         bytes
     }
 
-    /// 构造包含一个符号的最小 PE/COFF 夹具。
-    fn pe_fixture(symbol: &str) -> Vec<u8> {
-        let strings = format!("\0\0\0\0{symbol}\0").into_bytes();
+    /// 构造带给定符号表的最小 PE/COFF 夹具。
+    fn pe_fixture(symbols: &[&str]) -> Vec<u8> {
         let optional_offset = 0x58;
-        let symbol_offset = optional_offset + 0xf0;
-        let string_offset = symbol_offset + 18;
-        let mut bytes = vec![0_u8; 0x240];
+        let optional_size = 0xf0;
+        let symbol_offset = optional_offset + optional_size;
+        let string_offset = symbol_offset + symbols.len() * 18;
+        let mut bytes = vec![0_u8; 0x240.max(string_offset + 4)];
         bytes[..2].copy_from_slice(b"MZ");
         put_u32(&mut bytes, 0x3c, 0x40);
         bytes[0x40..0x44].copy_from_slice(b"PE\0\0");
         put_u16(&mut bytes, 0x44, 0x8664);
-        put_u32(&mut bytes, 0x4c, symbol_offset as u32);
-        put_u32(&mut bytes, 0x50, 1);
-        put_u16(&mut bytes, 0x54, 0xf0);
+        put_u16(&mut bytes, 0x54, optional_size as u16);
         put_u16(&mut bytes, optional_offset, 0x20b);
         put_u32(&mut bytes, optional_offset + 108, 0);
-        put_u32(&mut bytes, symbol_offset + 4, 4);
-        put_u32(&mut bytes, string_offset, strings.len() as u32);
-        bytes[string_offset + 4..string_offset + strings.len()].copy_from_slice(&strings[4..]);
+        if !symbols.is_empty() {
+            put_u32(&mut bytes, 0x4c, symbol_offset as u32);
+            put_u32(&mut bytes, 0x50, symbols.len() as u32);
+            let mut strings = vec![0; 4];
+            for (index, symbol) in symbols.iter().enumerate() {
+                put_u32(
+                    &mut bytes,
+                    symbol_offset + index * 18 + 4,
+                    strings.len() as u32,
+                );
+                strings.extend_from_slice(symbol.as_bytes());
+                strings.push(0);
+            }
+            let string_size = strings.len();
+            put_u32(&mut strings, 0, string_size as u32);
+            bytes.resize(bytes.len().max(string_offset + string_size), 0);
+            bytes[string_offset..string_offset + string_size].copy_from_slice(&strings);
+        }
         bytes
     }
 

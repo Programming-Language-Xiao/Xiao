@@ -1,0 +1,474 @@
+host=Linux 6.6.114.1-microsoft-standard-WSL2 x86_64 target=x86_64-unknown-linux-gnu task=/tmp/xiao-b6-0-scopw3gt
+B|Cargo.lock|2694|7c3fcee801951d697aeb2374d1ab8294513152d9c5c70323b9aadb2fc49bb502
+$ ["rustc", "+1.96.0", "-vV"]
+rustc 1.96.0 (ac68faa20 2026-05-25)
+binary: rustc
+commit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96
+commit-date: 2026-05-25
+host: x86_64-unknown-linux-gnu
+release: 1.96.0
+LLVM version: 22.1.2
+[exit 0]
+$ ["cargo", "+1.96.0", "-V"]
+cargo 1.96.0 (30a34c682 2026-05-25)
+[exit 0]
+python=3.14.4
+P|baseline
+$ ["cargo", "+1.96.0", "tree", "--locked", "--target", "x86_64-unknown-linux-gnu", "-e", "features", "--no-default-features"]
+    Updating crates.io index
+    Blocking waiting for file lock on package cache
+xiao-b6-host-probe v0.0.0 (/tmp/xiao-b6-0-scopw3gt)
+[exit 0]
+$ ["cargo", "+1.96.0", "build", "--release", "--target-dir", "/tmp/xiao-b6-0-scopw3gt/baseline", "--locked", "--target", "x86_64-unknown-linux-gnu", "--no-default-features"]
+    Blocking waiting for file lock on package cache
+   Compiling xiao-b6-host-probe v0.0.0 (/tmp/xiao-b6-0-scopw3gt)
+    Finished `release` profile [optimized] target(s) in 4.67s
+[exit 0]
+B|xiao-b6-host-probe|476280|dab360c26849aecb3b9277d802f4a11ac28f725acd9ac5a2d8b36517e8f04ab8
+$ ["/tmp/xiao-b6-0-scopw3gt/baseline/x86_64-unknown-linux-gnu/release/xiao-b6-host-probe"]
+V|fmt|string-bytes-and-scalars|6 3
+V|fmt|host-width|界界猫界界界
+V|fmt|host-int-min-twos-complement|8000000000000000
+V|fmt|signed-int-min|-8000000000000000
+V|fmt|tie|1.2 1.8 -1.2
+V|fmt|signed-zero|-0.00 -0.00
+V|fmt|nonfinite|NaN inf -inf
+V|fmt|smallest|0.00000000000000000
+V|fmt|max-digits|327
+V|fmt|tutorial|{界界猫界界界}
+V|fmt|tutorial|0000FF
+V|fmt|tutorial|-8000000000000000
+V|fmt|tutorial|1.2 / -0.00
+[exit 0]
+P|selected
+$ ["cargo", "+1.96.0", "tree", "--locked", "--target", "x86_64-unknown-linux-gnu", "-e", "features"]
+ Downloading crates ...
+  Downloaded aho-corasick v1.1.5
+  Downloaded regex-syntax v0.8.12
+  Downloaded regex-automata v0.4.19
+xiao-b6-host-probe v0.0.0 (/tmp/xiao-b6-0-scopw3gt)
+├── adler2 feature "std"
+│   └── adler2 v2.0.1
+├── crc32fast feature "std"
+│   └── crc32fast v1.5.2
+│       └── cfg-if feature "default"
+│           └── cfg-if v1.0.5
+├── flate2 feature "rust_backend"
+│   ├── flate2 v1.1.10
+│   │   ├── crc32fast v1.5.2 (*)
+│   │   ├── miniz_oxide feature "default"
+│   │   │   ├── miniz_oxide v0.9.1
+│   │   │   │   ├── adler2 v2.0.1
+│   │   │   │   └── simd-adler32 v0.3.10
+│   │   │   └── miniz_oxide feature "with-alloc"
+│   │   │       └── miniz_oxide v0.9.1 (*)
+│   │   └── miniz_oxide feature "simd"
+│   │       ├── miniz_oxide v0.9.1 (*)
+│   │       └── miniz_oxide feature "simd-adler32"
+│   │           └── miniz_oxide v0.9.1 (*)
+│   ├── flate2 feature "any_impl"
+│   │   └── flate2 v1.1.10 (*)
+│   └── flate2 feature "miniz_oxide"
+│       ├── flate2 v1.1.10 (*)
+│       └── flate2 feature "any_impl" (*)
+├── regex-automata feature "nfa-pikevm"
+│   ├── regex-automata v0.4.19
+│   │   └── regex-syntax v0.8.12
+│   └── regex-automata feature "nfa-thompson"
+│       ├── regex-automata v0.4.19 (*)
+│       └── regex-automata feature "alloc"
+│           └── regex-automata v0.4.19 (*)
+├── regex-automata feature "std"
+│   ├── regex-automata v0.4.19 (*)
+│   ├── regex-automata feature "alloc" (*)
+│   └── regex-syntax feature "std"
+│       └── regex-syntax v0.8.12
+├── regex-automata feature "syntax"
+│   ├── regex-automata v0.4.19 (*)
+│   └── regex-automata feature "alloc" (*)
+├── regex-automata feature "unicode"
+│   ├── regex-automata v0.4.19 (*)
+│   ├── regex-automata feature "unicode-age"
+│   │   ├── regex-automata v0.4.19 (*)
+│   │   └── regex-syntax feature "unicode-age"
+│   │       └── regex-syntax v0.8.12
+│   ├── regex-automata feature "unicode-bool"
+│   │   ├── regex-automata v0.4.19 (*)
+│   │   └── regex-syntax feature "unicode-bool"
+│   │       └── regex-syntax v0.8.12
+│   ├── regex-automata feature "unicode-case"
+│   │   ├── regex-automata v0.4.19 (*)
+│   │   └── regex-syntax feature "unicode-case"
+│   │       └── regex-syntax v0.8.12
+│   ├── regex-automata feature "unicode-gencat"
+│   │   ├── regex-automata v0.4.19 (*)
+│   │   └── regex-syntax feature "unicode-gencat"
+│   │       └── regex-syntax v0.8.12
+│   ├── regex-automata feature "unicode-perl"
+│   │   ├── regex-automata v0.4.19 (*)
+│   │   └── regex-syntax feature "unicode-perl"
+│   │       └── regex-syntax v0.8.12
+│   ├── regex-automata feature "unicode-script"
+│   │   ├── regex-automata v0.4.19 (*)
+│   │   └── regex-syntax feature "unicode-script"
+│   │       └── regex-syntax v0.8.12
+│   ├── regex-automata feature "unicode-segment"
+│   │   ├── regex-automata v0.4.19 (*)
+│   │   └── regex-syntax feature "unicode-segment"
+│   │       └── regex-syntax v0.8.12
+│   ├── regex-automata feature "unicode-word-boundary"
+│   │   └── regex-automata v0.4.19 (*)
+│   └── regex-syntax feature "unicode"
+│       ├── regex-syntax v0.8.12
+│       ├── regex-syntax feature "unicode-age" (*)
+│       ├── regex-syntax feature "unicode-bool" (*)
+│       ├── regex-syntax feature "unicode-case" (*)
+│       ├── regex-syntax feature "unicode-gencat" (*)
+│       ├── regex-syntax feature "unicode-perl" (*)
+│       ├── regex-syntax feature "unicode-script" (*)
+│       └── regex-syntax feature "unicode-segment" (*)
+├── regex-syntax feature "std" (*)
+└── regex-syntax feature "unicode" (*)
+[exit 0]
+$ ["cargo", "+1.96.0", "build", "--release", "--target-dir", "/tmp/xiao-b6-0-scopw3gt/selected", "--locked", "--target", "x86_64-unknown-linux-gnu"]
+   Compiling crc32fast v1.5.2
+   Compiling cfg-if v1.0.5
+   Compiling adler2 v2.0.1
+   Compiling simd-adler32 v0.3.10
+   Compiling regex-syntax v0.8.12
+   Compiling miniz_oxide v0.9.1
+   Compiling flate2 v1.1.10
+   Compiling regex-automata v0.4.19
+   Compiling xiao-b6-host-probe v0.0.0 (/tmp/xiao-b6-0-scopw3gt)
+    Finished `release` profile [optimized] target(s) in 6.00s
+[exit 0]
+B|xiao-b6-host-probe|2066296|c9c9ea29dba5cadd7aee0f460f5564073c0a65819016c5d6d1d749e97eee875e
+$ ["/tmp/xiao-b6-0-scopw3gt/selected/x86_64-unknown-linux-gnu/release/xiao-b6-host-probe"]
+V|pike|reject|"(a)\\1" REGEX_UNSUPPORTED_SYNTAX
+V|pike|reject|"(?<=x)y" REGEX_UNSUPPORTED_SYNTAX
+V|pike|reject|"(?=a)" REGEX_UNSUPPORTED_SYNTAX
+V|pike|reject|"(a+)+" REGEX_UNSUPPORTED_SYNTAX
+V|pike|reject|"ab**" REGEX_UNSUPPORTED_SYNTAX
+V|pike|reject|"(?:ab?){2}" REGEX_UNSUPPORTED_SYNTAX
+V|pike|reject|"(?u:a)" REGEX_UNSUPPORTED_SYNTAX
+V|pike|reject|"(?P<word>a)" REGEX_UNSUPPORTED_SYNTAX
+V|pike|reject|"[a&&b]" REGEX_UNSUPPORTED_SYNTAX
+V|pike|reject|"\\b{start}" REGEX_UNSUPPORTED_SYNTAX
+V|pike|reject|"\\p{XiaoFake}" REGEX_INVALID_PATTERN
+V|pike|reject|"[" REGEX_INVALID_PATTERN
+V|pike|reject|"a{1025}" REGEX_LIMIT_EXCEEDED
+V|pike|reject|"\\pL{1024}" REGEX_LIMIT_EXCEEDED
+V|pike|boundary|pattern-at Ok(())
+V|pike|boundary|pattern-over Err("REGEX_LIMIT_EXCEEDED")
+V|pike|boundary|depth-32 Ok(())
+V|pike|boundary|depth-33 Err("REGEX_LIMIT_EXCEEDED")
+V|pike|boundary|groups-16 Ok(())
+V|pike|boundary|groups-17 Err("REGEX_LIMIT_EXCEEDED")
+V|pike|boundary|repeat-1024 Ok(())
+V|pike|boundary|repeat-1025 Err("REGEX_LIMIT_EXCEEDED")
+V|pike|span|"\\p{Script=Greek}+" "x Ωμ y" [2, 4]
+V|pike|span|"(?i:k)" "K" [0, 1]
+V|pike|span|"\\d" "𝟙" [0, 1]
+V|pike|span|"[0-9]" "𝟙" []
+V|pike|span|"[[:alpha:]]" "猫" []
+V|pike|span|"(?i:ß)" "SS" []
+V|pike|span|"\\s" "\u{2003}" [0, 1]
+V|pike|span|"\\b\\w+\\b" " 猫 " [1, 2]
+V|pike|span|"\\p{Age=16.0}" "Ᲊ" [0, 1]
+V|pike|span|"(?m)^.$" "X\r\nY\n" [3, 4]
+V|pike|span|"(?s)." "\n" [0, 1]
+V|pike|span|"X$" "X\n" []
+V|pike|span|"a|aa" "aa" [0, 1]
+V|pike|span|"a+?" "aa" [0, 1]
+V|pike|span|"(a)?(b*)" "b" [0, 1, -1, -1, 0, 1]
+V|pike|span|"(ab)+" "abab" [0, 4, 2, 4]
+V|pike|span|"" "🙂" [0, 0]
+V|pike|tutorial|1
+V|pike|tutorial|5
+V|pike|tutorial|1
+V|pike|tutorial|2
+V|pike|tutorial|3
+V|pike|tutorial|5
+V|pike|tutorial|true
+V|pike|tutorial|false
+V|pike|tutorial|42:猫$ 7:Ω$
+V|pike|tutorial|-猫-🙂-
+V|pike|tutorial|REGEX_UNSUPPORTED_SYNTAX
+V|pike|alternate-full|true
+V|pike|replace-1024|1024
+V|pike|replace-1025|REGEX_LIMIT_EXCEEDED
+V|pike|replace-work|REGEX_LIMIT_EXCEEDED
+S|pike|"\\p{L}+"|states=304 slots=2 nfa=16148 cache=14624
+M|pike|"\\p{L}+"|4096 true 2124 ns
+M|pike|"\\p{L}+"|16384 true 701 ns
+M|pike|"\\p{L}+"|65536 true 521 ns
+M|pike|"\\p{L}+"|262144 true 491 ns
+S|pike|"(?:a|aa)+z"|states=10 slots=2 nfa=804 cache=512
+M|pike|"(?:a|aa)+z"|4096 false 354189 ns
+M|pike|"(?:a|aa)+z"|16384 false 1437921 ns
+M|pike|"(?:a|aa)+z"|65536 false 5831557 ns
+M|pike|"(?:a|aa)+z"|262144 false 23280888 ns
+S|pike|"a{1024}"|states=1029 slots=2 nfa=25260 cache=49424
+M|pike|"a{1024}"|4096 true 9940814 ns
+M|pike|"a{1024}"|16384 true 9938385 ns
+M|pike|"a{1024}"|65536 true 10010489 ns
+M|pike|"a{1024}"|262144 true 11158064 ns
+V|pike|bounded-fuzz|2048 164
+V|codec|vector|gzip-rfc1952-binary gzip ok:5869616f00ff
+V|codec|vector|gzip-all-options gzip ok:5869616f00ff
+V|codec|vector|gzip-header-crc gzip COMPRESSION_CHECKSUM_MISMATCH
+V|codec|vector|gzip-extra-short gzip COMPRESSION_TRUNCATED
+V|codec|vector|gzip-name-short gzip COMPRESSION_TRUNCATED
+V|codec|vector|gzip-reserved-flag gzip COMPRESSION_INVALID_DATA
+V|codec|vector|gzip-method gzip COMPRESSION_INVALID_DATA
+V|codec|vector|gzip-short-header gzip COMPRESSION_TRUNCATED
+V|codec|vector|gzip-short-deflate gzip COMPRESSION_TRUNCATED
+V|codec|vector|gzip-invalid-block gzip COMPRESSION_INVALID_DATA
+V|codec|vector|gzip-short-trailer gzip COMPRESSION_TRUNCATED
+V|codec|vector|gzip-bad-crc gzip COMPRESSION_CHECKSUM_MISMATCH
+V|codec|vector|gzip-bad-isize gzip COMPRESSION_CHECKSUM_MISMATCH
+V|codec|vector|gzip-second-member gzip COMPRESSION_TRAILING_DATA
+V|codec|host-multi-gzip|5869616f00ff5869616f00ff
+V|codec|vector|gzip-zero-tail gzip COMPRESSION_TRAILING_DATA
+V|codec|vector|zlib-rfc1950-binary zlib ok:5869616f00ff
+V|codec|vector|zlib-small-window zlib COMPRESSION_UNSUPPORTED_WINDOW
+V|codec|host-window-9|5869616f00ff
+V|codec|vector|zlib-fdict zlib COMPRESSION_DICTIONARY_REQUIRED
+V|codec|vector|zlib-fdict-short zlib COMPRESSION_TRUNCATED
+V|codec|vector|zlib-bad-fcheck zlib COMPRESSION_INVALID_DATA
+V|codec|vector|zlib-short-header zlib COMPRESSION_TRUNCATED
+V|codec|vector|zlib-invalid-block zlib COMPRESSION_INVALID_DATA
+V|codec|vector|zlib-short-trailer zlib COMPRESSION_TRUNCATED
+V|codec|vector|zlib-bad-adler zlib COMPRESSION_CHECKSUM_MISMATCH
+V|codec|vector|zlib-tail zlib COMPRESSION_TRAILING_DATA
+V|codec|vector|zlib-raw-deflate zlib COMPRESSION_INVALID_DATA
+V|codec|packed|gzip 0 1f8b08000000000000ff010400fbff5869616fd12e10c904000000
+V|codec|packed|zlib 0 7801010400fbff5869616f03d00192
+V|codec|packed|gzip 1 1f8b08000000000004ff8bc84ccc0700d12e10c904000000
+V|codec|packed|zlib 1 78018bc84ccc070003d00192
+V|codec|packed|gzip 2 1f8b08000000000000ff8bc84ccc0700d12e10c904000000
+V|codec|packed|zlib 2 785e8bc84ccc070003d00192
+V|codec|packed|gzip 3 1f8b08000000000000ff8bc84ccc0700d12e10c904000000
+V|codec|packed|zlib 3 785e8bc84ccc070003d00192
+V|codec|packed|gzip 4 1f8b08000000000000ff8bc84ccc0700d12e10c904000000
+V|codec|packed|zlib 4 785e8bc84ccc070003d00192
+V|codec|packed|gzip 5 1f8b08000000000000ff8bc84ccc0700d12e10c904000000
+V|codec|packed|zlib 5 785e8bc84ccc070003d00192
+V|codec|packed|gzip 6 1f8b08000000000000ff8bc84ccc0700d12e10c904000000
+V|codec|packed|zlib 6 789c8bc84ccc070003d00192
+V|codec|packed|gzip 7 1f8b08000000000000ff8bc84ccc0700d12e10c904000000
+V|codec|packed|zlib 7 78da8bc84ccc070003d00192
+V|codec|packed|gzip 8 1f8b08000000000000ff8bc84ccc0700d12e10c904000000
+V|codec|packed|zlib 8 78da8bc84ccc070003d00192
+V|codec|packed|gzip 9 1f8b08000000000002ff8bc84ccc0700d12e10c904000000
+V|codec|packed|zlib 9 78da8bc84ccc070003d00192
+V|codec|expansion-bound|gzip 1051 1051 COMPRESSION_LIMIT_EXCEEDED
+V|codec|bounded-fuzz|gzip 2048 1810
+V|codec|expansion-bound|zlib 1039 1039 COMPRESSION_LIMIT_EXCEEDED
+V|codec|bounded-fuzz|zlib 2048 2048
+V|codec|incompressible|262144 262207 756d3726
+M|codec|incompressible|262144 10955935 208829 ns
+V|codec|incompressible|524288 524391 12adcf48
+M|codec|incompressible|524288 22032745 375042 ns
+V|codec|incompressible|1048576 1048764 c77d57fe
+M|codec|incompressible|1048576 43379984 1268812 ns
+V|fmt|string-bytes-and-scalars|6 3
+V|fmt|host-width|界界猫界界界
+V|fmt|host-int-min-twos-complement|8000000000000000
+V|fmt|signed-int-min|-8000000000000000
+V|fmt|tie|1.2 1.8 -1.2
+V|fmt|signed-zero|-0.00 -0.00
+V|fmt|nonfinite|NaN inf -inf
+V|fmt|smallest|0.00000000000000000
+V|fmt|max-digits|327
+V|fmt|tutorial|{界界猫界界界}
+V|fmt|tutorial|0000FF
+V|fmt|tutorial|-8000000000000000
+V|fmt|tutorial|1.2 / -0.00
+[exit 0]
+P|high-level
+$ ["cargo", "+1.96.0", "tree", "--locked", "--target", "x86_64-unknown-linux-gnu", "-e", "features", "--no-default-features", "--features", "high-level"]
+ Downloading crates ...
+  Downloaded regex v1.13.2
+xiao-b6-host-probe v0.0.0 (/tmp/xiao-b6-0-scopw3gt)
+├── regex feature "perf"
+│   ├── regex v1.13.2
+│   │   ├── aho-corasick v1.1.5
+│   │   │   └── memchr v2.8.3
+│   │   ├── memchr v2.8.3
+│   │   ├── regex-syntax v0.8.12
+│   │   ├── regex-automata feature "alloc"
+│   │   │   └── regex-automata v0.4.19
+│   │   │       ├── aho-corasick v1.1.5 (*)
+│   │   │       ├── memchr v2.8.3
+│   │   │       └── regex-syntax v0.8.12
+│   │   ├── regex-automata feature "meta"
+│   │   │   ├── regex-automata v0.4.19 (*)
+│   │   │   ├── regex-automata feature "nfa-pikevm"
+│   │   │   │   ├── regex-automata v0.4.19 (*)
+│   │   │   │   └── regex-automata feature "nfa-thompson"
+│   │   │   │       ├── regex-automata v0.4.19 (*)
+│   │   │   │       └── regex-automata feature "alloc" (*)
+│   │   │   └── regex-automata feature "syntax"
+│   │   │       ├── regex-automata v0.4.19 (*)
+│   │   │       └── regex-automata feature "alloc" (*)
+│   │   ├── regex-automata feature "nfa-pikevm" (*)
+│   │   └── regex-automata feature "syntax" (*)
+│   ├── regex feature "perf-backtrack"
+│   │   ├── regex v1.13.2 (*)
+│   │   └── regex-automata feature "nfa-backtrack"
+│   │       ├── regex-automata v0.4.19 (*)
+│   │       └── regex-automata feature "nfa-thompson" (*)
+│   ├── regex feature "perf-cache"
+│   │   └── regex v1.13.2 (*)
+│   ├── regex feature "perf-dfa"
+│   │   ├── regex v1.13.2 (*)
+│   │   └── regex-automata feature "hybrid"
+│   │       ├── regex-automata v0.4.19 (*)
+│   │       ├── regex-automata feature "alloc" (*)
+│   │       └── regex-automata feature "nfa-thompson" (*)
+│   ├── regex feature "perf-inline"
+│   │   ├── regex v1.13.2 (*)
+│   │   └── regex-automata feature "perf-inline"
+│   │       └── regex-automata v0.4.19 (*)
+│   ├── regex feature "perf-literal"
+│   │   ├── regex v1.13.2 (*)
+│   │   └── regex-automata feature "perf-literal"
+│   │       ├── regex-automata v0.4.19 (*)
+│   │       ├── regex-automata feature "perf-literal-multisubstring"
+│   │       │   └── regex-automata v0.4.19 (*)
+│   │       └── regex-automata feature "perf-literal-substring"
+│   │           ├── regex-automata v0.4.19 (*)
+│   │           └── aho-corasick feature "perf-literal"
+│   │               └── aho-corasick v1.1.5 (*)
+│   └── regex feature "perf-onepass"
+│       ├── regex v1.13.2 (*)
+│       └── regex-automata feature "dfa-onepass"
+│           ├── regex-automata v0.4.19 (*)
+│           └── regex-automata feature "nfa-thompson" (*)
+├── regex feature "std"
+│   ├── regex v1.13.2 (*)
+│   ├── aho-corasick feature "std"
+│   │   ├── aho-corasick v1.1.5 (*)
+│   │   └── memchr feature "std"
+│   │       ├── memchr v2.8.3
+│   │       └── memchr feature "alloc"
+│   │           └── memchr v2.8.3
+│   ├── memchr feature "std" (*)
+│   ├── regex-automata feature "std"
+│   │   ├── regex-automata v0.4.19 (*)
+│   │   ├── aho-corasick feature "std" (*)
+│   │   ├── memchr feature "std" (*)
+│   │   ├── regex-automata feature "alloc" (*)
+│   │   └── regex-syntax feature "std"
+│   │       └── regex-syntax v0.8.12
+│   └── regex-syntax feature "std" (*)
+└── regex feature "unicode"
+    ├── regex v1.13.2 (*)
+    ├── regex feature "unicode-age"
+    │   ├── regex v1.13.2 (*)
+    │   ├── regex-automata feature "unicode-age"
+    │   │   ├── regex-automata v0.4.19 (*)
+    │   │   └── regex-syntax feature "unicode-age"
+    │   │       └── regex-syntax v0.8.12
+    │   └── regex-syntax feature "unicode-age" (*)
+    ├── regex feature "unicode-bool"
+    │   ├── regex v1.13.2 (*)
+    │   ├── regex-automata feature "unicode-bool"
+    │   │   ├── regex-automata v0.4.19 (*)
+    │   │   └── regex-syntax feature "unicode-bool"
+    │   │       └── regex-syntax v0.8.12
+    │   └── regex-syntax feature "unicode-bool" (*)
+    ├── regex feature "unicode-case"
+    │   ├── regex v1.13.2 (*)
+    │   ├── regex-automata feature "unicode-case"
+    │   │   ├── regex-automata v0.4.19 (*)
+    │   │   └── regex-syntax feature "unicode-case"
+    │   │       └── regex-syntax v0.8.12
+    │   └── regex-syntax feature "unicode-case" (*)
+    ├── regex feature "unicode-gencat"
+    │   ├── regex v1.13.2 (*)
+    │   ├── regex-automata feature "unicode-gencat"
+    │   │   ├── regex-automata v0.4.19 (*)
+    │   │   └── regex-syntax feature "unicode-gencat"
+    │   │       └── regex-syntax v0.8.12
+    │   └── regex-syntax feature "unicode-gencat" (*)
+    ├── regex feature "unicode-perl"
+    │   ├── regex v1.13.2 (*)
+    │   ├── regex-automata feature "unicode-perl"
+    │   │   ├── regex-automata v0.4.19 (*)
+    │   │   └── regex-syntax feature "unicode-perl"
+    │   │       └── regex-syntax v0.8.12
+    │   ├── regex-automata feature "unicode-word-boundary"
+    │   │   └── regex-automata v0.4.19 (*)
+    │   └── regex-syntax feature "unicode-perl" (*)
+    ├── regex feature "unicode-script"
+    │   ├── regex v1.13.2 (*)
+    │   ├── regex-automata feature "unicode-script"
+    │   │   ├── regex-automata v0.4.19 (*)
+    │   │   └── regex-syntax feature "unicode-script"
+    │   │       └── regex-syntax v0.8.12
+    │   └── regex-syntax feature "unicode-script" (*)
+    ├── regex feature "unicode-segment"
+    │   ├── regex v1.13.2 (*)
+    │   ├── regex-automata feature "unicode-segment"
+    │   │   ├── regex-automata v0.4.19 (*)
+    │   │   └── regex-syntax feature "unicode-segment"
+    │   │       └── regex-syntax v0.8.12
+    │   └── regex-syntax feature "unicode-segment" (*)
+    ├── regex-automata feature "unicode"
+    │   ├── regex-automata v0.4.19 (*)
+    │   ├── regex-automata feature "unicode-age" (*)
+    │   ├── regex-automata feature "unicode-bool" (*)
+    │   ├── regex-automata feature "unicode-case" (*)
+    │   ├── regex-automata feature "unicode-gencat" (*)
+    │   ├── regex-automata feature "unicode-perl" (*)
+    │   ├── regex-automata feature "unicode-script" (*)
+    │   ├── regex-automata feature "unicode-segment" (*)
+    │   ├── regex-automata feature "unicode-word-boundary" (*)
+    │   └── regex-syntax feature "unicode"
+    │       ├── regex-syntax v0.8.12
+    │       ├── regex-syntax feature "unicode-age" (*)
+    │       ├── regex-syntax feature "unicode-bool" (*)
+    │       ├── regex-syntax feature "unicode-case" (*)
+    │       ├── regex-syntax feature "unicode-gencat" (*)
+    │       ├── regex-syntax feature "unicode-perl" (*)
+    │       ├── regex-syntax feature "unicode-script" (*)
+    │       └── regex-syntax feature "unicode-segment" (*)
+    └── regex-syntax feature "unicode" (*)
+[exit 0]
+$ ["cargo", "+1.96.0", "build", "--release", "--target-dir", "/tmp/xiao-b6-0-scopw3gt/high-level", "--locked", "--target", "x86_64-unknown-linux-gnu", "--no-default-features", "--features", "high-level"]
+   Compiling memchr v2.8.3
+   Compiling regex-syntax v0.8.12
+   Compiling aho-corasick v1.1.5
+   Compiling regex-automata v0.4.19
+   Compiling regex v1.13.2
+   Compiling xiao-b6-host-probe v0.0.0 (/tmp/xiao-b6-0-scopw3gt)
+    Finished `release` profile [optimized] target(s) in 9.57s
+[exit 0]
+B|xiao-b6-host-probe|2791008|9b9c1da6c96bb88e98daef69279087d72a1881574d99cb08e74f11d16140be4f
+$ ["/tmp/xiao-b6-0-scopw3gt/high-level/x86_64-unknown-linux-gnu/release/xiao-b6-host-probe"]
+V|high-level|utf8-byte-span|4..10
+V|high-level|nested|true
+V|high-level|rejected|"(a)\\1" true
+V|high-level|rejected|"(?=a)" true
+V|high-level|rejected|"\\p{MadeUp}" true
+V|high-level|replacement|42:猫$-
+V|high-level|tiny-size|true
+M|high-level|suffix-rescan|1024 1024 1699060 ns
+M|high-level|suffix-rescan|2048 2048 6586698 ns
+M|high-level|suffix-rescan|4096 4096 27523811 ns
+V|fmt|string-bytes-and-scalars|6 3
+V|fmt|host-width|界界猫界界界
+V|fmt|host-int-min-twos-complement|8000000000000000
+V|fmt|signed-int-min|-8000000000000000
+V|fmt|tie|1.2 1.8 -1.2
+V|fmt|signed-zero|-0.00 -0.00
+V|fmt|nonfinite|NaN inf -inf
+V|fmt|smallest|0.00000000000000000
+V|fmt|max-digits|327
+V|fmt|tutorial|{界界猫界界界}
+V|fmt|tutorial|0000FF
+V|fmt|tutorial|-8000000000000000
+V|fmt|tutorial|1.2 / -0.00
+[exit 0]

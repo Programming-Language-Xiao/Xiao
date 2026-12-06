@@ -1,0 +1,25 @@
+   Compiling xiao-driver v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-driver)
+    Finished `test` profile [optimized] target(s) in 7.40s
+     Running tests\20o_b3_carrier.rs (D:\project\Xiao\Xiao\target\b3-6c-541e1cfc\cargo\debug\deps\20o_b3_carrier-980b8c48b216d6ac.exe)
+
+thread 'carrier_replays_xiaoc_and_xar' (36148) panicked at crates\xiao-driver\tests\20o_b3_carrier\replays.rs:257:5:
+隔离子进程退出 Some(101)
+
+running 1 test
+test carrier_replays_xiaoc_and_xar ... FAILED
+
+failures:
+
+failures:
+    carrier_replays_xiaoc_and_xar
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.02s
+
+
+
+thread 'carrier_replays_xiaoc_and_xar' (56080) panicked at crates\xiao-driver\tests\20o_b3_carrier\replays.rs:321:10:
+called `Result::unwrap()` on an `Err` value: FrontendError { diagnostics: [Diagnostic { code: "X02-TYPE-002", message_id: "x02.type.duplicate_declaration", params: {}, severity: Error, span: Some(SourceSpan { start: 21, end: 28 }), message: "duplicate binding: ascii:utc_now" }, Diagnostic { code: "X02-TYPE-002", message_id: "x02.type.duplicate_declaration", params: {}, severity: Error, span: Some(SourceSpan { start: 30, end: 40 }), message: "duplicate binding: ascii:format_utc" }] }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+error: test failed, to rerun pass `-p xiao-driver --test 20o_b3_carrier`

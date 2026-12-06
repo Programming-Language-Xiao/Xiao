@@ -1,0 +1,33 @@
+
+running 28 tests
+test numeric_values::random::tests::random_allocation_and_interruption_reclaim_results_and_retry ... ok
+test numeric_values::random::tests::random_wrong_handle_precedes_run_control ... ok
+test numeric_values::random::tests::frozen_random_vectors_and_manifest ... ok
+test numeric_values::statistics::tests::statistics_allocation_failure_reclaims_and_retries ... ok
+test numeric_values::random::tests::random_state_aliases_replay_across_threads ... ok
+test numeric_values::random::tests::random_seed_range_collisions_and_wraparound ... ok
+test numeric_values::statistics::tests::frozen_statistics_vectors_and_permutations ... ok
+test numeric_values::statistics::tests::statistics_half_spacing_error_bound ... ok
+test numeric_values::statistics::tests::statistics_checkpoints_cover_scan_reduction_and_merge ... ok
+test numeric_values::statistics::tests::statistics_midpoint_ties_and_overflow_threshold ... ok
+test numeric_values::tests::allocation_and_interruption_reclaim_results_and_retry ... ok
+test numeric_values::tests::checkpoints_bound_scans_and_bigint_results ... ok
+test numeric_values::statistics::tests::statistics_error_identities_and_validation_order ... ok
+test numeric_values::tests::decimal_all_rounding_modes_and_single_rounding ... ok
+test numeric_values::tests::decimal_b2_bridges_ignore_display_zeros ... ok
+test numeric_values::tests::decimal_input_limits_and_error_order ... ok
+test numeric_values::tests::decimal_parse_normalizes_and_formats ... ok
+test numeric_values::tests::decimal_rounding_budget_priority_and_scale_carry ... ok
+test numeric_values::tests::decimal_exact_arithmetic_compare_and_hash ... ok
+test numeric_values::statistics::tests::statistics_limits_and_scratch_budget ... ok
+test numeric_values::tests::fraction_decimal_context_and_boundaries ... ok
+test numeric_values::tests::fraction_float_rounds_exact_binary64_boundaries ... ok
+test numeric_values::tests::frozen_errors_and_limits_match_manifest ... ok
+test numeric_values::tests::fractions_make_and_component_limits ... ok
+test numeric_values::tests::work_integer_limit_inclusive ... ok
+test numeric_values::tests::max_legal_host_pause ... ok
+test numeric_values::tests::fractions_exact_arithmetic_reduces_before_limits ... ok
+test numeric_values::statistics::tests::statistics_maximum_input_checkpoint_pause ... ok
+
+test result: ok. 28 passed; 0 failed; 0 ignored; 0 measured; 344 filtered out; finished in 0.62s
+

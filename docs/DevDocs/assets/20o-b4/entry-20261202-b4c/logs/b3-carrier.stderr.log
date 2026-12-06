@@ -1,0 +1,10 @@
+F7-CARGO command=test locked=true removed=0
+    Finished `test` profile [unoptimized] target(s) in 0.25s
+     Running tests\20o_b3_carrier.rs (target\b4b-20261202\cargo\debug\deps\20o_b3_carrier-4422f1f8f1125c0b.exe)
+
+thread 'carrier_types_ir_tac' (68592) panicked at crates\xiao-driver\tests\20o_b3_carrier\types_ir_tac.rs:873:9:
+assertion `left == right` failed
+  left: Some(IntrinsicDecl { id: IntrinsicId(64), public_name: "json_parse", kind: Data, signature: Signature { arity: One, parameter: Str, return_type: JsonValue }, effects: Allocates, capability: None, error_code: "runtime.type_mismatch", vm_binding: Data(JsonParse), abi_binding: Data(JsonParse), status: Active })
+ right: None
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+error: test failed, to rerun pass `-p xiao-driver --test 20o_b3_carrier`

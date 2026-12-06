@@ -2,75 +2,7 @@
 
 use super::*;
 use crate::allocation_testing::StringAllocationFailure;
-use std::alloc::{GlobalAlloc, Layout, System};
-use std::cell::Cell;
-
-thread_local! {
-    static HEAP_CALLS: Cell<Option<(usize, usize)>> = const { Cell::new(None) };
-}
-
-/// 只在本测试线程显式开启的区间统计 System 分配/释放，不影响生产静态库。
-struct CountingAllocator;
-
-#[global_allocator]
-/// Runtime 单测的计数适配器；未开启线程局部区间时仅透传 System。
-static ALLOCATOR: CountingAllocator = CountingAllocator;
-
-/// 只累加当前线程的活跃区间，TLS 析构期间不访问已经销毁的计数状态。
-fn record_heap_call(allocation: bool) {
-    let _ = HEAP_CALLS.try_with(|state| {
-        if let Some((allocations, releases)) = state.get() {
-            state.set(Some((
-                allocations + usize::from(allocation),
-                releases + usize::from(!allocation),
-            )));
-        }
-    });
-}
-
-unsafe impl GlobalAlloc for CountingAllocator {
-    /// 记录分配次数后完整透传调用方布局。
-    unsafe fn alloc(&self, layout: Layout) -> *mut u8 {
-        record_heap_call(true);
-        unsafe { System.alloc(layout) }
-    }
-    /// 零初始化分配也计入禁止分配的范围。
-    unsafe fn alloc_zeroed(&self, layout: Layout) -> *mut u8 {
-        record_heap_call(true);
-        unsafe { System.alloc_zeroed(layout) }
-    }
-    /// 扩容可能移动或分配内存，作为一次分配观察。
-    unsafe fn realloc(&self, ptr: *mut u8, layout: Layout, size: usize) -> *mut u8 {
-        record_heap_call(true);
-        unsafe { System.realloc(ptr, layout, size) }
-    }
-    /// 记录释放次数，防止 getter 通过销毁并重建对象伪装只读。
-    unsafe fn dealloc(&self, ptr: *mut u8, layout: Layout) {
-        record_heap_call(false);
-        unsafe { System.dealloc(ptr, layout) }
-    }
-}
-
-/// 包括断言展开在内恢复计数作用域，避免其它测试分配被混进 getter 的测量。
-struct HeapCallScope(Option<(usize, usize)>);
-
-impl HeapCallScope {
-    /// 打开从零计数的区间并保存外层状态。
-    fn new() -> Self {
-        HEAP_CALLS.with(|state| Self(state.replace(Some((0, 0)))))
-    }
-    /// 在不分配文本的前提下读取当前观察值。
-    fn counts(&self) -> (usize, usize) {
-        HEAP_CALLS.with(|state| state.get().expect("计数区间"))
-    }
-}
-
-impl Drop for HeapCallScope {
-    /// 无论断言是否展开都恢复外层计数状态。
-    fn drop(&mut self) {
-        HEAP_CALLS.with(|state| state.set(self.0));
-    }
-}
+use crate::allocation_testing::heap_observation::HeapCallScope;
 
 /// 返回仍由调用方持有的 Error 值，避免通过挂起槽模拟构造。
 fn error_value(code: &str) -> XiaoValue {

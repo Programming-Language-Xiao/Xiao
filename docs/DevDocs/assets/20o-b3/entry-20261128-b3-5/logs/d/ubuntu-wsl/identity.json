@@ -1,0 +1,40 @@
+{
+  "target": "x86_64-unknown-linux-gnu",
+  "host": "Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.96.0\nLLVM version: 22.1.2",
+  "cargo": "cargo 1.96.0 (30a34c682 2026-05-25)",
+  "tools": {
+    "XIAO_CLANG": {
+      "path": "/usr/bin/clang",
+      "bytes": 137584,
+      "sha256": "412bbe8c60571a1eb06f48fde89635033621caeb01a9b4ee76d46711bae8e932"
+    },
+    "XIAO_LLVM_AS": {
+      "path": "/usr/bin/llvm-as",
+      "bytes": 28512,
+      "sha256": "50526d303ae33ed44002023d8d9611186e916f4b8eaf70a608bdbf1d81122784"
+    },
+    "XIAO_LLC": {
+      "path": "/usr/bin/llc",
+      "bytes": 176760,
+      "sha256": "935bdae46915daba23b279efebc04400c085c56a8536dea633f1f5a96c9fd382"
+    }
+  },
+  "runtime": {
+    "release": {
+      "path": "/home/xiaoczx/.xiao-b3-5d.EY03QE/release/x86_64-unknown-linux-gnu/release/libxiao_runtime.a",
+      "bytes": 34543972,
+      "sha256": "e268ba2dde28156c301fc9f85e5d02be958222f07add493e952259ee236d0205",
+      "features": []
+    },
+    "fixed": {
+      "path": "/home/xiaoczx/.xiao-b3-5d.EY03QE/fixed/x86_64-unknown-linux-gnu/release/libxiao_runtime.a",
+      "bytes": 34533884,
+      "sha256": "f928ce45add2915e00daafb8b9bb04ce5fa4085f2b12c18d64ca034028e94e03",
+      "features": [
+        "test-failpoints"
+      ]
+    }
+  },
+  "ci": {}
+}

@@ -1,0 +1,41 @@
+$ wsl -d Ubuntu-26.04 -- bash -lc bash /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/macos-cross.sh /mnt/c/Users/xiaoc/AppData/Local/Temp/xiao-b4-0-lock-27a2a953-0eed-438d-97d7-9c2a586c535a/rust-std-1.96.0-aarch64-apple-darwin.tar.xz /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/logs/macos-cross.log --offline
+wsl: 检测到 localhost 代理配置，但未镜像到 WSL。NAT 模式下的 WSL 不支持 localhost 代理。
+++ realpath /mnt/c/Users/xiaoc/AppData/Local/Temp/xiao-b4-0-lock-27a2a953-0eed-438d-97d7-9c2a586c535a/rust-std-1.96.0-aarch64-apple-darwin.tar.xz
++ archive=/mnt/c/Users/xiaoc/AppData/Local/Temp/xiao-b4-0-lock-27a2a953-0eed-438d-97d7-9c2a586c535a/rust-std-1.96.0-aarch64-apple-darwin.tar.xz
+++ realpath -m /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/logs/macos-cross.log
++ log=/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/logs/macos-cross.log
++ package=rust-std-1.96.0-aarch64-apple-darwin
++ checksum=439c4f71060b913e00db3a2e01340b2da0aa49978b843e36871f3250267c63f8
++++ realpath /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/macos-cross.sh
+++ dirname /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/macos-cross.sh
++ probe=/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe
+++ mktemp -d -t xiao-b6-0-darwin.XXXXXXXX
++ task=/tmp/xiao-b6-0-darwin.0wVOfaaU
++ trap 'rm -rf -- "$task"' EXIT
++ printf '%s  %s\n' 439c4f71060b913e00db3a2e01340b2da0aa49978b843e36871f3250267c63f8 /mnt/c/Users/xiaoc/AppData/Local/Temp/xiao-b4-0-lock-27a2a953-0eed-438d-97d7-9c2a586c535a/rust-std-1.96.0-aarch64-apple-darwin.tar.xz
++ sha256sum --check
+/mnt/c/Users/xiaoc/AppData/Local/Temp/xiao-b4-0-lock-27a2a953-0eed-438d-97d7-9c2a586c535a/rust-std-1.96.0-aarch64-apple-darwin.tar.xz: OK
+++ rustc +1.96.0 --print sysroot
++ host_toolchain=/home/xiaoczx/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu
++ target_lib=rust-std-1.96.0-aarch64-apple-darwin/rust-std-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin
++ tar -xJf /mnt/c/Users/xiaoc/AppData/Local/Temp/xiao-b4-0-lock-27a2a953-0eed-438d-97d7-9c2a586c535a/rust-std-1.96.0-aarch64-apple-darwin.tar.xz -C /tmp/xiao-b6-0-darwin.0wVOfaaU rust-std-1.96.0-aarch64-apple-darwin/rust-std-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin
++ mkdir -p /tmp/xiao-b6-0-darwin.0wVOfaaU/sysroot/lib/rustlib
++ ln -s /home/xiaoczx/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu /tmp/xiao-b6-0-darwin.0wVOfaaU/sysroot/lib/rustlib/
++ ln -s /tmp/xiao-b6-0-darwin.0wVOfaaU/rust-std-1.96.0-aarch64-apple-darwin/rust-std-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin /tmp/xiao-b6-0-darwin.0wVOfaaU/sysroot/lib/rustlib/
++ python3 -B -X utf8 /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/run.py aarch64-apple-darwin /mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/logs/macos-cross.log --cross --sysroot /tmp/xiao-b6-0-darwin.0wVOfaaU/sysroot --offline
+Traceback (most recent call last):
+  File "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/run.py", line 87, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/run.py", line 78, in main
+    run(["llvm-objdump", "--file-headers", library], task, log, env)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/run.py", line 26, in run
+    result.check_returncode()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/subprocess.py", line 509, in check_returncode
+    raise CalledProcessError(self.returncode, self.args, self.stdout,
+                             self.stderr)
+subprocess.CalledProcessError: Command '['llvm-objdump', '--file-headers', PosixPath('/tmp/xiao-b6-0-9dk_nof9/baseline/aarch64-apple-darwin/release/libxiao_b6_host_probe.rlib')]' returned non-zero exit status 1.
++ rm -rf -- /tmp/xiao-b6-0-darwin.0wVOfaaU
+[exit 1]

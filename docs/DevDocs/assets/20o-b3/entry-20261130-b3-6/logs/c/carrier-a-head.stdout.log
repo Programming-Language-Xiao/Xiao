@@ -1,0 +1,186 @@
+
+running 1 test
+B3-6A tutorial=std.time canonical=stdlib.time exports=4 stdout_bytes=80 exit=0
+B3-6A tutorial=stdlib.time canonical=stdlib.time exports=4 stdout_bytes=80 exit=0
+B3-6A mixed=stdlib.time vm_loads=1 archive_loads=1 requirements=1 app_removed=true exit=0
+B3-6A missing_loader=stdlib.time code=X06-RUNTIME-012 output=0 imports=0
+B3-6A reject=std.time code=X05-MODULE-004 exit=1 events=0
+B3-6A reject=stdlib.time code=X05-MODULE-004 exit=1 events=0
+B3-6A removed=stdlib.time carrier=cloned-ir code=X06-RUNTIME-012 exit=3 output=0 imports=0
+B3-6A removed=stdlib.time carrier=archive code=X17-XAR-008 exit=2 preflight=true
+B3-6A restored=stdlib.time archive_loads=1 exit=0
+B3-6A removed=std.time.utc_now carrier=llvm canonical=stdlib.time.utc_now reason=Unsupported span=0..40
+B3-6A reject=std.time.utc_now code=X05-MODULE-005 exit=1 events=0
+B3-6A removed=std.time.utc_now carrier=cloned-ir canonical=stdlib.time code=X06-RUNTIME-012 exit=3 output=0 imports=1
+B3-6A removed=stdlib.time.utc_now carrier=llvm canonical=stdlib.time.utc_now reason=Unsupported span=0..43
+B3-6A reject=stdlib.time.utc_now code=X05-MODULE-005 exit=1 events=0
+B3-6A removed=stdlib.time.utc_now carrier=cloned-ir canonical=stdlib.time code=X06-RUNTIME-012 exit=3 output=0 imports=1
+B3-6A removed=std.time.monotonic carrier=llvm canonical=stdlib.time.monotonic reason=Unsupported span=0..42
+B3-6A reject=std.time.monotonic code=X05-MODULE-005 exit=1 events=0
+B3-6A removed=std.time.monotonic carrier=cloned-ir canonical=stdlib.time code=X06-RUNTIME-012 exit=3 output=0 imports=1
+B3-6A removed=stdlib.time.monotonic carrier=llvm canonical=stdlib.time.monotonic reason=Unsupported span=0..45
+B3-6A reject=stdlib.time.monotonic code=X05-MODULE-005 exit=1 events=0
+B3-6A removed=stdlib.time.monotonic carrier=cloned-ir canonical=stdlib.time code=X06-RUNTIME-012 exit=3 output=0 imports=1
+B3-6A removed=std.time.format_utc carrier=llvm canonical=stdlib.time.format_utc reason=Unsupported span=0..43
+B3-6A reject=std.time.format_utc code=X05-MODULE-005 exit=1 events=0
+B3-6A removed=std.time.format_utc carrier=cloned-ir canonical=stdlib.time code=X06-RUNTIME-012 exit=3 output=0 imports=1
+B3-6A removed=stdlib.time.format_utc carrier=llvm canonical=stdlib.time.format_utc reason=Unsupported span=0..46
+B3-6A reject=stdlib.time.format_utc code=X05-MODULE-005 exit=1 events=0
+B3-6A removed=stdlib.time.format_utc carrier=cloned-ir canonical=stdlib.time code=X06-RUNTIME-012 exit=3 output=0 imports=1
+B3-6A removed=std.time.sleep carrier=llvm canonical=stdlib.time.sleep reason=Unsupported span=0..38
+B3-6A reject=std.time.sleep code=X05-MODULE-005 exit=1 events=0
+B3-6A removed=std.time.sleep carrier=cloned-ir canonical=stdlib.time code=X06-RUNTIME-012 exit=3 output=0 imports=1
+B3-6A removed=stdlib.time.sleep carrier=llvm canonical=stdlib.time.sleep reason=Unsupported span=0..41
+B3-6A reject=stdlib.time.sleep code=X05-MODULE-005 exit=1 events=0
+B3-6A removed=stdlib.time.sleep carrier=cloned-ir canonical=stdlib.time code=X06-RUNTIME-012 exit=3 output=0 imports=1
+B3-6A reject=std.time:wrong_alias code=X02-TYPE-001 exit=1 events=0
+B3-6A reject=stdlib.time:wrong_alias code=X02-TYPE-001 exit=1 events=0
+B3-6A tutorial=std.args canonical=stdlib.args exports=2 stdout_bytes=54 exit=0
+B3-6A tutorial=stdlib.args canonical=stdlib.args exports=2 stdout_bytes=54 exit=0
+B3-6A mixed=stdlib.args vm_loads=1 archive_loads=1 requirements=1 app_removed=true exit=0
+B3-6A missing_loader=stdlib.args code=X06-RUNTIME-012 output=0 imports=0
+B3-6A reject=std.args code=X05-MODULE-004 exit=1 events=0
+B3-6A reject=stdlib.args code=X05-MODULE-004 exit=1 events=0
+B3-6A removed=stdlib.args carrier=cloned-ir code=X06-RUNTIME-012 exit=3 output=0 imports=0
+B3-6A removed=stdlib.args carrier=archive code=X17-XAR-008 exit=2 preflight=true
+B3-6A restored=stdlib.args archive_loads=1 exit=0
+B3-6A removed=std.args.program_name carrier=llvm canonical=stdlib.args.program_name reason=Unsupported span=0..45
+B3-6A reject=std.args.program_name code=X05-MODULE-005 exit=1 events=0
+B3-6A removed=std.args.program_name carrier=cloned-ir canonical=stdlib.args code=X06-RUNTIME-012 exit=3 output=0 imports=1
+B3-6A removed=stdlib.args.program_name carrier=llvm canonical=stdlib.args.program_name reason=Unsupported span=0..48
+B3-6A reject=stdlib.args.program_name code=X05-MODULE-005 exit=1 events=0
+B3-6A removed=stdlib.args.program_name carrier=cloned-ir canonical=stdlib.args code=X06-RUNTIME-012 exit=3 output=0 imports=1
+B3-6A removed=std.args.argv carrier=llvm canonical=stdlib.args.argv reason=Unsupported span=0..37
+B3-6A reject=std.args.argv code=X05-MODULE-005 exit=1 events=0
+B3-6A removed=std.args.argv carrier=cloned-ir canonical=stdlib.args code=X06-RUNTIME-012 exit=3 output=0 imports=1
+B3-6A removed=stdlib.args.argv carrier=llvm canonical=stdlib.args.argv reason=Unsupported span=0..40
+B3-6A reject=stdlib.args.argv code=X05-MODULE-005 exit=1 events=0
+B3-6A removed=stdlib.args.argv carrier=cloned-ir canonical=stdlib.args code=X06-RUNTIME-012 exit=3 output=0 imports=1
+B3-6A reject=std.args:wrong_alias code=X02-TYPE-001 exit=1 events=0
+B3-6A reject=stdlib.args:wrong_alias code=X02-TYPE-001 exit=1 events=0
+B3-6A tutorial=std.cli canonical=stdlib.cli exports=1 stdout_bytes=58 exit=0
+B3-6A tutorial=stdlib.cli canonical=stdlib.cli exports=1 stdout_bytes=58 exit=0
+B3-6A mixed=stdlib.cli vm_loads=1 archive_loads=1 requirements=1 app_removed=true exit=0
+B3-6A missing_loader=stdlib.cli code=X06-RUNTIME-012 output=0 imports=0
+B3-6A reject=std.cli code=X05-MODULE-004 exit=1 events=0
+B3-6A reject=stdlib.cli code=X05-MODULE-004 exit=1 events=0
+B3-6A removed=stdlib.cli carrier=cloned-ir code=X06-RUNTIME-012 exit=3 output=0 imports=0
+B3-6A removed=stdlib.cli carrier=archive code=X17-XAR-008 exit=2 preflight=true
+B3-6A restored=stdlib.cli archive_loads=1 exit=0
+B3-6A removed=std.cli.split_terminator carrier=llvm canonical=stdlib.cli.split_terminator reason=Unsupported span=0..48
+B3-6A reject=std.cli.split_terminator code=X05-MODULE-005 exit=1 events=0
+B3-6A removed=std.cli.split_terminator carrier=cloned-ir canonical=stdlib.cli code=X06-RUNTIME-012 exit=3 output=0 imports=1
+B3-6A removed=stdlib.cli.split_terminator carrier=llvm canonical=stdlib.cli.split_terminator reason=Unsupported span=0..51
+B3-6A reject=stdlib.cli.split_terminator code=X05-MODULE-005 exit=1 events=0
+B3-6A removed=stdlib.cli.split_terminator carrier=cloned-ir canonical=stdlib.cli code=X06-RUNTIME-012 exit=3 output=0 imports=1
+B3-6A reject=std.cli:wrong_alias code=X02-TYPE-001 exit=1 events=0
+B3-6A reject=stdlib.cli:wrong_alias code=X02-TYPE-001 exit=1 events=0
+B3-6A tutorial=std.fs canonical=stdlib.fs exports=5 stdout_bytes=32 exit=0
+B3-6A tutorial=stdlib.fs canonical=stdlib.fs exports=5 stdout_bytes=32 exit=0
+B3-6A mixed=stdlib.fs vm_loads=1 archive_loads=1 requirements=1 app_removed=true exit=0
+B3-6A missing_loader=stdlib.fs code=X06-RUNTIME-012 output=0 imports=0
+B3-6A reject=std.fs code=X05-MODULE-004 exit=1 events=0
+B3-6A reject=stdlib.fs code=X05-MODULE-004 exit=1 events=0
+B3-6A removed=stdlib.fs carrier=cloned-ir code=X06-RUNTIME-012 exit=3 output=0 imports=0
+B3-6A removed=stdlib.fs carrier=archive code=X17-XAR-008 exit=2 preflight=true
+B3-6A restored=stdlib.fs archive_loads=1 exit=0
+B3-6A removed=std.fs.list_dir carrier=llvm canonical=stdlib.fs.list_dir reason=Unsupported span=0..39
+B3-6A reject=std.fs.list_dir code=X05-MODULE-005 exit=1 events=0
+B3-6A removed=std.fs.list_dir carrier=cloned-ir canonical=stdlib.fs code=X06-RUNTIME-012 exit=3 output=0 imports=1
+B3-6A removed=stdlib.fs.list_dir carrier=llvm canonical=stdlib.fs.list_dir reason=Unsupported span=0..42
+B3-6A reject=stdlib.fs.list_dir code=X05-MODULE-005 exit=1 events=0
+B3-6A removed=stdlib.fs.list_dir carrier=cloned-ir canonical=stdlib.fs code=X06-RUNTIME-012 exit=3 output=0 imports=1
+B3-6A removed=std.fs.write_text carrier=llvm canonical=stdlib.fs.write_text reason=Unsupported span=0..41
+B3-6A reject=std.fs.write_text code=X05-MODULE-005 exit=1 events=0
+B3-6A removed=std.fs.write_text carrier=cloned-ir canonical=stdlib.fs code=X06-RUNTIME-012 exit=3 output=0 imports=1
+B3-6A removed=stdlib.fs.write_text carrier=llvm canonical=stdlib.fs.write_text reason=Unsupported span=0..44
+B3-6A reject=stdlib.fs.write_text code=X05-MODULE-005 exit=1 events=0
+B3-6A removed=stdlib.fs.write_text carrier=cloned-ir canonical=stdlib.fs code=X06-RUNTIME-012 exit=3 output=0 imports=1
+B3-6A removed=std.fs.remove carrier=llvm canonical=stdlib.fs.remove reason=Unsupported span=0..37
+B3-6A reject=std.fs.remove code=X05-MODULE-005 exit=1 events=0
+B3-6A removed=std.fs.remove carrier=cloned-ir canonical=stdlib.fs code=X06-RUNTIME-012 exit=3 output=0 imports=1
+B3-6A removed=stdlib.fs.remove carrier=llvm canonical=stdlib.fs.remove reason=Unsupported span=0..40
+B3-6A reject=stdlib.fs.remove code=X05-MODULE-005 exit=1 events=0
+B3-6A removed=stdlib.fs.remove carrier=cloned-ir canonical=stdlib.fs code=X06-RUNTIME-012 exit=3 output=0 imports=1
+B3-6A removed=std.fs.rename carrier=llvm canonical=stdlib.fs.rename reason=Unsupported span=0..37
+B3-6A reject=std.fs.rename code=X05-MODULE-005 exit=1 events=0
+B3-6A removed=std.fs.rename carrier=cloned-ir canonical=stdlib.fs code=X06-RUNTIME-012 exit=3 output=0 imports=1
+B3-6A removed=stdlib.fs.rename carrier=llvm canonical=stdlib.fs.rename reason=Unsupported span=0..40
+B3-6A reject=stdlib.fs.rename code=X05-MODULE-005 exit=1 events=0
+B3-6A removed=stdlib.fs.rename carrier=cloned-ir canonical=stdlib.fs code=X06-RUNTIME-012 exit=3 output=0 imports=1
+B3-6A removed=std.fs.metadata carrier=llvm canonical=stdlib.fs.metadata reason=Unsupported span=0..39
+B3-6A reject=std.fs.metadata code=X05-MODULE-005 exit=1 events=0
+B3-6A removed=std.fs.metadata carrier=cloned-ir canonical=stdlib.fs code=X06-RUNTIME-012 exit=3 output=0 imports=1
+B3-6A removed=stdlib.fs.metadata carrier=llvm canonical=stdlib.fs.metadata reason=Unsupported span=0..42
+B3-6A reject=stdlib.fs.metadata code=X05-MODULE-005 exit=1 events=0
+B3-6A removed=stdlib.fs.metadata carrier=cloned-ir canonical=stdlib.fs code=X06-RUNTIME-012 exit=3 output=0 imports=1
+B3-6A reject=std.fs:wrong_alias code=X02-TYPE-001 exit=1 events=0
+B3-6A reject=stdlib.fs:wrong_alias code=X02-TYPE-001 exit=1 events=0
+B3-6A tutorial=std.env canonical=stdlib.env exports=3 stdout_bytes=55 exit=0
+B3-6A tutorial=stdlib.env canonical=stdlib.env exports=3 stdout_bytes=55 exit=0
+B3-6A mixed=stdlib.env vm_loads=1 archive_loads=1 requirements=1 app_removed=true exit=0
+B3-6A missing_loader=stdlib.env code=X06-RUNTIME-012 output=0 imports=0
+B3-6A reject=std.env code=X05-MODULE-004 exit=1 events=0
+B3-6A reject=stdlib.env code=X05-MODULE-004 exit=1 events=0
+B3-6A removed=stdlib.env carrier=cloned-ir code=X06-RUNTIME-012 exit=3 output=0 imports=0
+B3-6A removed=stdlib.env carrier=archive code=X17-XAR-008 exit=2 preflight=true
+B3-6A restored=stdlib.env archive_loads=1 exit=0
+B3-6A removed=std.env.get carrier=llvm canonical=stdlib.env.get reason=Unsupported span=0..35
+B3-6A reject=std.env.get code=X05-MODULE-005 exit=1 events=0
+B3-6A removed=std.env.get carrier=cloned-ir canonical=stdlib.env code=X06-RUNTIME-012 exit=3 output=0 imports=1
+B3-6A removed=stdlib.env.get carrier=llvm canonical=stdlib.env.get reason=Unsupported span=0..38
+B3-6A reject=stdlib.env.get code=X05-MODULE-005 exit=1 events=0
+B3-6A removed=stdlib.env.get carrier=cloned-ir canonical=stdlib.env code=X06-RUNTIME-012 exit=3 output=0 imports=1
+B3-6A removed=std.env.set carrier=llvm canonical=stdlib.env.set reason=Unsupported span=0..35
+B3-6A reject=std.env.set code=X05-MODULE-005 exit=1 events=0
+B3-6A removed=std.env.set carrier=cloned-ir canonical=stdlib.env code=X06-RUNTIME-012 exit=3 output=0 imports=1
+B3-6A removed=stdlib.env.set carrier=llvm canonical=stdlib.env.set reason=Unsupported span=0..38
+B3-6A reject=stdlib.env.set code=X05-MODULE-005 exit=1 events=0
+B3-6A removed=stdlib.env.set carrier=cloned-ir canonical=stdlib.env code=X06-RUNTIME-012 exit=3 output=0 imports=1
+B3-6A removed=std.env.unset carrier=llvm canonical=stdlib.env.unset reason=Unsupported span=0..37
+B3-6A reject=std.env.unset code=X05-MODULE-005 exit=1 events=0
+B3-6A removed=std.env.unset carrier=cloned-ir canonical=stdlib.env code=X06-RUNTIME-012 exit=3 output=0 imports=1
+B3-6A removed=stdlib.env.unset carrier=llvm canonical=stdlib.env.unset reason=Unsupported span=0..40
+B3-6A reject=stdlib.env.unset code=X05-MODULE-005 exit=1 events=0
+B3-6A removed=stdlib.env.unset carrier=cloned-ir canonical=stdlib.env code=X06-RUNTIME-012 exit=3 output=0 imports=1
+B3-6A reject=std.env:wrong_alias code=X02-TYPE-001 exit=1 events=0
+B3-6A reject=stdlib.env:wrong_alias code=X02-TYPE-001 exit=1 events=0
+B3-6A tutorial=std.log canonical=stdlib.log exports=1 stdout_bytes=103 exit=0
+B3-6A tutorial=stdlib.log canonical=stdlib.log exports=1 stdout_bytes=103 exit=0
+B3-6A mixed=stdlib.log vm_loads=1 archive_loads=1 requirements=1 app_removed=true exit=0
+B3-6A missing_loader=stdlib.log code=X06-RUNTIME-012 output=0 imports=0
+B3-6A reject=std.log code=X05-MODULE-004 exit=1 events=0
+B3-6A reject=stdlib.log code=X05-MODULE-004 exit=1 events=0
+B3-6A removed=stdlib.log carrier=cloned-ir code=X06-RUNTIME-012 exit=3 output=0 imports=0
+B3-6A removed=stdlib.log carrier=archive code=X17-XAR-008 exit=2 preflight=true
+B3-6A restored=stdlib.log archive_loads=1 exit=0
+B3-6A removed=std.log.write carrier=llvm canonical=stdlib.log.write reason=Unsupported span=0..37
+B3-6A reject=std.log.write code=X05-MODULE-005 exit=1 events=0
+B3-6A removed=std.log.write carrier=cloned-ir canonical=stdlib.log code=X06-RUNTIME-012 exit=3 output=0 imports=1
+B3-6A removed=stdlib.log.write carrier=llvm canonical=stdlib.log.write reason=Unsupported span=0..40
+B3-6A reject=stdlib.log.write code=X05-MODULE-005 exit=1 events=0
+B3-6A removed=stdlib.log.write carrier=cloned-ir canonical=stdlib.log code=X06-RUNTIME-012 exit=3 output=0 imports=1
+B3-6A reject=std.log:wrong_alias code=X02-TYPE-001 exit=1 events=0
+B3-6A reject=stdlib.log:wrong_alias code=X02-TYPE-001 exit=1 events=0
+B3-6A isolation=stdlib.time official_loads=1 ordinary=package:carrier.time ordinary_loads=1 exit=0
+B3-6A isolation=stdlib.args official_loads=1 ordinary=package:carrier.args ordinary_loads=1 exit=0
+B3-6A isolation=stdlib.cli official_loads=1 ordinary=package:carrier.cli ordinary_loads=1 exit=0
+B3-6A isolation=stdlib.fs official_loads=1 ordinary=package:carrier.fs ordinary_loads=1 exit=0
+B3-6A isolation=stdlib.env official_loads=1 ordinary=package:carrier.env ordinary_loads=1 exit=0
+B3-6A isolation=stdlib.log official_loads=1 ordinary=package:carrier.log ordinary_loads=1 exit=0
+B3-6A reject=std.time:reserved_package code=X05-MODULE-003 exit=1 events=0
+B3-6A reject=stdlib.time:reserved_package code=X05-MODULE-003 exit=1 events=0
+B3-6A reject=std.args:reserved_package code=X05-MODULE-003 exit=1 events=0
+B3-6A reject=stdlib.args:reserved_package code=X05-MODULE-003 exit=1 events=0
+B3-6A reject=std.cli:reserved_package code=X05-MODULE-003 exit=1 events=0
+B3-6A reject=stdlib.cli:reserved_package code=X05-MODULE-003 exit=1 events=0
+B3-6A reject=std.fs:reserved_package code=X05-MODULE-003 exit=1 events=0
+B3-6A reject=stdlib.fs:reserved_package code=X05-MODULE-003 exit=1 events=0
+B3-6A reject=std.env:reserved_package code=X05-MODULE-003 exit=1 events=0
+B3-6A reject=stdlib.env:reserved_package code=X05-MODULE-003 exit=1 events=0
+B3-6A reject=std.log:reserved_package code=X05-MODULE-003 exit=1 events=0
+B3-6A reject=stdlib.log:reserved_package code=X05-MODULE-003 exit=1 events=0
+test carrier_imports_exports_and_isolation ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 23.04s
+

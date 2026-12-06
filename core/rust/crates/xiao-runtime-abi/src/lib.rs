@@ -1,6 +1,6 @@
 //! Xiao 原生程序使用的稳定 C ABI 边界。
 //!
-//! 本 crate 只定义固定布局和外部符号声明。对象头、引用计数、字符串内容以及容器字段
+//! 本 crate 定义固定布局、外部符号声明和 Rust 启动器的私有约定。对象头、引用计数、字符串内容以及容器字段
 //! 全部由 `xiao-runtime` 实现；这里不能依赖 Runtime，也不能把 Rust enum 或对象字段
 //! 暴露成语言契约。所有拥有句柄的入口都在注释中写明了空指针和释放责任。
 //!
@@ -23,7 +23,34 @@
 /// 当前 ABI 的主版本。
 pub const ABI_MAJOR_VERSION: u32 = 1;
 /// 当前 ABI 的次版本；新增兼容入口只递增此字段。
-pub const ABI_MINOR_VERSION: u32 = 18;
+pub const ABI_MINOR_VERSION: u32 = 24;
+
+/// 原生驱动向启动适配器传递单次 stdin 注入随机数的参数前缀。
+#[doc(hidden)]
+pub const NATIVE_ENVIRONMENT_STDIN_PREFIX: &str = "--__xiao-run-environment-stdin=";
+/// 原生子进程必须在此变量中收到同一个随机数。
+#[doc(hidden)]
+pub const NATIVE_ENVIRONMENT_NONCE_ENV: &str = "XIAO_INTERNAL_RUN_ENVIRONMENT_NONCE";
+
+/// 共享 JSON/TOML 值的 ABI 入口。
+mod data;
+/// B6 正则、压缩和模板格式化的借读调用。
+mod native_tools;
+/// B6 的 C ABI 入口。
+pub use native_tools::*;
+/// B7 密码标准库的稳定借读入口。
+mod native_crypto;
+/// B7 密码标准库的 C 函数声明。
+pub use native_crypto::*;
+/// B5 数值的借读调用和拥有结果槽。
+mod numeric_values;
+/// B5 数值的 C ABI 入口。
+pub use numeric_values::*;
+/// 原生驱动与静态 Runtime 的私有启动约定。
+#[doc(hidden)]
+pub mod native_control;
+/// JSON/TOML 的借读调用与字节解析入口。
+pub use data::*;
 /// 兼容旧调用方的主版本常量。
 pub const ABI_VERSION: u32 = ABI_MAJOR_VERSION;
 /// ABI 版本编码的高位宽度。
@@ -473,6 +500,22 @@ impl XiaoValueTag {
     pub const ExternalResource: Self = Self(17);
     /// Runtime 管理的不透明并发句柄；种类由 `XiaoConcurrencyKind` 区分。
     pub const Concurrency: Self = Self(18);
+    /// 同一 Runtime 线程持有的 JSON/TOML 不可变值。
+    pub const JsonValue: Self = Self(19);
+    /// 规范十进制值强句柄。
+    pub const Decimal: Self = Self(20);
+    /// 最简分数值强句柄。
+    pub const Fraction: Self = Self(21);
+    /// 显式随机状态强句柄。
+    pub const RandomState: Self = Self(22);
+    /// 线程局部不可变正则程序强句柄。
+    pub const RegexProgram: Self = Self(23);
+    /// 不透明的随机秘密强句柄。
+    pub const Secret: Self = Self(24);
+    /// 不透明的 AEAD 密钥强句柄。
+    pub const AeadKey: Self = Self(25);
+    /// 不透明的 TLS 会话强句柄。
+    pub const TlsSession: Self = Self(26);
 
     /// 从 ABI 原始标签构造值；未知标签由 Runtime 入口拒绝。
     #[must_use]
@@ -489,7 +532,7 @@ impl XiaoValueTag {
     /// 判断标签是否属于当前 ABI 版本。
     #[must_use]
     pub const fn is_known(self) -> bool {
-        self.0 <= Self::Concurrency.0
+        self.0 <= Self::TlsSession.0
     }
 }
 
@@ -540,6 +583,22 @@ impl XiaoConcurrencyKind {
 }
 
 impl XiaoValueTag {
+    /// 返回该标签是否持有仅在创建它的 Runtime 线程中可用的值。
+    #[must_use]
+    pub const fn is_thread_local_data(self) -> bool {
+        matches!(
+            self,
+            Self::JsonValue
+                | Self::Decimal
+                | Self::Fraction
+                | Self::RandomState
+                | Self::RegexProgram
+                | Self::Secret
+                | Self::AeadKey
+                | Self::TlsSession
+        )
+    }
+
     /// 返回该标签是否携带一个强拥有句柄。
     #[must_use]
     pub const fn owns_strong_handle(self) -> bool {
@@ -555,6 +614,14 @@ impl XiaoValueTag {
                 | Self::Lint
                 | Self::Lfloat
                 | Self::ExternalResource
+                | Self::JsonValue
+                | Self::Decimal
+                | Self::Fraction
+                | Self::RandomState
+                | Self::RegexProgram
+                | Self::Secret
+                | Self::AeadKey
+                | Self::TlsSession
         )
     }
 
@@ -1041,6 +1108,182 @@ unsafe extern "C" {
     /// getter 不分配、不 retain/release、不触碰挂起槽；失败保持 out 原值。
     /// 状态 1 仅表示 value/out 指针为空，2 为非 Error 标签，3 为无有效错误句柄。
     pub fn xiao_runtime_error_code(value: *const XiaoValue, out: *mut XiaoAbiBytes) -> i32;
+    /// B2 内部单入口：四个实参借读，out 已初始化、拥有且与输入不重叠。
+    /// 成功0释放替换out，失败1/2/3不触碰挂起槽；语义失败6保留out并正常传播错误。
+    /// B5已切换ABI1.19；生成器沿用21，最终公共发布仍后置。
+    pub fn xiao_runtime_lfloat_divide(
+        numerator: *const XiaoValue,
+        denominator: *const XiaoValue,
+        precision: *const XiaoValue,
+        rounding: *const XiaoValue,
+        out: *mut XiaoValue,
+    ) -> i32;
+    /// B3内部cmath sqrt：输入借读且强引用覆盖调用；out已初始化、拥有且不重叠。
+    /// 成功0释放替换out且不清挂起错误；1/2/3保留out及挂起槽；类型002、域/非有限009走6。
+    /// B5已切换ABI1.19；生成器沿用21，最终公共发布仍后置。
+    pub fn xiao_runtime_cmath_sqrt(value: *const XiaoValue, out: *mut XiaoValue) -> i32;
+    /// B3内部cmath floor：输入借读且强引用覆盖调用；out已初始化、拥有且不重叠。
+    /// 成功0释放替换out且不清挂起错误；1/2/3保留out及挂起槽；类型002、域/非有限009走6。
+    /// B5已切换ABI1.19；生成器沿用21，最终公共发布仍后置。
+    pub fn xiao_runtime_cmath_floor(value: *const XiaoValue, out: *mut XiaoValue) -> i32;
+    /// B3内部cmath ceil：输入借读且强引用覆盖调用；out已初始化、拥有且不重叠。
+    /// 成功0释放替换out且不清挂起错误；1/2/3保留out及挂起槽；类型002、域/非有限009走6。
+    /// B5已切换ABI1.19；生成器沿用21，最终公共发布仍后置。
+    pub fn xiao_runtime_cmath_ceil(value: *const XiaoValue, out: *mut XiaoValue) -> i32;
+    /// B3内部cmath round：输入借读且强引用覆盖调用；out已初始化、拥有且不重叠。
+    /// 成功0释放替换out且不清挂起错误；1/2/3保留out及挂起槽；类型002、域/非有限009走6。
+    /// B5已切换ABI1.19；生成器沿用21，最终公共发布仍后置。
+    pub fn xiao_runtime_cmath_round(value: *const XiaoValue, out: *mut XiaoValue) -> i32;
+    /// B3内部cmath trunc：输入借读且强引用覆盖调用；out已初始化、拥有且不重叠。
+    /// 成功0释放替换out且不清挂起错误；1/2/3保留out及挂起槽；类型002、域/非有限009走6。
+    /// B5已切换ABI1.19；生成器沿用21，最终公共发布仍后置。
+    pub fn xiao_runtime_cmath_trunc(value: *const XiaoValue, out: *mut XiaoValue) -> i32;
+    /// B3内部cmath abs：输入借读且强引用覆盖调用；out已初始化、拥有且不重叠。
+    /// 成功0释放替换out且不清挂起错误；1/2/3保留out及挂起槽；类型002、域/非有限009走6。
+    /// B5已切换ABI1.19；生成器沿用21，最终公共发布仍后置。
+    pub fn xiao_runtime_cmath_abs(value: *const XiaoValue, out: *mut XiaoValue) -> i32;
+    /// B3内部cmath min：输入借读且强引用覆盖调用；out已初始化、拥有且不重叠。
+    /// 成功0释放替换out且不清挂起错误；1/2/3保留out及挂起槽；类型002、域/非有限009走6。
+    /// B5已切换ABI1.19；生成器沿用21，最终公共发布仍后置。
+    pub fn xiao_runtime_cmath_min(
+        left: *const XiaoValue,
+        right: *const XiaoValue,
+        out: *mut XiaoValue,
+    ) -> i32;
+    /// B3内部cmath max：输入借读且强引用覆盖调用；out已初始化、拥有且不重叠。
+    /// 成功0释放替换out且不清挂起错误；1/2/3保留out及挂起槽；类型002、域/非有限009走6。
+    /// B5已切换ABI1.19；生成器沿用21，最终公共发布仍后置。
+    pub fn xiao_runtime_cmath_max(
+        left: *const XiaoValue,
+        right: *const XiaoValue,
+        out: *mut XiaoValue,
+    ) -> i32;
+    /// B3内部cmath pow：输入借读且强引用覆盖调用；out已初始化、拥有且不重叠。
+    /// 成功0释放替换out且不清挂起错误；1/2/3保留out及挂起槽；类型002、域/非有限009走6。
+    /// B5已切换ABI1.19；生成器沿用21，最终公共发布仍后置。
+    pub fn xiao_runtime_cmath_pow(
+        base: *const XiaoValue,
+        exponent: *const XiaoValue,
+        out: *mut XiaoValue,
+    ) -> i32;
+    /// B3内部cmath sin：输入借读且强引用覆盖调用；out已初始化、拥有且不重叠。
+    /// 成功0释放替换out且不清挂起错误；1/2/3保留out及挂起槽；类型002、域/非有限009走6。
+    /// B5已切换ABI1.19；生成器沿用21，最终公共发布仍后置。
+    pub fn xiao_runtime_cmath_sin(value: *const XiaoValue, out: *mut XiaoValue) -> i32;
+    /// B3内部cmath cos：输入借读且强引用覆盖调用；out已初始化、拥有且不重叠。
+    /// 成功0释放替换out且不清挂起错误；1/2/3保留out及挂起槽；类型002、域/非有限009走6。
+    /// B5已切换ABI1.19；生成器沿用21，最终公共发布仍后置。
+    pub fn xiao_runtime_cmath_cos(value: *const XiaoValue, out: *mut XiaoValue) -> i32;
+    /// B3内部cmath tan：输入借读且强引用覆盖调用；out已初始化、拥有且不重叠。
+    /// 成功0释放替换out且不清挂起错误；1/2/3保留out及挂起槽；类型002、域/非有限009走6。
+    /// B5已切换ABI1.19；生成器沿用21，最终公共发布仍后置。
+    pub fn xiao_runtime_cmath_tan(value: *const XiaoValue, out: *mut XiaoValue) -> i32;
+    /// B3内部cmath exp：输入借读且强引用覆盖调用；out已初始化、拥有且不重叠。
+    /// 成功0释放替换out且不清挂起错误；1/2/3保留out及挂起槽；类型002、域/非有限009走6。
+    /// B5已切换ABI1.19；生成器沿用21，最终公共发布仍后置。
+    pub fn xiao_runtime_cmath_exp(value: *const XiaoValue, out: *mut XiaoValue) -> i32;
+    /// B3内部cmath ln：输入借读且强引用覆盖调用；out已初始化、拥有且不重叠。
+    /// 成功0释放替换out且不清挂起错误；1/2/3保留out及挂起槽；类型002、域/非有限009走6。
+    /// B5已切换ABI1.19；生成器沿用21，最终公共发布仍后置。
+    pub fn xiao_runtime_cmath_ln(value: *const XiaoValue, out: *mut XiaoValue) -> i32;
+    /// B3内部cmath log10：输入借读且强引用覆盖调用；out已初始化、拥有且不重叠。
+    /// 成功0释放替换out且不清挂起错误；1/2/3保留out及挂起槽；类型002、域/非有限009走6。
+    /// B5已切换ABI1.19；生成器沿用21，最终公共发布仍后置。
+    pub fn xiao_runtime_cmath_log10(value: *const XiaoValue, out: *mut XiaoValue) -> i32;
+    /// 读取 UTC 墙钟。unit 借读，out 已初始化且与输入不重叠。
+    pub fn xiao_runtime_time_utc_now(
+        unit: *const XiaoValue,
+        out: *mut XiaoValue,
+        capabilities: u64,
+    ) -> i32;
+    /// 读取当前运行的单调时钟。成功时替换 out。
+    pub fn xiao_runtime_time_monotonic(
+        unit: *const XiaoValue,
+        out: *mut XiaoValue,
+        capabilities: u64,
+    ) -> i32;
+    /// 格式化给定时间。成功时 out 获得一个拥有的 UTF-8 字符串。
+    pub fn xiao_runtime_time_format_utc(
+        unix_time: *const XiaoValue,
+        unit: *const XiaoValue,
+        out: *mut XiaoValue,
+        capabilities: u64,
+    ) -> i32;
+    /// 按运行内单调钟等待，沿现有通道交付取消。
+    pub fn xiao_runtime_time_sleep(
+        duration: *const XiaoValue,
+        unit: *const XiaoValue,
+        capabilities: u64,
+    ) -> i32;
+    /// 读取当前运行的程序名，成功时替换已初始化且拥有的输出槽。
+    pub fn xiao_runtime_args_program_name(out: *mut XiaoValue, capabilities: u64) -> i32;
+    /// 读取当前运行的有序参数，成功时替换输出槽并交付拥有的独立数组。
+    pub fn xiao_runtime_args_argv(out: *mut XiaoValue, capabilities: u64) -> i32;
+    /// 读取借用实参，在同目录原子提交完整 UTF-8 文本。
+    pub fn xiao_runtime_fs_write_text(
+        path: *const XiaoValue,
+        text: *const XiaoValue,
+        overwrite: *const XiaoValue,
+        capabilities: u64,
+    ) -> i32;
+    /// 枚举直接子项。成功替换初始化的拥有槽，失败保留原值。
+    pub fn xiao_runtime_fs_list_dir(
+        path: *const XiaoValue,
+        out: *mut XiaoValue,
+        capabilities: u64,
+    ) -> i32;
+    /// 非递归删除借用路径指定的目录项。
+    pub fn xiao_runtime_fs_remove(path: *const XiaoValue, capabilities: u64) -> i32;
+    /// 同卷移动目录项，覆盖由借用的 bool 值指定。
+    pub fn xiao_runtime_fs_rename(
+        source: *const XiaoValue,
+        destination: *const XiaoValue,
+        overwrite: *const XiaoValue,
+        capabilities: u64,
+    ) -> i32;
+    /// 读取末段目录项的元数据。成功替换初始化的拥有槽，失败保留原值。
+    pub fn xiao_runtime_fs_metadata(
+        path: *const XiaoValue,
+        out: *mut XiaoValue,
+        capabilities: u64,
+    ) -> i32;
+    /// 生成器内部适配器。校验宿主参数后为独立原生入口安装快照，并在返回时恢复。
+    #[doc(hidden)]
+    pub fn xiao_runtime_args_run_native(entry: Option<extern "C" fn() -> i32>) -> i32;
+
+    /// 原生嵌入入口。在独立的运行上下文中接纳 UTF-8 JSON 名值对并执行回调。
+    ///
+    /// # Safety
+    ///
+    /// `(NULL, 0)` 代表省略。非空指针且长度在接纳上限内时，调用方须在本次调用内
+    /// 提供长度为 `len` 的可读缓冲区。超限长度在借用输入之前拒绝。
+    pub fn xiao_runtime_env_run_injected(
+        entry: Option<extern "C" fn() -> i32>,
+        data: *const u8,
+        len: usize,
+        capabilities: u64,
+    ) -> i32;
+
+    /// 借读名称，成功后用拥有的数组替换独立初始化的输出槽。
+    pub fn xiao_runtime_env_get(
+        name: *const XiaoValue,
+        out: *mut XiaoValue,
+        capabilities: u64,
+    ) -> i32;
+
+    /// 借读名称和值，更新运行环境视图。
+    pub fn xiao_runtime_env_set(
+        name: *const XiaoValue,
+        value: *const XiaoValue,
+        capabilities: u64,
+    ) -> i32;
+
+    /// 借读名称，成功后用布尔值替换独立初始化的输出槽。
+    pub fn xiao_runtime_env_unset(
+        name: *const XiaoValue,
+        out: *mut XiaoValue,
+        capabilities: u64,
+    ) -> i32;
     /// 读取当前线程挂起错误的机器字段。
     pub fn xiao_runtime_error_snapshot(out: *mut XiaoAbiErrorSnapshot) -> i32;
     /// 读取当前线程挂起错误的第 `index` 个结构化参数。
@@ -1331,9 +1574,9 @@ mod tests {
     #[test]
     /// 版本编码能区分主版本并保留次版本比较空间。
     fn version_encoding_is_stable() {
-        assert_eq!(ABI_ENCODED_VERSION, 0x0001_0012);
+        assert_eq!(ABI_ENCODED_VERSION, 0x0001_0018);
         assert_eq!(ABI_MAJOR_VERSION, 1);
-        assert_eq!(ABI_MINOR_VERSION, 18);
+        assert_eq!(ABI_MINOR_VERSION, 24);
     }
 
     #[test]
@@ -1342,6 +1585,8 @@ mod tests {
         assert_eq!(XiaoValueTag::ExternalResource.raw(), 17);
         assert_eq!(XiaoValueTag::Concurrency.raw(), 18);
         assert!(XiaoValueTag::Concurrency.is_known());
+        assert_eq!(XiaoValueTag::JsonValue.raw(), 19);
+        assert!(XiaoValueTag::JsonValue.owns_strong_handle());
         assert_eq!(XiaoConcurrencyKind::Runtime.raw(), 1);
         assert_eq!(XiaoConcurrencyKind::LockGuard.raw(), 7);
         assert_eq!(

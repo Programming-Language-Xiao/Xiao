@@ -1,0 +1,8 @@
+[package]
+name = "b7-probe-openssl"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+openssl = { version = "=0.10.82", default-features = false, features = ["vendored"] }

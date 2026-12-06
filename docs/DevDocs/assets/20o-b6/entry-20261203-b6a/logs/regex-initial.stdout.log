@@ -1,0 +1,21 @@
+
+running 14 tests
+test regex::tests::dialect_rejects_in_parse_and_ast_order ... ok
+test regex::tests::frozen_manifest_and_error_identities ... ok
+test regex::tests::leftmost_first_capture_slots_and_scalar_boundaries ... ok
+test regex::tests::global_and_scoped_flags_and_absolute_full_match ... ok
+test regex::tests::pattern_depth_groups_and_counted_repetition_limits ... ok
+test regex::tests::nfa_byte_and_state_limits ... ok
+test regex::tests::replacement_template_and_empty_progress_preserve_context ... ok
+test regex::tests::replacement_template_match_and_output_limits ... ok
+test regex::tests::root_control_and_failed_publication_release_results ... ok
+有界模式 2048 项，接纳 164 项
+test regex::tests::bounded_patterns_preserve_capture_order_and_utf8 ... ok
+test regex::tests::unicode_properties_case_folding_and_no_normalization ... ok
+test regex::tests::text_byte_and_per_search_work_limits ... ok
+最大模式字节间隔 3.7693ms，最大状态与工作量间隔 499.5509ms，缓存路径堆峰值 1147760 字节
+test regex::tests::max_legal_host_pause_and_cache ... ok
+test regex::tests::replacement_charges_the_terminal_miss_to_cumulative_work ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 373 filtered out; finished in 1.25s
+

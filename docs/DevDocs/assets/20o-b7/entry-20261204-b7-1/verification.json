@@ -1,0 +1,369 @@
+{
+  "stage": "B7-1",
+  "baseline_commit": "fbfa8c6859a6198ffd73234cc22b045c23dbdfaf",
+  "rustc": [
+    "rustc 1.96.0 (ac68faa20 2026-05-25)",
+    "binary: rustc",
+    "commit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96",
+    "commit-date: 2026-05-25",
+    "host: x86_64-pc-windows-msvc",
+    "release: 1.96.0",
+    "LLVM version: 22.1.2"
+  ],
+  "freeze_sha256": "71c234c27dfe2fab356c4d63cbea85cb1e693d05f1f41e15a831e4ee66b4d276",
+  "known_answer_sha256": "2a320695333fd8028296762d2dd04d4cac0fd5eb7cf68835489ad9426f734875",
+  "extra_vector_sha256": "73237c1bd6062fe14075e1984c8b0cba31c4fd293594511f44236ccc4c65780b",
+  "source_utf8_lf_sha256": {
+    "core/rust/Cargo.lock": "d3c742786784fa57086f23cecd0dc75d1ec90f3946de3842d3f0200a6b3a129a",
+    "tests/benchmarks/Cargo.lock": "103bdf9c5fd17726d663534ff23767a0132258f3a07f668856a7d577f2ce19fa",
+    "core/rust/crates/xiao-runtime/Cargo.toml": "4a319c90fabac4a8710e054a7ddbc7d857f142f35ada4295cc8722d55734bf50",
+    "core/rust/crates/xiao-runtime/src/lib.rs": "e6d5e479ad8e177f9a688cd9b7f97281ffe517db2ed919acc211dbf01cc0a64d",
+    "core/rust/crates/xiao-runtime/src/hash/mod.rs": "f30bda56c909da8f47ed3dfcfd8ec3bcd267b2a487dd5ec010dfbeb299b29843",
+    "core/rust/crates/xiao-runtime/src/hash/tests.rs": "44855b7155c52c6e83d1ef578e20d530b8526f9b66a97ad4f0d8062b9ed3ad1e"
+  },
+  "checks": [
+    {
+      "name": "exact",
+      "attempt": "1",
+      "command": "rustup run 1.96.0 cargo test --locked --manifest-path core/rust/Cargo.toml -p xiao-runtime --lib hash::tests::frozen_contract -- --exact",
+      "exit_code": 0,
+      "elapsed_seconds": 27.25,
+      "stdout": {
+        "path": "target/b7-1/exact-1.stdout.log",
+        "sha256": "d7bb19fd663e783516801b27be106cd407b36383652c70914bc1a0cf2f785be0",
+        "excerpt": [
+          "running 1 test",
+          "test hash::tests::frozen_contract ... ok",
+          "",
+          "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 405 filtered out; finished in 0.06s"
+        ]
+      },
+      "stderr": {
+        "path": "target/b7-1/exact-1.stderr.log",
+        "sha256": "1f921e20b87d9845d06fc6f110d904479065dce64fb4eff9ba64e67e0becd38f"
+      },
+      "test_results": {
+        "passed": 1,
+        "failed": 0,
+        "ignored": 0
+      },
+      "exact_test_matched": true
+    },
+    {
+      "name": "workspace-release",
+      "attempt": "1",
+      "command": "rustup run 1.96.0 cargo test --locked --release --manifest-path core/rust/Cargo.toml --workspace --no-fail-fast",
+      "exit_code": 0,
+      "elapsed_seconds": 1299.484,
+      "stdout": {
+        "path": "target/b7-1/workspace-release-1.stdout.log",
+        "sha256": "d6ef322c4d9d4bafb40167c622b9ecb7d528d7ffe25155cf99325897365eabd9",
+        "excerpt": [
+          "test hash::tests::frozen_contract ... ok"
+        ]
+      },
+      "stderr": {
+        "path": "target/b7-1/workspace-release-1.stderr.log",
+        "sha256": "4e3cf10ae2d0740ccc2a211fd44ca8cb6edd2b4368fa9702794ddca9168dd148"
+      },
+      "test_results": {
+        "passed": 1977,
+        "failed": 0,
+        "ignored": 82
+      },
+      "exact_test_matched": true
+    },
+    {
+      "name": "clippy",
+      "attempt": "1",
+      "command": "rustup run 1.96.0 cargo clippy --locked --manifest-path core/rust/Cargo.toml --workspace --all-targets -- -D warnings",
+      "exit_code": 0,
+      "elapsed_seconds": 38.953,
+      "stdout": {
+        "path": "target/b7-1/clippy-1.stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "target/b7-1/clippy-1.stderr.log",
+        "sha256": "e0173fd3de46dd7926067caf59edaa43e635e2d49c70df7f5e624a952b86e4d5"
+      }
+    },
+    {
+      "name": "fmt",
+      "attempt": "1",
+      "command": "rustup run 1.96.0 cargo fmt --manifest-path core/rust/Cargo.toml --all -- --check",
+      "exit_code": 0,
+      "elapsed_seconds": 6.157,
+      "stdout": {
+        "path": "target/b7-1/fmt-1.stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "target/b7-1/fmt-1.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "docs",
+      "attempt": "4",
+      "command": "bun run check:docs",
+      "exit_code": 0,
+      "elapsed_seconds": 12.547,
+      "stdout": {
+        "path": "target/b7-1/docs-4.stdout.log",
+        "sha256": "180356f92b7614b5407933a144d2548c550f051e9a8cfaa506373f6a4f09bc2b",
+        "excerpt": [
+          "通过：未发现 A0 规则问题。"
+        ]
+      },
+      "stderr": {
+        "path": "target/b7-1/docs-4.stderr.log",
+        "sha256": "3c0d7a02ef66c8fd45e55269144c131b8c773524f2d1155794924526fe4fcbac"
+      }
+    },
+    {
+      "name": "layout",
+      "attempt": "1",
+      "command": "bun run check:layout",
+      "exit_code": 1,
+      "elapsed_seconds": 11.829,
+      "stdout": {
+        "path": "target/b7-1/layout-1.stdout.log",
+        "sha256": "ce1ea22db664e33c40713bd93a8c98f8751a2d30a04631c68236ab287bff3d99",
+        "excerpt": [
+          "[error] A0-LAYOUT-001 core/rust/crates/xiao-runtime/src/hash/README.md core/rust/crates/xiao-runtime/src/hash/README.md",
+          "  README 缺少交接信息：职责或边界",
+          "  修复：补齐目录 README、修复路径或同步 repository.manifest.json。"
+        ]
+      },
+      "stderr": {
+        "path": "target/b7-1/layout-1.stderr.log",
+        "sha256": "2d3491b2d443932a48664b993532c17eececb3637623b7cddb939ce180f35c51",
+        "excerpt": [
+          "$ bun tools/repo-check/src/cli.ts layout",
+          "error: script \"check:layout\" exited with code 1"
+        ]
+      }
+    },
+    {
+      "name": "layout",
+      "attempt": "4",
+      "command": "bun run check:layout",
+      "exit_code": 0,
+      "elapsed_seconds": 12.531,
+      "stdout": {
+        "path": "target/b7-1/layout-4.stdout.log",
+        "sha256": "180356f92b7614b5407933a144d2548c550f051e9a8cfaa506373f6a4f09bc2b",
+        "excerpt": [
+          "通过：未发现 A0 规则问题。"
+        ]
+      },
+      "stderr": {
+        "path": "target/b7-1/layout-4.stderr.log",
+        "sha256": "b0d71635939588cd258f38802796f4250bc121eb18e6e83ea0f240df5e09af63"
+      }
+    },
+    {
+      "name": "usedocs",
+      "attempt": "1",
+      "command": "bun run check:usedocs",
+      "exit_code": 0,
+      "elapsed_seconds": 4.063,
+      "stdout": {
+        "path": "target/b7-1/usedocs-1.stdout.log",
+        "sha256": "180356f92b7614b5407933a144d2548c550f051e9a8cfaa506373f6a4f09bc2b",
+        "excerpt": [
+          "通过：未发现 A0 规则问题。"
+        ]
+      },
+      "stderr": {
+        "path": "target/b7-1/usedocs-1.stderr.log",
+        "sha256": "02033b06a17499d938d03b52015dea853d526492a32028e4837999f248f0be68"
+      }
+    },
+    {
+      "name": "diff-check",
+      "attempt": "3",
+      "command": "cmd /c git diff --check",
+      "exit_code": 0,
+      "elapsed_seconds": 0.313,
+      "stdout": {
+        "path": "target/b7-1/diff-check-3.stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "target/b7-1/diff-check-3.stderr.log",
+        "sha256": "9ce4e9b57d3be1ee03855616106e09c592ed92d3596a52d437935e049e643921"
+      }
+    },
+    {
+      "name": "runtime-deps",
+      "attempt": "1",
+      "command": "rustup run 1.96.0 cargo tree --locked --manifest-path core/rust/Cargo.toml -p xiao-runtime --depth 1 -e normal,build",
+      "exit_code": 0,
+      "elapsed_seconds": 0.797,
+      "stdout": {
+        "path": "target/b7-1/runtime-deps-1.stdout.log",
+        "sha256": "757906935b6754420e65ea37b836d14bb6ee438e7baeced97a49a5c1e8d0d3f3",
+        "excerpt": [
+          "xiao-runtime v0.1.0 (D:\\project\\Xiao\\Xiao\\core\\rust\\crates\\xiao-runtime)",
+          "├── adler2 v2.0.1",
+          "├── bigdecimal v0.4.11",
+          "│   [build-dependencies]",
+          "├── crc32fast v1.5.2",
+          "├── flate2 v1.1.10",
+          "├── libc v0.2.189",
+          "├── libm v0.2.16",
+          "├── num-bigint v0.4.8",
+          "├── num-integer v0.1.47",
+          "├── regex-automata v0.4.19",
+          "├── regex-syntax v0.8.12",
+          "├── ring v0.17.14",
+          "│   [build-dependencies]",
+          "├── serde v1.0.229",
+          "├── serde_json v1.0.151",
+          "├── toml_edit v0.22.27",
+          "├── xiao-diagnostics v0.1.0 (D:\\project\\Xiao\\Xiao\\core\\rust\\crates\\xiao-diagnostics)",
+          "├── xiao-intrinsics v0.1.0 (D:\\project\\Xiao\\Xiao\\core\\rust\\crates\\xiao-intrinsics)",
+          "│   [build-dependencies]",
+          "├── xiao-lifetime v0.1.0 (D:\\project\\Xiao\\Xiao\\core\\rust\\crates\\xiao-lifetime)",
+          "├── xiao-runtime-abi v0.1.0 (D:\\project\\Xiao\\Xiao\\core\\rust\\crates\\xiao-runtime-abi)",
+          "├── xiao-source v0.1.0 (D:\\project\\Xiao\\Xiao\\core\\rust\\crates\\xiao-source)",
+          "├── xiao-syntax v0.1.0 (D:\\project\\Xiao\\Xiao\\core\\rust\\crates\\xiao-syntax)",
+          "├── xiao-types v0.1.0 (D:\\project\\Xiao\\Xiao\\core\\rust\\crates\\xiao-types)",
+          "└── zlib-rs v0.6.9"
+        ]
+      },
+      "stderr": {
+        "path": "target/b7-1/runtime-deps-1.stderr.log",
+        "sha256": "11fca5a9ed41b89c9405e220a9fd6b471fdc9e7641b3d830bfafc04e615ae753"
+      }
+    },
+    {
+      "name": "ring-features",
+      "attempt": "1",
+      "command": "rustup run 1.96.0 cargo tree --locked --manifest-path core/rust/Cargo.toml --workspace --invert ring -e features --depth 2",
+      "exit_code": 0,
+      "elapsed_seconds": 0.657,
+      "stdout": {
+        "path": "target/b7-1/ring-features-1.stdout.log",
+        "sha256": "1e5000b4eb38bf9e33eee1dd4eef8f61a71c5f58542f977c325f799a4621c95c",
+        "excerpt": [
+          "ring v0.17.14",
+          "└── rustls-webpki v0.103.15",
+          "    ├── rustls-webpki feature \"alloc\"",
+          "    ├── rustls-webpki feature \"ring\"",
+          "    └── rustls-webpki feature \"std\"",
+          "├── ring feature \"alloc\"",
+          "│   ├── ring feature \"default\"",
+          "│   ├── ring feature \"std\"",
+          "│   └── rustls-webpki feature \"alloc\" (*)",
+          "├── ring feature \"default\" (*)",
+          "├── ring feature \"dev_urandom_fallback\"",
+          "│   └── ring feature \"default\" (*)",
+          "└── ring feature \"std\" (*)"
+        ]
+      },
+      "stderr": {
+        "path": "target/b7-1/ring-features-1.stderr.log",
+        "sha256": "11fca5a9ed41b89c9405e220a9fd6b471fdc9e7641b3d830bfafc04e615ae753"
+      }
+    },
+    {
+      "name": "bench-lock",
+      "attempt": "1",
+      "command": "rustup run 1.96.0 cargo tree --locked --manifest-path tests/benchmarks/Cargo.toml -p xiao-runtime --depth 1",
+      "exit_code": 0,
+      "elapsed_seconds": 0.922,
+      "stdout": {
+        "path": "target/b7-1/bench-lock-1.stdout.log",
+        "sha256": "757906935b6754420e65ea37b836d14bb6ee438e7baeced97a49a5c1e8d0d3f3",
+        "excerpt": [
+          "xiao-runtime v0.1.0 (D:\\project\\Xiao\\Xiao\\core\\rust\\crates\\xiao-runtime)",
+          "├── adler2 v2.0.1",
+          "├── bigdecimal v0.4.11",
+          "│   [build-dependencies]",
+          "├── crc32fast v1.5.2",
+          "├── flate2 v1.1.10",
+          "├── libc v0.2.189",
+          "├── libm v0.2.16",
+          "├── num-bigint v0.4.8",
+          "├── num-integer v0.1.47",
+          "├── regex-automata v0.4.19",
+          "├── regex-syntax v0.8.12",
+          "├── ring v0.17.14",
+          "│   [build-dependencies]",
+          "├── serde v1.0.229",
+          "├── serde_json v1.0.151",
+          "├── toml_edit v0.22.27",
+          "├── xiao-diagnostics v0.1.0 (D:\\project\\Xiao\\Xiao\\core\\rust\\crates\\xiao-diagnostics)",
+          "├── xiao-intrinsics v0.1.0 (D:\\project\\Xiao\\Xiao\\core\\rust\\crates\\xiao-intrinsics)",
+          "│   [build-dependencies]",
+          "├── xiao-lifetime v0.1.0 (D:\\project\\Xiao\\Xiao\\core\\rust\\crates\\xiao-lifetime)",
+          "├── xiao-runtime-abi v0.1.0 (D:\\project\\Xiao\\Xiao\\core\\rust\\crates\\xiao-runtime-abi)",
+          "├── xiao-source v0.1.0 (D:\\project\\Xiao\\Xiao\\core\\rust\\crates\\xiao-source)",
+          "├── xiao-syntax v0.1.0 (D:\\project\\Xiao\\Xiao\\core\\rust\\crates\\xiao-syntax)",
+          "├── xiao-types v0.1.0 (D:\\project\\Xiao\\Xiao\\core\\rust\\crates\\xiao-types)",
+          "└── zlib-rs v0.6.9"
+        ]
+      },
+      "stderr": {
+        "path": "target/b7-1/bench-lock-1.stderr.log",
+        "sha256": "e237bf68452f394ffe54e018832419d40907390b5a98d44e8939943ca20bf452"
+      }
+    },
+    {
+      "name": "freeze",
+      "attempt": "1",
+      "command": "py -3 docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/verify.py",
+      "exit_code": 0,
+      "elapsed_seconds": 0.375,
+      "stdout": {
+        "path": "target/b7-1/freeze-1.stdout.log",
+        "sha256": "210120a07c6633633937a5688b7097eef9ea34da4b7e37619c235d7eee767417",
+        "excerpt": [
+          "B7-0: 5 modules, 22 signatures, 3 locks, 5 UTF-8/LF tutorials; SHA-256 71c234c27dfe2fab356c4d63cbea85cb1e693d05f1f41e15a831e4ee66b4d276"
+        ]
+      },
+      "stderr": {
+        "path": "target/b7-1/freeze-1.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "audit",
+      "attempt": "3",
+      "command": "py -3 target/b7-1/audit.py",
+      "exit_code": 0,
+      "elapsed_seconds": 2.078,
+      "stdout": {
+        "path": "target/b7-1/audit-3.stdout.log",
+        "sha256": "88caf3506204aec4017c8e05b5856fef29ca7eb1539d8bb2616eab360833430d",
+        "excerpt": [
+          "HEAD fbfa8c6859a6198ffd73234cc22b045c23dbdfaf",
+          "Tracked changes",
+          "core/rust/Cargo.lock",
+          "core/rust/crates/xiao-runtime/Cargo.toml",
+          "core/rust/crates/xiao-runtime/src/lib.rs",
+          "tests/benchmarks/Cargo.lock",
+          "New files and whitespace",
+          "core/rust/crates/xiao-runtime/src/hash/README.md",
+          "core/rust/crates/xiao-runtime/src/hash/mod.rs",
+          "core/rust/crates/xiao-runtime/src/hash/tests.rs",
+          "docs/DevDocs/assets/20o-b7/entry-20261204-b7-1/README.md",
+          "docs/DevDocs/assets/20o-b7/entry-20261204-b7-1/vectors.tsv",
+          "docs/DevDocs/assets/20o-b7/entry-20261204-b7-1/verification.json",
+          "core/rust/Cargo.lock xiao-runtime -> ring 0.17.14 a4689e6c2294d81e88dc6261c768b63bc4fcdb852be6d1352498b114f61383b7",
+          "tests/benchmarks/Cargo.lock xiao-runtime -> ring 0.17.14 a4689e6c2294d81e88dc6261c768b63bc4fcdb852be6d1352498b114f61383b7",
+          "Manifest dependency matches the frozen probe",
+          "Private Runtime module registration only; no new C ABI declarations or symbol annotations",
+          "Signed freeze SHA-256 71c234c27dfe2fab356c4d63cbea85cb1e693d05f1f41e15a831e4ee66b4d276"
+        ]
+      },
+      "stderr": {
+        "path": "target/b7-1/audit-3.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ]
+}

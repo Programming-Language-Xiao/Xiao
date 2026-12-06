@@ -1,0 +1,38 @@
+{
+  "argv": [
+    "cargo",
+    "test",
+    "--locked",
+    "--release",
+    "--target",
+    "x86_64-unknown-linux-gnu",
+    "-p",
+    "xiao-driver",
+    "--test",
+    "20o_b3_log_native",
+    "log_native_enforces_each_bit_and_releases_inputs",
+    "--",
+    "--exact",
+    "--nocapture",
+    "--ignored"
+  ],
+  "cwd": "/home/xiaoczx/.xiao-b3-5d.4KKmc5/source/core/rust",
+  "exit": 0,
+  "exact_pass": true,
+  "environment": {
+    "XIAO_TARGET_TRIPLE": "x86_64-unknown-linux-gnu",
+    "XIAO_B3_LOG_TEST_ROOT": "/home/xiaoczx/.xiao-b3-5d.4KKmc5/tutorial/log_native_enforces_each_bit_and_releases_inputs",
+    "CC_PRINT_OPTIONS": "1",
+    "CC_PRINT_OPTIONS_FILE": "/home/xiaoczx/.xiao-b3-5d.4KKmc5/tutorial/log_native_enforces_each_bit_and_releases_inputs/clang.log"
+  },
+  "stdout": {
+    "path": "/home/xiaoczx/.xiao-b3-5d.4KKmc5/tutorial/log_native_enforces_each_bit_and_releases_inputs/stdout.log",
+    "bytes": 2787,
+    "sha256": "9049a6016d350f6ea814d492cdfcb1b5f7e59ce99bfe039e1a4ab200491a3ab5"
+  },
+  "stderr": {
+    "path": "/home/xiaoczx/.xiao-b3-5d.4KKmc5/tutorial/log_native_enforces_each_bit_and_releases_inputs/stderr.log",
+    "bytes": 319,
+    "sha256": "ec08b382471dcda8c0c304cbe231b1f9e0089e3e188fe51013ef827589caaa3b"
+  }
+}

@@ -15,7 +15,7 @@ use crate::diagnostics::*;
 use crate::numeric::binary_scalar_type;
 use crate::types::Type;
 
-use super::{RuntimeCheckKind, TypeChecker};
+use super::{RuntimeCheckKind, TypeChecker, TypedNode};
 
 /// 复合赋值检查在推导、诊断和环境写回阶段之间传递的中间状态。
 struct ExtendedAssignment<'source> {
@@ -224,6 +224,11 @@ impl<'source> TypeChecker<'source> {
         self.reset_concurrency_binding(&key);
         if let Some(binding) = self.environment.lookup(&key).cloned() {
             let existing_type = self.context.instantiate(binding.scheme());
+            // 后端写回必须消费锁定类型，不能只看右值类型而丢掉安全加宽。
+            self.nodes.push(TypedNode {
+                span: target.span,
+                ty: existing_type.clone(),
+            });
             if value_type.is_dynamic() {
                 if matches!(existing_type, Type::Resource(_)) {
                     self.push_runtime_check_with_expected(
@@ -561,7 +566,15 @@ impl<'source> TypeChecker<'source> {
                 self.reject_resource_constraint_path(constraint_path);
                 self.check_resource_declaration(target, *resource, value);
             }
-            DeclaredType::Thread(_)
+            DeclaredType::JsonValue
+            | DeclaredType::Decimal
+            | DeclaredType::Fraction
+            | DeclaredType::RandomState
+            | DeclaredType::RegexProgram
+            | DeclaredType::Secret
+            | DeclaredType::AeadKey
+            | DeclaredType::TlsSession
+            | DeclaredType::Thread(_)
             | DeclaredType::Task(_)
             | DeclaredType::Runtime
             | DeclaredType::Pool
@@ -586,7 +599,7 @@ impl<'source> TypeChecker<'source> {
                 INVALID_DECLARATION_PATH_CODE,
                 "x03.type.invalid_path",
                 path.span(),
-                "并发句柄类型不能携带容器路径约束".to_owned(),
+                "句柄类型不能携带容器路径约束".to_owned(),
             );
         }
         let expected = declared_type_to_type(declared_type);
@@ -687,7 +700,14 @@ impl<'source> TypeChecker<'source> {
         value: Option<&Expression>,
     ) {
         let key = self.name_key(target);
-        let value_type = value.map(|expression| self.check_expression(expression));
+        let value_type = value.map(|expression| {
+            if declared_type == ScalarType::Lfloat
+                && let Some(ty) = self.check_lfloat_declaration_literal(expression)
+            {
+                return ty;
+            }
+            self.check_expression(expression)
+        });
         if let Some(value) = value {
             if let Some(value_type) = &value_type {
                 self.check_explicit_target(value, value_type, declared_type, true);
@@ -729,6 +749,16 @@ impl<'source> TypeChecker<'source> {
                 false
             }
             Some(DeclaredType::Resource(_))
+            | Some(
+                DeclaredType::JsonValue
+                | DeclaredType::Decimal
+                | DeclaredType::Fraction
+                | DeclaredType::RandomState
+                | DeclaredType::RegexProgram
+                | DeclaredType::Secret
+                | DeclaredType::AeadKey
+                | DeclaredType::TlsSession,
+            )
             | Some(DeclaredType::Set(_))
             | Some(DeclaredType::Thread(_))
             | Some(DeclaredType::Task(_))
@@ -792,6 +822,14 @@ impl<'source> TypeChecker<'source> {
                 DeclaredType::Scalar(scalar) => Type::scalar(*scalar),
                 DeclaredType::Resource(resource) => Type::Resource(*resource),
                 DeclaredType::Set(_) => Type::Dynamic,
+                DeclaredType::JsonValue => Type::JsonValue,
+                DeclaredType::Decimal => Type::Decimal,
+                DeclaredType::Fraction => Type::Fraction,
+                DeclaredType::RandomState => Type::RandomState,
+                DeclaredType::RegexProgram => Type::RegexProgram,
+                DeclaredType::Secret => Type::Secret,
+                DeclaredType::AeadKey => Type::AeadKey,
+                DeclaredType::TlsSession => Type::TlsSession,
                 DeclaredType::Thread(_)
                 | DeclaredType::Task(_)
                 | DeclaredType::Runtime
@@ -899,6 +937,14 @@ fn declared_type_to_type(declared: &DeclaredType) -> Type {
     match declared {
         DeclaredType::Scalar(scalar) => Type::scalar(*scalar),
         DeclaredType::Resource(resource) => Type::Resource(*resource),
+        DeclaredType::JsonValue => Type::JsonValue,
+        DeclaredType::Decimal => Type::Decimal,
+        DeclaredType::Fraction => Type::Fraction,
+        DeclaredType::RandomState => Type::RandomState,
+        DeclaredType::RegexProgram => Type::RegexProgram,
+        DeclaredType::Secret => Type::Secret,
+        DeclaredType::AeadKey => Type::AeadKey,
+        DeclaredType::TlsSession => Type::TlsSession,
         DeclaredType::Set(annotation) => Type::Set(crate::SetType::heterogeneous(
             annotation
                 .members
@@ -927,6 +973,14 @@ fn annotation_to_type(annotation: &FunctionTypeAnnotation) -> Type {
         FunctionTypeAnnotation::Scalar(scalar) => Type::scalar(*scalar),
         FunctionTypeAnnotation::None => Type::None,
         FunctionTypeAnnotation::Resource(resource) => Type::Resource(*resource),
+        FunctionTypeAnnotation::JsonValue => Type::JsonValue,
+        FunctionTypeAnnotation::Decimal => Type::Decimal,
+        FunctionTypeAnnotation::Fraction => Type::Fraction,
+        FunctionTypeAnnotation::RandomState => Type::RandomState,
+        FunctionTypeAnnotation::RegexProgram => Type::RegexProgram,
+        FunctionTypeAnnotation::Secret => Type::Secret,
+        FunctionTypeAnnotation::AeadKey => Type::AeadKey,
+        FunctionTypeAnnotation::TlsSession => Type::TlsSession,
         FunctionTypeAnnotation::Set(_) => Type::set(Type::Dynamic),
         FunctionTypeAnnotation::Array(element) => Type::array(annotation_to_type(element)),
         FunctionTypeAnnotation::Dict(annotation) => {

@@ -1,0 +1,85 @@
+import assert from "node:assert/strict";
+import { EventEmitter } from "node:events";
+import { readFile } from "node:fs/promises";
+import { PassThrough } from "node:stream";
+import { runCli } from "D:/project/Xiao/Xiao/cli/ts/src/main.ts";
+import { decodePayload, encodeFrame } from "D:/project/Xiao/Xiao/cli/ts/src/protocol/codec.ts";
+
+const [input, vmOutput] = process.argv.slice(2);
+const golden = await readFile(vmOutput, "utf8");
+let runRequests = 0;
+
+class FixedResultCore extends EventEmitter {
+  stdin = new PassThrough();
+  stdout = new PassThrough();
+  stderr = new PassThrough();
+  exitCode: number | null = null;
+  signalCode = null;
+
+  constructor() {
+    super();
+    let buffer = Buffer.alloc(0);
+    this.stdin.on("data", (chunk) => {
+      buffer = Buffer.concat([buffer, chunk]);
+      while (buffer.length >= 8) {
+        const length = Number(buffer.readBigUInt64BE(0));
+        if (buffer.length < length + 8) break;
+        const request = decodePayload<Record<string, unknown>>(buffer.subarray(8, 8 + length));
+        buffer = buffer.subarray(8 + length);
+        const request_id = request.request_id;
+        let response;
+        if (request.type === "hello") {
+          response = { type: "hello", request_id, accepted: true, protocol_version: 1,
+            core_version: 1, versions: {}, capabilities: ["run"], error: null };
+        } else if (request.type === "run") {
+          runRequests += 1;
+          response = { type: "result", request_id, operation: "run", exit_code: 0,
+            exit_name: "success", diagnostics: [], report: null, metrics: null, value: null,
+            artifact: null, events: [{ kind: "intrinsic_output", data: { text: golden } }] };
+        } else {
+          assert.equal(request.type, "shutdown");
+          response = { type: "shutdown", request_id };
+        }
+        this.stdout.write(Buffer.from(encodeFrame(response)));
+        if (request.type === "shutdown") {
+          this.exitCode = 0;
+          this.stdout.end();
+          queueMicrotask(() => this.emit("close", 0, null));
+        }
+      }
+    });
+  }
+
+  kill() {
+    this.exitCode = 0;
+    queueMicrotask(() => this.emit("close", 0, null));
+    return true;
+  }
+}
+
+const errorCode = process.argv[4];
+const shouldFail = errorCode === "EIO";
+let attempts = 0;
+const stdout = {
+  write(text: string, callback: (error?: Error) => void) {
+    assert.equal(text, golden);
+    attempts += 1;
+    callback(Object.assign(new Error("synthetic stdout forwarding " + errorCode), { code: errorCode }));
+    return false;
+  },
+} as NodeJS.WritableStream;
+const stderr = new PassThrough();
+let diagnostics = "";
+stderr.on("data", (chunk) => { diagnostics += chunk.toString(); });
+const cli = await runCli(["run", input], {
+  stdout, stderr, isTTY: false, corePath: process.execPath,
+  spawnProcess: () => new FixedResultCore() as never,
+  cwd: process.cwd(), env: { NO_COLOR: "1" },
+});
+assert.equal(runRequests, 1);
+assert.equal(attempts, 1);
+assert.equal(cli, shouldFail ? 70 : 0);
+assert.equal(diagnostics, shouldFail ? "X11-CLI-001: synthetic stdout forwarding EIO\n" : "");
+console.log(JSON.stringify({ run_exit: 0, cli_exit: cli, error: errorCode, attempts, stdout_bytes: 0 }));
+process.stderr.write(diagnostics);
+process.exitCode = cli;

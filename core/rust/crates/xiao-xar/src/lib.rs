@@ -17,8 +17,8 @@ use flate2::Compression;
 use flate2::read::DeflateDecoder;
 use flate2::write::DeflateEncoder;
 use xiao_artifacts::{
-    ArchiveEntry, ArchiveIndex, ArtifactError, Digest256, INDEX_SCHEMA_MAJOR, INDEX_SCHEMA_MINOR,
-    ObjectKind,
+    ARCHIVE_INDEX_SCHEMA_MINOR, ArchiveEntry, ArchiveIndex, ArtifactError, Digest256,
+    INDEX_SCHEMA_MAJOR, ObjectKind,
 };
 use xiao_diagnostics::{Diagnostic, DiagnosticParam};
 use xiao_source::SourceSpan;
@@ -68,7 +68,8 @@ mod runner;
 pub use runner::{
     ArchiveAuditRecord, XarLanguageResolution, XarRunError, XarRunOptions, audit_archive,
     inspect_archive_index, resolve_language_locale, run_archive, run_archive_with_control,
-    run_archive_with_event_observer, run_archive_with_module_loader, validate_archive_context,
+    run_archive_with_environment, run_archive_with_event_observer, run_archive_with_module_loader,
+    validate_archive_context,
 };
 const ZIP_LOCAL_SIGNATURE: u32 = 0x0403_4b50;
 const ZIP_CENTRAL_SIGNATURE: u32 = 0x0201_4b50;
@@ -1218,8 +1219,17 @@ fn encode_with_options(
 }
 
 fn validate_archive_index(index: &ArchiveIndex) -> Result<(), XarError> {
-    if index.schema_major != INDEX_SCHEMA_MAJOR || index.schema_minor > INDEX_SCHEMA_MINOR {
+    if index.schema_major != INDEX_SCHEMA_MAJOR || index.schema_minor > ARCHIVE_INDEX_SCHEMA_MINOR {
         return Err(XarError::InvalidIndex("归档索引版本不受支持".to_owned()));
+    }
+    if let Some(version) = index.generator_version
+        && version > xiao_codegen_llvm::CODEGEN_VERSION
+    {
+        return Err(ArtifactError::ArchiveVersionIncompatible(format!(
+            "归档生成器版本 {version} 超出支持上限 {}",
+            xiao_codegen_llvm::CODEGEN_VERSION
+        ))
+        .into());
     }
     validate_logical_path(&index.entry)?;
     if index.dependency_lock_digest.is_empty() {
@@ -1336,6 +1346,12 @@ fn validate_archive_xiaoc(
 ) -> Result<(), XarError> {
     let file = xiao_bytecode::decode_xiaoc(bytes)
         .map_err(|error| XarError::InvalidMember(format!("`.xiaoc` 校验失败：{error}")))?;
+    if !xiao_codegen_llvm::crypto_dependencies_match(&file.metadata.dependencies) {
+        return Err(ArtifactError::ArchiveVersionIncompatible(
+            "归档载荷的密码依赖指纹与工具链不一致".to_owned(),
+        )
+        .into());
+    }
     if check_runtime_abi {
         let payload_features = file.header.required_features << 1;
         let missing_features = payload_features & !index.required_features;

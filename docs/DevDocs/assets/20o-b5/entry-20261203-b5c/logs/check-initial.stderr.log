@@ -1,0 +1,52 @@
+    Checking xiao-runtime-abi v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-runtime-abi)
+    Checking xiao-source v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-source)
+   Compiling xiao-intrinsics v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-intrinsics)
+    Checking xiao-lock v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-lock)
+    Checking xiao-i18n v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-i18n)
+    Checking xiao-standard-library v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-standard-library)
+    Checking xiao-diagnostics v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-diagnostics)
+    Checking xiao-syntax v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-syntax)
+    Checking xiao-modules v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-modules)
+    Checking xiao-config v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-config)
+    Checking xiao-types v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-types)
+    Checking xiao-lifetime v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-lifetime)
+    Checking xiao-ir v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-ir)
+    Checking xiao-runtime v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-runtime)
+error[E0308]: mismatched types
+   --> crates\xiao-runtime\src\data_intrinsics.rs:147:58
+    |
+147 |             return Ok(Float(statistics::variance(values, *sample, checkpoint)?));
+    |                             --------------------         ^^^^^^^ expected `&RuntimeValue`, found `bool`
+    |                             |
+    |                             arguments to this function are incorrect
+    |
+note: function defined here
+   --> crates\xiao-runtime\src\numeric_values\statistics.rs:73:8
+    |
+ 73 | pub fn variance<C>(
+    |        ^^^^^^^^
+ 74 |     values: &RuntimeValue,
+ 75 |     sample: &RuntimeValue,
+    |     ---------------------
+
+error[E0308]: mismatched types
+   --> crates\xiao-runtime\src\data_intrinsics.rs:150:56
+    |
+150 |             return Ok(Float(statistics::stddev(values, *sample, checkpoint)?));
+    |                             ------------------         ^^^^^^^ expected `&RuntimeValue`, found `bool`
+    |                             |
+    |                             arguments to this function are incorrect
+    |
+note: function defined here
+   --> crates\xiao-runtime\src\numeric_values\statistics.rs:82:8
+    |
+ 82 | pub fn stddev<C>(
+    |        ^^^^^^
+ 83 |     values: &RuntimeValue,
+ 84 |     sample: &RuntimeValue,
+    |     ---------------------
+
+    Checking xiao-optimizer v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-optimizer)
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `xiao-runtime` (lib) due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...

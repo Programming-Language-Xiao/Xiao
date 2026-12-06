@@ -10,6 +10,9 @@ use std::fmt;
 /// `0` 永远不是有效 intrinsic。
 pub const INVALID_INTRINSIC_ID: u32 = 0;
 
+/// 构建 intrinsic 表的声明原文，供产物计算稳定摘要。
+pub const DECLARATION_SOURCE: &str = include_str!("../intrinsics.json");
+
 /// 稳定的内置函数数字身份，固定为 `u32`。
 #[derive(Clone, Copy, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
 pub struct IntrinsicId(u32);
@@ -44,6 +47,8 @@ impl fmt::Display for IntrinsicId {
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum DeclarationStatus {
     Active,
+    /// 已分配身份，尚未开放调用。
+    Reserved,
     Tombstone,
 }
 /// 内置入口类别。
@@ -57,6 +62,17 @@ pub enum IntrinsicKind {
     ArrayPush,
     ErrorConstructor,
     ErrorCode,
+    LfloatDivide,
+    Cmath,
+    Time,
+    Args,
+    Fs,
+    Env,
+    Log,
+    /// JSON 与 TOML 内存数据操作。
+    Data,
+    /// B7 密码与 TLS 的值槽操作。
+    Crypto,
     Print,
     Input,
     ResourceOpenFile,
@@ -68,6 +84,38 @@ pub enum IntrinsicKind {
     ProcessClose,
     Reserved,
 }
+/// 规范值槽模块身份，由活动 intrinsic 的私有包装归属确定。
+#[must_use]
+pub fn value_slot_module(identity: &str) -> Option<&'static str> {
+    DECLARATIONS
+        .iter()
+        .find_map(|declaration| match declaration.vm_binding {
+            VmBinding::Data(operation) if operation.module() == identity => {
+                Some(operation.module())
+            }
+            _ => None,
+        })
+}
+
+/// 查询密码模块是否登记了冻结的值槽操作。
+#[must_use]
+pub fn crypto_module(identity: &str) -> bool {
+    crypto_module_identity(identity).is_some()
+}
+
+/// 由活动操作提供可供各后端静态绑定的密码模块规范身份。
+#[must_use]
+pub fn crypto_module_identity(identity: &str) -> Option<&'static str> {
+    DECLARATIONS
+        .iter()
+        .find_map(|declaration| match declaration.vm_binding {
+            VmBinding::Crypto(operation) if operation.module() == identity => {
+                Some(operation.module())
+            }
+            _ => None,
+        })
+}
+
 /// 参数数量规则。
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum Arity {
@@ -75,6 +123,8 @@ pub enum Arity {
     One,
     OptionalOne,
     Two,
+    Three,
+    Four,
     Variadic,
     Error,
     None,
@@ -91,11 +141,40 @@ pub enum ValueType {
     Sfloat,
     Lfloat,
     Str,
+    StrArray,
+    StrIntDict,
     Bool,
     Set,
     SetElement,
     ArrayElement,
     ErrorParameters,
+    LfloatDivideParameters,
+    TimeValueAndUnit,
+    TwoStrings,
+    TwoStringsAndBool,
+    ThreeStrings,
+    /// JSON 和 TOML 共用的值类型。
+    JsonValue,
+    /// 规范十进制值。
+    Decimal,
+    /// 最简分数值。
+    Fraction,
+    /// 显式随机状态。
+    RandomState,
+    /// 一维 binary64 数组。
+    FloatArray,
+    /// 一维整数数组。
+    IntArray,
+    /// Runtime 线程内的不可变正则程序。
+    RegexProgram,
+    /// 请求所属的系统随机秘密。
+    Secret,
+    /// 请求所属的 AEAD 密钥。
+    AeadKey,
+    /// 请求所属的 TLS 会话。
+    TlsSession,
+    /// 由各数据操作声明的多个必填参数。
+    DataParameters,
     Error,
     File,
     Directory,
@@ -111,10 +190,25 @@ pub enum Effects {
     WritesStdout,
     ReadsStdin,
     ReadsFilesystem,
+    ReadsFilesystemAndAllocates,
     WritesFilesystem,
     SpawnsProcess,
     WaitsProcess,
     ReleasesProcess,
+    ReadsClock,
+    ReadsClockAndWritesStdout,
+    ReadsArguments,
+    ReadsEnvironmentAndAllocates,
+    WritesEnvironment,
+    Sleeps,
+    ReadsEntropyAndAllocates,
+    ReadsState,
+    DestroysHandle,
+    MutatesStateAndAllocates,
+    ReadsClockAndEntropyAndAllocates,
+    ReadsClockAndEntropyAndMutatesState,
+    ReadsClockAndMutatesState,
+    ReadsClockAndMutatesStateAndAllocates,
     None,
 }
 /// 能力需求。
@@ -125,6 +219,11 @@ pub enum Capability {
     Stdin,
     Filesystem,
     Process,
+    Clock,
+    Environment,
+    ClockAndStdout,
+    Crypto,
+    ClockAndCrypto,
 }
 
 /// 文件系统能力位。
@@ -141,14 +240,21 @@ pub const CAPABILITY_NATIVE_EXTENSION: u64 = 1 << 4;
 pub const CAPABILITY_STDOUT: u64 = 1 << 5;
 /// 标准输入能力位。
 pub const CAPABILITY_STDIN: u64 = 1 << 6;
-/// 当前已知能力位的完整掩码；默认请求使用它。
-pub const KNOWN_CAPABILITY_MASK: u64 = CAPABILITY_FILESYSTEM
+/// 环境快照能力位。
+pub const CAPABILITY_ENVIRONMENT: u64 = 1 << 7;
+/// 获取宿主密码学熵的能力位。
+pub const CAPABILITY_CRYPTO: u64 = 1 << 8;
+/// 省略授权时沿用 ABI 1.19 的默认范围。
+pub const DEFAULT_CAPABILITY_MASK: u64 = CAPABILITY_FILESYSTEM
     | CAPABILITY_CLOCK
     | CAPABILITY_PROCESS
     | CAPABILITY_NETWORK
     | CAPABILITY_NATIVE_EXTENSION
     | CAPABILITY_STDOUT
     | CAPABILITY_STDIN;
+/// 当前允许显式请求的能力位掩码。
+pub const KNOWN_CAPABILITY_MASK: u64 =
+    DEFAULT_CAPABILITY_MASK | CAPABILITY_ENVIRONMENT | CAPABILITY_CRYPTO;
 
 /// 能力掩码越界错误。
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -171,7 +277,7 @@ impl std::fmt::Display for CapabilityMaskError {
 impl std::error::Error for CapabilityMaskError {}
 
 impl Capability {
-    /// 返回能力对应的位；`none` 不要求任何位。
+    /// 返回必须同时授予的位掩码，`none` 对应空要求。
     #[must_use]
     pub const fn bit(self) -> Option<u64> {
         match self {
@@ -180,7 +286,28 @@ impl Capability {
             Self::Stdin => Some(CAPABILITY_STDIN),
             Self::Filesystem => Some(CAPABILITY_FILESYSTEM),
             Self::Process => Some(CAPABILITY_PROCESS),
+            Self::Clock => Some(CAPABILITY_CLOCK),
+            Self::Environment => Some(CAPABILITY_ENVIRONMENT),
+            Self::ClockAndStdout => Some(CAPABILITY_CLOCK | CAPABILITY_STDOUT),
+            Self::Crypto => Some(CAPABILITY_CRYPTO),
+            Self::ClockAndCrypto => Some(CAPABILITY_CLOCK | CAPABILITY_CRYPTO),
         }
+    }
+
+    /// 返回首项缺失的能力，联合要求依次核对 clock 与 stdout。
+    #[must_use]
+    pub fn missing_from(self, granted: u64) -> Option<Self> {
+        let secondary = match self {
+            Self::ClockAndStdout => Some(Self::Stdout),
+            Self::ClockAndCrypto => Some(Self::Crypto),
+            _ => None,
+        };
+        if let Some(secondary) = secondary {
+            return Self::Clock
+                .missing_from(granted)
+                .or_else(|| secondary.missing_from(granted));
+        }
+        self.bit().filter(|&bit| granted & bit != bit).map(|_| self)
     }
 
     /// 返回稳定的能力名称。
@@ -192,6 +319,11 @@ impl Capability {
             Self::Stdin => "stdin",
             Self::Filesystem => "filesystem",
             Self::Process => "process",
+            Self::Clock => "clock",
+            Self::Environment => "environment",
+            Self::ClockAndStdout => "clock_and_stdout",
+            Self::Crypto => "crypto",
+            Self::ClockAndCrypto => "clock_and_crypto",
         }
     }
 }
@@ -207,6 +339,10 @@ pub const fn validate_capability_mask(value: u64) -> Result<(), CapabilityMaskEr
 /// VM 绑定键；实现层再把它映射为函数。
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum VmBinding {
+    /// JSON 或 TOML 数据操作。
+    Data(DataOperation),
+    /// B7 值槽操作的 VM 入口。
+    Crypto(CryptoOperation),
     ScalarCast,
     CharConstructor,
     SetNew,
@@ -215,6 +351,37 @@ pub enum VmBinding {
     ArrayPush,
     MakeError,
     ErrorCode,
+    LfloatDivide,
+    CmathSqrt,
+    CmathFloor,
+    CmathCeil,
+    CmathRound,
+    CmathTrunc,
+    CmathAbs,
+    CmathMin,
+    CmathMax,
+    CmathPow,
+    CmathSin,
+    CmathCos,
+    CmathTan,
+    CmathExp,
+    CmathLn,
+    CmathLog10,
+    TimeUtcNow,
+    TimeMonotonic,
+    TimeFormatUtc,
+    TimeSleep,
+    ArgsProgramName,
+    ArgsArgv,
+    FsWriteText,
+    FsListDir,
+    FsRemove,
+    FsRename,
+    FsMetadata,
+    EnvGet,
+    EnvSet,
+    EnvUnset,
+    LogWrite,
     Print,
     Input,
     ResourceOpenFile,
@@ -229,8 +396,43 @@ pub enum VmBinding {
 /// Runtime ABI 绑定键。
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum AbiBinding {
+    /// 借读输入并交付独立拥有输出槽的数据操作。
+    Data(DataOperation),
+    /// 借读输入并携带当前授权掩码的密码操作。
+    Crypto(CryptoOperation),
     ErrorNew,
     ErrorCode,
+    LfloatDivide,
+    CmathSqrt,
+    CmathFloor,
+    CmathCeil,
+    CmathRound,
+    CmathTrunc,
+    CmathAbs,
+    CmathMin,
+    CmathMax,
+    CmathPow,
+    CmathSin,
+    CmathCos,
+    CmathTan,
+    CmathExp,
+    CmathLn,
+    CmathLog10,
+    TimeUtcNow,
+    TimeMonotonic,
+    TimeFormatUtc,
+    TimeSleep,
+    ArgsProgramName,
+    ArgsArgv,
+    FsWriteText,
+    FsListDir,
+    FsRemove,
+    FsRename,
+    FsMetadata,
+    EnvGet,
+    EnvSet,
+    EnvUnset,
+    LogWrite,
     SetAdd,
     SetRemove,
     ArrayPush,
@@ -245,6 +447,155 @@ pub enum AbiBinding {
     ProcessClose,
     None,
 }
+/// F-5冻结的cmath名称及后端绑定键；仅声明数据，不安装VM/LLVM执行器。
+pub const CMATH_DECLARATIONS: [(&str, VmBinding, AbiBinding); 15] = [
+    ("cmath_sqrt", VmBinding::CmathSqrt, AbiBinding::CmathSqrt),
+    ("cmath_floor", VmBinding::CmathFloor, AbiBinding::CmathFloor),
+    ("cmath_ceil", VmBinding::CmathCeil, AbiBinding::CmathCeil),
+    ("cmath_round", VmBinding::CmathRound, AbiBinding::CmathRound),
+    ("cmath_trunc", VmBinding::CmathTrunc, AbiBinding::CmathTrunc),
+    ("cmath_abs", VmBinding::CmathAbs, AbiBinding::CmathAbs),
+    ("cmath_min", VmBinding::CmathMin, AbiBinding::CmathMin),
+    ("cmath_max", VmBinding::CmathMax, AbiBinding::CmathMax),
+    ("cmath_pow", VmBinding::CmathPow, AbiBinding::CmathPow),
+    ("cmath_sin", VmBinding::CmathSin, AbiBinding::CmathSin),
+    ("cmath_cos", VmBinding::CmathCos, AbiBinding::CmathCos),
+    ("cmath_tan", VmBinding::CmathTan, AbiBinding::CmathTan),
+    ("cmath_exp", VmBinding::CmathExp, AbiBinding::CmathExp),
+    ("cmath_ln", VmBinding::CmathLn, AbiBinding::CmathLn),
+    ("cmath_log10", VmBinding::CmathLog10, AbiBinding::CmathLog10),
+];
+
+/// 一元cmath的必填参数。
+pub const CMATH_UNARY_PARAMETERS: [(&str, ValueType); 1] = [("value", ValueType::Float)];
+/// min/max的必填参数。
+pub const CMATH_COMPARISON_PARAMETERS: [(&str, ValueType); 2] =
+    [("left", ValueType::Float), ("right", ValueType::Float)];
+/// pow的必填参数。
+pub const CMATH_POWER_PARAMETERS: [(&str, ValueType); 2] =
+    [("base", ValueType::Float), ("exponent", ValueType::Float)];
+
+/// 读取34～48的冻结形参顺序；参数绑定与类型/IR接线留B4。
+#[must_use]
+pub const fn cmath_parameters(id: IntrinsicId) -> Option<&'static [(&'static str, ValueType)]> {
+    match id.get() {
+        34..=39 | 43..=48 => Some(&CMATH_UNARY_PARAMETERS),
+        40 | 41 => Some(&CMATH_COMPARISON_PARAMETERS),
+        42 => Some(&CMATH_POWER_PARAMETERS),
+        _ => None,
+    }
+}
+
+/// time 入口的位置和命名实参共享同一形参顺序。
+#[must_use]
+pub const fn time_parameters(id: IntrinsicId) -> Option<&'static [(&'static str, ValueType)]> {
+    match id.get() {
+        49 | 50 => Some(&[("unit", ValueType::Str)]),
+        51 => Some(&[("unix_time", ValueType::Int), ("unit", ValueType::Str)]),
+        52 => Some(&[("duration", ValueType::Int), ("unit", ValueType::Str)]),
+        _ => None,
+    }
+}
+
+/// fs 位置与命名参数共同使用的冻结形参表。
+#[must_use]
+pub const fn fs_parameters(id: IntrinsicId) -> Option<&'static [(&'static str, ValueType)]> {
+    match id.get() {
+        55 => Some(&[
+            ("path", ValueType::Str),
+            ("text", ValueType::Str),
+            ("overwrite", ValueType::Bool),
+        ]),
+        56 | 57 | 59 => Some(&[("path", ValueType::Str)]),
+        58 => Some(&[
+            ("source", ValueType::Str),
+            ("destination", ValueType::Str),
+            ("overwrite", ValueType::Bool),
+        ]),
+        _ => None,
+    }
+}
+
+/// env 位置与命名参数共同使用的冻结形参表。
+#[must_use]
+pub const fn env_parameters(id: IntrinsicId) -> Option<&'static [(&'static str, ValueType)]> {
+    match id.get() {
+        60 | 62 => Some(&[("name", ValueType::Str)]),
+        61 => Some(&[("name", ValueType::Str), ("value", ValueType::Str)]),
+        _ => None,
+    }
+}
+
+/// log 位置与命名参数共同使用的冻结形参表。
+#[must_use]
+pub const fn log_parameters(id: IntrinsicId) -> Option<&'static [(&'static str, ValueType)]> {
+    match id.get() {
+        63 => Some(&[
+            ("level", ValueType::Str),
+            ("message", ValueType::Str),
+            ("target", ValueType::Str),
+        ]),
+        _ => None,
+    }
+}
+
+impl AbiBinding {
+    /// time 的链接符号，其他绑定沿各自入口发射。
+    #[must_use]
+    pub const fn time_symbol(self) -> Option<&'static str> {
+        match self {
+            Self::TimeUtcNow => Some("xiao_runtime_time_utc_now"),
+            Self::TimeMonotonic => Some("xiao_runtime_time_monotonic"),
+            Self::TimeFormatUtc => Some("xiao_runtime_time_format_utc"),
+            Self::TimeSleep => Some("xiao_runtime_time_sleep"),
+            _ => None,
+        }
+    }
+
+    /// 返回 args 的固定 C ABI 符号。
+    #[must_use]
+    pub const fn args_symbol(self) -> Option<&'static str> {
+        match self {
+            Self::ArgsProgramName => Some("xiao_runtime_args_program_name"),
+            Self::ArgsArgv => Some("xiao_runtime_args_argv"),
+            _ => None,
+        }
+    }
+
+    /// 返回 fs 的固定 C ABI 符号。
+    #[must_use]
+    pub const fn fs_symbol(self) -> Option<&'static str> {
+        match self {
+            Self::FsWriteText => Some("xiao_runtime_fs_write_text"),
+            Self::FsListDir => Some("xiao_runtime_fs_list_dir"),
+            Self::FsRemove => Some("xiao_runtime_fs_remove"),
+            Self::FsRename => Some("xiao_runtime_fs_rename"),
+            Self::FsMetadata => Some("xiao_runtime_fs_metadata"),
+            _ => None,
+        }
+    }
+
+    /// 返回 env 的固定 C ABI 符号。
+    #[must_use]
+    pub const fn env_symbol(self) -> Option<&'static str> {
+        match self {
+            Self::EnvGet => Some("xiao_runtime_env_get"),
+            Self::EnvSet => Some("xiao_runtime_env_set"),
+            Self::EnvUnset => Some("xiao_runtime_env_unset"),
+            _ => None,
+        }
+    }
+
+    /// 返回 log 的固定 C ABI 符号。
+    #[must_use]
+    pub const fn log_symbol(self) -> Option<&'static str> {
+        match self {
+            Self::LogWrite => Some("xiao_runtime_log_write"),
+            _ => None,
+        }
+    }
+}
+
 /// 签名的后端无关部分。
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub struct Signature {
@@ -282,6 +633,33 @@ pub struct IntrinsicDecl {
 
 include!(concat!(env!("OUT_DIR"), "/intrinsics_generated.rs"));
 
+/// 63 的冻结声明，供运行期表核对和反例使用。
+const LOG_DECLARATION: IntrinsicDecl = IntrinsicDecl {
+    id: IntrinsicId::new_unchecked(63),
+    public_name: "os_log_write",
+    kind: IntrinsicKind::Log,
+    signature: Signature {
+        arity: Arity::Three,
+        parameter: ValueType::ThreeStrings,
+        return_type: ValueType::None,
+    },
+    effects: Effects::ReadsClockAndWritesStdout,
+    capability: Capability::ClockAndStdout,
+    error_code: "runtime.type_mismatch",
+    vm_binding: VmBinding::LogWrite,
+    abi_binding: AbiBinding::LogWrite,
+    status: DeclarationStatus::Active,
+};
+
+/// 核对日志的编号、签名、效果、权限和后端绑定。
+fn validate_log_declaration(declaration: &IntrinsicDecl) -> Result<(), ContractError> {
+    if *declaration == LOG_DECLARATION {
+        Ok(())
+    } else {
+        Err(ContractError::SignatureMismatch(declaration.id))
+    }
+}
+
 /// 返回全部声明；顺序是声明文件顺序，不能用于身份分派。
 pub const fn declarations() -> &'static [IntrinsicDecl] {
     DECLARATIONS
@@ -311,6 +689,9 @@ pub fn validate_table() -> Result<(), ContractError> {
         if !ids.insert(declaration.id) {
             return Err(ContractError::DuplicateId(declaration.id));
         }
+        if declaration.id == LOG_DECLARATION.id || declaration.kind == IntrinsicKind::Log {
+            validate_log_declaration(declaration)?;
+        }
         if declaration.status == DeclarationStatus::Active {
             if !names.insert(declaration.public_name) {
                 return Err(ContractError::DuplicateName(declaration.public_name));
@@ -326,6 +707,26 @@ pub fn validate_table() -> Result<(), ContractError> {
                 return Err(ContractError::MissingAbiBinding(declaration.id));
             }
             match declaration.kind {
+                IntrinsicKind::Data => {
+                    let VmBinding::Data(operation) = declaration.vm_binding else {
+                        return Err(ContractError::MissingVmBinding(declaration.id));
+                    };
+                    if declaration.abi_binding != AbiBinding::Data(operation)
+                        || declaration.capability != Capability::None
+                    {
+                        return Err(ContractError::SignatureMismatch(declaration.id));
+                    }
+                }
+                IntrinsicKind::Crypto => {
+                    let VmBinding::Crypto(operation) = declaration.vm_binding else {
+                        return Err(ContractError::MissingVmBinding(declaration.id));
+                    };
+                    if declaration.abi_binding != AbiBinding::Crypto(operation)
+                        || declaration.capability != operation.capability()
+                    {
+                        return Err(ContractError::SignatureMismatch(declaration.id));
+                    }
+                }
                 IntrinsicKind::ScalarConversion => {
                     if declaration.signature.arity != Arity::One
                         || declaration.signature.parameter != ValueType::Dynamic
@@ -345,6 +746,53 @@ pub fn validate_table() -> Result<(), ContractError> {
                         || declaration.abi_binding != AbiBinding::None
                         || declaration.effects != Effects::Pure
                         || declaration.capability != Capability::None
+                    {
+                        return Err(ContractError::SignatureMismatch(declaration.id));
+                    }
+                }
+                IntrinsicKind::LfloatDivide => {
+                    if declaration.id.get() != 33
+                        || declaration.signature
+                            != (Signature {
+                                arity: Arity::Four,
+                                parameter: ValueType::LfloatDivideParameters,
+                                return_type: ValueType::Lfloat,
+                            })
+                        || declaration.vm_binding != VmBinding::LfloatDivide
+                        || declaration.abi_binding != AbiBinding::LfloatDivide
+                        || declaration.effects != Effects::Allocates
+                        || declaration.capability != Capability::None
+                    {
+                        return Err(ContractError::SignatureMismatch(declaration.id));
+                    }
+                }
+                IntrinsicKind::Cmath => {
+                    let contract = declaration
+                        .id
+                        .get()
+                        .checked_sub(34)
+                        .and_then(|index| CMATH_DECLARATIONS.get(index as usize));
+                    let Some(&(name, vm, abi)) = contract else {
+                        return Err(ContractError::SignatureMismatch(declaration.id));
+                    };
+                    let parameters = cmath_parameters(declaration.id).expect("已校验cmath编号");
+                    let arity = if parameters.len() == 1 {
+                        Arity::One
+                    } else {
+                        Arity::Two
+                    };
+                    if declaration.public_name != name
+                        || declaration.signature
+                            != (Signature {
+                                arity,
+                                parameter: ValueType::Float,
+                                return_type: ValueType::Float,
+                            })
+                        || declaration.effects != Effects::Pure
+                        || declaration.capability != Capability::None
+                        || declaration.vm_binding != vm
+                        || declaration.abi_binding != abi
+                        || declaration.error_code != "runtime.type_mismatch"
                     {
                         return Err(ContractError::SignatureMismatch(declaration.id));
                     }
@@ -483,6 +931,34 @@ pub fn validate_table() -> Result<(), ContractError> {
                         return Err(ContractError::SignatureMismatch(declaration.id));
                     }
                 }
+                IntrinsicKind::Args => {
+                    let (result, vm, abi) = match declaration.id.get() {
+                        53 => (
+                            ValueType::Str,
+                            VmBinding::ArgsProgramName,
+                            AbiBinding::ArgsProgramName,
+                        ),
+                        54 => (
+                            ValueType::StrArray,
+                            VmBinding::ArgsArgv,
+                            AbiBinding::ArgsArgv,
+                        ),
+                        _ => return Err(ContractError::SignatureMismatch(declaration.id)),
+                    };
+                    if declaration.signature
+                        != (Signature {
+                            arity: Arity::Zero,
+                            parameter: ValueType::None,
+                            return_type: result,
+                        })
+                        || declaration.capability != Capability::Process
+                        || declaration.effects != Effects::ReadsArguments
+                        || declaration.vm_binding != vm
+                        || declaration.abi_binding != abi
+                    {
+                        return Err(ContractError::SignatureMismatch(declaration.id));
+                    }
+                }
                 IntrinsicKind::ErrorConstructor
                     if declaration.signature.arity != Arity::Error
                         || declaration.signature.return_type != ValueType::Dynamic
@@ -496,6 +972,9 @@ pub fn validate_table() -> Result<(), ContractError> {
                 _ => {}
             }
         }
+    }
+    if !ids.contains(&LOG_DECLARATION.id) {
+        return Err(ContractError::UnknownId(LOG_DECLARATION.id));
     }
     Ok(())
 }
@@ -529,9 +1008,129 @@ impl fmt::Display for ContractError {
 
 impl std::error::Error for ContractError {}
 
+/// 四参显式除法的冻结参数顺序；返回的索引只重排已按源码顺序求值的实参。
+pub const LFLOAT_DIVIDE_PARAMETERS: [(&str, ValueType); 4] = [
+    ("numerator", ValueType::Lfloat),
+    ("denominator", ValueType::Lfloat),
+    ("precision", ValueType::Int),
+    ("rounding", ValueType::Str),
+];
+
+/// 绑定四个必填位置/命名参数；拒绝展开、重复、缺参和命名后的裸位置参数。
+pub fn lfloat_divide_argument_order(arguments: &[(&str, Option<&str>)]) -> Option<[usize; 4]> {
+    if arguments.len() != 4 {
+        return None;
+    }
+    let mut order = [None; 4];
+    let mut positional = 0;
+    let mut saw_keyword = false;
+    for (source, (kind, name)) in arguments.iter().enumerate() {
+        let destination = match (*kind, name) {
+            ("positional", None) if !saw_keyword => {
+                let index = positional;
+                positional += 1;
+                index
+            }
+            ("keyword", Some(name)) => {
+                saw_keyword = true;
+                LFLOAT_DIVIDE_PARAMETERS
+                    .iter()
+                    .position(|(expected, _)| expected == name)?
+            }
+            _ => return None,
+        };
+        if order.get_mut(destination)?.replace(source).is_some() {
+            return None;
+        }
+    }
+    Some([order[0]?, order[1]?, order[2]?, order[3]?])
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    /// 核对活动 ID 与原有 cmath 的形参、效果及墓碑身份。
+    fn cmath_fifteen_declarations_keep_the_frozen_identity_and_parameters() {
+        validate_table().unwrap();
+        let mut active: Vec<_> = declarations()
+            .iter()
+            .filter(|d| d.status == DeclarationStatus::Active)
+            .map(|d| d.id.get())
+            .collect();
+        active.sort_unstable();
+        assert_eq!(
+            active,
+            (1..=159).filter(|&id| id != 100).collect::<Vec<_>>()
+        );
+        for (index, &(name, vm, abi)) in CMATH_DECLARATIONS.iter().enumerate() {
+            let id = IntrinsicId::new(34 + index as u32).unwrap();
+            let declaration = active_by_id(id).unwrap();
+            assert_eq!(by_name(name), Some(declaration));
+            assert_eq!(declaration.kind, IntrinsicKind::Cmath);
+            assert_eq!(declaration.vm_binding, vm);
+            assert_eq!(declaration.abi_binding, abi);
+            assert_eq!(declaration.effects, Effects::Pure);
+            assert_eq!(declaration.capability, Capability::None);
+            assert!(
+                cmath_parameters(id)
+                    .unwrap()
+                    .iter()
+                    .all(|(_, ty)| *ty == ValueType::Float)
+            );
+        }
+        assert_eq!(cmath_parameters(IntrinsicId::new(33).unwrap()), None);
+        assert_eq!(cmath_parameters(IntrinsicId::new(49).unwrap()), None);
+        assert_eq!(cmath_parameters(IntrinsicId::new(100).unwrap()), None);
+        assert_eq!(
+            by_id(IntrinsicId::new(100).unwrap()).unwrap().status,
+            DeclarationStatus::Tombstone
+        );
+    }
+
+    #[test]
+    fn explicit_division_binding_preserves_source_order_and_rejects_ambiguous_shapes() {
+        assert_eq!(
+            lfloat_divide_argument_order(&[
+                ("keyword", Some("rounding")),
+                ("keyword", Some("precision")),
+                ("keyword", Some("denominator")),
+                ("keyword", Some("numerator"))
+            ]),
+            Some([3, 2, 1, 0])
+        );
+        assert_eq!(
+            lfloat_divide_argument_order(&[
+                ("positional", None),
+                ("positional", None),
+                ("positional", None),
+                ("positional", None)
+            ]),
+            Some([0, 1, 2, 3])
+        );
+        for args in [
+            [
+                ("keyword", Some("numerator")),
+                ("positional", None),
+                ("keyword", Some("precision")),
+                ("keyword", Some("rounding")),
+            ],
+            [
+                ("positional", None),
+                ("keyword", Some("numerator")),
+                ("keyword", Some("precision")),
+                ("keyword", Some("rounding")),
+            ],
+            [
+                ("positional", None),
+                ("positional", None),
+                ("spread", None),
+                ("keyword", Some("rounding")),
+            ],
+        ] {
+            assert!(lfloat_divide_argument_order(&args).is_none());
+        }
+    }
     #[test]
     fn generated_table_is_valid_and_zero_is_rejected() {
         validate_table().expect("生成表必须自洽");
@@ -566,7 +1165,6 @@ mod tests {
         assert_eq!(declaration.abi_binding, AbiBinding::ErrorCode);
         assert_eq!(declaration.effects, Effects::Allocates);
         assert_eq!(declaration.capability, Capability::None);
-        assert_eq!(declarations().len(), 33);
         assert_eq!(
             declarations()
                 .iter()
@@ -581,8 +1179,195 @@ mod tests {
     fn capability_bits_cover_standard_streams_and_reject_unknown_bits() {
         assert_eq!(Capability::Stdout.bit(), Some(CAPABILITY_STDOUT));
         assert_eq!(Capability::Stdin.bit(), Some(CAPABILITY_STDIN));
-        assert!(validate_capability_mask(KNOWN_CAPABILITY_MASK).is_ok());
-        assert!(validate_capability_mask(1 << 7).is_err());
+        assert_eq!(DEFAULT_CAPABILITY_MASK, 0x7f);
+        assert_eq!(KNOWN_CAPABILITY_MASK, 0x1ff);
+        assert_eq!(Capability::Clock.bit(), Some(CAPABILITY_CLOCK));
+        assert_eq!(Capability::Environment.bit(), Some(1 << 7));
+        assert_eq!(Capability::Environment.as_str(), "environment");
+        assert_eq!(CAPABILITY_CRYPTO, 0x100);
+        assert_eq!(Capability::Crypto.bit(), Some(CAPABILITY_CRYPTO));
+        assert_eq!(Capability::Crypto.as_str(), "crypto");
+        assert_eq!(
+            Capability::Crypto.missing_from(DEFAULT_CAPABILITY_MASK),
+            Some(Capability::Crypto)
+        );
+        assert_eq!(
+            Capability::Crypto.missing_from(0xff),
+            Some(Capability::Crypto)
+        );
+        assert_eq!(Capability::Crypto.missing_from(CAPABILITY_CRYPTO), None);
+
+        for mask in [0x7f, 0xff, CAPABILITY_ENVIRONMENT, 0x100, 0x180, 0x1ff] {
+            assert_eq!(validate_capability_mask(mask), Ok(()));
+        }
+        for value in [0x200, 0x3ff, 1 << 63] {
+            assert_eq!(
+                validate_capability_mask(value),
+                Err(CapabilityMaskError { value })
+            );
+        }
+    }
+    #[test]
+    /// 校验活动绑定及联合能力的首个缺位。
+    fn log_id_has_an_active_vm_only_contract() {
+        let id = IntrinsicId::new(63).unwrap();
+        let declaration = active_by_id(id).unwrap();
+        assert_eq!(by_name("os_log_write"), Some(declaration));
+        validate_log_declaration(declaration).unwrap();
+        assert_eq!(
+            log_parameters(id).unwrap(),
+            [
+                ("level", ValueType::Str),
+                ("message", ValueType::Str),
+                ("target", ValueType::Str)
+            ]
+        );
+        assert_eq!(declaration.capability.bit(), Some(0x22));
+        for (granted, missing) in [
+            (0, Some(Capability::Clock)),
+            (CAPABILITY_STDOUT, Some(Capability::Clock)),
+            (CAPABILITY_CLOCK, Some(Capability::Stdout)),
+            (0x22, None),
+            (DEFAULT_CAPABILITY_MASK, None),
+        ] {
+            assert_eq!(declaration.capability.missing_from(granted), missing);
+        }
+    }
+
+    #[test]
+    /// 拒绝签名、能力、效果和后端绑定的漂移。
+    fn log_declaration_rejects_incorrect_shape() {
+        for invalid in [
+            IntrinsicDecl {
+                status: DeclarationStatus::Reserved,
+                ..LOG_DECLARATION
+            },
+            IntrinsicDecl {
+                kind: IntrinsicKind::Env,
+                ..LOG_DECLARATION
+            },
+            IntrinsicDecl {
+                signature: Signature {
+                    arity: Arity::Two,
+                    ..LOG_DECLARATION.signature
+                },
+                ..LOG_DECLARATION
+            },
+            IntrinsicDecl {
+                signature: Signature {
+                    parameter: ValueType::TwoStringsAndBool,
+                    ..LOG_DECLARATION.signature
+                },
+                ..LOG_DECLARATION
+            },
+            IntrinsicDecl {
+                signature: Signature {
+                    return_type: ValueType::Str,
+                    ..LOG_DECLARATION.signature
+                },
+                ..LOG_DECLARATION
+            },
+            IntrinsicDecl {
+                capability: Capability::Clock,
+                ..LOG_DECLARATION
+            },
+            IntrinsicDecl {
+                effects: Effects::WritesStdout,
+                ..LOG_DECLARATION
+            },
+            IntrinsicDecl {
+                vm_binding: VmBinding::None,
+                ..LOG_DECLARATION
+            },
+            IntrinsicDecl {
+                abi_binding: AbiBinding::Print,
+                ..LOG_DECLARATION
+            },
+        ] {
+            assert_eq!(
+                validate_log_declaration(&invalid),
+                Err(ContractError::SignatureMismatch(invalid.id))
+            );
+        }
+    }
+
+    #[test]
+    /// 逐项核对环境入口的活动声明、冻结形参和 C 符号。
+    fn env_parameters_and_symbols_match_the_active_contract() {
+        for (raw, operation, result, effects, fields) in [
+            (
+                60,
+                "get",
+                ValueType::StrArray,
+                Effects::ReadsEnvironmentAndAllocates,
+                &["name"][..],
+            ),
+            (
+                61,
+                "set",
+                ValueType::None,
+                Effects::WritesEnvironment,
+                &["name", "value"][..],
+            ),
+            (
+                62,
+                "unset",
+                ValueType::Bool,
+                Effects::WritesEnvironment,
+                &["name"][..],
+            ),
+        ] {
+            let id = IntrinsicId::new(raw).unwrap();
+            let declaration = active_by_id(id).unwrap();
+            assert_eq!(declaration.public_name, format!("os_env_{operation}"));
+            assert_eq!(by_name(declaration.public_name), Some(declaration));
+            assert_eq!(declaration.kind, IntrinsicKind::Env);
+            assert_eq!(declaration.capability, Capability::Environment);
+            assert_eq!(declaration.signature.return_type, result);
+            assert_eq!(declaration.effects, effects);
+            assert_eq!(declaration.error_code, "runtime.type_mismatch");
+            assert_eq!(
+                declaration.abi_binding.env_symbol().unwrap(),
+                format!("xiao_runtime_env_{operation}")
+            );
+            assert!(
+                env_parameters(id)
+                    .unwrap()
+                    .iter()
+                    .copied()
+                    .eq(fields.iter().map(|&name| (name, ValueType::Str)))
+            );
+        }
+        assert!(env_parameters(IntrinsicId::new(63).unwrap()).is_none());
+    }
+
+    #[test]
+    /// 逐项核对 fs 的形参、能力及链接符号。
+    fn fs_parameters_and_symbols_match_the_active_contract() {
+        for (id, name, fields) in [
+            (55, "write_text", &["path", "text", "overwrite"][..]),
+            (56, "list_dir", &["path"][..]),
+            (57, "remove", &["path"][..]),
+            (58, "rename", &["source", "destination", "overwrite"][..]),
+            (59, "metadata", &["path"][..]),
+        ] {
+            let id = IntrinsicId::new(id).unwrap();
+            let declared = active_by_id(id).unwrap();
+            let parameters = fs_parameters(id).unwrap();
+            assert_eq!(declared.kind, IntrinsicKind::Fs);
+            assert_eq!(declared.capability, Capability::Filesystem);
+            assert_eq!(declared.public_name, format!("os_fs_{name}"));
+            assert_eq!(
+                declared.abi_binding.fs_symbol().unwrap(),
+                format!("xiao_runtime_fs_{name}")
+            );
+            assert!(
+                parameters
+                    .iter()
+                    .map(|&(name, _)| name)
+                    .eq(fields.iter().copied())
+            );
+        }
     }
     #[test]
     fn removed_ids_remain_tombstones() {

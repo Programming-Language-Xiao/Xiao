@@ -8,6 +8,8 @@ use std::time::{Duration, Instant};
 use serde_json::Value;
 use xiao_diagnostics::{Diagnostic, DiagnosticParam, Severity};
 use xiao_optimizer::OptimizationLevel;
+use xiao_runtime::arguments::ArgumentsSnapshot;
+use xiao_runtime::environment::EnvironmentSnapshot;
 
 use super::mapping::{
     exit_name, protocol_diagnostic, protocol_error_body, protocol_error_from_error, protocol_event,
@@ -19,7 +21,7 @@ use super::message::{
 };
 use super::request::{
     CANCELLED_ERROR_CODE, DiagnosticConfig, OptimizationConfig, ProtocolError, ProtocolTarget,
-    RunOptions, SourceIdentity,
+    RunArguments, RunOptions, SourceIdentity,
 };
 use super::validate::{validate_source, validate_target, validate_versions};
 use crate::diagnostics::{DiagnosticOptions, DiagnosticSession, start_error_details};
@@ -33,7 +35,7 @@ use crate::run::{
 use xiao_xar::{
     ARCHIVE_LANGUAGE_FALLBACK_CODE, ARCHIVE_MISSING_OBJECT_CODE, ArchiveAuditRecord,
     XarLanguageResolution, XarRunError, XarRunOptions, audit_archive, inspect_archive_index,
-    resolve_language_locale, run_archive_with_module_loader, validate_archive_context,
+    resolve_language_locale, validate_archive_context,
 };
 
 /// 同一核心进程里可以安全复用模块实例的项目与环境身份。
@@ -149,6 +151,34 @@ pub(super) fn run_options(
     Ok((vm_options, options.event_capacity, timeout))
 }
 
+/// 只在执行入口接纳参数。编译、归档校验与缓存不读取快照。
+fn admit_arguments(
+    arguments: Option<RunArguments>,
+) -> Result<Option<ArgumentsSnapshot>, ProtocolError> {
+    arguments
+        .map(ArgumentsSnapshot::try_from)
+        .transpose()
+        .map_err(ProtocolError::arguments)
+}
+
+/// 缺省环境的来源由运行入口选择。
+#[derive(Clone, Copy)]
+pub(super) enum EnvironmentSource {
+    Embedded,
+    Cli,
+}
+
+impl EnvironmentSource {
+    fn admit(self, options: &RunOptions) -> Result<EnvironmentSnapshot, ProtocolError> {
+        if matches!(self, Self::Cli) && options.environment.is_none() {
+            EnvironmentSnapshot::capture_host(options.capabilities)
+                .map_err(ProtocolError::environment)
+        } else {
+            options.environment_snapshot()
+        }
+    }
+}
+
 #[allow(clippy::too_many_arguments)]
 /// 校验运行请求并交给前端到 VM 的驱动路径。
 pub(super) fn run_request_response(
@@ -176,6 +206,7 @@ pub(super) fn run_request_response(
         source,
         options,
         cancellation,
+        EnvironmentSource::Embedded,
         &mut driver,
         &mut fingerprint,
     )
@@ -193,6 +224,7 @@ pub(super) fn run_archive_request_response(
     diagnostic_config: Option<DiagnosticConfig>,
     debug: bool,
     cancellation: CancellationToken,
+    environment_source: EnvironmentSource,
 ) -> ProtocolResponse {
     let effective_locale = fs::read(&path)
         .ok()
@@ -213,6 +245,7 @@ pub(super) fn run_archive_request_response(
                 diagnostic_config,
                 debug,
                 cancellation,
+                environment_source,
             )
         });
     }
@@ -226,6 +259,7 @@ pub(super) fn run_archive_request_response(
         diagnostic_config,
         debug,
         cancellation,
+        environment_source,
     )
 }
 
@@ -241,6 +275,7 @@ pub(super) fn run_xiaoc_request_response(
     diagnostic_config: Option<DiagnosticConfig>,
     debug: bool,
     cancellation: CancellationToken,
+    environment_source: EnvironmentSource,
 ) -> ProtocolResponse {
     if let Err(error) = validate_versions(protocol_version, core_version) {
         return protocol_error_response(Some(request_id), &error);
@@ -282,6 +317,13 @@ pub(super) fn run_xiaoc_request_response(
             return xiaoc_error_response(request_id, path, format!("`.xiaoc` 校验失败：{error}"));
         }
     };
+    if !xiao_codegen_llvm::crypto_dependencies_match(&file.metadata.dependencies) {
+        return xiaoc_error_response(
+            request_id,
+            path,
+            "`.xiaoc` 的密码依赖指纹与工具链不一致".to_owned(),
+        );
+    }
     if cancellation.is_cancelled() {
         return cancelled_error_response(request_id);
     }
@@ -297,6 +339,14 @@ pub(super) fn run_xiaoc_request_response(
     );
     let diagnostics_options =
         diagnostic_options(diagnostic_config, Some(effective_locale.effective.clone()));
+    let environment = match environment_source.admit(&options) {
+        Ok(snapshot) => snapshot,
+        Err(error) => return protocol_error_response(Some(request_id), &error),
+    };
+    let arguments = match admit_arguments(options.arguments) {
+        Ok(arguments) => arguments,
+        Err(error) => return protocol_error_response(Some(request_id), &error),
+    };
     let mut diagnostic_session = if debug || file.metadata.debug_active {
         match crate::diagnostics::DiagnosticSession::start(
             file.metadata.module_id.clone(),
@@ -325,13 +375,16 @@ pub(super) fn run_xiaoc_request_response(
     };
     let module_loader = DriverModuleLoader::new(project_root.as_deref(), Some(&package_registry));
     let measurement = xiao_runtime::start_memory_measurement();
-    let result = xiao_vm::run_xiaoc_production_with_loader(
+    let result = xiao_vm::run_xiaoc_production_with_environment(
         &bytes,
         vm_options,
         event_capacity,
         Some(cancellation_source),
         options.capabilities,
         Some(&module_loader),
+        xiao_bytecode::SUPPORTED_REQUIRED_FEATURES,
+        arguments,
+        environment,
     );
     let peak_live_bytes = measurement.peak_live_bytes();
     drop(measurement);
@@ -368,6 +421,14 @@ pub(super) fn run_xiaoc_request_response(
         diagnostics,
         cache: Some(cache),
     };
+    if execution.outcome.events.is_empty()
+        && let Some(error) = DriverError::from_vm_outcome(&execution.outcome)
+    {
+        if let Some(session) = diagnostic_session.take() {
+            session.finish();
+        }
+        return rejected_response(request_id, ExitCode::ArtifactRejected, &error);
+    }
     if let Some(mut session) = diagnostic_session.take() {
         for event in &execution.outcome.events {
             session.record(event);
@@ -409,6 +470,7 @@ fn run_archive_request_response_inner(
     diagnostic_config: Option<DiagnosticConfig>,
     debug: bool,
     cancellation: CancellationToken,
+    environment_source: EnvironmentSource,
 ) -> ProtocolResponse {
     if let Err(error) = validate_versions(protocol_version, core_version) {
         return protocol_error_response(Some(request_id), &error);
@@ -466,6 +528,7 @@ fn run_archive_request_response_inner(
         event_capacity,
         debug,
         capabilities: options.capabilities,
+        arguments: None,
     };
     let (index, index_audit) = match inspect_archive_index(&bytes, &xar_options) {
         Ok(inspected) => inspected,
@@ -492,6 +555,14 @@ fn run_archive_request_response_inner(
     let audit = match audit_archive(&bytes, &xar_options) {
         Ok(audit) => audit,
         Err(error) => return xar_run_error_response(request_id, path, error, None),
+    };
+    let environment = match environment_source.admit(&options) {
+        Ok(snapshot) => snapshot,
+        Err(error) => return protocol_error_response(Some(request_id), &error),
+    };
+    xar_options.arguments = match admit_arguments(options.arguments) {
+        Ok(arguments) => arguments,
+        Err(error) => return protocol_error_response(Some(request_id), &error),
     };
     let debug_active = debug || index.debug_activation;
     let diagnostic_options =
@@ -521,12 +592,11 @@ fn run_archive_request_response_inner(
         return archive_timeout_response(request_id);
     }
     let measurement = xiao_runtime::start_memory_measurement();
-    let official = crate::module_loader::DriverModuleLoader::new(None, None);
-    let result = run_archive_with_module_loader(
+    let result = crate::run_archive_with_environment(
         &bytes,
         xar_options,
         Some(cancellation_source),
-        Some(&official),
+        environment,
     );
     let peak_live_bytes = measurement.peak_live_bytes();
     drop(measurement);
@@ -693,6 +763,7 @@ pub(super) fn run_request_response_with_driver(
     source: SourceIdentity,
     options: RunOptions,
     cancellation: CancellationToken,
+    environment_source: EnvironmentSource,
     driver: &mut FrontendVmDriver,
     session_fingerprint: &mut Option<RunSessionFingerprint>,
 ) -> ProtocolResponse {
@@ -713,6 +784,17 @@ pub(super) fn run_request_response_with_driver(
     };
     let (vm_options, event_capacity, timeout) = match run_options(&options) {
         Ok(value) => value,
+        Err(error) => return protocol_error_response(Some(request_id), &error),
+    };
+    if cancellation.is_cancelled() {
+        return cancelled_error_response(request_id);
+    }
+    let environment = match environment_source.admit(&options) {
+        Ok(snapshot) => snapshot,
+        Err(error) => return protocol_error_response(Some(request_id), &error),
+    };
+    let arguments = match admit_arguments(options.arguments) {
+        Ok(arguments) => arguments,
         Err(error) => return protocol_error_response(Some(request_id), &error),
     };
     let debug = optimization.debug;
@@ -740,6 +822,9 @@ pub(super) fn run_request_response_with_driver(
         .with_module_name(module_name.clone())
         .with_event_capacity(event_capacity)
         .with_cancellation(cancellation);
+    if let Some(snapshot) = arguments {
+        driver_request = driver_request.with_arguments_snapshot(snapshot);
+    }
     if let Some(path) = source_name.clone() {
         driver_request = driver_request.with_source_name(path);
     }
@@ -755,6 +840,7 @@ pub(super) fn run_request_response_with_driver(
         diagnostics,
         driver,
         &driver_request,
+        environment,
     )
 }
 
@@ -873,6 +959,7 @@ fn diagnostic_start_response(
 }
 
 /// 在用户代码开始前建立诊断会话，执行后投递所有 VM 事件。
+#[allow(clippy::too_many_arguments)]
 pub(super) fn run_with_diagnostics(
     request_id: String,
     debug: bool,
@@ -881,6 +968,7 @@ pub(super) fn run_with_diagnostics(
     diagnostics: DiagnosticOptions,
     driver: &mut FrontendVmDriver,
     request: &DriverRequest,
+    environment: EnvironmentSnapshot,
 ) -> ProtocolResponse {
     let mut session = if debug {
         match DiagnosticSession::start(module.clone(), source.clone(), &diagnostics) {
@@ -891,7 +979,7 @@ pub(super) fn run_with_diagnostics(
         None
     };
     let measurement = xiao_runtime::start_memory_measurement();
-    let outcome = driver.run(request);
+    let outcome = driver.run_with_environment(request, environment);
     let peak_live_bytes = measurement.peak_live_bytes();
     drop(measurement);
     if let Some(mut session) = session.take() {

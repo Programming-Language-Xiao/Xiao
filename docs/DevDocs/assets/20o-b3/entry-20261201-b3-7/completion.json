@@ -1,0 +1,111 @@
+{
+  "candidate": {
+    "commit": "24e7d6afe8a41ba3abf41357752691513ab862e6",
+    "tree": "ba49bea2b39e95e85a2488855a519055a20c2d59"
+  },
+  "batch": "B3-7C",
+  "status": "restricted",
+  "performance_batches": 2295,
+  "performance_groups": {
+    "passed": 459
+  },
+  "unverified_performance": {
+    "time": 315,
+    "args": 105,
+    "cli": 195,
+    "fs": 150
+  },
+  "unverified_batch_count": 765,
+  "resources": {
+    "Windows": {
+      "time": 6,
+      "args": 9,
+      "cli": 4,
+      "fs": 8,
+      "env": 15,
+      "log": 13
+    },
+    "Linux": {
+      "time": 6,
+      "args": 9,
+      "cli": 4,
+      "fs": 8,
+      "env": 15,
+      "log": 13
+    }
+  },
+  "b1": {
+    "products": 20,
+    "contracts": 9,
+    "resources": 18,
+    "ci_paths": 4,
+    "guards": 28
+  },
+  "ci": {
+    "run_id": 46510958596,
+    "attested_attempt": 2,
+    "successful_jobs": 6,
+    "windows_tutorial_carrier_coff_complete": 54,
+    "windows_log_specialist_coff_complete": 12
+  },
+  "inherited_restrictions": [
+    "ability_preflight_timing",
+    "dynamic_indirect_binding",
+    "mixed_concurrency_native_unverified"
+  ],
+  "gates": {
+    "workspace": {
+      "Windows": 0,
+      "Linux": 0
+    },
+    "windows_commands": [
+      "clippy",
+      "fmt",
+      "docs",
+      "layout",
+      "usedocs",
+      "coverage",
+      "diff-check"
+    ],
+    "windows_evidence": "logs/c/gates-windows.zip",
+    "windows": {
+      "clippy": {
+        "exit": 0,
+        "member": "gates-final/clippy/command.json"
+      },
+      "fmt": {
+        "exit": 0,
+        "member": "gates-final/fmt/command.json"
+      },
+      "docs": {
+        "exit": 0,
+        "member": "gates-final/docs-retry/command.json"
+      },
+      "layout": {
+        "exit": 0,
+        "member": "gates-final/layout/command.json"
+      },
+      "usedocs": {
+        "exit": 0,
+        "member": "gates-final/usedocs/command.json"
+      },
+      "coverage": {
+        "exit": 0,
+        "member": "gates-final/coverage/command.json"
+      },
+      "diff-check": {
+        "exit": 0,
+        "member": "gates-final/diff-check/command.json",
+        "prospective_archive_exit": 0
+      }
+    },
+    "first_failures": {
+      "docs": 1,
+      "prospective_archive_diff": 2
+    }
+  },
+  "audit": {
+    "ci_exit": 0,
+    "performance_exit": 0
+  }
+}

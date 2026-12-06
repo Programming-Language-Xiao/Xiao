@@ -1,0 +1,2279 @@
+{
+  "schema_version": 1,
+  "stage": "B7-0",
+  "status": "pending_signoff",
+  "recorded_on": "2026-12-04",
+  "baseline": {
+    "commit": "1c73064fc4f21b9b9ac1e2b32482840432d87bd5",
+    "tree": "f9b9da2dfeb9babfcb4d54634c4bf69c95d45427",
+    "stdlib_tree": "a9d562b31d3e6428974cb41389f868fd0156a244",
+    "b6_passed": true,
+    "b7_product_started": false,
+    "runtime_abi": "1.23",
+    "generator": 31,
+    "archive_index": "1.1",
+    "stdlib_interface": 1,
+    "tac_bytecode_abi": 1,
+    "xiaoc": "1.0",
+    "xar": "1.0",
+    "highest_existing_intrinsic": 137,
+    "intrinsic_tombstones": [
+      100
+    ]
+  },
+  "threat_model": {
+    "actors": [
+      "远端主动攻击者",
+      "恶意或超大输入",
+      "本地非特权观察者",
+      "进程内普通调用方"
+    ],
+    "outside": [
+      "物理与微架构",
+      "宿主失陷",
+      "同权限内存窃取",
+      "调用方主动泄密",
+      "透明内存快照回滚"
+    ],
+    "contract": "../../../20o-b7-0-freeze.md"
+  },
+  "capability_proposal": {
+    "status": "20D_revision_pending",
+    "current_known": 255,
+    "current_default": 127,
+    "current_environment": 128,
+    "proposed_crypto_bit": 8,
+    "crypto_mask": 256,
+    "proposed_known": 511,
+    "proposed_default": 127,
+    "clock_mask": 2,
+    "b8_network_mask": 8,
+    "check_order": [
+      "clock",
+      "crypto"
+    ],
+    "missing_error": "X06-RUNTIME-026",
+    "unknown_bit_preflight": true,
+    "old_run_use_new_bit": "preflight_reject",
+    "new_run_unknown_bit_9_plus": "preflight_reject",
+    "archive_insufficient": {
+      "code": "X06-RUNTIME-026",
+      "exit": 2,
+      "user_events": 0
+    }
+  },
+  "carrier_proposal": {
+    "runtime_abi": "1.24",
+    "generator": 32,
+    "intrinsic_range": [
+      138,
+      159
+    ],
+    "type_tags": [
+      {
+        "name": "Secret",
+        "c_abi": 24,
+        "tac_type": 25
+      },
+      {
+        "name": "AeadKey",
+        "c_abi": 25,
+        "tac_type": 26
+      },
+      {
+        "name": "TlsSession",
+        "c_abi": 26,
+        "tac_type": 27
+      }
+    ],
+    "archive_index": "1.1",
+    "stdlib_interface": 1,
+    "tac_bytecode_abi": 1,
+    "xiaoc": "1.0",
+    "xar": "1.0",
+    "cross_generation": {
+      "xiaoc": "X11-XIAOC-001",
+      "xar_and_native_metadata": "X17-XAR-007",
+      "exit": 2,
+      "user_events": 0
+    },
+    "fingerprint_inputs": [
+      "runtime ABI 区间",
+      "生成器",
+      "intrinsics 摘要",
+      "符号与 COFF 分类",
+      "优化配置",
+      "stdlib tree",
+      "依赖锁、实际特性、根数据",
+      "目标平台及 Runtime 摘要"
+    ],
+    "unsupported_platform": {
+      "code": "CRYPTO_UNSUPPORTED_PLATFORM",
+      "exit": 2,
+      "user_events": 0
+    }
+  },
+  "common": {
+    "input_bytes": {
+      "type": "int[]",
+      "rank": 1,
+      "element_type": "int",
+      "min": 0,
+      "max": 255,
+      "implicit_encoding": false
+    },
+    "checkpoint_interval_bytes": 4096,
+    "checkpoint_interval_items": 1024,
+    "checkpoint_before_and_after_primitives": true,
+    "error_parameters": "固定操作名和字面模板，TLS 仅内部原因枚举，移除敏感负载",
+    "process_exit": {
+      "static_error": 1,
+      "root_interrupt": 2,
+      "uncaught_runtime": 3
+    },
+    "budgets": {
+      "per_request": {
+        "Secret": 64,
+        "AeadKey": 64,
+        "TlsSession": 8
+      },
+      "process": {
+        "Secret": 256,
+        "AeadKey": 256,
+        "TlsSession": 32
+      },
+      "simultaneous_os_entropy_process": 64,
+      "operation_private_bytes": 8388608,
+      "b7_protected_bytes_per_process": 134217728
+    },
+    "handles": {
+      "types": [
+        "Secret",
+        "AeadKey",
+        "TlsSession"
+      ],
+      "copy_semantics": "同身份别名，销毁同步生效，绑定进程实例、线程、请求和代际",
+      "forbid": [
+        "str",
+        "普通日志",
+        "错误参数",
+        "Debug 负载",
+        "常量",
+        "归档",
+        "数组/容器",
+        "字典键",
+        "闭包",
+        "全局",
+        "跨线程",
+        "跨请求",
+        "XCON",
+        "导出"
+      ],
+      "cleanup": "zeroize 自有敏感缓冲。依赖内部、栈、寄存器、换页和异常终止覆盖不保证"
+    },
+    "root_control": {
+      "root_cancel": "X09-DRIVER-001",
+      "root_deadline": "X09-DRIVER-002",
+      "child_cancel": "X06-RUNTIME-027",
+      "root_cancellation_before_deadline": true
+    }
+  },
+  "error_codes": [
+    {
+      "code": "X06-RUNTIME-002",
+      "error_class": "TypeError",
+      "condition": "参数槽或元素类型错误",
+      "current": true
+    },
+    {
+      "code": "X06-RUNTIME-010",
+      "error_class": "ConcurrencyError",
+      "condition": "句柄跨线程或跨请求",
+      "current": true
+    },
+    {
+      "code": "X06-RUNTIME-026",
+      "error_class": "ResourceError",
+      "condition": "缺所需能力，零宿主调用",
+      "current": true
+    },
+    {
+      "code": "X09-DRIVER-001",
+      "error_class": "根运行中断",
+      "condition": "根取消",
+      "current": true
+    },
+    {
+      "code": "X09-DRIVER-002",
+      "error_class": "根运行中断",
+      "condition": "根截止",
+      "current": true
+    },
+    {
+      "code": "X06-RUNTIME-025",
+      "error_class": "ResourceError",
+      "condition": "句柄销毁或进程实例失效",
+      "current": true
+    },
+    {
+      "code": "X06-RUNTIME-011",
+      "error_class": "ResourceError",
+      "condition": "受控分配失败",
+      "current": true
+    },
+    {
+      "code": "CRYPTO_INTERNAL",
+      "error_class": "Error",
+      "condition": "后端违反接口约定或封装内核意外失败",
+      "current": false
+    },
+    {
+      "code": "CRYPTO_UNSUPPORTED_ALGORITHM",
+      "error_class": "Error",
+      "condition": "非白名单算法",
+      "current": false
+    },
+    {
+      "code": "CRYPTO_LIMIT_EXCEEDED",
+      "error_class": "ResourceError",
+      "condition": "超单次或共享预算",
+      "current": false
+    },
+    {
+      "code": "CRYPTO_INVALID_BYTE",
+      "error_class": "Error",
+      "condition": "整数不在字节范围",
+      "current": false
+    },
+    {
+      "code": "HMAC_KEY_LENGTH",
+      "error_class": "Error",
+      "condition": "Secret 长度不等于算法规定长度",
+      "current": false
+    },
+    {
+      "code": "HMAC_TAG_LENGTH",
+      "error_class": "Error",
+      "condition": "对端标签长度不等于算法规定长度",
+      "current": false
+    },
+    {
+      "code": "CSPRNG_INVALID_LENGTH",
+      "error_class": "Error",
+      "condition": "count 超界",
+      "current": false
+    },
+    {
+      "code": "CSPRNG_ENTROPY_FAILED",
+      "error_class": "ResourceError",
+      "condition": "系统源未填满",
+      "current": false
+    },
+    {
+      "code": "AEAD_INVALID_MODE",
+      "error_class": "Error",
+      "condition": "密钥模式错误",
+      "current": false
+    },
+    {
+      "code": "AEAD_NONCE_LENGTH",
+      "error_class": "Error",
+      "condition": "nonce 长度错误",
+      "current": false
+    },
+    {
+      "code": "AEAD_NONCE_ORDER",
+      "error_class": "Error",
+      "condition": "封装 nonce 未严格递增",
+      "current": false
+    },
+    {
+      "code": "AEAD_KEY_LIMIT",
+      "error_class": "ResourceError",
+      "condition": "该方向密钥配额不足",
+      "current": false
+    },
+    {
+      "code": "AEAD_AUTH_FAILED",
+      "error_class": "Error",
+      "condition": "短帧或验证失败",
+      "current": false
+    },
+    {
+      "code": "TLS_INVALID_OPTION",
+      "error_class": "Error",
+      "condition": "域名、ALPN 或 timeout_ms 值非法",
+      "current": false
+    },
+    {
+      "code": "TLS_INVALID_LENGTH",
+      "error_class": "Error",
+      "condition": "单次传输片段或读取上限非法",
+      "current": false
+    },
+    {
+      "code": "TLS_TIMEOUT",
+      "error_class": "ResourceError",
+      "condition": "会话期限已到",
+      "current": false
+    },
+    {
+      "code": "TLS_LIMIT_EXCEEDED",
+      "error_class": "ResourceError",
+      "condition": "会话配额不足",
+      "current": false
+    },
+    {
+      "code": "TLS_STATE",
+      "error_class": "Error",
+      "condition": "阶段不接纳该调用",
+      "current": false
+    },
+    {
+      "code": "TLS_BACKPRESSURE",
+      "error_class": "ResourceError",
+      "condition": "引擎入口前可判队列暂满",
+      "current": false
+    },
+    {
+      "code": "TLS_FAILED",
+      "error_class": "Error",
+      "condition": "协议、认证、协商、截断、熵、时钟或引擎失败",
+      "current": false
+    },
+    {
+      "code": "CRYPTO_UNSUPPORTED_PLATFORM",
+      "error_class": "ResourceError",
+      "current": false,
+      "condition": "运行入口预检拒绝三目标之外的平台"
+    },
+    {
+      "code": "X06-RUNTIME-027",
+      "error_class": "ConcurrencyError",
+      "current": true,
+      "condition": "子任务取消"
+    }
+  ],
+  "modules": [
+    {
+      "name": "stdlib.hash",
+      "alias": "std.hash",
+      "registry_candidate": "planned",
+      "algorithm_allowlist": [
+        "sha256",
+        "sha384",
+        "sha512"
+      ],
+      "digest_bytes": {
+        "sha256": 32,
+        "sha384": 48,
+        "sha512": 64
+      },
+      "all_at_once": true,
+      "excluded": [
+        "MD5",
+        "SHA-1",
+        "非密码学 hash",
+        "流式",
+        "隐式编码"
+      ],
+      "text_encoding": "小写 ASCII hex，固定 64/96/128 字符，无前缀分隔或换行",
+      "functions": [
+        {
+          "name": "digest",
+          "signature": "hash.digest(str algorithm, int[] data) -> int[]",
+          "intrinsic_id": 138,
+          "abi_symbol": "xiao_runtime_hash_digest",
+          "parameters": [
+            {
+              "name": "algorithm",
+              "type": "str",
+              "ownership": "借读"
+            },
+            {
+              "name": "data",
+              "type": "int[]",
+              "ownership": "借读"
+            }
+          ],
+          "returns": {
+            "type": "int[]",
+            "ownership": "调用方拥有",
+            "meaning": "独立原始摘要"
+          },
+          "effects": [
+            "读取",
+            "分配"
+          ],
+          "capabilities": [],
+          "capability_mask_proposal": 0,
+          "limits": {
+            "data_min_bytes": 0,
+            "data_max_bytes": 65536,
+            "digest_lengths_bytes": [
+              32,
+              48,
+              64
+            ]
+          },
+          "validation_order": [
+            "参数槽及类型",
+            "根控制",
+            "算法 [CRYPTO_UNSUPPORTED_ALGORITHM]",
+            "数据长度 [CRYPTO_LIMIT_EXCEEDED]",
+            "按索引验证元素 [X06-RUNTIME-002]",
+            "整数范围 [CRYPTO_INVALID_BYTE]",
+            "临时空间预约 [CRYPTO_LIMIT_EXCEEDED]",
+            "受控分配 [X06-RUNTIME-011]",
+            "完整摘要",
+            "最终根检查点后发布"
+          ],
+          "errors_in_order": [
+            "X06-RUNTIME-002",
+            "X09-DRIVER-001",
+            "X09-DRIVER-002",
+            "X06-RUNTIME-027",
+            "CRYPTO_UNSUPPORTED_ALGORITHM",
+            "CRYPTO_LIMIT_EXCEEDED",
+            "X06-RUNTIME-002",
+            "CRYPTO_INVALID_BYTE",
+            "CRYPTO_LIMIT_EXCEEDED",
+            "X06-RUNTIME-011",
+            "X09-DRIVER-001",
+            "X09-DRIVER-002",
+            "X06-RUNTIME-027"
+          ]
+        },
+        {
+          "name": "hex_digest",
+          "signature": "hash.hex_digest(str algorithm, int[] data) -> str",
+          "intrinsic_id": 139,
+          "abi_symbol": "xiao_runtime_hash_hex_digest",
+          "parameters": [
+            {
+              "name": "algorithm",
+              "type": "str",
+              "ownership": "借读"
+            },
+            {
+              "name": "data",
+              "type": "int[]",
+              "ownership": "借读"
+            }
+          ],
+          "returns": {
+            "type": "str",
+            "ownership": "调用方拥有",
+            "meaning": "小写十六进制"
+          },
+          "effects": [
+            "读取",
+            "分配"
+          ],
+          "capabilities": [],
+          "capability_mask_proposal": 0,
+          "limits": {
+            "data_min_bytes": 0,
+            "data_max_bytes": 65536,
+            "digest_lengths_bytes": [
+              32,
+              48,
+              64
+            ],
+            "hex_max_ascii_bytes": 128
+          },
+          "validation_order": [
+            "参数槽及类型",
+            "根控制",
+            "算法 [CRYPTO_UNSUPPORTED_ALGORITHM]",
+            "数据长度 [CRYPTO_LIMIT_EXCEEDED]",
+            "按索引验证元素 [X06-RUNTIME-002]",
+            "整数范围 [CRYPTO_INVALID_BYTE]",
+            "临时空间预约 [CRYPTO_LIMIT_EXCEEDED]",
+            "受控分配 [X06-RUNTIME-011]",
+            "摘要及小写 ASCII 编码",
+            "最终根检查点后发布"
+          ],
+          "errors_in_order": [
+            "X06-RUNTIME-002",
+            "X09-DRIVER-001",
+            "X09-DRIVER-002",
+            "X06-RUNTIME-027",
+            "CRYPTO_UNSUPPORTED_ALGORITHM",
+            "CRYPTO_LIMIT_EXCEEDED",
+            "X06-RUNTIME-002",
+            "CRYPTO_INVALID_BYTE",
+            "CRYPTO_LIMIT_EXCEEDED",
+            "X06-RUNTIME-011",
+            "X09-DRIVER-001",
+            "X09-DRIVER-002",
+            "X06-RUNTIME-027"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "stdlib.hmac",
+      "alias": "std.hmac",
+      "registry_candidate": "planned",
+      "mapping": {
+        "sha256": {
+          "key": 32,
+          "tag": 32
+        },
+        "sha384": {
+          "key": 48,
+          "tag": 48
+        },
+        "sha512": {
+          "key": 64,
+          "tag": 64
+        }
+      },
+      "truncation": false,
+      "compare": "先独立验来端和计算两边的预期固定字节数，然后 subtle::ConstantTimeEq，恒时探针仅作回归",
+      "functions": [
+        {
+          "name": "sign",
+          "signature": "hmac.sign(str algorithm, Secret key, int[] data) -> int[]",
+          "intrinsic_id": 140,
+          "abi_symbol": "xiao_runtime_hmac_sign",
+          "parameters": [
+            {
+              "name": "algorithm",
+              "type": "str",
+              "ownership": "借读"
+            },
+            {
+              "name": "key",
+              "type": "Secret",
+              "ownership": "借用所属请求内句柄"
+            },
+            {
+              "name": "data",
+              "type": "int[]",
+              "ownership": "借读"
+            }
+          ],
+          "returns": {
+            "type": "int[]",
+            "ownership": "调用方拥有",
+            "meaning": "32/48/64 字节完整标签"
+          },
+          "effects": [
+            "借用密钥",
+            "分配"
+          ],
+          "capabilities": [],
+          "capability_mask_proposal": 0,
+          "limits": {
+            "data_min_bytes": 0,
+            "data_max_bytes": 65536,
+            "digest_lengths_bytes": [
+              32,
+              48,
+              64
+            ]
+          },
+          "validation_order": [
+            "参数槽及类型",
+            "句柄归属",
+            "根控制",
+            "检查句柄存活",
+            "算法白名单 [CRYPTO_UNSUPPORTED_ALGORITHM]",
+            "密钥长度 [HMAC_KEY_LENGTH]",
+            "数据长度 [CRYPTO_LIMIT_EXCEEDED]",
+            "按索引验证元素 [X06-RUNTIME-002]",
+            "整数范围 [CRYPTO_INVALID_BYTE]",
+            "临时空间预约 [CRYPTO_LIMIT_EXCEEDED]",
+            "受控分配 [X06-RUNTIME-011]",
+            "计算完整标签并验证后端长度 [CRYPTO_INTERNAL]",
+            "最终根检查点后发布"
+          ],
+          "errors_in_order": [
+            "X06-RUNTIME-002",
+            "X06-RUNTIME-010",
+            "X09-DRIVER-001",
+            "X09-DRIVER-002",
+            "X06-RUNTIME-027",
+            "X06-RUNTIME-025",
+            "CRYPTO_UNSUPPORTED_ALGORITHM",
+            "HMAC_KEY_LENGTH",
+            "CRYPTO_LIMIT_EXCEEDED",
+            "X06-RUNTIME-002",
+            "CRYPTO_INVALID_BYTE",
+            "CRYPTO_LIMIT_EXCEEDED",
+            "X06-RUNTIME-011",
+            "CRYPTO_INTERNAL",
+            "X09-DRIVER-001",
+            "X09-DRIVER-002",
+            "X06-RUNTIME-027"
+          ]
+        },
+        {
+          "name": "verify",
+          "signature": "hmac.verify(str algorithm, Secret key, int[] data, int[] tag) -> bool",
+          "intrinsic_id": 141,
+          "abi_symbol": "xiao_runtime_hmac_verify",
+          "parameters": [
+            {
+              "name": "algorithm",
+              "type": "str",
+              "ownership": "借读"
+            },
+            {
+              "name": "key",
+              "type": "Secret",
+              "ownership": "借用所属请求内句柄"
+            },
+            {
+              "name": "data",
+              "type": "int[]",
+              "ownership": "借读"
+            },
+            {
+              "name": "tag",
+              "type": "int[]",
+              "ownership": "借读"
+            }
+          ],
+          "returns": {
+            "type": "bool",
+            "ownership": "按值",
+            "meaning": "有效长度的标签比较结果"
+          },
+          "effects": [
+            "借用密钥",
+            "临时分配"
+          ],
+          "capabilities": [],
+          "capability_mask_proposal": 0,
+          "limits": {
+            "data_min_bytes": 0,
+            "data_max_bytes": 65536,
+            "digest_lengths_bytes": [
+              32,
+              48,
+              64
+            ]
+          },
+          "validation_order": [
+            "参数槽及类型",
+            "句柄归属",
+            "根控制",
+            "检查句柄存活",
+            "算法白名单 [CRYPTO_UNSUPPORTED_ALGORITHM]",
+            "密钥长度 [HMAC_KEY_LENGTH]",
+            "数据长度 [CRYPTO_LIMIT_EXCEEDED]",
+            "来端标签长度 [HMAC_TAG_LENGTH]",
+            "按索引验证元素 [X06-RUNTIME-002]",
+            "整数范围 [CRYPTO_INVALID_BYTE]",
+            "临时空间预约 [CRYPTO_LIMIT_EXCEEDED]",
+            "受控分配 [X06-RUNTIME-011]",
+            "计算标签并核对双方长度 [CRYPTO_INTERNAL]",
+            "调用 ConstantTimeEq",
+            "最终根检查点后发布"
+          ],
+          "errors_in_order": [
+            "X06-RUNTIME-002",
+            "X06-RUNTIME-010",
+            "X09-DRIVER-001",
+            "X09-DRIVER-002",
+            "X06-RUNTIME-027",
+            "X06-RUNTIME-025",
+            "CRYPTO_UNSUPPORTED_ALGORITHM",
+            "HMAC_KEY_LENGTH",
+            "CRYPTO_LIMIT_EXCEEDED",
+            "HMAC_TAG_LENGTH",
+            "X06-RUNTIME-002",
+            "CRYPTO_INVALID_BYTE",
+            "CRYPTO_LIMIT_EXCEEDED",
+            "X06-RUNTIME-011",
+            "CRYPTO_INTERNAL",
+            "X09-DRIVER-001",
+            "X09-DRIVER-002",
+            "X06-RUNTIME-027"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "stdlib.csprng",
+      "alias": "std.csprng",
+      "registry_candidate": "planned",
+      "provider": "ring/SystemRandom -> getrandom 0.2.17",
+      "os_sources": {
+        "windows": [
+          "BCryptGenRandom BCRYPT_USE_SYSTEM_PREFERRED_RNG",
+          "仅按锁定上游条件回退 RtlGenRandom 系统源"
+        ],
+        "linux": [
+          "getrandom(2)",
+          "linux_disable_fallback"
+        ],
+        "macos": [
+          "getentropy(2)",
+          "上游分块补齐"
+        ]
+      },
+      "user_seed": false,
+      "state_export": false,
+      "raw_output_export": false,
+      "test_fault_source": "仅不可发布测试构建",
+      "functions": [
+        {
+          "name": "read",
+          "signature": "csprng.read(int count) -> Secret",
+          "intrinsic_id": 142,
+          "abi_symbol": "xiao_runtime_csprng_read",
+          "parameters": [
+            {
+              "name": "count",
+              "type": "int",
+              "ownership": "按值"
+            }
+          ],
+          "returns": {
+            "type": "Secret",
+            "ownership": "拥有请求内新句柄",
+            "meaning": "不透明随机字节"
+          },
+          "effects": [
+            "系统熵",
+            "分配"
+          ],
+          "capabilities": [
+            "crypto"
+          ],
+          "capability_mask_proposal": 256,
+          "limits": {
+            "min_bytes": 1,
+            "max_bytes": 65536,
+            "simultaneous_entropy_process": 64
+          },
+          "validation_order": [
+            "参数槽及类型",
+            "能力 crypto",
+            "根控制",
+            "1..65536 [CSPRNG_INVALID_LENGTH]",
+            "句柄和熵并发预约 [CRYPTO_LIMIT_EXCEEDED]",
+            "预分配 [X06-RUNTIME-011]",
+            "系统源完整填充 [CSPRNG_ENTROPY_FAILED]",
+            "最终根检查点后发布"
+          ],
+          "errors_in_order": [
+            "X06-RUNTIME-002",
+            "X06-RUNTIME-026",
+            "X09-DRIVER-001",
+            "X09-DRIVER-002",
+            "X06-RUNTIME-027",
+            "CSPRNG_INVALID_LENGTH",
+            "CRYPTO_LIMIT_EXCEEDED",
+            "X06-RUNTIME-011",
+            "CSPRNG_ENTROPY_FAILED",
+            "X09-DRIVER-001",
+            "X09-DRIVER-002",
+            "X06-RUNTIME-027"
+          ]
+        },
+        {
+          "name": "size",
+          "signature": "csprng.size(Secret secret) -> int",
+          "intrinsic_id": 143,
+          "abi_symbol": "xiao_runtime_csprng_size",
+          "parameters": [
+            {
+              "name": "secret",
+              "type": "Secret",
+              "ownership": "借用所属请求内句柄"
+            }
+          ],
+          "returns": {
+            "type": "int",
+            "ownership": "按值",
+            "meaning": "字节长度"
+          },
+          "effects": [
+            "读取公开元数据"
+          ],
+          "capabilities": [],
+          "capability_mask_proposal": 0,
+          "limits": {
+            "min_bytes": 1,
+            "max_bytes": 65536
+          },
+          "validation_order": [
+            "参数槽及类型",
+            "句柄归属",
+            "根控制",
+            "检查句柄存活",
+            "最终根检查点后发布"
+          ],
+          "errors_in_order": [
+            "X06-RUNTIME-002",
+            "X06-RUNTIME-010",
+            "X09-DRIVER-001",
+            "X09-DRIVER-002",
+            "X06-RUNTIME-027",
+            "X06-RUNTIME-025",
+            "X09-DRIVER-001",
+            "X09-DRIVER-002",
+            "X06-RUNTIME-027"
+          ]
+        },
+        {
+          "name": "destroy",
+          "signature": "csprng.destroy(Secret secret) -> none",
+          "intrinsic_id": 144,
+          "abi_symbol": "xiao_runtime_csprng_destroy",
+          "parameters": [
+            {
+              "name": "secret",
+              "type": "Secret",
+              "ownership": "借用别名并销毁共享身份"
+            }
+          ],
+          "returns": {
+            "type": "none",
+            "ownership": "按值",
+            "meaning": "无"
+          },
+          "effects": [
+            "销毁"
+          ],
+          "capabilities": [],
+          "capability_mask_proposal": 0,
+          "limits": {
+            "max_bytes": 65536
+          },
+          "validation_order": [
+            "参数槽及类型",
+            "句柄归属",
+            "幂等作废同身份全部别名并清理",
+            "清理后交付根中断"
+          ],
+          "errors_in_order": [
+            "X06-RUNTIME-002",
+            "X06-RUNTIME-010",
+            "X06-RUNTIME-025",
+            "X09-DRIVER-001",
+            "X09-DRIVER-002",
+            "X06-RUNTIME-027"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "stdlib.aead",
+      "alias": "std.aead",
+      "registry_candidate": "planned",
+      "algorithm_allowlist": [
+        "chacha20-poly1305"
+      ],
+      "layout": [
+        "nonce[12]",
+        "ciphertext[plaintext.len]",
+        "tag[16]"
+      ],
+      "limits": {
+        "plaintext_max_bytes": 65536,
+        "ad_max_bytes": 16384,
+        "nonce_bytes": 12,
+        "tag_bytes": 16,
+        "frame_max_bytes": 65564,
+        "key_bytes": 32,
+        "per_key_per_direction_attempts": 1048576,
+        "per_key_per_direction_payload_plus_ad_bytes": 4294967296
+      },
+      "nonce": {
+        "auto": "OS 同源 8 字节随机前缀，拼接 u32be 从 0 递增；不回退",
+        "caller": "首枚任意，此后大端 u96 严格递增，单句柄永久前沿",
+        "modes_per_key": "绑定一个封装模式",
+        "fork": "子进程拒绝继承实例，创建新的 Runtime",
+        "restart": "密钥和序号不持久化，重启重建",
+        "vm_clone": "不支持透明快照检测。恢复前丢弃原实例并使用新密钥",
+        "failure": "在调用成熟算法前预约并消耗 nonce 和额度，失败或取消后只丢输出"
+      },
+      "functions": [
+        {
+          "name": "new_key",
+          "signature": "aead.new_key(str mode) -> AeadKey",
+          "intrinsic_id": 145,
+          "abi_symbol": "xiao_runtime_aead_new_key",
+          "parameters": [
+            {
+              "name": "mode",
+              "type": "str",
+              "ownership": "借读"
+            }
+          ],
+          "returns": {
+            "type": "AeadKey",
+            "ownership": "拥有请求内新句柄",
+            "meaning": "32 字节独立密钥，同模式绑定"
+          },
+          "effects": [
+            "系统熵",
+            "分配"
+          ],
+          "capabilities": [
+            "crypto"
+          ],
+          "capability_mask_proposal": 256,
+          "limits": {
+            "plaintext_max_bytes": 65536,
+            "ad_max_bytes": 16384,
+            "nonce_bytes": 12,
+            "tag_bytes": 16,
+            "frame_max_bytes": 65564,
+            "key_bytes": 32,
+            "per_key_per_direction_attempts": 1048576,
+            "per_key_per_direction_payload_plus_ad_bytes": 4294967296
+          },
+          "validation_order": [
+            "参数槽及类型",
+            "能力 crypto",
+            "根控制",
+            "auto/caller [AEAD_INVALID_MODE]",
+            "句柄和熵并发预约 [CRYPTO_LIMIT_EXCEEDED]",
+            "预分配 [X06-RUNTIME-011]",
+            "系统源完整填充 [CSPRNG_ENTROPY_FAILED]",
+            "最终根检查点后发布"
+          ],
+          "errors_in_order": [
+            "X06-RUNTIME-002",
+            "X06-RUNTIME-026",
+            "X09-DRIVER-001",
+            "X09-DRIVER-002",
+            "X06-RUNTIME-027",
+            "AEAD_INVALID_MODE",
+            "CRYPTO_LIMIT_EXCEEDED",
+            "X06-RUNTIME-011",
+            "CSPRNG_ENTROPY_FAILED",
+            "X09-DRIVER-001",
+            "X09-DRIVER-002",
+            "X06-RUNTIME-027"
+          ]
+        },
+        {
+          "name": "seal",
+          "signature": "aead.seal(AeadKey key, int[] plaintext, int[] ad) -> int[]",
+          "intrinsic_id": 146,
+          "abi_symbol": "xiao_runtime_aead_seal",
+          "parameters": [
+            {
+              "name": "key",
+              "type": "AeadKey",
+              "ownership": "借用所属请求内句柄"
+            },
+            {
+              "name": "plaintext",
+              "type": "int[]",
+              "ownership": "借读"
+            },
+            {
+              "name": "ad",
+              "type": "int[]",
+              "ownership": "借读"
+            }
+          ],
+          "returns": {
+            "type": "int[]",
+            "ownership": "调用方拥有",
+            "meaning": "nonce || 密文 || 完整标签"
+          },
+          "effects": [
+            "更新封装额度及计数",
+            "分配"
+          ],
+          "capabilities": [],
+          "capability_mask_proposal": 0,
+          "limits": {
+            "plaintext_max_bytes": 65536,
+            "ad_max_bytes": 16384,
+            "nonce_bytes": 12,
+            "tag_bytes": 16,
+            "frame_max_bytes": 65564,
+            "key_bytes": 32,
+            "per_key_per_direction_attempts": 1048576,
+            "per_key_per_direction_payload_plus_ad_bytes": 4294967296
+          },
+          "validation_order": [
+            "参数槽及类型",
+            "句柄归属",
+            "根控制",
+            "检查句柄存活",
+            "auto 模式 [AEAD_INVALID_MODE]",
+            "明文和 AD 长度 [CRYPTO_LIMIT_EXCEEDED]",
+            "按索引验证元素 [X06-RUNTIME-002]",
+            "整数范围 [CRYPTO_INVALID_BYTE]",
+            "封装计数和字节 [AEAD_KEY_LIMIT]",
+            "临时空间预约 [CRYPTO_LIMIT_EXCEEDED]",
+            "受控分配 [X06-RUNTIME-011]",
+            "预约计数及 nonce；完整封装 [CRYPTO_INTERNAL]",
+            "最终根检查点后发布"
+          ],
+          "errors_in_order": [
+            "X06-RUNTIME-002",
+            "X06-RUNTIME-010",
+            "X09-DRIVER-001",
+            "X09-DRIVER-002",
+            "X06-RUNTIME-027",
+            "X06-RUNTIME-025",
+            "AEAD_INVALID_MODE",
+            "CRYPTO_LIMIT_EXCEEDED",
+            "X06-RUNTIME-002",
+            "CRYPTO_INVALID_BYTE",
+            "AEAD_KEY_LIMIT",
+            "CRYPTO_LIMIT_EXCEEDED",
+            "X06-RUNTIME-011",
+            "CRYPTO_INTERNAL",
+            "X09-DRIVER-001",
+            "X09-DRIVER-002",
+            "X06-RUNTIME-027"
+          ]
+        },
+        {
+          "name": "seal_with_nonce",
+          "signature": "aead.seal_with_nonce(AeadKey key, int[] nonce, int[] plaintext, int[] ad) -> int[]",
+          "intrinsic_id": 147,
+          "abi_symbol": "xiao_runtime_aead_seal_with_nonce",
+          "parameters": [
+            {
+              "name": "key",
+              "type": "AeadKey",
+              "ownership": "借用所属请求内句柄"
+            },
+            {
+              "name": "nonce",
+              "type": "int[]",
+              "ownership": "借读"
+            },
+            {
+              "name": "plaintext",
+              "type": "int[]",
+              "ownership": "借读"
+            },
+            {
+              "name": "ad",
+              "type": "int[]",
+              "ownership": "借读"
+            }
+          ],
+          "returns": {
+            "type": "int[]",
+            "ownership": "调用方拥有",
+            "meaning": "nonce || 密文 || 完整标签"
+          },
+          "effects": [
+            "更新封装额度及 nonce 前沿",
+            "分配"
+          ],
+          "capabilities": [],
+          "capability_mask_proposal": 0,
+          "limits": {
+            "plaintext_max_bytes": 65536,
+            "ad_max_bytes": 16384,
+            "nonce_bytes": 12,
+            "tag_bytes": 16,
+            "frame_max_bytes": 65564,
+            "key_bytes": 32,
+            "per_key_per_direction_attempts": 1048576,
+            "per_key_per_direction_payload_plus_ad_bytes": 4294967296
+          },
+          "validation_order": [
+            "参数槽及类型",
+            "句柄归属",
+            "根控制",
+            "检查句柄存活",
+            "caller 模式 [AEAD_INVALID_MODE]",
+            "nonce 12 字节 [AEAD_NONCE_LENGTH]",
+            "明文和 AD 长度 [CRYPTO_LIMIT_EXCEEDED]",
+            "按索引验证元素 [X06-RUNTIME-002]",
+            "整数范围 [CRYPTO_INVALID_BYTE]",
+            "nonce 递增 [AEAD_NONCE_ORDER]",
+            "封装计数和字节 [AEAD_KEY_LIMIT]",
+            "临时空间预约 [CRYPTO_LIMIT_EXCEEDED]",
+            "受控分配 [X06-RUNTIME-011]",
+            "预约计数及 nonce；完整封装 [CRYPTO_INTERNAL]",
+            "最终根检查点后发布"
+          ],
+          "errors_in_order": [
+            "X06-RUNTIME-002",
+            "X06-RUNTIME-010",
+            "X09-DRIVER-001",
+            "X09-DRIVER-002",
+            "X06-RUNTIME-027",
+            "X06-RUNTIME-025",
+            "AEAD_INVALID_MODE",
+            "AEAD_NONCE_LENGTH",
+            "CRYPTO_LIMIT_EXCEEDED",
+            "X06-RUNTIME-002",
+            "CRYPTO_INVALID_BYTE",
+            "AEAD_NONCE_ORDER",
+            "AEAD_KEY_LIMIT",
+            "CRYPTO_LIMIT_EXCEEDED",
+            "X06-RUNTIME-011",
+            "CRYPTO_INTERNAL",
+            "X09-DRIVER-001",
+            "X09-DRIVER-002",
+            "X06-RUNTIME-027"
+          ]
+        },
+        {
+          "name": "open",
+          "signature": "aead.open(AeadKey key, int[] frame, int[] ad) -> int[]",
+          "intrinsic_id": 148,
+          "abi_symbol": "xiao_runtime_aead_open",
+          "parameters": [
+            {
+              "name": "key",
+              "type": "AeadKey",
+              "ownership": "借用所属请求内句柄"
+            },
+            {
+              "name": "frame",
+              "type": "int[]",
+              "ownership": "借读"
+            },
+            {
+              "name": "ad",
+              "type": "int[]",
+              "ownership": "借读"
+            }
+          ],
+          "returns": {
+            "type": "int[]",
+            "ownership": "调用方拥有",
+            "meaning": "完整认证的明文"
+          },
+          "effects": [
+            "更新打开额度",
+            "分配"
+          ],
+          "capabilities": [],
+          "capability_mask_proposal": 0,
+          "limits": {
+            "plaintext_max_bytes": 65536,
+            "ad_max_bytes": 16384,
+            "nonce_bytes": 12,
+            "tag_bytes": 16,
+            "frame_max_bytes": 65564,
+            "key_bytes": 32,
+            "per_key_per_direction_attempts": 1048576,
+            "per_key_per_direction_payload_plus_ad_bytes": 4294967296
+          },
+          "validation_order": [
+            "参数槽及类型",
+            "句柄归属",
+            "根控制",
+            "检查句柄存活",
+            "帧和 AD 长度上限 [CRYPTO_LIMIT_EXCEEDED]",
+            "按索引验证元素 [X06-RUNTIME-002]",
+            "整数范围 [CRYPTO_INVALID_BYTE]",
+            "短于 28 字节 [AEAD_AUTH_FAILED]",
+            "打开计数和字节 [AEAD_KEY_LIMIT]",
+            "临时空间预约 [CRYPTO_LIMIT_EXCEEDED]",
+            "受控分配 [X06-RUNTIME-011]",
+            "预约打开；完整认证 [AEAD_AUTH_FAILED]",
+            "最终根检查点后发布"
+          ],
+          "errors_in_order": [
+            "X06-RUNTIME-002",
+            "X06-RUNTIME-010",
+            "X09-DRIVER-001",
+            "X09-DRIVER-002",
+            "X06-RUNTIME-027",
+            "X06-RUNTIME-025",
+            "CRYPTO_LIMIT_EXCEEDED",
+            "X06-RUNTIME-002",
+            "CRYPTO_INVALID_BYTE",
+            "AEAD_AUTH_FAILED",
+            "AEAD_KEY_LIMIT",
+            "CRYPTO_LIMIT_EXCEEDED",
+            "X06-RUNTIME-011",
+            "AEAD_AUTH_FAILED",
+            "X09-DRIVER-001",
+            "X09-DRIVER-002",
+            "X06-RUNTIME-027"
+          ]
+        },
+        {
+          "name": "destroy",
+          "signature": "aead.destroy(AeadKey key) -> none",
+          "intrinsic_id": 149,
+          "abi_symbol": "xiao_runtime_aead_destroy",
+          "parameters": [
+            {
+              "name": "key",
+              "type": "AeadKey",
+              "ownership": "借用别名并销毁共享身份"
+            }
+          ],
+          "returns": {
+            "type": "none",
+            "ownership": "按值",
+            "meaning": "无"
+          },
+          "effects": [
+            "销毁"
+          ],
+          "capabilities": [],
+          "capability_mask_proposal": 0,
+          "limits": {
+            "key_bytes": 32
+          },
+          "validation_order": [
+            "参数槽及类型",
+            "句柄归属",
+            "幂等作废同身份全部别名，清理",
+            "清理后交付根中断"
+          ],
+          "errors_in_order": [
+            "X06-RUNTIME-002",
+            "X06-RUNTIME-010",
+            "X06-RUNTIME-025",
+            "X09-DRIVER-001",
+            "X09-DRIVER-002",
+            "X06-RUNTIME-027"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "stdlib.tls",
+      "alias": "std.tls",
+      "registry_candidate": "planned",
+      "role": "TLS 1.3 客户端",
+      "protocol_versions": [
+        "TLS1.3"
+      ],
+      "cipher_suites": [
+        "TLS_AES_128_GCM_SHA256",
+        "TLS_AES_256_GCM_SHA384",
+        "TLS_CHACHA20_POLY1305_SHA256"
+      ],
+      "groups": [
+        "x25519",
+        "secp256r1"
+      ],
+      "verifier": "锁定 rustls-webpki 验证路径和 ring 算法集，验证 DNS SAN、证书链、用途、期限、CertificateVerify 与 Finished",
+      "transport": "抽象字节片段入口，B8 宿主 transport 单独声明 network",
+      "roots": {
+        "crate": "webpki-roots-1.0.12",
+        "source": "Mozilla，源摘要见 candidates.json 中同名包的 trust_anchors_source_sha256",
+        "update": "换锁、根差分、复审与三平台"
+      },
+      "hostname": "ASCII LDH、至少两个标签、末标签全 ASCII 字母、标签各 1..63、总 1..253、ASCII 小写共用 SNI/DNS SAN，拒绝 IP/Unicode/xn--/尾点",
+      "alpn": "空或 1..32 ASCII [A-Za-z0-9._/-] 单值，非空时逐字确认协商",
+      "revocation": "无在线检查、OCSP、CRL 或 AIA",
+      "deferred": [
+        "TLS1.2",
+        "服务端",
+        "mTLS",
+        "证书固定",
+        "恢复/0-RTT",
+        "IDNA",
+        "显式 TLS 扩展",
+        "密钥日志/导出"
+      ],
+      "states": [
+        "handshaking",
+        "open",
+        "closing",
+        "closed",
+        "failed"
+      ],
+      "limits": {
+        "application_queue_bytes_per_direction": 131072,
+        "ciphertext_queue_bytes_per_direction": 131072,
+        "session_limit_bytes_per_direction": 16777216,
+        "handshake_limit_bytes_per_direction": 262144,
+        "session_peak_private_bytes": 2097152,
+        "timeout_ms_min": 1,
+        "timeout_ms_max": 120000,
+        "chunk_max_bytes": 16384
+      },
+      "functions": [
+        {
+          "name": "client",
+          "signature": "tls.client(str server_name, str alpn, int timeout_ms) -> TlsSession",
+          "intrinsic_id": 150,
+          "abi_symbol": "xiao_runtime_tls_client",
+          "parameters": [
+            {
+              "name": "server_name",
+              "type": "str",
+              "ownership": "借读"
+            },
+            {
+              "name": "alpn",
+              "type": "str",
+              "ownership": "借读"
+            },
+            {
+              "name": "timeout_ms",
+              "type": "int",
+              "ownership": "按值"
+            }
+          ],
+          "returns": {
+            "type": "TlsSession",
+            "ownership": "拥有请求内新句柄",
+            "meaning": "handshaking，排队 ClientHello"
+          },
+          "effects": [
+            "时钟",
+            "系统熵",
+            "分配"
+          ],
+          "capabilities": [
+            "clock",
+            "crypto"
+          ],
+          "capability_mask_proposal": 258,
+          "limits": {
+            "application_queue_bytes_per_direction": 131072,
+            "ciphertext_queue_bytes_per_direction": 131072,
+            "session_limit_bytes_per_direction": 16777216,
+            "handshake_limit_bytes_per_direction": 262144,
+            "session_peak_private_bytes": 2097152,
+            "hostname_max_ascii_bytes": 253,
+            "alpn_max_ascii_bytes": 32,
+            "min_ms": 1,
+            "max_ms": 120000
+          },
+          "validation_order": [
+            "参数槽及类型",
+            "能力 clock",
+            "能力 crypto",
+            "根控制",
+            "DNS，ALPN，期限参数 [TLS_INVALID_OPTION]",
+            "句柄/熵并发与会话预留 [TLS_LIMIT_EXCEEDED]",
+            "临时空间预约 [CRYPTO_LIMIT_EXCEEDED]",
+            "受控分配 [X06-RUNTIME-011]",
+            "启动 TLS 引擎 [TLS_FAILED]",
+            "会话期限 [TLS_TIMEOUT]",
+            "最终根检查点后发布"
+          ],
+          "errors_in_order": [
+            "X06-RUNTIME-002",
+            "X06-RUNTIME-026",
+            "X09-DRIVER-001",
+            "X09-DRIVER-002",
+            "X06-RUNTIME-027",
+            "TLS_INVALID_OPTION",
+            "TLS_LIMIT_EXCEEDED",
+            "CRYPTO_LIMIT_EXCEEDED",
+            "X06-RUNTIME-011",
+            "TLS_FAILED",
+            "TLS_TIMEOUT",
+            "X09-DRIVER-001",
+            "X09-DRIVER-002",
+            "X06-RUNTIME-027"
+          ]
+        },
+        {
+          "name": "feed",
+          "signature": "tls.feed(TlsSession session, int[] wire) -> str",
+          "intrinsic_id": 151,
+          "abi_symbol": "xiao_runtime_tls_feed",
+          "parameters": [
+            {
+              "name": "session",
+              "type": "TlsSession",
+              "ownership": "借用所属请求内句柄"
+            },
+            {
+              "name": "wire",
+              "type": "int[]",
+              "ownership": "借读"
+            }
+          ],
+          "returns": {
+            "type": "str",
+            "ownership": "调用方拥有",
+            "meaning": "已提交的会话状态"
+          },
+          "effects": [
+            "时钟",
+            "可能取熵",
+            "更新引擎"
+          ],
+          "capabilities": [
+            "clock",
+            "crypto"
+          ],
+          "capability_mask_proposal": 258,
+          "limits": {
+            "application_queue_bytes_per_direction": 131072,
+            "ciphertext_queue_bytes_per_direction": 131072,
+            "session_limit_bytes_per_direction": 16777216,
+            "handshake_limit_bytes_per_direction": 262144,
+            "session_peak_private_bytes": 2097152,
+            "min_bytes": 0,
+            "max_bytes": 16384
+          },
+          "validation_order": [
+            "参数槽及类型",
+            "句柄归属",
+            "能力 clock",
+            "能力 crypto",
+            "根控制",
+            "检查句柄存活",
+            "片段长度 [TLS_INVALID_LENGTH]",
+            "按索引验证元素 [X06-RUNTIME-002]",
+            "整数范围 [CRYPTO_INVALID_BYTE]",
+            "会话单调期限 [TLS_TIMEOUT]",
+            "会话阶段 [TLS_STATE]",
+            "收发与握手预算 [TLS_LIMIT_EXCEEDED]",
+            "入引擎前暂满 [TLS_BACKPRESSURE]",
+            "临时空间预约 [CRYPTO_LIMIT_EXCEEDED]",
+            "受控分配 [X06-RUNTIME-011]",
+            "处理并校验 TLS [TLS_FAILED]",
+            "最终根检查点后发布"
+          ],
+          "errors_in_order": [
+            "X06-RUNTIME-002",
+            "X06-RUNTIME-010",
+            "X06-RUNTIME-026",
+            "X09-DRIVER-001",
+            "X09-DRIVER-002",
+            "X06-RUNTIME-027",
+            "X06-RUNTIME-025",
+            "TLS_INVALID_LENGTH",
+            "X06-RUNTIME-002",
+            "CRYPTO_INVALID_BYTE",
+            "TLS_TIMEOUT",
+            "TLS_STATE",
+            "TLS_LIMIT_EXCEEDED",
+            "TLS_BACKPRESSURE",
+            "CRYPTO_LIMIT_EXCEEDED",
+            "X06-RUNTIME-011",
+            "TLS_FAILED",
+            "X09-DRIVER-001",
+            "X09-DRIVER-002",
+            "X06-RUNTIME-027"
+          ]
+        },
+        {
+          "name": "take_output",
+          "signature": "tls.take_output(TlsSession session, int max_bytes) -> int[]",
+          "intrinsic_id": 152,
+          "abi_symbol": "xiao_runtime_tls_take_output",
+          "parameters": [
+            {
+              "name": "session",
+              "type": "TlsSession",
+              "ownership": "借用所属请求内句柄"
+            },
+            {
+              "name": "max_bytes",
+              "type": "int",
+              "ownership": "按值"
+            }
+          ],
+          "returns": {
+            "type": "int[]",
+            "ownership": "调用方拥有",
+            "meaning": "拥有传输字节"
+          },
+          "effects": [
+            "时钟",
+            "分配",
+            "移出密文"
+          ],
+          "capabilities": [
+            "clock"
+          ],
+          "capability_mask_proposal": 2,
+          "limits": {
+            "min_bytes": 1,
+            "max_bytes": 16384
+          },
+          "validation_order": [
+            "参数槽及类型",
+            "句柄归属",
+            "能力 clock",
+            "根控制",
+            "检查句柄存活",
+            "最大取出量 [TLS_INVALID_LENGTH]",
+            "会话单调期限 [TLS_TIMEOUT]",
+            "会话阶段 [TLS_STATE]",
+            "临时空间预约 [CRYPTO_LIMIT_EXCEEDED]",
+            "受控分配 [X06-RUNTIME-011]",
+            "整块移出，不足时仅取现有项",
+            "最终根检查点后发布"
+          ],
+          "errors_in_order": [
+            "X06-RUNTIME-002",
+            "X06-RUNTIME-010",
+            "X06-RUNTIME-026",
+            "X09-DRIVER-001",
+            "X09-DRIVER-002",
+            "X06-RUNTIME-027",
+            "X06-RUNTIME-025",
+            "TLS_INVALID_LENGTH",
+            "TLS_TIMEOUT",
+            "TLS_STATE",
+            "CRYPTO_LIMIT_EXCEEDED",
+            "X06-RUNTIME-011",
+            "X09-DRIVER-001",
+            "X09-DRIVER-002",
+            "X06-RUNTIME-027"
+          ]
+        },
+        {
+          "name": "write",
+          "signature": "tls.write(TlsSession session, int[] data) -> int",
+          "intrinsic_id": 153,
+          "abi_symbol": "xiao_runtime_tls_write",
+          "parameters": [
+            {
+              "name": "session",
+              "type": "TlsSession",
+              "ownership": "借用所属请求内句柄"
+            },
+            {
+              "name": "data",
+              "type": "int[]",
+              "ownership": "借读"
+            }
+          ],
+          "returns": {
+            "type": "int",
+            "ownership": "按值",
+            "meaning": "已接受长度"
+          },
+          "effects": [
+            "时钟",
+            "加密",
+            "排队"
+          ],
+          "capabilities": [
+            "clock"
+          ],
+          "capability_mask_proposal": 2,
+          "limits": {
+            "application_queue_bytes_per_direction": 131072,
+            "ciphertext_queue_bytes_per_direction": 131072,
+            "session_limit_bytes_per_direction": 16777216,
+            "handshake_limit_bytes_per_direction": 262144,
+            "session_peak_private_bytes": 2097152,
+            "min_bytes": 1,
+            "max_bytes": 16384
+          },
+          "validation_order": [
+            "参数槽及类型",
+            "句柄归属",
+            "能力 clock",
+            "根控制",
+            "检查句柄存活",
+            "片段长度 [TLS_INVALID_LENGTH]",
+            "按索引验证元素 [X06-RUNTIME-002]",
+            "整数范围 [CRYPTO_INVALID_BYTE]",
+            "会话单调期限 [TLS_TIMEOUT]",
+            "会话阶段 [TLS_STATE]",
+            "会话额度 [TLS_LIMIT_EXCEEDED]",
+            "队列背压 [TLS_BACKPRESSURE]",
+            "临时空间预约 [CRYPTO_LIMIT_EXCEEDED]",
+            "受控分配 [X06-RUNTIME-011]",
+            "引擎加密并整片提交 [TLS_FAILED]",
+            "最终根检查点后发布"
+          ],
+          "errors_in_order": [
+            "X06-RUNTIME-002",
+            "X06-RUNTIME-010",
+            "X06-RUNTIME-026",
+            "X09-DRIVER-001",
+            "X09-DRIVER-002",
+            "X06-RUNTIME-027",
+            "X06-RUNTIME-025",
+            "TLS_INVALID_LENGTH",
+            "X06-RUNTIME-002",
+            "CRYPTO_INVALID_BYTE",
+            "TLS_TIMEOUT",
+            "TLS_STATE",
+            "TLS_LIMIT_EXCEEDED",
+            "TLS_BACKPRESSURE",
+            "CRYPTO_LIMIT_EXCEEDED",
+            "X06-RUNTIME-011",
+            "TLS_FAILED",
+            "X09-DRIVER-001",
+            "X09-DRIVER-002",
+            "X06-RUNTIME-027"
+          ]
+        },
+        {
+          "name": "read",
+          "signature": "tls.read(TlsSession session, int max_bytes) -> int[]",
+          "intrinsic_id": 154,
+          "abi_symbol": "xiao_runtime_tls_read",
+          "parameters": [
+            {
+              "name": "session",
+              "type": "TlsSession",
+              "ownership": "借用所属请求内句柄"
+            },
+            {
+              "name": "max_bytes",
+              "type": "int",
+              "ownership": "按值"
+            }
+          ],
+          "returns": {
+            "type": "int[]",
+            "ownership": "调用方拥有",
+            "meaning": "拥有已认证片段，队列空时返回空数组"
+          },
+          "effects": [
+            "时钟",
+            "分配",
+            "移出明文"
+          ],
+          "capabilities": [
+            "clock"
+          ],
+          "capability_mask_proposal": 2,
+          "limits": {
+            "min_bytes": 1,
+            "max_bytes": 16384
+          },
+          "validation_order": [
+            "参数槽及类型",
+            "句柄归属",
+            "能力 clock",
+            "根控制",
+            "检查句柄存活",
+            "最大读取量 [TLS_INVALID_LENGTH]",
+            "会话单调期限 [TLS_TIMEOUT]",
+            "会话阶段 [TLS_STATE]",
+            "临时空间预约 [CRYPTO_LIMIT_EXCEEDED]",
+            "受控分配 [X06-RUNTIME-011]",
+            "移出认证后的明文",
+            "最终根检查点后发布"
+          ],
+          "errors_in_order": [
+            "X06-RUNTIME-002",
+            "X06-RUNTIME-010",
+            "X06-RUNTIME-026",
+            "X09-DRIVER-001",
+            "X09-DRIVER-002",
+            "X06-RUNTIME-027",
+            "X06-RUNTIME-025",
+            "TLS_INVALID_LENGTH",
+            "TLS_TIMEOUT",
+            "TLS_STATE",
+            "CRYPTO_LIMIT_EXCEEDED",
+            "X06-RUNTIME-011",
+            "X09-DRIVER-001",
+            "X09-DRIVER-002",
+            "X06-RUNTIME-027"
+          ]
+        },
+        {
+          "name": "eof",
+          "signature": "tls.eof(TlsSession session) -> none",
+          "intrinsic_id": 155,
+          "abi_symbol": "xiao_runtime_tls_eof",
+          "parameters": [
+            {
+              "name": "session",
+              "type": "TlsSession",
+              "ownership": "借用所属请求内句柄"
+            }
+          ],
+          "returns": {
+            "type": "none",
+            "ownership": "按值",
+            "meaning": "无"
+          },
+          "effects": [
+            "时钟",
+            "更新会话"
+          ],
+          "capabilities": [
+            "clock"
+          ],
+          "capability_mask_proposal": 2,
+          "limits": {
+            "application_queue_bytes_per_direction": 131072,
+            "ciphertext_queue_bytes_per_direction": 131072,
+            "session_limit_bytes_per_direction": 16777216,
+            "handshake_limit_bytes_per_direction": 262144,
+            "session_peak_private_bytes": 2097152
+          },
+          "validation_order": [
+            "参数槽及类型",
+            "句柄归属",
+            "能力 clock",
+            "根控制",
+            "检查句柄存活",
+            "会话单调期限 [TLS_TIMEOUT]",
+            "会话阶段 [TLS_STATE]",
+            "认证 close_notify 和无残缺记录 [TLS_FAILED]",
+            "最终根检查点后发布"
+          ],
+          "errors_in_order": [
+            "X06-RUNTIME-002",
+            "X06-RUNTIME-010",
+            "X06-RUNTIME-026",
+            "X09-DRIVER-001",
+            "X09-DRIVER-002",
+            "X06-RUNTIME-027",
+            "X06-RUNTIME-025",
+            "TLS_TIMEOUT",
+            "TLS_STATE",
+            "TLS_FAILED",
+            "X09-DRIVER-001",
+            "X09-DRIVER-002",
+            "X06-RUNTIME-027"
+          ]
+        },
+        {
+          "name": "finish",
+          "signature": "tls.finish(TlsSession session) -> none",
+          "intrinsic_id": 156,
+          "abi_symbol": "xiao_runtime_tls_finish",
+          "parameters": [
+            {
+              "name": "session",
+              "type": "TlsSession",
+              "ownership": "借用所属请求内句柄"
+            }
+          ],
+          "returns": {
+            "type": "none",
+            "ownership": "按值",
+            "meaning": "无，幂等"
+          },
+          "effects": [
+            "时钟",
+            "排队关闭通知"
+          ],
+          "capabilities": [
+            "clock"
+          ],
+          "capability_mask_proposal": 2,
+          "limits": {
+            "application_queue_bytes_per_direction": 131072,
+            "ciphertext_queue_bytes_per_direction": 131072,
+            "session_limit_bytes_per_direction": 16777216,
+            "handshake_limit_bytes_per_direction": 262144,
+            "session_peak_private_bytes": 2097152
+          },
+          "validation_order": [
+            "参数槽及类型",
+            "句柄归属",
+            "能力 clock",
+            "根控制",
+            "检查句柄存活",
+            "会话单调期限 [TLS_TIMEOUT]",
+            "会话阶段 [TLS_STATE]",
+            "队列背压 [TLS_BACKPRESSURE]",
+            "临时空间预约 [CRYPTO_LIMIT_EXCEEDED]",
+            "受控分配 [X06-RUNTIME-011]",
+            "排队 TLS close_notify [TLS_FAILED]",
+            "最终根检查点后发布"
+          ],
+          "errors_in_order": [
+            "X06-RUNTIME-002",
+            "X06-RUNTIME-010",
+            "X06-RUNTIME-026",
+            "X09-DRIVER-001",
+            "X09-DRIVER-002",
+            "X06-RUNTIME-027",
+            "X06-RUNTIME-025",
+            "TLS_TIMEOUT",
+            "TLS_STATE",
+            "TLS_BACKPRESSURE",
+            "CRYPTO_LIMIT_EXCEEDED",
+            "X06-RUNTIME-011",
+            "TLS_FAILED",
+            "X09-DRIVER-001",
+            "X09-DRIVER-002",
+            "X06-RUNTIME-027"
+          ]
+        },
+        {
+          "name": "remaining_ms",
+          "signature": "tls.remaining_ms(TlsSession session) -> int",
+          "intrinsic_id": 157,
+          "abi_symbol": "xiao_runtime_tls_remaining_ms",
+          "parameters": [
+            {
+              "name": "session",
+              "type": "TlsSession",
+              "ownership": "借用所属请求内句柄"
+            }
+          ],
+          "returns": {
+            "type": "int",
+            "ownership": "按值",
+            "meaning": "剩余毫秒向上取整，终态 0"
+          },
+          "effects": [
+            "单调时钟"
+          ],
+          "capabilities": [
+            "clock"
+          ],
+          "capability_mask_proposal": 2,
+          "limits": {
+            "min_ms": 0,
+            "max_ms": 120000
+          },
+          "validation_order": [
+            "参数槽及类型",
+            "句柄归属",
+            "能力 clock",
+            "根控制",
+            "检查句柄存活",
+            "会话单调期限 [TLS_TIMEOUT]",
+            "最终根检查点后发布"
+          ],
+          "errors_in_order": [
+            "X06-RUNTIME-002",
+            "X06-RUNTIME-010",
+            "X06-RUNTIME-026",
+            "X09-DRIVER-001",
+            "X09-DRIVER-002",
+            "X06-RUNTIME-027",
+            "X06-RUNTIME-025",
+            "TLS_TIMEOUT",
+            "X09-DRIVER-001",
+            "X09-DRIVER-002",
+            "X06-RUNTIME-027"
+          ]
+        },
+        {
+          "name": "state",
+          "signature": "tls.state(TlsSession session) -> str",
+          "intrinsic_id": 158,
+          "abi_symbol": "xiao_runtime_tls_state",
+          "parameters": [
+            {
+              "name": "session",
+              "type": "TlsSession",
+              "ownership": "借用所属请求内句柄"
+            }
+          ],
+          "returns": {
+            "type": "str",
+            "ownership": "调用方拥有",
+            "meaning": "固定阶段名称"
+          },
+          "effects": [
+            "读取阶段"
+          ],
+          "capabilities": [],
+          "capability_mask_proposal": 0,
+          "limits": {
+            "max_ascii_bytes": 11
+          },
+          "validation_order": [
+            "参数槽及类型",
+            "句柄归属",
+            "根控制",
+            "检查句柄存活",
+            "最终根检查点后发布"
+          ],
+          "errors_in_order": [
+            "X06-RUNTIME-002",
+            "X06-RUNTIME-010",
+            "X09-DRIVER-001",
+            "X09-DRIVER-002",
+            "X06-RUNTIME-027",
+            "X06-RUNTIME-025",
+            "X09-DRIVER-001",
+            "X09-DRIVER-002",
+            "X06-RUNTIME-027"
+          ]
+        },
+        {
+          "name": "destroy",
+          "signature": "tls.destroy(TlsSession session) -> none",
+          "intrinsic_id": 159,
+          "abi_symbol": "xiao_runtime_tls_destroy",
+          "parameters": [
+            {
+              "name": "session",
+              "type": "TlsSession",
+              "ownership": "借用别名并销毁共享身份"
+            }
+          ],
+          "returns": {
+            "type": "none",
+            "ownership": "按值",
+            "meaning": "无"
+          },
+          "effects": [
+            "销毁引擎并丢弃队列"
+          ],
+          "capabilities": [],
+          "capability_mask_proposal": 0,
+          "limits": {
+            "application_queue_bytes_per_direction": 131072,
+            "ciphertext_queue_bytes_per_direction": 131072,
+            "session_limit_bytes_per_direction": 16777216,
+            "handshake_limit_bytes_per_direction": 262144,
+            "session_peak_private_bytes": 2097152
+          },
+          "validation_order": [
+            "参数槽及类型",
+            "句柄归属",
+            "幂等作废同身份全部别名，清理",
+            "清理后交付根中断"
+          ],
+          "errors_in_order": [
+            "X06-RUNTIME-002",
+            "X06-RUNTIME-010",
+            "X06-RUNTIME-025",
+            "X09-DRIVER-001",
+            "X09-DRIVER-002",
+            "X06-RUNTIME-027"
+          ]
+        }
+      ]
+    }
+  ],
+  "dependency_identity": {
+    "policy": "20P D-15",
+    "candidate_receipt": "candidates.json",
+    "advisory_receipt": "advisories.json",
+    "selected_profile": "selected",
+    "cargo_lock": "probe/selected/Cargo.lock",
+    "rust_toolchain": "1.96.0",
+    "targets": [
+      "x86_64-pc-windows-msvc",
+      "x86_64-unknown-linux-gnu",
+      "aarch64-apple-darwin"
+    ],
+    "static_link": true,
+    "release_dependency_audit_complete": false,
+    "lock_sha256": "00790fbc6e87e3403a3d630f0366331d021bcb280332a498f84ebe026df8cc87",
+    "active_features_by_target": {
+      "x86_64-pc-windows-msvc": {
+        "metadata_receipt": "windows/selected-2/metadata.stdout",
+        "features": {
+          "cc-1.12.0": [],
+          "cfg-if-1.0.5": [],
+          "find-msvc-tools-0.1.16": [],
+          "getrandom-0.2.17": [
+            "linux_disable_fallback"
+          ],
+          "once_cell-1.21.4": [
+            "alloc",
+            "race",
+            "std"
+          ],
+          "ring-0.17.14": [
+            "alloc",
+            "default",
+            "dev_urandom_fallback",
+            "std"
+          ],
+          "rustls-0.23.48": [
+            "ring",
+            "std"
+          ],
+          "rustls-pki-types-1.16.0": [
+            "alloc",
+            "default",
+            "std"
+          ],
+          "rustls-webpki-0.103.17": [
+            "alloc",
+            "ring",
+            "std"
+          ],
+          "shlex-2.0.1": [
+            "default",
+            "std"
+          ],
+          "subtle-2.6.1": [],
+          "untrusted-0.9.0": [],
+          "webpki-roots-1.0.12": [],
+          "zeroize-1.9.2": [
+            "alloc",
+            "default"
+          ]
+        },
+        "observed": "native_run",
+        "latest_success": "windows/selected-2/run.json",
+        "failure_receipts": {},
+        "native_ci_run": null,
+        "raw_archive": "logs/probe-raw.zip",
+        "probe_binary": {
+          "name": "b7-probe-selected.exe",
+          "bytes": 1346048,
+          "sha256": "6b5c503fcdbee98ed8aed215e50e2ae6fae2aab55ddb6c40354599e0981e9117"
+        }
+      },
+      "x86_64-unknown-linux-gnu": {
+        "metadata_receipt": "linux/selected-2/metadata.stdout",
+        "features": {
+          "cc-1.12.0": [],
+          "cfg-if-1.0.5": [],
+          "find-msvc-tools-0.1.16": [],
+          "getrandom-0.2.17": [
+            "linux_disable_fallback"
+          ],
+          "libc-0.2.191": [],
+          "once_cell-1.21.4": [
+            "alloc",
+            "race",
+            "std"
+          ],
+          "ring-0.17.14": [
+            "alloc",
+            "default",
+            "dev_urandom_fallback",
+            "std"
+          ],
+          "rustls-0.23.48": [
+            "ring",
+            "std"
+          ],
+          "rustls-pki-types-1.16.0": [
+            "alloc",
+            "default",
+            "std"
+          ],
+          "rustls-webpki-0.103.17": [
+            "alloc",
+            "ring",
+            "std"
+          ],
+          "shlex-2.0.1": [
+            "default",
+            "std"
+          ],
+          "subtle-2.6.1": [],
+          "untrusted-0.9.0": [],
+          "webpki-roots-1.0.12": [],
+          "zeroize-1.9.2": [
+            "alloc",
+            "default"
+          ]
+        },
+        "observed": "native_run",
+        "latest_success": "linux/selected-2/run.json",
+        "failure_receipts": {},
+        "native_ci_run": null,
+        "raw_archive": "logs/probe-raw.zip"
+      },
+      "aarch64-apple-darwin": {
+        "metadata_receipt": "macos/selected-1/metadata.stdout",
+        "features": {
+          "cc-1.12.0": [],
+          "cfg-if-1.0.5": [],
+          "find-msvc-tools-0.1.16": [],
+          "getrandom-0.2.17": [
+            "linux_disable_fallback"
+          ],
+          "libc-0.2.191": [],
+          "once_cell-1.21.4": [
+            "alloc",
+            "race",
+            "std"
+          ],
+          "ring-0.17.14": [
+            "alloc",
+            "default",
+            "dev_urandom_fallback",
+            "std"
+          ],
+          "rustls-0.23.48": [
+            "ring",
+            "std"
+          ],
+          "rustls-pki-types-1.16.0": [
+            "alloc",
+            "default",
+            "std"
+          ],
+          "rustls-webpki-0.103.17": [
+            "alloc",
+            "ring",
+            "std"
+          ],
+          "shlex-2.0.1": [
+            "default",
+            "std"
+          ],
+          "subtle-2.6.1": [],
+          "untrusted-0.9.0": [],
+          "webpki-roots-1.0.12": [],
+          "zeroize-1.9.2": [
+            "alloc",
+            "default"
+          ]
+        },
+        "observed": "cross_check",
+        "latest_success": "macos/selected-5/check.json",
+        "failure_receipts": {
+          "macos/selected-1/rustc-objects.json": 101,
+          "macos/selected-4/check.json": 101
+        },
+        "native_ci_run": null,
+        "raw_archive": "logs/probe-raw.zip"
+      }
+    },
+    "trust_anchor_source_sha256": "450571c348b121e61b516aaaaf3f3754354faabaf67f24b6bb3f18ca007b360b",
+    "product_lock_proposal": [
+      "core/rust/Cargo.lock",
+      "tests/benchmarks/Cargo.lock"
+    ],
+    "feature_unification_check": "固定 resolver 与所选目标；不得引入 aws-lc-rs、tls12、自定义 entropy backend 或可预测回退",
+    "platform_gaps": [
+      "macOS 原生链接与运行",
+      "产品三后端与 Windows COFF Complete",
+      "完整 TLS 证书及互操作"
+    ]
+  },
+  "performance": {
+    "independent_processes": 5,
+    "warmups": 1,
+    "timing_window_ms": [
+      50,
+      100
+    ],
+    "vm_batch_seconds_max": 10,
+    "native_batch_seconds_max": 2,
+    "adjacent_doubling_max": 3,
+    "private_operation_limit_bytes": 8388608,
+    "incremental_rss_mib_max": {
+      "hash": 32,
+      "hmac": 32,
+      "csprng": 32,
+      "aead": 64,
+      "tls": 64
+    },
+    "non_preemptible_host_work_ms": 250,
+    "entropy_and_transport_wait": "独立记录，运行控制观察后零发布",
+    "backends": [
+      "VM",
+      "native-O0",
+      "native-O3"
+    ]
+  },
+  "vectors": {
+    "provenance": "vectors/sources.json",
+    "known_answers": "vectors/known-answer.tsv",
+    "review_requires_exact_source_lock_artifacts": true,
+    "known_answers_sha256": "2a320695333fd8028296762d2dd04d4cac0fd5eb7cf68835489ad9426f734875",
+    "source_manifest_sha256": "3f0a655be735597217441572df0568a48a485b5f7b11d405ad79ebd3a74c8c03",
+    "tls_transcript": [
+      {
+        "message": "ClientHello",
+        "bytes": 196,
+        "sha256": "4db255f30da09a407c841720be831a06a5aa9b3662a5f44267d37706b73c2b8c"
+      },
+      {
+        "message": "ServerHello",
+        "bytes": 90,
+        "sha256": "ed88d69f6adbcad682d3ba8cb92bf5692f0f2e9fb9279bce54673bbd0b08d5f9"
+      }
+    ]
+  },
+  "tutorials": "tutorials.json",
+  "review": {
+    "status": "pending",
+    "implementer_may_sign": false,
+    "roles": [
+      "独立密码工程主审",
+      "发布责任人",
+      "具名风险责任人"
+    ],
+    "levels": [
+      "critical",
+      "high",
+      "medium",
+      "low"
+    ],
+    "block_release": [
+      "严重/高危未关闭",
+      "中低风险无具名责任人与书面接受",
+      "必测或身份缺失",
+      "已审身份变更待差异复审"
+    ],
+    "bind": [
+      "提交及 tree",
+      "锁及实际特性",
+      "工具链和平台",
+      "Runtime 及候选产物",
+      "根和许可",
+      "CI run/job/attempt",
+      "向量和日志"
+    ],
+    "required_gates": [
+      "中枢签收 B7-0",
+      "20D 能力位修订签收",
+      "三平台正式证据",
+      "独立安全审阅",
+      "依赖审计"
+    ],
+    "product_review_complete": false
+  },
+  "deferred": [
+    "HTTP/DNS/socket",
+    "TLS 服务端",
+    "TLS1.2",
+    "客户端证书",
+    "证书固定",
+    "自定义根和撤销",
+    "完整 IDNA、多 ALPN、扩展、恢复及 0-RTT",
+    "密钥导入、导出和持久化",
+    "抗快照重用",
+    "流式与口令 KDF",
+    "应用重放防护"
+  ],
+  "evidence": {
+    "candidates.json": {
+      "bytes": 108267,
+      "sha256": "24cde4a0819c81d2adea57c2365dabdb6734b9488f45db844e8ee5f6ad27aefb"
+    },
+    "advisories.json": {
+      "bytes": 40392,
+      "sha256": "922130927c356ef1bff3a05a5ace31de33995e3b9ee453d91b83cdc816d95a56"
+    },
+    "tutorials.json": {
+      "bytes": 4378,
+      "sha256": "ab15e363fef0628959f727ca73202ad1b8ec3339e75970b7f970dd3bd2bae582"
+    },
+    "vectors/sources.json": {
+      "bytes": 3624,
+      "sha256": "3f0a655be735597217441572df0568a48a485b5f7b11d405ad79ebd3a74c8c03"
+    },
+    "logs/probe.json": {
+      "bytes": 92127,
+      "sha256": "b1c30cfa236e3a798af62c44b7254b08d3357c44e5876e69fc4abe99b4811477"
+    },
+    "probe/run.py": {
+      "bytes": 3342,
+      "sha256": "c3aa2fc7a107ff64aa6e8d4313fcb4f63a795c5a0e24eb32ab69a8774a798249"
+    },
+    "probe/supply.py": {
+      "bytes": 6989,
+      "sha256": "0571571764fc0bd8f8084fd0ac114d6f3ca981782855785d35aed5a8d746979c"
+    },
+    "probe/macos-cross.sh": {
+      "bytes": 1017,
+      "sha256": "3019e1b8c4438d87ff19d4ccc1d6516391cbccd02c2534ac241ffcc3693e41f2"
+    },
+    ".gitattributes": {
+      "bytes": 31,
+      "sha256": "f58ca8e5cf499622b61403461fb4cb99047b282972861c0dc81d2c4c0f7eb5fd"
+    },
+    "verify.py": {
+      "bytes": 10743,
+      "sha256": "5064d5698fe340844902420092b37111f013bb1842a0075f69726b18bf97894e"
+    },
+    "README.md": {
+      "bytes": 6215,
+      "sha256": "d371f41722661b53a1b3d8654f63d1cff3ebda5750bf9882cf5391f313c174ff"
+    }
+  },
+  "contract_utf8_lf_sha256": "39bc8cbea1d6add72fc44c62686af37ec3898c253241db43214cac9f1862faee"
+}

@@ -61,6 +61,22 @@ pub enum Type {
     Table(TableType),
     /// 外部资源类型；`file`/`directory` 是名义子类型，`resource` 是父类型。
     Resource(ResourceKind),
+    /// 同 Runtime 线程的不可变 JSON/TOML 值。
+    JsonValue,
+    /// 同一 Runtime 线程持有的规范十进制值。
+    Decimal,
+    /// 同一 Runtime 线程持有的最简分数值。
+    Fraction,
+    /// 同一 Runtime 线程持有的显式随机状态。
+    RandomState,
+    /// 同一 Runtime 线程持有的不可变正则程序。
+    RegexProgram,
+    /// 请求所属的系统随机秘密句柄。
+    Secret,
+    /// 请求所属的 AEAD 密钥句柄。
+    AeadKey,
+    /// 请求所属的 TLS 会话句柄。
+    TlsSession,
     /// 动态值边界或错误恢复类型。
     Dynamic,
     /// 线程句柄，携带线程返回值类型。
@@ -266,6 +282,48 @@ impl Type {
         }
     }
 
+    /// 判断类型是否为直接持有的线程局部数据值。
+    pub(crate) const fn is_data_value(&self) -> bool {
+        matches!(
+            self,
+            Self::JsonValue
+                | Self::Decimal
+                | Self::Fraction
+                | Self::RandomState
+                | Self::RegexProgram
+                | Self::Secret
+                | Self::AeadKey
+                | Self::TlsSession
+        )
+    }
+
+    /// 判断类型是否为当前密码请求内的不透明句柄。
+    pub(crate) const fn is_crypto_handle(&self) -> bool {
+        matches!(self, Self::Secret | Self::AeadKey | Self::TlsSession)
+    }
+
+    /// 在容器与并发包装中递归查找线程局部值类型。
+    pub(crate) fn contains_data_value(&self) -> bool {
+        match self {
+            ty if ty.is_data_value() => true,
+            Self::Array(ArrayType::Homogeneous { element, .. }) => element.contains_data_value(),
+            Self::Array(ArrayType::Heterogeneous { elements }) | Self::Tuple(elements) => {
+                elements.iter().any(Self::contains_data_value)
+            }
+            Self::DictTable(dictionary) | Self::DictColumn(dictionary) => dictionary
+                .entries
+                .iter()
+                .any(|entry| entry.value.contains_data_value()),
+            Self::Set(set) => set.member_types().any(Self::contains_data_value),
+            Self::Thread(value)
+            | Self::Task(value)
+            | Self::Shared(value)
+            | Self::SharedMut(value)
+            | Self::LockGuard(value) => value.contains_data_value(),
+            _ => false,
+        }
+    }
+
     /// 收集类型中自由出现的变量。
     pub fn collect_free_vars(&self, output: &mut BTreeSet<TypeVarId>) {
         match self {
@@ -315,7 +373,17 @@ impl Type {
             | Self::Runtime
             | Self::Pool
             | Self::OrdinaryHandle => {}
-            Self::Scalar(_) | Self::None | Self::Dynamic => {}
+            Self::Scalar(_)
+            | Self::None
+            | Self::Dynamic
+            | Self::JsonValue
+            | Self::Decimal
+            | Self::Fraction
+            | Self::RandomState
+            | Self::RegexProgram
+            | Self::Secret
+            | Self::AeadKey
+            | Self::TlsSession => {}
         }
     }
 
@@ -365,6 +433,14 @@ impl Display for Type {
             Self::Table(table) => table.fmt(formatter),
             Self::Resource(resource) => formatter.write_str(resource.as_str()),
             Self::Dynamic => formatter.write_str("dynamic"),
+            Self::JsonValue => formatter.write_str("json_value"),
+            Self::Decimal => formatter.write_str("decimal"),
+            Self::Fraction => formatter.write_str("fraction"),
+            Self::RandomState => formatter.write_str("random_state"),
+            Self::RegexProgram => formatter.write_str("regex_program"),
+            Self::Secret => formatter.write_str("Secret"),
+            Self::AeadKey => formatter.write_str("AeadKey"),
+            Self::TlsSession => formatter.write_str("TlsSession"),
             Self::Thread(value) => write!(formatter, "thread<{value}>"),
             Self::Task(value) => write!(formatter, "task<{value}>"),
             Self::Runtime => formatter.write_str("runtime"),

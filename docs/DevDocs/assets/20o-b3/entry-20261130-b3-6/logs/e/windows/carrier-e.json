@@ -1,0 +1,52 @@
+{
+  "argv": [
+    "cargo",
+    "+1.96.0",
+    "test",
+    "--locked",
+    "-p",
+    "xiao-driver",
+    "--test",
+    "20o_b3_carrier",
+    "--",
+    "carrier_concurrency_value_boundaries",
+    "--exact",
+    "--nocapture"
+  ],
+  "cwd": "D:\\project\\Xiao\\Xiao\\core\\rust",
+  "environment": {
+    "RUSTUP_TOOLCHAIN": "1.96.0",
+    "CARGO_TARGET_DIR": "D:\\project\\Xiao\\Xiao\\target\\b3-6d-73e7e84e\\cargo",
+    "CARGO_PROFILE_DEV_DEBUG": "0",
+    "CARGO_PROFILE_TEST_DEBUG": "0",
+    "CARGO_PROFILE_TEST_OPT_LEVEL": "1",
+    "CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER": "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.51.36231\\bin\\Hostx64\\x64\\link.exe",
+    "XIAO_HOME": "D:\\project\\Xiao\\Xiao\\target\\b3-6e\\home",
+    "XIAO_STDLIB_ROOT": "D:\\project\\Xiao\\Xiao\\stdlib",
+    "XIAO_TARGET_TRIPLE": "x86_64-pc-windows-msvc",
+    "XIAO_CLANG": "D:/msys64/ucrt64/bin/clang.exe",
+    "XIAO_LLVM_AS": "D:/msys64/ucrt64/bin/llvm-as.exe",
+    "XIAO_LLC": "D:/msys64/ucrt64/bin/llc.exe",
+    "XIAO_RUNTIME_LIBRARY": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\runtime\\x86_64-pc-windows-msvc\\release\\xiao_runtime.lib",
+    "XIAO_FIXED_RUNTIME_LIBRARY": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\runtime-fixed\\x86_64-pc-windows-msvc\\release\\xiao_runtime.lib",
+    "XIAO_B3_6E_EVIDENCE": "D:\\project\\Xiao\\Xiao\\target\\b3-6e\\windows-runs",
+    "XIAO_B3_6D_EVIDENCE": "D:\\project\\Xiao\\Xiao\\target\\b3-6e\\windows-control",
+    "XIAO_B3_6D_NATIVE": "D:\\project\\Xiao\\Xiao\\target\\b3-6d-73e7e84e\\sealed-c\\native",
+    "XIAO_B3_6D_ARCHIVE": "D:\\project\\Xiao\\Xiao\\target\\b3-6d-73e7e84e\\sealed-c\\windows\\mixed\\main.xar"
+  },
+  "shell": "7.6.10",
+  "stdin": "",
+  "started_utc": "2026-11-30T13:43:08.9712836+00:00",
+  "elapsed_seconds": 36.4831991,
+  "exit": 0,
+  "stdout": {
+    "path": "carrier-e.stdout.log",
+    "bytes": 1297,
+    "sha256": "3e49299c85f73cf60317234679399d3150db0c3350dfc52d0e5be00188dab596"
+  },
+  "stderr": {
+    "path": "carrier-e.stderr.log",
+    "bytes": 279,
+    "sha256": "4d9e6f9d1f69568b16bc0f9dcaa47f095f871354e85fb2e8423bd22b28ba2e30"
+  }
+}

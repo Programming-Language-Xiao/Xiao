@@ -4,6 +4,11 @@ use std::cell::Cell;
 
 use crate::{ALLOCATION_CODE, RuntimeError, RuntimeErrorKind, RuntimeResult};
 
+/// Runtime 单测的堆分配次数和峰值观察器。
+#[cfg(test)]
+#[path = "heap_observation.rs"]
+pub(crate) mod heap_observation;
+
 #[derive(Clone, Copy)]
 /// 当前线程的剩余成功次数和已注入失败计数，用于嵌套作用域恢复。
 struct State {

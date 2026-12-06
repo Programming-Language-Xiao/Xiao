@@ -1,0 +1,86 @@
+system=Linux release=6.6.114.1-microsoft-standard-WSL2 machine=x86_64
+cwd=/tmp/xiao-b4-0-h6_ejs0f
+CARGO_HOME=/tmp/xiao-b4-0-h6_ejs0f/cache
+CARGO_TARGET_DIR=/tmp/xiao-b4-0-h6_ejs0f/target
+vendor=/mnt/c/Users/xiaoc/AppData/Local/Temp/xiao-b4-0-lock-27a2a953-0eed-438d-97d7-9c2a586c535a/vendor
+target_sysroot=/tmp/xiao-b4-0-macos.WFWp2J6U/sysroot
+$ rustc +1.96.0 -vV
+[stdout]
+rustc 1.96.0 (ac68faa20 2026-05-25)
+binary: rustc
+commit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96
+commit-date: 2026-05-25
+host: x86_64-unknown-linux-gnu
+release: 1.96.0
+LLVM version: 22.1.2
+[stderr]
+[exit 0]
+$ cargo +1.96.0 --version
+[stdout]
+cargo 1.96.0 (30a34c682 2026-05-25)
+[stderr]
+[exit 0]
+$ cargo +1.96.0 tree --locked --target aarch64-apple-darwin -e features --features lossless
+[stdout]
+xiao-b4-0-host-probe v0.0.0 (/tmp/xiao-b4-0-h6_ejs0f)
+├── serde_json feature "default"
+│   ├── serde_json v1.0.151
+│   │   ├── memchr v2.8.3
+│   │   ├── serde_core v1.0.229
+│   │   ├── itoa feature "default"
+│   │   │   └── itoa v1.0.18
+│   │   └── zmij feature "default"
+│   │       └── zmij v1.0.23
+│   └── serde_json feature "std"
+│       ├── serde_json v1.0.151 (*)
+│       ├── memchr feature "std"
+│       │   ├── memchr v2.8.3
+│       │   └── memchr feature "alloc"
+│       │       └── memchr v2.8.3
+│       └── serde_core feature "std"
+│           └── serde_core v1.0.229
+├── serde_json feature "float_roundtrip"
+│   └── serde_json v1.0.151 (*)
+└── toml_edit feature "parse"
+    └── toml_edit v0.22.27
+        ├── indexmap feature "default"
+        │   ├── indexmap v2.14.2
+        │   │   ├── equivalent v1.0.3
+        │   │   └── hashbrown v0.17.2
+        │   └── indexmap feature "std"
+        │       └── indexmap v2.14.2 (*)
+        ├── indexmap feature "std" (*)
+        ├── toml_datetime feature "default"
+        │   └── toml_datetime v0.6.11
+        └── winnow feature "default"
+            ├── winnow v0.7.15
+            └── winnow feature "std"
+                ├── winnow v0.7.15
+                └── winnow feature "alloc"
+                    └── winnow v0.7.15
+[stderr]
+[exit 0]
+$ cargo +1.96.0 check --locked --release --target aarch64-apple-darwin
+[stdout]
+[stderr]
+   Compiling serde_core v1.0.229
+   Compiling zmij v1.0.23
+   Compiling serde_json v1.0.151
+    Checking equivalent v1.0.3
+    Checking hashbrown v0.17.2
+    Checking toml_datetime v0.6.11
+    Checking itoa v1.0.18
+    Checking memchr v2.8.3
+    Checking winnow v0.7.15
+    Checking indexmap v2.14.2
+    Checking toml_edit v0.22.27
+    Checking xiao-b4-0-host-probe v0.0.0 (/tmp/xiao-b4-0-h6_ejs0f)
+    Finished `release` profile [optimized] target(s) in 21.36s
+[exit 0]
+$ cargo +1.96.0 check --locked --release --target aarch64-apple-darwin --features lossless
+[stdout]
+[stderr]
+   Compiling serde_json v1.0.151
+    Checking xiao-b4-0-host-probe v0.0.0 (/tmp/xiao-b4-0-h6_ejs0f)
+    Finished `release` profile [optimized] target(s) in 10.58s
+[exit 0]

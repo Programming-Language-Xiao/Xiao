@@ -1,0 +1,328 @@
+{
+  "status": "local_audited_ci_pending",
+  "ci_status": "待 CI 回执",
+  "macos_status": "待 CI 回执",
+  "local": [
+    {
+      "platform": "Windows",
+      "target": "x86_64-pc-windows-msvc",
+      "status": "measured",
+      "batches": 45,
+      "identity_sha256": "229bef431d0882160d21c3d46f8994e125afd9ca26bce560942f2b02ed5d59f8",
+      "source": {
+        "commit": "c52c7631474ca8548cf3fe030206c354feebb0bb",
+        "tree": "33dd8fb31d715b4bdb359eebe3a6280de07563b0",
+        "sha256": "c92171b54b0acbb69ac65e2bddcaee99e31348258e260fe3c91459f7b83d07ad"
+      },
+      "runtime": {
+        "native": "81125d7e5ce10182bcaeecf5c789e6430bc663aece9b3d38a3470ccf97ebd509",
+        "vm": "b11a38629664d5d81a35cee0c0bff0ee782d48d3adeb95fcd0a2de169260802c"
+      },
+      "ci": {},
+      "metrics": [
+        {
+          "backend": "vm",
+          "records": 256,
+          "seconds": [
+            0.008690958333333334,
+            0.008336475,
+            0.008715183333333333,
+            0.008747966666666667,
+            0.00961625
+          ],
+          "median_seconds": 0.008715183333333333,
+          "peak_increment_bytes": 9084928,
+          "doubling_ratio": null
+        },
+        {
+          "backend": "vm",
+          "records": 512,
+          "seconds": [
+            0.017180566666666668,
+            0.01757303333333333,
+            0.01704555,
+            0.017598366666666667,
+            0.018412066666666668
+          ],
+          "median_seconds": 0.01757303333333333,
+          "peak_increment_bytes": 9048064,
+          "doubling_ratio": 2.016369898510454
+        },
+        {
+          "backend": "vm",
+          "records": 1024,
+          "seconds": [
+            0.034991299999999996,
+            0.03391246666666667,
+            0.035200466666666666,
+            0.03359496666666666,
+            0.0333511
+          ],
+          "median_seconds": 0.03391246666666667,
+          "peak_increment_bytes": 8912896,
+          "doubling_ratio": 1.9298015330307234
+        },
+        {
+          "backend": "native-o0",
+          "records": 256,
+          "seconds": [
+            0.0030126041668541667,
+            0.0032641937498958332,
+            0.00288562708375,
+            0.0030237833337500002,
+            0.00294259791675
+          ],
+          "median_seconds": 0.0030126041668541667,
+          "peak_increment_bytes": 483328,
+          "doubling_ratio": null
+        },
+        {
+          "backend": "native-o0",
+          "records": 512,
+          "seconds": [
+            0.0060321687496875,
+            0.005991796428642857,
+            0.005797825000625,
+            0.00617052500003125,
+            0.00590252187521875
+          ],
+          "median_seconds": 0.005991796428642857,
+          "peak_increment_bytes": 483328,
+          "doubling_ratio": 1.9889092946783096
+        },
+        {
+          "backend": "native-o0",
+          "records": 1024,
+          "seconds": [
+            0.011563422223,
+            0.011907744444555555,
+            0.011867077775444443,
+            0.012091211111222223,
+            0.011802422222333332
+          ],
+          "median_seconds": 0.011867077775444443,
+          "peak_increment_bytes": 475136,
+          "doubling_ratio": 1.9805542322358802
+        },
+        {
+          "backend": "native-o3",
+          "records": 256,
+          "seconds": [
+            0.0031540250001875,
+            0.002925218750541667,
+            0.0028877333328124997,
+            0.00289836093725,
+            0.00287734583375
+          ],
+          "median_seconds": 0.00289836093725,
+          "peak_increment_bytes": 458752,
+          "doubling_ratio": null
+        },
+        {
+          "backend": "native-o3",
+          "records": 512,
+          "seconds": [
+            0.0059096687500625,
+            0.00593725625003125,
+            0.0060325906251875,
+            0.005941671875,
+            0.007021537499875
+          ],
+          "median_seconds": 0.005941671875,
+          "peak_increment_bytes": 458752,
+          "doubling_ratio": 2.0500110247267997
+        },
+        {
+          "backend": "native-o3",
+          "records": 1024,
+          "seconds": [
+            0.011991488886333333,
+            0.011595755556777778,
+            0.011709588887000001,
+            0.01148996874875,
+            0.011947388890111111
+          ],
+          "median_seconds": 0.011709588887000001,
+          "peak_increment_bytes": 458752,
+          "doubling_ratio": 1.9707565704307763
+        }
+      ]
+    },
+    {
+      "platform": "Linux",
+      "target": "x86_64-unknown-linux-gnu",
+      "status": "measured",
+      "batches": 45,
+      "identity_sha256": "fed7962e87606dd600787b525a4f33cddafcc738995ed33f3316ea6c72606174",
+      "source": {
+        "commit": "c52c7631474ca8548cf3fe030206c354feebb0bb",
+        "tree": "33dd8fb31d715b4bdb359eebe3a6280de07563b0",
+        "sha256": "c92171b54b0acbb69ac65e2bddcaee99e31348258e260fe3c91459f7b83d07ad"
+      },
+      "runtime": {
+        "native": "e8b4278572bfa4c88c6ae792ce18724d612de87352fb041c7f8b256d5cfd8ef4",
+        "vm": "6db7f8a6ebb46b8f0ad4b139fc5be654fb6e2cadacf407f52700b67e0d1116d3"
+      },
+      "ci": {},
+      "metrics": [
+        {
+          "backend": "vm",
+          "records": 256,
+          "seconds": [
+            0.00385207578125,
+            0.004324701875,
+            0.00411961953125,
+            0.0040419198125,
+            0.00397241390625
+          ],
+          "median_seconds": 0.0040419198125,
+          "peak_increment_bytes": 11157504,
+          "doubling_ratio": null
+        },
+        {
+          "backend": "vm",
+          "records": 512,
+          "seconds": [
+            0.007747832269230769,
+            0.008284672375,
+            0.007729073538461538,
+            0.007670229166666667,
+            0.008261167538461537
+          ],
+          "median_seconds": 0.007747832269230769,
+          "peak_increment_bytes": 12312576,
+          "doubling_ratio": 1.9168693662031349
+        },
+        {
+          "backend": "vm",
+          "records": 1024,
+          "seconds": [
+            0.015167674916666667,
+            0.014823439857142856,
+            0.015036319571428572,
+            0.014800928000000001,
+            0.014963828571428571
+          ],
+          "median_seconds": 0.014963828571428571,
+          "peak_increment_bytes": 13996032,
+          "doubling_ratio": 1.9313568042580032
+        },
+        {
+          "backend": "native-o0",
+          "records": 256,
+          "seconds": [
+            0.0012944757750000002,
+            0.00128518635,
+            0.001291449,
+            0.00129825615,
+            0.0012870587375
+          ],
+          "median_seconds": 0.001291449,
+          "peak_increment_bytes": 1044480,
+          "doubling_ratio": null
+        },
+        {
+          "backend": "native-o0",
+          "records": 512,
+          "seconds": [
+            0.002637454020833333,
+            0.0025685344583333334,
+            0.0025355957916666665,
+            0.0025240644583333334,
+            0.002726958229166667
+          ],
+          "median_seconds": 0.0025685344583333334,
+          "peak_increment_bytes": 1097728,
+          "doubling_ratio": 1.9888779644673025
+        },
+        {
+          "backend": "native-o0",
+          "records": 1024,
+          "seconds": [
+            0.00518472828125,
+            0.0051081981875,
+            0.00511486925,
+            0.00508720840625,
+            0.00532081203125
+          ],
+          "median_seconds": 0.00511486925,
+          "peak_increment_bytes": 1097728,
+          "doubling_ratio": 1.9913570687772388
+        },
+        {
+          "backend": "native-o3",
+          "records": 256,
+          "seconds": [
+            0.0012920026125,
+            0.0012651626750000001,
+            0.0013365749375,
+            0.0013735865875,
+            0.0012628473625000002
+          ],
+          "median_seconds": 0.0012920026125,
+          "peak_increment_bytes": 1073152,
+          "doubling_ratio": null
+        },
+        {
+          "backend": "native-o3",
+          "records": 512,
+          "seconds": [
+            0.002620519208333333,
+            0.0025106319375,
+            0.0025399673541666667,
+            0.0026178327291666668,
+            0.0024777255833333335
+          ],
+          "median_seconds": 0.0025399673541666667,
+          "peak_increment_bytes": 1048576,
+          "doubling_ratio": 1.9659150295771302
+        },
+        {
+          "backend": "native-o3",
+          "records": 1024,
+          "seconds": [
+            0.00503548721875,
+            0.0051263794375,
+            0.0051552003125,
+            0.0051437436875,
+            0.00512077846875
+          ],
+          "median_seconds": 0.0051263794375,
+          "peak_increment_bytes": 1032192,
+          "doubling_ratio": 2.018285561462228
+        }
+      ]
+    }
+  ],
+  "b3_5d_history": {
+    "run": 46223012853,
+    "workspace_run": 46223012802,
+    "commit": "ee5456b588aa76ecf1962e699de3fb61c6be6e36",
+    "platforms": [
+      {
+        "platform": "Windows",
+        "job": 141221721570,
+        "job_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46223012853/job/141221721570",
+        "attempt": 1,
+        "archive_sha256": "3b4c8ca4424adcb30b3f9aadf9fdc0262a49c729b78cc767b58f784b59c9b7eb",
+        "native_cases": 10
+      },
+      {
+        "platform": "Linux",
+        "job": 141221721511,
+        "job_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46223012853/job/141221721511",
+        "attempt": 1,
+        "archive_sha256": "2f4ac42b27026dc5d296b2e733f3f9ffe6ae0dab8e02545ea3f20da7efb31d5d",
+        "native_cases": 10
+      },
+      {
+        "platform": "macOS",
+        "job": 141221721533,
+        "job_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46223012853/job/141221721533",
+        "attempt": 1,
+        "archive_sha256": "096998506ad474c55d3fd04867a8a1f18b7a1cb030e19577e4d762348ff0324c",
+        "native_cases": 10
+      }
+    ]
+  }
+}

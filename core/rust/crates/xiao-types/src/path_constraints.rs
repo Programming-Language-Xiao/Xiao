@@ -220,7 +220,15 @@ fn resolve_segment(
         | Type::Shared(_)
         | Type::SharedMut(_)
         | Type::LockGuard(_)
-        | Type::OrdinaryHandle => Err(PathResolutionError {
+        | Type::OrdinaryHandle
+        | Type::JsonValue
+        | Type::Decimal
+        | Type::Fraction
+        | Type::RandomState
+        | Type::RegexProgram
+        | Type::Secret
+        | Type::AeadKey
+        | Type::TlsSession => Err(PathResolutionError {
             segment,
             kind: PathResolutionErrorKind::WrongSegment,
         }),

@@ -1,0 +1,13 @@
+    Checking flate2 v1.1.10
+    Checking xiao-runtime v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-runtime)
+error: unused import: `RuntimeValue`
+  --> crates\xiao-runtime\src\compression\mod.rs:15:79
+   |
+15 |     ALLOCATION_CODE, ArrayHandle, FatalError, RuntimeError, RuntimeErrorKind, RuntimeValue,
+   |                                                                               ^^^^^^^^^^^^
+   |
+   = note: `-D unused-imports` implied by `-D warnings`
+   = help: to override `-D warnings` add `#[allow(unused_imports)]`
+
+error: could not compile `xiao-runtime` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...

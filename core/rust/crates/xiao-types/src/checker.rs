@@ -6,7 +6,7 @@
 use std::collections::{BTreeMap, BTreeSet};
 
 use xiao_diagnostics::Diagnostic;
-use xiao_source::SourceFile;
+use xiao_source::{SourceFile, SourceSpan};
 use xiao_syntax::Program;
 
 use crate::containers::ContainerMaterializationPlan;
@@ -77,6 +77,9 @@ pub struct ExternalNamespaces {
     pub members: BTreeMap<String, BTreeSet<String>>,
 }
 
+/// 由前端用文件模块的导出接口验证已解析的成员访问。
+type ModuleMemberCheck<'source> = dyn Fn(&str, &str, SourceSpan) -> Option<Diagnostic> + 'source;
+
 /// P2 静态检查器；生命周期只借用不可变源码。
 pub struct TypeChecker<'source> {
     source: &'source SourceFile,
@@ -84,15 +87,24 @@ pub struct TypeChecker<'source> {
     environment: TypeEnvironment,
     external_namespaces: ExternalNamespaces,
     module_functions: BTreeMap<String, BTreeMap<String, FunctionSignature>>,
+    module_member_check: Option<&'source ModuleMemberCheck<'source>>,
     resource_parameters: Vec<(
         xiao_source::SourceSpan,
         xiao_syntax::FunctionParameterKind,
         Type,
     )>,
+    /// 等类型推断完成后核对容器和擦除类型参数中的值。
+    data_storage_checks: Vec<(SourceSpan, Type)>,
     diagnostics: Vec<Diagnostic>,
     nodes: Vec<TypedNode>,
+    /// 已确定为lint/lfloat的表达式区间；值求值只能交给共享Runtime。
+    runtime_numeric_spans: BTreeSet<(usize, usize)>,
     runtime_checks: Vec<RuntimeCheck>,
+    /// 加载器已解析的官方模块身份。
+    official_module: Option<String>,
     intrinsic_calls: BTreeMap<(usize, usize), xiao_intrinsics::IntrinsicId>,
+    /// 由前端解析到长度指令的调用跨度。
+    length_calls: BTreeSet<(usize, usize)>,
     materialization_plans: Vec<ContainerMaterializationPlan>,
     selection_plans: Vec<crate::selection_model::SelectionPlan>,
     broadcast_assignment_plans: Vec<crate::selection_model::BroadcastAssignmentPlan>,
@@ -134,6 +146,8 @@ pub struct TypeChecker<'source> {
 /// 正在检查的函数上下文；只存静态返回约束，不持有运行时栈。
 #[derive(Clone, Debug)]
 struct FunctionFrame {
+    /// 函数的首个作用域层级，用于拒绝捕获外层密码句柄。
+    scope_depth: usize,
     /// 返回类型约束。
     return_type: Type,
     /// 是否已经遇到返回语句。
@@ -173,11 +187,16 @@ impl<'source> TypeChecker<'source> {
             environment: TypeEnvironment::new(),
             external_namespaces: ExternalNamespaces::default(),
             module_functions: BTreeMap::new(),
+            module_member_check: None,
             resource_parameters: Vec::new(),
+            data_storage_checks: Vec::new(),
             diagnostics: Vec::new(),
             nodes: Vec::new(),
+            runtime_numeric_spans: BTreeSet::new(),
             runtime_checks: Vec::new(),
+            official_module: None,
             intrinsic_calls: BTreeMap::new(),
+            length_calls: BTreeSet::new(),
             materialization_plans: Vec::new(),
             selection_plans: Vec::new(),
             broadcast_assignment_plans: Vec::new(),
@@ -202,6 +221,13 @@ impl<'source> TypeChecker<'source> {
             mutating_functions: BTreeSet::new(),
             loop_depth: 0,
         }
+    }
+
+    /// 按官方源码模块身份开启该模块使用的内部原语。
+    #[must_use]
+    pub fn with_official_module(mut self, identity: &str) -> Self {
+        self.official_module = Some(identity.to_owned());
+        self
     }
 
     /// 进入一个与类型环境同步的词法作用域，并保存并发消费状态。
@@ -516,6 +542,7 @@ impl<'source> TypeChecker<'source> {
         let _ = self.check_statement_sequence(&program.statements);
         self.finalize_function_inference();
         self.finalize_resource_parameter_boundaries();
+        self.finalize_data_storage();
         // 表达式节点是在约束收集期间记录的；函数调用或函数体返回值可能在
         // 后续语句才把类型变量绑定到具体标量。对外发布结果前统一应用最终
         // 替换，确保 IR 消费者看到的节点类型与函数签名使用同一份结论。
@@ -527,6 +554,7 @@ impl<'source> TypeChecker<'source> {
             diagnostics: self.diagnostics,
             runtime_checks: self.runtime_checks,
             intrinsic_calls: self.intrinsic_calls,
+            length_calls: self.length_calls,
             environment: self.environment,
             materialization_plans: self.materialization_plans,
             selection_plans: self.selection_plans,
@@ -857,6 +885,13 @@ impl<'source> TypeChecker<'source> {
         functions: BTreeMap<String, BTreeMap<String, FunctionSignature>>,
     ) -> Self {
         self.module_functions = functions;
+        self
+    }
+
+    /// 注入文件模块的导出检查，沿用检查器已解析的导入路径和词法绑定。
+    #[must_use]
+    pub fn with_module_member_check(mut self, check: &'source ModuleMemberCheck<'source>) -> Self {
+        self.module_member_check = Some(check);
         self
     }
 }

@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "D:\project\Xiao\Xiao\docs\DevDocs\assets\20o-b4\entry-20261202-b4c\replay-matrix.py", line 181, in <module>
+    main()
+  File "D:\project\Xiao\Xiao\docs\DevDocs\assets\20o-b4\entry-20261202-b4c\replay-matrix.py", line 170, in main
+    assert success, (label, result)
+           ^^^^^^^
+AssertionError: ('core27-on-27-native-o0', {'type': 'error', 'request_id': 'core27-on-27-native-o0', 'error': {'code': 'X17-XAR-007', 'message_id': 'x11.verify.failed', 'message': '旧原生产物无可验收的并发元数据', 'phase': 'verification', 'next_step': '检查输入路径和产物完整性后重试', 'details': {'path': 'D:\\project\\Xiao\\Xiao\\target\\b4c\\compat-retry\\control-27-o0.exe'}}, 'report': None, 'exit_code': 2})

@@ -1,0 +1,286 @@
+[error] A0-LAYOUT-001 core/rust/crates/xiao-driver/tests/20o_b4_carrier/README.md core/rust/crates/xiao-driver/tests/20o_b4_carrier/README.md
+  README 缺少交接信息：职责或边界
+  修复：补齐目录 README、修复路径或同步 repository.manifest.json。
+[error] A0-SIZE-001 core/rust/crates/xiao-codegen-llvm/src/artifact.rs 2509 行 / 上限 2500
+  单文件共 2509 行，超过上限 2500 行。 最大顶层节点 module tests 起于第 1763 行，占 747 行。
+  module coff_link [第 16-16 行，共 1 行] mod
+  constant ELF_MAGIC [第 23-23 行，共 1 行] const : &[u8
+  constant MACHO_FAT_MAGIC [第 25-25 行，共 1 行] const : u32 = 0xcafebabe
+  constant MACHO_FAT_MAGIC_64 [第 27-27 行，共 1 行] const : u32 = 0xcafebabf
+  constant MACHO_MAGIC_32 [第 29-29 行，共 1 行] const : u32 = 0xfeedface
+  constant MACHO_MAGIC_64 [第 31-31 行，共 1 行] const : u32 = 0xfeedfacf
+  constant MACHO_CIGAM_32 [第 33-33 行，共 1 行] const : u32 = 0xcefaedfe
+  constant MACHO_CIGAM_64 [第 35-35 行，共 1 行] const : u32 = 0xcffaedfe
+  constant PE_SIGNATURE [第 37-37 行，共 1 行] const : &[u8
+  constant RUNTIME_SYMBOL_PREFIX [第 40-40 行，共 1 行] const : &str = "xiao_runtime_"
+  constant DEBUG_START_SYMBOL [第 42-42 行，共 1 行] const : &str = "xiao_native_debug_start"
+  constant DIAGNOSTIC_SYMBOL_PREFIX [第 44-44 行，共 1 行] const : &str = "xiao_runtime_diagnostic_"
+  constant DEBUG_ACTIVATION_SYMBOLS [第 46-51 行，共 6 行] const : &[&str] = &[
+  struct ArtifactInspection [第 55-66 行，共 12 行] pub struct
+    field object_format [第 57-57 行，共 1 行] pub : ObjectFormat
+    field symbols [第 59-59 行，共 1 行] pub : Vec<String>
+    field symbol_order [第 61-61 行，共 1 行] pub : Vec<String>
+    field symbol_table_readable [第 63-63 行，共 1 行] pub : bool
+    field dependencies [第 65-65 行，共 1 行] pub : Vec<String>
+  impl ArtifactInspection [第 68-82 行，共 15 行] impl
+    method has_symbol [第 71-73 行，共 3 行] pub fn(&self, symbol: &str) -> bool
+    method normalized_symbol_order [第 77-81 行，共 5 行] pub fn(&self) -> Vec<String>
+  enum SymbolTableStatus [第 86-91 行，共 6 行] pub enum
+    variant Readable [第 88-88 行，共 1 行] Readable,
+    variant Unavailable [第 90-90 行，共 1 行] Unavailable,
+  enum SymbolTableComparison [第 95-102 行，共 8 行] pub enum
+    variant Identical [第 97-97 行，共 1 行] Identical,
+    variant Different [第 99-99 行，共 1 行] Different,
+    variant Unavailable [第 101-101 行，共 1 行] Unavailable,
+  enum ArtifactAcceptanceMode [第 106-113 行，共 8 行] pub enum
+    variant Release [第 108-108 行，共 1 行] Release,
+    variant Debug [第 110-110 行，共 1 行] Debug,
+    variant Stripped [第 112-112 行，共 1 行] Stripped,
+  struct ArtifactModeReport [第 117-128 行，共 12 行] pub struct
+    field mode [第 119-119 行，共 1 行] pub : ArtifactAcceptanceMode
+    field symbol_table [第 121-121 行，共 1 行] pub : SymbolTableStatus
+    field diagnostic_symbols_present [第 123-123 行，共 1 行] pub : bool
+    field accepted [第 125-125 行，共 1 行] pub : bool
+    field diagnostic [第 127-127 行，共 1 行] pub : Option<String>
+  struct SymbolTableReport [第 132-141 行，共 10 行] pub struct
+    field object_format [第 134-134 行，共 1 行] pub : ObjectFormat
+    field status [第 136-136 行，共 1 行] pub : SymbolTableStatus
+    field original_order [第 138-138 行，共 1 行] pub : Vec<String>
+    field normalized_order [第 140-140 行，共 1 行] pub : Vec<String>
+  function inspect_symbol_table [第 144-159 行，共 16 行] pub fn(
+  function compare_symbol_table_reports [第 166-180 行，共 15 行] pub fn(
+  function verify_artifact_mode [第 186-251 行，共 66 行] pub fn(
+  struct ArtifactRuntimeComposition [第 255-274 行，共 20 行] pub struct
+    field object_format [第 257-257 行，共 1 行] pub : ObjectFormat
+    field declared_components [第 259-259 行，共 1 行] pub : Vec<String>
+    field observed_components [第 261-261 行，共 1 行] pub : Vec<String>
+    field runtime_symbols [第 263-263 行，共 1 行] pub : Vec<String>
+    field unclassified_runtime_symbols [第 265-265 行，共 1 行] pub : Vec<String>
+    field dependencies [第 267-267 行，共 1 行] pub : Vec<String>
+    field diagnostic_symbols [第 269-269 行，共 1 行] pub : Vec<String>
+    field verification [第 271-271 行，共 1 行] pub : ArtifactVerification
+    field coff_link_identity [第 273-273 行，共 1 行] pub : Option<CoffLinkIdentity>
+  enum ArtifactVerification [第 278-283 行，共 6 行] pub enum
+    variant Complete [第 280-280 行，共 1 行] Complete,
+    variant UnverifiedCoffExports [第 282-282 行，共 1 行] UnverifiedCoffExports,
+  impl ArtifactVerification [第 285-294 行，共 10 行] impl
+    method as_str [第 288-293 行，共 6 行] pub const fn(self) -> &'static str
+  function inspect_artifact [第 297-304 行，共 8 行] pub fn(
+  function read_artifact_bytes [第 307-312 行，共 6 行] fn(path: &Path) -> Result<Vec<u8>>
+  function verify_artifact [第 315-328 行，共 14 行] pub fn(
+  function verify_artifact_with_link_evidence [第 331-473 行，共 143 行] pub(crate) fn(
+  function parse_artifact [第 476-487 行，共 12 行] fn(
+  function parse_elf [第 490-735 行，共 246 行] fn(path: &Path, bytes: &[u8], target: &TargetDescription) -> Result<ArtifactInspection>
+  struct ElfSection [第 739-745 行，共 7 行] struct
+    field section_type [第 740-740 行，共 1 行] : u32
+    field offset [第 741-741 行，共 1 行] : u64
+    field size [第 742-742 行，共 1 行] : u64
+    field link [第 743-743 行，共 1 行] : u64
+    field entry_size [第 744-744 行，共 1 行] : u64
+  function parse_macho [第 748-764 行，共 17 行] fn(
+  function macho_fat_slice [第 767-818 行，共 52 行] fn <'a>(
+  function macho_thin_endian [第 821-827 行，共 7 行] fn(path: &Path, bytes: &[u8]) -> Result<Endian>
+  function parse_macho_thin [第 830-951 行，共 122 行] fn(
+  function parse_pe [第 954-1287 行，共 334 行] fn(path: &Path, bytes: &[u8], target: &TargetDescription) -> Result<ArtifactInspection>
+  struct PeSection [第 1291-1295 行，共 5 行] struct
+    field virtual_address [第 1292-1292 行，共 1 行] : u32
+    field raw_offset [第 1293-1293 行，共 1 行] : u32
+    field raw_size [第 1294-1294 行，共 1 行] : u32
+  function rva_to_offset [第 1298-1313 行，共 16 行] fn(rva: u64, sections: &[PeSection], header_size: u64, path: &Path) -> Result<u64>
+  function c_string_at_rva [第 1316-1326 行，共 11 行] fn <'a>(
+  function coff_symbol_name [第 1329-1341 行，共 13 行] fn <'a>(entry: &'a [u8], strings: &'a [u8], path: &Path) -> Result<&'a str>
+  function normalized_components [第 1344-1353 行，共 10 行] fn(components: &[String]) -> Vec<String>
+  function components_for_symbols [第 1356-1362 行，共 7 行] pub(crate) fn(symbols: &[String]) -> Vec<String>
+  function reachable_runtime_components [第 1365-1438 行，共 74 行] pub(crate) fn(text: &str) -> Vec<String>
+  function runtime_link_dependencies [第 1441-1515 行，共 75 行] fn(symbol: &str) -> &'static [&'static str]
+  module link_tests [第 1519-1519 行，共 1 行] mod
+  function add_components_for_symbol [第 1522-1621 行，共 100 行] fn(symbol: &str, components: &mut BTreeSet<String>)
+  function unclassified_runtime_symbols [第 1624-1636 行，共 13 行] fn(symbols: &[String]) -> Vec<String>
+  function is_runtime_dependency [第 1639-1644 行，共 6 行] fn(dependency: &str) -> bool
+  function macho_cpu_type [第 1647-1654 行，共 8 行] fn(target: &TargetDescription) -> Option<u32>
+  function normalize_symbol [第 1657-1663 行，共 7 行] fn(symbol: &str) -> String
+  function artifact_error [第 1666-1671 行，共 6 行] fn(path: &Path, message: String) -> CodegenError
+  function byte_at [第 1674-1681 行，共 8 行] fn(bytes: &[u8], offset: u64, path: &Path, context: &str) -> Result<u8>
+  function checked_range [第 1684-1698 行，共 15 行] fn <'a>(
+  function c_string [第 1701-1714 行，共 14 行] fn <'a>(bytes: &'a [u8], offset: u64, path: &Path, context: &str) -> Result<&'a str>
+  function read_u16 [第 1717-1723 行，共 7 行] fn(bytes: &[u8], offset: u64, endian: Endian, path: &Path, context: &str) -> Result<u16>
+  function read_u32 [第 1726-1732 行，共 7 行] fn(bytes: &[u8], offset: u64, endian: Endian, path: &Path, context: &str) -> Result<u32>
+  function read_u64 [第 1735-1745 行，共 11 行] fn(bytes: &[u8], offset: u64, endian: Endian, path: &Path, context: &str) -> Result<u64>
+  function read_le_u32 [第 1748-1752 行，共 5 行] fn(bytes: &[u8], offset: usize) -> Option<u32>
+  function read_be_u32 [第 1755-1759 行，共 5 行] fn(bytes: &[u8], offset: usize) -> Option<u32>
+  module tests [第 1763-2509 行，共 747 行] mod
+    function normalizes_macho_leading_underscore_without_touching_other_symbols [第 1778-1788 行，共 11 行] fn()
+    function maps_runtime_symbols_to_declared_component_names [第 1792-1802 行，共 11 行] fn()
+    function derives_reachable_runtime_components_from_llvm_control_flow [第 1806-1846 行，共 41 行] fn()
+    function declares_link_dependencies_of_reachable_runtime_symbols [第 1850-1885 行，共 36 行] fn()
+    function keeps_unclassified_runtime_symbols_visible [第 1889-1898 行，共 10 行] fn()
+    function rejects_byte_offset_that_cannot_fit_usize [第 1902-1910 行，共 9 行] fn()
+    function composition_keeps_declared_and_observed_components_separate [第 1914-1930 行，共 17 行] fn()
+    function parses_controlled_elf_symbols [第 1934-1944 行，共 11 行] fn()
+    function skips_elf_file_records_without_hiding_runtime_functions [第 1948-1965 行，共 18 行] fn()
+    function parses_controlled_macho_symbols_and_normalizes_prefix [第 1969-1979 行，共 11 行] fn()
+    function parses_controlled_pe_coff_symbols [第 1983-1993 行，共 11 行] fn()
+    function readable_coff_rejects_unclassified_runtime_symbol [第 1996-2011 行，共 16 行] fn()
+    function bound_coff_map_rejects_unclassified_runtime_symbol [第 2014-2058 行，共 45 行] fn()
+    function static_artifact_with_runtime_symbol_is_rejected [第 2062-2070 行，共 9 行] fn()
+    function static_artifact_with_runtime_dependency_is_rejected [第 2074-2084 行，共 11 行] fn()
+    function dynamic_artifact_reports_runtime_dependency_fact [第 2088-2098 行，共 11 行] fn()
+    function declared_runtime_component_is_observable_for_each_format [第 2102-2127 行，共 26 行] fn()
+    function debug_symbol_is_required_only_for_debug_artifacts [第 2131-2146 行，共 16 行] fn()
+    function verifies_release_debug_and_stripped_modes_independently [第 2150-2185 行，共 36 行] fn()
+    function symbol_table_comparison_never_equates_unavailable_reports [第 2189-2211 行，共 23 行] fn()
+    function pe_symbol_table_status_reflects_actual_coff_table [第 2215-2235 行，共 21 行] fn()
+    function stripped_symbol_tables_are_not_accepted_as_trimming_evidence [第 2239-2264 行，共 26 行] fn()
+    function parses_fat_macho_slice_with_independent_endianness [第 2268-2284 行，共 17 行] fn()
+    function parses_arm64_slice_from_fat_macho [第 2288-2313 行，共 26 行] fn()
+    function verify_fixture [第 2316-2337 行，共 22 行] fn(
+    function verify_fixture_mode [第 2340-2352 行，共 13 行] fn(
+    function inspect_fixture_symbol_table [第 2355-2366 行，共 12 行] fn(
+    function elf_fixture [第 2369-2393 行，共 25 行] fn(symbol: &str) -> Vec<u8>
+    function elf_fixture_with_dependency [第 2396-2429 行，共 34 行] fn(symbol: &str, dependency: &str) -> Vec<u8>
+    function macho_fixture [第 2432-2434 行，共 3 行] fn(symbol: &str) -> Vec<u8>
+    function macho_fixture_with_cpu [第 2437-2453 行，共 17 行] fn(symbol: &str, cpu: u32) -> Vec<u8>
+    function pe_fixture [第 2456-2488 行，共 33 行] fn(symbols: &[&str]) -> Vec<u8>
+    function put_u16 [第 2491-2493 行，共 3 行] fn(bytes: &mut [u8], offset: usize, value: u16)
+    function put_u32 [第 2496-2498 行，共 3 行] fn(bytes: &mut [u8], offset: usize, value: u32)
+    function put_be_u32 [第 2501-2503 行，共 3 行] fn(bytes: &mut [u8], offset: usize, value: u32)
+    function put_u64 [第 2506-2508 行，共 3 行] fn(bytes: &mut [u8], offset: usize, value: u64)
+  修复：拆分文件或记录经过审核且四段完整的硬耦合豁免说明。
+[error] A0-SIZE-001 core/rust/crates/xiao-vm/src/semantics/exec.rs 2505 行 / 上限 2500
+  单文件共 2505 行，超过上限 2500 行。 最大顶层节点 impl Vm 起于第 246 行，占 2014 行。
+  module call_arguments [第 11-11 行，共 1 行] mod
+  module array_intrinsics [第 35-35 行，共 1 行] mod
+  module concurrent [第 38-38 行，共 1 行] mod
+  module data_intrinsics [第 41-41 行，共 1 行] mod
+  module env_intrinsics [第 43-43 行，共 1 行] mod
+  module fs_intrinsics [第 45-45 行，共 1 行] mod
+  module log_intrinsics [第 47-47 行，共 1 行] mod
+  module module_exec [第 50-50 行，共 1 行] mod
+  module numeric_intrinsics [第 53-53 行，共 1 行] mod
+  module set_intrinsics [第 56-56 行，共 1 行] mod
+  module tables [第 59-59 行，共 1 行] mod
+  module time_intrinsics [第 61-61 行，共 1 行] mod
+  enum Fault [第 78-87 行，共 10 行] pub enum
+    variant Error [第 80-80 行，共 1 行] (XiaoError)
+    variant ConcurrencyCancelled [第 82-82 行，共 1 行] (XiaoError)
+    variant Fatal [第 84-84 行，共 1 行] (FatalError)
+    variant Cancelled [第 86-86 行，共 1 行] Cancelled,
+  struct BoundArgument [第 91-96 行，共 6 行] pub struct
+    field keyword [第 93-93 行，共 1 行] pub : Option<String>
+    field value [第 95-95 行，共 1 行] pub : RuntimeValue
+  enum Flow [第 99-115 行，共 17 行] enum
+    variant Next [第 101-101 行，共 1 行] Next,
+    variant Jump [第 103-103 行，共 1 行] (BlockId)
+    variant JumpWithFault [第 105-110 行，共 6 行] JumpWithFault {
+      field target [第 107-107 行，共 1 行] : BlockId
+      field kind [第 109-109 行，共 1 行] : String
+    variant Return [第 112-112 行，共 1 行] (Option<VReg>)
+    variant RetFromSub [第 114-114 行，共 1 行] RetFromSub,
+  enum RouteDecision [第 121-126 行，共 6 行] enum
+    variant Jump [第 123-123 行，共 1 行] (BlockId)
+    variant Flow [第 125-125 行，共 1 行] (Flow)
+  struct PendingFault [第 130-135 行，共 6 行] struct
+    field exit [第 132-132 行，共 1 行] : String
+    field origin [第 134-134 行，共 1 行] : BlockId
+  struct VmMetadata [第 139-146 行，共 8 行] pub(crate) struct
+    field module_name [第 141-141 行，共 1 行] pub(crate) : String
+    field source_name [第 143-143 行，共 1 行] pub(crate) : String
+    field entry_span [第 145-145 行，共 1 行] pub(crate) : Option<xiao_ir::IrSpan>
+  impl VmMetadata [第 148-166 行，共 19 行] impl
+    method new [第 150-160 行，共 11 行] pub(crate) fn(
+    method legacy [第 163-165 行，共 3 行] pub(crate) fn(program: &TacProgram) -> Self
+  struct VmSession [第 173-176 行，共 4 行] pub struct
+    field initialized_modules [第 174-174 行，共 1 行] : BTreeMap<String, ModuleInstance>
+    field tables [第 175-175 行，共 1 行] : std::rc::Rc<tables::TableContext>
+  impl VmSession [第 178-186 行，共 9 行] impl Default for
+    method default [第 180-185 行，共 6 行] fn() -> Self
+  impl VmSession [第 188-200 行，共 13 行] impl
+    method new [第 191-193 行，共 3 行] pub fn() -> Self
+    method is_healthy [第 197-199 行，共 3 行] pub fn(&self) -> bool
+  struct Vm [第 203-237 行，共 35 行] pub struct <'p, C: Carrier, S: VmEventSink>
+    field program [第 204-204 行，共 1 行] : &'p TacProgram
+    field active_program [第 205-205 行，共 1 行] : Option<Rc<TacProgram>>
+    field module_loader [第 206-206 行，共 1 行] : Option<&'p dyn ModuleLoader>
+    field session [第 207-207 行，共 1 行] : VmSession
+    field initializing_modules [第 208-208 行，共 1 行] : BTreeSet<String>
+    field current_module [第 209-209 行，共 1 行] : String
+    field current_exports [第 210-210 行，共 1 行] : Option<BTreeMap<String, RuntimeValue>>
+    field frames [第 211-211 行，共 1 行] : Vec<Frame<C>>
+    field sink [第 212-212 行，共 1 行] : S
+    field metrics [第 213-213 行，共 1 行] : VmMetrics
+    field options [第 214-214 行，共 1 行] : VmOptions
+    field pc_map [第 216-216 行，共 1 行] : Option<PcMap>
+    field pending_base [第 218-218 行，共 1 行] : usize
+    field metadata [第 220-220 行，共 1 行] : VmMetadata
+    field cancellation [第 222-222 行，共 1 行] : Option<CancellationSource>
+    field cancelled_fs_cleanup [第 224-224 行，共 1 行] : Option<XiaoError>
+    field checkpoint_counter [第 226-226 行，共 1 行] : Rc<Cell<u64>>
+    field capabilities [第 228-228 行，共 1 行] : u64
+    field concurrency [第 230-230 行，共 1 行] : Rc<concurrent::ConcurrentContext>
+    field clock [第 231-231 行，共 1 行] : Arc<xiao_runtime::time::TimeContext>
+    field arguments_snapshot [第 232-232 行，共 1 行] : Option<Arc<ArgumentsSnapshot>>
+    field environment_snapshot [第 233-233 行，共 1 行] : Arc<xiao_runtime::environment::EnvironmentSnapshot>
+    field log [第 234-234 行，共 1 行] : Option<Arc<log_intrinsics::RunLog>>
+    field log_capture [第 235-235 行，共 1 行] : Option<log_intrinsics::LogCapture>
+    field next_log_output [第 236-236 行，共 1 行] : Option<Box<dyn xiao_runtime::log::LogOutput + Send>>
+  struct ModuleInstance [第 239-244 行，共 6 行] struct
+    field program [第 240-240 行，共 1 行] : Rc<TacProgram>
+    field source_name [第 241-241 行，共 1 行] : String
+    field exports [第 242-242 行，共 1 行] : BTreeMap<String, RuntimeValue>
+    field instance_tables [第 243-243 行，共 1 行] : BTreeSet<String>
+  impl Vm [第 246-2259 行，共 2014 行] impl<'p, C: Carrier, S: EventSink> Vm<'p, C, S>
+    method new [第 248-257 行，共 10 行] pub fn(program: &'p TacProgram, options: VmOptions, sink: S) -> Self
+    method new_with_metadata [第 260-295 行，共 36 行] pub(crate) fn(
+    method new_with_seed [第 298-302 行，共 5 行] pub fn(program: &'p TacProgram, options: VmOptions, sink: S, seed: u128) -> Self
+    method metrics [第 306-308 行，共 3 行] pub const fn(&self) -> VmMetrics
+    method set_cancellation_source [第 311-313 行，共 3 行] pub(crate) fn(&mut self, cancellation: Option<CancellationSource>)
+    method take_cancelled_fs_cleanup [第 316-318 行，共 3 行] pub(crate) fn(&mut self) -> Option<xiao_diagnostics::ReportRecord>
+    method set_module_loader [第 320-322 行，共 3 行] pub(crate) fn(&mut self, loader: Option<&'p dyn ModuleLoader>)
+    method set_arguments_snapshot [第 325-327 行，共 3 行] pub(crate) fn(&mut self, snapshot: Option<Arc<ArgumentsSnapshot>>)
+    method set_environment_snapshot [第 329-334 行，共 6 行] pub(crate) fn(
+    method session_is_healthy [第 338-340 行，共 3 行] pub(crate) fn(&self) -> bool
+    method cancellation_checkpoint [第 343-357 行，共 15 行] fn(&self) -> Result<(), Fault>
+    method count_instruction [第 360-363 行，共 4 行] fn(&self)
+    method into_sink [第 367-369 行，共 3 行] pub fn(self) -> S
+    method into_parts [第 372-374 行，共 3 行] pub(crate) fn(self) -> (S, VmSession)
+    method run [第 377-379 行，共 3 行] pub fn(&mut self) -> RunResult
+    method run_with_value [第 382-385 行，共 4 行] pub(crate) fn(&mut self) -> (RunResult, Option<RuntimeValue>)
+    method run_with_arguments [第 391-444 行，共 54 行] pub(crate) fn(
+    method execute [第 447-532 行，共 86 行] fn(
+    method note_map_point [第 539-543 行，共 5 行] fn(&mut self, point: MapPoint)
+    method annotate_fault [第 552-608 行，共 57 行] fn(&mut self, fault: Fault, block: BlockId, instruction: usize) -> Fault
+    method run_blocks [第 611-686 行，共 76 行] fn(&mut self, function: &TacFunction) -> Result<Option<RuntimeValue>, Fault>
+    method step [第 689-1208 行，共 520 行] fn(&mut self, function: &TacFunction, instruction: &TacInstr) -> Result<Flow, Fault>
+    method run_subroutine [第 1215-1310 行，共 96 行] fn(
+    method route_fault [第 1316-1324 行，共 9 行] fn(
+    method route_concurrency_cancellation [第 1327-1402 行，共 76 行] fn(
+    method route_fault_scoped [第 1408-1638 行，共 231 行] fn(
+    method truncate_scope [第 1640-1646 行，共 7 行] fn(&mut self, scope: u32)
+    method scopes_until [第 1648-1662 行，共 15 行] fn(&self, target: u32, include_target: bool) -> Vec<u32>
+    method prune_handler_contexts [第 1664-1702 行，共 39 行] fn(&mut self, function: &TacFunction, target: BlockId)
+    method prune_scopes_for_target [第 1709-1723 行，共 15 行] fn(&mut self, function: &TacFunction, target: BlockId)
+    method run_plan [第 1725-1758 行，共 34 行] fn(&mut self, function: &TacFunction, scope: u32, exit: &str)
+    method unwind [第 1766-1795 行，共 30 行] fn(&mut self, fault: &Fault)
+    method run_cancelled_finalies [第 1797-1854 行，共 58 行] fn(&mut self, function: &TacFunction)
+    method collect [第 1856-1862 行，共 7 行] fn(&mut self, registers: &[VReg]) -> Result<Vec<RuntimeValue>, Fault>
+    method collect_entries [第 1864-1873 行，共 10 行] fn(
+    method execute_intrinsic [第 1876-2220 行，共 345 行] fn(
+    method read [第 2223-2228 行，共 6 行] fn(&self, register: VReg) -> Result<RuntimeValue, Fault>
+    method take [第 2231-2239 行，共 9 行] fn(&mut self, register: VReg) -> Result<RuntimeValue, Fault>
+    method take_if_present [第 2242-2244 行，共 3 行] fn(&mut self, register: VReg) -> Option<RuntimeValue>
+    method write [第 2247-2251 行，共 5 行] fn(&mut self, register: VReg, value: RuntimeValue)
+    method write_operand [第 2254-2258 行，共 5 行] fn(&mut self, dst: Option<VReg>, value: RuntimeValue)
+  function intrinsic_value_text [第 2262-2264 行，共 3 行] fn(value: &RuntimeValue) -> Result<String, Fault>
+  function validate_resource_contract [第 2267-2291 行，共 25 行] fn(
+  function resource_argument [第 2294-2301 行，共 8 行] fn(arguments: &[BoundArgument]) -> Result<&RuntimeValue, Fault>
+  function scalar_type_for_value_type [第 2304-2316 行，共 13 行] fn(value_type: xiao_intrinsics::ValueType) -> Option<ScalarType>
+  function exit_for_instruction [第 2319-2328 行，共 10 行] fn(op: &TacOp) -> &'static str
+  function exit_name_for_flow [第 2335-2341 行，共 7 行] fn(flow: &Flow, fallback: &str) -> String
+  function runtime_check_code [第 2344-2365 行，共 22 行] fn(kind: &str) -> Option<&'static str>
+  function runtime_text [第 2368-2377 行，共 10 行] fn(value: &RuntimeValue) -> Result<String, Fault>
+  function attach_fault_span [第 2380-2388 行，共 9 行] fn(fault: Fault, start: usize, end: usize) -> Fault
+  function check_value [第 2391-2452 行，共 62 行] fn(kind: &str, value: &RuntimeValue, expected: Option<&xiao_ir::IrType>) -> bool
+  function check_set_membership [第 2455-2485 行，共 31 行] fn(value: &RuntimeValue, expected: Option<&xiao_ir::IrType>) -> bool
+  function runtime_matches_type [第 2488-2495 行，共 8 行] fn(value: &RuntimeValue, ty: &xiao_ir::IrType) -> bool
+  function integer_value [第 2498-2505 行，共 8 行] fn(value: &RuntimeValue) -> Option<i128>
+  修复：拆分文件或记录经过审核且四段完整的硬耦合豁免说明。

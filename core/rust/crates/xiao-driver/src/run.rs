@@ -5,20 +5,25 @@
 //! 不重新推断类型或生命周期，也不搬运研究基准的入口重排逻辑。
 
 use std::fmt::{self, Display, Formatter};
+use std::sync::Arc;
 use std::time::{Duration, Instant};
 
 use xiao_artifacts::{ArtifactStore, Digest256, ObjectKind};
 use xiao_bytecode::{
     BytecodeOptimizationReport, TacProgram, XiaocMetadata, encode_xiaoc, lower_program,
 };
-use xiao_diagnostics::{Diagnostic, DiagnosticParam, DiagnosticParams, ReportRecord};
-use xiao_intrinsics::{CapabilityMaskError, KNOWN_CAPABILITY_MASK, validate_capability_mask};
+use xiao_diagnostics::{
+    Diagnostic, DiagnosticParam, DiagnosticParams, ReportRecord, XiaoError, XiaoErrorKind,
+};
+use xiao_intrinsics::{CapabilityMaskError, DEFAULT_CAPABILITY_MASK, validate_capability_mask};
 use xiao_optimizer::{OptimizationLevel, PassStatus, ValidationStatus};
 use xiao_package::CacheLayout;
+use xiao_runtime::arguments::ArgumentsSnapshot;
+use xiao_runtime::environment::EnvironmentSnapshot;
 use xiao_vm::{
     CancellationSource, DEFAULT_EVENT_CAPACITY, RunOutcome as VmRunOutcome,
     RunRequest as VmRunRequest, RunResult, VmEvent, VmOptions, VmSession,
-    run_request_with_session as run_vm_request_with_session,
+    run_request_with_environment as run_vm_request_with_environment,
 };
 
 /// 可跨线程共享的 VM 取消令牌。
@@ -26,12 +31,24 @@ pub use xiao_vm::CancellationToken;
 
 use crate::frontend::{FrontendArtifact, FrontendCompiler, FrontendError, FrontendRequest};
 
+#[cfg(not(feature = "b7-evidence"))]
+use std::time::Instant as DeadlineClock;
+#[cfg(feature = "b7-evidence")]
+use xiao_vm::run::b7_evidence::DeadlineClock;
+
+/// B7 证据构建中的根控制矩阵和取熵等待顺序。
+#[cfg(all(test, feature = "b7-evidence"))]
+#[path = "b7_run_control_tests.rs"]
+mod b7_evidence;
+
 /// 当前内部驱动器请求/结果字段的版本。
 pub const DRIVER_VERSION: u32 = 1;
 /// 运行在进入前端或 VM 前观察到取消时的稳定编号。
-pub const DRIVER_CANCELLED_CODE: &str = "X09-DRIVER-001";
+pub const DRIVER_CANCELLED_CODE: &str =
+    xiao_runtime_abi::native_control::Interruption::Cancelled.code();
 /// 运行在驱动器边界观察到超时时的稳定编号。
-pub const DRIVER_TIMEOUT_CODE: &str = "X09-DRIVER-002";
+pub const DRIVER_TIMEOUT_CODE: &str =
+    xiao_runtime_abi::native_control::Interruption::Deadline.code();
 /// 取消/超时控制字段自身无法建立时的稳定编号。
 pub const DRIVER_CONTROL_CODE: &str = "X09-DRIVER-003";
 
@@ -137,6 +154,8 @@ pub struct DriverRequest {
     pub control: RunControl,
     /// 本次执行允许的能力位；默认开启当前已知能力。
     pub capabilities: u64,
+    /// 本次执行接纳的程序名与参数。
+    pub arguments_snapshot: Option<Arc<ArgumentsSnapshot>>,
 }
 
 impl DriverRequest {
@@ -151,7 +170,8 @@ impl DriverRequest {
             source_name: None,
             event_capacity: DEFAULT_EVENT_CAPACITY,
             control: RunControl::default(),
-            capabilities: KNOWN_CAPABILITY_MASK,
+            capabilities: DEFAULT_CAPABILITY_MASK,
+            arguments_snapshot: None,
         }
     }
 
@@ -202,6 +222,13 @@ impl DriverRequest {
         validate_capability_mask(capabilities)?;
         self.capabilities = capabilities;
         Ok(self)
+    }
+
+    /// 安装本次执行的已验证参数快照。
+    #[must_use]
+    pub fn with_arguments_snapshot(mut self, snapshot: ArgumentsSnapshot) -> Self {
+        self.arguments_snapshot = Some(Arc::new(snapshot));
+        self
     }
 
     /// 设置取消信号。
@@ -289,15 +316,24 @@ impl DriverError {
         &self.message
     }
 
-    /// 返回 VM 产生的统一报告（控制边界错误没有 VM 报告）。
+    /// 返回 VM 报告或包含附带清理原因的控制报告。
     #[must_use]
     pub fn report(&self) -> Option<&ReportRecord> {
         self.report.as_ref()
     }
 
     /// 从 B0-B 的结构化运行报告识别执行前拒绝。
-    fn from_vm_outcome(outcome: &VmRunOutcome) -> Option<Self> {
+    pub(crate) fn from_vm_outcome(outcome: &VmRunOutcome) -> Option<Self> {
         let report = outcome.report.as_ref()?;
+        if report.code == "CRYPTO_UNSUPPORTED_PLATFORM" && outcome.events.is_empty() {
+            return Some(Self {
+                phase: DriverPhase::Verification,
+                code: report.code.clone(),
+                path: None,
+                message: report.message.clone(),
+                report: Some(report.clone()),
+            });
+        }
         let (phase, code_key, path_key, message_key) =
             if report.params.contains_key("verification_code") {
                 (
@@ -338,6 +374,20 @@ impl DriverError {
             message: message.to_owned(),
             report: None,
         }
+    }
+
+    /// 保留根控制错误身份并附带 VM 的清理原因。
+    fn with_cancelled_cleanup(mut self, cleanup: ReportRecord) -> Self {
+        let mut report = XiaoError::new(
+            XiaoErrorKind::Other,
+            &self.code,
+            "x11.driver.rejected",
+            &self.message,
+        )
+        .report();
+        report.suppressed.push(cleanup);
+        self.report = Some(report);
+        self
     }
 }
 
@@ -602,6 +652,16 @@ impl FrontendVmDriver {
     /// 编译并执行一次内部运行请求。
     #[must_use]
     pub fn run(&mut self, request: &DriverRequest) -> DriverOutcome {
+        self.run_with_environment(request, EnvironmentSnapshot::default())
+    }
+
+    /// 编译并使用一次执行独占的环境快照运行。
+    #[must_use]
+    pub fn run_with_environment(
+        &mut self,
+        request: &DriverRequest,
+        environment: EnvironmentSnapshot,
+    ) -> DriverOutcome {
         let control = match ControlWindow::start(&request.control) {
             Ok(control) => control,
             Err(error) => {
@@ -621,7 +681,7 @@ impl FrontendVmDriver {
             self.reset_session();
             return DriverOutcome::Rejected(error);
         }
-        self.run_artifact_with_control(&artifact, request, &control)
+        self.run_artifact_with_control(&artifact, request, &control, environment)
     }
 
     /// 执行一份已经由前端产出的 IR，不重新解析或重新推断语义。
@@ -642,7 +702,7 @@ impl FrontendVmDriver {
             self.reset_session();
             return DriverOutcome::Rejected(error);
         }
-        self.run_artifact_with_control(artifact, request, &control)
+        self.run_artifact_with_control(artifact, request, &control, EnvironmentSnapshot::default())
     }
 
     /// 在同一控制窗口内降低并执行产物。
@@ -651,6 +711,7 @@ impl FrontendVmDriver {
         artifact: &FrontendArtifact,
         request: &DriverRequest,
         control: &ControlWindow,
+        environment: EnvironmentSnapshot,
     ) -> DriverOutcome {
         let ir = artifact.ir();
         let program = lower_program(ir);
@@ -664,6 +725,7 @@ impl FrontendVmDriver {
             program,
             request,
             control,
+            environment,
         )
     }
 
@@ -675,6 +737,7 @@ impl FrontendVmDriver {
         program: TacProgram,
         request: &DriverRequest,
         control: &ControlWindow,
+        environment: EnvironmentSnapshot,
     ) -> DriverOutcome {
         if let Some(error) = control.check() {
             self.reset_session();
@@ -718,6 +781,7 @@ impl FrontendVmDriver {
             return DriverOutcome::Rejected(error);
         }
         let cache = cache_xiaoc(
+            ir,
             &program,
             request,
             optimization_fingerprint,
@@ -742,23 +806,33 @@ impl FrontendVmDriver {
                 });
             }
         };
-        let vm_request = if let Some(source) = control.cancellation_source() {
+        let mut vm_request = if let Some(source) = control.cancellation_source() {
             vm_request.with_cancellation(source)
         } else {
             vm_request
         };
+        vm_request
+            .arguments_snapshot
+            .clone_from(&request.arguments_snapshot);
         let module_loader = crate::module_loader::DriverModuleLoader::new(
             request.frontend.context.project_root.as_deref(),
             request.frontend.context.package_registry.as_ref(),
         );
         let vm_request = vm_request.with_module_loader(&module_loader);
         let session = std::mem::take(&mut self.session);
-        let (outcome, session) = run_vm_request_with_session(&vm_request, session);
+        let (outcome, session) = run_vm_request_with_environment(&vm_request, session, environment);
         self.session = session;
+        #[cfg(all(test, feature = "b7-evidence"))]
+        b7_evidence::observe_vm(&outcome);
         // 方案 A 仍需在 VM 返回边界采样；VM 已经结束后发现控制信号时，控制结果
         // 优先于已完成的 VM 结果，避免把超时/取消伪装成成功。
         if let Some(error) = control.check() {
             self.reset_session();
+            if matches!(outcome.result, RunResult::Cancelled)
+                && let Some(cleanup) = outcome.report
+            {
+                return DriverOutcome::Rejected(error.with_cancelled_cleanup(cleanup));
+            }
             return DriverOutcome::Rejected(error);
         }
         if let Some(error) = DriverError::from_vm_outcome(&outcome) {
@@ -775,6 +849,7 @@ impl FrontendVmDriver {
 
 /// 将完整源码模块物化到全局内容寻址缓存；无项目根时保持会话隔离。
 fn cache_xiaoc(
+    ir: &xiao_ir::IrProgram,
     program: &TacProgram,
     request: &DriverRequest,
     optimization_fingerprint: Option<String>,
@@ -795,6 +870,7 @@ fn cache_xiaoc(
     let mut metadata = XiaocMetadata::new(request.resolved_module_name()).with_source_digest(
         Digest256::of_bytes(request.frontend.source.text().as_bytes()).as_hex(),
     );
+    metadata.dependencies = crate::data_dependencies::from_program(ir, program);
     if let Some(fingerprint) = optimization_fingerprint {
         metadata = metadata.with_optimization_fingerprint(fingerprint);
     }
@@ -886,16 +962,16 @@ pub fn run_request(request: &DriverRequest) -> DriverOutcome {
 }
 
 /// 驱动器一次调用的控制窗口。
-struct ControlWindow {
+pub(crate) struct ControlWindow {
     cancellation: Option<CancellationToken>,
-    deadline: Option<Instant>,
+    pub(crate) deadline: Option<Instant>,
 }
 
 impl ControlWindow {
     /// 从运行控制字段建立一次调用的截止时间窗口。
-    fn start(control: &RunControl) -> Result<Self, Box<DriverError>> {
+    pub(crate) fn start(control: &RunControl) -> Result<Self, Box<DriverError>> {
         let deadline = match control.timeout {
-            Some(timeout) => Some(Instant::now().checked_add(timeout).ok_or_else(|| {
+            Some(timeout) => Some(DeadlineClock::now().checked_add(timeout).ok_or_else(|| {
                 Box::new(DriverError::control(
                     DRIVER_CONTROL_CODE,
                     "超时期限超出宿主时钟可表示范围",
@@ -910,7 +986,7 @@ impl ControlWindow {
     }
 
     /// 在当前驱动器阶段边界采样取消和超时状态。
-    fn check(&self) -> Option<DriverError> {
+    pub(crate) fn check(&self) -> Option<DriverError> {
         if self
             .cancellation
             .as_ref()
@@ -923,7 +999,7 @@ impl ControlWindow {
         }
         if self
             .deadline
-            .is_some_and(|deadline| Instant::now() >= deadline)
+            .is_some_and(|deadline| DeadlineClock::now() >= deadline)
         {
             return Some(DriverError::control(
                 DRIVER_TIMEOUT_CODE,
@@ -1130,6 +1206,7 @@ print(lock_read(guard))
             program,
             &request,
             &control,
+            EnvironmentSnapshot::default(),
         );
         let DriverOutcome::Rejected(error) = outcome else {
             panic!("损坏 TAC 必须被拒绝");
@@ -1158,6 +1235,7 @@ print(lock_read(guard))
             program,
             &request,
             &control,
+            EnvironmentSnapshot::default(),
         );
         let DriverOutcome::Rejected(error) = outcome else {
             panic!("结构损坏 TAC 必须被拒绝");
@@ -1182,5 +1260,26 @@ print(lock_read(guard))
         let timed_out = run(&request("value = 1\n").with_timeout(Duration::ZERO));
         assert_eq!(timed_out.code(), Some(DRIVER_TIMEOUT_CODE));
         assert!(matches!(timed_out, DriverOutcome::Rejected(_)));
+    }
+
+    #[test]
+    /// 驱动取消和超时均保留清理错误的结构化原因。
+    fn fs_cleanup_report_is_suppressed_under_the_driver_control_identity() {
+        let cleanup = XiaoError::new(
+            XiaoErrorKind::Resource,
+            "FS_IO_FAILED",
+            "runtime.fs_io_failed",
+            "清理暂存文件失败",
+        )
+        .with_param("os_error", DiagnosticParam::Integer(13))
+        .report();
+        for code in [DRIVER_CANCELLED_CODE, DRIVER_TIMEOUT_CODE] {
+            let error =
+                DriverError::control(code, "运行中断").with_cancelled_cleanup(cleanup.clone());
+            let report = error.report().unwrap();
+            assert_eq!(error.phase(), DriverPhase::Control);
+            assert_eq!(report.code, code);
+            assert_eq!(report.suppressed, vec![cleanup.clone()]);
+        }
     }
 }

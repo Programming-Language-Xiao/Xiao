@@ -1,0 +1,1 @@
+wsl.exe -d Ubuntu-26.04 -u xiaoczx -- /home/xiaoczx/.cargo/bin/cargo +1.96.0 test --locked --manifest-path /mnt/d/project/Xiao/Xiao/core/rust/Cargo.toml --target-dir /home/xiaoczx/.cache/xiao-b5b-target -p xiao-runtime --lib numeric_values::random::tests::frozen_random_vectors_and_manifest -- --exact --nocapture

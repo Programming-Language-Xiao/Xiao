@@ -1,0 +1,255 @@
+{
+  "schema_version": 1,
+  "batch": "B7-SEC",
+  "date": "2026-12-04",
+  "reviewer": {
+    "role": "Xiao 独立安全复审会话",
+    "participated_in_implementation": false,
+    "third_party_certification": false
+  },
+  "identity": {
+    "commit": "05cc16c004c851e915f614ced385f37ce214ff60",
+    "tree": "ad8c7d47913cf7061f5a3508056f4362421b5368",
+    "worktree_head": "40dd31558cec3f4b8e33f0e65c4a56bb61e261c3",
+    "head_diff_requires_review_for_later_candidate": true,
+    "target": "x86_64-pc-windows-msvc",
+    "rustc": "1.96.0 (ac68faa20)",
+    "rustc_llvm": "22.1.2",
+    "ci_run_job_attempt": null,
+    "freeze_json_sha256": "71c234c27dfe2fab356c4d63cbea85cb1e693d05f1f41e15a831e4ee66b4d276",
+    "freeze_markdown_sha256": "39bc8cbea1d6add72fc44c62686af37ec3898c253241db43214cac9f1862faee",
+    "locks_sha256": {
+      "core/rust/Cargo.lock": "bcd99652cad35fd81f02fcab219e4f5268155306a7041421a1d2a5bb0279f625",
+      "tests/benchmarks/Cargo.lock": "3dae0024138d33444017d08c42ce40380c66f064e0cc6321ae28206b91346d6c"
+    },
+    "runtime_staticlib_sha256": "2510488b5dcddeb0a433301b21a469722b700466f75fa15059bf356d543eedc1",
+    "core_exe_sha256": "39a622b3cc199d7b014921fedbf5639e156b0a3421724afd815bf5d785d5da43",
+    "manifest": "identity-05cc16c0.json",
+    "files_key": "files",
+    "toolchain_key": "tools",
+    "products_key": "products",
+    "evidence_key": "evidence"
+  },
+  "scope": {
+    "modules": ["hash", "hmac", "csprng", "aead", "tls"],
+    "implementation_receipts": ["B7-1", "B7-2", "B7-3", "B7-4", "B7-5", "B7-6A", "B7-6B"],
+    "runtime_abi": "1.24",
+    "native_codegen": 32,
+    "archive_index": "1.1",
+    "read_only_product_tree": true
+  },
+  "checks": {
+    "validation_capabilities": {
+      "status": "pass_in_reviewed_scope",
+      "evidence": ["logs/probe-c-abi.stdout.log", "logs/exact-release-capability_precedes_checkpoint.stdout.log"]
+    },
+    "lifecycle": {
+      "status": "finding",
+      "findings": ["B7-SEC-002"],
+      "evidence": ["logs/exact-release-request_owner_and_generation.stdout.log", "logs/probe-c-abi.stdout.log", "logs/probe-kernel.stdout.log"]
+    },
+    "hmac_fixed_length_comparison": {
+      "status": "pass_in_reviewed_scope",
+      "evidence": ["logs/exact-release-hmac.stdout.log", "logs/hmac-call-site-disassembly.log", "logs/hmac-comparison-disassembly.log"]
+    },
+    "csprng": {
+      "status": "windows_dynamic_other_targets_static",
+      "evidence": ["logs/exact-release-csprng.stdout.log", "logs/probe-c-abi.stdout.log", "logs/supply.json"]
+    },
+    "aead_nonce_and_authentication": {
+      "status": "pass_in_reviewed_scope",
+      "evidence": ["logs/exact-release-aead.stdout.log", "logs/probe-kernel.stdout.log"]
+    },
+    "tls_authentication_and_resource_bounds": {
+      "status": "partial_with_finding",
+      "findings": ["B7-SEC-001"],
+      "evidence": ["logs/exact-release-tls.stdout.log", "logs/probe-kernel.stdout.log", "logs/probe-kernel-merged.stdout.log", "logs/exact-release-abi_tls_queue_and_deadline.stdout.log", "logs/tree-core-rustls-inverse.stdout.log"]
+    },
+    "c_abi_atomicity_and_status": {
+      "status": "pass_in_reviewed_scope",
+      "abi_statuses_observed": [0, 1, 2, 3, 6, 8],
+      "evidence": ["logs/dynamic.json", "logs/exact-release-abi_output_allocation_can_retry.stdout.log"]
+    },
+    "carrier": {
+      "status": "pass_in_reviewed_scope",
+      "portable_matrix_cells": 28,
+      "native_verify_matrix_cells": 4,
+      "evidence": ["logs/carrier-matrix.json", "logs/carrier-matrix-raw.zip", "logs/native-compatibility.json", "logs/exact-release-native_product_preflight_and_metadata.stdout.log"]
+    },
+    "supply_chain": {
+      "status": "scanned_with_feature_finding",
+      "rustsec_commit": "7a3b44c6877a878e00632e8177af5636e07403ee",
+      "advisories": {"workspace": 0, "benchmarks": 0},
+      "registry_packages_distinct": 80,
+      "yanked": 0,
+      "mozilla_roots_source_sha256": "450571c348b121e61b516aaaaf3f3754354faabaf67f24b6bb3f18ca007b360b",
+      "findings": ["B7-SEC-001"],
+      "evidence": ["logs/supply.json", "logs/rustsec-final-workspace.stdout.log", "logs/rustsec-final-benchmarks.stdout.log"]
+    },
+    "exact_replays": {
+      "passed": 41,
+      "failed": 0,
+      "ignored": 0,
+      "windows_native_tutorial_images": 20,
+      "evidence": ["logs/replay.json"]
+    }
+  },
+  "findings": [
+    {
+      "id": "B7-SEC-001",
+      "severity": "medium",
+      "title": "完整核心合并 TLS 1.2 和证书诊断特性",
+      "status": "ACCEPTED",
+      "status_at_b7_sec": "open",
+      "locations": [
+        {"path": "core/rust/crates/xiao-package/Cargo.toml", "line": 27},
+        {"path": "core/rust/crates/xiao-runtime/src/tls/config.rs", "line": 143},
+        {"registry_path": "rustls-0.23.48/src/client/tls13.rs", "line": 1178}
+      ],
+      "conditions": "整核、工作区或基准的普通构建与 ureq 合并特性。证书追踪需宿主装有允许该条目的 trace 记录器。",
+      "impact": "TLS 1.2 编译面超出冻结配置。对应宿主记录器条件下，依赖可输出对端证书链。探针计数并丢弃格式参数。B7 客户端在复跑中拒绝仅 TLS 1.2 的对端。",
+      "verification": {
+        "method": "静态特性、上游追踪点、整核相同依赖的日志计数探针及负协商复跑",
+        "command": "cargo +1.96.0 tree --frozen --manifest-path core/rust/Cargo.toml -p xiao-driver --target x86_64-pc-windows-msvc -e features,no-dev -i rustls",
+        "probe_command": "python -B probes/dynamic.py <已重建的快照目录>",
+        "evidence": ["logs/tree-core-rustls-inverse.stdout.log", "logs/probe-kernel-merged.stdout.log"]
+      },
+      "proposed_owner": "xiaoCZX",
+      "owner_acknowledged": false,
+      "recommendation": "约束 B7 发布构建的特性及诊断，复验证书脱敏和旧协议拒绝。",
+      "suggested_signoff_deadline": "B7-7 申请转 verified 前",
+      "written_acceptance": {
+        "date": "2026-12-05",
+        "accepted_by": ["星崽（产品负责人）", "调度中枢"],
+        "source": "B7-REVIEW-DELTA 批次书面指令",
+        "commit": "8ca9d1959d89d111e6a3ca9767483a819bf65fa9",
+        "scope": "当前候选的 B7 客户端及整核产品默认入口。动态证据来自 Windows x64 MSVC。",
+        "facts": [
+          "B7 客户端只协商 TLS 1.3。冻结用例和原整核特性探针实测拒绝仅支持 TLS 1.2 的对端。",
+          "整核 rustls 的 tls12 和 logging 特性由 xiao-package 的 ureq 依赖合并启用。",
+          "当前产品入口不初始化 Rust 全局 logger。"
+        ],
+        "residual_risk": "整核仍编入 TLS 1.2 路径。宿主安装允许该追踪条目的 trace logger 时，rustls 可在证书验证前记录对端证书链。",
+        "reverify_on": [
+          "ureq 或日志策略变化",
+          "产品引入 logger",
+          "上游发布 rustls 安全公告"
+        ],
+        "evidence": [
+          "logs/delta/tls-features.json",
+          "logs/delta/exact-replay.json",
+          "logs/probe-kernel-merged.stdout.log"
+        ]
+      }
+    },
+    {
+      "id": "B7-SEC-002",
+      "severity": "medium",
+      "title": "hash 和 HMAC 的 Runtime 自有消息暂存未主动擦除",
+      "status": "CLOSED",
+      "status_at_b7_sec": "open",
+      "locations": [
+        {"path": "core/rust/crates/xiao-runtime/src/hash/mod.rs", "line": 69},
+        {"path": "core/rust/crates/xiao-runtime/src/hmac/mod.rs", "line": 28},
+        {"path": "core/rust/crates/xiao-runtime/src/hmac/mod.rs", "line": 70},
+        {"path": "core/rust/crates/xiao-runtime/src/hmac/mod.rs", "line": 130}
+      ],
+      "conditions": "消息数据由 Runtime 复制到普通 Vec。成功、复制期间中断或后端失败会释放该缓冲。",
+      "impact": "可能包含明文的自有暂存缺少冻结要求的擦除动作。四个入口释放前的合成字节计数在成功时为 8179、在部分复制中断时为 1024。密钥输入通过借用传入后端。",
+      "verification": {
+        "method": "跟踪暂存分配、复制和析构，独立夹具在归还分配前计数",
+        "command": "rg -n 'copy_bytes|reserve|zeroize|Zeroizing' core/rust/crates/xiao-runtime/src/hash/mod.rs core/rust/crates/xiao-runtime/src/hmac/mod.rs",
+        "probe_command": "python -B probes/dynamic.py <已重建的快照目录>",
+        "evidence": ["logs/probe-kernel.stdout.log", "logs/exact-release-hash.stdout.log", "logs/exact-release-hmac.stdout.log"]
+      },
+      "proposed_owner": "xiaoCZX",
+      "owner_acknowledged": false,
+      "recommendation": "将消息暂存接入擦除生命周期并复验成功、复制中断和后端失败。",
+      "suggested_signoff_deadline": "B7-7 申请转 verified 前",
+      "written_acceptance": null
+    }
+  ],
+  "uncovered": [
+    "Linux GNU x64 和 macOS ARM64 的产品 VM、原生 O0/O3、系统熵实调及生成物",
+    "Linux fork 真实执行及三平台性能、多请求和证书压力、128 MiB 总预算实测",
+    "真实 Mozilla 证书链正例、OpenSSL 4.0.4 互操作、RFC 8448 固定交互回放",
+    "有界 TLS 记录和证书模糊测试及候选发布 CI 身份",
+    "微架构侧信道、物理攻击、宿主或内核失陷、同权限内存窃取、异常终止及透明回滚"
+  ],
+  "residual_risks": ["根 CA 误签", "无实时证书撤销", "上层协议负责跨连接和 AEAD 业务重放", "依赖内部副本与平台残留"],
+  "conclusion": {
+    "review_status": "completed_with_findings_and_coverage_gaps",
+    "release_recommendation": "hold",
+    "registry_upgrade_recommendation": "hold",
+    "finding_counts": {"critical": 0, "high": 0, "medium": 2, "low": 0},
+    "blocking_conditions": ["B7-SEC-001 和 B7-SEC-002 待处理或具名书面接受", "冻结必测项或发布 CI 身份缺失", "实际发布候选若改变须重新绑定并复审差异"],
+    "release_owner": null,
+    "signoff_owner_assignment": "调度中枢登记具名发布责任人并确认整改责任人",
+    "compliance_claims": []
+  },
+  "delta_review": {
+    "batch": "B7-REVIEW-DELTA",
+    "from": "05cc16c004c851e915f614ced385f37ce214ff60",
+    "to": "8ca9d1959d89d111e6a3ca9767483a819bf65fa9",
+    "date": "2026-12-05",
+    "reviewer": {
+      "name": "小雪（Codex）",
+      "role": "Xiao 核心独立复审 Agent",
+      "participated_in_implementation": false,
+      "participated_in_fix": false
+    },
+    "identity": "identity.json",
+    "commits": [
+      {
+        "commit": "ff004b07c1ebd46b5b6f0d8f46d453c78cf88e7f",
+        "assessment": "只在携带 Runtime 静态库的 COFF 链接分支追加 bcrypt.lib 和 advapi32.lib。能力判定、导出选择及密码调用路径均无差异。"
+      },
+      {
+        "commit": "40dd31558cec3f4b8e33f0e65c4a56bb61e261c3",
+        "assessment": "只为五份教程页和一份兼容夹具声明 text eol=lf。"
+      },
+      {
+        "commit": "8ca9d1959d89d111e6a3ca9767483a819bf65fa9",
+        "assessment": "将自有消息暂存接入 AEAD 提取的擦除封装，调整测试观测并补充回执。密码算法、签名、依赖锁及冻结件均无差异。"
+      }
+    ],
+    "sec_002_verification": {
+      "status": "CLOSED",
+      "entries": ["hash.digest", "hash.hex_digest", "hmac.sign", "hmac.verify"],
+      "paths": {
+        "success": "四入口完成交付时均在释放前擦除全部已写入消息字节。",
+        "allocation_failure": "消息申请失败时无缓冲。第二块申请失败时，已由 SensitiveBytes 持有的空暂存被回收。两处都返回既有分配错误。",
+        "backend_exception": "四入口均在既有异常边界将可展开的异常映射为 CRYPTO_INTERNAL。已复制的完整消息在退出时擦除。",
+        "copy_interruption": "受控中断保留原错误通道。复跑覆盖已复制 1024、2048 字节的擦除以及复制完成后的完整擦除。"
+      },
+      "aead_semantics": "密钥、帧和 AD 的长度及切片范围一致，复制继续使用原检查点。验证优先级、分配与结果预留、nonce 与用量提交点、认证错误及原子交付均保持原顺序。待交付整数槽仍走 PendingOutput。",
+      "exact_replays": {"profiles": ["dev", "release"], "passed": 12, "failed": 0, "ignored": 0},
+      "independent_probe": {
+        "source": "probes/delta/hash_copy_cancel.rs",
+        "evidence": "logs/delta/hash-copy-cancel.json",
+        "entry": "hash.digest",
+        "path": "复制首批后中断",
+        "zeroized_prefix_bytes_before_deallocation": 1024,
+        "unwritten_tail_bytes": 2049,
+        "exit": 0
+      },
+      "evidence": ["logs/delta/exact-replay.json", "../entry-20261204-b7-fix-sec/README.md"]
+    },
+    "conclusion": {
+      "new_critical_findings": 0,
+      "new_high_findings": 0,
+      "assessment": "三次差异复审未发现新增严重或高危。SEC-001 中危残余风险已书面接受，SEC-002 经复验关闭。",
+      "b7_7_evidence_collection": "proceed",
+      "b7_closeout": "hold",
+      "release": "hold",
+      "registry_upgrade": "hold"
+    },
+    "uncovered": [
+      "Linux GNU x64 和 macOS ARM64 的产品 VM、原生 O0/O3、真实系统熵和生成物检查。Linux fork 实跑及三平台载体、根取消与期限竞争证据。",
+      "三平台性能和压力、128 MiB 多请求总预算、证书最坏工况及不可抢占段实测。",
+      "真实 Mozilla 链正例、OpenSSL 4.0.4 互操作、RFC 8448 固定交互回放、字节边界与 nonce 状态机及 TLS 记录和证书的有界模糊测试。",
+      "三平台实际候选及 CI run/job/attempt 的绑定、教程和工程门禁、本候选生成物的 HMAC 比较复核、最终双锁依赖公告复扫。",
+      "B7-0 要求的具名发布责任人登记和签收，以及 SEC-001 整改责任人认领、补救计划和期限。"
+    ]
+  }
+}

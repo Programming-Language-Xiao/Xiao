@@ -266,7 +266,15 @@ pub(super) fn protocol_value(value: &RuntimeValue) -> ProtocolValue {
         | RuntimeValue::DictColumn(_)
         | RuntimeValue::Set(_)
         | RuntimeValue::Error(_)
-        | RuntimeValue::Concurrency(_) => format!("<{kind}>"),
+        | RuntimeValue::Concurrency(_)
+        | RuntimeValue::JsonValue(_)
+        | RuntimeValue::Decimal(_)
+        | RuntimeValue::Fraction(_)
+        | RuntimeValue::RandomState(_)
+        | RuntimeValue::RegexProgram(_)
+        | RuntimeValue::Secret(_)
+        | RuntimeValue::AeadKey(_)
+        | RuntimeValue::TlsSession(_) => format!("<{kind}>"),
     };
     ProtocolValue { kind, value: text }
 }

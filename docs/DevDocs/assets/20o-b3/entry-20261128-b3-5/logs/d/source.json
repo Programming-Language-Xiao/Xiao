@@ -1,0 +1,99 @@
+{
+  "head": "be51d819600e97367b7e675a69b619dda54fa848",
+  "tree": "9d5eb182067315882cdf0bf0efcf98f6bbe1b35b",
+  "base_checked_clean_at_entry": true,
+  "state": "uncommitted-tests-and-fixtures-overlay",
+  "product": {
+    "generator": 28,
+    "index": "1.1",
+    "abi": "1.20",
+    "stdlib_interface": 1
+  },
+  "locked_inputs": {
+    "core/rust/Cargo.lock": {
+      "windows_sha256": "bf213bd5be054be6d0da544d0c7417bab3844581528c024bb521459a07fcac90",
+      "wsl_final_sha256": "bf213bd5be054be6d0da544d0c7417bab3844581528c024bb521459a07fcac90",
+      "wsl_attempt_2_raw_sha256": "3d11b4179d08bf79d02de3d92bab75b33f421c1d3dac003778a7ef0b73265425"
+    },
+    "tests/benchmarks/Cargo.lock": {
+      "windows_sha256": "c6268bd7fbb54912f57de27c358670a05ba1cf647c0953633a4efe6ce0837119",
+      "wsl_final_sha256": "c6268bd7fbb54912f57de27c358670a05ba1cf647c0953633a4efe6ce0837119",
+      "wsl_attempt_2_raw_sha256": "8246f48ba10cd27f295a9f04b17359723887f3e72971001844e54adf8e210836"
+    }
+  },
+  "frozen_table_commit": "5c8094ea3be277ceb0d34d106bc58e2b65651250",
+  "overlay": {
+    ".github/workflows/maintenance-regression.yml": {
+      "file": "maintenance-regression.yml",
+      "bytes": 32032,
+      "sha256": "12af73126aa421929adb19b658593252b019188d3742fbaeae70b387f7d3e34d"
+    },
+    "core/rust/crates/xiao-driver/tests/20o_b3_log_vm.rs": {
+      "file": "20o_b3_log_vm.rs",
+      "bytes": 10810,
+      "sha256": "b587db78244fd68388e07aeb4151da98e90a9023d3f7649c01bdb0e3a079ebe7"
+    },
+    "core/rust/crates/xiao-driver/tests/20o_b3_log_native.rs": {
+      "file": "20o_b3_log_native.rs",
+      "bytes": 11451,
+      "sha256": "250b6e2610587a79d74d68560045fa62a70c31bc7b158678b5d3337efa05b25d"
+    },
+    "core/rust/crates/xiao-driver/tests/20o_b3_log_tutorial.rs": {
+      "file": "20o_b3_log_tutorial.rs",
+      "bytes": 5761,
+      "sha256": "5118781185f316eba5a434be40dd406ece4e41f632323829bca278946778ebdb"
+    },
+    "core/rust/crates/xiao-driver/tests/support/b3_log_native.rs": {
+      "file": "b3_log_native.rs",
+      "bytes": 7408,
+      "sha256": "7a8324e6a62294d0493f594f07c6364cd71313efe9a0c959f135aac62a67cba1"
+    },
+    "tools/gates/b3-log-tutorial.py": {
+      "file": "b3-log-tutorial.py",
+      "bytes": 4278,
+      "sha256": "ee4a75f0df49ee52115c032e291a3e422e54b85de02cdcfb3664c5ea92e4ba9d"
+    },
+    "tests/fixtures/docs/log/.gitattributes": {
+      "file": ".gitattributes",
+      "bytes": 86,
+      "sha256": "8660378f526a90c522bcb71bee2987492edaf20212688937153be86cee4b5b12"
+    },
+    "tests/fixtures/docs/log/README.md": {
+      "file": "README.md",
+      "bytes": 388,
+      "sha256": "ac31b1ee1fa3256cc38f928ccf5c230f297cccc9aae764f7dcb37804f1b7600f"
+    },
+    "tests/fixtures/docs/log/tutorial.xiao": {
+      "file": "tutorial.xiao",
+      "bytes": 264,
+      "sha256": "d7ec578f5f0177355a04f054831a5d1aac1b7ab0c24757e05f494992eedf5a8b"
+    },
+    "tests/fixtures/docs/log/tutorial.input.json": {
+      "file": "tutorial.input.json",
+      "bytes": 41,
+      "sha256": "30cf24e7a51b3e75a7ccda7f6448818dcbd4acb0b84e939e9e7083eeb019f129"
+    },
+    "tests/fixtures/docs/log/tutorial.stdout": {
+      "file": "tutorial.stdout",
+      "bytes": 103,
+      "sha256": "267d7726181b9bd4d38d57e4edd26f853ba09ed8aa400db46b589b3c73c27146"
+    }
+  },
+  "source_archive_lf": {
+    "file": "baseline-lf.tar",
+    "bytes": 14899200,
+    "sha256": "4b063d6e736c9e801a84204421453d13cb21c0034c19f157244e1ab6af5774ad"
+  },
+  "source_archive_crlf": {
+    "file": "baseline.tar",
+    "bytes": 15155200,
+    "sha256": "543ed29f6c1a93739640bc133f140da396bc298727b6226f574bf14752ed53fe"
+  },
+  "registry_tests_registered_after_platform_runs": {
+    "file": "module-registry.json",
+    "bytes": 82610,
+    "sha256": "f909cced355e6a21a03a99b1ecd54c070402859b09df3bcb7c1a9f0ab30f791c"
+  },
+  "unchanged_base_files_rechecked": 958,
+  "windows_staged_diff_empty": true
+}

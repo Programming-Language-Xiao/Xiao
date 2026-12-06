@@ -1,0 +1,54 @@
+--- a/core/rust/crates/xiao-driver/tests/20o_b3_carrier.rs
++++ b/core/rust/crates/xiao-driver/tests/20o_b3_carrier.rs
+@@ -218,0 +219,18 @@
++    );
++}
++
++/// 源码 VM 在前置输出前检查可静态确定的宿主能力。
++#[test]
++fn source_vm_static_capability_preflight_rejects_before_user_code() {
++    replays::isolated(
++        "source_vm_static_capability_preflight_rejects_before_user_code",
++        |root| run_control::check_static_preflight(root, "source"),
++    );
++}
++
++/// 可移植字节码在前置输出前检查可静态确定的宿主能力。
++#[test]
++fn xiaoc_static_capability_preflight_rejects_before_user_code() {
++    replays::isolated(
++        "xiaoc_static_capability_preflight_rejects_before_user_code",
++        |root| run_control::check_static_preflight(root, "xiaoc"),
+--- a/core/rust/crates/xiao-driver/tests/20o_b3_carrier/run_control.rs
++++ b/core/rust/crates/xiao-driver/tests/20o_b3_carrier/run_control.rs
+@@ -363,0 +364,30 @@
++/// 用同源归档对照缺位，同时确认完整授权时前置输出确实可达。
++pub(super) fn check_static_preflight(root: &Path, entry: &str) {
++    use xiao_intrinsics::{CAPABILITY_ENVIRONMENT, CAPABILITY_STDOUT};
++
++    let sample = Sample::new(
++        root,
++        "capability_preflight",
++        "from std.env import get\nprint(\"before capability\")\nget(\"XIAO_B3_FIX_A\")\n".into(),
++        CAPABILITY_ENVIRONMENT | CAPABILITY_STDOUT,
++    );
++    let granted = sample.run(entry, "authorized", sample.case.options.clone());
++    assert_eq!(granted["exit_code"], 0, "{granted}");
++    assert_eq!(stdout(&granted), "before capability\n");
++
++    let archive = sample.run("xar", "preflight", options(CAPABILITY_STDOUT));
++    assert_rejected(&archive, DENIED);
++    assert!(stdout(&archive).is_empty());
++
++    let denied = sample.run(entry, "preflight", options(CAPABILITY_STDOUT));
++    println!("B3-6-FIX-A {entry} stdout={:?} {denied}", stdout(&denied));
++    assert_rejected(&denied, DENIED);
++    assert!(stdout(&denied).is_empty());
++    assert!(
++        denied["error"]["message"]
++            .as_str()
++            .unwrap()
++            .ends_with("environment")
++    );
++}
++

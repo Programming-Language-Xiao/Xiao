@@ -1,0 +1,16 @@
+
+running 1 test
+B3-6E 任务目录 D:\project\Xiao\Xiao\target\b3-6e\windows-runs\xiao-b3-6e-59252-1796046103209406000
+B3-6E std/first: spawn/join submit/wait shared_clock=true isolated_inputs=true log_deliveries=1024 quota=LOG_LIMIT_EXCEEDED
+B3-6E std/second: spawn/join submit/wait shared_clock=true isolated_inputs=true log_deliveries=1024 quota=LOG_LIMIT_EXCEEDED
+B3-6E std: container_arguments=12 code=X03-TYPE-030 container_results=12 code=X06-RUNTIME-029 shared_mut_payloads=6
+B3-6E std: queued_body_runs=0 cancel=X06-RUNTIME-027 copies_released_in_order=[33, 29, 25]
+B3-6E stdlib/first: spawn/join submit/wait shared_clock=true isolated_inputs=true log_deliveries=1024 quota=LOG_LIMIT_EXCEEDED
+B3-6E stdlib/second: spawn/join submit/wait shared_clock=true isolated_inputs=true log_deliveries=1024 quota=LOG_LIMIT_EXCEEDED
+B3-6E stdlib: container_arguments=12 code=X03-TYPE-030 container_results=12 code=X06-RUNTIME-029 shared_mut_payloads=6
+B3-6E stdlib: queued_body_runs=0 cancel=X06-RUNTIME-027 copies_released_in_order=[33, 29, 25]
+B3-6E handles: ordinary=X03-TYPE-031 shared_mut_argument=X06-LIFETIME-008 shared_mut_result=X06-RUNTIME-031
+test carrier_concurrency_value_boundaries ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 19.71s
+

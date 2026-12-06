@@ -1,0 +1,38 @@
+{
+  "argv": [
+    "py",
+    "-3.12",
+    "-B",
+    "-X",
+    "utf8",
+    "tools/gates/b3-log-tutorial.py",
+    "--target",
+    "x86_64-pc-windows-msvc",
+    "--output-dir",
+    "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5d\\windows/attempt-2"
+  ],
+  "cwd": "D:\\project\\Xiao\\Xiao",
+  "environment": {
+    "CARGO_TARGET_DIR": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5d\\windows/target",
+    "CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER": "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.51.36231\\bin\\Hostx64\\x64\\link.exe",
+    "XIAO_TARGET_TRIPLE": "x86_64-pc-windows-msvc",
+    "XIAO_CLANG": "D:/msys64/ucrt64/bin/clang.exe",
+    "XIAO_LLVM_AS": "D:/msys64/ucrt64/bin/llvm-as.exe",
+    "XIAO_LLC": "D:/msys64/ucrt64/bin/llc.exe",
+    "XIAO_RUNTIME_LIBRARY": "D:/project/Xiao/.xiao-orchestrator/worktrees/b3-5c-28/target-runtime/x86_64-pc-windows-msvc/release/xiao_runtime.lib",
+    "XIAO_FIXED_RUNTIME_LIBRARY": "D:/project/Xiao/.xiao-orchestrator/worktrees/b3-5c-28/target-runtime-fixed/x86_64-pc-windows-msvc/release/xiao_runtime.lib"
+  },
+  "started_utc": "2026-11-29T03:20:10.528898+00:00",
+  "elapsed_seconds": 34.078,
+  "exit": 0,
+  "stdout": {
+    "file": "tutorial-attempt-2.stdout.log",
+    "bytes": 7853,
+    "sha256": "9c518d67b89630394cc8954f245f06cd9f1fd79cebb574711009f9df52e6420e"
+  },
+  "stderr": {
+    "file": "tutorial-attempt-2.stderr.log",
+    "bytes": 908,
+    "sha256": "3425a4e25f5b58491cc437f7c935780413190839b7080c69bb3ab66a67c7c313"
+  }
+}

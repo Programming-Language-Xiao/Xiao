@@ -1,0 +1,39 @@
+LINK : warning LNK4098: 默认库“MSVCRT”与其他库的使用冲突；请使用 /NODEFAULTLIB:library
+xiao_runtime.lib(xiao_runtime-66c233c8c2653439.xiao_runtime.9d414276899c99a2-cgu.10.rcgu.o) : error LNK2019: 无法解析的外部符号 __imp_closesocket，函数 _ZN12xiao_runtime3abi23send_diagnostic_message17h6c8deaa22a6a2356E 中引用了该符号
+xiao_runtime.lib(std-f6a1efc0b26a278e.std.f85f8334d86ffef6-cgu.0.rcgu.o) : error LNK2001: 无法解析的外部符号 __imp_closesocket
+xiao_runtime.lib(xiao_runtime-66c233c8c2653439.xiao_runtime.9d414276899c99a2-cgu.05.rcgu.o) : error LNK2001: 无法解析的外部符号 __imp_closesocket
+xiao_runtime.lib(std-f6a1efc0b26a278e.std.f85f8334d86ffef6-cgu.0.rcgu.o) : error LNK2019: 无法解析的外部符号 __imp_NtReadFile，函数 _RINvNtCslk5dvTldH8g_3std2io19default_read_to_endNtNtB4_2fs4FileEB4_ 中引用了该符号
+xiao_runtime.lib(std-f6a1efc0b26a278e.std.f85f8334d86ffef6-cgu.0.rcgu.o) : error LNK2019: 无法解析的外部符号 __imp_RtlNtStatusToDosError，函数 _RINvNtCslk5dvTldH8g_3std2io19default_read_to_endNtNtB4_2fs4FileEB4_ 中引用了该符号
+xiao_runtime.lib(xiao_runtime-66c233c8c2653439.xiao_runtime.9d414276899c99a2-cgu.05.rcgu.o) : error LNK2001: 无法解析的外部符号 __imp_RtlNtStatusToDosError
+xiao_runtime.lib(std-f6a1efc0b26a278e.std.f85f8334d86ffef6-cgu.0.rcgu.o) : error LNK2019: 无法解析的外部符号 __imp_getaddrinfo，函数 _RINvNtNtNtCslk5dvTldH8g_3std3sys7helpers14small_c_string24run_with_cstr_allocatingNtNtNtNtB6_3net10connection6socket10LookupHostEB8_ 中引用了该符号
+xiao_runtime.lib(std-f6a1efc0b26a278e.std.f85f8334d86ffef6-cgu.0.rcgu.o) : error LNK2019: 无法解析的外部符号 __imp_WSAGetLastError，函数 _RINvNtNtNtCslk5dvTldH8g_3std3sys7helpers14small_c_string24run_with_cstr_allocatingNtNtNtNtB6_3net10connection6socket10LookupHostEB8_ 中引用了该符号
+xiao_runtime.lib(std-f6a1efc0b26a278e.std.f85f8334d86ffef6-cgu.0.rcgu.o) : error LNK2019: 无法解析的外部符号 __imp_setsockopt，函数 _RNvMNtNtCslk5dvTldH8g_3std3net3tcpNtB2_9TcpStream10set_linger 中引用了该符号
+xiao_runtime.lib(std-f6a1efc0b26a278e.std.f85f8334d86ffef6-cgu.0.rcgu.o) : error LNK2019: 无法解析的外部符号 __imp_getsockopt，函数 _RNvMs7_NtNtCslk5dvTldH8g_3std3net3tcpNtB5_11TcpListener10take_error 中引用了该符号
+xiao_runtime.lib(std-f6a1efc0b26a278e.std.f85f8334d86ffef6-cgu.0.rcgu.o) : error LNK2019: 无法解析的外部符号 __imp_ioctlsocket，函数 _RNvMs7_NtNtCslk5dvTldH8g_3std3net3tcpNtB5_11TcpListener15set_nonblocking 中引用了该符号
+xiao_runtime.lib(std-f6a1efc0b26a278e.std.f85f8334d86ffef6-cgu.0.rcgu.o) : error LNK2019: 无法解析的外部符号 __imp_recv，函数 _RNvMNtNtCslk5dvTldH8g_3std3net3udpNtB2_9UdpSocket4peek 中引用了该符号
+xiao_runtime.lib(std-f6a1efc0b26a278e.std.f85f8334d86ffef6-cgu.0.rcgu.o) : error LNK2019: 无法解析的外部符号 __imp_shutdown，函数 _RNvMNtNtCslk5dvTldH8g_3std3net3tcpNtB2_9TcpStream8shutdown 中引用了该符号
+xiao_runtime.lib(std-f6a1efc0b26a278e.std.f85f8334d86ffef6-cgu.0.rcgu.o) : error LNK2019: 无法解析的外部符号 __imp_send，函数 _RNvXs0_NtNtCslk5dvTldH8g_3std3net3tcpNtB5_9TcpStreamNtNtB9_2io5Write5write 中引用了该符号
+xiao_runtime.lib(std-f6a1efc0b26a278e.std.f85f8334d86ffef6-cgu.0.rcgu.o) : error LNK2019: 无法解析的外部符号 __imp_getpeername，函数 _RNvMNtNtCslk5dvTldH8g_3std3net3udpNtB2_9UdpSocket9peer_addr 中引用了该符号
+xiao_runtime.lib(std-f6a1efc0b26a278e.std.f85f8334d86ffef6-cgu.0.rcgu.o) : error LNK2019: 无法解析的外部符号 __imp_NtCreateFile，函数 _RNvMNtNtNtNtCslk5dvTldH8g_3std3sys2fs7windows3dirNtB2_3Dir9open_file 中引用了该符号
+xiao_runtime.lib(std-f6a1efc0b26a278e.std.f85f8334d86ffef6-cgu.0.rcgu.o) : error LNK2019: 无法解析的外部符号 __imp_WSARecv，函数 _RNvMNtNtNtNtNtCslk5dvTldH8g_3std3sys3net10connection6socket7windowsNtB2_6Socket13read_vectored 中引用了该符号
+xiao_runtime.lib(std-f6a1efc0b26a278e.std.f85f8334d86ffef6-cgu.0.rcgu.o) : error LNK2019: 无法解析的外部符号 __imp_WSASend，函数 _RNvMNtNtNtNtNtCslk5dvTldH8g_3std3sys3net10connection6socket7windowsNtB2_6Socket14write_vectored 中引用了该符号
+xiao_runtime.lib(std-f6a1efc0b26a278e.std.f85f8334d86ffef6-cgu.0.rcgu.o) : error LNK2019: 无法解析的外部符号 __imp_connect，函数 _RNvMNtNtNtNtNtCslk5dvTldH8g_3std3sys3net10connection6socket7windowsNtB2_6Socket15connect_timeout 中引用了该符号
+xiao_runtime.lib(std-f6a1efc0b26a278e.std.f85f8334d86ffef6-cgu.0.rcgu.o) : error LNK2019: 无法解析的外部符号 __imp_select，函数 _RNvMNtNtNtNtNtCslk5dvTldH8g_3std3sys3net10connection6socket7windowsNtB2_6Socket15connect_timeout 中引用了该符号
+xiao_runtime.lib(std-f6a1efc0b26a278e.std.f85f8334d86ffef6-cgu.0.rcgu.o) : error LNK2019: 无法解析的外部符号 __imp_recvfrom，函数 _RNvMNtNtNtNtNtCslk5dvTldH8g_3std3sys3net10connection6socket7windowsNtB2_6Socket20recv_from_with_flags 中引用了该符号
+xiao_runtime.lib(std-f6a1efc0b26a278e.std.f85f8334d86ffef6-cgu.0.rcgu.o) : error LNK2019: 无法解析的外部符号 __imp_WSASocketW，函数 _RNvMNtNtNtNtNtCslk5dvTldH8g_3std3sys3net10connection6socket7windowsNtB2_6Socket3new 中引用了该符号
+xiao_runtime.lib(std-f6a1efc0b26a278e.std.f85f8334d86ffef6-cgu.0.rcgu.o) : error LNK2019: 无法解析的外部符号 __imp_accept，函数 _RNvMNtNtNtNtNtCslk5dvTldH8g_3std3sys3net10connection6socket7windowsNtB2_6Socket6accept 中引用了该符号
+xiao_runtime.lib(std-f6a1efc0b26a278e.std.f85f8334d86ffef6-cgu.0.rcgu.o) : error LNK2019: 无法解析的外部符号 __imp_WSADuplicateSocketW，函数 _RNvMs0_NtNtNtNtCslk5dvTldH8g_3std2os7windows2io6socketNtB5_14BorrowedSocket18try_clone_to_owned 中引用了该符号
+xiao_runtime.lib(std-f6a1efc0b26a278e.std.f85f8334d86ffef6-cgu.0.rcgu.o) : error LNK2019: 无法解析的外部符号 __imp_getsockname，函数 _RNvMs3_NtNtNtNtCslk5dvTldH8g_3std3sys3net10connection6socketNtB5_9TcpStream11socket_addr 中引用了该符号
+xiao_runtime.lib(std-f6a1efc0b26a278e.std.f85f8334d86ffef6-cgu.0.rcgu.o) : error LNK2019: 无法解析的外部符号 __imp_NtWriteFile，函数 _RNvMs6_NtNtNtNtCslk5dvTldH8g_3std3sys3pal7windows6handleNtB5_6Handle17synchronous_write 中引用了该符号
+xiao_runtime.lib(std-f6a1efc0b26a278e.std.f85f8334d86ffef6-cgu.0.rcgu.o) : error LNK2019: 无法解析的外部符号 __imp_bind，函数 _RNvMs_NtNtNtNtCslk5dvTldH8g_3std2os7windows3net8listenerNtB4_12UnixListener9bind_addr 中引用了该符号
+xiao_runtime.lib(std-f6a1efc0b26a278e.std.f85f8334d86ffef6-cgu.0.rcgu.o) : error LNK2019: 无法解析的外部符号 __imp_listen，函数 _RNvMs_NtNtNtNtCslk5dvTldH8g_3std2os7windows3net8listenerNtB4_12UnixListener9bind_addr 中引用了该符号
+xiao_runtime.lib(std-f6a1efc0b26a278e.std.f85f8334d86ffef6-cgu.0.rcgu.o) : error LNK2019: 无法解析的外部符号 __imp_sendto，函数 _RNvMsa_NtNtNtNtCslk5dvTldH8g_3std3sys3net10connection6socketNtB5_9UdpSocket7send_to 中引用了该符号
+xiao_runtime.lib(std-f6a1efc0b26a278e.std.f85f8334d86ffef6-cgu.0.rcgu.o) : error LNK2019: 无法解析的外部符号 __imp_GetUserProfileDirectoryW，函数 _RNvNtCslk5dvTldH8g_3std3env8home_dir 中引用了该符号
+xiao_runtime.lib(std-f6a1efc0b26a278e.std.f85f8334d86ffef6-cgu.0.rcgu.o) : error LNK2019: 无法解析的外部符号 __imp_GetHostNameW，函数 _RNvNtNtCslk5dvTldH8g_3std3net8hostname8hostname 中引用了该符号
+xiao_runtime.lib(std-f6a1efc0b26a278e.std.f85f8334d86ffef6-cgu.0.rcgu.o) : error LNK2019: 无法解析的外部符号 __imp_NtOpenFile，函数 _RNvNtNtNtCslk5dvTldH8g_3std3sys2fs7windows14remove_dir_all 中引用了该符号
+xiao_runtime.lib(std-f6a1efc0b26a278e.std.f85f8334d86ffef6-cgu.0.rcgu.o) : error LNK2019: 无法解析的外部符号 __imp_WSAStartup，函数 _RNvNtNtNtNtCslk5dvTldH8g_3std3sys3pal7windows7winsock11wsa_startup 中引用了该符号
+xiao_runtime.lib(std-f6a1efc0b26a278e.std.f85f8334d86ffef6-cgu.0.rcgu.o) : error LNK2019: 无法解析的外部符号 __imp_WSACleanup，函数 _RNvNtNtNtNtCslk5dvTldH8g_3std3sys3pal7windows7winsock11wsa_startup 中引用了该符号
+xiao_runtime.lib(std-f6a1efc0b26a278e.std.f85f8334d86ffef6-cgu.0.rcgu.o) : error LNK2019: 无法解析的外部符号 __imp_NtCreateNamedPipeFile，函数 _RNvNtNtNtNtCslk5dvTldH8g_3std3sys7process7windows10child_pipe10child_pipe 中引用了该符号
+xiao_runtime.lib(std-f6a1efc0b26a278e.std.f85f8334d86ffef6-cgu.0.rcgu.o) : error LNK2019: 无法解析的外部符号 __imp_freeaddrinfo，函数 _RNvXNtNtCsgRIRWNK8DTq_5alloc3vec21spec_from_iter_nestedINtB4_3VecNtNtNtCs9N2lWLRSIT9_4core3net11socket_addr10SocketAddrEINtB2_18SpecFromIterNestedB11_NtNtNtNtNtCslk5dvTldH8g_3std3sys3net10connection6socket10LookupHostE9from_iterB2y_ 中引用了该符号
+xiao_runtime.lib(xiao_runtime-66c233c8c2653439.xiao_runtime.9d414276899c99a2-cgu.05.rcgu.o) : error LNK2019: 无法解析的外部符号 __imp_NtQueryInformationFile，函数 _ZN12xiao_runtime3abi7abi_log6stdout8platform11write_ready17h9971c831716bc080E 中引用了该符号
+D:\project\Xiao\Xiao\target\b7-sec\s-lf\target\b7-sec\c-abi.exe : fatal error LNK1120: 34 个无法解析的外部命令

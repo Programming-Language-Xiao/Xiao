@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "tutorials": [
+    {
+      "module": "stdlib.hash",
+      "registry_candidate": "planned",
+      "draft": "tutorials/hash.md",
+      "encoding": "UTF-8",
+      "line_endings": "LF",
+      "code": {
+        "std": "1787e6d76a2bd0bb9a3a54170dbc90b400417b7088032257e5cb80bb95229b98",
+        "stdlib": "aad87092e12e1deb464375e491b7d0ebcf851946c83dbdaabd6da15d2bd0b987"
+      },
+      "stdout": {
+        "bytes": 68,
+        "sha256": "1e32cc848366f801f86c2fcb3a9f8f4a00f92c1effc360744f37e558c97d6ed9"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "exit": 0,
+      "capability_mask": 32,
+      "parser_only": "原基线，两种导入均 diagnostics=0",
+      "product_execution": "pending",
+      "backends": [
+        "VM",
+        "native-O0",
+        "native-O3"
+      ]
+    },
+    {
+      "module": "stdlib.hmac",
+      "registry_candidate": "planned",
+      "draft": "tutorials/hmac.md",
+      "encoding": "UTF-8",
+      "line_endings": "LF",
+      "code": {
+        "std": "b2bd799b2aef4a70a95be1880d54fdf6de12f9b1305a0a710dab7631467e2127",
+        "stdlib": "6fd70991a740724926afde41971225561ac40f50328cf3c7cbdb7e86188fb921"
+      },
+      "stdout": {
+        "bytes": 11,
+        "sha256": "acb2b288b9f028830645d94e3a4417e5ffc574a024576d6f69b53d989e9d93ea"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "exit": 0,
+      "capability_mask": 288,
+      "parser_only": "原基线，两种导入均 diagnostics=0",
+      "product_execution": "pending",
+      "backends": [
+        "VM",
+        "native-O0",
+        "native-O3"
+      ]
+    },
+    {
+      "module": "stdlib.csprng",
+      "registry_candidate": "planned",
+      "draft": "tutorials/csprng.md",
+      "encoding": "UTF-8",
+      "line_endings": "LF",
+      "code": {
+        "std": "b24c9a994f5dea667d11d54f09b5da16263614904a5820a75e37001b6568d974",
+        "stdlib": "e0ea6301d8ec58e9ce7d551d9a1f2653164b7d4b7af965e8a6d52c5cb6ba1c44"
+      },
+      "stdout": {
+        "bytes": 25,
+        "sha256": "d70d0554cd4030b7c9fda26c6ea9fa35f5d42dc5e240b4509807fbce90c74655"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "exit": 0,
+      "capability_mask": 288,
+      "parser_only": "原基线，两种导入均 diagnostics=0",
+      "product_execution": "pending",
+      "backends": [
+        "VM",
+        "native-O0",
+        "native-O3"
+      ]
+    },
+    {
+      "module": "stdlib.aead",
+      "registry_candidate": "planned",
+      "draft": "tutorials/aead.md",
+      "encoding": "UTF-8",
+      "line_endings": "LF",
+      "code": {
+        "std": "881a0c8da0a6b00afbe623373b88ec669a3f5e7ef47d64ff4571ae65f287a75c",
+        "stdlib": "ed60047d94b2aae001d5e9bb74a582c9e54160d02a25d30633eccfabbc1ba4c9"
+      },
+      "stdout": {
+        "bytes": 24,
+        "sha256": "ddaa4b6698f13bf9a95b19034d46636de3dd467c886783c85aa769b528c24589"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "exit": 0,
+      "capability_mask": 288,
+      "parser_only": "原基线，两种导入均 diagnostics=0",
+      "product_execution": "pending",
+      "backends": [
+        "VM",
+        "native-O0",
+        "native-O3"
+      ]
+    },
+    {
+      "module": "stdlib.tls",
+      "registry_candidate": "planned",
+      "draft": "tutorials/tls.md",
+      "encoding": "UTF-8",
+      "line_endings": "LF",
+      "code": {
+        "std": "37bebb3b1b3ad46c730296c14e108759a89a59ca10c3cec8e9ddf560bb3afb33",
+        "stdlib": "474f80e4139ea44538252d2c81fec4818a9a4fc0836c3aed92a89a5984e3e1b9"
+      },
+      "stdout": {
+        "bytes": 17,
+        "sha256": "fd06ed57f11d9ad8cb723998db013009b23c4148572582f64f9fefa239c21114"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "exit": 0,
+      "capability_mask": 290,
+      "parser_only": "原基线，两种导入均 diagnostics=0",
+      "product_execution": "pending",
+      "backends": [
+        "VM",
+        "native-O0",
+        "native-O3"
+      ]
+    }
+  ]
+}

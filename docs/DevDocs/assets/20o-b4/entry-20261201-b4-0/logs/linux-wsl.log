@@ -1,0 +1,415 @@
+system=Linux release=6.6.114.1-microsoft-standard-WSL2 machine=x86_64
+cwd=/tmp/xiao-b4-0-kd2j1_v9
+CARGO_HOME=/tmp/xiao-b4-0-kd2j1_v9/cache
+CARGO_TARGET_DIR=/tmp/xiao-b4-0-kd2j1_v9/target
+$ rustc +1.96.0 -vV
+[stdout]
+rustc 1.96.0 (ac68faa20 2026-05-25)
+binary: rustc
+commit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96
+commit-date: 2026-05-25
+host: x86_64-unknown-linux-gnu
+release: 1.96.0
+LLVM version: 22.1.2
+[stderr]
+[exit 0]
+$ cargo +1.96.0 --version
+[stdout]
+cargo 1.96.0 (30a34c682 2026-05-25)
+[stderr]
+[exit 0]
+$ cargo +1.96.0 tree --locked --target x86_64-unknown-linux-gnu -e features --features lossless
+[stdout]
+xiao-b4-0-host-probe v0.0.0 (/tmp/xiao-b4-0-kd2j1_v9)
+├── serde_json feature "default"
+│   ├── serde_json v1.0.151
+│   │   ├── memchr v2.8.3
+│   │   ├── serde_core v1.0.229
+│   │   ├── itoa feature "default"
+│   │   │   └── itoa v1.0.18
+│   │   └── zmij feature "default"
+│   │       └── zmij v1.0.23
+│   └── serde_json feature "std"
+│       ├── serde_json v1.0.151 (*)
+│       ├── memchr feature "std"
+│       │   ├── memchr v2.8.3
+│       │   └── memchr feature "alloc"
+│       │       └── memchr v2.8.3
+│       └── serde_core feature "std"
+│           └── serde_core v1.0.229
+├── serde_json feature "float_roundtrip"
+│   └── serde_json v1.0.151 (*)
+└── toml_edit feature "parse"
+    └── toml_edit v0.22.27
+        ├── indexmap feature "default"
+        │   ├── indexmap v2.14.2
+        │   │   ├── equivalent v1.0.3
+        │   │   └── hashbrown v0.17.2
+        │   └── indexmap feature "std"
+        │       └── indexmap v2.14.2 (*)
+        ├── indexmap feature "std" (*)
+        ├── toml_datetime feature "default"
+        │   └── toml_datetime v0.6.11
+        └── winnow feature "default"
+            ├── winnow v0.7.15
+            └── winnow feature "std"
+                ├── winnow v0.7.15
+                └── winnow feature "alloc"
+                    └── winnow v0.7.15
+[stderr]
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded equivalent v1.0.3
+  Downloaded toml_datetime v0.6.11
+  Downloaded itoa v1.0.18
+  Downloaded zmij v1.0.23
+  Downloaded toml_edit v0.22.27
+  Downloaded serde_core v1.0.229
+  Downloaded memchr v2.8.3
+  Downloaded indexmap v2.14.2
+  Downloaded serde_json v1.0.151
+  Downloaded hashbrown v0.17.2
+  Downloaded winnow v0.7.15
+[exit 0]
+$ cargo +1.96.0 run --locked --release --target x86_64-unknown-linux-gnu
+[stdout]
+target os=linux arch=x86_64 pointer_bytes=8 lossless=false
+json root-null bytes=4 OK null
+json root-whitespace bytes=9 OK true
+json trailing-data bytes=8 ERR Syntax line=1 col=5 message=Error("trailing characters", line: 1, column: 5)
+json trailing-comma bytes=4 ERR Syntax line=1 col=4 message=Error("trailing comma", line: 1, column: 4)
+json comment bytes=6 ERR Syntax line=1 col=1 message=Error("expected value", line: 1, column: 1)
+json nan bytes=3 ERR Syntax line=1 col=1 message=Error("expected value", line: 1, column: 1)
+json inf bytes=8 ERR Syntax line=1 col=1 message=Error("expected value", line: 1, column: 1)
+json plus bytes=2 ERR Syntax line=1 col=1 message=Error("expected value", line: 1, column: 1)
+json leading-zero bytes=2 ERR Syntax line=1 col=2 message=Error("invalid number", line: 1, column: 2)
+json dot bytes=2 ERR Eof line=1 col=2 message=Error("EOF while parsing a value", line: 1, column: 2)
+json exponent bytes=3 ERR Eof line=1 col=3 message=Error("EOF while parsing a value", line: 1, column: 3)
+json whitespace-nbsp bytes=3 ERR Syntax line=1 col=1 message=Error("expected value", line: 1, column: 1)
+json bom bytes=11 ERR Syntax line=1 col=1 message=Error("expected value", line: 1, column: 1)
+json surrogate-pair bytes=14 OK "😀"
+json surrogate-high bytes=8 ERR Syntax line=1 col=8 message=Error("unexpected end of hex escape", line: 1, column: 8)
+json surrogate-low bytes=8 ERR Syntax line=1 col=7 message=Error("lone leading surrogate in hex escape", line: 1, column: 7)
+json surrogate-wrong-pair bytes=14 ERR Syntax line=1 col=13 message=Error("lone leading surrogate in hex escape", line: 1, column: 13)
+json raw-control bytes=5 ERR Syntax line=1 col=3 message=Error("control character (\\u0000-\\u001F) found while parsing a string", line: 1, column: 3)
+json escaped-control bytes=10 OK "a\u0000b"
+json unicode-raw bytes=9 OK "雪😀"
+json unicode-column bytes=13 ERR Syntax line=1 col=12 message=Error("expected value", line: 1, column: 12)
+json unicode-eof bytes=11 ERR Eof line=1 col=11 message=Error("EOF while parsing a value", line: 1, column: 11)
+json duplicate-same bytes=13 OK {"a":2}
+json duplicate-escaped bytes=18 OK {"a":2}
+json unicode-normalization bytes=24 OK {"é":2,"é":1}
+json key-order bytes=13 OK {"a":2,"z":1}
+json private-number-key bytes=37 OK {"$serde_json::private::Number":"42"}
+json int-min bytes=20 OK number=-9223372036854775808 i64=Some(-9223372036854775808) u64=None f64_bits=Some(14114281232179134464)
+json int-below-min bytes=20 OK number=-9.223372036854776e+18 i64=None u64=None f64_bits=Some(14114281232179134464)
+json u64-max bytes=20 OK number=18446744073709551615 i64=None u64=Some(18446744073709551615) f64_bits=Some(4895412794951729152)
+json u64-over bytes=20 OK number=1.8446744073709552e+19 i64=None u64=None f64_bits=Some(4895412794951729152)
+json negative-zero bytes=2 OK number=-0.0 i64=None u64=None f64_bits=Some(9223372036854775808)
+json negative-zero-fraction bytes=4 OK number=-0.0 i64=None u64=None f64_bits=Some(9223372036854775808)
+json beyond-float-integer bytes=16 OK number=9007199254740993 i64=Some(9007199254740993) u64=Some(9007199254740993) f64_bits=Some(4845873199050653696)
+json precise bytes=38 OK number=0.12345678901234568 i64=None u64=None f64_bits=Some(4593560419847042655)
+json exponent-case bytes=6 OK number=1e+16 i64=None u64=None f64_bits=Some(4846369599423283200)
+json overflow bytes=5 ERR Syntax line=1 col=5 message=Error("number out of range", line: 1, column: 5)
+json underflow bytes=7 OK number=0.0 i64=None u64=None f64_bits=Some(0)
+json subnormal bytes=6 OK number=5e-324 i64=None u64=None f64_bits=Some(1)
+json invalid-utf8 bytes=6 ERR Syntax line=1 col=6 message=Error("invalid unicode code point", line: 1, column: 6)
+json 257-digit-integer bytes=257 OK number=1e+257 i64=None u64=None f64_bits=Some(8451747785389158155)
+toml empty bytes=0 OK root_entries=0 x=None
+toml scalar bytes=4 ERR span=Some(4..4) message="expected `.`, `=`"
+toml bom bytes=7 OK type=integer raw=Some("1") int=Some(1) bits=None datetime=None string=None
+toml crlf bytes=17 OK type=integer raw=Some("1") int=Some(1) bits=None datetime=None string=None
+toml bare-cr bytes=7 ERR span=Some(3..4) message="expected newline, `#`"
+toml mixed-array bytes=29 OK type=array raw=Some("[1, 'a', false, {y = 1},]") int=None bits=None datetime=None string=None
+toml table bytes=21 OK root_entries=1 x=Some("table")
+toml implicit-parent bytes=17 OK root_entries=1 x=Some("table")
+toml array-of-tables bytes=34 OK root_entries=1 x=Some("array of tables")
+toml dotted bytes=11 OK root_entries=1 x=Some("table")
+toml quoted-dotted bytes=13 OK root_entries=2 x=Some("table")
+toml duplicate bytes=7 ERR span=Some(4..5) message="duplicate key `x` in document root"
+toml duplicate-escaped bytes=14 ERR span=Some(4..5) message="duplicate key `x` in document root"
+toml duplicate-inline bytes=12 ERR span=Some(3..4) message="duplicate key `a`"
+toml reopen bytes=15 ERR span=Some(8..9) message="invalid table header\nduplicate key `\"x\"` in document root"
+toml scalar-table-conflict bytes=11 ERR span=Some(4..5) message="invalid table header\nduplicate key `\"x\"` in document root"
+toml dotted-table-conflict bytes=13 ERR span=Some(6..7) message="invalid table header\nduplicate key `\"x\"` in document root"
+toml inline-conflict bytes=15 ERR span=Some(10..11) message="dotted key `x` attempted to extend non-table type (inline table)"
+toml array-table-conflict bytes=14 ERR span=Some(5..6) message="invalid table header\nduplicate key `\"x\"` in document root"
+toml inline-trailing-comma bytes=8 ERR span=Some(6..7) message="invalid inline table\nexpected `}`"
+toml inline-multiline-1.1 bytes=9 ERR span=Some(3..4) message="invalid inline table\nexpected `}`"
+toml escape-e-1.1 bytes=8 ERR span=Some(7..8) message="invalid escape sequence\nexpected `b`, `f`, `n`, `r`, `t`, `u`, `U`, `\\`, `\"`"
+toml escape-x-1.1 bytes=10 ERR span=Some(7..8) message="invalid escape sequence\nexpected `b`, `f`, `n`, `r`, `t`, `u`, `U`, `\\`, `\"`"
+toml short-time-1.1 bytes=9 ERR span=Some(9..9) message="invalid time"
+toml unicode-escaped bytes=16 OK type=string raw=Some("\"\\U0001F600\"") int=None bits=None datetime=None string=Some("😀")
+toml unicode-surrogate bytes=18 ERR span=Some(7..8) message="invalid unicode 4-digit hex code\nvalue is out of range"
+toml control-raw bytes=9 ERR span=Some(6..7) message="invalid basic string"
+toml control-escaped bytes=20 OK type=string raw=Some("\"a\\u0000\\u007fb\"") int=None bits=None datetime=None string=Some("a\0\u{7f}b")
+toml unicode-column bytes=17 ERR span=Some(15..16) message="invalid array\nexpected `]`"
+toml unicode-normalization bytes=14 OK root_entries=2 x=None
+toml multiline bytes=24 OK type=string raw=Some("\"\"\"\r\n雪\\\r\n  😀\r\n\"\"\"") int=None bits=None datetime=None string=Some("雪😀\n")
+toml date bytes=14 OK type=datetime raw=Some("2026-12-01") int=None bits=None datetime=Some(Datetime { date: Some(Date { year: 2026, month: 12, day: 1 }), time: None, offset: None }) string=None
+toml local-time bytes=25 OK type=datetime raw=Some("01:02:03.123456789012") int=None bits=None datetime=Some(Datetime { date: None, time: Some(Time { hour: 1, minute: 2, second: 3, nanosecond: 123456789 }), offset: None }) string=None
+toml local-datetime bytes=23 OK type=datetime raw=Some("2026-12-01 01:02:03") int=None bits=None datetime=Some(Datetime { date: Some(Date { year: 2026, month: 12, day: 1 }), time: Some(Time { hour: 1, minute: 2, second: 3, nanosecond: 0 }), offset: None }) string=None
+toml offset-datetime bytes=29 OK type=datetime raw=Some("2026-12-01T01:02:03+08:00") int=None bits=None datetime=Some(Datetime { date: Some(Date { year: 2026, month: 12, day: 1 }), time: Some(Time { hour: 1, minute: 2, second: 3, nanosecond: 0 }), offset: Some(Custom { minutes: 480 }) }) string=None
+toml invalid-date bytes=14 ERR span=Some(12..13) message="invalid date-time\nvalue is out of range"
+toml invalid-offset bytes=29 ERR span=Some(24..25) message="invalid time offset\nvalue is out of range"
+toml int-min bytes=24 OK type=integer raw=Some("-9223372036854775808") int=Some(-9223372036854775808) bits=None datetime=None string=None
+toml int-max bytes=23 OK type=integer raw=Some("9223372036854775807") int=Some(9223372036854775807) bits=None datetime=None string=None
+toml int-over bytes=23 ERR span=Some(4..5) message="number too large to fit in target type"
+toml hex bytes=11 OK type=integer raw=Some("0xff_ff") int=Some(65535) bits=None datetime=None string=None
+toml hex-over bytes=22 ERR span=Some(4..5) message="number too large to fit in target type"
+toml signed-hex bytes=9 ERR span=Some(6..7) message="expected newline, `#`"
+toml octal bytes=10 OK type=integer raw=Some("0o7_55") int=Some(493) bits=None datetime=None string=None
+toml binary bytes=11 OK type=integer raw=Some("0b10_10") int=Some(10) bits=None datetime=None string=None
+toml int-leading-zero bytes=6 ERR span=Some(5..6) message="expected newline, `#`"
+toml int-negative-zero bytes=6 OK type=integer raw=Some("-0") int=Some(0) bits=None datetime=None string=None
+toml underscore-double bytes=8 ERR span=Some(6..7) message="invalid integer\nexpected digit"
+toml float bytes=21 OK type=float raw=Some("+1_234.000_10E+02") int=None bits=Some(4683216397326992015) datetime=None string=None
+toml float-precise bytes=42 OK type=float raw=Some("0.123456789012345678901234567890123456") int=None bits=Some(4593560419847042655) datetime=None string=None
+toml float-negative-zero bytes=8 OK type=float raw=Some("-0.0") int=None bits=Some(9223372036854775808) datetime=None string=None
+toml float-overflow bytes=9 ERR span=Some(4..5) message="invalid floating-point number"
+toml float-underflow bytes=11 OK type=float raw=Some("1e-9999") int=None bits=Some(0) datetime=None string=None
+toml float-subnormal bytes=10 OK type=float raw=Some("5e-324") int=None bits=Some(1) datetime=None string=None
+toml inf bytes=8 OK type=float raw=Some("+inf") int=None bits=Some(9218868437227405312) datetime=None string=None
+toml nan bytes=8 OK type=float raw=Some("-nan") int=None bits=Some(18444492273895866368) datetime=None string=None
+toml invalid-utf8 bytes=10 ERR utf8 valid_up_to=5 error_len=Some(1)
+toml 257-byte-float bytes=261 OK type=float raw=Some("1.222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222") int=None bits=Some(4608183218717210852) datetime=None string=None
+json array-depth-63 bytes=127 OK
+toml array-depth-63 bytes=129 OK
+toml dotted-parts-63 bytes=127 OK
+json array-depth-64 bytes=129 OK
+toml array-depth-64 bytes=131 OK
+toml dotted-parts-64 bytes=129 OK
+json array-depth-65 bytes=131 OK
+toml array-depth-65 bytes=133 OK
+toml dotted-parts-65 bytes=131 OK
+json array-depth-79 bytes=159 OK
+toml array-depth-79 bytes=161 OK
+toml dotted-parts-79 bytes=159 OK
+json array-depth-80 bytes=161 OK
+toml array-depth-80 bytes=163 ERR span=Some(81..82) message="recursion limit exceeded"
+toml dotted-parts-80 bytes=161 ERR span=Some(0..1) message="recursion limit exceeded"
+json array-depth-81 bytes=163 OK
+toml array-depth-81 bytes=165 ERR span=Some(81..82) message="recursion limit exceeded"
+toml dotted-parts-81 bytes=163 ERR span=Some(0..1) message="recursion limit exceeded"
+json array-depth-127 bytes=255 OK
+toml array-depth-127 bytes=257 ERR span=Some(81..82) message="recursion limit exceeded"
+toml dotted-parts-127 bytes=255 ERR span=Some(0..1) message="recursion limit exceeded"
+json array-depth-128 bytes=257 ERR Syntax line=1 col=128 message=Error("recursion limit exceeded", line: 1, column: 128)
+toml array-depth-128 bytes=259 ERR span=Some(81..82) message="recursion limit exceeded"
+toml dotted-parts-128 bytes=257 ERR span=Some(0..1) message="recursion limit exceeded"
+json array-depth-129 bytes=259 ERR Syntax line=1 col=128 message=Error("recursion limit exceeded", line: 1, column: 128)
+toml array-depth-129 bytes=261 ERR span=Some(81..82) message="recursion limit exceeded"
+toml dotted-parts-129 bytes=259 ERR span=Some(0..1) message="recursion limit exceeded"
+json array-depth-256 bytes=513 ERR Syntax line=1 col=128 message=Error("recursion limit exceeded", line: 1, column: 128)
+toml array-depth-256 bytes=515 ERR span=Some(81..82) message="recursion limit exceeded"
+toml dotted-parts-256 bytes=513 ERR span=Some(0..1) message="recursion limit exceeded"
+json array-items-65534 bytes=131069 OK
+toml array-items-65534 bytes=131071 OK
+json array-items-65535 bytes=131071 OK
+toml array-items-65535 bytes=131073 OK
+json array-items-65536 bytes=131073 OK
+toml array-items-65536 bytes=131075 OK
+json string-bytes-262144 bytes=262146 OK
+toml string-bytes-262144 bytes=262148 OK
+json string-bytes-262145 bytes=262147 OK
+toml string-bytes-262145 bytes=262149 OK
+json input-bytes-1048575 bytes=1048575 OK
+toml input-bytes-1048575 bytes=1048575 OK
+json input-bytes-1048576 bytes=1048576 OK
+toml input-bytes-1048576 bytes=1048576 OK
+json input-bytes-1048577 bytes=1048577 OK
+toml input-bytes-1048577 bytes=1048577 OK
+timing json input_bytes=65536 samples_ns=[136210, 140265, 136213, 140841, 151845, 146688, 135710] median_ns=140265
+timing toml input_bytes=65536 samples_ns=[578465, 593983, 592682, 582309, 581373, 586849, 582976] median_ns=582976
+timing json input_bytes=131072 samples_ns=[272953, 269037, 280526, 278515, 290666, 273019, 267038] median_ns=273019
+timing toml input_bytes=131072 samples_ns=[1180263, 1191098, 1208953, 1322442, 1219876, 1189547, 1281323] median_ns=1208953
+timing json input_bytes=262144 samples_ns=[675383, 578571, 578247, 593486, 545095, 559112, 646168] median_ns=578571
+timing toml input_bytes=262144 samples_ns=[2391373, 2382058, 2340502, 2362455, 2362574, 2377935, 2313308] median_ns=2362574
+timing json input_bytes=524288 samples_ns=[1208889, 1096111, 1096731, 1120510, 1103655, 1113978, 1097432] median_ns=1103655
+timing toml input_bytes=524288 samples_ns=[4722759, 4830281, 4901275, 5016995, 4804274, 4907651, 4828022] median_ns=4830281
+timing json input_bytes=1048576 samples_ns=[2257432, 2358623, 2515491, 2208581, 2219976, 2330368, 2280901] median_ns=2280901
+timing toml input_bytes=1048576 samples_ns=[9966589, 9840340, 10270502, 10566570, 10122936, 9586703, 10142741] median_ns=10122936
+[stderr]
+   Compiling serde_core v1.0.229
+   Compiling zmij v1.0.23
+   Compiling hashbrown v0.17.2
+   Compiling equivalent v1.0.3
+   Compiling serde_json v1.0.151
+   Compiling itoa v1.0.18
+   Compiling memchr v2.8.3
+   Compiling toml_datetime v0.6.11
+   Compiling winnow v0.7.15
+   Compiling indexmap v2.14.2
+   Compiling toml_edit v0.22.27
+   Compiling xiao-b4-0-host-probe v0.0.0 (/tmp/xiao-b4-0-kd2j1_v9)
+    Finished `release` profile [optimized] target(s) in 8.79s
+     Running `target/x86_64-unknown-linux-gnu/release/xiao-b4-0-host-probe`
+[exit 0]
+$ cargo +1.96.0 run --locked --release --target x86_64-unknown-linux-gnu --features lossless
+[stdout]
+target os=linux arch=x86_64 pointer_bytes=8 lossless=true
+json root-null bytes=4 OK null
+json root-whitespace bytes=9 OK true
+json trailing-data bytes=8 ERR Syntax line=1 col=5 message=Error("trailing characters", line: 1, column: 5)
+json trailing-comma bytes=4 ERR Syntax line=1 col=4 message=Error("trailing comma", line: 1, column: 4)
+json comment bytes=6 ERR Syntax line=1 col=1 message=Error("expected value", line: 1, column: 1)
+json nan bytes=3 ERR Syntax line=1 col=1 message=Error("expected value", line: 1, column: 1)
+json inf bytes=8 ERR Syntax line=1 col=1 message=Error("expected value", line: 1, column: 1)
+json plus bytes=2 ERR Syntax line=1 col=1 message=Error("expected value", line: 1, column: 1)
+json leading-zero bytes=2 ERR Syntax line=1 col=2 message=Error("invalid number", line: 1, column: 2)
+json dot bytes=2 ERR Eof line=1 col=2 message=Error("EOF while parsing a value", line: 1, column: 2)
+json exponent bytes=3 ERR Eof line=1 col=3 message=Error("EOF while parsing a value", line: 1, column: 3)
+json whitespace-nbsp bytes=3 ERR Syntax line=1 col=1 message=Error("expected value", line: 1, column: 1)
+json bom bytes=11 ERR Syntax line=1 col=1 message=Error("expected value", line: 1, column: 1)
+json surrogate-pair bytes=14 OK "😀"
+json surrogate-high bytes=8 ERR Syntax line=1 col=8 message=Error("unexpected end of hex escape", line: 1, column: 8)
+json surrogate-low bytes=8 ERR Syntax line=1 col=7 message=Error("lone leading surrogate in hex escape", line: 1, column: 7)
+json surrogate-wrong-pair bytes=14 ERR Syntax line=1 col=13 message=Error("lone leading surrogate in hex escape", line: 1, column: 13)
+json raw-control bytes=5 ERR Syntax line=1 col=3 message=Error("control character (\\u0000-\\u001F) found while parsing a string", line: 1, column: 3)
+json escaped-control bytes=10 OK "a\u0000b"
+json unicode-raw bytes=9 OK "雪😀"
+json unicode-column bytes=13 ERR Syntax line=1 col=12 message=Error("expected value", line: 1, column: 12)
+json unicode-eof bytes=11 ERR Eof line=1 col=11 message=Error("EOF while parsing a value", line: 1, column: 11)
+json duplicate-same bytes=13 OK {"a":2}
+json duplicate-escaped bytes=18 OK {"a":2}
+json unicode-normalization bytes=24 OK {"é":2,"é":1}
+json key-order bytes=13 OK {"a":2,"z":1}
+json private-number-key bytes=37 OK number=42 i64=Some(42) u64=Some(42) f64_bits=Some(4631107791820423168)
+json int-min bytes=20 OK number=-9223372036854775808 i64=Some(-9223372036854775808) u64=None f64_bits=Some(14114281232179134464)
+json int-below-min bytes=20 OK number=-9223372036854775809 i64=None u64=None f64_bits=Some(14114281232179134464)
+json u64-max bytes=20 OK number=18446744073709551615 i64=None u64=Some(18446744073709551615) f64_bits=Some(4895412794951729152)
+json u64-over bytes=20 OK number=18446744073709551616 i64=None u64=None f64_bits=Some(4895412794951729152)
+json negative-zero bytes=2 OK number=0 i64=Some(0) u64=Some(0) f64_bits=Some(0)
+json negative-zero-fraction bytes=4 OK number=-0.0 i64=None u64=None f64_bits=Some(9223372036854775808)
+json beyond-float-integer bytes=16 OK number=9007199254740993 i64=Some(9007199254740993) u64=Some(9007199254740993) f64_bits=Some(4845873199050653696)
+json precise bytes=38 OK number=0.123456789012345678901234567890123456 i64=None u64=None f64_bits=Some(4593560419847042655)
+json exponent-case bytes=6 OK number=1e+016 i64=None u64=None f64_bits=Some(4846369599423283200)
+json overflow bytes=5 OK number=1e+309 i64=None u64=None f64_bits=None
+json underflow bytes=7 OK number=1e-9999 i64=None u64=None f64_bits=Some(0)
+json subnormal bytes=6 OK number=5e-324 i64=None u64=None f64_bits=Some(1)
+json invalid-utf8 bytes=6 ERR Syntax line=1 col=6 message=Error("invalid unicode code point", line: 1, column: 6)
+json 257-digit-integer bytes=257 OK number=99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999 i64=None u64=None f64_bits=Some(8451747785389158155)
+json-raw exponent-case Ok("1E+016")
+json-raw negative-zero Ok("-0")
+json-raw duplicate-escaped Ok("{\"a\":1,\"\\u0061\":2}")
+json-raw surrogate-high Ok("\"\\ud83d\"")
+toml empty bytes=0 OK root_entries=0 x=None
+toml scalar bytes=4 ERR span=Some(4..4) message="expected `.`, `=`"
+toml bom bytes=7 OK type=integer raw=Some("1") int=Some(1) bits=None datetime=None string=None
+toml crlf bytes=17 OK type=integer raw=Some("1") int=Some(1) bits=None datetime=None string=None
+toml bare-cr bytes=7 ERR span=Some(3..4) message="expected newline, `#`"
+toml mixed-array bytes=29 OK type=array raw=Some("[1, 'a', false, {y = 1},]") int=None bits=None datetime=None string=None
+toml table bytes=21 OK root_entries=1 x=Some("table")
+toml implicit-parent bytes=17 OK root_entries=1 x=Some("table")
+toml array-of-tables bytes=34 OK root_entries=1 x=Some("array of tables")
+toml dotted bytes=11 OK root_entries=1 x=Some("table")
+toml quoted-dotted bytes=13 OK root_entries=2 x=Some("table")
+toml duplicate bytes=7 ERR span=Some(4..5) message="duplicate key `x` in document root"
+toml duplicate-escaped bytes=14 ERR span=Some(4..5) message="duplicate key `x` in document root"
+toml duplicate-inline bytes=12 ERR span=Some(3..4) message="duplicate key `a`"
+toml reopen bytes=15 ERR span=Some(8..9) message="invalid table header\nduplicate key `\"x\"` in document root"
+toml scalar-table-conflict bytes=11 ERR span=Some(4..5) message="invalid table header\nduplicate key `\"x\"` in document root"
+toml dotted-table-conflict bytes=13 ERR span=Some(6..7) message="invalid table header\nduplicate key `\"x\"` in document root"
+toml inline-conflict bytes=15 ERR span=Some(10..11) message="dotted key `x` attempted to extend non-table type (inline table)"
+toml array-table-conflict bytes=14 ERR span=Some(5..6) message="invalid table header\nduplicate key `\"x\"` in document root"
+toml inline-trailing-comma bytes=8 ERR span=Some(6..7) message="invalid inline table\nexpected `}`"
+toml inline-multiline-1.1 bytes=9 ERR span=Some(3..4) message="invalid inline table\nexpected `}`"
+toml escape-e-1.1 bytes=8 ERR span=Some(7..8) message="invalid escape sequence\nexpected `b`, `f`, `n`, `r`, `t`, `u`, `U`, `\\`, `\"`"
+toml escape-x-1.1 bytes=10 ERR span=Some(7..8) message="invalid escape sequence\nexpected `b`, `f`, `n`, `r`, `t`, `u`, `U`, `\\`, `\"`"
+toml short-time-1.1 bytes=9 ERR span=Some(9..9) message="invalid time"
+toml unicode-escaped bytes=16 OK type=string raw=Some("\"\\U0001F600\"") int=None bits=None datetime=None string=Some("😀")
+toml unicode-surrogate bytes=18 ERR span=Some(7..8) message="invalid unicode 4-digit hex code\nvalue is out of range"
+toml control-raw bytes=9 ERR span=Some(6..7) message="invalid basic string"
+toml control-escaped bytes=20 OK type=string raw=Some("\"a\\u0000\\u007fb\"") int=None bits=None datetime=None string=Some("a\0\u{7f}b")
+toml unicode-column bytes=17 ERR span=Some(15..16) message="invalid array\nexpected `]`"
+toml unicode-normalization bytes=14 OK root_entries=2 x=None
+toml multiline bytes=24 OK type=string raw=Some("\"\"\"\r\n雪\\\r\n  😀\r\n\"\"\"") int=None bits=None datetime=None string=Some("雪😀\n")
+toml date bytes=14 OK type=datetime raw=Some("2026-12-01") int=None bits=None datetime=Some(Datetime { date: Some(Date { year: 2026, month: 12, day: 1 }), time: None, offset: None }) string=None
+toml local-time bytes=25 OK type=datetime raw=Some("01:02:03.123456789012") int=None bits=None datetime=Some(Datetime { date: None, time: Some(Time { hour: 1, minute: 2, second: 3, nanosecond: 123456789 }), offset: None }) string=None
+toml local-datetime bytes=23 OK type=datetime raw=Some("2026-12-01 01:02:03") int=None bits=None datetime=Some(Datetime { date: Some(Date { year: 2026, month: 12, day: 1 }), time: Some(Time { hour: 1, minute: 2, second: 3, nanosecond: 0 }), offset: None }) string=None
+toml offset-datetime bytes=29 OK type=datetime raw=Some("2026-12-01T01:02:03+08:00") int=None bits=None datetime=Some(Datetime { date: Some(Date { year: 2026, month: 12, day: 1 }), time: Some(Time { hour: 1, minute: 2, second: 3, nanosecond: 0 }), offset: Some(Custom { minutes: 480 }) }) string=None
+toml invalid-date bytes=14 ERR span=Some(12..13) message="invalid date-time\nvalue is out of range"
+toml invalid-offset bytes=29 ERR span=Some(24..25) message="invalid time offset\nvalue is out of range"
+toml int-min bytes=24 OK type=integer raw=Some("-9223372036854775808") int=Some(-9223372036854775808) bits=None datetime=None string=None
+toml int-max bytes=23 OK type=integer raw=Some("9223372036854775807") int=Some(9223372036854775807) bits=None datetime=None string=None
+toml int-over bytes=23 ERR span=Some(4..5) message="number too large to fit in target type"
+toml hex bytes=11 OK type=integer raw=Some("0xff_ff") int=Some(65535) bits=None datetime=None string=None
+toml hex-over bytes=22 ERR span=Some(4..5) message="number too large to fit in target type"
+toml signed-hex bytes=9 ERR span=Some(6..7) message="expected newline, `#`"
+toml octal bytes=10 OK type=integer raw=Some("0o7_55") int=Some(493) bits=None datetime=None string=None
+toml binary bytes=11 OK type=integer raw=Some("0b10_10") int=Some(10) bits=None datetime=None string=None
+toml int-leading-zero bytes=6 ERR span=Some(5..6) message="expected newline, `#`"
+toml int-negative-zero bytes=6 OK type=integer raw=Some("-0") int=Some(0) bits=None datetime=None string=None
+toml underscore-double bytes=8 ERR span=Some(6..7) message="invalid integer\nexpected digit"
+toml float bytes=21 OK type=float raw=Some("+1_234.000_10E+02") int=None bits=Some(4683216397326992015) datetime=None string=None
+toml float-precise bytes=42 OK type=float raw=Some("0.123456789012345678901234567890123456") int=None bits=Some(4593560419847042655) datetime=None string=None
+toml float-negative-zero bytes=8 OK type=float raw=Some("-0.0") int=None bits=Some(9223372036854775808) datetime=None string=None
+toml float-overflow bytes=9 ERR span=Some(4..5) message="invalid floating-point number"
+toml float-underflow bytes=11 OK type=float raw=Some("1e-9999") int=None bits=Some(0) datetime=None string=None
+toml float-subnormal bytes=10 OK type=float raw=Some("5e-324") int=None bits=Some(1) datetime=None string=None
+toml inf bytes=8 OK type=float raw=Some("+inf") int=None bits=Some(9218868437227405312) datetime=None string=None
+toml nan bytes=8 OK type=float raw=Some("-nan") int=None bits=Some(18444492273895866368) datetime=None string=None
+toml invalid-utf8 bytes=10 ERR utf8 valid_up_to=5 error_len=Some(1)
+toml 257-byte-float bytes=261 OK type=float raw=Some("1.222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222222") int=None bits=Some(4608183218717210852) datetime=None string=None
+json array-depth-63 bytes=127 OK
+toml array-depth-63 bytes=129 OK
+toml dotted-parts-63 bytes=127 OK
+json array-depth-64 bytes=129 OK
+toml array-depth-64 bytes=131 OK
+toml dotted-parts-64 bytes=129 OK
+json array-depth-65 bytes=131 OK
+toml array-depth-65 bytes=133 OK
+toml dotted-parts-65 bytes=131 OK
+json array-depth-79 bytes=159 OK
+toml array-depth-79 bytes=161 OK
+toml dotted-parts-79 bytes=159 OK
+json array-depth-80 bytes=161 OK
+toml array-depth-80 bytes=163 ERR span=Some(81..82) message="recursion limit exceeded"
+toml dotted-parts-80 bytes=161 ERR span=Some(0..1) message="recursion limit exceeded"
+json array-depth-81 bytes=163 OK
+toml array-depth-81 bytes=165 ERR span=Some(81..82) message="recursion limit exceeded"
+toml dotted-parts-81 bytes=163 ERR span=Some(0..1) message="recursion limit exceeded"
+json array-depth-127 bytes=255 OK
+toml array-depth-127 bytes=257 ERR span=Some(81..82) message="recursion limit exceeded"
+toml dotted-parts-127 bytes=255 ERR span=Some(0..1) message="recursion limit exceeded"
+json array-depth-128 bytes=257 ERR Syntax line=1 col=128 message=Error("recursion limit exceeded", line: 1, column: 128)
+toml array-depth-128 bytes=259 ERR span=Some(81..82) message="recursion limit exceeded"
+toml dotted-parts-128 bytes=257 ERR span=Some(0..1) message="recursion limit exceeded"
+json array-depth-129 bytes=259 ERR Syntax line=1 col=128 message=Error("recursion limit exceeded", line: 1, column: 128)
+toml array-depth-129 bytes=261 ERR span=Some(81..82) message="recursion limit exceeded"
+toml dotted-parts-129 bytes=259 ERR span=Some(0..1) message="recursion limit exceeded"
+json array-depth-256 bytes=513 ERR Syntax line=1 col=128 message=Error("recursion limit exceeded", line: 1, column: 128)
+toml array-depth-256 bytes=515 ERR span=Some(81..82) message="recursion limit exceeded"
+toml dotted-parts-256 bytes=513 ERR span=Some(0..1) message="recursion limit exceeded"
+json array-items-65534 bytes=131069 OK
+toml array-items-65534 bytes=131071 OK
+json array-items-65535 bytes=131071 OK
+toml array-items-65535 bytes=131073 OK
+json array-items-65536 bytes=131073 OK
+toml array-items-65536 bytes=131075 OK
+json string-bytes-262144 bytes=262146 OK
+toml string-bytes-262144 bytes=262148 OK
+json string-bytes-262145 bytes=262147 OK
+toml string-bytes-262145 bytes=262149 OK
+json input-bytes-1048575 bytes=1048575 OK
+toml input-bytes-1048575 bytes=1048575 OK
+json input-bytes-1048576 bytes=1048576 OK
+toml input-bytes-1048576 bytes=1048576 OK
+json input-bytes-1048577 bytes=1048577 OK
+toml input-bytes-1048577 bytes=1048577 OK
+timing json input_bytes=65536 samples_ns=[178400, 152079, 156562, 158932, 164773, 159333, 159107] median_ns=159107
+timing toml input_bytes=65536 samples_ns=[595213, 650343, 600658, 596033, 615048, 595172, 713340] median_ns=600658
+timing json input_bytes=131072 samples_ns=[320486, 320365, 314921, 315324, 310034, 311384, 322238] median_ns=315324
+timing toml input_bytes=131072 samples_ns=[1193614, 1211317, 1191045, 1208270, 1228856, 1186467, 1195237] median_ns=1195237
+timing json input_bytes=262144 samples_ns=[628944, 626970, 619845, 622429, 633930, 626254, 619762] median_ns=626254
+timing toml input_bytes=262144 samples_ns=[2431052, 2424241, 2420198, 2374266, 2384475, 2474395, 2433355] median_ns=2424241
+timing json input_bytes=524288 samples_ns=[1295019, 1268097, 1269524, 1271825, 1283256, 1320188, 1283454] median_ns=1283256
+timing toml input_bytes=524288 samples_ns=[4803683, 5540626, 4956239, 5302138, 4819354, 4805034, 4960403] median_ns=4956239
+timing json input_bytes=1048576 samples_ns=[2605743, 2488374, 2641183, 2517152, 2539593, 2499033, 2624572] median_ns=2539593
+timing toml input_bytes=1048576 samples_ns=[10039022, 9571061, 9967935, 9672779, 10252945, 10172813, 10167165] median_ns=10039022
+[stderr]
+   Compiling serde_json v1.0.151
+   Compiling xiao-b4-0-host-probe v0.0.0 (/tmp/xiao-b4-0-kd2j1_v9)
+    Finished `release` profile [optimized] target(s) in 5.07s
+     Running `target/x86_64-unknown-linux-gnu/release/xiao-b4-0-host-probe`
+[exit 0]

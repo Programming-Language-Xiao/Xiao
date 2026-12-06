@@ -1,0 +1,1 @@
+cmd /c git archive --format=tar -o target/b6c/baseline.tar 3bfab051 core/rust stdlib docs/DevDocs/assets/20o-b6/entry-20261203-b6-0; if ($LASTEXITCODE -ne 0) { $global:LASTEXITCODE = $LASTEXITCODE; return }; & "$env:SystemRoot/System32/tar.exe" -xf target/b6c/baseline.tar -C target/b6c/baseline-source

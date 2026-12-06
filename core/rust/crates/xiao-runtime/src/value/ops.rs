@@ -6,15 +6,18 @@
 //! - **不做隐式宽度提升**。`int + sint` 这类跨宽度运算必须先由后端插入
 //!   显式转换，Runtime 收到不匹配的宽度一律报错，避免不同执行路径给出
 //!   不同结果。
-//! - `/` 的静态结果类型是浮点，因此 Runtime 要求两侧都是同宽度浮点。
-//! - `//` 和 `%` 只接受整数，除数为零使用稳定的除零错误身份。
-//! - `lint` / `lfloat` 是尚无算术实现的高精度数值，参与数值运算时明确报错，
-//!   不静默退化为字符串比较。
+//! - 定宽`/`仍要求后端先提升到同宽度浮点；涉及`lint`/`lfloat`时调用
+//!   arithmetic中的精确有限十进制除法，非终止结果为034。
+//! - `//`和`%`支持整数族及已签提升到lfloat的组合；仅定宽float/sfloat
+//!   的组合仍拒绝，零分母使用稳定的013。
+//! - 高精度算子共享有界系数内核，不静默退化为浮点或原始文本比较。
+//!   A4显式转换由conversions实现，A5完整语言接线仍后置。
 
 use xiao_syntax::ScalarType;
-use xiao_types::is_zero_decimal_mantissa;
 
 use super::RuntimeValue;
+use super::arithmetic::{self, Operation};
+use super::conversions;
 use crate::errors::{RuntimeError, RuntimeResult};
 
 /// `str -> bool` 冻结接受的四个拼写。
@@ -62,7 +65,7 @@ impl RuntimeValue {
         Ok(Self::Bool(boolean_parity(*value, amount)))
     }
 
-    /// 执行一元负号；高精度文本只翻转符号，不把值压进定宽整数或浮点。
+    /// 执行一元负号；高精度值经共享接纳和精确系数处理，不做定宽窄化。
     pub fn negate(&self) -> RuntimeResult<Self> {
         match self {
             Self::Int(value) => i64::checked_neg(*value)
@@ -73,8 +76,7 @@ impl RuntimeValue {
                 .ok_or_else(|| RuntimeError::numeric_overflow("sint 一元负号溢出")),
             Self::Float(value) => Ok(Self::Float(-value)),
             Self::Sfloat(value) => Ok(Self::Sfloat(-value)),
-            Self::Lint(value) => toggle_decimal_sign(value, true).map(Self::Lint),
-            Self::Lfloat(value) => toggle_decimal_sign(value, true).map(Self::Lfloat),
+            Self::Lint(_) | Self::Lfloat(_) => arithmetic::negate(self),
             other => Err(RuntimeError::type_mismatch("numeric", other.type_name())),
         }
     }
@@ -82,11 +84,17 @@ impl RuntimeValue {
     /// 执行加法，包括字符串拼接和布尔整数调整。
     pub fn add(&self, other: &Self) -> RuntimeResult<Self> {
         if let Self::Bool(value) = self {
+            if let Self::Lint(text) = other {
+                return arithmetic::adjust_bool(*value, text).map(Self::Bool);
+            }
             return Ok(Self::Bool(boolean_parity(
                 *value,
                 integer_value(other)
                     .ok_or_else(|| RuntimeError::type_mismatch("int", other.type_name()))?,
             )));
+        }
+        if let Some(result) = arithmetic::binary(Operation::Add, self, other) {
+            return result;
         }
         if let (Self::Str(left), Self::Str(right)) = (self, other) {
             let mut value = left.to_string()?;
@@ -104,11 +112,17 @@ impl RuntimeValue {
     /// 执行减法，包括布尔整数调整。
     pub fn subtract(&self, other: &Self) -> RuntimeResult<Self> {
         if let Self::Bool(value) = self {
+            if let Self::Lint(text) = other {
+                return arithmetic::adjust_bool(*value, text).map(Self::Bool);
+            }
             return Ok(Self::Bool(boolean_parity(
                 *value,
                 integer_value(other)
                     .ok_or_else(|| RuntimeError::type_mismatch("int", other.type_name()))?,
             )));
+        }
+        if let Some(result) = arithmetic::binary(Operation::Subtract, self, other) {
+            return result;
         }
         match NumericPair::new(self, other)? {
             NumericPair::Int(left, right) => checked_int64(left, right, i64::checked_sub),
@@ -120,6 +134,9 @@ impl RuntimeValue {
 
     /// 执行乘法。
     pub fn multiply(&self, other: &Self) -> RuntimeResult<Self> {
+        if let Some(result) = arithmetic::binary(Operation::Multiply, self, other) {
+            return result;
+        }
         match NumericPair::new(self, other)? {
             NumericPair::Int(left, right) => checked_int64(left, right, i64::checked_mul),
             NumericPair::Sint(left, right) => checked_int32(left, right, i32::checked_mul),
@@ -130,6 +147,9 @@ impl RuntimeValue {
 
     /// 执行 `/`；静态结果类型是浮点，因此只接受同宽度浮点操作数。
     pub fn divide(&self, other: &Self) -> RuntimeResult<Self> {
+        if let Some(result) = arithmetic::binary(Operation::Divide, self, other) {
+            return result;
+        }
         match NumericPair::new(self, other)? {
             NumericPair::Float(left, right) => finite_float64(left / right),
             NumericPair::Sfloat(left, right) => finite_float32(left / right),
@@ -141,6 +161,9 @@ impl RuntimeValue {
 
     /// 执行整除 `//`，只接受同宽度整数；除数为零报告除零错误。
     pub fn floor_divide(&self, other: &Self) -> RuntimeResult<Self> {
+        if let Some(result) = arithmetic::binary(Operation::FloorDivide, self, other) {
+            return result;
+        }
         match NumericPair::new(self, other)? {
             NumericPair::Int(left, right) => Ok(Self::Int(floor_div_int64(left, right)?)),
             NumericPair::Sint(left, right) => Ok(Self::Sint(floor_div_int32(left, right)?)),
@@ -154,6 +177,9 @@ impl RuntimeValue {
     ///
     /// 结果符号跟随除数，与 `//` 保持 `左 = 商 * 右 + 余` 的一致性。
     pub fn remainder(&self, other: &Self) -> RuntimeResult<Self> {
+        if let Some(result) = arithmetic::binary(Operation::Remainder, self, other) {
+            return result;
+        }
         match NumericPair::new(self, other)? {
             NumericPair::Int(left, right) => Ok(Self::Int(floor_rem_int64(left, right)?)),
             NumericPair::Sint(left, right) => Ok(Self::Sint(floor_rem_int32(left, right)?)),
@@ -168,6 +194,9 @@ impl RuntimeValue {
     /// 整数底数的指数必须非负：负指数会得到整数无法表示的分数结果，而静态层
     /// 已经把它标成整数，因此这里明确拒绝而不是静默返回浮点。
     pub fn power(&self, other: &Self) -> RuntimeResult<Self> {
+        if let Some(result) = arithmetic::binary(Operation::Power, self, other) {
+            return result;
+        }
         match NumericPair::new(self, other)? {
             NumericPair::Int(left, right) => {
                 let exponent = non_negative_exponent(right)?;
@@ -181,28 +210,40 @@ impl RuntimeValue {
                     .map(Self::Sint)
                     .ok_or_else(|| RuntimeError::numeric_overflow("sint 幂运算溢出"))
             }
-            NumericPair::Float(left, right) => finite_float64(left.powf(right)),
+            NumericPair::Float(left, right) => arithmetic::cmath::pow(left, right).map(Self::Float),
             NumericPair::Sfloat(left, right) => finite_float32(left.powf(right)),
         }
     }
 
     /// 执行 `<`。
     pub fn less(&self, other: &Self) -> RuntimeResult<bool> {
+        if let Some(result) = arithmetic::compare(self, other) {
+            return result.map(|ordering| ordering.is_lt());
+        }
         self.compare(other, |value| value < 0.0, |left, right| left < right)
     }
 
     /// 执行 `<=`。
     pub fn less_equal(&self, other: &Self) -> RuntimeResult<bool> {
+        if let Some(result) = arithmetic::compare(self, other) {
+            return result.map(|ordering| ordering.is_le());
+        }
         self.compare(other, |value| value <= 0.0, |left, right| left <= right)
     }
 
     /// 执行 `>`。
     pub fn greater(&self, other: &Self) -> RuntimeResult<bool> {
+        if let Some(result) = arithmetic::compare(self, other) {
+            return result.map(|ordering| ordering.is_gt());
+        }
         self.compare(other, |value| value > 0.0, |left, right| left > right)
     }
 
     /// 执行 `>=`。
     pub fn greater_equal(&self, other: &Self) -> RuntimeResult<bool> {
+        if let Some(result) = arithmetic::compare(self, other) {
+            return result.map(|ordering| ordering.is_ge());
+        }
         self.compare(other, |value| value >= 0.0, |left, right| left >= right)
     }
 
@@ -223,15 +264,21 @@ impl RuntimeValue {
 
     /// 执行显式标量转换。
     ///
-    /// 只实现 02 阶段转换矩阵接受的组合；`lfloat` 的算术与浮点方向转换仍是登记在案的
-    /// 债项，这里明确报错而不是给出近似结果。整数到 `str` 复用稳定文本表示；登记见
-    /// `docs/DevDocs/20c-fourth-batch-int-to-str.md` §8.1。
+    /// 高精度与新增浮点显示交给A4共享内核，保留定宽旧规则及单码点str契约。
+    /// 这里只提供Runtime能力；A5完整语言接线、A6性能与A7整批收口后置。
     pub fn convert_to(&self, target: ScalarType) -> RuntimeResult<Self> {
         let source = self.scalar_type().ok_or_else(|| {
             RuntimeError::invalid_value(format!("{} 不是标量，不能转换", self.type_name()))
         })?;
         if source == target {
-            return Ok(self.clone());
+            return match self {
+                Self::Lint(text) => Self::new_lint(text),
+                Self::Lfloat(text) => Self::new_lfloat(text),
+                _ => Ok(self.clone()),
+            };
+        }
+        if let Some(result) = conversions::convert(self, source, target) {
+            return result;
         }
         match (source, target) {
             (ScalarType::Str, ScalarType::Bool) => self.convert_str_to_bool(),
@@ -245,21 +292,15 @@ impl RuntimeValue {
                     "false"
                 })
             }
-            (ScalarType::Int | ScalarType::Sint | ScalarType::Lint, ScalarType::Str) => {
+            (ScalarType::Int | ScalarType::Sint, ScalarType::Str) => {
                 Self::new_string(self.display_text()?)
             }
             (ScalarType::Sint, ScalarType::Int) => Ok(Self::Int(i64::from(self.sint_value()?))),
             (ScalarType::Int, ScalarType::Sint) => i32::try_from(self.int_value()?)
                 .map(Self::Sint)
                 .map_err(|_| range_error("sint")),
-            (ScalarType::Sint, ScalarType::Lint) => Ok(Self::Lint(self.sint_value()?.to_string())),
-            (ScalarType::Int, ScalarType::Lint) => Ok(Self::Lint(self.int_value()?.to_string())),
-            (ScalarType::Lint, ScalarType::Int) => i64::try_from(self.lint_value()?)
-                .map(Self::Int)
-                .map_err(|_| range_error("int")),
-            (ScalarType::Lint, ScalarType::Sint) => i32::try_from(self.lint_value()?)
-                .map(Self::Sint)
-                .map_err(|_| range_error("sint")),
+            (ScalarType::Sint, ScalarType::Lint) => Self::new_lint(&self.sint_value()?.to_string()),
+            (ScalarType::Int, ScalarType::Lint) => Self::new_lint(&self.int_value()?.to_string()),
             (ScalarType::Sfloat, ScalarType::Float) => {
                 Ok(Self::Float(f64::from(self.sfloat_value()?)))
             }
@@ -286,14 +327,6 @@ impl RuntimeValue {
             }
             (ScalarType::Sfloat, ScalarType::Sint) => {
                 narrow_to_int32(f64::from(self.sfloat_value()?)).map(Self::Sint)
-            }
-            (ScalarType::Lint | ScalarType::Lfloat, _)
-            | (_, ScalarType::Lint | ScalarType::Lfloat) => {
-                Err(RuntimeError::invalid_value(format!(
-                    "{} 与 {} 之间的转换尚未实现",
-                    source.as_str(),
-                    target.as_str()
-                )))
             }
             _ => Err(RuntimeError::invalid_value(format!(
                 "不支持把 {} 转换为 {}",
@@ -363,7 +396,7 @@ impl RuntimeValue {
         Ok(match target {
             ScalarType::Sint => Self::Sint(codepoint as i32),
             ScalarType::Int => Self::Int(codepoint as i64),
-            ScalarType::Lint => Self::Lint(codepoint.to_string()),
+            ScalarType::Lint => return Self::new_lint(&codepoint.to_string()),
             _ => unreachable!("调用方已限定整数目标"),
         })
     }
@@ -408,16 +441,6 @@ impl RuntimeValue {
         }
     }
 
-    /// 读取任意精度整数载荷；文本损坏时复用统一非法值身份。
-    fn lint_value(&self) -> RuntimeResult<i128> {
-        match self {
-            Self::Lint(value) => value
-                .parse::<i128>()
-                .map_err(|_| RuntimeError::invalid_value("lint 不是合法的十进制整数")),
-            _ => Err(RuntimeError::type_mismatch("lint", self.type_name())),
-        }
-    }
-
     /// 读取 `sfloat` 载荷。
     fn sfloat_value(&self) -> RuntimeResult<f32> {
         match self {
@@ -432,31 +455,6 @@ impl RuntimeValue {
             Self::Float(value) => Ok(*value),
             _ => Err(RuntimeError::type_mismatch("float", self.type_name())),
         }
-    }
-}
-
-/// 翻转十进制文本的符号；零值统一为 `0`，非零 `lfloat` 保留原精度文本。
-fn toggle_decimal_sign(value: &str, normalize_zero: bool) -> RuntimeResult<String> {
-    let (negative, digits) = value
-        .strip_prefix('-')
-        .map_or((false, value), |rest| (true, rest));
-    if digits.is_empty()
-        || !digits
-            .bytes()
-            .all(|byte| byte.is_ascii_digit() || matches!(byte, b'.' | b'e' | b'E' | b'+' | b'-'))
-        || !digits.bytes().any(|byte| byte.is_ascii_digit())
-    {
-        return Err(RuntimeError::invalid_value(
-            "高精度数值不是合法的十进制文本",
-        ));
-    }
-    if normalize_zero && is_zero_decimal_mantissa(digits) {
-        return Ok("0".to_owned());
-    }
-    if negative {
-        Ok(digits.to_owned())
-    } else {
-        Ok(format!("-{digits}"))
     }
 }
 
@@ -823,8 +821,8 @@ mod tests {
     }
 
     #[test]
-    /// 验证整数族与 `lint` 的精确加宽/窄化；浮点族仍明确保持未实现。
-    fn high_precision_numerics_are_explicitly_unsupported() {
+    /// 验证整数族与lint精确加宽/窄化，A4已接入小数向零截断。
+    fn high_precision_public_conversions_use_the_a4_kernel() {
         assert_eq!(
             RuntimeValue::Int(1).convert_to(ScalarType::Lint),
             Ok(RuntimeValue::Lint("1".to_owned()))
@@ -840,9 +838,9 @@ mod tests {
                 .code(),
             NUMERIC_OVERFLOW_CODE
         );
-        let error = RuntimeValue::Lfloat("1.0".to_owned())
-            .convert_to(ScalarType::Int)
-            .expect_err("浮点族方向仍未实现");
-        assert!(error.message().contains("尚未实现"));
+        assert_eq!(
+            RuntimeValue::Lfloat("1.0".to_owned()).convert_to(ScalarType::Int),
+            Ok(int(1))
+        );
     }
 }

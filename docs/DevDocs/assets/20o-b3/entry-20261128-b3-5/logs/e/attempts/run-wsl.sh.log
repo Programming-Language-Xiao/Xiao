@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+repo=/mnt/d/project/Xiao/Xiao
+capture=/mnt/d/project/Xiao/.xiao-orchestrator/evidence/b3-5e/preparation
+run_name="$1"
+shift
+perf_root=~/.xiao-b3-5e
+llvm=~/.xiao-b3-4e-rerun2-llvm22/usr
+export LD_LIBRARY_PATH="$llvm/lib/x86_64-linux-gnu:$llvm/lib/llvm-22/lib"
+export XIAO_CLANG="$llvm/lib/llvm-22/bin/clang"
+export XIAO_LLVM_AS="$llvm/lib/llvm-22/bin/llvm-as"
+export XIAO_LLC="$llvm/lib/llvm-22/bin/llc"
+export XIAO_B3_WINDOWS_GIT=1
+export CARGO_TARGET_DIR="$perf_root/target"
+mkdir -p "$perf_root"
+cd "$repo"
+status=0
+python3 -B -X utf8 tools/gates/b3-log-performance.py --target x86_64-unknown-linux-gnu \
+    --output-dir "$perf_root/$run_name" "$@" \
+    > "$capture/$run_name.stdout.log" 2> "$capture/$run_name.stderr.log" || status=$?
+printf '%s\n' "$status" > "$capture/$run_name.exit.txt"
+tail -n 5 "$capture/$run_name.stdout.log"
+cat "$capture/$run_name.stderr.log"
+exit "$status"

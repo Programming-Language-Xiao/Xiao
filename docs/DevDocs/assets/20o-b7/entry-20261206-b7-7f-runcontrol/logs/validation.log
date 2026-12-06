@@ -1,0 +1,121 @@
+workspace
+argv=["cargo", "test", "--locked", "--manifest-path", "core/rust/Cargo.toml", "--workspace", "--no-fail-fast"]
+groups=210 passed=2007 failed=1 ignored=88
+20o_b3_carrier::carrier_capabilities_and_run_control 触发两秒截止，未写入预期 control.txt。
+{
+  "code": "X09-DRIVER-002",
+  "exit": 2,
+  "files": {
+    "seed.txt": "before"
+  },
+  "result": "Rejected(DriverError { phase: Control, code: \"X09-DRIVER-002\", path: None, message: \"运行在驱动器边界超过超时期限\", report: None })"
+}
+exit=101
+
+workspace-b3-retry
+argv=["cargo", "test", "--locked", "--manifest-path", "core/rust/Cargo.toml", "-p", "xiao-driver", "--test", "20o_b3_carrier", "--", "carrier_capabilities_and_run_control", "--exact", "--nocapture", "--test-threads=1"]
+groups=1 passed=0 failed=1 ignored=0
+20o_b3_carrier::carrier_capabilities_and_run_control 触发两秒截止，未写入预期 control.txt。
+{
+  "code": "X09-DRIVER-002",
+  "exit": 2,
+  "files": {
+    "seed.txt": "before"
+  },
+  "result": "Rejected(DriverError { phase: Control, code: \"X09-DRIVER-002\", path: None, message: \"运行在驱动器边界超过超时期限\", report: None })"
+}
+exit=101
+
+workspace-linux
+argv=["cargo", "test", "--locked", "--manifest-path", "core/rust/Cargo.toml", "--workspace", "--no-fail-fast"]
+groups=210 passed=2009 failed=0 ignored=90
+Linux 文件系统内从基线 tar 展开，按本回执源文件摘要叠加 B7-7F 工作树差异。
+B3-6D carrier_capabilities_and_run_control ... ok
+exit=0
+
+clippy
+argv=["cargo", "clippy", "--locked", "--manifest-path", "core/rust/Cargo.toml", "--workspace", "--all-targets", "--", "-D", "warnings"]
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.35s
+exit=0
+
+clippy-b7-evidence
+argv=["cargo", "clippy", "--locked", "--manifest-path", "core/rust/Cargo.toml", "-p", "xiao-driver", "-p", "xiao-vm", "-p", "xiao-runtime", "--lib", "--tests", "--features", "xiao-driver/b7-evidence", "--", "-D", "warnings"]
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.56s
+exit=0
+
+fmt
+argv=["cargo", "fmt", "--all", "--manifest-path", "core/rust/Cargo.toml", "--", "--check"]
+exit=0
+
+coverage
+argv=["bun", "run", "check:coverage"]
+$ bun tools/doc-coverage/src/cli.ts
+总体：14162/15670（90.38%）
+公共 API：6537/6537（100.00%）
+状态：通过
+exit=0
+
+docs
+argv=["bun", "run", "check:docs"]
+$ bun tools/repo-check/src/cli.ts docs
+通过：未发现 A0 规则问题。
+exit=0
+
+layout
+argv=["bun", "run", "check:layout"]
+$ bun tools/repo-check/src/cli.ts layout
+通过：未发现 A0 规则问题。
+exit=0
+
+usedocs
+argv=["bun", "run", "check:usedocs"]
+$ bun tools/repo-check/src/cli.ts usedocs
+通过：未发现 A0 规则问题。
+exit=0
+
+git-diff
+argv=["cmd", "/c", "git", "diff", "--check"]
+Git 换行转换提示 11 条。
+exit=0
+
+receipt-diff
+argv=["cmd", "/c", "git", "diff", "--check"]
+临时索引从 HEAD 初始化，以 intent-to-add 纳入本批新增文件。
+Git 换行转换提示 3774 条。
+exit=0
+
+frozen-diff
+argv=["cmd", "/c", "git", "diff", "--exit-code", "--", "core/rust/Cargo.lock", "tests/benchmarks/Cargo.lock", "core/rust/crates/xiao-intrinsics", "core/rust/crates/xiao-runtime-abi", "stdlib", "docs/DevDocs/20o-b7-0-freeze.md"]
+exit=0
+
+release-build
+argv=["cargo", "build", "--locked", "--release", "--manifest-path", "core/rust/Cargo.toml", "-p", "xiao-driver", "--bin", "xiao-core"]
+    Finished `release` profile [optimized] target(s) in 0.59s
+exit=0
+
+release-features
+argv=["cargo", "tree", "--locked", "--manifest-path", "core/rust/Cargo.toml", "-p", "xiao-driver", "-e", "normal,build,features"]
+b7-evidence 或 test-failpoints 特性边数为 0。
+exit=0
+
+release-artifact-features
+argv=["cargo", "build", "--locked", "--release", "--manifest-path", "core/rust/Cargo.toml", "-p", "xiao-driver", "--bin", "xiao-core", "--message-format=json"]
+Finished `release` profile [optimized] target(s) in 0.88s
+xiao_runtime features=[] fresh=True
+xiao_vm features=[] fresh=True
+xiao_driver features=[] fresh=True
+xiao-core features=[] fresh=True
+exit=0
+
+gate-guards
+argv=null
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 74 filtered out; finished in 0.00s
+empty_selector_subprocess_exit=0 exact_test_passed=false
+usage: b7-evidence.py [-h]
+                      --target {x86_64-pc-windows-msvc,x86_64-unknown-linux-gnu,aarch64-apple-darwin}
+                      --output-dir OUTPUT_DIR
+b7-evidence.py: error: 目标 aarch64-apple-darwin 与当前 Rust 宿主不符（rustc 1.96.0 (ac68faa20 2026-05-25), binary: rustc, commit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96, commit-date: 2026-05-25, host: x86_64-pc-windows-msvc, release: 1.96.0, LLVM version: 22.1.2）
+wrong_target_exit=2 evidence_created=false
+exit=0

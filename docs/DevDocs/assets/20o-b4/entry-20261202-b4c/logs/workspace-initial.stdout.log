@@ -1,0 +1,469 @@
+
+running 26 tests
+test tests::archive_index_entry_validation_is_symmetric ... ok
+test tests::archive_index_rejects_unknown_required_features ... ok
+test tests::archive_index_extended_metadata_round_trips_without_changing_old_fields ... ok
+test tests::archive_index_generator_follows_its_schema_version ... ok
+test tests::archive_rejects_unknown_capabilities_and_overflowing_interface_version ... ok
+test tests::archive_requires_new_feature_and_version_fields ... ok
+test tests::archive_requirements_round_trip_is_canonical ... ok
+test tests::cleanup_plan_defers_invalid_object_isolation_until_apply ... ok
+test tests::cleanup_rechecks_references_added_after_plan_creation ... ok
+test tests::cleanup_archive_reference_protects_its_object ... ok
+test tests::cleanup_reference_source_failure_is_conservative ... ok
+test tests::cleanup_plan_protects_project_lock_references_and_apply_is_explicit ... ok
+test tests::cleanup_revalidates_and_quarantines_object_changed_after_plan ... ok
+test tests::digest_and_sharded_xiaoc_object_are_deterministic ... ok
+test tests::corrupt_object_is_quarantined ... ok
+test tests::conservative_reference_set_protects_objects_when_sources_are_unavailable ... ok
+test tests::indexes_round_trip_deterministically_and_reject_unknown_major ... ok
+test tests::index_store_commits_global_snapshot_atomically ... ok
+test tests::new_archive_feature_rejects_legacy_reader_without_changing_global_index ... ok
+test tests::interrupted_object_write_cleans_temporary_input ... ok
+test tests::global_index_can_rebuild_from_verified_objects_and_query_both_directions ... ok
+test tests::seeded_index_mutations_never_panic_and_are_rejected_without_io_errors ... ok
+test tests::xiaoc_validation_comes_from_authoritative_codec ... ok
+test tests::indexes_remain_readable_while_their_write_locks_are_held ... ok
+test tests::scan_quarantines_objects_with_invalid_names_or_shards ... ok
+test tests::objects_are_read_only_and_hash_collisions_quarantine_both_inputs ... ok
+
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.24s
+
+
+running 33 tests
+test encode::tests::bad_references_and_fixed_width_overflow_are_rejected ... ok
+test encode::tests::damaged_inputs_are_rejected_structurally ... ok
+test encode::tests::check_expected_type_round_trips_in_both_widths ... ok
+test encode::tests::all_opcodes_and_abi_fields_round_trip_in_both_widths ... ok
+test encode::tests::fixed_width_reports_the_overflowing_handler_binding ... ok
+test encode::tests::resource_constant_is_rejected_with_fatal_identity_at_encode_boundary ... ok
+test encode::tests::scalar_and_release_tags_have_one_bidirectional_mapping ... ok
+test encode::tests::set_tags_have_explicit_bidirectional_mapping ... ok
+test encode::tests::unsigned_and_signed_leb128_cover_integer_boundaries ... ok
+test encode::tests::decoded_intrinsic_ids_are_checked_in_both_operand_widths ... ok
+test liveness::tests::does_not_invent_fallthrough_and_tracks_explicit_branch ... ok
+test liveness::tests::protected_blocks_keep_handler_inputs_live ... ok
+test liveness::tests::release_plan_is_an_indirect_register_use ... ok
+test lower::expr::tests::unresolved_type_variables_keep_set_only_operators_and_membership_lowerable ... ok
+test optimize::tests::o0_skips_semantic_passes_without_claiming_optimization ... ok
+test optimize::tests::optimization_pipeline_preserves_observable_operation_families ... ok
+test optimize::tests::standard_passes_report_snapshots_and_skip_reasons ... ok
+test optimize::tests::unreachable_block_pass_remaps_targets_and_keeps_execution_blocks ... ok
+test optimize::tests::unreachable_protected_region_is_kept_for_handler_remapping ... ok
+test sig::tests::intrinsic_id_round_trips_full_u32_through_two_u16_slots ... ok
+test sig::tests::zero_intrinsic_id_is_preserved_for_validator_rejection ... ok
+test verify::tests::finally_subroutine_cannot_fall_through_into_continuation ... ok
+test verify::tests::production_entry_distinguishes_known_unsupported ... ok
+test verify::tests::production_entry_rejects_resource_constant_boundary ... ok
+test verify::tests::production_entry_rejects_unsupported_as_internal_error ... ok
+test verify::tests::program_level_categories_are_not_used_for_function_validation ... ok
+test xiaoc::tests::inferred_concurrency_types_require_abi_features_before_vm_load ... ok
+test xiaoc::tests::malformed_random_bytes_never_panic ... ok
+test xiaoc::tests::rejects_truncation_overlap_unknown_required_and_compression ... ok
+test xiaoc::tests::round_trip_is_deterministic_and_variable_length_header_is_supported ... ok
+test xiaoc::tests::runtime_requirements_reject_unknown_features_and_old_abi ... ok
+test encode::tests::module_dependency_direction_is_acyclic ... ok
+test encode::tests::concurrency_plans_round_trip_in_both_widths ... ok
+
+test result: ok. 33 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.48s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+test root_and_research_paths_share_the_production_verifier ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 2 tests
+test cmath_unknown_intrinsic_ids_are_rejected_before_encoding ... ok
+test cmath_intrinsics_round_trip_tac_and_bytecode_without_version_changes ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+
+running 2 tests
+test base_xiaoc_decodes ... ok
+test seeded_xiaoc_mutations_never_panic_and_are_rejected_with_stable_codes ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+
+running 27 tests
+test decodes_string_literals_like_the_type_layer ... ok
+test assigns_register_classes ... ok
+test consumes_runtime_checks_for_set_compound_assignment ... ok
+test encodes_program_using_set_operation ... ok
+test keeps_quote_characters_inside_string_literals ... ok
+test encodes_try_finally_handler ... ok
+test lowers_advanced_selector_plan ... ok
+test lowers_container_literals ... ok
+test keeps_register_classes_local_to_each_function ... ok
+test lowers_exact_index_with_signed_step ... ok
+test lowers_exception_handlers_and_finally_subroutine ... ok
+test lowers_scalar_arithmetic ... ok
+test lowers_functions_separately ... ok
+test lowers_for_iteration_cfg ... ok
+test promotes_cross_width_operands ... ok
+test lowers_set_checks_for_both_operands ... ok
+test lowers_string_boolean_runtime_check ... ok
+test nested_set_operation_does_not_bind_check_to_selector_source ... ok
+test references_existing_release_plans ... ok
+test set_instructions_have_no_jump_targets ... ok
+test rebuilds_control_flow_blocks ... ok
+test separates_backticked_from_plain_bindings ... ok
+test releases_temporary_heap_values ... ok
+test shares_the_escape_table_with_the_type_layer ... ok
+test unary_minus_keeps_float_width ... ok
+test unary_not_compares_against_false ... ok
+test synthesizes_call_signatures ... ok
+
+test result: ok. 27 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+
+running 61 tests
+test artifact::tests::composition_keeps_declared_and_observed_components_separate ... ok
+test artifact::tests::declares_link_dependencies_of_reachable_runtime_symbols ... ok
+test artifact::tests::derives_reachable_runtime_components_from_llvm_control_flow ... ok
+test artifact::tests::bound_coff_map_rejects_unclassified_runtime_symbol ... ok
+test artifact::tests::dynamic_artifact_reports_runtime_dependency_fact ... ok
+test artifact::tests::keeps_unclassified_runtime_symbols_visible ... ok
+test artifact::tests::maps_runtime_symbols_to_declared_component_names ... ok
+test artifact::tests::normalizes_macho_leading_underscore_without_touching_other_symbols ... ok
+test artifact::tests::parses_arm64_slice_from_fat_macho ... ok
+test artifact::tests::parses_controlled_elf_symbols ... ok
+test artifact::tests::parses_controlled_macho_symbols_and_normalizes_prefix ... ok
+test artifact::tests::parses_controlled_pe_coff_symbols ... ok
+test artifact::tests::parses_fat_macho_slice_with_independent_endianness ... ok
+test artifact::tests::declared_runtime_component_is_observable_for_each_format ... ok
+test artifact::tests::readable_coff_rejects_unclassified_runtime_symbol ... ok
+test artifact::tests::rejects_byte_offset_that_cannot_fit_usize ... ok
+test artifact::tests::skips_elf_file_records_without_hiding_runtime_functions ... ok
+test artifact::tests::static_artifact_with_runtime_symbol_is_rejected ... ok
+test artifact::tests::debug_symbol_is_required_only_for_debug_artifacts ... ok
+test artifact::tests::stripped_symbol_tables_are_not_accepted_as_trimming_evidence ... ok
+test artifact::tests::symbol_table_comparison_never_equates_unavailable_reports ... ok
+test artifact::tests::pe_symbol_table_status_reflects_actual_coff_table ... ok
+test artifact::tests::static_artifact_with_runtime_dependency_is_rejected ... ok
+test baseline::tests::median_and_noise_are_stable ... ok
+test baseline::tests::rejects_non_finite_samples_and_exposes_noise_gate ... ok
+test baseline::tests::rejects_uncontrolled_sample_shapes ... ok
+test dynamic::release::storage_tests::only_literal_alloca_counts_can_move_to_entry ... ok
+test dynamic::imports::tests::namespace_selection_does_not_expand_unselected_siblings ... ok
+test native_concurrency::tests::duplicate_spans_are_rejected ... ok
+test native_concurrency::tests::metadata_must_match_one_typed_call_and_cannot_intercept_another_module ... ok
+test native_concurrency::tests::module_concurrency_is_rejected_structurally ... ok
+test native_concurrency::tests::orphan_concurrency_facts_are_rejected ... ok
+test native_concurrency::tests::plan_indexes_ir_calls_without_name_resolution ... ok
+test native_concurrency::tests::unknown_operation_is_fail_closed ... ok
+test native_metadata::tests::native_metadata_codec_is_bounded_and_exact ... ok
+test native_metadata::tests::native_metadata_does_not_scan_for_magic ... ok
+test native_metadata::tests::native_metadata_requirements_reject_incompatible_inputs ... ok
+test native_metadata::tests::native_metadata_emission_uses_the_declared_target ... ok
+test optimization::tests::extension_switches_are_explicitly_rejected_until_frozen ... ok
+test optimization::tests::plan_keeps_extensions_off_and_fingerprint_stable ... ok
+test optimization::tests::runtime_report_explains_retained_and_removed_components ... ok
+test reproducible::tests::binary_layout_whitelist_is_explicit ... ok
+test reproducible::tests::normalizes_debug_paths_in_place_and_records_offsets ... ok
+test reproducible::tests::normalizes_elf_gnu_build_id ... ok
+test reproducible::tests::normalizes_paths_times_and_symbol_order ... ok
+test reproducible::tests::normalizes_pe_debug_directory_timestamp ... ok
+test reproducible::tests::normalizes_pe_timestamp_and_records_the_field ... ok
+test reproducible::tests::records_unix_and_windows_path_fields_separately ... ok
+test target::tests::controlled_targets_validate_equally ... ok
+test target::tests::host_target_architecture_matches_compile_time_target ... ok
+test target::tests::invalid_fixed_width_and_format_are_rejected ... ok
+test toolchain::tests::native_library_list_is_fingerprinted ... ok
+test toolchain::tests::normalizes_case_insensitive_windows_tokens ... ok
+test toolchain::tests::parses_windows_native_static_libraries ... ok
+test toolchain::tests::preserves_unix_native_static_libraries ... ok
+test toolchain::tests::posix_startup_shim_waits_for_readiness ... ok
+test toolchain::tests::rejects_missing_native_static_library_marker ... ok
+test toolchain::tests::startup_shim_embeds_only_diagnostics_basename ... ok
+test toolchain::tests::windows_startup_shim_opens_console_and_waits_for_readiness ... ok
+test dynamic::architecture_tests::module_dependency_direction_is_acyclic ... ok
+test artifact::tests::verifies_release_debug_and_stripped_modes_independently ... ok
+
+test result: ok. 61 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.35s
+
+
+running 5 tests
+test ci_performance_baseline_is_platform_scoped ... ignored, 需要 XIAO_CLANG / XIAO_LLVM_AS / XIAO_LLC / XIAO_RUNTIME_LIBRARY / XIAO_TARGET_TRIPLE / XIAO_DIAGNOSTICS_PATH；准备方式见 10D §4
+test real_artifact_reproducibility_is_byte_comparable ... ignored, 需要 XIAO_CLANG / XIAO_LLVM_AS / XIAO_LLC / XIAO_RUNTIME_LIBRARY / XIAO_TARGET_TRIPLE / XIAO_DIAGNOSTICS_PATH；准备方式见 10D §4
+test real_artifact_strip_modes_all_optimization_levels ... ignored, 需要 XIAO_CLANG / XIAO_LLVM_AS / XIAO_LLC / XIAO_RUNTIME_LIBRARY / XIAO_TARGET_TRIPLE / XIAO_DIAGNOSTICS_PATH / XIAO_STRIP；准备方式见 10D §4
+test real_debug_activation_survives_all_optimization_levels ... ignored, 需要 XIAO_CLANG / XIAO_LLVM_AS / XIAO_LLC / XIAO_RUNTIME_LIBRARY / XIAO_TARGET_TRIPLE / XIAO_DIAGNOSTICS_PATH；准备方式见 10D §4
+test real_symbol_table_and_debug_path_evidence ... ignored, 需要 XIAO_CLANG / XIAO_LLVM_AS / XIAO_LLC / XIAO_RUNTIME_LIBRARY / XIAO_TARGET_TRIPLE / XIAO_DIAGNOSTICS_PATH；准备方式见 10D §4
+
+test result: ok. 0 passed; 0 failed; 5 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 24 tests
+test emits_terminated_elif_false_path ... ok
+test emits_checked_integer_arithmetic ... ok
+test debug_startup_shim_precedes_user_entry ... ok
+test entry_observation_is_explicit ... ok
+test lowers_boolean_equality ... ok
+test lowers_constant_integer_power_with_checked_multiplication ... ok
+test accepts_fixed_named_and_rejects_expanded_arguments ... ok
+test lowers_float_and_bool_scalars ... ok
+test lowers_float_power_with_valid_intrinsic_signature ... ok
+test lowers_integer_division_to_float ... ok
+test lowers_runtime_values_with_abi ... ok
+test lowers_logical_and_rejects_identity_in_raw_ir ... ok
+test optional_corrupt_llvm_is_rejected ... ignored, 需要 XIAO_CLANG；准备方式见 10D §4
+test optional_entry_observation_tracks_runtime_branch ... ignored, 需要 XIAO_CLANG 与 XIAO_TARGET_TRIPLE；准备方式见 10D §4
+test optional_external_access_violation_remains_fatal ... ignored, 需要 XIAO_CLANG、XIAO_RUNTIME_LIBRARY 与 XIAO_TARGET_TRIPLE；准备方式见 10D §4
+test optional_external_illegal_instruction_remains_fatal ... ignored, 需要 XIAO_CLANG、XIAO_RUNTIME_LIBRARY 与 XIAO_TARGET_TRIPLE；准备方式见 10D §4
+test optional_real_llvm_round_trip ... ignored, 需要 XIAO_CLANG（可选 XIAO_LLVM_AS）与 XIAO_TARGET_TRIPLE；准备方式见 10D §4
+test optional_static_numeric_failure_boundaries_match_runtime_contract ... ignored, 需要 XIAO_CLANG、XIAO_RUNTIME_LIBRARY 与 XIAO_TARGET_TRIPLE；准备方式见 10D §4
+test optional_static_overflow_uses_recoverable_runtime_report ... ignored, 需要 XIAO_CLANG、XIAO_RUNTIME_LIBRARY 与 XIAO_TARGET_TRIPLE；准备方式见 10D §4
+test missing_toolchain_is_structured ... ok
+test lowers_scalar_calls_and_control_flow ... ok
+test respects_declared_scalar_width ... ok
+test ordinary_static_artifact_does_not_activate_diagnostics ... ok
+test static_runtime_components_follow_emitted_symbols ... ok
+
+test result: ok. 17 passed; 0 failed; 7 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 28 tests
+test accepts_identity_dynamic_cast ... ok
+test decodes_string_escapes_before_llvm_emission ... ok
+test debug_dynamic_artifact_activates_diagnostic_session ... ok
+test dynamic_dictionary_member_reports_table_type_mismatch ... ok
+test dynamic_entry_observation_is_explicit ... ok
+test emits_sysv_runtime_value_layout ... ok
+test emits_complete_table_descriptor ... ok
+test dynamic_table_member_uses_value_pointer_and_valid_payload_index ... ok
+test fatal_error_intrinsic_is_still_rejected ... ok
+test emits_windows_indirect_runtime_abi_calls ... ok
+test lowers_dictionary_with_runtime_component ... ok
+test function_body_dynamic_condition_has_closed_labels ... ok
+test lowers_array_and_preserves_runtime_components ... ok
+test function_error_constructor_borrows_parameter_slots ... ok
+test lowers_dynamic_boolean_if ... ok
+test lowers_empty_singleton_declaration ... ok
+test lowers_dynamic_error_constructor_arguments_to_runtime_abi ... ok
+test lowers_input_intrinsic_to_runtime_abi ... ok
+test lowers_non_identity_dynamic_cast ... ok
+test lowers_non_text_error_constructor_argument_to_runtime_check ... ok
+test lowers_error_constructor_intrinsics_to_runtime_abi ... ok
+test optional_llvm_accepts_dynamic_table_module ... ignored, 需要 XIAO_LLVM_AS 与 XIAO_TARGET_TRIPLE；准备方式见 10D §4
+test lowers_runtime_check_to_abi ... ok
+test lowers_print_intrinsic_to_runtime_abi ... ok
+test ordinary_dynamic_artifact_does_not_activate_diagnostics ... ok
+test lowers_str_intrinsic_to_runtime_cast ... ok
+test rejects_table_declaration_without_signature ... ok
+test rejects_table_constructor_arguments_until_init_abi_exists ... ok
+
+test result: ok. 27 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+
+running 6 tests
+test optional_llvm_accepts_error_path_module ... ignored, 需要 XIAO_LLVM_AS；准备方式见 10D §4
+test optional_stackrestore_runtime_probe ... ignored, 需要真实 clang；准备方式见 10D §4
+test rejects_fatal_catch_type ... ok
+test lowers_recoverable_error_path ... ok
+test emits_language_context_and_release_trace_hooks ... ok
+test lowers_nonlocal_control_exits_through_cleanup_chain ... ok
+
+test result: ok. 4 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+
+running 4 tests
+test missing_selected_body_cannot_fall_back_to_another_module ... ok
+test imports_and_internal_calls_keep_all_real_module_definitions ... ok
+test transitive_imports_bind_dependencies_and_terminate_cycles ... ok
+test unreachable_module_cannot_pull_in_planned_cmath ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+
+running 8 tests
+test parser::tests::rejects_executable_values ... ok
+test parser::tests::rejects_colon_dictionary_separator ... ok
+test validation::tests::accepts_optimization_configuration_fields ... ok
+test parser::tests::parses_static_project_config ... ok
+test validation::tests::rejects_invalid_optimization_level ... ok
+test validation::tests::rejects_unknown_project_field ... ok
+test validation::tests::rejects_unsafe_export_path ... ok
+test validation::tests::requires_project_identity_for_project_entry ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 13 tests
+test canonical_fingerprint_input_distinguishes_order_and_value_types ... ok
+test accepts_optimization_table ... ok
+test accepts_multiline_arrays ... ok
+test accepts_explicit_resource_mapping ... ok
+test canonical_fingerprint_input_is_stable_and_span_free ... ok
+test malformed_inputs_do_not_panic ... ok
+test normalizes_relative_export_path ... ok
+test preserves_recursive_static_values ... ok
+test rejects_duplicate_keys_and_tables ... ok
+test rejects_executable_constructs ... ok
+test rejects_unknown_schema_nodes ... ok
+test validates_project_identity_and_exports ... ok
+test rejects_unsafe_resource_paths ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+test config_spec_snapshots_are_executed ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 18 tests
+test tests::builds_error_with_span ... ok
+test tests::accumulator_uses_first_error_as_primary ... ok
+test tests::container_errors_keep_stable_identity ... ok
+test tests::distinguishes_fatal_report ... ok
+test tests::division_by_zero_keeps_operator_identity ... ok
+test tests::error_type_registry_is_finite_and_shared ... ok
+test tests::keeps_error_context_and_stack ... ok
+test tests::builtin_localized_facade_preserves_report_identity ... ok
+test tests::localized_report_keeps_runtime_reason_parameter ... ok
+test tests::preserves_backend_location ... ok
+test tests::localized_report_uses_catalog_and_preserves_default_text ... ok
+test tests::preserves_language_independent_params ... ok
+test tests::numeric_foundation_errors_have_distinct_identity_and_catalog_entries ... ok
+test tests::reports_suppressed_without_replacing_primary ... ok
+test window::tests::diagnostic_frame_round_trips ... ok
+test window::tests::fatal_events_use_fatal_level ... ok
+test window::tests::oversized_frame_is_rejected_before_allocation ... ok
+test window::tests::activation_is_persistent_and_absent_for_release_shape ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.82s
+
+
+running 8 tests
+test tests::connected_mode_requires_endpoint_and_token ... ok
+test tests::locale_argument_is_normalized ... ok
+test tests::hold_duration_defaults_and_rejects_invalid_values ... ok
+test tests::invalid_parent_pid_is_rejected ... ok
+test tests::standalone_arguments_accept_parent_pid ... ok
+test tests::standalone_arguments_accept_ready_file ... ok
+test tests::standalone_arguments_allow_missing_parent_for_manual_preview ... ok
+test tests::zero_parent_pid_is_rejected ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 7 tests
+test tests::outline_defaults_to_false ... ok
+test tests::declaration_head_covers_common_shapes ... ok
+test tests::rejects_unsupported_protocol_version ... ok
+test tests::declaration_end_line_uses_full_item_span ... ok
+test tests::parses_public_and_private_items ... ok
+test tests::reports_parse_errors ... ok
+test tests::outline_lines_match_line_and_end_line ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 72 tests
+test compatibility::tests::standard_library_identity_is_parallel_to_existing_compatibility_versions ... ok
+test compatibility::tests::matrix_contains_no_unfrozen_migration_claim ... ok
+test compatibility::tests::matrix_is_generated_from_current_versions_and_has_every_axis ... ok
+test diagnostics::tests::disconnected_window_does_not_change_event_handling ... ok
+test diagnostics::tests::missing_terminal_renderer_is_an_explicit_startup_failure ... ok
+test diagnostics::tests::real_terminal_session_is_environment_gated ... ignored, 需要真实终端模拟器；准备方式见 10D §4.2
+test diagnostics::tests::persistent_diagnostic_logs_redact_sensitive_payloads ... ok
+test diagnostics::tests::runtime_events_keep_required_structured_identity ... ok
+test diagnostics::tests::terminal_candidates_forward_locale ... ok
+test diagnostics::tests::terminal_candidates_have_stable_platform_order ... ok
+test diagnostics::tests::focus_rules_match_module_and_source ... ok
+test module_loader::tests::executable_standard_module_registration_is_explicit ... FAILED
+test diagnostics::tests::unwritable_log_target_is_reported_without_startup_failure ... ok
+test module_loader::tests::removed_standard_library_module_is_not_loadable ... ok
+test diagnostics::tests::runtime_error_events_keep_localized_message_fields ... ok
+test protocol::package_view::tests::duplicate_roots_are_rejected ... ok
+test protocol::package_view::tests::active_and_global_views_do_not_leak ... ok
+test protocol::tests::artifact_runtime_facts_round_trip ... ok
+test protocol::architecture_tests::module_dependency_direction_is_acyclic ... ok
+test protocol::tests::build_rejects_unknown_target_before_toolchain ... ok
+test protocol::tests::build_request_round_trips_toolchain_and_config_fields ... ok
+test module_loader::tests::cmath_source_removal_is_observed_by_the_actual_vm_loader ... FAILED
+test protocol::package_view::tests::interface_query_does_not_execute_module ... ok
+test protocol::tests::cache_clean_protocol_deletes_unreferenced_objects ... ok
+test protocol::tests::cache_list_returns_structured_result ... ok
+test protocol::tests::debug_build_requires_diagnostics_path ... ok
+test protocol::tests::diagnostics_component_is_staged_next_to_executable ... ok
+test protocol::tests::cache_clean_protocol_reads_archive_references ... ok
+test protocol::tests::environment_request_generates_stable_metadata ... ok
+test protocol::tests::frame_and_request_errors_keep_distinct_codes ... ok
+test protocol::tests::frame_uses_eight_byte_big_endian_payload_length ... ok
+test protocol::tests::hello_advertises_test_capability ... ok
+test protocol::tests::cache_clean_protocol_reads_project_lock_from_directory ... ok
+test protocol::tests::protocol_run_accepts_nonzero_optimization_level ... ok
+test protocol::tests::read_frame_accepts_clean_eof_and_rejects_truncation ... ok
+test protocol::tests::read_frame_rejects_oversized_payload_before_allocating ... ok
+test protocol::tests::real_source_run_maps_cancel_to_artifact_rejected ... ok
+test protocol::tests::real_source_run_returns_structured_result_without_text_parsing ... ok
+test protocol::tests::repl_packages_request_validates_environment_without_renaming_package_operation ... ok
+test protocol::tests::run_archive_honors_zero_timeout_before_reading_archive ... ok
+test protocol::tests::run_archive_missing_file_has_stable_error ... ok
+test protocol::tests::run_environment_admission_has_stable_diagnostics ... ok
+test protocol::tests::run_environment_omission_and_explicit_empty_are_distinct ... ok
+test protocol::tests::run_environment_rejects_malformed_wire_pairs ... ok
+test protocol::tests::run_environment_round_trips_and_admits_explicit_pairs ... ok
+test protocol::tests::cache_clean_protocol_rejects_broken_archive_before_deleting ... ok
+test protocol::tests::run_locale_is_optional_and_does_not_change_machine_error_fields ... ok
+test protocol::tests::runtime_config_can_be_replaced ... ok
+test protocol::tests::run_locale_renders_known_message_and_preserves_missing_id_with_params ... ok
+test protocol::tests::runtime_config_freeze_is_deterministic_and_validated ... ok
+test protocol::tests::service_requires_hello_as_first_frame ... ok
+test protocol::tests::service_round_trips_hello_run_and_shutdown_frames ... ok
+test protocol::tests::package_request_missing_lock_does_not_create_environment ... ok
+test protocol::tests::test_request_rejects_empty_case_list ... ok
+test protocol::tests::test_locale_renders_diagnostics_inside_each_case ... ok
+test protocol::tests::version_mismatch_is_machine_readable ... ok
+test protocol::tests::verify_missing_artifact_has_stable_error ... ok
+test run::tests::cancellation_and_zero_timeout_are_structured_control_errors ... ok
+test protocol::tests::test_request_preserves_case_order_and_aggregates_results ... ok
+test run::tests::concurrency_shared_and_lock_reaches_vm ... ok
+test run::tests::concurrency_pool_submit_wait_shutdown_reaches_vm ... ok
+test run::tests::corrupted_tac_is_rejected_before_execution ... ok
+test run::tests::fs_cleanup_report_is_suppressed_under_the_driver_control_identity ... ok
+test run::tests::frontend_failure_keeps_structured_diagnostics ... ok
+test run::tests::nonzero_optimization_levels_run_through_bytecode_pipeline ... ok
+test run::tests::migrated_intrinsics_keep_existing_vm_semantics ... ok
+test run::tests::print_intrinsic_reaches_vm_output_event ... ok
+test run::tests::removal_verification_print_contract_and_vm_binding ... ok
+test run::tests::concurrency_runtime_create_spawn_join_reaches_vm ... ok
+test run::tests::structurally_invalid_tac_uses_internal_diagnostic ... ok
+test run::tests::runs_frontend_to_vm_without_an_entry_override ... ok
+test protocol::tests::diagnostics_component_staging_distinguishes_existing_source ... ok
+
+failures:
+
+---- module_loader::tests::executable_standard_module_registration_is_explicit stdout ----
+
+thread 'module_loader::tests::executable_standard_module_registration_is_explicit' (61044) panicked at crates\xiao-driver\src\module_loader.rs:274:67:
+called `Result::unwrap_err()` on an `Ok` value: ()
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- module_loader::tests::cmath_source_removal_is_observed_by_the_actual_vm_loader stdout ----
+
+thread 'module_loader::tests::cmath_source_removal_is_observed_by_the_actual_vm_loader' (39356) panicked at crates\xiao-driver\src\module_loader.rs:314:22:
+called `Result::unwrap_err()` on an `Ok` value: Some(CompiledModule { ir: IrProgram { version: 1, language_version: "0.1.0", target: "host", config_present: false, external_packages: [], package_roots: [], module_exports: ["fake"], entry_mode: Script, body: [IrStatement { kind: Function { name: IrName { text: "fake", backticked: false, span: IrSpan { start: 4, end: 8 } }, parameters: [], return_type: Scalar { name: "int" }, body: [IrStatement { kind: Return { value: Some(IrExpression { kind: Literal { literal: "integer", text: "1" }, ty: Scalar { name: "int" }, span: IrSpan { start: 29, end: 30 } }) }, span: IrSpan { start: 22, end: 30 }, leading_docs: [] }] }, span: IrSpan { start: 0, end: 31 }, leading_docs: [] }], modules: [IrModule { name: "cmath", kind: "file", path: "\\\\?\\C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-20c-empty-stdlib-67200-0\\cmath.xiao", body: [IrStatement { kind: Function { name: IrName { text: "floor", backticked: false, span: IrSpan { start: 73, end: 78 } }, parameters: [IrParameter { name: IrName { text: "value", backticked: false, span: IrSpan { start: 85, end: 90 } }, kind: "positional_or_keyword", ty: Scalar { name: "float" }, default: None, span: IrSpan { start: 79, end: 90 } }], return_type: Scalar { name: "float" }, body: [IrStatement { kind: Return { value: Some(IrExpression { kind: Call { callee: IrExpression { kind: Name { name: IrName { text: "cmath_floor", backticked: false, span: IrSpan { start: 112, end: 123 } } }, ty: Dynamic, span: IrSpan { start: 112, end: 123 } }, arguments: [IrCallArgument { kind: "positional", name: None, value: IrExpression { kind: Name { name: IrName { text: "value", backticked: false, span: IrSpan { start: 124, end: 129 } } }, ty: Dynamic, span: IrSpan { start: 124, end: 129 } }, span: IrSpan { start: 124, end: 129 } }] }, ty: Dynamic, span: IrSpan { start: 112, end: 130 } }) }, span: IrSpan { start: 105, end: 130 }, leading_docs: [] }] }, span: IrSpan { start: 69, end: 132 }, leading_docs: [] }, IrStatement { kind: Function { name: IrName { text: "ceil", backticked: false, span: IrSpan { start: 136, end: 140 } }, parameters: [IrParameter { name: IrName { text: "value", backticked: false, span: IrSpan { start: 147, end: 152 } }, kind: "positional_or_keyword", ty: Scalar { name: "float" }, default: None, span: IrSpan { start: 141, end: 152 } }], return_type: Scalar { name: "float" }, body: [IrStatement { kind: Return { value: Some(IrExpression { kind: Call { callee: IrExpression { kind: Name { name: IrName { text: "cmath_ceil", backticked: false, span: IrSpan { start: 174, end: 184 } } }, ty: Dynamic, span: IrSpan { start: 174, end: 184 } }, arguments: [IrCallArgument { kind: "positional", name: None, value: IrExpression { kind: Name { name: IrName { text: "value", backticked: false, span: IrSpan { start: 185, end: 190 } } }, ty: Dynamic, span: IrSpan { start: 185, end: 190 } }, span: IrSpan { start: 185, end: 190 } }] }, ty: Dynamic, span: IrSpan { start: 174, end: 191 } }) }, span: IrSpan { start: 167, end: 191 }, leading_docs: [] }] }, span: IrSpan { start: 132, end: 193 }, leading_docs: [] }, IrStatement { kind: Function { name: IrName { text: "round", backticked: false, span: IrSpan { start: 197, end: 202 } }, parameters: [IrParameter { name: IrName { text: "value", backticked: false, span: IrSpan { start: 209, end: 214 } }, kind: "positional_or_keyword", ty: Scalar { name: "float" }, default: None, span: IrSpan { start: 203, end: 214 } }], return_type: Scalar { name: "float" }, body: [IrStatement { kind: Return { value: Some(IrExpression { kind: Call { callee: IrExpression { kind: Name { name: IrName { text: "cmath_round", backticked: false, span: IrSpan { start: 236, end: 247 } } }, ty: Dynamic, span: IrSpan { start: 236, end: 247 } }, arguments: [IrCallArgument { kind: "positional", name: None, value: IrExpression { kind: Name { name: IrName { text: "value", backticked: false, span: IrSpan { start: 248, end: 253 } } }, ty: Dynamic, span: IrSpan { start: 248, end: 253 } }, span: IrSpan { start: 248, end: 253 } }] }, ty: Dynamic, span: IrSpan { start: 236, end: 254 } }) }, span: IrSpan { start: 229, end: 254 }, leading_docs: [] }] }, span: IrSpan { start: 193, end: 256 }, leading_docs: [] }, IrStatement { kind: Function { name: IrName { text: "trunc", backticked: false, span: IrSpan { start: 260, end: 265 } }, parameters: [IrParameter { name: IrName { text: "value", backticked: false, span: IrSpan { start: 272, end: 277 } }, kind: "positional_or_keyword", ty: Scalar { name: "float" }, default: None, span: IrSpan { start: 266, end: 277 } }], return_type: Scalar { name: "float" }, body: [IrStatement { kind: Return { value: Some(IrExpression { kind: Call { callee: IrExpression { kind: Name { name: IrName { text: "cmath_trunc", backticked: false, span: IrSpan { start: 299, end: 310 } } }, ty: Dynamic, span: IrSpan { start: 299, end: 310 } }, arguments: [IrCallArgument { kind: "positional", name: None, value: IrExpression { kind: Name { name: IrName { text: "value", backticked: false, span: IrSpan { start: 311, end: 316 } } }, ty: Dynamic, span: IrSpan { start: 311, end: 316 } }, span: IrSpan { start: 311, end: 316 } }] }, ty: Dynamic, span: IrSpan { start: 299, end: 317 } }) }, span: IrSpan { start: 292, end: 317 }, leading_docs: [] }] }, span: IrSpan { start: 256, end: 319 }, leading_docs: [] }, IrStatement { kind: Function { name: IrName { text: "abs", backticked: false, span: IrSpan { start: 323, end: 326 } }, parameters: [IrParameter { name: IrName { text: "value", backticked: false, span: IrSpan { start: 333, end: 338 } }, kind: "positional_or_keyword", ty: Scalar { name: "float" }, default: None, span: IrSpan { start: 327, end: 338 } }], return_type: Scalar { name: "float" }, body: [IrStatement { kind: Return { value: Some(IrExpression { kind: Call { callee: IrExpression { kind: Name { name: IrName { text: "cmath_abs", backticked: false, span: IrSpan { start: 360, end: 369 } } }, ty: Dynamic, span: IrSpan { start: 360, end: 369 } }, arguments: [IrCallArgument { kind: "positional", name: None, value: IrExpression { kind: Name { name: IrName { text: "value", backticked: false, span: IrSpan { start: 370, end: 375 } } }, ty: Dynamic, span: IrSpan { start: 370, end: 375 } }, span: IrSpan { start: 370, end: 375 } }] }, ty: Dynamic, span: IrSpan { start: 360, end: 376 } }) }, span: IrSpan { start: 353, end: 376 }, leading_docs: [] }] }, span: IrSpan { start: 319, end: 378 }, leading_docs: [] }, IrStatement { kind: Function { name: IrName { text: "min", backticked: false, span: IrSpan { start: 382, end: 385 } }, parameters: [IrParameter { name: IrName { text: "left", backticked: false, span: IrSpan { start: 392, end: 396 } }, kind: "positional_or_keyword", ty: Scalar { name: "float" }, default: None, span: IrSpan { start: 386, end: 396 } }, IrParameter { name: IrName { text: "right", backticked: false, span: IrSpan { start: 404, end: 409 } }, kind: "positional_or_keyword", ty: Scalar { name: "float" }, default: None, span: IrSpan { start: 398, end: 409 } }], return_type: Scalar { name: "float" }, body: [IrStatement { kind: Return { value: Some(IrExpression { kind: Call { callee: IrExpression { kind: Name { name: IrName { text: "cmath_min", backticked: false, span: IrSpan { start: 431, end: 440 } } }, ty: Dynamic, span: IrSpan { start: 431, end: 440 } }, arguments: [IrCallArgument { kind: "positional", name: None, value: IrExpression { kind: Name { name: IrName { text: "left", backticked: false, span: IrSpan { start: 441, end: 445 } } }, ty: Dynamic, span: IrSpan { start: 441, end: 445 } }, span: IrSpan { start: 441, end: 445 } }, IrCallArgument { kind: "positional", name: None, value: IrExpression { kind: Name { name: IrName { text: "right", backticked: false, span: IrSpan { start: 447, end: 452 } } }, ty: Dynamic, span: IrSpan { start: 447, end: 452 } }, span: IrSpan { start: 447, end: 452 } }] }, ty: Dynamic, span: IrSpan { start: 431, end: 453 } }) }, span: IrSpan { start: 424, end: 453 }, leading_docs: [] }] }, span: IrSpan { start: 378, end: 455 }, leading_docs: [] }, IrStatement { kind: Function { name: IrName { text: "max", backticked: false, span: IrSpan { start: 459, end: 462 } }, parameters: [IrParameter { name: IrName { text: "left", backticked: false, span: IrSpan { start: 469, end: 473 } }, kind: "positional_or_keyword", ty: Scalar { name: "float" }, default: None, span: IrSpan { start: 463, end: 473 } }, IrParameter { name: IrName { text: "right", backticked: false, span: IrSpan { start: 481, end: 486 } }, kind: "positional_or_keyword", ty: Scalar { name: "float" }, default: None, span: IrSpan { start: 475, end: 486 } }], return_type: Scalar { name: "float" }, body: [IrStatement { kind: Return { value: Some(IrExpression { kind: Call { callee: IrExpression { kind: Name { name: IrName { text: "cmath_max", backticked: false, span: IrSpan { start: 508, end: 517 } } }, ty: Dynamic, span: IrSpan { start: 508, end: 517 } }, arguments: [IrCallArgument { kind: "positional", name: None, value: IrExpression { kind: Name { name: IrName { text: "left", backticked: false, span: IrSpan { start: 518, end: 522 } } }, ty: Dynamic, span: IrSpan { start: 518, end: 522 } }, span: IrSpan { start: 518, end: 522 } }, IrCallArgument { kind: "positional", name: None, value: IrExpression { kind: Name { name: IrName { text: "right", backticked: false, span: IrSpan { start: 524, end: 529 } } }, ty: Dynamic, span: IrSpan { start: 524, end: 529 } }, span: IrSpan { start: 524, end: 529 } }] }, ty: Dynamic, span: IrSpan { start: 508, end: 530 } }) }, span: IrSpan { start: 501, end: 530 }, leading_docs: [] }] }, span: IrSpan { start: 455, end: 532 }, leading_docs: [] }, IrStatement { kind: Function { name: IrName { text: "pow", backticked: false, span: IrSpan { start: 536, end: 539 } }, parameters: [IrParameter { name: IrName { text: "base", backticked: false, span: IrSpan { start: 546, end: 550 } }, kind: "positional_or_keyword", ty: Scalar { name: "float" }, default: None, span: IrSpan { start: 540, end: 550 } }, IrParameter { name: IrName { text: "exponent", backticked: false, span: IrSpan { start: 558, end: 566 } }, kind: "positional_or_keyword", ty: Scalar { name: "float" }, default: None, span: IrSpan { start: 552, end: 566 } }], return_type: Scalar { name: "float" }, body: [IrStatement { kind: Return { value: Some(IrExpression { kind: Call { callee: IrExpression { kind: Name { name: IrName { text: "cmath_pow", backticked: false, span: IrSpan { start: 588, end: 597 } } }, ty: Dynamic, span: IrSpan { start: 588, end: 597 } }, arguments: [IrCallArgument { kind: "positional", name: None, value: IrExpression { kind: Name { name: IrName { text: "base", backticked: false, span: IrSpan { start: 598, end: 602 } } }, ty: Dynamic, span: IrSpan { start: 598, end: 602 } }, span: IrSpan { start: 598, end: 602 } }, IrCallArgument { kind: "positional", name: None, value: IrExpression { kind: Name { name: IrName { text: "exponent", backticked: false, span: IrSpan { start: 604, end: 612 } } }, ty: Dynamic, span: IrSpan { start: 604, end: 612 } }, span: IrSpan { start: 604, end: 612 } }] }, ty: Dynamic, span: IrSpan { start: 588, end: 613 } }) }, span: IrSpan { start: 581, end: 613 }, leading_docs: [] }] }, span: IrSpan { start: 532, end: 615 }, leading_docs: [] }, IrStatement { kind: Function { name: IrName { text: "sin", backticked: false, span: IrSpan { start: 619, end: 622 } }, parameters: [IrParameter { name: IrName { text: "value", backticked: false, span: IrSpan { start: 629, end: 634 } }, kind: "positional_or_keyword", ty: Scalar { name: "float" }, default: None, span: IrSpan { start: 623, end: 634 } }], return_type: Scalar { name: "float" }, body: [IrStatement { kind: Return { value: Some(IrExpression { kind: Call { callee: IrExpression { kind: Name { name: IrName { text: "cmath_sin", backticked: false, span: IrSpan { start: 656, end: 665 } } }, ty: Dynamic, span: IrSpan { start: 656, end: 665 } }, arguments: [IrCallArgument { kind: "positional", name: None, value: IrExpression { kind: Name { name: IrName { text: "value", backticked: false, span: IrSpan { start: 666, end: 671 } } }, ty: Dynamic, span: IrSpan { start: 666, end: 671 } }, span: IrSpan { start: 666, end: 671 } }] }, ty: Dynamic, span: IrSpan { start: 656, end: 672 } }) }, span: IrSpan { start: 649, end: 672 }, leading_docs: [] }] }, span: IrSpan { start: 615, end: 674 }, leading_docs: [] }, IrStatement { kind: Function { name: IrName { text: "cos", backticked: false, span: IrSpan { start: 678, end: 681 } }, parameters: [IrParameter { name: IrName { text: "value", backticked: false, span: IrSpan { start: 688, end: 693 } }, kind: "positional_or_keyword", ty: Scalar { name: "float" }, default: None, span: IrSpan { start: 682, end: 693 } }], return_type: Scalar { name: "float" }, body: [IrStatement { kind: Return { value: Some(IrExpression { kind: Call { callee: IrExpression { kind: Name { name: IrName { text: "cmath_cos", backticked: false, span: IrSpan { start: 715, end: 724 } } }, ty: Dynamic, span: IrSpan { start: 715, end: 724 } }, arguments: [IrCallArgument { kind: "positional", name: None, value: IrExpression { kind: Name { name: IrName { text: "value", backticked: false, span: IrSpan { start: 725, end: 730 } } }, ty: Dynamic, span: IrSpan { start: 725, end: 730 } }, span: IrSpan { start: 725, end: 730 } }] }, ty: Dynamic, span: IrSpan { start: 715, end: 731 } }) }, span: IrSpan { start: 708, end: 731 }, leading_docs: [] }] }, span: IrSpan { start: 674, end: 733 }, leading_docs: [] }, IrStatement { kind: Function { name: IrName { text: "tan", backticked: false, span: IrSpan { start: 737, end: 740 } }, parameters: [IrParameter { name: IrName { text: "value", backticked: false, span: IrSpan { start: 747, end: 752 } }, kind: "positional_or_keyword", ty: Scalar { name: "float" }, default: None, span: IrSpan { start: 741, end: 752 } }], return_type: Scalar { name: "float" }, body: [IrStatement { kind: Return { value: Some(IrExpression { kind: Call { callee: IrExpression { kind: Name { name: IrName { text: "cmath_tan", backticked: false, span: IrSpan { start: 774, end: 783 } } }, ty: Dynamic, span: IrSpan { start: 774, end: 783 } }, arguments: [IrCallArgument { kind: "positional", name: None, value: IrExpression { kind: Name { name: IrName { text: "value", backticked: false, span: IrSpan { start: 784, end: 789 } } }, ty: Dynamic, span: IrSpan { start: 784, end: 789 } }, span: IrSpan { start: 784, end: 789 } }] }, ty: Dynamic, span: IrSpan { start: 774, end: 790 } }) }, span: IrSpan { start: 767, end: 790 }, leading_docs: [] }] }, span: IrSpan { start: 733, end: 792 }, leading_docs: [] }, IrStatement { kind: Function { name: IrName { text: "exp", backticked: false, span: IrSpan { start: 796, end: 799 } }, parameters: [IrParameter { name: IrName { text: "value", backticked: false, span: IrSpan { start: 806, end: 811 } }, kind: "positional_or_keyword", ty: Scalar { name: "float" }, default: None, span: IrSpan { start: 800, end: 811 } }], return_type: Scalar { name: "float" }, body: [IrStatement { kind: Return { value: Some(IrExpression { kind: Call { callee: IrExpression { kind: Name { name: IrName { text: "cmath_exp", backticked: false, span: IrSpan { start: 833, end: 842 } } }, ty: Dynamic, span: IrSpan { start: 833, end: 842 } }, arguments: [IrCallArgument { kind: "positional", name: None, value: IrExpression { kind: Name { name: IrName { text: "value", backticked: false, span: IrSpan { start: 843, end: 848 } } }, ty: Dynamic, span: IrSpan { start: 843, end: 848 } }, span: IrSpan { start: 843, end: 848 } }] }, ty: Dynamic, span: IrSpan { start: 833, end: 849 } }) }, span: IrSpan { start: 826, end: 849 }, leading_docs: [] }] }, span: IrSpan { start: 792, end: 851 }, leading_docs: [] }, IrStatement { kind: Function { name: IrName { text: "ln", backticked: false, span: IrSpan { start: 855, end: 857 } }, parameters: [IrParameter { name: IrName { text: "value", backticked: false, span: IrSpan { start: 864, end: 869 } }, kind: "positional_or_keyword", ty: Scalar { name: "float" }, default: None, span: IrSpan { start: 858, end: 869 } }], return_type: Scalar { name: "float" }, body: [IrStatement { kind: Return { value: Some(IrExpression { kind: Call { callee: IrExpression { kind: Name { name: IrName { text: "cmath_ln", backticked: false, span: IrSpan { start: 891, end: 899 } } }, ty: Dynamic, span: IrSpan { start: 891, end: 899 } }, arguments: [IrCallArgument { kind: "positional", name: None, value: IrExpression { kind: Name { name: IrName { text: "value", backticked: false, span: IrSpan { start: 900, end: 905 } } }, ty: Dynamic, span: IrSpan { start: 900, end: 905 } }, span: IrSpan { start: 900, end: 905 } }] }, ty: Dynamic, span: IrSpan { start: 891, end: 906 } }) }, span: IrSpan { start: 884, end: 906 }, leading_docs: [] }] }, span: IrSpan { start: 851, end: 908 }, leading_docs: [] }, IrStatement { kind: Function { name: IrName { text: "log10", backticked: false, span: IrSpan { start: 912, end: 917 } }, parameters: [IrParameter { name: IrName { text: "value", backticked: false, span: IrSpan { start: 924, end: 929 } }, kind: "positional_or_keyword", ty: Scalar { name: "float" }, default: None, span: IrSpan { start: 918, end: 929 } }], return_type: Scalar { name: "float" }, body: [IrStatement { kind: Return { value: Some(IrExpression { kind: Call { callee: IrExpression { kind: Name { name: IrName { text: "cmath_log10", backticked: false, span: IrSpan { start: 951, end: 962 } } }, ty: Dynamic, span: IrSpan { start: 951, end: 962 } }, arguments: [IrCallArgument { kind: "positional", name: None, value: IrExpression { kind: Name { name: IrName { text: "value", backticked: false, span: IrSpan { start: 963, end: 968 } } }, ty: Dynamic, span: IrSpan { start: 963, end: 968 } }, span: IrSpan { start: 963, end: 968 } }] }, ty: Dynamic, span: IrSpan { start: 951, end: 969 } }) }, span: IrSpan { start: 944, end: 969 }, leading_docs: [] }] }, span: IrSpan { start: 908, end: 970 }, leading_docs: [] }], has_concurrency: false, symbols: [IrSymbol { name: "abs", kind: "function", origin: "local", span: IrSpan { start: 323, end: 326 } }, IrSymbol { name: "ceil", kind: "function", origin: "local", span: IrSpan { start: 136, end: 140 } }, IrSymbol { name: "cos", kind: "function", origin: "local", span: IrSpan { start: 678, end: 681 } }, IrSymbol { name: "exp", kind: "function", origin: "local", span: IrSpan { start: 796, end: 799 } }, IrSymbol { name: "floor", kind: "function", origin: "local", span: IrSpan { start: 73, end: 78 } }, IrSymbol { name: "ln", kind: "function", origin: "local", span: IrSpan { start: 855, end: 857 } }, IrSymbol { name: "log10", kind: "function", origin: "local", span: IrSpan { start: 912, end: 917 } }, IrSymbol { name: "max", kind: "function", origin: "local", span: IrSpan { start: 459, end: 462 } }, IrSymbol { name: "min", kind: "function", origin: "local", span: IrSpan { start: 382, end: 385 } }, IrSymbol { name: "pow", kind: "function", origin: "local", span: IrSpan { start: 536, end: 539 } }, IrSymbol { name: "round", kind: "function", origin: "local", span: IrSpan { start: 197, end: 202 } }, IrSymbol { name: "sin", kind: "function", origin: "local", span: IrSpan { start: 619, end: 622 } }, IrSymbol { name: "tan", kind: "function", origin: "local", span: IrSpan { start: 737, end: 740 } }, IrSymbol { name: "trunc", kind: "function", origin: "local", span: IrSpan { start: 260, end: 265 } }] }, IrModule { name: "json", kind: "file", path: "\\\\?\\C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-20c-empty-stdlib-67200-0\\json.xiao", body: [IrStatement { kind: Function { name: IrName { text: "fake", backticked: false, span: IrSpan { start: 4, end: 8 } }, parameters: [], return_type: Scalar { name: "int" }, body: [IrStatement { kind: Return { value: Some(IrExpression { kind: Literal { literal: "integer", text: "1" }, ty: Dynamic, span: IrSpan { start: 29, end: 30 } }) }, span: IrSpan { start: 22, end: 30 }, leading_docs: [] }] }, span: IrSpan { start: 0, end: 31 }, leading_docs: [] }], has_concurrency: false, symbols: [IrSymbol { name: "fake", kind: "function", origin: "local", span: IrSpan { start: 4, end: 8 } }] }], control_flow: IrControlFlow { entry: Some(0), blocks: [IrBasicBlock { id: 0, scope: 0, span: Some(IrSpan { start: 0, end: 31 }), statements: [IrSpan { start: 0, end: 31 }], successors: [], exits: [] }, IrBasicBlock { id: 1, scope: 1, span: Some(IrSpan { start: 0, end: 31 }), statements: [IrSpan { start: 22, end: 30 }], successors: [IrControlFlowSuccessor { target: 2, kind: "return" }], exits: ["return"] }, IrBasicBlock { id: 2, scope: 1, span: None, statements: [], successors: [], exits: [] }] }, ownership: IrOwnership { scopes: [IrScope { id: 0, parent: None, kind: "program", span: IrSpan { start: 0, end: 31 }, depth: 0, values: [0] }, IrScope { id: 1, parent: Some(0), kind: "function", span: IrSpan { start: 0, end: 31 }, depth: 1, values: [] }], values: [IrValue { id: 0, name: Some("ascii:fake"), scope: 0, span: IrSpan { start: 0, end: 31 }, ty: Some(Function { parameters: [], return_type: Scalar { name: "int" } }), storage: "heap_strong", declaration_order: 0, parameter: false, constant: true, temporary: false, escapes: [] }], strong_edges: [], weak_edges: [], release_plans: [IrReleasePlan { scope: 0, exit: "break", actions: [IrReleaseAction { value: 0, order: 0, kind: "strong" }], transferred: [] }, IrReleasePlan { scope: 0, exit: "catch", actions: [IrReleaseAction { value: 0, order: 0, kind: "strong" }], transferred: [] }, IrReleasePlan { scope: 0, exit: "construct_failure", actions: [IrReleaseAction { value: 0, order: 0, kind: "strong" }], transferred: [] }, IrReleasePlan { scope: 0, exit: "continue", actions: [IrReleaseAction { value: 0, order: 0, kind: "strong" }], transferred: [] }, IrReleasePlan { scope: 0, exit: "dynamic_check_failure", actions: [IrReleaseAction { value: 0, order: 0, kind: "strong" }], transferred: [] }, IrReleasePlan { scope: 0, exit: "error", actions: [IrReleaseAction { value: 0, order: 0, kind: "strong" }], transferred: [] }, IrReleasePlan { scope: 0, exit: "fatal", actions: [IrReleaseAction { value: 0, order: 0, kind: "strong" }], transferred: [] }, IrReleasePlan { scope: 0, exit: "normal", actions: [IrReleaseAction { value: 0, order: 0, kind: "strong" }], transferred: [] }, IrReleasePlan { scope: 0, exit: "raise", actions: [IrReleaseAction { value: 0, order: 0, kind: "strong" }], transferred: [] }, IrReleasePlan { scope: 0, exit: "return", actions: [IrReleaseAction { value: 0, order: 0, kind: "strong" }], transferred: [] }, IrReleasePlan { scope: 0, exit: "unmatched_error", actions: [IrReleaseAction { value: 0, order: 0, kind: "strong" }], transferred: [] }, IrReleasePlan { scope: 1, exit: "break", actions: [], transferred: [] }, IrReleasePlan { scope: 1, exit: "catch", actions: [], transferred: [] }, IrReleasePlan { scope: 1, exit: "construct_failure", actions: [], transferred: [] }, IrReleasePlan { scope: 1, exit: "continue", actions: [], transferred: [] }, IrReleasePlan { scope: 1, exit: "dynamic_check_failure", actions: [], transferred: [] }, IrReleasePlan { scope: 1, exit: "error", actions: [], transferred: [] }, IrReleasePlan { scope: 1, exit: "fatal", actions: [], transferred: [] }, IrReleasePlan { scope: 1, exit: "normal", actions: [], transferred: [] }, IrReleasePlan { scope: 1, exit: "raise", actions: [], transferred: [] }, IrReleasePlan { scope: 1, exit: "return", actions: [], transferred: [] }, IrReleasePlan { scope: 1, exit: "unmatched_error", actions: [], transferred: [] }], dynamic_checks: [], cross_thread_facts: [], boundary_transfers: [], cancellation_checks: [] }, concurrency_calls: [], runtime_checks: [], selection_plans: [], broadcast_assignment_plans: [], random_seed_plans: [], table_signatures: [], span: IrSpan { start: 0, end: 31 } }, program: TacProgram { version: 1, abi: TacAbi { bytecode_abi_version: 1, runtime_abi_version: 65557, ir_version: 1, language_version: "0.1.0", target: "host" }, constants: ConstPool { entries: [Int(1)] }, signatures: CallSigTable { entries: [CallSig { parameter_names: [], parameter_kinds: [], parameter_types: [], has_defaults: [], var_args_slot: None, kw_args_slot: None, return_type: Scalar { name: "int" } }] }, functions: [TacFunction { name: "", signature: None, entry: BlockId(0), blocks: [TacBlock { id: BlockId(0), scope: 0, instructions: [TacInstr { op: EnterScope(0), dst: None, span: IrSpan { start: 0, end: 31 } }, TacInstr { op: EnterScope(1), dst: None, span: IrSpan { start: 0, end: 31 } }, TacInstr { op: LoadFunc(FuncId(1)), dst: Some(VReg(0)), span: IrSpan { start: 0, end: 31 } }, TacInstr { op: ExportValue { name: "ascii:fake", value: VReg(0) }, dst: None, span: IrSpan { start: 0, end: 31 } }, TacInstr { op: RunReleasePlan { scope: 1, exit: "normal" }, dst: None, span: IrSpan { start: 0, end: 31 } }, TacInstr { op: ExitScope { scope: 1, exit: "normal" }, dst: None, span: IrSpan { start: 0, end: 31 } }, TacInstr { op: RunReleasePlan { scope: 0, exit: "normal" }, dst: None, span: IrSpan { start: 0, end: 31 } }, TacInstr { op: ExitScope { scope: 0, exit: "normal" }, dst: None, span: IrSpan { start: 0, end: 31 } }, TacInstr { op: Return { value: None }, dst: None, span: IrSpan { start: 0, end: 31 } }] }], parameters: [], locals: [], categories: CategoryMap { classes: [ObjHandle] }, scopes: [0, 1], handlers: [], value_registers: {}, span: IrSpan { start: 0, end: 31 } }, TacFunction { name: "fake", signature: Some(SigId(0)), entry: BlockId(0), blocks: [TacBlock { id: BlockId(0), scope: 0, instructions: [TacInstr { op: EnterScope(0), dst: None, span: IrSpan { start: 0, end: 31 } }, TacInstr { op: EnterScope(1), dst: None, span: IrSpan { start: 0, end: 31 } }, TacInstr { op: LoadConst(ConstId(0)), dst: Some(VReg(0)), span: IrSpan { start: 29, end: 30 } }, TacInstr { op: RunReleasePlan { scope: 1, exit: "return" }, dst: None, span: IrSpan { start: 22, end: 30 } }, TacInstr { op: Return { value: Some(VReg(0)) }, dst: None, span: IrSpan { start: 22, end: 30 } }] }], parameters: [], locals: [], categories: CategoryMap { classes: [Int] }, scopes: [0, 1], handlers: [], value_registers: {}, span: IrSpan { start: 0, end: 31 } }], categories: CategoryMap { classes: [ObjHandle] }, plans: [TacReleasePlan { scope: 0, exit: "break", actions: [TacReleaseAction { value: 0, order: 0, kind: Strong }], transferred: [] }, TacReleasePlan { scope: 0, exit: "catch", actions: [TacReleaseAction { value: 0, order: 0, kind: Strong }], transferred: [] }, TacReleasePlan { scope: 0, exit: "construct_failure", actions: [TacReleaseAction { value: 0, order: 0, kind: Strong }], transferred: [] }, TacReleasePlan { scope: 0, exit: "continue", actions: [TacReleaseAction { value: 0, order: 0, kind: Strong }], transferred: [] }, TacReleasePlan { scope: 0, exit: "dynamic_check_failure", actions: [TacReleaseAction { value: 0, order: 0, kind: Strong }], transferred: [] }, TacReleasePlan { scope: 0, exit: "error", actions: [TacReleaseAction { value: 0, order: 0, kind: Strong }], transferred: [] }, TacReleasePlan { scope: 0, exit: "fatal", actions: [TacReleaseAction { value: 0, order: 0, kind: Strong }], transferred: [] }, TacReleasePlan { scope: 0, exit: "normal", actions: [TacReleaseAction { value: 0, order: 0, kind: Strong }], transferred: [] }, TacReleasePlan { scope: 0, exit: "raise", actions: [TacReleaseAction { value: 0, order: 0, kind: Strong }], transferred: [] }, TacReleasePlan { scope: 0, exit: "return", actions: [TacReleaseAction { value: 0, order: 0, kind: Strong }], transferred: [] }, TacReleasePlan { scope: 0, exit: "unmatched_error", actions: [TacReleaseAction { value: 0, order: 0, kind: Strong }], transferred: [] }, TacReleasePlan { scope: 1, exit: "break", actions: [], transferred: [] }, TacReleasePlan { scope: 1, exit: "catch", actions: [], transferred: [] }, TacReleasePlan { scope: 1, exit: "construct_failure", actions: [], transferred: [] }, TacReleasePlan { scope: 1, exit: "continue", actions: [], transferred: [] }, TacReleasePlan { scope: 1, exit: "dynamic_check_failure", actions: [], transferred: [] }, TacReleasePlan { scope: 1, exit: "error", actions: [], transferred: [] }, TacReleasePlan { scope: 1, exit: "fatal", actions: [], transferred: [] }, TacReleasePlan { scope: 1, exit: "normal", actions: [], transferred: [] }, TacReleasePlan { scope: 1, exit: "raise", actions: [], transferred: [] }, TacReleasePlan { scope: 1, exit: "return", actions: [], transferred: [] }, TacReleasePlan { scope: 1, exit: "unmatched_error", actions: [], transferred: [] }], selection_plans: [], broadcast_assignment_plans: [], random_seed_plans: [], table_definitions: [], unsupported: [], required_features: 0, concurrency_plans: [] }, source_name: "\\\\?\\C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-20c-empty-stdlib-67200-0\\json.xiao" })
+
+
+failures:
+    module_loader::tests::cmath_source_removal_is_observed_by_the_actual_vm_loader
+    module_loader::tests::executable_standard_module_registration_is_explicit
+
+test result: FAILED. 69 passed; 2 failed; 1 ignored; 0 measured; 0 filtered out; finished in 1.32s
+

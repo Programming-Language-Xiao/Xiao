@@ -1,0 +1,1 @@
+python3 -X utf8 tools/gates/controlled-cargo.py --delegate cargo build --manifest-path core/rust/Cargo.toml --release -p xiao-runtime --target-dir /home/xiaoczx/xiao-b4c-maintenance-46761300685/fixed --features test-failpoints 

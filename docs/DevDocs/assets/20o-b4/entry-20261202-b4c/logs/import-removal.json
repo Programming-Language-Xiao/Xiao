@@ -1,0 +1,4122 @@
+[
+  {
+    "case": "json-full-std-selective",
+    "request": {
+      "type": "run",
+      "request_id": "json-full-std-selective",
+      "protocol_version": 1,
+      "core_version": 1,
+      "language_version": "0.1.0",
+      "runtime_version": "0.1.0",
+      "optimization": {
+        "level": 0,
+        "debug": false
+      },
+      "target": {
+        "triple": "x86_64-pc-windows-msvc",
+        "pointer_width": 64,
+        "endian": "little",
+        "object_format": "coff"
+      },
+      "source": {
+        "module": "main",
+        "text": "print(\"probe\")\nfrom std.json import parse\nparse(\"null\")\n"
+      },
+      "options": {
+        "capabilities": 32,
+        "max_call_depth": 256,
+        "event_capacity": 4096
+      }
+    },
+    "responses": [
+      {
+        "type": "hello",
+        "request_id": "hello",
+        "accepted": true,
+        "protocol_version": 1,
+        "core_version": 1,
+        "versions": {
+          "protocol": 1,
+          "core": 1,
+          "language": "0.1.0",
+          "runtime_abi": 65557,
+          "frontend": 1,
+          "driver": 1,
+          "bytecode_format": 4,
+          "codegen": 29
+        },
+        "capabilities": [
+          "run",
+          "run_archive",
+          "run_xiaoc",
+          "arguments",
+          "verify",
+          "cache",
+          "test",
+          "build",
+          "build_archive",
+          "environment",
+          "package",
+          "repl_packages",
+          "cancel"
+        ],
+        "error": null
+      },
+      {
+        "type": "result",
+        "request_id": "json-full-std-selective",
+        "operation": "run",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [],
+        "report": null,
+        "events": [
+          {
+            "kind": "module_loaded",
+            "data": {
+              "module": "main"
+            }
+          },
+          {
+            "kind": "function_entered",
+            "data": {
+              "depth": 1,
+              "function": ""
+            }
+          },
+          {
+            "kind": "stack_frame",
+            "data": {
+              "depth": 1,
+              "function": "",
+              "return_to": null
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 0
+            }
+          },
+          {
+            "kind": "intrinsic_output",
+            "data": {
+              "text": "probe\n"
+            }
+          },
+          {
+            "kind": "function_entered",
+            "data": {
+              "depth": 2,
+              "function": ""
+            }
+          },
+          {
+            "kind": "stack_frame",
+            "data": {
+              "depth": 2,
+              "function": "",
+              "return_to": null
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 0
+            }
+          },
+          {
+            "kind": "scope_exited",
+            "data": {
+              "exit": "normal",
+              "scope": 0
+            }
+          },
+          {
+            "kind": "function_returned",
+            "data": {
+              "depth": 2,
+              "function": ""
+            }
+          },
+          {
+            "kind": "module_loaded",
+            "data": {
+              "module": "stdlib.json"
+            }
+          },
+          {
+            "kind": "function_entered",
+            "data": {
+              "depth": 2,
+              "function": "parse"
+            }
+          },
+          {
+            "kind": "stack_frame",
+            "data": {
+              "depth": 2,
+              "function": "parse",
+              "return_to": 5
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 0
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 1
+            }
+          },
+          {
+            "kind": "value_released",
+            "data": {
+              "exit": "return",
+              "kind": "strong",
+              "scope": 1,
+              "value": 1
+            }
+          },
+          {
+            "kind": "function_returned",
+            "data": {
+              "depth": 2,
+              "function": "parse"
+            }
+          },
+          {
+            "kind": "scope_exited",
+            "data": {
+              "exit": "normal",
+              "scope": 0
+            }
+          },
+          {
+            "kind": "function_returned",
+            "data": {
+              "depth": 1,
+              "function": ""
+            }
+          },
+          {
+            "kind": "metrics",
+            "data": {
+              "call_save_count": 0,
+              "dropped_events": 0,
+              "instructions": 70,
+              "max_call_depth": 2,
+              "max_stack_depth": 24,
+              "releases": 4,
+              "spill_count": 0,
+              "stack_map_entries": 0
+            }
+          }
+        ],
+        "metrics": {
+          "instructions": 70,
+          "peak_live_bytes": 348,
+          "max_call_depth": 2,
+          "max_stack_depth": 24,
+          "releases": 4,
+          "spill_count": 0,
+          "stack_map_entries": 0,
+          "call_save_count": 0,
+          "dropped_events": 0
+        },
+        "value": null,
+        "artifact": null,
+        "cache": {
+          "status": "session",
+          "object_kind": "xiaoc",
+          "digest": null,
+          "verified": false,
+          "recompiled": true,
+          "recompile_reason": "session_state",
+          "reason": "session_state",
+          "optimization": {
+            "level": 0,
+            "optimizer_version": 1,
+            "config_fingerprint": "xiao-opt-fnv1a64-3e56d73059306232",
+            "input_fingerprint": "xiao-bytecode-fnv1a64-f3c67c115c053e48",
+            "output_fingerprint": "xiao-bytecode-fnv1a64-f3c67c115c053e48",
+            "validation": "passed",
+            "passes": [
+              {
+                "name": "bytecode.constant-pool",
+                "version": 1,
+                "status": "skipped",
+                "skip_reason": "optimization-disabled",
+                "changed": false,
+                "input_fingerprint": "xiao-bytecode-fnv1a64-f3c67c115c053e48",
+                "output_fingerprint": "xiao-bytecode-fnv1a64-f3c67c115c053e48",
+                "validation": "passed"
+              },
+              {
+                "name": "bytecode.redundant-move",
+                "version": 1,
+                "status": "skipped",
+                "skip_reason": "optimization-disabled",
+                "changed": false,
+                "input_fingerprint": "xiao-bytecode-fnv1a64-f3c67c115c053e48",
+                "output_fingerprint": "xiao-bytecode-fnv1a64-f3c67c115c053e48",
+                "validation": "passed"
+              },
+              {
+                "name": "bytecode.jump-simplify",
+                "version": 1,
+                "status": "skipped",
+                "skip_reason": "optimization-disabled",
+                "changed": false,
+                "input_fingerprint": "xiao-bytecode-fnv1a64-f3c67c115c053e48",
+                "output_fingerprint": "xiao-bytecode-fnv1a64-f3c67c115c053e48",
+                "validation": "passed"
+              },
+              {
+                "name": "bytecode.unreachable-block",
+                "version": 1,
+                "status": "skipped",
+                "skip_reason": "optimization-disabled",
+                "changed": false,
+                "input_fingerprint": "xiao-bytecode-fnv1a64-f3c67c115c053e48",
+                "output_fingerprint": "xiao-bytecode-fnv1a64-f3c67c115c053e48",
+                "validation": "passed"
+              },
+              {
+                "name": "bytecode.slot-layout",
+                "version": 1,
+                "status": "skipped",
+                "skip_reason": "optimization-disabled",
+                "changed": false,
+                "input_fingerprint": "xiao-bytecode-fnv1a64-f3c67c115c053e48",
+                "output_fingerprint": "xiao-bytecode-fnv1a64-f3c67c115c053e48",
+                "validation": "passed"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "exit": 0,
+    "stderr": "",
+    "stdout_base64": "AAAAAAAAAYl7InR5cGUiOiJoZWxsbyIsInJlcXVlc3RfaWQiOiJoZWxsbyIsImFjY2VwdGVkIjp0cnVlLCJwcm90b2NvbF92ZXJzaW9uIjoxLCJjb3JlX3ZlcnNpb24iOjEsInZlcnNpb25zIjp7InByb3RvY29sIjoxLCJjb3JlIjoxLCJsYW5ndWFnZSI6IjAuMS4wIiwicnVudGltZV9hYmkiOjY1NTU3LCJmcm9udGVuZCI6MSwiZHJpdmVyIjoxLCJieXRlY29kZV9mb3JtYXQiOjQsImNvZGVnZW4iOjI5fSwiY2FwYWJpbGl0aWVzIjpbInJ1biIsInJ1bl9hcmNoaXZlIiwicnVuX3hpYW9jIiwiYXJndW1lbnRzIiwidmVyaWZ5IiwiY2FjaGUiLCJ0ZXN0IiwiYnVpbGQiLCJidWlsZF9hcmNoaXZlIiwiZW52aXJvbm1lbnQiLCJwYWNrYWdlIiwicmVwbF9wYWNrYWdlcyIsImNhbmNlbCJdLCJlcnJvciI6bnVsbH0AAAAAAAANYnsidHlwZSI6InJlc3VsdCIsInJlcXVlc3RfaWQiOiJqc29uLWZ1bGwtc3RkLXNlbGVjdGl2ZSIsIm9wZXJhdGlvbiI6InJ1biIsImV4aXRfY29kZSI6MCwiZXhpdF9uYW1lIjoic3VjY2VzcyIsImRpYWdub3N0aWNzIjpbXSwicmVwb3J0IjpudWxsLCJldmVudHMiOlt7ImtpbmQiOiJtb2R1bGVfbG9hZGVkIiwiZGF0YSI6eyJtb2R1bGUiOiJtYWluIn19LHsia2luZCI6ImZ1bmN0aW9uX2VudGVyZWQiLCJkYXRhIjp7ImRlcHRoIjoxLCJmdW5jdGlvbiI6IiJ9fSx7ImtpbmQiOiJzdGFja19mcmFtZSIsImRhdGEiOnsiZGVwdGgiOjEsImZ1bmN0aW9uIjoiIiwicmV0dXJuX3RvIjpudWxsfX0seyJraW5kIjoic2NvcGVfZW50ZXJlZCIsImRhdGEiOnsic2NvcGUiOjB9fSx7ImtpbmQiOiJpbnRyaW5zaWNfb3V0cHV0IiwiZGF0YSI6eyJ0ZXh0IjoicHJvYmVcbiJ9fSx7ImtpbmQiOiJmdW5jdGlvbl9lbnRlcmVkIiwiZGF0YSI6eyJkZXB0aCI6MiwiZnVuY3Rpb24iOiIifX0seyJraW5kIjoic3RhY2tfZnJhbWUiLCJkYXRhIjp7ImRlcHRoIjoyLCJmdW5jdGlvbiI6IiIsInJldHVybl90byI6bnVsbH19LHsia2luZCI6InNjb3BlX2VudGVyZWQiLCJkYXRhIjp7InNjb3BlIjowfX0seyJraW5kIjoic2NvcGVfZXhpdGVkIiwiZGF0YSI6eyJleGl0Ijoibm9ybWFsIiwic2NvcGUiOjB9fSx7ImtpbmQiOiJmdW5jdGlvbl9yZXR1cm5lZCIsImRhdGEiOnsiZGVwdGgiOjIsImZ1bmN0aW9uIjoiIn19LHsia2luZCI6Im1vZHVsZV9sb2FkZWQiLCJkYXRhIjp7Im1vZHVsZSI6InN0ZGxpYi5qc29uIn19LHsia2luZCI6ImZ1bmN0aW9uX2VudGVyZWQiLCJkYXRhIjp7ImRlcHRoIjoyLCJmdW5jdGlvbiI6InBhcnNlIn19LHsia2luZCI6InN0YWNrX2ZyYW1lIiwiZGF0YSI6eyJkZXB0aCI6MiwiZnVuY3Rpb24iOiJwYXJzZSIsInJldHVybl90byI6NX19LHsia2luZCI6InNjb3BlX2VudGVyZWQiLCJkYXRhIjp7InNjb3BlIjowfX0seyJraW5kIjoic2NvcGVfZW50ZXJlZCIsImRhdGEiOnsic2NvcGUiOjF9fSx7ImtpbmQiOiJ2YWx1ZV9yZWxlYXNlZCIsImRhdGEiOnsiZXhpdCI6InJldHVybiIsImtpbmQiOiJzdHJvbmciLCJzY29wZSI6MSwidmFsdWUiOjF9fSx7ImtpbmQiOiJmdW5jdGlvbl9yZXR1cm5lZCIsImRhdGEiOnsiZGVwdGgiOjIsImZ1bmN0aW9uIjoicGFyc2UifX0seyJraW5kIjoic2NvcGVfZXhpdGVkIiwiZGF0YSI6eyJleGl0Ijoibm9ybWFsIiwic2NvcGUiOjB9fSx7ImtpbmQiOiJmdW5jdGlvbl9yZXR1cm5lZCIsImRhdGEiOnsiZGVwdGgiOjEsImZ1bmN0aW9uIjoiIn19LHsia2luZCI6Im1ldHJpY3MiLCJkYXRhIjp7ImNhbGxfc2F2ZV9jb3VudCI6MCwiZHJvcHBlZF9ldmVudHMiOjAsImluc3RydWN0aW9ucyI6NzAsIm1heF9jYWxsX2RlcHRoIjoyLCJtYXhfc3RhY2tfZGVwdGgiOjI0LCJyZWxlYXNlcyI6NCwic3BpbGxfY291bnQiOjAsInN0YWNrX21hcF9lbnRyaWVzIjowfX1dLCJtZXRyaWNzIjp7Imluc3RydWN0aW9ucyI6NzAsInBlYWtfbGl2ZV9ieXRlcyI6MzQ4LCJtYXhfY2FsbF9kZXB0aCI6MiwibWF4X3N0YWNrX2RlcHRoIjoyNCwicmVsZWFzZXMiOjQsInNwaWxsX2NvdW50IjowLCJzdGFja19tYXBfZW50cmllcyI6MCwiY2FsbF9zYXZlX2NvdW50IjowLCJkcm9wcGVkX2V2ZW50cyI6MH0sInZhbHVlIjpudWxsLCJhcnRpZmFjdCI6bnVsbCwiY2FjaGUiOnsic3RhdHVzIjoic2Vzc2lvbiIsIm9iamVjdF9raW5kIjoieGlhb2MiLCJkaWdlc3QiOm51bGwsInZlcmlmaWVkIjpmYWxzZSwicmVjb21waWxlZCI6dHJ1ZSwicmVjb21waWxlX3JlYXNvbiI6InNlc3Npb25fc3RhdGUiLCJyZWFzb24iOiJzZXNzaW9uX3N0YXRlIiwib3B0aW1pemF0aW9uIjp7ImxldmVsIjowLCJvcHRpbWl6ZXJfdmVyc2lvbiI6MSwiY29uZmlnX2ZpbmdlcnByaW50IjoieGlhby1vcHQtZm52MWE2NC0zZTU2ZDczMDU5MzA2MjMyIiwiaW5wdXRfZmluZ2VycHJpbnQiOiJ4aWFvLWJ5dGVjb2RlLWZudjFhNjQtZjNjNjdjMTE1YzA1M2U0OCIsIm91dHB1dF9maW5nZXJwcmludCI6InhpYW8tYnl0ZWNvZGUtZm52MWE2NC1mM2M2N2MxMTVjMDUzZTQ4IiwidmFsaWRhdGlvbiI6InBhc3NlZCIsInBhc3NlcyI6W3sibmFtZSI6ImJ5dGVjb2RlLmNvbnN0YW50LXBvb2wiLCJ2ZXJzaW9uIjoxLCJzdGF0dXMiOiJza2lwcGVkIiwic2tpcF9yZWFzb24iOiJvcHRpbWl6YXRpb24tZGlzYWJsZWQiLCJjaGFuZ2VkIjpmYWxzZSwiaW5wdXRfZmluZ2VycHJpbnQiOiJ4aWFvLWJ5dGVjb2RlLWZudjFhNjQtZjNjNjdjMTE1YzA1M2U0OCIsIm91dHB1dF9maW5nZXJwcmludCI6InhpYW8tYnl0ZWNvZGUtZm52MWE2NC1mM2M2N2MxMTVjMDUzZTQ4IiwidmFsaWRhdGlvbiI6InBhc3NlZCJ9LHsibmFtZSI6ImJ5dGVjb2RlLnJlZHVuZGFudC1tb3ZlIiwidmVyc2lvbiI6MSwic3RhdHVzIjoic2tpcHBlZCIsInNraXBfcmVhc29uIjoib3B0aW1pemF0aW9uLWRpc2FibGVkIiwiY2hhbmdlZCI6ZmFsc2UsImlucHV0X2ZpbmdlcnByaW50IjoieGlhby1ieXRlY29kZS1mbnYxYTY0LWYzYzY3YzExNWMwNTNlNDgiLCJvdXRwdXRfZmluZ2VycHJpbnQiOiJ4aWFvLWJ5dGVjb2RlLWZudjFhNjQtZjNjNjdjMTE1YzA1M2U0OCIsInZhbGlkYXRpb24iOiJwYXNzZWQifSx7Im5hbWUiOiJieXRlY29kZS5qdW1wLXNpbXBsaWZ5IiwidmVyc2lvbiI6MSwic3RhdHVzIjoic2tpcHBlZCIsInNraXBfcmVhc29uIjoib3B0aW1pemF0aW9uLWRpc2FibGVkIiwiY2hhbmdlZCI6ZmFsc2UsImlucHV0X2ZpbmdlcnByaW50IjoieGlhby1ieXRlY29kZS1mbnYxYTY0LWYzYzY3YzExNWMwNTNlNDgiLCJvdXRwdXRfZmluZ2VycHJpbnQiOiJ4aWFvLWJ5dGVjb2RlLWZudjFhNjQtZjNjNjdjMTE1YzA1M2U0OCIsInZhbGlkYXRpb24iOiJwYXNzZWQifSx7Im5hbWUiOiJieXRlY29kZS51bnJlYWNoYWJsZS1ibG9jayIsInZlcnNpb24iOjEsInN0YXR1cyI6InNraXBwZWQiLCJza2lwX3JlYXNvbiI6Im9wdGltaXphdGlvbi1kaXNhYmxlZCIsImNoYW5nZWQiOmZhbHNlLCJpbnB1dF9maW5nZXJwcmludCI6InhpYW8tYnl0ZWNvZGUtZm52MWE2NC1mM2M2N2MxMTVjMDUzZTQ4Iiwib3V0cHV0X2ZpbmdlcnByaW50IjoieGlhby1ieXRlY29kZS1mbnYxYTY0LWYzYzY3YzExNWMwNTNlNDgiLCJ2YWxpZGF0aW9uIjoicGFzc2VkIn0seyJuYW1lIjoiYnl0ZWNvZGUuc2xvdC1sYXlvdXQiLCJ2ZXJzaW9uIjoxLCJzdGF0dXMiOiJza2lwcGVkIiwic2tpcF9yZWFzb24iOiJvcHRpbWl6YXRpb24tZGlzYWJsZWQiLCJjaGFuZ2VkIjpmYWxzZSwiaW5wdXRfZmluZ2VycHJpbnQiOiJ4aWFvLWJ5dGVjb2RlLWZudjFhNjQtZjNjNjdjMTE1YzA1M2U0OCIsIm91dHB1dF9maW5nZXJwcmludCI6InhpYW8tYnl0ZWNvZGUtZm52MWE2NC1mM2M2N2MxMTVjMDUzZTQ4IiwidmFsaWRhdGlvbiI6InBhc3NlZCJ9XX19fQ=="
+  },
+  {
+    "case": "json-full-std-qualified",
+    "request": {
+      "type": "run",
+      "request_id": "json-full-std-qualified",
+      "protocol_version": 1,
+      "core_version": 1,
+      "language_version": "0.1.0",
+      "runtime_version": "0.1.0",
+      "optimization": {
+        "level": 0,
+        "debug": false
+      },
+      "target": {
+        "triple": "x86_64-pc-windows-msvc",
+        "pointer_width": 64,
+        "endian": "little",
+        "object_format": "coff"
+      },
+      "source": {
+        "module": "main",
+        "text": "print(\"probe\")\nimport std.json as data\ndata.parse(\"null\")\n"
+      },
+      "options": {
+        "capabilities": 32,
+        "max_call_depth": 256,
+        "event_capacity": 4096
+      }
+    },
+    "responses": [
+      {
+        "type": "hello",
+        "request_id": "hello",
+        "accepted": true,
+        "protocol_version": 1,
+        "core_version": 1,
+        "versions": {
+          "protocol": 1,
+          "core": 1,
+          "language": "0.1.0",
+          "runtime_abi": 65557,
+          "frontend": 1,
+          "driver": 1,
+          "bytecode_format": 4,
+          "codegen": 29
+        },
+        "capabilities": [
+          "run",
+          "run_archive",
+          "run_xiaoc",
+          "arguments",
+          "verify",
+          "cache",
+          "test",
+          "build",
+          "build_archive",
+          "environment",
+          "package",
+          "repl_packages",
+          "cancel"
+        ],
+        "error": null
+      },
+      {
+        "type": "result",
+        "request_id": "json-full-std-qualified",
+        "operation": "run",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [],
+        "report": null,
+        "events": [
+          {
+            "kind": "module_loaded",
+            "data": {
+              "module": "main"
+            }
+          },
+          {
+            "kind": "function_entered",
+            "data": {
+              "depth": 1,
+              "function": ""
+            }
+          },
+          {
+            "kind": "stack_frame",
+            "data": {
+              "depth": 1,
+              "function": "",
+              "return_to": null
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 0
+            }
+          },
+          {
+            "kind": "intrinsic_output",
+            "data": {
+              "text": "probe\n"
+            }
+          },
+          {
+            "kind": "function_entered",
+            "data": {
+              "depth": 2,
+              "function": ""
+            }
+          },
+          {
+            "kind": "stack_frame",
+            "data": {
+              "depth": 2,
+              "function": "",
+              "return_to": null
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 0
+            }
+          },
+          {
+            "kind": "scope_exited",
+            "data": {
+              "exit": "normal",
+              "scope": 0
+            }
+          },
+          {
+            "kind": "function_returned",
+            "data": {
+              "depth": 2,
+              "function": ""
+            }
+          },
+          {
+            "kind": "module_loaded",
+            "data": {
+              "module": "stdlib.json"
+            }
+          },
+          {
+            "kind": "function_entered",
+            "data": {
+              "depth": 2,
+              "function": "parse"
+            }
+          },
+          {
+            "kind": "stack_frame",
+            "data": {
+              "depth": 2,
+              "function": "parse",
+              "return_to": 4
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 0
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 1
+            }
+          },
+          {
+            "kind": "value_released",
+            "data": {
+              "exit": "return",
+              "kind": "strong",
+              "scope": 1,
+              "value": 1
+            }
+          },
+          {
+            "kind": "function_returned",
+            "data": {
+              "depth": 2,
+              "function": "parse"
+            }
+          },
+          {
+            "kind": "scope_exited",
+            "data": {
+              "exit": "normal",
+              "scope": 0
+            }
+          },
+          {
+            "kind": "function_returned",
+            "data": {
+              "depth": 1,
+              "function": ""
+            }
+          },
+          {
+            "kind": "metrics",
+            "data": {
+              "call_save_count": 0,
+              "dropped_events": 0,
+              "instructions": 71,
+              "max_call_depth": 2,
+              "max_stack_depth": 24,
+              "releases": 5,
+              "spill_count": 0,
+              "stack_map_entries": 0
+            }
+          }
+        ],
+        "metrics": {
+          "instructions": 71,
+          "peak_live_bytes": 348,
+          "max_call_depth": 2,
+          "max_stack_depth": 24,
+          "releases": 5,
+          "spill_count": 0,
+          "stack_map_entries": 0,
+          "call_save_count": 0,
+          "dropped_events": 0
+        },
+        "value": null,
+        "artifact": null,
+        "cache": {
+          "status": "session",
+          "object_kind": "xiaoc",
+          "digest": null,
+          "verified": false,
+          "recompiled": true,
+          "recompile_reason": "session_state",
+          "reason": "session_state",
+          "optimization": {
+            "level": 0,
+            "optimizer_version": 1,
+            "config_fingerprint": "xiao-opt-fnv1a64-3e56d73059306232",
+            "input_fingerprint": "xiao-bytecode-fnv1a64-76d95e1d885b2a1e",
+            "output_fingerprint": "xiao-bytecode-fnv1a64-76d95e1d885b2a1e",
+            "validation": "passed",
+            "passes": [
+              {
+                "name": "bytecode.constant-pool",
+                "version": 1,
+                "status": "skipped",
+                "skip_reason": "optimization-disabled",
+                "changed": false,
+                "input_fingerprint": "xiao-bytecode-fnv1a64-76d95e1d885b2a1e",
+                "output_fingerprint": "xiao-bytecode-fnv1a64-76d95e1d885b2a1e",
+                "validation": "passed"
+              },
+              {
+                "name": "bytecode.redundant-move",
+                "version": 1,
+                "status": "skipped",
+                "skip_reason": "optimization-disabled",
+                "changed": false,
+                "input_fingerprint": "xiao-bytecode-fnv1a64-76d95e1d885b2a1e",
+                "output_fingerprint": "xiao-bytecode-fnv1a64-76d95e1d885b2a1e",
+                "validation": "passed"
+              },
+              {
+                "name": "bytecode.jump-simplify",
+                "version": 1,
+                "status": "skipped",
+                "skip_reason": "optimization-disabled",
+                "changed": false,
+                "input_fingerprint": "xiao-bytecode-fnv1a64-76d95e1d885b2a1e",
+                "output_fingerprint": "xiao-bytecode-fnv1a64-76d95e1d885b2a1e",
+                "validation": "passed"
+              },
+              {
+                "name": "bytecode.unreachable-block",
+                "version": 1,
+                "status": "skipped",
+                "skip_reason": "optimization-disabled",
+                "changed": false,
+                "input_fingerprint": "xiao-bytecode-fnv1a64-76d95e1d885b2a1e",
+                "output_fingerprint": "xiao-bytecode-fnv1a64-76d95e1d885b2a1e",
+                "validation": "passed"
+              },
+              {
+                "name": "bytecode.slot-layout",
+                "version": 1,
+                "status": "skipped",
+                "skip_reason": "optimization-disabled",
+                "changed": false,
+                "input_fingerprint": "xiao-bytecode-fnv1a64-76d95e1d885b2a1e",
+                "output_fingerprint": "xiao-bytecode-fnv1a64-76d95e1d885b2a1e",
+                "validation": "passed"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "exit": 0,
+    "stderr": "",
+    "stdout_base64": "AAAAAAAAAYl7InR5cGUiOiJoZWxsbyIsInJlcXVlc3RfaWQiOiJoZWxsbyIsImFjY2VwdGVkIjp0cnVlLCJwcm90b2NvbF92ZXJzaW9uIjoxLCJjb3JlX3ZlcnNpb24iOjEsInZlcnNpb25zIjp7InByb3RvY29sIjoxLCJjb3JlIjoxLCJsYW5ndWFnZSI6IjAuMS4wIiwicnVudGltZV9hYmkiOjY1NTU3LCJmcm9udGVuZCI6MSwiZHJpdmVyIjoxLCJieXRlY29kZV9mb3JtYXQiOjQsImNvZGVnZW4iOjI5fSwiY2FwYWJpbGl0aWVzIjpbInJ1biIsInJ1bl9hcmNoaXZlIiwicnVuX3hpYW9jIiwiYXJndW1lbnRzIiwidmVyaWZ5IiwiY2FjaGUiLCJ0ZXN0IiwiYnVpbGQiLCJidWlsZF9hcmNoaXZlIiwiZW52aXJvbm1lbnQiLCJwYWNrYWdlIiwicmVwbF9wYWNrYWdlcyIsImNhbmNlbCJdLCJlcnJvciI6bnVsbH0AAAAAAAANYnsidHlwZSI6InJlc3VsdCIsInJlcXVlc3RfaWQiOiJqc29uLWZ1bGwtc3RkLXF1YWxpZmllZCIsIm9wZXJhdGlvbiI6InJ1biIsImV4aXRfY29kZSI6MCwiZXhpdF9uYW1lIjoic3VjY2VzcyIsImRpYWdub3N0aWNzIjpbXSwicmVwb3J0IjpudWxsLCJldmVudHMiOlt7ImtpbmQiOiJtb2R1bGVfbG9hZGVkIiwiZGF0YSI6eyJtb2R1bGUiOiJtYWluIn19LHsia2luZCI6ImZ1bmN0aW9uX2VudGVyZWQiLCJkYXRhIjp7ImRlcHRoIjoxLCJmdW5jdGlvbiI6IiJ9fSx7ImtpbmQiOiJzdGFja19mcmFtZSIsImRhdGEiOnsiZGVwdGgiOjEsImZ1bmN0aW9uIjoiIiwicmV0dXJuX3RvIjpudWxsfX0seyJraW5kIjoic2NvcGVfZW50ZXJlZCIsImRhdGEiOnsic2NvcGUiOjB9fSx7ImtpbmQiOiJpbnRyaW5zaWNfb3V0cHV0IiwiZGF0YSI6eyJ0ZXh0IjoicHJvYmVcbiJ9fSx7ImtpbmQiOiJmdW5jdGlvbl9lbnRlcmVkIiwiZGF0YSI6eyJkZXB0aCI6MiwiZnVuY3Rpb24iOiIifX0seyJraW5kIjoic3RhY2tfZnJhbWUiLCJkYXRhIjp7ImRlcHRoIjoyLCJmdW5jdGlvbiI6IiIsInJldHVybl90byI6bnVsbH19LHsia2luZCI6InNjb3BlX2VudGVyZWQiLCJkYXRhIjp7InNjb3BlIjowfX0seyJraW5kIjoic2NvcGVfZXhpdGVkIiwiZGF0YSI6eyJleGl0Ijoibm9ybWFsIiwic2NvcGUiOjB9fSx7ImtpbmQiOiJmdW5jdGlvbl9yZXR1cm5lZCIsImRhdGEiOnsiZGVwdGgiOjIsImZ1bmN0aW9uIjoiIn19LHsia2luZCI6Im1vZHVsZV9sb2FkZWQiLCJkYXRhIjp7Im1vZHVsZSI6InN0ZGxpYi5qc29uIn19LHsia2luZCI6ImZ1bmN0aW9uX2VudGVyZWQiLCJkYXRhIjp7ImRlcHRoIjoyLCJmdW5jdGlvbiI6InBhcnNlIn19LHsia2luZCI6InN0YWNrX2ZyYW1lIiwiZGF0YSI6eyJkZXB0aCI6MiwiZnVuY3Rpb24iOiJwYXJzZSIsInJldHVybl90byI6NH19LHsia2luZCI6InNjb3BlX2VudGVyZWQiLCJkYXRhIjp7InNjb3BlIjowfX0seyJraW5kIjoic2NvcGVfZW50ZXJlZCIsImRhdGEiOnsic2NvcGUiOjF9fSx7ImtpbmQiOiJ2YWx1ZV9yZWxlYXNlZCIsImRhdGEiOnsiZXhpdCI6InJldHVybiIsImtpbmQiOiJzdHJvbmciLCJzY29wZSI6MSwidmFsdWUiOjF9fSx7ImtpbmQiOiJmdW5jdGlvbl9yZXR1cm5lZCIsImRhdGEiOnsiZGVwdGgiOjIsImZ1bmN0aW9uIjoicGFyc2UifX0seyJraW5kIjoic2NvcGVfZXhpdGVkIiwiZGF0YSI6eyJleGl0Ijoibm9ybWFsIiwic2NvcGUiOjB9fSx7ImtpbmQiOiJmdW5jdGlvbl9yZXR1cm5lZCIsImRhdGEiOnsiZGVwdGgiOjEsImZ1bmN0aW9uIjoiIn19LHsia2luZCI6Im1ldHJpY3MiLCJkYXRhIjp7ImNhbGxfc2F2ZV9jb3VudCI6MCwiZHJvcHBlZF9ldmVudHMiOjAsImluc3RydWN0aW9ucyI6NzEsIm1heF9jYWxsX2RlcHRoIjoyLCJtYXhfc3RhY2tfZGVwdGgiOjI0LCJyZWxlYXNlcyI6NSwic3BpbGxfY291bnQiOjAsInN0YWNrX21hcF9lbnRyaWVzIjowfX1dLCJtZXRyaWNzIjp7Imluc3RydWN0aW9ucyI6NzEsInBlYWtfbGl2ZV9ieXRlcyI6MzQ4LCJtYXhfY2FsbF9kZXB0aCI6MiwibWF4X3N0YWNrX2RlcHRoIjoyNCwicmVsZWFzZXMiOjUsInNwaWxsX2NvdW50IjowLCJzdGFja19tYXBfZW50cmllcyI6MCwiY2FsbF9zYXZlX2NvdW50IjowLCJkcm9wcGVkX2V2ZW50cyI6MH0sInZhbHVlIjpudWxsLCJhcnRpZmFjdCI6bnVsbCwiY2FjaGUiOnsic3RhdHVzIjoic2Vzc2lvbiIsIm9iamVjdF9raW5kIjoieGlhb2MiLCJkaWdlc3QiOm51bGwsInZlcmlmaWVkIjpmYWxzZSwicmVjb21waWxlZCI6dHJ1ZSwicmVjb21waWxlX3JlYXNvbiI6InNlc3Npb25fc3RhdGUiLCJyZWFzb24iOiJzZXNzaW9uX3N0YXRlIiwib3B0aW1pemF0aW9uIjp7ImxldmVsIjowLCJvcHRpbWl6ZXJfdmVyc2lvbiI6MSwiY29uZmlnX2ZpbmdlcnByaW50IjoieGlhby1vcHQtZm52MWE2NC0zZTU2ZDczMDU5MzA2MjMyIiwiaW5wdXRfZmluZ2VycHJpbnQiOiJ4aWFvLWJ5dGVjb2RlLWZudjFhNjQtNzZkOTVlMWQ4ODViMmExZSIsIm91dHB1dF9maW5nZXJwcmludCI6InhpYW8tYnl0ZWNvZGUtZm52MWE2NC03NmQ5NWUxZDg4NWIyYTFlIiwidmFsaWRhdGlvbiI6InBhc3NlZCIsInBhc3NlcyI6W3sibmFtZSI6ImJ5dGVjb2RlLmNvbnN0YW50LXBvb2wiLCJ2ZXJzaW9uIjoxLCJzdGF0dXMiOiJza2lwcGVkIiwic2tpcF9yZWFzb24iOiJvcHRpbWl6YXRpb24tZGlzYWJsZWQiLCJjaGFuZ2VkIjpmYWxzZSwiaW5wdXRfZmluZ2VycHJpbnQiOiJ4aWFvLWJ5dGVjb2RlLWZudjFhNjQtNzZkOTVlMWQ4ODViMmExZSIsIm91dHB1dF9maW5nZXJwcmludCI6InhpYW8tYnl0ZWNvZGUtZm52MWE2NC03NmQ5NWUxZDg4NWIyYTFlIiwidmFsaWRhdGlvbiI6InBhc3NlZCJ9LHsibmFtZSI6ImJ5dGVjb2RlLnJlZHVuZGFudC1tb3ZlIiwidmVyc2lvbiI6MSwic3RhdHVzIjoic2tpcHBlZCIsInNraXBfcmVhc29uIjoib3B0aW1pemF0aW9uLWRpc2FibGVkIiwiY2hhbmdlZCI6ZmFsc2UsImlucHV0X2ZpbmdlcnByaW50IjoieGlhby1ieXRlY29kZS1mbnYxYTY0LTc2ZDk1ZTFkODg1YjJhMWUiLCJvdXRwdXRfZmluZ2VycHJpbnQiOiJ4aWFvLWJ5dGVjb2RlLWZudjFhNjQtNzZkOTVlMWQ4ODViMmExZSIsInZhbGlkYXRpb24iOiJwYXNzZWQifSx7Im5hbWUiOiJieXRlY29kZS5qdW1wLXNpbXBsaWZ5IiwidmVyc2lvbiI6MSwic3RhdHVzIjoic2tpcHBlZCIsInNraXBfcmVhc29uIjoib3B0aW1pemF0aW9uLWRpc2FibGVkIiwiY2hhbmdlZCI6ZmFsc2UsImlucHV0X2ZpbmdlcnByaW50IjoieGlhby1ieXRlY29kZS1mbnYxYTY0LTc2ZDk1ZTFkODg1YjJhMWUiLCJvdXRwdXRfZmluZ2VycHJpbnQiOiJ4aWFvLWJ5dGVjb2RlLWZudjFhNjQtNzZkOTVlMWQ4ODViMmExZSIsInZhbGlkYXRpb24iOiJwYXNzZWQifSx7Im5hbWUiOiJieXRlY29kZS51bnJlYWNoYWJsZS1ibG9jayIsInZlcnNpb24iOjEsInN0YXR1cyI6InNraXBwZWQiLCJza2lwX3JlYXNvbiI6Im9wdGltaXphdGlvbi1kaXNhYmxlZCIsImNoYW5nZWQiOmZhbHNlLCJpbnB1dF9maW5nZXJwcmludCI6InhpYW8tYnl0ZWNvZGUtZm52MWE2NC03NmQ5NWUxZDg4NWIyYTFlIiwib3V0cHV0X2ZpbmdlcnByaW50IjoieGlhby1ieXRlY29kZS1mbnYxYTY0LTc2ZDk1ZTFkODg1YjJhMWUiLCJ2YWxpZGF0aW9uIjoicGFzc2VkIn0seyJuYW1lIjoiYnl0ZWNvZGUuc2xvdC1sYXlvdXQiLCJ2ZXJzaW9uIjoxLCJzdGF0dXMiOiJza2lwcGVkIiwic2tpcF9yZWFzb24iOiJvcHRpbWl6YXRpb24tZGlzYWJsZWQiLCJjaGFuZ2VkIjpmYWxzZSwiaW5wdXRfZmluZ2VycHJpbnQiOiJ4aWFvLWJ5dGVjb2RlLWZudjFhNjQtNzZkOTVlMWQ4ODViMmExZSIsIm91dHB1dF9maW5nZXJwcmludCI6InhpYW8tYnl0ZWNvZGUtZm52MWE2NC03NmQ5NWUxZDg4NWIyYTFlIiwidmFsaWRhdGlvbiI6InBhc3NlZCJ9XX19fQ=="
+  },
+  {
+    "case": "json-full-stdlib-selective",
+    "request": {
+      "type": "run",
+      "request_id": "json-full-stdlib-selective",
+      "protocol_version": 1,
+      "core_version": 1,
+      "language_version": "0.1.0",
+      "runtime_version": "0.1.0",
+      "optimization": {
+        "level": 0,
+        "debug": false
+      },
+      "target": {
+        "triple": "x86_64-pc-windows-msvc",
+        "pointer_width": 64,
+        "endian": "little",
+        "object_format": "coff"
+      },
+      "source": {
+        "module": "main",
+        "text": "print(\"probe\")\nfrom stdlib.json import parse\nparse(\"null\")\n"
+      },
+      "options": {
+        "capabilities": 32,
+        "max_call_depth": 256,
+        "event_capacity": 4096
+      }
+    },
+    "responses": [
+      {
+        "type": "hello",
+        "request_id": "hello",
+        "accepted": true,
+        "protocol_version": 1,
+        "core_version": 1,
+        "versions": {
+          "protocol": 1,
+          "core": 1,
+          "language": "0.1.0",
+          "runtime_abi": 65557,
+          "frontend": 1,
+          "driver": 1,
+          "bytecode_format": 4,
+          "codegen": 29
+        },
+        "capabilities": [
+          "run",
+          "run_archive",
+          "run_xiaoc",
+          "arguments",
+          "verify",
+          "cache",
+          "test",
+          "build",
+          "build_archive",
+          "environment",
+          "package",
+          "repl_packages",
+          "cancel"
+        ],
+        "error": null
+      },
+      {
+        "type": "result",
+        "request_id": "json-full-stdlib-selective",
+        "operation": "run",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [],
+        "report": null,
+        "events": [
+          {
+            "kind": "module_loaded",
+            "data": {
+              "module": "main"
+            }
+          },
+          {
+            "kind": "function_entered",
+            "data": {
+              "depth": 1,
+              "function": ""
+            }
+          },
+          {
+            "kind": "stack_frame",
+            "data": {
+              "depth": 1,
+              "function": "",
+              "return_to": null
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 0
+            }
+          },
+          {
+            "kind": "intrinsic_output",
+            "data": {
+              "text": "probe\n"
+            }
+          },
+          {
+            "kind": "function_entered",
+            "data": {
+              "depth": 2,
+              "function": ""
+            }
+          },
+          {
+            "kind": "stack_frame",
+            "data": {
+              "depth": 2,
+              "function": "",
+              "return_to": null
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 0
+            }
+          },
+          {
+            "kind": "scope_exited",
+            "data": {
+              "exit": "normal",
+              "scope": 0
+            }
+          },
+          {
+            "kind": "function_returned",
+            "data": {
+              "depth": 2,
+              "function": ""
+            }
+          },
+          {
+            "kind": "module_loaded",
+            "data": {
+              "module": "stdlib.json"
+            }
+          },
+          {
+            "kind": "function_entered",
+            "data": {
+              "depth": 2,
+              "function": "parse"
+            }
+          },
+          {
+            "kind": "stack_frame",
+            "data": {
+              "depth": 2,
+              "function": "parse",
+              "return_to": 5
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 0
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 1
+            }
+          },
+          {
+            "kind": "value_released",
+            "data": {
+              "exit": "return",
+              "kind": "strong",
+              "scope": 1,
+              "value": 1
+            }
+          },
+          {
+            "kind": "function_returned",
+            "data": {
+              "depth": 2,
+              "function": "parse"
+            }
+          },
+          {
+            "kind": "scope_exited",
+            "data": {
+              "exit": "normal",
+              "scope": 0
+            }
+          },
+          {
+            "kind": "function_returned",
+            "data": {
+              "depth": 1,
+              "function": ""
+            }
+          },
+          {
+            "kind": "metrics",
+            "data": {
+              "call_save_count": 0,
+              "dropped_events": 0,
+              "instructions": 70,
+              "max_call_depth": 2,
+              "max_stack_depth": 24,
+              "releases": 4,
+              "spill_count": 0,
+              "stack_map_entries": 0
+            }
+          }
+        ],
+        "metrics": {
+          "instructions": 70,
+          "peak_live_bytes": 348,
+          "max_call_depth": 2,
+          "max_stack_depth": 24,
+          "releases": 4,
+          "spill_count": 0,
+          "stack_map_entries": 0,
+          "call_save_count": 0,
+          "dropped_events": 0
+        },
+        "value": null,
+        "artifact": null,
+        "cache": {
+          "status": "session",
+          "object_kind": "xiaoc",
+          "digest": null,
+          "verified": false,
+          "recompiled": true,
+          "recompile_reason": "session_state",
+          "reason": "session_state",
+          "optimization": {
+            "level": 0,
+            "optimizer_version": 1,
+            "config_fingerprint": "xiao-opt-fnv1a64-3e56d73059306232",
+            "input_fingerprint": "xiao-bytecode-fnv1a64-e032dfa9c8412b10",
+            "output_fingerprint": "xiao-bytecode-fnv1a64-e032dfa9c8412b10",
+            "validation": "passed",
+            "passes": [
+              {
+                "name": "bytecode.constant-pool",
+                "version": 1,
+                "status": "skipped",
+                "skip_reason": "optimization-disabled",
+                "changed": false,
+                "input_fingerprint": "xiao-bytecode-fnv1a64-e032dfa9c8412b10",
+                "output_fingerprint": "xiao-bytecode-fnv1a64-e032dfa9c8412b10",
+                "validation": "passed"
+              },
+              {
+                "name": "bytecode.redundant-move",
+                "version": 1,
+                "status": "skipped",
+                "skip_reason": "optimization-disabled",
+                "changed": false,
+                "input_fingerprint": "xiao-bytecode-fnv1a64-e032dfa9c8412b10",
+                "output_fingerprint": "xiao-bytecode-fnv1a64-e032dfa9c8412b10",
+                "validation": "passed"
+              },
+              {
+                "name": "bytecode.jump-simplify",
+                "version": 1,
+                "status": "skipped",
+                "skip_reason": "optimization-disabled",
+                "changed": false,
+                "input_fingerprint": "xiao-bytecode-fnv1a64-e032dfa9c8412b10",
+                "output_fingerprint": "xiao-bytecode-fnv1a64-e032dfa9c8412b10",
+                "validation": "passed"
+              },
+              {
+                "name": "bytecode.unreachable-block",
+                "version": 1,
+                "status": "skipped",
+                "skip_reason": "optimization-disabled",
+                "changed": false,
+                "input_fingerprint": "xiao-bytecode-fnv1a64-e032dfa9c8412b10",
+                "output_fingerprint": "xiao-bytecode-fnv1a64-e032dfa9c8412b10",
+                "validation": "passed"
+              },
+              {
+                "name": "bytecode.slot-layout",
+                "version": 1,
+                "status": "skipped",
+                "skip_reason": "optimization-disabled",
+                "changed": false,
+                "input_fingerprint": "xiao-bytecode-fnv1a64-e032dfa9c8412b10",
+                "output_fingerprint": "xiao-bytecode-fnv1a64-e032dfa9c8412b10",
+                "validation": "passed"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "exit": 0,
+    "stderr": "",
+    "stdout_base64": "AAAAAAAAAYl7InR5cGUiOiJoZWxsbyIsInJlcXVlc3RfaWQiOiJoZWxsbyIsImFjY2VwdGVkIjp0cnVlLCJwcm90b2NvbF92ZXJzaW9uIjoxLCJjb3JlX3ZlcnNpb24iOjEsInZlcnNpb25zIjp7InByb3RvY29sIjoxLCJjb3JlIjoxLCJsYW5ndWFnZSI6IjAuMS4wIiwicnVudGltZV9hYmkiOjY1NTU3LCJmcm9udGVuZCI6MSwiZHJpdmVyIjoxLCJieXRlY29kZV9mb3JtYXQiOjQsImNvZGVnZW4iOjI5fSwiY2FwYWJpbGl0aWVzIjpbInJ1biIsInJ1bl9hcmNoaXZlIiwicnVuX3hpYW9jIiwiYXJndW1lbnRzIiwidmVyaWZ5IiwiY2FjaGUiLCJ0ZXN0IiwiYnVpbGQiLCJidWlsZF9hcmNoaXZlIiwiZW52aXJvbm1lbnQiLCJwYWNrYWdlIiwicmVwbF9wYWNrYWdlcyIsImNhbmNlbCJdLCJlcnJvciI6bnVsbH0AAAAAAAANZXsidHlwZSI6InJlc3VsdCIsInJlcXVlc3RfaWQiOiJqc29uLWZ1bGwtc3RkbGliLXNlbGVjdGl2ZSIsIm9wZXJhdGlvbiI6InJ1biIsImV4aXRfY29kZSI6MCwiZXhpdF9uYW1lIjoic3VjY2VzcyIsImRpYWdub3N0aWNzIjpbXSwicmVwb3J0IjpudWxsLCJldmVudHMiOlt7ImtpbmQiOiJtb2R1bGVfbG9hZGVkIiwiZGF0YSI6eyJtb2R1bGUiOiJtYWluIn19LHsia2luZCI6ImZ1bmN0aW9uX2VudGVyZWQiLCJkYXRhIjp7ImRlcHRoIjoxLCJmdW5jdGlvbiI6IiJ9fSx7ImtpbmQiOiJzdGFja19mcmFtZSIsImRhdGEiOnsiZGVwdGgiOjEsImZ1bmN0aW9uIjoiIiwicmV0dXJuX3RvIjpudWxsfX0seyJraW5kIjoic2NvcGVfZW50ZXJlZCIsImRhdGEiOnsic2NvcGUiOjB9fSx7ImtpbmQiOiJpbnRyaW5zaWNfb3V0cHV0IiwiZGF0YSI6eyJ0ZXh0IjoicHJvYmVcbiJ9fSx7ImtpbmQiOiJmdW5jdGlvbl9lbnRlcmVkIiwiZGF0YSI6eyJkZXB0aCI6MiwiZnVuY3Rpb24iOiIifX0seyJraW5kIjoic3RhY2tfZnJhbWUiLCJkYXRhIjp7ImRlcHRoIjoyLCJmdW5jdGlvbiI6IiIsInJldHVybl90byI6bnVsbH19LHsia2luZCI6InNjb3BlX2VudGVyZWQiLCJkYXRhIjp7InNjb3BlIjowfX0seyJraW5kIjoic2NvcGVfZXhpdGVkIiwiZGF0YSI6eyJleGl0Ijoibm9ybWFsIiwic2NvcGUiOjB9fSx7ImtpbmQiOiJmdW5jdGlvbl9yZXR1cm5lZCIsImRhdGEiOnsiZGVwdGgiOjIsImZ1bmN0aW9uIjoiIn19LHsia2luZCI6Im1vZHVsZV9sb2FkZWQiLCJkYXRhIjp7Im1vZHVsZSI6InN0ZGxpYi5qc29uIn19LHsia2luZCI6ImZ1bmN0aW9uX2VudGVyZWQiLCJkYXRhIjp7ImRlcHRoIjoyLCJmdW5jdGlvbiI6InBhcnNlIn19LHsia2luZCI6InN0YWNrX2ZyYW1lIiwiZGF0YSI6eyJkZXB0aCI6MiwiZnVuY3Rpb24iOiJwYXJzZSIsInJldHVybl90byI6NX19LHsia2luZCI6InNjb3BlX2VudGVyZWQiLCJkYXRhIjp7InNjb3BlIjowfX0seyJraW5kIjoic2NvcGVfZW50ZXJlZCIsImRhdGEiOnsic2NvcGUiOjF9fSx7ImtpbmQiOiJ2YWx1ZV9yZWxlYXNlZCIsImRhdGEiOnsiZXhpdCI6InJldHVybiIsImtpbmQiOiJzdHJvbmciLCJzY29wZSI6MSwidmFsdWUiOjF9fSx7ImtpbmQiOiJmdW5jdGlvbl9yZXR1cm5lZCIsImRhdGEiOnsiZGVwdGgiOjIsImZ1bmN0aW9uIjoicGFyc2UifX0seyJraW5kIjoic2NvcGVfZXhpdGVkIiwiZGF0YSI6eyJleGl0Ijoibm9ybWFsIiwic2NvcGUiOjB9fSx7ImtpbmQiOiJmdW5jdGlvbl9yZXR1cm5lZCIsImRhdGEiOnsiZGVwdGgiOjEsImZ1bmN0aW9uIjoiIn19LHsia2luZCI6Im1ldHJpY3MiLCJkYXRhIjp7ImNhbGxfc2F2ZV9jb3VudCI6MCwiZHJvcHBlZF9ldmVudHMiOjAsImluc3RydWN0aW9ucyI6NzAsIm1heF9jYWxsX2RlcHRoIjoyLCJtYXhfc3RhY2tfZGVwdGgiOjI0LCJyZWxlYXNlcyI6NCwic3BpbGxfY291bnQiOjAsInN0YWNrX21hcF9lbnRyaWVzIjowfX1dLCJtZXRyaWNzIjp7Imluc3RydWN0aW9ucyI6NzAsInBlYWtfbGl2ZV9ieXRlcyI6MzQ4LCJtYXhfY2FsbF9kZXB0aCI6MiwibWF4X3N0YWNrX2RlcHRoIjoyNCwicmVsZWFzZXMiOjQsInNwaWxsX2NvdW50IjowLCJzdGFja19tYXBfZW50cmllcyI6MCwiY2FsbF9zYXZlX2NvdW50IjowLCJkcm9wcGVkX2V2ZW50cyI6MH0sInZhbHVlIjpudWxsLCJhcnRpZmFjdCI6bnVsbCwiY2FjaGUiOnsic3RhdHVzIjoic2Vzc2lvbiIsIm9iamVjdF9raW5kIjoieGlhb2MiLCJkaWdlc3QiOm51bGwsInZlcmlmaWVkIjpmYWxzZSwicmVjb21waWxlZCI6dHJ1ZSwicmVjb21waWxlX3JlYXNvbiI6InNlc3Npb25fc3RhdGUiLCJyZWFzb24iOiJzZXNzaW9uX3N0YXRlIiwib3B0aW1pemF0aW9uIjp7ImxldmVsIjowLCJvcHRpbWl6ZXJfdmVyc2lvbiI6MSwiY29uZmlnX2ZpbmdlcnByaW50IjoieGlhby1vcHQtZm52MWE2NC0zZTU2ZDczMDU5MzA2MjMyIiwiaW5wdXRfZmluZ2VycHJpbnQiOiJ4aWFvLWJ5dGVjb2RlLWZudjFhNjQtZTAzMmRmYTljODQxMmIxMCIsIm91dHB1dF9maW5nZXJwcmludCI6InhpYW8tYnl0ZWNvZGUtZm52MWE2NC1lMDMyZGZhOWM4NDEyYjEwIiwidmFsaWRhdGlvbiI6InBhc3NlZCIsInBhc3NlcyI6W3sibmFtZSI6ImJ5dGVjb2RlLmNvbnN0YW50LXBvb2wiLCJ2ZXJzaW9uIjoxLCJzdGF0dXMiOiJza2lwcGVkIiwic2tpcF9yZWFzb24iOiJvcHRpbWl6YXRpb24tZGlzYWJsZWQiLCJjaGFuZ2VkIjpmYWxzZSwiaW5wdXRfZmluZ2VycHJpbnQiOiJ4aWFvLWJ5dGVjb2RlLWZudjFhNjQtZTAzMmRmYTljODQxMmIxMCIsIm91dHB1dF9maW5nZXJwcmludCI6InhpYW8tYnl0ZWNvZGUtZm52MWE2NC1lMDMyZGZhOWM4NDEyYjEwIiwidmFsaWRhdGlvbiI6InBhc3NlZCJ9LHsibmFtZSI6ImJ5dGVjb2RlLnJlZHVuZGFudC1tb3ZlIiwidmVyc2lvbiI6MSwic3RhdHVzIjoic2tpcHBlZCIsInNraXBfcmVhc29uIjoib3B0aW1pemF0aW9uLWRpc2FibGVkIiwiY2hhbmdlZCI6ZmFsc2UsImlucHV0X2ZpbmdlcnByaW50IjoieGlhby1ieXRlY29kZS1mbnYxYTY0LWUwMzJkZmE5Yzg0MTJiMTAiLCJvdXRwdXRfZmluZ2VycHJpbnQiOiJ4aWFvLWJ5dGVjb2RlLWZudjFhNjQtZTAzMmRmYTljODQxMmIxMCIsInZhbGlkYXRpb24iOiJwYXNzZWQifSx7Im5hbWUiOiJieXRlY29kZS5qdW1wLXNpbXBsaWZ5IiwidmVyc2lvbiI6MSwic3RhdHVzIjoic2tpcHBlZCIsInNraXBfcmVhc29uIjoib3B0aW1pemF0aW9uLWRpc2FibGVkIiwiY2hhbmdlZCI6ZmFsc2UsImlucHV0X2ZpbmdlcnByaW50IjoieGlhby1ieXRlY29kZS1mbnYxYTY0LWUwMzJkZmE5Yzg0MTJiMTAiLCJvdXRwdXRfZmluZ2VycHJpbnQiOiJ4aWFvLWJ5dGVjb2RlLWZudjFhNjQtZTAzMmRmYTljODQxMmIxMCIsInZhbGlkYXRpb24iOiJwYXNzZWQifSx7Im5hbWUiOiJieXRlY29kZS51bnJlYWNoYWJsZS1ibG9jayIsInZlcnNpb24iOjEsInN0YXR1cyI6InNraXBwZWQiLCJza2lwX3JlYXNvbiI6Im9wdGltaXphdGlvbi1kaXNhYmxlZCIsImNoYW5nZWQiOmZhbHNlLCJpbnB1dF9maW5nZXJwcmludCI6InhpYW8tYnl0ZWNvZGUtZm52MWE2NC1lMDMyZGZhOWM4NDEyYjEwIiwib3V0cHV0X2ZpbmdlcnByaW50IjoieGlhby1ieXRlY29kZS1mbnYxYTY0LWUwMzJkZmE5Yzg0MTJiMTAiLCJ2YWxpZGF0aW9uIjoicGFzc2VkIn0seyJuYW1lIjoiYnl0ZWNvZGUuc2xvdC1sYXlvdXQiLCJ2ZXJzaW9uIjoxLCJzdGF0dXMiOiJza2lwcGVkIiwic2tpcF9yZWFzb24iOiJvcHRpbWl6YXRpb24tZGlzYWJsZWQiLCJjaGFuZ2VkIjpmYWxzZSwiaW5wdXRfZmluZ2VycHJpbnQiOiJ4aWFvLWJ5dGVjb2RlLWZudjFhNjQtZTAzMmRmYTljODQxMmIxMCIsIm91dHB1dF9maW5nZXJwcmludCI6InhpYW8tYnl0ZWNvZGUtZm52MWE2NC1lMDMyZGZhOWM4NDEyYjEwIiwidmFsaWRhdGlvbiI6InBhc3NlZCJ9XX19fQ=="
+  },
+  {
+    "case": "json-full-stdlib-qualified",
+    "request": {
+      "type": "run",
+      "request_id": "json-full-stdlib-qualified",
+      "protocol_version": 1,
+      "core_version": 1,
+      "language_version": "0.1.0",
+      "runtime_version": "0.1.0",
+      "optimization": {
+        "level": 0,
+        "debug": false
+      },
+      "target": {
+        "triple": "x86_64-pc-windows-msvc",
+        "pointer_width": 64,
+        "endian": "little",
+        "object_format": "coff"
+      },
+      "source": {
+        "module": "main",
+        "text": "print(\"probe\")\nimport stdlib.json as data\ndata.parse(\"null\")\n"
+      },
+      "options": {
+        "capabilities": 32,
+        "max_call_depth": 256,
+        "event_capacity": 4096
+      }
+    },
+    "responses": [
+      {
+        "type": "hello",
+        "request_id": "hello",
+        "accepted": true,
+        "protocol_version": 1,
+        "core_version": 1,
+        "versions": {
+          "protocol": 1,
+          "core": 1,
+          "language": "0.1.0",
+          "runtime_abi": 65557,
+          "frontend": 1,
+          "driver": 1,
+          "bytecode_format": 4,
+          "codegen": 29
+        },
+        "capabilities": [
+          "run",
+          "run_archive",
+          "run_xiaoc",
+          "arguments",
+          "verify",
+          "cache",
+          "test",
+          "build",
+          "build_archive",
+          "environment",
+          "package",
+          "repl_packages",
+          "cancel"
+        ],
+        "error": null
+      },
+      {
+        "type": "result",
+        "request_id": "json-full-stdlib-qualified",
+        "operation": "run",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [],
+        "report": null,
+        "events": [
+          {
+            "kind": "module_loaded",
+            "data": {
+              "module": "main"
+            }
+          },
+          {
+            "kind": "function_entered",
+            "data": {
+              "depth": 1,
+              "function": ""
+            }
+          },
+          {
+            "kind": "stack_frame",
+            "data": {
+              "depth": 1,
+              "function": "",
+              "return_to": null
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 0
+            }
+          },
+          {
+            "kind": "intrinsic_output",
+            "data": {
+              "text": "probe\n"
+            }
+          },
+          {
+            "kind": "function_entered",
+            "data": {
+              "depth": 2,
+              "function": ""
+            }
+          },
+          {
+            "kind": "stack_frame",
+            "data": {
+              "depth": 2,
+              "function": "",
+              "return_to": null
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 0
+            }
+          },
+          {
+            "kind": "scope_exited",
+            "data": {
+              "exit": "normal",
+              "scope": 0
+            }
+          },
+          {
+            "kind": "function_returned",
+            "data": {
+              "depth": 2,
+              "function": ""
+            }
+          },
+          {
+            "kind": "module_loaded",
+            "data": {
+              "module": "stdlib.json"
+            }
+          },
+          {
+            "kind": "function_entered",
+            "data": {
+              "depth": 2,
+              "function": "parse"
+            }
+          },
+          {
+            "kind": "stack_frame",
+            "data": {
+              "depth": 2,
+              "function": "parse",
+              "return_to": 4
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 0
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 1
+            }
+          },
+          {
+            "kind": "value_released",
+            "data": {
+              "exit": "return",
+              "kind": "strong",
+              "scope": 1,
+              "value": 1
+            }
+          },
+          {
+            "kind": "function_returned",
+            "data": {
+              "depth": 2,
+              "function": "parse"
+            }
+          },
+          {
+            "kind": "scope_exited",
+            "data": {
+              "exit": "normal",
+              "scope": 0
+            }
+          },
+          {
+            "kind": "function_returned",
+            "data": {
+              "depth": 1,
+              "function": ""
+            }
+          },
+          {
+            "kind": "metrics",
+            "data": {
+              "call_save_count": 0,
+              "dropped_events": 0,
+              "instructions": 71,
+              "max_call_depth": 2,
+              "max_stack_depth": 24,
+              "releases": 5,
+              "spill_count": 0,
+              "stack_map_entries": 0
+            }
+          }
+        ],
+        "metrics": {
+          "instructions": 71,
+          "peak_live_bytes": 348,
+          "max_call_depth": 2,
+          "max_stack_depth": 24,
+          "releases": 5,
+          "spill_count": 0,
+          "stack_map_entries": 0,
+          "call_save_count": 0,
+          "dropped_events": 0
+        },
+        "value": null,
+        "artifact": null,
+        "cache": {
+          "status": "session",
+          "object_kind": "xiaoc",
+          "digest": null,
+          "verified": false,
+          "recompiled": true,
+          "recompile_reason": "session_state",
+          "reason": "session_state",
+          "optimization": {
+            "level": 0,
+            "optimizer_version": 1,
+            "config_fingerprint": "xiao-opt-fnv1a64-3e56d73059306232",
+            "input_fingerprint": "xiao-bytecode-fnv1a64-702f645221b1dfc2",
+            "output_fingerprint": "xiao-bytecode-fnv1a64-702f645221b1dfc2",
+            "validation": "passed",
+            "passes": [
+              {
+                "name": "bytecode.constant-pool",
+                "version": 1,
+                "status": "skipped",
+                "skip_reason": "optimization-disabled",
+                "changed": false,
+                "input_fingerprint": "xiao-bytecode-fnv1a64-702f645221b1dfc2",
+                "output_fingerprint": "xiao-bytecode-fnv1a64-702f645221b1dfc2",
+                "validation": "passed"
+              },
+              {
+                "name": "bytecode.redundant-move",
+                "version": 1,
+                "status": "skipped",
+                "skip_reason": "optimization-disabled",
+                "changed": false,
+                "input_fingerprint": "xiao-bytecode-fnv1a64-702f645221b1dfc2",
+                "output_fingerprint": "xiao-bytecode-fnv1a64-702f645221b1dfc2",
+                "validation": "passed"
+              },
+              {
+                "name": "bytecode.jump-simplify",
+                "version": 1,
+                "status": "skipped",
+                "skip_reason": "optimization-disabled",
+                "changed": false,
+                "input_fingerprint": "xiao-bytecode-fnv1a64-702f645221b1dfc2",
+                "output_fingerprint": "xiao-bytecode-fnv1a64-702f645221b1dfc2",
+                "validation": "passed"
+              },
+              {
+                "name": "bytecode.unreachable-block",
+                "version": 1,
+                "status": "skipped",
+                "skip_reason": "optimization-disabled",
+                "changed": false,
+                "input_fingerprint": "xiao-bytecode-fnv1a64-702f645221b1dfc2",
+                "output_fingerprint": "xiao-bytecode-fnv1a64-702f645221b1dfc2",
+                "validation": "passed"
+              },
+              {
+                "name": "bytecode.slot-layout",
+                "version": 1,
+                "status": "skipped",
+                "skip_reason": "optimization-disabled",
+                "changed": false,
+                "input_fingerprint": "xiao-bytecode-fnv1a64-702f645221b1dfc2",
+                "output_fingerprint": "xiao-bytecode-fnv1a64-702f645221b1dfc2",
+                "validation": "passed"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "exit": 0,
+    "stderr": "",
+    "stdout_base64": "AAAAAAAAAYl7InR5cGUiOiJoZWxsbyIsInJlcXVlc3RfaWQiOiJoZWxsbyIsImFjY2VwdGVkIjp0cnVlLCJwcm90b2NvbF92ZXJzaW9uIjoxLCJjb3JlX3ZlcnNpb24iOjEsInZlcnNpb25zIjp7InByb3RvY29sIjoxLCJjb3JlIjoxLCJsYW5ndWFnZSI6IjAuMS4wIiwicnVudGltZV9hYmkiOjY1NTU3LCJmcm9udGVuZCI6MSwiZHJpdmVyIjoxLCJieXRlY29kZV9mb3JtYXQiOjQsImNvZGVnZW4iOjI5fSwiY2FwYWJpbGl0aWVzIjpbInJ1biIsInJ1bl9hcmNoaXZlIiwicnVuX3hpYW9jIiwiYXJndW1lbnRzIiwidmVyaWZ5IiwiY2FjaGUiLCJ0ZXN0IiwiYnVpbGQiLCJidWlsZF9hcmNoaXZlIiwiZW52aXJvbm1lbnQiLCJwYWNrYWdlIiwicmVwbF9wYWNrYWdlcyIsImNhbmNlbCJdLCJlcnJvciI6bnVsbH0AAAAAAAANZXsidHlwZSI6InJlc3VsdCIsInJlcXVlc3RfaWQiOiJqc29uLWZ1bGwtc3RkbGliLXF1YWxpZmllZCIsIm9wZXJhdGlvbiI6InJ1biIsImV4aXRfY29kZSI6MCwiZXhpdF9uYW1lIjoic3VjY2VzcyIsImRpYWdub3N0aWNzIjpbXSwicmVwb3J0IjpudWxsLCJldmVudHMiOlt7ImtpbmQiOiJtb2R1bGVfbG9hZGVkIiwiZGF0YSI6eyJtb2R1bGUiOiJtYWluIn19LHsia2luZCI6ImZ1bmN0aW9uX2VudGVyZWQiLCJkYXRhIjp7ImRlcHRoIjoxLCJmdW5jdGlvbiI6IiJ9fSx7ImtpbmQiOiJzdGFja19mcmFtZSIsImRhdGEiOnsiZGVwdGgiOjEsImZ1bmN0aW9uIjoiIiwicmV0dXJuX3RvIjpudWxsfX0seyJraW5kIjoic2NvcGVfZW50ZXJlZCIsImRhdGEiOnsic2NvcGUiOjB9fSx7ImtpbmQiOiJpbnRyaW5zaWNfb3V0cHV0IiwiZGF0YSI6eyJ0ZXh0IjoicHJvYmVcbiJ9fSx7ImtpbmQiOiJmdW5jdGlvbl9lbnRlcmVkIiwiZGF0YSI6eyJkZXB0aCI6MiwiZnVuY3Rpb24iOiIifX0seyJraW5kIjoic3RhY2tfZnJhbWUiLCJkYXRhIjp7ImRlcHRoIjoyLCJmdW5jdGlvbiI6IiIsInJldHVybl90byI6bnVsbH19LHsia2luZCI6InNjb3BlX2VudGVyZWQiLCJkYXRhIjp7InNjb3BlIjowfX0seyJraW5kIjoic2NvcGVfZXhpdGVkIiwiZGF0YSI6eyJleGl0Ijoibm9ybWFsIiwic2NvcGUiOjB9fSx7ImtpbmQiOiJmdW5jdGlvbl9yZXR1cm5lZCIsImRhdGEiOnsiZGVwdGgiOjIsImZ1bmN0aW9uIjoiIn19LHsia2luZCI6Im1vZHVsZV9sb2FkZWQiLCJkYXRhIjp7Im1vZHVsZSI6InN0ZGxpYi5qc29uIn19LHsia2luZCI6ImZ1bmN0aW9uX2VudGVyZWQiLCJkYXRhIjp7ImRlcHRoIjoyLCJmdW5jdGlvbiI6InBhcnNlIn19LHsia2luZCI6InN0YWNrX2ZyYW1lIiwiZGF0YSI6eyJkZXB0aCI6MiwiZnVuY3Rpb24iOiJwYXJzZSIsInJldHVybl90byI6NH19LHsia2luZCI6InNjb3BlX2VudGVyZWQiLCJkYXRhIjp7InNjb3BlIjowfX0seyJraW5kIjoic2NvcGVfZW50ZXJlZCIsImRhdGEiOnsic2NvcGUiOjF9fSx7ImtpbmQiOiJ2YWx1ZV9yZWxlYXNlZCIsImRhdGEiOnsiZXhpdCI6InJldHVybiIsImtpbmQiOiJzdHJvbmciLCJzY29wZSI6MSwidmFsdWUiOjF9fSx7ImtpbmQiOiJmdW5jdGlvbl9yZXR1cm5lZCIsImRhdGEiOnsiZGVwdGgiOjIsImZ1bmN0aW9uIjoicGFyc2UifX0seyJraW5kIjoic2NvcGVfZXhpdGVkIiwiZGF0YSI6eyJleGl0Ijoibm9ybWFsIiwic2NvcGUiOjB9fSx7ImtpbmQiOiJmdW5jdGlvbl9yZXR1cm5lZCIsImRhdGEiOnsiZGVwdGgiOjEsImZ1bmN0aW9uIjoiIn19LHsia2luZCI6Im1ldHJpY3MiLCJkYXRhIjp7ImNhbGxfc2F2ZV9jb3VudCI6MCwiZHJvcHBlZF9ldmVudHMiOjAsImluc3RydWN0aW9ucyI6NzEsIm1heF9jYWxsX2RlcHRoIjoyLCJtYXhfc3RhY2tfZGVwdGgiOjI0LCJyZWxlYXNlcyI6NSwic3BpbGxfY291bnQiOjAsInN0YWNrX21hcF9lbnRyaWVzIjowfX1dLCJtZXRyaWNzIjp7Imluc3RydWN0aW9ucyI6NzEsInBlYWtfbGl2ZV9ieXRlcyI6MzQ4LCJtYXhfY2FsbF9kZXB0aCI6MiwibWF4X3N0YWNrX2RlcHRoIjoyNCwicmVsZWFzZXMiOjUsInNwaWxsX2NvdW50IjowLCJzdGFja19tYXBfZW50cmllcyI6MCwiY2FsbF9zYXZlX2NvdW50IjowLCJkcm9wcGVkX2V2ZW50cyI6MH0sInZhbHVlIjpudWxsLCJhcnRpZmFjdCI6bnVsbCwiY2FjaGUiOnsic3RhdHVzIjoic2Vzc2lvbiIsIm9iamVjdF9raW5kIjoieGlhb2MiLCJkaWdlc3QiOm51bGwsInZlcmlmaWVkIjpmYWxzZSwicmVjb21waWxlZCI6dHJ1ZSwicmVjb21waWxlX3JlYXNvbiI6InNlc3Npb25fc3RhdGUiLCJyZWFzb24iOiJzZXNzaW9uX3N0YXRlIiwib3B0aW1pemF0aW9uIjp7ImxldmVsIjowLCJvcHRpbWl6ZXJfdmVyc2lvbiI6MSwiY29uZmlnX2ZpbmdlcnByaW50IjoieGlhby1vcHQtZm52MWE2NC0zZTU2ZDczMDU5MzA2MjMyIiwiaW5wdXRfZmluZ2VycHJpbnQiOiJ4aWFvLWJ5dGVjb2RlLWZudjFhNjQtNzAyZjY0NTIyMWIxZGZjMiIsIm91dHB1dF9maW5nZXJwcmludCI6InhpYW8tYnl0ZWNvZGUtZm52MWE2NC03MDJmNjQ1MjIxYjFkZmMyIiwidmFsaWRhdGlvbiI6InBhc3NlZCIsInBhc3NlcyI6W3sibmFtZSI6ImJ5dGVjb2RlLmNvbnN0YW50LXBvb2wiLCJ2ZXJzaW9uIjoxLCJzdGF0dXMiOiJza2lwcGVkIiwic2tpcF9yZWFzb24iOiJvcHRpbWl6YXRpb24tZGlzYWJsZWQiLCJjaGFuZ2VkIjpmYWxzZSwiaW5wdXRfZmluZ2VycHJpbnQiOiJ4aWFvLWJ5dGVjb2RlLWZudjFhNjQtNzAyZjY0NTIyMWIxZGZjMiIsIm91dHB1dF9maW5nZXJwcmludCI6InhpYW8tYnl0ZWNvZGUtZm52MWE2NC03MDJmNjQ1MjIxYjFkZmMyIiwidmFsaWRhdGlvbiI6InBhc3NlZCJ9LHsibmFtZSI6ImJ5dGVjb2RlLnJlZHVuZGFudC1tb3ZlIiwidmVyc2lvbiI6MSwic3RhdHVzIjoic2tpcHBlZCIsInNraXBfcmVhc29uIjoib3B0aW1pemF0aW9uLWRpc2FibGVkIiwiY2hhbmdlZCI6ZmFsc2UsImlucHV0X2ZpbmdlcnByaW50IjoieGlhby1ieXRlY29kZS1mbnYxYTY0LTcwMmY2NDUyMjFiMWRmYzIiLCJvdXRwdXRfZmluZ2VycHJpbnQiOiJ4aWFvLWJ5dGVjb2RlLWZudjFhNjQtNzAyZjY0NTIyMWIxZGZjMiIsInZhbGlkYXRpb24iOiJwYXNzZWQifSx7Im5hbWUiOiJieXRlY29kZS5qdW1wLXNpbXBsaWZ5IiwidmVyc2lvbiI6MSwic3RhdHVzIjoic2tpcHBlZCIsInNraXBfcmVhc29uIjoib3B0aW1pemF0aW9uLWRpc2FibGVkIiwiY2hhbmdlZCI6ZmFsc2UsImlucHV0X2ZpbmdlcnByaW50IjoieGlhby1ieXRlY29kZS1mbnYxYTY0LTcwMmY2NDUyMjFiMWRmYzIiLCJvdXRwdXRfZmluZ2VycHJpbnQiOiJ4aWFvLWJ5dGVjb2RlLWZudjFhNjQtNzAyZjY0NTIyMWIxZGZjMiIsInZhbGlkYXRpb24iOiJwYXNzZWQifSx7Im5hbWUiOiJieXRlY29kZS51bnJlYWNoYWJsZS1ibG9jayIsInZlcnNpb24iOjEsInN0YXR1cyI6InNraXBwZWQiLCJza2lwX3JlYXNvbiI6Im9wdGltaXphdGlvbi1kaXNhYmxlZCIsImNoYW5nZWQiOmZhbHNlLCJpbnB1dF9maW5nZXJwcmludCI6InhpYW8tYnl0ZWNvZGUtZm52MWE2NC03MDJmNjQ1MjIxYjFkZmMyIiwib3V0cHV0X2ZpbmdlcnByaW50IjoieGlhby1ieXRlY29kZS1mbnYxYTY0LTcwMmY2NDUyMjFiMWRmYzIiLCJ2YWxpZGF0aW9uIjoicGFzc2VkIn0seyJuYW1lIjoiYnl0ZWNvZGUuc2xvdC1sYXlvdXQiLCJ2ZXJzaW9uIjoxLCJzdGF0dXMiOiJza2lwcGVkIiwic2tpcF9yZWFzb24iOiJvcHRpbWl6YXRpb24tZGlzYWJsZWQiLCJjaGFuZ2VkIjpmYWxzZSwiaW5wdXRfZmluZ2VycHJpbnQiOiJ4aWFvLWJ5dGVjb2RlLWZudjFhNjQtNzAyZjY0NTIyMWIxZGZjMiIsIm91dHB1dF9maW5nZXJwcmludCI6InhpYW8tYnl0ZWNvZGUtZm52MWE2NC03MDJmNjQ1MjIxYjFkZmMyIiwidmFsaWRhdGlvbiI6InBhc3NlZCJ9XX19fQ=="
+  },
+  {
+    "case": "json-no-export-std-selective",
+    "request": {
+      "type": "run",
+      "request_id": "json-no-export-std-selective",
+      "protocol_version": 1,
+      "core_version": 1,
+      "language_version": "0.1.0",
+      "runtime_version": "0.1.0",
+      "optimization": {
+        "level": 0,
+        "debug": false
+      },
+      "target": {
+        "triple": "x86_64-pc-windows-msvc",
+        "pointer_width": 64,
+        "endian": "little",
+        "object_format": "coff"
+      },
+      "source": {
+        "module": "main",
+        "text": "print(\"probe\")\nfrom std.json import parse\nparse(\"null\")\n"
+      },
+      "options": {
+        "capabilities": 32,
+        "max_call_depth": 256,
+        "event_capacity": 4096
+      }
+    },
+    "responses": [
+      {
+        "type": "hello",
+        "request_id": "hello",
+        "accepted": true,
+        "protocol_version": 1,
+        "core_version": 1,
+        "versions": {
+          "protocol": 1,
+          "core": 1,
+          "language": "0.1.0",
+          "runtime_abi": 65557,
+          "frontend": 1,
+          "driver": 1,
+          "bytecode_format": 4,
+          "codegen": 29
+        },
+        "capabilities": [
+          "run",
+          "run_archive",
+          "run_xiaoc",
+          "arguments",
+          "verify",
+          "cache",
+          "test",
+          "build",
+          "build_archive",
+          "environment",
+          "package",
+          "repl_packages",
+          "cancel"
+        ],
+        "error": null
+      },
+      {
+        "type": "result",
+        "request_id": "json-no-export-std-selective",
+        "operation": "run",
+        "exit_code": 1,
+        "exit_name": "source_rejected",
+        "diagnostics": [
+          {
+            "code": "X05-MODULE-005",
+            "message_id": "x05.module.missing_import_symbol",
+            "severity": "error",
+            "span": {
+              "start": 36,
+              "end": 41
+            },
+            "params": {
+              "symbol": {
+                "type": "text",
+                "value": "parse"
+              },
+              "target": {
+                "type": "text",
+                "value": "stdlib.json"
+              }
+            },
+            "message": "标准库模块 stdlib.json 未导出名称 parse"
+          }
+        ],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": null,
+        "artifact": null
+      }
+    ],
+    "exit": 0,
+    "stderr": "",
+    "stdout_base64": "AAAAAAAAAYl7InR5cGUiOiJoZWxsbyIsInJlcXVlc3RfaWQiOiJoZWxsbyIsImFjY2VwdGVkIjp0cnVlLCJwcm90b2NvbF92ZXJzaW9uIjoxLCJjb3JlX3ZlcnNpb24iOjEsInZlcnNpb25zIjp7InByb3RvY29sIjoxLCJjb3JlIjoxLCJsYW5ndWFnZSI6IjAuMS4wIiwicnVudGltZV9hYmkiOjY1NTU3LCJmcm9udGVuZCI6MSwiZHJpdmVyIjoxLCJieXRlY29kZV9mb3JtYXQiOjQsImNvZGVnZW4iOjI5fSwiY2FwYWJpbGl0aWVzIjpbInJ1biIsInJ1bl9hcmNoaXZlIiwicnVuX3hpYW9jIiwiYXJndW1lbnRzIiwidmVyaWZ5IiwiY2FjaGUiLCJ0ZXN0IiwiYnVpbGQiLCJidWlsZF9hcmNoaXZlIiwiZW52aXJvbm1lbnQiLCJwYWNrYWdlIiwicmVwbF9wYWNrYWdlcyIsImNhbmNlbCJdLCJlcnJvciI6bnVsbH0AAAAAAAAB7HsidHlwZSI6InJlc3VsdCIsInJlcXVlc3RfaWQiOiJqc29uLW5vLWV4cG9ydC1zdGQtc2VsZWN0aXZlIiwib3BlcmF0aW9uIjoicnVuIiwiZXhpdF9jb2RlIjoxLCJleGl0X25hbWUiOiJzb3VyY2VfcmVqZWN0ZWQiLCJkaWFnbm9zdGljcyI6W3siY29kZSI6IlgwNS1NT0RVTEUtMDA1IiwibWVzc2FnZV9pZCI6IngwNS5tb2R1bGUubWlzc2luZ19pbXBvcnRfc3ltYm9sIiwic2V2ZXJpdHkiOiJlcnJvciIsInNwYW4iOnsic3RhcnQiOjM2LCJlbmQiOjQxfSwicGFyYW1zIjp7InN5bWJvbCI6eyJ0eXBlIjoidGV4dCIsInZhbHVlIjoicGFyc2UifSwidGFyZ2V0Ijp7InR5cGUiOiJ0ZXh0IiwidmFsdWUiOiJzdGRsaWIuanNvbiJ9fSwibWVzc2FnZSI6Iuagh+WHhuW6k+aooeWdlyBzdGRsaWIuanNvbiDmnKrlr7zlh7rlkI3np7AgcGFyc2UifV0sInJlcG9ydCI6bnVsbCwiZXZlbnRzIjpbXSwibWV0cmljcyI6bnVsbCwidmFsdWUiOm51bGwsImFydGlmYWN0IjpudWxsfQ=="
+  },
+  {
+    "case": "json-no-export-std-qualified",
+    "request": {
+      "type": "run",
+      "request_id": "json-no-export-std-qualified",
+      "protocol_version": 1,
+      "core_version": 1,
+      "language_version": "0.1.0",
+      "runtime_version": "0.1.0",
+      "optimization": {
+        "level": 0,
+        "debug": false
+      },
+      "target": {
+        "triple": "x86_64-pc-windows-msvc",
+        "pointer_width": 64,
+        "endian": "little",
+        "object_format": "coff"
+      },
+      "source": {
+        "module": "main",
+        "text": "print(\"probe\")\nimport std.json as data\ndata.parse(\"null\")\n"
+      },
+      "options": {
+        "capabilities": 32,
+        "max_call_depth": 256,
+        "event_capacity": 4096
+      }
+    },
+    "responses": [
+      {
+        "type": "hello",
+        "request_id": "hello",
+        "accepted": true,
+        "protocol_version": 1,
+        "core_version": 1,
+        "versions": {
+          "protocol": 1,
+          "core": 1,
+          "language": "0.1.0",
+          "runtime_abi": 65557,
+          "frontend": 1,
+          "driver": 1,
+          "bytecode_format": 4,
+          "codegen": 29
+        },
+        "capabilities": [
+          "run",
+          "run_archive",
+          "run_xiaoc",
+          "arguments",
+          "verify",
+          "cache",
+          "test",
+          "build",
+          "build_archive",
+          "environment",
+          "package",
+          "repl_packages",
+          "cancel"
+        ],
+        "error": null
+      },
+      {
+        "type": "result",
+        "request_id": "json-no-export-std-qualified",
+        "operation": "run",
+        "exit_code": 1,
+        "exit_name": "source_rejected",
+        "diagnostics": [
+          {
+            "code": "X05-MODULE-005",
+            "message_id": "x05.module.missing_import_symbol",
+            "severity": "error",
+            "span": {
+              "start": 44,
+              "end": 49
+            },
+            "params": {
+              "symbol": {
+                "type": "text",
+                "value": "parse"
+              },
+              "target": {
+                "type": "text",
+                "value": "stdlib.json"
+              }
+            },
+            "message": "标准库模块 stdlib.json 未导出名称 parse"
+          },
+          {
+            "code": "X06-LIFETIME-005",
+            "message_id": "x06.lifetime.dynamic_check",
+            "severity": "warning",
+            "span": {
+              "start": 39,
+              "end": 57
+            },
+            "params": {
+              "reason": {
+                "type": "text",
+                "value": "值的具体类型需要运行时检查"
+              },
+              "value": {
+                "type": "text",
+                "value": "expression"
+              }
+            },
+            "message": "值 expression 的生命周期需要运行时检查：值的具体类型需要运行时检查"
+          }
+        ],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": null,
+        "artifact": null
+      }
+    ],
+    "exit": 0,
+    "stderr": "",
+    "stdout_base64": "AAAAAAAAAYl7InR5cGUiOiJoZWxsbyIsInJlcXVlc3RfaWQiOiJoZWxsbyIsImFjY2VwdGVkIjp0cnVlLCJwcm90b2NvbF92ZXJzaW9uIjoxLCJjb3JlX3ZlcnNpb24iOjEsInZlcnNpb25zIjp7InByb3RvY29sIjoxLCJjb3JlIjoxLCJsYW5ndWFnZSI6IjAuMS4wIiwicnVudGltZV9hYmkiOjY1NTU3LCJmcm9udGVuZCI6MSwiZHJpdmVyIjoxLCJieXRlY29kZV9mb3JtYXQiOjQsImNvZGVnZW4iOjI5fSwiY2FwYWJpbGl0aWVzIjpbInJ1biIsInJ1bl9hcmNoaXZlIiwicnVuX3hpYW9jIiwiYXJndW1lbnRzIiwidmVyaWZ5IiwiY2FjaGUiLCJ0ZXN0IiwiYnVpbGQiLCJidWlsZF9hcmNoaXZlIiwiZW52aXJvbm1lbnQiLCJwYWNrYWdlIiwicmVwbF9wYWNrYWdlcyIsImNhbmNlbCJdLCJlcnJvciI6bnVsbH0AAAAAAAADUXsidHlwZSI6InJlc3VsdCIsInJlcXVlc3RfaWQiOiJqc29uLW5vLWV4cG9ydC1zdGQtcXVhbGlmaWVkIiwib3BlcmF0aW9uIjoicnVuIiwiZXhpdF9jb2RlIjoxLCJleGl0X25hbWUiOiJzb3VyY2VfcmVqZWN0ZWQiLCJkaWFnbm9zdGljcyI6W3siY29kZSI6IlgwNS1NT0RVTEUtMDA1IiwibWVzc2FnZV9pZCI6IngwNS5tb2R1bGUubWlzc2luZ19pbXBvcnRfc3ltYm9sIiwic2V2ZXJpdHkiOiJlcnJvciIsInNwYW4iOnsic3RhcnQiOjQ0LCJlbmQiOjQ5fSwicGFyYW1zIjp7InN5bWJvbCI6eyJ0eXBlIjoidGV4dCIsInZhbHVlIjoicGFyc2UifSwidGFyZ2V0Ijp7InR5cGUiOiJ0ZXh0IiwidmFsdWUiOiJzdGRsaWIuanNvbiJ9fSwibWVzc2FnZSI6Iuagh+WHhuW6k+aooeWdlyBzdGRsaWIuanNvbiDmnKrlr7zlh7rlkI3np7AgcGFyc2UifSx7ImNvZGUiOiJYMDYtTElGRVRJTUUtMDA1IiwibWVzc2FnZV9pZCI6IngwNi5saWZldGltZS5keW5hbWljX2NoZWNrIiwic2V2ZXJpdHkiOiJ3YXJuaW5nIiwic3BhbiI6eyJzdGFydCI6MzksImVuZCI6NTd9LCJwYXJhbXMiOnsicmVhc29uIjp7InR5cGUiOiJ0ZXh0IiwidmFsdWUiOiLlgLznmoTlhbfkvZPnsbvlnovpnIDopoHov5DooYzml7bmo4Dmn6UifSwidmFsdWUiOnsidHlwZSI6InRleHQiLCJ2YWx1ZSI6ImV4cHJlc3Npb24ifX0sIm1lc3NhZ2UiOiLlgLwgZXhwcmVzc2lvbiDnmoTnlJ/lkb3lkajmnJ/pnIDopoHov5DooYzml7bmo4Dmn6XvvJrlgLznmoTlhbfkvZPnsbvlnovpnIDopoHov5DooYzml7bmo4Dmn6UifV0sInJlcG9ydCI6bnVsbCwiZXZlbnRzIjpbXSwibWV0cmljcyI6bnVsbCwidmFsdWUiOm51bGwsImFydGlmYWN0IjpudWxsfQ=="
+  },
+  {
+    "case": "json-no-export-stdlib-selective",
+    "request": {
+      "type": "run",
+      "request_id": "json-no-export-stdlib-selective",
+      "protocol_version": 1,
+      "core_version": 1,
+      "language_version": "0.1.0",
+      "runtime_version": "0.1.0",
+      "optimization": {
+        "level": 0,
+        "debug": false
+      },
+      "target": {
+        "triple": "x86_64-pc-windows-msvc",
+        "pointer_width": 64,
+        "endian": "little",
+        "object_format": "coff"
+      },
+      "source": {
+        "module": "main",
+        "text": "print(\"probe\")\nfrom stdlib.json import parse\nparse(\"null\")\n"
+      },
+      "options": {
+        "capabilities": 32,
+        "max_call_depth": 256,
+        "event_capacity": 4096
+      }
+    },
+    "responses": [
+      {
+        "type": "hello",
+        "request_id": "hello",
+        "accepted": true,
+        "protocol_version": 1,
+        "core_version": 1,
+        "versions": {
+          "protocol": 1,
+          "core": 1,
+          "language": "0.1.0",
+          "runtime_abi": 65557,
+          "frontend": 1,
+          "driver": 1,
+          "bytecode_format": 4,
+          "codegen": 29
+        },
+        "capabilities": [
+          "run",
+          "run_archive",
+          "run_xiaoc",
+          "arguments",
+          "verify",
+          "cache",
+          "test",
+          "build",
+          "build_archive",
+          "environment",
+          "package",
+          "repl_packages",
+          "cancel"
+        ],
+        "error": null
+      },
+      {
+        "type": "result",
+        "request_id": "json-no-export-stdlib-selective",
+        "operation": "run",
+        "exit_code": 1,
+        "exit_name": "source_rejected",
+        "diagnostics": [
+          {
+            "code": "X05-MODULE-005",
+            "message_id": "x05.module.missing_import_symbol",
+            "severity": "error",
+            "span": {
+              "start": 39,
+              "end": 44
+            },
+            "params": {
+              "symbol": {
+                "type": "text",
+                "value": "parse"
+              },
+              "target": {
+                "type": "text",
+                "value": "stdlib.json"
+              }
+            },
+            "message": "标准库模块 stdlib.json 未导出名称 parse"
+          }
+        ],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": null,
+        "artifact": null
+      }
+    ],
+    "exit": 0,
+    "stderr": "",
+    "stdout_base64": "AAAAAAAAAYl7InR5cGUiOiJoZWxsbyIsInJlcXVlc3RfaWQiOiJoZWxsbyIsImFjY2VwdGVkIjp0cnVlLCJwcm90b2NvbF92ZXJzaW9uIjoxLCJjb3JlX3ZlcnNpb24iOjEsInZlcnNpb25zIjp7InByb3RvY29sIjoxLCJjb3JlIjoxLCJsYW5ndWFnZSI6IjAuMS4wIiwicnVudGltZV9hYmkiOjY1NTU3LCJmcm9udGVuZCI6MSwiZHJpdmVyIjoxLCJieXRlY29kZV9mb3JtYXQiOjQsImNvZGVnZW4iOjI5fSwiY2FwYWJpbGl0aWVzIjpbInJ1biIsInJ1bl9hcmNoaXZlIiwicnVuX3hpYW9jIiwiYXJndW1lbnRzIiwidmVyaWZ5IiwiY2FjaGUiLCJ0ZXN0IiwiYnVpbGQiLCJidWlsZF9hcmNoaXZlIiwiZW52aXJvbm1lbnQiLCJwYWNrYWdlIiwicmVwbF9wYWNrYWdlcyIsImNhbmNlbCJdLCJlcnJvciI6bnVsbH0AAAAAAAAB73sidHlwZSI6InJlc3VsdCIsInJlcXVlc3RfaWQiOiJqc29uLW5vLWV4cG9ydC1zdGRsaWItc2VsZWN0aXZlIiwib3BlcmF0aW9uIjoicnVuIiwiZXhpdF9jb2RlIjoxLCJleGl0X25hbWUiOiJzb3VyY2VfcmVqZWN0ZWQiLCJkaWFnbm9zdGljcyI6W3siY29kZSI6IlgwNS1NT0RVTEUtMDA1IiwibWVzc2FnZV9pZCI6IngwNS5tb2R1bGUubWlzc2luZ19pbXBvcnRfc3ltYm9sIiwic2V2ZXJpdHkiOiJlcnJvciIsInNwYW4iOnsic3RhcnQiOjM5LCJlbmQiOjQ0fSwicGFyYW1zIjp7InN5bWJvbCI6eyJ0eXBlIjoidGV4dCIsInZhbHVlIjoicGFyc2UifSwidGFyZ2V0Ijp7InR5cGUiOiJ0ZXh0IiwidmFsdWUiOiJzdGRsaWIuanNvbiJ9fSwibWVzc2FnZSI6Iuagh+WHhuW6k+aooeWdlyBzdGRsaWIuanNvbiDmnKrlr7zlh7rlkI3np7AgcGFyc2UifV0sInJlcG9ydCI6bnVsbCwiZXZlbnRzIjpbXSwibWV0cmljcyI6bnVsbCwidmFsdWUiOm51bGwsImFydGlmYWN0IjpudWxsfQ=="
+  },
+  {
+    "case": "json-no-export-stdlib-qualified",
+    "request": {
+      "type": "run",
+      "request_id": "json-no-export-stdlib-qualified",
+      "protocol_version": 1,
+      "core_version": 1,
+      "language_version": "0.1.0",
+      "runtime_version": "0.1.0",
+      "optimization": {
+        "level": 0,
+        "debug": false
+      },
+      "target": {
+        "triple": "x86_64-pc-windows-msvc",
+        "pointer_width": 64,
+        "endian": "little",
+        "object_format": "coff"
+      },
+      "source": {
+        "module": "main",
+        "text": "print(\"probe\")\nimport stdlib.json as data\ndata.parse(\"null\")\n"
+      },
+      "options": {
+        "capabilities": 32,
+        "max_call_depth": 256,
+        "event_capacity": 4096
+      }
+    },
+    "responses": [
+      {
+        "type": "hello",
+        "request_id": "hello",
+        "accepted": true,
+        "protocol_version": 1,
+        "core_version": 1,
+        "versions": {
+          "protocol": 1,
+          "core": 1,
+          "language": "0.1.0",
+          "runtime_abi": 65557,
+          "frontend": 1,
+          "driver": 1,
+          "bytecode_format": 4,
+          "codegen": 29
+        },
+        "capabilities": [
+          "run",
+          "run_archive",
+          "run_xiaoc",
+          "arguments",
+          "verify",
+          "cache",
+          "test",
+          "build",
+          "build_archive",
+          "environment",
+          "package",
+          "repl_packages",
+          "cancel"
+        ],
+        "error": null
+      },
+      {
+        "type": "result",
+        "request_id": "json-no-export-stdlib-qualified",
+        "operation": "run",
+        "exit_code": 1,
+        "exit_name": "source_rejected",
+        "diagnostics": [
+          {
+            "code": "X05-MODULE-005",
+            "message_id": "x05.module.missing_import_symbol",
+            "severity": "error",
+            "span": {
+              "start": 47,
+              "end": 52
+            },
+            "params": {
+              "symbol": {
+                "type": "text",
+                "value": "parse"
+              },
+              "target": {
+                "type": "text",
+                "value": "stdlib.json"
+              }
+            },
+            "message": "标准库模块 stdlib.json 未导出名称 parse"
+          },
+          {
+            "code": "X06-LIFETIME-005",
+            "message_id": "x06.lifetime.dynamic_check",
+            "severity": "warning",
+            "span": {
+              "start": 42,
+              "end": 60
+            },
+            "params": {
+              "reason": {
+                "type": "text",
+                "value": "值的具体类型需要运行时检查"
+              },
+              "value": {
+                "type": "text",
+                "value": "expression"
+              }
+            },
+            "message": "值 expression 的生命周期需要运行时检查：值的具体类型需要运行时检查"
+          }
+        ],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": null,
+        "artifact": null
+      }
+    ],
+    "exit": 0,
+    "stderr": "",
+    "stdout_base64": "AAAAAAAAAYl7InR5cGUiOiJoZWxsbyIsInJlcXVlc3RfaWQiOiJoZWxsbyIsImFjY2VwdGVkIjp0cnVlLCJwcm90b2NvbF92ZXJzaW9uIjoxLCJjb3JlX3ZlcnNpb24iOjEsInZlcnNpb25zIjp7InByb3RvY29sIjoxLCJjb3JlIjoxLCJsYW5ndWFnZSI6IjAuMS4wIiwicnVudGltZV9hYmkiOjY1NTU3LCJmcm9udGVuZCI6MSwiZHJpdmVyIjoxLCJieXRlY29kZV9mb3JtYXQiOjQsImNvZGVnZW4iOjI5fSwiY2FwYWJpbGl0aWVzIjpbInJ1biIsInJ1bl9hcmNoaXZlIiwicnVuX3hpYW9jIiwiYXJndW1lbnRzIiwidmVyaWZ5IiwiY2FjaGUiLCJ0ZXN0IiwiYnVpbGQiLCJidWlsZF9hcmNoaXZlIiwiZW52aXJvbm1lbnQiLCJwYWNrYWdlIiwicmVwbF9wYWNrYWdlcyIsImNhbmNlbCJdLCJlcnJvciI6bnVsbH0AAAAAAAADVHsidHlwZSI6InJlc3VsdCIsInJlcXVlc3RfaWQiOiJqc29uLW5vLWV4cG9ydC1zdGRsaWItcXVhbGlmaWVkIiwib3BlcmF0aW9uIjoicnVuIiwiZXhpdF9jb2RlIjoxLCJleGl0X25hbWUiOiJzb3VyY2VfcmVqZWN0ZWQiLCJkaWFnbm9zdGljcyI6W3siY29kZSI6IlgwNS1NT0RVTEUtMDA1IiwibWVzc2FnZV9pZCI6IngwNS5tb2R1bGUubWlzc2luZ19pbXBvcnRfc3ltYm9sIiwic2V2ZXJpdHkiOiJlcnJvciIsInNwYW4iOnsic3RhcnQiOjQ3LCJlbmQiOjUyfSwicGFyYW1zIjp7InN5bWJvbCI6eyJ0eXBlIjoidGV4dCIsInZhbHVlIjoicGFyc2UifSwidGFyZ2V0Ijp7InR5cGUiOiJ0ZXh0IiwidmFsdWUiOiJzdGRsaWIuanNvbiJ9fSwibWVzc2FnZSI6Iuagh+WHhuW6k+aooeWdlyBzdGRsaWIuanNvbiDmnKrlr7zlh7rlkI3np7AgcGFyc2UifSx7ImNvZGUiOiJYMDYtTElGRVRJTUUtMDA1IiwibWVzc2FnZV9pZCI6IngwNi5saWZldGltZS5keW5hbWljX2NoZWNrIiwic2V2ZXJpdHkiOiJ3YXJuaW5nIiwic3BhbiI6eyJzdGFydCI6NDIsImVuZCI6NjB9LCJwYXJhbXMiOnsicmVhc29uIjp7InR5cGUiOiJ0ZXh0IiwidmFsdWUiOiLlgLznmoTlhbfkvZPnsbvlnovpnIDopoHov5DooYzml7bmo4Dmn6UifSwidmFsdWUiOnsidHlwZSI6InRleHQiLCJ2YWx1ZSI6ImV4cHJlc3Npb24ifX0sIm1lc3NhZ2UiOiLlgLwgZXhwcmVzc2lvbiDnmoTnlJ/lkb3lkajmnJ/pnIDopoHov5DooYzml7bmo4Dmn6XvvJrlgLznmoTlhbfkvZPnsbvlnovpnIDopoHov5DooYzml7bmo4Dmn6UifV0sInJlcG9ydCI6bnVsbCwiZXZlbnRzIjpbXSwibWV0cmljcyI6bnVsbCwidmFsdWUiOm51bGwsImFydGlmYWN0IjpudWxsfQ=="
+  },
+  {
+    "case": "json-no-module-std-selective",
+    "request": {
+      "type": "run",
+      "request_id": "json-no-module-std-selective",
+      "protocol_version": 1,
+      "core_version": 1,
+      "language_version": "0.1.0",
+      "runtime_version": "0.1.0",
+      "optimization": {
+        "level": 0,
+        "debug": false
+      },
+      "target": {
+        "triple": "x86_64-pc-windows-msvc",
+        "pointer_width": 64,
+        "endian": "little",
+        "object_format": "coff"
+      },
+      "source": {
+        "module": "main",
+        "text": "print(\"probe\")\nfrom std.json import parse\nparse(\"null\")\n"
+      },
+      "options": {
+        "capabilities": 32,
+        "max_call_depth": 256,
+        "event_capacity": 4096
+      }
+    },
+    "responses": [
+      {
+        "type": "hello",
+        "request_id": "hello",
+        "accepted": true,
+        "protocol_version": 1,
+        "core_version": 1,
+        "versions": {
+          "protocol": 1,
+          "core": 1,
+          "language": "0.1.0",
+          "runtime_abi": 65557,
+          "frontend": 1,
+          "driver": 1,
+          "bytecode_format": 4,
+          "codegen": 29
+        },
+        "capabilities": [
+          "run",
+          "run_archive",
+          "run_xiaoc",
+          "arguments",
+          "verify",
+          "cache",
+          "test",
+          "build",
+          "build_archive",
+          "environment",
+          "package",
+          "repl_packages",
+          "cancel"
+        ],
+        "error": null
+      },
+      {
+        "type": "result",
+        "request_id": "json-no-module-std-selective",
+        "operation": "run",
+        "exit_code": 1,
+        "exit_name": "source_rejected",
+        "diagnostics": [
+          {
+            "code": "X05-MODULE-004",
+            "message_id": "x05.module.missing_import_target",
+            "severity": "error",
+            "span": {
+              "start": 20,
+              "end": 28
+            },
+            "params": {
+              "target": {
+                "type": "text",
+                "value": "stdlib.json"
+              }
+            },
+            "message": "导入目标不存在: stdlib.json"
+          }
+        ],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": null,
+        "artifact": null
+      }
+    ],
+    "exit": 0,
+    "stderr": "",
+    "stdout_base64": "AAAAAAAAAYl7InR5cGUiOiJoZWxsbyIsInJlcXVlc3RfaWQiOiJoZWxsbyIsImFjY2VwdGVkIjp0cnVlLCJwcm90b2NvbF92ZXJzaW9uIjoxLCJjb3JlX3ZlcnNpb24iOjEsInZlcnNpb25zIjp7InByb3RvY29sIjoxLCJjb3JlIjoxLCJsYW5ndWFnZSI6IjAuMS4wIiwicnVudGltZV9hYmkiOjY1NTU3LCJmcm9udGVuZCI6MSwiZHJpdmVyIjoxLCJieXRlY29kZV9mb3JtYXQiOjQsImNvZGVnZW4iOjI5fSwiY2FwYWJpbGl0aWVzIjpbInJ1biIsInJ1bl9hcmNoaXZlIiwicnVuX3hpYW9jIiwiYXJndW1lbnRzIiwidmVyaWZ5IiwiY2FjaGUiLCJ0ZXN0IiwiYnVpbGQiLCJidWlsZF9hcmNoaXZlIiwiZW52aXJvbm1lbnQiLCJwYWNrYWdlIiwicmVwbF9wYWNrYWdlcyIsImNhbmNlbCJdLCJlcnJvciI6bnVsbH0AAAAAAAABtHsidHlwZSI6InJlc3VsdCIsInJlcXVlc3RfaWQiOiJqc29uLW5vLW1vZHVsZS1zdGQtc2VsZWN0aXZlIiwib3BlcmF0aW9uIjoicnVuIiwiZXhpdF9jb2RlIjoxLCJleGl0X25hbWUiOiJzb3VyY2VfcmVqZWN0ZWQiLCJkaWFnbm9zdGljcyI6W3siY29kZSI6IlgwNS1NT0RVTEUtMDA0IiwibWVzc2FnZV9pZCI6IngwNS5tb2R1bGUubWlzc2luZ19pbXBvcnRfdGFyZ2V0Iiwic2V2ZXJpdHkiOiJlcnJvciIsInNwYW4iOnsic3RhcnQiOjIwLCJlbmQiOjI4fSwicGFyYW1zIjp7InRhcmdldCI6eyJ0eXBlIjoidGV4dCIsInZhbHVlIjoic3RkbGliLmpzb24ifX0sIm1lc3NhZ2UiOiLlr7zlhaXnm67moIfkuI3lrZjlnKg6IHN0ZGxpYi5qc29uIn1dLCJyZXBvcnQiOm51bGwsImV2ZW50cyI6W10sIm1ldHJpY3MiOm51bGwsInZhbHVlIjpudWxsLCJhcnRpZmFjdCI6bnVsbH0="
+  },
+  {
+    "case": "json-no-module-std-qualified",
+    "request": {
+      "type": "run",
+      "request_id": "json-no-module-std-qualified",
+      "protocol_version": 1,
+      "core_version": 1,
+      "language_version": "0.1.0",
+      "runtime_version": "0.1.0",
+      "optimization": {
+        "level": 0,
+        "debug": false
+      },
+      "target": {
+        "triple": "x86_64-pc-windows-msvc",
+        "pointer_width": 64,
+        "endian": "little",
+        "object_format": "coff"
+      },
+      "source": {
+        "module": "main",
+        "text": "print(\"probe\")\nimport std.json as data\ndata.parse(\"null\")\n"
+      },
+      "options": {
+        "capabilities": 32,
+        "max_call_depth": 256,
+        "event_capacity": 4096
+      }
+    },
+    "responses": [
+      {
+        "type": "hello",
+        "request_id": "hello",
+        "accepted": true,
+        "protocol_version": 1,
+        "core_version": 1,
+        "versions": {
+          "protocol": 1,
+          "core": 1,
+          "language": "0.1.0",
+          "runtime_abi": 65557,
+          "frontend": 1,
+          "driver": 1,
+          "bytecode_format": 4,
+          "codegen": 29
+        },
+        "capabilities": [
+          "run",
+          "run_archive",
+          "run_xiaoc",
+          "arguments",
+          "verify",
+          "cache",
+          "test",
+          "build",
+          "build_archive",
+          "environment",
+          "package",
+          "repl_packages",
+          "cancel"
+        ],
+        "error": null
+      },
+      {
+        "type": "result",
+        "request_id": "json-no-module-std-qualified",
+        "operation": "run",
+        "exit_code": 1,
+        "exit_name": "source_rejected",
+        "diagnostics": [
+          {
+            "code": "X05-MODULE-004",
+            "message_id": "x05.module.missing_import_target",
+            "severity": "error",
+            "span": {
+              "start": 22,
+              "end": 30
+            },
+            "params": {
+              "target": {
+                "type": "text",
+                "value": "stdlib.json"
+              }
+            },
+            "message": "导入目标不存在: stdlib.json"
+          }
+        ],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": null,
+        "artifact": null
+      }
+    ],
+    "exit": 0,
+    "stderr": "",
+    "stdout_base64": "AAAAAAAAAYl7InR5cGUiOiJoZWxsbyIsInJlcXVlc3RfaWQiOiJoZWxsbyIsImFjY2VwdGVkIjp0cnVlLCJwcm90b2NvbF92ZXJzaW9uIjoxLCJjb3JlX3ZlcnNpb24iOjEsInZlcnNpb25zIjp7InByb3RvY29sIjoxLCJjb3JlIjoxLCJsYW5ndWFnZSI6IjAuMS4wIiwicnVudGltZV9hYmkiOjY1NTU3LCJmcm9udGVuZCI6MSwiZHJpdmVyIjoxLCJieXRlY29kZV9mb3JtYXQiOjQsImNvZGVnZW4iOjI5fSwiY2FwYWJpbGl0aWVzIjpbInJ1biIsInJ1bl9hcmNoaXZlIiwicnVuX3hpYW9jIiwiYXJndW1lbnRzIiwidmVyaWZ5IiwiY2FjaGUiLCJ0ZXN0IiwiYnVpbGQiLCJidWlsZF9hcmNoaXZlIiwiZW52aXJvbm1lbnQiLCJwYWNrYWdlIiwicmVwbF9wYWNrYWdlcyIsImNhbmNlbCJdLCJlcnJvciI6bnVsbH0AAAAAAAABtHsidHlwZSI6InJlc3VsdCIsInJlcXVlc3RfaWQiOiJqc29uLW5vLW1vZHVsZS1zdGQtcXVhbGlmaWVkIiwib3BlcmF0aW9uIjoicnVuIiwiZXhpdF9jb2RlIjoxLCJleGl0X25hbWUiOiJzb3VyY2VfcmVqZWN0ZWQiLCJkaWFnbm9zdGljcyI6W3siY29kZSI6IlgwNS1NT0RVTEUtMDA0IiwibWVzc2FnZV9pZCI6IngwNS5tb2R1bGUubWlzc2luZ19pbXBvcnRfdGFyZ2V0Iiwic2V2ZXJpdHkiOiJlcnJvciIsInNwYW4iOnsic3RhcnQiOjIyLCJlbmQiOjMwfSwicGFyYW1zIjp7InRhcmdldCI6eyJ0eXBlIjoidGV4dCIsInZhbHVlIjoic3RkbGliLmpzb24ifX0sIm1lc3NhZ2UiOiLlr7zlhaXnm67moIfkuI3lrZjlnKg6IHN0ZGxpYi5qc29uIn1dLCJyZXBvcnQiOm51bGwsImV2ZW50cyI6W10sIm1ldHJpY3MiOm51bGwsInZhbHVlIjpudWxsLCJhcnRpZmFjdCI6bnVsbH0="
+  },
+  {
+    "case": "json-no-module-stdlib-selective",
+    "request": {
+      "type": "run",
+      "request_id": "json-no-module-stdlib-selective",
+      "protocol_version": 1,
+      "core_version": 1,
+      "language_version": "0.1.0",
+      "runtime_version": "0.1.0",
+      "optimization": {
+        "level": 0,
+        "debug": false
+      },
+      "target": {
+        "triple": "x86_64-pc-windows-msvc",
+        "pointer_width": 64,
+        "endian": "little",
+        "object_format": "coff"
+      },
+      "source": {
+        "module": "main",
+        "text": "print(\"probe\")\nfrom stdlib.json import parse\nparse(\"null\")\n"
+      },
+      "options": {
+        "capabilities": 32,
+        "max_call_depth": 256,
+        "event_capacity": 4096
+      }
+    },
+    "responses": [
+      {
+        "type": "hello",
+        "request_id": "hello",
+        "accepted": true,
+        "protocol_version": 1,
+        "core_version": 1,
+        "versions": {
+          "protocol": 1,
+          "core": 1,
+          "language": "0.1.0",
+          "runtime_abi": 65557,
+          "frontend": 1,
+          "driver": 1,
+          "bytecode_format": 4,
+          "codegen": 29
+        },
+        "capabilities": [
+          "run",
+          "run_archive",
+          "run_xiaoc",
+          "arguments",
+          "verify",
+          "cache",
+          "test",
+          "build",
+          "build_archive",
+          "environment",
+          "package",
+          "repl_packages",
+          "cancel"
+        ],
+        "error": null
+      },
+      {
+        "type": "result",
+        "request_id": "json-no-module-stdlib-selective",
+        "operation": "run",
+        "exit_code": 1,
+        "exit_name": "source_rejected",
+        "diagnostics": [
+          {
+            "code": "X05-MODULE-004",
+            "message_id": "x05.module.missing_import_target",
+            "severity": "error",
+            "span": {
+              "start": 20,
+              "end": 31
+            },
+            "params": {
+              "target": {
+                "type": "text",
+                "value": "stdlib.json"
+              }
+            },
+            "message": "导入目标不存在: stdlib.json"
+          }
+        ],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": null,
+        "artifact": null
+      }
+    ],
+    "exit": 0,
+    "stderr": "",
+    "stdout_base64": "AAAAAAAAAYl7InR5cGUiOiJoZWxsbyIsInJlcXVlc3RfaWQiOiJoZWxsbyIsImFjY2VwdGVkIjp0cnVlLCJwcm90b2NvbF92ZXJzaW9uIjoxLCJjb3JlX3ZlcnNpb24iOjEsInZlcnNpb25zIjp7InByb3RvY29sIjoxLCJjb3JlIjoxLCJsYW5ndWFnZSI6IjAuMS4wIiwicnVudGltZV9hYmkiOjY1NTU3LCJmcm9udGVuZCI6MSwiZHJpdmVyIjoxLCJieXRlY29kZV9mb3JtYXQiOjQsImNvZGVnZW4iOjI5fSwiY2FwYWJpbGl0aWVzIjpbInJ1biIsInJ1bl9hcmNoaXZlIiwicnVuX3hpYW9jIiwiYXJndW1lbnRzIiwidmVyaWZ5IiwiY2FjaGUiLCJ0ZXN0IiwiYnVpbGQiLCJidWlsZF9hcmNoaXZlIiwiZW52aXJvbm1lbnQiLCJwYWNrYWdlIiwicmVwbF9wYWNrYWdlcyIsImNhbmNlbCJdLCJlcnJvciI6bnVsbH0AAAAAAAABt3sidHlwZSI6InJlc3VsdCIsInJlcXVlc3RfaWQiOiJqc29uLW5vLW1vZHVsZS1zdGRsaWItc2VsZWN0aXZlIiwib3BlcmF0aW9uIjoicnVuIiwiZXhpdF9jb2RlIjoxLCJleGl0X25hbWUiOiJzb3VyY2VfcmVqZWN0ZWQiLCJkaWFnbm9zdGljcyI6W3siY29kZSI6IlgwNS1NT0RVTEUtMDA0IiwibWVzc2FnZV9pZCI6IngwNS5tb2R1bGUubWlzc2luZ19pbXBvcnRfdGFyZ2V0Iiwic2V2ZXJpdHkiOiJlcnJvciIsInNwYW4iOnsic3RhcnQiOjIwLCJlbmQiOjMxfSwicGFyYW1zIjp7InRhcmdldCI6eyJ0eXBlIjoidGV4dCIsInZhbHVlIjoic3RkbGliLmpzb24ifX0sIm1lc3NhZ2UiOiLlr7zlhaXnm67moIfkuI3lrZjlnKg6IHN0ZGxpYi5qc29uIn1dLCJyZXBvcnQiOm51bGwsImV2ZW50cyI6W10sIm1ldHJpY3MiOm51bGwsInZhbHVlIjpudWxsLCJhcnRpZmFjdCI6bnVsbH0="
+  },
+  {
+    "case": "json-no-module-stdlib-qualified",
+    "request": {
+      "type": "run",
+      "request_id": "json-no-module-stdlib-qualified",
+      "protocol_version": 1,
+      "core_version": 1,
+      "language_version": "0.1.0",
+      "runtime_version": "0.1.0",
+      "optimization": {
+        "level": 0,
+        "debug": false
+      },
+      "target": {
+        "triple": "x86_64-pc-windows-msvc",
+        "pointer_width": 64,
+        "endian": "little",
+        "object_format": "coff"
+      },
+      "source": {
+        "module": "main",
+        "text": "print(\"probe\")\nimport stdlib.json as data\ndata.parse(\"null\")\n"
+      },
+      "options": {
+        "capabilities": 32,
+        "max_call_depth": 256,
+        "event_capacity": 4096
+      }
+    },
+    "responses": [
+      {
+        "type": "hello",
+        "request_id": "hello",
+        "accepted": true,
+        "protocol_version": 1,
+        "core_version": 1,
+        "versions": {
+          "protocol": 1,
+          "core": 1,
+          "language": "0.1.0",
+          "runtime_abi": 65557,
+          "frontend": 1,
+          "driver": 1,
+          "bytecode_format": 4,
+          "codegen": 29
+        },
+        "capabilities": [
+          "run",
+          "run_archive",
+          "run_xiaoc",
+          "arguments",
+          "verify",
+          "cache",
+          "test",
+          "build",
+          "build_archive",
+          "environment",
+          "package",
+          "repl_packages",
+          "cancel"
+        ],
+        "error": null
+      },
+      {
+        "type": "result",
+        "request_id": "json-no-module-stdlib-qualified",
+        "operation": "run",
+        "exit_code": 1,
+        "exit_name": "source_rejected",
+        "diagnostics": [
+          {
+            "code": "X05-MODULE-004",
+            "message_id": "x05.module.missing_import_target",
+            "severity": "error",
+            "span": {
+              "start": 22,
+              "end": 33
+            },
+            "params": {
+              "target": {
+                "type": "text",
+                "value": "stdlib.json"
+              }
+            },
+            "message": "导入目标不存在: stdlib.json"
+          }
+        ],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": null,
+        "artifact": null
+      }
+    ],
+    "exit": 0,
+    "stderr": "",
+    "stdout_base64": "AAAAAAAAAYl7InR5cGUiOiJoZWxsbyIsInJlcXVlc3RfaWQiOiJoZWxsbyIsImFjY2VwdGVkIjp0cnVlLCJwcm90b2NvbF92ZXJzaW9uIjoxLCJjb3JlX3ZlcnNpb24iOjEsInZlcnNpb25zIjp7InByb3RvY29sIjoxLCJjb3JlIjoxLCJsYW5ndWFnZSI6IjAuMS4wIiwicnVudGltZV9hYmkiOjY1NTU3LCJmcm9udGVuZCI6MSwiZHJpdmVyIjoxLCJieXRlY29kZV9mb3JtYXQiOjQsImNvZGVnZW4iOjI5fSwiY2FwYWJpbGl0aWVzIjpbInJ1biIsInJ1bl9hcmNoaXZlIiwicnVuX3hpYW9jIiwiYXJndW1lbnRzIiwidmVyaWZ5IiwiY2FjaGUiLCJ0ZXN0IiwiYnVpbGQiLCJidWlsZF9hcmNoaXZlIiwiZW52aXJvbm1lbnQiLCJwYWNrYWdlIiwicmVwbF9wYWNrYWdlcyIsImNhbmNlbCJdLCJlcnJvciI6bnVsbH0AAAAAAAABt3sidHlwZSI6InJlc3VsdCIsInJlcXVlc3RfaWQiOiJqc29uLW5vLW1vZHVsZS1zdGRsaWItcXVhbGlmaWVkIiwib3BlcmF0aW9uIjoicnVuIiwiZXhpdF9jb2RlIjoxLCJleGl0X25hbWUiOiJzb3VyY2VfcmVqZWN0ZWQiLCJkaWFnbm9zdGljcyI6W3siY29kZSI6IlgwNS1NT0RVTEUtMDA0IiwibWVzc2FnZV9pZCI6IngwNS5tb2R1bGUubWlzc2luZ19pbXBvcnRfdGFyZ2V0Iiwic2V2ZXJpdHkiOiJlcnJvciIsInNwYW4iOnsic3RhcnQiOjIyLCJlbmQiOjMzfSwicGFyYW1zIjp7InRhcmdldCI6eyJ0eXBlIjoidGV4dCIsInZhbHVlIjoic3RkbGliLmpzb24ifX0sIm1lc3NhZ2UiOiLlr7zlhaXnm67moIfkuI3lrZjlnKg6IHN0ZGxpYi5qc29uIn1dLCJyZXBvcnQiOm51bGwsImV2ZW50cyI6W10sIm1ldHJpY3MiOm51bGwsInZhbHVlIjpudWxsLCJhcnRpZmFjdCI6bnVsbH0="
+  },
+  {
+    "case": "toml-full-std-selective",
+    "request": {
+      "type": "run",
+      "request_id": "toml-full-std-selective",
+      "protocol_version": 1,
+      "core_version": 1,
+      "language_version": "0.1.0",
+      "runtime_version": "0.1.0",
+      "optimization": {
+        "level": 0,
+        "debug": false
+      },
+      "target": {
+        "triple": "x86_64-pc-windows-msvc",
+        "pointer_width": 64,
+        "endian": "little",
+        "object_format": "coff"
+      },
+      "source": {
+        "module": "main",
+        "text": "print(\"probe\")\nfrom std.toml import parse\nparse(\"x=1\")\n"
+      },
+      "options": {
+        "capabilities": 32,
+        "max_call_depth": 256,
+        "event_capacity": 4096
+      }
+    },
+    "responses": [
+      {
+        "type": "hello",
+        "request_id": "hello",
+        "accepted": true,
+        "protocol_version": 1,
+        "core_version": 1,
+        "versions": {
+          "protocol": 1,
+          "core": 1,
+          "language": "0.1.0",
+          "runtime_abi": 65557,
+          "frontend": 1,
+          "driver": 1,
+          "bytecode_format": 4,
+          "codegen": 29
+        },
+        "capabilities": [
+          "run",
+          "run_archive",
+          "run_xiaoc",
+          "arguments",
+          "verify",
+          "cache",
+          "test",
+          "build",
+          "build_archive",
+          "environment",
+          "package",
+          "repl_packages",
+          "cancel"
+        ],
+        "error": null
+      },
+      {
+        "type": "result",
+        "request_id": "toml-full-std-selective",
+        "operation": "run",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [],
+        "report": null,
+        "events": [
+          {
+            "kind": "module_loaded",
+            "data": {
+              "module": "main"
+            }
+          },
+          {
+            "kind": "function_entered",
+            "data": {
+              "depth": 1,
+              "function": ""
+            }
+          },
+          {
+            "kind": "stack_frame",
+            "data": {
+              "depth": 1,
+              "function": "",
+              "return_to": null
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 0
+            }
+          },
+          {
+            "kind": "intrinsic_output",
+            "data": {
+              "text": "probe\n"
+            }
+          },
+          {
+            "kind": "function_entered",
+            "data": {
+              "depth": 2,
+              "function": ""
+            }
+          },
+          {
+            "kind": "stack_frame",
+            "data": {
+              "depth": 2,
+              "function": "",
+              "return_to": null
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 0
+            }
+          },
+          {
+            "kind": "scope_exited",
+            "data": {
+              "exit": "normal",
+              "scope": 0
+            }
+          },
+          {
+            "kind": "function_returned",
+            "data": {
+              "depth": 2,
+              "function": ""
+            }
+          },
+          {
+            "kind": "module_loaded",
+            "data": {
+              "module": "stdlib.toml"
+            }
+          },
+          {
+            "kind": "function_entered",
+            "data": {
+              "depth": 2,
+              "function": "parse"
+            }
+          },
+          {
+            "kind": "stack_frame",
+            "data": {
+              "depth": 2,
+              "function": "parse",
+              "return_to": 5
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 0
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 1
+            }
+          },
+          {
+            "kind": "value_released",
+            "data": {
+              "exit": "return",
+              "kind": "strong",
+              "scope": 1,
+              "value": 1
+            }
+          },
+          {
+            "kind": "function_returned",
+            "data": {
+              "depth": 2,
+              "function": "parse"
+            }
+          },
+          {
+            "kind": "scope_exited",
+            "data": {
+              "exit": "normal",
+              "scope": 0
+            }
+          },
+          {
+            "kind": "function_returned",
+            "data": {
+              "depth": 1,
+              "function": ""
+            }
+          },
+          {
+            "kind": "metrics",
+            "data": {
+              "call_save_count": 0,
+              "dropped_events": 0,
+              "instructions": 26,
+              "max_call_depth": 2,
+              "max_stack_depth": 5,
+              "releases": 4,
+              "spill_count": 0,
+              "stack_map_entries": 0
+            }
+          }
+        ],
+        "metrics": {
+          "instructions": 26,
+          "peak_live_bytes": 653,
+          "max_call_depth": 2,
+          "max_stack_depth": 5,
+          "releases": 4,
+          "spill_count": 0,
+          "stack_map_entries": 0,
+          "call_save_count": 0,
+          "dropped_events": 0
+        },
+        "value": null,
+        "artifact": null,
+        "cache": {
+          "status": "session",
+          "object_kind": "xiaoc",
+          "digest": null,
+          "verified": false,
+          "recompiled": true,
+          "recompile_reason": "session_state",
+          "reason": "session_state",
+          "optimization": {
+            "level": 0,
+            "optimizer_version": 1,
+            "config_fingerprint": "xiao-opt-fnv1a64-3e56d73059306232",
+            "input_fingerprint": "xiao-bytecode-fnv1a64-f0ba60037911b79c",
+            "output_fingerprint": "xiao-bytecode-fnv1a64-f0ba60037911b79c",
+            "validation": "passed",
+            "passes": [
+              {
+                "name": "bytecode.constant-pool",
+                "version": 1,
+                "status": "skipped",
+                "skip_reason": "optimization-disabled",
+                "changed": false,
+                "input_fingerprint": "xiao-bytecode-fnv1a64-f0ba60037911b79c",
+                "output_fingerprint": "xiao-bytecode-fnv1a64-f0ba60037911b79c",
+                "validation": "passed"
+              },
+              {
+                "name": "bytecode.redundant-move",
+                "version": 1,
+                "status": "skipped",
+                "skip_reason": "optimization-disabled",
+                "changed": false,
+                "input_fingerprint": "xiao-bytecode-fnv1a64-f0ba60037911b79c",
+                "output_fingerprint": "xiao-bytecode-fnv1a64-f0ba60037911b79c",
+                "validation": "passed"
+              },
+              {
+                "name": "bytecode.jump-simplify",
+                "version": 1,
+                "status": "skipped",
+                "skip_reason": "optimization-disabled",
+                "changed": false,
+                "input_fingerprint": "xiao-bytecode-fnv1a64-f0ba60037911b79c",
+                "output_fingerprint": "xiao-bytecode-fnv1a64-f0ba60037911b79c",
+                "validation": "passed"
+              },
+              {
+                "name": "bytecode.unreachable-block",
+                "version": 1,
+                "status": "skipped",
+                "skip_reason": "optimization-disabled",
+                "changed": false,
+                "input_fingerprint": "xiao-bytecode-fnv1a64-f0ba60037911b79c",
+                "output_fingerprint": "xiao-bytecode-fnv1a64-f0ba60037911b79c",
+                "validation": "passed"
+              },
+              {
+                "name": "bytecode.slot-layout",
+                "version": 1,
+                "status": "skipped",
+                "skip_reason": "optimization-disabled",
+                "changed": false,
+                "input_fingerprint": "xiao-bytecode-fnv1a64-f0ba60037911b79c",
+                "output_fingerprint": "xiao-bytecode-fnv1a64-f0ba60037911b79c",
+                "validation": "passed"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "exit": 0,
+    "stderr": "",
+    "stdout_base64": "AAAAAAAAAYl7InR5cGUiOiJoZWxsbyIsInJlcXVlc3RfaWQiOiJoZWxsbyIsImFjY2VwdGVkIjp0cnVlLCJwcm90b2NvbF92ZXJzaW9uIjoxLCJjb3JlX3ZlcnNpb24iOjEsInZlcnNpb25zIjp7InByb3RvY29sIjoxLCJjb3JlIjoxLCJsYW5ndWFnZSI6IjAuMS4wIiwicnVudGltZV9hYmkiOjY1NTU3LCJmcm9udGVuZCI6MSwiZHJpdmVyIjoxLCJieXRlY29kZV9mb3JtYXQiOjQsImNvZGVnZW4iOjI5fSwiY2FwYWJpbGl0aWVzIjpbInJ1biIsInJ1bl9hcmNoaXZlIiwicnVuX3hpYW9jIiwiYXJndW1lbnRzIiwidmVyaWZ5IiwiY2FjaGUiLCJ0ZXN0IiwiYnVpbGQiLCJidWlsZF9hcmNoaXZlIiwiZW52aXJvbm1lbnQiLCJwYWNrYWdlIiwicmVwbF9wYWNrYWdlcyIsImNhbmNlbCJdLCJlcnJvciI6bnVsbH0AAAAAAAANYHsidHlwZSI6InJlc3VsdCIsInJlcXVlc3RfaWQiOiJ0b21sLWZ1bGwtc3RkLXNlbGVjdGl2ZSIsIm9wZXJhdGlvbiI6InJ1biIsImV4aXRfY29kZSI6MCwiZXhpdF9uYW1lIjoic3VjY2VzcyIsImRpYWdub3N0aWNzIjpbXSwicmVwb3J0IjpudWxsLCJldmVudHMiOlt7ImtpbmQiOiJtb2R1bGVfbG9hZGVkIiwiZGF0YSI6eyJtb2R1bGUiOiJtYWluIn19LHsia2luZCI6ImZ1bmN0aW9uX2VudGVyZWQiLCJkYXRhIjp7ImRlcHRoIjoxLCJmdW5jdGlvbiI6IiJ9fSx7ImtpbmQiOiJzdGFja19mcmFtZSIsImRhdGEiOnsiZGVwdGgiOjEsImZ1bmN0aW9uIjoiIiwicmV0dXJuX3RvIjpudWxsfX0seyJraW5kIjoic2NvcGVfZW50ZXJlZCIsImRhdGEiOnsic2NvcGUiOjB9fSx7ImtpbmQiOiJpbnRyaW5zaWNfb3V0cHV0IiwiZGF0YSI6eyJ0ZXh0IjoicHJvYmVcbiJ9fSx7ImtpbmQiOiJmdW5jdGlvbl9lbnRlcmVkIiwiZGF0YSI6eyJkZXB0aCI6MiwiZnVuY3Rpb24iOiIifX0seyJraW5kIjoic3RhY2tfZnJhbWUiLCJkYXRhIjp7ImRlcHRoIjoyLCJmdW5jdGlvbiI6IiIsInJldHVybl90byI6bnVsbH19LHsia2luZCI6InNjb3BlX2VudGVyZWQiLCJkYXRhIjp7InNjb3BlIjowfX0seyJraW5kIjoic2NvcGVfZXhpdGVkIiwiZGF0YSI6eyJleGl0Ijoibm9ybWFsIiwic2NvcGUiOjB9fSx7ImtpbmQiOiJmdW5jdGlvbl9yZXR1cm5lZCIsImRhdGEiOnsiZGVwdGgiOjIsImZ1bmN0aW9uIjoiIn19LHsia2luZCI6Im1vZHVsZV9sb2FkZWQiLCJkYXRhIjp7Im1vZHVsZSI6InN0ZGxpYi50b21sIn19LHsia2luZCI6ImZ1bmN0aW9uX2VudGVyZWQiLCJkYXRhIjp7ImRlcHRoIjoyLCJmdW5jdGlvbiI6InBhcnNlIn19LHsia2luZCI6InN0YWNrX2ZyYW1lIiwiZGF0YSI6eyJkZXB0aCI6MiwiZnVuY3Rpb24iOiJwYXJzZSIsInJldHVybl90byI6NX19LHsia2luZCI6InNjb3BlX2VudGVyZWQiLCJkYXRhIjp7InNjb3BlIjowfX0seyJraW5kIjoic2NvcGVfZW50ZXJlZCIsImRhdGEiOnsic2NvcGUiOjF9fSx7ImtpbmQiOiJ2YWx1ZV9yZWxlYXNlZCIsImRhdGEiOnsiZXhpdCI6InJldHVybiIsImtpbmQiOiJzdHJvbmciLCJzY29wZSI6MSwidmFsdWUiOjF9fSx7ImtpbmQiOiJmdW5jdGlvbl9yZXR1cm5lZCIsImRhdGEiOnsiZGVwdGgiOjIsImZ1bmN0aW9uIjoicGFyc2UifX0seyJraW5kIjoic2NvcGVfZXhpdGVkIiwiZGF0YSI6eyJleGl0Ijoibm9ybWFsIiwic2NvcGUiOjB9fSx7ImtpbmQiOiJmdW5jdGlvbl9yZXR1cm5lZCIsImRhdGEiOnsiZGVwdGgiOjEsImZ1bmN0aW9uIjoiIn19LHsia2luZCI6Im1ldHJpY3MiLCJkYXRhIjp7ImNhbGxfc2F2ZV9jb3VudCI6MCwiZHJvcHBlZF9ldmVudHMiOjAsImluc3RydWN0aW9ucyI6MjYsIm1heF9jYWxsX2RlcHRoIjoyLCJtYXhfc3RhY2tfZGVwdGgiOjUsInJlbGVhc2VzIjo0LCJzcGlsbF9jb3VudCI6MCwic3RhY2tfbWFwX2VudHJpZXMiOjB9fV0sIm1ldHJpY3MiOnsiaW5zdHJ1Y3Rpb25zIjoyNiwicGVha19saXZlX2J5dGVzIjo2NTMsIm1heF9jYWxsX2RlcHRoIjoyLCJtYXhfc3RhY2tfZGVwdGgiOjUsInJlbGVhc2VzIjo0LCJzcGlsbF9jb3VudCI6MCwic3RhY2tfbWFwX2VudHJpZXMiOjAsImNhbGxfc2F2ZV9jb3VudCI6MCwiZHJvcHBlZF9ldmVudHMiOjB9LCJ2YWx1ZSI6bnVsbCwiYXJ0aWZhY3QiOm51bGwsImNhY2hlIjp7InN0YXR1cyI6InNlc3Npb24iLCJvYmplY3Rfa2luZCI6InhpYW9jIiwiZGlnZXN0IjpudWxsLCJ2ZXJpZmllZCI6ZmFsc2UsInJlY29tcGlsZWQiOnRydWUsInJlY29tcGlsZV9yZWFzb24iOiJzZXNzaW9uX3N0YXRlIiwicmVhc29uIjoic2Vzc2lvbl9zdGF0ZSIsIm9wdGltaXphdGlvbiI6eyJsZXZlbCI6MCwib3B0aW1pemVyX3ZlcnNpb24iOjEsImNvbmZpZ19maW5nZXJwcmludCI6InhpYW8tb3B0LWZudjFhNjQtM2U1NmQ3MzA1OTMwNjIzMiIsImlucHV0X2ZpbmdlcnByaW50IjoieGlhby1ieXRlY29kZS1mbnYxYTY0LWYwYmE2MDAzNzkxMWI3OWMiLCJvdXRwdXRfZmluZ2VycHJpbnQiOiJ4aWFvLWJ5dGVjb2RlLWZudjFhNjQtZjBiYTYwMDM3OTExYjc5YyIsInZhbGlkYXRpb24iOiJwYXNzZWQiLCJwYXNzZXMiOlt7Im5hbWUiOiJieXRlY29kZS5jb25zdGFudC1wb29sIiwidmVyc2lvbiI6MSwic3RhdHVzIjoic2tpcHBlZCIsInNraXBfcmVhc29uIjoib3B0aW1pemF0aW9uLWRpc2FibGVkIiwiY2hhbmdlZCI6ZmFsc2UsImlucHV0X2ZpbmdlcnByaW50IjoieGlhby1ieXRlY29kZS1mbnYxYTY0LWYwYmE2MDAzNzkxMWI3OWMiLCJvdXRwdXRfZmluZ2VycHJpbnQiOiJ4aWFvLWJ5dGVjb2RlLWZudjFhNjQtZjBiYTYwMDM3OTExYjc5YyIsInZhbGlkYXRpb24iOiJwYXNzZWQifSx7Im5hbWUiOiJieXRlY29kZS5yZWR1bmRhbnQtbW92ZSIsInZlcnNpb24iOjEsInN0YXR1cyI6InNraXBwZWQiLCJza2lwX3JlYXNvbiI6Im9wdGltaXphdGlvbi1kaXNhYmxlZCIsImNoYW5nZWQiOmZhbHNlLCJpbnB1dF9maW5nZXJwcmludCI6InhpYW8tYnl0ZWNvZGUtZm52MWE2NC1mMGJhNjAwMzc5MTFiNzljIiwib3V0cHV0X2ZpbmdlcnByaW50IjoieGlhby1ieXRlY29kZS1mbnYxYTY0LWYwYmE2MDAzNzkxMWI3OWMiLCJ2YWxpZGF0aW9uIjoicGFzc2VkIn0seyJuYW1lIjoiYnl0ZWNvZGUuanVtcC1zaW1wbGlmeSIsInZlcnNpb24iOjEsInN0YXR1cyI6InNraXBwZWQiLCJza2lwX3JlYXNvbiI6Im9wdGltaXphdGlvbi1kaXNhYmxlZCIsImNoYW5nZWQiOmZhbHNlLCJpbnB1dF9maW5nZXJwcmludCI6InhpYW8tYnl0ZWNvZGUtZm52MWE2NC1mMGJhNjAwMzc5MTFiNzljIiwib3V0cHV0X2ZpbmdlcnByaW50IjoieGlhby1ieXRlY29kZS1mbnYxYTY0LWYwYmE2MDAzNzkxMWI3OWMiLCJ2YWxpZGF0aW9uIjoicGFzc2VkIn0seyJuYW1lIjoiYnl0ZWNvZGUudW5yZWFjaGFibGUtYmxvY2siLCJ2ZXJzaW9uIjoxLCJzdGF0dXMiOiJza2lwcGVkIiwic2tpcF9yZWFzb24iOiJvcHRpbWl6YXRpb24tZGlzYWJsZWQiLCJjaGFuZ2VkIjpmYWxzZSwiaW5wdXRfZmluZ2VycHJpbnQiOiJ4aWFvLWJ5dGVjb2RlLWZudjFhNjQtZjBiYTYwMDM3OTExYjc5YyIsIm91dHB1dF9maW5nZXJwcmludCI6InhpYW8tYnl0ZWNvZGUtZm52MWE2NC1mMGJhNjAwMzc5MTFiNzljIiwidmFsaWRhdGlvbiI6InBhc3NlZCJ9LHsibmFtZSI6ImJ5dGVjb2RlLnNsb3QtbGF5b3V0IiwidmVyc2lvbiI6MSwic3RhdHVzIjoic2tpcHBlZCIsInNraXBfcmVhc29uIjoib3B0aW1pemF0aW9uLWRpc2FibGVkIiwiY2hhbmdlZCI6ZmFsc2UsImlucHV0X2ZpbmdlcnByaW50IjoieGlhby1ieXRlY29kZS1mbnYxYTY0LWYwYmE2MDAzNzkxMWI3OWMiLCJvdXRwdXRfZmluZ2VycHJpbnQiOiJ4aWFvLWJ5dGVjb2RlLWZudjFhNjQtZjBiYTYwMDM3OTExYjc5YyIsInZhbGlkYXRpb24iOiJwYXNzZWQifV19fX0="
+  },
+  {
+    "case": "toml-full-std-qualified",
+    "request": {
+      "type": "run",
+      "request_id": "toml-full-std-qualified",
+      "protocol_version": 1,
+      "core_version": 1,
+      "language_version": "0.1.0",
+      "runtime_version": "0.1.0",
+      "optimization": {
+        "level": 0,
+        "debug": false
+      },
+      "target": {
+        "triple": "x86_64-pc-windows-msvc",
+        "pointer_width": 64,
+        "endian": "little",
+        "object_format": "coff"
+      },
+      "source": {
+        "module": "main",
+        "text": "print(\"probe\")\nimport std.toml as data\ndata.parse(\"x=1\")\n"
+      },
+      "options": {
+        "capabilities": 32,
+        "max_call_depth": 256,
+        "event_capacity": 4096
+      }
+    },
+    "responses": [
+      {
+        "type": "hello",
+        "request_id": "hello",
+        "accepted": true,
+        "protocol_version": 1,
+        "core_version": 1,
+        "versions": {
+          "protocol": 1,
+          "core": 1,
+          "language": "0.1.0",
+          "runtime_abi": 65557,
+          "frontend": 1,
+          "driver": 1,
+          "bytecode_format": 4,
+          "codegen": 29
+        },
+        "capabilities": [
+          "run",
+          "run_archive",
+          "run_xiaoc",
+          "arguments",
+          "verify",
+          "cache",
+          "test",
+          "build",
+          "build_archive",
+          "environment",
+          "package",
+          "repl_packages",
+          "cancel"
+        ],
+        "error": null
+      },
+      {
+        "type": "result",
+        "request_id": "toml-full-std-qualified",
+        "operation": "run",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [],
+        "report": null,
+        "events": [
+          {
+            "kind": "module_loaded",
+            "data": {
+              "module": "main"
+            }
+          },
+          {
+            "kind": "function_entered",
+            "data": {
+              "depth": 1,
+              "function": ""
+            }
+          },
+          {
+            "kind": "stack_frame",
+            "data": {
+              "depth": 1,
+              "function": "",
+              "return_to": null
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 0
+            }
+          },
+          {
+            "kind": "intrinsic_output",
+            "data": {
+              "text": "probe\n"
+            }
+          },
+          {
+            "kind": "function_entered",
+            "data": {
+              "depth": 2,
+              "function": ""
+            }
+          },
+          {
+            "kind": "stack_frame",
+            "data": {
+              "depth": 2,
+              "function": "",
+              "return_to": null
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 0
+            }
+          },
+          {
+            "kind": "scope_exited",
+            "data": {
+              "exit": "normal",
+              "scope": 0
+            }
+          },
+          {
+            "kind": "function_returned",
+            "data": {
+              "depth": 2,
+              "function": ""
+            }
+          },
+          {
+            "kind": "module_loaded",
+            "data": {
+              "module": "stdlib.toml"
+            }
+          },
+          {
+            "kind": "function_entered",
+            "data": {
+              "depth": 2,
+              "function": "parse"
+            }
+          },
+          {
+            "kind": "stack_frame",
+            "data": {
+              "depth": 2,
+              "function": "parse",
+              "return_to": 4
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 0
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 1
+            }
+          },
+          {
+            "kind": "value_released",
+            "data": {
+              "exit": "return",
+              "kind": "strong",
+              "scope": 1,
+              "value": 1
+            }
+          },
+          {
+            "kind": "function_returned",
+            "data": {
+              "depth": 2,
+              "function": "parse"
+            }
+          },
+          {
+            "kind": "scope_exited",
+            "data": {
+              "exit": "normal",
+              "scope": 0
+            }
+          },
+          {
+            "kind": "function_returned",
+            "data": {
+              "depth": 1,
+              "function": ""
+            }
+          },
+          {
+            "kind": "metrics",
+            "data": {
+              "call_save_count": 0,
+              "dropped_events": 0,
+              "instructions": 27,
+              "max_call_depth": 2,
+              "max_stack_depth": 5,
+              "releases": 5,
+              "spill_count": 0,
+              "stack_map_entries": 0
+            }
+          }
+        ],
+        "metrics": {
+          "instructions": 27,
+          "peak_live_bytes": 653,
+          "max_call_depth": 2,
+          "max_stack_depth": 5,
+          "releases": 5,
+          "spill_count": 0,
+          "stack_map_entries": 0,
+          "call_save_count": 0,
+          "dropped_events": 0
+        },
+        "value": null,
+        "artifact": null,
+        "cache": {
+          "status": "session",
+          "object_kind": "xiaoc",
+          "digest": null,
+          "verified": false,
+          "recompiled": true,
+          "recompile_reason": "session_state",
+          "reason": "session_state",
+          "optimization": {
+            "level": 0,
+            "optimizer_version": 1,
+            "config_fingerprint": "xiao-opt-fnv1a64-3e56d73059306232",
+            "input_fingerprint": "xiao-bytecode-fnv1a64-49a99ecd5849cd04",
+            "output_fingerprint": "xiao-bytecode-fnv1a64-49a99ecd5849cd04",
+            "validation": "passed",
+            "passes": [
+              {
+                "name": "bytecode.constant-pool",
+                "version": 1,
+                "status": "skipped",
+                "skip_reason": "optimization-disabled",
+                "changed": false,
+                "input_fingerprint": "xiao-bytecode-fnv1a64-49a99ecd5849cd04",
+                "output_fingerprint": "xiao-bytecode-fnv1a64-49a99ecd5849cd04",
+                "validation": "passed"
+              },
+              {
+                "name": "bytecode.redundant-move",
+                "version": 1,
+                "status": "skipped",
+                "skip_reason": "optimization-disabled",
+                "changed": false,
+                "input_fingerprint": "xiao-bytecode-fnv1a64-49a99ecd5849cd04",
+                "output_fingerprint": "xiao-bytecode-fnv1a64-49a99ecd5849cd04",
+                "validation": "passed"
+              },
+              {
+                "name": "bytecode.jump-simplify",
+                "version": 1,
+                "status": "skipped",
+                "skip_reason": "optimization-disabled",
+                "changed": false,
+                "input_fingerprint": "xiao-bytecode-fnv1a64-49a99ecd5849cd04",
+                "output_fingerprint": "xiao-bytecode-fnv1a64-49a99ecd5849cd04",
+                "validation": "passed"
+              },
+              {
+                "name": "bytecode.unreachable-block",
+                "version": 1,
+                "status": "skipped",
+                "skip_reason": "optimization-disabled",
+                "changed": false,
+                "input_fingerprint": "xiao-bytecode-fnv1a64-49a99ecd5849cd04",
+                "output_fingerprint": "xiao-bytecode-fnv1a64-49a99ecd5849cd04",
+                "validation": "passed"
+              },
+              {
+                "name": "bytecode.slot-layout",
+                "version": 1,
+                "status": "skipped",
+                "skip_reason": "optimization-disabled",
+                "changed": false,
+                "input_fingerprint": "xiao-bytecode-fnv1a64-49a99ecd5849cd04",
+                "output_fingerprint": "xiao-bytecode-fnv1a64-49a99ecd5849cd04",
+                "validation": "passed"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "exit": 0,
+    "stderr": "",
+    "stdout_base64": "AAAAAAAAAYl7InR5cGUiOiJoZWxsbyIsInJlcXVlc3RfaWQiOiJoZWxsbyIsImFjY2VwdGVkIjp0cnVlLCJwcm90b2NvbF92ZXJzaW9uIjoxLCJjb3JlX3ZlcnNpb24iOjEsInZlcnNpb25zIjp7InByb3RvY29sIjoxLCJjb3JlIjoxLCJsYW5ndWFnZSI6IjAuMS4wIiwicnVudGltZV9hYmkiOjY1NTU3LCJmcm9udGVuZCI6MSwiZHJpdmVyIjoxLCJieXRlY29kZV9mb3JtYXQiOjQsImNvZGVnZW4iOjI5fSwiY2FwYWJpbGl0aWVzIjpbInJ1biIsInJ1bl9hcmNoaXZlIiwicnVuX3hpYW9jIiwiYXJndW1lbnRzIiwidmVyaWZ5IiwiY2FjaGUiLCJ0ZXN0IiwiYnVpbGQiLCJidWlsZF9hcmNoaXZlIiwiZW52aXJvbm1lbnQiLCJwYWNrYWdlIiwicmVwbF9wYWNrYWdlcyIsImNhbmNlbCJdLCJlcnJvciI6bnVsbH0AAAAAAAANYHsidHlwZSI6InJlc3VsdCIsInJlcXVlc3RfaWQiOiJ0b21sLWZ1bGwtc3RkLXF1YWxpZmllZCIsIm9wZXJhdGlvbiI6InJ1biIsImV4aXRfY29kZSI6MCwiZXhpdF9uYW1lIjoic3VjY2VzcyIsImRpYWdub3N0aWNzIjpbXSwicmVwb3J0IjpudWxsLCJldmVudHMiOlt7ImtpbmQiOiJtb2R1bGVfbG9hZGVkIiwiZGF0YSI6eyJtb2R1bGUiOiJtYWluIn19LHsia2luZCI6ImZ1bmN0aW9uX2VudGVyZWQiLCJkYXRhIjp7ImRlcHRoIjoxLCJmdW5jdGlvbiI6IiJ9fSx7ImtpbmQiOiJzdGFja19mcmFtZSIsImRhdGEiOnsiZGVwdGgiOjEsImZ1bmN0aW9uIjoiIiwicmV0dXJuX3RvIjpudWxsfX0seyJraW5kIjoic2NvcGVfZW50ZXJlZCIsImRhdGEiOnsic2NvcGUiOjB9fSx7ImtpbmQiOiJpbnRyaW5zaWNfb3V0cHV0IiwiZGF0YSI6eyJ0ZXh0IjoicHJvYmVcbiJ9fSx7ImtpbmQiOiJmdW5jdGlvbl9lbnRlcmVkIiwiZGF0YSI6eyJkZXB0aCI6MiwiZnVuY3Rpb24iOiIifX0seyJraW5kIjoic3RhY2tfZnJhbWUiLCJkYXRhIjp7ImRlcHRoIjoyLCJmdW5jdGlvbiI6IiIsInJldHVybl90byI6bnVsbH19LHsia2luZCI6InNjb3BlX2VudGVyZWQiLCJkYXRhIjp7InNjb3BlIjowfX0seyJraW5kIjoic2NvcGVfZXhpdGVkIiwiZGF0YSI6eyJleGl0Ijoibm9ybWFsIiwic2NvcGUiOjB9fSx7ImtpbmQiOiJmdW5jdGlvbl9yZXR1cm5lZCIsImRhdGEiOnsiZGVwdGgiOjIsImZ1bmN0aW9uIjoiIn19LHsia2luZCI6Im1vZHVsZV9sb2FkZWQiLCJkYXRhIjp7Im1vZHVsZSI6InN0ZGxpYi50b21sIn19LHsia2luZCI6ImZ1bmN0aW9uX2VudGVyZWQiLCJkYXRhIjp7ImRlcHRoIjoyLCJmdW5jdGlvbiI6InBhcnNlIn19LHsia2luZCI6InN0YWNrX2ZyYW1lIiwiZGF0YSI6eyJkZXB0aCI6MiwiZnVuY3Rpb24iOiJwYXJzZSIsInJldHVybl90byI6NH19LHsia2luZCI6InNjb3BlX2VudGVyZWQiLCJkYXRhIjp7InNjb3BlIjowfX0seyJraW5kIjoic2NvcGVfZW50ZXJlZCIsImRhdGEiOnsic2NvcGUiOjF9fSx7ImtpbmQiOiJ2YWx1ZV9yZWxlYXNlZCIsImRhdGEiOnsiZXhpdCI6InJldHVybiIsImtpbmQiOiJzdHJvbmciLCJzY29wZSI6MSwidmFsdWUiOjF9fSx7ImtpbmQiOiJmdW5jdGlvbl9yZXR1cm5lZCIsImRhdGEiOnsiZGVwdGgiOjIsImZ1bmN0aW9uIjoicGFyc2UifX0seyJraW5kIjoic2NvcGVfZXhpdGVkIiwiZGF0YSI6eyJleGl0Ijoibm9ybWFsIiwic2NvcGUiOjB9fSx7ImtpbmQiOiJmdW5jdGlvbl9yZXR1cm5lZCIsImRhdGEiOnsiZGVwdGgiOjEsImZ1bmN0aW9uIjoiIn19LHsia2luZCI6Im1ldHJpY3MiLCJkYXRhIjp7ImNhbGxfc2F2ZV9jb3VudCI6MCwiZHJvcHBlZF9ldmVudHMiOjAsImluc3RydWN0aW9ucyI6MjcsIm1heF9jYWxsX2RlcHRoIjoyLCJtYXhfc3RhY2tfZGVwdGgiOjUsInJlbGVhc2VzIjo1LCJzcGlsbF9jb3VudCI6MCwic3RhY2tfbWFwX2VudHJpZXMiOjB9fV0sIm1ldHJpY3MiOnsiaW5zdHJ1Y3Rpb25zIjoyNywicGVha19saXZlX2J5dGVzIjo2NTMsIm1heF9jYWxsX2RlcHRoIjoyLCJtYXhfc3RhY2tfZGVwdGgiOjUsInJlbGVhc2VzIjo1LCJzcGlsbF9jb3VudCI6MCwic3RhY2tfbWFwX2VudHJpZXMiOjAsImNhbGxfc2F2ZV9jb3VudCI6MCwiZHJvcHBlZF9ldmVudHMiOjB9LCJ2YWx1ZSI6bnVsbCwiYXJ0aWZhY3QiOm51bGwsImNhY2hlIjp7InN0YXR1cyI6InNlc3Npb24iLCJvYmplY3Rfa2luZCI6InhpYW9jIiwiZGlnZXN0IjpudWxsLCJ2ZXJpZmllZCI6ZmFsc2UsInJlY29tcGlsZWQiOnRydWUsInJlY29tcGlsZV9yZWFzb24iOiJzZXNzaW9uX3N0YXRlIiwicmVhc29uIjoic2Vzc2lvbl9zdGF0ZSIsIm9wdGltaXphdGlvbiI6eyJsZXZlbCI6MCwib3B0aW1pemVyX3ZlcnNpb24iOjEsImNvbmZpZ19maW5nZXJwcmludCI6InhpYW8tb3B0LWZudjFhNjQtM2U1NmQ3MzA1OTMwNjIzMiIsImlucHV0X2ZpbmdlcnByaW50IjoieGlhby1ieXRlY29kZS1mbnYxYTY0LTQ5YTk5ZWNkNTg0OWNkMDQiLCJvdXRwdXRfZmluZ2VycHJpbnQiOiJ4aWFvLWJ5dGVjb2RlLWZudjFhNjQtNDlhOTllY2Q1ODQ5Y2QwNCIsInZhbGlkYXRpb24iOiJwYXNzZWQiLCJwYXNzZXMiOlt7Im5hbWUiOiJieXRlY29kZS5jb25zdGFudC1wb29sIiwidmVyc2lvbiI6MSwic3RhdHVzIjoic2tpcHBlZCIsInNraXBfcmVhc29uIjoib3B0aW1pemF0aW9uLWRpc2FibGVkIiwiY2hhbmdlZCI6ZmFsc2UsImlucHV0X2ZpbmdlcnByaW50IjoieGlhby1ieXRlY29kZS1mbnYxYTY0LTQ5YTk5ZWNkNTg0OWNkMDQiLCJvdXRwdXRfZmluZ2VycHJpbnQiOiJ4aWFvLWJ5dGVjb2RlLWZudjFhNjQtNDlhOTllY2Q1ODQ5Y2QwNCIsInZhbGlkYXRpb24iOiJwYXNzZWQifSx7Im5hbWUiOiJieXRlY29kZS5yZWR1bmRhbnQtbW92ZSIsInZlcnNpb24iOjEsInN0YXR1cyI6InNraXBwZWQiLCJza2lwX3JlYXNvbiI6Im9wdGltaXphdGlvbi1kaXNhYmxlZCIsImNoYW5nZWQiOmZhbHNlLCJpbnB1dF9maW5nZXJwcmludCI6InhpYW8tYnl0ZWNvZGUtZm52MWE2NC00OWE5OWVjZDU4NDljZDA0Iiwib3V0cHV0X2ZpbmdlcnByaW50IjoieGlhby1ieXRlY29kZS1mbnYxYTY0LTQ5YTk5ZWNkNTg0OWNkMDQiLCJ2YWxpZGF0aW9uIjoicGFzc2VkIn0seyJuYW1lIjoiYnl0ZWNvZGUuanVtcC1zaW1wbGlmeSIsInZlcnNpb24iOjEsInN0YXR1cyI6InNraXBwZWQiLCJza2lwX3JlYXNvbiI6Im9wdGltaXphdGlvbi1kaXNhYmxlZCIsImNoYW5nZWQiOmZhbHNlLCJpbnB1dF9maW5nZXJwcmludCI6InhpYW8tYnl0ZWNvZGUtZm52MWE2NC00OWE5OWVjZDU4NDljZDA0Iiwib3V0cHV0X2ZpbmdlcnByaW50IjoieGlhby1ieXRlY29kZS1mbnYxYTY0LTQ5YTk5ZWNkNTg0OWNkMDQiLCJ2YWxpZGF0aW9uIjoicGFzc2VkIn0seyJuYW1lIjoiYnl0ZWNvZGUudW5yZWFjaGFibGUtYmxvY2siLCJ2ZXJzaW9uIjoxLCJzdGF0dXMiOiJza2lwcGVkIiwic2tpcF9yZWFzb24iOiJvcHRpbWl6YXRpb24tZGlzYWJsZWQiLCJjaGFuZ2VkIjpmYWxzZSwiaW5wdXRfZmluZ2VycHJpbnQiOiJ4aWFvLWJ5dGVjb2RlLWZudjFhNjQtNDlhOTllY2Q1ODQ5Y2QwNCIsIm91dHB1dF9maW5nZXJwcmludCI6InhpYW8tYnl0ZWNvZGUtZm52MWE2NC00OWE5OWVjZDU4NDljZDA0IiwidmFsaWRhdGlvbiI6InBhc3NlZCJ9LHsibmFtZSI6ImJ5dGVjb2RlLnNsb3QtbGF5b3V0IiwidmVyc2lvbiI6MSwic3RhdHVzIjoic2tpcHBlZCIsInNraXBfcmVhc29uIjoib3B0aW1pemF0aW9uLWRpc2FibGVkIiwiY2hhbmdlZCI6ZmFsc2UsImlucHV0X2ZpbmdlcnByaW50IjoieGlhby1ieXRlY29kZS1mbnYxYTY0LTQ5YTk5ZWNkNTg0OWNkMDQiLCJvdXRwdXRfZmluZ2VycHJpbnQiOiJ4aWFvLWJ5dGVjb2RlLWZudjFhNjQtNDlhOTllY2Q1ODQ5Y2QwNCIsInZhbGlkYXRpb24iOiJwYXNzZWQifV19fX0="
+  },
+  {
+    "case": "toml-full-stdlib-selective",
+    "request": {
+      "type": "run",
+      "request_id": "toml-full-stdlib-selective",
+      "protocol_version": 1,
+      "core_version": 1,
+      "language_version": "0.1.0",
+      "runtime_version": "0.1.0",
+      "optimization": {
+        "level": 0,
+        "debug": false
+      },
+      "target": {
+        "triple": "x86_64-pc-windows-msvc",
+        "pointer_width": 64,
+        "endian": "little",
+        "object_format": "coff"
+      },
+      "source": {
+        "module": "main",
+        "text": "print(\"probe\")\nfrom stdlib.toml import parse\nparse(\"x=1\")\n"
+      },
+      "options": {
+        "capabilities": 32,
+        "max_call_depth": 256,
+        "event_capacity": 4096
+      }
+    },
+    "responses": [
+      {
+        "type": "hello",
+        "request_id": "hello",
+        "accepted": true,
+        "protocol_version": 1,
+        "core_version": 1,
+        "versions": {
+          "protocol": 1,
+          "core": 1,
+          "language": "0.1.0",
+          "runtime_abi": 65557,
+          "frontend": 1,
+          "driver": 1,
+          "bytecode_format": 4,
+          "codegen": 29
+        },
+        "capabilities": [
+          "run",
+          "run_archive",
+          "run_xiaoc",
+          "arguments",
+          "verify",
+          "cache",
+          "test",
+          "build",
+          "build_archive",
+          "environment",
+          "package",
+          "repl_packages",
+          "cancel"
+        ],
+        "error": null
+      },
+      {
+        "type": "result",
+        "request_id": "toml-full-stdlib-selective",
+        "operation": "run",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [],
+        "report": null,
+        "events": [
+          {
+            "kind": "module_loaded",
+            "data": {
+              "module": "main"
+            }
+          },
+          {
+            "kind": "function_entered",
+            "data": {
+              "depth": 1,
+              "function": ""
+            }
+          },
+          {
+            "kind": "stack_frame",
+            "data": {
+              "depth": 1,
+              "function": "",
+              "return_to": null
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 0
+            }
+          },
+          {
+            "kind": "intrinsic_output",
+            "data": {
+              "text": "probe\n"
+            }
+          },
+          {
+            "kind": "function_entered",
+            "data": {
+              "depth": 2,
+              "function": ""
+            }
+          },
+          {
+            "kind": "stack_frame",
+            "data": {
+              "depth": 2,
+              "function": "",
+              "return_to": null
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 0
+            }
+          },
+          {
+            "kind": "scope_exited",
+            "data": {
+              "exit": "normal",
+              "scope": 0
+            }
+          },
+          {
+            "kind": "function_returned",
+            "data": {
+              "depth": 2,
+              "function": ""
+            }
+          },
+          {
+            "kind": "module_loaded",
+            "data": {
+              "module": "stdlib.toml"
+            }
+          },
+          {
+            "kind": "function_entered",
+            "data": {
+              "depth": 2,
+              "function": "parse"
+            }
+          },
+          {
+            "kind": "stack_frame",
+            "data": {
+              "depth": 2,
+              "function": "parse",
+              "return_to": 5
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 0
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 1
+            }
+          },
+          {
+            "kind": "value_released",
+            "data": {
+              "exit": "return",
+              "kind": "strong",
+              "scope": 1,
+              "value": 1
+            }
+          },
+          {
+            "kind": "function_returned",
+            "data": {
+              "depth": 2,
+              "function": "parse"
+            }
+          },
+          {
+            "kind": "scope_exited",
+            "data": {
+              "exit": "normal",
+              "scope": 0
+            }
+          },
+          {
+            "kind": "function_returned",
+            "data": {
+              "depth": 1,
+              "function": ""
+            }
+          },
+          {
+            "kind": "metrics",
+            "data": {
+              "call_save_count": 0,
+              "dropped_events": 0,
+              "instructions": 26,
+              "max_call_depth": 2,
+              "max_stack_depth": 5,
+              "releases": 4,
+              "spill_count": 0,
+              "stack_map_entries": 0
+            }
+          }
+        ],
+        "metrics": {
+          "instructions": 26,
+          "peak_live_bytes": 653,
+          "max_call_depth": 2,
+          "max_stack_depth": 5,
+          "releases": 4,
+          "spill_count": 0,
+          "stack_map_entries": 0,
+          "call_save_count": 0,
+          "dropped_events": 0
+        },
+        "value": null,
+        "artifact": null,
+        "cache": {
+          "status": "session",
+          "object_kind": "xiaoc",
+          "digest": null,
+          "verified": false,
+          "recompiled": true,
+          "recompile_reason": "session_state",
+          "reason": "session_state",
+          "optimization": {
+            "level": 0,
+            "optimizer_version": 1,
+            "config_fingerprint": "xiao-opt-fnv1a64-3e56d73059306232",
+            "input_fingerprint": "xiao-bytecode-fnv1a64-4e595d3d23bdf0fe",
+            "output_fingerprint": "xiao-bytecode-fnv1a64-4e595d3d23bdf0fe",
+            "validation": "passed",
+            "passes": [
+              {
+                "name": "bytecode.constant-pool",
+                "version": 1,
+                "status": "skipped",
+                "skip_reason": "optimization-disabled",
+                "changed": false,
+                "input_fingerprint": "xiao-bytecode-fnv1a64-4e595d3d23bdf0fe",
+                "output_fingerprint": "xiao-bytecode-fnv1a64-4e595d3d23bdf0fe",
+                "validation": "passed"
+              },
+              {
+                "name": "bytecode.redundant-move",
+                "version": 1,
+                "status": "skipped",
+                "skip_reason": "optimization-disabled",
+                "changed": false,
+                "input_fingerprint": "xiao-bytecode-fnv1a64-4e595d3d23bdf0fe",
+                "output_fingerprint": "xiao-bytecode-fnv1a64-4e595d3d23bdf0fe",
+                "validation": "passed"
+              },
+              {
+                "name": "bytecode.jump-simplify",
+                "version": 1,
+                "status": "skipped",
+                "skip_reason": "optimization-disabled",
+                "changed": false,
+                "input_fingerprint": "xiao-bytecode-fnv1a64-4e595d3d23bdf0fe",
+                "output_fingerprint": "xiao-bytecode-fnv1a64-4e595d3d23bdf0fe",
+                "validation": "passed"
+              },
+              {
+                "name": "bytecode.unreachable-block",
+                "version": 1,
+                "status": "skipped",
+                "skip_reason": "optimization-disabled",
+                "changed": false,
+                "input_fingerprint": "xiao-bytecode-fnv1a64-4e595d3d23bdf0fe",
+                "output_fingerprint": "xiao-bytecode-fnv1a64-4e595d3d23bdf0fe",
+                "validation": "passed"
+              },
+              {
+                "name": "bytecode.slot-layout",
+                "version": 1,
+                "status": "skipped",
+                "skip_reason": "optimization-disabled",
+                "changed": false,
+                "input_fingerprint": "xiao-bytecode-fnv1a64-4e595d3d23bdf0fe",
+                "output_fingerprint": "xiao-bytecode-fnv1a64-4e595d3d23bdf0fe",
+                "validation": "passed"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "exit": 0,
+    "stderr": "",
+    "stdout_base64": "AAAAAAAAAYl7InR5cGUiOiJoZWxsbyIsInJlcXVlc3RfaWQiOiJoZWxsbyIsImFjY2VwdGVkIjp0cnVlLCJwcm90b2NvbF92ZXJzaW9uIjoxLCJjb3JlX3ZlcnNpb24iOjEsInZlcnNpb25zIjp7InByb3RvY29sIjoxLCJjb3JlIjoxLCJsYW5ndWFnZSI6IjAuMS4wIiwicnVudGltZV9hYmkiOjY1NTU3LCJmcm9udGVuZCI6MSwiZHJpdmVyIjoxLCJieXRlY29kZV9mb3JtYXQiOjQsImNvZGVnZW4iOjI5fSwiY2FwYWJpbGl0aWVzIjpbInJ1biIsInJ1bl9hcmNoaXZlIiwicnVuX3hpYW9jIiwiYXJndW1lbnRzIiwidmVyaWZ5IiwiY2FjaGUiLCJ0ZXN0IiwiYnVpbGQiLCJidWlsZF9hcmNoaXZlIiwiZW52aXJvbm1lbnQiLCJwYWNrYWdlIiwicmVwbF9wYWNrYWdlcyIsImNhbmNlbCJdLCJlcnJvciI6bnVsbH0AAAAAAAANY3sidHlwZSI6InJlc3VsdCIsInJlcXVlc3RfaWQiOiJ0b21sLWZ1bGwtc3RkbGliLXNlbGVjdGl2ZSIsIm9wZXJhdGlvbiI6InJ1biIsImV4aXRfY29kZSI6MCwiZXhpdF9uYW1lIjoic3VjY2VzcyIsImRpYWdub3N0aWNzIjpbXSwicmVwb3J0IjpudWxsLCJldmVudHMiOlt7ImtpbmQiOiJtb2R1bGVfbG9hZGVkIiwiZGF0YSI6eyJtb2R1bGUiOiJtYWluIn19LHsia2luZCI6ImZ1bmN0aW9uX2VudGVyZWQiLCJkYXRhIjp7ImRlcHRoIjoxLCJmdW5jdGlvbiI6IiJ9fSx7ImtpbmQiOiJzdGFja19mcmFtZSIsImRhdGEiOnsiZGVwdGgiOjEsImZ1bmN0aW9uIjoiIiwicmV0dXJuX3RvIjpudWxsfX0seyJraW5kIjoic2NvcGVfZW50ZXJlZCIsImRhdGEiOnsic2NvcGUiOjB9fSx7ImtpbmQiOiJpbnRyaW5zaWNfb3V0cHV0IiwiZGF0YSI6eyJ0ZXh0IjoicHJvYmVcbiJ9fSx7ImtpbmQiOiJmdW5jdGlvbl9lbnRlcmVkIiwiZGF0YSI6eyJkZXB0aCI6MiwiZnVuY3Rpb24iOiIifX0seyJraW5kIjoic3RhY2tfZnJhbWUiLCJkYXRhIjp7ImRlcHRoIjoyLCJmdW5jdGlvbiI6IiIsInJldHVybl90byI6bnVsbH19LHsia2luZCI6InNjb3BlX2VudGVyZWQiLCJkYXRhIjp7InNjb3BlIjowfX0seyJraW5kIjoic2NvcGVfZXhpdGVkIiwiZGF0YSI6eyJleGl0Ijoibm9ybWFsIiwic2NvcGUiOjB9fSx7ImtpbmQiOiJmdW5jdGlvbl9yZXR1cm5lZCIsImRhdGEiOnsiZGVwdGgiOjIsImZ1bmN0aW9uIjoiIn19LHsia2luZCI6Im1vZHVsZV9sb2FkZWQiLCJkYXRhIjp7Im1vZHVsZSI6InN0ZGxpYi50b21sIn19LHsia2luZCI6ImZ1bmN0aW9uX2VudGVyZWQiLCJkYXRhIjp7ImRlcHRoIjoyLCJmdW5jdGlvbiI6InBhcnNlIn19LHsia2luZCI6InN0YWNrX2ZyYW1lIiwiZGF0YSI6eyJkZXB0aCI6MiwiZnVuY3Rpb24iOiJwYXJzZSIsInJldHVybl90byI6NX19LHsia2luZCI6InNjb3BlX2VudGVyZWQiLCJkYXRhIjp7InNjb3BlIjowfX0seyJraW5kIjoic2NvcGVfZW50ZXJlZCIsImRhdGEiOnsic2NvcGUiOjF9fSx7ImtpbmQiOiJ2YWx1ZV9yZWxlYXNlZCIsImRhdGEiOnsiZXhpdCI6InJldHVybiIsImtpbmQiOiJzdHJvbmciLCJzY29wZSI6MSwidmFsdWUiOjF9fSx7ImtpbmQiOiJmdW5jdGlvbl9yZXR1cm5lZCIsImRhdGEiOnsiZGVwdGgiOjIsImZ1bmN0aW9uIjoicGFyc2UifX0seyJraW5kIjoic2NvcGVfZXhpdGVkIiwiZGF0YSI6eyJleGl0Ijoibm9ybWFsIiwic2NvcGUiOjB9fSx7ImtpbmQiOiJmdW5jdGlvbl9yZXR1cm5lZCIsImRhdGEiOnsiZGVwdGgiOjEsImZ1bmN0aW9uIjoiIn19LHsia2luZCI6Im1ldHJpY3MiLCJkYXRhIjp7ImNhbGxfc2F2ZV9jb3VudCI6MCwiZHJvcHBlZF9ldmVudHMiOjAsImluc3RydWN0aW9ucyI6MjYsIm1heF9jYWxsX2RlcHRoIjoyLCJtYXhfc3RhY2tfZGVwdGgiOjUsInJlbGVhc2VzIjo0LCJzcGlsbF9jb3VudCI6MCwic3RhY2tfbWFwX2VudHJpZXMiOjB9fV0sIm1ldHJpY3MiOnsiaW5zdHJ1Y3Rpb25zIjoyNiwicGVha19saXZlX2J5dGVzIjo2NTMsIm1heF9jYWxsX2RlcHRoIjoyLCJtYXhfc3RhY2tfZGVwdGgiOjUsInJlbGVhc2VzIjo0LCJzcGlsbF9jb3VudCI6MCwic3RhY2tfbWFwX2VudHJpZXMiOjAsImNhbGxfc2F2ZV9jb3VudCI6MCwiZHJvcHBlZF9ldmVudHMiOjB9LCJ2YWx1ZSI6bnVsbCwiYXJ0aWZhY3QiOm51bGwsImNhY2hlIjp7InN0YXR1cyI6InNlc3Npb24iLCJvYmplY3Rfa2luZCI6InhpYW9jIiwiZGlnZXN0IjpudWxsLCJ2ZXJpZmllZCI6ZmFsc2UsInJlY29tcGlsZWQiOnRydWUsInJlY29tcGlsZV9yZWFzb24iOiJzZXNzaW9uX3N0YXRlIiwicmVhc29uIjoic2Vzc2lvbl9zdGF0ZSIsIm9wdGltaXphdGlvbiI6eyJsZXZlbCI6MCwib3B0aW1pemVyX3ZlcnNpb24iOjEsImNvbmZpZ19maW5nZXJwcmludCI6InhpYW8tb3B0LWZudjFhNjQtM2U1NmQ3MzA1OTMwNjIzMiIsImlucHV0X2ZpbmdlcnByaW50IjoieGlhby1ieXRlY29kZS1mbnYxYTY0LTRlNTk1ZDNkMjNiZGYwZmUiLCJvdXRwdXRfZmluZ2VycHJpbnQiOiJ4aWFvLWJ5dGVjb2RlLWZudjFhNjQtNGU1OTVkM2QyM2JkZjBmZSIsInZhbGlkYXRpb24iOiJwYXNzZWQiLCJwYXNzZXMiOlt7Im5hbWUiOiJieXRlY29kZS5jb25zdGFudC1wb29sIiwidmVyc2lvbiI6MSwic3RhdHVzIjoic2tpcHBlZCIsInNraXBfcmVhc29uIjoib3B0aW1pemF0aW9uLWRpc2FibGVkIiwiY2hhbmdlZCI6ZmFsc2UsImlucHV0X2ZpbmdlcnByaW50IjoieGlhby1ieXRlY29kZS1mbnYxYTY0LTRlNTk1ZDNkMjNiZGYwZmUiLCJvdXRwdXRfZmluZ2VycHJpbnQiOiJ4aWFvLWJ5dGVjb2RlLWZudjFhNjQtNGU1OTVkM2QyM2JkZjBmZSIsInZhbGlkYXRpb24iOiJwYXNzZWQifSx7Im5hbWUiOiJieXRlY29kZS5yZWR1bmRhbnQtbW92ZSIsInZlcnNpb24iOjEsInN0YXR1cyI6InNraXBwZWQiLCJza2lwX3JlYXNvbiI6Im9wdGltaXphdGlvbi1kaXNhYmxlZCIsImNoYW5nZWQiOmZhbHNlLCJpbnB1dF9maW5nZXJwcmludCI6InhpYW8tYnl0ZWNvZGUtZm52MWE2NC00ZTU5NWQzZDIzYmRmMGZlIiwib3V0cHV0X2ZpbmdlcnByaW50IjoieGlhby1ieXRlY29kZS1mbnYxYTY0LTRlNTk1ZDNkMjNiZGYwZmUiLCJ2YWxpZGF0aW9uIjoicGFzc2VkIn0seyJuYW1lIjoiYnl0ZWNvZGUuanVtcC1zaW1wbGlmeSIsInZlcnNpb24iOjEsInN0YXR1cyI6InNraXBwZWQiLCJza2lwX3JlYXNvbiI6Im9wdGltaXphdGlvbi1kaXNhYmxlZCIsImNoYW5nZWQiOmZhbHNlLCJpbnB1dF9maW5nZXJwcmludCI6InhpYW8tYnl0ZWNvZGUtZm52MWE2NC00ZTU5NWQzZDIzYmRmMGZlIiwib3V0cHV0X2ZpbmdlcnByaW50IjoieGlhby1ieXRlY29kZS1mbnYxYTY0LTRlNTk1ZDNkMjNiZGYwZmUiLCJ2YWxpZGF0aW9uIjoicGFzc2VkIn0seyJuYW1lIjoiYnl0ZWNvZGUudW5yZWFjaGFibGUtYmxvY2siLCJ2ZXJzaW9uIjoxLCJzdGF0dXMiOiJza2lwcGVkIiwic2tpcF9yZWFzb24iOiJvcHRpbWl6YXRpb24tZGlzYWJsZWQiLCJjaGFuZ2VkIjpmYWxzZSwiaW5wdXRfZmluZ2VycHJpbnQiOiJ4aWFvLWJ5dGVjb2RlLWZudjFhNjQtNGU1OTVkM2QyM2JkZjBmZSIsIm91dHB1dF9maW5nZXJwcmludCI6InhpYW8tYnl0ZWNvZGUtZm52MWE2NC00ZTU5NWQzZDIzYmRmMGZlIiwidmFsaWRhdGlvbiI6InBhc3NlZCJ9LHsibmFtZSI6ImJ5dGVjb2RlLnNsb3QtbGF5b3V0IiwidmVyc2lvbiI6MSwic3RhdHVzIjoic2tpcHBlZCIsInNraXBfcmVhc29uIjoib3B0aW1pemF0aW9uLWRpc2FibGVkIiwiY2hhbmdlZCI6ZmFsc2UsImlucHV0X2ZpbmdlcnByaW50IjoieGlhby1ieXRlY29kZS1mbnYxYTY0LTRlNTk1ZDNkMjNiZGYwZmUiLCJvdXRwdXRfZmluZ2VycHJpbnQiOiJ4aWFvLWJ5dGVjb2RlLWZudjFhNjQtNGU1OTVkM2QyM2JkZjBmZSIsInZhbGlkYXRpb24iOiJwYXNzZWQifV19fX0="
+  },
+  {
+    "case": "toml-full-stdlib-qualified",
+    "request": {
+      "type": "run",
+      "request_id": "toml-full-stdlib-qualified",
+      "protocol_version": 1,
+      "core_version": 1,
+      "language_version": "0.1.0",
+      "runtime_version": "0.1.0",
+      "optimization": {
+        "level": 0,
+        "debug": false
+      },
+      "target": {
+        "triple": "x86_64-pc-windows-msvc",
+        "pointer_width": 64,
+        "endian": "little",
+        "object_format": "coff"
+      },
+      "source": {
+        "module": "main",
+        "text": "print(\"probe\")\nimport stdlib.toml as data\ndata.parse(\"x=1\")\n"
+      },
+      "options": {
+        "capabilities": 32,
+        "max_call_depth": 256,
+        "event_capacity": 4096
+      }
+    },
+    "responses": [
+      {
+        "type": "hello",
+        "request_id": "hello",
+        "accepted": true,
+        "protocol_version": 1,
+        "core_version": 1,
+        "versions": {
+          "protocol": 1,
+          "core": 1,
+          "language": "0.1.0",
+          "runtime_abi": 65557,
+          "frontend": 1,
+          "driver": 1,
+          "bytecode_format": 4,
+          "codegen": 29
+        },
+        "capabilities": [
+          "run",
+          "run_archive",
+          "run_xiaoc",
+          "arguments",
+          "verify",
+          "cache",
+          "test",
+          "build",
+          "build_archive",
+          "environment",
+          "package",
+          "repl_packages",
+          "cancel"
+        ],
+        "error": null
+      },
+      {
+        "type": "result",
+        "request_id": "toml-full-stdlib-qualified",
+        "operation": "run",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [],
+        "report": null,
+        "events": [
+          {
+            "kind": "module_loaded",
+            "data": {
+              "module": "main"
+            }
+          },
+          {
+            "kind": "function_entered",
+            "data": {
+              "depth": 1,
+              "function": ""
+            }
+          },
+          {
+            "kind": "stack_frame",
+            "data": {
+              "depth": 1,
+              "function": "",
+              "return_to": null
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 0
+            }
+          },
+          {
+            "kind": "intrinsic_output",
+            "data": {
+              "text": "probe\n"
+            }
+          },
+          {
+            "kind": "function_entered",
+            "data": {
+              "depth": 2,
+              "function": ""
+            }
+          },
+          {
+            "kind": "stack_frame",
+            "data": {
+              "depth": 2,
+              "function": "",
+              "return_to": null
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 0
+            }
+          },
+          {
+            "kind": "scope_exited",
+            "data": {
+              "exit": "normal",
+              "scope": 0
+            }
+          },
+          {
+            "kind": "function_returned",
+            "data": {
+              "depth": 2,
+              "function": ""
+            }
+          },
+          {
+            "kind": "module_loaded",
+            "data": {
+              "module": "stdlib.toml"
+            }
+          },
+          {
+            "kind": "function_entered",
+            "data": {
+              "depth": 2,
+              "function": "parse"
+            }
+          },
+          {
+            "kind": "stack_frame",
+            "data": {
+              "depth": 2,
+              "function": "parse",
+              "return_to": 4
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 0
+            }
+          },
+          {
+            "kind": "scope_entered",
+            "data": {
+              "scope": 1
+            }
+          },
+          {
+            "kind": "value_released",
+            "data": {
+              "exit": "return",
+              "kind": "strong",
+              "scope": 1,
+              "value": 1
+            }
+          },
+          {
+            "kind": "function_returned",
+            "data": {
+              "depth": 2,
+              "function": "parse"
+            }
+          },
+          {
+            "kind": "scope_exited",
+            "data": {
+              "exit": "normal",
+              "scope": 0
+            }
+          },
+          {
+            "kind": "function_returned",
+            "data": {
+              "depth": 1,
+              "function": ""
+            }
+          },
+          {
+            "kind": "metrics",
+            "data": {
+              "call_save_count": 0,
+              "dropped_events": 0,
+              "instructions": 27,
+              "max_call_depth": 2,
+              "max_stack_depth": 5,
+              "releases": 5,
+              "spill_count": 0,
+              "stack_map_entries": 0
+            }
+          }
+        ],
+        "metrics": {
+          "instructions": 27,
+          "peak_live_bytes": 653,
+          "max_call_depth": 2,
+          "max_stack_depth": 5,
+          "releases": 5,
+          "spill_count": 0,
+          "stack_map_entries": 0,
+          "call_save_count": 0,
+          "dropped_events": 0
+        },
+        "value": null,
+        "artifact": null,
+        "cache": {
+          "status": "session",
+          "object_kind": "xiaoc",
+          "digest": null,
+          "verified": false,
+          "recompiled": true,
+          "recompile_reason": "session_state",
+          "reason": "session_state",
+          "optimization": {
+            "level": 0,
+            "optimizer_version": 1,
+            "config_fingerprint": "xiao-opt-fnv1a64-3e56d73059306232",
+            "input_fingerprint": "xiao-bytecode-fnv1a64-ffec70be8884c286",
+            "output_fingerprint": "xiao-bytecode-fnv1a64-ffec70be8884c286",
+            "validation": "passed",
+            "passes": [
+              {
+                "name": "bytecode.constant-pool",
+                "version": 1,
+                "status": "skipped",
+                "skip_reason": "optimization-disabled",
+                "changed": false,
+                "input_fingerprint": "xiao-bytecode-fnv1a64-ffec70be8884c286",
+                "output_fingerprint": "xiao-bytecode-fnv1a64-ffec70be8884c286",
+                "validation": "passed"
+              },
+              {
+                "name": "bytecode.redundant-move",
+                "version": 1,
+                "status": "skipped",
+                "skip_reason": "optimization-disabled",
+                "changed": false,
+                "input_fingerprint": "xiao-bytecode-fnv1a64-ffec70be8884c286",
+                "output_fingerprint": "xiao-bytecode-fnv1a64-ffec70be8884c286",
+                "validation": "passed"
+              },
+              {
+                "name": "bytecode.jump-simplify",
+                "version": 1,
+                "status": "skipped",
+                "skip_reason": "optimization-disabled",
+                "changed": false,
+                "input_fingerprint": "xiao-bytecode-fnv1a64-ffec70be8884c286",
+                "output_fingerprint": "xiao-bytecode-fnv1a64-ffec70be8884c286",
+                "validation": "passed"
+              },
+              {
+                "name": "bytecode.unreachable-block",
+                "version": 1,
+                "status": "skipped",
+                "skip_reason": "optimization-disabled",
+                "changed": false,
+                "input_fingerprint": "xiao-bytecode-fnv1a64-ffec70be8884c286",
+                "output_fingerprint": "xiao-bytecode-fnv1a64-ffec70be8884c286",
+                "validation": "passed"
+              },
+              {
+                "name": "bytecode.slot-layout",
+                "version": 1,
+                "status": "skipped",
+                "skip_reason": "optimization-disabled",
+                "changed": false,
+                "input_fingerprint": "xiao-bytecode-fnv1a64-ffec70be8884c286",
+                "output_fingerprint": "xiao-bytecode-fnv1a64-ffec70be8884c286",
+                "validation": "passed"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "exit": 0,
+    "stderr": "",
+    "stdout_base64": "AAAAAAAAAYl7InR5cGUiOiJoZWxsbyIsInJlcXVlc3RfaWQiOiJoZWxsbyIsImFjY2VwdGVkIjp0cnVlLCJwcm90b2NvbF92ZXJzaW9uIjoxLCJjb3JlX3ZlcnNpb24iOjEsInZlcnNpb25zIjp7InByb3RvY29sIjoxLCJjb3JlIjoxLCJsYW5ndWFnZSI6IjAuMS4wIiwicnVudGltZV9hYmkiOjY1NTU3LCJmcm9udGVuZCI6MSwiZHJpdmVyIjoxLCJieXRlY29kZV9mb3JtYXQiOjQsImNvZGVnZW4iOjI5fSwiY2FwYWJpbGl0aWVzIjpbInJ1biIsInJ1bl9hcmNoaXZlIiwicnVuX3hpYW9jIiwiYXJndW1lbnRzIiwidmVyaWZ5IiwiY2FjaGUiLCJ0ZXN0IiwiYnVpbGQiLCJidWlsZF9hcmNoaXZlIiwiZW52aXJvbm1lbnQiLCJwYWNrYWdlIiwicmVwbF9wYWNrYWdlcyIsImNhbmNlbCJdLCJlcnJvciI6bnVsbH0AAAAAAAANY3sidHlwZSI6InJlc3VsdCIsInJlcXVlc3RfaWQiOiJ0b21sLWZ1bGwtc3RkbGliLXF1YWxpZmllZCIsIm9wZXJhdGlvbiI6InJ1biIsImV4aXRfY29kZSI6MCwiZXhpdF9uYW1lIjoic3VjY2VzcyIsImRpYWdub3N0aWNzIjpbXSwicmVwb3J0IjpudWxsLCJldmVudHMiOlt7ImtpbmQiOiJtb2R1bGVfbG9hZGVkIiwiZGF0YSI6eyJtb2R1bGUiOiJtYWluIn19LHsia2luZCI6ImZ1bmN0aW9uX2VudGVyZWQiLCJkYXRhIjp7ImRlcHRoIjoxLCJmdW5jdGlvbiI6IiJ9fSx7ImtpbmQiOiJzdGFja19mcmFtZSIsImRhdGEiOnsiZGVwdGgiOjEsImZ1bmN0aW9uIjoiIiwicmV0dXJuX3RvIjpudWxsfX0seyJraW5kIjoic2NvcGVfZW50ZXJlZCIsImRhdGEiOnsic2NvcGUiOjB9fSx7ImtpbmQiOiJpbnRyaW5zaWNfb3V0cHV0IiwiZGF0YSI6eyJ0ZXh0IjoicHJvYmVcbiJ9fSx7ImtpbmQiOiJmdW5jdGlvbl9lbnRlcmVkIiwiZGF0YSI6eyJkZXB0aCI6MiwiZnVuY3Rpb24iOiIifX0seyJraW5kIjoic3RhY2tfZnJhbWUiLCJkYXRhIjp7ImRlcHRoIjoyLCJmdW5jdGlvbiI6IiIsInJldHVybl90byI6bnVsbH19LHsia2luZCI6InNjb3BlX2VudGVyZWQiLCJkYXRhIjp7InNjb3BlIjowfX0seyJraW5kIjoic2NvcGVfZXhpdGVkIiwiZGF0YSI6eyJleGl0Ijoibm9ybWFsIiwic2NvcGUiOjB9fSx7ImtpbmQiOiJmdW5jdGlvbl9yZXR1cm5lZCIsImRhdGEiOnsiZGVwdGgiOjIsImZ1bmN0aW9uIjoiIn19LHsia2luZCI6Im1vZHVsZV9sb2FkZWQiLCJkYXRhIjp7Im1vZHVsZSI6InN0ZGxpYi50b21sIn19LHsia2luZCI6ImZ1bmN0aW9uX2VudGVyZWQiLCJkYXRhIjp7ImRlcHRoIjoyLCJmdW5jdGlvbiI6InBhcnNlIn19LHsia2luZCI6InN0YWNrX2ZyYW1lIiwiZGF0YSI6eyJkZXB0aCI6MiwiZnVuY3Rpb24iOiJwYXJzZSIsInJldHVybl90byI6NH19LHsia2luZCI6InNjb3BlX2VudGVyZWQiLCJkYXRhIjp7InNjb3BlIjowfX0seyJraW5kIjoic2NvcGVfZW50ZXJlZCIsImRhdGEiOnsic2NvcGUiOjF9fSx7ImtpbmQiOiJ2YWx1ZV9yZWxlYXNlZCIsImRhdGEiOnsiZXhpdCI6InJldHVybiIsImtpbmQiOiJzdHJvbmciLCJzY29wZSI6MSwidmFsdWUiOjF9fSx7ImtpbmQiOiJmdW5jdGlvbl9yZXR1cm5lZCIsImRhdGEiOnsiZGVwdGgiOjIsImZ1bmN0aW9uIjoicGFyc2UifX0seyJraW5kIjoic2NvcGVfZXhpdGVkIiwiZGF0YSI6eyJleGl0Ijoibm9ybWFsIiwic2NvcGUiOjB9fSx7ImtpbmQiOiJmdW5jdGlvbl9yZXR1cm5lZCIsImRhdGEiOnsiZGVwdGgiOjEsImZ1bmN0aW9uIjoiIn19LHsia2luZCI6Im1ldHJpY3MiLCJkYXRhIjp7ImNhbGxfc2F2ZV9jb3VudCI6MCwiZHJvcHBlZF9ldmVudHMiOjAsImluc3RydWN0aW9ucyI6MjcsIm1heF9jYWxsX2RlcHRoIjoyLCJtYXhfc3RhY2tfZGVwdGgiOjUsInJlbGVhc2VzIjo1LCJzcGlsbF9jb3VudCI6MCwic3RhY2tfbWFwX2VudHJpZXMiOjB9fV0sIm1ldHJpY3MiOnsiaW5zdHJ1Y3Rpb25zIjoyNywicGVha19saXZlX2J5dGVzIjo2NTMsIm1heF9jYWxsX2RlcHRoIjoyLCJtYXhfc3RhY2tfZGVwdGgiOjUsInJlbGVhc2VzIjo1LCJzcGlsbF9jb3VudCI6MCwic3RhY2tfbWFwX2VudHJpZXMiOjAsImNhbGxfc2F2ZV9jb3VudCI6MCwiZHJvcHBlZF9ldmVudHMiOjB9LCJ2YWx1ZSI6bnVsbCwiYXJ0aWZhY3QiOm51bGwsImNhY2hlIjp7InN0YXR1cyI6InNlc3Npb24iLCJvYmplY3Rfa2luZCI6InhpYW9jIiwiZGlnZXN0IjpudWxsLCJ2ZXJpZmllZCI6ZmFsc2UsInJlY29tcGlsZWQiOnRydWUsInJlY29tcGlsZV9yZWFzb24iOiJzZXNzaW9uX3N0YXRlIiwicmVhc29uIjoic2Vzc2lvbl9zdGF0ZSIsIm9wdGltaXphdGlvbiI6eyJsZXZlbCI6MCwib3B0aW1pemVyX3ZlcnNpb24iOjEsImNvbmZpZ19maW5nZXJwcmludCI6InhpYW8tb3B0LWZudjFhNjQtM2U1NmQ3MzA1OTMwNjIzMiIsImlucHV0X2ZpbmdlcnByaW50IjoieGlhby1ieXRlY29kZS1mbnYxYTY0LWZmZWM3MGJlODg4NGMyODYiLCJvdXRwdXRfZmluZ2VycHJpbnQiOiJ4aWFvLWJ5dGVjb2RlLWZudjFhNjQtZmZlYzcwYmU4ODg0YzI4NiIsInZhbGlkYXRpb24iOiJwYXNzZWQiLCJwYXNzZXMiOlt7Im5hbWUiOiJieXRlY29kZS5jb25zdGFudC1wb29sIiwidmVyc2lvbiI6MSwic3RhdHVzIjoic2tpcHBlZCIsInNraXBfcmVhc29uIjoib3B0aW1pemF0aW9uLWRpc2FibGVkIiwiY2hhbmdlZCI6ZmFsc2UsImlucHV0X2ZpbmdlcnByaW50IjoieGlhby1ieXRlY29kZS1mbnYxYTY0LWZmZWM3MGJlODg4NGMyODYiLCJvdXRwdXRfZmluZ2VycHJpbnQiOiJ4aWFvLWJ5dGVjb2RlLWZudjFhNjQtZmZlYzcwYmU4ODg0YzI4NiIsInZhbGlkYXRpb24iOiJwYXNzZWQifSx7Im5hbWUiOiJieXRlY29kZS5yZWR1bmRhbnQtbW92ZSIsInZlcnNpb24iOjEsInN0YXR1cyI6InNraXBwZWQiLCJza2lwX3JlYXNvbiI6Im9wdGltaXphdGlvbi1kaXNhYmxlZCIsImNoYW5nZWQiOmZhbHNlLCJpbnB1dF9maW5nZXJwcmludCI6InhpYW8tYnl0ZWNvZGUtZm52MWE2NC1mZmVjNzBiZTg4ODRjMjg2Iiwib3V0cHV0X2ZpbmdlcnByaW50IjoieGlhby1ieXRlY29kZS1mbnYxYTY0LWZmZWM3MGJlODg4NGMyODYiLCJ2YWxpZGF0aW9uIjoicGFzc2VkIn0seyJuYW1lIjoiYnl0ZWNvZGUuanVtcC1zaW1wbGlmeSIsInZlcnNpb24iOjEsInN0YXR1cyI6InNraXBwZWQiLCJza2lwX3JlYXNvbiI6Im9wdGltaXphdGlvbi1kaXNhYmxlZCIsImNoYW5nZWQiOmZhbHNlLCJpbnB1dF9maW5nZXJwcmludCI6InhpYW8tYnl0ZWNvZGUtZm52MWE2NC1mZmVjNzBiZTg4ODRjMjg2Iiwib3V0cHV0X2ZpbmdlcnByaW50IjoieGlhby1ieXRlY29kZS1mbnYxYTY0LWZmZWM3MGJlODg4NGMyODYiLCJ2YWxpZGF0aW9uIjoicGFzc2VkIn0seyJuYW1lIjoiYnl0ZWNvZGUudW5yZWFjaGFibGUtYmxvY2siLCJ2ZXJzaW9uIjoxLCJzdGF0dXMiOiJza2lwcGVkIiwic2tpcF9yZWFzb24iOiJvcHRpbWl6YXRpb24tZGlzYWJsZWQiLCJjaGFuZ2VkIjpmYWxzZSwiaW5wdXRfZmluZ2VycHJpbnQiOiJ4aWFvLWJ5dGVjb2RlLWZudjFhNjQtZmZlYzcwYmU4ODg0YzI4NiIsIm91dHB1dF9maW5nZXJwcmludCI6InhpYW8tYnl0ZWNvZGUtZm52MWE2NC1mZmVjNzBiZTg4ODRjMjg2IiwidmFsaWRhdGlvbiI6InBhc3NlZCJ9LHsibmFtZSI6ImJ5dGVjb2RlLnNsb3QtbGF5b3V0IiwidmVyc2lvbiI6MSwic3RhdHVzIjoic2tpcHBlZCIsInNraXBfcmVhc29uIjoib3B0aW1pemF0aW9uLWRpc2FibGVkIiwiY2hhbmdlZCI6ZmFsc2UsImlucHV0X2ZpbmdlcnByaW50IjoieGlhby1ieXRlY29kZS1mbnYxYTY0LWZmZWM3MGJlODg4NGMyODYiLCJvdXRwdXRfZmluZ2VycHJpbnQiOiJ4aWFvLWJ5dGVjb2RlLWZudjFhNjQtZmZlYzcwYmU4ODg0YzI4NiIsInZhbGlkYXRpb24iOiJwYXNzZWQifV19fX0="
+  },
+  {
+    "case": "toml-no-export-std-selective",
+    "request": {
+      "type": "run",
+      "request_id": "toml-no-export-std-selective",
+      "protocol_version": 1,
+      "core_version": 1,
+      "language_version": "0.1.0",
+      "runtime_version": "0.1.0",
+      "optimization": {
+        "level": 0,
+        "debug": false
+      },
+      "target": {
+        "triple": "x86_64-pc-windows-msvc",
+        "pointer_width": 64,
+        "endian": "little",
+        "object_format": "coff"
+      },
+      "source": {
+        "module": "main",
+        "text": "print(\"probe\")\nfrom std.toml import parse\nparse(\"x=1\")\n"
+      },
+      "options": {
+        "capabilities": 32,
+        "max_call_depth": 256,
+        "event_capacity": 4096
+      }
+    },
+    "responses": [
+      {
+        "type": "hello",
+        "request_id": "hello",
+        "accepted": true,
+        "protocol_version": 1,
+        "core_version": 1,
+        "versions": {
+          "protocol": 1,
+          "core": 1,
+          "language": "0.1.0",
+          "runtime_abi": 65557,
+          "frontend": 1,
+          "driver": 1,
+          "bytecode_format": 4,
+          "codegen": 29
+        },
+        "capabilities": [
+          "run",
+          "run_archive",
+          "run_xiaoc",
+          "arguments",
+          "verify",
+          "cache",
+          "test",
+          "build",
+          "build_archive",
+          "environment",
+          "package",
+          "repl_packages",
+          "cancel"
+        ],
+        "error": null
+      },
+      {
+        "type": "result",
+        "request_id": "toml-no-export-std-selective",
+        "operation": "run",
+        "exit_code": 1,
+        "exit_name": "source_rejected",
+        "diagnostics": [
+          {
+            "code": "X05-MODULE-005",
+            "message_id": "x05.module.missing_import_symbol",
+            "severity": "error",
+            "span": {
+              "start": 36,
+              "end": 41
+            },
+            "params": {
+              "symbol": {
+                "type": "text",
+                "value": "parse"
+              },
+              "target": {
+                "type": "text",
+                "value": "stdlib.toml"
+              }
+            },
+            "message": "标准库模块 stdlib.toml 未导出名称 parse"
+          }
+        ],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": null,
+        "artifact": null
+      }
+    ],
+    "exit": 0,
+    "stderr": "",
+    "stdout_base64": "AAAAAAAAAYl7InR5cGUiOiJoZWxsbyIsInJlcXVlc3RfaWQiOiJoZWxsbyIsImFjY2VwdGVkIjp0cnVlLCJwcm90b2NvbF92ZXJzaW9uIjoxLCJjb3JlX3ZlcnNpb24iOjEsInZlcnNpb25zIjp7InByb3RvY29sIjoxLCJjb3JlIjoxLCJsYW5ndWFnZSI6IjAuMS4wIiwicnVudGltZV9hYmkiOjY1NTU3LCJmcm9udGVuZCI6MSwiZHJpdmVyIjoxLCJieXRlY29kZV9mb3JtYXQiOjQsImNvZGVnZW4iOjI5fSwiY2FwYWJpbGl0aWVzIjpbInJ1biIsInJ1bl9hcmNoaXZlIiwicnVuX3hpYW9jIiwiYXJndW1lbnRzIiwidmVyaWZ5IiwiY2FjaGUiLCJ0ZXN0IiwiYnVpbGQiLCJidWlsZF9hcmNoaXZlIiwiZW52aXJvbm1lbnQiLCJwYWNrYWdlIiwicmVwbF9wYWNrYWdlcyIsImNhbmNlbCJdLCJlcnJvciI6bnVsbH0AAAAAAAAB7HsidHlwZSI6InJlc3VsdCIsInJlcXVlc3RfaWQiOiJ0b21sLW5vLWV4cG9ydC1zdGQtc2VsZWN0aXZlIiwib3BlcmF0aW9uIjoicnVuIiwiZXhpdF9jb2RlIjoxLCJleGl0X25hbWUiOiJzb3VyY2VfcmVqZWN0ZWQiLCJkaWFnbm9zdGljcyI6W3siY29kZSI6IlgwNS1NT0RVTEUtMDA1IiwibWVzc2FnZV9pZCI6IngwNS5tb2R1bGUubWlzc2luZ19pbXBvcnRfc3ltYm9sIiwic2V2ZXJpdHkiOiJlcnJvciIsInNwYW4iOnsic3RhcnQiOjM2LCJlbmQiOjQxfSwicGFyYW1zIjp7InN5bWJvbCI6eyJ0eXBlIjoidGV4dCIsInZhbHVlIjoicGFyc2UifSwidGFyZ2V0Ijp7InR5cGUiOiJ0ZXh0IiwidmFsdWUiOiJzdGRsaWIudG9tbCJ9fSwibWVzc2FnZSI6Iuagh+WHhuW6k+aooeWdlyBzdGRsaWIudG9tbCDmnKrlr7zlh7rlkI3np7AgcGFyc2UifV0sInJlcG9ydCI6bnVsbCwiZXZlbnRzIjpbXSwibWV0cmljcyI6bnVsbCwidmFsdWUiOm51bGwsImFydGlmYWN0IjpudWxsfQ=="
+  },
+  {
+    "case": "toml-no-export-std-qualified",
+    "request": {
+      "type": "run",
+      "request_id": "toml-no-export-std-qualified",
+      "protocol_version": 1,
+      "core_version": 1,
+      "language_version": "0.1.0",
+      "runtime_version": "0.1.0",
+      "optimization": {
+        "level": 0,
+        "debug": false
+      },
+      "target": {
+        "triple": "x86_64-pc-windows-msvc",
+        "pointer_width": 64,
+        "endian": "little",
+        "object_format": "coff"
+      },
+      "source": {
+        "module": "main",
+        "text": "print(\"probe\")\nimport std.toml as data\ndata.parse(\"x=1\")\n"
+      },
+      "options": {
+        "capabilities": 32,
+        "max_call_depth": 256,
+        "event_capacity": 4096
+      }
+    },
+    "responses": [
+      {
+        "type": "hello",
+        "request_id": "hello",
+        "accepted": true,
+        "protocol_version": 1,
+        "core_version": 1,
+        "versions": {
+          "protocol": 1,
+          "core": 1,
+          "language": "0.1.0",
+          "runtime_abi": 65557,
+          "frontend": 1,
+          "driver": 1,
+          "bytecode_format": 4,
+          "codegen": 29
+        },
+        "capabilities": [
+          "run",
+          "run_archive",
+          "run_xiaoc",
+          "arguments",
+          "verify",
+          "cache",
+          "test",
+          "build",
+          "build_archive",
+          "environment",
+          "package",
+          "repl_packages",
+          "cancel"
+        ],
+        "error": null
+      },
+      {
+        "type": "result",
+        "request_id": "toml-no-export-std-qualified",
+        "operation": "run",
+        "exit_code": 1,
+        "exit_name": "source_rejected",
+        "diagnostics": [
+          {
+            "code": "X05-MODULE-005",
+            "message_id": "x05.module.missing_import_symbol",
+            "severity": "error",
+            "span": {
+              "start": 44,
+              "end": 49
+            },
+            "params": {
+              "symbol": {
+                "type": "text",
+                "value": "parse"
+              },
+              "target": {
+                "type": "text",
+                "value": "stdlib.toml"
+              }
+            },
+            "message": "标准库模块 stdlib.toml 未导出名称 parse"
+          },
+          {
+            "code": "X06-LIFETIME-005",
+            "message_id": "x06.lifetime.dynamic_check",
+            "severity": "warning",
+            "span": {
+              "start": 39,
+              "end": 56
+            },
+            "params": {
+              "reason": {
+                "type": "text",
+                "value": "值的具体类型需要运行时检查"
+              },
+              "value": {
+                "type": "text",
+                "value": "expression"
+              }
+            },
+            "message": "值 expression 的生命周期需要运行时检查：值的具体类型需要运行时检查"
+          }
+        ],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": null,
+        "artifact": null
+      }
+    ],
+    "exit": 0,
+    "stderr": "",
+    "stdout_base64": "AAAAAAAAAYl7InR5cGUiOiJoZWxsbyIsInJlcXVlc3RfaWQiOiJoZWxsbyIsImFjY2VwdGVkIjp0cnVlLCJwcm90b2NvbF92ZXJzaW9uIjoxLCJjb3JlX3ZlcnNpb24iOjEsInZlcnNpb25zIjp7InByb3RvY29sIjoxLCJjb3JlIjoxLCJsYW5ndWFnZSI6IjAuMS4wIiwicnVudGltZV9hYmkiOjY1NTU3LCJmcm9udGVuZCI6MSwiZHJpdmVyIjoxLCJieXRlY29kZV9mb3JtYXQiOjQsImNvZGVnZW4iOjI5fSwiY2FwYWJpbGl0aWVzIjpbInJ1biIsInJ1bl9hcmNoaXZlIiwicnVuX3hpYW9jIiwiYXJndW1lbnRzIiwidmVyaWZ5IiwiY2FjaGUiLCJ0ZXN0IiwiYnVpbGQiLCJidWlsZF9hcmNoaXZlIiwiZW52aXJvbm1lbnQiLCJwYWNrYWdlIiwicmVwbF9wYWNrYWdlcyIsImNhbmNlbCJdLCJlcnJvciI6bnVsbH0AAAAAAAADUXsidHlwZSI6InJlc3VsdCIsInJlcXVlc3RfaWQiOiJ0b21sLW5vLWV4cG9ydC1zdGQtcXVhbGlmaWVkIiwib3BlcmF0aW9uIjoicnVuIiwiZXhpdF9jb2RlIjoxLCJleGl0X25hbWUiOiJzb3VyY2VfcmVqZWN0ZWQiLCJkaWFnbm9zdGljcyI6W3siY29kZSI6IlgwNS1NT0RVTEUtMDA1IiwibWVzc2FnZV9pZCI6IngwNS5tb2R1bGUubWlzc2luZ19pbXBvcnRfc3ltYm9sIiwic2V2ZXJpdHkiOiJlcnJvciIsInNwYW4iOnsic3RhcnQiOjQ0LCJlbmQiOjQ5fSwicGFyYW1zIjp7InN5bWJvbCI6eyJ0eXBlIjoidGV4dCIsInZhbHVlIjoicGFyc2UifSwidGFyZ2V0Ijp7InR5cGUiOiJ0ZXh0IiwidmFsdWUiOiJzdGRsaWIudG9tbCJ9fSwibWVzc2FnZSI6Iuagh+WHhuW6k+aooeWdlyBzdGRsaWIudG9tbCDmnKrlr7zlh7rlkI3np7AgcGFyc2UifSx7ImNvZGUiOiJYMDYtTElGRVRJTUUtMDA1IiwibWVzc2FnZV9pZCI6IngwNi5saWZldGltZS5keW5hbWljX2NoZWNrIiwic2V2ZXJpdHkiOiJ3YXJuaW5nIiwic3BhbiI6eyJzdGFydCI6MzksImVuZCI6NTZ9LCJwYXJhbXMiOnsicmVhc29uIjp7InR5cGUiOiJ0ZXh0IiwidmFsdWUiOiLlgLznmoTlhbfkvZPnsbvlnovpnIDopoHov5DooYzml7bmo4Dmn6UifSwidmFsdWUiOnsidHlwZSI6InRleHQiLCJ2YWx1ZSI6ImV4cHJlc3Npb24ifX0sIm1lc3NhZ2UiOiLlgLwgZXhwcmVzc2lvbiDnmoTnlJ/lkb3lkajmnJ/pnIDopoHov5DooYzml7bmo4Dmn6XvvJrlgLznmoTlhbfkvZPnsbvlnovpnIDopoHov5DooYzml7bmo4Dmn6UifV0sInJlcG9ydCI6bnVsbCwiZXZlbnRzIjpbXSwibWV0cmljcyI6bnVsbCwidmFsdWUiOm51bGwsImFydGlmYWN0IjpudWxsfQ=="
+  },
+  {
+    "case": "toml-no-export-stdlib-selective",
+    "request": {
+      "type": "run",
+      "request_id": "toml-no-export-stdlib-selective",
+      "protocol_version": 1,
+      "core_version": 1,
+      "language_version": "0.1.0",
+      "runtime_version": "0.1.0",
+      "optimization": {
+        "level": 0,
+        "debug": false
+      },
+      "target": {
+        "triple": "x86_64-pc-windows-msvc",
+        "pointer_width": 64,
+        "endian": "little",
+        "object_format": "coff"
+      },
+      "source": {
+        "module": "main",
+        "text": "print(\"probe\")\nfrom stdlib.toml import parse\nparse(\"x=1\")\n"
+      },
+      "options": {
+        "capabilities": 32,
+        "max_call_depth": 256,
+        "event_capacity": 4096
+      }
+    },
+    "responses": [
+      {
+        "type": "hello",
+        "request_id": "hello",
+        "accepted": true,
+        "protocol_version": 1,
+        "core_version": 1,
+        "versions": {
+          "protocol": 1,
+          "core": 1,
+          "language": "0.1.0",
+          "runtime_abi": 65557,
+          "frontend": 1,
+          "driver": 1,
+          "bytecode_format": 4,
+          "codegen": 29
+        },
+        "capabilities": [
+          "run",
+          "run_archive",
+          "run_xiaoc",
+          "arguments",
+          "verify",
+          "cache",
+          "test",
+          "build",
+          "build_archive",
+          "environment",
+          "package",
+          "repl_packages",
+          "cancel"
+        ],
+        "error": null
+      },
+      {
+        "type": "result",
+        "request_id": "toml-no-export-stdlib-selective",
+        "operation": "run",
+        "exit_code": 1,
+        "exit_name": "source_rejected",
+        "diagnostics": [
+          {
+            "code": "X05-MODULE-005",
+            "message_id": "x05.module.missing_import_symbol",
+            "severity": "error",
+            "span": {
+              "start": 39,
+              "end": 44
+            },
+            "params": {
+              "symbol": {
+                "type": "text",
+                "value": "parse"
+              },
+              "target": {
+                "type": "text",
+                "value": "stdlib.toml"
+              }
+            },
+            "message": "标准库模块 stdlib.toml 未导出名称 parse"
+          }
+        ],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": null,
+        "artifact": null
+      }
+    ],
+    "exit": 0,
+    "stderr": "",
+    "stdout_base64": "AAAAAAAAAYl7InR5cGUiOiJoZWxsbyIsInJlcXVlc3RfaWQiOiJoZWxsbyIsImFjY2VwdGVkIjp0cnVlLCJwcm90b2NvbF92ZXJzaW9uIjoxLCJjb3JlX3ZlcnNpb24iOjEsInZlcnNpb25zIjp7InByb3RvY29sIjoxLCJjb3JlIjoxLCJsYW5ndWFnZSI6IjAuMS4wIiwicnVudGltZV9hYmkiOjY1NTU3LCJmcm9udGVuZCI6MSwiZHJpdmVyIjoxLCJieXRlY29kZV9mb3JtYXQiOjQsImNvZGVnZW4iOjI5fSwiY2FwYWJpbGl0aWVzIjpbInJ1biIsInJ1bl9hcmNoaXZlIiwicnVuX3hpYW9jIiwiYXJndW1lbnRzIiwidmVyaWZ5IiwiY2FjaGUiLCJ0ZXN0IiwiYnVpbGQiLCJidWlsZF9hcmNoaXZlIiwiZW52aXJvbm1lbnQiLCJwYWNrYWdlIiwicmVwbF9wYWNrYWdlcyIsImNhbmNlbCJdLCJlcnJvciI6bnVsbH0AAAAAAAAB73sidHlwZSI6InJlc3VsdCIsInJlcXVlc3RfaWQiOiJ0b21sLW5vLWV4cG9ydC1zdGRsaWItc2VsZWN0aXZlIiwib3BlcmF0aW9uIjoicnVuIiwiZXhpdF9jb2RlIjoxLCJleGl0X25hbWUiOiJzb3VyY2VfcmVqZWN0ZWQiLCJkaWFnbm9zdGljcyI6W3siY29kZSI6IlgwNS1NT0RVTEUtMDA1IiwibWVzc2FnZV9pZCI6IngwNS5tb2R1bGUubWlzc2luZ19pbXBvcnRfc3ltYm9sIiwic2V2ZXJpdHkiOiJlcnJvciIsInNwYW4iOnsic3RhcnQiOjM5LCJlbmQiOjQ0fSwicGFyYW1zIjp7InN5bWJvbCI6eyJ0eXBlIjoidGV4dCIsInZhbHVlIjoicGFyc2UifSwidGFyZ2V0Ijp7InR5cGUiOiJ0ZXh0IiwidmFsdWUiOiJzdGRsaWIudG9tbCJ9fSwibWVzc2FnZSI6Iuagh+WHhuW6k+aooeWdlyBzdGRsaWIudG9tbCDmnKrlr7zlh7rlkI3np7AgcGFyc2UifV0sInJlcG9ydCI6bnVsbCwiZXZlbnRzIjpbXSwibWV0cmljcyI6bnVsbCwidmFsdWUiOm51bGwsImFydGlmYWN0IjpudWxsfQ=="
+  },
+  {
+    "case": "toml-no-export-stdlib-qualified",
+    "request": {
+      "type": "run",
+      "request_id": "toml-no-export-stdlib-qualified",
+      "protocol_version": 1,
+      "core_version": 1,
+      "language_version": "0.1.0",
+      "runtime_version": "0.1.0",
+      "optimization": {
+        "level": 0,
+        "debug": false
+      },
+      "target": {
+        "triple": "x86_64-pc-windows-msvc",
+        "pointer_width": 64,
+        "endian": "little",
+        "object_format": "coff"
+      },
+      "source": {
+        "module": "main",
+        "text": "print(\"probe\")\nimport stdlib.toml as data\ndata.parse(\"x=1\")\n"
+      },
+      "options": {
+        "capabilities": 32,
+        "max_call_depth": 256,
+        "event_capacity": 4096
+      }
+    },
+    "responses": [
+      {
+        "type": "hello",
+        "request_id": "hello",
+        "accepted": true,
+        "protocol_version": 1,
+        "core_version": 1,
+        "versions": {
+          "protocol": 1,
+          "core": 1,
+          "language": "0.1.0",
+          "runtime_abi": 65557,
+          "frontend": 1,
+          "driver": 1,
+          "bytecode_format": 4,
+          "codegen": 29
+        },
+        "capabilities": [
+          "run",
+          "run_archive",
+          "run_xiaoc",
+          "arguments",
+          "verify",
+          "cache",
+          "test",
+          "build",
+          "build_archive",
+          "environment",
+          "package",
+          "repl_packages",
+          "cancel"
+        ],
+        "error": null
+      },
+      {
+        "type": "result",
+        "request_id": "toml-no-export-stdlib-qualified",
+        "operation": "run",
+        "exit_code": 1,
+        "exit_name": "source_rejected",
+        "diagnostics": [
+          {
+            "code": "X05-MODULE-005",
+            "message_id": "x05.module.missing_import_symbol",
+            "severity": "error",
+            "span": {
+              "start": 47,
+              "end": 52
+            },
+            "params": {
+              "symbol": {
+                "type": "text",
+                "value": "parse"
+              },
+              "target": {
+                "type": "text",
+                "value": "stdlib.toml"
+              }
+            },
+            "message": "标准库模块 stdlib.toml 未导出名称 parse"
+          },
+          {
+            "code": "X06-LIFETIME-005",
+            "message_id": "x06.lifetime.dynamic_check",
+            "severity": "warning",
+            "span": {
+              "start": 42,
+              "end": 59
+            },
+            "params": {
+              "reason": {
+                "type": "text",
+                "value": "值的具体类型需要运行时检查"
+              },
+              "value": {
+                "type": "text",
+                "value": "expression"
+              }
+            },
+            "message": "值 expression 的生命周期需要运行时检查：值的具体类型需要运行时检查"
+          }
+        ],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": null,
+        "artifact": null
+      }
+    ],
+    "exit": 0,
+    "stderr": "",
+    "stdout_base64": "AAAAAAAAAYl7InR5cGUiOiJoZWxsbyIsInJlcXVlc3RfaWQiOiJoZWxsbyIsImFjY2VwdGVkIjp0cnVlLCJwcm90b2NvbF92ZXJzaW9uIjoxLCJjb3JlX3ZlcnNpb24iOjEsInZlcnNpb25zIjp7InByb3RvY29sIjoxLCJjb3JlIjoxLCJsYW5ndWFnZSI6IjAuMS4wIiwicnVudGltZV9hYmkiOjY1NTU3LCJmcm9udGVuZCI6MSwiZHJpdmVyIjoxLCJieXRlY29kZV9mb3JtYXQiOjQsImNvZGVnZW4iOjI5fSwiY2FwYWJpbGl0aWVzIjpbInJ1biIsInJ1bl9hcmNoaXZlIiwicnVuX3hpYW9jIiwiYXJndW1lbnRzIiwidmVyaWZ5IiwiY2FjaGUiLCJ0ZXN0IiwiYnVpbGQiLCJidWlsZF9hcmNoaXZlIiwiZW52aXJvbm1lbnQiLCJwYWNrYWdlIiwicmVwbF9wYWNrYWdlcyIsImNhbmNlbCJdLCJlcnJvciI6bnVsbH0AAAAAAAADVHsidHlwZSI6InJlc3VsdCIsInJlcXVlc3RfaWQiOiJ0b21sLW5vLWV4cG9ydC1zdGRsaWItcXVhbGlmaWVkIiwib3BlcmF0aW9uIjoicnVuIiwiZXhpdF9jb2RlIjoxLCJleGl0X25hbWUiOiJzb3VyY2VfcmVqZWN0ZWQiLCJkaWFnbm9zdGljcyI6W3siY29kZSI6IlgwNS1NT0RVTEUtMDA1IiwibWVzc2FnZV9pZCI6IngwNS5tb2R1bGUubWlzc2luZ19pbXBvcnRfc3ltYm9sIiwic2V2ZXJpdHkiOiJlcnJvciIsInNwYW4iOnsic3RhcnQiOjQ3LCJlbmQiOjUyfSwicGFyYW1zIjp7InN5bWJvbCI6eyJ0eXBlIjoidGV4dCIsInZhbHVlIjoicGFyc2UifSwidGFyZ2V0Ijp7InR5cGUiOiJ0ZXh0IiwidmFsdWUiOiJzdGRsaWIudG9tbCJ9fSwibWVzc2FnZSI6Iuagh+WHhuW6k+aooeWdlyBzdGRsaWIudG9tbCDmnKrlr7zlh7rlkI3np7AgcGFyc2UifSx7ImNvZGUiOiJYMDYtTElGRVRJTUUtMDA1IiwibWVzc2FnZV9pZCI6IngwNi5saWZldGltZS5keW5hbWljX2NoZWNrIiwic2V2ZXJpdHkiOiJ3YXJuaW5nIiwic3BhbiI6eyJzdGFydCI6NDIsImVuZCI6NTl9LCJwYXJhbXMiOnsicmVhc29uIjp7InR5cGUiOiJ0ZXh0IiwidmFsdWUiOiLlgLznmoTlhbfkvZPnsbvlnovpnIDopoHov5DooYzml7bmo4Dmn6UifSwidmFsdWUiOnsidHlwZSI6InRleHQiLCJ2YWx1ZSI6ImV4cHJlc3Npb24ifX0sIm1lc3NhZ2UiOiLlgLwgZXhwcmVzc2lvbiDnmoTnlJ/lkb3lkajmnJ/pnIDopoHov5DooYzml7bmo4Dmn6XvvJrlgLznmoTlhbfkvZPnsbvlnovpnIDopoHov5DooYzml7bmo4Dmn6UifV0sInJlcG9ydCI6bnVsbCwiZXZlbnRzIjpbXSwibWV0cmljcyI6bnVsbCwidmFsdWUiOm51bGwsImFydGlmYWN0IjpudWxsfQ=="
+  },
+  {
+    "case": "toml-no-module-std-selective",
+    "request": {
+      "type": "run",
+      "request_id": "toml-no-module-std-selective",
+      "protocol_version": 1,
+      "core_version": 1,
+      "language_version": "0.1.0",
+      "runtime_version": "0.1.0",
+      "optimization": {
+        "level": 0,
+        "debug": false
+      },
+      "target": {
+        "triple": "x86_64-pc-windows-msvc",
+        "pointer_width": 64,
+        "endian": "little",
+        "object_format": "coff"
+      },
+      "source": {
+        "module": "main",
+        "text": "print(\"probe\")\nfrom std.toml import parse\nparse(\"x=1\")\n"
+      },
+      "options": {
+        "capabilities": 32,
+        "max_call_depth": 256,
+        "event_capacity": 4096
+      }
+    },
+    "responses": [
+      {
+        "type": "hello",
+        "request_id": "hello",
+        "accepted": true,
+        "protocol_version": 1,
+        "core_version": 1,
+        "versions": {
+          "protocol": 1,
+          "core": 1,
+          "language": "0.1.0",
+          "runtime_abi": 65557,
+          "frontend": 1,
+          "driver": 1,
+          "bytecode_format": 4,
+          "codegen": 29
+        },
+        "capabilities": [
+          "run",
+          "run_archive",
+          "run_xiaoc",
+          "arguments",
+          "verify",
+          "cache",
+          "test",
+          "build",
+          "build_archive",
+          "environment",
+          "package",
+          "repl_packages",
+          "cancel"
+        ],
+        "error": null
+      },
+      {
+        "type": "result",
+        "request_id": "toml-no-module-std-selective",
+        "operation": "run",
+        "exit_code": 1,
+        "exit_name": "source_rejected",
+        "diagnostics": [
+          {
+            "code": "X05-MODULE-004",
+            "message_id": "x05.module.missing_import_target",
+            "severity": "error",
+            "span": {
+              "start": 20,
+              "end": 28
+            },
+            "params": {
+              "target": {
+                "type": "text",
+                "value": "stdlib.toml"
+              }
+            },
+            "message": "导入目标不存在: stdlib.toml"
+          }
+        ],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": null,
+        "artifact": null
+      }
+    ],
+    "exit": 0,
+    "stderr": "",
+    "stdout_base64": "AAAAAAAAAYl7InR5cGUiOiJoZWxsbyIsInJlcXVlc3RfaWQiOiJoZWxsbyIsImFjY2VwdGVkIjp0cnVlLCJwcm90b2NvbF92ZXJzaW9uIjoxLCJjb3JlX3ZlcnNpb24iOjEsInZlcnNpb25zIjp7InByb3RvY29sIjoxLCJjb3JlIjoxLCJsYW5ndWFnZSI6IjAuMS4wIiwicnVudGltZV9hYmkiOjY1NTU3LCJmcm9udGVuZCI6MSwiZHJpdmVyIjoxLCJieXRlY29kZV9mb3JtYXQiOjQsImNvZGVnZW4iOjI5fSwiY2FwYWJpbGl0aWVzIjpbInJ1biIsInJ1bl9hcmNoaXZlIiwicnVuX3hpYW9jIiwiYXJndW1lbnRzIiwidmVyaWZ5IiwiY2FjaGUiLCJ0ZXN0IiwiYnVpbGQiLCJidWlsZF9hcmNoaXZlIiwiZW52aXJvbm1lbnQiLCJwYWNrYWdlIiwicmVwbF9wYWNrYWdlcyIsImNhbmNlbCJdLCJlcnJvciI6bnVsbH0AAAAAAAABtHsidHlwZSI6InJlc3VsdCIsInJlcXVlc3RfaWQiOiJ0b21sLW5vLW1vZHVsZS1zdGQtc2VsZWN0aXZlIiwib3BlcmF0aW9uIjoicnVuIiwiZXhpdF9jb2RlIjoxLCJleGl0X25hbWUiOiJzb3VyY2VfcmVqZWN0ZWQiLCJkaWFnbm9zdGljcyI6W3siY29kZSI6IlgwNS1NT0RVTEUtMDA0IiwibWVzc2FnZV9pZCI6IngwNS5tb2R1bGUubWlzc2luZ19pbXBvcnRfdGFyZ2V0Iiwic2V2ZXJpdHkiOiJlcnJvciIsInNwYW4iOnsic3RhcnQiOjIwLCJlbmQiOjI4fSwicGFyYW1zIjp7InRhcmdldCI6eyJ0eXBlIjoidGV4dCIsInZhbHVlIjoic3RkbGliLnRvbWwifX0sIm1lc3NhZ2UiOiLlr7zlhaXnm67moIfkuI3lrZjlnKg6IHN0ZGxpYi50b21sIn1dLCJyZXBvcnQiOm51bGwsImV2ZW50cyI6W10sIm1ldHJpY3MiOm51bGwsInZhbHVlIjpudWxsLCJhcnRpZmFjdCI6bnVsbH0="
+  },
+  {
+    "case": "toml-no-module-std-qualified",
+    "request": {
+      "type": "run",
+      "request_id": "toml-no-module-std-qualified",
+      "protocol_version": 1,
+      "core_version": 1,
+      "language_version": "0.1.0",
+      "runtime_version": "0.1.0",
+      "optimization": {
+        "level": 0,
+        "debug": false
+      },
+      "target": {
+        "triple": "x86_64-pc-windows-msvc",
+        "pointer_width": 64,
+        "endian": "little",
+        "object_format": "coff"
+      },
+      "source": {
+        "module": "main",
+        "text": "print(\"probe\")\nimport std.toml as data\ndata.parse(\"x=1\")\n"
+      },
+      "options": {
+        "capabilities": 32,
+        "max_call_depth": 256,
+        "event_capacity": 4096
+      }
+    },
+    "responses": [
+      {
+        "type": "hello",
+        "request_id": "hello",
+        "accepted": true,
+        "protocol_version": 1,
+        "core_version": 1,
+        "versions": {
+          "protocol": 1,
+          "core": 1,
+          "language": "0.1.0",
+          "runtime_abi": 65557,
+          "frontend": 1,
+          "driver": 1,
+          "bytecode_format": 4,
+          "codegen": 29
+        },
+        "capabilities": [
+          "run",
+          "run_archive",
+          "run_xiaoc",
+          "arguments",
+          "verify",
+          "cache",
+          "test",
+          "build",
+          "build_archive",
+          "environment",
+          "package",
+          "repl_packages",
+          "cancel"
+        ],
+        "error": null
+      },
+      {
+        "type": "result",
+        "request_id": "toml-no-module-std-qualified",
+        "operation": "run",
+        "exit_code": 1,
+        "exit_name": "source_rejected",
+        "diagnostics": [
+          {
+            "code": "X05-MODULE-004",
+            "message_id": "x05.module.missing_import_target",
+            "severity": "error",
+            "span": {
+              "start": 22,
+              "end": 30
+            },
+            "params": {
+              "target": {
+                "type": "text",
+                "value": "stdlib.toml"
+              }
+            },
+            "message": "导入目标不存在: stdlib.toml"
+          }
+        ],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": null,
+        "artifact": null
+      }
+    ],
+    "exit": 0,
+    "stderr": "",
+    "stdout_base64": "AAAAAAAAAYl7InR5cGUiOiJoZWxsbyIsInJlcXVlc3RfaWQiOiJoZWxsbyIsImFjY2VwdGVkIjp0cnVlLCJwcm90b2NvbF92ZXJzaW9uIjoxLCJjb3JlX3ZlcnNpb24iOjEsInZlcnNpb25zIjp7InByb3RvY29sIjoxLCJjb3JlIjoxLCJsYW5ndWFnZSI6IjAuMS4wIiwicnVudGltZV9hYmkiOjY1NTU3LCJmcm9udGVuZCI6MSwiZHJpdmVyIjoxLCJieXRlY29kZV9mb3JtYXQiOjQsImNvZGVnZW4iOjI5fSwiY2FwYWJpbGl0aWVzIjpbInJ1biIsInJ1bl9hcmNoaXZlIiwicnVuX3hpYW9jIiwiYXJndW1lbnRzIiwidmVyaWZ5IiwiY2FjaGUiLCJ0ZXN0IiwiYnVpbGQiLCJidWlsZF9hcmNoaXZlIiwiZW52aXJvbm1lbnQiLCJwYWNrYWdlIiwicmVwbF9wYWNrYWdlcyIsImNhbmNlbCJdLCJlcnJvciI6bnVsbH0AAAAAAAABtHsidHlwZSI6InJlc3VsdCIsInJlcXVlc3RfaWQiOiJ0b21sLW5vLW1vZHVsZS1zdGQtcXVhbGlmaWVkIiwib3BlcmF0aW9uIjoicnVuIiwiZXhpdF9jb2RlIjoxLCJleGl0X25hbWUiOiJzb3VyY2VfcmVqZWN0ZWQiLCJkaWFnbm9zdGljcyI6W3siY29kZSI6IlgwNS1NT0RVTEUtMDA0IiwibWVzc2FnZV9pZCI6IngwNS5tb2R1bGUubWlzc2luZ19pbXBvcnRfdGFyZ2V0Iiwic2V2ZXJpdHkiOiJlcnJvciIsInNwYW4iOnsic3RhcnQiOjIyLCJlbmQiOjMwfSwicGFyYW1zIjp7InRhcmdldCI6eyJ0eXBlIjoidGV4dCIsInZhbHVlIjoic3RkbGliLnRvbWwifX0sIm1lc3NhZ2UiOiLlr7zlhaXnm67moIfkuI3lrZjlnKg6IHN0ZGxpYi50b21sIn1dLCJyZXBvcnQiOm51bGwsImV2ZW50cyI6W10sIm1ldHJpY3MiOm51bGwsInZhbHVlIjpudWxsLCJhcnRpZmFjdCI6bnVsbH0="
+  },
+  {
+    "case": "toml-no-module-stdlib-selective",
+    "request": {
+      "type": "run",
+      "request_id": "toml-no-module-stdlib-selective",
+      "protocol_version": 1,
+      "core_version": 1,
+      "language_version": "0.1.0",
+      "runtime_version": "0.1.0",
+      "optimization": {
+        "level": 0,
+        "debug": false
+      },
+      "target": {
+        "triple": "x86_64-pc-windows-msvc",
+        "pointer_width": 64,
+        "endian": "little",
+        "object_format": "coff"
+      },
+      "source": {
+        "module": "main",
+        "text": "print(\"probe\")\nfrom stdlib.toml import parse\nparse(\"x=1\")\n"
+      },
+      "options": {
+        "capabilities": 32,
+        "max_call_depth": 256,
+        "event_capacity": 4096
+      }
+    },
+    "responses": [
+      {
+        "type": "hello",
+        "request_id": "hello",
+        "accepted": true,
+        "protocol_version": 1,
+        "core_version": 1,
+        "versions": {
+          "protocol": 1,
+          "core": 1,
+          "language": "0.1.0",
+          "runtime_abi": 65557,
+          "frontend": 1,
+          "driver": 1,
+          "bytecode_format": 4,
+          "codegen": 29
+        },
+        "capabilities": [
+          "run",
+          "run_archive",
+          "run_xiaoc",
+          "arguments",
+          "verify",
+          "cache",
+          "test",
+          "build",
+          "build_archive",
+          "environment",
+          "package",
+          "repl_packages",
+          "cancel"
+        ],
+        "error": null
+      },
+      {
+        "type": "result",
+        "request_id": "toml-no-module-stdlib-selective",
+        "operation": "run",
+        "exit_code": 1,
+        "exit_name": "source_rejected",
+        "diagnostics": [
+          {
+            "code": "X05-MODULE-004",
+            "message_id": "x05.module.missing_import_target",
+            "severity": "error",
+            "span": {
+              "start": 20,
+              "end": 31
+            },
+            "params": {
+              "target": {
+                "type": "text",
+                "value": "stdlib.toml"
+              }
+            },
+            "message": "导入目标不存在: stdlib.toml"
+          }
+        ],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": null,
+        "artifact": null
+      }
+    ],
+    "exit": 0,
+    "stderr": "",
+    "stdout_base64": "AAAAAAAAAYl7InR5cGUiOiJoZWxsbyIsInJlcXVlc3RfaWQiOiJoZWxsbyIsImFjY2VwdGVkIjp0cnVlLCJwcm90b2NvbF92ZXJzaW9uIjoxLCJjb3JlX3ZlcnNpb24iOjEsInZlcnNpb25zIjp7InByb3RvY29sIjoxLCJjb3JlIjoxLCJsYW5ndWFnZSI6IjAuMS4wIiwicnVudGltZV9hYmkiOjY1NTU3LCJmcm9udGVuZCI6MSwiZHJpdmVyIjoxLCJieXRlY29kZV9mb3JtYXQiOjQsImNvZGVnZW4iOjI5fSwiY2FwYWJpbGl0aWVzIjpbInJ1biIsInJ1bl9hcmNoaXZlIiwicnVuX3hpYW9jIiwiYXJndW1lbnRzIiwidmVyaWZ5IiwiY2FjaGUiLCJ0ZXN0IiwiYnVpbGQiLCJidWlsZF9hcmNoaXZlIiwiZW52aXJvbm1lbnQiLCJwYWNrYWdlIiwicmVwbF9wYWNrYWdlcyIsImNhbmNlbCJdLCJlcnJvciI6bnVsbH0AAAAAAAABt3sidHlwZSI6InJlc3VsdCIsInJlcXVlc3RfaWQiOiJ0b21sLW5vLW1vZHVsZS1zdGRsaWItc2VsZWN0aXZlIiwib3BlcmF0aW9uIjoicnVuIiwiZXhpdF9jb2RlIjoxLCJleGl0X25hbWUiOiJzb3VyY2VfcmVqZWN0ZWQiLCJkaWFnbm9zdGljcyI6W3siY29kZSI6IlgwNS1NT0RVTEUtMDA0IiwibWVzc2FnZV9pZCI6IngwNS5tb2R1bGUubWlzc2luZ19pbXBvcnRfdGFyZ2V0Iiwic2V2ZXJpdHkiOiJlcnJvciIsInNwYW4iOnsic3RhcnQiOjIwLCJlbmQiOjMxfSwicGFyYW1zIjp7InRhcmdldCI6eyJ0eXBlIjoidGV4dCIsInZhbHVlIjoic3RkbGliLnRvbWwifX0sIm1lc3NhZ2UiOiLlr7zlhaXnm67moIfkuI3lrZjlnKg6IHN0ZGxpYi50b21sIn1dLCJyZXBvcnQiOm51bGwsImV2ZW50cyI6W10sIm1ldHJpY3MiOm51bGwsInZhbHVlIjpudWxsLCJhcnRpZmFjdCI6bnVsbH0="
+  },
+  {
+    "case": "toml-no-module-stdlib-qualified",
+    "request": {
+      "type": "run",
+      "request_id": "toml-no-module-stdlib-qualified",
+      "protocol_version": 1,
+      "core_version": 1,
+      "language_version": "0.1.0",
+      "runtime_version": "0.1.0",
+      "optimization": {
+        "level": 0,
+        "debug": false
+      },
+      "target": {
+        "triple": "x86_64-pc-windows-msvc",
+        "pointer_width": 64,
+        "endian": "little",
+        "object_format": "coff"
+      },
+      "source": {
+        "module": "main",
+        "text": "print(\"probe\")\nimport stdlib.toml as data\ndata.parse(\"x=1\")\n"
+      },
+      "options": {
+        "capabilities": 32,
+        "max_call_depth": 256,
+        "event_capacity": 4096
+      }
+    },
+    "responses": [
+      {
+        "type": "hello",
+        "request_id": "hello",
+        "accepted": true,
+        "protocol_version": 1,
+        "core_version": 1,
+        "versions": {
+          "protocol": 1,
+          "core": 1,
+          "language": "0.1.0",
+          "runtime_abi": 65557,
+          "frontend": 1,
+          "driver": 1,
+          "bytecode_format": 4,
+          "codegen": 29
+        },
+        "capabilities": [
+          "run",
+          "run_archive",
+          "run_xiaoc",
+          "arguments",
+          "verify",
+          "cache",
+          "test",
+          "build",
+          "build_archive",
+          "environment",
+          "package",
+          "repl_packages",
+          "cancel"
+        ],
+        "error": null
+      },
+      {
+        "type": "result",
+        "request_id": "toml-no-module-stdlib-qualified",
+        "operation": "run",
+        "exit_code": 1,
+        "exit_name": "source_rejected",
+        "diagnostics": [
+          {
+            "code": "X05-MODULE-004",
+            "message_id": "x05.module.missing_import_target",
+            "severity": "error",
+            "span": {
+              "start": 22,
+              "end": 33
+            },
+            "params": {
+              "target": {
+                "type": "text",
+                "value": "stdlib.toml"
+              }
+            },
+            "message": "导入目标不存在: stdlib.toml"
+          }
+        ],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": null,
+        "artifact": null
+      }
+    ],
+    "exit": 0,
+    "stderr": "",
+    "stdout_base64": "AAAAAAAAAYl7InR5cGUiOiJoZWxsbyIsInJlcXVlc3RfaWQiOiJoZWxsbyIsImFjY2VwdGVkIjp0cnVlLCJwcm90b2NvbF92ZXJzaW9uIjoxLCJjb3JlX3ZlcnNpb24iOjEsInZlcnNpb25zIjp7InByb3RvY29sIjoxLCJjb3JlIjoxLCJsYW5ndWFnZSI6IjAuMS4wIiwicnVudGltZV9hYmkiOjY1NTU3LCJmcm9udGVuZCI6MSwiZHJpdmVyIjoxLCJieXRlY29kZV9mb3JtYXQiOjQsImNvZGVnZW4iOjI5fSwiY2FwYWJpbGl0aWVzIjpbInJ1biIsInJ1bl9hcmNoaXZlIiwicnVuX3hpYW9jIiwiYXJndW1lbnRzIiwidmVyaWZ5IiwiY2FjaGUiLCJ0ZXN0IiwiYnVpbGQiLCJidWlsZF9hcmNoaXZlIiwiZW52aXJvbm1lbnQiLCJwYWNrYWdlIiwicmVwbF9wYWNrYWdlcyIsImNhbmNlbCJdLCJlcnJvciI6bnVsbH0AAAAAAAABt3sidHlwZSI6InJlc3VsdCIsInJlcXVlc3RfaWQiOiJ0b21sLW5vLW1vZHVsZS1zdGRsaWItcXVhbGlmaWVkIiwib3BlcmF0aW9uIjoicnVuIiwiZXhpdF9jb2RlIjoxLCJleGl0X25hbWUiOiJzb3VyY2VfcmVqZWN0ZWQiLCJkaWFnbm9zdGljcyI6W3siY29kZSI6IlgwNS1NT0RVTEUtMDA0IiwibWVzc2FnZV9pZCI6IngwNS5tb2R1bGUubWlzc2luZ19pbXBvcnRfdGFyZ2V0Iiwic2V2ZXJpdHkiOiJlcnJvciIsInNwYW4iOnsic3RhcnQiOjIyLCJlbmQiOjMzfSwicGFyYW1zIjp7InRhcmdldCI6eyJ0eXBlIjoidGV4dCIsInZhbHVlIjoic3RkbGliLnRvbWwifX0sIm1lc3NhZ2UiOiLlr7zlhaXnm67moIfkuI3lrZjlnKg6IHN0ZGxpYi50b21sIn1dLCJyZXBvcnQiOm51bGwsImV2ZW50cyI6W10sIm1ldHJpY3MiOm51bGwsInZhbHVlIjpudWxsLCJhcnRpZmFjdCI6bnVsbH0="
+  }
+]

@@ -1,0 +1,46 @@
+$ cargo +1.96.0 vendor --locked --versioned-dirs vendor
+[stdout]
+[source.crates-io]
+replace-with = "vendored-sources"
+
+[source.vendored-sources]
+directory = "vendor"
+[stderr]
+ Downloading crates ...
+  Downloaded equivalent v1.0.3
+  Downloaded proc-macro2 v1.0.107
+  Downloaded itoa v1.0.18
+  Downloaded toml_datetime v0.6.11
+  Downloaded quote v1.0.47
+  Downloaded zmij v1.0.23
+  Downloaded serde_derive v1.0.229
+  Downloaded serde_core v1.0.229
+  Downloaded unicode-ident v1.0.24
+  Downloaded toml_edit v0.22.27
+  Downloaded serde v1.0.229
+  Downloaded memchr v2.8.3
+  Downloaded indexmap v2.14.2
+  Downloaded hashbrown v0.17.2
+  Downloaded winnow v0.7.15
+  Downloaded serde_json v1.0.151
+  Downloaded syn v3.0.5
+   Vendoring equivalent v1.0.3 (C:\Users\xiaoc\AppData\Local\Temp\xiao-b4-0-lock-27a2a953-0eed-438d-97d7-9c2a586c535a\cargo-cache\registry\src\index.crates.io-1949cf8c6b5b557f\equivalent-1.0.3) to vendor\equivalent-1.0.3
+   Vendoring hashbrown v0.17.2 (C:\Users\xiaoc\AppData\Local\Temp\xiao-b4-0-lock-27a2a953-0eed-438d-97d7-9c2a586c535a\cargo-cache\registry\src\index.crates.io-1949cf8c6b5b557f\hashbrown-0.17.2) to vendor\hashbrown-0.17.2
+   Vendoring indexmap v2.14.2 (C:\Users\xiaoc\AppData\Local\Temp\xiao-b4-0-lock-27a2a953-0eed-438d-97d7-9c2a586c535a\cargo-cache\registry\src\index.crates.io-1949cf8c6b5b557f\indexmap-2.14.2) to vendor\indexmap-2.14.2
+   Vendoring itoa v1.0.18 (C:\Users\xiaoc\AppData\Local\Temp\xiao-b4-0-lock-27a2a953-0eed-438d-97d7-9c2a586c535a\cargo-cache\registry\src\index.crates.io-1949cf8c6b5b557f\itoa-1.0.18) to vendor\itoa-1.0.18
+   Vendoring memchr v2.8.3 (C:\Users\xiaoc\AppData\Local\Temp\xiao-b4-0-lock-27a2a953-0eed-438d-97d7-9c2a586c535a\cargo-cache\registry\src\index.crates.io-1949cf8c6b5b557f\memchr-2.8.3) to vendor\memchr-2.8.3
+   Vendoring proc-macro2 v1.0.107 (C:\Users\xiaoc\AppData\Local\Temp\xiao-b4-0-lock-27a2a953-0eed-438d-97d7-9c2a586c535a\cargo-cache\registry\src\index.crates.io-1949cf8c6b5b557f\proc-macro2-1.0.107) to vendor\proc-macro2-1.0.107
+   Vendoring quote v1.0.47 (C:\Users\xiaoc\AppData\Local\Temp\xiao-b4-0-lock-27a2a953-0eed-438d-97d7-9c2a586c535a\cargo-cache\registry\src\index.crates.io-1949cf8c6b5b557f\quote-1.0.47) to vendor\quote-1.0.47
+   Vendoring serde v1.0.229 (C:\Users\xiaoc\AppData\Local\Temp\xiao-b4-0-lock-27a2a953-0eed-438d-97d7-9c2a586c535a\cargo-cache\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.229) to vendor\serde-1.0.229
+   Vendoring serde_core v1.0.229 (C:\Users\xiaoc\AppData\Local\Temp\xiao-b4-0-lock-27a2a953-0eed-438d-97d7-9c2a586c535a\cargo-cache\registry\src\index.crates.io-1949cf8c6b5b557f\serde_core-1.0.229) to vendor\serde_core-1.0.229
+   Vendoring serde_derive v1.0.229 (C:\Users\xiaoc\AppData\Local\Temp\xiao-b4-0-lock-27a2a953-0eed-438d-97d7-9c2a586c535a\cargo-cache\registry\src\index.crates.io-1949cf8c6b5b557f\serde_derive-1.0.229) to vendor\serde_derive-1.0.229
+   Vendoring serde_json v1.0.151 (C:\Users\xiaoc\AppData\Local\Temp\xiao-b4-0-lock-27a2a953-0eed-438d-97d7-9c2a586c535a\cargo-cache\registry\src\index.crates.io-1949cf8c6b5b557f\serde_json-1.0.151) to vendor\serde_json-1.0.151
+   Vendoring syn v3.0.5 (C:\Users\xiaoc\AppData\Local\Temp\xiao-b4-0-lock-27a2a953-0eed-438d-97d7-9c2a586c535a\cargo-cache\registry\src\index.crates.io-1949cf8c6b5b557f\syn-3.0.5) to vendor\syn-3.0.5
+   Vendoring toml_datetime v0.6.11 (C:\Users\xiaoc\AppData\Local\Temp\xiao-b4-0-lock-27a2a953-0eed-438d-97d7-9c2a586c535a\cargo-cache\registry\src\index.crates.io-1949cf8c6b5b557f\toml_datetime-0.6.11) to vendor\toml_datetime-0.6.11
+   Vendoring toml_edit v0.22.27 (C:\Users\xiaoc\AppData\Local\Temp\xiao-b4-0-lock-27a2a953-0eed-438d-97d7-9c2a586c535a\cargo-cache\registry\src\index.crates.io-1949cf8c6b5b557f\toml_edit-0.22.27) to vendor\toml_edit-0.22.27
+   Vendoring unicode-ident v1.0.24 (C:\Users\xiaoc\AppData\Local\Temp\xiao-b4-0-lock-27a2a953-0eed-438d-97d7-9c2a586c535a\cargo-cache\registry\src\index.crates.io-1949cf8c6b5b557f\unicode-ident-1.0.24) to vendor\unicode-ident-1.0.24
+   Vendoring winnow v0.7.15 (C:\Users\xiaoc\AppData\Local\Temp\xiao-b4-0-lock-27a2a953-0eed-438d-97d7-9c2a586c535a\cargo-cache\registry\src\index.crates.io-1949cf8c6b5b557f\winnow-0.7.15) to vendor\winnow-0.7.15
+   Vendoring zmij v1.0.23 (C:\Users\xiaoc\AppData\Local\Temp\xiao-b4-0-lock-27a2a953-0eed-438d-97d7-9c2a586c535a\cargo-cache\registry\src\index.crates.io-1949cf8c6b5b557f\zmij-1.0.23) to vendor\zmij-1.0.23
+To use vendored sources, add this to your .cargo/config.toml for this project:
+
+[exit 0]

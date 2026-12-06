@@ -9,7 +9,11 @@ use std::path::{Path, PathBuf};
 use std::process::Command;
 use std::sync::atomic::{AtomicU64, Ordering};
 
-use xiao_codegen_llvm::{CodegenError, TargetDescription, Toolchain};
+#[path = "support/b1_release.rs"]
+/// 普通for/selector前置的同源完整清理向量。
+mod b1_release;
+
+use xiao_codegen_llvm::{CodegenError, CodegenOptions, TargetDescription, Toolchain};
 use xiao_driver::{
     ArchiveBuildRequest, CancellationToken, DriverOutcome, DriverRequest, FrontendArtifact,
     FrontendCompiler, FrontendNativeDriver, FrontendRequest, FrontendVmDriver, NativeBuildRequest,
@@ -46,6 +50,57 @@ const STD_ALIAS_CASES: &[(&str, &str, &str)] = &[
         "2\n",
     ),
 ];
+
+/// 固定参数命名调用：实参按源码顺序求值，随后按形参名绑定，失败也保留已有清理。
+const NAMED_FIXED_SOURCE: &str = r#"def mark([int] events, int value) -> int
+    array_push(events, value)
+    return value
+def subtract(int left, int right) -> int
+    return left - right
+def echo(str text, int count) -> str
+    return text + str(count)
+def divide(int divisor) -> int
+    return 1 // divisor
+events = []
+print(subtract(right = mark(events, 2), left = mark(events, 7)))
+for value in events
+    print(value)
+print(subtract(9, right = 4))
+print(subtract(left = 9, right = 4))
+print(echo(count = 3, text = "雪"))
+try
+    print(echo(text = "pre" + "pared", count = divide(0)))
+catch failure as ArithmeticError
+    print(error_code(failure))
+"#;
+
+/// 预期值独立固定，顺序标签 2/7 证明没有为了按形参排序而重排求值。
+const NAMED_FIXED_STDOUT: &str = "5\n2\n7\n5\n5\n雪3\nX06-RUNTIME-013\n";
+
+/// 不可变字符串索引缓存必须保留码点下标、负下标和逐字符迭代语义。
+const STRING_INDEX_SOURCE: &str = r#"text = "A\0雪😀é﻿"
+print(int(text[0]))
+print(int(text[1]))
+print(int(text[2]))
+print(int(text[-4]))
+print(int(text[-1]))
+for character in text
+    print(int(character))
+"#;
+
+/// 独立码点表含 NUL、组合字符、BOM；越界样例另在 B1 精确语义目标中执行。
+const STRING_INDEX_STDOUT: &str =
+    "65\n0\n38634\n128512\n65279\n65\n0\n38634\n128512\n101\n769\n65279\n";
+
+#[test]
+/// 普通 for/selector 清理向量默认执行，避免原生工具链缺失时连语义黄金也未验。
+fn b1_release_edges_have_vm_golden_outputs() {
+    for case in b1_release::cases() {
+        let outcome = run_vm(&case.id, &case.source);
+        assert!(outcome.is_success(), "{}: {outcome:?}", case.id);
+        assert_eq!(output(&outcome), case.stdout, "{}", case.id);
+    }
+}
 
 /// 为单个模块调用用例建立隔离项目，并在用例结束后安全清理。
 struct TestProject(PathBuf);
@@ -344,6 +399,89 @@ fn std_alias_native_lowering_matches_the_canonical_capability_boundary() {
             assert!(alias.contains("没有动态值槽"), "{label}: {alias}");
         }
     }
+}
+
+#[test]
+/// 固定命名调用经生产 VM 和三目标 LLVM 降低；非法调用仍由前端按既有身份拒绝。
+fn fixed_named_calls_preserve_argument_evaluation_and_binding() {
+    let outcome = run_vm("named-fixed", NAMED_FIXED_SOURCE);
+    assert!(outcome.is_success(), "{outcome:?}");
+    assert_eq!(output(&outcome), NAMED_FIXED_STDOUT);
+    let artifact = FrontendCompiler::new()
+        .compile(&FrontendRequest::from_text(NAMED_FIXED_SOURCE))
+        .unwrap();
+    for target in [
+        TargetDescription::windows_x86_64(),
+        TargetDescription::linux_x86_64(),
+        TargetDescription::macos_aarch64(),
+    ] {
+        xiao_codegen_llvm::NativeBuild::new()
+            .lower(
+                &artifact.ir,
+                &xiao_codegen_llvm::CodegenOptions::for_target(target),
+            )
+            .unwrap();
+    }
+    for call in [
+        "subtract(left = 1, left = 2)",
+        "subtract(missing = 1, right = 2)",
+        "subtract(left = \"x\", right = 2)",
+        "subtract(left = 1)",
+    ] {
+        let error = FrontendCompiler::new()
+            .compile(&FrontendRequest::from_text(format!(
+                "def subtract(int left, int right) -> int\n    return left - right\n{call}\n"
+            )))
+            .unwrap_err();
+        assert!(
+            error
+                .diagnostics()
+                .iter()
+                .any(|diagnostic| diagnostic.code() == "X04-TYPE-002"),
+            "{call}: {error:?}"
+        );
+    }
+}
+
+#[test]
+/// 公共 std 别名与规范路径必须具有相同的完整签名，不能以动态调用接受非法参数。
+fn std_aliases_preserve_imported_function_contracts() {
+    for namespace in ["std", "stdlib"] {
+        for source in [
+            format!("from {namespace}.text import length\nlength(1)\n"),
+            format!("from {namespace}.text import length as measure\nmeasure()\n"),
+            format!("from {namespace}.text import length as measure\nmeasure(missing = \"x\")\n"),
+            format!("import {namespace}.text as text\ntext.length(1)\n"),
+            format!(
+                "def measure() -> int\n    from {namespace}.text import length\n    return length(1)\nmeasure()\n"
+            ),
+        ] {
+            let error = FrontendCompiler::new().compile(&FrontendRequest::from_text(&source));
+            let Err(error) = error else {
+                panic!("非法调用未拒绝：{source}");
+            };
+            assert!(
+                error
+                    .diagnostics()
+                    .iter()
+                    .any(|item| item.code() == "X04-TYPE-002"),
+                "{source}: {error:?}"
+            );
+        }
+        let source =
+            format!("from {namespace}.text import length\nprint(length(text = \"雪😀\"))\n");
+        let outcome = run_vm("typed-std-alias", &source);
+        assert!(outcome.is_success(), "{outcome:?}");
+        assert_eq!(output(&outcome), "2\n");
+    }
+}
+
+#[test]
+/// Unicode 索引由生产 VM 执行；完整原生语义样例复用 B1 精确入口。
+fn string_indices_preserve_unicode_iteration_and_negative_bounds() {
+    let outcome = run_vm("string-index", STRING_INDEX_SOURCE);
+    assert!(outcome.is_success(), "{outcome:?}");
+    assert_eq!(output(&outcome), STRING_INDEX_STDOUT);
 }
 
 /// 新接口同时验证真实加载、未导入拒绝及导入签名的参数错误身份。
@@ -686,6 +824,11 @@ fn first_modules_match_native_results() {
     fs::create_dir_all(&root).expect("创建首批模块原生测试目录");
     let cases = [
         (
+            "named-fixed-functions-alias",
+            NAMED_FIXED_SOURCE,
+            NAMED_FIXED_STDOUT,
+        ),
+        (
             "path",
             "from stdlib.path import join\nprint(join(\"lib\", \"core\"))\n",
             "lib/core\n",
@@ -808,7 +951,88 @@ fn first_modules_match_native_results() {
             "{module} VM/原生 Runtime 最终对象销毁数不一致"
         );
     }
+    assert_b1_release_edges(&root, &target, &toolchain);
     let _ = fs::remove_dir_all(root);
+}
+
+/// 既有原生差分入口附带执行 O0/O3 同源清理向量，逐对象比较销毁顺序。
+fn assert_b1_release_edges(root: &Path, target: &TargetDescription, toolchain: &Toolchain) {
+    for case in b1_release::cases() {
+        let request = FrontendRequest::from_text(&case.source);
+        let artifact = FrontendCompiler::new().compile(&request).unwrap();
+        let trace = start_release_trace();
+        let vm =
+            FrontendVmDriver::new().run_artifact(&artifact, &DriverRequest::new(request.clone()));
+        let events = take_release_events();
+        drop(trace);
+        assert!(vm.is_success(), "{}: {vm:?}", case.id);
+        assert_eq!(output(&vm), case.stdout, "{}", case.id);
+        let vm_order: Vec<_> = events
+            .iter()
+            .filter(|event| event.action.as_str() == "destroy")
+            .map(|event| event.object_id)
+            .collect();
+        for level in [0, 3] {
+            let executable = root.join(format!(
+                "b1-{}-o{level}{}",
+                case.id,
+                std::env::consts::EXE_SUFFIX
+            ));
+            let options = CodegenOptions::for_target(target.clone())
+                .with_optimization_level(level)
+                .unwrap();
+            let native = FrontendNativeDriver::new()
+                .build_artifact(
+                    &artifact,
+                    &NativeBuildRequest::new(
+                        request.clone(),
+                        target.clone(),
+                        toolchain.clone(),
+                        &executable,
+                    )
+                    .with_codegen_options(options),
+                )
+                .unwrap();
+            assert_eq!(
+                native.frontend.ir.ownership.release_plans,
+                artifact.ir.ownership.release_plans
+            );
+            let trace_path = root.join(format!("b1-{}-o{level}.trace.tsv", case.id));
+            let run = Command::new(&executable)
+                .env("XIAO_RUNTIME_RELEASE_TRACE_PATH", &trace_path)
+                .output()
+                .unwrap();
+            assert_eq!(
+                run.status.code(),
+                Some(0),
+                "{} O{level}: {}",
+                case.id,
+                String::from_utf8_lossy(&run.stderr)
+            );
+            assert_eq!(run.stdout, case.stdout.as_bytes(), "{} O{level}", case.id);
+            assert!(run.stderr.is_empty(), "{} O{level}", case.id);
+            let trace = fs::read_to_string(&trace_path).unwrap();
+            let native_order: Vec<_> = trace
+                .lines()
+                .filter_map(|line| {
+                    let mut fields = line.split('\t');
+                    let _sequence = fields.next()?;
+                    let object = fields.next()?;
+                    (fields.next()? == "destroy").then(|| object.parse::<u64>().unwrap())
+                })
+                .collect();
+            assert_eq!(
+                native_order, vm_order,
+                "{} O{level} 逐对象销毁顺序不一致",
+                case.id
+            );
+            println!(
+                "20O-REM-RELEASE case={} optimization={level} destroy={} order=matched",
+                case.id,
+                native_order.len()
+            );
+        }
+    }
 }
 
 #[test]

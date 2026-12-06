@@ -507,7 +507,7 @@ fn respects_declared_scalar_width() {
 }
 
 #[test]
-/// 浮点幂必须使用 LLVM intrinsic 的二参数声明，并能通过真实汇编器验证。
+/// Float幂改接共享cmath C ABI，保留两实参/独立out并能通过真实汇编器验证。
 fn lowers_float_power_with_valid_intrinsic_signature() {
     let power = IrExpression {
         kind: IrExpressionKind::Binary {
@@ -523,8 +523,10 @@ fn lowers_float_power_with_valid_intrinsic_signature() {
     assert!(
         module
             .text
-            .contains("declare double @llvm.pow.f64(double, double)")
+            .contains("declare i32 @xiao_runtime_cmath_pow(ptr, ptr, ptr)")
     );
+    assert!(module.uses_runtime);
+    assert!(!module.text.contains("llvm.pow.f64"));
     assert!(!module.text.contains("double double"));
     if let Some(llvm_as) = std::env::var_os("XIAO_LLVM_AS") {
         NativeBuild::new()
@@ -591,11 +593,26 @@ fn lowers_runtime_values_with_abi() {
             .iter()
             .any(|component| component == "value")
     );
+    assert!(
+        !module
+            .runtime_components
+            .iter()
+            .any(|component| component == "containers")
+    );
 }
 
 #[test]
-/// 关键字和展开实参不能绕过 N0-A 的静态调用签名。
-fn rejects_expanded_arguments() {
+/// 静态数值错误路径仅登记发射的 Runtime 组件，不声明容器或表组件。
+fn static_runtime_components_follow_emitted_symbols() {
+    let module = lower_program(&compile_overflow_program(), &CodegenOptions::default())
+        .expect("静态数值错误应降低");
+    assert!(module.uses_runtime);
+    assert_eq!(module.runtime_components, vec!["value"]);
+}
+
+#[test]
+/// 固定参数接受合法命名绑定，展开实参和未知关键字仍明确拒绝。
+fn accepts_fixed_named_and_rejects_expanded_arguments() {
     let function = IrStatement {
         kind: IrStatementKind::Function {
             name: name("identity"),
@@ -641,8 +658,26 @@ fn rejects_expanded_arguments() {
         span: span(),
     };
     let program = simple_program(vec![function, assignment("result", call)]);
-    let error = lower_program(&program, &CodegenOptions::default()).expect_err("应拒绝");
-    assert!(matches!(error, CodegenError::Unsupported { .. }));
+    let module = lower_program(&program, &CodegenOptions::default()).expect("固定命名绑定应降低");
+    assert!(module.text.contains("call i64 @xiao_fn_0_identity(i64 1)"));
+    for kind in ["star", "keyword_star", "unknown"] {
+        let mut bad = program.clone();
+        let IrStatementKind::Assignment { value, .. } = &mut bad.body[1].kind else {
+            panic!("调用赋值");
+        };
+        let IrExpressionKind::Call { arguments, .. } = &mut value.kind else {
+            panic!("调用表达式");
+        };
+        if kind == "unknown" {
+            arguments[0].name = Some(name("missing"));
+        } else {
+            arguments[0].kind = kind.to_owned();
+            arguments[0].name = None;
+        }
+        let error =
+            lower_program(&bad, &CodegenOptions::default()).expect_err("展开或未知名称应拒绝");
+        assert!(matches!(error, CodegenError::Unsupported { .. }));
+    }
 }
 
 #[test]

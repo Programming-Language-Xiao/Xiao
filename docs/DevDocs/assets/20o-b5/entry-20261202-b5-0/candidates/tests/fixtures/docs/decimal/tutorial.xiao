@@ -1,0 +1,17 @@
+import std.decimal as dec
+
+price = dec.parse("1.2500")
+fee = dec.from_lint(lint(75), 2)
+print(dec.format(dec.add(price, fee)))
+print(dec.format(dec.div(dec.parse("1"), dec.parse("3"), 6, "half_even")))
+
+tie = dec.parse("1.245")
+print(dec.format(dec.round(tie, 3, "half_even")))
+print(dec.format(dec.round(tie, 3, "half_up")))
+print(dec.format(dec.quantize(dec.parse("1.2451"), 2, "half_even")))
+print(dec.equal(price, dec.parse("1.25")))
+
+try
+    dec.round(price, 0, "half_even")
+catch failure as TypeError
+    print(error_code(failure))

@@ -486,11 +486,79 @@ fn real_source_builds_and_runs_xar_with_preflight_features() {
     );
 }
 
+/// 验证 `.xar` 闭包把 `std.text` 规范化为 `stdlib.text`，不把别名写进归档索引；
+/// B4-4驱动器归档入口提供固定官方加载器，子VM也使用同一规范身份。
+#[test]
+fn real_source_xar_keeps_standard_alias_identity() {
+    let root = std::env::temp_dir().join(format!("xiao-22c-stdlib-xar-{}", std::process::id()));
+    std::fs::create_dir_all(&root).unwrap();
+    let input = root.join("main.xiao");
+    std::fs::write(
+        &input,
+        r#"from std.concurrent import current_runtime, spawn, join
+def use_text() -> str
+    from std.text import lower_ascii
+    return lower_ascii("OK")
+rt = current_runtime()
+task = spawn(rt, use_text)
+print(join(task))
+"#,
+    )
+    .unwrap();
+    let mut request = xiao_driver::ArchiveBuildRequest::new(&input);
+    request.output = Some(root.join("main.xar"));
+    request.cache_root = Some(root.join("cache"));
+    let archive =
+        xiao_driver::build_archive(&request, &xiao_driver::CancellationToken::new()).unwrap();
+    assert_eq!(archive.index.stdlib_modules, ["stdlib.text"]);
+    let bytes = std::fs::read(&archive.output).unwrap();
+    let result = xiao_driver::run_archive(&bytes, Default::default()).unwrap();
+    assert!(result.result.is_success(), "{result:?}");
+    assert_eq!(outputs(&result.events), "ok\n");
+    let missing = xiao_xar::run_archive(&bytes, Default::default()).unwrap();
+    assert_eq!(missing.report.as_ref().unwrap().code, "X06-RUNTIME-012");
+    assert!(
+        missing
+            .report
+            .as_ref()
+            .unwrap()
+            .message
+            .contains("未注册官方标准库加载器")
+    );
+    println!(
+        "B4-4-STDLIB-XAR identity=stdlib.text aliases=std.text execution=passed missing_loader=rejected"
+    );
+}
+
+/// B4-4接通cmath归档，应用源码删除后仍执行包装函数。
+#[test]
+fn cmath_xar_executes_after_source_removal() {
+    let root = std::env::temp_dir().join(format!("xiao-22c-cmath-xar-{}", std::process::id()));
+    std::fs::create_dir_all(&root).unwrap();
+    let input = root.join("main.xiao");
+    let output = root.join("main.xar");
+    std::fs::write(&input, "from std.cmath import sqrt\nprint(sqrt(4.0))\n").unwrap();
+    let mut request = xiao_driver::ArchiveBuildRequest::new(&input);
+    request.output = Some(output);
+    request.cache_root = Some(root.join("cache"));
+    let archive =
+        xiao_driver::build_archive(&request, &xiao_driver::CancellationToken::new()).unwrap();
+    assert_eq!(archive.index.stdlib_modules, ["stdlib.cmath"]);
+    let bytes = std::fs::read(&archive.output).unwrap();
+    std::fs::remove_file(&input).unwrap();
+    let result = xiao_driver::run_archive(&bytes, Default::default()).unwrap();
+    assert!(result.result.is_success(), "{result:?}");
+    assert_eq!(outputs(&result.events), "2\n");
+    println!(
+        "B4-4-CMATH-XAR identity=stdlib.cmath aliases=std.cmath source_removed=true result=passed"
+    );
+}
+
 /// 验证排队任务取消后 wait 不等 worker 空闲，并立即释放队列容量。
 #[test]
 fn queued_task_cancel_never_runs_body_and_wait_is_027() {
     let source =
-        r#"from std.concurrent import current_runtime, shared_mut, spawn, pool_create, submit, wait, cancel, lock, lock_read, lock_write
+        r#"from std.concurrent import current_runtime, shared_mut, spawn, join, pool_create, submit, wait, cancel, lock, lock_read, lock_write
 def read_flag(shared_mut<int> flag) -> int
     guard = lock(flag)
     return lock_read(guard)
@@ -524,6 +592,8 @@ try
     wait(second)
 finally
     write_flag(ready, 1)
+wait(first)
+join(release)
 "#
         .to_owned();
     let request = DriverRequest::new(FrontendRequest::from_text(source.clone()));
@@ -564,7 +634,19 @@ finally
             _ => None,
         })
         .collect::<Vec<_>>();
-    assert_eq!(released, expected_cleanup, "transfer={transfer:?}");
+    let all_releases = result
+        .events
+        .iter()
+        .enumerate()
+        .filter_map(|(index, event)| match event {
+            VmEvent::BoundaryCopyReleased { value } => Some((index, *value)),
+            _ => None,
+        })
+        .collect::<Vec<_>>();
+    assert_eq!(
+        released, expected_cleanup,
+        "transfer={transfer:?} all_releases={all_releases:?}"
+    );
 }
 
 /// 验证锁等待和已完成句柄取消仍遵循 027 语义。
@@ -868,6 +950,20 @@ fn isolated_child_loads_project_and_standard_modules() {
         xiao_driver::run(&DriverRequest::new(frontend).with_timeout(Duration::from_secs(3)));
     assert!(result.is_success(), "{result:?}");
     assert_eq!(outputs(result.as_executed().unwrap().events()), "ok7\n");
+}
+
+/// 隔离子VM对两条cmath别名使用同一只读模块快照，并真实调用包装。
+#[test]
+fn isolated_child_preserves_cmath_alias_snapshot_identity() {
+    for prefix in ["std", "stdlib"] {
+        let source = format!(
+            "from std.concurrent import current_runtime, spawn, join\ndef use_cmath() -> float\n    from {prefix}.cmath import sqrt\n    return sqrt(4.0)\nrt=current_runtime()\ntask=spawn(rt,use_cmath)\nprint(join(task))\n"
+        );
+        let result = observe(&source);
+        assert!(result.success, "{result:?}");
+        assert_eq!(result.output, "2\n");
+        println!("B4-4-CMATH-SPAWN path={prefix}.cmath identity=stdlib.cmath result=passed");
+    }
 }
 
 /// 验证优化级别变化不会丢失并发值和 TAC 计划。

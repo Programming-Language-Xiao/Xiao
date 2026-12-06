@@ -1,0 +1,500 @@
+{
+  "cores": {
+    "27": {
+      "path": "D:\\project\\Xiao\\.xiao-orchestrator\\worktrees\\b3-5c-28\\target-old27\\debug\\xiao-core.exe",
+      "sha256": "15dafe0b5905a026350d5d5b009062e02ecc5ce80a7d28e082b58e5d503881d2"
+    },
+    "28": {
+      "path": "D:\\project\\Xiao\\Xiao\\target\\b4c\\baseline-cargo\\debug\\xiao-core.exe",
+      "sha256": "1941a620806b5b64e9921ad5d83597978893c4cfa2c97bd505bec3ab77c7749b"
+    },
+    "29": {
+      "path": "D:\\project\\Xiao\\Xiao\\target\\b4b-20261202\\cargo\\debug\\xiao-core.exe",
+      "sha256": "ea221672c551177366179889cff9553adc877f36ed66c791aa2a08e4f781a35f"
+    }
+  },
+  "runtimes": {
+    "27": {
+      "path": "D:\\project\\Xiao\\.xiao-orchestrator\\worktrees\\b3-5c-28\\target-runtime\\x86_64-pc-windows-msvc\\release\\xiao_runtime.lib",
+      "sha256": "0110ac28d86b484ed8a3814878093b49bf7be927ebdf98b32f36e15a57b280d3"
+    },
+    "28": {
+      "path": "D:\\project\\Xiao\\.xiao-orchestrator\\worktrees\\b3-5c-28\\target-runtime\\x86_64-pc-windows-msvc\\release\\xiao_runtime.lib",
+      "sha256": "0110ac28d86b484ed8a3814878093b49bf7be927ebdf98b32f36e15a57b280d3"
+    },
+    "29": {
+      "path": "D:\\project\\Xiao\\Xiao\\target\\b4c\\xiao_runtime_release.lib",
+      "sha256": "9e7dfd6220698177f73c98071fdcf5562db0dcf3dd8bcede43abcac05916023c"
+    }
+  },
+  "cache": {
+    "cold": {
+      "27": {
+        "digest": "22ee58b772a4e7288d1c3c60725ec4cd40c120129362b79c5d16733d3da61385",
+        "modules": [
+          {
+            "digest": "6102744ee4e7a12ce7e923df3dd5141e96ceb2de8893cb9e6c3e9619faebfa1c",
+            "module": "entry",
+            "object_kind": "xiaoc",
+            "reason": "cache_miss",
+            "recompile_reason": "cache_miss",
+            "recompiled": true,
+            "status": "written",
+            "verified": true
+          }
+        ],
+        "optimization_level": 0,
+        "output": "D:\\project\\Xiao\\Xiao\\target\\b4c\\compat-verified\\control-27.xar",
+        "required_capabilities": 32,
+        "stdlib_modules": [],
+        "verified": true
+      },
+      "28": {
+        "digest": "2c364d8e05d56bcf28e03104f0763fc98525aa8531389d0ac5d5db3604e5fb97",
+        "modules": [
+          {
+            "digest": "6102744ee4e7a12ce7e923df3dd5141e96ceb2de8893cb9e6c3e9619faebfa1c",
+            "module": "entry",
+            "object_kind": "xiaoc",
+            "reason": "cache_miss",
+            "recompile_reason": "cache_miss",
+            "recompiled": true,
+            "status": "written",
+            "verified": true
+          }
+        ],
+        "optimization_level": 0,
+        "output": "D:\\project\\Xiao\\Xiao\\target\\b4c\\compat-verified\\control-28.xar",
+        "required_capabilities": 32,
+        "stdlib_modules": [],
+        "verified": true
+      },
+      "29": {
+        "digest": "859443b98f686307af360ef1bce29b1e49840160edc33b469b16adc3bc08978b",
+        "modules": [
+          {
+            "digest": "107bea27595a5046dea1d5c069ba6225cbf900ce898fd837145b2a153d4e38a1",
+            "module": "entry",
+            "object_kind": "xiaoc",
+            "reason": "cache_miss",
+            "recompile_reason": "cache_miss",
+            "recompiled": true,
+            "status": "written",
+            "verified": true
+          }
+        ],
+        "optimization_level": 0,
+        "output": "D:\\project\\Xiao\\Xiao\\target\\b4c\\compat-verified\\control-29.xar",
+        "required_capabilities": 32,
+        "stdlib_modules": [],
+        "verified": true
+      }
+    },
+    "warm": {
+      "digest": "859443b98f686307af360ef1bce29b1e49840160edc33b469b16adc3bc08978b",
+      "modules": [
+        {
+          "digest": "107bea27595a5046dea1d5c069ba6225cbf900ce898fd837145b2a153d4e38a1",
+          "module": "entry",
+          "object_kind": "xiaoc",
+          "reason": "cache_hit_verified",
+          "recompile_reason": null,
+          "recompiled": false,
+          "status": "hit",
+          "verified": true
+        }
+      ],
+      "optimization_level": 0,
+      "output": "D:\\project\\Xiao\\Xiao\\target\\b4c\\compat-verified\\control-29-warm.xar",
+      "required_capabilities": 32,
+      "stdlib_modules": [],
+      "verified": true
+    }
+  },
+  "matrix": {
+    "core27": {
+      "27-archive": {
+        "exit": 0,
+        "code": null,
+        "events": 8,
+        "sha256": "22ee58b772a4e7288d1c3c60725ec4cd40c120129362b79c5d16733d3da61385",
+        "raw": "core27-on-27-archive.json"
+      },
+      "27-xiaoc": {
+        "exit": 0,
+        "code": null,
+        "events": 8,
+        "sha256": "6102744ee4e7a12ce7e923df3dd5141e96ceb2de8893cb9e6c3e9619faebfa1c",
+        "raw": "core27-on-27-xiaoc.json"
+      },
+      "27-native-o0": {
+        "exit": 0,
+        "code": null,
+        "events": 0,
+        "sha256": "50b36199aae68bf5835d023261d56e814a30767f67111e8bc645c0c1233368bc",
+        "raw": "core27-on-27-native-o0.json"
+      },
+      "27-native-o3": {
+        "exit": 0,
+        "code": null,
+        "events": 0,
+        "sha256": "5dbfba4275a91fa43332140e6a6b87a63181078403cdad71c66fdd7d61b54527",
+        "raw": "core27-on-27-native-o3.json"
+      },
+      "28-archive": {
+        "exit": 2,
+        "code": "X17-XAR-007",
+        "events": 0,
+        "sha256": "2c364d8e05d56bcf28e03104f0763fc98525aa8531389d0ac5d5db3604e5fb97",
+        "raw": "core27-on-28-archive.json"
+      },
+      "28-xiaoc": {
+        "exit": 0,
+        "code": null,
+        "events": 8,
+        "sha256": "6102744ee4e7a12ce7e923df3dd5141e96ceb2de8893cb9e6c3e9619faebfa1c",
+        "raw": "core27-on-28-xiaoc.json"
+      },
+      "28-native-o0": {
+        "exit": 2,
+        "code": "X17-XAR-007",
+        "events": 0,
+        "sha256": "f52902b7de0553b1830ce262dc914efd7ce3cf3add6cd25c49ec5be376761c78",
+        "raw": "core27-on-28-native-o0.json"
+      },
+      "28-native-o3": {
+        "exit": 2,
+        "code": "X17-XAR-007",
+        "events": 0,
+        "sha256": "3e3e0e9b5ec5b84a73faa51eb56201c1998e3c1913859beb8bc48143209f0854",
+        "raw": "core27-on-28-native-o3.json"
+      },
+      "29-archive": {
+        "exit": 2,
+        "code": "X17-XAR-007",
+        "events": 0,
+        "sha256": "859443b98f686307af360ef1bce29b1e49840160edc33b469b16adc3bc08978b",
+        "raw": "core27-on-29-archive.json"
+      },
+      "29-xiaoc": {
+        "exit": 2,
+        "code": "X11-XIAOC-001",
+        "events": 0,
+        "sha256": "107bea27595a5046dea1d5c069ba6225cbf900ce898fd837145b2a153d4e38a1",
+        "raw": "core27-on-29-xiaoc.json"
+      },
+      "29-native-o0": {
+        "exit": 2,
+        "code": "X17-XAR-007",
+        "events": 0,
+        "sha256": "80418a0048ac01907ccdd408c6babd4aacef672a9fc6be1e41c0b3b7ae53fdfe",
+        "raw": "core27-on-29-native-o0.json"
+      },
+      "29-native-o3": {
+        "exit": 2,
+        "code": "X17-XAR-007",
+        "events": 0,
+        "sha256": "7b50e3491e95e3b7c241a56ee640d7c477e451e568fb88f8b44e03c1b4c55a72",
+        "raw": "core27-on-29-native-o3.json"
+      },
+      "b4-archive": {
+        "exit": 2,
+        "code": "X17-XAR-007",
+        "events": 0,
+        "sha256": "f487347e02125282a4cdc85391f0c8eb21aa0e6922b8e01b1780551ac3d624c6",
+        "raw": "core27-on-b4-archive.json"
+      },
+      "b4-xiaoc": {
+        "exit": 2,
+        "code": "X11-XIAOC-001",
+        "events": 0,
+        "sha256": "f8b92abe408c95067e5a84c522d761a4a1ca68146954667900727397c468adcf",
+        "raw": "core27-on-b4-xiaoc.json"
+      },
+      "b4-short-json-o0": {
+        "exit": 2,
+        "code": "X17-XAR-007",
+        "events": 0,
+        "sha256": "a451a9b4f9d6fe427e8c615c57f80254c6f9efd2c53b20aa0a7c41947d638f4b",
+        "raw": "core27-on-b4-short-json-o0.json"
+      },
+      "b4-short-json-o3": {
+        "exit": 2,
+        "code": "X17-XAR-007",
+        "events": 0,
+        "sha256": "f4d94706b2c6997afa4ecbf01bed18a7244e84ee65730dd89322e8ed3acd41dc",
+        "raw": "core27-on-b4-short-json-o3.json"
+      },
+      "b4-short-toml-o0": {
+        "exit": 2,
+        "code": "X17-XAR-007",
+        "events": 0,
+        "sha256": "45717929d5d4dcd56324e860cb3ba3c6dc3261be2ef7acd99ca9297aa3a7f974",
+        "raw": "core27-on-b4-short-toml-o0.json"
+      },
+      "b4-short-toml-o3": {
+        "exit": 2,
+        "code": "X17-XAR-007",
+        "events": 0,
+        "sha256": "87cef4d522fa2bd4e21be72e07461c866334981bd687e28b5fb07817ba948bdb",
+        "raw": "core27-on-b4-short-toml-o3.json"
+      }
+    },
+    "core28": {
+      "27-archive": {
+        "exit": 0,
+        "code": null,
+        "events": 8,
+        "sha256": "22ee58b772a4e7288d1c3c60725ec4cd40c120129362b79c5d16733d3da61385",
+        "raw": "core28-on-27-archive.json"
+      },
+      "27-xiaoc": {
+        "exit": 0,
+        "code": null,
+        "events": 8,
+        "sha256": "6102744ee4e7a12ce7e923df3dd5141e96ceb2de8893cb9e6c3e9619faebfa1c",
+        "raw": "core28-on-27-xiaoc.json"
+      },
+      "27-native-o0": {
+        "exit": 0,
+        "code": null,
+        "events": 0,
+        "sha256": "50b36199aae68bf5835d023261d56e814a30767f67111e8bc645c0c1233368bc",
+        "raw": "core28-on-27-native-o0.json"
+      },
+      "27-native-o3": {
+        "exit": 0,
+        "code": null,
+        "events": 0,
+        "sha256": "5dbfba4275a91fa43332140e6a6b87a63181078403cdad71c66fdd7d61b54527",
+        "raw": "core28-on-27-native-o3.json"
+      },
+      "28-archive": {
+        "exit": 0,
+        "code": null,
+        "events": 8,
+        "sha256": "2c364d8e05d56bcf28e03104f0763fc98525aa8531389d0ac5d5db3604e5fb97",
+        "raw": "core28-on-28-archive.json"
+      },
+      "28-xiaoc": {
+        "exit": 0,
+        "code": null,
+        "events": 8,
+        "sha256": "6102744ee4e7a12ce7e923df3dd5141e96ceb2de8893cb9e6c3e9619faebfa1c",
+        "raw": "core28-on-28-xiaoc.json"
+      },
+      "28-native-o0": {
+        "exit": 0,
+        "code": null,
+        "events": 0,
+        "sha256": "f52902b7de0553b1830ce262dc914efd7ce3cf3add6cd25c49ec5be376761c78",
+        "raw": "core28-on-28-native-o0.json"
+      },
+      "28-native-o3": {
+        "exit": 0,
+        "code": null,
+        "events": 0,
+        "sha256": "3e3e0e9b5ec5b84a73faa51eb56201c1998e3c1913859beb8bc48143209f0854",
+        "raw": "core28-on-28-native-o3.json"
+      },
+      "29-archive": {
+        "exit": 2,
+        "code": "X17-XAR-007",
+        "events": 0,
+        "sha256": "859443b98f686307af360ef1bce29b1e49840160edc33b469b16adc3bc08978b",
+        "raw": "core28-on-29-archive.json"
+      },
+      "29-xiaoc": {
+        "exit": 2,
+        "code": "X11-XIAOC-001",
+        "events": 0,
+        "sha256": "107bea27595a5046dea1d5c069ba6225cbf900ce898fd837145b2a153d4e38a1",
+        "raw": "core28-on-29-xiaoc.json"
+      },
+      "29-native-o0": {
+        "exit": 2,
+        "code": "X17-XAR-007",
+        "events": 0,
+        "sha256": "80418a0048ac01907ccdd408c6babd4aacef672a9fc6be1e41c0b3b7ae53fdfe",
+        "raw": "core28-on-29-native-o0.json"
+      },
+      "29-native-o3": {
+        "exit": 2,
+        "code": "X17-XAR-007",
+        "events": 0,
+        "sha256": "7b50e3491e95e3b7c241a56ee640d7c477e451e568fb88f8b44e03c1b4c55a72",
+        "raw": "core28-on-29-native-o3.json"
+      },
+      "b4-archive": {
+        "exit": 2,
+        "code": "X17-XAR-007",
+        "events": 0,
+        "sha256": "f487347e02125282a4cdc85391f0c8eb21aa0e6922b8e01b1780551ac3d624c6",
+        "raw": "core28-on-b4-archive.json"
+      },
+      "b4-xiaoc": {
+        "exit": 2,
+        "code": "X11-XIAOC-001",
+        "events": 0,
+        "sha256": "f8b92abe408c95067e5a84c522d761a4a1ca68146954667900727397c468adcf",
+        "raw": "core28-on-b4-xiaoc.json"
+      },
+      "b4-short-json-o0": {
+        "exit": 2,
+        "code": "X17-XAR-007",
+        "events": 0,
+        "sha256": "a451a9b4f9d6fe427e8c615c57f80254c6f9efd2c53b20aa0a7c41947d638f4b",
+        "raw": "core28-on-b4-short-json-o0.json"
+      },
+      "b4-short-json-o3": {
+        "exit": 2,
+        "code": "X17-XAR-007",
+        "events": 0,
+        "sha256": "f4d94706b2c6997afa4ecbf01bed18a7244e84ee65730dd89322e8ed3acd41dc",
+        "raw": "core28-on-b4-short-json-o3.json"
+      },
+      "b4-short-toml-o0": {
+        "exit": 2,
+        "code": "X17-XAR-007",
+        "events": 0,
+        "sha256": "45717929d5d4dcd56324e860cb3ba3c6dc3261be2ef7acd99ca9297aa3a7f974",
+        "raw": "core28-on-b4-short-toml-o0.json"
+      },
+      "b4-short-toml-o3": {
+        "exit": 2,
+        "code": "X17-XAR-007",
+        "events": 0,
+        "sha256": "87cef4d522fa2bd4e21be72e07461c866334981bd687e28b5fb07817ba948bdb",
+        "raw": "core28-on-b4-short-toml-o3.json"
+      }
+    },
+    "core29": {
+      "27-archive": {
+        "exit": 2,
+        "code": "X17-XAR-007",
+        "events": 0,
+        "sha256": "22ee58b772a4e7288d1c3c60725ec4cd40c120129362b79c5d16733d3da61385",
+        "raw": "core29-on-27-archive.json"
+      },
+      "27-xiaoc": {
+        "exit": 2,
+        "code": "X11-XIAOC-001",
+        "events": 0,
+        "sha256": "6102744ee4e7a12ce7e923df3dd5141e96ceb2de8893cb9e6c3e9619faebfa1c",
+        "raw": "core29-on-27-xiaoc.json"
+      },
+      "27-native-o0": {
+        "exit": 2,
+        "code": "X17-XAR-007",
+        "events": 0,
+        "sha256": "50b36199aae68bf5835d023261d56e814a30767f67111e8bc645c0c1233368bc",
+        "raw": "core29-on-27-native-o0.json"
+      },
+      "27-native-o3": {
+        "exit": 2,
+        "code": "X17-XAR-007",
+        "events": 0,
+        "sha256": "5dbfba4275a91fa43332140e6a6b87a63181078403cdad71c66fdd7d61b54527",
+        "raw": "core29-on-27-native-o3.json"
+      },
+      "28-archive": {
+        "exit": 2,
+        "code": "X17-XAR-007",
+        "events": 0,
+        "sha256": "2c364d8e05d56bcf28e03104f0763fc98525aa8531389d0ac5d5db3604e5fb97",
+        "raw": "core29-on-28-archive.json"
+      },
+      "28-xiaoc": {
+        "exit": 2,
+        "code": "X11-XIAOC-001",
+        "events": 0,
+        "sha256": "6102744ee4e7a12ce7e923df3dd5141e96ceb2de8893cb9e6c3e9619faebfa1c",
+        "raw": "core29-on-28-xiaoc.json"
+      },
+      "28-native-o0": {
+        "exit": 2,
+        "code": "X17-XAR-007",
+        "events": 0,
+        "sha256": "f52902b7de0553b1830ce262dc914efd7ce3cf3add6cd25c49ec5be376761c78",
+        "raw": "core29-on-28-native-o0.json"
+      },
+      "28-native-o3": {
+        "exit": 2,
+        "code": "X17-XAR-007",
+        "events": 0,
+        "sha256": "3e3e0e9b5ec5b84a73faa51eb56201c1998e3c1913859beb8bc48143209f0854",
+        "raw": "core29-on-28-native-o3.json"
+      },
+      "29-archive": {
+        "exit": 0,
+        "code": null,
+        "events": 8,
+        "sha256": "859443b98f686307af360ef1bce29b1e49840160edc33b469b16adc3bc08978b",
+        "raw": "core29-on-29-archive.json"
+      },
+      "29-xiaoc": {
+        "exit": 0,
+        "code": null,
+        "events": 8,
+        "sha256": "107bea27595a5046dea1d5c069ba6225cbf900ce898fd837145b2a153d4e38a1",
+        "raw": "core29-on-29-xiaoc.json"
+      },
+      "29-native-o0": {
+        "exit": 0,
+        "code": null,
+        "events": 0,
+        "sha256": "80418a0048ac01907ccdd408c6babd4aacef672a9fc6be1e41c0b3b7ae53fdfe",
+        "raw": "core29-on-29-native-o0.json"
+      },
+      "29-native-o3": {
+        "exit": 0,
+        "code": null,
+        "events": 0,
+        "sha256": "7b50e3491e95e3b7c241a56ee640d7c477e451e568fb88f8b44e03c1b4c55a72",
+        "raw": "core29-on-29-native-o3.json"
+      },
+      "b4-archive": {
+        "exit": 0,
+        "code": null,
+        "events": 515,
+        "sha256": "f487347e02125282a4cdc85391f0c8eb21aa0e6922b8e01b1780551ac3d624c6",
+        "raw": "core29-on-b4-archive.json"
+      },
+      "b4-xiaoc": {
+        "exit": 0,
+        "code": null,
+        "events": 515,
+        "sha256": "f8b92abe408c95067e5a84c522d761a4a1ca68146954667900727397c468adcf",
+        "raw": "core29-on-b4-xiaoc.json"
+      },
+      "b4-short-json-o0": {
+        "exit": 0,
+        "code": null,
+        "events": 0,
+        "sha256": "a451a9b4f9d6fe427e8c615c57f80254c6f9efd2c53b20aa0a7c41947d638f4b",
+        "raw": "core29-on-b4-short-json-o0.json"
+      },
+      "b4-short-json-o3": {
+        "exit": 0,
+        "code": null,
+        "events": 0,
+        "sha256": "f4d94706b2c6997afa4ecbf01bed18a7244e84ee65730dd89322e8ed3acd41dc",
+        "raw": "core29-on-b4-short-json-o3.json"
+      },
+      "b4-short-toml-o0": {
+        "exit": 0,
+        "code": null,
+        "events": 0,
+        "sha256": "45717929d5d4dcd56324e860cb3ba3c6dc3261be2ef7acd99ca9297aa3a7f974",
+        "raw": "core29-on-b4-short-toml-o0.json"
+      },
+      "b4-short-toml-o3": {
+        "exit": 0,
+        "code": null,
+        "events": 0,
+        "sha256": "87cef4d522fa2bd4e21be72e07461c866334981bd687e28b5fb07817ba948bdb",
+        "raw": "core29-on-b4-short-toml-o3.json"
+      }
+    }
+  }
+}

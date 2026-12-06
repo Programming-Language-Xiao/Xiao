@@ -1,0 +1,19 @@
+ABI exports 245 -> 257, additions=12
+xiao_runtime_compression_gzip_compress compression strong=1 weak=1
+xiao_runtime_compression_gzip_decompress compression strong=1 weak=1
+xiao_runtime_compression_zlib_compress compression strong=1 weak=1
+xiao_runtime_compression_zlib_decompress compression strong=1 weak=1
+xiao_runtime_fmt_format_float fmt strong=1 weak=1
+xiao_runtime_fmt_format_integer fmt strong=1 weak=1
+xiao_runtime_fmt_format_text fmt strong=1 weak=1
+xiao_runtime_json_parse_bytes parse_bytes strong=1 weak=0
+xiao_runtime_regex_captures regex strong=1 weak=1
+xiao_runtime_regex_compile regex strong=1 weak=1
+xiao_runtime_regex_find regex strong=1 weak=1
+xiao_runtime_regex_is_full_match regex strong=1 weak=1
+xiao_runtime_regex_replace_all regex strong=1 weak=1
+xiao_runtime_toml_parse_bytes parse_bytes strong=1 weak=0
+full o0 PE exports=0 imports ['api-ms-win-core-synch-l1-2-0.dll', 'bcryptprimitives.dll', 'KERNEL32.dll', 'ntdll.dll']
+full o3 PE exports=0 imports ['api-ms-win-core-synch-l1-2-0.dll', 'bcryptprimitives.dll', 'KERNEL32.dll', 'ntdll.dll']
+short o0 PE exports=0 imports ['api-ms-win-core-synch-l1-2-0.dll', 'bcryptprimitives.dll', 'KERNEL32.dll', 'ntdll.dll']
+short o3 PE exports=0 imports ['api-ms-win-core-synch-l1-2-0.dll', 'bcryptprimitives.dll', 'KERNEL32.dll', 'ntdll.dll']

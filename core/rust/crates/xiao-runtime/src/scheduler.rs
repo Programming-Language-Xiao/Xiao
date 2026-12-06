@@ -80,7 +80,7 @@ fn enter_runtime_context(runtime_id: u64) -> RuntimeContextGuard {
 }
 
 /// 读取当前线程绑定的 Runtime ID。
-fn current_runtime_context() -> Option<u64> {
+pub(crate) fn current_runtime_context() -> Option<u64> {
     CURRENT_RUNTIME_ID.with(|current| *current.borrow())
 }
 

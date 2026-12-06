@@ -22,6 +22,8 @@ pub enum RuntimeCheckKind {
     StringBoolean,
     /// 动态值转换的运行时类型检查。
     DynamicConversion,
+    /// 参数必须是数组，元素由调用契约按实际消费顺序验证。
+    ArrayType,
     /// 动态值进入资源声明、赋值、参数或返回槽时的名义种类检查。
     ResourceType,
     /// 资源可变位置参数逐个检查数组元素。
@@ -60,6 +62,7 @@ impl RuntimeCheckKind {
             Self::NumericRange => "numeric_range",
             Self::StringBoolean => "string_boolean",
             Self::DynamicConversion => "dynamic_conversion",
+            Self::ArrayType => "array_type",
             Self::ResourceType => "resource_type",
             Self::ResourceArray => "resource_array",
             Self::ResourceDictionary => "resource_dictionary",
@@ -87,6 +90,7 @@ impl RuntimeCheckKind {
             "numeric_range" => Self::NumericRange,
             "string_boolean" => Self::StringBoolean,
             "dynamic_conversion" => Self::DynamicConversion,
+            "array_type" => Self::ArrayType,
             "resource_type" => Self::ResourceType,
             "resource_array" => Self::ResourceArray,
             "resource_dictionary" => Self::ResourceDictionary,
@@ -110,11 +114,12 @@ impl RuntimeCheckKind {
     /// 数组用于穷尽性测试和跨层桥接；新增枚举变体时必须同步更新这里，
     /// 从而让类型层测试在同一批次暴露接线缺口。
     #[must_use]
-    pub const fn all() -> [Self; 17] {
+    pub const fn all() -> [Self; 18] {
         [
             Self::NumericRange,
             Self::StringBoolean,
             Self::DynamicConversion,
+            Self::ArrayType,
             Self::ResourceType,
             Self::ResourceArray,
             Self::ResourceDictionary,
@@ -175,6 +180,8 @@ pub struct TypeCheckResult {
     pub runtime_checks: Vec<RuntimeCheck>,
     /// 按调用源码区间登记的稳定 intrinsic ID；后端不重新解析源码名称。
     pub intrinsic_calls: BTreeMap<(usize, usize), xiao_intrinsics::IntrinsicId>,
+    /// 已解析为 VM 长度指令的调用跨度。
+    pub length_calls: std::collections::BTreeSet<(usize, usize)>,
     /// 检查结束时的环境快照，供后续 IR 阶段消费。
     pub environment: TypeEnvironment,
     /// 空数组路径声明对应的静态物化计划。

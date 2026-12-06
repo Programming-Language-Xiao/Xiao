@@ -1,0 +1,418 @@
+{
+  "cores": {
+    "30": {
+      "path": "D:\\project\\Xiao\\Xiao\\target\\b6c\\baseline-build\\release\\xiao-core.exe",
+      "sha256": "36cb76eb397b6057a3d6cddd68d7f882c2d595b13f10453b2a31ad9b13e74d89"
+    },
+    "31": {
+      "path": "D:\\project\\Xiao\\Xiao\\core\\rust\\target\\release\\xiao-core.exe",
+      "sha256": "cb0786225d572d269ba82a29c77bf2d29d0caa95b4f10558aa8d1d4d87d8d575"
+    }
+  },
+  "runtimes": {
+    "30": {
+      "path": "D:\\project\\Xiao\\Xiao\\target\\b6c\\baseline-build\\release\\xiao_runtime.lib",
+      "sha256": "1df91f8066e004563bf5aab66445397671cbff98ed17391c80ec4c3b54c4ea1c"
+    },
+    "31": {
+      "path": "D:\\project\\Xiao\\Xiao\\core\\rust\\target\\release\\xiao_runtime.lib",
+      "sha256": "41f8317bdbfe53beff7254005bde3f96886f112c983a8a8f673eb0eda97f4f4c"
+    }
+  },
+  "cache": {
+    "30": {
+      "cold": {
+        "digest": "07caa2b11548f924a51ff8b601c4f5f0818f5827e79409a7b026470872e96b4a",
+        "modules": [
+          {
+            "digest": "91021fd323a14afd71ad850ad3d2e7f25147bb5b834e3d840ae0225cc1c3cff0",
+            "module": "entry",
+            "object_kind": "xiaoc",
+            "reason": "cache_miss",
+            "recompile_reason": "cache_miss",
+            "recompiled": true,
+            "status": "written",
+            "verified": true
+          }
+        ],
+        "optimization_level": 0,
+        "output": "D:\\project\\Xiao\\Xiao\\target\\b6c\\matrix-first\\old-source-30.xar",
+        "required_capabilities": 0,
+        "stdlib_modules": [
+          "stdlib.decimal",
+          "stdlib.fractions",
+          "stdlib.random",
+          "stdlib.statistics"
+        ],
+        "verified": true
+      },
+      "warm": {
+        "digest": "07caa2b11548f924a51ff8b601c4f5f0818f5827e79409a7b026470872e96b4a",
+        "modules": [
+          {
+            "digest": "91021fd323a14afd71ad850ad3d2e7f25147bb5b834e3d840ae0225cc1c3cff0",
+            "module": "entry",
+            "object_kind": "xiaoc",
+            "reason": "cache_hit_verified",
+            "recompile_reason": null,
+            "recompiled": false,
+            "status": "hit",
+            "verified": true
+          }
+        ],
+        "optimization_level": 0,
+        "output": "D:\\project\\Xiao\\Xiao\\target\\b6c\\matrix-first\\old-source-30-warm.xar",
+        "required_capabilities": 0,
+        "stdlib_modules": [
+          "stdlib.decimal",
+          "stdlib.fractions",
+          "stdlib.random",
+          "stdlib.statistics"
+        ],
+        "verified": true
+      }
+    },
+    "31": {
+      "cold": {
+        "digest": "581ce8e1a993d43ad1eb55ce64701aa1b739e375ee273aee12d0496e6af30875",
+        "modules": [
+          {
+            "digest": "7ece607b1fde3d52fd14f14943e603ae999dbad82a03287902debd6416ade479",
+            "module": "entry",
+            "object_kind": "xiaoc",
+            "reason": "cache_miss",
+            "recompile_reason": "cache_miss",
+            "recompiled": true,
+            "status": "written",
+            "verified": true
+          }
+        ],
+        "optimization_level": 0,
+        "output": "D:\\project\\Xiao\\Xiao\\target\\b6c\\matrix-first\\old-source-31.xar",
+        "required_capabilities": 0,
+        "stdlib_modules": [
+          "stdlib.decimal",
+          "stdlib.fractions",
+          "stdlib.random",
+          "stdlib.statistics"
+        ],
+        "verified": true
+      },
+      "warm": {
+        "digest": "581ce8e1a993d43ad1eb55ce64701aa1b739e375ee273aee12d0496e6af30875",
+        "modules": [
+          {
+            "digest": "7ece607b1fde3d52fd14f14943e603ae999dbad82a03287902debd6416ade479",
+            "module": "entry",
+            "object_kind": "xiaoc",
+            "reason": "cache_hit_verified",
+            "recompile_reason": null,
+            "recompiled": false,
+            "status": "hit",
+            "verified": true
+          }
+        ],
+        "optimization_level": 0,
+        "output": "D:\\project\\Xiao\\Xiao\\target\\b6c\\matrix-first\\old-source-31-warm.xar",
+        "required_capabilities": 0,
+        "stdlib_modules": [
+          "stdlib.decimal",
+          "stdlib.fractions",
+          "stdlib.random",
+          "stdlib.statistics"
+        ],
+        "verified": true
+      }
+    }
+  },
+  "matrix": {
+    "core-30-on-old-source-30-xar": {
+      "exit_code": 0,
+      "code": null,
+      "events": 875,
+      "producer": 30,
+      "consumer": 30,
+      "sha256": "07caa2b11548f924a51ff8b601c4f5f0818f5827e79409a7b026470872e96b4a",
+      "raw": "core-30-on-old-source-30-xar.json"
+    },
+    "core-30-on-old-source-30-xiaoc": {
+      "exit_code": 0,
+      "code": null,
+      "events": 875,
+      "producer": 30,
+      "consumer": 30,
+      "sha256": "91021fd323a14afd71ad850ad3d2e7f25147bb5b834e3d840ae0225cc1c3cff0",
+      "raw": "core-30-on-old-source-30-xiaoc.json"
+    },
+    "core-30-on-old-source-30-o0": {
+      "exit_code": 0,
+      "code": null,
+      "events": 0,
+      "producer": 30,
+      "consumer": 30,
+      "sha256": "a737557abeb2525cc188faa4f411c9b61e52653c664933b199b55f79eaa5dc94",
+      "raw": "core-30-on-old-source-30-o0.json"
+    },
+    "core-30-on-old-source-30-o3": {
+      "exit_code": 0,
+      "code": null,
+      "events": 0,
+      "producer": 30,
+      "consumer": 30,
+      "sha256": "e0cccac0ce4e8d2f000607f9419c104c224b47ee0b7400b36ee148b121857070",
+      "raw": "core-30-on-old-source-30-o3.json"
+    },
+    "core-30-on-old-source-31-xar": {
+      "exit_code": 2,
+      "code": "X17-XAR-007",
+      "events": 0,
+      "producer": 31,
+      "consumer": 30,
+      "sha256": "581ce8e1a993d43ad1eb55ce64701aa1b739e375ee273aee12d0496e6af30875",
+      "raw": "core-30-on-old-source-31-xar.json"
+    },
+    "core-30-on-old-source-31-xiaoc": {
+      "exit_code": 2,
+      "code": "X11-XIAOC-001",
+      "events": 0,
+      "producer": 31,
+      "consumer": 30,
+      "sha256": "7ece607b1fde3d52fd14f14943e603ae999dbad82a03287902debd6416ade479",
+      "raw": "core-30-on-old-source-31-xiaoc.json"
+    },
+    "core-30-on-old-source-31-o0": {
+      "exit_code": 2,
+      "code": "X17-XAR-007",
+      "events": 0,
+      "producer": 31,
+      "consumer": 30,
+      "sha256": "eff6d16b4cfb3af0884deb1497671cc6aadb731a6da410c27c00eab64ab97cca",
+      "raw": "core-30-on-old-source-31-o0.json"
+    },
+    "core-30-on-old-source-31-o3": {
+      "exit_code": 2,
+      "code": "X17-XAR-007",
+      "events": 0,
+      "producer": 31,
+      "consumer": 30,
+      "sha256": "9485879bd8ff47957328dc4a80026af9cbc901a377694e259a192789c08a2841",
+      "raw": "core-30-on-old-source-31-o3.json"
+    },
+    "core-30-on-b6-short-xar": {
+      "exit_code": 2,
+      "code": "X17-XAR-007",
+      "events": 0,
+      "producer": 31,
+      "consumer": 30,
+      "sha256": "4ec9f009c77ea7af4a3ca089425ab7f547dda93c5b3947bf1d71514fe28fbd7c",
+      "raw": "core-30-on-b6-short-xar.json"
+    },
+    "core-30-on-b6-short-xiaoc": {
+      "exit_code": 2,
+      "code": "X11-XIAOC-001",
+      "events": 0,
+      "producer": 31,
+      "consumer": 30,
+      "sha256": "f67e5b836fa4bed873c679dc5be908c5097fbd2a53bf51bf1b0bef96350425bb",
+      "raw": "core-30-on-b6-short-xiaoc.json"
+    },
+    "core-30-on-b6-short-o0": {
+      "exit_code": 2,
+      "code": "X17-XAR-007",
+      "events": 0,
+      "producer": 31,
+      "consumer": 30,
+      "sha256": "64e6b4adc2712c6287f318f1d9a97ce36abeb3491abe424938767109af044b3e",
+      "raw": "core-30-on-b6-short-o0.json"
+    },
+    "core-30-on-b6-short-o3": {
+      "exit_code": 2,
+      "code": "X17-XAR-007",
+      "events": 0,
+      "producer": 31,
+      "consumer": 30,
+      "sha256": "3d8c3ddadb4520212779155e2f1aab7911cd309ce07806bc42d5020d78bc80bd",
+      "raw": "core-30-on-b6-short-o3.json"
+    },
+    "core-30-on-b6-full-xar": {
+      "exit_code": 2,
+      "code": "X17-XAR-007",
+      "events": 0,
+      "producer": 31,
+      "consumer": 30,
+      "sha256": "6b933ec02545b11466cf1ca24c6d0e62aacea9ba13fb4a56d70356a55066095e",
+      "raw": "core-30-on-b6-full-xar.json"
+    },
+    "core-30-on-b6-full-xiaoc": {
+      "exit_code": 2,
+      "code": "X11-XIAOC-001",
+      "events": 0,
+      "producer": 31,
+      "consumer": 30,
+      "sha256": "d707690d4871fe5315d4de5e2e7480397b232c4da3d4c33256ec0638bb22de71",
+      "raw": "core-30-on-b6-full-xiaoc.json"
+    },
+    "core-30-on-b6-full-o0": {
+      "exit_code": 2,
+      "code": "X17-XAR-007",
+      "events": 0,
+      "producer": 31,
+      "consumer": 30,
+      "sha256": "c5021fb1bfa1a2d7df610b61c91bcaa14f20e731b5b2d6ff029462056cfb64ca",
+      "raw": "core-30-on-b6-full-o0.json"
+    },
+    "core-30-on-b6-full-o3": {
+      "exit_code": 2,
+      "code": "X17-XAR-007",
+      "events": 0,
+      "producer": 31,
+      "consumer": 30,
+      "sha256": "2d8572fc8ae1969606ceab6aaf241b4342c607bd087df45d09ab89c7c8bdace4",
+      "raw": "core-30-on-b6-full-o3.json"
+    },
+    "core-31-on-old-source-30-xar": {
+      "exit_code": 2,
+      "code": "X17-XAR-007",
+      "events": 0,
+      "producer": 30,
+      "consumer": 31,
+      "sha256": "07caa2b11548f924a51ff8b601c4f5f0818f5827e79409a7b026470872e96b4a",
+      "raw": "core-31-on-old-source-30-xar.json"
+    },
+    "core-31-on-old-source-30-xiaoc": {
+      "exit_code": 2,
+      "code": "X11-XIAOC-001",
+      "events": 0,
+      "producer": 30,
+      "consumer": 31,
+      "sha256": "91021fd323a14afd71ad850ad3d2e7f25147bb5b834e3d840ae0225cc1c3cff0",
+      "raw": "core-31-on-old-source-30-xiaoc.json"
+    },
+    "core-31-on-old-source-30-o0": {
+      "exit_code": 2,
+      "code": "X17-XAR-007",
+      "events": 0,
+      "producer": 30,
+      "consumer": 31,
+      "sha256": "a737557abeb2525cc188faa4f411c9b61e52653c664933b199b55f79eaa5dc94",
+      "raw": "core-31-on-old-source-30-o0.json"
+    },
+    "core-31-on-old-source-30-o3": {
+      "exit_code": 2,
+      "code": "X17-XAR-007",
+      "events": 0,
+      "producer": 30,
+      "consumer": 31,
+      "sha256": "e0cccac0ce4e8d2f000607f9419c104c224b47ee0b7400b36ee148b121857070",
+      "raw": "core-31-on-old-source-30-o3.json"
+    },
+    "core-31-on-old-source-31-xar": {
+      "exit_code": 0,
+      "code": null,
+      "events": 875,
+      "producer": 31,
+      "consumer": 31,
+      "sha256": "581ce8e1a993d43ad1eb55ce64701aa1b739e375ee273aee12d0496e6af30875",
+      "raw": "core-31-on-old-source-31-xar.json"
+    },
+    "core-31-on-old-source-31-xiaoc": {
+      "exit_code": 0,
+      "code": null,
+      "events": 875,
+      "producer": 31,
+      "consumer": 31,
+      "sha256": "7ece607b1fde3d52fd14f14943e603ae999dbad82a03287902debd6416ade479",
+      "raw": "core-31-on-old-source-31-xiaoc.json"
+    },
+    "core-31-on-old-source-31-o0": {
+      "exit_code": 0,
+      "code": null,
+      "events": 0,
+      "producer": 31,
+      "consumer": 31,
+      "sha256": "eff6d16b4cfb3af0884deb1497671cc6aadb731a6da410c27c00eab64ab97cca",
+      "raw": "core-31-on-old-source-31-o0.json"
+    },
+    "core-31-on-old-source-31-o3": {
+      "exit_code": 0,
+      "code": null,
+      "events": 0,
+      "producer": 31,
+      "consumer": 31,
+      "sha256": "9485879bd8ff47957328dc4a80026af9cbc901a377694e259a192789c08a2841",
+      "raw": "core-31-on-old-source-31-o3.json"
+    },
+    "core-31-on-b6-short-xar": {
+      "exit_code": 0,
+      "code": null,
+      "events": 530,
+      "producer": 31,
+      "consumer": 31,
+      "sha256": "4ec9f009c77ea7af4a3ca089425ab7f547dda93c5b3947bf1d71514fe28fbd7c",
+      "raw": "core-31-on-b6-short-xar.json"
+    },
+    "core-31-on-b6-short-xiaoc": {
+      "exit_code": 0,
+      "code": null,
+      "events": 530,
+      "producer": 31,
+      "consumer": 31,
+      "sha256": "f67e5b836fa4bed873c679dc5be908c5097fbd2a53bf51bf1b0bef96350425bb",
+      "raw": "core-31-on-b6-short-xiaoc.json"
+    },
+    "core-31-on-b6-short-o0": {
+      "exit_code": 0,
+      "code": null,
+      "events": 0,
+      "producer": 31,
+      "consumer": 31,
+      "sha256": "64e6b4adc2712c6287f318f1d9a97ce36abeb3491abe424938767109af044b3e",
+      "raw": "core-31-on-b6-short-o0.json"
+    },
+    "core-31-on-b6-short-o3": {
+      "exit_code": 0,
+      "code": null,
+      "events": 0,
+      "producer": 31,
+      "consumer": 31,
+      "sha256": "3d8c3ddadb4520212779155e2f1aab7911cd309ce07806bc42d5020d78bc80bd",
+      "raw": "core-31-on-b6-short-o3.json"
+    },
+    "core-31-on-b6-full-xar": {
+      "exit_code": 0,
+      "code": null,
+      "events": 530,
+      "producer": 31,
+      "consumer": 31,
+      "sha256": "6b933ec02545b11466cf1ca24c6d0e62aacea9ba13fb4a56d70356a55066095e",
+      "raw": "core-31-on-b6-full-xar.json"
+    },
+    "core-31-on-b6-full-xiaoc": {
+      "exit_code": 0,
+      "code": null,
+      "events": 530,
+      "producer": 31,
+      "consumer": 31,
+      "sha256": "d707690d4871fe5315d4de5e2e7480397b232c4da3d4c33256ec0638bb22de71",
+      "raw": "core-31-on-b6-full-xiaoc.json"
+    },
+    "core-31-on-b6-full-o0": {
+      "exit_code": 0,
+      "code": null,
+      "events": 0,
+      "producer": 31,
+      "consumer": 31,
+      "sha256": "c5021fb1bfa1a2d7df610b61c91bcaa14f20e731b5b2d6ff029462056cfb64ca",
+      "raw": "core-31-on-b6-full-o0.json"
+    },
+    "core-31-on-b6-full-o3": {
+      "exit_code": 0,
+      "code": null,
+      "events": 0,
+      "producer": 31,
+      "consumer": 31,
+      "sha256": "2d8572fc8ae1969606ceab6aaf241b4342c607bd087df45d09ab89c7c8bdace4",
+      "raw": "core-31-on-b6-full-o3.json"
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "batch": "B4D",
+  "exit": 0,
+  "control_exit": 0,
+  "observed_rejections": 7,
+  "expected_rejections": 7,
+  "original_inputs_unchanged": true,
+  "cases": [
+    {
+      "case": "count_missing_one",
+      "expected": "精确入口计数",
+      "exit": 1,
+      "reason": "精确入口计数缺项或不符"
+    },
+    {
+      "case": "missing_platform_declared_complete",
+      "expected": "缺平台",
+      "exit": 1,
+      "reason": "缺平台"
+    },
+    {
+      "case": "version_replaced",
+      "expected": "版本字段",
+      "exit": 1,
+      "reason": "版本字段不符"
+    },
+    {
+      "case": "tutorial_golden_replaced",
+      "expected": "教程黄金",
+      "exit": 1,
+      "reason": "教程黄金或源码与冻结字节不符"
+    },
+    {
+      "case": "registry_upgraded_without_authorization",
+      "expected": "registry 未授权升级",
+      "exit": 1,
+      "reason": "registry 未授权升级"
+    },
+    {
+      "case": "registry_upgraded_without_evidence",
+      "expected": "registry 缺证升级",
+      "exit": 1,
+      "reason": "registry 缺证升级"
+    },
+    {
+      "case": "handoff_field_missing",
+      "expected": "B4 交接缺字段",
+      "exit": 1,
+      "reason": "B4 交接缺字段"
+    }
+  ]
+}

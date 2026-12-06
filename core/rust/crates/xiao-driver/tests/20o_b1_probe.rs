@@ -1,4 +1,13 @@
-//! 20O-B0/FIX-A 探测与 FIX-B error_code 前置回归；不实现七库接口。
+//! 20O-B0/FIX-A 探测、FIX-B 前置及 B1-IMP 产品回归；库函数体来自 stdlib。
+
+#[path = "support/b1_imp.rs"]
+mod b1_imp;
+
+#[path = "support/b2_divide.rs"]
+mod b2_divide;
+
+#[path = "20o_b2_a_support/mod.rs"]
+mod b2_a;
 
 use std::fs;
 use std::io::Read;
@@ -89,6 +98,28 @@ fn fix_b_cases() -> Vec<(&'static str, FrontendRequest, String)> {
     phase_cases("fix-b", &FIX_B_CASES)
 }
 
+/// 读取公开产品样例和独立黄金，每个模块使用自己的固定目录。
+fn imp_cases() -> Vec<(&'static str, FrontendRequest, String)> {
+    b1_imp::case_names()
+        .map(|module| {
+            let directory = repository_root().join(format!("tests/fixtures/20o-b1/imp/{module}"));
+            let path = directory.join("product.xiao");
+            let golden: serde_json::Value = serde_json::from_str(
+                &fs::read_to_string(directory.join("golden.json")).expect("读取 B1-IMP 黄金"),
+            )
+            .expect("B1-IMP 黄金 JSON");
+            (
+                module,
+                FrontendRequest::from_text_at(
+                    fs::read_to_string(&path).expect("读取 B1-IMP 产品样例"),
+                    path,
+                ),
+                golden["stdout"].as_str().expect("B1-IMP stdout").to_owned(),
+            )
+        })
+        .collect()
+}
+
 /// 读取指定阶段的完整黄金并严格核对场景集合数量。
 fn phase_cases(phase: &str, ids: &[&'static str]) -> Vec<(&'static str, FrontendRequest, String)> {
     let root = repository_root().join(format!("tests/fixtures/20o-b1/{phase}"));
@@ -140,7 +171,7 @@ fn assert_vm(
 }
 
 #[test]
-/// 原七项与 FIX-A 七项真实源码均经完整前端/生产 VM，不把编译成功当执行成功。
+/// 旧探测、FIX-B 与已落地 IMP 产品均经完整前端/生产 VM，不以编译成功代替执行。
 fn b1_capabilities_have_vm_golden_outputs() {
     for (module, expected) in CASES {
         let request = fixture_request(module);
@@ -164,6 +195,15 @@ fn b1_capabilities_have_vm_golden_outputs() {
         assert_vm(&request, &artifact, &expected, Duration::from_secs(10));
         println!("20O-B1-FIX-B-PROBE case={id} backend=vm result=success");
     }
+    for (module, request, expected) in imp_cases() {
+        let artifact = FrontendCompiler::new()
+            .compile(&request)
+            .unwrap_or_else(|error| panic!("IMP {module}: {error:?}"));
+        assert_vm(&request, &artifact, &expected, Duration::from_secs(60));
+        println!("20O-B1-IMP-PROBE case={module} backend=vm result=success");
+    }
+    b2_a::vm_suite();
+    b2_divide::vm_suite();
 }
 
 #[test]
@@ -307,8 +347,8 @@ fn error_code_vm_allocation_failure_preserves_source_and_recovers() {
 }
 
 #[test]
-/// 真实字节码/归档先验证所需 ABI，当前产物接受 1.18、拒绝 1.16/1.17 Runtime。
-fn error_code_portable_artifacts_require_runtime_1_18() {
+/// 真实字节码/归档先验证所需 ABI，当前产物要求当前精确ABI，并拒绝1.16/1.17/1.18 Runtime。
+fn error_code_portable_artifacts_require_current_runtime() {
     let request = FrontendRequest::from_text("print(error_code(Error(code = \"portable\")))\n");
     let artifact = FrontendCompiler::new().compile(&request).unwrap();
     let program = xiao_bytecode::lower_program(&artifact.ir);
@@ -318,18 +358,19 @@ fn error_code_portable_artifacts_require_runtime_1_18() {
     let file = xiao_bytecode::decode_xiaoc(&bytes).unwrap();
     assert_eq!(
         u64::from(file.header.runtime_abi_min),
-        xiao_runtime_abi::encoded_abi_version(1, 18)
+        xiao_runtime_abi::ABI_ENCODED_VERSION
     );
     assert_eq!(file.header.runtime_abi_min, file.header.runtime_abi_max);
     xiao_bytecode::validate_runtime_requirements(
         &file.header,
-        xiao_runtime_abi::encoded_abi_version(1, 18),
+        xiao_runtime_abi::ABI_ENCODED_VERSION,
         xiao_runtime_abi::XIAOC_SUPPORTED_CONCURRENCY_FEATURES,
     )
     .unwrap();
     let index = xiao_artifacts::ArchiveIndex {
         schema_major: xiao_artifacts::INDEX_SCHEMA_MAJOR,
         schema_minor: xiao_artifacts::INDEX_SCHEMA_MINOR,
+        generator_version: None,
         entry: "main.xiaoc".to_owned(),
         entries: Vec::new(),
         dependency_lock_digest: "0".repeat(64),
@@ -372,7 +413,7 @@ fn error_code_portable_artifacts_require_runtime_1_18() {
             .code(),
         "X17-XAR-007"
     );
-    for minor in [16, 17] {
+    for minor in [16, 17, 18] {
         assert!(
             xiao_bytecode::validate_runtime_requirements(
                 &file.header,
@@ -806,8 +847,8 @@ fn assert_native_error_code_failure_cleanup(
             let llvm_path = root.join(format!("injected-{case}-o{level}.ll"));
             fs::write(&llvm_path, &text).expect("写测试专用 LLVM");
             // 将 shim 对象置于静态库之前，避免 ELF 链接器的一次扫描漏掉它的 Runtime 引用。
-            let linked = Command::new(&toolchain.clang)
-                .args(["-target", target.triple.as_str(), &format!("-O{level}")])
+            let mut link = Command::new(&toolchain.clang);
+            link.args(["-target", target.triple.as_str(), &format!("-O{level}")])
                 .arg(&llvm_path)
                 .arg(&object)
                 .arg(
@@ -816,7 +857,12 @@ fn assert_native_error_code_failure_cleanup(
                         .as_ref()
                         .expect("真实 Runtime staticlib"),
                 )
-                .args(&toolchain.native_static_libraries)
+                .args(&toolchain.native_static_libraries);
+            if target.object_format == xiao_codegen_llvm::ObjectFormat::Coff {
+                // Rust 静态库按 CGU 合并，非密码程序也会拉入 getrandom 的 BCrypt 引用。
+                link.args(["-Wl,bcrypt.lib,advapi32.lib"]);
+            }
+            let linked = link
                 .arg("-o")
                 .arg(&executable)
                 .output()
@@ -835,7 +881,7 @@ fn assert_native_error_code_failure_cleanup(
 
 #[test]
 #[ignore = "需要显式 LLVM/MSVC 或平台链接器、Runtime staticlib；维护回归三平台精确执行并校验一项通过"]
-/// 原七项与 FIX-A 七项同源 IR 分别匹配 VM/native 黄金，原生退出零且 stderr 为空。
+/// 旧探测/FIX-B 保留黄金，IMP 产品另跑 O0/O3；原生退出零且 stderr 为空。
 fn b1_capabilities_match_native_golden_outputs() {
     let (target, toolchain) = native_toolchain();
     let root = ProbeDirectory::new();
@@ -911,7 +957,7 @@ fn b1_capabilities_match_native_golden_outputs() {
                     .expect("真实原生产物元数据");
                 assert_eq!(
                     metadata.runtime_abi_min,
-                    xiao_runtime_abi::encoded_abi_version(1, 18)
+                    xiao_runtime_abi::ABI_ENCODED_VERSION
                 );
                 let mut previous = metadata.clone();
                 previous.runtime_abi_min = xiao_runtime_abi::encoded_abi_version(1, 17);
@@ -923,7 +969,7 @@ fn b1_capabilities_match_native_golden_outputs() {
                         .code,
                     "X17-XAR-007"
                 );
-                for minor in [16, 17] {
+                for minor in [16, 17, 18] {
                     let support = xiao_codegen_llvm::NativeRuntimeSupport {
                         runtime_abi: xiao_runtime_abi::encoded_abi_version(1, minor),
                         ..Default::default()
@@ -955,5 +1001,46 @@ fn b1_capabilities_match_native_golden_outputs() {
             );
         }
     }
+    for (module, request, expected) in imp_cases() {
+        let artifact = FrontendCompiler::new()
+            .compile(&request)
+            .unwrap_or_else(|error| panic!("IMP {module}: {error:?}"));
+        assert_vm(&request, &artifact, &expected, Duration::from_secs(60));
+        for level in [0, 3] {
+            let options = xiao_codegen_llvm::CodegenOptions::for_target(target.clone())
+                .with_optimization_level(level)
+                .unwrap();
+            let executable = root.0.join(format!(
+                "imp-{module}-o{level}{}",
+                std::env::consts::EXE_SUFFIX
+            ));
+            let build = NativeBuildRequest::new(
+                request.clone(),
+                target.clone(),
+                toolchain.clone(),
+                executable,
+            )
+            .with_codegen_options(options);
+            let native = FrontendNativeDriver::new()
+                .build_artifact(&artifact, &build)
+                .unwrap_or_else(|error| panic!("IMP {module} O{level}: {error}"));
+            let output = native_output(&native.native.executable, Duration::from_secs(60));
+            assert_eq!(
+                output.status.code(),
+                Some(0),
+                "IMP {module} O{level}: {output:?}"
+            );
+            assert_eq!(output.stdout, expected.as_bytes(), "IMP {module} O{level}");
+            assert!(
+                output.stderr.is_empty(),
+                "IMP {module} O{level}: {output:?}"
+            );
+            println!(
+                "20O-B1-IMP-PROBE case={module} backend=vm/native optimization={level} result=success"
+            );
+        }
+    }
     assert_native_error_code_failure_cleanup(&target, &toolchain, &root.0);
+    b2_a::native_suite();
+    b2_divide::native_suite();
 }

@@ -1,0 +1,9 @@
+# 原始作业日志、命令输出和封存包按字节复核。
+.gitattributes text eol=lf
+*.log -text whitespace=-blank-at-eol,-blank-at-eof
+*.stderr -text whitespace=-blank-at-eol,-blank-at-eof
+*.exit -text whitespace=cr-at-eol
+*.zip binary
+*.json text eol=lf
+ci/*.json -text whitespace=cr-at-eol
+windows-processor.json -text whitespace=cr-at-eol

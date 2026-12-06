@@ -194,7 +194,7 @@ fn malformed_xcon_never_enters_native_trampoline() {
             }],
             RuntimeHandle::current().id(),
             RuntimeHandle::current().id(),
-            "en-US".to_owned(),
+            NativeEntryContext::capture("en-US".to_owned()),
         );
         assert!(
             matches!(outcome, NativeEntryOutcome::Error(NativeErrorPacket::Recoverable(error))
@@ -235,7 +235,7 @@ fn native_xcon_maximum_depth_round_trips_through_trampoline() {
         vec![NativeRawValue { transfer }],
         runtime_id,
         runtime_id,
-        "en-US".to_owned(),
+        NativeEntryContext::capture("en-US".to_owned()),
     );
     let NativeEntryOutcome::Value(NativeRawValue {
         transfer: VmTransferValue::Xcon(actual),
@@ -371,7 +371,7 @@ fn native_trampoline_resets_worker_checkpoint_and_inherits_locale() {
                 Vec::new(),
                 runtime_id,
                 runtime_id,
-                "en-US".to_owned(),
+                NativeEntryContext::capture("en-US".to_owned()),
             );
             (
                 matches!(outcome, NativeEntryOutcome::Value(_)),
@@ -518,7 +518,7 @@ fn native_external_cancellation_checks_safe_point_wait_and_lock_wait() {
 }
 
 #[test]
-/// C-7/C-8 观察真实等待位后取消宿主令牌，验证原生 lock C ABI 从阻塞中返回 027。
+/// C-7/C-8 等到真实锁阻塞后取消，并核对 join 时 worker 已归还共享引用。
 fn native_blocked_lock_wait_is_cancelled_by_host_token() {
     let runtime = RuntimeHandle::create();
     let shared = SharedHandle::new(
@@ -526,9 +526,11 @@ fn native_blocked_lock_wait_is_cancelled_by_host_token() {
         runtime.id(),
         SharedTag::Mut,
     );
+    let observed = shared.downgrade();
     let held = shared
         .lock_owned(&RuntimeCancellation::default(), || false)
         .unwrap();
+    let (cancelled_tx, cancelled_rx) = std::sync::mpsc::channel();
     let child_shared = shared.clone();
     let child = crate::scheduler::spawn_cooperative(&runtime, move |_| {
         let mut value = value_from_handle(box_object(ConcurrencyObject::SharedMut(child_shared)));
@@ -541,6 +543,7 @@ fn native_blocked_lock_wait_is_cancelled_by_host_token() {
             matches!(take_native_error_packet(), Some(NativeErrorPacket::Recoverable(error))
             if error.code() == crate::CONCURRENCY_CANCELLED_CODE)
         );
+        cancelled_tx.send(()).unwrap();
         crate::abi::xiao_runtime_value_release(&mut value);
     })
     .unwrap();
@@ -552,9 +555,21 @@ fn native_blocked_lock_wait_is_cancelled_by_host_token() {
         );
         std::thread::yield_now();
     }
+    drop(shared);
     child.cancel();
-    child.join().unwrap();
+    // 锁入口确认返回 027 之前仍由主线程持锁，保证回归确实验证阻塞取消。
+    cancelled_rx
+        .recv_timeout(std::time::Duration::from_secs(2))
+        .expect("持锁期间 worker 必须完成阻塞取消");
     drop(held);
+    child.join_interruptible(|| false).unwrap();
+    assert!(observed.upgrade().is_none(), "join 返回时共享对象已经销毁");
+
+    let _trace = crate::memory::start_release_trace();
+    drop(observed);
+    let events = crate::memory::take_release_events();
+    assert_eq!(events.len(), 1, "最后的观察弱句柄只归还一次");
+    assert_eq!(events[0].action, crate::memory::ReleaseAction::WeakRelease);
     runtime.try_close().unwrap();
 }
 

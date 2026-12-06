@@ -1,0 +1,38 @@
+{
+  "argv": [
+    "cargo",
+    "test",
+    "--locked",
+    "--release",
+    "--target",
+    "aarch64-apple-darwin",
+    "-p",
+    "xiao-driver",
+    "--test",
+    "20o_b3_log_tutorial",
+    "log_tutorial_matches_native_golden",
+    "--",
+    "--exact",
+    "--nocapture",
+    "--ignored"
+  ],
+  "cwd": "/Users/runner/work/Xiao/Xiao/core/rust",
+  "exit": 0,
+  "exact_pass": true,
+  "environment": {
+    "XIAO_TARGET_TRIPLE": "aarch64-apple-darwin",
+    "XIAO_B3_LOG_TEST_ROOT": "/Users/runner/work/_temp/b3-5d-log/log_tutorial_matches_native_golden",
+    "CC_PRINT_OPTIONS": "1",
+    "CC_PRINT_OPTIONS_FILE": "/Users/runner/work/_temp/b3-5d-log/log_tutorial_matches_native_golden/clang.log"
+  },
+  "stdout": {
+    "path": "/Users/runner/work/_temp/b3-5d-log/log_tutorial_matches_native_golden/stdout.log",
+    "bytes": 3027,
+    "sha256": "1a14d2ac25ecf96dd819b7fdb87b183dc1525c62d1830282b81901984c3f291f"
+  },
+  "stderr": {
+    "path": "/Users/runner/work/_temp/b3-5d-log/log_tutorial_matches_native_golden/stderr.log",
+    "bytes": 228,
+    "sha256": "8116fe4bc399dccb3d3ebb5c3de4dbad37abb2cdd13d506a664ab2fba19bbf30"
+  }
+}

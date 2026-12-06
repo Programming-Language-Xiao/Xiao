@@ -5,10 +5,12 @@
 > 22A/22A-FIX 的 API、ABI、Send/Sync 和诊断已冻结；22B 的静态字段和 22C-FIX.1 的 VM 行为是
 > 本批的输入，本批不重新决定语言语义。
 >
-> 状态：**已完成（2026-10-31，经 22D-FIX.1 收尾）**。代码提交 `ab92df1` 的
-> Windows/Linux/macOS 原生门禁、Linux workspace 默认测试及完整 workspace gates 全部通过。
-> 当前同 IR 差分为 12 个成功、16 个运行时错误和一个嵌套 detached 场景；C-1～C-11
-> 按规定验证层次关闭，九条退出条件与最终证据见 §9.3；§9.2 保留前一轮基线。
+> 状态 **22D-FIX.2 已验收（2026-11-27，`22d_open=false`）**。早期代码提交
+> `ab92df1` 的 Windows/Linux/macOS 原生门禁、Linux workspace 默认测试及完整 workspace
+> gates 全部通过。当前同 IR 差分为 12 个成功、16 个运行时错误和一个嵌套 detached 场景；
+> C-1～C-11 按规定验证层次关闭，九条退出条件与最终证据见 §9.3；§9.2 保留前一轮基线。
+> 2026-11-19 起 B6-4、B7 和 B3-3 维护出现三处间歇释放差分，阶段重开。修复产品
+> `3506455e` 已通过三平台重复差分和受影响的 fs 回验。[22D-FIX.2 收口证据](assets/22d-fix2/entry-20261126/README.md)
 > D-2/D-5 沿用标签 18、ABI 1.17 和不透明锁守卫；`stdlib/concurrent.xiao`、原生元数据
 > 与发布兼容已由 22E 接续验收，不修改 32B 共享头、冻结 API、Send/Sync 表或诊断编号。
 
@@ -234,12 +236,19 @@ VM（未优化/优化字节码）和 NativeBuild，比较：
 调度时序只允许在夹具声明的可交换集合中差异；不得用“结果碰巧相同”代替事件/释放记录
 比较。
 
-当前释放投影按首次释放归一化对象 ID，过滤 native `ConcurrencyRelease` 包装盒子事件，
-压缩同一对象同一动作的相邻重复；保留不同对象和动作之间的顺序，以及 shared 析构、
-弱引用和 guard 释放。运行中取消夹具以锁轮询握手，轮询次数和临时 guard 数量取决于
-调度；该夹具比较 027、退出码及 finally 的精确输出，分别确认两侧产生释放记录，
-不对其逐事件序列作相等断言。其余五个成功、八个错误和一个 detached 场景逐事件比较
-上述释放投影。这验证的是投影后的完整顺序，临时别名引用计数不属于差分相等条件。
+投影 v2 先校验 TSV 行号与字段，过滤原生包装盒的 `concurrency_release`。各对象分别
+归并连续的 `strong_release` 或 `shared_release`，所以被其他对象隔开的别名也能归并。
+每个 `destroy`、`shared_destroy`、`weak_release` 和 `lock_guard_release` 都逐条校验。
+比较两侧的生命周期多重集合，以及用生命周期签名标记的终态动作流。同签名的对象可以
+互换，动作与出现次数仍须相等。每个夹具输出 `22D-TRACE` 的对象数、终态数与投影版本。
+
+`detach-success` 允许两个独立打印对象交换，两侧各须销毁两个对象。四个握手取消
+夹具先验证各对象生命周期，再比较稳定共享对象的终态，且两侧都须归还 guard。
+`native-wait-027` 须见一组共享对象终态，其余三个握手取消夹具各须见两组。
+`native-lock-wait-027` 每侧须有 `gate`、`ready` 两组完整终态，同时有受控取消预检查的回归。
+`native-running-cancellation-finally` 校验 027、退出码和 finally 的精确输出，分别核对两侧产生
+合法释放记录。`lock-guard-scope-release` 每侧须有两个各归还一次的 guard。
+[22D-FIX.2 投影 v2](22d-fix2-release-order-stability-plan.md#四投影-v2-设计)
 
 ### 5.3 反向与门禁
 
@@ -470,6 +479,32 @@ C-1～C-11 及 §六九条退出条件按上述层次完成验收，22D 与 22D-
 ## 十、状态
 
 - 阶段代号：22D；
-- 当前状态：**已完成（2026-10-31）**；代码 `ab92df1` 的 12/16/1 差分、三平台 C 布局对象及完整门禁通过；C-1～C-11 和九条退出条件的验证层次、降级理由与实际运行号见 §9.3；原 P3 六项见 §9.1；
-- 当前工作批：22D-FIX.1 已关闭；22E 标准库/原生产物元数据尚未实施；
-- 22D 完成后，22E 只消费本批稳定的并发行为和已有 ABI，不反向修改 22D 的跨平台结论。
+- 当前状态为 **阶段关闭（2026-11-27，`22d_open=false`）**。`ab92df1` 的 12/16/1 差分、三平台 C 布局对象和完整门禁是 22D-FIX.1 的历史验收点。后续维护回归的修复产品为 `3506455e`。[22D-FIX.2](22d-fix2-release-order-stability-plan.md)
+- 三平台完整差分各 10 轮，Windows 单夹具各 50 轮，Linux 和 macOS 单夹具各 30 轮。Windows 本机另单跑 F1 100 轮。每轮保存实际退出码和原始 TSV。[重复矩阵](assets/22d-fix2/entry-20261126/README.md#重复执行)
+- 2026-11-27 另在固定产品 `3506455e` 的干净 worktree 重跑 local F1 100 轮和 Windows 完整/单夹具矩阵；两份 local 矩阵记录 `source_unchanged=true`，严格 `audit.py` 通过，`source_validation.mode=strict`。
+- 22D 关闭后，22E 只消费本批稳定的并发行为和已有 ABI，不反向修改 22D 的冻结结论。
+
+## 十一、后续维护回归
+
+2026-11-19，Windows 完整释放差分出现三个失败点，统一登记为待归因的间歇性差分。
+
+| 夹具 | 失败样本 | 后续观测 |
+| --- | --- | --- |
+| `native-lock-wait-027` | `97d5f288` 的 B6-4 Windows 首轮作业，原生轨迹投影只有一组对象销毁与弱引用释放，VM 有两组 | 同一提交、Runtime 和 Clang 的两次 Runner 复跑通过，镜像版本已更新。本机隔离的 25 轮均通过 |
+| `xcon-bounded-string-success` | `58176ff5` 本机完整入口第 2 轮，VM 与原生的完整对象释放顺序断言失败 | 保留两侧原始轨迹 |
+| `spawn-join-str-multiargument` | `58176ff5` 本机完整入口第 4 轮，VM 与原生的完整对象释放顺序断言失败 | 保留两侧原始轨迹 |
+
+本机完整入口共五轮，三轮通过，两轮在到达 `native-lock-wait-027` 前退出。组件修复快照 `e1191445` 的三平台维护只有一轮通过记录。B6-5 与 B7 沿用 `22d_open=true`，后续复现保留两侧原始轨迹。[原作业及复跑证据](assets/20o-b2-b/entry-20261119-b6-4-followup/README.md#windows-22d)
+
+2026-11-26 复核：`xcon-bounded-string-success` 在 B3-3 修复快照的 Windows 维护
+attempt 1 再次失败，断言显示原生多出被其他对象隔开的 `strong_release` 别名，两侧三个
+`destroy` 均在；attempt 2 同源码通过。该形态与 §5.2“临时别名引用计数不属于差分相等
+条件”不一致，先归投影实现问题；`native-lock-wait-027` 缺一组稳定共享对象，不能按同一
+路径放行。三例的判别、投影 v2、F1 的 Runtime 调查和三平台复跑门槛见
+[22D-FIX.2](22d-fix2-release-order-stability-plan.md)。
+
+FIX.2 回放了 F2/F3 的原始 TSV，两侧对象销毁数和终态动作流一致。F1 在受控的
+锁调用取消预检查中复现了实际清理缺失，原生 worker 展开时漏还了已经复制的实参。
+修复产品让取消预检查和其余失败边共同归还实参，并将生成器由 25 升到 26 以区分旧产物。
+受控回归、100 轮 F1 复跑、三平台矩阵及门禁通过后于 2026-11-27 关闭 22D。
+[实施记录](22d-fix2-release-order-stability-plan.md#十二实施记录) · [验收回执](assets/22d-fix2/entry-20261126/status.json)

@@ -4,16 +4,20 @@
 //! 容器、函数和表的专门规则仍由各自子模块提供。
 
 use xiao_diagnostics::{DiagnosticParam, error_kind_of};
-use xiao_intrinsics::IntrinsicKind;
+use xiao_intrinsics::{
+    CMATH_DECLARATIONS, IntrinsicKind, ValueType, cmath_parameters, env_parameters, fs_parameters,
+    log_parameters, time_parameters,
+};
 use xiao_source::SourceSpan;
 use xiao_syntax::{
-    BinaryOperator, CallArgument, CallArgumentKind, Expression, LiteralKind, ScalarType,
-    UnaryOperator,
+    BinaryOperator, CallArgument, CallArgumentKind, Expression, FunctionParameterKind, LiteralKind,
+    ScalarType, UnaryOperator,
 };
 
-use crate::containers::ArrayType;
+use crate::containers::{ArrayType, DictType};
 use crate::conversion::{ConversionKind, can_assign, classify_conversion, is_numeric};
 use crate::diagnostics::*;
+use crate::functions::{FunctionParameterSignature, FunctionSignature};
 use crate::numeric::{
     binary_scalar_type, is_decimal_integer, parse_float_literal, parse_integer_literal,
 };
@@ -21,7 +25,78 @@ use crate::types::Type;
 
 use super::{RuntimeCheckKind, TypeChecker, TypedNode};
 
+/// 将宿主库声明中的语言类型映射到已有类型。
+fn host_intrinsic_type(value: ValueType) -> Type {
+    match value {
+        ValueType::Str => Type::scalar(ScalarType::Str),
+        ValueType::Int => Type::scalar(ScalarType::Int),
+        ValueType::Bool => Type::scalar(ScalarType::Bool),
+        ValueType::StrArray => Type::array(Type::scalar(ScalarType::Str)),
+        ValueType::StrIntDict => Type::DictTable(DictType::open(Type::scalar(ScalarType::Int))),
+        ValueType::None => Type::None,
+        ValueType::Lint => Type::scalar(ScalarType::Lint),
+        ValueType::Lfloat => Type::scalar(ScalarType::Lfloat),
+        ValueType::Float => Type::scalar(ScalarType::Float),
+        ValueType::FloatArray => Type::array(Type::scalar(ScalarType::Float)),
+        ValueType::IntArray => Type::array(Type::scalar(ScalarType::Int)),
+        ValueType::JsonValue => Type::JsonValue,
+        ValueType::Decimal => Type::Decimal,
+        ValueType::Fraction => Type::Fraction,
+        ValueType::RandomState => Type::RandomState,
+        ValueType::RegexProgram => Type::RegexProgram,
+        ValueType::Secret => Type::Secret,
+        ValueType::AeadKey => Type::AeadKey,
+        ValueType::TlsSession => Type::TlsSession,
+        _ => unreachable!("固定的宿主库类型"),
+    }
+}
+
 impl<'source> TypeChecker<'source> {
+    /// 显式lfloat声明的直接字面量沿文本接纳，不先窄化为宿主f64。
+    ///
+    /// 预算错误留到Runtime构造处正常捕获；不处理二元算术或新增转换组合。
+    pub(super) fn check_lfloat_declaration_literal(
+        &mut self,
+        expression: &Expression,
+    ) -> Option<Type> {
+        match expression {
+            Expression::Literal {
+                kind: LiteralKind::Float,
+                span,
+            } => {
+                let text = self.source.slice(*span).replace('_', "");
+                if matches!(
+                    crate::numeric_text::validate_numeric_text(
+                        &text,
+                        crate::numeric_text::NumericTextKind::Decimal
+                    ),
+                    Err(crate::numeric_text::NumericTextError::InvalidSyntax)
+                ) {
+                    return None;
+                }
+            }
+            Expression::Group { expression, .. } => {
+                self.check_lfloat_declaration_literal(expression)?;
+            }
+            Expression::Unary {
+                operator: UnaryOperator::Plus | UnaryOperator::Minus,
+                operand,
+                ..
+            } => {
+                self.check_lfloat_declaration_literal(operand)?;
+            }
+            _ => return None,
+        }
+        let ty = Type::scalar(ScalarType::Lfloat);
+        self.runtime_numeric_spans
+            .insert((expression.span().start(), expression.span().end()));
+        self.nodes.push(TypedNode {
+            span: expression.span(),
+            ty: ty.clone(),
+        });
+        Some(ty)
+    }
+
     /// 递归检查表达式并记录其旁路类型。
     pub(super) fn check_expression(&mut self, expression: &Expression) -> Type {
         let ty = match expression {
@@ -71,6 +146,10 @@ impl<'source> TypeChecker<'source> {
                 span,
             } => self.check_container_selector(source, step.as_deref(), selector, *span),
         };
+        if matches!(ty, Type::Scalar(ScalarType::Lint | ScalarType::Lfloat)) {
+            self.runtime_numeric_spans
+                .insert((expression.span().start(), expression.span().end()));
+        }
         self.nodes.push(TypedNode {
             span: expression.span(),
             ty: ty.clone(),
@@ -126,8 +205,15 @@ impl<'source> TypeChecker<'source> {
                 format!("名称 {} 在赋值前不能读取", self.display_name(name)),
             );
         }
-        let instantiated = self.context.instantiate(binding.scheme());
-        self.context.apply(&instantiated)
+        let instantiated = self.instantiate_checked(binding.scheme(), name.span);
+        let ty = self.context.apply(&instantiated);
+        if ty.is_crypto_handle()
+            && let Some(frame) = &self.current_function
+            && !self.environment.has_binding_since(&key, frame.scope_depth)
+        {
+            self.check_data_storage(&ty, name.span);
+        }
+        ty
     }
 
     /// 检查一元运算的操作数和结果类型。
@@ -213,7 +299,10 @@ impl<'source> TypeChecker<'source> {
         }
         let left_type = self.check_expression(left);
         let right_type = self.check_expression(right);
-        if matches!(operator, BinaryOperator::Is | BinaryOperator::IsNot) {
+        if matches!(operator, BinaryOperator::Is | BinaryOperator::IsNot)
+            || left_type.is_data_value()
+            || right_type.is_data_value()
+        {
             self.type_error(
                 INVALID_OPERANDS_CODE,
                 "x02.type.invalid_binary_operands",
@@ -227,6 +316,8 @@ impl<'source> TypeChecker<'source> {
             );
             return Type::Dynamic;
         }
+        self.check_data_storage(&left_type, left.span());
+        self.check_data_storage(&right_type, right.span());
         if super::set_operations::should_attempt_set_semantics(operator, &left_type, &right_type) {
             return self
                 .check_set_operation_types(operator, &left_type, &right_type, span)
@@ -546,6 +637,24 @@ impl<'source> TypeChecker<'source> {
         }
     }
 
+    /// 检查并登记长度调用，复用 VM 已有的容器长度指令。
+    fn check_length_call(&mut self, arguments: &[CallArgument], span: SourceSpan) -> Type {
+        if let [argument] = arguments
+            && argument.kind == CallArgumentKind::Positional
+        {
+            let value = self.check_expression(&argument.value);
+            if value.is_container() || value.is_dynamic() || value == Type::scalar(ScalarType::Str)
+            {
+                self.length_calls.insert((span.start(), span.end()));
+            } else {
+                self.call_error(span, "len 需要字符串或容器");
+            }
+        } else {
+            self.call_error(span, "len 需要一个位置参数");
+        }
+        Type::scalar(ScalarType::Int)
+    }
+
     /// 检查标量转换、预留内建函数和 HM 函数调用。
     fn check_call(
         &mut self,
@@ -595,6 +704,76 @@ impl<'source> TypeChecker<'source> {
             self.record_intrinsic_call(callee, span);
             return self.check_scalar_call(target, arguments, span);
         }
+        if let Expression::Name(name) = callee
+            && !name.backticked
+            && name.unquoted_text(self.source) == "len"
+            && self.environment.lookup(&self.name_key(*name)).is_none()
+        {
+            return self.check_length_call(arguments, span);
+        }
+        if let Some(declaration) = self.intrinsic_decl(callee)
+            && declaration.kind == IntrinsicKind::Cmath
+        {
+            self.record_intrinsic_call(callee, span);
+            return self.check_cmath_intrinsic_call(declaration, arguments, span);
+        }
+        if let Some(declaration) = self.intrinsic_decl(callee)
+            && matches!(
+                declaration.kind,
+                IntrinsicKind::Time
+                    | IntrinsicKind::Fs
+                    | IntrinsicKind::Env
+                    | IntrinsicKind::Log
+                    | IntrinsicKind::Data
+                    | IntrinsicKind::Crypto
+            )
+        {
+            self.record_intrinsic_call(callee, span);
+            let parameters = time_parameters(declaration.id)
+                .or_else(|| fs_parameters(declaration.id))
+                .or_else(|| env_parameters(declaration.id))
+                .or_else(|| log_parameters(declaration.id))
+                .or_else(|| match declaration.vm_binding {
+                    xiao_intrinsics::VmBinding::Data(operation) => Some(operation.parameters()),
+                    xiao_intrinsics::VmBinding::Crypto(operation) => Some(operation.parameters()),
+                    _ => None,
+                })
+                .expect("宿主库形参已在契约表校验");
+            let parameters: Vec<_> = parameters
+                .iter()
+                .map(|&(name, ty)| FunctionParameterSignature {
+                    name: format!("ascii:{name}"),
+                    kind: FunctionParameterKind::PositionalOrKeyword,
+                    ty: host_intrinsic_type(ty),
+                    has_default: false,
+                })
+                .collect();
+            let signature = FunctionSignature::new(
+                format!("ascii:{}", declaration.public_name),
+                parameters,
+                host_intrinsic_type(declaration.signature.return_type),
+                span,
+            );
+            return self.check_function_arguments(&signature, arguments, span);
+        }
+        if let Some(declaration) = self.intrinsic_decl(callee)
+            && declaration.kind == IntrinsicKind::Args
+        {
+            self.record_intrinsic_call(callee, span);
+            let string = Type::scalar(ScalarType::Str);
+            let result = match declaration.signature.return_type {
+                ValueType::Str => string,
+                ValueType::StrArray => Type::array(string),
+                _ => unreachable!("固定的 args 返回类型"),
+            };
+            let signature = FunctionSignature::new(
+                format!("ascii:{}", declaration.public_name),
+                vec![],
+                result,
+                span,
+            );
+            return self.check_function_arguments(&signature, arguments, span);
+        }
         if self
             .intrinsic_decl(callee)
             .is_some_and(|decl| decl.kind == IntrinsicKind::Input)
@@ -623,6 +802,13 @@ impl<'source> TypeChecker<'source> {
         }
         if self
             .intrinsic_decl(callee)
+            .is_some_and(|decl| decl.kind == IntrinsicKind::LfloatDivide)
+        {
+            self.record_intrinsic_call(callee, span);
+            return self.check_lfloat_divide_call(arguments, span);
+        }
+        if self
+            .intrinsic_decl(callee)
             .is_some_and(|decl| decl.kind == IntrinsicKind::ErrorCode)
         {
             self.record_intrinsic_call(callee, span);
@@ -634,7 +820,8 @@ impl<'source> TypeChecker<'source> {
         {
             self.record_intrinsic_call(callee, span);
             for argument in arguments {
-                self.check_expression(&argument.value);
+                let actual = self.check_expression(&argument.value);
+                self.check_data_storage(&actual, argument.span);
             }
             return Type::None;
         }
@@ -666,6 +853,123 @@ impl<'source> TypeChecker<'source> {
             return self.check_set_mutation_intrinsic_call(declaration.kind, arguments, span);
         }
         self.check_function_value_call(callee, arguments, span)
+    }
+
+    /// 检查一元/二元 cmath 原语；使用冻结参数表和既有位置/命名匹配规则。
+    fn check_cmath_intrinsic_call(
+        &mut self,
+        declaration: &'static xiao_intrinsics::IntrinsicDecl,
+        arguments: &[CallArgument],
+        span: SourceSpan,
+    ) -> Type {
+        let Some(parameters) = cmath_parameters(declaration.id) else {
+            self.call_error(span, "cmath intrinsic ID 缺少冻结参数表");
+            return Type::Dynamic;
+        };
+        let Some((expected_name, _, _)) = declaration
+            .id
+            .get()
+            .checked_sub(34)
+            .and_then(|index| CMATH_DECLARATIONS.get(index as usize))
+        else {
+            self.call_error(span, "cmath intrinsic ID 超出冻结范围");
+            return Type::Dynamic;
+        };
+        if declaration.public_name != *expected_name
+            || declaration.signature.return_type != ValueType::Float
+            || declaration.signature.parameter != ValueType::Float
+            || declaration.signature.arity
+                != if parameters.len() == 1 {
+                    xiao_intrinsics::Arity::One
+                } else {
+                    xiao_intrinsics::Arity::Two
+                }
+        {
+            self.call_error(span, "cmath intrinsic 声明签名与冻结参数表不一致");
+            return Type::Dynamic;
+        }
+        let mut signature_parameters = Vec::with_capacity(parameters.len());
+        for &(name, parameter_type) in parameters {
+            if parameter_type != ValueType::Float {
+                self.call_error(span, "cmath intrinsic 参数表必须全部为 float");
+                return Type::Dynamic;
+            }
+            signature_parameters.push(FunctionParameterSignature {
+                name: format!("ascii:{name}"),
+                kind: FunctionParameterKind::PositionalOrKeyword,
+                ty: Type::scalar(ScalarType::Float),
+                has_default: false,
+            });
+        }
+        let signature = FunctionSignature::new(
+            format!("ascii:cmath-{}", declaration.id.get()),
+            signature_parameters,
+            Type::scalar(ScalarType::Float),
+            span,
+        );
+        self.check_function_arguments(&signature, arguments, span)
+    }
+
+    /// 显式除法只接受冻结四参数；动态类型和值域在调用时检查，保留实参求值顺序。
+    fn check_lfloat_divide_call(&mut self, arguments: &[CallArgument], span: SourceSpan) -> Type {
+        let shapes: Vec<_> = arguments
+            .iter()
+            .map(|argument| {
+                if argument.name.as_ref().is_some_and(|name| name.backticked) {
+                    return ("spread", None);
+                }
+                (
+                    match argument.kind {
+                        CallArgumentKind::Positional => "positional",
+                        CallArgumentKind::Keyword => "keyword",
+                        _ => "spread",
+                    },
+                    argument
+                        .name
+                        .as_ref()
+                        .map(|name| name.unquoted_text(self.source)),
+                )
+            })
+            .collect();
+        let order = xiao_intrinsics::lfloat_divide_argument_order(&shapes);
+        let actual: Vec<_> = arguments
+            .iter()
+            .map(|arg| self.check_expression(&arg.value))
+            .collect();
+        let Some(order) = order else {
+            self.call_error(
+                span,
+                "lfloat_divide 需要 numerator、denominator、precision、rounding 四个必填参数",
+            );
+            return Type::scalar(ScalarType::Lfloat);
+        };
+        for (parameter, index) in order.into_iter().enumerate() {
+            let expected = Type::scalar(match parameter {
+                0 | 1 => ScalarType::Lfloat,
+                2 => ScalarType::Int,
+                _ => ScalarType::Str,
+            });
+            let actual = self.context.apply(&actual[index]);
+            if actual != expected && !matches!(actual, Type::Dynamic | Type::Variable(_)) {
+                self.type_error_with_params(
+                    FUNCTION_CALL_CODE,
+                    "x04.type.call_argument_type",
+                    arguments[index].value.span(),
+                    format!("lfloat_divide 需要 {expected}，实际为 {actual}"),
+                    [
+                        (
+                            "expected".to_owned(),
+                            DiagnosticParam::Text(expected.to_string()),
+                        ),
+                        (
+                            "actual".to_owned(),
+                            DiagnosticParam::Text(actual.to_string()),
+                        ),
+                    ],
+                );
+            }
+        }
+        Type::scalar(ScalarType::Lfloat)
     }
 
     /// 内建错误读取只接受一个位置错误对象，动态边界在执行时检查。
@@ -843,6 +1147,7 @@ impl<'source> TypeChecker<'source> {
         }
         let array_type = self.check_expression(&arguments[0].value);
         let value_type = self.check_expression(&arguments[1].value);
+        self.check_data_storage(&value_type, arguments[1].value.span());
         if !matches!(
             array_type,
             Type::Array(_) | Type::Dynamic | Type::Variable(_)
@@ -1099,7 +1404,10 @@ impl<'source> TypeChecker<'source> {
         }
         if error_kind_of(name).is_some() {
             for argument in arguments {
-                self.check_expression(&argument.value);
+                let value = self.check_expression(&argument.value);
+                if value.is_crypto_handle() {
+                    self.check_data_storage(&value, argument.span);
+                }
             }
             return Some(Type::Dynamic);
         }
@@ -1217,10 +1525,19 @@ impl<'source> TypeChecker<'source> {
         span: SourceSpan,
     ) -> Type {
         let callee_type = self.check_expression(callee);
+        let static_signature = matches!(callee_type, Type::Function { .. });
         let argument_types = arguments
             .iter()
             .map(|argument| {
                 let ty = self.check_expression(&argument.value);
+                if !static_signature
+                    || matches!(
+                        argument.kind,
+                        CallArgumentKind::Star | CallArgumentKind::DoubleStar
+                    )
+                {
+                    self.check_data_storage(&ty, argument.span);
+                }
                 if matches!(ty, Type::Array(_)) {
                     self.invalidate_array_length_after_mutation(&argument.value);
                 }

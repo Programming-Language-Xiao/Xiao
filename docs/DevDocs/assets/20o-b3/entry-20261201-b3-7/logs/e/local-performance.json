@@ -1,0 +1,2981 @@
+{
+  "local": {
+    "Windows": {
+      "attempt": "windows-3",
+      "target": "x86_64-pc-windows-msvc",
+      "runner_exit": 0,
+      "outputs": {
+        "performance.json": {
+          "path": "D:\\project\\Xiao\\b37e\\windows-3\\performance\\performance.json",
+          "bytes": 1217138,
+          "sha256": "2350a058cf7acd845de1125418bfcfe4a7cb2e7a49f0345335c64d5307656b59"
+        },
+        "source-before.json": {
+          "path": "D:\\project\\Xiao\\b37e\\windows-3\\performance\\source-before.json",
+          "bytes": 133654,
+          "sha256": "606a405cb1ff5eb677bdc10bb145ece90c5a126408d8af76445a8062902c439c"
+        },
+        "identity.json": {
+          "path": "D:\\project\\Xiao\\b37e\\windows-3\\performance\\identity.json",
+          "bytes": 3656,
+          "sha256": "14e71e799f6b5679cd5c72c03e9032ee5486e3445b19b126ef2fe6b423d3a20b"
+        },
+        "self-test.json": {
+          "path": "D:\\project\\Xiao\\b37e\\windows-3\\performance\\self-test.json",
+          "bytes": 579,
+          "sha256": "688a5ae0cb1f62039a8cc1979fe62470db3ba994c82c2a81a93bf0ef718eccc1"
+        },
+        "help.json": {
+          "path": "D:\\project\\Xiao\\b37e\\windows-3\\performance\\help.json",
+          "bytes": 502,
+          "sha256": "21e5722bf2ce5477bb1cd8eda7e2441430c5d4f3939c8f258421ed56b5bec20f"
+        },
+        "cargo.json": {
+          "path": "D:\\project\\Xiao\\b37e\\windows-3\\performance\\cargo.json",
+          "bytes": 833,
+          "sha256": "846fc83d0cdac9e0f3a9017e32049f1e159a5fb63c8bac9c668b6b11192e0973"
+        }
+      },
+      "source_base": {
+        "commit": "c93d3cef54de375c97b77abed2cc824e6e5c9454",
+        "tree": "b2db37de8a16424e63633bd22c2a683b3a2d37b3"
+      },
+      "runtime": {
+        "native": {
+          "bytes": 28053484,
+          "path": "runtime/xiao_runtime-cc614844e2614bb9.lib",
+          "sha256": "13b5f02df654ad97f5c091a7fa05394edabbc5e3ff4532d27d1f9389397c7d71"
+        },
+        "vm": {
+          "bytes": 8036720,
+          "path": "runtime/libxiao_runtime-cc614844e2614bb9.rlib",
+          "sha256": "37d155ed6a7d6cf9cdf491371646b461fcc5543190b3b5ec3392f52fef77fef3"
+        }
+      },
+      "toolchain": {
+        "clang": "clang version 22.1.2 (https://github.com/msys2/MINGW-packages 4f19d31560faf73257116b7c95f0b322ba83d720)",
+        "llvm-as": "LLVM (http://llvm.org/):",
+        "llc": "LLVM (http://llvm.org/):",
+        "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)"
+      },
+      "modules": {
+        "time": {
+          "status": "passed",
+          "groups": {
+            "passed": 63
+          },
+          "batch_count": 315,
+          "worst_median_seconds": {
+            "native-o0": 0.050785200001,
+            "native-o3": 0.05114923333166666,
+            "vm": 0.6107553
+          },
+          "maximum_resident_increment_bytes": 7274496,
+          "maximum_doubling_ratio": 2.3079998024575072,
+          "c": {
+            "status": "passed",
+            "groups": {
+              "passed": 63
+            },
+            "batch_count": 315,
+            "worst_median_seconds": {
+              "vm": 0.7835915,
+              "native-o0": 0.054573799978,
+              "native-o3": 0.05023593333333334
+            },
+            "maximum_resident_increment_bytes": 7319552,
+            "maximum_doubling_ratio": 2.239331280539973
+          },
+          "case_sources_byte_identical": 21,
+          "median_ratio_extremes": [
+            {
+              "case": "utc-ms",
+              "size": 4096,
+              "backend": "native-o3",
+              "c_seconds": 0.009364204999300001,
+              "current_seconds": 0.006107199999875,
+              "current_over_c": 0.6521856367231953
+            },
+            {
+              "case": "utc-ns",
+              "size": 4096,
+              "backend": "native-o0",
+              "c_seconds": 0.007230350000125,
+              "current_seconds": 0.0106617000012,
+              "current_over_c": 1.474575919701768
+            }
+          ],
+          "per_group_comparison": [
+            {
+              "case": "utc-ms",
+              "size": 4096,
+              "backend": "native-o3",
+              "c_seconds": 0.009364204999300001,
+              "current_seconds": 0.006107199999875,
+              "current_over_c": 0.6521856367231953
+            },
+            {
+              "case": "utc-ms",
+              "size": 8192,
+              "backend": "vm",
+              "c_seconds": 0.4214648,
+              "current_seconds": 0.2913715,
+              "current_over_c": 0.6913305690060001
+            },
+            {
+              "case": "utc-ms",
+              "size": 4096,
+              "backend": "native-o0",
+              "c_seconds": 0.00898272500055,
+              "current_seconds": 0.0064099937499375,
+              "current_over_c": 0.7135912264424242
+            },
+            {
+              "case": "utc-ms",
+              "size": 4096,
+              "backend": "vm",
+              "c_seconds": 0.2015266,
+              "current_seconds": 0.1453316,
+              "current_over_c": 0.7211534358243528
+            },
+            {
+              "case": "utc-ms",
+              "size": 8192,
+              "backend": "native-o3",
+              "c_seconds": 0.016810437500625,
+              "current_seconds": 0.012132799999888888,
+              "current_over_c": 0.7217420724141057
+            },
+            {
+              "case": "utc-ms",
+              "size": 16384,
+              "backend": "vm",
+              "c_seconds": 0.7835915,
+              "current_seconds": 0.5851411,
+              "current_over_c": 0.7467425310254131
+            },
+            {
+              "case": "monotonic-ms",
+              "size": 4096,
+              "backend": "native-o3",
+              "c_seconds": 0.007706893749875,
+              "current_seconds": 0.0062743750004375,
+              "current_over_c": 0.8141250163905874
+            },
+            {
+              "case": "utc-ms",
+              "size": 8192,
+              "backend": "native-o0",
+              "c_seconds": 0.0163409749985,
+              "current_seconds": 0.013445974997,
+              "current_over_c": 0.8228379884452585
+            },
+            {
+              "case": "monotonic-ms",
+              "size": 4096,
+              "backend": "native-o0",
+              "c_seconds": 0.007555515384461539,
+              "current_seconds": 0.00635639374925,
+              "current_over_c": 0.8412918809380471
+            },
+            {
+              "case": "utc-ns",
+              "size": 16384,
+              "backend": "vm",
+              "c_seconds": 0.6806309,
+              "current_seconds": 0.5823903,
+              "current_over_c": 0.8556624449462991
+            },
+            {
+              "case": "utc-ns",
+              "size": 4096,
+              "backend": "vm",
+              "c_seconds": 0.1847764,
+              "current_seconds": 0.1618185,
+              "current_over_c": 0.8757530723620549
+            },
+            {
+              "case": "utc-ms",
+              "size": 16384,
+              "backend": "native-o0",
+              "c_seconds": 0.029751174996,
+              "current_seconds": 0.02629902500475,
+              "current_over_c": 0.8839659276746503
+            },
+            {
+              "case": "utc-ns",
+              "size": 8192,
+              "backend": "native-o3",
+              "c_seconds": 0.013955000002222225,
+              "current_seconds": 0.012480488887777778,
+              "current_over_c": 0.8943381501820392
+            },
+            {
+              "case": "monotonic-ns",
+              "size": 16384,
+              "backend": "native-o3",
+              "c_seconds": 0.02641717500225,
+              "current_seconds": 0.023792839999,
+              "current_over_c": 0.9006579998419029
+            },
+            {
+              "case": "utc-ns",
+              "size": 8192,
+              "backend": "native-o0",
+              "c_seconds": 0.014139864286071429,
+              "current_seconds": 0.012820437499625,
+              "current_over_c": 0.9066874504767249
+            },
+            {
+              "case": "format-ms",
+              "size": 8192,
+              "backend": "native-o3",
+              "c_seconds": 0.027024199999800002,
+              "current_seconds": 0.0245521200006,
+              "current_over_c": 0.9085234715840507
+            },
+            {
+              "case": "format-ns",
+              "size": 16384,
+              "backend": "vm",
+              "c_seconds": 0.6711034,
+              "current_seconds": 0.6107553,
+              "current_over_c": 0.9100763012078318
+            },
+            {
+              "case": "monotonic-ns",
+              "size": 8192,
+              "backend": "native-o0",
+              "c_seconds": 0.0145201125015,
+              "current_seconds": 0.013218362499125,
+              "current_over_c": 0.9103484906029121
+            },
+            {
+              "case": "utc-ns",
+              "size": 8192,
+              "backend": "vm",
+              "c_seconds": 0.3390934,
+              "current_seconds": 0.3120257,
+              "current_over_c": 0.9201762700188209
+            },
+            {
+              "case": "utc-ms",
+              "size": 16384,
+              "backend": "native-o3",
+              "c_seconds": 0.0304314333335,
+              "current_seconds": 0.028002500003,
+              "current_over_c": 0.9201834069436965
+            },
+            {
+              "case": "monotonic-ms",
+              "size": 16384,
+              "backend": "native-o3",
+              "c_seconds": 0.0266888749975,
+              "current_seconds": 0.0245651199948,
+              "current_over_c": 0.9204254580644955
+            },
+            {
+              "case": "monotonic-ms",
+              "size": 16384,
+              "backend": "vm",
+              "c_seconds": 0.6360531,
+              "current_seconds": 0.5898664,
+              "current_over_c": 0.927385465144341
+            },
+            {
+              "case": "monotonic-ms",
+              "size": 8192,
+              "backend": "native-o0",
+              "c_seconds": 0.013937525000125,
+              "current_seconds": 0.0129338749975,
+              "current_over_c": 0.9279893666475219
+            },
+            {
+              "case": "format-ns",
+              "size": 16384,
+              "backend": "native-o0",
+              "c_seconds": 0.054573799978,
+              "current_seconds": 0.050785200001,
+              "current_over_c": 0.9305784098133669
+            },
+            {
+              "case": "monotonic-ns",
+              "size": 4096,
+              "backend": "native-o3",
+              "c_seconds": 0.0066614000006875,
+              "current_seconds": 0.00623313749928125,
+              "current_over_c": 0.9357098355657893
+            },
+            {
+              "case": "utc-ns",
+              "size": 16384,
+              "backend": "native-o3",
+              "c_seconds": 0.026195239997399998,
+              "current_seconds": 0.024610849999625,
+              "current_over_c": 0.9395161106394805
+            },
+            {
+              "case": "format-ns",
+              "size": 4096,
+              "backend": "vm",
+              "c_seconds": 0.1588598,
+              "current_seconds": 0.1500854,
+              "current_over_c": 0.9447663914974085
+            },
+            {
+              "case": "format-ms",
+              "size": 8192,
+              "backend": "vm",
+              "c_seconds": 0.3191596,
+              "current_seconds": 0.3041789,
+              "current_over_c": 0.9530620416869804
+            },
+            {
+              "case": "format-ns",
+              "size": 4096,
+              "backend": "native-o0",
+              "c_seconds": 0.01290133750075,
+              "current_seconds": 0.01242316666888889,
+              "current_over_c": 0.9629363364974126
+            },
+            {
+              "case": "monotonic-ms",
+              "size": 8192,
+              "backend": "vm",
+              "c_seconds": 0.3137038,
+              "current_seconds": 0.3037692,
+              "current_over_c": 0.9683312730033874
+            },
+            {
+              "case": "monotonic-ns",
+              "size": 4096,
+              "backend": "native-o0",
+              "c_seconds": 0.0066833125001875,
+              "current_seconds": 0.0064730062495,
+              "current_over_c": 0.9685326324810339
+            },
+            {
+              "case": "format-ms",
+              "size": 16384,
+              "backend": "vm",
+              "c_seconds": 0.622047,
+              "current_seconds": 0.6059721,
+              "current_over_c": 0.9741580620113914
+            },
+            {
+              "case": "format-ms",
+              "size": 4096,
+              "backend": "native-o0",
+              "c_seconds": 0.01256246249975,
+              "current_seconds": 0.012260511110111111,
+              "current_over_c": 0.9759639967367149
+            },
+            {
+              "case": "format-ms",
+              "size": 16384,
+              "backend": "native-o0",
+              "c_seconds": 0.050593199994,
+              "current_seconds": 0.049533933333333335,
+              "current_over_c": 0.9790630626093569
+            },
+            {
+              "case": "utc-ns",
+              "size": 16384,
+              "backend": "native-o0",
+              "c_seconds": 0.02650634999725,
+              "current_seconds": 0.025968324997,
+              "current_over_c": 0.979702033652094
+            },
+            {
+              "case": "monotonic-ns",
+              "size": 8192,
+              "backend": "vm",
+              "c_seconds": 0.2990562,
+              "current_seconds": 0.2932264,
+              "current_over_c": 0.9805060052257736
+            },
+            {
+              "case": "monotonic-ms",
+              "size": 16384,
+              "backend": "native-o0",
+              "c_seconds": 0.02627487500275,
+              "current_seconds": 0.0257753749975,
+              "current_over_c": 0.9809894431392072
+            },
+            {
+              "case": "format-ms",
+              "size": 16384,
+              "backend": "native-o3",
+              "c_seconds": 0.05023593333333334,
+              "current_seconds": 0.04940473332933334,
+              "current_over_c": 0.983454074626529
+            },
+            {
+              "case": "monotonic-ns",
+              "size": 16384,
+              "backend": "vm",
+              "c_seconds": 0.5933791,
+              "current_seconds": 0.583735,
+              "current_over_c": 0.9837471525370542
+            },
+            {
+              "case": "format-ns",
+              "size": 4096,
+              "backend": "native-o3",
+              "c_seconds": 0.01257851249825,
+              "current_seconds": 0.012378233332888889,
+              "current_over_c": 0.9840776748928798
+            },
+            {
+              "case": "monotonic-ns",
+              "size": 4096,
+              "backend": "vm",
+              "c_seconds": 0.1527106,
+              "current_seconds": 0.1510107,
+              "current_over_c": 0.988868487190804
+            },
+            {
+              "case": "format-ms",
+              "size": 8192,
+              "backend": "native-o0",
+              "c_seconds": 0.025629940000399996,
+              "current_seconds": 0.025412850002,
+              "current_over_c": 0.9915298280683994
+            },
+            {
+              "case": "format-ns",
+              "size": 8192,
+              "backend": "vm",
+              "c_seconds": 0.2996892,
+              "current_seconds": 0.2988629,
+              "current_over_c": 0.9972428102180526
+            },
+            {
+              "case": "format-ms",
+              "size": 4096,
+              "backend": "vm",
+              "c_seconds": 0.1527287,
+              "current_seconds": 0.153084,
+              "current_over_c": 1.0023263473073496
+            },
+            {
+              "case": "monotonic-ns",
+              "size": 16384,
+              "backend": "native-o0",
+              "c_seconds": 0.02526897499775,
+              "current_seconds": 0.025504450001,
+              "current_over_c": 1.0093187398092311
+            },
+            {
+              "case": "format-ns",
+              "size": 8192,
+              "backend": "native-o0",
+              "c_seconds": 0.025124499999200002,
+              "current_seconds": 0.02539850000175,
+              "current_over_c": 1.0109056897673077
+            },
+            {
+              "case": "format-ns",
+              "size": 8192,
+              "backend": "native-o3",
+              "c_seconds": 0.0245611199992,
+              "current_seconds": 0.0248401799996,
+              "current_over_c": 1.0113618597364082
+            },
+            {
+              "case": "monotonic-ms",
+              "size": 8192,
+              "backend": "native-o3",
+              "c_seconds": 0.013369250002125,
+              "current_seconds": 0.013535149999375,
+              "current_over_c": 1.0124090728517776
+            },
+            {
+              "case": "monotonic-ms",
+              "size": 4096,
+              "backend": "vm",
+              "c_seconds": 0.1533788,
+              "current_seconds": 0.1555257,
+              "current_over_c": 1.0139973712142747
+            },
+            {
+              "case": "utc-ns",
+              "size": 4096,
+              "backend": "native-o3",
+              "c_seconds": 0.00761864999975,
+              "current_seconds": 0.007737361538307693,
+              "current_over_c": 1.0155817026063132
+            },
+            {
+              "case": "format-ms",
+              "size": 4096,
+              "backend": "native-o3",
+              "c_seconds": 0.012129388891888889,
+              "current_seconds": 0.01239268125025,
+              "current_over_c": 1.0217069763949262
+            },
+            {
+              "case": "monotonic-ns",
+              "size": 8192,
+              "backend": "native-o3",
+              "c_seconds": 0.012065522220777777,
+              "current_seconds": 0.012430011113666668,
+              "current_over_c": 1.0302091269834315
+            },
+            {
+              "case": "format-ns",
+              "size": 16384,
+              "backend": "native-o3",
+              "c_seconds": 0.049565466663999996,
+              "current_seconds": 0.05114923333166666,
+              "current_over_c": 1.031953026456966
+            },
+            {
+              "case": "utc-ns",
+              "size": 4096,
+              "backend": "native-o0",
+              "c_seconds": 0.007230350000125,
+              "current_seconds": 0.0106617000012,
+              "current_over_c": 1.474575919701768
+            }
+          ],
+          "not_passed": []
+        },
+        "args": {
+          "status": "passed",
+          "groups": {
+            "passed": 21
+          },
+          "batch_count": 105,
+          "worst_median_seconds": {
+            "native-o0": 0.00047999642857142857,
+            "native-o3": 0.0004920985576923078,
+            "vm": 0.00144722625
+          },
+          "maximum_resident_increment_bytes": 8384512,
+          "maximum_doubling_ratio": 2.622745809284913,
+          "c": {
+            "status": "passed",
+            "groups": {
+              "passed": 21
+            },
+            "batch_count": 105,
+            "worst_median_seconds": {
+              "vm": 0.0014661087499999999,
+              "native-o0": 0.00046233839285714283,
+              "native-o3": 0.00045433705357142857
+            },
+            "maximum_resident_increment_bytes": 8130560,
+            "maximum_doubling_ratio": 2.9747729138567203
+          },
+          "case_sources_byte_identical": 7,
+          "median_ratio_extremes": [
+            {
+              "case": "argv",
+              "size": 256,
+              "backend": "native-o3",
+              "c_seconds": 0.00010161689453125,
+              "current_seconds": 8.064873046875e-05,
+              "current_over_c": 0.793654744526249
+            },
+            {
+              "case": "argv",
+              "size": 512,
+              "backend": "native-o3",
+              "c_seconds": 0.00015675849609375,
+              "current_seconds": 0.000201916015625,
+              "current_over_c": 1.2880706351268092
+            }
+          ],
+          "per_group_comparison": [
+            {
+              "case": "argv",
+              "size": 256,
+              "backend": "native-o3",
+              "c_seconds": 0.00010161689453125,
+              "current_seconds": 8.064873046875e-05,
+              "current_over_c": 0.793654744526249
+            },
+            {
+              "case": "program-name",
+              "size": 512,
+              "backend": "native-o0",
+              "c_seconds": 0.00010277373046875,
+              "current_seconds": 9.876390625e-05,
+              "current_over_c": 0.9609839576664073
+            },
+            {
+              "case": "argv",
+              "size": 256,
+              "backend": "native-o0",
+              "c_seconds": 0.00010258447265625,
+              "current_seconds": 9.8722265625e-05,
+              "current_over_c": 0.9623509588610758
+            },
+            {
+              "case": "program-name",
+              "size": 256,
+              "backend": "native-o3",
+              "c_seconds": 0.00010058984375,
+              "current_seconds": 9.7970703125e-05,
+              "current_over_c": 0.973962176226166
+            },
+            {
+              "case": "program-name",
+              "size": 1024,
+              "backend": "native-o3",
+              "c_seconds": 0.00010149296875,
+              "current_seconds": 9.984482421875e-05,
+              "current_over_c": 0.9837609979139564
+            },
+            {
+              "case": "program-name",
+              "size": 512,
+              "backend": "vm",
+              "c_seconds": 0.0014661087499999999,
+              "current_seconds": 0.00144722625,
+              "current_over_c": 0.9871206689135441
+            },
+            {
+              "case": "program-name",
+              "size": 1024,
+              "backend": "native-o0",
+              "c_seconds": 9.984501953125e-05,
+              "current_seconds": 9.995029296875e-05,
+              "current_over_c": 1.001054368440151
+            },
+            {
+              "case": "program-name",
+              "size": 256,
+              "backend": "vm",
+              "c_seconds": 0.0014222487500000001,
+              "current_seconds": 0.0014243725,
+              "current_over_c": 1.0014932338664386
+            },
+            {
+              "case": "argv-boundary",
+              "size": 1024,
+              "backend": "vm",
+              "c_seconds": 0.0004916072115384616,
+              "current_seconds": 0.0004940110576923077,
+              "current_over_c": 1.0048897699167663
+            },
+            {
+              "case": "program-name",
+              "size": 512,
+              "backend": "native-o3",
+              "c_seconds": 9.982978515625e-05,
+              "current_seconds": 0.000100321875,
+              "current_over_c": 1.0049292888187609
+            },
+            {
+              "case": "argv",
+              "size": 1024,
+              "backend": "vm",
+              "c_seconds": 0.0005756676136363637,
+              "current_seconds": 0.0005800806818181818,
+              "current_over_c": 1.0076660004441482
+            },
+            {
+              "case": "argv",
+              "size": 512,
+              "backend": "vm",
+              "c_seconds": 0.000218748046875,
+              "current_seconds": 0.000221173046875,
+              "current_over_c": 1.0110858132661897
+            },
+            {
+              "case": "program-name",
+              "size": 1024,
+              "backend": "vm",
+              "c_seconds": 0.0014115175,
+              "current_seconds": 0.00143139125,
+              "current_over_c": 1.0140797049983439
+            },
+            {
+              "case": "program-name",
+              "size": 256,
+              "backend": "native-o0",
+              "c_seconds": 9.85740234375e-05,
+              "current_seconds": 0.00010037958984375,
+              "current_over_c": 1.018316858166947
+            },
+            {
+              "case": "argv",
+              "size": 1024,
+              "backend": "native-o0",
+              "c_seconds": 0.00046233839285714283,
+              "current_seconds": 0.00047999642857142857,
+              "current_over_c": 1.038192882068831
+            },
+            {
+              "case": "argv",
+              "size": 1024,
+              "backend": "native-o3",
+              "c_seconds": 0.00045433705357142857,
+              "current_seconds": 0.0004920985576923078,
+              "current_over_c": 1.0831134150825814
+            },
+            {
+              "case": "argv",
+              "size": 256,
+              "backend": "vm",
+              "c_seconds": 0.0001222638671875,
+              "current_seconds": 0.00013369322916666668,
+              "current_over_c": 1.0934811096858155
+            },
+            {
+              "case": "argv-boundary",
+              "size": 1024,
+              "backend": "native-o0",
+              "c_seconds": 0.0003472252083333334,
+              "current_seconds": 0.0003992872596153846,
+              "current_over_c": 1.1499374182305107
+            },
+            {
+              "case": "argv-boundary",
+              "size": 1024,
+              "backend": "native-o3",
+              "c_seconds": 0.00034197541666666667,
+              "current_seconds": 0.00042886953125,
+              "current_over_c": 1.2540946230296768
+            },
+            {
+              "case": "argv",
+              "size": 512,
+              "backend": "native-o0",
+              "c_seconds": 0.0001554197265625,
+              "current_seconds": 0.000197820703125,
+              "current_over_c": 1.2728159256247886
+            },
+            {
+              "case": "argv",
+              "size": 512,
+              "backend": "native-o3",
+              "c_seconds": 0.00015675849609375,
+              "current_seconds": 0.000201916015625,
+              "current_over_c": 1.2880706351268092
+            }
+          ],
+          "not_passed": []
+        },
+        "cli": {
+          "status": "passed",
+          "groups": {
+            "passed": 39
+          },
+          "batch_count": 195,
+          "worst_median_seconds": {
+            "native-o0": 0.1153872,
+            "native-o3": 0.1127002,
+            "vm": 0.8709898
+          },
+          "maximum_resident_increment_bytes": 8327168,
+          "maximum_doubling_ratio": 2.1025359518483224,
+          "c": {
+            "status": "passed",
+            "groups": {
+              "passed": 39
+            },
+            "batch_count": 195,
+            "worst_median_seconds": {
+              "vm": 0.8662156,
+              "native-o0": 0.1215134,
+              "native-o3": 0.1202231
+            },
+            "maximum_resident_increment_bytes": 8294400,
+            "maximum_doubling_ratio": 2.1381711308282108
+          },
+          "case_sources_byte_identical": 13,
+          "median_ratio_extremes": [
+            {
+              "case": "first",
+              "size": 256,
+              "backend": "native-o0",
+              "c_seconds": 0.017167185714285712,
+              "current_seconds": 0.015153285714285715,
+              "current_over_c": 0.8826889838837052
+            },
+            {
+              "case": "absent",
+              "size": 512,
+              "backend": "native-o0",
+              "c_seconds": 0.030758575,
+              "current_seconds": 0.032371875,
+              "current_over_c": 1.0524504142340796
+            }
+          ],
+          "per_group_comparison": [
+            {
+              "case": "first",
+              "size": 256,
+              "backend": "native-o0",
+              "c_seconds": 0.017167185714285712,
+              "current_seconds": 0.015153285714285715,
+              "current_over_c": 0.8826889838837052
+            },
+            {
+              "case": "first",
+              "size": 512,
+              "backend": "vm",
+              "c_seconds": 0.2536831,
+              "current_seconds": 0.2239716,
+              "current_over_c": 0.8828794665470423
+            },
+            {
+              "case": "first",
+              "size": 1024,
+              "backend": "vm",
+              "c_seconds": 0.4950719,
+              "current_seconds": 0.4498913,
+              "current_over_c": 0.9087393164508024
+            },
+            {
+              "case": "middle",
+              "size": 512,
+              "backend": "native-o0",
+              "c_seconds": 0.03347691666666667,
+              "current_seconds": 0.030574425,
+              "current_over_c": 0.9132987157817699
+            },
+            {
+              "case": "first",
+              "size": 512,
+              "backend": "native-o3",
+              "c_seconds": 0.0338901,
+              "current_seconds": 0.030951825,
+              "current_over_c": 0.9132999017412164
+            },
+            {
+              "case": "first",
+              "size": 256,
+              "backend": "native-o3",
+              "c_seconds": 0.016357714285714284,
+              "current_seconds": 0.014965985714285715,
+              "current_over_c": 0.9149191294627264
+            },
+            {
+              "case": "middle",
+              "size": 256,
+              "backend": "native-o3",
+              "c_seconds": 0.016472957142857143,
+              "current_seconds": 0.015147342857142856,
+              "current_over_c": 0.9195278495404156
+            },
+            {
+              "case": "middle",
+              "size": 512,
+              "backend": "vm",
+              "c_seconds": 0.2454243,
+              "current_seconds": 0.2273448,
+              "current_over_c": 0.9263337004526446
+            },
+            {
+              "case": "middle",
+              "size": 1024,
+              "backend": "native-o3",
+              "c_seconds": 0.0646172,
+              "current_seconds": 0.0600466,
+              "current_over_c": 0.9292665110837363
+            },
+            {
+              "case": "middle",
+              "size": 256,
+              "backend": "native-o0",
+              "c_seconds": 0.01660594285714286,
+              "current_seconds": 0.015439971428571429,
+              "current_over_c": 0.929785894206549
+            },
+            {
+              "case": "middle",
+              "size": 256,
+              "backend": "vm",
+              "c_seconds": 0.1202752,
+              "current_seconds": 0.1123928,
+              "current_over_c": 0.934463630075028
+            },
+            {
+              "case": "max-total",
+              "size": 1024,
+              "backend": "native-o3",
+              "c_seconds": 0.1202231,
+              "current_seconds": 0.1127002,
+              "current_over_c": 0.9374255030855135
+            },
+            {
+              "case": "first",
+              "size": 256,
+              "backend": "vm",
+              "c_seconds": 0.1186449,
+              "current_seconds": 0.1121602,
+              "current_over_c": 0.9453436262325646
+            },
+            {
+              "case": "first",
+              "size": 512,
+              "backend": "native-o0",
+              "c_seconds": 0.03296118333333333,
+              "current_seconds": 0.031240575,
+              "current_over_c": 0.9477989513928252
+            },
+            {
+              "case": "max-total",
+              "size": 1024,
+              "backend": "native-o0",
+              "c_seconds": 0.1215134,
+              "current_seconds": 0.1153872,
+              "current_over_c": 0.9495841610884067
+            },
+            {
+              "case": "middle",
+              "size": 1024,
+              "backend": "vm",
+              "c_seconds": 0.4716918,
+              "current_seconds": 0.451947,
+              "current_over_c": 0.9581404637519668
+            },
+            {
+              "case": "last",
+              "size": 256,
+              "backend": "vm",
+              "c_seconds": 0.1174157,
+              "current_seconds": 0.1126137,
+              "current_over_c": 0.9591025731652582
+            },
+            {
+              "case": "first",
+              "size": 1024,
+              "backend": "native-o3",
+              "c_seconds": 0.0634524,
+              "current_seconds": 0.0610991,
+              "current_over_c": 0.9629123563490112
+            },
+            {
+              "case": "last",
+              "size": 256,
+              "backend": "native-o3",
+              "c_seconds": 0.015768914285714287,
+              "current_seconds": 0.015209714285714285,
+              "current_over_c": 0.9645378248706313
+            },
+            {
+              "case": "middle",
+              "size": 512,
+              "backend": "native-o3",
+              "c_seconds": 0.032119525,
+              "current_seconds": 0.0311477,
+              "current_over_c": 0.9697434815739024
+            },
+            {
+              "case": "absent",
+              "size": 1024,
+              "backend": "native-o0",
+              "c_seconds": 0.062549,
+              "current_seconds": 0.0609149,
+              "current_over_c": 0.9738748820924397
+            },
+            {
+              "case": "last",
+              "size": 512,
+              "backend": "vm",
+              "c_seconds": 0.2309767,
+              "current_seconds": 0.2252904,
+              "current_over_c": 0.9753814995192156
+            },
+            {
+              "case": "middle",
+              "size": 1024,
+              "backend": "native-o0",
+              "c_seconds": 0.0596973,
+              "current_seconds": 0.0584696,
+              "current_over_c": 0.9794345807934361
+            },
+            {
+              "case": "last",
+              "size": 512,
+              "backend": "native-o3",
+              "c_seconds": 0.031305625,
+              "current_seconds": 0.030980475,
+              "current_over_c": 0.989613687636008
+            },
+            {
+              "case": "absent",
+              "size": 256,
+              "backend": "native-o0",
+              "c_seconds": 0.015552785714285713,
+              "current_seconds": 0.015396585714285715,
+              "current_over_c": 0.9899567831210763
+            },
+            {
+              "case": "absent",
+              "size": 1024,
+              "backend": "native-o3",
+              "c_seconds": 0.0621712,
+              "current_seconds": 0.0618676,
+              "current_over_c": 0.9951167099879044
+            },
+            {
+              "case": "last",
+              "size": 1024,
+              "backend": "native-o0",
+              "c_seconds": 0.0630565,
+              "current_seconds": 0.0628207,
+              "current_over_c": 0.9962604965388182
+            },
+            {
+              "case": "absent",
+              "size": 1024,
+              "backend": "vm",
+              "c_seconds": 0.4528546,
+              "current_seconds": 0.4521678,
+              "current_over_c": 0.99848339842413
+            },
+            {
+              "case": "max-total",
+              "size": 1024,
+              "backend": "vm",
+              "c_seconds": 0.8662156,
+              "current_seconds": 0.8709898,
+              "current_over_c": 1.0055115608631386
+            },
+            {
+              "case": "absent",
+              "size": 512,
+              "backend": "vm",
+              "c_seconds": 0.2236456,
+              "current_seconds": 0.2250027,
+              "current_over_c": 1.0060680827165838
+            },
+            {
+              "case": "last",
+              "size": 1024,
+              "backend": "vm",
+              "c_seconds": 0.4506732,
+              "current_seconds": 0.4535991,
+              "current_over_c": 1.0064922875378433
+            },
+            {
+              "case": "absent",
+              "size": 256,
+              "backend": "vm",
+              "c_seconds": 0.1114731,
+              "current_seconds": 0.1123003,
+              "current_over_c": 1.0074206243479369
+            },
+            {
+              "case": "last",
+              "size": 1024,
+              "backend": "native-o3",
+              "c_seconds": 0.0614139,
+              "current_seconds": 0.0621515,
+              "current_over_c": 1.0120103103694766
+            },
+            {
+              "case": "absent",
+              "size": 256,
+              "backend": "native-o3",
+              "c_seconds": 0.01478192857142857,
+              "current_seconds": 0.014982528571428571,
+              "current_over_c": 1.0135706243627596
+            },
+            {
+              "case": "last",
+              "size": 512,
+              "backend": "native-o0",
+              "c_seconds": 0.030636175,
+              "current_seconds": 0.031425275,
+              "current_over_c": 1.0257571318873848
+            },
+            {
+              "case": "absent",
+              "size": 512,
+              "backend": "native-o3",
+              "c_seconds": 0.030271725,
+              "current_seconds": 0.0311802,
+              "current_over_c": 1.0300106782814658
+            },
+            {
+              "case": "first",
+              "size": 1024,
+              "backend": "native-o0",
+              "c_seconds": 0.0607746,
+              "current_seconds": 0.0628777,
+              "current_over_c": 1.034604917185798
+            },
+            {
+              "case": "last",
+              "size": 256,
+              "backend": "native-o0",
+              "c_seconds": 0.014918214285714286,
+              "current_seconds": 0.015612742857142857,
+              "current_over_c": 1.0465557444159823
+            },
+            {
+              "case": "absent",
+              "size": 512,
+              "backend": "native-o0",
+              "c_seconds": 0.030758575,
+              "current_seconds": 0.032371875,
+              "current_over_c": 1.0524504142340796
+            }
+          ],
+          "not_passed": []
+        },
+        "fs": {
+          "status": "passed",
+          "groups": {
+            "passed": 30
+          },
+          "batch_count": 150,
+          "worst_median_seconds": {
+            "native-o0": 0.006183746666666667,
+            "native-o3": 0.006598385714285714,
+            "vm": 0.006807092307692307
+          },
+          "maximum_resident_increment_bytes": 9232384,
+          "maximum_doubling_ratio": 1.9814575834147323,
+          "c": {
+            "status": "passed",
+            "groups": {
+              "passed": 30
+            },
+            "batch_count": 150,
+            "worst_median_seconds": {
+              "vm": 0.00809593846153846,
+              "native-o0": 0.007671653846153846,
+              "native-o3": 0.009604845454545456
+            },
+            "maximum_resident_increment_bytes": 9347072,
+            "maximum_doubling_ratio": 2.174413601092008
+          },
+          "case_sources_byte_identical": 10,
+          "median_ratio_extremes": [
+            {
+              "case": "write",
+              "size": 4194304,
+              "backend": "vm",
+              "c_seconds": 0.006377223076923077,
+              "current_seconds": 0.004251746875,
+              "current_over_c": 0.6667081931609973
+            },
+            {
+              "case": "metadata",
+              "size": 1,
+              "backend": "native-o0",
+              "c_seconds": 4.5931684027777784e-05,
+              "current_seconds": 5.02194580078125e-05,
+              "current_over_c": 1.0933511163544891
+            }
+          ],
+          "per_group_comparison": [
+            {
+              "case": "write",
+              "size": 4194304,
+              "backend": "vm",
+              "c_seconds": 0.006377223076923077,
+              "current_seconds": 0.004251746875,
+              "current_over_c": 0.6667081931609973
+            },
+            {
+              "case": "remove",
+              "size": 1,
+              "backend": "native-o3",
+              "c_seconds": 0.0005650018750000001,
+              "current_seconds": 0.0003810945833333333,
+              "current_over_c": 0.6745014489258699
+            },
+            {
+              "case": "metadata",
+              "size": 1,
+              "backend": "vm",
+              "c_seconds": 0.00019694335937500002,
+              "current_seconds": 0.0001330595703125,
+              "current_over_c": 0.6756235434125056
+            },
+            {
+              "case": "write",
+              "size": 8388608,
+              "backend": "native-o3",
+              "c_seconds": 0.009604845454545456,
+              "current_seconds": 0.006598385714285714,
+              "current_over_c": 0.6869850999177768
+            },
+            {
+              "case": "write",
+              "size": 4194304,
+              "backend": "native-o0",
+              "c_seconds": 0.00571948,
+              "current_seconds": 0.0039816875,
+              "current_over_c": 0.6961625007867849
+            },
+            {
+              "case": "write",
+              "size": 4194304,
+              "backend": "native-o3",
+              "c_seconds": 0.005698871875,
+              "current_seconds": 0.003992928125,
+              "current_over_c": 0.7006523769232835
+            },
+            {
+              "case": "remove",
+              "size": 1,
+              "backend": "native-o0",
+              "c_seconds": 0.000460325,
+              "current_seconds": 0.0003606716666666667,
+              "current_over_c": 0.7835152700085086
+            },
+            {
+              "case": "rename",
+              "size": 1,
+              "backend": "vm",
+              "c_seconds": 0.0009672624999999999,
+              "current_seconds": 0.0007677194444444444,
+              "current_over_c": 0.7937033064389909
+            },
+            {
+              "case": "rename",
+              "size": 1,
+              "backend": "native-o0",
+              "c_seconds": 0.0008460965277777778,
+              "current_seconds": 0.0006718371527777777,
+              "current_over_c": 0.7940431507765645
+            },
+            {
+              "case": "list",
+              "size": 256,
+              "backend": "vm",
+              "c_seconds": 0.0005569567708333333,
+              "current_seconds": 0.00044325504807692307,
+              "current_over_c": 0.7958517990789721
+            },
+            {
+              "case": "write",
+              "size": 8388608,
+              "backend": "native-o0",
+              "c_seconds": 0.007671653846153846,
+              "current_seconds": 0.006183746666666667,
+              "current_over_c": 0.806051314445954
+            },
+            {
+              "case": "rename",
+              "size": 1,
+              "backend": "native-o3",
+              "c_seconds": 0.0007691495535714286,
+              "current_seconds": 0.000635504375,
+              "current_over_c": 0.8262429225228466
+            },
+            {
+              "case": "list",
+              "size": 1024,
+              "backend": "native-o0",
+              "c_seconds": 0.00143068125,
+              "current_seconds": 0.0011918979166666668,
+              "current_over_c": 0.8330981598218798
+            },
+            {
+              "case": "write",
+              "size": 1048576,
+              "backend": "native-o3",
+              "c_seconds": 0.0023100125,
+              "current_seconds": 0.0019415593749999998,
+              "current_over_c": 0.8404973457935834
+            },
+            {
+              "case": "write",
+              "size": 8388608,
+              "backend": "vm",
+              "c_seconds": 0.00809593846153846,
+              "current_seconds": 0.006807092307692307,
+              "current_over_c": 0.8408033657902538
+            },
+            {
+              "case": "write",
+              "size": 1048576,
+              "backend": "native-o0",
+              "c_seconds": 0.002374016666666667,
+              "current_seconds": 0.0020027265625,
+              "current_over_c": 0.843602570537977
+            },
+            {
+              "case": "list",
+              "size": 256,
+              "backend": "native-o3",
+              "c_seconds": 0.000392251953125,
+              "current_seconds": 0.0003367326923076923,
+              "current_over_c": 0.85846020555157
+            },
+            {
+              "case": "write",
+              "size": 2097152,
+              "backend": "native-o0",
+              "c_seconds": 0.0029219708333333336,
+              "current_seconds": 0.0025358854166666668,
+              "current_over_c": 0.8678681483530665
+            },
+            {
+              "case": "list",
+              "size": 256,
+              "backend": "native-o0",
+              "c_seconds": 0.0003781591796875,
+              "current_seconds": 0.0003386941666666667,
+              "current_over_c": 0.8956391510753592
+            },
+            {
+              "case": "list",
+              "size": 1024,
+              "backend": "native-o3",
+              "c_seconds": 0.0013599375,
+              "current_seconds": 0.0012207770833333332,
+              "current_over_c": 0.897671461617415
+            },
+            {
+              "case": "write",
+              "size": 2097152,
+              "backend": "vm",
+              "c_seconds": 0.0030110109375,
+              "current_seconds": 0.0027094645833333334,
+              "current_over_c": 0.8998521226173173
+            },
+            {
+              "case": "remove",
+              "size": 1,
+              "backend": "vm",
+              "c_seconds": 0.0005439864583333333,
+              "current_seconds": 0.0004962528846153846,
+              "current_over_c": 0.9122522757934179
+            },
+            {
+              "case": "write",
+              "size": 2097152,
+              "backend": "native-o3",
+              "c_seconds": 0.0027797484375,
+              "current_seconds": 0.002553141666666667,
+              "current_over_c": 0.9184793962733064
+            },
+            {
+              "case": "list",
+              "size": 512,
+              "backend": "native-o3",
+              "c_seconds": 0.0007037402777777778,
+              "current_seconds": 0.0006470183035714286,
+              "current_over_c": 0.9193992784021657
+            },
+            {
+              "case": "write",
+              "size": 1048576,
+              "backend": "vm",
+              "c_seconds": 0.0022678791666666666,
+              "current_seconds": 0.0021339333333333333,
+              "current_over_c": 0.9409378439107022
+            },
+            {
+              "case": "list",
+              "size": 1024,
+              "backend": "vm",
+              "c_seconds": 0.001624634375,
+              "current_seconds": 0.0015510475,
+              "current_over_c": 0.954705577985816
+            },
+            {
+              "case": "list",
+              "size": 512,
+              "backend": "vm",
+              "c_seconds": 0.0008430609375,
+              "current_seconds": 0.0008566651785714286,
+              "current_over_c": 1.0161367232975713
+            },
+            {
+              "case": "list",
+              "size": 512,
+              "backend": "native-o0",
+              "c_seconds": 0.0006579618750000001,
+              "current_seconds": 0.000671108125,
+              "current_over_c": 1.0199802610143633
+            },
+            {
+              "case": "metadata",
+              "size": 1,
+              "backend": "native-o3",
+              "c_seconds": 4.684861111111111e-05,
+              "current_seconds": 5.0921484375e-05,
+              "current_over_c": 1.0869369052207167
+            },
+            {
+              "case": "metadata",
+              "size": 1,
+              "backend": "native-o0",
+              "c_seconds": 4.5931684027777784e-05,
+              "current_seconds": 5.02194580078125e-05,
+              "current_over_c": 1.0933511163544891
+            }
+          ],
+          "not_passed": []
+        }
+      },
+      "audit_exit": 0,
+      "archive": {
+        "path": "D:\\project\\Xiao\\b37e\\archives\\windows-3.zip",
+        "bytes": 109003006,
+        "sha256": "4fd100e0032d64f0042cd1cd2273b0cd021f2628f888fe1c72dc7eee0dc5b394",
+        "members": 3054
+      }
+    },
+    "Linux": {
+      "attempt": "linux-1",
+      "target": "x86_64-unknown-linux-gnu",
+      "runner_exit": 0,
+      "outputs": {
+        "performance.json": {
+          "path": "\\\\wsl.localhost\\Ubuntu-26.04\\home\\xiaoczx\\b37e\\linux-1\\performance\\performance.json",
+          "bytes": 1196959,
+          "sha256": "d562ca7f537fcfe63aa90029a6d791a680c913339ad3b83efb538815006b23c6"
+        },
+        "source-before.json": {
+          "path": "\\\\wsl.localhost\\Ubuntu-26.04\\home\\xiaoczx\\b37e\\linux-1\\performance\\source-before.json",
+          "bytes": 175675,
+          "sha256": "ad6fd2c46e5f34c4efd0cd0d91e3373e1593b9c3fbaa0df4409a1207cf8b5176"
+        },
+        "identity.json": {
+          "path": "\\\\wsl.localhost\\Ubuntu-26.04\\home\\xiaoczx\\b37e\\linux-1\\performance\\identity.json",
+          "bytes": 3644,
+          "sha256": "dab6dfe76a5f8f19181013066ad8dc07f16f447f8fd68b022d90ba869f9cb493"
+        },
+        "self-test.json": {
+          "path": "\\\\wsl.localhost\\Ubuntu-26.04\\home\\xiaoczx\\b37e\\linux-1\\performance\\self-test.json",
+          "bytes": 556,
+          "sha256": "d6aac847e56eaad36a62fe4e5b2a3565db5a47b6ff8b5a1d079a8ac18ea32add"
+        },
+        "help.json": {
+          "path": "\\\\wsl.localhost\\Ubuntu-26.04\\home\\xiaoczx\\b37e\\linux-1\\performance\\help.json",
+          "bytes": 489,
+          "sha256": "c82ef833e7b789c210c683f4ce8ec71d2fe3fffb64f4325cac0e0ae90cb42dc9"
+        },
+        "cargo.json": {
+          "path": "\\\\wsl.localhost\\Ubuntu-26.04\\home\\xiaoczx\\b37e\\linux-1\\performance\\cargo.json",
+          "bytes": 819,
+          "sha256": "a632ea820acb30e154817de8007d0ca0df85ebf8a78630758858afcc89c96477"
+        }
+      },
+      "source_base": {
+        "commit": "c93d3cef54de375c97b77abed2cc824e6e5c9454",
+        "tree": "b2db37de8a16424e63633bd22c2a683b3a2d37b3"
+      },
+      "runtime": {
+        "native": {
+          "bytes": 34669100,
+          "path": "runtime/libxiao_runtime-6ff6e9b7d69a8a9e.a",
+          "sha256": "fc25fa66bccd35562eeffa3a4f7881265e5143edf9dd468482d05fb7447b21d5"
+        },
+        "vm": {
+          "bytes": 6851662,
+          "path": "runtime/libxiao_runtime-6ff6e9b7d69a8a9e.rlib",
+          "sha256": "195c95639823d3cc6b7fb4cbe6bb1c70cd4bb8e6abf1e106361cd5fdcb4ed1ce"
+        }
+      },
+      "toolchain": {
+        "clang": "Ubuntu clang version 22.1.2 (1ubuntu1)",
+        "llvm-as": "Ubuntu LLVM version 22.1.2",
+        "llc": "Ubuntu LLVM version 22.1.2",
+        "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)"
+      },
+      "modules": {
+        "time": {
+          "status": "passed",
+          "groups": {
+            "passed": 63
+          },
+          "batch_count": 315,
+          "worst_median_seconds": {
+            "native-o0": 0.035072891,
+            "native-o3": 0.033477589,
+            "vm": 0.348623372
+          },
+          "maximum_resident_increment_bytes": 2772992,
+          "maximum_doubling_ratio": 2.100660224737427,
+          "c": {
+            "status": "passed",
+            "groups": {
+              "passed": 63
+            },
+            "batch_count": 315,
+            "worst_median_seconds": {
+              "vm": 0.527959242,
+              "native-o0": 0.037178237999999995,
+              "native-o3": 0.035240941500000005
+            },
+            "maximum_resident_increment_bytes": 2564096,
+            "maximum_doubling_ratio": 2.34671159130839
+          },
+          "case_sources_byte_identical": 21,
+          "median_ratio_extremes": [
+            {
+              "case": "utc-ms",
+              "size": 4096,
+              "backend": "native-o3",
+              "c_seconds": 0.0076486635,
+              "current_seconds": 0.004123311875,
+              "current_over_c": 0.5390891983939416
+            },
+            {
+              "case": "format-ns",
+              "size": 16384,
+              "backend": "native-o0",
+              "c_seconds": 0.03555181733333333,
+              "current_seconds": 0.035072891,
+              "current_over_c": 0.9865287805446646
+            }
+          ],
+          "per_group_comparison": [
+            {
+              "case": "utc-ms",
+              "size": 4096,
+              "backend": "native-o3",
+              "c_seconds": 0.0076486635,
+              "current_seconds": 0.004123311875,
+              "current_over_c": 0.5390891983939416
+            },
+            {
+              "case": "utc-ms",
+              "size": 8192,
+              "backend": "vm",
+              "c_seconds": 0.288579072,
+              "current_seconds": 0.168048656,
+              "current_over_c": 0.5823314034359359
+            },
+            {
+              "case": "utc-ms",
+              "size": 4096,
+              "backend": "vm",
+              "c_seconds": 0.139621081,
+              "current_seconds": 0.082353024,
+              "current_over_c": 0.589832304764923
+            },
+            {
+              "case": "utc-ns",
+              "size": 4096,
+              "backend": "vm",
+              "c_seconds": 0.136329022,
+              "current_seconds": 0.082619188,
+              "current_over_c": 0.6060278786420107
+            },
+            {
+              "case": "utc-ms",
+              "size": 16384,
+              "backend": "vm",
+              "c_seconds": 0.527959242,
+              "current_seconds": 0.323271944,
+              "current_over_c": 0.6123047354477412
+            },
+            {
+              "case": "utc-ns",
+              "size": 8192,
+              "backend": "native-o0",
+              "c_seconds": 0.012638128666666667,
+              "current_seconds": 0.008346327692307693,
+              "current_over_c": 0.6604085076551965
+            },
+            {
+              "case": "monotonic-ms",
+              "size": 8192,
+              "backend": "vm",
+              "c_seconds": 0.245484575,
+              "current_seconds": 0.162898152,
+              "current_over_c": 0.6635779539305066
+            },
+            {
+              "case": "utc-ms",
+              "size": 4096,
+              "backend": "native-o0",
+              "c_seconds": 0.00619626784375,
+              "current_seconds": 0.004235168875,
+              "current_over_c": 0.6835031960847036
+            },
+            {
+              "case": "utc-ns",
+              "size": 8192,
+              "backend": "vm",
+              "c_seconds": 0.240884534,
+              "current_seconds": 0.165900964,
+              "current_over_c": 0.6887157147249645
+            },
+            {
+              "case": "utc-ms",
+              "size": 8192,
+              "backend": "native-o0",
+              "c_seconds": 0.011642985333333335,
+              "current_seconds": 0.008130114846153846,
+              "current_over_c": 0.6982843844076397
+            },
+            {
+              "case": "monotonic-ms",
+              "size": 4096,
+              "backend": "vm",
+              "c_seconds": 0.116767104,
+              "current_seconds": 0.082397198,
+              "current_over_c": 0.705654205485819
+            },
+            {
+              "case": "monotonic-ns",
+              "size": 4096,
+              "backend": "vm",
+              "c_seconds": 0.120628753,
+              "current_seconds": 0.085645837,
+              "current_over_c": 0.7099952115064971
+            },
+            {
+              "case": "utc-ns",
+              "size": 8192,
+              "backend": "native-o3",
+              "c_seconds": 0.011657994333333333,
+              "current_seconds": 0.008323503153846154,
+              "current_over_c": 0.7139738548377079
+            },
+            {
+              "case": "utc-ms",
+              "size": 8192,
+              "backend": "native-o3",
+              "c_seconds": 0.011710264,
+              "current_seconds": 0.00866167725,
+              "current_over_c": 0.7396654123254608
+            },
+            {
+              "case": "utc-ms",
+              "size": 16384,
+              "backend": "native-o0",
+              "c_seconds": 0.0226281235,
+              "current_seconds": 0.017008860333333334,
+              "current_over_c": 0.7516690605534893
+            },
+            {
+              "case": "utc-ns",
+              "size": 4096,
+              "backend": "native-o3",
+              "c_seconds": 0.0057117295625,
+              "current_seconds": 0.004294821125,
+              "current_over_c": 0.7519300551618159
+            },
+            {
+              "case": "monotonic-ms",
+              "size": 4096,
+              "backend": "native-o0",
+              "c_seconds": 0.00537047684375,
+              "current_seconds": 0.00405146734375,
+              "current_over_c": 0.7543962038426767
+            },
+            {
+              "case": "utc-ms",
+              "size": 16384,
+              "backend": "native-o3",
+              "c_seconds": 0.0220666046,
+              "current_seconds": 0.016698757666666664,
+              "current_over_c": 0.7567434124716524
+            },
+            {
+              "case": "utc-ns",
+              "size": 16384,
+              "backend": "vm",
+              "c_seconds": 0.434869707,
+              "current_seconds": 0.331297062,
+              "current_over_c": 0.7618306280414239
+            },
+            {
+              "case": "utc-ns",
+              "size": 4096,
+              "backend": "native-o0",
+              "c_seconds": 0.00538546309375,
+              "current_seconds": 0.00414654203125,
+              "current_over_c": 0.7699508768451486
+            },
+            {
+              "case": "utc-ns",
+              "size": 16384,
+              "backend": "native-o3",
+              "c_seconds": 0.021166279399999998,
+              "current_seconds": 0.01639331942857143,
+              "current_over_c": 0.7745017023904271
+            },
+            {
+              "case": "monotonic-ns",
+              "size": 4096,
+              "backend": "native-o0",
+              "c_seconds": 0.00525816428125,
+              "current_seconds": 0.0041025881875,
+              "current_over_c": 0.7802320292900224
+            },
+            {
+              "case": "monotonic-ms",
+              "size": 8192,
+              "backend": "native-o0",
+              "c_seconds": 0.010769151076923077,
+              "current_seconds": 0.008450141916666666,
+              "current_over_c": 0.7846618416166755
+            },
+            {
+              "case": "monotonic-ms",
+              "size": 8192,
+              "backend": "native-o3",
+              "c_seconds": 0.010127443545454544,
+              "current_seconds": 0.008075144958333334,
+              "current_over_c": 0.7973527496934472
+            },
+            {
+              "case": "monotonic-ms",
+              "size": 16384,
+              "backend": "native-o0",
+              "c_seconds": 0.020518029166666667,
+              "current_seconds": 0.016600457,
+              "current_over_c": 0.8090668389812455
+            },
+            {
+              "case": "utc-ns",
+              "size": 16384,
+              "backend": "native-o0",
+              "c_seconds": 0.0201900484,
+              "current_seconds": 0.016337699285714286,
+              "current_over_c": 0.8091956473821175
+            },
+            {
+              "case": "monotonic-ms",
+              "size": 4096,
+              "backend": "native-o3",
+              "c_seconds": 0.00485805359375,
+              "current_seconds": 0.00399831484375,
+              "current_over_c": 0.8230281462711581
+            },
+            {
+              "case": "monotonic-ms",
+              "size": 16384,
+              "backend": "vm",
+              "c_seconds": 0.38559869,
+              "current_seconds": 0.325970487,
+              "current_over_c": 0.8453620187350739
+            },
+            {
+              "case": "monotonic-ms",
+              "size": 16384,
+              "backend": "native-o3",
+              "c_seconds": 0.019333226499999998,
+              "current_seconds": 0.01638646557142857,
+              "current_over_c": 0.847580489031594
+            },
+            {
+              "case": "format-ms",
+              "size": 16384,
+              "backend": "vm",
+              "c_seconds": 0.403991172,
+              "current_seconds": 0.344231234,
+              "current_over_c": 0.852076129029869
+            },
+            {
+              "case": "format-ns",
+              "size": 8192,
+              "backend": "vm",
+              "c_seconds": 0.200940485,
+              "current_seconds": 0.172253117,
+              "current_over_c": 0.8572345040373522
+            },
+            {
+              "case": "format-ms",
+              "size": 8192,
+              "backend": "vm",
+              "c_seconds": 0.19997183,
+              "current_seconds": 0.171455813,
+              "current_over_c": 0.8573998297660227
+            },
+            {
+              "case": "monotonic-ns",
+              "size": 16384,
+              "backend": "vm",
+              "c_seconds": 0.393410091,
+              "current_seconds": 0.337490207,
+              "current_over_c": 0.85785854181356
+            },
+            {
+              "case": "format-ms",
+              "size": 4096,
+              "backend": "native-o3",
+              "c_seconds": 0.009537760333333334,
+              "current_seconds": 0.008261223307692307,
+              "current_over_c": 0.8661596663128888
+            },
+            {
+              "case": "monotonic-ns",
+              "size": 8192,
+              "backend": "native-o0",
+              "c_seconds": 0.009318434909090909,
+              "current_seconds": 0.008098507000000001,
+              "current_over_c": 0.8690844631107777
+            },
+            {
+              "case": "format-ms",
+              "size": 8192,
+              "backend": "native-o0",
+              "c_seconds": 0.019577777166666668,
+              "current_seconds": 0.017161961833333333,
+              "current_over_c": 0.8766042072719814
+            },
+            {
+              "case": "format-ms",
+              "size": 16384,
+              "backend": "native-o0",
+              "c_seconds": 0.037178237999999995,
+              "current_seconds": 0.032747128,
+              "current_over_c": 0.8808144162184341
+            },
+            {
+              "case": "monotonic-ns",
+              "size": 4096,
+              "backend": "native-o3",
+              "c_seconds": 0.004503964375,
+              "current_seconds": 0.00397152971875,
+              "current_over_c": 0.8817853313393493
+            },
+            {
+              "case": "monotonic-ns",
+              "size": 8192,
+              "backend": "vm",
+              "c_seconds": 0.183770504,
+              "current_seconds": 0.163076576,
+              "current_over_c": 0.887392549132912
+            },
+            {
+              "case": "format-ms",
+              "size": 8192,
+              "backend": "native-o3",
+              "c_seconds": 0.018707435166666665,
+              "current_seconds": 0.016671462166666668,
+              "current_over_c": 0.8911677104925778
+            },
+            {
+              "case": "format-ns",
+              "size": 4096,
+              "backend": "native-o3",
+              "c_seconds": 0.009208322181818182,
+              "current_seconds": 0.008260931083333334,
+              "current_over_c": 0.897115774211781
+            },
+            {
+              "case": "monotonic-ns",
+              "size": 16384,
+              "backend": "native-o0",
+              "c_seconds": 0.018085337714285714,
+              "current_seconds": 0.016309834428571427,
+              "current_over_c": 0.9018263682014737
+            },
+            {
+              "case": "monotonic-ns",
+              "size": 8192,
+              "backend": "native-o3",
+              "c_seconds": 0.008959722,
+              "current_seconds": 0.008090904384615384,
+              "current_over_c": 0.9030307396385049
+            },
+            {
+              "case": "format-ns",
+              "size": 4096,
+              "backend": "vm",
+              "c_seconds": 0.093562123,
+              "current_seconds": 0.085227727,
+              "current_over_c": 0.9109212603053054
+            },
+            {
+              "case": "monotonic-ns",
+              "size": 16384,
+              "backend": "native-o3",
+              "c_seconds": 0.0176991442,
+              "current_seconds": 0.016429913285714286,
+              "current_over_c": 0.9282885714730934
+            },
+            {
+              "case": "format-ms",
+              "size": 16384,
+              "backend": "native-o3",
+              "c_seconds": 0.035240941500000005,
+              "current_seconds": 0.03289852825,
+              "current_over_c": 0.9335314792880888
+            },
+            {
+              "case": "format-ns",
+              "size": 4096,
+              "backend": "native-o0",
+              "c_seconds": 0.00903678475,
+              "current_seconds": 0.008580622500000001,
+              "current_over_c": 0.9495216205077808
+            },
+            {
+              "case": "format-ns",
+              "size": 8192,
+              "backend": "native-o3",
+              "c_seconds": 0.017534058166666668,
+              "current_seconds": 0.016658614333333332,
+              "current_over_c": 0.950071807392677
+            },
+            {
+              "case": "format-ms",
+              "size": 4096,
+              "backend": "native-o0",
+              "c_seconds": 0.008732691666666667,
+              "current_seconds": 0.008331002384615383,
+              "current_over_c": 0.9540016643912252
+            },
+            {
+              "case": "format-ms",
+              "size": 4096,
+              "backend": "vm",
+              "c_seconds": 0.09211046,
+              "current_seconds": 0.088278087,
+              "current_over_c": 0.9583937264019743
+            },
+            {
+              "case": "format-ns",
+              "size": 16384,
+              "backend": "vm",
+              "c_seconds": 0.358124589,
+              "current_seconds": 0.348623372,
+              "current_over_c": 0.9734695206868356
+            },
+            {
+              "case": "format-ns",
+              "size": 16384,
+              "backend": "native-o3",
+              "c_seconds": 0.03420190133333333,
+              "current_seconds": 0.033477589,
+              "current_over_c": 0.9788224541590788
+            },
+            {
+              "case": "format-ns",
+              "size": 8192,
+              "backend": "native-o0",
+              "c_seconds": 0.017839794833333335,
+              "current_seconds": 0.0174845825,
+              "current_over_c": 0.9800887657816767
+            },
+            {
+              "case": "format-ns",
+              "size": 16384,
+              "backend": "native-o0",
+              "c_seconds": 0.03555181733333333,
+              "current_seconds": 0.035072891,
+              "current_over_c": 0.9865287805446646
+            }
+          ],
+          "not_passed": []
+        },
+        "args": {
+          "status": "passed",
+          "groups": {
+            "passed": 21
+          },
+          "batch_count": 105,
+          "worst_median_seconds": {
+            "native-o0": 0.000193786015625,
+            "native-o3": 0.00019375928255208335,
+            "vm": 0.00081115740625
+          },
+          "maximum_resident_increment_bytes": 3866624,
+          "maximum_doubling_ratio": 1.9733764616282632,
+          "c": {
+            "status": "passed",
+            "groups": {
+              "passed": 21
+            },
+            "batch_count": 105,
+            "worst_median_seconds": {
+              "vm": 0.0009682247946428571,
+              "native-o0": 0.000200507283203125,
+              "native-o3": 0.0001992114287109375
+            },
+            "maximum_resident_increment_bytes": 3866624,
+            "maximum_doubling_ratio": 2.0075603051167277
+          },
+          "case_sources_byte_identical": 7,
+          "median_ratio_extremes": [
+            {
+              "case": "program-name",
+              "size": 512,
+              "backend": "vm",
+              "c_seconds": 0.0009682247946428571,
+              "current_seconds": 0.0008070916640625,
+              "current_over_c": 0.8335788016668244
+            },
+            {
+              "case": "argv-boundary",
+              "size": 1024,
+              "backend": "native-o3",
+              "c_seconds": 0.00017805545442708333,
+              "current_seconds": 0.00017593920833333332,
+              "current_over_c": 0.9881146797745719
+            }
+          ],
+          "per_group_comparison": [
+            {
+              "case": "program-name",
+              "size": 512,
+              "backend": "vm",
+              "c_seconds": 0.0009682247946428571,
+              "current_seconds": 0.0008070916640625,
+              "current_over_c": 0.8335788016668244
+            },
+            {
+              "case": "program-name",
+              "size": 256,
+              "backend": "vm",
+              "c_seconds": 0.000935795265625,
+              "current_seconds": 0.000784029578125,
+              "current_over_c": 0.8378216976780295
+            },
+            {
+              "case": "program-name",
+              "size": 256,
+              "backend": "native-o0",
+              "c_seconds": 7.616500911458334e-05,
+              "current_seconds": 6.644036002604167e-05,
+              "current_over_c": 0.8723213034227855
+            },
+            {
+              "case": "program-name",
+              "size": 512,
+              "backend": "native-o3",
+              "c_seconds": 7.067527109375e-05,
+              "current_seconds": 6.366808482142857e-05,
+              "current_over_c": 0.9008537758132336
+            },
+            {
+              "case": "program-name",
+              "size": 256,
+              "backend": "native-o3",
+              "c_seconds": 7.026794205729167e-05,
+              "current_seconds": 6.331058482142858e-05,
+              "current_over_c": 0.9009881742346952
+            },
+            {
+              "case": "program-name",
+              "size": 1024,
+              "backend": "native-o3",
+              "c_seconds": 7.0574794921875e-05,
+              "current_seconds": 6.363311383928571e-05,
+              "current_over_c": 0.9016407898843547
+            },
+            {
+              "case": "program-name",
+              "size": 1024,
+              "backend": "vm",
+              "c_seconds": 0.0008984702678571429,
+              "current_seconds": 0.00081115740625,
+              "current_over_c": 0.9028205331542193
+            },
+            {
+              "case": "argv",
+              "size": 256,
+              "backend": "vm",
+              "c_seconds": 0.000109591435546875,
+              "current_seconds": 0.00010092290234375,
+              "current_over_c": 0.9209013627764987
+            },
+            {
+              "case": "argv",
+              "size": 256,
+              "backend": "native-o3",
+              "c_seconds": 5.417274888392857e-05,
+              "current_seconds": 5.035967230902778e-05,
+              "current_over_c": 0.9296126437469372
+            },
+            {
+              "case": "argv",
+              "size": 1024,
+              "backend": "vm",
+              "c_seconds": 0.00028053426953125,
+              "current_seconds": 0.000261511228515625,
+              "current_over_c": 0.932189956516147
+            },
+            {
+              "case": "program-name",
+              "size": 512,
+              "backend": "native-o0",
+              "c_seconds": 7.099682421875e-05,
+              "current_seconds": 6.633467838541667e-05,
+              "current_over_c": 0.9343330369402344
+            },
+            {
+              "case": "program-name",
+              "size": 1024,
+              "backend": "native-o0",
+              "c_seconds": 6.884138151041667e-05,
+              "current_seconds": 6.599066462053571e-05,
+              "current_over_c": 0.95859006854112
+            },
+            {
+              "case": "argv",
+              "size": 256,
+              "backend": "native-o0",
+              "c_seconds": 5.267471958705357e-05,
+              "current_seconds": 5.067309228515625e-05,
+              "current_over_c": 0.9620002286184115
+            },
+            {
+              "case": "argv-boundary",
+              "size": 1024,
+              "backend": "vm",
+              "c_seconds": 0.0002473667890625,
+              "current_seconds": 0.000238009537109375,
+              "current_over_c": 0.9621725616903213
+            },
+            {
+              "case": "argv",
+              "size": 1024,
+              "backend": "native-o0",
+              "c_seconds": 0.000200507283203125,
+              "current_seconds": 0.000193786015625,
+              "current_over_c": 0.9664786861067985
+            },
+            {
+              "case": "argv-boundary",
+              "size": 1024,
+              "backend": "native-o0",
+              "c_seconds": 0.000182176,
+              "current_seconds": 0.00017662242317708333,
+              "current_over_c": 0.9695153213215973
+            },
+            {
+              "case": "argv",
+              "size": 1024,
+              "backend": "native-o3",
+              "c_seconds": 0.0001992114287109375,
+              "current_seconds": 0.00019375928255208335,
+              "current_over_c": 0.972631358581513
+            },
+            {
+              "case": "argv",
+              "size": 512,
+              "backend": "vm",
+              "c_seconds": 0.00016447444140625002,
+              "current_seconds": 0.000160275875,
+              "current_over_c": 0.9744728337706914
+            },
+            {
+              "case": "argv",
+              "size": 512,
+              "backend": "native-o3",
+              "c_seconds": 0.0001008102333984375,
+              "current_seconds": 9.8403056640625e-05,
+              "current_over_c": 0.9761217023642977
+            },
+            {
+              "case": "argv",
+              "size": 512,
+              "backend": "native-o0",
+              "c_seconds": 9.98760947265625e-05,
+              "current_seconds": 9.820022656249999e-05,
+              "current_over_c": 0.9832205277083507
+            },
+            {
+              "case": "argv-boundary",
+              "size": 1024,
+              "backend": "native-o3",
+              "c_seconds": 0.00017805545442708333,
+              "current_seconds": 0.00017593920833333332,
+              "current_over_c": 0.9881146797745719
+            }
+          ],
+          "not_passed": []
+        },
+        "cli": {
+          "status": "passed",
+          "groups": {
+            "passed": 39
+          },
+          "batch_count": 195,
+          "worst_median_seconds": {
+            "native-o0": 0.07185445,
+            "native-o3": 0.070942066,
+            "vm": 0.261539207
+          },
+          "maximum_resident_increment_bytes": 3932160,
+          "maximum_doubling_ratio": 2.1140387895200856,
+          "c": {
+            "status": "passed",
+            "groups": {
+              "passed": 39
+            },
+            "batch_count": 195,
+            "worst_median_seconds": {
+              "vm": 0.302613165,
+              "native-o0": 0.097675893,
+              "native-o3": 0.086742515
+            },
+            "maximum_resident_increment_bytes": 3932160,
+            "maximum_doubling_ratio": 2.4199567974242044
+          },
+          "case_sources_byte_identical": 13,
+          "median_ratio_extremes": [
+            {
+              "case": "max-total",
+              "size": 1024,
+              "backend": "native-o0",
+              "c_seconds": 0.097675893,
+              "current_seconds": 0.07185445,
+              "current_over_c": 0.7356415978710326
+            },
+            {
+              "case": "absent",
+              "size": 256,
+              "backend": "native-o0",
+              "c_seconds": 0.0101596725,
+              "current_seconds": 0.0105289085,
+              "current_over_c": 1.0363432974832605
+            }
+          ],
+          "per_group_comparison": [
+            {
+              "case": "max-total",
+              "size": 1024,
+              "backend": "native-o0",
+              "c_seconds": 0.097675893,
+              "current_seconds": 0.07185445,
+              "current_over_c": 0.7356415978710326
+            },
+            {
+              "case": "middle",
+              "size": 1024,
+              "backend": "native-o3",
+              "c_seconds": 0.048816356666666665,
+              "current_seconds": 0.038684194666666664,
+              "current_over_c": 0.792443297864575
+            },
+            {
+              "case": "absent",
+              "size": 1024,
+              "backend": "native-o0",
+              "c_seconds": 0.04699198566666667,
+              "current_seconds": 0.03815088366666667,
+              "current_over_c": 0.8118593654945006
+            },
+            {
+              "case": "max-total",
+              "size": 1024,
+              "backend": "native-o3",
+              "c_seconds": 0.086742515,
+              "current_seconds": 0.070942066,
+              "current_over_c": 0.8178465427247525
+            },
+            {
+              "case": "last",
+              "size": 512,
+              "backend": "vm",
+              "c_seconds": 0.080336911,
+              "current_seconds": 0.067162224,
+              "current_over_c": 0.8360070503582097
+            },
+            {
+              "case": "first",
+              "size": 1024,
+              "backend": "native-o3",
+              "c_seconds": 0.045681230999999996,
+              "current_seconds": 0.038430218333333335,
+              "current_over_c": 0.8412693242293172
+            },
+            {
+              "case": "last",
+              "size": 512,
+              "backend": "native-o3",
+              "c_seconds": 0.0232876265,
+              "current_seconds": 0.019715591666666667,
+              "current_over_c": 0.8466123272230713
+            },
+            {
+              "case": "absent",
+              "size": 512,
+              "backend": "native-o3",
+              "c_seconds": 0.022583780833333334,
+              "current_seconds": 0.019395977499999998,
+              "current_over_c": 0.8588454538742165
+            },
+            {
+              "case": "first",
+              "size": 512,
+              "backend": "native-o0",
+              "c_seconds": 0.0223600844,
+              "current_seconds": 0.0193232175,
+              "current_over_c": 0.8641835672140844
+            },
+            {
+              "case": "max-total",
+              "size": 1024,
+              "backend": "vm",
+              "c_seconds": 0.302613165,
+              "current_seconds": 0.261539207,
+              "current_over_c": 0.8642690974796156
+            },
+            {
+              "case": "absent",
+              "size": 1024,
+              "backend": "vm",
+              "c_seconds": 0.155234099,
+              "current_seconds": 0.134311195,
+              "current_over_c": 0.8652170873874818
+            },
+            {
+              "case": "last",
+              "size": 256,
+              "backend": "native-o3",
+              "c_seconds": 0.0107692499,
+              "current_seconds": 0.009365970545454546,
+              "current_over_c": 0.8696957199827395
+            },
+            {
+              "case": "middle",
+              "size": 256,
+              "backend": "native-o3",
+              "c_seconds": 0.011763648272727273,
+              "current_seconds": 0.010261493636363637,
+              "current_over_c": 0.8723053765687455
+            },
+            {
+              "case": "first",
+              "size": 256,
+              "backend": "vm",
+              "c_seconds": 0.038233654,
+              "current_seconds": 0.03336764033333333,
+              "current_over_c": 0.8727295678653505
+            },
+            {
+              "case": "first",
+              "size": 256,
+              "backend": "native-o3",
+              "c_seconds": 0.010506920666666666,
+              "current_seconds": 0.009206737916666667,
+              "current_over_c": 0.8762546333746628
+            },
+            {
+              "case": "last",
+              "size": 1024,
+              "backend": "native-o0",
+              "c_seconds": 0.04583042566666667,
+              "current_seconds": 0.040186787,
+              "current_over_c": 0.8768582533421375
+            },
+            {
+              "case": "middle",
+              "size": 512,
+              "backend": "vm",
+              "c_seconds": 0.075188427,
+              "current_seconds": 0.065989252,
+              "current_over_c": 0.8776517162674516
+            },
+            {
+              "case": "first",
+              "size": 1024,
+              "backend": "vm",
+              "c_seconds": 0.151462608,
+              "current_seconds": 0.133840279,
+              "current_over_c": 0.8836522807001976
+            },
+            {
+              "case": "middle",
+              "size": 256,
+              "backend": "vm",
+              "c_seconds": 0.038067925333333336,
+              "current_seconds": 0.03365466466666667,
+              "current_over_c": 0.8840687894592907
+            },
+            {
+              "case": "middle",
+              "size": 1024,
+              "backend": "native-o0",
+              "c_seconds": 0.04370860466666667,
+              "current_seconds": 0.03877854666666667,
+              "current_over_c": 0.887206236904657
+            },
+            {
+              "case": "last",
+              "size": 1024,
+              "backend": "native-o3",
+              "c_seconds": 0.042137812999999996,
+              "current_seconds": 0.03775002,
+              "current_over_c": 0.8958704145371761
+            },
+            {
+              "case": "first",
+              "size": 1024,
+              "backend": "native-o0",
+              "c_seconds": 0.04537411433333333,
+              "current_seconds": 0.040850031333333335,
+              "current_over_c": 0.9002937453111574
+            },
+            {
+              "case": "first",
+              "size": 512,
+              "backend": "vm",
+              "c_seconds": 0.073787375,
+              "current_seconds": 0.066709381,
+              "current_over_c": 0.9040758124272614
+            },
+            {
+              "case": "last",
+              "size": 1024,
+              "backend": "vm",
+              "c_seconds": 0.150518111,
+              "current_seconds": 0.136683446,
+              "current_over_c": 0.9080863763962596
+            },
+            {
+              "case": "absent",
+              "size": 512,
+              "backend": "native-o0",
+              "c_seconds": 0.0231072312,
+              "current_seconds": 0.0211338446,
+              "current_over_c": 0.9145987425789032
+            },
+            {
+              "case": "last",
+              "size": 512,
+              "backend": "native-o0",
+              "c_seconds": 0.0224509326,
+              "current_seconds": 0.0206079884,
+              "current_over_c": 0.9179123543402379
+            },
+            {
+              "case": "middle",
+              "size": 512,
+              "backend": "native-o3",
+              "c_seconds": 0.020172408333333332,
+              "current_seconds": 0.018555794833333333,
+              "current_over_c": 0.9198601637798165
+            },
+            {
+              "case": "last",
+              "size": 256,
+              "backend": "vm",
+              "c_seconds": 0.03708305133333333,
+              "current_seconds": 0.03420734033333333,
+              "current_over_c": 0.9224521473664419
+            },
+            {
+              "case": "last",
+              "size": 256,
+              "backend": "native-o0",
+              "c_seconds": 0.012056528555555555,
+              "current_seconds": 0.011133356,
+              "current_over_c": 0.9234296546222532
+            },
+            {
+              "case": "middle",
+              "size": 1024,
+              "backend": "vm",
+              "c_seconds": 0.143387958,
+              "current_seconds": 0.133449765,
+              "current_over_c": 0.9306901838995433
+            },
+            {
+              "case": "first",
+              "size": 512,
+              "backend": "native-o3",
+              "c_seconds": 0.0204405525,
+              "current_seconds": 0.019299496666666666,
+              "current_over_c": 0.9441768595377579
+            },
+            {
+              "case": "first",
+              "size": 256,
+              "backend": "native-o0",
+              "c_seconds": 0.01066226409090909,
+              "current_seconds": 0.010095014,
+              "current_over_c": 0.9467983454477795
+            },
+            {
+              "case": "absent",
+              "size": 512,
+              "backend": "vm",
+              "c_seconds": 0.070386079,
+              "current_seconds": 0.067658672,
+              "current_over_c": 0.9612507609636843
+            },
+            {
+              "case": "middle",
+              "size": 512,
+              "backend": "native-o0",
+              "c_seconds": 0.0222389952,
+              "current_seconds": 0.02142048,
+              "current_over_c": 0.9631945961299546
+            },
+            {
+              "case": "absent",
+              "size": 1024,
+              "backend": "native-o3",
+              "c_seconds": 0.04059987633333333,
+              "current_seconds": 0.039577021,
+              "current_over_c": 0.9748064421444173
+            },
+            {
+              "case": "absent",
+              "size": 256,
+              "backend": "vm",
+              "c_seconds": 0.035002413,
+              "current_seconds": 0.03418614733333333,
+              "current_over_c": 0.9766797315754583
+            },
+            {
+              "case": "absent",
+              "size": 256,
+              "backend": "native-o3",
+              "c_seconds": 0.010228657300000001,
+              "current_seconds": 0.0102917407,
+              "current_over_c": 1.00616731973218
+            },
+            {
+              "case": "middle",
+              "size": 256,
+              "backend": "native-o0",
+              "c_seconds": 0.01073120190909091,
+              "current_seconds": 0.0108677625,
+              "current_over_c": 1.0127255634612002
+            },
+            {
+              "case": "absent",
+              "size": 256,
+              "backend": "native-o0",
+              "c_seconds": 0.0101596725,
+              "current_seconds": 0.0105289085,
+              "current_over_c": 1.0363432974832605
+            }
+          ],
+          "not_passed": []
+        },
+        "fs": {
+          "status": "passed",
+          "groups": {
+            "passed": 30
+          },
+          "batch_count": 150,
+          "worst_median_seconds": {
+            "native-o0": 0.006264028888888888,
+            "native-o3": 0.0062343450000000005,
+            "vm": 0.006726966666666666
+          },
+          "maximum_resident_increment_bytes": 17817600,
+          "maximum_doubling_ratio": 2.8678034345439607,
+          "c": {
+            "status": "passed",
+            "groups": {
+              "passed": 30
+            },
+            "batch_count": 150,
+            "worst_median_seconds": {
+              "vm": 0.00610503725,
+              "native-o0": 0.00622258925,
+              "native-o3": 0.006489989291666667
+            },
+            "maximum_resident_increment_bytes": 17821696,
+            "maximum_doubling_ratio": 2.140523057354947
+          },
+          "case_sources_byte_identical": 10,
+          "median_ratio_extremes": [
+            {
+              "case": "write",
+              "size": 1048576,
+              "backend": "native-o3",
+              "c_seconds": 0.0013465779000000002,
+              "current_seconds": 0.0009026435062499999,
+              "current_over_c": 0.6703240163454337
+            },
+            {
+              "case": "rename",
+              "size": 1,
+              "backend": "native-o0",
+              "c_seconds": 8.180388671875e-06,
+              "current_seconds": 1.5648077392578125e-05,
+              "current_over_c": 1.9128770062451665
+            }
+          ],
+          "per_group_comparison": [
+            {
+              "case": "write",
+              "size": 1048576,
+              "backend": "native-o3",
+              "c_seconds": 0.0013465779000000002,
+              "current_seconds": 0.0009026435062499999,
+              "current_over_c": 0.6703240163454337
+            },
+            {
+              "case": "write",
+              "size": 1048576,
+              "backend": "native-o0",
+              "c_seconds": 0.001261679890625,
+              "current_seconds": 0.0009217123312500001,
+              "current_over_c": 0.7305437283251064
+            },
+            {
+              "case": "write",
+              "size": 4194304,
+              "backend": "vm",
+              "c_seconds": 0.0039808925952380956,
+              "current_seconds": 0.003039479527777778,
+              "current_over_c": 0.7635170894621908
+            },
+            {
+              "case": "write",
+              "size": 4194304,
+              "backend": "native-o0",
+              "c_seconds": 0.003836499766666667,
+              "current_seconds": 0.0030763620555555554,
+              "current_over_c": 0.8018668689320538
+            },
+            {
+              "case": "list",
+              "size": 512,
+              "backend": "native-o0",
+              "c_seconds": 0.000399600775390625,
+              "current_seconds": 0.000357601896484375,
+              "current_over_c": 0.8948979043767008
+            },
+            {
+              "case": "list",
+              "size": 512,
+              "backend": "vm",
+              "c_seconds": 0.0005316096666666667,
+              "current_seconds": 0.0004849632355769231,
+              "current_over_c": 0.9122543587624561
+            },
+            {
+              "case": "write",
+              "size": 1048576,
+              "backend": "vm",
+              "c_seconds": 0.0012101937916666667,
+              "current_seconds": 0.0011294882604166666,
+              "current_over_c": 0.9333118945033975
+            },
+            {
+              "case": "metadata",
+              "size": 1,
+              "backend": "native-o3",
+              "c_seconds": 2.9518793131510415e-06,
+              "current_seconds": 2.766172743055556e-06,
+              "current_over_c": 0.9370886982851445
+            },
+            {
+              "case": "write",
+              "size": 2097152,
+              "backend": "native-o0",
+              "c_seconds": 0.002318242354166667,
+              "current_seconds": 0.0021863873333333333,
+              "current_over_c": 0.9431228488271102
+            },
+            {
+              "case": "list",
+              "size": 1024,
+              "backend": "native-o3",
+              "c_seconds": 0.0008170919375,
+              "current_seconds": 0.0007722612430555556,
+              "current_over_c": 0.9451338431001904
+            },
+            {
+              "case": "list",
+              "size": 512,
+              "backend": "native-o3",
+              "c_seconds": 0.000381725361328125,
+              "current_seconds": 0.000362380619140625,
+              "current_over_c": 0.9493228793596672
+            },
+            {
+              "case": "remove",
+              "size": 1,
+              "backend": "vm",
+              "c_seconds": 8.50284140625e-05,
+              "current_seconds": 8.084488671875e-05,
+              "current_over_c": 0.9507984784865573
+            },
+            {
+              "case": "list",
+              "size": 256,
+              "backend": "native-o0",
+              "c_seconds": 0.0001901846923828125,
+              "current_seconds": 0.00018085165494791667,
+              "current_over_c": 0.9509264530285652
+            },
+            {
+              "case": "list",
+              "size": 1024,
+              "backend": "vm",
+              "c_seconds": 0.0009079449553571429,
+              "current_seconds": 0.000867165625,
+              "current_over_c": 0.9550861204563857
+            },
+            {
+              "case": "list",
+              "size": 256,
+              "backend": "native-o3",
+              "c_seconds": 0.00019050601171875,
+              "current_seconds": 0.00018271232812499998,
+              "current_over_c": 0.9590895661326632
+            },
+            {
+              "case": "metadata",
+              "size": 1,
+              "backend": "native-o0",
+              "c_seconds": 2.908716824001736e-06,
+              "current_seconds": 2.791398952907986e-06,
+              "current_over_c": 0.9596667952941713
+            },
+            {
+              "case": "write",
+              "size": 8388608,
+              "backend": "native-o3",
+              "c_seconds": 0.006489989291666667,
+              "current_seconds": 0.0062343450000000005,
+              "current_over_c": 0.9606094432243638
+            },
+            {
+              "case": "write",
+              "size": 4194304,
+              "backend": "native-o3",
+              "c_seconds": 0.0034557672333333333,
+              "current_seconds": 0.0033430473809523812,
+              "current_over_c": 0.9673821051100638
+            },
+            {
+              "case": "list",
+              "size": 256,
+              "backend": "vm",
+              "c_seconds": 0.00028493366796875,
+              "current_seconds": 0.0002760685625,
+              "current_over_c": 0.968887125442395
+            },
+            {
+              "case": "metadata",
+              "size": 1,
+              "backend": "vm",
+              "c_seconds": 6.234272879464286e-05,
+              "current_seconds": 6.0780086495535714e-05,
+              "current_over_c": 0.9749346502901005
+            },
+            {
+              "case": "rename",
+              "size": 1,
+              "backend": "vm",
+              "c_seconds": 7.516935677083333e-05,
+              "current_seconds": 7.478083203125e-05,
+              "current_over_c": 0.9948313414365402
+            },
+            {
+              "case": "list",
+              "size": 1024,
+              "backend": "native-o0",
+              "c_seconds": 0.0007699705491071428,
+              "current_seconds": 0.0007741629296875,
+              "current_over_c": 1.0054448583588276
+            },
+            {
+              "case": "write",
+              "size": 8388608,
+              "backend": "native-o0",
+              "c_seconds": 0.00622258925,
+              "current_seconds": 0.006264028888888888,
+              "current_over_c": 1.0066595491400767
+            },
+            {
+              "case": "write",
+              "size": 2097152,
+              "backend": "native-o3",
+              "c_seconds": 0.001821485671875,
+              "current_seconds": 0.00191210584375,
+              "current_over_c": 1.0497506915778907
+            },
+            {
+              "case": "write",
+              "size": 8388608,
+              "backend": "vm",
+              "c_seconds": 0.00610503725,
+              "current_seconds": 0.006726966666666666,
+              "current_over_c": 1.1018715187473536
+            },
+            {
+              "case": "write",
+              "size": 2097152,
+              "backend": "vm",
+              "c_seconds": 0.0024701756458333332,
+              "current_seconds": 0.0032391503125,
+              "current_over_c": 1.3113036386557229
+            },
+            {
+              "case": "remove",
+              "size": 1,
+              "backend": "native-o0",
+              "c_seconds": 1.11372431640625e-05,
+              "current_seconds": 1.6152337646484374e-05,
+              "current_over_c": 1.4502994509991944
+            },
+            {
+              "case": "remove",
+              "size": 1,
+              "backend": "native-o3",
+              "c_seconds": 1.0902576253255208e-05,
+              "current_seconds": 1.6167957885742188e-05,
+              "current_over_c": 1.4829483885439354
+            },
+            {
+              "case": "rename",
+              "size": 1,
+              "backend": "native-o3",
+              "c_seconds": 8.097015787760417e-06,
+              "current_seconds": 1.548815466308594e-05,
+              "current_over_c": 1.9128225841547808
+            },
+            {
+              "case": "rename",
+              "size": 1,
+              "backend": "native-o0",
+              "c_seconds": 8.180388671875e-06,
+              "current_seconds": 1.5648077392578125e-05,
+              "current_over_c": 1.9128770062451665
+            }
+          ],
+          "not_passed": []
+        }
+      },
+      "audit_exit": 0,
+      "archive": {
+        "path": "D:\\project\\Xiao\\b37e\\archives\\linux-1.zip",
+        "bytes": 236592840,
+        "sha256": "424b281d6b7a77f18414c9ee72de088c0a234eeae28c91b6f12a63aac3900a34",
+        "members": 3054
+      }
+    }
+  },
+  "recount": {
+    "passed_groups": 459,
+    "verified_batches": 2295,
+    "missing_batches": 765
+  },
+  "missing_macos": {
+    "time": 315,
+    "args": 105,
+    "cli": 195,
+    "fs": 150
+  },
+  "matched_measurement_files": {
+    ".github/workflows/maintenance-regression.yml": "887c9ccf29b0547e33a3487f9587a4d90de05b6aedb8dd9369926d330e965f69",
+    "core/rust/crates/xiao-driver/Cargo.toml": "9e3ca70c967c7152f2eee3cc3eac2f1d41602efc63a2fa254b9bf83db6f1f4d6",
+    "core/rust/crates/xiao-driver/src/bin/b3_module_performance.rs": "0864ace8ba3cc22d435054af0854759a786f10adedab08fdf190f0c6982a9333",
+    "core/rust/crates/xiao-driver/src/bin/b3_module_worker.c": "111de8e40d8cc89995157fc53211c06e18ca2a5059985111cc84d5b9513c797c",
+    "tools/gates/b3-log-performance.py": "a7de11d05c2487a5232a7f2159d5f4459e303f6e3f316f371e8aa68af150b540",
+    "tools/gates/b3-module-performance.py": "16426776bc58269c533faf157bcd8fe7e24fa7df4ab3d2085836a254dfd725c4"
+  },
+  "failed_attempts": [
+    {
+      "attempt": "windows-1",
+      "exit": 101,
+      "phase": "cargo",
+      "archive": {
+        "path": "docs\\DevDocs\\assets\\20o-b3\\entry-20261201-b3-7\\logs\\e\\windows-1-build-failed.zip",
+        "bytes": 141080,
+        "sha256": "b8baf5ba32046a6989b4c97a0628f0428822e6f134486d04f2437f117efea774",
+        "members": 26
+      }
+    },
+    {
+      "attempt": "windows-2",
+      "exit": 1,
+      "phase": "summary",
+      "sampled_batches": 765,
+      "args_argv_native_o3_1024_over_512": 3.051209133456202,
+      "archive": {
+        "path": "D:\\project\\Xiao\\b37e\\archives\\windows-2.zip",
+        "bytes": 108803200,
+        "sha256": "5f2131b42a485859688970ff3aedcf8ad68b73e0c939757eaffe7349304c0f20",
+        "members": 3050
+      }
+    }
+  ],
+  "ci": {
+    "status": "awaiting_ci",
+    "checked_utc": "2026-12-01T01:59:21.265448+00:00",
+    "repository": "Programming-Language-Xiao/Xiao",
+    "branch": "codex/b1-imp-seven-libraries",
+    "remote_head": "c93d3cef54de375c97b77abed2cc824e6e5c9454",
+    "workflow": ".github/workflows/maintenance-regression.yml",
+    "remote_workflow_sha256": "1aa57573a08ea372275bb9a551f66bcd49c633c8984b1b089f030933718dcf94",
+    "remote_has_b3_7f_step": false,
+    "artifact_name_pattern": "b3-7f-perf-<平台>-<run>-<attempt>",
+    "new_run_id": null,
+    "new_attempt": null,
+    "new_jobs": [],
+    "last_runs": [
+      {
+        "attempt": 2,
+        "conclusion": "success",
+        "databaseId": 46510958596,
+        "headBranch": "codex/b1-imp-seven-libraries",
+        "headSha": "07b6502fe26fbfc8dff409b5701198e29243bf07",
+        "status": "completed",
+        "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46510958596"
+      },
+      {
+        "attempt": 1,
+        "conclusion": "cancelled",
+        "databaseId": 46505535099,
+        "headBranch": "codex/b1-imp-seven-libraries",
+        "headSha": "c2a293447258fcd2b77f700512157fc9b928b0dc",
+        "status": "completed",
+        "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46505535099"
+      },
+      {
+        "attempt": 1,
+        "conclusion": "success",
+        "databaseId": 46484796826,
+        "headBranch": "codex/b1-imp-seven-libraries",
+        "headSha": "9a6b165fac666ac6162bc633ff09eceb3fef9d15",
+        "status": "completed",
+        "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46484796826"
+      },
+      {
+        "attempt": 1,
+        "conclusion": "success",
+        "databaseId": 46474359633,
+        "headBranch": "codex/b1-imp-seven-libraries",
+        "headSha": "17e6a0043494dcd7c2fa3265b008fb4285ec8286",
+        "status": "completed",
+        "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46474359633"
+      }
+    ]
+  },
+  "verification": {
+    "windows_workspace_clippy_coverage": {
+      "workspace": 0,
+      "clippy": 0,
+      "coverage": 0
+    },
+    "wsl_workspace_first_exit": 101,
+    "wsl_workspace_cache_exact_exit": 0,
+    "wsl_workspace_serial_exit": 101,
+    "wsl_workspace_exit": 0,
+    "static": {
+      "workflow": 0,
+      "self-test": 0,
+      "help": 0,
+      "fmt": 0,
+      "docs": 0,
+      "layout": 0,
+      "usedocs": 0,
+      "diff-check": 0
+    },
+    "archive": {
+      "path": "docs\\DevDocs\\assets\\20o-b3\\entry-20261201-b3-7\\logs\\e\\workspace-gates.zip",
+      "bytes": 197228,
+      "sha256": "77d588860fb03bd3c81004501043d209cd702c9b33fbf0b4894da10bf444dbd5",
+      "members": 102
+    },
+    "workspace_counts": {
+      "Windows": {
+        "passed": 1863,
+        "failed": 0,
+        "ignored": 70
+      },
+      "Linux": {
+        "passed": 1864,
+        "failed": 0,
+        "ignored": 72
+      }
+    },
+    "linux_archive_audit_exit_on_windows": 0
+  }
+}

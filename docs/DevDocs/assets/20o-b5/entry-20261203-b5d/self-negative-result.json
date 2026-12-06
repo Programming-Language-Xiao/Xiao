@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "batch": "B5D",
+  "exit": 0,
+  "control_exit": 0,
+  "observed_rejections": 8,
+  "cases": [
+    {
+      "case": "exact_count_missing",
+      "exit": 1,
+      "reason": "精确入口名称、退出或计数失配"
+    },
+    {
+      "case": "tutorial_stdout_changed",
+      "exit": 1,
+      "reason": "教程 stdout、stderr 或退出码失配"
+    },
+    {
+      "case": "coff_map_missing",
+      "exit": 1,
+      "reason": "COFF 链接映射未绑定"
+    },
+    {
+      "case": "performance_batch_missing",
+      "exit": 1,
+      "reason": "性能独立批次缺失或重复"
+    },
+    {
+      "case": "platform_missing",
+      "exit": 1,
+      "reason": "三平台清单缺项"
+    },
+    {
+      "case": "registry_verified_without_ci",
+      "exit": 1,
+      "reason": "registry 缺证或未授权升级"
+    },
+    {
+      "case": "handoff_field_missing",
+      "exit": 1,
+      "reason": "B6 交接 JSON 与 TOML 字段失配"
+    },
+    {
+      "case": "b6_started",
+      "exit": 1,
+      "reason": "B6 交接误记为已开工"
+    }
+  ]
+}

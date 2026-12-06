@@ -1,0 +1,126 @@
+
+running 1 test
+22D-TRACE-DIR C:\Users\xiaoc\AppData\Local\Temp\xiao-22d-native-36132-1796046474563687300
+22D-CASE spawn-join: start
+22D-NATIVE spawn-join exit=Some(0) verification=unverified-coff-exports
+22D-TRACE spawn-join projection=2 vm_objects=0 vm_terminal=0 native_objects=0 native_terminal=0
+22D-CASE spawn-join: ok
+22D-CASE pool-submit-wait: start
+22D-NATIVE pool-submit-wait exit=Some(0) verification=unverified-coff-exports
+22D-TRACE pool-submit-wait projection=2 vm_objects=0 vm_terminal=0 native_objects=0 native_terminal=0
+22D-CASE pool-submit-wait: ok
+22D-CASE shared-lock: start
+22D-NATIVE shared-lock exit=Some(0) verification=unverified-coff-exports
+22D-TRACE shared-lock projection=2 vm_objects=2 vm_terminal=3 native_objects=2 native_terminal=3
+22D-CASE shared-lock: ok
+22D-CASE shared-read-boundary: start
+22D-NATIVE shared-read-boundary exit=Some(0) verification=unverified-coff-exports
+22D-TRACE shared-read-boundary projection=2 vm_objects=1 vm_terminal=2 native_objects=1 native_terminal=2
+22D-CASE shared-read-boundary: ok
+22D-CASE finally-return-overrides-child-error: start
+22D-NATIVE finally-return-overrides-child-error exit=Some(0) verification=unverified-coff-exports
+22D-TRACE finally-return-overrides-child-error projection=2 vm_objects=2 vm_terminal=2 native_objects=2 native_terminal=2
+22D-CASE finally-return-overrides-child-error: ok
+22D-CASE spawn-join-str-multiargument: start
+22D-NATIVE spawn-join-str-multiargument exit=Some(0) verification=unverified-coff-exports
+22D-TRACE spawn-join-str-multiargument projection=2 vm_objects=3 vm_terminal=3 native_objects=3 native_terminal=3
+22D-CASE spawn-join-str-multiargument: ok
+22D-CASE spawn-join-tuple: start
+22D-NATIVE spawn-join-tuple exit=Some(0) verification=unverified-coff-exports
+22D-TRACE spawn-join-tuple projection=2 vm_objects=3 vm_terminal=3 native_objects=3 native_terminal=3
+22D-CASE spawn-join-tuple: ok
+22D-CASE detach-success: start
+22D-NATIVE detach-success exit=Some(0) verification=unverified-coff-exports
+22D-TRACE detach-success projection=2 vm_objects=2 vm_terminal=2 native_objects=2 native_terminal=2
+22D-CASE detach-success: ok
+22D-CASE multi-runtime-parallel: start
+22D-NATIVE multi-runtime-parallel exit=Some(0) verification=unverified-coff-exports
+22D-TRACE multi-runtime-parallel projection=2 vm_objects=0 vm_terminal=0 native_objects=0 native_terminal=0
+22D-CASE multi-runtime-parallel: ok
+22D-CASE lock-guard-scope-release: start
+22D-NATIVE lock-guard-scope-release exit=Some(0) verification=unverified-coff-exports
+22D-TRACE lock-guard-scope-release projection=2 vm_objects=3 vm_terminal=4 native_objects=3 native_terminal=4
+22D-CASE lock-guard-scope-release: ok
+22D-CASE worker-loop-bounded-stack: start
+22D-NATIVE worker-loop-bounded-stack exit=Some(0) verification=unverified-coff-exports
+22D-TRACE worker-loop-bounded-stack projection=2 vm_objects=0 vm_terminal=0 native_objects=0 native_terminal=0
+22D-CASE worker-loop-bounded-stack: ok
+22D-CASE xcon-bounded-string-success: start
+22D-NATIVE xcon-bounded-string-success exit=Some(0) verification=unverified-coff-exports
+22D-TRACE xcon-bounded-string-success projection=2 vm_objects=3 vm_terminal=3 native_objects=3 native_terminal=3
+22D-CASE xcon-bounded-string-success: ok
+22D-CASE closed-runtime-shared-read: start
+22D-NATIVE closed-runtime-shared-read exit=Some(3) verification=unverified-coff-exports
+22D-TRACE closed-runtime-shared-read projection=2 vm_objects=0 vm_terminal=0 native_objects=0 native_terminal=0
+22D-CASE closed-runtime-shared-read: ok
+22D-CASE child-shared-mut-result: start
+22D-NATIVE child-shared-mut-result exit=Some(3) verification=unverified-coff-exports
+22D-TRACE child-shared-mut-result projection=2 vm_objects=1 vm_terminal=2 native_objects=1 native_terminal=2
+22D-CASE child-shared-mut-result: ok
+22D-CASE pool-shared-mut-result: start
+22D-NATIVE pool-shared-mut-result exit=Some(3) verification=unverified-coff-exports
+22D-TRACE pool-shared-mut-result projection=2 vm_objects=1 vm_terminal=2 native_objects=1 native_terminal=2
+22D-CASE pool-shared-mut-result: ok
+22D-CASE child-primary-and-finally-suppressed: start
+22D-NATIVE child-primary-and-finally-suppressed exit=Some(3) verification=unverified-coff-exports
+22D-TRACE child-primary-and-finally-suppressed projection=2 vm_objects=3 vm_terminal=3 native_objects=3 native_terminal=3
+22D-CASE child-primary-and-finally-suppressed: ok
+22D-CASE finally-helper-return-preserves-primary: start
+22D-NATIVE finally-helper-return-preserves-primary exit=Some(3) verification=unverified-coff-exports
+22D-TRACE finally-helper-return-preserves-primary projection=2 vm_objects=2 vm_terminal=2 native_objects=2 native_terminal=2
+22D-CASE finally-helper-return-preserves-primary: ok
+22D-CASE nested-finally-helper-return-preserves-primary-and-suppressed: start
+22D-NATIVE nested-finally-helper-return-preserves-primary-and-suppressed exit=Some(3) verification=unverified-coff-exports
+22D-TRACE nested-finally-helper-return-preserves-primary-and-suppressed projection=2 vm_objects=4 vm_terminal=4 native_objects=4 native_terminal=4
+22D-CASE nested-finally-helper-return-preserves-primary-and-suppressed: ok
+22D-CASE native-running-cancellation-finally: start
+22D-NATIVE native-running-cancellation-finally exit=Some(3) verification=unverified-coff-exports
+22D-TRACE native-running-cancellation-finally projection=2 vm_objects=5 vm_terminal=6 native_objects=6 native_terminal=7
+22D-CASE native-running-cancellation-finally: ok
+22D-CASE native-completed-cancellation: start
+22D-NATIVE native-completed-cancellation exit=Some(3) verification=unverified-coff-exports
+22D-TRACE native-completed-cancellation projection=2 vm_objects=0 vm_terminal=0 native_objects=0 native_terminal=0
+22D-CASE native-completed-cancellation: ok
+22D-CASE native-stack-frames: start
+22D-NATIVE native-stack-frames exit=Some(3) verification=unverified-coff-exports
+22D-TRACE native-stack-frames projection=2 vm_objects=1 vm_terminal=1 native_objects=1 native_terminal=1
+22D-CASE native-stack-frames: ok
+22D-CASE pool-capacity-zero-032: start
+22D-NATIVE pool-capacity-zero-032 exit=Some(3) verification=unverified-coff-exports
+22D-TRACE pool-capacity-zero-032 projection=2 vm_objects=0 vm_terminal=0 native_objects=0 native_terminal=0
+22D-CASE pool-capacity-zero-032: ok
+22D-CASE pool-submit-after-shutdown-030: start
+22D-NATIVE pool-submit-after-shutdown-030 exit=Some(3) verification=unverified-coff-exports
+22D-TRACE pool-submit-after-shutdown-030 projection=2 vm_objects=1 vm_terminal=1 native_objects=1 native_terminal=1
+22D-CASE pool-submit-after-shutdown-030: ok
+22D-CASE native-queued-cancellation: start
+22D-NATIVE native-queued-cancellation exit=Some(3) verification=unverified-coff-exports
+22D-TRACE native-queued-cancellation projection=2 vm_objects=13 vm_terminal=15 native_objects=13 native_terminal=15
+22D-CASE native-queued-cancellation: ok
+22D-CASE native-waiting-cancellation: start
+22D-NATIVE native-waiting-cancellation exit=Some(3) verification=unverified-coff-exports
+22D-TRACE native-waiting-cancellation projection=2 vm_objects=6 vm_terminal=8 native_objects=8 native_terminal=10
+22D-CASE native-waiting-cancellation: ok
+22D-CASE native-wait-027: start
+22D-NATIVE native-wait-027 exit=Some(3) verification=unverified-coff-exports
+22D-TRACE native-wait-027 projection=2 vm_objects=9 vm_terminal=10 native_objects=8 native_terminal=9
+22D-CASE native-wait-027: ok
+22D-CASE native-lock-wait-027: start
+22D-NATIVE native-lock-wait-027 exit=Some(3) verification=unverified-coff-exports
+22D-TRACE native-lock-wait-027 projection=2 vm_objects=7 vm_terminal=9 native_objects=8 native_terminal=10
+22D-PRECHECK native-lock-wait-027-precheck exit=Some(3)
+22D-TRACE native-lock-wait-027-precheck projection=2 vm_objects=7 vm_terminal=9 native_objects=9 native_terminal=11
+22D-REGRESSION native-lock-wait-027-precheck: ok
+22D-CASE native-lock-wait-027: ok
+22D-CASE xcon-oversized-029: start
+22D-NATIVE xcon-oversized-029 exit=Some(3) verification=unverified-coff-exports
+22D-TRACE xcon-oversized-029 projection=2 vm_objects=1 vm_terminal=1 native_objects=1 native_terminal=1
+22D-CASE xcon-oversized-029: ok
+22D-CASE detached-failure: start
+22D-NATIVE detached-failure exit=Some(0) verification=unverified-coff-exports
+22D-TRACE detached-failure projection=2 vm_objects=2 vm_terminal=2 native_objects=2 native_terminal=2
+22D-CASE detached-failure: ok
+test native_concurrency_vm_native_differential_matches_from_same_ir ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 43.17s
+

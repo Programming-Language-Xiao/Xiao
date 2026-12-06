@@ -1,0 +1,39 @@
+{
+  "argv": [
+    "cargo",
+    "+1.96.0",
+    "test",
+    "--locked",
+    "-p",
+    "xiao-driver",
+    "--test",
+    "20o_b3_carrier",
+    "--",
+    "carrier_imports_exports_and_isolation",
+    "--exact",
+    "--nocapture"
+  ],
+  "cwd": "D:\\project\\Xiao\\Xiao\\core\\rust",
+  "shell": "PowerShell 7.6.10",
+  "started_utc": "2026-11-30T06:46:11.1598760+00:00",
+  "elapsed_seconds": 6.2874906,
+  "exit": 101,
+  "environment": {
+    "CARGO_TARGET_DIR": "D:\\project\\Xiao\\Xiao\\target\\b3-6a-897584df\\cargo",
+    "CARGO_PROFILE_TEST_OPT_LEVEL": "1",
+    "CARGO_PROFILE_TEST_DEBUG": "0",
+    "CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER": "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.51.36231\\bin\\Hostx64\\x64\\link.exe",
+    "XIAO_HOME": "D:\\project\\Xiao\\Xiao\\target\\b3-6a-897584df\\xiao",
+    "XIAO_RUST_DOC_ADAPTER": null
+  },
+  "stdout": {
+    "path": "carrier-attempt2.stdout.log",
+    "bytes": 234,
+    "sha256": "2e88a14baaf318a205461fc692223c02ad19610e54ffd1170927653773b16b87"
+  },
+  "stderr": {
+    "path": "carrier-attempt2.stderr.log",
+    "bytes": 1140,
+    "sha256": "4ac1f5368ca1bbeca32dadf9cb56849689914812d230d09958aefb53489b3986"
+  }
+}

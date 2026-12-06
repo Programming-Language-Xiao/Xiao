@@ -1,0 +1,31 @@
+host=Linux 6.6.114.1-microsoft-standard-WSL2 x86_64 target=aarch64-apple-darwin task=/tmp/xiao-b6-0-jev26n__
+B|Cargo.lock|2694|7c3fcee801951d697aeb2374d1ab8294513152d9c5c70323b9aadb2fc49bb502
+sysroot=/tmp/xiao-b6-0-darwin.pHQcbESo/sysroot
+$ ["rustc", "+1.96.0", "-vV"]
+rustc 1.96.0 (ac68faa20 2026-05-25)
+binary: rustc
+commit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96
+commit-date: 2026-05-25
+host: x86_64-unknown-linux-gnu
+release: 1.96.0
+LLVM version: 22.1.2
+[exit 0]
+$ ["cargo", "+1.96.0", "-V"]
+cargo 1.96.0 (30a34c682 2026-05-25)
+[exit 0]
+P|baseline
+$ ["cargo", "+1.96.0", "tree", "--locked", "--target", "aarch64-apple-darwin", "--offline", "-e", "features", "--no-default-features"]
+xiao-b6-host-probe v0.0.0 (/tmp/xiao-b6-0-jev26n__)
+[exit 0]
+$ ["cargo", "+1.96.0", "build", "--release", "--target-dir", "/tmp/xiao-b6-0-jev26n__/baseline", "--locked", "--target", "aarch64-apple-darwin", "--offline", "--no-default-features", "--lib"]
+   Compiling xiao-b6-host-probe v0.0.0 (/tmp/xiao-b6-0-jev26n__)
+    Finished `release` profile [optimized] target(s) in 1.41s
+[exit 0]
+B|libxiao_b6_host_probe.rlib|9080|42c16fdd6daeda875cc49f8e57685c3c90792f5c51196940a7d4f62781c34786
+$ ["llvm-ar", "x", "/tmp/xiao-b6-0-jev26n__/baseline/aarch64-apple-darwin/release/libxiao_b6_host_probe.rlib"]
+[exit 0]
+$ ["llvm-objdump", "--file-headers", "/tmp/xiao-b6-0-jev26n__/baseline/objects/xiao_b6_host_probe-34ecbc1c40c07684.xiao_b6_host_probe.e9a3cc6f9a2dcd6a-cgu.0.rcgu.o"]
+
+/tmp/xiao-b6-0-jev26n__/baseline/objects/xiao_b6_host_probe-34ecbc1c40c07684.xiao_b6_host_probe.e9a3cc6f9a2dcd6a-cgu.0.rcgu.o:	file format mach-o arm64
+llvm-objdump: error: '/tmp/xiao-b6-0-jev26n__/baseline/objects/xiao_b6_host_probe-34ecbc1c40c07684.xiao_b6_host_probe.e9a3cc6f9a2dcd6a-cgu.0.rcgu.o': Invalid/Unsupported object file format
+[exit 1]

@@ -1,0 +1,9 @@
+/mnt/d/project/Xiao/Xiao > /home/xiaoczx/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/rustc -vV
+/mnt/d/project/Xiao/Xiao > /home/xiaoczx/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/cargo -V
+/mnt/d/project/Xiao/Xiao > /usr/bin/clang --version
+/mnt/d/project/Xiao/Xiao > /usr/bin/llvm-as --version
+/mnt/d/project/Xiao/Xiao > /usr/bin/llc --version
+/mnt/d/project/Xiao/Xiao > /usr/bin/ld --version
+/mnt/d/project/Xiao/Xiao/core/rust > /home/xiaoczx/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/cargo rustc --locked --release --target x86_64-unknown-linux-gnu -vv --message-format=json -p xiao-driver --bin b3_log_performance -- --print=link-args -C metadata=b3-log-perf-3c4279aad232a09c
+/mnt/d/project/Xiao/Xiao > /home/xiaoczx/xiao-b4c-maintenance-46761300685/linux-performance-probe/b3_log_performance --help
+/mnt/d/project/Xiao/Xiao > /home/xiaoczx/xiao-b4c-maintenance-46761300685/linux-performance-probe/b3_log_performance --output-dir /home/xiaoczx/xiao-b4c-maintenance-46761300685/linux-performance-probe --probe

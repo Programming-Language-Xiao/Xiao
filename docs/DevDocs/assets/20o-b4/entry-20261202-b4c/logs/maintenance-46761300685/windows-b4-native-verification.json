@@ -1,0 +1,502 @@
+{
+  "short-json/O0": {
+    "capabilities": 0,
+    "codegen_fingerprint": "xiao-codegen-29-978c7b9c36d8e5aa",
+    "declared": [
+      "env",
+      "json",
+      "rc",
+      "toml",
+      "value",
+      "weak"
+    ],
+    "generator": 29,
+    "image": {
+      "path": "D:\\project\\Xiao\\Xiao\\target\\maintenance-46761300685\\windows-b4-native\\b4c-carrier_native_matches_vm-52724-1796167318258886800\\short-json\\o0.exe",
+      "sha256": "a8b49f030aa6420bfb40a75b4ea2af85d7c061ff7bf8e3390f82b81aeb0247b1"
+    },
+    "llvm": {
+      "path": "D:\\project\\Xiao\\Xiao\\target\\maintenance-46761300685\\windows-b4-native\\b4c-carrier_native_matches_vm-52724-1796167318258886800\\short-json\\o0.ll",
+      "sha256": "8d6c2c50fbd25ed326a29f5aa9a4356c1443e7feabd17fa342e08d64fb0635a0"
+    },
+    "map": {
+      "path": "D:\\project\\Xiao\\Xiao\\target\\maintenance-46761300685\\windows-b4-native\\b4c-carrier_native_matches_vm-52724-1796167318258886800\\short-json\\o0.exe.map",
+      "sha256": "fb55e468dd47c995bcb6d0718abe9cebe7269c07d9482de54d742778d68d86d7"
+    },
+    "object_format": "coff",
+    "observed": [
+      "env",
+      "json",
+      "rc",
+      "toml",
+      "value",
+      "weak"
+    ],
+    "optimization": 0,
+    "runs": [
+      {
+        "case": "success",
+        "control": null,
+        "exit": 0
+      },
+      {
+        "case": "deadline",
+        "control": "X09-DRIVER-002",
+        "exit": 2
+      },
+      {
+        "case": "cancel",
+        "control": "X09-DRIVER-001",
+        "exit": 2
+      }
+    ],
+    "runtime": {
+      "path": "D:\\project\\Xiao\\Xiao\\target\\b4c\\xiao_runtime_release.lib",
+      "sha256": "9e7dfd6220698177f73c98071fdcf5562db0dcf3dd8bcede43abcac05916023c"
+    },
+    "runtime_abi": 65557,
+    "source": {
+      "path": "D:\\project\\Xiao\\Xiao\\target\\maintenance-46761300685\\windows-b4-native\\b4c-carrier_native_matches_vm-52724-1796167318258886800\\short-json\\main.xiao",
+      "sha256": "f9e7874c4c18ed0db3e60551f090425dafffcffc45322c3575d35f349f915d5f"
+    },
+    "symbols": [
+      "xiao_runtime_abi_is_compatible",
+      "xiao_runtime_dynamic_check",
+      "xiao_runtime_env_run_native",
+      "xiao_runtime_error_attach_span",
+      "xiao_runtime_error_checkpoint_reset",
+      "xiao_runtime_error_class",
+      "xiao_runtime_error_clear",
+      "xiao_runtime_error_code",
+      "xiao_runtime_error_exit_code",
+      "xiao_runtime_error_matches",
+      "xiao_runtime_error_new",
+      "xiao_runtime_error_new_values",
+      "xiao_runtime_error_push_native_frame",
+      "xiao_runtime_error_raise_value",
+      "xiao_runtime_error_report",
+      "xiao_runtime_error_take",
+      "xiao_runtime_fatal_abi",
+      "xiao_runtime_json_array_get",
+      "xiao_runtime_json_array_len",
+      "xiao_runtime_json_array_push",
+      "xiao_runtime_json_array_remove",
+      "xiao_runtime_json_array_set",
+      "xiao_runtime_json_as_bool",
+      "xiao_runtime_json_as_string",
+      "xiao_runtime_json_equal",
+      "xiao_runtime_json_kind",
+      "xiao_runtime_json_new_array",
+      "xiao_runtime_json_new_bool",
+      "xiao_runtime_json_new_null",
+      "xiao_runtime_json_new_number",
+      "xiao_runtime_json_new_string",
+      "xiao_runtime_json_new_table",
+      "xiao_runtime_json_number_text",
+      "xiao_runtime_json_parse",
+      "xiao_runtime_json_stringify",
+      "xiao_runtime_json_table_get",
+      "xiao_runtime_json_table_has",
+      "xiao_runtime_json_table_key_at",
+      "xiao_runtime_json_table_len",
+      "xiao_runtime_json_table_remove",
+      "xiao_runtime_json_table_set",
+      "xiao_runtime_language_context_set",
+      "xiao_runtime_release",
+      "xiao_runtime_release_trace_begin",
+      "xiao_runtime_release_trace_flush",
+      "xiao_runtime_retain",
+      "xiao_runtime_string_new",
+      "xiao_runtime_toml_parse",
+      "xiao_runtime_toml_stringify",
+      "xiao_runtime_value_binary",
+      "xiao_runtime_value_bool",
+      "xiao_runtime_value_copy",
+      "xiao_runtime_value_int",
+      "xiao_runtime_value_none",
+      "xiao_runtime_value_release_strong",
+      "xiao_runtime_value_str_owned",
+      "xiao_runtime_value_unary",
+      "xiao_runtime_weak_release",
+      "xiao_runtime_weak_retain"
+    ],
+    "toolchain_fingerprint": "xiao-fnv1a64-fd021e98df415af0",
+    "unclassified": [],
+    "verification": "complete"
+  },
+  "short-json/O3": {
+    "capabilities": 0,
+    "codegen_fingerprint": "xiao-codegen-29-1a0caba64edec69f",
+    "declared": [
+      "env",
+      "json",
+      "rc",
+      "toml",
+      "value",
+      "weak"
+    ],
+    "generator": 29,
+    "image": {
+      "path": "D:\\project\\Xiao\\Xiao\\target\\maintenance-46761300685\\windows-b4-native\\b4c-carrier_native_matches_vm-52724-1796167318258886800\\short-json\\o3.exe",
+      "sha256": "be70fd4b225034de3638c5505866b121d7f7978b71dbec78e00205f63edb78b2"
+    },
+    "llvm": {
+      "path": "D:\\project\\Xiao\\Xiao\\target\\maintenance-46761300685\\windows-b4-native\\b4c-carrier_native_matches_vm-52724-1796167318258886800\\short-json\\o3.ll",
+      "sha256": "8d6c2c50fbd25ed326a29f5aa9a4356c1443e7feabd17fa342e08d64fb0635a0"
+    },
+    "map": {
+      "path": "D:\\project\\Xiao\\Xiao\\target\\maintenance-46761300685\\windows-b4-native\\b4c-carrier_native_matches_vm-52724-1796167318258886800\\short-json\\o3.exe.map",
+      "sha256": "5ba8caf37743fc0bd57f4bb82a22ea543387018bf92c14a24d7be299e84bf590"
+    },
+    "object_format": "coff",
+    "observed": [
+      "env",
+      "json",
+      "rc",
+      "toml",
+      "value",
+      "weak"
+    ],
+    "optimization": 3,
+    "runs": [
+      {
+        "case": "success",
+        "control": null,
+        "exit": 0
+      },
+      {
+        "case": "deadline",
+        "control": "X09-DRIVER-002",
+        "exit": 2
+      },
+      {
+        "case": "cancel",
+        "control": "X09-DRIVER-001",
+        "exit": 2
+      }
+    ],
+    "runtime": {
+      "path": "D:\\project\\Xiao\\Xiao\\target\\b4c\\xiao_runtime_release.lib",
+      "sha256": "9e7dfd6220698177f73c98071fdcf5562db0dcf3dd8bcede43abcac05916023c"
+    },
+    "runtime_abi": 65557,
+    "source": {
+      "path": "D:\\project\\Xiao\\Xiao\\target\\maintenance-46761300685\\windows-b4-native\\b4c-carrier_native_matches_vm-52724-1796167318258886800\\short-json\\main.xiao",
+      "sha256": "f9e7874c4c18ed0db3e60551f090425dafffcffc45322c3575d35f349f915d5f"
+    },
+    "symbols": [
+      "xiao_runtime_abi_is_compatible",
+      "xiao_runtime_dynamic_check",
+      "xiao_runtime_env_run_native",
+      "xiao_runtime_error_attach_span",
+      "xiao_runtime_error_checkpoint_reset",
+      "xiao_runtime_error_class",
+      "xiao_runtime_error_clear",
+      "xiao_runtime_error_code",
+      "xiao_runtime_error_exit_code",
+      "xiao_runtime_error_matches",
+      "xiao_runtime_error_new",
+      "xiao_runtime_error_new_values",
+      "xiao_runtime_error_push_native_frame",
+      "xiao_runtime_error_raise_value",
+      "xiao_runtime_error_report",
+      "xiao_runtime_error_take",
+      "xiao_runtime_fatal_abi",
+      "xiao_runtime_json_array_get",
+      "xiao_runtime_json_array_len",
+      "xiao_runtime_json_array_push",
+      "xiao_runtime_json_array_remove",
+      "xiao_runtime_json_array_set",
+      "xiao_runtime_json_as_bool",
+      "xiao_runtime_json_as_string",
+      "xiao_runtime_json_equal",
+      "xiao_runtime_json_kind",
+      "xiao_runtime_json_new_array",
+      "xiao_runtime_json_new_bool",
+      "xiao_runtime_json_new_null",
+      "xiao_runtime_json_new_number",
+      "xiao_runtime_json_new_string",
+      "xiao_runtime_json_new_table",
+      "xiao_runtime_json_number_text",
+      "xiao_runtime_json_parse",
+      "xiao_runtime_json_stringify",
+      "xiao_runtime_json_table_get",
+      "xiao_runtime_json_table_has",
+      "xiao_runtime_json_table_key_at",
+      "xiao_runtime_json_table_len",
+      "xiao_runtime_json_table_remove",
+      "xiao_runtime_json_table_set",
+      "xiao_runtime_language_context_set",
+      "xiao_runtime_release",
+      "xiao_runtime_release_trace_begin",
+      "xiao_runtime_release_trace_flush",
+      "xiao_runtime_retain",
+      "xiao_runtime_string_new",
+      "xiao_runtime_toml_parse",
+      "xiao_runtime_toml_stringify",
+      "xiao_runtime_value_binary",
+      "xiao_runtime_value_bool",
+      "xiao_runtime_value_copy",
+      "xiao_runtime_value_int",
+      "xiao_runtime_value_none",
+      "xiao_runtime_value_release_strong",
+      "xiao_runtime_value_str_owned",
+      "xiao_runtime_value_unary",
+      "xiao_runtime_weak_release",
+      "xiao_runtime_weak_retain"
+    ],
+    "toolchain_fingerprint": "xiao-fnv1a64-10d4fffe539b8e17",
+    "unclassified": [],
+    "verification": "complete"
+  },
+  "short-toml/O0": {
+    "capabilities": 0,
+    "codegen_fingerprint": "xiao-codegen-29-978c7b9c36d8e5aa",
+    "declared": [
+      "env",
+      "json",
+      "rc",
+      "toml",
+      "value",
+      "weak"
+    ],
+    "generator": 29,
+    "image": {
+      "path": "D:\\project\\Xiao\\Xiao\\target\\maintenance-46761300685\\windows-b4-native\\b4c-carrier_native_matches_vm-52724-1796167318258886800\\short-toml\\o0.exe",
+      "sha256": "6698c41994db769675c4ff36a18fcc4875d20e46e506df10cbefe660120a8d2b"
+    },
+    "llvm": {
+      "path": "D:\\project\\Xiao\\Xiao\\target\\maintenance-46761300685\\windows-b4-native\\b4c-carrier_native_matches_vm-52724-1796167318258886800\\short-toml\\o0.ll",
+      "sha256": "e8109f2c4c7227ed086222e982443f11abe4df7f71129cbcb210f355c011552a"
+    },
+    "map": {
+      "path": "D:\\project\\Xiao\\Xiao\\target\\maintenance-46761300685\\windows-b4-native\\b4c-carrier_native_matches_vm-52724-1796167318258886800\\short-toml\\o0.exe.map",
+      "sha256": "9d963551ec1a78f8fe95332bd872e4aa40bf877ceb89f268f5d47e97ba4ff407"
+    },
+    "object_format": "coff",
+    "observed": [
+      "env",
+      "json",
+      "rc",
+      "toml",
+      "value",
+      "weak"
+    ],
+    "optimization": 0,
+    "runs": [
+      {
+        "case": "success",
+        "control": null,
+        "exit": 0
+      },
+      {
+        "case": "deadline",
+        "control": "X09-DRIVER-002",
+        "exit": 2
+      },
+      {
+        "case": "cancel",
+        "control": "X09-DRIVER-001",
+        "exit": 2
+      }
+    ],
+    "runtime": {
+      "path": "D:\\project\\Xiao\\Xiao\\target\\b4c\\xiao_runtime_release.lib",
+      "sha256": "9e7dfd6220698177f73c98071fdcf5562db0dcf3dd8bcede43abcac05916023c"
+    },
+    "runtime_abi": 65557,
+    "source": {
+      "path": "D:\\project\\Xiao\\Xiao\\target\\maintenance-46761300685\\windows-b4-native\\b4c-carrier_native_matches_vm-52724-1796167318258886800\\short-toml\\main.xiao",
+      "sha256": "c53294de7a086fe1228b4ef2565d2f8f07f1e7dcbad85878da26ce98af0cc450"
+    },
+    "symbols": [
+      "xiao_runtime_abi_is_compatible",
+      "xiao_runtime_dynamic_check",
+      "xiao_runtime_env_run_native",
+      "xiao_runtime_error_attach_span",
+      "xiao_runtime_error_checkpoint_reset",
+      "xiao_runtime_error_class",
+      "xiao_runtime_error_clear",
+      "xiao_runtime_error_code",
+      "xiao_runtime_error_exit_code",
+      "xiao_runtime_error_matches",
+      "xiao_runtime_error_new",
+      "xiao_runtime_error_new_values",
+      "xiao_runtime_error_push_native_frame",
+      "xiao_runtime_error_raise_value",
+      "xiao_runtime_error_report",
+      "xiao_runtime_error_take",
+      "xiao_runtime_fatal_abi",
+      "xiao_runtime_json_array_get",
+      "xiao_runtime_json_array_len",
+      "xiao_runtime_json_array_push",
+      "xiao_runtime_json_array_remove",
+      "xiao_runtime_json_array_set",
+      "xiao_runtime_json_as_bool",
+      "xiao_runtime_json_as_string",
+      "xiao_runtime_json_equal",
+      "xiao_runtime_json_kind",
+      "xiao_runtime_json_new_array",
+      "xiao_runtime_json_new_bool",
+      "xiao_runtime_json_new_null",
+      "xiao_runtime_json_new_number",
+      "xiao_runtime_json_new_string",
+      "xiao_runtime_json_new_table",
+      "xiao_runtime_json_number_text",
+      "xiao_runtime_json_parse",
+      "xiao_runtime_json_stringify",
+      "xiao_runtime_json_table_get",
+      "xiao_runtime_json_table_has",
+      "xiao_runtime_json_table_key_at",
+      "xiao_runtime_json_table_len",
+      "xiao_runtime_json_table_remove",
+      "xiao_runtime_json_table_set",
+      "xiao_runtime_language_context_set",
+      "xiao_runtime_release",
+      "xiao_runtime_release_trace_begin",
+      "xiao_runtime_release_trace_flush",
+      "xiao_runtime_retain",
+      "xiao_runtime_string_new",
+      "xiao_runtime_toml_parse",
+      "xiao_runtime_toml_stringify",
+      "xiao_runtime_value_binary",
+      "xiao_runtime_value_bool",
+      "xiao_runtime_value_copy",
+      "xiao_runtime_value_int",
+      "xiao_runtime_value_none",
+      "xiao_runtime_value_release_strong",
+      "xiao_runtime_value_str_owned",
+      "xiao_runtime_value_unary",
+      "xiao_runtime_weak_release",
+      "xiao_runtime_weak_retain"
+    ],
+    "toolchain_fingerprint": "xiao-fnv1a64-fd021e98df415af0",
+    "unclassified": [],
+    "verification": "complete"
+  },
+  "short-toml/O3": {
+    "capabilities": 0,
+    "codegen_fingerprint": "xiao-codegen-29-1a0caba64edec69f",
+    "declared": [
+      "env",
+      "json",
+      "rc",
+      "toml",
+      "value",
+      "weak"
+    ],
+    "generator": 29,
+    "image": {
+      "path": "D:\\project\\Xiao\\Xiao\\target\\maintenance-46761300685\\windows-b4-native\\b4c-carrier_native_matches_vm-52724-1796167318258886800\\short-toml\\o3.exe",
+      "sha256": "6c5c122f0c610f5fc0c8331b98ca3afb910f504b19e59bf8e9c39c044a34776b"
+    },
+    "llvm": {
+      "path": "D:\\project\\Xiao\\Xiao\\target\\maintenance-46761300685\\windows-b4-native\\b4c-carrier_native_matches_vm-52724-1796167318258886800\\short-toml\\o3.ll",
+      "sha256": "e8109f2c4c7227ed086222e982443f11abe4df7f71129cbcb210f355c011552a"
+    },
+    "map": {
+      "path": "D:\\project\\Xiao\\Xiao\\target\\maintenance-46761300685\\windows-b4-native\\b4c-carrier_native_matches_vm-52724-1796167318258886800\\short-toml\\o3.exe.map",
+      "sha256": "b844bd5664bad4584462f95534a60358d78d03ee4b9781e0a9a2136ee36f4554"
+    },
+    "object_format": "coff",
+    "observed": [
+      "env",
+      "json",
+      "rc",
+      "toml",
+      "value",
+      "weak"
+    ],
+    "optimization": 3,
+    "runs": [
+      {
+        "case": "success",
+        "control": null,
+        "exit": 0
+      },
+      {
+        "case": "deadline",
+        "control": "X09-DRIVER-002",
+        "exit": 2
+      },
+      {
+        "case": "cancel",
+        "control": "X09-DRIVER-001",
+        "exit": 2
+      }
+    ],
+    "runtime": {
+      "path": "D:\\project\\Xiao\\Xiao\\target\\b4c\\xiao_runtime_release.lib",
+      "sha256": "9e7dfd6220698177f73c98071fdcf5562db0dcf3dd8bcede43abcac05916023c"
+    },
+    "runtime_abi": 65557,
+    "source": {
+      "path": "D:\\project\\Xiao\\Xiao\\target\\maintenance-46761300685\\windows-b4-native\\b4c-carrier_native_matches_vm-52724-1796167318258886800\\short-toml\\main.xiao",
+      "sha256": "c53294de7a086fe1228b4ef2565d2f8f07f1e7dcbad85878da26ce98af0cc450"
+    },
+    "symbols": [
+      "xiao_runtime_abi_is_compatible",
+      "xiao_runtime_dynamic_check",
+      "xiao_runtime_env_run_native",
+      "xiao_runtime_error_attach_span",
+      "xiao_runtime_error_checkpoint_reset",
+      "xiao_runtime_error_class",
+      "xiao_runtime_error_clear",
+      "xiao_runtime_error_code",
+      "xiao_runtime_error_exit_code",
+      "xiao_runtime_error_matches",
+      "xiao_runtime_error_new",
+      "xiao_runtime_error_new_values",
+      "xiao_runtime_error_push_native_frame",
+      "xiao_runtime_error_raise_value",
+      "xiao_runtime_error_report",
+      "xiao_runtime_error_take",
+      "xiao_runtime_fatal_abi",
+      "xiao_runtime_json_array_get",
+      "xiao_runtime_json_array_len",
+      "xiao_runtime_json_array_push",
+      "xiao_runtime_json_array_remove",
+      "xiao_runtime_json_array_set",
+      "xiao_runtime_json_as_bool",
+      "xiao_runtime_json_as_string",
+      "xiao_runtime_json_equal",
+      "xiao_runtime_json_kind",
+      "xiao_runtime_json_new_array",
+      "xiao_runtime_json_new_bool",
+      "xiao_runtime_json_new_null",
+      "xiao_runtime_json_new_number",
+      "xiao_runtime_json_new_string",
+      "xiao_runtime_json_new_table",
+      "xiao_runtime_json_number_text",
+      "xiao_runtime_json_parse",
+      "xiao_runtime_json_stringify",
+      "xiao_runtime_json_table_get",
+      "xiao_runtime_json_table_has",
+      "xiao_runtime_json_table_key_at",
+      "xiao_runtime_json_table_len",
+      "xiao_runtime_json_table_remove",
+      "xiao_runtime_json_table_set",
+      "xiao_runtime_language_context_set",
+      "xiao_runtime_release",
+      "xiao_runtime_release_trace_begin",
+      "xiao_runtime_release_trace_flush",
+      "xiao_runtime_retain",
+      "xiao_runtime_string_new",
+      "xiao_runtime_toml_parse",
+      "xiao_runtime_toml_stringify",
+      "xiao_runtime_value_binary",
+      "xiao_runtime_value_bool",
+      "xiao_runtime_value_copy",
+      "xiao_runtime_value_int",
+      "xiao_runtime_value_none",
+      "xiao_runtime_value_release_strong",
+      "xiao_runtime_value_str_owned",
+      "xiao_runtime_value_unary",
+      "xiao_runtime_weak_release",
+      "xiao_runtime_weak_retain"
+    ],
+    "toolchain_fingerprint": "xiao-fnv1a64-10d4fffe539b8e17",
+    "unclassified": [],
+    "verification": "complete"
+  }
+}

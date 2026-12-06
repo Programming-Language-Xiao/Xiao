@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "D:\project\Xiao\Xiao\target\b5c\pre-version.py", line 21, in <module>
+    versions, result = protocol.call(core, root, 'b5-vm', 'run', env, language_version='0.1.0', runtime_version='0.1.0',
+                       ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                      target=target, options=options, optimization={'level':0,'debug':False},
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                      source={'module':'main','path':str(path),'text':path.read_text('utf-8')})
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\project\Xiao\Xiao\docs\DevDocs\assets\20o-b4\entry-20261202-b4c\replay-matrix.py", line 48, in call
+    assert done.returncode == 0, (label, done.stderr, messages)
+           ^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('b5-vm', b'', [{'type': 'hello', 'request_id': 'hello', 'accepted': True, 'protocol_version': 1, 'core_version': 1, 'versions': {'protocol': 1, 'core': 1, 'language': '0.1.0', 'runtime_abi': 65557, 'frontend': 1, 'driver': 1, 'bytecode_format': 4, 'codegen': 29}, 'capabilities': ['run', 'run_archive', 'run_xiaoc', 'arguments', 'verify', 'cache', 'test', 'build', 'build_archive', 'environment', 'package', 'repl_packages', 'cancel'], 'error': None}, {'type': 'error', 'request_id': None, 'error': {'code': 'X11-PROTOCOL-001', 'message_id': 'x11.protocol.frame', 'message': 'JSON 负载无效：missing field `max_call_depth`', 'phase': 'framing', 'next_step': '检查长度字段、UTF-8 和 JSON 后重试', 'details': {}}, 'report': None, 'exit_code': 2}])

@@ -1,0 +1,26 @@
+    Checking xiao-lifetime v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-lifetime)
+    Checking xiao-ir v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-ir)
+    Checking xiao-runtime v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-runtime)
+error[E0432]: unresolved import `RuntimeErrorKind`
+   --> crates\xiao-runtime\src\fmt.rs:354:13
+    |
+354 |         use RuntimeErrorKind::{Other, Resource};
+    |             ^^^^^^^^^^^^^^^^ `RuntimeErrorKind` is a type alias, not a module
+
+error[E0433]: cannot find type `RuntimeErrorKind` in this scope
+   --> crates\xiao-runtime\src\abi_data.rs:154:9
+    |
+154 |         RuntimeErrorKind::Resource,
+    |         ^^^^^^^^^^^^^^^^ use of undeclared type `RuntimeErrorKind`
+    |
+help: a type alias with a similar name exists
+    |
+154 -         RuntimeErrorKind::Resource,
+154 +         RuntimeError::Resource,
+    |
+
+    Checking xiao-optimizer v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-optimizer)
+Some errors have detailed explanations: E0432, E0433.
+For more information about an error, try `rustc --explain E0432`.
+error: could not compile `xiao-runtime` (lib) due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...

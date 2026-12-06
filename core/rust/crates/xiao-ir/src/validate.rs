@@ -445,7 +445,7 @@ fn validate_expression(expression: &IrExpression, path: &str, result: &mut IrVal
         } => {
             validate_expression(inner, &format!("{path}.expression"), result);
         }
-        IrExpressionKind::Unary { operand, .. } => {
+        IrExpressionKind::Unary { operand, .. } | IrExpressionKind::Length { value: operand } => {
             validate_expression(operand, &format!("{path}.operand"), result);
         }
         IrExpressionKind::Binary { left, right, .. } => {
@@ -628,7 +628,15 @@ fn validate_type(ty: &IrType, path: &str, result: &mut IrValidationResult) {
         | IrType::Dynamic
         | IrType::Runtime
         | IrType::Pool
-        | IrType::OrdinaryHandle => {}
+        | IrType::OrdinaryHandle
+        | IrType::JsonValue
+        | IrType::Decimal
+        | IrType::Fraction
+        | IrType::RandomState
+        | IrType::RegexProgram
+        | IrType::Secret
+        | IrType::AeadKey
+        | IrType::TlsSession => {}
     }
 }
 
@@ -1099,7 +1107,15 @@ fn contains_non_send_handle(ty: &IrType) -> bool {
         | IrType::Task { .. }
         | IrType::Runtime
         | IrType::Pool
-        | IrType::OrdinaryHandle => true,
+        | IrType::OrdinaryHandle
+        | IrType::JsonValue
+        | IrType::Decimal
+        | IrType::Fraction
+        | IrType::RandomState
+        | IrType::RegexProgram
+        | IrType::Secret
+        | IrType::AeadKey
+        | IrType::TlsSession => true,
         IrType::LockGuard { .. } => true,
         IrType::Shared { value } | IrType::SharedMut { value } => contains_non_send_handle(value),
         IrType::Function {

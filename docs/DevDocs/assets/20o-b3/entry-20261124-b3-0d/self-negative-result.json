@@ -1,0 +1,185 @@
+{
+  "cases": [
+    {
+      "after": "26163facebcfeccc2f95c3cb2f42b22e15fed83eefe96142b102b69e52c1a763",
+      "argv": [
+        "D:\\msys64\\ucrt64\\bin\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "D:\\project\\Xiao\\Xiao\\docs\\DevDocs\\assets\\20o-b3\\entry-20261124-b3-0d\\audit.py",
+        "--evidence-root",
+        "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-b3-0d-negative-63_ufpto\\unchanged"
+      ],
+      "before": "26163facebcfeccc2f95c3cb2f42b22e15fed83eefe96142b102b69e52c1a763",
+      "case": "unchanged",
+      "exit": 0,
+      "read_only": true,
+      "stderr": "",
+      "stdout": "{\n  \"audit_files\": 29,\n  \"b3_0_passed\": false,\n  \"b3_0d0_decisions_recorded\": true,\n  \"b3_0d1_intrinsics_capabilities_frozen\": true,\n  \"b3_0d2_versions_artifacts_frozen\": true,\n  \"b3_0d3_c_abi_protocol_frozen\": true,\n  \"b3_0d4_windows_coff_policy_frozen\": true,\n  \"b3_0d5_evidence_audit_passed\": true,\n  \"b3_0d_passed\": true,\n  \"b3_0d_started\": true,\n  \"b3_0e_entry_ready\": true,\n  \"b3_1_entry_ready\": false,\n  \"b3_product_started\": false,\n  \"baseline\": {\n    \"b1_guards\": {\n      \"actual\": 4,\n      \"derived\": 24,\n      \"passed\": 28\n    },\n    \"platforms\": [\n      \"linux\",\n      \"macos\",\n      \"windows\"\n    ],\n    \"product\": {\n      \"commit\": \"e79fab3cdd3ea9d3a7eff31f529dec2498434114\",\n      \"files\": 1222,\n      \"locks\": {\n        \"core/rust/Cargo.lock\": {\n          \"bytes\": 19599,\n          \"sha256\": \"e4db0ecf24970764f2ac3e426ca5ba41e4bc4ff16ff45cb67e61a0908358c381\"\n        },\n        \"tests/benchmarks/Cargo.lock\": {\n          \"bytes\": 19203,\n          \"sha256\": \"64daf8d755eba8ded7ac413f1d97eae4b74acea604994367f370faae68cfe7bd\"\n        }\n      },\n      \"tree\": \"80be41eefc3983001cd3968db0ccceee541f698d\"\n    }\n  },\n  \"coff_criteria_revision\": {\n    \"current_scope\": \"policy_freeze_audit\",\n    \"effect\": {\n      \"accepted_path_verified\": false,\n      \"historical_probe_products_complete\": false,\n      \"positive_verifier_check\": \"B3-1\",\n      \"product_acceptance\": [\n        \"B3-1\",\n        \"B3-7\"\n      ],\n      \"windows_product_coff_status\": \"pending\"\n    },\n    \"first_revision\": {\n      \"clause\": \"若验证器机制无法读取冻结的任何允许证据源，或无法把证据身份绑定到待验产物，`b3_0d_passed=false`；产品产物的实际 `Complete` 仍由 B3-1/B3-7 产生。\",\n      \"commit\": \"8b60dbb182ab87e29f1882e5a929ef22bf5abec4\"\n    },\n    \"kind\": \"execution_scope_revision\",\n    \"original\": {\n      \"clause\": \"如果无法在产品产物上达到 `Complete`，`b3_0d_passed=false`，不得用受限证据交接。\",\n      \"commit\": \"95e8bcca3b31c0fa58c3577b43625b5cec33b140\"\n    },\n    \"reason\": \"B3-0D 是政策与版本冻结批，固定产品保持 ABI 1.19/生成器 22，新增实现后置。B3 起的 Windows 公共和发布产品仍必须达到产品级 Complete。\",\n    \"related_approved_decision\": \"B3-0D-COFF\",\n    \"revised_requirement\": \"B3-0D4 审计 COFF 政策、允许证据来源和产物身份绑定规则。允许路径的正向实测留给 B3-1，产品验收留在 B3-1/B3-7。\",\n    \"revision\": \"b3_0d4_exit_criterion\",\n    \"separate_user_approval\": false,\n    \"stage\": \"20O-B3-0D4\"\n  },\n  \"decisions_approved\": true,\n  \"doc_gates\": {\n    \"checks\": [\n      {\n        \"exit\": 0,\n        \"name\": \"check:docs\",\n        \"stderr_sha256\": \"3c0d7a02ef66c8fd45e55269144c131b8c773524f2d1155794924526fe4fcbac\",\n        \"stdout_sha256\": \"180356f92b7614b5407933a144d2548c550f051e9a8cfaa506373f6a4f09bc2b\"\n      },\n      {\n        \"exit\": 0,\n        \"name\": \"check:usedocs\",\n        \"stderr_sha256\": \"02033b06a17499d938d03b52015dea853d526492a32028e4837999f248f0be68\",\n        \"stdout_sha256\": \"180356f92b7614b5407933a144d2548c550f051e9a8cfaa506373f6a4f09bc2b\"\n      },\n      {\n        \"exit\": 0,\n        \"name\": \"check:layout\",\n        \"stderr_sha256\": \"b0d71635939588cd258f38802796f4250bc121eb18e6e83ea0f240df5e09af63\",\n        \"stdout_sha256\": \"180356f92b7614b5407933a144d2548c550f051e9a8cfaa506373f6a4f09bc2b\"\n      }\n    ],\n    \"passed\": true\n  },\n  \"doc_gates_passed\": true,\n  \"freeze_commit\": \"81db909fdd46311fdd1f8a2fa63e003e3bff8f1c\",\n  \"handoff\": {\n    \"b3_0d_passed\": true,\n    \"b3_0e_entry_ready\": true,\n    \"b3_product_started\": false,\n    \"deferred\": [\n      \"product_implementation\",\n      \"registry_and_tutorial_verification\",\n      \"restricted_fs_mode\",\n      \"three_platform_product_coff_evidence\",\n      \"old_721\",\n      \"historical_debts\"\n    ],\n    \"frozen_inputs\": [\n      \"intrinsic_ids_49_63\",\n      \"capability_environment_bit_7\",\n      \"legacy_default_mask_0x7f\",\n      \"abi_1.20_generator_23\",\n      \"c_abi_15_symbols\",\n      \"arguments_protocol\",\n      \"coff_complete_policy\"\n    ],\n    \"next\": \"20O-B3-0E\",\n    \"old_721_executed\": false,\n    \"registry_verified\": false,\n    \"source\": {\n      \"entry_commit\": \"95e8bcca3b31c0fa58c3577b43625b5cec33b140\",\n      \"product_commit\": \"e79fab3cdd3ea9d3a7eff31f529dec2498434114\"\n    },\n    \"tutorials\": \"planned\",\n    \"windows_product_coff\": {\n      \"accepted_path_verified\": false,\n      \"criteria_revision\": \"coff-criteria-revision.json\",\n      \"policy\": \"complete_required\",\n      \"positive_verifier_check\": \"B3-1\",\n      \"product_evidence\": false,\n      \"status\": \"pending\"\n    }\n  },\n  \"negative_cases\": 10,\n  \"no_product_change\": true,\n  \"old_721_executed\": false,\n  \"prior_b3_0c\": \"20fc409712fbc9ba905d05a460c3883f6de0e2ec\",\n  \"product_commit\": \"e79fab3cdd3ea9d3a7eff31f529dec2498434114\",\n  \"registry_verified\": false,\n  \"scope\": \"20O-B3-0D\",\n  \"windows_coff_probe\": {\n    \"archive_commit\": \"8c8c5fb19441346c607add19bf1b381160104612\",\n    \"artifacts\": 4,\n    \"exported_symbols\": [\n      \"xiao_runtime_array_new\",\n      \"xiao_runtime_value_none\",\n      \"xiao_runtime_value_release_strong\",\n      \"xiao_runtime_value_release_weak\"\n    ],\n    \"exports_readable\": true,\n    \"symbol_table_readable\": false,\n    \"tool_sha256\": \"768a76a82fedb79b5305ca6bfffa63c00b5738789c7f47225b247345ab99328e\",\n    \"tool_version\": \"LLVM 22.1.2\"\n  },\n  \"windows_product_coff_status\": \"pending\"\n}\n"
+    },
+    {
+      "after": "00475db0b1b1b6b019d9e2ef452d0a6c8171c36b28af4717b2089825407aa134",
+      "argv": [
+        "D:\\msys64\\ucrt64\\bin\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "D:\\project\\Xiao\\Xiao\\docs\\DevDocs\\assets\\20o-b3\\entry-20261124-b3-0d\\audit.py",
+        "--evidence-root",
+        "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-b3-0d-negative-63_ufpto\\manifest-tampered"
+      ],
+      "before": "00475db0b1b1b6b019d9e2ef452d0a6c8171c36b28af4717b2089825407aa134",
+      "case": "manifest-tampered",
+      "exit": 1,
+      "read_only": true,
+      "stderr": "B3-0D 拒绝：evidence.json 字节或文件身份不符\n",
+      "stdout": ""
+    },
+    {
+      "after": "60a83c974960df6b76915037838863ef5951ba15449fcc025f7a8eeacbefe15d",
+      "argv": [
+        "D:\\msys64\\ucrt64\\bin\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "D:\\project\\Xiao\\Xiao\\docs\\DevDocs\\assets\\20o-b3\\entry-20261124-b3-0d\\audit.py",
+        "--evidence-root",
+        "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-b3-0d-negative-63_ufpto\\missing-attributes"
+      ],
+      "before": "60a83c974960df6b76915037838863ef5951ba15449fcc025f7a8eeacbefe15d",
+      "case": "missing-attributes",
+      "exit": 1,
+      "read_only": true,
+      "stderr": "B3-0D 拒绝：封存缺少文件：.gitattributes\n",
+      "stdout": ""
+    },
+    {
+      "after": "46da753fdab3c8ff6e05e4728bf925fd15f4f24f660df8da220a2d560125dbe1",
+      "argv": [
+        "D:\\msys64\\ucrt64\\bin\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "D:\\project\\Xiao\\Xiao\\docs\\DevDocs\\assets\\20o-b3\\entry-20261124-b3-0d\\audit.py",
+        "--evidence-root",
+        "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-b3-0d-negative-63_ufpto\\forged-status"
+      ],
+      "before": "46da753fdab3c8ff6e05e4728bf925fd15f4f24f660df8da220a2d560125dbe1",
+      "case": "forged-status",
+      "exit": 1,
+      "read_only": true,
+      "stderr": "B3-0D 拒绝：closeout.json 与实际冻结结论不符\n",
+      "stdout": ""
+    },
+    {
+      "after": "7afdae5b9734c5d1f7c67eebf26af8f0479c0923acefffab42b64d76b3d77f86",
+      "argv": [
+        "D:\\msys64\\ucrt64\\bin\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "D:\\project\\Xiao\\Xiao\\docs\\DevDocs\\assets\\20o-b3\\entry-20261124-b3-0d\\audit.py",
+        "--evidence-root",
+        "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-b3-0d-negative-63_ufpto\\forged-decision"
+      ],
+      "before": "7afdae5b9734c5d1f7c67eebf26af8f0479c0923acefffab42b64d76b3d77f86",
+      "case": "forged-decision",
+      "exit": 1,
+      "read_only": true,
+      "stderr": "B3-0D 拒绝：冻结台账偏离固定 Git 对象\n",
+      "stdout": ""
+    },
+    {
+      "after": "67ad80716acb792ef4e1c26758bb3949b2be54c2c3114854694d888d21899ada",
+      "argv": [
+        "D:\\msys64\\ucrt64\\bin\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "D:\\project\\Xiao\\Xiao\\docs\\DevDocs\\assets\\20o-b3\\entry-20261124-b3-0d\\audit.py",
+        "--evidence-root",
+        "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-b3-0d-negative-63_ufpto\\forged-version"
+      ],
+      "before": "67ad80716acb792ef4e1c26758bb3949b2be54c2c3114854694d888d21899ada",
+      "case": "forged-version",
+      "exit": 1,
+      "read_only": true,
+      "stderr": "B3-0D 拒绝：版本矩阵偏离固定 Git 对象\n",
+      "stdout": ""
+    },
+    {
+      "after": "7c1be9fd331a29c78306fee604c2fec2b01de129795aae2bbc75ecef6f1fd5ee",
+      "argv": [
+        "D:\\msys64\\ucrt64\\bin\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "D:\\project\\Xiao\\Xiao\\docs\\DevDocs\\assets\\20o-b3\\entry-20261124-b3-0d\\audit.py",
+        "--evidence-root",
+        "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-b3-0d-negative-63_ufpto\\forged-coff"
+      ],
+      "before": "7c1be9fd331a29c78306fee604c2fec2b01de129795aae2bbc75ecef6f1fd5ee",
+      "case": "forged-coff",
+      "exit": 1,
+      "read_only": true,
+      "stderr": "B3-0D 拒绝：COFF 政策偏离固定 Git 对象\n",
+      "stdout": ""
+    },
+    {
+      "after": "e8942fd8b2c0de878663198a1db8ee99d876bf4631f3267c048b47886aae0711",
+      "argv": [
+        "D:\\msys64\\ucrt64\\bin\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "D:\\project\\Xiao\\Xiao\\docs\\DevDocs\\assets\\20o-b3\\entry-20261124-b3-0d\\audit.py",
+        "--evidence-root",
+        "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-b3-0d-negative-63_ufpto\\forged-probe-observation"
+      ],
+      "before": "e8942fd8b2c0de878663198a1db8ee99d876bf4631f3267c048b47886aae0711",
+      "case": "forged-probe-observation",
+      "exit": 1,
+      "read_only": true,
+      "stderr": "B3-0D 拒绝：COFF 探测回执偏离固定 Git 对象\n",
+      "stdout": ""
+    },
+    {
+      "after": "fa71c9b92e9fd6d28989f67c14aedef88bf259ea0bb0296435532ebfe4da154a",
+      "argv": [
+        "D:\\msys64\\ucrt64\\bin\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "D:\\project\\Xiao\\Xiao\\docs\\DevDocs\\assets\\20o-b3\\entry-20261124-b3-0d\\audit.py",
+        "--evidence-root",
+        "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-b3-0d-negative-63_ufpto\\forged-coff-criteria"
+      ],
+      "before": "fa71c9b92e9fd6d28989f67c14aedef88bf259ea0bb0296435532ebfe4da154a",
+      "case": "forged-coff-criteria",
+      "exit": 1,
+      "read_only": true,
+      "stderr": "B3-0D 拒绝：COFF 收口条件修订偏离固定 Git 对象\n",
+      "stdout": ""
+    },
+    {
+      "after": "a0a6ffbf38d08f31d102b11a09194f03117abf74117bfd6d28738b2209fd8c36",
+      "argv": [
+        "D:\\msys64\\ucrt64\\bin\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "D:\\project\\Xiao\\Xiao\\docs\\DevDocs\\assets\\20o-b3\\entry-20261124-b3-0d\\audit.py",
+        "--evidence-root",
+        "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-b3-0d-negative-63_ufpto\\forged-negative-report"
+      ],
+      "before": "a0a6ffbf38d08f31d102b11a09194f03117abf74117bfd6d28738b2209fd8c36",
+      "case": "forged-negative-report",
+      "exit": 1,
+      "read_only": true,
+      "stderr": "B3-0D 拒绝：自反例回执偏离固定原件\n",
+      "stdout": ""
+    }
+  ],
+  "mode": "sealed"
+}

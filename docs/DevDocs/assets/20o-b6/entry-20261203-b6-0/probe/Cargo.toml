@@ -1,0 +1,25 @@
+[package]
+name = "xiao-b6-host-probe"
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.85"
+publish = false
+
+[workspace]
+
+[features]
+default = ["pike", "compression"]
+pike = ["dep:regex-automata", "dep:regex-syntax"]
+compression = ["dep:adler2", "dep:crc32fast", "dep:flate2"]
+high-level = ["dep:regex"]
+
+[dependencies]
+adler2 = { version = "=2.0.1", default-features = false, features = ["std"], optional = true }
+crc32fast = { version = "=1.5.2", default-features = false, features = ["std"], optional = true }
+flate2 = { version = "=1.1.10", default-features = false, features = ["rust_backend"], optional = true }
+regex = { version = "=1.13.2", default-features = false, features = ["std", "unicode", "perf"], optional = true }
+regex-automata = { version = "=0.4.19", default-features = false, features = ["std", "syntax", "nfa-pikevm", "unicode"], optional = true }
+regex-syntax = { version = "=0.8.12", default-features = false, features = ["std", "unicode"], optional = true }
+
+[profile.release]
+strip = "debuginfo"

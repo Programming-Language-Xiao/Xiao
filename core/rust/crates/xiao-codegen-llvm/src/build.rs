@@ -1,13 +1,20 @@
 //! LLVM 文本验证、编译、链接和运行的内部构建驱动器。
 
-use std::fs;
+use std::fs::{self, OpenOptions};
+use std::io::{self, Read, Write};
 use std::path::{Path, PathBuf};
-use std::process::Command;
+use std::process::{Child, Command, ExitStatus, Stdio};
+use std::sync::atomic::{AtomicU64, Ordering};
+use std::time::{Duration, Instant};
 
 use xiao_ir::IrProgram;
+use xiao_runtime_abi::native_control::{
+    CANCEL_ENV, CONTROL_PREFIX, DEADLINE_ENV, INTERRUPTED_EXIT, Interruption, monotonic_ns,
+};
+use xiao_runtime_abi::{NATIVE_ENVIRONMENT_NONCE_ENV, NATIVE_ENVIRONMENT_STDIN_PREFIX};
 
 use crate::CODEGEN_VERSION;
-use crate::artifact::{ArtifactRuntimeComposition, verify_artifact};
+use crate::artifact::{ArtifactRuntimeComposition, verify_artifact_with_link_evidence};
 use crate::error::{CodegenError, Result};
 use crate::ir::{CodegenOptions, LlvmModule};
 use crate::lower_program;
@@ -100,6 +107,29 @@ impl NativeBuild {
     /// 执行 LLVM 文本验证、编译和链接。
     pub fn build(&self, request: &BuildRequest) -> Result<NativeArtifact> {
         let module = lower_program(&request.program, &request.options)?;
+        self.link_module(request, module)
+    }
+
+    /// 供性能工具重复调用普通生成入口。采样对象从工具链参数链接并提供进程 `main`。
+    pub fn build_for_log_sampling(&self, request: &BuildRequest) -> Result<NativeArtifact> {
+        let mut module = lower_program(&request.program, &request.options)?;
+        const ENTRY: &str = "define i32 @main()";
+        if !module.runtime_components.iter().any(|name| name == "log")
+            || !module.text.contains(ENTRY)
+        {
+            return Err(CodegenError::ToolchainUnavailable {
+                tool: "log-performance".to_owned(),
+                message: "采样负载缺少原生日志运行入口".to_owned(),
+            });
+        }
+        module.text = module
+            .text
+            .replacen(ENTRY, "define i32 @xiao_b3_log_run_once()", 1);
+        self.link_module(request, module)
+    }
+
+    /// 使用同一链接器和产物验证流程完成普通构建及采样构建。
+    fn link_module(&self, request: &BuildRequest, module: LlvmModule) -> Result<NativeArtifact> {
         if module.uses_runtime && request.toolchain.runtime_library.is_none() {
             return Err(CodegenError::ToolchainUnavailable {
                 tool: "xiao-runtime".to_owned(),
@@ -107,7 +137,19 @@ impl NativeBuild {
                     .to_owned(),
             });
         }
-        let executable = if let Some(startup) = &request.options.debug_startup {
+        let requires_b3_evidence = crate::requires_b3_native_evidence(&module);
+        let require_coff = request.options.target.object_format == crate::ObjectFormat::Coff
+            && requires_b3_evidence;
+        let mut link_evidence = None;
+        let executable = if require_coff {
+            let (path, evidence) = request.toolchain.compile_with_coff_link_evidence(
+                &module,
+                &request.options,
+                &request.output,
+            )?;
+            link_evidence = Some(evidence);
+            path
+        } else if let Some(startup) = &request.options.debug_startup {
             if startup.diagnostics_path.trim().is_empty() {
                 return Err(CodegenError::ToolchainUnavailable {
                     tool: "xiao-diagnostics".to_owned(),
@@ -145,11 +187,12 @@ impl NativeBuild {
                 request.options.optimization_level,
             )?
         };
-        let artifact_runtime = match verify_artifact(
+        let artifact_runtime = match verify_artifact_with_link_evidence(
             &executable,
             &request.options.target,
             &module.runtime_components,
             request.options.debug_startup.is_some(),
+            link_evidence.as_ref(),
         ) {
             Ok(evidence) => evidence,
             Err(error) => {
@@ -171,10 +214,14 @@ impl NativeBuild {
                             &crate::NativeRuntimeSupport::default(),
                             required,
                         )?;
-                    } else if required != 0 || !request.program.concurrency_calls.is_empty() {
+                        metadata.validate_capabilities(request.options.capabilities)?;
+                    } else if required != 0
+                        || !request.program.concurrency_calls.is_empty()
+                        || requires_b3_evidence
+                    {
                         return Err(crate::NativeMetadataError {
                             code: "X17-XAR-007",
-                            message: "并发原生产物缺少元数据节".to_owned(),
+                            message: "原生产物缺少必需的元数据节".to_owned(),
                         });
                     }
                     Ok(metadata)
@@ -191,6 +238,12 @@ impl NativeBuild {
             };
         if let Some(path) = &request.llvm_ir_output
             && let Err(error) = write_llvm_artifact(path, &module.text)
+        {
+            let _ = fs::remove_file(&executable);
+            return Err(error);
+        }
+        if let Some(link) = &link_evidence
+            && let Err(error) = link.save_map()
         {
             let _ = fs::remove_file(&executable);
             return Err(error);
@@ -234,6 +287,11 @@ impl NativeBuild {
 
 /// 在原生链接成功后原子提交可选 LLVM 文本，避免失败构建留下半成品。
 fn write_llvm_artifact(path: &Path, text: &str) -> Result<()> {
+    write_llvm_artifact_bytes(path, text.as_bytes())
+}
+
+/// 将完整的 LLVM 文本或链接清单通过相邻临时文件提交。
+pub(crate) fn write_llvm_artifact_bytes(path: &Path, bytes: &[u8]) -> Result<()> {
     if let Some(parent) = path
         .parent()
         .filter(|parent| !parent.as_os_str().is_empty())
@@ -243,22 +301,25 @@ fn write_llvm_artifact(path: &Path, text: &str) -> Result<()> {
             message: error.to_string(),
         })?;
     }
-    let temporary = PathBuf::from(format!("{}.tmp-{}", path.display(), std::process::id()));
-    fs::write(&temporary, text).map_err(|error| CodegenError::Io {
-        path: temporary.clone(),
-        message: error.to_string(),
-    })?;
-    if cfg!(windows)
-        && let Err(error) = fs::remove_file(path)
-        && error.kind() != std::io::ErrorKind::NotFound
-    {
-        let _ = fs::remove_file(&temporary);
-        return Err(CodegenError::Io {
-            path: path.to_path_buf(),
+    static SEQUENCE: AtomicU64 = AtomicU64::new(0);
+    let mut temporary = path.as_os_str().to_owned();
+    temporary.push(format!(
+        ".tmp-{}-{}",
+        std::process::id(),
+        SEQUENCE.fetch_add(1, Ordering::Relaxed)
+    ));
+    let temporary = PathBuf::from(temporary);
+    let mut output = OpenOptions::new()
+        .create_new(true)
+        .write(true)
+        .open(&temporary)
+        .map_err(|error| CodegenError::Io {
+            path: temporary.clone(),
             message: error.to_string(),
-        });
-    }
-    if let Err(error) = fs::rename(&temporary, path) {
+        })?;
+    let written = output.write_all(bytes);
+    drop(output);
+    if let Err(error) = written.and_then(|()| fs::rename(&temporary, path)) {
         let _ = fs::remove_file(&temporary);
         return Err(CodegenError::Io {
             path: path.to_path_buf(),
@@ -306,17 +367,262 @@ impl NativeRun {
         I: IntoIterator<Item = S>,
         S: AsRef<std::ffi::OsStr>,
     {
-        let output = Command::new(&self.executable)
-            .args(args)
-            .output()
-            .map_err(|error| CodegenError::ToolchainUnavailable {
-                tool: self.executable.display().to_string(),
-                message: error.to_string(),
+        self.run_with_environment(args, None)
+    }
+
+    /// 原生驱动透传已接纳的 UTF-8 JSON 载荷，省略时由独立入口接纳宿主环境。
+    #[doc(hidden)]
+    pub fn run_with_environment<I, S>(
+        &self,
+        args: I,
+        environment: Option<&[u8]>,
+    ) -> Result<NativeRunResult>
+    where
+        I: IntoIterator<Item = S>,
+        S: AsRef<std::ffi::OsStr>,
+    {
+        self.run_with_control(args, environment, None, None, true)
+    }
+
+    /// 用驱动器的截止时间和可选取消查询监视原生子进程。
+    #[doc(hidden)]
+    pub fn run_with_control<I, S>(
+        &self,
+        args: I,
+        environment: Option<&[u8]>,
+        deadline: Option<Instant>,
+        cancelled: Option<&dyn Fn() -> bool>,
+        control_entry: bool,
+    ) -> Result<NativeRunResult>
+    where
+        I: IntoIterator<Item = S>,
+        S: AsRef<std::ffi::OsStr>,
+    {
+        let io_error = |error: std::io::Error| CodegenError::ToolchainUnavailable {
+            tool: self.executable.display().to_string(),
+            message: error.to_string(),
+        };
+        let controlled = cancelled.is_some() || deadline.is_some();
+        let interruption = || {
+            if cancelled.is_some_and(|check| check()) {
+                Some(Interruption::Cancelled)
+            } else if deadline.is_some_and(|at| Instant::now() >= at) {
+                Some(Interruption::Deadline)
+            } else {
+                None
+            }
+        };
+        let mut command = Command::new(&self.executable);
+        let nonce = if controlled || environment.is_some() {
+            let mut bytes = [0; 16];
+            getrandom::getrandom(&mut bytes).map_err(|error| CodegenError::Io {
+                path: self.executable.clone(),
+                message: format!("无法生成原生环境注入随机数：{error}"),
             })?;
+            Some(format!("{:032x}", u128::from_be_bytes(bytes)))
+        } else {
+            None
+        };
+        let files = if controlled {
+            Some(RunFiles::new(nonce.as_deref().unwrap()).map_err(io_error)?)
+        } else {
+            None
+        };
+        let mut signal = None;
+        if environment.is_some() || (controlled && control_entry) {
+            let nonce = nonce.as_deref().unwrap();
+            let prefix = if environment.is_some() {
+                NATIVE_ENVIRONMENT_STDIN_PREFIX
+            } else {
+                CONTROL_PREFIX
+            };
+            command
+                .arg(format!("{prefix}{nonce}"))
+                .env(NATIVE_ENVIRONMENT_NONCE_ENV, nonce)
+                .env_remove(DEADLINE_ENV)
+                .env_remove(CANCEL_ENV);
+            if let Some(deadline) = deadline {
+                let now_ns = monotonic_ns().map_err(io_error)?;
+                let remaining_ns = deadline
+                    .saturating_duration_since(Instant::now())
+                    .as_nanos();
+                command.env(DEADLINE_ENV, (now_ns + remaining_ns).to_string());
+            }
+            if cancelled.is_some() {
+                let path = files.as_ref().unwrap().directory.join("cancel");
+                command.env(CANCEL_ENV, &path);
+                signal = Some(path);
+            }
+        }
+        command.args(args).stdin(if environment.is_some() {
+            Stdio::piped()
+        } else {
+            Stdio::null()
+        });
+        if let Some(files) = &files {
+            // 孙进程可以继承输出句柄。落盘后，驱动器无需等到所有继承者关闭句柄。
+            command
+                .stdout(files.output("stdout").map_err(io_error)?)
+                .stderr(files.output("stderr").map_err(io_error)?);
+        } else {
+            command.stdout(Stdio::piped()).stderr(Stdio::piped());
+        }
+        // 参数迭代、私有握手和管道准备结束后，紧邻 spawn 再采样一次。
+        if let Some(reason) = interruption() {
+            return Ok(interrupted_result(reason, String::new(), String::new()));
+        }
+        let mut child = command.spawn().map_err(io_error)?;
+        drop(command);
+        let (status, stdout, stderr, interrupted) = if let Some(files) = &files {
+            let (status, interrupted) =
+                wait_controlled(&mut child, environment, &interruption, signal.as_deref())
+                    .map_err(io_error)?;
+            (
+                status,
+                files.capture("stdout").map_err(io_error)?,
+                files.capture("stderr").map_err(io_error)?,
+                interrupted,
+            )
+        } else {
+            let written = child
+                .stdin
+                .take()
+                .zip(environment)
+                .map(|(mut stdin, data)| {
+                    // 启动适配器在执行用户代码前读取完整载荷。
+                    stdin.write_all(data)
+                });
+            let output = child.wait_with_output().map_err(io_error)?;
+            if output.status.success() {
+                written.transpose().map_err(io_error)?;
+            }
+            (output.status, output.stdout, output.stderr, None)
+        };
+        let stdout = String::from_utf8_lossy(&stdout).into_owned();
+        let stderr = String::from_utf8_lossy(&stderr).into_owned();
+        if let Some(reason) = interrupted {
+            let pre_entry = format!("{}:", reason.code());
+            let in_entry = format!("xiao-error class=fatal code={} ", reason.code());
+            if status.code() != Some(INTERRUPTED_EXIT)
+                || !stderr
+                    .lines()
+                    .any(|line| line.starts_with(&pre_entry) || line.starts_with(&in_entry))
+            {
+                return Ok(interrupted_result(reason, stdout, stderr));
+            }
+        }
         Ok(NativeRunResult {
-            status: output.status.code(),
-            stdout: String::from_utf8_lossy(&output.stdout).into_owned(),
-            stderr: String::from_utf8_lossy(&output.stderr).into_owned(),
+            status: status.code(),
+            stdout,
+            stderr,
         })
     }
+}
+
+fn interrupted_result(reason: Interruption, stdout: String, mut stderr: String) -> NativeRunResult {
+    if !stderr.is_empty() && !stderr.ends_with('\n') {
+        stderr.push('\n');
+    }
+    stderr.push_str(&format!("{}: {}\n", reason.code(), reason.message()));
+    NativeRunResult {
+        status: Some(INTERRUPTED_EXIT),
+        stdout,
+        stderr,
+    }
+}
+
+struct RunFiles {
+    directory: PathBuf,
+}
+
+impl RunFiles {
+    fn new(nonce: &str) -> io::Result<Self> {
+        let directory =
+            std::path::absolute(std::env::temp_dir())?.join(format!("xiao-run-{nonce}"));
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::DirBuilderExt;
+            fs::DirBuilder::new().mode(0o700).create(&directory)?;
+        }
+        #[cfg(not(unix))]
+        fs::create_dir(&directory)?;
+        Ok(Self { directory })
+    }
+
+    fn output(&self, name: &str) -> io::Result<Stdio> {
+        fs::File::create_new(self.directory.join(name)).map(Stdio::from)
+    }
+
+    fn capture(&self, name: &str) -> io::Result<Vec<u8>> {
+        let file = fs::File::open(self.directory.join(name))?;
+        let len = file.metadata()?.len();
+        let mut data = Vec::new();
+        file.take(len).read_to_end(&mut data)?;
+        Ok(data)
+    }
+}
+
+impl Drop for RunFiles {
+    fn drop(&mut self) {
+        for file in ["stdout", "stderr", "cancel"] {
+            let _ = fs::remove_file(self.directory.join(file));
+        }
+        let _ = fs::remove_dir(&self.directory);
+    }
+}
+
+fn wait_controlled(
+    child: &mut Child,
+    environment: Option<&[u8]>,
+    interruption: &dyn Fn() -> Option<Interruption>,
+    signal: Option<&Path>,
+) -> io::Result<(ExitStatus, Option<Interruption>)> {
+    const POLL: Duration = Duration::from_millis(5);
+    const GRACE: Duration = Duration::from_millis(250);
+
+    std::thread::scope(|scope| {
+        let stdin = child
+            .stdin
+            .take()
+            .zip(environment)
+            .map(|(mut pipe, data)| scope.spawn(move || pipe.write_all(data)));
+        let mut interrupted = None;
+        let mut stopped_at = None;
+        let status = loop {
+            if let Some(reason) = interruption() {
+                if matches!(reason, Interruption::Cancelled)
+                    && !matches!(interrupted, Some(Interruption::Cancelled))
+                    && let Some(signal) = signal
+                {
+                    // 通知写入失败时，父进程仍会终止直接子进程。
+                    let _ = fs::write(signal, b"1");
+                }
+                interrupted = Some(reason);
+                stopped_at.get_or_insert_with(Instant::now);
+            }
+            match child.try_wait() {
+                Ok(Some(status)) => break Ok(status),
+                Err(error) => {
+                    let _ = child.kill();
+                    let _ = child.wait();
+                    break Err(error);
+                }
+                Ok(None) => {}
+            }
+            if stopped_at.is_some_and(|at| at.elapsed() >= GRACE) {
+                break match child.kill() {
+                    Ok(()) => child.wait(),
+                    Err(error) => child.try_wait().and_then(|status| status.ok_or(error)),
+                };
+            }
+            std::thread::sleep(POLL);
+        }?;
+        if let Some(stdin) = stdin {
+            let written = stdin.join().expect("原生输入线程发生内部故障");
+            if status.success() && interrupted.is_none() {
+                written?;
+            }
+        }
+        Ok((status, interrupted))
+    })
 }

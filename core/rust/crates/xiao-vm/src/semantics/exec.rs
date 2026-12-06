@@ -6,22 +6,27 @@
 //! 释放顺序的唯一来源是冻结计划：退出点上执行 `(作用域, 退出边)` 计划，按
 //! `order` 逐条释放。动态错误发生时按同一份计划展开当前作用域栈。
 
+use super::constants::constant_value;
+#[path = "resource_intrinsics.rs"]
+/// 资源与进程的原语调用契约。
+mod resource_intrinsics;
+use resource_intrinsics::{resource_argument, validate_resource_contract};
+#[path = "call_arguments.rs"]
+mod call_arguments;
+use call_arguments::bind_arguments;
 use std::cell::Cell;
 use std::collections::{BTreeMap, BTreeSet};
 use std::rc::Rc;
+use std::sync::Arc;
 use xiao_bytecode::{
-    BlockId, FuncId, PcMap, TacArgument, TacConstant, TacFunction, TacHandler, TacInstr, TacOp,
-    TacProgram, VReg, build_pc_map,
+    BlockId, FuncId, PcMap, TacFunction, TacHandler, TacInstr, TacOp, TacProgram, VReg,
+    build_pc_map,
 };
-use xiao_diagnostics::{
-    BackendLocation, CONTAINER_HASHABILITY_CODE, DiagnosticParam, FatalError, ITERABLE_CODE,
-    NUMERIC_OVERFLOW_CODE, RANDOM_COUNT_CODE, RANDOM_SEED_CODE, SELECTOR_BOUNDS_CODE,
-    SELECTOR_STEP_CODE, SET_COMPARISON_CODE, SET_MEMBERSHIP_CODE, SET_OPERATION_CODE, StackFrame,
-    TYPE_MISMATCH_CODE, XiaoError,
-};
-use xiao_intrinsics::KNOWN_CAPABILITY_MASK;
+use xiao_diagnostics::{BackendLocation, DiagnosticParam, FatalError, StackFrame, XiaoError};
+use xiao_intrinsics::DEFAULT_CAPABILITY_MASK;
 use xiao_intrinsics::{AbiBinding, IntrinsicId, VmBinding, active_by_id};
-use xiao_runtime::{CatchRoute, RuntimeDriver, RuntimeValue, is_hashable};
+use xiao_runtime::arguments::{ArgumentsSnapshot, EMPTY_ARGUMENTS};
+use xiao_runtime::{CatchRoute, RuntimeDriver, RuntimeValue};
 use xiao_source::SourceSpan;
 use xiao_syntax::ScalarType;
 /// 数组追加 intrinsic 的执行绑定。
@@ -30,15 +35,33 @@ mod array_intrinsics;
 /// 并发计划、隔离子 VM 和边界错误。
 #[path = "concurrent.rs"]
 mod concurrent;
+/// JSON/TOML 原语的绑定及控制转发。
+#[path = "data_intrinsics.rs"]
+mod data_intrinsics;
+#[path = "env_intrinsics.rs"]
+mod env_intrinsics;
+#[path = "fs_intrinsics.rs"]
+mod fs_intrinsics;
+#[path = "log_intrinsics.rs"]
+mod log_intrinsics;
 /// 模块初始化与上下文切换。
 #[path = "module_exec.rs"]
 mod module_exec;
+/// 运行时检查计划的操作数与诊断映射。
+#[path = "runtime_checks.rs"]
+mod runtime_checks;
+use runtime_checks::{check_value, runtime_check_code};
+/// 显式精度除法与 cmath 的 Runtime 单入口绑定。
+#[path = "numeric_intrinsics.rs"]
+mod numeric_intrinsics;
 /// 集合变更 intrinsic 的执行绑定。
 #[path = "set_intrinsics.rs"]
 mod set_intrinsics;
 /// 表生命周期回调和执行上下文适配。
 #[path = "tables.rs"]
 mod tables;
+#[path = "time_intrinsics.rs"]
+mod time_intrinsics;
 
 use crate::carrier::{Carrier, CarrierContext, MapPoint};
 use crate::frame::Frame;
@@ -200,12 +223,22 @@ pub struct Vm<'p, C: Carrier, S: VmEventSink> {
     metadata: VmMetadata,
     /// 可注入的取消与截止时间来源。
     cancellation: Option<CancellationSource>,
+    /// 根运行取消时，保留宿主操作失败的清理原因。
+    cancelled_fs_cleanup: Option<XiaoError>,
     /// 跨普通调用帧和析构帧共享的检查点计数器。
     checkpoint_counter: Rc<Cell<u64>>,
     /// 当前请求的不可变能力位。
     capabilities: u64,
+    /// 每次执行独立发放的密码句柄所有权。
+    crypto_request: Option<Rc<xiao_runtime::crypto_intrinsics::CryptoRequest>>,
     /// 当前执行单元的 Runtime、取消与子执行单元事件。
     concurrency: Rc<concurrent::ConcurrentContext>,
+    clock: Arc<xiao_runtime::time::TimeContext>,
+    arguments_snapshot: Option<Arc<ArgumentsSnapshot>>,
+    environment_snapshot: Arc<xiao_runtime::environment::EnvironmentSnapshot>,
+    log: Option<Arc<log_intrinsics::RunLog>>,
+    log_capture: Option<log_intrinsics::LogCapture>,
+    next_log_output: Option<Box<dyn xiao_runtime::log::LogOutput + Send>>,
 }
 
 struct ModuleInstance {
@@ -224,7 +257,7 @@ impl<'p, C: Carrier, S: VmEventSink> Vm<'p, C, S> {
             sink,
             VmMetadata::legacy(program),
             VmSession::new(),
-            KNOWN_CAPABILITY_MASK,
+            DEFAULT_CAPABILITY_MASK,
         )
     }
 
@@ -253,9 +286,17 @@ impl<'p, C: Carrier, S: VmEventSink> Vm<'p, C, S> {
             pending_base: 0,
             metadata,
             cancellation: None,
+            cancelled_fs_cleanup: None,
             checkpoint_counter: Rc::new(Cell::new(0)),
             capabilities,
+            crypto_request: None,
             concurrency: Rc::new(concurrent::ConcurrentContext::default()),
+            clock: Arc::new(xiao_runtime::time::TimeContext::host()),
+            arguments_snapshot: None,
+            environment_snapshot: Arc::default(),
+            log: None,
+            log_capture: None,
+            next_log_output: None,
         }
     }
 
@@ -277,8 +318,25 @@ impl<'p, C: Carrier, S: VmEventSink> Vm<'p, C, S> {
         self.cancellation = cancellation;
     }
 
+    /// 取出宿主操作在根取消时保存的清理报告。
+    pub(crate) fn take_cancelled_fs_cleanup(&mut self) -> Option<xiao_diagnostics::ReportRecord> {
+        self.cancelled_fs_cleanup.take().map(|error| error.report())
+    }
+
     pub(crate) fn set_module_loader(&mut self, loader: Option<&'p dyn ModuleLoader>) {
         self.module_loader = loader;
+    }
+
+    /// 安装本次请求已接纳的参数快照。
+    pub(crate) fn set_arguments_snapshot(&mut self, snapshot: Option<Arc<ArgumentsSnapshot>>) {
+        self.arguments_snapshot = snapshot;
+    }
+
+    pub(crate) fn set_environment_snapshot(
+        &mut self,
+        snapshot: xiao_runtime::environment::EnvironmentSnapshot,
+    ) {
+        self.environment_snapshot = Arc::new(snapshot);
     }
 
     /// 判断当前 VM 是否已经清空所有请求级执行状态，且会话状态可复用。
@@ -340,6 +398,7 @@ impl<'p, C: Carrier, S: VmEventSink> Vm<'p, C, S> {
         &mut self,
         arguments: &[BoundArgument],
     ) -> (RunResult, Option<RuntimeValue>) {
+        self.cancelled_fs_cleanup = None;
         if let Err(error) = self.options.validate() {
             let fatal = FatalError::runtime_invariant(format!("运行参数无效：{error}"));
             self.session.tables.fatal.set(true);
@@ -348,6 +407,15 @@ impl<'p, C: Carrier, S: VmEventSink> Vm<'p, C, S> {
             });
             return (RunResult::Fatal(fatal), None);
         }
+        if !xiao_runtime::crypto_intrinsics::PLATFORM_SUPPORTED && program_uses_crypto(self.program)
+        {
+            return (
+                RunResult::Error(xiao_runtime::crypto_intrinsics::unsupported_platform()),
+                None,
+            );
+        }
+        self.clock = xiao_runtime::time::TimeContext::for_vm_run();
+        self.begin_log_output();
         self.sink.record(VmEvent::ModuleLoaded {
             module: self.metadata.module_name.clone(),
         });
@@ -360,8 +428,18 @@ impl<'p, C: Carrier, S: VmEventSink> Vm<'p, C, S> {
                 .map_err(concurrent::runtime_fault)
                 .and_then(|value| value)
         };
+        self.crypto_request = None;
         self.finish_concurrency(&outcome);
+        self.finish_log_output();
         match outcome {
+            Ok(Some(value)) if value.is_crypto_handle() => {
+                let error = XiaoError::type_mismatch("公开入口返回值", value.type_name());
+                self.sink.record(VmEvent::ErrorRaised {
+                    code: error.code().to_owned(),
+                    message_id: error.message_id().to_owned(),
+                });
+                (RunResult::Error(error), None)
+            }
             Ok(value) => (RunResult::Success, value),
             Err(Fault::Error(error)) => {
                 self.sink.record(VmEvent::ErrorRaised {
@@ -536,7 +614,13 @@ impl<'p, C: Carrier, S: VmEventSink> Vm<'p, C, S> {
             .with_source(self.metadata.source_name.clone(), span)
             .with_backend(backend);
         match fault {
-            Fault::Error(error) => Fault::Error(error.with_stack_frame(stack_frame)),
+            Fault::Error(mut error) => {
+                // Runtime数值内核不认识源码；首次离开指令时补齐位置，重抛保留原位置。
+                if let Some(span) = span.filter(|_| error.location().is_none()) {
+                    error = error.with_location(span);
+                }
+                Fault::Error(error.with_stack_frame(stack_frame))
+            }
             Fault::ConcurrencyCancelled(error) => {
                 Fault::ConcurrencyCancelled(error.with_stack_frame(stack_frame))
             }
@@ -661,6 +745,12 @@ impl<'p, C: Carrier, S: VmEventSink> Vm<'p, C, S> {
             }
             TacOp::ExportValue { name, value } => {
                 let exported = self.read(*value)?;
+                if exported.is_crypto_handle() {
+                    return Err(Fault::Error(XiaoError::type_mismatch(
+                        "可导出的模块值",
+                        exported.type_name(),
+                    )));
+                }
                 let Some(exports) = self.current_exports.as_mut() else {
                     return Err(Fault::Error(XiaoError::invalid_value(
                         "导出指令只允许在文件模块内",
@@ -724,26 +814,46 @@ impl<'p, C: Carrier, S: VmEventSink> Vm<'p, C, S> {
             }
             TacOp::NewArray { elements } => {
                 let values = self.collect(elements)?;
+                values
+                    .iter()
+                    .try_for_each(array_intrinsics::reject_crypto_element)
+                    .map_err(Fault::Error)?;
                 let value = ops::new_array(values).map_err(Fault::Error)?;
                 self.write_operand(instruction.dst, value);
             }
             TacOp::NewTuple { elements } => {
                 let values = self.collect(elements)?;
+                values
+                    .iter()
+                    .try_for_each(array_intrinsics::reject_crypto_element)
+                    .map_err(Fault::Error)?;
                 let value = ops::new_tuple(values).map_err(Fault::Error)?;
                 self.write_operand(instruction.dst, value);
             }
             TacOp::NewDictTable { entries } => {
                 let values = self.collect_entries(entries)?;
+                values
+                    .iter()
+                    .try_for_each(|(_, value)| array_intrinsics::reject_crypto_element(value))
+                    .map_err(Fault::Error)?;
                 let value = ops::new_dict_table(values).map_err(Fault::Error)?;
                 self.write_operand(instruction.dst, value);
             }
             TacOp::NewDictColumn { entries } => {
                 let values = self.collect_entries(entries)?;
+                values
+                    .iter()
+                    .try_for_each(|(_, value)| array_intrinsics::reject_crypto_element(value))
+                    .map_err(Fault::Error)?;
                 let value = ops::new_dict_column(values).map_err(Fault::Error)?;
                 self.write_operand(instruction.dst, value);
             }
             TacOp::NewSet { elements } => {
                 let values = self.collect(elements)?;
+                values
+                    .iter()
+                    .try_for_each(array_intrinsics::reject_crypto_element)
+                    .map_err(Fault::Error)?;
                 let value = ops::new_set(values).map_err(Fault::Error)?;
                 self.write_operand(instruction.dst, value);
             }
@@ -776,6 +886,7 @@ impl<'p, C: Carrier, S: VmEventSink> Vm<'p, C, S> {
                 let source = self.read(*source)?;
                 let index = self.read(*index)?;
                 let value = self.read(*value)?;
+                array_intrinsics::reject_crypto_element(&value).map_err(Fault::Error)?;
                 ops::index_set_dynamic(&source, &index, &value).map_err(Fault::Error)?;
             }
             TacOp::DictRemoveDynamic { source, index } => {
@@ -824,6 +935,7 @@ impl<'p, C: Carrier, S: VmEventSink> Vm<'p, C, S> {
             TacOp::BroadcastAssign { root, value, plan } => {
                 let root = self.read(*root)?;
                 let value = self.read(*value)?;
+                array_intrinsics::reject_crypto_element(&value).map_err(Fault::Error)?;
                 let plan = self
                     .program
                     .broadcast_assignment_plans
@@ -983,7 +1095,9 @@ impl<'p, C: Carrier, S: VmEventSink> Vm<'p, C, S> {
                 member,
                 value,
             } => {
-                tables::member_set(&self.read(*object)?, member, self.read(*value)?)?;
+                let value = self.read(*value)?;
+                array_intrinsics::reject_crypto_element(&value).map_err(Fault::Error)?;
+                tables::member_set(&self.read(*object)?, member, value)?;
             }
             TacOp::Return { value } => return Ok(Flow::Return(*value)),
             TacOp::Raise { value } => {
@@ -1810,18 +1924,6 @@ impl<'p, C: Carrier, S: VmEventSink> Vm<'p, C, S> {
         Ok(values)
     }
 
-    /// 求值一组实参。
-    fn bind(&mut self, arguments: &[TacArgument]) -> Result<Vec<BoundArgument>, Fault> {
-        let mut bound = Vec::with_capacity(arguments.len());
-        for argument in arguments {
-            bound.push(BoundArgument {
-                keyword: argument.name.clone(),
-                value: self.read(argument.value)?,
-            });
-        }
-        Ok(bound)
-    }
-
     /// 按稳定 ID 校验声明并执行绑定的宿主能力。
     fn execute_intrinsic(
         &mut self,
@@ -1832,12 +1934,60 @@ impl<'p, C: Carrier, S: VmEventSink> Vm<'p, C, S> {
         let declaration = active_by_id(id).ok_or_else(|| {
             Fault::Error(XiaoError::invalid_value(format!("未知 intrinsic ID {id}")))
         })?;
-        if let Some(bit) = declaration.capability.bit()
-            && self.capabilities & bit == 0
-        {
+        if matches!(
+            declaration.vm_binding,
+            VmBinding::Data(_) | VmBinding::Crypto(_)
+        ) {
+            return self.execute_data(declaration.vm_binding, arguments, span);
+        }
+        if declaration.kind == xiao_intrinsics::IntrinsicKind::Time {
+            return self.execute_time(declaration, arguments, span);
+        }
+        if declaration.kind == xiao_intrinsics::IntrinsicKind::Fs {
+            return self.execute_fs(declaration, arguments, span);
+        }
+        if declaration.kind == xiao_intrinsics::IntrinsicKind::Env {
+            return self.execute_env(declaration, arguments, span);
+        }
+        if declaration.vm_binding == VmBinding::LogWrite {
+            return self.execute_log(declaration, arguments, span);
+        }
+        if matches!(
+            declaration.vm_binding,
+            VmBinding::ArgsProgramName | VmBinding::ArgsArgv
+        ) {
+            if !arguments.is_empty() {
+                return Err(attach_fault_span(
+                    Fault::Error(XiaoError::type_mismatch(
+                        "零个实参",
+                        format!("{} 个实参", arguments.len()),
+                    )),
+                    span.start,
+                    span.end,
+                ));
+            }
+            let snapshot = self
+                .arguments_snapshot
+                .as_deref()
+                .unwrap_or(&EMPTY_ARGUMENTS);
+            let value = if declaration.vm_binding == VmBinding::ArgsProgramName {
+                snapshot
+                    .program_name(self.capabilities)
+                    .map(RuntimeValue::Str)
+            } else {
+                snapshot.argv(self.capabilities).map(RuntimeValue::Array)
+            };
+            return value
+                .map(Some)
+                .map_err(|error| attach_fault_span(Fault::Error(error), span.start, span.end));
+        }
+        if let Some(missing) = declaration.capability.missing_from(self.capabilities) {
             return Err(Fault::Error(XiaoError::capability_unavailable(
-                declaration.capability.as_str(),
+                missing.as_str(),
             )));
+        }
+        if declaration.kind == xiao_intrinsics::IntrinsicKind::Cmath {
+            return numeric_intrinsics::cmath(declaration, arguments, span);
         }
         match declaration.vm_binding {
             VmBinding::ScalarCast => {
@@ -1874,6 +2024,10 @@ impl<'p, C: Carrier, S: VmEventSink> Vm<'p, C, S> {
                 }
                 Ok(Some(arguments[0].value.to_char().map_err(Fault::Error)?))
             }
+            VmBinding::LfloatDivide => numeric_intrinsics::divide(
+                arguments,
+                SourceSpan::new(span.start, span.end).expect("已验证源码区间"),
+            ),
             VmBinding::ErrorCode => {
                 if declaration.signature.arity != xiao_intrinsics::Arity::One
                     || declaration.signature.parameter != xiao_intrinsics::ValueType::Error
@@ -1984,7 +2138,7 @@ impl<'p, C: Carrier, S: VmEventSink> Vm<'p, C, S> {
                     .collect::<Result<Vec<_>, _>>()?
                     .join(" ");
                 text.push('\n');
-                self.sink.record(VmEvent::IntrinsicOutput { text });
+                self.record_output_event(VmEvent::IntrinsicOutput { text });
                 Ok(Some(RuntimeValue::None))
             }
             VmBinding::Input => {
@@ -2013,7 +2167,7 @@ impl<'p, C: Carrier, S: VmEventSink> Vm<'p, C, S> {
                         )));
                     }
                     let prompt = intrinsic_value_text(&prompt.value)?;
-                    self.sink.record(VmEvent::IntrinsicOutput { text: prompt });
+                    self.record_output_event(VmEvent::IntrinsicOutput { text: prompt });
                 }
                 let mut line = String::new();
                 let bytes = std::io::stdin()
@@ -2164,43 +2318,6 @@ fn intrinsic_value_text(value: &RuntimeValue) -> Result<String, Fault> {
     value.display_text().map_err(Fault::Error)
 }
 
-/// 校验资源 intrinsic 的静态契约，避免 VM 绑定与生成表漂移。
-fn validate_resource_contract(
-    declaration: &xiao_intrinsics::IntrinsicDecl,
-    parameter: xiao_intrinsics::ValueType,
-    return_type: xiao_intrinsics::ValueType,
-    effects: xiao_intrinsics::Effects,
-) -> Result<(), Fault> {
-    if declaration.abi_binding == xiao_intrinsics::AbiBinding::None
-        || declaration.capability
-            != match declaration.vm_binding {
-                xiao_intrinsics::VmBinding::ProcessSpawn
-                | xiao_intrinsics::VmBinding::ProcessWait
-                | xiao_intrinsics::VmBinding::ProcessClose => xiao_intrinsics::Capability::Process,
-                _ => xiao_intrinsics::Capability::Filesystem,
-            }
-        || declaration.signature.arity != xiao_intrinsics::Arity::One
-        || declaration.signature.parameter != parameter
-        || declaration.signature.return_type != return_type
-        || declaration.effects != effects
-    {
-        return Err(Fault::Error(XiaoError::invalid_value(
-            "资源 intrinsic 契约与 VM/ABI 绑定不一致",
-        )));
-    }
-    Ok(())
-}
-
-/// 保留资源入口的一元位置参数形状；类型与宿主访问交给共用 Runtime。
-fn resource_argument(arguments: &[BoundArgument]) -> Result<&RuntimeValue, Fault> {
-    match arguments {
-        [argument] if argument.keyword.is_none() => Ok(&argument.value),
-        _ => Err(Fault::Error(XiaoError::invalid_value(
-            "资源入口必须接收一个位置参数",
-        ))),
-    }
-}
-
 /// 将契约签名的标量结果类别映射为 Runtime 转换目标。
 fn scalar_type_for_value_type(value_type: xiao_intrinsics::ValueType) -> Option<ScalarType> {
     Some(match value_type {
@@ -2214,21 +2331,6 @@ fn scalar_type_for_value_type(value_type: xiao_intrinsics::ValueType) -> Option<
         xiao_intrinsics::ValueType::Lfloat => ScalarType::Lfloat,
         _ => return None,
     })
-}
-
-/// 把常量池条目转成运行时值。
-fn constant_value(constant: &TacConstant) -> Result<RuntimeValue, Fault> {
-    let value = match constant {
-        TacConstant::Int(value) => RuntimeValue::Int(*value),
-        TacConstant::Sint(value) => RuntimeValue::Sint(*value),
-        TacConstant::Lint(text) => RuntimeValue::Lint(text.clone()),
-        TacConstant::Float(value) => RuntimeValue::Float(*value),
-        TacConstant::Sfloat(value) => RuntimeValue::Sfloat(*value),
-        TacConstant::Lfloat(text) => RuntimeValue::Lfloat(text.clone()),
-        TacConstant::Bool(value) => RuntimeValue::Bool(*value),
-        TacConstant::Str(text) => RuntimeValue::new_string(text.clone()).map_err(Fault::Error)?,
-    };
-    Ok(value)
 }
 
 /// 从指令形态映射到冻结的退出边名称。
@@ -2256,27 +2358,23 @@ fn exit_name_for_flow(flow: &Flow, fallback: &str) -> String {
     }
 }
 
-/// 返回运行时检查失败对应的稳定错误码。
-fn runtime_check_code(kind: &str) -> Option<&'static str> {
-    match kind {
-        "boolean_condition"
-        | "dynamic_conversion"
-        | "string_boolean"
-        | "resource_type"
-        | "resource_array"
-        | "resource_dictionary" => Some(TYPE_MISMATCH_CODE),
-        "arithmetic" | "numeric_range" => Some(NUMERIC_OVERFLOW_CODE),
-        "selector_bounds" => Some(SELECTOR_BOUNDS_CODE),
-        "selector_step" => Some(SELECTOR_STEP_CODE),
-        "random_count" => Some(RANDOM_COUNT_CODE),
-        "random_seed" => Some(RANDOM_SEED_CODE),
-        "set_operation" => Some(SET_OPERATION_CODE),
-        "set_comparison" => Some(SET_COMPARISON_CODE),
-        "set_hashability" => Some(CONTAINER_HASHABILITY_CODE),
-        "set_membership" => Some(SET_MEMBERSHIP_CODE),
-        "iterable" => Some(ITERABLE_CODE),
-        _ => None,
-    }
+/// 判断程序是否引用受平台限制的密码入口或规范模块。
+fn program_uses_crypto(program: &TacProgram) -> bool {
+    program.signatures.iter().any(|signature| {
+        signature
+            .intrinsic_id()
+            .and_then(IntrinsicId::new)
+            .and_then(active_by_id)
+            .is_some_and(|declaration| matches!(declaration.vm_binding, VmBinding::Crypto(_)))
+    }) || program
+        .functions
+        .iter()
+        .flat_map(|function| &function.blocks)
+        .flat_map(|block| &block.instructions)
+        .any(|instruction| {
+            matches!(&instruction.op, TacOp::ImportModule { module, .. }
+            if xiao_intrinsics::crypto_module(module))
+        })
 }
 
 /// 从检查/错误构造参数读取稳定文本。
@@ -2300,196 +2398,4 @@ fn attach_fault_span(fault: Fault, start: usize, end: usize) -> Fault {
         Fault::Error(error) => Fault::Error(error.with_location(location)),
         other => other,
     }
-}
-
-/// 消费前端检查计划，资源种类校验与原生 ABI 复用 Runtime 判断。
-fn check_value(kind: &str, value: &RuntimeValue, expected: Option<&xiao_ir::IrType>) -> bool {
-    match kind {
-        "resource_type" | "resource_array" | "resource_dictionary" => {
-            let Some(xiao_ir::IrType::Resource { kind: expected }) = expected else {
-                return false;
-            };
-            xiao_runtime::resources::resource_type_matches(value, kind, expected)
-        }
-        "boolean_condition" => value.as_bool().is_some(),
-        "dynamic_conversion" => matches!(value, RuntimeValue::Error(_)),
-        // RuntimeValue::convert_to 是字符串布尔规则的唯一来源；这里仅把
-        // 成功/失败映射成检查分支，避免在 VM 复制四个冻结拼写。
-        "string_boolean" => {
-            matches!(value, RuntimeValue::Str(_)) && value.convert_to(ScalarType::Bool).is_ok()
-        }
-        "numeric_range" => match value {
-            RuntimeValue::Int(_) | RuntimeValue::Sint(_) => true,
-            RuntimeValue::Float(value) => value.is_finite(),
-            RuntimeValue::Sfloat(value) => value.is_finite(),
-            RuntimeValue::Lint(value) => value.parse::<i128>().is_ok(),
-            RuntimeValue::Lfloat(value) => value.parse::<f64>().is_ok_and(f64::is_finite),
-            _ => false,
-        },
-        "arithmetic" => matches!(
-            value,
-            RuntimeValue::Int(_)
-                | RuntimeValue::Sint(_)
-                | RuntimeValue::Float(_)
-                | RuntimeValue::Sfloat(_)
-                | RuntimeValue::Bool(_)
-        ),
-        "selector_bounds" => {
-            matches!(
-                value,
-                RuntimeValue::Array(_)
-                    | RuntimeValue::Tuple(_)
-                    | RuntimeValue::DictColumn(_)
-                    | RuntimeValue::Str(_)
-            ) || integer_value(value).is_some_and(|value| value >= 0)
-        }
-        "selector_step" | "random_count" | "random_seed" => {
-            integer_value(value).is_some_and(|value| value >= 0 || kind == "selector_step")
-        }
-        "set_operation" | "set_comparison" => matches!(value, RuntimeValue::Set(_)),
-        "set_hashability" => is_hashable(value),
-        "set_membership" => check_set_membership(value, expected),
-        "iterable" => matches!(
-            value,
-            RuntimeValue::Array(_)
-                | RuntimeValue::Tuple(_)
-                | RuntimeValue::Str(_)
-                | RuntimeValue::Set(_)
-                | RuntimeValue::DictTable(_)
-                | RuntimeValue::DictColumn(_)
-        ),
-        _ => true,
-    }
-}
-
-/// 检查集合成员的可哈希性与声明类型边界。
-fn check_set_membership(value: &RuntimeValue, expected: Option<&xiao_ir::IrType>) -> bool {
-    let Some(expected) = expected else {
-        return match value {
-            RuntimeValue::Set(handle) => handle
-                .with_elements(|elements| elements.iter().all(is_hashable))
-                .unwrap_or(false),
-            other => is_hashable(other),
-        };
-    };
-    let xiao_ir::IrType::Set {
-        members,
-        allows_dynamic,
-        empty,
-        unknown,
-    } = expected
-    else {
-        return is_hashable(value);
-    };
-    let accepts = |member: &RuntimeValue| {
-        is_hashable(member)
-            && (*unknown
-                || *allows_dynamic
-                || (!*empty && members.iter().any(|ty| runtime_matches_type(member, ty))))
-    };
-    match value {
-        RuntimeValue::Set(handle) => handle
-            .with_elements(|elements| elements.iter().all(accepts))
-            .unwrap_or(false),
-        other => accepts(other),
-    }
-}
-
-/// 判断一个 Runtime 值是否满足可哈希的 IR 类型描述。
-fn runtime_matches_type(value: &RuntimeValue, ty: &xiao_ir::IrType) -> bool {
-    match ty {
-        xiao_ir::IrType::Scalar { name } => value.type_name() == *name,
-        xiao_ir::IrType::None => matches!(value, RuntimeValue::None),
-        xiao_ir::IrType::Dynamic | xiao_ir::IrType::Variable { .. } => true,
-        _ => false,
-    }
-}
-
-/// 读取检查操作数中的整数。
-fn integer_value(value: &RuntimeValue) -> Option<i128> {
-    match value {
-        RuntimeValue::Int(value) => Some(i128::from(*value)),
-        RuntimeValue::Sint(value) => Some(i128::from(*value)),
-        RuntimeValue::Lint(value) => value.parse().ok(),
-        _ => None,
-    }
-}
-
-/// 按调用签名把实参绑定到形参寄存器。
-///
-/// 位置实参按声明顺序填充；关键字实参按形参名重排——这正是 R1 冻结的
-/// 「关键字参数由被调用方按名重排」，调用方只写实际提供的槽位。
-fn bind_arguments<C: Carrier>(
-    function: &TacFunction,
-    program: &TacProgram,
-    frame: &mut Frame<C>,
-    arguments: &[BoundArgument],
-) -> Result<(), Fault> {
-    use xiao_bytecode::sig::ParamKind;
-    use xiao_runtime::{ArrayHandle, DictHandle, DictKind};
-
-    let signature = function.signature.and_then(|id| program.signatures.get(id));
-    let mut next_positional = 0_usize;
-    let mut var_args = Vec::new();
-    let mut keyword_args = Vec::new();
-    for argument in arguments {
-        let slot = match &argument.keyword {
-            None => {
-                if signature
-                    .is_some_and(|signature| signature.var_args_slot == Some(next_positional))
-                {
-                    var_args.push(argument.value.clone());
-                    continue;
-                }
-                let slot = next_positional;
-                next_positional = next_positional.saturating_add(1);
-                slot
-            }
-            Some(name) => {
-                let slot = signature.and_then(|signature| {
-                    signature
-                        .parameter_names
-                        .iter()
-                        .enumerate()
-                        .position(|(index, item)| {
-                            item == name
-                                && !matches!(
-                                    signature.parameter_kinds[index],
-                                    ParamKind::VarArgs | ParamKind::VarKeywords
-                                )
-                        })
-                });
-                if slot.is_none()
-                    && signature.is_some_and(|signature| signature.kw_args_slot.is_some())
-                {
-                    keyword_args.push((name.clone(), argument.value.clone()));
-                    continue;
-                }
-                slot.unwrap_or(usize::MAX)
-            }
-        };
-        if let Some(register) = function.parameters.get(slot) {
-            frame.carrier.write(*register, argument.value.clone());
-        }
-    }
-    if let Some(signature) = signature {
-        if let Some(register) = signature
-            .var_args_slot
-            .and_then(|slot| function.parameters.get(slot))
-        {
-            let array = ArrayHandle::new(var_args).map_err(Fault::Error)?;
-            frame.carrier.write(*register, RuntimeValue::Array(array));
-        }
-        if let Some(register) = signature
-            .kw_args_slot
-            .and_then(|slot| function.parameters.get(slot))
-        {
-            let dictionary =
-                DictHandle::new(DictKind::Table, keyword_args).map_err(Fault::Error)?;
-            frame
-                .carrier
-                .write(*register, RuntimeValue::DictTable(dictionary));
-        }
-    }
-    Ok(())
 }

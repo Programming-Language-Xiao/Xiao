@@ -1,0 +1,23 @@
+HEAD 8f60be0e419d2a45214a0b6a0d7cc6a2ff48688c
+暂存区为空
+registry 追加 stdlib.json planned、stdlib.toml planned，既有条目逐项一致
+保护路径相对 B4B 与工作区差分为零
+docs/DevDocs/20o-b4-0-freeze.md
+docs/DevDocs/20o-b4-json-toml-plan.md
+docs/DevDocs/assets/20o-b4/entry-20261201-b4-0
+docs/UseDocs
+tests/fixtures/docs
+core/rust/Cargo.lock
+tests/benchmarks/Cargo.lock
+core/rust/crates/xiao-runtime/src/json_value/parser.rs
+core/rust/crates/xiao-runtime/src/json_value/README.md
+core/rust/crates/xiao-runtime/src/json_value/tests.rs
+core/rust/crates/xiao-runtime/src/json_value/toml_memory_tests.rs
+core/rust/crates/xiao-runtime/src/json_value/toml_parser.rs
+core/rust/crates/xiao-runtime/src/json_value/toml_scan.rs
+core/rust/crates/xiao-runtime/src/json_value/toml_tests.rs
+core/rust/crates/xiao-runtime/src/json_value/toml_writer.rs
+core/rust/crates/xiao-runtime/src/json_value/writer.rs
+共享值模块接线差分
+core/rust/crates/xiao-runtime/src/json_value/mod.rs | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)

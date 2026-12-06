@@ -1,6 +1,6 @@
 # Xiao 官方标准库源码
 
-工程期 20C–20M；这里是官方 Xiao 标准库的规范源码根目录。20M 在既有 `text` 与 `path`
+工程期 20C–20M、20O-B1-CLOSE；这里是官方 Xiao 标准库的规范源码根目录。20M 在既有 `text` 与 `path`
 模块上增加七项纯 Xiao 接口；接口版本保持 1。`dict` 的动态读写、开放字典查询和方法调用由
 20K/20L 接通。
 
@@ -15,15 +15,28 @@
   `trim`、`replace_all`、`repeat`、`upper_ascii`。前后缀判断使用既有接口组合。
 - `path` 提供 `join`、`basename`、`dirname`、`extension` 四项纯文本操作，只识别 `/`，
   保留空末段与重复分隔符，不访问文件系统。
+- B1七库共20项已登记verified：[`math`](math.md)六项、[`hex`](hex.md)两项、
+  [`base64`](base64.md)两项、[`url`](url.md)两项、[`csv`](csv.md)两项、[`fmt`](fmt.md)三项、
+  [`statistics`](statistics.md)三项。公共路径`std.<module>`，固定身份`stdlib.<module>`，接口版本1。
+  产品、完整教程与独立黄金由VM及三平台原生O0/O3执行，包含真实导出、移除、归档和普通包隔离。
+  固定源码身份的721条F10、生成器20释放与状态提交门禁见[B1-CLOSE](../docs/DevDocs/20o-b1-closeout.md)。
+- [`cmath`](cmath.md) 提供 15 个 `float` 包装。公共路径为 `std.cmath` 与 `stdlib.cmath`，固定身份为 `stdlib.cmath`，标准库接口版本为 1。
+  登记和教程为 verified。Windows、Linux 和 macOS 已执行 VM、原生 O0/O3 和删源归档回归。[教程](../docs/UseDocs/library/cmath.md) · [B2-C 证据](../docs/DevDocs/assets/20o-b2-c/entry-20261122-b2-c/README.md)
 - `std.concurrent` 是虚拟原生模块：冻结的 17 项签名位于 `xiao-types/src/concurrency.rs`，
   行为由 VM/TAC 计划和 Runtime 实现提供；不新增 `concurrent.xiao`，不作为普通源码对象
   放入归档。公共接口唯一权威页为 [并发执行与共享句柄](../docs/UseDocs/language/concurrency/README.md)，
-  兼容身份沿用工具链标准库接口版本 1 与 Runtime ABI 1.17。
+  兼容身份沿用工具链标准库接口版本 1，当前 Runtime ABI 为 1.19。
 - `dict` 模块提供 `get`、`set`、`remove`、`contains`、`keys`、`values` 六个自由函数，动态缺失键保持
   `X06-RUNTIME-015`，不支持新增键；20L 同时提供八个等价的静态字典方法。
+- [`args`](args.md) 提供程序名和参数快照，[`cli`](cli.md) 提供纯 Xiao 参数分组。两项登记为 `planned`。[实施进度](../docs/DevDocs/20o-b3-2-args-cli-implementation-plan.md)
+
+- [`fs`](fs.md) 提供普通宿主模式下的路径操作，登记为 `planned`。[实施进度](../docs/DevDocs/20o-b3-3-fs-implementation-plan.md)
+- `std.log` 和 `stdlib.log` 共用规范身份 `stdlib.log`，提供 `write(str level, str message, str target) -> none`。VM 与原生运行共享运行级配额，按记录写入并刷新 stdout，登记为 `planned`。[标准库源码](log.xiao) · [实施进度](../docs/DevDocs/20o-b3-5-log-implementation-plan.md)
+- B6 的 Unicode 正则、整块压缩和单实参格式模板使用双导入，新增范围登记为 `planned`。 [正则](regex.md) · [压缩](compression.md) · [格式化](fmt.md) · [B6C 回执](../docs/DevDocs/assets/20o-b6/entry-20261203-b6c/README.md)
 
 `stdlib.xiao-standard-library` 的 registry 条目是工具链骨架登记，维持 `draft`；它不适用
-`verified` 状态。可交付模块的状态只登记在 `stdlib.xiao-standard-library-first-modules`。
+`verified` 状态。20C/20M 可交付模块登记在 `stdlib.xiao-standard-library-first-modules`；
+B1七库分别使用`stdlib.<module>`条目，CLOSE阶段为verified；code/tests/usedocs指向实际产品、执行夹具和教程。
 
 20M 产品的真实推送为 `04cd163`：维护回归
 [41229582341](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/41229582341)

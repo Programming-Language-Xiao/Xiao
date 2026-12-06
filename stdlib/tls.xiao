@@ -1,0 +1,29 @@
+def client(str server_name, str alpn, int timeout_ms) -> TlsSession
+    return tls_client(server_name, alpn, timeout_ms)
+
+def feed(TlsSession session, [int] wire) -> str
+    return tls_feed(session, wire)
+
+def take_output(TlsSession session, int max_bytes) -> [int]
+    return tls_take_output(session, max_bytes)
+
+def write(TlsSession session, [int] data) -> int
+    return tls_write(session, data)
+
+def read(TlsSession session, int max_bytes) -> [int]
+    return tls_read(session, max_bytes)
+
+def eof(TlsSession session) -> none
+    tls_eof(session)
+
+def finish(TlsSession session) -> none
+    tls_finish(session)
+
+def remaining_ms(TlsSession session) -> int
+    return tls_remaining_ms(session)
+
+def state(TlsSession session) -> str
+    return tls_state(session)
+
+def destroy(TlsSession session) -> none
+    tls_destroy(session)

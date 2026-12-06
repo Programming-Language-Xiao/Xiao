@@ -1,0 +1,1021 @@
+{
+  "total_count": 6,
+  "jobs": [
+    {
+      "id": 141852144781,
+      "run_id": 46419904872,
+      "workflow_name": "Xiao maintenance regression",
+      "head_branch": "codex/b1-imp-seven-libraries",
+      "run_url": "https://api.github.com/repos/Programming-Language-Xiao/Xiao/actions/runs/46419904872",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOURc-Qs8AAAAhBwv0jQ",
+      "head_sha": "dad64111eb8072477a1a52da7bf1fde51833124a",
+      "url": "https://api.github.com/repos/Programming-Language-Xiao/Xiao/actions/jobs/141852144781",
+      "html_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46419904872/job/141852144781",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-30T12:34:23Z",
+      "started_at": "2026-11-30T12:34:25Z",
+      "completed_at": "2026-11-30T12:35:59Z",
+      "name": "Deterministic parser and artifact security regression",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-30T12:34:26Z",
+          "completed_at": "2026-11-30T12:34:27Z"
+        },
+        {
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-30T12:34:28Z",
+          "completed_at": "2026-11-30T12:34:59Z"
+        },
+        {
+          "name": "Setup Rust",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-30T12:34:59Z",
+          "completed_at": "2026-11-30T12:35:07Z"
+        },
+        {
+          "name": "Configure locked Cargo and numeric environment",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-11-30T12:35:07Z",
+          "completed_at": "2026-11-30T12:35:07Z"
+        },
+        {
+          "name": "Cache Rust dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-11-30T12:35:07Z",
+          "completed_at": "2026-11-30T12:35:10Z"
+        },
+        {
+          "name": "Run parser and archive fuzz regressions",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-11-30T12:35:10Z",
+          "completed_at": "2026-11-30T12:35:42Z"
+        },
+        {
+          "name": "Run artifact and archive security boundaries",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-11-30T12:35:42Z",
+          "completed_at": "2026-11-30T12:35:56Z"
+        },
+        {
+          "name": "Post Cache Rust dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-11-30T12:35:56Z",
+          "completed_at": "2026-11-30T12:35:56Z"
+        },
+        {
+          "name": "Post Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-11-30T12:35:56Z",
+          "completed_at": "2026-11-30T12:35:56Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-11-30T12:35:56Z",
+          "completed_at": "2026-11-30T12:35:56Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/Programming-Language-Xiao/Xiao/check-runs/141852144781",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000002019,
+      "runner_name": "GitHub Actions 1000002019",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141852145216,
+      "run_id": 46419904872,
+      "workflow_name": "Xiao maintenance regression",
+      "head_branch": "codex/b1-imp-seven-libraries",
+      "run_url": "https://api.github.com/repos/Programming-Language-Xiao/Xiao/actions/runs/46419904872",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOURc-Qs8AAAAhBwv2QA",
+      "head_sha": "dad64111eb8072477a1a52da7bf1fde51833124a",
+      "url": "https://api.github.com/repos/Programming-Language-Xiao/Xiao/actions/jobs/141852145216",
+      "html_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46419904872/job/141852145216",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-30T12:34:23Z",
+      "started_at": "2026-11-30T12:34:25Z",
+      "completed_at": "2026-11-30T12:36:36Z",
+      "name": "Deterministic artifact size regression (Windows baseline)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-30T12:34:26Z",
+          "completed_at": "2026-11-30T12:34:27Z"
+        },
+        {
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-30T12:34:27Z",
+          "completed_at": "2026-11-30T12:34:56Z"
+        },
+        {
+          "name": "Setup Rust",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-30T12:34:56Z",
+          "completed_at": "2026-11-30T12:35:17Z"
+        },
+        {
+          "name": "Configure locked Cargo and numeric environment",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-11-30T12:35:17Z",
+          "completed_at": "2026-11-30T12:35:19Z"
+        },
+        {
+          "name": "Cache Rust dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-11-30T12:35:19Z",
+          "completed_at": "2026-11-30T12:35:26Z"
+        },
+        {
+          "name": "Check deterministic artifact size baseline",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-11-30T12:35:26Z",
+          "completed_at": "2026-11-30T12:36:31Z"
+        },
+        {
+          "name": "Post Cache Rust dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-11-30T12:36:31Z",
+          "completed_at": "2026-11-30T12:36:32Z"
+        },
+        {
+          "name": "Post Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-11-30T12:36:32Z",
+          "completed_at": "2026-11-30T12:36:34Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-11-30T12:36:34Z",
+          "completed_at": "2026-11-30T12:36:34Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/Programming-Language-Xiao/Xiao/check-runs/141852145216",
+      "labels": [
+        "windows-2025"
+      ],
+      "runner_id": 1000002020,
+      "runner_name": "GitHub Actions 1000002020",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141852145237,
+      "run_id": 46419904872,
+      "workflow_name": "Xiao maintenance regression",
+      "head_branch": "codex/b1-imp-seven-libraries",
+      "run_url": "https://api.github.com/repos/Programming-Language-Xiao/Xiao/actions/runs/46419904872",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOURc-Qs8AAAAhBwv2VQ",
+      "head_sha": "dad64111eb8072477a1a52da7bf1fde51833124a",
+      "url": "https://api.github.com/repos/Programming-Language-Xiao/Xiao/actions/jobs/141852145237",
+      "html_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46419904872/job/141852145237",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-30T12:34:23Z",
+      "started_at": "2026-11-30T12:34:25Z",
+      "completed_at": "2026-11-30T13:01:03Z",
+      "name": "Native differential regression (Windows)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-30T12:34:25Z",
+          "completed_at": "2026-11-30T12:34:27Z"
+        },
+        {
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-30T12:34:27Z",
+          "completed_at": "2026-11-30T12:34:56Z"
+        },
+        {
+          "name": "Validate controlled measurement selection",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-30T12:34:56Z",
+          "completed_at": "2026-11-30T12:34:59Z"
+        },
+        {
+          "name": "Setup Rust",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-11-30T12:34:59Z",
+          "completed_at": "2026-11-30T12:35:12Z"
+        },
+        {
+          "name": "Configure locked Cargo and numeric environment",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-11-30T12:35:12Z",
+          "completed_at": "2026-11-30T12:35:12Z"
+        },
+        {
+          "name": "Cache Rust dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-11-30T12:35:12Z",
+          "completed_at": "2026-11-30T12:35:20Z"
+        },
+        {
+          "name": "Install Windows LLVM",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-11-30T12:35:20Z",
+          "completed_at": "2026-11-30T12:35:59Z"
+        },
+        {
+          "name": "Build runtime and run native gates",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-11-30T12:35:59Z",
+          "completed_at": "2026-11-30T12:57:16Z"
+        },
+        {
+          "name": "Build runtime and run Linux native gates",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 9,
+          "started_at": "2026-11-30T12:57:16Z",
+          "completed_at": "2026-11-30T12:57:16Z"
+        },
+        {
+          "name": "Build runtime and run macOS native gates",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 10,
+          "started_at": "2026-11-30T12:57:16Z",
+          "completed_at": "2026-11-30T12:57:16Z"
+        },
+        {
+          "name": "Pack B3-5D log tutorial evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-11-30T12:57:16Z",
+          "completed_at": "2026-11-30T12:57:18Z"
+        },
+        {
+          "name": "Upload B3-5D log tutorial evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-11-30T12:57:18Z",
+          "completed_at": "2026-11-30T12:57:20Z"
+        },
+        {
+          "name": "Run and audit B3-5E release log performance",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-11-30T12:57:20Z",
+          "completed_at": "2026-11-30T13:00:29Z"
+        },
+        {
+          "name": "Upload B3-5E release log performance evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-11-30T13:00:29Z",
+          "completed_at": "2026-11-30T13:00:31Z"
+        },
+        {
+          "name": "Upload B2-A6 native measurements",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 15,
+          "started_at": "2026-11-30T13:00:31Z",
+          "completed_at": "2026-11-30T13:00:31Z"
+        },
+        {
+          "name": "Upload B1 native measurement report",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 16,
+          "started_at": "2026-11-30T13:00:31Z",
+          "completed_at": "2026-11-30T13:00:31Z"
+        },
+        {
+          "name": "Run B3-4E macOS env coverage",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 17,
+          "started_at": "2026-11-30T13:00:31Z",
+          "completed_at": "2026-11-30T13:00:31Z"
+        },
+        {
+          "name": "Upload B3-4E env performance",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 18,
+          "started_at": "2026-11-30T13:00:31Z",
+          "completed_at": "2026-11-30T13:00:31Z"
+        },
+        {
+          "name": "Run 20D and 20E resource, process and archive fixtures (Windows)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-11-30T13:00:31Z",
+          "completed_at": "2026-11-30T13:00:58Z"
+        },
+        {
+          "name": "Run 20D and 20E resource, process and archive fixtures (Linux and macOS)",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 20,
+          "started_at": "2026-11-30T13:00:58Z",
+          "completed_at": "2026-11-30T13:00:58Z"
+        },
+        {
+          "name": "Post Cache Rust dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 39,
+          "started_at": "2026-11-30T13:00:58Z",
+          "completed_at": "2026-11-30T13:00:58Z"
+        },
+        {
+          "name": "Post Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 40,
+          "started_at": "2026-11-30T13:00:58Z",
+          "completed_at": "2026-11-30T13:01:01Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 41,
+          "started_at": "2026-11-30T13:01:01Z",
+          "completed_at": "2026-11-30T13:01:01Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/Programming-Language-Xiao/Xiao/check-runs/141852145237",
+      "labels": [
+        "windows-2025"
+      ],
+      "runner_id": 1000002021,
+      "runner_name": "GitHub Actions 1000002021",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141852145374,
+      "run_id": 46419904872,
+      "workflow_name": "Xiao maintenance regression",
+      "head_branch": "codex/b1-imp-seven-libraries",
+      "run_url": "https://api.github.com/repos/Programming-Language-Xiao/Xiao/actions/runs/46419904872",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOURc-Qs8AAAAhBwv23g",
+      "head_sha": "dad64111eb8072477a1a52da7bf1fde51833124a",
+      "url": "https://api.github.com/repos/Programming-Language-Xiao/Xiao/actions/jobs/141852145374",
+      "html_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46419904872/job/141852145374",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-30T12:34:23Z",
+      "started_at": "2026-11-30T12:34:25Z",
+      "completed_at": "2026-11-30T12:43:22Z",
+      "name": "Rust workspace default tests (Linux)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-30T12:34:25Z",
+          "completed_at": "2026-11-30T12:34:27Z"
+        },
+        {
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-30T12:34:27Z",
+          "completed_at": "2026-11-30T12:34:48Z"
+        },
+        {
+          "name": "Validate controlled measurement selection",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-30T12:34:48Z",
+          "completed_at": "2026-11-30T12:34:48Z"
+        },
+        {
+          "name": "Setup Rust",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-11-30T12:34:48Z",
+          "completed_at": "2026-11-30T12:34:55Z"
+        },
+        {
+          "name": "Configure locked Cargo and numeric environment",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-11-30T12:34:55Z",
+          "completed_at": "2026-11-30T12:34:55Z"
+        },
+        {
+          "name": "Cache Rust dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-11-30T12:34:55Z",
+          "completed_at": "2026-11-30T12:34:57Z"
+        },
+        {
+          "name": "Verify B1 exact-count guards",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-11-30T12:34:57Z",
+          "completed_at": "2026-11-30T12:35:02Z"
+        },
+        {
+          "name": "Measure controlled B2-A6 VM",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 8,
+          "started_at": "2026-11-30T12:35:02Z",
+          "completed_at": "2026-11-30T12:35:02Z"
+        },
+        {
+          "name": "Upload B2-A6 VM measurements",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 9,
+          "started_at": "2026-11-30T12:35:02Z",
+          "completed_at": "2026-11-30T12:35:02Z"
+        },
+        {
+          "name": "Verify controlled measurement selection guards",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-11-30T12:35:02Z",
+          "completed_at": "2026-11-30T12:35:02Z"
+        },
+        {
+          "name": "Run default workspace tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-11-30T12:35:02Z",
+          "completed_at": "2026-11-30T12:42:21Z"
+        },
+        {
+          "name": "Run B1 VM probe exactly once",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-11-30T12:42:21Z",
+          "completed_at": "2026-11-30T12:42:56Z"
+        },
+        {
+          "name": "Run benchmark workspace tests and driver self-test",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-11-30T12:42:56Z",
+          "completed_at": "2026-11-30T12:43:19Z"
+        },
+        {
+          "name": "Measure controlled B1 VM F10",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 14,
+          "started_at": "2026-11-30T12:43:19Z",
+          "completed_at": "2026-11-30T12:43:19Z"
+        },
+        {
+          "name": "Upload B1 VM measurement report",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 15,
+          "started_at": "2026-11-30T12:43:19Z",
+          "completed_at": "2026-11-30T12:43:19Z"
+        },
+        {
+          "name": "Post Cache Rust dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 29,
+          "started_at": "2026-11-30T12:43:19Z",
+          "completed_at": "2026-11-30T12:43:19Z"
+        },
+        {
+          "name": "Post Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 30,
+          "started_at": "2026-11-30T12:43:19Z",
+          "completed_at": "2026-11-30T12:43:20Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 31,
+          "started_at": "2026-11-30T12:43:20Z",
+          "completed_at": "2026-11-30T12:43:20Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/Programming-Language-Xiao/Xiao/check-runs/141852145374",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000002022,
+      "runner_name": "GitHub Actions 1000002022",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141852145473,
+      "run_id": 46419904872,
+      "workflow_name": "Xiao maintenance regression",
+      "head_branch": "codex/b1-imp-seven-libraries",
+      "run_url": "https://api.github.com/repos/Programming-Language-Xiao/Xiao/actions/runs/46419904872",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOURc-Qs8AAAAhBwv3QQ",
+      "head_sha": "dad64111eb8072477a1a52da7bf1fde51833124a",
+      "url": "https://api.github.com/repos/Programming-Language-Xiao/Xiao/actions/jobs/141852145473",
+      "html_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46419904872/job/141852145473",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-30T12:34:23Z",
+      "started_at": "2026-11-30T12:34:25Z",
+      "completed_at": "2026-11-30T12:50:26Z",
+      "name": "Native differential regression (Linux)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-30T12:34:25Z",
+          "completed_at": "2026-11-30T12:34:28Z"
+        },
+        {
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-30T12:34:28Z",
+          "completed_at": "2026-11-30T12:34:51Z"
+        },
+        {
+          "name": "Validate controlled measurement selection",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-30T12:34:51Z",
+          "completed_at": "2026-11-30T12:34:58Z"
+        },
+        {
+          "name": "Setup Rust",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-11-30T12:34:58Z",
+          "completed_at": "2026-11-30T12:35:06Z"
+        },
+        {
+          "name": "Configure locked Cargo and numeric environment",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-11-30T12:35:06Z",
+          "completed_at": "2026-11-30T12:35:07Z"
+        },
+        {
+          "name": "Cache Rust dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-11-30T12:35:07Z",
+          "completed_at": "2026-11-30T12:35:13Z"
+        },
+        {
+          "name": "Install Windows LLVM",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 7,
+          "started_at": "2026-11-30T12:35:13Z",
+          "completed_at": "2026-11-30T12:35:13Z"
+        },
+        {
+          "name": "Build runtime and run native gates",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 8,
+          "started_at": "2026-11-30T12:35:13Z",
+          "completed_at": "2026-11-30T12:35:13Z"
+        },
+        {
+          "name": "Build runtime and run Linux native gates",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-11-30T12:35:13Z",
+          "completed_at": "2026-11-30T12:49:21Z"
+        },
+        {
+          "name": "Build runtime and run macOS native gates",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 10,
+          "started_at": "2026-11-30T12:49:21Z",
+          "completed_at": "2026-11-30T12:49:21Z"
+        },
+        {
+          "name": "Pack B3-5D log tutorial evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-11-30T12:49:21Z",
+          "completed_at": "2026-11-30T12:49:23Z"
+        },
+        {
+          "name": "Upload B3-5D log tutorial evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-11-30T12:49:23Z",
+          "completed_at": "2026-11-30T12:49:24Z"
+        },
+        {
+          "name": "Run and audit B3-5E release log performance",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-11-30T12:49:24Z",
+          "completed_at": "2026-11-30T12:50:17Z"
+        },
+        {
+          "name": "Upload B3-5E release log performance evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-11-30T12:50:17Z",
+          "completed_at": "2026-11-30T12:50:18Z"
+        },
+        {
+          "name": "Upload B2-A6 native measurements",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 15,
+          "started_at": "2026-11-30T12:50:18Z",
+          "completed_at": "2026-11-30T12:50:18Z"
+        },
+        {
+          "name": "Upload B1 native measurement report",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 16,
+          "started_at": "2026-11-30T12:50:18Z",
+          "completed_at": "2026-11-30T12:50:18Z"
+        },
+        {
+          "name": "Run B3-4E macOS env coverage",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 17,
+          "started_at": "2026-11-30T12:50:18Z",
+          "completed_at": "2026-11-30T12:50:18Z"
+        },
+        {
+          "name": "Upload B3-4E env performance",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 18,
+          "started_at": "2026-11-30T12:50:18Z",
+          "completed_at": "2026-11-30T12:50:18Z"
+        },
+        {
+          "name": "Run 20D and 20E resource, process and archive fixtures (Windows)",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 19,
+          "started_at": "2026-11-30T12:50:18Z",
+          "completed_at": "2026-11-30T12:50:18Z"
+        },
+        {
+          "name": "Run 20D and 20E resource, process and archive fixtures (Linux and macOS)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-11-30T12:50:18Z",
+          "completed_at": "2026-11-30T12:50:24Z"
+        },
+        {
+          "name": "Post Cache Rust dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 39,
+          "started_at": "2026-11-30T12:50:24Z",
+          "completed_at": "2026-11-30T12:50:24Z"
+        },
+        {
+          "name": "Post Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 40,
+          "started_at": "2026-11-30T12:50:24Z",
+          "completed_at": "2026-11-30T12:50:25Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 41,
+          "started_at": "2026-11-30T12:50:25Z",
+          "completed_at": "2026-11-30T12:50:25Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/Programming-Language-Xiao/Xiao/check-runs/141852145473",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1000002023,
+      "runner_name": "GitHub Actions 1000002023",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 141852145581,
+      "run_id": 46419904872,
+      "workflow_name": "Xiao maintenance regression",
+      "head_branch": "codex/b1-imp-seven-libraries",
+      "run_url": "https://api.github.com/repos/Programming-Language-Xiao/Xiao/actions/runs/46419904872",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOURc-Qs8AAAAhBwv3rQ",
+      "head_sha": "dad64111eb8072477a1a52da7bf1fde51833124a",
+      "url": "https://api.github.com/repos/Programming-Language-Xiao/Xiao/actions/jobs/141852145581",
+      "html_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/46419904872/job/141852145581",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-11-30T12:34:23Z",
+      "started_at": "2026-11-30T12:39:27Z",
+      "completed_at": "2026-11-30T13:15:33Z",
+      "name": "Native differential regression (macOS)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-30T12:39:28Z",
+          "completed_at": "2026-11-30T12:39:31Z"
+        },
+        {
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-30T12:39:31Z",
+          "completed_at": "2026-11-30T12:40:15Z"
+        },
+        {
+          "name": "Validate controlled measurement selection",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-30T12:40:15Z",
+          "completed_at": "2026-11-30T12:40:16Z"
+        },
+        {
+          "name": "Setup Rust",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-11-30T12:40:16Z",
+          "completed_at": "2026-11-30T12:40:26Z"
+        },
+        {
+          "name": "Configure locked Cargo and numeric environment",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-11-30T12:40:26Z",
+          "completed_at": "2026-11-30T12:40:26Z"
+        },
+        {
+          "name": "Cache Rust dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-11-30T12:40:26Z",
+          "completed_at": "2026-11-30T12:40:31Z"
+        },
+        {
+          "name": "Install Windows LLVM",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 7,
+          "started_at": "2026-11-30T12:40:31Z",
+          "completed_at": "2026-11-30T12:40:31Z"
+        },
+        {
+          "name": "Build runtime and run native gates",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 8,
+          "started_at": "2026-11-30T12:40:31Z",
+          "completed_at": "2026-11-30T12:40:31Z"
+        },
+        {
+          "name": "Build runtime and run Linux native gates",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 9,
+          "started_at": "2026-11-30T12:40:31Z",
+          "completed_at": "2026-11-30T12:40:31Z"
+        },
+        {
+          "name": "Build runtime and run macOS native gates",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-11-30T12:40:31Z",
+          "completed_at": "2026-11-30T13:08:06Z"
+        },
+        {
+          "name": "Pack B3-5D log tutorial evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-11-30T13:08:06Z",
+          "completed_at": "2026-11-30T13:08:07Z"
+        },
+        {
+          "name": "Upload B3-5D log tutorial evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-11-30T13:08:07Z",
+          "completed_at": "2026-11-30T13:08:09Z"
+        },
+        {
+          "name": "Run and audit B3-5E release log performance",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-11-30T13:08:09Z",
+          "completed_at": "2026-11-30T13:09:14Z"
+        },
+        {
+          "name": "Upload B3-5E release log performance evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-11-30T13:09:14Z",
+          "completed_at": "2026-11-30T13:09:17Z"
+        },
+        {
+          "name": "Upload B2-A6 native measurements",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 15,
+          "started_at": "2026-11-30T13:09:17Z",
+          "completed_at": "2026-11-30T13:09:17Z"
+        },
+        {
+          "name": "Upload B1 native measurement report",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 16,
+          "started_at": "2026-11-30T13:09:17Z",
+          "completed_at": "2026-11-30T13:09:17Z"
+        },
+        {
+          "name": "Run B3-4E macOS env coverage",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-11-30T13:09:17Z",
+          "completed_at": "2026-11-30T13:15:13Z"
+        },
+        {
+          "name": "Upload B3-4E env performance",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-11-30T13:15:13Z",
+          "completed_at": "2026-11-30T13:15:17Z"
+        },
+        {
+          "name": "Run 20D and 20E resource, process and archive fixtures (Windows)",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 19,
+          "started_at": "2026-11-30T13:15:17Z",
+          "completed_at": "2026-11-30T13:15:17Z"
+        },
+        {
+          "name": "Run 20D and 20E resource, process and archive fixtures (Linux and macOS)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-11-30T13:15:17Z",
+          "completed_at": "2026-11-30T13:15:27Z"
+        },
+        {
+          "name": "Post Cache Rust dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 39,
+          "started_at": "2026-11-30T13:15:27Z",
+          "completed_at": "2026-11-30T13:15:27Z"
+        },
+        {
+          "name": "Post Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 40,
+          "started_at": "2026-11-30T13:15:27Z",
+          "completed_at": "2026-11-30T13:15:27Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 41,
+          "started_at": "2026-11-30T13:15:27Z",
+          "completed_at": "2026-11-30T13:15:30Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/Programming-Language-Xiao/Xiao/check-runs/141852145581",
+      "labels": [
+        "macos-15"
+      ],
+      "runner_id": 1000002025,
+      "runner_name": "GitHub Actions 1000002025",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ]
+}

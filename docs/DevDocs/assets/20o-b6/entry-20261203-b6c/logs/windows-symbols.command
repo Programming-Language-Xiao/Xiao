@@ -1,0 +1,1 @@
+python -X utf8 docs/DevDocs/assets/20o-b6/entry-20261203-b6c/audit-symbols.py --baseline target/b6c/baseline-build/release/xiao_runtime.lib --runtime core/rust/target/release/xiao_runtime.lib --output target/b6c/symbols --images D:\project\Xiao\Xiao\target\b6c\evidence\b6c-carrier_native_matches_vm-1624-1796282532838083500

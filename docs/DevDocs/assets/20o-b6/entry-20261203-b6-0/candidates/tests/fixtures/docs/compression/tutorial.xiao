@@ -1,0 +1,15 @@
+import std.compression as codec
+import std.hex as hex
+
+original = [88, 105, 97, 111]
+gz = codec.gzip_compress(original, 6)
+zl = codec.zlib_compress(original, 6)
+print(hex.encode([gz[0], gz[1], gz[9]]))
+print(hex.encode(codec.gzip_decompress(gz)))
+print(hex.encode([zl[0], zl[1]]))
+print(hex.encode(codec.zlib_decompress(zl)))
+
+try
+    codec.gzip_decompress([31, 139, 8])
+catch failure as Error
+    print(error_code(failure))

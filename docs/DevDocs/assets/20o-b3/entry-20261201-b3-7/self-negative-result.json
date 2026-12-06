@@ -1,0 +1,955 @@
+{
+  "schema_version": 1,
+  "batch": "B3-7I-REBUILD",
+  "exit": 0,
+  "expected_rejections": 20,
+  "observed_rejections": 20,
+  "delivered_inputs_unchanged": true,
+  "cases": [
+    {
+      "case": "actual",
+      "expected_exit": 0,
+      "exit": 0,
+      "expected_reason": "",
+      "stderr": "",
+      "stdout": "PASS",
+      "matched": true,
+      "before": {
+        "evidence.json": {
+          "bytes": 220643,
+          "sha256": "5036f2fb2595b93576a4c584a118faa86e008315d46703b89e1b0aa1c7af0475"
+        },
+        "closeout.json": {
+          "bytes": 233735,
+          "sha256": "18b9e16df3b916f51ee0099727315d8a5b6a5a7bdf51d56babb320dd8c40b40f"
+        },
+        "b4-handoff.json": {
+          "bytes": 221143,
+          "sha256": "20751a721c4938e92b1bcf3c6a8d406013266d34432d57f146f07eb8c051c6cb"
+        },
+        "b4-handoff.toml": {
+          "bytes": 169080,
+          "sha256": "836121369d8869d5c3c33733432f60bf5390a070af9b4ae768f8f169d2ae5253"
+        }
+      },
+      "after": {
+        "evidence.json": {
+          "bytes": 220643,
+          "sha256": "5036f2fb2595b93576a4c584a118faa86e008315d46703b89e1b0aa1c7af0475"
+        },
+        "closeout.json": {
+          "bytes": 233735,
+          "sha256": "18b9e16df3b916f51ee0099727315d8a5b6a5a7bdf51d56babb320dd8c40b40f"
+        },
+        "b4-handoff.json": {
+          "bytes": 221143,
+          "sha256": "20751a721c4938e92b1bcf3c6a8d406013266d34432d57f146f07eb8c051c6cb"
+        },
+        "b4-handoff.toml": {
+          "bytes": 169080,
+          "sha256": "836121369d8869d5c3c33733432f60bf5390a070af9b4ae768f8f169d2ae5253"
+        }
+      }
+    },
+    {
+      "case": "count_missing_one",
+      "expected_exit": 1,
+      "exit": 1,
+      "expected_reason": "performance count mismatch",
+      "stderr": "REJECT: performance count mismatch",
+      "stdout": "",
+      "matched": true,
+      "before": {
+        "evidence.json": {
+          "bytes": 220643,
+          "sha256": "26427b1f390f13fe2842e0e2b7a90b489efb1616687d88c7d44fc0f751a85ac1"
+        },
+        "closeout.json": {
+          "bytes": 233735,
+          "sha256": "ad9c2d753f5648c810d7de1f412158ccd2c95ec742fed8bc74a59005a16ecb64"
+        },
+        "b4-handoff.json": {
+          "bytes": 221143,
+          "sha256": "20751a721c4938e92b1bcf3c6a8d406013266d34432d57f146f07eb8c051c6cb"
+        },
+        "b4-handoff.toml": {
+          "bytes": 169080,
+          "sha256": "836121369d8869d5c3c33733432f60bf5390a070af9b4ae768f8f169d2ae5253"
+        }
+      },
+      "after": {
+        "evidence.json": {
+          "bytes": 220643,
+          "sha256": "26427b1f390f13fe2842e0e2b7a90b489efb1616687d88c7d44fc0f751a85ac1"
+        },
+        "closeout.json": {
+          "bytes": 233735,
+          "sha256": "ad9c2d753f5648c810d7de1f412158ccd2c95ec742fed8bc74a59005a16ecb64"
+        },
+        "b4-handoff.json": {
+          "bytes": 221143,
+          "sha256": "20751a721c4938e92b1bcf3c6a8d406013266d34432d57f146f07eb8c051c6cb"
+        },
+        "b4-handoff.toml": {
+          "bytes": 169080,
+          "sha256": "836121369d8869d5c3c33733432f60bf5390a070af9b4ae768f8f169d2ae5253"
+        }
+      }
+    },
+    {
+      "case": "missing_platform_declared_complete",
+      "expected_exit": 1,
+      "exit": 1,
+      "expected_reason": "missing platform",
+      "stderr": "REJECT: missing platform time/tutorial",
+      "stdout": "",
+      "matched": true,
+      "before": {
+        "evidence.json": {
+          "bytes": 220643,
+          "sha256": "5036f2fb2595b93576a4c584a118faa86e008315d46703b89e1b0aa1c7af0475"
+        },
+        "closeout.json": {
+          "bytes": 224909,
+          "sha256": "680bbf892cbf2e7ac29157e3cf9ddb41594552d9c7f400d249ff3dd6c2bf1177"
+        },
+        "b4-handoff.json": {
+          "bytes": 221143,
+          "sha256": "20751a721c4938e92b1bcf3c6a8d406013266d34432d57f146f07eb8c051c6cb"
+        },
+        "b4-handoff.toml": {
+          "bytes": 169080,
+          "sha256": "836121369d8869d5c3c33733432f60bf5390a070af9b4ae768f8f169d2ae5253"
+        }
+      },
+      "after": {
+        "evidence.json": {
+          "bytes": 220643,
+          "sha256": "5036f2fb2595b93576a4c584a118faa86e008315d46703b89e1b0aa1c7af0475"
+        },
+        "closeout.json": {
+          "bytes": 224909,
+          "sha256": "680bbf892cbf2e7ac29157e3cf9ddb41594552d9c7f400d249ff3dd6c2bf1177"
+        },
+        "b4-handoff.json": {
+          "bytes": 221143,
+          "sha256": "20751a721c4938e92b1bcf3c6a8d406013266d34432d57f146f07eb8c051c6cb"
+        },
+        "b4-handoff.toml": {
+          "bytes": 169080,
+          "sha256": "836121369d8869d5c3c33733432f60bf5390a070af9b4ae768f8f169d2ae5253"
+        }
+      }
+    },
+    {
+      "case": "restricted_marked_passed",
+      "expected_exit": 1,
+      "exit": 1,
+      "expected_reason": "restricted item marked passed",
+      "stderr": "REJECT: restricted item marked passed",
+      "stdout": "",
+      "matched": true,
+      "before": {
+        "evidence.json": {
+          "bytes": 220643,
+          "sha256": "5036f2fb2595b93576a4c584a118faa86e008315d46703b89e1b0aa1c7af0475"
+        },
+        "closeout.json": {
+          "bytes": 233731,
+          "sha256": "23b312c0310f80917c6aa5db953bda15a6034f2004f4b13bd593276c4b0404d3"
+        },
+        "b4-handoff.json": {
+          "bytes": 221123,
+          "sha256": "6c66d890d6abb55860801eede8d061015293268da48cbcb4c8e4b0d198388e40"
+        },
+        "b4-handoff.toml": {
+          "bytes": 169060,
+          "sha256": "7635a6b25553cb4b66b00026585a71478fd8f41f3912dfd4bdb09fc99ab175e1"
+        }
+      },
+      "after": {
+        "evidence.json": {
+          "bytes": 220643,
+          "sha256": "5036f2fb2595b93576a4c584a118faa86e008315d46703b89e1b0aa1c7af0475"
+        },
+        "closeout.json": {
+          "bytes": 233731,
+          "sha256": "23b312c0310f80917c6aa5db953bda15a6034f2004f4b13bd593276c4b0404d3"
+        },
+        "b4-handoff.json": {
+          "bytes": 221123,
+          "sha256": "6c66d890d6abb55860801eede8d061015293268da48cbcb4c8e4b0d198388e40"
+        },
+        "b4-handoff.toml": {
+          "bytes": 169060,
+          "sha256": "7635a6b25553cb4b66b00026585a71478fd8f41f3912dfd4bdb09fc99ab175e1"
+        }
+      }
+    },
+    {
+      "case": "restricted_closed_evidence_missing",
+      "expected_exit": 1,
+      "exit": 1,
+      "expected_reason": "restriction closed without evidence",
+      "stderr": "REJECT: restriction closed without evidence",
+      "stdout": "",
+      "matched": true,
+      "before": {
+        "evidence.json": {
+          "bytes": 220643,
+          "sha256": "5036f2fb2595b93576a4c584a118faa86e008315d46703b89e1b0aa1c7af0475"
+        },
+        "closeout.json": {
+          "bytes": 233570,
+          "sha256": "77d839fbfda5632bf095ae592aabb4d2140a06f0d59e1be7ce80aa9b4972f90f"
+        },
+        "b4-handoff.json": {
+          "bytes": 221143,
+          "sha256": "20751a721c4938e92b1bcf3c6a8d406013266d34432d57f146f07eb8c051c6cb"
+        },
+        "b4-handoff.toml": {
+          "bytes": 169080,
+          "sha256": "836121369d8869d5c3c33733432f60bf5390a070af9b4ae768f8f169d2ae5253"
+        }
+      },
+      "after": {
+        "evidence.json": {
+          "bytes": 220643,
+          "sha256": "5036f2fb2595b93576a4c584a118faa86e008315d46703b89e1b0aa1c7af0475"
+        },
+        "closeout.json": {
+          "bytes": 233570,
+          "sha256": "77d839fbfda5632bf095ae592aabb4d2140a06f0d59e1be7ce80aa9b4972f90f"
+        },
+        "b4-handoff.json": {
+          "bytes": 221143,
+          "sha256": "20751a721c4938e92b1bcf3c6a8d406013266d34432d57f146f07eb8c051c6cb"
+        },
+        "b4-handoff.toml": {
+          "bytes": 169080,
+          "sha256": "836121369d8869d5c3c33733432f60bf5390a070af9b4ae768f8f169d2ae5253"
+        }
+      }
+    },
+    {
+      "case": "unauthorized_registry_upgrade",
+      "expected_exit": 1,
+      "exit": 1,
+      "expected_reason": "registry upgrade without authorization",
+      "stderr": "REJECT: registry upgrade without authorization",
+      "stdout": "",
+      "matched": true,
+      "before": {
+        "evidence.json": {
+          "bytes": 220643,
+          "sha256": "5036f2fb2595b93576a4c584a118faa86e008315d46703b89e1b0aa1c7af0475"
+        },
+        "closeout.json": {
+          "bytes": 233736,
+          "sha256": "ee811357ba2a73f8a757fecd5be3431c53c0579e19e15d282b6a07059c8f6d2d"
+        },
+        "b4-handoff.json": {
+          "bytes": 221143,
+          "sha256": "20751a721c4938e92b1bcf3c6a8d406013266d34432d57f146f07eb8c051c6cb"
+        },
+        "b4-handoff.toml": {
+          "bytes": 169080,
+          "sha256": "836121369d8869d5c3c33733432f60bf5390a070af9b4ae768f8f169d2ae5253"
+        }
+      },
+      "after": {
+        "evidence.json": {
+          "bytes": 220643,
+          "sha256": "5036f2fb2595b93576a4c584a118faa86e008315d46703b89e1b0aa1c7af0475"
+        },
+        "closeout.json": {
+          "bytes": 233736,
+          "sha256": "ee811357ba2a73f8a757fecd5be3431c53c0579e19e15d282b6a07059c8f6d2d"
+        },
+        "b4-handoff.json": {
+          "bytes": 221143,
+          "sha256": "20751a721c4938e92b1bcf3c6a8d406013266d34432d57f146f07eb8c051c6cb"
+        },
+        "b4-handoff.toml": {
+          "bytes": 169080,
+          "sha256": "836121369d8869d5c3c33733432f60bf5390a070af9b4ae768f8f169d2ae5253"
+        }
+      }
+    },
+    {
+      "case": "registry_upgrade_evidence_missing",
+      "expected_exit": 1,
+      "exit": 1,
+      "expected_reason": "registry upgrade without complete evidence",
+      "stderr": "REJECT: registry upgrade without complete evidence",
+      "stdout": "",
+      "matched": true,
+      "before": {
+        "evidence.json": {
+          "bytes": 220643,
+          "sha256": "5036f2fb2595b93576a4c584a118faa86e008315d46703b89e1b0aa1c7af0475"
+        },
+        "closeout.json": {
+          "bytes": 233779,
+          "sha256": "dd7b341c08155a62279dbd63b502afc740c2887b5d89603600a512497d595fe4"
+        },
+        "b4-handoff.json": {
+          "bytes": 221143,
+          "sha256": "20751a721c4938e92b1bcf3c6a8d406013266d34432d57f146f07eb8c051c6cb"
+        },
+        "b4-handoff.toml": {
+          "bytes": 169080,
+          "sha256": "836121369d8869d5c3c33733432f60bf5390a070af9b4ae768f8f169d2ae5253"
+        }
+      },
+      "after": {
+        "evidence.json": {
+          "bytes": 220643,
+          "sha256": "5036f2fb2595b93576a4c584a118faa86e008315d46703b89e1b0aa1c7af0475"
+        },
+        "closeout.json": {
+          "bytes": 233779,
+          "sha256": "dd7b341c08155a62279dbd63b502afc740c2887b5d89603600a512497d595fe4"
+        },
+        "b4-handoff.json": {
+          "bytes": 221143,
+          "sha256": "20751a721c4938e92b1bcf3c6a8d406013266d34432d57f146f07eb8c051c6cb"
+        },
+        "b4-handoff.toml": {
+          "bytes": 169080,
+          "sha256": "836121369d8869d5c3c33733432f60bf5390a070af9b4ae768f8f169d2ae5253"
+        }
+      }
+    },
+    {
+      "case": "handoff_field_missing",
+      "expected_exit": 1,
+      "exit": 1,
+      "expected_reason": "B4 handoff field missing",
+      "stderr": "REJECT: B4 handoff field missing",
+      "stdout": "",
+      "matched": true,
+      "before": {
+        "evidence.json": {
+          "bytes": 220643,
+          "sha256": "5036f2fb2595b93576a4c584a118faa86e008315d46703b89e1b0aa1c7af0475"
+        },
+        "closeout.json": {
+          "bytes": 233735,
+          "sha256": "18b9e16df3b916f51ee0099727315d8a5b6a5a7bdf51d56babb320dd8c40b40f"
+        },
+        "b4-handoff.json": {
+          "bytes": 221111,
+          "sha256": "ebc55ef178161c5cd192ab448f954a4199d51f5ce933770156108d8c3c79991b"
+        },
+        "b4-handoff.toml": {
+          "bytes": 169060,
+          "sha256": "006e980523b406e8c3185872f215747ad1a56f7d6f0a2a841b84783a6bdb3976"
+        }
+      },
+      "after": {
+        "evidence.json": {
+          "bytes": 220643,
+          "sha256": "5036f2fb2595b93576a4c584a118faa86e008315d46703b89e1b0aa1c7af0475"
+        },
+        "closeout.json": {
+          "bytes": 233735,
+          "sha256": "18b9e16df3b916f51ee0099727315d8a5b6a5a7bdf51d56babb320dd8c40b40f"
+        },
+        "b4-handoff.json": {
+          "bytes": 221111,
+          "sha256": "ebc55ef178161c5cd192ab448f954a4199d51f5ce933770156108d8c3c79991b"
+        },
+        "b4-handoff.toml": {
+          "bytes": 169060,
+          "sha256": "006e980523b406e8c3185872f215747ad1a56f7d6f0a2a841b84783a6bdb3976"
+        }
+      }
+    },
+    {
+      "case": "evidence_digest_mismatch",
+      "expected_exit": 1,
+      "exit": 1,
+      "expected_reason": "evidence digest mismatch",
+      "stderr": "REJECT: evidence digest mismatch",
+      "stdout": "",
+      "matched": true,
+      "before": {
+        "evidence.json": {
+          "bytes": 220643,
+          "sha256": "acf509177bff69e33e1b39701024d57c87c12e18964803ae301c8857d0ae6b33"
+        },
+        "closeout.json": {
+          "bytes": 233735,
+          "sha256": "18b9e16df3b916f51ee0099727315d8a5b6a5a7bdf51d56babb320dd8c40b40f"
+        },
+        "b4-handoff.json": {
+          "bytes": 221143,
+          "sha256": "20751a721c4938e92b1bcf3c6a8d406013266d34432d57f146f07eb8c051c6cb"
+        },
+        "b4-handoff.toml": {
+          "bytes": 169080,
+          "sha256": "836121369d8869d5c3c33733432f60bf5390a070af9b4ae768f8f169d2ae5253"
+        }
+      },
+      "after": {
+        "evidence.json": {
+          "bytes": 220643,
+          "sha256": "acf509177bff69e33e1b39701024d57c87c12e18964803ae301c8857d0ae6b33"
+        },
+        "closeout.json": {
+          "bytes": 233735,
+          "sha256": "18b9e16df3b916f51ee0099727315d8a5b6a5a7bdf51d56babb320dd8c40b40f"
+        },
+        "b4-handoff.json": {
+          "bytes": 221143,
+          "sha256": "20751a721c4938e92b1bcf3c6a8d406013266d34432d57f146f07eb8c051c6cb"
+        },
+        "b4-handoff.toml": {
+          "bytes": 169080,
+          "sha256": "836121369d8869d5c3c33733432f60bf5390a070af9b4ae768f8f169d2ae5253"
+        }
+      }
+    },
+    {
+      "case": "ci_attempt_missing",
+      "expected_exit": 1,
+      "exit": 1,
+      "expected_reason": "CI attempt identity missing",
+      "stderr": "REJECT: CI attempt identity missing",
+      "stdout": "",
+      "matched": true,
+      "before": {
+        "evidence.json": {
+          "bytes": 220643,
+          "sha256": "5036f2fb2595b93576a4c584a118faa86e008315d46703b89e1b0aa1c7af0475"
+        },
+        "closeout.json": {
+          "bytes": 233711,
+          "sha256": "5bc73a0e5b59c85a1dd36348f1af9f8f0b8dc8c954232f6cb7ba401da7b84894"
+        },
+        "b4-handoff.json": {
+          "bytes": 221143,
+          "sha256": "20751a721c4938e92b1bcf3c6a8d406013266d34432d57f146f07eb8c051c6cb"
+        },
+        "b4-handoff.toml": {
+          "bytes": 169080,
+          "sha256": "836121369d8869d5c3c33733432f60bf5390a070af9b4ae768f8f169d2ae5253"
+        }
+      },
+      "after": {
+        "evidence.json": {
+          "bytes": 220643,
+          "sha256": "5036f2fb2595b93576a4c584a118faa86e008315d46703b89e1b0aa1c7af0475"
+        },
+        "closeout.json": {
+          "bytes": 233711,
+          "sha256": "5bc73a0e5b59c85a1dd36348f1af9f8f0b8dc8c954232f6cb7ba401da7b84894"
+        },
+        "b4-handoff.json": {
+          "bytes": 221143,
+          "sha256": "20751a721c4938e92b1bcf3c6a8d406013266d34432d57f146f07eb8c051c6cb"
+        },
+        "b4-handoff.toml": {
+          "bytes": 169080,
+          "sha256": "836121369d8869d5c3c33733432f60bf5390a070af9b4ae768f8f169d2ae5253"
+        }
+      }
+    },
+    {
+      "case": "first_failure_overwritten",
+      "expected_exit": 1,
+      "exit": 1,
+      "expected_reason": "historical first failure overwritten",
+      "stderr": "REJECT: historical first failure overwritten",
+      "stdout": "",
+      "matched": true,
+      "before": {
+        "evidence.json": {
+          "bytes": 220670,
+          "sha256": "bc4cb7eb2b521573b35450555f797b42b259639a1f422c2aac62137063688d32"
+        },
+        "closeout.json": {
+          "bytes": 233762,
+          "sha256": "0ba41ac954b86556c0c1896d4e7170333636b05d0e60ccff58e0197bd1d8fde6"
+        },
+        "b4-handoff.json": {
+          "bytes": 221143,
+          "sha256": "20751a721c4938e92b1bcf3c6a8d406013266d34432d57f146f07eb8c051c6cb"
+        },
+        "b4-handoff.toml": {
+          "bytes": 169080,
+          "sha256": "836121369d8869d5c3c33733432f60bf5390a070af9b4ae768f8f169d2ae5253"
+        }
+      },
+      "after": {
+        "evidence.json": {
+          "bytes": 220670,
+          "sha256": "bc4cb7eb2b521573b35450555f797b42b259639a1f422c2aac62137063688d32"
+        },
+        "closeout.json": {
+          "bytes": 233762,
+          "sha256": "0ba41ac954b86556c0c1896d4e7170333636b05d0e60ccff58e0197bd1d8fde6"
+        },
+        "b4-handoff.json": {
+          "bytes": 221143,
+          "sha256": "20751a721c4938e92b1bcf3c6a8d406013266d34432d57f146f07eb8c051c6cb"
+        },
+        "b4-handoff.toml": {
+          "bytes": 169080,
+          "sha256": "836121369d8869d5c3c33733432f60bf5390a070af9b4ae768f8f169d2ae5253"
+        }
+      }
+    },
+    {
+      "case": "missing_optimization",
+      "expected_exit": 1,
+      "exit": 1,
+      "expected_reason": "missing backend or optimization",
+      "stderr": "REJECT: missing backend or optimization time/tutorial",
+      "stdout": "",
+      "matched": true,
+      "before": {
+        "evidence.json": {
+          "bytes": 220643,
+          "sha256": "5036f2fb2595b93576a4c584a118faa86e008315d46703b89e1b0aa1c7af0475"
+        },
+        "closeout.json": {
+          "bytes": 232786,
+          "sha256": "f6114acd009fa97f9aa078ff27fe7e484744d3f457999dd720a4a9f6193778f7"
+        },
+        "b4-handoff.json": {
+          "bytes": 221143,
+          "sha256": "20751a721c4938e92b1bcf3c6a8d406013266d34432d57f146f07eb8c051c6cb"
+        },
+        "b4-handoff.toml": {
+          "bytes": 169080,
+          "sha256": "836121369d8869d5c3c33733432f60bf5390a070af9b4ae768f8f169d2ae5253"
+        }
+      },
+      "after": {
+        "evidence.json": {
+          "bytes": 220643,
+          "sha256": "5036f2fb2595b93576a4c584a118faa86e008315d46703b89e1b0aa1c7af0475"
+        },
+        "closeout.json": {
+          "bytes": 232786,
+          "sha256": "f6114acd009fa97f9aa078ff27fe7e484744d3f457999dd720a4a9f6193778f7"
+        },
+        "b4-handoff.json": {
+          "bytes": 221143,
+          "sha256": "20751a721c4938e92b1bcf3c6a8d406013266d34432d57f146f07eb8c051c6cb"
+        },
+        "b4-handoff.toml": {
+          "bytes": 169080,
+          "sha256": "836121369d8869d5c3c33733432f60bf5390a070af9b4ae768f8f169d2ae5253"
+        }
+      }
+    },
+    {
+      "case": "coff_map_mismatch",
+      "expected_exit": 1,
+      "exit": 1,
+      "expected_reason": "COFF map digest mismatch",
+      "stderr": "REJECT: COFF map digest mismatch",
+      "stdout": "",
+      "matched": true,
+      "before": {
+        "evidence.json": {
+          "bytes": 220643,
+          "sha256": "5036f2fb2595b93576a4c584a118faa86e008315d46703b89e1b0aa1c7af0475"
+        },
+        "closeout.json": {
+          "bytes": 233735,
+          "sha256": "da79bb75882edf6381f1578066a2757f8fb04f61d9bf03fb4a177e25a0727a6e"
+        },
+        "b4-handoff.json": {
+          "bytes": 221143,
+          "sha256": "20751a721c4938e92b1bcf3c6a8d406013266d34432d57f146f07eb8c051c6cb"
+        },
+        "b4-handoff.toml": {
+          "bytes": 169080,
+          "sha256": "836121369d8869d5c3c33733432f60bf5390a070af9b4ae768f8f169d2ae5253"
+        }
+      },
+      "after": {
+        "evidence.json": {
+          "bytes": 220643,
+          "sha256": "5036f2fb2595b93576a4c584a118faa86e008315d46703b89e1b0aa1c7af0475"
+        },
+        "closeout.json": {
+          "bytes": 233735,
+          "sha256": "da79bb75882edf6381f1578066a2757f8fb04f61d9bf03fb4a177e25a0727a6e"
+        },
+        "b4-handoff.json": {
+          "bytes": 221143,
+          "sha256": "20751a721c4938e92b1bcf3c6a8d406013266d34432d57f146f07eb8c051c6cb"
+        },
+        "b4-handoff.toml": {
+          "bytes": 169080,
+          "sha256": "836121369d8869d5c3c33733432f60bf5390a070af9b4ae768f8f169d2ae5253"
+        }
+      }
+    },
+    {
+      "case": "frozen_golden_mismatch",
+      "expected_exit": 1,
+      "exit": 1,
+      "expected_reason": "frozen tutorial golden mismatch",
+      "stderr": "REJECT: frozen tutorial golden mismatch",
+      "stdout": "",
+      "matched": true,
+      "before": {
+        "evidence.json": {
+          "bytes": 220643,
+          "sha256": "67273cedd497287e93c67ae48de14d4983d58e661fc5ba248c7122bf0538f68b"
+        },
+        "closeout.json": {
+          "bytes": 233735,
+          "sha256": "18b9e16df3b916f51ee0099727315d8a5b6a5a7bdf51d56babb320dd8c40b40f"
+        },
+        "b4-handoff.json": {
+          "bytes": 221143,
+          "sha256": "20751a721c4938e92b1bcf3c6a8d406013266d34432d57f146f07eb8c051c6cb"
+        },
+        "b4-handoff.toml": {
+          "bytes": 169080,
+          "sha256": "836121369d8869d5c3c33733432f60bf5390a070af9b4ae768f8f169d2ae5253"
+        }
+      },
+      "after": {
+        "evidence.json": {
+          "bytes": 220643,
+          "sha256": "67273cedd497287e93c67ae48de14d4983d58e661fc5ba248c7122bf0538f68b"
+        },
+        "closeout.json": {
+          "bytes": 233735,
+          "sha256": "18b9e16df3b916f51ee0099727315d8a5b6a5a7bdf51d56babb320dd8c40b40f"
+        },
+        "b4-handoff.json": {
+          "bytes": 221143,
+          "sha256": "20751a721c4938e92b1bcf3c6a8d406013266d34432d57f146f07eb8c051c6cb"
+        },
+        "b4-handoff.toml": {
+          "bytes": 169080,
+          "sha256": "836121369d8869d5c3c33733432f60bf5390a070af9b4ae768f8f169d2ae5253"
+        }
+      }
+    },
+    {
+      "case": "b1_guard_missing",
+      "expected_exit": 1,
+      "exit": 1,
+      "expected_reason": "B1 guard count or identity mismatch",
+      "stderr": "REJECT: B1 guard count or identity mismatch",
+      "stdout": "",
+      "matched": true,
+      "before": {
+        "evidence.json": {
+          "bytes": 220643,
+          "sha256": "2c3a4eaf0e98a4d1bdc778bd94bfd5c6ccfad6cbf409c87d894eadeb5a26eb60"
+        },
+        "closeout.json": {
+          "bytes": 233735,
+          "sha256": "c8667b493230e65955116f3fb6854e5000ad42f538d4814504affd1ef89eb102"
+        },
+        "b4-handoff.json": {
+          "bytes": 221143,
+          "sha256": "20751a721c4938e92b1bcf3c6a8d406013266d34432d57f146f07eb8c051c6cb"
+        },
+        "b4-handoff.toml": {
+          "bytes": 169080,
+          "sha256": "836121369d8869d5c3c33733432f60bf5390a070af9b4ae768f8f169d2ae5253"
+        }
+      },
+      "after": {
+        "evidence.json": {
+          "bytes": 220643,
+          "sha256": "2c3a4eaf0e98a4d1bdc778bd94bfd5c6ccfad6cbf409c87d894eadeb5a26eb60"
+        },
+        "closeout.json": {
+          "bytes": 233735,
+          "sha256": "c8667b493230e65955116f3fb6854e5000ad42f538d4814504affd1ef89eb102"
+        },
+        "b4-handoff.json": {
+          "bytes": 221143,
+          "sha256": "20751a721c4938e92b1bcf3c6a8d406013266d34432d57f146f07eb8c051c6cb"
+        },
+        "b4-handoff.toml": {
+          "bytes": 169080,
+          "sha256": "836121369d8869d5c3c33733432f60bf5390a070af9b4ae768f8f169d2ae5253"
+        }
+      }
+    },
+    {
+      "case": "macos_resource_claimed_without_ci",
+      "expected_exit": 1,
+      "exit": 1,
+      "expected_reason": "macOS resource CI evidence mismatch",
+      "stderr": "REJECT: macOS resource CI evidence mismatch",
+      "stdout": "",
+      "matched": true,
+      "before": {
+        "evidence.json": {
+          "bytes": 220643,
+          "sha256": "5036f2fb2595b93576a4c584a118faa86e008315d46703b89e1b0aa1c7af0475"
+        },
+        "closeout.json": {
+          "bytes": 233705,
+          "sha256": "4a2aadea219869a53c1a4bd603c912f6fc3621690517b1a4331063d06c6c5fcc"
+        },
+        "b4-handoff.json": {
+          "bytes": 221143,
+          "sha256": "20751a721c4938e92b1bcf3c6a8d406013266d34432d57f146f07eb8c051c6cb"
+        },
+        "b4-handoff.toml": {
+          "bytes": 169080,
+          "sha256": "836121369d8869d5c3c33733432f60bf5390a070af9b4ae768f8f169d2ae5253"
+        }
+      },
+      "after": {
+        "evidence.json": {
+          "bytes": 220643,
+          "sha256": "5036f2fb2595b93576a4c584a118faa86e008315d46703b89e1b0aa1c7af0475"
+        },
+        "closeout.json": {
+          "bytes": 233705,
+          "sha256": "4a2aadea219869a53c1a4bd603c912f6fc3621690517b1a4331063d06c6c5fcc"
+        },
+        "b4-handoff.json": {
+          "bytes": 221143,
+          "sha256": "20751a721c4938e92b1bcf3c6a8d406013266d34432d57f146f07eb8c051c6cb"
+        },
+        "b4-handoff.toml": {
+          "bytes": 169080,
+          "sha256": "836121369d8869d5c3c33733432f60bf5390a070af9b4ae768f8f169d2ae5253"
+        }
+      }
+    },
+    {
+      "case": "macos_resource_case_missing",
+      "expected_exit": 1,
+      "exit": 1,
+      "expected_reason": "macOS resource CI evidence mismatch",
+      "stderr": "REJECT: macOS resource CI evidence mismatch",
+      "stdout": "",
+      "matched": true,
+      "before": {
+        "evidence.json": {
+          "bytes": 220643,
+          "sha256": "e63f8ef0b75fa95c1e8ec0648b7bdc4e602ec3b2d12b84a35d89eed40755b003"
+        },
+        "closeout.json": {
+          "bytes": 233735,
+          "sha256": "12b2a821159cdac4a38b64d22e9a37c9b9dc030b1f8829bcef049a11167433f1"
+        },
+        "b4-handoff.json": {
+          "bytes": 221143,
+          "sha256": "20751a721c4938e92b1bcf3c6a8d406013266d34432d57f146f07eb8c051c6cb"
+        },
+        "b4-handoff.toml": {
+          "bytes": 169080,
+          "sha256": "836121369d8869d5c3c33733432f60bf5390a070af9b4ae768f8f169d2ae5253"
+        }
+      },
+      "after": {
+        "evidence.json": {
+          "bytes": 220643,
+          "sha256": "e63f8ef0b75fa95c1e8ec0648b7bdc4e602ec3b2d12b84a35d89eed40755b003"
+        },
+        "closeout.json": {
+          "bytes": 233735,
+          "sha256": "12b2a821159cdac4a38b64d22e9a37c9b9dc030b1f8829bcef049a11167433f1"
+        },
+        "b4-handoff.json": {
+          "bytes": 221143,
+          "sha256": "20751a721c4938e92b1bcf3c6a8d406013266d34432d57f146f07eb8c051c6cb"
+        },
+        "b4-handoff.toml": {
+          "bytes": 169080,
+          "sha256": "836121369d8869d5c3c33733432f60bf5390a070af9b4ae768f8f169d2ae5253"
+        }
+      }
+    },
+    {
+      "case": "local_carrier_claimed_as_ci",
+      "expected_exit": 1,
+      "exit": 1,
+      "expected_reason": "Windows carrier CI link evidence mismatch",
+      "stderr": "REJECT: Windows carrier CI link evidence mismatch",
+      "stdout": "",
+      "matched": true,
+      "before": {
+        "evidence.json": {
+          "bytes": 220643,
+          "sha256": "5036f2fb2595b93576a4c584a118faa86e008315d46703b89e1b0aa1c7af0475"
+        },
+        "closeout.json": {
+          "bytes": 231851,
+          "sha256": "0ce3de9608cf0fb2ca60115e109aca057a54b6b91e1774c1e1a80ad3a5ecd161"
+        },
+        "b4-handoff.json": {
+          "bytes": 221143,
+          "sha256": "20751a721c4938e92b1bcf3c6a8d406013266d34432d57f146f07eb8c051c6cb"
+        },
+        "b4-handoff.toml": {
+          "bytes": 169080,
+          "sha256": "836121369d8869d5c3c33733432f60bf5390a070af9b4ae768f8f169d2ae5253"
+        }
+      },
+      "after": {
+        "evidence.json": {
+          "bytes": 220643,
+          "sha256": "5036f2fb2595b93576a4c584a118faa86e008315d46703b89e1b0aa1c7af0475"
+        },
+        "closeout.json": {
+          "bytes": 231851,
+          "sha256": "0ce3de9608cf0fb2ca60115e109aca057a54b6b91e1774c1e1a80ad3a5ecd161"
+        },
+        "b4-handoff.json": {
+          "bytes": 221143,
+          "sha256": "20751a721c4938e92b1bcf3c6a8d406013266d34432d57f146f07eb8c051c6cb"
+        },
+        "b4-handoff.toml": {
+          "bytes": 169080,
+          "sha256": "836121369d8869d5c3c33733432f60bf5390a070af9b4ae768f8f169d2ae5253"
+        }
+      }
+    },
+    {
+      "case": "windows_carrier_command_missing",
+      "expected_exit": 1,
+      "exit": 1,
+      "expected_reason": "Windows carrier CI link evidence mismatch",
+      "stderr": "REJECT: Windows carrier CI link evidence mismatch",
+      "stdout": "",
+      "matched": true,
+      "before": {
+        "evidence.json": {
+          "bytes": 220643,
+          "sha256": "5036f2fb2595b93576a4c584a118faa86e008315d46703b89e1b0aa1c7af0475"
+        },
+        "closeout.json": {
+          "bytes": 233735,
+          "sha256": "39012550a0bf2ea57415a6be8b31784dc10f3a26aa4e235189a570fc30089135"
+        },
+        "b4-handoff.json": {
+          "bytes": 221143,
+          "sha256": "20751a721c4938e92b1bcf3c6a8d406013266d34432d57f146f07eb8c051c6cb"
+        },
+        "b4-handoff.toml": {
+          "bytes": 169080,
+          "sha256": "836121369d8869d5c3c33733432f60bf5390a070af9b4ae768f8f169d2ae5253"
+        }
+      },
+      "after": {
+        "evidence.json": {
+          "bytes": 220643,
+          "sha256": "5036f2fb2595b93576a4c584a118faa86e008315d46703b89e1b0aa1c7af0475"
+        },
+        "closeout.json": {
+          "bytes": 233735,
+          "sha256": "39012550a0bf2ea57415a6be8b31784dc10f3a26aa4e235189a570fc30089135"
+        },
+        "b4-handoff.json": {
+          "bytes": 221143,
+          "sha256": "20751a721c4938e92b1bcf3c6a8d406013266d34432d57f146f07eb8c051c6cb"
+        },
+        "b4-handoff.toml": {
+          "bytes": 169080,
+          "sha256": "836121369d8869d5c3c33733432f60bf5390a070af9b4ae768f8f169d2ae5253"
+        }
+      }
+    },
+    {
+      "case": "registry_candidate_false_pass",
+      "expected_exit": 1,
+      "exit": 1,
+      "expected_reason": "registry candidate UseDocs gate differs",
+      "stderr": "REJECT: registry candidate UseDocs gate differs",
+      "stdout": "",
+      "matched": true,
+      "before": {
+        "evidence.json": {
+          "bytes": 218373,
+          "sha256": "f6f8d0f2cf5b73e448a130e7a696d0076eaaf20f175717ae06cfb9c55919d479"
+        },
+        "closeout.json": {
+          "bytes": 233735,
+          "sha256": "18b9e16df3b916f51ee0099727315d8a5b6a5a7bdf51d56babb320dd8c40b40f"
+        },
+        "b4-handoff.json": {
+          "bytes": 221143,
+          "sha256": "20751a721c4938e92b1bcf3c6a8d406013266d34432d57f146f07eb8c051c6cb"
+        },
+        "b4-handoff.toml": {
+          "bytes": 169080,
+          "sha256": "836121369d8869d5c3c33733432f60bf5390a070af9b4ae768f8f169d2ae5253"
+        }
+      },
+      "after": {
+        "evidence.json": {
+          "bytes": 218373,
+          "sha256": "f6f8d0f2cf5b73e448a130e7a696d0076eaaf20f175717ae06cfb9c55919d479"
+        },
+        "closeout.json": {
+          "bytes": 233735,
+          "sha256": "18b9e16df3b916f51ee0099727315d8a5b6a5a7bdf51d56babb320dd8c40b40f"
+        },
+        "b4-handoff.json": {
+          "bytes": 221143,
+          "sha256": "20751a721c4938e92b1bcf3c6a8d406013266d34432d57f146f07eb8c051c6cb"
+        },
+        "b4-handoff.toml": {
+          "bytes": 169080,
+          "sha256": "836121369d8869d5c3c33733432f60bf5390a070af9b4ae768f8f169d2ae5253"
+        }
+      }
+    },
+    {
+      "case": "current_registry_candidate_mismatch",
+      "expected_exit": 1,
+      "exit": 1,
+      "expected_reason": "registry candidate UseDocs gate differs",
+      "stderr": "REJECT: registry candidate UseDocs gate differs",
+      "stdout": "",
+      "matched": true,
+      "before": {
+        "evidence.json": {
+          "bytes": 220643,
+          "sha256": "057874fcfb003ee4a9308d39e85896fc6e70bbe1efc9ae475a75823b94348447"
+        },
+        "closeout.json": {
+          "bytes": 233735,
+          "sha256": "18b9e16df3b916f51ee0099727315d8a5b6a5a7bdf51d56babb320dd8c40b40f"
+        },
+        "b4-handoff.json": {
+          "bytes": 221143,
+          "sha256": "20751a721c4938e92b1bcf3c6a8d406013266d34432d57f146f07eb8c051c6cb"
+        },
+        "b4-handoff.toml": {
+          "bytes": 169080,
+          "sha256": "836121369d8869d5c3c33733432f60bf5390a070af9b4ae768f8f169d2ae5253"
+        }
+      },
+      "after": {
+        "evidence.json": {
+          "bytes": 220643,
+          "sha256": "057874fcfb003ee4a9308d39e85896fc6e70bbe1efc9ae475a75823b94348447"
+        },
+        "closeout.json": {
+          "bytes": 233735,
+          "sha256": "18b9e16df3b916f51ee0099727315d8a5b6a5a7bdf51d56babb320dd8c40b40f"
+        },
+        "b4-handoff.json": {
+          "bytes": 221143,
+          "sha256": "20751a721c4938e92b1bcf3c6a8d406013266d34432d57f146f07eb8c051c6cb"
+        },
+        "b4-handoff.toml": {
+          "bytes": 169080,
+          "sha256": "836121369d8869d5c3c33733432f60bf5390a070af9b4ae768f8f169d2ae5253"
+        }
+      }
+    }
+  ]
+}

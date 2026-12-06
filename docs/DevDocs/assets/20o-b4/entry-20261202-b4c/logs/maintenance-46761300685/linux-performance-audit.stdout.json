@@ -1,0 +1,91 @@
+{
+  "platform": "Linux",
+  "target": "x86_64-unknown-linux-gnu",
+  "status": "probe_ok",
+  "batches": 9,
+  "identity_sha256": "65c0d92e1f1d179f2fa3d0ca6e14316e53bcf3949898b0e22be641d06007d18c",
+  "source": {
+    "commit": "0f2fcbbe17968d5ccd3f7c4ef0b5912cb91974af",
+    "tree": "5f026784aaed2104b63003916a5cc06c55585583",
+    "sha256": "858e7979572c94adefd648cb7b53d977e1a4f87cc5bff7f39d9ca2aab1c2b2dd"
+  },
+  "runtime": {
+    "native": "efa8d1d52f21ace18ef70b1677e8f1421418151668ee5a50d493d1ebea29368a",
+    "vm": "213c0633ab2649d620451a6314f78a4691af7892e058088c2260690d5900a196"
+  },
+  "ci": {},
+  "metrics": [
+    {
+      "backend": "vm",
+      "records": 256,
+      "seconds": [],
+      "median_seconds": null,
+      "peak_increment_bytes": 11452416,
+      "doubling_ratio": null
+    },
+    {
+      "backend": "vm",
+      "records": 512,
+      "seconds": [],
+      "median_seconds": null,
+      "peak_increment_bytes": 12234752,
+      "doubling_ratio": null
+    },
+    {
+      "backend": "vm",
+      "records": 1024,
+      "seconds": [],
+      "median_seconds": null,
+      "peak_increment_bytes": 14135296,
+      "doubling_ratio": null
+    },
+    {
+      "backend": "native-o0",
+      "records": 256,
+      "seconds": [],
+      "median_seconds": null,
+      "peak_increment_bytes": 1040384,
+      "doubling_ratio": null
+    },
+    {
+      "backend": "native-o0",
+      "records": 512,
+      "seconds": [],
+      "median_seconds": null,
+      "peak_increment_bytes": 1044480,
+      "doubling_ratio": null
+    },
+    {
+      "backend": "native-o0",
+      "records": 1024,
+      "seconds": [],
+      "median_seconds": null,
+      "peak_increment_bytes": 913408,
+      "doubling_ratio": null
+    },
+    {
+      "backend": "native-o3",
+      "records": 256,
+      "seconds": [],
+      "median_seconds": null,
+      "peak_increment_bytes": 1015808,
+      "doubling_ratio": null
+    },
+    {
+      "backend": "native-o3",
+      "records": 512,
+      "seconds": [],
+      "median_seconds": null,
+      "peak_increment_bytes": 921600,
+      "doubling_ratio": null
+    },
+    {
+      "backend": "native-o3",
+      "records": 1024,
+      "seconds": [],
+      "median_seconds": null,
+      "peak_increment_bytes": 1044480,
+      "doubling_ratio": null
+    }
+  ]
+}

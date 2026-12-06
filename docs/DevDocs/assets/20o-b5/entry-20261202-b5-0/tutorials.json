@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "status": "planned",
+  "encoding": "UTF-8",
+  "line_endings": "LF",
+  "stdout_comparison": "byte_for_byte",
+  "stderr_utf8": "",
+  "exit_code": 0,
+  "syntax_validation": "xiao_syntax::parse on both import forms",
+  "semantic_validation": "independent Python reference vectors; product VM and native pending",
+  "examples": [
+    {
+      "module": "stdlib.decimal",
+      "tutorial": "tutorials/decimal.md",
+      "source": "candidates/tests/fixtures/docs/decimal/tutorial.xiao",
+      "stdout": "candidates/tests/fixtures/docs/decimal/tutorial.stdout",
+      "install_source": "tests/fixtures/docs/decimal/tutorial.xiao",
+      "install_stdout": "tests/fixtures/docs/decimal/tutorial.stdout",
+      "imports": {
+        "std": [
+          "std.decimal"
+        ],
+        "stdlib": [
+          "stdlib.decimal"
+        ]
+      },
+      "vm_exact": "b5d_decimal_tutorial_vm",
+      "native_exact": "b5d_decimal_tutorial_native",
+      "native_profiles": [
+        "O0",
+        "O3"
+      ]
+    },
+    {
+      "module": "stdlib.fractions",
+      "tutorial": "tutorials/fractions.md",
+      "source": "candidates/tests/fixtures/docs/fractions/tutorial.xiao",
+      "stdout": "candidates/tests/fixtures/docs/fractions/tutorial.stdout",
+      "install_source": "tests/fixtures/docs/fractions/tutorial.xiao",
+      "install_stdout": "tests/fixtures/docs/fractions/tutorial.stdout",
+      "imports": {
+        "std": [
+          "std.fractions",
+          "std.decimal"
+        ],
+        "stdlib": [
+          "stdlib.fractions",
+          "stdlib.decimal"
+        ]
+      },
+      "vm_exact": "b5d_fractions_tutorial_vm",
+      "native_exact": "b5d_fractions_tutorial_native",
+      "native_profiles": [
+        "O0",
+        "O3"
+      ]
+    },
+    {
+      "module": "stdlib.statistics",
+      "tutorial": "tutorials/statistics.md",
+      "source": "candidates/tests/fixtures/docs/statistics/tutorial.xiao",
+      "stdout": "candidates/tests/fixtures/docs/statistics/tutorial.stdout",
+      "install_source": "tests/fixtures/docs/statistics/tutorial.xiao",
+      "install_stdout": "tests/fixtures/docs/statistics/tutorial.stdout",
+      "imports": {
+        "std": [
+          "std.statistics"
+        ],
+        "stdlib": [
+          "stdlib.statistics"
+        ]
+      },
+      "vm_exact": "b5d_statistics_tutorial_vm",
+      "native_exact": "b5d_statistics_tutorial_native",
+      "native_profiles": [
+        "O0",
+        "O3"
+      ]
+    },
+    {
+      "module": "stdlib.random",
+      "tutorial": "tutorials/random.md",
+      "source": "candidates/tests/fixtures/docs/random/tutorial.xiao",
+      "stdout": "candidates/tests/fixtures/docs/random/tutorial.stdout",
+      "install_source": "tests/fixtures/docs/random/tutorial.xiao",
+      "install_stdout": "tests/fixtures/docs/random/tutorial.stdout",
+      "imports": {
+        "std": [
+          "std.random"
+        ],
+        "stdlib": [
+          "stdlib.random"
+        ]
+      },
+      "vm_exact": "b5d_random_tutorial_vm",
+      "native_exact": "b5d_random_tutorial_native",
+      "native_profiles": [
+        "O0",
+        "O3"
+      ]
+    }
+  ]
+}

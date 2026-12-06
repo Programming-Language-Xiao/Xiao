@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "stage": "B7-7B",
+  "recorded_on": "2026-12-05",
+  "status": "restricted",
+  "b7_passed": false,
+  "b7_internal_closeout_ready": false,
+  "b8_started": false,
+  "b8_product_implementation_authorized": false,
+  "source": {
+    "head": "e28381f239351651eaada77a7f11a5544c5de383",
+    "tree": "80296eefc3916360b7aa1b05611f32fcaeab3e0d",
+    "independently_reviewed_commit": "8ca9d1959d89d111e6a3ca9767483a819bf65fa9",
+    "maintenance_run": 47399277374,
+    "maintenance_final_attempt": 2,
+    "workspace_gates_run": 47399277248,
+    "workspace_gates_attempt": 1,
+    "runtime_abi": "1.24",
+    "generator": 32,
+    "archive_index": "1.1",
+    "evidence": "evidence.json"
+  },
+  "network": {
+    "bit": 3,
+    "mask": "0x008",
+    "contract": "../../../20d-capability-context.md",
+    "check_before": ["DNS", "bind", "connect", "accept", "宿主流读写"],
+    "acceptance": ["缺位时零网络副作用", "归档和受控原生要求位与可达调用一致", "TLS 能力与 network 独立"]
+  },
+  "socket_and_http": {
+    "owner_stage": "B8",
+    "scope_to_freeze": ["DNS", "TCP socket", "HTTP/1.1 客户端和服务端", "唯一消息 framing", "重定向与跨源凭据", "有界连接池"],
+    "openssl_and_mozilla_evidence": "../entry-20261204-b7-7a/README.md#tls-正例",
+    "tutorial_fixture": "隔离本地服务和测试证书"
+  },
+  "tls_transport": {
+    "role": "TLS 1.3 客户端",
+    "tls_capabilities": "0x102",
+    "hostname": "ASCII DNS 名与 SNI，WebPKI 校验 DNS SAN",
+    "excluded": ["TLS 服务端", "TLS 1.2", "mTLS", "证书固定", "完整 IDNA", "通用跨平台互操作"],
+    "incoming": "密文按序、按 16,384 字节上限交给 feed，整片被接纳后不得重放",
+    "outgoing": "顺序发送 take_output 交付的字节，短写只继续未发送后缀",
+    "application_data": "认证后 read，write 按整片接纳和既有背压规则",
+    "close": "finish 后送完待发通知，经 eof 核对对端 close_notify 与记录完整性"
+  },
+  "timeouts_and_drain": {
+    "transport_wait": "上限取根期限、阶段预算与 TLS remaining_ms 的最短值，重定向或重试沿用单调总预算",
+    "cancellation": "取消传入 host 等待与 Runtime 检查点，清退未交付数据和预约",
+    "drain": "停止接纳、取消未开始请求、限时排空活动请求和通知，届时关闭 socket、destroy 并归还额度"
+  },
+  "trust_roots": {
+    "crate": "webpki-roots",
+    "version": "1.0.12",
+    "mozilla_anchor_source_sha256": "450571c348b121e61b516aaaaf3f3754354faabaf67f24b6bb3f18ca007b360b",
+    "refresh": ["显式刷新依赖锁", "审阅新增、删除的根及约束", "复验已知正负例并绑定候选工件", "独立签收"],
+    "excluded": ["宿主和任意 PEM 根", "在线根更新", "实时撤销"]
+  },
+  "limits": {
+    "tls_fragment_bytes_max": 16384,
+    "tls_handshake_bytes_max_per_direction": 262144,
+    "tls_wire_bytes_max_per_direction": 16777216,
+    "tls_queue_bytes_max_per_direction": 131072,
+    "tls_session_peak_bytes_acceptance": 2097152,
+    "b7_process_protected_bytes_max": 134217728,
+    "b8_0_to_freeze": ["头部字节数", "正文", "连接和每主机连接池", "队列与并发", "速率", "重定向", "keep-alive 与各阶段时限"]
+  },
+  "review_triggers": [
+    "TLS 角色、协议、校验、主机名策略、根或依赖变化",
+    "network 能力、DNS/地址策略、传输取消、绝对期限、drain 或队列变化",
+    "HTTP framing、重定向凭据边界或资源政策变化",
+    "ureq 或日志策略变化、引入 logger、相关上游安全公告触发 SEC-001 复验"
+  ],
+  "pending_b7": [
+    "冻结性能缺档以及三平台根取消与期限竞争的完整证据",
+    "字节边界、nonce 状态机、TLS 记录及证书的有界模糊",
+    "Linux fork、熵等待独立计量及中断后零发布",
+    "128 MiB 多请求总预算、TLS 最坏证书链与队列压力、RFC 8448 固定回放",
+    "发布候选生成物复核、最终独立审阅身份绑定和具名发布签收"
+  ],
+  "plan": "../../../20o-b8-http-plan.md"
+}

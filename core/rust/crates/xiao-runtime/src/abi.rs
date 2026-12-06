@@ -43,20 +43,43 @@ use crate::value::{
     EXTERNAL_RESOURCE_RUNTIME_TAG, ExternalResourceHandle, RuntimeValue, StringHandle,
 };
 
+#[path = "abi_args.rs"]
+mod abi_args;
+/// B3的15个cmath借读输入与拥有输出适配。
+#[path = "abi_cmath.rs"]
+mod abi_cmath;
 #[path = "abi_concurrency.rs"]
 mod abi_concurrency;
+#[path = "abi_crypto.rs"]
+mod abi_crypto;
+#[path = "abi_data.rs"]
+/// JSON/TOML 值槽、运行控制与诊断。
+mod abi_data;
 #[path = "abi_diagnostics.rs"]
 mod abi_diagnostics;
 #[path = "abi_dynamic.rs"]
 mod abi_dynamic;
+#[path = "abi_env.rs"]
+mod abi_env;
+#[path = "abi_fs.rs"]
+mod abi_fs;
 #[path = "abi_io.rs"]
 mod abi_io;
+/// B2 四参除法只读输入与拥有输出边界。
+#[path = "abi_lfloat_divide.rs"]
+mod abi_lfloat_divide;
+#[path = "abi_log.rs"]
+mod abi_log;
 #[path = "abi_numeric.rs"]
 mod abi_numeric;
 #[path = "abi_resource.rs"]
 mod abi_resource;
 #[path = "abi_tables.rs"]
 mod abi_tables;
+#[path = "abi_time.rs"]
+mod abi_time;
+#[path = "abi_value_validation.rs"]
+mod abi_value_validation;
 #[path = "abi_version.rs"]
 mod abi_version;
 #[allow(unused_imports)]
@@ -229,6 +252,9 @@ struct AbiStrong {
     kind: u32,
     _reserved: u32,
     inners: RefCell<Vec<StrongHandle>>,
+    owner: (std::thread::ThreadId, Option<u64>),
+    thread_local_data: bool,
+    crypto_process: Option<u32>,
 }
 
 /// ABI 弱句柄的内部盒子；它不拥有目标载荷。
@@ -317,12 +343,16 @@ fn error_kind_code(kind: XiaoErrorKind) -> u32 {
 
 /// 将当前线程状态的失败码映射到稳定宿主退出码。
 fn pending_exit_code() -> i32 {
-    match pending_class() {
-        XiaoErrorClass::None => 0,
-        XiaoErrorClass::Recoverable => 3,
-        XiaoErrorClass::Fatal => 4,
-        _ => 4,
-    }
+    use xiao_runtime_abi::native_control::{INTERRUPTED_EXIT, Interruption};
+
+    PENDING_ERROR.with_borrow(|pending| match pending {
+        None => 0,
+        Some(PendingError::Recoverable(_)) => 3,
+        Some(PendingError::Fatal(error)) if Interruption::has_code(error.code()) => {
+            INTERRUPTED_EXIT
+        }
+        Some(PendingError::Fatal(_)) => 4,
+    })
 }
 
 /// 把 Runtime 错误映射到 ABI 稳定状态码。
@@ -368,13 +398,42 @@ unsafe fn mut_bytes<'a>(view: XiaoAbiMutBytes) -> Result<&'a mut [u8], i32> {
 
 /// 把一个 Runtime 强句柄装进 ABI 盒子。
 fn box_strong(inner: StrongHandle) -> XiaoHandle {
-    Box::into_raw(Box::new(AbiStrong {
+    Box::into_raw(Box::new(abi_strong(inner.type_tag(), vec![inner]))).cast::<XiaoOpaqueHandle>()
+}
+
+/// 构造 ABI 盒子并为线程局部载荷记录归属。
+fn abi_strong(tag: RuntimeTypeTag, inners: Vec<StrongHandle>) -> AbiStrong {
+    AbiStrong {
         magic: ABI_HANDLE_MAGIC,
         kind: ABI_KIND_STRONG,
         _reserved: 0,
-        inners: RefCell::new(vec![inner]),
-    }))
-    .cast::<XiaoOpaqueHandle>()
+        owner: abi_owner(),
+        crypto_process: matches!(
+            tag,
+            RuntimeTypeTag::Secret | RuntimeTypeTag::AeadKey | RuntimeTypeTag::TlsSession
+        )
+        .then(std::process::id),
+        thread_local_data: matches!(
+            tag,
+            RuntimeTypeTag::JsonValue
+                | RuntimeTypeTag::Decimal
+                | RuntimeTypeTag::Fraction
+                | RuntimeTypeTag::RandomState
+                | RuntimeTypeTag::RegexProgram
+                | RuntimeTypeTag::Secret
+                | RuntimeTypeTag::AeadKey
+                | RuntimeTypeTag::TlsSession
+        ),
+        inners: RefCell::new(inners),
+    }
+}
+
+/// 记录拥有普通句柄的线程及其 Runtime 上下文。
+fn abi_owner() -> (std::thread::ThreadId, Option<u64>) {
+    (
+        std::thread::current().id(),
+        crate::scheduler::current_runtime_context(),
+    )
 }
 
 /// 把一个 Runtime 弱句柄装进 ABI 盒子。
@@ -403,12 +462,33 @@ fn box_error(inner: RuntimeError) -> XiaoHandle {
 ///
 /// 魔数只能拦截仍可读取的明显类型错误；释放后的悬空裸指针不属于 ABI 合法输入。
 unsafe fn strong_ref<'a>(handle: XiaoHandle) -> Result<&'a AbiStrong, i32> {
+    unsafe { strong_ref_checked(handle, false) }
+}
+
+/// 在借用任何非原子载荷前核对线程局部数据或 B6 值槽的句柄归属。
+unsafe fn strong_ref_checked<'a>(
+    handle: XiaoHandle,
+    require_owner: bool,
+) -> Result<&'a AbiStrong, i32> {
     if handle.is_null() {
         return Err(XiaoAbiStatus::Null.code());
     }
-    let strong = unsafe { &*handle.cast::<AbiStrong>() };
-    if strong.magic != ABI_HANDLE_MAGIC || strong.kind != ABI_KIND_STRONG {
+    let raw = handle.cast::<AbiStrong>();
+    // 三类 ABI 盒子有相同前缀，先验证它，再借用完整的强句柄布局。
+    if unsafe { std::ptr::addr_of!((*raw).magic).read() } != ABI_HANDLE_MAGIC
+        || unsafe { std::ptr::addr_of!((*raw).kind).read() } != ABI_KIND_STRONG
+    {
         return Err(XiaoAbiStatus::InvalidHandle.code());
+    }
+    let strong = unsafe { &*raw };
+    if strong
+        .crypto_process
+        .is_some_and(|pid| pid != std::process::id())
+    {
+        return Err(status_from_error(&RuntimeError::resource_closed()));
+    }
+    if (require_owner || strong.thread_local_data) && strong.owner != abi_owner() {
+        return Err(status_from_error(&RuntimeError::cross_thread()));
     }
     Ok(strong)
 }
@@ -564,11 +644,13 @@ unsafe fn value_to_runtime(value: &XiaoValue) -> Result<RuntimeValue, i32> {
         XiaoValueTag::Lint | XiaoValueTag::Lfloat | XiaoValueTag::Str => {
             let handle = unsafe { expect_strong(payload.handle, RuntimeTypeTag::String) }?;
             let string = status(StringHandle::from_strong_handle(handle))?;
-            let text = status(string.to_string())?;
             match value.tag {
-                XiaoValueTag::Lint => Ok(RuntimeValue::Lint(text)),
-                XiaoValueTag::Lfloat => Ok(RuntimeValue::Lfloat(text)),
-                XiaoValueTag::Str => Ok(RuntimeValue::Str(string)),
+                XiaoValueTag::Lint => status(status(string.with_str(RuntimeValue::new_lint))?),
+                XiaoValueTag::Lfloat => status(status(string.with_str(RuntimeValue::new_lfloat))?),
+                XiaoValueTag::Str => {
+                    status(string.with_str(|_| ()))?;
+                    Ok(RuntimeValue::Str(string))
+                }
                 _ => unreachable!(),
             }
         }
@@ -621,6 +703,36 @@ unsafe fn value_to_runtime(value: &XiaoValue) -> Result<RuntimeValue, i32> {
                 ExternalResourceHandle::from_strong_handle(handle),
             )?))
         }
+        XiaoValueTag::JsonValue => {
+            let handle = unsafe { expect_strong(payload.handle, RuntimeTypeTag::JsonValue) }?;
+            Ok(RuntimeValue::JsonValue(
+                crate::json_value::JsonValue::from_strong_handle(handle),
+            ))
+        }
+        XiaoValueTag::Decimal => {
+            let handle = unsafe { expect_strong(payload.handle, RuntimeTypeTag::Decimal) }?;
+            Ok(RuntimeValue::Decimal(
+                crate::numeric_values::decimal::DecimalValue::from_strong_handle(handle),
+            ))
+        }
+        XiaoValueTag::Fraction => {
+            let handle = unsafe { expect_strong(payload.handle, RuntimeTypeTag::Fraction) }?;
+            Ok(RuntimeValue::Fraction(
+                crate::numeric_values::fractions::FractionValue::from_strong_handle(handle),
+            ))
+        }
+        XiaoValueTag::RandomState => {
+            let handle = unsafe { expect_strong(payload.handle, RuntimeTypeTag::RandomState) }?;
+            Ok(RuntimeValue::RandomState(
+                crate::numeric_values::random::RandomState::from_strong_handle(handle),
+            ))
+        }
+        XiaoValueTag::RegexProgram => {
+            let handle = unsafe { expect_strong(payload.handle, RuntimeTypeTag::RegexProgram) }?;
+            Ok(RuntimeValue::RegexProgram(
+                crate::regex::RegexProgram::from_strong_handle(handle),
+            ))
+        }
         XiaoValueTag::Concurrency => abi_concurrency::runtime_value_from_value(value),
         XiaoValueTag::Error => Ok(RuntimeValue::error(unsafe { clone_error(payload.handle) }?)),
         XiaoValueTag::TableDropView => Err(XiaoAbiStatus::InvalidArgument.code()),
@@ -638,6 +750,10 @@ fn runtime_to_value(value: &RuntimeValue) -> Result<XiaoValue, i32> {
         RuntimeValue::Float(value) => Ok(XiaoValue::float(*value)),
         RuntimeValue::Sfloat(value) => Ok(XiaoValue::sfloat(*value)),
         RuntimeValue::Lint(value) => {
+            status(crate::value::numeric::validated_text(
+                value,
+                xiao_types::numeric_text::NumericTextKind::Integer,
+            ))?;
             let handle = status(StringHandle::new(value.clone()))?;
             Ok(value_from_owned_handle(
                 XiaoValueTag::Lint,
@@ -645,6 +761,10 @@ fn runtime_to_value(value: &RuntimeValue) -> Result<XiaoValue, i32> {
             ))
         }
         RuntimeValue::Lfloat(value) => {
+            status(crate::value::numeric::validated_text(
+                value,
+                xiao_types::numeric_text::NumericTextKind::Decimal,
+            ))?;
             let handle = status(StringHandle::new(value.clone()))?;
             Ok(value_from_owned_handle(
                 XiaoValueTag::Lfloat,
@@ -685,9 +805,32 @@ fn runtime_to_value(value: &RuntimeValue) -> Result<XiaoValue, i32> {
         )),
         RuntimeValue::Error(error) => Ok(value_from_owned_error((**error).clone())),
         RuntimeValue::Concurrency(_) => abi_concurrency::value_from_runtime(value),
+        RuntimeValue::JsonValue(value) => Ok(value_from_owned_handle(
+            XiaoValueTag::JsonValue,
+            value.clone().into_strong_handle(),
+        )),
+        RuntimeValue::Decimal(value) => Ok(value_from_owned_handle(
+            XiaoValueTag::Decimal,
+            value.clone().into_strong_handle(),
+        )),
+        RuntimeValue::Fraction(value) => Ok(value_from_owned_handle(
+            XiaoValueTag::Fraction,
+            value.clone().into_strong_handle(),
+        )),
+        RuntimeValue::RandomState(value) => Ok(value_from_owned_handle(
+            XiaoValueTag::RandomState,
+            value.clone().into_strong_handle(),
+        )),
+        RuntimeValue::RegexProgram(value) => Ok(value_from_owned_handle(
+            XiaoValueTag::RegexProgram,
+            value.clone().into_strong_handle(),
+        )),
         RuntimeValue::TableDropView(_)
         | RuntimeValue::Module(_)
-        | RuntimeValue::ModuleFunction(_, _) => Err(XiaoAbiStatus::InvalidArgument.code()),
+        | RuntimeValue::ModuleFunction(_, _)
+        | RuntimeValue::Secret(_)
+        | RuntimeValue::AeadKey(_)
+        | RuntimeValue::TlsSession(_) => Err(XiaoAbiStatus::InvalidArgument.code()),
     }
 }
 
@@ -764,6 +907,9 @@ unsafe fn write_value_any(out: *mut XiaoValue, value: XiaoValue) -> Result<(), i
 
 /// 释放任意 ABI 值槽；内部覆盖路径也可能接收到表析构观察值。
 fn release_value_slot(value: &mut XiaoValue) {
+    if value.tag.is_thread_local_data() && unsafe { strong_ref(value.payload.handle) }.is_err() {
+        return;
+    }
     match value.tag {
         XiaoValueTag::Str
         | XiaoValueTag::Lint
@@ -774,7 +920,15 @@ fn release_value_slot(value: &mut XiaoValue) {
         | XiaoValueTag::DictTable
         | XiaoValueTag::DictColumn
         | XiaoValueTag::Set
-        | XiaoValueTag::ExternalResource => xiao_runtime_release(unsafe { value.payload.handle }),
+        | XiaoValueTag::ExternalResource
+        | XiaoValueTag::JsonValue
+        | XiaoValueTag::Decimal
+        | XiaoValueTag::Fraction
+        | XiaoValueTag::RandomState
+        | XiaoValueTag::RegexProgram
+        | XiaoValueTag::Secret
+        | XiaoValueTag::AeadKey
+        | XiaoValueTag::TlsSession => xiao_runtime_release(unsafe { value.payload.handle }),
         XiaoValueTag::Concurrency => {
             abi_concurrency::release_handle(unsafe { value.payload.handle }.cast())
         }
@@ -980,6 +1134,7 @@ pub extern "C" fn xiao_runtime_language_context_set(locale: XiaoAbiBytes) -> i32
         }
     };
     CURRENT_LOCALE.with(|current| *current.borrow_mut() = Some(locale));
+    abi_time::begin_entry();
     XiaoAbiStatus::Ok.code()
 }
 
@@ -1559,6 +1714,15 @@ pub extern "C" fn xiao_runtime_weak(handle: XiaoHandle) -> XiaoWeakHandle {
     let Ok(strong) = (unsafe { strong_ref(handle) }) else {
         return std::ptr::null_mut();
     };
+    if strong.thread_local_data {
+        let kind = strong
+            .inners
+            .borrow()
+            .last()
+            .map_or("data", |inner| inner.type_tag().as_str());
+        set_pending_runtime_error(RuntimeError::type_mismatch("可弱引用对象", kind));
+        return std::ptr::null_mut();
+    }
     let Ok(inner) = strong
         .inners
         .borrow()
@@ -1686,6 +1850,29 @@ pub extern "C" fn xiao_runtime_value_copy(value: *const XiaoValue, out: *mut Xia
                 Ok(())
             }
         }
+        XiaoValueTag::JsonValue
+        | XiaoValueTag::Decimal
+        | XiaoValueTag::Fraction
+        | XiaoValueTag::RandomState
+        | XiaoValueTag::RegexProgram
+        | XiaoValueTag::Secret
+        | XiaoValueTag::AeadKey
+        | XiaoValueTag::TlsSession => {
+            let handle = unsafe { value.payload.handle };
+            if let Err(status) = unsafe {
+                abi_value_validation::validate_structure(value, false)
+                    .and_then(|()| abi_value_validation::validate_structure(&*out, false))
+            } {
+                return status;
+            }
+            let handle = xiao_runtime_retain(handle);
+            if handle.is_null() {
+                Err(XiaoAbiStatus::InvalidHandle.code())
+            } else {
+                copied.payload = XiaoValuePayload { handle };
+                Ok(())
+            }
+        }
         XiaoValueTag::Concurrency => {
             let handle = abi_concurrency::retain_handle(unsafe { value.payload.handle }.cast());
             if handle.is_null() {
@@ -1741,6 +1928,9 @@ pub extern "C" fn xiao_runtime_value_release_strong(value: *mut XiaoValue) {
         return;
     }
     let value = unsafe { &mut *value };
+    if value.tag.is_thread_local_data() && unsafe { strong_ref(value.payload.handle) }.is_err() {
+        return;
+    }
     let should_clear = match value.tag {
         XiaoValueTag::Str
         | XiaoValueTag::Lint
@@ -1751,6 +1941,14 @@ pub extern "C" fn xiao_runtime_value_release_strong(value: *mut XiaoValue) {
         | XiaoValueTag::DictTable
         | XiaoValueTag::DictColumn
         | XiaoValueTag::Set
+        | XiaoValueTag::JsonValue
+        | XiaoValueTag::Decimal
+        | XiaoValueTag::Fraction
+        | XiaoValueTag::RandomState
+        | XiaoValueTag::RegexProgram
+        | XiaoValueTag::Secret
+        | XiaoValueTag::AeadKey
+        | XiaoValueTag::TlsSession
         | XiaoValueTag::ExternalResource => {
             xiao_runtime_release(unsafe { value.payload.handle });
             true
@@ -1933,19 +2131,19 @@ pub extern "C" fn xiao_runtime_value_binary(
         Err(error) => return error,
     };
     let result = match op.as_str() {
-        "add" => left.add(&right),
-        "sub" => left.subtract(&right),
-        "mul" => left.multiply(&right),
-        "div" => left.divide(&right),
-        "floor_div" => left.floor_divide(&right),
-        "rem" => left.remainder(&right),
-        "pow" => left.power(&right),
-        "eq" => Ok(RuntimeValue::Bool(left.equals(&right))),
-        "ne" => Ok(RuntimeValue::Bool(left.not_equals(&right))),
-        "lt" => left.less(&right).map(RuntimeValue::Bool),
-        "le" => left.less_equal(&right).map(RuntimeValue::Bool),
-        "gt" => left.greater(&right).map(RuntimeValue::Bool),
-        "ge" => left.greater_equal(&right).map(RuntimeValue::Bool),
+        "add" => left.language_binary(xiao_syntax::BinaryOperator::Add, &right),
+        "sub" => left.language_binary(xiao_syntax::BinaryOperator::Subtract, &right),
+        "mul" => left.language_binary(xiao_syntax::BinaryOperator::Multiply, &right),
+        "div" => left.language_binary(xiao_syntax::BinaryOperator::Divide, &right),
+        "floor_div" => left.language_binary(xiao_syntax::BinaryOperator::FloorDivide, &right),
+        "rem" => left.language_binary(xiao_syntax::BinaryOperator::Remainder, &right),
+        "pow" => left.language_binary(xiao_syntax::BinaryOperator::Power, &right),
+        "eq" => left.language_binary(xiao_syntax::BinaryOperator::Equal, &right),
+        "ne" => left.language_binary(xiao_syntax::BinaryOperator::NotEqual, &right),
+        "lt" => left.language_binary(xiao_syntax::BinaryOperator::Less, &right),
+        "le" => left.language_binary(xiao_syntax::BinaryOperator::LessEqual, &right),
+        "gt" => left.language_binary(xiao_syntax::BinaryOperator::Greater, &right),
+        "ge" => left.language_binary(xiao_syntax::BinaryOperator::GreaterEqual, &right),
         "set_member" | "set_not_member" => {
             if !is_hashable(&left) {
                 Err(RuntimeError::set_membership_requires_hashable(
@@ -2081,33 +2279,53 @@ pub extern "C" fn xiao_runtime_value_str_owned(handle: XiaoHandle) -> XiaoValue 
 /// 将字符串强句柄包装为任意精度整数文本值。
 #[unsafe(no_mangle)]
 pub extern "C" fn xiao_runtime_value_lint(handle: XiaoHandle) -> XiaoValue {
-    unsafe { expect_strong(handle, RuntimeTypeTag::String) }
-        .map(|handle| value_from_owned_handle(XiaoValueTag::Lint, handle))
-        .unwrap_or_else(|_| XiaoValue::none())
+    numeric_value_from_handle(handle, XiaoValueTag::Lint, false)
 }
 
 /// 消费字符串强句柄并包装为任意精度整数文本值。
 #[unsafe(no_mangle)]
 pub extern "C" fn xiao_runtime_value_lint_owned(handle: XiaoHandle) -> XiaoValue {
-    unsafe { take_strong(handle, RuntimeTypeTag::String) }
-        .map(|handle| value_from_owned_handle(XiaoValueTag::Lint, handle))
-        .unwrap_or_else(|_| XiaoValue::none())
+    numeric_value_from_handle(handle, XiaoValueTag::Lint, true)
 }
 
 /// 将字符串强句柄包装为任意精度浮点文本值。
 #[unsafe(no_mangle)]
 pub extern "C" fn xiao_runtime_value_lfloat(handle: XiaoHandle) -> XiaoValue {
-    unsafe { expect_strong(handle, RuntimeTypeTag::String) }
-        .map(|handle| value_from_owned_handle(XiaoValueTag::Lfloat, handle))
-        .unwrap_or_else(|_| XiaoValue::none())
+    numeric_value_from_handle(handle, XiaoValueTag::Lfloat, false)
 }
 
 /// 消费字符串强句柄并包装为任意精度浮点文本值。
 #[unsafe(no_mangle)]
 pub extern "C" fn xiao_runtime_value_lfloat_owned(handle: XiaoHandle) -> XiaoValue {
-    unsafe { take_strong(handle, RuntimeTypeTag::String) }
-        .map(|handle| value_from_owned_handle(XiaoValueTag::Lfloat, handle))
-        .unwrap_or_else(|_| XiaoValue::none())
+    numeric_value_from_handle(handle, XiaoValueTag::Lfloat, true)
+}
+
+/// 原有无状态返回构造器在既有挂起槽中报告语义失败；拥有句柄仍恰好消费一次。
+fn numeric_value_from_handle(handle: XiaoHandle, tag: XiaoValueTag, owned: bool) -> XiaoValue {
+    let strong = if owned {
+        unsafe { take_strong(handle, RuntimeTypeTag::String) }
+    } else {
+        unsafe { expect_strong(handle, RuntimeTypeTag::String) }
+    };
+    let Ok(strong) = strong else {
+        // 结构失败保留旧的none返回约定，不制造或清空挂起错误。
+        return XiaoValue::none();
+    };
+    let string = match status(StringHandle::from_strong_handle(strong)) {
+        Ok(string) => string,
+        Err(_) => return XiaoValue::none(),
+    };
+    let kind = if tag == XiaoValueTag::Lint {
+        xiao_types::numeric_text::NumericTextKind::Integer
+    } else {
+        xiao_types::numeric_text::NumericTextKind::Decimal
+    };
+    let checked =
+        string.with_str(|text| crate::value::numeric::validated_text(text, kind).map(|_| ()));
+    if status(checked).and_then(status).is_err() {
+        return XiaoValue::none();
+    }
+    value_from_owned_handle(tag, string.into_strong_handle())
 }
 
 /// 旧容器、集合与表的稳定 C ABI 入口实现。
@@ -2135,3 +2353,8 @@ mod tests;
 #[cfg(test)]
 #[path = "abi_error_code_tests.rs"]
 mod error_code_tests;
+
+/// A1原有数值构造器、借用恢复和失败原子性的直接测试。
+#[cfg(test)]
+#[path = "abi_numeric_identity_tests.rs"]
+mod numeric_identity_tests;

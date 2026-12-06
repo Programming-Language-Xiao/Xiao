@@ -1,0 +1,905 @@
+{
+  "batch": "B7-7E-INTEROP",
+  "local_date": "2026-12-06",
+  "candidate": {
+    "commit": "79bc3e31da43411d9a32b6c57b502d9714ed648a",
+    "tree": "7d28769fb110cf14610ea4f35879855495a76d8c",
+    "host": "Windows 11 x86_64-pc-windows-msvc",
+    "rustc": [
+      "rustc 1.96.0 (ac68faa20 2026-05-25)",
+      "binary: rustc",
+      "commit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96",
+      "commit-date: 2026-05-25",
+      "host: x86_64-pc-windows-msvc",
+      "release: 1.96.0",
+      "LLVM version: 22.1.2"
+    ],
+    "cargo": "cargo 1.96.0 (30a34c682 2026-05-25)",
+    "bun": "1.4.0",
+    "clang": "clang version 22.1.2 (https://github.com/msys2/MINGW-packages 4f19d31560faf73257116b7c95f0b322ba83d720)",
+    "python": "3.12.8",
+    "archives": [
+      {
+        "artifact": {
+          "path": "D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay\\candidate-runtime.tar",
+          "bytes": 10721280,
+          "sha256": "c169d40b1317ebb4427bd144b83bcc927c131bf229fc58c0bc592b7fca4659ef"
+        },
+        "argv": [
+          "cmd",
+          "/c",
+          "git",
+          "archive",
+          "--format=tar",
+          "--output=D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay\\candidate-runtime.tar",
+          "79bc3e31da43411d9a32b6c57b502d9714ed648a",
+          ".cargo",
+          "core/rust",
+          "stdlib",
+          "docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/freeze.json",
+          "docs/DevDocs/assets/20o-b7/entry-20261204-b7-5/fixtures",
+          "docs/DevDocs/assets/20o-b7/entry-20261205-b7-7c-evidence/fixtures"
+        ],
+        "extract_argv": [
+          "C:\\Windows\\System32\\tar.exe",
+          "-xf",
+          "D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay\\candidate-runtime.tar",
+          "-C",
+          "D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay\\win-src"
+        ]
+      },
+      {
+        "artifact": {
+          "path": "D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay\\candidate-extra-fixtures.tar",
+          "bytes": 1884160,
+          "sha256": "48bf1bf6803a5d7a1f98f9b4ecc0e0322a2fddd94183ce28cd7c5035da72e3ed"
+        },
+        "argv": [
+          "cmd",
+          "/c",
+          "git",
+          "archive",
+          "--format=tar",
+          "--output=D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay\\candidate-extra-fixtures.tar",
+          "79bc3e31da43411d9a32b6c57b502d9714ed648a",
+          "tests/fixtures/docs/cmath/reference-vectors.tsv",
+          "docs/DevDocs/assets/20o-b4/entry-20261201-b4-0/freeze.json",
+          "docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/freeze.json",
+          "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/freeze.json",
+          "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/vectors.tsv",
+          "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/logs/windows.log",
+          "docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/vectors/known-answer.tsv",
+          "docs/DevDocs/assets/20o-b7/entry-20261204-b7-1/vectors.tsv",
+          "docs/DevDocs/assets/20o-b7/entry-20261204-b7-2/rfc4231-case-6.tsv"
+        ],
+        "extract_argv": [
+          "C:\\Windows\\System32\\tar.exe",
+          "-xf",
+          "D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay\\candidate-extra-fixtures.tar",
+          "-C",
+          "D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay\\win-src"
+        ]
+      }
+    ],
+    "archive_files_verified": 849,
+    "workspace_lock": {
+      "git_sha256": "bcd99652cad35fd81f02fcab219e4f5268155306a7041421a1d2a5bb0279f625",
+      "archived_bytes": {
+        "path": "D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay\\win-src\\core\\rust\\Cargo.lock",
+        "bytes": 23026,
+        "sha256": "e4a41fb4f123f8c66edca43da0c03e7325a78fa8e80bd45a10e8833b8f3872ef"
+      },
+      "archived_eol": "CRLF"
+    },
+    "release_rustls_features": [
+      "ring",
+      "std"
+    ],
+    "libtest_rustls_features": [
+      "ring",
+      "std",
+      "tls12"
+    ],
+    "test_overlays": {
+      "core/rust/crates/xiao-runtime/src/tls/tests.rs": {
+        "probe": {
+          "path": "D:\\project\\Xiao\\Xiao\\docs\\DevDocs\\assets\\20o-b7\\entry-20261204-b7-7a\\probes\\tls-openssl-test.rs",
+          "bytes": 5539,
+          "sha256": "b8eac58e28124fc99f2fb8ff875adc98c90471425a13cbbe79f7028aa3dfc961"
+        },
+        "isolated_test_source": {
+          "path": "D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay\\win-src\\core\\rust\\crates\\xiao-runtime\\src\\tls\\tests.rs",
+          "bytes": 47236,
+          "sha256": "8fd85cc23f94834325b2bd86bdf0b6893017199239d6db347f142f35c9634f01"
+        },
+        "git_blob": "92e24cf32bf16d9878ea9d7f2033481fc8f10ca2"
+      },
+      "core/rust/crates/xiao-runtime/src/csprng/tests.rs": {
+        "probe": {
+          "path": "D:\\project\\Xiao\\Xiao\\docs\\DevDocs\\assets\\20o-b7\\entry-20261206-b7-7e-interop\\probes\\entropy-quota-test.rs",
+          "bytes": 1930,
+          "sha256": "16ed167b3730fa0f1eb4b36d3268920345a6525a29aa78cb6da553ce44284237"
+        },
+        "isolated_test_source": {
+          "path": "D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay\\win-src\\core\\rust\\crates\\xiao-runtime\\src\\csprng\\tests.rs",
+          "bytes": 14382,
+          "sha256": "e5ebfd49ad08ba0369a2dc79c9d8b6eb11927735c5e5704b461fd419792174d5"
+        },
+        "git_blob": "209fa9dd902065d6ab8ee1e3b6e1be2c241cd46d"
+      }
+    }
+  },
+  "build": {
+    "snapshot_cwd": "D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay\\win-src",
+    "CARGO_TARGET_DIR": "D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay\\win-build",
+    "commands": {
+      "release_runtime": {
+        "argv": [
+          "cargo",
+          "build",
+          "--locked",
+          "--offline",
+          "--release",
+          "--manifest-path",
+          "core/rust/Cargo.toml",
+          "-p",
+          "xiao-runtime"
+        ],
+        "exit": 0
+      },
+      "release_tests": {
+        "argv": [
+          "cargo",
+          "test",
+          "--locked",
+          "--offline",
+          "--release",
+          "--manifest-path",
+          "core/rust/Cargo.toml",
+          "-p",
+          "xiao-runtime",
+          "--lib",
+          "--features",
+          "b7-evidence",
+          "--no-run",
+          "--message-format=json"
+        ],
+        "exit": 0
+      },
+      "release_rustls_features": {
+        "argv": [
+          "cargo",
+          "tree",
+          "--locked",
+          "--offline",
+          "--manifest-path",
+          "core/rust/Cargo.toml",
+          "-p",
+          "xiao-runtime",
+          "-e",
+          "normal,build,features",
+          "-i",
+          "rustls"
+        ],
+        "exit": 0
+      },
+      "public_probe": {
+        "argv": [
+          "rustc",
+          "--edition=2024",
+          "-C",
+          "opt-level=2",
+          "-L",
+          "dependency=D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay\\win-build\\release/deps",
+          "--extern",
+          "xiao_runtime=D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay\\win-build\\release/libxiao_runtime.rlib",
+          "--extern",
+          "xiao_intrinsics=D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay\\win-build\\release\\deps\\libxiao_intrinsics-6cba299481431f5a.rlib",
+          "D:\\project\\Xiao\\Xiao\\docs\\DevDocs\\assets\\20o-b7\\entry-20261204-b7-7a\\probes/tls-public.rs",
+          "-o",
+          "D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay\\tls-public.exe"
+        ],
+        "exit": 0
+      },
+      "native_probe": {
+        "argv": [
+          "D:\\msys64\\ucrt64\\bin\\clang.exe",
+          "--target=x86_64-pc-windows-msvc",
+          "-std=c17",
+          "-fms-runtime-lib=dll",
+          "-O2",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "D:\\project\\Xiao\\Xiao\\docs\\DevDocs\\assets\\20o-b7\\entry-20261206-b7-7e-interop\\probes\\root-order.c",
+          "D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay/win-build/release/xiao_runtime.lib",
+          "-Wl,/NODEFAULTLIB:libcmt.lib,/WX,ntdll.lib,userenv.lib,ws2_32.lib,dbghelp.lib,bcrypt.lib,advapi32.lib",
+          "-o",
+          "D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay/root-order.exe"
+        ],
+        "exit": 0
+      }
+    },
+    "release_static_library": {
+      "path": "D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay\\win-build\\release\\xiao_runtime.lib",
+      "bytes": 44693288,
+      "sha256": "0e31b7f32f6044782623e8f924e11f67857eca23ceb7002f4a79991b1843e775"
+    },
+    "release_rlib": {
+      "path": "D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay\\win-build\\release\\libxiao_runtime.rlib",
+      "bytes": 15190162,
+      "sha256": "a66d83ef8e9350401be6ea3683211456bccafff4fd1654d476b3e575e831c48c"
+    },
+    "release_test_binary": {
+      "path": "D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay\\win-build\\release\\deps\\xiao_runtime-cd88bc0c4d3b86c6.exe",
+      "bytes": 13657088,
+      "sha256": "f346761a125db839e92aa8146b0b240e993dccdb3be787564c7d1e67724a761c"
+    },
+    "native_probe_binary": {
+      "path": "D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay\\root-order.exe",
+      "bytes": 2131456,
+      "sha256": "46e707340a113dea7c862973758b06e903e81673ac0b5af29b150da34223ed5f"
+    },
+    "public_probe_sources": [
+      {
+        "path": "D:\\project\\Xiao\\Xiao\\docs\\DevDocs\\assets\\20o-b7\\entry-20261204-b7-7a\\probes\\tls.py",
+        "bytes": 7075,
+        "sha256": "6dff45843f58226623a09787410e473138d612c8d3e053d196d1b53d67953caa",
+        "git_blob": "ce14c816362592d27f31f4260e5529dc3c29f456"
+      },
+      {
+        "path": "D:\\project\\Xiao\\Xiao\\docs\\DevDocs\\assets\\20o-b7\\entry-20261204-b7-7a\\probes\\tls-public.rs",
+        "bytes": 3942,
+        "sha256": "2394d48312a8adff9b7d801a87ad3fa82a85f97f17cee478aa6ab5ec3647d173",
+        "git_blob": "0cc9a0efb9f8a44572b60076ecc67302188d1047"
+      },
+      {
+        "path": "D:\\project\\Xiao\\Xiao\\docs\\DevDocs\\assets\\20o-b7\\entry-20261204-b7-7a\\probes\\tls-openssl-test.rs",
+        "bytes": 5539,
+        "sha256": "b8eac58e28124fc99f2fb8ff875adc98c90471425a13cbbe79f7028aa3dfc961",
+        "git_blob": "3ca5cf1c45e9245286625babfa11074a355bb7cf"
+      }
+    ],
+    "native_probe_source": {
+      "path": "D:\\project\\Xiao\\Xiao\\docs\\DevDocs\\assets\\20o-b7\\entry-20261206-b7-7e-interop\\probes\\root-order.c",
+      "bytes": 10736,
+      "sha256": "9c6753de461295e7d35da2cbfd0be96b89235bf5efc935e2e577ce84d27f5bda"
+    },
+    "log": "logs/build.log"
+  },
+  "interop": {
+    "openssl_4_0_4_loopback": {
+      "status": "passed",
+      "address": "127.0.0.1:59830",
+      "openssl": {
+        "path": "D:\\project\\Xiao\\Xiao\\target\\b7-7a\\openssl-build\\openssl-4.0.4\\apps\\openssl.exe",
+        "sha256": "9e542fe373fbf5a9f6969042c1a119ec5fa582bf585cfcec346fecc05b33114a",
+        "bytes": 8878095
+      },
+      "client_test_binary": {
+        "path": "D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay\\win-build\\release\\deps\\xiao_runtime-cd88bc0c4d3b86c6.exe",
+        "sha256": "f346761a125db839e92aa8146b0b240e993dccdb3be787564c7d1e67724a761c",
+        "bytes": 13657088
+      },
+      "argv": {
+        "client": [
+          "D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay\\win-build\\release\\deps\\xiao_runtime-cd88bc0c4d3b86c6.exe",
+          "tls::tests::b7_7a_openssl_interop",
+          "--exact",
+          "--nocapture"
+        ],
+        "server": [
+          "D:\\project\\Xiao\\Xiao\\target\\b7-7a\\openssl-build\\openssl-4.0.4\\apps\\openssl.exe",
+          "s_server",
+          "-accept",
+          "127.0.0.1:59830",
+          "-tls1_3",
+          "-alpn",
+          "xiao-test/1.0",
+          "-cert",
+          "D:\\project\\Xiao\\Xiao\\docs\\DevDocs\\assets\\20o-b7\\entry-20261204-b7-5\\fixtures\\server.der",
+          "-certform",
+          "DER",
+          "-key",
+          "D:\\project\\Xiao\\Xiao\\docs\\DevDocs\\assets\\20o-b7\\entry-20261204-b7-5\\fixtures\\server-key.pk8",
+          "-keyform",
+          "DER",
+          "-no_ticket",
+          "-num_tickets",
+          "0",
+          "-rev",
+          "-brief",
+          "-naccept",
+          "1"
+        ]
+      },
+      "exit": {
+        "client": 0,
+        "server": 0
+      },
+      "test_root": {
+        "path": "D:\\project\\Xiao\\Xiao\\docs\\DevDocs\\assets\\20o-b7\\entry-20261204-b7-5\\fixtures\\root.der",
+        "sha256": "64006ad810aff3ca12c6018cff2c35e3622391b4c7095efc4282d76c8efe0fcc",
+        "bytes": 427
+      },
+      "test_leaf": {
+        "path": "D:\\project\\Xiao\\Xiao\\docs\\DevDocs\\assets\\20o-b7\\entry-20261204-b7-5\\fixtures\\server.der",
+        "sha256": "ad8e6ce5e899bac74c245dc01708dbfffebb5445d3e20c9f88293d54bba680d5",
+        "bytes": 452
+      },
+      "log": "logs/openssl-loopback.log",
+      "probe_argv": [
+        "py",
+        "-3.12",
+        "D:\\project\\Xiao\\Xiao\\docs\\DevDocs\\assets\\20o-b7\\entry-20261204-b7-7a\\probes\\tls.py",
+        "local",
+        "--client",
+        "D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay\\win-build\\release\\deps\\xiao_runtime-cd88bc0c4d3b86c6.exe",
+        "--openssl",
+        "D:\\project\\Xiao\\Xiao\\target\\b7-7a\\openssl-build\\openssl-4.0.4\\apps\\openssl.exe",
+        "--output-dir",
+        "D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay\\loopback"
+      ],
+      "openssl_source": {
+        "path": "D:\\project\\Xiao\\Xiao\\target\\b7-7a\\openssl-build\\official.tar.gz",
+        "bytes": 55309766,
+        "sha256": "88224ea8adb1e1802465e2c9095decc7ab8b44b55b9bcf734745bfc2acfa4cd2"
+      },
+      "trust": "B7-5 测试 CA，固定 UTC 时钟",
+      "binding": "候选 release 配置 libtest 二进制"
+    },
+    "mozilla": {
+      "started_unix_ns": "1796528390233438500",
+      "hostname": "www.mozilla.org",
+      "address": "[2a04:4e42:7b::787]:443",
+      "client": {
+        "path": "D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay\\tls-public.exe",
+        "sha256": "25fbab093013e9f4378512ba6d3effe88a12ce2c41a8512b5209a3ab768b84c5",
+        "bytes": 1955840
+      },
+      "argv": [
+        "D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay\\tls-public.exe",
+        "[2a04:4e42:7b::787]:443"
+      ],
+      "exit": 0,
+      "status": "passed",
+      "log": "logs/mozilla.log",
+      "probe_argv": [
+        "py",
+        "-3.12",
+        "D:\\project\\Xiao\\Xiao\\docs\\DevDocs\\assets\\20o-b7\\entry-20261204-b7-7a\\probes\\tls.py",
+        "public",
+        "--client",
+        "D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay\\tls-public.exe",
+        "--output-dir",
+        "D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay\\public"
+      ],
+      "binding": "候选普通发布 rlib 走 CryptoRequest::execute；另以候选 release 配置 libtest 公开根会话取链",
+      "chain_log": "logs/mozilla-chain.json",
+      "chain_test_argv": [
+        "D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay\\win-build\\release\\deps\\xiao_runtime-cd88bc0c4d3b86c6.exe",
+        "tls::tests::b7_7a_public_chain",
+        "--exact",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "chain_test_env": {
+        "XIAO_B7_PUBLIC_PEER": "[2a04:4e42:7b::787]:443"
+      },
+      "chain_test_exit": 0,
+      "root_source": {
+        "path": "C:\\Users\\xiaoc\\.cargo\\registry\\src\\index.crates.io-1949cf8c6b5b557f\\webpki-roots-1.0.12\\src\\lib.rs",
+        "bytes": 371284,
+        "sha256": "450571c348b121e61b516aaaaf3f3754354faabaf67f24b6bb3f18ca007b360b"
+      },
+      "verified_companion_anchor": {
+        "subject": "ISRG Root X1",
+        "sha256": "96bcec06264976f37460779acf28c5a7cfe8a3c0aae11a8ffcee05c0bddf08c6"
+      }
+    }
+  },
+  "control": {
+    "native": {
+      "binding": "普通发布静态库与 Windows 原生运行入口",
+      "entropy_system_api": "BCryptGenRandom",
+      "cases": [
+        {
+          "entry": "csprng",
+          "case": "clear",
+          "argv": [
+            "D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay/root-order.exe",
+            "--__xiao-run-control=00000000000000000000000000000000",
+            "csprng",
+            "clear",
+            "D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay\\root-cases/cancel-csprng-clear"
+          ],
+          "exit": 0,
+          "code": "OK",
+          "abi_status": 0,
+          "published": 1,
+          "cancelled": 0,
+          "deadline_expired": 0,
+          "system_calls": 1,
+          "gate_ns": 45300,
+          "os_call_ns": 329900,
+          "retry": true
+        },
+        {
+          "entry": "csprng",
+          "case": "cancel",
+          "argv": [
+            "D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay/root-order.exe",
+            "--__xiao-run-control=00000000000000000000000000000000",
+            "csprng",
+            "cancel",
+            "D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay\\root-cases/cancel-csprng-cancel"
+          ],
+          "exit": 0,
+          "code": "X09-DRIVER-001",
+          "abi_status": 8,
+          "published": 0,
+          "cancelled": 1,
+          "deadline_expired": 0,
+          "system_calls": 1,
+          "gate_ns": 1067400,
+          "os_call_ns": 376100,
+          "retry": true
+        },
+        {
+          "entry": "csprng",
+          "case": "deadline",
+          "argv": [
+            "D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay/root-order.exe",
+            "--__xiao-run-control=00000000000000000000000000000000",
+            "csprng",
+            "deadline",
+            "D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay\\root-cases/cancel-csprng-deadline"
+          ],
+          "exit": 0,
+          "code": "X09-DRIVER-002",
+          "abi_status": 8,
+          "published": 0,
+          "cancelled": 0,
+          "deadline_expired": 1,
+          "system_calls": 1,
+          "gate_ns": 1011345300,
+          "os_call_ns": 664800,
+          "retry": true
+        },
+        {
+          "entry": "csprng",
+          "case": "cancel-then-deadline",
+          "argv": [
+            "D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay/root-order.exe",
+            "--__xiao-run-control=00000000000000000000000000000000",
+            "csprng",
+            "cancel-then-deadline",
+            "D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay\\root-cases/cancel-csprng-cancel-then-deadline"
+          ],
+          "exit": 0,
+          "code": "X09-DRIVER-001",
+          "abi_status": 8,
+          "published": 0,
+          "cancelled": 1,
+          "deadline_expired": 1,
+          "system_calls": 1,
+          "gate_ns": 1000157800,
+          "os_call_ns": 505500,
+          "retry": true
+        },
+        {
+          "entry": "csprng",
+          "case": "deadline-then-cancel",
+          "argv": [
+            "D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay/root-order.exe",
+            "--__xiao-run-control=00000000000000000000000000000000",
+            "csprng",
+            "deadline-then-cancel",
+            "D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay\\root-cases/cancel-csprng-deadline-then-cancel"
+          ],
+          "exit": 0,
+          "code": "X09-DRIVER-001",
+          "abi_status": 8,
+          "published": 0,
+          "cancelled": 1,
+          "deadline_expired": 1,
+          "system_calls": 1,
+          "gate_ns": 1014315800,
+          "os_call_ns": 437700,
+          "retry": true
+        },
+        {
+          "entry": "tls",
+          "case": "clear",
+          "argv": [
+            "D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay/root-order.exe",
+            "--__xiao-run-control=00000000000000000000000000000000",
+            "tls",
+            "clear",
+            "D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay\\root-cases/cancel-tls-clear"
+          ],
+          "exit": 0,
+          "code": "TLS_TIMEOUT",
+          "abi_status": 6,
+          "published": 0,
+          "cancelled": 0,
+          "deadline_expired": 0,
+          "session_expired": 1,
+          "destroy_status": 0
+        },
+        {
+          "entry": "tls",
+          "case": "cancel",
+          "argv": [
+            "D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay/root-order.exe",
+            "--__xiao-run-control=00000000000000000000000000000000",
+            "tls",
+            "cancel",
+            "D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay\\root-cases/cancel-tls-cancel"
+          ],
+          "exit": 0,
+          "code": "X09-DRIVER-001",
+          "abi_status": 8,
+          "published": 0,
+          "cancelled": 1,
+          "deadline_expired": 0,
+          "session_expired": 1,
+          "destroy_status": 8
+        },
+        {
+          "entry": "tls",
+          "case": "deadline",
+          "argv": [
+            "D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay/root-order.exe",
+            "--__xiao-run-control=00000000000000000000000000000000",
+            "tls",
+            "deadline",
+            "D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay\\root-cases/cancel-tls-deadline"
+          ],
+          "exit": 0,
+          "code": "X09-DRIVER-002",
+          "abi_status": 8,
+          "published": 0,
+          "cancelled": 0,
+          "deadline_expired": 1,
+          "session_expired": 1,
+          "destroy_status": 8
+        },
+        {
+          "entry": "tls",
+          "case": "cancel-then-deadline",
+          "argv": [
+            "D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay/root-order.exe",
+            "--__xiao-run-control=00000000000000000000000000000000",
+            "tls",
+            "cancel-then-deadline",
+            "D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay\\root-cases/cancel-tls-cancel-then-deadline"
+          ],
+          "exit": 0,
+          "code": "X09-DRIVER-001",
+          "abi_status": 8,
+          "published": 0,
+          "cancelled": 1,
+          "deadline_expired": 1,
+          "session_expired": 1,
+          "destroy_status": 8
+        },
+        {
+          "entry": "tls",
+          "case": "deadline-then-cancel",
+          "argv": [
+            "D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay/root-order.exe",
+            "--__xiao-run-control=00000000000000000000000000000000",
+            "tls",
+            "deadline-then-cancel",
+            "D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay\\root-cases/cancel-tls-deadline-then-cancel"
+          ],
+          "exit": 0,
+          "code": "X09-DRIVER-001",
+          "abi_status": 8,
+          "published": 0,
+          "cancelled": 1,
+          "deadline_expired": 1,
+          "session_expired": 1,
+          "destroy_status": 8
+        }
+      ],
+      "log": "logs/root-order.log"
+    },
+    "release_tests": {
+      "entropy-quota": {
+        "argv": [
+          "D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay\\win-build\\release\\deps\\xiao_runtime-cd88bc0c4d3b86c6.exe",
+          "csprng::tests::b7_7e_entropy_wait_returns_quota",
+          "--exact",
+          "--nocapture",
+          "--test-threads=1"
+        ],
+        "exit": 0,
+        "passed": 1,
+        "log": "logs/entropy-quota.log"
+      },
+      "csprng-frozen": {
+        "argv": [
+          "D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay\\win-build\\release\\deps\\xiao_runtime-cd88bc0c4d3b86c6.exe",
+          "csprng::tests::frozen_contract",
+          "--exact",
+          "--nocapture",
+          "--test-threads=1"
+        ],
+        "exit": 0,
+        "passed": 1,
+        "log": "logs/csprng-frozen.log"
+      },
+      "tls-deadline": {
+        "argv": [
+          "D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay\\win-build\\release\\deps\\xiao_runtime-cd88bc0c4d3b86c6.exe",
+          "tls::tests::evidence::b7_tls_worst_case",
+          "--exact",
+          "--nocapture",
+          "--test-threads=1"
+        ],
+        "exit": 0,
+        "passed": 1,
+        "log": "logs/tls-deadline.log"
+      },
+      "tls-abi": {
+        "argv": [
+          "D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay\\win-build\\release\\deps\\xiao_runtime-cd88bc0c4d3b86c6.exe",
+          "abi::abi_crypto::tests::b7b_abi_tls_queue_and_deadline",
+          "--exact",
+          "--nocapture",
+          "--test-threads=1"
+        ],
+        "exit": 0,
+        "passed": 1,
+        "log": "logs/tls-abi.log"
+      }
+    },
+    "quota_reclaimed": {
+      "live_secret_slots": 0,
+      "entropy_slots": 0,
+      "protected_bytes": 0,
+      "wiped_bytes": 32
+    }
+  },
+  "validation": {
+    "commands": {
+      "workspace-test": {
+        "argv": [
+          "cargo",
+          "test",
+          "--locked",
+          "--manifest-path",
+          "core/rust/Cargo.toml",
+          "--workspace",
+          "--no-fail-fast"
+        ],
+        "exit": 0,
+        "env": {
+          "TEMP": "D:\\project\\Xiao\\Xiao\\target\\b7e-t-a770bd2",
+          "TMP": "D:\\project\\Xiao\\Xiao\\target\\b7e-t-a770bd2"
+        },
+        "passed": 2010,
+        "failed": 0,
+        "ignored": 88,
+        "libtest_groups": 212,
+        "local_raw_log": {
+          "path": "D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay\\workspace-clean.output",
+          "bytes": 194751,
+          "sha256": "4c0bb13ec679d81a6c7786e58b1530c174134659aba2ab70eecd548f28cdeda0"
+        }
+      },
+      "workspace-retry": {
+        "argv": [
+          "cargo",
+          "test",
+          "--locked",
+          "--manifest-path",
+          "core/rust/Cargo.toml",
+          "-p",
+          "xiao-driver",
+          "--test",
+          "20o_b7_vm",
+          "--",
+          "b7_dual_imports_and_isolation",
+          "--exact",
+          "--nocapture"
+        ],
+        "exit": 0,
+        "env": {
+          "TEMP": "D:\\project\\Xiao\\Xiao\\target\\b7e-x-a7be089",
+          "TMP": "D:\\project\\Xiao\\Xiao\\target\\b7e-x-a7be089"
+        }
+      },
+      "clippy": {
+        "argv": [
+          "cargo",
+          "clippy",
+          "--locked",
+          "--manifest-path",
+          "core/rust/Cargo.toml",
+          "--workspace",
+          "--all-targets",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "exit": 0
+      },
+      "entropy-clippy": {
+        "argv": [
+          "cargo",
+          "clippy",
+          "--locked",
+          "--offline",
+          "--release",
+          "--manifest-path",
+          "core/rust/Cargo.toml",
+          "-p",
+          "xiao-runtime",
+          "--lib",
+          "--tests",
+          "--features",
+          "b7-evidence",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "exit": 0,
+        "cwd": "D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay\\win-src",
+        "scope": "候选快照仅追加本批熵额度测试。复用的 B7-7A 回环探针以独立方式运行，原有显式循环计数器触发 Clippy 风格提示。"
+      },
+      "fmt": {
+        "argv": [
+          "cargo",
+          "fmt",
+          "--all",
+          "--manifest-path",
+          "core/rust/Cargo.toml",
+          "--",
+          "--check"
+        ],
+        "exit": 0
+      },
+      "probe-fmt": {
+        "argv": [
+          "rustfmt",
+          "--edition",
+          "2024",
+          "--check",
+          "D:\\project\\Xiao\\Xiao\\docs\\DevDocs\\assets\\20o-b7\\entry-20261206-b7-7e-interop\\probes\\entropy-quota-test.rs"
+        ],
+        "exit": 0
+      },
+      "coverage": {
+        "argv": [
+          "bun",
+          "run",
+          "check:coverage"
+        ],
+        "exit": 0
+      },
+      "docs": {
+        "argv": [
+          "bun",
+          "run",
+          "check:docs"
+        ],
+        "exit": 0
+      },
+      "layout": {
+        "argv": [
+          "bun",
+          "run",
+          "check:layout"
+        ],
+        "exit": 0
+      },
+      "usedocs": {
+        "argv": [
+          "bun",
+          "run",
+          "check:usedocs"
+        ],
+        "exit": 0
+      },
+      "git-diff": {
+        "argv": [
+          "cmd",
+          "/c",
+          "git",
+          "diff",
+          "--check"
+        ],
+        "exit": 0
+      },
+      "receipt-diff": {
+        "argv": [
+          "cmd",
+          "/c",
+          "git",
+          "diff",
+          "--check",
+          "--",
+          "docs/DevDocs/assets/20o-b7/entry-20261206-b7-7e-interop"
+        ],
+        "exit": 0,
+        "index": "从 HEAD 初始化的临时索引，新增回执用 intent-to-add 纳入检查"
+      }
+    },
+    "initial_workspace_attempt": {
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "--workspace",
+        "--no-fail-fast"
+      ],
+      "exit": 101,
+      "diagnostics": [
+        "test b7_dual_imports_and_isolation ... FAILED",
+        "called `Result::unwrap()` on an `Err` value: Os { code: 183, kind: AlreadyExists, message: \"当文件已存在时，无法创建该文件。\" }"
+      ],
+      "local_raw_log": {
+        "path": "D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay\\workspace-test.output",
+        "bytes": 196076,
+        "sha256": "f434e6e37981606b9e0c9bf0cd955c220b79a4c57650661d28ae8eb5fe5ab54c"
+      }
+    },
+    "log": "logs/validation.log"
+  },
+  "uncovered": [
+    "Linux 与 macOS 本批互操作和受控等待",
+    "真实内核熵短缺下的阻塞与等待时长",
+    "其他公网端点和信任链",
+    "VM 产品入口的同一竞争矩阵",
+    "70,000 字节证书体入站",
+    "RFC 8448 完整飞行回放"
+  ],
+  "log_encoding": "UTF-8 LF",
+  "logs": {
+    "logs/build.log": {
+      "sha256": "d8a85965c5901bd3fc057156594126e2d4e352ac2d51f17aab69d0ed86978a4a",
+      "bytes": 5425
+    },
+    "logs/csprng-frozen.log": {
+      "sha256": "42b6564898a0562fe514c88a06f504f0fe9c62347032fff36c8c6c98dff0e5da",
+      "bytes": 366
+    },
+    "logs/entropy-quota.log": {
+      "sha256": "3a2d2f93869407c3bb95b84baba60cfd3c220138ae4696296eb1eadc1fa51bc8",
+      "bytes": 652
+    },
+    "logs/mozilla-chain.json": {
+      "sha256": "48f0fd776d4bbe1ade80087351c4c4d09afea19fc7b19672e9853136a412436f",
+      "bytes": 4361
+    },
+    "logs/mozilla.log": {
+      "sha256": "cfdfed036a5498ae9cf9b255dfd0b848e5fe59f46529e4d9460b58b1b3fd795d",
+      "bytes": 1341
+    },
+    "logs/openssl-loopback.log": {
+      "sha256": "7523995542ed618c025192d41aaf8c065a12465e324136b8a9a6302255e07abb",
+      "bytes": 1527
+    },
+    "logs/root-order.log": {
+      "sha256": "f4a286fb95d9947b3277c997548fab972c50b76ede6b9b7b8e9410f1c831e1f4",
+      "bytes": 4366
+    },
+    "logs/tls-abi.log": {
+      "sha256": "290f76d6c02d95508a087b494b1c11db435394f29ed3bb2b73baaa5d31259ccb",
+      "bytes": 414
+    },
+    "logs/tls-deadline.log": {
+      "sha256": "6fa06c5dc8ac1d31707d92f247efa93062b4fbce298e1eb498d34aef094e6aba",
+      "bytes": 558
+    },
+    "logs/validation.log": {
+      "sha256": "3b89859bb1fb184d85fffe24414023c4b90054355c51f0a72384f5d4d9d731bb",
+      "bytes": 3560
+    }
+  }
+}

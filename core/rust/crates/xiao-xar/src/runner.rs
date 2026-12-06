@@ -5,7 +5,7 @@ use std::fmt::{Display, Formatter};
 use serde::{Deserialize, Serialize};
 use xiao_artifacts::{ArtifactError, Digest256};
 use xiao_i18n::LocaleContext;
-use xiao_intrinsics::{KNOWN_CAPABILITY_MASK, validate_capability_mask};
+use xiao_intrinsics::{DEFAULT_CAPABILITY_MASK, validate_capability_mask};
 
 use super::{
     ARCHIVE_DEPENDENCY_UNSATISFIED_CODE, ARCHIVE_INVALID_REQUIREMENTS_CODE,
@@ -32,6 +32,8 @@ pub struct XarRunOptions {
     pub debug: bool,
     /// 本次请求允许的不可变能力上下文。
     pub capabilities: u64,
+    /// 调用方接纳的执行参数，仅传给入口 VM。
+    pub arguments: Option<xiao_vm::ArgumentsSnapshot>,
 }
 
 impl Default for XarRunOptions {
@@ -45,7 +47,8 @@ impl Default for XarRunOptions {
             vm_options: xiao_vm::VmOptions::default(),
             event_capacity: xiao_vm::DEFAULT_EVENT_CAPACITY,
             debug: false,
-            capabilities: KNOWN_CAPABILITY_MASK,
+            capabilities: DEFAULT_CAPABILITY_MASK,
+            arguments: None,
         }
     }
 }
@@ -250,7 +253,8 @@ impl Display for XarRunError {
 
 impl std::error::Error for XarRunError {}
 
-/// 打开、完整验证并运行归档入口。
+/// 打开、完整验证并运行归档入口；需要官方源码模块时，宿主须使用
+/// `run_archive_with_module_loader`注册只读加载器（驱动器公开归档入口已提供接线）。
 pub fn run_archive(
     bytes: &[u8],
     options: XarRunOptions,
@@ -274,6 +278,23 @@ pub fn run_archive_with_module_loader(
     cancellation: Option<xiao_vm::CancellationSource>,
     official: Option<&dyn xiao_vm::ModuleLoader>,
 ) -> Result<xiao_vm::RunOutcome, XarRunError> {
+    run_archive_with_environment(
+        bytes,
+        options,
+        cancellation,
+        official,
+        xiao_vm::EnvironmentSnapshot::default(),
+    )
+}
+
+/// 运行已验证的归档，并为入口及其模块安装本次运行的环境快照。
+pub fn run_archive_with_environment(
+    bytes: &[u8],
+    options: XarRunOptions,
+    cancellation: Option<xiao_vm::CancellationSource>,
+    official: Option<&dyn xiao_vm::ModuleLoader>,
+    environment: xiao_vm::EnvironmentSnapshot,
+) -> Result<xiao_vm::RunOutcome, XarRunError> {
     let indexed = open_indexed_archive(bytes).map_err(classify_run_error)?;
     validate_archive_context(indexed.index(), &options)?;
     let archive = indexed.verify().map_err(classify_run_error)?;
@@ -290,7 +311,7 @@ pub fn run_archive_with_module_loader(
         archive: &archive,
         official,
     };
-    xiao_vm::run_xiaoc_production_with_features(
+    xiao_vm::run_xiaoc_production_with_environment(
         &entry_bytes,
         options.vm_options,
         options.event_capacity,
@@ -298,6 +319,8 @@ pub fn run_archive_with_module_loader(
         options.capabilities,
         Some(&loader),
         options.runtime_features >> 1,
+        options.arguments,
+        environment,
     )
     .map_err(|error| XarRunError::Validation(format!("入口 `.xiaoc` 执行前校验失败：{error}")))
 }
@@ -548,6 +571,8 @@ fn validate_requirements(
             (4, "native_extension"),
             (5, "stdout"),
             (6, "stdin"),
+            (7, "environment"),
+            (8, xiao_intrinsics::Capability::Crypto.as_str()),
         ]
         .into_iter()
         .filter_map(|(bit, name)| (missing & (1 << bit) != 0).then_some(name))

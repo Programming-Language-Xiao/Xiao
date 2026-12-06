@@ -1,0 +1,186 @@
+{
+  "passed": true,
+  "cases": {
+    "baseline": {
+      "exit_code": 0,
+      "output": "{\"passed\": true, \"core_only\": true, \"files\": 82, \"code_commit\": \"89d782e1\", \"checks\": 22, \"exact\": 4, \"formal_abi_cases\": 17243, \"runtime_tests\": 269, \"active_max\": 48, \"live_runtime_checked\": false, \"scope\": \"B3-2A与B3-3A/B内部；B3-4/B4未开始\"}",
+      "expected_reason": null,
+      "read_only": true,
+      "passed": true,
+      "argv": [
+        "D:\\Programs\\Python\\Python312\\python.exe",
+        "-X",
+        "utf8",
+        "D:\\project\\Xiao\\Xiao\\docs\\DevDocs\\assets\\20o-b2-b\\entry-20261109-b3-cabi\\audit.py",
+        "--root",
+        "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\b3-negative-baseline-08l7uo37\\evidence",
+        "--source-root",
+        "D:\\project\\Xiao\\.b3-cabi\\self-review-3411c506\\objects.git",
+        "--core-only"
+      ]
+    },
+    "manifest": {
+      "exit_code": 1,
+      "output": "B3-CABI证据清单或摘要不符",
+      "expected_reason": "B3-CABI证据清单或摘要不符",
+      "read_only": true,
+      "passed": true,
+      "argv": [
+        "D:\\Programs\\Python\\Python312\\python.exe",
+        "-X",
+        "utf8",
+        "D:\\project\\Xiao\\Xiao\\docs\\DevDocs\\assets\\20o-b2-b\\entry-20261109-b3-cabi\\audit.py",
+        "--root",
+        "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\b3-negative-manifest-4dhpmu0e\\evidence",
+        "--source-root",
+        "D:\\project\\Xiao\\.b3-cabi\\self-review-3411c506\\objects.git",
+        "--core-only"
+      ]
+    },
+    "attributes": {
+      "exit_code": 1,
+      "output": "B3-CABI证据清单或摘要不符",
+      "expected_reason": "B3-CABI证据清单或摘要不符",
+      "read_only": true,
+      "passed": true,
+      "argv": [
+        "D:\\Programs\\Python\\Python312\\python.exe",
+        "-X",
+        "utf8",
+        "D:\\project\\Xiao\\Xiao\\docs\\DevDocs\\assets\\20o-b2-b\\entry-20261109-b3-cabi\\audit.py",
+        "--root",
+        "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\b3-negative-attributes-nkz7r1h5\\evidence",
+        "--source-root",
+        "D:\\project\\Xiao\\.b3-cabi\\self-review-3411c506\\objects.git",
+        "--core-only"
+      ]
+    },
+    "target": {
+      "exit_code": 1,
+      "output": "B3-CABI精确入口命令或测试名不符",
+      "expected_reason": "B3-CABI精确入口命令或测试名不符",
+      "read_only": true,
+      "passed": true,
+      "argv": [
+        "D:\\Programs\\Python\\Python312\\python.exe",
+        "-X",
+        "utf8",
+        "D:\\project\\Xiao\\Xiao\\docs\\DevDocs\\assets\\20o-b2-b\\entry-20261109-b3-cabi\\audit.py",
+        "--root",
+        "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\b3-negative-target-pcpwdh_c\\evidence",
+        "--source-root",
+        "D:\\project\\Xiao\\.b3-cabi\\self-review-3411c506\\objects.git",
+        "--core-only"
+      ]
+    },
+    "runtime": {
+      "exit_code": 1,
+      "output": "B3-CABI Runtime身份与构建记录不符",
+      "expected_reason": "B3-CABI Runtime身份与构建记录不符",
+      "read_only": true,
+      "passed": true,
+      "argv": [
+        "D:\\Programs\\Python\\Python312\\python.exe",
+        "-X",
+        "utf8",
+        "D:\\project\\Xiao\\Xiao\\docs\\DevDocs\\assets\\20o-b2-b\\entry-20261109-b3-cabi\\audit.py",
+        "--root",
+        "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\b3-negative-runtime-1cutpqig\\evidence",
+        "--source-root",
+        "D:\\project\\Xiao\\.b3-cabi\\self-review-3411c506\\objects.git",
+        "--core-only"
+      ]
+    },
+    "pow": {
+      "exit_code": 1,
+      "output": "B3-CABI pow分类或数值距离不符",
+      "expected_reason": "B3-CABI pow分类或数值距离不符",
+      "read_only": true,
+      "passed": true,
+      "argv": [
+        "D:\\Programs\\Python\\Python312\\python.exe",
+        "-X",
+        "utf8",
+        "D:\\project\\Xiao\\Xiao\\docs\\DevDocs\\assets\\20o-b2-b\\entry-20261109-b3-cabi\\audit.py",
+        "--root",
+        "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\b3-negative-pow-marg1y4a\\evidence",
+        "--source-root",
+        "D:\\project\\Xiao\\.b3-cabi\\self-review-3411c506\\objects.git",
+        "--core-only"
+      ]
+    },
+    "closeout_counts": {
+      "exit_code": 1,
+      "output": "B3-CABI收口统计或平台状态不符",
+      "expected_reason": "B3-CABI收口统计或平台状态不符",
+      "read_only": true,
+      "passed": true,
+      "argv": [
+        "D:\\Programs\\Python\\Python312\\python.exe",
+        "-X",
+        "utf8",
+        "D:\\project\\Xiao\\Xiao\\docs\\DevDocs\\assets\\20o-b2-b\\entry-20261109-b3-cabi\\audit.py",
+        "--root",
+        "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\b3-negative-closeout_counts-nawxalcm\\evidence",
+        "--source-root",
+        "D:\\project\\Xiao\\.b3-cabi\\self-review-3411c506\\objects.git",
+        "--core-only"
+      ]
+    },
+    "pow_rule_distance": {
+      "exit_code": 1,
+      "output": "B3-CABI pow规则、可达性或数值距离不符",
+      "expected_reason": "B3-CABI pow规则、可达性或数值距离不符",
+      "read_only": true,
+      "passed": true,
+      "argv": [
+        "D:\\Programs\\Python\\Python312\\python.exe",
+        "-X",
+        "utf8",
+        "D:\\project\\Xiao\\Xiao\\docs\\DevDocs\\assets\\20o-b2-b\\entry-20261109-b3-cabi\\audit.py",
+        "--root",
+        "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\b3-negative-pow_rule_distance-gm218frb\\evidence",
+        "--source-root",
+        "D:\\project\\Xiao\\.b3-cabi\\self-review-3411c506\\objects.git",
+        "--core-only"
+      ]
+    },
+    "c_optimization": {
+      "exit_code": 1,
+      "output": "B3-CABI外部C编译或执行参数不符",
+      "expected_reason": "B3-CABI外部C编译或执行参数不符",
+      "read_only": true,
+      "passed": true,
+      "argv": [
+        "D:\\Programs\\Python\\Python312\\python.exe",
+        "-X",
+        "utf8",
+        "D:\\project\\Xiao\\Xiao\\docs\\DevDocs\\assets\\20o-b2-b\\entry-20261109-b3-cabi\\audit.py",
+        "--root",
+        "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\b3-negative-c_optimization-jx8nn166\\evidence",
+        "--source-root",
+        "D:\\project\\Xiao\\.b3-cabi\\self-review-3411c506\\objects.git",
+        "--core-only"
+      ]
+    },
+    "source_record_identity": {
+      "exit_code": 1,
+      "output": "B3-CABI执行记录源码身份不符",
+      "expected_reason": "B3-CABI执行记录源码身份不符",
+      "read_only": true,
+      "passed": true,
+      "argv": [
+        "D:\\Programs\\Python\\Python312\\python.exe",
+        "-X",
+        "utf8",
+        "D:\\project\\Xiao\\Xiao\\docs\\DevDocs\\assets\\20o-b2-b\\entry-20261109-b3-cabi\\audit.py",
+        "--root",
+        "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\b3-negative-source_record_identity-9tykeds_\\evidence",
+        "--source-root",
+        "D:\\project\\Xiao\\.b3-cabi\\self-review-3411c506\\objects.git",
+        "--core-only"
+      ]
+    }
+  },
+  "scope": "临时复制及明确重建清单的语义反例；不改真实证据"
+}

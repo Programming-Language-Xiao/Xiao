@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "D:\project\Xiao\Xiao\docs\DevDocs\assets\20o-b6\entry-20261203-b6c\replay-matrix.py", line 157, in <module>
+    (pre_version if arguments.mode == "pre" else matrix)(arguments)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "D:\project\Xiao\Xiao\docs\DevDocs\assets\20o-b6\entry-20261203-b6c\replay-matrix.py", line 58, in pre_version
+    check_result("candidate-source", result, 0)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\project\Xiao\Xiao\docs\DevDocs\assets\20o-b6\entry-20261203-b6c\replay-matrix.py", line 37, in check_result
+    assert result["exit_code"] == expected_exit and code == expected_code, (name, result)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('candidate-source', {'type': 'result', 'request_id': 'candidate-source', 'operation': 'run', 'exit_code': 1, 'exit_name': 'source_rejected', 'diagnostics': [{'code': 'X01-PARSE-005', 'message_id': 'x01.parse.unsupported_expression', 'severity': 'error', 'span': {'start': 1027, 'end': 1032}, 'params': {}, 'message': '表达式后存在未预期的语法内容'}, {'code': 'X01-PARSE-005', 'message_id': 'x01.parse.unsupported_expression', 'severity': 'error', 'span': {'start': 1057, 'end': 1061}, 'params': {}, 'message': '表达式后存在未预期的语法内容'}, {'code': 'X01-PARSE-005', 'message_id': 'x01.parse.unsupported_expression', 'severity': 'error', 'span': {'start': 1110, 'end': 1116}, 'params': {}, 'message': '表达式后存在未预期的语法内容'}, {'code': 'X01-PARSE-005', 'message_id': 'x01.parse.unsupported_expression', 'severity': 'error', 'span': {'start': 1278, 'end': 1285}, 'params': {}, 'message': '表达式后存在未预期的语法内容'}], 'report': None, 'events': [], 'metrics': None, 'value': None, 'artifact': None})

@@ -374,7 +374,8 @@ fn collect_expression_calls<'a>(
         | IrExpressionKind::Cast {
             expression: inner, ..
         }
-        | IrExpressionKind::Unary { operand: inner, .. } => collect_expression_calls(inner, calls),
+        | IrExpressionKind::Unary { operand: inner, .. }
+        | IrExpressionKind::Length { value: inner } => collect_expression_calls(inner, calls),
         IrExpressionKind::Binary { left, right, .. } => {
             collect_expression_calls(left, calls);
             collect_expression_calls(right, calls);
@@ -497,7 +498,8 @@ fn expression_children(expression: &IrExpression) -> Vec<&IrExpression> {
         | IrExpressionKind::Unary {
             operand: expression,
             ..
-        } => vec![expression],
+        }
+        | IrExpressionKind::Length { value: expression } => vec![expression],
         IrExpressionKind::Binary { left, right, .. } => vec![left, right],
         IrExpressionKind::Member { object, .. } => vec![object],
         IrExpressionKind::Selector {

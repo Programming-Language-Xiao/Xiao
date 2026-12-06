@@ -1,0 +1,157 @@
+{
+  "platform": "Linux",
+  "target": "x86_64-unknown-linux-gnu",
+  "status": "measured",
+  "batches": 45,
+  "identity_sha256": "8f2e56de1e4872e920538a7aee11d4bd0db745c790cbdf47ab6ea2951aa97b0a",
+  "source": {
+    "commit": "160fbdcdc8eec0fa7da81b83ab8f860e0c704007",
+    "tree": "1091049cd0c79d56c6c0854e6c4e2269c8e0087b",
+    "sha256": "965776568079b6657ff2f2db88dd3407d87e41ebe6217ff7237f9697b16cfd9a"
+  },
+  "runtime": {
+    "native": "1f0ff1bb6655c8d3284f491f6c0c931cecb6fa177fc765effb52625db1eb8900",
+    "vm": "5fb4b22de52db87656462a15fa3901931b167d392f6c72e8ae57ca84d5b29e65"
+  },
+  "ci": {
+    "GITHUB_JOB": "native-regression",
+    "GITHUB_REPOSITORY": "Programming-Language-Xiao/Xiao",
+    "GITHUB_RUN_ATTEMPT": "1",
+    "GITHUB_RUN_ID": "46334812493",
+    "GITHUB_SERVER_URL": "https://github.com",
+    "GITHUB_SHA": "160fbdcdc8eec0fa7da81b83ab8f860e0c704007",
+    "GITHUB_WORKFLOW_SHA": "160fbdcdc8eec0fa7da81b83ab8f860e0c704007",
+    "ImageOS": "ubuntu24",
+    "ImageVersion": "20261122.23.1",
+    "RUNNER_ARCH": "X64",
+    "RUNNER_OS": "Linux"
+  },
+  "metrics": [
+    {
+      "backend": "vm",
+      "records": 256,
+      "seconds": [
+        0.0022481636458333335,
+        0.0022612167291666666,
+        0.0022441489375,
+        0.0022630658125,
+        0.002257062645833333
+      ],
+      "median_seconds": 0.002257062645833333,
+      "peak_increment_bytes": 11517952,
+      "doubling_ratio": null
+    },
+    {
+      "backend": "vm",
+      "records": 512,
+      "seconds": [
+        0.00448416159375,
+        0.0044552224375,
+        0.00446376584375,
+        0.00444768859375,
+        0.0044235161875
+      ],
+      "median_seconds": 0.0044552224375,
+      "peak_increment_bytes": 12562432,
+      "doubling_ratio": 1.9739028713822344
+    },
+    {
+      "backend": "vm",
+      "records": 1024,
+      "seconds": [
+        0.008852127999999999,
+        0.008809085500000001,
+        0.008763415818181818,
+        0.008718469909090908,
+        0.008779948272727272
+      ],
+      "median_seconds": 0.008779948272727272,
+      "peak_increment_bytes": 14131200,
+      "doubling_ratio": 1.9707092958649324
+    },
+    {
+      "backend": "native-o0",
+      "records": 256,
+      "seconds": [
+        0.0006762586687499999,
+        0.0006738007249999999,
+        0.00067974251875,
+        0.00067331636875,
+        0.0006776070375000001
+      ],
+      "median_seconds": 0.0006762586687499999,
+      "peak_increment_bytes": 1167360,
+      "doubling_ratio": null
+    },
+    {
+      "backend": "native-o0",
+      "records": 512,
+      "seconds": [
+        0.001347536425,
+        0.00134571155,
+        0.0013496296,
+        0.0013532828625,
+        0.001344278375
+      ],
+      "median_seconds": 0.001347536425,
+      "peak_increment_bytes": 1163264,
+      "doubling_ratio": 1.992634604582287
+    },
+    {
+      "backend": "native-o0",
+      "records": 1024,
+      "seconds": [
+        0.0027012184791666664,
+        0.0026946701041666667,
+        0.0026922277291666664,
+        0.0027009385833333334,
+        0.0026934748333333337
+      ],
+      "median_seconds": 0.0026946701041666667,
+      "peak_increment_bytes": 1126400,
+      "doubling_ratio": 1.999701124343757
+    },
+    {
+      "backend": "native-o3",
+      "records": 256,
+      "seconds": [
+        0.0006748827312499999,
+        0.0006777627250000001,
+        0.00068455838125,
+        0.0006741050625,
+        0.0006775406125000001
+      ],
+      "median_seconds": 0.0006775406125000001,
+      "peak_increment_bytes": 1101824,
+      "doubling_ratio": null
+    },
+    {
+      "backend": "native-o3",
+      "records": 512,
+      "seconds": [
+        0.001340536225,
+        0.001364943325,
+        0.0013419293375000001,
+        0.001350544075,
+        0.0013490522749999999
+      ],
+      "median_seconds": 0.0013490522749999999,
+      "peak_increment_bytes": 1114112,
+      "doubling_ratio": 1.9911017142164298
+    },
+    {
+      "backend": "native-o3",
+      "records": 1024,
+      "seconds": [
+        0.0026771538541666665,
+        0.0027913363958333333,
+        0.0026796122708333332,
+        0.0026829240625,
+        0.002686391020833333
+      ],
+      "median_seconds": 0.0026829240625,
+      "peak_increment_bytes": 1077248,
+      "doubling_ratio": 1.9887472948370368
+    }
+  ]
+}

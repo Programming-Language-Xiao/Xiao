@@ -1,0 +1,4264 @@
+{
+  "schema_version": 1,
+  "stage": "B7-FINAL",
+  "recorded_on": "2026-12-06",
+  "ci_observed_http_date": "Sun, 06 Dec 2026 06:30:15 GMT",
+  "source": {
+    "repository": "https://github.com/Programming-Language-Xiao/Xiao",
+    "commit": "2e664a3231c00f3d48105c6a78c09dace2c8882b",
+    "tree": "4efbd02298812268c0f153a50623783e676d6230",
+    "branch": "codex/b1-imp-seven-libraries",
+    "runtime_abi": "1.24",
+    "runtime_abi_encoded": 65560,
+    "generator": 32,
+    "archive_index": "1.1",
+    "worktree_tls_git_status_at_start": "M",
+    "worktree_tls_normalized_blob": "cd69fd17e57c8a855398f5b5cb43ebddc9b188b6",
+    "candidate_tls_blob": "cd69fd17e57c8a855398f5b5cb43ebddc9b188b6",
+    "frozen_contract": {
+      "path": "docs/DevDocs/20o-b7-0-freeze.md",
+      "lf_sha256": "39bc8cbea1d6add72fc44c62686af37ec3898c253241db43214cac9f1862faee"
+    },
+    "freeze_manifest": {
+      "path": "docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/freeze.json",
+      "sha256": "71c234c27dfe2fab356c4d63cbea85cb1e693d05f1f41e15a831e4ee66b4d276"
+    },
+    "comparisons": {
+      "8ca9d195": {
+        "commit": "8ca9d1959d89d111e6a3ca9767483a819bf65fa9",
+        "changed_code_and_ci": [
+          "M\t.github/workflows/maintenance-regression.yml",
+          "M\tcore/rust/crates/xiao-driver/src/bin/b3_module_performance.rs",
+          "M\tcore/rust/crates/xiao-driver/tests/20o_b1_probe.rs",
+          "M\tcore/rust/crates/xiao-driver/tests/20o_b2_a_support/resources.rs",
+          "M\tcore/rust/crates/xiao-driver/tests/20o_b3_carrier/concurrency.rs",
+          "M\tcore/rust/crates/xiao-driver/tests/support/b3_env_native.rs",
+          "M\tcore/rust/crates/xiao-runtime/Cargo.toml",
+          "M\tcore/rust/crates/xiao-runtime/src/aead/mod.rs",
+          "M\tcore/rust/crates/xiao-runtime/src/aead/tests.rs",
+          "M\tcore/rust/crates/xiao-runtime/src/crypto.rs",
+          "M\tcore/rust/crates/xiao-runtime/src/crypto_tests.rs",
+          "M\tcore/rust/crates/xiao-runtime/src/hash/mod.rs",
+          "M\tcore/rust/crates/xiao-runtime/src/hmac/mod.rs",
+          "M\tcore/rust/crates/xiao-runtime/src/operation_control.rs",
+          "M\tcore/rust/crates/xiao-runtime/src/tls/mod.rs",
+          "M\tcore/rust/crates/xiao-runtime/src/tls/tests.rs",
+          "A\tcore/rust/crates/xiao-runtime/src/tls/tests/README.md",
+          "A\tcore/rust/crates/xiao-runtime/src/tls/tests/evidence.rs",
+          "A\tcore/rust/crates/xiao-runtime/tests/b7_linux_fork.rs",
+          "A\ttools/gates/b7-evidence.py",
+          "A\ttools/gates/b7-performance.py"
+        ]
+      },
+      "23372019": {
+        "commit": "233720191efaac31887feecf5ae43c204d345e00",
+        "changed_code_and_ci": [
+          "M\tcore/rust/crates/xiao-runtime/src/tls/tests/evidence.rs",
+          "M\ttools/gates/b7-performance.py"
+        ]
+      },
+      "79bc3e31": {
+        "commit": "79bc3e31da43411d9a32b6c57b502d9714ed648a",
+        "changed_code_and_ci": [
+          "M\tcore/rust/crates/xiao-runtime/src/tls/tests/evidence.rs"
+        ]
+      },
+      "5a3a1060": {
+        "commit": "5a3a1060a54d98669125c56cd7ce7aed303a6581",
+        "changed_code_and_ci": [
+          "M\tcore/rust/crates/xiao-runtime/src/tls/tests/evidence.rs"
+        ]
+      }
+    }
+  },
+  "ci": {
+    "maintenance": {
+      "id": 47609797657,
+      "name": "Xiao maintenance regression",
+      "head_sha": "2e664a3231c00f3d48105c6a78c09dace2c8882b",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "event": "push",
+      "path": ".github/workflows/maintenance-regression.yml",
+      "created_at": "2026-12-06T04:45:58Z",
+      "updated_at": "2026-12-06T06:11:37Z",
+      "html_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/47609797657",
+      "jobs": [
+        {
+          "id": 145956618185,
+          "name": "Deterministic parser and artifact security regression",
+          "head_sha": "2e664a3231c00f3d48105c6a78c09dace2c8882b",
+          "run_attempt": 1,
+          "conclusion": "success",
+          "html_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/47609797657/job/145956618185",
+          "started_at": "2026-12-06T04:46:02Z",
+          "completed_at": "2026-12-06T04:48:24Z",
+          "failed_or_cancelled_steps": [],
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 1,
+              "conclusion": "success"
+            },
+            {
+              "name": "Checkout",
+              "number": 2,
+              "conclusion": "success"
+            },
+            {
+              "name": "Setup Rust",
+              "number": 3,
+              "conclusion": "success"
+            },
+            {
+              "name": "Configure locked Cargo and numeric environment",
+              "number": 4,
+              "conclusion": "success"
+            },
+            {
+              "name": "Cache Rust dependencies",
+              "number": 5,
+              "conclusion": "success"
+            },
+            {
+              "name": "Run parser and archive fuzz regressions",
+              "number": 6,
+              "conclusion": "success"
+            },
+            {
+              "name": "Run artifact and archive security boundaries",
+              "number": 7,
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Cache Rust dependencies",
+              "number": 13,
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Checkout",
+              "number": 14,
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "number": 15,
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 145956618369,
+          "name": "Native differential regression (Linux)",
+          "head_sha": "2e664a3231c00f3d48105c6a78c09dace2c8882b",
+          "run_attempt": 1,
+          "conclusion": "success",
+          "html_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/47609797657/job/145956618369",
+          "started_at": "2026-12-06T04:46:03Z",
+          "completed_at": "2026-12-06T05:44:53Z",
+          "failed_or_cancelled_steps": [],
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 1,
+              "conclusion": "success"
+            },
+            {
+              "name": "Checkout",
+              "number": 2,
+              "conclusion": "success"
+            },
+            {
+              "name": "Validate controlled measurement selection",
+              "number": 3,
+              "conclusion": "success"
+            },
+            {
+              "name": "Setup Rust",
+              "number": 4,
+              "conclusion": "success"
+            },
+            {
+              "name": "Configure locked Cargo and numeric environment",
+              "number": 5,
+              "conclusion": "success"
+            },
+            {
+              "name": "Cache Rust dependencies",
+              "number": 6,
+              "conclusion": "success"
+            },
+            {
+              "name": "Install Windows LLVM",
+              "number": 7,
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Build runtime and run native gates",
+              "number": 8,
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Build runtime and run Linux native gates",
+              "number": 9,
+              "conclusion": "success"
+            },
+            {
+              "name": "Build runtime and run macOS native gates",
+              "number": 10,
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Run B3-7A VM tutorial entries",
+              "number": 11,
+              "conclusion": "success"
+            },
+            {
+              "name": "Run B3-7A controlled native tutorial entries",
+              "number": 12,
+              "conclusion": "success"
+            },
+            {
+              "name": "Pack B3-7A tutorial evidence",
+              "number": 13,
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload B3-7A tutorial evidence",
+              "number": 14,
+              "conclusion": "success"
+            },
+            {
+              "name": "Run B4D JSON and TOML tutorial entries",
+              "number": 15,
+              "conclusion": "success"
+            },
+            {
+              "name": "Pack B4D tutorial evidence",
+              "number": 16,
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload B4D tutorial evidence",
+              "number": 17,
+              "conclusion": "success"
+            },
+            {
+              "name": "Run B5D numeric tutorials and host probe",
+              "number": 18,
+              "conclusion": "success"
+            },
+            {
+              "name": "Pack B3-5D log capability evidence",
+              "number": 19,
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload B3-5D log capability evidence",
+              "number": 20,
+              "conclusion": "success"
+            },
+            {
+              "name": "Run and audit B3-5E release log performance",
+              "number": 21,
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload B3-5E release log performance evidence",
+              "number": 22,
+              "conclusion": "success"
+            },
+            {
+              "name": "Run B3-6 carrier native entry with evidence",
+              "number": 23,
+              "conclusion": "success"
+            },
+            {
+              "name": "Pack B3-6 carrier native evidence",
+              "number": 24,
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload B3-6 carrier native evidence",
+              "number": 25,
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload B2-A6 native measurements",
+              "number": 26,
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Upload B1 native measurement report",
+              "number": 27,
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Run B3-4E macOS env coverage",
+              "number": 28,
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Upload B3-4E env performance",
+              "number": 29,
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Run 20D and 20E resource, process and archive fixtures (Windows)",
+              "number": 30,
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Run 20D and 20E resource, process and archive fixtures (Linux and macOS)",
+              "number": 31,
+              "conclusion": "success"
+            },
+            {
+              "name": "Run B3-7G module resource tests (macOS)",
+              "number": 32,
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Upload B3-7G module resource evidence (macOS)",
+              "number": 33,
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Measure B3-7F release module performance",
+              "number": 34,
+              "conclusion": "success"
+            },
+            {
+              "name": "Pack B3-7F module performance evidence",
+              "number": 35,
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload B3-7F module performance evidence",
+              "number": 36,
+              "conclusion": "success"
+            },
+            {
+              "name": "Run and audit B4E JSON and TOML release performance",
+              "number": 37,
+              "conclusion": "success"
+            },
+            {
+              "name": "Pack B4E performance evidence",
+              "number": 38,
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload B4E performance evidence",
+              "number": 39,
+              "conclusion": "success"
+            },
+            {
+              "name": "Run and audit B5D numeric release performance",
+              "number": 40,
+              "conclusion": "success"
+            },
+            {
+              "name": "Pack B5D evidence",
+              "number": 41,
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload B5D evidence",
+              "number": 42,
+              "conclusion": "success"
+            },
+            {
+              "name": "Run B6D tutorials and native host probe",
+              "number": 43,
+              "conclusion": "success"
+            },
+            {
+              "name": "Run B7 tutorials (Windows)",
+              "number": 44,
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Run B7 tutorials (Linux and macOS)",
+              "number": 45,
+              "conclusion": "success"
+            },
+            {
+              "name": "Measure B6D regex host primitive pauses",
+              "number": 46,
+              "conclusion": "success"
+            },
+            {
+              "name": "Run and audit B6D release performance",
+              "number": 47,
+              "conclusion": "success"
+            },
+            {
+              "name": "Measure B7 release performance and RSS",
+              "number": 48,
+              "conclusion": "success"
+            },
+            {
+              "name": "Run B7 evidence probes",
+              "number": 49,
+              "conclusion": "success"
+            },
+            {
+              "name": "Pack B7 evidence",
+              "number": 50,
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload B7 evidence",
+              "number": 51,
+              "conclusion": "success"
+            },
+            {
+              "name": "Pack B6D evidence",
+              "number": 52,
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload B6D evidence",
+              "number": 53,
+              "conclusion": "success"
+            },
+            {
+              "name": "Pack B7 evidence",
+              "number": 54,
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload B7 evidence",
+              "number": 55,
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Cache Rust dependencies",
+              "number": 109,
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Checkout",
+              "number": 110,
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "number": 111,
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 145956618378,
+          "name": "Rust workspace default tests (Linux)",
+          "head_sha": "2e664a3231c00f3d48105c6a78c09dace2c8882b",
+          "run_attempt": 1,
+          "conclusion": "success",
+          "html_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/47609797657/job/145956618378",
+          "started_at": "2026-12-06T04:46:14Z",
+          "completed_at": "2026-12-06T04:58:48Z",
+          "failed_or_cancelled_steps": [],
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 1,
+              "conclusion": "success"
+            },
+            {
+              "name": "Checkout",
+              "number": 2,
+              "conclusion": "success"
+            },
+            {
+              "name": "Validate controlled measurement selection",
+              "number": 3,
+              "conclusion": "success"
+            },
+            {
+              "name": "Setup Rust",
+              "number": 4,
+              "conclusion": "success"
+            },
+            {
+              "name": "Configure locked Cargo and numeric environment",
+              "number": 5,
+              "conclusion": "success"
+            },
+            {
+              "name": "Cache Rust dependencies",
+              "number": 6,
+              "conclusion": "success"
+            },
+            {
+              "name": "Verify B1 exact-count guards",
+              "number": 7,
+              "conclusion": "success"
+            },
+            {
+              "name": "Measure controlled B2-A6 VM",
+              "number": 8,
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Upload B2-A6 VM measurements",
+              "number": 9,
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Verify controlled measurement selection guards",
+              "number": 10,
+              "conclusion": "success"
+            },
+            {
+              "name": "Run default workspace tests",
+              "number": 11,
+              "conclusion": "success"
+            },
+            {
+              "name": "Run B1 VM probe exactly once",
+              "number": 12,
+              "conclusion": "success"
+            },
+            {
+              "name": "Run benchmark workspace tests and driver self-test",
+              "number": 13,
+              "conclusion": "success"
+            },
+            {
+              "name": "Measure controlled B1 VM F10",
+              "number": 14,
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Upload B1 VM measurement report",
+              "number": 15,
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Run B3-7A VM tutorial entries",
+              "number": 16,
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload B3-7A default VM evidence",
+              "number": 17,
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Cache Rust dependencies",
+              "number": 33,
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Checkout",
+              "number": 34,
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "number": 35,
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 145956618387,
+          "name": "Deterministic artifact size regression (Windows baseline)",
+          "head_sha": "2e664a3231c00f3d48105c6a78c09dace2c8882b",
+          "run_attempt": 1,
+          "conclusion": "success",
+          "html_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/47609797657/job/145956618387",
+          "started_at": "2026-12-06T04:46:01Z",
+          "completed_at": "2026-12-06T04:48:23Z",
+          "failed_or_cancelled_steps": [],
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 1,
+              "conclusion": "success"
+            },
+            {
+              "name": "Checkout",
+              "number": 2,
+              "conclusion": "success"
+            },
+            {
+              "name": "Setup Rust",
+              "number": 3,
+              "conclusion": "success"
+            },
+            {
+              "name": "Configure locked Cargo and numeric environment",
+              "number": 4,
+              "conclusion": "success"
+            },
+            {
+              "name": "Cache Rust dependencies",
+              "number": 5,
+              "conclusion": "success"
+            },
+            {
+              "name": "Check deterministic artifact size baseline",
+              "number": 6,
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Cache Rust dependencies",
+              "number": 11,
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Checkout",
+              "number": 12,
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "number": 13,
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 145956618415,
+          "name": "Native differential regression (macOS)",
+          "head_sha": "2e664a3231c00f3d48105c6a78c09dace2c8882b",
+          "run_attempt": 1,
+          "conclusion": "success",
+          "html_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/47609797657/job/145956618415",
+          "started_at": "2026-12-06T04:46:02Z",
+          "completed_at": "2026-12-06T06:03:08Z",
+          "failed_or_cancelled_steps": [],
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 1,
+              "conclusion": "success"
+            },
+            {
+              "name": "Checkout",
+              "number": 2,
+              "conclusion": "success"
+            },
+            {
+              "name": "Validate controlled measurement selection",
+              "number": 3,
+              "conclusion": "success"
+            },
+            {
+              "name": "Setup Rust",
+              "number": 4,
+              "conclusion": "success"
+            },
+            {
+              "name": "Configure locked Cargo and numeric environment",
+              "number": 5,
+              "conclusion": "success"
+            },
+            {
+              "name": "Cache Rust dependencies",
+              "number": 6,
+              "conclusion": "success"
+            },
+            {
+              "name": "Install Windows LLVM",
+              "number": 7,
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Build runtime and run native gates",
+              "number": 8,
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Build runtime and run Linux native gates",
+              "number": 9,
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Build runtime and run macOS native gates",
+              "number": 10,
+              "conclusion": "success"
+            },
+            {
+              "name": "Run B3-7A VM tutorial entries",
+              "number": 11,
+              "conclusion": "success"
+            },
+            {
+              "name": "Run B3-7A controlled native tutorial entries",
+              "number": 12,
+              "conclusion": "success"
+            },
+            {
+              "name": "Pack B3-7A tutorial evidence",
+              "number": 13,
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload B3-7A tutorial evidence",
+              "number": 14,
+              "conclusion": "success"
+            },
+            {
+              "name": "Run B4D JSON and TOML tutorial entries",
+              "number": 15,
+              "conclusion": "success"
+            },
+            {
+              "name": "Pack B4D tutorial evidence",
+              "number": 16,
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload B4D tutorial evidence",
+              "number": 17,
+              "conclusion": "success"
+            },
+            {
+              "name": "Run B5D numeric tutorials and host probe",
+              "number": 18,
+              "conclusion": "success"
+            },
+            {
+              "name": "Pack B3-5D log capability evidence",
+              "number": 19,
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload B3-5D log capability evidence",
+              "number": 20,
+              "conclusion": "success"
+            },
+            {
+              "name": "Run and audit B3-5E release log performance",
+              "number": 21,
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload B3-5E release log performance evidence",
+              "number": 22,
+              "conclusion": "success"
+            },
+            {
+              "name": "Run B3-6 carrier native entry with evidence",
+              "number": 23,
+              "conclusion": "success"
+            },
+            {
+              "name": "Pack B3-6 carrier native evidence",
+              "number": 24,
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload B3-6 carrier native evidence",
+              "number": 25,
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload B2-A6 native measurements",
+              "number": 26,
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Upload B1 native measurement report",
+              "number": 27,
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Run B3-4E macOS env coverage",
+              "number": 28,
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload B3-4E env performance",
+              "number": 29,
+              "conclusion": "success"
+            },
+            {
+              "name": "Run 20D and 20E resource, process and archive fixtures (Windows)",
+              "number": 30,
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Run 20D and 20E resource, process and archive fixtures (Linux and macOS)",
+              "number": 31,
+              "conclusion": "success"
+            },
+            {
+              "name": "Run B3-7G module resource tests (macOS)",
+              "number": 32,
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload B3-7G module resource evidence (macOS)",
+              "number": 33,
+              "conclusion": "success"
+            },
+            {
+              "name": "Measure B3-7F release module performance",
+              "number": 34,
+              "conclusion": "success"
+            },
+            {
+              "name": "Pack B3-7F module performance evidence",
+              "number": 35,
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload B3-7F module performance evidence",
+              "number": 36,
+              "conclusion": "success"
+            },
+            {
+              "name": "Run and audit B4E JSON and TOML release performance",
+              "number": 37,
+              "conclusion": "success"
+            },
+            {
+              "name": "Pack B4E performance evidence",
+              "number": 38,
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload B4E performance evidence",
+              "number": 39,
+              "conclusion": "success"
+            },
+            {
+              "name": "Run and audit B5D numeric release performance",
+              "number": 40,
+              "conclusion": "success"
+            },
+            {
+              "name": "Pack B5D evidence",
+              "number": 41,
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload B5D evidence",
+              "number": 42,
+              "conclusion": "success"
+            },
+            {
+              "name": "Run B6D tutorials and native host probe",
+              "number": 43,
+              "conclusion": "success"
+            },
+            {
+              "name": "Run B7 tutorials (Windows)",
+              "number": 44,
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Run B7 tutorials (Linux and macOS)",
+              "number": 45,
+              "conclusion": "success"
+            },
+            {
+              "name": "Measure B6D regex host primitive pauses",
+              "number": 46,
+              "conclusion": "success"
+            },
+            {
+              "name": "Run and audit B6D release performance",
+              "number": 47,
+              "conclusion": "success"
+            },
+            {
+              "name": "Measure B7 release performance and RSS",
+              "number": 48,
+              "conclusion": "success"
+            },
+            {
+              "name": "Run B7 evidence probes",
+              "number": 49,
+              "conclusion": "success"
+            },
+            {
+              "name": "Pack B7 evidence",
+              "number": 50,
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload B7 evidence",
+              "number": 51,
+              "conclusion": "success"
+            },
+            {
+              "name": "Pack B6D evidence",
+              "number": 52,
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload B6D evidence",
+              "number": 53,
+              "conclusion": "success"
+            },
+            {
+              "name": "Pack B7 evidence",
+              "number": 54,
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload B7 evidence",
+              "number": 55,
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Cache Rust dependencies",
+              "number": 109,
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Checkout",
+              "number": 110,
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "number": 111,
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "id": 145956618419,
+          "name": "Native differential regression (Windows)",
+          "head_sha": "2e664a3231c00f3d48105c6a78c09dace2c8882b",
+          "run_attempt": 1,
+          "conclusion": "success",
+          "html_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/47609797657/job/145956618419",
+          "started_at": "2026-12-06T04:46:01Z",
+          "completed_at": "2026-12-06T06:11:37Z",
+          "failed_or_cancelled_steps": [],
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 1,
+              "conclusion": "success"
+            },
+            {
+              "name": "Checkout",
+              "number": 2,
+              "conclusion": "success"
+            },
+            {
+              "name": "Validate controlled measurement selection",
+              "number": 3,
+              "conclusion": "success"
+            },
+            {
+              "name": "Setup Rust",
+              "number": 4,
+              "conclusion": "success"
+            },
+            {
+              "name": "Configure locked Cargo and numeric environment",
+              "number": 5,
+              "conclusion": "success"
+            },
+            {
+              "name": "Cache Rust dependencies",
+              "number": 6,
+              "conclusion": "success"
+            },
+            {
+              "name": "Install Windows LLVM",
+              "number": 7,
+              "conclusion": "success"
+            },
+            {
+              "name": "Build runtime and run native gates",
+              "number": 8,
+              "conclusion": "success"
+            },
+            {
+              "name": "Build runtime and run Linux native gates",
+              "number": 9,
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Build runtime and run macOS native gates",
+              "number": 10,
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Run B3-7A VM tutorial entries",
+              "number": 11,
+              "conclusion": "success"
+            },
+            {
+              "name": "Run B3-7A controlled native tutorial entries",
+              "number": 12,
+              "conclusion": "success"
+            },
+            {
+              "name": "Pack B3-7A tutorial evidence",
+              "number": 13,
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload B3-7A tutorial evidence",
+              "number": 14,
+              "conclusion": "success"
+            },
+            {
+              "name": "Run B4D JSON and TOML tutorial entries",
+              "number": 15,
+              "conclusion": "success"
+            },
+            {
+              "name": "Pack B4D tutorial evidence",
+              "number": 16,
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload B4D tutorial evidence",
+              "number": 17,
+              "conclusion": "success"
+            },
+            {
+              "name": "Run B5D numeric tutorials and host probe",
+              "number": 18,
+              "conclusion": "success"
+            },
+            {
+              "name": "Pack B3-5D log capability evidence",
+              "number": 19,
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload B3-5D log capability evidence",
+              "number": 20,
+              "conclusion": "success"
+            },
+            {
+              "name": "Run and audit B3-5E release log performance",
+              "number": 21,
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload B3-5E release log performance evidence",
+              "number": 22,
+              "conclusion": "success"
+            },
+            {
+              "name": "Run B3-6 carrier native entry with evidence",
+              "number": 23,
+              "conclusion": "success"
+            },
+            {
+              "name": "Pack B3-6 carrier native evidence",
+              "number": 24,
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload B3-6 carrier native evidence",
+              "number": 25,
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload B2-A6 native measurements",
+              "number": 26,
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Upload B1 native measurement report",
+              "number": 27,
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Run B3-4E macOS env coverage",
+              "number": 28,
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Upload B3-4E env performance",
+              "number": 29,
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Run 20D and 20E resource, process and archive fixtures (Windows)",
+              "number": 30,
+              "conclusion": "success"
+            },
+            {
+              "name": "Run 20D and 20E resource, process and archive fixtures (Linux and macOS)",
+              "number": 31,
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Run B3-7G module resource tests (macOS)",
+              "number": 32,
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Upload B3-7G module resource evidence (macOS)",
+              "number": 33,
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Measure B3-7F release module performance",
+              "number": 34,
+              "conclusion": "success"
+            },
+            {
+              "name": "Pack B3-7F module performance evidence",
+              "number": 35,
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload B3-7F module performance evidence",
+              "number": 36,
+              "conclusion": "success"
+            },
+            {
+              "name": "Run and audit B4E JSON and TOML release performance",
+              "number": 37,
+              "conclusion": "success"
+            },
+            {
+              "name": "Pack B4E performance evidence",
+              "number": 38,
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload B4E performance evidence",
+              "number": 39,
+              "conclusion": "success"
+            },
+            {
+              "name": "Run and audit B5D numeric release performance",
+              "number": 40,
+              "conclusion": "success"
+            },
+            {
+              "name": "Pack B5D evidence",
+              "number": 41,
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload B5D evidence",
+              "number": 42,
+              "conclusion": "success"
+            },
+            {
+              "name": "Run B6D tutorials and native host probe",
+              "number": 43,
+              "conclusion": "success"
+            },
+            {
+              "name": "Run B7 tutorials (Windows)",
+              "number": 44,
+              "conclusion": "success"
+            },
+            {
+              "name": "Run B7 tutorials (Linux and macOS)",
+              "number": 45,
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Measure B6D regex host primitive pauses",
+              "number": 46,
+              "conclusion": "success"
+            },
+            {
+              "name": "Run and audit B6D release performance",
+              "number": 47,
+              "conclusion": "success"
+            },
+            {
+              "name": "Measure B7 release performance and RSS",
+              "number": 48,
+              "conclusion": "success"
+            },
+            {
+              "name": "Run B7 evidence probes",
+              "number": 49,
+              "conclusion": "success"
+            },
+            {
+              "name": "Pack B7 evidence",
+              "number": 50,
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload B7 evidence",
+              "number": 51,
+              "conclusion": "success"
+            },
+            {
+              "name": "Pack B6D evidence",
+              "number": 52,
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload B6D evidence",
+              "number": 53,
+              "conclusion": "success"
+            },
+            {
+              "name": "Pack B7 evidence",
+              "number": 54,
+              "conclusion": "success"
+            },
+            {
+              "name": "Upload B7 evidence",
+              "number": 55,
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Cache Rust dependencies",
+              "number": 109,
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Checkout",
+              "number": 110,
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "number": 111,
+              "conclusion": "success"
+            }
+          ]
+        }
+      ],
+      "attempt_requested": 2,
+      "attempt_queried": 1,
+      "attempt_matches_request": false,
+      "attempt_2_endpoint": {
+        "url": "https://api.github.com/repos/Programming-Language-Xiao/Xiao/actions/runs/47609797657/attempts/2/jobs",
+        "http_status": 404,
+        "http_date": "Sun, 06 Dec 2026 06:30:15 GMT"
+      },
+      "attempt_2_availability": "GitHub 返回 HTTP 404。当前运行只列出 attempt 1，另用 filter=all 和提交 check-runs 核对。",
+      "log_archive": {
+        "path": "maintenance-1-logs.zip",
+        "bytes": 1071708,
+        "sha256": "358cc02cf9f9a60375a45f6f3ead4ed40de65c8ed91830d09fa9dabd118903aa",
+        "url": "https://api.github.com/repos/Programming-Language-Xiao/Xiao/actions/runs/47609797657/attempts/1/logs"
+      },
+      "raw_gate_observations": [
+        {
+          "member": "Native differential regression (Linux)/9_Build runtime and run Linux native gates.txt",
+          "sha256": "85f3e5828b68b48e63203feba3cec56b69f2e460405b4658387e35fa5ef2f611",
+          "bytes": 559531,
+          "observations": [
+            "2026-12-06T04:47:03.6007609Z   XIAO_B1_F10: 0",
+            "2026-12-06T04:49:24.0553411Z test aead::tests::b7_aead_corpus ... ok",
+            "2026-12-06T04:49:24.0751626Z test aead::tests::frozen_contract ... ok",
+            "2026-12-06T04:49:24.4721176Z test crypto::tests::b7_hash_hmac_corpus ... ok",
+            "2026-12-06T04:49:24.4740534Z test crypto::tests::message_scratch_zeroized ... ok",
+            "2026-12-06T04:49:24.4845430Z test csprng::tests::frozen_contract ... ok",
+            "2026-12-06T04:49:24.5431358Z test hash::tests::frozen_contract ... ok",
+            "2026-12-06T04:49:24.5650416Z test hmac::tests::frozen_contract ... ok",
+            "2026-12-06T04:49:26.9935576Z test tls::tests::frozen_contract ... ok",
+            "2026-12-06T04:49:32.5152850Z test abi_string_reads_do_not_copy_the_entire_source ... ok",
+            "2026-12-06T05:04:55.7276349Z test b1_capabilities_match_native_golden_outputs ... ok"
+          ]
+        },
+        {
+          "member": "Native differential regression (macOS)/10_Build runtime and run macOS native gates.txt",
+          "sha256": "6c15438234ac8090c205d51ad0677b198a8ced5cb9d7e5cd4ca5afcd4ca5aa56",
+          "bytes": 504158,
+          "observations": [
+            "2026-12-06T04:47:59.8971020Z   XIAO_B1_F10: 0",
+            "2026-12-06T04:52:01.4656350Z test aead::tests::b7_aead_corpus ... ok",
+            "2026-12-06T04:52:01.5290080Z test aead::tests::frozen_contract ... ok",
+            "2026-12-06T04:52:01.8280600Z test crypto::tests::b7_hash_hmac_corpus ... ok",
+            "2026-12-06T04:52:01.8392010Z test crypto::tests::message_scratch_zeroized ... ok",
+            "2026-12-06T04:52:01.9858240Z test csprng::tests::frozen_contract ... ok",
+            "2026-12-06T04:52:02.1069510Z test hash::tests::frozen_contract ... ok",
+            "2026-12-06T04:52:02.1371140Z test hmac::tests::frozen_contract ... ok",
+            "2026-12-06T04:52:05.4295850Z test tls::tests::frozen_contract ... ok",
+            "2026-12-06T04:52:14.4749160Z test abi_string_reads_do_not_copy_the_entire_source ... ok",
+            "2026-12-06T05:16:39.8621040Z test b1_capabilities_match_native_golden_outputs ... ok"
+          ]
+        },
+        {
+          "member": "Native differential regression (Windows)/8_Build runtime and run native gates.txt",
+          "sha256": "9530459c1fb429e550e2c613636601bb3d1af3482c48987f5ac41e446639aa0e",
+          "bytes": 505382,
+          "observations": [
+            "2026-12-06T04:47:44.3362112Z   XIAO_B1_F10: 0",
+            "2026-12-06T04:51:23.4069977Z test aead::tests::b7_aead_corpus ... ok",
+            "2026-12-06T04:51:23.4219773Z test aead::tests::frozen_contract ... ok",
+            "2026-12-06T04:51:24.0562240Z test crypto::tests::b7_hash_hmac_corpus ... ok",
+            "2026-12-06T04:51:24.0592209Z test crypto::tests::message_scratch_zeroized ... ok",
+            "2026-12-06T04:51:24.0731285Z test csprng::tests::frozen_contract ... ok",
+            "2026-12-06T04:51:24.2336842Z test hash::tests::frozen_contract ... ok",
+            "2026-12-06T04:51:24.2734154Z test hmac::tests::frozen_contract ... ok",
+            "2026-12-06T04:51:27.4117797Z test tls::tests::frozen_contract ... ok",
+            "2026-12-06T04:51:35.5501227Z test abi_string_reads_do_not_copy_the_entire_source ... ok",
+            "2026-12-06T04:54:04.5400413Z test b1_capabilities_match_native_golden_outputs ... ok"
+          ]
+        }
+      ],
+      "b1_regression": {
+        "linux_default_job": 145956618378,
+        "b1_f10_executed": false,
+        "library_count": 7,
+        "entry_count": 20,
+        "resource_count": 17,
+        "exact_guard_count": 28,
+        "guards_and_vm_log": {
+          "member": "4_Rust workspace default tests (Linux).txt",
+          "sha256": "a3ecb9f825a54d8513d536454d6d0c2d0d433643ea7e334b3c01e52dfc75f7b2",
+          "guard_observations": [
+            "2026-12-06T04:46:55.3473525Z B1-GUARDS path=default passed=7 total=7",
+            "2026-12-06T04:46:55.3753901Z B1-GUARDS path=Linux passed=7 total=7",
+            "2026-12-06T04:46:55.4037117Z B1-GUARDS path=macOS passed=7 total=7",
+            "2026-12-06T04:46:59.9444042Z B1-GUARDS path=Windows passed=7 total=7",
+            "2026-12-06T04:46:59.9470686Z B1-GUARDS passed=28 total=28; 仅验证计数脚本，不是 VM/native 三平台执行证据。",
+            "2026-12-06T04:48:17.9060282Z \u001b[1m\u001b[92m     Running\u001b[0m unittests src/lib.rs (core/rust/target/debug/deps/xiao_bytecode-eaae463fbbb03bad)",
+            "2026-12-06T04:48:17.9125283Z test sig::tests::zero_intrinsic_id_is_preserved_for_validator_rejection ... ok",
+            "2026-12-06T04:48:17.9128444Z test verify::tests::production_entry_rejects_unsupported_as_internal_error ... ok"
+          ]
+        },
+        "native_job_ids": [
+          145956618369,
+          145956618419,
+          145956618415
+        ]
+      }
+    },
+    "workspace_gates": {
+      "id": 47609797685,
+      "name": "Xiao workspace gates",
+      "head_sha": "2e664a3231c00f3d48105c6a78c09dace2c8882b",
+      "run_attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "event": "push",
+      "path": ".github/workflows/workspace-gates.yml",
+      "created_at": "2026-12-06T04:45:58Z",
+      "updated_at": "2026-12-06T05:01:02Z",
+      "html_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/47609797685",
+      "jobs": [
+        {
+          "id": 145956618119,
+          "name": "Linux workspace gates",
+          "head_sha": "2e664a3231c00f3d48105c6a78c09dace2c8882b",
+          "run_attempt": 1,
+          "conclusion": "success",
+          "html_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/47609797685/job/145956618119",
+          "started_at": "2026-12-06T04:46:00Z",
+          "completed_at": "2026-12-06T05:01:02Z",
+          "failed_or_cancelled_steps": [],
+          "steps": [
+            {
+              "name": "Set up job",
+              "number": 1,
+              "conclusion": "success"
+            },
+            {
+              "name": "Checkout",
+              "number": 2,
+              "conclusion": "success"
+            },
+            {
+              "name": "Setup Bun",
+              "number": 3,
+              "conclusion": "success"
+            },
+            {
+              "name": "Setup Rust",
+              "number": 4,
+              "conclusion": "success"
+            },
+            {
+              "name": "Configure locked Cargo and numeric environment",
+              "number": 5,
+              "conclusion": "success"
+            },
+            {
+              "name": "Run workspace gates",
+              "number": 6,
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Setup Bun",
+              "number": 11,
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Checkout",
+              "number": 12,
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "number": 13,
+              "conclusion": "success"
+            }
+          ]
+        }
+      ],
+      "log_archive": {
+        "path": "workspace-1-logs.zip",
+        "bytes": 135728,
+        "sha256": "055e9c95cc794b4aa3b26910cf1f1ecc97906a659f3a1f58c5444f8b2891053d",
+        "url": "https://api.github.com/repos/Programming-Language-Xiao/Xiao/actions/runs/47609797685/attempts/1/logs"
+      },
+      "raw_gate_observations": [
+        {
+          "member": "0_Linux workspace gates.txt",
+          "sha256": "3958681a1f547d9c2edea91839528fec0203498bcad69ced1334e4fa1f0167f1",
+          "bytes": 952746,
+          "observations": [
+            "2026-12-06T04:46:45.6351754Z -- cargo fmt --check --",
+            "2026-12-06T04:46:48.8481266Z $ bun tools/repo-check/src/cli.ts all && bun run check:clippy && bun run check:lock",
+            "2026-12-06T04:47:49.2623612Z -- bun run check:coverage --",
+            "2026-12-06T04:48:29.6301476Z 10Z-PERFORMANCE-DRIVER self-test bootstrap_byte_identical=true semantic_guard_rejects_wrong_value=true",
+            "2026-12-06T04:48:29.6359995Z -- B3-5E log evidence self-test --",
+            "2026-12-06T05:01:00.0278567Z  0 fail",
+            "2026-12-06T05:01:00.1278537Z  0 fail",
+            "2026-12-06T05:01:00.1908832Z  0 fail"
+          ]
+        }
+      ]
+    },
+    "platforms": {
+      "Windows": {
+        "target": "x86_64-pc-windows-msvc",
+        "object_format": "coff",
+        "job": 145956618419,
+        "attempt": 1,
+        "archive_inner_member": "b7-7a-47609797657-1.tar.gz",
+        "zip_bytes": 96431331,
+        "zip_sha256": "0cb52d12424ae9d97828dbecc071236ba58437801141849c5cf5246e1600dba4",
+        "member_count": 1170,
+        "evidence_manifest_hashes": {
+          "performance/performance.json": "809d678fbd2a4d4750e0ab73b8131de70bc7074cc35f3b75c3e80a91b4406fa7",
+          "performance/identity.json": "f365b5b9bebe28290e1e93ff71accc975bd887f15686c9e9e2341b81d903df2e",
+          "performance/runtime-build.jsonl": "11465cf5bd12a2fe8cbd30a0a0e4d2da40575b23b89515a1b7430acd0c026a2f",
+          "performance/source-before.json": "49215ad3cdb65e14dd34a7a745ad37cba25ee96a6d1f7360bba15d6fe1b6fd9c",
+          "tutorials/identity.json": "7e1ded919ef630f5d4049c3ee29b34b7d60c4f2925d25f97516ce5f43a016a2b",
+          "tutorials/runtime-build.jsonl": "11465cf5bd12a2fe8cbd30a0a0e4d2da40575b23b89515a1b7430acd0c026a2f",
+          "tutorials/tutorials.json": "33163970b724f12096d96c95d55d6037a64764b702b494adf6d35f16f61b17c2"
+        },
+        "git_source_paths_recomputed": 13,
+        "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: x86_64-pc-windows-msvc\nrelease: 1.96.0\nLLVM version: 22.1.2",
+        "controlled_llvm": "23.1.6",
+        "linker_version_first_line": [
+          "Microsoft (R) Incremental Linker Version 14.52.37029.0"
+        ],
+        "static_runtime": {
+          "bytes": 44703812,
+          "path": "D:\\a\\Xiao\\Xiao\\core\\rust\\target\\release\\xiao_runtime.lib",
+          "sha256": "bca8ba44d42839a7d14f07d54826cc692ca708dc798bfc91e6a00e895aa4418f"
+        },
+        "vm_release_sample_assets": [
+          {
+            "bytes": 14622208,
+            "path": "b3_module_performance.exe",
+            "sha256": "131607fa5222a9570f98d9a11202c2a085f5d612f7c9976ca44390aa72ae4342"
+          },
+          {
+            "bytes": 15203118,
+            "path": "libxiao_runtime-c6031f4122b8ff3c.rlib",
+            "sha256": "ea85213b4a47800c3aca927fd002169f6ff3c9d1307840fd330a68a3601246fc"
+          },
+          {
+            "bytes": 6187,
+            "path": "worker.o",
+            "sha256": "ff3aef450ef6ca069f60f73407d7cf887683141de3444ec2780c12dbfd2dce20"
+          }
+        ],
+        "checkout_dual_lock": {
+          "core/rust/Cargo.lock": {
+            "bytes": 23026,
+            "path": "core/rust/Cargo.lock",
+            "sha256": "e4a41fb4f123f8c66edca43da0c03e7325a78fa8e80bd45a10e8833b8f3872ef"
+          },
+          "tests/benchmarks/Cargo.lock": {
+            "bytes": 22607,
+            "path": "tests/benchmarks/Cargo.lock",
+            "sha256": "04e41b29c4dbac74ff3b4b1ac44ac1f3bc4c4aadaab563bd1959a388c6b54ba1"
+          }
+        },
+        "tutorials": {
+          "exact_count": 10,
+          "vm_runs": 10,
+          "native_runs": [
+            {
+              "member": "tutorials/hash-native/as-written-o0/program.exe",
+              "sha256": "f516ef70880bae90aa381181fb669db2b8c1596df4d4d96a9a48041cd19404c8",
+              "map_sha256": "8feeaf54f019cb139fa8b436b784a29b3eb73d4df1516d632d1a2aae4882728e"
+            },
+            {
+              "member": "tutorials/hash-native/as-written-o3/program.exe",
+              "sha256": "0490a7c0ee430eede56b42bb67f421ea305a2cecb3f260d49be7cbad3844c945",
+              "map_sha256": "ba001cc5504c4f83d157b44cff1f07eae4412a720134727f0b74f463e107c442"
+            },
+            {
+              "member": "tutorials/hash-native/swapped-o0/program.exe",
+              "sha256": "28c0a0959221fb582916628c10da92a2f3e0c33672c1d4018236f4242617b4af",
+              "map_sha256": "244c6fd90f801063fdedbec752719789c6c2b6e2f561173ed8f0a347fc9d0755"
+            },
+            {
+              "member": "tutorials/hash-native/swapped-o3/program.exe",
+              "sha256": "9108e9771aa2fe4957291251d36d977e79de1b6f977429dee793f9ad0bcd0f7e",
+              "map_sha256": "b4ef03fcb6c2119a05b7caedae40b2e80952b25fdd98dfccec0d86be87a3bede"
+            },
+            {
+              "member": "tutorials/hmac-native/as-written-o0/program.exe",
+              "sha256": "afc742321a2710c6652f4fe7a6e534333325303802c1069a3bd71f8ed3c849b5",
+              "map_sha256": "9f6e5e4fcaa938804fdb553e6650eb7a8f68366c6f8840e8ce57c48e9082e83f"
+            },
+            {
+              "member": "tutorials/hmac-native/as-written-o3/program.exe",
+              "sha256": "f57cb48b5de85de9bdc7f722d87dc88d36d0dcb66f04ec038b846eddcd720d82",
+              "map_sha256": "95b346e2fd36410cd9dafe7751c77a588bbc29a5e0fe7cd94f109cf82ec595e9"
+            },
+            {
+              "member": "tutorials/hmac-native/swapped-o0/program.exe",
+              "sha256": "1e9da31954d92af69feec848918b2bdb4ad5d242491ab0a3748cd060936c7c6c",
+              "map_sha256": "3e452fb16bb59f12d1654e3f1e5e0f151c30c88513135fbe5a1b7d0c5d52d1f5"
+            },
+            {
+              "member": "tutorials/hmac-native/swapped-o3/program.exe",
+              "sha256": "9bf38a1d313f496c3742206b50256af544963e0ad5c75e09640b7b35cdabc3b9",
+              "map_sha256": "369f04da94f8014f54d772c9daaee547e12d4d616934ab72f5409ed849a003fc"
+            },
+            {
+              "member": "tutorials/csprng-native/as-written-o0/program.exe",
+              "sha256": "9b5381daaf42b97b82677eced926323f6beb6da73c833187b068e351e19433f7",
+              "map_sha256": "58646916bbab1024a4984634bdc2bb5c7b7e223767e4f6f4f324720c3ae776c2"
+            },
+            {
+              "member": "tutorials/csprng-native/as-written-o3/program.exe",
+              "sha256": "7776a9e2cb19b7a8ab518add490283b7b0a6d181bc6ad72a8d398602e1c5e855",
+              "map_sha256": "07998e5a075496bbb7a7c9e0377ce9610492ddf9940a428814f2bd1e75ca3fac"
+            },
+            {
+              "member": "tutorials/csprng-native/swapped-o0/program.exe",
+              "sha256": "38f5ec730a7a7240d123c62ec4869e01b025620141f6ebe260587103f4e8cf54",
+              "map_sha256": "a0ff27d92389da4e1e9bf0ebb932823dfe2c72816e144cd4f88e8a679522fc34"
+            },
+            {
+              "member": "tutorials/csprng-native/swapped-o3/program.exe",
+              "sha256": "6fa329b61d060193f2e3fddeb30958d8ce6741e3817e7b7f8616fce098137cb2",
+              "map_sha256": "1faffe270b3640aa484e266d65a6d78a7e226f9f66cbb0a22117d55fa32054fc"
+            },
+            {
+              "member": "tutorials/aead-native/as-written-o0/program.exe",
+              "sha256": "3dd2e22f46aff2a94368f4dbfda6c8dc2ae1c97c033c28d4216d990b8781fcc3",
+              "map_sha256": "4e2ca7a75e14c903440d7f8b288dfc87cbc63aaf1c27a5df61a5c43a79d0bbad"
+            },
+            {
+              "member": "tutorials/aead-native/as-written-o3/program.exe",
+              "sha256": "81cad6d10593f30ba0123972b626012e4c079693d33dc49772aebf24951237ff",
+              "map_sha256": "f6383aac504d0812ff7f502d20e345e56dd01aeac9e2a2eccd9dc8057afee283"
+            },
+            {
+              "member": "tutorials/aead-native/swapped-o0/program.exe",
+              "sha256": "716cf32e6151965a5f955fa962966bb22e1affc8067667ae77c34c37bb26aa58",
+              "map_sha256": "d33cf76585f19855c5cbab4332cef8f826ece64a5febd48668ddec32b28fd126"
+            },
+            {
+              "member": "tutorials/aead-native/swapped-o3/program.exe",
+              "sha256": "84f7f1209f1ebb14b92d7e9fbfee6adb21ce50ba703ddcbdfe6b47451c345b83",
+              "map_sha256": "4e9bb5e33ca535f8ba8fcaa6693904aba487efdcb452bf69d1e55f16220f193c"
+            },
+            {
+              "member": "tutorials/tls-native/as-written-o0/program.exe",
+              "sha256": "a43e0e3a79890e436d0e07155eb96574ae32764c19040d95845ae47953fd0c9a",
+              "map_sha256": "7aed63c866fdf39e21891892c58efe5b105ee8d11e7c27af040cfa05ae3113de"
+            },
+            {
+              "member": "tutorials/tls-native/as-written-o3/program.exe",
+              "sha256": "26969a129aaf4416ddebff37f5a30101df5d1cf0b660e54a9d1a1e1d56a8f3e6",
+              "map_sha256": "6b1c9c553437627538d6ea057dae5e600cb7f9f89400bfb123b69e6b6b5f9420"
+            },
+            {
+              "member": "tutorials/tls-native/swapped-o0/program.exe",
+              "sha256": "a942bde72b1060ded2321c24cb75b4cedc2e20d2f71a781f7848f1487ce7141e",
+              "map_sha256": "34f82a6a179baade2fc79bdf452ca374c33547ab0b556ff18c4e5f3410ebfa24"
+            },
+            {
+              "member": "tutorials/tls-native/swapped-o3/program.exe",
+              "sha256": "09064ce4d12cb9de402fcb80659d4ada43118d2aeb551b2f3721e88dddb78cc1",
+              "map_sha256": "96dc8f767c339343be03f8f5648e96aa57c1382238973b009e0fe7ff535b8901"
+            }
+          ]
+        },
+        "performance": {
+          "groups": 45,
+          "samples": 225,
+          "ratios": {
+            "aead": {
+              "native-o0": {
+                "32->64": 1.9937251132109237
+              },
+              "native-o3": {
+                "32->64": 2.0160755866021853
+              },
+              "vm": {
+                "32->64": 1.9437829441128216
+              }
+            },
+            "csprng": {
+              "native-o0": {
+                "32->64": 1.8385645829654713
+              },
+              "native-o3": {
+                "32->64": 1.8354113974045414
+              },
+              "vm": {
+                "32->64": 1.1960305824481157
+              }
+            },
+            "hash": {
+              "native-o0": {
+                "32->64": 1.9494599129893908
+              },
+              "native-o3": {
+                "32->64": 1.9398112547972914
+              },
+              "vm": {
+                "32->64": 1.7810691906004472
+              }
+            },
+            "hmac": {
+              "native-o0": {
+                "32->64": 1.919092821397996
+              },
+              "native-o3": {
+                "32->64": 1.8864015162530439
+              },
+              "vm": {
+                "32->64": 1.7657618592093118
+              }
+            },
+            "tls": {
+              "native-o0": {
+                "4->8": 2.1244837844535613,
+                "8->16": 1.9852604705786618
+              },
+              "native-o3": {
+                "4->8": 2.1335241878892437,
+                "8->16": 1.9503927450318244
+              },
+              "vm": {
+                "4->8": 1.9924131700058476,
+                "8->16": 2.0062405780869286
+              }
+            }
+          },
+          "window_ms_min_max": [
+            75.0001,
+            77.1003
+          ],
+          "max_batch_seconds": 0.4555768,
+          "max_host_call_ms": 1.8774,
+          "max_entropy_bearing_call_ms": 0.8513,
+          "max_rss_mib": {
+            "aead": 21.90234375,
+            "csprng": 9.62890625,
+            "hash": 9.546875,
+            "hmac": 9.37890625,
+            "tls": 9.640625
+          },
+          "over_original_rss_cap": []
+        },
+        "issues": [],
+        "artifact": {
+          "id": 15973387263,
+          "name": "b7-7a-Windows-47609797657-1",
+          "path": "b7-Windows-1.zip",
+          "bytes": 96431331,
+          "sha256": "0cb52d12424ae9d97828dbecc071236ba58437801141849c5cf5246e1600dba4",
+          "api_url": "https://api.github.com/repos/Programming-Language-Xiao/Xiao/actions/artifacts/15973387263/zip",
+          "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/47609797657/artifacts/15973387263"
+        },
+        "tls_evidence": {
+          "id": 15974030600,
+          "name": "b7-evidence-Windows-47609797657-1",
+          "path": "evidence-Windows-1.zip",
+          "bytes": 1217,
+          "sha256": "f3344881a380ba5c36709d40a57e0326a9b06a35c8f55a9a84f525feb85a2f5a",
+          "api_url": "https://api.github.com/repos/Programming-Language-Xiao/Xiao/actions/artifacts/15974030600/zip",
+          "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/47609797657/artifacts/15974030600",
+          "inner_archive": "b7-evidence-47609797657-1.tar.gz",
+          "members": {
+            "b7-evidence-47609797657-1/evidence.exit": {
+              "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354",
+              "bytes": 3
+            },
+            "b7-evidence-47609797657-1/evidence.json": {
+              "sha256": "883d1dd80f5775c0740a82dc22a1fd0ea79ad291249608dad4d91cfb2602347e",
+              "bytes": 636
+            },
+            "b7-evidence-47609797657-1/evidence.stderr.log": {
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "bytes": 0
+            },
+            "b7-evidence-47609797657-1/evidence.stdout.log": {
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "bytes": 0
+            },
+            "b7-evidence-47609797657-1/tls-evidence.log": {
+              "sha256": "bfc9ad87f5ee58d99c1d55518d7292f174a0a215651f9b921e7418c3a6cf8ca3",
+              "bytes": 736
+            }
+          },
+          "gate": {
+            "target": "x86_64-pc-windows-msvc",
+            "env": {
+              "GITHUB_SHA": "2e664a3231c00f3d48105c6a78c09dace2c8882b",
+              "GITHUB_RUN_ID": "47609797657",
+              "GITHUB_RUN_ATTEMPT": "1"
+            },
+            "entries": [
+              {
+                "name": "tls-evidence",
+                "argv": [
+                  "cargo",
+                  "test",
+                  "--locked",
+                  "--manifest-path",
+                  "core/rust/Cargo.toml",
+                  "-p",
+                  "xiao-runtime",
+                  "--lib",
+                  "--features",
+                  "b7-evidence",
+                  "tls::tests::evidence",
+                  "--",
+                  "--test-threads=1"
+                ],
+                "exit": 0,
+                "log": "tls-evidence.log"
+              }
+            ],
+            "tls_passed": [
+              "tls::tests::evidence::b7_protected_budget",
+              "tls::tests::evidence::b7_rfc8448_messages",
+              "tls::tests::evidence::b7_tls_certificate_message_size",
+              "tls::tests::evidence::b7_tls_corpus",
+              "tls::tests::evidence::b7_tls_worst_case"
+            ]
+          }
+        },
+        "hmac_32_kib": {
+          "o0": {
+            "image_member": "performance/hmac/32/o0.exe",
+            "image_sha256": "277a4c090fd8a6d3e2cb633dff7c4ec20362819e14708e6d60ee63add68387ce",
+            "map_member": "performance/hmac/32/o0.exe.map",
+            "map_sha256": "a882bdf6fa829d8203569efeb09d0f57daedfa958a4c78fad765781e3c3b0fa2",
+            "symbols": {
+              "verify": {
+                "symbol": "_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E",
+                "address": "0x140033230",
+                "read_bytes": 2272,
+                "disassembly_sha256": "8d51fd56df699897ebf42bd9bf4f1f4c9aa8cd1f98d347a517cc26c551d2fbd3"
+              },
+              "compare": {
+                "symbol": "_ZN54_$LT$$u5b$T$u5d$$u20$as$u20$subtle..ConstantTimeEq$GT$5ct_eq17h94c2dd711c0d0a2dE",
+                "address": "0x14003a940",
+                "read_bytes": 85,
+                "disassembly_sha256": "4778ca7bd3cab952792de7e9d6d9854a7bae4f19ceba7e30f4f3c9a364257e41"
+              },
+              "black_box": {
+                "symbol": "_ZN6subtle9black_box17hede518d7b71e1b01E",
+                "address": "0x140124af0",
+                "read_bytes": 16,
+                "disassembly_sha256": "8d09ed3215f9e147cae476c99172e0f5aaf8841798f0aa91cd54ff507f5fec86"
+              }
+            },
+            "verify_compare_reference": [
+              "140033a66: e8 d5 6e 00 00              \tcallq\t0x14003a940 <.text+0x39940>"
+            ],
+            "compare_loads_and_branches": [
+              "14003a94b: 4c 39 ca                    \tcmpq\t%r9, %rdx",
+              "14003a94e: 75 31                       \tjne\t0x14003a981 <.text+0x39981>",
+              "14003a964: 41 0f b6 0c 06              \tmovzbl\t(%r14,%rax), %ecx",
+              "14003a969: 3a 0c 06                    \tcmpb\t(%rsi,%rax), %cl",
+              "14003a96c: 0f 94 c1                    \tsete\t%cl",
+              "14003a974: 40 20 c7                    \tandb\t%al, %dil",
+              "14003a97a: 4c 39 fb                    \tcmpq\t%r15, %rbx",
+              "14003a97d: 75 e1                       \tjne\t0x14003a960 <.text+0x39960>"
+            ]
+          },
+          "o3": {
+            "image_member": "performance/hmac/32/o3.exe",
+            "image_sha256": "9443c8111a5bb4f74073ce3bbbdc8ed9a403e0c99c6346db70100732923f2fdb",
+            "map_member": "performance/hmac/32/o3.exe.map",
+            "map_sha256": "c747f292da1df307d6d1f8dd07b4faabb2fc6b6b5f86db338fc6b9ee68c6f3b1",
+            "symbols": {
+              "verify": {
+                "symbol": "_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E",
+                "address": "0x140031740",
+                "read_bytes": 2272,
+                "disassembly_sha256": "17abef16047d2aa0a8a44d9309c47582d5732ad3e33a3f1375a05502b35bb2b6"
+              },
+              "compare": {
+                "symbol": "_ZN54_$LT$$u5b$T$u5d$$u20$as$u20$subtle..ConstantTimeEq$GT$5ct_eq17h94c2dd711c0d0a2dE",
+                "address": "0x140038e50",
+                "read_bytes": 85,
+                "disassembly_sha256": "5a66b8703b2a8c403bd1bd33495795e7d9a70e849cf7d03668904f35474d21d7"
+              },
+              "black_box": {
+                "symbol": "_ZN6subtle9black_box17hede518d7b71e1b01E",
+                "address": "0x140123000",
+                "read_bytes": 16,
+                "disassembly_sha256": "6a4232fd779d7e5163cd08e4c420ae72095a05468f259cba4646e06ed680b51a"
+              }
+            },
+            "verify_compare_reference": [
+              "140031f76: e8 d5 6e 00 00              \tcallq\t0x140038e50 <.text+0x37e50>"
+            ],
+            "compare_loads_and_branches": [
+              "140038e5b: 4c 39 ca                    \tcmpq\t%r9, %rdx",
+              "140038e5e: 75 31                       \tjne\t0x140038e91 <.text+0x37e91>",
+              "140038e74: 41 0f b6 0c 06              \tmovzbl\t(%r14,%rax), %ecx",
+              "140038e79: 3a 0c 06                    \tcmpb\t(%rsi,%rax), %cl",
+              "140038e7c: 0f 94 c1                    \tsete\t%cl",
+              "140038e84: 40 20 c7                    \tandb\t%al, %dil",
+              "140038e8a: 4c 39 fb                    \tcmpq\t%r15, %rbx",
+              "140038e8d: 75 e1                       \tjne\t0x140038e70 <.text+0x37e70>"
+            ]
+          }
+        },
+        "controlled_llvm_receipt": {
+          "member": "b7-7a-47609797657-1/performance/llc.stdout.log",
+          "sha256": "4dea12df43967be68a9fb238e5027429c7912303fb151597e149038a74f70a38"
+        }
+      },
+      "Linux": {
+        "target": "x86_64-unknown-linux-gnu",
+        "object_format": "elf",
+        "job": 145956618369,
+        "attempt": 1,
+        "archive_inner_member": "b7-7a-47609797657-1.tar.gz",
+        "zip_bytes": 173727699,
+        "zip_sha256": "be957ea83618f506f6415f5a0485a7c63d91db8b10f1ffb332b3e6bf290331ef",
+        "member_count": 1150,
+        "evidence_manifest_hashes": {
+          "performance/performance.json": "a7230c428ae4a2f85304649e902cfc878014f00fd7a51ff769b1eaf323bf71ba",
+          "performance/identity.json": "70faafd4ee31e021af8fc5a848cbbcc96d1f67b04922d06d64d4bcf6eb122b09",
+          "performance/runtime-build.jsonl": "4d41a15beef0c885d7a0072f373ce821f00b8942da33e3bc94a3a8eaae9bfa36",
+          "performance/source-before.json": "ad6a7b3800a09f22aea5a0478a825af23228796dd50b09d11d8aca80ccc3cbf0",
+          "tutorials/identity.json": "7d45604581208cab1265d0478e4c3119ad4a61a26dd11e8ae4f82c1af69b99b2",
+          "tutorials/runtime-build.jsonl": "4d41a15beef0c885d7a0072f373ce821f00b8942da33e3bc94a3a8eaae9bfa36",
+          "tutorials/tutorials.json": "33163970b724f12096d96c95d55d6037a64764b702b494adf6d35f16f61b17c2"
+        },
+        "git_source_paths_recomputed": 13,
+        "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.96.0\nLLVM version: 22.1.2",
+        "controlled_llvm": "18.1.3",
+        "linker_version_first_line": [
+          "GNU ld (GNU Binutils for Ubuntu) 2.42"
+        ],
+        "static_runtime": {
+          "bytes": 52319692,
+          "path": "/home/runner/work/Xiao/Xiao/core/rust/target/release/libxiao_runtime.a",
+          "sha256": "1139909065b2a705f445097785576f216af5ef231fc8303b0c4809761a3159f7"
+        },
+        "vm_release_sample_assets": [
+          {
+            "bytes": 17093504,
+            "path": "b3_module_performance",
+            "sha256": "aaa5d0a8a6034b9492ca625665616c3807b6158df5bb033c1150afb5a013bb1a"
+          },
+          {
+            "bytes": 13157802,
+            "path": "libxiao_runtime-c310fd9cee839938.rlib",
+            "sha256": "c7db4d8f68358bc23f1af8f3b98f08508d0400f74eb3e7a8bacfb24770175947"
+          },
+          {
+            "bytes": 4848,
+            "path": "worker.o",
+            "sha256": "e09350a641fdaf69c414019b0da3318e8b43f8614d417043121f0ad5f3821dca"
+          }
+        ],
+        "checkout_dual_lock": {
+          "core/rust/Cargo.lock": {
+            "bytes": 22052,
+            "path": "core/rust/Cargo.lock",
+            "sha256": "bcd99652cad35fd81f02fcab219e4f5268155306a7041421a1d2a5bb0279f625"
+          },
+          "tests/benchmarks/Cargo.lock": {
+            "bytes": 21656,
+            "path": "tests/benchmarks/Cargo.lock",
+            "sha256": "3dae0024138d33444017d08c42ce40380c66f064e0cc6321ae28206b91346d6c"
+          }
+        },
+        "tutorials": {
+          "exact_count": 10,
+          "vm_runs": 10,
+          "native_runs": [
+            {
+              "member": "tutorials/hash-native/as-written-o0/program",
+              "sha256": "6e5a8a119ce667a35273bfc559f87daf76710856e905be403c363e8e0512a822"
+            },
+            {
+              "member": "tutorials/hash-native/as-written-o3/program",
+              "sha256": "ada5ddb21a15803572b95007e79d53c555ed74a5bddd24e2bd6061449e459180"
+            },
+            {
+              "member": "tutorials/hash-native/swapped-o0/program",
+              "sha256": "20ddda549058e7f5b844dc484b7da5d5e41ea689427998f9173d2829c56f27c5"
+            },
+            {
+              "member": "tutorials/hash-native/swapped-o3/program",
+              "sha256": "06291094360ae9feac4e19b2c09d50ab834ad522d0a35379383f1326b7792eb3"
+            },
+            {
+              "member": "tutorials/hmac-native/as-written-o0/program",
+              "sha256": "acd15de991f150139ce1647e3c38da2603737ddc67f6d4ae90b711182a07845a"
+            },
+            {
+              "member": "tutorials/hmac-native/as-written-o3/program",
+              "sha256": "1788bd881b2d608bf66760c28773be2b0e2a946477c7357156ebe73a271564e9"
+            },
+            {
+              "member": "tutorials/hmac-native/swapped-o0/program",
+              "sha256": "8f5f3b25df4f864bac9cbe09bd64ecaabddc95c176b0a1668634b6fb450e27df"
+            },
+            {
+              "member": "tutorials/hmac-native/swapped-o3/program",
+              "sha256": "de3ec389d069c7218681e750a5be5b62b383db5177ecbed3dd1ec7de2eb1c350"
+            },
+            {
+              "member": "tutorials/csprng-native/as-written-o0/program",
+              "sha256": "327a3eb3d4e92119290809dbfee3a4dc89389a5a4489c0b0009873d10dbda96a"
+            },
+            {
+              "member": "tutorials/csprng-native/as-written-o3/program",
+              "sha256": "66a291f8a0c366816f4b6d14236582b442c970f6d7f91b08b25e2dfcfb79474c"
+            },
+            {
+              "member": "tutorials/csprng-native/swapped-o0/program",
+              "sha256": "3062540fe9908625672ce25d94559e18bc0354835f06d9b7fc1424a44d7019fe"
+            },
+            {
+              "member": "tutorials/csprng-native/swapped-o3/program",
+              "sha256": "4704c07f95d073853c3af33c284b31c5ec085fd05d7e92d682bbf9c93e85e0ad"
+            },
+            {
+              "member": "tutorials/aead-native/as-written-o0/program",
+              "sha256": "a086516c7e90d492ce6233c83f06a9ca8d6ca01b61bf3062107158ed4c30181d"
+            },
+            {
+              "member": "tutorials/aead-native/as-written-o3/program",
+              "sha256": "85164d44c6a82e60c878997bfc42ff53d0e515ee6ae6ddf6a7edd40c29c34fd5"
+            },
+            {
+              "member": "tutorials/aead-native/swapped-o0/program",
+              "sha256": "b807f5f9fd16f75d5eaa386cd0004413d38da72990d4e13cd225ec57edbec6c0"
+            },
+            {
+              "member": "tutorials/aead-native/swapped-o3/program",
+              "sha256": "5fb258265d788c54f20e58fc23e9b3ee6e2cc3b8660e32bc3f6fc48dc0b1e86a"
+            },
+            {
+              "member": "tutorials/tls-native/as-written-o0/program",
+              "sha256": "b684a24be815a6b0dafd092eb494851d0d910ab7cb568dd1119860f07d84cdb7"
+            },
+            {
+              "member": "tutorials/tls-native/as-written-o3/program",
+              "sha256": "755a5a20064664df90893b09bb43856f62049f697381d9fef20ef8c4400948cd"
+            },
+            {
+              "member": "tutorials/tls-native/swapped-o0/program",
+              "sha256": "7c6a37dfc8d7f892c6cd8f9a6acc13e06c811e04e027c3af0c85c19c42c9021e"
+            },
+            {
+              "member": "tutorials/tls-native/swapped-o3/program",
+              "sha256": "03f33582d80029024209997a77261424b04479a279f73dd20ed646f498b716a3"
+            }
+          ]
+        },
+        "performance": {
+          "groups": 45,
+          "samples": 225,
+          "ratios": {
+            "aead": {
+              "native-o0": {
+                "32->64": 2.2597190900592037
+              },
+              "native-o3": {
+                "32->64": 2.2257623668021047
+              },
+              "vm": {
+                "32->64": 2.2258287728240225
+              }
+            },
+            "csprng": {
+              "native-o0": {
+                "32->64": 1.9853857198464457
+              },
+              "native-o3": {
+                "32->64": 1.9842089472363393
+              },
+              "vm": {
+                "32->64": 1.7501560558867446
+              }
+            },
+            "hash": {
+              "native-o0": {
+                "32->64": 3.152604032019063
+              },
+              "native-o3": {
+                "32->64": 3.2326381488631686
+              },
+              "vm": {
+                "32->64": 2.362826980242935
+              }
+            },
+            "hmac": {
+              "native-o0": {
+                "32->64": 3.1389401478693513
+              },
+              "native-o3": {
+                "32->64": 3.096665586636194
+              },
+              "vm": {
+                "32->64": 2.2752062821462467
+              }
+            },
+            "tls": {
+              "native-o0": {
+                "4->8": 1.995838254967819,
+                "8->16": 1.9809922951649963
+              },
+              "native-o3": {
+                "4->8": 1.9926430222733351,
+                "8->16": 1.9825764788758968
+              },
+              "vm": {
+                "4->8": 1.9915013767576693,
+                "8->16": 1.986239944718005
+              }
+            }
+          },
+          "window_ms_min_max": [
+            75.000214,
+            77.540342
+          ],
+          "max_batch_seconds": 0.460530545,
+          "max_host_call_ms": 2.859089,
+          "max_entropy_bearing_call_ms": 1.502258,
+          "max_rss_mib": {
+            "aead": 27.3203125,
+            "csprng": 4.44140625,
+            "hash": 7.18359375,
+            "hmac": 7.25390625,
+            "tls": 4.44140625
+          },
+          "over_original_rss_cap": []
+        },
+        "issues": [],
+        "artifact": {
+          "id": 15973126208,
+          "name": "b7-7a-Linux-47609797657-1",
+          "path": "b7-Linux-1.zip",
+          "bytes": 173727699,
+          "sha256": "be957ea83618f506f6415f5a0485a7c63d91db8b10f1ffb332b3e6bf290331ef",
+          "api_url": "https://api.github.com/repos/Programming-Language-Xiao/Xiao/actions/artifacts/15973126208/zip",
+          "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/47609797657/artifacts/15973126208"
+        },
+        "tls_evidence": {
+          "id": 15972986076,
+          "name": "b7-evidence-Linux-47609797657-1",
+          "path": "evidence-Linux-1.zip",
+          "bytes": 1428,
+          "sha256": "ff3493b68d3642cc079a30c52ffff40c35d9c9e5974ddd30d14621d309ceeafa",
+          "api_url": "https://api.github.com/repos/Programming-Language-Xiao/Xiao/actions/artifacts/15972986076/zip",
+          "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/47609797657/artifacts/15972986076",
+          "inner_archive": "b7-evidence-47609797657-1.tar.gz",
+          "members": {
+            "b7-evidence-47609797657-1/evidence.exit": {
+              "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+              "bytes": 2
+            },
+            "b7-evidence-47609797657-1/evidence.json": {
+              "sha256": "bc257d80b21e3beff10ba981ee7e881f9f283fac2293f94f9cad16af6bcd91be",
+              "bytes": 913
+            },
+            "b7-evidence-47609797657-1/evidence.stderr.log": {
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "bytes": 0
+            },
+            "b7-evidence-47609797657-1/evidence.stdout.log": {
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "bytes": 0
+            },
+            "b7-evidence-47609797657-1/linux-fork.log": {
+              "sha256": "ed846103a716537ced601e70c3c8b6ece1149dad1df1805c051a69a6d08f057b",
+              "bytes": 377
+            },
+            "b7-evidence-47609797657-1/tls-evidence.log": {
+              "sha256": "1a31dca9bb393729c0e7d4db4991018f217b6376fa103749450801f94c2398b4",
+              "bytes": 732
+            }
+          },
+          "gate": {
+            "target": "x86_64-unknown-linux-gnu",
+            "env": {
+              "GITHUB_SHA": "2e664a3231c00f3d48105c6a78c09dace2c8882b",
+              "GITHUB_RUN_ID": "47609797657",
+              "GITHUB_RUN_ATTEMPT": "1"
+            },
+            "entries": [
+              {
+                "name": "tls-evidence",
+                "argv": [
+                  "cargo",
+                  "test",
+                  "--locked",
+                  "--manifest-path",
+                  "core/rust/Cargo.toml",
+                  "-p",
+                  "xiao-runtime",
+                  "--lib",
+                  "--features",
+                  "b7-evidence",
+                  "tls::tests::evidence",
+                  "--",
+                  "--test-threads=1"
+                ],
+                "exit": 0,
+                "log": "tls-evidence.log"
+              },
+              {
+                "name": "linux-fork",
+                "argv": [
+                  "cargo",
+                  "test",
+                  "--locked",
+                  "--manifest-path",
+                  "core/rust/Cargo.toml",
+                  "-p",
+                  "xiao-runtime",
+                  "--test",
+                  "b7_linux_fork"
+                ],
+                "exit": 0,
+                "log": "linux-fork.log"
+              }
+            ],
+            "tls_passed": [
+              "tls::tests::evidence::b7_protected_budget",
+              "tls::tests::evidence::b7_rfc8448_messages",
+              "tls::tests::evidence::b7_tls_certificate_message_size",
+              "tls::tests::evidence::b7_tls_corpus",
+              "tls::tests::evidence::b7_tls_worst_case"
+            ],
+            "fork_observation": "B7-FORK parent_pid=37985 child_pid=37986 checks=11 error=X06-RUNTIME-025 kind=Resource pre_checkpoint=true fresh=true parent_usable=true"
+          }
+        },
+        "hmac_32_kib": {
+          "o0": {
+            "image_member": "performance/hmac/32/o0",
+            "image_sha256": "3707730494062516ca9eba34b3fdbd001f13216c2b543fc91bb034b6a4bdaeae",
+            "map_member": "performance/hmac/32/o0.map",
+            "map_sha256": "bf582bda8fcea012f6178e7621bd4f8c7dce38e07ad6edbe2fcc7fe5fdcf55e3",
+            "symbols": {
+              "verify": {
+                "symbol": "_ZN12xiao_runtime4hmac19verify_with_backend17heb3501405196f733E",
+                "address": "0x4ea10",
+                "read_bytes": 2207,
+                "disassembly_sha256": "2bc75ea96fc710f74f480d98459b129f85ff54e329530bf2d86d178aa658250b"
+              },
+              "compare": {
+                "symbol": "_ZN54_$LT$$u5b$T$u5d$$u20$as$u20$subtle..ConstantTimeEq$GT$5ct_eq17h94b36cad6a15e539E",
+                "address": "0x54b40",
+                "read_bytes": 108,
+                "disassembly_sha256": "978c20e344bcc51948e37fd6f99e89d2128079fd16426a283905a120a4219038"
+              },
+              "black_box": {
+                "symbol": "_ZN6subtle9black_box17h2c6c744f1d893238E",
+                "address": "0xea020",
+                "read_bytes": 11,
+                "disassembly_sha256": "8e3afb5756dcf4a3140c871e64add93af352b205bc2f4b961031abc7371847e9"
+              }
+            },
+            "verify_compare_reference": [
+              "4f1c4: e8 77 59 00 00               \tcallq\t0x54b40 <_ZN54_$LT$$u5b$T$u5d$$u20$as$u20$subtle..ConstantTimeEq$GT$5ct_eq17h94b36cad6a15e539E>"
+            ],
+            "compare_loads_and_branches": [
+              "54b4b: 48 39 ce                     \tcmpq\t%rcx, %rsi",
+              "54b4e: 75 42                        \tjne\t0x54b92 <_ZN54_$LT$$u5b$T$u5d$$u20$as$u20$subtle..ConstantTimeEq$GT$5ct_eq17h94b36cad6a15e539E+0x52>",
+              "54b74: 41 0f b6 0c 07               \tmovzbl\t(%r15,%rax), %ecx",
+              "54b7b: 3a 0c 03                     \tcmpb\t(%rbx,%rax), %cl",
+              "54b7e: 40 0f 94 c7                  \tsete\t%dil",
+              "54b85: 40 20 c5                     \tandb\t%al, %bpl",
+              "54b8b: 4d 39 ee                     \tcmpq\t%r13, %r14",
+              "54b8e: 75 e0                        \tjne\t0x54b70 <_ZN54_$LT$$u5b$T$u5d$$u20$as$u20$subtle..ConstantTimeEq$GT$5ct_eq17h94b36cad6a15e539E+0x30>",
+              "54b94: 40 0f b6 fd                  \tmovzbl\t%bpl, %edi"
+            ]
+          },
+          "o3": {
+            "image_member": "performance/hmac/32/o3",
+            "image_sha256": "6f8fe3a8a877965c4018bac213bbdc51a13fb64b7eef98012f480683c87b0a65",
+            "map_member": "performance/hmac/32/o3.map",
+            "map_sha256": "cc5a0652b398d03bd5309bcdd3d690324f9476f76dd0875738cc215426e9663a",
+            "symbols": {
+              "verify": {
+                "symbol": "_ZN12xiao_runtime4hmac19verify_with_backend17heb3501405196f733E",
+                "address": "0x4cb80",
+                "read_bytes": 2207,
+                "disassembly_sha256": "3244943e074d01ad67b7572a0f9cc6698a0e24b5378e490837bbace4a3cd8dd0"
+              },
+              "compare": {
+                "symbol": "_ZN54_$LT$$u5b$T$u5d$$u20$as$u20$subtle..ConstantTimeEq$GT$5ct_eq17h94b36cad6a15e539E",
+                "address": "0x52cb0",
+                "read_bytes": 108,
+                "disassembly_sha256": "df0e3dfee2887ababd8c400499ef103d6914e5ee675f2a3120cf7f159d27f208"
+              },
+              "black_box": {
+                "symbol": "_ZN6subtle9black_box17h2c6c744f1d893238E",
+                "address": "0xe8190",
+                "read_bytes": 11,
+                "disassembly_sha256": "63c203d646054aecf990def462e62184c6a2a999b92339b6525bc844cff0fbd8"
+              }
+            },
+            "verify_compare_reference": [
+              "4d334: e8 77 59 00 00               \tcallq\t0x52cb0 <_ZN54_$LT$$u5b$T$u5d$$u20$as$u20$subtle..ConstantTimeEq$GT$5ct_eq17h94b36cad6a15e539E>"
+            ],
+            "compare_loads_and_branches": [
+              "52cbb: 48 39 ce                     \tcmpq\t%rcx, %rsi",
+              "52cbe: 75 42                        \tjne\t0x52d02 <_ZN54_$LT$$u5b$T$u5d$$u20$as$u20$subtle..ConstantTimeEq$GT$5ct_eq17h94b36cad6a15e539E+0x52>",
+              "52ce4: 41 0f b6 0c 07               \tmovzbl\t(%r15,%rax), %ecx",
+              "52ceb: 3a 0c 03                     \tcmpb\t(%rbx,%rax), %cl",
+              "52cee: 40 0f 94 c7                  \tsete\t%dil",
+              "52cf5: 40 20 c5                     \tandb\t%al, %bpl",
+              "52cfb: 4d 39 ee                     \tcmpq\t%r13, %r14",
+              "52cfe: 75 e0                        \tjne\t0x52ce0 <_ZN54_$LT$$u5b$T$u5d$$u20$as$u20$subtle..ConstantTimeEq$GT$5ct_eq17h94b36cad6a15e539E+0x30>",
+              "52d04: 40 0f b6 fd                  \tmovzbl\t%bpl, %edi"
+            ]
+          }
+        },
+        "controlled_llvm_receipt": {
+          "member": "b7-7a-47609797657-1/performance/llc.stdout.log",
+          "sha256": "ace76700b72888fbd33ca1a904a5a828b4c2542be0f8143474f30f26b61ebd78"
+        }
+      },
+      "macOS": {
+        "target": "aarch64-apple-darwin",
+        "object_format": "macho",
+        "job": 145956618415,
+        "attempt": 1,
+        "archive_inner_member": "b7-7a-47609797657-1.tar.gz",
+        "zip_bytes": 99115834,
+        "zip_sha256": "8bb4edfec59ad4f371ed8d71340178a82be7fbfe3c6100de3391a47c5857f873",
+        "member_count": 1150,
+        "evidence_manifest_hashes": {
+          "performance/performance.json": "fc9abf0219cf4e4523583bb02b4712c4928da94bf5cbe64dd0efd18b8566f26b",
+          "performance/identity.json": "044edcd7c2ba7c02f3235bfccd6b2fbfe66642fc8487f48ddf609af5015fb792",
+          "performance/runtime-build.jsonl": "31654c403b45816851ea989d546b99d17988764938a3437c14a4d900104494e7",
+          "performance/source-before.json": "ad6a7b3800a09f22aea5a0478a825af23228796dd50b09d11d8aca80ccc3cbf0",
+          "tutorials/identity.json": "38763e21ce2bcc59eba28a093f97fed178b1aa4303a35b7f2261dc9662fd7cf9",
+          "tutorials/runtime-build.jsonl": "31654c403b45816851ea989d546b99d17988764938a3437c14a4d900104494e7",
+          "tutorials/tutorials.json": "33163970b724f12096d96c95d55d6037a64764b702b494adf6d35f16f61b17c2"
+        },
+        "git_source_paths_recomputed": 13,
+        "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: aarch64-apple-darwin\nrelease: 1.96.0\nLLVM version: 22.1.2",
+        "controlled_llvm": "23.1.6",
+        "linker_version_first_line": [],
+        "static_runtime": {
+          "bytes": 35533920,
+          "path": "/Users/runner/work/Xiao/Xiao/core/rust/target/release/libxiao_runtime.a",
+          "sha256": "01e519105801270811bc57a05574bdad29a6d6ad90932703e2195977ab4d1064"
+        },
+        "vm_release_sample_assets": [
+          {
+            "bytes": 13549968,
+            "path": "b3_module_performance",
+            "sha256": "590e80683fcbefb4aa7c82d0066def4b0c795fc6def9e12f2ad7624bc5520a04"
+          },
+          {
+            "bytes": 10673224,
+            "path": "libxiao_runtime-5f96af593695f184.rlib",
+            "sha256": "5ff743fd5a33eb1ae258c925ac866e3eda05118ad3ecc7831d51410fca112483"
+          },
+          {
+            "bytes": 3016,
+            "path": "worker.o",
+            "sha256": "d0932fc8e33133520ee53a7d118ac500152445deee56d6b9cf9494338fb3bf6a"
+          }
+        ],
+        "checkout_dual_lock": {
+          "core/rust/Cargo.lock": {
+            "bytes": 22052,
+            "path": "core/rust/Cargo.lock",
+            "sha256": "bcd99652cad35fd81f02fcab219e4f5268155306a7041421a1d2a5bb0279f625"
+          },
+          "tests/benchmarks/Cargo.lock": {
+            "bytes": 21656,
+            "path": "tests/benchmarks/Cargo.lock",
+            "sha256": "3dae0024138d33444017d08c42ce40380c66f064e0cc6321ae28206b91346d6c"
+          }
+        },
+        "tutorials": {
+          "exact_count": 10,
+          "vm_runs": 10,
+          "native_runs": [
+            {
+              "member": "tutorials/hash-native/as-written-o0/program",
+              "sha256": "4d530b2bc4e6af210bd2377703228858ba23f00c1726fdc8507dfa6f4c205e3d"
+            },
+            {
+              "member": "tutorials/hash-native/as-written-o3/program",
+              "sha256": "a13ab8e11de8c9120cbb4e104b5763890c15c0a1ef4a6a2a91c903c1cd7058c0"
+            },
+            {
+              "member": "tutorials/hash-native/swapped-o0/program",
+              "sha256": "18d30da3ad607752fdcf8048386a0e43f97642f64f9cdae47c717d591ddbda74"
+            },
+            {
+              "member": "tutorials/hash-native/swapped-o3/program",
+              "sha256": "bad297171cdde648bf42bf698add25a7ec50987a0e25c2052cefd6eb199dd401"
+            },
+            {
+              "member": "tutorials/hmac-native/as-written-o0/program",
+              "sha256": "c167359368b996d3224793d863b2828436592a6cb476346a34707ea75b65be1a"
+            },
+            {
+              "member": "tutorials/hmac-native/as-written-o3/program",
+              "sha256": "527f91a7091f0376fc7e342cd5ff04c6635c9079487a2bb95993438f02a8f029"
+            },
+            {
+              "member": "tutorials/hmac-native/swapped-o0/program",
+              "sha256": "5469faac5a4cb03fc980b2fd2a65509e717e5442a4977384cc65914090adf134"
+            },
+            {
+              "member": "tutorials/hmac-native/swapped-o3/program",
+              "sha256": "3be5b6e2e196347c96e3193c0247cad8d5d0b1a3aeb761ab01d9e568cafb30a6"
+            },
+            {
+              "member": "tutorials/csprng-native/as-written-o0/program",
+              "sha256": "768504a3cc78659b16eb4a05b61afda67b09ec8a3ead5910a4594e7fd5072a8d"
+            },
+            {
+              "member": "tutorials/csprng-native/as-written-o3/program",
+              "sha256": "425ac7394da2303267fdb3ae6bcf9ef66a9080c88d98ba4fd08496e1e5d6f03c"
+            },
+            {
+              "member": "tutorials/csprng-native/swapped-o0/program",
+              "sha256": "91bd612a42067c524257fadfa6f94d6b205f8f32dbbefc98cabb47d0b85e7664"
+            },
+            {
+              "member": "tutorials/csprng-native/swapped-o3/program",
+              "sha256": "98df7f60bc0009f407322673ae9ba1791645cbc4bd83377df781c94cb4017664"
+            },
+            {
+              "member": "tutorials/aead-native/as-written-o0/program",
+              "sha256": "8c8600429ae810cbf8167674a0f9a244a9db41bd5dd87b15bd46acb39106d57c"
+            },
+            {
+              "member": "tutorials/aead-native/as-written-o3/program",
+              "sha256": "55d19efa7974bcc0a26cd92e072a4b4c912772bbed58aba254852579876a635c"
+            },
+            {
+              "member": "tutorials/aead-native/swapped-o0/program",
+              "sha256": "44a8d9b4f47d7ef6bdf529ebfbc5a76fe8a3e72075b3a2c217958884146142b8"
+            },
+            {
+              "member": "tutorials/aead-native/swapped-o3/program",
+              "sha256": "6030e474b21dfd0265d4cf4903689768a1a9415b36ef09ef7f0c1097db1f5a42"
+            },
+            {
+              "member": "tutorials/tls-native/as-written-o0/program",
+              "sha256": "5bcf40eba0aba6816d3be27ccfc28b4d269a0fb55db0970826fcf40bd2d1923d"
+            },
+            {
+              "member": "tutorials/tls-native/as-written-o3/program",
+              "sha256": "25423444d85b378983979eaa0f13ac68838461588a2ace8c9f7302e5db80dffd"
+            },
+            {
+              "member": "tutorials/tls-native/swapped-o0/program",
+              "sha256": "832d971061899ceadf43b56a29cb92748da9488020b434ebe5b48c30cf95f483"
+            },
+            {
+              "member": "tutorials/tls-native/swapped-o3/program",
+              "sha256": "c33002dde5157ce92b943498b0224ff54a9383560d7c58f65d947ac4c0621ef2"
+            }
+          ]
+        },
+        "performance": {
+          "groups": 45,
+          "samples": 225,
+          "ratios": {
+            "aead": {
+              "native-o0": {
+                "32->64": 2.457526449145865
+              },
+              "native-o3": {
+                "32->64": 2.7429377980404768
+              },
+              "vm": {
+                "32->64": 2.4264507744171993
+              }
+            },
+            "csprng": {
+              "native-o0": {
+                "32->64": 2.002198488339407
+              },
+              "native-o3": {
+                "32->64": 1.984806422083864
+              },
+              "vm": {
+                "32->64": 1.7980688323051854
+              }
+            },
+            "hash": {
+              "native-o0": {
+                "32->64": 2.0480990433335697
+              },
+              "native-o3": {
+                "32->64": 2.2836721742068056
+              },
+              "vm": {
+                "32->64": 1.8269516898193345
+              }
+            },
+            "hmac": {
+              "native-o0": {
+                "32->64": 2.2419491875373243
+              },
+              "native-o3": {
+                "32->64": 2.0220975717959675
+              },
+              "vm": {
+                "32->64": 1.8570160943653429
+              }
+            },
+            "tls": {
+              "native-o0": {
+                "4->8": 2.2315820016274137,
+                "8->16": 1.920236562113223
+              },
+              "native-o3": {
+                "4->8": 1.9458601238070323,
+                "8->16": 2.1010324566701426
+              },
+              "vm": {
+                "4->8": 2.0775029329281254,
+                "8->16": 2.0181367135423867
+              }
+            }
+          },
+          "window_ms_min_max": [
+            75.000431,
+            76.748906
+          ],
+          "max_batch_seconds": 0.37469225,
+          "max_host_call_ms": 1.797458,
+          "max_entropy_bearing_call_ms": 1.104958,
+          "max_rss_mib": {
+            "aead": 58.515625,
+            "csprng": 1.5,
+            "hash": 6.703125,
+            "hmac": 7.109375,
+            "tls": 2.984375
+          },
+          "over_original_rss_cap": []
+        },
+        "issues": [],
+        "artifact": {
+          "id": 15973442083,
+          "name": "b7-7a-macOS-47609797657-1",
+          "path": "b7-macOS-1.zip",
+          "bytes": 99115834,
+          "sha256": "8bb4edfec59ad4f371ed8d71340178a82be7fbfe3c6100de3391a47c5857f873",
+          "api_url": "https://api.github.com/repos/Programming-Language-Xiao/Xiao/actions/artifacts/15973442083/zip",
+          "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/47609797657/artifacts/15973442083"
+        },
+        "tls_evidence": {
+          "id": 15973377267,
+          "name": "b7-evidence-macOS-47609797657-1",
+          "path": "evidence-macOS-1.zip",
+          "bytes": 1288,
+          "sha256": "a8a05b8b6199533f68f11651a71c968d3636d3bbefc0b6b6d0dd51e88f45d69e",
+          "api_url": "https://api.github.com/repos/Programming-Language-Xiao/Xiao/actions/artifacts/15973377267/zip",
+          "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/47609797657/artifacts/15973377267",
+          "inner_archive": "b7-evidence-47609797657-1.tar.gz",
+          "members": {
+            "b7-evidence-47609797657-1/evidence.exit": {
+              "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+              "bytes": 2
+            },
+            "b7-evidence-47609797657-1/evidence.json": {
+              "sha256": "ccdcb6a3173121609f1c77309506babf93cd71283fd419b80d3fe76b89fb3fd0",
+              "bytes": 604
+            },
+            "b7-evidence-47609797657-1/evidence.stderr.log": {
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "bytes": 0
+            },
+            "b7-evidence-47609797657-1/evidence.stdout.log": {
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "bytes": 0
+            },
+            "b7-evidence-47609797657-1/tls-evidence.log": {
+              "sha256": "68373d3cd15c6ea8f976c190c8b8315124ba8f1f8bf5859e2b20c193876c697a",
+              "bytes": 734
+            }
+          },
+          "gate": {
+            "target": "aarch64-apple-darwin",
+            "env": {
+              "GITHUB_SHA": "2e664a3231c00f3d48105c6a78c09dace2c8882b",
+              "GITHUB_RUN_ID": "47609797657",
+              "GITHUB_RUN_ATTEMPT": "1"
+            },
+            "entries": [
+              {
+                "name": "tls-evidence",
+                "argv": [
+                  "cargo",
+                  "test",
+                  "--locked",
+                  "--manifest-path",
+                  "core/rust/Cargo.toml",
+                  "-p",
+                  "xiao-runtime",
+                  "--lib",
+                  "--features",
+                  "b7-evidence",
+                  "tls::tests::evidence",
+                  "--",
+                  "--test-threads=1"
+                ],
+                "exit": 0,
+                "log": "tls-evidence.log"
+              }
+            ],
+            "tls_passed": [
+              "tls::tests::evidence::b7_protected_budget",
+              "tls::tests::evidence::b7_rfc8448_messages",
+              "tls::tests::evidence::b7_tls_certificate_message_size",
+              "tls::tests::evidence::b7_tls_corpus",
+              "tls::tests::evidence::b7_tls_worst_case"
+            ]
+          }
+        },
+        "hmac_32_kib": {
+          "o0": {
+            "image_member": "performance/hmac/32/o0",
+            "image_sha256": "5d4a91290a902884c93c5c788f3c6ab71877f30881e1d1030d9ac89705983435",
+            "map_member": "performance/hmac/32/o0.map",
+            "map_sha256": "6c87b3ab59f2d9eb972db4aa1990f1f09dee908ea87848b363290a600fc98660",
+            "symbols": {
+              "verify": {
+                "symbol": "__ZN12xiao_runtime4hmac19verify_with_backend17h068d36619b8c90a3E",
+                "address": "0x10008270c",
+                "read_bytes": 1884,
+                "disassembly_sha256": "586e1ffb4015b50299c1ee6c4e2f2bfcf8646fda042763a4ce4a485e391e367a"
+              },
+              "compare": {
+                "symbol": "__ZN54_$LT$$u5b$T$u5d$$u20$as$u20$subtle..ConstantTimeEq$GT$5ct_eq17h952a67440bb5dd36E",
+                "address": "0x100083c68",
+                "read_bytes": 100,
+                "disassembly_sha256": "2b71c57948908f4923cead84597beddf24190ff55c2ba8ceeadbb109faad7d9e"
+              },
+              "black_box": {
+                "symbol": "__ZN6subtle9black_box17hb42f8898e0a01282E",
+                "address": "0x1000d9a04",
+                "read_bytes": 20,
+                "disassembly_sha256": "488ad72273f4f5dddb1843d9c1cbe5377a8e0499d15c245c2375dfd6b7da20df"
+              }
+            },
+            "verify_compare_reference": [
+              "100082d80: 940003ba    \tbl\t0x100083c68 <__ZN54_$LT$$u5b$T$u5d$$u20$as$u20$subtle..ConstantTimeEq$GT$5ct_eq17h952a67440bb5dd36E>"
+            ],
+            "compare_loads_and_branches": [
+              "100083c78: eb03003f    \tcmp\tx1, x3",
+              "100083c7c: 540001c1    \tb.ne\t0x100083cb4 <__ZN54_$LT$$u5b$T$u5d$$u20$as$u20$subtle..ConstantTimeEq$GT$5ct_eq17h952a67440bb5dd36E+0x4c>",
+              "100083c90: 384016a8    \tldrb\tw8, [x21], #0x1",
+              "100083c94: 38401669    \tldrb\tw9, [x19], #0x1",
+              "100083c98: 6b09011f    \tcmp\tw8, w9",
+              "100083c9c: 1a9f17e0    \tcset\tw0, eq",
+              "100083ca4: 0a160016    \tand\tw22, w0, w22",
+              "100083ca8: f1000694    \tsubs\tx20, x20, #0x1",
+              "100083cac: 54ffff21    \tb.ne\t0x100083c90 <__ZN54_$LT$$u5b$T$u5d$$u20$as$u20$subtle..ConstantTimeEq$GT$5ct_eq17h952a67440bb5dd36E+0x28>"
+            ]
+          },
+          "o3": {
+            "image_member": "performance/hmac/32/o3",
+            "image_sha256": "374199a9b2e2df4870c9b086079df814bd297e2dfb37385f3874f439b1aa488f",
+            "map_member": "performance/hmac/32/o3.map",
+            "map_sha256": "713d6fc92cbd5a0a1d7e7dadfb7f1653da2cf5fee359daca39878d9316563b13",
+            "symbols": {
+              "verify": {
+                "symbol": "__ZN12xiao_runtime4hmac19verify_with_backend17h068d36619b8c90a3E",
+                "address": "0x100080d28",
+                "read_bytes": 1884,
+                "disassembly_sha256": "a821397cebcd33151b1c53c88c1fc7783d1269a746e02ce4a063209310b7682f"
+              },
+              "compare": {
+                "symbol": "__ZN54_$LT$$u5b$T$u5d$$u20$as$u20$subtle..ConstantTimeEq$GT$5ct_eq17h952a67440bb5dd36E",
+                "address": "0x100082284",
+                "read_bytes": 100,
+                "disassembly_sha256": "ed9db375f23c729489a1fed214fecb29224769f2049e627f377d72f92fa31bf2"
+              },
+              "black_box": {
+                "symbol": "__ZN6subtle9black_box17hb42f8898e0a01282E",
+                "address": "0x1000d8020",
+                "read_bytes": 20,
+                "disassembly_sha256": "88435280421e9a668319b4d56b0a5ac27a5988cd45106529777768bbdc87c9dc"
+              }
+            },
+            "verify_compare_reference": [
+              "10008139c: 940003ba    \tbl\t0x100082284 <__ZN54_$LT$$u5b$T$u5d$$u20$as$u20$subtle..ConstantTimeEq$GT$5ct_eq17h952a67440bb5dd36E>"
+            ],
+            "compare_loads_and_branches": [
+              "100082294: eb03003f    \tcmp\tx1, x3",
+              "100082298: 540001c1    \tb.ne\t0x1000822d0 <__ZN54_$LT$$u5b$T$u5d$$u20$as$u20$subtle..ConstantTimeEq$GT$5ct_eq17h952a67440bb5dd36E+0x4c>",
+              "1000822ac: 384016a8    \tldrb\tw8, [x21], #0x1",
+              "1000822b0: 38401669    \tldrb\tw9, [x19], #0x1",
+              "1000822b4: 6b09011f    \tcmp\tw8, w9",
+              "1000822b8: 1a9f17e0    \tcset\tw0, eq",
+              "1000822c0: 0a160016    \tand\tw22, w0, w22",
+              "1000822c4: f1000694    \tsubs\tx20, x20, #0x1",
+              "1000822c8: 54ffff21    \tb.ne\t0x1000822ac <__ZN54_$LT$$u5b$T$u5d$$u20$as$u20$subtle..ConstantTimeEq$GT$5ct_eq17h952a67440bb5dd36E+0x28>"
+            ]
+          }
+        },
+        "controlled_llvm_receipt": {
+          "member": "b7-7a-47609797657-1/performance/llc.stdout.log",
+          "sha256": "1362b93e105fe82fa473310f9247aa89f4487167b0f04024bfe53b4cad5bf8ea"
+        }
+      }
+    }
+  },
+  "local_windows": {
+    "toolchain": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: x86_64-pc-windows-msvc\nrelease: 1.96.0\nLLVM version: 22.1.2",
+    "build": {
+      "mode": "从 Git 归档重建，普通 release",
+      "exit": 0,
+      "stdout": {
+        "path": "windows-release.stdout.jsonl",
+        "bytes": 83600,
+        "sha256": "c9441cc2746f57bce6b121761732505f1abbfa6fb9b9aa90a035c55a6e9046ed"
+      },
+      "stderr": {
+        "path": "windows-release.stderr.log",
+        "bytes": 2922,
+        "sha256": "9bb55bc0f8f15d86732c4388b0a830a462339c7d85592a3dcf46d615e87eeea6"
+      }
+    },
+    "c_abi_and_root_control": {
+      "static_runtime": {
+        "bytes": 44693324,
+        "sha256": "c15a8b0558fb530dfd15f02b231307333aab9a285ce36ad6a1b3652e886e0fb2",
+        "path": "c/release/xiao_runtime.lib"
+      },
+      "cases": {
+        "c-abi": {
+          "source": {
+            "bytes": 9620,
+            "sha256": "f36fcb0d7e9e85ad932aabd291cdf75af87776aa2ed9d7cc75e9a16344202854",
+            "path": "s/docs/DevDocs/assets/20o-b7/entry-20261204-b7-sec/probes/c_abi.c"
+          },
+          "build": {
+            "argv": [
+              "D:\\msys64\\ucrt64\\bin\\clang.EXE",
+              "--target=x86_64-pc-windows-msvc",
+              "-std=c17",
+              "-fms-runtime-lib=static",
+              "-O2",
+              "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-b7-final-6d4f434d13\\s\\docs\\DevDocs\\assets\\20o-b7\\entry-20261204-b7-sec\\probes\\c_abi.c",
+              "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-b7-final-6d4f434d13\\c\\release\\xiao_runtime.lib",
+              "-Wl,ntdll.lib,userenv.lib,ws2_32.lib,dbghelp.lib,bcrypt.lib,advapi32.lib",
+              "-o",
+              "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-b7-final-6d4f434d13\\probes\\c-abi.exe"
+            ],
+            "exit": 0,
+            "stdout": {
+              "bytes": 108,
+              "sha256": "7b785e25a75b8a2a783950319974b79b344656b5d06b9d107592f4defa1aa097",
+              "path": "probes/c-abi-build.stdout.log",
+              "text": "LINK : warning LNK4098: 默认库“MSVCRT”与其他库的使用冲突；请使用 /NODEFAULTLIB:library"
+            },
+            "stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "path": "probes/c-abi-build.stderr.log",
+              "text": ""
+            }
+          },
+          "image": {
+            "bytes": 2195456,
+            "sha256": "df40d2e289a6f0488181bff7f6ef530dbb1e81577a4ffde7acc29b5db8e1ed7d",
+            "path": "probes/c-abi.exe"
+          },
+          "ordinary": {
+            "argv": [
+              "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-b7-final-6d4f434d13\\probes\\c-abi.exe"
+            ],
+            "exit": 0,
+            "stdout": {
+              "bytes": 444,
+              "sha256": "c88ba7484d5d5a839a72c6e542a05e1b3551edf2c2f0ec55f773eb160aa99edc",
+              "path": "probes/c-abi-ordinary.stdout.log",
+              "text": "missing capability: csprng.read, aead.new_key, tls.client; monotonic=0 wall=0 entropy=0\r\npositive controls: observed monotonic clock, wall clock and entropy; handle tags 24/25/26\r\nmissing capability: tls.feed; monotonic=0 wall=0 entropy=0\r\nvalid handle from another thread: 6 X06-RUNTIME-010, output preserved\r\nC ABI: 0 1 2 3 6, structural and type errors preserve output\r\nstale alias: 6 X06-RUNTIME-025; idempotent destroy; replacement valid"
+            },
+            "stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "path": "probes/c-abi-ordinary.stderr.log",
+              "text": ""
+            }
+          }
+        },
+        "c-fixed": {
+          "source": {
+            "bytes": 10220,
+            "sha256": "1ba216b21d10533ad94f2b884896cb9b6694e37ce5ada4c7445eda09256d0e49",
+            "path": "s/docs/DevDocs/assets/20o-b7/entry-20261204-b7-6b/probe.c"
+          },
+          "build": {
+            "argv": [
+              "D:\\msys64\\ucrt64\\bin\\clang.EXE",
+              "--target=x86_64-pc-windows-msvc",
+              "-std=c17",
+              "-fms-runtime-lib=static",
+              "-O2",
+              "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-b7-final-6d4f434d13\\s\\docs\\DevDocs\\assets\\20o-b7\\entry-20261204-b7-6b\\probe.c",
+              "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-b7-final-6d4f434d13\\c\\release\\xiao_runtime.lib",
+              "-Wl,ntdll.lib,userenv.lib,ws2_32.lib,dbghelp.lib,bcrypt.lib,advapi32.lib",
+              "-o",
+              "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-b7-final-6d4f434d13\\probes\\c-fixed.exe"
+            ],
+            "exit": 0,
+            "stdout": {
+              "bytes": 108,
+              "sha256": "7b785e25a75b8a2a783950319974b79b344656b5d06b9d107592f4defa1aa097",
+              "path": "probes/c-fixed-build.stdout.log",
+              "text": "LINK : warning LNK4098: 默认库“MSVCRT”与其他库的使用冲突；请使用 /NODEFAULTLIB:library"
+            },
+            "stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "path": "probes/c-fixed-build.stderr.log",
+              "text": ""
+            }
+          },
+          "image": {
+            "bytes": 2340864,
+            "sha256": "d7d6e0d4e0b03bbc3180ffd91c1f1ce247ee9ed6e788655efb0974a1faaef92b",
+            "path": "probes/c-fixed.exe"
+          },
+          "ordinary": {
+            "argv": [
+              "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-b7-final-6d4f434d13\\probes\\c-fixed.exe"
+            ],
+            "exit": 0,
+            "stdout": {
+              "bytes": 61,
+              "sha256": "48f35ea1e4e64655438d1d3ee16fb66ad12a4ff24b498e8f834d641bac9b6c27",
+              "path": "probes/c-fixed-ordinary.stdout.log",
+              "text": "ABI=1.24 slots=16 tags=24,25,26 entries=22 status=0,1,2,3,6"
+            },
+            "stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "path": "probes/c-fixed-ordinary.stderr.log",
+              "text": ""
+            }
+          },
+          "root_cancel": {
+            "argv": [
+              "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-b7-final-6d4f434d13\\probes\\c-fixed.exe",
+              "--__xiao-run-control=00000000000000000000000000000001"
+            ],
+            "exit": 2,
+            "stdout": {
+              "bytes": 52,
+              "sha256": "6e43c5d3a1e46b16d6297b938d76772ef5816f1abaf77b352e76b80ef5743659",
+              "path": "probes/c-fixed-cancel.stdout.log",
+              "text": "status=8 code=X09-DRIVER-001 old-output=42 destroy"
+            },
+            "stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "path": "probes/c-fixed-cancel.stderr.log",
+              "text": ""
+            }
+          }
+        },
+        "root-order": {
+          "source": {
+            "bytes": 10736,
+            "sha256": "9c6753de461295e7d35da2cbfd0be96b89235bf5efc935e2e577ce84d27f5bda",
+            "path": "s/docs/DevDocs/assets/20o-b7/entry-20261206-b7-7e-interop/probes/root-order.c"
+          },
+          "build": {
+            "argv": [
+              "D:\\msys64\\ucrt64\\bin\\clang.EXE",
+              "--target=x86_64-pc-windows-msvc",
+              "-std=c17",
+              "-fms-runtime-lib=static",
+              "-O2",
+              "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-b7-final-6d4f434d13\\s\\docs\\DevDocs\\assets\\20o-b7\\entry-20261206-b7-7e-interop\\probes\\root-order.c",
+              "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-b7-final-6d4f434d13\\c\\release\\xiao_runtime.lib",
+              "-Wl,ntdll.lib,userenv.lib,ws2_32.lib,dbghelp.lib,bcrypt.lib,advapi32.lib",
+              "-o",
+              "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-b7-final-6d4f434d13\\probes\\root-order.exe"
+            ],
+            "exit": 0,
+            "stdout": {
+              "bytes": 108,
+              "sha256": "7b785e25a75b8a2a783950319974b79b344656b5d06b9d107592f4defa1aa097",
+              "path": "probes/root-order-build.stdout.log",
+              "text": "LINK : warning LNK4098: 默认库“MSVCRT”与其他库的使用冲突；请使用 /NODEFAULTLIB:library"
+            },
+            "stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "path": "probes/root-order-build.stderr.log",
+              "text": ""
+            }
+          },
+          "image": {
+            "bytes": 2295296,
+            "sha256": "1bfd9ef51d0309a78344e26ffa451376312e3c5fbc561e260616eb51213e095e",
+            "path": "probes/root-order.exe"
+          },
+          "csprng-clear": {
+            "argv": [
+              "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-b7-final-6d4f434d13\\probes\\root-order.exe",
+              "--__xiao-run-control=00000000000000000000000000000000",
+              "csprng",
+              "clear",
+              "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-b7-final-6d4f434d13\\probes\\csprng-clear.marker"
+            ],
+            "exit": 0,
+            "stdout": {
+              "bytes": 189,
+              "sha256": "046bfcc53fd29f88da0325ea1d0b9a8ce2ff60afe33d6dd0e54cc2380f32ce6c",
+              "path": "probes/csprng-clear.stdout.log",
+              "text": "csprng case=clear cancelled=0 deadline_expired=0 abi_status=0 code=OK published=1 system_calls=1 gate_ns=43900 os_call_ns=440900\r\ncsprng retry=new-request same-process size=32 destroyed=1"
+            },
+            "stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "path": "probes/csprng-clear.stderr.log",
+              "text": ""
+            }
+          },
+          "csprng-cancel": {
+            "argv": [
+              "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-b7-final-6d4f434d13\\probes\\root-order.exe",
+              "--__xiao-run-control=00000000000000000000000000000000",
+              "csprng",
+              "cancel",
+              "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-b7-final-6d4f434d13\\probes\\csprng-cancel.marker"
+            ],
+            "exit": 0,
+            "stdout": {
+              "bytes": 204,
+              "sha256": "23c3eec9d49ec502c4d6f17458bf5e5fd9a9d12cefcef8dcd6f558d365273d4c",
+              "path": "probes/csprng-cancel.stdout.log",
+              "text": "csprng case=cancel cancelled=1 deadline_expired=0 abi_status=8 code=X09-DRIVER-001 published=0 system_calls=1 gate_ns=2166300 os_call_ns=449200\r\ncsprng retry=new-request same-process size=32 destroyed=1"
+            },
+            "stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "path": "probes/csprng-cancel.stderr.log",
+              "text": ""
+            }
+          },
+          "csprng-deadline": {
+            "argv": [
+              "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-b7-final-6d4f434d13\\probes\\root-order.exe",
+              "--__xiao-run-control=00000000000000000000000000000000",
+              "csprng",
+              "deadline",
+              "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-b7-final-6d4f434d13\\probes\\csprng-deadline.marker"
+            ],
+            "exit": 0,
+            "stdout": {
+              "bytes": 209,
+              "sha256": "019f5b6d3666f3fcab06f058279e05caee13a40da9b2ac4b9dcbcd0cfe2b91e7",
+              "path": "probes/csprng-deadline.stdout.log",
+              "text": "csprng case=deadline cancelled=0 deadline_expired=1 abi_status=8 code=X09-DRIVER-002 published=0 system_calls=1 gate_ns=1001207200 os_call_ns=447600\r\ncsprng retry=new-request same-process size=32 destroyed=1"
+            },
+            "stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "path": "probes/csprng-deadline.stderr.log",
+              "text": ""
+            }
+          },
+          "csprng-cancel-then-deadline": {
+            "argv": [
+              "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-b7-final-6d4f434d13\\probes\\root-order.exe",
+              "--__xiao-run-control=00000000000000000000000000000000",
+              "csprng",
+              "cancel-then-deadline",
+              "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-b7-final-6d4f434d13\\probes\\csprng-cancel-then-deadline.marker"
+            ],
+            "exit": 0,
+            "stdout": {
+              "bytes": 221,
+              "sha256": "e3cc5d60b3cc0447320e845b2eef0fdef5ceb93bed32932506c93f97d37f1d5f",
+              "path": "probes/csprng-cancel-then-deadline.stdout.log",
+              "text": "csprng case=cancel-then-deadline cancelled=1 deadline_expired=1 abi_status=8 code=X09-DRIVER-001 published=0 system_calls=1 gate_ns=1013863000 os_call_ns=494600\r\ncsprng retry=new-request same-process size=32 destroyed=1"
+            },
+            "stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "path": "probes/csprng-cancel-then-deadline.stderr.log",
+              "text": ""
+            }
+          },
+          "csprng-deadline-then-cancel": {
+            "argv": [
+              "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-b7-final-6d4f434d13\\probes\\root-order.exe",
+              "--__xiao-run-control=00000000000000000000000000000000",
+              "csprng",
+              "deadline-then-cancel",
+              "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-b7-final-6d4f434d13\\probes\\csprng-deadline-then-cancel.marker"
+            ],
+            "exit": 0,
+            "stdout": {
+              "bytes": 221,
+              "sha256": "abb510098ad5975149a62c4db10ad9152702c55d84aebc3e04c547c0ead0a2cb",
+              "path": "probes/csprng-deadline-then-cancel.stdout.log",
+              "text": "csprng case=deadline-then-cancel cancelled=1 deadline_expired=1 abi_status=8 code=X09-DRIVER-001 published=0 system_calls=1 gate_ns=1015753000 os_call_ns=415800\r\ncsprng retry=new-request same-process size=32 destroyed=1"
+            },
+            "stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "path": "probes/csprng-deadline-then-cancel.stderr.log",
+              "text": ""
+            }
+          },
+          "tls-clear": {
+            "argv": [
+              "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-b7-final-6d4f434d13\\probes\\root-order.exe",
+              "--__xiao-run-control=00000000000000000000000000000000",
+              "tls",
+              "clear",
+              "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-b7-final-6d4f434d13\\probes\\tls-clear.marker"
+            ],
+            "exit": 0,
+            "stdout": {
+              "bytes": 129,
+              "sha256": "e3c627d085f2eef027ace4bfa62dbd99662c0647bc04ffb3740fbae68669f6cc",
+              "path": "probes/tls-clear.stdout.log",
+              "text": "tls-feed case=clear cancelled=0 deadline_expired=0 session_expired=1 abi_status=6 code=TLS_TIMEOUT published=0 destroy_status=0"
+            },
+            "stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "path": "probes/tls-clear.stderr.log",
+              "text": ""
+            }
+          },
+          "tls-cancel": {
+            "argv": [
+              "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-b7-final-6d4f434d13\\probes\\root-order.exe",
+              "--__xiao-run-control=00000000000000000000000000000000",
+              "tls",
+              "cancel",
+              "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-b7-final-6d4f434d13\\probes\\tls-cancel.marker"
+            ],
+            "exit": 0,
+            "stdout": {
+              "bytes": 133,
+              "sha256": "3ff9b71fb314eac52196ae27f0d73a8021a895212242505ae0dd2763244ed8b6",
+              "path": "probes/tls-cancel.stdout.log",
+              "text": "tls-feed case=cancel cancelled=1 deadline_expired=0 session_expired=1 abi_status=8 code=X09-DRIVER-001 published=0 destroy_status=8"
+            },
+            "stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "path": "probes/tls-cancel.stderr.log",
+              "text": ""
+            }
+          },
+          "tls-deadline": {
+            "argv": [
+              "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-b7-final-6d4f434d13\\probes\\root-order.exe",
+              "--__xiao-run-control=00000000000000000000000000000000",
+              "tls",
+              "deadline",
+              "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-b7-final-6d4f434d13\\probes\\tls-deadline.marker"
+            ],
+            "exit": 0,
+            "stdout": {
+              "bytes": 135,
+              "sha256": "82a3f9d15b4a88e7a99851b430ca33d75493b6a0ff569a764034e9c4d61da359",
+              "path": "probes/tls-deadline.stdout.log",
+              "text": "tls-feed case=deadline cancelled=0 deadline_expired=1 session_expired=1 abi_status=8 code=X09-DRIVER-002 published=0 destroy_status=8"
+            },
+            "stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "path": "probes/tls-deadline.stderr.log",
+              "text": ""
+            }
+          },
+          "tls-cancel-then-deadline": {
+            "argv": [
+              "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-b7-final-6d4f434d13\\probes\\root-order.exe",
+              "--__xiao-run-control=00000000000000000000000000000000",
+              "tls",
+              "cancel-then-deadline",
+              "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-b7-final-6d4f434d13\\probes\\tls-cancel-then-deadline.marker"
+            ],
+            "exit": 0,
+            "stdout": {
+              "bytes": 147,
+              "sha256": "a84c6169cf164772c7c61f9dd3df50c5d6d083800de0717c0000798e13feab84",
+              "path": "probes/tls-cancel-then-deadline.stdout.log",
+              "text": "tls-feed case=cancel-then-deadline cancelled=1 deadline_expired=1 session_expired=1 abi_status=8 code=X09-DRIVER-001 published=0 destroy_status=8"
+            },
+            "stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "path": "probes/tls-cancel-then-deadline.stderr.log",
+              "text": ""
+            }
+          },
+          "tls-deadline-then-cancel": {
+            "argv": [
+              "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-b7-final-6d4f434d13\\probes\\root-order.exe",
+              "--__xiao-run-control=00000000000000000000000000000000",
+              "tls",
+              "deadline-then-cancel",
+              "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-b7-final-6d4f434d13\\probes\\tls-deadline-then-cancel.marker"
+            ],
+            "exit": 0,
+            "stdout": {
+              "bytes": 147,
+              "sha256": "fdba2f09f0f1cb509ce7929b054f94744905622b61a0739da04fdb00baaa6485",
+              "path": "probes/tls-deadline-then-cancel.stdout.log",
+              "text": "tls-feed case=deadline-then-cancel cancelled=1 deadline_expired=1 session_expired=1 abi_status=8 code=X09-DRIVER-001 published=0 destroy_status=8"
+            },
+            "stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "path": "probes/tls-deadline-then-cancel.stderr.log",
+              "text": ""
+            }
+          }
+        }
+      },
+      "compiler": {
+        "argv": [
+          "D:\\msys64\\ucrt64\\bin\\clang.EXE",
+          "--version"
+        ],
+        "exit": 0,
+        "stdout": {
+          "bytes": 190,
+          "sha256": "5c075035dbde6a78b05a8d921e0769dd24814486efecbcdbe7035527701858b2",
+          "path": "probes/clang-version.stdout.log",
+          "text": "clang version 22.1.2 (https://github.com/msys2/MINGW-packages 4f19d31560faf73257116b7c95f0b322ba83d720)\nTarget: x86_64-w64-windows-gnu\nThread model: posix\nInstalledDir: D:/msys64/ucrt64/bin"
+        },
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "path": "probes/clang-version.stderr.log",
+          "text": ""
+        }
+      }
+    },
+    "release_test_build": {
+      "exit": 0,
+      "stdout": {
+        "path": "windows-test-build.stdout.jsonl",
+        "bytes": 83704,
+        "sha256": "014c5e6da7dbf72ff6ad28532accca2129577f8c839b2c56a9ff58c916e8eba2"
+      },
+      "stderr": {
+        "path": "windows-test-build.stderr.log",
+        "bytes": 327,
+        "sha256": "8c5812069d3ca79ff5e370c6554b73796d50b118b84d2b2fc5ee1845bd886cf8"
+      }
+    },
+    "release_tests": {
+      "executable_sha256": "58bcda2879550fc14f2e69f5a899f2846a93d347f7e60f18767c082f80f8a39e",
+      "executable": "xiao_runtime-cd88bc0c4d3b86c6.exe",
+      "build_features": [
+        "b7-evidence"
+      ],
+      "cases": {
+        "tls-evidence": {
+          "argv": [
+            "--test-threads=1",
+            "--nocapture",
+            "tls::tests::evidence"
+          ],
+          "exit": 0,
+          "stdout_sha256": "ce4390a5b4120f8d04ae371d29153de18f08189099fbc51c2d8f65b42d82bce2",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "result_counts": [
+            [
+              "ok",
+              "5",
+              "0",
+              "0"
+            ]
+          ],
+          "observations": [
+            "test tls::tests::evidence::b7_protected_budget ... B7-PRESSURE reserved=134217728 tls=32 full_duplex=2 queue_bytes=131072 aead=12 secrets=49 handshake_in=60368 rejected=CRYPTO_LIMIT_EXCEEDED tls_failed=TLS_FAILED reclaimed=2097152 retry=true",
+            "test tls::tests::evidence::b7_rfc8448_messages ... B7-RFC8448 hello_bytes=196,90 randoms=matched sequence=client_hello,server_hello,encrypted_record encrypted_bytes=674 fixture_session_id=0 live_session_id=32 fixed_server_flight=TLS_FAILED replay=unavailable",
+            "test tls::tests::evidence::b7_tls_certificate_message_size ... B7-TLS-MESSAGE body=60000 flight=60371 feed_wire=60371 result=open partial_plaintext=0 protected_bytes=0",
+            "B7-TLS-MESSAGE body=70000 flight=70392 feed_wire=32766 result=TLS_FAILED partial_plaintext=0 protected_bytes=0",
+            "test tls::tests::evidence::b7_tls_corpus ... B7-CORPUS tls seed=7c0e71516c130001 cases=32 sha256=046d614e8131af6035bdd2937f8a5abed598ce6ca32bde945178dee7bcda5b39",
+            "test tls::tests::evidence::b7_tls_worst_case ... B7-TLS-CERT body=60000 depth=6 flight=60370 accepted=true peak_bytes=433336 feed_us=1732",
+            "B7-TLS-DEADLINE order=cancel-first,timeout-first tail_published=false reclaimed=true",
+            "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 420 filtered out; finished in 0.10s"
+          ]
+        },
+        "frozen-contract": {
+          "argv": [
+            "--test-threads=1",
+            "--nocapture",
+            "frozen_contract"
+          ],
+          "exit": 0,
+          "stdout_sha256": "db3e41dbad65321a6d36b1a68f246c7879942ac388f062f45a417d1dfdb56053",
+          "stderr_sha256": "ded11ab8b6d7a3d4e1da4aa653fe89af4c62325df9b61b96d6b79b787619b0fb",
+          "result_counts": [
+            [
+              "ok",
+              "5",
+              "0",
+              "0"
+            ]
+          ],
+          "observations": [
+            "test aead::tests::frozen_contract ... ok",
+            "test csprng::tests::frozen_contract ... ok",
+            "test hash::tests::frozen_contract ... ok",
+            "test hmac::tests::frozen_contract ... ok",
+            "test tls::tests::frozen_contract ... ok",
+            "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 420 filtered out; finished in 0.09s"
+          ]
+        },
+        "scratch-zeroized": {
+          "argv": [
+            "--test-threads=1",
+            "--nocapture",
+            "crypto::tests::message_scratch_zeroized",
+            "--exact"
+          ],
+          "exit": 0,
+          "stdout_sha256": "270451dd41a490a4708cebf34fc42a25845c0732dd189d9eea6cb8db200d1935",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "result_counts": [
+            [
+              "ok",
+              "1",
+              "0",
+              "0"
+            ]
+          ],
+          "observations": [
+            "test crypto::tests::message_scratch_zeroized ... ok",
+            "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 424 filtered out; finished in 0.00s"
+          ]
+        },
+        "hash-hmac-corpus": {
+          "argv": [
+            "--test-threads=1",
+            "--nocapture",
+            "crypto::tests::b7_hash_hmac_corpus",
+            "--exact"
+          ],
+          "exit": 0,
+          "stdout_sha256": "a852560195dad5bb218165c19ad578c69bbbb6d96ca7cad0470516236282a5e9",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "result_counts": [
+            [
+              "ok",
+              "1",
+              "0",
+              "0"
+            ]
+          ],
+          "observations": [
+            "test crypto::tests::b7_hash_hmac_corpus ... B7-CORPUS hash-hmac seed=7c0e517ab104d16e cases=36 sha256=021635360a83a485c0fc046e5f9034501d7401df750df4dbb1166ea5f1cffb8a",
+            "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 424 filtered out; finished in 0.09s"
+          ]
+        },
+        "aead-corpus": {
+          "argv": [
+            "--test-threads=1",
+            "--nocapture",
+            "aead::tests::b7_aead_corpus",
+            "--exact"
+          ],
+          "exit": 0,
+          "stdout_sha256": "14db72d6e7ac786e9ec1e6edc8b1556d675be72193a6fce0fb39f66340da49af",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "result_counts": [
+            [
+              "ok",
+              "1",
+              "0",
+              "0"
+            ]
+          ],
+          "observations": [
+            "test aead::tests::b7_aead_corpus ... B7-CORPUS aead seed=7c0eae4d116d0001 cases=24 sha256=08a00eb6afc9b0d50bd95d8d135b2fb5073aa19dd3eacb6bdaa3001d33ec2130",
+            "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 424 filtered out; finished in 0.03s"
+          ]
+        },
+        "abi-crypto": {
+          "argv": [
+            "--test-threads=1",
+            "--nocapture",
+            "abi_crypto::tests"
+          ],
+          "exit": 0,
+          "stdout_sha256": "f349f1c0a428859b4ca31d466014bf97c5d0cf214db1438e605bd961166376c9",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "result_counts": [
+            [
+              "ok",
+              "3",
+              "0",
+              "0"
+            ]
+          ],
+          "observations": [
+            "test abi::abi_crypto::tests::b7b_abi_output_allocation_can_retry ... ok",
+            "test abi::abi_crypto::tests::b7b_abi_owned_borrowed_and_boundaries ... ok",
+            "test abi::abi_crypto::tests::b7b_abi_tls_queue_and_deadline ... ok",
+            "test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 422 filtered out; finished in 0.00s"
+          ]
+        }
+      }
+    },
+    "retries": [
+      {
+        "step": "Git 与 RustSec 的本地归档提取",
+        "first_exit": 128,
+        "cause": "MSYS tar 将 C: 解释为远程路径",
+        "retry": "用 Windows 系统 tar 解同一原件",
+        "retry_exit": 0
+      }
+    ]
+  },
+  "dependencies": {
+    "captured_utc": "2026-12-06T06:20:23.323903+00:00",
+    "commit": "2e664a3231c00f3d48105c6a78c09dace2c8882b",
+    "tree": "4efbd02298812268c0f153a50623783e676d6230",
+    "locks": {
+      "workspace": {
+        "path": "core/rust/Cargo.lock",
+        "git_blob": "e95b0373aae1b02988bbd999e21787e397c39ee9",
+        "sha256": "bcd99652cad35fd81f02fcab219e4f5268155306a7041421a1d2a5bb0279f625",
+        "crlf_sha256": "e4a41fb4f123f8c66edca43da0c03e7325a78fa8e80bd45a10e8833b8f3872ef",
+        "packages": 102,
+        "registry_packages": 78,
+        "outside_three_target_graph_count": 9
+      },
+      "benchmarks": {
+        "path": "tests/benchmarks/Cargo.lock",
+        "git_blob": "073a7ab3f45de58bdfd5de53998d2887ea7598c7",
+        "sha256": "3dae0024138d33444017d08c42ce40380c66f064e0cc6321ae28206b91346d6c",
+        "crlf_sha256": "04e41b29c4dbac74ff3b4b1ac44ac1f3bc4c4aadaab563bd1959a388c6b54ba1",
+        "packages": 100,
+        "registry_packages": 77,
+        "outside_three_target_graph_count": 9
+      }
+    },
+    "rustsec": {
+      "tool_sha256": "da6176c4ff085a66c3c56053d373b9599f72dabad90fc8e318f0f054929cbb5a",
+      "snapshots": {
+        "final": {
+          "commit": "7720381ba9643c278c87f0a39c94c5e129d1522d",
+          "archive_sha256": "6cb4505ddd7815722d3a7da96d1271f65b98a4c942a6803e935c446134f7d142",
+          "scans": {
+            "workspace": {
+              "command": [
+                "audit",
+                "--no-fetch",
+                "--no-yanked",
+                "--db",
+                "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-b7-final-6d4f434d13\\advisory-db-7720381ba9643c278c87f0a39c94c5e129d1522d",
+                "--json",
+                "--file",
+                "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-b7-final-6d4f434d13\\workspace.lock"
+              ],
+              "exit": 0,
+              "result": {
+                "database": {
+                  "advisory-count": 1617,
+                  "last-commit": null,
+                  "last-updated": null
+                },
+                "lockfile": {
+                  "dependency-count": 102
+                },
+                "settings": {
+                  "target_arch": [],
+                  "target_os": [],
+                  "severity": null,
+                  "ignore": [],
+                  "informational_warnings": [
+                    "unmaintained",
+                    "unsound",
+                    "notice"
+                  ]
+                },
+                "vulnerabilities": {
+                  "found": false,
+                  "count": 0,
+                  "list": []
+                },
+                "warnings": {}
+              },
+              "stdout_sha256": "9d368520712f0d3e5d94027215d9aa2f55ce3b01f9509d15ab251482b39c8dac",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "benchmarks": {
+              "command": [
+                "audit",
+                "--no-fetch",
+                "--no-yanked",
+                "--db",
+                "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-b7-final-6d4f434d13\\advisory-db-7720381ba9643c278c87f0a39c94c5e129d1522d",
+                "--json",
+                "--file",
+                "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-b7-final-6d4f434d13\\benchmarks.lock"
+              ],
+              "exit": 0,
+              "result": {
+                "database": {
+                  "advisory-count": 1617,
+                  "last-commit": null,
+                  "last-updated": null
+                },
+                "lockfile": {
+                  "dependency-count": 100
+                },
+                "settings": {
+                  "target_arch": [],
+                  "target_os": [],
+                  "severity": null,
+                  "ignore": [],
+                  "informational_warnings": [
+                    "unmaintained",
+                    "unsound",
+                    "notice"
+                  ]
+                },
+                "vulnerabilities": {
+                  "found": false,
+                  "count": 0,
+                  "list": []
+                },
+                "warnings": {}
+              },
+              "stdout_sha256": "176a3b465195e0eded481caada789622aaddbf49203ee5207d7d9a114b493512",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          }
+        }
+      },
+      "tool_version": "cargo-audit 0.23.0",
+      "snapshot_commit_url": "https://github.com/RustSec/advisory-db/commit/7720381ba9643c278c87f0a39c94c5e129d1522d"
+    },
+    "sparse_index": {
+      "packages": [
+        {
+          "name": "adler2",
+          "version": "2.0.1",
+          "url": "https://index.crates.io/ad/le/adler2",
+          "http_date": "Sun, 06 Dec 2026 06:20:39 GMT",
+          "entry_checksum": "320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa",
+          "yanked": false
+        },
+        {
+          "name": "aho-corasick",
+          "version": "1.1.5",
+          "url": "https://index.crates.io/ah/o-/aho-corasick",
+          "http_date": "Sun, 06 Dec 2026 06:20:39 GMT",
+          "entry_checksum": "c982642fa9e8606056828ee9a8505737230110bb1099153c79efe865c59d12ba",
+          "yanked": false
+        },
+        {
+          "name": "autocfg",
+          "version": "1.5.1",
+          "url": "https://index.crates.io/au/to/autocfg",
+          "http_date": "Sun, 06 Dec 2026 06:20:41 GMT",
+          "entry_checksum": "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53",
+          "yanked": false
+        },
+        {
+          "name": "base64",
+          "version": "0.23.1",
+          "url": "https://index.crates.io/ba/se/base64",
+          "http_date": "Sun, 06 Dec 2026 06:20:39 GMT",
+          "entry_checksum": "ac07cdecf99051d9a5238b80f35af32cdeba5b336e55d957b318b50137e18da5",
+          "yanked": false
+        },
+        {
+          "name": "bigdecimal",
+          "version": "0.4.11",
+          "url": "https://index.crates.io/bi/gd/bigdecimal",
+          "http_date": "Sun, 06 Dec 2026 06:20:39 GMT",
+          "entry_checksum": "8fa3f3d8cbf4dffcfe4991de61d012bef509a409ecbe9dd41049bfe32b4d4653",
+          "yanked": false
+        },
+        {
+          "name": "block-buffer",
+          "version": "0.10.4",
+          "url": "https://index.crates.io/bl/oc/block-buffer",
+          "http_date": "Sun, 06 Dec 2026 06:20:39 GMT",
+          "entry_checksum": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+          "yanked": false
+        },
+        {
+          "name": "bytes",
+          "version": "1.12.1",
+          "url": "https://index.crates.io/by/te/bytes",
+          "http_date": "Sun, 06 Dec 2026 06:20:39 GMT",
+          "entry_checksum": "fc652a48c352aef3ea3aed32080501cf3ef6ed5da78602a020c991775b0aff04",
+          "yanked": false
+        },
+        {
+          "name": "cc",
+          "version": "1.5.1",
+          "url": "https://index.crates.io/2/cc",
+          "http_date": "Sun, 06 Dec 2026 06:20:39 GMT",
+          "entry_checksum": "f360145194ee8e21db5ee7f3fcd4fe52210864c75c985dae33218202c8bbe040",
+          "yanked": false
+        },
+        {
+          "name": "cfg-if",
+          "version": "1.0.5",
+          "url": "https://index.crates.io/cf/g-/cfg-if",
+          "http_date": "Sun, 06 Dec 2026 06:20:39 GMT",
+          "entry_checksum": "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600",
+          "yanked": false
+        },
+        {
+          "name": "cpufeatures",
+          "version": "0.2.17",
+          "url": "https://index.crates.io/cp/uf/cpufeatures",
+          "http_date": "Sun, 06 Dec 2026 06:20:39 GMT",
+          "entry_checksum": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+          "yanked": false
+        },
+        {
+          "name": "crc32fast",
+          "version": "1.5.2",
+          "url": "https://index.crates.io/cr/c3/crc32fast",
+          "http_date": "Sun, 06 Dec 2026 06:20:40 GMT",
+          "entry_checksum": "01a7799fd6b852db0e61728dde9a204c423b44d689dbd432522543614b490e78",
+          "yanked": false
+        },
+        {
+          "name": "crypto-common",
+          "version": "0.1.7",
+          "url": "https://index.crates.io/cr/yp/crypto-common",
+          "http_date": "Sun, 06 Dec 2026 06:20:40 GMT",
+          "entry_checksum": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+          "yanked": false
+        },
+        {
+          "name": "digest",
+          "version": "0.10.7",
+          "url": "https://index.crates.io/di/ge/digest",
+          "http_date": "Sun, 06 Dec 2026 06:20:40 GMT",
+          "entry_checksum": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+          "yanked": false
+        },
+        {
+          "name": "equivalent",
+          "version": "1.0.3",
+          "url": "https://index.crates.io/eq/ui/equivalent",
+          "http_date": "Sun, 06 Dec 2026 06:20:40 GMT",
+          "entry_checksum": "00d174d5400e5e8fd687ad1049e2f578285fa914201b1af7e8b112a4546bd826",
+          "yanked": false
+        },
+        {
+          "name": "filetime",
+          "version": "0.2.29",
+          "url": "https://index.crates.io/fi/le/filetime",
+          "http_date": "Sun, 06 Dec 2026 06:20:40 GMT",
+          "entry_checksum": "5c287a33c7f0a620c38e641e7f60827713987b3c0f26e8ddc9462cc69cf75759",
+          "yanked": false
+        },
+        {
+          "name": "find-msvc-tools",
+          "version": "0.1.14",
+          "url": "https://index.crates.io/fi/nd/find-msvc-tools",
+          "http_date": "Sun, 06 Dec 2026 06:20:40 GMT",
+          "entry_checksum": "aedcfb3409746eddb02b9e19ebda1c3394f759a152e48ee875a0844d1b955484",
+          "yanked": false
+        },
+        {
+          "name": "flate2",
+          "version": "1.1.10",
+          "url": "https://index.crates.io/fl/at/flate2",
+          "http_date": "Sun, 06 Dec 2026 06:20:40 GMT",
+          "entry_checksum": "6e634e2e0ebac1ee034020da1ca582e17ffe4e0f5e985823721e168928136dcb",
+          "yanked": false
+        },
+        {
+          "name": "generic-array",
+          "version": "0.14.7",
+          "url": "https://index.crates.io/ge/ne/generic-array",
+          "http_date": "Sun, 06 Dec 2026 06:20:41 GMT",
+          "entry_checksum": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+          "yanked": false
+        },
+        {
+          "name": "getrandom",
+          "version": "0.2.17",
+          "url": "https://index.crates.io/ge/tr/getrandom",
+          "http_date": "Sun, 06 Dec 2026 06:20:41 GMT",
+          "entry_checksum": "ff2abc00be7fca6ebc474524697ae276ad847ad0a6b3faa4bcb027e9a4614ad0",
+          "yanked": false
+        },
+        {
+          "name": "hashbrown",
+          "version": "0.17.2",
+          "url": "https://index.crates.io/ha/sh/hashbrown",
+          "http_date": "Sun, 06 Dec 2026 06:20:41 GMT",
+          "entry_checksum": "735eaa21a6a5ffb2e84362faaeb90c05ba8e19797ca30428478cb6ea3a4921bc",
+          "yanked": false
+        },
+        {
+          "name": "http",
+          "version": "1.5.0",
+          "url": "https://index.crates.io/ht/tp/http",
+          "http_date": "Sun, 06 Dec 2026 06:20:41 GMT",
+          "entry_checksum": "918d3568bebf352712bc2ef3d46a8bcf1a75b373be6539de198e9105cbbf9ce0",
+          "yanked": false
+        },
+        {
+          "name": "httparse",
+          "version": "1.10.1",
+          "url": "https://index.crates.io/ht/tp/httparse",
+          "http_date": "Sun, 06 Dec 2026 06:20:41 GMT",
+          "entry_checksum": "6dbf3de79e51f3d586ab4cb9d5c3e2c14aa28ed23d180cf89b4df0454a69cc87",
+          "yanked": false
+        },
+        {
+          "name": "indexmap",
+          "version": "2.14.2",
+          "url": "https://index.crates.io/in/de/indexmap",
+          "http_date": "Sun, 06 Dec 2026 06:20:41 GMT",
+          "entry_checksum": "cc4e190f5d26ca7051642629da2c52fc03bde85a03197c99408dcd291734c855",
+          "yanked": false
+        },
+        {
+          "name": "itoa",
+          "version": "1.0.18",
+          "url": "https://index.crates.io/it/oa/itoa",
+          "http_date": "Sun, 06 Dec 2026 06:20:42 GMT",
+          "entry_checksum": "8f42a60cbdf9a97f5d2305f08a87dc4e09308d1276d28c869c684d7777685682",
+          "yanked": false
+        },
+        {
+          "name": "libc",
+          "version": "0.2.189",
+          "url": "https://index.crates.io/li/bc/libc",
+          "http_date": "Sun, 06 Dec 2026 06:20:42 GMT",
+          "entry_checksum": "3eaf3ede3fee6db1a4c2ee091bf8a8b4dccdc6d17f656fb07896ee72867612f2",
+          "yanked": false
+        },
+        {
+          "name": "libm",
+          "version": "0.2.16",
+          "url": "https://index.crates.io/li/bm/libm",
+          "http_date": "Sun, 06 Dec 2026 06:20:42 GMT",
+          "entry_checksum": "b6d2cec3eae94f9f509c767b45932f1ada8350c4bdb85af2fcab4a3c14807981",
+          "yanked": false
+        },
+        {
+          "name": "log",
+          "version": "0.4.34",
+          "url": "https://index.crates.io/3/l/log",
+          "http_date": "Sun, 06 Dec 2026 06:20:42 GMT",
+          "entry_checksum": "f9f8bd3e56ce4dfc153cf470fffbfa98c7620958b312ca5c3a4b8d5181fd13c6",
+          "yanked": false
+        },
+        {
+          "name": "memchr",
+          "version": "2.8.3",
+          "url": "https://index.crates.io/me/mc/memchr",
+          "http_date": "Sun, 06 Dec 2026 06:20:43 GMT",
+          "entry_checksum": "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98",
+          "yanked": false
+        },
+        {
+          "name": "miniz_oxide",
+          "version": "0.9.1",
+          "url": "https://index.crates.io/mi/ni/miniz_oxide",
+          "http_date": "Sun, 06 Dec 2026 06:20:43 GMT",
+          "entry_checksum": "b63fbc4a50860e98e7b2aa7804ded1db5cbc3aff9193adaff57a6931bf7c4b4c",
+          "yanked": false
+        },
+        {
+          "name": "num-bigint",
+          "version": "0.4.8",
+          "url": "https://index.crates.io/nu/m-/num-bigint",
+          "http_date": "Sun, 06 Dec 2026 06:20:43 GMT",
+          "entry_checksum": "c89e69e7e0f03bea5ef08013795c25018e101932225a656383bd384495ecc367",
+          "yanked": false
+        },
+        {
+          "name": "num-integer",
+          "version": "0.1.47",
+          "url": "https://index.crates.io/nu/m-/num-integer",
+          "http_date": "Sun, 06 Dec 2026 06:20:43 GMT",
+          "entry_checksum": "7ce2d95d4b3734dc35aa2f45e1aa22cd416814592a4f9d9205e11affd5b8e10b",
+          "yanked": false
+        },
+        {
+          "name": "num-traits",
+          "version": "0.2.19",
+          "url": "https://index.crates.io/nu/m-/num-traits",
+          "http_date": "Sun, 06 Dec 2026 06:20:43 GMT",
+          "entry_checksum": "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841",
+          "yanked": false
+        },
+        {
+          "name": "once_cell",
+          "version": "1.21.4",
+          "url": "https://index.crates.io/on/ce/once_cell",
+          "http_date": "Sun, 06 Dec 2026 06:20:43 GMT",
+          "entry_checksum": "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50",
+          "yanked": false
+        },
+        {
+          "name": "percent-encoding",
+          "version": "2.3.2",
+          "url": "https://index.crates.io/pe/rc/percent-encoding",
+          "http_date": "Sun, 06 Dec 2026 06:20:43 GMT",
+          "entry_checksum": "9b4f627cb1b25917193a259e49bdad08f671f8d9708acfd5fe0a8c1455d87220",
+          "yanked": false
+        },
+        {
+          "name": "proc-macro2",
+          "version": "1.0.107",
+          "url": "https://index.crates.io/pr/oc/proc-macro2",
+          "http_date": "Sun, 06 Dec 2026 06:20:43 GMT",
+          "entry_checksum": "985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9",
+          "yanked": false
+        },
+        {
+          "name": "quote",
+          "version": "1.0.47",
+          "url": "https://index.crates.io/qu/ot/quote",
+          "http_date": "Sun, 06 Dec 2026 06:20:44 GMT",
+          "entry_checksum": "1fbf4db142a473a8d80c26bbf18454ed458bf8d26c8219c331daecfdbd079001",
+          "yanked": false
+        },
+        {
+          "name": "regex-automata",
+          "version": "0.4.19",
+          "url": "https://index.crates.io/re/ge/regex-automata",
+          "http_date": "Sun, 06 Dec 2026 06:20:44 GMT",
+          "entry_checksum": "41d60ef07df457506a0a1a2073112eb4aae5733dbd2813c3da77d1b0fd441158",
+          "yanked": false
+        },
+        {
+          "name": "regex-syntax",
+          "version": "0.8.12",
+          "url": "https://index.crates.io/re/ge/regex-syntax",
+          "http_date": "Sun, 06 Dec 2026 06:20:45 GMT",
+          "entry_checksum": "d902046e6a28a1e4c3cab97258a0ce11e994903f01c2d97a9447a0b3df85f4f6",
+          "yanked": false
+        },
+        {
+          "name": "ring",
+          "version": "0.17.14",
+          "url": "https://index.crates.io/ri/ng/ring",
+          "http_date": "Sun, 06 Dec 2026 06:20:45 GMT",
+          "entry_checksum": "a4689e6c2294d81e88dc6261c768b63bc4fcdb852be6d1352498b114f61383b7",
+          "yanked": false
+        },
+        {
+          "name": "rustls",
+          "version": "0.23.48",
+          "url": "https://index.crates.io/ru/st/rustls",
+          "http_date": "Sun, 06 Dec 2026 06:20:45 GMT",
+          "entry_checksum": "86c8de8f13bac4bb046743409c751e2343621c0293a805c143ede57c5c95c3f8",
+          "yanked": false
+        },
+        {
+          "name": "rustls-pki-types",
+          "version": "1.15.1",
+          "url": "https://index.crates.io/ru/st/rustls-pki-types",
+          "http_date": "Sun, 06 Dec 2026 06:20:45 GMT",
+          "entry_checksum": "2f4925028c7eb5d1fcdaf196971378ed9d2c1c4efc7dc5d011256f76c99c0a96",
+          "yanked": false
+        },
+        {
+          "name": "rustls-webpki",
+          "version": "0.103.17",
+          "url": "https://index.crates.io/ru/st/rustls-webpki",
+          "http_date": "Sun, 06 Dec 2026 06:20:45 GMT",
+          "entry_checksum": "e3a0760a887c14823fca5a1c970b01d47c328c696c0c64829d1df50e8f853fd5",
+          "yanked": false
+        },
+        {
+          "name": "serde",
+          "version": "1.0.229",
+          "url": "https://index.crates.io/se/rd/serde",
+          "http_date": "Sun, 06 Dec 2026 06:20:45 GMT",
+          "entry_checksum": "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba",
+          "yanked": false
+        },
+        {
+          "name": "serde_core",
+          "version": "1.0.229",
+          "url": "https://index.crates.io/se/rd/serde_core",
+          "http_date": "Sun, 06 Dec 2026 06:20:46 GMT",
+          "entry_checksum": "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48",
+          "yanked": false
+        },
+        {
+          "name": "serde_derive",
+          "version": "1.0.229",
+          "url": "https://index.crates.io/se/rd/serde_derive",
+          "http_date": "Sun, 06 Dec 2026 06:20:46 GMT",
+          "entry_checksum": "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348",
+          "yanked": false
+        },
+        {
+          "name": "serde_json",
+          "version": "1.0.151",
+          "url": "https://index.crates.io/se/rd/serde_json",
+          "http_date": "Sun, 06 Dec 2026 06:20:46 GMT",
+          "entry_checksum": "c841b55ecdae098c80dcae9cf767f6f8a0c2cdb3416bbef72181df4d0fe73f14",
+          "yanked": false
+        },
+        {
+          "name": "sha2",
+          "version": "0.10.9",
+          "url": "https://index.crates.io/sh/a2/sha2",
+          "http_date": "Sun, 06 Dec 2026 06:20:46 GMT",
+          "entry_checksum": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+          "yanked": false
+        },
+        {
+          "name": "shlex",
+          "version": "2.0.1",
+          "url": "https://index.crates.io/sh/le/shlex",
+          "http_date": "Sun, 06 Dec 2026 06:20:46 GMT",
+          "entry_checksum": "f8fadd59c855ef2080decdef8ff161eb6661b86933c9d82e5ba29dc602a55aba",
+          "yanked": false
+        },
+        {
+          "name": "simd-adler32",
+          "version": "0.3.10",
+          "url": "https://index.crates.io/si/md/simd-adler32",
+          "http_date": "Sun, 06 Dec 2026 06:20:47 GMT",
+          "entry_checksum": "3a219298ac11a56ea9a6d2120044824d6f01aeb034955e7af7bc16858527deea",
+          "yanked": false
+        },
+        {
+          "name": "subtle",
+          "version": "2.6.1",
+          "url": "https://index.crates.io/su/bt/subtle",
+          "http_date": "Sun, 06 Dec 2026 06:20:47 GMT",
+          "entry_checksum": "13c2bddecc57b384dee18652358fb23172facb8a2c51ccc10d74c157bdea3292",
+          "yanked": false
+        },
+        {
+          "name": "syn",
+          "version": "2.0.119",
+          "url": "https://index.crates.io/3/s/syn",
+          "http_date": "Sun, 06 Dec 2026 06:20:47 GMT",
+          "entry_checksum": "872831b642d1a07999a962a351ed35b955ea2cfc8f3862091e2a240a84f17297",
+          "yanked": false
+        },
+        {
+          "name": "syn",
+          "version": "3.0.5",
+          "url": "https://index.crates.io/3/s/syn",
+          "http_date": "Sun, 06 Dec 2026 06:20:47 GMT",
+          "entry_checksum": "12df2e0110f65b775f769bb17ef989067a1d931b2eb822bd4346631eeada89f9",
+          "yanked": false
+        },
+        {
+          "name": "syn",
+          "version": "3.0.6",
+          "url": "https://index.crates.io/3/s/syn",
+          "http_date": "Sun, 06 Dec 2026 06:20:47 GMT",
+          "entry_checksum": "8593e8e72159ed2257d083c7a454a85cbf854f37a0966d8d483aff8c8a3ebcee",
+          "yanked": false
+        },
+        {
+          "name": "tar",
+          "version": "0.4.46",
+          "url": "https://index.crates.io/3/t/tar",
+          "http_date": "Sun, 06 Dec 2026 06:20:47 GMT",
+          "entry_checksum": "3f6221d9a6003c78398e3b239969f352578258df48c8eb051caadae0015bc840",
+          "yanked": false
+        },
+        {
+          "name": "toml_datetime",
+          "version": "0.6.11",
+          "url": "https://index.crates.io/to/ml/toml_datetime",
+          "http_date": "Sun, 06 Dec 2026 06:20:48 GMT",
+          "entry_checksum": "22cddaf88f4fbc13c51aebbf5f8eceb5c7c5a9da2ac40a13519eb5b0a0e8f11c",
+          "yanked": false
+        },
+        {
+          "name": "toml_edit",
+          "version": "0.22.27",
+          "url": "https://index.crates.io/to/ml/toml_edit",
+          "http_date": "Sun, 06 Dec 2026 06:20:48 GMT",
+          "entry_checksum": "41fe8c660ae4257887cf66394862d21dbca4a6ddd26f04a3560410406a2f819a",
+          "yanked": false
+        },
+        {
+          "name": "typenum",
+          "version": "1.20.1",
+          "url": "https://index.crates.io/ty/pe/typenum",
+          "http_date": "Sun, 06 Dec 2026 06:20:48 GMT",
+          "entry_checksum": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+          "yanked": false
+        },
+        {
+          "name": "unicode-ident",
+          "version": "1.0.24",
+          "url": "https://index.crates.io/un/ic/unicode-ident",
+          "http_date": "Sun, 06 Dec 2026 06:20:48 GMT",
+          "entry_checksum": "e6e4313cd5fcd3dad5cafa179702e2b244f760991f45397d14d4ebf38247da75",
+          "yanked": false
+        },
+        {
+          "name": "unicode-ident",
+          "version": "1.0.26",
+          "url": "https://index.crates.io/un/ic/unicode-ident",
+          "http_date": "Sun, 06 Dec 2026 06:20:48 GMT",
+          "entry_checksum": "d245f478577f809a851594d02313b640fb437e0bb33866753cff937863096954",
+          "yanked": false
+        },
+        {
+          "name": "untrusted",
+          "version": "0.9.0",
+          "url": "https://index.crates.io/un/tr/untrusted",
+          "http_date": "Sun, 06 Dec 2026 06:20:48 GMT",
+          "entry_checksum": "8ecb6da28b8a351d773b68d5825ac39017e680750f980f3a1a85cd8dd28a47c1",
+          "yanked": false
+        },
+        {
+          "name": "ureq",
+          "version": "3.4.2",
+          "url": "https://index.crates.io/ur/eq/ureq",
+          "http_date": "Sun, 06 Dec 2026 06:20:49 GMT",
+          "entry_checksum": "9a7ac20be9b7726e0bbdbf974c059676d9acb1cd414961f570a4e8231cacd7fc",
+          "yanked": false
+        },
+        {
+          "name": "ureq-proto",
+          "version": "0.6.4",
+          "url": "https://index.crates.io/ur/eq/ureq-proto",
+          "http_date": "Sun, 06 Dec 2026 06:20:49 GMT",
+          "entry_checksum": "f86fd172ccca569e458f61b6bdd6220965a9ef36e672a6852953b51a0e1583be",
+          "yanked": false
+        },
+        {
+          "name": "utf8-zero",
+          "version": "0.8.1",
+          "url": "https://index.crates.io/ut/f8/utf8-zero",
+          "http_date": "Sun, 06 Dec 2026 06:20:49 GMT",
+          "entry_checksum": "b8c0a043c9540bae7c578c88f91dda8bd82e59ae27c21baca69c8b191aaf5a6e",
+          "yanked": false
+        },
+        {
+          "name": "version_check",
+          "version": "0.9.5",
+          "url": "https://index.crates.io/ve/rs/version_check",
+          "http_date": "Sun, 06 Dec 2026 06:20:49 GMT",
+          "entry_checksum": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a",
+          "yanked": false
+        },
+        {
+          "name": "wasi",
+          "version": "0.11.1+wasi-snapshot-preview1",
+          "url": "https://index.crates.io/wa/si/wasi",
+          "http_date": "Sun, 06 Dec 2026 06:20:49 GMT",
+          "entry_checksum": "ccf3ec651a847eb01de73ccad15eb7d99f80485de043efb2f370cd654f4ea44b",
+          "yanked": false
+        },
+        {
+          "name": "webpki-roots",
+          "version": "1.0.12",
+          "url": "https://index.crates.io/we/bp/webpki-roots",
+          "http_date": "Sun, 06 Dec 2026 06:20:50 GMT",
+          "entry_checksum": "7265c9301c16a8711c992c2d8da90ee77ef54b1ed51482d6dfeb00dc756b1297",
+          "yanked": false
+        },
+        {
+          "name": "windows-sys",
+          "version": "0.52.0",
+          "url": "https://index.crates.io/wi/nd/windows-sys",
+          "http_date": "Sun, 06 Dec 2026 06:20:50 GMT",
+          "entry_checksum": "282be5f36a8ce781fad8c8ae18fa3f9beff57ec1b52cb3de0789201425d9a33d",
+          "yanked": false
+        },
+        {
+          "name": "windows-targets",
+          "version": "0.52.6",
+          "url": "https://index.crates.io/wi/nd/windows-targets",
+          "http_date": "Sun, 06 Dec 2026 06:20:50 GMT",
+          "entry_checksum": "9b724f72796e036ab90c1021d4780d4d3d648aca59e491e6b98e725b84e99973",
+          "yanked": false
+        },
+        {
+          "name": "windows_aarch64_gnullvm",
+          "version": "0.52.6",
+          "url": "https://index.crates.io/wi/nd/windows_aarch64_gnullvm",
+          "http_date": "Sun, 06 Dec 2026 06:20:51 GMT",
+          "entry_checksum": "32a4622180e7a0ec044bb555404c800bc9fd9ec262ec147edd5989ccd0c02cd3",
+          "yanked": false
+        },
+        {
+          "name": "windows_aarch64_msvc",
+          "version": "0.52.6",
+          "url": "https://index.crates.io/wi/nd/windows_aarch64_msvc",
+          "http_date": "Sun, 06 Dec 2026 06:20:51 GMT",
+          "entry_checksum": "09ec2a7bb152e2252b53fa7803150007879548bc709c039df7627cabbd05d469",
+          "yanked": false
+        },
+        {
+          "name": "windows_i686_gnu",
+          "version": "0.52.6",
+          "url": "https://index.crates.io/wi/nd/windows_i686_gnu",
+          "http_date": "Sun, 06 Dec 2026 06:20:51 GMT",
+          "entry_checksum": "8e9b5ad5ab802e97eb8e295ac6720e509ee4c243f69d781394014ebfe8bbfa0b",
+          "yanked": false
+        },
+        {
+          "name": "windows_i686_gnullvm",
+          "version": "0.52.6",
+          "url": "https://index.crates.io/wi/nd/windows_i686_gnullvm",
+          "http_date": "Sun, 06 Dec 2026 06:20:51 GMT",
+          "entry_checksum": "0eee52d38c090b3caa76c563b86c3a4bd71ef1a819287c19d586d7334ae8ed66",
+          "yanked": false
+        },
+        {
+          "name": "windows_i686_msvc",
+          "version": "0.52.6",
+          "url": "https://index.crates.io/wi/nd/windows_i686_msvc",
+          "http_date": "Sun, 06 Dec 2026 06:20:51 GMT",
+          "entry_checksum": "240948bc05c5e7c6dabba28bf89d89ffce3e303022809e73deaefe4f6ec56c66",
+          "yanked": false
+        },
+        {
+          "name": "windows_x86_64_gnu",
+          "version": "0.52.6",
+          "url": "https://index.crates.io/wi/nd/windows_x86_64_gnu",
+          "http_date": "Sun, 06 Dec 2026 06:20:51 GMT",
+          "entry_checksum": "147a5c80aabfbf0c7d901cb5895d1de30ef2907eb21fbbab29ca94c5b08b1a78",
+          "yanked": false
+        },
+        {
+          "name": "windows_x86_64_gnullvm",
+          "version": "0.52.6",
+          "url": "https://index.crates.io/wi/nd/windows_x86_64_gnullvm",
+          "http_date": "Sun, 06 Dec 2026 06:20:52 GMT",
+          "entry_checksum": "24d5b23dc417412679681396f2b49f3de8c1473deb516bd34410872eff51ed0d",
+          "yanked": false
+        },
+        {
+          "name": "windows_x86_64_msvc",
+          "version": "0.52.6",
+          "url": "https://index.crates.io/wi/nd/windows_x86_64_msvc",
+          "http_date": "Sun, 06 Dec 2026 06:20:52 GMT",
+          "entry_checksum": "589f6da84c646204747d1270a2a5661ea66ed1cced2631d546fdfb155959f9ec",
+          "yanked": false
+        },
+        {
+          "name": "winnow",
+          "version": "0.7.15",
+          "url": "https://index.crates.io/wi/nn/winnow",
+          "http_date": "Sun, 06 Dec 2026 06:20:52 GMT",
+          "entry_checksum": "df79d97927682d2fd8adb29682d1140b343be4ac0f08fd68b7765d9c059d3945",
+          "yanked": false
+        },
+        {
+          "name": "zeroize",
+          "version": "1.9.2",
+          "url": "https://index.crates.io/ze/ro/zeroize",
+          "http_date": "Sun, 06 Dec 2026 06:20:52 GMT",
+          "entry_checksum": "85ccff8a4805aba1eaa4cd4afcd49f7557dd2cf5fd79ffc37f8959466effc5aa",
+          "yanked": false
+        },
+        {
+          "name": "zlib-rs",
+          "version": "0.6.9",
+          "url": "https://index.crates.io/zl/ib/zlib-rs",
+          "http_date": "Sun, 06 Dec 2026 06:20:52 GMT",
+          "entry_checksum": "aa76918995d776d9dd34d371030be228d021137449771493d56e29f77e4148ac",
+          "yanked": false
+        },
+        {
+          "name": "zmij",
+          "version": "1.0.23",
+          "url": "https://index.crates.io/zm/ij/zmij",
+          "http_date": "Sun, 06 Dec 2026 06:20:53 GMT",
+          "entry_checksum": "29666d0abbfad1e3dc4dcf6144730dd3a3ab225bbbdac83319345b1b44ccfc1b",
+          "yanked": false
+        }
+      ],
+      "yanked_count": 0
+    },
+    "licenses": {
+      "original_count": 164,
+      "packages": 80,
+      "manifest_sha256": "5852ebea1adebc807cf3d508b70aa5612ead9fc6ef708e397c222a8421233da5",
+      "archive_sha256": "db131358953abac16aee1ad18d99ba5378bf28341906e6490d2a738a08109ba4",
+      "primary": {
+        "getrandom": {
+          "version": "0.2.17",
+          "license": "MIT OR Apache-2.0",
+          "license_file": null
+        },
+        "ring": {
+          "version": "0.17.14",
+          "license": "Apache-2.0 AND ISC",
+          "license_file": null
+        },
+        "rustls": {
+          "version": "0.23.48",
+          "license": "Apache-2.0 OR ISC OR MIT",
+          "license_file": null
+        },
+        "rustls-pki-types": {
+          "version": "1.15.1",
+          "license": "MIT OR Apache-2.0",
+          "license_file": null
+        },
+        "rustls-webpki": {
+          "version": "0.103.17",
+          "license": "ISC",
+          "license_file": null
+        },
+        "subtle": {
+          "version": "2.6.1",
+          "license": "BSD-3-Clause",
+          "license_file": null
+        },
+        "ureq": {
+          "version": "3.4.2",
+          "license": "MIT OR Apache-2.0",
+          "license_file": null
+        },
+        "webpki-roots": {
+          "version": "1.0.12",
+          "license": "CDLA-Permissive-2.0",
+          "license_file": null
+        },
+        "zeroize": {
+          "version": "1.9.2",
+          "license": "Apache-2.0 OR MIT",
+          "license_file": null
+        }
+      },
+      "root_anchor_src_sha256": "450571c348b121e61b516aaaaf3f3754354faabaf67f24b6bb3f18ca007b360b",
+      "reused_files": [
+        "target/b7-7b/supply/supply.json",
+        "target/b7-7b/supply/licenses.zip"
+      ],
+      "binding_receipt": "docs/DevDocs/assets/20o-b7/entry-20261205-b7-7b/evidence.json"
+    },
+    "rustls_inverse_features": {
+      "features-benchmarks-aarch64-apple-darwin": {
+        "path": "features-benchmarks-aarch64-apple-darwin.log",
+        "bytes": 3081,
+        "sha256": "ca79547f7762ea9aead58417d9af14eff87e4dfd1d0069f9417aaeeac6aec4ee",
+        "features": [
+          "log",
+          "logging",
+          "ring",
+          "std",
+          "tls12"
+        ]
+      },
+      "features-benchmarks-x86_64-pc-windows-msvc": {
+        "path": "features-benchmarks-x86_64-pc-windows-msvc.log",
+        "bytes": 3081,
+        "sha256": "ca79547f7762ea9aead58417d9af14eff87e4dfd1d0069f9417aaeeac6aec4ee",
+        "features": [
+          "log",
+          "logging",
+          "ring",
+          "std",
+          "tls12"
+        ]
+      },
+      "features-benchmarks-x86_64-unknown-linux-gnu": {
+        "path": "features-benchmarks-x86_64-unknown-linux-gnu.log",
+        "bytes": 3081,
+        "sha256": "ca79547f7762ea9aead58417d9af14eff87e4dfd1d0069f9417aaeeac6aec4ee",
+        "features": [
+          "log",
+          "logging",
+          "ring",
+          "std",
+          "tls12"
+        ]
+      },
+      "features-driver-aarch64-apple-darwin": {
+        "path": "features-driver-aarch64-apple-darwin.log",
+        "bytes": 2558,
+        "sha256": "e2f9cb30d3fb3b2ef2912dd57ca974bdc86619fdb7fd6e1c63d7d01fccecdc38",
+        "features": [
+          "log",
+          "logging",
+          "ring",
+          "std",
+          "tls12"
+        ]
+      },
+      "features-driver-x86_64-pc-windows-msvc": {
+        "path": "features-driver-x86_64-pc-windows-msvc.log",
+        "bytes": 2558,
+        "sha256": "e2f9cb30d3fb3b2ef2912dd57ca974bdc86619fdb7fd6e1c63d7d01fccecdc38",
+        "features": [
+          "log",
+          "logging",
+          "ring",
+          "std",
+          "tls12"
+        ]
+      },
+      "features-driver-x86_64-unknown-linux-gnu": {
+        "path": "features-driver-x86_64-unknown-linux-gnu.log",
+        "bytes": 2558,
+        "sha256": "e2f9cb30d3fb3b2ef2912dd57ca974bdc86619fdb7fd6e1c63d7d01fccecdc38",
+        "features": [
+          "log",
+          "logging",
+          "ring",
+          "std",
+          "tls12"
+        ]
+      },
+      "features-runtime-aarch64-apple-darwin": {
+        "path": "features-runtime-aarch64-apple-darwin.log",
+        "bytes": 405,
+        "sha256": "b93dd6193b71fcaed9c6c8e5d793a8df2b887f22ba48b482c0a5ae6feed72543",
+        "features": [
+          "ring",
+          "std"
+        ]
+      },
+      "features-runtime-x86_64-pc-windows-msvc": {
+        "path": "features-runtime-x86_64-pc-windows-msvc.log",
+        "bytes": 405,
+        "sha256": "b93dd6193b71fcaed9c6c8e5d793a8df2b887f22ba48b482c0a5ae6feed72543",
+        "features": [
+          "ring",
+          "std"
+        ]
+      },
+      "features-runtime-x86_64-unknown-linux-gnu": {
+        "path": "features-runtime-x86_64-unknown-linux-gnu.log",
+        "bytes": 405,
+        "sha256": "b93dd6193b71fcaed9c6c8e5d793a8df2b887f22ba48b482c0a5ae6feed72543",
+        "features": [
+          "ring",
+          "std"
+        ]
+      },
+      "features-workspace-aarch64-apple-darwin": {
+        "path": "features-workspace-aarch64-apple-darwin.log",
+        "bytes": 2618,
+        "sha256": "6e0e8e21d9924725323a90888d407f80b21926fcafbaf935cde8a3611850e6ac",
+        "features": [
+          "log",
+          "logging",
+          "ring",
+          "std",
+          "tls12"
+        ]
+      },
+      "features-workspace-x86_64-pc-windows-msvc": {
+        "path": "features-workspace-x86_64-pc-windows-msvc.log",
+        "bytes": 2618,
+        "sha256": "6e0e8e21d9924725323a90888d407f80b21926fcafbaf935cde8a3611850e6ac",
+        "features": [
+          "log",
+          "logging",
+          "ring",
+          "std",
+          "tls12"
+        ]
+      },
+      "features-workspace-x86_64-unknown-linux-gnu": {
+        "path": "features-workspace-x86_64-unknown-linux-gnu.log",
+        "bytes": 2618,
+        "sha256": "6e0e8e21d9924725323a90888d407f80b21926fcafbaf935cde8a3611850e6ac",
+        "features": [
+          "log",
+          "logging",
+          "ring",
+          "std",
+          "tls12"
+        ]
+      }
+    }
+  },
+  "rfc8448": {
+    "source_url": "https://www.rfc-editor.org/rfc/rfc8448.html#section-3",
+    "fixed_messages": [
+      {
+        "fixture": "docs/DevDocs/assets/20o-b7/entry-20261205-b7-7c-evidence/fixtures/rfc8448-client.bin",
+        "part": "ClientHello payload",
+        "bytes": 196,
+        "sha256": "4db255f30da09a407c841720be831a06a5aa9b3662a5f44267d37706b73c2b8c"
+      },
+      {
+        "fixture": "docs/DevDocs/assets/20o-b7/entry-20261205-b7-7c-evidence/fixtures/rfc8448-server.bin",
+        "part": "ServerHello payload",
+        "bytes": 90,
+        "sha256": "ed88d69f6adbcad682d3ba8cb92bf5692f0f2e9fb9279bce54673bbd0b08d5f9"
+      },
+      {
+        "fixture": "docs/DevDocs/assets/20o-b7/entry-20261205-b7-7c-evidence/fixtures/rfc8448-server.bin",
+        "part": "TLSCiphertext with five-byte record header",
+        "bytes": 679,
+        "sha256": "a073d654259fa22ebda69c8b1207c06498a2619e8176e09575ff769dbe779f1e"
+      }
+    ],
+    "encrypted_payload_bytes": 674,
+    "full_replay": "unavailable"
+  },
+  "registry": {
+    "stdlib.hash": {
+      "registry_status": "planned",
+      "usedocs_path": "docs/UseDocs/library/hash.md",
+      "usedocs_status": "planned"
+    },
+    "stdlib.hmac": {
+      "registry_status": "planned",
+      "usedocs_path": "docs/UseDocs/library/hmac.md",
+      "usedocs_status": "planned"
+    },
+    "stdlib.csprng": {
+      "registry_status": "planned",
+      "usedocs_path": "docs/UseDocs/library/csprng.md",
+      "usedocs_status": "planned"
+    },
+    "stdlib.aead": {
+      "registry_status": "planned",
+      "usedocs_path": "docs/UseDocs/library/aead.md",
+      "usedocs_status": "planned"
+    },
+    "stdlib.tls": {
+      "registry_status": "planned",
+      "usedocs_path": "docs/UseDocs/library/tls.md",
+      "usedocs_status": "planned"
+    }
+  }
+}

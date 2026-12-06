@@ -8,6 +8,46 @@ use xiao_ir::{
 use super::{CleanupContext, DynamicGenerator, LoopLabels, VALUE_TYPE};
 use crate::error::{CodegenError, Result};
 
+/// 单槽赋值接受动态下标和长度未知数组的常量整数路径。
+enum DirectWriteIndex<'a> {
+    /// 类型化的动态下标表达式。
+    Expression(&'a IrExpression),
+    /// 已解析的单段整数路径，仍由 Runtime 结合实际长度检查。
+    Integer(i64),
+}
+
+/// 选择同一原生数组写入入口可以接收的下标。
+fn direct_write_index<'a>(
+    source: &IrExpression,
+    item: &'a xiao_ir::IrSelectorItem,
+) -> Option<DirectWriteIndex<'a>> {
+    use xiao_ir::{IrArrayShape, IrPathSegmentKind, IrSelectorItem};
+    match item {
+        IrSelectorItem::ExactExpression { expression, .. } => {
+            Some(DirectWriteIndex::Expression(expression))
+        }
+        IrSelectorItem::Exact { path, .. }
+            if matches!(
+                source.ty,
+                IrType::Array {
+                    shape: IrArrayShape::Unknown | IrArrayShape::Homogeneous { length: None, .. },
+                }
+            ) =>
+        {
+            let [segment] = path.segments.as_slice() else {
+                return None;
+            };
+            let IrPathSegmentKind::Index { text, negative } = &segment.kind else {
+                return None;
+            };
+            let magnitude = text.trim_start_matches('-').parse::<i128>().ok()?;
+            let index = if *negative { -magnitude } else { magnitude };
+            Some(DirectWriteIndex::Integer(i64::try_from(index).ok()?))
+        }
+        _ => None,
+    }
+}
+
 /// 一个控制转移的最终目的地。
 #[derive(Clone, Debug)]
 enum ControlExitTarget {
@@ -171,7 +211,7 @@ impl<'a> DynamicGenerator<'a> {
                 target,
                 iterable,
                 body,
-            } => self.emit_for(target, iterable, body)?,
+            } => self.emit_for(target, iterable, body, statement.span)?,
             IrStatementKind::Function { .. } => {}
             IrStatementKind::Import { items, .. } => {
                 for item in items {
@@ -183,6 +223,18 @@ impl<'a> DynamicGenerator<'a> {
                     let module_identity =
                         xiao_standard_library::canonical_module_identity(&item.module)
                             .unwrap_or_else(|| item.module.clone());
+                    if let Some((identity, member)) = super::imports::static_module_binding(
+                        item,
+                        &module_identity,
+                        &self.program.modules,
+                    ) {
+                        let key = (
+                            super::predicate::name_key(&item.binding),
+                            member.map(str::to_owned),
+                        );
+                        self.static_module_bindings.insert(key, identity.to_owned());
+                        continue;
+                    }
                     if self.initialized_modules.insert(module_identity.clone()) {
                         let Some(module) = self
                             .program
@@ -203,15 +255,37 @@ impl<'a> DynamicGenerator<'a> {
                         }
                     }
                     if let Some(selected) = &item.selected {
+                        let module_function = self
+                            .module_function_definitions
+                            .get(&(module_identity.clone(), selected.text.clone()))
+                            .copied();
+                        if let Some(function) = module_function {
+                            // 无别名的选择导入也必须按模块身份绑定，不能沿用其它模块的同名函数。
+                            self.function_definitions
+                                .insert(item.binding.text.clone(), function);
+                            continue;
+                        }
+                        if module_identity.starts_with("stdlib.")
+                            && self.program.modules.iter().any(|module| {
+                                module.name == module_identity
+                                    && module.symbols.iter().any(|symbol| {
+                                        symbol.name == selected.text && symbol.kind == "function"
+                                    })
+                            })
+                        {
+                            return Err(CodegenError::Unsupported {
+                                feature: format!(
+                                    "官方函数 {module_identity}.{} 未静态链接",
+                                    selected.text
+                                ),
+                                span: Some(statement.span),
+                            });
+                        }
                         if selected.text != item.binding.text
                             || selected.backticked != item.binding.backticked
                         {
-                            let module_function = self
-                                .module_function_definitions
-                                .get(&(module_identity.clone(), selected.text.clone()))
-                                .copied();
-                            if let Some(function) = module_function
-                                .or_else(|| self.function_definitions.get(&selected.text).copied())
+                            if let Some(function) =
+                                self.function_definitions.get(&selected.text).copied()
                             {
                                 // 静态链接的标准库函数没有运行时值槽；把别名
                                 // 直接映射到同一个函数定义，避免把函数名误当
@@ -238,7 +312,20 @@ impl<'a> DynamicGenerator<'a> {
                 operator,
                 value,
             } => {
-                if operator == "="
+                if let IrExpressionKind::Name { name } = &target.kind {
+                    let combined = IrExpression {
+                        kind: IrExpressionKind::Binary {
+                            operator: operator.strip_suffix('=').unwrap_or(operator).to_owned(),
+                            left: Box::new(target.clone()),
+                            right: Box::new(value.clone()),
+                        },
+                        ty: target.ty.clone(),
+                        span: target.span,
+                    };
+                    let result = self.emit_expression(&combined)?;
+                    // 只有完整运算成功才替换原绑定，失败时保留原值。
+                    self.store_slot(name, result)?;
+                } else if operator == "="
                     && let IrExpressionKind::Selector {
                         source,
                         selector,
@@ -246,12 +333,15 @@ impl<'a> DynamicGenerator<'a> {
                         ..
                     } = &target.kind
                     && selector.items.len() == 1
-                    && let xiao_ir::IrSelectorItem::ExactExpression {
-                        expression: index, ..
-                    } = &selector.items[0]
+                    && let Some(index) = direct_write_index(source, &selector.items[0])
                 {
                     let source_value = self.emit_expression(source)?;
-                    let index_value = self.emit_expression(index)?;
+                    let index_value = match index {
+                        DirectWriteIndex::Expression(index) => self.emit_expression(index)?,
+                        DirectWriteIndex::Integer(index) => {
+                            self.emit_value_call("xiao_runtime_value_int", &format!("i64 {index}"))
+                        }
+                    };
                     let item_value = self.emit_expression(value)?;
                     self.emit_dynamic_index_set(
                         &source_value,
@@ -941,8 +1031,10 @@ impl<'a> DynamicGenerator<'a> {
         target: &xiao_ir::IrName,
         iterable: &IrExpression,
         body: &'a [IrStatement],
+        span: IrSpan,
     ) -> Result<()> {
         let outer_target = self.error_target();
+        let loop_scope = self.region_scope(span, "loop");
         let borrowed_source = self.borrow_named_slot(iterable);
         let source = if let Some(slot) = &borrowed_source {
             let value = self.next_temp();
@@ -951,6 +1043,10 @@ impl<'a> DynamicGenerator<'a> {
         } else {
             self.emit_expression(iterable)?
         };
+        // 非名称来源移入帧槽：return 等非局部出口也能归还，不能只依赖循环尾的 SSA 清理。
+        let source_owner = borrowed_source
+            .is_none()
+            .then(|| self.own_generated_temporary(&source));
         let failure_label = self.next_label("dynamic.for.fail");
         let continuation_label = self.next_label("dynamic.for.continue");
         self.push_error_context(failure_label.clone());
@@ -999,11 +1095,18 @@ impl<'a> DynamicGenerator<'a> {
             cleanup_depth: self.cleanup_stack.len(),
         });
         let cleanup_snapshot = self.cleanup_stack.clone();
+        self.cleanup_stack.push(CleanupContext {
+            finally_body: None,
+            finally_scope: None,
+            protected_scope: loop_scope,
+            failure_target: failure_label.clone(),
+        });
         let body_result = self.emit_statements(body);
         self.cleanup_stack = cleanup_snapshot;
         self.loop_stack.pop();
         body_result?;
         if !self.terminated {
+            self.release_for_scope(loop_scope, "normal")?;
             self.emit(format!("  br label %{advance_label}"));
             self.terminated = true;
         }
@@ -1014,15 +1117,25 @@ impl<'a> DynamicGenerator<'a> {
         self.emit(format!("  br label %{condition_label}"));
         self.terminated = true;
         self.emit_label(&end_label);
-        if borrowed_source.is_none() {
-            self.release_value(source.clone());
+        if let Some(owner) = &source_owner {
+            let release = self.value_release_symbol();
+            self.emit(format!("  call void @{release}(ptr {owner})"));
         }
         self.emit(format!("  br label %{continuation_label}"));
         self.terminated = true;
         self.pop_error_context();
         self.emit_label(&failure_label);
-        if borrowed_source.is_none() {
-            self.release_value(source);
+        let source_cleanup = self.next_label("dynamic.for.source-cleanup");
+        self.emit_error_cleanup_failure(CleanupFailure {
+            first_scope: loop_scope,
+            second_scope: None,
+            recoverable_exit: "unmatched_error",
+            failure_target: source_cleanup.clone(),
+        })?;
+        self.emit_label(&source_cleanup);
+        if let Some(owner) = source_owner {
+            let release = self.value_release_symbol();
+            self.emit(format!("  call void @{release}(ptr {owner})"));
         }
         self.emit(format!("  br label %{outer_target}"));
         self.terminated = true;

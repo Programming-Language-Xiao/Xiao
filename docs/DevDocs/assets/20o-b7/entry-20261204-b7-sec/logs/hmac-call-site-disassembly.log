@@ -1,0 +1,404 @@
+0000000000000000 <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E>:
+       0: 55                           	pushq	%rbp
+       1: 41 57                        	pushq	%r15
+       3: 41 56                        	pushq	%r14
+       5: 41 55                        	pushq	%r13
+       7: 41 54                        	pushq	%r12
+       9: 56                           	pushq	%rsi
+       a: 57                           	pushq	%rdi
+       b: 53                           	pushq	%rbx
+       c: 48 81 ec a8 01 00 00         	subq	$0x1a8, %rsp            # imm = 0x1A8
+      13: 48 8d ac 24 80 00 00 00      	leaq	0x80(%rsp), %rbp
+      1b: 0f 29 b5 10 01 00 00         	movaps	%xmm6, 0x110(%rbp)
+      22: 48 c7 85 08 01 00 00 fe ff ff ff     	movq	$-0x2, 0x108(%rbp)
+      2d: 4c 89 cb                     	movq	%r9, %rbx
+      30: 4c 89 c7                     	movq	%r8, %rdi
+      33: 49 89 d7                     	movq	%rdx, %r15
+      36: 48 89 ce                     	movq	%rcx, %rsi
+      39: 0f 10 85 b8 01 00 00         	movups	0x1b8(%rbp), %xmm0
+      40: 0f 11 45 c0                  	movups	%xmm0, -0x40(%rbp)
+      44: 4c 8d 65 c0                  	leaq	-0x40(%rbp), %r12
+      48: 4c 89 e1                     	movq	%r12, %rcx
+      4b: e8 00 00 00 00               	callq	0x50 <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x50>
+		000000000000004c:  IMAGE_REL_AMD64_REL32	_ZN4core3ops8function5impls79_$LT$impl$u20$core..ops..function..FnMut$LT$A$GT$$u20$for$u20$$RF$mut$u20$F$GT$8call_mut17h8014fdb157e4d46cE
+      50: a8 01                        	testb	$0x1, %al
+      52: 74 17                        	je	0x6b <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x6b>
+      54: 48 c1 e2 20                  	shlq	$0x20, %rdx
+      58: 48 ff c2                     	incq	%rdx
+      5b: 48 89 16                     	movq	%rdx, (%rsi)
+      5e: 48 c7 46 08 00 00 00 00      	movq	$0x0, 0x8(%rsi)
+      66: e9 84 03 00 00               	jmp	0x3ef <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x3ef>
+      6b: 4c 8b b5 a0 01 00 00         	movq	0x1a0(%rbp), %r14
+      72: 48 8b 8d 90 01 00 00         	movq	0x190(%rbp), %rcx
+      79: 48 8d 05 00 00 00 00         	leaq	(%rip), %rax            # 0x80 <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x80>
+		000000000000007c:  IMAGE_REL_AMD64_REL32	anon.0dece3b52df3df73b5eb3bf1e9bf833a.41
+      80: 48 89 85 e8 00 00 00         	movq	%rax, 0xe8(%rbp)
+      87: 0f 57 c0                     	xorps	%xmm0, %xmm0
+      8a: 0f 11 85 f0 00 00 00         	movups	%xmm0, 0xf0(%rbp)
+      91: 4c 89 a5 e0 00 00 00         	movq	%r12, 0xe0(%rbp)
+      98: 4c 89 74 24 30               	movq	%r14, 0x30(%rsp)
+      9d: 48 89 4c 24 20               	movq	%rcx, 0x20(%rsp)
+      a2: 48 8d 4d 60                  	leaq	0x60(%rbp), %rcx
+      a6: 4c 89 fa                     	movq	%r15, %rdx
+      a9: 49 89 f8                     	movq	%rdi, %r8
+      ac: e8 00 00 00 00               	callq	0xb1 <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0xb1>
+		00000000000000ad:  IMAGE_REL_AMD64_REL32	_ZN12xiao_runtime4hmac16validate_lengths17ha286cdac02b24020E
+      b1: 48 8b 45 60                  	movq	0x60(%rbp), %rax
+      b5: 48 85 c0                     	testq	%rax, %rax
+      b8: 0f 84 ab 00 00 00            	je	0x169 <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x169>
+      be: 48 8b 8d b0 01 00 00         	movq	0x1b0(%rbp), %rcx
+      c5: 48 89 45 58                  	movq	%rax, 0x58(%rbp)
+      c9: 48 3b 4d 68                  	cmpq	0x68(%rbp), %rcx
+      cd: 0f 85 9c 00 00 00            	jne	0x16f <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x16f>
+      d3: 4d 85 f6                     	testq	%r14, %r14
+      d6: 0f 84 d7 00 00 00            	je	0x1b3 <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x1b3>
+      dc: 48 8b 85 a0 01 00 00         	movq	0x1a0(%rbp), %rax
+      e3: 48 c1 e0 04                  	shlq	$0x4, %rax
+      e7: 4c 8d 3c 80                  	leaq	(%rax,%rax,4), %r15
+      eb: 4c 8b a5 e0 00 00 00         	movq	0xe0(%rbp), %r12
+      f2: 48 8b bd e8 00 00 00         	movq	0xe8(%rbp), %rdi
+      f9: 49 be 02 00 00 00 00 00 00 80	movabsq	$-0x7ffffffffffffffe, %r14 # imm = 0x8000000000000002
+     103: 0f 57 f6                     	xorps	%xmm6, %xmm6
+     106: 4c 8b ad 98 01 00 00         	movq	0x198(%rbp), %r13
+     10d: eb 0f                        	jmp	0x11e <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x11e>
+     10f: 90                           	nop
+     110: 49 83 c5 50                  	addq	$0x50, %r13
+     114: 49 83 c7 b0                  	addq	$-0x50, %r15
+     118: 0f 84 95 00 00 00            	je	0x1b3 <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x1b3>
+     11e: 4d 39 75 00                  	cmpq	%r14, (%r13)
+     122: 0f 85 dd 01 00 00            	jne	0x305 <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x305>
+     128: 49 81 7d 08 ff 00 00 00      	cmpq	$0xff, 0x8(%r13)
+     130: 0f 87 91 01 00 00            	ja	0x2c7 <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x2c7>
+     136: 48 8b 85 f8 00 00 00         	movq	0xf8(%rbp), %rax
+     13d: 48 ff c0                     	incq	%rax
+     140: 48 89 85 f8 00 00 00         	movq	%rax, 0xf8(%rbp)
+     147: 48 3d 00 04 00 00            	cmpq	$0x400, %rax            # imm = 0x400
+     14d: 75 c1                        	jne	0x110 <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x110>
+     14f: 4c 89 e1                     	movq	%r12, %rcx
+     152: ff 57 20                     	callq	*0x20(%rdi)
+     155: a8 01                        	testb	$0x1, %al
+     157: 0f 85 f3 00 00 00            	jne	0x250 <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x250>
+     15d: 48 8d 85 f0 00 00 00         	leaq	0xf0(%rbp), %rax
+     164: 0f 11 30                     	movups	%xmm6, (%rax)
+     167: eb a7                        	jmp	0x110 <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x110>
+     169: 48 8b 45 68                  	movq	0x68(%rbp), %rax
+     16d: eb 39                        	jmp	0x1a8 <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x1a8>
+     16f: 48 8d 05 00 00 00 00         	leaq	(%rip), %rax            # 0x176 <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x176>
+		0000000000000172:  IMAGE_REL_AMD64_REL32	anon.0dece3b52df3df73b5eb3bf1e9bf833a.44
+     176: 48 89 44 24 28               	movq	%rax, 0x28(%rsp)
+     17b: 48 c7 44 24 30 27 00 00 00   	movq	$0x27, 0x30(%rsp)
+     184: 48 c7 44 24 20 17 00 00 00   	movq	$0x17, 0x20(%rsp)
+     18d: 48 8d 15 00 00 00 00         	leaq	(%rip), %rdx            # 0x194 <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x194>
+		0000000000000190:  IMAGE_REL_AMD64_REL32	anon.0dece3b52df3df73b5eb3bf1e9bf833a.42
+     194: 4c 8d 0d 00 00 00 00         	leaq	(%rip), %r9             # 0x19b <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x19b>
+		0000000000000197:  IMAGE_REL_AMD64_REL32	anon.0dece3b52df3df73b5eb3bf1e9bf833a.43
+     19b: 41 b8 0f 00 00 00            	movl	$0xf, %r8d
+     1a1: b1 06                        	movb	$0x6, %cl
+     1a3: e8 00 00 00 00               	callq	0x1a8 <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x1a8>
+		00000000000001a4:  IMAGE_REL_AMD64_REL32	_ZN16xiao_diagnostics9XiaoError3new17h9c7d2c2b11cd85ddE
+     1a8: c7 06 00 00 00 00            	movl	$0x0, (%rsi)
+     1ae: e9 38 02 00 00               	jmp	0x3eb <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x3eb>
+     1b3: 48 83 bd b0 01 00 00 00      	cmpq	$0x0, 0x1b0(%rbp)
+     1bb: 0f 84 99 00 00 00            	je	0x25a <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x25a>
+     1c1: 48 8b 85 b0 01 00 00         	movq	0x1b0(%rbp), %rax
+     1c8: 48 c1 e0 04                  	shlq	$0x4, %rax
+     1cc: 4c 8d 3c 80                  	leaq	(%rax,%rax,4), %r15
+     1d0: 4c 8b ad e0 00 00 00         	movq	0xe0(%rbp), %r13
+     1d7: 48 8b bd e8 00 00 00         	movq	0xe8(%rbp), %rdi
+     1de: 49 be 02 00 00 00 00 00 00 80	movabsq	$-0x7ffffffffffffffe, %r14 # imm = 0x8000000000000002
+     1e8: 0f 57 f6                     	xorps	%xmm6, %xmm6
+     1eb: 4c 8b a5 a8 01 00 00         	movq	0x1a8(%rbp), %r12
+     1f2: eb 20                        	jmp	0x214 <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x214>
+     1f4: 66 66 66 2e 0f 1f 84 00 00 00 00 00  	nopw	%cs:(%rax,%rax)
+     200: 48 8d 85 f0 00 00 00         	leaq	0xf0(%rbp), %rax
+     207: 0f 11 30                     	movups	%xmm6, (%rax)
+     20a: 49 83 c4 50                  	addq	$0x50, %r12
+     20e: 49 83 c7 b0                  	addq	$-0x50, %r15
+     212: 74 46                        	je	0x25a <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x25a>
+     214: 4d 39 34 24                  	cmpq	%r14, (%r12)
+     218: 0f 85 a3 01 00 00            	jne	0x3c1 <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x3c1>
+     21e: 49 81 7c 24 08 ff 00 00 00   	cmpq	$0xff, 0x8(%r12)
+     227: 0f 87 9a 00 00 00            	ja	0x2c7 <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x2c7>
+     22d: 48 8b 85 f8 00 00 00         	movq	0xf8(%rbp), %rax
+     234: 48 ff c0                     	incq	%rax
+     237: 48 89 85 f8 00 00 00         	movq	%rax, 0xf8(%rbp)
+     23e: 48 3d 00 04 00 00            	cmpq	$0x400, %rax            # imm = 0x400
+     244: 75 c4                        	jne	0x20a <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x20a>
+     246: 4c 89 e9                     	movq	%r13, %rcx
+     249: ff 57 20                     	callq	*0x20(%rdi)
+     24c: a8 01                        	testb	$0x1, %al
+     24e: 74 b0                        	je	0x200 <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x200>
+     250: b9 01 00 00 00               	movl	$0x1, %ecx
+     255: e9 8c 01 00 00               	jmp	0x3e6 <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x3e6>
+     25a: 48 8b 85 a0 01 00 00         	movq	0x1a0(%rbp), %rax
+     261: 48 89 85 a8 00 00 00         	movq	%rax, 0xa8(%rbp)
+     268: 48 8b bd b0 01 00 00         	movq	0x1b0(%rbp), %rdi
+     26f: 48 89 7d 38                  	movq	%rdi, 0x38(%rbp)
+     273: 48 8d 14 07                  	leaq	(%rdi,%rax), %rdx
+     277: 48 81 fa 00 00 80 00         	cmpq	$0x800000, %rdx         # imm = 0x800000
+     27e: 0f 86 90 00 00 00            	jbe	0x314 <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x314>
+     284: 48 8d 05 00 00 00 00         	leaq	(%rip), %rax            # 0x28b <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x28b>
+		0000000000000287:  IMAGE_REL_AMD64_REL32	anon.0dece3b52df3df73b5eb3bf1e9bf833a.28
+     28b: 48 89 44 24 28               	movq	%rax, 0x28(%rsp)
+     290: 48 c7 44 24 30 1d 00 00 00   	movq	$0x1d, 0x30(%rsp)
+     299: 48 c7 44 24 20 1d 00 00 00   	movq	$0x1d, 0x20(%rsp)
+     2a2: 48 8d 15 00 00 00 00         	leaq	(%rip), %rdx            # 0x2a9 <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x2a9>
+		00000000000002a5:  IMAGE_REL_AMD64_REL32	anon.0dece3b52df3df73b5eb3bf1e9bf833a.26
+     2a9: 4c 8d 0d 00 00 00 00         	leaq	(%rip), %r9             # 0x2b0 <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x2b0>
+		00000000000002ac:  IMAGE_REL_AMD64_REL32	anon.0dece3b52df3df73b5eb3bf1e9bf833a.27
+     2b0: 41 b8 15 00 00 00            	movl	$0x15, %r8d
+     2b6: b1 05                        	movb	$0x5, %cl
+     2b8: e8 00 00 00 00               	callq	0x2bd <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x2bd>
+		00000000000002b9:  IMAGE_REL_AMD64_REL32	_ZN16xiao_diagnostics9XiaoError3new17h9c7d2c2b11cd85ddE
+     2bd: 31 c9                        	xorl	%ecx, %ecx
+     2bf: 48 89 0e                     	movq	%rcx, (%rsi)
+     2c2: e9 24 01 00 00               	jmp	0x3eb <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x3eb>
+     2c7: 48 8d 05 00 00 00 00         	leaq	(%rip), %rax            # 0x2ce <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x2ce>
+		00000000000002ca:  IMAGE_REL_AMD64_REL32	anon.4b5cffe51078c8092d79275286a5d4e3.119.llvm.8792638577927265351
+     2ce: 48 89 44 24 28               	movq	%rax, 0x28(%rsp)
+     2d3: 48 c7 44 24 30 1a 00 00 00   	movq	$0x1a, 0x30(%rsp)
+     2dc: 48 c7 44 24 20 1b 00 00 00   	movq	$0x1b, 0x20(%rsp)
+     2e5: 48 8d 15 00 00 00 00         	leaq	(%rip), %rdx            # 0x2ec <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x2ec>
+		00000000000002e8:  IMAGE_REL_AMD64_REL32	anon.4b5cffe51078c8092d79275286a5d4e3.117.llvm.8792638577927265351
+     2ec: 4c 8d 0d 00 00 00 00         	leaq	(%rip), %r9             # 0x2f3 <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x2f3>
+		00000000000002ef:  IMAGE_REL_AMD64_REL32	anon.4b5cffe51078c8092d79275286a5d4e3.118.llvm.8792638577927265351
+     2f3: 41 b8 13 00 00 00            	movl	$0x13, %r8d
+     2f9: b1 06                        	movb	$0x6, %cl
+     2fb: e8 00 00 00 00               	callq	0x300 <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x300>
+		00000000000002fc:  IMAGE_REL_AMD64_REL32	_ZN16xiao_diagnostics9XiaoError3new17h9c7d2c2b11cd85ddE
+     300: e9 df 00 00 00               	jmp	0x3e4 <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x3e4>
+     305: 48 8d 7d 60                  	leaq	0x60(%rbp), %rdi
+     309: 48 89 f9                     	movq	%rdi, %rcx
+     30c: 4c 89 ea                     	movq	%r13, %rdx
+     30f: e9 b7 00 00 00               	jmp	0x3cb <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x3cb>
+     314: 48 8b 05 00 00 00 00         	movq	(%rip), %rax            # 0x31b <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x31b>
+		0000000000000317:  IMAGE_REL_AMD64_REL32	_ZN12xiao_runtime6crypto15PROTECTED_BYTES17h5ee7b06c75f14d93E
+     31b: 0f 1f 44 00 00               	nopl	(%rax,%rax)
+     320: 48 8d 0c 10                  	leaq	(%rax,%rdx), %rcx
+     324: 48 39 c1                     	cmpq	%rax, %rcx
+     327: 0f 82 57 ff ff ff            	jb	0x284 <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x284>
+     32d: 48 81 f9 00 00 00 08         	cmpq	$0x8000000, %rcx        # imm = 0x8000000
+     334: 0f 87 4a ff ff ff            	ja	0x284 <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x284>
+     33a: f0                           	lock
+     33b: 48 0f b1 0d 00 00 00 00      	cmpxchgq	%rcx, (%rip)            # 0x343 <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x343>
+		000000000000033f:  IMAGE_REL_AMD64_REL32	_ZN12xiao_runtime6crypto15PROTECTED_BYTES17h5ee7b06c75f14d93E
+     343: 75 db                        	jne	0x320 <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x320>
+     345: 48 89 95 00 01 00 00         	movq	%rdx, 0x100(%rbp)
+     34c: 48 8d 4d 60                  	leaq	0x60(%rbp), %rcx
+     350: 4c 8d ad e0 00 00 00         	leaq	0xe0(%rbp), %r13
+     357: 4c 8d 85 a8 00 00 00         	leaq	0xa8(%rbp), %r8
+     35e: 4c 8d 4d 38                  	leaq	0x38(%rbp), %r9
+     362: 4c 89 ea                     	movq	%r13, %rdx
+     365: e8 00 00 00 00               	callq	0x36a <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x36a>
+		0000000000000366:  IMAGE_REL_AMD64_REL32	_ZN12xiao_runtime17operation_control16Control$LT$C$GT$4host17h7b9e27dd9e776806E
+     36a: 90                           	nop
+     36b: 48 8b 55 60                  	movq	0x60(%rbp), %rdx
+     36f: 48 8b 4d 68                  	movq	0x68(%rbp), %rcx
+     373: 49 b8 01 00 00 00 00 00 00 80	movabsq	$-0x7fffffffffffffff, %r8 # imm = 0x8000000000000001
+     37d: 48 8b 45 70                  	movq	0x70(%rbp), %rax
+     381: 4c 39 c2                     	cmpq	%r8, %rdx
+     384: 4c 8b b5 90 01 00 00         	movq	0x190(%rbp), %r14
+     38b: 74 20                        	je	0x3ad <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x3ad>
+     38d: 4c 8b 85 88 00 00 00         	movq	0x88(%rbp), %r8
+     394: 4c 89 45 e0                  	movq	%r8, -0x20(%rbp)
+     398: 0f 10 45 78                  	movups	0x78(%rbp), %xmm0
+     39c: 0f 29 45 d0                  	movaps	%xmm0, -0x30(%rbp)
+     3a0: 49 89 d0                     	movq	%rdx, %r8
+     3a3: 49 f7 d8                     	negq	%r8
+     3a6: 71 65                        	jno	0x40d <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x40d>
+     3a8: 48 89 c8                     	movq	%rcx, %rax
+     3ab: 31 c9                        	xorl	%ecx, %ecx
+     3ad: 48 8b 95 00 01 00 00         	movq	0x100(%rbp), %rdx
+     3b4: f0                           	lock
+     3b5: 48 29 15 00 00 00 00         	subq	%rdx, (%rip)            # 0x3bc <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x3bc>
+		00000000000003b8:  IMAGE_REL_AMD64_REL32	_ZN12xiao_runtime6crypto15PROTECTED_BYTES17h5ee7b06c75f14d93E
+     3bc: e9 fe fe ff ff               	jmp	0x2bf <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x2bf>
+     3c1: 48 8d 7d 60                  	leaq	0x60(%rbp), %rdi
+     3c5: 48 89 f9                     	movq	%rdi, %rcx
+     3c8: 4c 89 e2                     	movq	%r12, %rdx
+     3cb: e8 00 00 00 00               	callq	0x3d0 <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x3d0>
+		00000000000003cc:  IMAGE_REL_AMD64_REL32	_ZN12xiao_runtime5value12RuntimeValue9type_name17h6b5c8d558116caafE
+     3d0: 48 8d 0d 00 00 00 00         	leaq	(%rip), %rcx            # 0x3d7 <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x3d7>
+		00000000000003d3:  IMAGE_REL_AMD64_REL32	anon.4b5cffe51078c8092d79275286a5d4e3.120.llvm.8792638577927265351
+     3d7: ba 03 00 00 00               	movl	$0x3, %edx
+     3dc: 49 89 f8                     	movq	%rdi, %r8
+     3df: e8 00 00 00 00               	callq	0x3e4 <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x3e4>
+		00000000000003e0:  IMAGE_REL_AMD64_REL32	_ZN16xiao_diagnostics9XiaoError13type_mismatch17hf52013057bf4ca0cE
+     3e4: 31 c9                        	xorl	%ecx, %ecx
+     3e6: 89 0e                        	movl	%ecx, (%rsi)
+     3e8: 89 56 04                     	movl	%edx, 0x4(%rsi)
+     3eb: 48 89 46 08                  	movq	%rax, 0x8(%rsi)
+     3ef: 48 89 f0                     	movq	%rsi, %rax
+     3f2: 0f 28 b5 10 01 00 00         	movaps	0x110(%rbp), %xmm6
+     3f9: 48 81 c4 a8 01 00 00         	addq	$0x1a8, %rsp            # imm = 0x1A8
+     400: 5b                           	popq	%rbx
+     401: 5f                           	popq	%rdi
+     402: 5e                           	popq	%rsi
+     403: 41 5c                        	popq	%r12
+     405: 41 5d                        	popq	%r13
+     407: 41 5e                        	popq	%r14
+     409: 41 5f                        	popq	%r15
+     40b: 5d                           	popq	%rbp
+     40c: c3                           	retq
+     40d: 4c 8b 45 e0                  	movq	-0x20(%rbp), %r8
+     411: 4c 89 85 d0 00 00 00         	movq	%r8, 0xd0(%rbp)
+     418: 0f 28 45 d0                  	movaps	-0x30(%rbp), %xmm0
+     41c: 0f 29 85 c0 00 00 00         	movaps	%xmm0, 0xc0(%rbp)
+     423: 48 89 95 a8 00 00 00         	movq	%rdx, 0xa8(%rbp)
+     42a: 48 89 8d b0 00 00 00         	movq	%rcx, 0xb0(%rbp)
+     431: 48 89 85 b8 00 00 00         	movq	%rax, 0xb8(%rbp)
+     438: 4c 89 6c 24 20               	movq	%r13, 0x20(%rsp)
+     43d: 48 8d 4d 60                  	leaq	0x60(%rbp), %rcx
+     441: 4c 8d a5 a8 00 00 00         	leaq	0xa8(%rbp), %r12
+     448: 48 8b 95 98 01 00 00         	movq	0x198(%rbp), %rdx
+     44f: 4c 8b 85 a0 01 00 00         	movq	0x1a0(%rbp), %r8
+     456: 4d 89 e1                     	movq	%r12, %r9
+     459: e8 00 00 00 00               	callq	0x45e <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x45e>
+		000000000000045a:  IMAGE_REL_AMD64_REL32	_ZN12xiao_runtime6crypto10copy_bytes17h088b2a17ba3f5213E
+     45e: 90                           	nop
+     45f: 83 7d 60 02                  	cmpl	$0x2, 0x60(%rbp)
+     463: 0f 85 e4 00 00 00            	jne	0x54d <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x54d>
+     469: 4c 89 6c 24 20               	movq	%r13, 0x20(%rsp)
+     46e: 48 8d 4d 60                  	leaq	0x60(%rbp), %rcx
+     472: 4c 8d 8d c0 00 00 00         	leaq	0xc0(%rbp), %r9
+     479: 48 8b 95 a8 01 00 00         	movq	0x1a8(%rbp), %rdx
+     480: 49 89 f8                     	movq	%rdi, %r8
+     483: e8 00 00 00 00               	callq	0x488 <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x488>
+		0000000000000484:  IMAGE_REL_AMD64_REL32	_ZN12xiao_runtime6crypto10copy_bytes17h088b2a17ba3f5213E
+     488: 90                           	nop
+     489: 83 7d 60 02                  	cmpl	$0x2, 0x60(%rbp)
+     48d: 0f 85 ba 00 00 00            	jne	0x54d <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x54d>
+     493: 48 8d 45 58                  	leaq	0x58(%rbp), %rax
+     497: 48 89 45 38                  	movq	%rax, 0x38(%rbp)
+     49b: 48 89 5d 40                  	movq	%rbx, 0x40(%rbp)
+     49f: 4c 89 75 48                  	movq	%r14, 0x48(%rbp)
+     4a3: 4c 89 65 50                  	movq	%r12, 0x50(%rbp)
+     4a7: 48 8d 4d 60                  	leaq	0x60(%rbp), %rcx
+     4ab: 48 8d 95 e0 00 00 00         	leaq	0xe0(%rbp), %rdx
+     4b2: 4c 8d 45 38                  	leaq	0x38(%rbp), %r8
+     4b6: e8 00 00 00 00               	callq	0x4bb <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x4bb>
+		00000000000004b7:  IMAGE_REL_AMD64_REL32	_ZN12xiao_runtime4hmac12call_backend17hcb2a5036199deb3dE
+     4bb: 90                           	nop
+     4bc: 48 8b 45 60                  	movq	0x60(%rbp), %rax
+     4c0: 0f 10 45 68                  	movups	0x68(%rbp), %xmm0
+     4c4: 0f 29 45 20                  	movaps	%xmm0, 0x20(%rbp)
+     4c8: 48 85 c0                     	testq	%rax, %rax
+     4cb: 0f 84 33 01 00 00            	je	0x604 <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x604>
+     4d1: 0f 10 45 78                  	movups	0x78(%rbp), %xmm0
+     4d5: 0f 10 8d 88 00 00 00         	movups	0x88(%rbp), %xmm1
+     4dc: 0f 10 95 98 00 00 00         	movups	0x98(%rbp), %xmm2
+     4e3: 0f 11 55 08                  	movups	%xmm2, 0x8(%rbp)
+     4e7: 0f 11 4d f8                  	movups	%xmm1, -0x8(%rbp)
+     4eb: 0f 11 45 e8                  	movups	%xmm0, -0x18(%rbp)
+     4ef: 0f 28 45 20                  	movaps	0x20(%rbp), %xmm0
+     4f3: 0f 11 45 d8                  	movups	%xmm0, -0x28(%rbp)
+     4f7: 48 89 45 d0                  	movq	%rax, -0x30(%rbp)
+     4fb: 0f b6 40 59                  	movzbl	0x59(%rax), %eax
+     4ff: 48 39 c7                     	cmpq	%rax, %rdi
+     502: 0f 85 9c 00 00 00            	jne	0x5a4 <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x5a4>
+     508: 48 39 bd d0 00 00 00         	cmpq	%rdi, 0xd0(%rbp)
+     50f: 0f 85 8f 00 00 00            	jne	0x5a4 <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x5a4>
+     515: 48 8b 8d e0 00 00 00         	movq	0xe0(%rbp), %rcx
+     51c: 48 8b 85 e8 00 00 00         	movq	0xe8(%rbp), %rax
+     523: ff 50 20                     	callq	*0x20(%rax)
+     526: 90                           	nop
+     527: a8 01                        	testb	$0x1, %al
+     529: 0f 84 de 00 00 00            	je	0x60d <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x60d>
+     52f: c7 06 01 00 00 00            	movl	$0x1, (%rsi)
+     535: 89 56 04                     	movl	%edx, 0x4(%rsi)
+     538: 48 8b 95 c0 00 00 00         	movq	0xc0(%rbp), %rdx
+     53f: 48 85 d2                     	testq	%rdx, %rdx
+     542: 48 8b bd 00 01 00 00         	movq	0x100(%rbp), %rdi
+     549: 75 1c                        	jne	0x567 <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x567>
+     54b: eb 2c                        	jmp	0x579 <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x579>
+     54d: 0f 10 45 60                  	movups	0x60(%rbp), %xmm0
+     551: 0f 11 06                     	movups	%xmm0, (%rsi)
+     554: 48 8b 95 c0 00 00 00         	movq	0xc0(%rbp), %rdx
+     55b: 48 85 d2                     	testq	%rdx, %rdx
+     55e: 48 8b bd 00 01 00 00         	movq	0x100(%rbp), %rdi
+     565: 74 12                        	je	0x579 <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x579>
+     567: 48 8b 8d c8 00 00 00         	movq	0xc8(%rbp), %rcx
+     56e: 41 b8 01 00 00 00            	movl	$0x1, %r8d
+     574: e8 00 00 00 00               	callq	0x579 <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x579>
+		0000000000000575:  IMAGE_REL_AMD64_REL32	_RNvCsGIExRX8pES_7___rustc14___rust_dealloc
+     579: 48 8b 95 a8 00 00 00         	movq	0xa8(%rbp), %rdx
+     580: 48 85 d2                     	testq	%rdx, %rdx
+     583: 74 12                        	je	0x597 <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x597>
+     585: 48 8b 8d b0 00 00 00         	movq	0xb0(%rbp), %rcx
+     58c: 41 b8 01 00 00 00            	movl	$0x1, %r8d
+     592: e8 00 00 00 00               	callq	0x597 <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x597>
+		0000000000000593:  IMAGE_REL_AMD64_REL32	_RNvCsGIExRX8pES_7___rustc14___rust_dealloc
+     597: f0                           	lock
+     598: 48 29 3d 00 00 00 00         	subq	%rdi, (%rip)            # 0x59f <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x59f>
+		000000000000059b:  IMAGE_REL_AMD64_REL32	_ZN12xiao_runtime6crypto15PROTECTED_BYTES17h5ee7b06c75f14d93E
+     59f: e9 4b fe ff ff               	jmp	0x3ef <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x3ef>
+     5a4: 48 8d 05 00 00 00 00         	leaq	(%rip), %rax            # 0x5ab <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x5ab>
+		00000000000005a7:  IMAGE_REL_AMD64_REL32	anon.0dece3b52df3df73b5eb3bf1e9bf833a.31
+     5ab: 48 89 44 24 28               	movq	%rax, 0x28(%rsp)
+     5b0: 48 c7 44 24 30 17 00 00 00   	movq	$0x17, 0x30(%rsp)
+     5b9: 48 c7 44 24 20 17 00 00 00   	movq	$0x17, 0x20(%rsp)
+     5c2: 48 8d 15 00 00 00 00         	leaq	(%rip), %rdx            # 0x5c9 <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x5c9>
+		00000000000005c5:  IMAGE_REL_AMD64_REL32	anon.0dece3b52df3df73b5eb3bf1e9bf833a.29
+     5c9: 4c 8d 0d 00 00 00 00         	leaq	(%rip), %r9             # 0x5d0 <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x5d0>
+		00000000000005cc:  IMAGE_REL_AMD64_REL32	anon.0dece3b52df3df73b5eb3bf1e9bf833a.30
+     5d0: 41 b8 0f 00 00 00            	movl	$0xf, %r8d
+     5d6: b1 06                        	movb	$0x6, %cl
+     5d8: e8 00 00 00 00               	callq	0x5dd <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x5dd>
+		00000000000005d9:  IMAGE_REL_AMD64_REL32	_ZN16xiao_diagnostics9XiaoError3new17h9c7d2c2b11cd85ddE
+     5dd: 90                           	nop
+     5de: c7 06 00 00 00 00            	movl	$0x0, (%rsi)
+     5e4: 48 89 46 08                  	movq	%rax, 0x8(%rsi)
+     5e8: 48 8b 95 c0 00 00 00         	movq	0xc0(%rbp), %rdx
+     5ef: 48 85 d2                     	testq	%rdx, %rdx
+     5f2: 48 8b bd 00 01 00 00         	movq	0x100(%rbp), %rdi
+     5f9: 0f 85 68 ff ff ff            	jne	0x567 <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x567>
+     5ff: e9 75 ff ff ff               	jmp	0x579 <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x579>
+     604: 0f 28 45 20                  	movaps	0x20(%rbp), %xmm0
+     608: e9 44 ff ff ff               	jmp	0x551 <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x551>
+     60d: 48 8d 4d d8                  	leaq	-0x28(%rbp), %rcx
+     611: 0f 57 c0                     	xorps	%xmm0, %xmm0
+     614: 48 8d 85 f0 00 00 00         	leaq	0xf0(%rbp), %rax
+     61b: 0f 11 00                     	movups	%xmm0, (%rax)
+     61e: 4c 8b 85 c8 00 00 00         	movq	0xc8(%rbp), %r8
+     625: 4c 8b 8d d0 00 00 00         	movq	0xd0(%rbp), %r9
+     62c: 48 89 fa                     	movq	%rdi, %rdx
+     62f: e8 00 00 00 00               	callq	0x634 <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x634>
+		0000000000000630:  IMAGE_REL_AMD64_REL32	_ZN54_$LT$$u5b$T$u5d$$u20$as$u20$subtle..ConstantTimeEq$GT$5ct_eq17h94c2dd711c0d0a2dE
+     634: 90                           	nop
+     635: 88 c3                        	movb	%al, %bl
+     637: 48 8b 8d e0 00 00 00         	movq	0xe0(%rbp), %rcx
+     63e: 48 8b 85 e8 00 00 00         	movq	0xe8(%rbp), %rax
+     645: ff 50 20                     	callq	*0x20(%rax)
+     648: 90                           	nop
+     649: a8 01                        	testb	$0x1, %al
+     64b: 74 0a                        	je	0x657 <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x657>
+     64d: 89 56 04                     	movl	%edx, 0x4(%rsi)
+     650: b8 01 00 00 00               	movl	$0x1, %eax
+     655: eb 18                        	jmp	0x66f <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x66f>
+     657: 84 db                        	testb	%bl, %bl
+     659: 0f 57 c0                     	xorps	%xmm0, %xmm0
+     65c: 48 8d 85 f0 00 00 00         	leaq	0xf0(%rbp), %rax
+     663: 0f 11 00                     	movups	%xmm0, (%rax)
+     666: 0f 95 46 04                  	setne	0x4(%rsi)
+     66a: b8 02 00 00 00               	movl	$0x2, %eax
+     66f: 89 06                        	movl	%eax, (%rsi)
+     671: 48 8b 95 c0 00 00 00         	movq	0xc0(%rbp), %rdx
+     678: 48 85 d2                     	testq	%rdx, %rdx
+     67b: 74 12                        	je	0x68f <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x68f>
+     67d: 48 8b 8d c8 00 00 00         	movq	0xc8(%rbp), %rcx
+     684: 41 b8 01 00 00 00            	movl	$0x1, %r8d
+     68a: e8 00 00 00 00               	callq	0x68f <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x68f>
+		000000000000068b:  IMAGE_REL_AMD64_REL32	_RNvCsGIExRX8pES_7___rustc14___rust_dealloc
+     68f: 48 8b 95 a8 00 00 00         	movq	0xa8(%rbp), %rdx
+     696: 48 85 d2                     	testq	%rdx, %rdx
+     699: 74 12                        	je	0x6ad <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x6ad>
+     69b: 48 8b 8d b0 00 00 00         	movq	0xb0(%rbp), %rcx
+     6a2: 41 b8 01 00 00 00            	movl	$0x1, %r8d
+     6a8: e8 00 00 00 00               	callq	0x6ad <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x6ad>
+		00000000000006a9:  IMAGE_REL_AMD64_REL32	_RNvCsGIExRX8pES_7___rustc14___rust_dealloc
+     6ad: 48 8b 85 00 01 00 00         	movq	0x100(%rbp), %rax
+     6b4: f0                           	lock
+     6b5: 48 29 05 00 00 00 00         	subq	%rax, (%rip)            # 0x6bc <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x6bc>
+		00000000000006b8:  IMAGE_REL_AMD64_REL32	_ZN12xiao_runtime6crypto15PROTECTED_BYTES17h5ee7b06c75f14d93E
+     6bc: e9 2e fd ff ff               	jmp	0x3ef <_ZN12xiao_runtime4hmac19verify_with_backend17hda1edb339707aff6E+0x3ef>
+     6c1: 66 66 66 66 66 66 2e 0f 1f 84 00 00 00 00 00 	nopw	%cs:(%rax,%rax)

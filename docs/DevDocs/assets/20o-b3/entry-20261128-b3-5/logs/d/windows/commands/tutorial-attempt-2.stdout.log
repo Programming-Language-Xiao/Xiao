@@ -1,0 +1,55 @@
+D:\project\Xiao\Xiao\core\rust > cargo test --locked --release --target x86_64-pc-windows-msvc -p xiao-driver --test 20o_b3_log_tutorial log_tutorial_matches_vm_golden -- --exact --nocapture
+
+running 1 test
+log VM std.log → stdlib.log，退出 0，"2000-01-01T00:00:00.000Z INFO task started\nX06-RUNTIME-012\n2000-01-01T00:00:00.000Z ERROR task stopped\n"
+log VM stdlib.log → stdlib.log，退出 0，"2000-01-01T00:00:00.000Z INFO task started\nX06-RUNTIME-012\n2000-01-01T00:00:00.000Z ERROR task stopped\n"
+test log_tutorial_matches_vm_golden ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.37s
+
+D:\project\Xiao\Xiao\core\rust > cargo test --locked --release --target x86_64-pc-windows-msvc -p xiao-driver --test 20o_b3_log_tutorial log_tutorial_matches_native_golden -- --exact --nocapture --ignored
+
+running 1 test
+释放 "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5d\\windows\\attempt-2\\log_tutorial_matches_native_golden\\xiao-b3-log-9592-tutorial\\std-o0\\std-o0.release.tsv" 的 10 个对象各销毁一次
+log 原生 std-o0 TZ=UTC0 退出 0，stdout 103 字节，stderr 0 字节
+释放 "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5d\\windows\\attempt-2\\log_tutorial_matches_native_golden\\xiao-b3-log-9592-tutorial\\std-o0\\std-o0.jst.release.tsv" 的 10 个对象各销毁一次
+log 原生 std-o0 TZ=JST-9 退出 0，stdout 103 字节，stderr 0 字节
+验证 "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5d\\windows\\attempt-2\\log_tutorial_matches_native_golden\\xiao-b3-log-9592-tutorial\\std-o0\\std-o0.verification.json" SHA-256 90e7996f46878b1a2d35299ce331ee1e70cd6b823641f34589e1db51248a4cd5 退出 Some(0)
+释放 "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5d\\windows\\attempt-2\\log_tutorial_matches_native_golden\\xiao-b3-log-9592-tutorial\\std-o3\\std-o3.release.tsv" 的 10 个对象各销毁一次
+log 原生 std-o3 TZ=UTC0 退出 0，stdout 103 字节，stderr 0 字节
+释放 "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5d\\windows\\attempt-2\\log_tutorial_matches_native_golden\\xiao-b3-log-9592-tutorial\\std-o3\\std-o3.jst.release.tsv" 的 10 个对象各销毁一次
+log 原生 std-o3 TZ=JST-9 退出 0，stdout 103 字节，stderr 0 字节
+验证 "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5d\\windows\\attempt-2\\log_tutorial_matches_native_golden\\xiao-b3-log-9592-tutorial\\std-o3\\std-o3.verification.json" SHA-256 07ef86808899e0bf5fc3e7140805a7fe5da46e0b38a025c6881997b91d30ddfa 退出 Some(0)
+释放 "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5d\\windows\\attempt-2\\log_tutorial_matches_native_golden\\xiao-b3-log-9592-tutorial\\stdlib-o0\\stdlib-o0.release.tsv" 的 10 个对象各销毁一次
+log 原生 stdlib-o0 TZ=UTC0 退出 0，stdout 103 字节，stderr 0 字节
+释放 "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5d\\windows\\attempt-2\\log_tutorial_matches_native_golden\\xiao-b3-log-9592-tutorial\\stdlib-o0\\stdlib-o0.jst.release.tsv" 的 10 个对象各销毁一次
+log 原生 stdlib-o0 TZ=JST-9 退出 0，stdout 103 字节，stderr 0 字节
+验证 "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5d\\windows\\attempt-2\\log_tutorial_matches_native_golden\\xiao-b3-log-9592-tutorial\\stdlib-o0\\stdlib-o0.verification.json" SHA-256 3e1a10c01c95f017bc75188053e1b4c3383b65b8236402c59e263facfc67f882 退出 Some(0)
+释放 "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5d\\windows\\attempt-2\\log_tutorial_matches_native_golden\\xiao-b3-log-9592-tutorial\\stdlib-o3\\stdlib-o3.release.tsv" 的 10 个对象各销毁一次
+log 原生 stdlib-o3 TZ=UTC0 退出 0，stdout 103 字节，stderr 0 字节
+释放 "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5d\\windows\\attempt-2\\log_tutorial_matches_native_golden\\xiao-b3-log-9592-tutorial\\stdlib-o3\\stdlib-o3.jst.release.tsv" 的 10 个对象各销毁一次
+log 原生 stdlib-o3 TZ=JST-9 退出 0，stdout 103 字节，stderr 0 字节
+验证 "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5d\\windows\\attempt-2\\log_tutorial_matches_native_golden\\xiao-b3-log-9592-tutorial\\stdlib-o3\\stdlib-o3.verification.json" SHA-256 d1aab018037bd856d811e6cd3643e889ad058619b9cf85b973a97f0c21bddc83 退出 Some(0)
+test log_tutorial_matches_native_golden ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 7.48s
+
+D:\project\Xiao\Xiao\core\rust > cargo test --locked --release --target x86_64-pc-windows-msvc -p xiao-driver --test 20o_b3_log_native log_native_enforces_each_bit_and_releases_inputs -- --exact --nocapture --ignored
+
+running 1 test
+验证 "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5d\\windows\\attempt-2\\log_native_enforces_each_bit_and_releases_inputs\\xiao-b3-log-48808-capabilities\\missing-0-o0.verification.json" SHA-256 82ac333f7b574ecd54ad75ec236bd4f84d78480e6b30c8c7ad58109bfa40bb42 退出 Some(3)
+释放 "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5d\\windows\\attempt-2\\log_native_enforces_each_bit_and_releases_inputs\\xiao-b3-log-48808-capabilities\\missing-0-o0.release.tsv" 的 3 个对象各销毁一次
+验证 "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5d\\windows\\attempt-2\\log_native_enforces_each_bit_and_releases_inputs\\xiao-b3-log-48808-capabilities\\missing-2-o0.verification.json" SHA-256 d240d2017e57ea35fa7a431cbb394441a77773238501252de4abcefff395b04f 退出 Some(3)
+释放 "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5d\\windows\\attempt-2\\log_native_enforces_each_bit_and_releases_inputs\\xiao-b3-log-48808-capabilities\\missing-2-o0.release.tsv" 的 3 个对象各销毁一次
+验证 "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5d\\windows\\attempt-2\\log_native_enforces_each_bit_and_releases_inputs\\xiao-b3-log-48808-capabilities\\missing-32-o0.verification.json" SHA-256 edccb8d5af8d5c4fa01f9915576554433da50292d363e63e10e95d97a9aff535 退出 Some(3)
+释放 "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5d\\windows\\attempt-2\\log_native_enforces_each_bit_and_releases_inputs\\xiao-b3-log-48808-capabilities\\missing-32-o0.release.tsv" 的 3 个对象各销毁一次
+验证 "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5d\\windows\\attempt-2\\log_native_enforces_each_bit_and_releases_inputs\\xiao-b3-log-48808-capabilities\\missing-0-o3.verification.json" SHA-256 41180a4767f98eb6a2979fe4b3b95d5d1a1d2037e0d20636b60fd22dad926dc7 退出 Some(3)
+释放 "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5d\\windows\\attempt-2\\log_native_enforces_each_bit_and_releases_inputs\\xiao-b3-log-48808-capabilities\\missing-0-o3.release.tsv" 的 3 个对象各销毁一次
+验证 "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5d\\windows\\attempt-2\\log_native_enforces_each_bit_and_releases_inputs\\xiao-b3-log-48808-capabilities\\missing-2-o3.verification.json" SHA-256 963ed2ca9bbb3534660d9a892d60ef0f81d7bcdb0e38eeb7ee146a02cceda32d 退出 Some(3)
+释放 "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5d\\windows\\attempt-2\\log_native_enforces_each_bit_and_releases_inputs\\xiao-b3-log-48808-capabilities\\missing-2-o3.release.tsv" 的 3 个对象各销毁一次
+验证 "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5d\\windows\\attempt-2\\log_native_enforces_each_bit_and_releases_inputs\\xiao-b3-log-48808-capabilities\\missing-32-o3.verification.json" SHA-256 a2c1f24dbfceb4080d93a6662415b4cd509339ae9d7b09ab39671650d25df936 退出 Some(3)
+释放 "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5d\\windows\\attempt-2\\log_native_enforces_each_bit_and_releases_inputs\\xiao-b3-log-48808-capabilities\\missing-32-o3.release.tsv" 的 3 个对象各销毁一次
+test log_native_enforces_each_bit_and_releases_inputs ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 12.12s
+

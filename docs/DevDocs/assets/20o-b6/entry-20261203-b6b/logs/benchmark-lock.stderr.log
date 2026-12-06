@@ -1,0 +1,25 @@
+    Blocking waiting for file lock on package cache
+     Locking 1 package to latest Rust 1.96.0 compatible version
+      Adding zlib-rs v0.6.9
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Checking adler2 v2.0.1
+    Checking zlib-rs v0.6.9
+    Checking miniz_oxide v0.9.1
+    Checking flate2 v1.1.10
+    Checking xiao-runtime v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-runtime)
+warning: unused import: `RuntimeValue`
+  --> D:\project\Xiao\Xiao\core\rust\crates\xiao-runtime\src\compression\mod.rs:14:87
+   |
+14 | use crate::{ALLOCATION_CODE, ArrayHandle, FatalError, RuntimeError, RuntimeErrorKind, RuntimeValue};
+   |                                                                                       ^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `xiao-runtime` (lib) generated 1 warning (run `cargo fix --lib -p xiao-runtime` to apply 1 suggestion)
+    Checking xiao-vm v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-vm)
+    Checking xiao-xar v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-xar)
+    Checking xiao-driver v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-driver)
+    Checking xiao-r3-benchmarks v0.1.0 (D:\project\Xiao\Xiao\tests\benchmarks)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 12.84s

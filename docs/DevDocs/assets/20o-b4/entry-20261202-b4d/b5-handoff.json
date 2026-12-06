@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "status": "restricted",
+  "b5_started": false,
+  "b4_internal_closeout_ready": false,
+  "matrix_path": "docs/DevDocs/assets/20o-b4/entry-20261202-b4d/closeout.json",
+  "value_model": "json_value",
+  "deferred": [
+    "流式解析",
+    "JSON Pointer",
+    "注释与排版保留",
+    "日期时间值",
+    "隐式显示和哈希",
+    "XCON 传输",
+    "B5 数值互转"
+  ],
+  "error_codes": [
+    "X04-TYPE-002",
+    "X06-RUNTIME-002",
+    "X06-RUNTIME-014",
+    "X06-RUNTIME-015",
+    "X06-RUNTIME-010",
+    "JSON_SYNTAX",
+    "JSON_DUPLICATE_KEY",
+    "TOML_SYNTAX",
+    "TOML_UNSUPPORTED_DATETIME",
+    "TOML_UNSUPPORTED_NUMBER",
+    "TOML_UNREPRESENTABLE_VALUE",
+    "DATA_INVALID_UTF8",
+    "X06-RUNTIME-011",
+    "X09-DRIVER-001",
+    "X09-DRIVER-002",
+    "DATA_INPUT_LIMIT_EXCEEDED",
+    "DATA_DEPTH_LIMIT_EXCEEDED",
+    "DATA_NODE_LIMIT_EXCEEDED",
+    "DATA_STRING_LIMIT_EXCEEDED",
+    "DATA_NUMBER_LIMIT_EXCEEDED",
+    "DATA_PAYLOAD_LIMIT_EXCEEDED",
+    "DATA_OUTPUT_LIMIT_EXCEEDED"
+  ],
+  "open_items": [
+    "b4_product_performance",
+    "macos_standalone_host_probe"
+  ],
+  "source": {
+    "base_commit": "56a0c3ca56d86fadeac641deb5dbd1d948add88d",
+    "base_tree": "c967f497a806d70b15b96debb27c5383767fc6dd",
+    "stdlib_tree": "0f2e91c36f088e4625c865e70d433cd6bf023f09",
+    "core_lock_sha256": "1d29b7a7d6ebf3d80278aa1d41e9c22f8aa7cdc4f99fa58fbd87f0d8d21c80a2",
+    "benchmark_lock_sha256": "f3b68023a16c42bc68aa7c168a6cd7e1f904dfb1760985321ba01b6a9821af6a",
+    "workflow_sha256": "8d1c59dd2a96b79349cd93cbc43afab5762a6e1095a2c39e532c4e4f78911b9f"
+  },
+  "versions": {
+    "runtime_abi": "1.21",
+    "generator": 29,
+    "stdlib_interface": 1,
+    "archive_index": "1.1",
+    "xiaoc_container": "1.0",
+    "xar_container": "1.0"
+  },
+  "b5_boundary": {
+    "planning": "docs/DevDocs/20o-b5-numeric-libraries-plan.md",
+    "value_and_number_semantics": "JSON 数字保存原始 ASCII token，B5 数值类型和显式转换由 B5-0 单独冻结。"
+  },
+  "limits": {
+    "input_utf8_bytes": 1048576,
+    "container_depth": 64,
+    "value_nodes": 65536,
+    "decoded_string_or_key_utf8_bytes": 262144,
+    "number_token_ascii_bytes": 256,
+    "expanded_payload_utf8_bytes": 1048576,
+    "output_utf8_bytes": 4194304
+  },
+  "modules": [
+    {
+      "canonical": "stdlib.json",
+      "aliases": [
+        "std.json",
+        "stdlib.json"
+      ],
+      "capability_mask": 0,
+      "registry_status": "planned",
+      "exports": [
+        "parse(str text) -> json_value",
+        "stringify(json_value value) -> str",
+        "new_null() -> json_value",
+        "new_bool(bool value) -> json_value",
+        "new_number(str text) -> json_value",
+        "new_string(str value) -> json_value",
+        "new_array() -> json_value",
+        "new_table() -> json_value",
+        "kind(json_value value) -> str",
+        "as_bool(json_value value) -> bool",
+        "number_text(json_value value) -> str",
+        "as_string(json_value value) -> str",
+        "array_len(json_value array) -> int",
+        "array_get(json_value array, int index) -> json_value",
+        "array_set(json_value array, int index, json_value value) -> json_value",
+        "array_push(json_value array, json_value value) -> json_value",
+        "array_remove(json_value array, int index) -> json_value",
+        "table_len(json_value table) -> int",
+        "table_has(json_value table, str key) -> bool",
+        "table_get(json_value table, str key) -> json_value",
+        "table_key_at(json_value table, int index) -> str",
+        "table_set(json_value table, str key, json_value value) -> json_value",
+        "table_remove(json_value table, str key) -> json_value",
+        "equal(json_value left, json_value right) -> bool"
+      ]
+    },
+    {
+      "canonical": "stdlib.toml",
+      "aliases": [
+        "std.toml",
+        "stdlib.toml"
+      ],
+      "capability_mask": 0,
+      "registry_status": "planned",
+      "exports": [
+        "parse(str text) -> json_value",
+        "stringify(json_value value) -> str"
+      ]
+    }
+  ]
+}

@@ -6,7 +6,7 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use xiao_intrinsics::{CapabilityMaskError, KNOWN_CAPABILITY_MASK, validate_capability_mask};
+use xiao_intrinsics::{CapabilityMaskError, DEFAULT_CAPABILITY_MASK, validate_capability_mask};
 use xiao_ir::{
     IR_VERSION, IrExpression, IrExpressionKind, IrName, IrProgram, IrSpan, IrStatement,
     IrStatementKind, IrType,
@@ -19,6 +19,9 @@ use crate::error::{CodegenError, Result};
 use crate::optimization::LlvmOptimizationReport;
 use crate::target::TargetDescription;
 use crate::text::{escape_llvm, stable_hash};
+#[path = "static_cmath.rs"]
+/// 静态标量到cmath C ABI的窄桥，不依赖动态降低器。
+mod cmath;
 
 /// 入口结果的观察策略。
 #[derive(Clone, Copy, Debug, Eq, Hash, PartialEq)]
@@ -92,7 +95,7 @@ impl CodegenOptions {
             debug_startup: None,
             locale: "zh-CN".to_owned(),
             optimization_level: BASELINE_OPTIMIZATION_LEVEL,
-            capabilities: KNOWN_CAPABILITY_MASK,
+            capabilities: DEFAULT_CAPABILITY_MASK,
             internal_concurrency: false,
         }
     }
@@ -385,6 +388,7 @@ impl Scalar {
 struct FunctionSignature {
     llvm_name: String,
     parameters: Vec<Scalar>,
+    parameter_metadata: Vec<xiao_ir::IrParameter>,
     return_type: Scalar,
 }
 
@@ -433,6 +437,14 @@ impl<'a> ModuleGenerator<'a> {
 
     /// 生成声明、函数、入口和可追踪指纹。
     fn generate(&mut self) -> Result<LlvmModule> {
+        let capture_environment =
+            self.options.capabilities & xiao_intrinsics::CAPABILITY_ENVIRONMENT != 0;
+        if capture_environment {
+            self.uses_runtime = true;
+            self.declaration(crate::NATIVE_ENV_ENTRY_DECLARATION);
+            self.declaration("declare i32 @xiao_runtime_abi_is_compatible(i32, i32)");
+            self.declaration("declare void @xiao_runtime_fatal_abi()");
+        }
         if self.options.debug_startup.is_some() {
             self.declaration("declare i32 @xiao_native_debug_start()");
         }
@@ -482,11 +494,16 @@ impl<'a> ModuleGenerator<'a> {
             text.push('\n');
         }
         text.push_str(&entry);
+        let capabilities = if capture_environment {
+            format!(";capabilities={:016x}", self.options.capabilities)
+        } else {
+            String::new()
+        };
         let fingerprint = format!(
             "xiao-codegen-{CODEGEN_VERSION}-{}",
             stable_hash(
                 format!(
-                    "{};optimization={};{}",
+                    "{};optimization={};{}{capabilities}",
                     CODEGEN_VERSION,
                     self.options.optimization_level,
                     self.options.target.fingerprint_fields()
@@ -494,16 +511,17 @@ impl<'a> ModuleGenerator<'a> {
                 .as_bytes()
             )
         );
+        let runtime_components = if self.uses_runtime {
+            crate::artifact::reachable_runtime_components(&text)
+        } else {
+            Vec::new()
+        };
         Ok(LlvmModule {
             text,
             target: self.options.target.clone(),
             entry_symbol: "xiao_entry".to_owned(),
             uses_runtime: self.uses_runtime,
-            runtime_components: if self.uses_runtime {
-                vec!["value".to_owned()]
-            } else {
-                Vec::new()
-            },
+            runtime_components,
             runtime_abi_version: self.uses_runtime.then_some(ABI_ENCODED_VERSION),
             codegen_fingerprint: fingerprint,
             source_map: source_map_for_program(self.program),
@@ -542,6 +560,7 @@ impl<'a> ModuleGenerator<'a> {
                     span: Some(name.span),
                 });
             }
+            let parameter_metadata = parameters.clone();
             let parameters = parameters
                 .iter()
                 .map(|parameter| Scalar::from_type(&parameter.ty, parameter.span))
@@ -553,6 +572,7 @@ impl<'a> ModuleGenerator<'a> {
                 FunctionSignature {
                     llvm_name,
                     parameters,
+                    parameter_metadata,
                     return_type,
                 },
             );
@@ -660,6 +680,13 @@ impl<'a> ModuleGenerator<'a> {
 
     /// 发射带可选调试启动检查的 C `main` 适配器。
     fn main_adapter(&self, observed: bool) -> String {
+        let capture_environment =
+            self.options.capabilities & xiao_intrinsics::CAPABILITY_ENVIRONMENT != 0;
+        let signature = if capture_environment {
+            "define internal i32 @xiao_application_main()"
+        } else {
+            "define i32 @main()"
+        };
         let entry = if observed {
             "  %xiao_exit = call i64 @xiao_entry()\n  %xiao_exit_code = trunc i64 %xiao_exit to i32\n  ret i32 %xiao_exit_code\n"
         } else {
@@ -672,12 +699,17 @@ impl<'a> ModuleGenerator<'a> {
         } else {
             String::new()
         };
-        if self.options.debug_startup.is_none() {
-            return format!("define i32 @main() {{\nentry:\n{compatibility}{entry}}}\n");
+        let mut adapter = if self.options.debug_startup.is_none() {
+            format!("{signature} {{\nentry:\n{compatibility}{entry}}}\n")
+        } else {
+            format!(
+                "{signature} {{\nentry:\n  %xiao_debug_status = call i32 @xiao_native_debug_start()\n  %xiao_debug_ok = icmp eq i32 %xiao_debug_status, 0\n  br i1 %xiao_debug_ok, label %xiao.user, label %xiao.debug.fail\nxiao.user:\n{compatibility}{entry}xiao.debug.fail:\n  ret i32 %xiao_debug_status\n}}\n"
+            )
+        };
+        if capture_environment {
+            adapter.push_str(&crate::native_env_main(self.options.capabilities, false));
         }
-        format!(
-            "define i32 @main() {{\nentry:\n  %xiao_debug_status = call i32 @xiao_native_debug_start()\n  %xiao_debug_ok = icmp eq i32 %xiao_debug_status, 0\n  br i1 %xiao_debug_ok, label %xiao.user, label %xiao.debug.fail\nxiao.user:\n{compatibility}{entry}xiao.debug.fail:\n  ret i32 %xiao_debug_status\n}}\n"
-        )
+        adapter
     }
 
     /// 登记一条去重的 LLVM 声明。
@@ -1129,6 +1161,7 @@ impl<'a, 'b> FunctionGenerator<'a, 'b> {
                 Ok((value, target))
             }
             IrExpressionKind::Array { .. }
+            | IrExpressionKind::Length { .. }
             | IrExpressionKind::Tuple { .. }
             | IrExpressionKind::DictTable { .. }
             | IrExpressionKind::Set { .. }
@@ -1207,6 +1240,9 @@ impl<'a, 'b> FunctionGenerator<'a, 'b> {
             .ok_or_else(|| CodegenError::InvalidIr {
                 message: format!("未知或已废弃的 intrinsic ID {id}"),
             })?;
+        if declaration.kind == xiao_intrinsics::IntrinsicKind::Cmath {
+            return self.emit_cmath_intrinsic(declaration, arguments, expected, span);
+        }
         if declaration.kind != xiao_intrinsics::IntrinsicKind::ScalarConversion {
             return Err(unsupported(
                 format!("静态 intrinsic {}", declaration.public_name),
@@ -1242,14 +1278,16 @@ impl<'a, 'b> FunctionGenerator<'a, 'b> {
             .get(&name.text)
             .cloned()
             .ok_or_else(|| unsupported(format!("未知函数 {}", name.text), Some(name.span)))?;
-        if arguments.len() != signature.parameters.len() {
-            return Err(unsupported("函数实参数量不匹配", Some(span)));
+        let order =
+            crate::arguments::fixed_argument_order(&signature.parameter_metadata, arguments)
+                .ok_or_else(|| unsupported("函数实参绑定形态", Some(span)))?;
+        let mut destinations = vec![0; arguments.len()];
+        for (parameter, &source) in order.iter().enumerate() {
+            destinations[source] = parameter;
         }
         let mut values = Vec::with_capacity(arguments.len());
-        for (argument, parameter_ty) in arguments.iter().zip(signature.parameters.iter().copied()) {
-            if argument.kind != "positional" {
-                return Err(unsupported("关键字或展开实参", Some(argument.span)));
-            }
+        for (source, argument) in arguments.iter().enumerate() {
+            let parameter_ty = signature.parameters[destinations[source]];
             let (value, ty) = self.emit_expression(&argument.value)?;
             values.push(format!(
                 "{} {}",
@@ -1257,6 +1295,7 @@ impl<'a, 'b> FunctionGenerator<'a, 'b> {
                 self.cast_value(value, ty, parameter_ty, argument.span)?
             ));
         }
+        let values: Vec<_> = order.iter().map(|&source| values[source].clone()).collect();
         if signature.return_type == Scalar::None {
             self.emit_line(format!(
                 "  call void @{}({})",
@@ -1344,15 +1383,34 @@ impl<'a, 'b> FunctionGenerator<'a, 'b> {
                 .ok_or_else(|| unsupported("比较类型", Some(span)))?;
             let left = self.cast_value(left, left_ty, common, span)?;
             let right = self.cast_value(right, right_ty, common, span)?;
+            if common.is_float() && matches!(operator, "==" | "!=") {
+                // Runtime 的语言相等在数值提升后比较位模式，必须保留异号零的区别。
+                // bitcast 不改变数值或精度，也不放宽非有限值的既有入口检查。
+                let bits_ty = if common == Scalar::Float {
+                    "i64"
+                } else {
+                    "i32"
+                };
+                let left_bits = self.module.next_temp();
+                let right_bits = self.module.next_temp();
+                self.emit_line(format!(
+                    "  {left_bits} = bitcast {} {left} to {bits_ty}",
+                    common.llvm()
+                ));
+                self.emit_line(format!(
+                    "  {right_bits} = bitcast {} {right} to {bits_ty}",
+                    common.llvm()
+                ));
+                let predicate = if operator == "==" { "eq" } else { "ne" };
+                let temp = self.module.next_temp();
+                self.emit_line(format!(
+                    "  {temp} = icmp {predicate} {bits_ty} {left_bits}, {right_bits}"
+                ));
+                return Ok((temp, Scalar::Bool));
+            }
             let predicate = match operator {
                 "==" => "eq",
-                "!=" => {
-                    if common.is_float() {
-                        "une"
-                    } else {
-                        "ne"
-                    }
-                }
+                "!=" => "ne",
                 "<" => {
                     if common.is_float() {
                         "olt"
@@ -1693,12 +1751,11 @@ impl<'a, 'b> FunctionGenerator<'a, 'b> {
         span: IrSpan,
         constant_exponent: Option<i128>,
     ) -> Result<String> {
-        if ty.is_float() {
-            let intrinsic = if ty == Scalar::Float {
-                "llvm.pow.f64"
-            } else {
-                "llvm.pow.f32"
-            };
+        if ty == Scalar::Float {
+            return self.emit_cmath_scalar_call("cmath_pow", &[left, right], span);
+        }
+        if ty == Scalar::Sfloat {
+            let intrinsic = "llvm.pow.f32";
             self.module.declaration(format!(
                 "declare {} @{intrinsic}({}, {})",
                 ty.llvm(),

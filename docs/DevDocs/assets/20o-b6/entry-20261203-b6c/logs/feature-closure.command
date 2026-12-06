@@ -1,0 +1,1 @@
+foreach ($target in @("x86_64-pc-windows-msvc", "x86_64-unknown-linux-gnu", "aarch64-apple-darwin")) { Write-Output $target; cargo tree --locked --offline --manifest-path core/rust/Cargo.toml --target $target -p xiao-runtime -e features; if ($LASTEXITCODE -ne 0) { break } }

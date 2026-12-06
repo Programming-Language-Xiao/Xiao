@@ -1,0 +1,2234 @@
+{
+  "attempts": {
+    "linux/22e": {
+      "argv": [
+        "cargo",
+        "+1.96.0",
+        "test",
+        "--locked",
+        "-p",
+        "xiao-driver",
+        "--test",
+        "22e_release",
+        "--",
+        "public_native_concurrency_metadata_and_release_matrix",
+        "--exact",
+        "--ignored",
+        "--nocapture"
+      ],
+      "counts": [
+        {
+          "failed": 1,
+          "ignored": 0,
+          "passed": 0
+        }
+      ],
+      "exit": 101,
+      "record_sha256": "ba88c758a106e5645d6d0417acf8556f088033d2dbc6c24b8821f9361432f1d1",
+      "stderr_sha256": "c4cf030fe0f95bd66b278e432c7e694e9a44fd169fe2a4d22c3208aa6396c5b5",
+      "stdout_sha256": "5b671352321f7a6720115ac4fe4c73ab52db66e63f1d6ed98aee436627e02cc6"
+    },
+    "windows/22e": {
+      "argv": [
+        "cargo",
+        "+1.96.0",
+        "test",
+        "--locked",
+        "-p",
+        "xiao-driver",
+        "--test",
+        "22e_release",
+        "--",
+        "public_native_concurrency_metadata_and_release_matrix",
+        "--exact",
+        "--ignored",
+        "--nocapture"
+      ],
+      "counts": [
+        {
+          "failed": 1,
+          "ignored": 0,
+          "passed": 0
+        }
+      ],
+      "exit": 101,
+      "record_sha256": "3e910dc33178151db4b86a756366d9647e5af0dc101e43452403569182594c94",
+      "stderr_sha256": "b153145eaa561a554e1abd5e7e787aa0bedfdef07c7d2853d9f6ae42bcbe2988",
+      "stdout_sha256": "020929aec28f80d79908d4a04105b4d008208c0e463227f21b0d8e362a142f6e"
+    },
+    "windows/carrier-e-attempt1": {
+      "argv": [
+        "cargo",
+        "+1.96.0",
+        "test",
+        "--locked",
+        "-p",
+        "xiao-driver",
+        "--test",
+        "20o_b3_carrier",
+        "--",
+        "carrier_concurrency_value_boundaries",
+        "--exact",
+        "--nocapture"
+      ],
+      "counts": [
+        {
+          "failed": 1,
+          "ignored": 0,
+          "passed": 0
+        }
+      ],
+      "exit": 101,
+      "record_sha256": "d3142a5f2c02208166c495f39f2b09c10b1de58e5dbf4dfcf769d75258d7415a",
+      "stderr_sha256": "302bc92da8ac86547ce9f6f26d1c9719f7a30e490455b84e7c622132df189b9b",
+      "stdout_sha256": "868d02a8cccfa4bd90b561e7cecaa78517793037061526737abf00872ce76975"
+    },
+    "windows/carrier-e-attempt2": {
+      "argv": [
+        "cargo",
+        "+1.96.0",
+        "test",
+        "--locked",
+        "-p",
+        "xiao-driver",
+        "--test",
+        "20o_b3_carrier",
+        "--",
+        "carrier_concurrency_value_boundaries",
+        "--exact",
+        "--nocapture"
+      ],
+      "counts": [
+        {
+          "failed": 1,
+          "ignored": 0,
+          "passed": 0
+        }
+      ],
+      "exit": 101,
+      "record_sha256": "19239e87fe662ea5ea2d523592b76e53ac6822ba0d5fbadfe4ae546f70f23084",
+      "stderr_sha256": "7462cb83019ede1d27bb6c98802559a1020b5e3a9b5dc91028340b64da66d0f2",
+      "stdout_sha256": "9463bab6f5aff78eceb1597869158053309978add568ca2b73b7d484383f519d"
+    },
+    "windows/carrier-e-attempt3": {
+      "argv": [
+        "cargo",
+        "+1.96.0",
+        "test",
+        "--locked",
+        "-p",
+        "xiao-driver",
+        "--test",
+        "20o_b3_carrier",
+        "--",
+        "carrier_concurrency_value_boundaries",
+        "--exact",
+        "--nocapture"
+      ],
+      "counts": [
+        {
+          "failed": 1,
+          "ignored": 0,
+          "passed": 0
+        }
+      ],
+      "exit": 101,
+      "record_sha256": "1084e7811bfe8e148cb0c055d3168f150c519252e0b42753e91e5eabe33ae6c2",
+      "stderr_sha256": "76450bd33abc263893a4dd6f6ff7f1e300116d6ab7c6217c459531f7fb552634",
+      "stdout_sha256": "43a45086089b3786731d234e49565743b2a7aa53402fc024aa06aa5c5a9c0c17"
+    },
+    "windows/carrier-e-attempt4": {
+      "argv": [
+        "cargo",
+        "+1.96.0",
+        "test",
+        "--locked",
+        "-p",
+        "xiao-driver",
+        "--test",
+        "20o_b3_carrier",
+        "--",
+        "carrier_concurrency_value_boundaries",
+        "--exact",
+        "--nocapture"
+      ],
+      "counts": [
+        {
+          "failed": 0,
+          "ignored": 0,
+          "passed": 1
+        }
+      ],
+      "exit": 0,
+      "record_sha256": "68240174f358d076f3716b1ac97c260b58547bdfe643c8433c591360f54ee44c",
+      "stderr_sha256": "d490b649989545ff05ed80c39f3fc85355774425a59f4ce4683c742b0a2df07b",
+      "stdout_sha256": "2f970b772931c28e84a5704de9ca3af1cd0179c0ad4f193b6ce83d36ff9a97f7"
+    },
+    "windows/docs": {
+      "argv": [
+        "bun",
+        "run",
+        "check:docs"
+      ],
+      "counts": [],
+      "exit": 1,
+      "record_sha256": "2db6914656400b341958fe2e0d1b9351d7772c1ad425ed04e0f371a2645881f9",
+      "stderr_sha256": "e9b6d8aa585c0ef061a0ce8d88e3e5fca229f911f1fec3a6c73e01368ee25676",
+      "stdout_sha256": "b37d6cb09a91aaaf9944c4056220fb647e4461e522bbc23946b0e369768ebad4"
+    },
+    "windows/docs-final": {
+      "argv": [
+        "bun",
+        "run",
+        "check:docs"
+      ],
+      "counts": [],
+      "exit": 1,
+      "record_sha256": "426b1ccb5c54a590822c9c43387f002b9b091324c9d4b00f16ab88743ea8a65a",
+      "stderr_sha256": "e9b6d8aa585c0ef061a0ce8d88e3e5fca229f911f1fec3a6c73e01368ee25676",
+      "stdout_sha256": "d0f39b5fcefdddf9f7ccb3bfbaba4f05a53db67fe13dc65cf568c374ef37f9ff"
+    }
+  },
+  "b1": {
+    "ci_probes": {
+      "default": {
+        "attempt": 1,
+        "cargo_exit": 0,
+        "cargo_sha256": "17b332a3105a9d874c675279ebb3e9bc470ee40f0a5e619785d7290f7935bcbf",
+        "cases": [
+          "math",
+          "statistics",
+          "fmt",
+          "hex",
+          "base64",
+          "url",
+          "csv",
+          "aliases",
+          "string-index"
+        ],
+        "job": 141852145374,
+        "member": "Rust workspace default tests (Linux)/12_Run B1 VM probe exactly once.txt",
+        "raw_sha256": "8ff36a4e396036373ab2e7a5442ce7102b3e4186c325f0d7361eb57caa8fa56c",
+        "run": 46419904872,
+        "test": "b1_capabilities_have_vm_golden_outputs"
+      },
+      "linux": {
+        "attempt": 1,
+        "cargo_exit": 0,
+        "cargo_sha256": "5fc92a2d7b4e0329f0b6eec99cceefc439908a5f40870b082f1c116fd5caeb19",
+        "cases": [
+          [
+            "math",
+            "0"
+          ],
+          [
+            "math",
+            "3"
+          ],
+          [
+            "statistics",
+            "0"
+          ],
+          [
+            "statistics",
+            "3"
+          ],
+          [
+            "fmt",
+            "0"
+          ],
+          [
+            "fmt",
+            "3"
+          ],
+          [
+            "hex",
+            "0"
+          ],
+          [
+            "hex",
+            "3"
+          ],
+          [
+            "base64",
+            "0"
+          ],
+          [
+            "base64",
+            "3"
+          ],
+          [
+            "url",
+            "0"
+          ],
+          [
+            "url",
+            "3"
+          ],
+          [
+            "csv",
+            "0"
+          ],
+          [
+            "csv",
+            "3"
+          ],
+          [
+            "aliases",
+            "0"
+          ],
+          [
+            "aliases",
+            "3"
+          ],
+          [
+            "string-index",
+            "0"
+          ],
+          [
+            "string-index",
+            "3"
+          ]
+        ],
+        "job": 141852145473,
+        "member": "Native differential regression (Linux)/9_Build runtime and run Linux native gates.txt",
+        "raw_sha256": "f32fdce57b23442797e606fccef5697a26c6bccc61654ec65ef13bf34632e5d1",
+        "run": 46419904872,
+        "test": "b1_capabilities_match_native_golden_outputs"
+      },
+      "macos": {
+        "attempt": 1,
+        "cargo_exit": 0,
+        "cargo_sha256": "2d55396f6a65172537b810c102084838136eb0f9ed694d1fb284ce2ed6eecd75",
+        "cases": [
+          [
+            "math",
+            "0"
+          ],
+          [
+            "math",
+            "3"
+          ],
+          [
+            "statistics",
+            "0"
+          ],
+          [
+            "statistics",
+            "3"
+          ],
+          [
+            "fmt",
+            "0"
+          ],
+          [
+            "fmt",
+            "3"
+          ],
+          [
+            "hex",
+            "0"
+          ],
+          [
+            "hex",
+            "3"
+          ],
+          [
+            "base64",
+            "0"
+          ],
+          [
+            "base64",
+            "3"
+          ],
+          [
+            "url",
+            "0"
+          ],
+          [
+            "url",
+            "3"
+          ],
+          [
+            "csv",
+            "0"
+          ],
+          [
+            "csv",
+            "3"
+          ],
+          [
+            "aliases",
+            "0"
+          ],
+          [
+            "aliases",
+            "3"
+          ],
+          [
+            "string-index",
+            "0"
+          ],
+          [
+            "string-index",
+            "3"
+          ]
+        ],
+        "job": 141852145581,
+        "member": "Native differential regression (macOS)/10_Build runtime and run macOS native gates.txt",
+        "raw_sha256": "b05a6c1535050a2e997a3532656734e1500c842a3fd5fbdb2745d87fb4381725",
+        "run": 46419904872,
+        "test": "b1_capabilities_match_native_golden_outputs"
+      },
+      "windows": {
+        "attempt": 1,
+        "cargo_exit": 0,
+        "cargo_sha256": "4f7aeeec46f50b19db4b7c1c7a9219f27f931ac3cb7f5a5c6a527d388d1bb4d9",
+        "cases": [
+          [
+            "math",
+            "0"
+          ],
+          [
+            "math",
+            "3"
+          ],
+          [
+            "statistics",
+            "0"
+          ],
+          [
+            "statistics",
+            "3"
+          ],
+          [
+            "fmt",
+            "0"
+          ],
+          [
+            "fmt",
+            "3"
+          ],
+          [
+            "hex",
+            "0"
+          ],
+          [
+            "hex",
+            "3"
+          ],
+          [
+            "base64",
+            "0"
+          ],
+          [
+            "base64",
+            "3"
+          ],
+          [
+            "url",
+            "0"
+          ],
+          [
+            "url",
+            "3"
+          ],
+          [
+            "csv",
+            "0"
+          ],
+          [
+            "csv",
+            "3"
+          ],
+          [
+            "aliases",
+            "0"
+          ],
+          [
+            "aliases",
+            "3"
+          ],
+          [
+            "string-index",
+            "0"
+          ],
+          [
+            "string-index",
+            "3"
+          ]
+        ],
+        "job": 141852145237,
+        "member": "Native differential regression (Windows)/8_Build runtime and run native gates.txt",
+        "raw_sha256": "a49b28a878c25c04455a41821e61bb899ce9de1930bbbf071dd31dd365b7e59b",
+        "run": 46419904872,
+        "test": "b1_capabilities_match_native_golden_outputs"
+      }
+    },
+    "contract_command": {
+      "argv": [
+        "cargo",
+        "+1.96.0",
+        "test",
+        "--locked",
+        "-p",
+        "xiao-driver",
+        "--test",
+        "20o_b1_imp_contract",
+        "--",
+        "--nocapture"
+      ],
+      "counts": [
+        {
+          "failed": 0,
+          "ignored": 0,
+          "passed": 9
+        }
+      ],
+      "exit": 0,
+      "record_sha256": "fbea1c2006d68f98730c4126a0ec2590ee4cf9455c52f73ddb238ee56b35fda8",
+      "stderr_sha256": "001ca891099e7bf4574fc7729657e1469875858d0f569b68e5aa661dcc7cfdbd",
+      "stdout_sha256": "a4caf36a0c9d1f5268a1bdb197318ebc2c06f890731b9ba342efaf000385b174"
+    },
+    "entries": [
+      "math.abs",
+      "math.min",
+      "math.max",
+      "math.clamp",
+      "math.gcd",
+      "math.pow",
+      "statistics.sum",
+      "statistics.min",
+      "statistics.max",
+      "fmt.pad_left",
+      "fmt.pad_right",
+      "fmt.format_int",
+      "hex.encode",
+      "hex.decode",
+      "base64.encode",
+      "base64.decode",
+      "url.encode_component",
+      "url.decode_component",
+      "csv.parse_record",
+      "csv.format_record"
+    ],
+    "guards": {
+      "actual": 4,
+      "derived": 24,
+      "report_sha256": "bacde1de76d6998636647759a6931ff6c0a2f4a68aeb29a94438338cb554be6e",
+      "total": 28
+    },
+    "resource_command": {
+      "argv": [
+        "cargo",
+        "+1.96.0",
+        "test",
+        "--locked",
+        "-p",
+        "xiao-driver",
+        "--test",
+        "20o_b1_imp_resources",
+        "--",
+        "--nocapture"
+      ],
+      "counts": [
+        {
+          "failed": 0,
+          "ignored": 0,
+          "passed": 18
+        }
+      ],
+      "exit": 0,
+      "record_sha256": "decbbb0bd06c33934f5352e2c65081ac7b78a1077ac864a098fc44ee9ebba7b7",
+      "stderr_sha256": "928937c0e32049dc6efec8651c089f712695217a6b071974ab21765cb22b50f6",
+      "stdout_sha256": "d77e865f35abae765731accd78b497036760f22b06a0a3c311ee621e21f07f79"
+    },
+    "resources": [
+      "fmt_checks_both_radix_bounds_and_padding_argument_domains",
+      "hex_accepts_the_frozen_maximum_input_and_output",
+      "base64_standard_accepts_the_frozen_maximum",
+      "base64_url_safe_accepts_the_frozen_maximum",
+      "base64_checks_actual_decoded_size_after_the_last_quartet",
+      "url_encoding_reaches_the_ascii_output_budget",
+      "url_encoding_reaches_the_unicode_output_budget",
+      "url_decoding_reaches_the_ascii_result_budget",
+      "url_decoding_reaches_the_unicode_result_budget",
+      "url_decoding_resets_utf8_state_between_escaped_codepoints",
+      "url_limits_and_mixed_error_order_are_streamed",
+      "csv_accepts_the_maximum_ascii_record",
+      "csv_accepts_the_maximum_quoted_record",
+      "csv_accepts_the_maximum_multiline_record",
+      "csv_accepts_the_maximum_unicode_record",
+      "csv_accepts_the_maximum_field_count",
+      "csv_rejects_every_format_budget_dimension",
+      "csv_parse_budget_and_syntax_priority_is_positional"
+    ]
+  },
+  "c_archives": {
+    "linux": {
+      "archive_sha256": "430a4640a2a0312956038f6840d497ce9d09c500fa685303f9ed365d6e1f6718",
+      "complete": 28,
+      "format": "elf",
+      "products": {
+        "args-std/release-o0": {
+          "binary_sha256": "2d8ba18cf3c49f819f42465508d7b48cd617a7a9a3b6a3189d418f393281615e",
+          "stdout_sha256": "93c8f2bd3415a6333ba86ba57944f528f8536ad7dbbe1d571a8c23fe6c12e7e0"
+        },
+        "args-std/release-o3": {
+          "binary_sha256": "877959447cf6c6f3f85abc6b238aece64ea8c01dae5f2b59d8107ca8349caab4",
+          "stdout_sha256": "3eed496f78d9e09bced7b5fe0f5292d7fc058de559ead693e9d229d31357dfb7"
+        },
+        "args-stdlib/release-o0": {
+          "binary_sha256": "7115c6c79c03ab06986aadd4399fd5651c75f89cff011de427b0f1fab6ff85a1",
+          "stdout_sha256": "f5c18e0413ff35618ffddd0a75ed22fb620ce6fa34115ef541dae376aa15c3f4"
+        },
+        "args-stdlib/release-o3": {
+          "binary_sha256": "55f93268f212e01f368226939ddd2532cf50132a929dc4d2a4945075f2f7b976",
+          "stdout_sha256": "554fc7a3b6d069259292615b3029dae7c81162b62d0b3179cbfd495560263cdf"
+        },
+        "cli-std/release-o0": {
+          "binary_sha256": "014a2306e8ea29b720ed23ce3e1a61e3c5ac4871a24d4b2b6e3466f5a32fc569",
+          "stdout_sha256": "ac22e3177752387df8d20a2947b5578008c24a006a4127b95dcd506ffe890d78"
+        },
+        "cli-std/release-o3": {
+          "binary_sha256": "48e356cea6025faf22cb90d685cf0ea07a7381d41e60eee5d6ac29535c3979bd",
+          "stdout_sha256": "ac22e3177752387df8d20a2947b5578008c24a006a4127b95dcd506ffe890d78"
+        },
+        "cli-stdlib/release-o0": {
+          "binary_sha256": "f23bb890b7e3184b336a422606aa0fc86fbd68f2cdbf838e6b6a36d42790b5ea",
+          "stdout_sha256": "ac22e3177752387df8d20a2947b5578008c24a006a4127b95dcd506ffe890d78"
+        },
+        "cli-stdlib/release-o3": {
+          "binary_sha256": "55cb77bc5a033c62c1e3eb774f33c1c9820cc38c38c27ad0075303421ce6ae0d",
+          "stdout_sha256": "ac22e3177752387df8d20a2947b5578008c24a006a4127b95dcd506ffe890d78"
+        },
+        "env-std/release-o0": {
+          "binary_sha256": "680fe923cf533559bd12fc60472a1577c1a01dedfe8e172353de965708849da2",
+          "stdout_sha256": "2420b27b0eac750657ba5909a8928fdb74674104601c62ae2ef6d273f2ae5491"
+        },
+        "env-std/release-o3": {
+          "binary_sha256": "69097e0a2cfa24539eb724afa665429ad184393b0f295ebdcb8af5861808ddac",
+          "stdout_sha256": "2420b27b0eac750657ba5909a8928fdb74674104601c62ae2ef6d273f2ae5491"
+        },
+        "env-stdlib/release-o0": {
+          "binary_sha256": "55c9332afa5feae86703264b685911648f9fb5c18e8751f20cb9ee14aee1eeae",
+          "stdout_sha256": "2420b27b0eac750657ba5909a8928fdb74674104601c62ae2ef6d273f2ae5491"
+        },
+        "env-stdlib/release-o3": {
+          "binary_sha256": "7a3959106a1164ce8eba6310150016c7f6300cf7039471fb3c72463cdb788eba",
+          "stdout_sha256": "2420b27b0eac750657ba5909a8928fdb74674104601c62ae2ef6d273f2ae5491"
+        },
+        "fs-std/release-o0": {
+          "binary_sha256": "7c95893e8b247582cf3ff4f7df7d1b934868bc4dc4c9ca35eeb84f29027215c5",
+          "stdout_sha256": "053479491ffccf00a77d1be6910e693615423a493c10008d780e3d4fb9822bfb"
+        },
+        "fs-std/release-o3": {
+          "binary_sha256": "107872e3589ae779f818a59adbb718005a04f3ab386b3d22a34609c2febcdc97",
+          "stdout_sha256": "053479491ffccf00a77d1be6910e693615423a493c10008d780e3d4fb9822bfb"
+        },
+        "fs-stdlib/release-o0": {
+          "binary_sha256": "6b4d712580c2570b8ade59679fd459a029a15492299340dbd37f66590d2f2246",
+          "stdout_sha256": "053479491ffccf00a77d1be6910e693615423a493c10008d780e3d4fb9822bfb"
+        },
+        "fs-stdlib/release-o3": {
+          "binary_sha256": "00521d84fdebf25d0426213adff22095e236ec903324e9c7dd332de56a2350d7",
+          "stdout_sha256": "053479491ffccf00a77d1be6910e693615423a493c10008d780e3d4fb9822bfb"
+        },
+        "log-std/fixed-o0": {
+          "binary_sha256": "85f976650120128839933620bd96bc459be5920a241539ce02a0cab065ea9ba1",
+          "stdout_sha256": "267d7726181b9bd4d38d57e4edd26f853ba09ed8aa400db46b589b3c73c27146"
+        },
+        "log-std/fixed-o3": {
+          "binary_sha256": "b68b91ad476bb3d68f5ec71cef28f7df14e79c6296786a0597bf77474c9d6178",
+          "stdout_sha256": "267d7726181b9bd4d38d57e4edd26f853ba09ed8aa400db46b589b3c73c27146"
+        },
+        "log-stdlib/fixed-o0": {
+          "binary_sha256": "45028895d3e87598686db8f22040ffbf6e8723b94db9ed7b9de8f64a819b5cc6",
+          "stdout_sha256": "267d7726181b9bd4d38d57e4edd26f853ba09ed8aa400db46b589b3c73c27146"
+        },
+        "log-stdlib/fixed-o3": {
+          "binary_sha256": "169897cde5e33a6034340fd47c10744d855ab510eded33ebec5bee493e0d6ade",
+          "stdout_sha256": "267d7726181b9bd4d38d57e4edd26f853ba09ed8aa400db46b589b3c73c27146"
+        },
+        "mixed/fixed-o0": {
+          "binary_sha256": "6872daeffee3dbcec75a920ec04d29ffb9c6e3a1d082a1157dc4100232a367a5",
+          "stdout_sha256": "60c4d05b6e28cf3a25e4f5d55216e8310845bfc8c329931cdccf334a108ddbd3"
+        },
+        "mixed/fixed-o3": {
+          "binary_sha256": "468a45f1e9a18d79c35d25de81ab9bbc5466ea8e538579900ca7c35e78b372fc",
+          "stdout_sha256": "60c4d05b6e28cf3a25e4f5d55216e8310845bfc8c329931cdccf334a108ddbd3"
+        },
+        "mixed/release-o0": {
+          "binary_sha256": "89fbc4078bc812c7fc65e2293c6687d1a982382de407b0bc1760a5ecef9ca25b",
+          "stdout_sha256": "f054dce531ddedaad49d441a5e2bb001db0e4e710fed6f7f979b50d1e3e3c4ea"
+        },
+        "mixed/release-o3": {
+          "binary_sha256": "bb4d52614b8b8d19d8141fbc7c52a73b2b9135a4b3357447676eb67e243ec3a8",
+          "stdout_sha256": "9e2f17c7e776b112543dadcb6a5865efdef743021cb7f6144c8faa06a4b6095e"
+        },
+        "time-std/fixed-o0": {
+          "binary_sha256": "99a4cf7ebaf929d5a593ce265f4fdfe82a8a14ace8cf97979969c1efcb807cc7",
+          "stdout_sha256": "04daeb08b0984613c379ddaeb427203830739f08a8789446c2a0989a7f5cdd7a"
+        },
+        "time-std/fixed-o3": {
+          "binary_sha256": "8b42919961cf31a75e51a03fd6d09040d214ff2de70aca85219279b359103380",
+          "stdout_sha256": "04daeb08b0984613c379ddaeb427203830739f08a8789446c2a0989a7f5cdd7a"
+        },
+        "time-stdlib/fixed-o0": {
+          "binary_sha256": "d96a89f47d8456cde65462b7b8be5fd9fb745c034d009cfcef6f92a70ca4ec1a",
+          "stdout_sha256": "04daeb08b0984613c379ddaeb427203830739f08a8789446c2a0989a7f5cdd7a"
+        },
+        "time-stdlib/fixed-o3": {
+          "binary_sha256": "bfc7d7a16c63016bda945ad1ae9cfa1885567d7a1594890fb617ccb91bd2ce15",
+          "stdout_sha256": "04daeb08b0984613c379ddaeb427203830739f08a8789446c2a0989a7f5cdd7a"
+        }
+      }
+    },
+    "windows": {
+      "archive_sha256": "a9f1d8d1fa96d2a65ec82940149c025cd505ff254be986b8f008bf91b983d9ce",
+      "complete": 28,
+      "format": "coff",
+      "products": {
+        "args-std/release-o0": {
+          "binary_sha256": "2a76434d699a82fffa88f579629d30efad17578c419353105d6d9c6475ec936f",
+          "map_sha256": "d1fa4cf8ac758d7ef59bf2849b98ed380966dd2b153d5fb6610c20607759fef5",
+          "stdout_sha256": "842ed11103a82ec026b43b1de500d8681b8ac0c5e34c76b27aaec12cff4a46f5"
+        },
+        "args-std/release-o3": {
+          "binary_sha256": "140535fe093d9722db3119b4f11c852397297229aa5f0cb33ef984568f08a24d",
+          "map_sha256": "0a18a571d6b8462b595906745b80a7afb7d6d62f400c8fa7d90823c04537b3cf",
+          "stdout_sha256": "63e32d0d1851309d39334a914bc5d8f466e2b6172eba3862f8bab8d300ac11c2"
+        },
+        "args-stdlib/release-o0": {
+          "binary_sha256": "d43219ba32613fa45a9364a0ab38db862dfc7314d4ab8b989f12ab4ff40e894d",
+          "map_sha256": "9f84e413c4ba4bf1706b4205e6d68517a495670242745c6cf1464a640a5b0cce",
+          "stdout_sha256": "22d12b34585b46376e6ad416b82b36e07219fc0b085e760352527deda91a0500"
+        },
+        "args-stdlib/release-o3": {
+          "binary_sha256": "a1ae3c16601cee35d706590b89212b3d1b480b44269a9f488125f94ca976fa4b",
+          "map_sha256": "7c3e8cd09fe81b7c21971292eb6751e1532e0f369abeb7c5aa76564ba554f388",
+          "stdout_sha256": "80f6e941bf031cdbf05e5a222b46d9b2d6893b872fee070bfa5a457358b2051c"
+        },
+        "cli-std/release-o0": {
+          "binary_sha256": "bd4181bac69fda751e47237b6a4e2ed3eb46b86e17e61cc59d08f431a69ad5bb",
+          "map_sha256": "bc3374d51e96a308ff5415e1f089d9e85afddb2d47a4292df15eb0601d12baeb",
+          "stdout_sha256": "ac22e3177752387df8d20a2947b5578008c24a006a4127b95dcd506ffe890d78"
+        },
+        "cli-std/release-o3": {
+          "binary_sha256": "44455ab95f12494f25d09ae3293dbfd73a6a18f1a167f36fa90aa6d8d5f37476",
+          "map_sha256": "b311b9eaad6f7fb4e36ac5ca6f9e1900863f51a50902e0389afdef44e48bde52",
+          "stdout_sha256": "ac22e3177752387df8d20a2947b5578008c24a006a4127b95dcd506ffe890d78"
+        },
+        "cli-stdlib/release-o0": {
+          "binary_sha256": "cde48fe4b2ed3959dc3fa00517df94f3b7fc994b81630fb4d1ea901973ac086c",
+          "map_sha256": "a4383c983d6e508fff53a1e1d550a5382b27ac754bb5682d99f35cdd82f80d70",
+          "stdout_sha256": "ac22e3177752387df8d20a2947b5578008c24a006a4127b95dcd506ffe890d78"
+        },
+        "cli-stdlib/release-o3": {
+          "binary_sha256": "93aa5b27ecc6c04d0fe3b79e2911604f862113bc9033e1ad10a08ea38536a829",
+          "map_sha256": "fe903b0fab1294a2a92dc3db8072fe2cf439a545cc5b72f8db3dd307e489cb08",
+          "stdout_sha256": "ac22e3177752387df8d20a2947b5578008c24a006a4127b95dcd506ffe890d78"
+        },
+        "env-std/release-o0": {
+          "binary_sha256": "348efea26d70670c8ef7c3d4685ab0aa240ab268415c1d46e94d269770b57b3e",
+          "map_sha256": "4b744be4f39f38b5d1629e13f43e3acbe817aefcd7e39148122dd6fba67a66cf",
+          "stdout_sha256": "2420b27b0eac750657ba5909a8928fdb74674104601c62ae2ef6d273f2ae5491"
+        },
+        "env-std/release-o3": {
+          "binary_sha256": "c80dc16d7ec5a872e92abd311a3aa09a6763f1a6910d98a79c99aca808b35cca",
+          "map_sha256": "887ae9c6c1885b09f1a7394b71a0735479c9dcd3695f2e103732cf4a542e5283",
+          "stdout_sha256": "2420b27b0eac750657ba5909a8928fdb74674104601c62ae2ef6d273f2ae5491"
+        },
+        "env-stdlib/release-o0": {
+          "binary_sha256": "f42a4e7728707955246efcf590545720c2bb3d705edcb4145ca0967d6e098cef",
+          "map_sha256": "8a91dd4cea735ff4de883793f4c458fb266f0e6b80642b5174c31d1e9b7951f2",
+          "stdout_sha256": "2420b27b0eac750657ba5909a8928fdb74674104601c62ae2ef6d273f2ae5491"
+        },
+        "env-stdlib/release-o3": {
+          "binary_sha256": "b0f66687bef3cd3404b5fd48e86ba29a35d5ac115ae6a90ac902a6d828cf2d7b",
+          "map_sha256": "b94a1bf0053b0b71d8cee05ea502be0f1d2e7854df67e0e465d15d30a228babb",
+          "stdout_sha256": "2420b27b0eac750657ba5909a8928fdb74674104601c62ae2ef6d273f2ae5491"
+        },
+        "fs-std/release-o0": {
+          "binary_sha256": "44dcc3fcb7d58adf7ff8e7242f73e178377dcdc1c7cada30a1affbeca9314b93",
+          "map_sha256": "e0fc96e79f290832daf56e6e1acabe4c0a1bdaf94579d247c8696b1cba8dfacf",
+          "stdout_sha256": "053479491ffccf00a77d1be6910e693615423a493c10008d780e3d4fb9822bfb"
+        },
+        "fs-std/release-o3": {
+          "binary_sha256": "7c19864db396bcb44bc818b31379f12ac9f406ffc13247e968b391b9650595c6",
+          "map_sha256": "adddc25df766812e18e5a22061ec7549b74d3626692c898323f8c9c98efd4632",
+          "stdout_sha256": "053479491ffccf00a77d1be6910e693615423a493c10008d780e3d4fb9822bfb"
+        },
+        "fs-stdlib/release-o0": {
+          "binary_sha256": "4ae78e99fedc603bab6ce50dadb03c8cdb8f5ef8e160ccd94d77a8dbba26c33f",
+          "map_sha256": "bd0a3fd71436768dd01a7c57de036a6fac1c32c5a5976b6fd8fc849d85f9da0c",
+          "stdout_sha256": "053479491ffccf00a77d1be6910e693615423a493c10008d780e3d4fb9822bfb"
+        },
+        "fs-stdlib/release-o3": {
+          "binary_sha256": "f7cd6f98b50046a96452233155681f741891f4100bdaf8becbacdcd35b42169c",
+          "map_sha256": "9069482ea518d4e40fcf4024681ac8a71c18e8e15c57a269c4b455f4defee09a",
+          "stdout_sha256": "053479491ffccf00a77d1be6910e693615423a493c10008d780e3d4fb9822bfb"
+        },
+        "log-std/fixed-o0": {
+          "binary_sha256": "aad19c5bc4e1ada2e40f5a96344743c70e0b707d62ee9213f3fee6cbb96411b7",
+          "map_sha256": "24ef3cc727238a377c08bb58b0bf8266dceceea58a89d4fb9a6283156477c772",
+          "stdout_sha256": "267d7726181b9bd4d38d57e4edd26f853ba09ed8aa400db46b589b3c73c27146"
+        },
+        "log-std/fixed-o3": {
+          "binary_sha256": "a02682da290f27701cba672549ad6d63ab74c529167bd028bb5e334e288120bf",
+          "map_sha256": "2b485b70f4e36313403b534c732ae7b36abc441a7a98c54dc208f92275564d69",
+          "stdout_sha256": "267d7726181b9bd4d38d57e4edd26f853ba09ed8aa400db46b589b3c73c27146"
+        },
+        "log-stdlib/fixed-o0": {
+          "binary_sha256": "1da9dee860ef7fa0e0ee5b89806d3225947714d356ff007b9ac084473f486043",
+          "map_sha256": "53cb560fa924ca9de3d986f608c4e626b55f3aeea2d4b8b7b10063f5b5ee8010",
+          "stdout_sha256": "267d7726181b9bd4d38d57e4edd26f853ba09ed8aa400db46b589b3c73c27146"
+        },
+        "log-stdlib/fixed-o3": {
+          "binary_sha256": "c23152db61a560e2826d54d24f00d99dbd155de9ef9e096e5920f65100c381cf",
+          "map_sha256": "27631879b2dc2c387a9a52e23862ee2837a7901b566f29e6d375fac12b026692",
+          "stdout_sha256": "267d7726181b9bd4d38d57e4edd26f853ba09ed8aa400db46b589b3c73c27146"
+        },
+        "mixed/fixed-o0": {
+          "binary_sha256": "98903e8ffb49907ca3b1c887ac76238401adf568f04a078bcbf7cb5972568b61",
+          "map_sha256": "fb8c867bec482311c46032d6e60ba561a15282689313f8965115aee34c5cfad7",
+          "stdout_sha256": "60c4d05b6e28cf3a25e4f5d55216e8310845bfc8c329931cdccf334a108ddbd3"
+        },
+        "mixed/fixed-o3": {
+          "binary_sha256": "9af11e8e51d1ab32e7a6c8feb882b21874b9e65b7f8c7a2a98a57fcdd3b4f8f0",
+          "map_sha256": "c6b6c272a2a62609d9d0789e83d14b825e81072563a383b87e78008d06d06541",
+          "stdout_sha256": "60c4d05b6e28cf3a25e4f5d55216e8310845bfc8c329931cdccf334a108ddbd3"
+        },
+        "mixed/release-o0": {
+          "binary_sha256": "6f9ad5494aa74188dd57394b7434ae473e201c9d60bd462d579ccc928293617f",
+          "map_sha256": "5e9cde7121856a77fda026a41e0820df32f53b214d2be58e46db84fdbe30829b",
+          "stdout_sha256": "63de11cc5335824a3fc692726d6e2d960851a423520cf68aaa8bbff6424bc7c5"
+        },
+        "mixed/release-o3": {
+          "binary_sha256": "c2610f95232c4d4f80f3b9e7357a5e7fe954c5f7e7fcb4d2fc60ddfeddcc637e",
+          "map_sha256": "7b7739cd475f6a4d8487d598d1e48f12eb30675ba9651f45c00a4f67e8c3e164",
+          "stdout_sha256": "d97bd22e8d90d0cc4e929912cb1efa4bdb2210147f725e6f78354bd662a6ac75"
+        },
+        "time-std/fixed-o0": {
+          "binary_sha256": "632405148e5a29e943e170963395407a143868ed0b89083117bed5400fdd43b5",
+          "map_sha256": "b72b8993791e3ffaf4251ed7ba357ee8586394ff9cfb38ad3419e20db7771c85",
+          "stdout_sha256": "04daeb08b0984613c379ddaeb427203830739f08a8789446c2a0989a7f5cdd7a"
+        },
+        "time-std/fixed-o3": {
+          "binary_sha256": "c56520481a39e324fce4e19fd34c2231bd4533faf29c09a26a0bbb6f82aef0a0",
+          "map_sha256": "f8b2508fa580884cc7913beba4abe3ac47f3ffd3614ef0b9efaf368746eef435",
+          "stdout_sha256": "04daeb08b0984613c379ddaeb427203830739f08a8789446c2a0989a7f5cdd7a"
+        },
+        "time-stdlib/fixed-o0": {
+          "binary_sha256": "5bbf5c9763804418974988e93620318173bf88c3a75adef5bd524f427589e4bf",
+          "map_sha256": "c427c24e9ac9ebdb43e66f226cb40537b8227e01f45fc47825d487d3c6c0c3ba",
+          "stdout_sha256": "04daeb08b0984613c379ddaeb427203830739f08a8789446c2a0989a7f5cdd7a"
+        },
+        "time-stdlib/fixed-o3": {
+          "binary_sha256": "6f3a424d49cf82828161b29d545db5131215b334dcf71510786adc355a553651",
+          "map_sha256": "94188f4df355eba61cc66b919f5ebf2a270f06be74a7f17f5950cec67a8b5679",
+          "stdout_sha256": "04daeb08b0984613c379ddaeb427203830739f08a8789446c2a0989a7f5cdd7a"
+        }
+      }
+    }
+  },
+  "c_replays": {
+    "archive_sha256": "a233a6855e36faa73649750997360767984d69ed01ac0edddb4011daa4cf315a",
+    "platforms": {
+      "linux": {
+        "args-std": {
+          "golden_sha256": "f2fad87f2ca39515df3e9fe9d9465e01d8952535f8f99932b6cfb4b39bdf0a4e",
+          "index_entry_sha256": "6d5dde11d676ed3f495ed08a30762a613bc546fc2b7df4cf7b9c12becb993e7e",
+          "xar_sha256": "baf94239caef51acbb60ea0245146c768492d4c7b3d63c9130583090bd65bd6e"
+        },
+        "args-stdlib": {
+          "golden_sha256": "f2fad87f2ca39515df3e9fe9d9465e01d8952535f8f99932b6cfb4b39bdf0a4e",
+          "index_entry_sha256": "079e811d87acb0481d890445f82de71fd12182dfcb879468ba5e0d503e2af60e",
+          "xar_sha256": "4c53ca04a8456c7687c88a5fd20060c395f71b62656366003b6b5d11ff677fd1"
+        },
+        "cli-std": {
+          "golden_sha256": "ac22e3177752387df8d20a2947b5578008c24a006a4127b95dcd506ffe890d78",
+          "index_entry_sha256": "e0d4dc7586339c090cd11cf2ffefc185816f8610218b108bf827f6876570cf40",
+          "xar_sha256": "5d5013ffe3270bf2dbc8b5ed6d95568b1a276b3eb371c919b602a149b94efc77"
+        },
+        "cli-stdlib": {
+          "golden_sha256": "ac22e3177752387df8d20a2947b5578008c24a006a4127b95dcd506ffe890d78",
+          "index_entry_sha256": "d901f8368435b22dd6d86cb9af199cfa1fa447da0d86a96df83adab7fd6d49f7",
+          "xar_sha256": "4a96ddba3b63667ba0063e7c34c00188d6151e9781abf53b22a32cf9a127db2f"
+        },
+        "env-std": {
+          "golden_sha256": "2420b27b0eac750657ba5909a8928fdb74674104601c62ae2ef6d273f2ae5491",
+          "index_entry_sha256": "5faa1963bc7d5aadf72bee71790bbc6f2bd59595f30c27343fa998187cca427d",
+          "xar_sha256": "4879d9d4cd67c94906e9d9210e6a2283f2eb3af9836e0db4f955d046b0ca2429"
+        },
+        "env-stdlib": {
+          "golden_sha256": "2420b27b0eac750657ba5909a8928fdb74674104601c62ae2ef6d273f2ae5491",
+          "index_entry_sha256": "d021680c1abb3adc9ef92c71f882135954891e230b5dbc2a818be827012490b1",
+          "xar_sha256": "1ae1d36e8ad349db7734c2d34dc78cd898e59139cb8f490395131c0d260375e2"
+        },
+        "fs-std": {
+          "golden_sha256": "053479491ffccf00a77d1be6910e693615423a493c10008d780e3d4fb9822bfb",
+          "index_entry_sha256": "161a817547961328c03c3f741f641dc351615f6f41e9be089f8f682fa93ba507",
+          "xar_sha256": "ffe317b249e0879f359aeaf3deb204820688f8bad232bc0126ae12f220839580"
+        },
+        "fs-stdlib": {
+          "golden_sha256": "053479491ffccf00a77d1be6910e693615423a493c10008d780e3d4fb9822bfb",
+          "index_entry_sha256": "0a282d52d63490a6e52dbf0967666f924d59b94353e2df1692e8f078ccc53816",
+          "xar_sha256": "cc32e924485db6237d379683a869a39365f2b7c8b7c91df092a118a16c9ee9e9"
+        },
+        "log-std": {
+          "golden_sha256": "267d7726181b9bd4d38d57e4edd26f853ba09ed8aa400db46b589b3c73c27146",
+          "index_entry_sha256": "7b8a6f8101ce677ebe220b9e9c48cda438c90cc6de3d52f3173d390ac06f0e4f",
+          "xar_sha256": "df0b57d4b7abbbc0ebf683669f68ed0bded6b541531b17dad58c96f9f9e66dc4"
+        },
+        "log-stdlib": {
+          "golden_sha256": "267d7726181b9bd4d38d57e4edd26f853ba09ed8aa400db46b589b3c73c27146",
+          "index_entry_sha256": "986d79840b6adf17e53bf97ebda8b3da9fd8a63ead67e5824566d0c1031f6144",
+          "xar_sha256": "7143f7f4bd11ff8d750c59507ba16ad1c5b12ba2881953610f969e472993afa0"
+        },
+        "mixed": {
+          "golden_sha256": "60c4d05b6e28cf3a25e4f5d55216e8310845bfc8c329931cdccf334a108ddbd3",
+          "index_entry_sha256": "bdfd635ee061ac2eb09fd7a04dd4ecdb10b1b5a78d4d498324eaf0df4331a6ec",
+          "xar_sha256": "e73d4c7e0cac375c1fa85b8065555e27f137611540f07b0e2705a55d2822c647"
+        },
+        "time-std": {
+          "golden_sha256": "04daeb08b0984613c379ddaeb427203830739f08a8789446c2a0989a7f5cdd7a",
+          "index_entry_sha256": "745a7970cfd2274a5706896ce0ec143cb104f9dcacecb592ecc2d9256d255d51",
+          "xar_sha256": "4ac6b1051c78a92fe6fc5a86728d65f87937740f71a9172e0723bca00bf1f8cf"
+        },
+        "time-stdlib": {
+          "golden_sha256": "04daeb08b0984613c379ddaeb427203830739f08a8789446c2a0989a7f5cdd7a",
+          "index_entry_sha256": "ca7247e410e3391014a1249fcdc6a1b736fb8b6624ecee10b8fc459c861554c9",
+          "xar_sha256": "b84afa225c0a560f73635799b4f6105f22bd586a101beb473b46f9449c5735d4"
+        }
+      },
+      "windows": {
+        "args-std": {
+          "golden_sha256": "f2fad87f2ca39515df3e9fe9d9465e01d8952535f8f99932b6cfb4b39bdf0a4e",
+          "index_entry_sha256": "6d5dde11d676ed3f495ed08a30762a613bc546fc2b7df4cf7b9c12becb993e7e",
+          "xar_sha256": "baf94239caef51acbb60ea0245146c768492d4c7b3d63c9130583090bd65bd6e"
+        },
+        "args-stdlib": {
+          "golden_sha256": "f2fad87f2ca39515df3e9fe9d9465e01d8952535f8f99932b6cfb4b39bdf0a4e",
+          "index_entry_sha256": "079e811d87acb0481d890445f82de71fd12182dfcb879468ba5e0d503e2af60e",
+          "xar_sha256": "4c53ca04a8456c7687c88a5fd20060c395f71b62656366003b6b5d11ff677fd1"
+        },
+        "cli-std": {
+          "golden_sha256": "ac22e3177752387df8d20a2947b5578008c24a006a4127b95dcd506ffe890d78",
+          "index_entry_sha256": "e0d4dc7586339c090cd11cf2ffefc185816f8610218b108bf827f6876570cf40",
+          "xar_sha256": "5d5013ffe3270bf2dbc8b5ed6d95568b1a276b3eb371c919b602a149b94efc77"
+        },
+        "cli-stdlib": {
+          "golden_sha256": "ac22e3177752387df8d20a2947b5578008c24a006a4127b95dcd506ffe890d78",
+          "index_entry_sha256": "d901f8368435b22dd6d86cb9af199cfa1fa447da0d86a96df83adab7fd6d49f7",
+          "xar_sha256": "4a96ddba3b63667ba0063e7c34c00188d6151e9781abf53b22a32cf9a127db2f"
+        },
+        "env-std": {
+          "golden_sha256": "2420b27b0eac750657ba5909a8928fdb74674104601c62ae2ef6d273f2ae5491",
+          "index_entry_sha256": "5faa1963bc7d5aadf72bee71790bbc6f2bd59595f30c27343fa998187cca427d",
+          "xar_sha256": "4879d9d4cd67c94906e9d9210e6a2283f2eb3af9836e0db4f955d046b0ca2429"
+        },
+        "env-stdlib": {
+          "golden_sha256": "2420b27b0eac750657ba5909a8928fdb74674104601c62ae2ef6d273f2ae5491",
+          "index_entry_sha256": "d021680c1abb3adc9ef92c71f882135954891e230b5dbc2a818be827012490b1",
+          "xar_sha256": "1ae1d36e8ad349db7734c2d34dc78cd898e59139cb8f490395131c0d260375e2"
+        },
+        "fs-std": {
+          "golden_sha256": "053479491ffccf00a77d1be6910e693615423a493c10008d780e3d4fb9822bfb",
+          "index_entry_sha256": "161a817547961328c03c3f741f641dc351615f6f41e9be089f8f682fa93ba507",
+          "xar_sha256": "ffe317b249e0879f359aeaf3deb204820688f8bad232bc0126ae12f220839580"
+        },
+        "fs-stdlib": {
+          "golden_sha256": "053479491ffccf00a77d1be6910e693615423a493c10008d780e3d4fb9822bfb",
+          "index_entry_sha256": "0a282d52d63490a6e52dbf0967666f924d59b94353e2df1692e8f078ccc53816",
+          "xar_sha256": "cc32e924485db6237d379683a869a39365f2b7c8b7c91df092a118a16c9ee9e9"
+        },
+        "log-std": {
+          "golden_sha256": "267d7726181b9bd4d38d57e4edd26f853ba09ed8aa400db46b589b3c73c27146",
+          "index_entry_sha256": "7b8a6f8101ce677ebe220b9e9c48cda438c90cc6de3d52f3173d390ac06f0e4f",
+          "xar_sha256": "df0b57d4b7abbbc0ebf683669f68ed0bded6b541531b17dad58c96f9f9e66dc4"
+        },
+        "log-stdlib": {
+          "golden_sha256": "267d7726181b9bd4d38d57e4edd26f853ba09ed8aa400db46b589b3c73c27146",
+          "index_entry_sha256": "986d79840b6adf17e53bf97ebda8b3da9fd8a63ead67e5824566d0c1031f6144",
+          "xar_sha256": "7143f7f4bd11ff8d750c59507ba16ad1c5b12ba2881953610f969e472993afa0"
+        },
+        "mixed": {
+          "golden_sha256": "60c4d05b6e28cf3a25e4f5d55216e8310845bfc8c329931cdccf334a108ddbd3",
+          "index_entry_sha256": "bdfd635ee061ac2eb09fd7a04dd4ecdb10b1b5a78d4d498324eaf0df4331a6ec",
+          "xar_sha256": "e73d4c7e0cac375c1fa85b8065555e27f137611540f07b0e2705a55d2822c647"
+        },
+        "time-std": {
+          "golden_sha256": "04daeb08b0984613c379ddaeb427203830739f08a8789446c2a0989a7f5cdd7a",
+          "index_entry_sha256": "745a7970cfd2274a5706896ce0ec143cb104f9dcacecb592ecc2d9256d255d51",
+          "xar_sha256": "4ac6b1051c78a92fe6fc5a86728d65f87937740f71a9172e0723bca00bf1f8cf"
+        },
+        "time-stdlib": {
+          "golden_sha256": "04daeb08b0984613c379ddaeb427203830739f08a8789446c2a0989a7f5cdd7a",
+          "index_entry_sha256": "ca7247e410e3391014a1249fcdc6a1b736fb8b6624ecee10b8fc459c861554c9",
+          "xar_sha256": "b84afa225c0a560f73635799b4f6105f22bd586a101beb473b46f9449c5735d4"
+        }
+      }
+    }
+  },
+  "ci": {
+    "attempt": 1,
+    "head": "dad64111eb8072477a1a52da7bf1fde51833124a",
+    "jobs": {
+      "141852144781": {
+        "conclusion": "success",
+        "name": "Deterministic parser and artifact security regression",
+        "run_attempt": 1
+      },
+      "141852145216": {
+        "conclusion": "success",
+        "name": "Deterministic artifact size regression (Windows baseline)",
+        "run_attempt": 1
+      },
+      "141852145237": {
+        "conclusion": "success",
+        "name": "Native differential regression (Windows)",
+        "run_attempt": 1
+      },
+      "141852145374": {
+        "conclusion": "success",
+        "name": "Rust workspace default tests (Linux)",
+        "run_attempt": 1
+      },
+      "141852145473": {
+        "conclusion": "success",
+        "name": "Native differential regression (Linux)",
+        "run_attempt": 1
+      },
+      "141852145581": {
+        "conclusion": "success",
+        "name": "Native differential regression (macOS)",
+        "run_attempt": 1
+      }
+    },
+    "platforms": {
+      "linux": {
+        "hits": {
+          "carrier_capabilities_and_run_control": 1,
+          "carrier_imports_exports_and_isolation": 1,
+          "carrier_native_matches_vm": 1,
+          "carrier_replays_xiaoc_and_xar": 1,
+          "carrier_types_ir_tac": 1,
+          "official_qualified_member_missing_export_is_source_rejected": 1
+        },
+        "native_verification_sha256": [
+          {
+            "args-std/release-o0": "85e457a53d918cfbc7841dcea911d1796c848c3176def45860bc85fd124dc289",
+            "args-std/release-o3": "6ffe8fb20985366bd77dc990be0a2a418b0c4c3f49dbb2f443a207129134df8d",
+            "args-stdlib/release-o0": "b78683b2cd02703014d5a45e924bd9fd24bb4264c651c337b70799f92659f326",
+            "args-stdlib/release-o3": "c992abef69d41301cf59304d5bb6ee1c568a0a504a935ff399b58b7f93e701ee",
+            "cli-std/release-o0": "972f59bc8932c7edecc5cb218e21771166df58a81530fbc0a3e9e906e10ebaa7",
+            "cli-std/release-o3": "14e995ce66490364737bbd92c248c239889a361f4d89bdcffc1c026d9e12a1ff",
+            "cli-stdlib/release-o0": "85fabd5ed73467bf671457e6067515a1bfd2492197c3a221ad89ca78009ddada",
+            "cli-stdlib/release-o3": "be8deaf12534766aa40300816f7fc356389e51847f876a754fd110083a984106",
+            "env-std/release-o0": "642e44a32ab5cf395ec9978bcc3d29e76532e26d6eb5bd5dd0793fce1737e77f",
+            "env-std/release-o3": "3fdaceb6703ba766e204f649ddddca7690393d1aaeba72a9e4f33c4a662f03cc",
+            "env-stdlib/release-o0": "7ea54391e573377c1d41ff0641a9c8ea6fb94bf0de0667570a25114912b381bc",
+            "env-stdlib/release-o3": "b713a3f7086dda625eeb412c76cf5a6da82aec1b8875ca2ffe279d81fd6ace0a",
+            "fs-std/release-o0": "e0fba0fa7b8096d1f25488340b4284474c0c1eab24d0e4434d7251c3d9fbd08b",
+            "fs-std/release-o3": "df1b7fbe93db9e6a8e30c3ee5c58b7fbd74cc71255fbea2962d71add44d1ee71",
+            "fs-stdlib/release-o0": "78d02373dcc3d54738d06b54e573ef23036201d0ef11385fe9e56fd2998d3605",
+            "fs-stdlib/release-o3": "aa814771318e4e4f332e15f88b835cb38c20c1e57bfe9c8f1da1a75cc71cf9b4",
+            "log-std/fixed-o0": "50b03bc16135d2602e9a860c3a9de578050cc122e0a7070244e4cc5b93de8c7d",
+            "log-std/fixed-o3": "01f0911f2b524ab9727bd442537a6f0bd5f47071816ae11b5765122336a12c98",
+            "log-stdlib/fixed-o0": "2369574f25d2fb61594cf7c3e0dd752fe4b93060062390d3262d3e8311dbd23c",
+            "log-stdlib/fixed-o3": "2fdf1d04efc03e9a00b5e740a6949e50655dc8b24d11d39abe97754a4196de6e",
+            "mixed/fixed-o0": "c6f4b8017d592acf57eaca31b6cf8e5e11514dd90248f3f4d38312a5d21ea9ec",
+            "mixed/fixed-o3": "f098a1d1813ef4eb60f530d4818be9c4f0e2cadb1b3a1d7db22645f135855950",
+            "mixed/release-o0": "a4aa8523e840cdcddaa189fce1b21766af39360afa2aca920675a899bccda07a",
+            "mixed/release-o3": "db9550eae5eba4cb5a26358e226260632a4bce37485ea302ff96d5a1be6a9ff8",
+            "time-std/fixed-o0": "e24f7db0536c6981bb0e867909bc5372fd4f9cc6a554cc3d41c7d762b87f5de6",
+            "time-std/fixed-o3": "afdfce1d3be3e977088bad17f7443836f86421712c832c3d7a274c289f7684ce",
+            "time-stdlib/fixed-o0": "7d255354c7d6d1faa7bd57eaad94ee7cc3f319740b2ececf3218be13dbf013e3",
+            "time-stdlib/fixed-o3": "2a52c6dfd40f487bfbbb559d7fcbbea03c866ab6eedca1ea10952032bd6e3730"
+          }
+        ],
+        "target": "x86_64-unknown-linux-gnu"
+      },
+      "macos": {
+        "hits": {
+          "carrier_capabilities_and_run_control": 1,
+          "carrier_imports_exports_and_isolation": 1,
+          "carrier_native_matches_vm": 1,
+          "carrier_replays_xiaoc_and_xar": 1,
+          "carrier_types_ir_tac": 1,
+          "official_qualified_member_missing_export_is_source_rejected": 1
+        },
+        "native_verification_sha256": [
+          {
+            "args-std/release-o0": "3f30db5d35de269f5aad9ab64eb4b38fa32146764801077c17d88a1d6c55b436",
+            "args-std/release-o3": "1086efa0769dc67901ae69e433000256a133619d279db293a91a0aee1caa25ee",
+            "args-stdlib/release-o0": "ab8a6a9b50782d42ca1d9988e784fce26a1ae8f6fb2755924438dde6e072f1a5",
+            "args-stdlib/release-o3": "6b312038214e4089fac415f88148279c1c21f7960ca2b4e472544ef11ab76e62",
+            "cli-std/release-o0": "0f69820ffcdb267d5b8b527cff49e85c3e25f0b949cdec3346b5a05b3402030d",
+            "cli-std/release-o3": "697aa675c8500bea8b4936aa90988d805501b8e7356d5a40e96f6f3d928c529a",
+            "cli-stdlib/release-o0": "e0b8aa115c8998fb1b05bb7b41425bf5f301970cc96f2e4700b0229f18b2bb28",
+            "cli-stdlib/release-o3": "bf9cebac4234543b6f38cd68a337af27a25f9df854ba3edcda0b82daa088b505",
+            "env-std/release-o0": "64facccb2dc450846f181e23913dd38b76681c246ad8f9a63bda624c8fd562b3",
+            "env-std/release-o3": "fd2f3574d7e3e32c3050be56dbda73bb80b2f824aea667d9906567eccc72d15a",
+            "env-stdlib/release-o0": "59b8f0a76d8d7d7e0b070a32749bc6b7e741ec76c86f48f605eb5c880baf9e60",
+            "env-stdlib/release-o3": "43a37fdab16d7ba72a4e8cc7ec838ebb97e0bd72a18d03697a25c91b03c0d168",
+            "fs-std/release-o0": "5a65ebb8309707754d01083b26d57df0872422a27e3054a356efd92d35ebd813",
+            "fs-std/release-o3": "d0020ea34f3109f21ef8e8cea922822b4d263a2d181fbe30c2a4cafd8432d83b",
+            "fs-stdlib/release-o0": "6eeffb307b91f6475f5af960414c1884d2019ac88a2ee319872e084d9d4ff08f",
+            "fs-stdlib/release-o3": "fdc56a3927551873550d2fade3e22dc40a4f45ada2d8cdc6b5a647ca4c841aca",
+            "log-std/fixed-o0": "7cb0555cb70229604dbcc7581a0006b7e303074a4031fa397dda4e7a0923e9de",
+            "log-std/fixed-o3": "412b3b4e3a50f54a35beb1a0e89ecd5bd3612200f0b67f0d5d549e2e492ee2d3",
+            "log-stdlib/fixed-o0": "f8953a44d1c3413a882f03a19c6608d1a6816064f54fad57abe03dee4f1c6d82",
+            "log-stdlib/fixed-o3": "7613a90b530661b2d0793d47279863b009e36ece3d953ff987d19a99e46af10e",
+            "mixed/fixed-o0": "383d59c4d19602fb20bf6ed4b08b8ee88733f09a0991860f8162e7a1ada8e761",
+            "mixed/fixed-o3": "708b58ca8b475d77fc03c1e381efe66dadd65917bde4c7e8514e82de06ffecbe",
+            "mixed/release-o0": "dc5357b0b08a51df56e2158e51169ed9e20943a158b839011fa2bd97261475d1",
+            "mixed/release-o3": "e13dcf9829bc7d58f2c33304657123d3e59709d6b8ac63b9bb55f65b03537a62",
+            "time-std/fixed-o0": "d2a008a93b3567aa6e3c298ba9d9bcd7bc1150d844961f7aedd0521f265cf69d",
+            "time-std/fixed-o3": "365ca62d3a8511d9d3528ba5a34d1a4c972c1fcea36f267d28a43a1f6e2d77fb",
+            "time-stdlib/fixed-o0": "c1d657381879e8dbe4b097f83597db056abb67c88476b9acaf172efae086d696",
+            "time-stdlib/fixed-o3": "14f2b91c8a0c23c3de3fd8e8da6f98dac8ce313aa715a5f1b71be3fe9907a25d"
+          }
+        ],
+        "target": "aarch64-apple-darwin"
+      },
+      "windows": {
+        "hits": {
+          "carrier_capabilities_and_run_control": 1,
+          "carrier_imports_exports_and_isolation": 1,
+          "carrier_native_matches_vm": 2,
+          "carrier_replays_xiaoc_and_xar": 1,
+          "carrier_types_ir_tac": 1,
+          "official_qualified_member_missing_export_is_source_rejected": 1
+        },
+        "native_verification_sha256": [
+          {
+            "args-std/release-o0": "88ae062a8442e48bf53f2ed9cc6573607804bd528d5e962eb95b75924c720049",
+            "args-std/release-o3": "9b3b1f81e9d3524c151b64358ec8fa6c48693478be238b9f88e3118d39c4966b",
+            "args-stdlib/release-o0": "ba5d55f75611fc0f53836f1e53940f1cdf6092040af2322b844c18b3c3596a9d",
+            "args-stdlib/release-o3": "ec357019d4aa74c445e93c568fa69d6e630e4089e5d4e59fbe8ae7740ce989b9",
+            "cli-std/release-o0": "2055de17e5faf4b5e54115e95d92b34126c4d8a5bec18344bc32726a765234e6",
+            "cli-std/release-o3": "794cbbda547e7c9d936bfd681fe67b318ad764cda9bd944375ab0b604ef7f319",
+            "cli-stdlib/release-o0": "5aa40ab594ce7f6f6c1c5b99771c31b8365dde27d704174c6ae64560459cee4a",
+            "cli-stdlib/release-o3": "dc5f085552871c5ef5be9a4fcc62864bf43d8701ebc3404121378a1edccfb981",
+            "env-std/release-o0": "c0c34f026549d22a5d6717d16a81da2d7e997e31761e097781f2cbf933d24084",
+            "env-std/release-o3": "d539a0dec95c5a2a6a7c7dff7cf4bf9dc94c1f11c0b34e8c20df1e84bdf1df2b",
+            "env-stdlib/release-o0": "bcdd90412dbbf8d455d26cd4d651cda0c9adc512e4361ff6626a437b88f0d7ac",
+            "env-stdlib/release-o3": "7e53dd81fdedddbbf4da99c53efc9c3efc932496d7f316114a12b776aee2e007",
+            "fs-std/release-o0": "faed7461f7648d05459c419a40b17ff21709e08e67aa32f390c1165353c2842b",
+            "fs-std/release-o3": "51552c8eda924ee2fe36ba833ccecd53b555235ced16a239956f690306c3c429",
+            "fs-stdlib/release-o0": "d0ae15638383a2e59de3caec0b2d1042edcbde778968c470194d9e366aba6df9",
+            "fs-stdlib/release-o3": "5c70076311e54698a3d3a9782c84d0e38ecc505214f210779310fddddcdd1d8c",
+            "log-std/fixed-o0": "de11854af7b4c02967c54ad480b178a0c4a84b52778acfa0d4fc08948a470ffb",
+            "log-std/fixed-o3": "a256114cf42140499b90d8f66983d3d6d91f88b0a190ed7edfc202ea8a121931",
+            "log-stdlib/fixed-o0": "b4e52af11cb42c5449dd2d56922daf8639b5bf2ca181329973fe25b42324549a",
+            "log-stdlib/fixed-o3": "f84e6516da11749a9d8b7630a3042f69870eda765be17d5569f5fe9d595b46be",
+            "mixed/fixed-o0": "04332c23a524b1a8e811d4b7baf5d989e2e2128f6522d04a108d8e902b13360d",
+            "mixed/fixed-o3": "f1f6f1bf02bab82b895645640c16b364ae3e032689dafeb242356cfb95207e5f",
+            "mixed/release-o0": "f34d3bb97825b77fa24e16bda1ac6724073655abb695fccbe37d277836d671b0",
+            "mixed/release-o3": "7108c4f344d8c03fc30d771924cfc52daba68fb3ccde9060a63b8083de2a943f",
+            "time-std/fixed-o0": "e4fe2206ecb329807b7620e96a081ce29b4664b2c896cf986bd8303a56dd4ed5",
+            "time-std/fixed-o3": "1f7dc6bffa885e7ba9222afc44d455f14d053b4fa1d843b51850ab8d8b04f60a",
+            "time-stdlib/fixed-o0": "d4429b8fb23091c1d81d0fba4824cc896807af3efa9b419f3cd2b515762b10f9",
+            "time-stdlib/fixed-o3": "3dff0c2c218217a40afe2a35076893de38097821d99a0d76e4c91c78ba33c0f9"
+          },
+          {
+            "args-std/release-o0": "f90a52c87bc04f618c298d5e743a0fad6ca7c5c638a5a4dd877a42e7b338c648",
+            "args-std/release-o3": "6244061fc871321736e9d3641b448271ccc63796ac50b8ca459a07f066ed801e",
+            "args-stdlib/release-o0": "6b08b2d9871bf35f171069aabfa02158d730583c7bd4e42765d5bbdf33ada064",
+            "args-stdlib/release-o3": "59d36489c89be201dd325a9821e7ade2a050c4c1208c988dfbb03eea6da7d817",
+            "cli-std/release-o0": "005407eb643fd25c3f6a620420f121b8ff9f08c01cf4b94acd602fb7cf1152f6",
+            "cli-std/release-o3": "055fdb6d32e3858156d4b1e16d663341ceaf2319079cfa937f295c37c33cfdfb",
+            "cli-stdlib/release-o0": "193aa0b738014995062c02e8834843a43f8b24e73f72ccdb364d4b1868b57ba8",
+            "cli-stdlib/release-o3": "b73452d2096cb393f0e19fc86d72dc15c78a3689ab77b13abd4debceb81d55eb",
+            "env-std/release-o0": "53a60dc4f4ac42de2cefdab6ac00d9bb210ba54f09a867c7912c0cd9e1e165a5",
+            "env-std/release-o3": "933dc6c9c7d0ae51552ddc9e414c58e453a8d958359155d3b2b943c62a54d77d",
+            "env-stdlib/release-o0": "421269abd7016a6de3aa3c4a9d41e1a72e1397f8947443c2d36d59162a655d55",
+            "env-stdlib/release-o3": "6bdbe1476528f01ebd3f250720536bb6ab5a8cc8d7dfe5d9ac74c62642996638",
+            "fs-std/release-o0": "54b3676a076af8ad0c41305ded7d8e401da6cdc3d4b8e4b84d8295de356ebd86",
+            "fs-std/release-o3": "28351d5a6d7111c244c4f9493c137ab35e06d34b453f8df596f297f89f504124",
+            "fs-stdlib/release-o0": "91d3311db7161cfeb2a97a9c040605a97456888a23cbe18f92c3f219b77ed5b0",
+            "fs-stdlib/release-o3": "f5fdd383927c3c7e70e34b099f79f26b0b44a60b6f980d26cb5000a4097f8f2f",
+            "log-std/fixed-o0": "9241038ac6f58a58b1d1f82b8afb320bd44a19c86f711bfcef7b4b236fe10e8f",
+            "log-std/fixed-o3": "81eaaa278b5717d1cbeed53c739f80bba68c673a14c5a372692ce10bc73552d3",
+            "log-stdlib/fixed-o0": "a2a2ec6bf2111ec4ee8974c98cc89b5443348b096455d21171d4cebf990c4ebe",
+            "log-stdlib/fixed-o3": "bd94c0903daa7c8a270fb023c78474e3a708757be6a1ee54fd0b14a1ca038fb2",
+            "mixed/fixed-o0": "f35dfb9299225935896ec4da11a1493bb38618ccadcc4369775d9d5937784e72",
+            "mixed/fixed-o3": "4e32118c1760e8a323a0d8ffea0d54c5fed7e2b528dfedbbcfd887af8c6304a3",
+            "mixed/release-o0": "1bd39ccced91324a22122e52b6548f4d4d845f813f8f901133f9febcea30277d",
+            "mixed/release-o3": "3604a548b4849d672408de7972f372813b42c6e01f81b82bda3fb8e6740e6828",
+            "time-std/fixed-o0": "5faab03bc73f048f6ebf1c959e1b526bd1a37d63df57136b5c862f332c78a112",
+            "time-std/fixed-o3": "3dc16a967f3090ef1e7bada8513b2780ef5b3406b83dc432a66ecf0656bf0fea",
+            "time-stdlib/fixed-o0": "cec1f36f0678341add578df2b64198724cb40d0267a9746956fda9b02f9028a4",
+            "time-stdlib/fixed-o3": "48e4747fbeca3b4856bb82673a6b67ef8c39ffdbdc23d8cfad0fbb9e1c2e5af2"
+          }
+        ],
+        "target": "x86_64-pc-windows-msvc"
+      }
+    },
+    "run": 46419904872,
+    "sha256": {
+      "actions.zip": "ae9f5ec06f4c886d6d5f0f2e97638752cbd0efd9c80f2bf0a52df0f7c2abdc62",
+      "jobs.json": "16927222724f7be5ff7f60bd367881596f2496793a4753c4d513e39e73ac2dc8",
+      "run.json": "40f3514bc9cc134d58be7cb3625bb7de28cb00c8dd254b01fc16301a41e3630e"
+    }
+  },
+  "concurrency_values": {
+    "linux": {
+      "container_argument_cases": 24,
+      "container_return_cases": 24,
+      "goldens": {
+        "std/first": "e2bf71cbda48812d68a94c435fe78ace44b05c244da2905ae3583f89cc62abd4",
+        "std/second": "2ba4b97848aa7854e3a7361e25a02d3941a7178d115e9280bb70e47a1df3a911",
+        "stdlib/first": "e2bf71cbda48812d68a94c435fe78ace44b05c244da2905ae3583f89cc62abd4",
+        "stdlib/second": "2ba4b97848aa7854e3a7361e25a02d3941a7178d115e9280bb70e47a1df3a911"
+      },
+      "queue_releases": {
+        "std": [
+          33,
+          29,
+          25
+        ],
+        "stdlib": [
+          33,
+          29,
+          25
+        ]
+      },
+      "shared_mut_payload_cases": 12,
+      "zip_sha256": "109753baf4773a1ff8052ab7e082b16c469a4ad6d20e430fa68fa269cf15c6c5"
+    },
+    "windows": {
+      "container_argument_cases": 24,
+      "container_return_cases": 24,
+      "goldens": {
+        "std/first": "e2bf71cbda48812d68a94c435fe78ace44b05c244da2905ae3583f89cc62abd4",
+        "std/second": "2ba4b97848aa7854e3a7361e25a02d3941a7178d115e9280bb70e47a1df3a911",
+        "stdlib/first": "e2bf71cbda48812d68a94c435fe78ace44b05c244da2905ae3583f89cc62abd4",
+        "stdlib/second": "2ba4b97848aa7854e3a7361e25a02d3941a7178d115e9280bb70e47a1df3a911"
+      },
+      "queue_releases": {
+        "std": [
+          33,
+          29,
+          25
+        ],
+        "stdlib": [
+          33,
+          29,
+          25
+        ]
+      },
+      "shared_mut_payload_cases": 12,
+      "zip_sha256": "6315ef610f4559a081e23022f28ba46d89f7abce6817b441f5d5c9dc3d936da7"
+    }
+  },
+  "entry": {
+    "base": "c5a87f282ff535ad7027e4db7bee653bb6098800",
+    "base_tree": "c4707f0f0cc89130ae9afced4443bf5bbb75542f",
+    "candidate_sha256": {
+      "core/rust/crates/xiao-driver/tests/20o_b3_carrier.rs": "ff483aa81242061f6a9cfe2cd038416e1135c804b8d8bb2eefce1792219b055a",
+      "core/rust/crates/xiao-driver/tests/20o_b3_carrier/concurrency.rs": "9ad8ab2bae97fbfa234adffaf7153b21305f0b9eb4dc924d4d42867125174f81"
+    },
+    "ci_tree": "f33b4d26c6086ab6013cb9be43a41c5e157fc64a"
+  },
+  "local": {
+    "linux": {
+      "22b": {
+        "argv": [
+          "cargo",
+          "+1.96.0",
+          "test",
+          "--locked",
+          "-p",
+          "xiao-driver",
+          "--test",
+          "22b_concurrency_wiring",
+          "--",
+          "--nocapture"
+        ],
+        "counts": [
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 15
+          }
+        ],
+        "exit": 0,
+        "record_sha256": "a41af612a6630e6ace98387ba75ea2c481bba3fe2021e641e39a12b7a714d87f",
+        "stderr_sha256": "3e6cb9743aa81004e6052f8fe2a13ce9fe9b730fb081bc1a7684bc1a6a14abd1",
+        "stdout_sha256": "aa91c80150861fe0be9b790b743d5992a0e598fc45c4ba9ff5a73805fc1b3935"
+      },
+      "22c": {
+        "argv": [
+          "cargo",
+          "+1.96.0",
+          "test",
+          "--locked",
+          "-p",
+          "xiao-driver",
+          "--test",
+          "22c_vm_concurrency",
+          "--",
+          "--nocapture"
+        ],
+        "counts": [
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 29
+          }
+        ],
+        "exit": 0,
+        "record_sha256": "931bc175498b0f72002823164d46f89f7b628ba860e13ef9002f9f4568cdf7d7",
+        "stderr_sha256": "a4f0d9544bcf2d12930c3d95796269958567436d44b150cc65957e02e04ea579",
+        "stdout_sha256": "272e9ac73a2a69a837f62b46da2802ab95a43064c598f35a1affe71f58be336d"
+      },
+      "22e-retry": {
+        "argv": [
+          "cargo",
+          "+1.96.0",
+          "test",
+          "--locked",
+          "-p",
+          "xiao-driver",
+          "--test",
+          "22e_release",
+          "--",
+          "public_native_concurrency_metadata_and_release_matrix",
+          "--exact",
+          "--ignored",
+          "--nocapture"
+        ],
+        "counts": [
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 1
+          }
+        ],
+        "exit": 0,
+        "record_sha256": "0a212254ee0e5e12e969eef1ee8261bd7071371f7330274f74fd7ea91e79be13",
+        "stderr_sha256": "6953cbb5d63721764210401e8e5e903b5876e1d3e239883f96e74f9d1467af75",
+        "stdout_sha256": "0fd61b4e3dc5309b4df84c70aaabcb6001518903b4bc6280ca4c89961f246727"
+      },
+      "b1-native": {
+        "argv": [
+          "cargo",
+          "+1.96.0",
+          "test",
+          "--locked",
+          "-p",
+          "xiao-driver",
+          "--test",
+          "20o_b1_probe",
+          "--",
+          "b1_capabilities_match_native_golden_outputs",
+          "--exact",
+          "--ignored",
+          "--nocapture"
+        ],
+        "cases": [
+          [
+            "math",
+            "0"
+          ],
+          [
+            "math",
+            "3"
+          ],
+          [
+            "statistics",
+            "0"
+          ],
+          [
+            "statistics",
+            "3"
+          ],
+          [
+            "fmt",
+            "0"
+          ],
+          [
+            "fmt",
+            "3"
+          ],
+          [
+            "hex",
+            "0"
+          ],
+          [
+            "hex",
+            "3"
+          ],
+          [
+            "base64",
+            "0"
+          ],
+          [
+            "base64",
+            "3"
+          ],
+          [
+            "url",
+            "0"
+          ],
+          [
+            "url",
+            "3"
+          ],
+          [
+            "csv",
+            "0"
+          ],
+          [
+            "csv",
+            "3"
+          ],
+          [
+            "aliases",
+            "0"
+          ],
+          [
+            "aliases",
+            "3"
+          ],
+          [
+            "string-index",
+            "0"
+          ],
+          [
+            "string-index",
+            "3"
+          ]
+        ],
+        "counts": [
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 1
+          }
+        ],
+        "exit": 0,
+        "record_sha256": "5988645b1e18982617ab245ecbc709005baf2725e37174b5c735bed2f9dca454",
+        "stderr_sha256": "fe0523387ac89c9905594adb2131b25af73e425eae929ac554e0e51a55218b2d",
+        "stdout_sha256": "72f94d24fe4e1761de7a608bf9ee094bfca1a7d3bf24f34109ae71e1b04fa1bd"
+      },
+      "b1-vm": {
+        "argv": [
+          "cargo",
+          "+1.96.0",
+          "test",
+          "--locked",
+          "-p",
+          "xiao-driver",
+          "--test",
+          "20o_b1_probe",
+          "--",
+          "b1_capabilities_have_vm_golden_outputs",
+          "--exact",
+          "--nocapture"
+        ],
+        "cases": [
+          "math",
+          "statistics",
+          "fmt",
+          "hex",
+          "base64",
+          "url",
+          "csv",
+          "aliases",
+          "string-index"
+        ],
+        "counts": [
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 1
+          }
+        ],
+        "exit": 0,
+        "record_sha256": "9b03be741606dc8044b92e95159b0b7fee5f508985a366e705d01492043c83a0",
+        "stderr_sha256": "b0f6c6c97777e94bbf5dbb8f0e7ee22e56705e4d4e0bf6242394d4cd8d7bb1b9",
+        "stdout_sha256": "4cde1c466b3d579a9f7bccefe2058f8f85ad285d2e8d45a7ffa00771d8d1a99b"
+      },
+      "carrier-a": {
+        "argv": [
+          "cargo",
+          "+1.96.0",
+          "test",
+          "--locked",
+          "-p",
+          "xiao-driver",
+          "--test",
+          "20o_b3_carrier",
+          "--",
+          "carrier_imports_exports_and_isolation",
+          "--exact",
+          "--nocapture"
+        ],
+        "counts": [
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 1
+          }
+        ],
+        "exit": 0,
+        "record_sha256": "e8988f73575b803f352f9c73b65ed38afd265d496b37db6380f0c3451ee31199",
+        "stderr_sha256": "7a3307ba8d35cf63c795fb6e576b3699b4a34c38fb473529d26a9f6d77408a20",
+        "stdout_sha256": "aacbb7fd6f882c9164bf2dbf1dbee4a1dd79b9f289f1fd2082b9c936df56f54e"
+      },
+      "carrier-b": {
+        "argv": [
+          "cargo",
+          "+1.96.0",
+          "test",
+          "--locked",
+          "-p",
+          "xiao-driver",
+          "--test",
+          "20o_b3_carrier",
+          "--",
+          "carrier_types_ir_tac",
+          "--exact",
+          "--nocapture"
+        ],
+        "counts": [
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 1
+          }
+        ],
+        "exit": 0,
+        "record_sha256": "a0040453dfef625cb4f20f26fafb3f04234443f92148f6bb3d5565657ff91b7d",
+        "stderr_sha256": "7c8c09f9ebed5e6425d9e950637f854e9d6e3f546e18ec60a925e28f7d81a954",
+        "stdout_sha256": "86e13df55d1d2508d907dee8bf8ce2254a6a41867914a0a99b67690276ba9ac5"
+      },
+      "carrier-c": {
+        "argv": [
+          "cargo",
+          "+1.96.0",
+          "test",
+          "--locked",
+          "-p",
+          "xiao-driver",
+          "--test",
+          "20o_b3_carrier",
+          "--",
+          "carrier_replays_xiaoc_and_xar",
+          "--exact",
+          "--nocapture"
+        ],
+        "counts": [
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 1
+          }
+        ],
+        "exit": 0,
+        "record_sha256": "1f56f1781e7b391b15e1ddb53395b3a899dbd22b300adaf389d7f545e0de9d89",
+        "stderr_sha256": "d352daf3f796581fc479357e6359ae92fc260701df7fc58e6219d2dbcf3c851e",
+        "stdout_sha256": "3a18b880e9cb6cfc5f142a4e23747d949736932b6da09ff5c9e114eb4961bb52"
+      },
+      "carrier-c-native": {
+        "argv": [
+          "cargo",
+          "+1.96.0",
+          "test",
+          "--locked",
+          "-p",
+          "xiao-driver",
+          "--test",
+          "20o_b3_carrier",
+          "--",
+          "carrier_native_matches_vm",
+          "--exact",
+          "--ignored",
+          "--nocapture"
+        ],
+        "counts": [
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 1
+          }
+        ],
+        "exit": 0,
+        "record_sha256": "c766b77b3bd0105aa3a5cfe3ac606a307c6b5be02f03f86d333a773d3ea4fadd",
+        "stderr_sha256": "3a6b88c39b1b2648ed307edcd0d938bbcfad0e52969fbb12a3d679d0a0f51dc2",
+        "stdout_sha256": "654531a45ab3db6fd9b7f1cb8ea87fb42cf11d537130486eb34ab0d1fc662b99"
+      },
+      "carrier-d": {
+        "argv": [
+          "cargo",
+          "+1.96.0",
+          "test",
+          "--locked",
+          "-p",
+          "xiao-driver",
+          "--test",
+          "20o_b3_carrier",
+          "--",
+          "carrier_capabilities_and_run_control",
+          "--exact",
+          "--nocapture"
+        ],
+        "counts": [
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 1
+          }
+        ],
+        "exit": 0,
+        "record_sha256": "4b2aea39c6f90511a85ca90360e14bb9f8b30b4916c26083ee6f21c8b44cf54f",
+        "stderr_sha256": "f7f88b1f8bafc673eceaec9ab9284bd7857a0498b062a51adccf09848b0f6aa7",
+        "stdout_sha256": "a936d7e9539e4207dbe85e2e6d4181545762ceca788310b7402d9b40d53b9b91"
+      },
+      "carrier-e": {
+        "argv": [
+          "cargo",
+          "+1.96.0",
+          "test",
+          "--locked",
+          "-p",
+          "xiao-driver",
+          "--test",
+          "20o_b3_carrier",
+          "--",
+          "carrier_concurrency_value_boundaries",
+          "--exact",
+          "--nocapture"
+        ],
+        "counts": [
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 1
+          }
+        ],
+        "exit": 0,
+        "record_sha256": "73bc1f149618f08a7878b758cc7ec2935dba2f54e8e97694dc30304a5cadfb5d",
+        "stderr_sha256": "3ff65ec39b53867152a2bda90e646f34961a325446bf5e5ef2e0d3b3a226e2bd",
+        "stdout_sha256": "bd6cea162832088909526a578e0042ecec4901b07ec918f5d5dc3b56faa8849a"
+      },
+      "fix-a": {
+        "argv": [
+          "cargo",
+          "+1.96.0",
+          "test",
+          "--locked",
+          "-p",
+          "xiao-driver",
+          "--test",
+          "20o_b3_carrier",
+          "--",
+          "official_qualified_member_missing_export_is_source_rejected",
+          "--exact",
+          "--nocapture"
+        ],
+        "counts": [
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 1
+          }
+        ],
+        "exit": 0,
+        "record_sha256": "8ebce6538d8f3338912d103bcda1cd056f55c6250e922083ecdef4fd4053b009",
+        "stderr_sha256": "64127129d0bcfad2d4700e519b22eb0479b89e9911eed19f9fe321255ce7881e",
+        "stdout_sha256": "ceaf83c900c23b0e2b9ba2faab017f71456050b3a9f0fe27c3d0d12c12515077"
+      },
+      "native_concurrency_llvm_assembly_fixtures": {
+        "argv": [
+          "cargo",
+          "+1.96.0",
+          "test",
+          "--locked",
+          "-p",
+          "xiao-driver",
+          "--test",
+          "22d_llvm_concurrency",
+          "--",
+          "native_concurrency_llvm_assembly_fixtures",
+          "--exact",
+          "--ignored",
+          "--nocapture"
+        ],
+        "counts": [
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 1
+          }
+        ],
+        "exit": 0,
+        "record_sha256": "50ebcbd1a750f47e884ea51151e22f9eba47f9022ef1be707d762075881fb02d",
+        "stderr_sha256": "da4029054fb778af03aebd3e39ae43fad3e6adf8087750a769e9a1ca4bb55459",
+        "stdout_sha256": "cdb9ec7a257809cad46af52fbcfb3b12f65094d14f45c0f9e162c136eccdfced"
+      },
+      "native_concurrency_shared_c_layout_probe": {
+        "argv": [
+          "cargo",
+          "+1.96.0",
+          "test",
+          "--locked",
+          "-p",
+          "xiao-driver",
+          "--test",
+          "22d_llvm_concurrency",
+          "--",
+          "native_concurrency_shared_c_layout_probe",
+          "--exact",
+          "--ignored",
+          "--nocapture"
+        ],
+        "counts": [
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 1
+          }
+        ],
+        "exit": 0,
+        "record_sha256": "68ab4339b818e1db302f62a103f0404238462e08f3b2e3d1201965cab3a883f2",
+        "stderr_sha256": "4525909af6cd1aa1d353cbce2c9b4d4b4d0cfb34899dcc6b220c413a76affd2c",
+        "stdout_sha256": "5ad0c35adbbbe758d3a022510f8aab555c532602f1639dc2038a27a9f314e9ae"
+      },
+      "native_concurrency_vm_native_differential_matches_from_same_ir": {
+        "argv": [
+          "cargo",
+          "+1.96.0",
+          "test",
+          "--locked",
+          "-p",
+          "xiao-driver",
+          "--test",
+          "22d_llvm_concurrency",
+          "--",
+          "native_concurrency_vm_native_differential_matches_from_same_ir",
+          "--exact",
+          "--ignored",
+          "--nocapture"
+        ],
+        "counts": [
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 1
+          }
+        ],
+        "exit": 0,
+        "record_sha256": "23dba58ed42646241810e39c56b6b81380d2fd3d2d9f3cf72d728c8c6391cff9",
+        "stderr_sha256": "cacfa67174100c066d1dae775cdaec2173cb4b9ed197cf718370d10588abd498",
+        "stdout_sha256": "e6616bb5d814eb9d9eaaa50706766616bd6fab6b09a9f19286e0377287e0b12b"
+      }
+    },
+    "windows": {
+      "22b": {
+        "argv": [
+          "cargo",
+          "+1.96.0",
+          "test",
+          "--locked",
+          "-p",
+          "xiao-driver",
+          "--test",
+          "22b_concurrency_wiring",
+          "--",
+          "--nocapture"
+        ],
+        "counts": [
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 15
+          }
+        ],
+        "exit": 0,
+        "record_sha256": "97e037418b3e9a370922ecd17bf7cd3ae1f747f6fa7fb7e9dd65b8f812992bd4",
+        "stderr_sha256": "150544a41590ff637f3eb341fac523f36d5d5c928177f6a4fff140ec9fe845d2",
+        "stdout_sha256": "99f3d2a8989cdcd8878f15655fc51bf72d7fd5b5f5921e49a03122e3011333f6"
+      },
+      "22c": {
+        "argv": [
+          "cargo",
+          "+1.96.0",
+          "test",
+          "--locked",
+          "-p",
+          "xiao-driver",
+          "--test",
+          "22c_vm_concurrency",
+          "--",
+          "--nocapture"
+        ],
+        "counts": [
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 29
+          }
+        ],
+        "exit": 0,
+        "record_sha256": "aa9041b4ac2440d8b1dc9d79b83d8175112d001ac3f431d4728ac249fb2297da",
+        "stderr_sha256": "1df144ca6d91035d03bf32735304de147df15ac50f4a680a234c47a739578c14",
+        "stdout_sha256": "283b9c390123a435b2c8cc16c340094d0d6e86ed89935a332e4becac37d76fce"
+      },
+      "22e-retry": {
+        "argv": [
+          "cargo",
+          "+1.96.0",
+          "test",
+          "--locked",
+          "-p",
+          "xiao-driver",
+          "--test",
+          "22e_release",
+          "--",
+          "public_native_concurrency_metadata_and_release_matrix",
+          "--exact",
+          "--ignored",
+          "--nocapture"
+        ],
+        "counts": [
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 1
+          }
+        ],
+        "exit": 0,
+        "record_sha256": "adae6c633ccbd8038e6ed3cbc03ca87e957746a4c1eeb0edbfb3cede6e7d3734",
+        "stderr_sha256": "372f371964899feb8dfb0178087d1939d9bf7954b81dbc1fc98f2d7c22010a79",
+        "stdout_sha256": "0555aa11f9d6c53c874f1657b7fd184dc419d7eab9d78df820402abf3d8e3b2e"
+      },
+      "b1-native": {
+        "argv": [
+          "cargo",
+          "+1.96.0",
+          "test",
+          "--locked",
+          "-p",
+          "xiao-driver",
+          "--test",
+          "20o_b1_probe",
+          "--",
+          "b1_capabilities_match_native_golden_outputs",
+          "--exact",
+          "--ignored",
+          "--nocapture"
+        ],
+        "cases": [
+          [
+            "math",
+            "0"
+          ],
+          [
+            "math",
+            "3"
+          ],
+          [
+            "statistics",
+            "0"
+          ],
+          [
+            "statistics",
+            "3"
+          ],
+          [
+            "fmt",
+            "0"
+          ],
+          [
+            "fmt",
+            "3"
+          ],
+          [
+            "hex",
+            "0"
+          ],
+          [
+            "hex",
+            "3"
+          ],
+          [
+            "base64",
+            "0"
+          ],
+          [
+            "base64",
+            "3"
+          ],
+          [
+            "url",
+            "0"
+          ],
+          [
+            "url",
+            "3"
+          ],
+          [
+            "csv",
+            "0"
+          ],
+          [
+            "csv",
+            "3"
+          ],
+          [
+            "aliases",
+            "0"
+          ],
+          [
+            "aliases",
+            "3"
+          ],
+          [
+            "string-index",
+            "0"
+          ],
+          [
+            "string-index",
+            "3"
+          ]
+        ],
+        "counts": [
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 1
+          }
+        ],
+        "exit": 0,
+        "record_sha256": "9593b2e06362b5bbfff3ea37610d963d0eeea923a1375b2a900f361cf1e75c5c",
+        "stderr_sha256": "d4df3eea85a3f45e041b20108fb9f48a6e0949d79a2b37c9b09fedf9c1d99a5d",
+        "stdout_sha256": "5975c86c0d8feed028b44b136b4c3f8089e6366e47ef4f454ca269c50b858fd4"
+      },
+      "b1-vm": {
+        "argv": [
+          "cargo",
+          "+1.96.0",
+          "test",
+          "--locked",
+          "-p",
+          "xiao-driver",
+          "--test",
+          "20o_b1_probe",
+          "--",
+          "b1_capabilities_have_vm_golden_outputs",
+          "--exact",
+          "--nocapture"
+        ],
+        "cases": [
+          "math",
+          "statistics",
+          "fmt",
+          "hex",
+          "base64",
+          "url",
+          "csv",
+          "aliases",
+          "string-index"
+        ],
+        "counts": [
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 1
+          }
+        ],
+        "exit": 0,
+        "record_sha256": "0aebeec3e7bf6485b637256a373c60e9630783477e0930d038141284f9f11fd3",
+        "stderr_sha256": "b137542064f30ec0052edb33998390c12e99ea023d97a3973087bbea125f983e",
+        "stdout_sha256": "3b6f6ffbbeaf25bdd888f1b82ca1c904b8fd58740b88f5016eebadb120c8d1f1"
+      },
+      "carrier-a": {
+        "argv": [
+          "cargo",
+          "+1.96.0",
+          "test",
+          "--locked",
+          "-p",
+          "xiao-driver",
+          "--test",
+          "20o_b3_carrier",
+          "--",
+          "carrier_imports_exports_and_isolation",
+          "--exact",
+          "--nocapture"
+        ],
+        "counts": [
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 1
+          }
+        ],
+        "exit": 0,
+        "record_sha256": "f26076dbf73af3baae83103971caf415d96d986dad6789b244dc5ea56edcac7f",
+        "stderr_sha256": "7e63e7529f6320077955d734b952337e888f48b768b455bc3f1825aee39a5d73",
+        "stdout_sha256": "dcd042d95cdcebe1fa820c02a591b179bbfbf7c793986cb466d97731e7845073"
+      },
+      "carrier-b": {
+        "argv": [
+          "cargo",
+          "+1.96.0",
+          "test",
+          "--locked",
+          "-p",
+          "xiao-driver",
+          "--test",
+          "20o_b3_carrier",
+          "--",
+          "carrier_types_ir_tac",
+          "--exact",
+          "--nocapture"
+        ],
+        "counts": [
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 1
+          }
+        ],
+        "exit": 0,
+        "record_sha256": "3b20e1961e0a5d75c4fa1644720ba920fca7a486616f29c7092342084958075f",
+        "stderr_sha256": "c20d03b3dbf955c9e030d443a5227c507da8cf7638faf704883e09ae91244eeb",
+        "stdout_sha256": "1eb1d100b19d6a8458b8d4f14cbb807f4a9f7145c0dc092e3491497ee85f82cf"
+      },
+      "carrier-c": {
+        "argv": [
+          "cargo",
+          "+1.96.0",
+          "test",
+          "--locked",
+          "-p",
+          "xiao-driver",
+          "--test",
+          "20o_b3_carrier",
+          "--",
+          "carrier_replays_xiaoc_and_xar",
+          "--exact",
+          "--nocapture"
+        ],
+        "counts": [
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 1
+          }
+        ],
+        "exit": 0,
+        "record_sha256": "a6c1cc8151897610593dcf6a0a43d89a875dfc649d43fb9f65b0f62625d841f4",
+        "stderr_sha256": "e75cdaa4471bc1ad918a7fa2a7be76310c2d8505b0bc077d5e4b62f931570c5e",
+        "stdout_sha256": "87eefb0d45b4d380532c73654e06de020235629cc067a4df77469a080b27701c"
+      },
+      "carrier-c-native": {
+        "argv": [
+          "cargo",
+          "+1.96.0",
+          "test",
+          "--locked",
+          "-p",
+          "xiao-driver",
+          "--test",
+          "20o_b3_carrier",
+          "--",
+          "carrier_native_matches_vm",
+          "--exact",
+          "--ignored",
+          "--nocapture"
+        ],
+        "counts": [
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 1
+          }
+        ],
+        "exit": 0,
+        "record_sha256": "75989320de8f0f1cb6f6b72facde52aea80a33a86253ce66a0f419f6e822e79b",
+        "stderr_sha256": "5c8407563e228c98e888385656500cdecfcb48ca4ee158e18134340ed510b2e0",
+        "stdout_sha256": "960da3f71b3cd390b2c61fae77dfa49587843980ffc9961d49192a507b6d105c"
+      },
+      "carrier-d": {
+        "argv": [
+          "cargo",
+          "+1.96.0",
+          "test",
+          "--locked",
+          "-p",
+          "xiao-driver",
+          "--test",
+          "20o_b3_carrier",
+          "--",
+          "carrier_capabilities_and_run_control",
+          "--exact",
+          "--nocapture"
+        ],
+        "counts": [
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 1
+          }
+        ],
+        "exit": 0,
+        "record_sha256": "d062e59185687092f3620184bc24fc05108069e933cd0dd32d4d24de6e5ff202",
+        "stderr_sha256": "c20d03b3dbf955c9e030d443a5227c507da8cf7638faf704883e09ae91244eeb",
+        "stdout_sha256": "ad52beacd34dd0a7e9ac21446bb70700f3e974c06f095d63aa6646c430e8ebc6"
+      },
+      "carrier-e": {
+        "argv": [
+          "cargo",
+          "+1.96.0",
+          "test",
+          "--locked",
+          "-p",
+          "xiao-driver",
+          "--test",
+          "20o_b3_carrier",
+          "--",
+          "carrier_concurrency_value_boundaries",
+          "--exact",
+          "--nocapture"
+        ],
+        "counts": [
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 1
+          }
+        ],
+        "exit": 0,
+        "record_sha256": "b57a21e709d1ae65ca6e606eab29e00b06288736c72ea7bbde94a83eea0b323f",
+        "stderr_sha256": "4d9e6f9d1f69568b16bc0f9dcaa47f095f871354e85fb2e8423bd22b28ba2e30",
+        "stdout_sha256": "3e49299c85f73cf60317234679399d3150db0c3350dfc52d0e5be00188dab596"
+      },
+      "fix-a": {
+        "argv": [
+          "cargo",
+          "+1.96.0",
+          "test",
+          "--locked",
+          "-p",
+          "xiao-driver",
+          "--test",
+          "20o_b3_carrier",
+          "--",
+          "official_qualified_member_missing_export_is_source_rejected",
+          "--exact",
+          "--nocapture"
+        ],
+        "counts": [
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 1
+          }
+        ],
+        "exit": 0,
+        "record_sha256": "f228ddd48ded51f88c2237f56f31a881dcd903fe04c1e889bddd2473792beca1",
+        "stderr_sha256": "7e63e7529f6320077955d734b952337e888f48b768b455bc3f1825aee39a5d73",
+        "stdout_sha256": "31582a556e3d6376484589069adea0a0c91bba908be4a7876fa8cebc2cb1c172"
+      },
+      "native_concurrency_llvm_assembly_fixtures": {
+        "argv": [
+          "cargo",
+          "+1.96.0",
+          "test",
+          "--locked",
+          "-p",
+          "xiao-driver",
+          "--test",
+          "22d_llvm_concurrency",
+          "--",
+          "native_concurrency_llvm_assembly_fixtures",
+          "--exact",
+          "--ignored",
+          "--nocapture"
+        ],
+        "counts": [
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 1
+          }
+        ],
+        "exit": 0,
+        "record_sha256": "dc615d9d5617011fea04713347d5fa7c5de922df96791f8765b1cdb3d3afdd82",
+        "stderr_sha256": "75e43849907f83b7cb6ae6cb4db6a93da10b8ae7d62693727186f9eda6ecc84e",
+        "stdout_sha256": "1481896b5d791c4dae1ed141e359989ab6f8d8c2f4a749f0acd5e3596f6e7aa9"
+      },
+      "native_concurrency_shared_c_layout_probe": {
+        "argv": [
+          "cargo",
+          "+1.96.0",
+          "test",
+          "--locked",
+          "-p",
+          "xiao-driver",
+          "--test",
+          "22d_llvm_concurrency",
+          "--",
+          "native_concurrency_shared_c_layout_probe",
+          "--exact",
+          "--ignored",
+          "--nocapture"
+        ],
+        "counts": [
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 1
+          }
+        ],
+        "exit": 0,
+        "record_sha256": "48c736601cbe2f52d1cedffdeb0fe6dc07affde41f75b7ed79863f8e32ddc6b7",
+        "stderr_sha256": "02b51d2d3802350671e0dcc9fd2b6e1497d8099e56c125ed861ef83a1f3dde43",
+        "stdout_sha256": "4d8e27b3050a4ac29d7f8656229f5fd67dd50585d5de753ff3009cf981debd63"
+      },
+      "native_concurrency_vm_native_differential_matches_from_same_ir": {
+        "argv": [
+          "cargo",
+          "+1.96.0",
+          "test",
+          "--locked",
+          "-p",
+          "xiao-driver",
+          "--test",
+          "22d_llvm_concurrency",
+          "--",
+          "native_concurrency_vm_native_differential_matches_from_same_ir",
+          "--exact",
+          "--ignored",
+          "--nocapture"
+        ],
+        "counts": [
+          {
+            "failed": 0,
+            "ignored": 0,
+            "passed": 1
+          }
+        ],
+        "exit": 0,
+        "record_sha256": "7e04acd2aabf3f37af92cfb70260998defda7d36eec467ca6a1d1133650d5521",
+        "stderr_sha256": "62f394f15dddcb4123e1b9857a0cc034cfae1a6d1a4ade36b95c18acedccf6e3",
+        "stdout_sha256": "6d5af2db31c808188d5ac529c9aaae3d47ef23da5a907768772ffa62fa0888c0"
+      }
+    }
+  },
+  "versions": {
+    "abi_major": 1,
+    "abi_minor": 20,
+    "generator": 28,
+    "index_major": 1,
+    "index_minor": 1,
+    "stdlib_interface": 1
+  }
+}

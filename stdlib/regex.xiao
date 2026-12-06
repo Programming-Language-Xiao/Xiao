@@ -1,0 +1,14 @@
+def compile(str pattern) -> regex_program
+    return regex_compile(pattern)
+
+def find(regex_program program, str text) -> [int]
+    return regex_find(program, text)
+
+def is_full_match(regex_program program, str text) -> bool
+    return regex_is_full_match(program, text)
+
+def captures(regex_program program, str text) -> [int]
+    return regex_captures(program, text)
+
+def replace_all(regex_program program, str text, str replacement) -> str
+    return regex_replace_all(program, text, replacement)

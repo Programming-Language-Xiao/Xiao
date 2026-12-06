@@ -1,0 +1,102 @@
+//! 绑定数据调用参数，并将 VM 检查点交给共享的 Runtime 实现。
+
+use super::{BoundArgument, Carrier, Fault, Vm, VmEventSink, attach_fault_span};
+use xiao_intrinsics::{DataOperation, ValueType, VmBinding};
+use xiao_runtime::{RuntimeError, RuntimeValue, data_intrinsics::Failure};
+
+impl<C: Carrier, S: VmEventSink> Vm<'_, C, S> {
+    /// 以必填参数的声明顺序借读值，保留错误和根中断的原始身份。
+    pub(super) fn execute_data(
+        &mut self,
+        binding: VmBinding,
+        arguments: &[BoundArgument],
+        span: xiao_ir::IrSpan,
+    ) -> Result<Option<RuntimeValue>, Fault> {
+        let result = (|| {
+            let mismatch = || {
+                Fault::Error(RuntimeError::type_mismatch(
+                    "值槽操作的必填参数",
+                    "调用形态",
+                ))
+            };
+            let (module, parameters) = match binding {
+                VmBinding::Data(operation) => (operation.module(), operation.parameters()),
+                VmBinding::Crypto(operation) => (operation.module(), operation.parameters()),
+                _ => unreachable!("值槽分派"),
+            };
+            if matches!(binding, VmBinding::Crypto(_)) && self.current_module != module {
+                return Err(mismatch());
+            }
+            let values = bind_slots(parameters, arguments).ok_or_else(mismatch)?;
+            let values = &values[..parameters.len()];
+            match binding {
+                VmBinding::Data(operation) => self.invoke_data(operation, values),
+                VmBinding::Crypto(operation) => {
+                    let request = std::rc::Rc::clone(
+                        self.crypto_request.get_or_insert_with(Default::default),
+                    );
+                    request
+                        .execute(
+                            operation,
+                            values,
+                            self.capabilities,
+                            self.clock.clone(),
+                            || self.host_checkpoint(),
+                        )
+                        .map(Some)
+                        .map_err(|error| match error {
+                            xiao_runtime::crypto_intrinsics::Failure::Runtime(error) => {
+                                Fault::Error(error)
+                            }
+                            xiao_runtime::crypto_intrinsics::Failure::Interrupted(control) => {
+                                control
+                            }
+                        })
+                }
+                _ => unreachable!("值槽分派"),
+            }
+        })();
+        result.map_err(|fault| attach_fault_span(fault, span.start, span.end))
+    }
+
+    /// 将原有数据内核的故障通道还原为 VM 控制。
+    fn invoke_data(
+        &mut self,
+        operation: DataOperation,
+        values: &[&RuntimeValue],
+    ) -> Result<Option<RuntimeValue>, Fault> {
+        xiao_runtime::data_intrinsics::execute(operation, values, || self.host_checkpoint())
+            .map(Some)
+            .map_err(|error| match error {
+                Failure::Runtime(error) => Fault::Error(error),
+                Failure::Fatal(error) => Fault::Fatal(error),
+                Failure::Interrupted(control) => control,
+            })
+    }
+}
+
+/// 把位置和关键字实参重排到声明顺序。
+fn bind_slots<'a>(
+    parameters: &[(&str, ValueType)],
+    arguments: &'a [BoundArgument],
+) -> Option<[&'a RuntimeValue; 4]> {
+    if arguments.len() != parameters.len() {
+        return None;
+    }
+    let mut values = [None; 4];
+    let mut named = false;
+    for (position, argument) in arguments.iter().enumerate() {
+        let slot = match argument.keyword.as_deref() {
+            Some(keyword) => {
+                named = true;
+                parameters.iter().position(|(name, _)| *name == keyword)?
+            }
+            None if !named => position,
+            None => return None,
+        };
+        if values[slot].replace(&argument.value).is_some() {
+            return None;
+        }
+    }
+    Some(values.map(|value| value.unwrap_or(&RuntimeValue::None)))
+}

@@ -168,10 +168,22 @@ impl<'a> Lowerer<'a> {
             Statement::Expression { expression, .. } => IrStatementKind::Expression {
                 value: self.expression(expression),
             },
-            Statement::Assignment { target, value, .. } => IrStatementKind::Assignment {
-                target: self.name(*target),
-                value: self.expression(value),
-            },
+            Statement::Assignment { target, value, .. } => {
+                let value = self.expression(value);
+                let scalar = match self.ty(target.span) {
+                    IrType::Scalar { name } => ScalarType::from_name(&name),
+                    _ => None,
+                };
+                let value = if let Some(target) = scalar {
+                    cast_numeric_expression(value, target)
+                } else {
+                    value
+                };
+                IrStatementKind::Assignment {
+                    target: self.name(*target),
+                    value,
+                }
+            }
             Statement::ExtendedAssignment {
                 target,
                 operator,
@@ -206,6 +218,14 @@ impl<'a> Lowerer<'a> {
                 declared_type: declared_type.as_ref().map(|ty| match ty {
                     DeclaredType::Scalar(scalar) => scalar.as_str().to_owned(),
                     DeclaredType::Resource(resource) => resource.as_str().to_owned(),
+                    DeclaredType::JsonValue => "json_value".to_owned(),
+                    DeclaredType::Decimal => "decimal".to_owned(),
+                    DeclaredType::Fraction => "fraction".to_owned(),
+                    DeclaredType::RandomState => "random_state".to_owned(),
+                    DeclaredType::RegexProgram => "regex_program".to_owned(),
+                    DeclaredType::Secret => "Secret".to_owned(),
+                    DeclaredType::AeadKey => "AeadKey".to_owned(),
+                    DeclaredType::TlsSession => "TlsSession".to_owned(),
                     DeclaredType::Set(_) => "set".to_owned(),
                     DeclaredType::Thread(_) => "thread".to_owned(),
                     DeclaredType::Task(_) => "task".to_owned(),
@@ -215,7 +235,10 @@ impl<'a> Lowerer<'a> {
                     DeclaredType::SharedMut(_) => "shared_mut".to_owned(),
                     DeclaredType::LockGuard(_) => "lock_guard".to_owned(),
                 }),
-                value: self.expression(value),
+                value: match declared_type {
+                    Some(declared) => self.declaration_expression(value, declared),
+                    None => self.expression(value),
+                },
             },
             Statement::Import { import, .. } => IrStatementKind::Import {
                 description: self.source.slice(statement.span()).to_owned(),
@@ -505,14 +528,32 @@ impl<'a> Lowerer<'a> {
                 left,
                 right,
                 ..
-            } => IrExpressionKind::Binary {
-                operator: binary_name(*operator).to_owned(),
-                left: Box::new(self.expression(left)),
-                right: Box::new(self.expression(right)),
-            },
+            } => {
+                let left = self.expression(left);
+                let right = self.expression(right);
+                let (left, right) = promote_binary_expressions(*operator, left, right);
+                IrExpressionKind::Binary {
+                    operator: binary_name(*operator).to_owned(),
+                    left: Box::new(left),
+                    right: Box::new(right),
+                }
+            }
             Expression::Call {
                 callee, arguments, ..
             } => {
+                if self
+                    .type_result
+                    .length_calls
+                    .contains(&(expression.span().start(), expression.span().end()))
+                {
+                    return IrExpression {
+                        kind: IrExpressionKind::Length {
+                            value: Box::new(self.expression(&arguments[0].value)),
+                        },
+                        ty,
+                        span,
+                    };
+                }
                 let lowered_arguments = arguments
                     .iter()
                     .map(|argument| self.call_argument(argument))
@@ -590,7 +631,11 @@ impl<'a> Lowerer<'a> {
         if matches!(declared_type, DeclaredType::Scalar(ScalarType::Lfloat)) {
             retarget_lfloat_expression(&mut lowered);
         }
-        lowered
+        if let DeclaredType::Scalar(target) = declared_type {
+            cast_numeric_expression(lowered, *target)
+        } else {
+            lowered
+        }
     }
 
     /// 降低字典条目。
@@ -753,6 +798,14 @@ pub fn lower_type(ty: &Type) -> IrType {
         Type::None => IrType::None,
         Type::Variable(id) => IrType::Variable { id: id.get() },
         Type::Dynamic => IrType::Dynamic,
+        Type::JsonValue => IrType::JsonValue,
+        Type::Decimal => IrType::Decimal,
+        Type::Fraction => IrType::Fraction,
+        Type::RandomState => IrType::RandomState,
+        Type::RegexProgram => IrType::RegexProgram,
+        Type::Secret => IrType::Secret,
+        Type::AeadKey => IrType::AeadKey,
+        Type::TlsSession => IrType::TlsSession,
         Type::Function {
             parameters,
             return_type,
@@ -934,6 +987,14 @@ fn lower_declared_type(declared: &DeclaredType) -> IrType {
         DeclaredType::Scalar(scalar) => IrType::Scalar {
             name: scalar.as_str().to_owned(),
         },
+        DeclaredType::JsonValue => IrType::JsonValue,
+        DeclaredType::Decimal => IrType::Decimal,
+        DeclaredType::Fraction => IrType::Fraction,
+        DeclaredType::RandomState => IrType::RandomState,
+        DeclaredType::RegexProgram => IrType::RegexProgram,
+        DeclaredType::Secret => IrType::Secret,
+        DeclaredType::AeadKey => IrType::AeadKey,
+        DeclaredType::TlsSession => IrType::TlsSession,
         DeclaredType::Resource(resource) => IrType::Resource {
             kind: resource.as_str().to_owned(),
         },
@@ -976,6 +1037,63 @@ fn lower_declared_type(declared: &DeclaredType) -> IrType {
     }
 }
 
+/// 声明、const及普通写回都以已有Cast表达实际转换，不能只改变槽类别。
+fn cast_numeric_expression(expression: IrExpression, target: ScalarType) -> IrExpression {
+    let IrType::Scalar { name } = &expression.ty else {
+        return expression;
+    };
+    let Some(source) = ScalarType::from_name(name) else {
+        return expression;
+    };
+    if source == target || !xiao_types::is_numeric(source) || !xiao_types::is_numeric(target) {
+        return expression;
+    }
+    IrExpression {
+        span: expression.span,
+        ty: IrType::Scalar {
+            name: target.as_str().to_owned(),
+        },
+        kind: IrExpressionKind::Cast {
+            expression: Box::new(expression),
+            target: target.as_str().to_owned(),
+        },
+    }
+}
+
+/// 在IR中显式表达共享数值提升，两后端消费相同Cast节点，不各自猜宽度。
+fn promote_binary_expressions(
+    operator: BinaryOperator,
+    left: IrExpression,
+    right: IrExpression,
+) -> (IrExpression, IrExpression) {
+    let scalar = |ty: &IrType| match ty {
+        IrType::Scalar { name } => ScalarType::from_name(name),
+        _ => None,
+    };
+    let (Some(a), Some(b)) = (scalar(&left.ty), scalar(&right.ty)) else {
+        return (left, right);
+    };
+    let Ok(Some(target)) = xiao_types::binary_operand_scalar(operator, a, b) else {
+        return (left, right);
+    };
+    let cast = |expression: IrExpression, source: ScalarType| {
+        if source == target {
+            return expression;
+        }
+        IrExpression {
+            span: expression.span,
+            ty: IrType::Scalar {
+                name: target.as_str().to_owned(),
+            },
+            kind: IrExpressionKind::Cast {
+                expression: Box::new(expression),
+                target: target.as_str().to_owned(),
+            },
+        }
+    };
+    (cast(left, a), cast(right, b))
+}
+
 /// 将声明初值中直接参与取负的浮点节点标为 `lfloat`，使 lowering 保留原始文本。
 fn retarget_lfloat_expression(expression: &mut IrExpression) {
     match &mut expression.kind {
@@ -1011,6 +1129,14 @@ fn lower_function_annotation(annotation: &FunctionTypeAnnotation) -> IrType {
             name: scalar.as_str().to_owned(),
         },
         FunctionTypeAnnotation::None => IrType::None,
+        FunctionTypeAnnotation::JsonValue => IrType::JsonValue,
+        FunctionTypeAnnotation::Decimal => IrType::Decimal,
+        FunctionTypeAnnotation::Fraction => IrType::Fraction,
+        FunctionTypeAnnotation::RandomState => IrType::RandomState,
+        FunctionTypeAnnotation::RegexProgram => IrType::RegexProgram,
+        FunctionTypeAnnotation::Secret => IrType::Secret,
+        FunctionTypeAnnotation::AeadKey => IrType::AeadKey,
+        FunctionTypeAnnotation::TlsSession => IrType::TlsSession,
         FunctionTypeAnnotation::Resource(resource) => IrType::Resource {
             kind: resource.as_str().to_owned(),
         },
@@ -1126,6 +1252,7 @@ fn lower_modules(project: &ProjectModuleResult, source: &SourceFile) -> Vec<IrMo
                     diagnostics: Vec::new(),
                     runtime_checks: Vec::new(),
                     intrinsic_calls: BTreeMap::new(),
+                    length_calls: Default::default(),
                     environment: xiao_types::TypeEnvironment::new(),
                     materialization_plans: Vec::new(),
                     selection_plans: Vec::new(),
@@ -1141,10 +1268,12 @@ fn lower_modules(project: &ProjectModuleResult, source: &SourceFile) -> Vec<IrMo
                 // own source so scalar/`chr` intrinsic IDs survive lowering;
                 // ordinary project modules retain the historical summary-only
                 // lowering boundary.
-                let checked_types = name
-                    .to_string()
-                    .starts_with("stdlib.")
-                    .then(|| xiao_types::check(module_source, program));
+                let identity = name.to_string();
+                let checked_types = identity.starts_with("stdlib.").then(|| {
+                    xiao_types::TypeChecker::new(module_source)
+                        .with_official_module(&identity)
+                        .check_program(program)
+                });
                 let mut lowerer = Lowerer {
                     source: module_source,
                     type_result: checked_types.as_ref().unwrap_or(&empty_types),
@@ -1623,24 +1752,16 @@ mod tests {
     fn runtime_check_kind_bridge_is_exhaustive() {
         let all = RuntimeCheckKind::all();
 
-        let names = all
-            .into_iter()
-            .map(runtime_check_kind_name)
-            .collect::<Vec<_>>();
-        assert_eq!(names.len(), RuntimeCheckKind::all().len());
-        assert_eq!(
-            names
-                .iter()
-                .collect::<std::collections::BTreeSet<_>>()
-                .len(),
-            17
-        );
-        for name in names {
-            assert!(
-                RuntimeCheckKind::from_name(name).is_some(),
-                "RuntimeCheckKind {name} 未列入共享名称表"
-            );
+        let mut names = std::collections::BTreeSet::new();
+        for kind in all {
+            let name = runtime_check_kind_name(kind);
+            assert!(names.insert(name), "重复的 RuntimeCheckKind 名称 {name}");
+            assert_eq!(RuntimeCheckKind::from_name(name), Some(kind));
         }
+        assert_eq!(
+            runtime_check_kind_name(RuntimeCheckKind::ArrayType),
+            "array_type"
+        );
         assert_eq!(
             runtime_check_kind_name(RuntimeCheckKind::StringBoolean),
             "string_boolean"

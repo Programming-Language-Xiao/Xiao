@@ -1,0 +1,60 @@
+{
+  "status": "passed",
+  "address": "127.0.0.1:57757",
+  "openssl": {
+    "path": "D:\\project\\Xiao\\Xiao\\target\\b7-7a\\openssl-build\\openssl-4.0.4\\apps\\openssl.exe",
+    "sha256": "9e542fe373fbf5a9f6969042c1a119ec5fa582bf585cfcec346fecc05b33114a",
+    "bytes": 8878095
+  },
+  "client_test_binary": {
+    "path": "D:\\project\\Xiao\\Xiao\\target\\b7-7a\\tls-build\\build\\release\\deps\\xiao_runtime-e7a687c32371e1f2.exe",
+    "sha256": "897e4764f288fb785fb03290673525c1ef1f0c117647d3af1e2e1976a296f78e",
+    "bytes": 15054336
+  },
+  "argv": {
+    "client": [
+      "D:\\project\\Xiao\\Xiao\\target\\b7-7a\\tls-build\\build\\release\\deps\\xiao_runtime-e7a687c32371e1f2.exe",
+      "tls::tests::b7_7a_openssl_interop",
+      "--exact",
+      "--nocapture"
+    ],
+    "server": [
+      "D:\\project\\Xiao\\Xiao\\target\\b7-7a\\openssl-build\\openssl-4.0.4\\apps\\openssl.exe",
+      "s_server",
+      "-accept",
+      "127.0.0.1:57757",
+      "-tls1_3",
+      "-alpn",
+      "xiao-test/1.0",
+      "-cert",
+      "D:\\project\\Xiao\\Xiao\\docs\\DevDocs\\assets\\20o-b7\\entry-20261204-b7-5\\fixtures\\server.der",
+      "-certform",
+      "DER",
+      "-key",
+      "D:\\project\\Xiao\\Xiao\\docs\\DevDocs\\assets\\20o-b7\\entry-20261204-b7-5\\fixtures\\server-key.pk8",
+      "-keyform",
+      "DER",
+      "-no_ticket",
+      "-num_tickets",
+      "0",
+      "-rev",
+      "-brief",
+      "-naccept",
+      "1"
+    ]
+  },
+  "exit": {
+    "client": 0,
+    "server": 0
+  },
+  "test_root": {
+    "path": "D:\\project\\Xiao\\Xiao\\docs\\DevDocs\\assets\\20o-b7\\entry-20261204-b7-5\\fixtures\\root.der",
+    "sha256": "64006ad810aff3ca12c6018cff2c35e3622391b4c7095efc4282d76c8efe0fcc",
+    "bytes": 427
+  },
+  "test_leaf": {
+    "path": "D:\\project\\Xiao\\Xiao\\docs\\DevDocs\\assets\\20o-b7\\entry-20261204-b7-5\\fixtures\\server.der",
+    "sha256": "ad8e6ce5e899bac74c245dc01708dbfffebb5445d3e20c9f88293d54bba680d5",
+    "bytes": 452
+  }
+}

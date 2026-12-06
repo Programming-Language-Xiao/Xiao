@@ -1,0 +1,7 @@
+{"event":"baseline","memory":{"current_bytes":9621504,"current_raw":9621504,"method":"working-set/peak-working-set","peak_bytes":9621504,"peak_raw":9621504,"unit":"bytes"},"pid":5200}
+
+thread 'main' (16316) panicked at crates\xiao-driver\src\bin\b3_log_performance.rs:277:13:
+assertion `left == right` failed: VM 采样事件丢失
+  left: 4111
+ right: 0
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

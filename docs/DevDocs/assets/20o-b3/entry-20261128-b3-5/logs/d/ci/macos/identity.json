@@ -1,0 +1,48 @@
+{
+  "target": "aarch64-apple-darwin",
+  "host": "macOS-15.8.2-arm64-arm-64bit-Mach-O",
+  "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: aarch64-apple-darwin\nrelease: 1.96.0\nLLVM version: 22.1.2",
+  "cargo": "cargo 1.96.0 (30a34c682 2026-05-25)",
+  "tools": {
+    "XIAO_CLANG": {
+      "path": "/opt/homebrew/opt/llvm/bin/clang",
+      "bytes": 137992,
+      "sha256": "47909cb1d9a690a7c31851f250ba8e77fbafa1dfe558455b4669bca951d80b35"
+    },
+    "XIAO_LLVM_AS": {
+      "path": "/opt/homebrew/opt/llvm/bin/llvm-as",
+      "bytes": 44680,
+      "sha256": "df90fe7b03c10b5d2721b85346aa82231ff8554ca55f0930314c5d5f1cf90db5"
+    },
+    "XIAO_LLC": {
+      "path": "/opt/homebrew/opt/llvm/bin/llc",
+      "bytes": 208032,
+      "sha256": "9274ca6bebd47ef80d7997aeba8936040ee130e2aacd1637cc4f9cf74a4f44f6"
+    }
+  },
+  "runtime": {
+    "release": {
+      "path": "/Users/runner/work/Xiao/Xiao/core/rust/target/release/libxiao_runtime.a",
+      "bytes": 25937696,
+      "sha256": "395911a64f8011465b24d1f3d25590ee16f31479d4d2e4f9126ca4dd12e06c5b",
+      "features": []
+    },
+    "fixed": {
+      "path": "/Users/runner/work/Xiao/Xiao/core/rust/target/fixed/release/libxiao_runtime.a",
+      "bytes": 25934880,
+      "sha256": "d50234581a4bbae437e710f3a3888ac355e3b136ab908e789c59b765533af02b",
+      "features": [
+        "test-failpoints"
+      ]
+    }
+  },
+  "ci": {
+    "GITHUB_SHA": "ee5456b588aa76ecf1962e699de3fb61c6be6e36",
+    "GITHUB_WORKFLOW_SHA": "ee5456b588aa76ecf1962e699de3fb61c6be6e36",
+    "GITHUB_RUN_ID": "46223012853",
+    "GITHUB_RUN_ATTEMPT": "1",
+    "GITHUB_JOB": "native-regression",
+    "RUNNER_OS": "macOS",
+    "RUNNER_ARCH": "ARM64"
+  }
+}

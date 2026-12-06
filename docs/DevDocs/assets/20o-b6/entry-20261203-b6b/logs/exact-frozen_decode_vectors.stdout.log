@@ -1,0 +1,32 @@
+
+running 1 test
+gzip-rfc1952-binary gzip ok:5869616f00ff
+gzip-all-options gzip ok:5869616f00ff
+gzip-header-crc gzip COMPRESSION_CHECKSUM_MISMATCH
+gzip-extra-short gzip COMPRESSION_TRUNCATED
+gzip-name-short gzip COMPRESSION_TRUNCATED
+gzip-reserved-flag gzip COMPRESSION_INVALID_DATA
+gzip-method gzip COMPRESSION_INVALID_DATA
+gzip-short-header gzip COMPRESSION_TRUNCATED
+gzip-short-deflate gzip COMPRESSION_TRUNCATED
+gzip-invalid-block gzip COMPRESSION_INVALID_DATA
+gzip-short-trailer gzip COMPRESSION_TRUNCATED
+gzip-bad-crc gzip COMPRESSION_CHECKSUM_MISMATCH
+gzip-bad-isize gzip COMPRESSION_CHECKSUM_MISMATCH
+gzip-second-member gzip COMPRESSION_TRAILING_DATA
+gzip-zero-tail gzip COMPRESSION_TRAILING_DATA
+zlib-rfc1950-binary zlib ok:5869616f00ff
+zlib-small-window zlib COMPRESSION_UNSUPPORTED_WINDOW
+zlib-fdict zlib COMPRESSION_DICTIONARY_REQUIRED
+zlib-fdict-short zlib COMPRESSION_TRUNCATED
+zlib-bad-fcheck zlib COMPRESSION_INVALID_DATA
+zlib-short-header zlib COMPRESSION_TRUNCATED
+zlib-invalid-block zlib COMPRESSION_INVALID_DATA
+zlib-short-trailer zlib COMPRESSION_TRUNCATED
+zlib-bad-adler zlib COMPRESSION_CHECKSUM_MISMATCH
+zlib-tail zlib COMPRESSION_TRAILING_DATA
+zlib-raw-deflate zlib COMPRESSION_INVALID_DATA
+test compression::tests::frozen_decode_vectors ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 400 filtered out; finished in 0.00s
+

@@ -1,0 +1,37 @@
+{
+  "argv": [
+    "cargo",
+    "test",
+    "--locked",
+    "--release",
+    "--target",
+    "x86_64-pc-windows-msvc",
+    "-p",
+    "xiao-driver",
+    "--test",
+    "20o_b3_log_tutorial",
+    "log_tutorial_matches_vm_golden",
+    "--",
+    "--exact",
+    "--nocapture"
+  ],
+  "cwd": "D:\\project\\Xiao\\Xiao\\core\\rust",
+  "exit": 0,
+  "exact_pass": true,
+  "environment": {
+    "XIAO_TARGET_TRIPLE": "x86_64-pc-windows-msvc",
+    "XIAO_B3_LOG_TEST_ROOT": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5d\\windows\\attempt-2\\log_tutorial_matches_vm_golden",
+    "CC_PRINT_OPTIONS": "1",
+    "CC_PRINT_OPTIONS_FILE": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5d\\windows\\attempt-2\\log_tutorial_matches_vm_golden\\clang.log"
+  },
+  "stdout": {
+    "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5d\\windows\\attempt-2\\log_tutorial_matches_vm_golden\\stdout.log",
+    "bytes": 462,
+    "sha256": "7a94171b1f417207cbde66834aac65779de262425d57a5a31d9e48a7bdf53655"
+  },
+  "stderr": {
+    "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5d\\windows\\attempt-2\\log_tutorial_matches_vm_golden\\stderr.log",
+    "bytes": 332,
+    "sha256": "4f463c99db4e26221321dede449dfd71badc4980bb6c69cc9a52204ba983a8a0"
+  }
+}

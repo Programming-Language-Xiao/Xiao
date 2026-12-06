@@ -1,0 +1,78 @@
+    Checking xiao-runtime-abi v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-runtime-abi)
+    Checking xiao-intrinsics v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-intrinsics)
+    Checking xiao-i18n v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-i18n)
+    Checking xiao-diagnostics v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-diagnostics)
+    Checking xiao-syntax v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-syntax)
+    Checking xiao-types v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-types)
+    Checking xiao-lifetime v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-lifetime)
+    Checking xiao-runtime v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-runtime)
+error[E0277]: `?` couldn't convert the error to `operation_control::Failure<C>`
+  --> crates\xiao-runtime\src\numeric_values\decimal.rs:55:27
+   |
+55 |         check_scale(scale)?;
+   |         ------------------^ the trait `std::convert::From<operation_control::Failure<XiaoError>>` is not implemented for `operation_control::Failure<C>`
+   |         |
+   |         this can't be annotated with `?` because it has type `Result<_, operation_control::Failure<XiaoError>>`
+   |
+note: `operation_control::Failure<C>` needs to implement `From<operation_control::Failure<XiaoError>>`
+  --> crates\xiao-runtime\src\operation_control.rs:12:1
+   |
+12 | pub enum Failure<C> {
+   | ^^^^^^^^^^^^^^^^^^^
+   = note: the question mark operation (`?`) implicitly performs a conversion on the error value using the `From` trait
+help: consider introducing a `where` clause, but there might be an alternative better way to express this requirement
+   |
+36 |     ) -> Result<DecimalValue, C> where operation_control::Failure<C>: std::convert::From<operation_control::Failure<XiaoError>> {
+   |                                  ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+error[E0308]: mismatched types
+   --> crates\xiao-runtime\src\numeric_values\text.rs:193:20
+    |
+193 |         return Err(RuntimeError::numeric_limit("规范 decimal scale 超过 4096"));
+    |                --- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `Failure<XiaoError>`, found `XiaoError`
+    |                |
+    |                arguments to this enum variant are incorrect
+    |
+    = note: expected enum `operation_control::Failure<XiaoError>`
+             found struct `XiaoError`
+help: the type constructed contains `XiaoError` due to the type of the argument passed
+   --> crates\xiao-runtime\src\numeric_values\text.rs:193:16
+    |
+193 |         return Err(RuntimeError::numeric_limit("规范 decimal scale 超过 4096"));
+    |                ^^^^-----------------------------------------------------------^
+    |                    |
+    |                    this argument influences the type of `Err`
+note: tuple variant defined here
+   --> /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library\core\src\result.rs:566:4
+help: try wrapping the expression in a variant of `operation_control::Failure`
+    |
+193 |         return Err(operation_control::Failure::Runtime(RuntimeError::numeric_limit("规范 decimal scale 超过 4096")));
+    |                    ++++++++++++++++++++++++++++++++++++                                                           +
+193 |         return Err(operation_control::Failure::Interrupted(RuntimeError::numeric_limit("规范 decimal scale 超过 4096")));
+    |                    ++++++++++++++++++++++++++++++++++++++++                                                           +
+
+error[E0277]: `?` couldn't convert the error to `operation_control::Failure<C>`
+   --> crates\xiao-runtime\src\numeric_values\text.rs:253:23
+    |
+203 | ) -> Result<(Coefficient<'a>, i32), C> {
+    |      --------------------------------- expected `operation_control::Failure<C>` because of this
+...
+253 |     check_scale(scale)?;
+    |     ------------------^ the trait `std::convert::From<operation_control::Failure<XiaoError>>` is not implemented for `operation_control::Failure<C>`
+    |     |
+    |     this can't be annotated with `?` because it has type `Result<_, operation_control::Failure<XiaoError>>`
+    |
+note: `operation_control::Failure<C>` needs to implement `From<operation_control::Failure<XiaoError>>`
+   --> crates\xiao-runtime\src\operation_control.rs:12:1
+    |
+ 12 | pub enum Failure<C> {
+    | ^^^^^^^^^^^^^^^^^^^
+    = note: the question mark operation (`?`) implicitly performs a conversion on the error value using the `From` trait
+help: consider introducing a `where` clause, but there might be an alternative better way to express this requirement
+    |
+203 | ) -> Result<(Coefficient<'a>, i32), C> where operation_control::Failure<C>: std::convert::From<operation_control::Failure<XiaoError>> {
+    |                                        ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Some errors have detailed explanations: E0277, E0308.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `xiao-runtime` (lib) due to 3 previous errors

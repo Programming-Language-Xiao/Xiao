@@ -312,7 +312,10 @@ impl<'source> TypeChecker<'source> {
             );
             return;
         }
-        if value_type.is_container() || matches!(value_type, Type::None) {
+        if value_type.is_container()
+            || matches!(value_type, Type::None)
+            || value_type.is_data_value()
+        {
             self.selector_error(
                 SELECTOR_ASSIGNMENT_CODE,
                 "x03.type.selector_assignment_scalar_required",
@@ -1317,7 +1320,15 @@ impl<'source> TypeChecker<'source> {
                 | Type::Shared(_)
                 | Type::SharedMut(_)
                 | Type::LockGuard(_)
-                | Type::OrdinaryHandle => {
+                | Type::OrdinaryHandle
+                | Type::JsonValue
+                | Type::Decimal
+                | Type::Fraction
+                | Type::RandomState
+                | Type::RegexProgram
+                | Type::Secret
+                | Type::AeadKey
+                | Type::TlsSession => {
                     self.path_kind_error(part, segment, diagnostic_span);
                     return None;
                 }
@@ -1746,7 +1757,15 @@ fn canonical_order_key(source: &Type, path: &SelectionPath) -> Option<Vec<usize>
             | Type::Shared(_)
             | Type::SharedMut(_)
             | Type::LockGuard(_)
-            | Type::OrdinaryHandle => return None,
+            | Type::OrdinaryHandle
+            | Type::JsonValue
+            | Type::Decimal
+            | Type::Fraction
+            | Type::RandomState
+            | Type::RegexProgram
+            | Type::Secret
+            | Type::AeadKey
+            | Type::TlsSession => return None,
         }
     }
     Some(order)

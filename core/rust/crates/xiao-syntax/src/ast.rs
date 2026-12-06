@@ -485,6 +485,22 @@ pub enum DeclaredType {
     Set(SetTypeAnnotation),
     /// `file`、`directory` 或 `resource` 资源声明。
     Resource(ResourceKind),
+    /// 同线程的共享 JSON/TOML 值。
+    JsonValue,
+    /// 同一 Runtime 线程持有的规范十进制值。
+    Decimal,
+    /// 同一 Runtime 线程持有的最简分数值。
+    Fraction,
+    /// 同一 Runtime 线程持有的显式随机状态。
+    RandomState,
+    /// 同一 Runtime 线程持有的不可变正则程序。
+    RegexProgram,
+    /// 请求所属的系统随机秘密句柄。
+    Secret,
+    /// 请求所属的 AEAD 密钥句柄。
+    AeadKey,
+    /// 请求所属的 TLS 会话句柄。
+    TlsSession,
     /// 并发线程句柄 `thread<T>`。
     Thread(Box<FunctionTypeAnnotation>),
     /// 并发任务句柄 `task<T>`。
@@ -508,7 +524,15 @@ impl DeclaredType {
         match self {
             Self::Scalar(scalar) => Some(*scalar),
             Self::Set(_) => None,
-            Self::Resource(_) => None,
+            Self::Resource(_)
+            | Self::JsonValue
+            | Self::Decimal
+            | Self::Fraction
+            | Self::RandomState
+            | Self::RegexProgram
+            | Self::Secret
+            | Self::AeadKey
+            | Self::TlsSession => None,
             Self::Thread(_)
             | Self::Task(_)
             | Self::Runtime
@@ -525,7 +549,15 @@ impl DeclaredType {
         match self {
             Self::Scalar(_) => None,
             Self::Set(annotation) => Some(annotation),
-            Self::Resource(_) => None,
+            Self::Resource(_)
+            | Self::JsonValue
+            | Self::Decimal
+            | Self::Fraction
+            | Self::RandomState
+            | Self::RegexProgram
+            | Self::Secret
+            | Self::AeadKey
+            | Self::TlsSession => None,
             Self::Thread(_)
             | Self::Task(_)
             | Self::Runtime
@@ -585,6 +617,22 @@ pub enum FunctionTypeAnnotation {
     None,
     /// 一个资源类型。
     Resource(ResourceKind),
+    /// JSON/TOML 的专用类型注解。
+    JsonValue,
+    /// 同一 Runtime 线程持有的规范十进制值。
+    Decimal,
+    /// 同一 Runtime 线程持有的最简分数值。
+    Fraction,
+    /// 同一 Runtime 线程持有的显式随机状态。
+    RandomState,
+    /// 同一 Runtime 线程持有的不可变正则程序。
+    RegexProgram,
+    /// 请求所属的系统随机秘密句柄。
+    Secret,
+    /// 请求所属的 AEAD 密钥句柄。
+    AeadKey,
+    /// 请求所属的 TLS 会话句柄。
+    TlsSession,
     /// `set<T>` 或 `set<T | U>` 集合类型。
     Set(SetTypeAnnotation),
     /// 一层数组类型注解 `[T]`。
@@ -610,6 +658,21 @@ pub enum FunctionTypeAnnotation {
 }
 
 impl FunctionTypeAnnotation {
+    /// 将变量的线程局部类型转换为对应的函数签名类型。
+    pub(crate) fn from_opaque_declaration(ty: DeclaredType) -> Self {
+        match ty {
+            DeclaredType::JsonValue => Self::JsonValue,
+            DeclaredType::Decimal => Self::Decimal,
+            DeclaredType::Fraction => Self::Fraction,
+            DeclaredType::RandomState => Self::RandomState,
+            DeclaredType::RegexProgram => Self::RegexProgram,
+            DeclaredType::Secret => Self::Secret,
+            DeclaredType::AeadKey => Self::AeadKey,
+            DeclaredType::TlsSession => Self::TlsSession,
+            _ => unreachable!("只接受线程局部值的类型"),
+        }
+    }
+
     /// 返回注解的稳定 Xiao 拼写。
     #[must_use]
     pub fn as_string(&self) -> String {
@@ -617,6 +680,14 @@ impl FunctionTypeAnnotation {
             Self::Scalar(scalar) => scalar.as_str().to_owned(),
             Self::None => "none".to_owned(),
             Self::Resource(resource) => resource.as_str().to_owned(),
+            Self::JsonValue => "json_value".to_owned(),
+            Self::Decimal => "decimal".to_owned(),
+            Self::Fraction => "fraction".to_owned(),
+            Self::RandomState => "random_state".to_owned(),
+            Self::RegexProgram => "regex_program".to_owned(),
+            Self::Secret => "Secret".to_owned(),
+            Self::AeadKey => "AeadKey".to_owned(),
+            Self::TlsSession => "TlsSession".to_owned(),
             Self::Set(annotation) => {
                 let members = annotation
                     .members
@@ -1120,6 +1191,14 @@ impl Statement {
                 Some(
                     DeclaredType::Set(_)
                     | DeclaredType::Resource(_)
+                    | DeclaredType::JsonValue
+                    | DeclaredType::Decimal
+                    | DeclaredType::Fraction
+                    | DeclaredType::RandomState
+                    | DeclaredType::RegexProgram
+                    | DeclaredType::Secret
+                    | DeclaredType::AeadKey
+                    | DeclaredType::TlsSession
                     | DeclaredType::Thread(_)
                     | DeclaredType::Task(_)
                     | DeclaredType::Runtime

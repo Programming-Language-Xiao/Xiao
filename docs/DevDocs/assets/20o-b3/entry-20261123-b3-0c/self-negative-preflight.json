@@ -1,0 +1,157 @@
+{
+  "cases": [
+    {
+      "after": "61e2cbc0d382d5f3b27f40f0bbb39af58956883591dbecde53487afb95edeb61",
+      "argv": [
+        "D:\\msys64\\ucrt64\\bin\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "D:\\project\\Xiao\\.b3-0c\\20261123-02\\docs\\docs\\DevDocs\\assets\\20o-b3\\entry-20261123-b3-0c\\audit_closeout.py",
+        "--evidence-root",
+        "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-b3-0c-negative-idhwzbl0\\unchanged",
+        "--document-commit",
+        "20fc409712fbc9ba905d05a460c3883f6de0e2ec"
+      ],
+      "before": "61e2cbc0d382d5f3b27f40f0bbb39af58956883591dbecde53487afb95edeb61",
+      "case": "unchanged",
+      "exit": 0,
+      "read_only": true,
+      "stderr": ""
+    },
+    {
+      "after": "989fd83e5629f5c177800c767efeaf510ba6fe4dff16b6df3328aa7ece2e3a26",
+      "argv": [
+        "D:\\msys64\\ucrt64\\bin\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "D:\\project\\Xiao\\.b3-0c\\20261123-02\\docs\\docs\\DevDocs\\assets\\20o-b3\\entry-20261123-b3-0c\\audit_closeout.py",
+        "--evidence-root",
+        "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-b3-0c-negative-idhwzbl0\\manifest-tampered",
+        "--document-commit",
+        "20fc409712fbc9ba905d05a460c3883f6de0e2ec"
+      ],
+      "before": "989fd83e5629f5c177800c767efeaf510ba6fe4dff16b6df3328aa7ece2e3a26",
+      "case": "manifest-tampered",
+      "exit": 1,
+      "read_only": true,
+      "stderr": "B3-0C 拒绝：清单字节或文件身份不符\n"
+    },
+    {
+      "after": "3f3c93a6eff9911101db723ea44d723bd9f470569761f7a00fc83bbf31f1a091",
+      "argv": [
+        "D:\\msys64\\ucrt64\\bin\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "D:\\project\\Xiao\\.b3-0c\\20261123-02\\docs\\docs\\DevDocs\\assets\\20o-b3\\entry-20261123-b3-0c\\audit_closeout.py",
+        "--evidence-root",
+        "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-b3-0c-negative-idhwzbl0\\missing-attributes",
+        "--document-commit",
+        "20fc409712fbc9ba905d05a460c3883f6de0e2ec"
+      ],
+      "before": "3f3c93a6eff9911101db723ea44d723bd9f470569761f7a00fc83bbf31f1a091",
+      "case": "missing-attributes",
+      "exit": 1,
+      "read_only": true,
+      "stderr": "B3-0C 拒绝：封存缺少文件：.gitattributes\n"
+    },
+    {
+      "after": "5d05cbb96f8cc7bc5ab31129d07fc57559a1ea1479329de7cadceda483081f11",
+      "argv": [
+        "D:\\msys64\\ucrt64\\bin\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "D:\\project\\Xiao\\.b3-0c\\20261123-02\\docs\\docs\\DevDocs\\assets\\20o-b3\\entry-20261123-b3-0c\\audit_closeout.py",
+        "--evidence-root",
+        "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-b3-0c-negative-idhwzbl0\\forged-status",
+        "--document-commit",
+        "20fc409712fbc9ba905d05a460c3883f6de0e2ec"
+      ],
+      "before": "5d05cbb96f8cc7bc5ab31129d07fc57559a1ea1479329de7cadceda483081f11",
+      "case": "forged-status",
+      "exit": 1,
+      "read_only": true,
+      "stderr": "B3-0C 拒绝：收口状态与实际证据不符\n"
+    },
+    {
+      "after": "9b56d3e68d970c2e6fa43022f23e80e9373e9945b1d54b72fb3ebc9d4a1818da",
+      "argv": [
+        "D:\\msys64\\ucrt64\\bin\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "D:\\project\\Xiao\\.b3-0c\\20261123-02\\docs\\docs\\DevDocs\\assets\\20o-b3\\entry-20261123-b3-0c\\audit_closeout.py",
+        "--evidence-root",
+        "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-b3-0c-negative-idhwzbl0\\missing-fs-deferral",
+        "--document-commit",
+        "20fc409712fbc9ba905d05a460c3883f6de0e2ec"
+      ],
+      "before": "9b56d3e68d970c2e6fa43022f23e80e9373e9945b1d54b72fb3ebc9d4a1818da",
+      "case": "missing-fs-deferral",
+      "exit": 1,
+      "read_only": true,
+      "stderr": "B3-0C 拒绝：收口状态与实际证据不符\n"
+    },
+    {
+      "after": "609978abd88808db19915381f8fed415339e0adc099e1e9c067eed33b1311d66",
+      "argv": [
+        "D:\\msys64\\ucrt64\\bin\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "D:\\project\\Xiao\\.b3-0c\\20261123-02\\docs\\docs\\DevDocs\\assets\\20o-b3\\entry-20261123-b3-0c\\audit_closeout.py",
+        "--evidence-root",
+        "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-b3-0c-negative-idhwzbl0\\forged-observation",
+        "--document-commit",
+        "20fc409712fbc9ba905d05a460c3883f6de0e2ec"
+      ],
+      "before": "609978abd88808db19915381f8fed415339e0adc099e1e9c067eed33b1311d66",
+      "case": "forged-observation",
+      "exit": 1,
+      "read_only": true,
+      "stderr": "B3-0C 拒绝：入口观察偏离固定原件\n"
+    },
+    {
+      "after": "d0b275d70e93d10c61c91afbe46d50ef1f4c1c178b375692ff8cd34800029e93",
+      "argv": [
+        "D:\\msys64\\ucrt64\\bin\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "D:\\project\\Xiao\\.b3-0c\\20261123-02\\docs\\docs\\DevDocs\\assets\\20o-b3\\entry-20261123-b3-0c\\audit_closeout.py",
+        "--evidence-root",
+        "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-b3-0c-negative-idhwzbl0\\direction-as-freeze",
+        "--document-commit",
+        "20fc409712fbc9ba905d05a460c3883f6de0e2ec"
+      ],
+      "before": "d0b275d70e93d10c61c91afbe46d50ef1f4c1c178b375692ff8cd34800029e93",
+      "case": "direction-as-freeze",
+      "exit": 1,
+      "read_only": true,
+      "stderr": "B3-0C 拒绝：裁定台账偏离固定实际答复\n"
+    },
+    {
+      "after": "369e2efe6f2798b20e73503129494500f2ab8288e85e576e371ccfef7bfbf87c",
+      "argv": [
+        "D:\\msys64\\ucrt64\\bin\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "D:\\project\\Xiao\\.b3-0c\\20261123-02\\docs\\docs\\DevDocs\\assets\\20o-b3\\entry-20261123-b3-0c\\audit_closeout.py",
+        "--evidence-root",
+        "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-b3-0c-negative-idhwzbl0\\replaced-doc-blob",
+        "--document-commit",
+        "20fc409712fbc9ba905d05a460c3883f6de0e2ec"
+      ],
+      "before": "369e2efe6f2798b20e73503129494500f2ab8288e85e576e371ccfef7bfbf87c",
+      "case": "replaced-doc-blob",
+      "exit": 1,
+      "read_only": true,
+      "stderr": "B3-0C 拒绝：文档门禁偏离定稿 Git 字节\n"
+    }
+  ],
+  "mode": "preflight"
+}

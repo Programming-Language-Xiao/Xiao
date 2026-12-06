@@ -1,0 +1,176 @@
+{
+  "cases": [
+    {
+      "after": "1fd60594fec0b12671b0f5673358edc46cd1de8090707c13f64275888bef8b53",
+      "argv": [
+        "D:\\msys64\\ucrt64\\bin\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "D:\\project\\Xiao\\.b3-0c\\20261123-02\\docs\\docs\\DevDocs\\assets\\20o-b3\\entry-20261123-b3-0c\\audit_closeout.py",
+        "--evidence-root",
+        "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-b3-0c-negative-gyvddrfx\\unchanged",
+        "--receipt-commit",
+        "0fd083a28def365c66401ee7031334619c6d38ce"
+      ],
+      "before": "1fd60594fec0b12671b0f5673358edc46cd1de8090707c13f64275888bef8b53",
+      "case": "unchanged",
+      "exit": 0,
+      "read_only": true,
+      "stderr": ""
+    },
+    {
+      "after": "6da7bb19fa71550448d74cad64f1d77586cb001357de089eda90987c5e147760",
+      "argv": [
+        "D:\\msys64\\ucrt64\\bin\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "D:\\project\\Xiao\\.b3-0c\\20261123-02\\docs\\docs\\DevDocs\\assets\\20o-b3\\entry-20261123-b3-0c\\audit_closeout.py",
+        "--evidence-root",
+        "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-b3-0c-negative-gyvddrfx\\manifest-tampered",
+        "--receipt-commit",
+        "0fd083a28def365c66401ee7031334619c6d38ce"
+      ],
+      "before": "6da7bb19fa71550448d74cad64f1d77586cb001357de089eda90987c5e147760",
+      "case": "manifest-tampered",
+      "exit": 1,
+      "read_only": true,
+      "stderr": "B3-0C 拒绝：清单字节或文件身份不符\n"
+    },
+    {
+      "after": "6057145bed98d56057807e086f19355a4266f0b485df598badbb3508e70e5f9b",
+      "argv": [
+        "D:\\msys64\\ucrt64\\bin\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "D:\\project\\Xiao\\.b3-0c\\20261123-02\\docs\\docs\\DevDocs\\assets\\20o-b3\\entry-20261123-b3-0c\\audit_closeout.py",
+        "--evidence-root",
+        "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-b3-0c-negative-gyvddrfx\\missing-attributes",
+        "--receipt-commit",
+        "0fd083a28def365c66401ee7031334619c6d38ce"
+      ],
+      "before": "6057145bed98d56057807e086f19355a4266f0b485df598badbb3508e70e5f9b",
+      "case": "missing-attributes",
+      "exit": 1,
+      "read_only": true,
+      "stderr": "B3-0C 拒绝：封存缺少文件：.gitattributes\n"
+    },
+    {
+      "after": "8bf97e46090a2c3e2ef4eafe32c8cd9cbe48ca58cdc52470fbf185433243077c",
+      "argv": [
+        "D:\\msys64\\ucrt64\\bin\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "D:\\project\\Xiao\\.b3-0c\\20261123-02\\docs\\docs\\DevDocs\\assets\\20o-b3\\entry-20261123-b3-0c\\audit_closeout.py",
+        "--evidence-root",
+        "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-b3-0c-negative-gyvddrfx\\forged-status",
+        "--receipt-commit",
+        "0fd083a28def365c66401ee7031334619c6d38ce"
+      ],
+      "before": "8bf97e46090a2c3e2ef4eafe32c8cd9cbe48ca58cdc52470fbf185433243077c",
+      "case": "forged-status",
+      "exit": 1,
+      "read_only": true,
+      "stderr": "B3-0C 拒绝：收口状态与实际证据不符\n"
+    },
+    {
+      "after": "51876d9cad846096b50ad7b964307838f5fa8952179cc82c29cb75b98706cda2",
+      "argv": [
+        "D:\\msys64\\ucrt64\\bin\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "D:\\project\\Xiao\\.b3-0c\\20261123-02\\docs\\docs\\DevDocs\\assets\\20o-b3\\entry-20261123-b3-0c\\audit_closeout.py",
+        "--evidence-root",
+        "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-b3-0c-negative-gyvddrfx\\missing-fs-deferral",
+        "--receipt-commit",
+        "0fd083a28def365c66401ee7031334619c6d38ce"
+      ],
+      "before": "51876d9cad846096b50ad7b964307838f5fa8952179cc82c29cb75b98706cda2",
+      "case": "missing-fs-deferral",
+      "exit": 1,
+      "read_only": true,
+      "stderr": "B3-0C 拒绝：收口状态与实际证据不符\n"
+    },
+    {
+      "after": "d47c00419241d2cc65fa3d9777592625cec15e594d798900e22d28d6e6aef01e",
+      "argv": [
+        "D:\\msys64\\ucrt64\\bin\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "D:\\project\\Xiao\\.b3-0c\\20261123-02\\docs\\docs\\DevDocs\\assets\\20o-b3\\entry-20261123-b3-0c\\audit_closeout.py",
+        "--evidence-root",
+        "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-b3-0c-negative-gyvddrfx\\forged-observation",
+        "--receipt-commit",
+        "0fd083a28def365c66401ee7031334619c6d38ce"
+      ],
+      "before": "d47c00419241d2cc65fa3d9777592625cec15e594d798900e22d28d6e6aef01e",
+      "case": "forged-observation",
+      "exit": 1,
+      "read_only": true,
+      "stderr": "B3-0C 拒绝：入口观察偏离固定原件\n"
+    },
+    {
+      "after": "cdb2e90c905b21560bad703fe756c163d43fdf154e5793c2ab1c19055b7ab06f",
+      "argv": [
+        "D:\\msys64\\ucrt64\\bin\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "D:\\project\\Xiao\\.b3-0c\\20261123-02\\docs\\docs\\DevDocs\\assets\\20o-b3\\entry-20261123-b3-0c\\audit_closeout.py",
+        "--evidence-root",
+        "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-b3-0c-negative-gyvddrfx\\direction-as-freeze",
+        "--receipt-commit",
+        "0fd083a28def365c66401ee7031334619c6d38ce"
+      ],
+      "before": "cdb2e90c905b21560bad703fe756c163d43fdf154e5793c2ab1c19055b7ab06f",
+      "case": "direction-as-freeze",
+      "exit": 1,
+      "read_only": true,
+      "stderr": "B3-0C 拒绝：裁定台账偏离固定实际答复\n"
+    },
+    {
+      "after": "5fd748e24d7425fb62198c5892270a2f95fb0d1c3265f926221f2b5426e95e03",
+      "argv": [
+        "D:\\msys64\\ucrt64\\bin\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "D:\\project\\Xiao\\.b3-0c\\20261123-02\\docs\\docs\\DevDocs\\assets\\20o-b3\\entry-20261123-b3-0c\\audit_closeout.py",
+        "--evidence-root",
+        "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-b3-0c-negative-gyvddrfx\\replaced-doc-blob",
+        "--receipt-commit",
+        "0fd083a28def365c66401ee7031334619c6d38ce"
+      ],
+      "before": "5fd748e24d7425fb62198c5892270a2f95fb0d1c3265f926221f2b5426e95e03",
+      "case": "replaced-doc-blob",
+      "exit": 1,
+      "read_only": true,
+      "stderr": "B3-0C 拒绝：文档门禁偏离定稿 Git 字节\n"
+    },
+    {
+      "after": "2da110f88029b6e7df7ee593f97f420eaa8b863dda8449b604024a86d825a17b",
+      "argv": [
+        "D:\\msys64\\ucrt64\\bin\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "D:\\project\\Xiao\\.b3-0c\\20261123-02\\docs\\docs\\DevDocs\\assets\\20o-b3\\entry-20261123-b3-0c\\audit_closeout.py",
+        "--evidence-root",
+        "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-b3-0c-negative-gyvddrfx\\forged-negative-report",
+        "--receipt-commit",
+        "0fd083a28def365c66401ee7031334619c6d38ce"
+      ],
+      "before": "2da110f88029b6e7df7ee593f97f420eaa8b863dda8449b604024a86d825a17b",
+      "case": "forged-negative-report",
+      "exit": 1,
+      "read_only": true,
+      "stderr": "B3-0C 拒绝：负例回执偏离固定原件\n"
+    }
+  ],
+  "mode": "receipt"
+}

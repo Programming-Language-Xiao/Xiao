@@ -1,0 +1,5 @@
+def parse(str text) -> json_value
+    return toml_parse(text)
+
+def stringify(json_value value) -> str
+    return toml_stringify(value)

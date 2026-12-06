@@ -120,6 +120,8 @@ pub(super) struct ConcurrentContext {
     cancellation_handled: Cell<bool>,
     children: RefCell<Vec<RuntimeCancellation>>,
     events: Arc<Mutex<ChildEvents>>,
+    /// 子 VM 的 sink 写回的缓冲；与 `events` 相同时，flush 不能取出再放回。
+    sink_returns_to_events: Option<Arc<Mutex<ChildEvents>>>,
     detached: xiao_runtime::VmDetachedCompletionTracker,
     /// 本次调用观测的实际目标 Runtime，不使用静态标签代替。
     observed_runtime: Cell<u64>,
@@ -190,6 +192,13 @@ impl<C: Carrier, S: VmEventSink> Vm<'_, C, S> {
 
     /// 将子 VM 暂存事件排入当前 VM 的事件接收器。
     fn flush_child_events(&mut self) {
+        // 子 VM 的 sink 会把事件写回同一条缓冲；取出再放回会和其它子 VM 的
+        // flush 交错，打乱边界释放顺序。留给父 VM 最后一次 flush。
+        if let Some(buffer) = &self.concurrency.sink_returns_to_events
+            && Arc::ptr_eq(buffer, &self.concurrency.events)
+        {
+            return;
+        }
         let (pending, detached, dropped) = {
             let mut events = self.concurrency.events.lock().expect("子 VM 事件锁未中毒");
             (
@@ -200,7 +209,7 @@ impl<C: Carrier, S: VmEventSink> Vm<'_, C, S> {
         };
         self.sink.record_dropped_events(dropped);
         for event in pending {
-            self.sink.record(event);
+            self.record_output_event(event);
         }
         for detached in detached {
             if let Err(detached) = self.sink.record_detached_failure(detached) {
@@ -412,6 +421,10 @@ impl<C: Carrier, S: VmEventSink> Vm<'_, C, S> {
                 let options = self.options;
                 let capabilities = self.capabilities;
                 let external = self.cancellation.clone();
+                let clock = Arc::clone(&self.clock);
+                let arguments_snapshot = self.arguments_snapshot.clone();
+                let environment_snapshot = Arc::clone(&self.environment_snapshot);
+                let log = self.log.clone();
                 let events = Arc::clone(&self.concurrency.events);
                 let events_for_child = Arc::clone(&events);
                 let return_runtime_id = current.id();
@@ -436,6 +449,10 @@ impl<C: Carrier, S: VmEventSink> Vm<'_, C, S> {
                         options,
                         capabilities,
                         external,
+                        clock,
+                        arguments_snapshot,
+                        environment_snapshot,
+                        log,
                         events_for_child,
                         task_runtime,
                         return_runtime_id,
@@ -628,10 +645,10 @@ impl<C: Carrier, S: VmEventSink> Vm<'_, C, S> {
                 if native_module(module) {
                     continue;
                 }
-                let identity = if module == crate::STANDARD_LIBRARY_NAMESPACE
-                    || module.starts_with(crate::STANDARD_LIBRARY_PREFIX)
+                let identity = if let Some(identity) =
+                    xiao_standard_library::canonical_module_identity(module)
                 {
-                    module.clone()
+                    identity
                 } else if owner.starts_with("stdlib.") {
                     format!("stdlib.{module}")
                 } else if let Some(package) = owner.strip_prefix("package:") {
@@ -710,8 +727,12 @@ fn release_arguments(
             .position(|candidate| candidate == value)
             .filter(|index| *index < completed)
         {
-            drop(copies[index].take());
-            released(*value);
+            // 副本可能已被另一条失败或取消路径取走；只有真正持有副本才算一次释放，
+            // 否则重复上报会让事件顺序偏离 IR 的 cleanup_order。
+            if let Some(copy) = copies[index].take() {
+                drop(copy);
+                released(*value);
+            }
         }
     }
 }
@@ -819,6 +840,10 @@ fn execute_child(
     options: VmOptions,
     capabilities: u64,
     external: Option<CancellationSource>,
+    clock: Arc<xiao_runtime::time::TimeContext>,
+    arguments_snapshot: Option<Arc<xiao_runtime::arguments::ArgumentsSnapshot>>,
+    environment_snapshot: Arc<xiao_runtime::environment::EnvironmentSnapshot>,
+    log: Option<Arc<log_intrinsics::RunLog>>,
     events: Arc<Mutex<ChildEvents>>,
     runtime: RuntimeHandle,
     return_runtime_id: u64,
@@ -836,11 +861,16 @@ fn execute_child(
     vm.concurrency = Rc::new(ConcurrentContext {
         runtime: RefCell::new(Some(runtime.clone())),
         cancellation,
+        sink_returns_to_events: Some(Arc::clone(&events)),
         events,
         detached: detached_tracker.clone(),
         ..Default::default()
     });
     vm.current_module = module;
+    vm.clock = clock;
+    vm.arguments_snapshot = arguments_snapshot;
+    vm.environment_snapshot = environment_snapshot;
+    vm.set_shared_log(log);
     vm.cancellation = external;
     vm.module_loader = Some(&loader);
     let bound = arguments

@@ -1,0 +1,1930 @@
+{
+  "windows": [
+    {
+      "case": "args-std",
+      "runtime_mode": "release",
+      "optimization": 0,
+      "verification": "complete",
+      "binary": "2a76434d699a82fffa88f579629d30efad17578c419353105d6d9c6475ec936f",
+      "llvm": "4ab27ca77bad01b504ae60e3fca10586040544195bbc72957affa7c194ec28e7",
+      "map": {
+        "artifact_sha256": "2a76434d699a82fffa88f579629d30efad17578c419353105d6d9c6475ec936f",
+        "path": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\windows\\xiao-b3-6c-60384-1796029857554517500\\args-std\\release-o0\\carrier.exe.map",
+        "sha256": "d1fa4cf8ac758d7ef59bf2849b98ed380966dd2b153d5fb6610c20607759fef5"
+      },
+      "exits": {
+        "success": 0
+      },
+      "declared": [
+        "args",
+        "containers",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "observed": [
+        "args",
+        "containers",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "unclassified": [],
+      "runtime": {
+        "path": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\runtime\\x86_64-pc-windows-msvc\\release\\xiao_runtime.lib",
+        "sha256": "0110ac28d86b484ed8a3814878093b49bf7be927ebdf98b32f36e15a57b280d3"
+      },
+      "toolchain_fingerprint": "xiao-fnv1a64-912e4242051653ed"
+    },
+    {
+      "case": "args-std",
+      "runtime_mode": "release",
+      "optimization": 3,
+      "verification": "complete",
+      "binary": "140535fe093d9722db3119b4f11c852397297229aa5f0cb33ef984568f08a24d",
+      "llvm": "4ab27ca77bad01b504ae60e3fca10586040544195bbc72957affa7c194ec28e7",
+      "map": {
+        "artifact_sha256": "140535fe093d9722db3119b4f11c852397297229aa5f0cb33ef984568f08a24d",
+        "path": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\windows\\xiao-b3-6c-60384-1796029857554517500\\args-std\\release-o3\\carrier.exe.map",
+        "sha256": "0a18a571d6b8462b595906745b80a7afb7d6d62f400c8fa7d90823c04537b3cf"
+      },
+      "exits": {
+        "success": 0
+      },
+      "declared": [
+        "args",
+        "containers",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "observed": [
+        "args",
+        "containers",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "unclassified": [],
+      "runtime": {
+        "path": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\runtime\\x86_64-pc-windows-msvc\\release\\xiao_runtime.lib",
+        "sha256": "0110ac28d86b484ed8a3814878093b49bf7be927ebdf98b32f36e15a57b280d3"
+      },
+      "toolchain_fingerprint": "xiao-fnv1a64-ad0523bc83dd765a"
+    },
+    {
+      "case": "args-stdlib",
+      "runtime_mode": "release",
+      "optimization": 0,
+      "verification": "complete",
+      "binary": "d43219ba32613fa45a9364a0ab38db862dfc7314d4ab8b989f12ab4ff40e894d",
+      "llvm": "c7ea698391c96f6bfa3ea4d6fc7c6cd6fbd696073b7b1a4c4097a029948aee0c",
+      "map": {
+        "artifact_sha256": "d43219ba32613fa45a9364a0ab38db862dfc7314d4ab8b989f12ab4ff40e894d",
+        "path": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\windows\\xiao-b3-6c-60384-1796029857554517500\\args-stdlib\\release-o0\\carrier.exe.map",
+        "sha256": "9f84e413c4ba4bf1706b4205e6d68517a495670242745c6cf1464a640a5b0cce"
+      },
+      "exits": {
+        "success": 0
+      },
+      "declared": [
+        "args",
+        "containers",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "observed": [
+        "args",
+        "containers",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "unclassified": [],
+      "runtime": {
+        "path": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\runtime\\x86_64-pc-windows-msvc\\release\\xiao_runtime.lib",
+        "sha256": "0110ac28d86b484ed8a3814878093b49bf7be927ebdf98b32f36e15a57b280d3"
+      },
+      "toolchain_fingerprint": "xiao-fnv1a64-912e4242051653ed"
+    },
+    {
+      "case": "args-stdlib",
+      "runtime_mode": "release",
+      "optimization": 3,
+      "verification": "complete",
+      "binary": "a1ae3c16601cee35d706590b89212b3d1b480b44269a9f488125f94ca976fa4b",
+      "llvm": "c7ea698391c96f6bfa3ea4d6fc7c6cd6fbd696073b7b1a4c4097a029948aee0c",
+      "map": {
+        "artifact_sha256": "a1ae3c16601cee35d706590b89212b3d1b480b44269a9f488125f94ca976fa4b",
+        "path": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\windows\\xiao-b3-6c-60384-1796029857554517500\\args-stdlib\\release-o3\\carrier.exe.map",
+        "sha256": "7c3e8cd09fe81b7c21971292eb6751e1532e0f369abeb7c5aa76564ba554f388"
+      },
+      "exits": {
+        "success": 0
+      },
+      "declared": [
+        "args",
+        "containers",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "observed": [
+        "args",
+        "containers",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "unclassified": [],
+      "runtime": {
+        "path": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\runtime\\x86_64-pc-windows-msvc\\release\\xiao_runtime.lib",
+        "sha256": "0110ac28d86b484ed8a3814878093b49bf7be927ebdf98b32f36e15a57b280d3"
+      },
+      "toolchain_fingerprint": "xiao-fnv1a64-ad0523bc83dd765a"
+    },
+    {
+      "case": "cli-std",
+      "runtime_mode": "release",
+      "optimization": 0,
+      "verification": "complete",
+      "binary": "bd4181bac69fda751e47237b6a4e2ed3eb46b86e17e61cc59d08f431a69ad5bb",
+      "llvm": "e6d619e3df1c79f09a7b24bf22d8bed047326dbdc1e6a1b27fe850538d74140d",
+      "map": {
+        "artifact_sha256": "bd4181bac69fda751e47237b6a4e2ed3eb46b86e17e61cc59d08f431a69ad5bb",
+        "path": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\windows\\xiao-b3-6c-60384-1796029857554517500\\cli-std\\release-o0\\carrier.exe.map",
+        "sha256": "bc3374d51e96a308ff5415e1f089d9e85afddb2d47a4292df15eb0601d12baeb"
+      },
+      "exits": {
+        "success": 0
+      },
+      "declared": [
+        "args",
+        "containers",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "observed": [
+        "args",
+        "containers",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "unclassified": [],
+      "runtime": {
+        "path": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\runtime\\x86_64-pc-windows-msvc\\release\\xiao_runtime.lib",
+        "sha256": "0110ac28d86b484ed8a3814878093b49bf7be927ebdf98b32f36e15a57b280d3"
+      },
+      "toolchain_fingerprint": "xiao-fnv1a64-912e4242051653ed"
+    },
+    {
+      "case": "cli-std",
+      "runtime_mode": "release",
+      "optimization": 3,
+      "verification": "complete",
+      "binary": "44455ab95f12494f25d09ae3293dbfd73a6a18f1a167f36fa90aa6d8d5f37476",
+      "llvm": "e6d619e3df1c79f09a7b24bf22d8bed047326dbdc1e6a1b27fe850538d74140d",
+      "map": {
+        "artifact_sha256": "44455ab95f12494f25d09ae3293dbfd73a6a18f1a167f36fa90aa6d8d5f37476",
+        "path": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\windows\\xiao-b3-6c-60384-1796029857554517500\\cli-std\\release-o3\\carrier.exe.map",
+        "sha256": "b311b9eaad6f7fb4e36ac5ca6f9e1900863f51a50902e0389afdef44e48bde52"
+      },
+      "exits": {
+        "success": 0
+      },
+      "declared": [
+        "args",
+        "containers",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "observed": [
+        "args",
+        "containers",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "unclassified": [],
+      "runtime": {
+        "path": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\runtime\\x86_64-pc-windows-msvc\\release\\xiao_runtime.lib",
+        "sha256": "0110ac28d86b484ed8a3814878093b49bf7be927ebdf98b32f36e15a57b280d3"
+      },
+      "toolchain_fingerprint": "xiao-fnv1a64-ad0523bc83dd765a"
+    },
+    {
+      "case": "cli-stdlib",
+      "runtime_mode": "release",
+      "optimization": 0,
+      "verification": "complete",
+      "binary": "cde48fe4b2ed3959dc3fa00517df94f3b7fc994b81630fb4d1ea901973ac086c",
+      "llvm": "91bc9fffbca8c0ad7dda07d8d9d108d87714d8da97a2f27fdf48721f38ce395c",
+      "map": {
+        "artifact_sha256": "cde48fe4b2ed3959dc3fa00517df94f3b7fc994b81630fb4d1ea901973ac086c",
+        "path": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\windows\\xiao-b3-6c-60384-1796029857554517500\\cli-stdlib\\release-o0\\carrier.exe.map",
+        "sha256": "a4383c983d6e508fff53a1e1d550a5382b27ac754bb5682d99f35cdd82f80d70"
+      },
+      "exits": {
+        "success": 0
+      },
+      "declared": [
+        "args",
+        "containers",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "observed": [
+        "args",
+        "containers",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "unclassified": [],
+      "runtime": {
+        "path": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\runtime\\x86_64-pc-windows-msvc\\release\\xiao_runtime.lib",
+        "sha256": "0110ac28d86b484ed8a3814878093b49bf7be927ebdf98b32f36e15a57b280d3"
+      },
+      "toolchain_fingerprint": "xiao-fnv1a64-912e4242051653ed"
+    },
+    {
+      "case": "cli-stdlib",
+      "runtime_mode": "release",
+      "optimization": 3,
+      "verification": "complete",
+      "binary": "93aa5b27ecc6c04d0fe3b79e2911604f862113bc9033e1ad10a08ea38536a829",
+      "llvm": "91bc9fffbca8c0ad7dda07d8d9d108d87714d8da97a2f27fdf48721f38ce395c",
+      "map": {
+        "artifact_sha256": "93aa5b27ecc6c04d0fe3b79e2911604f862113bc9033e1ad10a08ea38536a829",
+        "path": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\windows\\xiao-b3-6c-60384-1796029857554517500\\cli-stdlib\\release-o3\\carrier.exe.map",
+        "sha256": "fe903b0fab1294a2a92dc3db8072fe2cf439a545cc5b72f8db3dd307e489cb08"
+      },
+      "exits": {
+        "success": 0
+      },
+      "declared": [
+        "args",
+        "containers",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "observed": [
+        "args",
+        "containers",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "unclassified": [],
+      "runtime": {
+        "path": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\runtime\\x86_64-pc-windows-msvc\\release\\xiao_runtime.lib",
+        "sha256": "0110ac28d86b484ed8a3814878093b49bf7be927ebdf98b32f36e15a57b280d3"
+      },
+      "toolchain_fingerprint": "xiao-fnv1a64-ad0523bc83dd765a"
+    },
+    {
+      "case": "env-std",
+      "runtime_mode": "release",
+      "optimization": 0,
+      "verification": "complete",
+      "binary": "348efea26d70670c8ef7c3d4685ab0aa240ab268415c1d46e94d269770b57b3e",
+      "llvm": "dcbda0d9435708e7edb3322980396ce26f5f61d5de3a1dd7e79e3f3a56a0caab",
+      "map": {
+        "artifact_sha256": "348efea26d70670c8ef7c3d4685ab0aa240ab268415c1d46e94d269770b57b3e",
+        "path": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\windows\\xiao-b3-6c-60384-1796029857554517500\\env-std\\release-o0\\carrier.exe.map",
+        "sha256": "4b744be4f39f38b5d1629e13f43e3acbe817aefcd7e39148122dd6fba67a66cf"
+      },
+      "exits": {
+        "success": 0
+      },
+      "declared": [
+        "env",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "observed": [
+        "env",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "unclassified": [],
+      "runtime": {
+        "path": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\runtime\\x86_64-pc-windows-msvc\\release\\xiao_runtime.lib",
+        "sha256": "0110ac28d86b484ed8a3814878093b49bf7be927ebdf98b32f36e15a57b280d3"
+      },
+      "toolchain_fingerprint": "xiao-fnv1a64-912e4242051653ed"
+    },
+    {
+      "case": "env-std",
+      "runtime_mode": "release",
+      "optimization": 3,
+      "verification": "complete",
+      "binary": "c80dc16d7ec5a872e92abd311a3aa09a6763f1a6910d98a79c99aca808b35cca",
+      "llvm": "dcbda0d9435708e7edb3322980396ce26f5f61d5de3a1dd7e79e3f3a56a0caab",
+      "map": {
+        "artifact_sha256": "c80dc16d7ec5a872e92abd311a3aa09a6763f1a6910d98a79c99aca808b35cca",
+        "path": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\windows\\xiao-b3-6c-60384-1796029857554517500\\env-std\\release-o3\\carrier.exe.map",
+        "sha256": "887ae9c6c1885b09f1a7394b71a0735479c9dcd3695f2e103732cf4a542e5283"
+      },
+      "exits": {
+        "success": 0
+      },
+      "declared": [
+        "env",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "observed": [
+        "env",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "unclassified": [],
+      "runtime": {
+        "path": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\runtime\\x86_64-pc-windows-msvc\\release\\xiao_runtime.lib",
+        "sha256": "0110ac28d86b484ed8a3814878093b49bf7be927ebdf98b32f36e15a57b280d3"
+      },
+      "toolchain_fingerprint": "xiao-fnv1a64-ad0523bc83dd765a"
+    },
+    {
+      "case": "env-stdlib",
+      "runtime_mode": "release",
+      "optimization": 0,
+      "verification": "complete",
+      "binary": "f42a4e7728707955246efcf590545720c2bb3d705edcb4145ca0967d6e098cef",
+      "llvm": "27e2aa097ed1792e2f976b0289aea0ded7c7caee549d4fa7ec9fb68143b6436d",
+      "map": {
+        "artifact_sha256": "f42a4e7728707955246efcf590545720c2bb3d705edcb4145ca0967d6e098cef",
+        "path": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\windows\\xiao-b3-6c-60384-1796029857554517500\\env-stdlib\\release-o0\\carrier.exe.map",
+        "sha256": "8a91dd4cea735ff4de883793f4c458fb266f0e6b80642b5174c31d1e9b7951f2"
+      },
+      "exits": {
+        "success": 0
+      },
+      "declared": [
+        "env",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "observed": [
+        "env",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "unclassified": [],
+      "runtime": {
+        "path": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\runtime\\x86_64-pc-windows-msvc\\release\\xiao_runtime.lib",
+        "sha256": "0110ac28d86b484ed8a3814878093b49bf7be927ebdf98b32f36e15a57b280d3"
+      },
+      "toolchain_fingerprint": "xiao-fnv1a64-912e4242051653ed"
+    },
+    {
+      "case": "env-stdlib",
+      "runtime_mode": "release",
+      "optimization": 3,
+      "verification": "complete",
+      "binary": "b0f66687bef3cd3404b5fd48e86ba29a35d5ac115ae6a90ac902a6d828cf2d7b",
+      "llvm": "27e2aa097ed1792e2f976b0289aea0ded7c7caee549d4fa7ec9fb68143b6436d",
+      "map": {
+        "artifact_sha256": "b0f66687bef3cd3404b5fd48e86ba29a35d5ac115ae6a90ac902a6d828cf2d7b",
+        "path": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\windows\\xiao-b3-6c-60384-1796029857554517500\\env-stdlib\\release-o3\\carrier.exe.map",
+        "sha256": "b94a1bf0053b0b71d8cee05ea502be0f1d2e7854df67e0e465d15d30a228babb"
+      },
+      "exits": {
+        "success": 0
+      },
+      "declared": [
+        "env",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "observed": [
+        "env",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "unclassified": [],
+      "runtime": {
+        "path": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\runtime\\x86_64-pc-windows-msvc\\release\\xiao_runtime.lib",
+        "sha256": "0110ac28d86b484ed8a3814878093b49bf7be927ebdf98b32f36e15a57b280d3"
+      },
+      "toolchain_fingerprint": "xiao-fnv1a64-ad0523bc83dd765a"
+    },
+    {
+      "case": "fs-std",
+      "runtime_mode": "release",
+      "optimization": 0,
+      "verification": "complete",
+      "binary": "44dcc3fcb7d58adf7ff8e7242f73e178377dcdc1c7cada30a1affbeca9314b93",
+      "llvm": "097f6b3b52b7b345bfd4b5f573936a8d954c83519f034ca2db23bb398a4599e4",
+      "map": {
+        "artifact_sha256": "44dcc3fcb7d58adf7ff8e7242f73e178377dcdc1c7cada30a1affbeca9314b93",
+        "path": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\windows\\xiao-b3-6c-60384-1796029857554517500\\fs-std\\release-o0\\carrier.exe.map",
+        "sha256": "e0fc96e79f290832daf56e6e1acabe4c0a1bdaf94579d247c8696b1cba8dfacf"
+      },
+      "exits": {
+        "success": 0
+      },
+      "declared": [
+        "fs",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "observed": [
+        "fs",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "unclassified": [],
+      "runtime": {
+        "path": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\runtime\\x86_64-pc-windows-msvc\\release\\xiao_runtime.lib",
+        "sha256": "0110ac28d86b484ed8a3814878093b49bf7be927ebdf98b32f36e15a57b280d3"
+      },
+      "toolchain_fingerprint": "xiao-fnv1a64-912e4242051653ed"
+    },
+    {
+      "case": "fs-std",
+      "runtime_mode": "release",
+      "optimization": 3,
+      "verification": "complete",
+      "binary": "7c19864db396bcb44bc818b31379f12ac9f406ffc13247e968b391b9650595c6",
+      "llvm": "097f6b3b52b7b345bfd4b5f573936a8d954c83519f034ca2db23bb398a4599e4",
+      "map": {
+        "artifact_sha256": "7c19864db396bcb44bc818b31379f12ac9f406ffc13247e968b391b9650595c6",
+        "path": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\windows\\xiao-b3-6c-60384-1796029857554517500\\fs-std\\release-o3\\carrier.exe.map",
+        "sha256": "adddc25df766812e18e5a22061ec7549b74d3626692c898323f8c9c98efd4632"
+      },
+      "exits": {
+        "success": 0
+      },
+      "declared": [
+        "fs",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "observed": [
+        "fs",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "unclassified": [],
+      "runtime": {
+        "path": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\runtime\\x86_64-pc-windows-msvc\\release\\xiao_runtime.lib",
+        "sha256": "0110ac28d86b484ed8a3814878093b49bf7be927ebdf98b32f36e15a57b280d3"
+      },
+      "toolchain_fingerprint": "xiao-fnv1a64-ad0523bc83dd765a"
+    },
+    {
+      "case": "fs-stdlib",
+      "runtime_mode": "release",
+      "optimization": 0,
+      "verification": "complete",
+      "binary": "4ae78e99fedc603bab6ce50dadb03c8cdb8f5ef8e160ccd94d77a8dbba26c33f",
+      "llvm": "119af14af408bb33bc8a303a27958d4efeeb0a137226e06ce7731247033538b0",
+      "map": {
+        "artifact_sha256": "4ae78e99fedc603bab6ce50dadb03c8cdb8f5ef8e160ccd94d77a8dbba26c33f",
+        "path": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\windows\\xiao-b3-6c-60384-1796029857554517500\\fs-stdlib\\release-o0\\carrier.exe.map",
+        "sha256": "bd0a3fd71436768dd01a7c57de036a6fac1c32c5a5976b6fd8fc849d85f9da0c"
+      },
+      "exits": {
+        "success": 0
+      },
+      "declared": [
+        "fs",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "observed": [
+        "fs",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "unclassified": [],
+      "runtime": {
+        "path": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\runtime\\x86_64-pc-windows-msvc\\release\\xiao_runtime.lib",
+        "sha256": "0110ac28d86b484ed8a3814878093b49bf7be927ebdf98b32f36e15a57b280d3"
+      },
+      "toolchain_fingerprint": "xiao-fnv1a64-912e4242051653ed"
+    },
+    {
+      "case": "fs-stdlib",
+      "runtime_mode": "release",
+      "optimization": 3,
+      "verification": "complete",
+      "binary": "f7cd6f98b50046a96452233155681f741891f4100bdaf8becbacdcd35b42169c",
+      "llvm": "119af14af408bb33bc8a303a27958d4efeeb0a137226e06ce7731247033538b0",
+      "map": {
+        "artifact_sha256": "f7cd6f98b50046a96452233155681f741891f4100bdaf8becbacdcd35b42169c",
+        "path": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\windows\\xiao-b3-6c-60384-1796029857554517500\\fs-stdlib\\release-o3\\carrier.exe.map",
+        "sha256": "9069482ea518d4e40fcf4024681ac8a71c18e8e15c57a269c4b455f4defee09a"
+      },
+      "exits": {
+        "success": 0
+      },
+      "declared": [
+        "fs",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "observed": [
+        "fs",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "unclassified": [],
+      "runtime": {
+        "path": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\runtime\\x86_64-pc-windows-msvc\\release\\xiao_runtime.lib",
+        "sha256": "0110ac28d86b484ed8a3814878093b49bf7be927ebdf98b32f36e15a57b280d3"
+      },
+      "toolchain_fingerprint": "xiao-fnv1a64-ad0523bc83dd765a"
+    },
+    {
+      "case": "log-std",
+      "runtime_mode": "fixed",
+      "optimization": 0,
+      "verification": "complete",
+      "binary": "aad19c5bc4e1ada2e40f5a96344743c70e0b707d62ee9213f3fee6cbb96411b7",
+      "llvm": "9999f9f0d4d9d5c0ecf4c3305e87a78bce9059b4c0595b4f557c986b25c26037",
+      "map": {
+        "artifact_sha256": "aad19c5bc4e1ada2e40f5a96344743c70e0b707d62ee9213f3fee6cbb96411b7",
+        "path": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\windows\\xiao-b3-6c-60384-1796029857554517500\\log-std\\fixed-o0\\carrier.exe.map",
+        "sha256": "24ef3cc727238a377c08bb58b0bf8266dceceea58a89d4fb9a6283156477c772"
+      },
+      "exits": {
+        "success": 0
+      },
+      "declared": [
+        "env",
+        "log",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "observed": [
+        "env",
+        "log",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "unclassified": [],
+      "runtime": {
+        "path": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\runtime-fixed\\x86_64-pc-windows-msvc\\release\\xiao_runtime.lib",
+        "sha256": "8a457d3af4bb25502dfdaa5717c8286d737533b2ff2c5471c44adf6f252115ea"
+      },
+      "toolchain_fingerprint": "xiao-fnv1a64-905977baaf43724e"
+    },
+    {
+      "case": "log-std",
+      "runtime_mode": "fixed",
+      "optimization": 3,
+      "verification": "complete",
+      "binary": "a02682da290f27701cba672549ad6d63ab74c529167bd028bb5e334e288120bf",
+      "llvm": "9999f9f0d4d9d5c0ecf4c3305e87a78bce9059b4c0595b4f557c986b25c26037",
+      "map": {
+        "artifact_sha256": "a02682da290f27701cba672549ad6d63ab74c529167bd028bb5e334e288120bf",
+        "path": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\windows\\xiao-b3-6c-60384-1796029857554517500\\log-std\\fixed-o3\\carrier.exe.map",
+        "sha256": "2b485b70f4e36313403b534c732ae7b36abc441a7a98c54dc208f92275564d69"
+      },
+      "exits": {
+        "success": 0
+      },
+      "declared": [
+        "env",
+        "log",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "observed": [
+        "env",
+        "log",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "unclassified": [],
+      "runtime": {
+        "path": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\runtime-fixed\\x86_64-pc-windows-msvc\\release\\xiao_runtime.lib",
+        "sha256": "8a457d3af4bb25502dfdaa5717c8286d737533b2ff2c5471c44adf6f252115ea"
+      },
+      "toolchain_fingerprint": "xiao-fnv1a64-dc244cc5c760087d"
+    },
+    {
+      "case": "log-stdlib",
+      "runtime_mode": "fixed",
+      "optimization": 0,
+      "verification": "complete",
+      "binary": "1da9dee860ef7fa0e0ee5b89806d3225947714d356ff007b9ac084473f486043",
+      "llvm": "e096a722e3dc36a4ff1fd7eadf927c7d418124e92634851e72123e95b22fddbf",
+      "map": {
+        "artifact_sha256": "1da9dee860ef7fa0e0ee5b89806d3225947714d356ff007b9ac084473f486043",
+        "path": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\windows\\xiao-b3-6c-60384-1796029857554517500\\log-stdlib\\fixed-o0\\carrier.exe.map",
+        "sha256": "53cb560fa924ca9de3d986f608c4e626b55f3aeea2d4b8b7b10063f5b5ee8010"
+      },
+      "exits": {
+        "success": 0
+      },
+      "declared": [
+        "env",
+        "log",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "observed": [
+        "env",
+        "log",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "unclassified": [],
+      "runtime": {
+        "path": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\runtime-fixed\\x86_64-pc-windows-msvc\\release\\xiao_runtime.lib",
+        "sha256": "8a457d3af4bb25502dfdaa5717c8286d737533b2ff2c5471c44adf6f252115ea"
+      },
+      "toolchain_fingerprint": "xiao-fnv1a64-905977baaf43724e"
+    },
+    {
+      "case": "log-stdlib",
+      "runtime_mode": "fixed",
+      "optimization": 3,
+      "verification": "complete",
+      "binary": "c23152db61a560e2826d54d24f00d99dbd155de9ef9e096e5920f65100c381cf",
+      "llvm": "e096a722e3dc36a4ff1fd7eadf927c7d418124e92634851e72123e95b22fddbf",
+      "map": {
+        "artifact_sha256": "c23152db61a560e2826d54d24f00d99dbd155de9ef9e096e5920f65100c381cf",
+        "path": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\windows\\xiao-b3-6c-60384-1796029857554517500\\log-stdlib\\fixed-o3\\carrier.exe.map",
+        "sha256": "27631879b2dc2c387a9a52e23862ee2837a7901b566f29e6d375fac12b026692"
+      },
+      "exits": {
+        "success": 0
+      },
+      "declared": [
+        "env",
+        "log",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "observed": [
+        "env",
+        "log",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "unclassified": [],
+      "runtime": {
+        "path": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\runtime-fixed\\x86_64-pc-windows-msvc\\release\\xiao_runtime.lib",
+        "sha256": "8a457d3af4bb25502dfdaa5717c8286d737533b2ff2c5471c44adf6f252115ea"
+      },
+      "toolchain_fingerprint": "xiao-fnv1a64-dc244cc5c760087d"
+    },
+    {
+      "case": "mixed",
+      "runtime_mode": "fixed",
+      "optimization": 0,
+      "verification": "complete",
+      "binary": "98903e8ffb49907ca3b1c887ac76238401adf568f04a078bcbf7cb5972568b61",
+      "llvm": "a3d1ad460eae8514f916fffecc2887e1ec26d7c699f7611e40af0f29333a7a48",
+      "map": {
+        "artifact_sha256": "98903e8ffb49907ca3b1c887ac76238401adf568f04a078bcbf7cb5972568b61",
+        "path": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\windows\\xiao-b3-6c-60384-1796029857554517500\\mixed\\fixed-o0\\carrier.exe.map",
+        "sha256": "fb8c867bec482311c46032d6e60ba561a15282689313f8965115aee34c5cfad7"
+      },
+      "exits": {
+        "runtime-error": 3,
+        "success": 0
+      },
+      "declared": [
+        "args",
+        "containers",
+        "env",
+        "fs",
+        "log",
+        "rc",
+        "time",
+        "value",
+        "weak"
+      ],
+      "observed": [
+        "args",
+        "containers",
+        "env",
+        "fs",
+        "log",
+        "rc",
+        "time",
+        "value",
+        "weak"
+      ],
+      "unclassified": [],
+      "runtime": {
+        "path": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\runtime-fixed\\x86_64-pc-windows-msvc\\release\\xiao_runtime.lib",
+        "sha256": "8a457d3af4bb25502dfdaa5717c8286d737533b2ff2c5471c44adf6f252115ea"
+      },
+      "toolchain_fingerprint": "xiao-fnv1a64-905977baaf43724e"
+    },
+    {
+      "case": "mixed",
+      "runtime_mode": "fixed",
+      "optimization": 3,
+      "verification": "complete",
+      "binary": "9af11e8e51d1ab32e7a6c8feb882b21874b9e65b7f8c7a2a98a57fcdd3b4f8f0",
+      "llvm": "a3d1ad460eae8514f916fffecc2887e1ec26d7c699f7611e40af0f29333a7a48",
+      "map": {
+        "artifact_sha256": "9af11e8e51d1ab32e7a6c8feb882b21874b9e65b7f8c7a2a98a57fcdd3b4f8f0",
+        "path": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\windows\\xiao-b3-6c-60384-1796029857554517500\\mixed\\fixed-o3\\carrier.exe.map",
+        "sha256": "c6b6c272a2a62609d9d0789e83d14b825e81072563a383b87e78008d06d06541"
+      },
+      "exits": {
+        "runtime-error": 3,
+        "success": 0
+      },
+      "declared": [
+        "args",
+        "containers",
+        "env",
+        "fs",
+        "log",
+        "rc",
+        "time",
+        "value",
+        "weak"
+      ],
+      "observed": [
+        "args",
+        "containers",
+        "env",
+        "fs",
+        "log",
+        "rc",
+        "time",
+        "value",
+        "weak"
+      ],
+      "unclassified": [],
+      "runtime": {
+        "path": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\runtime-fixed\\x86_64-pc-windows-msvc\\release\\xiao_runtime.lib",
+        "sha256": "8a457d3af4bb25502dfdaa5717c8286d737533b2ff2c5471c44adf6f252115ea"
+      },
+      "toolchain_fingerprint": "xiao-fnv1a64-dc244cc5c760087d"
+    },
+    {
+      "case": "mixed",
+      "runtime_mode": "release",
+      "optimization": 0,
+      "verification": "complete",
+      "binary": "6f9ad5494aa74188dd57394b7434ae473e201c9d60bd462d579ccc928293617f",
+      "llvm": "a3d1ad460eae8514f916fffecc2887e1ec26d7c699f7611e40af0f29333a7a48",
+      "map": {
+        "artifact_sha256": "6f9ad5494aa74188dd57394b7434ae473e201c9d60bd462d579ccc928293617f",
+        "path": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\windows\\xiao-b3-6c-60384-1796029857554517500\\mixed\\release-o0\\carrier.exe.map",
+        "sha256": "5e9cde7121856a77fda026a41e0820df32f53b214d2be58e46db84fdbe30829b"
+      },
+      "exits": {
+        "success": 0
+      },
+      "declared": [
+        "args",
+        "containers",
+        "env",
+        "fs",
+        "log",
+        "rc",
+        "time",
+        "value",
+        "weak"
+      ],
+      "observed": [
+        "args",
+        "containers",
+        "env",
+        "fs",
+        "log",
+        "rc",
+        "time",
+        "value",
+        "weak"
+      ],
+      "unclassified": [],
+      "runtime": {
+        "path": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\runtime\\x86_64-pc-windows-msvc\\release\\xiao_runtime.lib",
+        "sha256": "0110ac28d86b484ed8a3814878093b49bf7be927ebdf98b32f36e15a57b280d3"
+      },
+      "toolchain_fingerprint": "xiao-fnv1a64-912e4242051653ed"
+    },
+    {
+      "case": "mixed",
+      "runtime_mode": "release",
+      "optimization": 3,
+      "verification": "complete",
+      "binary": "c2610f95232c4d4f80f3b9e7357a5e7fe954c5f7e7fcb4d2fc60ddfeddcc637e",
+      "llvm": "a3d1ad460eae8514f916fffecc2887e1ec26d7c699f7611e40af0f29333a7a48",
+      "map": {
+        "artifact_sha256": "c2610f95232c4d4f80f3b9e7357a5e7fe954c5f7e7fcb4d2fc60ddfeddcc637e",
+        "path": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\windows\\xiao-b3-6c-60384-1796029857554517500\\mixed\\release-o3\\carrier.exe.map",
+        "sha256": "7b7739cd475f6a4d8487d598d1e48f12eb30675ba9651f45c00a4f67e8c3e164"
+      },
+      "exits": {
+        "success": 0
+      },
+      "declared": [
+        "args",
+        "containers",
+        "env",
+        "fs",
+        "log",
+        "rc",
+        "time",
+        "value",
+        "weak"
+      ],
+      "observed": [
+        "args",
+        "containers",
+        "env",
+        "fs",
+        "log",
+        "rc",
+        "time",
+        "value",
+        "weak"
+      ],
+      "unclassified": [],
+      "runtime": {
+        "path": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\runtime\\x86_64-pc-windows-msvc\\release\\xiao_runtime.lib",
+        "sha256": "0110ac28d86b484ed8a3814878093b49bf7be927ebdf98b32f36e15a57b280d3"
+      },
+      "toolchain_fingerprint": "xiao-fnv1a64-ad0523bc83dd765a"
+    },
+    {
+      "case": "time-std",
+      "runtime_mode": "fixed",
+      "optimization": 0,
+      "verification": "complete",
+      "binary": "632405148e5a29e943e170963395407a143868ed0b89083117bed5400fdd43b5",
+      "llvm": "c59b86d89da5cea3153d357a992d671037757d7d3d529654169ed85a7a55a938",
+      "map": {
+        "artifact_sha256": "632405148e5a29e943e170963395407a143868ed0b89083117bed5400fdd43b5",
+        "path": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\windows\\xiao-b3-6c-60384-1796029857554517500\\time-std\\fixed-o0\\carrier.exe.map",
+        "sha256": "b72b8993791e3ffaf4251ed7ba357ee8586394ff9cfb38ad3419e20db7771c85"
+      },
+      "exits": {
+        "success": 0
+      },
+      "declared": [
+        "rc",
+        "time",
+        "value",
+        "weak"
+      ],
+      "observed": [
+        "rc",
+        "time",
+        "value",
+        "weak"
+      ],
+      "unclassified": [],
+      "runtime": {
+        "path": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\runtime-fixed\\x86_64-pc-windows-msvc\\release\\xiao_runtime.lib",
+        "sha256": "8a457d3af4bb25502dfdaa5717c8286d737533b2ff2c5471c44adf6f252115ea"
+      },
+      "toolchain_fingerprint": "xiao-fnv1a64-905977baaf43724e"
+    },
+    {
+      "case": "time-std",
+      "runtime_mode": "fixed",
+      "optimization": 3,
+      "verification": "complete",
+      "binary": "c56520481a39e324fce4e19fd34c2231bd4533faf29c09a26a0bbb6f82aef0a0",
+      "llvm": "c59b86d89da5cea3153d357a992d671037757d7d3d529654169ed85a7a55a938",
+      "map": {
+        "artifact_sha256": "c56520481a39e324fce4e19fd34c2231bd4533faf29c09a26a0bbb6f82aef0a0",
+        "path": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\windows\\xiao-b3-6c-60384-1796029857554517500\\time-std\\fixed-o3\\carrier.exe.map",
+        "sha256": "f8b2508fa580884cc7913beba4abe3ac47f3ffd3614ef0b9efaf368746eef435"
+      },
+      "exits": {
+        "success": 0
+      },
+      "declared": [
+        "rc",
+        "time",
+        "value",
+        "weak"
+      ],
+      "observed": [
+        "rc",
+        "time",
+        "value",
+        "weak"
+      ],
+      "unclassified": [],
+      "runtime": {
+        "path": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\runtime-fixed\\x86_64-pc-windows-msvc\\release\\xiao_runtime.lib",
+        "sha256": "8a457d3af4bb25502dfdaa5717c8286d737533b2ff2c5471c44adf6f252115ea"
+      },
+      "toolchain_fingerprint": "xiao-fnv1a64-dc244cc5c760087d"
+    },
+    {
+      "case": "time-stdlib",
+      "runtime_mode": "fixed",
+      "optimization": 0,
+      "verification": "complete",
+      "binary": "5bbf5c9763804418974988e93620318173bf88c3a75adef5bd524f427589e4bf",
+      "llvm": "ceac0a2211635245b499e796a540ca67a8da9ae72aa4c5ba75a5f65a3ada7446",
+      "map": {
+        "artifact_sha256": "5bbf5c9763804418974988e93620318173bf88c3a75adef5bd524f427589e4bf",
+        "path": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\windows\\xiao-b3-6c-60384-1796029857554517500\\time-stdlib\\fixed-o0\\carrier.exe.map",
+        "sha256": "c427c24e9ac9ebdb43e66f226cb40537b8227e01f45fc47825d487d3c6c0c3ba"
+      },
+      "exits": {
+        "success": 0
+      },
+      "declared": [
+        "rc",
+        "time",
+        "value",
+        "weak"
+      ],
+      "observed": [
+        "rc",
+        "time",
+        "value",
+        "weak"
+      ],
+      "unclassified": [],
+      "runtime": {
+        "path": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\runtime-fixed\\x86_64-pc-windows-msvc\\release\\xiao_runtime.lib",
+        "sha256": "8a457d3af4bb25502dfdaa5717c8286d737533b2ff2c5471c44adf6f252115ea"
+      },
+      "toolchain_fingerprint": "xiao-fnv1a64-905977baaf43724e"
+    },
+    {
+      "case": "time-stdlib",
+      "runtime_mode": "fixed",
+      "optimization": 3,
+      "verification": "complete",
+      "binary": "6f3a424d49cf82828161b29d545db5131215b334dcf71510786adc355a553651",
+      "llvm": "ceac0a2211635245b499e796a540ca67a8da9ae72aa4c5ba75a5f65a3ada7446",
+      "map": {
+        "artifact_sha256": "6f3a424d49cf82828161b29d545db5131215b334dcf71510786adc355a553651",
+        "path": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\windows\\xiao-b3-6c-60384-1796029857554517500\\time-stdlib\\fixed-o3\\carrier.exe.map",
+        "sha256": "94188f4df355eba61cc66b919f5ebf2a270f06be74a7f17f5950cec67a8b5679"
+      },
+      "exits": {
+        "success": 0
+      },
+      "declared": [
+        "rc",
+        "time",
+        "value",
+        "weak"
+      ],
+      "observed": [
+        "rc",
+        "time",
+        "value",
+        "weak"
+      ],
+      "unclassified": [],
+      "runtime": {
+        "path": "D:\\project\\Xiao\\Xiao\\target\\b3-6c-541e1cfc\\runtime-fixed\\x86_64-pc-windows-msvc\\release\\xiao_runtime.lib",
+        "sha256": "8a457d3af4bb25502dfdaa5717c8286d737533b2ff2c5471c44adf6f252115ea"
+      },
+      "toolchain_fingerprint": "xiao-fnv1a64-dc244cc5c760087d"
+    }
+  ],
+  "linux": [
+    {
+      "case": "args-std",
+      "runtime_mode": "release",
+      "optimization": 0,
+      "verification": "complete",
+      "binary": "2d8ba18cf3c49f819f42465508d7b48cd617a7a9a3b6a3189d418f393281615e",
+      "llvm": "a8d0ed9de3ae38dc06395f2ef64a4bd726929a77d125b09169bdb601fb830b7e",
+      "map": null,
+      "exits": {
+        "success": 0
+      },
+      "declared": [
+        "args",
+        "containers",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "observed": [
+        "args",
+        "containers",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "unclassified": [],
+      "runtime": {
+        "path": "/home/xiaoczx/.cache/xiao-b3-6c-541e1cfc/runtime/x86_64-unknown-linux-gnu/release/libxiao_runtime.a",
+        "sha256": "e268ba2dde28156c301fc9f85e5d02be958222f07add493e952259ee236d0205"
+      },
+      "toolchain_fingerprint": "xiao-fnv1a64-df10d77d39ca23b8"
+    },
+    {
+      "case": "args-std",
+      "runtime_mode": "release",
+      "optimization": 3,
+      "verification": "complete",
+      "binary": "877959447cf6c6f3f85abc6b238aece64ea8c01dae5f2b59d8107ca8349caab4",
+      "llvm": "a8d0ed9de3ae38dc06395f2ef64a4bd726929a77d125b09169bdb601fb830b7e",
+      "map": null,
+      "exits": {
+        "success": 0
+      },
+      "declared": [
+        "args",
+        "containers",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "observed": [
+        "args",
+        "containers",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "unclassified": [],
+      "runtime": {
+        "path": "/home/xiaoczx/.cache/xiao-b3-6c-541e1cfc/runtime/x86_64-unknown-linux-gnu/release/libxiao_runtime.a",
+        "sha256": "e268ba2dde28156c301fc9f85e5d02be958222f07add493e952259ee236d0205"
+      },
+      "toolchain_fingerprint": "xiao-fnv1a64-3171b0e92a351fd3"
+    },
+    {
+      "case": "args-stdlib",
+      "runtime_mode": "release",
+      "optimization": 0,
+      "verification": "complete",
+      "binary": "7115c6c79c03ab06986aadd4399fd5651c75f89cff011de427b0f1fab6ff85a1",
+      "llvm": "cbd84a4a7b9db8bb87a4ed440d3db0a7ed5c29972b34ab85b54cbfd076217876",
+      "map": null,
+      "exits": {
+        "success": 0
+      },
+      "declared": [
+        "args",
+        "containers",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "observed": [
+        "args",
+        "containers",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "unclassified": [],
+      "runtime": {
+        "path": "/home/xiaoczx/.cache/xiao-b3-6c-541e1cfc/runtime/x86_64-unknown-linux-gnu/release/libxiao_runtime.a",
+        "sha256": "e268ba2dde28156c301fc9f85e5d02be958222f07add493e952259ee236d0205"
+      },
+      "toolchain_fingerprint": "xiao-fnv1a64-df10d77d39ca23b8"
+    },
+    {
+      "case": "args-stdlib",
+      "runtime_mode": "release",
+      "optimization": 3,
+      "verification": "complete",
+      "binary": "55f93268f212e01f368226939ddd2532cf50132a929dc4d2a4945075f2f7b976",
+      "llvm": "cbd84a4a7b9db8bb87a4ed440d3db0a7ed5c29972b34ab85b54cbfd076217876",
+      "map": null,
+      "exits": {
+        "success": 0
+      },
+      "declared": [
+        "args",
+        "containers",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "observed": [
+        "args",
+        "containers",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "unclassified": [],
+      "runtime": {
+        "path": "/home/xiaoczx/.cache/xiao-b3-6c-541e1cfc/runtime/x86_64-unknown-linux-gnu/release/libxiao_runtime.a",
+        "sha256": "e268ba2dde28156c301fc9f85e5d02be958222f07add493e952259ee236d0205"
+      },
+      "toolchain_fingerprint": "xiao-fnv1a64-3171b0e92a351fd3"
+    },
+    {
+      "case": "cli-std",
+      "runtime_mode": "release",
+      "optimization": 0,
+      "verification": "complete",
+      "binary": "014a2306e8ea29b720ed23ce3e1a61e3c5ac4871a24d4b2b6e3466f5a32fc569",
+      "llvm": "7350d218b2b8a7c7d2dc3eea329ff7bb71a105c51c5da271d76f2c06a1d6c4a2",
+      "map": null,
+      "exits": {
+        "success": 0
+      },
+      "declared": [
+        "args",
+        "containers",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "observed": [
+        "args",
+        "containers",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "unclassified": [],
+      "runtime": {
+        "path": "/home/xiaoczx/.cache/xiao-b3-6c-541e1cfc/runtime/x86_64-unknown-linux-gnu/release/libxiao_runtime.a",
+        "sha256": "e268ba2dde28156c301fc9f85e5d02be958222f07add493e952259ee236d0205"
+      },
+      "toolchain_fingerprint": "xiao-fnv1a64-df10d77d39ca23b8"
+    },
+    {
+      "case": "cli-std",
+      "runtime_mode": "release",
+      "optimization": 3,
+      "verification": "complete",
+      "binary": "48e356cea6025faf22cb90d685cf0ea07a7381d41e60eee5d6ac29535c3979bd",
+      "llvm": "7350d218b2b8a7c7d2dc3eea329ff7bb71a105c51c5da271d76f2c06a1d6c4a2",
+      "map": null,
+      "exits": {
+        "success": 0
+      },
+      "declared": [
+        "args",
+        "containers",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "observed": [
+        "args",
+        "containers",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "unclassified": [],
+      "runtime": {
+        "path": "/home/xiaoczx/.cache/xiao-b3-6c-541e1cfc/runtime/x86_64-unknown-linux-gnu/release/libxiao_runtime.a",
+        "sha256": "e268ba2dde28156c301fc9f85e5d02be958222f07add493e952259ee236d0205"
+      },
+      "toolchain_fingerprint": "xiao-fnv1a64-3171b0e92a351fd3"
+    },
+    {
+      "case": "cli-stdlib",
+      "runtime_mode": "release",
+      "optimization": 0,
+      "verification": "complete",
+      "binary": "f23bb890b7e3184b336a422606aa0fc86fbd68f2cdbf838e6b6a36d42790b5ea",
+      "llvm": "e572e130c657a571b8b480d47fcea385f64410ff695825e9d8c107c6f525f1b1",
+      "map": null,
+      "exits": {
+        "success": 0
+      },
+      "declared": [
+        "args",
+        "containers",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "observed": [
+        "args",
+        "containers",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "unclassified": [],
+      "runtime": {
+        "path": "/home/xiaoczx/.cache/xiao-b3-6c-541e1cfc/runtime/x86_64-unknown-linux-gnu/release/libxiao_runtime.a",
+        "sha256": "e268ba2dde28156c301fc9f85e5d02be958222f07add493e952259ee236d0205"
+      },
+      "toolchain_fingerprint": "xiao-fnv1a64-df10d77d39ca23b8"
+    },
+    {
+      "case": "cli-stdlib",
+      "runtime_mode": "release",
+      "optimization": 3,
+      "verification": "complete",
+      "binary": "55cb77bc5a033c62c1e3eb774f33c1c9820cc38c38c27ad0075303421ce6ae0d",
+      "llvm": "e572e130c657a571b8b480d47fcea385f64410ff695825e9d8c107c6f525f1b1",
+      "map": null,
+      "exits": {
+        "success": 0
+      },
+      "declared": [
+        "args",
+        "containers",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "observed": [
+        "args",
+        "containers",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "unclassified": [],
+      "runtime": {
+        "path": "/home/xiaoczx/.cache/xiao-b3-6c-541e1cfc/runtime/x86_64-unknown-linux-gnu/release/libxiao_runtime.a",
+        "sha256": "e268ba2dde28156c301fc9f85e5d02be958222f07add493e952259ee236d0205"
+      },
+      "toolchain_fingerprint": "xiao-fnv1a64-3171b0e92a351fd3"
+    },
+    {
+      "case": "env-std",
+      "runtime_mode": "release",
+      "optimization": 0,
+      "verification": "complete",
+      "binary": "680fe923cf533559bd12fc60472a1577c1a01dedfe8e172353de965708849da2",
+      "llvm": "e338d72ac48070ede03411cdd545a81ec2be757f92407a953f69816cb710d30a",
+      "map": null,
+      "exits": {
+        "success": 0
+      },
+      "declared": [
+        "env",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "observed": [
+        "env",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "unclassified": [],
+      "runtime": {
+        "path": "/home/xiaoczx/.cache/xiao-b3-6c-541e1cfc/runtime/x86_64-unknown-linux-gnu/release/libxiao_runtime.a",
+        "sha256": "e268ba2dde28156c301fc9f85e5d02be958222f07add493e952259ee236d0205"
+      },
+      "toolchain_fingerprint": "xiao-fnv1a64-df10d77d39ca23b8"
+    },
+    {
+      "case": "env-std",
+      "runtime_mode": "release",
+      "optimization": 3,
+      "verification": "complete",
+      "binary": "69097e0a2cfa24539eb724afa665429ad184393b0f295ebdcb8af5861808ddac",
+      "llvm": "e338d72ac48070ede03411cdd545a81ec2be757f92407a953f69816cb710d30a",
+      "map": null,
+      "exits": {
+        "success": 0
+      },
+      "declared": [
+        "env",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "observed": [
+        "env",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "unclassified": [],
+      "runtime": {
+        "path": "/home/xiaoczx/.cache/xiao-b3-6c-541e1cfc/runtime/x86_64-unknown-linux-gnu/release/libxiao_runtime.a",
+        "sha256": "e268ba2dde28156c301fc9f85e5d02be958222f07add493e952259ee236d0205"
+      },
+      "toolchain_fingerprint": "xiao-fnv1a64-3171b0e92a351fd3"
+    },
+    {
+      "case": "env-stdlib",
+      "runtime_mode": "release",
+      "optimization": 0,
+      "verification": "complete",
+      "binary": "55c9332afa5feae86703264b685911648f9fb5c18e8751f20cb9ee14aee1eeae",
+      "llvm": "bc8d1815b21e4ae9af18e057e3322adb5ae6af11dbe15ee5305a957003568cd4",
+      "map": null,
+      "exits": {
+        "success": 0
+      },
+      "declared": [
+        "env",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "observed": [
+        "env",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "unclassified": [],
+      "runtime": {
+        "path": "/home/xiaoczx/.cache/xiao-b3-6c-541e1cfc/runtime/x86_64-unknown-linux-gnu/release/libxiao_runtime.a",
+        "sha256": "e268ba2dde28156c301fc9f85e5d02be958222f07add493e952259ee236d0205"
+      },
+      "toolchain_fingerprint": "xiao-fnv1a64-df10d77d39ca23b8"
+    },
+    {
+      "case": "env-stdlib",
+      "runtime_mode": "release",
+      "optimization": 3,
+      "verification": "complete",
+      "binary": "7a3959106a1164ce8eba6310150016c7f6300cf7039471fb3c72463cdb788eba",
+      "llvm": "bc8d1815b21e4ae9af18e057e3322adb5ae6af11dbe15ee5305a957003568cd4",
+      "map": null,
+      "exits": {
+        "success": 0
+      },
+      "declared": [
+        "env",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "observed": [
+        "env",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "unclassified": [],
+      "runtime": {
+        "path": "/home/xiaoczx/.cache/xiao-b3-6c-541e1cfc/runtime/x86_64-unknown-linux-gnu/release/libxiao_runtime.a",
+        "sha256": "e268ba2dde28156c301fc9f85e5d02be958222f07add493e952259ee236d0205"
+      },
+      "toolchain_fingerprint": "xiao-fnv1a64-3171b0e92a351fd3"
+    },
+    {
+      "case": "fs-std",
+      "runtime_mode": "release",
+      "optimization": 0,
+      "verification": "complete",
+      "binary": "7c95893e8b247582cf3ff4f7df7d1b934868bc4dc4c9ca35eeb84f29027215c5",
+      "llvm": "082989dfc7f97f7fa7c7c0064b9828651756ae49fdc9d74b12948481792a3234",
+      "map": null,
+      "exits": {
+        "success": 0
+      },
+      "declared": [
+        "fs",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "observed": [
+        "fs",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "unclassified": [],
+      "runtime": {
+        "path": "/home/xiaoczx/.cache/xiao-b3-6c-541e1cfc/runtime/x86_64-unknown-linux-gnu/release/libxiao_runtime.a",
+        "sha256": "e268ba2dde28156c301fc9f85e5d02be958222f07add493e952259ee236d0205"
+      },
+      "toolchain_fingerprint": "xiao-fnv1a64-df10d77d39ca23b8"
+    },
+    {
+      "case": "fs-std",
+      "runtime_mode": "release",
+      "optimization": 3,
+      "verification": "complete",
+      "binary": "107872e3589ae779f818a59adbb718005a04f3ab386b3d22a34609c2febcdc97",
+      "llvm": "082989dfc7f97f7fa7c7c0064b9828651756ae49fdc9d74b12948481792a3234",
+      "map": null,
+      "exits": {
+        "success": 0
+      },
+      "declared": [
+        "fs",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "observed": [
+        "fs",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "unclassified": [],
+      "runtime": {
+        "path": "/home/xiaoczx/.cache/xiao-b3-6c-541e1cfc/runtime/x86_64-unknown-linux-gnu/release/libxiao_runtime.a",
+        "sha256": "e268ba2dde28156c301fc9f85e5d02be958222f07add493e952259ee236d0205"
+      },
+      "toolchain_fingerprint": "xiao-fnv1a64-3171b0e92a351fd3"
+    },
+    {
+      "case": "fs-stdlib",
+      "runtime_mode": "release",
+      "optimization": 0,
+      "verification": "complete",
+      "binary": "6b4d712580c2570b8ade59679fd459a029a15492299340dbd37f66590d2f2246",
+      "llvm": "10c16a653bd3200ac79fa49667c027fe1673ea090e49bde40937927bf5609313",
+      "map": null,
+      "exits": {
+        "success": 0
+      },
+      "declared": [
+        "fs",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "observed": [
+        "fs",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "unclassified": [],
+      "runtime": {
+        "path": "/home/xiaoczx/.cache/xiao-b3-6c-541e1cfc/runtime/x86_64-unknown-linux-gnu/release/libxiao_runtime.a",
+        "sha256": "e268ba2dde28156c301fc9f85e5d02be958222f07add493e952259ee236d0205"
+      },
+      "toolchain_fingerprint": "xiao-fnv1a64-df10d77d39ca23b8"
+    },
+    {
+      "case": "fs-stdlib",
+      "runtime_mode": "release",
+      "optimization": 3,
+      "verification": "complete",
+      "binary": "00521d84fdebf25d0426213adff22095e236ec903324e9c7dd332de56a2350d7",
+      "llvm": "10c16a653bd3200ac79fa49667c027fe1673ea090e49bde40937927bf5609313",
+      "map": null,
+      "exits": {
+        "success": 0
+      },
+      "declared": [
+        "fs",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "observed": [
+        "fs",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "unclassified": [],
+      "runtime": {
+        "path": "/home/xiaoczx/.cache/xiao-b3-6c-541e1cfc/runtime/x86_64-unknown-linux-gnu/release/libxiao_runtime.a",
+        "sha256": "e268ba2dde28156c301fc9f85e5d02be958222f07add493e952259ee236d0205"
+      },
+      "toolchain_fingerprint": "xiao-fnv1a64-3171b0e92a351fd3"
+    },
+    {
+      "case": "log-std",
+      "runtime_mode": "fixed",
+      "optimization": 0,
+      "verification": "complete",
+      "binary": "85f976650120128839933620bd96bc459be5920a241539ce02a0cab065ea9ba1",
+      "llvm": "3977b41ccbb38ba56c5877409aafac1c99505a719f6ff83a16189e59adf4f763",
+      "map": null,
+      "exits": {
+        "success": 0
+      },
+      "declared": [
+        "env",
+        "log",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "observed": [
+        "env",
+        "log",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "unclassified": [],
+      "runtime": {
+        "path": "/home/xiaoczx/.cache/xiao-b3-6c-541e1cfc/runtime-fixed/x86_64-unknown-linux-gnu/release/libxiao_runtime.a",
+        "sha256": "f928ce45add2915e00daafb8b9bb04ce5fa4085f2b12c18d64ca034028e94e03"
+      },
+      "toolchain_fingerprint": "xiao-fnv1a64-0ef342ab1e0a44b7"
+    },
+    {
+      "case": "log-std",
+      "runtime_mode": "fixed",
+      "optimization": 3,
+      "verification": "complete",
+      "binary": "b68b91ad476bb3d68f5ec71cef28f7df14e79c6296786a0597bf77474c9d6178",
+      "llvm": "3977b41ccbb38ba56c5877409aafac1c99505a719f6ff83a16189e59adf4f763",
+      "map": null,
+      "exits": {
+        "success": 0
+      },
+      "declared": [
+        "env",
+        "log",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "observed": [
+        "env",
+        "log",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "unclassified": [],
+      "runtime": {
+        "path": "/home/xiaoczx/.cache/xiao-b3-6c-541e1cfc/runtime-fixed/x86_64-unknown-linux-gnu/release/libxiao_runtime.a",
+        "sha256": "f928ce45add2915e00daafb8b9bb04ce5fa4085f2b12c18d64ca034028e94e03"
+      },
+      "toolchain_fingerprint": "xiao-fnv1a64-b6cbcd6d881a47f4"
+    },
+    {
+      "case": "log-stdlib",
+      "runtime_mode": "fixed",
+      "optimization": 0,
+      "verification": "complete",
+      "binary": "45028895d3e87598686db8f22040ffbf6e8723b94db9ed7b9de8f64a819b5cc6",
+      "llvm": "c1562dd5e06085e3226478da8161a16fc2b4a997e3f426ad198e1fd8a965da1a",
+      "map": null,
+      "exits": {
+        "success": 0
+      },
+      "declared": [
+        "env",
+        "log",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "observed": [
+        "env",
+        "log",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "unclassified": [],
+      "runtime": {
+        "path": "/home/xiaoczx/.cache/xiao-b3-6c-541e1cfc/runtime-fixed/x86_64-unknown-linux-gnu/release/libxiao_runtime.a",
+        "sha256": "f928ce45add2915e00daafb8b9bb04ce5fa4085f2b12c18d64ca034028e94e03"
+      },
+      "toolchain_fingerprint": "xiao-fnv1a64-0ef342ab1e0a44b7"
+    },
+    {
+      "case": "log-stdlib",
+      "runtime_mode": "fixed",
+      "optimization": 3,
+      "verification": "complete",
+      "binary": "169897cde5e33a6034340fd47c10744d855ab510eded33ebec5bee493e0d6ade",
+      "llvm": "c1562dd5e06085e3226478da8161a16fc2b4a997e3f426ad198e1fd8a965da1a",
+      "map": null,
+      "exits": {
+        "success": 0
+      },
+      "declared": [
+        "env",
+        "log",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "observed": [
+        "env",
+        "log",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "unclassified": [],
+      "runtime": {
+        "path": "/home/xiaoczx/.cache/xiao-b3-6c-541e1cfc/runtime-fixed/x86_64-unknown-linux-gnu/release/libxiao_runtime.a",
+        "sha256": "f928ce45add2915e00daafb8b9bb04ce5fa4085f2b12c18d64ca034028e94e03"
+      },
+      "toolchain_fingerprint": "xiao-fnv1a64-b6cbcd6d881a47f4"
+    },
+    {
+      "case": "mixed",
+      "runtime_mode": "fixed",
+      "optimization": 0,
+      "verification": "complete",
+      "binary": "6872daeffee3dbcec75a920ec04d29ffb9c6e3a1d082a1157dc4100232a367a5",
+      "llvm": "ef5805229a27ce2c649885a5925d9838731bc2d48fb5445ffd159e014a1ceefb",
+      "map": null,
+      "exits": {
+        "runtime-error": 3,
+        "success": 0
+      },
+      "declared": [
+        "args",
+        "containers",
+        "env",
+        "fs",
+        "log",
+        "rc",
+        "time",
+        "value",
+        "weak"
+      ],
+      "observed": [
+        "args",
+        "containers",
+        "env",
+        "fs",
+        "log",
+        "rc",
+        "time",
+        "value",
+        "weak"
+      ],
+      "unclassified": [],
+      "runtime": {
+        "path": "/home/xiaoczx/.cache/xiao-b3-6c-541e1cfc/runtime-fixed/x86_64-unknown-linux-gnu/release/libxiao_runtime.a",
+        "sha256": "f928ce45add2915e00daafb8b9bb04ce5fa4085f2b12c18d64ca034028e94e03"
+      },
+      "toolchain_fingerprint": "xiao-fnv1a64-0ef342ab1e0a44b7"
+    },
+    {
+      "case": "mixed",
+      "runtime_mode": "fixed",
+      "optimization": 3,
+      "verification": "complete",
+      "binary": "468a45f1e9a18d79c35d25de81ab9bbc5466ea8e538579900ca7c35e78b372fc",
+      "llvm": "ef5805229a27ce2c649885a5925d9838731bc2d48fb5445ffd159e014a1ceefb",
+      "map": null,
+      "exits": {
+        "runtime-error": 3,
+        "success": 0
+      },
+      "declared": [
+        "args",
+        "containers",
+        "env",
+        "fs",
+        "log",
+        "rc",
+        "time",
+        "value",
+        "weak"
+      ],
+      "observed": [
+        "args",
+        "containers",
+        "env",
+        "fs",
+        "log",
+        "rc",
+        "time",
+        "value",
+        "weak"
+      ],
+      "unclassified": [],
+      "runtime": {
+        "path": "/home/xiaoczx/.cache/xiao-b3-6c-541e1cfc/runtime-fixed/x86_64-unknown-linux-gnu/release/libxiao_runtime.a",
+        "sha256": "f928ce45add2915e00daafb8b9bb04ce5fa4085f2b12c18d64ca034028e94e03"
+      },
+      "toolchain_fingerprint": "xiao-fnv1a64-b6cbcd6d881a47f4"
+    },
+    {
+      "case": "mixed",
+      "runtime_mode": "release",
+      "optimization": 0,
+      "verification": "complete",
+      "binary": "89fbc4078bc812c7fc65e2293c6687d1a982382de407b0bc1760a5ecef9ca25b",
+      "llvm": "ef5805229a27ce2c649885a5925d9838731bc2d48fb5445ffd159e014a1ceefb",
+      "map": null,
+      "exits": {
+        "success": 0
+      },
+      "declared": [
+        "args",
+        "containers",
+        "env",
+        "fs",
+        "log",
+        "rc",
+        "time",
+        "value",
+        "weak"
+      ],
+      "observed": [
+        "args",
+        "containers",
+        "env",
+        "fs",
+        "log",
+        "rc",
+        "time",
+        "value",
+        "weak"
+      ],
+      "unclassified": [],
+      "runtime": {
+        "path": "/home/xiaoczx/.cache/xiao-b3-6c-541e1cfc/runtime/x86_64-unknown-linux-gnu/release/libxiao_runtime.a",
+        "sha256": "e268ba2dde28156c301fc9f85e5d02be958222f07add493e952259ee236d0205"
+      },
+      "toolchain_fingerprint": "xiao-fnv1a64-df10d77d39ca23b8"
+    },
+    {
+      "case": "mixed",
+      "runtime_mode": "release",
+      "optimization": 3,
+      "verification": "complete",
+      "binary": "bb4d52614b8b8d19d8141fbc7c52a73b2b9135a4b3357447676eb67e243ec3a8",
+      "llvm": "ef5805229a27ce2c649885a5925d9838731bc2d48fb5445ffd159e014a1ceefb",
+      "map": null,
+      "exits": {
+        "success": 0
+      },
+      "declared": [
+        "args",
+        "containers",
+        "env",
+        "fs",
+        "log",
+        "rc",
+        "time",
+        "value",
+        "weak"
+      ],
+      "observed": [
+        "args",
+        "containers",
+        "env",
+        "fs",
+        "log",
+        "rc",
+        "time",
+        "value",
+        "weak"
+      ],
+      "unclassified": [],
+      "runtime": {
+        "path": "/home/xiaoczx/.cache/xiao-b3-6c-541e1cfc/runtime/x86_64-unknown-linux-gnu/release/libxiao_runtime.a",
+        "sha256": "e268ba2dde28156c301fc9f85e5d02be958222f07add493e952259ee236d0205"
+      },
+      "toolchain_fingerprint": "xiao-fnv1a64-3171b0e92a351fd3"
+    },
+    {
+      "case": "time-std",
+      "runtime_mode": "fixed",
+      "optimization": 0,
+      "verification": "complete",
+      "binary": "99a4cf7ebaf929d5a593ce265f4fdfe82a8a14ace8cf97979969c1efcb807cc7",
+      "llvm": "e066e517f626b00c1de445708ab67d040c1b93e9eca7f2c1e4841de8d307221c",
+      "map": null,
+      "exits": {
+        "success": 0
+      },
+      "declared": [
+        "rc",
+        "time",
+        "value",
+        "weak"
+      ],
+      "observed": [
+        "rc",
+        "time",
+        "value",
+        "weak"
+      ],
+      "unclassified": [],
+      "runtime": {
+        "path": "/home/xiaoczx/.cache/xiao-b3-6c-541e1cfc/runtime-fixed/x86_64-unknown-linux-gnu/release/libxiao_runtime.a",
+        "sha256": "f928ce45add2915e00daafb8b9bb04ce5fa4085f2b12c18d64ca034028e94e03"
+      },
+      "toolchain_fingerprint": "xiao-fnv1a64-0ef342ab1e0a44b7"
+    },
+    {
+      "case": "time-std",
+      "runtime_mode": "fixed",
+      "optimization": 3,
+      "verification": "complete",
+      "binary": "8b42919961cf31a75e51a03fd6d09040d214ff2de70aca85219279b359103380",
+      "llvm": "e066e517f626b00c1de445708ab67d040c1b93e9eca7f2c1e4841de8d307221c",
+      "map": null,
+      "exits": {
+        "success": 0
+      },
+      "declared": [
+        "rc",
+        "time",
+        "value",
+        "weak"
+      ],
+      "observed": [
+        "rc",
+        "time",
+        "value",
+        "weak"
+      ],
+      "unclassified": [],
+      "runtime": {
+        "path": "/home/xiaoczx/.cache/xiao-b3-6c-541e1cfc/runtime-fixed/x86_64-unknown-linux-gnu/release/libxiao_runtime.a",
+        "sha256": "f928ce45add2915e00daafb8b9bb04ce5fa4085f2b12c18d64ca034028e94e03"
+      },
+      "toolchain_fingerprint": "xiao-fnv1a64-b6cbcd6d881a47f4"
+    },
+    {
+      "case": "time-stdlib",
+      "runtime_mode": "fixed",
+      "optimization": 0,
+      "verification": "complete",
+      "binary": "d96a89f47d8456cde65462b7b8be5fd9fb745c034d009cfcef6f92a70ca4ec1a",
+      "llvm": "5a6bbdcc66eebeddf8e99fd6f9c945858173586bbaa36bce71b571762db66662",
+      "map": null,
+      "exits": {
+        "success": 0
+      },
+      "declared": [
+        "rc",
+        "time",
+        "value",
+        "weak"
+      ],
+      "observed": [
+        "rc",
+        "time",
+        "value",
+        "weak"
+      ],
+      "unclassified": [],
+      "runtime": {
+        "path": "/home/xiaoczx/.cache/xiao-b3-6c-541e1cfc/runtime-fixed/x86_64-unknown-linux-gnu/release/libxiao_runtime.a",
+        "sha256": "f928ce45add2915e00daafb8b9bb04ce5fa4085f2b12c18d64ca034028e94e03"
+      },
+      "toolchain_fingerprint": "xiao-fnv1a64-0ef342ab1e0a44b7"
+    },
+    {
+      "case": "time-stdlib",
+      "runtime_mode": "fixed",
+      "optimization": 3,
+      "verification": "complete",
+      "binary": "bfc7d7a16c63016bda945ad1ae9cfa1885567d7a1594890fb617ccb91bd2ce15",
+      "llvm": "5a6bbdcc66eebeddf8e99fd6f9c945858173586bbaa36bce71b571762db66662",
+      "map": null,
+      "exits": {
+        "success": 0
+      },
+      "declared": [
+        "rc",
+        "time",
+        "value",
+        "weak"
+      ],
+      "observed": [
+        "rc",
+        "time",
+        "value",
+        "weak"
+      ],
+      "unclassified": [],
+      "runtime": {
+        "path": "/home/xiaoczx/.cache/xiao-b3-6c-541e1cfc/runtime-fixed/x86_64-unknown-linux-gnu/release/libxiao_runtime.a",
+        "sha256": "f928ce45add2915e00daafb8b9bb04ce5fa4085f2b12c18d64ca034028e94e03"
+      },
+      "toolchain_fingerprint": "xiao-fnv1a64-b6cbcd6d881a47f4"
+    }
+  ]
+}

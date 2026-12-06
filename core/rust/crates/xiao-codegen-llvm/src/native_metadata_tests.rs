@@ -9,6 +9,7 @@ fn current() -> NativeMetadata {
         runtime_abi_min: ABI_ENCODED_VERSION,
         runtime_abi_max: ABI_ENCODED_VERSION,
         required_features: xiao_runtime_abi::REQUIRED_FEATURE_THREADS,
+        required_capabilities: 0,
         generator_version: CODEGEN_VERSION,
         target: TargetDescription::host().triple,
         pointer_width: 64,
@@ -48,6 +49,12 @@ fn native_metadata_requirements_reject_incompatible_inputs() {
     let metadata = current();
     let support = NativeRuntimeSupport::default();
     metadata
+        .validate(&target, &support, metadata.required_features)
+        .unwrap();
+    assert_eq!(support.generator_version, CODEGEN_VERSION);
+    let mut previous = metadata.clone();
+    previous.generator_version -= 1;
+    previous
         .validate(&target, &support, metadata.required_features)
         .unwrap();
     for abi in [

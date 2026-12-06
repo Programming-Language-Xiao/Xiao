@@ -1,0 +1,1 @@
+rustup run 1.96.0 cargo test --locked --manifest-path target/b6b-zlib-rs/Cargo.toml --no-default-features --features compression --bin b6b-contract probe::invalid_distance_reports_data_error -- --exact --nocapture

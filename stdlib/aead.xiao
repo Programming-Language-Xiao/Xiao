@@ -1,0 +1,14 @@
+def new_key(str mode) -> AeadKey
+    return aead_new_key(mode)
+
+def seal(AeadKey key, [int] plaintext, [int] ad) -> [int]
+    return aead_seal(key, plaintext, ad)
+
+def seal_with_nonce(AeadKey key, [int] nonce, [int] plaintext, [int] ad) -> [int]
+    return aead_seal_with_nonce(key, nonce, plaintext, ad)
+
+def open(AeadKey key, [int] frame, [int] ad) -> [int]
+    return aead_open(key, frame, ad)
+
+def destroy(AeadKey key) -> none
+    aead_destroy(key)

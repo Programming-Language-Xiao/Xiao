@@ -1,0 +1,35 @@
+   Compiling xiao-driver v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-driver)
+    Finished `test` profile [optimized] target(s) in 14.28s
+     Running tests\20o_b3_carrier.rs (D:\project\Xiao\Xiao\target\b3-6d-73e7e84e\cargo\debug\deps\20o_b3_carrier-980b8c48b216d6ac.exe)
+
+thread 'carrier_capabilities_and_run_control' (43432) panicked at crates\xiao-driver\tests\20o_b3_carrier\replays.rs:271:5:
+隔离子进程退出 Some(101)
+
+running 1 test
+B3-6D 原生 O0 log-cancel exit=2 X09-DRIVER-001 日志字节=7 耗时=46.8569ms
+B3-6D 原生 O0 log-run-deadline exit=2 X09-DRIVER-002 日志字节=0 耗时=2.0197712s
+B3-6D 原生 O0 log-operation-deadline exit=3 LOG_TIMEOUT 日志字节=7 耗时=10.0554262s
+B3-6D C 批原生 O0 摘要和宿主回执已对账
+B3-6D 原生 O3 log-cancel exit=2 X09-DRIVER-001 日志字节=7 耗时=51.9077ms
+B3-6D 原生 O3 log-run-deadline exit=2 X09-DRIVER-002 日志字节=0 耗时=2.0201392s
+B3-6D 原生 O3 log-operation-deadline exit=3 LOG_TIMEOUT 日志字节=7 耗时=10.056419s
+B3-6D C 批原生 O3 摘要和宿主回执已对账
+test carrier_capabilities_and_run_control ... FAILED
+
+failures:
+
+failures:
+    carrier_capabilities_and_run_control
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 4 filtered out; finished in 26.54s
+
+
+
+thread 'carrier_capabilities_and_run_control' (22668) panicked at crates\xiao-driver\tests\20o_b3_carrier\run_control.rs:605:13:
+assertion `left == right` failed
+  left: [50, 48, 48, 48, 45, 48, 49, 45, 48, 49, 84, 48, 48, 58, 48, 48, 58, 48, 48, 46, 48, 48, 48, 90, 10, 116, 114, 117, 101, 10, 116, 114, 117, 101, 10, 103, 114, 111, 117, 112, 10, 91, 102, 105, 114, 115, 116, 93, 10, 103, 114, 111, 117, 112, 10, 91, 229, 176, 190, 233, 161, 185, 93, 10, 102, 105, 110, 97, 108, 46, 116, 120, 116, 10, 115, 101, 101, 100, 46, 116, 120, 116, 10, 55, 10, 101, 110, 118, 61, 91, 229, 164, 150, 233, 131, 168, 93, 10, 101, 110, 118, 61, 91, 108, 111, 99, 97, 108, 93, 10, 116, 114, 117, 101, 10, 50, 48, 48, 48, 45, 48, 49, 45, 48, 49, 84, 48, 48, 58, 48, 48, 58, 48, 48, 46, 48, 48, 48, 90, 32, 73, 78, 70, 79, 32, 229, 133, 173, 230, 168, 161, 229, 157, 151, 10]
+ right: [50, 48, 48, 48, 45, 48, 49, 45, 48, 49, 84, 48, 48, 58, 48, 48, 58, 48, 48, 46, 48, 48, 48, 90, 10, 116, 114, 117, 101, 10, 116, 114, 117, 101, 10, 103, 114, 111, 117, 112, 10, 91, 102, 105, 114, 115, 116, 93, 10, 103, 114, 111, 117, 112, 10, 91, 229, 176, 190, 233, 161, 185, 93, 10, 102, 105, 110, 97, 108, 46, 116, 120, 116, 10, 55, 10, 101, 110, 118, 61, 91, 229, 164, 150, 233, 131, 168, 93, 10, 101, 110, 118, 61, 91, 108, 111, 99, 97, 108, 93, 10, 116, 114, 117, 101, 10, 50, 48, 48, 48, 45, 48, 49, 45, 48, 49, 84, 48, 48, 58, 48, 48, 58, 48, 48, 46, 48, 48, 48, 90, 32, 73, 78, 70, 79, 32, 229, 133, 173, 230, 168, 161, 229, 157, 151, 10]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+error: test failed, to rerun pass `-p xiao-driver --test 20o_b3_carrier`

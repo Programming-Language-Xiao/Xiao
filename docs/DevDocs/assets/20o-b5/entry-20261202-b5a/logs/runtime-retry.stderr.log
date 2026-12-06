@@ -1,0 +1,15 @@
+   Compiling xiao-runtime v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-runtime)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 19.07s
+     Running unittests src\lib.rs (core\rust\target\debug\deps\xiao_runtime-5dae12956caeeb90.exe)
+
+thread 'numeric_values::tests::frozen_errors_and_limits_match_manifest' (3200) panicked at crates\xiao-runtime\src\numeric_values\tests.rs:563:9:
+assertion `left == right` failed
+  left: Null
+ right: "TypeError"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+thread 'numeric_values::tests::max_legal_host_pause' (15760) panicked at crates\xiao-runtime\src\numeric_values\tests.rs:776:5:
+assertion `left == right` failed
+  left: 0
+ right: 1
+error: test failed, to rerun pass `-p xiao-runtime --lib`

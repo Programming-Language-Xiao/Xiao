@@ -1,0 +1,63 @@
+import std.json as j
+import stdlib.toml as t
+from stdlib.json import parse as jp
+from std.toml import parse as tp
+import std.json, std.toml
+from stdlib import json as json_namespace
+from std import toml as toml_namespace
+
+def identity(json_value value) -> json_value
+    return value
+
+def require(bool ok) -> none
+    if not ok
+        raise TypeError(code = "B4_CARRIER_ASSERT")
+
+json_value root = identity(jp("{\"z\":[null,1E+016],\"a\":\"雪😀\"}"))
+json_value old = j.table_get(key = "z", table = root)
+saved = j.array_get(old, 1)
+updated = j.array_set(value = j.new_bool(true), index = 0, array = old)
+updated = j.array_push(updated, j.new_number("-0"))
+updated = j.array_remove(updated, 1)
+changed = j.table_set(root, "z", updated)
+changed = j.table_remove(changed, "a")
+tree = tp("a = '雪'\nb = [true, +1_2.300E+02]\n")
+encoding = t.stringify(tree)
+result = j.table_set(j.new_table(), "", j.new_null())
+empty = j.new_array()
+word = j.new_string("数据")
+
+require(j.table_has(result, ""))
+require(j.table_len(result) == 1)
+require(j.table_key_at(result, 0) == "")
+require(j.kind(j.table_get(result, "")) == "null")
+require(j.array_len(empty) == 0)
+require(j.as_bool(j.array_get(updated, 0)))
+require(j.as_string(word) == "数据")
+require(j.number_text(saved) == "1E+016")
+require(j.equal(root, j.parse(j.stringify(root))))
+require(j.equal(tree, t.parse(encoding)))
+require(j.equal(std.json.parse("null"), json_namespace.new_null()))
+require(j.equal(std.toml.parse("a=1"), toml_namespace.parse("a=1")))
+require(not j.equal(root, changed))
+require(j.stringify(changed) == "{\"z\":[true,-0]}")
+require(j.stringify(tree) == "{\"a\":\"雪\",\"b\":[true,12.300E+02]}")
+require(j.stringify(old) == "[null,1E+016]")
+
+try
+    j.array_set(old, -1, word)
+    raise TypeError(code = "B4_CARRIER_ASSERT")
+catch failure as TypeError
+    require(error_code(failure) == "X06-RUNTIME-014")
+try
+    t.stringify(result)
+    raise TypeError(code = "B4_CARRIER_ASSERT")
+catch failure as TypeError
+    require(error_code(failure) == "TOML_UNREPRESENTABLE_VALUE")
+try
+    j.parse("{\"a\":1,\"\\u0061\":2}")
+    raise TypeError(code = "B4_CARRIER_ASSERT")
+catch failure as TypeError
+    require(error_code(failure) == "JSON_DUPLICATE_KEY")
+require(j.as_string(j.table_get(root, "a")) == "雪😀")
+require(j.equal(tree, t.parse(t.stringify(tree))))

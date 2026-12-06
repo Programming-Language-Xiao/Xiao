@@ -1,0 +1,309 @@
+host=Linux 6.6.114.1-microsoft-standard-WSL2 x86_64 target=aarch64-apple-darwin task=/tmp/xiao-b6-0-mlutc0x6
+B|Cargo.lock|2694|7c3fcee801951d697aeb2374d1ab8294513152d9c5c70323b9aadb2fc49bb502
+sysroot=/tmp/xiao-b6-0-darwin.bKI7OxgF/sysroot
+$ ["rustc", "+1.96.0", "-vV"]
+rustc 1.96.0 (ac68faa20 2026-05-25)
+binary: rustc
+commit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96
+commit-date: 2026-05-25
+host: x86_64-unknown-linux-gnu
+release: 1.96.0
+LLVM version: 22.1.2
+[exit 0]
+$ ["cargo", "+1.96.0", "-V"]
+cargo 1.96.0 (30a34c682 2026-05-25)
+[exit 0]
+P|baseline
+$ ["cargo", "+1.96.0", "tree", "--locked", "--target", "aarch64-apple-darwin", "--offline", "-e", "features", "--no-default-features"]
+xiao-b6-host-probe v0.0.0 (/tmp/xiao-b6-0-mlutc0x6)
+[exit 0]
+$ ["cargo", "+1.96.0", "build", "--release", "--target-dir", "/tmp/xiao-b6-0-mlutc0x6/baseline", "--locked", "--target", "aarch64-apple-darwin", "--offline", "--no-default-features", "--lib"]
+   Compiling xiao-b6-host-probe v0.0.0 (/tmp/xiao-b6-0-mlutc0x6)
+    Finished `release` profile [optimized] target(s) in 1.26s
+[exit 0]
+B|libxiao_b6_host_probe.rlib|9080|43a17684b6fc6f07a6149b3f0bdcde6c2175518d9342c8818548444d6c21f56e
+$ ["llvm-ar", "x", "/tmp/xiao-b6-0-mlutc0x6/baseline/aarch64-apple-darwin/release/libxiao_b6_host_probe.rlib"]
+[exit 0]
+$ ["file", "/tmp/xiao-b6-0-mlutc0x6/baseline/objects/xiao_b6_host_probe-8a814c955872c78e.xiao_b6_host_probe.e9a3cc6f9a2dcd6a-cgu.0.rcgu.o"]
+/tmp/xiao-b6-0-mlutc0x6/baseline/objects/xiao_b6_host_probe-8a814c955872c78e.xiao_b6_host_probe.e9a3cc6f9a2dcd6a-cgu.0.rcgu.o: Mach-O 64-bit arm64 object, flags:<|SUBSECTIONS_VIA_SYMBOLS>
+[exit 0]
+mach-o-arm64-object-count=1
+P|selected
+$ ["cargo", "+1.96.0", "tree", "--locked", "--target", "aarch64-apple-darwin", "--offline", "-e", "features"]
+xiao-b6-host-probe v0.0.0 (/tmp/xiao-b6-0-mlutc0x6)
+├── adler2 feature "std"
+│   └── adler2 v2.0.1
+├── crc32fast feature "std"
+│   └── crc32fast v1.5.2
+│       └── cfg-if feature "default"
+│           └── cfg-if v1.0.5
+├── flate2 feature "rust_backend"
+│   ├── flate2 v1.1.10
+│   │   ├── crc32fast v1.5.2 (*)
+│   │   ├── miniz_oxide feature "default"
+│   │   │   ├── miniz_oxide v0.9.1
+│   │   │   │   ├── adler2 v2.0.1
+│   │   │   │   └── simd-adler32 v0.3.10
+│   │   │   └── miniz_oxide feature "with-alloc"
+│   │   │       └── miniz_oxide v0.9.1 (*)
+│   │   └── miniz_oxide feature "simd"
+│   │       ├── miniz_oxide v0.9.1 (*)
+│   │       └── miniz_oxide feature "simd-adler32"
+│   │           └── miniz_oxide v0.9.1 (*)
+│   ├── flate2 feature "any_impl"
+│   │   └── flate2 v1.1.10 (*)
+│   └── flate2 feature "miniz_oxide"
+│       ├── flate2 v1.1.10 (*)
+│       └── flate2 feature "any_impl" (*)
+├── regex-automata feature "nfa-pikevm"
+│   ├── regex-automata v0.4.19
+│   │   └── regex-syntax v0.8.12
+│   └── regex-automata feature "nfa-thompson"
+│       ├── regex-automata v0.4.19 (*)
+│       └── regex-automata feature "alloc"
+│           └── regex-automata v0.4.19 (*)
+├── regex-automata feature "std"
+│   ├── regex-automata v0.4.19 (*)
+│   ├── regex-automata feature "alloc" (*)
+│   └── regex-syntax feature "std"
+│       └── regex-syntax v0.8.12
+├── regex-automata feature "syntax"
+│   ├── regex-automata v0.4.19 (*)
+│   └── regex-automata feature "alloc" (*)
+├── regex-automata feature "unicode"
+│   ├── regex-automata v0.4.19 (*)
+│   ├── regex-automata feature "unicode-age"
+│   │   ├── regex-automata v0.4.19 (*)
+│   │   └── regex-syntax feature "unicode-age"
+│   │       └── regex-syntax v0.8.12
+│   ├── regex-automata feature "unicode-bool"
+│   │   ├── regex-automata v0.4.19 (*)
+│   │   └── regex-syntax feature "unicode-bool"
+│   │       └── regex-syntax v0.8.12
+│   ├── regex-automata feature "unicode-case"
+│   │   ├── regex-automata v0.4.19 (*)
+│   │   └── regex-syntax feature "unicode-case"
+│   │       └── regex-syntax v0.8.12
+│   ├── regex-automata feature "unicode-gencat"
+│   │   ├── regex-automata v0.4.19 (*)
+│   │   └── regex-syntax feature "unicode-gencat"
+│   │       └── regex-syntax v0.8.12
+│   ├── regex-automata feature "unicode-perl"
+│   │   ├── regex-automata v0.4.19 (*)
+│   │   └── regex-syntax feature "unicode-perl"
+│   │       └── regex-syntax v0.8.12
+│   ├── regex-automata feature "unicode-script"
+│   │   ├── regex-automata v0.4.19 (*)
+│   │   └── regex-syntax feature "unicode-script"
+│   │       └── regex-syntax v0.8.12
+│   ├── regex-automata feature "unicode-segment"
+│   │   ├── regex-automata v0.4.19 (*)
+│   │   └── regex-syntax feature "unicode-segment"
+│   │       └── regex-syntax v0.8.12
+│   ├── regex-automata feature "unicode-word-boundary"
+│   │   └── regex-automata v0.4.19 (*)
+│   └── regex-syntax feature "unicode"
+│       ├── regex-syntax v0.8.12
+│       ├── regex-syntax feature "unicode-age" (*)
+│       ├── regex-syntax feature "unicode-bool" (*)
+│       ├── regex-syntax feature "unicode-case" (*)
+│       ├── regex-syntax feature "unicode-gencat" (*)
+│       ├── regex-syntax feature "unicode-perl" (*)
+│       ├── regex-syntax feature "unicode-script" (*)
+│       └── regex-syntax feature "unicode-segment" (*)
+├── regex-syntax feature "std" (*)
+└── regex-syntax feature "unicode" (*)
+[exit 0]
+$ ["cargo", "+1.96.0", "build", "--release", "--target-dir", "/tmp/xiao-b6-0-mlutc0x6/selected", "--locked", "--target", "aarch64-apple-darwin", "--offline", "--lib"]
+   Compiling crc32fast v1.5.2
+   Compiling simd-adler32 v0.3.10
+   Compiling adler2 v2.0.1
+   Compiling cfg-if v1.0.5
+   Compiling regex-syntax v0.8.12
+   Compiling miniz_oxide v0.9.1
+   Compiling regex-automata v0.4.19
+   Compiling flate2 v1.1.10
+   Compiling xiao-b6-host-probe v0.0.0 (/tmp/xiao-b6-0-mlutc0x6)
+    Finished `release` profile [optimized] target(s) in 5.82s
+[exit 0]
+B|libxiao_b6_host_probe.rlib|241168|ad64d7e2b9fd1a04b106398baaf363d2c3f9a3e082790d12fc83585eac757fe8
+$ ["llvm-ar", "x", "/tmp/xiao-b6-0-mlutc0x6/selected/aarch64-apple-darwin/release/libxiao_b6_host_probe.rlib"]
+[exit 0]
+$ ["file", "/tmp/xiao-b6-0-mlutc0x6/selected/objects/xiao_b6_host_probe-861266377a687f38.xiao_b6_host_probe.a1f560d8af5ee04f-cgu.0.rcgu.o", "/tmp/xiao-b6-0-mlutc0x6/selected/objects/xiao_b6_host_probe-861266377a687f38.xiao_b6_host_probe.a1f560d8af5ee04f-cgu.1.rcgu.o", "/tmp/xiao-b6-0-mlutc0x6/selected/objects/xiao_b6_host_probe-861266377a687f38.xiao_b6_host_probe.a1f560d8af5ee04f-cgu.2.rcgu.o", "/tmp/xiao-b6-0-mlutc0x6/selected/objects/xiao_b6_host_probe-861266377a687f38.xiao_b6_host_probe.a1f560d8af5ee04f-cgu.3.rcgu.o", "/tmp/xiao-b6-0-mlutc0x6/selected/objects/xiao_b6_host_probe-861266377a687f38.xiao_b6_host_probe.a1f560d8af5ee04f-cgu.4.rcgu.o", "/tmp/xiao-b6-0-mlutc0x6/selected/objects/xiao_b6_host_probe-861266377a687f38.xiao_b6_host_probe.a1f560d8af5ee04f-cgu.5.rcgu.o", "/tmp/xiao-b6-0-mlutc0x6/selected/objects/xiao_b6_host_probe-861266377a687f38.xiao_b6_host_probe.a1f560d8af5ee04f-cgu.6.rcgu.o", "/tmp/xiao-b6-0-mlutc0x6/selected/objects/xiao_b6_host_probe-861266377a687f38.xiao_b6_host_probe.a1f560d8af5ee04f-cgu.7.rcgu.o"]
+/tmp/xiao-b6-0-mlutc0x6/selected/objects/xiao_b6_host_probe-861266377a687f38.xiao_b6_host_probe.a1f560d8af5ee04f-cgu.0.rcgu.o: Mach-O 64-bit arm64 object, flags:<|SUBSECTIONS_VIA_SYMBOLS>
+/tmp/xiao-b6-0-mlutc0x6/selected/objects/xiao_b6_host_probe-861266377a687f38.xiao_b6_host_probe.a1f560d8af5ee04f-cgu.1.rcgu.o: Mach-O 64-bit arm64 object, flags:<|SUBSECTIONS_VIA_SYMBOLS>
+/tmp/xiao-b6-0-mlutc0x6/selected/objects/xiao_b6_host_probe-861266377a687f38.xiao_b6_host_probe.a1f560d8af5ee04f-cgu.2.rcgu.o: Mach-O 64-bit arm64 object, flags:<|SUBSECTIONS_VIA_SYMBOLS>
+/tmp/xiao-b6-0-mlutc0x6/selected/objects/xiao_b6_host_probe-861266377a687f38.xiao_b6_host_probe.a1f560d8af5ee04f-cgu.3.rcgu.o: Mach-O 64-bit arm64 object, flags:<|SUBSECTIONS_VIA_SYMBOLS>
+/tmp/xiao-b6-0-mlutc0x6/selected/objects/xiao_b6_host_probe-861266377a687f38.xiao_b6_host_probe.a1f560d8af5ee04f-cgu.4.rcgu.o: Mach-O 64-bit arm64 object, flags:<|SUBSECTIONS_VIA_SYMBOLS>
+/tmp/xiao-b6-0-mlutc0x6/selected/objects/xiao_b6_host_probe-861266377a687f38.xiao_b6_host_probe.a1f560d8af5ee04f-cgu.5.rcgu.o: Mach-O 64-bit arm64 object, flags:<|SUBSECTIONS_VIA_SYMBOLS>
+/tmp/xiao-b6-0-mlutc0x6/selected/objects/xiao_b6_host_probe-861266377a687f38.xiao_b6_host_probe.a1f560d8af5ee04f-cgu.6.rcgu.o: Mach-O 64-bit arm64 object, flags:<|SUBSECTIONS_VIA_SYMBOLS>
+/tmp/xiao-b6-0-mlutc0x6/selected/objects/xiao_b6_host_probe-861266377a687f38.xiao_b6_host_probe.a1f560d8af5ee04f-cgu.7.rcgu.o: Mach-O 64-bit arm64 object, flags:<|SUBSECTIONS_VIA_SYMBOLS>
+[exit 0]
+mach-o-arm64-object-count=8
+P|high-level
+$ ["cargo", "+1.96.0", "tree", "--locked", "--target", "aarch64-apple-darwin", "--offline", "-e", "features", "--no-default-features", "--features", "high-level"]
+xiao-b6-host-probe v0.0.0 (/tmp/xiao-b6-0-mlutc0x6)
+├── regex feature "perf"
+│   ├── regex v1.13.2
+│   │   ├── aho-corasick v1.1.5
+│   │   │   └── memchr v2.8.3
+│   │   ├── memchr v2.8.3
+│   │   ├── regex-syntax v0.8.12
+│   │   ├── regex-automata feature "alloc"
+│   │   │   └── regex-automata v0.4.19
+│   │   │       ├── aho-corasick v1.1.5 (*)
+│   │   │       ├── memchr v2.8.3
+│   │   │       └── regex-syntax v0.8.12
+│   │   ├── regex-automata feature "meta"
+│   │   │   ├── regex-automata v0.4.19 (*)
+│   │   │   ├── regex-automata feature "nfa-pikevm"
+│   │   │   │   ├── regex-automata v0.4.19 (*)
+│   │   │   │   └── regex-automata feature "nfa-thompson"
+│   │   │   │       ├── regex-automata v0.4.19 (*)
+│   │   │   │       └── regex-automata feature "alloc" (*)
+│   │   │   └── regex-automata feature "syntax"
+│   │   │       ├── regex-automata v0.4.19 (*)
+│   │   │       └── regex-automata feature "alloc" (*)
+│   │   ├── regex-automata feature "nfa-pikevm" (*)
+│   │   └── regex-automata feature "syntax" (*)
+│   ├── regex feature "perf-backtrack"
+│   │   ├── regex v1.13.2 (*)
+│   │   └── regex-automata feature "nfa-backtrack"
+│   │       ├── regex-automata v0.4.19 (*)
+│   │       └── regex-automata feature "nfa-thompson" (*)
+│   ├── regex feature "perf-cache"
+│   │   └── regex v1.13.2 (*)
+│   ├── regex feature "perf-dfa"
+│   │   ├── regex v1.13.2 (*)
+│   │   └── regex-automata feature "hybrid"
+│   │       ├── regex-automata v0.4.19 (*)
+│   │       ├── regex-automata feature "alloc" (*)
+│   │       └── regex-automata feature "nfa-thompson" (*)
+│   ├── regex feature "perf-inline"
+│   │   ├── regex v1.13.2 (*)
+│   │   └── regex-automata feature "perf-inline"
+│   │       └── regex-automata v0.4.19 (*)
+│   ├── regex feature "perf-literal"
+│   │   ├── regex v1.13.2 (*)
+│   │   └── regex-automata feature "perf-literal"
+│   │       ├── regex-automata v0.4.19 (*)
+│   │       ├── regex-automata feature "perf-literal-multisubstring"
+│   │       │   └── regex-automata v0.4.19 (*)
+│   │       └── regex-automata feature "perf-literal-substring"
+│   │           ├── regex-automata v0.4.19 (*)
+│   │           └── aho-corasick feature "perf-literal"
+│   │               └── aho-corasick v1.1.5 (*)
+│   └── regex feature "perf-onepass"
+│       ├── regex v1.13.2 (*)
+│       └── regex-automata feature "dfa-onepass"
+│           ├── regex-automata v0.4.19 (*)
+│           └── regex-automata feature "nfa-thompson" (*)
+├── regex feature "std"
+│   ├── regex v1.13.2 (*)
+│   ├── aho-corasick feature "std"
+│   │   ├── aho-corasick v1.1.5 (*)
+│   │   └── memchr feature "std"
+│   │       ├── memchr v2.8.3
+│   │       └── memchr feature "alloc"
+│   │           └── memchr v2.8.3
+│   ├── memchr feature "std" (*)
+│   ├── regex-automata feature "std"
+│   │   ├── regex-automata v0.4.19 (*)
+│   │   ├── aho-corasick feature "std" (*)
+│   │   ├── memchr feature "std" (*)
+│   │   ├── regex-automata feature "alloc" (*)
+│   │   └── regex-syntax feature "std"
+│   │       └── regex-syntax v0.8.12
+│   └── regex-syntax feature "std" (*)
+└── regex feature "unicode"
+    ├── regex v1.13.2 (*)
+    ├── regex feature "unicode-age"
+    │   ├── regex v1.13.2 (*)
+    │   ├── regex-automata feature "unicode-age"
+    │   │   ├── regex-automata v0.4.19 (*)
+    │   │   └── regex-syntax feature "unicode-age"
+    │   │       └── regex-syntax v0.8.12
+    │   └── regex-syntax feature "unicode-age" (*)
+    ├── regex feature "unicode-bool"
+    │   ├── regex v1.13.2 (*)
+    │   ├── regex-automata feature "unicode-bool"
+    │   │   ├── regex-automata v0.4.19 (*)
+    │   │   └── regex-syntax feature "unicode-bool"
+    │   │       └── regex-syntax v0.8.12
+    │   └── regex-syntax feature "unicode-bool" (*)
+    ├── regex feature "unicode-case"
+    │   ├── regex v1.13.2 (*)
+    │   ├── regex-automata feature "unicode-case"
+    │   │   ├── regex-automata v0.4.19 (*)
+    │   │   └── regex-syntax feature "unicode-case"
+    │   │       └── regex-syntax v0.8.12
+    │   └── regex-syntax feature "unicode-case" (*)
+    ├── regex feature "unicode-gencat"
+    │   ├── regex v1.13.2 (*)
+    │   ├── regex-automata feature "unicode-gencat"
+    │   │   ├── regex-automata v0.4.19 (*)
+    │   │   └── regex-syntax feature "unicode-gencat"
+    │   │       └── regex-syntax v0.8.12
+    │   └── regex-syntax feature "unicode-gencat" (*)
+    ├── regex feature "unicode-perl"
+    │   ├── regex v1.13.2 (*)
+    │   ├── regex-automata feature "unicode-perl"
+    │   │   ├── regex-automata v0.4.19 (*)
+    │   │   └── regex-syntax feature "unicode-perl"
+    │   │       └── regex-syntax v0.8.12
+    │   ├── regex-automata feature "unicode-word-boundary"
+    │   │   └── regex-automata v0.4.19 (*)
+    │   └── regex-syntax feature "unicode-perl" (*)
+    ├── regex feature "unicode-script"
+    │   ├── regex v1.13.2 (*)
+    │   ├── regex-automata feature "unicode-script"
+    │   │   ├── regex-automata v0.4.19 (*)
+    │   │   └── regex-syntax feature "unicode-script"
+    │   │       └── regex-syntax v0.8.12
+    │   └── regex-syntax feature "unicode-script" (*)
+    ├── regex feature "unicode-segment"
+    │   ├── regex v1.13.2 (*)
+    │   ├── regex-automata feature "unicode-segment"
+    │   │   ├── regex-automata v0.4.19 (*)
+    │   │   └── regex-syntax feature "unicode-segment"
+    │   │       └── regex-syntax v0.8.12
+    │   └── regex-syntax feature "unicode-segment" (*)
+    ├── regex-automata feature "unicode"
+    │   ├── regex-automata v0.4.19 (*)
+    │   ├── regex-automata feature "unicode-age" (*)
+    │   ├── regex-automata feature "unicode-bool" (*)
+    │   ├── regex-automata feature "unicode-case" (*)
+    │   ├── regex-automata feature "unicode-gencat" (*)
+    │   ├── regex-automata feature "unicode-perl" (*)
+    │   ├── regex-automata feature "unicode-script" (*)
+    │   ├── regex-automata feature "unicode-segment" (*)
+    │   ├── regex-automata feature "unicode-word-boundary" (*)
+    │   └── regex-syntax feature "unicode"
+    │       ├── regex-syntax v0.8.12
+    │       ├── regex-syntax feature "unicode-age" (*)
+    │       ├── regex-syntax feature "unicode-bool" (*)
+    │       ├── regex-syntax feature "unicode-case" (*)
+    │       ├── regex-syntax feature "unicode-gencat" (*)
+    │       ├── regex-syntax feature "unicode-perl" (*)
+    │       ├── regex-syntax feature "unicode-script" (*)
+    │       └── regex-syntax feature "unicode-segment" (*)
+    └── regex-syntax feature "unicode" (*)
+[exit 0]
+$ ["cargo", "+1.96.0", "build", "--release", "--target-dir", "/tmp/xiao-b6-0-mlutc0x6/high-level", "--locked", "--target", "aarch64-apple-darwin", "--offline", "--no-default-features", "--features", "high-level", "--lib"]
+   Compiling memchr v2.8.3
+   Compiling regex-syntax v0.8.12
+   Compiling aho-corasick v1.1.5
+   Compiling regex-automata v0.4.19
+   Compiling regex v1.13.2
+   Compiling xiao-b6-host-probe v0.0.0 (/tmp/xiao-b6-0-mlutc0x6)
+    Finished `release` profile [optimized] target(s) in 7.81s
+[exit 0]
+B|libxiao_b6_host_probe.rlib|82608|3ef998f4e18d98ca35cfe17e73d2941347e9d761fd3974b7d8bfc93437d589df
+$ ["llvm-ar", "x", "/tmp/xiao-b6-0-mlutc0x6/high-level/aarch64-apple-darwin/release/libxiao_b6_host_probe.rlib"]
+[exit 0]
+$ ["file", "/tmp/xiao-b6-0-mlutc0x6/high-level/objects/xiao_b6_host_probe-bd596eeed7adcb20.xiao_b6_host_probe.8505a9e41a5a9a36-cgu.0.rcgu.o", "/tmp/xiao-b6-0-mlutc0x6/high-level/objects/xiao_b6_host_probe-bd596eeed7adcb20.xiao_b6_host_probe.8505a9e41a5a9a36-cgu.1.rcgu.o", "/tmp/xiao-b6-0-mlutc0x6/high-level/objects/xiao_b6_host_probe-bd596eeed7adcb20.xiao_b6_host_probe.8505a9e41a5a9a36-cgu.2.rcgu.o"]
+/tmp/xiao-b6-0-mlutc0x6/high-level/objects/xiao_b6_host_probe-bd596eeed7adcb20.xiao_b6_host_probe.8505a9e41a5a9a36-cgu.0.rcgu.o: Mach-O 64-bit arm64 object, flags:<|SUBSECTIONS_VIA_SYMBOLS>
+/tmp/xiao-b6-0-mlutc0x6/high-level/objects/xiao_b6_host_probe-bd596eeed7adcb20.xiao_b6_host_probe.8505a9e41a5a9a36-cgu.1.rcgu.o: Mach-O 64-bit arm64 object, flags:<|SUBSECTIONS_VIA_SYMBOLS>
+/tmp/xiao-b6-0-mlutc0x6/high-level/objects/xiao_b6_host_probe-bd596eeed7adcb20.xiao_b6_host_probe.8505a9e41a5a9a36-cgu.2.rcgu.o: Mach-O 64-bit arm64 object, flags:<|SUBSECTIONS_VIA_SYMBOLS>
+[exit 0]
+mach-o-arm64-object-count=3

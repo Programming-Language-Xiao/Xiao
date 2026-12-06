@@ -1,0 +1,9 @@
+cmd /c git diff --no-index --check -- NUL core/rust/crates/xiao-runtime/src/compression/buffer.rs
+cmd /c git diff --no-index --check -- NUL core/rust/crates/xiao-runtime/src/compression/codec.rs
+cmd /c git diff --no-index --check -- NUL core/rust/crates/xiao-runtime/src/compression/frame.rs
+cmd /c git diff --no-index --check -- NUL core/rust/crates/xiao-runtime/src/compression/mod.rs
+cmd /c git diff --no-index --check -- NUL core/rust/crates/xiao-runtime/src/compression/README.md
+cmd /c git diff --no-index --check -- NUL core/rust/crates/xiao-runtime/src/compression/tests.rs
+cmd /c git diff --no-index --check -- NUL docs/DevDocs/assets/20o-b6/entry-20261203-b6b/README.md
+cmd /c git diff --no-index --check -- NUL docs/DevDocs/assets/20o-b6/entry-20261203-b6b/probe.rs
+cmd /c git diff --no-index --check -- NUL docs/DevDocs/assets/20o-b6/entry-20261203-b6b/zlib-rs-LICENSE

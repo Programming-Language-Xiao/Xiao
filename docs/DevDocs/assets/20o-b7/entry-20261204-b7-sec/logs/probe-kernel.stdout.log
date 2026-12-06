@@ -1,0 +1,14 @@
+hash.digest: synthetic bytes still present before free=8179 interrupted=false
+hash.digest: synthetic bytes still present before free=1024 interrupted=true
+hash.hex_digest: synthetic bytes still present before free=8179 interrupted=false
+hash.hex_digest: synthetic bytes still present before free=1024 interrupted=true
+hmac.sign: synthetic bytes still present before free=8179 interrupted=false
+hmac.sign: synthetic bytes still present before free=1024 interrupted=true
+hmac.verify: synthetic bytes still present before free=8179 interrupted=false
+hmac.verify: synthetic bytes still present before free=1024 interrupted=true
+AEAD: auto counter increases; nonce/ciphertext/tag/AD changes rejected; valid replay accepted; caller frontier enforced
+TLS reference: test root accepts positive control and distinguishes wrong SAN and expiry
+TLS untrusted fixture CA: TLS_FAILED, failed, no readable output
+TLS wrong SAN with untrusted fixture CA: TLS_FAILED, failed, no readable output
+TLS expired certificate with untrusted fixture CA: TLS_FAILED, failed, no readable output
+TLS TLS 1.2-only peer: TLS_FAILED, failed, no readable output

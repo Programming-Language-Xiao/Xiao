@@ -2,7 +2,7 @@ name: Xiao maintenance regression
 
 on:
   push:
-    paths:
+    paths: &maintenance-paths
       - ".github/workflows/maintenance-regression.yml"
       - "core/rust/**"
       - "tests/fuzz/**"
@@ -10,20 +10,44 @@ on:
       - "tests/fixtures/**"
       - "docs/UseDocs/library/**"
       - "tools/gates/b1-probe-guards.ps1"
+      - "tools/gates/controlled-cargo.py"
+      - "tools/gates/b2-a6-selection.py"
+      - "tools/gates/b3-carrier-links.py"
+      - "tools/gates/b3-log-*.py"
+      - "tools/gates/b3-module-performance.py"
+      - "tools/gates/b3-resource-tests.py"
+      - "tools/gates/b3-tutorials.py"
+      - "tools/gates/b4-tutorials.py"
+      - "tools/gates/b4-data-workloads.py"
+      - "tools/gates/b5-*.py"
+      - "tools/gates/b6-*.py"
+      - "tools/gates/b7-*.py"
+      - "docs/DevDocs/20o-b7-0-freeze.md"
+      - "docs/DevDocs/assets/20o-b7/entry-*-b7-0/**"
+      - "docs/DevDocs/assets/20o-b7/entry-*-b7-7c-evidence/**"
+      - "docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/**"
+      - "docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/**"
+      - "docs/DevDocs/assets/20o-b4/entry-20261201-b4-0/tutorials.json"
+      - "docs/DevDocs/assets/20o-b4/entry-20261201-b4-0/candidates/**"
+      - "docs/DevDocs/assets/20o-b3/entry-20261124-b3-0e/tutorials.json"
       - "stdlib/**"
       - ".gitattributes"
   pull_request:
-    paths:
-      - ".github/workflows/maintenance-regression.yml"
-      - "core/rust/**"
-      - "tests/fuzz/**"
-      - "tests/benchmarks/**"
-      - "tests/fixtures/**"
-      - "docs/UseDocs/library/**"
-      - "tools/gates/b1-probe-guards.ps1"
-      - "stdlib/**"
-      - ".gitattributes"
+    paths: *maintenance-paths
   workflow_dispatch:
+    inputs:
+      b1_f10:
+        description: "Run controlled B1 F10 measurements on VM and three native platforms"
+        type: boolean
+        default: false
+      b2_a_perf:
+        description: "Run controlled B2-A6 numeric measurements on release VM and three native platforms"
+        type: boolean
+        default: false
+
+env:
+  XIAO_B1_F10: ${{ github.event_name == 'workflow_dispatch' && inputs.b1_f10 && '1' || '0' }}
+  XIAO_B2_A_PERF: ${{ github.event_name == 'workflow_dispatch' && inputs.b2_a_perf && '1' || '0' }}
 
 permissions:
   contents: read
@@ -36,13 +60,19 @@ jobs:
   workspace-default-tests:
     name: Rust workspace default tests (Linux)
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: ${{ github.event_name == 'workflow_dispatch' && inputs.b1_f10 && 60 || github.event_name == 'workflow_dispatch' && inputs.b2_a_perf && 40 || 20 }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
 
+      - name: Validate controlled measurement selection
+        run: python tools/gates/b2-a6-selection.py
+
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@1.96.0
+
+      - name: Configure locked Cargo and numeric environment
+        run: python tools/gates/controlled-cargo.py --install
 
       - name: Cache Rust dependencies
         uses: Swatinem/rust-cache@v2
@@ -53,8 +83,33 @@ jobs:
         shell: pwsh
         run: ./tools/gates/b1-probe-guards.ps1
 
+      - name: Measure controlled B2-A6 VM
+        if: github.event_name == 'workflow_dispatch' && inputs.b2_a_perf
+        run: |
+          rustc -Vv
+          lscpu
+          cargo test --manifest-path core/rust/Cargo.toml -p xiao-driver --test 20o_b2_a_resources --test 20o_b2_a_performance_protocol
+          cargo build --manifest-path core/rust/Cargo.toml --release -p xiao-runtime
+          export XIAO_RUNTIME_LIBRARY="$PWD/core/rust/target/release/libxiao_runtime.a"
+          cargo run --manifest-path core/rust/Cargo.toml --release -p xiao-driver --example b2_numeric_performance -- --backend vm --case all --profile all --artifact-root b2-a6-vm-artifacts --output b2-a6-vm.json
+
+      - name: Upload B2-A6 VM measurements
+        if: always() && github.event_name == 'workflow_dispatch' && inputs.b2_a_perf
+        uses: actions/upload-artifact@v7
+        with:
+          name: b2-a6-vm-Linux-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            b2-a6-vm.json
+            b2-a6-vm-artifacts
+          if-no-files-found: warn
+
+      - name: Verify controlled measurement selection guards
+        run: python tools/gates/b2-a6-selection.py --self-test
+
       - name: Run default workspace tests
-        run: cargo test --manifest-path core/rust/Cargo.toml --workspace -- --skip b1_capabilities_have_vm_golden_outputs
+        run: >-
+          cargo test --manifest-path core/rust/Cargo.toml --workspace --
+          --skip b1_capabilities_have_vm_golden_outputs --skip tutorial_matches_vm_golden
 
       - name: Run B1 VM probe exactly once
         shell: bash
@@ -73,6 +128,37 @@ jobs:
           cargo test --manifest-path tests/benchmarks/Cargo.toml
           cargo run --quiet --manifest-path tests/benchmarks/Cargo.toml --bin performance_driver -- --self-test
 
+      - name: Measure controlled B1 VM F10
+        if: github.event_name == 'workflow_dispatch' && inputs.b1_f10
+        run: |
+          rustc -Vv
+          lscpu
+          cargo run --manifest-path core/rust/Cargo.toml --release -p xiao-driver --example b1_library_performance -- --backend vm --case all --phase all --output b1-f10-vm.json
+
+      - name: Upload B1 VM measurement report
+        if: always() && github.event_name == 'workflow_dispatch' && inputs.b1_f10
+        uses: actions/upload-artifact@v7
+        with:
+          name: b1-f10-vm-Linux
+          path: b1-f10-vm.json
+          if-no-files-found: warn
+
+      - name: Run B3-7A VM tutorial entries
+        if: ${{ !cancelled() }}
+        env:
+          XIAO_B3_JOB_ID: ${{ job.check_run_id }}
+        run: |
+          python -B -X utf8 tools/gates/b3-tutorials.py vm --target x86_64-unknown-linux-gnu \
+            --output-dir "$RUNNER_TEMP/b3-7a-vm-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+
+      - name: Upload B3-7A default VM evidence
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: b3-7a-default-Linux-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/b3-7a-vm-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+
   deterministic-size:
     name: Deterministic artifact size regression (Windows baseline)
     runs-on: windows-2025
@@ -85,6 +171,9 @@ jobs:
         uses: dtolnay/rust-toolchain@1.96.0
         with:
           components: rustfmt
+
+      - name: Configure locked Cargo and numeric environment
+        run: python tools/gates/controlled-cargo.py --install
 
       - name: Cache Rust dependencies
         uses: Swatinem/rust-cache@v2
@@ -104,6 +193,9 @@ jobs:
 
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@1.96.0
+
+      - name: Configure locked Cargo and numeric environment
+        run: python tools/gates/controlled-cargo.py --install
 
       - name: Cache Rust dependencies
         uses: Swatinem/rust-cache@v2
@@ -129,20 +221,30 @@ jobs:
         include:
           - name: Windows
             os: windows-2025
+            target: x86_64-pc-windows-msvc
           - name: Linux
             os: ubuntu-24.04
+            target: x86_64-unknown-linux-gnu
           - name: macOS
             os: macos-15
+            target: aarch64-apple-darwin
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 20
+    timeout-minutes: 150
     defaults:
       run:
         shell: pwsh
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+      - name: Validate controlled measurement selection
+        run: python tools/gates/b2-a6-selection.py
+
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@1.96.0
+
+      - name: Configure locked Cargo and numeric environment
+        run: python tools/gates/controlled-cargo.py --install
+
       - name: Cache Rust dependencies
         uses: Swatinem/rust-cache@v2
         with:
@@ -161,6 +263,7 @@ jobs:
         if: runner.os == 'Windows'
         env:
           XIAO_LLVM_ROOT: ${{ steps.msys2.outputs.msys2-location }}
+          XIAO_B3_JOB_ID: ${{ job.check_run_id }}
         run: |
           $ErrorActionPreference = 'Stop'
           $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio/Installer/vswhere.exe'
@@ -190,15 +293,30 @@ jobs:
           $env:XIAO_STRIP = "$llvmBin/llvm-strip.exe"
           $env:XIAO_TARGET_TRIPLE = ((& rustc -vV | Select-String '^host:').ToString().Split(':', 2)[1]).Trim()
           if ($LASTEXITCODE -ne 0) { throw 'rustc host probe failed' }
-          cargo build --manifest-path core/rust/Cargo.toml --release -p xiao-runtime
+          $linkerBin >> $env:GITHUB_PATH
+          "XIAO_MSVC_LINKER_BIN=$linkerBin" >> $env:GITHUB_ENV
+          foreach ($name in @('INCLUDE', 'LIB', 'LIBPATH', 'XIAO_CLANG', 'XIAO_LLVM_AS', 'XIAO_LLC')) {
+            "$name=$([Environment]::GetEnvironmentVariable($name))" >> $env:GITHUB_ENV
+          }
+          python -B -X utf8 tools/gates/b3-tutorials.py runtime --target "${{ matrix.target }}" --output-dir "$env:RUNNER_TEMP/b3-7a-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT/runtime"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           cargo build --manifest-path core/rust/Cargo.toml -p xiao-diagnostics
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $env:XIAO_RUNTIME_LIBRARY = Join-Path $pwd 'core/rust/target/release/xiao_runtime.lib'
+          $env:XIAO_FIXED_RUNTIME_LIBRARY = Join-Path $pwd 'core/rust/target/fixed/release/xiao_runtime.lib'
           $env:XIAO_DIAGNOSTICS_PATH = Join-Path $pwd 'core/rust/target/debug/xiao-diagnostics.exe'
           $env:XIAO_DIAGNOSTICS_HOLD_MS = '0'
-          foreach ($artifact in @($env:XIAO_RUNTIME_LIBRARY, $env:XIAO_DIAGNOSTICS_PATH)) {
+          $env:XIAO_FLOAT_EQUALITY_OUTPUT = Join-Path $env:RUNNER_TEMP "float-equality-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT-$env:RUNNER_OS"
+          foreach ($artifact in @($env:XIAO_RUNTIME_LIBRARY, $env:XIAO_FIXED_RUNTIME_LIBRARY, $env:XIAO_DIAGNOSTICS_PATH)) {
             if (-not (Test-Path $artifact)) { throw "Required artifact missing: $artifact" }
+          }
+          if ($env:XIAO_B2_A_PERF -eq '1') {
+            cargo test --manifest-path core/rust/Cargo.toml -p xiao-driver --test 20o_b2_a_resources --test 20o_b2_a_performance_protocol
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            rustc -Vv
+            Get-CimInstance Win32_Processor | Select-Object -ExpandProperty Name
+            cargo run --manifest-path core/rust/Cargo.toml --release -p xiao-driver --example b2_numeric_performance -- --backend native --case all --profile all --artifact-root b2-a6-native-artifacts --output b2-a6-native.json
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           }
           cargo test --manifest-path core/rust/Cargo.toml -p xiao-runtime -p xiao-runtime-abi
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
@@ -224,10 +342,16 @@ jobs:
             --skip text_path_candidates_match_native_golden_outputs `
             --skip text_path_interfaces_match_native_golden_outputs `
             --skip b1_capabilities_match_native_golden_outputs `
+            --skip tutorial_matches_native_golden `
+            --skip log_native_enforces_each_bit_and_releases_inputs `
             --skip native_concurrency_vm_native_differential_matches_from_same_ir
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           cargo test --manifest-path core/rust/Cargo.toml -p xiao-driver --test 22c_vm_concurrency
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          foreach ($carrierTest in @('carrier_imports_exports_and_isolation', 'carrier_types_ir_tac', 'carrier_replays_xiaoc_and_xar', 'carrier_capabilities_and_run_control', 'official_qualified_member_missing_export_is_source_rejected', 'carrier_concurrency_value_boundaries')) {
+            cargo test --manifest-path core/rust/Cargo.toml -p xiao-driver --test 20o_b3_carrier -- $carrierTest --exact --nocapture
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
           foreach ($testName in @('native_concurrency_llvm_assembly_fixtures', 'native_concurrency_shared_c_layout_probe', 'native_concurrency_vm_native_differential_matches_from_same_ir')) {
             $testOutput = cargo test --manifest-path core/rust/Cargo.toml -p xiao-driver --test 22d_llvm_concurrency -- --ignored $testName --exact --nocapture 2>&1
             $testExit = $LASTEXITCODE
@@ -253,11 +377,21 @@ jobs:
               throw "20M native test must execute exactly once: $testName"
             }
           }
+          if ($env:XIAO_B1_F10 -eq '1') {
+            rustc -Vv
+            Get-CimInstance Win32_Processor | Select-Object -ExpandProperty Name
+            cargo run --manifest-path core/rust/Cargo.toml --release -p xiao-driver --example b1_library_performance -- --backend native --case all --phase all --output b1-f10-native.json
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+          python -X utf8 tools/gates/b3-log-tutorial.py --capabilities-only --target "${{ matrix.target }}" --output-dir "$env:RUNNER_TEMP/b3-5d-log-capabilities"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           exit $LASTEXITCODE
 
       - name: Build runtime and run Linux native gates
         if: runner.os == 'Linux'
         shell: bash
+        env:
+          XIAO_B3_JOB_ID: ${{ job.check_run_id }}
         run: |
           set -euo pipefail
           sudo apt-get update
@@ -270,13 +404,23 @@ jobs:
           export XIAO_TARGET_TRIPLE="$(rustc -vV | sed -n 's/^host: //p')"
           test -n "$XIAO_TARGET_TRIPLE"
           test -x "$XIAO_STRIP"
-          cargo build --manifest-path core/rust/Cargo.toml --release -p xiao-runtime
+          printf '%s\n' "XIAO_CLANG=$XIAO_CLANG" "XIAO_LLVM_AS=$XIAO_LLVM_AS" "XIAO_LLC=$XIAO_LLC" >> "$GITHUB_ENV"
+          python3 -B -X utf8 tools/gates/b3-tutorials.py runtime --target "${{ matrix.target }}" \
+            --output-dir "$RUNNER_TEMP/b3-7a-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT/runtime"
           cargo build --manifest-path core/rust/Cargo.toml -p xiao-diagnostics
           export XIAO_RUNTIME_LIBRARY="$PWD/core/rust/target/release/libxiao_runtime.a"
+          export XIAO_FIXED_RUNTIME_LIBRARY="$PWD/core/rust/target/fixed/release/libxiao_runtime.a"
           export XIAO_DIAGNOSTICS_PATH="$PWD/core/rust/target/debug/xiao-diagnostics"
           export XIAO_DIAGNOSTICS_HOLD_MS=0
+          export XIAO_FLOAT_EQUALITY_OUTPUT="$RUNNER_TEMP/float-equality-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-${RUNNER_OS}"
           test -f "$XIAO_RUNTIME_LIBRARY"
+          test -f "$XIAO_FIXED_RUNTIME_LIBRARY"
           test -x "$XIAO_DIAGNOSTICS_PATH"
+          if [ "$XIAO_B2_A_PERF" = '1' ]; then
+            cargo test --manifest-path core/rust/Cargo.toml -p xiao-driver --test 20o_b2_a_resources --test 20o_b2_a_performance_protocol
+            rustc -Vv
+            cargo run --manifest-path core/rust/Cargo.toml --release -p xiao-driver --example b2_numeric_performance -- --backend native --case all --profile all --artifact-root b2-a6-native-artifacts --output b2-a6-native.json
+          fi
           cargo test --manifest-path core/rust/Cargo.toml -p xiao-runtime -p xiao-runtime-abi
           # Xvfb/xterm 和诊断组件已就绪，Linux push 门真实执行终端握手与 O0–O3 调试矩阵。
           # 只排除外部 DNS 和由父用例驱动的平台异常子进程。
@@ -289,8 +433,13 @@ jobs:
             --skip text_path_candidates_match_native_golden_outputs \
             --skip text_path_interfaces_match_native_golden_outputs \
             --skip b1_capabilities_match_native_golden_outputs \
+            --skip tutorial_matches_native_golden \
+            --skip log_native_enforces_each_bit_and_releases_inputs \
             --skip native_concurrency_vm_native_differential_matches_from_same_ir
           cargo test --manifest-path core/rust/Cargo.toml -p xiao-driver --test 22c_vm_concurrency
+          for carrier_test in carrier_imports_exports_and_isolation carrier_types_ir_tac carrier_replays_xiaoc_and_xar carrier_capabilities_and_run_control official_qualified_member_missing_export_is_source_rejected carrier_concurrency_value_boundaries; do
+            cargo test --manifest-path core/rust/Cargo.toml -p xiao-driver --test 20o_b3_carrier -- "$carrier_test" --exact --nocapture
+          done
           run_exact_native_test() {
             local test_name="$1"
             local test_file="${2:-22d_llvm_concurrency}"
@@ -314,9 +463,18 @@ jobs:
           run_exact_native_test text_path_interfaces_match_native_golden_outputs 20m_text_and_path
           run_exact_native_test b1_capabilities_match_native_golden_outputs 20o_b1_probe
 
+          if [ "$XIAO_B1_F10" = '1' ]; then
+            rustc -Vv
+            lscpu
+            cargo run --manifest-path core/rust/Cargo.toml --release -p xiao-driver --example b1_library_performance -- --backend native --case all --phase all --output b1-f10-native.json
+          fi
+          python3 -X utf8 tools/gates/b3-log-tutorial.py --capabilities-only --target "${{ matrix.target }}" --output-dir "$RUNNER_TEMP/b3-5d-log-capabilities"
+
       - name: Build runtime and run macOS native gates
         if: runner.os == 'macOS'
         shell: bash
+        env:
+          XIAO_B3_JOB_ID: ${{ job.check_run_id }}
         run: |
           set -euo pipefail
           brew install llvm
@@ -330,13 +488,23 @@ jobs:
           test -x "$XIAO_LLVM_AS"
           test -x "$XIAO_LLC"
           test -x "$XIAO_STRIP"
-          cargo build --manifest-path core/rust/Cargo.toml --release -p xiao-runtime
+          printf '%s\n' "XIAO_CLANG=$XIAO_CLANG" "XIAO_LLVM_AS=$XIAO_LLVM_AS" "XIAO_LLC=$XIAO_LLC" >> "$GITHUB_ENV"
+          python3 -B -X utf8 tools/gates/b3-tutorials.py runtime --target "${{ matrix.target }}" \
+            --output-dir "$RUNNER_TEMP/b3-7a-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT/runtime"
           cargo build --manifest-path core/rust/Cargo.toml -p xiao-diagnostics
           export XIAO_RUNTIME_LIBRARY="$PWD/core/rust/target/release/libxiao_runtime.a"
+          export XIAO_FIXED_RUNTIME_LIBRARY="$PWD/core/rust/target/fixed/release/libxiao_runtime.a"
           export XIAO_DIAGNOSTICS_PATH="$PWD/core/rust/target/debug/xiao-diagnostics"
           export XIAO_DIAGNOSTICS_HOLD_MS=0
+          export XIAO_FLOAT_EQUALITY_OUTPUT="$RUNNER_TEMP/float-equality-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-${RUNNER_OS}"
           test -f "$XIAO_RUNTIME_LIBRARY"
+          test -f "$XIAO_FIXED_RUNTIME_LIBRARY"
           test -x "$XIAO_DIAGNOSTICS_PATH"
+          if [ "$XIAO_B2_A_PERF" = '1' ]; then
+            cargo test --manifest-path core/rust/Cargo.toml -p xiao-driver --test 20o_b2_a_resources --test 20o_b2_a_performance_protocol
+            rustc -Vv
+            cargo run --manifest-path core/rust/Cargo.toml --release -p xiao-driver --example b2_numeric_performance -- --backend native --case all --profile all --artifact-root b2-a6-native-artifacts --output b2-a6-native.json
+          fi
           cargo test --manifest-path core/rust/Cargo.toml -p xiao-runtime -p xiao-runtime-abi
           # macOS runner 与 Windows 一样没有可交互终端；Linux/Xvfb 保留这两项执行证据。
           cargo test --manifest-path core/rust/Cargo.toml --workspace --no-fail-fast -- --ignored --nocapture \
@@ -350,8 +518,13 @@ jobs:
             --skip text_path_candidates_match_native_golden_outputs \
             --skip text_path_interfaces_match_native_golden_outputs \
             --skip b1_capabilities_match_native_golden_outputs \
+            --skip tutorial_matches_native_golden \
+            --skip log_native_enforces_each_bit_and_releases_inputs \
             --skip native_concurrency_vm_native_differential_matches_from_same_ir
           cargo test --manifest-path core/rust/Cargo.toml -p xiao-driver --test 22c_vm_concurrency
+          for carrier_test in carrier_imports_exports_and_isolation carrier_types_ir_tac carrier_replays_xiaoc_and_xar carrier_capabilities_and_run_control official_qualified_member_missing_export_is_source_rejected carrier_concurrency_value_boundaries; do
+            cargo test --manifest-path core/rust/Cargo.toml -p xiao-driver --test 20o_b3_carrier -- "$carrier_test" --exact --nocapture
+          done
           run_exact_native_test() {
             local test_name="$1"
             local test_file="${2:-22d_llvm_concurrency}"
@@ -375,6 +548,252 @@ jobs:
           run_exact_native_test text_path_interfaces_match_native_golden_outputs 20m_text_and_path
           run_exact_native_test b1_capabilities_match_native_golden_outputs 20o_b1_probe
 
+          if [ "$XIAO_B1_F10" = '1' ]; then
+            rustc -Vv
+            sysctl -n machdep.cpu.brand_string
+            cargo run --manifest-path core/rust/Cargo.toml --release -p xiao-driver --example b1_library_performance -- --backend native --case all --phase all --output b1-f10-native.json
+          fi
+          python3 -X utf8 tools/gates/b3-log-tutorial.py --capabilities-only --target "${{ matrix.target }}" --output-dir "$RUNNER_TEMP/b3-5d-log-capabilities"
+
+      - name: Run B3-7A VM tutorial entries
+        if: ${{ !cancelled() }}
+        env:
+          XIAO_B3_JOB_ID: ${{ job.check_run_id }}
+        run: |
+          $tutorialRoot = Join-Path $env:RUNNER_TEMP "b3-7a-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+          python -B -X utf8 tools/gates/b3-tutorials.py vm --target "${{ matrix.target }}" --output-dir "$tutorialRoot/vm"
+
+      - name: Run B3-7A controlled native tutorial entries
+        if: ${{ !cancelled() }}
+        env:
+          XIAO_B3_JOB_ID: ${{ job.check_run_id }}
+        run: |
+          $tutorialRoot = Join-Path $env:RUNNER_TEMP "b3-7a-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+          $library = if ($IsWindows) { 'xiao_runtime.lib' } else { 'libxiao_runtime.a' }
+          $env:XIAO_RUNTIME_LIBRARY = Join-Path $pwd "core/rust/target/release/$library"
+          $env:XIAO_FIXED_RUNTIME_LIBRARY = Join-Path $pwd "core/rust/target/fixed/release/$library"
+          python -B -X utf8 tools/gates/b3-tutorials.py native --target "${{ matrix.target }}" --output-dir "$tutorialRoot/native"
+
+      - name: Pack B3-7A tutorial evidence
+        if: always()
+        run: |
+          $name = "b3-7a-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+          if (Test-Path (Join-Path $env:RUNNER_TEMP $name)) {
+            Push-Location $env:RUNNER_TEMP
+            try { python -m tarfile -c "$name.tar.gz" $name }
+            finally { Pop-Location }
+          }
+
+      - name: Upload B3-7A tutorial evidence
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: b3-7a-${{ matrix.name }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/b3-7a-${{ github.run_id }}-${{ github.run_attempt }}.tar.gz
+          if-no-files-found: warn
+
+      - name: Run B4D JSON and TOML tutorial entries
+        if: ${{ !cancelled() }}
+        env:
+          XIAO_B4_JOB_ID: ${{ job.check_run_id }}
+        run: |
+          $run = "$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+          $library = if ($IsWindows) { 'xiao_runtime.lib' } else { 'libxiao_runtime.a' }
+          $env:XIAO_RUNTIME_LIBRARY = Join-Path $pwd "core/rust/target/release/$library"
+          $runtimeLog = Join-Path $env:RUNNER_TEMP "b3-7a-$run/runtime/release/stdout.log"
+          python -B -X utf8 tools/gates/b4-tutorials.py --target "${{ matrix.target }}" --runtime-build-log "$runtimeLog" --output-dir "$env:RUNNER_TEMP/b4d-$run"
+
+      - name: Pack B4D tutorial evidence
+        if: always()
+        run: |
+          $name = "b4d-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+          if (Test-Path (Join-Path $env:RUNNER_TEMP $name)) {
+            Push-Location $env:RUNNER_TEMP
+            try {
+              python -m tarfile -c "$name.tar.gz" $name
+              if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            } finally { Pop-Location }
+          }
+
+      - name: Upload B4D tutorial evidence
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: b4d-${{ matrix.name }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/b4d-${{ github.run_id }}-${{ github.run_attempt }}.tar.gz
+          if-no-files-found: warn
+
+      - name: Run B5D numeric tutorials and host probe
+        if: ${{ !cancelled() }}
+        env:
+          XIAO_B5_JOB_ID: ${{ job.check_run_id }}
+          XIAO_B5_TARGET: ${{ matrix.target }}
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $false
+          $run = "$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+          $bundle = Join-Path $env:RUNNER_TEMP "b5d-$run"
+          New-Item -ItemType Directory -Path $bundle | Out-Null
+          $library = if ($IsWindows) { 'xiao_runtime.lib' } else { 'libxiao_runtime.a' }
+          $env:XIAO_RUNTIME_LIBRARY = Join-Path $pwd "core/rust/target/release/$library"
+          $runtimeLog = Join-Path $env:RUNNER_TEMP "b3-7a-$run/runtime/release/stdout.log"
+          python -B -X utf8 tools/gates/b5-tutorials.py --target $env:XIAO_B5_TARGET --runtime-build-log "$runtimeLog" --output-dir "$bundle/tutorials"
+          $tutorialExit = $LASTEXITCODE
+          Set-Content "$bundle/tutorials.exit" $tutorialExit
+          $probe = 'docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/probe/run.py'
+          python -B -X utf8 $probe $env:XIAO_B5_TARGET "$bundle/host-probe.log"
+          $probeExit = $LASTEXITCODE
+          Set-Content "$bundle/host-probe.exit" $probeExit
+          if ($tutorialExit -ne 0) { exit $tutorialExit }
+          exit $probeExit
+
+      - name: Pack B3-5D log capability evidence
+        if: always()
+        run: |
+          if (Test-Path (Join-Path $env:RUNNER_TEMP 'b3-5d-log-capabilities')) {
+            tar -czf (Join-Path $env:RUNNER_TEMP 'b3-5d-log-capabilities.tar.gz') -C $env:RUNNER_TEMP b3-5d-log-capabilities
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+
+      - name: Upload B3-5D log capability evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: b3-5d-log-capabilities-${{ matrix.name }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/b3-5d-log-capabilities.tar.gz
+          if-no-files-found: warn
+
+      - name: Run and audit B3-5E release log performance
+        if: always() && !cancelled()
+        env:
+          XIAO_B3_LOG_TARGET: ${{ matrix.target }}
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $false
+          $bundle = Join-Path $env:RUNNER_TEMP "b3-5e-log-perf-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+          New-Item -ItemType Directory -Path $bundle | Out-Null
+          @{
+            GITHUB_RUN_ID = $env:GITHUB_RUN_ID
+            GITHUB_RUN_ATTEMPT = $env:GITHUB_RUN_ATTEMPT
+            GITHUB_SHA = $env:GITHUB_SHA
+            GITHUB_JOB = $env:GITHUB_JOB
+            RUNNER_OS = $env:RUNNER_OS
+          } | ConvertTo-Json | Set-Content "$bundle/ci.json"
+          $samples = Join-Path $bundle 'performance'
+          python -B -X utf8 tools/gates/b3-log-performance.py --target $env:XIAO_B3_LOG_TARGET --output-dir $samples 1> "$bundle/runner.stdout.log" 2> "$bundle/runner.stderr.log"
+          $runExit = $LASTEXITCODE
+          python -B -X utf8 tools/gates/b3-log-audit.py --platform $samples --expect-target $env:XIAO_B3_LOG_TARGET 1> "$bundle/audit.stdout.json" 2> "$bundle/audit.stderr.log"
+          $auditExit = $LASTEXITCODE
+          @{ sampling = $runExit; audit = $auditExit } | ConvertTo-Json | Set-Content "$bundle/exits.json"
+          Get-Content "$bundle/runner.stdout.log", "$bundle/runner.stderr.log", "$bundle/audit.stderr.log"
+          tar -czf "$bundle.tar.gz" -C $bundle .
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ($runExit -ne 0) { exit $runExit }
+          exit $auditExit
+
+      - name: Upload B3-5E release log performance evidence
+        if: always() && !cancelled()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: b3-5e-log-perf-${{ matrix.name }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/b3-5e-log-perf-${{ github.run_id }}-${{ github.run_attempt }}.tar.gz
+          if-no-files-found: error
+          compression-level: 0
+
+      - name: Run B3-6 carrier native entry with evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          export XIAO_TARGET_TRIPLE="$(rustc -vV | sed -n 's/^host: //p')"
+          test -n "$XIAO_TARGET_TRIPLE"
+          evidence="$RUNNER_TEMP/b3-6-native-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          mkdir "$evidence"
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            export PATH="$(cygpath -au "$XIAO_MSVC_LINKER_BIN"):$PATH"
+            evidence="$(cygpath -am "$evidence")"
+            export XIAO_RUNTIME_LIBRARY="$(cygpath -am "$PWD/core/rust/target/release/xiao_runtime.lib")"
+            export XIAO_FIXED_RUNTIME_LIBRARY="$(cygpath -am "$PWD/core/rust/target/fixed/release/xiao_runtime.lib")"
+            export CC_PRINT_OPTIONS=1
+            export CC_PRINT_OPTIONS_FILE="$evidence/clang.log"
+          else
+            export XIAO_RUNTIME_LIBRARY="$PWD/core/rust/target/release/libxiao_runtime.a"
+            export XIAO_FIXED_RUNTIME_LIBRARY="$PWD/core/rust/target/fixed/release/libxiao_runtime.a"
+          fi
+          export XIAO_B3_6C_EVIDENCE="$evidence"
+          test -f "$XIAO_RUNTIME_LIBRARY"
+          test -f "$XIAO_FIXED_RUNTIME_LIBRARY"
+          code=0
+          cargo test --manifest-path core/rust/Cargo.toml -p xiao-driver --test 20o_b3_carrier -- --ignored carrier_native_matches_vm --exact --nocapture \
+            > "$evidence/cargo.stdout.log" 2> "$evidence/cargo.stderr.log" || code=$?
+          printf '%s\n' "$code" > "$evidence/cargo.exit"
+          cat "$evidence/cargo.stdout.log"
+          cat "$evidence/cargo.stderr.log" >&2
+          if [ "$code" -eq 0 ] && [ "$RUNNER_OS" = "Windows" ]; then
+            python -B -X utf8 tools/gates/b3-carrier-links.py "$evidence"
+          fi
+          exit "$code"
+
+      - name: Pack B3-6 carrier native evidence
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/b3-6-native-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            tar --force-local -czf "$evidence.tar.gz" -C "$evidence" .
+          else
+            tar -czf "$evidence.tar.gz" -C "$evidence" .
+          fi
+      - name: Upload B3-6 carrier native evidence
+        if: always() && !cancelled()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: b3-6-carrier-native-${{ matrix.name }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/b3-6-native-${{ github.run_id }}-${{ github.run_attempt }}.tar.gz
+          if-no-files-found: error
+          compression-level: 0
+      - name: Upload B2-A6 native measurements
+        if: always() && github.event_name == 'workflow_dispatch' && inputs.b2_a_perf
+        uses: actions/upload-artifact@v7
+        with:
+          name: b2-a6-native-${{ matrix.name }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            b2-a6-native.json
+            b2-a6-native-artifacts
+          if-no-files-found: warn
+
+      - name: Upload B1 native measurement report
+        if: always() && github.event_name == 'workflow_dispatch' && inputs.b1_f10
+        uses: actions/upload-artifact@v7
+        with:
+          name: b1-f10-native-${{ matrix.name }}
+          path: b1-f10-native.json
+          if-no-files-found: warn
+
+      - name: Run B3-4E macOS env coverage
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          set -euo pipefail
+          llvm_root="$(brew --prefix llvm)"
+          export XIAO_CLANG="$llvm_root/bin/clang"
+          export XIAO_LLVM_AS="$llvm_root/bin/llvm-as"
+          export XIAO_LLC="$llvm_root/bin/llc"
+          export XIAO_TARGET_TRIPLE="$(rustc -vV | sed -n 's/^host: //p')"
+          export XIAO_RUNTIME_LIBRARY="$PWD/core/rust/target/release/libxiao_runtime.a"
+          test -f "$XIAO_RUNTIME_LIBRARY"
+          perf_root="$RUNNER_TEMP/b3-env-perf-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          mkdir -p "$perf_root"
+          runtime_sha="$(shasum -a 256 "$XIAO_RUNTIME_LIBRARY" | awk '{print $1}')"
+          python3 -c 'import json,sys; json.dump({"baseline_commit":sys.argv[1],"product_commit":sys.argv[1],"target":sys.argv[2],"runtime":{"sha256":sys.argv[3]},"toolchain":{"runner":"github-actions","rust":"1.96.0"}},open(sys.argv[4],"w"))' "$GITHUB_SHA" "$XIAO_TARGET_TRIPLE" "$runtime_sha" "$perf_root/identity.json"
+          cargo run --manifest-path core/rust/Cargo.toml --release -p xiao-driver --bin b3_env_performance -- --output-dir "$perf_root/output" --artifact-dir "$perf_root/artifacts" --identity "$perf_root/identity.json"
+
+      - name: Upload B3-4E env performance
+        if: always() && runner.os == 'macOS'
+        uses: actions/upload-artifact@v7
+        with:
+          name: b3-4e-env-performance-macos-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/b3-env-perf-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+
       - name: Run 20D and 20E resource, process and archive fixtures (Windows)
         if: runner.os == 'Windows'
         shell: pwsh
@@ -384,3 +803,344 @@ jobs:
         if: runner.os != 'Windows'
         shell: bash
         run: cargo test --manifest-path core/rust/Cargo.toml -p xiao-driver --test 20d_first_api --test 20d_process_api --test 20e_archive_wiring
+
+      - name: Run B3-7G module resource tests (macOS)
+        if: always() && !cancelled() && runner.os == 'macOS'
+        shell: bash
+        env:
+          XIAO_B3_JOB_ID: ${{ job.check_run_id }}
+        run: |
+          python3 -B -X utf8 tools/gates/b3-resource-tests.py \
+            "$RUNNER_TEMP/b3-7g-resources-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+
+      - name: Upload B3-7G module resource evidence (macOS)
+        if: always() && !cancelled() && runner.os == 'macOS'
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: b3-7g-resources-macOS-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/b3-7g-resources-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: error
+
+      - name: Measure B3-7F release module performance
+        if: always() && !cancelled()
+        env:
+          XIAO_B3_JOB_ID: ${{ job.check_run_id }}
+          XIAO_B3_MODULE_TARGET: ${{ matrix.target }}
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $false
+          $bundle = Join-Path $env:RUNNER_TEMP "b3-7f-perf-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+          New-Item -ItemType Directory -Path $bundle | Out-Null
+          @{
+            run_id = $env:GITHUB_RUN_ID
+            job_id = $env:XIAO_B3_JOB_ID
+            attempt = $env:GITHUB_RUN_ATTEMPT
+            sha = $env:GITHUB_SHA
+            job = $env:GITHUB_JOB
+            platform = $env:RUNNER_OS
+          } | ConvertTo-Json | Set-Content "$bundle/ci.json"
+          python -B -X utf8 tools/gates/b3-module-performance.py --target $env:XIAO_B3_MODULE_TARGET --output-dir "$bundle/performance" 1> "$bundle/runner.stdout.log" 2> "$bundle/runner.stderr.log"
+          $code = $LASTEXITCODE
+          Set-Content "$bundle/runner.exit" $code
+          Get-Content "$bundle/runner.stderr.log"
+          exit $code
+
+      - name: Pack B3-7F module performance evidence
+        if: always() && !cancelled()
+        run: |
+          $name = "b3-7f-perf-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+          Push-Location $env:RUNNER_TEMP
+          try { python -m tarfile -c "$name.tar.gz" $name }
+          finally { Pop-Location }
+
+      - name: Upload B3-7F module performance evidence
+        if: always() && !cancelled()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: b3-7f-perf-${{ matrix.name }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/b3-7f-perf-${{ github.run_id }}-${{ github.run_attempt }}.tar.gz
+          if-no-files-found: error
+          compression-level: 0
+
+      - name: Run and audit B4E JSON and TOML release performance
+        if: always() && !cancelled()
+        env:
+          XIAO_B4_JOB_ID: ${{ job.check_run_id }}
+          XIAO_B4_TARGET: ${{ matrix.target }}
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $false
+          $bundle = Join-Path $env:RUNNER_TEMP "b4e-perf-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+          New-Item -ItemType Directory -Path $bundle | Out-Null
+          $samples = Join-Path $bundle 'performance'
+          $driver = 'tools/gates/b3-module-performance.py'
+          python -B -X utf8 $driver --suite b4 --target $env:XIAO_B4_TARGET --output-dir $samples 1> "$bundle/runner.stdout.log" 2> "$bundle/runner.stderr.log"
+          $code = $LASTEXITCODE
+          Set-Content "$bundle/runner.exit" $code
+          Get-Content "$bundle/runner.stderr.log"
+          if ($code -ne 0) { exit $code }
+          python -B -X utf8 $driver --suite b4 --audit $samples 1> "$bundle/audit.stdout.log" 2> "$bundle/audit.stderr.log"
+          $code = $LASTEXITCODE
+          Set-Content "$bundle/audit.exit" $code
+          Get-Content "$bundle/audit.stdout.log", "$bundle/audit.stderr.log"
+          exit $code
+
+      - name: Pack B4E performance evidence
+        if: always() && !cancelled()
+        run: |
+          $name = "b4e-perf-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+          Push-Location $env:RUNNER_TEMP
+          try {
+            python -m tarfile -c "$name.tar.gz" $name
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          } finally { Pop-Location }
+
+      - name: Upload B4E performance evidence
+        if: always() && !cancelled()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: b4e-perf-${{ matrix.name }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/b4e-perf-${{ github.run_id }}-${{ github.run_attempt }}.tar.gz
+          if-no-files-found: error
+          compression-level: 0
+
+      - name: Run and audit B5D numeric release performance
+        if: ${{ !cancelled() }}
+        env:
+          XIAO_B5_JOB_ID: ${{ job.check_run_id }}
+          XIAO_B5_TARGET: ${{ matrix.target }}
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $false
+          $bundle = Join-Path $env:RUNNER_TEMP "b5d-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+          if (!(Test-Path $bundle)) { New-Item -ItemType Directory -Path $bundle | Out-Null }
+          $samples = Join-Path $bundle 'performance'
+          $driver = 'tools/gates/b3-module-performance.py'
+          python -B -X utf8 $driver --suite b5 --target $env:XIAO_B5_TARGET --output-dir $samples
+          $measureExit = $LASTEXITCODE
+          Set-Content "$bundle/performance.exit" $measureExit
+          if (!(Test-Path "$samples/performance.json")) {
+            if ($measureExit -ne 0) { exit $measureExit }
+            throw 'B5D performance report is missing'
+          }
+          python -B -X utf8 $driver --suite b5 --audit $samples 1> "$bundle/audit.stdout.log" 2> "$bundle/audit.stderr.log"
+          $auditExit = $LASTEXITCODE
+          Set-Content "$bundle/audit.exit" $auditExit
+          Get-Content "$bundle/audit.stdout.log", "$bundle/audit.stderr.log"
+          if ($measureExit -ne 0) { exit $measureExit }
+          exit $auditExit
+
+      - name: Pack B5D evidence
+        if: ${{ !cancelled() }}
+        run: |
+          $name = "b5d-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+          Push-Location $env:RUNNER_TEMP
+          try { python -m tarfile -c "$name.tar.gz" $name }
+          finally { Pop-Location }
+
+      - name: Upload B5D evidence
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: b5d-${{ matrix.name }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/b5d-${{ github.run_id }}-${{ github.run_attempt }}.tar.gz
+          if-no-files-found: error
+          compression-level: 0
+
+      - name: Run B6D tutorials and native host probe
+        if: ${{ !cancelled() }}
+        env:
+          XIAO_B6_JOB_ID: ${{ job.check_run_id }}
+          XIAO_B6_TARGET: ${{ matrix.target }}
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $false
+          $run = "$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+          $bundle = Join-Path $env:RUNNER_TEMP "b6d-$run"
+          New-Item -ItemType Directory -Path $bundle | Out-Null
+          $library = if ($IsWindows) { 'xiao_runtime.lib' } else { 'libxiao_runtime.a' }
+          $env:XIAO_RUNTIME_LIBRARY = Join-Path $pwd "core/rust/target/release/$library"
+          $runtimeLog = Join-Path $env:RUNNER_TEMP "b3-7a-$run/runtime/release/stdout.log"
+          python -B -X utf8 tools/gates/b6-tutorials.py --target $env:XIAO_B6_TARGET --runtime-build-log "$runtimeLog" --output-dir "$bundle/tutorials"
+          $tutorialExit = $LASTEXITCODE
+          Set-Content "$bundle/tutorials.exit" $tutorialExit
+          $freeze = 'docs/DevDocs/assets/20o-b6/entry-20261203-b6-0'
+          python -B -X utf8 "$freeze/probe/run.py" $env:XIAO_B6_TARGET "$bundle/host-probe.log"
+          $probeExit = $LASTEXITCODE
+          Set-Content "$bundle/host-probe.exit" $probeExit
+          if ($probeExit -eq 0) {
+            python -B -X utf8 "$freeze/probe/reference.py" "$freeze/logs/windows.log" "$bundle/host-probe.log" > "$bundle/host-probe-reference.log"
+            $probeExit = $LASTEXITCODE
+            Set-Content "$bundle/host-probe-reference.exit" $probeExit
+          }
+          if ($tutorialExit -ne 0) { exit $tutorialExit }
+          exit $probeExit
+
+      - name: Run B7 tutorials (Windows)
+        if: ${{ !cancelled() && runner.os == 'Windows' }}
+        env:
+          XIAO_B7_TARGET: ${{ matrix.target }}
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $false
+          $run = "$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+          $bundle = Join-Path $env:RUNNER_TEMP "b7-7a-$run"
+          New-Item -ItemType Directory -Force -Path $bundle | Out-Null
+          $env:XIAO_RUNTIME_LIBRARY = Join-Path $pwd 'core/rust/target/release/xiao_runtime.lib'
+          $runtimeLog = Join-Path $env:RUNNER_TEMP "b3-7a-$run/runtime/release/stdout.log"
+          python -B -X utf8 tools/gates/b7-tutorials.py --target $env:XIAO_B7_TARGET --runtime-build-log "$runtimeLog" --output-dir "$bundle/tutorials" 1> "$bundle/tutorials.stdout.log" 2> "$bundle/tutorials.stderr.log"
+          $code = $LASTEXITCODE
+          Set-Content "$bundle/tutorials.exit" $code
+          Get-Content "$bundle/tutorials.stdout.log", "$bundle/tutorials.stderr.log"
+          exit $code
+
+      - name: Run B7 tutorials (Linux and macOS)
+        if: ${{ !cancelled() && runner.os != 'Windows' }}
+        shell: bash
+        env:
+          XIAO_B7_TARGET: ${{ matrix.target }}
+        run: |
+          set -euo pipefail
+          run="$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          bundle="$RUNNER_TEMP/b7-7a-$run"
+          mkdir -p "$bundle"
+          export XIAO_RUNTIME_LIBRARY="$PWD/core/rust/target/release/libxiao_runtime.a"
+          runtime_log="$RUNNER_TEMP/b3-7a-$run/runtime/release/stdout.log"
+          code=0
+          python3 -B -X utf8 tools/gates/b7-tutorials.py --target "$XIAO_B7_TARGET" \
+            --runtime-build-log "$runtime_log" --output-dir "$bundle/tutorials" \
+            > "$bundle/tutorials.stdout.log" 2> "$bundle/tutorials.stderr.log" || code=$?
+          printf '%s\n' "$code" > "$bundle/tutorials.exit"
+          cat "$bundle/tutorials.stdout.log" "$bundle/tutorials.stderr.log"
+          exit "$code"
+
+      - name: Measure B6D regex host primitive pauses
+        if: ${{ !cancelled() }}
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $false
+          $bundle = Join-Path $env:RUNNER_TEMP "b6d-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+          New-Item -ItemType Directory -Force -Path $bundle | Out-Null
+          $status = 0
+          foreach ($name in @('max_legal_host_pause_and_cache', 'large_empty_alternation_host_pause')) {
+            $test = "regex::tests::$name"
+            cargo test --locked --manifest-path core/rust/Cargo.toml --release -p xiao-runtime --lib $test -- --exact --nocapture 1> "$bundle/$name.stdout.log" 2> "$bundle/$name.stderr.log"
+            $code = $LASTEXITCODE
+            Set-Content "$bundle/$name.exit" $code
+            $output = Get-Content -Raw "$bundle/$name.stdout.log"
+            Write-Output $output
+            $exact = [regex]::Escape("test $test ... ok")
+            if ($code -ne 0 -or $output -notmatch "(?m)^$exact\r?$" -or
+                $output -notmatch 'test result: ok\. 1 passed; 0 failed; 0 ignored;') { $status = 1 }
+          }
+          exit $status
+
+      - name: Run and audit B6D release performance
+        if: ${{ !cancelled() }}
+        env:
+          XIAO_B6_JOB_ID: ${{ job.check_run_id }}
+          XIAO_B6_TARGET: ${{ matrix.target }}
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $false
+          $bundle = Join-Path $env:RUNNER_TEMP "b6d-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+          New-Item -ItemType Directory -Force -Path $bundle | Out-Null
+          $samples = Join-Path $bundle 'performance'
+          $driver = 'tools/gates/b3-module-performance.py'
+          python -B -X utf8 $driver --suite b6 --target $env:XIAO_B6_TARGET --output-dir $samples
+          $measureExit = $LASTEXITCODE
+          Set-Content "$bundle/performance.exit" $measureExit
+          if (!(Test-Path "$samples/performance.json")) {
+            if ($measureExit -ne 0) { exit $measureExit }
+            throw 'B6D performance report is missing'
+          }
+          python -B -X utf8 $driver --suite b6 --audit $samples 1> "$bundle/audit.stdout.log" 2> "$bundle/audit.stderr.log"
+          $auditExit = $LASTEXITCODE
+          Set-Content "$bundle/audit.exit" $auditExit
+          Get-Content "$bundle/audit.stdout.log", "$bundle/audit.stderr.log"
+          if ($measureExit -ne 0) { exit $measureExit }
+          exit $auditExit
+
+      - name: Measure B7 release performance and RSS
+        if: ${{ !cancelled() }}
+        env:
+          XIAO_B7_JOB_ID: ${{ job.check_run_id }}
+          XIAO_B7_TARGET: ${{ matrix.target }}
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $false
+          $run = "$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+          $bundle = Join-Path $env:RUNNER_TEMP "b7-7a-$run"
+          New-Item -ItemType Directory -Force -Path $bundle | Out-Null
+          $library = if ($IsWindows) { 'xiao_runtime.lib' } else { 'libxiao_runtime.a' }
+          $env:XIAO_RUNTIME_LIBRARY = Join-Path $pwd "core/rust/target/release/$library"
+          $runtimeLog = Join-Path $env:RUNNER_TEMP "b3-7a-$run/runtime/release/stdout.log"
+          python -B -X utf8 tools/gates/b7-performance.py --target $env:XIAO_B7_TARGET --runtime-build-log "$runtimeLog" --output-dir "$bundle/performance" 1> "$bundle/performance.stdout.log" 2> "$bundle/performance.stderr.log"
+          $code = $LASTEXITCODE
+          Set-Content "$bundle/performance.exit" $code
+          Get-Content "$bundle/performance.stdout.log", "$bundle/performance.stderr.log"
+          exit $code
+
+      - name: Run B7 evidence probes
+        if: ${{ !cancelled() }}
+        env:
+          XIAO_B7_TARGET: ${{ matrix.target }}
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $false
+          $run = "$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+          $bundle = Join-Path $env:RUNNER_TEMP "b7-evidence-$run"
+          New-Item -ItemType Directory -Force -Path $bundle | Out-Null
+          python -B -X utf8 tools/gates/b7-evidence.py --target $env:XIAO_B7_TARGET --output-dir "$bundle" 1> "$bundle/evidence.stdout.log" 2> "$bundle/evidence.stderr.log"
+          $code = $LASTEXITCODE
+          Set-Content "$bundle/evidence.exit" $code
+          Get-Content "$bundle/evidence.stdout.log", "$bundle/evidence.stderr.log"
+          if ($code -ne 0) { exit $code }
+
+      - name: Pack B7 evidence
+        if: ${{ !cancelled() }}
+        run: |
+          $name = "b7-evidence-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+          Push-Location $env:RUNNER_TEMP
+          try {
+            python -m tarfile -c "$name.tar.gz" $name
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          } finally { Pop-Location }
+
+      - name: Upload B7 evidence
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: b7-evidence-${{ matrix.name }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/b7-evidence-${{ github.run_id }}-${{ github.run_attempt }}.tar.gz
+          if-no-files-found: error
+          compression-level: 0
+
+      - name: Pack B6D evidence
+        if: ${{ !cancelled() }}
+        run: |
+          $name = "b6d-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+          Push-Location $env:RUNNER_TEMP
+          try {
+            python -m tarfile -c "$name.tar.gz" $name
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          } finally { Pop-Location }
+
+      - name: Upload B6D evidence
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: b6d-${{ matrix.name }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/b6d-${{ github.run_id }}-${{ github.run_attempt }}.tar.gz
+          if-no-files-found: error
+          compression-level: 0
+
+      - name: Pack B7 evidence
+        if: ${{ !cancelled() }}
+        run: |
+          $name = "b7-7a-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+          Push-Location $env:RUNNER_TEMP
+          try {
+            python -m tarfile -c "$name.tar.gz" $name
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          } finally { Pop-Location }
+
+      - name: Upload B7 evidence
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: b7-7a-${{ matrix.name }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/b7-7a-${{ github.run_id }}-${{ github.run_attempt }}.tar.gz
+          if-no-files-found: error
+          compression-level: 0

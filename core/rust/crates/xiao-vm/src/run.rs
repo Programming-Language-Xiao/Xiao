@@ -9,9 +9,11 @@ use std::time::Instant;
 
 use xiao_bytecode::{TacProgram, TacVerificationError, verify_for_execution};
 use xiao_diagnostics::{DiagnosticParam, FatalError, ReportRecord, XiaoError};
-use xiao_intrinsics::{CapabilityMaskError, KNOWN_CAPABILITY_MASK, validate_capability_mask};
+use xiao_intrinsics::{CapabilityMaskError, DEFAULT_CAPABILITY_MASK, validate_capability_mask};
 use xiao_ir::{IrEntryMode, IrProgram};
 use xiao_runtime::RuntimeValue;
+use xiao_runtime::arguments::ArgumentsSnapshot;
+use xiao_runtime::environment::EnvironmentSnapshot;
 
 use crate::carrier::Carrier;
 use crate::machine::hybrid::HybridCarrier;
@@ -22,6 +24,16 @@ use crate::semantics::{BoundArgument, Vm, VmSession};
 use crate::sink::{
     BoundedSink, DEFAULT_EVENT_CAPACITY, MAX_EVENT_CAPACITY, RecordingSink, VmEvent, VmEventSink,
 };
+
+/// B7 证据构建专用的线程局部根时钟。
+#[cfg(feature = "b7-evidence")]
+#[doc(hidden)]
+#[path = "b7_deadline_clock.rs"]
+pub mod b7_evidence;
+#[cfg(feature = "b7-evidence")]
+use b7_evidence::DeadlineClock;
+#[cfg(not(feature = "b7-evidence"))]
+use std::time::Instant as DeadlineClock;
 
 /// 默认的最大调用深度。
 pub const DEFAULT_MAX_CALL_DEPTH: usize = 1024;
@@ -96,12 +108,25 @@ impl CancellationSource {
     /// 查询共享取消信号或截止时间是否已经触发。
     #[must_use]
     pub fn is_cancelled(&self) -> bool {
+        self.cancellation_requested() || self.deadline_reached()
+    }
+
+    /// 单独读取显式取消，允许等待优先处理该信号。
+    pub(crate) fn cancellation_requested(&self) -> bool {
         self.token
             .as_ref()
             .is_some_and(CancellationToken::is_cancelled)
-            || self
-                .deadline
-                .is_some_and(|deadline| Instant::now() >= deadline)
+    }
+
+    /// 以宿主单调钟判断驱动器截止。
+    pub(crate) fn deadline_reached(&self) -> bool {
+        self.deadline
+            .is_some_and(|deadline| DeadlineClock::now() >= deadline)
+    }
+
+    /// 供宿主等待限制每次轮询的时长。
+    pub(crate) const fn deadline(&self) -> Option<Instant> {
+        self.deadline
     }
 }
 
@@ -281,6 +306,8 @@ pub struct RunRequest<'a> {
     pub module_loader: Option<&'a dyn crate::modules::ModuleLoader>,
     /// 本次执行允许的能力位；默认开启当前已知能力。
     pub capabilities: u64,
+    /// 已接纳的参数快照，仅在此次执行时传入。
+    pub arguments_snapshot: Option<Arc<ArgumentsSnapshot>>,
 }
 
 impl<'a> RunRequest<'a> {
@@ -296,7 +323,8 @@ impl<'a> RunRequest<'a> {
             event_capacity: DEFAULT_EVENT_CAPACITY,
             cancellation: None,
             module_loader: None,
-            capabilities: KNOWN_CAPABILITY_MASK,
+            capabilities: DEFAULT_CAPABILITY_MASK,
+            arguments_snapshot: None,
         }
     }
 
@@ -347,6 +375,13 @@ impl<'a> RunRequest<'a> {
         validate_capability_mask(capabilities)?;
         self.capabilities = capabilities;
         Ok(self)
+    }
+
+    /// 传入一次运行及其子任务共享的参数快照。
+    #[must_use]
+    pub fn with_arguments_snapshot(mut self, snapshot: Arc<ArgumentsSnapshot>) -> Self {
+        self.arguments_snapshot = Some(snapshot);
+        self
     }
 
     /// 验证请求自身的规范化字段。
@@ -440,7 +475,7 @@ pub struct RunOutcome {
     pub events: Vec<VmEvent>,
     /// 未能放入有界生产接收器的事件数量；研究入口恒为零。
     pub dropped_events: usize,
-    /// 未捕获错误或致命故障的统一报告；成功时为空。
+    /// 未捕获错误、致命故障或根运行取消时的附带清理报告。
     pub report: Option<ReportRecord>,
 }
 
@@ -566,7 +601,7 @@ pub fn run_xiaoc_production(
         options,
         event_capacity,
         cancellation,
-        KNOWN_CAPABILITY_MASK,
+        DEFAULT_CAPABILITY_MASK,
     )
 }
 
@@ -618,6 +653,56 @@ pub fn run_xiaoc_production_with_features(
     loader: Option<&dyn crate::modules::ModuleLoader>,
     runtime_features: u64,
 ) -> Result<RunOutcome, XiaocLoadError> {
+    run_xiaoc_production_with_arguments(
+        bytes,
+        options,
+        event_capacity,
+        cancellation,
+        capabilities,
+        loader,
+        runtime_features,
+        None,
+    )
+}
+
+/// 在字节码验证后为 VM 配置本次执行的参数快照。
+#[allow(clippy::too_many_arguments)]
+pub fn run_xiaoc_production_with_arguments(
+    bytes: &[u8],
+    options: VmOptions,
+    event_capacity: usize,
+    cancellation: Option<CancellationSource>,
+    capabilities: u64,
+    loader: Option<&dyn crate::modules::ModuleLoader>,
+    runtime_features: u64,
+    arguments: Option<ArgumentsSnapshot>,
+) -> Result<RunOutcome, XiaocLoadError> {
+    run_xiaoc_production_with_environment(
+        bytes,
+        options,
+        event_capacity,
+        cancellation,
+        capabilities,
+        loader,
+        runtime_features,
+        arguments,
+        EnvironmentSnapshot::default(),
+    )
+}
+
+/// 在字节码验证后安装一次运行独占的环境快照。
+#[allow(clippy::too_many_arguments)]
+pub fn run_xiaoc_production_with_environment(
+    bytes: &[u8],
+    options: VmOptions,
+    event_capacity: usize,
+    cancellation: Option<CancellationSource>,
+    capabilities: u64,
+    loader: Option<&dyn crate::modules::ModuleLoader>,
+    runtime_features: u64,
+    arguments: Option<ArgumentsSnapshot>,
+    environment: EnvironmentSnapshot,
+) -> Result<RunOutcome, XiaocLoadError> {
     validate_capability_mask(capabilities).map_err(|error| XiaocLoadError::InvalidField {
         field: "capabilities".to_owned(),
         message: error.to_string(),
@@ -639,9 +724,18 @@ pub fn run_xiaoc_production_with_features(
     );
     vm.set_cancellation_source(cancellation);
     vm.set_module_loader(loader);
+    vm.set_arguments_snapshot(arguments.map(Arc::new));
+    vm.set_environment_snapshot(environment);
     let (result, value) = vm.run_with_value();
     let metrics = vm.metrics();
-    Ok(production_outcome(result, value, metrics, vm.into_sink()))
+    let cleanup = vm.take_cancelled_fs_cleanup();
+    Ok(production_outcome(
+        result,
+        value,
+        metrics,
+        vm.into_sink(),
+        cleanup,
+    ))
 }
 
 /// 只加载并返回已经通过验证的 `.xiaoc`。
@@ -746,6 +840,16 @@ pub fn run_request_with_session(
     request: &RunRequest<'_>,
     session: VmSession,
 ) -> (RunOutcome, VmSession) {
+    run_request_with_environment(request, session, EnvironmentSnapshot::default())
+}
+
+/// 使用已有的模块会话与本次运行独占的环境快照执行 TAC。
+#[must_use]
+pub fn run_request_with_environment(
+    request: &RunRequest<'_>,
+    session: VmSession,
+    environment: EnvironmentSnapshot,
+) -> (RunOutcome, VmSession) {
     let mut sink = BoundedSink::new(request.event_capacity);
     let entry_span = request.entry_span();
     if let Err(error) = verify_for_execution(request.ir, request.program) {
@@ -754,7 +858,13 @@ pub fn run_request_with_session(
             code: fatal.code().to_owned(),
         });
         return (
-            production_outcome(RunResult::Fatal(fatal), None, VmMetrics::default(), sink),
+            production_outcome(
+                RunResult::Fatal(fatal),
+                None,
+                VmMetrics::default(),
+                sink,
+                None,
+            ),
             VmSession::new(),
         );
     }
@@ -764,7 +874,13 @@ pub fn run_request_with_session(
             code: fatal.code().to_owned(),
         });
         return (
-            production_outcome(RunResult::Fatal(fatal), None, VmMetrics::default(), sink),
+            production_outcome(
+                RunResult::Fatal(fatal),
+                None,
+                VmMetrics::default(),
+                sink,
+                None,
+            ),
             VmSession::new(),
         );
     }
@@ -784,8 +900,11 @@ pub fn run_request_with_session(
     );
     vm.set_cancellation_source(request.cancellation.clone());
     vm.set_module_loader(request.module_loader);
+    vm.set_arguments_snapshot(request.arguments_snapshot.clone());
+    vm.set_environment_snapshot(environment);
     let (result, value) = vm.run_with_value();
     let metrics = vm.metrics();
+    let cleanup = vm.take_cancelled_fs_cleanup();
     let healthy = vm.session_is_healthy();
     let (vm_sink, session) = vm.into_parts();
     sink = vm_sink;
@@ -794,7 +913,10 @@ pub fn run_request_with_session(
     } else {
         VmSession::new()
     };
-    (production_outcome(result, value, metrics, sink), session)
+    (
+        production_outcome(result, value, metrics, sink, cleanup),
+        session,
+    )
 }
 
 /// `run_request` 的生产入口别名，供驱动器按动作命名调用。
@@ -815,12 +937,17 @@ fn production_outcome(
     value: Option<RuntimeValue>,
     metrics: VmMetrics,
     sink: BoundedSink,
+    cancelled_cleanup: Option<ReportRecord>,
 ) -> RunOutcome {
     let mut sink = sink;
     sink.record_metrics(metrics);
     let dropped_events = sink.dropped_events();
     RunOutcome {
-        report: report_for_result(&result),
+        report: if matches!(result, RunResult::Cancelled) {
+            cancelled_cleanup
+        } else {
+            report_for_result(&result)
+        },
         result,
         value,
         metrics,

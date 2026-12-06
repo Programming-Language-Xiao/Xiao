@@ -1,0 +1,160 @@
+{
+  "b3_0_passed": false,
+  "b3_0d0_decisions_recorded": true,
+  "b3_0d1_intrinsics_capabilities_frozen": true,
+  "b3_0d2_versions_artifacts_frozen": true,
+  "b3_0d3_c_abi_protocol_frozen": true,
+  "b3_0d4_windows_coff_policy_frozen": true,
+  "b3_0d5_evidence_audit_passed": true,
+  "b3_0d_passed": true,
+  "b3_0d_started": true,
+  "b3_0e_entry_ready": true,
+  "b3_1_entry_ready": false,
+  "b3_product_started": false,
+  "baseline": {
+    "b1_guards": {
+      "actual": 4,
+      "derived": 24,
+      "passed": 28
+    },
+    "platforms": [
+      "linux",
+      "macos",
+      "windows"
+    ],
+    "product": {
+      "commit": "e79fab3cdd3ea9d3a7eff31f529dec2498434114",
+      "files": 1222,
+      "locks": {
+        "core/rust/Cargo.lock": {
+          "bytes": 19599,
+          "sha256": "e4db0ecf24970764f2ac3e426ca5ba41e4bc4ff16ff45cb67e61a0908358c381"
+        },
+        "tests/benchmarks/Cargo.lock": {
+          "bytes": 19203,
+          "sha256": "64daf8d755eba8ded7ac413f1d97eae4b74acea604994367f370faae68cfe7bd"
+        }
+      },
+      "tree": "80be41eefc3983001cd3968db0ccceee541f698d"
+    }
+  },
+  "coff_criteria_revision": {
+    "approval": {
+      "message": "批准修订，推送吧，然后你规划下一阶段",
+      "recorded_on": "2026-11-24",
+      "source": "星崽会话直批"
+    },
+    "current_scope": "policy_freeze_audit",
+    "effect": {
+      "accepted_path_verified": false,
+      "historical_probe_products_complete": false,
+      "positive_verifier_check": "B3-1",
+      "product_acceptance": [
+        "B3-1",
+        "B3-7"
+      ],
+      "windows_product_coff_status": "pending"
+    },
+    "first_revision": {
+      "clause": "若验证器机制无法读取冻结的任何允许证据源，或无法把证据身份绑定到待验产物，`b3_0d_passed=false`；产品产物的实际 `Complete` 仍由 B3-1/B3-7 产生。",
+      "commit": "8b60dbb182ab87e29f1882e5a929ef22bf5abec4"
+    },
+    "kind": "execution_scope_revision",
+    "original": {
+      "clause": "如果无法在产品产物上达到 `Complete`，`b3_0d_passed=false`，不得用受限证据交接。",
+      "commit": "95e8bcca3b31c0fa58c3577b43625b5cec33b140"
+    },
+    "reason": "B3-0D 是政策与版本冻结批，固定产品保持 ABI 1.19/生成器 22，新增实现后置。B3 起的 Windows 公共和发布产品仍必须达到产品级 Complete。",
+    "related_approved_decision": "B3-0D-COFF",
+    "revised_requirement": "B3-0D4 审计 COFF 政策、允许证据来源和产物身份绑定规则。允许路径的正向实测留给 B3-1，产品验收留在 B3-1/B3-7。",
+    "revision": "b3_0d4_exit_criterion",
+    "separate_user_approval": true,
+    "stage": "20O-B3-0D4"
+  },
+  "decisions_approved": true,
+  "doc_gates": {
+    "checks": [
+      {
+        "exit": 0,
+        "name": "check:docs",
+        "stderr_sha256": "3c0d7a02ef66c8fd45e55269144c131b8c773524f2d1155794924526fe4fcbac",
+        "stdout_sha256": "180356f92b7614b5407933a144d2548c550f051e9a8cfaa506373f6a4f09bc2b"
+      },
+      {
+        "exit": 0,
+        "name": "check:usedocs",
+        "stderr_sha256": "02033b06a17499d938d03b52015dea853d526492a32028e4837999f248f0be68",
+        "stdout_sha256": "180356f92b7614b5407933a144d2548c550f051e9a8cfaa506373f6a4f09bc2b"
+      },
+      {
+        "exit": 0,
+        "name": "check:layout",
+        "stderr_sha256": "b0d71635939588cd258f38802796f4250bc121eb18e6e83ea0f240df5e09af63",
+        "stdout_sha256": "180356f92b7614b5407933a144d2548c550f051e9a8cfaa506373f6a4f09bc2b"
+      }
+    ],
+    "passed": true
+  },
+  "doc_gates_passed": true,
+  "freeze_commit": "5096853d3d0cdf2edfa213db7c129c452f1abe42",
+  "handoff": {
+    "b3_0d_passed": true,
+    "b3_0e_entry_ready": true,
+    "b3_product_started": false,
+    "deferred": [
+      "product_implementation",
+      "registry_and_tutorial_verification",
+      "restricted_fs_mode",
+      "three_platform_product_coff_evidence",
+      "old_721",
+      "historical_debts"
+    ],
+    "frozen_inputs": [
+      "intrinsic_ids_49_63",
+      "capability_environment_bit_7",
+      "legacy_default_mask_0x7f",
+      "abi_1.20_generator_23",
+      "c_abi_15_symbols",
+      "arguments_protocol",
+      "coff_complete_policy"
+    ],
+    "next": "20O-B3-0E",
+    "old_721_executed": false,
+    "registry_verified": false,
+    "source": {
+      "entry_commit": "95e8bcca3b31c0fa58c3577b43625b5cec33b140",
+      "product_commit": "e79fab3cdd3ea9d3a7eff31f529dec2498434114"
+    },
+    "tutorials": "planned",
+    "windows_product_coff": {
+      "accepted_path_verified": false,
+      "criteria_revision": "coff-criteria-revision.json",
+      "policy": "complete_required",
+      "positive_verifier_check": "B3-1",
+      "product_evidence": false,
+      "status": "pending"
+    }
+  },
+  "negative_cases": 10,
+  "no_product_change": true,
+  "old_721_executed": false,
+  "prior_b3_0c": "20fc409712fbc9ba905d05a460c3883f6de0e2ec",
+  "product_commit": "e79fab3cdd3ea9d3a7eff31f529dec2498434114",
+  "registry_verified": false,
+  "scope": "20O-B3-0D",
+  "windows_coff_probe": {
+    "archive_commit": "8c8c5fb19441346c607add19bf1b381160104612",
+    "artifacts": 4,
+    "exported_symbols": [
+      "xiao_runtime_array_new",
+      "xiao_runtime_value_none",
+      "xiao_runtime_value_release_strong",
+      "xiao_runtime_value_release_weak"
+    ],
+    "exports_readable": true,
+    "symbol_table_readable": false,
+    "tool_sha256": "768a76a82fedb79b5305ca6bfffa63c00b5738789c7f47225b247345ab99328e",
+    "tool_version": "LLVM 22.1.2"
+  },
+  "windows_product_coff_status": "pending"
+}

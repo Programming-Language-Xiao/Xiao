@@ -1,0 +1,775 @@
+{
+  "schema_version": 1,
+  "stage": "B4-0",
+  "recorded_on": "2026-12-01",
+  "status": "pending_hub_signoff",
+  "contract": "docs/DevDocs/20o-b4-0-freeze.md",
+  "baseline": {
+    "b3_closeout_commit": "6158e30a",
+    "probe_commit": "bbd6cb630f84533b84034ed1cc6a344d28fa586c",
+    "probe_tree": "7cd8b93eb7b55370060fcd0982a9965659edd6c5",
+    "b3_status": "passed",
+    "b3_verified_modules": [
+      "time",
+      "args",
+      "cli",
+      "fs",
+      "env",
+      "log"
+    ],
+    "runtime_abi": "1.20",
+    "generator": 28,
+    "stdlib_interface": 1,
+    "archive_index": "1.1",
+    "product_locks": {
+      "core/rust/Cargo.lock": "bf213bd5be054be6d0da544d0c7417bab3844581528c024bb521459a07fcac90",
+      "tests/benchmarks/Cargo.lock": "c6268bd7fbb54912f57de27c358670a05ba1cf647c0953633a4efe6ce0837119"
+    }
+  },
+  "decisions": [
+    {
+      "id": "D-7",
+      "status": "confirmed_direction",
+      "rule": "唯一专用 json_value，两个模块共用，与公开 dynamic 和 B5 数值类型分离",
+      "source": "docs/DevDocs/20o-official-library-program.md#五决策清单"
+    },
+    {
+      "id": "B4-0-API",
+      "status": "pending_hub_signoff",
+      "rule": "精确签名、不可变更新、精确 token、显式相等"
+    },
+    {
+      "id": "B4-0-TOML",
+      "status": "pending_hub_signoff",
+      "rule": "TOML 1.0.0 子集、源 span、错误分组、解析依赖和有界适配"
+    },
+    {
+      "id": "B4-0-LIMITS",
+      "status": "pending_hub_signoff",
+      "rule": "解析、更新、写出的资源及性能预算、错误优先级"
+    },
+    {
+      "id": "B4-0-CARRIER",
+      "status": "pending_hub_signoff",
+      "rule": "ABI/生成器候选、C 符号与编号、兼容及拒绝矩阵"
+    },
+    {
+      "id": "B4-0-MACOS",
+      "status": "pending_native_probe",
+      "rule": "macOS ARM64 回放探针并归档原始日志"
+    }
+  ],
+  "shared_model": {
+    "type": "json_value",
+    "kinds": [
+      "null",
+      "bool",
+      "number",
+      "string",
+      "array",
+      "table"
+    ],
+    "toml_value": false,
+    "public_dynamic_bridge": false,
+    "number_storage": "通过 JSON 数字语法校验的原始 ASCII token，精确文本，无舍入或数值运算",
+    "ownership": "同一 Runtime 线程借读输入，交付调用者持有的值。子树可共享，更新发布新根，失败只销毁暂存状态",
+    "equals": "形状相同且内容相等。数字和字符串字节精确，数组有序，表比较键集合和对等值",
+    "hashing": "unsupported",
+    "implicit_display": "unsupported",
+    "language_operator_equality": "unsupported",
+    "table_keys": "任意 Unicode 标量字符串，解码后的 UTF-8 字节精确比较与升序，无规范化",
+    "array_index_base": 0,
+    "table_set": "插入或替换",
+    "missing_key": "table_has 返回 false，table_get/table_remove 报 015",
+    "carriers": {
+      "allowed": [
+        "同 Runtime 线程的变量",
+        "静态参数及返回",
+        "执行代码中的类型及指令"
+      ],
+      "deferred": [
+        "编译期值常量",
+        "产物内嵌值快照",
+        "容器类型参数",
+        "dynamic 装箱",
+        "XCON",
+        "跨线程",
+        "跨 Runtime"
+      ]
+    }
+  },
+  "modules": [
+    {
+      "canonical": "stdlib.json",
+      "aliases": [
+        "std.json",
+        "stdlib.json"
+      ],
+      "capability_mask": 0
+    },
+    {
+      "canonical": "stdlib.toml",
+      "aliases": [
+        "std.toml",
+        "stdlib.toml"
+      ],
+      "capability_mask": 0
+    }
+  ],
+  "binding": "参数全部必填，直接调用可用位置和同名参数。签名之外的动态承载延期",
+  "signatures": [
+    {
+      "module": "stdlib.json",
+      "name": "parse",
+      "signature": "parse(str text) -> json_value",
+      "operation_errors": [
+        "JSON_SYNTAX",
+        "JSON_DUPLICATE_KEY"
+      ]
+    },
+    {
+      "module": "stdlib.json",
+      "name": "stringify",
+      "signature": "stringify(json_value value) -> str",
+      "operation_errors": [
+        "DATA_OUTPUT_LIMIT_EXCEEDED"
+      ]
+    },
+    {
+      "module": "stdlib.json",
+      "name": "new_null",
+      "signature": "new_null() -> json_value",
+      "operation_errors": []
+    },
+    {
+      "module": "stdlib.json",
+      "name": "new_bool",
+      "signature": "new_bool(bool value) -> json_value",
+      "operation_errors": []
+    },
+    {
+      "module": "stdlib.json",
+      "name": "new_number",
+      "signature": "new_number(str text) -> json_value",
+      "operation_errors": [
+        "DATA_INPUT_LIMIT_EXCEEDED",
+        "JSON_SYNTAX",
+        "DATA_NUMBER_LIMIT_EXCEEDED"
+      ]
+    },
+    {
+      "module": "stdlib.json",
+      "name": "new_string",
+      "signature": "new_string(str value) -> json_value",
+      "operation_errors": [
+        "DATA_STRING_LIMIT_EXCEEDED"
+      ]
+    },
+    {
+      "module": "stdlib.json",
+      "name": "new_array",
+      "signature": "new_array() -> json_value",
+      "operation_errors": []
+    },
+    {
+      "module": "stdlib.json",
+      "name": "new_table",
+      "signature": "new_table() -> json_value",
+      "operation_errors": []
+    },
+    {
+      "module": "stdlib.json",
+      "name": "kind",
+      "signature": "kind(json_value value) -> str",
+      "operation_errors": []
+    },
+    {
+      "module": "stdlib.json",
+      "name": "as_bool",
+      "signature": "as_bool(json_value value) -> bool",
+      "operation_errors": [
+        "X06-RUNTIME-002"
+      ]
+    },
+    {
+      "module": "stdlib.json",
+      "name": "number_text",
+      "signature": "number_text(json_value value) -> str",
+      "operation_errors": [
+        "X06-RUNTIME-002"
+      ]
+    },
+    {
+      "module": "stdlib.json",
+      "name": "as_string",
+      "signature": "as_string(json_value value) -> str",
+      "operation_errors": [
+        "X06-RUNTIME-002"
+      ]
+    },
+    {
+      "module": "stdlib.json",
+      "name": "array_len",
+      "signature": "array_len(json_value array) -> int",
+      "operation_errors": [
+        "X06-RUNTIME-002"
+      ]
+    },
+    {
+      "module": "stdlib.json",
+      "name": "array_get",
+      "signature": "array_get(json_value array, int index) -> json_value",
+      "operation_errors": [
+        "X06-RUNTIME-002",
+        "X06-RUNTIME-014"
+      ]
+    },
+    {
+      "module": "stdlib.json",
+      "name": "array_set",
+      "signature": "array_set(json_value array, int index, json_value value) -> json_value",
+      "operation_errors": [
+        "X06-RUNTIME-002",
+        "X06-RUNTIME-014"
+      ]
+    },
+    {
+      "module": "stdlib.json",
+      "name": "array_push",
+      "signature": "array_push(json_value array, json_value value) -> json_value",
+      "operation_errors": [
+        "X06-RUNTIME-002"
+      ]
+    },
+    {
+      "module": "stdlib.json",
+      "name": "array_remove",
+      "signature": "array_remove(json_value array, int index) -> json_value",
+      "operation_errors": [
+        "X06-RUNTIME-002",
+        "X06-RUNTIME-014"
+      ]
+    },
+    {
+      "module": "stdlib.json",
+      "name": "table_len",
+      "signature": "table_len(json_value table) -> int",
+      "operation_errors": [
+        "X06-RUNTIME-002"
+      ]
+    },
+    {
+      "module": "stdlib.json",
+      "name": "table_has",
+      "signature": "table_has(json_value table, str key) -> bool",
+      "operation_errors": [
+        "X06-RUNTIME-002",
+        "DATA_STRING_LIMIT_EXCEEDED"
+      ]
+    },
+    {
+      "module": "stdlib.json",
+      "name": "table_get",
+      "signature": "table_get(json_value table, str key) -> json_value",
+      "operation_errors": [
+        "X06-RUNTIME-002",
+        "DATA_STRING_LIMIT_EXCEEDED",
+        "X06-RUNTIME-015"
+      ]
+    },
+    {
+      "module": "stdlib.json",
+      "name": "table_key_at",
+      "signature": "table_key_at(json_value table, int index) -> str",
+      "operation_errors": [
+        "X06-RUNTIME-002",
+        "X06-RUNTIME-014"
+      ]
+    },
+    {
+      "module": "stdlib.json",
+      "name": "table_set",
+      "signature": "table_set(json_value table, str key, json_value value) -> json_value",
+      "operation_errors": [
+        "X06-RUNTIME-002",
+        "DATA_STRING_LIMIT_EXCEEDED"
+      ]
+    },
+    {
+      "module": "stdlib.json",
+      "name": "table_remove",
+      "signature": "table_remove(json_value table, str key) -> json_value",
+      "operation_errors": [
+        "X06-RUNTIME-002",
+        "DATA_STRING_LIMIT_EXCEEDED",
+        "X06-RUNTIME-015"
+      ]
+    },
+    {
+      "module": "stdlib.json",
+      "name": "equal",
+      "signature": "equal(json_value left, json_value right) -> bool",
+      "operation_errors": []
+    },
+    {
+      "module": "stdlib.toml",
+      "name": "parse",
+      "signature": "parse(str text) -> json_value",
+      "operation_errors": [
+        "TOML_SYNTAX",
+        "TOML_UNSUPPORTED_DATETIME",
+        "TOML_UNSUPPORTED_NUMBER"
+      ]
+    },
+    {
+      "module": "stdlib.toml",
+      "name": "stringify",
+      "signature": "stringify(json_value value) -> str",
+      "operation_errors": [
+        "TOML_UNREPRESENTABLE_VALUE",
+        "DATA_OUTPUT_LIMIT_EXCEEDED"
+      ]
+    }
+  ],
+  "shared_operation_errors": {
+    "expected_signature": "X04-TYPE-002",
+    "runtime_type": "X06-RUNTIME-002",
+    "parsers": [
+      "DATA_INPUT_LIMIT_EXCEEDED",
+      "DATA_DEPTH_LIMIT_EXCEEDED",
+      "DATA_NODE_LIMIT_EXCEEDED",
+      "DATA_STRING_LIMIT_EXCEEDED",
+      "DATA_NUMBER_LIMIT_EXCEEDED",
+      "DATA_PAYLOAD_LIMIT_EXCEEDED"
+    ],
+    "updated_values": [
+      "DATA_DEPTH_LIMIT_EXCEEDED",
+      "DATA_NODE_LIMIT_EXCEEDED",
+      "DATA_STRING_LIMIT_EXCEEDED",
+      "DATA_NUMBER_LIMIT_EXCEEDED",
+      "DATA_PAYLOAD_LIMIT_EXCEEDED"
+    ],
+    "allocation": "X06-RUNTIME-011",
+    "driver_control": [
+      "X09-DRIVER-001",
+      "X09-DRIVER-002"
+    ]
+  },
+  "json": {
+    "spec": "RFC 8259",
+    "root": [
+      "null",
+      "bool",
+      "number",
+      "string",
+      "array",
+      "table"
+    ],
+    "whitespace_codepoints": [
+      32,
+      9,
+      10,
+      13
+    ],
+    "reject": [
+      "BOM",
+      "注释",
+      "尾逗号",
+      "额外根值",
+      "非有限字面量",
+      "非标准空白",
+      "非配对代理",
+      "未转义 C0",
+      "重键"
+    ],
+    "number_full_match": "-?(0|[1-9][0-9]*)(\\.[0-9]+)?([eE][+-]?[0-9]+)?",
+    "number_examples_retained": [
+      "9007199254740993",
+      "-0",
+      "1E+016",
+      "1e309",
+      "1e-9999"
+    ],
+    "utf8": "键与字符串严格 Unicode 标量，成对代理转义解码，保留原标量序列",
+    "duplicate": "在第二个键开引号报 JSON_DUPLICATE_KEY",
+    "stringify": "无缩进和末尾换行，键按 UTF-8 字节升序，短转义加小写十六进制，其它标量直出，数字逐字"
+  },
+  "toml": {
+    "spec": "TOML 1.0.0 子集",
+    "root": "table",
+    "supported": [
+      "空文档",
+      "注释",
+      "裸键与引用键",
+      "点分键",
+      "表",
+      "表数组",
+      "内联表",
+      "混合数组",
+      "数组尾逗号",
+      "基本/字面/多行字符串",
+      "LF/CRLF"
+    ],
+    "syntax_rejected": [
+      "BOM",
+      "裸 CR",
+      "根标量",
+      "重复键与结构冲突",
+      "内联表尾逗号",
+      "内联表裸换行",
+      "1.1 独有语法"
+    ],
+    "integer": "有符号 64 位，支持规范的十进制和无符号进制字面量，将 -0 和 +0 存为 0，越界 TOML_SYNTAX",
+    "float": "原文去前置 + 和下划线，保留其它字节。用 binary64 最近值同距舍偶验证有限性，不取舍入结果作为值。合法次正规通过，非零舍入为零 TOML_UNSUPPORTED_NUMBER，宿主拒绝溢出 TOML_SYNTAX",
+    "datetime_forms": [
+      "local_date",
+      "local_time",
+      "local_datetime",
+      "offset_datetime"
+    ],
+    "datetime_behavior": "合法日期时间在 token 起点报 TOML_UNSUPPORTED_DATETIME，畸形 TOML_SYNTAX，引号内保持字符串",
+    "nonfinite_behavior": "带号或无号 inf/nan 均报 TOML_UNSUPPORTED_NUMBER",
+    "table_array": "转换为有序的表数组，普通表和内联表共享 table 形状",
+    "stringify": "仅表根，按 UTF-8 键序，根每键一个 LF，空表为空串，子表写内联表，键统一引用，C0/DEL 转义",
+    "to_json": "全部已接纳值可以直接写 JSON",
+    "from_json_rejected": [
+      "非表根",
+      "任意 null",
+      "i64 越界整数",
+      "整数 -0",
+      "浮点溢出",
+      "非零浮点舍入为零"
+    ],
+    "from_json_error": "TOML_UNREPRESENTABLE_VALUE",
+    "roundtrip_condition": "序列化成功且输出字节在解析输入上限内"
+  },
+  "limits": [
+    {
+      "id": "input_utf8_bytes",
+      "max": 1048576,
+      "inclusive": true,
+      "error": "DATA_INPUT_LIMIT_EXCEEDED",
+      "scope": "每次解析调用的原始输入字节，包含注释和空白"
+    },
+    {
+      "id": "container_depth",
+      "max": 64,
+      "inclusive": true,
+      "error": "DATA_DEPTH_LIMIT_EXCEEDED",
+      "scope": "展开路径上的表与数组数。容器根深 1，标量根深 0"
+    },
+    {
+      "id": "value_nodes",
+      "max": 65536,
+      "inclusive": true,
+      "error": "DATA_NODE_LIMIT_EXCEEDED",
+      "scope": "展开的值节点，根计 1，TOML 隐式表、表数组及数组表均计，键不计"
+    },
+    {
+      "id": "decoded_string_or_key_utf8_bytes",
+      "max": 262144,
+      "inclusive": true,
+      "error": "DATA_STRING_LIMIT_EXCEEDED",
+      "scope": "单个字符串或键解码后的 UTF-8 字节，含表查询所传键"
+    },
+    {
+      "id": "number_token_ascii_bytes",
+      "max": 256,
+      "inclusive": true,
+      "error": "DATA_NUMBER_LIMIT_EXCEEDED",
+      "scope": "JSON 和 TOML 的原始数字 token，含符号、TOML 进制和分隔符"
+    },
+    {
+      "id": "expanded_payload_utf8_bytes",
+      "max": 1048576,
+      "inclusive": true,
+      "error": "DATA_PAYLOAD_LIMIT_EXCEEDED",
+      "scope": "逻辑展开后的解码字符串、键与已存数字 token 的字节和"
+    },
+    {
+      "id": "output_utf8_bytes",
+      "max": 4194304,
+      "inclusive": true,
+      "error": "DATA_OUTPUT_LIMIT_EXCEEDED",
+      "scope": "每次序列化的实际 UTF-8 字节，含转义、标点和换行"
+    }
+  ],
+  "errors": [
+    {
+      "code": "X04-TYPE-002",
+      "class": "静态",
+      "trigger": "类型检查",
+      "catchable": false,
+      "uncaught_exit": 1
+    },
+    {
+      "code": "X06-RUNTIME-002",
+      "class": "TypeError",
+      "trigger": "Runtime 类型或形状不匹配",
+      "catchable": true,
+      "uncaught_exit": 3
+    },
+    {
+      "code": "X06-RUNTIME-014",
+      "class": "TypeError",
+      "trigger": "数组或表键索引越界",
+      "catchable": true,
+      "uncaught_exit": 3
+    },
+    {
+      "code": "X06-RUNTIME-015",
+      "class": "TypeError",
+      "trigger": "要求存在的表键缺失",
+      "catchable": true,
+      "uncaught_exit": 3
+    },
+    {
+      "code": "X06-RUNTIME-010",
+      "class": "ConcurrencyError",
+      "trigger": "Runtime 拒绝跨线程传值，沿用运行边界",
+      "catchable": true,
+      "uncaught_exit": 3
+    },
+    {
+      "code": "JSON_SYNTAX",
+      "class": "TypeError",
+      "trigger": "JSON 文档或数字构造语法错误",
+      "catchable": true,
+      "uncaught_exit": 3
+    },
+    {
+      "code": "JSON_DUPLICATE_KEY",
+      "class": "TypeError",
+      "trigger": "同一对象中解码键相同",
+      "catchable": true,
+      "uncaught_exit": 3
+    },
+    {
+      "code": "TOML_SYNTAX",
+      "class": "TypeError",
+      "trigger": "TOML 语法、重复或冲突、宿主拒绝的数字范围及畸形日期时间",
+      "catchable": true,
+      "uncaught_exit": 3
+    },
+    {
+      "code": "TOML_UNSUPPORTED_DATETIME",
+      "class": "TypeError",
+      "trigger": "合法 TOML 日期或时间类标量",
+      "catchable": true,
+      "uncaught_exit": 3
+    },
+    {
+      "code": "TOML_UNSUPPORTED_NUMBER",
+      "class": "TypeError",
+      "trigger": "非有限字面量或非零浮点舍入为零",
+      "catchable": true,
+      "uncaught_exit": 3
+    },
+    {
+      "code": "TOML_UNREPRESENTABLE_VALUE",
+      "class": "TypeError",
+      "trigger": "TOML 序列化遇到不能保值往返的值",
+      "catchable": true,
+      "uncaught_exit": 3
+    },
+    {
+      "code": "DATA_INVALID_UTF8",
+      "class": "TypeError",
+      "trigger": "底层字节文本解码失败",
+      "catchable": true,
+      "uncaught_exit": 3
+    },
+    {
+      "code": "X06-RUNTIME-011",
+      "class": "ResourceError",
+      "trigger": "受控分配失败",
+      "catchable": true,
+      "uncaught_exit": 3
+    },
+    {
+      "code": "X09-DRIVER-001",
+      "class": "根控制",
+      "trigger": "根运行取消",
+      "catchable": false,
+      "uncaught_exit": 2
+    },
+    {
+      "code": "X09-DRIVER-002",
+      "class": "根控制",
+      "trigger": "根运行截止",
+      "catchable": false,
+      "uncaught_exit": 2
+    },
+    {
+      "code": "DATA_INPUT_LIMIT_EXCEEDED",
+      "class": "ResourceError",
+      "trigger": "每次解析调用的原始输入字节，包含注释和空白",
+      "catchable": true,
+      "uncaught_exit": 3
+    },
+    {
+      "code": "DATA_DEPTH_LIMIT_EXCEEDED",
+      "class": "ResourceError",
+      "trigger": "展开路径上的表与数组数。容器根深 1，标量根深 0",
+      "catchable": true,
+      "uncaught_exit": 3
+    },
+    {
+      "code": "DATA_NODE_LIMIT_EXCEEDED",
+      "class": "ResourceError",
+      "trigger": "展开的值节点，根计 1，TOML 隐式表、表数组及数组表均计，键不计",
+      "catchable": true,
+      "uncaught_exit": 3
+    },
+    {
+      "code": "DATA_STRING_LIMIT_EXCEEDED",
+      "class": "ResourceError",
+      "trigger": "单个字符串或键解码后的 UTF-8 字节，含表查询所传键",
+      "catchable": true,
+      "uncaught_exit": 3
+    },
+    {
+      "code": "DATA_NUMBER_LIMIT_EXCEEDED",
+      "class": "ResourceError",
+      "trigger": "JSON 和 TOML 的原始数字 token，含符号、TOML 进制和分隔符",
+      "catchable": true,
+      "uncaught_exit": 3
+    },
+    {
+      "code": "DATA_PAYLOAD_LIMIT_EXCEEDED",
+      "class": "ResourceError",
+      "trigger": "逻辑展开后的解码字符串、键与已存数字 token 的字节和",
+      "catchable": true,
+      "uncaught_exit": 3
+    },
+    {
+      "code": "DATA_OUTPUT_LIMIT_EXCEEDED",
+      "class": "ResourceError",
+      "trigger": "每次序列化的实际 UTF-8 字节，含转义、标点和换行",
+      "catchable": true,
+      "uncaught_exit": 3
+    }
+  ],
+  "error_position": {
+    "fields": [
+      "byte_offset",
+      "line",
+      "column"
+    ],
+    "offset_base": 0,
+    "line_base": 1,
+    "column_base": 1,
+    "column_unit": "UTF-8 byte",
+    "line_separator": "LF",
+    "eof": "输入字节数",
+    "json_duplicate": "第二个键的开引号",
+    "toml_syntax": "固定 toml_edit span.start，缺 span 时取 EOF",
+    "toml_mapping": "源 token 起点",
+    "invalid_utf8": "第一个非法序列的首字节",
+    "input_limit": "第一个超额字节"
+  },
+  "error_priority": {
+    "entry": [
+      "静态签名",
+      "运行时类型及形状",
+      "输入或操作参数",
+      "执行控制",
+      "UTF-8",
+      "BOM"
+    ],
+    "json": [
+      "容器深度",
+      "节点",
+      "token 语法与单项预算",
+      "重键",
+      "累计载荷"
+    ],
+    "toml": [
+      "语法记号预扫描的嵌套、路径和数字限额",
+      "宿主句法和键冲突",
+      "按源位置接纳值树、限额依表序",
+      "标量域"
+    ],
+    "output": [
+      "类型",
+      "TOML 可表示性",
+      "有界暂存编码",
+      "最终检查点与发布"
+    ]
+  },
+  "run_control": {
+    "cancel_code": "X09-DRIVER-001",
+    "deadline_code": "X09-DRIVER-002",
+    "checkpoint_bytes": 4096,
+    "checkpoint_nodes": 1024,
+    "atomic_result": true
+  },
+  "implementation": {
+    "batches": {
+      "B4A": "共享值与 JSON，原规划 B4-1",
+      "B4B": "TOML 及跨格式，原规划 B4-2",
+      "B4C": "语言及载体，原规划 B4-3",
+      "B4D": "三平台产品、教程与收口，原规划 B4-4"
+    },
+    "json_candidate": "受控 Rust token 与结构解析，serde_json 作对照",
+    "toml_candidate": {
+      "crate": "toml_edit",
+      "version": "0.22.27",
+      "default_features": false,
+      "features": [
+        "parse"
+      ],
+      "new_workspace_dependency": true,
+      "lock": "probe/Cargo.lock",
+      "metadata": "probe/dependencies.json",
+      "condition": "验证中间分配配额与稳定诊断后方可接入"
+    },
+    "product_build": "两份产品锁分别核对，--locked，复用受控 Cargo",
+    "version_candidate": {
+      "runtime_abi": "1.21",
+      "runtime_abi_reason": "20P 要求新增 Runtime 值类型升 ABI 次版本",
+      "generator": 29,
+      "generator_reason": "新增值类型、intrinsic 和代码生成改变产物身份",
+      "stdlib_interface": 1,
+      "archive_index": "1.1",
+      "xiaoc_container": "1.0",
+      "xar_container": "1.0",
+      "container_condition": "包络及索引字段保持兼容时",
+      "existing_intrinsic_ids": "1..=63",
+      "tombstone_ids": [
+        100
+      ],
+      "new_intrinsic_ids": [],
+      "c_symbols": [],
+      "fresh_carriers_against_old_runtime": "预检拒绝，零用户事件",
+      "cache": "按 ABI、生成器、intrinsic/stdlib 指纹失配重建"
+    },
+    "performance_proposal": {
+      "input_kib": [
+        64,
+        128,
+        256,
+        512,
+        1024
+      ],
+      "process_batches": 5,
+      "warmups_per_batch": 1,
+      "calibrated_min_ms": 100,
+      "iteration_limit": 16777216,
+      "vm_median_max_seconds": 10,
+      "native_median_max_seconds": 2,
+      "rss_growth_max_mib": 64,
+      "doubling_ratio_max": 3
+    },
+    "windows_product_coff": "Complete；声明组件与观察组件相等"
+  },
+  "deferred": [
+    "流式解析",
+    "JSON Pointer",
+    "注释与排版保留",
+    "日期时间值",
+    "隐式显示和哈希",
+    "XCON 传输",
+    "B5 数值互转"
+  ]
+}

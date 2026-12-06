@@ -1,0 +1,24 @@
+    Finished `test` profile [optimized] target(s) in 0.29s
+     Running tests\20o_b5_carrier.rs (core\rust\target\debug\deps\20o_b5_carrier-35353673300d45d5.exe)
+
+thread 'carrier_native_matches_vm' (51004) panicked at crates\xiao-driver\tests\20o_b5_carrier.rs:145:5:
+ExitStatus(ExitStatus(101))
+
+running 1 test
+test carrier_native_matches_vm ... FAILED
+
+failures:
+
+failures:
+    carrier_native_matches_vm
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 3 filtered out; finished in 1.52s
+
+
+
+thread 'carrier_native_matches_vm' (6968) panicked at crates\xiao-driver\tests\20o_b5_carrier\products.rs:168:72:
+called `Result::unwrap()` on an `Err` value: Backend(ToolchainFailed { tool: "llvm-as", status: Some(1), stderr: "D:/msys64/ucrt64/bin/llvm-as.exe: C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-verify-42924-1796227899352693800-1.ll:8768:19: error: use of undefined value '@xiao_runtime_decimal_add'\r\n  %t17 = call i32 @xiao_runtime_decimal_add(ptr %t6, ptr %t7, ptr %t16)\r\n                  ^" })
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+error: test failed, to rerun pass `-p xiao-driver --test 20o_b5_carrier`

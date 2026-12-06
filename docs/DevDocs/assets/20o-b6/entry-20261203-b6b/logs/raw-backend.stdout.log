@@ -1,0 +1,6 @@
+valid_empty None Ok(StreamEnd) total_in=2 total_out=0 bytes=[]
+valid_empty Finish Ok(StreamEnd) total_in=2 total_out=0 bytes=[]
+reserved_block None Err(DecompressError(General { msg: None })) total_in=1 total_out=0 bytes=[]
+reserved_block Finish Err(DecompressError(General { msg: None })) total_in=1 total_out=0 bytes=[]
+distance_before_output None Ok(StreamEnd) total_in=3 total_out=3 bytes=[0, 0, 0]
+distance_before_output Finish Err(DecompressError(General { msg: None })) total_in=2 total_out=0 bytes=[]

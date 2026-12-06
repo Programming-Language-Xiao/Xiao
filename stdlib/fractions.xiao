@@ -1,0 +1,35 @@
+def make(lint numerator, lint denominator) -> fraction
+    return fractions_make(numerator, denominator)
+
+def numerator(fraction value) -> lint
+    return fractions_numerator(value)
+
+def denominator(fraction value) -> lint
+    return fractions_denominator(value)
+
+def format(fraction value) -> str
+    return fractions_format(value)
+
+def add(fraction left, fraction right) -> fraction
+    return fractions_add(left, right)
+
+def sub(fraction left, fraction right) -> fraction
+    return fractions_sub(left, right)
+
+def mul(fraction left, fraction right) -> fraction
+    return fractions_mul(left, right)
+
+def div(fraction left, fraction right) -> fraction
+    return fractions_div(left, right)
+
+def compare(fraction left, fraction right) -> int
+    return fractions_compare(left, right)
+
+def from_decimal(decimal value) -> fraction
+    return fractions_from_decimal(value)
+
+def to_decimal(fraction value, int precision, str rounding) -> decimal
+    return fractions_to_decimal(value, precision, rounding)
+
+def to_float_lossy(fraction value) -> float
+    return fractions_to_float_lossy(value)

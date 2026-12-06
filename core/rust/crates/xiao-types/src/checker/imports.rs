@@ -1,7 +1,7 @@
 //! 把已声明的模块接口接到作用域绑定；资源类型和位置专用参数不会在别名处丢失。
 
 use xiao_source::SourceSpan;
-use xiao_syntax::{CallArgument, Expression};
+use xiao_syntax::{CallArgument, Expression, Name};
 
 use crate::concurrency::check_boundary_argument_count;
 use crate::concurrency::{ConcurrentHandleKind, HandleOperation};
@@ -82,6 +82,20 @@ impl TypeChecker<'_> {
         }
     }
 
+    /// 报告已解析文件模块缺少的导出，同一源码位置只登记一次。
+    pub(super) fn check_missing_module_member(&mut self, path: &str, member: Name) -> bool {
+        let Some(diagnostic) = self
+            .module_member_check
+            .and_then(|check| check(path, member.unquoted_text(self.source), member.span))
+        else {
+            return false;
+        };
+        if !self.diagnostics.contains(&diagnostic) {
+            self.diagnostics.push(diagnostic);
+        }
+        true
+    }
+
     /// 导入函数调用复用既有参数匹配器，同时记录 callee 的类型节点供降低器使用。
     pub(super) fn check_imported_function_call(
         &mut self,
@@ -89,9 +103,22 @@ impl TypeChecker<'_> {
         arguments: &[CallArgument],
         span: SourceSpan,
     ) -> Option<Type> {
-        let signature = self.imported_function_signature(callee)?;
+        let Some(signature) = self.imported_function_signature(callee) else {
+            // 已知模块的缺失导出在普通动态调用和容器同名方法之前诊断。
+            if let Expression::Member { object, member, .. } = callee
+                && let Some(path) = self.imported_namespace_path(object)
+                && self.check_missing_module_member(&path, *member)
+            {
+                self.check_expression(object);
+                for argument in arguments {
+                    self.check_expression(&argument.value);
+                }
+                return Some(Type::Dynamic);
+            }
+            return None;
+        };
         let concurrent_module = self.imported_function_module(callee);
-        let signature = self.instantiate_function_signature(&signature);
+        let signature = self.instantiate_function_signature(&signature, span);
         self.check_expression(callee);
         let operation = signature
             .name

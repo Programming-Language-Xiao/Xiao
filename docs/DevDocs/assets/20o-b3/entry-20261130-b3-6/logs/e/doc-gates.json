@@ -1,0 +1,1106 @@
+{
+  "clippy": {
+    "argv": [
+      "cargo",
+      "+1.96.0",
+      "clippy",
+      "--locked",
+      "--workspace",
+      "--all-targets",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "counts": [],
+    "exit": 0,
+    "record_sha256": "929d03067517a34b6cbcc7051d054a7ec40ea85507d6602f1dc2a931d76fedb9",
+    "stderr_sha256": "3a77a1e83fb33dea4f495f0dbe5e00686d56a12b87434b7502b8b79b75e58731",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "coverage": {
+    "argv": [
+      "bun",
+      "run",
+      "check:coverage"
+    ],
+    "counts": [],
+    "exit": 0,
+    "record_sha256": "be81da8615de2bdb2cb1a1e7683b93ac2ebc3bdcd19e31814cff78e65873aaa9",
+    "stderr_sha256": "38a2b8c294a7b893e480723a43969e5a9140857972e95fe5414b1cc4684afab0",
+    "stdout_sha256": "ed0b6334c097a3b9bd0bbba0db85dc5bd501f8e63a8b4b68819215b828190416"
+  },
+  "diff-check": {
+    "argv": [
+      "cmd.exe",
+      "/d",
+      "/c",
+      "git",
+      "diff",
+      "--check"
+    ],
+    "counts": [],
+    "exit": 0,
+    "record_sha256": "d93b489cebba80538b30dd2926d395b819bda059e86ba68df27b9655f2af7f81",
+    "stderr_sha256": "ff5aa9e8559486fbb56509f6e1e4172031f0f122a230e3e3da406e44e43f0b15",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "docs": {
+    "argv": [
+      "bun",
+      "run",
+      "check:docs"
+    ],
+    "counts": [],
+    "exit": 0,
+    "record_sha256": "fe1956c6f397d98338be3011b68b28148704e17514f910de25da766851bc639f",
+    "stderr_sha256": "3c0d7a02ef66c8fd45e55269144c131b8c773524f2d1155794924526fe4fcbac",
+    "stdout_sha256": "180356f92b7614b5407933a144d2548c550f051e9a8cfaa506373f6a4f09bc2b"
+  },
+  "fmt": {
+    "argv": [
+      "cargo",
+      "+1.96.0",
+      "fmt",
+      "--all",
+      "--",
+      "--check"
+    ],
+    "counts": [],
+    "exit": 0,
+    "record_sha256": "8b9564baf55be28de8b2263118aa13476cf0547b25db4d75beece188abbd16b6",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "layout": {
+    "argv": [
+      "bun",
+      "run",
+      "check:layout"
+    ],
+    "counts": [],
+    "exit": 0,
+    "record_sha256": "dd68b6a64f4a4ab98721883850e454d31e95124b2b4ac413dd4e94746b4690c4",
+    "stderr_sha256": "b0d71635939588cd258f38802796f4250bc121eb18e6e83ea0f240df5e09af63",
+    "stdout_sha256": "180356f92b7614b5407933a144d2548c550f051e9a8cfaa506373f6a4f09bc2b"
+  },
+  "workspace": {
+    "argv": [
+      "cargo",
+      "+1.96.0",
+      "test",
+      "--locked",
+      "--workspace"
+    ],
+    "counts": [
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 26
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 33
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 0
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 1
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 2
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 2
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 27
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 61
+      },
+      {
+        "failed": 0,
+        "ignored": 5,
+        "passed": 0
+      },
+      {
+        "failed": 0,
+        "ignored": 7,
+        "passed": 17
+      },
+      {
+        "failed": 0,
+        "ignored": 1,
+        "passed": 27
+      },
+      {
+        "failed": 0,
+        "ignored": 2,
+        "passed": 4
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 4
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 8
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 13
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 1
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 18
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 8
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 7
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 0
+      },
+      {
+        "failed": 0,
+        "ignored": 1,
+        "passed": 71
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 0
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 13
+      },
+      {
+        "failed": 0,
+        "ignored": 3,
+        "passed": 12
+      },
+      {
+        "failed": 0,
+        "ignored": 2,
+        "passed": 15
+      },
+      {
+        "failed": 0,
+        "ignored": 5,
+        "passed": 13
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 11
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 10
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 7
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 10
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 13
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 7
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 9
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 10
+      },
+      {
+        "failed": 0,
+        "ignored": 2,
+        "passed": 4
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 9
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 18
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 5
+      },
+      {
+        "failed": 0,
+        "ignored": 1,
+        "passed": 10
+      },
+      {
+        "failed": 0,
+        "ignored": 1,
+        "passed": 1
+      },
+      {
+        "failed": 0,
+        "ignored": 1,
+        "passed": 12
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 3
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 8
+      },
+      {
+        "failed": 0,
+        "ignored": 1,
+        "passed": 2
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 8
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 4
+      },
+      {
+        "failed": 0,
+        "ignored": 1,
+        "passed": 5
+      },
+      {
+        "failed": 0,
+        "ignored": 1,
+        "passed": 4
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 7
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 3
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 3
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 2
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 1
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 7
+      },
+      {
+        "failed": 0,
+        "ignored": 1,
+        "passed": 6
+      },
+      {
+        "failed": 0,
+        "ignored": 8,
+        "passed": 7
+      },
+      {
+        "failed": 0,
+        "ignored": 1,
+        "passed": 1
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 2
+      },
+      {
+        "failed": 0,
+        "ignored": 3,
+        "passed": 1
+      },
+      {
+        "failed": 0,
+        "ignored": 1,
+        "passed": 1
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 6
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 4
+      },
+      {
+        "failed": 0,
+        "ignored": 1,
+        "passed": 2
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 15
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 2
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 29
+      },
+      {
+        "failed": 0,
+        "ignored": 3,
+        "passed": 7
+      },
+      {
+        "failed": 0,
+        "ignored": 1,
+        "passed": 5
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 2
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 7
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 11
+      },
+      {
+        "failed": 0,
+        "ignored": 2,
+        "passed": 4
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 5
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 4
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 15
+      },
+      {
+        "failed": 0,
+        "ignored": 3,
+        "passed": 8
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 9
+      },
+      {
+        "failed": 0,
+        "ignored": 1,
+        "passed": 3
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 19
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 4
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 7
+      },
+      {
+        "failed": 0,
+        "ignored": 3,
+        "passed": 3
+      },
+      {
+        "failed": 0,
+        "ignored": 2,
+        "passed": 13
+      },
+      {
+        "failed": 0,
+        "ignored": 1,
+        "passed": 0
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 2
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 2
+      },
+      {
+        "failed": 0,
+        "ignored": 1,
+        "passed": 3
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 4
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 9
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 1
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 0
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 5
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 7
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 12
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 1
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 3
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 8
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 1
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 12
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 9
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 38
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 4
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 0
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 1
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 12
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 15
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 4
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 7
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 4
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 3
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 7
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 5
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 7
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 8
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 1
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 1
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 14
+      },
+      {
+        "failed": 0,
+        "ignored": 1,
+        "passed": 12
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 5
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 6
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 7
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 9
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 3
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 3
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 0
+      },
+      {
+        "failed": 0,
+        "ignored": 1,
+        "passed": 322
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 9
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 1
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 1
+      },
+      {
+        "failed": 0,
+        "ignored": 1,
+        "passed": 1
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 17
+      },
+      {
+        "failed": 0,
+        "ignored": 1,
+        "passed": 11
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 5
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 0
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 27
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 3
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 6
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 2
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 6
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 6
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 3
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 3
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 6
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 14
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 17
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 16
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 4
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 1
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 4
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 14
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 38
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 8
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 15
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 4
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 18
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 9
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 2
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 7
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 2
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 7
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 2
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 1
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 12
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 18
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 2
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 15
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 39
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 9
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 1
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 2
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 7
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 6
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 55
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 13
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 8
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 23
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 2
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 0
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 0
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 0
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 0
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 0
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 0
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 0
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 0
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 0
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 0
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 0
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 0
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 0
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 0
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 0
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 0
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 4
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 0
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 0
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 0
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 0
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 0
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 0
+      },
+      {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 0
+      }
+    ],
+    "exit": 0,
+    "record_sha256": "d0a3f7cd71501c6accfbcc9be93bbf90d6f217729319ec16afa70eb9b8d77bed",
+    "stderr_sha256": "be1b7e286e3ab4d00a0e766cbd003d043a3abd6d95605143537f585f7480f557",
+    "stdout_sha256": "a81a50affff9aa56c547d796e604f2cb7eeca6666b48020e5dbd261aec411472"
+  }
+}

@@ -3,13 +3,14 @@
 //! 句柄是 Runtime 与后续 VM/LLVM 的唯一对象边界。对象头不暴露给语言层；
 //! 本阶段使用单线程非原子计数，但通过策略接口保留未来原子实现的位置。
 
+use std::alloc::{Layout, alloc};
 use std::any::Any;
 use std::cell::{Cell, RefCell};
 use std::collections::HashMap;
 use std::fmt::{self, Debug, Formatter};
 use std::fs;
 use std::marker::PhantomData;
-use std::mem::ManuallyDrop;
+use std::mem::{ManuallyDrop, MaybeUninit};
 use std::path::PathBuf;
 use std::ptr::NonNull;
 use std::rc::Rc;
@@ -399,6 +400,22 @@ pub enum RuntimeTypeTag {
     DictColumn,
     /// 集合对象。
     Set,
+    /// JSON 与 TOML 共用的不可变值节点。
+    JsonValue,
+    /// 规范系数与 scale 组成的 B5 十进制值。
+    Decimal,
+    /// 正分母最简分数组成的 B5 有理数值。
+    Fraction,
+    /// 显式的 B5 无符号 64 位随机状态。
+    RandomState,
+    /// 持有查找和整串匹配 NFA 的不可变正则程序。
+    RegexProgram,
+    /// VM 随机秘密的内部载荷。
+    Secret,
+    /// VM AEAD 密钥的内部载荷。
+    AeadKey,
+    /// VM TLS 会话的内部载荷。
+    TlsSession,
     /// 为后续 Runtime 扩展保留的用户对象标签。
     Custom(u32),
 }
@@ -415,6 +432,14 @@ impl RuntimeTypeTag {
             Self::DictTable => "dict_table",
             Self::DictColumn => "dict_column",
             Self::Set => "set",
+            Self::JsonValue => "json_value",
+            Self::Decimal => "decimal",
+            Self::Fraction => "fraction",
+            Self::RandomState => "random_state",
+            Self::RegexProgram => "regex_program",
+            Self::Secret => "Secret",
+            Self::AeadKey => "AeadKey",
+            Self::TlsSession => "TlsSession",
             Self::Custom(_) => "custom",
         }
     }
@@ -440,6 +465,11 @@ impl ObjectLayout {
             payload_size: std::mem::size_of::<T>(),
             payload_align: std::mem::align_of::<T>(),
         }
+    }
+
+    /// 返回对象头与固定载荷的分配字节数。
+    pub(crate) const fn allocation_overhead(self) -> usize {
+        std::mem::size_of::<ObjectHeader>().saturating_add(self.payload_size)
     }
 }
 
@@ -883,11 +913,27 @@ impl Drop for WeakHandle {
 
 /// 为一个内部载荷分配对象头和首个强句柄。
 pub(crate) fn allocate_payload(payload: Box<dyn ObjectPayload>) -> RuntimeResult<StrongHandle> {
+    Ok(install_payload(payload, Box::new_uninit()))
+}
+
+/// 在分配载荷和对象头时均交付可恢复的分配错误。
+pub(crate) fn try_allocate_payload<T: ObjectPayload>(payload: T) -> RuntimeResult<StrongHandle> {
+    let mut slot = try_boxed_slot::<T>()?;
+    let header = try_boxed_slot::<ObjectHeader>()?;
+    slot.write(payload);
+    // SAFETY: 刚刚完整初始化了载荷。
+    Ok(install_payload(unsafe { slot.assume_init() }, header))
+}
+
+fn install_payload(
+    payload: Box<dyn ObjectPayload>,
+    mut header: Box<MaybeUninit<ObjectHeader>>,
+) -> StrongHandle {
     let layout = payload.layout();
     let bytes = object_bytes(&*payload);
     let object_id = trace_object_allocation();
     let measurement = ACTIVE_MEASUREMENT.with(|active| active.borrow().clone());
-    let header = Box::new(ObjectHeader {
+    header.write(ObjectHeader {
         type_tag: payload.type_tag(),
         object_id,
         strong_count: Cell::new(1),
@@ -900,7 +946,24 @@ pub(crate) fn allocate_payload(payload: Box<dyn ObjectPayload>) -> RuntimeResult
         measurement: measurement.clone(),
         payload: ManuallyDrop::new(RefCell::new(payload)),
     });
-    let ptr = NonNull::new(Box::into_raw(header)).ok_or_else(|| {
+    // SAFETY: 刚刚完整初始化了对象头。
+    let ptr = NonNull::from(Box::leak(unsafe { header.assume_init() }));
+    if let Some(counter) = measurement {
+        counter.add(bytes);
+    }
+    StrongHandle {
+        ptr,
+        _single_thread: PhantomData,
+    }
+}
+
+pub(crate) fn try_boxed_slot<T>() -> RuntimeResult<Box<MaybeUninit<T>>> {
+    let layout = Layout::new::<T>();
+    if layout.size() == 0 {
+        return Ok(Box::new(MaybeUninit::uninit()));
+    }
+    // SAFETY: 布局非零，且与 MaybeUninit<T> 的布局相同。
+    let ptr = NonNull::new(unsafe { alloc(layout) }.cast::<MaybeUninit<T>>()).ok_or_else(|| {
         RuntimeError::new(
             crate::errors::RuntimeErrorKind::Resource,
             crate::errors::ALLOCATION_CODE,
@@ -908,13 +971,8 @@ pub(crate) fn allocate_payload(payload: Box<dyn ObjectPayload>) -> RuntimeResult
             "无法分配 Runtime 对象",
         )
     })?;
-    if let Some(counter) = measurement {
-        counter.add(bytes);
-    }
-    Ok(StrongHandle {
-        ptr,
-        _single_thread: PhantomData,
-    })
+    // SAFETY: 指针来自 Box 使用的全局分配器，未初始化内存可由 MaybeUninit 持有。
+    Ok(unsafe { Box::from_raw(ptr.as_ptr()) })
 }
 
 /// 在类型标签和载荷布局验证后只读访问对象载荷。
@@ -970,8 +1028,9 @@ fn with_payload_mut<T: Any, R>(
 
 /// 计算对象头、静态载荷与载荷额外拥有的堆存储。
 fn object_bytes(payload: &dyn ObjectPayload) -> u64 {
-    let bytes = std::mem::size_of::<ObjectHeader>()
-        .saturating_add(payload.layout().payload_size)
+    let bytes = payload
+        .layout()
+        .allocation_overhead()
         .saturating_add(payload.owned_bytes());
     u64::try_from(bytes).unwrap_or(u64::MAX)
 }

@@ -10,12 +10,42 @@ description = "Xiao compiler and runtime driver interfaces"
 [lints]
 workspace = true
 
+[features]
+b7-evidence = ["xiao-runtime/b7-evidence", "xiao-vm/b7-evidence"]
+time-native-test = ["xiao-runtime/test-failpoints"]
+args-cli-native-test = []
+fs-native-test = []
+
 [lib]
 path = "src/lib.rs"
 
 [[bin]]
 name = "xiao-core"
 path = "src/protocol_main.rs"
+
+[[bin]]
+name = "xiao-launcher"
+path = "src/bin/xiao_launcher.rs"
+test = false
+bench = false
+
+[[bin]]
+name = "b3_env_performance"
+path = "src/bin/b3_env_performance.rs"
+test = false
+bench = false
+
+[[bin]]
+name = "b3_log_performance"
+path = "src/bin/b3_log_performance.rs"
+test = false
+bench = false
+
+[[bin]]
+name = "b3_module_performance"
+path = "src/bin/b3_module_performance.rs"
+test = false
+bench = false
 
 [[bin]]
 name = "process_child_exit7"

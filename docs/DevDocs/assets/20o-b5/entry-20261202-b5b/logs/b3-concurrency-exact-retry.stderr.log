@@ -1,0 +1,28 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.02s
+     Running tests\20o_b3_carrier.rs (core\rust\target\debug\deps\20o_b3_carrier-431c43cfd3c18ecc.exe)
+
+thread 'carrier_concurrency_value_boundaries' (62560) panicked at crates\xiao-driver\tests\20o_b3_carrier\replays.rs:309:5:
+隔离子进程退出 Some(101)
+
+running 1 test
+B3-6E std/first: spawn/join submit/wait shared_clock=true isolated_inputs=true log_deliveries=1024 quota=LOG_LIMIT_EXCEEDED
+B3-6E std/second: spawn/join submit/wait shared_clock=true isolated_inputs=true log_deliveries=1024 quota=LOG_LIMIT_EXCEEDED
+B3-6E std: container_arguments=12 code=X03-TYPE-030 container_results=12 code=X06-RUNTIME-029 shared_mut_payloads=6
+B3-6E std: queued_body_runs=0 cancel=X06-RUNTIME-027 copies_released_in_order=[33, 29, 25]
+test carrier_concurrency_value_boundaries ... FAILED
+
+failures:
+
+failures:
+    carrier_concurrency_value_boundaries
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 6 filtered out; finished in 51.82s
+
+
+
+thread 'carrier_concurrency_value_boundaries' (12836) panicked at crates\xiao-driver\tests\20o_b3_carrier\concurrency.rs:205:9:
+stdlib/first: Rejected(DriverError { phase: Control, code: "X09-DRIVER-002", path: None, message: "运行在驱动器边界超过超时期限", report: None })
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+error: test failed, to rerun pass `-p xiao-driver --test 20o_b3_carrier`

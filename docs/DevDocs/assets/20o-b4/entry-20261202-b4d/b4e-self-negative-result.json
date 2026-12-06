@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "batch": "B4E",
+  "exit": 0,
+  "control_exit": 0,
+  "observed_rejections": 4,
+  "expected_rejections": 4,
+  "original_inputs_unchanged": true,
+  "cases": [
+    {
+      "case": "ci_count_missing_one",
+      "expected": "三平台精确入口计数",
+      "exit": 1,
+      "reason": "B4E 拒绝：三平台精确入口计数缺项或不符"
+    },
+    {
+      "case": "performance_tier_missing",
+      "expected": "性能样本缺档",
+      "exit": 1,
+      "reason": "B4E 拒绝：性能样本缺档或重复"
+    },
+    {
+      "case": "registry_upgraded_without_authorization",
+      "expected": "registry 未授权升级",
+      "exit": 1,
+      "reason": "B4E 拒绝：registry 未授权升级"
+    },
+    {
+      "case": "handoff_field_missing",
+      "expected": "B4 交接缺字段",
+      "exit": 1,
+      "reason": "B4E 拒绝：B4 交接缺字段"
+    }
+  ]
+}

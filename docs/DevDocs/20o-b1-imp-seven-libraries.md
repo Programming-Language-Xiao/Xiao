@@ -5,11 +5,24 @@
 > 本页只把七个模块、20 个入口、资源/错误/性能目标和落地顺序拆成可执行步骤。
 > 不重问 F1～F13/E-2，不新增 intrinsic、ABI、私有语法或公开 `dynamic`。
 >
-> 状态：**FIX-B 已验收，B1-IMP 开工中（2026-11-02）**。规划基线为 `48a47440`，
+> 状态：**FIX-B及IMP/REM已交付，CLOSE已同步七库教程/registry为verified，最终状态提交门禁与证据已收齐（2026-11-03）**。
+> 本页保留IMP实施规划；planned描述IMP当时的出口，当前状态见[CLOSE收口](20o-b1-closeout.md)。
+> math/statistics/fmt 已有 VM 与原生 O0/O3 样例；命名参数、模块绑定及字符串成本前置已独立修复，见
+> [返工与剩余阻塞](20o-b1-imp-blockers.md)。规划基线为 `48a47440`，
 > 实施开工提交为 `6a23eabc`；已发现并单独处理既有 `std.` 别名接线前置，见 §2.2。
-> 当前 Runtime ABI 为 1.18，七库 registry 条目仍为 `planned`，七库教程仍为 `planned`。
+> 当前Runtime ABI为1.18，七库registry与七库教程已由CLOSE同步verified。
 > B1-IMP 完成后才进入 [B1-CLOSE](20o-b1-implementation-plan.md#b1-close证据收口)；
-> 本批不把教程升级为 `verified`。
+> IMP批次不作状态升级；CLOSE的状态提交须单独完成真实门禁。
+
+三模块及辅助回归的真实三平台维护回归 **41372968883** 与工作区门禁 **41372968916**
+均已通过，见 [CI 证据](assets/20o-b1-imp/maintenance-41372968883/README.md)。这只覆盖 12/20 草稿。
+后续核对与修复见 [本轮自审](20o-b1-self-review.md)，新增全进制样例和收紧后的验收已由
+**41385483703 / 41385483801** 三平台回归与工作区门禁验证。
+REM 四库已通过本机功能、资源与原生 O0/O3；20/20 收口和释放/F10 的当前证据见
+[REM 进度](20o-b1-imp-remainder.md)。上述两次三平台运行仍只证明首批三模块。
+后续七库功能基线41411981994已通过；44dc9d6e使用df27ca75固定源码身份工具完整重跑，
+维护回归41464439400第二次尝试与门禁41464421187成功。新721条F10、三平台功能/释放与原失败见
+[最终证据](20o-b1-rem-evidence.md)；旧14908c64报告降为历史快照，七库状态升级归B1-CLOSE，历史22D债务不关闭。
 
 ## 一、批次目标与不可变边界
 
@@ -66,7 +79,7 @@ max([int] values) -> int
 
 ## 二、开工前基线与关键陷阱
 
-| 项 | 当前状态 | 依据 |
+| 项 | 开工时状态 | 依据 |
 | --- | --- | --- |
 | FIX-B | id 32、ABI 1.18、getter 与三平台验收完成 | [FIX-B 收口](20o-b1-fix-b-closeout.md) |
 | 七库源码 | 不存在；registry 七项 `code=[]`、status `planned` | `docs/module-registry.json` |
@@ -107,6 +120,10 @@ LLVM 的 CODEGEN_VERSION 升至 16 以隔离修正后的初始化/绑定指纹�
 
 ## 三、实施顺序与每模块要点
 
+固定参数命名调用的独立接线、求值顺序与参数失败清理见
+[原生命名调用前置](20o-b1-native-named-prerequisite.md)。F12 契约和产品命名用例保留，
+该前置与[字符串读取成本修复](20o-b1-string-index-prerequisite.md)、七库草稿分别提交。
+
 本批采用的落地顺序为 **math → statistics → fmt → hex → base64 → url → csv**。
 这是对高层规划中“math→hex→base64→url→fmt→statistics→csv”建议的顺序调整：先把最简单的
 标量/资源模板固定，再做字节与 UTF-8，CSV 状态机和预算仍最后做；模块契约、错误、限额和
@@ -121,7 +138,8 @@ LLVM 的 CODEGEN_VERSION 升至 16 以隔离修正后的初始化/绑定指纹�
 - `clamp`：先检查 `lower > upper`，报 `Error / MATH_INVALID_BOUNDS`；再比较钳位。
 - `gcd`：结果非负；`gcd(0,0)=0`；`gcd(MIN,2)=2`、`gcd(MIN,-1)=1`；
   `gcd(MIN,0)`、`gcd(MIN,MIN)` 的数学结果 2^63 不可表示，报 `X06-RUNTIME-009`。
-  禁止先做 `abs(MIN)`；对含 `MIN` 的输入先走专门的二因子/边界分支，其余走余数迭代。
+  禁止先做 `abs(MIN)`；实际实现将两数归一到包含 MIN 的非正域做余数迭代，遇 -1 直接返回 1，
+  只在最终取正结果时产生应有溢出，无需对 MIN 求正绝对值。
 - `pow`：`exponent < 0` 报 `Error / MATH_NEGATIVE_EXPONENT`；`0^0=1`；
   `0^正数=0`；`MIN^1=MIN`；使用平方求幂，按二进制位决定是否乘，最后一步之后不再计算
   无必要的平方；`pow(2,63)` 必须溢出；指数可到 `MAX`，不得人为限为 63。
@@ -213,6 +231,13 @@ LLVM 的 CODEGEN_VERSION 升至 16 以隔离修正后的初始化/绑定指纹�
 
 ## 四、错误与限额总表
 
+当前逐模块进度：七模块20/20纯Xiao产品、完整样例与独立黄金已落地；七模块均有
+真实导出、移除、归档、普通包和教程回归。位置/命名调用及 math/statistics、hex/base64
+同名别名已接入原有精确目标，本机原生 O0/O3 通过。
+逐形参负例同时覆盖 std/stdlib，20 项契约表全部实际执行。
+F9/F10、已知释放修复与本轮三平台证据已由 [REM](20o-b1-imp-remainder.md) 收齐；
+七库状态现由CLOSE同步verified。首批三模块运行仍只作历史，不能代替整批七库证据。
+
 错误 code、类别和检查顺序以 [B1 §六](20o-b1-freeze-draft.md#六统一错误表f11已确认) 为唯一正文。
 实现时至少核对：
 
@@ -255,7 +280,7 @@ LLVM 的 CODEGEN_VERSION 升至 16 以隔离修正后的初始化/绑定指纹�
 
 优先**复用现有两条精确目标**，不新增 workflow 路径或计数守卫：
 
-- 在 `core/rust/crates/xiao-driver/tests/20o_b1_probe.rs` 增加 `B1_IMP_CASES`，加入
+- 共用 `core/rust/crates/xiao-driver/tests/support/b1_imp.rs` 的 PRODUCTS 与 case_names，加入
   `b1_capabilities_have_vm_golden_outputs` 与
   `b1_capabilities_match_native_golden_outputs`；
 - 每个模块打印独立 `20O-B1-IMP-PROBE case=<module> backend=vm/native optimization=<0|3>`

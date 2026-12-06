@@ -1,0 +1,16 @@
+$ bun run check:docs
+$ bun tools/repo-check/src/cli.ts docs
+[error] A0-DOCS-001 docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/licenses/miniz_oxide-0.9.1/LICENSE-APACHE.md docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/licenses/miniz_oxide-0.9.1/LICENSE-APACHE.md
+  页面没有入链，无法从主题索引到达。
+  修复：更新文档索引、页面元数据或模块登记后重新运行检查。
+[error] A0-DOCS-001 docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/licenses/miniz_oxide-0.9.1/LICENSE-MIT.md docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/licenses/miniz_oxide-0.9.1/LICENSE-MIT.md
+  页面没有入链，无法从主题索引到达。
+  修复：更新文档索引、页面元数据或模块登记后重新运行检查。
+[error] A0-DOCS-001 docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/licenses/miniz_oxide-0.9.1/LICENSE-ZLIB.md docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/licenses/miniz_oxide-0.9.1/LICENSE-ZLIB.md
+  页面没有入链，无法从主题索引到达。
+  修复：更新文档索引、页面元数据或模块登记后重新运行检查。
+[error] A0-DOCS-001 docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/licenses/simd-adler32-0.3.10/LICENSE.md docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/licenses/simd-adler32-0.3.10/LICENSE.md
+  页面没有入链，无法从主题索引到达。
+  修复：更新文档索引、页面元数据或模块登记后重新运行检查。
+error: script "check:docs" exited with code 1
+[exit 1]

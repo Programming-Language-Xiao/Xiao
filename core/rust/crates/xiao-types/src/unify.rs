@@ -185,7 +185,17 @@ impl Substitution {
             Type::Table(_) | Type::Resource(_) | Type::Scalar(_) | Type::None | Type::Dynamic => {
                 ty.clone()
             }
-            Type::Runtime | Type::Pool | Type::OrdinaryHandle => ty.clone(),
+            Type::Runtime
+            | Type::Pool
+            | Type::OrdinaryHandle
+            | Type::JsonValue
+            | Type::Decimal
+            | Type::Fraction
+            | Type::RandomState
+            | Type::RegexProgram
+            | Type::Secret
+            | Type::AeadKey
+            | Type::TlsSession => ty.clone(),
         }
     }
 
@@ -228,6 +238,9 @@ impl Substitution {
                     variable: *variable,
                     ty: candidate.clone(),
                 })
+            }
+            (Type::Dynamic, other) | (other, Type::Dynamic) if other.is_data_value() => {
+                Err(UnifyError::Mismatch { left, right })
             }
             (Type::Dynamic, other) | (other, Type::Dynamic) => Ok(other.clone()),
             (Type::Variable(variable), candidate) => self.bind(*variable, candidate.clone()),
@@ -421,9 +434,20 @@ impl TypeContext {
 
     /// 对方案实例化，为每个量化变量分配新变量。
     pub fn instantiate(&mut self, scheme: &TypeScheme) -> Type {
+        self.instantiate_recording(scheme, |_| {})
+    }
+
+    /// 实例化类型方案并记录会在产物中擦除的变量。
+    pub(crate) fn instantiate_recording(
+        &mut self,
+        scheme: &TypeScheme,
+        mut record: impl FnMut(TypeVarId),
+    ) -> Type {
         let mut replacements = BTreeMap::new();
         for variable in &scheme.quantified {
-            replacements.insert(*variable, self.fresh_type());
+            let fresh = self.fresh_variable();
+            record(fresh);
+            replacements.insert(*variable, Type::variable(fresh));
         }
         substitute_quantified(&scheme.ty, &replacements)
     }
@@ -468,7 +492,17 @@ fn substitute_quantified(ty: &Type, replacements: &BTreeMap<TypeVarId, Type>) ->
         Type::Table(_) | Type::Resource(_) | Type::Scalar(_) | Type::None | Type::Dynamic => {
             ty.clone()
         }
-        Type::Runtime | Type::Pool | Type::OrdinaryHandle => ty.clone(),
+        Type::Runtime
+        | Type::Pool
+        | Type::OrdinaryHandle
+        | Type::JsonValue
+        | Type::Decimal
+        | Type::Fraction
+        | Type::RandomState
+        | Type::RegexProgram
+        | Type::Secret
+        | Type::AeadKey
+        | Type::TlsSession => ty.clone(),
     }
 }
 

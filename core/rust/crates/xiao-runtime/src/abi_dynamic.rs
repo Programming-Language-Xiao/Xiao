@@ -69,6 +69,10 @@ pub extern "C" fn xiao_runtime_dynamic_check(kind: XiaoAbiBytes, value: *const X
     };
     let result = match kind.as_str() {
         "error_value" => Err(RuntimeError::type_mismatch("error", value.type_name())),
+        "array_type" => match value {
+            RuntimeValue::Array(_) => Ok(()),
+            other => Err(RuntimeError::type_mismatch("array", other.type_name())),
+        },
         kind if kind.starts_with("resource_type:")
             || kind.starts_with("resource_array:")
             || kind.starts_with("resource_dictionary:") =>
@@ -232,10 +236,9 @@ pub extern "C" fn xiao_runtime_value_iter_get(
             handle.with_entries(|entries| entries.get(index).map(|(_, value)| value.clone()))
         }
         RuntimeValue::Str(handle) => handle
-            .with_str(|text| {
-                text.chars()
-                    .nth(index)
-                    .map(|character| RuntimeValue::new_string(character.to_string()))
+            .character_at(index)
+            .map(|character| {
+                character.map(|character| RuntimeValue::new_string(character.to_string()))
             })
             .and_then(|value| value.transpose()),
         other => Err(RuntimeError::iterable_required(other.type_name())),
@@ -599,8 +602,7 @@ fn dynamic_index_value(
             .element(index)?
             .ok_or_else(|| RuntimeError::selector_bounds("元组元素在读取时消失")),
         RuntimeValue::Str(handle) => {
-            let character =
-                handle.with_str(|text| text.chars().nth(index).map(|value| value.to_string()))?;
+            let character = handle.character_at(index)?.map(|value| value.to_string());
             let Some(character) = character else {
                 return Err(RuntimeError::selector_bounds("字符串元素在读取时消失"));
             };

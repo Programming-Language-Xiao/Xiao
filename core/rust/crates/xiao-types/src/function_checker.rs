@@ -107,6 +107,9 @@ impl<'source> TypeChecker<'source> {
         let mut signatures = Vec::with_capacity(parameters.len());
         for parameter in parameters {
             let ty = self.parameter_type(parameter, &generic_types);
+            if !ty.is_data_value() && !matches!(ty, Type::Variable(_)) {
+                self.check_data_storage(&ty, parameter.span);
+            }
             parameter_types.push(ty.clone());
             signatures.push(FunctionParameterSignature {
                 name: self.name_key(parameter.name),
@@ -118,6 +121,9 @@ impl<'source> TypeChecker<'source> {
         let return_type = return_annotation
             .map(|annotation| annotation_type(&annotation, &generic_types))
             .unwrap_or_else(|| self.context.fresh_type());
+        if !return_type.is_data_value() && !matches!(return_type, Type::Variable(_)) {
+            self.check_data_storage(&return_type, span);
+        }
         let function_type = Type::Function {
             parameters: parameter_types,
             return_type: Box::new(return_type.clone()),
@@ -290,6 +296,7 @@ impl<'source> TypeChecker<'source> {
         let previous_loop_depth = self.loop_depth;
         let previous_loop_concurrency_handles = std::mem::take(&mut self.loop_concurrency_handles);
         self.current_function = Some(FunctionFrame {
+            scope_depth: self.environment.depth() + 1,
             return_type: signature.return_type.clone(),
             saw_return: false,
         });
@@ -472,7 +479,7 @@ impl<'source> TypeChecker<'source> {
         let signature = if self.current_function_key.as_deref() == Some(key.as_str()) {
             signature
         } else {
-            self.instantiate_function_signature(&signature)
+            self.instantiate_function_signature(&signature, span)
         };
         Some(self.check_function_arguments(&signature, arguments, span))
     }
@@ -481,6 +488,7 @@ impl<'source> TypeChecker<'source> {
     pub(super) fn instantiate_function_signature(
         &mut self,
         signature: &FunctionSignature,
+        span: SourceSpan,
     ) -> FunctionSignature {
         if signature.type_parameter_ids.is_empty() {
             return signature.clone();
@@ -493,10 +501,10 @@ impl<'source> TypeChecker<'source> {
                 .collect(),
             return_type: Box::new(signature.return_type.clone()),
         };
-        let instantiated = self.context.instantiate(&TypeScheme::quantified(
-            signature.type_parameter_ids.clone(),
-            function,
-        ));
+        let instantiated = self.instantiate_checked(
+            &TypeScheme::quantified(signature.type_parameter_ids.clone(), function),
+            span,
+        );
         let Type::Function {
             parameters,
             return_type,
@@ -518,6 +526,14 @@ impl<'source> TypeChecker<'source> {
         )
         .with_type_parameters(signature.type_parameters.clone())
         .with_consumed_parameters(signature.consumed_parameters.clone())
+    }
+
+    /// 单态类型可以承载数据值，量化变量会在 lowering 中擦除。
+    pub(super) fn instantiate_checked(&mut self, scheme: &TypeScheme, span: SourceSpan) -> Type {
+        self.context.instantiate_recording(scheme, |variable| {
+            self.data_storage_checks
+                .push((span, Type::Variable(variable)));
+        })
     }
 
     /// 使用同一参数匹配器检查顶层函数和去掉隐式接收者后的表方法。
@@ -577,6 +593,7 @@ impl<'source> TypeChecker<'source> {
                             // 只统一到数组的元素类型；否则 `f(1, 2)` 会被
                             // 错误地拿 `int` 与 `[int]` 比较。
                             let expected = if parameter.kind == FunctionParameterKind::VarArgs {
+                                self.check_data_storage(&actual, argument.span);
                                 vararg_element_type(&parameter.ty)
                             } else {
                                 parameter.ty.clone()
@@ -617,6 +634,7 @@ impl<'source> TypeChecker<'source> {
                             // `**kwargs` 的名称是函数体内绑定，不是一个
                             // 必须用同名关键字填充的普通参数；任意未知键
                             // 都由该可变参数接收。
+                            self.check_data_storage(&actual, argument.span);
                             used.insert(index);
                         } else if !used.insert(index) {
                             self.call_error(argument.span, "函数参数被重复传入");
@@ -634,11 +652,14 @@ impl<'source> TypeChecker<'source> {
                                 "x04.type.call_argument_type",
                             );
                         }
-                    } else if varkwargs_index.is_none() {
+                    } else if varkwargs_index.is_some() {
+                        self.check_data_storage(&actual, argument.span);
+                    } else {
                         self.call_error(argument.span, "函数不存在该关键字参数");
                     }
                 }
                 CallArgumentKind::Star => {
+                    self.check_data_storage(&actual, argument.span);
                     let element = iterable_element_type(&actual);
                     if let Some(index) = varargs_index {
                         if let Some(element) = element {
@@ -657,6 +678,7 @@ impl<'source> TypeChecker<'source> {
                     }
                 }
                 CallArgumentKind::DoubleStar => {
+                    self.check_data_storage(&actual, argument.span);
                     if !matches!(
                         actual,
                         Type::DictTable(_) | Type::DictColumn(_) | Type::Dynamic
@@ -794,6 +816,14 @@ fn annotation_type(
         FunctionTypeAnnotation::Scalar(scalar) => Type::scalar(*scalar),
         FunctionTypeAnnotation::None => Type::None,
         FunctionTypeAnnotation::Resource(resource) => Type::Resource(*resource),
+        FunctionTypeAnnotation::JsonValue => Type::JsonValue,
+        FunctionTypeAnnotation::Decimal => Type::Decimal,
+        FunctionTypeAnnotation::Fraction => Type::Fraction,
+        FunctionTypeAnnotation::RandomState => Type::RandomState,
+        FunctionTypeAnnotation::RegexProgram => Type::RegexProgram,
+        FunctionTypeAnnotation::Secret => Type::Secret,
+        FunctionTypeAnnotation::AeadKey => Type::AeadKey,
+        FunctionTypeAnnotation::TlsSession => Type::TlsSession,
         FunctionTypeAnnotation::Set(annotation) => Type::Set(SetType::heterogeneous(
             annotation
                 .members
@@ -881,7 +911,15 @@ fn contains_unresolved_variable(ty: &Type, quantified: &BTreeSet<crate::types::T
         | Type::Dynamic
         | Type::Runtime
         | Type::Pool
-        | Type::OrdinaryHandle => false,
+        | Type::OrdinaryHandle
+        | Type::JsonValue
+        | Type::Decimal
+        | Type::Fraction
+        | Type::RandomState
+        | Type::RegexProgram
+        | Type::Secret
+        | Type::AeadKey
+        | Type::TlsSession => false,
     }
 }
 

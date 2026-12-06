@@ -1,0 +1,32 @@
+host=Linux 6.6.114.1-microsoft-standard-WSL2 x86_64 target=aarch64-apple-darwin task=/tmp/xiao-b6-0-9dk_nof9
+B|Cargo.lock|2694|7c3fcee801951d697aeb2374d1ab8294513152d9c5c70323b9aadb2fc49bb502
+sysroot=/tmp/xiao-b6-0-darwin.0wVOfaaU/sysroot
+$ ["rustc", "+1.96.0", "-vV"]
+rustc 1.96.0 (ac68faa20 2026-05-25)
+binary: rustc
+commit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96
+commit-date: 2026-05-25
+host: x86_64-unknown-linux-gnu
+release: 1.96.0
+LLVM version: 22.1.2
+[exit 0]
+$ ["cargo", "+1.96.0", "-V"]
+cargo 1.96.0 (30a34c682 2026-05-25)
+[exit 0]
+P|baseline
+$ ["cargo", "+1.96.0", "tree", "--locked", "--target", "aarch64-apple-darwin", "--offline", "-e", "features", "--no-default-features"]
+    Blocking waiting for file lock on package cache
+xiao-b6-host-probe v0.0.0 (/tmp/xiao-b6-0-9dk_nof9)
+[exit 0]
+$ ["cargo", "+1.96.0", "build", "--release", "--target-dir", "/tmp/xiao-b6-0-9dk_nof9/baseline", "--locked", "--target", "aarch64-apple-darwin", "--offline", "--no-default-features", "--lib"]
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on shared package cache
+   Compiling xiao-b6-host-probe v0.0.0 (/tmp/xiao-b6-0-9dk_nof9)
+    Finished `release` profile [optimized] target(s) in 2.86s
+[exit 0]
+B|libxiao_b6_host_probe.rlib|9080|2b6a5fb9d1060b4e12185b5d199ea517c852206c3a39d7bbd5f94bd78ab34be1
+$ ["llvm-objdump", "--file-headers", "/tmp/xiao-b6-0-9dk_nof9/baseline/aarch64-apple-darwin/release/libxiao_b6_host_probe.rlib"]
+
+/tmp/xiao-b6-0-9dk_nof9/baseline/aarch64-apple-darwin/release/libxiao_b6_host_probe.rlib(lib.rmeta):	file format mach-o arm64
+llvm-objdump: error: 'lib.rmeta': Invalid/Unsupported object file format
+[exit 1]

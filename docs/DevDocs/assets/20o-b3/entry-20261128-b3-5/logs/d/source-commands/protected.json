@@ -1,0 +1,38 @@
+{
+  "argv": [
+    "cmd",
+    "/c",
+    "git",
+    "diff",
+    "--exit-code",
+    "HEAD",
+    "--",
+    "core/rust/Cargo.lock",
+    "tests/benchmarks/Cargo.lock",
+    "core/rust/Cargo.toml",
+    "docs/module-registry.json",
+    "docs/DevDocs/README.md",
+    "docs/DevDocs/assets/20o-b3/entry-20261127-b3-4",
+    "docs/DevDocs/assets/20o-b3/entry-20261128-b3-5/README.md",
+    "docs/DevDocs/assets/20o-b3/entry-20261128-b3-5/REPORT-B.md",
+    "docs/DevDocs/assets/20o-b3/entry-20261128-b3-5/REPORT-C.md",
+    "docs/DevDocs/assets/20o-b3/entry-20261128-b3-5/logs/b",
+    "docs/DevDocs/assets/20o-b3/entry-20261128-b3-5/logs/c",
+    "stdlib"
+  ],
+  "cwd": "D:\\project\\Xiao\\Xiao",
+  "environment": {},
+  "started_utc": "2026-11-29T03:36:36.393470+00:00",
+  "elapsed_seconds": 0.172,
+  "exit": 0,
+  "stdout": {
+    "file": "protected.stdout.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr": {
+    "file": "protected.stderr.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

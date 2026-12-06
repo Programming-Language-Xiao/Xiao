@@ -1,0 +1,128 @@
+{
+  "cargo": {
+    "bytes": 795,
+    "path": "cargo.json",
+    "sha256": "1fd73ac8406c69c6f4d2b4f292eab6543a63ad7a8a24466c499ea56f80112a7e"
+  },
+  "ci": {},
+  "clock": "host",
+  "host": "Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "processor": "",
+  "profile": "release",
+  "runtime": {
+    "native": {
+      "cargo_path": "/home/xiaoczx/.xiao-b3-5e/target/x86_64-unknown-linux-gnu/release/deps/libxiao_runtime-6ff6e9b7d69a8a9e.a",
+      "features": [],
+      "file": {
+        "bytes": 34657898,
+        "path": "runtime/libxiao_runtime-6ff6e9b7d69a8a9e.a",
+        "sha256": "e8b4278572bfa4c88c6ae792ce18724d612de87352fb041c7f8b256d5cfd8ef4"
+      }
+    },
+    "vm": {
+      "cargo_path": "/home/xiaoczx/.xiao-b3-5e/target/x86_64-unknown-linux-gnu/release/deps/libxiao_runtime-6ff6e9b7d69a8a9e.rlib",
+      "features": [],
+      "file": {
+        "bytes": 6780206,
+        "path": "runtime/libxiao_runtime-6ff6e9b7d69a8a9e.rlib",
+        "sha256": "6db7f8a6ebb46b8f0ad4b139fc5be654fb6e2cadacf407f52700b67e0d1116d3"
+      }
+    }
+  },
+  "schema": 1,
+  "source": {
+    "bytes": 129986,
+    "path": "source-before.json",
+    "sha256": "004648c88f5f6a2bc4d6236b77de434c947366d478c6b34e2e220938cd6e5727"
+  },
+  "target": "x86_64-unknown-linux-gnu",
+  "tools": {
+    "cargo-version": {
+      "receipt": {
+        "bytes": 516,
+        "path": "cargo-version.json",
+        "sha256": "9285f9bead78c66f5a275a652a6223f531be1b4731da683db69905fb2a28fdd0"
+      },
+      "tool": {
+        "bytes": 42865872,
+        "path": "/home/xiaoczx/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "sha256": "f30f9fd1b1d0b8fd10dc33219eb4cd4bec3543f40e434ac71f5a03fd0359063f"
+      }
+    },
+    "clang": {
+      "receipt": {
+        "bytes": 498,
+        "path": "clang.json",
+        "sha256": "5f8de727e070978a356854561ec585380fd01db9b86f7fa5a678a48489102201"
+      },
+      "tool": {
+        "bytes": 137752,
+        "path": "/home/xiaoczx/.xiao-b3-4e-rerun2-llvm22/usr/lib/llvm-22/bin/clang",
+        "sha256": "97b50a720cf5b662ebd3f5e7f64f995dc5f13999132124faaef37d7ddd6afbba"
+      }
+    },
+    "linker": {
+      "receipt": {
+        "bytes": 448,
+        "path": "linker.json",
+        "sha256": "2825fa12c7d0d4c249c7c83826b44f9f2991a2524e16ca11fd0aab3c17e832d8"
+      },
+      "tool": {
+        "bytes": 1890472,
+        "path": "/usr/bin/x86_64-linux-gnu-ld.bfd",
+        "sha256": "97f48d93b8b076a92d2809ec29dcb17f0f37c8827358f832255e2ed22fef6075"
+      }
+    },
+    "llc": {
+      "receipt": {
+        "bytes": 495,
+        "path": "llc.json",
+        "sha256": "b1ae5a37619fa43e73b48c9a0f6c1ea96e38f21381703afb733f59d2ab42a7f3"
+      },
+      "tool": {
+        "bytes": 192488,
+        "path": "/home/xiaoczx/.xiao-b3-4e-rerun2-llvm22/usr/lib/llvm-22/bin/llc",
+        "sha256": "b79b986d97e50d6b805666c630cb0a85e20988cd163134f1ed5e7a2d783c35ad"
+      }
+    },
+    "llvm-as": {
+      "receipt": {
+        "bytes": 505,
+        "path": "llvm-as.json",
+        "sha256": "a4268f51a705e76ab90315b7449bfc3c7dd0b0d3a8be0d4eb2d88467a592777b"
+      },
+      "tool": {
+        "bytes": 27040,
+        "path": "/home/xiaoczx/.xiao-b3-4e-rerun2-llvm22/usr/lib/llvm-22/bin/llvm-as",
+        "sha256": "9dca18f3b1b9466d4469671dae408dd775c1b5a7f60629f34bf177cb047a6385"
+      }
+    },
+    "rustc": {
+      "receipt": {
+        "bytes": 502,
+        "path": "rustc.json",
+        "sha256": "7cf0bbcc0f65d94c8dac2fa08bd0e9a352957168d20df3fbb2de90861fd58283"
+      },
+      "tool": {
+        "bytes": 646032,
+        "path": "/home/xiaoczx/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "sha256": "ba4b837efb6612dfa8d941c5a72b8a50d1d03a0f36216743b173949aa8d9eb75"
+      }
+    }
+  },
+  "versions": {
+    "abi": 65556,
+    "archive_index": [
+      1,
+      1
+    ],
+    "codegen": 28,
+    "stdlib_interface": 1
+  },
+  "vm": {
+    "bytes": 12338896,
+    "path": "b3_log_performance",
+    "sha256": "a62584c0f597bd6ed00047155296fc4f2f2822351edd9e69ecd2f437514b0f32"
+  },
+  "vm_cargo_path": "/home/xiaoczx/.xiao-b3-5e/target/x86_64-unknown-linux-gnu/release/b3_log_performance"
+}

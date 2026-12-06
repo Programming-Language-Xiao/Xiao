@@ -1,0 +1,13 @@
+
+running 1 test
+test run::b7_evidence::supported::csprng_root_cancel_during_entropy_wait ... B7-7F entropy_wait_enter_ns=1599049655 held=BudgetUsage { secret_slots: 1, entropy_slots: 1, tls_sessions: 0, protected_bytes: 32 }
+B7-7F root_cancel_ns=1599238593 entropy_wait_release_ns=1599430395 entropy_wait_ns=380740
+B7-7F entropy_system_return_ns=1599572785 filled=true
+B7-7F entropy_post_checkpoint_ns=1599637547 interrupted=true
+B7-7F operation=csprng.read case=entropy_wait driver=X09-DRIVER-001 vm_cancelled=true user_events=0 dropped_events=0 secret_published=0 released=BudgetUsage { secret_slots: 0, entropy_slots: 0, tls_sessions: 0, protected_bytes: 0 }
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 73 filtered out; finished in 1.60s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.60s
+     Running unittests src/lib.rs (/home/xiaoczx/.cache/xiao-b7-7f-target/debug/deps/xiao_driver-4024d1708f87ff6f)

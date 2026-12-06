@@ -1,0 +1,69 @@
+F7-CARGO command=test locked=true removed=0
+   Compiling serde_json v1.0.151
+   Compiling autocfg v1.5.1
+   Compiling shlex v2.0.1
+   Compiling find-msvc-tools v0.1.14
+   Compiling zeroize v1.9.0
+   Compiling libm v0.2.16
+   Compiling untrusted v0.9.0
+   Compiling httparse v1.10.1
+   Compiling hashbrown v0.17.2
+   Compiling equivalent v1.0.3
+   Compiling bytes v1.12.1
+   Compiling winnow v0.7.15
+   Compiling cc v1.5.1
+   Compiling rustls-pki-types v1.15.1
+   Compiling rustls v0.23.45
+   Compiling num-traits v0.2.19
+   Compiling bigdecimal v0.4.11
+   Compiling indexmap v2.14.2
+   Compiling crc32fast v1.5.2
+   Compiling toml_datetime v0.6.11
+   Compiling log v0.4.34
+   Compiling http v1.5.0
+   Compiling adler2 v2.0.1
+   Compiling base64 v0.23.1
+   Compiling subtle v2.6.1
+   Compiling once_cell v1.21.4
+   Compiling num-integer v0.1.47
+   Compiling ring v0.17.14
+   Compiling simd-adler32 v0.3.10
+   Compiling xiao-i18n v0.1.0 (/home/xiaoczx/xiao-b4c-maintenance-46761300685/source/core/rust/crates/xiao-i18n)
+   Compiling xiao-lock v0.1.0 (/home/xiaoczx/xiao-b4c-maintenance-46761300685/source/core/rust/crates/xiao-lock)
+   Compiling num-bigint v0.4.8
+   Compiling toml_edit v0.22.27
+   Compiling miniz_oxide v0.9.1
+   Compiling ureq-proto v0.6.4
+   Compiling xiao-diagnostics v0.1.0 (/home/xiaoczx/xiao-b4c-maintenance-46761300685/source/core/rust/crates/xiao-diagnostics)
+   Compiling xiao-syntax v0.1.0 (/home/xiaoczx/xiao-b4c-maintenance-46761300685/source/core/rust/crates/xiao-syntax)
+   Compiling webpki-roots v1.0.9
+   Compiling filetime v0.2.29
+   Compiling xiao-types v0.1.0 (/home/xiaoczx/xiao-b4c-maintenance-46761300685/source/core/rust/crates/xiao-types)
+   Compiling xiao-modules v0.1.0 (/home/xiaoczx/xiao-b4c-maintenance-46761300685/source/core/rust/crates/xiao-modules)
+   Compiling xiao-config v0.1.0 (/home/xiaoczx/xiao-b4c-maintenance-46761300685/source/core/rust/crates/xiao-config)
+   Compiling utf8-zero v0.8.1
+   Compiling percent-encoding v2.3.2
+   Compiling tar v0.4.46
+   Compiling flate2 v1.1.10
+   Compiling xiao-lifetime v0.1.0 (/home/xiaoczx/xiao-b4c-maintenance-46761300685/source/core/rust/crates/xiao-lifetime)
+   Compiling xiao-ir v0.1.0 (/home/xiaoczx/xiao-b4c-maintenance-46761300685/source/core/rust/crates/xiao-ir)
+   Compiling rustls-webpki v0.103.15
+   Compiling xiao-optimizer v0.1.0 (/home/xiaoczx/xiao-b4c-maintenance-46761300685/source/core/rust/crates/xiao-optimizer)
+   Compiling xiao-runtime v0.1.0 (/home/xiaoczx/xiao-b4c-maintenance-46761300685/source/core/rust/crates/xiao-runtime)
+   Compiling xiao-bytecode v0.1.0 (/home/xiaoczx/xiao-b4c-maintenance-46761300685/source/core/rust/crates/xiao-bytecode)
+   Compiling xiao-codegen-llvm v0.1.0 (/home/xiaoczx/xiao-b4c-maintenance-46761300685/source/core/rust/crates/xiao-codegen-llvm)
+   Compiling ureq v3.4.2
+   Compiling xiao-artifacts v0.1.0 (/home/xiaoczx/xiao-b4c-maintenance-46761300685/source/core/rust/crates/xiao-artifacts)
+   Compiling xiao-package v0.1.0 (/home/xiaoczx/xiao-b4c-maintenance-46761300685/source/core/rust/crates/xiao-package)
+   Compiling xiao-vm v0.1.0 (/home/xiaoczx/xiao-b4c-maintenance-46761300685/source/core/rust/crates/xiao-vm)
+   Compiling xiao-xar v0.1.0 (/home/xiaoczx/xiao-b4c-maintenance-46761300685/source/core/rust/crates/xiao-xar)
+   Compiling xiao-driver v0.1.0 (/home/xiaoczx/xiao-b4c-maintenance-46761300685/source/core/rust/crates/xiao-driver)
+    Finished `test` profile [optimized] target(s) in 1m 06s
+     Running tests/20o_b3_log_native.rs (/home/xiaoczx/xiao-b4c-maintenance-46761300685/test/debug/deps/20o_b3_log_native-9c79209601f9c809)
+
+thread 'log_native_tasks_share_run_quota' (11045) panicked at crates/xiao-driver/tests/support/b3_log_native.rs:117:5:
+assertion `left == right` failed
+  left: 29
+ right: 28
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+error: test failed, to rerun pass `-p xiao-driver --test 20o_b3_log_native`

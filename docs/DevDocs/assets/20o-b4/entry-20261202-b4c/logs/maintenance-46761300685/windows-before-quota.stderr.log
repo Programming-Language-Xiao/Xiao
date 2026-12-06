@@ -1,0 +1,16 @@
+F7-CARGO command=test locked=true removed=0
+   Compiling ring v0.17.14
+   Compiling rustls v0.23.45
+   Compiling rustls-webpki v0.103.15
+   Compiling ureq v3.4.2
+   Compiling xiao-package v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-package)
+   Compiling xiao-driver v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-driver)
+    Finished `test` profile [optimized] target(s) in 1m 23s
+     Running tests\20o_b3_log_native.rs (target\b4b-20261202\cargo\debug\deps\20o_b3_log_native-7a4ff64676be74de.exe)
+
+thread 'log_native_tasks_share_run_quota' (75916) panicked at crates\xiao-driver\tests\support\b3_log_native.rs:117:5:
+assertion `left == right` failed
+  left: 29
+ right: 28
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+error: test failed, to rerun pass `-p xiao-driver --test 20o_b3_log_native`

@@ -1,0 +1,6 @@
+missing capability: csprng.read, aead.new_key, tls.client; monotonic=0 wall=0 entropy=0
+positive controls: observed monotonic clock, wall clock and entropy; handle tags 24/25/26
+missing capability: tls.feed; monotonic=0 wall=0 entropy=0
+valid handle from another thread: 6 X06-RUNTIME-010, output preserved
+C ABI: 0 1 2 3 6, structural and type errors preserve output
+stale alias: 6 X06-RUNTIME-025; idempotent destroy; replacement valid

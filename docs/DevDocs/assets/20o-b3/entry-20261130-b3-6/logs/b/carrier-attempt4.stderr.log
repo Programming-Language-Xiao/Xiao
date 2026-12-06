@@ -1,0 +1,8 @@
+   Compiling xiao-driver v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-driver)
+    Finished `test` profile [optimized] target(s) in 5.32s
+     Running tests\20o_b3_carrier.rs (D:\project\Xiao\Xiao\target\b3-6b-5d691a29\cargo\debug\deps\20o_b3_carrier-980b8c48b216d6ac.exe)
+
+thread 'carrier_types_ir_tac' (52028) panicked at crates\xiao-driver\tests\20o_b3_carrier\types_ir_tac.rs:731:5:
+assertion failed: fact.thread_boundary && !fact.task_boundary
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+error: test failed, to rerun pass `-p xiao-driver --test 20o_b3_carrier`

@@ -14,15 +14,16 @@ use xiao_config::NormalizedConfig;
 use xiao_diagnostics::{Diagnostic, DiagnosticParam, Severity};
 use xiao_ir::{IrProgram, IrValidationError, IrValidator, lower_program};
 use xiao_lifetime::analyze_with_concurrency_calls as analyze_lifetime_with_calls;
-use xiao_modules::{ModuleName, ProjectModuleResult, analyze_project};
+use xiao_modules::{MISSING_IMPORT_SYMBOL_CODE, ModuleName, ProjectModuleResult, analyze_project};
 use xiao_source::{SourceFile, SourceSpan};
 use xiao_syntax::{
     Expression, FunctionParameterKind, FunctionTypeAnnotation, ImportStatement, ParseResult,
     Program, Statement, TypeTerm, parse,
 };
 use xiao_types::{
-    ExternalNamespaces, FunctionParameterSignature, FunctionSignature, SetType, Type,
-    TypeCheckResult, TypeChecker, TypeVarId, std_concurrent_signatures,
+    ExternalNamespaces, FunctionParameterSignature, FunctionSignature, RuntimeCheck,
+    RuntimeCheckKind, SetType, Type, TypeCheckResult, TypeChecker, TypeVarId,
+    std_concurrent_signatures,
 };
 use xiao_vm::STANDARD_LIBRARY_NAMESPACE;
 
@@ -710,6 +711,14 @@ fn standard_module_function_signatures(
         match annotation {
             FunctionTypeAnnotation::Scalar(scalar) => Type::Scalar(*scalar),
             FunctionTypeAnnotation::Resource(resource) => Type::Resource(*resource),
+            FunctionTypeAnnotation::JsonValue => Type::JsonValue,
+            FunctionTypeAnnotation::Decimal => Type::Decimal,
+            FunctionTypeAnnotation::Fraction => Type::Fraction,
+            FunctionTypeAnnotation::RandomState => Type::RandomState,
+            FunctionTypeAnnotation::RegexProgram => Type::RegexProgram,
+            FunctionTypeAnnotation::Secret => Type::Secret,
+            FunctionTypeAnnotation::AeadKey => Type::AeadKey,
+            FunctionTypeAnnotation::TlsSession => Type::TlsSession,
             FunctionTypeAnnotation::None => Type::None,
             FunctionTypeAnnotation::Set(annotation) => Type::Set(SetType::heterogeneous(
                 annotation
@@ -825,6 +834,17 @@ fn standard_module_function_signatures(
                 .with_type_parameter_ids(generic_ids),
             );
         }
+        if module.segments() == ["cli"] {
+            // 嵌套数组返回形状由 CLI 源码推导。归档和别名调用复用同一接口。
+            let checked = xiao_types::check(source, program);
+            if !checked.has_errors()
+                && let Some(signature) = checked.function_signatures().get("ascii:split_terminator")
+            {
+                signatures.insert(signature.name.clone(), signature.clone());
+            }
+        }
+        // 公共别名与规范身份消费同一份源码接口，不能在 std 路径退化成 Dynamic。
+        modules.insert(format!("std.{module}"), signatures.clone());
         modules.insert(format!("{STANDARD_LIBRARY_NAMESPACE}.{module}"), signatures);
     }
     let concurrent_span = SourceSpan::new(0, 0).expect("空源码区间必须有效");
@@ -911,6 +931,14 @@ fn plan_standard_link(
             .map(|name| name.unquoted_text(source).to_owned())
             .collect::<Vec<_>>();
         let module_name = ModuleName::new(module_name);
+        let identity = module_name.to_string();
+        // 宿主库的公开函数沿规范模块入口调用，保留入口检查和模块身份。
+        if matches!(identity.as_str(), "args" | "cli" | "env" | "fs" | "log")
+            || xiao_intrinsics::value_slot_module(&format!("stdlib.{identity}")).is_some()
+            || xiao_intrinsics::crypto_module(&format!("stdlib.{identity}"))
+        {
+            continue;
+        }
         let Some(record) = standard.modules.get(&module_name) else {
             continue;
         };
@@ -931,7 +959,6 @@ fn plan_standard_link(
         let Some(module_source) = &record.source else {
             continue;
         };
-        let identity = module_name.to_string();
         let isolate_set_method_functions = module_name == ModuleName::new(vec!["set".to_owned()])
             && local_functions
                 .iter()
@@ -1152,6 +1179,15 @@ impl FrontendCompiler {
     /// 所有阶段均只接收不可变输入；只要任意阶段产生错误，函数就返回完整
     /// 诊断而不降低 IR。成功时返回的 IR 已通过 `IrValidator`。
     pub fn compile(&self, request: &FrontendRequest) -> Result<FrontendArtifact, FrontendError> {
+        self.compile_module(request, None)
+    }
+
+    /// 编译按需模块时沿用加载器已解析的规范身份。
+    pub(crate) fn compile_module(
+        &self,
+        request: &FrontendRequest,
+        module_identity: Option<&str>,
+    ) -> Result<FrontendArtifact, FrontendError> {
         let mut diagnostics = Vec::new();
 
         let parsed = parse(&request.source);
@@ -1290,22 +1326,58 @@ impl FrontendCompiler {
         } else {
             link_standard_sources(&request.source, &standard_link)
         };
-        let namespaces = request.context.package_namespaces.as_ref().or_else(|| {
-            request
-                .context
-                .package_registry
+        let standard_signatures = standard_library
+            .as_ref()
+            .map(standard_module_function_signatures);
+        let check_standard_member = |path: &str, symbol: &str, span: SourceSpan| {
+            let standard = standard_library.as_ref()?;
+            let canonical = xiao_standard_library::canonical_module_identity(path)?;
+            let suffix = canonical.strip_prefix(xiao_standard_library::STANDARD_LIBRARY_PREFIX)?;
+            let module = ModuleName::new(suffix.split('.').map(str::to_owned));
+            let record = standard.modules.get(&module)?;
+            (!record.symbols.contains_key(symbol))
+                .then(|| standard_missing_symbol_diagnostic(&module, symbol, span))
+        };
+        let type_check = |source: &SourceFile, program: &Program| {
+            let mut checker = TypeChecker::new(source);
+            if let Some(identity) = module_identity {
+                checker = checker.with_official_module(identity);
+            }
+            if let Some(namespaces) = package_namespaces {
+                checker = checker.with_external_namespaces(namespaces.clone());
+            }
+            if let Some(signatures) = &standard_signatures {
+                checker = checker
+                    .with_module_function_signatures(signatures.clone())
+                    .with_module_member_check(&check_standard_member);
+            }
+            checker.check_program(program)
+        };
+        if standard_library.is_some()
+            && let Some(project) = &project
+        {
+            let entry_path = request
+                .source_path
                 .as_ref()
-                .map(|registry| &registry.namespaces)
-        });
-        let mut checker = TypeChecker::new(&effective_source);
-        if let Some(namespaces) = namespaces {
-            checker = checker.with_external_namespaces(namespaces.clone());
+                .and_then(|path| fs::canonicalize(path).ok());
+            // 同选择导入一样，在入口阶段报告项目模块里的官方缺失导出。
+            for record in project.modules.values() {
+                if Some(&record.path) == entry_path.as_ref() {
+                    continue;
+                }
+                if let (Some(source), Some(program)) = (&record.source, &record.program)
+                    && imports_standard_library(program, source)
+                {
+                    diagnostics.extend(
+                        type_check(source, program)
+                            .diagnostics
+                            .into_iter()
+                            .filter(|diagnostic| diagnostic.code() == MISSING_IMPORT_SYMBOL_CODE),
+                    );
+                }
+            }
         }
-        if let Some(standard) = &standard_library {
-            checker = checker
-                .with_module_function_signatures(standard_module_function_signatures(standard));
-        }
-        let mut type_result = checker.check_program(&effective_program);
+        let mut type_result = type_check(&effective_source, &effective_program);
         // 语法扫描只负责让标准库签名可用；只有第一次类型检查确认接收者确实是
         // `set<T>` 后，才把纯 Xiao 函数体静态拼入入口。这样 `table.add()` 不会
         // 使未导入的 `stdlib.set.add` 变成当前程序的自由函数。
@@ -1326,14 +1398,7 @@ impl FrontendCompiler {
                 if standard_link.sources.len() != source_count {
                     (effective_source, effective_program) =
                         link_standard_sources(&request.source, &standard_link);
-                    let mut checker = TypeChecker::new(&effective_source);
-                    if let Some(namespaces) = namespaces {
-                        checker = checker.with_external_namespaces(namespaces.clone());
-                    }
-                    checker = checker.with_module_function_signatures(
-                        standard_module_function_signatures(standard),
-                    );
-                    type_result = checker.check_program(&effective_program);
+                    type_result = type_check(&effective_source, &effective_program);
                 }
             }
         }
@@ -1354,14 +1419,24 @@ impl FrontendCompiler {
                 if standard_link.sources.len() != source_count {
                     (effective_source, effective_program) =
                         link_standard_sources(&request.source, &standard_link);
-                    let mut checker = TypeChecker::new(&effective_source);
-                    if let Some(namespaces) = namespaces {
-                        checker = checker.with_external_namespaces(namespaces.clone());
-                    }
-                    checker = checker.with_module_function_signatures(
-                        standard_module_function_signatures(standard),
-                    );
-                    type_result = checker.check_program(&effective_program);
+                    type_result = type_check(&effective_source, &effective_program);
+                }
+            }
+        }
+        if module_identity == Some("stdlib.cli") {
+            for statement in &effective_program.statements {
+                if let Statement::Function {
+                    name, parameters, ..
+                } = statement
+                    && !name.backticked
+                    && name.unquoted_text(&effective_source) == "split_terminator"
+                    && let [values] = parameters.as_slice()
+                {
+                    type_result.runtime_checks.push(RuntimeCheck {
+                        span: values.name.span,
+                        kind: RuntimeCheckKind::ArrayType,
+                        expected: None,
+                    });
                 }
             }
         }
@@ -1478,7 +1553,7 @@ fn standard_import_target_exists(diagnostic: &Diagnostic, standard: &ProjectModu
     let Some(DiagnosticParam::Text(target)) = diagnostic.params().get("target") else {
         return false;
     };
-    if target == STANDARD_LIBRARY_NAMESPACE {
+    if matches!(target.as_str(), "std" | STANDARD_LIBRARY_NAMESPACE) {
         return true;
     }
     let suffix = target
@@ -1509,6 +1584,28 @@ fn standard_target_exists(standard: &ProjectModuleResult, name: &ModuleName) -> 
                         .is_some())
 }
 
+/// 构造选择导入与限定成员共用的标准库缺失导出诊断。
+fn standard_missing_symbol_diagnostic(
+    module: &ModuleName,
+    symbol: &str,
+    span: SourceSpan,
+) -> Diagnostic {
+    let target = format!("{STANDARD_LIBRARY_NAMESPACE}.{module}");
+    Diagnostic::error_at(
+        MISSING_IMPORT_SYMBOL_CODE,
+        "x05.module.missing_import_symbol",
+        span,
+        format!("标准库模块 {target} 未导出名称 {symbol}"),
+    )
+    .with_params([
+        ("target".to_owned(), DiagnosticParam::Text(target)),
+        (
+            "symbol".to_owned(),
+            DiagnosticParam::Text(symbol.to_owned()),
+        ),
+    ])
+}
+
 /// 静态验证保留标准库命名空间中的模块与导出名称。
 fn standard_library_import_diagnostics(
     program: &Program,
@@ -1525,28 +1622,6 @@ fn standard_library_import_diagnostics(
             format!("导入目标不存在: {target}"),
         )
         .with_params([("target".to_owned(), DiagnosticParam::Text(target))])
-    }
-
-    /// 构造缺少标准库导出符号的稳定诊断。
-    fn symbol_diagnostic(
-        module: &ModuleName,
-        symbol: &str,
-        span: xiao_source::SourceSpan,
-    ) -> Diagnostic {
-        let target = format!("{STANDARD_LIBRARY_NAMESPACE}.{module}");
-        Diagnostic::error_at(
-            "X05-MODULE-005",
-            "x05.module.missing_import_symbol",
-            span,
-            format!("标准库模块 {target} 未导出名称 {symbol}"),
-        )
-        .with_params([
-            ("target".to_owned(), DiagnosticParam::Text(target)),
-            (
-                "symbol".to_owned(),
-                DiagnosticParam::Text(symbol.to_owned()),
-            ),
-        ])
     }
 
     /// 递归检查所有控制流位置的标准库导入。
@@ -1584,7 +1659,9 @@ fn standard_library_import_diagnostics(
                             for item in imports {
                                 let symbol = item.name.unquoted_text(source);
                                 if !record.symbols.contains_key(symbol) {
-                                    diagnostics.push(symbol_diagnostic(&name, symbol, item.span));
+                                    diagnostics.push(standard_missing_symbol_diagnostic(
+                                        &name, symbol, item.span,
+                                    ));
                                 }
                             }
                         } else {

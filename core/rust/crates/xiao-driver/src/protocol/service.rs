@@ -22,7 +22,7 @@ use super::request::{
     SourceIdentity, ToolchainSpec,
 };
 use super::run::{
-    RunSessionFingerprint, protocol_error_response, run_request_response,
+    EnvironmentSource, RunSessionFingerprint, protocol_error_response, run_request_response,
     run_request_response_with_driver, run_xiaoc_request_response,
 };
 use super::test::test_request_response;
@@ -118,6 +118,7 @@ pub fn dispatch(request: ProtocolRequest) -> ProtocolResponse {
                 diagnostics,
                 debug,
                 CancellationToken::new(),
+                EnvironmentSource::Embedded,
             )
         }),
         ProtocolRequest::RunXiaoc {
@@ -140,6 +141,7 @@ pub fn dispatch(request: ProtocolRequest) -> ProtocolResponse {
                 diagnostics,
                 debug,
                 CancellationToken::new(),
+                EnvironmentSource::Embedded,
             )
         }),
         ProtocolRequest::Verify {
@@ -204,6 +206,7 @@ pub fn dispatch(request: ProtocolRequest) -> ProtocolResponse {
             locale,
             target,
             optimization,
+            capabilities,
             source,
             output,
             llvm_ir_output,
@@ -218,6 +221,7 @@ pub fn dispatch(request: ProtocolRequest) -> ProtocolResponse {
                 locale,
                 target,
                 optimization,
+                capabilities,
                 source,
                 output,
                 llvm_ir_output,
@@ -339,6 +343,7 @@ fn hello_response(
                 "run".to_owned(),
                 "run_archive".to_owned(),
                 "run_xiaoc".to_owned(),
+                "arguments".to_owned(),
                 "verify".to_owned(),
                 "cache".to_owned(),
                 "test".to_owned(),
@@ -373,6 +378,7 @@ fn build_request_response(
     locale: Option<String>,
     target: ProtocolTarget,
     optimization: OptimizationConfig,
+    capabilities: u64,
     source: SourceIdentity,
     output: String,
     llvm_ir_output: Option<String>,
@@ -392,6 +398,7 @@ fn build_request_response(
         locale,
         target,
         optimization,
+        capabilities,
         source,
         output,
         llvm_ir_output,
@@ -677,6 +684,7 @@ fn session_worker_response(
     token: CancellationToken,
     driver: &mut FrontendVmDriver,
     fingerprint: &mut Option<RunSessionFingerprint>,
+    environment_source: EnvironmentSource,
 ) -> ProtocolResponse {
     match request {
         ProtocolRequest::Run {
@@ -702,6 +710,7 @@ fn session_worker_response(
                 source,
                 options,
                 token,
+                environment_source,
                 driver,
                 fingerprint,
             )
@@ -726,6 +735,7 @@ fn session_worker_response(
                 diagnostics,
                 debug,
                 token,
+                environment_source,
             )
         }),
         ProtocolRequest::RunXiaoc {
@@ -748,6 +758,7 @@ fn session_worker_response(
                 diagnostics,
                 debug,
                 token,
+                environment_source,
             )
         }),
         _ => unreachable!("会话线程只接收 run 请求"),
@@ -825,6 +836,7 @@ pub(super) fn worker_response(
                 diagnostics,
                 debug,
                 token,
+                EnvironmentSource::Embedded,
             )
         }),
         ProtocolRequest::RunXiaoc {
@@ -847,6 +859,7 @@ pub(super) fn worker_response(
                 diagnostics,
                 debug,
                 token,
+                EnvironmentSource::Embedded,
             )
         }),
         ProtocolRequest::Verify {
@@ -911,6 +924,7 @@ pub(super) fn worker_response(
             locale,
             target,
             optimization,
+            capabilities,
             source,
             output,
             llvm_ir_output,
@@ -925,6 +939,7 @@ pub(super) fn worker_response(
                 locale,
                 target,
                 optimization,
+                capabilities,
                 source,
                 output,
                 llvm_ir_output,
@@ -945,6 +960,7 @@ fn spawn_session_worker<W: Write + Send + 'static>(
     receiver: mpsc::Receiver<SessionRunJob>,
     writer: SharedWriter<W>,
     cancellations: CancellationMap,
+    environment_source: EnvironmentSource,
 ) -> JoinHandle<()> {
     thread::spawn(move || {
         let mut driver = FrontendVmDriver::new();
@@ -953,7 +969,13 @@ fn spawn_session_worker<W: Write + Send + 'static>(
             let request_id = request_id_for(&request).expect("会话请求必须是 run");
             let locale = request_locale(&request);
             let response = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-                session_worker_response(request, token, &mut driver, &mut fingerprint)
+                session_worker_response(
+                    request,
+                    token,
+                    &mut driver,
+                    &mut fingerprint,
+                    environment_source,
+                )
             }))
             .unwrap_or_else(|_| {
                 driver.reset_session();
@@ -997,6 +1019,18 @@ where
     R: Read,
     W: Write + Send + 'static,
 {
+    serve_with_environment(reader, writer, EnvironmentSource::Embedded)
+}
+
+fn serve_with_environment<R, W>(
+    reader: R,
+    writer: W,
+    environment_source: EnvironmentSource,
+) -> Result<(), FrameError>
+where
+    R: Read,
+    W: Write + Send + 'static,
+{
     let mut reader = BufReader::new(reader);
     let writer = Arc::new(Mutex::new(BufWriter::new(writer)));
     let cancellations: CancellationMap = Arc::new(Mutex::new(BTreeMap::new()));
@@ -1006,6 +1040,7 @@ where
         session_receiver,
         Arc::clone(&writer),
         Arc::clone(&cancellations),
+        environment_source,
     );
     let mut first_frame = true;
     let mut negotiated = false;
@@ -1222,7 +1257,7 @@ fn spawn_worker<W: Write + Send + 'static>(
 pub fn serve_stdio() -> Result<(), FrameError> {
     let stdin = io::stdin();
     let stdout = io::stdout();
-    serve(stdin, stdout)
+    serve_with_environment(stdin, stdout, EnvironmentSource::Cli)
 }
 
 /// 将任意 panic 统一包装为核心崩溃响应。

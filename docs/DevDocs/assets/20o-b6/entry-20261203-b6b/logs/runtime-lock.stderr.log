@@ -1,0 +1,22 @@
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+     Locking 1 package to latest Rust 1.85 compatible version
+      Adding zlib-rs v0.6.9
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+   Compiling crc32fast v1.5.2
+    Checking adler2 v2.0.1
+    Checking zlib-rs v0.6.9
+    Checking miniz_oxide v0.9.1
+    Checking flate2 v1.1.10
+    Checking xiao-runtime v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-runtime)
+warning: unused import: `RuntimeValue`
+  --> crates\xiao-runtime\src\compression\mod.rs:14:87
+   |
+14 | use crate::{ALLOCATION_CODE, ArrayHandle, FatalError, RuntimeError, RuntimeErrorKind, RuntimeValue};
+   |                                                                                       ^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `xiao-runtime` (lib) generated 1 warning (run `cargo fix --lib -p xiao-runtime` to apply 1 suggestion)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 6.59s

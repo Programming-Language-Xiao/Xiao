@@ -1,0 +1,31 @@
+$ cmd /c git log -1 --format=%H%n%T
+355991a484220aece28e4e57213130cd398436a5
+2ed7171a21b73e55b196c27633dc0c0a1c8bc35f
+[exit 0]
+$ cmd /c git rev-parse HEAD:stdlib
+7ab0a0260bbe4a9b421f2dece93d25b1600b7bcb
+[exit 0]
+$ Get-FileHash -Algorithm SHA256 <files>
+f03268efa6c78055b825de8d359e5ecb76088ce93833ccb352d5a825b35d9bad D:\project\Xiao\Xiao\core\rust\Cargo.toml
+b88b5a0febf1a2c39681ad1b13293145a372b1c78b69f19134dd14ac0a6e3eba D:\project\Xiao\Xiao\core\rust\crates\xiao-runtime\Cargo.toml
+eb3657b674ee2e58f7355f766f6472e97e06282ef8d75d1b95b8194be30242c8 D:\project\Xiao\Xiao\core\rust\Cargo.lock
+9de4fcd31ea32513f73606f8f7695be1a19904d94048890acbb81fe31310572e D:\project\Xiao\Xiao\tests\benchmarks\Cargo.lock
+be54580b6b15d6613c9bb5c74720943e28a49de33029478725022747f3831f40 D:\project\Xiao\Xiao\stdlib\fmt.xiao
+155c30f339be3ef9386ddf2b31ebedf7858bd533de655d70887769d053366a14 D:\project\Xiao\Xiao\docs\module-registry.json
+c9f3169d9385cef160f7b98f8ba3c6726297db1883bb0eb4d113c8ff8f69ef92 D:\project\Xiao\Xiao\docs\DevDocs\assets\20o-b5\entry-20261203-b5d\b6-handoff.json
+$ rg -n <version constants> <source files>
+core/rust/crates\xiao-bytecode\src\xiaoc.rs:20:pub const XIAOC_FORMAT_MAJOR: u16 = 1;
+core/rust/crates\xiao-bytecode\src\xiaoc.rs:22:pub const XIAOC_FORMAT_MINOR: u16 = 0;
+core/rust/crates\xiao-bytecode\src\lower\mod.rs:39:pub const TAC_BYTECODE_ABI_VERSION: u32 = 1;
+core/rust/crates\xiao-artifacts\src\lib.rs:24:pub const ARCHIVE_INDEX_SCHEMA_MINOR: u32 = 1;
+core/rust/crates\xiao-runtime-abi\src\lib.rs:24:pub const ABI_MAJOR_VERSION: u32 = 1;
+core/rust/crates\xiao-runtime-abi\src\lib.rs:26:pub const ABI_MINOR_VERSION: u32 = 22;
+core/rust/crates\xiao-standard-library\src\lib.rs:53:pub const STDLIB_INTERFACE_VERSION: u32 = 1;
+core/rust/crates\xiao-xar\src\lib.rs:29:pub const XAR_FORMAT_MAJOR: u16 = 1;
+core/rust/crates\xiao-xar\src\lib.rs:31:pub const XAR_FORMAT_MINOR: u16 = 0;
+core/rust/crates\xiao-codegen-llvm\src\lib.rs:110:pub const CODEGEN_VERSION: u32 = 30;
+[exit 0]
+$ cargo +1.96.0 tree --manifest-path core/rust/Cargo.toml --locked --offline -p xiao-xar -i flate2
+flate2 v1.1.10
+└── xiao-xar v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-xar)
+[exit 0]

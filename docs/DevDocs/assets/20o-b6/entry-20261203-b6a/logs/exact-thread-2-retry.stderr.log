@@ -1,0 +1,746 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.18s
+   Doc-tests xiao_runtime
+error[E0277]: the trait bound `xiao_runtime::json_value::JsonValue: Hash` is not satisfied
+   --> crates\xiao-runtime\src\json_value\mod.rs:352:8
+    |
+352 | hash::<JsonValue>();
+    |        ^^^^^^^^^ the trait `Hash` is not implemented for `xiao_runtime::json_value::JsonValue`
+    |
+note: required by a bound in `_doctest_main_crates_xiao_runtime_src_json_value_mod_rs_347_0::hash`
+   --> crates\xiao-runtime\src\json_value\mod.rs:351:12
+    |
+351 | fn hash<T: Hash>() {}
+    |            ^^^^ required by this bound in `hash`
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0277`.
+error[E0277]: `NonNull<memory::ObjectHeader>` cannot be shared between threads safely
+   --> crates\xiao-runtime\src\json_value\mod.rs:345:8
+    |
+345 | sync::<JsonValue>();
+    |        ^^^^^^^^^ `NonNull<memory::ObjectHeader>` cannot be shared between threads safely
+    |
+    = help: within `xiao_runtime::json_value::JsonValue`, the trait `Sync` is not implemented for `NonNull<memory::ObjectHeader>`
+note: required because it appears within the type `StrongHandle`
+   --> crates\xiao-runtime\src\memory\mod.rs:640:12
+    |
+640 | pub struct StrongHandle {
+    |            ^^^^^^^^^^^^
+note: required because it appears within the type `xiao_runtime::json_value::JsonValue`
+   --> crates\xiao-runtime\src\json_value\mod.rs:367:12
+    |
+367 | pub struct JsonValue(StrongHandle);
+    |            ^^^^^^^^^
+note: required by a bound in `sync`
+   --> crates\xiao-runtime\src\json_value\mod.rs:344:12
+    |
+344 | fn sync<T: Sync>() {}
+    |            ^^^^ required by this bound in `sync`
+
+error[E0277]: `Rc<()>` cannot be shared between threads safely
+   --> crates\xiao-runtime\src\json_value\mod.rs:345:8
+    |
+345 | sync::<JsonValue>();
+    |        ^^^^^^^^^ `Rc<()>` cannot be shared between threads safely
+    |
+    = help: within `xiao_runtime::json_value::JsonValue`, the trait `Sync` is not implemented for `Rc<()>`
+note: required because it appears within the type `PhantomData<Rc<()>>`
+   --> /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library\core\src\marker.rs:811:11
+note: required because it appears within the type `StrongHandle`
+   --> crates\xiao-runtime\src\memory\mod.rs:640:12
+    |
+640 | pub struct StrongHandle {
+    |            ^^^^^^^^^^^^
+note: required because it appears within the type `xiao_runtime::json_value::JsonValue`
+   --> crates\xiao-runtime\src\json_value\mod.rs:367:12
+    |
+367 | pub struct JsonValue(StrongHandle);
+    |            ^^^^^^^^^
+note: required by a bound in `sync`
+   --> crates\xiao-runtime\src\json_value\mod.rs:344:12
+    |
+344 | fn sync<T: Sync>() {}
+    |            ^^^^ required by this bound in `sync`
+
+error: aborting due to 2 previous errors
+
+For more information about this error, try `rustc --explain E0277`.
+error[E0277]: `NonNull<memory::ObjectHeader>` cannot be sent between threads safely
+   --> crates\xiao-runtime\src\json_value\mod.rs:339:8
+    |
+339 | send::<JsonValue>();
+    |        ^^^^^^^^^ `NonNull<memory::ObjectHeader>` cannot be sent between threads safely
+    |
+    = help: within `xiao_runtime::json_value::JsonValue`, the trait `Send` is not implemented for `NonNull<memory::ObjectHeader>`
+note: required because it appears within the type `StrongHandle`
+   --> crates\xiao-runtime\src\memory\mod.rs:640:12
+    |
+640 | pub struct StrongHandle {
+    |            ^^^^^^^^^^^^
+note: required because it appears within the type `xiao_runtime::json_value::JsonValue`
+   --> crates\xiao-runtime\src\json_value\mod.rs:367:12
+    |
+367 | pub struct JsonValue(StrongHandle);
+    |            ^^^^^^^^^
+note: required by a bound in `send`
+   --> crates\xiao-runtime\src\json_value\mod.rs:338:12
+    |
+338 | fn send<T: Send>() {}
+    |            ^^^^ required by this bound in `send`
+
+error[E0277]: `Rc<()>` cannot be sent between threads safely
+   --> crates\xiao-runtime\src\json_value\mod.rs:339:8
+    |
+339 | send::<JsonValue>();
+    |        ^^^^^^^^^ `Rc<()>` cannot be sent between threads safely
+    |
+    = help: within `xiao_runtime::json_value::JsonValue`, the trait `Send` is not implemented for `Rc<()>`
+note: required because it appears within the type `PhantomData<Rc<()>>`
+   --> /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library\core\src\marker.rs:811:11
+note: required because it appears within the type `StrongHandle`
+   --> crates\xiao-runtime\src\memory\mod.rs:640:12
+    |
+640 | pub struct StrongHandle {
+    |            ^^^^^^^^^^^^
+note: required because it appears within the type `xiao_runtime::json_value::JsonValue`
+   --> crates\xiao-runtime\src\json_value\mod.rs:367:12
+    |
+367 | pub struct JsonValue(StrongHandle);
+    |            ^^^^^^^^^
+note: required by a bound in `send`
+   --> crates\xiao-runtime\src\json_value\mod.rs:338:12
+    |
+338 | fn send<T: Send>() {}
+    |            ^^^^ required by this bound in `send`
+
+error: aborting due to 2 previous errors
+
+For more information about this error, try `rustc --explain E0277`.
+error[E0277]: `xiao_runtime::json_value::JsonValue` doesn't implement `std::fmt::Display`
+   --> crates\xiao-runtime\src\json_value\mod.rs:359:11
+    |
+359 | display::<JsonValue>();
+    |           ^^^^^^^^^ the trait `std::fmt::Display` is not implemented for `xiao_runtime::json_value::JsonValue`
+    |
+note: required by a bound in `display`
+   --> crates\xiao-runtime\src\json_value\mod.rs:358:15
+    |
+358 | fn display<T: Display>() {}
+    |               ^^^^^^^ required by this bound in `display`
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0277`.
+error[E0277]: can't compare `xiao_runtime::json_value::JsonValue` with `xiao_runtime::json_value::JsonValue`
+   --> crates\xiao-runtime\src\json_value\mod.rs:365:9
+    |
+365 | equal::<JsonValue>();
+    |         ^^^^^^^^^ no implementation for `xiao_runtime::json_value::JsonValue == xiao_runtime::json_value::JsonValue`
+    |
+    = help: the trait `PartialEq` is not implemented for `xiao_runtime::json_value::JsonValue`
+note: required by a bound in `equal`
+   --> crates\xiao-runtime\src\json_value\mod.rs:364:13
+    |
+364 | fn equal<T: PartialEq>() {}
+    |             ^^^^^^^^^ required by this bound in `equal`
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0277`.
+error[E0277]: `NonNull<memory::ObjectHeader>` cannot be shared between threads safely
+   --> crates\xiao-runtime\src\memory\mod.rs:638:20
+    |
+638 |     require_sync::<StrongHandle>();
+    |                    ^^^^^^^^^^^^ `NonNull<memory::ObjectHeader>` cannot be shared between threads safely
+    |
+    = help: within `StrongHandle`, the trait `Sync` is not implemented for `NonNull<memory::ObjectHeader>`
+note: required because it appears within the type `StrongHandle`
+   --> crates\xiao-runtime\src\memory\mod.rs:640:12
+    |
+640 | pub struct StrongHandle {
+    |            ^^^^^^^^^^^^
+note: required by a bound in `require_sync`
+   --> crates\xiao-runtime\src\memory\mod.rs:635:20
+    |
+635 | fn require_sync<T: Sync>() {}
+    |                    ^^^^ required by this bound in `require_sync`
+
+error[E0277]: `Rc<()>` cannot be shared between threads safely
+   --> crates\xiao-runtime\src\memory\mod.rs:638:20
+    |
+638 |     require_sync::<StrongHandle>();
+    |                    ^^^^^^^^^^^^ `Rc<()>` cannot be shared between threads safely
+    |
+    = help: within `StrongHandle`, the trait `Sync` is not implemented for `Rc<()>`
+note: required because it appears within the type `PhantomData<Rc<()>>`
+   --> /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library\core\src\marker.rs:811:11
+note: required because it appears within the type `StrongHandle`
+   --> crates\xiao-runtime\src\memory\mod.rs:640:12
+    |
+640 | pub struct StrongHandle {
+    |            ^^^^^^^^^^^^
+note: required by a bound in `require_sync`
+   --> crates\xiao-runtime\src\memory\mod.rs:635:20
+    |
+635 | fn require_sync<T: Sync>() {}
+    |                    ^^^^ required by this bound in `require_sync`
+
+error: aborting due to 2 previous errors
+
+For more information about this error, try `rustc --explain E0277`.
+error[E0277]: `NonNull<memory::ObjectHeader>` cannot be sent between threads safely
+   --> crates\xiao-runtime\src\memory\mod.rs:626:24
+    |
+626 |     std::thread::spawn(move || drop(handle));
+    |     ------------------ -------^^^^^^^^^^^^^
+    |     |                  |
+    |     |                  `NonNull<memory::ObjectHeader>` cannot be sent between threads safely
+    |     |                  within this `{closure@crates\xiao-runtime\src\memory\mod.rs:7:24: 7:31}`
+    |     required by a bound introduced by this call
+    |
+    = help: within `{closure@crates\xiao-runtime\src\memory\mod.rs:7:24: 7:31}`, the trait `Send` is not implemented for `NonNull<memory::ObjectHeader>`
+note: required because it appears within the type `StrongHandle`
+   --> crates\xiao-runtime\src\memory\mod.rs:640:12
+    |
+640 | pub struct StrongHandle {
+    |            ^^^^^^^^^^^^
+note: required because it's used within this closure
+   --> crates\xiao-runtime\src\memory\mod.rs:626:24
+    |
+626 |     std::thread::spawn(move || drop(handle));
+    |                        ^^^^^^^
+note: required by a bound in `std::thread::spawn`
+   --> /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library\std\src\thread\functions.rs:125:0
+
+error[E0277]: `Rc<()>` cannot be sent between threads safely
+   --> crates\xiao-runtime\src\memory\mod.rs:626:24
+    |
+626 |     std::thread::spawn(move || drop(handle));
+    |     ------------------ -------^^^^^^^^^^^^^
+    |     |                  |
+    |     |                  `Rc<()>` cannot be sent between threads safely
+    |     |                  within this `{closure@crates\xiao-runtime\src\memory\mod.rs:7:24: 7:31}`
+    |     required by a bound introduced by this call
+    |
+    = help: within `{closure@crates\xiao-runtime\src\memory\mod.rs:7:24: 7:31}`, the trait `Send` is not implemented for `Rc<()>`
+note: required because it appears within the type `PhantomData<Rc<()>>`
+   --> /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library\core\src\marker.rs:811:11
+note: required because it appears within the type `StrongHandle`
+   --> crates\xiao-runtime\src\memory\mod.rs:640:12
+    |
+640 | pub struct StrongHandle {
+    |            ^^^^^^^^^^^^
+note: required because it's used within this closure
+   --> crates\xiao-runtime\src\memory\mod.rs:626:24
+    |
+626 |     std::thread::spawn(move || drop(handle));
+    |                        ^^^^^^^
+note: required by a bound in `std::thread::spawn`
+   --> /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library\std\src\thread\functions.rs:125:0
+
+error: aborting due to 2 previous errors
+
+For more information about this error, try `rustc --explain E0277`.
+error[E0277]: `NonNull<memory::ObjectHeader>` cannot be sent between threads safely
+   --> crates\xiao-runtime\src\memory\mod.rs:655:24
+    |
+655 |     std::thread::spawn(move || drop(handle));
+    |     ------------------ -------^^^^^^^^^^^^^
+    |     |                  |
+    |     |                  `NonNull<memory::ObjectHeader>` cannot be sent between threads safely
+    |     |                  within this `{closure@crates\xiao-runtime\src\memory\mod.rs:7:24: 7:31}`
+    |     required by a bound introduced by this call
+    |
+    = help: within `{closure@crates\xiao-runtime\src\memory\mod.rs:7:24: 7:31}`, the trait `Send` is not implemented for `NonNull<memory::ObjectHeader>`
+note: required because it appears within the type `WeakHandle`
+   --> crates\xiao-runtime\src\memory\mod.rs:669:12
+    |
+669 | pub struct WeakHandle {
+    |            ^^^^^^^^^^
+note: required because it's used within this closure
+   --> crates\xiao-runtime\src\memory\mod.rs:655:24
+    |
+655 |     std::thread::spawn(move || drop(handle));
+    |                        ^^^^^^^
+note: required by a bound in `std::thread::spawn`
+   --> /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library\std\src\thread\functions.rs:125:0
+
+error[E0277]: `Rc<()>` cannot be sent between threads safely
+   --> crates\xiao-runtime\src\memory\mod.rs:655:24
+    |
+655 |     std::thread::spawn(move || drop(handle));
+    |     ------------------ -------^^^^^^^^^^^^^
+    |     |                  |
+    |     |                  `Rc<()>` cannot be sent between threads safely
+    |     |                  within this `{closure@crates\xiao-runtime\src\memory\mod.rs:7:24: 7:31}`
+    |     required by a bound introduced by this call
+    |
+    = help: within `{closure@crates\xiao-runtime\src\memory\mod.rs:7:24: 7:31}`, the trait `Send` is not implemented for `Rc<()>`
+note: required because it appears within the type `PhantomData<Rc<()>>`
+   --> /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library\core\src\marker.rs:811:11
+note: required because it appears within the type `WeakHandle`
+   --> crates\xiao-runtime\src\memory\mod.rs:669:12
+    |
+669 | pub struct WeakHandle {
+    |            ^^^^^^^^^^
+note: required because it's used within this closure
+   --> crates\xiao-runtime\src\memory\mod.rs:655:24
+    |
+655 |     std::thread::spawn(move || drop(handle));
+    |                        ^^^^^^^
+note: required by a bound in `std::thread::spawn`
+   --> /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library\std\src\thread\functions.rs:125:0
+
+error: aborting due to 2 previous errors
+
+For more information about this error, try `rustc --explain E0277`.
+error[E0277]: `NonNull<memory::ObjectHeader>` cannot be shared between threads safely
+   --> crates\xiao-runtime\src\memory\mod.rs:667:20
+    |
+667 |     require_sync::<WeakHandle>();
+    |                    ^^^^^^^^^^ `NonNull<memory::ObjectHeader>` cannot be shared between threads safely
+    |
+    = help: within `WeakHandle`, the trait `Sync` is not implemented for `NonNull<memory::ObjectHeader>`
+note: required because it appears within the type `WeakHandle`
+   --> crates\xiao-runtime\src\memory\mod.rs:669:12
+    |
+669 | pub struct WeakHandle {
+    |            ^^^^^^^^^^
+note: required by a bound in `require_sync`
+   --> crates\xiao-runtime\src\memory\mod.rs:664:20
+    |
+664 | fn require_sync<T: Sync>() {}
+    |                    ^^^^ required by this bound in `require_sync`
+
+error[E0277]: `Rc<()>` cannot be shared between threads safely
+   --> crates\xiao-runtime\src\memory\mod.rs:667:20
+    |
+667 |     require_sync::<WeakHandle>();
+    |                    ^^^^^^^^^^ `Rc<()>` cannot be shared between threads safely
+    |
+    = help: within `WeakHandle`, the trait `Sync` is not implemented for `Rc<()>`
+note: required because it appears within the type `PhantomData<Rc<()>>`
+   --> /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library\core\src\marker.rs:811:11
+note: required because it appears within the type `WeakHandle`
+   --> crates\xiao-runtime\src\memory\mod.rs:669:12
+    |
+669 | pub struct WeakHandle {
+    |            ^^^^^^^^^^
+note: required by a bound in `require_sync`
+   --> crates\xiao-runtime\src\memory\mod.rs:664:20
+    |
+664 | fn require_sync<T: Sync>() {}
+    |                    ^^^^ required by this bound in `require_sync`
+
+error: aborting due to 2 previous errors
+
+For more information about this error, try `rustc --explain E0277`.
+error[E0277]: `NonNull<memory::ObjectHeader>` cannot be sent between threads safely
+   --> crates\xiao-runtime\src\numeric_values\decimal.rs:141:8
+    |
+141 | send::<DecimalValue>();
+    |        ^^^^^^^^^^^^ `NonNull<memory::ObjectHeader>` cannot be sent between threads safely
+    |
+    = help: within `DecimalValue`, the trait `Send` is not implemented for `NonNull<memory::ObjectHeader>`
+note: required because it appears within the type `StrongHandle`
+   --> crates\xiao-runtime\src\memory\mod.rs:640:12
+    |
+640 | pub struct StrongHandle {
+    |            ^^^^^^^^^^^^
+note: required because it appears within the type `DecimalValue`
+   --> crates\xiao-runtime\src\numeric_values\decimal.rs:149:12
+    |
+149 | pub struct DecimalValue(StrongHandle);
+    |            ^^^^^^^^^^^^
+note: required by a bound in `send`
+   --> crates\xiao-runtime\src\numeric_values\decimal.rs:140:12
+    |
+140 | fn send<T: Send>() {}
+    |            ^^^^ required by this bound in `send`
+
+error[E0277]: `Rc<()>` cannot be sent between threads safely
+   --> crates\xiao-runtime\src\numeric_values\decimal.rs:141:8
+    |
+141 | send::<DecimalValue>();
+    |        ^^^^^^^^^^^^ `Rc<()>` cannot be sent between threads safely
+    |
+    = help: within `DecimalValue`, the trait `Send` is not implemented for `Rc<()>`
+note: required because it appears within the type `PhantomData<Rc<()>>`
+   --> /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library\core\src\marker.rs:811:11
+note: required because it appears within the type `StrongHandle`
+   --> crates\xiao-runtime\src\memory\mod.rs:640:12
+    |
+640 | pub struct StrongHandle {
+    |            ^^^^^^^^^^^^
+note: required because it appears within the type `DecimalValue`
+   --> crates\xiao-runtime\src\numeric_values\decimal.rs:149:12
+    |
+149 | pub struct DecimalValue(StrongHandle);
+    |            ^^^^^^^^^^^^
+note: required by a bound in `send`
+   --> crates\xiao-runtime\src\numeric_values\decimal.rs:140:12
+    |
+140 | fn send<T: Send>() {}
+    |            ^^^^ required by this bound in `send`
+
+error: aborting due to 2 previous errors
+
+For more information about this error, try `rustc --explain E0277`.
+error[E0277]: `NonNull<memory::ObjectHeader>` cannot be shared between threads safely
+   --> crates\xiao-runtime\src\numeric_values\decimal.rs:147:8
+    |
+147 | sync::<DecimalValue>();
+    |        ^^^^^^^^^^^^ `NonNull<memory::ObjectHeader>` cannot be shared between threads safely
+    |
+    = help: within `DecimalValue`, the trait `Sync` is not implemented for `NonNull<memory::ObjectHeader>`
+note: required because it appears within the type `StrongHandle`
+   --> crates\xiao-runtime\src\memory\mod.rs:640:12
+    |
+640 | pub struct StrongHandle {
+    |            ^^^^^^^^^^^^
+note: required because it appears within the type `DecimalValue`
+   --> crates\xiao-runtime\src\numeric_values\decimal.rs:149:12
+    |
+149 | pub struct DecimalValue(StrongHandle);
+    |            ^^^^^^^^^^^^
+note: required by a bound in `sync`
+   --> crates\xiao-runtime\src\numeric_values\decimal.rs:146:12
+    |
+146 | fn sync<T: Sync>() {}
+    |            ^^^^ required by this bound in `sync`
+
+error[E0277]: `Rc<()>` cannot be shared between threads safely
+   --> crates\xiao-runtime\src\numeric_values\decimal.rs:147:8
+    |
+147 | sync::<DecimalValue>();
+    |        ^^^^^^^^^^^^ `Rc<()>` cannot be shared between threads safely
+    |
+    = help: within `DecimalValue`, the trait `Sync` is not implemented for `Rc<()>`
+note: required because it appears within the type `PhantomData<Rc<()>>`
+   --> /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library\core\src\marker.rs:811:11
+note: required because it appears within the type `StrongHandle`
+   --> crates\xiao-runtime\src\memory\mod.rs:640:12
+    |
+640 | pub struct StrongHandle {
+    |            ^^^^^^^^^^^^
+note: required because it appears within the type `DecimalValue`
+   --> crates\xiao-runtime\src\numeric_values\decimal.rs:149:12
+    |
+149 | pub struct DecimalValue(StrongHandle);
+    |            ^^^^^^^^^^^^
+note: required by a bound in `sync`
+   --> crates\xiao-runtime\src\numeric_values\decimal.rs:146:12
+    |
+146 | fn sync<T: Sync>() {}
+    |            ^^^^ required by this bound in `sync`
+
+error: aborting due to 2 previous errors
+
+For more information about this error, try `rustc --explain E0277`.
+error[E0277]: `NonNull<memory::ObjectHeader>` cannot be shared between threads safely
+   --> crates\xiao-runtime\src\numeric_values\fractions.rs:109:8
+    |
+109 | sync::<FractionValue>();
+    |        ^^^^^^^^^^^^^ `NonNull<memory::ObjectHeader>` cannot be shared between threads safely
+    |
+    = help: within `FractionValue`, the trait `Sync` is not implemented for `NonNull<memory::ObjectHeader>`
+note: required because it appears within the type `StrongHandle`
+   --> crates\xiao-runtime\src\memory\mod.rs:640:12
+    |
+640 | pub struct StrongHandle {
+    |            ^^^^^^^^^^^^
+note: required because it appears within the type `FractionValue`
+   --> crates\xiao-runtime\src\numeric_values\fractions.rs:117:12
+    |
+117 | pub struct FractionValue(StrongHandle);
+    |            ^^^^^^^^^^^^^
+note: required by a bound in `sync`
+   --> crates\xiao-runtime\src\numeric_values\fractions.rs:108:12
+    |
+108 | fn sync<T: Sync>() {}
+    |            ^^^^ required by this bound in `sync`
+
+error[E0277]: `Rc<()>` cannot be shared between threads safely
+   --> crates\xiao-runtime\src\numeric_values\fractions.rs:109:8
+    |
+109 | sync::<FractionValue>();
+    |        ^^^^^^^^^^^^^ `Rc<()>` cannot be shared between threads safely
+    |
+    = help: within `FractionValue`, the trait `Sync` is not implemented for `Rc<()>`
+note: required because it appears within the type `PhantomData<Rc<()>>`
+   --> /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library\core\src\marker.rs:811:11
+note: required because it appears within the type `StrongHandle`
+   --> crates\xiao-runtime\src\memory\mod.rs:640:12
+    |
+640 | pub struct StrongHandle {
+    |            ^^^^^^^^^^^^
+note: required because it appears within the type `FractionValue`
+   --> crates\xiao-runtime\src\numeric_values\fractions.rs:117:12
+    |
+117 | pub struct FractionValue(StrongHandle);
+    |            ^^^^^^^^^^^^^
+note: required by a bound in `sync`
+   --> crates\xiao-runtime\src\numeric_values\fractions.rs:108:12
+    |
+108 | fn sync<T: Sync>() {}
+    |            ^^^^ required by this bound in `sync`
+
+error: aborting due to 2 previous errors
+
+For more information about this error, try `rustc --explain E0277`.
+error[E0277]: `NonNull<memory::ObjectHeader>` cannot be sent between threads safely
+   --> crates\xiao-runtime\src\numeric_values\fractions.rs:115:8
+    |
+115 | send::<FractionValue>();
+    |        ^^^^^^^^^^^^^ `NonNull<memory::ObjectHeader>` cannot be sent between threads safely
+    |
+    = help: within `FractionValue`, the trait `Send` is not implemented for `NonNull<memory::ObjectHeader>`
+note: required because it appears within the type `StrongHandle`
+   --> crates\xiao-runtime\src\memory\mod.rs:640:12
+    |
+640 | pub struct StrongHandle {
+    |            ^^^^^^^^^^^^
+note: required because it appears within the type `FractionValue`
+   --> crates\xiao-runtime\src\numeric_values\fractions.rs:117:12
+    |
+117 | pub struct FractionValue(StrongHandle);
+    |            ^^^^^^^^^^^^^
+note: required by a bound in `send`
+   --> crates\xiao-runtime\src\numeric_values\fractions.rs:114:12
+    |
+114 | fn send<T: Send>() {}
+    |            ^^^^ required by this bound in `send`
+
+error[E0277]: `Rc<()>` cannot be sent between threads safely
+   --> crates\xiao-runtime\src\numeric_values\fractions.rs:115:8
+    |
+115 | send::<FractionValue>();
+    |        ^^^^^^^^^^^^^ `Rc<()>` cannot be sent between threads safely
+    |
+    = help: within `FractionValue`, the trait `Send` is not implemented for `Rc<()>`
+note: required because it appears within the type `PhantomData<Rc<()>>`
+   --> /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library\core\src\marker.rs:811:11
+note: required because it appears within the type `StrongHandle`
+   --> crates\xiao-runtime\src\memory\mod.rs:640:12
+    |
+640 | pub struct StrongHandle {
+    |            ^^^^^^^^^^^^
+note: required because it appears within the type `FractionValue`
+   --> crates\xiao-runtime\src\numeric_values\fractions.rs:117:12
+    |
+117 | pub struct FractionValue(StrongHandle);
+    |            ^^^^^^^^^^^^^
+note: required by a bound in `send`
+   --> crates\xiao-runtime\src\numeric_values\fractions.rs:114:12
+    |
+114 | fn send<T: Send>() {}
+    |            ^^^^ required by this bound in `send`
+
+error: aborting due to 2 previous errors
+
+For more information about this error, try `rustc --explain E0277`.
+error[E0277]: `NonNull<memory::ObjectHeader>` cannot be sent between threads safely
+   --> crates\xiao-runtime\src\numeric_values\random.rs:50:16
+    |
+ 50 | require_send::<RandomState>();
+    |                ^^^^^^^^^^^ `NonNull<memory::ObjectHeader>` cannot be sent between threads safely
+    |
+    = help: within `xiao_runtime::numeric_values::random::RandomState`, the trait `Send` is not implemented for `NonNull<memory::ObjectHeader>`
+note: required because it appears within the type `StrongHandle`
+   --> crates\xiao-runtime\src\memory\mod.rs:640:12
+    |
+640 | pub struct StrongHandle {
+    |            ^^^^^^^^^^^^
+note: required because it appears within the type `xiao_runtime::numeric_values::random::RandomState`
+   --> crates\xiao-runtime\src\numeric_values\random.rs:58:12
+    |
+ 58 | pub struct RandomState(StrongHandle);
+    |            ^^^^^^^^^^^
+note: required by a bound in `require_send`
+   --> crates\xiao-runtime\src\numeric_values\random.rs:49:20
+    |
+ 49 | fn require_send<T: Send>() {}
+    |                    ^^^^ required by this bound in `require_send`
+
+error[E0277]: `Rc<()>` cannot be sent between threads safely
+   --> crates\xiao-runtime\src\numeric_values\random.rs:50:16
+    |
+ 50 | require_send::<RandomState>();
+    |                ^^^^^^^^^^^ `Rc<()>` cannot be sent between threads safely
+    |
+    = help: within `xiao_runtime::numeric_values::random::RandomState`, the trait `Send` is not implemented for `Rc<()>`
+note: required because it appears within the type `PhantomData<Rc<()>>`
+   --> /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library\core\src\marker.rs:811:11
+note: required because it appears within the type `StrongHandle`
+   --> crates\xiao-runtime\src\memory\mod.rs:640:12
+    |
+640 | pub struct StrongHandle {
+    |            ^^^^^^^^^^^^
+note: required because it appears within the type `xiao_runtime::numeric_values::random::RandomState`
+   --> crates\xiao-runtime\src\numeric_values\random.rs:58:12
+    |
+ 58 | pub struct RandomState(StrongHandle);
+    |            ^^^^^^^^^^^
+note: required by a bound in `require_send`
+   --> crates\xiao-runtime\src\numeric_values\random.rs:49:20
+    |
+ 49 | fn require_send<T: Send>() {}
+    |                    ^^^^ required by this bound in `require_send`
+
+error: aborting due to 2 previous errors
+
+For more information about this error, try `rustc --explain E0277`.
+error[E0277]: `NonNull<memory::ObjectHeader>` cannot be shared between threads safely
+   --> crates\xiao-runtime\src\numeric_values\random.rs:56:16
+    |
+ 56 | require_sync::<RandomState>();
+    |                ^^^^^^^^^^^ `NonNull<memory::ObjectHeader>` cannot be shared between threads safely
+    |
+    = help: within `xiao_runtime::numeric_values::random::RandomState`, the trait `Sync` is not implemented for `NonNull<memory::ObjectHeader>`
+note: required because it appears within the type `StrongHandle`
+   --> crates\xiao-runtime\src\memory\mod.rs:640:12
+    |
+640 | pub struct StrongHandle {
+    |            ^^^^^^^^^^^^
+note: required because it appears within the type `xiao_runtime::numeric_values::random::RandomState`
+   --> crates\xiao-runtime\src\numeric_values\random.rs:58:12
+    |
+ 58 | pub struct RandomState(StrongHandle);
+    |            ^^^^^^^^^^^
+note: required by a bound in `require_sync`
+   --> crates\xiao-runtime\src\numeric_values\random.rs:55:20
+    |
+ 55 | fn require_sync<T: Sync>() {}
+    |                    ^^^^ required by this bound in `require_sync`
+
+error[E0277]: `Rc<()>` cannot be shared between threads safely
+   --> crates\xiao-runtime\src\numeric_values\random.rs:56:16
+    |
+ 56 | require_sync::<RandomState>();
+    |                ^^^^^^^^^^^ `Rc<()>` cannot be shared between threads safely
+    |
+    = help: within `xiao_runtime::numeric_values::random::RandomState`, the trait `Sync` is not implemented for `Rc<()>`
+note: required because it appears within the type `PhantomData<Rc<()>>`
+   --> /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library\core\src\marker.rs:811:11
+note: required because it appears within the type `StrongHandle`
+   --> crates\xiao-runtime\src\memory\mod.rs:640:12
+    |
+640 | pub struct StrongHandle {
+    |            ^^^^^^^^^^^^
+note: required because it appears within the type `xiao_runtime::numeric_values::random::RandomState`
+   --> crates\xiao-runtime\src\numeric_values\random.rs:58:12
+    |
+ 58 | pub struct RandomState(StrongHandle);
+    |            ^^^^^^^^^^^
+note: required by a bound in `require_sync`
+   --> crates\xiao-runtime\src\numeric_values\random.rs:55:20
+    |
+ 55 | fn require_sync<T: Sync>() {}
+    |                    ^^^^ required by this bound in `require_sync`
+
+error: aborting due to 2 previous errors
+
+For more information about this error, try `rustc --explain E0277`.
+error[E0277]: `NonNull<memory::ObjectHeader>` cannot be sent between threads safely
+   --> crates\xiao-runtime\src\regex\mod.rs:38:16
+    |
+ 38 | require_send::<RegexProgram>();
+    |                ^^^^^^^^^^^^ `NonNull<memory::ObjectHeader>` cannot be sent between threads safely
+    |
+    = help: within `xiao_runtime::regex::RegexProgram`, the trait `Send` is not implemented for `NonNull<memory::ObjectHeader>`
+note: required because it appears within the type `StrongHandle`
+   --> crates\xiao-runtime\src\memory\mod.rs:640:12
+    |
+640 | pub struct StrongHandle {
+    |            ^^^^^^^^^^^^
+note: required because it appears within the type `xiao_runtime::regex::RegexProgram`
+   --> crates\xiao-runtime\src\regex\mod.rs:46:12
+    |
+ 46 | pub struct RegexProgram(StrongHandle);
+    |            ^^^^^^^^^^^^
+note: required by a bound in `require_send`
+   --> crates\xiao-runtime\src\regex\mod.rs:37:20
+    |
+ 37 | fn require_send<T: Send>() {}
+    |                    ^^^^ required by this bound in `require_send`
+
+error[E0277]: `Rc<()>` cannot be sent between threads safely
+   --> crates\xiao-runtime\src\regex\mod.rs:38:16
+    |
+ 38 | require_send::<RegexProgram>();
+    |                ^^^^^^^^^^^^ `Rc<()>` cannot be sent between threads safely
+    |
+    = help: within `xiao_runtime::regex::RegexProgram`, the trait `Send` is not implemented for `Rc<()>`
+note: required because it appears within the type `PhantomData<Rc<()>>`
+   --> /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library\core\src\marker.rs:811:11
+note: required because it appears within the type `StrongHandle`
+   --> crates\xiao-runtime\src\memory\mod.rs:640:12
+    |
+640 | pub struct StrongHandle {
+    |            ^^^^^^^^^^^^
+note: required because it appears within the type `xiao_runtime::regex::RegexProgram`
+   --> crates\xiao-runtime\src\regex\mod.rs:46:12
+    |
+ 46 | pub struct RegexProgram(StrongHandle);
+    |            ^^^^^^^^^^^^
+note: required by a bound in `require_send`
+   --> crates\xiao-runtime\src\regex\mod.rs:37:20
+    |
+ 37 | fn require_send<T: Send>() {}
+    |                    ^^^^ required by this bound in `require_send`
+
+error: aborting due to 2 previous errors
+
+For more information about this error, try `rustc --explain E0277`.
+error[E0277]: `NonNull<memory::ObjectHeader>` cannot be shared between threads safely
+   --> crates\xiao-runtime\src\regex\mod.rs:44:16
+    |
+ 44 | require_sync::<RegexProgram>();
+    |                ^^^^^^^^^^^^ `NonNull<memory::ObjectHeader>` cannot be shared between threads safely
+    |
+    = help: within `xiao_runtime::regex::RegexProgram`, the trait `Sync` is not implemented for `NonNull<memory::ObjectHeader>`
+note: required because it appears within the type `StrongHandle`
+   --> crates\xiao-runtime\src\memory\mod.rs:640:12
+    |
+640 | pub struct StrongHandle {
+    |            ^^^^^^^^^^^^
+note: required because it appears within the type `xiao_runtime::regex::RegexProgram`
+   --> crates\xiao-runtime\src\regex\mod.rs:46:12
+    |
+ 46 | pub struct RegexProgram(StrongHandle);
+    |            ^^^^^^^^^^^^
+note: required by a bound in `require_sync`
+   --> crates\xiao-runtime\src\regex\mod.rs:43:20
+    |
+ 43 | fn require_sync<T: Sync>() {}
+    |                    ^^^^ required by this bound in `require_sync`
+
+error[E0277]: `Rc<()>` cannot be shared between threads safely
+   --> crates\xiao-runtime\src\regex\mod.rs:44:16
+    |
+ 44 | require_sync::<RegexProgram>();
+    |                ^^^^^^^^^^^^ `Rc<()>` cannot be shared between threads safely
+    |
+    = help: within `xiao_runtime::regex::RegexProgram`, the trait `Sync` is not implemented for `Rc<()>`
+note: required because it appears within the type `PhantomData<Rc<()>>`
+   --> /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library\core\src\marker.rs:811:11
+note: required because it appears within the type `StrongHandle`
+   --> crates\xiao-runtime\src\memory\mod.rs:640:12
+    |
+640 | pub struct StrongHandle {
+    |            ^^^^^^^^^^^^
+note: required because it appears within the type `xiao_runtime::regex::RegexProgram`
+   --> crates\xiao-runtime\src\regex\mod.rs:46:12
+    |
+ 46 | pub struct RegexProgram(StrongHandle);
+    |            ^^^^^^^^^^^^
+note: required by a bound in `require_sync`
+   --> crates\xiao-runtime\src\regex\mod.rs:43:20
+    |
+ 43 | fn require_sync<T: Sync>() {}
+    |                    ^^^^ required by this bound in `require_sync`
+
+error: aborting due to 2 previous errors
+
+For more information about this error, try `rustc --explain E0277`.

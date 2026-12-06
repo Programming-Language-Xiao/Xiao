@@ -113,6 +113,11 @@ fn capability_context_guards_vm_stdout_and_stdin() {
     let default_outcome = run(&request("print(\"ok\")\n"));
     assert!(default_outcome.is_success(), "默认能力应允许 stdout");
 
+    for mask in [0x7f, 0xff, 0x100, 0x180, 0x1ff] {
+        let explicit = request("value = 1\n").with_capabilities(mask).unwrap();
+        assert!(run(&explicit).is_success(), "应接纳 {mask:#x}");
+    }
+
     let stdout_request = DriverRequest::new(FrontendRequest::from_text("print(\"blocked\")\n"))
         .with_capabilities(KNOWN_CAPABILITY_MASK & !CAPABILITY_STDOUT)
         .expect("已知能力掩码应可构造");
@@ -129,7 +134,7 @@ fn capability_context_guards_vm_stdout_and_stdin() {
 
     assert!(
         DriverRequest::new(FrontendRequest::from_text("value = 1\n"))
-            .with_capabilities(1 << 7)
+            .with_capabilities(1 << 9)
             .is_err()
     );
 }

@@ -1,0 +1,16 @@
+warning: use of deprecated function `rustls::crypto::ring::default_provider`: no support for post-quantum algorithms
+   --> D:\project\Xiao\Xiao\docs\DevDocs\assets\20o-b7\entry-20261204-b7-sec\probes\kernel.rs:275:40
+    |
+275 |         Arc::new(rustls::crypto::ring::default_provider()),
+    |                                        ^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(deprecated)]` on by default
+
+warning: use of deprecated function `rustls::crypto::ring::default_provider`: no support for post-quantum algorithms
+   --> D:\project\Xiao\Xiao\docs\DevDocs\assets\20o-b7\entry-20261204-b7-sec\probes\kernel.rs:305:76
+    |
+305 |         ServerConfig::builder_with_provider(Arc::new(rustls::crypto::ring::default_provider()))
+    |                                                                            ^^^^^^^^^^^^^^^^
+
+warning: 2 warnings emitted
+

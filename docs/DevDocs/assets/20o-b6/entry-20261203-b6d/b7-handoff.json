@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "b6_passed": true,
+  "b7_started": false,
+  "b7_security_review_performed": false,
+  "closeout": "docs/DevDocs/assets/20o-b6/entry-20261203-b6d/closeout.json",
+  "b7_plan": "docs/DevDocs/20o-b7-security-plan.md",
+  "open_items": [],
+  "versions": {
+    "runtime_abi": "1.23",
+    "generator": 31,
+    "archive_index": "1.1",
+    "stdlib_interface": 1,
+    "xiaoc_container": "1.0",
+    "xar_container": "1.0",
+    "tac_bytecode_abi": 1
+  },
+  "value_types": [
+    "regex_program"
+  ],
+  "intrinsic_range": [
+    126,
+    137
+  ],
+  "error_codes": [
+    "X04-TYPE-002",
+    "X06-RUNTIME-002",
+    "X06-RUNTIME-010",
+    "X06-RUNTIME-011",
+    "X09-DRIVER-001",
+    "X09-DRIVER-002",
+    "REGEX_INVALID_PATTERN",
+    "REGEX_UNSUPPORTED_SYNTAX",
+    "REGEX_INVALID_REPLACEMENT",
+    "REGEX_LIMIT_EXCEEDED",
+    "COMPRESSION_INVALID_LEVEL",
+    "COMPRESSION_INVALID_BYTE",
+    "COMPRESSION_INVALID_DATA",
+    "COMPRESSION_TRUNCATED",
+    "COMPRESSION_CHECKSUM_MISMATCH",
+    "COMPRESSION_DICTIONARY_REQUIRED",
+    "COMPRESSION_UNSUPPORTED_WINDOW",
+    "COMPRESSION_TRAILING_DATA",
+    "COMPRESSION_LIMIT_EXCEEDED",
+    "FMT_INVALID_TEMPLATE",
+    "FMT_INVALID_SPEC",
+    "FMT_NONFINITE",
+    "FMT_LIMIT_EXCEEDED"
+  ],
+  "exports": {
+    "stdlib.regex": [
+      "compile(str pattern) -> regex_program",
+      "find(regex_program program, str text) -> [int]",
+      "is_full_match(regex_program program, str text) -> bool",
+      "captures(regex_program program, str text) -> [int]",
+      "replace_all(regex_program program, str text, str replacement) -> str"
+    ],
+    "stdlib.compression": [
+      "gzip_compress([int] bytes, int level) -> [int]",
+      "gzip_decompress([int] bytes) -> [int]",
+      "zlib_compress([int] bytes, int level) -> [int]",
+      "zlib_decompress([int] bytes) -> [int]"
+    ],
+    "stdlib.fmt": [
+      "format_text(str template, str value) -> str",
+      "format_integer(str template, int value) -> str",
+      "format_float(str template, float value) -> str"
+    ]
+  },
+  "limits": {
+    "regex": {
+      "pattern_utf8": 4096,
+      "nfa_bytes_each": 262144,
+      "nfa_states_each": 2048,
+      "ast_nesting": 32,
+      "capture_groups": 16,
+      "counted_repetition_endpoint": 1024,
+      "text_utf8": 262144,
+      "replacement_utf8": 8192,
+      "replacement_result_utf8": 1048576,
+      "work_per_search": 16777216,
+      "replace_work": 67108864,
+      "replace_matches": 1024
+    },
+    "compression": {
+      "compress_input": 1048576,
+      "compressed_frame": 1114112,
+      "decompress_output": 1048576,
+      "private_peak": 134217728
+    },
+    "fmt": {
+      "template_utf8": 8192,
+      "text_utf8": 65536,
+      "fields": 32,
+      "width": 65536,
+      "precision": 17,
+      "result_utf8": 262144
+    }
+  },
+  "deferred": {
+    "regex": [
+      "显示与相等/哈希",
+      "动态装箱",
+      "容器元素和键",
+      "快照/值常量",
+      "XCON 与跨线程"
+    ],
+    "compression": [
+      "raw DEFLATE 公共入口",
+      "字典",
+      "多 gzip 成员",
+      "流式",
+      "zip/tar"
+    ],
+    "fmt": [
+      "lint",
+      "lfloat",
+      "decimal",
+      "fraction",
+      "random_state"
+    ],
+    "later_batches": [
+      "B7 安全审阅",
+      "B8 HTTP",
+      "B9 数据库"
+    ]
+  },
+  "registry": {
+    "stdlib.regex": "verified",
+    "stdlib.compression": "verified",
+    "stdlib.fmt.template": "verified"
+  },
+  "source": {
+    "base_commit": "621b9958d09cc1eec8f255737411f0e77d3105e4",
+    "stdlib_tree": "a9d562b31d3e6428974cb41389f868fd0156a244",
+    "freeze_sha256": "2ac34a2883d9e8eab3e3e32d39680d08e3ced9a87af5e180ee2cafedfaf4e1ec"
+  }
+}

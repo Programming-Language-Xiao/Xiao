@@ -1,0 +1,25 @@
+   Compiling xiao-driver v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-driver)
+    Finished `test` profile [optimized] target(s) in 8.79s
+     Running tests\20o_b3_carrier.rs (D:\project\Xiao\Xiao\target\b3-6c-541e1cfc\cargo\debug\deps\20o_b3_carrier-980b8c48b216d6ac.exe)
+
+thread 'carrier_replays_xiaoc_and_xar' (56788) panicked at crates\xiao-driver\tests\20o_b3_carrier\replays.rs:256:5:
+隔离子进程退出 Some(101)
+
+running 1 test
+test carrier_replays_xiaoc_and_xar ... FAILED
+
+failures:
+
+failures:
+    carrier_replays_xiaoc_and_xar
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 3 filtered out; finished in 7.91s
+
+
+
+thread 'carrier_replays_xiaoc_and_xar' (33524) panicked at crates\xiao-driver\tests\20o_b3_carrier\replays.rs:414:58:
+called `Result::unwrap()` on an `Err` value: Artifact(ArchiveVersionIncompatible("归档生成器版本 29 超出支持上限 28"))
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+error: test failed, to rerun pass `-p xiao-driver --test 20o_b3_carrier`

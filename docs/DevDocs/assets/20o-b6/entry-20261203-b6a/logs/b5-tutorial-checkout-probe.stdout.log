@@ -1,0 +1,38 @@
+
+running 3 tests
+test b5d_decimal_tutorial_vm ... FAILED
+test b5d_fractions_tutorial_vm ... FAILED
+test b5d_random_tutorial_vm ... FAILED
+
+failures:
+
+---- b5d_decimal_tutorial_vm stdout ----
+
+thread 'b5d_decimal_tutorial_vm' (69700) panicked at crates\xiao-driver\tests\support\b5_tutorial.rs:20:5:
+assertion `left == right` failed: b5-executable-example
+  left: 0
+ right: 1
+
+---- b5d_fractions_tutorial_vm stdout ----
+
+thread 'b5d_fractions_tutorial_vm' (29252) panicked at crates\xiao-driver\tests\support\b5_tutorial.rs:20:5:
+assertion `left == right` failed: b5-executable-example
+  left: 0
+ right: 1
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- b5d_random_tutorial_vm stdout ----
+
+thread 'b5d_random_tutorial_vm' (60628) panicked at crates\xiao-driver\tests\support\b5_tutorial.rs:20:5:
+assertion `left == right` failed: b5-executable-example
+  left: 0
+ right: 1
+
+
+failures:
+    b5d_decimal_tutorial_vm
+    b5d_fractions_tutorial_vm
+    b5d_random_tutorial_vm
+
+test result: FAILED. 0 passed; 3 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.01s
+

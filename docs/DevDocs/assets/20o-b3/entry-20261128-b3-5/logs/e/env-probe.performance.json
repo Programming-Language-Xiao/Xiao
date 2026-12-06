@@ -1,0 +1,1890 @@
+{
+  "capabilities": 162,
+  "codegen": 28,
+  "complete": false,
+  "identity": {
+    "baseline_commit": "c52c7631474ca8548cf3fe030206c354feebb0bb",
+    "product_commit": "c52c7631474ca8548cf3fe030206c354feebb0bb",
+    "runtime": {
+      "sha256": "81125d7e5ce10182bcaeecf5c789e6430bc663aece9b3d38a3470ccf97ebd509"
+    },
+    "target": "x86_64-pc-windows-msvc",
+    "toolchain": {
+      "clang": "22.1.2",
+      "rust": "1.96.0"
+    }
+  },
+  "identity_sha256": "acac5d52479079ab8ad8e9ac79e848a47e6e4a077d90382e11efcf84966b7a08",
+  "passed": false,
+  "probe": true,
+  "protocol": {
+    "batches_per_case": 1,
+    "calibration_target_seconds": 0.1,
+    "fixed_calls_per_workload": 64,
+    "maximum_growth_factor": 16,
+    "maximum_repeats": 16777216,
+    "minimum_seconds": 0.05,
+    "release": true,
+    "warmup_repetitions": 1
+  },
+  "records": [
+    {
+      "backend": "vm",
+      "batches": [
+        {
+          "bytes": 4000,
+          "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\output\\batches\\vm-snapshot-256\\batch-1.json",
+          "sha256": "586343b5e6a77df06eca542f86b9918fe43dc2126adb59a63d398cf2c13ca7b2"
+        }
+      ],
+      "bytecode": {
+        "bytes": 18052,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\get\\measurement.xiaoc",
+        "sha256": "8681384c588588beaaffbb9a796b93b20238969d6571c094f8dd181f03a3f7a1"
+      },
+      "case": "snapshot",
+      "doubling_ratio": null,
+      "doubling_ratio_limit": 3.0,
+      "executable": {
+        "bytes": 11267072,
+        "path": "D:\\project\\Xiao\\Xiao\\core\\rust\\target\\x86_64-pc-windows-msvc\\release\\b3_env_performance.exe",
+        "sha256": "d3136da15bb8f8e47ac25942c3eb7f91a7cb2f3efc98c373db870cd01695dce2"
+      },
+      "input": {
+        "json_bytes": 14593,
+        "logical_bytes": 12544,
+        "pairs": 256,
+        "sha256": "9223f88872a3b51fdf93d6b7765cc61a32157ba1231ba81d7ba729ecc71ed5e8",
+        "value_bytes": 32
+      },
+      "median_seconds": null,
+      "memory_limit_bytes": 67108864,
+      "optimization": null,
+      "resident_increment_upper_bytes": 9547776,
+      "seconds_limit": 10.0,
+      "seconds_per_workload": [
+        null
+      ],
+      "source": {
+        "bytes": 2048,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\get\\measurement.xiao",
+        "sha256": "818a5cf5add7d07b9efc01dbdcd71dbb3a0fc459ae7397eeccfd1a27a5696452"
+      },
+      "status": "probe-pass"
+    },
+    {
+      "backend": "vm",
+      "batches": [
+        {
+          "bytes": 3999,
+          "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\output\\batches\\vm-snapshot-512\\batch-1.json",
+          "sha256": "7c34f61df3689aa3e62f80aedc4792d552b8c4e17d9b74f98736596c299d6816"
+        }
+      ],
+      "bytecode": {
+        "bytes": 18052,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\get\\measurement.xiaoc",
+        "sha256": "8681384c588588beaaffbb9a796b93b20238969d6571c094f8dd181f03a3f7a1"
+      },
+      "case": "snapshot",
+      "doubling_ratio": null,
+      "doubling_ratio_limit": 3.0,
+      "executable": {
+        "bytes": 11267072,
+        "path": "D:\\project\\Xiao\\Xiao\\core\\rust\\target\\x86_64-pc-windows-msvc\\release\\b3_env_performance.exe",
+        "sha256": "d3136da15bb8f8e47ac25942c3eb7f91a7cb2f3efc98c373db870cd01695dce2"
+      },
+      "input": {
+        "json_bytes": 29185,
+        "logical_bytes": 25088,
+        "pairs": 512,
+        "sha256": "7584332899afd983a26726557f6a972a9febb7a2a61c8b2512ea37a9708cb2eb",
+        "value_bytes": 32
+      },
+      "median_seconds": null,
+      "memory_limit_bytes": 67108864,
+      "optimization": null,
+      "resident_increment_upper_bytes": 9211904,
+      "seconds_limit": 10.0,
+      "seconds_per_workload": [
+        null
+      ],
+      "source": {
+        "bytes": 2048,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\get\\measurement.xiao",
+        "sha256": "818a5cf5add7d07b9efc01dbdcd71dbb3a0fc459ae7397eeccfd1a27a5696452"
+      },
+      "status": "probe-pass"
+    },
+    {
+      "backend": "vm",
+      "batches": [
+        {
+          "bytes": 4004,
+          "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\output\\batches\\vm-snapshot-1024\\batch-1.json",
+          "sha256": "4292ac5dfe0f6b158dea92586fe4c243759c5be10054fb1f159914502a9784c2"
+        }
+      ],
+      "bytecode": {
+        "bytes": 18052,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\get\\measurement.xiaoc",
+        "sha256": "8681384c588588beaaffbb9a796b93b20238969d6571c094f8dd181f03a3f7a1"
+      },
+      "case": "snapshot",
+      "doubling_ratio": null,
+      "doubling_ratio_limit": 3.0,
+      "executable": {
+        "bytes": 11267072,
+        "path": "D:\\project\\Xiao\\Xiao\\core\\rust\\target\\x86_64-pc-windows-msvc\\release\\b3_env_performance.exe",
+        "sha256": "d3136da15bb8f8e47ac25942c3eb7f91a7cb2f3efc98c373db870cd01695dce2"
+      },
+      "input": {
+        "json_bytes": 58369,
+        "logical_bytes": 50176,
+        "pairs": 1024,
+        "sha256": "be13e7614d0d0d98afc93458c7b836836d48c2668b5e8faa13223fc846669586",
+        "value_bytes": 32
+      },
+      "median_seconds": null,
+      "memory_limit_bytes": 67108864,
+      "optimization": null,
+      "resident_increment_upper_bytes": 9310208,
+      "seconds_limit": 10.0,
+      "seconds_per_workload": [
+        null
+      ],
+      "source": {
+        "bytes": 2048,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\get\\measurement.xiao",
+        "sha256": "818a5cf5add7d07b9efc01dbdcd71dbb3a0fc459ae7397eeccfd1a27a5696452"
+      },
+      "status": "probe-pass"
+    },
+    {
+      "backend": "vm",
+      "batches": [
+        {
+          "bytes": 3916,
+          "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\output\\batches\\vm-get-256\\batch-1.json",
+          "sha256": "5e3e6de7306d83171ea58817a10b8bb05c9b2ffc8f5189af6b3d926874ea116d"
+        }
+      ],
+      "bytecode": {
+        "bytes": 18052,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\get\\measurement.xiaoc",
+        "sha256": "8681384c588588beaaffbb9a796b93b20238969d6571c094f8dd181f03a3f7a1"
+      },
+      "case": "get",
+      "doubling_ratio": null,
+      "doubling_ratio_limit": 3.0,
+      "executable": {
+        "bytes": 11267072,
+        "path": "D:\\project\\Xiao\\Xiao\\core\\rust\\target\\x86_64-pc-windows-msvc\\release\\b3_env_performance.exe",
+        "sha256": "d3136da15bb8f8e47ac25942c3eb7f91a7cb2f3efc98c373db870cd01695dce2"
+      },
+      "input": {
+        "json_bytes": 14593,
+        "logical_bytes": 12544,
+        "pairs": 256,
+        "sha256": "9223f88872a3b51fdf93d6b7765cc61a32157ba1231ba81d7ba729ecc71ed5e8",
+        "value_bytes": 32
+      },
+      "median_seconds": null,
+      "memory_limit_bytes": 67108864,
+      "optimization": null,
+      "resident_increment_upper_bytes": 9150464,
+      "seconds_limit": 10.0,
+      "seconds_per_workload": [
+        null
+      ],
+      "source": {
+        "bytes": 2048,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\get\\measurement.xiao",
+        "sha256": "818a5cf5add7d07b9efc01dbdcd71dbb3a0fc459ae7397eeccfd1a27a5696452"
+      },
+      "status": "probe-pass"
+    },
+    {
+      "backend": "vm",
+      "batches": [
+        {
+          "bytes": 3916,
+          "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\output\\batches\\vm-get-512\\batch-1.json",
+          "sha256": "bd749ede816e239c429521df0f16255b0c9d6cd37b34f6c32c6f24823877bff8"
+        }
+      ],
+      "bytecode": {
+        "bytes": 18052,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\get\\measurement.xiaoc",
+        "sha256": "8681384c588588beaaffbb9a796b93b20238969d6571c094f8dd181f03a3f7a1"
+      },
+      "case": "get",
+      "doubling_ratio": null,
+      "doubling_ratio_limit": 3.0,
+      "executable": {
+        "bytes": 11267072,
+        "path": "D:\\project\\Xiao\\Xiao\\core\\rust\\target\\x86_64-pc-windows-msvc\\release\\b3_env_performance.exe",
+        "sha256": "d3136da15bb8f8e47ac25942c3eb7f91a7cb2f3efc98c373db870cd01695dce2"
+      },
+      "input": {
+        "json_bytes": 29185,
+        "logical_bytes": 25088,
+        "pairs": 512,
+        "sha256": "7584332899afd983a26726557f6a972a9febb7a2a61c8b2512ea37a9708cb2eb",
+        "value_bytes": 32
+      },
+      "median_seconds": null,
+      "memory_limit_bytes": 67108864,
+      "optimization": null,
+      "resident_increment_upper_bytes": 9424896,
+      "seconds_limit": 10.0,
+      "seconds_per_workload": [
+        null
+      ],
+      "source": {
+        "bytes": 2048,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\get\\measurement.xiao",
+        "sha256": "818a5cf5add7d07b9efc01dbdcd71dbb3a0fc459ae7397eeccfd1a27a5696452"
+      },
+      "status": "probe-pass"
+    },
+    {
+      "backend": "vm",
+      "batches": [
+        {
+          "bytes": 3920,
+          "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\output\\batches\\vm-get-1024\\batch-1.json",
+          "sha256": "423519f6e1d83e3fa82426e71ce1067d55588fbfe144f81a7f2aa8d833e61900"
+        }
+      ],
+      "bytecode": {
+        "bytes": 18052,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\get\\measurement.xiaoc",
+        "sha256": "8681384c588588beaaffbb9a796b93b20238969d6571c094f8dd181f03a3f7a1"
+      },
+      "case": "get",
+      "doubling_ratio": null,
+      "doubling_ratio_limit": 3.0,
+      "executable": {
+        "bytes": 11267072,
+        "path": "D:\\project\\Xiao\\Xiao\\core\\rust\\target\\x86_64-pc-windows-msvc\\release\\b3_env_performance.exe",
+        "sha256": "d3136da15bb8f8e47ac25942c3eb7f91a7cb2f3efc98c373db870cd01695dce2"
+      },
+      "input": {
+        "json_bytes": 58369,
+        "logical_bytes": 50176,
+        "pairs": 1024,
+        "sha256": "be13e7614d0d0d98afc93458c7b836836d48c2668b5e8faa13223fc846669586",
+        "value_bytes": 32
+      },
+      "median_seconds": null,
+      "memory_limit_bytes": 67108864,
+      "optimization": null,
+      "resident_increment_upper_bytes": 9506816,
+      "seconds_limit": 10.0,
+      "seconds_per_workload": [
+        null
+      ],
+      "source": {
+        "bytes": 2048,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\get\\measurement.xiao",
+        "sha256": "818a5cf5add7d07b9efc01dbdcd71dbb3a0fc459ae7397eeccfd1a27a5696452"
+      },
+      "status": "probe-pass"
+    },
+    {
+      "backend": "vm",
+      "batches": [
+        {
+          "bytes": 3916,
+          "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\output\\batches\\vm-set-256\\batch-1.json",
+          "sha256": "5202192c463cdbcadc82415b3d3dcba747ed4328a6728500c0d54e82f5e31a84"
+        }
+      ],
+      "bytecode": {
+        "bytes": 18880,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\set\\measurement.xiaoc",
+        "sha256": "8b8b56a007e91f4fa00d2f73265ebb7fc2996d52f8c553df0d81b322f7599935"
+      },
+      "case": "set",
+      "doubling_ratio": null,
+      "doubling_ratio_limit": 3.0,
+      "executable": {
+        "bytes": 11267072,
+        "path": "D:\\project\\Xiao\\Xiao\\core\\rust\\target\\x86_64-pc-windows-msvc\\release\\b3_env_performance.exe",
+        "sha256": "d3136da15bb8f8e47ac25942c3eb7f91a7cb2f3efc98c373db870cd01695dce2"
+      },
+      "input": {
+        "json_bytes": 14593,
+        "logical_bytes": 12544,
+        "pairs": 256,
+        "sha256": "9223f88872a3b51fdf93d6b7765cc61a32157ba1231ba81d7ba729ecc71ed5e8",
+        "value_bytes": 32
+      },
+      "median_seconds": null,
+      "memory_limit_bytes": 67108864,
+      "optimization": null,
+      "resident_increment_upper_bytes": 9584640,
+      "seconds_limit": 10.0,
+      "seconds_per_workload": [
+        null
+      ],
+      "source": {
+        "bytes": 2101,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\set\\measurement.xiao",
+        "sha256": "a9e3735691540966fd497622a7963a3e531633f8b9f956216d68cd815a9a473c"
+      },
+      "status": "probe-pass"
+    },
+    {
+      "backend": "vm",
+      "batches": [
+        {
+          "bytes": 3916,
+          "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\output\\batches\\vm-set-512\\batch-1.json",
+          "sha256": "f1ca2628aaacd0b92610a45671dd9facb52fb9cec3b0cdf004efdb76bf2dcd8b"
+        }
+      ],
+      "bytecode": {
+        "bytes": 18880,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\set\\measurement.xiaoc",
+        "sha256": "8b8b56a007e91f4fa00d2f73265ebb7fc2996d52f8c553df0d81b322f7599935"
+      },
+      "case": "set",
+      "doubling_ratio": null,
+      "doubling_ratio_limit": 3.0,
+      "executable": {
+        "bytes": 11267072,
+        "path": "D:\\project\\Xiao\\Xiao\\core\\rust\\target\\x86_64-pc-windows-msvc\\release\\b3_env_performance.exe",
+        "sha256": "d3136da15bb8f8e47ac25942c3eb7f91a7cb2f3efc98c373db870cd01695dce2"
+      },
+      "input": {
+        "json_bytes": 29185,
+        "logical_bytes": 25088,
+        "pairs": 512,
+        "sha256": "7584332899afd983a26726557f6a972a9febb7a2a61c8b2512ea37a9708cb2eb",
+        "value_bytes": 32
+      },
+      "median_seconds": null,
+      "memory_limit_bytes": 67108864,
+      "optimization": null,
+      "resident_increment_upper_bytes": 9113600,
+      "seconds_limit": 10.0,
+      "seconds_per_workload": [
+        null
+      ],
+      "source": {
+        "bytes": 2101,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\set\\measurement.xiao",
+        "sha256": "a9e3735691540966fd497622a7963a3e531633f8b9f956216d68cd815a9a473c"
+      },
+      "status": "probe-pass"
+    },
+    {
+      "backend": "vm",
+      "batches": [
+        {
+          "bytes": 3920,
+          "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\output\\batches\\vm-set-1024\\batch-1.json",
+          "sha256": "0461ef5be8c043200c0a854e8680184c90d3f420b7dfda499577a2e508a67970"
+        }
+      ],
+      "bytecode": {
+        "bytes": 18880,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\set\\measurement.xiaoc",
+        "sha256": "8b8b56a007e91f4fa00d2f73265ebb7fc2996d52f8c553df0d81b322f7599935"
+      },
+      "case": "set",
+      "doubling_ratio": null,
+      "doubling_ratio_limit": 3.0,
+      "executable": {
+        "bytes": 11267072,
+        "path": "D:\\project\\Xiao\\Xiao\\core\\rust\\target\\x86_64-pc-windows-msvc\\release\\b3_env_performance.exe",
+        "sha256": "d3136da15bb8f8e47ac25942c3eb7f91a7cb2f3efc98c373db870cd01695dce2"
+      },
+      "input": {
+        "json_bytes": 58369,
+        "logical_bytes": 50176,
+        "pairs": 1024,
+        "sha256": "be13e7614d0d0d98afc93458c7b836836d48c2668b5e8faa13223fc846669586",
+        "value_bytes": 32
+      },
+      "median_seconds": null,
+      "memory_limit_bytes": 67108864,
+      "optimization": null,
+      "resident_increment_upper_bytes": 9744384,
+      "seconds_limit": 10.0,
+      "seconds_per_workload": [
+        null
+      ],
+      "source": {
+        "bytes": 2101,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\set\\measurement.xiao",
+        "sha256": "a9e3735691540966fd497622a7963a3e531633f8b9f956216d68cd815a9a473c"
+      },
+      "status": "probe-pass"
+    },
+    {
+      "backend": "vm",
+      "batches": [
+        {
+          "bytes": 3976,
+          "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\output\\batches\\vm-unset-256\\batch-1.json",
+          "sha256": "0221c472a6d88fb7bfc60590d33a3b977fa96d44357b49640553d3cbc5da8947"
+        }
+      ],
+      "bytecode": {
+        "bytes": 19404,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\unset\\measurement.xiaoc",
+        "sha256": "7870be573d74de9051c737a69ba8a299ae11fd44cb7d5a73ac3430902599e1f6"
+      },
+      "case": "unset",
+      "doubling_ratio": null,
+      "doubling_ratio_limit": 3.0,
+      "executable": {
+        "bytes": 11267072,
+        "path": "D:\\project\\Xiao\\Xiao\\core\\rust\\target\\x86_64-pc-windows-msvc\\release\\b3_env_performance.exe",
+        "sha256": "d3136da15bb8f8e47ac25942c3eb7f91a7cb2f3efc98c373db870cd01695dce2"
+      },
+      "input": {
+        "json_bytes": 14593,
+        "logical_bytes": 12544,
+        "pairs": 256,
+        "sha256": "9223f88872a3b51fdf93d6b7765cc61a32157ba1231ba81d7ba729ecc71ed5e8",
+        "value_bytes": 32
+      },
+      "median_seconds": null,
+      "memory_limit_bytes": 67108864,
+      "optimization": null,
+      "resident_increment_upper_bytes": 9285632,
+      "seconds_limit": 10.0,
+      "seconds_per_workload": [
+        null
+      ],
+      "source": {
+        "bytes": 2106,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\unset\\measurement.xiao",
+        "sha256": "dbabb21bed8e9e95e728256b01f05113663c8561402e25d397ac27bf97bb3979"
+      },
+      "status": "probe-pass"
+    },
+    {
+      "backend": "vm",
+      "batches": [
+        {
+          "bytes": 3976,
+          "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\output\\batches\\vm-unset-512\\batch-1.json",
+          "sha256": "31ddd4dcf5ee750412330b69e50b1dddee56026b619567824c7d3647a91fa660"
+        }
+      ],
+      "bytecode": {
+        "bytes": 19404,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\unset\\measurement.xiaoc",
+        "sha256": "7870be573d74de9051c737a69ba8a299ae11fd44cb7d5a73ac3430902599e1f6"
+      },
+      "case": "unset",
+      "doubling_ratio": null,
+      "doubling_ratio_limit": 3.0,
+      "executable": {
+        "bytes": 11267072,
+        "path": "D:\\project\\Xiao\\Xiao\\core\\rust\\target\\x86_64-pc-windows-msvc\\release\\b3_env_performance.exe",
+        "sha256": "d3136da15bb8f8e47ac25942c3eb7f91a7cb2f3efc98c373db870cd01695dce2"
+      },
+      "input": {
+        "json_bytes": 29185,
+        "logical_bytes": 25088,
+        "pairs": 512,
+        "sha256": "7584332899afd983a26726557f6a972a9febb7a2a61c8b2512ea37a9708cb2eb",
+        "value_bytes": 32
+      },
+      "median_seconds": null,
+      "memory_limit_bytes": 67108864,
+      "optimization": null,
+      "resident_increment_upper_bytes": 9281536,
+      "seconds_limit": 10.0,
+      "seconds_per_workload": [
+        null
+      ],
+      "source": {
+        "bytes": 2106,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\unset\\measurement.xiao",
+        "sha256": "dbabb21bed8e9e95e728256b01f05113663c8561402e25d397ac27bf97bb3979"
+      },
+      "status": "probe-pass"
+    },
+    {
+      "backend": "vm",
+      "batches": [
+        {
+          "bytes": 3980,
+          "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\output\\batches\\vm-unset-1024\\batch-1.json",
+          "sha256": "7123aa417f645dec5f443d4811f02e6d5d2a465c85bcad4772c0c7e41ff77ce4"
+        }
+      ],
+      "bytecode": {
+        "bytes": 19404,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\unset\\measurement.xiaoc",
+        "sha256": "7870be573d74de9051c737a69ba8a299ae11fd44cb7d5a73ac3430902599e1f6"
+      },
+      "case": "unset",
+      "doubling_ratio": null,
+      "doubling_ratio_limit": 3.0,
+      "executable": {
+        "bytes": 11267072,
+        "path": "D:\\project\\Xiao\\Xiao\\core\\rust\\target\\x86_64-pc-windows-msvc\\release\\b3_env_performance.exe",
+        "sha256": "d3136da15bb8f8e47ac25942c3eb7f91a7cb2f3efc98c373db870cd01695dce2"
+      },
+      "input": {
+        "json_bytes": 58369,
+        "logical_bytes": 50176,
+        "pairs": 1024,
+        "sha256": "be13e7614d0d0d98afc93458c7b836836d48c2668b5e8faa13223fc846669586",
+        "value_bytes": 32
+      },
+      "median_seconds": null,
+      "memory_limit_bytes": 67108864,
+      "optimization": null,
+      "resident_increment_upper_bytes": 9531392,
+      "seconds_limit": 10.0,
+      "seconds_per_workload": [
+        null
+      ],
+      "source": {
+        "bytes": 2106,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\unset\\measurement.xiao",
+        "sha256": "dbabb21bed8e9e95e728256b01f05113663c8561402e25d397ac27bf97bb3979"
+      },
+      "status": "probe-pass"
+    },
+    {
+      "backend": "vm",
+      "batches": [
+        {
+          "bytes": 4191,
+          "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\output\\batches\\vm-full-replace-1024\\batch-1.json",
+          "sha256": "7cfae51261cc9a9fcd34ab12ff88af56d634cd82c2ce425b2d0cdba1d6d1388e"
+        }
+      ],
+      "bytecode": {
+        "bytes": 18572,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\full-replace\\measurement.xiaoc",
+        "sha256": "41b3ce0fe042aaa08002e366f65f261413f9a082ae56cd9d71937c3c13811c8e"
+      },
+      "case": "full-replace",
+      "doubling_ratio": null,
+      "doubling_ratio_limit": 3.0,
+      "executable": {
+        "bytes": 11267072,
+        "path": "D:\\project\\Xiao\\Xiao\\core\\rust\\target\\x86_64-pc-windows-msvc\\release\\b3_env_performance.exe",
+        "sha256": "d3136da15bb8f8e47ac25942c3eb7f91a7cb2f3efc98c373db870cd01695dce2"
+      },
+      "input": {
+        "json_bytes": 1056769,
+        "logical_bytes": 1048576,
+        "pairs": 1024,
+        "sha256": "9aa5fe7975622b6f7c654b62ab202a59e4c8cd3fa8a4df7361f49a1d52c1d72d",
+        "value_bytes": 1007
+      },
+      "median_seconds": null,
+      "memory_limit_bytes": 67108864,
+      "optimization": null,
+      "resident_increment_upper_bytes": 10989568,
+      "seconds_limit": 10.0,
+      "seconds_per_workload": [
+        null
+      ],
+      "source": {
+        "bytes": 3016,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\full-replace\\measurement.xiao",
+        "sha256": "0c8eb78116619c71030e909170c35457e0d219a8a8db6ba15946752a68df3c4c"
+      },
+      "status": "probe-pass"
+    },
+    {
+      "backend": "vm",
+      "batches": [
+        {
+          "bytes": 4077,
+          "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\output\\batches\\vm-overflow-1024\\batch-1.json",
+          "sha256": "6d1a21016c8fa499e4a2db93ab1ee05873339c446a17cb5652392db31684a894"
+        }
+      ],
+      "bytecode": {
+        "bytes": 26444,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\overflow\\measurement.xiaoc",
+        "sha256": "9fe8cbe3ac8cdabd8b4f5896a484f66be03ef8011851901d12735d560ae6c7f1"
+      },
+      "case": "overflow",
+      "doubling_ratio": null,
+      "doubling_ratio_limit": 3.0,
+      "executable": {
+        "bytes": 11267072,
+        "path": "D:\\project\\Xiao\\Xiao\\core\\rust\\target\\x86_64-pc-windows-msvc\\release\\b3_env_performance.exe",
+        "sha256": "d3136da15bb8f8e47ac25942c3eb7f91a7cb2f3efc98c373db870cd01695dce2"
+      },
+      "input": {
+        "json_bytes": 1056769,
+        "logical_bytes": 1048576,
+        "pairs": 1024,
+        "sha256": "9aa5fe7975622b6f7c654b62ab202a59e4c8cd3fa8a4df7361f49a1d52c1d72d",
+        "value_bytes": 1007
+      },
+      "median_seconds": null,
+      "memory_limit_bytes": 67108864,
+      "optimization": null,
+      "resident_increment_upper_bytes": 11288576,
+      "seconds_limit": 10.0,
+      "seconds_per_workload": [
+        null
+      ],
+      "source": {
+        "bytes": 4455,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\overflow\\measurement.xiao",
+        "sha256": "b851b65d790ce89cc99e9db1e13c4d00343e8901ebceb5ce70f441f1da79206a"
+      },
+      "status": "probe-pass"
+    },
+    {
+      "backend": "native-o0",
+      "batches": [
+        {
+          "bytes": 2526,
+          "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\output\\batches\\native-o0-snapshot-256\\batch-1.json",
+          "sha256": "cbfe19e507e668b0e2b0d62af4e8f65ff6599dc920956d44a7e0161ccf138b9a"
+        }
+      ],
+      "bytecode": {
+        "bytes": 18052,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\get\\measurement.xiaoc",
+        "sha256": "8681384c588588beaaffbb9a796b93b20238969d6571c094f8dd181f03a3f7a1"
+      },
+      "case": "snapshot",
+      "doubling_ratio": null,
+      "doubling_ratio_limit": 3.0,
+      "executable": {
+        "bytes": 1497600,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\get\\measurement-o0.exe",
+        "sha256": "e2acc5fe13d5e3d533dfabda7f3897315f3f2e8e84dd783958d2fa4bb45c6e68"
+      },
+      "input": {
+        "json_bytes": 14593,
+        "logical_bytes": 12544,
+        "pairs": 256,
+        "sha256": "9223f88872a3b51fdf93d6b7765cc61a32157ba1231ba81d7ba729ecc71ed5e8",
+        "value_bytes": 32
+      },
+      "median_seconds": null,
+      "memory_limit_bytes": 67108864,
+      "optimization": 0,
+      "resident_increment_upper_bytes": 540672,
+      "seconds_limit": 2.0,
+      "seconds_per_workload": [
+        null
+      ],
+      "source": {
+        "bytes": 2048,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\get\\measurement.xiao",
+        "sha256": "818a5cf5add7d07b9efc01dbdcd71dbb3a0fc459ae7397eeccfd1a27a5696452"
+      },
+      "status": "probe-pass"
+    },
+    {
+      "backend": "native-o0",
+      "batches": [
+        {
+          "bytes": 2526,
+          "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\output\\batches\\native-o0-snapshot-512\\batch-1.json",
+          "sha256": "83018b6a0aa57bfc649256dba7b746a8b54ae2c5113eb392ca9438460ea908c7"
+        }
+      ],
+      "bytecode": {
+        "bytes": 18052,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\get\\measurement.xiaoc",
+        "sha256": "8681384c588588beaaffbb9a796b93b20238969d6571c094f8dd181f03a3f7a1"
+      },
+      "case": "snapshot",
+      "doubling_ratio": null,
+      "doubling_ratio_limit": 3.0,
+      "executable": {
+        "bytes": 1497600,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\get\\measurement-o0.exe",
+        "sha256": "e2acc5fe13d5e3d533dfabda7f3897315f3f2e8e84dd783958d2fa4bb45c6e68"
+      },
+      "input": {
+        "json_bytes": 29185,
+        "logical_bytes": 25088,
+        "pairs": 512,
+        "sha256": "7584332899afd983a26726557f6a972a9febb7a2a61c8b2512ea37a9708cb2eb",
+        "value_bytes": 32
+      },
+      "median_seconds": null,
+      "memory_limit_bytes": 67108864,
+      "optimization": 0,
+      "resident_increment_upper_bytes": 602112,
+      "seconds_limit": 2.0,
+      "seconds_per_workload": [
+        null
+      ],
+      "source": {
+        "bytes": 2048,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\get\\measurement.xiao",
+        "sha256": "818a5cf5add7d07b9efc01dbdcd71dbb3a0fc459ae7397eeccfd1a27a5696452"
+      },
+      "status": "probe-pass"
+    },
+    {
+      "backend": "native-o0",
+      "batches": [
+        {
+          "bytes": 2530,
+          "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\output\\batches\\native-o0-snapshot-1024\\batch-1.json",
+          "sha256": "f1218d557b6fb8fa7962f3d68aa5b43e7f241c382dfce094ba85a2116120a9e2"
+        }
+      ],
+      "bytecode": {
+        "bytes": 18052,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\get\\measurement.xiaoc",
+        "sha256": "8681384c588588beaaffbb9a796b93b20238969d6571c094f8dd181f03a3f7a1"
+      },
+      "case": "snapshot",
+      "doubling_ratio": null,
+      "doubling_ratio_limit": 3.0,
+      "executable": {
+        "bytes": 1497600,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\get\\measurement-o0.exe",
+        "sha256": "e2acc5fe13d5e3d533dfabda7f3897315f3f2e8e84dd783958d2fa4bb45c6e68"
+      },
+      "input": {
+        "json_bytes": 58369,
+        "logical_bytes": 50176,
+        "pairs": 1024,
+        "sha256": "be13e7614d0d0d98afc93458c7b836836d48c2668b5e8faa13223fc846669586",
+        "value_bytes": 32
+      },
+      "median_seconds": null,
+      "memory_limit_bytes": 67108864,
+      "optimization": 0,
+      "resident_increment_upper_bytes": 712704,
+      "seconds_limit": 2.0,
+      "seconds_per_workload": [
+        null
+      ],
+      "source": {
+        "bytes": 2048,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\get\\measurement.xiao",
+        "sha256": "818a5cf5add7d07b9efc01dbdcd71dbb3a0fc459ae7397eeccfd1a27a5696452"
+      },
+      "status": "probe-pass"
+    },
+    {
+      "backend": "native-o0",
+      "batches": [
+        {
+          "bytes": 2436,
+          "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\output\\batches\\native-o0-get-256\\batch-1.json",
+          "sha256": "2aa3d51e70c04f3da419741571c8abdc817344d1a2727f07d53a1456774a6cef"
+        }
+      ],
+      "bytecode": {
+        "bytes": 18052,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\get\\measurement.xiaoc",
+        "sha256": "8681384c588588beaaffbb9a796b93b20238969d6571c094f8dd181f03a3f7a1"
+      },
+      "case": "get",
+      "doubling_ratio": null,
+      "doubling_ratio_limit": 3.0,
+      "executable": {
+        "bytes": 1497600,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\get\\measurement-o0.exe",
+        "sha256": "e2acc5fe13d5e3d533dfabda7f3897315f3f2e8e84dd783958d2fa4bb45c6e68"
+      },
+      "input": {
+        "json_bytes": 14593,
+        "logical_bytes": 12544,
+        "pairs": 256,
+        "sha256": "9223f88872a3b51fdf93d6b7765cc61a32157ba1231ba81d7ba729ecc71ed5e8",
+        "value_bytes": 32
+      },
+      "median_seconds": null,
+      "memory_limit_bytes": 67108864,
+      "optimization": 0,
+      "resident_increment_upper_bytes": 565248,
+      "seconds_limit": 2.0,
+      "seconds_per_workload": [
+        null
+      ],
+      "source": {
+        "bytes": 2048,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\get\\measurement.xiao",
+        "sha256": "818a5cf5add7d07b9efc01dbdcd71dbb3a0fc459ae7397eeccfd1a27a5696452"
+      },
+      "status": "probe-pass"
+    },
+    {
+      "backend": "native-o0",
+      "batches": [
+        {
+          "bytes": 2437,
+          "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\output\\batches\\native-o0-get-512\\batch-1.json",
+          "sha256": "8e627266b018b3d05e62af1868e94f31a41012d6536fad351b57824c5eba7a26"
+        }
+      ],
+      "bytecode": {
+        "bytes": 18052,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\get\\measurement.xiaoc",
+        "sha256": "8681384c588588beaaffbb9a796b93b20238969d6571c094f8dd181f03a3f7a1"
+      },
+      "case": "get",
+      "doubling_ratio": null,
+      "doubling_ratio_limit": 3.0,
+      "executable": {
+        "bytes": 1497600,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\get\\measurement-o0.exe",
+        "sha256": "e2acc5fe13d5e3d533dfabda7f3897315f3f2e8e84dd783958d2fa4bb45c6e68"
+      },
+      "input": {
+        "json_bytes": 29185,
+        "logical_bytes": 25088,
+        "pairs": 512,
+        "sha256": "7584332899afd983a26726557f6a972a9febb7a2a61c8b2512ea37a9708cb2eb",
+        "value_bytes": 32
+      },
+      "median_seconds": null,
+      "memory_limit_bytes": 67108864,
+      "optimization": 0,
+      "resident_increment_upper_bytes": 602112,
+      "seconds_limit": 2.0,
+      "seconds_per_workload": [
+        null
+      ],
+      "source": {
+        "bytes": 2048,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\get\\measurement.xiao",
+        "sha256": "818a5cf5add7d07b9efc01dbdcd71dbb3a0fc459ae7397eeccfd1a27a5696452"
+      },
+      "status": "probe-pass"
+    },
+    {
+      "backend": "native-o0",
+      "batches": [
+        {
+          "bytes": 2441,
+          "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\output\\batches\\native-o0-get-1024\\batch-1.json",
+          "sha256": "48467c3f9e9534a8fba2cccec542e23bb01c04e436d3024603f7605c09dc194a"
+        }
+      ],
+      "bytecode": {
+        "bytes": 18052,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\get\\measurement.xiaoc",
+        "sha256": "8681384c588588beaaffbb9a796b93b20238969d6571c094f8dd181f03a3f7a1"
+      },
+      "case": "get",
+      "doubling_ratio": null,
+      "doubling_ratio_limit": 3.0,
+      "executable": {
+        "bytes": 1497600,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\get\\measurement-o0.exe",
+        "sha256": "e2acc5fe13d5e3d533dfabda7f3897315f3f2e8e84dd783958d2fa4bb45c6e68"
+      },
+      "input": {
+        "json_bytes": 58369,
+        "logical_bytes": 50176,
+        "pairs": 1024,
+        "sha256": "be13e7614d0d0d98afc93458c7b836836d48c2668b5e8faa13223fc846669586",
+        "value_bytes": 32
+      },
+      "median_seconds": null,
+      "memory_limit_bytes": 67108864,
+      "optimization": 0,
+      "resident_increment_upper_bytes": 712704,
+      "seconds_limit": 2.0,
+      "seconds_per_workload": [
+        null
+      ],
+      "source": {
+        "bytes": 2048,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\get\\measurement.xiao",
+        "sha256": "818a5cf5add7d07b9efc01dbdcd71dbb3a0fc459ae7397eeccfd1a27a5696452"
+      },
+      "status": "probe-pass"
+    },
+    {
+      "backend": "native-o0",
+      "batches": [
+        {
+          "bytes": 2437,
+          "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\output\\batches\\native-o0-set-256\\batch-1.json",
+          "sha256": "bd944ec6e1e1c6ca250979462e6a2edae40dd344a48b73b127c5a61855bde217"
+        }
+      ],
+      "bytecode": {
+        "bytes": 18880,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\set\\measurement.xiaoc",
+        "sha256": "8b8b56a007e91f4fa00d2f73265ebb7fc2996d52f8c553df0d81b322f7599935"
+      },
+      "case": "set",
+      "doubling_ratio": null,
+      "doubling_ratio_limit": 3.0,
+      "executable": {
+        "bytes": 1498624,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\set\\measurement-o0.exe",
+        "sha256": "0febd78abd4cdbca854136e559aa8ba2ffacfc07ea7e2d749071499cf102822b"
+      },
+      "input": {
+        "json_bytes": 14593,
+        "logical_bytes": 12544,
+        "pairs": 256,
+        "sha256": "9223f88872a3b51fdf93d6b7765cc61a32157ba1231ba81d7ba729ecc71ed5e8",
+        "value_bytes": 32
+      },
+      "median_seconds": null,
+      "memory_limit_bytes": 67108864,
+      "optimization": 0,
+      "resident_increment_upper_bytes": 577536,
+      "seconds_limit": 2.0,
+      "seconds_per_workload": [
+        null
+      ],
+      "source": {
+        "bytes": 2101,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\set\\measurement.xiao",
+        "sha256": "a9e3735691540966fd497622a7963a3e531633f8b9f956216d68cd815a9a473c"
+      },
+      "status": "probe-pass"
+    },
+    {
+      "backend": "native-o0",
+      "batches": [
+        {
+          "bytes": 2437,
+          "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\output\\batches\\native-o0-set-512\\batch-1.json",
+          "sha256": "be31deba1b4a01bb1668817b69ed90e9717f93e13293a326b07caf7ce477dc2d"
+        }
+      ],
+      "bytecode": {
+        "bytes": 18880,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\set\\measurement.xiaoc",
+        "sha256": "8b8b56a007e91f4fa00d2f73265ebb7fc2996d52f8c553df0d81b322f7599935"
+      },
+      "case": "set",
+      "doubling_ratio": null,
+      "doubling_ratio_limit": 3.0,
+      "executable": {
+        "bytes": 1498624,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\set\\measurement-o0.exe",
+        "sha256": "0febd78abd4cdbca854136e559aa8ba2ffacfc07ea7e2d749071499cf102822b"
+      },
+      "input": {
+        "json_bytes": 29185,
+        "logical_bytes": 25088,
+        "pairs": 512,
+        "sha256": "7584332899afd983a26726557f6a972a9febb7a2a61c8b2512ea37a9708cb2eb",
+        "value_bytes": 32
+      },
+      "median_seconds": null,
+      "memory_limit_bytes": 67108864,
+      "optimization": 0,
+      "resident_increment_upper_bytes": 638976,
+      "seconds_limit": 2.0,
+      "seconds_per_workload": [
+        null
+      ],
+      "source": {
+        "bytes": 2101,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\set\\measurement.xiao",
+        "sha256": "a9e3735691540966fd497622a7963a3e531633f8b9f956216d68cd815a9a473c"
+      },
+      "status": "probe-pass"
+    },
+    {
+      "backend": "native-o0",
+      "batches": [
+        {
+          "bytes": 2441,
+          "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\output\\batches\\native-o0-set-1024\\batch-1.json",
+          "sha256": "f1fd45c05f1b20a41533b0e28391307c8942cec1a56472687894561798dbd186"
+        }
+      ],
+      "bytecode": {
+        "bytes": 18880,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\set\\measurement.xiaoc",
+        "sha256": "8b8b56a007e91f4fa00d2f73265ebb7fc2996d52f8c553df0d81b322f7599935"
+      },
+      "case": "set",
+      "doubling_ratio": null,
+      "doubling_ratio_limit": 3.0,
+      "executable": {
+        "bytes": 1498624,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\set\\measurement-o0.exe",
+        "sha256": "0febd78abd4cdbca854136e559aa8ba2ffacfc07ea7e2d749071499cf102822b"
+      },
+      "input": {
+        "json_bytes": 58369,
+        "logical_bytes": 50176,
+        "pairs": 1024,
+        "sha256": "be13e7614d0d0d98afc93458c7b836836d48c2668b5e8faa13223fc846669586",
+        "value_bytes": 32
+      },
+      "median_seconds": null,
+      "memory_limit_bytes": 67108864,
+      "optimization": 0,
+      "resident_increment_upper_bytes": 749568,
+      "seconds_limit": 2.0,
+      "seconds_per_workload": [
+        null
+      ],
+      "source": {
+        "bytes": 2101,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\set\\measurement.xiao",
+        "sha256": "a9e3735691540966fd497622a7963a3e531633f8b9f956216d68cd815a9a473c"
+      },
+      "status": "probe-pass"
+    },
+    {
+      "backend": "native-o0",
+      "batches": [
+        {
+          "bytes": 2473,
+          "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\output\\batches\\native-o0-unset-256\\batch-1.json",
+          "sha256": "3e90a95b1b05dda4bb0f35dba859c080c9575b599b2b467b2b30134dd1b6f5f0"
+        }
+      ],
+      "bytecode": {
+        "bytes": 19404,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\unset\\measurement.xiaoc",
+        "sha256": "7870be573d74de9051c737a69ba8a299ae11fd44cb7d5a73ac3430902599e1f6"
+      },
+      "case": "unset",
+      "doubling_ratio": null,
+      "doubling_ratio_limit": 3.0,
+      "executable": {
+        "bytes": 1498112,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\unset\\measurement-o0.exe",
+        "sha256": "f5188e38b18bfd0dc989693bdaee4cc8c43b895caed70112a0e1a242725a2f73"
+      },
+      "input": {
+        "json_bytes": 14593,
+        "logical_bytes": 12544,
+        "pairs": 256,
+        "sha256": "9223f88872a3b51fdf93d6b7765cc61a32157ba1231ba81d7ba729ecc71ed5e8",
+        "value_bytes": 32
+      },
+      "median_seconds": null,
+      "memory_limit_bytes": 67108864,
+      "optimization": 0,
+      "resident_increment_upper_bytes": 552960,
+      "seconds_limit": 2.0,
+      "seconds_per_workload": [
+        null
+      ],
+      "source": {
+        "bytes": 2106,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\unset\\measurement.xiao",
+        "sha256": "dbabb21bed8e9e95e728256b01f05113663c8561402e25d397ac27bf97bb3979"
+      },
+      "status": "probe-pass"
+    },
+    {
+      "backend": "native-o0",
+      "batches": [
+        {
+          "bytes": 2473,
+          "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\output\\batches\\native-o0-unset-512\\batch-1.json",
+          "sha256": "55fa3c0a60396ddbc5d9daede336111c1d44bd84dc1d906279a0b85be89d82b4"
+        }
+      ],
+      "bytecode": {
+        "bytes": 19404,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\unset\\measurement.xiaoc",
+        "sha256": "7870be573d74de9051c737a69ba8a299ae11fd44cb7d5a73ac3430902599e1f6"
+      },
+      "case": "unset",
+      "doubling_ratio": null,
+      "doubling_ratio_limit": 3.0,
+      "executable": {
+        "bytes": 1498112,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\unset\\measurement-o0.exe",
+        "sha256": "f5188e38b18bfd0dc989693bdaee4cc8c43b895caed70112a0e1a242725a2f73"
+      },
+      "input": {
+        "json_bytes": 29185,
+        "logical_bytes": 25088,
+        "pairs": 512,
+        "sha256": "7584332899afd983a26726557f6a972a9febb7a2a61c8b2512ea37a9708cb2eb",
+        "value_bytes": 32
+      },
+      "median_seconds": null,
+      "memory_limit_bytes": 67108864,
+      "optimization": 0,
+      "resident_increment_upper_bytes": 614400,
+      "seconds_limit": 2.0,
+      "seconds_per_workload": [
+        null
+      ],
+      "source": {
+        "bytes": 2106,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\unset\\measurement.xiao",
+        "sha256": "dbabb21bed8e9e95e728256b01f05113663c8561402e25d397ac27bf97bb3979"
+      },
+      "status": "probe-pass"
+    },
+    {
+      "backend": "native-o0",
+      "batches": [
+        {
+          "bytes": 2477,
+          "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\output\\batches\\native-o0-unset-1024\\batch-1.json",
+          "sha256": "9ccab63cb403cc025186f7e286e70a4063e836e26d18c46bda0faa5f0cae11d1"
+        }
+      ],
+      "bytecode": {
+        "bytes": 19404,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\unset\\measurement.xiaoc",
+        "sha256": "7870be573d74de9051c737a69ba8a299ae11fd44cb7d5a73ac3430902599e1f6"
+      },
+      "case": "unset",
+      "doubling_ratio": null,
+      "doubling_ratio_limit": 3.0,
+      "executable": {
+        "bytes": 1498112,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\unset\\measurement-o0.exe",
+        "sha256": "f5188e38b18bfd0dc989693bdaee4cc8c43b895caed70112a0e1a242725a2f73"
+      },
+      "input": {
+        "json_bytes": 58369,
+        "logical_bytes": 50176,
+        "pairs": 1024,
+        "sha256": "be13e7614d0d0d98afc93458c7b836836d48c2668b5e8faa13223fc846669586",
+        "value_bytes": 32
+      },
+      "median_seconds": null,
+      "memory_limit_bytes": 67108864,
+      "optimization": 0,
+      "resident_increment_upper_bytes": 716800,
+      "seconds_limit": 2.0,
+      "seconds_per_workload": [
+        null
+      ],
+      "source": {
+        "bytes": 2106,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\unset\\measurement.xiao",
+        "sha256": "dbabb21bed8e9e95e728256b01f05113663c8561402e25d397ac27bf97bb3979"
+      },
+      "status": "probe-pass"
+    },
+    {
+      "backend": "native-o0",
+      "batches": [
+        {
+          "bytes": 2607,
+          "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\output\\batches\\native-o0-full-replace-1024\\batch-1.json",
+          "sha256": "fddfaec6a67c57772a34d4dac3ef8f420c3f9a9e1955dc28088ffab0e26d1635"
+        }
+      ],
+      "bytecode": {
+        "bytes": 18572,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\full-replace\\measurement.xiaoc",
+        "sha256": "41b3ce0fe042aaa08002e366f65f261413f9a082ae56cd9d71937c3c13811c8e"
+      },
+      "case": "full-replace",
+      "doubling_ratio": null,
+      "doubling_ratio_limit": 3.0,
+      "executable": {
+        "bytes": 1491456,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\full-replace\\measurement-o0.exe",
+        "sha256": "e9611de63fe91d6737e6ea712a838bb6ad48e3d9597d3d42470fe9089b65ec38"
+      },
+      "input": {
+        "json_bytes": 1056769,
+        "logical_bytes": 1048576,
+        "pairs": 1024,
+        "sha256": "9aa5fe7975622b6f7c654b62ab202a59e4c8cd3fa8a4df7361f49a1d52c1d72d",
+        "value_bytes": 1007
+      },
+      "median_seconds": null,
+      "memory_limit_bytes": 67108864,
+      "optimization": 0,
+      "resident_increment_upper_bytes": 2740224,
+      "seconds_limit": 2.0,
+      "seconds_per_workload": [
+        null
+      ],
+      "source": {
+        "bytes": 3016,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\full-replace\\measurement.xiao",
+        "sha256": "0c8eb78116619c71030e909170c35457e0d219a8a8db6ba15946752a68df3c4c"
+      },
+      "status": "probe-pass"
+    },
+    {
+      "backend": "native-o0",
+      "batches": [
+        {
+          "bytes": 2538,
+          "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\output\\batches\\native-o0-overflow-1024\\batch-1.json",
+          "sha256": "48b76ab71599913f0635002bfe2d5cd28b5228761e9880e3517e9d6c96b07f23"
+        }
+      ],
+      "bytecode": {
+        "bytes": 26444,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\overflow\\measurement.xiaoc",
+        "sha256": "9fe8cbe3ac8cdabd8b4f5896a484f66be03ef8011851901d12735d560ae6c7f1"
+      },
+      "case": "overflow",
+      "doubling_ratio": null,
+      "doubling_ratio_limit": 3.0,
+      "executable": {
+        "bytes": 1519104,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\overflow\\measurement-o0.exe",
+        "sha256": "b442cdd1a6bcc22f23cada141c8cba10d601c213c16c990b25a1e54601f0f889"
+      },
+      "input": {
+        "json_bytes": 1056769,
+        "logical_bytes": 1048576,
+        "pairs": 1024,
+        "sha256": "9aa5fe7975622b6f7c654b62ab202a59e4c8cd3fa8a4df7361f49a1d52c1d72d",
+        "value_bytes": 1007
+      },
+      "median_seconds": null,
+      "memory_limit_bytes": 67108864,
+      "optimization": 0,
+      "resident_increment_upper_bytes": 2752512,
+      "seconds_limit": 2.0,
+      "seconds_per_workload": [
+        null
+      ],
+      "source": {
+        "bytes": 4455,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\overflow\\measurement.xiao",
+        "sha256": "b851b65d790ce89cc99e9db1e13c4d00343e8901ebceb5ce70f441f1da79206a"
+      },
+      "status": "probe-pass"
+    },
+    {
+      "backend": "native-o3",
+      "batches": [
+        {
+          "bytes": 2526,
+          "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\output\\batches\\native-o3-snapshot-256\\batch-1.json",
+          "sha256": "55fb641d1d01a8d42c17b6b8855e0dddff876e49010f83fd40d9a45e4708960b"
+        }
+      ],
+      "bytecode": {
+        "bytes": 18052,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\get\\measurement.xiaoc",
+        "sha256": "8681384c588588beaaffbb9a796b93b20238969d6571c094f8dd181f03a3f7a1"
+      },
+      "case": "snapshot",
+      "doubling_ratio": null,
+      "doubling_ratio_limit": 3.0,
+      "executable": {
+        "bytes": 1460736,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\get\\measurement-o3.exe",
+        "sha256": "77c4855cb84687927fd42813ada636fda45735a07ba141c5b0a59f364247ec74"
+      },
+      "input": {
+        "json_bytes": 14593,
+        "logical_bytes": 12544,
+        "pairs": 256,
+        "sha256": "9223f88872a3b51fdf93d6b7765cc61a32157ba1231ba81d7ba729ecc71ed5e8",
+        "value_bytes": 32
+      },
+      "median_seconds": null,
+      "memory_limit_bytes": 67108864,
+      "optimization": 3,
+      "resident_increment_upper_bytes": 561152,
+      "seconds_limit": 2.0,
+      "seconds_per_workload": [
+        null
+      ],
+      "source": {
+        "bytes": 2048,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\get\\measurement.xiao",
+        "sha256": "818a5cf5add7d07b9efc01dbdcd71dbb3a0fc459ae7397eeccfd1a27a5696452"
+      },
+      "status": "probe-pass"
+    },
+    {
+      "backend": "native-o3",
+      "batches": [
+        {
+          "bytes": 2526,
+          "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\output\\batches\\native-o3-snapshot-512\\batch-1.json",
+          "sha256": "239c026c00d1f8c0d64273853e48eed0f169508767553a37a5ee0106349b32c4"
+        }
+      ],
+      "bytecode": {
+        "bytes": 18052,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\get\\measurement.xiaoc",
+        "sha256": "8681384c588588beaaffbb9a796b93b20238969d6571c094f8dd181f03a3f7a1"
+      },
+      "case": "snapshot",
+      "doubling_ratio": null,
+      "doubling_ratio_limit": 3.0,
+      "executable": {
+        "bytes": 1460736,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\get\\measurement-o3.exe",
+        "sha256": "77c4855cb84687927fd42813ada636fda45735a07ba141c5b0a59f364247ec74"
+      },
+      "input": {
+        "json_bytes": 29185,
+        "logical_bytes": 25088,
+        "pairs": 512,
+        "sha256": "7584332899afd983a26726557f6a972a9febb7a2a61c8b2512ea37a9708cb2eb",
+        "value_bytes": 32
+      },
+      "median_seconds": null,
+      "memory_limit_bytes": 67108864,
+      "optimization": 3,
+      "resident_increment_upper_bytes": 614400,
+      "seconds_limit": 2.0,
+      "seconds_per_workload": [
+        null
+      ],
+      "source": {
+        "bytes": 2048,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\get\\measurement.xiao",
+        "sha256": "818a5cf5add7d07b9efc01dbdcd71dbb3a0fc459ae7397eeccfd1a27a5696452"
+      },
+      "status": "probe-pass"
+    },
+    {
+      "backend": "native-o3",
+      "batches": [
+        {
+          "bytes": 2530,
+          "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\output\\batches\\native-o3-snapshot-1024\\batch-1.json",
+          "sha256": "f51e630b08473846a320e405370112bd248ec9d7fa8245aab9a763f2a880db1f"
+        }
+      ],
+      "bytecode": {
+        "bytes": 18052,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\get\\measurement.xiaoc",
+        "sha256": "8681384c588588beaaffbb9a796b93b20238969d6571c094f8dd181f03a3f7a1"
+      },
+      "case": "snapshot",
+      "doubling_ratio": null,
+      "doubling_ratio_limit": 3.0,
+      "executable": {
+        "bytes": 1460736,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\get\\measurement-o3.exe",
+        "sha256": "77c4855cb84687927fd42813ada636fda45735a07ba141c5b0a59f364247ec74"
+      },
+      "input": {
+        "json_bytes": 58369,
+        "logical_bytes": 50176,
+        "pairs": 1024,
+        "sha256": "be13e7614d0d0d98afc93458c7b836836d48c2668b5e8faa13223fc846669586",
+        "value_bytes": 32
+      },
+      "median_seconds": null,
+      "memory_limit_bytes": 67108864,
+      "optimization": 3,
+      "resident_increment_upper_bytes": 724992,
+      "seconds_limit": 2.0,
+      "seconds_per_workload": [
+        null
+      ],
+      "source": {
+        "bytes": 2048,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\get\\measurement.xiao",
+        "sha256": "818a5cf5add7d07b9efc01dbdcd71dbb3a0fc459ae7397eeccfd1a27a5696452"
+      },
+      "status": "probe-pass"
+    },
+    {
+      "backend": "native-o3",
+      "batches": [
+        {
+          "bytes": 2437,
+          "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\output\\batches\\native-o3-get-256\\batch-1.json",
+          "sha256": "6aaa9d7b8e971e62e27282edb65dddef4047ab393f04a7eb7adf5fb3a4a8f0cb"
+        }
+      ],
+      "bytecode": {
+        "bytes": 18052,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\get\\measurement.xiaoc",
+        "sha256": "8681384c588588beaaffbb9a796b93b20238969d6571c094f8dd181f03a3f7a1"
+      },
+      "case": "get",
+      "doubling_ratio": null,
+      "doubling_ratio_limit": 3.0,
+      "executable": {
+        "bytes": 1460736,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\get\\measurement-o3.exe",
+        "sha256": "77c4855cb84687927fd42813ada636fda45735a07ba141c5b0a59f364247ec74"
+      },
+      "input": {
+        "json_bytes": 14593,
+        "logical_bytes": 12544,
+        "pairs": 256,
+        "sha256": "9223f88872a3b51fdf93d6b7765cc61a32157ba1231ba81d7ba729ecc71ed5e8",
+        "value_bytes": 32
+      },
+      "median_seconds": null,
+      "memory_limit_bytes": 67108864,
+      "optimization": 3,
+      "resident_increment_upper_bytes": 585728,
+      "seconds_limit": 2.0,
+      "seconds_per_workload": [
+        null
+      ],
+      "source": {
+        "bytes": 2048,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\get\\measurement.xiao",
+        "sha256": "818a5cf5add7d07b9efc01dbdcd71dbb3a0fc459ae7397eeccfd1a27a5696452"
+      },
+      "status": "probe-pass"
+    },
+    {
+      "backend": "native-o3",
+      "batches": [
+        {
+          "bytes": 2437,
+          "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\output\\batches\\native-o3-get-512\\batch-1.json",
+          "sha256": "62f706592ef9f453a7d1f874af963e5287d3ec339d1b4d7ed6efa197b5ad79fc"
+        }
+      ],
+      "bytecode": {
+        "bytes": 18052,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\get\\measurement.xiaoc",
+        "sha256": "8681384c588588beaaffbb9a796b93b20238969d6571c094f8dd181f03a3f7a1"
+      },
+      "case": "get",
+      "doubling_ratio": null,
+      "doubling_ratio_limit": 3.0,
+      "executable": {
+        "bytes": 1460736,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\get\\measurement-o3.exe",
+        "sha256": "77c4855cb84687927fd42813ada636fda45735a07ba141c5b0a59f364247ec74"
+      },
+      "input": {
+        "json_bytes": 29185,
+        "logical_bytes": 25088,
+        "pairs": 512,
+        "sha256": "7584332899afd983a26726557f6a972a9febb7a2a61c8b2512ea37a9708cb2eb",
+        "value_bytes": 32
+      },
+      "median_seconds": null,
+      "memory_limit_bytes": 67108864,
+      "optimization": 3,
+      "resident_increment_upper_bytes": 614400,
+      "seconds_limit": 2.0,
+      "seconds_per_workload": [
+        null
+      ],
+      "source": {
+        "bytes": 2048,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\get\\measurement.xiao",
+        "sha256": "818a5cf5add7d07b9efc01dbdcd71dbb3a0fc459ae7397eeccfd1a27a5696452"
+      },
+      "status": "probe-pass"
+    },
+    {
+      "backend": "native-o3",
+      "batches": [
+        {
+          "bytes": 2441,
+          "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\output\\batches\\native-o3-get-1024\\batch-1.json",
+          "sha256": "95fae5f84b2ef82321a588aafd1a82d516fb2e70a0522015e276e1ab403ead86"
+        }
+      ],
+      "bytecode": {
+        "bytes": 18052,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\get\\measurement.xiaoc",
+        "sha256": "8681384c588588beaaffbb9a796b93b20238969d6571c094f8dd181f03a3f7a1"
+      },
+      "case": "get",
+      "doubling_ratio": null,
+      "doubling_ratio_limit": 3.0,
+      "executable": {
+        "bytes": 1460736,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\get\\measurement-o3.exe",
+        "sha256": "77c4855cb84687927fd42813ada636fda45735a07ba141c5b0a59f364247ec74"
+      },
+      "input": {
+        "json_bytes": 58369,
+        "logical_bytes": 50176,
+        "pairs": 1024,
+        "sha256": "be13e7614d0d0d98afc93458c7b836836d48c2668b5e8faa13223fc846669586",
+        "value_bytes": 32
+      },
+      "median_seconds": null,
+      "memory_limit_bytes": 67108864,
+      "optimization": 3,
+      "resident_increment_upper_bytes": 724992,
+      "seconds_limit": 2.0,
+      "seconds_per_workload": [
+        null
+      ],
+      "source": {
+        "bytes": 2048,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\get\\measurement.xiao",
+        "sha256": "818a5cf5add7d07b9efc01dbdcd71dbb3a0fc459ae7397eeccfd1a27a5696452"
+      },
+      "status": "probe-pass"
+    },
+    {
+      "backend": "native-o3",
+      "batches": [
+        {
+          "bytes": 2437,
+          "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\output\\batches\\native-o3-set-256\\batch-1.json",
+          "sha256": "b1dddcacc7c9d329b7a4418f02967758b1f0b4b37eb2cb4405accc03915ce1b8"
+        }
+      ],
+      "bytecode": {
+        "bytes": 18880,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\set\\measurement.xiaoc",
+        "sha256": "8b8b56a007e91f4fa00d2f73265ebb7fc2996d52f8c553df0d81b322f7599935"
+      },
+      "case": "set",
+      "doubling_ratio": null,
+      "doubling_ratio_limit": 3.0,
+      "executable": {
+        "bytes": 1461248,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\set\\measurement-o3.exe",
+        "sha256": "bc3e052410651f0a2c33fccfa1eb6f643da3e53b16061590303e3f53ddb9a5c3"
+      },
+      "input": {
+        "json_bytes": 14593,
+        "logical_bytes": 12544,
+        "pairs": 256,
+        "sha256": "9223f88872a3b51fdf93d6b7765cc61a32157ba1231ba81d7ba729ecc71ed5e8",
+        "value_bytes": 32
+      },
+      "median_seconds": null,
+      "memory_limit_bytes": 67108864,
+      "optimization": 3,
+      "resident_increment_upper_bytes": 540672,
+      "seconds_limit": 2.0,
+      "seconds_per_workload": [
+        null
+      ],
+      "source": {
+        "bytes": 2101,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\set\\measurement.xiao",
+        "sha256": "a9e3735691540966fd497622a7963a3e531633f8b9f956216d68cd815a9a473c"
+      },
+      "status": "probe-pass"
+    },
+    {
+      "backend": "native-o3",
+      "batches": [
+        {
+          "bytes": 2437,
+          "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\output\\batches\\native-o3-set-512\\batch-1.json",
+          "sha256": "73480a2ed947a52c9ddb91126eceaf63034841d2be378eccb20ad99d9f0da150"
+        }
+      ],
+      "bytecode": {
+        "bytes": 18880,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\set\\measurement.xiaoc",
+        "sha256": "8b8b56a007e91f4fa00d2f73265ebb7fc2996d52f8c553df0d81b322f7599935"
+      },
+      "case": "set",
+      "doubling_ratio": null,
+      "doubling_ratio_limit": 3.0,
+      "executable": {
+        "bytes": 1461248,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\set\\measurement-o3.exe",
+        "sha256": "bc3e052410651f0a2c33fccfa1eb6f643da3e53b16061590303e3f53ddb9a5c3"
+      },
+      "input": {
+        "json_bytes": 29185,
+        "logical_bytes": 25088,
+        "pairs": 512,
+        "sha256": "7584332899afd983a26726557f6a972a9febb7a2a61c8b2512ea37a9708cb2eb",
+        "value_bytes": 32
+      },
+      "median_seconds": null,
+      "memory_limit_bytes": 67108864,
+      "optimization": 3,
+      "resident_increment_upper_bytes": 602112,
+      "seconds_limit": 2.0,
+      "seconds_per_workload": [
+        null
+      ],
+      "source": {
+        "bytes": 2101,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\set\\measurement.xiao",
+        "sha256": "a9e3735691540966fd497622a7963a3e531633f8b9f956216d68cd815a9a473c"
+      },
+      "status": "probe-pass"
+    },
+    {
+      "backend": "native-o3",
+      "batches": [
+        {
+          "bytes": 2441,
+          "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\output\\batches\\native-o3-set-1024\\batch-1.json",
+          "sha256": "a13663178fad982ef8875f75d2a326dc023472a133ace6b51d5fe3ddf06b066d"
+        }
+      ],
+      "bytecode": {
+        "bytes": 18880,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\set\\measurement.xiaoc",
+        "sha256": "8b8b56a007e91f4fa00d2f73265ebb7fc2996d52f8c553df0d81b322f7599935"
+      },
+      "case": "set",
+      "doubling_ratio": null,
+      "doubling_ratio_limit": 3.0,
+      "executable": {
+        "bytes": 1461248,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\set\\measurement-o3.exe",
+        "sha256": "bc3e052410651f0a2c33fccfa1eb6f643da3e53b16061590303e3f53ddb9a5c3"
+      },
+      "input": {
+        "json_bytes": 58369,
+        "logical_bytes": 50176,
+        "pairs": 1024,
+        "sha256": "be13e7614d0d0d98afc93458c7b836836d48c2668b5e8faa13223fc846669586",
+        "value_bytes": 32
+      },
+      "median_seconds": null,
+      "memory_limit_bytes": 67108864,
+      "optimization": 3,
+      "resident_increment_upper_bytes": 712704,
+      "seconds_limit": 2.0,
+      "seconds_per_workload": [
+        null
+      ],
+      "source": {
+        "bytes": 2101,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\set\\measurement.xiao",
+        "sha256": "a9e3735691540966fd497622a7963a3e531633f8b9f956216d68cd815a9a473c"
+      },
+      "status": "probe-pass"
+    },
+    {
+      "backend": "native-o3",
+      "batches": [
+        {
+          "bytes": 2473,
+          "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\output\\batches\\native-o3-unset-256\\batch-1.json",
+          "sha256": "3cd20c1097d3a3cb423cd25d2598c23ed84d1a0ca1ae79c2c7c8f1f0c28775a3"
+        }
+      ],
+      "bytecode": {
+        "bytes": 19404,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\unset\\measurement.xiaoc",
+        "sha256": "7870be573d74de9051c737a69ba8a299ae11fd44cb7d5a73ac3430902599e1f6"
+      },
+      "case": "unset",
+      "doubling_ratio": null,
+      "doubling_ratio_limit": 3.0,
+      "executable": {
+        "bytes": 1461248,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\unset\\measurement-o3.exe",
+        "sha256": "7a31cba5dc1e31b9d932390d6ae43a453e4128751d7ebe89777ee5b2d69558bb"
+      },
+      "input": {
+        "json_bytes": 14593,
+        "logical_bytes": 12544,
+        "pairs": 256,
+        "sha256": "9223f88872a3b51fdf93d6b7765cc61a32157ba1231ba81d7ba729ecc71ed5e8",
+        "value_bytes": 32
+      },
+      "median_seconds": null,
+      "memory_limit_bytes": 67108864,
+      "optimization": 3,
+      "resident_increment_upper_bytes": 540672,
+      "seconds_limit": 2.0,
+      "seconds_per_workload": [
+        null
+      ],
+      "source": {
+        "bytes": 2106,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\unset\\measurement.xiao",
+        "sha256": "dbabb21bed8e9e95e728256b01f05113663c8561402e25d397ac27bf97bb3979"
+      },
+      "status": "probe-pass"
+    },
+    {
+      "backend": "native-o3",
+      "batches": [
+        {
+          "bytes": 2473,
+          "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\output\\batches\\native-o3-unset-512\\batch-1.json",
+          "sha256": "e90d41d158c3f2e358f12004b263566e754dfa1bc264b9384713f8e5495d36a5"
+        }
+      ],
+      "bytecode": {
+        "bytes": 19404,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\unset\\measurement.xiaoc",
+        "sha256": "7870be573d74de9051c737a69ba8a299ae11fd44cb7d5a73ac3430902599e1f6"
+      },
+      "case": "unset",
+      "doubling_ratio": null,
+      "doubling_ratio_limit": 3.0,
+      "executable": {
+        "bytes": 1461248,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\unset\\measurement-o3.exe",
+        "sha256": "7a31cba5dc1e31b9d932390d6ae43a453e4128751d7ebe89777ee5b2d69558bb"
+      },
+      "input": {
+        "json_bytes": 29185,
+        "logical_bytes": 25088,
+        "pairs": 512,
+        "sha256": "7584332899afd983a26726557f6a972a9febb7a2a61c8b2512ea37a9708cb2eb",
+        "value_bytes": 32
+      },
+      "median_seconds": null,
+      "memory_limit_bytes": 67108864,
+      "optimization": 3,
+      "resident_increment_upper_bytes": 598016,
+      "seconds_limit": 2.0,
+      "seconds_per_workload": [
+        null
+      ],
+      "source": {
+        "bytes": 2106,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\unset\\measurement.xiao",
+        "sha256": "dbabb21bed8e9e95e728256b01f05113663c8561402e25d397ac27bf97bb3979"
+      },
+      "status": "probe-pass"
+    },
+    {
+      "backend": "native-o3",
+      "batches": [
+        {
+          "bytes": 2477,
+          "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\output\\batches\\native-o3-unset-1024\\batch-1.json",
+          "sha256": "3a5e428ef34e43e3f70dba21f5c38a4d1d9f203b7cfa1c7d47165172af2e4474"
+        }
+      ],
+      "bytecode": {
+        "bytes": 19404,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\unset\\measurement.xiaoc",
+        "sha256": "7870be573d74de9051c737a69ba8a299ae11fd44cb7d5a73ac3430902599e1f6"
+      },
+      "case": "unset",
+      "doubling_ratio": null,
+      "doubling_ratio_limit": 3.0,
+      "executable": {
+        "bytes": 1461248,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\unset\\measurement-o3.exe",
+        "sha256": "7a31cba5dc1e31b9d932390d6ae43a453e4128751d7ebe89777ee5b2d69558bb"
+      },
+      "input": {
+        "json_bytes": 58369,
+        "logical_bytes": 50176,
+        "pairs": 1024,
+        "sha256": "be13e7614d0d0d98afc93458c7b836836d48c2668b5e8faa13223fc846669586",
+        "value_bytes": 32
+      },
+      "median_seconds": null,
+      "memory_limit_bytes": 67108864,
+      "optimization": 3,
+      "resident_increment_upper_bytes": 700416,
+      "seconds_limit": 2.0,
+      "seconds_per_workload": [
+        null
+      ],
+      "source": {
+        "bytes": 2106,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\unset\\measurement.xiao",
+        "sha256": "dbabb21bed8e9e95e728256b01f05113663c8561402e25d397ac27bf97bb3979"
+      },
+      "status": "probe-pass"
+    },
+    {
+      "backend": "native-o3",
+      "batches": [
+        {
+          "bytes": 2607,
+          "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\output\\batches\\native-o3-full-replace-1024\\batch-1.json",
+          "sha256": "fcd3638413e7535f3cc2e15b4642ead7f4652446cd535f84e53aa1b3cdc52dd9"
+        }
+      ],
+      "bytecode": {
+        "bytes": 18572,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\full-replace\\measurement.xiaoc",
+        "sha256": "41b3ce0fe042aaa08002e366f65f261413f9a082ae56cd9d71937c3c13811c8e"
+      },
+      "case": "full-replace",
+      "doubling_ratio": null,
+      "doubling_ratio_limit": 3.0,
+      "executable": {
+        "bytes": 1455104,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\full-replace\\measurement-o3.exe",
+        "sha256": "5dffb70c69ac465f7303f61df78646faf58bf9fcaff05201ee35b8a6171ae6a2"
+      },
+      "input": {
+        "json_bytes": 1056769,
+        "logical_bytes": 1048576,
+        "pairs": 1024,
+        "sha256": "9aa5fe7975622b6f7c654b62ab202a59e4c8cd3fa8a4df7361f49a1d52c1d72d",
+        "value_bytes": 1007
+      },
+      "median_seconds": null,
+      "memory_limit_bytes": 67108864,
+      "optimization": 3,
+      "resident_increment_upper_bytes": 2711552,
+      "seconds_limit": 2.0,
+      "seconds_per_workload": [
+        null
+      ],
+      "source": {
+        "bytes": 3016,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\full-replace\\measurement.xiao",
+        "sha256": "0c8eb78116619c71030e909170c35457e0d219a8a8db6ba15946752a68df3c4c"
+      },
+      "status": "probe-pass"
+    },
+    {
+      "backend": "native-o3",
+      "batches": [
+        {
+          "bytes": 2538,
+          "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\output\\batches\\native-o3-overflow-1024\\batch-1.json",
+          "sha256": "0d2cf6ff89aad0130065182680d8e5a899c2263ecee141c0dc1c7f7ddb3cbd00"
+        }
+      ],
+      "bytecode": {
+        "bytes": 26444,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\overflow\\measurement.xiaoc",
+        "sha256": "9fe8cbe3ac8cdabd8b4f5896a484f66be03ef8011851901d12735d560ae6c7f1"
+      },
+      "case": "overflow",
+      "doubling_ratio": null,
+      "doubling_ratio_limit": 3.0,
+      "executable": {
+        "bytes": 1479680,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\overflow\\measurement-o3.exe",
+        "sha256": "09f5c4a2e90ad20ff90691f7bdc77a5cd0e74da64bb6a0a0e73e36ef82a1d58e"
+      },
+      "input": {
+        "json_bytes": 1056769,
+        "logical_bytes": 1048576,
+        "pairs": 1024,
+        "sha256": "9aa5fe7975622b6f7c654b62ab202a59e4c8cd3fa8a4df7361f49a1d52c1d72d",
+        "value_bytes": 1007
+      },
+      "median_seconds": null,
+      "memory_limit_bytes": 67108864,
+      "optimization": 3,
+      "resident_increment_upper_bytes": 2760704,
+      "seconds_limit": 2.0,
+      "seconds_per_workload": [
+        null
+      ],
+      "source": {
+        "bytes": 4455,
+        "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\env-regression-probe\\artifacts\\overflow\\measurement.xiao",
+        "sha256": "b851b65d790ce89cc99e9db1e13c4d00343e8901ebceb5ce70f441f1da79206a"
+      },
+      "status": "probe-pass"
+    }
+  ],
+  "runtime": {
+    "bytes": 28039932,
+    "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5e\\preparation\\windows-formal2\\runtime\\xiao_runtime-cc614844e2614bb9.lib",
+    "sha256": "81125d7e5ce10182bcaeecf5c789e6430bc663aece9b3d38a3470ccf97ebd509"
+  },
+  "runtime_abi": 65556,
+  "runtime_unchanged": true,
+  "schema": 1,
+  "stdlib_interface": 1,
+  "target": "x86_64-pc-windows-msvc"
+}

@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "D:\project\Xiao\Xiao\docs\DevDocs\assets\20o-b3\entry-20261201-b3-7\audit-d.py", line 1336, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "D:\project\Xiao\Xiao\docs\DevDocs\assets\20o-b3\entry-20261201-b3-7\audit-d.py", line 1311, in main
+    expected = build_documents(evidence_snapshot(args.bash))
+                               ~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "D:\project\Xiao\Xiao\docs\DevDocs\assets\20o-b3\entry-20261201-b3-7\audit-d.py", line 778, in evidence_snapshot
+    history = audit_first_attempts(retries, ci_summary, perf, performance)
+  File "D:\project\Xiao\Xiao\docs\DevDocs\assets\20o-b3\entry-20261201-b3-7\audit-d.py", line 750, in audit_first_attempts
+    seconds.append(perf.derive(stderr, raw, timing)["seconds_per_workload"])
+                   ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "D:\project\Xiao\Xiao\docs\DevDocs\assets\20o-b3\entry-20261201-b3-7\logs\c\scripts.zip\performance_audit.py", line 72, in derive
+    assert raw_ns == recorded["measured_ns"] and row["seconds"] == recorded["entry_seconds"]
+                     ~~~~~~~~^^^^^^^^^^^^^^^
+KeyError: 'measured_ns'

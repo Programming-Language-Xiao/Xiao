@@ -72,7 +72,9 @@ std.db.mysql      MySQL 驱动（后置）
 B1-FIX-A 已确认全局 error_code(Error value, /) -> str、intrinsic 32 与独立 ABI 1.18 读取前置，
 不开放错误成员访问。精确借用后复制、C 失败状态和源级错误表见
 [B1 §二](20o-b1-freeze-draft.md#二error_code-的名称位置与签名)。真实入口已由独立 FIX-B 实现，
-当前 ABI 为 1.18；三平台验收见 [FIX-B 收口](20o-b1-fix-b-closeout.md)，七库产品仍未实现。
+当前ABI为1.18；前置三平台验收见[FIX-B收口](20o-b1-fix-b-closeout.md)。七库已由
+[B1-IMP](20o-b1-imp-seven-libraries.md)和REM交付20/20及同源721条F10，
+教程/registry在[B1-CLOSE](20o-b1-closeout.md)同步verified，状态提交门禁与实际运行号在该页登记。
 
 ### 2.5 生命周期与并发
 
@@ -212,7 +214,8 @@ D-15 已确认首版**静态内置**经审计的 Rust 驱动库，按目标平�
 ## 五、数值与数据模型架构（与 20O 对齐）
 
 - `lint`/`lfloat` 的任意精度底层已确认使用成熟 Rust 数值库（20O D-1）；必须先冻结
-  值表示、转换、舍入、错误和 ABI，再写 decimal/fractions；
+  值表示、转换、舍入、错误和 ABI，再写 decimal/fractions；B2 的拆分与待决项见
+  [数值基础批规划](20o-b2-numeric-foundation-plan.md)及[冻结草案](20o-b2-freeze-draft.md)；
 - `cmath` 的浮点原语是宿主 intrinsic；D-4 已确认首批包含超越函数，具体集合、NaN/Inf/
   域错误/舍入策略必须先冻结；
 - JSON/TOML 已确认专用 `json_value` 类型（20O D-7），不公开 `dynamic`；
@@ -221,8 +224,7 @@ D-15 已确认首版**静态内置**经审计的 Rust 驱动库，按目标平�
 
 ## 六、架构决策
 
-来源：星崽在 B0 会话中逐条直接裁定（2026-11-01）。方向确认不等于接口、能力编号或 ABI
-已冻结；本轮仍只做 B0，精确契约在对应批次再次提交。
+来源：星崽在 B0 会话中逐条直接裁定（2026-11-01）。方向确认不等于接口、能力编号或ABI已冻结；本表保留B0时点的方向答复，精确契约在对应批次再次提交。
 
 | 决策 | 已确认方向 | 后续冻结或验收 |
 | --- | --- | --- |
@@ -238,7 +240,8 @@ D-15 已确认首版**静态内置**经审计的 Rust 驱动库，按目标平�
 | D-22 平台证据 | PostgreSQL/Redis 首批用 Linux CI 服务容器；Windows/macOS 按实登记协议/单元/连接失败测试，服务缺证据明确不可验证 | 不用 Linux 成功外推其他平台 |
 
 此前“先单连接再评估内置池”只是建议，已被 D-18 的实际选择替代。
-当前 B1 的教程与错误访问/CSV 签名前置见 [B0 草案](20o-b0-baseline-and-b1-draft.md)。
+B1教程、错误访问与CSV记录契约已冻结并实现，当前状态与证据见[B1-CLOSE](20o-b1-closeout.md)；
+[B0草案](20o-b0-baseline-and-b1-draft.md)只保留最初的方向与探测边界。
 
 ## 七、每批的统一交付清单
 

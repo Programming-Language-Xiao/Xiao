@@ -1,0 +1,37 @@
+{
+  "argv": [
+    "cargo",
+    "test",
+    "--locked",
+    "--release",
+    "--target",
+    "x86_64-unknown-linux-gnu",
+    "-p",
+    "xiao-driver",
+    "--test",
+    "20o_b3_log_tutorial",
+    "log_tutorial_matches_vm_golden",
+    "--",
+    "--exact",
+    "--nocapture"
+  ],
+  "cwd": "/home/runner/work/Xiao/Xiao/core/rust",
+  "exit": 0,
+  "exact_pass": true,
+  "environment": {
+    "XIAO_TARGET_TRIPLE": "x86_64-unknown-linux-gnu",
+    "XIAO_B3_LOG_TEST_ROOT": "/home/runner/work/_temp/b3-5d-log/log_tutorial_matches_vm_golden",
+    "CC_PRINT_OPTIONS": "1",
+    "CC_PRINT_OPTIONS_FILE": "/home/runner/work/_temp/b3-5d-log/log_tutorial_matches_vm_golden/clang.log"
+  },
+  "stdout": {
+    "path": "/home/runner/work/_temp/b3-5d-log/log_tutorial_matches_vm_golden/stdout.log",
+    "bytes": 462,
+    "sha256": "d0420e6b886a0f5afab008286b87ad597e1e316c59aca42543482f3e5f876b3b"
+  },
+  "stderr": {
+    "path": "/home/runner/work/_temp/b3-5d-log/log_tutorial_matches_vm_golden/stderr.log",
+    "bytes": 3750,
+    "sha256": "44e52328cda258b840a458d848e598fe34f9176d36fe13b150e4479d536d4032"
+  }
+}

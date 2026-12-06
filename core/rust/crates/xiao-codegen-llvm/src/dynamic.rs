@@ -21,6 +21,9 @@ use crate::text::{escape_llvm, stable_hash};
 #[path = "dynamic_architecture_tests.rs"]
 /// 锁定动态降低器门面、静态边界和职责子模块的依赖方向。
 mod architecture_tests;
+#[path = "dynamic/cmath.rs"]
+/// cmath 的拥有实参、C ABI 调用及状态传播。
+mod cmath;
 #[path = "dynamic/container.rs"]
 /// 数组、字典、集合、表构造与表描述符发射。
 mod container;
@@ -33,6 +36,9 @@ mod entry;
 #[path = "dynamic/expression.rs"]
 /// 动态表达式、字面量和表字段访问发射。
 mod expression;
+#[path = "dynamic/imports.rs"]
+/// 从入口沿模块导入边计算可达集合。
+mod imports;
 #[path = "dynamic/methods.rs"]
 /// 表方法注册、字段辅助函数与指针回调适配。
 mod methods;
@@ -52,6 +58,15 @@ mod slot;
 /// 动态路径文本解析、转义和 Cast 安全辅助。
 mod text;
 pub(crate) use self::predicate::program_uses_runtime;
+
+/// 识别需要借读值槽调用并继承原生运行控制的 ABI 声明。
+fn is_value_slot_declaration(declaration: &str) -> bool {
+    declaration
+        .strip_prefix("declare i32 @")
+        .and_then(|declaration| declaration.split_once('('))
+        .and_then(|(symbol, _)| crate::artifact::value_slot_component(symbol))
+        .is_some()
+}
 
 /// 动态值的固定 `{ i32, i64 }` LLVM 结构名；它对应 C ABI 的 tag 和 union payload 两个字段。
 const VALUE_TYPE: &str = "%xiao.value";
@@ -151,6 +166,8 @@ struct DynamicGenerator<'a> {
     function_definitions: BTreeMap<String, &'a IrStatement>,
     /// 按标准库模块和导出名称保存函数定义，避免不同模块的同名导出互相覆盖。
     module_function_definitions: BTreeMap<(String, String), &'a IrStatement>,
+    /// 支持限定调用的静态模块，以词法导入名称指向规范身份。
+    static_module_bindings: BTreeMap<(String, Option<String>), String>,
     /// 表名与规范成员名共同定位方法，隔离不同表的同名函数。
     method_definitions: BTreeMap<(String, String), &'a IrStatement>,
     /// 当前回调上下文；字段初始化使用合成帧，其余方法消费原函数释放计划。
@@ -212,6 +229,7 @@ impl<'a> DynamicGenerator<'a> {
             finally_stack_saves: Vec::new(),
             function_definitions: BTreeMap::new(),
             module_function_definitions: BTreeMap::new(),
+            static_module_bindings: BTreeMap::new(),
             method_definitions: BTreeMap::new(),
             callback: None,
             function_texts: Vec::new(),
@@ -260,21 +278,26 @@ impl<'a> DynamicGenerator<'a> {
             })
             .collect();
         // 官方 Xiao 模块仍由前端的固定命名空间提供。LLVM 产物是静态链接形态，
-        // 因此把其纯 Xiao 顶层函数加入同一符号表，使 `from stdlib.x import f`
-        // 能降低为直接函数调用；模块导入语句仍负责模块初始化与导出语义。
-        for module in self
-            .program
-            .modules
-            .iter()
-            .filter(|module| module.name.starts_with("stdlib.") && module.kind == "file")
-        {
+        // 因此把实际导入图中的纯 Xiao 顶层函数加入同一符号表，使
+        // `from stdlib.x import f` 能降低为直接函数调用；未导入的模块不能提前
+        // 进入函数表，否则 planned 模块的未接线原语会污染无关库的原生降低。
+        let imported_standard_modules = imports::reachable_modules(self.program);
+        let capture_arguments = imported_standard_modules.contains("stdlib.args")
+            || imported_standard_modules.contains("stdlib.cli");
+        for module in self.program.modules.iter().filter(|module| {
+            module.name.starts_with("stdlib.")
+                && module.kind == "file"
+                && imported_standard_modules.contains(&module.name)
+        }) {
             for statement in &module.body {
                 let xiao_ir::IrStatementKind::Function { name, .. } = &statement.kind else {
                     continue;
                 };
-                self.function_definitions
-                    .entry(name.text.clone())
-                    .or_insert(statement);
+                if !matches!(module.name.as_str(), "stdlib.json" | "stdlib.toml") {
+                    self.function_definitions
+                        .entry(name.text.clone())
+                        .or_insert(statement);
+                }
                 self.module_function_definitions
                     .insert((module.name.clone(), name.text.clone()), statement);
             }
@@ -288,6 +311,7 @@ impl<'a> DynamicGenerator<'a> {
         let functions = self
             .function_definitions
             .values()
+            .chain(self.module_function_definitions.values())
             .copied()
             .filter(|statement| {
                 // 不用源码区间去重：不同模块可以合法拥有相同的局部 span，
@@ -299,6 +323,7 @@ impl<'a> DynamicGenerator<'a> {
             self.emit_function_definition(statement)?;
         }
         self.emit_table_callbacks()?;
+        self.emit_main_adapter(capture_arguments);
         let mut text = String::new();
         text.push_str("; Xiao N0-B LLVM dynamic module\n");
         text.push_str(&format!("; target = {}\n", self.options.target.triple));
@@ -530,7 +555,16 @@ impl<'a> DynamicGenerator<'a> {
             .find(|scope| scope.kind == "function" && scope.span == statement.span)
             .map(|scope| scope.id);
         generator.function_definitions = self.function_definitions.clone();
+        // 模块函数的未限定内部调用属于自身模块，不能继承入口最后导入的同名绑定。
+        for ((module, name), function) in &self.module_function_definitions {
+            if module == &frame_module {
+                generator
+                    .function_definitions
+                    .insert(name.clone(), function);
+            }
+        }
         generator.module_function_definitions = self.module_function_definitions.clone();
+        generator.static_module_bindings = self.static_module_bindings.clone();
         generator.method_definitions = self.method_definitions.clone();
         generator.table_initializers = self.table_initializers.clone();
         generator.concurrency_trampolines = self.concurrency_trampolines.clone();
@@ -605,7 +639,13 @@ impl<'a> DynamicGenerator<'a> {
                 "  {value} = load {VALUE_TYPE}, ptr %slot{}",
                 slot.index
             ));
-            generator.emit_registered_checks_at(parameter.name.span, &value);
+            if frame_module == "stdlib.cli" && matches!(parameter.ty, xiao_ir::IrType::Array { .. })
+            {
+                // 文件模块的参数 span 独立于入口，入口的检查表只属于入口源码。
+                generator.emit_dynamic_check("array_type", &value, parameter.name.span);
+            } else {
+                generator.emit_registered_checks_at(parameter.name.span, &value);
+            }
         }
         generator.emit_statements(body)?;
         if !generator.terminated {
@@ -707,18 +747,25 @@ impl<'a> DynamicGenerator<'a> {
         generator.emit("}".to_owned());
         generator.emit(String::new());
         generator.finalize_frame_storage();
+        self.declarations.extend(
+            generator
+                .declarations
+                .iter()
+                .filter(|declaration| {
+                    declaration.starts_with("declare i32 @xiao_runtime_cmath_")
+                        || declaration.starts_with("declare i32 @xiao_runtime_time_")
+                        || declaration.starts_with("declare i32 @xiao_runtime_args_")
+                        || declaration.starts_with("declare i32 @xiao_runtime_fs_")
+                        || declaration.starts_with("declare i32 @xiao_runtime_env_")
+                        || declaration.starts_with("declare i32 @xiao_runtime_log_write(")
+                        || is_value_slot_declaration(declaration)
+                })
+                .cloned(),
+        );
         self.next_global = generator.next_global;
         self.globals.extend(generator.globals);
         self.function_texts.push(generator.lines.join("\n"));
         Ok(())
-    }
-
-    /// 为顶层函数生成稳定的 LLVM 符号名。
-    fn function_symbol(&self, name: &str) -> String {
-        let Some(statement) = self.function_definitions.get(name).copied() else {
-            return format!("xiao.fn.0.{}", stable_hash(name.as_bytes()));
-        };
-        self.function_symbol_for_statement(statement)
     }
 
     /// 为一份具体函数定义生成稳定且不冲突的 LLVM 符号名。

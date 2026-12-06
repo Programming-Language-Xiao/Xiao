@@ -1,0 +1,25 @@
+   Compiling xiao-driver v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-driver)
+    Finished `test` profile [optimized] target(s) in 17.53s
+     Running tests\20o_b3_carrier.rs (D:\project\Xiao\Xiao\target\b3-6d-73e7e84e\cargo\debug\deps\20o_b3_carrier-980b8c48b216d6ac.exe)
+
+thread 'carrier_concurrency_value_boundaries' (42116) panicked at crates\xiao-driver\tests\20o_b3_carrier\replays.rs:271:5:
+隔离子进程退出 Some(101)
+
+running 1 test
+test carrier_concurrency_value_boundaries ... FAILED
+
+failures:
+
+failures:
+    carrier_concurrency_value_boundaries
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.03s
+
+
+
+thread 'carrier_concurrency_value_boundaries' (31600) panicked at crates\xiao-driver\tests\20o_b3_carrier\concurrency.rs:188:9:
+std/first: Frontend(FrontendError { diagnostics: [Diagnostic { code: "X02-TYPE-001", message_id: "x02.type.undefined_name", params: {"name": Text("len")}, severity: Error, span: Some(SourceSpan { start: 1353, end: 1356 }), message: "未定义名称 len" }, Diagnostic { code: "X02-TYPE-001", message_id: "x02.type.undefined_name", params: {"name": Text("len")}, severity: Error, span: Some(SourceSpan { start: 1578, end: 1581 }), message: "未定义名称 len" }, Diagnostic { code: "X06-LIFETIME-005", message_id: "x06.lifetime.dynamic_check", params: {"reason": Text("值的具体类型需要运行时检查"), "value": Text("1")}, severity: Warning, span: Some(SourceSpan { start: 476, end: 481 }), message: "值 1 的生命周期需要运行时检查：值的具体类型需要运行时检查" }, Diagnostic { code: "X06-LIFETIME-005", message_id: "x06.lifetime.dynamic_check", params: {"reason": Text("值的具体类型需要运行时检查"), "value": Text("46")}, severity: Warning, span: Some(SourceSpan { start: 1104, end: 1121 }), message: "值 46 的生命周期需要运行时检查：值的具体类型需要运行时检查" }, Diagnostic { code: "X06-LIFETIME-005", message_id: "x06.lifetime.dynamic_check", params: {"reason": Text("生命周期分析信息不完整"), "value": Text("expression")}, severity: Warning, span: Some(SourceSpan { start: 1353, end: 1356 }), message: "值 expression 的生命周期需要运行时检查：生命周期分析信息不完整" }, Diagnostic { code: "X06-LIFETIME-007", message_id: "x06.lifetime.thread_boundary", params: {"boundary_kind": Text("thread_boundary"), "runtime_id": Integer(0), "source_span": Text("1477..1526"), "value": Integer(56)}, severity: Error, span: Some(SourceSpan { start: 1477, end: 1526 }), message: "值 56 已有边界事实：值 56，操作 submit" }, Diagnostic { code: "X06-LIFETIME-007", message_id: "x06.lifetime.thread_boundary", params: {"boundary_kind": Text("thread_boundary"), "runtime_id": Integer(0), "source_span": Text("1477..1526"), "value": Integer(51)}, severity: Error, span: Some(SourceSpan { start: 1477, end: 1526 }), message: "值 51 已有边界事实：值 51，操作 submit" }, Diagnostic { code: "X06-LIFETIME-007", message_id: "x06.lifetime.thread_boundary", params: {"boundary_kind": Text("thread_boundary"), "runtime_id": Integer(0), "source_span": Text("1477..1526"), "value": Integer(53)}, severity: Error, span: Some(SourceSpan { start: 1477, end: 1526 }), message: "值 53 已有边界事实：值 53，操作 submit" }, Diagnostic { code: "X06-LIFETIME-005", message_id: "x06.lifetime.dynamic_check", params: {"reason": Text("生命周期分析信息不完整"), "value": Text("expression")}, severity: Warning, span: Some(SourceSpan { start: 1578, end: 1581 }), message: "值 expression 的生命周期需要运行时检查：生命周期分析信息不完整" }, Diagnostic { code: "X06-LIFETIME-005", message_id: "x06.lifetime.dynamic_check", params: {"reason": Text("值的具体类型需要运行时检查"), "value": Text("82")}, severity: Warning, span: Some(SourceSpan { start: 1734, end: 1737 }), message: "值 82 的生命周期需要运行时检查：值的具体类型需要运行时检查" }] })
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+error: test failed, to rerun pass `-p xiao-driver --test 20o_b3_carrier`

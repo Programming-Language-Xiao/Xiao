@@ -1,0 +1,86 @@
+workspace-initial
+test b7_dual_imports_and_isolation ... FAILED
+called `Result::unwrap()` on an `Err` value: Os { code: 183, kind: AlreadyExists, message: "当文件已存在时，无法创建该文件。" }
+exit=101
+
+workspace-test
+argv=["cargo", "test", "--locked", "--manifest-path", "core/rust/Cargo.toml", "--workspace", "--no-fail-fast"]
+TEMP=D:\project\Xiao\Xiao\target\b7e-t-a770bd2 TMP=D:\project\Xiao\Xiao\target\b7e-t-a770bd2
+libtest_groups=212 passed=2010 failed=0 ignored=88
+exit=0
+
+workspace-retry
+argv=["cargo", "test", "--locked", "--manifest-path", "core/rust/Cargo.toml", "-p", "xiao-driver", "--test", "20o_b7_vm", "--", "b7_dual_imports_and_isolation", "--exact", "--nocapture"]
+TEMP=D:\project\Xiao\Xiao\target\b7e-x-a7be089 TMP=D:\project\Xiao\Xiao\target\b7e-x-a7be089
+Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.92s
+     Running tests\20o_b7_vm.rs (core\rust\target\debug\deps\20o_b7_vm-5c7d01023da4bc31.exe)
+
+running 1 test
+396 项导入及移除，另有混合拼写与五个普通包模块
+test b7_dual_imports_and_isolation ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 27.17s
+exit=0
+
+clippy
+argv=["cargo", "clippy", "--locked", "--manifest-path", "core/rust/Cargo.toml", "--workspace", "--all-targets", "--", "-D", "warnings"]
+Checking xiao-artifacts v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-artifacts)
+    Checking xiao-xar v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-xar)
+    Checking xiao-driver v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-driver)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 49.42s
+exit=0
+
+entropy-clippy
+argv=["cargo", "clippy", "--locked", "--offline", "--release", "--manifest-path", "core/rust/Cargo.toml", "-p", "xiao-runtime", "--lib", "--tests", "--features", "b7-evidence", "--", "-D", "warnings"]
+候选快照仅追加本批熵额度测试。复用的 B7-7A 回环探针以独立方式运行，原有显式循环计数器触发 Clippy 风格提示。
+Checking xiao-runtime v0.1.0 (D:\project\Xiao\Xiao\target\b7-7e-79bc3e31\replay\win-src\core\rust\crates\xiao-runtime)
+    Finished `release` profile [optimized] target(s) in 16.18s
+exit=0
+
+fmt
+argv=["cargo", "fmt", "--all", "--manifest-path", "core/rust/Cargo.toml", "--", "--check"]
+exit=0
+
+probe-fmt
+argv=["rustfmt", "--edition", "2024", "--check", "D:\\project\\Xiao\\Xiao\\docs\\DevDocs\\assets\\20o-b7\\entry-20261206-b7-7e-interop\\probes\\entropy-quota-test.rs"]
+exit=0
+
+coverage
+argv=["bun", "run", "check:coverage"]
+$ bun tools/doc-coverage/src/cli.ts
+总体：14124/15628（90.38%）
+公共 API：6520/6520（100.00%）
+状态：通过
+exit=0
+
+docs
+argv=["bun", "run", "check:docs"]
+$ bun tools/repo-check/src/cli.ts docs
+通过：未发现 A0 规则问题。
+exit=0
+
+layout
+argv=["bun", "run", "check:layout"]
+$ bun tools/repo-check/src/cli.ts layout
+通过：未发现 A0 规则问题。
+exit=0
+
+usedocs
+argv=["bun", "run", "check:usedocs"]
+$ bun tools/repo-check/src/cli.ts usedocs
+通过：未发现 A0 规则问题。
+exit=0
+
+git-diff
+argv=["cmd", "/c", "git", "diff", "--check"]
+Git 换行转换提示 0 条。
+exit=0
+
+receipt-diff
+argv=["cmd", "/c", "git", "diff", "--check", "--", "docs/DevDocs/assets/20o-b7/entry-20261206-b7-7e-interop"]
+从 HEAD 初始化的临时索引，新增回执用 intent-to-add 纳入检查
+Git 换行转换提示 14 条。
+exit=0

@@ -45,3 +45,12 @@ debug = "line-tables-only"
 
 [profile.dev.package."*"]
 debug = false
+
+[workspace.dependencies]
+bigdecimal = { version = "=0.4.11", default-features = false, features = ["std"] }
+libm = { version = "=0.2.16" }
+num-bigint = { version = "=0.4.8", default-features = false, features = ["std"] }
+num-integer = { version = "=0.1.47", default-features = false, features = ["std"] }
+regex-automata = { version = "=0.4.19", default-features = false, features = ["std", "syntax", "nfa-pikevm", "unicode"] }
+regex-syntax = { version = "=0.8.12", default-features = false, features = ["std", "unicode"] }
+toml_edit = { version = "=0.22.27", default-features = false, features = ["parse"] }

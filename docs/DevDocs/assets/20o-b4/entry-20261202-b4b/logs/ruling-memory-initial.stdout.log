@@ -1,0 +1,12 @@
+
+running 1 test
+case=empty input_bytes=0 host_peak_bytes=16 host_budget_bytes=65536 event_budget_bytes=48 runtime_peak_bytes=176
+case=comment input_bytes=1048576 host_peak_bytes=16 host_budget_bytes=33619968 event_budget_bytes=48 runtime_peak_bytes=176
+case=max_nodes input_bytes=131071 host_peak_bytes=11535949 host_budget_bytes=96539808 event_budget_bytes=3145824 runtime_peak_bytes=23659660
+case=max_input_array input_bytes=1048576 host_peak_bytes=92276301 host_budget_bytes=771822784 event_budget_bytes=25165920 runtime_peak_bytes=117442602
+case=inline_paths input_bytes=145239 host_peak_bytes=21078098 host_budget_bytes=181406368 event_budget_bytes=2752704 runtime_peak_bytes=23099228
+case=malformed input_bytes=1048576 host_peak_bytes=1048704 host_budget_bytes=7080050688 event_budget_bytes=100663344 runtime_peak_bytes=1049532
+test json_value::toml_parser::memory_tests::toml_temporary_memory_budget ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 342 filtered out; finished in 20.08s
+

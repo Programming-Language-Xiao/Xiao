@@ -1,0 +1,9 @@
+$ py -3 -B -X utf8 docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/probe/reference.py
+semantic_lines=108 editions=windows_default,windows_soft,linux_default,linux_soft
+independent_vectors=20_random+16_statistics; fraction_and_decimal_counterexamples=2
+decimal_build_environment_override=matched
+tutorial_golden=decimal stdout_lines=7
+tutorial_golden=fractions stdout_lines=5
+tutorial_golden=statistics stdout_lines=7
+tutorial_golden=random stdout_lines=5
+[exit 0]

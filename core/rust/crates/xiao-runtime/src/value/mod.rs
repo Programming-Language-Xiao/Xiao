@@ -4,8 +4,24 @@
 //! 模块提供并作为统一值的一种可拥有变体接入。本模块只定义值的表示和读取，
 //! 算术、比较、相等和显式转换统一放在子模块 `ops`，避免算子矩阵散落。
 
+/// A2/A3精确系数算术内核。
+pub(crate) mod arithmetic;
+/// 四参显式精度除法，VM 与 C ABI 共用同一实现。
+pub use arithmetic::lfloat_divide;
+/// C ABI 借用文本适配，复用同一接纳和数学路径。
+pub(crate) use arithmetic::lfloat_divide_text;
+/// A4显式转换、精确截断与IEEE最近偶数舍入内核。
+mod conversions;
+/// 语言层数值提升，VM和既有generic C ABI共用，不改变Rust Eq/Hash。
+mod language;
+/// 临时任意精度适配、共享接纳及确定文本输出。
+pub(crate) mod numeric;
+
 /// Runtime 唯一的算子表：算术、比较、相等和显式转换。
 mod ops;
+
+#[cfg(test)]
+mod string_index_tests;
 
 use std::any::Any;
 use std::cell::Cell;
@@ -19,14 +35,18 @@ use xiao_syntax::ScalarType;
 use crate::errors::{RuntimeError, RuntimeResult, XiaoError};
 use crate::memory::{
     ObjectLayout, ObjectPayload, RuntimeTypeTag, StrongHandle, WeakHandle, allocate_payload,
+    try_allocate_payload,
 };
+use crate::operation_control::{self, Control};
 use crate::resources::io_error as resource_io_error;
 
 /// Xiao `str` 的堆载荷。
 #[derive(Debug)]
 pub(crate) struct StringObject {
-    /// UTF-8 字符串内容。
-    pub value: String,
+    /// 与码点索引共同构造的不可变 UTF-8 内容，不提供独立修改入口。
+    value: String,
+    /// Unicode 字符的 UTF-8 起点；ASCII 不分配索引，直接以字节位置读取。
+    scalar_offsets: Option<Vec<usize>>,
 }
 
 impl ObjectPayload for StringObject {
@@ -42,7 +62,13 @@ impl ObjectPayload for StringObject {
 
     /// 计入字符串拥有的 UTF-8 字节缓冲区。
     fn owned_bytes(&self) -> usize {
-        self.value.capacity()
+        self.value
+            .capacity()
+            .saturating_add(self.scalar_offsets.as_ref().map_or(0, |offsets| {
+                offsets
+                    .capacity()
+                    .saturating_mul(std::mem::size_of::<usize>())
+            }))
     }
 
     /// 字符串没有用户 `drop` 钩子。
@@ -100,10 +126,97 @@ impl StringHandle {
     pub fn new(value: impl Into<String>) -> RuntimeResult<Self> {
         #[cfg(any(test, feature = "test-failpoints"))]
         crate::allocation_testing::check_string_allocation()?;
+        let value = value.into();
+        let scalar_offsets = if value.is_ascii() {
+            None
+        } else {
+            let mut offsets = Vec::new();
+            offsets
+                .try_reserve_exact(value.chars().count())
+                .map_err(|_| {
+                    RuntimeError::new(
+                        crate::RuntimeErrorKind::Resource,
+                        crate::ALLOCATION_CODE,
+                        "runtime.allocation",
+                        "无法分配字符串字符索引",
+                    )
+                })?;
+            offsets.extend(value.char_indices().map(|(index, _)| index));
+            Some(offsets)
+        };
         let inner = allocate_payload(Box::new(StringObject {
-            value: value.into(),
+            value,
+            scalar_offsets,
         }))?;
         Ok(Self { inner })
+    }
+
+    /// 以可恢复分配接收有界运算的输出，构造标量索引时持续检查运行控制。
+    pub(crate) fn try_new_controlled<C>(
+        value: String,
+        control: &mut Control<'_, C>,
+    ) -> operation_control::Result<Self, C> {
+        #[cfg(any(test, feature = "test-failpoints"))]
+        crate::allocation_testing::check_string_allocation()?;
+        let mut bytes = value.as_bytes();
+        let mut scalar_offsets = None;
+        while !bytes.is_empty() {
+            let (chunk, rest) = bytes.split_at(bytes.len().min(control.remaining_bytes()));
+            let ascii = chunk.is_ascii();
+            control.bytes(chunk.len())?;
+            if !ascii {
+                let mut offsets = Vec::new();
+                for (offset, scalar) in value.char_indices() {
+                    control.bytes(scalar.len_utf8())?;
+                    control.node()?;
+                    offsets.try_reserve(1).map_err(|_| {
+                        RuntimeError::new(
+                            crate::RuntimeErrorKind::Resource,
+                            crate::ALLOCATION_CODE,
+                            "runtime.allocation",
+                            "无法分配字符串字符索引",
+                        )
+                    })?;
+                    offsets.push(offset);
+                }
+                scalar_offsets = Some(offsets);
+                break;
+            }
+            bytes = rest;
+        }
+        let inner = try_allocate_payload(StringObject {
+            value,
+            scalar_offsets,
+        })?;
+        Ok(Self { inner })
+    }
+
+    /// 预留固定容量的 ASCII 字符串输出，供更新引擎前完成分配。
+    pub(crate) fn try_ascii_slot(capacity: usize) -> RuntimeResult<Self> {
+        let bytes = crate::crypto::reserve(capacity, "无法分配阶段字符串")?;
+        let value = String::from_utf8(bytes).expect("空 UTF-8 缓冲");
+        let inner = try_allocate_payload(StringObject {
+            value,
+            scalar_offsets: None,
+        })?;
+        Ok(Self { inner })
+    }
+
+    /// 将静态阶段写入预留缓冲。
+    pub(crate) fn write_ascii(&self, text: &str) -> RuntimeResult<()> {
+        self.inner
+            .with_payload_mut(RuntimeTypeTag::String, |slot: &mut StringObject| {
+                debug_assert!(text.is_ascii() && text.len() <= slot.value.capacity());
+                slot.value.clear();
+                slot.value.push_str(text);
+            })
+    }
+
+    /// 可恢复地为同一字符串对象取得独立拥有引用。
+    pub(crate) fn try_clone(&self) -> RuntimeResult<Self> {
+        Ok(Self {
+            inner: self.inner.try_clone()?,
+        })
     }
 
     /// 返回字符串内容的拥有副本。
@@ -114,12 +227,15 @@ impl StringHandle {
             })
     }
 
-    /// 返回 Unicode 标量数量。
+    /// 常量时间返回 Unicode 标量数量；索引在不可变字符串构造时建立。
     #[must_use]
     pub fn len(&self) -> usize {
         self.inner
             .with_payload(RuntimeTypeTag::String, |object: &StringObject| {
-                object.value.chars().count()
+                object
+                    .scalar_offsets
+                    .as_ref()
+                    .map_or(object.value.len(), Vec::len)
             })
             .unwrap_or(0)
     }
@@ -128,6 +244,22 @@ impl StringHandle {
     #[must_use]
     pub fn is_empty(&self) -> bool {
         self.len() == 0
+    }
+
+    /// 常量时间读取指定码点；越界返回 None，错误句柄沿用既有内存错误。
+    ///
+    /// 只借读最多四个 UTF-8 字节，不分配字符索引或复制整个字符串。
+    pub fn character_at(&self, index: usize) -> RuntimeResult<Option<char>> {
+        self.inner
+            .with_payload(RuntimeTypeTag::String, |object: &StringObject| {
+                if let Some(offsets) = &object.scalar_offsets {
+                    offsets
+                        .get(index)
+                        .and_then(|&offset| object.value[offset..].chars().next())
+                } else {
+                    object.value.as_bytes().get(index).copied().map(char::from)
+                }
+            })
     }
 
     /// 以只读闭包访问字符串，避免把对象头引用泄漏到 Runtime 外部。
@@ -487,6 +619,22 @@ pub enum RuntimeValue {
     Error(Box<XiaoError>),
     /// VM 使用的不透明并发句柄；句柄内容不参与普通值运算。
     Concurrency(crate::VmConcurrencyValue),
+    /// JSON/TOML 的线程局部不可变值。
+    JsonValue(crate::json_value::JsonValue),
+    /// 线程局部 decimal 强句柄。
+    Decimal(crate::numeric_values::decimal::DecimalValue),
+    /// 线程局部 fraction 强句柄。
+    Fraction(crate::numeric_values::fractions::FractionValue),
+    /// 线程局部 random_state 强句柄。
+    RandomState(crate::numeric_values::random::RandomState),
+    /// 线程局部 regex_program 强句柄。
+    RegexProgram(crate::regex::RegexProgram),
+    /// 当前请求的系统随机秘密。
+    Secret(crate::crypto_intrinsics::CryptoHandle),
+    /// 当前请求的 AEAD 密钥。
+    AeadKey(crate::crypto_intrinsics::CryptoHandle),
+    /// 当前请求的 TLS 会话。
+    TlsSession(crate::crypto_intrinsics::CryptoHandle),
     /// 空值。
     None,
 }
@@ -505,10 +653,16 @@ impl PartialEq for RuntimeValue {
             ) => left_name == right_name && left_id == right_id,
             (Self::Int(left), Self::Int(right)) => left == right,
             (Self::Sint(left), Self::Sint(right)) => left == right,
-            (Self::Lint(left), Self::Lint(right)) => left == right,
+            (Self::Lint(left), Self::Lint(right)) => {
+                xiao_types::numeric_text::identity_of_validated_numeric_text(left)
+                    == xiao_types::numeric_text::identity_of_validated_numeric_text(right)
+            }
             (Self::Float(left), Self::Float(right)) => left.to_bits() == right.to_bits(),
             (Self::Sfloat(left), Self::Sfloat(right)) => left.to_bits() == right.to_bits(),
-            (Self::Lfloat(left), Self::Lfloat(right)) => left == right,
+            (Self::Lfloat(left), Self::Lfloat(right)) => {
+                xiao_types::numeric_text::identity_of_validated_numeric_text(left)
+                    == xiao_types::numeric_text::identity_of_validated_numeric_text(right)
+            }
             (Self::Bool(left), Self::Bool(right)) => left == right,
             (Self::Str(left), Self::Str(right)) => left
                 .with_str(|left| right.with_str(|right| left == right))
@@ -526,6 +680,11 @@ impl PartialEq for RuntimeValue {
             }
             (Self::Error(left), Self::Error(right)) => left == right,
             (Self::Concurrency(left), Self::Concurrency(right)) => left == right,
+            (Self::JsonValue(left), Self::JsonValue(right)) => left.same_object(right),
+            (Self::Decimal(left), Self::Decimal(right)) => left.same_object(right),
+            (Self::Fraction(left), Self::Fraction(right)) => left.same_object(right),
+            (Self::RandomState(left), Self::RandomState(right)) => left.same_object(right),
+            (Self::RegexProgram(left), Self::RegexProgram(right)) => left.same_object(right),
             (Self::None, Self::None) => true,
             _ => false,
         }
@@ -542,6 +701,9 @@ impl std::hash::Hash for RuntimeValue {
     /// 判别式——不相等的值允许哈希相同，符合 `Hash`/`Eq` 契约。它们本来就被
     /// 判为不可哈希，不会成为集合元素或字典键。
     fn hash<H: std::hash::Hasher>(&self, state: &mut H) {
+        if self.is_crypto_handle() {
+            return;
+        }
         std::mem::discriminant(self).hash(state);
         match self {
             Self::Module(name) => name.hash(state),
@@ -551,10 +713,14 @@ impl std::hash::Hash for RuntimeValue {
             }
             Self::Int(value) => value.hash(state),
             Self::Sint(value) => value.hash(state),
-            Self::Lint(value) => value.hash(state),
+            Self::Lint(value) => {
+                xiao_types::numeric_text::identity_of_validated_numeric_text(value).hash(state)
+            }
             Self::Float(value) => value.to_bits().hash(state),
             Self::Sfloat(value) => value.to_bits().hash(state),
-            Self::Lfloat(value) => value.hash(state),
+            Self::Lfloat(value) => {
+                xiao_types::numeric_text::identity_of_validated_numeric_text(value).hash(state)
+            }
             Self::Bool(value) => value.hash(state),
             Self::Str(handle) => {
                 let _ = handle.with_str(|text| text.hash(state));
@@ -568,6 +734,14 @@ impl std::hash::Hash for RuntimeValue {
             | Self::Set(_)
             | Self::ExternalResource(_)
             | Self::Error(_)
+            | Self::JsonValue(_)
+            | Self::Decimal(_)
+            | Self::Fraction(_)
+            | Self::RandomState(_)
+            | Self::RegexProgram(_)
+            | Self::Secret(_)
+            | Self::AeadKey(_)
+            | Self::TlsSession(_)
             | Self::Concurrency(_)
             | Self::None => {}
         }
@@ -575,6 +749,42 @@ impl std::hash::Hash for RuntimeValue {
 }
 
 impl RuntimeValue {
+    /// 判断值是否仅支持显式的同线程库操作。
+    pub(crate) const fn is_thread_local_data(&self) -> bool {
+        matches!(
+            self,
+            Self::JsonValue(_)
+                | Self::Decimal(_)
+                | Self::Fraction(_)
+                | Self::RandomState(_)
+                | Self::RegexProgram(_)
+                | Self::Secret(_)
+                | Self::AeadKey(_)
+                | Self::TlsSession(_)
+        )
+    }
+
+    /// 判断是否为受请求所有权约束的密码句柄。
+    #[must_use]
+    pub const fn is_crypto_handle(&self) -> bool {
+        matches!(
+            self,
+            Self::Secret(_) | Self::AeadKey(_) | Self::TlsSession(_)
+        )
+    }
+
+    /// 从受信任的整数文本入口接纳并创建lint；不改变str到lint的码点转换。
+    pub fn new_lint(text: &str) -> RuntimeResult<Self> {
+        numeric::integer_text(text).map(Self::Lint)
+    }
+
+    /// 从既有数值载荷接纳并创建lfloat，保留非零显示精度。
+    ///
+    /// 本Rust门面供常量/ABI/XCON恢复使用，不新增Xiao全局函数或转换组合。
+    pub fn new_lfloat(text: &str) -> RuntimeResult<Self> {
+        numeric::decimal_text(text).map(Self::Lfloat)
+    }
+
     /// 返回 intrinsic 输出使用的稳定文本表示。
     pub fn display_text(&self) -> RuntimeResult<String> {
         Ok(match self {
@@ -593,6 +803,16 @@ impl RuntimeValue {
             }
             Self::Error(_) => "error".to_owned(),
             Self::Concurrency(handle) => handle.type_name().to_owned(),
+            Self::JsonValue(_)
+            | Self::Decimal(_)
+            | Self::Fraction(_)
+            | Self::RandomState(_)
+            | Self::RegexProgram(_)
+            | Self::Secret(_)
+            | Self::AeadKey(_)
+            | Self::TlsSession(_) => {
+                return Err(RuntimeError::type_mismatch("可显示值", self.type_name()));
+            }
             Self::Table(_)
             | Self::TableDropView(_)
             | Self::Array(_)
@@ -627,6 +847,14 @@ impl RuntimeValue {
             | Self::ExternalResource(_)
             | Self::Error(_)
             | Self::Concurrency(_)
+            | Self::JsonValue(_)
+            | Self::Decimal(_)
+            | Self::Fraction(_)
+            | Self::RandomState(_)
+            | Self::RegexProgram(_)
+            | Self::Secret(_)
+            | Self::AeadKey(_)
+            | Self::TlsSession(_)
             | Self::None => return None,
         })
     }
@@ -638,6 +866,14 @@ impl RuntimeValue {
     #[must_use]
     pub fn type_name(&self) -> String {
         match self {
+            Self::JsonValue(_) => "json_value".to_owned(),
+            Self::Decimal(_) => "decimal".to_owned(),
+            Self::Fraction(_) => "fraction".to_owned(),
+            Self::RandomState(_) => "random_state".to_owned(),
+            Self::RegexProgram(_) => "regex_program".to_owned(),
+            Self::Secret(_) => "Secret".to_owned(),
+            Self::AeadKey(_) => "AeadKey".to_owned(),
+            Self::TlsSession(_) => "TlsSession".to_owned(),
             Self::Module(_) => "module".to_owned(),
             Self::ModuleFunction(_, _) => "function".to_owned(),
             Self::Concurrency(handle) => handle.type_name().to_owned(),

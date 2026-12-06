@@ -1,0 +1,38 @@
+{
+  "argv": [
+    "cargo",
+    "test",
+    "--locked",
+    "--release",
+    "--target",
+    "x86_64-pc-windows-msvc",
+    "-p",
+    "xiao-driver",
+    "--test",
+    "20o_b3_log_native",
+    "log_native_enforces_each_bit_and_releases_inputs",
+    "--",
+    "--exact",
+    "--nocapture",
+    "--ignored"
+  ],
+  "cwd": "D:\\project\\Xiao\\Xiao\\core\\rust",
+  "exit": 0,
+  "exact_pass": true,
+  "environment": {
+    "XIAO_TARGET_TRIPLE": "x86_64-pc-windows-msvc",
+    "XIAO_B3_LOG_TEST_ROOT": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5d\\windows\\attempt-2\\log_native_enforces_each_bit_and_releases_inputs",
+    "CC_PRINT_OPTIONS": "1",
+    "CC_PRINT_OPTIONS_FILE": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5d\\windows\\attempt-2\\log_native_enforces_each_bit_and_releases_inputs\\clang.log"
+  },
+  "stdout": {
+    "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5d\\windows\\attempt-2\\log_native_enforces_each_bit_and_releases_inputs\\stdout.log",
+    "bytes": 3232,
+    "sha256": "3cd1a59f12014fe83d0684e527d83c73bbd7f89fee2ffdecf6b03017e4838019"
+  },
+  "stderr": {
+    "path": "D:\\project\\Xiao\\.xiao-orchestrator\\evidence\\b3-5d\\windows\\attempt-2\\log_native_enforces_each_bit_and_releases_inputs\\stderr.log",
+    "bytes": 328,
+    "sha256": "7dbb4ad6cb9d5fe468958ea935c7e4c558d5a03fe752e882d6def1126c553a8f"
+  }
+}

@@ -1,0 +1,36 @@
+rustls v0.23.48
+├── rustls feature "log"
+│   └── rustls feature "logging"
+│       └── ureq v3.4.2
+│           ├── ureq feature "_ring"
+│           │   └── ureq feature "rustls"
+│           │       └── xiao-package v0.1.0 (D:\project\Xiao\Xiao\target\b7-sec\s-lf\core\rust\crates\xiao-package)
+│           │           └── xiao-package feature "default"
+│           │               └── xiao-driver v0.1.0 (D:\project\Xiao\Xiao\target\b7-sec\s-lf\core\rust\crates\xiao-driver)
+│           │                   └── xiao-driver feature "default" (command-line)
+│           ├── ureq feature "_rustls"
+│           │   └── ureq feature "rustls-no-provider"
+│           │       └── ureq feature "rustls" (*)
+│           ├── ureq feature "_tls"
+│           │   └── ureq feature "rustls-no-provider" (*)
+│           ├── ureq feature "rustls" (*)
+│           ├── ureq feature "rustls-no-provider" (*)
+│           └── ureq feature "rustls-webpki-roots"
+│               └── ureq feature "rustls" (*)
+├── rustls feature "logging" (*)
+├── rustls feature "ring"
+│   └── xiao-runtime v0.1.0 (D:\project\Xiao\Xiao\target\b7-sec\s-lf\core\rust\crates\xiao-runtime)
+│       └── xiao-runtime feature "default"
+│           ├── xiao-driver v0.1.0 (D:\project\Xiao\Xiao\target\b7-sec\s-lf\core\rust\crates\xiao-driver) (*)
+│           └── xiao-vm v0.1.0 (D:\project\Xiao\Xiao\target\b7-sec\s-lf\core\rust\crates\xiao-vm)
+│               └── xiao-vm feature "default"
+│                   ├── xiao-driver v0.1.0 (D:\project\Xiao\Xiao\target\b7-sec\s-lf\core\rust\crates\xiao-driver) (*)
+│                   └── xiao-xar v0.1.0 (D:\project\Xiao\Xiao\target\b7-sec\s-lf\core\rust\crates\xiao-xar)
+│                       └── xiao-xar feature "default"
+│                           └── xiao-driver v0.1.0 (D:\project\Xiao\Xiao\target\b7-sec\s-lf\core\rust\crates\xiao-driver) (*)
+│   └── ureq feature "_ring" (*)
+├── rustls feature "std"
+│   ├── ureq v3.4.2 (*)
+│   └── xiao-runtime v0.1.0 (D:\project\Xiao\Xiao\target\b7-sec\s-lf\core\rust\crates\xiao-runtime) (*)
+└── rustls feature "tls12"
+    └── ureq v3.4.2 (*)

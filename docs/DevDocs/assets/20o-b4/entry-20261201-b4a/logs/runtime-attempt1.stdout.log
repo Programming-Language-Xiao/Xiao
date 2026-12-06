@@ -1,0 +1,19 @@
+
+running 9 tests
+test json_value::tests::control_checkpoints_and_atomicity ... ok
+冻结矩阵 22 个身份（14 个 Runtime，2 个运行控制，6 个后续接线），7 项限额
+test json_value::tests::frozen_error_and_limit_matrix ... ok
+test json_value::tests::immutable_updates_and_alias_lifetimes ... ok
+分配失败并重试通过，解析 15 处、更新 5 处、写出 14 处
+test json_value::tests::allocation_failure_and_atomicity ... ok
+11 种逐字保留的数字和按键确定性输出通过
+test json_value::tests::json_exact_numbers_and_deterministic_output ... ok
+36 个 JSON 语法位置，重键、字节边界、CRLF 和 Unicode 转义通过
+test json_value::tests::json_syntax_unicode_and_positions ... ok
+test json_value::tests::error_precedence ... ok
+展开载荷 1048576、节点 65536、输出 4194304 边界与原根重试通过
+test json_value::tests::input_depth_node_and_token_limits ... ok
+test json_value::tests::expanded_update_and_output_limits ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 323 filtered out; finished in 0.12s
+
