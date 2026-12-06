@@ -1,0 +1,96 @@
+candidate=79bc3e31da43411d9a32b6c57b502d9714ed648a
+tree=7d28769fb110cf14610ea4f35879855495a76d8c
+snapshot=D:\project\Xiao\Xiao\target\b7-7e-79bc3e31\replay\win-src
+CARGO_TARGET_DIR=D:\project\Xiao\Xiao\target\b7-7e-79bc3e31\replay\win-build
+
+release_runtime
+argv=["cargo", "build", "--locked", "--offline", "--release", "--manifest-path", "core/rust/Cargo.toml", "-p", "xiao-runtime"]
+   Compiling serde_core v1.0.229
+   Compiling proc-macro2 v1.0.107
+   Compiling zmij v1.0.23
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.24
+   Compiling serde_json v1.0.151
+   Compiling serde v1.0.229
+   Compiling version_check v0.9.5
+   Compiling cfg-if v1.0.5
+   Compiling typenum v1.20.1
+   Compiling generic-array v0.14.7
+   Compiling autocfg v1.5.1
+   Compiling syn v3.0.5
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling find-msvc-tools v0.1.14
+   Compiling shlex v2.0.1
+   Compiling cc v1.5.1
+   Compiling serde_derive v1.0.229
+   Compiling digest v0.10.7
+   Compiling itoa v1.0.18
+   Compiling memchr v2.8.3
+   Compiling cpufeatures v0.2.17
+   Compiling ring v0.17.14
+   Compiling sha2 v0.10.9
+   Compiling num-traits v0.2.19
+   Compiling xiao-runtime-abi v0.1.0 (D:\project\Xiao\Xiao\target\b7-7e-79bc3e31\replay\win-src\core\rust\crates\xiao-runtime-abi)
+   Compiling xiao-intrinsics v0.1.0 (D:\project\Xiao\Xiao\target\b7-7e-79bc3e31\replay\win-src\core\rust\crates\xiao-intrinsics)
+   Compiling xiao-i18n v0.1.0 (D:\project\Xiao\Xiao\target\b7-7e-79bc3e31\replay\win-src\core\rust\crates\xiao-i18n)
+   Compiling zeroize v1.9.2
+   Compiling xiao-source v0.1.0 (D:\project\Xiao\Xiao\target\b7-7e-79bc3e31\replay\win-src\core\rust\crates\xiao-source)
+   Compiling xiao-diagnostics v0.1.0 (D:\project\Xiao\Xiao\target\b7-7e-79bc3e31\replay\win-src\core\rust\crates\xiao-diagnostics)
+   Compiling rustls-pki-types v1.15.1
+   Compiling getrandom v0.2.17
+   Compiling libm v0.2.16
+   Compiling untrusted v0.9.0
+   Compiling crc32fast v1.5.2
+   Compiling num-integer v0.1.47
+   Compiling xiao-syntax v0.1.0 (D:\project\Xiao\Xiao\target\b7-7e-79bc3e31\replay\win-src\core\rust\crates\xiao-syntax)
+   Compiling bigdecimal v0.4.11
+   Compiling simd-adler32 v0.3.10
+   Compiling libc v0.2.189
+   Compiling rustls v0.23.48
+   Compiling adler2 v2.0.1
+   Compiling equivalent v1.0.3
+   Compiling hashbrown v0.17.2
+   Compiling indexmap v2.14.2
+   Compiling miniz_oxide v0.9.1
+   Compiling xiao-types v0.1.0 (D:\project\Xiao\Xiao\target\b7-7e-79bc3e31\replay\win-src\core\rust\crates\xiao-types)
+   Compiling rustls-webpki v0.103.17
+   Compiling num-bigint v0.4.8
+   Compiling subtle v2.6.1
+   Compiling toml_datetime v0.6.11
+   Compiling once_cell v1.21.4
+   Compiling winnow v0.7.15
+   Compiling regex-syntax v0.8.12
+   Compiling regex-automata v0.4.19
+   Compiling toml_edit v0.22.27
+   Compiling flate2 v1.1.10
+   Compiling xiao-lifetime v0.1.0 (D:\project\Xiao\Xiao\target\b7-7e-79bc3e31\replay\win-src\core\rust\crates\xiao-lifetime)
+   Compiling webpki-roots v1.0.12
+   Compiling zlib-rs v0.6.9
+   Compiling xiao-runtime v0.1.0 (D:\project\Xiao\Xiao\target\b7-7e-79bc3e31\replay\win-src\core\rust\crates\xiao-runtime)
+    Finished `release` profile [optimized] target(s) in 2m 20s
+exit=0
+
+release_tests
+argv=["cargo", "test", "--locked", "--offline", "--release", "--manifest-path", "core/rust/Cargo.toml", "-p", "xiao-runtime", "--lib", "--features", "b7-evidence", "--no-run", "--message-format=json"]
+   Compiling xiao-runtime v0.1.0 (D:\project\Xiao\Xiao\target\b7-7e-79bc3e31\replay\win-src\core\rust\crates\xiao-runtime)
+    Finished `release` profile [optimized] target(s) in 1m 37s
+exit=0
+
+release_rustls_features
+argv=["cargo", "tree", "--locked", "--offline", "--manifest-path", "core/rust/Cargo.toml", "-p", "xiao-runtime", "-e", "normal,build,features", "-i", "rustls"]
+rustls v0.23.48
+├── rustls feature "ring"
+│   └── xiao-runtime v0.1.0 (D:\project\Xiao\Xiao\target\b7-7e-79bc3e31\replay\win-src\core\rust\crates\xiao-runtime)
+│       └── xiao-runtime feature "default" (command-line)
+└── rustls feature "std"
+    └── xiao-runtime v0.1.0 (D:\project\Xiao\Xiao\target\b7-7e-79bc3e31\replay\win-src\core\rust\crates\xiao-runtime) (*)
+exit=0
+
+public_probe
+argv=["rustc", "--edition=2024", "-C", "opt-level=2", "-L", "dependency=D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay\\win-build\\release/deps", "--extern", "xiao_runtime=D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay\\win-build\\release/libxiao_runtime.rlib", "--extern", "xiao_intrinsics=D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay\\win-build\\release\\deps\\libxiao_intrinsics-6cba299481431f5a.rlib", "D:\\project\\Xiao\\Xiao\\docs\\DevDocs\\assets\\20o-b7\\entry-20261204-b7-7a\\probes/tls-public.rs", "-o", "D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay\\tls-public.exe"]
+exit=0
+
+native_probe
+argv=["D:\\msys64\\ucrt64\\bin\\clang.exe", "--target=x86_64-pc-windows-msvc", "-std=c17", "-fms-runtime-lib=dll", "-O2", "-Wall", "-Wextra", "-Werror", "D:\\project\\Xiao\\Xiao\\docs\\DevDocs\\assets\\20o-b7\\entry-20261206-b7-7e-interop\\probes\\root-order.c", "D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay/win-build/release/xiao_runtime.lib", "-Wl,/NODEFAULTLIB:libcmt.lib,/WX,ntdll.lib,userenv.lib,ws2_32.lib,dbghelp.lib,bcrypt.lib,advapi32.lib", "-o", "D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay/root-order.exe"]
+exit=0

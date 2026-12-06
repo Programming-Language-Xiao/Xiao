@@ -1,0 +1,141 @@
+{
+  "endpoint": "[2a04:4e42:7b::787]:443",
+  "companion": {
+    "observed_unix_ns": "1796528392227621800",
+    "address": "[2a04:4e42:7b::787]:443",
+    "provider": "OpenSSL 3.0.15 3 Sep 2024",
+    "version": "TLSv1.3",
+    "alpn": "http/1.1",
+    "cipher": "TLS_AES_128_GCM_SHA256",
+    "served_chain": [
+      {
+        "sha256": "40be2aa7a5d985d9160112076df14fbfd42fffd1eca7c9920b6c2be06550dacd",
+        "der_bytes": 1277,
+        "subject": {
+          "commonName": "www.mozilla.org"
+        },
+        "issuer": {
+          "countryName": "US",
+          "organizationName": "Let's Encrypt",
+          "commonName": "YR1"
+        },
+        "not_before": "Oct 21 01:53:21 2026 GMT",
+        "not_after": "Jan 19 01:53:20 2027 GMT"
+      },
+      {
+        "sha256": "13949634d99cd6fd6aa80bc034fefacceb1969feef986586713ecdbb05758d3f",
+        "der_bytes": 1247,
+        "subject": {
+          "countryName": "US",
+          "organizationName": "Let's Encrypt",
+          "commonName": "YR1"
+        },
+        "issuer": {
+          "countryName": "US",
+          "organizationName": "ISRG",
+          "commonName": "Root YR"
+        },
+        "not_before": "Sep  3 00:00:00 2025 GMT",
+        "not_after": "Sep  2 23:59:59 2028 GMT"
+      },
+      {
+        "sha256": "072639d0b140d5bffae16ad9c3f6cc6086040621f51ee61a6d46a8915c07cf76",
+        "der_bytes": 1528,
+        "subject": {
+          "countryName": "US",
+          "organizationName": "ISRG",
+          "commonName": "Root YR"
+        },
+        "issuer": {
+          "countryName": "US",
+          "organizationName": "Internet Security Research Group",
+          "commonName": "ISRG Root X1"
+        },
+        "not_before": "May 13 00:00:00 2026 GMT",
+        "not_after": "Sep  2 23:59:59 2032 GMT"
+      }
+    ],
+    "verified_chain": [
+      {
+        "sha256": "40be2aa7a5d985d9160112076df14fbfd42fffd1eca7c9920b6c2be06550dacd",
+        "der_bytes": 1277,
+        "subject": {
+          "commonName": "www.mozilla.org"
+        },
+        "issuer": {
+          "countryName": "US",
+          "organizationName": "Let's Encrypt",
+          "commonName": "YR1"
+        },
+        "not_before": "Oct 21 01:53:21 2026 GMT",
+        "not_after": "Jan 19 01:53:20 2027 GMT"
+      },
+      {
+        "sha256": "13949634d99cd6fd6aa80bc034fefacceb1969feef986586713ecdbb05758d3f",
+        "der_bytes": 1247,
+        "subject": {
+          "countryName": "US",
+          "organizationName": "Let's Encrypt",
+          "commonName": "YR1"
+        },
+        "issuer": {
+          "countryName": "US",
+          "organizationName": "ISRG",
+          "commonName": "Root YR"
+        },
+        "not_before": "Sep  3 00:00:00 2025 GMT",
+        "not_after": "Sep  2 23:59:59 2028 GMT"
+      },
+      {
+        "sha256": "072639d0b140d5bffae16ad9c3f6cc6086040621f51ee61a6d46a8915c07cf76",
+        "der_bytes": 1528,
+        "subject": {
+          "countryName": "US",
+          "organizationName": "ISRG",
+          "commonName": "Root YR"
+        },
+        "issuer": {
+          "countryName": "US",
+          "organizationName": "Internet Security Research Group",
+          "commonName": "ISRG Root X1"
+        },
+        "not_before": "May 13 00:00:00 2026 GMT",
+        "not_after": "Sep  2 23:59:59 2032 GMT"
+      },
+      {
+        "sha256": "96bcec06264976f37460779acf28c5a7cfe8a3c0aae11a8ffcee05c0bddf08c6",
+        "der_bytes": 1391,
+        "subject": {
+          "countryName": "US",
+          "organizationName": "Internet Security Research Group",
+          "commonName": "ISRG Root X1"
+        },
+        "issuer": {
+          "countryName": "US",
+          "organizationName": "Internet Security Research Group",
+          "commonName": "ISRG Root X1"
+        },
+        "not_before": "Jun  4 11:04:38 2015 GMT",
+        "not_after": "Jun  4 11:04:38 2035 GMT"
+      }
+    ]
+  },
+  "candidate_test_session": [
+    {
+      "position": 0,
+      "der_bytes": 1277,
+      "sha256": "40be2aa7a5d985d9160112076df14fbfd42fffd1eca7c9920b6c2be06550dacd"
+    },
+    {
+      "position": 1,
+      "der_bytes": 1247,
+      "sha256": "13949634d99cd6fd6aa80bc034fefacceb1969feef986586713ecdbb05758d3f"
+    },
+    {
+      "position": 2,
+      "der_bytes": 1528,
+      "sha256": "072639d0b140d5bffae16ad9c3f6cc6086040621f51ee61a6d46a8915c07cf76"
+    }
+  ],
+  "candidate_chain_matches_companion": true
+}

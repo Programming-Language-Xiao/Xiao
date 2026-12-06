@@ -1,0 +1,36 @@
+候选发布静态库原生运行入口
+argv=["D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay/root-order.exe","--__xiao-run-control=00000000000000000000000000000000","csprng","clear","D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay\\root-cases/cancel-csprng-clear"]
+csprng case=clear cancelled=0 deadline_expired=0 abi_status=0 code=OK published=1 system_calls=1 gate_ns=45300 os_call_ns=329900
+csprng retry=new-request same-process size=32 destroyed=1
+exit=0
+argv=["D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay/root-order.exe","--__xiao-run-control=00000000000000000000000000000000","csprng","cancel","D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay\\root-cases/cancel-csprng-cancel"]
+csprng case=cancel cancelled=1 deadline_expired=0 abi_status=8 code=X09-DRIVER-001 published=0 system_calls=1 gate_ns=1067400 os_call_ns=376100
+csprng retry=new-request same-process size=32 destroyed=1
+exit=0
+argv=["D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay/root-order.exe","--__xiao-run-control=00000000000000000000000000000000","csprng","deadline","D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay\\root-cases/cancel-csprng-deadline"]
+csprng case=deadline cancelled=0 deadline_expired=1 abi_status=8 code=X09-DRIVER-002 published=0 system_calls=1 gate_ns=1011345300 os_call_ns=664800
+csprng retry=new-request same-process size=32 destroyed=1
+exit=0
+argv=["D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay/root-order.exe","--__xiao-run-control=00000000000000000000000000000000","csprng","cancel-then-deadline","D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay\\root-cases/cancel-csprng-cancel-then-deadline"]
+csprng case=cancel-then-deadline cancelled=1 deadline_expired=1 abi_status=8 code=X09-DRIVER-001 published=0 system_calls=1 gate_ns=1000157800 os_call_ns=505500
+csprng retry=new-request same-process size=32 destroyed=1
+exit=0
+argv=["D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay/root-order.exe","--__xiao-run-control=00000000000000000000000000000000","csprng","deadline-then-cancel","D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay\\root-cases/cancel-csprng-deadline-then-cancel"]
+csprng case=deadline-then-cancel cancelled=1 deadline_expired=1 abi_status=8 code=X09-DRIVER-001 published=0 system_calls=1 gate_ns=1014315800 os_call_ns=437700
+csprng retry=new-request same-process size=32 destroyed=1
+exit=0
+argv=["D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay/root-order.exe","--__xiao-run-control=00000000000000000000000000000000","tls","clear","D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay\\root-cases/cancel-tls-clear"]
+tls-feed case=clear cancelled=0 deadline_expired=0 session_expired=1 abi_status=6 code=TLS_TIMEOUT published=0 destroy_status=0
+exit=0
+argv=["D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay/root-order.exe","--__xiao-run-control=00000000000000000000000000000000","tls","cancel","D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay\\root-cases/cancel-tls-cancel"]
+tls-feed case=cancel cancelled=1 deadline_expired=0 session_expired=1 abi_status=8 code=X09-DRIVER-001 published=0 destroy_status=8
+exit=0
+argv=["D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay/root-order.exe","--__xiao-run-control=00000000000000000000000000000000","tls","deadline","D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay\\root-cases/cancel-tls-deadline"]
+tls-feed case=deadline cancelled=0 deadline_expired=1 session_expired=1 abi_status=8 code=X09-DRIVER-002 published=0 destroy_status=8
+exit=0
+argv=["D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay/root-order.exe","--__xiao-run-control=00000000000000000000000000000000","tls","cancel-then-deadline","D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay\\root-cases/cancel-tls-cancel-then-deadline"]
+tls-feed case=cancel-then-deadline cancelled=1 deadline_expired=1 session_expired=1 abi_status=8 code=X09-DRIVER-001 published=0 destroy_status=8
+exit=0
+argv=["D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay/root-order.exe","--__xiao-run-control=00000000000000000000000000000000","tls","deadline-then-cancel","D:\\project\\Xiao\\Xiao\\target\\b7-7e-79bc3e31\\replay\\root-cases/cancel-tls-deadline-then-cancel"]
+tls-feed case=deadline-then-cancel cancelled=1 deadline_expired=1 session_expired=1 abi_status=8 code=X09-DRIVER-001 published=0 destroy_status=8
+exit=0
