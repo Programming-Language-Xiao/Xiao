@@ -1,7 +1,7 @@
 ---
 id: library.hmac
 title: 用随机句柄签名与验证
-status: planned
+status: verified
 audience: learner
 module: stdlib.hmac
 stage: 20O-B7

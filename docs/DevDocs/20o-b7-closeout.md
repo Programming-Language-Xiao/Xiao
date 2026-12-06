@@ -1,6 +1,10 @@
 # 20O-B7. 收口裁定与 B8 交接
 
-2026-12-05，B7-7B 绑定 HEAD `e28381f239351651eaada77a7f11a5544c5de383`。三平台维护回归和 workspace gates 全绿，双锁终扫通过。B7 保持**待收口**，五项 registry 与 UseDocs 保持 `planned`，B8 仅作受限交接。 [执行回执](assets/20o-b7/entry-20261205-b7-7b/README.md) · [机器证据](assets/20o-b7/entry-20261205-b7-7b/evidence.json)
+2026-12-05，B7-7B 绑定 HEAD `e28381f239351651eaada77a7f11a5544c5de383`。三平台维护回归和 workspace gates 全绿，双锁终扫通过。B7-7B 当时保持**待收口**，五项 registry 与 UseDocs 为 `planned`；最终收口见上节。 [执行回执](assets/20o-b7/entry-20261205-b7-7b/README.md) · [机器证据](assets/20o-b7/entry-20261205-b7-7b/evidence.json)
+
+## 最终收口（2026-12-07）
+
+星崽作为具名发布责任人签收候选 `743aa4ea`：维护回归 `47664298612` attempt 1 六作业全绿，同候选 workspace gates `47674681489` 通过；FINAL-03 关闭。接受 RFC 8448 固定消息通过、完整密钥调度回放 `unavailable`，以及 SEC-001 对最终客户端与整核默认入口的接受范围（责任人星崽+中枢，截止 2026-12-31 与下一依赖刷新批取早）。`hash`、`hmac`、`csprng`、`aead`、`tls` 与五份 UseDocs 由 `planned` 升为 `verified`，范围与排除项按本页下方各模块表。 [签收](assets/20o-b7/entry-20261206-b7-final/signoff.json) · [最终复审](assets/20o-b7/entry-20261206-b7-final/review.json)
 
 ## CI 与依赖终审
 

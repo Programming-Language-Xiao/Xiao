@@ -1,7 +1,7 @@
 ---
 id: library.tls
 title: 初始化客户端并移交待发握手数据
-status: planned
+status: verified
 audience: learner
 module: stdlib.tls
 stage: 20O-B7

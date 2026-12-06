@@ -1,7 +1,7 @@
 ---
 id: library.hash
 title: 对整块二进制计算摘要
-status: planned
+status: verified
 audience: learner
 module: stdlib.hash
 stage: 20O-B7

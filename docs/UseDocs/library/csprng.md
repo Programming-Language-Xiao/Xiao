@@ -1,7 +1,7 @@
 ---
 id: library.csprng
 title: 取系统随机字节并检查长度
-status: planned
+status: verified
 audience: learner
 module: stdlib.csprng
 stage: 20O-B7

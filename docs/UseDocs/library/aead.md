@@ -1,7 +1,7 @@
 ---
 id: library.aead
 title: 用独立密钥演示两种 nonce 模式
-status: planned
+status: verified
 audience: learner
 module: stdlib.aead
 stage: 20O-B7

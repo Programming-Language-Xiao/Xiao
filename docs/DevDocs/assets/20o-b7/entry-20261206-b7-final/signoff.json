@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "stage": "B7",
+  "candidate": "743aa4ea",
+  "signed_on": "2026-12-07",
+  "release_owner": "星崽（产品负责人）",
+  "signer_role": "发布责任人",
+  "basis": {
+    "maintenance_regression": "47664298612 attempt 1，六作业全绿",
+    "workspace_gates": "47674681489 attempt 1，成功",
+    "final_review": "entry-20261206-b7-final/review.json"
+  },
+  "accepted": {
+    "rfc8448": "固定 ClientHello/ServerHello/674 字节密文摘要已通过；完整密钥调度回放 unavailable，因公开 API 不暴露会话密钥",
+    "sec001": "接受范围覆盖最终 B7 客户端及整核默认入口；责任人 星崽+中枢；截止 2026-12-31（北京时间）与下一依赖刷新批取较早；触发条件 ureq/日志策略变化、产品引入 logger、上游 rustls 安全公告"
+  },
+  "registry_upgrade": [
+    "stdlib.hash",
+    "stdlib.hmac",
+    "stdlib.csprng",
+    "stdlib.aead",
+    "stdlib.tls"
+  ],
+  "conditions": [
+    "广泛 TLS 互操作、微架构侧信道、宿主失陷、真实内核熵短缺阻塞属冻结排除或不可测项",
+    "SEC-001 复验前不得把残余风险写成已消除"
+  ]
+}
