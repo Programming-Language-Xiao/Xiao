@@ -12,7 +12,8 @@ REPO = Path(__file__).resolve().parents[2]
 
 def run(name, argv, output_dir, exact_test=None):
     log = output_dir / f"{name}.log"
-    result = subprocess.run(argv, cwd=REPO, text=True, capture_output=True)
+    env = {**os.environ, "CARGO_TERM_COLOR": "never"}
+    result = subprocess.run(argv, cwd=REPO, text=True, capture_output=True, env=env)
     log.write_text(result.stdout + result.stderr, encoding="utf-8")
     entry = {"name": name, "argv": argv, "exit": result.returncode, "log": log.name}
     if exact_test is not None:
