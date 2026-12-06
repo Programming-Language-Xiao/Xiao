@@ -31,7 +31,7 @@ def main():
                    cargo + ["--lib", "--features", "b7-evidence", "tls::tests::evidence",
                             "--", "--test-threads=1"],
                    root)]
-    for name, test in (("run-control-tls", "tls::tests::deadlines_and_fail_closed"),
+    for name, test in (("run-control-tls", "tls::tests::frozen_contract"),
                        ("run-control-csprng", "csprng::tests::frozen_contract")):
         entries.append(run(name, cargo + ["--lib", test, "--", "--exact", "--nocapture"], root))
     if args.target.endswith("linux-gnu"):
