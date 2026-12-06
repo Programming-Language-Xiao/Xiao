@@ -40,6 +40,17 @@ mod vm_concurrency;
     all(target_os = "macos", target_arch = "aarch64"),
 ))]
 mod aead;
+/// B7 运行控制证据所用的线程局部观测和预算快照。
+#[cfg(all(
+    feature = "b7-evidence",
+    any(
+        all(target_os = "windows", target_arch = "x86_64", target_env = "msvc"),
+        all(target_os = "linux", target_arch = "x86_64", target_env = "gnu"),
+        all(target_os = "macos", target_arch = "aarch64"),
+    ),
+))]
+#[doc(hidden)]
+pub mod b7_evidence;
 /// gzip 与 zlib 的整块压缩和解压。
 pub mod compression;
 /// 数组、元组、字典表、字典列和集合的运行对象。

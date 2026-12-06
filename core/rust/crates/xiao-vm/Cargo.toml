@@ -10,6 +10,9 @@ description = "Xiao Rust bytecode virtual machine"
 [lints]
 workspace = true
 
+[features]
+b7-evidence = []
+
 [lib]
 path = "src/lib.rs"
 

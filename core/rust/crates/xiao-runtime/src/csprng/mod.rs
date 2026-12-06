@@ -27,6 +27,15 @@ static LIVE_SECRETS: AtomicUsize = AtomicUsize::new(0);
 /// 进程内已预约的取熵槽数。
 static ENTROPY_OPERATIONS: AtomicUsize = AtomicUsize::new(0);
 
+/// 读取证据运行中实际预约的秘密槽与取熵槽。
+#[cfg(feature = "b7-evidence")]
+pub(crate) fn slots_used() -> (usize, usize) {
+    (
+        LIVE_SECRETS.load(Ordering::Relaxed),
+        ENTROPY_OPERATIONS.load(Ordering::Relaxed),
+    )
+}
+
 /// 持有进程级秘密槽和保护预算。所拥有的缓冲在释放前擦除。
 pub(crate) struct SecretBytes {
     bytes: Vec<u8>,
@@ -175,10 +184,25 @@ pub(crate) fn fill_entropy<C>(
                 if let Some(test_entropy) = test_entropy.as_deref_mut() {
                     return test_entropy(remaining).ok_or_else(entropy_error);
                 }
+                #[cfg(feature = "b7-evidence")]
+                crate::b7_evidence::observe(crate::b7_evidence::Event::EntropyWaiting);
                 // ring 的成功表示整片写完，短读在锁定的系统源内补齐。
-                source.fill(remaining).map_err(|_| entropy_error())?;
+                let filled = source.fill(remaining);
+                #[cfg(feature = "b7-evidence")]
+                crate::b7_evidence::observe(crate::b7_evidence::Event::EntropyReturned {
+                    filled: filled.is_ok(),
+                });
+                filled.map_err(|_| entropy_error())?;
                 Ok::<_, RuntimeError>(remaining.len())
-            })??;
+            });
+            #[cfg(feature = "b7-evidence")]
+            crate::b7_evidence::observe(crate::b7_evidence::Event::EntropyPostCheck {
+                interrupted: matches!(
+                    &written,
+                    Err(crate::operation_control::Failure::Interrupted(_))
+                ),
+            });
+            let written = written??;
             if written == 0 || written > remaining.len() {
                 return Err(entropy_error().into());
             }

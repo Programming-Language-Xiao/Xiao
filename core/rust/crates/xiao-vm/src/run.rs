@@ -25,6 +25,16 @@ use crate::sink::{
     BoundedSink, DEFAULT_EVENT_CAPACITY, MAX_EVENT_CAPACITY, RecordingSink, VmEvent, VmEventSink,
 };
 
+/// B7 证据构建专用的线程局部根时钟。
+#[cfg(feature = "b7-evidence")]
+#[doc(hidden)]
+#[path = "b7_deadline_clock.rs"]
+pub mod b7_evidence;
+#[cfg(feature = "b7-evidence")]
+use b7_evidence::DeadlineClock;
+#[cfg(not(feature = "b7-evidence"))]
+use std::time::Instant as DeadlineClock;
+
 /// 默认的最大调用深度。
 pub const DEFAULT_MAX_CALL_DEPTH: usize = 1024;
 /// 生产入口允许的最大调用深度。
@@ -111,7 +121,7 @@ impl CancellationSource {
     /// 以宿主单调钟判断驱动器截止。
     pub(crate) fn deadline_reached(&self) -> bool {
         self.deadline
-            .is_some_and(|deadline| Instant::now() >= deadline)
+            .is_some_and(|deadline| DeadlineClock::now() >= deadline)
     }
 
     /// 供宿主等待限制每次轮询的时长。

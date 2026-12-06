@@ -53,6 +53,12 @@ const HANDSHAKE_OUTPUT_ROOM: usize = 4_096;
 /// 由会话槽守卫维护的进程级计数。
 static LIVE_SESSIONS: AtomicUsize = AtomicUsize::new(0);
 
+/// 读取证据运行中已预约的会话槽数。
+#[cfg(feature = "b7-evidence")]
+pub(crate) fn sessions_used() -> usize {
+    LIVE_SESSIONS.load(std::sync::atomic::Ordering::Relaxed)
+}
+
 /// 引擎内部结果，进入诊断前只携带固定失败类别。
 type EngineResult<T> = std::result::Result<T, Abort>;
 
@@ -495,7 +501,7 @@ fn client_inner<C>(
             .ok_or_else(|| Abort::Clock.runtime())?;
         let mut outbound = Usage::default();
         control
-            .host(|| {
+            .host(|| -> EngineResult<()> {
                 let mut engine = config::start(
                     name,
                     protocols,
@@ -505,7 +511,12 @@ fn client_inner<C>(
                 )?;
                 engine.set_buffer_limit(Some(QUEUE_BYTES));
                 live.engine = Some(engine);
-                live.collect_output(&mut outbound, true)
+                live.collect_output(&mut outbound, true)?;
+                #[cfg(feature = "b7-evidence")]
+                crate::b7_evidence::observe(crate::b7_evidence::Event::TlsHelloStaged {
+                    bytes: outbound.wire,
+                });
+                Ok(())
             })?
             .map_err(|reason| reason.runtime())?;
         let mut session = TlsSession {

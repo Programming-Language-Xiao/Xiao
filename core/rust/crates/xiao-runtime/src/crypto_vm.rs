@@ -412,6 +412,14 @@ impl CryptoRequest {
             .with_payload_mut(kind.tag(), |slot: &mut Material<T>| {
                 slot.value = Some(material);
             })?;
+        #[cfg(feature = "b7-evidence")]
+        match kind {
+            Kind::Secret => crate::b7_evidence::observe(crate::b7_evidence::Event::SecretPublished),
+            Kind::TlsSession => {
+                crate::b7_evidence::observe(crate::b7_evidence::Event::TlsSessionPublished);
+            }
+            Kind::AeadKey => {}
+        }
         Ok(handle)
     }
 

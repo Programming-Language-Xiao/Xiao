@@ -1,0 +1,137 @@
+{
+  "target": "x86_64-unknown-linux-gnu",
+  "rustc": [
+    "rustc 1.96.0 (ac68faa20 2026-05-25)",
+    "binary: rustc",
+    "commit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96",
+    "commit-date: 2026-05-25",
+    "host: x86_64-unknown-linux-gnu",
+    "release: 1.96.0",
+    "LLVM version: 22.1.2"
+  ],
+  "env": {},
+  "entries": [
+    {
+      "name": "tls-evidence",
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-p",
+        "xiao-runtime",
+        "--lib",
+        "--features",
+        "b7-evidence",
+        "tls::tests::evidence",
+        "--",
+        "--test-threads=1"
+      ],
+      "exit": 0,
+      "log": "tls-evidence.log"
+    },
+    {
+      "name": "run-control-tls",
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-p",
+        "xiao-runtime",
+        "--lib",
+        "tls::tests::frozen_contract",
+        "--",
+        "--exact",
+        "--nocapture"
+      ],
+      "exit": 0,
+      "log": "run-control-tls.log",
+      "exact_test_passed": true
+    },
+    {
+      "name": "run-control-csprng",
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-p",
+        "xiao-runtime",
+        "--lib",
+        "csprng::tests::frozen_contract",
+        "--",
+        "--exact",
+        "--nocapture"
+      ],
+      "exit": 0,
+      "log": "run-control-csprng.log",
+      "exact_test_passed": true
+    },
+    {
+      "name": "driver-root-control-matrix",
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-p",
+        "xiao-driver",
+        "--lib",
+        "--features",
+        "b7-evidence",
+        "run::b7_evidence::supported::driver_root_control_matrix",
+        "--",
+        "--exact",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "exit": 0,
+      "log": "driver-root-control-matrix.log",
+      "exact_test_passed": true
+    },
+    {
+      "name": "csprng-entropy-wait",
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-p",
+        "xiao-driver",
+        "--lib",
+        "--features",
+        "b7-evidence",
+        "run::b7_evidence::supported::csprng_root_cancel_during_entropy_wait",
+        "--",
+        "--exact",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "exit": 0,
+      "log": "csprng-entropy-wait.log",
+      "exact_test_passed": true
+    },
+    {
+      "name": "linux-fork",
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-p",
+        "xiao-runtime",
+        "--test",
+        "b7_linux_fork"
+      ],
+      "exit": 0,
+      "log": "linux-fork.log"
+    }
+  ]
+}

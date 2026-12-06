@@ -11,6 +11,7 @@ description = "Xiao compiler and runtime driver interfaces"
 workspace = true
 
 [features]
+b7-evidence = ["xiao-runtime/b7-evidence", "xiao-vm/b7-evidence"]
 time-native-test = ["xiao-runtime/test-failpoints"]
 args-cli-native-test = []
 fs-native-test = []

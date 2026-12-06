@@ -1,0 +1,938 @@
+{
+  "batch": "B7-7F",
+  "date": "2026-12-06",
+  "finding": "B7-FINAL-03",
+  "status": "pending_macos",
+  "base": {
+    "commit": "7b25320dd1ff1352f5dba3c52ed3f9d53c1c3686",
+    "tree": "a74247966b22a23885529f2d5b3290345816d564"
+  },
+  "tested_worktree": {
+    "files": {
+      "core/rust/crates/xiao-driver/Cargo.toml": {
+        "bytes_lf": 2288,
+        "sha256_lf": "0e793de4bf58fc9a440d25f48d9490b831c6269ec515c7d600f9238b25a3f151"
+      },
+      "core/rust/crates/xiao-driver/src/b7_run_control_tests.rs": {
+        "bytes_lf": 11921,
+        "sha256_lf": "cb6e798b32743af25d9ba8957797df953ecfed1e418447a383e97a690dff6703"
+      },
+      "core/rust/crates/xiao-driver/src/run.rs": {
+        "bytes_lf": 46919,
+        "sha256_lf": "229afe6f8be5be516944191610d8da535bce6183f669a9d25911df1700865fe5"
+      },
+      "core/rust/crates/xiao-runtime/src/b7_evidence.rs": {
+        "bytes_lf": 2710,
+        "sha256_lf": "110c11f15658eeb33336b4a7bf9928f8392545d884b3705399a2e318b8f8c2d9"
+      },
+      "core/rust/crates/xiao-runtime/src/crypto.rs": {
+        "bytes_lf": 6162,
+        "sha256_lf": "b384d91c0ae740b6c8ae316fbfad3edf9fb8efb5b94c4a99dc8b6dc5eeca882f"
+      },
+      "core/rust/crates/xiao-runtime/src/crypto_vm.rs": {
+        "bytes_lf": 26037,
+        "sha256_lf": "e3821c6018b44611f2803b004e5549ea0c8c132dd5c4569a70de5c8021d2583c"
+      },
+      "core/rust/crates/xiao-runtime/src/csprng/mod.rs": {
+        "bytes_lf": 8156,
+        "sha256_lf": "21cf854debcf03c796ac73cf08e0adacf65d5e4f92d6b62711bc6a9212c9f684"
+      },
+      "core/rust/crates/xiao-runtime/src/lib.rs": {
+        "bytes_lf": 11174,
+        "sha256_lf": "4e334ece5b1435248e6c91200dcfd4bf3c4e5cd2d89d2fd96b951e44a5188426"
+      },
+      "core/rust/crates/xiao-runtime/src/tls/mod.rs": {
+        "bytes_lf": 32462,
+        "sha256_lf": "ad3f0282dee0e0126d8eaa3ddfef6cf2155954a860284020cc99e771eb81cd33"
+      },
+      "core/rust/crates/xiao-vm/Cargo.toml": {
+        "bytes_lf": 930,
+        "sha256_lf": "069c0f2911b4e51f6c3bffc65597dfdb8fbada0079bc25d035a37ff1db4b23a1"
+      },
+      "core/rust/crates/xiao-vm/src/b7_deadline_clock.rs": {
+        "bytes_lf": 1089,
+        "sha256_lf": "6492ef2d4faad8917eaaba131a8b8abc42f87940ea20fe6fd50f7a4f3eab9b74"
+      },
+      "core/rust/crates/xiao-vm/src/run.rs": {
+        "bytes_lf": 31420,
+        "sha256_lf": "a42e578e31005998cd2bfcf399362da7576fda6e5c9ec03d8a7e7fce9420082b"
+      },
+      "tools/gates/b7-evidence.py": {
+        "bytes_lf": 3381,
+        "sha256_lf": "40d012e06af965d03775d70498638aabb46a52702a34d620bd05ffaf14bfa50a"
+      }
+    },
+    "preexisting_review_changes": {
+      "docs/DevDocs/assets/20o-b7/entry-20261206-b7-final/README.md": {
+        "bytes_lf": 18896,
+        "sha256_lf": "04ce265de6b35bb745ea06a0ac635b79561e8d4914ab12a5b4edcd13bfefec27"
+      },
+      "docs/DevDocs/assets/20o-b7/entry-20261206-b7-final/identity.json": {
+        "bytes_lf": 169880,
+        "sha256_lf": "0f6ee911fe868b7b9c31c6cd285d6e57cd786597385f51788d477c554d575183"
+      },
+      "docs/DevDocs/assets/20o-b7/entry-20261206-b7-final/review.json": {
+        "bytes_lf": 99572,
+        "sha256_lf": "29833a883f921237c90a06df03028e83a63780d4df3b24191883fa004507b095"
+      }
+    }
+  },
+  "driver_matrix": {
+    "entry": "FrontendVmDriver::run",
+    "operations": [
+      "csprng.read",
+      "tls.client"
+    ],
+    "codes": {
+      "deadline_only": "X09-DRIVER-002",
+      "cancel_then_deadline": "X09-DRIVER-001",
+      "deadline_then_cancel": "X09-DRIVER-001"
+    },
+    "vm_cancelled": true,
+    "vm_returned_value": false,
+    "user_events": 0,
+    "dropped_events": 0,
+    "published_handles": 0,
+    "released_usage": {
+      "secret_slots": 0,
+      "entropy_slots": 0,
+      "tls_sessions": 0,
+      "protected_bytes": 0
+    }
+  },
+  "entropy_wait": {
+    "feature": "b7-evidence",
+    "source": "ring::rand::SystemRandom",
+    "input_bytes": 32,
+    "held_usage": {
+      "secret_slots": 1,
+      "entropy_slots": 1,
+      "tls_sessions": 0,
+      "protected_bytes": 32
+    },
+    "order": [
+      "source_stage_enter",
+      "root_cancel",
+      "latch_release",
+      "system_source_return",
+      "post_source_checkpoint",
+      "driver_rejection"
+    ],
+    "secret_published": 0,
+    "released_usage": {
+      "secret_slots": 0,
+      "entropy_slots": 0,
+      "tls_sessions": 0,
+      "protected_bytes": 0
+    }
+  },
+  "platforms": {
+    "windows": {
+      "status": "passed",
+      "host": "Windows 11 10.0.26200 x86_64",
+      "target": "x86_64-pc-windows-msvc",
+      "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+      "gate_exit": 0,
+      "gate_report": "logs/windows/evidence.json",
+      "gate_argv": [
+        "python",
+        "-B",
+        "-X",
+        "utf8",
+        "tools/gates/b7-evidence.py",
+        "--target",
+        "x86_64-pc-windows-msvc",
+        "--output-dir",
+        "target/b7-7f-runcontrol/final-gate-windows"
+      ],
+      "entries": [
+        {
+          "name": "tls-evidence",
+          "argv": [
+            "cargo",
+            "test",
+            "--locked",
+            "--manifest-path",
+            "core/rust/Cargo.toml",
+            "-p",
+            "xiao-runtime",
+            "--lib",
+            "--features",
+            "b7-evidence",
+            "tls::tests::evidence",
+            "--",
+            "--test-threads=1"
+          ],
+          "exit": 0,
+          "log": "logs/windows/tls-evidence.log",
+          "groups": 1,
+          "passed": 5,
+          "failed": 0,
+          "ignored": 0,
+          "bytes_lf": 560,
+          "sha256_lf": "15dca7a45b4083113335d364fbd0b657848a55d42bbb82498f94c74e5abf491f"
+        },
+        {
+          "name": "run-control-tls",
+          "argv": [
+            "cargo",
+            "test",
+            "--locked",
+            "--manifest-path",
+            "core/rust/Cargo.toml",
+            "-p",
+            "xiao-runtime",
+            "--lib",
+            "tls::tests::frozen_contract",
+            "--",
+            "--exact",
+            "--nocapture"
+          ],
+          "exit": 0,
+          "log": "logs/windows/run-control-tls.log",
+          "exact_test_passed": true,
+          "groups": 1,
+          "passed": 1,
+          "failed": 0,
+          "ignored": 0,
+          "bytes_lf": 325,
+          "sha256_lf": "9c7d7e9b06316659c9a41be1c37ad7f494c3295623b7a48d3f05676d1a85741f"
+        },
+        {
+          "name": "run-control-csprng",
+          "argv": [
+            "cargo",
+            "test",
+            "--locked",
+            "--manifest-path",
+            "core/rust/Cargo.toml",
+            "-p",
+            "xiao-runtime",
+            "--lib",
+            "csprng::tests::frozen_contract",
+            "--",
+            "--exact",
+            "--nocapture"
+          ],
+          "exit": 0,
+          "log": "logs/windows/run-control-csprng.log",
+          "exact_test_passed": true,
+          "groups": 1,
+          "passed": 1,
+          "failed": 0,
+          "ignored": 0,
+          "bytes_lf": 328,
+          "sha256_lf": "24b59ef2f3f166f0fb7f063938705b05945afc7e6d1b6e22689a7a02d4b97fbe"
+        },
+        {
+          "name": "driver-root-control-matrix",
+          "argv": [
+            "cargo",
+            "test",
+            "--locked",
+            "--manifest-path",
+            "core/rust/Cargo.toml",
+            "-p",
+            "xiao-driver",
+            "--lib",
+            "--features",
+            "b7-evidence",
+            "run::b7_evidence::supported::driver_root_control_matrix",
+            "--",
+            "--exact",
+            "--nocapture",
+            "--test-threads=1"
+          ],
+          "exit": 0,
+          "log": "logs/windows/driver-root-control-matrix.log",
+          "exact_test_passed": true,
+          "groups": 1,
+          "passed": 1,
+          "failed": 0,
+          "ignored": 0,
+          "bytes_lf": 3403,
+          "sha256_lf": "2470f93d977a9ffd211eca8ea6a20745148edf84284f6e3e44ea702e7c84f6d9"
+        },
+        {
+          "name": "csprng-entropy-wait",
+          "argv": [
+            "cargo",
+            "test",
+            "--locked",
+            "--manifest-path",
+            "core/rust/Cargo.toml",
+            "-p",
+            "xiao-driver",
+            "--lib",
+            "--features",
+            "b7-evidence",
+            "run::b7_evidence::supported::csprng_root_cancel_during_entropy_wait",
+            "--",
+            "--exact",
+            "--nocapture",
+            "--test-threads=1"
+          ],
+          "exit": 0,
+          "log": "logs/windows/csprng-entropy-wait.log",
+          "exact_test_passed": true,
+          "groups": 1,
+          "passed": 1,
+          "failed": 0,
+          "ignored": 0,
+          "bytes_lf": 932,
+          "sha256_lf": "6e4e628928aed2d87ff1dde5f55e1bf154f283f33ee5ae52dd116ab10bd80e40"
+        }
+      ],
+      "matrix_cells": [
+        {
+          "operation": "csprng.read",
+          "arrival": "deadline_only",
+          "driver_code": "X09-DRIVER-002"
+        },
+        {
+          "operation": "csprng.read",
+          "arrival": "cancel_then_deadline",
+          "driver_code": "X09-DRIVER-001"
+        },
+        {
+          "operation": "csprng.read",
+          "arrival": "deadline_then_cancel",
+          "driver_code": "X09-DRIVER-001"
+        },
+        {
+          "operation": "tls.client",
+          "arrival": "deadline_only",
+          "driver_code": "X09-DRIVER-002"
+        },
+        {
+          "operation": "tls.client",
+          "arrival": "cancel_then_deadline",
+          "driver_code": "X09-DRIVER-001"
+        },
+        {
+          "operation": "tls.client",
+          "arrival": "deadline_then_cancel",
+          "driver_code": "X09-DRIVER-001"
+        }
+      ],
+      "uninterrupted_controls": 2,
+      "entropy_wait": {
+        "entropy_wait_enter_ns": 1049182500,
+        "root_cancel_ns": 1049315000,
+        "entropy_wait_release_ns": 1049472200,
+        "entropy_wait_ns": 289700,
+        "entropy_system_return_ns": 1049966900,
+        "entropy_post_checkpoint_ns": 1049992900,
+        "return_to_post_checkpoint_ns": 26000,
+        "system_fill_success": true,
+        "post_checkpoint_interrupted": true,
+        "driver_code": "X09-DRIVER-001"
+      }
+    },
+    "linux": {
+      "status": "passed",
+      "host": "Ubuntu 26.04 LTS on WSL2, Linux 6.6.114.1-microsoft-standard-WSL2 x86_64",
+      "target": "x86_64-unknown-linux-gnu",
+      "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+      "gate_exit": 0,
+      "gate_report": "logs/linux/evidence.json",
+      "gate_argv": [
+        "python3",
+        "-B",
+        "-X",
+        "utf8",
+        "tools/gates/b7-evidence.py",
+        "--target",
+        "x86_64-unknown-linux-gnu",
+        "--output-dir",
+        "target/b7-7f-runcontrol/final-gate-linux"
+      ],
+      "entries": [
+        {
+          "name": "tls-evidence",
+          "argv": [
+            "cargo",
+            "test",
+            "--locked",
+            "--manifest-path",
+            "core/rust/Cargo.toml",
+            "-p",
+            "xiao-runtime",
+            "--lib",
+            "--features",
+            "b7-evidence",
+            "tls::tests::evidence",
+            "--",
+            "--test-threads=1"
+          ],
+          "exit": 0,
+          "log": "logs/linux/tls-evidence.log",
+          "groups": 1,
+          "passed": 5,
+          "failed": 0,
+          "ignored": 0,
+          "bytes_lf": 578,
+          "sha256_lf": "b993e300231027d0514ed30542ca338a7983ca02115fffbc8c412f8d6eb2f8ea"
+        },
+        {
+          "name": "run-control-tls",
+          "argv": [
+            "cargo",
+            "test",
+            "--locked",
+            "--manifest-path",
+            "core/rust/Cargo.toml",
+            "-p",
+            "xiao-runtime",
+            "--lib",
+            "tls::tests::frozen_contract",
+            "--",
+            "--exact",
+            "--nocapture"
+          ],
+          "exit": 0,
+          "log": "logs/linux/run-control-tls.log",
+          "exact_test_passed": true,
+          "groups": 1,
+          "passed": 1,
+          "failed": 0,
+          "ignored": 0,
+          "bytes_lf": 343,
+          "sha256_lf": "d1ac3287a930ca1592a2f99dcd8a3df269a617b8b7b12408975a83d7b755c728"
+        },
+        {
+          "name": "run-control-csprng",
+          "argv": [
+            "cargo",
+            "test",
+            "--locked",
+            "--manifest-path",
+            "core/rust/Cargo.toml",
+            "-p",
+            "xiao-runtime",
+            "--lib",
+            "csprng::tests::frozen_contract",
+            "--",
+            "--exact",
+            "--nocapture"
+          ],
+          "exit": 0,
+          "log": "logs/linux/run-control-csprng.log",
+          "exact_test_passed": true,
+          "groups": 1,
+          "passed": 1,
+          "failed": 0,
+          "ignored": 0,
+          "bytes_lf": 346,
+          "sha256_lf": "669b157c3b7adb93d913dc3c4a5d08cd8ec18b0749295e5350cb55c7c7559853"
+        },
+        {
+          "name": "driver-root-control-matrix",
+          "argv": [
+            "cargo",
+            "test",
+            "--locked",
+            "--manifest-path",
+            "core/rust/Cargo.toml",
+            "-p",
+            "xiao-driver",
+            "--lib",
+            "--features",
+            "b7-evidence",
+            "run::b7_evidence::supported::driver_root_control_matrix",
+            "--",
+            "--exact",
+            "--nocapture",
+            "--test-threads=1"
+          ],
+          "exit": 0,
+          "log": "logs/linux/driver-root-control-matrix.log",
+          "exact_test_passed": true,
+          "groups": 1,
+          "passed": 1,
+          "failed": 0,
+          "ignored": 0,
+          "bytes_lf": 3434,
+          "sha256_lf": "26168d64068b93a3adfd8f27847096be8611c4c63dbeb9eb0540bc567f0bd483"
+        },
+        {
+          "name": "csprng-entropy-wait",
+          "argv": [
+            "cargo",
+            "test",
+            "--locked",
+            "--manifest-path",
+            "core/rust/Cargo.toml",
+            "-p",
+            "xiao-driver",
+            "--lib",
+            "--features",
+            "b7-evidence",
+            "run::b7_evidence::supported::csprng_root_cancel_during_entropy_wait",
+            "--",
+            "--exact",
+            "--nocapture",
+            "--test-threads=1"
+          ],
+          "exit": 0,
+          "log": "logs/linux/csprng-entropy-wait.log",
+          "exact_test_passed": true,
+          "groups": 1,
+          "passed": 1,
+          "failed": 0,
+          "ignored": 0,
+          "bytes_lf": 950,
+          "sha256_lf": "fdf51755ee8a223b8743bea64f943dcfb1d7c569a41cd6604da730df7b11e4ae"
+        },
+        {
+          "name": "linux-fork",
+          "argv": [
+            "cargo",
+            "test",
+            "--locked",
+            "--manifest-path",
+            "core/rust/Cargo.toml",
+            "-p",
+            "xiao-runtime",
+            "--test",
+            "b7_linux_fork"
+          ],
+          "exit": 0,
+          "log": "logs/linux/linux-fork.log",
+          "groups": 0,
+          "passed": 0,
+          "failed": 0,
+          "ignored": 0,
+          "bytes_lf": 327,
+          "sha256_lf": "dce721084d9565dd767e260eeb7e554ef53c9586f02b9a7e113f73710c4a3c7e"
+        }
+      ],
+      "matrix_cells": [
+        {
+          "operation": "csprng.read",
+          "arrival": "deadline_only",
+          "driver_code": "X09-DRIVER-002"
+        },
+        {
+          "operation": "csprng.read",
+          "arrival": "cancel_then_deadline",
+          "driver_code": "X09-DRIVER-001"
+        },
+        {
+          "operation": "csprng.read",
+          "arrival": "deadline_then_cancel",
+          "driver_code": "X09-DRIVER-001"
+        },
+        {
+          "operation": "tls.client",
+          "arrival": "deadline_only",
+          "driver_code": "X09-DRIVER-002"
+        },
+        {
+          "operation": "tls.client",
+          "arrival": "cancel_then_deadline",
+          "driver_code": "X09-DRIVER-001"
+        },
+        {
+          "operation": "tls.client",
+          "arrival": "deadline_then_cancel",
+          "driver_code": "X09-DRIVER-001"
+        }
+      ],
+      "uninterrupted_controls": 2,
+      "entropy_wait": {
+        "entropy_wait_enter_ns": 1599049655,
+        "root_cancel_ns": 1599238593,
+        "entropy_wait_release_ns": 1599430395,
+        "entropy_wait_ns": 380740,
+        "entropy_system_return_ns": 1599572785,
+        "entropy_post_checkpoint_ns": 1599637547,
+        "return_to_post_checkpoint_ns": 64762,
+        "system_fill_success": true,
+        "post_checkpoint_interrupted": true,
+        "driver_code": "X09-DRIVER-001"
+      }
+    },
+    "macos": {
+      "status": "not_run",
+      "target": "aarch64-apple-darwin",
+      "ci_runner": "macos-15",
+      "gate_exit": null,
+      "reason": "当前会话无 Apple Silicon 宿主，现有作业通过 actions/checkout 检出远端引用，无法取得本批未提交工作树。",
+      "historical_only": {
+        "run": 47627727331,
+        "attempt": 1,
+        "scope": "基线候选的 TLS、CSPRNG 冻结用例和共享日志 ABI 运行控制。",
+        "receipt": "../entry-20261206-b7-final/review.json"
+      }
+    }
+  },
+  "validation": {
+    "log": "logs/validation.log",
+    "entries": [
+      {
+        "name": "workspace",
+        "platform": "windows",
+        "argv": [
+          "cargo",
+          "test",
+          "--locked",
+          "--manifest-path",
+          "core/rust/Cargo.toml",
+          "--workspace",
+          "--no-fail-fast"
+        ],
+        "exit": 101,
+        "local_raw_log": {
+          "path": "target/b7-7f-runcontrol/validation/workspace.log",
+          "bytes_lf": 196543,
+          "sha256_lf": "b673e6cb7c109418993375ef97859de1105ad0f06965256a04be8e9f2dab5bb8"
+        },
+        "libtest": {
+          "groups": 210,
+          "passed": 2007,
+          "failed": 1,
+          "ignored": 88
+        },
+        "existing_b3_deadline_trace": {
+          "path": "logs/windows/b3-workspace-initial-deadline.json",
+          "bytes_lf": 251,
+          "sha256_lf": "2d7ed2cf571795d08c8d9fec877fcc585dc2bd12f826b01031a120abe531cba6"
+        }
+      },
+      {
+        "name": "workspace-b3-retry",
+        "platform": "windows",
+        "argv": [
+          "cargo",
+          "test",
+          "--locked",
+          "--manifest-path",
+          "core/rust/Cargo.toml",
+          "-p",
+          "xiao-driver",
+          "--test",
+          "20o_b3_carrier",
+          "--",
+          "carrier_capabilities_and_run_control",
+          "--exact",
+          "--nocapture",
+          "--test-threads=1"
+        ],
+        "exit": 101,
+        "local_raw_log": {
+          "path": "target/b7-7f-runcontrol/validation/workspace-b3-retry.log",
+          "bytes_lf": 5302,
+          "sha256_lf": "510fd079b5a19088c50230d3980016c5062e6dfd650588f8cf7ec3b6995be76a"
+        },
+        "libtest": {
+          "groups": 1,
+          "passed": 0,
+          "failed": 1,
+          "ignored": 0
+        },
+        "existing_b3_deadline_trace": {
+          "path": "logs/windows/b3-workspace-retry-deadline.json",
+          "bytes_lf": 251,
+          "sha256_lf": "2d7ed2cf571795d08c8d9fec877fcc585dc2bd12f826b01031a120abe531cba6"
+        }
+      },
+      {
+        "name": "workspace-linux",
+        "platform": "linux",
+        "argv": [
+          "cargo",
+          "test",
+          "--locked",
+          "--manifest-path",
+          "core/rust/Cargo.toml",
+          "--workspace",
+          "--no-fail-fast"
+        ],
+        "exit": 0,
+        "local_raw_log": {
+          "path": "target/b7-7f-runcontrol/validation/workspace-linux.log",
+          "bytes_lf": 198481,
+          "sha256_lf": "562fc8f1778f2226a482b9c9b231697e02d55cb462f2f96231ba255a06c81b86"
+        },
+        "libtest": {
+          "groups": 210,
+          "passed": 2009,
+          "failed": 0,
+          "ignored": 90
+        }
+      },
+      {
+        "name": "clippy",
+        "platform": "windows",
+        "argv": [
+          "cargo",
+          "clippy",
+          "--locked",
+          "--manifest-path",
+          "core/rust/Cargo.toml",
+          "--workspace",
+          "--all-targets",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "exit": 0,
+        "local_raw_log": {
+          "path": "target/b7-7f-runcontrol/validation/clippy.log",
+          "bytes_lf": 72,
+          "sha256_lf": "208c8142648b8286f394b85e78ee162bab97d9ed3542f2151d3cdc49018464a4"
+        }
+      },
+      {
+        "name": "clippy-b7-evidence",
+        "platform": "windows",
+        "argv": [
+          "cargo",
+          "clippy",
+          "--locked",
+          "--manifest-path",
+          "core/rust/Cargo.toml",
+          "-p",
+          "xiao-driver",
+          "-p",
+          "xiao-vm",
+          "-p",
+          "xiao-runtime",
+          "--lib",
+          "--tests",
+          "--features",
+          "xiao-driver/b7-evidence",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "exit": 0,
+        "local_raw_log": {
+          "path": "target/b7-7f-runcontrol/validation/clippy-b7-evidence.log",
+          "bytes_lf": 72,
+          "sha256_lf": "deb6cb4a6c3e79707fe01a80013f10f53ed028864b8a94992b33872d11736be8"
+        }
+      },
+      {
+        "name": "fmt",
+        "platform": "windows",
+        "argv": [
+          "cargo",
+          "fmt",
+          "--all",
+          "--manifest-path",
+          "core/rust/Cargo.toml",
+          "--",
+          "--check"
+        ],
+        "exit": 0,
+        "local_raw_log": {
+          "path": "target/b7-7f-runcontrol/validation/fmt.log",
+          "bytes_lf": 0,
+          "sha256_lf": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "coverage",
+        "platform": "windows",
+        "argv": [
+          "bun",
+          "run",
+          "check:coverage"
+        ],
+        "exit": 0,
+        "local_raw_log": {
+          "path": "target/b7-7f-runcontrol/validation/coverage.log",
+          "bytes_lf": 212547,
+          "sha256_lf": "786c737f7b30ac80db2795a632884c5f5d80709e8cceea1c6343a0c6056e084f"
+        }
+      },
+      {
+        "name": "docs",
+        "platform": "windows",
+        "argv": [
+          "bun",
+          "run",
+          "check:docs"
+        ],
+        "exit": 0,
+        "local_raw_log": {
+          "path": "target/b7-7f-runcontrol/validation/docs.log",
+          "bytes_lf": 77,
+          "sha256_lf": "d01009491ce33d3b2929579fd20d42177e570a6a223f6a7baeaa0301b014a3a8"
+        }
+      },
+      {
+        "name": "layout",
+        "platform": "windows",
+        "argv": [
+          "bun",
+          "run",
+          "check:layout"
+        ],
+        "exit": 0,
+        "local_raw_log": {
+          "path": "target/b7-7f-runcontrol/validation/layout.log",
+          "bytes_lf": 79,
+          "sha256_lf": "2ab83eb0f64ad1f19e692678749e3675e58bbccf2d1904cd97b6246b4236541f"
+        }
+      },
+      {
+        "name": "usedocs",
+        "platform": "windows",
+        "argv": [
+          "bun",
+          "run",
+          "check:usedocs"
+        ],
+        "exit": 0,
+        "local_raw_log": {
+          "path": "target/b7-7f-runcontrol/validation/usedocs.log",
+          "bytes_lf": 80,
+          "sha256_lf": "88d39520c2581e7595022d8397def4dbf51a11aa1564ed556128cc47749fe03c"
+        }
+      },
+      {
+        "name": "git-diff",
+        "platform": "windows",
+        "argv": [
+          "cmd",
+          "/c",
+          "git",
+          "diff",
+          "--check"
+        ],
+        "exit": 0,
+        "local_raw_log": {
+          "path": "target/b7-7f-runcontrol/validation/git-diff.log",
+          "bytes_lf": 1533,
+          "sha256_lf": "f70c9bad8b7a6d75cb38fa95266fed4b0e33826615e7784b703c22d647bea9c4"
+        }
+      },
+      {
+        "name": "receipt-diff",
+        "platform": "windows",
+        "argv": [
+          "cmd",
+          "/c",
+          "git",
+          "diff",
+          "--check"
+        ],
+        "exit": 0,
+        "local_raw_log": {
+          "path": "target/b7-7f-runcontrol/validation/receipt-diff.log",
+          "bytes_lf": 606734,
+          "sha256_lf": "9b20a2b3a3387900336b1c417a92a19e44c8c4945bfa0444dfa5fc468453a6e8"
+        }
+      },
+      {
+        "name": "frozen-diff",
+        "platform": "windows",
+        "argv": [
+          "cmd",
+          "/c",
+          "git",
+          "diff",
+          "--exit-code",
+          "--",
+          "core/rust/Cargo.lock",
+          "tests/benchmarks/Cargo.lock",
+          "core/rust/crates/xiao-intrinsics",
+          "core/rust/crates/xiao-runtime-abi",
+          "stdlib",
+          "docs/DevDocs/20o-b7-0-freeze.md"
+        ],
+        "exit": 0,
+        "local_raw_log": {
+          "path": "target/b7-7f-runcontrol/validation/frozen-diff.log",
+          "bytes_lf": 0,
+          "sha256_lf": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "release-build",
+        "platform": "windows",
+        "argv": [
+          "cargo",
+          "build",
+          "--locked",
+          "--release",
+          "--manifest-path",
+          "core/rust/Cargo.toml",
+          "-p",
+          "xiao-driver",
+          "--bin",
+          "xiao-core"
+        ],
+        "exit": 0,
+        "local_raw_log": {
+          "path": "target/b7-7f-runcontrol/validation/release-build.log",
+          "bytes_lf": 62,
+          "sha256_lf": "8a816c956856af392dd5e6771f1fce2ccdfc04f2719a843fa82511eef2d20ec6"
+        }
+      },
+      {
+        "name": "release-features",
+        "platform": "windows",
+        "argv": [
+          "cargo",
+          "tree",
+          "--locked",
+          "--manifest-path",
+          "core/rust/Cargo.toml",
+          "-p",
+          "xiao-driver",
+          "-e",
+          "normal,build,features"
+        ],
+        "exit": 0,
+        "local_raw_log": {
+          "path": "target/b7-7f-runcontrol/validation/release-features.log",
+          "bytes_lf": 33158,
+          "sha256_lf": "90edef91a43c45434b7cb1bfe605a7bd71382a7055cd257807675746281c0232"
+        },
+        "test_feature_edges": 0
+      },
+      {
+        "name": "release-artifact-features",
+        "platform": "windows",
+        "argv": [
+          "cargo",
+          "build",
+          "--locked",
+          "--release",
+          "--manifest-path",
+          "core/rust/Cargo.toml",
+          "-p",
+          "xiao-driver",
+          "--bin",
+          "xiao-core",
+          "--message-format=json"
+        ],
+        "exit": 0,
+        "local_raw_log": {
+          "path": "target/b7-7f-runcontrol/validation/release-artifact-features.log",
+          "bytes_lf": 193,
+          "sha256_lf": "0d754081e44c7eecffc2f1a4cac2aefbc7070e7767366fc744a1d79be19c4341"
+        }
+      },
+      {
+        "name": "gate-guards",
+        "platform": "windows",
+        "argv": null,
+        "exit": 0,
+        "local_raw_log": {
+          "path": "target/b7-7f-runcontrol/validation/gate-guards.log",
+          "bytes_lf": 671,
+          "sha256_lf": "46d548157f4c8c671f71adf51474bf3bd942d36e20ec7fda3a200f8aa5dd2889"
+        }
+      }
+    ]
+  },
+  "uncovered": [
+    "本批 macOS 实机运行",
+    "操作系统熵 API 的自然阻塞时长和调用内抢占"
+  ]
+}

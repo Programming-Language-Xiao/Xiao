@@ -31,6 +31,16 @@ pub use xiao_vm::CancellationToken;
 
 use crate::frontend::{FrontendArtifact, FrontendCompiler, FrontendError, FrontendRequest};
 
+#[cfg(not(feature = "b7-evidence"))]
+use std::time::Instant as DeadlineClock;
+#[cfg(feature = "b7-evidence")]
+use xiao_vm::run::b7_evidence::DeadlineClock;
+
+/// B7 证据构建中的根控制矩阵和取熵等待顺序。
+#[cfg(all(test, feature = "b7-evidence"))]
+#[path = "b7_run_control_tests.rs"]
+mod b7_evidence;
+
 /// 当前内部驱动器请求/结果字段的版本。
 pub const DRIVER_VERSION: u32 = 1;
 /// 运行在进入前端或 VM 前观察到取消时的稳定编号。
@@ -812,6 +822,8 @@ impl FrontendVmDriver {
         let session = std::mem::take(&mut self.session);
         let (outcome, session) = run_vm_request_with_environment(&vm_request, session, environment);
         self.session = session;
+        #[cfg(all(test, feature = "b7-evidence"))]
+        b7_evidence::observe_vm(&outcome);
         // 方案 A 仍需在 VM 返回边界采样；VM 已经结束后发现控制信号时，控制结果
         // 优先于已完成的 VM 结果，避免把超时/取消伪装成成功。
         if let Some(error) = control.check() {
@@ -959,7 +971,7 @@ impl ControlWindow {
     /// 从运行控制字段建立一次调用的截止时间窗口。
     pub(crate) fn start(control: &RunControl) -> Result<Self, Box<DriverError>> {
         let deadline = match control.timeout {
-            Some(timeout) => Some(Instant::now().checked_add(timeout).ok_or_else(|| {
+            Some(timeout) => Some(DeadlineClock::now().checked_add(timeout).ok_or_else(|| {
                 Box::new(DriverError::control(
                     DRIVER_CONTROL_CODE,
                     "超时期限超出宿主时钟可表示范围",
@@ -987,7 +999,7 @@ impl ControlWindow {
         }
         if self
             .deadline
-            .is_some_and(|deadline| Instant::now() >= deadline)
+            .is_some_and(|deadline| DeadlineClock::now() >= deadline)
         {
             return Some(DriverError::control(
                 DRIVER_TIMEOUT_CODE,

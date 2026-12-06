@@ -26,7 +26,17 @@ static PROTECTED_BYTES: AtomicUsize = AtomicUsize::new(0);
 pub(crate) static BUDGET_TEST_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
 
 /// 读取测试期间已预约的字节数。
-#[cfg(test)]
+#[cfg(any(
+    test,
+    all(
+        feature = "b7-evidence",
+        any(
+            all(target_os = "windows", target_arch = "x86_64", target_env = "msvc"),
+            all(target_os = "linux", target_arch = "x86_64", target_env = "gnu"),
+            all(target_os = "macos", target_arch = "aarch64"),
+        ),
+    ),
+))]
 pub(crate) fn protected_bytes() -> usize {
     PROTECTED_BYTES.load(Ordering::Relaxed)
 }
