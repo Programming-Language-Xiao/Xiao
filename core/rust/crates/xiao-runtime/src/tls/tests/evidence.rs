@@ -5,6 +5,8 @@ use std::thread;
 use std::time::Instant;
 
 use rustls::pki_types::pem::PemObject;
+use rustls::server::{ClientHello, ResolvesServerCert};
+use rustls::sign::CertifiedKey;
 use xiao_intrinsics::{CryptoOperation, CryptoOperation::*};
 
 use super::*;
@@ -25,8 +27,9 @@ macro_rules! fixture_bytes {
 
 /// 锁定的 WebPKI 允许六级中间 CA。
 const DEPTH: usize = 6;
-/// 锁定的 rustls 握手重组器接受的最大消息体。
-const CERTIFICATE_BODY_LIMIT: usize = 60_000;
+/// 已签名的 TLS 1.3 Certificate 消息体大小。
+const SMALL_CERTIFICATE_BODY: usize = 60_000;
+const LARGE_CERTIFICATE_BODY: usize = 70_000;
 
 /// 从测试根与逐级签发的中间证书构造 TLS 证书列表。
 fn signed_chain(depth: usize) -> (RootCertStore, Vec<CertificateDer<'static>>) {
@@ -48,9 +51,9 @@ fn signed_chain(depth: usize) -> (RootCertStore, Vec<CertificateDer<'static>>) {
 fn sized_chain(oversized: bool) -> (RootCertStore, Vec<CertificateDer<'static>>) {
     let (roots, mut chain) = signed_chain(DEPTH);
     let (compressed, size): (&[u8], usize) = if oversized {
-        (fixture_bytes!("leaf-70000.der.gz"), 70_000)
+        (fixture_bytes!("leaf-70000.der.gz"), LARGE_CERTIFICATE_BODY)
     } else {
-        (fixture_bytes!("leaf-60000.der.gz"), CERTIFICATE_BODY_LIMIT)
+        (fixture_bytes!("leaf-60000.der.gz"), SMALL_CERTIFICATE_BODY)
     };
     let mut der = Vec::new();
     flate2::read::GzDecoder::new(compressed)
@@ -76,6 +79,97 @@ fn signed_flight(session: &mut TlsSession, chain: Vec<CertificateDer<'static>>) 
     );
     assert!(accept_peer(&mut server, &drain_output(session)));
     from_peer(&mut server)
+}
+
+/// 为进程内的证书消息大小用例提供已签名的测试身份。
+#[derive(Debug)]
+struct SizedCertResolver(Arc<CertifiedKey>);
+
+impl ResolvesServerCert for SizedCertResolver {
+    fn resolve(&self, hello: ClientHello<'_>) -> Option<Arc<CertifiedKey>> {
+        assert_eq!(hello.server_name(), Some(NAME));
+        Some(Arc::clone(&self.0))
+    }
+}
+
+/// 比较两个证书消息体经同一 TLS 1.3 记录路径到达客户端的结果。
+#[test]
+fn b7_tls_certificate_message_size() {
+    let _guard = BUDGET_TEST_LOCK.lock().unwrap();
+    let max = RuntimeValue::Int(1);
+    for (oversized, body) in [
+        (false, SMALL_CERTIFICATE_BODY),
+        (true, LARGE_CERTIFICATE_BODY),
+    ] {
+        let (roots, chain) = sized_chain(oversized);
+        let provider = Arc::new(config::provider());
+        let key = provider
+            .key_provider
+            .load_private_key(PrivatePkcs8KeyDer::from(fixture_bytes!("leaf.pk8").to_vec()).into())
+            .unwrap();
+        let identity = Arc::new(CertifiedKey::new(chain, key));
+        let mut server_config = ServerConfig::builder_with_provider(provider)
+            .with_protocol_versions(&[&rustls::version::TLS13])
+            .unwrap()
+            .with_no_client_auth()
+            .with_cert_resolver(Arc::new(SizedCertResolver(Arc::clone(&identity))));
+        server_config.alpn_protocols = vec![ALPN.to_vec()];
+        server_config.send_tls13_tickets = 0;
+        let mut server = ServerConnection::new(Arc::new(server_config)).unwrap();
+        let mut session =
+            fixture_with_roots(NAME, ALPN, fixed_clock(READY_MS), MAX_TIMEOUT_MS, roots);
+        assert!(accept_peer(&mut server, &drain_output(&mut session)));
+        assert!(server.is_handshaking());
+        let wire = from_peer(&mut server);
+        assert!((body + 4..HANDSHAKE_BYTES).contains(&wire.len()));
+        assert_eq!(protected_bytes(), SESSION_PEAK_BYTES);
+
+        let (prefix, tail) = wire.split_at(wire.len() - 1);
+        let result = prefix
+            .chunks(CHUNK_BYTES - 1)
+            .try_for_each(|part| {
+                assert_eq!(
+                    feed(&mut session, &values(part), BOTH, ready)?,
+                    "handshaking"
+                );
+                assert_eq!(session.live_mut().plaintext.len(), 0);
+                assert_error(read(&mut session, &max, CLOCK, ready), "TLS_STATE");
+                Ok(())
+            })
+            .and_then(|()| feed(&mut session, &values(tail), BOTH, ready));
+        let received = session.inbound.wire;
+        let outcome = match result {
+            Ok(phase) => {
+                assert_eq!(phase, "open");
+                assert_eq!(received, wire.len());
+                let engine = session.live_mut().engine();
+                assert_eq!(engine.protocol_version(), Some(ProtocolVersion::TLSv1_3));
+                assert_eq!(engine.alpn_protocol(), Some(ALPN));
+                assert_eq!(engine.peer_certificates(), Some(identity.cert.as_slice()));
+                assert!(accept_peer(&mut server, &drain_output(&mut session)));
+                assert!(!server.is_handshaking());
+                assert!(read_bytes(&mut session, CHUNK_BYTES).is_empty());
+                send_bytes(&mut session, &peer_data(&mut server, b"B7"), 1);
+                assert_eq!(read_bytes(&mut session, CHUNK_BYTES), b"B7");
+                destroy(&mut session, ready).unwrap();
+                "open"
+            }
+            Err(failure) => {
+                assert!(oversized, "60,000 字节对照身份未完成握手: {failure:?}");
+                assert_error::<()>(Err(failure), "TLS_FAILED");
+                assert_eq!(state(&mut session, ready).unwrap(), "failed");
+                assert!(session.live.is_none());
+                assert_error(read(&mut session, &max, CLOCK, ready), "TLS_STATE");
+                assert_error(take_output(&mut session, &max, CLOCK, ready), "TLS_STATE");
+                "TLS_FAILED"
+            }
+        };
+        assert_eq!(protected_bytes(), 0);
+        println!(
+            "B7-TLS-MESSAGE body={body} flight={} feed_wire={received} result={outcome} partial_plaintext=0 protected_bytes=0",
+            wire.len(),
+        );
+    }
 }
 
 /// 按固定参数流切分线上字节，保留原始片段顺序和失败身份。
@@ -236,26 +330,30 @@ fn b7_rfc8448_messages() {
     let _guard = BUDGET_TEST_LOCK.lock().unwrap();
     let client = fixture_bytes!("rfc8448-client.bin");
     let server = fixture_bytes!("rfc8448-server.bin");
-    for (record, version, kind, expected) in [
+    for (record, version, kind, expected, random) in [
         (
             client.as_slice(),
             ProtocolVersion::TLSv1_0,
             HandshakeType::ClientHello,
             "4db255f30da09a407c841720be831a06a5aa9b3662a5f44267d37706b73c2b8c",
+            "cb34ecb1e78163ba1c38c6dacb196a6dffa21a8d9912ec18a2ef6283024dece7",
         ),
         (
             &server[..95],
             ProtocolVersion::TLSv1_2,
             HandshakeType::ServerHello,
             "ed88d69f6adbcad682d3ba8cb92bf5692f0f2e9fb9279bce54673bbd0b08d5f9",
+            "a6af06a4121860dc5e6e60249cd34c95930c8ac5cb1434dac155772ed3e26928",
         ),
     ] {
         let payload = &record[5..];
+        assert_eq!(record[0], u8::from(ContentType::Handshake));
         assert_eq!(
             usize::from(u16::from_be_bytes([record[3], record[4]])),
             payload.len()
         );
         assert_eq!(hex(digest(&SHA256, payload).as_ref()), expected);
+        assert_eq!(hex(&payload[6..38]), random);
         let message = Message::try_from(PlainMessage {
             typ: ContentType::Handshake,
             version,
@@ -264,22 +362,40 @@ fn b7_rfc8448_messages() {
         .unwrap();
         assert!(message.is_handshake_type(kind));
     }
+    // ServerHello 之后紧跟 674 字节 TLSCiphertext，类型字段为 application_data。
+    let encrypted = &server[95..];
+    assert_eq!(&encrypted[..5], &[23, 3, 3, 2, 162]);
+    assert_eq!(encrypted[5..].len(), 674);
+    assert_eq!(
+        hex(digest(&SHA256, encrypted).as_ref()),
+        "a073d654259fa22ebda69c8b1207c06498a2619e8176e09575ff769dbe779f1e",
+    );
 
     let mut session = fixture(NAME, b"", fixed_clock(READY_MS), MAX_TIMEOUT_MS);
     let live_hello = drain_output(&mut session);
     // 5 字节记录头、4 字节握手头、2 字节版本及 32 字节 random。
     const SESSION_ID_LEN_OFFSET: usize = 43;
     assert_eq!(client[SESSION_ID_LEN_OFFSET], 0);
+    assert_eq!(server[SESSION_ID_LEN_OFFSET], 0);
     assert_eq!(live_hello[SESSION_ID_LEN_OFFSET], 32);
+    assert_ne!(
+        live_hello[11..SESSION_ID_LEN_OFFSET],
+        client[11..SESSION_ID_LEN_OFFSET]
+    );
+    // 客户端单独接收 ServerHello，再接收随后的固定加密记录。
+    assert_eq!(
+        feed(&mut session, &values(&server[..95]), BOTH, ready).unwrap(),
+        "handshaking"
+    );
     assert_error(
-        feed_plan(&mut session, server, &[1, 90, CHUNK_BYTES]),
+        feed_plan(&mut session, encrypted, &[1, 90, CHUNK_BYTES]),
         "TLS_FAILED",
     );
     assert!(session.phase == Some(Phase::Failed(Abort::Protocol)));
     assert!(session.live.is_none());
     assert_eq!(protected_bytes(), 0);
     println!(
-        "B7-RFC8448 messages=196,90 fixture_session_id=0 live_session_id=32 fixed_server_flight=TLS_FAILED replay=unavailable"
+        "B7-RFC8448 hello_bytes=196,90 randoms=matched sequence=client_hello,server_hello,encrypted_record encrypted_bytes=674 fixture_session_id=0 live_session_id=32 fixed_server_flight=TLS_FAILED replay=unavailable"
     );
 }
 
@@ -287,11 +403,8 @@ fn b7_rfc8448_messages() {
 #[test]
 fn b7_tls_worst_case() {
     let _guard = BUDGET_TEST_LOCK.lock().unwrap();
-    // rustls 服务端在加载身份时即拒绝超过消息上限的叶证书，客户端不会收到该飞行；
-    // 此处只验证恰在可接受上限内的证书链。
-    #[allow(clippy::single_element_loop)]
-    for oversized in [false] {
-        let (roots, chain) = sized_chain(oversized);
+    {
+        let (roots, chain) = sized_chain(false);
         let start_heap = HeapCallScope::new();
         let mut session =
             fixture_with_roots(NAME, ALPN, fixed_clock(READY_MS), MAX_TIMEOUT_MS, roots);
@@ -308,20 +421,12 @@ fn b7_tls_worst_case() {
         let peak = start_peak + feed_heap.peak_live_bytes();
         drop(feed_heap);
         assert!(peak <= SESSION_PEAK_BYTES, "private_peak={peak}");
-        if oversized {
-            assert_error(result, "TLS_FAILED");
-            assert!(session.phase == Some(Phase::Failed(Abort::Protocol)));
-            assert_eq!(protected_bytes(), 0);
-        } else {
-            result.unwrap();
-            assert!(session.phase == Some(Phase::Open));
-            assert_eq!(session.inbound.handshake, wire.len());
-        }
+        result.unwrap();
+        assert!(session.phase == Some(Phase::Open));
+        assert_eq!(session.inbound.handshake, wire.len());
         println!(
-            "B7-TLS-CERT body={} depth={DEPTH} flight={} accepted={} peak_bytes={peak} feed_us={}",
-            CERTIFICATE_BODY_LIMIT + usize::from(oversized),
+            "B7-TLS-CERT body={SMALL_CERTIFICATE_BODY} depth={DEPTH} flight={} accepted=true peak_bytes={peak} feed_us={}",
             wire.len(),
-            !oversized,
             elapsed.as_micros(),
         );
     }

@@ -16,7 +16,8 @@
 - `b7_protected_budget`：128 MiB 总保护预算压满、AEAD/秘密/队列/TLS 预留、超限拒绝、释放后重试与最终归零；
 - `b7_tls_worst_case`：六级中间 CA（60,000 字节体、P-256 夹具）正例、握手片期限/取消顺序；rustls 服务端在加载身份时即拒绝 70,000 字节超限叶证书，客户端不会收到该飞行；
 - `b7_tls_corpus`：固定种子记录切分、握手/应用/关闭交错、截断/篡改与证书深度变体；
-- `b7_rfc8448_messages`：RFC 8448 固定消息复现为失败身份；完整密钥调度回放因公开 API 不暴露会话密钥而不可行，测试显式断言 `replay=unavailable`，不作为通过项。
+- `b7_rfc8448_messages`：RFC 8448 固定 ClientHello/ServerHello 消息与密文摘要（674 字节）逐字段复现；完整密钥调度回放因公开 API 不暴露会话密钥不可行，测试显式断言 `replay=unavailable`。
+- `b7_tls_certificate_message_size`：60,000 字节证书体握手 `open` 且无部分明文；70,000 字节体在入站 32,766 字节时 `TLS_FAILED`、阶段 failed、无部分明文、保护额度归零。
 - `b7_linux_fork`：Linux CI 实跑通过（子进程拒绝继承请求/句柄、新请求可用、父进程继续可用）。
 
 ## 结论
