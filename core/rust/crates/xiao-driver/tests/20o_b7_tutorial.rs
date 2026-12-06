@@ -52,7 +52,7 @@ fn load(module: &str, test: &str) -> Tutorial {
         .replace("\r\n", "\n");
     let page = fs::read_to_string(repo.join(format!("docs/UseDocs/library/{module}.md"))).unwrap();
     assert!(!page.contains('\r'));
-    assert!(page.contains("\nstatus: planned\n"));
+    assert!(page.contains("\nstatus: verified\n"));
     let source = block(&page, "<!-- b7-source -->\n", "xiao");
     let golden = block(&page, "<!-- b7-stdout -->\n", "text");
     assert_eq!(source, block(&draft, "", "xiao"));
