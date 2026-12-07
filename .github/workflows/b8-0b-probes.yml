@@ -2,6 +2,11 @@ name: Xiao B8-0B native macOS probes
 
 on:
   workflow_dispatch:
+  push:
+    branches: [codex/b8-http]
+    paths:
+      - ".github/workflows/b8-0b-probes.yml"
+      - "docs/DevDocs/assets/20o-b8/entry-20261207-b8-0b/**"
 
 permissions:
   contents: read
