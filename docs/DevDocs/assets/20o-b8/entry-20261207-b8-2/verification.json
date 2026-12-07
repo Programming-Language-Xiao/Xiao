@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "stage": "B8-2",
+  "recorded_on": "2026-12-07",
+  "baseline_commit": "fe1528c856c807300eebfc4b9eaa7bbd385b3d8b",
+  "scope": "Runtime 内部 HTTP/1.1 明文服务端",
+  "exact_command": "cargo test --locked --offline --manifest-path core/rust/Cargo.toml -p xiao-runtime --lib http::server::tests::b8_2_http_server -- --exact --nocapture",
+  "exact_output_excerpt": "exact-results.log",
+  "hosts": {
+    "x86_64-pc-windows-msvc": {
+      "rust": "1.96.0",
+      "network": "本地 IPv4 与 IPv6 回环",
+      "exit": 0,
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0,
+      "peak_server_socket_buffer_bytes": 131072
+    },
+    "x86_64-unknown-linux-gnu": {
+      "rust": "1.96.0",
+      "network": "Arch WSL 独立网络命名空间，仅启用 lo",
+      "exit": 0,
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0,
+      "peak_server_socket_buffer_bytes": 262144,
+      "b8_1_client_exact_exit": 0
+    },
+    "aarch64-apple-darwin": {
+      "rust": "1.96.0",
+      "cross_sdk": "macOS 12.3",
+      "cross_link_command": "cargo test --locked --offline --manifest-path core/rust/Cargo.toml -p xiao-runtime --target aarch64-apple-darwin --lib --no-run",
+      "cross_link_exit": 0,
+      "native_runtime_execution": "未执行"
+    }
+  },
+  "gates": {
+    "workspace": {
+      "command": "cargo test --locked --offline --manifest-path core/rust/Cargo.toml --workspace --no-fail-fast",
+      "host": "x86_64-pc-windows-msvc",
+      "environment": {
+        "CARGO_PROFILE_TEST_OPT_LEVEL": "1",
+        "RUST_TEST_THREADS": "2",
+        "CARGO_TARGET_DIR": "target/b8-2-workspace-opt",
+        "TEMP": "target/b8-2-test-temp",
+        "TMP": "target/b8-2-test-temp",
+        "CMAKE_GENERATOR": "Ninja",
+        "CMAKE_BUILD_PARALLEL_LEVEL": "4"
+      },
+      "profile": "optimized + debuginfo；保留默认测试断言与溢出检查",
+      "exit": 0,
+      "passed": 2012,
+      "failed": 0,
+      "ignored": 88,
+      "test_result_groups": 212,
+      "log": "target/b8-2-workspace-opt.log"
+    },
+    "clippy": {
+      "command": "cargo clippy --locked --offline --manifest-path core/rust/Cargo.toml --workspace --all-targets -- -D warnings",
+      "exit": 0
+    },
+    "fmt": {
+      "command": "cargo fmt --all --manifest-path core/rust/Cargo.toml -- --check",
+      "exit": 0
+    },
+    "coverage": {
+      "command": "bun run check:coverage",
+      "exit": 0,
+      "total_percent": 90.69,
+      "public_percent": 100.0
+    },
+    "docs": {"command": "bun run check:docs", "exit": 0},
+    "usedocs": {"command": "bun run check:usedocs", "exit": 0},
+    "layout": {"command": "bun run check:layout", "exit": 0},
+    "git_diff": {
+      "command": "git diff --check",
+      "exit": 0,
+      "includes_new_files_via_temporary_index": true
+    }
+  },
+  "dependencies": {
+    "manifest_changes": 0,
+    "lockfile_changes": 0,
+    "reused": ["httparse 1.10.1", "c-ares 13.1.0", "B7 TLS 客户端", "既有平台 socket 接口"]
+  },
+  "retries": [
+    {
+      "check": "Linux 编译及精确用例",
+      "initial": "共用模块迁移后，仍有旧路径引用和停机登记的可见性错误。",
+      "correction": "更新模块引用、收紧可见性接线，回环精确用例通过。"
+    },
+    {
+      "check": "Windows 编译",
+      "initial": "原生 CMake 默认选择 Visual Studio 生成器，c-ares 配置阶段长时间等待。",
+      "correction": "用原生 CMake 4.2.3、Ninja 和 MSVC 工具链重跑，精确用例通过。"
+    },
+    {
+      "check": "Darwin ARM64 交叉链接",
+      "initial": "交叉脚本启动时 PATH 缺少 WSL 的 Rust 工具链，cargo 未找到。",
+      "correction": "加入已安装的 Rust 与 Darwin clang 包装目录，交叉链接退出 0。"
+    },
+    {
+      "check": "Git 空白检查",
+      "initial": "客户端模块移出公共辅助函数后留下文件末尾空行。",
+      "correction": "去除空行，使用临时索引验证新增和已跟踪文件。"
+    },
+    {
+      "check": "Windows 工作区首次全量运行",
+      "initial_exit": 101,
+      "initial": "B3 运行控制的两秒期限内未提交 control.txt。B7 能力用例在继承开发命令环境时收到 X09-DRIVER-006。",
+      "isolated_b7_exit": 0,
+      "correction": "切回普通 PowerShell 环境，B7 单项通过。全量复跑使用 D 盘临时目录与单个 libtest 线程。",
+      "log": "target/b8-2-workspace.log"
+    },
+    {
+      "check": "Windows 工作区单线程未优化复跑",
+      "exit": 101,
+      "observed": "B7 能力用例与 B8-1、B8-2 内核通过。B3 两秒期限失败重现；另外四项 B3 测试的子进程成功，父进程因单线程 libtest 输出格式不同而拒绝。",
+      "correction": "保持原测试、期限与断言，使用 CARGO_PROFILE_TEST_OPT_LEVEL=1 和两个 libtest 线程重新构建并执行完整工作区测试，退出 0。",
+      "log": "target/b8-2-workspace-retry.log",
+      "successful_log": "target/b8-2-workspace-opt.log"
+    },
+    {
+      "check": "fmt 与共用模块声明",
+      "initial": "宏中的条件模块声明使 rustfmt 未递归访问部分 HTTP 文件。",
+      "correction": "改为显式条件模块声明，对所有 HTTP 文件格式化并复查；Linux 精确用例、覆盖率和优化工作区回归通过。"
+    }
+  ],
+  "uncovered": [
+    "服务端 TLS、语言和承载接线",
+    "Darwin ARM64 原生运行和三平台性能证据",
+    "大规模内存压力、系统权限拒绝注入、持续写入背压及分配失败注入",
+    "通配地址重复绑定、跨多个监听器的真实全局接入压力",
+    "默认未优化工作区的 B3 运行控制期限尚未闭合，优化测试配置下完整工作区通过",
+    "独立 HTTP 安全审阅及产品签收"
+  ]
+}

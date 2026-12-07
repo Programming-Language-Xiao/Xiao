@@ -1,4 +1,4 @@
-//! httparse 提供语法及偏移。唯一 framing 判定在原始证据校验之后执行。
+//! httparse 提供双向语法及偏移，冻结规则统一判定消息边界。
 
 use std::time::Duration;
 
@@ -7,9 +7,10 @@ use crate::operation_control::{CHECKPOINT_BYTES, Result};
 use super::budget::Budget;
 use super::protocol::{
     BODY, CHUNKS, CONTROLLED, ENCODED, FIELD_LINE, FIELDS, FORBIDDEN, HEAD, SINGLE_APP, START_LINE,
-    field_byte, matches_name, ows,
+    URI_LIMIT, body_allowed, decoded_path, field_byte, matches_name, method, ows, response_empty,
+    valid_host,
 };
-use super::{Error, allocate, allocation_error};
+use super::{Error, Headers, allocate, allocation_error, copy_string};
 
 /// 收齐头部后给正文独立的阶段预算。
 const BODY_TIME: Duration = Duration::from_secs(10);
@@ -32,22 +33,57 @@ enum State {
 /// 只有完整响应才可移交给请求所有者。
 pub(super) struct Message {
     pub(super) status: u16,
-    pub(super) headers: Vec<(String, String)>,
+    pub(super) headers: Headers,
     pub(super) body: Vec<u8>,
     pub(super) close: bool,
 }
 
-/// 语法和 framing 校验后可暂存的响应头。
+/// 完整入站请求及其已验证的应用字段。
+pub(super) struct RequestMessage {
+    pub(super) method: String,
+    pub(super) target: String,
+    pub(super) path: String,
+    pub(super) headers: Headers,
+    pub(super) body: Vec<u8>,
+}
+
+/// 收帧角色决定语法入口及无体约束。
+#[derive(Clone, Copy)]
+enum Role {
+    Request,
+    Response { head_request: bool },
+}
+
+/// httparse 借出的起始行字段。
+enum Start<'a> {
+    Request { method: &'a str, target: &'a str },
+    Response { status: u16, head_request: bool },
+}
+
+/// 校验后保存起始行对应的元数据。
+enum Metadata {
+    Request {
+        method: String,
+        target: String,
+        path: String,
+    },
+    Response {
+        status: u16,
+        close: bool,
+    },
+}
+
+/// 语法和 framing 校验后可暂存的头。
 struct Head {
-    status: u16,
+    metadata: Metadata,
     state: State,
-    headers: Vec<(String, String)>,
-    close: bool,
+    headers: Headers,
+    body_allowed: bool,
 }
 
 /// 在提交前持有原始头边界、解码状态与完整正文。
 pub(super) struct Frame {
-    head_request: bool,
+    role: Role,
     state: State,
     head: Option<Head>,
     raw: Vec<u8>,
@@ -65,8 +101,18 @@ pub(super) struct Frame {
 impl Frame {
     /// 预留单方向在途头的最大容量。
     pub(super) fn new(head_request: bool) -> crate::RuntimeResult<Self> {
+        Self::for_role(Role::Response { head_request })
+    }
+
+    /// 创建共享定界器的入站请求角色。
+    pub(super) fn request() -> crate::RuntimeResult<Self> {
+        Self::for_role(Role::Request)
+    }
+
+    /// 预留单方向原始头容量。
+    fn for_role(role: Role) -> crate::RuntimeResult<Self> {
         Ok(Self {
-            head_request,
+            role,
             state: State::Head,
             head: None,
             raw: allocate(HEAD)?,
@@ -82,14 +128,24 @@ impl Frame {
         })
     }
 
-    /// 判断是否已抵达唯一响应边界。
+    /// 判断是否已抵达唯一消息边界。
     pub(super) fn complete(&self) -> bool {
         matches!(self.state, State::Done)
     }
 
     /// 判断对端头字段是否声明关闭。
     pub(super) fn closes(&self) -> bool {
-        self.head.as_ref().is_some_and(|head| head.close)
+        self.head
+            .as_ref()
+            .is_some_and(|head| matches!(head.metadata, Metadata::Response { close: true, .. }))
+    }
+
+    /// 返回未完成头的原始字节及已物化正文的累计字节。
+    pub(super) fn progress(&self) -> (Option<usize>, usize) {
+        (
+            matches!(self.state, State::Head).then_some(self.raw.len()),
+            self.body.len(),
+        )
     }
 
     /// 按真实读取片段推进，完整边界同批次剩余的明文全部视为异常。
@@ -104,16 +160,44 @@ impl Frame {
 
     /// 只在确认头与正文结束后转移原有缓冲。
     pub(super) fn finish(self) -> crate::RuntimeResult<Message> {
+        let (head, body) = self.into_complete()?;
+        let Metadata::Response { status, close } = head.metadata else {
+            return Err(Error::Internal.into());
+        };
+        Ok(Message {
+            status,
+            headers: head.headers,
+            body,
+            close,
+        })
+    }
+
+    /// 只在入站请求完整后转移原有缓冲。
+    pub(super) fn finish_request(self) -> crate::RuntimeResult<RequestMessage> {
+        let (head, body) = self.into_complete()?;
+        let Metadata::Request {
+            method,
+            target,
+            path,
+        } = head.metadata
+        else {
+            return Err(Error::Internal.into());
+        };
+        Ok(RequestMessage {
+            method,
+            target,
+            path,
+            headers: head.headers,
+            body,
+        })
+    }
+
+    /// 两个方向共用完整边界。
+    fn into_complete(self) -> crate::RuntimeResult<(Head, Vec<u8>)> {
         if !self.complete() {
             return Err(Error::Protocol.into());
         }
-        let head = self.head.ok_or(Error::Internal)?;
-        Ok(Message {
-            status: head.status,
-            headers: head.headers,
-            body: self.body,
-            close: head.close,
-        })
+        Ok((self.head.ok_or(Error::Internal)?, self.body))
     }
 
     /// 消耗一个安全点间隔内的明文，逐步推进当前状态。
@@ -190,7 +274,7 @@ impl Frame {
                 &self.raw,
                 self.start_end,
                 &mut slots,
-                self.head_request,
+                self.role,
                 self.line_over,
                 budget,
             )?
@@ -202,7 +286,7 @@ impl Frame {
                 &self.raw,
                 self.start_end,
                 &mut extra,
-                self.head_request,
+                self.role,
                 true,
                 budget,
             )?
@@ -218,7 +302,7 @@ impl Frame {
             _ => return Err(Error::Internal.into()),
         };
         self.head = Some(head);
-        if !self.complete() {
+        if matches!(self.role, Role::Response { .. }) && !self.complete() {
             budget.phase(BODY_TIME, true)?;
         }
         Ok(())
@@ -273,6 +357,9 @@ impl Frame {
         if size == 0 {
             self.state = State::LastCr;
         } else {
+            if !self.head.as_ref().ok_or(Error::Internal)?.body_allowed {
+                return Err(Error::Unsupported.into());
+            }
             if size > (BODY - self.body.len()) as u64 || self.chunks == CHUNKS {
                 return Err(Error::Limit.into());
             }
@@ -294,36 +381,74 @@ fn parse<'a, C>(
     raw: &'a [u8],
     start: usize,
     headers: &mut [httparse::Header<'a>],
-    head_request: bool,
+    role: Role,
     over: bool,
     budget: &mut Budget<'_, C>,
 ) -> Result<Head, C> {
-    if start < 13 || raw[8] != b' ' || !raw[9..12].iter().all(u8::is_ascii_digit) || raw[12] != b' '
-    {
-        return Err(Error::Protocol.into());
+    match role {
+        Role::Request => {
+            let mut request = httparse::Request::new(headers);
+            let parsed = request.parse(raw);
+            budget.check()?;
+            complete_head(parsed, raw)?;
+            let method = request.method.ok_or(Error::Protocol)?;
+            let target = request.path.ok_or(Error::Protocol)?;
+            let offset = method.len() + 1;
+            let version = offset + target.len() + 1;
+            if raw.get(method.len()) != Some(&b' ')
+                || raw.get(offset..version - 1) != Some(target.as_bytes())
+                || raw.get(version - 1) != Some(&b' ')
+                || version + 8 != start
+            {
+                return Err(Error::Protocol.into());
+            }
+            decide(
+                Start::Request { method, target },
+                request.version == Some(1),
+                over || target.len() > URI_LIMIT,
+                request.headers,
+                budget,
+            )
+        }
+        Role::Response { head_request } => {
+            if start < 13
+                || raw[8] != b' '
+                || !raw[9..12].iter().all(u8::is_ascii_digit)
+                || raw[12] != b' '
+            {
+                return Err(Error::Protocol.into());
+            }
+            let mut response = httparse::Response::new(headers);
+            let parsed = response.parse(raw);
+            budget.check()?;
+            complete_head(parsed, raw)?;
+            decide(
+                Start::Response {
+                    status: response.code.ok_or(Error::Protocol)?,
+                    head_request,
+                },
+                response.version == Some(1),
+                over || start - 13 > REASON,
+                response.headers,
+                budget,
+            )
+        }
     }
-    let mut response = httparse::Response::new(headers);
-    let parsed = response.parse(raw);
-    budget.check()?;
-    if !matches!(parsed, Ok(httparse::Status::Complete(end)) if end == raw.len()) {
-        return Err(Error::Protocol.into());
+}
+
+/// 语法依赖须恰好耗尽暂存的头块。
+fn complete_head(parsed: httparse::Result<usize>, raw: &[u8]) -> crate::RuntimeResult<()> {
+    if matches!(parsed, Ok(httparse::Status::Complete(end)) if end == raw.len()) {
+        Ok(())
+    } else {
+        Err(Error::Protocol.into())
     }
-    let status = response.code.ok_or(Error::Protocol)?;
-    decide(
-        status,
-        response.version == Some(1),
-        head_request,
-        over || start - 13 > REASON,
-        response.headers,
-        budget,
-    )
 }
 
 /// 先查歧义及语义，再判定定界和资源上限。
 fn decide<C>(
-    status: u16,
+    start: Start<'_>,
     http11: bool,
-    head_request: bool,
     over: bool,
     fields: &[httparse::Header<'_>],
     budget: &mut Budget<'_, C>,
@@ -332,20 +457,27 @@ fn decide<C>(
     let mut chunked = false;
     let mut connection = None;
     let mut keep_alive = false;
-    let mut unsupported = !http11 || !(200..=599).contains(&status);
+    let mut unsupported = !http11;
+    let mut host = false;
+    let is_request = matches!(start, Start::Request { .. });
     let mut seen = [false; SINGLE_APP.len()];
     for field in fields {
         budget.check()?;
         let name = field.name;
         let value = ows(field.value);
-        if name.eq_ignore_ascii_case("host") || name.eq_ignore_ascii_case("trailer") {
+        if name.eq_ignore_ascii_case("trailer") {
             return Err(Error::Protocol.into());
         }
-        if name.eq_ignore_ascii_case("content-length") {
+        if name.eq_ignore_ascii_case("host") {
+            if !is_request || host || !valid_host(value) {
+                return Err(Error::Protocol.into());
+            }
+            host = true;
+        } else if name.eq_ignore_ascii_case("content-length") {
             if length.is_some() || chunked {
                 return Err(Error::Protocol.into());
             }
-            length = Some(content_length(value)?);
+            length = Some(content_length(value, budget)?);
         } else if name.eq_ignore_ascii_case("transfer-encoding") {
             if chunked || length.is_some() || !value.eq_ignore_ascii_case(b"chunked") {
                 return Err(Error::Protocol.into());
@@ -371,26 +503,64 @@ fn decide<C>(
             return Err(Error::Protocol.into());
         }
     }
-    let empty = head_request || matches!(status, 204 | 205 | 304);
-    if (empty && chunked)
-        || (status == 204 && length.is_some())
-        || (status == 205 && length.unwrap_or(0) != 0)
-    {
+    if is_request && !host && http11 {
         return Err(Error::Protocol.into());
     }
+    let mut decoded = [0; HEAD];
+    let mut path = None;
+    let (empty_response, body_allowed) = match start {
+        Start::Request {
+            method: name,
+            target,
+        } => {
+            let allowed = body_allowed(name);
+            if target.starts_with('/') {
+                path = decoded_path(target, &mut decoded, budget)?;
+            }
+            unsupported |=
+                !method(name) || path.is_none() || (!allowed && length.unwrap_or(0) != 0);
+            (false, allowed)
+        }
+        Start::Response {
+            status,
+            head_request,
+        } => {
+            let empty = response_empty(status, head_request);
+            if (empty && chunked)
+                || (status == 204 && length.is_some())
+                || (status == 205 && length.unwrap_or(0) != 0)
+            {
+                return Err(Error::Protocol.into());
+            }
+            unsupported |= !(200..=599).contains(&status);
+            (empty, !empty)
+        }
+    };
     if unsupported {
         return Err(Error::Unsupported.into());
     }
-    let state = match (empty, chunked, length) {
+    let state = match (empty_response, chunked, length) {
         (true, _, _) | (_, _, Some(0)) => State::Done,
         (_, true, _) => State::Size,
         (_, _, Some(length)) => State::Fixed(length),
+        _ if is_request => State::Done,
         _ => return Err(Error::Protocol.into()),
     };
     if over || length.is_some_and(|value| value > BODY) {
         return Err(Error::Limit.into());
     }
 
+    let metadata = match start {
+        Start::Request { method, target } => Metadata::Request {
+            method: copy_string(method, || budget.check())?,
+            target: copy_string(target, || budget.check())?,
+            path: copy_string(path.ok_or(Error::Internal)?, || budget.check())?,
+        },
+        Start::Response { status, .. } => Metadata::Response {
+            status,
+            close: connection == Some(true),
+        },
+    };
     let mut headers = allocate(fields.len())?;
     for (position, field) in fields.iter().enumerate() {
         budget.check()?;
@@ -404,24 +574,27 @@ fn decide<C>(
     let mut sorted = allocate(headers.len())?;
     sorted.extend(headers.into_iter().map(|(name, value, _)| (name, value)));
     Ok(Head {
-        status,
+        metadata,
         state,
         headers: sorted,
-        close: connection == Some(true),
+        body_allowed,
     })
 }
 
 /// 饱和在上限加一，保持未超限值和语法合法超限值的区别。
-fn content_length(value: &[u8]) -> crate::RuntimeResult<usize> {
+fn content_length<C>(value: &[u8], budget: &mut Budget<'_, C>) -> Result<usize, C> {
     if value.is_empty() || (value.len() > 1 && value[0] == b'0') {
         return Err(Error::Protocol.into());
     }
     let mut length = 0;
-    for &byte in value {
-        if !byte.is_ascii_digit() {
-            return Err(Error::Protocol.into());
+    for bytes in value.chunks(CHECKPOINT_BYTES) {
+        budget.check()?;
+        for &byte in bytes {
+            if !byte.is_ascii_digit() {
+                return Err(Error::Protocol.into());
+            }
+            length = (length * 10 + usize::from(byte - b'0')).min(BODY + 1);
         }
-        length = (length * 10 + usize::from(byte - b'0')).min(BODY + 1);
     }
     Ok(length)
 }

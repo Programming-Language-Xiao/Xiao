@@ -1,10 +1,10 @@
-//! 冻结的目标、请求编码及方向共用的字段约束。
+//! 冻结的目标、定长发送预检及双向字段约束。
 
 use std::fmt::{self, Write};
 use std::io::Write as _;
 use std::net::{IpAddr, Ipv4Addr, Ipv6Addr};
 
-use crate::operation_control::Result;
+use crate::operation_control::{CHECKPOINT_BYTES, Result};
 
 use super::budget::Budget;
 use super::{Error, Request, allocate};
@@ -25,6 +25,8 @@ pub(super) const ENCODED: usize = 294_912;
 pub(super) const IO_STEP: usize = 16_384;
 /// 单个分块正文的非零块数上限。
 pub(super) const CHUNKS: usize = 1_024;
+/// URL 和 origin-form 各自的字节上限。
+pub(super) const URI_LIMIT: usize = 4_096;
 /// 唯一允许的 HTTPS 应用协议。
 pub(super) const ALPN: &str = "http/1.1";
 
@@ -122,8 +124,13 @@ pub(super) fn method(raw: &str) -> bool {
 }
 
 /// 只允许冻结方法集中的三个方法发送正文。
-fn body_allowed(raw: &str) -> bool {
+pub(super) fn body_allowed(raw: &str) -> bool {
     matches!(raw, "POST" | "PUT" | "PATCH")
+}
+
+/// HEAD、204、205 和 304 不传输正文。
+pub(super) fn response_empty(status: u16, head_request: bool) -> bool {
+    head_request || matches!(status, 204 | 205 | 304)
 }
 
 /// 按 HTTP 字段名规则做 ASCII 大小写不敏感匹配。
@@ -152,27 +159,39 @@ fn uri_byte(byte: u8) -> bool {
 }
 
 /// 检查原始查询。路径另外验证单次解码后的 Unicode 和点段。
-fn decode_target(raw: &str, path: bool, mut emit: impl FnMut(u8)) -> bool {
+fn decode_target<C>(
+    raw: &str,
+    path: bool,
+    budget: &mut Budget<'_, C>,
+    mut emit: impl FnMut(u8),
+) -> Result<bool, C> {
     let mut bytes = raw.bytes();
+    let mut remaining = CHECKPOINT_BYTES;
     while let Some(byte) = bytes.next() {
+        if remaining < 3 {
+            budget.check()?;
+            remaining = CHECKPOINT_BYTES;
+        }
+        remaining -= 1;
         if byte == b'%' {
+            remaining -= 2;
             let hex = |byte| char::from(byte).to_digit(16);
             let Some((high, low)) = bytes.next().and_then(hex).zip(bytes.next().and_then(hex))
             else {
-                return false;
+                return Ok(false);
             };
             let value = ((high << 4) | low) as u8;
             if value.is_ascii_control() || (path && b"/\\%".contains(&value)) {
-                return false;
+                return Ok(false);
             }
             emit(value);
         } else if uri_byte(byte) || (!path && byte == b'?') {
             emit(byte);
         } else {
-            return false;
+            return Ok(false);
         }
     }
-    true
+    Ok(true)
 }
 
 /// 用固定栈缓冲比较 IPv6 的 RFC 5952 输出，拒绝等价的非规范拼写。
@@ -205,8 +224,6 @@ impl<'a> Target<'a> {
         url: &'a str,
         budget: &mut Budget<'_, C>,
     ) -> Result<Self, C> {
-        /// URL 和 origin-form 各自的字节上限。
-        const URI_LIMIT: usize = 4_096;
         let (prefix, default_port) = match scheme {
             Scheme::Http => ("http://", 80),
             Scheme::HttpsB7 => ("https://", 443),
@@ -217,61 +234,20 @@ impl<'a> Target<'a> {
         }
         let split = raw.find(['/', '?']).unwrap_or(raw.len());
         let (authority, target) = raw.split_at(split);
-        let (host, port, literal) = if let Some(bracketed) = authority.strip_prefix('[') {
-            let (host, suffix) = bracketed.split_once(']').ok_or(Error::InvalidInput)?;
-            let port = if suffix.is_empty() {
-                None
-            } else {
-                Some(suffix.strip_prefix(':').ok_or(Error::InvalidInput)?)
-            };
-            (
-                host,
-                port,
-                Some(IpAddr::V6(ipv6(host).ok_or(Error::InvalidInput)?)),
-            )
-        } else {
-            let (host, port) = authority
-                .split_once(':')
-                .map_or((authority, None), |(host, port)| (host, Some(port)));
-            (host, port, host.parse::<Ipv4Addr>().ok().map(IpAddr::V4))
-        };
-        if literal.is_none() {
-            crate::tls::validate_hostname(host).map_err(|_| Error::InvalidInput)?;
-        } else if scheme.tls() {
+        let (host, port, literal) = parse_authority(authority, ipv6).ok_or(Error::InvalidInput)?;
+        if literal.is_some() && scheme.tls() {
             return Err(Error::InvalidInput.into());
         }
-        let port = match port {
-            None => default_port,
-            Some(port)
-                if !port.is_empty()
-                    && !port.starts_with('0')
-                    && port.bytes().all(|byte| byte.is_ascii_digit()) =>
-            {
-                port.parse::<u16>().map_err(|_| Error::InvalidInput)?
-            }
-            Some(_) => return Err(Error::InvalidInput.into()),
-        };
+        let port = port.unwrap_or(default_port);
         budget.check()?;
         let prefix_slash = !target.starts_with('/');
         if target.len() + usize::from(prefix_slash) > URI_LIMIT {
             return Err(Error::Limit.into());
         }
-        let (path, query) = target.split_once('?').unwrap_or((target, ""));
         let mut decoded = [0; URI_LIMIT];
-        let mut len = 0;
-        if !decode_target(path, true, |byte| {
-            decoded[len] = byte;
-            len += 1;
-        }) {
-            return Err(Error::InvalidInput.into());
-        }
+        let decoded = decoded_path(target, &mut decoded, budget)?;
         budget.check()?;
-        let path = std::str::from_utf8(&decoded[..len]).map_err(|_| Error::InvalidInput)?;
-        if path.split('/').any(|part| matches!(part, "." | ".."))
-            || !decode_target(query, false, |_| {})
-        {
-            return Err(Error::InvalidInput.into());
-        }
+        decoded.ok_or(Error::InvalidInput)?;
         budget.check()?;
         Ok(Self {
             origin: Origin {
@@ -286,8 +262,85 @@ impl<'a> Target<'a> {
     }
 }
 
+/// 解析两方向的 authority。客户端另外约束 IPv6 文本的规范拼写。
+fn parse_authority(
+    raw: &str,
+    parse_v6: impl FnOnce(&str) -> Option<Ipv6Addr>,
+) -> Option<(&str, Option<u16>, Option<IpAddr>)> {
+    let (host, port, literal) = if let Some(bracketed) = raw.strip_prefix('[') {
+        let (host, suffix) = bracketed.split_once(']')?;
+        let port = if suffix.is_empty() {
+            None
+        } else {
+            Some(suffix.strip_prefix(':')?)
+        };
+        (host, port, Some(IpAddr::V6(parse_v6(host)?)))
+    } else {
+        let (host, port) = raw
+            .split_once(':')
+            .map_or((raw, None), |(h, p)| (h, Some(p)));
+        let literal = host.parse::<Ipv4Addr>().ok().map(IpAddr::V4);
+        if literal.is_none() {
+            crate::tls::validate_hostname(host).ok()?;
+        }
+        (host, port, literal)
+    };
+    let port = match port {
+        None => None,
+        Some(port) if !port.starts_with('0') && port.bytes().all(|byte| byte.is_ascii_digit()) => {
+            Some(port.parse::<u16>().ok()?)
+        }
+        Some(_) => return None,
+    };
+    Some((host, port, literal))
+}
+
+/// Host authority 只参与语法判定。
+pub(super) fn valid_host(value: &[u8]) -> bool {
+    std::str::from_utf8(value).is_ok_and(|raw| {
+        parse_authority(raw, |text| {
+            text.parse::<Ipv6Addr>()
+                .ok()
+                .filter(|ip| ip.to_ipv4_mapped().is_none())
+        })
+        .is_some()
+    })
+}
+
+/// 校验路径和原始查询。仅向调用方交付一次解码的 UTF-8 路径。
+pub(super) fn decoded_path<'a, C>(
+    target: &str,
+    decoded: &'a mut [u8],
+    budget: &mut Budget<'_, C>,
+) -> Result<Option<&'a str>, C> {
+    let (path, query) = target.split_once('?').unwrap_or((target, ""));
+    let mut len = 0;
+    if !decode_target(path, true, budget, |byte| {
+        decoded[len] = byte;
+        len += 1;
+    })? {
+        return Ok(None);
+    }
+    budget.check()?;
+    let Ok(path) = std::str::from_utf8(&decoded[..len]) else {
+        return Ok(None);
+    };
+    if path.split('/').any(|part| matches!(part, "." | "..")) {
+        return Ok(None);
+    }
+    budget.check()?;
+    Ok(decode_target(query, false, budget, |_| {})?.then_some(path))
+}
+
 /// 在所有字段预检完成后才能构造发送头。正文由调用方保持借用。
 pub(super) struct SendHead(usize);
+
+/// 已完成状态、正文和全部字段预检的服务端回复。
+pub(super) struct ReplyHead {
+    head: SendHead,
+    status: u16,
+    length: Option<usize>,
+}
 
 impl SendHead {
     /// 校验应用输入和最终生成的头大小。
@@ -317,17 +370,63 @@ impl SendHead {
         {
             return Err(Error::Limit.into());
         }
-        let content_length = if has_length {
-            b"Content-Length: \r\n".len()
-                + 1
-                + input.body.len().checked_ilog10().unwrap_or(0) as usize
-        } else {
-            0
-        };
-        let mut generated = start + host + content_length + 2;
+        let generated = Self::fields(
+            start + host + length_line(has_length, input.body.len()) + 2,
+            input.headers,
+            budget,
+        )?;
+        if input.body.len() > BODY {
+            return Err(Error::Limit.into());
+        }
+        if !has_length && !input.body.is_empty() {
+            return Err(Error::InvalidInput.into());
+        }
+        budget.check()?;
+        Ok(generated)
+    }
+
+    /// 预检服务端状态、正文和唯一的生成头布局。
+    pub(super) fn validate_reply<C>(
+        status: u16,
+        head_request: bool,
+        headers: &[(&str, &str)],
+        body: &[u8],
+        budget: &mut Budget<'_, C>,
+    ) -> Result<ReplyHead, C> {
+        let empty = response_empty(status, head_request);
+        let has_length = !empty || status == 205;
+        if headers.len() > FIELDS - 1 - usize::from(has_length) {
+            return Err(Error::Limit.into());
+        }
+        let size = b"HTTP/1.1 000 \r\n".len()
+            + reason(status).len()
+            + CLOSE.len()
+            + length_line(has_length, body.len())
+            + 2;
+        let head = Self::fields(size, headers, budget)?;
+        if body.len() > BODY {
+            return Err(Error::Limit.into());
+        }
+        if empty && !body.is_empty() {
+            return Err(Error::InvalidInput.into());
+        }
+        budget.check()?;
+        Ok(ReplyHead {
+            head,
+            status,
+            length: has_length.then_some(body.len()),
+        })
+    }
+
+    /// 业务头按原始和生成的两种字节长度共用预检。
+    fn fields<C>(
+        mut generated: usize,
+        fields: &[(&str, &str)],
+        budget: &mut Budget<'_, C>,
+    ) -> Result<Self, C> {
         let mut raw = generated;
         let mut seen = [false; SINGLE_APP.len()];
-        for &(name, value) in input.headers {
+        for &(name, value) in fields {
             budget.check()?;
             let line = name.len().saturating_add(value.len()).saturating_add(4);
             if line > FIELD_LINE || line > HEAD - raw {
@@ -351,13 +450,6 @@ impl SendHead {
             raw += line;
             generated += name.len() + 4 + ows(value.as_bytes()).len();
         }
-        if input.body.len() > BODY || input.body.len() > ENCODED {
-            return Err(Error::Limit.into());
-        }
-        if !has_length && !input.body.is_empty() {
-            return Err(Error::InvalidInput.into());
-        }
-        budget.check()?;
         Ok(Self(generated))
     }
 
@@ -391,7 +483,17 @@ impl SendHead {
             write!(head, "Content-Length: {}\r\n", input.body.len())
                 .map_err(|_| Error::Internal)?;
         }
-        for &(name, value) in input.headers {
+        self.encode_fields(head, input.headers, budget)
+    }
+
+    /// 写入经过预检的业务头与终止空行，只使用已预约的容量。
+    fn encode_fields<C>(
+        self,
+        mut head: Vec<u8>,
+        fields: &[(&str, &str)],
+        budget: &mut Budget<'_, C>,
+    ) -> Result<Vec<u8>, C> {
+        for &(name, value) in fields {
             budget.check()?;
             head.extend_from_slice(name.as_bytes());
             head.extend_from_slice(b": ");
@@ -402,5 +504,48 @@ impl SendHead {
         debug_assert_eq!(head.len(), self.0);
         budget.check()?;
         Ok(head)
+    }
+}
+
+impl ReplyHead {
+    /// 使用预检确定的唯一定界和已预约的容量编码回复。
+    pub(super) fn encode<C>(
+        self,
+        headers: &[(&str, &str)],
+        budget: &mut Budget<'_, C>,
+    ) -> Result<Vec<u8>, C> {
+        let mut head = allocate(self.head.0)?;
+        let status = self.status;
+        write!(head, "HTTP/1.1 {status} {}\r\n", reason(status)).map_err(|_| Error::Internal)?;
+        head.extend_from_slice(CLOSE);
+        if let Some(length) = self.length {
+            write!(head, "Content-Length: {length}\r\n").map_err(|_| Error::Internal)?;
+        }
+        self.head.encode_fields(head, headers, budget)
+    }
+}
+
+/// 服务端在每次回复中声明关闭连接。
+const CLOSE: &[u8] = b"Connection: close\r\n";
+
+/// 计算唯一长度字段生成后的字节数。
+fn length_line(enabled: bool, length: usize) -> usize {
+    if enabled {
+        b"Content-Length: \r\n".len() + 1 + length.checked_ilog10().unwrap_or(0) as usize
+    } else {
+        0
+    }
+}
+
+/// 使用固定短语，调用方只提供数值状态。
+fn reason(status: u16) -> &'static str {
+    match status {
+        200 => "OK",
+        204 => "No Content",
+        205 => "Reset Content",
+        304 => "Not Modified",
+        404 => "Not Found",
+        500 => "Internal Server Error",
+        _ => "Status",
     }
 }

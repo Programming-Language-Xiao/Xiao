@@ -76,8 +76,8 @@ pub mod fmt;
 mod hash;
 /// B7 整块 SHA-2 HMAC 内核。
 mod hmac;
-/// B8 客户端内核和请求归属。由后续承载批次接入执行入口。
-#[allow(dead_code, reason = "B8-1 只交付 Runtime 私有入口")]
+/// B8 HTTP 内核和请求归属。由后续承载批次接入执行入口。
+#[allow(dead_code, reason = "B8-1 与 B8-2 交付 Runtime 私有入口")]
 mod http;
 /// JSON 与 TOML 共用的不可变值，以及两种格式的 Rust 文本入口。
 pub mod json_value;

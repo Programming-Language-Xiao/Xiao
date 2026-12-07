@@ -1,9 +1,11 @@
-# Runtime HTTP 客户端
+# Runtime HTTP/1.1 内核
 
 ## 职责
 
-每个 Runtime 请求独占 client 和响应代际。出站先检查归属、能力、运行控制和请求参数，随后在调用线程上推进可取消的名称解析、建连、收发与清退。响应通过完整消息边界和最后检查点后才进入请求资源表。
+每个 Runtime 请求独占监听器、出站 client、入站请求和出站响应的代际。收发在调用线程运行，共用语法依赖、消息边界、发送预检、运行控制和进程额度。应用在完整边界和最后检查点通过后取得请求或响应。
 
 ## 工程期
 
-B8-1 交付 HTTP/1.1 客户端私有入口。`client/` 包含有界同步传输，`unsupported.rs` 提供其他目标的入口拒绝。 [冻结契约](../../../../../../docs/DevDocs/20o-b8-0-freeze.md) · [B8-1 回执](../../../../../../docs/DevDocs/assets/20o-b8/entry-20261207-b8-1/README.md)
+- `client/` 提供出站 DNS、连接池、明文和 B7 TLS 传输。 [B8-1 回执](../../../../../../docs/DevDocs/assets/20o-b8/entry-20261207-b8-1/README.md)
+- `server/` 提供明文监听、同步拉取、回复与有序停机。 [B8-2 回执](../../../../../../docs/DevDocs/assets/20o-b8/entry-20261207-b8-2/README.md)
+- `unsupported.rs` 为其余构建目标提供宿主预检入口。 [冻结契约](../../../../../../docs/DevDocs/20o-b8-0-freeze.md)

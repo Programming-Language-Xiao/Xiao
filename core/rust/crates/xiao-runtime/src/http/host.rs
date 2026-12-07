@@ -1,7 +1,7 @@
 //! 非阻塞宿主套接字及调用线程上的有界等待。
 
 use std::io::{self, Read, Write};
-use std::net::{Ipv4Addr, SocketAddr, TcpStream, UdpSocket};
+use std::net::{Ipv4Addr, SocketAddr, TcpListener, TcpStream, UdpSocket};
 use std::sync::Arc;
 use std::time::Duration;
 
@@ -12,12 +12,17 @@ use windows_sys::Win32::Networking::WinSock::{
     POLLERR, POLLHUP, POLLIN, POLLNVAL, POLLOUT, WSAPOLLFD as PollFd,
 };
 
+use crate::RuntimeResult;
 use crate::concurrency::CancelHookRegistration;
 use crate::operation_control::Result;
 
+use super::Error;
 use super::budget::Budget;
 use super::limits::{SOCKET_LIMIT, Sockets};
-use super::{Error, IO_STEP};
+use super::protocol::IO_STEP;
+
+#[cfg(test)]
+use super::client::tests as observation;
 
 /// 每个方向申请的 socket 缓冲，实测计入平台开销。
 const BUFFER_BYTES: i32 = 64 * 1_024;
@@ -56,6 +61,7 @@ fn last_error() -> io::Error {
 pub(super) struct Interest(PollFd);
 
 impl Interest {
+    /// 初始化固定轮询数组的空位。
     pub(super) const EMPTY: Self = Self(PollFd {
         fd: 0,
         events: 0,
@@ -69,6 +75,16 @@ impl Interest {
             events: (if read { POLLIN } else { 0 }) | (if write { POLLOUT } else { 0 }),
             revents: 0,
         })
+    }
+
+    /// 监听接入事件。
+    pub(super) fn listener(listener: &TcpListener) -> Self {
+        Self::new(raw_socket(listener), true, false)
+    }
+
+    /// 监听某个已接入连接的收发事件。
+    pub(super) fn stream(stream: &TcpStream, write: bool) -> Self {
+        Self::new(raw_socket(stream), !write, write)
     }
 
     /// 读取登记的原始套接字号。
@@ -119,7 +135,7 @@ impl Wait {
         let lease = Arc::new(Sockets::reserve(2)?);
         let open = || -> io::Result<_> {
             #[cfg(test)]
-            super::tests::observe(super::tests::Event::Socket);
+            observation::observe(observation::Event::Socket);
             let reader = UdpSocket::bind((Ipv4Addr::LOCALHOST, 0))?;
             let sender = UdpSocket::bind((Ipv4Addr::LOCALHOST, 0))?;
             reader.set_nonblocking(true)?;
@@ -154,6 +170,16 @@ impl Wait {
         budget: &mut Budget<'_, C>,
     ) -> Result<(), C> {
         let timeout = budget.wait(timeout)?;
+        let result = self.poll_once(interests, timeout);
+        budget.result(result.map_err(Into::into))
+    }
+
+    /// 已持有描述符的调用方可在无检查点回调的短临界区内等待。
+    pub(super) fn poll_once(
+        &self,
+        interests: &mut [Interest],
+        timeout: Duration,
+    ) -> RuntimeResult<()> {
         let mut fds = [Interest::EMPTY.0; SOCKET_LIMIT + 1];
         for (item, interest) in fds.iter_mut().zip(interests.iter()) {
             *item = interest.0;
@@ -166,13 +192,12 @@ impl Wait {
         }
         let pending = &mut fds[..count];
         #[cfg(test)]
-        super::tests::observe(super::tests::Event::Poll);
+        observation::observe(observation::Event::Poll);
         let result = poll(pending, timeout);
         #[cfg(test)]
         if self.0.is_some() && pending[interests.len()].revents != 0 {
-            super::tests::observe(super::tests::Event::Wake);
+            observation::observe(observation::Event::Wake);
         }
-        budget.check()?;
         match result {
             Ok(()) => {}
             Err(error) if error.kind() == io::ErrorKind::Interrupted => {
@@ -188,7 +213,6 @@ impl Wait {
         {
             // 一个信号足以令检查点识别取消，清空唤醒 socket 防止忙轮询。
             let _ = wake.reader.recv(&mut [0; 32]);
-            budget.check()?;
         }
         for (interest, item) in interests.iter_mut().zip(pending) {
             if item.revents & POLLNVAL != 0 {
@@ -246,7 +270,7 @@ pub(super) fn dial<C>(
 ) -> Result<TcpStream, C> {
     budget.check()?;
     #[cfg(test)]
-    super::tests::observe(super::tests::Event::Socket);
+    observation::observe(observation::Event::Socket);
     let stream = budget.result(open_tcp(address).map_err(|_| Error::Io.into()))?;
     let fd = raw_socket(&stream);
     budget.result(buffers(fd).map_err(|_| Error::Io.into()))?;
@@ -275,7 +299,7 @@ pub(super) fn dial<C>(
 
 /// 单次真实读取至多 16 KiB，WouldBlock 走同一个可取消等待。
 pub(super) fn read<C>(
-    mut stream: &TcpStream,
+    stream: &TcpStream,
     output: &mut [u8],
     wait: &Wait,
     budget: &mut Budget<'_, C>,
@@ -284,9 +308,7 @@ pub(super) fn read<C>(
     debug_assert!(output.len() <= IO_STEP);
     loop {
         budget.check()?;
-        #[cfg(test)]
-        super::tests::observe(super::tests::Event::Read);
-        let result = stream.read(output);
+        let result = read_once(stream, output);
         budget.check()?;
         match result {
             Ok(count) => {
@@ -305,6 +327,14 @@ pub(super) fn read<C>(
     }
 }
 
+/// 读取一个非阻塞片段，调用方处理就绪、EOF 和清退。
+pub(super) fn read_once(mut stream: &TcpStream, output: &mut [u8]) -> io::Result<usize> {
+    debug_assert!(output.len() <= IO_STEP);
+    #[cfg(test)]
+    observation::observe(observation::Event::Read);
+    stream.read(output)
+}
+
 /// TLS 将宿主终止交给 B7 关闭通知及记录完整性检查。
 pub(super) fn disconnected(error: &io::Error) -> bool {
     matches!(
@@ -315,16 +345,14 @@ pub(super) fn disconnected(error: &io::Error) -> bool {
 
 /// 短写仅续写剩余后缀。
 pub(super) fn write<C>(
-    mut stream: &TcpStream,
+    stream: &TcpStream,
     mut input: &[u8],
     wait: &Wait,
     budget: &mut Budget<'_, C>,
 ) -> Result<(), C> {
     while !input.is_empty() {
         budget.check()?;
-        #[cfg(test)]
-        super::tests::observe(super::tests::Event::Write);
-        let result = stream.write(&input[..input.len().min(IO_STEP)]);
+        let result = write_once(stream, input);
         budget.check()?;
         match result {
             Ok(0) => return Err(Error::Io.into()),
@@ -340,6 +368,85 @@ pub(super) fn write<C>(
         }
     }
     Ok(())
+}
+
+/// 发送至多一个非阻塞片段。
+pub(super) fn write_once(mut stream: &TcpStream, input: &[u8]) -> io::Result<usize> {
+    #[cfg(test)]
+    observation::observe(observation::Event::Write);
+    stream.write(&input[..input.len().min(IO_STEP)])
+}
+
+/// 使用已预约的非阻塞 socket，按指定地址族独占监听。
+pub(super) fn listen<C>(address: SocketAddr, budget: &mut Budget<'_, C>) -> Result<TcpListener, C> {
+    budget.check()?;
+    #[cfg(test)]
+    observation::observe(observation::Event::Socket);
+    let socket = budget.result(open_tcp(address).map_err(|_| Error::Io.into()))?;
+    let fd = raw_socket(&socket);
+    let options = listen_options(fd, address);
+    budget.result(options.map_err(|_| Error::Io.into()))?;
+    #[cfg(test)]
+    observation::observe(observation::Event::Bind);
+    let bound = bind(fd, address);
+    budget.result(bound.map_err(|error| {
+        if error.kind() == io::ErrorKind::AddrInUse {
+            Error::AddressInUse.into()
+        } else {
+            Error::Io.into()
+        }
+    }))?;
+    #[cfg(unix)]
+    // SAFETY: fd 仍由 socket 持有，队列请求值固定为 16。
+    let code = unsafe { libc::listen(fd, 16) };
+    #[cfg(windows)]
+    // SAFETY: fd 仍由 socket 持有，队列请求值固定为 16。
+    let code = unsafe { windows_sys::Win32::Networking::WinSock::listen(fd as _, 16) };
+    budget.check()?;
+    if code < 0 {
+        return Err(Error::Io.into());
+    }
+    #[cfg(unix)]
+    let owned = std::os::fd::OwnedFd::from(socket);
+    #[cfg(windows)]
+    let owned = std::os::windows::io::OwnedSocket::from(socket);
+    Ok(TcpListener::from(owned))
+}
+
+/// 接入一个连接，额度由调用方在接入前预约。
+pub(super) fn accept(listener: &TcpListener) -> io::Result<(TcpStream, SocketAddr)> {
+    #[cfg(test)]
+    observation::observe(observation::Event::Accept);
+    listener.accept()
+}
+
+/// 限定每个已接入 socket 的缓冲与阻塞模式。
+pub(super) fn configure_accepted(stream: &TcpStream) -> io::Result<()> {
+    stream.set_nonblocking(true)?;
+    let fd = raw_socket(stream);
+    #[cfg(target_os = "macos")]
+    set_option(fd, libc::SO_NOSIGPIPE, 1)?;
+    buffers(fd)
+}
+
+/// 监听队列继承已限定的缓冲配置，IPv6 仅接入本地址族。
+fn listen_options(fd: Socket, address: SocketAddr) -> io::Result<()> {
+    #[cfg(windows)]
+    set_option(
+        fd,
+        windows_sys::Win32::Networking::WinSock::SO_EXCLUSIVEADDRUSE,
+        1,
+    )?;
+    if address.is_ipv6() {
+        #[cfg(unix)]
+        set_option_at(fd, libc::IPPROTO_IPV6, libc::IPV6_V6ONLY, 1)?;
+        #[cfg(windows)]
+        {
+            use windows_sys::Win32::Networking::WinSock::{IPPROTO_IPV6, IPV6_V6ONLY};
+            set_option_at(fd, IPPROTO_IPV6, IPV6_V6ONLY, 1)?;
+        }
+    }
+    buffers(fd)
 }
 
 /// 创建非阻塞、不可继承的 TCP socket。
@@ -415,11 +522,17 @@ fn open_tcp(address: SocketAddr) -> io::Result<TcpStream> {
 /// 在活动套接字上设置单个整数套接字选项。
 #[cfg(unix)]
 fn set_option(fd: Socket, name: i32, value: i32) -> io::Result<()> {
+    set_option_at(fd, libc::SOL_SOCKET, name, value)
+}
+
+/// 在活动套接字上设置指定协议层的选项。
+#[cfg(unix)]
+fn set_option_at(fd: Socket, level: i32, name: i32, value: i32) -> io::Result<()> {
     // SAFETY: 调用期间 fd 存活，value 是指定大小的整数选项。
     let result = unsafe {
         libc::setsockopt(
             fd,
-            libc::SOL_SOCKET,
+            level,
             name,
             (&raw const value).cast(),
             size_of::<i32>() as _,
@@ -435,12 +548,23 @@ fn set_option(fd: Socket, name: i32, value: i32) -> io::Result<()> {
 /// 在活动套接字上设置单个整数套接字选项。
 #[cfg(windows)]
 fn set_option(fd: Socket, name: i32, value: i32) -> io::Result<()> {
-    use windows_sys::Win32::Networking::WinSock::{SOL_SOCKET, setsockopt};
+    set_option_at(
+        fd,
+        windows_sys::Win32::Networking::WinSock::SOL_SOCKET,
+        name,
+        value,
+    )
+}
+
+/// 在活动套接字上设置指定协议层的选项。
+#[cfg(windows)]
+fn set_option_at(fd: Socket, level: i32, name: i32, value: i32) -> io::Result<()> {
+    use windows_sys::Win32::Networking::WinSock::setsockopt;
     // SAFETY: 调用期间 fd 存活，value 是指定大小的整数选项。
     let result = unsafe {
         setsockopt(
             fd as _,
-            SOL_SOCKET,
+            level,
             name,
             (&raw const value).cast(),
             size_of::<i32>() as _,
@@ -495,8 +619,30 @@ pub(super) fn buffer_bytes(stream: &TcpStream) -> io::Result<usize> {
 }
 
 /// 把已批准的数值地址交给非阻塞 connect。
-#[cfg(unix)]
 fn start_connect(fd: Socket, address: SocketAddr) -> io::Result<()> {
+    #[cfg(unix)]
+    let operation = libc::connect;
+    #[cfg(windows)]
+    let operation = windows_sys::Win32::Networking::WinSock::connect;
+    address_call(fd, address, operation)
+}
+
+/// 把已批准的数值地址交给显式 bind。
+fn bind(fd: Socket, address: SocketAddr) -> io::Result<()> {
+    #[cfg(unix)]
+    let operation = libc::bind;
+    #[cfg(windows)]
+    let operation = windows_sys::Win32::Networking::WinSock::bind;
+    address_call(fd, address, operation)
+}
+
+/// 按对应的宿主地址族构建原生数值地址。
+#[cfg(unix)]
+fn address_call(
+    fd: Socket,
+    address: SocketAddr,
+    operation: unsafe extern "C" fn(Socket, *const libc::sockaddr, libc::socklen_t) -> i32,
+) -> io::Result<()> {
     let result = match address {
         SocketAddr::V4(address) => {
             // SAFETY: 全零初始化包含平台特有的保留字段。
@@ -510,7 +656,7 @@ fn start_connect(fd: Socket, address: SocketAddr) -> io::Result<()> {
             }
             // SAFETY: raw 为与长度一致的 IPv4 地址，fd 在调用期间存活。
             unsafe {
-                libc::connect(
+                operation(
                     fd,
                     (&raw const raw).cast(),
                     size_of::<libc::sockaddr_in>() as _,
@@ -529,7 +675,7 @@ fn start_connect(fd: Socket, address: SocketAddr) -> io::Result<()> {
             }
             // SAFETY: raw 为与长度一致的 IPv6 地址，fd 在调用期间存活。
             unsafe {
-                libc::connect(
+                operation(
                     fd,
                     (&raw const raw).cast(),
                     size_of::<libc::sockaddr_in6>() as _,
@@ -544,9 +690,17 @@ fn start_connect(fd: Socket, address: SocketAddr) -> io::Result<()> {
     }
 }
 
-/// 把已批准的数值地址交给非阻塞 connect。
+/// 按对应的宿主地址族构建原生数值地址。
 #[cfg(windows)]
-fn start_connect(fd: Socket, address: SocketAddr) -> io::Result<()> {
+fn address_call(
+    fd: Socket,
+    address: SocketAddr,
+    operation: unsafe extern "system" fn(
+        windows_sys::Win32::Networking::WinSock::SOCKET,
+        *const windows_sys::Win32::Networking::WinSock::SOCKADDR,
+        i32,
+    ) -> i32,
+) -> io::Result<()> {
     use windows_sys::Win32::Networking::WinSock::*;
     let result = match address {
         SocketAddr::V4(address) => {
@@ -562,7 +716,7 @@ fn start_connect(fd: Socket, address: SocketAddr) -> io::Result<()> {
             };
             // SAFETY: raw 为与长度一致的 IPv4 地址，fd 在调用期间存活。
             unsafe {
-                connect(
+                operation(
                     fd as _,
                     (&raw const raw).cast(),
                     size_of::<SOCKADDR_IN>() as i32,
@@ -582,7 +736,7 @@ fn start_connect(fd: Socket, address: SocketAddr) -> io::Result<()> {
             };
             // SAFETY: raw 为与长度一致的 IPv6 地址，fd 在调用期间存活。
             unsafe {
-                connect(
+                operation(
                     fd as _,
                     (&raw const raw).cast(),
                     size_of::<SOCKADDR_IN6>() as i32,

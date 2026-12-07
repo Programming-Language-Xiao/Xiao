@@ -1,25 +1,15 @@
 //! Runtime 请求所有权、入场、同步交换与提交。
 
-/// 共享的 HTTP 操作期限及检查点。
-mod budget;
 /// 调用线程的 DNS 查询和地址快照。
 mod dns;
-/// 严格收帧边界与物化。
-mod framing;
-/// 平台 socket 原语与真实唤醒。
-mod host;
-/// 进程额度、内存预约和速率窗。
-mod limits;
 /// 按请求归属维护的空闲连接。
 mod pool;
-/// 冻结的 URL、方法与发送预检。
-mod protocol;
 /// 明文和 B7 TLS 传输适配。
 mod transport;
 
 /// 隔离回环验收。
 #[cfg(test)]
-mod tests;
+pub(super) mod tests;
 
 use std::cell::{Cell, RefCell};
 use std::fmt;
@@ -32,21 +22,25 @@ use std::thread::{self, ThreadId};
 use std::time::{Duration, Instant};
 
 use crate::csprng::Slot;
-use crate::operation_control::{CHECKPOINT_BYTES, Failure, Result};
+use crate::operation_control::{Failure, Result};
 use crate::time::TimeContext;
-use crate::{ALLOCATION_CODE, RuntimeError, RuntimeErrorKind, RuntimeResult};
+use crate::{RuntimeError, RuntimeResult};
 
-use self::budget::{Budget, DRAIN};
-use self::framing::{Frame, Message};
-use self::host::Wait;
-use self::limits::{
-    CLIENT_LIMIT, ConnectionSlot, IDLE_LIMIT, Memory, RESPONSE_BYTES, RESPONSE_LIMIT, Sockets,
-    WORK_BYTES, active_slot, client_slot, response_slot,
-};
 use self::pool::{CONNECTION_LIFE, ClientId, Connection};
-use self::protocol::{IO_STEP, Scheme, SendHead, Target};
 use self::transport::Flow;
-use super::{Error, Request, Run, capability};
+use super::budget::{Budget, DRAIN};
+use super::framing::{Frame, Message};
+use super::host::{self, Wait};
+use super::limits::{
+    self, CLIENT_LIMIT, ConnectionSlot, IDLE_LIMIT, Memory, RESPONSE_BYTES, RESPONSE_LIMIT,
+    Sockets, WORK_BYTES, active_slot, client_slot, response_slot,
+};
+use super::protocol::{self, Scheme, SendHead, Target};
+use super::server::{DrainServers, Servers};
+use super::{
+    Error, Request, Run, allocate, allocation_error, capability, checkpoint, copy_body,
+    copy_headers,
+};
 
 /// 全部数值 TCP 尝试共享的连接阶段预算。
 const CONNECT_TIME: Duration = Duration::from_secs(3);
@@ -62,7 +56,7 @@ static NEXT_REQUEST: AtomicU64 = AtomicU64::new(1);
 
 /// 绑定进程、线程和运行请求的所有权。
 #[derive(Clone, Copy, PartialEq, Eq)]
-struct Owner {
+pub(super) struct Owner {
     process: u32,
     thread: ThreadId,
     request: u64,
@@ -70,10 +64,10 @@ struct Owner {
 
 /// 带代际的线程局部槽身份。
 #[derive(Clone, Copy)]
-struct Identity {
-    owner: Owner,
-    index: usize,
-    generation: u64,
+pub(super) struct Identity {
+    pub(super) owner: Owner,
+    pub(super) index: usize,
+    pub(super) generation: u64,
     _thread_local: PhantomData<Rc<()>>,
 }
 
@@ -101,18 +95,29 @@ impl fmt::Debug for HttpResponse {
 
 /// 受控宿主可在任何线程开始有序停机，已有请求至多用完两秒。
 #[derive(Default)]
-pub(crate) struct HttpDrain(OnceLock<Instant>);
+pub(crate) struct HttpDrain {
+    pub(super) deadline: OnceLock<Instant>,
+    pub(super) servers: DrainServers,
+}
 
 impl HttpDrain {
     /// 停止入场并立即回收关联的空闲资源。
     pub(crate) fn start(&self) {
-        self.0.get_or_init(|| Instant::now() + DRAIN);
+        self.deadline.get_or_init(|| Instant::now() + DRAIN);
         pool::discard_draining(self);
+        self.servers.stop();
+    }
+
+    /// 受控宿主线程完成有序停机并关闭仍占用的服务端套接字。
+    pub(crate) fn finish(&self) {
+        self.start();
+        self.servers
+            .finish(*self.deadline.get().expect("已开始排空"));
     }
 
     /// 查询请求是否已开始有序停机。
-    fn started(&self) -> bool {
-        self.0.get().is_some()
+    pub(super) fn started(&self) -> bool {
+        self.deadline.get().is_some()
     }
 }
 
@@ -133,10 +138,11 @@ struct Response {
 
 /// 单次 Runtime 请求的 HTTP 所有权和物化额度。
 pub(crate) struct HttpRuntime {
-    owner: Owner,
+    pub(super) owner: Owner,
     clock: Arc<TimeContext>,
-    drain: Arc<HttpDrain>,
-    allocated: Arc<AtomicUsize>,
+    pub(super) drain: Arc<HttpDrain>,
+    pub(super) allocated: Arc<AtomicUsize>,
+    pub(super) servers: Servers,
     next_generation: Cell<u64>,
     clients: RefCell<[Option<Client>; CLIENT_LIMIT]>,
     responses: RefCell<[Option<Response>; RESPONSE_LIMIT]>,
@@ -162,6 +168,7 @@ impl HttpRuntime {
             clock,
             drain,
             allocated: Arc::new(AtomicUsize::new(0)),
+            servers: Servers::default(),
             next_generation: Cell::new(1),
             clients: RefCell::new([const { None }; CLIENT_LIMIT]),
             responses: RefCell::new([const { None }; RESPONSE_LIMIT]),
@@ -258,7 +265,7 @@ impl HttpRuntime {
             run,
             start,
             Duration::from_millis(input.timeout_ms as u64),
-            Some(&self.drain.0),
+            Some(&self.drain.deadline),
             &live,
         );
         budget.check()?;
@@ -447,7 +454,13 @@ impl HttpRuntime {
         } else {
             [const { None }; IDLE_LIMIT]
         };
-        let mut budget = Budget::new(run, Instant::now(), DRAIN, Some(&self.drain.0), &|| true);
+        let mut budget = Budget::new(
+            run,
+            Instant::now(),
+            DRAIN,
+            Some(&self.drain.deadline),
+            &|| true,
+        );
         let result = close(connections, &mut budget);
         drop(closed);
         budget.result(result)
@@ -470,22 +483,10 @@ impl HttpRuntime {
     ) -> Result<Vec<(String, String)>, C> {
         self.response(response, &mut run, |message, run| {
             let copy = Memory::reserve(&self.allocated, RESPONSE_BYTES)?;
-            let mut result = allocate(message.headers.len())?;
-            for (name, value) in &message.headers {
-                checkpoint(run)?;
-                let mut name_copy = String::new();
-                let mut value_copy = String::new();
-                name_copy
-                    .try_reserve_exact(name.len())
-                    .map_err(|_| allocation_error())?;
-                value_copy
-                    .try_reserve_exact(value.len())
-                    .map_err(|_| allocation_error())?;
-                name_copy.push_str(name);
-                value_copy.push_str(value);
-                result.push((name_copy, value_copy));
-            }
-            Ok((result, Some(copy)))
+            Ok((
+                copy_headers(&message.headers, || checkpoint(run))?,
+                Some(copy),
+            ))
         })
     }
 
@@ -497,12 +498,7 @@ impl HttpRuntime {
     ) -> Result<Vec<u8>, C> {
         self.response(response, &mut run, |message, run| {
             let copy = Memory::reserve(&self.allocated, message.body.len())?;
-            let mut result = allocate(message.body.len())?;
-            for bytes in message.body.chunks(CHECKPOINT_BYTES) {
-                checkpoint(run)?;
-                result.extend_from_slice(bytes);
-            }
-            Ok((result, Some(copy)))
+            Ok((copy_body(&message.body, || checkpoint(run))?, Some(copy)))
         })
     }
 
@@ -559,7 +555,7 @@ impl HttpRuntime {
     }
 
     /// 在能力和材料访问前验证运行所有权。
-    fn check_owner(&self, owner: Owner) -> RuntimeResult<()> {
+    pub(super) fn check_owner(&self, owner: Owner) -> RuntimeResult<()> {
         if owner.process != std::process::id() || self.owner.process != owner.process {
             return Err(RuntimeError::resource_closed());
         }
@@ -573,7 +569,7 @@ impl HttpRuntime {
     }
 
     /// 取得指定槽唯一的下一代身份。
-    fn identity(&self, index: usize) -> RuntimeResult<Identity> {
+    pub(super) fn identity(&self, index: usize) -> RuntimeResult<Identity> {
         let generation = self.next_generation.get();
         self.next_generation
             .set(generation.checked_add(1).ok_or(Error::Internal)?);
@@ -675,24 +671,4 @@ fn close<C>(
         }
     }
     outcome
-}
-
-/// 保留 B3 检查点的原始中断身份。
-fn checkpoint<C>(run: &mut Run<'_, C>) -> Result<(), C> {
-    (run.checkpoint)().map_err(Failure::Interrupted)
-}
-
-/// 以既有 Runtime 分配错误报告 HTTP 缓冲失败。
-pub(super) fn allocation_error() -> RuntimeError {
-    RuntimeError::new(
-        RuntimeErrorKind::Resource,
-        ALLOCATION_CODE,
-        "runtime.allocation",
-        "无法分配 HTTP 缓冲",
-    )
-}
-
-/// 在既有内存预约内申请具体缓冲容量。
-pub(super) fn allocate<T>(count: usize) -> RuntimeResult<Vec<T>> {
-    crate::crypto::reserve(count, "无法分配 HTTP 缓冲")
 }

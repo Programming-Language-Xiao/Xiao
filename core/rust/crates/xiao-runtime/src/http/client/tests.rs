@@ -45,7 +45,7 @@ type Outcome<T> = Result<T, &'static str>;
 
 /// 测试线程内统计的宿主入口及取消事件。
 #[derive(Clone, Copy)]
-pub(super) enum Event {
+pub(in crate::http) enum Event {
     Resolver,
     DnsCancelled,
     Dial,
@@ -55,10 +55,12 @@ pub(super) enum Event {
     Read,
     Write,
     Tls,
+    Bind,
+    Accept,
 }
 
 thread_local! {
-    static EVENTS: Cell<[usize; 9]> = const { Cell::new([0; 9]) };
+    static EVENTS: Cell<[usize; 11]> = const { Cell::new([0; 11]) };
     static RESOLVER_SOCKET: Cell<Option<host::Socket>> = const { Cell::new(None) };
     static PEAK_SOCKET_BYTES: Cell<usize> = const { Cell::new(0) };
 }
@@ -74,14 +76,14 @@ pub(super) fn record_buffers(bytes: usize) {
 }
 
 /// 按事件累计测试线程的调用量。
-pub(super) fn observe(event: Event) {
+pub(in crate::http) fn observe(event: Event) {
     let mut events = EVENTS.get();
     events[event as usize] += 1;
     EVENTS.set(events);
 }
 
 /// 读取单个宿主观测事件的计数。
-fn count(event: Event) -> usize {
+pub(in crate::http) fn count(event: Event) -> usize {
     EVENTS.get()[event as usize]
 }
 
@@ -205,6 +207,7 @@ fn with_peer<T>(peer: impl FnOnce(TcpStream) + Send, client: impl FnOnce(&str) -
 /// 依次运行回环正负例并核对进程资源归零。
 #[test]
 fn b8_1_http_client() {
+    let _lock = crate::http::limits::TEST_LOCK.lock().unwrap();
     let before = limits::snapshot();
     preflight();
     positive_and_reuse();

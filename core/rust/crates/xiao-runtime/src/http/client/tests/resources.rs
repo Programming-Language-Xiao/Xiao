@@ -1,6 +1,6 @@
 //! 资源边界、连接寿命与按需清退的集成检查。
 
-use crate::http::client::protocol::{BODY, Host};
+use crate::http::protocol::{BODY, Host};
 
 use super::*;
 

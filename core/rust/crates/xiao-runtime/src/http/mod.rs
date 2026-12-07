@@ -1,9 +1,12 @@
-//! B8 HTTP/1.1 客户端的 Runtime 私有入口。
+//! B8 HTTP/1.1 客户端和服务端的 Runtime 私有入口。
 
 use std::time::Instant;
 
-use crate::operation_control::CheckpointResult;
-use crate::{RuntimeCancellation, RuntimeError, RuntimeErrorKind, RuntimeResult};
+use crate::operation_control::{CHECKPOINT_BYTES, CheckpointResult, Failure, Result};
+use crate::{ALLOCATION_CODE, RuntimeCancellation, RuntimeError, RuntimeErrorKind, RuntimeResult};
+
+/// 小写名称和原序同名值组成的独立头列表。
+type Headers = Vec<(String, String)>;
 
 /// 运行控制沿 B3 原有错误通道交付。令牌可直接唤醒宿主轮询。
 pub(crate) struct Run<'a, C> {
@@ -29,6 +32,7 @@ enum Error {
     Protocol,
     Unsupported,
     TargetDenied,
+    AddressInUse,
     Dns,
     Connect,
     Io,
@@ -75,6 +79,12 @@ impl From<Error> for RuntimeError {
                 "runtime.http_target_denied",
                 "HTTP 目的地址被拒绝",
                 other,
+            ),
+            Error::AddressInUse => (
+                "HTTP_ADDRESS_IN_USE",
+                "runtime.http_address_in_use",
+                "HTTP 监听地址已占用",
+                resource,
             ),
             Error::Dns => (
                 "HTTP_DNS_FAILED",
@@ -158,13 +168,111 @@ fn capability(mask: u64, tls: bool) -> RuntimeResult<()> {
     Ok(())
 }
 
-/// 三个冻结目标使用同一个客户端，宿主原语按目标编译。
+/// 保留 B3 检查点的原始中断身份。
+fn checkpoint<C>(run: &mut Run<'_, C>) -> Result<(), C> {
+    (run.checkpoint)().map_err(Failure::Interrupted)
+}
+
+/// 以既有 Runtime 分配错误报告 HTTP 缓冲失败。
+fn allocation_error() -> RuntimeError {
+    RuntimeError::new(
+        RuntimeErrorKind::Resource,
+        ALLOCATION_CODE,
+        "runtime.allocation",
+        "无法分配 HTTP 缓冲",
+    )
+}
+
+/// 在既有内存预约内申请具体缓冲容量。
+fn allocate<T>(count: usize) -> RuntimeResult<Vec<T>> {
+    crate::crypto::reserve(count, "无法分配 HTTP 缓冲")
+}
+
+/// 在调用方的预约内复制字符串，逐段观察运行控制。
+fn copy_string<C>(source: &str, mut check: impl FnMut() -> Result<(), C>) -> Result<String, C> {
+    String::from_utf8(copy_body(source.as_bytes(), &mut check)?).map_err(|_| Error::Internal.into())
+}
+
+/// 在调用方的预约内复制物化正文。
+fn copy_body<C>(source: &[u8], mut check: impl FnMut() -> Result<(), C>) -> Result<Vec<u8>, C> {
+    let mut result = allocate(source.len())?;
+    for bytes in source.chunks(CHECKPOINT_BYTES) {
+        check()?;
+        result.extend_from_slice(bytes);
+    }
+    Ok(result)
+}
+
+/// 在调用方的预约内按原序复制头字段。
+fn copy_headers<C>(
+    source: &Headers,
+    mut check: impl FnMut() -> Result<(), C>,
+) -> Result<Headers, C> {
+    let mut result = allocate(source.len())?;
+    for (name, value) in source {
+        result.push((
+            copy_string(name, &mut check)?,
+            copy_string(value, &mut check)?,
+        ));
+    }
+    Ok(result)
+}
+
+/// 共用的 HTTP 操作期限及检查点。
+#[cfg(any(
+    all(target_os = "windows", target_arch = "x86_64", target_env = "msvc"),
+    all(target_os = "linux", target_arch = "x86_64", target_env = "gnu"),
+    all(target_os = "macos", target_arch = "aarch64"),
+))]
+mod budget;
+
+/// 调用线程上的客户端交换。
 #[cfg(any(
     all(target_os = "windows", target_arch = "x86_64", target_env = "msvc"),
     all(target_os = "linux", target_arch = "x86_64", target_env = "gnu"),
     all(target_os = "macos", target_arch = "aarch64"),
 ))]
 mod client;
+
+/// 严格收帧与完整物化。
+#[cfg(any(
+    all(target_os = "windows", target_arch = "x86_64", target_env = "msvc"),
+    all(target_os = "linux", target_arch = "x86_64", target_env = "gnu"),
+    all(target_os = "macos", target_arch = "aarch64"),
+))]
+mod framing;
+
+/// 平台 socket 原语与取消唤醒。
+#[cfg(any(
+    all(target_os = "windows", target_arch = "x86_64", target_env = "msvc"),
+    all(target_os = "linux", target_arch = "x86_64", target_env = "gnu"),
+    all(target_os = "macos", target_arch = "aarch64"),
+))]
+mod host;
+
+/// 进程额度、内存预约和速率窗。
+#[cfg(any(
+    all(target_os = "windows", target_arch = "x86_64", target_env = "msvc"),
+    all(target_os = "linux", target_arch = "x86_64", target_env = "gnu"),
+    all(target_os = "macos", target_arch = "aarch64"),
+))]
+mod limits;
+
+/// 冻结的目标、方法和发送预检。
+#[cfg(any(
+    all(target_os = "windows", target_arch = "x86_64", target_env = "msvc"),
+    all(target_os = "linux", target_arch = "x86_64", target_env = "gnu"),
+    all(target_os = "macos", target_arch = "aarch64"),
+))]
+mod protocol;
+
+/// 调用线程上的服务端接入、回复与关闭。
+#[cfg(any(
+    all(target_os = "windows", target_arch = "x86_64", target_env = "msvc"),
+    all(target_os = "linux", target_arch = "x86_64", target_env = "gnu"),
+    all(target_os = "macos", target_arch = "aarch64"),
+))]
+mod server;
 
 /// 其他目标保留能力和所有权顺序，并在访问宿主前报告平台错误。
 #[cfg(not(any(
@@ -177,3 +285,21 @@ mod client;
 
 #[allow(unused_imports, reason = "由后续承载批次使用")]
 pub(crate) use client::{HttpClient, HttpDrain, HttpResponse, HttpRuntime};
+
+/// 缺宿主接线的目标也保留服务端的私有签名。
+#[cfg(not(any(
+    all(target_os = "windows", target_arch = "x86_64", target_env = "msvc"),
+    all(target_os = "linux", target_arch = "x86_64", target_env = "gnu"),
+    all(target_os = "macos", target_arch = "aarch64"),
+)))]
+#[allow(unused_imports, reason = "由后续承载批次使用")]
+pub(crate) use client::{HttpRequest, HttpServer};
+
+/// 三个目标上的服务端句柄由同一私有内核交付。
+#[cfg(any(
+    all(target_os = "windows", target_arch = "x86_64", target_env = "msvc"),
+    all(target_os = "linux", target_arch = "x86_64", target_env = "gnu"),
+    all(target_os = "macos", target_arch = "aarch64"),
+))]
+#[allow(unused_imports, reason = "由后续承载批次使用")]
+pub(crate) use server::{HttpRequest, HttpServer};

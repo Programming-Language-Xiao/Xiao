@@ -13,10 +13,10 @@ use c_ares::{
 use crate::operation_control::Result;
 
 use super::Error;
-use super::budget::Budget;
 use super::host::{Interest, Wait};
 use super::limits::{SOCKET_LIMIT, Sockets, dns_slot};
 use super::protocol::Target;
+use crate::http::budget::Budget;
 
 /// 去重前允许的 DNS 地址记录数。
 const MAX_RECORDS: usize = 16;

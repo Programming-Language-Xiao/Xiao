@@ -9,11 +9,11 @@ use crate::operation_control::{CHECKPOINT_BYTES, CHECKPOINT_NODES, Failure, Resu
 use crate::time::TimeContext;
 use crate::{ALLOCATION_CODE, RuntimeValue, StringHandle, tls};
 
-use super::budget::{Budget, DRAIN};
-use super::framing::Frame;
 use super::host::{self, Wait};
 use super::protocol::{ALPN, IO_STEP, Origin};
 use super::{Error, allocate};
+use crate::http::budget::{Budget, DRAIN};
+use crate::http::framing::Frame;
 
 /// B7 会话及其已经获得的不可变授权。
 struct Tls {

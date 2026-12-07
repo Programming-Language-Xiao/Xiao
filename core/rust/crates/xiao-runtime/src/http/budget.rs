@@ -5,14 +5,14 @@ use std::time::{Duration, Instant};
 
 use crate::operation_control::{Failure, Result};
 
-use super::super::{Error, Run};
+use super::{Error, Run};
 
 /// 读写阶段连续无实际传输进度的最长时间。
 pub(super) const NO_PROGRESS: Duration = Duration::from_secs(1);
 /// 有序停机和单次关闭共享的最长清退预算。
 pub(super) const DRAIN: Duration = Duration::from_secs(2);
 /// 与 B3 宿主等待一致的最长安全点间隔。
-const CHECK_INTERVAL: Duration = Duration::from_millis(5);
+pub(super) const CHECK_INTERVAL: Duration = Duration::from_millis(5);
 
 /// 为一次交换保留运行控制及逐层收紧的绝对期限。
 pub(super) struct Budget<'a, C> {
@@ -34,7 +34,16 @@ impl<'a, C> Budget<'a, C> {
         drain: Option<&'a OnceLock<Instant>>,
         live: &'a dyn Fn() -> bool,
     ) -> Self {
-        let absolute = start + total;
+        Self::until(run, start + total, drain, live)
+    }
+
+    /// 为已接入交换保留原拉取阶段确定的绝对期限。
+    pub(super) fn until<'run: 'a>(
+        run: Run<'run, C>,
+        absolute: Instant,
+        drain: Option<&'a OnceLock<Instant>>,
+        live: &'a dyn Fn() -> bool,
+    ) -> Self {
         let Run {
             checkpoint,
             deadline,
@@ -104,8 +113,15 @@ impl<'a, C> Budget<'a, C> {
 
     /// 为 B7 选取绝对预算，保留根、总期限及池寿命。
     pub(super) fn session_deadline(&self) -> Instant {
+        self.connection
+            .map_or(self.session_deadline_without_connection(), |connection| {
+                connection.min(self.session_deadline_without_connection())
+            })
+    }
+
+    /// 根、总期限和停机期限，供读取完成后保留而阶段期限不再适用。
+    pub(super) fn session_deadline_without_connection(&self) -> Instant {
         [
-            self.connection,
             self.run.deadline,
             self.drain.and_then(|value| value.get().copied()),
         ]
@@ -115,7 +131,7 @@ impl<'a, C> Budget<'a, C> {
     }
 
     /// 计算当前阶段和连续无进度窗口的共同截止。
-    fn deadline(&self) -> Instant {
+    pub(super) fn deadline(&self) -> Instant {
         let end = self.session_deadline().min(self.phase);
         self.progress.map_or(end, |progress| end.min(progress))
     }
