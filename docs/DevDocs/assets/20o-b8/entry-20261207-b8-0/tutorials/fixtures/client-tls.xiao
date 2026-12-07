@@ -1,0 +1,13 @@
+import std.http as http
+from std.args import argv
+
+client = http.client_open()
+try
+    response = http.request_tls(client, "GET", argv()[0], [], [], 5000)
+    try
+        print(http.response_status(response))
+        print(len(http.response_body(response)))
+    finally
+        http.response_close(response)
+finally
+    http.client_close(client)

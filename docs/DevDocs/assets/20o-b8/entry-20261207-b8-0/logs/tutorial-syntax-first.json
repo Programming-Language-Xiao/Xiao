@@ -1,0 +1,59 @@
+{
+  "baseline": "df03fe0a4e9c89c2b2dac6394abc4cec449ae3ed",
+  "scope": "baseline parser syntax only",
+  "build_argv": [
+    "cargo",
+    "+1.96.0",
+    "build",
+    "--locked",
+    "--manifest-path",
+    "core/rust/Cargo.toml",
+    "--package",
+    "xiao-syntax"
+  ],
+  "cargo_home": "target/b8-0/cargo",
+  "target_dir": "target/b8-0/syntax/target",
+  "compile_argv": [
+    "rustc",
+    "+1.96.0",
+    "--edition=2024",
+    "docs\\DevDocs\\assets\\20o-b8\\entry-20261207-b8-0\\probe\\tutorial-syntax.rs",
+    "-L",
+    "dependency=target\\b8-0\\syntax\\target\\debug\\deps",
+    "-o",
+    "target\\b8-0\\syntax\\tutorial-syntax.exe",
+    "--extern",
+    "xiao_syntax=target\\b8-0\\syntax\\target\\debug\\deps\\libxiao_syntax-53d6de72529a82f8.rlib",
+    "--extern",
+    "xiao_source=target\\b8-0\\syntax\\target\\debug\\deps\\libxiao_source-7d1fe06ebb54935a.rlib"
+  ],
+  "compile_exit": 0,
+  "exe_sha256": "06b3befbc589de141aa26a1db53d4d8de50f89fb34eff25048068bc30eeb8c37",
+  "cases": [
+    {
+      "file": "client-tls-std.xiao",
+      "sha256": "aa18c82f2ab9a1514b4f4d8adff62f0566e7f2a343156ae5e9e40f71d7911caa"
+    },
+    {
+      "file": "client-tls-stdlib.xiao",
+      "sha256": "d5ddb3ba712db134363c9a42bdc8be28f13c551d0a0ae7bd8923369a619d1121"
+    },
+    {
+      "file": "client-std.xiao",
+      "sha256": "06fa18ba3502a11b584284cff2d43b8e931abd0be93dac3339dd98130180dfb6"
+    },
+    {
+      "file": "client-stdlib.xiao",
+      "sha256": "e0360947b971334ff014b552e6c0c96cf4b551cae49868fc1069858e0b553835"
+    },
+    {
+      "file": "server-std.xiao",
+      "sha256": "08e53f0743b0284d059cb9aaef44448646035671051c6fc4470e95653f2c3066"
+    },
+    {
+      "file": "server-stdlib.xiao",
+      "sha256": "ab8be4f9c0ab9af17ad0b60437b44d0ec2db2869313937e94b62e32dd7bbbfb5"
+    }
+  ],
+  "parse_exit": 1
+}

@@ -1,0 +1,8 @@
+[package]
+name = "b8-probe-actix-http"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+actix-http = { version = "=3.22.3", default-features = false }

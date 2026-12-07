@@ -1,0 +1,356 @@
+{
+  "schema_version": 1,
+  "stage": "B8-0",
+  "status": "snapshot_only_pending_independent_review",
+  "rustsec": {
+    "source": "https://github.com/RustSec/advisory-db",
+    "commit": "7720381ba9643c278c87f0a39c94c5e129d1522d",
+    "commit_time": "2026-12-05T00:15:37+01:00",
+    "advisories_loaded": 1617,
+    "tool": "cargo-audit 0.23.0",
+    "tool_sha256": "372ff3dfc6a590c3d81ff023a9f93fd0e2c0b81b7707abbecbf84efac9f7eb06",
+    "argv_template": [
+      "cargo-audit",
+      "audit",
+      "--db",
+      "<snapshot>",
+      "--no-fetch",
+      "--no-yanked",
+      "--deny",
+      "warnings",
+      "--format",
+      "json",
+      "--file",
+      "<candidate Cargo.lock>"
+    ],
+    "yanked_checked_by": "独立校验候选实际 sparse index，见 candidates.json / supply.zip。"
+  },
+  "scans": {
+    "hyper": {
+      "lock": "probe/hyper/Cargo.lock",
+      "lock_sha256": "3bfab87f9e8fa71bfd8090d91b6675c7cb867eb6ccd56790c5a7961118899a30",
+      "exit": 0,
+      "vulnerabilities": 0,
+      "warnings": {},
+      "packages_including_probe": 15,
+      "raw": {
+        "logs/rustsec-hyper.json": "0ead551e83b1aa0b7a7aed51e4af2855049fb150ca4f848c0e971b2b58e7384c",
+        "logs/rustsec-hyper.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "github_exact_query": {
+        "url": "https://api.github.com/advisories?ecosystem=rust&affects=hyper%401.13.0&per_page=100",
+        "status": 200,
+        "http_date": "Mon, 07 Dec 2026 01:56:24 GMT",
+        "more_pages": false,
+        "result_ids": [],
+        "response_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "upstream_publication": {
+        "url": "https://api.github.com/repos/hyperium/hyper/security-advisories?per_page=100",
+        "status": 200,
+        "http_date": "Mon, 07 Dec 2026 01:56:24 GMT",
+        "more_pages": false,
+        "response_sha256": "a2fc826c71b2128c31e4108656fbc7d1485b3840e119dbb5c2151345ee19997d",
+        "records": [
+          {
+            "id": "GHSA-q83h-524g-xf6h",
+            "cve": null,
+            "severity": "low",
+            "url": "https://github.com/hyperium/hyper/security/advisories/GHSA-q83h-524g-xf6h",
+            "published_at": "2026-08-17T13:29:12Z",
+            "packages": [
+              {
+                "name": "h2",
+                "range": "< 0.4.16",
+                "patched": "0.4.16"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-f3pg-qwvg-p99c",
+            "cve": "CVE-2021-32715",
+            "severity": "low",
+            "url": "https://github.com/hyperium/hyper/security/advisories/GHSA-f3pg-qwvg-p99c",
+            "published_at": "2021-07-07T18:37:10Z",
+            "packages": [
+              {
+                "name": "hyper",
+                "range": "< 0.14.10",
+                "patched": "0.14.10"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-5h46-h7hh-c6x9",
+            "cve": "CVE-2021-32714",
+            "severity": "medium",
+            "url": "https://github.com/hyperium/hyper/security/advisories/GHSA-5h46-h7hh-c6x9",
+            "published_at": "2021-07-07T18:37:24Z",
+            "packages": [
+              {
+                "name": "hyper",
+                "range": "< 0.14.10",
+                "patched": "0.14.10"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-6hfq-h8hq-87mf",
+            "cve": "CVE-2021-21299",
+            "severity": "medium",
+            "url": "https://github.com/hyperium/hyper/security/advisories/GHSA-6hfq-h8hq-87mf",
+            "published_at": "2021-02-05T22:55:23Z",
+            "packages": [
+              {
+                "name": "hyper",
+                "range": "0.12.0-0.14.2",
+                "patched": "0.14.3, 0.13.10"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "actix-http": {
+      "lock": "probe/actix-http/Cargo.lock",
+      "lock_sha256": "c418e6be37dae4ee8c7ad2d1ef78587673fd71472ed0036235111df56f72e90e",
+      "exit": 0,
+      "vulnerabilities": 0,
+      "warnings": {},
+      "packages_including_probe": 53,
+      "raw": {
+        "logs/rustsec-actix-http.json": "72331a52160b52ce944525af735c8bed86e043ebf6faac285cfd95431da41283",
+        "logs/rustsec-actix-http.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "github_exact_query": {
+        "url": "https://api.github.com/advisories?ecosystem=rust&affects=actix-http%403.22.3&per_page=100",
+        "status": 200,
+        "http_date": "Mon, 07 Dec 2026 01:56:25 GMT",
+        "more_pages": false,
+        "result_ids": [],
+        "response_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "upstream_publication": {
+        "url": "https://api.github.com/repos/actix/actix-web/security-advisories?per_page=100",
+        "status": 200,
+        "http_date": "Mon, 07 Dec 2026 01:56:24 GMT",
+        "more_pages": false,
+        "response_sha256": "37d0e5b684020c0829d54d87b31bec99ff7bd33dfd75ad0e064131f3d9074f34",
+        "records": [
+          {
+            "id": "GHSA-p4cp-vhp5-73wj",
+            "cve": null,
+            "severity": "medium",
+            "url": "https://github.com/actix/actix-web/security/advisories/GHSA-p4cp-vhp5-73wj",
+            "published_at": "2026-11-24T23:54:50Z",
+            "packages": [
+              {
+                "name": "actix-http",
+                "range": "< 3.22.1",
+                "patched": ">= 3.22.1"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-9w4r-xc43-v236",
+            "cve": null,
+            "severity": "medium",
+            "url": "https://github.com/actix/actix-web/security/advisories/GHSA-9w4r-xc43-v236",
+            "published_at": "2026-11-16T13:51:37Z",
+            "packages": [
+              {
+                "name": "actix-http",
+                "range": "< 3.21.1",
+                "patched": ">= 3.21.1"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-7p9w-p5qm-5gc5",
+            "cve": null,
+            "severity": "high",
+            "url": "https://github.com/actix/actix-web/security/advisories/GHSA-7p9w-p5qm-5gc5",
+            "published_at": "2026-11-06T12:17:08Z",
+            "packages": [
+              {
+                "name": "actix-http",
+                "range": "< 3.20.3",
+                "patched": ">= 3.20.3"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-2q7f-mf9f-5qhr",
+            "cve": null,
+            "severity": "medium",
+            "url": "https://github.com/actix/actix-web/security/advisories/GHSA-2q7f-mf9f-5qhr",
+            "published_at": "2026-11-06T12:17:05Z",
+            "packages": [
+              {
+                "name": "actix-http",
+                "range": "< 3.20.2",
+                "patched": ">= 3.20.2"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-8hcm-m7r7-frwc",
+            "cve": null,
+            "severity": "high",
+            "url": "https://github.com/actix/actix-web/security/advisories/GHSA-8hcm-m7r7-frwc",
+            "published_at": "2026-11-06T12:17:04Z",
+            "packages": [
+              {
+                "name": "actix-files",
+                "range": "< 0.7.4",
+                "patched": ">= 0.7.4"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-5rrw-whjq-pmhh",
+            "cve": null,
+            "severity": "medium",
+            "url": "https://github.com/actix/actix-web/security/advisories/GHSA-5rrw-whjq-pmhh",
+            "published_at": "2026-10-31T18:12:42Z",
+            "packages": [
+              {
+                "name": "actix-files",
+                "range": ">= 0.1.5, <= 0.7.2",
+                "patched": ">=0.7.3"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-9543-cj4x-h76q",
+            "cve": null,
+            "severity": "medium",
+            "url": "https://github.com/actix/actix-web/security/advisories/GHSA-9543-cj4x-h76q",
+            "published_at": "2026-11-16T13:51:39Z",
+            "packages": [
+              {
+                "name": "actix-http",
+                "range": "< 3.21.3",
+                "patched": ">= 3.21.3"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-54pm-2wm5-hpmg",
+            "cve": null,
+            "severity": "medium",
+            "url": "https://github.com/actix/actix-web/security/advisories/GHSA-54pm-2wm5-hpmg",
+            "published_at": "2026-11-16T13:51:38Z",
+            "packages": [
+              {
+                "name": "actix-http",
+                "range": "< 3.21.2",
+                "patched": ">= 3.21.2"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-48p4-xj33-4fw4",
+            "cve": null,
+            "severity": "high",
+            "url": "https://github.com/actix/actix-web/security/advisories/GHSA-48p4-xj33-4fw4",
+            "published_at": "2026-11-08T02:22:17Z",
+            "packages": [
+              {
+                "name": "actix-multipart",
+                "range": "< 0.8.7",
+                "patched": ">= 0.8.7"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-fcfj-25hf-wjp3",
+            "cve": null,
+            "severity": "medium",
+            "url": "https://github.com/actix/actix-web/security/advisories/GHSA-fcfj-25hf-wjp3",
+            "published_at": "2026-11-08T03:03:01Z",
+            "packages": [
+              {
+                "name": "actix-http",
+                "range": "< 3.20.4",
+                "patched": ">= 3.20.4"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-qph8-7859-gq2f",
+            "cve": "CVE-2026-128242",
+            "severity": "high",
+            "url": "https://github.com/actix/actix-web/security/advisories/GHSA-qph8-7859-gq2f",
+            "published_at": "2026-11-06T12:17:07Z",
+            "packages": [
+              {
+                "name": "actix-http",
+                "range": "< 3.20.1",
+                "patched": ">= 3.20.1"
+              },
+              {
+                "name": "actix-web",
+                "range": "< 4.18.2",
+                "patched": ">= 4.18.2"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-xhj4-vrgc-hr34",
+            "cve": null,
+            "severity": "medium",
+            "url": "https://github.com/actix/actix-web/security/advisories/GHSA-xhj4-vrgc-hr34",
+            "published_at": "2026-04-18T02:44:30Z",
+            "packages": [
+              {
+                "name": "actix-http",
+                "range": "< 3.12.0",
+                "patched": "3.12.1"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-gcqf-3g44-vc9p",
+            "cve": null,
+            "severity": "medium",
+            "url": "https://github.com/actix/actix-web/security/advisories/GHSA-gcqf-3g44-vc9p",
+            "published_at": "2026-02-06T12:18:05Z",
+            "packages": [
+              {
+                "name": "actix-files",
+                "range": "<= 0.6.9",
+                "patched": "0.6.10"
+              }
+            ]
+          },
+          {
+            "id": "GHSA-8v2v-wjwg-vx6r",
+            "cve": null,
+            "severity": "medium",
+            "url": "https://github.com/actix/actix-web/security/advisories/GHSA-8v2v-wjwg-vx6r",
+            "published_at": "2026-02-06T12:16:56Z",
+            "packages": [
+              {
+                "name": "actix-files",
+                "range": "<= 0.6.9",
+                "patched": "0.6.10"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "maintainer_security_policy": {
+    "hyper": "https://github.com/hyperium/hyper/security/policy",
+    "actix-http": "https://github.com/actix/actix-web/security/policy"
+  },
+  "conclusion": "候选完整锁在所列 RustSec 快照均为 0 漏洞、0 提示。两个精确直依赖在 GitHub 已发布公告查询均为 0。候选适配风险及独立产品审阅仍须完成。",
+  "rescan_points": [
+    "产品依赖冻结",
+    "发布候选",
+    "依赖或 feature/目标闭包变化",
+    "新公告"
+  ]
+}
