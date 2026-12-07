@@ -2,6 +2,8 @@
 
 > **B8-0 契约已由中枢有条件签收（2026-12-07）：协议/API/限制/能力/教程冻结通过，依赖与严格帧接口仍阻断，B8-1 不得开工。** [B8-0 冻结](20o-b8-0-freeze.md) · [签收](assets/20o-b8/entry-20261207-b8-0/signoff.json)
 
+> **B8-1 客户端内核已签收（2026-12-07，附待补项）：** [签收](assets/20o-b8/entry-20261207-b8-1/signoff.json)
+>
 > **B8-0B 已签收（2026-12-07）：帧判定/发送预检/三平台可取消 DNS/macOS 原生闭合，批准 httparse 1.10.1 + c-ares 13.1.0 静态组合，B8-1 可开工。** [签收](assets/20o-b8/entry-20261207-b8-0b/signoff.json)
 
 > **B8-0A 候选建议。** `httparse 1.10.1` 的版本、特性及双锁增量可提交中枢签收。同步 IO 沿 Runtime，HTTPS 沿 B7。严格帧、三平台 DNS 和原生 Darwin 仍是 B8-1 前置。 [候选回执](assets/20o-b8/entry-20261207-b8-0a/README.md) · [签收建议](assets/20o-b8/entry-20261207-b8-0a/signoff-recommendation.json)
