@@ -26,6 +26,7 @@ use crate::{RuntimeError, RuntimeErrorKind, RuntimeResult, RuntimeValue};
 
 use self::buffer::{PendingOutput, Queue, RECORD_OVERHEAD, Record};
 use self::config::Alpn;
+pub(crate) use self::config::validate_hostname;
 
 /// 每次接纳或交付的字节片段上限。
 const CHUNK_BYTES: usize = 16_384;
@@ -276,6 +277,17 @@ impl Live {
 }
 
 impl TlsSession {
+    /// 传输层借读边界，分别报告已认证的对端关闭及未完成的密文记录。
+    pub(crate) fn transport_boundary(&self) -> (bool, bool) {
+        let peer_closed = self.phase == Some(Phase::Closed)
+            || self.live.as_ref().is_some_and(|live| live.peer_closed);
+        let partial = self
+            .live
+            .as_ref()
+            .is_some_and(|live| !live.record.is_empty());
+        (peer_closed, partial)
+    }
+
     /// 读取阶段，已销毁的状态返回失活错误。
     fn phase(&self) -> RuntimeResult<Phase> {
         self.phase.ok_or_else(RuntimeError::resource_closed)
@@ -531,6 +543,35 @@ fn client_inner<C>(
         session.check(&mut control)?;
         control.finish(session)
     })?
+}
+
+/// 回环互操作用独立信任锚，仍经过 B7 的默认 WebPKI 验证。
+#[cfg(test)]
+pub(crate) fn client_with_test_roots<C>(
+    server_name: &RuntimeValue,
+    alpn: &RuntimeValue,
+    timeout_ms: &RuntimeValue,
+    clock: Arc<TimeContext>,
+    capabilities: u64,
+    checkpoint: impl FnMut() -> CheckpointResult<C>,
+    roots: rustls::RootCertStore,
+) -> Result<TlsSession, C> {
+    client_inner(
+        server_name,
+        alpn,
+        timeout_ms,
+        clock,
+        capabilities,
+        checkpoint,
+        || Ok(()),
+        Some(roots),
+    )
+}
+
+/// 测试 TLS 对端沿用 B7 的固定密码提供者。
+#[cfg(test)]
+pub(crate) fn test_provider() -> rustls::crypto::CryptoProvider {
+    config::provider()
 }
 
 /// 接纳一个完整调用片段，认证和协商检查结束后返回已提交阶段。

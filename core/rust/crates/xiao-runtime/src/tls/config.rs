@@ -22,7 +22,7 @@ const MAX_ALPN_BYTES: usize = 32;
 const OPTION_ALLOCATION: &str = "无法分配 TLS 客户端参数";
 
 /// 在不分配内存的情况下验证名称，供同一 DNS SAN 和 SNI 使用。
-pub(super) fn validate_hostname(raw: &str) -> RuntimeResult<()> {
+pub(crate) fn validate_hostname(raw: &str) -> RuntimeResult<()> {
     if raw.len() > MAX_HOST_BYTES {
         return Err(invalid_option());
     }
