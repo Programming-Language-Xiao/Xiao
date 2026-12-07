@@ -62,7 +62,7 @@ fn max_body() {
                     client,
                     Request {
                         method: "PUT",
-                        body: &body,
+                        body: crate::http::BodyInput::Bytes(&body),
                         ..get(url)
                     },
                     NET,

@@ -77,6 +77,14 @@ pub enum Type {
     AeadKey,
     /// 请求所属的 TLS 会话句柄。
     TlsSession,
+    /// HTTP 客户端池。
+    HttpClient,
+    /// 已物化 HTTP 响应。
+    HttpResponse,
+    /// HTTP 监听器。
+    HttpServer,
+    /// 已物化 HTTP 请求和回复权。
+    HttpRequest,
     /// 动态值边界或错误恢复类型。
     Dynamic,
     /// 线程句柄，携带线程返回值类型。
@@ -294,12 +302,25 @@ impl Type {
                 | Self::Secret
                 | Self::AeadKey
                 | Self::TlsSession
+                | Self::HttpClient
+                | Self::HttpResponse
+                | Self::HttpServer
+                | Self::HttpRequest
         )
     }
 
-    /// 判断类型是否为当前密码请求内的不透明句柄。
-    pub(crate) const fn is_crypto_handle(&self) -> bool {
-        matches!(self, Self::Secret | Self::AeadKey | Self::TlsSession)
+    /// 判断类型是否为当前请求内的不透明句柄。
+    pub(crate) const fn is_request_handle(&self) -> bool {
+        matches!(
+            self,
+            Self::Secret
+                | Self::AeadKey
+                | Self::TlsSession
+                | Self::HttpClient
+                | Self::HttpResponse
+                | Self::HttpServer
+                | Self::HttpRequest
+        )
     }
 
     /// 在容器与并发包装中递归查找线程局部值类型。
@@ -383,7 +404,11 @@ impl Type {
             | Self::RegexProgram
             | Self::Secret
             | Self::AeadKey
-            | Self::TlsSession => {}
+            | Self::TlsSession
+            | Self::HttpClient
+            | Self::HttpResponse
+            | Self::HttpServer
+            | Self::HttpRequest => {}
         }
     }
 
@@ -441,6 +466,10 @@ impl Display for Type {
             Self::Secret => formatter.write_str("Secret"),
             Self::AeadKey => formatter.write_str("AeadKey"),
             Self::TlsSession => formatter.write_str("TlsSession"),
+            Self::HttpClient => formatter.write_str("HttpClient"),
+            Self::HttpResponse => formatter.write_str("HttpResponse"),
+            Self::HttpServer => formatter.write_str("HttpServer"),
+            Self::HttpRequest => formatter.write_str("HttpRequest"),
             Self::Thread(value) => write!(formatter, "thread<{value}>"),
             Self::Task(value) => write!(formatter, "task<{value}>"),
             Self::Runtime => formatter.write_str("runtime"),

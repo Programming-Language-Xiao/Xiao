@@ -154,18 +154,12 @@ impl Shared {
 
     /// 在原交换或停机截止时关闭活动套接字，并返回尚有余量的期限。
     pub(super) fn expire_active(&self, drain: Option<Instant>) -> Option<Instant> {
-        let mut state = self.lock();
-        let active = state.active.as_ref()?;
-        let until = active.reading.until;
-        let end = drain.map_or(until, |drain| drain.min(until));
-        if Instant::now() < end {
-            return Some(end);
-        }
-        let index = active.index;
-        state.expired = Some(active.generation);
-        state.connections[index] = None;
-        state.active = None;
-        None
+        self.lock().check_active(drain).ok().flatten()
+    }
+
+    /// 清退过期交换并向 VM 检查点报告是否超时。
+    pub(super) fn check_active(&self, drain: Option<Instant>) -> RuntimeResult<()> {
+        self.lock().check_active(drain).map(|_| ())
     }
 
     /// 短轮询固定集合，临界区内持有对应描述符。
@@ -394,6 +388,22 @@ impl Shared {
 }
 
 impl State {
+    /// 读取原期限，并在超时时一次性撤销回复权。
+    fn check_active(&mut self, drain: Option<Instant>) -> RuntimeResult<Option<Instant>> {
+        let Some(active) = self.active.as_ref() else {
+            return Ok(None);
+        };
+        let until = active.reading.until;
+        let end = drain.map_or(until, |drain| drain.min(until));
+        if Instant::now() < end {
+            return Ok(Some(end));
+        }
+        self.expired = Some(active.generation);
+        self.connections[active.index] = None;
+        self.active = None;
+        Err(Error::Timeout.into())
+    }
+
     /// 即时关闭监听和所有连接，再撤销已交付的回复权。
     fn cancel(&mut self) {
         self.listener = None;

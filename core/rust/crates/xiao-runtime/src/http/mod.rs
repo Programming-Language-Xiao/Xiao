@@ -8,19 +8,47 @@ use crate::{ALLOCATION_CODE, RuntimeCancellation, RuntimeError, RuntimeErrorKind
 /// 小写名称和原序同名值组成的独立头列表。
 type Headers = Vec<(String, String)>;
 
+/// Xiao 值或测试字节构成的有界发送参数。
+mod input;
+use input::{BodyInput, HeaderInput};
+
+/// 将 VM 值槽接入请求内核。
+pub(crate) mod vm;
+
+/// HTTP 输出槽的有界构造。
+#[cfg(any(
+    all(target_os = "windows", target_arch = "x86_64", target_env = "msvc"),
+    all(target_os = "linux", target_arch = "x86_64", target_env = "gnu"),
+    all(target_os = "macos", target_arch = "aarch64"),
+))]
+mod output;
+
+/// 仅供测试构建的回环环境。
+#[cfg(all(
+    feature = "b8-evidence",
+    any(
+        all(target_os = "windows", target_arch = "x86_64", target_env = "msvc"),
+        all(target_os = "linux", target_arch = "x86_64", target_env = "gnu"),
+        all(target_os = "macos", target_arch = "aarch64"),
+    )
+))]
+pub(crate) mod fixture;
+
 /// 运行控制沿 B3 原有错误通道交付。令牌可直接唤醒宿主轮询。
 pub(crate) struct Run<'a, C> {
     pub(crate) checkpoint: &'a mut dyn FnMut() -> CheckpointResult<C>,
     pub(crate) deadline: Option<Instant>,
     pub(crate) wake: Option<&'a RuntimeCancellation>,
+    pub(super) prepare: Option<&'a dyn Fn() -> RuntimeResult<()>>,
+    pub(super) handlers: Option<&'a dyn Fn() -> RuntimeResult<()>>,
 }
 
 /// HTTP 单次调用借读的已定型参数。
 pub(crate) struct Request<'a> {
     pub(crate) method: &'a str,
     pub(crate) url: &'a str,
-    pub(crate) headers: &'a [(&'a str, &'a str)],
-    pub(crate) body: &'a [u8],
+    pub(crate) headers: HeaderInput<'a>,
+    pub(crate) body: BodyInput<'a>,
     pub(crate) timeout_ms: i64,
 }
 
@@ -40,6 +68,11 @@ enum Error {
     Timeout,
     Limit,
     Rate,
+    #[cfg(not(any(
+        all(target_os = "windows", target_arch = "x86_64", target_env = "msvc"),
+        all(target_os = "linux", target_arch = "x86_64", target_env = "gnu"),
+        all(target_os = "macos", target_arch = "aarch64"),
+    )))]
     Platform,
     Internal,
 }
@@ -128,6 +161,11 @@ impl From<Error> for RuntimeError {
                 "HTTP 入场超出速率限额",
                 resource,
             ),
+            #[cfg(not(any(
+                all(target_os = "windows", target_arch = "x86_64", target_env = "msvc"),
+                all(target_os = "linux", target_arch = "x86_64", target_env = "gnu"),
+                all(target_os = "macos", target_arch = "aarch64"),
+            )))]
             Error::Platform => (
                 "HTTP_UNSUPPORTED_PLATFORM",
                 "runtime.http_unsupported_platform",
@@ -154,18 +192,21 @@ impl<C> From<Error> for crate::operation_control::Failure<C> {
 
 /// 校验既有掩码，顺序为网络、时钟、取熵。
 fn capability(mask: u64, tls: bool) -> RuntimeResult<()> {
-    use crate::resources::require_capability;
-    use xiao_intrinsics::{CAPABILITY_NETWORK, Capability};
+    use xiao_intrinsics::Capability;
 
-    require_capability(mask, Capability::None)?;
-    if mask & CAPABILITY_NETWORK == 0 {
-        return Err(RuntimeError::capability_unavailable("network"));
+    let required = if tls {
+        Capability::NetworkClockAndCrypto
+    } else {
+        Capability::Network
+    };
+    crate::resources::require_capability(mask, required)
+}
+
+impl<C> Run<'_, C> {
+    /// 在宿主效果或句柄登记前完成结果槽的可恢复分配。
+    fn prepare(&self) -> RuntimeResult<()> {
+        self.prepare.map_or(Ok(()), |prepare| prepare())
     }
-    if tls {
-        require_capability(mask, Capability::Clock)?;
-        require_capability(mask, Capability::Crypto)?;
-    }
-    Ok(())
 }
 
 /// 保留 B3 检查点的原始中断身份。
@@ -203,7 +244,8 @@ fn copy_body<C>(source: &[u8], mut check: impl FnMut() -> Result<(), C>) -> Resu
     Ok(result)
 }
 
-/// 在调用方的预约内按原序复制头字段。
+/// 在内核验收中按原序复制头字段。
+#[cfg(test)]
 fn copy_headers<C>(
     source: &Headers,
     mut check: impl FnMut() -> Result<(), C>,
@@ -283,7 +325,6 @@ mod server;
 #[path = "unsupported.rs"]
 mod client;
 
-#[allow(unused_imports, reason = "由后续承载批次使用")]
 pub(crate) use client::{HttpClient, HttpDrain, HttpResponse, HttpRuntime};
 
 /// 缺宿主接线的目标也保留服务端的私有签名。
@@ -292,7 +333,6 @@ pub(crate) use client::{HttpClient, HttpDrain, HttpResponse, HttpRuntime};
     all(target_os = "linux", target_arch = "x86_64", target_env = "gnu"),
     all(target_os = "macos", target_arch = "aarch64"),
 )))]
-#[allow(unused_imports, reason = "由后续承载批次使用")]
 pub(crate) use client::{HttpRequest, HttpServer};
 
 /// 三个目标上的服务端句柄由同一私有内核交付。
@@ -301,5 +341,4 @@ pub(crate) use client::{HttpRequest, HttpServer};
     all(target_os = "linux", target_arch = "x86_64", target_env = "gnu"),
     all(target_os = "macos", target_arch = "aarch64"),
 ))]
-#[allow(unused_imports, reason = "由后续承载批次使用")]
 pub(crate) use server::{HttpRequest, HttpServer};

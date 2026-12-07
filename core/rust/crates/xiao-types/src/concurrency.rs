@@ -107,7 +107,11 @@ pub fn concurrency_capabilities(ty: &Type) -> ConcurrencyCapabilities {
         | Type::RegexProgram
         | Type::Secret
         | Type::AeadKey
-        | Type::TlsSession => ConcurrencyCapabilities::rejected(),
+        | Type::TlsSession
+        | Type::HttpClient
+        | Type::HttpResponse
+        | Type::HttpServer
+        | Type::HttpRequest => ConcurrencyCapabilities::rejected(),
     }
 }
 

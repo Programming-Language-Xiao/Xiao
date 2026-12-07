@@ -100,6 +100,8 @@ fn run(
         checkpoint,
         deadline: None,
         wake: None,
+        prepare: None,
+        handlers: None,
     }
 }
 
@@ -108,8 +110,8 @@ fn get(url: &str) -> Request<'_> {
     Request {
         method: "GET",
         url,
-        headers: &[],
-        body: &[],
+        headers: crate::http::HeaderInput::Pairs(&[]),
+        body: crate::http::BodyInput::Bytes(&[]),
         timeout_ms: 3_000,
     }
 }
@@ -351,8 +353,8 @@ fn preflight() {
             client,
             Request {
                 method: "POST",
-                headers: &headers,
-                body: marker.as_bytes(),
+                headers: crate::http::HeaderInput::Pairs(&headers),
+                body: crate::http::BodyInput::Bytes(marker.as_bytes()),
                 ..get(&url)
             },
             NET,
@@ -374,7 +376,7 @@ fn preflight() {
         runtime.request(
             client,
             Request {
-                body: b"x",
+                body: crate::http::BodyInput::Bytes(b"x"),
                 ..get(&url)
             },
             NET,
@@ -387,7 +389,7 @@ fn preflight() {
             client,
             Request {
                 method: "POST",
-                body: &vec![0; protocol::BODY + 1],
+                body: crate::http::BodyInput::Bytes(&vec![0; protocol::BODY + 1]),
                 ..get(&url)
             },
             NET,
@@ -400,7 +402,7 @@ fn preflight() {
         runtime.request(
             client,
             Request {
-                headers: &[("X-A", &raw_ows)],
+                headers: crate::http::HeaderInput::Pairs(&[("X-A", &raw_ows)]),
                 ..get(&url)
             },
             NET,
@@ -451,8 +453,11 @@ fn positive_and_reuse() {
                     Request {
                         method: "POST",
                         url: &url,
-                        headers: &[("Authorization", " \ttoken\t "), ("Cookie", "c=1")],
-                        body: b"data",
+                        headers: crate::http::HeaderInput::Pairs(&[
+                            ("Authorization", " \ttoken\t "),
+                            ("Cookie", "c=1"),
+                        ]),
+                        body: crate::http::BodyInput::Bytes(b"data"),
                         timeout_ms: 3_000,
                     },
                     NET,
@@ -638,6 +643,8 @@ fn time_and_cancel() {
                     checkpoint: &mut check,
                     deadline: Some(root),
                     wake: signal.map(|_| &token),
+                    prepare: None,
+                    handlers: None,
                 };
                 code(runtime.request(client, get(url), NET, run), expected);
             },

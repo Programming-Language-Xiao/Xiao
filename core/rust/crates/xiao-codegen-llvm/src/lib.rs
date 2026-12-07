@@ -109,7 +109,8 @@ pub use xiao_optimizer::OptimizationReport;
 /// 版本 31 接通 ABI 1.23 的正则程序句柄与正则、压缩、格式化借读入口。
 /// 当前版本进入工具链/产物指纹。
 /// 版本 32 接通 ABI 1.24 的密码入口及三种 TAC 句柄类型。
-pub const CODEGEN_VERSION: u32 = 32;
+/// 版本 33 登记 ABI 1.25、HTTP intrinsic 与 TAC 类型。
+pub const CODEGEN_VERSION: u32 = 33;
 
 /// 便携载体共用的密码依赖身份，锁文件的包摘要覆盖随构建固定的根数据。
 #[must_use]

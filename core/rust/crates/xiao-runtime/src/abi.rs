@@ -830,7 +830,11 @@ fn runtime_to_value(value: &RuntimeValue) -> Result<XiaoValue, i32> {
         | RuntimeValue::ModuleFunction(_, _)
         | RuntimeValue::Secret(_)
         | RuntimeValue::AeadKey(_)
-        | RuntimeValue::TlsSession(_) => Err(XiaoAbiStatus::InvalidArgument.code()),
+        | RuntimeValue::TlsSession(_)
+        | RuntimeValue::HttpClient(_)
+        | RuntimeValue::HttpResponse(_)
+        | RuntimeValue::HttpServer(_)
+        | RuntimeValue::HttpRequest(_) => Err(XiaoAbiStatus::InvalidArgument.code()),
     }
 }
 

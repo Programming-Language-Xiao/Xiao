@@ -670,7 +670,11 @@ fn direct_children(
         | Type::RegexProgram
         | Type::Secret
         | Type::AeadKey
-        | Type::TlsSession => {}
+        | Type::TlsSession
+        | Type::HttpClient
+        | Type::HttpResponse
+        | Type::HttpServer
+        | Type::HttpRequest => {}
     }
     children
 }

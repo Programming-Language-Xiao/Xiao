@@ -228,7 +228,11 @@ fn resolve_segment(
         | Type::RegexProgram
         | Type::Secret
         | Type::AeadKey
-        | Type::TlsSession => Err(PathResolutionError {
+        | Type::TlsSession
+        | Type::HttpClient
+        | Type::HttpResponse
+        | Type::HttpServer
+        | Type::HttpRequest => Err(PathResolutionError {
             segment,
             kind: PathResolutionErrorKind::WrongSegment,
         }),

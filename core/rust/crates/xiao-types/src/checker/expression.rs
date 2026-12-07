@@ -32,6 +32,7 @@ fn host_intrinsic_type(value: ValueType) -> Type {
         ValueType::Int => Type::scalar(ScalarType::Int),
         ValueType::Bool => Type::scalar(ScalarType::Bool),
         ValueType::StrArray => Type::array(Type::scalar(ScalarType::Str)),
+        ValueType::StrArrayArray => Type::array(Type::array(Type::scalar(ScalarType::Str))),
         ValueType::StrIntDict => Type::DictTable(DictType::open(Type::scalar(ScalarType::Int))),
         ValueType::None => Type::None,
         ValueType::Lint => Type::scalar(ScalarType::Lint),
@@ -47,6 +48,10 @@ fn host_intrinsic_type(value: ValueType) -> Type {
         ValueType::Secret => Type::Secret,
         ValueType::AeadKey => Type::AeadKey,
         ValueType::TlsSession => Type::TlsSession,
+        ValueType::HttpClient => Type::HttpClient,
+        ValueType::HttpResponse => Type::HttpResponse,
+        ValueType::HttpServer => Type::HttpServer,
+        ValueType::HttpRequest => Type::HttpRequest,
         _ => unreachable!("固定的宿主库类型"),
     }
 }
@@ -207,7 +212,7 @@ impl<'source> TypeChecker<'source> {
         }
         let instantiated = self.instantiate_checked(binding.scheme(), name.span);
         let ty = self.context.apply(&instantiated);
-        if ty.is_crypto_handle()
+        if ty.is_request_handle()
             && let Some(frame) = &self.current_function
             && !self.environment.has_binding_since(&key, frame.scope_depth)
         {
@@ -726,6 +731,7 @@ impl<'source> TypeChecker<'source> {
                     | IntrinsicKind::Log
                     | IntrinsicKind::Data
                     | IntrinsicKind::Crypto
+                    | IntrinsicKind::Http
             )
         {
             self.record_intrinsic_call(callee, span);
@@ -736,6 +742,7 @@ impl<'source> TypeChecker<'source> {
                 .or_else(|| match declaration.vm_binding {
                     xiao_intrinsics::VmBinding::Data(operation) => Some(operation.parameters()),
                     xiao_intrinsics::VmBinding::Crypto(operation) => Some(operation.parameters()),
+                    xiao_intrinsics::VmBinding::Http(operation) => Some(operation.parameters()),
                     _ => None,
                 })
                 .expect("宿主库形参已在契约表校验");
@@ -1405,7 +1412,7 @@ impl<'source> TypeChecker<'source> {
         if error_kind_of(name).is_some() {
             for argument in arguments {
                 let value = self.check_expression(&argument.value);
-                if value.is_crypto_handle() {
+                if value.is_request_handle() {
                     self.check_data_storage(&value, argument.span);
                 }
             }

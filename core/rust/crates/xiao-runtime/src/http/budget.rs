@@ -5,7 +5,7 @@ use std::time::{Duration, Instant};
 
 use crate::operation_control::{Failure, Result};
 
-use super::{Error, Run};
+use super::{Error, Run, checkpoint};
 
 /// 读写阶段连续无实际传输进度的最长时间。
 pub(super) const NO_PROGRESS: Duration = Duration::from_secs(1);
@@ -48,12 +48,16 @@ impl<'a, C> Budget<'a, C> {
             checkpoint,
             deadline,
             wake,
+            prepare,
+            handlers,
         } = run;
         Self {
             run: Run {
                 checkpoint,
                 deadline,
                 wake,
+                prepare,
+                handlers,
             },
             drain,
             live,
@@ -92,7 +96,10 @@ impl<'a, C> Budget<'a, C> {
 
     /// 使用根控制检查保留原中断身份。
     pub(super) fn check(&mut self) -> Result<(), C> {
-        (self.run.checkpoint)().map_err(Failure::Interrupted)?;
+        checkpoint(&mut self.run)?;
+        if let Some(handlers) = self.run.handlers {
+            handlers()?;
+        }
         if Instant::now() >= self.deadline() {
             return Err(Error::Timeout.into());
         }
@@ -100,6 +107,13 @@ impl<'a, C> Budget<'a, C> {
             return Err(Error::State.into());
         }
         Ok(())
+    }
+
+    /// 在调用期限内完成结果槽预分配。
+    pub(super) fn prepare(&mut self) -> Result<(), C> {
+        self.check()?;
+        let prepared = self.run.prepare();
+        self.result(prepared.map_err(Into::into))
     }
 
     /// 在核对根控制与期限后交付宿主或解析结果。

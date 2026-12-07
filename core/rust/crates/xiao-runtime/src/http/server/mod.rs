@@ -16,7 +16,8 @@ use std::sync::Arc;
 use std::time::{Duration, Instant};
 
 use crate::operation_control::{Failure, Result};
-use crate::{RuntimeError, RuntimeResult};
+use crate::{RuntimeError, RuntimeResult, RuntimeValue};
+use xiao_intrinsics::HttpOperation;
 
 use super::budget::Budget;
 use super::client::Identity;
@@ -24,9 +25,7 @@ use super::framing::RequestMessage;
 use super::host::{self, Wait};
 use super::limits::{self, LISTENER_LIMIT, Memory, Sockets};
 use super::protocol::{HEAD, IO_STEP, SendHead};
-use super::{
-    Error, Headers, HttpRuntime, Run, capability, checkpoint, copy_body, copy_headers, copy_string,
-};
+use super::{BodyInput, Error, HeaderInput, HttpRuntime, Run, capability, checkpoint, output};
 use receive::Received;
 pub(super) use socket::DrainServers;
 use socket::{Listener, Shared};
@@ -138,6 +137,7 @@ impl HttpRuntime {
         let lease = budget.result(limits::listener_slot().map_err(Into::into))?;
         let socket = budget.result(Sockets::reserve(1).map_err(Into::into))?;
         let memory = budget.result(Shared::reserve(&self.allocated).map_err(Into::into))?;
+        budget.prepare()?;
         let listener = host::listen(SocketAddr::new(ip, port), &mut budget)?;
         let actual = budget.result(listener.local_addr().map_err(|_| Error::Io.into()))?;
         let shared = Shared::new(
@@ -158,6 +158,8 @@ impl HttpRuntime {
             port: actual.port(),
             shared,
         });
+        #[cfg(feature = "b8-evidence")]
+        super::fixture::listening(actual.port());
         Ok(HttpServer(id))
     }
 
@@ -199,6 +201,7 @@ impl HttpRuntime {
         );
         budget.check()?;
         let _pull = shared.enter()?;
+        budget.prepare()?;
         let outcome = self.pull(server, &shared, &mut budget);
         shared.expire_pending();
         self.settle(&shared, outcome)
@@ -289,6 +292,7 @@ impl HttpRuntime {
     }
 
     /// 在原有 Runtime 安全点观察运行中 handler 的根和交换截止。
+    #[cfg(test)]
     pub(crate) fn server_checkpoint<C>(
         &self,
         request: HttpRequest,
@@ -297,7 +301,29 @@ impl HttpRuntime {
         self.with_request(request, run, |_, _| Ok(((), None)))
     }
 
+    /// VM 的请求字段在同一交换的期限内完成复制和最终检查。
+    pub(super) fn request_value<C>(
+        &self,
+        request: HttpRequest,
+        op: HttpOperation,
+        run: Run<'_, C>,
+    ) -> Result<RuntimeValue, C> {
+        use xiao_intrinsics::HttpOperation::*;
+        self.with_request(request, run, |message, budget| {
+            let check = || budget.check();
+            match op {
+                HttpRequestMethod => output::text(&message.method, &self.allocated, check),
+                HttpRequestTarget => output::text(&message.target, &self.allocated, check),
+                HttpRequestPath => output::text(&message.path, &self.allocated, check),
+                HttpRequestHeaders => output::headers(&message.headers, &self.allocated, check),
+                HttpRequestBody => output::body(&message.body, &self.allocated, check),
+                _ => unreachable!("请求字段由值槽分派"),
+            }
+        })
+    }
+
     /// 复制白名单方法。
+    #[cfg(test)]
     pub(crate) fn request_method<C>(
         &self,
         request: HttpRequest,
@@ -307,6 +333,7 @@ impl HttpRuntime {
     }
 
     /// 复制原始 target，包含原始查询。
+    #[cfg(test)]
     pub(crate) fn request_target<C>(
         &self,
         request: HttpRequest,
@@ -316,6 +343,7 @@ impl HttpRuntime {
     }
 
     /// 复制一次解码的路径。
+    #[cfg(test)]
     pub(crate) fn request_path<C>(
         &self,
         request: HttpRequest,
@@ -325,6 +353,7 @@ impl HttpRuntime {
     }
 
     /// 按字段的实际字节数预约字符串副本。
+    #[cfg(test)]
     fn request_text<C>(
         &self,
         request: HttpRequest,
@@ -334,27 +363,29 @@ impl HttpRuntime {
         self.with_request(request, run, |message, budget| {
             let source = field(message);
             let copy = Memory::reserve(&self.allocated, source.len())?;
-            Ok((copy_string(source, || budget.check())?, Some(copy)))
+            Ok((super::copy_string(source, || budget.check())?, Some(copy)))
         })
     }
 
     /// 复制排序后的业务字段，保留同名字段原序。
+    #[cfg(test)]
     pub(crate) fn request_headers<C>(
         &self,
         request: HttpRequest,
         run: Run<'_, C>,
-    ) -> Result<Headers, C> {
+    ) -> Result<super::Headers, C> {
         self.with_request(request, run, |message, budget| {
             let bytes = HEAD + message.headers.len() * size_of::<(String, String)>();
             let copy = Memory::reserve(&self.allocated, bytes)?;
             Ok((
-                copy_headers(&message.headers, || budget.check())?,
+                super::copy_headers(&message.headers, || budget.check())?,
                 Some(copy),
             ))
         })
     }
 
     /// 复制完整物化正文。
+    #[cfg(test)]
     pub(crate) fn request_body<C>(
         &self,
         request: HttpRequest,
@@ -362,7 +393,10 @@ impl HttpRuntime {
     ) -> Result<Vec<u8>, C> {
         self.with_request(request, run, |message, budget| {
             let copy = Memory::reserve(&self.allocated, message.body.len())?;
-            Ok((copy_body(&message.body, || budget.check())?, Some(copy)))
+            Ok((
+                super::copy_body(&message.body, || budget.check())?,
+                Some(copy),
+            ))
         })
     }
 
@@ -387,13 +421,34 @@ impl HttpRuntime {
         self.settle(&shared, outcome)
     }
 
-    /// 预检错误允许更正。开始写入后，所有退出路径关闭并消费请求。
+    /// 内核验收借读已定型的头和正文字节。
+    #[cfg(test)]
     pub(crate) fn server_reply<C>(
         &self,
         request: HttpRequest,
         status: i64,
         headers: &[(&str, &str)],
         body: &[u8],
+        mask: u64,
+        run: Run<'_, C>,
+    ) -> Result<(), C> {
+        self.reply(
+            request,
+            status,
+            HeaderInput::Pairs(headers),
+            BodyInput::Bytes(body),
+            mask,
+            run,
+        )
+    }
+
+    /// 预检错误允许更正。开始写入后，所有退出路径关闭并消费请求。
+    pub(crate) fn reply<C>(
+        &self,
+        request: HttpRequest,
+        status: i64,
+        headers: HeaderInput<'_>,
+        body: BodyInput<'_>,
         mask: u64,
         mut run: Run<'_, C>,
     ) -> Result<(), C> {
@@ -420,10 +475,11 @@ impl HttpRuntime {
             let _memory = budget.result(memory.map_err(Into::into))?;
             let encoded = prepared.encode(headers, &mut budget);
             let head = budget.result(encoded)?;
+            let (body, _body_memory) = body.prepare(&self.allocated, &mut budget)?;
             let wait = Wait::new(&mut budget)?;
             budget.phase(WRITE_TIME, true)?;
             let writing = shared.begin_write(request.generation, budget.deadline())?;
-            for mut bytes in [&head[..], body] {
+            for mut bytes in [&head[..], &body] {
                 while !bytes.is_empty() {
                     let delay = budget.wait(Duration::MAX)?;
                     let step =
@@ -449,9 +505,7 @@ impl HttpRuntime {
     ) -> Result<(), C> {
         self.check_owner(request.server.0.owner)?;
         capability(mask, false)?;
-        if let Ok((_, server)) = self.servers.get(request.server) {
-            server.discard(request.generation);
-        }
+        self.release_request(request);
         self.server_check(request.server, &mut run)
     }
 
@@ -464,10 +518,40 @@ impl HttpRuntime {
     ) -> Result<(), C> {
         self.check_owner(server.0.owner)?;
         capability(mask, false)?;
-        if let Some(entry) = self.servers.remove(server) {
+        self.release_server(server);
+        checkpoint(&mut run)
+    }
+
+    /// 最后一个请求别名释放时作废该代的回复权。
+    pub(super) fn release_request(&self, request: HttpRequest) {
+        if self.check_owner(request.server.0.owner).is_ok()
+            && let Ok((_, server)) = self.servers.get(request.server)
+        {
+            server.discard(request.generation);
+        }
+    }
+
+    /// 最后一个监听器别名释放时清退持有的连接。
+    pub(super) fn release_server(&self, server: HttpServer) {
+        if self.check_owner(server.0.owner).is_ok()
+            && let Some(entry) = self.servers.remove(server)
+        {
             entry.shared.cancel();
         }
-        checkpoint(&mut run)
+    }
+
+    /// 在 VM 安全点先清退已交付请求的过期交换，再报告超时。
+    pub(crate) fn check_handlers(&self) -> RuntimeResult<()> {
+        let deadline = self.drain.deadline.get().copied();
+        let table = self.servers.0.borrow();
+        let mut expired = false;
+        for entry in table.iter().flatten() {
+            expired |= entry.shared.check_active(deadline).is_err();
+        }
+        if expired {
+            return Err(Error::Timeout.into());
+        }
+        Ok(())
     }
 
     /// 保留原中断身份，并在交付前回收已有服务端传输。

@@ -41,7 +41,7 @@ impl Flow {
         mask: u64,
         wait: &Wait,
         budget: &mut Budget<'_, C>,
-        #[cfg(test)] test_roots: Option<&rustls::RootCertStore>,
+        #[cfg(any(test, feature = "b8-evidence"))] test_roots: Option<&rustls::RootCertStore>,
     ) -> Result<(), C> {
         budget.check()?;
         #[cfg(test)]
@@ -52,7 +52,7 @@ impl Flow {
         let timeout = RuntimeValue::Int(remaining.as_nanos().div_ceil(1_000_000).max(1) as i64);
         let host = RuntimeValue::Str(StringHandle::new(origin.host.as_str())?);
         let alpn = RuntimeValue::Str(StringHandle::new(ALPN)?);
-        #[cfg(test)]
+        #[cfg(any(test, feature = "b8-evidence"))]
         let session = if let Some(roots) = test_roots {
             tls::client_with_test_roots(
                 &host,
@@ -74,7 +74,7 @@ impl Flow {
                 || Ok(()),
             )
         };
-        #[cfg(not(test))]
+        #[cfg(not(any(test, feature = "b8-evidence")))]
         let session = tls::client_in(
             &host,
             &alpn,

@@ -45,6 +45,8 @@ fn run(check: &mut dyn FnMut() -> std::result::Result<(), &'static str>) -> Run<
         checkpoint: check,
         deadline: None,
         wake: None,
+        prepare: None,
+        handlers: None,
     }
 }
 
@@ -376,8 +378,8 @@ fn valid_messages() {
             let input = super::super::Request {
                 method: "POST",
                 url: &url,
-                headers: &[],
-                body: &bytes,
+                headers: crate::http::HeaderInput::Pairs(&[]),
+                body: crate::http::BodyInput::Bytes(&bytes),
                 timeout_ms: 5_000,
             };
             let response = client_runtime
@@ -621,6 +623,8 @@ fn cancellation_and_drain() {
                 NET,
                 Run {
                     wake: Some(&signal),
+                    prepare: None,
+                    handlers: None,
                     ..run(&mut check)
                 },
             ),
@@ -643,6 +647,8 @@ fn cancellation_and_drain() {
             NET,
             Run {
                 wake: Some(&signal),
+                prepare: None,
+                handlers: None,
                 ..run(&mut || Ok(()))
             },
         )

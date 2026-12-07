@@ -636,7 +636,11 @@ fn validate_type(ty: &IrType, path: &str, result: &mut IrValidationResult) {
         | IrType::RegexProgram
         | IrType::Secret
         | IrType::AeadKey
-        | IrType::TlsSession => {}
+        | IrType::TlsSession
+        | IrType::HttpClient
+        | IrType::HttpResponse
+        | IrType::HttpServer
+        | IrType::HttpRequest => {}
     }
 }
 
@@ -1115,7 +1119,11 @@ fn contains_non_send_handle(ty: &IrType) -> bool {
         | IrType::RegexProgram
         | IrType::Secret
         | IrType::AeadKey
-        | IrType::TlsSession => true,
+        | IrType::TlsSession
+        | IrType::HttpClient
+        | IrType::HttpResponse
+        | IrType::HttpServer
+        | IrType::HttpRequest => true,
         IrType::LockGuard { .. } => true,
         IrType::Shared { value } | IrType::SharedMut { value } => contains_non_send_handle(value),
         IrType::Function {

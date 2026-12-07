@@ -133,11 +133,11 @@ pub(super) fn start(
     name: String,
     protocols: Vec<Vec<u8>>,
     clock: Arc<TimeContext>,
-    #[cfg(test)] test_roots: Option<RootCertStore>,
+    #[cfg(any(test, feature = "b8-evidence"))] test_roots: Option<RootCertStore>,
 ) -> Result<ClientConnection, Abort> {
-    #[cfg(test)]
+    #[cfg(any(test, feature = "b8-evidence"))]
     let roots = test_roots.unwrap_or_else(mozilla_roots);
-    #[cfg(not(test))]
+    #[cfg(not(any(test, feature = "b8-evidence")))]
     let roots = mozilla_roots();
 
     let mut config =

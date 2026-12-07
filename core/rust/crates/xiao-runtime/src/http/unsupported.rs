@@ -2,19 +2,25 @@
 
 use std::sync::Arc;
 
-use crate::operation_control::{Failure, Result};
+use crate::operation_control::Result;
 use crate::time::TimeContext;
 
-use super::{Error, Headers, Request, Run, capability};
+use super::{BodyInput, Error, HeaderInput, Request, Run, capability, checkpoint};
+use crate::{RuntimeResult, RuntimeValue};
+use xiao_intrinsics::HttpOperation;
 
 /// 无 HTTP 宿主的目标保留统一的 client 类型签名。
-pub(crate) struct HttpClient(());
+#[derive(Clone, Copy)]
+pub(crate) struct HttpClient(std::convert::Infallible);
 /// 无 HTTP 宿主的目标保留统一的响应类型签名。
-pub(crate) struct HttpResponse(());
+#[derive(Clone, Copy)]
+pub(crate) struct HttpResponse(std::convert::Infallible);
 /// 无 HTTP 宿主的目标保留统一的监听句柄。
-pub(crate) struct HttpServer(());
+#[derive(Clone, Copy)]
+pub(crate) struct HttpServer(std::convert::Infallible);
 /// 无 HTTP 宿主的目标保留统一的入站请求句柄。
-pub(crate) struct HttpRequest(());
+#[derive(Clone, Copy)]
+pub(crate) struct HttpRequest(std::convert::Infallible);
 /// 只执行预检的空请求边界。
 pub(crate) struct HttpRuntime;
 
@@ -22,13 +28,7 @@ pub(crate) struct HttpRuntime;
 #[derive(Default)]
 pub(crate) struct HttpDrain;
 
-impl HttpDrain {
-    /// 已经不存在需要排空的宿主资源。
-    pub(crate) fn start(&self) {}
-
-    /// 该目标无监听器需要等待清退。
-    pub(crate) fn finish(&self) {}
-}
+impl HttpDrain {}
 
 impl HttpRuntime {
     /// 创建未持有 HTTP 资源的请求上下文。
@@ -81,17 +81,13 @@ impl HttpRuntime {
         unavailable(run)
     }
 
-    /// 以平台错误拒绝复制响应头。
-    pub(crate) fn response_headers<C>(
+    /// 该平台没有可读取的响应字段。
+    pub(super) fn response_value<C>(
         &self,
         _: HttpResponse,
+        _: HttpOperation,
         run: Run<'_, C>,
-    ) -> Result<Vec<(String, String)>, C> {
-        unavailable(run)
-    }
-
-    /// 以平台错误拒绝复制响应正文。
-    pub(crate) fn response_body<C>(&self, _: HttpResponse, run: Run<'_, C>) -> Result<Vec<u8>, C> {
+    ) -> Result<RuntimeValue, C> {
         unavailable(run)
     }
 
@@ -129,43 +125,34 @@ impl HttpRuntime {
         unavailable(run)
     }
 
-    /// 没有正在运行的服务端交换。
-    pub(crate) fn server_checkpoint<C>(&self, _: HttpRequest, run: Run<'_, C>) -> Result<(), C> {
+    /// 该平台没有可读取的请求字段。
+    pub(super) fn request_value<C>(
+        &self,
+        _: HttpRequest,
+        _: HttpOperation,
+        run: Run<'_, C>,
+    ) -> Result<RuntimeValue, C> {
         unavailable(run)
     }
 
-    /// 没有可访问的请求方法。
-    pub(crate) fn request_method<C>(&self, _: HttpRequest, run: Run<'_, C>) -> Result<String, C> {
-        unavailable(run)
+    pub(crate) fn check_handlers(&self) -> RuntimeResult<()> {
+        Ok(())
     }
 
-    /// 没有可访问的原始 target。
-    pub(crate) fn request_target<C>(&self, _: HttpRequest, run: Run<'_, C>) -> Result<String, C> {
-        unavailable(run)
+    pub(super) fn release_client(&self, _: HttpClient) {}
+    pub(super) fn release_response(&self, _: HttpResponse) -> RuntimeResult<()> {
+        Ok(())
     }
-
-    /// 没有可访问的解码路径。
-    pub(crate) fn request_path<C>(&self, _: HttpRequest, run: Run<'_, C>) -> Result<String, C> {
-        unavailable(run)
-    }
-
-    /// 没有可访问的请求头。
-    pub(crate) fn request_headers<C>(&self, _: HttpRequest, run: Run<'_, C>) -> Result<Headers, C> {
-        unavailable(run)
-    }
-
-    /// 没有可访问的请求正文。
-    pub(crate) fn request_body<C>(&self, _: HttpRequest, run: Run<'_, C>) -> Result<Vec<u8>, C> {
-        unavailable(run)
-    }
+    pub(super) fn release_server(&self, _: HttpServer) {}
+    pub(super) fn release_request(&self, _: HttpRequest) {}
 
     /// 先检查回复操作的网络能力。
-    pub(crate) fn server_reply<C>(
+    pub(crate) fn reply<C>(
         &self,
         _: HttpRequest,
         _: i64,
-        _: &[(&str, &str)],
-        _: &[u8],
+        _: HeaderInput<'_>,
+        _: BodyInput<'_>,
         mask: u64,
         run: Run<'_, C>,
     ) -> Result<(), C> {
@@ -197,7 +184,7 @@ impl HttpRuntime {
 }
 
 /// 在入口的运行检查点后交付固定平台错误。
-fn unavailable<T, C>(run: Run<'_, C>) -> Result<T, C> {
-    (run.checkpoint)().map_err(Failure::Interrupted)?;
+fn unavailable<T, C>(mut run: Run<'_, C>) -> Result<T, C> {
+    checkpoint(&mut run)?;
     Err(Error::Platform.into())
 }

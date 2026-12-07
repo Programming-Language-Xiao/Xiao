@@ -1,0 +1,213 @@
+{
+  "cores": {
+    "32": "f0f10295c6b2f0457e9dd532bc4cdf69312e621711474589b0cbbfe2edf22287",
+    "33": "a08622e36d5969835fc4e994c9841c0917dec11a2d057c7ac486257030487c7b"
+  },
+  "metadata": {
+    "32": {
+      "cold": [
+        {
+          "digest": "82ac885e39037a7b905173afae9f07fae63197ee0c8f629f0f51d31e97ec3535",
+          "module": "entry",
+          "object_kind": "xiaoc",
+          "reason": "cache_miss",
+          "recompile_reason": "cache_miss",
+          "recompiled": true,
+          "status": "written",
+          "verified": true
+        }
+      ],
+      "warm": [
+        {
+          "digest": "82ac885e39037a7b905173afae9f07fae63197ee0c8f629f0f51d31e97ec3535",
+          "module": "entry",
+          "object_kind": "xiaoc",
+          "reason": "cache_hit_verified",
+          "recompile_reason": null,
+          "recompiled": false,
+          "status": "hit",
+          "verified": true
+        }
+      ],
+      "archive_sha256": "3a37c85e86a2d777027a52976755f2c563d5c507c161e7b0c5799f9af24af244",
+      "dependency_lock_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generator": 32,
+      "runtime_abi": {
+        "max": 65560,
+        "min": 65560
+      },
+      "archive_index": [
+        1,
+        1
+      ],
+      "optimization": "xiao-opt-fnv1a64-c9a51e2f812cc552"
+    },
+    "33": {
+      "cold": [
+        {
+          "digest": "b805ee7a68cf95a0fc841485220865bcf3139e3adaf0760a5f33914181b06e21",
+          "module": "entry",
+          "object_kind": "xiaoc",
+          "reason": "cache_miss",
+          "recompile_reason": "cache_miss",
+          "recompiled": true,
+          "status": "written",
+          "verified": true
+        }
+      ],
+      "warm": [
+        {
+          "digest": "b805ee7a68cf95a0fc841485220865bcf3139e3adaf0760a5f33914181b06e21",
+          "module": "entry",
+          "object_kind": "xiaoc",
+          "reason": "cache_hit_verified",
+          "recompile_reason": null,
+          "recompiled": false,
+          "status": "hit",
+          "verified": true
+        }
+      ],
+      "archive_sha256": "72a635cc0d446f71e812bf093fea62bc83043aa29b12c7c237d1a838d46930c7",
+      "dependency_lock_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "generator": 33,
+      "runtime_abi": {
+        "max": 65561,
+        "min": 65561
+      },
+      "archive_index": [
+        1,
+        1
+      ],
+      "optimization": "xiao-opt-fnv1a64-c9a51e2f812cc552"
+    }
+  },
+  "http_vm": {
+    "cold": "written",
+    "hot": "hit",
+    "bytecode_sha256": "9110fb673e8ea3dbe377cd07428c4c8ed465fa1896562d36bc53497638cfab2d",
+    "intrinsics_sha256": "7b19c7cd9f9e511deeffd624072173d52fa5060b50f34921124240e9d95c1ec6",
+    "module_fingerprint": "stdlib.http:sha256=1b4107dc8227e72807a087eb1330b94922135bb46c0113271702ce59ecdbb17c"
+  },
+  "cells": [
+    {
+      "producer": 32,
+      "consumer": 32,
+      "artifact": "xar",
+      "operation": "run_archive",
+      "sha256": "3a37c85e86a2d777027a52976755f2c563d5c507c161e7b0c5799f9af24af244",
+      "capabilities": 32,
+      "exit": 0,
+      "code": null,
+      "events": 27,
+      "stdout_utf8_bytes": 5
+    },
+    {
+      "producer": 32,
+      "consumer": 32,
+      "artifact": "xiaoc",
+      "operation": "run_xiaoc",
+      "sha256": "82ac885e39037a7b905173afae9f07fae63197ee0c8f629f0f51d31e97ec3535",
+      "capabilities": 32,
+      "exit": 0,
+      "code": null,
+      "events": 27,
+      "stdout_utf8_bytes": 5
+    },
+    {
+      "producer": 33,
+      "consumer": 32,
+      "artifact": "xar",
+      "operation": "run_archive",
+      "sha256": "72a635cc0d446f71e812bf093fea62bc83043aa29b12c7c237d1a838d46930c7",
+      "capabilities": 32,
+      "exit": 2,
+      "code": "X17-XAR-007",
+      "events": 0,
+      "stdout_utf8_bytes": 0
+    },
+    {
+      "producer": 33,
+      "consumer": 32,
+      "artifact": "xiaoc",
+      "operation": "run_xiaoc",
+      "sha256": "b805ee7a68cf95a0fc841485220865bcf3139e3adaf0760a5f33914181b06e21",
+      "capabilities": 32,
+      "exit": 2,
+      "code": "X11-XIAOC-001",
+      "events": 0,
+      "stdout_utf8_bytes": 0
+    },
+    {
+      "producer": 33,
+      "consumer": 32,
+      "artifact": "http-local",
+      "operation": "run_xiaoc",
+      "sha256": "9110fb673e8ea3dbe377cd07428c4c8ed465fa1896562d36bc53497638cfab2d",
+      "capabilities": 32,
+      "exit": 2,
+      "code": "X11-XIAOC-001",
+      "events": 0,
+      "stdout_utf8_bytes": 0
+    },
+    {
+      "producer": 32,
+      "consumer": 33,
+      "artifact": "xar",
+      "operation": "run_archive",
+      "sha256": "3a37c85e86a2d777027a52976755f2c563d5c507c161e7b0c5799f9af24af244",
+      "capabilities": 32,
+      "exit": 2,
+      "code": "X17-XAR-007",
+      "events": 0,
+      "stdout_utf8_bytes": 0
+    },
+    {
+      "producer": 32,
+      "consumer": 33,
+      "artifact": "xiaoc",
+      "operation": "run_xiaoc",
+      "sha256": "82ac885e39037a7b905173afae9f07fae63197ee0c8f629f0f51d31e97ec3535",
+      "capabilities": 32,
+      "exit": 2,
+      "code": "X11-XIAOC-001",
+      "events": 0,
+      "stdout_utf8_bytes": 0
+    },
+    {
+      "producer": 33,
+      "consumer": 33,
+      "artifact": "xar",
+      "operation": "run_archive",
+      "sha256": "72a635cc0d446f71e812bf093fea62bc83043aa29b12c7c237d1a838d46930c7",
+      "capabilities": 32,
+      "exit": 0,
+      "code": null,
+      "events": 27,
+      "stdout_utf8_bytes": 5
+    },
+    {
+      "producer": 33,
+      "consumer": 33,
+      "artifact": "xiaoc",
+      "operation": "run_xiaoc",
+      "sha256": "b805ee7a68cf95a0fc841485220865bcf3139e3adaf0760a5f33914181b06e21",
+      "capabilities": 32,
+      "exit": 0,
+      "code": null,
+      "events": 27,
+      "stdout_utf8_bytes": 5
+    },
+    {
+      "producer": 33,
+      "consumer": 33,
+      "artifact": "http-local",
+      "operation": "run_xiaoc",
+      "sha256": "9110fb673e8ea3dbe377cd07428c4c8ed465fa1896562d36bc53497638cfab2d",
+      "capabilities": 32,
+      "exit": 0,
+      "code": null,
+      "events": 20,
+      "stdout_utf8_bytes": 5
+    }
+  ]
+}

@@ -24,16 +24,16 @@ pub(super) fn execute(
             arguments[0].value.type_name(),
         )));
     };
-    reject_crypto_element(&arguments[1].value).map_err(Fault::Error)?;
+    reject_request_handle(&arguments[1].value).map_err(Fault::Error)?;
     array
         .push(arguments[1].value.clone())
         .map_err(Fault::Error)?;
     Ok(Some(RuntimeValue::None))
 }
 
-/// 防止载体将密码句柄写入容器。
-pub(super) fn reject_crypto_element(value: &RuntimeValue) -> xiao_runtime::RuntimeResult<()> {
-    if value.is_crypto_handle() {
+/// 防止载体将请求句柄写入容器。
+pub(super) fn reject_request_handle(value: &RuntimeValue) -> xiao_runtime::RuntimeResult<()> {
+    if value.is_request_handle() {
         return Err(XiaoError::type_mismatch(
             "可存储的容器元素",
             value.type_name(),

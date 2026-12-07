@@ -28,7 +28,7 @@ PLATFORMS = {
     "Linux": ("x86_64-unknown-linux-gnu", "elf", "proc-vmrss-vmhwm", "KiB"),
     "macOS": ("aarch64-apple-darwin", "macho", "resident-size/getrusage-ru-maxrss", "bytes"),
 }
-VERSIONS = {"codegen": 32, "archive_index": [1, 1], "abi": 65560, "stdlib_interface": 1}
+VERSIONS = {"codegen": 33, "archive_index": [1, 1], "abi": 65561, "stdlib_interface": 1}
 HISTORY_VERSIONS = {"codegen": 28, "archive_index": [1, 1], "abi": 65556, "stdlib_interface": 1}
 BACKENDS = {"vm": (None, 10), "native-o0": (0, 2), "native-o3": (3, 2)}
 SIZES = (256, 512, 1024)

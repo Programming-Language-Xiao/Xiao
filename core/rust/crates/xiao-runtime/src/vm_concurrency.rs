@@ -310,7 +310,11 @@ fn encode_value(
         | RuntimeValue::RegexProgram(_)
         | RuntimeValue::Secret(_)
         | RuntimeValue::AeadKey(_)
-        | RuntimeValue::TlsSession(_) => return Err(crate::RuntimeError::cross_thread()),
+        | RuntimeValue::TlsSession(_)
+        | RuntimeValue::HttpClient(_)
+        | RuntimeValue::HttpResponse(_)
+        | RuntimeValue::HttpServer(_)
+        | RuntimeValue::HttpRequest(_) => return Err(crate::RuntimeError::cross_thread()),
         RuntimeValue::Int(value) => XconValue::Int(*value),
         RuntimeValue::Sint(value) => XconValue::Sint(*value),
         RuntimeValue::Lint(value) => XconValue::Lint(value.clone()),

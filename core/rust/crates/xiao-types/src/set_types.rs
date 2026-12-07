@@ -338,7 +338,11 @@ pub fn hashability(ty: &Type) -> Hashability {
         | Type::RegexProgram
         | Type::Secret
         | Type::AeadKey
-        | Type::TlsSession => Hashability::Unhashable,
+        | Type::TlsSession
+        | Type::HttpClient
+        | Type::HttpResponse
+        | Type::HttpServer
+        | Type::HttpRequest => Hashability::Unhashable,
     }
 }
 

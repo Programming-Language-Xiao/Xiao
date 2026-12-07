@@ -104,6 +104,26 @@ impl<C: Carrier, S: VmEventSink> Vm<'_, C, S> {
         {
             return Err(Fault::Cancelled);
         }
+        self.check_http_handlers()
+    }
+
+    /// HTTP 端先保留根控制身份，再探测子任务取消。
+    pub(super) fn http_control_checkpoint(&mut self) -> Result<(), Fault> {
+        if self
+            .cancellation
+            .as_ref()
+            .is_some_and(super::CancellationSource::is_cancelled)
+        {
+            return Err(Fault::Cancelled);
+        }
+        self.concurrent_checkpoint()
+    }
+
+    /// 在非 HTTP 宿主操作的安全点同样检查待回复交换。
+    pub(super) fn check_http_handlers(&self) -> Result<(), Fault> {
+        if let Some(context) = &self.http_context {
+            context.check_handlers().map_err(Fault::Error)?;
+        }
         Ok(())
     }
 }

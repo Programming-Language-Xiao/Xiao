@@ -1,0 +1,56 @@
+def client_open() -> HttpClient
+    return http_client_open()
+
+def request(HttpClient client, str method, str url, [[str]] headers, [int] body, int timeout_ms) -> HttpResponse
+    return http_request(client, method, url, headers, body, timeout_ms)
+
+def request_tls(HttpClient client, str method, str url, [[str]] headers, [int] body, int timeout_ms) -> HttpResponse
+    return http_request_tls(client, method, url, headers, body, timeout_ms)
+
+def client_close(HttpClient client) -> none
+    http_client_close(client)
+
+def response_status(HttpResponse response) -> int
+    return http_response_status(response)
+
+def response_headers(HttpResponse response) -> [[str]]
+    return http_response_headers(response)
+
+def response_body(HttpResponse response) -> [int]
+    return http_response_body(response)
+
+def response_close(HttpResponse response) -> none
+    http_response_close(response)
+
+def server_listen(str address, int port) -> HttpServer
+    return http_server_listen(address, port)
+
+def server_port(HttpServer server) -> int
+    return http_server_port(server)
+
+def server_next(HttpServer server, int timeout_ms) -> HttpRequest
+    return http_server_next(server, timeout_ms)
+
+def request_method(HttpRequest request) -> str
+    return http_request_method(request)
+
+def request_target(HttpRequest request) -> str
+    return http_request_target(request)
+
+def request_path(HttpRequest request) -> str
+    return http_request_path(request)
+
+def request_headers(HttpRequest request) -> [[str]]
+    return http_request_headers(request)
+
+def request_body(HttpRequest request) -> [int]
+    return http_request_body(request)
+
+def server_reply(HttpRequest request, int status, [[str]] headers, [int] body) -> none
+    http_server_reply(request, status, headers, body)
+
+def server_discard(HttpRequest request) -> none
+    http_server_discard(request)
+
+def server_close(HttpServer server) -> none
+    http_server_close(server)

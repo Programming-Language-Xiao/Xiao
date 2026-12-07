@@ -22,9 +22,12 @@ impl<C: Carrier, S: VmEventSink> Vm<'_, C, S> {
             let (module, parameters) = match binding {
                 VmBinding::Data(operation) => (operation.module(), operation.parameters()),
                 VmBinding::Crypto(operation) => (operation.module(), operation.parameters()),
+                VmBinding::Http(operation) => (operation.module(), operation.parameters()),
                 _ => unreachable!("值槽分派"),
             };
-            if matches!(binding, VmBinding::Crypto(_)) && self.current_module != module {
+            if matches!(binding, VmBinding::Crypto(_) | VmBinding::Http(_))
+                && self.current_module != module
+            {
                 return Err(mismatch());
             }
             let values = bind_slots(parameters, arguments).ok_or_else(mismatch)?;
@@ -53,10 +56,51 @@ impl<C: Carrier, S: VmEventSink> Vm<'_, C, S> {
                             }
                         })
                 }
+                VmBinding::Http(operation) => self.invoke_http(operation, values),
                 _ => unreachable!("值槽分派"),
             }
         })();
         result.map_err(|fault| attach_fault_span(fault, span.start, span.end))
+    }
+
+    /// 将本执行单元的控制及唤醒令牌交给 HTTP 内核。
+    fn invoke_http(
+        &mut self,
+        operation: xiao_intrinsics::HttpOperation,
+        values: &[&RuntimeValue],
+    ) -> Result<Option<RuntimeValue>, Fault> {
+        use xiao_runtime::http_intrinsics::{Failure, HttpContext};
+        let context = self
+            .http_context
+            .get_or_insert_with(|| HttpContext::new(self.clock.clone()))
+            .clone();
+        let deadline = self
+            .cancellation
+            .as_ref()
+            .and_then(super::CancellationSource::deadline);
+        let wake = self
+            .concurrency
+            .wake_token()
+            .or_else(|| {
+                self.cancellation
+                    .as_ref()
+                    .and_then(super::CancellationSource::wake_token)
+            })
+            .cloned();
+        context
+            .execute(
+                operation,
+                values,
+                self.capabilities,
+                deadline,
+                wake.as_ref(),
+                || self.http_control_checkpoint(),
+            )
+            .map(Some)
+            .map_err(|failure| match failure {
+                Failure::Runtime(error) => Fault::Error(error),
+                Failure::Interrupted(control) => control,
+            })
     }
 
     /// 将原有数据内核的故障通道还原为 VM 控制。
@@ -79,11 +123,11 @@ impl<C: Carrier, S: VmEventSink> Vm<'_, C, S> {
 fn bind_slots<'a>(
     parameters: &[(&str, ValueType)],
     arguments: &'a [BoundArgument],
-) -> Option<[&'a RuntimeValue; 4]> {
+) -> Option<[&'a RuntimeValue; 6]> {
     if arguments.len() != parameters.len() {
         return None;
     }
-    let mut values = [None; 4];
+    let mut values = [None; 6];
     let mut named = false;
     for (position, argument) in arguments.iter().enumerate() {
         let slot = match argument.keyword.as_deref() {

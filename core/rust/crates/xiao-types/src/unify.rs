@@ -195,7 +195,11 @@ impl Substitution {
             | Type::RegexProgram
             | Type::Secret
             | Type::AeadKey
-            | Type::TlsSession => ty.clone(),
+            | Type::TlsSession
+            | Type::HttpClient
+            | Type::HttpResponse
+            | Type::HttpServer
+            | Type::HttpRequest => ty.clone(),
         }
     }
 
@@ -502,7 +506,11 @@ fn substitute_quantified(ty: &Type, replacements: &BTreeMap<TypeVarId, Type>) ->
         | Type::RegexProgram
         | Type::Secret
         | Type::AeadKey
-        | Type::TlsSession => ty.clone(),
+        | Type::TlsSession
+        | Type::HttpClient
+        | Type::HttpResponse
+        | Type::HttpServer
+        | Type::HttpRequest => ty.clone(),
     }
 }
 

@@ -416,6 +416,14 @@ pub enum RuntimeTypeTag {
     AeadKey,
     /// VM TLS 会话的内部载荷。
     TlsSession,
+    /// 线程局部的 HttpClient 对象。
+    HttpClient,
+    /// 线程局部的 HttpResponse 对象。
+    HttpResponse,
+    /// 线程局部的 HttpServer 对象。
+    HttpServer,
+    /// 线程局部的 HttpRequest 对象。
+    HttpRequest,
     /// 为后续 Runtime 扩展保留的用户对象标签。
     Custom(u32),
 }
@@ -440,6 +448,10 @@ impl RuntimeTypeTag {
             Self::Secret => "Secret",
             Self::AeadKey => "AeadKey",
             Self::TlsSession => "TlsSession",
+            Self::HttpClient => "HttpClient",
+            Self::HttpResponse => "HttpResponse",
+            Self::HttpServer => "HttpServer",
+            Self::HttpRequest => "HttpRequest",
             Self::Custom(_) => "custom",
         }
     }

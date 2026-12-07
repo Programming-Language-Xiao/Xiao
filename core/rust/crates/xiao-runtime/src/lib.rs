@@ -76,9 +76,27 @@ pub mod fmt;
 mod hash;
 /// B7 整块 SHA-2 HMAC 内核。
 mod hmac;
-/// B8 HTTP 内核和请求归属。由后续承载批次接入执行入口。
-#[allow(dead_code, reason = "B8-1 与 B8-2 交付 Runtime 私有入口")]
+/// B8 HTTP 内核及请求归属。
 mod http;
+/// HTTP 的 VM 值槽与请求上下文。
+pub mod http_intrinsics {
+    /// 执行上下文、共享句柄和原始故障通道。
+    pub use crate::http::vm::{Failure, HttpContext, HttpHandle};
+}
+/// B8 精确 VM 验收的回环注入。
+#[cfg(all(
+    feature = "b8-evidence",
+    any(
+        all(target_os = "windows", target_arch = "x86_64", target_env = "msvc"),
+        all(target_os = "linux", target_arch = "x86_64", target_env = "gnu"),
+        all(target_os = "macos", target_arch = "aarch64"),
+    )
+))]
+#[doc(hidden)]
+pub mod b8_evidence {
+    /// 测试线程的固定信任环境和回环 TLS 对端。
+    pub use crate::http::fixture::{serve_tls, with_loopback};
+}
 /// JSON 与 TOML 共用的不可变值，以及两种格式的 Rust 文本入口。
 pub mod json_value;
 /// 单次运行的日志配额与串行输出。

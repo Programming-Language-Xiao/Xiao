@@ -231,6 +231,8 @@ pub struct Vm<'p, C: Carrier, S: VmEventSink> {
     capabilities: u64,
     /// 每次执行独立发放的密码句柄所有权。
     crypto_request: Option<Rc<xiao_runtime::crypto_intrinsics::CryptoRequest>>,
+    /// 每次执行独立持有的 HTTP 内核和资源。
+    http_context: Option<xiao_runtime::http_intrinsics::HttpContext>,
     /// 当前执行单元的 Runtime、取消与子执行单元事件。
     concurrency: Rc<concurrent::ConcurrentContext>,
     clock: Arc<xiao_runtime::time::TimeContext>,
@@ -290,6 +292,7 @@ impl<'p, C: Carrier, S: VmEventSink> Vm<'p, C, S> {
             checkpoint_counter: Rc::new(Cell::new(0)),
             capabilities,
             crypto_request: None,
+            http_context: None,
             concurrency: Rc::new(concurrent::ConcurrentContext::default()),
             clock: Arc::new(xiao_runtime::time::TimeContext::host()),
             arguments_snapshot: None,
@@ -362,6 +365,18 @@ impl<'p, C: Carrier, S: VmEventSink> Vm<'p, C, S> {
         Ok(())
     }
 
+    /// 在既有指令安全点检查活动服务端交换，异常交给当前帧展开。
+    fn http_instruction_checkpoint(&mut self) -> Result<(), Fault> {
+        if self.http_context.is_some()
+            && self.options.checkpoints_enabled
+            && self.checkpoint_counter.get() % self.options.checkpoint_interval as u64 == 0
+        {
+            self.http_control_checkpoint()?;
+            self.check_http_handlers()?;
+        }
+        Ok(())
+    }
+
     /// 递增跨帧共享的指令检查计数器。
     fn count_instruction(&self) {
         self.checkpoint_counter
@@ -428,11 +443,12 @@ impl<'p, C: Carrier, S: VmEventSink> Vm<'p, C, S> {
                 .map_err(concurrent::runtime_fault)
                 .and_then(|value| value)
         };
+        self.http_context = None;
         self.crypto_request = None;
         self.finish_concurrency(&outcome);
         self.finish_log_output();
         match outcome {
-            Ok(Some(value)) if value.is_crypto_handle() => {
+            Ok(Some(value)) if value.is_request_handle() => {
                 let error = XiaoError::type_mismatch("公开入口返回值", value.type_name());
                 self.sink.record(VmEvent::ErrorRaised {
                     code: error.code().to_owned(),
@@ -642,7 +658,8 @@ impl<'p, C: Carrier, S: VmEventSink> Vm<'p, C, S> {
                 self.metrics.instructions = self.metrics.instructions.saturating_add(1);
                 self.count_instruction();
                 let step = self
-                    .concurrent_checkpoint()
+                    .http_instruction_checkpoint()
+                    .and_then(|()| self.concurrent_checkpoint())
                     .and_then(|()| self.step(function, instruction));
                 flow = match self.finish_table_effects(step) {
                     Ok(flow) => flow,
@@ -745,7 +762,7 @@ impl<'p, C: Carrier, S: VmEventSink> Vm<'p, C, S> {
             }
             TacOp::ExportValue { name, value } => {
                 let exported = self.read(*value)?;
-                if exported.is_crypto_handle() {
+                if exported.is_request_handle() {
                     return Err(Fault::Error(XiaoError::type_mismatch(
                         "可导出的模块值",
                         exported.type_name(),
@@ -816,7 +833,7 @@ impl<'p, C: Carrier, S: VmEventSink> Vm<'p, C, S> {
                 let values = self.collect(elements)?;
                 values
                     .iter()
-                    .try_for_each(array_intrinsics::reject_crypto_element)
+                    .try_for_each(array_intrinsics::reject_request_handle)
                     .map_err(Fault::Error)?;
                 let value = ops::new_array(values).map_err(Fault::Error)?;
                 self.write_operand(instruction.dst, value);
@@ -825,7 +842,7 @@ impl<'p, C: Carrier, S: VmEventSink> Vm<'p, C, S> {
                 let values = self.collect(elements)?;
                 values
                     .iter()
-                    .try_for_each(array_intrinsics::reject_crypto_element)
+                    .try_for_each(array_intrinsics::reject_request_handle)
                     .map_err(Fault::Error)?;
                 let value = ops::new_tuple(values).map_err(Fault::Error)?;
                 self.write_operand(instruction.dst, value);
@@ -834,7 +851,7 @@ impl<'p, C: Carrier, S: VmEventSink> Vm<'p, C, S> {
                 let values = self.collect_entries(entries)?;
                 values
                     .iter()
-                    .try_for_each(|(_, value)| array_intrinsics::reject_crypto_element(value))
+                    .try_for_each(|(_, value)| array_intrinsics::reject_request_handle(value))
                     .map_err(Fault::Error)?;
                 let value = ops::new_dict_table(values).map_err(Fault::Error)?;
                 self.write_operand(instruction.dst, value);
@@ -843,7 +860,7 @@ impl<'p, C: Carrier, S: VmEventSink> Vm<'p, C, S> {
                 let values = self.collect_entries(entries)?;
                 values
                     .iter()
-                    .try_for_each(|(_, value)| array_intrinsics::reject_crypto_element(value))
+                    .try_for_each(|(_, value)| array_intrinsics::reject_request_handle(value))
                     .map_err(Fault::Error)?;
                 let value = ops::new_dict_column(values).map_err(Fault::Error)?;
                 self.write_operand(instruction.dst, value);
@@ -852,7 +869,7 @@ impl<'p, C: Carrier, S: VmEventSink> Vm<'p, C, S> {
                 let values = self.collect(elements)?;
                 values
                     .iter()
-                    .try_for_each(array_intrinsics::reject_crypto_element)
+                    .try_for_each(array_intrinsics::reject_request_handle)
                     .map_err(Fault::Error)?;
                 let value = ops::new_set(values).map_err(Fault::Error)?;
                 self.write_operand(instruction.dst, value);
@@ -886,7 +903,7 @@ impl<'p, C: Carrier, S: VmEventSink> Vm<'p, C, S> {
                 let source = self.read(*source)?;
                 let index = self.read(*index)?;
                 let value = self.read(*value)?;
-                array_intrinsics::reject_crypto_element(&value).map_err(Fault::Error)?;
+                array_intrinsics::reject_request_handle(&value).map_err(Fault::Error)?;
                 ops::index_set_dynamic(&source, &index, &value).map_err(Fault::Error)?;
             }
             TacOp::DictRemoveDynamic { source, index } => {
@@ -935,7 +952,7 @@ impl<'p, C: Carrier, S: VmEventSink> Vm<'p, C, S> {
             TacOp::BroadcastAssign { root, value, plan } => {
                 let root = self.read(*root)?;
                 let value = self.read(*value)?;
-                array_intrinsics::reject_crypto_element(&value).map_err(Fault::Error)?;
+                array_intrinsics::reject_request_handle(&value).map_err(Fault::Error)?;
                 let plan = self
                     .program
                     .broadcast_assignment_plans
@@ -1096,7 +1113,7 @@ impl<'p, C: Carrier, S: VmEventSink> Vm<'p, C, S> {
                 value,
             } => {
                 let value = self.read(*value)?;
-                array_intrinsics::reject_crypto_element(&value).map_err(Fault::Error)?;
+                array_intrinsics::reject_request_handle(&value).map_err(Fault::Error)?;
                 tables::member_set(&self.read(*object)?, member, value)?;
             }
             TacOp::Return { value } => return Ok(Flow::Return(*value)),
@@ -1285,7 +1302,9 @@ impl<'p, C: Carrier, S: VmEventSink> Vm<'p, C, S> {
                 for (instruction_index, instruction) in current.instructions.iter().enumerate() {
                     self.metrics.instructions = self.metrics.instructions.saturating_add(1);
                     self.count_instruction();
-                    let step = self.step(function, instruction);
+                    let step = self
+                        .http_instruction_checkpoint()
+                        .and_then(|()| self.step(function, instruction));
                     flow = match self.finish_table_effects(step) {
                         Ok(flow) => flow,
                         Err(fault) => {
@@ -1936,7 +1955,7 @@ impl<'p, C: Carrier, S: VmEventSink> Vm<'p, C, S> {
         })?;
         if matches!(
             declaration.vm_binding,
-            VmBinding::Data(_) | VmBinding::Crypto(_)
+            VmBinding::Data(_) | VmBinding::Crypto(_) | VmBinding::Http(_)
         ) {
             return self.execute_data(declaration.vm_binding, arguments, span);
         }

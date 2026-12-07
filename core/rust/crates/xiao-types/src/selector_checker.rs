@@ -1328,7 +1328,11 @@ impl<'source> TypeChecker<'source> {
                 | Type::RegexProgram
                 | Type::Secret
                 | Type::AeadKey
-                | Type::TlsSession => {
+                | Type::TlsSession
+                | Type::HttpClient
+                | Type::HttpResponse
+                | Type::HttpServer
+                | Type::HttpRequest => {
                     self.path_kind_error(part, segment, diagnostic_span);
                     return None;
                 }
@@ -1765,7 +1769,11 @@ fn canonical_order_key(source: &Type, path: &SelectionPath) -> Option<Vec<usize>
             | Type::RegexProgram
             | Type::Secret
             | Type::AeadKey
-            | Type::TlsSession => return None,
+            | Type::TlsSession
+            | Type::HttpClient
+            | Type::HttpResponse
+            | Type::HttpServer
+            | Type::HttpRequest => return None,
         }
     }
     Some(order)

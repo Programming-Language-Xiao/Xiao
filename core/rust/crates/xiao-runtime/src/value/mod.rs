@@ -635,6 +635,14 @@ pub enum RuntimeValue {
     AeadKey(crate::crypto_intrinsics::CryptoHandle),
     /// 当前请求的 TLS 会话。
     TlsSession(crate::crypto_intrinsics::CryptoHandle),
+    /// 当前请求内的 HttpClient 句柄。
+    HttpClient(crate::http_intrinsics::HttpHandle),
+    /// 当前请求内的 HttpResponse 句柄。
+    HttpResponse(crate::http_intrinsics::HttpHandle),
+    /// 当前请求内的 HttpServer 句柄。
+    HttpServer(crate::http_intrinsics::HttpHandle),
+    /// 当前请求内的 HttpRequest 句柄。
+    HttpRequest(crate::http_intrinsics::HttpHandle),
     /// 空值。
     None,
 }
@@ -701,7 +709,7 @@ impl std::hash::Hash for RuntimeValue {
     /// 判别式——不相等的值允许哈希相同，符合 `Hash`/`Eq` 契约。它们本来就被
     /// 判为不可哈希，不会成为集合元素或字典键。
     fn hash<H: std::hash::Hasher>(&self, state: &mut H) {
-        if self.is_crypto_handle() {
+        if self.is_request_handle() {
             return;
         }
         std::mem::discriminant(self).hash(state);
@@ -742,6 +750,10 @@ impl std::hash::Hash for RuntimeValue {
             | Self::Secret(_)
             | Self::AeadKey(_)
             | Self::TlsSession(_)
+            | Self::HttpClient(_)
+            | Self::HttpResponse(_)
+            | Self::HttpServer(_)
+            | Self::HttpRequest(_)
             | Self::Concurrency(_)
             | Self::None => {}
         }
@@ -761,6 +773,10 @@ impl RuntimeValue {
                 | Self::Secret(_)
                 | Self::AeadKey(_)
                 | Self::TlsSession(_)
+                | Self::HttpClient(_)
+                | Self::HttpResponse(_)
+                | Self::HttpServer(_)
+                | Self::HttpRequest(_)
         )
     }
 
@@ -771,6 +787,19 @@ impl RuntimeValue {
             self,
             Self::Secret(_) | Self::AeadKey(_) | Self::TlsSession(_)
         )
+    }
+
+    /// 判断是否为线程和请求局部的不透明句柄。
+    #[must_use]
+    pub const fn is_request_handle(&self) -> bool {
+        self.is_crypto_handle()
+            || matches!(
+                self,
+                Self::HttpClient(_)
+                    | Self::HttpResponse(_)
+                    | Self::HttpServer(_)
+                    | Self::HttpRequest(_)
+            )
     }
 
     /// 从受信任的整数文本入口接纳并创建lint；不改变str到lint的码点转换。
@@ -810,7 +839,11 @@ impl RuntimeValue {
             | Self::RegexProgram(_)
             | Self::Secret(_)
             | Self::AeadKey(_)
-            | Self::TlsSession(_) => {
+            | Self::TlsSession(_)
+            | Self::HttpClient(_)
+            | Self::HttpResponse(_)
+            | Self::HttpServer(_)
+            | Self::HttpRequest(_) => {
                 return Err(RuntimeError::type_mismatch("可显示值", self.type_name()));
             }
             Self::Table(_)
@@ -855,6 +888,10 @@ impl RuntimeValue {
             | Self::Secret(_)
             | Self::AeadKey(_)
             | Self::TlsSession(_)
+            | Self::HttpClient(_)
+            | Self::HttpResponse(_)
+            | Self::HttpServer(_)
+            | Self::HttpRequest(_)
             | Self::None => return None,
         })
     }
@@ -874,6 +911,10 @@ impl RuntimeValue {
             Self::Secret(_) => "Secret".to_owned(),
             Self::AeadKey(_) => "AeadKey".to_owned(),
             Self::TlsSession(_) => "TlsSession".to_owned(),
+            Self::HttpClient(_) => "HttpClient".to_owned(),
+            Self::HttpResponse(_) => "HttpResponse".to_owned(),
+            Self::HttpServer(_) => "HttpServer".to_owned(),
+            Self::HttpRequest(_) => "HttpRequest".to_owned(),
             Self::Module(_) => "module".to_owned(),
             Self::ModuleFunction(_, _) => "function".to_owned(),
             Self::Concurrency(handle) => handle.type_name().to_owned(),

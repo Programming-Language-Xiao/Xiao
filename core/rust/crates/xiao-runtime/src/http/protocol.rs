@@ -7,7 +7,7 @@ use std::net::{IpAddr, Ipv4Addr, Ipv6Addr};
 use crate::operation_control::{CHECKPOINT_BYTES, Result};
 
 use super::budget::Budget;
-use super::{Error, Request, allocate};
+use super::{BodyInput, Error, HeaderInput, Request, allocate};
 
 /// 包含起始行及末尾空行的最大头部块。
 pub(super) const HEAD: usize = 16_384;
@@ -381,7 +381,8 @@ impl SendHead {
         if !has_length && !input.body.is_empty() {
             return Err(Error::InvalidInput.into());
         }
-        budget.check()?;
+        let validated = input.body.validate(budget);
+        budget.result(validated)?;
         Ok(generated)
     }
 
@@ -389,8 +390,8 @@ impl SendHead {
     pub(super) fn validate_reply<C>(
         status: u16,
         head_request: bool,
-        headers: &[(&str, &str)],
-        body: &[u8],
+        headers: HeaderInput<'_>,
+        body: BodyInput<'_>,
         budget: &mut Budget<'_, C>,
     ) -> Result<ReplyHead, C> {
         let empty = response_empty(status, head_request);
@@ -410,7 +411,8 @@ impl SendHead {
         if empty && !body.is_empty() {
             return Err(Error::InvalidInput.into());
         }
-        budget.check()?;
+        let validated = body.validate(budget);
+        budget.result(validated)?;
         Ok(ReplyHead {
             head,
             status,
@@ -421,34 +423,37 @@ impl SendHead {
     /// 业务头按原始和生成的两种字节长度共用预检。
     fn fields<C>(
         mut generated: usize,
-        fields: &[(&str, &str)],
+        fields: HeaderInput<'_>,
         budget: &mut Budget<'_, C>,
     ) -> Result<Self, C> {
         let mut raw = generated;
         let mut seen = [false; SINGLE_APP.len()];
-        for &(name, value) in fields {
+        for index in 0..fields.len() {
             budget.check()?;
-            let line = name.len().saturating_add(value.len()).saturating_add(4);
-            if line > FIELD_LINE || line > HEAD - raw {
-                return Err(Error::Limit.into());
-            }
-            if name.is_empty()
-                || !name.bytes().all(token_byte)
-                || !value.bytes().all(field_byte)
-                || matches_name(CONTROLLED, name)
-                || matches_name(FORBIDDEN, name)
-            {
-                return Err(Error::InvalidInput.into());
-            }
-            if let Some(index) = SINGLE_APP
-                .iter()
-                .position(|item| name.eq_ignore_ascii_case(item))
-                && std::mem::replace(&mut seen[index], true)
-            {
-                return Err(Error::InvalidInput.into());
-            }
-            raw += line;
-            generated += name.len() + 4 + ows(value.as_bytes()).len();
+            fields.field(index, |name, value| {
+                let line = name.len().saturating_add(value.len()).saturating_add(4);
+                if line > FIELD_LINE || line > HEAD - raw {
+                    return Err(Error::Limit.into());
+                }
+                if name.is_empty()
+                    || !name.bytes().all(token_byte)
+                    || !value.bytes().all(field_byte)
+                    || matches_name(CONTROLLED, name)
+                    || matches_name(FORBIDDEN, name)
+                {
+                    return Err(Error::InvalidInput.into());
+                }
+                if let Some(index) = SINGLE_APP
+                    .iter()
+                    .position(|item| name.eq_ignore_ascii_case(item))
+                    && std::mem::replace(&mut seen[index], true)
+                {
+                    return Err(Error::InvalidInput.into());
+                }
+                raw += line;
+                generated += name.len() + 4 + ows(value.as_bytes()).len();
+                Ok(())
+            })?;
         }
         Ok(Self(generated))
     }
@@ -490,15 +495,18 @@ impl SendHead {
     fn encode_fields<C>(
         self,
         mut head: Vec<u8>,
-        fields: &[(&str, &str)],
+        fields: HeaderInput<'_>,
         budget: &mut Budget<'_, C>,
     ) -> Result<Vec<u8>, C> {
-        for &(name, value) in fields {
+        for index in 0..fields.len() {
             budget.check()?;
-            head.extend_from_slice(name.as_bytes());
-            head.extend_from_slice(b": ");
-            head.extend_from_slice(ows(value.as_bytes()));
-            head.extend_from_slice(b"\r\n");
+            fields.field(index, |name, value| {
+                head.extend_from_slice(name.as_bytes());
+                head.extend_from_slice(b": ");
+                head.extend_from_slice(ows(value.as_bytes()));
+                head.extend_from_slice(b"\r\n");
+                Ok(())
+            })?;
         }
         head.extend_from_slice(b"\r\n");
         debug_assert_eq!(head.len(), self.0);
@@ -511,7 +519,7 @@ impl ReplyHead {
     /// 使用预检确定的唯一定界和已预约的容量编码回复。
     pub(super) fn encode<C>(
         self,
-        headers: &[(&str, &str)],
+        headers: HeaderInput<'_>,
         budget: &mut Budget<'_, C>,
     ) -> Result<Vec<u8>, C> {
         let mut head = allocate(self.head.0)?;

@@ -1,19 +1,16 @@
 //! 运行入口、结构化结果与运行指标。
 
 use std::fmt::{Display, Formatter};
-use std::sync::{
-    Arc,
-    atomic::{AtomicBool, Ordering},
-};
+use std::sync::Arc;
 use std::time::Instant;
 
 use xiao_bytecode::{TacProgram, TacVerificationError, verify_for_execution};
 use xiao_diagnostics::{DiagnosticParam, FatalError, ReportRecord, XiaoError};
 use xiao_intrinsics::{CapabilityMaskError, DEFAULT_CAPABILITY_MASK, validate_capability_mask};
 use xiao_ir::{IrEntryMode, IrProgram};
-use xiao_runtime::RuntimeValue;
 use xiao_runtime::arguments::ArgumentsSnapshot;
 use xiao_runtime::environment::EnvironmentSnapshot;
+use xiao_runtime::{RuntimeCancellation, RuntimeValue};
 
 use crate::carrier::Carrier;
 use crate::machine::hybrid::HybridCarrier;
@@ -52,7 +49,7 @@ pub type XiaocLoadError = xiao_bytecode::XiaocError;
 /// 可跨线程共享的取消信号。
 #[derive(Clone, Debug, Default)]
 pub struct CancellationToken {
-    cancelled: Arc<AtomicBool>,
+    cancelled: RuntimeCancellation,
 }
 
 impl CancellationToken {
@@ -64,13 +61,13 @@ impl CancellationToken {
 
     /// 设置取消标记；重复设置不会改变语义。
     pub fn cancel(&self) {
-        self.cancelled.store(true, Ordering::Release);
+        self.cancelled.cancel();
     }
 
     /// 查询当前是否已经取消。
     #[must_use]
     pub fn is_cancelled(&self) -> bool {
-        self.cancelled.load(Ordering::Acquire)
+        self.cancelled.is_cancelled()
     }
 }
 
@@ -122,6 +119,11 @@ impl CancellationSource {
     pub(crate) fn deadline_reached(&self) -> bool {
         self.deadline
             .is_some_and(|deadline| DeadlineClock::now() >= deadline)
+    }
+
+    /// 向可中断宿主等待借出显式根取消令牌。
+    pub(crate) fn wake_token(&self) -> Option<&RuntimeCancellation> {
+        self.token.as_ref().map(|token| &token.cancelled)
     }
 
     /// 供宿主等待限制每次轮询的时长。

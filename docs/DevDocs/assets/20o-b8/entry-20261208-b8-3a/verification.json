@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "stage": "B8-3A",
+  "recorded_on": "2026-12-08",
+  "base": "2d073487",
+  "versions": {
+    "runtime_abi": [
+      65560,
+      65561
+    ],
+    "generator": [
+      32,
+      33
+    ],
+    "stdlib_interface": 1,
+    "tac_abi": 1,
+    "archive_index": [
+      1,
+      1
+    ]
+  },
+  "intrinsics_lf_sha256": "7b19c7cd9f9e511deeffd624072173d52fa5060b50f34921124240e9d95c1ec6",
+  "exact": {
+    "command": "cargo test --locked --offline --manifest-path core/rust/Cargo.toml -p xiao-driver --test 20o_b8_vm b8_3a_http_vm -- --exact --nocapture",
+    "targets": {
+      "x86_64-pc-windows-msvc": {
+        "exit": 0,
+        "passed": 1,
+        "failed": 0,
+        "ignored": 0,
+        "test_profile_opt_level": 1
+      },
+      "x86_64-unknown-linux-gnu": {
+        "exit": 0,
+        "passed": 1,
+        "failed": 0,
+        "ignored": 0,
+        "network": "WSL 内只启用 lo 的独立网络命名空间"
+      }
+    },
+    "output": "exact-results.log"
+  },
+  "gates": {
+    "clippy": {
+      "command": "cargo clippy --locked --offline --manifest-path core/rust/Cargo.toml --workspace --all-targets -- -D warnings",
+      "exit": 0
+    },
+    "coverage": {
+      "command": "bun run check:coverage",
+      "exit": 0,
+      "total_percent": 90.56,
+      "public_api_percent": 100.0,
+      "documented": 14782,
+      "declarations": 16323,
+      "public_documented": 6574,
+      "public_declarations": 6574
+    },
+    "benchmark_locked": {
+      "command": "cargo check --locked --offline --manifest-path tests/benchmarks/Cargo.toml",
+      "exit": 0,
+      "environment": "原生 Windows CMake"
+    },
+    "compatibility": {
+      "exit": 0,
+      "rows": 10,
+      "evidence": "compatibility.json"
+    },
+    "docs": {
+      "command": "bun run check:docs",
+      "exit": 0
+    },
+    "usedocs": {
+      "command": "bun run check:usedocs",
+      "exit": 0
+    },
+    "layout": {
+      "command": "bun run check:layout",
+      "exit": 0
+    },
+    "fmt": {
+      "command": "cargo fmt --manifest-path core/rust/Cargo.toml --all -- --check",
+      "exit": 0
+    },
+    "diff_check": {
+      "command": "cmd /c git diff --check",
+      "exit": 0
+    },
+    "product_core": {
+      "command": "cargo build --locked --offline --manifest-path core/rust/Cargo.toml -p xiao-driver --bin xiao-core",
+      "exit": 0
+    },
+    "b3_log_audit_self_test": {
+      "command": "python -B -X utf8 tools/gates/b3-log-audit.py --self-test",
+      "exit": 0
+    },
+    "workspace": {
+      "command": "cargo test --locked --offline --manifest-path core/rust/Cargo.toml --workspace --no-fail-fast",
+      "host": "x86_64-pc-windows-msvc",
+      "environment": {
+        "CARGO_PROFILE_TEST_OPT_LEVEL": "1",
+        "RUST_TEST_THREADS": "2"
+      },
+      "exit": 0,
+      "passed": 2013,
+      "failed": 0,
+      "ignored": 88,
+      "result_groups": 213,
+      "local_log": "target/b8-3a-workspace-final-verified.log",
+      "log_lf_sha256": "b73d117f5c7322834c3831d6ff2597d0dcdb75ca6daf40c943e1fde8bd628ff8"
+    }
+  },
+  "unchanged_lf_sha256": {
+    "core/rust/Cargo.lock": "c9dee7a330121a37f8e4d87f0fa5b83348eef8715b80885678b953b474efed1c",
+    "tests/benchmarks/Cargo.lock": "1bb5681af4e1f06dfbabb0c861cdabbe335a228c7a71586d94474b1b368f5ba5",
+    "docs/module-registry.json": "65d9e23522b843095cced29225dd1843250b7d8515ab5b6496335a1696558723",
+    "docs/DevDocs/20o-b8-0-freeze.md": "e17fffffe23d4386bc2c69373e460e6c9c8e7fd9ce9c81807d2aad26460481db",
+    "docs/DevDocs/assets/20o-b8/entry-20261207-b8-0/freeze.json": "fd2a9e87f795810b0f98456868b9190011601fe8f0260f969b8609d3f2682ce8"
+  },
+  "retries": [
+    {
+      "initial": "HTTP 冻结 wrapper 的二维字符串签名触发旧前端边界，旧 CSV 探针也预期拒绝。",
+      "resolved": "前端接纳 [[str]]。保留历史源码夹具，回归改验其运行成功及 [[int]] 仍被拒绝。"
+    },
+    {
+      "initial": "回环 TLS 对端在发送关闭通知后立即退出，服务端示例的单段 Host 也不满足严格 authority 路径。",
+      "resolved": "对端等待客户端关闭通知。明文入站夹具使用冻结的数值回环地址，两平台六项黄金通过。"
+    },
+    {
+      "initial": "首轮把普通包加载期类型错误按脚本前端拒绝来比较，并要求服务端业务回环输出使用固定头顺序。",
+      "resolved": "比对包加载报告保留的类型诊断。逐项核对回复状态、定界头和正文。"
+    },
+    {
+      "initial": "版本碰撞使旧断言把 160 视为未知编号，另外两处仍使用旧活动编号和 ABI 编码。",
+      "resolved": "未知编号改从 179 起，100 继续单独核对。活动区间和 ABI 编码同步。"
+    },
+    {
+      "initial": "Windows benchmark 首次遇到 PATH 上 MSYS CMake 的 0xc0000139。",
+      "resolved": "指定既有原生 Windows CMake 后锁定构建退出 0。"
+    },
+    {
+      "initial": "同一测试目录内的两轮 Windows 全量回归相互占用了可执行文件，链接报 LNK1104。",
+      "resolved": "等待前一轮退出，串行重新构建和执行。"
+    },
+    {
+      "initial": "另一监听器的等待若把已有交换的超时交给根中断通道，会清退当前监听。",
+      "resolved": "在 HTTP 预算内保留 Runtime 超时类别。多监听器的回归核对原连接关闭，另一监听器仍可查询。"
+    }
+  ],
+  "handoff": [
+    "HTTP LLVM lowering 与 C ABI 标签/符号",
+    "HTTP 归档能力、原生元数据和原生 O0/O3 教程",
+    "Darwin ARM64 VM 原生运行、受控宿主有序排空、三平台运行与性能",
+    "独立 HTTP 安全审阅"
+  ],
+  "test_wiring": {
+    "runtime_feature": "b8-evidence",
+    "applied_by": "xiao-driver dev-dependencies",
+    "default_runtime_feature_tree": "default",
+    "product_dependency_delta": 0
+  }
+}

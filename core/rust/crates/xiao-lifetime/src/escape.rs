@@ -1285,6 +1285,10 @@ impl<'source> EscapeAnalyzer<'source> {
                             xiao_syntax::FunctionTypeAnnotation::Secret => Type::Secret,
                             xiao_syntax::FunctionTypeAnnotation::AeadKey => Type::AeadKey,
                             xiao_syntax::FunctionTypeAnnotation::TlsSession => Type::TlsSession,
+                            xiao_syntax::FunctionTypeAnnotation::HttpClient => Type::HttpClient,
+                            xiao_syntax::FunctionTypeAnnotation::HttpResponse => Type::HttpResponse,
+                            xiao_syntax::FunctionTypeAnnotation::HttpServer => Type::HttpServer,
+                            xiao_syntax::FunctionTypeAnnotation::HttpRequest => Type::HttpRequest,
                             xiao_syntax::FunctionTypeAnnotation::Set(_)
                             | xiao_syntax::FunctionTypeAnnotation::Array(_)
                             | xiao_syntax::FunctionTypeAnnotation::Dict(_)
@@ -2058,6 +2062,10 @@ impl<'source> EscapeAnalyzer<'source> {
             DeclaredType::Secret => Some(Type::Secret),
             DeclaredType::AeadKey => Some(Type::AeadKey),
             DeclaredType::TlsSession => Some(Type::TlsSession),
+            DeclaredType::HttpClient => Some(Type::HttpClient),
+            DeclaredType::HttpResponse => Some(Type::HttpResponse),
+            DeclaredType::HttpServer => Some(Type::HttpServer),
+            DeclaredType::HttpRequest => Some(Type::HttpRequest),
             DeclaredType::Set(annotation) => {
                 let members = annotation
                     .members
@@ -2099,6 +2107,10 @@ fn annotation_type(annotation: &xiao_syntax::FunctionTypeAnnotation) -> Type {
         xiao_syntax::FunctionTypeAnnotation::Secret => Type::Secret,
         xiao_syntax::FunctionTypeAnnotation::AeadKey => Type::AeadKey,
         xiao_syntax::FunctionTypeAnnotation::TlsSession => Type::TlsSession,
+        xiao_syntax::FunctionTypeAnnotation::HttpClient => Type::HttpClient,
+        xiao_syntax::FunctionTypeAnnotation::HttpResponse => Type::HttpResponse,
+        xiao_syntax::FunctionTypeAnnotation::HttpServer => Type::HttpServer,
+        xiao_syntax::FunctionTypeAnnotation::HttpRequest => Type::HttpRequest,
         xiao_syntax::FunctionTypeAnnotation::Set(_) => Type::Dynamic,
         xiao_syntax::FunctionTypeAnnotation::Array(element) => {
             Type::array(annotation_type(element))
@@ -2157,7 +2169,11 @@ pub(crate) fn storage_for_type(ty: Option<&Type>) -> StorageClass {
             | Type::RegexProgram
             | Type::Secret
             | Type::AeadKey
-            | Type::TlsSession,
+            | Type::TlsSession
+            | Type::HttpClient
+            | Type::HttpResponse
+            | Type::HttpServer
+            | Type::HttpRequest,
         )
         | Some(
             Type::Thread(_)

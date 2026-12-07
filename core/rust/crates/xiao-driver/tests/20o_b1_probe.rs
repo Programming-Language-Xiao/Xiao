@@ -505,21 +505,26 @@ fn error_code_vm_read_then_raise_preserves_structured_identity() {
 }
 
 #[test]
-/// 全文 CSV 的嵌套数组签名目前在共同前端被拒绝，不能用内部数组能力冒充公开 API。
+/// 用历史夹具验证 B8 接纳的二维字符串签名和仍受约束的注解边界。
 fn b1_csv_nested_signature_records_frontend_boundary() {
     let path = repository_root().join("tests/fixtures/20o-b1/csv-nested-signature.xiao");
     let request = FrontendRequest::from_text_at(fs::read_to_string(&path).expect("读取边界"), path);
+    let outcome = FrontendVmDriver::new().run(&DriverRequest::new(request));
+    assert_eq!(outcome.exit_code().as_process_code(), 0, "{outcome:?}");
+
+    let unsupported =
+        FrontendRequest::from_text("def probe_rows([[int]] rows) -> [[int]]\n    return rows\n");
     let error = FrontendCompiler::new()
-        .compile(&request)
-        .expect_err("嵌套数组注解尚未开放");
-    let codes: Vec<_> = error
-        .diagnostics()
-        .iter()
-        .filter(|diagnostic| diagnostic.is_error())
-        .map(|diagnostic| diagnostic.code())
-        .collect();
-    assert!(codes.contains(&"X04-PARSE-005"), "{error:?}");
-    println!("20O-B0-BOUNDARY csv_nested_signature=X04-PARSE-005 backends=not_entered");
+        .compile(&unsupported)
+        .expect_err("其它嵌套数组注解仍受约束");
+    assert!(
+        error
+            .diagnostics()
+            .iter()
+            .any(|diagnostic| diagnostic.is_error() && diagnostic.code() == "X04-PARSE-005"),
+        "{error:?}"
+    );
+    println!("20O-B0-BOUNDARY csv_nested_signature=accepted unsupported_nested=X04-PARSE-005");
 }
 
 #[test]

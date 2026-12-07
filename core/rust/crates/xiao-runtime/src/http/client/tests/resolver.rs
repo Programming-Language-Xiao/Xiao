@@ -157,6 +157,8 @@ fn cancel_and_timeout(runtime: &mut HttpRuntime, client: HttpClient) {
                 checkpoint: &mut check,
                 deadline: root,
                 wake: signal.then_some(&token),
+                prepare: None,
+                handlers: None,
             };
             let url = format!("http://{name}");
             let start = Instant::now();

@@ -71,7 +71,7 @@ pub(super) struct Pending {
 pub(super) struct Complete {
     pub(super) message: RequestMessage,
     pub(super) until: Instant,
-    pub(super) memory: Memory,
+    pub(super) _memory: Memory,
 }
 
 /// 当前收帧结果只可能继续占用接入槽或直接交给调用线程。
@@ -131,7 +131,7 @@ impl Pending {
                 until: self
                     .absolute
                     .min(budget.session_deadline_without_connection()),
-                memory: self.memory,
+                _memory: self.memory,
             }));
         }
         if old_head.is_some() && head.is_none() {

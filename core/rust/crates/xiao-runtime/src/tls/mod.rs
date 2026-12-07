@@ -461,7 +461,7 @@ pub(crate) fn client_in<C>(
         capabilities,
         checkpoint,
         prepare,
-        #[cfg(test)]
+        #[cfg(any(test, feature = "b8-evidence"))]
         None,
     )
 }
@@ -479,7 +479,7 @@ fn client_inner<C>(
     capabilities: u64,
     mut checkpoint: impl FnMut() -> CheckpointResult<C>,
     prepare: impl FnOnce() -> RuntimeResult<()>,
-    #[cfg(test)] test_roots: Option<rustls::RootCertStore>,
+    #[cfg(any(test, feature = "b8-evidence"))] test_roots: Option<rustls::RootCertStore>,
 ) -> Result<TlsSession, C> {
     let name = unit_argument(server_name)?;
     let alpn = unit_argument(alpn)?;
@@ -518,7 +518,7 @@ fn client_inner<C>(
                     name,
                     protocols,
                     Arc::clone(&clock),
-                    #[cfg(test)]
+                    #[cfg(any(test, feature = "b8-evidence"))]
                     test_roots,
                 )?;
                 engine.set_buffer_limit(Some(QUEUE_BYTES));
@@ -546,7 +546,7 @@ fn client_inner<C>(
 }
 
 /// 回环互操作用独立信任锚，仍经过 B7 的默认 WebPKI 验证。
-#[cfg(test)]
+#[cfg(any(test, feature = "b8-evidence"))]
 pub(crate) fn client_with_test_roots<C>(
     server_name: &RuntimeValue,
     alpn: &RuntimeValue,
@@ -569,7 +569,7 @@ pub(crate) fn client_with_test_roots<C>(
 }
 
 /// 测试 TLS 对端沿用 B7 的固定密码提供者。
-#[cfg(test)]
+#[cfg(any(test, feature = "b8-evidence"))]
 pub(crate) fn test_provider() -> rustls::crypto::CryptoProvider {
     config::provider()
 }

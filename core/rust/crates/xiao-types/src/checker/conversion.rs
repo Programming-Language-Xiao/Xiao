@@ -47,6 +47,9 @@ impl<'source> TypeChecker<'source> {
                 VmBinding::Crypto(operation) => {
                     self.official_module.as_deref() == Some(operation.module())
                 }
+                VmBinding::Http(operation) => {
+                    self.official_module.as_deref() == Some(operation.module())
+                }
                 _ => true,
             })
     }

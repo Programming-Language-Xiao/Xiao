@@ -1092,6 +1092,10 @@ fn decode_type(reader: &mut Reader<'_>) -> Result<IrType, EncodeError> {
         25 => IrType::Secret,
         26 => IrType::AeadKey,
         27 => IrType::TlsSession,
+        28 => IrType::HttpClient,
+        29 => IrType::HttpResponse,
+        30 => IrType::HttpServer,
+        31 => IrType::HttpRequest,
         tag => {
             return Err(EncodeError::InvalidEnum {
                 field: "type.tag".to_owned(),

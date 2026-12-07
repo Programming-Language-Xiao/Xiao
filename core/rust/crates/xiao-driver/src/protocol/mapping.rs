@@ -274,7 +274,11 @@ pub(super) fn protocol_value(value: &RuntimeValue) -> ProtocolValue {
         | RuntimeValue::RegexProgram(_)
         | RuntimeValue::Secret(_)
         | RuntimeValue::AeadKey(_)
-        | RuntimeValue::TlsSession(_) => format!("<{kind}>"),
+        | RuntimeValue::TlsSession(_)
+        | RuntimeValue::HttpClient(_)
+        | RuntimeValue::HttpResponse(_)
+        | RuntimeValue::HttpServer(_)
+        | RuntimeValue::HttpRequest(_) => format!("<{kind}>"),
     };
     ProtocolValue { kind, value: text }
 }

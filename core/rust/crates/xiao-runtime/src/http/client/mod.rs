@@ -24,7 +24,8 @@ use std::time::{Duration, Instant};
 use crate::csprng::Slot;
 use crate::operation_control::{Failure, Result};
 use crate::time::TimeContext;
-use crate::{RuntimeError, RuntimeResult};
+use crate::{RuntimeError, RuntimeResult, RuntimeValue};
+use xiao_intrinsics::HttpOperation;
 
 use self::pool::{CONNECTION_LIFE, ClientId, Connection};
 use self::transport::Flow;
@@ -37,10 +38,7 @@ use super::limits::{
 };
 use super::protocol::{self, Scheme, SendHead, Target};
 use super::server::{DrainServers, Servers};
-use super::{
-    Error, Request, Run, allocate, allocation_error, capability, checkpoint, copy_body,
-    copy_headers,
-};
+use super::{Error, Request, Run, allocate, allocation_error, capability, checkpoint, output};
 
 /// 全部数值 TCP 尝试共享的连接阶段预算。
 const CONNECT_TIME: Duration = Duration::from_secs(3);
@@ -102,6 +100,7 @@ pub(crate) struct HttpDrain {
 
 impl HttpDrain {
     /// 停止入场并立即回收关联的空闲资源。
+    #[allow(dead_code, reason = "受控宿主的有序排空在承载批次接入")]
     pub(crate) fn start(&self) {
         self.deadline.get_or_init(|| Instant::now() + DRAIN);
         pool::discard_draining(self);
@@ -109,6 +108,7 @@ impl HttpDrain {
     }
 
     /// 受控宿主线程完成有序停机并关闭仍占用的服务端套接字。
+    #[allow(dead_code, reason = "受控宿主的有序排空在承载批次接入")]
     pub(crate) fn finish(&self) {
         self.start();
         self.servers
@@ -149,7 +149,7 @@ pub(crate) struct HttpRuntime {
     pending_responses: Cell<usize>,
     #[cfg(test)]
     resolver_server: Option<SocketAddr>,
-    #[cfg(test)]
+    #[cfg(any(test, feature = "b8-evidence"))]
     tls_roots: Option<rustls::RootCertStore>,
 }
 
@@ -157,6 +157,8 @@ impl HttpRuntime {
     /// 为当前 Runtime 所属线程建立空的 HTTP 资源表。
     pub(crate) fn new(clock: Arc<TimeContext>, drain: Arc<HttpDrain>) -> Self {
         limits::initialize_clock();
+        #[cfg(feature = "b8-evidence")]
+        let (clock, tls_roots) = super::fixture::tls_client(clock);
         Self {
             owner: Owner {
                 process: std::process::id(),
@@ -175,8 +177,10 @@ impl HttpRuntime {
             pending_responses: Cell::new(0),
             #[cfg(test)]
             resolver_server: None,
-            #[cfg(test)]
+            #[cfg(all(test, not(feature = "b8-evidence")))]
             tls_roots: None,
+            #[cfg(feature = "b8-evidence")]
+            tls_roots,
         }
     }
 
@@ -188,7 +192,9 @@ impl HttpRuntime {
             return Err(Error::State.into());
         }
         let slot = client_slot()?;
+        let prepared = run.prepare();
         checkpoint(&mut run)?;
+        prepared?;
         if self.drain.started() {
             return Err(Error::State.into());
         }
@@ -284,6 +290,8 @@ impl HttpRuntime {
         let _work = budget.result(work.map_err(Into::into))?;
         let response = self.reserve_response();
         let (response_slot, memory, _pending) = budget.result(response.map_err(Into::into))?;
+        let (body, _body_memory) = input.body.prepare(&self.allocated, &mut budget)?;
+        budget.prepare()?;
         let sent = send.encode(&input, &target, &mut budget);
         let head = budget.result(sent)?;
         let mut frame = budget.result(Frame::new(input.method == "HEAD").map_err(Into::into))?;
@@ -292,7 +300,7 @@ impl HttpRuntime {
             owner,
             &target,
             numeric,
-            (&head, input.body),
+            (&head, &body),
             mask,
             &mut frame,
             &mut budget,
@@ -345,6 +353,13 @@ impl HttpRuntime {
     ) -> Result<(Connection, bool), C> {
         pool::reap();
         let wait = Wait::new(budget)?;
+        #[cfg(feature = "b8-evidence")]
+        let numeric = match numeric {
+            None if super::fixture::local_name(target.origin.host.as_str()) => Some(
+                dns::Addresses::literal(std::net::Ipv4Addr::LOCALHOST.into())?,
+            ),
+            numeric => numeric,
+        };
         let addresses = match numeric {
             Some(addresses) => addresses,
             None => dns::resolve(
@@ -411,7 +426,7 @@ impl HttpRuntime {
                     mask,
                     wait,
                     budget,
-                    #[cfg(test)]
+                    #[cfg(any(test, feature = "b8-evidence"))]
                     self.tls_roots.as_ref(),
                 )?;
             }
@@ -437,18 +452,7 @@ impl HttpRuntime {
         self.check_owner(client.0.owner)?;
         capability(mask, false)?;
         let id = client.0;
-        let closed = {
-            let mut clients = self.clients.borrow_mut();
-            let slot = &mut clients[id.index];
-            if slot
-                .as_ref()
-                .is_some_and(|client| client.generation == id.generation)
-            {
-                slot.take()
-            } else {
-                None
-            }
-        };
+        let closed = self.take_client(id);
         let connections = if closed.is_some() {
             pool::take_client(self.client_id(id))
         } else {
@@ -475,7 +479,26 @@ impl HttpRuntime {
         self.response(response, &mut run, |message, _| Ok((message.status, None)))
     }
 
+    /// VM 的头和正文副本在响应最终检查前完成构造。
+    pub(super) fn response_value<C>(
+        &self,
+        response: HttpResponse,
+        op: HttpOperation,
+        mut run: Run<'_, C>,
+    ) -> Result<RuntimeValue, C> {
+        self.response(response, &mut run, |message, run| match op {
+            HttpOperation::HttpResponseHeaders => {
+                output::headers(&message.headers, &self.allocated, || checkpoint(run))
+            }
+            HttpOperation::HttpResponseBody => {
+                output::body(&message.body, &self.allocated, || checkpoint(run))
+            }
+            _ => unreachable!("响应值操作由值槽分派"),
+        })
+    }
+
     /// 返回保序的独立头字段副本。
+    #[cfg(test)]
     pub(crate) fn response_headers<C>(
         &self,
         response: HttpResponse,
@@ -484,13 +507,14 @@ impl HttpRuntime {
         self.response(response, &mut run, |message, run| {
             let copy = Memory::reserve(&self.allocated, RESPONSE_BYTES)?;
             Ok((
-                copy_headers(&message.headers, || checkpoint(run))?,
+                super::copy_headers(&message.headers, || checkpoint(run))?,
                 Some(copy),
             ))
         })
     }
 
     /// 返回有界的独立正文副本。
+    #[cfg(test)]
     pub(crate) fn response_body<C>(
         &self,
         response: HttpResponse,
@@ -498,7 +522,10 @@ impl HttpRuntime {
     ) -> Result<Vec<u8>, C> {
         self.response(response, &mut run, |message, run| {
             let copy = Memory::reserve(&self.allocated, message.body.len())?;
-            Ok((copy_body(&message.body, || checkpoint(run))?, Some(copy)))
+            Ok((
+                super::copy_body(&message.body, || checkpoint(run))?,
+                Some(copy),
+            ))
         })
     }
 
@@ -509,7 +536,37 @@ impl HttpRuntime {
         mut run: Run<'_, C>,
     ) -> Result<(), C> {
         self.check_owner(response.0.owner)?;
+        self.release_response(response)?;
+        checkpoint(&mut run)
+    }
+
+    /// 当最后一个别名释放时，仅回收早已取得的连接。
+    pub(super) fn release_client(&self, client: HttpClient) {
+        if self.check_owner(client.0.owner).is_ok()
+            && let Some(_closed) = self.take_client(client.0)
+        {
+            drop(pool::take_client(self.client_id(client.0)));
+        }
+    }
+
+    /// 只消费指定代际的 client 槽。
+    fn take_client(&self, id: Identity) -> Option<Client> {
+        let mut clients = self.clients.borrow_mut();
+        let slot = &mut clients[id.index];
+        if slot
+            .as_ref()
+            .is_some_and(|client| client.generation == id.generation)
+        {
+            slot.take()
+        } else {
+            None
+        }
+    }
+
+    /// 关闭响应或在最后一个引用释放时归还物化配额。
+    pub(super) fn release_response(&self, response: HttpResponse) -> RuntimeResult<()> {
         let id = response.0;
+        self.check_owner(id.owner)?;
         let mut responses = self.responses.try_borrow_mut().map_err(|_| Error::State)?;
         if responses[id.index]
             .as_ref()
@@ -517,8 +574,7 @@ impl HttpRuntime {
         {
             responses[id.index] = None;
         }
-        drop(responses);
-        checkpoint(&mut run)
+        Ok(())
     }
 
     /// 核对响应所有者并让回调读已物化的数据。
