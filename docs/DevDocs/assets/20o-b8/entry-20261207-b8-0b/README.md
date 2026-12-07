@@ -1,6 +1,6 @@
 # B8-0B 帧判定、发送预检与三平台 DNS 回执
 
-本批在隔离原型中闭合 B8-1 前置。CI `47748955447`（HEAD `9c2486a0`）的 Linux x64 与 macOS ARM64 原生作业均成功；Windows 首轮已在本地通过。 [Linux 原件](logs/linux-ci/run.json) · [macOS 原件](logs/macos-ci/run.json) · [帧探针](frame/) · [DNS 探针](dns/)
+本批在隔离原型中闭合 B8-1 前置。CI `47748955447`（HEAD `9c2486a0`）的 Linux x64 与 macOS ARM64 原生作业均成功；Windows 首轮已在本地通过。 [Linux 原件](logs/linux-ci/run.json) · [macOS 原件](logs/macos-ci/run.json) · [帧探针](frame/Cargo.toml) · [DNS 探针](dns/Cargo.toml)
 
 ## 帧与发送
 
