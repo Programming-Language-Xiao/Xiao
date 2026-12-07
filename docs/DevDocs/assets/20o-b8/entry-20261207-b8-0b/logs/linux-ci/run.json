@@ -1,0 +1,373 @@
+{
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "native_target": "x86_64-unknown-linux-gnu",
+  "mode": "native release",
+  "network_scope": "in-memory HTTP fixtures and numeric loopback DNS/TCP",
+  "ci": {
+    "GITHUB_SHA": "9c2486a0a2cf36a2128216a6d9243a6cb1028790",
+    "GITHUB_RUN_ID": "47748955447",
+    "GITHUB_RUN_ATTEMPT": "1",
+    "GITHUB_JOB": "linux-x64",
+    "RUNNER_OS": "Linux",
+    "RUNNER_ARCH": "X64",
+    "ImageOS": "ubuntu24",
+    "ImageVersion": "20261129.29.1"
+  },
+  "sources": {
+    "dns/Cargo.lock": {
+      "bytes": 5024,
+      "sha256": "a96f934213c80b6ae0a77a027ba0c5d671404c1ee9b2c20c5a55bccbccc8e25f"
+    },
+    "dns/Cargo.toml": {
+      "bytes": 496,
+      "sha256": "f079f8de73603ded56e97dc33b410615136c1b2a921c40e8e064104d1dd31cbf"
+    },
+    "dns/src/fixture.rs": {
+      "bytes": 2261,
+      "sha256": "a46ffd2e7099023c59ff988132f3174887a117f42641ae522b3ff1a18c32e212"
+    },
+    "dns/src/host.rs": {
+      "bytes": 6000,
+      "sha256": "38f683287fd88a9b6f15a5d836afb191e4183c2fa22a5ee81364fc73ebe40e0f"
+    },
+    "dns/src/main.rs": {
+      "bytes": 17152,
+      "sha256": "4f938bb9457d8d32e45640b9e630c23252c0ef825b9515c720a73bf1a2b0d725"
+    },
+    "frame/Cargo.lock": {
+      "bytes": 378,
+      "sha256": "6bd14e54894820907f4833a27b5c110fb8851198459171c733c256f1548dacbe"
+    },
+    "frame/Cargo.toml": {
+      "bytes": 190,
+      "sha256": "95ff399f23227feb820d3f451abf7c678931934438eefff00fa223df647c66ee"
+    },
+    "frame/src/lib.rs": {
+      "bytes": 1071,
+      "sha256": "e6287a130de43492303777c7f4cf976c9cd3eb540ff041d46372668185a19c8a"
+    },
+    "frame/src/main.rs": {
+      "bytes": 22383,
+      "sha256": "290770b4490e51ce1e545d2b8f530d6e726846dbe22b86854bb25af2ce0ffdf7"
+    },
+    "frame/src/protocol.rs": {
+      "bytes": 5362,
+      "sha256": "e0af4520cc4266966985a4999991ba77ac7f60fd19729c7bf1936c949bad935e"
+    },
+    "frame/src/receive.rs": {
+      "bytes": 17250,
+      "sha256": "bdb08adc627316d5f3d8fa6eacadd846ab41cc1822c6e1960ef4f860a9330d18"
+    },
+    "frame/src/send.rs": {
+      "bytes": 5368,
+      "sha256": "fb2aa0399b84b1c6a676f2ce8d568f27b197d184ac7ce56c1b31d71fcb9864cc"
+    },
+    "run.py": {
+      "bytes": 7426,
+      "sha256": "e8362017757de78106b7f4161e50a45e8ffefd4a092f27bb5d7a99aae9d1d245"
+    }
+  },
+  "tools": {
+    "rustc": {
+      "bytes": 646032,
+      "sha256": "ba4b837efb6612dfa8d941c5a72b8a50d1d03a0f36216743b173949aa8d9eb75"
+    },
+    "cargo": {
+      "bytes": 42865872,
+      "sha256": "f30f9fd1b1d0b8fd10dc33219eb4cd4bec3543f40e434ac71f5a03fd0359063f"
+    },
+    "cmake": {
+      "file": "cmake",
+      "bytes": 17241856,
+      "sha256": "c4b3b237dc7a013590db9e90f70fca2dfdedde09521e920d3339569ea364230a"
+    },
+    "compiler": {
+      "file": "x86_64-linux-gnu-gcc-13",
+      "bytes": 1023032,
+      "sha256": "1b99826121ae6682a634e5efe09bd3e3df58ce58e0b28f849114ab5b89139c26"
+    }
+  },
+  "probes": {
+    "frame": {
+      "binary": {
+        "bytes": 595472,
+        "sha256": "35532466d070c82f59ceb71c37ecf17069ff3cedc306c64294d8d96f0924e16e"
+      },
+      "lock": {
+        "bytes": 378,
+        "sha256": "6bd14e54894820907f4833a27b5c110fb8851198459171c733c256f1548dacbe"
+      }
+    },
+    "dns": {
+      "binary": {
+        "bytes": 888432,
+        "sha256": "3274cae81e74590b0361029c383e71ef2fd8c7887e7414bd5663c15b3e847a73"
+      },
+      "lock": {
+        "bytes": 5024,
+        "sha256": "a96f934213c80b6ae0a77a027ba0c5d671404c1ee9b2c20c5a55bccbccc8e25f"
+      },
+      "static_archive": {
+        "name": "libcares.a",
+        "bytes": 717028,
+        "sha256": "ab59ec42700fa83dd49820eec46ee3039130b9ae70e97c2135213c9eaa330c09"
+      }
+    }
+  },
+  "commands": {
+    "rustup-rustc": {
+      "argv": [
+        "rustup",
+        "which",
+        "rustc"
+      ],
+      "exit": 0,
+      "log": "rustup-rustc.log",
+      "bytes": 74,
+      "sha256": "23c8a085c5ab6720b31e33bf711aca33ceddbfc87303a7bec4758308ee912e50"
+    },
+    "rustup-cargo": {
+      "argv": [
+        "rustup",
+        "which",
+        "cargo"
+      ],
+      "exit": 0,
+      "log": "rustup-cargo.log",
+      "bytes": 74,
+      "sha256": "1bb17a16402f36e4e412b1d23227a363859d9d59efe3a84cfab3e4db8c6db8f3"
+    },
+    "rustc": {
+      "argv": [
+        "rustc",
+        "-vV"
+      ],
+      "exit": 0,
+      "log": "rustc.log",
+      "bytes": 196,
+      "sha256": "f64c55ed9f210d80a9b248206104a47175faf5ec94a093e4ad132549209089fc"
+    },
+    "cargo": {
+      "argv": [
+        "cargo",
+        "-V"
+      ],
+      "exit": 0,
+      "log": "cargo.log",
+      "bytes": 36,
+      "sha256": "b6ef6807dd96d18b833474ad68e7a23a29e562a29c67afa71a59fb9a73df0068"
+    },
+    "tool-cmake": {
+      "argv": [
+        "/usr/local/bin/cmake",
+        "--version"
+      ],
+      "exit": 0,
+      "log": "tool-cmake.log",
+      "bytes": 91,
+      "sha256": "f6e81c2559f3ce00c5fdad01d7b226c301f5d6b07ee04f65db6dbfdc1cc5970b"
+    },
+    "uname": {
+      "argv": [
+        "uname",
+        "-smr"
+      ],
+      "exit": 0,
+      "log": "uname.log",
+      "bytes": 30,
+      "sha256": "6d8693eb2b27df6e699158519670eb26fa419e6b307ed3105841dc073a87bd9c"
+    },
+    "tool-compiler": {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-gcc-13",
+        "--version"
+      ],
+      "exit": 0,
+      "log": "tool-compiler.log",
+      "bytes": 266,
+      "sha256": "ae487f55927d605284a32711e4ecf6bc3be2bcd5a9de414ace0936264b741f85"
+    },
+    "frame-fetch": {
+      "argv": [
+        "cargo",
+        "fetch",
+        "--locked",
+        "--target",
+        "x86_64-unknown-linux-gnu",
+        "--manifest-path",
+        "<entry>/frame/Cargo.toml"
+      ],
+      "exit": 0,
+      "log": "frame-fetch.log",
+      "bytes": 83,
+      "sha256": "e45ad98e951ab7e7e995fa0b2bb5ea82e2cfb508f0f5d3c5ecaff6b6e550feeb"
+    },
+    "frame-features": {
+      "argv": [
+        "cargo",
+        "tree",
+        "--locked",
+        "--offline",
+        "--target",
+        "x86_64-unknown-linux-gnu",
+        "--manifest-path",
+        "<entry>/frame/Cargo.toml",
+        "-e",
+        "features"
+      ],
+      "exit": 0,
+      "log": "frame-features.log",
+      "bytes": 165,
+      "sha256": "10ce2d0ee594a072ce2d5073edcab220fa4e275fc4ca5e4c8e0a65e2c5551260"
+    },
+    "frame-build": {
+      "argv": [
+        "cargo",
+        "build",
+        "--release",
+        "--locked",
+        "--offline",
+        "--target",
+        "x86_64-unknown-linux-gnu",
+        "--manifest-path",
+        "<entry>/frame/Cargo.toml"
+      ],
+      "exit": 0,
+      "log": "frame-build.log",
+      "bytes": 206,
+      "sha256": "17b943dd46abd050d962ae4db3ebb41e659737db15a973fc12137d0657a2997f"
+    },
+    "frame-imports": {
+      "argv": [
+        "readelf",
+        "-d",
+        "<target>/x86_64-unknown-linux-gnu/release/b8b-frame"
+      ],
+      "exit": 0,
+      "log": "frame-imports.log",
+      "bytes": 1604,
+      "sha256": "ac44ca156ab944ee2c6afc391d11b0be9b55648b5002f187ce7f7dc66a375aa4"
+    },
+    "frame-format": {
+      "argv": [
+        "file",
+        "<target>/x86_64-unknown-linux-gnu/release/b8b-frame"
+      ],
+      "exit": 0,
+      "log": "frame-format.log",
+      "bytes": 289,
+      "sha256": "cc685c4ae815201dbb69cccf419c54a837bece209618361c872f9d4d05f4a85a"
+    },
+    "frame-smoke": {
+      "argv": [
+        "<target>/x86_64-unknown-linux-gnu/release/b8b-frame"
+      ],
+      "exit": 0,
+      "log": "frame-smoke.log",
+      "bytes": 27767,
+      "sha256": "b0eeb5dd80846d9864a680f5df5faecb4fc410015eec89072a13805dddd56c9d"
+    },
+    "dns-fetch": {
+      "argv": [
+        "cargo",
+        "fetch",
+        "--locked",
+        "--target",
+        "x86_64-unknown-linux-gnu",
+        "--manifest-path",
+        "<entry>/dns/Cargo.toml"
+      ],
+      "exit": 0,
+      "log": "dns-fetch.log",
+      "bytes": 459,
+      "sha256": "0c6bbe93479cc2139b22bee046695a04e3e44ba9dd3915d199e9d5a0d2dca9e2"
+    },
+    "dns-features": {
+      "argv": [
+        "cargo",
+        "tree",
+        "--locked",
+        "--offline",
+        "--target",
+        "x86_64-unknown-linux-gnu",
+        "--manifest-path",
+        "<entry>/dns/Cargo.toml",
+        "-e",
+        "features"
+      ],
+      "exit": 0,
+      "log": "dns-features.log",
+      "bytes": 2800,
+      "sha256": "9e5e4ea8d292bf47d2771cbb6e7f929acce077e427bf3664ca44186f78b7133f"
+    },
+    "dns-build": {
+      "argv": [
+        "cargo",
+        "build",
+        "--release",
+        "--locked",
+        "--offline",
+        "--target",
+        "x86_64-unknown-linux-gnu",
+        "--manifest-path",
+        "<entry>/dns/Cargo.toml"
+      ],
+      "exit": 0,
+      "log": "dns-build.log",
+      "bytes": 579,
+      "sha256": "fc4709661a8af67ba83078d3b61aa1d7dc8c88b746f84a1d1d6c87f80c34110f"
+    },
+    "dns-imports": {
+      "argv": [
+        "readelf",
+        "-d",
+        "<target>/x86_64-unknown-linux-gnu/release/b8b-dns"
+      ],
+      "exit": 0,
+      "log": "dns-imports.log",
+      "bytes": 1612,
+      "sha256": "9a863fe8e714e3c43f8e897dc34ce9df531707a0ed7d321f3b344af69db32021"
+    },
+    "dns-format": {
+      "argv": [
+        "file",
+        "<target>/x86_64-unknown-linux-gnu/release/b8b-dns"
+      ],
+      "exit": 0,
+      "log": "dns-format.log",
+      "bytes": 287,
+      "sha256": "bb568083093d755d05e149ea8060557b2cbd6d082907d6e1c618f0a9fb84b02a"
+    },
+    "dns-static-symbols": {
+      "argv": [
+        "nm",
+        "-g",
+        "<target>/x86_64-unknown-linux-gnu/release/b8b-dns"
+      ],
+      "exit": 0,
+      "log": "dns-static-symbols.log",
+      "bytes": 63449,
+      "sha256": "026686cbd58fd9071ee28622df2912b172b4baf792bf64ee65ec5a0b8b3baa3d"
+    },
+    "dns-denied": {
+      "argv": [
+        "<target>/x86_64-unknown-linux-gnu/release/b8b-dns",
+        "--denied-only"
+      ],
+      "exit": 0,
+      "log": "dns-denied.log",
+      "bytes": 484,
+      "sha256": "4eaa05ab09eff2ebdeac286518772f3f8b7c0a0e5e70455bca52144b5f6d766b"
+    },
+    "dns-smoke": {
+      "argv": [
+        "<target>/x86_64-unknown-linux-gnu/release/b8b-dns"
+      ],
+      "exit": 0,
+      "log": "dns-smoke.log",
+      "bytes": 4313,
+      "sha256": "60ae330f8f9166653d7616786c59f2635c14c10571bde8bfdd9e9cbd041abfdd"
+    }
+  },
+  "status": "passed"
+}

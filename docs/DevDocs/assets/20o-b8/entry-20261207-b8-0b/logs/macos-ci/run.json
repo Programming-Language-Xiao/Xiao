@@ -1,0 +1,402 @@
+{
+  "platform": "macOS-15.8.2-arm64-arm-64bit-Mach-O",
+  "native_target": "aarch64-apple-darwin",
+  "mode": "native release",
+  "network_scope": "in-memory HTTP fixtures and numeric loopback DNS/TCP",
+  "ci": {
+    "GITHUB_SHA": "9c2486a0a2cf36a2128216a6d9243a6cb1028790",
+    "GITHUB_RUN_ID": "47748955447",
+    "GITHUB_RUN_ATTEMPT": "1",
+    "GITHUB_JOB": "macos-arm64",
+    "RUNNER_OS": "macOS",
+    "RUNNER_ARCH": "ARM64",
+    "ImageOS": "macos15",
+    "ImageVersion": "20261130.0572.1"
+  },
+  "sources": {
+    "dns/Cargo.lock": {
+      "bytes": 5024,
+      "sha256": "a96f934213c80b6ae0a77a027ba0c5d671404c1ee9b2c20c5a55bccbccc8e25f"
+    },
+    "dns/Cargo.toml": {
+      "bytes": 496,
+      "sha256": "f079f8de73603ded56e97dc33b410615136c1b2a921c40e8e064104d1dd31cbf"
+    },
+    "dns/src/fixture.rs": {
+      "bytes": 2261,
+      "sha256": "a46ffd2e7099023c59ff988132f3174887a117f42641ae522b3ff1a18c32e212"
+    },
+    "dns/src/host.rs": {
+      "bytes": 6000,
+      "sha256": "38f683287fd88a9b6f15a5d836afb191e4183c2fa22a5ee81364fc73ebe40e0f"
+    },
+    "dns/src/main.rs": {
+      "bytes": 17152,
+      "sha256": "4f938bb9457d8d32e45640b9e630c23252c0ef825b9515c720a73bf1a2b0d725"
+    },
+    "frame/Cargo.lock": {
+      "bytes": 378,
+      "sha256": "6bd14e54894820907f4833a27b5c110fb8851198459171c733c256f1548dacbe"
+    },
+    "frame/Cargo.toml": {
+      "bytes": 190,
+      "sha256": "95ff399f23227feb820d3f451abf7c678931934438eefff00fa223df647c66ee"
+    },
+    "frame/src/lib.rs": {
+      "bytes": 1071,
+      "sha256": "e6287a130de43492303777c7f4cf976c9cd3eb540ff041d46372668185a19c8a"
+    },
+    "frame/src/main.rs": {
+      "bytes": 22383,
+      "sha256": "290770b4490e51ce1e545d2b8f530d6e726846dbe22b86854bb25af2ce0ffdf7"
+    },
+    "frame/src/protocol.rs": {
+      "bytes": 5362,
+      "sha256": "e0af4520cc4266966985a4999991ba77ac7f60fd19729c7bf1936c949bad935e"
+    },
+    "frame/src/receive.rs": {
+      "bytes": 17250,
+      "sha256": "bdb08adc627316d5f3d8fa6eacadd846ab41cc1822c6e1960ef4f860a9330d18"
+    },
+    "frame/src/send.rs": {
+      "bytes": 5368,
+      "sha256": "fb2aa0399b84b1c6a676f2ce8d568f27b197d184ac7ce56c1b31d71fcb9864cc"
+    },
+    "run.py": {
+      "bytes": 7426,
+      "sha256": "e8362017757de78106b7f4161e50a45e8ffefd4a092f27bb5d7a99aae9d1d245"
+    }
+  },
+  "tools": {
+    "rustc": {
+      "bytes": 412504,
+      "sha256": "c5922366bfe3d6d028a65d626f4e629b3adad066995cf0b60c8a4b617bba5ffe"
+    },
+    "cargo": {
+      "bytes": 31817288,
+      "sha256": "fec239e6b74df873f54ef52912bfcfcc8d8414bc14a7ae1e0be80460bae72841"
+    },
+    "cmake": {
+      "file": "cmake",
+      "bytes": 15185960,
+      "sha256": "7cf2c72965d1d236cf5aea47501aa7fad9c62b7a26cd1b0cb352a4f0866271ad"
+    },
+    "compiler": {
+      "file": "cc",
+      "bytes": 118864,
+      "sha256": "8291fbbbaa75761bb649970a16af2ef84b4afd5da0bc133f4d8915f0f2f63e98"
+    }
+  },
+  "probes": {
+    "frame": {
+      "binary": {
+        "bytes": 546352,
+        "sha256": "0c739a9654673152f0227c5c20762a1de49d65cf2fa4235bd615b58daae09721"
+      },
+      "lock": {
+        "bytes": 378,
+        "sha256": "6bd14e54894820907f4833a27b5c110fb8851198459171c733c256f1548dacbe"
+      }
+    },
+    "dns": {
+      "binary": {
+        "bytes": 782240,
+        "sha256": "20d353e5a85605fcdea01a29512bc035e4eb58c1f839355806befff77c7c7806"
+      },
+      "lock": {
+        "bytes": 5024,
+        "sha256": "a96f934213c80b6ae0a77a027ba0c5d671404c1ee9b2c20c5a55bccbccc8e25f"
+      },
+      "static_archive": {
+        "name": "libcares.a",
+        "bytes": 388640,
+        "sha256": "d5cff9eb2d5306acd9c1f08e15c5f7a63d00f2a1696e3b77a435b46d384ce247"
+      }
+    }
+  },
+  "commands": {
+    "rustup-rustc": {
+      "argv": [
+        "rustup",
+        "which",
+        "rustc"
+      ],
+      "exit": 0,
+      "log": "rustup-rustc.log",
+      "bytes": 71,
+      "sha256": "3e7ab76e97e33805e481931484ba718fd8b01bf1edd2ab968bf1f1252342333b"
+    },
+    "rustup-cargo": {
+      "argv": [
+        "rustup",
+        "which",
+        "cargo"
+      ],
+      "exit": 0,
+      "log": "rustup-cargo.log",
+      "bytes": 71,
+      "sha256": "558aa5ec973c7e063e534bbbaf6bb86089d62980ce09391868fb61fa685123d7"
+    },
+    "rustc": {
+      "argv": [
+        "rustc",
+        "-vV"
+      ],
+      "exit": 0,
+      "log": "rustc.log",
+      "bytes": 192,
+      "sha256": "aea7c77c2b0d24444d07240e4d785e4ba73b6c9e786748af2ddc22bbf4c104bf"
+    },
+    "cargo": {
+      "argv": [
+        "cargo",
+        "-V"
+      ],
+      "exit": 0,
+      "log": "cargo.log",
+      "bytes": 36,
+      "sha256": "b6ef6807dd96d18b833474ad68e7a23a29e562a29c67afa71a59fb9a73df0068"
+    },
+    "tool-cmake": {
+      "argv": [
+        "/opt/homebrew/Cellar/cmake/4.5.1/bin/cmake",
+        "--version"
+      ],
+      "exit": 0,
+      "log": "tool-cmake.log",
+      "bytes": 90,
+      "sha256": "0e1252fcb133da83852d9a963c3867fab16060b7320c8e88d75107423eab1b82"
+    },
+    "uname": {
+      "argv": [
+        "uname",
+        "-smr"
+      ],
+      "exit": 0,
+      "log": "uname.log",
+      "bytes": 20,
+      "sha256": "bee1db4f9f92cb4faf09528396bd56bf99379786d39476f14dc566e5792e2e3d"
+    },
+    "tool-compiler": {
+      "argv": [
+        "/usr/bin/cc",
+        "--version"
+      ],
+      "exit": 0,
+      "log": "tool-compiler.log",
+      "bytes": 206,
+      "sha256": "df12815703ce3452ab4bd51ecbea4cf8155246b94b5b15113a580ff6aec2befd"
+    },
+    "xcode": {
+      "argv": [
+        "xcodebuild",
+        "-version"
+      ],
+      "exit": 0,
+      "log": "xcode.log",
+      "bytes": 30,
+      "sha256": "a8be4f9af0a29137fe7e59b9928056d4a0df297bb46ba40f80eaa6b0ae982f12"
+    },
+    "sdk": {
+      "argv": [
+        "xcrun",
+        "--show-sdk-version"
+      ],
+      "exit": 0,
+      "log": "sdk.log",
+      "bytes": 5,
+      "sha256": "521fbd942d19d4f08ee3ac22fe5e1fee54d05fb48db0d8d179461b8195d210eb"
+    },
+    "os": {
+      "argv": [
+        "sw_vers"
+      ],
+      "exit": 0,
+      "log": "os.log",
+      "bytes": 66,
+      "sha256": "e0a9e270c507499fb163b6bb80e62f10c6fca344ce2c93fa2987fe42caf94b29"
+    },
+    "frame-fetch": {
+      "argv": [
+        "cargo",
+        "fetch",
+        "--locked",
+        "--target",
+        "aarch64-apple-darwin",
+        "--manifest-path",
+        "<entry>/frame/Cargo.toml"
+      ],
+      "exit": 0,
+      "log": "frame-fetch.log",
+      "bytes": 83,
+      "sha256": "e45ad98e951ab7e7e995fa0b2bb5ea82e2cfb508f0f5d3c5ecaff6b6e550feeb"
+    },
+    "frame-features": {
+      "argv": [
+        "cargo",
+        "tree",
+        "--locked",
+        "--offline",
+        "--target",
+        "aarch64-apple-darwin",
+        "--manifest-path",
+        "<entry>/frame/Cargo.toml",
+        "-e",
+        "features"
+      ],
+      "exit": 0,
+      "log": "frame-features.log",
+      "bytes": 166,
+      "sha256": "2779d15b1f8da0dcc0411f0fa7f763fd2697b0ed4d91f64c48f5c81ba178f956"
+    },
+    "frame-build": {
+      "argv": [
+        "cargo",
+        "build",
+        "--release",
+        "--locked",
+        "--offline",
+        "--target",
+        "aarch64-apple-darwin",
+        "--manifest-path",
+        "<entry>/frame/Cargo.toml"
+      ],
+      "exit": 0,
+      "log": "frame-build.log",
+      "bytes": 207,
+      "sha256": "4b50504f19d626bec646c0c5d724cca577a89d50248a8432fd25a09890829be0"
+    },
+    "frame-imports": {
+      "argv": [
+        "otool",
+        "-L",
+        "<target>/aarch64-apple-darwin/release/b8b-frame"
+      ],
+      "exit": 0,
+      "log": "frame-imports.log",
+      "bytes": 162,
+      "sha256": "53f09b20caf8cf2d23124b40664c14e3d109714be51883406981e4ffde93601f"
+    },
+    "frame-format": {
+      "argv": [
+        "file",
+        "<target>/aarch64-apple-darwin/release/b8b-frame"
+      ],
+      "exit": 0,
+      "log": "frame-format.log",
+      "bytes": 109,
+      "sha256": "38be575b53693f17fafe4fdecbb27acabdf372029af256e305c7df44bffcd18a"
+    },
+    "frame-smoke": {
+      "argv": [
+        "<target>/aarch64-apple-darwin/release/b8b-frame"
+      ],
+      "exit": 0,
+      "log": "frame-smoke.log",
+      "bytes": 27767,
+      "sha256": "b0eeb5dd80846d9864a680f5df5faecb4fc410015eec89072a13805dddd56c9d"
+    },
+    "dns-fetch": {
+      "argv": [
+        "cargo",
+        "fetch",
+        "--locked",
+        "--target",
+        "aarch64-apple-darwin",
+        "--manifest-path",
+        "<entry>/dns/Cargo.toml"
+      ],
+      "exit": 0,
+      "log": "dns-fetch.log",
+      "bytes": 459,
+      "sha256": "ada38b6fa250026b73e1b32f41c5d2c3cb4b2267536c4e6ce9d390da85928876"
+    },
+    "dns-features": {
+      "argv": [
+        "cargo",
+        "tree",
+        "--locked",
+        "--offline",
+        "--target",
+        "aarch64-apple-darwin",
+        "--manifest-path",
+        "<entry>/dns/Cargo.toml",
+        "-e",
+        "features"
+      ],
+      "exit": 0,
+      "log": "dns-features.log",
+      "bytes": 2801,
+      "sha256": "b5cb9bd7b74d7755010b9357250bd5f941dd7b9c064610042a0679a0bcd285f3"
+    },
+    "dns-build": {
+      "argv": [
+        "cargo",
+        "build",
+        "--release",
+        "--locked",
+        "--offline",
+        "--target",
+        "aarch64-apple-darwin",
+        "--manifest-path",
+        "<entry>/dns/Cargo.toml"
+      ],
+      "exit": 0,
+      "log": "dns-build.log",
+      "bytes": 580,
+      "sha256": "289f2bfc6a316e73dda7d3ac285d77e20ea2bfc019475f4bdd0c3b7c8d71b2c1"
+    },
+    "dns-imports": {
+      "argv": [
+        "otool",
+        "-L",
+        "<target>/aarch64-apple-darwin/release/b8b-dns"
+      ],
+      "exit": 0,
+      "log": "dns-imports.log",
+      "bytes": 321,
+      "sha256": "9e42588cfdc07088128bf8ec3e26621fda13886a1f117bf63d7ed54b0647dd97"
+    },
+    "dns-format": {
+      "argv": [
+        "file",
+        "<target>/aarch64-apple-darwin/release/b8b-dns"
+      ],
+      "exit": 0,
+      "log": "dns-format.log",
+      "bytes": 107,
+      "sha256": "a776286245c4e5dda200441fb347263fb6d09f17a706555db9b4ae35cda3f7a4"
+    },
+    "dns-static-symbols": {
+      "argv": [
+        "nm",
+        "-g",
+        "<target>/aarch64-apple-darwin/release/b8b-dns"
+      ],
+      "exit": 0,
+      "log": "dns-static-symbols.log",
+      "bytes": 63195,
+      "sha256": "743653c750cc9f0a8294db2d8278d33ce34fe3a2ba65172e709f292bcc52b295"
+    },
+    "dns-denied": {
+      "argv": [
+        "<target>/aarch64-apple-darwin/release/b8b-dns",
+        "--denied-only"
+      ],
+      "exit": 0,
+      "log": "dns-denied.log",
+      "bytes": 484,
+      "sha256": "4eaa05ab09eff2ebdeac286518772f3f8b7c0a0e5e70455bca52144b5f6d766b"
+    },
+    "dns-smoke": {
+      "argv": [
+        "<target>/aarch64-apple-darwin/release/b8b-dns"
+      ],
+      "exit": 0,
+      "log": "dns-smoke.log",
+      "bytes": 4339,
+      "sha256": "269b72d14c3ce127b4202361e8ec67e713c8b276dac2dce586af87672d08187f"
+    }
+  },
+  "status": "passed"
+}
