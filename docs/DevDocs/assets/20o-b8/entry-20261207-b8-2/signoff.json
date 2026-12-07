@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "stage": "B8-2",
+  "recorded_on": "2026-12-08",
+  "signer": "调度中枢（Claude 会话）",
+  "baseline_commit": "6c438ec6",
+  "ci": {
+    "maintenance": "47860908139 attempt 3 六作业全绿（attempt 1 macOS DNS 唤醒断言假设已修正；attempt 2 runner 取消）",
+    "workspace_gates": "47810694904 成功"
+  },
+  "accepted": [
+    "Runtime 私有 HTTP/1.1 服务端：默认回环/显式 ::1/端口 0，network 位在 bind 前",
+    "单连接单请求、同步 handler 拉取、复用 B8-1 帧判定/发送预检、N01–N11 拒绝并关闭",
+    "有界连接/内存/速率/阶段期限、取消与限时 drain"
+  ],
+  "pending": [
+    "Darwin 原生运行",
+    "通配地址重复绑定",
+    "跨监听器全局压力",
+    "持续写背压",
+    "分配失败注入",
+    "服务端 TLS 缺口",
+    "独立 HTTP 安全审阅"
+  ],
+  "conditions": [
+    "B8-3 语言/承载可开工；上述项在 B8-4 收口前补齐",
+    "不得接 registry 直至 B8-4 审阅通过"
+  ],
+  "product_release_authorized": false
+}
