@@ -1,0 +1,466 @@
+{
+  "schema_version": 1,
+  "stage": "B8-0A",
+  "recorded_on": "2026-12-07",
+  "baseline": {
+    "commit": "17e456fb738a1d731dffd267aa129bcc3eac1a0f",
+    "tree": "1bb4c2080aad5d3f70ad50bf5c3eaf7877c4ef81",
+    "frozen_inputs": {
+      "freeze.json": "fd2a9e87f795810b0f98456868b9190011601fe8f0260f969b8609d3f2682ce8",
+      "candidates.json": "9ed39f5dd6dddebd42a702841a03c68ebc130cf57880c1520e159af4bf59c081",
+      "signoff.json": "5acd2fb6d684dc1832ef73c73985e9bba48155a7e42507f69a7395a5097fae95"
+    }
+  },
+  "status": "candidate_evidence_partial",
+  "product_verified": false,
+  "product_implementation_authorized": false,
+  "network_scope": {
+    "tests": "本地内存与数值回环夹具。Linux DNS 独立网络命名空间仅 lo。",
+    "public_sources": "发行包、上游许可证与公告元数据用于供给校验。"
+  },
+  "negative_cases": [
+    {
+      "id": "N01",
+      "conditions": [
+        "缺或重复 Host",
+        "非法 Host authority",
+        "出现在响应的 Host"
+      ],
+      "error": "HTTP_PROTOCOL",
+      "evidence_type": "源码与普通字段探针",
+      "rejection_boundary": "头部借用字段返回后，构建应用映射前。",
+      "observation": "httparse 保留普通同名字段顺序，Host 计数和 authority 由包装层检查。Actix 源码在头部检查重复 Host 和请求 authority。",
+      "remaining": "缺/重复/无效/响应 Host 的完整 HTTP_PROTOCOL、零应用交付和关闭。",
+      "sources": [
+        "logs/win-locked-probes.zip#httparse-smoke.stdout.log",
+        "https://github.com/actix/actix-web/blob/afb1aacacd1ac8722813b632458cc2412615f571/actix-http/src/h1/decoder.rs#L137"
+      ],
+      "product_verified": false
+    },
+    {
+      "id": "N02",
+      "conditions": [
+        "重复相同 CL",
+        "冲突 CL",
+        "CL 列表",
+        "TE+CL 两种顺序"
+      ],
+      "error": "HTTP_PROTOCOL",
+      "evidence_type": "发行源码",
+      "rejection_boundary": "候选内部头部与长度判定，早于归一化头表交付。",
+      "observation": "Hyper 归一同值 CL，并在 TE 的 framing 分支处理同现 CL。Actix 在头解析阶段对重复 CL/TE 返回 ParseError::Header，服务端以同一错误拒绝两种长度同现。httparse 借出的字段列表可用于一次性策略。",
+      "remaining": "冻结 CL/TE 条件的双向拒绝、关闭与零交付。",
+      "sources": [
+        "https://github.com/hyperium/hyper/blob/55247767429fb29753f724b467869aa6203db532/src/proto/h1/role.rs#L275",
+        "https://github.com/hyperium/hyper/blob/55247767429fb29753f724b467869aa6203db532/src/proto/h1/role.rs#L1171",
+        "https://github.com/actix/actix-web/blob/afb1aacacd1ac8722813b632458cc2412615f571/actix-http/src/h1/decoder.rs#L75"
+      ],
+      "product_verified": false
+    },
+    {
+      "id": "N03",
+      "conditions": [
+        "裸 CR/LF",
+        "前导空行",
+        "obs-fold",
+        "非法字段名或冒号前空白",
+        "头控制字符"
+      ],
+      "error": "HTTP_PROTOCOL",
+      "evidence_type": "发行源码",
+      "rejection_boundary": "原始头区间，头语法解析及应用策略前。",
+      "observation": "httparse 默认配置收紧可选的空白与折行行为，源码仍有兼容空行与 LF 的分支。上层头对象已失去对应原始行边界。",
+      "remaining": "原始行的精确拒绝及关闭。",
+      "sources": [
+        "https://github.com/seanmonstar/httparse/blob/9f29e79f9832dbd0ae5220acb17c1866745bdecd/src/lib.rs#L210",
+        "https://github.com/seanmonstar/httparse/blob/9f29e79f9832dbd0ae5220acb17c1866745bdecd/src/lib.rs#L558",
+        "https://github.com/seanmonstar/httparse/blob/9f29e79f9832dbd0ae5220acb17c1866745bdecd/src/lib.rs#L1012"
+      ],
+      "product_verified": false
+    },
+    {
+      "id": "N04",
+      "conditions": [
+        "块尺寸格式坏",
+        "块边界缺字节",
+        "块扩展",
+        "末块缺失",
+        "真实或声明的 Trailer"
+      ],
+      "error": "HTTP_PROTOCOL",
+      "evidence_type": "普通尺寸探针与发行源码",
+      "rejection_boundary": "消费块尺寸行和终止边界前。",
+      "observation": "httparse::parse_chunk_size 正常返回偏移/长度，残缺尺寸返回 Partial，接受范围宽于冻结。Hyper/Actix 的主体 API 已消费对应 wire framing。",
+      "remaining": "冻结尺寸、字节分隔、扩展和 Trailer 的完整负例、关闭和零交付。",
+      "sources": [
+        "logs/linux-locked-probes.zip#httparse-smoke.stdout.log",
+        "https://github.com/seanmonstar/httparse/blob/9f29e79f9832dbd0ae5220acb17c1866745bdecd/src/lib.rs#L1263",
+        "https://github.com/hyperium/hyper/blob/55247767429fb29753f724b467869aa6203db532/src/proto/h1/decode.rs",
+        "https://github.com/actix/actix-web/blob/afb1aacacd1ac8722813b632458cc2412615f571/actix-http/src/h1/chunked.rs"
+      ],
+      "product_verified": false
+    },
+    {
+      "id": "N05",
+      "conditions": [
+        "合规数字溢出消息上限",
+        "头/体/块总量上限加一"
+      ],
+      "error": "HTTP_LIMIT_EXCEEDED",
+      "evidence_type": "头槽负例实跑",
+      "rejection_boundary": "第 65 个普通字段时返回 TooManyHeaders。",
+      "observation": "两平台以容量 64 的调用方槽观测独立 parser 错误。HTTP_LIMIT_EXCEEDED 是冻结映射。",
+      "remaining": "体、编码体、块计数、字节上限及同时异常的冻结优先级。",
+      "sources": [
+        "logs/win-locked-probes.zip#httparse-smoke.stdout.log",
+        "logs/linux-locked-probes.zip#httparse-smoke.stdout.log"
+      ],
+      "product_verified": false
+    },
+    {
+      "id": "N06",
+      "conditions": [
+        "HTTP/1.0",
+        "100 或其他 1xx",
+        "Expect",
+        "CONNECT/TRACE/Upgrade",
+        "非 origin-form"
+      ],
+      "error": "HTTP_UNSUPPORTED",
+      "evidence_type": "普通版本探针与发行源码",
+      "rejection_boundary": "起始行/头部策略且早于正文驱动和发送。",
+      "observation": "httparse 交付普通 HTTP/1.0 的版本 0。Hyper 有信息响应和自动继续分支，Actix 在 body 之前交付 codec head。",
+      "remaining": "HTTP_UNSUPPORTED 的全部条件、无自动临时写入及关闭。",
+      "sources": [
+        "logs/win-locked-probes.zip#httparse-smoke.stdout.log",
+        "https://github.com/hyperium/hyper/blob/55247767429fb29753f724b467869aa6203db532/src/proto/h1/role.rs#L1211",
+        "https://github.com/hyperium/hyper/blob/55247767429fb29753f724b467869aa6203db532/src/proto/h1/conn.rs",
+        "https://github.com/actix/actix-web/blob/afb1aacacd1ac8722813b632458cc2412615f571/actix-http/src/h1/codec.rs#L113"
+      ],
+      "product_verified": false
+    },
+    {
+      "id": "N07",
+      "conditions": [
+        "已读额外消息",
+        "无体消息的可见额外体",
+        "仅 EOF 定界",
+        "明文截断"
+      ],
+      "error": "HTTP_PROTOCOL",
+      "evidence_type": "偏移和截断头实跑与发行源码",
+      "rejection_boundary": "消息完成点与发布/回池之间。",
+      "observation": "httparse 给出头结束偏移，普通头未完返回 Partial。Hyper Parts::read_buf 在移出连接时提供缓存。",
+      "remaining": "额外字节、无体约束、仅 EOF 定界、明文 body 截断和错误关闭。",
+      "sources": [
+        "logs/win-locked-probes.zip#httparse-smoke.stdout.log",
+        "https://github.com/hyperium/hyper/blob/55247767429fb29753f724b467869aa6203db532/src/client/conn/http1.rs#L33",
+        "https://github.com/hyperium/hyper/blob/55247767429fb29753f724b467869aa6203db532/src/server/conn/http1.rs#L94"
+      ],
+      "product_verified": false
+    },
+    {
+      "id": "N08",
+      "conditions": [
+        "本地响应头 CRLF",
+        "出站保留 framing 头"
+      ],
+      "error": "HTTP_INVALID_INPUT",
+      "publish_bytes": 0,
+      "evidence_type": "API 局部负例实跑",
+      "rejection_boundary": "出站对象或合法性检查时，在任何写入前。",
+      "observation": "Hyper 类型构造拒绝 CRLF、NUL 和非法字段名。该调用未构造出站报文。",
+      "remaining": "Runtime 统一检查保留字段、方向与零 HTTP 写入计数。",
+      "sources": [
+        "logs/win-locked-probes.zip#hyper-smoke.stdout.log",
+        "logs/linux-locked-probes.zip#hyper-smoke.stdout.log"
+      ],
+      "product_verified": false
+    },
+    {
+      "id": "N09",
+      "conditions": [
+        "TLS 发布前截断"
+      ],
+      "error": "HTTP_TLS_FAILED",
+      "evidence_type": "B7 已有测试实跑",
+      "rejection_boundary": "收到已知传输 EOF 且 HTTP 发布前。",
+      "observation": "B7 corpus 对已认证数据后的关闭通知截断得到 TLS_FAILED/Truncated，清退会话与保护内存。",
+      "remaining": "B8 接线的 HTTP_TLS_FAILED 映射、零输出发布和关闭。",
+      "sources": [
+        "logs/b7-corpus-win-final.log",
+        "../../../../../core/rust/crates/xiao-runtime/src/tls/tests/evidence.rs"
+      ],
+      "product_verified": false
+    },
+    {
+      "id": "N10",
+      "conditions": [
+        "混合禁止地址结果",
+        "实际 peer 不符"
+      ],
+      "error": "HTTP_TARGET_DENIED",
+      "evidence_type": "DNS 与实际回环 TCP 原语实跑",
+      "rejection_boundary": "解析结果提交后，拨号前。peer 不符在数值 connect 返回后、内容发送前。",
+      "observation": "混合集合在探针可见。独立回环 TCP 对照组观测实际 peer 地址及端口不一致。",
+      "remaining": "Runtime 判定与 HTTP_TARGET_DENIED、无禁止地址拨号、池 checkout 和零应用交付。",
+      "sources": [
+        "logs/cares-win-smoke-ninja.log",
+        "logs/linux-locked-probes.zip#cares-smoke.stdout.log"
+      ],
+      "product_verified": false
+    },
+    {
+      "id": "N11",
+      "conditions": [
+        "缺网络位",
+        "HTTPS 缺 clock 或 crypto"
+      ],
+      "error": "X06-RUNTIME-026",
+      "host_calls": 0,
+      "evidence_type": "候选入口与 Linux 宿主跟踪",
+      "rejection_boundary": "能力预检先于 resolver 初始化与套接字创建。",
+      "observation": "四个缺位探针观测零 channel 和零 socket 回调。Linux 独立 denied-only 进程的 strace %network 仅记录退出。",
+      "remaining": "实际 Runtime、ABI/VM/原生/归档、所有 host 调用与三平台 OS 观测。",
+      "sources": [
+        "logs/cares-win-denied.log",
+        "logs/cares-linux-denied.log",
+        "logs/cares-linux-denied-strace.log"
+      ],
+      "product_verified": false
+    }
+  ],
+  "candidate_runs": {
+    "windows": {
+      "target": "x86_64-pc-windows-msvc",
+      "receipt": "logs/win-run.json",
+      "archive": "logs/win-locked-probes.zip",
+      "cares_receipt": "logs/cares-win-run.json",
+      "cares_smoke": "logs/cares-win-smoke-ninja.log"
+    },
+    "linux": {
+      "target": "x86_64-unknown-linux-gnu",
+      "receipt": "logs/linux-run.json",
+      "archive": "logs/linux-locked-probes.zip",
+      "environment": "Arch WSL，核为 Linux，x86_64 GNU 产物实跑。"
+    },
+    "darwin": {
+      "target": "aarch64-apple-darwin",
+      "native_build": "unavailable",
+      "native_smoke": "unavailable",
+      "cross_log": "logs/darwin-cross.log",
+      "cross_binary_sha256": {
+        "httparse": "e1a6a0cd79ceccdbabbe111b5a2b623ad1a9b830315e03e10a7d6601f55b4e8a",
+        "hyper": "94f40faba34dfdecc8b7e6531f78b4227b36b753ccafded6b5949820004e6166",
+        "actix-http": "f3ef7dea5180d011e9de95dfddcf4ac8ced213208c30a6147045cb5c88ac0f21"
+      },
+      "ci": "macos-15 arm64；固定 Rust 1.96.0/CMake/SDK 记录，离线锁定构建并运行四个探针。"
+    }
+  },
+  "dns": {
+    "candidate": "c-ares 13.1.0 / c-ares-sys 13.0.0 / C 1.34.9",
+    "resolver_worker_threads": 0,
+    "test_signal_thread_max": 1,
+    "configured_search": false,
+    "resolved_address_record_limit": 16,
+    "timeout_test_ms": 50,
+    "product_dns_phase_ms": 2000,
+    "cancel_callback": "ECANCELLED",
+    "windows": {
+      "exit": 0,
+      "samples_us": {
+        "cancel": [
+          176,
+          149,
+          159,
+          155,
+          149
+        ],
+        "deadline": [
+          812,
+          8801,
+          13947,
+          10866,
+          14794
+        ]
+      },
+      "median_us": 494,
+      "max_us": 14794,
+      "channel_creations": 14
+    },
+    "linux": {
+      "exit": 0,
+      "samples_us": {
+        "cancel": [
+          103,
+          107,
+          100,
+          95,
+          97
+        ],
+        "deadline": [
+          197,
+          220,
+          233,
+          253,
+          234
+        ]
+      },
+      "median_us": 152,
+      "max_us": 253,
+      "channel_creations": 14
+    },
+    "linux_denied_network_syscalls": 0,
+    "windows_denied_host_observation": "候选调用计数和 socket 状态回调",
+    "linux_wait_trace": "logs/console-raw.zip#cares-linux-wait-syscalls.log",
+    "linux_thread_creations": 5,
+    "remaining": [
+      "B3 根取消的 OS 唤醒接线",
+      "双栈 DNS 和迟到响应竞态",
+      "四槽配额与 C 分配/FD 上限",
+      "Darwin 原生",
+      "全入口能力与实际系统观测"
+    ]
+  },
+  "lock_merge": {
+    "report": "dependencies.json",
+    "raw": "logs/lock-merge.zip",
+    "attempts": "logs/lock-merge-attempts.zip",
+    "httparse_packages_added": {
+      "workspace": 0,
+      "benchmark": 0
+    },
+    "with_c_ares_packages_added": {
+      "workspace": 14,
+      "benchmark": 15
+    }
+  },
+  "attempts": [
+    {
+      "title": "B8-0 探索",
+      "outcome": "Hyper/Actix 构建、依赖缓存及 Actix 构造失败的历史各轮。",
+      "source": "../entry-20261207-b8-0/logs/probe-raw.zip"
+    },
+    {
+      "title": "Actix 无 LocalSet",
+      "outcome": "进程退出 101。带 LocalSet 的普通头对照通过。",
+      "source": "logs/win-locked-probes.zip#actix-http-without-runtime.stderr.log"
+    },
+    {
+      "title": "Windows CMake 初次解析",
+      "outcome": "PATH 的 CMake 启动退出 0xc0000139，Cargo 退出 101。独立 CMake 4.2.3 后 VS 默认生成器与 Ninja 均通过。",
+      "source": "logs/cares-win-build-first.log"
+    },
+    {
+      "title": "WSL 首轮命令",
+      "outcome": "shell 变量未按预期转发，随后非登录 shell 未发现 cargo。改用 LF 脚本和登录环境。",
+      "source": "logs/linux-locked-probes.zip#run.json"
+    },
+    {
+      "title": "WSL 首轮锁定总复跑",
+      "outcome": "临时缓存索引不可见，改用独立持久缓存并在回环命名空间内复跑通过。",
+      "source": "logs/linux-locked-probes.zip"
+    },
+    {
+      "title": "Darwin 首轮交叉链接",
+      "outcome": "离线缓存缺 httparse，使用 B8-0 Darwin 已锁缓存成功交叉链接。",
+      "source": "logs/darwin-cross-cache-first.log"
+    },
+    {
+      "title": "锁模拟首两轮",
+      "outcome": "首轮边为直接启用，第二轮临时命令启用的 benchmark 可选图未保存在锁中。最终在副本加 benchmark 转发 feature，并检查图节点和新增依赖边确实在锁。",
+      "source": "logs/lock-merge-attempts.zip"
+    },
+    {
+      "title": "B7 复跑前置错误",
+      "outcome": "第一次指向合并副本并触发了已知 CMake 错误，继而补齐历史夹具与 b7-evidence feature。一轮筛选执行 0 个测试，最终确认精确测试运行 1 个。",
+      "source": "logs/b7-corpus-win-merge-copy-first.log"
+    },
+    {
+      "title": "Linux strace 供给与断言",
+      "outcome": "镜像路径返回 404，改从 Arch 历史归档取 7.2。首轮文本断言工具 rg 缺位，换用 grep 重验。",
+      "source": "logs/cares-linux-denied-strace.log"
+    },
+    {
+      "title": "旧 B8-0 复算",
+      "outcome": "历史脚本只允许当批契约和资产路径。实际签收提交已更新规划页，B8-0A 追加内容超出旧范围。由本批复算绑定冻结、签收和产品范围。",
+      "source": "logs/b8-0-verifier-scope.log"
+    },
+    {
+      "title": "新增资产空白检查首轮",
+      "outcome": "Windows 控制台原件有 CRLF 和编译诊断尾空白，纳入临时索引检查时失败。将原样输出归档，供阅读的文本副本统一为 LF。",
+      "source": "logs/console-raw.zip#verification-first.json"
+    }
+  ],
+  "deliverables": {
+    ".gitattributes": "74f066599d3fe2817756c3e532a869d370d4294c5c0a188487da2855f9b2378e",
+    "dependencies.json": "1fb6bd84e89164b72cf39ba23054d8f8083206156348cbe725f578fee78f3a26",
+    "logs/actix-http-linux-build-first.log": "c9ccf56de79f7eaca7717dcbfc71ac7015e7e8227da2609bfaae4dfcb5439b64",
+    "logs/actix-http-linux-smoke-first.log": "f0bae99670c0b51bd9a6a1f2326d385754f7bae500691d87fd62f0428e602f94",
+    "logs/actix-http-resolve.log": "cd7b90307350e62700ed01c6503ef6c2d4812c95460899332d5dbe833b099de5",
+    "logs/actix-http-win-build.log": "0d6294f387e0ebbee082e4ab3c5ceb52bd4120465146389f58545ce1ac5e180f",
+    "logs/actix-http-win-no-runtime.log": "e6f6fc4d30d9528e5d89ffec80e0c5aad8f80bc4e1184f1888578c58ab461444",
+    "logs/actix-http-win-smoke.log": "f0bae99670c0b51bd9a6a1f2326d385754f7bae500691d87fd62f0428e602f94",
+    "logs/b7-corpus-win-evidence.log": "31371e42a82ad57963770c388bc441cbe6872fe3e9226f02abc4d31161a1d893",
+    "logs/b7-corpus-win-final.log": "fb79f3e3f5399757fe835478e688be6aa161d3133d374cb2a83c969626bb727a",
+    "logs/b7-corpus-win-merge-copy-first.log": "1f13fc4abe337586ee8a7b76d1d05b7017a9688b7518e12e0d1e4523b84e2f75",
+    "logs/b7-corpus-win-retry.log": "06a774b92fc34c23bcc433e947a860c76fe4c383c7331619939cdd77ba5a12ec",
+    "logs/b7-corpus-win.log": "692183e0562b04cdf4052f59ee66526c6cf4795645e045f41a83fc1b1905ea7b",
+    "logs/b8-0-verifier-scope.log": "dfd43d1ef164574703c3ec5c2c0989009e85a7fd223c56eb2aec3fcb60568ac5",
+    "logs/cares-fetch.log": "86ceaf560ca7aba4dc8dea8f335e49d90c3c19ec718b6fc25c6aa9fafd5159cf",
+    "logs/cares-linux-build-first.log": "a9371162ab3c138a0ae6318f3b0ed7954aac617c8b55e140115fd9031f021abb",
+    "logs/cares-linux-denied-strace.log": "dfe418a3e47e8ef2d8796f64a5c1850fd7cce7f5f084325fca63894177b0ba86",
+    "logs/cares-linux-denied.log": "7729828d918f9405ec887bf7c9b5c7dff2cd8d4a38f4c6b24a247dce23d4bc1e",
+    "logs/cares-linux-dependents.log": "08a85b871bdacdd89e07b6bbef84e1354078adc227c321fed47b74e18a8a7c5e",
+    "logs/cares-linux-smoke-first.log": "d867fbe27062a4b9c21179e14e8b658bcf10dc5ff3e45e2c15daf1b24a99c1b6",
+    "logs/cares-resolve.log": "a003a2467058dd38c225af6f92ddec2005930c9a34497b3efa7c6e8cde3b2d10",
+    "logs/cares-win-build-cmake423.log": "c835260d09c14f1481673b1e8aa4c1afed3378b67195b0391a63733ba90d45ab",
+    "logs/cares-win-build-first.log": "29a04ee8e2120f538418600591149ed8bc98fd804684614eb36ba8243859a279",
+    "logs/cares-win-build-ninja.log": "2bc4ba15ba706dce4f573eb853efd97dc8367afabc8501c3ab155556f2571ebf",
+    "logs/cares-win-denied.log": "85fadb938a89fc72ab97be4521dafea53f6e53b73c6ccecca6c799109b602587",
+    "logs/cares-win-dependents.log": "c46b513eebfaa7084b2655238448a915e09baa5ef8b7a71df5a7e4e94bf97e86",
+    "logs/cares-win-features.log": "f41dd512527b67b142559dbde436e414902d21d8e0b2c0cd97de05913d31d776",
+    "logs/cares-win-run.json": "1a6e3294dc444ab64635cc8c97cbd0a3882693d38b71cddf3c0b4f53403cbff0",
+    "logs/cares-win-smoke-first.log": "1b441805efdf388d142c57231242f85610a26f7e6e2998bcbe520c1bdc32a1d5",
+    "logs/cares-win-smoke-ninja.log": "3e08b3ac5c4be0b6910209beb7bfbd3d05a2a12d0fdbe29c071fcab591b65688",
+    "logs/console-raw.zip": "d9590acb6ceb9ba356b93f36ec796bf6c0dabca1a0c1ea61c34c94a96948dd00",
+    "logs/darwin-cross-cache-first.log": "60556e052a0d459659914deecb2678253fc0a5606901582e8eb47ba98934371d",
+    "logs/darwin-cross.log": "90a2fa10b6ff49b6a4d72dc314b931d5403c7acde765f61bf8dd4d540a3e8780",
+    "logs/httparse-linux-build-first.log": "f4754df73bb877af20516b849be59f5fb180184724d9cb5700cffe46c0a7297b",
+    "logs/httparse-linux-smoke-first.log": "b31587c7a62767bf20873b046afbf06316b7b4073e98d1dd6f27e5040f9a9922",
+    "logs/httparse-resolve.log": "7b4e12801f7456c2ca1e4d112a3db7ce4b5f0ed0d1dfc8ae9864a7c82016382b",
+    "logs/httparse-win-build.log": "74a79d64eebd9aa5ee3c2668de6f386141b1c6d66b9f73084c191c8756bd199e",
+    "logs/httparse-win-smoke.log": "b31587c7a62767bf20873b046afbf06316b7b4073e98d1dd6f27e5040f9a9922",
+    "logs/hyper-linux-build-first.log": "18232ebcc2b001068a215a39edd454209250a86b2b012d1a40614844581c97cc",
+    "logs/hyper-linux-smoke-first.log": "08c7c1ebc5a23eec396f634a1c787844f6ebf36bca5798bbaa8bfa425d7e335c",
+    "logs/hyper-resolve.log": "df0622790acfc120918ebf8a1f0a609d59630b94e707920509853353b2c12931",
+    "logs/hyper-win-build.log": "bbc54a1c5c37984b69721d9c5130700e62bd814728b69809e212245288aa2124",
+    "logs/hyper-win-smoke.log": "64d6841217563eb29e9f9a56ab409ddf0ecb07988b66b09192259a661b5d8f87",
+    "logs/linux-locked-probes.zip": "ec7e0aa60758d035af5ed8ed78ab9cee398b8e88f21e2c17490127bfddcccd96",
+    "logs/linux-run.json": "974831fd7d170280475f8c9862a1ccf328fc977d638dcfe41c3c4fc6db99a827",
+    "logs/lock-merge-attempts.zip": "0869d085562e1dcaafff68fe51574b25095db0cea0fd720cb94dc81ee842d24a",
+    "logs/lock-merge.zip": "c36096ba21ab7a191f059769425fb3f6f18dfe15413dc039af452f847c547c0b",
+    "logs/supply.zip": "e7beff42ba52032f3efde9a6b2668844d346ba66c3f95e73e88120c35d3a729d",
+    "logs/win-locked-probes.zip": "5c676ebd432c9d3e655ea77e7a3602c5394ef7a278fa00c97dafb7f485ee8c8f",
+    "logs/win-run.json": "b8337809d4ebb4e348e1f5cd1d686e142d211f7141a756340cefcc6044190cfa",
+    "probe/actix-http/Cargo.lock": "199a46a6fc16ba417dbaceb55466d1d22be924da59c9ac07756a0272169bd46b",
+    "probe/actix-http/Cargo.toml": "76b32b693e3ce2808941363b9be82fd08d83f66078495330cc54d8b019edc394",
+    "probe/actix-http/src/main.rs": "9b2d69f141e84041043a2a823d612e698216640adac6680e732d8e2bd31b7aff",
+    "probe/cares/Cargo.lock": "0ef4b9644a0833624f1ae8ca17ecf3bffcb96acdfdc71416c88a24e7b5acb8e9",
+    "probe/cares/Cargo.toml": "f6407a92c67e34875a8be39f98c9a68cfd21554e5aa7abd037d1ff3944699c2d",
+    "probe/cares/src/main.rs": "5cef33c315401c81616ade7ab5bc39e1281f1b5e97a36ba6c03d4653f8e9c00c",
+    "probe/httparse/Cargo.lock": "a3487bf3040a37f483e1c7ff0266c08016a2b78ad43c90c780feae7cfe9eac92",
+    "probe/httparse/Cargo.toml": "d5c8079198667fd474c449331687833b1fd04041a9e4cbe198aed4c727d52a53",
+    "probe/httparse/src/main.rs": "c612448c614f9dd23f8142506f7be6d44a752c0677858e170c2e22fcdc95b8f4",
+    "probe/hyper/Cargo.lock": "e43be051e2f272db2aca7e91a0cb96f5199437e584a2ed7d314e6a55e7cb31bc",
+    "probe/hyper/Cargo.toml": "ef360bb69e25ed0a5a9ffbb4e03889f58f4faaf07e64cef51875f2696e99668b",
+    "probe/hyper/src/main.rs": "e4c8aea86177750ab4ce9dc8e8bcff201d5dfd738251ca88277b8701d080853f",
+    "probe/lock_merge.py": "ca80f5dd29a54e430dfe7bb576ed02435a134870db0eb75c229d05ecdcc3d6dc",
+    "probe/run.py": "0f380709d0a0f33a92756f17bf6238eb33dc86cf8b6b1a7c34bb1f3de3616d34",
+    "README.md": "8f39fa2b80b04c0bd7e31a3463bdd472ff04f952cf9726f85fbd5cce05e4177a",
+    "signoff-recommendation.json": "8d2e2f039139e87951437e749d61dd50079b4495d0de854ba022d114e39fbad2",
+    "verify.py": "e63a60012a63f09fe993b4cdbdaad323b9fcc134b048d3c434e9aa4836ba65e9"
+  },
+  "verification": "logs/verification.json",
+  "recommendation": "signoff-recommendation.json"
+}

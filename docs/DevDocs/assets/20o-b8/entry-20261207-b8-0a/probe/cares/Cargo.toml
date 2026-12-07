@@ -1,0 +1,8 @@
+[package]
+name = "b8a-cares"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+c-ares = { version = "=13.1.0", default-features = false, features = ["vendored", "build-cmake"] }

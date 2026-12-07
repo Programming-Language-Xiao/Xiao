@@ -1,0 +1,299 @@
+{
+  "commands": [
+    {
+      "name": "cargo-version",
+      "argv": [
+        "cargo",
+        "+1.96.0",
+        "-Vv"
+      ],
+      "exit": 0,
+      "expected": 0
+    },
+    {
+      "name": "cargo-realpath",
+      "argv": [
+        "rustup",
+        "which",
+        "--toolchain",
+        "1.96.0",
+        "cargo"
+      ],
+      "exit": 0,
+      "expected": 0
+    },
+    {
+      "name": "rustc-version",
+      "argv": [
+        "rustc",
+        "+1.96.0",
+        "-Vv"
+      ],
+      "exit": 0,
+      "expected": 0
+    },
+    {
+      "name": "rustc-realpath",
+      "argv": [
+        "rustup",
+        "which",
+        "--toolchain",
+        "1.96.0",
+        "rustc"
+      ],
+      "exit": 0,
+      "expected": 0
+    },
+    {
+      "name": "httparse-build",
+      "argv": [
+        "cargo",
+        "+1.96.0",
+        "build",
+        "--release",
+        "--locked",
+        "--offline",
+        "--manifest-path",
+        "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/20o-b8/entry-20261207-b8-0a/probe/httparse/Cargo.toml",
+        "--target",
+        "x86_64-unknown-linux-gnu"
+      ],
+      "exit": 0,
+      "expected": 0
+    },
+    {
+      "name": "httparse-features",
+      "argv": [
+        "cargo",
+        "+1.96.0",
+        "tree",
+        "--locked",
+        "--offline",
+        "--manifest-path",
+        "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/20o-b8/entry-20261207-b8-0a/probe/httparse/Cargo.toml",
+        "--target",
+        "x86_64-unknown-linux-gnu",
+        "-e",
+        "normal,build,features"
+      ],
+      "exit": 0,
+      "expected": 0
+    },
+    {
+      "name": "httparse-smoke",
+      "argv": [
+        "/root/.cache/xiao-b8-0a-20261207/native-target/x86_64-unknown-linux-gnu/release/b8a-httparse"
+      ],
+      "exit": 0,
+      "expected": 0
+    },
+    {
+      "name": "hyper-build",
+      "argv": [
+        "cargo",
+        "+1.96.0",
+        "build",
+        "--release",
+        "--locked",
+        "--offline",
+        "--manifest-path",
+        "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/20o-b8/entry-20261207-b8-0a/probe/hyper/Cargo.toml",
+        "--target",
+        "x86_64-unknown-linux-gnu"
+      ],
+      "exit": 0,
+      "expected": 0
+    },
+    {
+      "name": "hyper-features",
+      "argv": [
+        "cargo",
+        "+1.96.0",
+        "tree",
+        "--locked",
+        "--offline",
+        "--manifest-path",
+        "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/20o-b8/entry-20261207-b8-0a/probe/hyper/Cargo.toml",
+        "--target",
+        "x86_64-unknown-linux-gnu",
+        "-e",
+        "normal,build,features"
+      ],
+      "exit": 0,
+      "expected": 0
+    },
+    {
+      "name": "hyper-smoke",
+      "argv": [
+        "/root/.cache/xiao-b8-0a-20261207/native-target/x86_64-unknown-linux-gnu/release/b8a-hyper"
+      ],
+      "exit": 0,
+      "expected": 0
+    },
+    {
+      "name": "actix-http-build",
+      "argv": [
+        "cargo",
+        "+1.96.0",
+        "build",
+        "--release",
+        "--locked",
+        "--offline",
+        "--manifest-path",
+        "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/20o-b8/entry-20261207-b8-0a/probe/actix-http/Cargo.toml",
+        "--target",
+        "x86_64-unknown-linux-gnu"
+      ],
+      "exit": 0,
+      "expected": 0
+    },
+    {
+      "name": "actix-http-features",
+      "argv": [
+        "cargo",
+        "+1.96.0",
+        "tree",
+        "--locked",
+        "--offline",
+        "--manifest-path",
+        "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/20o-b8/entry-20261207-b8-0a/probe/actix-http/Cargo.toml",
+        "--target",
+        "x86_64-unknown-linux-gnu",
+        "-e",
+        "normal,build,features"
+      ],
+      "exit": 0,
+      "expected": 0
+    },
+    {
+      "name": "actix-http-smoke",
+      "argv": [
+        "/root/.cache/xiao-b8-0a-20261207/native-target/x86_64-unknown-linux-gnu/release/b8a-actix-http"
+      ],
+      "exit": 0,
+      "expected": 0
+    },
+    {
+      "name": "actix-http-without-runtime",
+      "argv": [
+        "/root/.cache/xiao-b8-0a-20261207/native-target/x86_64-unknown-linux-gnu/release/b8a-actix-http",
+        "--without-runtime"
+      ],
+      "exit": 101,
+      "expected": 101
+    },
+    {
+      "name": "cares-build",
+      "argv": [
+        "cargo",
+        "+1.96.0",
+        "build",
+        "--release",
+        "--locked",
+        "--offline",
+        "--manifest-path",
+        "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/20o-b8/entry-20261207-b8-0a/probe/cares/Cargo.toml",
+        "--target",
+        "x86_64-unknown-linux-gnu"
+      ],
+      "exit": 0,
+      "expected": 0
+    },
+    {
+      "name": "cares-features",
+      "argv": [
+        "cargo",
+        "+1.96.0",
+        "tree",
+        "--locked",
+        "--offline",
+        "--manifest-path",
+        "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/20o-b8/entry-20261207-b8-0a/probe/cares/Cargo.toml",
+        "--target",
+        "x86_64-unknown-linux-gnu",
+        "-e",
+        "normal,build,features"
+      ],
+      "exit": 0,
+      "expected": 0
+    },
+    {
+      "name": "cares-smoke",
+      "argv": [
+        "/root/.cache/xiao-b8-0a-20261207/native-target/x86_64-unknown-linux-gnu/release/b8a-cares"
+      ],
+      "exit": 0,
+      "expected": 0
+    },
+    {
+      "name": "cares-denied",
+      "argv": [
+        "/root/.cache/xiao-b8-0a-20261207/native-target/x86_64-unknown-linux-gnu/release/b8a-cares",
+        "--denied-only"
+      ],
+      "exit": 0,
+      "expected": 0
+    }
+  ],
+  "probes": {
+    "httparse": {
+      "inputs": {
+        "Cargo.lock": "a3487bf3040a37f483e1c7ff0266c08016a2b78ad43c90c780feae7cfe9eac92",
+        "Cargo.toml": "d5c8079198667fd474c449331687833b1fd04041a9e4cbe198aed4c727d52a53",
+        "src/main.rs": "c612448c614f9dd23f8142506f7be6d44a752c0677858e170c2e22fcdc95b8f4"
+      },
+      "binary": {
+        "sha256": "4f381003dd885b52d594ff5ef5f6eedb3f271b30cd09ecc64d2f897d69392a1a",
+        "bytes": 476928,
+        "magic": "7f454c46"
+      }
+    },
+    "hyper": {
+      "inputs": {
+        "Cargo.lock": "e43be051e2f272db2aca7e91a0cb96f5199437e584a2ed7d314e6a55e7cb31bc",
+        "Cargo.toml": "ef360bb69e25ed0a5a9ffbb4e03889f58f4faaf07e64cef51875f2696e99668b",
+        "src/main.rs": "e4c8aea86177750ab4ce9dc8e8bcff201d5dfd738251ca88277b8701d080853f"
+      },
+      "binary": {
+        "sha256": "bdf890aaf0cb29d297a3c94b65bfc36a882ad8872c10bd8b3f2adc6733e2e376",
+        "bytes": 1293264,
+        "magic": "7f454c46"
+      }
+    },
+    "actix-http": {
+      "inputs": {
+        "Cargo.lock": "199a46a6fc16ba417dbaceb55466d1d22be924da59c9ac07756a0272169bd46b",
+        "Cargo.toml": "76b32b693e3ce2808941363b9be82fd08d83f66078495330cc54d8b019edc394",
+        "src/main.rs": "9b2d69f141e84041043a2a823d612e698216640adac6680e732d8e2bd31b7aff"
+      },
+      "binary": {
+        "sha256": "7a5765768fe05645dc386a640191f3427c8668c1c8f932da33fa7981534e6a58",
+        "bytes": 973960,
+        "magic": "7f454c46"
+      }
+    },
+    "cares": {
+      "inputs": {
+        "Cargo.lock": "0ef4b9644a0833624f1ae8ca17ecf3bffcb96acdfdc71416c88a24e7b5acb8e9",
+        "Cargo.toml": "f6407a92c67e34875a8be39f98c9a68cfd21554e5aa7abd037d1ff3944699c2d",
+        "src/main.rs": "5cef33c315401c81616ade7ab5bc39e1281f1b5e97a36ba6c03d4653f8e9c00c"
+      },
+      "binary": {
+        "sha256": "73cddfab90ac3caa546f3d14bf0344dd2112d5cb7b2736e495258965747546ef",
+        "bytes": 905512,
+        "magic": "7f454c46"
+      }
+    }
+  },
+  "tools": {
+    "cargo": {
+      "sha256": "f30f9fd1b1d0b8fd10dc33219eb4cd4bec3543f40e434ac71f5a03fd0359063f",
+      "path": "/root/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/cargo"
+    },
+    "rustc": {
+      "sha256": "ba4b837efb6612dfa8d941c5a72b8a50d1d03a0f36216743b173949aa8d9eb75",
+      "path": "/root/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/rustc"
+    }
+  },
+  "native_target": "x86_64-unknown-linux-gnu"
+}

@@ -1,0 +1,107 @@
+   Compiling xiao-runtime v0.1.0 (D:\project\Xiao\Xiao\target\b8-0a\b7-base\core\rust\crates\xiao-runtime)
+error: couldn't read `D:\project\Xiao\Xiao\target\b8-0a\b7-base\core\rust\crates\xiao-runtime/../../../../docs/DevDocs/assets/20o-b7/entry-20261205-b7-7c-evidence/fixtures/chain.pem`: 系统找不到指定的路径。 (os error 3)
+  --> crates\xiao-runtime\src\tls\tests\evidence.rs:20:9
+   |
+20 | /         include_bytes!(concat!(
+21 | |             env!("CARGO_MANIFEST_DIR"),
+22 | |             "/../../../../docs/DevDocs/assets/20o-b7/entry-20261205-b7-7c-evidence/fixtures/",
+23 | |             $name
+24 | |         ))
+   | |__________^
+...
+37 |       let mut certificates = CertificateDer::pem_slice_iter(fixture_bytes!("chain.pem"))
+   |                                                             --------------------------- in this macro invocation
+   |
+   = note: this error originates in the macro `include_bytes` which comes from the expansion of the macro `fixture_bytes` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: couldn't read `D:\project\Xiao\Xiao\target\b8-0a\b7-base\core\rust\crates\xiao-runtime/../../../../docs/DevDocs/assets/20o-b7/entry-20261205-b7-7c-evidence/fixtures/leaf-70000.der.gz`: 系统找不到指定的路径。 (os error 3)
+  --> crates\xiao-runtime\src\tls\tests\evidence.rs:20:9
+   |
+20 | /         include_bytes!(concat!(
+21 | |             env!("CARGO_MANIFEST_DIR"),
+22 | |             "/../../../../docs/DevDocs/assets/20o-b7/entry-20261205-b7-7c-evidence/fixtures/",
+23 | |             $name
+24 | |         ))
+   | |__________^
+...
+54 |           (fixture_bytes!("leaf-70000.der.gz"), LARGE_CERTIFICATE_BODY)
+   |            ----------------------------------- in this macro invocation
+   |
+   = note: this error originates in the macro `include_bytes` which comes from the expansion of the macro `fixture_bytes` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: couldn't read `D:\project\Xiao\Xiao\target\b8-0a\b7-base\core\rust\crates\xiao-runtime/../../../../docs/DevDocs/assets/20o-b7/entry-20261205-b7-7c-evidence/fixtures/leaf-60000.der.gz`: 系统找不到指定的路径。 (os error 3)
+  --> crates\xiao-runtime\src\tls\tests\evidence.rs:20:9
+   |
+20 | /         include_bytes!(concat!(
+21 | |             env!("CARGO_MANIFEST_DIR"),
+22 | |             "/../../../../docs/DevDocs/assets/20o-b7/entry-20261205-b7-7c-evidence/fixtures/",
+23 | |             $name
+24 | |         ))
+   | |__________^
+...
+56 |           (fixture_bytes!("leaf-60000.der.gz"), SMALL_CERTIFICATE_BODY)
+   |            ----------------------------------- in this macro invocation
+   |
+   = note: this error originates in the macro `include_bytes` which comes from the expansion of the macro `fixture_bytes` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: couldn't read `D:\project\Xiao\Xiao\target\b8-0a\b7-base\core\rust\crates\xiao-runtime/../../../../docs/DevDocs/assets/20o-b7/entry-20261205-b7-7c-evidence/fixtures/leaf.pk8`: 系统找不到指定的路径。 (os error 3)
+  --> crates\xiao-runtime\src\tls\tests\evidence.rs:20:9
+   |
+20 | /         include_bytes!(concat!(
+21 | |             env!("CARGO_MANIFEST_DIR"),
+22 | |             "/../../../../docs/DevDocs/assets/20o-b7/entry-20261205-b7-7c-evidence/fixtures/",
+23 | |             $name
+24 | |         ))
+   | |__________^
+...
+78 |           fixture_bytes!("leaf.pk8"),
+   |           -------------------------- in this macro invocation
+   |
+   = note: this error originates in the macro `include_bytes` which comes from the expansion of the macro `fixture_bytes` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: couldn't read `D:\project\Xiao\Xiao\target\b8-0a\b7-base\core\rust\crates\xiao-runtime/../../../../docs/DevDocs/assets/20o-b7/entry-20261205-b7-7c-evidence/fixtures/leaf.pk8`: 系统找不到指定的路径。 (os error 3)
+   --> crates\xiao-runtime\src\tls\tests\evidence.rs:20:9
+    |
+ 20 | /         include_bytes!(concat!(
+ 21 | |             env!("CARGO_MANIFEST_DIR"),
+ 22 | |             "/../../../../docs/DevDocs/assets/20o-b7/entry-20261205-b7-7c-evidence/fixtures/",
+ 23 | |             $name
+ 24 | |         ))
+    | |__________^
+...
+108 |               .load_private_key(PrivatePkcs8KeyDer::from(fixture_bytes!("leaf.pk8").to_vec()).into())
+    |                                                          -------------------------- in this macro invocation
+    |
+    = note: this error originates in the macro `include_bytes` which comes from the expansion of the macro `fixture_bytes` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: couldn't read `D:\project\Xiao\Xiao\target\b8-0a\b7-base\core\rust\crates\xiao-runtime/../../../../docs/DevDocs/assets/20o-b7/entry-20261205-b7-7c-evidence/fixtures/rfc8448-client.bin`: 系统找不到指定的路径。 (os error 3)
+   --> crates\xiao-runtime\src\tls\tests\evidence.rs:20:9
+    |
+ 20 | /         include_bytes!(concat!(
+ 21 | |             env!("CARGO_MANIFEST_DIR"),
+ 22 | |             "/../../../../docs/DevDocs/assets/20o-b7/entry-20261205-b7-7c-evidence/fixtures/",
+ 23 | |             $name
+ 24 | |         ))
+    | |__________^
+...
+331 |       let client = fixture_bytes!("rfc8448-client.bin");
+    |                    ------------------------------------ in this macro invocation
+    |
+    = note: this error originates in the macro `include_bytes` which comes from the expansion of the macro `fixture_bytes` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: couldn't read `D:\project\Xiao\Xiao\target\b8-0a\b7-base\core\rust\crates\xiao-runtime/../../../../docs/DevDocs/assets/20o-b7/entry-20261205-b7-7c-evidence/fixtures/rfc8448-server.bin`: 系统找不到指定的路径。 (os error 3)
+   --> crates\xiao-runtime\src\tls\tests\evidence.rs:20:9
+    |
+ 20 | /         include_bytes!(concat!(
+ 21 | |             env!("CARGO_MANIFEST_DIR"),
+ 22 | |             "/../../../../docs/DevDocs/assets/20o-b7/entry-20261205-b7-7c-evidence/fixtures/",
+ 23 | |             $name
+ 24 | |         ))
+    | |__________^
+...
+332 |       let server = fixture_bytes!("rfc8448-server.bin");
+    |                    ------------------------------------ in this macro invocation
+    |
+    = note: this error originates in the macro `include_bytes` which comes from the expansion of the macro `fixture_bytes` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error: could not compile `xiao-runtime` (lib test) due to 7 previous errors

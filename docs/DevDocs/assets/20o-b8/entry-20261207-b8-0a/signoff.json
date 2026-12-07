@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "stage": "B8-0A",
+  "recorded_on": "2026-12-07",
+  "signer": "调度中枢（Claude 会话）",
+  "baseline_commit": "17e456fb",
+  "approved": {
+    "http_grammar": {
+      "crate": "httparse",
+      "version": "1.10.1",
+      "default_features": false,
+      "features": [
+        "std"
+      ],
+      "scope": "仅语法解析；帧判定/消息组装由 Runtime 冻结状态机负责，禁止手写解析器"
+    },
+    "rejected_as_framing_authority": [
+      "hyper 1.13.0",
+      "actix-http 3.22.3"
+    ]
+  },
+  "pending": {
+    "dns": {
+      "crate": "c-ares",
+      "version": "13.1.0",
+      "binding": "c-ares-sys 13.0.0",
+      "native": "c-ares 1.34.9",
+      "reason": "三平台宿主接线、原生 Darwin、静态供给审阅未完成"
+    },
+    "blockers": [
+      "成熟解析接口加唯一 framing 判定的完整负例与失败关闭",
+      "冻结的发送端定长编码接口与发送前预检",
+      "三平台实际可中断 DNS 等待与宿主清退",
+      "原生 macOS ARM64 编译和运行回执",
+      "中枢签收双锁/特性/许可证及静态闭包"
+    ]
+  },
+  "product_implementation_authorized": false,
+  "next": "B8-0B 闭合上述阻断后再签产品依赖"
+}
