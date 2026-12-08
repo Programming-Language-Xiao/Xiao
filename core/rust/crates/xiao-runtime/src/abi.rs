@@ -48,6 +48,9 @@ mod abi_args;
 /// B3的15个cmath借读输入与拥有输出适配。
 #[path = "abi_cmath.rs"]
 mod abi_cmath;
+/// 独立组件使用的核心 ABI 接口。
+#[path = "abi_component.rs"]
+pub mod abi_component;
 #[path = "abi_concurrency.rs"]
 mod abi_concurrency;
 #[path = "abi_crypto.rs"]
@@ -63,8 +66,6 @@ mod abi_dynamic;
 mod abi_env;
 #[path = "abi_fs.rs"]
 mod abi_fs;
-#[path = "abi_http.rs"]
-mod abi_http;
 #[path = "abi_io.rs"]
 mod abi_io;
 /// B2 四参除法只读输入与拥有输出边界。
@@ -358,7 +359,7 @@ fn pending_exit_code() -> i32 {
 }
 
 /// 把 Runtime 错误映射到 ABI 稳定状态码。
-fn status_from_error(error: &RuntimeError) -> i32 {
+pub fn status_from_error(error: &RuntimeError) -> i32 {
     let status = match error.code() {
         INVALID_HANDLE_CODE | USE_AFTER_RELEASE_CODE | WEAK_UPGRADE_CODE => {
             XiaoAbiStatus::InvalidHandle.code()
@@ -891,9 +892,12 @@ unsafe fn write_handle(out: *mut XiaoHandle, handle: XiaoHandle) -> Result<(), i
 
 /// 将值替换到调用方输出槽，并释放槽中原有的强拥有值。
 ///
-/// 调用方必须先把槽初始化为有效值；弱表观察值只能通过值复制路径覆盖。
 /// 失败时新值由本函数回收，旧值保持不变。
-unsafe fn write_value(out: *mut XiaoValue, value: XiaoValue) -> Result<(), i32> {
+///
+/// # Safety
+/// 非空输出须指向已初始化的有效槽，新值须持有其携带的句柄。
+/// 弱表观察值只能通过值复制路径覆盖。
+pub unsafe fn write_value(out: *mut XiaoValue, value: XiaoValue) -> Result<(), i32> {
     if out.is_null() {
         let mut value = value;
         xiao_runtime_value_release_strong(&mut value);

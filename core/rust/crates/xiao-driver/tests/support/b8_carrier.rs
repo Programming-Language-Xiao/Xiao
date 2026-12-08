@@ -179,18 +179,108 @@ fn b8_3b_carriers() {
 }
 
 /// 加载明确指定的 Runtime 和本机 LLVM 工具。
-fn toolchain(runtime: &str) -> Toolchain {
+fn toolchain(runtime: &Path) -> Toolchain {
     let path = |name| PathBuf::from(std::env::var_os(name).expect(name));
     let target = TargetDescription::host();
     assert_eq!(std::env::var("XIAO_TARGET_TRIPLE").unwrap(), target.triple);
     Toolchain::new(path("XIAO_CLANG"))
         .with_llvm_as(path("XIAO_LLVM_AS"))
         .with_llc(path("XIAO_LLC"))
-        .with_runtime_library(path(runtime))
+        .with_runtime_library(runtime)
         .probe_native_static_libraries("rustc", &target)
         .unwrap()
         .probe_versions()
         .unwrap()
+}
+
+/// 以实际前端构建核对组件选择，包含能力位为零的 HTTP 操作。
+fn verify_archive_selection(root: &Path, target: &TargetDescription, product: &Toolchain) {
+    let absent = root.join("missing-http-archive");
+    assert!(!absent.exists());
+    let core_only = product.clone().with_runtime_http_library(absent);
+    let driver = FrontendNativeDriver::new();
+    for (id, source, needs_http) in [
+        (
+            "core",
+            "value = \" = call i32 @xiao_runtime_http_client_open\"\n",
+            false,
+        ),
+        (
+            "unused-http",
+            "import std.http as http\ndef unused()\n    c = http.client_open()\nvalue = \"core\"\n",
+            false,
+        ),
+        (
+            "local-http",
+            "import std.http as http\nc = http.client_open()\n",
+            true,
+        ),
+    ] {
+        let output = root.join(format!("{id}{}", std::env::consts::EXE_SUFFIX));
+        let request = NativeBuildRequest::new(
+            FrontendRequest::from_text(source),
+            target.clone(),
+            core_only.clone(),
+            &output,
+        );
+        if needs_http {
+            let error = driver.build(&request).unwrap_err();
+            assert!(
+                error.to_string().contains("缺少 HTTP Runtime 静态库"),
+                "{error}"
+            );
+            assert!(!output.exists());
+        }
+        let request = NativeBuildRequest::new(
+            FrontendRequest::from_text(source),
+            target.clone(),
+            if needs_http {
+                product.clone()
+            } else {
+                core_only.clone()
+            },
+            &output,
+        );
+        let artifact = driver.build(&request).unwrap().native;
+        assert_eq!(
+            artifact
+                .artifact_runtime
+                .declared_components
+                .iter()
+                .any(|name| name == "http"),
+            needs_http,
+        );
+        assert_eq!(
+            artifact
+                .artifact_runtime
+                .runtime_symbols
+                .iter()
+                .any(|symbol| symbol.starts_with("xiao_runtime_http_")),
+            needs_http,
+        );
+        if !needs_http {
+            assert!(!artifact.artifact_runtime.dependencies.iter().any(|dep| {
+                dep.eq_ignore_ascii_case("WS2_32.dll") || dep.eq_ignore_ascii_case("IPHLPAPI.dll")
+            }));
+        } else {
+            assert_eq!(
+                artifact
+                    .native_metadata
+                    .as_ref()
+                    .unwrap()
+                    .required_capabilities,
+                0
+            );
+        }
+        record(
+            &root.join(format!("{id}.json")),
+            &serde_json::json!({
+                "binary": identity(&output), "components": artifact.artifact_runtime.declared_components,
+                "symbols": artifact.artifact_runtime.runtime_symbols, "dependencies": artifact.artifact_runtime.dependencies,
+                "verification": artifact.artifact_runtime.verification.as_str()
+            }),
+        );
+    }
 }
 
 /// 在产品程序调用同一实际回环对端时读取固定黄金输出。
@@ -262,8 +352,19 @@ fn b8_3b_native_tutorials() {
     let artifacts = Artifacts::new("tutorials");
     let manifest = frozen("tutorials/fixtures.json");
     let target = TargetDescription::host();
-    let product = toolchain("XIAO_RUNTIME_LIBRARY");
-    let fixture_runtime = toolchain("XIAO_B8_FIXTURE_LIBRARY");
+    let core = PathBuf::from(std::env::var_os("XIAO_RUNTIME_LIBRARY").unwrap());
+    let fixture_http = PathBuf::from(std::env::var_os("XIAO_B8_FIXTURE_LIBRARY").unwrap());
+    let fixture_core = fixture_http
+        .parent()
+        .and_then(Path::parent)
+        .unwrap()
+        .join(core.file_name().unwrap());
+    let http = core
+        .with_file_name("http")
+        .join(fixture_http.file_name().unwrap());
+    let product = toolchain(&core);
+    let fixture_runtime = toolchain(&fixture_core).with_runtime_http_library(&fixture_http);
+    verify_archive_selection(&artifacts.0, &target, &product);
     for row in manifest["examples"].as_array().unwrap() {
         let id = row["id"].as_str().unwrap();
         let directory = root().join("tests/fixtures/docs/http");
@@ -341,6 +442,32 @@ fn b8_3b_native_tutorials() {
                         .unclassified_runtime_symbols
                         .is_empty()
                 );
+                assert!(
+                    native
+                        .artifact_runtime
+                        .declared_components
+                        .iter()
+                        .any(|c| c == "http")
+                );
+                assert!(
+                    native
+                        .artifact_runtime
+                        .runtime_symbols
+                        .iter()
+                        .any(|s| s.starts_with("xiao_runtime_http_"))
+                );
+                if cfg!(windows) {
+                    for dll in ["WS2_32.dll", "IPHLPAPI.dll"] {
+                        assert!(
+                            native
+                                .artifact_runtime
+                                .dependencies
+                                .iter()
+                                .any(|dep| dep.eq_ignore_ascii_case(dll)),
+                            "{dll}"
+                        );
+                    }
+                }
                 let metadata = native.native_metadata.as_ref().unwrap();
                 assert_eq!(metadata.required_capabilities, required);
                 assert_eq!(metadata.runtime_abi_min, 65_561);
@@ -372,7 +499,7 @@ fn b8_3b_native_tutorials() {
                         "metadata": metadata, "components": native.artifact_runtime.declared_components,
                         "symbols": native.artifact_runtime.runtime_symbols, "dependencies": native.artifact_runtime.dependencies,
                         "verification": native.artifact_runtime.verification.as_str(),
-                        "runtime": identity(request.toolchain.runtime_library.as_ref().unwrap())
+                        "runtime": identity(&core), "runtime_http": identity(&http)
                     }),
                 );
                 let executable = if id == "client" {
@@ -385,16 +512,22 @@ fn b8_3b_native_tutorials() {
                         result.native.artifact_runtime.verification,
                         ArtifactVerification::Complete
                     );
-                    if let Some(binding) =
+                    let map = if let Some(binding) =
                         result.native.artifact_runtime.coff_link_identity.as_ref()
                     {
                         assert_eq!(identity(&path)["sha256"], binding.artifact_sha256);
                         assert_eq!(identity(&binding.map_path)["sha256"], binding.map_sha256);
-                        record(
-                            &directory.join("fixture-map.json"),
-                            &identity(&binding.map_path),
-                        );
-                    }
+                        Some(identity(&binding.map_path))
+                    } else {
+                        None
+                    };
+                    record(
+                        &directory.join("fixture-artifact.json"),
+                        &serde_json::json!({
+                            "binary": identity(&path), "map": map,
+                            "runtime": identity(&fixture_core), "runtime_http": identity(&fixture_http)
+                        }),
+                    );
                     path
                 };
                 let mut command = Command::new(&executable);

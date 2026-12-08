@@ -1,0 +1,40 @@
+[package]
+name = "xiao-runtime-http"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+description = "Xiao HTTP execution runtime"
+
+[lints]
+workspace = true
+
+[lib]
+crate-type = ["rlib", "staticlib"]
+
+[features]
+b8-evidence = ["xiao-runtime/tls-test-support", "dep:rustls"]
+
+[dependencies]
+xiao-intrinsics = { path = "../xiao-intrinsics" }
+xiao-runtime = { path = "../xiao-runtime" }
+xiao-runtime-abi = { path = "../xiao-runtime-abi" }
+
+[dev-dependencies]
+xiao-runtime = { path = "../xiao-runtime", features = ["test-failpoints", "tls-test-support"] }
+
+[target.'cfg(any(all(target_os = "windows", target_arch = "x86_64", target_env = "msvc"), all(target_os = "linux", target_arch = "x86_64", target_env = "gnu"), all(target_os = "macos", target_arch = "aarch64")))'.dependencies]
+c-ares = { version = "=13.1.0", default-features = false, features = ["vendored", "build-cmake"] }
+httparse = { version = "=1.10.1", default-features = false, features = ["std"] }
+rustls = { version = "=0.23.48", default-features = false, features = ["ring", "std"], optional = true }
+
+[target.'cfg(all(target_os = "windows", target_arch = "x86_64", target_env = "msvc"))'.dependencies]
+windows-sys = { version = "=0.61.2", default-features = false, features = ["Win32_Networking_WinSock"] }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[target.'cfg(any(all(target_os = "windows", target_arch = "x86_64", target_env = "msvc"), all(target_os = "linux", target_arch = "x86_64", target_env = "gnu"), all(target_os = "macos", target_arch = "aarch64")))'.dev-dependencies]
+# 同进程的 TLS 1.2 对端仅用于单测拒绝降级。
+rustls = { version = "=0.23.48", default-features = false, features = ["ring", "std", "tls12"] }

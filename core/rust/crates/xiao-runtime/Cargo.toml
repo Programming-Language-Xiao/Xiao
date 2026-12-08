@@ -21,7 +21,7 @@ harness = false
 [features]
 test-failpoints = []
 b7-evidence = []
-b8-evidence = []
+tls-test-support = []
 
 [dependencies]
 adler2 = { version = "=2.0.1", default-features = false, features = ["std"] }
@@ -50,13 +50,8 @@ zeroize = { version = "=1.9.2", default-features = false }
 zlib-rs = { version = "=0.6.9", default-features = false, features = ["rust-allocator"] }
 
 [target.'cfg(any(all(target_os = "windows", target_arch = "x86_64", target_env = "msvc"), all(target_os = "linux", target_arch = "x86_64", target_env = "gnu"), all(target_os = "macos", target_arch = "aarch64")))'.dependencies]
-c-ares = { version = "=13.1.0", default-features = false, features = ["vendored", "build-cmake"] }
-httparse = { version = "=1.10.1", default-features = false, features = ["std"] }
 rustls = { version = "=0.23.48", default-features = false, features = ["ring", "std"] }
 webpki-roots = { version = "=1.0.12", default-features = false }
-
-[target.'cfg(all(target_os = "windows", target_arch = "x86_64", target_env = "msvc"))'.dependencies]
-windows-sys = { version = "=0.61.2", default-features = false, features = ["Win32_Networking_WinSock"] }
 
 [target.'cfg(any(all(target_os = "windows", target_arch = "x86_64", target_env = "msvc"), all(target_os = "linux", target_arch = "x86_64", target_env = "gnu"), all(target_os = "macos", target_arch = "aarch64")))'.dev-dependencies]
 # 同进程的 TLS 1.2 对端仅用于单测拒绝降级。

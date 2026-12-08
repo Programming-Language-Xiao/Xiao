@@ -72,11 +72,11 @@ impl Drop for SecretBytes {
 }
 
 /// 预约进程内的一个密码资源槽，离开作用域时归还。
-pub(crate) struct Slot(&'static AtomicUsize);
+pub struct Slot(&'static AtomicUsize);
 
 impl Slot {
     /// 按指定资源的进程上限预约一个槽。
-    pub(crate) fn acquire(counter: &'static AtomicUsize, limit: usize) -> Option<Self> {
+    pub fn acquire(counter: &'static AtomicUsize, limit: usize) -> Option<Self> {
         counter
             .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |used| {
                 (used < limit).then_some(used + 1)

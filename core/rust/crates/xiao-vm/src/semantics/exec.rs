@@ -232,7 +232,7 @@ pub struct Vm<'p, C: Carrier, S: VmEventSink> {
     /// 每次执行独立发放的密码句柄所有权。
     crypto_request: Option<Rc<xiao_runtime::crypto_intrinsics::CryptoRequest>>,
     /// 每次执行独立持有的 HTTP 内核和资源。
-    http_context: Option<xiao_runtime::http_intrinsics::HttpContext>,
+    http_context: Option<xiao_runtime_http::HttpContext>,
     /// 当前执行单元的 Runtime、取消与子执行单元事件。
     concurrency: Rc<concurrent::ConcurrentContext>,
     clock: Arc<xiao_runtime::time::TimeContext>,

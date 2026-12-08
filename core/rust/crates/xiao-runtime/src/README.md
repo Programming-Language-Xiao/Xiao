@@ -10,7 +10,7 @@
 - `json_value/`：B4 共用的不可变值、JSON 解析与写出。通过运行控制回调交付完整结果，值形状和配额由 Runtime 内部核验。
 - [numeric_values/](numeric_values/README.md) 提供 B5 的 decimal、fraction、浮点统计和随机状态内核。
 - [regex/](regex/README.md) 提供 B6 的正则编译、Unicode 匹配和有界替换。
-- [http/](http/README.md) 提供 B8-1 私有客户端、可取消同步传输、连接池与响应额度。
+- `component_support.rs` 和 `abi_component.rs` 为独立组件提供值与原生请求的受控入口。 [HTTP 组件](../../xiao-runtime-http/README.md)
 - `resources.rs`：VM 与原生 ABI 共用的文件/目录和进程操作，以及 filesystem/process 能力检查。
 - `arguments.rs` 接纳每次运行的程序名与有序参数，按 `process` 能力交付独立值。`abi_args.rs` 实现两个拥有输出槽的 C 入口。
 - `abi_resource.rs`：资源的带能力 ABI 包装，负责参数解码、结果拥有权与错误槽。

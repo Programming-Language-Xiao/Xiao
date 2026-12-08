@@ -115,24 +115,30 @@ pub const CODEGEN_VERSION: u32 = 33;
 /// 便携载体共用的密码依赖身份，锁文件的包摘要覆盖随构建固定的根数据。
 #[must_use]
 pub fn crypto_dependency_fingerprint() -> String {
-    runtime_dependency_fingerprint("crypto")
+    runtime_dependency_fingerprint("crypto", &[])
 }
 
 /// 绑定 HTTP 载体的冻结声明和 Runtime 静态依赖。
 #[must_use]
 pub fn http_dependency_fingerprint() -> String {
-    runtime_dependency_fingerprint("http")
+    runtime_dependency_fingerprint(
+        "http",
+        &[include_str!("../../xiao-runtime-http/Cargo.toml")],
+    )
 }
 
-/// 为两个组件使用相同的锁定依赖输入，保留各自的载体标识。
-fn runtime_dependency_fingerprint(component: &str) -> String {
+/// 绑定共同的锁定依赖和组件自己的清单。
+fn runtime_dependency_fingerprint(component: &str, manifests: &[&str]) -> String {
     use sha2::{Digest, Sha256};
     let mut hash = Sha256::new();
     for input in [
         xiao_intrinsics::DECLARATION_SOURCE,
         include_str!("../../../Cargo.lock"),
         include_str!("../../xiao-runtime/Cargo.toml"),
-    ] {
+    ]
+    .into_iter()
+    .chain(manifests.iter().copied())
+    {
         let normalized = input.replace("\r\n", "\n");
         hash.update((normalized.len() as u64).to_le_bytes());
         hash.update(normalized.as_bytes());

@@ -26,7 +26,8 @@ use crate::{RuntimeError, RuntimeErrorKind, RuntimeResult, RuntimeValue};
 
 use self::buffer::{PendingOutput, Queue, RECORD_OVERHEAD, Record};
 use self::config::Alpn;
-pub(crate) use self::config::validate_hostname;
+/// 共用的 DNS SAN 与 SNI 域名校验。
+pub use self::config::validate_hostname;
 
 /// 每次接纳或交付的字节片段上限。
 const CHUNK_BYTES: usize = 16_384;
@@ -138,7 +139,7 @@ impl Phase {
 }
 
 /// Runtime 独占的客户端状态。销毁后保留幂等清理所需的失活标记。
-pub(crate) struct TlsSession {
+pub struct TlsSession {
     phase: Option<Phase>,
     live: Option<Live>,
     clock: Arc<TimeContext>,
@@ -278,7 +279,7 @@ impl Live {
 
 impl TlsSession {
     /// 传输层借读边界，分别报告已认证的对端关闭及未完成的密文记录。
-    pub(crate) fn transport_boundary(&self) -> (bool, bool) {
+    pub fn transport_boundary(&self) -> (bool, bool) {
         let peer_closed = self.phase == Some(Phase::Closed)
             || self.live.as_ref().is_some_and(|live| live.peer_closed);
         let partial = self
@@ -444,7 +445,7 @@ pub(crate) fn client<C>(
 }
 
 /// 在读取时钟与启动引擎前预留请求句柄。
-pub(crate) fn client_in<C>(
+pub fn client_in<C>(
     server_name: &RuntimeValue,
     alpn: &RuntimeValue,
     timeout_ms: &RuntimeValue,
@@ -461,7 +462,7 @@ pub(crate) fn client_in<C>(
         capabilities,
         checkpoint,
         prepare,
-        #[cfg(any(test, feature = "b8-evidence"))]
+        #[cfg(any(test, feature = "tls-test-support"))]
         None,
     )
 }
@@ -479,7 +480,7 @@ fn client_inner<C>(
     capabilities: u64,
     mut checkpoint: impl FnMut() -> CheckpointResult<C>,
     prepare: impl FnOnce() -> RuntimeResult<()>,
-    #[cfg(any(test, feature = "b8-evidence"))] test_roots: Option<rustls::RootCertStore>,
+    #[cfg(any(test, feature = "tls-test-support"))] test_roots: Option<rustls::RootCertStore>,
 ) -> Result<TlsSession, C> {
     let name = unit_argument(server_name)?;
     let alpn = unit_argument(alpn)?;
@@ -518,7 +519,7 @@ fn client_inner<C>(
                     name,
                     protocols,
                     Arc::clone(&clock),
-                    #[cfg(any(test, feature = "b8-evidence"))]
+                    #[cfg(any(test, feature = "tls-test-support"))]
                     test_roots,
                 )?;
                 engine.set_buffer_limit(Some(QUEUE_BYTES));
@@ -546,8 +547,8 @@ fn client_inner<C>(
 }
 
 /// 回环互操作用独立信任锚，仍经过 B7 的默认 WebPKI 验证。
-#[cfg(any(test, feature = "b8-evidence"))]
-pub(crate) fn client_with_test_roots<C>(
+#[cfg(any(test, feature = "tls-test-support"))]
+pub fn client_with_test_roots<C>(
     server_name: &RuntimeValue,
     alpn: &RuntimeValue,
     timeout_ms: &RuntimeValue,
@@ -569,8 +570,8 @@ pub(crate) fn client_with_test_roots<C>(
 }
 
 /// 测试 TLS 对端沿用 B7 的固定密码提供者。
-#[cfg(any(test, feature = "b8-evidence"))]
-pub(crate) fn test_provider() -> rustls::crypto::CryptoProvider {
+#[cfg(any(test, feature = "tls-test-support"))]
+pub fn test_provider() -> rustls::crypto::CryptoProvider {
     config::provider()
 }
 
@@ -586,7 +587,7 @@ pub(crate) fn feed<C>(
 }
 
 /// 在引擎接纳输入前完成阶段输出的分配。
-pub(crate) fn feed_in<C>(
+pub fn feed_in<C>(
     session: &mut TlsSession,
     wire: &[RuntimeValue],
     capabilities: u64,
@@ -656,7 +657,7 @@ pub(crate) fn feed_in<C>(
 }
 
 /// 原子接纳一片应用数据并将密文排队。
-pub(crate) fn write<C>(
+pub fn write<C>(
     session: &mut TlsSession,
     data: &[RuntimeValue],
     capabilities: u64,
@@ -748,7 +749,7 @@ impl Output {
 }
 
 /// 共用取出顺序，分配失败时保留队列，根中断时禁止交付结果。
-pub(crate) fn take_in<C>(
+pub fn take_in<C>(
     session: &mut TlsSession,
     max_bytes: &RuntimeValue,
     capabilities: u64,
@@ -796,7 +797,7 @@ pub(crate) fn take_in<C>(
 }
 
 /// 接纳底层传输结束前，确认已通过认证的关闭通知且没有残缺密文。
-pub(crate) fn eof<C>(
+pub fn eof<C>(
     session: &mut TlsSession,
     capabilities: u64,
     checkpoint: impl FnMut() -> CheckpointResult<C>,
@@ -821,7 +822,7 @@ pub(crate) fn eof<C>(
 }
 
 /// 只排队一次本端 close_notify，已确认的明文仍可排空。
-pub(crate) fn finish<C>(
+pub fn finish<C>(
     session: &mut TlsSession,
     capabilities: u64,
     checkpoint: impl FnMut() -> CheckpointResult<C>,
@@ -882,7 +883,7 @@ pub(crate) fn remaining_ms<C>(
 }
 
 /// 读取已发布阶段，无取时或引擎推进。
-pub(crate) fn state<C>(
+pub fn state<C>(
     session: &mut TlsSession,
     checkpoint: impl FnMut() -> CheckpointResult<C>,
 ) -> Result<&'static str, C> {
@@ -892,7 +893,7 @@ pub(crate) fn state<C>(
 }
 
 /// 清理引擎、未交付队列和会话槽，再交付已观察的根中断。
-pub(crate) fn destroy<C>(
+pub fn destroy<C>(
     session: &mut TlsSession,
     checkpoint: impl FnOnce() -> CheckpointResult<C>,
 ) -> Result<(), C> {

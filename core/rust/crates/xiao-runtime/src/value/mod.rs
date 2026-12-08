@@ -152,7 +152,8 @@ impl StringHandle {
     }
 
     /// 以可恢复分配接收有界运算的输出，构造标量索引时持续检查运行控制。
-    pub(crate) fn try_new_controlled<C>(
+    #[doc(hidden)]
+    pub fn try_new_controlled<C>(
         value: String,
         control: &mut Control<'_, C>,
     ) -> operation_control::Result<Self, C> {
@@ -636,13 +637,13 @@ pub enum RuntimeValue {
     /// 当前请求的 TLS 会话。
     TlsSession(crate::crypto_intrinsics::CryptoHandle),
     /// 当前请求内的 HttpClient 句柄。
-    HttpClient(crate::http_intrinsics::HttpHandle),
+    HttpClient(crate::component_support::ComponentHandle),
     /// 当前请求内的 HttpResponse 句柄。
-    HttpResponse(crate::http_intrinsics::HttpHandle),
+    HttpResponse(crate::component_support::ComponentHandle),
     /// 当前请求内的 HttpServer 句柄。
-    HttpServer(crate::http_intrinsics::HttpHandle),
+    HttpServer(crate::component_support::ComponentHandle),
     /// 当前请求内的 HttpRequest 句柄。
-    HttpRequest(crate::http_intrinsics::HttpHandle),
+    HttpRequest(crate::component_support::ComponentHandle),
     /// 空值。
     None,
 }

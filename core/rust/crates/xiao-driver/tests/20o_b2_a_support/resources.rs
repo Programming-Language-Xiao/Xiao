@@ -159,7 +159,7 @@ pub(super) fn native_resources() {
                 .arg(toolchain.runtime_library.as_ref().unwrap())
                 .args(&toolchain.native_static_libraries);
             if target.object_format == xiao_codegen_llvm::ObjectFormat::Coff {
-                link.args(["-Wl,bcrypt.lib,advapi32.lib,iphlpapi.lib,/NODEFAULTLIB:msvcrt,/NODEFAULTLIB:libucrt,ucrt.lib"]);
+                link.args(["-Wl,bcrypt.lib,advapi32.lib"]);
             }
             let linked = link.arg("-o").arg(&executable).output().unwrap();
             assert!(linked.status.success(), "{name}: {linked:?}");
@@ -262,7 +262,7 @@ fn native_lifetimes(target: &TargetDescription, toolchain: &Toolchain, root: &st
                 .arg(toolchain.runtime_library.as_ref().unwrap())
                 .args(&toolchain.native_static_libraries);
             if target.object_format == xiao_codegen_llvm::ObjectFormat::Coff {
-                link.args(["-Wl,bcrypt.lib,advapi32.lib,iphlpapi.lib,/NODEFAULTLIB:msvcrt,/NODEFAULTLIB:libucrt,ucrt.lib"]);
+                link.args(["-Wl,bcrypt.lib,advapi32.lib"]);
             }
             let linked = link.arg("-o").arg(&executable).output().unwrap();
             assert!(linked.status.success(), "{name}: {linked:?}");

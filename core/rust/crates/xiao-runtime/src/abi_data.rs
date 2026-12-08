@@ -36,7 +36,7 @@ fn runtime_status(error: &RuntimeError) -> i32 {
 }
 
 /// 拒绝非法值槽，保持输出中已有的拥有值。
-pub(super) fn invalid_slot(status: i32) -> i32 {
+pub fn invalid_slot(status: i32) -> i32 {
     if status != XiaoAbiStatus::RuntimeError.code() {
         set_pending_runtime_error(RuntimeError::invalid_value("官方库值槽无效"));
     }
@@ -44,7 +44,10 @@ pub(super) fn invalid_slot(status: i32) -> i32 {
 }
 
 /// 验证独立输出槽，调用者持有该槽内的旧值。
-pub(super) unsafe fn validate_output(out: *mut XiaoValue, require_owner: bool) -> Result<(), i32> {
+///
+/// # Safety
+/// 非空且对齐的输出指针须指向已初始化的值，槽中的句柄须满足 C ABI 的有效性要求。
+pub unsafe fn validate_output(out: *mut XiaoValue, require_owner: bool) -> Result<(), i32> {
     if out.is_null() || !out.is_aligned() {
         return Err(invalid_slot(XiaoAbiStatus::Null.code()));
     }
@@ -153,14 +156,14 @@ unsafe fn execute<const N: usize>(
 }
 
 /// 在有状态操作的提交点前预留 C 盒子。
-pub(super) struct OutputBox {
+pub struct OutputBox {
     slot: Box<MaybeUninit<AbiStrong>>,
     inners: Vec<StrongHandle>,
 }
 
 impl OutputBox {
     /// 可恢复地分配盒子和首个拥有引用。
-    pub(super) fn try_new(message: &'static str) -> RuntimeResult<Self> {
+    pub fn try_new(message: &'static str) -> RuntimeResult<Self> {
         let mut inners = Vec::new();
         inners.try_reserve_exact(1).map_err(|_| {
             RuntimeError::new(
@@ -177,7 +180,7 @@ impl OutputBox {
     }
 
     /// 将已拥有的引用直接交给预留的 C 槽。
-    pub(super) fn publish(mut self, tag: XiaoValueTag, handle: StrongHandle) -> XiaoValue {
+    pub fn publish(mut self, tag: XiaoValueTag, handle: StrongHandle) -> XiaoValue {
         let object_tag = handle.type_tag();
         self.inners.push(handle);
         self.slot.write(abi_strong(object_tag, self.inners));
@@ -196,7 +199,7 @@ fn boxed_output(tag: XiaoValueTag, handle: StrongHandle) -> Result<XiaoValue, i3
 }
 
 /// 防止内部 Rust panic 越过 C 边界。
-pub(super) fn guarded(run: impl FnOnce() -> Result<(), i32>) -> i32 {
+pub fn guarded(run: impl FnOnce() -> Result<(), i32>) -> i32 {
     match std::panic::catch_unwind(std::panic::AssertUnwindSafe(run)) {
         Ok(result) => result.map_or_else(|status| status, |()| XiaoAbiStatus::Ok.code()),
         Err(_) => {

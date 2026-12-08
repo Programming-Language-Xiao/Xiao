@@ -23,9 +23,9 @@ use xiao_driver::{
     ProtocolTarget, RunOptions, SourceIdentity, dispatch,
 };
 use xiao_intrinsics::{CAPABILITY_NETWORK, HttpOperation, IntrinsicId, VmBinding, active_by_id};
-use xiao_runtime::b8_evidence::{serve_tls, with_loopback};
-use xiao_runtime::http_intrinsics::{Failure, HttpContext};
 use xiao_runtime::{RuntimeValue, VmTransferValue};
+use xiao_runtime_http::b8_evidence::{serve_tls, with_loopback};
+use xiao_runtime_http::{Failure, HttpContext};
 
 #[path = "support/b8_carrier.rs"]
 mod carrier;

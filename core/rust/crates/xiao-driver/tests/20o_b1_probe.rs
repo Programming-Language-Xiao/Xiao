@@ -865,7 +865,7 @@ fn assert_native_error_code_failure_cleanup(
                 .args(&toolchain.native_static_libraries);
             if target.object_format == xiao_codegen_llvm::ObjectFormat::Coff {
                 // Rust 静态库按 CGU 合并，非密码程序也会拉入 getrandom 的 BCrypt 引用。
-                link.args(["-Wl,bcrypt.lib,advapi32.lib,iphlpapi.lib,/NODEFAULTLIB:msvcrt,/NODEFAULTLIB:libucrt,ucrt.lib"]);
+                link.args(["-Wl,bcrypt.lib,advapi32.lib"]);
             }
             let linked = link
                 .arg("-o")

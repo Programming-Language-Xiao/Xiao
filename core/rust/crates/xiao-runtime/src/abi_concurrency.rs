@@ -1304,7 +1304,7 @@ pub extern "C" fn xiao_runtime_concurrency_cancellation_check(operation: XiaoAbi
         return set_runtime_error(format!("未知并发取消检查 {operation}"));
     }
     if operation == "safe_point" {
-        return super::abi_env::http_checkpoint();
+        return super::abi_env::component_checkpoint();
     }
     cancellation_status()
 }

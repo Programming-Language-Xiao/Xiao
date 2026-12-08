@@ -518,7 +518,8 @@ struct LockCancellationInner {
 }
 
 /// 自动注销取消令牌上的一次性通知。
-pub(crate) struct CancelHookRegistration {
+#[doc(hidden)]
+pub struct CancelHookRegistration {
     inner: Weak<LockCancellationInner>,
     id: u64,
 }
@@ -576,7 +577,8 @@ impl LockCancellation {
     }
 
     /// 登记一个取消回调；已取消令牌会立即调用回调。
-    pub(crate) fn register_cancel_hook(
+    #[doc(hidden)]
+    pub fn register_cancel_hook(
         &self,
         hook: &Arc<dyn Fn() + Send + Sync>,
     ) -> Option<CancelHookRegistration> {

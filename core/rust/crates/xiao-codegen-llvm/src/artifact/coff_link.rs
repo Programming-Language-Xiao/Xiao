@@ -140,7 +140,23 @@ impl CoffLinkEvidence {
             if offset >= size || address.checked_sub(image_base) != rva.checked_add(offset) {
                 return Err(fail());
             }
-            symbols.insert(normalize_symbol(name));
+            let symbol = normalize_symbol(name);
+            if !symbols.insert(symbol.clone()) {
+                return Err(artifact_error(
+                    executable,
+                    format!("COFF 链接映射重复定义 {symbol}"),
+                ));
+            }
+            let origin = values.last().and_then(|origin| origin.rsplit_once(':'));
+            let from_http_member = origin.is_some_and(|(_, member)| {
+                member.starts_with("xiao_runtime_http-") || member.starts_with("xiao_runtime_http.")
+            });
+            if symbol.starts_with("xiao_runtime_http_") != from_http_member {
+                return Err(artifact_error(
+                    executable,
+                    format!("COFF HTTP 符号来源无效：{symbol}"),
+                ));
+            }
         }
         if symbols.is_empty() {
             return Err(fail());

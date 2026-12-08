@@ -22,7 +22,7 @@ const MAX_ALPN_BYTES: usize = 32;
 const OPTION_ALLOCATION: &str = "无法分配 TLS 客户端参数";
 
 /// 在不分配内存的情况下验证名称，供同一 DNS SAN 和 SNI 使用。
-pub(crate) fn validate_hostname(raw: &str) -> RuntimeResult<()> {
+pub fn validate_hostname(raw: &str) -> RuntimeResult<()> {
     if raw.len() > MAX_HOST_BYTES {
         return Err(invalid_option());
     }
@@ -133,11 +133,11 @@ pub(super) fn start(
     name: String,
     protocols: Vec<Vec<u8>>,
     clock: Arc<TimeContext>,
-    #[cfg(any(test, feature = "b8-evidence"))] test_roots: Option<RootCertStore>,
+    #[cfg(any(test, feature = "tls-test-support"))] test_roots: Option<RootCertStore>,
 ) -> Result<ClientConnection, Abort> {
-    #[cfg(any(test, feature = "b8-evidence"))]
+    #[cfg(any(test, feature = "tls-test-support"))]
     let roots = test_roots.unwrap_or_else(mozilla_roots);
-    #[cfg(not(any(test, feature = "b8-evidence")))]
+    #[cfg(not(any(test, feature = "tls-test-support")))]
     let roots = mozilla_roots();
 
     let mut config =

@@ -854,6 +854,7 @@ dependencies = [
  "xiao-package",
  "xiao-runtime",
  "xiao-runtime-abi",
+ "xiao-runtime-http",
  "xiao-source",
  "xiao-standard-library",
  "xiao-syntax",
@@ -966,11 +967,9 @@ version = "0.1.0"
 dependencies = [
  "adler2",
  "bigdecimal",
- "c-ares",
  "crc32fast",
  "flate2",
  "getrandom",
- "httparse",
  "libc",
  "libm",
  "num-bigint",
@@ -984,7 +983,6 @@ dependencies = [
  "subtle",
  "toml_edit",
  "webpki-roots",
- "windows-sys 0.61.2",
  "xiao-diagnostics",
  "xiao-intrinsics",
  "xiao-lifetime",
@@ -1001,6 +999,20 @@ name = "xiao-runtime-abi"
 version = "0.1.0"
 dependencies = [
  "libc",
+]
+
+[[package]]
+name = "xiao-runtime-http"
+version = "0.1.0"
+dependencies = [
+ "c-ares",
+ "httparse",
+ "libc",
+ "rustls",
+ "windows-sys 0.61.2",
+ "xiao-intrinsics",
+ "xiao-runtime",
+ "xiao-runtime-abi",
 ]
 
 [[package]]
@@ -1050,6 +1062,7 @@ dependencies = [
  "xiao-ir",
  "xiao-lifetime",
  "xiao-runtime",
+ "xiao-runtime-http",
  "xiao-source",
  "xiao-standard-library",
  "xiao-syntax",

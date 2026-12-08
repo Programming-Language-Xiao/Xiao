@@ -1,5 +1,6 @@
 //! LLVM 文本验证、编译、链接和运行的内部构建驱动器。
 
+use std::borrow::Cow;
 use std::fs::{self, OpenOptions};
 use std::io::{self, Read, Write};
 use std::path::{Path, PathBuf};
@@ -140,9 +141,11 @@ impl NativeBuild {
         let requires_b3_evidence = crate::requires_b3_native_evidence(&module);
         let require_coff = request.options.target.object_format == crate::ObjectFormat::Coff
             && requires_b3_evidence;
+        let link_text = native_link_text(&module);
         let mut link_evidence = None;
         let executable = if require_coff {
             let (path, evidence) = request.toolchain.compile_with_coff_link_evidence(
+                &link_text,
                 &module,
                 &request.options,
                 &request.output,
@@ -159,7 +162,7 @@ impl NativeBuild {
             request
                 .toolchain
                 .compile_with_startup_shim_components_at_level(
-                    &module.text,
+                    &link_text,
                     &request.options.target,
                     &request.output,
                     module
@@ -172,7 +175,7 @@ impl NativeBuild {
                 )?
         } else if module.uses_runtime {
             request.toolchain.compile_with_runtime_components_at_level(
-                &module.text,
+                &link_text,
                 &request.options.target,
                 &request.output,
                 None,
@@ -181,7 +184,7 @@ impl NativeBuild {
             )?
         } else {
             request.toolchain.compile_without_runtime_at_level(
-                &module.text,
+                &link_text,
                 &request.options.target,
                 &request.output,
                 request.options.optimization_level,
@@ -265,11 +268,12 @@ impl NativeBuild {
             .native_optimization_report
             .clone()
             .with_llvm_version(llvm_version);
-        let fingerprint = request.toolchain.fingerprint_with_optimization(
+        let fingerprint = request.toolchain.fingerprint_with_components(
             &request.options.target,
             CODEGEN_VERSION,
             request.options.optimization_level,
             &native_optimization_report.plan.fingerprint,
+            &module.runtime_components,
         );
         Ok(NativeArtifact {
             native_metadata,
@@ -291,6 +295,35 @@ impl NativeBuild {
     ) -> Result<()> {
         toolchain.validate_llvm_ir(text, target)
     }
+}
+
+/// MSVC 在 O0 裁剪前解析引用。没有可达 HTTP 操作时，仅在链接输入中消去死调用。
+fn native_link_text(module: &LlvmModule) -> Cow<'_, str> {
+    const HTTP: &str = "@xiao_runtime_http_";
+    if !module.text.contains(HTTP)
+        || module
+            .runtime_components
+            .iter()
+            .any(|component| component == "http")
+    {
+        return Cow::Borrowed(&module.text);
+    }
+    let mut text = String::with_capacity(module.text.len());
+    for line in module.text.split_inclusive('\n') {
+        if line.starts_with("declare i32 @xiao_runtime_http_") {
+            continue;
+        }
+        if line.starts_with("  %")
+            && let Some((result, _)) = line.split_once(" = call i32 @xiao_runtime_http_")
+        {
+            // 保留 SSA 定义与 CFG，未进入的基本块仍符合 LLVM 值和跳转规则。
+            text.push_str(result);
+            text.push_str(" = freeze i32 poison\n");
+        } else {
+            text.push_str(line);
+        }
+    }
+    Cow::Owned(text)
 }
 
 /// 在原生链接成功后原子提交可选 LLVM 文本，避免失败构建留下半成品。

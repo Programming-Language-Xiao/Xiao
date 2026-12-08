@@ -550,7 +550,8 @@ impl CounterStrategyKind {
 }
 
 /// Runtime 堆对象载荷的内部协议。
-pub(crate) trait ObjectPayload: Any {
+#[doc(hidden)]
+pub trait ObjectPayload: Any {
     /// 返回载荷类型标签。
     fn type_tag(&self) -> RuntimeTypeTag;
     /// 返回载荷布局摘要。
@@ -561,9 +562,9 @@ pub(crate) trait ObjectPayload: Any {
     }
     /// 在最后一个强引用释放前执行用户可观察的释放钩子。
     fn on_drop(&mut self) -> RuntimeResult<()>;
-    /// 暴露只读 `Any` 视图供同 crate 类型安全下转型。
+    /// 暴露只读 `Any` 视图供载荷类型安全下转型。
     fn as_any(&self) -> &dyn Any;
-    /// 暴露可变 `Any` 视图供同 crate 类型安全下转型。
+    /// 暴露可变 `Any` 视图供载荷类型安全下转型。
     fn as_any_mut(&mut self) -> &mut dyn Any;
 }
 

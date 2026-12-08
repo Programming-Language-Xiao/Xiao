@@ -65,7 +65,7 @@ impl TimeUnit {
 pub struct TimeContext {
     source: ClockSource,
     elapsed: Mutex<Duration>,
-    #[cfg(any(test, feature = "b8-evidence"))]
+    #[cfg(any(test, feature = "tls-test-support"))]
     test_wall_ms: Option<i64>,
 }
 
@@ -115,7 +115,7 @@ impl TimeContext {
         Self {
             source: ClockSource::Host(Instant::now()),
             elapsed: Mutex::new(Duration::ZERO),
-            #[cfg(any(test, feature = "b8-evidence"))]
+            #[cfg(any(test, feature = "tls-test-support"))]
             test_wall_ms: None,
         }
     }
@@ -128,14 +128,15 @@ impl TimeContext {
                 wall_nanoseconds: i128::from(wall_clock_unix_ms) * i128::from(NS_PER_MILLISECOND),
             },
             elapsed: Mutex::new(Duration::from_nanos(monotonic_elapsed_ns)),
-            #[cfg(any(test, feature = "b8-evidence"))]
+            #[cfg(any(test, feature = "tls-test-support"))]
             test_wall_ms: None,
         }
     }
 
     /// 回环传输测试固定证书校验时间，仍让 IO 期限按真实单调时钟推进。
-    #[cfg(any(test, feature = "b8-evidence"))]
-    pub(crate) fn host_with_test_wall(test_wall_ms: i64) -> Self {
+    #[cfg(any(test, feature = "tls-test-support"))]
+    #[doc(hidden)]
+    pub fn host_with_test_wall(test_wall_ms: i64) -> Self {
         Self {
             test_wall_ms: Some(test_wall_ms),
             ..Self::host()
@@ -144,7 +145,7 @@ impl TimeContext {
 
     /// 读取 UTC，纪元前的读数按单位向下取整。
     pub fn utc_now(&self, unit: TimeUnit) -> RuntimeResult<i64> {
-        #[cfg(any(test, feature = "b8-evidence"))]
+        #[cfg(any(test, feature = "tls-test-support"))]
         if let Some(millis) = self.test_wall_ms {
             return unit.convert(i128::from(millis) * i128::from(NS_PER_MILLISECOND));
         }

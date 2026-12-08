@@ -582,6 +582,7 @@ function developmentCandidates(root: string, platform: NodeJS.Platform): string[
   ];
   const runtime = platform === "win32" ? "xiao_runtime.lib" : "libxiao_runtime.a";
   return [
+    join(root, "core", "rust", "target", "runtime-native", runtime),
     ...llvm.flatMap((dir) => [
       join(dir, `clang${suffix}`),
       join(dir, `llvm-as${suffix}`),

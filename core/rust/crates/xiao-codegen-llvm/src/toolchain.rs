@@ -61,6 +61,8 @@ pub struct Toolchain {
     pub llc: Option<PathBuf>,
     /// 可选的 Xiao Runtime 静态库路径；动态模块必须由调用方显式注入。
     pub runtime_library: Option<PathBuf>,
+    /// 为 HTTP 单独指定归档。默认使用核心库旁的 http 子目录。
+    runtime_http_library: Option<PathBuf>,
     /// 链接 Xiao Runtime staticlib 时由 Rust 工具链报告的原生库参数。
     ///
     /// 这里保存已经适合传给 clang 的参数（例如 `-lkernel32`），不在后端按平台
@@ -79,6 +81,7 @@ impl Toolchain {
             llvm_as: None,
             llc: None,
             runtime_library: None,
+            runtime_http_library: None,
             native_static_libraries: Vec::new(),
             versions: ToolchainVersions::default(),
         }
@@ -103,6 +106,23 @@ impl Toolchain {
     pub fn with_runtime_library(mut self, path: impl Into<PathBuf>) -> Self {
         self.runtime_library = Some(path.into());
         self
+    }
+
+    /// 为带 HTTP 组件的构建指定与核心库配套的归档。
+    #[must_use]
+    pub fn with_runtime_http_library(mut self, path: impl Into<PathBuf>) -> Self {
+        self.runtime_http_library = Some(path.into());
+        self
+    }
+
+    /// 从核心归档的位置推导配套的 HTTP 归档位置。
+    fn http_library_path(&self, core: &Path, format: ObjectFormat) -> PathBuf {
+        self.runtime_http_library.clone().unwrap_or_else(|| {
+            core.with_file_name("http").join(match format {
+                ObjectFormat::Coff => "xiao_runtime_http.lib",
+                ObjectFormat::Elf | ObjectFormat::MachO => "libxiao_runtime_http.a",
+            })
+        })
     }
 
     /// 设置链接 Runtime staticlib 所需的原生库参数。
@@ -186,8 +206,35 @@ impl Toolchain {
         optimization_level: u8,
         optimization_fingerprint: &str,
     ) -> ToolchainFingerprint {
+        self.fingerprint_with_components(
+            target,
+            codegen_version,
+            optimization_level,
+            optimization_fingerprint,
+            &[],
+        )
+    }
+
+    /// 将参与链接的组件归档一并纳入产物指纹。
+    pub(crate) fn fingerprint_with_components(
+        &self,
+        target: &TargetDescription,
+        codegen_version: u32,
+        optimization_level: u8,
+        optimization_fingerprint: &str,
+        components: &[String],
+    ) -> ToolchainFingerprint {
+        let http = self
+            .runtime_library
+            .as_deref()
+            .filter(|_| components.iter().any(|component| component == "http"))
+            .map(|core| {
+                let path = self.http_library_path(core, target.object_format);
+                format!(";runtime-http={}", runtime_fingerprint(&path))
+            })
+            .unwrap_or_default();
         let canonical = format!(
-            "codegen={codegen_version};abi={ABI_ENCODED_VERSION};optimization={optimization_level};plan={optimization_fingerprint};runtime={};native={};{};clang={};llvm-as={};llc={};rustc={}",
+            "codegen={codegen_version};abi={ABI_ENCODED_VERSION};optimization={optimization_level};plan={optimization_fingerprint};runtime={}{http};native={};{};clang={};llvm-as={};llc={};rustc={}",
             self.runtime_library
                 .as_deref()
                 .map(runtime_fingerprint)
@@ -299,7 +346,15 @@ impl Toolchain {
         output: impl AsRef<Path>,
         runtime_library: Option<&Path>,
     ) -> Result<PathBuf> {
-        self.compile_with_runtime_components(text, target, output, runtime_library, &[])
+        let components = if text.contains("@xiao_runtime_http_") {
+            crate::artifact::reachable_runtime_components(text)
+                .into_iter()
+                .filter(|component| component == "http")
+                .collect::<Vec<_>>()
+        } else {
+            Vec::new()
+        };
+        self.compile_with_runtime_components(text, target, output, runtime_library, &components)
     }
 
     /// 验证 LLVM IR、链接 Runtime，并为 COFF 产物导出已声明组件的代表符号。
@@ -420,6 +475,7 @@ impl Toolchain {
     /// 受控 Windows 构建从生成当前映像的链接命令取得完整符号清单。
     pub(crate) fn compile_with_coff_link_evidence(
         &self,
+        text: &str,
         module: &crate::LlvmModule,
         options: &crate::CodegenOptions,
         output: &Path,
@@ -432,7 +488,7 @@ impl Toolchain {
         map_path.set_file_name(format!("{}.map", file_name.to_string_lossy()));
         let temporary = TempFile::new("xiao-coff-link", "map")?;
         let executable = self.compile_inner(
-            &module.text,
+            text,
             &options.target,
             output,
             self.runtime_library.as_deref(),
@@ -464,6 +520,28 @@ impl Toolchain {
         coff_map: Option<&Path>,
     ) -> Result<PathBuf> {
         let output = output.as_ref().to_path_buf();
+        let http_library = if runtime_components
+            .iter()
+            .any(|component| component == "http")
+        {
+            let core = runtime_library.ok_or_else(|| CodegenError::ToolchainUnavailable {
+                tool: "xiao-runtime".to_owned(),
+                message: "HTTP 组件需要配套的核心 Runtime 静态库".to_owned(),
+            })?;
+            let library = self.http_library_path(core, target.object_format);
+            if !library.is_file() {
+                return Err(CodegenError::ToolchainUnavailable {
+                    tool: "xiao-runtime-http".to_owned(),
+                    message: format!(
+                        "缺少 HTTP Runtime 静态库 {}，请构建配套的 Runtime 归档",
+                        library.display()
+                    ),
+                });
+            }
+            Some(library)
+        } else {
+            None
+        };
         if optimization_level > 3 {
             return Err(CodegenError::ToolchainUnavailable {
                 tool: "clang".to_owned(),
@@ -598,17 +676,21 @@ impl Toolchain {
                     message: "链接 Xiao Runtime staticlib 前必须查询 native-static-libs".to_owned(),
                 });
             }
+            // HTTP 归档的核心引用由后面的核心归档解析，兼容 Unix 单遍扫描。
+            if let Some(library) = &http_library {
+                args.push(path_text(library));
+            }
             args.push(path_text(runtime_library));
             args.extend(self.native_static_libraries.iter().cloned());
             if target.object_format == ObjectFormat::Coff {
-                // Rust 静态库按 CGU 合并对象，非 HTTP/密码程序也可能拉入
-                // getrandom 与 c-ares 对象，统一追加系统库并保持静态 UCRT。
-                args.push(
-                    "-Wl,bcrypt.lib,advapi32.lib,iphlpapi.lib,/NODEFAULTLIB:msvcrt,/NODEFAULTLIB:libucrt,ucrt.lib"
-                        .to_owned(),
-                );
-            } else if target.object_format == ObjectFormat::MachO {
-                // c-ares 对象可能被任意程序拉入，统一提供系统解析库。
+                args.push("-Wl,bcrypt.lib,advapi32.lib".to_owned());
+                if http_library.is_some() {
+                    args.push(
+                        "-Wl,iphlpapi.lib,/NODEFAULTLIB:msvcrt,/NODEFAULTLIB:libucrt,ucrt.lib"
+                            .to_owned(),
+                    );
+                }
+            } else if target.object_format == ObjectFormat::MachO && http_library.is_some() {
                 args.push("-lresolv".to_owned());
             }
         }

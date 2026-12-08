@@ -69,7 +69,7 @@ impl<C: Carrier, S: VmEventSink> Vm<'_, C, S> {
         operation: xiao_intrinsics::HttpOperation,
         values: &[&RuntimeValue],
     ) -> Result<Option<RuntimeValue>, Fault> {
-        use xiao_runtime::http_intrinsics::{Failure, HttpContext};
+        use xiao_runtime_http::{Failure, HttpContext};
         let context = self
             .http_context
             .get_or_insert_with(|| HttpContext::new(self.clock.clone()))

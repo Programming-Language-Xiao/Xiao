@@ -22,6 +22,9 @@ on:
       - "tools/gates/b5-*.py"
       - "tools/gates/b6-*.py"
       - "tools/gates/b7-*.py"
+      - "tools/gates/b8-*.py"
+      - "docs/DevDocs/assets/20o-b8/entry-*-b8-0/**"
+      - "docs/DevDocs/assets/20o-b8/entry-*-b8-3b/probe.c"
       - "docs/DevDocs/20o-b7-0-freeze.md"
       - "docs/DevDocs/assets/20o-b7/entry-*-b7-0/**"
       - "docs/DevDocs/assets/20o-b7/entry-*-b7-7c-evidence/**"
@@ -343,6 +346,7 @@ jobs:
             --skip text_path_interfaces_match_native_golden_outputs `
             --skip b1_capabilities_match_native_golden_outputs `
             --skip tutorial_matches_native_golden `
+            --skip b8_3b_native_tutorials `
             --skip log_native_enforces_each_bit_and_releases_inputs `
             --skip native_concurrency_vm_native_differential_matches_from_same_ir
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
@@ -434,6 +438,7 @@ jobs:
             --skip text_path_interfaces_match_native_golden_outputs \
             --skip b1_capabilities_match_native_golden_outputs \
             --skip tutorial_matches_native_golden \
+            --skip b8_3b_native_tutorials \
             --skip log_native_enforces_each_bit_and_releases_inputs \
             --skip native_concurrency_vm_native_differential_matches_from_same_ir
           cargo test --manifest-path core/rust/Cargo.toml -p xiao-driver --test 22c_vm_concurrency
@@ -519,6 +524,7 @@ jobs:
             --skip text_path_interfaces_match_native_golden_outputs \
             --skip b1_capabilities_match_native_golden_outputs \
             --skip tutorial_matches_native_golden \
+            --skip b8_3b_native_tutorials \
             --skip log_native_enforces_each_bit_and_releases_inputs \
             --skip native_concurrency_vm_native_differential_matches_from_same_ir
           cargo test --manifest-path core/rust/Cargo.toml -p xiao-driver --test 22c_vm_concurrency
@@ -1008,6 +1014,48 @@ jobs:
           printf '%s\n' "$code" > "$bundle/tutorials.exit"
           cat "$bundle/tutorials.stdout.log" "$bundle/tutorials.stderr.log"
           exit "$code"
+
+      - name: Run B8 native tutorials and C ABI probe
+        if: ${{ !cancelled() }}
+        env:
+          XIAO_B8_TARGET: ${{ matrix.target }}
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $false
+          $bundle = Join-Path $env:RUNNER_TEMP "b8-native-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+          New-Item -ItemType Directory -Path $bundle | Out-Null
+          $llvm = Split-Path -Parent $env:XIAO_CLANG
+          $suffix = if ($IsWindows) { '.exe' } else { '' }
+          $env:XIAO_LLVM_AR = Join-Path $llvm "llvm-ar$suffix"
+          $env:XIAO_LLVM_NM = Join-Path $llvm "llvm-nm$suffix"
+          $core = if ($IsWindows) { 'xiao_runtime.lib' } else { 'libxiao_runtime.a' }
+          $http = if ($IsWindows) { 'xiao_runtime_http.lib' } else { 'libxiao_runtime_http.a' }
+          python -B -X utf8 tools/gates/b8-runtime-archives.py --target $env:XIAO_B8_TARGET --output-dir "$bundle/product"
+          if ($LASTEXITCODE -ne 0) {
+            $code = $LASTEXITCODE
+            Get-Content "$bundle/product/cargo.stderr.log" -ErrorAction SilentlyContinue
+            exit $code
+          }
+          python -B -X utf8 tools/gates/b8-runtime-archives.py --target $env:XIAO_B8_TARGET --target-dir "$env:RUNNER_TEMP/b8-fixture-target" --output-dir "$bundle/fixture" --fixture
+          if ($LASTEXITCODE -ne 0) {
+            $code = $LASTEXITCODE
+            Get-Content "$bundle/fixture/cargo.stderr.log" -ErrorAction SilentlyContinue
+            exit $code
+          }
+          $env:XIAO_RUNTIME_LIBRARY = Join-Path $bundle "product/$core"
+          $env:XIAO_B8_FIXTURE_LIBRARY = Join-Path $bundle "fixture/http/$http"
+          python -B -X utf8 tools/gates/b8-native.py --target $env:XIAO_B8_TARGET --output-dir "$bundle/validation" --runtime-build-log "$bundle/product/cargo.stdout.log" --fixture-build-log "$bundle/fixture/cargo.stdout.log"
+          exit $LASTEXITCODE
+
+      - name: Upload B8 native evidence
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: b8-native-${{ matrix.name }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/b8-native-${{ github.run_id }}-${{ github.run_attempt }}/**/*
+            !${{ runner.temp }}/b8-native-${{ github.run_id }}-${{ github.run_attempt }}/**/*.lib
+            !${{ runner.temp }}/b8-native-${{ github.run_id }}-${{ github.run_attempt }}/**/*.a
+          if-no-files-found: error
 
       - name: Measure B6D regex host primitive pauses
         if: ${{ !cancelled() }}
