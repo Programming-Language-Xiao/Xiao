@@ -11,9 +11,9 @@ import subprocess
 import time
 
 common = import_module("b4-tutorials")
+archives = import_module("b8-runtime-archives")
 ROOT = common.REPO
 PROBE = ROOT / "docs/DevDocs/assets/20o-b8/entry-20261208-b8-3b/probe.c"
-ABI = ROOT / "core/rust/crates/xiao-intrinsics/intrinsics.json"
 WAIT = 10
 CHILD_ENV = {key: os.environ[key] for key in ("SystemRoot",) if key in os.environ}
 GET = b"GET /hello HTTP/1.1\r\nHost: 127.0.0.1\r\nContent-Type: text/plain\r\n\r\n"
@@ -21,22 +21,19 @@ RESPONSE = (b"HTTP/1.1 200 OK\r\nContent-Length: 2\r\nConnection: close\r\n"
             b"Content-Type: text/plain\r\n\r\nok")
 
 
-def runtime_identity(env, path_key, build_log, features):
-    """接受与发布构建消息匹配的原生静态库。"""
-    runtime = Path(env[path_key]).resolve()
-    events = [json.loads(line) for line in build_log.read_bytes().splitlines()]
-    if not any(event["reason"] == "build-finished" and event["success"] for event in events):
-        raise ValueError(f"{path_key} 构建未成功")
-    if not any(event["reason"] == "compiler-artifact"
-               and event["target"]["name"] == "xiao_runtime"
-               and event["features"] == features
-               and event["profile"]["opt_level"] == "3"
-               and not event["profile"]["debug_assertions"]
-               and not event["profile"]["test"]
-               and runtime in (Path(path).resolve() for path in event["filenames"])
-               for event in events):
-        raise ValueError(f"{path_key} 与发布构建输出不匹配")
-    return {"archive": common.identity(runtime), "build": common.identity(build_log)}
+def runtime_identity(core, http, build_log, target, fixture, nm):
+    """绑定同一次发布构建的归档，并核对 ABI 所有权。"""
+    receipt = json.loads((core.parent / "archives.json").read_text(encoding="utf-8"))
+    expected = {
+        "target": target, "features": ["b8-evidence"] if fixture else [],
+        "core_features": ["tls-test-support"] if fixture else [],
+        "core": common.identity(core), "http": common.identity(http),
+        "cargo": common.identity(build_log.resolve(strict=True)),
+        **archives.verify_abi(nm, core, http),
+    }
+    if any(receipt[key] != value for key, value in expected.items()):
+        raise ValueError(f"{http} 与归档构建记录不匹配")
+    return expected
 
 
 def process(directory, name, argv, env, *, exact=None):
@@ -97,14 +94,14 @@ def validate_probe(directory, name, child, stdout, exit_code=0):
     assert child.returncode == exit_code and out.replace(b"\r\n", b"\n") == stdout and not err, name
 
 
-def run_probe(directory, env, target):
+def run_probe(directory, env, target, http):
     """链接产品静态库，用两个回环方向和独立启动授权验证 C 入口。"""
     binary = directory / ("probe.exe" if os.name == "nt" else "probe")
     runtime = env["XIAO_RUNTIME_LIBRARY"]
     clang = env["XIAO_CLANG"]
     libs = native_libraries(directory, env, target)
     link = [clang, "-target", target, "-std=c11", "-Wall", "-Wextra", "-Werror",
-            PROBE, runtime, *libs, "-o", binary]
+            PROBE, http, runtime, *libs, "-o", binary]
     process(directory, "c-link", link, env)
     common.write_json(directory / "probe-artifact.json", common.identity(binary))
     child_args = dict(env=CHILD_ENV, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
@@ -145,15 +142,6 @@ def run_probe(directory, env, target):
                           **dict(child_args, env=cancel_env)) as child:
         validate_probe(directory, "cancel", child, b"HTTP C ABI status=8 exit=2\n", 2)
 
-    declarations = json.loads(ABI.read_text(encoding="utf-8"))["intrinsics"]
-    expected = {row["abi_symbol"] for row in declarations if row["kind"] == "http"}
-    listing = process(directory, "abi-symbols", [env["XIAO_LLVM_NM"], "--defined-only",
-                      "--extern-only", "--format=posix", runtime], env)
-    observed = set(re.findall(rb"(?m)^_?(xiao_runtime_http_\w+)\s+[Tt]\s", listing))
-    assert {symbol.decode("ascii") for symbol in observed} == expected and len(expected) == 19
-    common.write_json(directory / "http-symbols.json", sorted(expected))
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--target", required=True, choices=common.TARGETS)
@@ -173,22 +161,30 @@ def main():
         raise ValueError("rustc 宿主与验收目标不符")
     for key in (*common.TOOLS, "XIAO_B8_FIXTURE_LIBRARY", "XIAO_LLVM_NM"):
         env[key] = str(Path(env[key]).resolve(strict=True))
+    core_name, http_name = archives.archive_names(args.target)
+    core = Path(env["XIAO_RUNTIME_LIBRARY"])
+    http = core.parent / "http" / http_name
+    fixture_http = Path(env["XIAO_B8_FIXTURE_LIBRARY"])
+    fixture_core = fixture_http.parent.parent / core_name
+    if core.parent == fixture_core.parent:
+        raise ValueError("产品和夹具归档须来自独立的发布构建")
+    nm = env["XIAO_LLVM_NM"]
     common.write_json(directory / "identity.json", {
         "target": args.target, "rustc": rustc,
-        "product": runtime_identity(env, "XIAO_RUNTIME_LIBRARY", args.runtime_build_log, []),
-        "fixture": runtime_identity(env, "XIAO_B8_FIXTURE_LIBRARY", args.fixture_build_log, ["b8-evidence"]),
+        "product": runtime_identity(core, http, args.runtime_build_log, args.target, False, nm),
+        "fixture": runtime_identity(fixture_core, fixture_http, args.fixture_build_log, args.target, True, nm),
         "tools": {key: common.identity(Path(env[key]))
                   for key in ("XIAO_CLANG", "XIAO_LLVM_AS", "XIAO_LLC", "XIAO_LLVM_NM")},
     })
     for crate, name, target, ignored in (
-        ("xiao-runtime", "abi::abi_http::tests::b8_3b_http_abi", None, False),
+        ("xiao-runtime-http", "abi_http::tests::b8_3b_http_abi", None, False),
         ("xiao-codegen-llvm", "native_metadata::tests::b8_3b_native_metadata_network", None, False),
         ("xiao-driver", "carrier::b8_3b_carriers", "20o_b8_vm", False),
         ("xiao-driver", "b8_3a_http_vm", "20o_b8_vm", False),
         ("xiao-driver", "carrier::b8_3b_native_tutorials", "20o_b8_vm", True),
     ):
         exact(directory, env, crate, target, name, ignored)
-    run_probe(directory, env, args.target)
+    run_probe(directory, env, args.target, http)
     return 0
 
 
