@@ -637,7 +637,7 @@ fn native_env_run_control_preserves_set_and_unset_budgets() {
             .arg(tools.runtime_library.as_ref().unwrap())
             .args(&tools.native_static_libraries);
         if target.object_format == xiao_codegen_llvm::ObjectFormat::Coff {
-            build.args(["-Wl,bcrypt.lib,advapi32.lib"]);
+            build.args(["-Wl,bcrypt.lib,advapi32.lib,iphlpapi.lib,/NODEFAULTLIB:msvcrt,/NODEFAULTLIB:libucrt,ucrt.lib"]);
         }
         build.arg("-o").arg(&executable);
         let output = build.output().unwrap();
