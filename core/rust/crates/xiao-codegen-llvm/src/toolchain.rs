@@ -600,21 +600,15 @@ impl Toolchain {
             }
             args.push(path_text(runtime_library));
             args.extend(self.native_static_libraries.iter().cloned());
-            let http = runtime_components
-                .iter()
-                .any(|component| component == "http");
             if target.object_format == ObjectFormat::Coff {
-                // Rust 静态库按 CGU 合并对象，非密码程序的基础符号也可能拉入
-                // getrandom 0.2 的 BCrypt/RtlGenRandom 引用，统一追加系统库。
-                args.push("-Wl,bcrypt.lib,advapi32.lib".to_owned());
-                if http {
-                    // c-ares 对象从系统 UCRT 导入，链接器继续使用静态 VC Runtime。
-                    args.push(
-                        "-Wl,iphlpapi.lib,/NODEFAULTLIB:msvcrt,/NODEFAULTLIB:libucrt,ucrt.lib"
-                            .to_owned(),
-                    );
-                }
-            } else if http && target.object_format == ObjectFormat::MachO {
+                // Rust 静态库按 CGU 合并对象，非 HTTP/密码程序也可能拉入
+                // getrandom 与 c-ares 对象，统一追加系统库并保持静态 UCRT。
+                args.push(
+                    "-Wl,bcrypt.lib,advapi32.lib,iphlpapi.lib,/NODEFAULTLIB:msvcrt,/NODEFAULTLIB:libucrt,ucrt.lib"
+                        .to_owned(),
+                );
+            } else if target.object_format == ObjectFormat::MachO {
+                // c-ares 对象可能被任意程序拉入，统一提供系统解析库。
                 args.push("-lresolv".to_owned());
             }
         }
