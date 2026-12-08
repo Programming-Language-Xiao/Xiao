@@ -115,6 +115,17 @@ pub const CODEGEN_VERSION: u32 = 33;
 /// 便携载体共用的密码依赖身份，锁文件的包摘要覆盖随构建固定的根数据。
 #[must_use]
 pub fn crypto_dependency_fingerprint() -> String {
+    runtime_dependency_fingerprint("crypto")
+}
+
+/// 绑定 HTTP 载体的冻结声明和 Runtime 静态依赖。
+#[must_use]
+pub fn http_dependency_fingerprint() -> String {
+    runtime_dependency_fingerprint("http")
+}
+
+/// 为两个组件使用相同的锁定依赖输入，保留各自的载体标识。
+fn runtime_dependency_fingerprint(component: &str) -> String {
     use sha2::{Digest, Sha256};
     let mut hash = Sha256::new();
     for input in [
@@ -126,18 +137,41 @@ pub fn crypto_dependency_fingerprint() -> String {
         hash.update((normalized.len() as u64).to_le_bytes());
         hash.update(normalized.as_bytes());
     }
-    format!("crypto-dependencies:sha256={:x}", hash.finalize())
+    format!("{component}-dependencies:sha256={:x}", hash.finalize())
 }
 
 /// 兼容无此指纹的历史载体，对携带指纹的对象核对密码依赖身份。
 #[must_use]
 pub fn crypto_dependencies_match(dependencies: &[String]) -> bool {
+    dependency_fingerprint_matches(
+        dependencies,
+        "crypto-dependencies:",
+        crypto_dependency_fingerprint,
+    )
+}
+
+/// 对带有 HTTP 依赖指纹的载体核对当前静态依赖身份。
+#[must_use]
+pub fn http_dependencies_match(dependencies: &[String]) -> bool {
+    dependency_fingerprint_matches(
+        dependencies,
+        "http-dependencies:",
+        http_dependency_fingerprint,
+    )
+}
+
+/// 无该组件身份的历史载体继续按原规则读取。
+fn dependency_fingerprint_matches(
+    dependencies: &[String],
+    prefix: &str,
+    fingerprint: fn() -> String,
+) -> bool {
     let mut digests = dependencies
         .iter()
-        .filter(|entry| entry.starts_with("crypto-dependencies:"));
+        .filter(|entry| entry.starts_with(prefix));
     digests
         .next()
-        .is_none_or(|digest| digest == &crypto_dependency_fingerprint() && digests.next().is_none())
+        .is_none_or(|digest| digest == &fingerprint() && digests.next().is_none())
 }
 
 /// 两种降低器用同一个启动适配器安装原生运行上下文。
@@ -156,9 +190,15 @@ fn requires_b3_native_evidence(module: &LlvmModule) -> bool {
     module.runtime_components.iter().any(|component| {
         matches!(
             component.as_str(),
-            "time" | "args" | "fs" | "env" | "log" | "crypto"
+            "time" | "args" | "fs" | "env" | "log" | "crypto" | "http"
         )
     })
+}
+
+/// 检查入口及其导入模块是否引用官方 HTTP 模块。
+#[must_use]
+pub fn program_imports_http(program: &xiao_ir::IrProgram) -> bool {
+    dynamic::reachable_modules(program).contains("stdlib.http")
 }
 
 /// 将同一份类型化 IR 降低为静态标量或 Runtime ABI LLVM 模块。
@@ -227,25 +267,45 @@ pub fn lower_program(program: &xiao_ir::IrProgram, options: &CodegenOptions) -> 
                     message: error.message,
                 }
             })?;
-        if module
+        let http = module
             .runtime_components
             .iter()
-            .any(|component| component == "crypto")
+            .any(|component| component == "http");
+        if http
+            || module
+                .runtime_components
+                .iter()
+                .any(|component| component == "crypto")
         {
             if !matches!(
                 options.target.triple.as_str(),
                 "x86_64-pc-windows-msvc" | "x86_64-unknown-linux-gnu" | "aarch64-apple-darwin"
             ) {
                 return Err(CodegenError::NativeMetadata {
-                    code: "CRYPTO_UNSUPPORTED_PLATFORM".to_owned(),
-                    message: "当前目标不支持密码标准库".to_owned(),
+                    code: if http {
+                        "HTTP_UNSUPPORTED_PLATFORM"
+                    } else {
+                        "CRYPTO_UNSUPPORTED_PLATFORM"
+                    }
+                    .to_owned(),
+                    message: if http {
+                        "当前目标不支持 HTTP 标准库"
+                    } else {
+                        "当前目标不支持密码标准库"
+                    }
+                    .to_owned(),
                 });
             }
-            metadata.required_capabilities = artifact::required_crypto_capabilities(&module.text);
+            metadata.required_capabilities = artifact::required_native_capabilities(&module.text);
             use sha2::{Digest, Sha256};
             let mut hash = Sha256::new();
             hash.update(module.codegen_fingerprint.as_bytes());
-            hash.update(crypto_dependency_fingerprint().as_bytes());
+            let dependencies = if http {
+                http_dependency_fingerprint()
+            } else {
+                crypto_dependency_fingerprint()
+            };
+            hash.update(dependencies.as_bytes());
             hash.update(module.text.as_bytes());
             for component in &module.runtime_components {
                 hash.update(component.as_bytes());

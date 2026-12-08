@@ -215,6 +215,14 @@ impl NativeBuild {
                             required,
                         )?;
                         metadata.validate_capabilities(request.options.capabilities)?;
+                        if metadata.required_capabilities
+                            != crate::artifact::required_native_capabilities(&module.text)
+                        {
+                            return Err(crate::NativeMetadataError {
+                                code: "X17-XAR-007",
+                                message: "原生元数据能力要求与可达 Runtime 入口不一致".to_owned(),
+                            });
+                        }
                     } else if required != 0
                         || !request.program.concurrency_calls.is_empty()
                         || requires_b3_evidence

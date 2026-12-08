@@ -22,6 +22,19 @@ pub(crate) struct ArchiveClosure {
     pub(crate) intrinsics: BTreeSet<IntrinsicId>,
 }
 
+impl ArchiveClosure {
+    /// 只在使用 HTTP 的载体登记可达调用的完整能力并集。
+    pub(crate) fn http_requirements(&self) -> Option<u64> {
+        self.stdlib_modules.contains("stdlib.http").then(|| {
+            self.intrinsics
+                .iter()
+                .filter_map(|id| xiao_intrinsics::active_by_id(*id))
+                .filter_map(|declaration| declaration.capability.bit())
+                .fold(0, |mask, bits| mask | bits)
+        })
+    }
+}
+
 /// 寄存器中与调用图有关的值；标量不需要加入此集合。
 #[derive(Clone, Debug, Eq, Ord, PartialEq, PartialOrd)]
 enum Target {

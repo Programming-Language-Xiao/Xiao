@@ -46,19 +46,26 @@ impl<'a> DynamicGenerator<'a> {
     }
 
     /// 从冻结形参表绑定借读槽，原生入口使用当前授权掩码。
-    pub(super) fn emit_crypto(
+    pub(super) fn emit_capability_intrinsic(
         &mut self,
-        operation: xiao_intrinsics::CryptoOperation,
+        symbol: &str,
+        parameters: &[(&str, xiao_intrinsics::ValueType)],
         arguments: &[IrCallArgument],
         span: IrSpan,
     ) -> Result<String> {
-        let order = crate::cmath::intrinsic_argument_order(operation.parameters(), arguments)
-            .ok_or_else(|| CodegenError::InvalidIr {
-                message: format!("{} 参数形态无效", operation.symbol()),
+        let order =
+            crate::cmath::intrinsic_argument_order(parameters, arguments).ok_or_else(|| {
+                CodegenError::InvalidIr {
+                    message: format!("{symbol} 参数形态无效"),
+                }
             })?;
         self.emit_borrowed_intrinsic(
-            operation.symbol(),
-            "crypto",
+            symbol,
+            if symbol.starts_with("xiao_runtime_http_") {
+                "http"
+            } else {
+                "crypto"
+            },
             arguments,
             order,
             span,
@@ -203,7 +210,7 @@ impl<'a> DynamicGenerator<'a> {
         let fatal = self.next_label(&format!("{label}.abi.failure"));
         let extra_errors = match label {
             "data" => format!(" i32 5, label %{error} i32 8, label %{error}"),
-            "env" | "log" | "crypto" => format!(" i32 8, label %{error}"),
+            "env" | "log" | "crypto" | "http" => format!(" i32 8, label %{error}"),
             _ => String::new(),
         };
         self.emit(format!(

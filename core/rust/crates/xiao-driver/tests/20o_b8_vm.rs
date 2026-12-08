@@ -27,6 +27,9 @@ use xiao_runtime::b8_evidence::{serve_tls, with_loopback};
 use xiao_runtime::http_intrinsics::{Failure, HttpContext};
 use xiao_runtime::{RuntimeValue, VmTransferValue};
 
+#[path = "support/b8_carrier.rs"]
+mod carrier;
+
 const EXACT: &str = "b8_3a_http_vm";
 const SUBPROCESS: &str = "XIAO_B8_3A_VM_TEST";
 const WAIT: Duration = Duration::from_secs(8);

@@ -43,6 +43,53 @@ fn native_metadata_codec_is_bounded_and_exact() {
 }
 
 #[test]
+/// 网络位复用原有头部并要求 ABI 1.25 和生成器 33。
+fn b8_3b_native_metadata_network() {
+    let target = TargetDescription::host();
+    let support = NativeRuntimeSupport::default();
+    let mut metadata = current();
+    metadata.required_capabilities = CRYPTO_CAPABILITIES;
+    let previous = metadata.encode().unwrap();
+    metadata.required_capabilities |= CAPABILITY_NETWORK;
+    let current = metadata.encode().unwrap();
+    let changed = previous
+        .iter()
+        .zip(&current)
+        .enumerate()
+        .filter_map(|(i, (left, right))| (left != right).then_some(i))
+        .collect::<Vec<_>>();
+    assert_eq!(changed, [10]);
+    assert_eq!(
+        NativeMetadata::decode(&previous)
+            .unwrap()
+            .required_capabilities,
+        0x102
+    );
+    assert_eq!(
+        NativeMetadata::decode(&current)
+            .unwrap()
+            .required_capabilities,
+        0x10a
+    );
+    for (grant, missing) in [(0, "network"), (8, "clock"), (10, "crypto")] {
+        let error = metadata.validate_capabilities(grant).unwrap_err();
+        assert_eq!(error.code, "X06-RUNTIME-026");
+        assert!(error.message.ends_with(missing));
+    }
+    metadata.validate_capabilities(0x10a).unwrap();
+    let mut old_generator = metadata.clone();
+    old_generator.generator_version = 32;
+    let mut old_abi = metadata;
+    old_abi.runtime_abi_min = CRYPTO_ABI;
+    for wrong in [old_generator, old_abi] {
+        assert_eq!(
+            wrong.validate(&target, &support, 0).unwrap_err().code,
+            "X17-XAR-007"
+        );
+    }
+}
+
+#[test]
 /// 旧 Runtime、未知位、缺要求、目标、生成器和标准库漂移分别经过正式校验入口。
 fn native_metadata_requirements_reject_incompatible_inputs() {
     let target = TargetDescription::host();

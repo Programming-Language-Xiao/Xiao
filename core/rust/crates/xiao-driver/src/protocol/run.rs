@@ -324,6 +324,25 @@ pub(super) fn run_xiaoc_request_response(
             "`.xiaoc` 的密码依赖指纹与工具链不一致".to_owned(),
         );
     }
+    if !xiao_codegen_llvm::http_dependencies_match(&file.metadata.dependencies) {
+        return xiaoc_error_response(
+            request_id,
+            path,
+            "HTTP 载体的依赖指纹与工具链不一致".to_owned(),
+        );
+    }
+    if let Err(error) = file.metadata.validate_capabilities(options.capabilities) {
+        return match error {
+            xiao_bytecode::XiaocError::CapabilityUnavailable(_) => archive_error_response(
+                request_id,
+                xiao_diagnostics::CAPABILITY_UNAVAILABLE_CODE,
+                "x17.xar.archive_capability_unavailable",
+                error.to_string(),
+                path,
+            ),
+            _ => xiaoc_error_response(request_id, path, error.to_string()),
+        };
+    }
     if cancellation.is_cancelled() {
         return cancelled_error_response(request_id);
     }

@@ -55,7 +55,7 @@ fn enter_cancellation_context(token: RuntimeCancellation) -> CancellationContext
 }
 
 /// 克隆当前线程继承的取消令牌。
-fn current_cancellation_context() -> Option<RuntimeCancellation> {
+pub(crate) fn current_cancellation_context() -> Option<RuntimeCancellation> {
     CURRENT_CANCELLATION.with(|current| current.borrow().clone())
 }
 

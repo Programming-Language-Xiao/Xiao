@@ -41,6 +41,24 @@ thread_local! {
     static LOOPBACK: RefCell<Option<Fixture>> = const { RefCell::new(None) };
 }
 
+/// 仅测试 Runtime 的原生子进程使用固定根和端口确认通道。
+pub(crate) fn with_native_loopback<T>(run: impl FnOnce() -> T) -> T {
+    let tls = std::env::var_os("XIAO_B8_TEST_LOOPBACK_TLS").is_some_and(|value| value == "1");
+    let port_path = std::env::var_os("XIAO_B8_TEST_LISTEN_PORT_FILE");
+    if !tls && port_path.is_none() {
+        return run();
+    }
+    with_loopback(
+        tls,
+        move |port| {
+            if let Some(path) = &port_path {
+                std::fs::write(path, port.to_string()).expect("回环监听端口确认");
+            }
+        },
+        run,
+    )
+}
+
 /// 只在当前测试线程与回调范围内启用固定的回环环境。
 pub fn with_loopback<T>(
     tls: bool,

@@ -34,11 +34,10 @@ pub(super) fn method_type(ty: &IrType) -> Result<u32> {
         IrType::Secret => XiaoValueTag::Secret,
         IrType::AeadKey => XiaoValueTag::AeadKey,
         IrType::TlsSession => XiaoValueTag::TlsSession,
-        IrType::HttpClient | IrType::HttpResponse | IrType::HttpServer | IrType::HttpRequest => {
-            return Err(CodegenError::InvalidIr {
-                message: "当前原生后端缺少 HTTP 句柄标签".to_owned(),
-            });
-        }
+        IrType::HttpClient => XiaoValueTag::HttpClient,
+        IrType::HttpResponse => XiaoValueTag::HttpResponse,
+        IrType::HttpServer => XiaoValueTag::HttpServer,
+        IrType::HttpRequest => XiaoValueTag::HttpRequest,
         IrType::Dynamic | IrType::Variable { .. } => return Ok(TABLE_METHOD_DYNAMIC_TYPE),
         IrType::Scalar { name } => match name.as_str() {
             "bool" => XiaoValueTag::Bool,

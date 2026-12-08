@@ -91,8 +91,7 @@ impl<'a> DynamicGenerator<'a> {
         // 提供同一取消身份，027 仍走不可捕获的错误出口并经过 finally 清理。
         // VM 的 finally 子程序不逐指令投递取消；其中普通 helper 进入独立函数时
         // 仍有安全点。原生保留同一边界，由 Runtime 区分首次和已投递的取消。
-        if self.function_mode
-            && !self.concurrency_plan.is_empty()
+        if (self.http_checkpoints || (self.function_mode && !self.concurrency_plan.is_empty()))
             && self.error_checkpoint_depth == 0
         {
             let operation = self.emit_operation_argument("safe_point");

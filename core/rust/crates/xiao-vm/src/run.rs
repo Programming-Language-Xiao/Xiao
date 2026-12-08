@@ -579,6 +579,8 @@ pub fn run_xiaoc_with_runtime_features(
     runtime_features: u64,
 ) -> Result<RunOutcome, XiaocLoadError> {
     let file = xiao_bytecode::decode_xiaoc(bytes)?;
+    file.metadata
+        .validate_capabilities(DEFAULT_CAPABILITY_MASK)?;
     xiao_bytecode::validate_runtime_requirements(
         &file.header,
         u64::from(xiao_bytecode::TAC_RUNTIME_ABI_VERSION),
@@ -710,6 +712,7 @@ pub fn run_xiaoc_production_with_environment(
         message: error.to_string(),
     })?;
     let file = xiao_bytecode::decode_xiaoc(bytes)?;
+    file.metadata.validate_capabilities(capabilities)?;
     xiao_bytecode::validate_runtime_requirements(
         &file.header,
         u64::from(xiao_bytecode::TAC_RUNTIME_ABI_VERSION),

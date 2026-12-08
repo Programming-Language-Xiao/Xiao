@@ -1346,9 +1346,25 @@ fn validate_archive_xiaoc(
 ) -> Result<(), XarError> {
     let file = xiao_bytecode::decode_xiaoc(bytes)
         .map_err(|error| XarError::InvalidMember(format!("`.xiaoc` 校验失败：{error}")))?;
+    let mask = file
+        .metadata
+        .required_capabilities()
+        .map_err(|error| XarError::InvalidIndex(error.to_string()))?;
+    if mask.is_some_and(|mask| mask != index.required_capabilities) {
+        return Err(ArtifactError::ArchiveVersionIncompatible(
+            "归档索引与载荷能力要求不一致".to_owned(),
+        )
+        .into());
+    }
     if !xiao_codegen_llvm::crypto_dependencies_match(&file.metadata.dependencies) {
         return Err(ArtifactError::ArchiveVersionIncompatible(
             "归档载荷的密码依赖指纹与工具链不一致".to_owned(),
+        )
+        .into());
+    }
+    if !xiao_codegen_llvm::http_dependencies_match(&file.metadata.dependencies) {
+        return Err(ArtifactError::ArchiveVersionIncompatible(
+            "归档载荷的 HTTP 依赖指纹与工具链不一致".to_owned(),
         )
         .into());
     }

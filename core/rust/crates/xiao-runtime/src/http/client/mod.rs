@@ -479,21 +479,24 @@ impl HttpRuntime {
         self.response(response, &mut run, |message, _| Ok((message.status, None)))
     }
 
-    /// VM 的头和正文副本在响应最终检查前完成构造。
+    /// 头和正文副本在响应最终检查前完成构造。
     pub(super) fn response_value<C>(
         &self,
         response: HttpResponse,
         op: HttpOperation,
         mut run: Run<'_, C>,
     ) -> Result<RuntimeValue, C> {
-        self.response(response, &mut run, |message, run| match op {
-            HttpOperation::HttpResponseHeaders => {
-                output::headers(&message.headers, &self.allocated, || checkpoint(run))
+        self.response(response, &mut run, |message, run| {
+            run.prepare()?;
+            match op {
+                HttpOperation::HttpResponseHeaders => {
+                    output::headers(&message.headers, &self.allocated, || checkpoint(run))
+                }
+                HttpOperation::HttpResponseBody => {
+                    output::body(&message.body, &self.allocated, || checkpoint(run))
+                }
+                _ => unreachable!("响应值操作由值槽分派"),
             }
-            HttpOperation::HttpResponseBody => {
-                output::body(&message.body, &self.allocated, || checkpoint(run))
-            }
-            _ => unreachable!("响应值操作由值槽分派"),
         })
     }
 

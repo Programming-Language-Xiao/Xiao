@@ -301,7 +301,7 @@ impl HttpRuntime {
         self.with_request(request, run, |_, _| Ok(((), None)))
     }
 
-    /// VM 的请求字段在同一交换的期限内完成复制和最终检查。
+    /// 请求字段在同一交换的期限内完成复制和最终检查。
     pub(super) fn request_value<C>(
         &self,
         request: HttpRequest,
@@ -310,6 +310,7 @@ impl HttpRuntime {
     ) -> Result<RuntimeValue, C> {
         use xiao_intrinsics::HttpOperation::*;
         self.with_request(request, run, |message, budget| {
+            budget.prepare()?;
             let check = || budget.check();
             match op {
                 HttpRequestMethod => output::text(&message.method, &self.allocated, check),

@@ -1,4 +1,4 @@
-//! HTTP 值槽、请求边界和句柄别名的所有权。
+//! VM 和 C ABI 共用的 HTTP 值槽、请求边界和句柄所有权。
 
 use std::any::Any;
 use std::cell::RefCell;
@@ -28,6 +28,18 @@ pub use crate::operation_control::Failure;
 /// 同代别名共享的 HTTP 句柄。载荷只在所属线程使用。
 #[derive(Clone)]
 pub struct HttpHandle(StrongHandle);
+
+impl HttpHandle {
+    /// 从已经过 C 值槽校验的强引用借出 HTTP 载荷。
+    pub(crate) fn from_strong_handle(handle: StrongHandle) -> Self {
+        Self(handle)
+    }
+
+    /// 将拥有的句柄交付至 C 值槽。
+    pub(crate) fn into_strong_handle(self) -> StrongHandle {
+        self.0
+    }
+}
 
 impl fmt::Debug for HttpHandle {
     /// 仅输出固定类型名称。
@@ -88,7 +100,7 @@ impl ObjectPayload for Slot {
     }
 }
 
-/// 单次 VM 请求的 HTTP 内核实例。值槽只保留指向它的弱引用。
+/// 单次 Runtime 请求的 HTTP 内核实例。值槽只保留指向它的弱引用。
 #[derive(Clone)]
 pub struct HttpContext(Rc<HttpRuntime>);
 
@@ -115,7 +127,30 @@ impl HttpContext {
         capabilities: u64,
         deadline: Option<Instant>,
         wake: Option<&RuntimeCancellation>,
+        checkpoint: impl FnMut() -> std::result::Result<(), C>,
+    ) -> Result<RuntimeValue, C> {
+        self.execute_with_output(
+            operation,
+            args,
+            capabilities,
+            deadline,
+            wake,
+            checkpoint,
+            None,
+        )
+    }
+
+    /// 在内核提交之前替原生调用方预留 ABI 结果盒子。
+    #[allow(clippy::too_many_arguments)]
+    pub(crate) fn execute_with_output<C>(
+        &self,
+        operation: HttpOperation,
+        args: &[&RuntimeValue],
+        capabilities: u64,
+        deadline: Option<Instant>,
+        wake: Option<&RuntimeCancellation>,
         mut checkpoint: impl FnMut() -> std::result::Result<(), C>,
+        reserve_output: Option<&dyn Fn() -> RuntimeResult<()>>,
     ) -> Result<RuntimeValue, C> {
         let parameters = operation.parameters();
         if args.len() != parameters.len() {
@@ -126,22 +161,27 @@ impl HttpContext {
             *slot = bind(value, expected)?;
         }
         let prepared = RefCell::new(None);
+        let handle_tag = match operation {
+            HttpOperation::HttpClientOpen => Some(RuntimeTypeTag::HttpClient),
+            HttpOperation::HttpRequest | HttpOperation::HttpRequestTls => {
+                Some(RuntimeTypeTag::HttpResponse)
+            }
+            HttpOperation::HttpServerListen => Some(RuntimeTypeTag::HttpServer),
+            HttpOperation::HttpServerNext => Some(RuntimeTypeTag::HttpRequest),
+            _ => None,
+        };
         let prepare = || {
-            let tag = match operation {
-                HttpOperation::HttpClientOpen => RuntimeTypeTag::HttpClient,
-                HttpOperation::HttpRequest | HttpOperation::HttpRequestTls => {
-                    RuntimeTypeTag::HttpResponse
-                }
-                HttpOperation::HttpServerListen => RuntimeTypeTag::HttpServer,
-                HttpOperation::HttpServerNext => RuntimeTypeTag::HttpRequest,
-                _ => unreachable!("只有返回句柄的入口预留值槽"),
-            };
-            let slot = Slot {
-                tag,
-                owner: Rc::downgrade(&self.0),
-                token: None,
-            };
-            prepared.replace(Some(HttpHandle(try_allocate_payload(slot)?)));
+            if let Some(tag) = handle_tag {
+                let slot = Slot {
+                    tag,
+                    owner: Rc::downgrade(&self.0),
+                    token: None,
+                };
+                prepared.replace(Some(HttpHandle(try_allocate_payload(slot)?)));
+            }
+            if let Some(reserve) = reserve_output {
+                reserve()?;
+            }
             Ok(())
         };
         // 在可能长时间等待的其它交换中，同样观察已交付请求的期限。
