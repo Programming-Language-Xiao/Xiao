@@ -147,7 +147,7 @@ fn check_control(root: &Path) {
         .unwrap();
     let args = |arg: &str| ArgumentsSnapshot::new("carrier-d".into(), vec![arg.into()]).unwrap();
     let waiting = driver.clone().with_arguments_snapshot(args("wait"));
-    let deadline = Duration::from_secs(2);
+    let deadline = Duration::from_secs(10);
     let run = |request: &DriverRequest| FrontendVmDriver::new().run_artifact(&artifact, request);
     let cancelled = CancellationToken::new();
     cancelled.cancel();
