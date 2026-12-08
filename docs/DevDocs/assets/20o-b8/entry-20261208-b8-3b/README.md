@@ -13,7 +13,7 @@ LLVM 从冻结声明取得符号及形参顺序。实参先按源码顺序求值
 | 30 | 29 | HttpServer |
 | 31 | 30 | HttpRequest |
 
-每个符号使用 `xiao_runtime_http_` 前缀，返回 `int32_t`。参数位为零到六个 `const XiaoValue *`，其后固定为已初始化的独立 `XiaoValue *out` 和 `uint64_t capabilities`。每槽为 16 字节。 [声明](../../../../../core/rust/crates/xiao-runtime-abi/src/native_http.rs) · [实现](../../../../../core/rust/crates/xiao-runtime/src/abi_http.rs)
+每个符号使用 `xiao_runtime_http_` 前缀，返回 `int32_t`。参数位为零到六个 `const XiaoValue *`，其后固定为已初始化的独立 `XiaoValue *out` 和 `uint64_t capabilities`。每槽为 16 字节。 [声明](../../../../../core/rust/crates/xiao-runtime-abi/src/native_http.rs) · [实现](../../../../../core/rust/crates/xiao-runtime-http/src/abi_http.rs)
 
 | 上游编号 | 符号后缀 | 输入 → 输出 | 宿主位 |
 | ---: | --- | --- | ---: |
@@ -37,7 +37,7 @@ LLVM 从冻结声明取得符号及形参顺序。实参先按源码顺序求值
 | 177 | `server_discard` | 请求 → none | 0x008 |
 | 178 | `server_close` | 监听器 → none | 0x008 |
 
-校验顺序覆盖外层槽、拥有线程和请求，然后按 network、clock、crypto 核对能力。启动授权与 C 实参掩码取交集。输出盒在内核发布前可恢复地分配，失败保留原值。close 与 discard 按代次清理，重复清理幂等。发布 C 探针在回环验证明文双向交换，另测授权交集及取消时 ABI 状态 8、进程退出 2。错误槽沿固定 Runtime 错误码传递。 [回环探针](probe.c) · [分配失败与归属测试](../../../../../core/rust/crates/xiao-runtime/src/abi_http_tests.rs)
+校验顺序覆盖外层槽、拥有线程和请求，然后按 network、clock、crypto 核对能力。启动授权与 C 实参掩码取交集。输出盒在内核发布前可恢复地分配，失败保留原值。close 与 discard 按代次清理，重复清理幂等。发布 C 探针在回环验证明文双向交换，另测授权交集及取消时 ABI 状态 8、进程退出 2。错误槽沿固定 Runtime 错误码传递。 [回环探针](probe.c) · [分配失败与归属测试](../../../../../core/rust/crates/xiao-runtime-http/src/abi_http_tests.rs)
 
 ## 元数据、归档与链接
 

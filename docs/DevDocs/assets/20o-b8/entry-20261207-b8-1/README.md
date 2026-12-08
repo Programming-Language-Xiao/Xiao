@@ -14,7 +14,7 @@
 | 连接池与 drain | 池按请求/client 代际、scheme、规范主机、端口、IP 及固定 TLS 策略/根/ALPN 使用。每主机 4 连接、2 空闲，全进程 8 空闲。显式关闭执行 B7 通知清退，受控宿主停机收回空闲连接并给已运行交换最多 2 秒。 |
 | 错误、敏感数据与策略 | 捕获固定错误类别，句柄 Debug 只显示类型。原始 URL、地址、头值、正文和供应商错误不进入诊断。3xx 原样交付，重定向与请求重试计数为零，环境代理、Cookie jar、解压和 TLS 降级关闭。 |
 
-[Runtime 源码与目录说明](../../../../../core/rust/crates/xiao-runtime/src/http/README.md)
+[Runtime 源码与目录说明](../../../../../core/rust/crates/xiao-runtime-http/src/http/README.md)
 
 ## 测试矩阵
 
@@ -32,7 +32,7 @@
 | N11 | 0、`0x008`、`0x00a`、`0x10a` 能力组合。检查归属、能力和根取消的优先级，核对缺位入口宿主调用计数和回环监听状态。 |
 | 控制与资源 | DNS 实际唤醒、阶段/总期限、根及子任务身份、真实描述符关闭、无迟到拨号、保留响应与 client 配额、速率窗、16 次连接寿命、空闲池及 drain。 |
 
-[精确测试源码](../../../../../core/rust/crates/xiao-runtime/src/http/client/tests.rs)
+[精确测试源码](../../../../../core/rust/crates/xiao-runtime-http/src/http/client/tests.rs)
 
 ## 依赖与验证
 

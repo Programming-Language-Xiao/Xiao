@@ -12,7 +12,7 @@
 | 178 关闭与有序停机 | 所属线程关闭监听时取消尚未回复的交换。受控宿主通过 `HttpDrain::start` 关闭监听和未交付连接，通过 `HttpDrain::finish` 收回超过原交换期限或 2 秒 drain 的活动连接。handler 通过 Runtime 的 `server_checkpoint` 观察期限。 |
 | 能力、错误与诊断 | 先验运行归属与 network，再保留 B3 原控制身份。明文期限仅使用内部单调时钟。句柄调试文本和错误仅含固定身份，Host、target、查询、Authorization、Cookie、其他头值、正文和宿主错误文本留在诊断之外。 |
 
-[Runtime HTTP 源码](../../../../../core/rust/crates/xiao-runtime/src/http/README.md) · [服务端目录](../../../../../core/rust/crates/xiao-runtime/src/http/server/README.md)
+[Runtime HTTP 源码](../../../../../core/rust/crates/xiao-runtime-http/src/http/README.md) · [服务端目录](../../../../../core/rust/crates/xiao-runtime-http/src/http/server/README.md)
 
 ## 限制
 
@@ -24,7 +24,7 @@
 
 ## 测试矩阵
 
-统一入口 `http::server::tests::b8_2_http_server`。自定义 TCP 夹具及 B8-1 互操作仅使用本地回环。 [精确测试源码](../../../../../core/rust/crates/xiao-runtime/src/http/server/tests.rs)
+统一入口 `http::server::tests::b8_2_http_server`。自定义 TCP 夹具及 B8-1 互操作仅使用本地回环。 [精确测试源码](../../../../../core/rust/crates/xiao-runtime-http/src/http/server/tests.rs)
 
 | 编号 | 断言 |
 | --- | --- |
