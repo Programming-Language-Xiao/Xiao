@@ -1,5 +1,9 @@
 //! Xiao 的 HTTP 内核、VM 适配与原生 C ABI 实现。
 
+/// 串行运行共用进程额度的 HTTP 契约测试。
+#[cfg(test)]
+pub(crate) static TEST_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
 /// HTTP C ABI 的借读输入、运行控制和结果交付。
 mod abi_http;
 /// 由 VM 和 C ABI 共用的 HTTP 内核。

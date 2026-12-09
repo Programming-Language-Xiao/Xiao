@@ -61,6 +61,7 @@ fn error(expected: &str) {
 #[test]
 /// 核对四种标签、线程/请求边界、缺位预检、分配失败及关闭后的别名。
 fn b8_3b_http_abi() {
+    let _lock = crate::TEST_LOCK.lock().unwrap();
     let _scope = enter_scope();
     let mut client = Slot(XiaoValue::none());
     let mut output = Slot(XiaoValue::int(42));

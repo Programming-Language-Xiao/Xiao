@@ -109,7 +109,7 @@ fn next(runtime: &HttpRuntime, server: HttpServer, milliseconds: i64) -> Outcome
 /// 合并运行服务端合同矩阵并核对最终资源归零。
 #[test]
 fn b8_2_http_server() {
-    let _lock = limits::TEST_LOCK.lock().unwrap();
+    let _lock = crate::TEST_LOCK.lock().unwrap();
     for verify in [
         binding_and_capabilities,
         valid_messages,

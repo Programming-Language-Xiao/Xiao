@@ -64,10 +64,6 @@ static CONNECTIONS: Mutex<Counts<Host>> = Mutex::new([None; SOCKET_LIMIT]);
 /// 与客户端主机独立的入站 peer 计数，跨监听器和 Runtime 请求。
 static PEERS: Mutex<Counts<IpAddr>> = Mutex::new([None; SOCKET_LIMIT]);
 
-/// 验收共用进程额度和快照，串行运行两个 HTTP 矩阵。
-#[cfg(test)]
-pub(super) static TEST_LOCK: Mutex<()> = Mutex::new(());
-
 /// 在创建 client 前预约进程槽。
 pub(super) fn client_slot() -> RuntimeResult<Slot> {
     Slot::acquire(&CLIENTS, CLIENT_LIMIT).ok_or_else(|| Error::Limit.into())

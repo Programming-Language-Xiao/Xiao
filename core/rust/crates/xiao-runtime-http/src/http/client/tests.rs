@@ -209,7 +209,7 @@ fn with_peer<T>(peer: impl FnOnce(TcpStream) + Send, client: impl FnOnce(&str) -
 /// 依次运行回环正负例并核对进程资源归零。
 #[test]
 fn b8_1_http_client() {
-    let _lock = crate::http::limits::TEST_LOCK.lock().unwrap();
+    let _lock = crate::TEST_LOCK.lock().unwrap();
     let before = limits::snapshot();
     preflight();
     positive_and_reuse();
