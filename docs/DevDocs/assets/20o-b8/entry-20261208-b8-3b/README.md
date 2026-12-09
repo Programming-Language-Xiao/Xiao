@@ -70,4 +70,4 @@ LLVM 从冻结声明取得符号及形参顺序。实参先按源码顺序求值
 | 文档覆盖率 | 总体 90.56%，公共 API 100% |
 | 兼容与取消 | B8-3A HTTP 字节码回放退出 0，旧 ABI 原生映像预检退出 2。O3 服务端回环取消退出 2，零用户输出和回复字节 |
 
-产物清单绑定各次运行所用映像、LLVM、map、黄金运行输出和便携件。Linux GNU x64 与 macOS ARM64 的本批原生执行待 B8-4 实测。 [精确输出](exact-results.log) · [验证清单](verification.json)
+产物清单绑定各次运行所用映像、LLVM、map、黄金运行输出和便携件。Linux GNU x64 与 macOS ARM64 的本批原生差分已由 CI 运行 48222380758 的三平台作业实际执行并通过；Windows 侧另有本机产物记录。 [精确输出](exact-results.log) · [验证清单](verification.json)

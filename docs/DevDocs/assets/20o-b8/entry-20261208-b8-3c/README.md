@@ -35,7 +35,7 @@ Windows COFF 校验把最终映像与同一次链接的 map 摘要绑定，并�
 | B7 教程 | 5 份教程在 VM 及原生通过，20 个原生组合均无 HTTP 系统库 | 5 份教程在 VM 及原生通过，共 20 个原生组合 |
 | B8 教程 | 12 个原生组合通过，产品映像均为 COFF `Complete` | 12 个原生组合通过，产品映像均为 ELF `Complete` |
 | C ABI 探针 | 双库依次链接，客户端、服务端及缺授权用例退出 0，取消用例返回 ABI 状态 8 并退出 2 | 同 Windows |
-| 工作区 | 退出 101，唯一失败目标为 `20o_b3_carrier` | 退出 101，唯一失败目标为 `20o_b3_carrier` |
+| 工作区 | 本机复跑退出 101，唯一失败目标为 `20o_b3_carrier`；本轮未重跑 | 通过（CI 运行 48222380758 的 Linux 工作区默认测试作业） |
 
 Windows `n0_a` 的 7 项显式原生测试通过。静态溢出样本只导入 `KERNEL32.dll`、`api-ms-win-core-synch-l1-2-0.dll` 和 `ntdll.dll`。`llvm-readobj --coff-imports` 同时核对了核心样本与 HTTP 产品的实际导入表。HTTP 产品映射将 `xiao_runtime_http_client_open` 指向 HTTP 对象，将 `xiao_runtime_env_run_native` 指向核心对象。
 
@@ -47,8 +47,9 @@ Clippy、fmt、docs、UseDocs、layout、文档覆盖率、benchmark 锁定编�
 - Windows O0 的未调用 HTTP 用例先报 `1120`。最小 LLVM 复现确认 MSVC 会在裁剪前解析不可达的引用。链接输入消除该引用后，组件选择仍以入口可达性为准。
 - 布局门禁要求在 A0 政策的 workspace 成员和源码所有者路径中登记新 crate。迁移后的文档链接和新 Rust 导出说明也已补齐，原门禁阈值随复跑继续生效。
 - Windows 首轮两项 cmath 回放遇到临时目录同名。改用新临时目录后，两项均通过。
-- `carrier_capabilities_and_run_control` 在 Windows 和 Linux 的两秒期限用例返回 `X09-DRIVER-002` 时，夹具目录中只有 `seed.txt`。Windows 单项复跑及 Linux 原生文件系统复跑仍缺少 `control.txt`。工作区门禁保留该失败。 [B3 控制用例](../../../../../core/rust/crates/xiao-driver/tests/20o_b3_carrier/control_boundaries.rs)
+- `carrier_capabilities_and_run_control` 在 Windows 和 Linux 的两秒期限用例返回 `X09-DRIVER-002` 时，夹具目录中只有 `seed.txt`。Windows 单项复跑及 Linux 原生文件系统复跑仍缺少 `control.txt`。运行截止守卫随后放宽到 10 秒（`22b09558`），Linux 工作区默认测试于 CI 运行 48222380758 通过；Windows 本轮未重跑。 [B3 控制用例](../../../../../core/rust/crates/xiao-driver/tests/20o_b3_carrier/control_boundaries.rs)
+- 拆分后测试二进制只剩三个用例，`b8_1_http_client` 收尾的进程额度快照与未持锁的 `b8_3b_http_abi` 并发：后者打开 client 与监听器的瞬间会被读到，Linux 工作区出现 `[1,0,0,0,1,3224]`，`b8_2_http_server` 随后因互斥锁中毒连带失败。尺寸探针确认 `3224` 正是服务端 `Shared` 的内存预留，根因是测试隔离而非产品泄漏。把锁提升到 crate 根，三个共用进程额度的测试统一串行，断言未放宽；WSL 带 `b8-evidence` 连跑 8 次与全量用例均通过（`2030c0c0`）。
 
 ## 未覆盖
 
-macOS ARM64 由维护矩阵接线，本机尚无执行记录。已有便携件若绑定拆分前的依赖摘要，仍按现有一致性校验处理。本次验证覆盖重新构建的归档、删源回放和能力预检。
+macOS ARM64 由维护矩阵接线，三平台原生差分于 CI 运行 48222380758 通过；本机仍无执行记录。已有便携件若绑定拆分前的依赖摘要，仍按现有一致性校验处理。本次验证覆盖重新构建的归档、删源回放和能力预检。

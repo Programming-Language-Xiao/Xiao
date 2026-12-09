@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "stage": "B8-3B",
+  "recorded_on": "2026-12-09",
+  "signer": "调度中枢（Claude 会话）",
+  "baseline_commit": "c4eb1858",
+  "ci": {
+    "maintenance": "48222380758 六作业全绿（三平台原生差分与 Linux 工作区默认测试通过）",
+    "workspace_gates": "48222380750 成功"
+  },
+  "accepted": [
+    "intrinsic 160–178 的 LLVM 降低与 C ABI 27–30，参数/输出槽/能力交集/错误槽按冻结顺序",
+    "原生元数据 network 位 3、ABI 1.25/生成器 33、旧值与仅密码位兼容",
+    ".xar 与 .xiaoc 能力闭包 0/0x008/0x10a，HTTPS 加 stdout 为 0x12a",
+    "19 个 HTTP 符号归入独立归档，COFF Complete 与 map 双摘要绑定，Darwin 链接 libresolv",
+    "三平台 B8 原生教程与 C 探针通过；Linux/macOS 由 CI 实跑，Windows 另有本机产物记录"
+  ],
+  "pending": [
+    "独立 HTTP 安全审阅（不以 B7 TLS 审阅替代）",
+    "三平台互操作、性能与压力实测",
+    "受控宿主有序排空接入",
+    "registry/UseDocs 升级与 B8 收口（B8-4）"
+  ],
+  "product_release_authorized": false
+}
