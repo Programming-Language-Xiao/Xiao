@@ -1,0 +1,212 @@
+{
+  "note": "对应的是本次 WSL 全量测试中实际调用的现有测试函数，不是新建测试。覆盖描述限于源码可见断言。peer 复核只验证 DNS 快照变化后原连接淘汰及重新拨号，未注入 peer_addr 不匹配的宿主异常。 registered_test_entries 是 Cargo 实际执行的 #[test] 函数名，tests 是这些入口内部调用的场景辅助函数。",
+  "execution": {
+    "platform": "Ubuntu 26.04 on WSL2 x86_64",
+    "commit": "3f71366208bcf86a0cda5dbc239efc5d2b4fa31e",
+    "target_dir": "/home/xiaoczx/xiao-target-review",
+    "exact_entries": "3 passed, 0 failed",
+    "full_lib": "3 passed, 0 failed",
+    "logs": "../logs/*-commit-wsl.stdout.log and ../logs/*-commit-wsl.stderr.log",
+    "source_checkout": "/home/xiaoczx/xiao-source-review-3f713, exact git archive of commit 3f71366208bcf86a0cda5dbc239efc5d2b4fa31e",
+    "source_manifest_verification": "../logs/source-manifest-verification.stdout.log"
+  },
+  "cases": [
+    {
+      "id": "N01-N02",
+      "area": "Host/CL/TE uniqueness and framing ambiguity on client and server ingress",
+      "tests": [
+        "http::client::tests::framing",
+        "http::server::tests::rejected_messages"
+      ],
+      "result": "passed",
+      "registered_test_entries": [
+        "http::client::tests::b8_1_http_client",
+        "http::server::tests::b8_2_http_server"
+      ]
+    },
+    {
+      "id": "N03-N05",
+      "area": "strict lines, obs-fold, chunk/trailer, limits and error precedence",
+      "tests": [
+        "http::client::tests::framing",
+        "http::server::tests::rejected_messages"
+      ],
+      "result": "passed",
+      "registered_test_entries": [
+        "http::client::tests::b8_1_http_client",
+        "http::server::tests::b8_2_http_server"
+      ]
+    },
+    {
+      "id": "N06-N07",
+      "area": "unsupported protocol/method, no-body status and message boundary",
+      "tests": [
+        "http::client::tests::framing",
+        "http::server::tests::rejected_messages"
+      ],
+      "result": "passed",
+      "registered_test_entries": [
+        "http::client::tests::b8_1_http_client",
+        "http::server::tests::b8_2_http_server"
+      ]
+    },
+    {
+      "id": "N08",
+      "area": "outbound request preflight and response-header injection prevention",
+      "tests": [
+        "http::client::tests::preflight",
+        "http::server::tests::valid_messages"
+      ],
+      "result": "passed",
+      "registered_test_entries": [
+        "http::client::tests::b8_1_http_client",
+        "http::server::tests::b8_2_http_server"
+      ]
+    },
+    {
+      "id": "N09",
+      "area": "TLS authenticated close/reuse, truncation, missing close notify, wrong name, unknown root, expired cert, ALPN mismatch, TLS 1.2 rejection",
+      "tests": [
+        "http::client::tests::tls_peer::verify",
+        "http::client::tests::positive_and_reuse"
+      ],
+      "result": "passed",
+      "registered_test_entries": [
+        "http::client::tests::b8_1_http_client"
+      ]
+    },
+    {
+      "id": "N10",
+      "area": "DNS denied/mixed set, mapped address normalization, >16 records, cancellation, timeout, snapshot change and pool revalidation",
+      "tests": [
+        "http::client::tests::resolver::verify"
+      ],
+      "result": "passed",
+      "limitation": "actual peer_addr mismatch branch not fault-injected",
+      "registered_test_entries": [
+        "http::client::tests::b8_1_http_client"
+      ]
+    },
+    {
+      "id": "N11",
+      "area": "missing capabilities before side effects and capability order",
+      "tests": [
+        "http::client::tests::preflight",
+        "http::server::tests::binding_and_capabilities",
+        "abi_http::tests::b8_3b_http_abi"
+      ],
+      "result": "passed",
+      "registered_test_entries": [
+        "http::client::tests::b8_1_http_client",
+        "http::server::tests::b8_2_http_server",
+        "abi_http::tests::b8_3b_http_abi"
+      ]
+    },
+    {
+      "id": "slow-head-body",
+      "area": "slow/incomplete head and body deadline cleanup",
+      "tests": [
+        "http::server::tests::deadlines_and_queue"
+      ],
+      "result": "passed",
+      "registered_test_entries": [
+        "http::server::tests::b8_2_http_server"
+      ]
+    },
+    {
+      "id": "quota-pool-queue-pressure",
+      "area": "client response/handle, host/DNS/socket reservation limits, reuse lifetime, idle pool drain, server listener/accept/peer and ready-queue limits",
+      "tests": [
+        "http::client::tests::handles_and_limits",
+        "http::client::tests::resources::reservation_limits",
+        "http::client::tests::resources::exchange_life",
+        "http::client::tests::resources::idle_drain",
+        "http::server::tests::deadlines_and_queue"
+      ],
+      "result": "passed",
+      "registered_test_entries": [
+        "http::client::tests::b8_1_http_client",
+        "http::server::tests::b8_2_http_server"
+      ]
+    },
+    {
+      "id": "dns-cancel",
+      "area": "actual resolver cancellation, descriptor close, no late dial, quota return",
+      "tests": [
+        "http::client::tests::resolver::cancel_and_timeout"
+      ],
+      "result": "passed",
+      "observed": "dns-cancel-cleanup-ms=0.276 in full-lib output",
+      "registered_test_entries": [
+        "http::client::tests::b8_1_http_client"
+      ]
+    },
+    {
+      "id": "cancel-drain-zero",
+      "area": "client cancellation, server cancellation/drain and final resource snapshots",
+      "tests": [
+        "http::client::tests::time_and_cancel",
+        "http::server::tests::cancellation_and_drain",
+        "http::client::tests::b8_1_http_client final snapshot",
+        "http::server::tests::b8_2_http_server per-stage snapshots"
+      ],
+      "result": "passed",
+      "registered_test_entries": [
+        "http::client::tests::b8_1_http_client",
+        "http::server::tests::b8_2_http_server"
+      ]
+    },
+    {
+      "id": "redaction",
+      "area": "userinfo, credential/body debug, stable errors and opaque handles",
+      "tests": [
+        "http::client::tests::preflight",
+        "http::client::tests::b8_1_http_client Debug assertions",
+        "abi_http::tests::b8_3b_http_abi"
+      ],
+      "result": "passed",
+      "limitation": "no external log collector or OS-level secret scanning performed",
+      "registered_test_entries": [
+        "http::client::tests::b8_1_http_client",
+        "abi_http::tests::b8_3b_http_abi"
+      ]
+    },
+    {
+      "id": "allocation-failure-old-output",
+      "area": "ABI output preservation on allocation failure",
+      "tests": [
+        "abi_http::tests::b8_3b_http_abi"
+      ],
+      "result": "passed",
+      "registered_test_entries": [
+        "abi_http::tests::b8_3b_http_abi"
+      ]
+    }
+  ],
+  "not_covered_or_partial": [
+    {
+      "item": "hostile actual peer_addr mismatch injection",
+      "reason": "no injectable peer_addr fault in existing tests; DNS snapshot and pool peer checks are exercised through normal loopback sockets"
+    },
+    {
+      "item": "sustained high-concurrency process-wide denial-of-service rate stress",
+      "reason": "fixed-window counters and finite slot exhaustion are unit/integration checked, but no sustained external load test was run"
+    },
+    {
+      "item": "public internet interoperability and real public CA positive chain",
+      "reason": "out of local loopback fixture scope"
+    },
+    {
+      "item": "Darwin ARM64 native execution in this session",
+      "reason": "WSL host is Linux x86_64"
+    },
+    {
+      "item": "application-level SSRF authorization",
+      "reason": "frozen responsibility belongs to calling application"
+    },
+    {
+      "item": "third-party audit and FIPS validation",
+      "reason": "outside this independent session review"
+    }
+  ]
+}
