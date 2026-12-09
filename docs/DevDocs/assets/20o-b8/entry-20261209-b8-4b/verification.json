@@ -1,0 +1,136 @@
+{
+  "schema": 1,
+  "batch": "B8-4B",
+  "status": "partial",
+  "scope": "isolated loopback interoperability, pressure tests, and performance",
+  "freeze": "docs/DevDocs/20o-b8-0-freeze.md",
+  "host": {
+    "os": "Windows 11 Professional x64",
+    "target": "x86_64-pc-windows-msvc",
+    "rustc": "1.96.0 (ac68faa20 2026-05-25)",
+    "cargo": "1.96.0 (30a34c682 2026-05-25)",
+    "llvm": "22.1.2",
+    "cmake": "4.2.3-msvc3",
+    "ninja": "1.13.2",
+    "build": "--locked --offline, CMAKE explicitly set to Visual Studio CMake, CMAKE_GENERATOR=Ninja"
+  },
+  "tools": {
+    "sha256_manifest": "logs/tool-sha256.txt",
+    "rustc_version": "logs/environment.stdout.log",
+    "cargo_version": "logs/environment.stdout.log",
+    "cmake_version": "logs/environment.stdout.log",
+    "ninja_version": "logs/environment.stdout.log"
+  },
+  "candidate_binary": {
+    "path": "candidates/xiao_runtime_http-tests.bin",
+    "sha256": "CB6D5BBC848104295EEBD07E98076F41E06FC9FF6527CA6BF11B5AE97135BA28",
+    "kind": "Windows debug HTTP Rust test harness"
+  },
+  "tests": [
+    {
+      "name": "http::client::tests::b8_1_http_client",
+      "platform": "Windows x86_64-pc-windows-msvc",
+      "status": "passed",
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0,
+      "exit": 0,
+      "stdout": "logs/b8_1_http_client-retry3.stdout.log",
+      "stderr": "logs/b8_1_http_client-retry3.stderr.log",
+      "exit_record": "logs/b8_1_http_client-retry3.exit",
+      "observations": {
+        "dns_cancel_cleanup_ms": 0.716,
+        "socket_buffer_peak_bytes": 131072
+      }
+    },
+    {
+      "name": "http::server::tests::b8_2_http_server",
+      "platform": "Windows x86_64-pc-windows-msvc",
+      "status": "passed",
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0,
+      "exit": 0,
+      "stdout": "logs/b8_2_http_server.stdout.log",
+      "stderr": "logs/b8_2_http_server.stderr.log",
+      "exit_record": "logs/b8_2_http_server.exit",
+      "observations": {
+        "socket_buffer_peak_bytes": 131072
+      }
+    }
+  ],
+  "attempts": [
+    {
+      "name": "windows-initial",
+      "status": "failed-before-test",
+      "reason": "MSYS2 CMake process failed with 0xc0000139",
+      "stdout": "logs/b8_1_http_client.stdout.log",
+      "stderr": "logs/b8_1_http_client.stderr.log",
+      "exit_record": "logs/b8_1_http_client.exit"
+    },
+    {
+      "name": "windows-retry1",
+      "status": "interrupted-before-test",
+      "reason": "VS CMake/MSBuild produced no progress during c-ares build; manually interrupted",
+      "stdout": "logs/b8_1_http_client-retry1.stdout.log",
+      "stderr": "logs/b8_1_http_client-retry1.stderr.log"
+    },
+    {
+      "name": "windows-retry2",
+      "status": "not-executed",
+      "reason": "PowerShell output path expansion error; stale shell exit code was discarded"
+    },
+    {
+      "name": "windows-retry3-client",
+      "status": "passed",
+      "reason": "Explicit VS CMake executable and Ninja generator"
+    }
+  ],
+  "platform_matrix": {
+    "Windows": "two HTTP library tests passed",
+    "Linux": "not run",
+    "macOS": "not run"
+  },
+  "performance": {
+    "status": "not-run",
+    "reason": "B8 HTTP VM/O0/O3 five-process performance sampler was not implemented or executed",
+    "required_sizes_kib": {
+      "plaintext": [32, 64],
+      "tls_legal_fragments": [4, 8, 16]
+    },
+    "independent_processes_per_size": 5,
+    "doubling_ratio_max": {
+      "vm": 3.0,
+      "native": 3.5
+    },
+    "incremental_rss_max_mib": 64,
+    "host_work_segment_max_ms": 250,
+    "cancel_cleanup_median_max_ms": 100,
+    "cancel_cleanup_max_ms": 1000
+  },
+  "ci": {
+    "workflow": ".github/workflows/maintenance-regression.yml",
+    "run_id": null,
+    "job": null,
+    "attempt": null,
+    "status": "not triggered for this working tree"
+  },
+  "local_engineering_gates": {
+    "workspace_default_tests": {"status": "passed", "exit": 0, "log": "logs/workspace.stdout.log"},
+    "http_crate_clippy": {"status": "passed", "exit": 0},
+    "fmt": {"status": "passed", "exit": 0},
+    "docs": {"status": "passed", "exit": 0, "log": "logs/docs.stdout.log"},
+    "usedocs": {"status": "passed", "exit": 0, "log": "logs/usedocs.stdout.log"},
+    "layout": {"status": "passed", "exit": 0, "log": "logs/layout.stdout.log"},
+    "documentation_coverage": {"status": "passed", "exit": 0, "log": "logs/coverage.stdout.log"},
+    "git_diff_check": {"status": "passed", "exit": 0, "log": "logs/diff-check.stdout.log"},
+    "workflow_actionlint": {"status": "passed", "exit": 0, "log": "logs/workflow-lint.stdout.log"}
+  },
+  "external_network": "not used",
+  "contract_gap": "Freeze section 4 defers Xiao HTTP server TLS to a separate B7 batch, while the B8-4B task asks for Xiao client-to-server loopback TLS. The executed TLS peer was the local Rustls test fixture, not the Xiao HTTP server.",
+  "platform_limitations": [
+    "Linux and macOS tests were not executed locally",
+    "No CI run, job, or attempt is available for this working tree",
+    "Frozen HTTP performance sampler and five-process VM/O0/O3 measurements were not implemented or executed"
+  ]
+}

@@ -1053,8 +1053,6 @@ jobs:
           name: b8-native-${{ matrix.name }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             ${{ runner.temp }}/b8-native-${{ github.run_id }}-${{ github.run_attempt }}/**/*
-            !${{ runner.temp }}/b8-native-${{ github.run_id }}-${{ github.run_attempt }}/**/*.lib
-            !${{ runner.temp }}/b8-native-${{ github.run_id }}-${{ github.run_attempt }}/**/*.a
           if-no-files-found: error
 
       - name: Measure B6D regex host primitive pauses

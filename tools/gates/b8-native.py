@@ -177,6 +177,8 @@ def main():
                   for key in ("XIAO_CLANG", "XIAO_LLVM_AS", "XIAO_LLC", "XIAO_LLVM_NM")},
     })
     for crate, name, target, ignored in (
+        ("xiao-runtime-http", "http::client::tests::b8_1_http_client", None, False),
+        ("xiao-runtime-http", "http::server::tests::b8_2_http_server", None, False),
         ("xiao-runtime-http", "abi_http::tests::b8_3b_http_abi", None, False),
         ("xiao-codegen-llvm", "native_metadata::tests::b8_3b_native_metadata_network", None, False),
         ("xiao-driver", "carrier::b8_3b_carriers", "20o_b8_vm", False),
