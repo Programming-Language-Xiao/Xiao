@@ -1,0 +1,108 @@
+Native differential regression (macOS)	Cache Rust dependencies	﻿2026-12-12T11:56:21.7797290Z ##[group]Run Swatinem/rust-cache@v2
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:21.7797550Z with:
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:21.7797690Z   workspaces: core/rust -> target
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:21.7797880Z   cache-workspace-crates: true
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:21.7798070Z   cache-on-failure: true
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:21.7798280Z   key: ci-ops-v1-native-regression
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:21.7798510Z   save-if: true
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:21.7798650Z   prefix-key: v0-rust
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:21.7798800Z   add-job-id-key: true
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:21.7798970Z   add-rust-environment-hash-key: true
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:21.7799170Z   cache-targets: true
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:21.7799320Z   cache-all-crates: false
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:21.7799520Z   cache-provider: github
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:21.7799760Z   cache-bin: true
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:21.7799930Z   lookup-only: false
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:21.7800110Z   cmd-format: {0}
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:21.7800270Z env:
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:21.7800400Z   XIAO_CI_FULL: 0
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:21.7800530Z   XIAO_B1_F10: 0
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:21.7800660Z   XIAO_B2_A_PERF: 0
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:21.7800890Z   CARGO_HOME: /Users/runner/.cargo
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:21.7801110Z   CARGO_INCREMENTAL: 0
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:21.7801270Z   CARGO_TERM_COLOR: always
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:21.7801420Z ##[endgroup]
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:23.5543590Z ##[group]Cache Configuration
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:23.5543940Z Cache Provider:
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:23.5544200Z     github
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:23.5544420Z Workspaces:
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:23.5544660Z     /Users/runner/work/Xiao/Xiao/core/rust
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:23.5544990Z Cache Paths:
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:23.5545180Z     /Users/runner/.cargo/bin
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:23.5545430Z     /Users/runner/.cargo/.crates.toml
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:23.5545740Z     /Users/runner/.cargo/.crates2.json
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:23.5546780Z     /Users/runner/.cargo/registry
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:23.5547120Z     /Users/runner/.cargo/git
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:23.5547560Z     /Users/runner/work/Xiao/Xiao/core/rust/target
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:23.5547830Z Restore Key:
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:23.5548290Z     v0-rust-ci-ops-v1-native-regression-native-regression-Darwin-arm64-876f0bc0
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:23.5548800Z Cache Key:
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:23.5549210Z     v0-rust-ci-ops-v1-native-regression-native-regression-Darwin-arm64-876f0bc0-7608b64b
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:23.5549640Z .. Prefix:
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:23.5549970Z   - v0-rust-ci-ops-v1-native-regression-native-regression-Darwin-arm64
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:23.5550330Z .. Environment considered:
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:23.5550630Z   - Rust Versions:
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:23.5550960Z     - 1.100.1 aarch64-apple-darwin 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:23.5551380Z     - 1.96.0 aarch64-apple-darwin ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:23.5551690Z   - CARGO_HOME
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:23.5551890Z   - CARGO_INCREMENTAL
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:23.5552100Z   - CARGO_TERM_COLOR
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:23.5552260Z .. Lockfiles considered:
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:23.5552450Z   - /Users/runner/work/Xiao/Xiao/.cargo/config.toml
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:23.5552710Z   - /Users/runner/work/Xiao/Xiao/core/rust/Cargo.lock
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:23.5553050Z   - /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-artifacts/Cargo.toml
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:23.5553460Z   - /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-bytecode/Cargo.toml
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:23.5553910Z   - /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-codegen-llvm/Cargo.toml
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:23.5554390Z   - /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-config/Cargo.toml
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:23.5554830Z   - /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-diagnostics/Cargo.toml
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:23.5555330Z   - /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-doc-coverage-rust/Cargo.toml
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:23.5555850Z   - /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-driver/Cargo.toml
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:23.5556330Z   - /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-i18n/Cargo.toml
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:23.5556740Z   - /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-intrinsics/Cargo.toml
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:23.5557190Z   - /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-ir/Cargo.toml
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:23.5558620Z   - /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-lifetime/Cargo.toml
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:23.5559040Z   - /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-lock/Cargo.toml
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:23.5559480Z   - /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-modules/Cargo.toml
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:23.5559900Z   - /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-optimizer/Cargo.toml
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:23.5560410Z   - /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-package/Cargo.toml
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:23.5560780Z   - /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-platform/Cargo.toml
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:23.5561230Z   - /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-runtime-abi/Cargo.toml
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:23.5561620Z   - /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-runtime-http/Cargo.toml
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:23.5562020Z   - /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-runtime/Cargo.toml
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:23.5562430Z   - /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-source/Cargo.toml
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:23.5562900Z   - /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-standard-library/Cargo.toml
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:23.5563330Z   - /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-syntax/Cargo.toml
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:23.5563770Z   - /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-types/Cargo.toml
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:23.5564160Z   - /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-vm/Cargo.toml
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:23.5564580Z   - /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-xar/Cargo.toml
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:23.5564950Z   - /Users/runner/work/Xiao/Xiao/core/rust/rust-toolchain.toml
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:23.5565510Z ##[endgroup]
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:23.5565790Z
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:23.5565890Z ... Restoring cache ...
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:23.8336780Z Cache hit for: v0-rust-ci-ops-v1-native-regression-native-regression-Darwin-arm64-876f0bc0-7608b64b
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:25.1422880Z Received 0 of 301541060 (0.0%), 0.0 MBs/sec
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:26.1370800Z Received 83886080 of 301541060 (27.8%), 39.4 MBs/sec
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:27.1402350Z Received 146800640 of 301541060 (48.7%), 46.1 MBs/sec
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:28.1428050Z Received 222298112 of 301541060 (73.7%), 52.5 MBs/sec
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:29.1403770Z Received 268435456 of 301541060 (89.0%), 50.8 MBs/sec
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:29.7299660Z Received 301541060 of 301541060 (100.0%), 51.1 MBs/sec
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:29.7412050Z Cache Size: ~288 MB (301541060 B)
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:29.7451760Z [command]/opt/homebrew/bin/gtar -xf /Users/runner/work/_temp/2a1e8325-60b2-440f-8343-954101fe3633/cache.tzst -P -C /Users/runner/work/Xiao/Xiao --delay-directory-restore --use-compress-program unzstd
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:33.9727280Z Cache restored successfully
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T11:56:33.9867280Z Restored from cache key "v0-rust-ci-ops-v1-native-regression-native-regression-Darwin-arm64-876f0bc0-7608b64b" full match: true.
+Native differential regression (macOS)	Record Rust cache restore	﻿2026-12-12T11:56:34.0150520Z ##[group]Run "Rust cache exact hit: $env:CACHE_HIT; tier full: $env:XIAO_CI_FULL" >> $env:GITHUB_STEP_SUMMARY
+Native differential regression (macOS)	Record Rust cache restore	2026-12-12T11:56:34.0151300Z ^[[36;1m"Rust cache exact hit: $env:CACHE_HIT; tier full: $env:XIAO_CI_FULL" >> $env:GITHUB_STEP_SUMMARY^[[0m
+Native differential regression (macOS)	Record Rust cache restore	2026-12-12T11:56:34.0151980Z ^[[36;1m"Target: core/rust/target (includes fixed and b8-fixture subdirectories)." >> $env:GITHUB_STEP_SUMMARY^[[0m
+Native differential regression (macOS)	Record Rust cache restore	2026-12-12T11:56:34.0181800Z shell: /usr/local/bin/pwsh -command ". '{0}'"
+Native differential regression (macOS)	Record Rust cache restore	2026-12-12T11:56:34.0182140Z env:
+Native differential regression (macOS)	Record Rust cache restore	2026-12-12T11:56:34.0182360Z   XIAO_CI_FULL: 0
+Native differential regression (macOS)	Record Rust cache restore	2026-12-12T11:56:34.0182600Z   XIAO_B1_F10: 0
+Native differential regression (macOS)	Record Rust cache restore	2026-12-12T11:56:34.0182800Z   XIAO_B2_A_PERF: 0
+Native differential regression (macOS)	Record Rust cache restore	2026-12-12T11:56:34.0183050Z   CARGO_HOME: /Users/runner/.cargo
+Native differential regression (macOS)	Record Rust cache restore	2026-12-12T11:56:34.0183390Z   CARGO_INCREMENTAL: 0
+Native differential regression (macOS)	Record Rust cache restore	2026-12-12T11:56:34.0183600Z   CARGO_TERM_COLOR: always
+Native differential regression (macOS)	Record Rust cache restore	2026-12-12T11:56:34.0184000Z   CACHE_ON_FAILURE: true
+Native differential regression (macOS)	Record Rust cache restore	2026-12-12T11:56:34.0204710Z   CACHE_HIT: true
+Native differential regression (macOS)	Record Rust cache restore	2026-12-12T11:56:34.0204950Z ##[endgroup]
+Native differential regression (macOS)	Post Cache Rust dependencies	﻿2026-12-12T11:59:37.3617530Z Post job cleanup.
+Native differential regression (macOS)	Post Cache Rust dependencies	2026-12-12T11:59:37.5179930Z Cache up-to-date.

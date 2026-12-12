@@ -1,0 +1,1146 @@
+Native differential regression (macOS)	Set up job	﻿2026-12-12T12:10:58.5051940Z Current runner version: '2.338.2'
+Native differential regression (macOS)	Set up job	2026-12-12T12:10:58.5069270Z ##[group]Runner Image Provisioner
+Native differential regression (macOS)	Set up job	2026-12-12T12:10:58.5069810Z Hosted Compute Agent
+Native differential regression (macOS)	Set up job	2026-12-12T12:10:58.5070200Z Version: 20261111.635
+Native differential regression (macOS)	Set up job	2026-12-12T12:10:58.5070950Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Native differential regression (macOS)	Set up job	2026-12-12T12:10:58.5071650Z Build Date: 2026-11-11T01:49:01Z
+Native differential regression (macOS)	Set up job	2026-12-12T12:10:58.5072180Z Worker ID: {47e81172-b024-4c59-b6da-e31c3929f29c}
+Native differential regression (macOS)	Set up job	2026-12-12T12:10:58.5072690Z Region: westus
+Native differential regression (macOS)	Set up job	2026-12-12T12:10:58.5073120Z Cloud: MacCloud
+Native differential regression (macOS)	Set up job	2026-12-12T12:10:58.5073550Z ##[endgroup]
+Native differential regression (macOS)	Set up job	2026-12-12T12:10:58.5074780Z ##[group]Operating System
+Native differential regression (macOS)	Set up job	2026-12-12T12:10:58.5075180Z macOS
+Native differential regression (macOS)	Set up job	2026-12-12T12:10:58.5075560Z 15.8.3
+Native differential regression (macOS)	Set up job	2026-12-12T12:10:58.5075940Z 24H241
+Native differential regression (macOS)	Set up job	2026-12-12T12:10:58.5076340Z ##[endgroup]
+Native differential regression (macOS)	Set up job	2026-12-12T12:10:58.5076710Z ##[group]Runner Image
+Native differential regression (macOS)	Set up job	2026-12-12T12:10:58.5077190Z Image: macos-15-arm64
+Native differential regression (macOS)	Set up job	2026-12-12T12:10:58.5077690Z Version: 20261207.0585.1
+Native differential regression (macOS)	Set up job	2026-12-12T12:10:58.5078430Z Included Software: https://github.com/actions/runner-images/blob/macos-15-arm64/20261207.0585/images/macos/macos-15-arm64-Readme.md
+Native differential regression (macOS)	Set up job	2026-12-12T12:10:58.5079900Z Image Release: https://github.com/actions/runner-images/releases/tag/macos-15-arm64%2F20261207.0585
+Native differential regression (macOS)	Set up job	2026-12-12T12:10:58.5080690Z ##[endgroup]
+Native differential regression (macOS)	Set up job	2026-12-12T12:10:58.5081790Z ##[group]GITHUB_TOKEN Permissions
+Native differential regression (macOS)	Set up job	2026-12-12T12:10:58.5083250Z Contents: read
+Native differential regression (macOS)	Set up job	2026-12-12T12:10:58.5083630Z Metadata: read
+Native differential regression (macOS)	Set up job	2026-12-12T12:10:58.5083990Z ##[endgroup]
+Native differential regression (macOS)	Set up job	2026-12-12T12:10:58.5085630Z Secret source: Actions
+Native differential regression (macOS)	Set up job	2026-12-12T12:10:58.5086370Z Cache mode: write
+Native differential regression (macOS)	Set up job	2026-12-12T12:10:58.5086830Z Prepare workflow directory
+Native differential regression (macOS)	Set up job	2026-12-12T12:10:58.5519870Z Prepare all required actions
+Native differential regression (macOS)	Set up job	2026-12-12T12:10:58.5575830Z Getting action download info
+Native differential regression (macOS)	Set up job	2026-12-12T12:10:58.8792040Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+Native differential regression (macOS)	Set up job	2026-12-12T12:10:59.0725650Z Download action repository 'dtolnay/rust-toolchain@1.96.0' (SHA:9681addb66443584de5037dd6593c03758c0f8d0)
+Native differential regression (macOS)	Set up job	2026-12-12T12:10:59.4382970Z Download action repository 'Swatinem/rust-cache@v2' (SHA:d1527c8f67ef9af357290475d4af4b0fab8f12e0)
+Native differential regression (macOS)	Set up job	2026-12-12T12:11:00.2013000Z Download action repository 'msys2/setup-msys2@v2' (SHA:3c51bf698df1e37b2261f53cb67797b97761185c)
+Native differential regression (macOS)	Set up job	2026-12-12T12:11:00.8354270Z Download action repository 'actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a' (SHA:043fb46d1a93c77aae656e7c1c64a875d1fc6a0a)
+Native differential regression (macOS)	Set up job	2026-12-12T12:11:00.8963400Z Download action repository 'actions/upload-artifact@v7' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+Native differential regression (macOS)	Set up job	2026-12-12T12:11:01.2556730Z Complete job name: Native differential regression (macOS)
+Native differential regression (macOS)	Checkout	﻿2026-12-12T12:11:01.3501210Z ##[group]Run actions/checkout@v7
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:01.3502310Z with:
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:01.3502880Z   repository: Programming-Language-Xiao/Xiao
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:01.3508540Z   token: ***
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:01.3509050Z   ssh-strict: true
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:01.3509580Z   ssh-user: git
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:01.3510110Z   persist-credentials: true
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:01.3510690Z   clean: true
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:01.3511240Z   sparse-checkout-cone-mode: true
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:01.3512010Z   fetch-depth: 1
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:01.3512560Z   fetch-tags: false
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:01.3513100Z   show-progress: true
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:01.3513740Z   lfs: false
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:01.3514230Z   submodules: false
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:01.3514940Z   set-safe-directory: true
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:01.3515810Z   allow-unsafe-pr-checkout: false
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:01.3516890Z env:
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:01.3517380Z   XIAO_CI_FULL: 0
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:01.3517900Z   XIAO_B1_F10: 0
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:01.3518490Z   XIAO_B2_A_PERF: 0
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:01.3519040Z ##[endgroup]
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:01.6982990Z Syncing repository: Programming-Language-Xiao/Xiao
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:01.6985070Z ##[group]Getting Git version info
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:01.6986010Z Working directory is '/Users/runner/work/Xiao/Xiao'
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:01.6987310Z [command]/opt/homebrew/bin/git version
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:01.7233110Z git version 2.56.1
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:01.7247280Z ##[endgroup]
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:01.7253690Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/c1257634-3b6e-467f-9ac3-87550ed88ee5/.gitconfig'
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:01.7256860Z Temporarily overriding HOME='/Users/runner/work/_temp/c1257634-3b6e-467f-9ac3-87550ed88ee5' before making global git config changes
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:01.7260340Z Adding repository directory to the temporary git global config as a safe directory
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:01.7262020Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/Xiao/Xiao
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:01.7376410Z Deleting the contents of '/Users/runner/work/Xiao/Xiao'
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:01.7378540Z ##[group]Determining repository object format
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:01.7380030Z ##[endgroup]
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:01.7381120Z ##[group]Initializing the repository
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:01.7382250Z [command]/opt/homebrew/bin/git init /Users/runner/work/Xiao/Xiao
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:01.7572770Z hint: Using 'master' as the name for the initial branch. This default branch name
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:01.7574870Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:01.7576060Z hint: to use in all of your new repositories, which will suppress this warning,
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:01.7576970Z hint: call:
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:01.7577500Z hint:
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:01.7578180Z hint: 	git config --global init.defaultBranch <name>
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:01.7578940Z hint:
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:01.7579880Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:01.7581100Z hint: 'development'. The just-created branch can be renamed via this command:
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:01.7582140Z hint:
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:01.7582780Z hint: 	git branch -m <name>
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:01.7583440Z hint:
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:01.7584700Z hint: Disable this message with "git config set advice.defaultBranchName false"
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:01.7586160Z Initialized empty Git repository in /Users/runner/work/Xiao/Xiao/.git/
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:01.7592870Z [command]/opt/homebrew/bin/git remote add origin https://github.com/Programming-Language-Xiao/Xiao
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:01.7668320Z ##[endgroup]
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:01.7669350Z ##[group]Disabling automatic garbage collection
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:01.7670310Z [command]/opt/homebrew/bin/git config --local gc.auto 0
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:01.7736560Z ##[endgroup]
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:01.7737570Z ##[group]Setting up auth
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:01.7738240Z Removing SSH command configuration
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:01.7740780Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:01.7805640Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:01.8645790Z Removing HTTP extra header
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:01.8649380Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:01.8711730Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:01.9465990Z Removing includeIf entries pointing to credentials config files
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:01.9469760Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:01.9527050Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:02.0437520Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/_temp/git-credentials-e0b4d454-661c-4cbe-9b01-4f7b29244b9d.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:02.0519400Z [command]/opt/homebrew/bin/git config --local includeIf.gitdir:/Users/runner/work/Xiao/Xiao/.git.path /Users/runner/work/_temp/git-credentials-e0b4d454-661c-4cbe-9b01-4f7b29244b9d.config
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:02.0594900Z [command]/opt/homebrew/bin/git config --local includeIf.gitdir:/Users/runner/work/Xiao/Xiao/.git/worktrees/*.path /Users/runner/work/_temp/git-credentials-e0b4d454-661c-4cbe-9b01-4f7b29244b9d.config
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:02.0667020Z [command]/opt/homebrew/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-e0b4d454-661c-4cbe-9b01-4f7b29244b9d.config
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:02.0733480Z [command]/opt/homebrew/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-e0b4d454-661c-4cbe-9b01-4f7b29244b9d.config
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:02.0798900Z ##[endgroup]
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:02.0800000Z ##[group]Fetching the repository
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:02.0803470Z [command]/opt/homebrew/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +0ec4e89d335cd8e6c419f36059f04111ce3e76e5:refs/remotes/origin/codex/b8-http
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:42.3063170Z From https://github.com/Programming-Language-Xiao/Xiao
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:42.3064640Z  * [new ref]           0ec4e89d335cd8e6c419f36059f04111ce3e76e5 -> origin/codex/b8-http
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:42.3103590Z [command]/opt/homebrew/bin/git branch --list --remote origin/codex/b8-http
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:42.3176730Z   origin/codex/b8-http
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:42.3185140Z [command]/opt/homebrew/bin/git rev-parse refs/remotes/origin/codex/b8-http
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:42.3239750Z 0ec4e89d335cd8e6c419f36059f04111ce3e76e5
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:42.3242850Z ##[endgroup]
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:42.3243870Z ##[group]Determining the checkout info
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:42.3246550Z ##[endgroup]
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:42.3266530Z [command]/opt/homebrew/bin/git sparse-checkout disable
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:42.3369000Z [command]/opt/homebrew/bin/git config --local --unset-all extensions.worktreeConfig
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:42.3562840Z ##[group]Checking out the ref
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:42.3568330Z [command]/opt/homebrew/bin/git checkout --progress --force -B codex/b8-http refs/remotes/origin/codex/b8-http
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:43.6366400Z Updating files:  17% (3446/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:43.6690270Z Updating files:  18% (3539/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:43.6941780Z Updating files:  19% (3736/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:43.7204270Z Updating files:  20% (3933/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:43.7636000Z Updating files:  21% (4129/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:43.8128970Z Updating files:  22% (4326/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:43.8477520Z Updating files:  23% (4523/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:43.8986520Z Updating files:  24% (4719/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:43.9438260Z Updating files:  25% (4916/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:43.9711670Z Updating files:  26% (5112/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:44.0539200Z Updating files:  27% (5309/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:44.1025150Z Updating files:  28% (5506/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:44.1621420Z Updating files:  29% (5702/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:44.2815740Z Updating files:  30% (5899/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:44.7615090Z Updating files:  31% (6095/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:44.7805910Z Updating files:  31% (6213/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:44.8124710Z Updating files:  32% (6292/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:44.8410980Z Updating files:  33% (6489/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:44.8635970Z Updating files:  34% (6685/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:44.8925880Z Updating files:  35% (6882/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:45.3775790Z Updating files:  36% (7078/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:45.4633980Z Updating files:  37% (7275/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:45.4907530Z Updating files:  37% (7288/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:45.5736740Z Updating files:  38% (7472/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:45.5903050Z Updating files:  39% (7668/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:45.6188370Z Updating files:  40% (7865/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:45.6528490Z Updating files:  41% (8062/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:45.7109530Z Updating files:  42% (8258/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:45.8051880Z Updating files:  43% (8455/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:45.8247720Z Updating files:  44% (8651/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:45.9036600Z Updating files:  45% (8848/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:45.9243270Z Updating files:  46% (9045/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:45.9467130Z Updating files:  47% (9241/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:45.9653860Z Updating files:  48% (9438/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:45.9873790Z Updating files:  49% (9634/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:46.0030270Z Updating files:  50% (9831/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:46.0221810Z Updating files:  51% (10028/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:46.0402300Z Updating files:  52% (10224/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:46.0584120Z Updating files:  53% (10421/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:46.0841630Z Updating files:  54% (10617/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:46.1026150Z Updating files:  55% (10814/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:46.1200660Z Updating files:  56% (11011/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:46.1323360Z Updating files:  57% (11207/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:46.1504130Z Updating files:  58% (11404/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:46.1674650Z Updating files:  59% (11600/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:46.1855890Z Updating files:  60% (11797/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:46.2056400Z Updating files:  61% (11994/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:46.2322580Z Updating files:  62% (12190/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:46.2560890Z Updating files:  63% (12387/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:46.2741520Z Updating files:  64% (12584/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:46.2908250Z Updating files:  65% (12780/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:46.3086820Z Updating files:  66% (12977/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:46.5550090Z Updating files:  67% (13173/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:46.8301850Z Updating files:  67% (13320/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:46.9666030Z Updating files:  68% (13370/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:47.1521060Z Updating files:  69% (13567/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:47.5171460Z Updating files:  70% (13763/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:47.6703700Z Updating files:  70% (13809/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:48.0557540Z Updating files:  71% (13960/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:48.0832020Z Updating files:  72% (14156/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:48.3844220Z Updating files:  73% (14353/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:48.4051840Z Updating files:  73% (14493/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:48.5802730Z Updating files:  74% (14550/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:48.6055200Z Updating files:  75% (14746/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:49.1085850Z Updating files:  76% (14943/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:49.5163970Z Updating files:  77% (15139/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:49.5393720Z Updating files:  77% (15207/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:49.5777580Z Updating files:  78% (15336/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:49.6420880Z Updating files:  79% (15533/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:49.6712970Z Updating files:  80% (15729/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:50.6743910Z Updating files:  81% (15926/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:50.8680600Z Updating files:  81% (16057/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:50.8898720Z Updating files:  82% (16123/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:50.9180980Z Updating files:  83% (16319/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:50.9423390Z Updating files:  84% (16516/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:51.1799860Z Updating files:  85% (16712/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:51.2122140Z Updating files:  86% (16909/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:51.2698200Z Updating files:  87% (17106/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:51.3012920Z Updating files:  88% (17302/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:51.7599190Z Updating files:  89% (17499/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:51.8455560Z Updating files:  89% (17523/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:51.8705570Z Updating files:  90% (17695/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:51.9380570Z Updating files:  91% (17892/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:52.0366010Z Updating files:  92% (18089/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:52.0916430Z Updating files:  93% (18285/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:52.3915390Z Updating files:  94% (18482/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:52.6328970Z Updating files:  94% (18638/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:53.3941220Z Updating files:  95% (18678/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:53.8161470Z Updating files:  95% (18771/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:54.9970390Z Updating files:  96% (18875/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:55.4050280Z Updating files:  96% (18972/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:55.7737660Z Updating files:  96% (19018/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:55.9440800Z Updating files:  97% (19072/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:56.0132340Z Updating files:  98% (19268/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:56.0587440Z Updating files:  99% (19465/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:56.0589170Z Updating files: 100% (19661/19661)
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:56.0590080Z Updating files: 100% (19661/19661), done.
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:56.1351750Z Switched to a new branch 'codex/b8-http'
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:56.1363590Z branch 'codex/b8-http' set up to track 'origin/codex/b8-http'.
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:56.1465950Z ##[endgroup]
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:56.1672990Z [command]/opt/homebrew/bin/git log -1 --format=%H
+Native differential regression (macOS)	Checkout	2026-12-12T12:11:56.1847440Z 0ec4e89d335cd8e6c419f36059f04111ce3e76e5
+Native differential regression (macOS)	Validate controlled measurement selection	﻿2026-12-12T12:11:56.2450500Z ##[group]Run python tools/gates/b2-a6-selection.py
+Native differential regression (macOS)	Validate controlled measurement selection	2026-12-12T12:11:56.2450930Z ^[[36;1mpython tools/gates/b2-a6-selection.py^[[0m
+Native differential regression (macOS)	Validate controlled measurement selection	2026-12-12T12:11:56.2609260Z shell: /usr/local/bin/pwsh -command ". '{0}'"
+Native differential regression (macOS)	Validate controlled measurement selection	2026-12-12T12:11:56.2609650Z env:
+Native differential regression (macOS)	Validate controlled measurement selection	2026-12-12T12:11:56.2613710Z   XIAO_CI_FULL: 0
+Native differential regression (macOS)	Validate controlled measurement selection	2026-12-12T12:11:56.2614050Z   XIAO_B1_F10: 0
+Native differential regression (macOS)	Validate controlled measurement selection	2026-12-12T12:11:56.2614350Z   XIAO_B2_A_PERF: 0
+Native differential regression (macOS)	Validate controlled measurement selection	2026-12-12T12:11:56.2617480Z ##[endgroup]
+Native differential regression (macOS)	Validate controlled measurement selection	2026-12-12T12:11:58.4305160Z {"measurement_mode": "off"}
+Native differential regression (macOS)	Setup Rust	﻿2026-12-12T12:11:58.6818870Z ##[group]Run dtolnay/rust-toolchain@1.96.0
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.6819280Z with:
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.6819580Z env:
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.6819810Z   XIAO_CI_FULL: 0
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.6820170Z   XIAO_B1_F10: 0
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.6820400Z   XIAO_B2_A_PERF: 0
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.6821160Z ##[endgroup]
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.6888160Z ##[start-action display=Parse toolchain version;id=__dtolnay_rust-toolchain.parse]
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.7019070Z ##[group]Run if [[ -z $toolchain ]]; then
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.7019380Z ^[[36;1mif [[ -z $toolchain ]]; then^[[0m
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.7019790Z ^[[36;1m  # GitHub does not enforce `required: true` inputs itself. https://github.com/actions/runner/issues/1070^[[0m
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.7020220Z ^[[36;1m  echo "'toolchain' is a required input" >&2^[[0m
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.7020430Z ^[[36;1m  exit 1^[[0m
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.7020680Z ^[[36;1melif [[ $toolchain =~ ^stable' '[0-9]+' '(year|month|week|day)s?' 'ago$ ]]; then^[[0m
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.7021000Z ^[[36;1m  if [[ macOS == macOS ]]; then^[[0m
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.7021490Z ^[[36;1m    echo "toolchain=1.$((($(date -v-$(sed 's/stable \([0-9]*\) \(.\).*/\1\2/' <<< $toolchain) +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT^[[0m
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.7021890Z ^[[36;1m  else^[[0m
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.7022190Z ^[[36;1m    echo "toolchain=1.$((($(date --date "${toolchain#stable }" +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT^[[0m
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.7022550Z ^[[36;1m  fi^[[0m
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.7022790Z ^[[36;1melif [[ $toolchain =~ ^stable' 'minus' '[0-9]+' 'releases?$ ]]; then^[[0m
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.7023240Z ^[[36;1m  echo "toolchain=1.$((($(date +%s)/60/60/24-16569)/7/6-${toolchain//[^0-9]/}))" >> $GITHUB_OUTPUT^[[0m
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.7023630Z ^[[36;1melif [[ $toolchain =~ ^1\.[0-9]+$ ]]; then^[[0m
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.7024060Z ^[[36;1m  echo "toolchain=1.$((i=${toolchain#1.}, c=($(date +%s)/60/60/24-16569)/7/6, i+9*i*(10*i<=c)+90*i*(100*i<=c)))" >> $GITHUB_OUTPUT^[[0m
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.7024470Z ^[[36;1melse^[[0m
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.7024610Z ^[[36;1m  delimiter=EOF^[[0m
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.7024870Z ^[[36;1m  while [[ $toolchain == *$delimiter* ]]; do delimiter+=_; done^[[0m
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.7025380Z ^[[36;1m  printf 'toolchain<<%s\n%s\n%s\n' "$delimiter" "$toolchain" "$delimiter" >> $GITHUB_OUTPUT^[[0m
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.7025720Z ^[[36;1mfi^[[0m
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.7062720Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.7063040Z env:
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.7063210Z   XIAO_CI_FULL: 0
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.7063420Z   XIAO_B1_F10: 0
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.7063600Z   XIAO_B2_A_PERF: 0
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.7063760Z   toolchain: 1.96.0
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.7063900Z ##[endgroup]
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.7343570Z ##[end-action id=__dtolnay_rust-toolchain.parse;outcome=success;conclusion=success;duration_ms=45]
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.7346910Z ##[start-action display=Set $CARGO_HOME;id=__dtolnay_rust-toolchain.__run]
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.7367930Z ##[group]Run echo CARGO_HOME=${CARGO_HOME:-"$HOME/.cargo"} >> $GITHUB_ENV
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.7368350Z ^[[36;1mecho CARGO_HOME=${CARGO_HOME:-"$HOME/.cargo"} >> $GITHUB_ENV^[[0m
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.7397030Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.7397290Z env:
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.7397440Z   XIAO_CI_FULL: 0
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.7398040Z   XIAO_B1_F10: 0
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.7398220Z   XIAO_B2_A_PERF: 0
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.7398410Z ##[endgroup]
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.7636830Z ##[end-action id=__dtolnay_rust-toolchain.__run;outcome=success;conclusion=success;duration_ms=28]
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.7638730Z ##[start-action display=Install rustup if needed;id=__dtolnay_rust-toolchain.__run_2]
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.7657600Z ##[group]Run if ! command -v rustup &>/dev/null; then
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.7658000Z ^[[36;1mif ! command -v rustup &>/dev/null; then^[[0m
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.7658610Z ^[[36;1m  curl --proto '=https' --tlsv1.2 --retry 10 --retry-connrefused --location --silent --show-error --fail https://sh.rustup.rs | sh -s -- --default-toolchain none -y^[[0m
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.7659210Z ^[[36;1m  echo "$CARGO_HOME/bin" >> $GITHUB_PATH^[[0m
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.7659760Z ^[[36;1mfi^[[0m
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.7686720Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.7686980Z env:
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.7687150Z   XIAO_CI_FULL: 0
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.7687310Z   XIAO_B1_F10: 0
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.7687440Z   XIAO_B2_A_PERF: 0
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.7687610Z   CARGO_HOME: /Users/runner/.cargo
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.7687800Z ##[endgroup]
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.7905780Z ##[end-action id=__dtolnay_rust-toolchain.__run_2;outcome=success;conclusion=success;duration_ms=26]
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.7907860Z ##[start-action display=Install rustup if needed on windows;id=__dtolnay_rust-toolchain.__run_3]
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.7912780Z ##[end-action id=__dtolnay_rust-toolchain.__run_3;outcome=skipped;conclusion=skipped;duration_ms=0]
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.7925800Z ##[start-action display=rustup toolchain install 1.96.0;id=__dtolnay_rust-toolchain.__run_4]
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.7954890Z ##[group]Run set -f  # split targets and components on commas and whitespace, without glob expansion
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.7955460Z ^[[36;1mset -f  # split targets and components on commas and whitespace, without glob expansion^[[0m
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.7955850Z ^[[36;1mflags=()^[[0m
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.7956060Z ^[[36;1mfor t in ${targets//,/ }; do flags+=(--target "$t"); done^[[0m
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.7956380Z ^[[36;1mfor c in ${components//,/ }; do flags+=(--component "$c"); done^[[0m
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.7956780Z ^[[36;1mif [[ $toolchain == nightly && -n $components ]]; then flags+=(--allow-downgrade); fi^[[0m
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.7957140Z ^[[36;1mlog=$(mktemp)^[[0m
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.7957310Z ^[[36;1mtrap 'rm -f "$log"' EXIT^[[0m
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.7957510Z ^[[36;1mfor attempt in 1 2 3 4 5; do^[[0m
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.7957950Z ^[[36;1m  if rustup toolchain install "$toolchain" "${flags[@]}" --profile minimal --no-self-update --force-non-host 2>&1 | tee "$log"; then^[[0m
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.7958470Z ^[[36;1m    break^[[0m
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.7958620Z ^[[36;1m  else^[[0m
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.7958750Z ^[[36;1m    status=$?^[[0m
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.7958900Z ^[[36;1m  fi^[[0m
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.7959110Z ^[[36;1m  if [[ $attempt == 5 ]] || ! grep -Fq 'checksum failed for ' "$log" \^[[0m
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.7959550Z ^[[36;1m      || ! grep -Fq 'this is likely due to an ongoing update of the official release server' "$log"; then^[[0m
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.7959900Z ^[[36;1m    exit "$status"^[[0m
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.7960070Z ^[[36;1m  fi^[[0m
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.7960320Z ^[[36;1m  echo "Retrying rustup toolchain install in 30 seconds (retry $attempt of 4)" >&2^[[0m
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.7960750Z ^[[36;1m  sleep 30^[[0m
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.7960900Z ^[[36;1mdone^[[0m
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.8002590Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.8002870Z env:
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.8003080Z   XIAO_CI_FULL: 0
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.8003210Z   XIAO_B1_F10: 0
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.8003350Z   XIAO_B2_A_PERF: 0
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.8003540Z   CARGO_HOME: /Users/runner/.cargo
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.8003740Z   toolchain: 1.96.0
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.8003910Z   targets:
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.8004050Z   components:
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.8004220Z   RUSTUP_PERMIT_COPY_RENAME: 1
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.8004400Z ##[endgroup]
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.8739490Z info: syncing channel updates for 1.96.0-aarch64-apple-darwin
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.9837480Z info: latest update on 2026-05-28 for version 1.96.0 (ac68faa20 2026-05-25)
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:11:58.9841980Z info: downloading 3 components
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:05.9789170Z
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.1072720Z   1.96.0-aarch64-apple-darwin installed - rustc 1.96.0 (ac68faa20 2026-05-25)
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.1073190Z
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.1073590Z info: self-update is disabled for this build of rustup
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.1074020Z info: any updates to rustup will need to be fetched with your system package manager
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.1426480Z ##[end-action id=__dtolnay_rust-toolchain.__run_4;outcome=success;conclusion=success;duration_ms=7349]
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.1438880Z ##[start-action display=rustup default 1.96.0;id=__dtolnay_rust-toolchain.__run_5]
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.1466050Z ##[group]Run rustup default "$toolchain" --force-non-host
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.1466600Z ^[[36;1mrustup default "$toolchain" --force-non-host^[[0m
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.1508060Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.1508520Z env:
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.1508750Z   XIAO_CI_FULL: 0
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.1508950Z   XIAO_B1_F10: 0
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.1509210Z   XIAO_B2_A_PERF: 0
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.1509390Z   CARGO_HOME: /Users/runner/.cargo
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.1509660Z   toolchain: 1.96.0
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.1509850Z ##[endgroup]
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.2080510Z info: using existing install for 1.96.0-aarch64-apple-darwin
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.2113250Z info: default toolchain set to 1.96.0-aarch64-apple-darwin
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.2113540Z
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.2205870Z   1.96.0-aarch64-apple-darwin unchanged - rustc 1.96.0 (ac68faa20 2026-05-25)
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.2206270Z
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.2218810Z ##[end-action id=__dtolnay_rust-toolchain.__run_5;outcome=success;conclusion=success;duration_ms=77]
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.2222440Z ##[start-action display=Create cachekey;id=__dtolnay_rust-toolchain.rustc-version]
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.2242500Z ##[group]Run DATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.2243340Z ^[[36;1mDATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')^[[0m
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.2244040Z ^[[36;1mHASH=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-hash: //p')^[[0m
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.2244500Z ^[[36;1mecho "cachekey=$(echo $DATE$HASH | head -c12)" >> $GITHUB_OUTPUT^[[0m
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.2273330Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.2273720Z env:
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.2274010Z   XIAO_CI_FULL: 0
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.2274210Z   XIAO_B1_F10: 0
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.2274490Z   XIAO_B2_A_PERF: 0
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.2274750Z   CARGO_HOME: /Users/runner/.cargo
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.2275090Z   toolchain: 1.96.0
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.2275290Z ##[endgroup]
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.3257360Z ##[end-action id=__dtolnay_rust-toolchain.rustc-version;outcome=success;conclusion=success;duration_ms=103]
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.3261080Z ##[start-action display=Disable incremental compilation;id=__dtolnay_rust-toolchain.__run_6]
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.3325690Z ##[group]Run if [ -z "${CARGO_INCREMENTAL+set}" ]; then
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.3326100Z ^[[36;1mif [ -z "${CARGO_INCREMENTAL+set}" ]; then^[[0m
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.3326520Z ^[[36;1m  echo CARGO_INCREMENTAL=0 >> $GITHUB_ENV^[[0m
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.3326870Z ^[[36;1mfi^[[0m
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.3358870Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.3359200Z env:
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.3359450Z   XIAO_CI_FULL: 0
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.3359670Z   XIAO_B1_F10: 0
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.3359890Z   XIAO_B2_A_PERF: 0
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.3360160Z   CARGO_HOME: /Users/runner/.cargo
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.3360450Z ##[endgroup]
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.3756950Z ##[end-action id=__dtolnay_rust-toolchain.__run_6;outcome=success;conclusion=success;duration_ms=49]
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.3776510Z ##[start-action display=Enable colors in Cargo output;id=__dtolnay_rust-toolchain.__run_7]
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.3821090Z ##[group]Run if [ -z "${CARGO_TERM_COLOR+set}" ]; then
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.3821940Z ^[[36;1mif [ -z "${CARGO_TERM_COLOR+set}" ]; then^[[0m
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.3822700Z ^[[36;1m  echo CARGO_TERM_COLOR=always >> $GITHUB_ENV^[[0m
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.3823340Z ^[[36;1mfi^[[0m
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.3885030Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.3885580Z env:
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.3885810Z   XIAO_CI_FULL: 0
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.3886030Z   XIAO_B1_F10: 0
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.3886230Z   XIAO_B2_A_PERF: 0
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.3886440Z   CARGO_HOME: /Users/runner/.cargo
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.3886670Z   CARGO_INCREMENTAL: 0
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.3886830Z ##[endgroup]
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.4252610Z ##[end-action id=__dtolnay_rust-toolchain.__run_7;outcome=success;conclusion=success;duration_ms=47]
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.4259200Z ##[start-action display=Enable Cargo sparse registry;id=__dtolnay_rust-toolchain.__run_8]
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.4290510Z ##[group]Run # implemented in 1.66, stabilized in 1.68, made default in 1.70
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.4290960Z ^[[36;1m# implemented in 1.66, stabilized in 1.68, made default in 1.70^[[0m
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.4291560Z ^[[36;1mif [ -z "${CARGO_REGISTRIES_CRATES_IO_PROTOCOL+set}" -o -f "/Users/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol ]; then^[[0m
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.4292150Z ^[[36;1m  if rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[89]\.'; then^[[0m
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.4292640Z ^[[36;1m    touch "/Users/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol || true^[[0m
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.4293080Z ^[[36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=sparse >> $GITHUB_ENV^[[0m
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.4293600Z ^[[36;1m  elif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[67]\.'; then^[[0m
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.4294170Z ^[[36;1m    touch "/Users/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol || true^[[0m
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.4294750Z ^[[36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=git >> $GITHUB_ENV^[[0m
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.4295100Z ^[[36;1m  fi^[[0m
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.4295240Z ^[[36;1mfi^[[0m
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.4324690Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.4324970Z env:
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.4325120Z   XIAO_CI_FULL: 0
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.4325280Z   XIAO_B1_F10: 0
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.4325430Z   XIAO_B2_A_PERF: 0
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.4325610Z   CARGO_HOME: /Users/runner/.cargo
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.4325810Z   CARGO_INCREMENTAL: 0
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.4325990Z   CARGO_TERM_COLOR: always
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.4326160Z   toolchain: 1.96.0
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.4326330Z ##[endgroup]
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.5188300Z ##[end-action id=__dtolnay_rust-toolchain.__run_8;outcome=success;conclusion=success;duration_ms=92]
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.5191160Z ##[start-action display=Work around spurious network errors in curl 8.0;id=__dtolnay_rust-toolchain.__run_9]
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.5217610Z ##[group]Run # https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.5218350Z ^[[36;1m# https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation^[[0m
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.5218870Z ^[[36;1mif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.7[01]\.'; then^[[0m
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.5219330Z ^[[36;1m  echo CARGO_HTTP_MULTIPLEXING=false >> $GITHUB_ENV^[[0m
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.5219570Z ^[[36;1mfi^[[0m
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.5248630Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.5248950Z env:
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.5249120Z   XIAO_CI_FULL: 0
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.5249310Z   XIAO_B1_F10: 0
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.5249460Z   XIAO_B2_A_PERF: 0
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.5249640Z   CARGO_HOME: /Users/runner/.cargo
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.5249840Z   CARGO_INCREMENTAL: 0
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.5250020Z   CARGO_TERM_COLOR: always
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.5250190Z   toolchain: 1.96.0
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.5250350Z ##[endgroup]
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.5791010Z ##[end-action id=__dtolnay_rust-toolchain.__run_9;outcome=success;conclusion=success;duration_ms=59]
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.5794420Z ##[start-action display=rustc +1.96.0 --version --verbose;id=__dtolnay_rust-toolchain.__run_10]
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.5814250Z ##[group]Run rustc +"$toolchain" --version --verbose
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.5814580Z ^[[36;1mrustc +"$toolchain" --version --verbose^[[0m
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.5843640Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.5843910Z env:
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.5844050Z   XIAO_CI_FULL: 0
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.5844210Z   XIAO_B1_F10: 0
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.5844370Z   XIAO_B2_A_PERF: 0
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.5844550Z   CARGO_HOME: /Users/runner/.cargo
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.5844740Z   CARGO_INCREMENTAL: 0
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.5844920Z   CARGO_TERM_COLOR: always
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.5845370Z   toolchain: 1.96.0
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.5845540Z ##[endgroup]
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.6398690Z rustc 1.96.0 (ac68faa20 2026-05-25)
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.6399150Z binary: rustc
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.6399420Z commit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.6399680Z commit-date: 2026-05-25
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.6399880Z host: aarch64-apple-darwin
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.6400070Z release: 1.96.0
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.6403350Z LLVM version: 22.1.2
+Native differential regression (macOS)	Setup Rust	2026-12-12T12:12:06.6414700Z ##[end-action id=__dtolnay_rust-toolchain.__run_10;outcome=success;conclusion=success;duration_ms=61]
+Native differential regression (macOS)	Configure locked Cargo and numeric environment	﻿2026-12-12T12:12:06.6457890Z ##[group]Run python tools/gates/controlled-cargo.py --install
+Native differential regression (macOS)	Configure locked Cargo and numeric environment	2026-12-12T12:12:06.6458390Z ^[[36;1mpython tools/gates/controlled-cargo.py --install^[[0m
+Native differential regression (macOS)	Configure locked Cargo and numeric environment	2026-12-12T12:12:06.6477320Z shell: /usr/local/bin/pwsh -command ". '{0}'"
+Native differential regression (macOS)	Configure locked Cargo and numeric environment	2026-12-12T12:12:06.6477560Z env:
+Native differential regression (macOS)	Configure locked Cargo and numeric environment	2026-12-12T12:12:06.6477720Z   XIAO_CI_FULL: 0
+Native differential regression (macOS)	Configure locked Cargo and numeric environment	2026-12-12T12:12:06.6477870Z   XIAO_B1_F10: 0
+Native differential regression (macOS)	Configure locked Cargo and numeric environment	2026-12-12T12:12:06.6478040Z   XIAO_B2_A_PERF: 0
+Native differential regression (macOS)	Configure locked Cargo and numeric environment	2026-12-12T12:12:06.6478210Z   CARGO_HOME: /Users/runner/.cargo
+Native differential regression (macOS)	Configure locked Cargo and numeric environment	2026-12-12T12:12:06.6478430Z   CARGO_INCREMENTAL: 0
+Native differential regression (macOS)	Configure locked Cargo and numeric environment	2026-12-12T12:12:06.6478650Z   CARGO_TERM_COLOR: always
+Native differential regression (macOS)	Configure locked Cargo and numeric environment	2026-12-12T12:12:06.6478850Z ##[endgroup]
+Native differential regression (macOS)	Configure locked Cargo and numeric environment	2026-12-12T12:12:07.0603880Z {"cargo_control_directory": "/Users/runner/work/_temp/xiao-controlled-cargo-aea4b327593343e3a6912985c99a2852", "delegate": "/opt/homebrew/opt/rustup/bin/cargo", "scope": "\u4ec5\u5f53\u524dCI\u4f5c\u4e1a\u540e\u7eed\u6b65\u9aa4\uff1b\u4e0d\u6539\u5168\u5c40\u73af\u5883\u6216Cargo\u914d\u7f6e"}
+Native differential regression (macOS)	Cache Rust dependencies	﻿2026-12-12T12:12:07.1621470Z ##[group]Run Swatinem/rust-cache@v2
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:07.1621830Z with:
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:07.1622040Z   workspaces: core/rust -> target
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:07.1622320Z   cache-workspace-crates: true
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:07.1622580Z   cache-on-failure: true
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:07.1622780Z   key: ci-ops-v1-native-regression
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:07.1622960Z   save-if: true
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:07.1623120Z   prefix-key: v0-rust
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:07.1623280Z   add-job-id-key: true
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:07.1623480Z   add-rust-environment-hash-key: true
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:07.1623680Z   cache-targets: true
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:07.1623970Z   cache-all-crates: false
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:07.1624150Z   cache-provider: github
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:07.1624320Z   cache-bin: true
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:07.1624480Z   lookup-only: false
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:07.1624680Z   cmd-format: {0}
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:07.1624830Z env:
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:07.1624960Z   XIAO_CI_FULL: 0
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:07.1625120Z   XIAO_B1_F10: 0
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:07.1625260Z   XIAO_B2_A_PERF: 0
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:07.1625450Z   CARGO_HOME: /Users/runner/.cargo
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:07.1625670Z   CARGO_INCREMENTAL: 0
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:07.1625840Z   CARGO_TERM_COLOR: always
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:07.1626000Z ##[endgroup]
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:08.8233120Z ##[group]Cache Configuration
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:08.8238880Z Cache Provider:
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:08.8239260Z     github
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:08.8239530Z Workspaces:
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:08.8239920Z     /Users/runner/work/Xiao/Xiao/core/rust
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:08.8240190Z Cache Paths:
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:08.8240410Z     /Users/runner/.cargo/bin
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:08.8240670Z     /Users/runner/.cargo/.crates.toml
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:08.8243540Z     /Users/runner/.cargo/.crates2.json
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:08.8244030Z     /Users/runner/.cargo/registry
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:08.8244370Z     /Users/runner/.cargo/git
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:08.8244770Z     /Users/runner/work/Xiao/Xiao/core/rust/target
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:08.8245230Z Restore Key:
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:08.8246020Z     v0-rust-ci-ops-v1-native-regression-native-regression-Darwin-arm64-876f0bc0
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:08.8246790Z Cache Key:
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:08.8247220Z     v0-rust-ci-ops-v1-native-regression-native-regression-Darwin-arm64-876f0bc0-7608b64b
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:08.8247830Z .. Prefix:
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:08.8255000Z   - v0-rust-ci-ops-v1-native-regression-native-regression-Darwin-arm64
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:08.8256660Z .. Environment considered:
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:08.8256930Z   - Rust Versions:
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:08.8257540Z     - 1.100.1 aarch64-apple-darwin 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:08.8257980Z     - 1.96.0 aarch64-apple-darwin ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:08.8258400Z   - CARGO_HOME
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:08.8258620Z   - CARGO_INCREMENTAL
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:08.8258890Z   - CARGO_TERM_COLOR
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:08.8259120Z .. Lockfiles considered:
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:08.8259490Z   - /Users/runner/work/Xiao/Xiao/.cargo/config.toml
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:08.8259880Z   - /Users/runner/work/Xiao/Xiao/core/rust/Cargo.lock
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:08.8260430Z   - /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-artifacts/Cargo.toml
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:08.8260960Z   - /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-bytecode/Cargo.toml
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:08.8261520Z   - /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-codegen-llvm/Cargo.toml
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:08.8262100Z   - /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-config/Cargo.toml
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:08.8262630Z   - /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-diagnostics/Cargo.toml
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:08.8263220Z   - /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-doc-coverage-rust/Cargo.toml
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:08.8263760Z   - /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-driver/Cargo.toml
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:08.8264330Z   - /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-i18n/Cargo.toml
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:08.8264820Z   - /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-intrinsics/Cargo.toml
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:08.8265310Z   - /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-ir/Cargo.toml
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:08.8266830Z   - /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-lifetime/Cargo.toml
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:08.8267270Z   - /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-lock/Cargo.toml
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:08.8267770Z   - /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-modules/Cargo.toml
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:08.8268270Z   - /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-optimizer/Cargo.toml
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:08.8268810Z   - /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-package/Cargo.toml
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:08.8270600Z   - /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-platform/Cargo.toml
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:08.8272220Z   - /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-runtime-abi/Cargo.toml
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:08.8272740Z   - /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-runtime-http/Cargo.toml
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:08.8273480Z   - /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-runtime/Cargo.toml
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:08.8273990Z   - /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-source/Cargo.toml
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:08.8277650Z   - /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-standard-library/Cargo.toml
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:08.8278260Z   - /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-syntax/Cargo.toml
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:08.8279050Z   - /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-types/Cargo.toml
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:08.8280550Z   - /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-vm/Cargo.toml
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:08.8281140Z   - /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-xar/Cargo.toml
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:08.8281740Z   - /Users/runner/work/Xiao/Xiao/core/rust/rust-toolchain.toml
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:08.8285890Z ##[endgroup]
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:08.8287290Z
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:08.8287490Z ... Restoring cache ...
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:08.9360440Z Cache hit for: v0-rust-ci-ops-v1-native-regression-native-regression-Darwin-arm64-876f0bc0-7608b64b
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:09.9899770Z Received 167772160 of 301541060 (55.6%), 159.7 MBs/sec
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:10.9112750Z Received 301541060 of 301541060 (100.0%), 150.2 MBs/sec
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:10.9117850Z Cache Size: ~288 MB (301541060 B)
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:10.9239690Z [command]/opt/homebrew/bin/gtar -xf /Users/runner/work/_temp/fedcc0d2-e288-4f98-9d95-857de0459cbc/cache.tzst -P -C /Users/runner/work/Xiao/Xiao --delay-directory-restore --use-compress-program unzstd
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:14.6930010Z Cache restored successfully
+Native differential regression (macOS)	Cache Rust dependencies	2026-12-12T12:12:14.6976770Z Restored from cache key "v0-rust-ci-ops-v1-native-regression-native-regression-Darwin-arm64-876f0bc0-7608b64b" full match: true.
+Native differential regression (macOS)	Record Rust cache restore	﻿2026-12-12T12:12:14.7295620Z ##[group]Run "Rust cache exact hit: $env:CACHE_HIT; tier full: $env:XIAO_CI_FULL" >> $env:GITHUB_STEP_SUMMARY
+Native differential regression (macOS)	Record Rust cache restore	2026-12-12T12:12:14.7296910Z ^[[36;1m"Rust cache exact hit: $env:CACHE_HIT; tier full: $env:XIAO_CI_FULL" >> $env:GITHUB_STEP_SUMMARY^[[0m
+Native differential regression (macOS)	Record Rust cache restore	2026-12-12T12:12:14.7297620Z ^[[36;1m"Target: core/rust/target (includes fixed and b8-fixture subdirectories)." >> $env:GITHUB_STEP_SUMMARY^[[0m
+Native differential regression (macOS)	Record Rust cache restore	2026-12-12T12:12:14.7348380Z shell: /usr/local/bin/pwsh -command ". '{0}'"
+Native differential regression (macOS)	Record Rust cache restore	2026-12-12T12:12:14.7349410Z env:
+Native differential regression (macOS)	Record Rust cache restore	2026-12-12T12:12:14.7349810Z   XIAO_CI_FULL: 0
+Native differential regression (macOS)	Record Rust cache restore	2026-12-12T12:12:14.7350380Z   XIAO_B1_F10: 0
+Native differential regression (macOS)	Record Rust cache restore	2026-12-12T12:12:14.7350930Z   XIAO_B2_A_PERF: 0
+Native differential regression (macOS)	Record Rust cache restore	2026-12-12T12:12:14.7351650Z   CARGO_HOME: /Users/runner/.cargo
+Native differential regression (macOS)	Record Rust cache restore	2026-12-12T12:12:14.7352290Z   CARGO_INCREMENTAL: 0
+Native differential regression (macOS)	Record Rust cache restore	2026-12-12T12:12:14.7352860Z   CARGO_TERM_COLOR: always
+Native differential regression (macOS)	Record Rust cache restore	2026-12-12T12:12:14.7353550Z   CACHE_ON_FAILURE: true
+Native differential regression (macOS)	Record Rust cache restore	2026-12-12T12:12:14.7354250Z   CACHE_HIT: true
+Native differential regression (macOS)	Record Rust cache restore	2026-12-12T12:12:14.7355090Z ##[endgroup]
+Native differential regression (macOS)	Setup macOS native tools	﻿2026-12-12T12:12:15.2428370Z ##[group]Run set -euo pipefail
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:15.2428700Z ^[[36;1mset -euo pipefail^[[0m
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:15.2428960Z ^[[36;1mbrew install llvm^[[0m
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:15.2429300Z ^[[36;1mllvm_root="$(brew --prefix llvm)"^[[0m
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:15.2429620Z ^[[36;1mexport XIAO_CLANG="$llvm_root/bin/clang"^[[0m
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:15.2430050Z ^[[36;1mexport XIAO_LLVM_AS="$llvm_root/bin/llvm-as"^[[0m
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:15.2430340Z ^[[36;1mexport XIAO_LLC="$llvm_root/bin/llc"^[[0m
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:15.2430740Z ^[[36;1mexport XIAO_STRIP="$llvm_root/bin/llvm-strip"^[[0m
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:15.2431260Z ^[[36;1mexport XIAO_TARGET_TRIPLE="$(rustc -vV | sed -n 's/^host: //p')"^[[0m
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:15.2431620Z ^[[36;1mtest -x "$XIAO_CLANG"^[[0m
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:15.2431960Z ^[[36;1mtest -x "$XIAO_LLVM_AS"^[[0m
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:15.2432230Z ^[[36;1mtest -x "$XIAO_LLC"^[[0m
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:15.2432490Z ^[[36;1mtest -x "$XIAO_STRIP"^[[0m
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:15.2433090Z ^[[36;1mprintf '%s\n' "XIAO_CLANG=$XIAO_CLANG" "XIAO_LLVM_AS=$XIAO_LLVM_AS" "XIAO_LLC=$XIAO_LLC" "XIAO_STRIP=$XIAO_STRIP" "XIAO_TARGET_TRIPLE=$XIAO_TARGET_TRIPLE" >> "$GITHUB_ENV"^[[0m
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:15.2467950Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:15.2468250Z env:
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:15.2468440Z   XIAO_CI_FULL: 0
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:15.2468610Z   XIAO_B1_F10: 0
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:15.2468780Z   XIAO_B2_A_PERF: 0
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:15.2468970Z   CARGO_HOME: /Users/runner/.cargo
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:15.2469220Z   CARGO_INCREMENTAL: 0
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:15.2469440Z   CARGO_TERM_COLOR: always
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:15.2469640Z   CACHE_ON_FAILURE: true
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:15.2469870Z   XIAO_B3_JOB_ID: 150626661406
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:15.2470060Z ##[endgroup]
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:18.9022600Z ^[[32m==>^[[0m ^[[1mDownloading bottle manifests^[[0m
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:18.9094880Z ✔︎ Bottle Manifest llvm (23.1.7_1)
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:18.9683970Z ^[[34m==>^[[0m ^[[1mWould install 1 formula:^[[0m
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:18.9695640Z llvm 23.1.7_1 (456.2MB)
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:18.9699120Z ^[[34m==>^[[0m ^[[1mWould install 1 dependency for llvm:^[[0m
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:18.9699890Z z3 5.5.0
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:18.9879470Z ^[[32m==>^[[0m ^[[1mFetching downloads for: ^[[32mllvm^[[39m^[[0m
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:19.4351770Z ✔︎ Bottle Manifest z3 (5.5.0)
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:23.4566690Z ✔︎ Bottle z3 (5.5.0)
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:30.4541190Z ✔︎ Bottle llvm (23.1.7_1)
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:30.4724300Z ^[[32m==>^[[0m ^[[1mInstalling llvm dependency: ^[[32mz3^[[39m (5.5.0)^[[0m
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:30.4794330Z ^[[34m==>^[[0m ^[[1mPouring z3--5.5.0.arm64_sequoia.bottle.tar.gz^[[0m
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:31.8592270Z 🍺  /opt/homebrew/Cellar/z3/5.5.0: 173 files, 48.9MB
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:31.8594010Z ^[[32m==>^[[0m ^[[1mInstalling ^[[32mllvm^[[39m^[[0m
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:31.8595870Z ^[[34m==>^[[0m ^[[1mPouring llvm--23.1.7_1.arm64_sequoia.bottle.tar.gz^[[0m
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:42.9765130Z 🍺  /opt/homebrew/Cellar/llvm/23.1.7_1: 9,338 files, 1.9GB
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:42.9766560Z ^[[32m==>^[[0m ^[[1mCaveats^[[0m
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:42.9766910Z ^[[34m==>^[[0m ^[[1mllvm^[[0m
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:42.9767450Z CLANG_CONFIG_FILE_SYSTEM_DIR: /opt/homebrew/etc/clang
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:42.9769220Z CLANG_CONFIG_FILE_USER_DIR:   ~/.config/clang
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:42.9769820Z
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:42.9770070Z LLD and LLDB are now provided in separate formulae:
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:42.9770700Z   brew install lld
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:42.9771600Z   brew install lldb
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:42.9771990Z
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:42.9772470Z Z3 solver support will be removed in LLVM 24 as it is unsupported upstream,
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:42.9773290Z see https://github.com/llvm/llvm-project/pull/205370
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:42.9773610Z
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:42.9773960Z Using `clang`, `clang++`, etc., requires a CLT installation at `/Library/Developer/CommandLineTools`.
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:42.9774680Z If you don't want to install the CLT, you can write appropriate configuration files pointing to your
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:42.9775340Z SDK at ~/.config/clang.
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:42.9775600Z
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:42.9775760Z To use the bundled libunwind please use the following LDFLAGS:
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:42.9776310Z   LDFLAGS="-L/opt/homebrew/opt/llvm/lib/unwind -lunwind"
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:42.9778560Z
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:42.9778820Z To use the bundled libc++ please use the following LDFLAGS:
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:42.9779720Z   LDFLAGS="-L/opt/homebrew/opt/llvm/lib/c++ -L/opt/homebrew/opt/llvm/lib/unwind -lunwind"
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:42.9780420Z Features newer than system libc++ will require the following define to enable
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:42.9781030Z (support for this may be removed in a future major LLVM release):
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:42.9781470Z   CPPFLAGS="-D_LIBCPP_DISABLE_AVAILABILITY"
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:42.9781750Z
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:42.9782110Z NOTE: You probably want to use the libunwind and libc++ provided by macOS unless you know what you're doing.
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:42.9782580Z
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:42.9782820Z llvm is keg-only, which means it was not symlinked into /opt/homebrew,
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:42.9783360Z because macOS already provides this software and installing another version in
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:42.9783930Z parallel can cause all kinds of trouble.
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:42.9784190Z
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:42.9784300Z If you need to have llvm first in your PATH, run:
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:42.9784900Z   printf '%s\n' export\ PATH\=/opt/homebrew/opt/llvm/bin:\$PATH >> /Users/runner/.bash_profile
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:42.9785360Z
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:42.9785560Z For compilers to find llvm you may need to set:
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:42.9786460Z   export LDFLAGS=-L/opt/homebrew/opt/llvm/lib
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:42.9787020Z   export CPPFLAGS=-I/opt/homebrew/opt/llvm/include
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:42.9787300Z
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:42.9787490Z For cmake to find llvm you may need to set:
+Native differential regression (macOS)	Setup macOS native tools	2026-12-12T12:12:42.9787880Z   export CMAKE_PREFIX_PATH=/opt/homebrew/opt/llvm
+Native differential regression (macOS)	Fetch B8 core workspace dependencies	﻿2026-12-12T12:12:43.3711520Z ##[group]Run cargo fetch --locked --manifest-path core/rust/Cargo.toml
+Native differential regression (macOS)	Fetch B8 core workspace dependencies	2026-12-12T12:12:43.3711950Z ^[[36;1mcargo fetch --locked --manifest-path core/rust/Cargo.toml^[[0m
+Native differential regression (macOS)	Fetch B8 core workspace dependencies	2026-12-12T12:12:43.3736950Z shell: /usr/local/bin/pwsh -command ". '{0}'"
+Native differential regression (macOS)	Fetch B8 core workspace dependencies	2026-12-12T12:12:43.3737250Z env:
+Native differential regression (macOS)	Fetch B8 core workspace dependencies	2026-12-12T12:12:43.3737400Z   XIAO_CI_FULL: 0
+Native differential regression (macOS)	Fetch B8 core workspace dependencies	2026-12-12T12:12:43.3737570Z   XIAO_B1_F10: 0
+Native differential regression (macOS)	Fetch B8 core workspace dependencies	2026-12-12T12:12:43.3737740Z   XIAO_B2_A_PERF: 0
+Native differential regression (macOS)	Fetch B8 core workspace dependencies	2026-12-12T12:12:43.3743330Z   CARGO_HOME: /Users/runner/.cargo
+Native differential regression (macOS)	Fetch B8 core workspace dependencies	2026-12-12T12:12:43.3743580Z   CARGO_INCREMENTAL: 0
+Native differential regression (macOS)	Fetch B8 core workspace dependencies	2026-12-12T12:12:43.3743750Z   CARGO_TERM_COLOR: always
+Native differential regression (macOS)	Fetch B8 core workspace dependencies	2026-12-12T12:12:43.3743920Z   CACHE_ON_FAILURE: true
+Native differential regression (macOS)	Fetch B8 core workspace dependencies	2026-12-12T12:12:43.3744100Z   XIAO_CLANG: /opt/homebrew/opt/llvm/bin/clang
+Native differential regression (macOS)	Fetch B8 core workspace dependencies	2026-12-12T12:12:43.3744350Z   XIAO_LLVM_AS: /opt/homebrew/opt/llvm/bin/llvm-as
+Native differential regression (macOS)	Fetch B8 core workspace dependencies	2026-12-12T12:12:43.3744600Z   XIAO_LLC: /opt/homebrew/opt/llvm/bin/llc
+Native differential regression (macOS)	Fetch B8 core workspace dependencies	2026-12-12T12:12:43.3744840Z   XIAO_STRIP: /opt/homebrew/opt/llvm/bin/llvm-strip
+Native differential regression (macOS)	Fetch B8 core workspace dependencies	2026-12-12T12:12:43.3745080Z   XIAO_TARGET_TRIPLE: aarch64-apple-darwin
+Native differential regression (macOS)	Fetch B8 core workspace dependencies	2026-12-12T12:12:43.3745330Z ##[endgroup]
+Native differential regression (macOS)	Fetch B8 core workspace dependencies	2026-12-12T12:12:44.1044890Z F7-CARGO command=fetch locked=true removed=0
+Native differential regression (macOS)	Fetch B8 core workspace dependencies	2026-12-12T12:12:44.3840200Z ^[[1m^[[92m    Updating^[[0m crates.io index
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	﻿2026-12-12T12:12:45.9096410Z ##[group]Run $PSNativeCommandUseErrorActionPreference = $false
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:12:45.9096880Z ^[[36;1m$PSNativeCommandUseErrorActionPreference = $false^[[0m
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:12:45.9097360Z ^[[36;1m$bundle = Join-Path $env:RUNNER_TEMP "b8-native-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"^[[0m
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:12:45.9097860Z ^[[36;1mNew-Item -ItemType Directory -Path $bundle | Out-Null^[[0m
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:12:45.9098190Z ^[[36;1m$llvm = Split-Path -Parent $env:XIAO_CLANG^[[0m
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:12:45.9098490Z ^[[36;1m$suffix = if ($IsWindows) { '.exe' } else { '' }^[[0m
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:12:45.9098810Z ^[[36;1m$env:XIAO_LLVM_AR = Join-Path $llvm "llvm-ar$suffix"^[[0m
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:12:45.9099160Z ^[[36;1m$env:XIAO_LLVM_NM = Join-Path $llvm "llvm-nm$suffix"^[[0m
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:12:45.9099530Z ^[[36;1m$core = if ($IsWindows) { 'xiao_runtime.lib' } else { 'libxiao_runtime.a' }^[[0m
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:12:45.9100000Z ^[[36;1m$http = if ($IsWindows) { 'xiao_runtime_http.lib' } else { 'libxiao_runtime_http.a' }^[[0m
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:12:45.9100620Z ^[[36;1mpython -B -X utf8 tools/gates/b8-runtime-archives.py --target $env:XIAO_B8_TARGET --output-dir "$bundle/product"^[[0m
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:12:45.9101120Z ^[[36;1mif ($LASTEXITCODE -ne 0) {^[[0m
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:12:45.9101370Z ^[[36;1m  $code = $LASTEXITCODE^[[0m
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:12:45.9101720Z ^[[36;1m  Get-Content "$bundle/product/cargo.stderr.log" -ErrorAction SilentlyContinue^[[0m
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:12:45.9102080Z ^[[36;1m  exit $code^[[0m
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:12:45.9102260Z ^[[36;1m}^[[0m
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:12:45.9102850Z ^[[36;1mpython -B -X utf8 tools/gates/b8-runtime-archives.py --target $env:XIAO_B8_TARGET --target-dir "core/rust/target/b8-fixture" --output-dir "$bundle/fixture" --fixture^[[0m
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:12:45.9103490Z ^[[36;1mif ($LASTEXITCODE -ne 0) {^[[0m
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:12:45.9103720Z ^[[36;1m  $code = $LASTEXITCODE^[[0m
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:12:45.9104080Z ^[[36;1m  Get-Content "$bundle/fixture/cargo.stderr.log" -ErrorAction SilentlyContinue^[[0m
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:12:45.9104420Z ^[[36;1m  exit $code^[[0m
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:12:45.9104600Z ^[[36;1m}^[[0m
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:12:45.9104840Z ^[[36;1m$env:XIAO_RUNTIME_LIBRARY = Join-Path $bundle "product/$core"^[[0m
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:12:45.9105240Z ^[[36;1m$env:XIAO_B8_FIXTURE_LIBRARY = Join-Path $bundle "fixture/http/$http"^[[0m
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:12:45.9106100Z ^[[36;1mpython -B -X utf8 tools/gates/b8-native.py --target $env:XIAO_B8_TARGET --output-dir "$bundle/validation" --runtime-build-log "$bundle/product/cargo.stdout.log" --fixture-build-log "$bundle/fixture/cargo.stdout.log"^[[0m
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:12:45.9106850Z ^[[36;1m$nativeExit = $LASTEXITCODE^[[0m
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:12:45.9107330Z ^[[36;1mpython -B -X utf8 tools/gates/b8-pressure.py --native-dir "$bundle/validation" --output "$bundle/pressure/verification.json"^[[0m
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:12:45.9107810Z ^[[36;1m$pressureExit = $LASTEXITCODE^[[0m
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:12:45.9108110Z ^[[36;1mif ($nativeExit -ne 0) { exit $nativeExit }^[[0m
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:12:45.9108400Z ^[[36;1mif ($pressureExit -ne 0) { exit $pressureExit }^[[0m
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:12:45.9108660Z ^[[36;1mexit 0^[[0m
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:12:45.9128790Z shell: /usr/local/bin/pwsh -command ". '{0}'"
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:12:45.9129050Z env:
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:12:45.9129190Z   XIAO_CI_FULL: 0
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:12:45.9129490Z   XIAO_B1_F10: 0
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:12:45.9129700Z   XIAO_B2_A_PERF: 0
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:12:45.9130260Z   CARGO_HOME: /Users/runner/.cargo
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:12:45.9130470Z   CARGO_INCREMENTAL: 0
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:12:45.9130650Z   CARGO_TERM_COLOR: always
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:12:45.9130840Z   CACHE_ON_FAILURE: true
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:12:45.9131080Z   XIAO_CLANG: /opt/homebrew/opt/llvm/bin/clang
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:12:45.9131420Z   XIAO_LLVM_AS: /opt/homebrew/opt/llvm/bin/llvm-as
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:12:45.9131740Z   XIAO_LLC: /opt/homebrew/opt/llvm/bin/llc
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:12:45.9132190Z   XIAO_STRIP: /opt/homebrew/opt/llvm/bin/llvm-strip
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:12:45.9132510Z   XIAO_TARGET_TRIPLE: aarch64-apple-darwin
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:12:45.9132860Z   XIAO_B8_TARGET: aarch64-apple-darwin
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:12:45.9133130Z   XIAO_B8_JOB_ID: 150626661406
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:12:45.9133390Z ##[endgroup]
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:13:27.4265230Z /Users/runner/work/Xiao/Xiao/core/rust/target/release/libxiao_runtime.a[cfg_if-d5af2b774562630e.cfg_if.7de9c12eb7a3ba2d-cgu.0.rcgu.o]: no symbols
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:13:27.4277610Z /Users/runner/work/Xiao/Xiao/core/rust/target/release/libxiao_runtime.a[rustc_std_workspace_alloc-458cd96b757afe02.rustc_std_workspace_alloc.100152db48db28ed-cgu.0.rcgu.o]: no symbols
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:13:27.4285240Z /Users/runner/work/Xiao/Xiao/core/rust/target/release/libxiao_runtime.a[unwind-77ad253c30d1dfb4.unwind.279b9b2216ecad83-cgu.0.rcgu.o]: no symbols
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:13:27.4287990Z /Users/runner/work/Xiao/Xiao/core/rust/target/release/libxiao_runtime.a[rustc_std_workspace_core-49a94c2deaefa424.rustc_std_workspace_core.6f29d4bbf194c4d3-cgu.0.rcgu.o]: no symbols
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:13:27.4428110Z /Users/runner/work/Xiao/Xiao/core/rust/target/release/libxiao_runtime.a[compiler_builtins-a3b0c64e605d713b.compiler_builtins.8d60f5bf3199eb17-cgu.227.rcgu.o]: no symbols
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:13:27.4431930Z /Users/runner/work/Xiao/Xiao/core/rust/target/release/libxiao_runtime.a[compiler_builtins-a3b0c64e605d713b.compiler_builtins.8d60f5bf3199eb17-cgu.228.rcgu.o]: no symbols
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:13:27.4435040Z /Users/runner/work/Xiao/Xiao/core/rust/target/release/libxiao_runtime.a[compiler_builtins-a3b0c64e605d713b.compiler_builtins.8d60f5bf3199eb17-cgu.230.rcgu.o]: no symbols
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:13:27.5894590Z /Users/runner/work/Xiao/Xiao/core/rust/target/release/libxiao_runtime.a[cfg_if-d5af2b774562630e.cfg_if.7de9c12eb7a3ba2d-cgu.0.rcgu.o]: no symbols
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:13:27.5996680Z /Users/runner/work/Xiao/Xiao/core/rust/target/release/libxiao_runtime.a[rustc_std_workspace_alloc-458cd96b757afe02.rustc_std_workspace_alloc.100152db48db28ed-cgu.0.rcgu.o]: no symbols
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:13:27.6096700Z /Users/runner/work/Xiao/Xiao/core/rust/target/release/libxiao_runtime.a[unwind-77ad253c30d1dfb4.unwind.279b9b2216ecad83-cgu.0.rcgu.o]: no symbols
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:13:27.6200920Z /Users/runner/work/Xiao/Xiao/core/rust/target/release/libxiao_runtime.a[rustc_std_workspace_core-49a94c2deaefa424.rustc_std_workspace_core.6f29d4bbf194c4d3-cgu.0.rcgu.o]: no symbols
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:13:27.6300970Z /Users/runner/work/Xiao/Xiao/core/rust/target/release/libxiao_runtime.a[compiler_builtins-a3b0c64e605d713b.compiler_builtins.8d60f5bf3199eb17-cgu.227.rcgu.o]: no symbols
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:13:27.6406040Z /Users/runner/work/Xiao/Xiao/core/rust/target/release/libxiao_runtime.a[compiler_builtins-a3b0c64e605d713b.compiler_builtins.8d60f5bf3199eb17-cgu.228.rcgu.o]: no symbols
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:13:27.6506150Z /Users/runner/work/Xiao/Xiao/core/rust/target/release/libxiao_runtime.a[compiler_builtins-a3b0c64e605d713b.compiler_builtins.8d60f5bf3199eb17-cgu.230.rcgu.o]: no symbols
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:14:10.6480180Z /Users/runner/work/Xiao/Xiao/core/rust/target/b8-fixture/release/libxiao_runtime.a[cfg_if-d5af2b774562630e.cfg_if.7de9c12eb7a3ba2d-cgu.0.rcgu.o]: no symbols
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:14:10.6485050Z /Users/runner/work/Xiao/Xiao/core/rust/target/b8-fixture/release/libxiao_runtime.a[rustc_std_workspace_alloc-458cd96b757afe02.rustc_std_workspace_alloc.100152db48db28ed-cgu.0.rcgu.o]: no symbols
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:14:10.6488900Z /Users/runner/work/Xiao/Xiao/core/rust/target/b8-fixture/release/libxiao_runtime.a[unwind-77ad253c30d1dfb4.unwind.279b9b2216ecad83-cgu.0.rcgu.o]: no symbols
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:14:10.6501970Z /Users/runner/work/Xiao/Xiao/core/rust/target/b8-fixture/release/libxiao_runtime.a[rustc_std_workspace_core-49a94c2deaefa424.rustc_std_workspace_core.6f29d4bbf194c4d3-cgu.0.rcgu.o]: no symbols
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:14:10.6609410Z /Users/runner/work/Xiao/Xiao/core/rust/target/b8-fixture/release/libxiao_runtime.a[compiler_builtins-a3b0c64e605d713b.compiler_builtins.8d60f5bf3199eb17-cgu.227.rcgu.o]: no symbols
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:14:10.6612520Z /Users/runner/work/Xiao/Xiao/core/rust/target/b8-fixture/release/libxiao_runtime.a[compiler_builtins-a3b0c64e605d713b.compiler_builtins.8d60f5bf3199eb17-cgu.228.rcgu.o]: no symbols
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:14:10.6615530Z /Users/runner/work/Xiao/Xiao/core/rust/target/b8-fixture/release/libxiao_runtime.a[compiler_builtins-a3b0c64e605d713b.compiler_builtins.8d60f5bf3199eb17-cgu.230.rcgu.o]: no symbols
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:14:10.7745770Z /Users/runner/work/Xiao/Xiao/core/rust/target/b8-fixture/release/libxiao_runtime.a[cfg_if-d5af2b774562630e.cfg_if.7de9c12eb7a3ba2d-cgu.0.rcgu.o]: no symbols
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:14:10.7864070Z /Users/runner/work/Xiao/Xiao/core/rust/target/b8-fixture/release/libxiao_runtime.a[rustc_std_workspace_alloc-458cd96b757afe02.rustc_std_workspace_alloc.100152db48db28ed-cgu.0.rcgu.o]: no symbols
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:14:10.7965950Z /Users/runner/work/Xiao/Xiao/core/rust/target/b8-fixture/release/libxiao_runtime.a[unwind-77ad253c30d1dfb4.unwind.279b9b2216ecad83-cgu.0.rcgu.o]: no symbols
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:14:10.8067710Z /Users/runner/work/Xiao/Xiao/core/rust/target/b8-fixture/release/libxiao_runtime.a[rustc_std_workspace_core-49a94c2deaefa424.rustc_std_workspace_core.6f29d4bbf194c4d3-cgu.0.rcgu.o]: no symbols
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:14:10.8076720Z /Users/runner/work/Xiao/Xiao/core/rust/target/b8-fixture/release/libxiao_runtime.a[compiler_builtins-a3b0c64e605d713b.compiler_builtins.8d60f5bf3199eb17-cgu.227.rcgu.o]: no symbols
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:14:10.8078160Z /Users/runner/work/Xiao/Xiao/core/rust/target/b8-fixture/release/libxiao_runtime.a[compiler_builtins-a3b0c64e605d713b.compiler_builtins.8d60f5bf3199eb17-cgu.228.rcgu.o]: no symbols
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:14:10.8080430Z /Users/runner/work/Xiao/Xiao/core/rust/target/b8-fixture/release/libxiao_runtime.a[compiler_builtins-a3b0c64e605d713b.compiler_builtins.8d60f5bf3199eb17-cgu.230.rcgu.o]: no symbols
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:14:11.2264320Z /Users/runner/work/_temp/b8-native-48971136474-2/product/libxiao_runtime.a[cfg_if-d5af2b774562630e.cfg_if.7de9c12eb7a3ba2d-cgu.0.rcgu.o]: no symbols
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:14:11.2270510Z /Users/runner/work/_temp/b8-native-48971136474-2/product/libxiao_runtime.a[rustc_std_workspace_alloc-458cd96b757afe02.rustc_std_workspace_alloc.100152db48db28ed-cgu.0.rcgu.o]: no symbols
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:14:11.2273270Z /Users/runner/work/_temp/b8-native-48971136474-2/product/libxiao_runtime.a[unwind-77ad253c30d1dfb4.unwind.279b9b2216ecad83-cgu.0.rcgu.o]: no symbols
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:14:11.2275110Z /Users/runner/work/_temp/b8-native-48971136474-2/product/libxiao_runtime.a[rustc_std_workspace_core-49a94c2deaefa424.rustc_std_workspace_core.6f29d4bbf194c4d3-cgu.0.rcgu.o]: no symbols
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:14:11.2422630Z /Users/runner/work/_temp/b8-native-48971136474-2/product/libxiao_runtime.a[compiler_builtins-a3b0c64e605d713b.compiler_builtins.8d60f5bf3199eb17-cgu.227.rcgu.o]: no symbols
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:14:11.2432620Z /Users/runner/work/_temp/b8-native-48971136474-2/product/libxiao_runtime.a[compiler_builtins-a3b0c64e605d713b.compiler_builtins.8d60f5bf3199eb17-cgu.228.rcgu.o]: no symbols
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:14:11.2434020Z /Users/runner/work/_temp/b8-native-48971136474-2/product/libxiao_runtime.a[compiler_builtins-a3b0c64e605d713b.compiler_builtins.8d60f5bf3199eb17-cgu.230.rcgu.o]: no symbols
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:14:11.3724960Z /Users/runner/work/_temp/b8-native-48971136474-2/product/libxiao_runtime.a[cfg_if-d5af2b774562630e.cfg_if.7de9c12eb7a3ba2d-cgu.0.rcgu.o]: no symbols
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:14:11.3827050Z /Users/runner/work/_temp/b8-native-48971136474-2/product/libxiao_runtime.a[rustc_std_workspace_alloc-458cd96b757afe02.rustc_std_workspace_alloc.100152db48db28ed-cgu.0.rcgu.o]: no symbols
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:14:11.3931020Z /Users/runner/work/_temp/b8-native-48971136474-2/product/libxiao_runtime.a[unwind-77ad253c30d1dfb4.unwind.279b9b2216ecad83-cgu.0.rcgu.o]: no symbols
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:14:11.4034380Z /Users/runner/work/_temp/b8-native-48971136474-2/product/libxiao_runtime.a[rustc_std_workspace_core-49a94c2deaefa424.rustc_std_workspace_core.6f29d4bbf194c4d3-cgu.0.rcgu.o]: no symbols
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:14:11.4137640Z /Users/runner/work/_temp/b8-native-48971136474-2/product/libxiao_runtime.a[compiler_builtins-a3b0c64e605d713b.compiler_builtins.8d60f5bf3199eb17-cgu.227.rcgu.o]: no symbols
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:14:11.4240470Z /Users/runner/work/_temp/b8-native-48971136474-2/product/libxiao_runtime.a[compiler_builtins-a3b0c64e605d713b.compiler_builtins.8d60f5bf3199eb17-cgu.228.rcgu.o]: no symbols
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:14:11.4343120Z /Users/runner/work/_temp/b8-native-48971136474-2/product/libxiao_runtime.a[compiler_builtins-a3b0c64e605d713b.compiler_builtins.8d60f5bf3199eb17-cgu.230.rcgu.o]: no symbols
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:14:11.5179730Z /Users/runner/work/_temp/b8-native-48971136474-2/fixture/libxiao_runtime.a[cfg_if-d5af2b774562630e.cfg_if.7de9c12eb7a3ba2d-cgu.0.rcgu.o]: no symbols
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:14:11.5186840Z /Users/runner/work/_temp/b8-native-48971136474-2/fixture/libxiao_runtime.a[rustc_std_workspace_alloc-458cd96b757afe02.rustc_std_workspace_alloc.100152db48db28ed-cgu.0.rcgu.o]: no symbols
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:14:11.5189940Z /Users/runner/work/_temp/b8-native-48971136474-2/fixture/libxiao_runtime.a[unwind-77ad253c30d1dfb4.unwind.279b9b2216ecad83-cgu.0.rcgu.o]: no symbols
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:14:11.5192090Z /Users/runner/work/_temp/b8-native-48971136474-2/fixture/libxiao_runtime.a[rustc_std_workspace_core-49a94c2deaefa424.rustc_std_workspace_core.6f29d4bbf194c4d3-cgu.0.rcgu.o]: no symbols
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:14:11.5282320Z /Users/runner/work/_temp/b8-native-48971136474-2/fixture/libxiao_runtime.a[compiler_builtins-a3b0c64e605d713b.compiler_builtins.8d60f5bf3199eb17-cgu.227.rcgu.o]: no symbols
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:14:11.5285280Z /Users/runner/work/_temp/b8-native-48971136474-2/fixture/libxiao_runtime.a[compiler_builtins-a3b0c64e605d713b.compiler_builtins.8d60f5bf3199eb17-cgu.228.rcgu.o]: no symbols
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:14:11.5288240Z /Users/runner/work/_temp/b8-native-48971136474-2/fixture/libxiao_runtime.a[compiler_builtins-a3b0c64e605d713b.compiler_builtins.8d60f5bf3199eb17-cgu.230.rcgu.o]: no symbols
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:14:11.6543690Z /Users/runner/work/_temp/b8-native-48971136474-2/fixture/libxiao_runtime.a[cfg_if-d5af2b774562630e.cfg_if.7de9c12eb7a3ba2d-cgu.0.rcgu.o]: no symbols
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:14:11.6653700Z /Users/runner/work/_temp/b8-native-48971136474-2/fixture/libxiao_runtime.a[rustc_std_workspace_alloc-458cd96b757afe02.rustc_std_workspace_alloc.100152db48db28ed-cgu.0.rcgu.o]: no symbols
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:14:11.6756990Z /Users/runner/work/_temp/b8-native-48971136474-2/fixture/libxiao_runtime.a[unwind-77ad253c30d1dfb4.unwind.279b9b2216ecad83-cgu.0.rcgu.o]: no symbols
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:14:11.6861490Z /Users/runner/work/_temp/b8-native-48971136474-2/fixture/libxiao_runtime.a[rustc_std_workspace_core-49a94c2deaefa424.rustc_std_workspace_core.6f29d4bbf194c4d3-cgu.0.rcgu.o]: no symbols
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:14:11.6964650Z /Users/runner/work/_temp/b8-native-48971136474-2/fixture/libxiao_runtime.a[compiler_builtins-a3b0c64e605d713b.compiler_builtins.8d60f5bf3199eb17-cgu.227.rcgu.o]: no symbols
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:14:11.7066780Z /Users/runner/work/_temp/b8-native-48971136474-2/fixture/libxiao_runtime.a[compiler_builtins-a3b0c64e605d713b.compiler_builtins.8d60f5bf3199eb17-cgu.228.rcgu.o]: no symbols
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:14:11.7119230Z /Users/runner/work/_temp/b8-native-48971136474-2/fixture/libxiao_runtime.a[compiler_builtins-a3b0c64e605d713b.compiler_builtins.8d60f5bf3199eb17-cgu.230.rcgu.o]: no symbols
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4555150Z {
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4556850Z   "schema": 1,
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4557520Z   "platform": "macOS-15.8.3-arm64-arm-64bit-Mach-O",
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4558150Z   "ci": {
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4558720Z     "GITHUB_SHA": "0ec4e89d335cd8e6c419f36059f04111ce3e76e5",
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4561090Z     "GITHUB_RUN_ID": "48971136474",
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4561530Z     "GITHUB_JOB": "native-regression",
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4561980Z     "XIAO_B8_JOB_ID": "150626661406",
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4562340Z     "GITHUB_RUN_ATTEMPT": "2"
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4562640Z   },
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4563140Z   "native_entries": {
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4563570Z     "client": {
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4563850Z       "passed": true,
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4564120Z       "evidence": "http-client-tests-b8_1_http_client.json",
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4564540Z       "counts": [
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4564830Z         1,
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4565060Z         0,
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4565360Z         0
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4565600Z       ],
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4565840Z       "exact_passes": 1
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4566210Z     },
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4577070Z     "server": {
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4577300Z       "passed": true,
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4577660Z       "evidence": "http-server-tests-b8_2_http_server.json",
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4577980Z       "counts": [
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4578280Z         1,
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4578500Z         0,
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4578690Z         0
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4578940Z       ],
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4579130Z       "exact_passes": 1
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4579480Z     },
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4579800Z     "abi": {
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4580590Z       "passed": true,
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4580880Z       "evidence": "abi_http-tests-b8_3b_http_abi.json",
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4581260Z       "counts": [
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4581570Z         1,
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4581770Z         0,
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4582070Z         0
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4582310Z       ],
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4582570Z       "exact_passes": 1
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4582960Z     }
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4583150Z   },
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4583420Z   "numbered_matrix": {
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4583630Z     "N01": {
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4583940Z       "client": {
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4584220Z         "state": "passed",
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4584440Z         "tests": [
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4599920Z           "http::client::tests::framing"
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4600750Z         ],
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4601450Z         "entry": "http-client-tests-b8_1_http_client.json"
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4602550Z       },
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4602800Z       "server": {
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4603200Z         "state": "passed",
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4603650Z         "tests": [
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4604010Z           "http::server::tests::rejected_messages"
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4604540Z         ],
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4605390Z         "entry": "http-server-tests-b8_2_http_server.json"
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4667570Z       }
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4667760Z     },
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4667880Z     "N02": {
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4668120Z       "client": {
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4668360Z         "state": "passed",
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4668770Z         "tests": [
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4669190Z           "http::client::tests::framing"
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4669650Z         ],
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4669860Z         "entry": "http-client-tests-b8_1_http_client.json"
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4670110Z       },
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4670440Z       "server": {
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4670730Z         "state": "passed",
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4671210Z         "tests": [
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4671650Z           "http::server::tests::rejected_messages"
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4671930Z         ],
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4672150Z         "entry": "http-server-tests-b8_2_http_server.json"
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4672450Z       }
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4672680Z     },
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4672900Z     "N03": {
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4673140Z       "client": {
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4673370Z         "state": "passed",
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4673620Z         "tests": [
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4673900Z           "http::client::tests::framing"
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4674140Z         ],
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4674490Z         "entry": "http-client-tests-b8_1_http_client.json"
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4674720Z       },
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4674880Z       "server": {
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4678200Z         "state": "passed",
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4679290Z         "tests": [
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4679590Z           "http::server::tests::rejected_messages"
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4680120Z         ],
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4680360Z         "entry": "http-server-tests-b8_2_http_server.json"
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4681740Z       }
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4682340Z     },
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4682740Z     "N04": {
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4683240Z       "client": {
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4683430Z         "state": "passed",
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4683760Z         "tests": [
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4684670Z           "http::client::tests::framing"
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4684930Z         ],
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4685440Z         "entry": "http-client-tests-b8_1_http_client.json"
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4686230Z       },
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4686650Z       "server": {
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4687730Z         "state": "passed",
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4688130Z         "tests": [
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4688710Z           "http::server::tests::rejected_messages"
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4689650Z         ],
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4690040Z         "entry": "http-server-tests-b8_2_http_server.json"
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4690620Z       }
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4691140Z     },
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4691770Z     "N05": {
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4692440Z       "client": {
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4692810Z         "state": "passed",
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4693110Z         "tests": [
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4693330Z           "http::client::tests::framing"
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4693590Z         ],
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4693870Z         "entry": "http-client-tests-b8_1_http_client.json"
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4694240Z       },
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4694620Z       "server": {
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4695050Z         "state": "passed",
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4695260Z         "tests": [
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4695620Z           "http::server::tests::rejected_messages"
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4696180Z         ],
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4696670Z         "entry": "http-server-tests-b8_2_http_server.json"
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4697170Z       }
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4697510Z     },
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4698260Z     "N06": {
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4698570Z       "client": {
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4699050Z         "state": "passed",
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4699560Z         "tests": [
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4699930Z           "http::client::tests::framing"
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4700350Z         ],
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4701000Z         "entry": "http-client-tests-b8_1_http_client.json"
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4701450Z       },
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4702170Z       "server": {
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4702330Z         "state": "passed",
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4702570Z         "tests": [
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4703310Z           "http::server::tests::rejected_messages"
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4703730Z         ],
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4704000Z         "entry": "http-server-tests-b8_2_http_server.json"
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4704410Z       }
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4704770Z     },
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4705040Z     "N07": {
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4705720Z       "client": {
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4706140Z         "state": "passed",
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4706490Z         "tests": [
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4707000Z           "http::client::tests::framing"
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4707500Z         ],
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4708100Z         "entry": "http-client-tests-b8_1_http_client.json"
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4708630Z       },
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4709020Z       "server": {
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4709370Z         "state": "passed",
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4710030Z         "tests": [
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4710500Z           "http::server::tests::rejected_messages"
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4710950Z         ],
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4711230Z         "entry": "http-server-tests-b8_2_http_server.json"
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4711990Z       }
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4712700Z     },
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4712890Z     "N08": {
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4713320Z       "client": {
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4713690Z         "state": "passed",
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4714070Z         "tests": [
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4714310Z           "http::client::tests::preflight"
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4714550Z         ],
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4715220Z         "entry": "http-client-tests-b8_1_http_client.json"
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4715580Z       },
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4715750Z       "server": {
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4716000Z         "state": "passed",
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4716230Z         "tests": [
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4716470Z           "http::server::tests::valid_messages"
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4716780Z         ],
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4717020Z         "entry": "http-server-tests-b8_2_http_server.json"
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4717290Z       }
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4717420Z     },
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4717730Z     "N09": {
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4717970Z       "client": {
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4718180Z         "state": "passed",
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4718390Z         "tests": [
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4718670Z           "http::client::tests::tls_peer::verify",
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4719270Z           "http::client::tests::positive_and_reuse"
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4719560Z         ],
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4719790Z         "entry": "http-client-tests-b8_1_http_client.json"
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4720180Z       },
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4720390Z       "server": {
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4720620Z         "state": "not_applicable",
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4720930Z         "tests": []
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4721110Z       }
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4721310Z     },
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4721510Z     "N10": {
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4721680Z       "client": {
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4721850Z         "state": "passed",
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4722090Z         "tests": [
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4722310Z           "http::client::tests::resolver::verify",
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4722670Z           "http::client::tests::mismatched_peer"
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4722920Z         ],
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4723130Z         "entry": "http-client-tests-b8_1_http_client.json"
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4723460Z       },
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4723700Z       "server": {
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4723920Z         "state": "not_applicable",
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4724190Z         "tests": []
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4724490Z       }
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4724710Z     },
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4724880Z     "N11": {
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4725140Z       "client": {
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4725290Z         "state": "passed",
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4725560Z         "tests": [
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4725780Z           "http::client::tests::preflight"
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4726030Z         ],
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4726310Z         "entry": "http-client-tests-b8_1_http_client.json"
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4726670Z       },
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4726910Z       "server": {
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4727170Z         "state": "passed",
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4727400Z         "tests": [
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4727710Z           "http::server::tests::binding_and_capabilities"
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4728050Z         ],
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4728320Z         "entry": "http-server-tests-b8_2_http_server.json"
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4728660Z       }
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4728840Z     }
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4729060Z   },
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4729330Z   "pressure_matrix": {
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4729570Z     "slow_head_body": {
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4729750Z       "state": "passed",
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4729980Z       "tests": [
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4730250Z         "http::server::tests::deadlines_and_queue"
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4730560Z       ]
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4730740Z     },
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4731070Z     "connection_queue_rate_limits": {
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4731420Z       "state": "passed",
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4731640Z       "tests": [
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4731900Z         "http::server::tests::deadlines_and_queue",
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4732160Z         "http::client::tests::handles_and_limits",
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4732450Z         "http::client::tests::resources::reservation_limits"
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4732700Z       ]
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4732830Z     },
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4732990Z     "keep_alive_pool_reuse_and_idle_drain": {
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4733200Z       "state": "passed",
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4733370Z       "tests": [
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4733540Z         "http::client::tests::positive_and_reuse",
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4733800Z         "http::client::tests::resources::exchange_life",
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4734270Z         "http::client::tests::resources::idle_drain"
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4734480Z       ]
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4734610Z     },
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4734750Z     "dns_cancel_and_snapshot_change": {
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4734950Z       "state": "passed",
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4735100Z       "tests": [
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4735270Z         "http::client::tests::resolver::verify"
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4735490Z       ]
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4735620Z     },
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4735770Z     "cancel_close_drain_resource_zero": {
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4735970Z       "state": "passed",
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4736140Z       "tests": [
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4736340Z         "http::client::tests::time_and_cancel",
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4736590Z         "http::server::tests::cancellation_and_drain"
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4737020Z       ]
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4737150Z     },
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4737310Z     "failure_old_output_and_no_partial_publish": {
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4737570Z       "state": "passed",
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4737730Z       "tests": [
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4737880Z         "http::client::tests::framing",
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4738090Z         "abi_http::tests::b8_3b_http_abi"
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4738280Z       ]
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4738390Z     }
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4738500Z   },
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4738620Z   "cancellation": {
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4738770Z     "attempts": [
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4738920Z       {
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4739070Z         "directory": "cancel-1",
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4739260Z         "cleanup_ms": 0.273
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4739440Z       },
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4739580Z       {
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4739720Z         "directory": "cancel-2",
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4739910Z         "cleanup_ms": 0.229
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4740080Z       },
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4740220Z       {
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4740350Z         "directory": "cancel-3",
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4740540Z         "cleanup_ms": 0.137
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4740690Z       },
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4740810Z       {
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4740940Z         "directory": "cancel-4",
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4741120Z         "cleanup_ms": 0.087
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4741290Z       },
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4741400Z       {
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4741540Z         "directory": "cancel-5",
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4741730Z         "cleanup_ms": 0.213
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4741890Z       }
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4742010Z     ],
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4742140Z     "median_ms": 0.213,
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4742290Z     "max_ms": 0.273,
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4742460Z     "passed": true
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4742600Z   },
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4742730Z   "limitations": [
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4748130Z     "持续高并发拒绝服务负载未运行",
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4748860Z     "服务端 TLS 不在冻结 B8 生产范围内"
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4749090Z   ],
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4749270Z   "passed": true
+Native differential regression (macOS)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:17:40.4749490Z }
+Native differential regression (macOS)	Upload B8 native evidence	﻿2026-12-12T12:17:40.5545540Z ##[group]Run actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+Native differential regression (macOS)	Upload B8 native evidence	2026-12-12T12:17:40.5545990Z with:
+Native differential regression (macOS)	Upload B8 native evidence	2026-12-12T12:17:40.5546150Z   name: b8-native-macOS-48971136474-2
+Native differential regression (macOS)	Upload B8 native evidence	2026-12-12T12:17:40.5547090Z   path: /Users/runner/work/_temp/b8-native-48971136474-2/**/*
+Native differential regression (macOS)	Upload B8 native evidence	!/Users/runner/work/_temp/b8-native-48971136474-2/**/*.lib
+Native differential regression (macOS)	Upload B8 native evidence	!/Users/runner/work/_temp/b8-native-48971136474-2/**/*.a
+Native differential regression (macOS)	Upload B8 native evidence
+Native differential regression (macOS)	Upload B8 native evidence	2026-12-12T12:17:40.5547690Z   if-no-files-found: error
+Native differential regression (macOS)	Upload B8 native evidence	2026-12-12T12:17:40.5547910Z   compression-level: 6
+Native differential regression (macOS)	Upload B8 native evidence	2026-12-12T12:17:40.5548090Z   overwrite: false
+Native differential regression (macOS)	Upload B8 native evidence	2026-12-12T12:17:40.5548250Z   include-hidden-files: false
+Native differential regression (macOS)	Upload B8 native evidence	2026-12-12T12:17:40.5548430Z   archive: true
+Native differential regression (macOS)	Upload B8 native evidence	2026-12-12T12:17:40.5548590Z env:
+Native differential regression (macOS)	Upload B8 native evidence	2026-12-12T12:17:40.5548740Z   XIAO_CI_FULL: 0
+Native differential regression (macOS)	Upload B8 native evidence	2026-12-12T12:17:40.5548910Z   XIAO_B1_F10: 0
+Native differential regression (macOS)	Upload B8 native evidence	2026-12-12T12:17:40.5549060Z   XIAO_B2_A_PERF: 0
+Native differential regression (macOS)	Upload B8 native evidence	2026-12-12T12:17:40.5549220Z   CARGO_HOME: /Users/runner/.cargo
+Native differential regression (macOS)	Upload B8 native evidence	2026-12-12T12:17:40.5549410Z   CARGO_INCREMENTAL: 0
+Native differential regression (macOS)	Upload B8 native evidence	2026-12-12T12:17:40.5549890Z   CARGO_TERM_COLOR: always
+Native differential regression (macOS)	Upload B8 native evidence	2026-12-12T12:17:40.5550110Z   CACHE_ON_FAILURE: true
+Native differential regression (macOS)	Upload B8 native evidence	2026-12-12T12:17:40.5550300Z   XIAO_CLANG: /opt/homebrew/opt/llvm/bin/clang
+Native differential regression (macOS)	Upload B8 native evidence	2026-12-12T12:17:40.5550540Z   XIAO_LLVM_AS: /opt/homebrew/opt/llvm/bin/llvm-as
+Native differential regression (macOS)	Upload B8 native evidence	2026-12-12T12:17:40.5550950Z   XIAO_LLC: /opt/homebrew/opt/llvm/bin/llc
+Native differential regression (macOS)	Upload B8 native evidence	2026-12-12T12:17:40.5551250Z   XIAO_STRIP: /opt/homebrew/opt/llvm/bin/llvm-strip
+Native differential regression (macOS)	Upload B8 native evidence	2026-12-12T12:17:40.5551540Z   XIAO_TARGET_TRIPLE: aarch64-apple-darwin
+Native differential regression (macOS)	Upload B8 native evidence	2026-12-12T12:17:40.5551740Z ##[endgroup]
+Native differential regression (macOS)	Upload B8 native evidence	2026-12-12T12:17:41.1998350Z With the provided path, there will be 204 files uploaded
+Native differential regression (macOS)	Upload B8 native evidence	2026-12-12T12:17:41.2000960Z Artifact name is valid!
+Native differential regression (macOS)	Upload B8 native evidence	2026-12-12T12:17:41.2002410Z Root directory input is valid!
+Native differential regression (macOS)	Upload B8 native evidence	2026-12-12T12:17:41.3864150Z Uploading artifact: b8-native-macOS-48971136474-2.zip
+Native differential regression (macOS)	Upload B8 native evidence	2026-12-12T12:17:41.3864790Z Beginning upload of artifact content to blob storage
+Native differential regression (macOS)	Upload B8 native evidence	2026-12-12T12:17:42.6777670Z Uploaded bytes 8388608
+Native differential regression (macOS)	Upload B8 native evidence	2026-12-12T12:17:43.3291580Z Uploaded bytes 16777216
+Native differential regression (macOS)	Upload B8 native evidence	2026-12-12T12:17:43.9873360Z Uploaded bytes 25165824
+Native differential regression (macOS)	Upload B8 native evidence	2026-12-12T12:17:44.6415110Z Uploaded bytes 33554432
+Native differential regression (macOS)	Upload B8 native evidence	2026-12-12T12:17:45.0705150Z Uploaded bytes 38238659
+Native differential regression (macOS)	Upload B8 native evidence	2026-12-12T12:17:45.0906710Z Finished uploading artifact content to blob storage!
+Native differential regression (macOS)	Upload B8 native evidence	2026-12-12T12:17:45.1007310Z SHA256 digest of uploaded artifact is 28b38d760eeff3a225d34ddc710ea625ce62668f566c745c4607a38e9adf5a37
+Native differential regression (macOS)	Upload B8 native evidence	2026-12-12T12:17:45.1108980Z Finalizing artifact upload
+Native differential regression (macOS)	Upload B8 native evidence	2026-12-12T12:17:45.4251230Z Artifact b8-native-macOS-48971136474-2 successfully finalized. Artifact ID 16616426752
+Native differential regression (macOS)	Upload B8 native evidence	2026-12-12T12:17:45.4253780Z Artifact b8-native-macOS-48971136474-2 has been successfully uploaded! Final size is 38238659 bytes. Artifact ID is 16616426752
+Native differential regression (macOS)	Upload B8 native evidence	2026-12-12T12:17:45.4269230Z Artifact download URL: https://github.com/Programming-Language-Xiao/Xiao/actions/runs/48971136474/artifacts/16616426752
+Native differential regression (macOS)	Post Cache Rust dependencies	﻿2026-12-12T12:17:45.4568500Z Post job cleanup.
+Native differential regression (macOS)	Post Cache Rust dependencies	2026-12-12T12:17:45.6438430Z Cache up-to-date.
+Native differential regression (macOS)	Post Checkout	﻿2026-12-12T12:17:45.6556490Z Post job cleanup.
+Native differential regression (macOS)	Post Checkout	2026-12-12T12:17:45.8431780Z [command]/opt/homebrew/bin/git version
+Native differential regression (macOS)	Post Checkout	2026-12-12T12:17:45.8650840Z git version 2.56.1
+Native differential regression (macOS)	Post Checkout	2026-12-12T12:17:45.8719560Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/8bf258e2-1d5d-4dac-aad9-5e6fe794d122/.gitconfig'
+Native differential regression (macOS)	Post Checkout	2026-12-12T12:17:45.8720600Z Temporarily overriding HOME='/Users/runner/work/_temp/8bf258e2-1d5d-4dac-aad9-5e6fe794d122' before making global git config changes
+Native differential regression (macOS)	Post Checkout	2026-12-12T12:17:45.8721350Z Adding repository directory to the temporary git global config as a safe directory
+Native differential regression (macOS)	Post Checkout	2026-12-12T12:17:45.8721990Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/Xiao/Xiao
+Native differential regression (macOS)	Post Checkout	2026-12-12T12:17:45.8863820Z Removing SSH command configuration
+Native differential regression (macOS)	Post Checkout	2026-12-12T12:17:45.8868700Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+Native differential regression (macOS)	Post Checkout	2026-12-12T12:17:45.9006190Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Native differential regression (macOS)	Post Checkout	2026-12-12T12:17:46.0533510Z Removing HTTP extra header
+Native differential regression (macOS)	Post Checkout	2026-12-12T12:17:46.0534200Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Native differential regression (macOS)	Post Checkout	2026-12-12T12:17:46.0602590Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Native differential regression (macOS)	Post Checkout	2026-12-12T12:17:46.1639140Z Removing includeIf entries pointing to credentials config files
+Native differential regression (macOS)	Post Checkout	2026-12-12T12:17:46.1639740Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Native differential regression (macOS)	Post Checkout	2026-12-12T12:17:46.1737530Z includeif.gitdir:/Users/runner/work/Xiao/Xiao/.git.path
+Native differential regression (macOS)	Post Checkout	2026-12-12T12:17:46.1838720Z includeif.gitdir:/Users/runner/work/Xiao/Xiao/.git/worktrees/*.path
+Native differential regression (macOS)	Post Checkout	2026-12-12T12:17:46.1940670Z includeif.gitdir:/github/workspace/.git.path
+Native differential regression (macOS)	Post Checkout	2026-12-12T12:17:46.2036680Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Native differential regression (macOS)	Post Checkout	2026-12-12T12:17:46.2038330Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/Users/runner/work/Xiao/Xiao/.git.path
+Native differential regression (macOS)	Post Checkout	2026-12-12T12:17:46.2039030Z /Users/runner/work/_temp/git-credentials-e0b4d454-661c-4cbe-9b01-4f7b29244b9d.config
+Native differential regression (macOS)	Post Checkout	2026-12-12T12:17:46.2040830Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/Users/runner/work/Xiao/Xiao/.git.path \/Users\/runner\/work\/_temp\/git\-credentials\-e0b4d454\-661c\-4cbe\-9b01\-4f7b29244b9d\.config
+Native differential regression (macOS)	Post Checkout	2026-12-12T12:17:46.2043300Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/Users/runner/work/Xiao/Xiao/.git/worktrees/*.path
+Native differential regression (macOS)	Post Checkout	2026-12-12T12:17:46.2044050Z /Users/runner/work/_temp/git-credentials-e0b4d454-661c-4cbe-9b01-4f7b29244b9d.config
+Native differential regression (macOS)	Post Checkout	2026-12-12T12:17:46.2045390Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/Users/runner/work/Xiao/Xiao/.git/worktrees/*.path \/Users\/runner\/work\/_temp\/git\-credentials\-e0b4d454\-661c\-4cbe\-9b01\-4f7b29244b9d\.config
+Native differential regression (macOS)	Post Checkout	2026-12-12T12:17:46.2115910Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+Native differential regression (macOS)	Post Checkout	2026-12-12T12:17:46.2183780Z /github/runner_temp/git-credentials-e0b4d454-661c-4cbe-9b01-4f7b29244b9d.config
+Native differential regression (macOS)	Post Checkout	2026-12-12T12:17:46.2198620Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-e0b4d454\-661c\-4cbe\-9b01\-4f7b29244b9d\.config
+Native differential regression (macOS)	Post Checkout	2026-12-12T12:17:46.2274310Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Native differential regression (macOS)	Post Checkout	2026-12-12T12:17:46.2340170Z /github/runner_temp/git-credentials-e0b4d454-661c-4cbe-9b01-4f7b29244b9d.config
+Native differential regression (macOS)	Post Checkout	2026-12-12T12:17:46.2350490Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-e0b4d454\-661c\-4cbe\-9b01\-4f7b29244b9d\.config
+Native differential regression (macOS)	Post Checkout	2026-12-12T12:17:46.2425320Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Native differential regression (macOS)	Post Checkout	2026-12-12T12:17:46.3330330Z Removing credentials config '/Users/runner/work/_temp/git-credentials-e0b4d454-661c-4cbe-9b01-4f7b29244b9d.config'
+Native differential regression (macOS)	Complete job	﻿2026-12-12T12:17:46.3435770Z Cleaning up orphan processes

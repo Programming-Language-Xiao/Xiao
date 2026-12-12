@@ -1,0 +1,1117 @@
+Native differential regression (Linux)	Set up job	﻿2026-12-12T11:55:12.3794692Z Current runner version: '2.338.2'
+Native differential regression (Linux)	Set up job	2026-12-12T11:55:12.3813040Z ##[group]Runner Image Provisioner
+Native differential regression (Linux)	Set up job	2026-12-12T11:55:12.3813988Z Hosted Compute Agent
+Native differential regression (Linux)	Set up job	2026-12-12T11:55:12.3814470Z Version: 20261111.635
+Native differential regression (Linux)	Set up job	2026-12-12T11:55:12.3815019Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Native differential regression (Linux)	Set up job	2026-12-12T11:55:12.3815621Z Build Date: 2026-11-11T01:49:01Z
+Native differential regression (Linux)	Set up job	2026-12-12T11:55:12.3816175Z Worker ID: {d6325453-73a9-4110-b609-ad7acdf09004}
+Native differential regression (Linux)	Set up job	2026-12-12T11:55:12.3816767Z Region: centralus
+Native differential regression (Linux)	Set up job	2026-12-12T11:55:12.3817242Z Cloud: Azure
+Native differential regression (Linux)	Set up job	2026-12-12T11:55:12.3817696Z ##[endgroup]
+Native differential regression (Linux)	Set up job	2026-12-12T11:55:12.3818759Z ##[group]Operating System
+Native differential regression (Linux)	Set up job	2026-12-12T11:55:12.3819254Z Ubuntu
+Native differential regression (Linux)	Set up job	2026-12-12T11:55:12.3819695Z 24.04.5
+Native differential regression (Linux)	Set up job	2026-12-12T11:55:12.3820227Z LTS
+Native differential regression (Linux)	Set up job	2026-12-12T11:55:12.3820826Z ##[endgroup]
+Native differential regression (Linux)	Set up job	2026-12-12T11:55:12.3821653Z ##[group]Runner Image
+Native differential regression (Linux)	Set up job	2026-12-12T11:55:12.3822151Z Image: ubuntu-24.04
+Native differential regression (Linux)	Set up job	2026-12-12T11:55:12.3822618Z Version: 20261129.29.1
+Native differential regression (Linux)	Set up job	2026-12-12T11:55:12.3823722Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+Native differential regression (Linux)	Set up job	2026-12-12T11:55:12.3825182Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+Native differential regression (Linux)	Set up job	2026-12-12T11:55:12.3825961Z ##[endgroup]
+Native differential regression (Linux)	Set up job	2026-12-12T11:55:12.3826886Z ##[group]GITHUB_TOKEN Permissions
+Native differential regression (Linux)	Set up job	2026-12-12T11:55:12.3828865Z Contents: read
+Native differential regression (Linux)	Set up job	2026-12-12T11:55:12.3829372Z Metadata: read
+Native differential regression (Linux)	Set up job	2026-12-12T11:55:12.3829817Z ##[endgroup]
+Native differential regression (Linux)	Set up job	2026-12-12T11:55:12.3831785Z Secret source: Actions
+Native differential regression (Linux)	Set up job	2026-12-12T11:55:12.3832564Z Cache mode: write
+Native differential regression (Linux)	Set up job	2026-12-12T11:55:12.3833168Z Prepare workflow directory
+Native differential regression (Linux)	Set up job	2026-12-12T11:55:12.4261910Z Prepare all required actions
+Native differential regression (Linux)	Set up job	2026-12-12T11:55:12.4320169Z Getting action download info
+Native differential regression (Linux)	Set up job	2026-12-12T11:55:12.8334649Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+Native differential regression (Linux)	Set up job	2026-12-12T11:55:12.9774475Z Download action repository 'dtolnay/rust-toolchain@1.96.0' (SHA:9681addb66443584de5037dd6593c03758c0f8d0)
+Native differential regression (Linux)	Set up job	2026-12-12T11:55:13.1547212Z Download action repository 'Swatinem/rust-cache@v2' (SHA:d1527c8f67ef9af357290475d4af4b0fab8f12e0)
+Native differential regression (Linux)	Set up job	2026-12-12T11:55:13.5401787Z Download action repository 'msys2/setup-msys2@v2' (SHA:3c51bf698df1e37b2261f53cb67797b97761185c)
+Native differential regression (Linux)	Set up job	2026-12-12T11:55:13.8065383Z Download action repository 'actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a' (SHA:043fb46d1a93c77aae656e7c1c64a875d1fc6a0a)
+Native differential regression (Linux)	Set up job	2026-12-12T11:55:13.9065742Z Download action repository 'actions/upload-artifact@v7' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+Native differential regression (Linux)	Set up job	2026-12-12T11:55:14.2781512Z Complete job name: Native differential regression (Linux)
+Native differential regression (Linux)	Checkout	﻿2026-12-12T11:55:14.3884380Z ##[group]Run actions/checkout@v7
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:14.3885466Z with:
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:14.3886275Z   repository: Programming-Language-Xiao/Xiao
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:14.3893056Z   token: ***
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:14.3893821Z   ssh-strict: true
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:14.3894617Z   ssh-user: git
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:14.3895419Z   persist-credentials: true
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:14.3896260Z   clean: true
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:14.3897061Z   sparse-checkout-cone-mode: true
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:14.3897980Z   fetch-depth: 1
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:14.3898778Z   fetch-tags: false
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:14.3899556Z   show-progress: true
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:14.3900328Z   lfs: false
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:14.3901061Z   submodules: false
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:14.3902180Z   set-safe-directory: true
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:14.3903093Z   allow-unsafe-pr-checkout: false
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:14.3904225Z env:
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:14.3904933Z   XIAO_CI_FULL: 0
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:14.3905680Z   XIAO_B1_F10: 0
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:14.3906420Z   XIAO_B2_A_PERF: 0
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:14.3907193Z ##[endgroup]
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:14.6167586Z Syncing repository: Programming-Language-Xiao/Xiao
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:14.6170957Z ##[group]Getting Git version info
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:14.6172860Z Working directory is '/home/runner/work/Xiao/Xiao'
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:14.6175221Z [command]/usr/bin/git version
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:14.6221786Z git version 2.56.1
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:14.6237533Z ##[endgroup]
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:14.6248052Z Temporarily overriding HOME='/home/runner/work/_temp/7fcba7f9-3628-4dcc-b5da-34d6e42697ba' before making global git config changes
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:14.6252117Z Adding repository directory to the temporary git global config as a safe directory
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:14.6255363Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Xiao/Xiao
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:14.6294631Z Deleting the contents of '/home/runner/work/Xiao/Xiao'
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:14.6297783Z ##[group]Determining repository object format
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:14.6299866Z ##[endgroup]
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:14.6301757Z ##[group]Initializing the repository
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:14.6303456Z [command]/usr/bin/git init /home/runner/work/Xiao/Xiao
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:14.6395088Z hint: Using 'master' as the name for the initial branch. This default branch name
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:14.6399094Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:14.6402998Z hint: to use in all of your new repositories, which will suppress this warning,
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:14.6404930Z hint: call:
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:14.6405815Z hint:
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:14.6406659Z hint: 	git config --global init.defaultBranch <name>
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:14.6407665Z hint:
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:14.6408692Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:14.6410171Z hint: 'development'. The just-created branch can be renamed via this command:
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:14.6411651Z hint:
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:14.6412457Z hint: 	git branch -m <name>
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:14.6413375Z hint:
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:14.6415659Z hint: Disable this message with "git config set advice.defaultBranchName false"
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:14.6424255Z Initialized empty Git repository in /home/runner/work/Xiao/Xiao/.git/
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:14.6435680Z [command]/usr/bin/git remote add origin https://github.com/Programming-Language-Xiao/Xiao
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:14.6477821Z ##[endgroup]
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:14.6480131Z ##[group]Disabling automatic garbage collection
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:14.6482105Z [command]/usr/bin/git config --local gc.auto 0
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:14.6506996Z ##[endgroup]
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:14.6508966Z ##[group]Setting up auth
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:14.6510341Z Removing SSH command configuration
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:14.6512259Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:14.6544076Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:14.6833779Z Removing HTTP extra header
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:14.6840077Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:14.6871865Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:14.7058650Z Removing includeIf entries pointing to credentials config files
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:14.7060191Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:14.7088183Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:14.7247656Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-aceb0145-ddff-429d-a8a7-6620fadf6bd9.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:14.7277488Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/Xiao/Xiao/.git.path /home/runner/work/_temp/git-credentials-aceb0145-ddff-429d-a8a7-6620fadf6bd9.config
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:14.7305652Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/Xiao/Xiao/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-aceb0145-ddff-429d-a8a7-6620fadf6bd9.config
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:14.7331561Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-aceb0145-ddff-429d-a8a7-6620fadf6bd9.config
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:14.7356978Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-aceb0145-ddff-429d-a8a7-6620fadf6bd9.config
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:14.7384579Z ##[endgroup]
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:14.7387041Z ##[group]Fetching the repository
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:14.7390466Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +0ec4e89d335cd8e6c419f36059f04111ce3e76e5:refs/remotes/origin/codex/b8-http
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:43.6471665Z From https://github.com/Programming-Language-Xiao/Xiao
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:43.6472722Z  * [new ref]           0ec4e89d335cd8e6c419f36059f04111ce3e76e5 -> origin/codex/b8-http
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:43.6481617Z [command]/usr/bin/git branch --list --remote origin/codex/b8-http
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:43.6516849Z   origin/codex/b8-http
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:43.6526826Z [command]/usr/bin/git rev-parse refs/remotes/origin/codex/b8-http
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:43.6549569Z 0ec4e89d335cd8e6c419f36059f04111ce3e76e5
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:43.6555152Z ##[endgroup]
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:43.6556152Z ##[group]Determining the checkout info
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:43.6557120Z ##[endgroup]
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:43.6560966Z [command]/usr/bin/git sparse-checkout disable
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:43.6613668Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:43.6645330Z ##[group]Checking out the ref
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:43.6650029Z [command]/usr/bin/git checkout --progress --force -B codex/b8-http refs/remotes/origin/codex/b8-http
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:44.8274772Z Updating files:  31% (6096/19661)
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:44.8395637Z Updating files:  32% (6292/19661)
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:44.8464943Z Updating files:  33% (6489/19661)
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:44.8510615Z Updating files:  34% (6685/19661)
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:44.8581818Z Updating files:  35% (6882/19661)
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:45.0680446Z Updating files:  36% (7078/19661)
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:45.1078048Z Updating files:  37% (7275/19661)
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:45.1499792Z Updating files:  38% (7472/19661)
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:45.1549034Z Updating files:  39% (7668/19661)
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:45.1583336Z Updating files:  40% (7865/19661)
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:45.1696181Z Updating files:  41% (8062/19661)
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:45.1882507Z Updating files:  42% (8258/19661)
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:45.2220060Z Updating files:  43% (8455/19661)
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:45.2260033Z Updating files:  44% (8651/19661)
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:45.2294132Z Updating files:  45% (8848/19661)
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:45.2326379Z Updating files:  46% (9045/19661)
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:45.2381431Z Updating files:  47% (9241/19661)
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:45.2412929Z Updating files:  48% (9438/19661)
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:45.2447009Z Updating files:  49% (9634/19661)
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:45.2477323Z Updating files:  50% (9831/19661)
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:45.2535523Z Updating files:  51% (10028/19661)
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:45.2567832Z Updating files:  52% (10224/19661)
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:45.2600172Z Updating files:  53% (10421/19661)
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:45.2638516Z Updating files:  54% (10617/19661)
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:45.2676380Z Updating files:  55% (10814/19661)
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:45.2710112Z Updating files:  56% (11011/19661)
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:45.2745624Z Updating files:  57% (11207/19661)
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:45.2776926Z Updating files:  58% (11404/19661)
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:45.2808605Z Updating files:  59% (11600/19661)
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:45.2843326Z Updating files:  60% (11797/19661)
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:45.2878208Z Updating files:  61% (11994/19661)
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:45.2994377Z Updating files:  62% (12190/19661)
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:45.3067811Z Updating files:  63% (12387/19661)
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:45.3123150Z Updating files:  64% (12584/19661)
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:45.3163935Z Updating files:  65% (12780/19661)
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:45.3205469Z Updating files:  66% (12977/19661)
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:45.4989171Z Updating files:  67% (13173/19661)
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:45.5298361Z Updating files:  68% (13370/19661)
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:45.5635873Z Updating files:  69% (13567/19661)
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:45.6984990Z Updating files:  70% (13763/19661)
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:45.7092777Z Updating files:  70% (13813/19661)
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:45.8287958Z Updating files:  71% (13960/19661)
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:45.8339839Z Updating files:  72% (14156/19661)
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:45.9707365Z Updating files:  73% (14353/19661)
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:46.0402009Z Updating files:  74% (14550/19661)
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:46.0468632Z Updating files:  75% (14746/19661)
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:46.2203402Z Updating files:  76% (14943/19661)
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:46.3467011Z Updating files:  77% (15139/19661)
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:46.3497663Z Updating files:  78% (15336/19661)
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:46.3612741Z Updating files:  79% (15533/19661)
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:46.3671439Z Updating files:  80% (15729/19661)
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:46.5925486Z Updating files:  81% (15926/19661)
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:46.5954902Z Updating files:  82% (16123/19661)
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:46.5987319Z Updating files:  83% (16319/19661)
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:46.6018876Z Updating files:  84% (16516/19661)
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:46.6498235Z Updating files:  85% (16712/19661)
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:46.6532982Z Updating files:  86% (16909/19661)
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:46.6570698Z Updating files:  87% (17106/19661)
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:46.6600403Z Updating files:  88% (17302/19661)
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:46.7440960Z Updating files:  89% (17499/19661)
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:46.7470100Z Updating files:  89% (17523/19661)
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:46.7548458Z Updating files:  90% (17695/19661)
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:46.7673613Z Updating files:  91% (17892/19661)
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:46.7811548Z Updating files:  92% (18089/19661)
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:46.7892832Z Updating files:  93% (18285/19661)
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:46.8251038Z Updating files:  94% (18482/19661)
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:46.8320167Z Updating files:  95% (18678/19661)
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:46.8995076Z Updating files:  96% (18875/19661)
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:46.9075184Z Updating files:  97% (19072/19661)
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:46.9199569Z Updating files:  98% (19268/19661)
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:46.9260613Z Updating files:  99% (19465/19661)
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:46.9261302Z Updating files: 100% (19661/19661)
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:46.9262078Z Updating files: 100% (19661/19661), done.
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:46.9445395Z Switched to a new branch 'codex/b8-http'
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:46.9449073Z branch 'codex/b8-http' set up to track 'origin/codex/b8-http'.
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:46.9573717Z ##[endgroup]
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:46.9612319Z [command]/usr/bin/git log -1 --format=%H
+Native differential regression (Linux)	Checkout	2026-12-12T11:55:46.9637518Z 0ec4e89d335cd8e6c419f36059f04111ce3e76e5
+Native differential regression (Linux)	Validate controlled measurement selection	﻿2026-12-12T11:55:46.9828033Z ##[group]Run python tools/gates/b2-a6-selection.py
+Native differential regression (Linux)	Validate controlled measurement selection	2026-12-12T11:55:46.9828509Z ^[[36;1mpython tools/gates/b2-a6-selection.py^[[0m
+Native differential regression (Linux)	Validate controlled measurement selection	2026-12-12T11:55:46.9854285Z shell: /usr/bin/pwsh -command ". '{0}'"
+Native differential regression (Linux)	Validate controlled measurement selection	2026-12-12T11:55:46.9854628Z env:
+Native differential regression (Linux)	Validate controlled measurement selection	2026-12-12T11:55:46.9854918Z   XIAO_CI_FULL: 0
+Native differential regression (Linux)	Validate controlled measurement selection	2026-12-12T11:55:46.9855199Z   XIAO_B1_F10: 0
+Native differential regression (Linux)	Validate controlled measurement selection	2026-12-12T11:55:46.9855511Z   XIAO_B2_A_PERF: 0
+Native differential regression (Linux)	Validate controlled measurement selection	2026-12-12T11:55:46.9855802Z ##[endgroup]
+Native differential regression (Linux)	Validate controlled measurement selection	2026-12-12T11:55:49.5461849Z {"measurement_mode": "off"}
+Native differential regression (Linux)	Setup Rust	﻿2026-12-12T11:55:50.9839621Z ##[group]Run dtolnay/rust-toolchain@1.96.0
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:50.9839988Z with:
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:50.9840261Z env:
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:50.9840514Z   XIAO_CI_FULL: 0
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:50.9840820Z   XIAO_B1_F10: 0
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:50.9841086Z   XIAO_B2_A_PERF: 0
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:50.9841673Z ##[endgroup]
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:50.9901740Z ##[start-action display=Parse toolchain version;id=__dtolnay_rust-toolchain.parse]
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:50.9941804Z ##[group]Run if [[ -z $toolchain ]]; then
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:50.9942230Z ^[[36;1mif [[ -z $toolchain ]]; then^[[0m
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:50.9942761Z ^[[36;1m  # GitHub does not enforce `required: true` inputs itself. https://github.com/actions/runner/issues/1070^[[0m
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:50.9943270Z ^[[36;1m  echo "'toolchain' is a required input" >&2^[[0m
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:50.9943605Z ^[[36;1m  exit 1^[[0m
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:50.9943994Z ^[[36;1melif [[ $toolchain =~ ^stable' '[0-9]+' '(year|month|week|day)s?' 'ago$ ]]; then^[[0m
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:50.9944406Z ^[[36;1m  if [[ Linux == macOS ]]; then^[[0m
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:50.9945031Z ^[[36;1m    echo "toolchain=1.$((($(date -v-$(sed 's/stable \([0-9]*\) \(.\).*/\1\2/' <<< $toolchain) +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT^[[0m
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:50.9945642Z ^[[36;1m  else^[[0m
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:50.9946093Z ^[[36;1m    echo "toolchain=1.$((($(date --date "${toolchain#stable }" +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT^[[0m
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:50.9946532Z ^[[36;1m  fi^[[0m
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:50.9946851Z ^[[36;1melif [[ $toolchain =~ ^stable' 'minus' '[0-9]+' 'releases?$ ]]; then^[[0m
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:50.9947377Z ^[[36;1m  echo "toolchain=1.$((($(date +%s)/60/60/24-16569)/7/6-${toolchain//[^0-9]/}))" >> $GITHUB_OUTPUT^[[0m
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:50.9947850Z ^[[36;1melif [[ $toolchain =~ ^1\.[0-9]+$ ]]; then^[[0m
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:50.9948347Z ^[[36;1m  echo "toolchain=1.$((i=${toolchain#1.}, c=($(date +%s)/60/60/24-16569)/7/6, i+9*i*(10*i<=c)+90*i*(100*i<=c)))" >> $GITHUB_OUTPUT^[[0m
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:50.9948851Z ^[[36;1melse^[[0m
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:50.9949101Z ^[[36;1m  delimiter=EOF^[[0m
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:50.9949465Z ^[[36;1m  while [[ $toolchain == *$delimiter* ]]; do delimiter+=_; done^[[0m
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:50.9949971Z ^[[36;1m  printf 'toolchain<<%s\n%s\n%s\n' "$delimiter" "$toolchain" "$delimiter" >> $GITHUB_OUTPUT^[[0m
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:50.9950394Z ^[[36;1mfi^[[0m
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:50.9974979Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:50.9975436Z env:
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:50.9975724Z   XIAO_CI_FULL: 0
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:50.9976007Z   XIAO_B1_F10: 0
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:50.9976277Z   XIAO_B2_A_PERF: 0
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:50.9976542Z   toolchain: 1.96.0
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:50.9976849Z ##[endgroup]
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:51.0044298Z ##[end-action id=__dtolnay_rust-toolchain.parse;outcome=success;conclusion=success;duration_ms=14]
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:51.0048443Z ##[start-action display=Set $CARGO_HOME;id=__dtolnay_rust-toolchain.__run]
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:51.0068806Z ##[group]Run echo CARGO_HOME=${CARGO_HOME:-"$HOME/.cargo"} >> $GITHUB_ENV
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:51.0069290Z ^[[36;1mecho CARGO_HOME=${CARGO_HOME:-"$HOME/.cargo"} >> $GITHUB_ENV^[[0m
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:51.0089506Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:51.0089880Z env:
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:51.0090149Z   XIAO_CI_FULL: 0
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:51.0090424Z   XIAO_B1_F10: 0
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:51.0090707Z   XIAO_B2_A_PERF: 0
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:51.0090981Z ##[endgroup]
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:51.0134520Z ##[end-action id=__dtolnay_rust-toolchain.__run;outcome=success;conclusion=success;duration_ms=8]
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:51.0136715Z ##[start-action display=Install rustup if needed;id=__dtolnay_rust-toolchain.__run_2]
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:51.0158242Z ##[group]Run if ! command -v rustup &>/dev/null; then
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:51.0158642Z ^[[36;1mif ! command -v rustup &>/dev/null; then^[[0m
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:51.0159304Z ^[[36;1m  curl --proto '=https' --tlsv1.2 --retry 10 --retry-connrefused --location --silent --show-error --fail https://sh.rustup.rs | sh -s -- --default-toolchain none -y^[[0m
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:51.0159967Z ^[[36;1m  echo "$CARGO_HOME/bin" >> $GITHUB_PATH^[[0m
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:51.0160405Z ^[[36;1mfi^[[0m
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:51.0179936Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:51.0180433Z env:
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:51.0180685Z   XIAO_CI_FULL: 0
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:51.0180942Z   XIAO_B1_F10: 0
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:51.0181305Z   XIAO_B2_A_PERF: 0
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:51.0181589Z   CARGO_HOME: /home/runner/.cargo
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:51.0181905Z ##[endgroup]
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:51.0221966Z ##[end-action id=__dtolnay_rust-toolchain.__run_2;outcome=success;conclusion=success;duration_ms=8]
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:51.0224269Z ##[start-action display=Install rustup if needed on windows;id=__dtolnay_rust-toolchain.__run_3]
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:51.0230277Z ##[end-action id=__dtolnay_rust-toolchain.__run_3;outcome=skipped;conclusion=skipped;duration_ms=0]
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:51.0241810Z ##[start-action display=rustup toolchain install 1.96.0;id=__dtolnay_rust-toolchain.__run_4]
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:51.0259492Z ##[group]Run set -f  # split targets and components on commas and whitespace, without glob expansion
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:51.0260256Z ^[[36;1mset -f  # split targets and components on commas and whitespace, without glob expansion^[[0m
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:51.0260832Z ^[[36;1mflags=()^[[0m
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:51.0261455Z ^[[36;1mfor t in ${targets//,/ }; do flags+=(--target "$t"); done^[[0m
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:51.0261910Z ^[[36;1mfor c in ${components//,/ }; do flags+=(--component "$c"); done^[[0m
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:51.0262403Z ^[[36;1mif [[ $toolchain == nightly && -n $components ]]; then flags+=(--allow-downgrade); fi^[[0m
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:51.0262835Z ^[[36;1mlog=$(mktemp)^[[0m
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:51.0263169Z ^[[36;1mtrap 'rm -f "$log"' EXIT^[[0m
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:51.0263476Z ^[[36;1mfor attempt in 1 2 3 4 5; do^[[0m
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:51.0264010Z ^[[36;1m  if rustup toolchain install "$toolchain" "${flags[@]}" --profile minimal --no-self-update --force-non-host 2>&1 | tee "$log"; then^[[0m
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:51.0264507Z ^[[36;1m    break^[[0m
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:51.0264819Z ^[[36;1m  else^[[0m
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:51.0265106Z ^[[36;1m    status=$?^[[0m
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:51.0265387Z ^[[36;1m  fi^[[0m
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:51.0265740Z ^[[36;1m  if [[ $attempt == 5 ]] || ! grep -Fq 'checksum failed for ' "$log" \^[[0m
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:51.0266290Z ^[[36;1m      || ! grep -Fq 'this is likely due to an ongoing update of the official release server' "$log"; then^[[0m
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:51.0266766Z ^[[36;1m    exit "$status"^[[0m
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:51.0267071Z ^[[36;1m  fi^[[0m
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:51.0267425Z ^[[36;1m  echo "Retrying rustup toolchain install in 30 seconds (retry $attempt of 4)" >&2^[[0m
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:51.0267869Z ^[[36;1m  sleep 30^[[0m
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:51.0268130Z ^[[36;1mdone^[[0m
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:51.0288344Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:51.0288779Z env:
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:51.0289081Z   XIAO_CI_FULL: 0
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:51.0289333Z   XIAO_B1_F10: 0
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:51.0289655Z   XIAO_B2_A_PERF: 0
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:51.0289931Z   CARGO_HOME: /home/runner/.cargo
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:51.0290231Z   toolchain: 1.96.0
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:51.0290506Z   targets:
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:51.0290768Z   components:
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:51.0291071Z   RUSTUP_PERMIT_COPY_RENAME: 1
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:51.0291654Z ##[endgroup]
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:51.0704263Z info: syncing channel updates for 1.96.0-x86_64-unknown-linux-gnu
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:51.3802690Z info: latest update on 2026-05-28 for version 1.96.0 (ac68faa20 2026-05-25)
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:51.3803567Z info: downloading 3 components
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.4151052Z
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.4216943Z   1.96.0-x86_64-unknown-linux-gnu installed - rustc 1.96.0 (ac68faa20 2026-05-25)
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.4217372Z
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.5357503Z ##[end-action id=__dtolnay_rust-toolchain.__run_4;outcome=success;conclusion=success;duration_ms=8511]
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.5363597Z ##[start-action display=rustup default 1.96.0;id=__dtolnay_rust-toolchain.__run_5]
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.5550457Z ##[group]Run rustup default "$toolchain" --force-non-host
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.5550953Z ^[[36;1mrustup default "$toolchain" --force-non-host^[[0m
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.5576911Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.5577210Z env:
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.5577385Z   XIAO_CI_FULL: 0
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.5577565Z   XIAO_B1_F10: 0
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.5577736Z   XIAO_B2_A_PERF: 0
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.5577927Z   CARGO_HOME: /home/runner/.cargo
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.5578133Z   toolchain: 1.96.0
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.5578308Z ##[endgroup]
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.5697538Z info: using existing install for 1.96.0-x86_64-unknown-linux-gnu
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.6747619Z info: default toolchain set to 1.96.0-x86_64-unknown-linux-gnu
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.6749284Z
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.6808068Z   1.96.0-x86_64-unknown-linux-gnu unchanged - rustc 1.96.0 (ac68faa20 2026-05-25)
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.6808495Z
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.6820560Z ##[end-action id=__dtolnay_rust-toolchain.__run_5;outcome=success;conclusion=success;duration_ms=145]
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.6823747Z ##[start-action display=Create cachekey;id=__dtolnay_rust-toolchain.rustc-version]
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.6849853Z ##[group]Run DATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.6850991Z ^[[36;1mDATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')^[[0m
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.6851922Z ^[[36;1mHASH=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-hash: //p')^[[0m
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.6852554Z ^[[36;1mecho "cachekey=$(echo $DATE$HASH | head -c12)" >> $GITHUB_OUTPUT^[[0m
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.6873513Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.6873797Z env:
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.6873967Z   XIAO_CI_FULL: 0
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.6874146Z   XIAO_B1_F10: 0
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.6874321Z   XIAO_B2_A_PERF: 0
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.6874516Z   CARGO_HOME: /home/runner/.cargo
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.6874734Z   toolchain: 1.96.0
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.6874924Z ##[endgroup]
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.7176087Z ##[end-action id=__dtolnay_rust-toolchain.rustc-version;outcome=success;conclusion=success;duration_ms=35]
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.7178095Z ##[start-action display=Disable incremental compilation;id=__dtolnay_rust-toolchain.__run_6]
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.7250503Z ##[group]Run if [ -z "${CARGO_INCREMENTAL+set}" ]; then
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.7251045Z ^[[36;1mif [ -z "${CARGO_INCREMENTAL+set}" ]; then^[[0m
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.7251580Z ^[[36;1m  echo CARGO_INCREMENTAL=0 >> $GITHUB_ENV^[[0m
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.7251971Z ^[[36;1mfi^[[0m
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.7273194Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.7273595Z env:
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.7273827Z   XIAO_CI_FULL: 0
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.7274164Z   XIAO_B1_F10: 0
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.7274351Z   XIAO_B2_A_PERF: 0
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.7274548Z   CARGO_HOME: /home/runner/.cargo
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.7274776Z ##[endgroup]
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.7371951Z ##[end-action id=__dtolnay_rust-toolchain.__run_6;outcome=success;conclusion=success;duration_ms=19]
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.7373893Z ##[start-action display=Enable colors in Cargo output;id=__dtolnay_rust-toolchain.__run_7]
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.7393344Z ##[group]Run if [ -z "${CARGO_TERM_COLOR+set}" ]; then
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.7393670Z ^[[36;1mif [ -z "${CARGO_TERM_COLOR+set}" ]; then^[[0m
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.7393955Z ^[[36;1m  echo CARGO_TERM_COLOR=always >> $GITHUB_ENV^[[0m
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.7394208Z ^[[36;1mfi^[[0m
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.7411763Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.7412062Z env:
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.7412237Z   XIAO_CI_FULL: 0
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.7412421Z   XIAO_B1_F10: 0
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.7412605Z   XIAO_B2_A_PERF: 0
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.7412798Z   CARGO_HOME: /home/runner/.cargo
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.7413020Z   CARGO_INCREMENTAL: 0
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.7413210Z ##[endgroup]
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.7463983Z ##[end-action id=__dtolnay_rust-toolchain.__run_7;outcome=success;conclusion=success;duration_ms=8]
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.7466643Z ##[start-action display=Enable Cargo sparse registry;id=__dtolnay_rust-toolchain.__run_8]
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.7657864Z ##[group]Run # implemented in 1.66, stabilized in 1.68, made default in 1.70
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.7658546Z ^[[36;1m# implemented in 1.66, stabilized in 1.68, made default in 1.70^[[0m
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.7659098Z ^[[36;1mif [ -z "${CARGO_REGISTRIES_CRATES_IO_PROTOCOL+set}" -o -f "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol ]; then^[[0m
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.7659676Z ^[[36;1m  if rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[89]\.'; then^[[0m
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.7660146Z ^[[36;1m    touch "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol || true^[[0m
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.7660575Z ^[[36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=sparse >> $GITHUB_ENV^[[0m
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.7660979Z ^[[36;1m  elif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[67]\.'; then^[[0m
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.7661702Z ^[[36;1m    touch "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol || true^[[0m
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.7662239Z ^[[36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=git >> $GITHUB_ENV^[[0m
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.7662705Z ^[[36;1m  fi^[[0m
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.7663066Z ^[[36;1mfi^[[0m
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.7682935Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.7683238Z env:
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.7683415Z   XIAO_CI_FULL: 0
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.7683605Z   XIAO_B1_F10: 0
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.7683795Z   XIAO_B2_A_PERF: 0
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.7683992Z   CARGO_HOME: /home/runner/.cargo
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.7684212Z   CARGO_INCREMENTAL: 0
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.7684408Z   CARGO_TERM_COLOR: always
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.7684603Z   toolchain: 1.96.0
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.7684797Z ##[endgroup]
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.8039950Z ##[end-action id=__dtolnay_rust-toolchain.__run_8;outcome=success;conclusion=success;duration_ms=57]
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.8042791Z ##[start-action display=Work around spurious network errors in curl 8.0;id=__dtolnay_rust-toolchain.__run_9]
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.8057773Z ##[group]Run # https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.8058698Z ^[[36;1m# https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation^[[0m
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.8059517Z ^[[36;1mif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.7[01]\.'; then^[[0m
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.8060127Z ^[[36;1m  echo CARGO_HTTP_MULTIPLEXING=false >> $GITHUB_ENV^[[0m
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.8060512Z ^[[36;1mfi^[[0m
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.8079391Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.8079687Z env:
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.8079865Z   XIAO_CI_FULL: 0
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.8080048Z   XIAO_B1_F10: 0
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.8080225Z   XIAO_B2_A_PERF: 0
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.8080419Z   CARGO_HOME: /home/runner/.cargo
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.8080636Z   CARGO_INCREMENTAL: 0
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.8080834Z   CARGO_TERM_COLOR: always
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.8081030Z   toolchain: 1.96.0
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.8081401Z ##[endgroup]
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.8251489Z ##[end-action id=__dtolnay_rust-toolchain.__run_9;outcome=success;conclusion=success;duration_ms=20]
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.8255642Z ##[start-action display=rustc +1.96.0 --version --verbose;id=__dtolnay_rust-toolchain.__run_10]
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.9458769Z ##[group]Run rustc +"$toolchain" --version --verbose
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.9459184Z ^[[36;1mrustc +"$toolchain" --version --verbose^[[0m
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.9480270Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.9480566Z env:
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.9480741Z   XIAO_CI_FULL: 0
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.9480923Z   XIAO_B1_F10: 0
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.9481227Z   XIAO_B2_A_PERF: 0
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.9481456Z   CARGO_HOME: /home/runner/.cargo
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.9481680Z   CARGO_INCREMENTAL: 0
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.9481884Z   CARGO_TERM_COLOR: always
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.9482090Z   toolchain: 1.96.0
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:55:59.9482277Z ##[endgroup]
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:56:00.0762771Z rustc 1.96.0 (ac68faa20 2026-05-25)
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:56:00.0763449Z binary: rustc
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:56:00.0763733Z commit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:56:00.0764130Z commit-date: 2026-05-25
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:56:00.0764391Z host: x86_64-unknown-linux-gnu
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:56:00.0764604Z release: 1.96.0
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:56:00.0764792Z LLVM version: 22.1.2
+Native differential regression (Linux)	Setup Rust	2026-12-12T11:56:00.0775317Z ##[end-action id=__dtolnay_rust-toolchain.__run_10;outcome=success;conclusion=success;duration_ms=251]
+Native differential regression (Linux)	Configure locked Cargo and numeric environment	﻿2026-12-12T11:56:00.1873936Z ##[group]Run python tools/gates/controlled-cargo.py --install
+Native differential regression (Linux)	Configure locked Cargo and numeric environment	2026-12-12T11:56:00.1874520Z ^[[36;1mpython tools/gates/controlled-cargo.py --install^[[0m
+Native differential regression (Linux)	Configure locked Cargo and numeric environment	2026-12-12T11:56:00.1890381Z shell: /usr/bin/pwsh -command ". '{0}'"
+Native differential regression (Linux)	Configure locked Cargo and numeric environment	2026-12-12T11:56:00.1890631Z env:
+Native differential regression (Linux)	Configure locked Cargo and numeric environment	2026-12-12T11:56:00.1890812Z   XIAO_CI_FULL: 0
+Native differential regression (Linux)	Configure locked Cargo and numeric environment	2026-12-12T11:56:00.1891000Z   XIAO_B1_F10: 0
+Native differential regression (Linux)	Configure locked Cargo and numeric environment	2026-12-12T11:56:00.1891359Z   XIAO_B2_A_PERF: 0
+Native differential regression (Linux)	Configure locked Cargo and numeric environment	2026-12-12T11:56:00.1891621Z   CARGO_HOME: /home/runner/.cargo
+Native differential regression (Linux)	Configure locked Cargo and numeric environment	2026-12-12T11:56:00.1891847Z   CARGO_INCREMENTAL: 0
+Native differential regression (Linux)	Configure locked Cargo and numeric environment	2026-12-12T11:56:00.1892048Z   CARGO_TERM_COLOR: always
+Native differential regression (Linux)	Configure locked Cargo and numeric environment	2026-12-12T11:56:00.1892377Z ##[endgroup]
+Native differential regression (Linux)	Configure locked Cargo and numeric environment	2026-12-12T11:56:00.3966848Z {"cargo_control_directory": "/home/runner/work/_temp/xiao-controlled-cargo-6c5804f42be245a9a5ebfaf8cf6b99be", "delegate": "/home/runner/.cargo/bin/cargo", "scope": "\u4ec5\u5f53\u524dCI\u4f5c\u4e1a\u540e\u7eed\u6b65\u9aa4\uff1b\u4e0d\u6539\u5168\u5c40\u73af\u5883\u6216Cargo\u914d\u7f6e"}
+Native differential regression (Linux)	Cache Rust dependencies	﻿2026-12-12T11:56:00.8956829Z ##[group]Run Swatinem/rust-cache@v2
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:00.8957086Z with:
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:00.8957281Z   workspaces: core/rust -> target
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:00.8957514Z   cache-workspace-crates: true
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:00.8957740Z   cache-on-failure: true
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:00.8957950Z   key: ci-ops-v1-native-regression
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:00.8958163Z   save-if: true
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:00.8958344Z   prefix-key: v0-rust
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:00.8958535Z   add-job-id-key: true
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:00.8958744Z   add-rust-environment-hash-key: true
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:00.8958977Z   cache-targets: true
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:00.8959178Z   cache-all-crates: false
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:00.8959395Z   cache-provider: github
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:00.8959592Z   cache-bin: true
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:00.8959772Z   lookup-only: false
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:00.8959957Z   cmd-format: {0}
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:00.8960126Z env:
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:00.8960291Z   XIAO_CI_FULL: 0
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:00.8960466Z   XIAO_B1_F10: 0
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:00.8960641Z   XIAO_B2_A_PERF: 0
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:00.8960869Z   CARGO_HOME: /home/runner/.cargo
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:00.8961085Z   CARGO_INCREMENTAL: 0
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:00.8961499Z   CARGO_TERM_COLOR: always
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:00.8961706Z ##[endgroup]
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4747506Z ##[group]Cache Configuration
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4747928Z Cache Provider:
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4748200Z     github
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4748443Z Workspaces:
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4748719Z     /home/runner/work/Xiao/Xiao/core/rust
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4749068Z Cache Paths:
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4749337Z     /home/runner/.cargo/bin
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4749610Z     /home/runner/.cargo/.crates.toml
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4750004Z     /home/runner/.cargo/.crates2.json
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4750378Z     /home/runner/.cargo/registry
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4750700Z     /home/runner/.cargo/git
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4751062Z     /home/runner/work/Xiao/Xiao/core/rust/target
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4751598Z Restore Key:
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4752063Z     v0-rust-ci-ops-v1-native-regression-native-regression-Linux-x64-39ad148e
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4752629Z Cache Key:
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4753063Z     v0-rust-ci-ops-v1-native-regression-native-regression-Linux-x64-39ad148e-7608b64b
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4753592Z .. Prefix:
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4753910Z   - v0-rust-ci-ops-v1-native-regression-native-regression-Linux-x64
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4754346Z .. Environment considered:
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4754646Z   - Rust Versions:
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4755090Z     - 1.100.1 x86_64-unknown-linux-gnu 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4755702Z     - 1.96.0 x86_64-unknown-linux-gnu ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4756187Z   - CARGO_HOME
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4756450Z   - CARGO_INCREMENTAL
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4756712Z   - CARGO_TERM_COLOR
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4756981Z .. Lockfiles considered:
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4757318Z   - /home/runner/work/Xiao/Xiao/.cargo/config.toml
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4757759Z   - /home/runner/work/Xiao/Xiao/core/rust/Cargo.lock
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4758275Z   - /home/runner/work/Xiao/Xiao/core/rust/crates/xiao-artifacts/Cargo.toml
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4758888Z   - /home/runner/work/Xiao/Xiao/core/rust/crates/xiao-bytecode/Cargo.toml
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4759520Z   - /home/runner/work/Xiao/Xiao/core/rust/crates/xiao-codegen-llvm/Cargo.toml
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4760184Z   - /home/runner/work/Xiao/Xiao/core/rust/crates/xiao-config/Cargo.toml
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4760730Z   - /home/runner/work/Xiao/Xiao/core/rust/crates/xiao-diagnostics/Cargo.toml
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4761475Z   - /home/runner/work/Xiao/Xiao/core/rust/crates/xiao-doc-coverage-rust/Cargo.toml
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4762057Z   - /home/runner/work/Xiao/Xiao/core/rust/crates/xiao-driver/Cargo.toml
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4762832Z   - /home/runner/work/Xiao/Xiao/core/rust/crates/xiao-i18n/Cargo.toml
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4763384Z   - /home/runner/work/Xiao/Xiao/core/rust/crates/xiao-intrinsics/Cargo.toml
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4763906Z   - /home/runner/work/Xiao/Xiao/core/rust/crates/xiao-ir/Cargo.toml
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4764467Z   - /home/runner/work/Xiao/Xiao/core/rust/crates/xiao-lifetime/Cargo.toml
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4765495Z   - /home/runner/work/Xiao/Xiao/core/rust/crates/xiao-lock/Cargo.toml
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4766174Z   - /home/runner/work/Xiao/Xiao/core/rust/crates/xiao-modules/Cargo.toml
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4766906Z   - /home/runner/work/Xiao/Xiao/core/rust/crates/xiao-optimizer/Cargo.toml
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4767456Z   - /home/runner/work/Xiao/Xiao/core/rust/crates/xiao-package/Cargo.toml
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4768150Z   - /home/runner/work/Xiao/Xiao/core/rust/crates/xiao-platform/Cargo.toml
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4768848Z   - /home/runner/work/Xiao/Xiao/core/rust/crates/xiao-runtime-abi/Cargo.toml
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4769560Z   - /home/runner/work/Xiao/Xiao/core/rust/crates/xiao-runtime-http/Cargo.toml
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4770231Z   - /home/runner/work/Xiao/Xiao/core/rust/crates/xiao-runtime/Cargo.toml
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4770884Z   - /home/runner/work/Xiao/Xiao/core/rust/crates/xiao-source/Cargo.toml
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4771587Z   - /home/runner/work/Xiao/Xiao/core/rust/crates/xiao-standard-library/Cargo.toml
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4772216Z   - /home/runner/work/Xiao/Xiao/core/rust/crates/xiao-syntax/Cargo.toml
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4772806Z   - /home/runner/work/Xiao/Xiao/core/rust/crates/xiao-types/Cargo.toml
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4773377Z   - /home/runner/work/Xiao/Xiao/core/rust/crates/xiao-vm/Cargo.toml
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4773932Z   - /home/runner/work/Xiao/Xiao/core/rust/crates/xiao-xar/Cargo.toml
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4774480Z   - /home/runner/work/Xiao/Xiao/core/rust/rust-toolchain.toml
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4775208Z ##[endgroup]
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4775363Z
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4775481Z ... Restoring cache ...
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.6098134Z Cache hit for: v0-rust-ci-ops-v1-native-regression-native-regression-Linux-x64-39ad148e-7608b64b
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:04.7505720Z Received 138412032 of 326466380 (42.4%), 132.0 MBs/sec
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:05.6224213Z Received 326466380 of 326466380 (100.0%), 166.3 MBs/sec
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:05.6225016Z Cache Size: ~311 MB (326466380 B)
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:05.6250949Z [command]/usr/bin/tar -xf /home/runner/work/_temp/8bca7d0f-1e71-4124-b979-b52d9d1c7ddb/cache.tzst -P -C /home/runner/work/Xiao/Xiao --use-compress-program unzstd
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:07.1342400Z Cache restored successfully
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:07.1439415Z Restored from cache key "v0-rust-ci-ops-v1-native-regression-native-regression-Linux-x64-39ad148e-7608b64b" full match: true.
+Native differential regression (Linux)	Record Rust cache restore	﻿2026-12-12T11:56:07.2013483Z ##[group]Run "Rust cache exact hit: $env:CACHE_HIT; tier full: $env:XIAO_CI_FULL" >> $env:GITHUB_STEP_SUMMARY
+Native differential regression (Linux)	Record Rust cache restore	2026-12-12T11:56:07.2014075Z ^[[36;1m"Rust cache exact hit: $env:CACHE_HIT; tier full: $env:XIAO_CI_FULL" >> $env:GITHUB_STEP_SUMMARY^[[0m
+Native differential regression (Linux)	Record Rust cache restore	2026-12-12T11:56:07.2014629Z ^[[36;1m"Target: core/rust/target (includes fixed and b8-fixture subdirectories)." >> $env:GITHUB_STEP_SUMMARY^[[0m
+Native differential regression (Linux)	Record Rust cache restore	2026-12-12T11:56:07.2034030Z shell: /usr/bin/pwsh -command ". '{0}'"
+Native differential regression (Linux)	Record Rust cache restore	2026-12-12T11:56:07.2034309Z env:
+Native differential regression (Linux)	Record Rust cache restore	2026-12-12T11:56:07.2034495Z   XIAO_CI_FULL: 0
+Native differential regression (Linux)	Record Rust cache restore	2026-12-12T11:56:07.2034685Z   XIAO_B1_F10: 0
+Native differential regression (Linux)	Record Rust cache restore	2026-12-12T11:56:07.2034868Z   XIAO_B2_A_PERF: 0
+Native differential regression (Linux)	Record Rust cache restore	2026-12-12T11:56:07.2035068Z   CARGO_HOME: /home/runner/.cargo
+Native differential regression (Linux)	Record Rust cache restore	2026-12-12T11:56:07.2035302Z   CARGO_INCREMENTAL: 0
+Native differential regression (Linux)	Record Rust cache restore	2026-12-12T11:56:07.2035506Z   CARGO_TERM_COLOR: always
+Native differential regression (Linux)	Record Rust cache restore	2026-12-12T11:56:07.2035715Z   CACHE_ON_FAILURE: true
+Native differential regression (Linux)	Record Rust cache restore	2026-12-12T11:56:07.2035911Z   CACHE_HIT: true
+Native differential regression (Linux)	Record Rust cache restore	2026-12-12T11:56:07.2036100Z ##[endgroup]
+Native differential regression (Linux)	Setup Linux native tools	﻿2026-12-12T11:56:08.0995060Z ##[group]Run set -euo pipefail
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:08.0995367Z ^[[36;1mset -euo pipefail^[[0m
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:08.0995594Z ^[[36;1msudo apt-get update^[[0m
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:08.0995857Z ^[[36;1msudo apt-get install -y clang llvm xvfb xterm^[[0m
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:08.0996417Z ^[[36;1msudo update-alternatives --set x-terminal-emulator /usr/bin/xterm^[[0m
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:08.0996771Z ^[[36;1mexport XIAO_CLANG="$(command -v clang)"^[[0m
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:08.0997061Z ^[[36;1mexport XIAO_LLVM_AS="$(command -v llvm-as)"^[[0m
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:08.0997342Z ^[[36;1mexport XIAO_LLC="$(command -v llc)"^[[0m
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:08.0997631Z ^[[36;1mexport XIAO_STRIP="$(command -v llvm-strip)"^[[0m
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:08.0997965Z ^[[36;1mexport XIAO_TARGET_TRIPLE="$(rustc -vV | sed -n 's/^host: //p')"^[[0m
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:08.0998282Z ^[[36;1mtest -n "$XIAO_TARGET_TRIPLE"^[[0m
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:08.0998517Z ^[[36;1mtest -x "$XIAO_STRIP"^[[0m
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:08.0999048Z ^[[36;1mprintf '%s\n' "XIAO_CLANG=$XIAO_CLANG" "XIAO_LLVM_AS=$XIAO_LLVM_AS" "XIAO_LLC=$XIAO_LLC" "XIAO_STRIP=$XIAO_STRIP" "XIAO_TARGET_TRIPLE=$XIAO_TARGET_TRIPLE" >> "$GITHUB_ENV"^[[0m
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:08.1019189Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:08.1019490Z env:
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:08.1019686Z   XIAO_CI_FULL: 0
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:08.1019881Z   XIAO_B1_F10: 0
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:08.1020066Z   XIAO_B2_A_PERF: 0
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:08.1020265Z   CARGO_HOME: /home/runner/.cargo
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:08.1020494Z   CARGO_INCREMENTAL: 0
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:08.1020695Z   CARGO_TERM_COLOR: always
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:08.1020908Z   CACHE_ON_FAILURE: true
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:08.1021284Z   XIAO_B3_JOB_ID: 150622143882
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:08.1021512Z ##[endgroup]
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:08.1587985Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:08.2033349Z Hit:2 http://azure.archive.ubuntu.com/ubuntu noble InRelease
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:08.2034273Z Get:6 https://packages.microsoft.com/ubuntu/24.04/prod noble InRelease [3600 B]
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:08.2060871Z Get:3 http://azure.archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:08.2092190Z Get:4 http://azure.archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:08.2112867Z Get:5 http://azure.archive.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:08.2960452Z Get:7 https://packages.microsoft.com/ubuntu/24.04/prod noble/main amd64 Packages [942 kB]
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:08.3122101Z Get:8 https://packages.microsoft.com/ubuntu/24.04/prod noble/main arm64 Packages [865 kB]
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:08.3194108Z Get:9 https://packages.microsoft.com/ubuntu/24.04/prod noble/main armhf Packages [12.7 kB]
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:08.3253532Z Get:10 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1549 kB]
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:08.3313432Z Get:11 http://azure.archive.ubuntu.com/ubuntu noble-updates/main Translation-en [329 kB]
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:08.3334871Z Get:12 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [1757 kB]
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:08.3534844Z Get:13 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe Translation-en [363 kB]
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:08.3555977Z Get:14 http://azure.archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [2082 kB]
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:08.3640229Z Get:15 http://azure.archive.ubuntu.com/ubuntu noble-updates/restricted Translation-en [471 kB]
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:08.3687749Z Get:16 http://azure.archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Packages [50.7 kB]
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:08.3688734Z Get:17 http://azure.archive.ubuntu.com/ubuntu noble-updates/multiverse Translation-en [14.9 kB]
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:08.3694031Z Get:18 http://azure.archive.ubuntu.com/ubuntu noble-backports/universe amd64 Packages [31.2 kB]
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:08.4054757Z Get:19 http://azure.archive.ubuntu.com/ubuntu noble-security/main amd64 Packages [1312 kB]
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:08.4567363Z Get:20 http://azure.archive.ubuntu.com/ubuntu noble-security/main Translation-en [259 kB]
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:08.4580965Z Get:21 http://azure.archive.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1297 kB]
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:08.4629186Z Get:22 http://azure.archive.ubuntu.com/ubuntu noble-security/universe Translation-en [273 kB]
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:08.4643604Z Get:23 http://azure.archive.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [1979 kB]
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:08.4731513Z Get:24 http://azure.archive.ubuntu.com/ubuntu noble-security/restricted Translation-en [451 kB]
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:08.4752959Z Get:25 http://azure.archive.ubuntu.com/ubuntu noble-security/multiverse amd64 Packages [54.3 kB]
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:08.4758630Z Get:26 http://azure.archive.ubuntu.com/ubuntu noble-security/multiverse Translation-en [13.5 kB]
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:12.9967181Z Fetched 14.5 MB in 1s (11.2 MB/s)
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:14.1713457Z Reading package lists...
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:14.2643489Z Reading package lists...
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:14.4900473Z Building dependency tree...
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:14.4906103Z Reading state information...
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:14.6275895Z xvfb is already the newest version (2:21.1.12-1ubuntu1.9).
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:14.6276498Z The following additional packages will be installed:
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:14.6276795Z   llvm-runtime xbitmaps
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:14.6281338Z Suggested packages:
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:14.6281682Z   xfonts-cyrillic
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:14.6281879Z Recommended packages:
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:14.6282075Z   luit | x11-utils
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:14.6424634Z The following NEW packages will be installed:
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:14.6430485Z   clang llvm llvm-runtime xbitmaps xterm
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:14.6584858Z 0 upgraded, 5 newly installed, 0 to remove and 162 not upgraded.
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:14.6585232Z Need to get 921 kB of archives.
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:14.6585545Z After this operation, 2900 kB of additional disk space will be used.
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:14.6585903Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:14.6785293Z Get:2 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 clang amd64 1:18.0-59~exp2 [5846 B]
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:14.6940928Z Get:3 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 llvm-runtime amd64 1:18.0-59~exp2 [5496 B]
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:14.7505948Z Get:4 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 llvm amd64 1:18.0-59~exp2 [4146 B]
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:14.8713389Z Get:5 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 xbitmaps all 1.1.1-2.2 [22.4 kB]
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:15.0007033Z Get:6 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 xterm amd64 390-1ubuntu3 [883 kB]
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:15.4507043Z Fetched 921 kB in 0s (1963 kB/s)
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:15.4690554Z Selecting previously unselected package clang.
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:15.4864400Z (Reading database ...
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:15.4864777Z (Reading database ... 5%
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:15.4865121Z (Reading database ... 10%
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:15.4865339Z (Reading database ... 15%
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:15.4865548Z (Reading database ... 20%
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:15.4865762Z (Reading database ... 25%
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:15.4865964Z (Reading database ... 30%
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:15.4866165Z (Reading database ... 35%
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:15.4866396Z (Reading database ... 40%
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:15.4866601Z (Reading database ... 45%
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:15.4867082Z (Reading database ... 50%
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:15.4904440Z (Reading database ... 55%
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:15.6390134Z (Reading database ... 60%
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:15.7344464Z (Reading database ... 65%
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:15.8326848Z (Reading database ... 70%
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:16.0395990Z (Reading database ... 75%
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:16.1827177Z (Reading database ... 80%
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:16.3805825Z (Reading database ... 85%
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:16.5090152Z (Reading database ... 90%
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:16.6418541Z (Reading database ... 95%
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:16.6419039Z (Reading database ... 100%
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:16.6419529Z (Reading database ... 217194 files and directories currently installed.)
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:16.6457756Z Preparing to unpack .../clang_1%3a18.0-59~exp2_amd64.deb ...
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:16.6478839Z Unpacking clang (1:18.0-59~exp2) ...
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:16.6675140Z Selecting previously unselected package llvm-runtime:amd64.
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:16.6774085Z Preparing to unpack .../llvm-runtime_1%3a18.0-59~exp2_amd64.deb ...
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:16.6783663Z Unpacking llvm-runtime:amd64 (1:18.0-59~exp2) ...
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:16.6945768Z Selecting previously unselected package llvm.
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:16.7043186Z Preparing to unpack .../llvm_1%3a18.0-59~exp2_amd64.deb ...
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:16.7070825Z Unpacking llvm (1:18.0-59~exp2) ...
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:16.7306812Z Selecting previously unselected package xbitmaps.
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:16.7401762Z Preparing to unpack .../xbitmaps_1.1.1-2.2_all.deb ...
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:16.7411178Z Unpacking xbitmaps (1.1.1-2.2) ...
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:16.7710469Z Selecting previously unselected package xterm.
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:16.7804762Z Preparing to unpack .../xterm_390-1ubuntu3_amd64.deb ...
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:16.7813543Z Unpacking xterm (390-1ubuntu3) ...
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:16.8260062Z Setting up clang (1:18.0-59~exp2) ...
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:16.8413975Z Setting up llvm-runtime:amd64 (1:18.0-59~exp2) ...
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:16.8433827Z Setting up llvm (1:18.0-59~exp2) ...
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:16.8455664Z Setting up xbitmaps (1.1.1-2.2) ...
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:16.8476584Z Setting up xterm (390-1ubuntu3) ...
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:16.8567439Z update-alternatives: using /usr/bin/xterm to provide /usr/bin/x-terminal-emulator (x-terminal-emulator) in auto mode
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:16.8657877Z update-alternatives: using /usr/bin/lxterm to provide /usr/bin/x-terminal-emulator (x-terminal-emulator) in auto mode
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:16.8678372Z Processing triggers for man-db (2.12.0-4build2) ...
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:16.8698606Z Not building database; man-db/auto-update is not 'true'.
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:16.8709129Z Processing triggers for hicolor-icon-theme (0.17-2) ...
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:17.5248568Z
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:17.5249279Z Running kernel seems to be up-to-date.
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:17.5249597Z
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:17.5249762Z No services need to be restarted.
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:17.5249986Z
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:17.5250104Z No containers need to be restarted.
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:17.5250353Z
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:17.5250511Z No user sessions are running outdated binaries.
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:17.5250767Z
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:17.5251003Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+Native differential regression (Linux)	Setup Linux native tools	2026-12-12T11:56:18.5380082Z update-alternatives: using /usr/bin/xterm to provide /usr/bin/x-terminal-emulator (x-terminal-emulator) in manual mode
+Native differential regression (Linux)	Fetch B8 core workspace dependencies	﻿2026-12-12T11:56:18.5700077Z ##[group]Run cargo fetch --locked --manifest-path core/rust/Cargo.toml
+Native differential regression (Linux)	Fetch B8 core workspace dependencies	2026-12-12T11:56:18.5700504Z ^[[36;1mcargo fetch --locked --manifest-path core/rust/Cargo.toml^[[0m
+Native differential regression (Linux)	Fetch B8 core workspace dependencies	2026-12-12T11:56:18.5720762Z shell: /usr/bin/pwsh -command ". '{0}'"
+Native differential regression (Linux)	Fetch B8 core workspace dependencies	2026-12-12T11:56:18.5721030Z env:
+Native differential regression (Linux)	Fetch B8 core workspace dependencies	2026-12-12T11:56:18.5721374Z   XIAO_CI_FULL: 0
+Native differential regression (Linux)	Fetch B8 core workspace dependencies	2026-12-12T11:56:18.5721579Z   XIAO_B1_F10: 0
+Native differential regression (Linux)	Fetch B8 core workspace dependencies	2026-12-12T11:56:18.5721781Z   XIAO_B2_A_PERF: 0
+Native differential regression (Linux)	Fetch B8 core workspace dependencies	2026-12-12T11:56:18.5721992Z   CARGO_HOME: /home/runner/.cargo
+Native differential regression (Linux)	Fetch B8 core workspace dependencies	2026-12-12T11:56:18.5722225Z   CARGO_INCREMENTAL: 0
+Native differential regression (Linux)	Fetch B8 core workspace dependencies	2026-12-12T11:56:18.5722432Z   CARGO_TERM_COLOR: always
+Native differential regression (Linux)	Fetch B8 core workspace dependencies	2026-12-12T11:56:18.5722652Z   CACHE_ON_FAILURE: true
+Native differential regression (Linux)	Fetch B8 core workspace dependencies	2026-12-12T11:56:18.5722861Z   XIAO_CLANG: /usr/bin/clang
+Native differential regression (Linux)	Fetch B8 core workspace dependencies	2026-12-12T11:56:18.5723083Z   XIAO_LLVM_AS: /usr/bin/llvm-as
+Native differential regression (Linux)	Fetch B8 core workspace dependencies	2026-12-12T11:56:18.5723323Z   XIAO_LLC: /usr/bin/llc
+Native differential regression (Linux)	Fetch B8 core workspace dependencies	2026-12-12T11:56:18.5723545Z   XIAO_STRIP: /usr/bin/llvm-strip
+Native differential regression (Linux)	Fetch B8 core workspace dependencies	2026-12-12T11:56:18.5723793Z   XIAO_TARGET_TRIPLE: x86_64-unknown-linux-gnu
+Native differential regression (Linux)	Fetch B8 core workspace dependencies	2026-12-12T11:56:18.5724045Z ##[endgroup]
+Native differential regression (Linux)	Fetch B8 core workspace dependencies	2026-12-12T11:56:18.7284029Z F7-CARGO command=fetch locked=true removed=0
+Native differential regression (Linux)	Fetch B8 core workspace dependencies	2026-12-12T11:56:18.7464839Z ^[[1m^[[92m    Updating^[[0m crates.io index
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	﻿2026-12-12T11:56:19.6150020Z ##[group]Run $PSNativeCommandUseErrorActionPreference = $false
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:56:19.6150487Z ^[[36;1m$PSNativeCommandUseErrorActionPreference = $false^[[0m
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:56:19.6150924Z ^[[36;1m$bundle = Join-Path $env:RUNNER_TEMP "b8-native-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"^[[0m
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:56:19.6151560Z ^[[36;1mNew-Item -ItemType Directory -Path $bundle | Out-Null^[[0m
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:56:19.6151882Z ^[[36;1m$llvm = Split-Path -Parent $env:XIAO_CLANG^[[0m
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:56:19.6152182Z ^[[36;1m$suffix = if ($IsWindows) { '.exe' } else { '' }^[[0m
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:56:19.6152498Z ^[[36;1m$env:XIAO_LLVM_AR = Join-Path $llvm "llvm-ar$suffix"^[[0m
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:56:19.6152933Z ^[[36;1m$env:XIAO_LLVM_NM = Join-Path $llvm "llvm-nm$suffix"^[[0m
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:56:19.6153292Z ^[[36;1m$core = if ($IsWindows) { 'xiao_runtime.lib' } else { 'libxiao_runtime.a' }^[[0m
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:56:19.6153780Z ^[[36;1m$http = if ($IsWindows) { 'xiao_runtime_http.lib' } else { 'libxiao_runtime_http.a' }^[[0m
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:56:19.6154514Z ^[[36;1mpython -B -X utf8 tools/gates/b8-runtime-archives.py --target $env:XIAO_B8_TARGET --output-dir "$bundle/product"^[[0m
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:56:19.6155230Z ^[[36;1mif ($LASTEXITCODE -ne 0) {^[[0m
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:56:19.6155478Z ^[[36;1m  $code = $LASTEXITCODE^[[0m
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:56:19.6155820Z ^[[36;1m  Get-Content "$bundle/product/cargo.stderr.log" -ErrorAction SilentlyContinue^[[0m
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:56:19.6156177Z ^[[36;1m  exit $code^[[0m
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:56:19.6156373Z ^[[36;1m}^[[0m
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:56:19.6156873Z ^[[36;1mpython -B -X utf8 tools/gates/b8-runtime-archives.py --target $env:XIAO_B8_TARGET --target-dir "core/rust/target/b8-fixture" --output-dir "$bundle/fixture" --fixture^[[0m
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:56:19.6157474Z ^[[36;1mif ($LASTEXITCODE -ne 0) {^[[0m
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:56:19.6157919Z ^[[36;1m  $code = $LASTEXITCODE^[[0m
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:56:19.6158360Z ^[[36;1m  Get-Content "$bundle/fixture/cargo.stderr.log" -ErrorAction SilentlyContinue^[[0m
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:56:19.6158698Z ^[[36;1m  exit $code^[[0m
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:56:19.6158895Z ^[[36;1m}^[[0m
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:56:19.6159145Z ^[[36;1m$env:XIAO_RUNTIME_LIBRARY = Join-Path $bundle "product/$core"^[[0m
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:56:19.6159526Z ^[[36;1m$env:XIAO_B8_FIXTURE_LIBRARY = Join-Path $bundle "fixture/http/$http"^[[0m
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:56:19.6160288Z ^[[36;1mpython -B -X utf8 tools/gates/b8-native.py --target $env:XIAO_B8_TARGET --output-dir "$bundle/validation" --runtime-build-log "$bundle/product/cargo.stdout.log" --fixture-build-log "$bundle/fixture/cargo.stdout.log"^[[0m
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:56:19.6160969Z ^[[36;1m$nativeExit = $LASTEXITCODE^[[0m
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:56:19.6161665Z ^[[36;1mpython -B -X utf8 tools/gates/b8-pressure.py --native-dir "$bundle/validation" --output "$bundle/pressure/verification.json"^[[0m
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:56:19.6162134Z ^[[36;1m$pressureExit = $LASTEXITCODE^[[0m
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:56:19.6162408Z ^[[36;1mif ($nativeExit -ne 0) { exit $nativeExit }^[[0m
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:56:19.6162707Z ^[[36;1mif ($pressureExit -ne 0) { exit $pressureExit }^[[0m
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:56:19.6162965Z ^[[36;1mexit 0^[[0m
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:56:19.6182082Z shell: /usr/bin/pwsh -command ". '{0}'"
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:56:19.6182363Z env:
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:56:19.6182547Z   XIAO_CI_FULL: 0
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:56:19.6182738Z   XIAO_B1_F10: 0
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:56:19.6182922Z   XIAO_B2_A_PERF: 0
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:56:19.6183129Z   CARGO_HOME: /home/runner/.cargo
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:56:19.6183361Z   CARGO_INCREMENTAL: 0
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:56:19.6183566Z   CARGO_TERM_COLOR: always
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:56:19.6183776Z   CACHE_ON_FAILURE: true
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:56:19.6183989Z   XIAO_CLANG: /usr/bin/clang
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:56:19.6184207Z   XIAO_LLVM_AS: /usr/bin/llvm-as
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:56:19.6184423Z   XIAO_LLC: /usr/bin/llc
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:56:19.6184631Z   XIAO_STRIP: /usr/bin/llvm-strip
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:56:19.6184900Z   XIAO_TARGET_TRIPLE: x86_64-unknown-linux-gnu
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:56:19.6185167Z   XIAO_B8_TARGET: x86_64-unknown-linux-gnu
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:56:19.6185407Z   XIAO_B8_JOB_ID: 150622143882
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:56:19.6185613Z ##[endgroup]
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9845203Z {
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9846692Z   "schema": 1,
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9847228Z   "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9848055Z   "ci": {
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9848370Z     "GITHUB_SHA": "0ec4e89d335cd8e6c419f36059f04111ce3e76e5",
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9848872Z     "GITHUB_RUN_ID": "48971136474",
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9849140Z     "GITHUB_JOB": "native-regression",
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9849517Z     "XIAO_B8_JOB_ID": "150622143882",
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9849857Z     "GITHUB_RUN_ATTEMPT": "1"
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9850143Z   },
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9850394Z   "native_entries": {
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9850660Z     "client": {
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9850918Z       "passed": true,
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9851601Z       "evidence": "http-client-tests-b8_1_http_client.json",
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9852011Z       "counts": [
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9852255Z         1,
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9852479Z         0,
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9852699Z         0
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9852917Z       ],
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9853160Z       "exact_passes": 1
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9853428Z     },
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9853667Z     "server": {
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9853924Z       "passed": true,
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9854274Z       "evidence": "http-server-tests-b8_2_http_server.json",
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9854682Z       "counts": [
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9854920Z         1,
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9855141Z         0,
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9855395Z         0
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9855570Z       ],
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9855738Z       "exact_passes": 1
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9855928Z     },
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9856093Z     "abi": {
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9856584Z       "passed": true,
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9856900Z       "evidence": "abi_http-tests-b8_3b_http_abi.json",
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9857244Z       "counts": [
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9857421Z         1,
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9857584Z         0,
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9857754Z         0
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9857917Z       ],
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9858092Z       "exact_passes": 1
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9858282Z     }
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9858444Z   },
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9858623Z   "numbered_matrix": {
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9858817Z     "N01": {
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9858989Z       "client": {
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9859179Z         "state": "passed",
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9859447Z         "tests": [
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9867119Z           "http::client::tests::framing"
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9867423Z         ],
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9867648Z         "entry": "http-client-tests-b8_1_http_client.json"
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9867911Z       },
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9868080Z       "server": {
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9868271Z         "state": "passed",
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9868483Z         "tests": [
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9868759Z           "http::server::tests::rejected_messages"
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9869018Z         ],
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9869232Z         "entry": "http-server-tests-b8_2_http_server.json"
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9869501Z       }
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9869669Z     },
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9869841Z     "N02": {
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9870017Z       "client": {
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9870214Z         "state": "passed",
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9870413Z         "tests": [
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9870623Z           "http::client::tests::framing"
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9870845Z         ],
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9871051Z         "entry": "http-client-tests-b8_1_http_client.json"
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9871475Z       },
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9871650Z       "server": {
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9871839Z         "state": "passed",
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9872035Z         "tests": [
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9872256Z           "http::server::tests::rejected_messages"
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9872536Z         ],
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9872744Z         "entry": "http-server-tests-b8_2_http_server.json"
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9872994Z       }
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9873172Z     },
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9873336Z     "N03": {
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9873509Z       "client": {
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9873694Z         "state": "passed",
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9873894Z         "tests": [
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9874095Z           "http::client::tests::framing"
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9874315Z         ],
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9874520Z         "entry": "http-client-tests-b8_1_http_client.json"
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9874970Z       },
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9875148Z       "server": {
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9875333Z         "state": "passed",
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9875530Z         "tests": [
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9875734Z           "http::server::tests::rejected_messages"
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9875969Z         ],
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9876178Z         "entry": "http-server-tests-b8_2_http_server.json"
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9876423Z       }
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9876585Z     },
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9876747Z     "N04": {
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9876922Z       "client": {
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9877104Z         "state": "passed",
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9877396Z         "tests": [
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9877589Z           "http::client::tests::framing"
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9877816Z         ],
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9878023Z         "entry": "http-client-tests-b8_1_http_client.json"
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9878271Z       },
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9878438Z       "server": {
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9878631Z         "state": "passed",
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9878833Z         "tests": [
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9879039Z           "http::server::tests::rejected_messages"
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9879277Z         ],
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9879486Z         "entry": "http-server-tests-b8_2_http_server.json"
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9879737Z       }
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9879897Z     },
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9880057Z     "N05": {
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9880223Z       "client": {
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9880403Z         "state": "passed",
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9880603Z         "tests": [
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9880795Z           "http::client::tests::framing"
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9881018Z         ],
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9881554Z         "entry": "http-client-tests-b8_1_http_client.json"
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9881822Z       },
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9881989Z       "server": {
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9882173Z         "state": "passed",
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9882364Z         "tests": [
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9882579Z           "http::server::tests::rejected_messages"
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9882815Z         ],
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9883022Z         "entry": "http-server-tests-b8_2_http_server.json"
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9883261Z       }
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9883426Z     },
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9883583Z     "N06": {
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9883752Z       "client": {
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9883932Z         "state": "passed",
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9884121Z         "tests": [
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9884315Z           "http::client::tests::framing"
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9884529Z         ],
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9884758Z         "entry": "http-client-tests-b8_1_http_client.json"
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9885002Z       },
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9885167Z       "server": {
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9885347Z         "state": "passed",
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9885542Z         "tests": [
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9885741Z           "http::server::tests::rejected_messages"
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9886004Z         ],
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9886241Z         "entry": "http-server-tests-b8_2_http_server.json"
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9886484Z       }
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9886658Z     },
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9886819Z     "N07": {
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9886988Z       "client": {
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9887168Z         "state": "passed",
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9887364Z         "tests": [
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9887558Z           "http::client::tests::framing"
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9887776Z         ],
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9887980Z         "entry": "http-client-tests-b8_1_http_client.json"
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9888226Z       },
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9888385Z       "server": {
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9888562Z         "state": "passed",
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9888752Z         "tests": [
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9888958Z           "http::server::tests::rejected_messages"
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9889198Z         ],
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9889400Z         "entry": "http-server-tests-b8_2_http_server.json"
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9889642Z       }
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9889802Z     },
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9889972Z     "N08": {
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9890138Z       "client": {
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9890319Z         "state": "passed",
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9890634Z         "tests": [
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9890831Z           "http::client::tests::preflight"
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9891063Z         ],
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9891608Z         "entry": "http-client-tests-b8_1_http_client.json"
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9891856Z       },
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9892019Z       "server": {
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9892215Z         "state": "passed",
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9892410Z         "tests": [
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9892615Z           "http::server::tests::valid_messages"
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9892849Z         ],
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9893061Z         "entry": "http-server-tests-b8_2_http_server.json"
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9893395Z       }
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9893558Z     },
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9893719Z     "N09": {
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9893888Z       "client": {
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9894082Z         "state": "passed",
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9894277Z         "tests": [
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9894477Z           "http::client::tests::tls_peer::verify",
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9894745Z           "http::client::tests::positive_and_reuse"
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9894990Z         ],
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9895193Z         "entry": "http-client-tests-b8_1_http_client.json"
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9895437Z       },
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9895601Z       "server": {
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9895801Z         "state": "not_applicable",
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9896019Z         "tests": []
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9896197Z       }
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9896355Z     },
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9896514Z     "N10": {
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9896689Z       "client": {
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9896866Z         "state": "passed",
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9897053Z         "tests": [
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9897260Z           "http::client::tests::resolver::verify",
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9897526Z           "http::client::tests::mismatched_peer"
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9897767Z         ],
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9897980Z         "entry": "http-client-tests-b8_1_http_client.json"
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9898231Z       },
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9898402Z       "server": {
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9898599Z         "state": "not_applicable",
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9898824Z         "tests": []
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9899000Z       }
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9899165Z     },
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9899333Z     "N11": {
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9899504Z       "client": {
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9899688Z         "state": "passed",
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9899882Z         "tests": [
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9900085Z           "http::client::tests::preflight"
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9900311Z         ],
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9900518Z         "entry": "http-client-tests-b8_1_http_client.json"
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9900772Z       },
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9900935Z       "server": {
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9901266Z         "state": "passed",
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9901520Z         "tests": [
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9901747Z           "http::server::tests::binding_and_capabilities"
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9901998Z         ],
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9902214Z         "entry": "http-server-tests-b8_2_http_server.json"
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9902464Z       }
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9902635Z     }
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9902800Z   },
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9903016Z   "pressure_matrix": {
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9903249Z     "slow_head_body": {
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9903448Z       "state": "passed",
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9903649Z       "tests": [
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9903873Z         "http::server::tests::deadlines_and_queue"
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9904125Z       ]
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9904315Z     },
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9904504Z     "connection_queue_rate_limits": {
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9904736Z       "state": "passed",
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9904939Z       "tests": [
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9905145Z         "http::server::tests::deadlines_and_queue",
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9905422Z         "http::client::tests::handles_and_limits",
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9905706Z         "http::client::tests::resources::reservation_limits"
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9905989Z       ]
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9906149Z     },
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9906338Z     "keep_alive_pool_reuse_and_idle_drain": {
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9906579Z       "state": "passed",
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9906886Z       "tests": [
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9907107Z         "http::client::tests::positive_and_reuse",
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9907387Z         "http::client::tests::resources::exchange_life",
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9907666Z         "http::client::tests::resources::idle_drain"
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9907907Z       ]
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9908082Z     },
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9908266Z     "dns_cancel_and_snapshot_change": {
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9908495Z       "state": "passed",
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9908684Z       "tests": [
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9908890Z         "http::client::tests::resolver::verify"
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9909193Z       ]
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9909352Z     },
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9909529Z     "cancel_close_drain_resource_zero": {
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9909766Z       "state": "passed",
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9909954Z       "tests": [
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9910157Z         "http::client::tests::time_and_cancel",
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9910430Z         "http::server::tests::cancellation_and_drain"
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9910677Z       ]
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9910874Z     },
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9911090Z     "failure_old_output_and_no_partial_publish": {
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9911475Z       "state": "passed",
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9911669Z       "tests": [
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9911882Z         "http::client::tests::framing",
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9912125Z         "abi_http::tests::b8_3b_http_abi"
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9912349Z       ]
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9912513Z     }
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9912685Z   },
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9912858Z   "cancellation": {
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9913044Z     "attempts": [
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9913219Z       {
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9913396Z         "directory": "cancel-1",
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9913622Z         "cleanup_ms": 0.066
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9913821Z       },
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9913977Z       {
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9914149Z         "directory": "cancel-2",
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9914377Z         "cleanup_ms": 0.058
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9914573Z       },
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9914734Z       {
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9914909Z         "directory": "cancel-3",
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9915118Z         "cleanup_ms": 0.064
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9915322Z       },
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9915483Z       {
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9915653Z         "directory": "cancel-4",
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9915859Z         "cleanup_ms": 0.063
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9916094Z       },
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9916286Z       {
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9916478Z         "directory": "cancel-5",
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9916725Z         "cleanup_ms": 0.059
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9916962Z       }
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9917252Z     ],
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9917447Z     "median_ms": 0.063,
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9917692Z     "max_ms": 0.066,
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9917906Z     "passed": true
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9918109Z   },
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9918293Z   "limitations": [
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9918824Z     "持续高并发拒绝服务负载未运行",
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9919115Z     "服务端 TLS 不在冻结 B8 生产范围内"
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9919349Z   ],
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9919546Z   "passed": true
+Native differential regression (Linux)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:59:50.9919769Z }
+Native differential regression (Linux)	Upload B8 native evidence	﻿2026-12-12T11:59:51.0244514Z ##[group]Run actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+Native differential regression (Linux)	Upload B8 native evidence	2026-12-12T11:59:51.0244864Z with:
+Native differential regression (Linux)	Upload B8 native evidence	2026-12-12T11:59:51.0245065Z   name: b8-native-Linux-48971136474-1
+Native differential regression (Linux)	Upload B8 native evidence	2026-12-12T11:59:51.0245602Z   path: /home/runner/work/_temp/b8-native-48971136474-1/**/*
+Native differential regression (Linux)	Upload B8 native evidence	!/home/runner/work/_temp/b8-native-48971136474-1/**/*.lib
+Native differential regression (Linux)	Upload B8 native evidence	!/home/runner/work/_temp/b8-native-48971136474-1/**/*.a
+Native differential regression (Linux)	Upload B8 native evidence
+Native differential regression (Linux)	Upload B8 native evidence	2026-12-12T11:59:51.0246150Z   if-no-files-found: error
+Native differential regression (Linux)	Upload B8 native evidence	2026-12-12T11:59:51.0246442Z   compression-level: 6
+Native differential regression (Linux)	Upload B8 native evidence	2026-12-12T11:59:51.0246645Z   overwrite: false
+Native differential regression (Linux)	Upload B8 native evidence	2026-12-12T11:59:51.0246843Z   include-hidden-files: false
+Native differential regression (Linux)	Upload B8 native evidence	2026-12-12T11:59:51.0247093Z   archive: true
+Native differential regression (Linux)	Upload B8 native evidence	2026-12-12T11:59:51.0247275Z env:
+Native differential regression (Linux)	Upload B8 native evidence	2026-12-12T11:59:51.0247450Z   XIAO_CI_FULL: 0
+Native differential regression (Linux)	Upload B8 native evidence	2026-12-12T11:59:51.0247630Z   XIAO_B1_F10: 0
+Native differential regression (Linux)	Upload B8 native evidence	2026-12-12T11:59:51.0247813Z   XIAO_B2_A_PERF: 0
+Native differential regression (Linux)	Upload B8 native evidence	2026-12-12T11:59:51.0248013Z   CARGO_HOME: /home/runner/.cargo
+Native differential regression (Linux)	Upload B8 native evidence	2026-12-12T11:59:51.0248232Z   CARGO_INCREMENTAL: 0
+Native differential regression (Linux)	Upload B8 native evidence	2026-12-12T11:59:51.0248426Z   CARGO_TERM_COLOR: always
+Native differential regression (Linux)	Upload B8 native evidence	2026-12-12T11:59:51.0248634Z   CACHE_ON_FAILURE: true
+Native differential regression (Linux)	Upload B8 native evidence	2026-12-12T11:59:51.0248880Z   XIAO_CLANG: /usr/bin/clang
+Native differential regression (Linux)	Upload B8 native evidence	2026-12-12T11:59:51.0249095Z   XIAO_LLVM_AS: /usr/bin/llvm-as
+Native differential regression (Linux)	Upload B8 native evidence	2026-12-12T11:59:51.0249309Z   XIAO_LLC: /usr/bin/llc
+Native differential regression (Linux)	Upload B8 native evidence	2026-12-12T11:59:51.0249526Z   XIAO_STRIP: /usr/bin/llvm-strip
+Native differential regression (Linux)	Upload B8 native evidence	2026-12-12T11:59:51.0249769Z   XIAO_TARGET_TRIPLE: x86_64-unknown-linux-gnu
+Native differential regression (Linux)	Upload B8 native evidence	2026-12-12T11:59:51.0250014Z ##[endgroup]
+Native differential regression (Linux)	Upload B8 native evidence	2026-12-12T11:59:51.1985202Z With the provided path, there will be 204 files uploaded
+Native differential regression (Linux)	Upload B8 native evidence	2026-12-12T11:59:51.1987964Z Artifact name is valid!
+Native differential regression (Linux)	Upload B8 native evidence	2026-12-12T11:59:51.1988583Z Root directory input is valid!
+Native differential regression (Linux)	Upload B8 native evidence	2026-12-12T11:59:51.4321262Z Uploading artifact: b8-native-Linux-48971136474-1.zip
+Native differential regression (Linux)	Upload B8 native evidence	2026-12-12T11:59:51.4354402Z Beginning upload of artifact content to blob storage
+Native differential regression (Linux)	Upload B8 native evidence	2026-12-12T11:59:52.6686631Z Uploaded bytes 8388608
+Native differential regression (Linux)	Upload B8 native evidence	2026-12-12T11:59:53.0430427Z Uploaded bytes 16777216
+Native differential regression (Linux)	Upload B8 native evidence	2026-12-12T11:59:53.7834310Z Uploaded bytes 25165824
+Native differential regression (Linux)	Upload B8 native evidence	2026-12-12T11:59:54.4429597Z Uploaded bytes 33554432
+Native differential regression (Linux)	Upload B8 native evidence	2026-12-12T11:59:55.0670765Z Uploaded bytes 41943040
+Native differential regression (Linux)	Upload B8 native evidence	2026-12-12T11:59:55.8404644Z Uploaded bytes 50331648
+Native differential regression (Linux)	Upload B8 native evidence	2026-12-12T11:59:56.3479764Z Uploaded bytes 58720256
+Native differential regression (Linux)	Upload B8 native evidence	2026-12-12T11:59:57.0036453Z Uploaded bytes 67108864
+Native differential regression (Linux)	Upload B8 native evidence	2026-12-12T11:59:57.5577982Z Uploaded bytes 74021990
+Native differential regression (Linux)	Upload B8 native evidence	2026-12-12T11:59:57.6041497Z Finished uploading artifact content to blob storage!
+Native differential regression (Linux)	Upload B8 native evidence	2026-12-12T11:59:57.6044339Z SHA256 digest of uploaded artifact is 632872559135bc3dafe9829b2cbd71c77442f566189029abe5929b04a4e34446
+Native differential regression (Linux)	Upload B8 native evidence	2026-12-12T11:59:57.6045816Z Finalizing artifact upload
+Native differential regression (Linux)	Upload B8 native evidence	2026-12-12T11:59:58.0016011Z Artifact b8-native-Linux-48971136474-1 successfully finalized. Artifact ID 16615721081
+Native differential regression (Linux)	Upload B8 native evidence	2026-12-12T11:59:58.0017258Z Artifact b8-native-Linux-48971136474-1 has been successfully uploaded! Final size is 74021990 bytes. Artifact ID is 16615721081
+Native differential regression (Linux)	Upload B8 native evidence	2026-12-12T11:59:58.0021022Z Artifact download URL: https://github.com/Programming-Language-Xiao/Xiao/actions/runs/48971136474/artifacts/16615721081
+Native differential regression (Linux)	Post Cache Rust dependencies	﻿2026-12-12T11:59:58.0313185Z Post job cleanup.
+Native differential regression (Linux)	Post Cache Rust dependencies	2026-12-12T11:59:58.1332085Z Cache up-to-date.
+Native differential regression (Linux)	Post Checkout	﻿2026-12-12T11:59:58.1558642Z Post job cleanup.
+Native differential regression (Linux)	Post Checkout	2026-12-12T11:59:58.2352988Z [command]/usr/bin/git version
+Native differential regression (Linux)	Post Checkout	2026-12-12T11:59:58.2394627Z git version 2.56.1
+Native differential regression (Linux)	Post Checkout	2026-12-12T11:59:58.2427549Z Temporarily overriding HOME='/home/runner/work/_temp/52c68051-2af1-42fb-8ff2-c42acc9ce945' before making global git config changes
+Native differential regression (Linux)	Post Checkout	2026-12-12T11:59:58.2428348Z Adding repository directory to the temporary git global config as a safe directory
+Native differential regression (Linux)	Post Checkout	2026-12-12T11:59:58.2432968Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Xiao/Xiao
+Native differential regression (Linux)	Post Checkout	2026-12-12T11:59:58.2460146Z Removing SSH command configuration
+Native differential regression (Linux)	Post Checkout	2026-12-12T11:59:58.2466198Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Native differential regression (Linux)	Post Checkout	2026-12-12T11:59:58.2495708Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Native differential regression (Linux)	Post Checkout	2026-12-12T11:59:58.2737536Z Removing HTTP extra header
+Native differential regression (Linux)	Post Checkout	2026-12-12T11:59:58.2749675Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Native differential regression (Linux)	Post Checkout	2026-12-12T11:59:58.2779445Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Native differential regression (Linux)	Post Checkout	2026-12-12T11:59:58.2984402Z Removing includeIf entries pointing to credentials config files
+Native differential regression (Linux)	Post Checkout	2026-12-12T11:59:58.2991614Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Native differential regression (Linux)	Post Checkout	2026-12-12T11:59:58.3018022Z includeif.gitdir:/home/runner/work/Xiao/Xiao/.git.path
+Native differential regression (Linux)	Post Checkout	2026-12-12T11:59:58.3018798Z includeif.gitdir:/home/runner/work/Xiao/Xiao/.git/worktrees/*.path
+Native differential regression (Linux)	Post Checkout	2026-12-12T11:59:58.3019451Z includeif.gitdir:/github/workspace/.git.path
+Native differential regression (Linux)	Post Checkout	2026-12-12T11:59:58.3020047Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Native differential regression (Linux)	Post Checkout	2026-12-12T11:59:58.3025874Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/Xiao/Xiao/.git.path
+Native differential regression (Linux)	Post Checkout	2026-12-12T11:59:58.3046236Z /home/runner/work/_temp/git-credentials-aceb0145-ddff-429d-a8a7-6620fadf6bd9.config
+Native differential regression (Linux)	Post Checkout	2026-12-12T11:59:58.3055540Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/Xiao/Xiao/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-aceb0145\-ddff\-429d\-a8a7\-6620fadf6bd9\.config
+Native differential regression (Linux)	Post Checkout	2026-12-12T11:59:58.3089934Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/Xiao/Xiao/.git/worktrees/*.path
+Native differential regression (Linux)	Post Checkout	2026-12-12T11:59:58.3120008Z /home/runner/work/_temp/git-credentials-aceb0145-ddff-429d-a8a7-6620fadf6bd9.config
+Native differential regression (Linux)	Post Checkout	2026-12-12T11:59:58.3121941Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/Xiao/Xiao/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-aceb0145\-ddff\-429d\-a8a7\-6620fadf6bd9\.config
+Native differential regression (Linux)	Post Checkout	2026-12-12T11:59:58.3159882Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+Native differential regression (Linux)	Post Checkout	2026-12-12T11:59:58.3183590Z /github/runner_temp/git-credentials-aceb0145-ddff-429d-a8a7-6620fadf6bd9.config
+Native differential regression (Linux)	Post Checkout	2026-12-12T11:59:58.3189976Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-aceb0145\-ddff\-429d\-a8a7\-6620fadf6bd9\.config
+Native differential regression (Linux)	Post Checkout	2026-12-12T11:59:58.3242460Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Native differential regression (Linux)	Post Checkout	2026-12-12T11:59:58.3267913Z /github/runner_temp/git-credentials-aceb0145-ddff-429d-a8a7-6620fadf6bd9.config
+Native differential regression (Linux)	Post Checkout	2026-12-12T11:59:58.3272496Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-aceb0145\-ddff\-429d\-a8a7\-6620fadf6bd9\.config
+Native differential regression (Linux)	Post Checkout	2026-12-12T11:59:58.3297629Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Native differential regression (Linux)	Post Checkout	2026-12-12T11:59:58.3506416Z Removing credentials config '/home/runner/work/_temp/git-credentials-aceb0145-ddff-429d-a8a7-6620fadf6bd9.config'
+Native differential regression (Linux)	Complete job	﻿2026-12-12T11:59:58.3625875Z Cleaning up orphan processes

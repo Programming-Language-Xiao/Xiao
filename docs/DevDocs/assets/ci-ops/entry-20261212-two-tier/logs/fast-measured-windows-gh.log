@@ -1,0 +1,1380 @@
+Native differential regression (Windows)	Set up job	﻿2026-12-12T11:55:13.1494441Z Current runner version: '2.338.2'
+Native differential regression (Windows)	Set up job	2026-12-12T11:55:13.1540236Z ##[group]Runner Image Provisioner
+Native differential regression (Windows)	Set up job	2026-12-12T11:55:13.1541069Z Hosted Compute Agent
+Native differential regression (Windows)	Set up job	2026-12-12T11:55:13.1541695Z Version: 20261207.648
+Native differential regression (Windows)	Set up job	2026-12-12T11:55:13.1542294Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+Native differential regression (Windows)	Set up job	2026-12-12T11:55:13.1542971Z Build Date: 2026-12-07T12:11:09Z
+Native differential regression (Windows)	Set up job	2026-12-12T11:55:13.1543642Z Worker ID: {f1829582-17d1-43c8-af0d-5e6de6e10743}
+Native differential regression (Windows)	Set up job	2026-12-12T11:55:13.1544302Z Region: westus
+Native differential regression (Windows)	Set up job	2026-12-12T11:55:13.1544784Z Cloud: Azure
+Native differential regression (Windows)	Set up job	2026-12-12T11:55:13.1545275Z ##[endgroup]
+Native differential regression (Windows)	Set up job	2026-12-12T11:55:13.1547179Z ##[group]Operating System
+Native differential regression (Windows)	Set up job	2026-12-12T11:55:13.1547876Z Microsoft Windows Server 2025
+Native differential regression (Windows)	Set up job	2026-12-12T11:55:13.1548472Z 10.0.26100
+Native differential regression (Windows)	Set up job	2026-12-12T11:55:13.1549220Z Datacenter
+Native differential regression (Windows)	Set up job	2026-12-12T11:55:13.1549711Z ##[endgroup]
+Native differential regression (Windows)	Set up job	2026-12-12T11:55:13.1550232Z ##[group]Runner Image
+Native differential regression (Windows)	Set up job	2026-12-12T11:55:13.1550796Z Image: windows-2025-vs2026
+Native differential regression (Windows)	Set up job	2026-12-12T11:55:13.1551382Z Version: 20261207.335.1
+Native differential regression (Windows)	Set up job	2026-12-12T11:55:13.1552486Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261207.335/images/windows/Windows2025-VS2026-Readme.md
+Native differential regression (Windows)	Set up job	2026-12-12T11:55:13.1554468Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261207.335
+Native differential regression (Windows)	Set up job	2026-12-12T11:55:13.1555428Z ##[endgroup]
+Native differential regression (Windows)	Set up job	2026-12-12T11:55:13.1556441Z ##[group]GITHUB_TOKEN Permissions
+Native differential regression (Windows)	Set up job	2026-12-12T11:55:13.1558302Z Contents: read
+Native differential regression (Windows)	Set up job	2026-12-12T11:55:13.1558936Z Metadata: read
+Native differential regression (Windows)	Set up job	2026-12-12T11:55:13.1559457Z ##[endgroup]
+Native differential regression (Windows)	Set up job	2026-12-12T11:55:13.1561676Z Secret source: Actions
+Native differential regression (Windows)	Set up job	2026-12-12T11:55:13.1562834Z Cache mode: write
+Native differential regression (Windows)	Set up job	2026-12-12T11:55:13.1563544Z Prepare workflow directory
+Native differential regression (Windows)	Set up job	2026-12-12T11:55:13.2148141Z Prepare all required actions
+Native differential regression (Windows)	Set up job	2026-12-12T11:55:13.2219634Z Getting action download info
+Native differential regression (Windows)	Set up job	2026-12-12T11:55:13.6982452Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+Native differential regression (Windows)	Set up job	2026-12-12T11:55:13.8266476Z Download action repository 'dtolnay/rust-toolchain@1.96.0' (SHA:9681addb66443584de5037dd6593c03758c0f8d0)
+Native differential regression (Windows)	Set up job	2026-12-12T11:55:14.0321714Z Download action repository 'Swatinem/rust-cache@v2' (SHA:d1527c8f67ef9af357290475d4af4b0fab8f12e0)
+Native differential regression (Windows)	Set up job	2026-12-12T11:55:14.6859486Z Download action repository 'msys2/setup-msys2@v2' (SHA:3c51bf698df1e37b2261f53cb67797b97761185c)
+Native differential regression (Windows)	Set up job	2026-12-12T11:55:14.9664420Z Download action repository 'actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a' (SHA:043fb46d1a93c77aae656e7c1c64a875d1fc6a0a)
+Native differential regression (Windows)	Set up job	2026-12-12T11:55:15.0569601Z Download action repository 'actions/upload-artifact@v7' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+Native differential regression (Windows)	Set up job	2026-12-12T11:55:15.5064335Z Complete job name: Native differential regression (Windows)
+Native differential regression (Windows)	Checkout	﻿2026-12-12T11:55:15.7156596Z ##[group]Run actions/checkout@v7
+Native differential regression (Windows)	Checkout	2026-12-12T11:55:15.7158313Z with:
+Native differential regression (Windows)	Checkout	2026-12-12T11:55:15.7159311Z   repository: Programming-Language-Xiao/Xiao
+Native differential regression (Windows)	Checkout	2026-12-12T11:55:15.7169078Z   token: ***
+Native differential regression (Windows)	Checkout	2026-12-12T11:55:15.7169833Z   ssh-strict: true
+Native differential regression (Windows)	Checkout	2026-12-12T11:55:15.7170555Z   ssh-user: git
+Native differential regression (Windows)	Checkout	2026-12-12T11:55:15.7171297Z   persist-credentials: true
+Native differential regression (Windows)	Checkout	2026-12-12T11:55:15.7172139Z   clean: true
+Native differential regression (Windows)	Checkout	2026-12-12T11:55:15.7172894Z   sparse-checkout-cone-mode: true
+Native differential regression (Windows)	Checkout	2026-12-12T11:55:15.7173760Z   fetch-depth: 1
+Native differential regression (Windows)	Checkout	2026-12-12T11:55:15.7174475Z   fetch-tags: false
+Native differential regression (Windows)	Checkout	2026-12-12T11:55:15.7175202Z   show-progress: true
+Native differential regression (Windows)	Checkout	2026-12-12T11:55:15.7175940Z   lfs: false
+Native differential regression (Windows)	Checkout	2026-12-12T11:55:15.7176629Z   submodules: false
+Native differential regression (Windows)	Checkout	2026-12-12T11:55:15.7177375Z   set-safe-directory: true
+Native differential regression (Windows)	Checkout	2026-12-12T11:55:15.7178246Z   allow-unsafe-pr-checkout: false
+Native differential regression (Windows)	Checkout	2026-12-12T11:55:15.7179372Z env:
+Native differential regression (Windows)	Checkout	2026-12-12T11:55:15.7180037Z   XIAO_CI_FULL: 0
+Native differential regression (Windows)	Checkout	2026-12-12T11:55:15.7180746Z   XIAO_B1_F10: 0
+Native differential regression (Windows)	Checkout	2026-12-12T11:55:15.7181449Z   XIAO_B2_A_PERF: 0
+Native differential regression (Windows)	Checkout	2026-12-12T11:55:15.7182369Z ##[endgroup]
+Native differential regression (Windows)	Checkout	2026-12-12T11:55:15.8772963Z Syncing repository: Programming-Language-Xiao/Xiao
+Native differential regression (Windows)	Checkout	2026-12-12T11:55:15.8775458Z ##[group]Getting Git version info
+Native differential regression (Windows)	Checkout	2026-12-12T11:55:15.8776458Z Working directory is 'D:\a\Xiao\Xiao'
+Native differential regression (Windows)	Checkout	2026-12-12T11:55:15.9742343Z [command]"C:\Program Files\Git\bin\git.exe" version
+Native differential regression (Windows)	Checkout	2026-12-12T11:55:16.3267382Z git version 2.56.1.windows.2
+Native differential regression (Windows)	Checkout	2026-12-12T11:55:16.3317295Z ##[endgroup]
+Native differential regression (Windows)	Checkout	2026-12-12T11:55:16.3334024Z Temporarily overriding HOME='D:\a\_temp\042b5ccf-1e74-45e7-85fa-367ab354c7c9' before making global git config changes
+Native differential regression (Windows)	Checkout	2026-12-12T11:55:16.3336166Z Adding repository directory to the temporary git global config as a safe directory
+Native differential regression (Windows)	Checkout	2026-12-12T11:55:16.3343876Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\Xiao\Xiao
+Native differential regression (Windows)	Checkout	2026-12-12T11:55:16.3979573Z Deleting the contents of 'D:\a\Xiao\Xiao'
+Native differential regression (Windows)	Checkout	2026-12-12T11:55:16.3985293Z ##[group]Determining repository object format
+Native differential regression (Windows)	Checkout	2026-12-12T11:55:16.3987357Z ##[endgroup]
+Native differential regression (Windows)	Checkout	2026-12-12T11:55:16.3988601Z ##[group]Initializing the repository
+Native differential regression (Windows)	Checkout	2026-12-12T11:55:16.3996071Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\Xiao\Xiao
+Native differential regression (Windows)	Checkout	2026-12-12T11:55:16.4828638Z Initialized empty Git repository in D:/a/Xiao/Xiao/.git/
+Native differential regression (Windows)	Checkout	2026-12-12T11:55:16.4880644Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/Programming-Language-Xiao/Xiao
+Native differential regression (Windows)	Checkout	2026-12-12T11:55:16.5589499Z ##[endgroup]
+Native differential regression (Windows)	Checkout	2026-12-12T11:55:16.5590874Z ##[group]Disabling automatic garbage collection
+Native differential regression (Windows)	Checkout	2026-12-12T11:55:16.5598786Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+Native differential regression (Windows)	Checkout	2026-12-12T11:55:16.5969849Z ##[endgroup]
+Native differential regression (Windows)	Checkout	2026-12-12T11:55:16.5971883Z ##[group]Setting up auth
+Native differential regression (Windows)	Checkout	2026-12-12T11:55:16.5972877Z Removing SSH command configuration
+Native differential regression (Windows)	Checkout	2026-12-12T11:55:16.5981817Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+Native differential regression (Windows)	Checkout	2026-12-12T11:55:16.6424962Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+Native differential regression (Windows)	Checkout	2026-12-12T11:55:18.8243140Z Removing HTTP extra header
+Native differential regression (Windows)	Checkout	2026-12-12T11:55:18.8254623Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Native differential regression (Windows)	Checkout	2026-12-12T11:55:18.8635565Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+Native differential regression (Windows)	Checkout	2026-12-12T11:55:19.4265680Z Removing includeIf entries pointing to credentials config files
+Native differential regression (Windows)	Checkout	2026-12-12T11:55:19.4280201Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+Native differential regression (Windows)	Checkout	2026-12-12T11:55:19.4732233Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+Native differential regression (Windows)	Checkout	2026-12-12T11:55:20.1034525Z [command]"C:\Program Files\Git\bin\git.exe" config --file D:\a\_temp\git-credentials-1647ba31-0cd5-475a-8fa6-3c560b1ade17.config http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+Native differential regression (Windows)	Checkout	2026-12-12T11:55:20.1626432Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:D:/a/Xiao/Xiao/.git.path D:\a\_temp\git-credentials-1647ba31-0cd5-475a-8fa6-3c560b1ade17.config
+Native differential regression (Windows)	Checkout	2026-12-12T11:55:20.2027785Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:D:/a/Xiao/Xiao/.git/worktrees/*.path D:\a\_temp\git-credentials-1647ba31-0cd5-475a-8fa6-3c560b1ade17.config
+Native differential regression (Windows)	Checkout	2026-12-12T11:55:20.2784810Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-1647ba31-0cd5-475a-8fa6-3c560b1ade17.config
+Native differential regression (Windows)	Checkout	2026-12-12T11:55:20.3266486Z [command]"C:\Program Files\Git\bin\git.exe" config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-1647ba31-0cd5-475a-8fa6-3c560b1ade17.config
+Native differential regression (Windows)	Checkout	2026-12-12T11:55:20.3713378Z ##[endgroup]
+Native differential regression (Windows)	Checkout	2026-12-12T11:55:20.3714084Z ##[group]Fetching the repository
+Native differential regression (Windows)	Checkout	2026-12-12T11:55:20.3728597Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +0ec4e89d335cd8e6c419f36059f04111ce3e76e5:refs/remotes/origin/codex/b8-http
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:04.3007385Z From https://github.com/Programming-Language-Xiao/Xiao
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:04.3008590Z  * [new ref]           0ec4e89d335cd8e6c419f36059f04111ce3e76e5 -> origin/codex/b8-http
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:04.3066873Z [command]"C:\Program Files\Git\bin\git.exe" branch --list --remote origin/codex/b8-http
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:04.3507814Z   origin/codex/b8-http
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:04.3552051Z [command]"C:\Program Files\Git\bin\git.exe" rev-parse refs/remotes/origin/codex/b8-http
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:04.3971585Z 0ec4e89d335cd8e6c419f36059f04111ce3e76e5
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:04.4007997Z ##[endgroup]
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:04.4008657Z ##[group]Determining the checkout info
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:04.4010555Z ##[endgroup]
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:04.4020976Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:04.4501866Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:04.4888806Z ##[group]Checking out the ref
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:04.4902913Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force -B codex/b8-http refs/remotes/origin/codex/b8-http
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:05.7531649Z Updating files:  16% (3268/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:06.3128590Z Updating files:  17% (3343/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:06.3722493Z Updating files:  18% (3539/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:06.4306163Z Updating files:  19% (3736/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:06.4847996Z Updating files:  20% (3933/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:06.5611297Z Updating files:  21% (4129/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:06.5746476Z Updating files:  22% (4326/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:06.6376011Z Updating files:  22% (4354/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:06.7018298Z Updating files:  23% (4523/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:06.7758297Z Updating files:  24% (4719/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:06.8456602Z Updating files:  25% (4916/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:06.9039455Z Updating files:  26% (5112/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:07.0086893Z Updating files:  27% (5309/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:07.0806178Z Updating files:  28% (5506/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:07.1548399Z Updating files:  29% (5702/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:07.2943794Z Updating files:  30% (5899/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:07.5381782Z Updating files:  31% (6095/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:07.5744556Z Updating files:  32% (6292/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:07.6032313Z Updating files:  32% (6414/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:07.6651268Z Updating files:  33% (6489/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:07.7285654Z Updating files:  34% (6685/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:07.7922195Z Updating files:  35% (6882/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:08.0758514Z Updating files:  36% (7078/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:08.1607571Z Updating files:  37% (7275/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:08.2579176Z Updating files:  38% (7472/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:08.3045209Z Updating files:  39% (7668/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:08.3842352Z Updating files:  40% (7865/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:08.4403935Z Updating files:  41% (8062/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:08.5156717Z Updating files:  42% (8258/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:08.5814170Z Updating files:  43% (8455/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:08.6455883Z Updating files:  43% (8545/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:08.6981748Z Updating files:  44% (8651/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:08.7436168Z Updating files:  45% (8848/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:08.7915172Z Updating files:  46% (9045/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:08.8453658Z Updating files:  47% (9241/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:08.8941226Z Updating files:  48% (9438/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:08.9383632Z Updating files:  49% (9634/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:08.9852717Z Updating files:  50% (9831/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:09.0363687Z Updating files:  51% (10028/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:09.0816502Z Updating files:  52% (10224/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:09.1292589Z Updating files:  53% (10421/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:09.1747055Z Updating files:  54% (10617/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:09.2210495Z Updating files:  55% (10814/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:09.2658726Z Updating files:  56% (11011/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:09.3106059Z Updating files:  57% (11207/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:09.3549942Z Updating files:  58% (11404/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:09.4001091Z Updating files:  59% (11600/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:09.4477601Z Updating files:  60% (11797/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:09.4952815Z Updating files:  61% (11994/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:09.5553490Z Updating files:  62% (12190/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:09.5816467Z Updating files:  63% (12387/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:09.6053995Z Updating files:  63% (12505/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:09.6498409Z Updating files:  64% (12584/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:09.6941892Z Updating files:  65% (12780/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:09.7345765Z Updating files:  66% (12977/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:10.0538309Z Updating files:  67% (13173/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:10.1336768Z Updating files:  68% (13370/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:10.2199369Z Updating files:  69% (13567/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:10.5318534Z Updating files:  70% (13763/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:10.6705783Z Updating files:  71% (13960/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:10.8086741Z Updating files:  71% (13996/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:10.8562448Z Updating files:  72% (14156/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:11.0373600Z Updating files:  73% (14353/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:11.1609738Z Updating files:  74% (14550/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:11.2148669Z Updating files:  75% (14746/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:11.5682362Z Updating files:  76% (14943/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:11.5896870Z Updating files:  77% (15139/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:11.8191596Z Updating files:  77% (15196/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:11.8577073Z Updating files:  78% (15336/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:11.9095609Z Updating files:  79% (15533/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:11.9570679Z Updating files:  80% (15729/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:12.4086427Z Updating files:  81% (15926/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:12.4477846Z Updating files:  82% (16123/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:12.4865385Z Updating files:  83% (16319/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:12.5243372Z Updating files:  84% (16516/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:12.6073780Z Updating files:  85% (16712/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:12.6506017Z Updating files:  85% (16851/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:12.6936331Z Updating files:  86% (16909/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:12.7354702Z Updating files:  87% (17106/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:12.7730649Z Updating files:  88% (17302/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:12.9835193Z Updating files:  89% (17499/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:13.0302582Z Updating files:  90% (17695/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:13.0877173Z Updating files:  91% (17892/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:13.1474044Z Updating files:  92% (18089/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:13.1996979Z Updating files:  93% (18285/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:13.2937867Z Updating files:  94% (18482/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:13.3439844Z Updating files:  95% (18678/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:13.4924196Z Updating files:  96% (18875/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:13.5452764Z Updating files:  97% (19072/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:13.6088618Z Updating files:  98% (19268/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:13.6109422Z Updating files:  99% (19465/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:13.6604101Z Updating files:  99% (19474/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:13.6605198Z Updating files: 100% (19661/19661)
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:13.6605714Z Updating files: 100% (19661/19661), done.
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:13.7096326Z Switched to a new branch 'codex/b8-http'
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:13.7115015Z branch 'codex/b8-http' set up to track 'origin/codex/b8-http'.
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:13.8285041Z ##[endgroup]
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:13.8747163Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+Native differential regression (Windows)	Checkout	2026-12-12T11:56:13.9110257Z 0ec4e89d335cd8e6c419f36059f04111ce3e76e5
+Native differential regression (Windows)	Validate controlled measurement selection	﻿2026-12-12T11:56:13.9537594Z ##[group]Run python tools/gates/b2-a6-selection.py
+Native differential regression (Windows)	Validate controlled measurement selection	2026-12-12T11:56:13.9538109Z ^[[36;1mpython tools/gates/b2-a6-selection.py^[[0m
+Native differential regression (Windows)	Validate controlled measurement selection	2026-12-12T11:56:14.0188046Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+Native differential regression (Windows)	Validate controlled measurement selection	2026-12-12T11:56:14.0189416Z env:
+Native differential regression (Windows)	Validate controlled measurement selection	2026-12-12T11:56:14.0189706Z   XIAO_CI_FULL: 0
+Native differential regression (Windows)	Validate controlled measurement selection	2026-12-12T11:56:14.0189995Z   XIAO_B1_F10: 0
+Native differential regression (Windows)	Validate controlled measurement selection	2026-12-12T11:56:14.0190277Z   XIAO_B2_A_PERF: 0
+Native differential regression (Windows)	Validate controlled measurement selection	2026-12-12T11:56:14.0190583Z ##[endgroup]
+Native differential regression (Windows)	Validate controlled measurement selection	2026-12-12T11:56:15.1331704Z {"measurement_mode": "off"}
+Native differential regression (Windows)	Setup Rust	﻿2026-12-12T11:56:15.3043490Z ##[group]Run dtolnay/rust-toolchain@1.96.0
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.3044105Z with:
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.3044317Z env:
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.3044509Z   XIAO_CI_FULL: 0
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.3044720Z   XIAO_B1_F10: 0
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.3044923Z   XIAO_B2_A_PERF: 0
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.3045385Z ##[endgroup]
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.3114624Z ##[start-action display=Parse toolchain version;id=__dtolnay_rust-toolchain.parse]
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.3299091Z ##[group]Run if [[ -z $toolchain ]]; then
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.3299938Z ^[[36;1mif [[ -z $toolchain ]]; then^[[0m
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.3300602Z ^[[36;1m  # GitHub does not enforce `required: true` inputs itself. https://github.com/actions/runner/issues/1070^[[0m
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.3301280Z ^[[36;1m  echo "'toolchain' is a required input" >&2^[[0m
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.3301625Z ^[[36;1m  exit 1^[[0m
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.3302008Z ^[[36;1melif [[ $toolchain =~ ^stable' '[0-9]+' '(year|month|week|day)s?' 'ago$ ]]; then^[[0m
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.3302502Z ^[[36;1m  if [[ Windows == macOS ]]; then^[[0m
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.3303210Z ^[[36;1m    echo "toolchain=1.$((($(date -v-$(sed 's/stable \([0-9]*\) \(.\).*/\1\2/' <<< $toolchain) +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT^[[0m
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.3303834Z ^[[36;1m  else^[[0m
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.3304299Z ^[[36;1m    echo "toolchain=1.$((($(date --date "${toolchain#stable }" +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT^[[0m
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.3304847Z ^[[36;1m  fi^[[0m
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.3305183Z ^[[36;1melif [[ $toolchain =~ ^stable' 'minus' '[0-9]+' 'releases?$ ]]; then^[[0m
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.3305829Z ^[[36;1m  echo "toolchain=1.$((($(date +%s)/60/60/24-16569)/7/6-${toolchain//[^0-9]/}))" >> $GITHUB_OUTPUT^[[0m
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.3306378Z ^[[36;1melif [[ $toolchain =~ ^1\.[0-9]+$ ]]; then^[[0m
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.3306997Z ^[[36;1m  echo "toolchain=1.$((i=${toolchain#1.}, c=($(date +%s)/60/60/24-16569)/7/6, i+9*i*(10*i<=c)+90*i*(100*i<=c)))" >> $GITHUB_OUTPUT^[[0m
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.3307596Z ^[[36;1melse^[[0m
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.3307814Z ^[[36;1m  delimiter=EOF^[[0m
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.3308179Z ^[[36;1m  while [[ $toolchain == *$delimiter* ]]; do delimiter+=_; done^[[0m
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.3308794Z ^[[36;1m  printf 'toolchain<<%s\n%s\n%s\n' "$delimiter" "$toolchain" "$delimiter" >> $GITHUB_OUTPUT^[[0m
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.3309296Z ^[[36;1mfi^[[0m
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.3363762Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.3364330Z env:
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.3364553Z   XIAO_CI_FULL: 0
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.3364792Z   XIAO_B1_F10: 0
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.3365104Z   XIAO_B2_A_PERF: 0
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.3365376Z   toolchain: 1.96.0
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.3365612Z ##[endgroup]
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.5102169Z ##[end-action id=__dtolnay_rust-toolchain.parse;outcome=success;conclusion=success;duration_ms=198]
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.5107347Z ##[start-action display=Set $CARGO_HOME;id=__dtolnay_rust-toolchain.__run]
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.5250514Z ##[group]Run echo CARGO_HOME=${CARGO_HOME:-"$USERPROFILE\.cargo"} >> $GITHUB_ENV
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.5251095Z ^[[36;1mecho CARGO_HOME=${CARGO_HOME:-"$USERPROFILE\.cargo"} >> $GITHUB_ENV^[[0m
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.5267113Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.5267563Z env:
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.5267753Z   XIAO_CI_FULL: 0
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.5267955Z   XIAO_B1_F10: 0
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.5268149Z   XIAO_B2_A_PERF: 0
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.5268348Z ##[endgroup]
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.5710006Z ##[end-action id=__dtolnay_rust-toolchain.__run;outcome=success;conclusion=success;duration_ms=60]
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.5713037Z ##[start-action display=Install rustup if needed;id=__dtolnay_rust-toolchain.__run_2]
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.5723703Z ##[end-action id=__dtolnay_rust-toolchain.__run_2;outcome=skipped;conclusion=skipped;duration_ms=0]
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.5726155Z ##[start-action display=Install rustup if needed on windows;id=__dtolnay_rust-toolchain.__run_3]
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.5873715Z ##[group]Run if ! command -v rustup &>/dev/null; then
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.5876583Z ^[[36;1mif ! command -v rustup &>/dev/null; then^[[0m
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.5877377Z ^[[36;1m  curl --proto '=https' --tlsv1.2 --retry 10 --retry-connrefused --location --silent --show-error --fail https://win.rustup.rs/x86_64 --output 'D:\a\_temp\rustup-init.exe'^[[0m
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.5878240Z ^[[36;1m  'D:\a\_temp\rustup-init.exe' --default-toolchain none --no-modify-path -y^[[0m
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.5878668Z ^[[36;1m  echo "$CARGO_HOME\bin" >> $GITHUB_PATH^[[0m
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.5878936Z ^[[36;1mfi^[[0m
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.5895095Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.5895501Z env:
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.5895677Z   XIAO_CI_FULL: 0
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.5895866Z   XIAO_B1_F10: 0
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.5896051Z   XIAO_B2_A_PERF: 0
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.5896272Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.5896530Z ##[endgroup]
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.6706031Z ##[end-action id=__dtolnay_rust-toolchain.__run_3;outcome=success;conclusion=success;duration_ms=97]
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.6721345Z ##[start-action display=rustup toolchain install 1.96.0;id=__dtolnay_rust-toolchain.__run_4]
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.6934476Z ##[group]Run set -f  # split targets and components on commas and whitespace, without glob expansion
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.6935234Z ^[[36;1mset -f  # split targets and components on commas and whitespace, without glob expansion^[[0m
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.6935699Z ^[[36;1mflags=()^[[0m
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.6935968Z ^[[36;1mfor t in ${targets//,/ }; do flags+=(--target "$t"); done^[[0m
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.6936389Z ^[[36;1mfor c in ${components//,/ }; do flags+=(--component "$c"); done^[[0m
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.6936907Z ^[[36;1mif [[ $toolchain == nightly && -n $components ]]; then flags+=(--allow-downgrade); fi^[[0m
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.6937344Z ^[[36;1mlog=$(mktemp)^[[0m
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.6937577Z ^[[36;1mtrap 'rm -f "$log"' EXIT^[[0m
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.6937831Z ^[[36;1mfor attempt in 1 2 3 4 5; do^[[0m
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.6938449Z ^[[36;1m  if rustup toolchain install "$toolchain" "${flags[@]}" --profile minimal --no-self-update --force-non-host 2>&1 | tee "$log"; then^[[0m
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.6939062Z ^[[36;1m    break^[[0m
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.6939255Z ^[[36;1m  else^[[0m
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.6939448Z ^[[36;1m    status=$?^[[0m
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.6939655Z ^[[36;1m  fi^[[0m
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.6939938Z ^[[36;1m  if [[ $attempt == 5 ]] || ! grep -Fq 'checksum failed for ' "$log" \^[[0m
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.6940515Z ^[[36;1m      || ! grep -Fq 'this is likely due to an ongoing update of the official release server' "$log"; then^[[0m
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.6940993Z ^[[36;1m    exit "$status"^[[0m
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.6941210Z ^[[36;1m  fi^[[0m
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.6941572Z ^[[36;1m  echo "Retrying rustup toolchain install in 30 seconds (retry $attempt of 4)" >&2^[[0m
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.6942004Z ^[[36;1m  sleep 30^[[0m
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.6942198Z ^[[36;1mdone^[[0m
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.6958688Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.6959118Z env:
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.6959303Z   XIAO_CI_FULL: 0
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.6959495Z   XIAO_B1_F10: 0
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.6959677Z   XIAO_B2_A_PERF: 0
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.6959900Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.6960178Z   toolchain: 1.96.0
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.6960378Z   targets:
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.6960555Z   components:
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.6960753Z   RUSTUP_PERMIT_COPY_RENAME: 1
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:15.6960985Z ##[endgroup]
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:16.3391449Z info: syncing channel updates for 1.96.0-x86_64-pc-windows-msvc
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:16.8303403Z info: latest update on 2026-05-28 for version 1.96.0 (ac68faa20 2026-05-25)
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:16.8304113Z info: downloading 3 components
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:24.9930730Z
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:25.0248287Z   1.96.0-x86_64-pc-windows-msvc installed - rustc 1.96.0 (ac68faa20 2026-05-25)
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:25.0249015Z
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:25.0612021Z ##[end-action id=__dtolnay_rust-toolchain.__run_4;outcome=success;conclusion=success;duration_ms=9388]
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:25.0619566Z ##[start-action display=rustup default 1.96.0;id=__dtolnay_rust-toolchain.__run_5]
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:25.0763332Z ##[group]Run rustup default "$toolchain" --force-non-host
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:25.0763808Z ^[[36;1mrustup default "$toolchain" --force-non-host^[[0m
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:25.0779858Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:25.0780307Z env:
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:25.0780501Z   XIAO_CI_FULL: 0
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:25.0780709Z   XIAO_B1_F10: 0
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:25.0780909Z   XIAO_B2_A_PERF: 0
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:25.0781147Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:25.0781434Z   toolchain: 1.96.0
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:25.0781637Z ##[endgroup]
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:25.1520921Z info: using existing install for 1.96.0-x86_64-pc-windows-msvc
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:25.1569068Z info: default toolchain set to 1.96.0-x86_64-pc-windows-msvc
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:25.1570071Z
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:25.1790137Z   1.96.0-x86_64-pc-windows-msvc unchanged - rustc 1.96.0 (ac68faa20 2026-05-25)
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:25.1790609Z
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:25.1873766Z ##[end-action id=__dtolnay_rust-toolchain.__run_5;outcome=success;conclusion=success;duration_ms=125]
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:25.1879506Z ##[start-action display=Create cachekey;id=__dtolnay_rust-toolchain.rustc-version]
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:25.2093837Z ##[group]Run DATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:25.2099309Z ^[[36;1mDATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')^[[0m
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:25.2103771Z ^[[36;1mHASH=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-hash: //p')^[[0m
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:25.2106595Z ^[[36;1mecho "cachekey=$(echo $DATE$HASH | head -c12)" >> $GITHUB_OUTPUT^[[0m
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:25.2202116Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:25.2203822Z env:
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:25.2204679Z   XIAO_CI_FULL: 0
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:25.2205083Z   XIAO_B1_F10: 0
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:25.2206087Z   XIAO_B2_A_PERF: 0
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:25.2206488Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:25.2207010Z   toolchain: 1.96.0
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:25.2207357Z ##[endgroup]
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.0312542Z ##[end-action id=__dtolnay_rust-toolchain.rustc-version;outcome=success;conclusion=success;duration_ms=843]
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.0315198Z ##[start-action display=Disable incremental compilation;id=__dtolnay_rust-toolchain.__run_6]
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.0458948Z ##[group]Run if [ -z "${CARGO_INCREMENTAL+set}" ]; then
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.0459381Z ^[[36;1mif [ -z "${CARGO_INCREMENTAL+set}" ]; then^[[0m
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.0459723Z ^[[36;1m  echo CARGO_INCREMENTAL=0 >> $GITHUB_ENV^[[0m
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.0460001Z ^[[36;1mfi^[[0m
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.0475757Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.0476209Z env:
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.0476385Z   XIAO_CI_FULL: 0
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.0476575Z   XIAO_B1_F10: 0
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.0476766Z   XIAO_B2_A_PERF: 0
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.0476989Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.0477253Z ##[endgroup]
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.0930250Z ##[end-action id=__dtolnay_rust-toolchain.__run_6;outcome=success;conclusion=success;duration_ms=61]
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.0933902Z ##[start-action display=Enable colors in Cargo output;id=__dtolnay_rust-toolchain.__run_7]
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.1095444Z ##[group]Run if [ -z "${CARGO_TERM_COLOR+set}" ]; then
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.1095906Z ^[[36;1mif [ -z "${CARGO_TERM_COLOR+set}" ]; then^[[0m
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.1096263Z ^[[36;1m  echo CARGO_TERM_COLOR=always >> $GITHUB_ENV^[[0m
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.1096580Z ^[[36;1mfi^[[0m
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.1114392Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.1114816Z env:
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.1115345Z   XIAO_CI_FULL: 0
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.1115553Z   XIAO_B1_F10: 0
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.1115753Z   XIAO_B2_A_PERF: 0
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.1115987Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.1116274Z   CARGO_INCREMENTAL: 0
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.1116490Z ##[endgroup]
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.1545162Z ##[end-action id=__dtolnay_rust-toolchain.__run_7;outcome=success;conclusion=success;duration_ms=61]
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.1549180Z ##[start-action display=Enable Cargo sparse registry;id=__dtolnay_rust-toolchain.__run_8]
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.1711946Z ##[group]Run # implemented in 1.66, stabilized in 1.68, made default in 1.70
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.1712524Z ^[[36;1m# implemented in 1.66, stabilized in 1.68, made default in 1.70^[[0m
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.1713251Z ^[[36;1mif [ -z "${CARGO_REGISTRIES_CRATES_IO_PROTOCOL+set}" -o -f "D:\a\_temp"/.implicit_cargo_registries_crates_io_protocol ]; then^[[0m
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.1714025Z ^[[36;1m  if rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[89]\.'; then^[[0m
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.1714649Z ^[[36;1m    touch "D:\a\_temp"/.implicit_cargo_registries_crates_io_protocol || true^[[0m
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.1715190Z ^[[36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=sparse >> $GITHUB_ENV^[[0m
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.1715754Z ^[[36;1m  elif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[67]\.'; then^[[0m
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.1716339Z ^[[36;1m    touch "D:\a\_temp"/.implicit_cargo_registries_crates_io_protocol || true^[[0m
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.1716857Z ^[[36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=git >> $GITHUB_ENV^[[0m
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.1717232Z ^[[36;1m  fi^[[0m
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.1717423Z ^[[36;1mfi^[[0m
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.1733134Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.1733565Z env:
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.1733758Z   XIAO_CI_FULL: 0
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.1733954Z   XIAO_B1_F10: 0
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.1734143Z   XIAO_B2_A_PERF: 0
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.1734380Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.1734665Z   CARGO_INCREMENTAL: 0
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.1734882Z   CARGO_TERM_COLOR: always
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.1735100Z   toolchain: 1.96.0
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.1735294Z ##[endgroup]
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.3981872Z ##[end-action id=__dtolnay_rust-toolchain.__run_8;outcome=success;conclusion=success;duration_ms=243]
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.3986435Z ##[start-action display=Work around spurious network errors in curl 8.0;id=__dtolnay_rust-toolchain.__run_9]
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.4139667Z ##[group]Run # https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.4140555Z ^[[36;1m# https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation^[[0m
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.4141264Z ^[[36;1mif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.7[01]\.'; then^[[0m
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.4141783Z ^[[36;1m  echo CARGO_HTTP_MULTIPLEXING=false >> $GITHUB_ENV^[[0m
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.4142422Z ^[[36;1mfi^[[0m
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.4158579Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.4158999Z env:
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.4159180Z   XIAO_CI_FULL: 0
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.4159372Z   XIAO_B1_F10: 0
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.4159560Z   XIAO_B2_A_PERF: 0
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.4159776Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.4160042Z   CARGO_INCREMENTAL: 0
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.4160247Z   CARGO_TERM_COLOR: always
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.4160459Z   toolchain: 1.96.0
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.4160643Z ##[endgroup]
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.5244286Z ##[end-action id=__dtolnay_rust-toolchain.__run_9;outcome=success;conclusion=success;duration_ms=125]
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.5321312Z ##[start-action display=rustc +1.96.0 --version --verbose;id=__dtolnay_rust-toolchain.__run_10]
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.5475267Z ##[group]Run rustc +"$toolchain" --version --verbose
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.5475693Z ^[[36;1mrustc +"$toolchain" --version --verbose^[[0m
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.5491221Z shell: C:\Program Files\Git\bin\bash.EXE --noprofile --norc -e -o pipefail {0}
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.5491645Z env:
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.5491827Z   XIAO_CI_FULL: 0
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.5492027Z   XIAO_B1_F10: 0
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.5492715Z   XIAO_B2_A_PERF: 0
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.5493035Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.5493323Z   CARGO_INCREMENTAL: 0
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.5493576Z   CARGO_TERM_COLOR: always
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.5493809Z   toolchain: 1.96.0
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.5494011Z ##[endgroup]
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.6413920Z rustc 1.96.0 (ac68faa20 2026-05-25)
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.6414548Z binary: rustc
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.6415038Z commit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.6415665Z commit-date: 2026-05-25
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.6416091Z host: x86_64-pc-windows-msvc
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.6416527Z release: 1.96.0
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.6418112Z LLVM version: 22.1.2
+Native differential regression (Windows)	Setup Rust	2026-12-12T11:56:26.6556474Z ##[end-action id=__dtolnay_rust-toolchain.__run_10;outcome=success;conclusion=success;duration_ms=123]
+Native differential regression (Windows)	Configure locked Cargo and numeric environment	﻿2026-12-12T11:56:26.6767545Z ##[group]Run python tools/gates/controlled-cargo.py --install
+Native differential regression (Windows)	Configure locked Cargo and numeric environment	2026-12-12T11:56:26.6768092Z ^[[36;1mpython tools/gates/controlled-cargo.py --install^[[0m
+Native differential regression (Windows)	Configure locked Cargo and numeric environment	2026-12-12T11:56:26.6841087Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+Native differential regression (Windows)	Configure locked Cargo and numeric environment	2026-12-12T11:56:26.6841491Z env:
+Native differential regression (Windows)	Configure locked Cargo and numeric environment	2026-12-12T11:56:26.6841687Z   XIAO_CI_FULL: 0
+Native differential regression (Windows)	Configure locked Cargo and numeric environment	2026-12-12T11:56:26.6841890Z   XIAO_B1_F10: 0
+Native differential regression (Windows)	Configure locked Cargo and numeric environment	2026-12-12T11:56:26.6842091Z   XIAO_B2_A_PERF: 0
+Native differential regression (Windows)	Configure locked Cargo and numeric environment	2026-12-12T11:56:26.6842320Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+Native differential regression (Windows)	Configure locked Cargo and numeric environment	2026-12-12T11:56:26.6842608Z   CARGO_INCREMENTAL: 0
+Native differential regression (Windows)	Configure locked Cargo and numeric environment	2026-12-12T11:56:26.6842836Z   CARGO_TERM_COLOR: always
+Native differential regression (Windows)	Configure locked Cargo and numeric environment	2026-12-12T11:56:26.6843067Z ##[endgroup]
+Native differential regression (Windows)	Configure locked Cargo and numeric environment	2026-12-12T11:56:27.1695281Z {"cargo_control_directory": "D:\\a\\_temp\\xiao-controlled-cargo-a58ffa076fb44161b68eb057222fd442", "delegate": "C:\\Users\\runneradmin\\.cargo\\bin\\cargo.EXE", "scope": "\u4ec5\u5f53\u524dCI\u4f5c\u4e1a\u540e\u7eed\u6b65\u9aa4\uff1b\u4e0d\u6539\u5168\u5c40\u73af\u5883\u6216Cargo\u914d\u7f6e"}
+Native differential regression (Windows)	Cache Rust dependencies	﻿2026-12-12T11:56:27.3132165Z ##[group]Run Swatinem/rust-cache@v2
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:27.3132520Z with:
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:27.3132729Z   workspaces: core/rust -> target
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:27.3132993Z   cache-workspace-crates: true
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:27.3133228Z   cache-on-failure: true
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:27.3133452Z   key: ci-ops-v1-native-regression
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:27.3133688Z   save-if: true
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:27.3133870Z   prefix-key: v0-rust
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:27.3134090Z   add-job-id-key: true
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:27.3134312Z   add-rust-environment-hash-key: true
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:27.3134564Z   cache-targets: true
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:27.3134766Z   cache-all-crates: false
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:27.3134980Z   cache-provider: github
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:27.3135187Z   cache-bin: true
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:27.3135370Z   lookup-only: false
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:27.3135563Z   cmd-format: {0}
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:27.3135736Z env:
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:27.3135898Z   XIAO_CI_FULL: 0
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:27.3136073Z   XIAO_B1_F10: 0
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:27.3136271Z   XIAO_B2_A_PERF: 0
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:27.3136508Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:27.3136762Z   CARGO_INCREMENTAL: 0
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:27.3136965Z   CARGO_TERM_COLOR: always
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:27.3137171Z ##[endgroup]
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8967753Z ##[group]Cache Configuration
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8968505Z Cache Provider:
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8969267Z     github
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8969607Z Workspaces:
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8970211Z     D:\a\Xiao\Xiao\core\rust
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8970609Z Cache Paths:
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8970976Z     C:\Users\runneradmin\.cargo\bin
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8971755Z     C:\Users\runneradmin\.cargo\.crates.toml
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8972101Z     C:\Users\runneradmin\.cargo\.crates2.json
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8972420Z     C:\Users\runneradmin\.cargo\registry
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8972709Z     C:\Users\runneradmin\.cargo\git
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8972979Z     D:\a\Xiao\Xiao\core\rust\target
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8974432Z Restore Key:
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8974836Z     v0-rust-ci-ops-v1-native-regression-native-regression-Windows_NT-x64-ac127d31
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8975325Z Cache Key:
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8975760Z     v0-rust-ci-ops-v1-native-regression-native-regression-Windows_NT-x64-ac127d31-0121c656
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8976273Z .. Prefix:
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8976633Z   - v0-rust-ci-ops-v1-native-regression-native-regression-Windows_NT-x64
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8977090Z .. Environment considered:
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8977338Z   - Rust Versions:
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8977677Z     - 1.100.1 x86_64-pc-windows-msvc 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8978199Z     - 1.96.0 x86_64-pc-windows-msvc ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8978597Z   - CARGO_HOME
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8978801Z   - CARGO_INCREMENTAL
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8979022Z   - CARGO_TERM_COLOR
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8979242Z .. Lockfiles considered:
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8979491Z   - D:\a\Xiao\Xiao\.cargo\config.toml
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8979781Z   - D:\a\Xiao\Xiao\core\rust\Cargo.lock
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8980144Z   - D:\a\Xiao\Xiao\core\rust\crates\xiao-artifacts\Cargo.toml
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8980553Z   - D:\a\Xiao\Xiao\core\rust\crates\xiao-bytecode\Cargo.toml
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8980963Z   - D:\a\Xiao\Xiao\core\rust\crates\xiao-codegen-llvm\Cargo.toml
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8981372Z   - D:\a\Xiao\Xiao\core\rust\crates\xiao-config\Cargo.toml
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8981766Z   - D:\a\Xiao\Xiao\core\rust\crates\xiao-diagnostics\Cargo.toml
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8982199Z   - D:\a\Xiao\Xiao\core\rust\crates\xiao-doc-coverage-rust\Cargo.toml
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8982629Z   - D:\a\Xiao\Xiao\core\rust\crates\xiao-driver\Cargo.toml
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8982990Z   - D:\a\Xiao\Xiao\core\rust\crates\xiao-i18n\Cargo.toml
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8983336Z   - D:\a\Xiao\Xiao\core\rust\crates\xiao-intrinsics\Cargo.toml
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8983677Z   - D:\a\Xiao\Xiao\core\rust\crates\xiao-ir\Cargo.toml
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8984005Z   - D:\a\Xiao\Xiao\core\rust\crates\xiao-lifetime\Cargo.toml
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8987223Z   - D:\a\Xiao\Xiao\core\rust\crates\xiao-lock\Cargo.toml
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8987617Z   - D:\a\Xiao\Xiao\core\rust\crates\xiao-modules\Cargo.toml
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8988003Z   - D:\a\Xiao\Xiao\core\rust\crates\xiao-optimizer\Cargo.toml
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8988369Z   - D:\a\Xiao\Xiao\core\rust\crates\xiao-package\Cargo.toml
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8988790Z   - D:\a\Xiao\Xiao\core\rust\crates\xiao-platform\Cargo.toml
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8989426Z   - D:\a\Xiao\Xiao\core\rust\crates\xiao-runtime-abi\Cargo.toml
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8989822Z   - D:\a\Xiao\Xiao\core\rust\crates\xiao-runtime-http\Cargo.toml
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8990188Z   - D:\a\Xiao\Xiao\core\rust\crates\xiao-runtime\Cargo.toml
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8991132Z   - D:\a\Xiao\Xiao\core\rust\crates\xiao-source\Cargo.toml
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8991792Z   - D:\a\Xiao\Xiao\core\rust\crates\xiao-standard-library\Cargo.toml
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8992291Z   - D:\a\Xiao\Xiao\core\rust\crates\xiao-syntax\Cargo.toml
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8992666Z   - D:\a\Xiao\Xiao\core\rust\crates\xiao-types\Cargo.toml
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8993014Z   - D:\a\Xiao\Xiao\core\rust\crates\xiao-vm\Cargo.toml
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8993621Z   - D:\a\Xiao\Xiao\core\rust\crates\xiao-xar\Cargo.toml
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8993987Z   - D:\a\Xiao\Xiao\core\rust\rust-toolchain.toml
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8994687Z ##[endgroup]
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8994878Z
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8994969Z ... Restoring cache ...
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:33.2668588Z Cache hit for: v0-rust-ci-ops-v1-native-regression-native-regression-Windows_NT-x64-ac127d31-0121c656
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:34.5599922Z Received 33554432 of 311242593 (10.8%), 31.6 MBs/sec
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:35.5619693Z Received 167772160 of 311242593 (53.9%), 79.4 MBs/sec
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:36.5473718Z Received 311242593 of 311242593 (100.0%), 99.0 MBs/sec
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:36.5477186Z Cache Size: ~297 MB (311242593 B)
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:36.5592747Z [command]"C:\Program Files\Git\usr\bin\tar.exe" -xf D:/a/_temp/55858d1d-57a5-4250-bf3d-c185373c08df/cache.tzst -P -C D:/a/Xiao/Xiao --force-local --use-compress-program "zstd -d"
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:42.4941924Z Cache restored successfully
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:42.5112151Z Restored from cache key "v0-rust-ci-ops-v1-native-regression-native-regression-Windows_NT-x64-ac127d31-0121c656" full match: true.
+Native differential regression (Windows)	Record Rust cache restore	﻿2026-12-12T11:56:42.5425006Z ##[group]Run "Rust cache exact hit: $env:CACHE_HIT; tier full: $env:XIAO_CI_FULL" >> $env:GITHUB_STEP_SUMMARY
+Native differential regression (Windows)	Record Rust cache restore	2026-12-12T11:56:42.5425850Z ^[[36;1m"Rust cache exact hit: $env:CACHE_HIT; tier full: $env:XIAO_CI_FULL" >> $env:GITHUB_STEP_SUMMARY^[[0m
+Native differential regression (Windows)	Record Rust cache restore	2026-12-12T11:56:42.5426552Z ^[[36;1m"Target: core/rust/target (includes fixed and b8-fixture subdirectories)." >> $env:GITHUB_STEP_SUMMARY^[[0m
+Native differential regression (Windows)	Record Rust cache restore	2026-12-12T11:56:42.5498348Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+Native differential regression (Windows)	Record Rust cache restore	2026-12-12T11:56:42.5498726Z env:
+Native differential regression (Windows)	Record Rust cache restore	2026-12-12T11:56:42.5498909Z   XIAO_CI_FULL: 0
+Native differential regression (Windows)	Record Rust cache restore	2026-12-12T11:56:42.5499109Z   XIAO_B1_F10: 0
+Native differential regression (Windows)	Record Rust cache restore	2026-12-12T11:56:42.5499325Z   XIAO_B2_A_PERF: 0
+Native differential regression (Windows)	Record Rust cache restore	2026-12-12T11:56:42.5499714Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+Native differential regression (Windows)	Record Rust cache restore	2026-12-12T11:56:42.5500189Z   CARGO_INCREMENTAL: 0
+Native differential regression (Windows)	Record Rust cache restore	2026-12-12T11:56:42.5500485Z   CARGO_TERM_COLOR: always
+Native differential regression (Windows)	Record Rust cache restore	2026-12-12T11:56:42.5500874Z   CACHE_ON_FAILURE: true
+Native differential regression (Windows)	Record Rust cache restore	2026-12-12T11:56:42.5501108Z   CACHE_HIT: true
+Native differential regression (Windows)	Record Rust cache restore	2026-12-12T11:56:42.5501581Z ##[endgroup]
+Native differential regression (Windows)	Install Windows LLVM	﻿2026-12-12T11:56:43.0221631Z ##[group]Run msys2/setup-msys2@v2
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:43.0221977Z with:
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:43.0222167Z   msystem: UCRT64
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:43.0222371Z   update: true
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:43.0222660Z   install: mingw-w64-ucrt-x86_64-clang mingw-w64-ucrt-x86_64-llvm
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:43.0223016Z   path-type: minimal
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:43.0223226Z   release: true
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:43.0223443Z   platform-check-severity: fatal
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:43.0223683Z   cache: true
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:43.0223861Z env:
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:43.0224028Z   XIAO_CI_FULL: 0
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:43.0224290Z   XIAO_B1_F10: 0
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:43.0224841Z   XIAO_B2_A_PERF: 0
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:43.0225091Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:43.0225366Z   CARGO_INCREMENTAL: 0
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:43.0225580Z   CARGO_TERM_COLOR: always
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:43.0225798Z   CACHE_ON_FAILURE: true
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:43.0226008Z ##[endgroup]
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:43.1775649Z ##[group]Downloading MSYS2...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:43.7821187Z ##[endgroup]
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:43.7821923Z ##[group]Extracting MSYS2...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:43.7839261Z [command]C:\hostedtoolcache\windows\msys2-installer\0.0.20261120\x64\base.exe -y
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:43.9844701Z
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:43.9846046Z 7-Zip SFX 26.05 ZS v1.5.7 R1 (x64) : Copyright (c) 1999- Igor Pavlov, 2016- Tino Reichardt, 2022- Sergey G. Brester, 2026- fzxx : 2026-11-02
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:43.9848310Z
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:43.9849025Z Extracting archive: C:\hostedtoolcache\windows\msys2-installer\0.0.20261120\x64\base.exe
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:43.9850468Z --
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:43.9851052Z Path = C:\hostedtoolcache\windows\msys2-installer\0.0.20261120\x64\base.exe
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:43.9851773Z Type = 7z
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:43.9851966Z
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:44.1860072Z   0%
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:44.1860400Z
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:44.3886598Z   0% 592 - msys64\var\cache\man
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:44.3887705Z
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:44.5923407Z   1% 1109 - msys64\usr\lib\terminfo\61\ansisysk
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:44.5923988Z
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:44.7945832Z   1% 1641 - msys64\usr\lib\terminfo\64\dg+color8
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:44.7946510Z
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:44.9986314Z   1% 2185 - msys64\usr\lib\terminfo\6d\mime-3ax
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:44.9986998Z
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:45.2024146Z   1% 2723 - msys64\usr\lib\terminfo\72\rxvt-88color
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:45.2024641Z
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:45.4048220Z   2% 3171 - msys64\usr\lib\terminfo\76\viewdata-rv
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:45.4049375Z
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:45.6071936Z   2% 3666 - msys64\usr\lib\terminfo\78\xterm+tmux2
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:45.6072623Z
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:45.8302235Z   2% 4189 - msys64\usr\share\bash-completion\completions-core\ldapadd.bash
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:45.8303462Z
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:46.0300976Z   3% 4572 - msys64\usr\share\bash-completion\completions-core\vgconvert.bash
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:46.0301812Z
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:46.2337350Z   5% 5068 - msys64\usr\share\doc\gnupg\examples\systemd-user\gpg-agent.service
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:46.2338404Z
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:46.4438721Z  10% 5510 - msys64\usr\share\locale\cs\LC_MESSAGES\p11-kit.mo
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:46.4447061Z
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:46.6400104Z  19% 5842 - msys64\usr\share\locale\it\LC_MESSAGES\libgpg-error.mo
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:46.6400782Z
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:46.8416784Z  29% 6158 - msys64\usr\share\locale\sr\LC_MESSAGES\coreutils.mo
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:46.8417598Z
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:47.0452590Z  36% 6566 - msys64\usr\share\man\man1\chroot.1.gz
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:47.0453620Z
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:47.2477252Z  37% 7091 - msys64\usr\share\man\man3\boolnames.3x.gz
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:47.2477892Z
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:47.4512883Z  37% 7616 - msys64\usr\share\man\man3\curl_pushheader_byname.3.gz
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:47.4513981Z
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:47.6541049Z  38% 8152 - msys64\usr\share\man\man3\libssh2_session_set_timeout.3.gz
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:47.6541781Z
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:47.8573047Z  38% 8646 - msys64\usr\share\man\man3\UP.3x.gz
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:47.8573814Z
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:48.0612242Z  44% 9065 - msys64\usr\share\readline\rlbasic.c
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:48.0612895Z
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:48.2634393Z  45% 9609 - msys64\usr\share\terminfo\63\cons30-m
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:48.2635064Z
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:48.4675110Z  45% 10144 - msys64\usr\share\terminfo\68\hp2624
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:48.4675797Z
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:48.6694912Z  45% 10679 - msys64\usr\share\terminfo\6f\o4112-nd
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:48.6695667Z
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:48.8734841Z  45% 11216 - msys64\usr\share\terminfo\74\tty5410
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:48.8735684Z
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:49.0771971Z  46% 11762 - msys64\usr\share\terminfo\77\wyse99gt-25-w
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:49.0772704Z
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:49.2790782Z  46% 12309 - msys64\usr\share\zoneinfo\Asia\Yakutsk
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:49.2791543Z
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:49.4828750Z  46% 12815 - msys64\usr\share\zoneinfo\posix\Asia\Damascus
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:49.4829389Z
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:49.6851362Z  46% 13320 - msys64\usr\share\zoneinfo\right\America\Moncton
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:49.6852305Z
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:49.8883728Z  47% 13810 - msys64\var\lib\pacman\local\bash-completion-2.18.0-1\files
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:49.8884820Z
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:50.0920035Z  49% 14163 - msys64\usr\bin\dirmngr-client.exe
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:50.0921186Z
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:50.2956620Z  70% 14340 - msys64\usr\bin\msys-sqlite3-0.dll
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:50.2957495Z
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:50.3735704Z  91% 14455 - msys64\usr\bin\tset.exe
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:50.3737686Z
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:50.3739495Z Everything is Ok
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:50.3766159Z ##[endgroup]
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:50.3767286Z ##[group]Disable Key Refresh...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:50.3788630Z ##[endgroup]
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:50.3807031Z ##[group]Restoring package cache...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:50.7550171Z Cache hit for restore-key: msys2-pkgs-upd:true-conf:b6460367-files:3a9784d37a04bc51fb56f9bf89b1084b8925ee3a595557a34c6a7182f4eb8eec
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:52.0298238Z Received 46137344 of 387827422 (11.9%), 43.6 MBs/sec
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:53.0357851Z Received 159383552 of 387827422 (41.1%), 75.4 MBs/sec
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:54.0435262Z Received 310378496 of 387827422 (80.0%), 98.1 MBs/sec
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:54.5034584Z Received 387827422 of 387827422 (100.0%), 106.2 MBs/sec
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:54.5039887Z Cache Size: ~370 MB (387827422 B)
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:54.5076094Z [command]"C:\Program Files\Git\usr\bin\tar.exe" -xf D:/a/_temp/327ca545-38e8-4a8c-a490-1fe8560f02f4/cache.tzst -P -C D:/a/Xiao/Xiao --force-local --use-compress-program "zstd -d"
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:55.2249352Z Cache restored successfully
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:55.2466801Z Cache restore for msys2-pkgs-upd:true-conf:b6460367, got msys2-pkgs-upd:true-conf:b6460367-files:3a9784d37a04bc51fb56f9bf89b1084b8925ee3a595557a34c6a7182f4eb8eec
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:55.2468699Z Cache restore for msys2-pkgs-upd:true-conf:b6460367, got msys2-pkgs-upd:true-conf:b6460367-files:3a9784d37a04bc51fb56f9bf89b1084b8925ee3a595557a34c6a7182f4eb8eec
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:55.2471611Z ##[endgroup]
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:55.2473216Z ##[group]Starting MSYS2 for the first time...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:55.3387227Z [command]C:\Windows\system32\cmd.exe /D /S /C D:\a\_temp\setup-msys2\msys2.cmd -c "'uname' '-a'"
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:55.4102249Z ^[[1;32mMSYS2 is starting for the first time. Executing the initial setup.^[[1;0m
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:55.4830696Z Copying skeleton files.
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:55.4831385Z These files are for the users to personalise their msys2 experience.
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:55.4832363Z
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:55.4832643Z They will never be overwritten nor automatically updated.
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:55.4833142Z
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:55.5355625Z './.bashrc' -> '/home/runneradmin/.bashrc'
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:55.5514295Z './.bash_profile' -> '/home/runneradmin/.bash_profile'
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:55.5674650Z './.profile' -> '/home/runneradmin/.profile'
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:55.6390011Z 'C:\Windows\system32\drivers\etc\hosts' -> '/etc/hosts'
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:55.6898970Z 'C:\Windows\system32\drivers\etc\protocol' -> '/etc/protocols'
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:55.7431866Z 'C:\Windows\system32\drivers\etc\services' -> '/etc/services'
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:55.7950152Z 'C:\Windows\system32\drivers\etc\networks' -> '/etc/networks'
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:55.9922798Z gpg: /etc/pacman.d/gnupg/trustdb.gpg: trustdb created
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:56.0016045Z gpg: no ultimately trusted keys found
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:56.2971080Z gpg: starting migration from earlier GnuPG versions
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:56.3634170Z gpg: porting secret keys from '/etc/pacman.d/gnupg/secring.gpg' to gpg-agent
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:56.3639006Z gpg: migration succeeded
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:56.3880315Z ==> Generating pacman master key. This may take some time.
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:56.4068683Z gpg: Generating pacman keyring master key...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:57.7943524Z gpg: directory '/etc/pacman.d/gnupg/openpgp-revocs.d' created
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:57.8200101Z gpg: revocation certificate stored as '/etc/pacman.d/gnupg/openpgp-revocs.d/E2F07E425D69DB7F050319F743EE0A4F960DC146.rev'
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:57.8201550Z gpg: Done
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:57.8379747Z ==> Updating trust database...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:57.8799625Z gpg: marginals needed: 3  completes needed: 1  trust model: pgp
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:57.8800776Z gpg: depth: 0  valid:   1  signed:   0  trust: 0-, 0q, 0n, 0m, 0f, 1u
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:58.0149237Z ==> Appending keys from msys2.gpg...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:58.5849682Z ==> Locally signing trusted keys in keyring...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:59.1523996Z   -> Locally signed 5 keys.
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:59.1668214Z ==> Importing owner trust values...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:59.1841949Z gpg: setting ownertrust to 4
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:59.1842593Z gpg: setting ownertrust to 4
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:59.1843059Z gpg: setting ownertrust to 4
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:59.1843481Z gpg: setting ownertrust to 4
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:59.1843894Z gpg: setting ownertrust to 4
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:59.2139416Z ==> Disabling revoked keys in keyring...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:59.4830805Z   -> Disabled 4 keys.
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:59.4979918Z ==> Updating trust database...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:59.5395342Z gpg: marginals needed: 3  completes needed: 1  trust model: pgp
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:59.5426994Z gpg: depth: 0  valid:   1  signed:   5  trust: 0-, 0q, 0n, 0m, 0f, 1u
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:59.5469900Z gpg: depth: 1  valid:   5  signed:   7  trust: 0-, 0q, 0n, 5m, 0f, 0u
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:59.5485299Z gpg: depth: 2  valid:   4  signed:   2  trust: 4-, 0q, 0n, 0m, 0f, 0u
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:59.5489422Z gpg: next trustdb check due at 2027-02-10
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:59.5903479Z pacman-key (pacman) 6.1.0
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:59.5904227Z Copyright (c) 2010-2024 Pacman Development Team <pacman-dev@lists.archlinux.org>.
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:59.5906388Z
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:59.6092987Z This is free software; see the source for copying conditions.
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:59.6093933Z There is NO WARRANTY, to the extent permitted by law.
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:59.7885944Z ^[[1;32mInitial setup complete. MSYS2 is now ready to use.^[[1;0m
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:59.8086516Z MINGW64_NT-10.0-26100 runnervm97w80 3.6.12-50c44b7c.x86_64 2026-10-30 16:46 UTC x86_64 Msys
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:59.8138275Z ##[endgroup]
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:59.8138803Z ##[group]Configuring pacman...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:59.8156843Z ##[endgroup]
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:59.8157599Z ##[group]Updating packages...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:56:59.9011013Z [command]C:\Windows\system32\cmd.exe /D /S /C D:\a\_temp\setup-msys2\msys2.cmd -c "'pacman' '--noconfirm' '-Syuu' '--overwrite' '*'"
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:00.6350168Z :: Synchronizing package databases...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:04.5961593Z  clangarm64 downloading...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:04.5962417Z  mingw32 downloading...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:04.5963158Z  mingw64 downloading...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:04.5963777Z  ucrt64 downloading...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:04.5964379Z  clang64 downloading...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:04.5964988Z  msys downloading...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:05.1272322Z :: Starting core system upgrade...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:05.2886483Z warning: terminate other MSYS2 programs before proceeding
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:05.2887421Z resolving dependencies...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:05.2995737Z looking for conflicting packages...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:05.3009681Z
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:05.3010172Z Packages (3) filesystem-2026.10.29-1  pacman-6.1.0-34  pacman-mirrors-20261201-1
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:05.3010850Z
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:05.3011026Z Total Installed Size:  36.16 MiB
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:05.3011489Z Net Upgrade Size:       0.04 MiB
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:05.3011786Z
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:05.3017486Z :: Proceed with installation? [Y/n]
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:05.3017993Z checking keyring...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:05.3541528Z checking package integrity...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:05.8444065Z loading package files...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:05.8504169Z checking for file conflicts...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:05.8504958Z :: Processing package changes...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:05.8505504Z upgrading filesystem...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:05.9199603Z warning: /etc/skel/.profile installed as /etc/skel/.profile.pacnew
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:05.9271336Z upgrading pacman-mirrors...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:05.9335958Z upgrading pacman...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:06.3445696Z :: To complete this update all MSYS2 processes including this terminal will be closed. Confirm to proceed [Y/n]
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:06.3515212Z ##[endgroup]
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:06.3515706Z ##[group]Killing remaining tasks...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:06.4478238Z [command]C:\Windows\system32\taskkill.exe /F /FI "MODULES eq msys-2.0.dll"
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:06.6012330Z
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:06.6013047Z INFO: No tasks running with the specified criteria.
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:06.6053970Z ##[endgroup]
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:06.6054484Z ##[group]Final system upgrade...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:06.6926963Z [command]C:\Windows\system32\cmd.exe /D /S /C D:\a\_temp\setup-msys2\msys2.cmd -c "'pacman' '--noconfirm' '-Syuu' '--overwrite' '*'"
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:07.4377089Z :: Synchronizing package databases...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:08.4079518Z  clangarm64 downloading...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:08.4080223Z  mingw32 downloading...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:08.4080598Z  mingw64 downloading...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:08.4080958Z  ucrt64 downloading...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:08.4081303Z  clang64 downloading...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:08.4081643Z  msys downloading...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:08.9382943Z :: Starting core system upgrade...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:09.0992776Z  there is nothing to do
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:09.0994142Z :: Starting full system upgrade...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:09.1251818Z resolving dependencies...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:09.1333373Z looking for conflicting packages...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:09.1421139Z
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:09.1424029Z Packages (25) bash-completion-2.19.0-1  bzip2-1.0.8-5  ca-certificates-20261123-2  curl-8.24.0-2  dash-0.5.13.6-1  file-5.48-3  findutils-4.11.0-3  grep-1~3.12-1  libbz2-1.0.8-5  libcurl-8.24.0-2  libffi-3.8.3-1  libgcrypt-1.12.5-1  libksba-1.9.1-1  liblzma-5.8.5-1  libopenssl-4.1.1-2  libpsl-0.23.3-2  libsqlite-3.55.0-1  libzstd-1.6.0-1  mpfr-4.2.2-2  msys2-keyring-1~20261203-1  openssl-4.1.1-2  rebase-4.6.6-2  wget-1.25.0-7  xz-5.8.5-1  zstd-1.6.0-1
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:09.1427470Z
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:09.1427676Z Total Installed Size:  44.13 MiB
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:09.1428162Z Net Upgrade Size:       1.18 MiB
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:09.1428487Z
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:09.1469627Z :: Proceed with installation? [Y/n]
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:09.1470370Z checking keyring...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:09.1991727Z checking package integrity...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:12.1426934Z loading package files...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:12.1907631Z checking for file conflicts...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:12.2012650Z :: Processing package changes...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:12.2013273Z upgrading bash-completion...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:13.4146949Z upgrading libbz2...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:13.4196487Z upgrading bzip2...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:13.4416714Z upgrading libopenssl...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:13.4669221Z upgrading openssl...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:13.5960598Z upgrading findutils...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:13.6878148Z upgrading libffi...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:13.7005251Z upgrading ca-certificates...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:14.3076879Z upgrading libpsl...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:14.3194613Z upgrading libzstd...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:14.3264144Z upgrading libcurl...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:14.3351571Z upgrading curl...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:14.8962798Z upgrading grep...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:14.9848419Z upgrading dash...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:15.1297815Z upgrading liblzma...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:15.1352962Z upgrading file...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:15.1804886Z upgrading libgcrypt...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:15.1941063Z upgrading libksba...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:15.2042276Z upgrading libsqlite...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:15.2155305Z upgrading mpfr...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:15.2397205Z upgrading msys2-keyring...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:15.6824704Z ==> Appending keys from msys2.gpg...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:16.2192049Z ==> Updating trust database...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:16.2369836Z gpg: next trustdb check due at 2027-06-01
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:16.3363338Z upgrading rebase...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:16.3528956Z upgrading wget...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:16.4855546Z upgrading xz...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:17.0690090Z upgrading zstd...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:17.0903998Z :: Running post-transaction hooks...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:17.0904588Z (1/1) Updating the info directory file...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:17.6549651Z ##[endgroup]
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:17.6550205Z ##[group]Installing additional packages through pacman...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:17.7413943Z [command]C:\Windows\system32\cmd.exe /D /S /C D:\a\_temp\setup-msys2\msys2.cmd -c "'pacman' '--noconfirm' '-S' '--needed' '--overwrite' '*' 'mingw-w64-ucrt-x86_64-clang' 'mingw-w64-ucrt-x86_64-llvm'"
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:18.5383077Z resolving dependencies...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:18.5496812Z looking for conflicting packages...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:18.5533662Z
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:18.5538022Z Packages (27) mingw-w64-ucrt-x86_64-binutils-2.47-5  mingw-w64-ucrt-x86_64-cc-libs-16.2.0-7  mingw-w64-ucrt-x86_64-clang-libs-23.1.7-1  mingw-w64-ucrt-x86_64-crt-14.0.0.r777.g38da246f8-2  mingw-w64-ucrt-x86_64-gcc-16.2.0-7  mingw-w64-ucrt-x86_64-gettext-runtime-1.0-1  mingw-w64-ucrt-x86_64-gmp-6.3.0-3  mingw-w64-ucrt-x86_64-headers-14.0.0.r777.g38da246f8-2  mingw-w64-ucrt-x86_64-isl-0.28-1  mingw-w64-ucrt-x86_64-libffi-3.8.3-1  mingw-w64-ucrt-x86_64-libgcc-16.2.0-7  mingw-w64-ucrt-x86_64-libiconv-1.19.1-1  mingw-w64-ucrt-x86_64-libstdc++-16.2.0-7  mingw-w64-ucrt-x86_64-libwinpthread-14.0.0.r777.g38da246f8-2  mingw-w64-ucrt-x86_64-libxml2-2.15.4-3  mingw-w64-ucrt-x86_64-lld-23.1.7-1  mingw-w64-ucrt-x86_64-llvm-libs-23.1.7-1  mingw-w64-ucrt-x86_64-llvm-tools-23.1.7-1  mingw-w64-ucrt-x86_64-mpc-1.4.1-1  mingw-w64-ucrt-x86_64-mpfr-4.2.2-4  mingw-w64-ucrt-x86_64-tzdata-2026f-1  mingw-w64-ucrt-x86_64-windows-default-manifest-20260815-1  mingw-w64-ucrt-x86_64-winpthreads-14.0.0.r777.g38da246f8-2  mingw-w64-ucrt-x86_64-zlib-1.4-3  mingw-w64-ucrt-x86_64-zstd-1.6.0-1  mingw-w64-ucrt-x86_64-clang-23.1.7-1  mingw-w64-ucrt-x86_64-llvm-23.1.7-1
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:18.5543148Z
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:18.5543249Z Total Installed Size:  1714.80 MiB
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:18.5543433Z
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:18.5583826Z :: Proceed with installation? [Y/n]
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:18.5584784Z checking keyring...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:18.6038491Z checking package integrity...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:31.4091938Z loading package files...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:31.4953693Z checking for file conflicts...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:32.0634530Z :: Processing package changes...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:32.0636099Z installing mingw-w64-ucrt-x86_64-libwinpthread...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:32.0709419Z installing mingw-w64-ucrt-x86_64-libgcc...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:32.0772505Z installing mingw-w64-ucrt-x86_64-tzdata...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:34.1127604Z installing mingw-w64-ucrt-x86_64-libstdc++...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:34.1247663Z installing mingw-w64-ucrt-x86_64-cc-libs...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:34.1275131Z installing mingw-w64-ucrt-x86_64-libffi...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:34.1424172Z installing mingw-w64-ucrt-x86_64-libiconv...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:34.1784202Z installing mingw-w64-ucrt-x86_64-zlib...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:34.2116926Z installing mingw-w64-ucrt-x86_64-libxml2...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:34.3896447Z Optional dependencies for mingw-w64-ucrt-x86_64-libxml2
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:34.3897236Z     mingw-w64-ucrt-x86_64-python: Python bindings
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:34.3897827Z installing mingw-w64-ucrt-x86_64-zstd...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:34.4148039Z installing mingw-w64-ucrt-x86_64-llvm-libs...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:34.6469241Z installing mingw-w64-ucrt-x86_64-clang-libs...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:34.8036738Z installing mingw-w64-ucrt-x86_64-gettext-runtime...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:34.9664915Z installing mingw-w64-ucrt-x86_64-binutils...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:35.2171520Z installing mingw-w64-ucrt-x86_64-headers...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:36.6464264Z installing mingw-w64-ucrt-x86_64-crt...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:37.3880138Z installing mingw-w64-ucrt-x86_64-gmp...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:37.4038474Z installing mingw-w64-ucrt-x86_64-isl...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:37.4799816Z installing mingw-w64-ucrt-x86_64-mpfr...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:37.5041209Z installing mingw-w64-ucrt-x86_64-mpc...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:37.5121264Z installing mingw-w64-ucrt-x86_64-windows-default-manifest...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:37.5154937Z installing mingw-w64-ucrt-x86_64-winpthreads...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:37.5268119Z installing mingw-w64-ucrt-x86_64-gcc...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:39.0046738Z Optional dependencies for mingw-w64-ucrt-x86_64-gcc
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:39.0047460Z     mingw-w64-ucrt-x86_64-libatomic
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:39.0047961Z     mingw-w64-ucrt-x86_64-libgomp: OpenMP
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:39.0048521Z     mingw-w64-ucrt-x86_64-libquadmath: Quad Math
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:39.0049488Z installing mingw-w64-ucrt-x86_64-clang...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:40.7840988Z Optional dependencies for mingw-w64-ucrt-x86_64-clang
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:40.7841788Z     mingw-w64-ucrt-x86_64-llvm=23.1.7 [pending]
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:40.7842355Z installing mingw-w64-ucrt-x86_64-lld...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:40.8927009Z installing mingw-w64-ucrt-x86_64-llvm-tools...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:41.2161767Z installing mingw-w64-ucrt-x86_64-llvm...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:44.3764265Z ##[endgroup]
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:44.3764873Z ##[group]Saving package cache...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:44.4640878Z [command]C:\Windows\system32\cmd.exe /D /S /C D:\a\_temp\setup-msys2\msys2.cmd -c "'paccache' '-r' '-f' '-u' '-k0'"
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:45.3268307Z ==> no candidate packages found for pruning
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:45.4188408Z [command]C:\Windows\system32\cmd.exe /D /S /C D:\a\_temp\setup-msys2\msys2.cmd -c "'paccache' '-r' '-f' '-k1'"
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:45.6466559Z ==> no candidate packages found for pruning
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:46.6765070Z Cache unchanged, skipping save for msys2-pkgs-upd:true-conf:b6460367-files:3a9784d37a04bc51fb56f9bf89b1084b8925ee3a595557a34c6a7182f4eb8eec
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:46.7639067Z [command]C:\Windows\system32\cmd.exe /D /S /C D:\a\_temp\setup-msys2\msys2.cmd -c "'pacman' '--noconfirm' '-Scc'"
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:47.5239385Z
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:47.5240385Z Cache directory: /var/cache/pacman/pkg/
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:47.5648042Z :: Do you want to remove ALL files from cache? [Y/n]
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:47.5648507Z removing all files from cache...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:47.5648696Z
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:47.5648800Z Database directory: /var/lib/pacman/
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:47.5663105Z :: Do you want to remove unused repositories? [Y/n]
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:47.5664402Z removing unused sync repositories...
+Native differential regression (Windows)	Install Windows LLVM	2026-12-12T11:57:47.5721261Z ##[endgroup]
+Native differential regression (Windows)	Setup Windows native tools	﻿2026-12-12T11:57:47.6009706Z ##[group]Run $ErrorActionPreference = 'Stop'
+Native differential regression (Windows)	Setup Windows native tools	2026-12-12T11:57:47.6010225Z ^[[36;1m$ErrorActionPreference = 'Stop'^[[0m
+Native differential regression (Windows)	Setup Windows native tools	2026-12-12T11:57:47.6010747Z ^[[36;1m$vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio/Installer/vswhere.exe'^[[0m
+Native differential regression (Windows)	Setup Windows native tools	2026-12-12T11:57:47.6011710Z ^[[36;1m$installation = (& $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath | Select-Object -First 1)^[[0m
+Native differential regression (Windows)	Setup Windows native tools	2026-12-12T11:57:47.6012598Z ^[[36;1mif (-not $installation) { throw 'MSVC installation missing' }^[[0m
+Native differential regression (Windows)	Setup Windows native tools	2026-12-12T11:57:47.6013104Z ^[[36;1m$vcvars = Join-Path $installation 'VC/Auxiliary/Build/vcvars64.bat'^[[0m
+Native differential regression (Windows)	Setup Windows native tools	2026-12-12T11:57:47.6013563Z ^[[36;1m$batch = '"' + $vcvars + '" >nul && set'^[[0m
+Native differential regression (Windows)	Setup Windows native tools	2026-12-12T11:57:47.6013895Z ^[[36;1m$environment = & cmd.exe /d /s /c $batch^[[0m
+Native differential regression (Windows)	Setup Windows native tools	2026-12-12T11:57:47.6014278Z ^[[36;1mif ($LASTEXITCODE -ne 0) { throw 'vcvars64 failed' }^[[0m
+Native differential regression (Windows)	Setup Windows native tools	2026-12-12T11:57:47.6014649Z ^[[36;1mforeach ($line in $environment) {^[[0m
+Native differential regression (Windows)	Setup Windows native tools	2026-12-12T11:57:47.6014996Z ^[[36;1m  $separator = $line.IndexOf('=')^[[0m
+Native differential regression (Windows)	Setup Windows native tools	2026-12-12T11:57:47.6015295Z ^[[36;1m  if ($separator -gt 0) {^[[0m
+Native differential regression (Windows)	Setup Windows native tools	2026-12-12T11:57:47.6015789Z ^[[36;1m    Set-Item -Path ('Env:' + $line.Substring(0, $separator)) -Value $line.Substring($separator + 1)^[[0m
+Native differential regression (Windows)	Setup Windows native tools	2026-12-12T11:57:47.6016273Z ^[[36;1m  }^[[0m
+Native differential regression (Windows)	Setup Windows native tools	2026-12-12T11:57:47.6016471Z ^[[36;1m}^[[0m
+Native differential regression (Windows)	Setup Windows native tools	2026-12-12T11:57:47.6016821Z ^[[36;1m# Prepend the MSVC linker after importing vcvars; never resolve Git's link.exe.^[[0m
+Native differential regression (Windows)	Setup Windows native tools	2026-12-12T11:57:47.6017371Z ^[[36;1m$linkerBin = Join-Path $env:VCToolsInstallDir 'bin/Hostx64/x64'^[[0m
+Native differential regression (Windows)	Setup Windows native tools	2026-12-12T11:57:47.6017897Z ^[[36;1mif (-not (Test-Path "$linkerBin/link.exe")) { throw 'MSVC link.exe missing' }^[[0m
+Native differential regression (Windows)	Setup Windows native tools	2026-12-12T11:57:47.6018346Z ^[[36;1m$env:PATH = "$linkerBin;$env:PATH"^[[0m
+Native differential regression (Windows)	Setup Windows native tools	2026-12-12T11:57:47.6018713Z ^[[36;1m$llvmBin = Join-Path $env:XIAO_LLVM_ROOT 'ucrt64/bin'^[[0m
+Native differential regression (Windows)	Setup Windows native tools	2026-12-12T11:57:47.6019147Z ^[[36;1mforeach ($tool in @('clang', 'llvm-as', 'llc', 'llvm-strip')) {^[[0m
+Native differential regression (Windows)	Setup Windows native tools	2026-12-12T11:57:47.6019663Z ^[[36;1m  if (-not (Test-Path "$llvmBin/$tool.exe")) { throw "Missing LLVM tool: $tool" }^[[0m
+Native differential regression (Windows)	Setup Windows native tools	2026-12-12T11:57:47.6020079Z ^[[36;1m}^[[0m
+Native differential regression (Windows)	Setup Windows native tools	2026-12-12T11:57:47.6021042Z ^[[36;1m$env:XIAO_CLANG = "$llvmBin/clang.exe"^[[0m
+Native differential regression (Windows)	Setup Windows native tools	2026-12-12T11:57:47.6021391Z ^[[36;1m$env:XIAO_LLVM_AS = "$llvmBin/llvm-as.exe"^[[0m
+Native differential regression (Windows)	Setup Windows native tools	2026-12-12T11:57:47.6021716Z ^[[36;1m$env:XIAO_LLC = "$llvmBin/llc.exe"^[[0m
+Native differential regression (Windows)	Setup Windows native tools	2026-12-12T11:57:47.6022050Z ^[[36;1m$env:XIAO_STRIP = "$llvmBin/llvm-strip.exe"^[[0m
+Native differential regression (Windows)	Setup Windows native tools	2026-12-12T11:57:47.6022576Z ^[[36;1m$env:XIAO_TARGET_TRIPLE = ((& rustc -vV | Select-String '^host:').ToString().Split(':', 2)[1]).Trim()^[[0m
+Native differential regression (Windows)	Setup Windows native tools	2026-12-12T11:57:47.6023148Z ^[[36;1mif ($LASTEXITCODE -ne 0) { throw 'rustc host probe failed' }^[[0m
+Native differential regression (Windows)	Setup Windows native tools	2026-12-12T11:57:47.6023537Z ^[[36;1m$linkerBin >> $env:GITHUB_PATH^[[0m
+Native differential regression (Windows)	Setup Windows native tools	2026-12-12T11:57:47.6023872Z ^[[36;1m"XIAO_MSVC_LINKER_BIN=$linkerBin" >> $env:GITHUB_ENV^[[0m
+Native differential regression (Windows)	Setup Windows native tools	2026-12-12T11:57:47.6024477Z ^[[36;1mforeach ($name in @('INCLUDE', 'LIB', 'LIBPATH', 'XIAO_CLANG', 'XIAO_LLVM_AS', 'XIAO_LLC', 'XIAO_STRIP', 'XIAO_TARGET_TRIPLE')) {^[[0m
+Native differential regression (Windows)	Setup Windows native tools	2026-12-12T11:57:47.6025170Z ^[[36;1m  "$name=$([Environment]::GetEnvironmentVariable($name))" >> $env:GITHUB_ENV^[[0m
+Native differential regression (Windows)	Setup Windows native tools	2026-12-12T11:57:47.6035352Z ^[[36;1m}^[[0m
+Native differential regression (Windows)	Setup Windows native tools	2026-12-12T11:57:47.6109875Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+Native differential regression (Windows)	Setup Windows native tools	2026-12-12T11:57:47.6110265Z env:
+Native differential regression (Windows)	Setup Windows native tools	2026-12-12T11:57:47.6110461Z   XIAO_CI_FULL: 0
+Native differential regression (Windows)	Setup Windows native tools	2026-12-12T11:57:47.6110674Z   XIAO_B1_F10: 0
+Native differential regression (Windows)	Setup Windows native tools	2026-12-12T11:57:47.6110897Z   XIAO_B2_A_PERF: 0
+Native differential regression (Windows)	Setup Windows native tools	2026-12-12T11:57:47.6111136Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+Native differential regression (Windows)	Setup Windows native tools	2026-12-12T11:57:47.6111426Z   CARGO_INCREMENTAL: 0
+Native differential regression (Windows)	Setup Windows native tools	2026-12-12T11:57:47.6111664Z   CARGO_TERM_COLOR: always
+Native differential regression (Windows)	Setup Windows native tools	2026-12-12T11:57:47.6111912Z   CACHE_ON_FAILURE: true
+Native differential regression (Windows)	Setup Windows native tools	2026-12-12T11:57:47.6112147Z   MSYSTEM: UCRT64
+Native differential regression (Windows)	Setup Windows native tools	2026-12-12T11:57:47.6112375Z   XIAO_LLVM_ROOT: D:\a\_temp\msys64
+Native differential regression (Windows)	Setup Windows native tools	2026-12-12T11:57:47.6112642Z   XIAO_B3_JOB_ID: 150622143948
+Native differential regression (Windows)	Setup Windows native tools	2026-12-12T11:57:47.6112886Z ##[endgroup]
+Native differential regression (Windows)	Fetch B8 core workspace dependencies	﻿2026-12-12T11:57:52.9290358Z ##[group]Run cargo fetch --locked --manifest-path core/rust/Cargo.toml
+Native differential regression (Windows)	Fetch B8 core workspace dependencies	2026-12-12T11:57:52.9290980Z ^[[36;1mcargo fetch --locked --manifest-path core/rust/Cargo.toml^[[0m
+Native differential regression (Windows)	Fetch B8 core workspace dependencies	2026-12-12T11:57:52.9526432Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+Native differential regression (Windows)	Fetch B8 core workspace dependencies	2026-12-12T11:57:52.9526846Z env:
+Native differential regression (Windows)	Fetch B8 core workspace dependencies	2026-12-12T11:57:52.9527047Z   XIAO_CI_FULL: 0
+Native differential regression (Windows)	Fetch B8 core workspace dependencies	2026-12-12T11:57:52.9527260Z   XIAO_B1_F10: 0
+Native differential regression (Windows)	Fetch B8 core workspace dependencies	2026-12-12T11:57:52.9527467Z   XIAO_B2_A_PERF: 0
+Native differential regression (Windows)	Fetch B8 core workspace dependencies	2026-12-12T11:57:52.9527705Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+Native differential regression (Windows)	Fetch B8 core workspace dependencies	2026-12-12T11:57:52.9527994Z   CARGO_INCREMENTAL: 0
+Native differential regression (Windows)	Fetch B8 core workspace dependencies	2026-12-12T11:57:52.9528218Z   CARGO_TERM_COLOR: always
+Native differential regression (Windows)	Fetch B8 core workspace dependencies	2026-12-12T11:57:52.9528454Z   CACHE_ON_FAILURE: true
+Native differential regression (Windows)	Fetch B8 core workspace dependencies	2026-12-12T11:57:52.9528675Z   MSYSTEM: UCRT64
+Native differential regression (Windows)	Fetch B8 core workspace dependencies	2026-12-12T11:57:52.9529174Z   XIAO_MSVC_LINKER_BIN: C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\bin\Hostx64\x64
+Native differential regression (Windows)	Fetch B8 core workspace dependencies	2026-12-12T11:57:52.9531815Z   INCLUDE: C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include;C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\ATLMFC\include;C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Auxiliary\VS\include;C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\ucrt;C:\Program Files (x86)\Windows Kits\10\\include\10.0.26100.0\\um;C:\Program Files (x86)\Windows Kits\10\\include\10.0.26100.0\\shared;C:\Program Files (x86)\Windows Kits\10\\include\10.0.26100.0\\winrt;C:\Program Files (x86)\Windows Kits\10\\include\10.0.26100.0\\cppwinrt;C:\Program Files (x86)\Windows Kits\NETFXSDK\4.8.1\include\um
+Native differential regression (Windows)	Fetch B8 core workspace dependencies	2026-12-12T11:57:52.9535265Z   LIB: C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\ATLMFC\lib\x64;C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\lib\x64;C:\Program Files (x86)\Windows Kits\NETFXSDK\4.8.1\lib\um\x64;C:\Program Files (x86)\Windows Kits\10\lib\10.0.26100.0\ucrt\x64;C:\Program Files (x86)\Windows Kits\10\\lib\10.0.26100.0\\um\x64
+Native differential regression (Windows)	Fetch B8 core workspace dependencies	2026-12-12T11:57:52.9537905Z   LIBPATH: C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\ATLMFC\lib\x64;C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\lib\x64;C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\lib\x86\store\references;C:\Program Files (x86)\Windows Kits\10\UnionMetadata\10.0.26100.0;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0;C:\Windows\Microsoft.NET\Framework64\v4.0.30319
+Native differential regression (Windows)	Fetch B8 core workspace dependencies	2026-12-12T11:57:52.9540186Z   XIAO_CLANG: D:\a\_temp\msys64\ucrt64\bin/clang.exe
+Native differential regression (Windows)	Fetch B8 core workspace dependencies	2026-12-12T11:57:52.9540541Z   XIAO_LLVM_AS: D:\a\_temp\msys64\ucrt64\bin/llvm-as.exe
+Native differential regression (Windows)	Fetch B8 core workspace dependencies	2026-12-12T11:57:52.9540870Z   XIAO_LLC: D:\a\_temp\msys64\ucrt64\bin/llc.exe
+Native differential regression (Windows)	Fetch B8 core workspace dependencies	2026-12-12T11:57:52.9541198Z   XIAO_STRIP: D:\a\_temp\msys64\ucrt64\bin/llvm-strip.exe
+Native differential regression (Windows)	Fetch B8 core workspace dependencies	2026-12-12T11:57:52.9541529Z   XIAO_TARGET_TRIPLE: x86_64-pc-windows-msvc
+Native differential regression (Windows)	Fetch B8 core workspace dependencies	2026-12-12T11:57:52.9541795Z ##[endgroup]
+Native differential regression (Windows)	Fetch B8 core workspace dependencies	2026-12-12T11:57:53.3450320Z F7-CARGO command=fetch locked=true removed=0
+Native differential regression (Windows)	Fetch B8 core workspace dependencies	2026-12-12T11:57:53.4063466Z ^[[1m^[[92m    Updating^[[0m crates.io index
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	﻿2026-12-12T11:58:01.6317455Z ##[group]Run $PSNativeCommandUseErrorActionPreference = $false
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:58:01.6318113Z ^[[36;1m$PSNativeCommandUseErrorActionPreference = $false^[[0m
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:58:01.6318721Z ^[[36;1m$bundle = Join-Path $env:RUNNER_TEMP "b8-native-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"^[[0m
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:58:01.6319307Z ^[[36;1mNew-Item -ItemType Directory -Path $bundle | Out-Null^[[0m
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:58:01.6319715Z ^[[36;1m$llvm = Split-Path -Parent $env:XIAO_CLANG^[[0m
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:58:01.6320089Z ^[[36;1m$suffix = if ($IsWindows) { '.exe' } else { '' }^[[0m
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:58:01.6320489Z ^[[36;1m$env:XIAO_LLVM_AR = Join-Path $llvm "llvm-ar$suffix"^[[0m
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:58:01.6320892Z ^[[36;1m$env:XIAO_LLVM_NM = Join-Path $llvm "llvm-nm$suffix"^[[0m
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:58:01.6321360Z ^[[36;1m$core = if ($IsWindows) { 'xiao_runtime.lib' } else { 'libxiao_runtime.a' }^[[0m
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:58:01.6321937Z ^[[36;1m$http = if ($IsWindows) { 'xiao_runtime_http.lib' } else { 'libxiao_runtime_http.a' }^[[0m
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:58:01.6322683Z ^[[36;1mpython -B -X utf8 tools/gates/b8-runtime-archives.py --target $env:XIAO_B8_TARGET --output-dir "$bundle/product"^[[0m
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:58:01.6323296Z ^[[36;1mif ($LASTEXITCODE -ne 0) {^[[0m
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:58:01.6323587Z ^[[36;1m  $code = $LASTEXITCODE^[[0m
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:58:01.6324015Z ^[[36;1m  Get-Content "$bundle/product/cargo.stderr.log" -ErrorAction SilentlyContinue^[[0m
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:58:01.6324457Z ^[[36;1m  exit $code^[[0m
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:58:01.6324668Z ^[[36;1m}^[[0m
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:58:01.6325331Z ^[[36;1mpython -B -X utf8 tools/gates/b8-runtime-archives.py --target $env:XIAO_B8_TARGET --target-dir "core/rust/target/b8-fixture" --output-dir "$bundle/fixture" --fixture^[[0m
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:58:01.6326102Z ^[[36;1mif ($LASTEXITCODE -ne 0) {^[[0m
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:58:01.6326365Z ^[[36;1m  $code = $LASTEXITCODE^[[0m
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:58:01.6326771Z ^[[36;1m  Get-Content "$bundle/fixture/cargo.stderr.log" -ErrorAction SilentlyContinue^[[0m
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:58:01.6327184Z ^[[36;1m  exit $code^[[0m
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:58:01.6327377Z ^[[36;1m}^[[0m
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:58:01.6327666Z ^[[36;1m$env:XIAO_RUNTIME_LIBRARY = Join-Path $bundle "product/$core"^[[0m
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:58:01.6328147Z ^[[36;1m$env:XIAO_B8_FIXTURE_LIBRARY = Join-Path $bundle "fixture/http/$http"^[[0m
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:58:01.6329179Z ^[[36;1mpython -B -X utf8 tools/gates/b8-native.py --target $env:XIAO_B8_TARGET --output-dir "$bundle/validation" --runtime-build-log "$bundle/product/cargo.stdout.log" --fixture-build-log "$bundle/fixture/cargo.stdout.log"^[[0m
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:58:01.6330104Z ^[[36;1m$nativeExit = $LASTEXITCODE^[[0m
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:58:01.6330694Z ^[[36;1mpython -B -X utf8 tools/gates/b8-pressure.py --native-dir "$bundle/validation" --output "$bundle/pressure/verification.json"^[[0m
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:58:01.6331288Z ^[[36;1m$pressureExit = $LASTEXITCODE^[[0m
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:58:01.6331589Z ^[[36;1mif ($nativeExit -ne 0) { exit $nativeExit }^[[0m
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:58:01.6331941Z ^[[36;1mif ($pressureExit -ne 0) { exit $pressureExit }^[[0m
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:58:01.6332239Z ^[[36;1mexit 0^[[0m
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:58:01.6405004Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:58:01.6405401Z env:
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:58:01.6405603Z   XIAO_CI_FULL: 0
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:58:01.6406003Z   XIAO_B1_F10: 0
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:58:01.6406242Z   XIAO_B2_A_PERF: 0
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:58:01.6406491Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:58:01.6406792Z   CARGO_INCREMENTAL: 0
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:58:01.6407028Z   CARGO_TERM_COLOR: always
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:58:01.6407282Z   CACHE_ON_FAILURE: true
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:58:01.6407515Z   MSYSTEM: UCRT64
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:58:01.6408039Z   XIAO_MSVC_LINKER_BIN: C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\bin\Hostx64\x64
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:58:01.6410868Z   INCLUDE: C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include;C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\ATLMFC\include;C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Auxiliary\VS\include;C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\ucrt;C:\Program Files (x86)\Windows Kits\10\\include\10.0.26100.0\\um;C:\Program Files (x86)\Windows Kits\10\\include\10.0.26100.0\\shared;C:\Program Files (x86)\Windows Kits\10\\include\10.0.26100.0\\winrt;C:\Program Files (x86)\Windows Kits\10\\include\10.0.26100.0\\cppwinrt;C:\Program Files (x86)\Windows Kits\NETFXSDK\4.8.1\include\um
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:58:01.6418529Z   LIB: C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\ATLMFC\lib\x64;C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\lib\x64;C:\Program Files (x86)\Windows Kits\NETFXSDK\4.8.1\lib\um\x64;C:\Program Files (x86)\Windows Kits\10\lib\10.0.26100.0\ucrt\x64;C:\Program Files (x86)\Windows Kits\10\\lib\10.0.26100.0\\um\x64
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:58:01.6422598Z   LIBPATH: C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\ATLMFC\lib\x64;C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\lib\x64;C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\lib\x86\store\references;C:\Program Files (x86)\Windows Kits\10\UnionMetadata\10.0.26100.0;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0;C:\Windows\Microsoft.NET\Framework64\v4.0.30319
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:58:01.6425176Z   XIAO_CLANG: D:\a\_temp\msys64\ucrt64\bin/clang.exe
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:58:01.6425686Z   XIAO_LLVM_AS: D:\a\_temp\msys64\ucrt64\bin/llvm-as.exe
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:58:01.6426171Z   XIAO_LLC: D:\a\_temp\msys64\ucrt64\bin/llc.exe
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:58:01.6426659Z   XIAO_STRIP: D:\a\_temp\msys64\ucrt64\bin/llvm-strip.exe
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:58:01.6427136Z   XIAO_TARGET_TRIPLE: x86_64-pc-windows-msvc
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:58:01.6427585Z   XIAO_B8_TARGET: x86_64-pc-windows-msvc
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:58:01.6427905Z   XIAO_B8_JOB_ID: 150622143948
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T11:58:01.6428153Z ##[endgroup]
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4256029Z {
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4256806Z   "schema": 1,
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4257336Z   "platform": "Windows-2025Server-10.0.26100-SP0",
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4258052Z   "ci": {
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4258564Z     "GITHUB_SHA": "0ec4e89d335cd8e6c419f36059f04111ce3e76e5",
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4259197Z     "GITHUB_RUN_ID": "48971136474",
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4259947Z     "GITHUB_JOB": "native-regression",
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4260463Z     "XIAO_B8_JOB_ID": "150622143948",
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4260941Z     "GITHUB_RUN_ATTEMPT": "1"
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4261396Z   },
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4261765Z   "native_entries": {
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4262206Z     "client": {
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4262596Z       "passed": true,
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4263131Z       "evidence": "http-client-tests-b8_1_http_client.json",
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4263751Z       "counts": [
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4264145Z         1,
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4264414Z         0,
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4265041Z         0
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4265365Z       ],
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4265641Z       "exact_passes": 1
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4265979Z     },
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4266246Z     "server": {
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4266556Z       "passed": true,
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4266973Z       "evidence": "http-server-tests-b8_2_http_server.json",
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4267412Z       "counts": [
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4268049Z         1,
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4268310Z         0,
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4268563Z         0
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4268837Z       ],
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4269116Z       "exact_passes": 1
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4269414Z     },
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4269694Z     "abi": {
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4270063Z       "passed": true,
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4270448Z       "evidence": "abi_http-tests-b8_3b_http_abi.json",
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4270855Z       "counts": [
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4271127Z         1,
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4271404Z         0,
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4271654Z         0
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4271902Z       ],
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4272189Z       "exact_passes": 1
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4272486Z     }
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4272732Z   },
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4273021Z   "numbered_matrix": {
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4273332Z     "N01": {
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4274427Z       "client": {
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4274734Z         "state": "passed",
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4275715Z         "tests": [
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4276248Z           "http::client::tests::framing"
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4276671Z         ],
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4277075Z         "entry": "http-client-tests-b8_1_http_client.json"
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4277458Z       },
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4277709Z       "server": {
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4278016Z         "state": "passed",
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4278308Z         "tests": [
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4278607Z           "http::server::tests::rejected_messages"
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4278989Z         ],
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4279291Z         "entry": "http-server-tests-b8_2_http_server.json"
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4279685Z       }
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4306870Z     },
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4307348Z     "N02": {
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4307736Z       "client": {
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4308154Z         "state": "passed",
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4308617Z         "tests": [
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4309068Z           "http::client::tests::framing"
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4309593Z         ],
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4310119Z         "entry": "http-client-tests-b8_1_http_client.json"
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4310540Z       },
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4310828Z       "server": {
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4311102Z         "state": "passed",
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4311389Z         "tests": [
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4311736Z           "http::server::tests::rejected_messages"
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4312105Z         ],
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4312419Z         "entry": "http-server-tests-b8_2_http_server.json"
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4312833Z       }
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4313072Z     },
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4313347Z     "N03": {
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4313600Z       "client": {
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4313877Z         "state": "passed",
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4314198Z         "tests": [
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4314491Z           "http::client::tests::framing"
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4314827Z         ],
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4315168Z         "entry": "http-client-tests-b8_1_http_client.json"
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4315973Z       },
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4316258Z       "server": {
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4316550Z         "state": "passed",
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4316835Z         "tests": [
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4317164Z           "http::server::tests::rejected_messages"
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4317504Z         ],
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4317812Z         "entry": "http-server-tests-b8_2_http_server.json"
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4318225Z       }
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4318472Z     },
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4318720Z     "N04": {
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4319005Z       "client": {
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4319281Z         "state": "passed",
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4319748Z         "tests": [
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4320596Z           "http::client::tests::framing"
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4321002Z         ],
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4321358Z         "entry": "http-client-tests-b8_1_http_client.json"
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4321749Z       },
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4321984Z       "server": {
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4322303Z         "state": "passed",
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4322600Z         "tests": [
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4322908Z           "http::server::tests::rejected_messages"
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4323506Z         ],
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4323824Z         "entry": "http-server-tests-b8_2_http_server.json"
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4324238Z       }
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4324484Z     },
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4324730Z     "N05": {
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4325013Z       "client": {
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4325290Z         "state": "passed",
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4325580Z         "tests": [
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4325890Z           "http::client::tests::framing"
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4326227Z         ],
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4326562Z         "entry": "http-client-tests-b8_1_http_client.json"
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4326947Z       },
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4327175Z       "server": {
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4327469Z         "state": "passed",
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4327757Z         "tests": [
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4328559Z           "http::server::tests::rejected_messages"
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4328934Z         ],
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4329233Z         "entry": "http-server-tests-b8_2_http_server.json"
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4329634Z       }
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4329869Z     },
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4330103Z     "N06": {
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4330380Z       "client": {
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4330644Z         "state": "passed",
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4330927Z         "tests": [
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4331239Z           "http::client::tests::framing"
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4331559Z         ],
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4331901Z         "entry": "http-client-tests-b8_1_http_client.json"
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4332310Z       },
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4332570Z       "server": {
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4332854Z         "state": "passed",
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4333382Z         "tests": [
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4333787Z           "http::server::tests::rejected_messages"
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4334169Z         ],
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4334616Z         "entry": "http-server-tests-b8_2_http_server.json"
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4335130Z       }
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4335455Z     },
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4336024Z     "N07": {
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4336350Z       "client": {
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4336620Z         "state": "passed",
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4336901Z         "tests": [
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4337211Z           "http::client::tests::framing"
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4337525Z         ],
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4337798Z         "entry": "http-client-tests-b8_1_http_client.json"
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4338108Z       },
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4338347Z       "server": {
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4338611Z         "state": "passed",
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4338915Z         "tests": [
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4339200Z           "http::server::tests::rejected_messages"
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4339558Z         ],
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4339838Z         "entry": "http-server-tests-b8_2_http_server.json"
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4340191Z       }
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4340432Z     },
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4340649Z     "N08": {
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4340867Z       "client": {
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4341107Z         "state": "passed",
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4341369Z         "tests": [
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4341680Z           "http::client::tests::preflight"
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4341986Z         ],
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4342414Z         "entry": "http-client-tests-b8_1_http_client.json"
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4342822Z       },
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4343071Z       "server": {
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4343347Z         "state": "passed",
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4343666Z         "tests": [
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4343976Z           "http::server::tests::valid_messages"
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4344311Z         ],
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4344614Z         "entry": "http-server-tests-b8_2_http_server.json"
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4344971Z       }
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4345207Z     },
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4345428Z     "N09": {
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4345661Z       "client": {
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4345949Z         "state": "passed",
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4346209Z         "tests": [
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4346508Z           "http::client::tests::tls_peer::verify",
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4346924Z           "http::client::tests::positive_and_reuse"
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4347476Z         ],
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4347810Z         "entry": "http-client-tests-b8_1_http_client.json"
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4348146Z       },
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4348385Z       "server": {
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4348689Z         "state": "not_applicable",
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4349013Z         "tests": []
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4349264Z       }
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4349499Z     },
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4349728Z     "N10": {
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4350002Z       "client": {
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4350262Z         "state": "passed",
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4350545Z         "tests": [
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4350859Z           "http::client::tests::resolver::verify",
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4351231Z           "http::client::tests::mismatched_peer"
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4351561Z         ],
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4351878Z         "entry": "http-client-tests-b8_1_http_client.json"
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4352357Z       },
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4352574Z       "server": {
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4352843Z         "state": "not_applicable",
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4353163Z         "tests": []
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4353446Z       }
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4353676Z     },
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4353910Z     "N11": {
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4354189Z       "client": {
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4354454Z         "state": "passed",
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4354739Z         "tests": [
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4355045Z           "http::client::tests::preflight"
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4355374Z         ],
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4355691Z         "entry": "http-client-tests-b8_1_http_client.json"
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4356433Z       },
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4356680Z       "server": {
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4356981Z         "state": "passed",
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4357261Z         "tests": [
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4357569Z           "http::server::tests::binding_and_capabilities"
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4357959Z         ],
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4358253Z         "entry": "http-server-tests-b8_2_http_server.json"
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4358641Z       }
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4358878Z     }
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4359106Z   },
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4359364Z   "pressure_matrix": {
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4359612Z     "slow_head_body": {
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4359822Z       "state": "passed",
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4360076Z       "tests": [
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4360370Z         "http::server::tests::deadlines_and_queue"
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4360715Z       ]
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4360973Z     },
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4361231Z     "connection_queue_rate_limits": {
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4361587Z       "state": "passed",
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4361858Z       "tests": [
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4362147Z         "http::server::tests::deadlines_and_queue",
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4362554Z         "http::client::tests::handles_and_limits",
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4362958Z         "http::client::tests::resources::reservation_limits"
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4363349Z       ]
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4363575Z     },
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4363843Z     "keep_alive_pool_reuse_and_idle_drain": {
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4364210Z       "state": "passed",
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4364485Z       "tests": [
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4364779Z         "http::client::tests::positive_and_reuse",
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4365192Z         "http::client::tests::resources::exchange_life",
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4365767Z         "http::client::tests::resources::idle_drain"
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4366348Z       ]
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4366731Z     },
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4367085Z     "dns_cancel_and_snapshot_change": {
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4367688Z       "state": "passed",
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4368228Z       "tests": [
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4368682Z         "http::client::tests::resolver::verify"
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4369329Z       ]
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4369619Z     },
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4369874Z     "cancel_close_drain_resource_zero": {
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4370240Z       "state": "passed",
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4370462Z       "tests": [
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4370720Z         "http::client::tests::time_and_cancel",
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4371086Z         "http::server::tests::cancellation_and_drain"
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4371620Z       ]
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4371843Z     },
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4372114Z     "failure_old_output_and_no_partial_publish": {
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4372455Z       "state": "passed",
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4372734Z       "tests": [
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4373000Z         "http::client::tests::framing",
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4373362Z         "abi_http::tests::b8_3b_http_abi"
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4373673Z       ]
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4373896Z     }
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4374136Z   },
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4374302Z   "cancellation": {
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4374517Z     "attempts": [
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4374791Z       {
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4375019Z         "directory": "cancel-1",
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4375319Z         "cleanup_ms": 0.311
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4375605Z       },
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4376762Z       {
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4377018Z         "directory": "cancel-2",
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4377333Z         "cleanup_ms": 0.543
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4377642Z       },
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4377873Z       {
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4378096Z         "directory": "cancel-3",
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4378422Z         "cleanup_ms": 0.324
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4378697Z       },
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4378902Z       {
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4379154Z         "directory": "cancel-4",
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4379460Z         "cleanup_ms": 0.277
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4379817Z       },
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4380047Z       {
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4380289Z         "directory": "cancel-5",
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4380618Z         "cleanup_ms": 0.265
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4380889Z       }
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4381121Z     ],
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4381387Z     "median_ms": 0.311,
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4381663Z     "max_ms": 0.543,
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4381931Z     "passed": true
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4382214Z   },
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4382454Z   "limitations": [
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4383845Z     "持续高并发拒绝服务负载未运行",
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4384290Z     "服务端 TLS 不在冻结 B8 生产范围内"
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4384565Z   ],
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4384844Z   "passed": true
+Native differential regression (Windows)	Run B8 native tutorials, ABI probes and pressure	2026-12-12T12:04:43.4385089Z }
+Native differential regression (Windows)	Upload B8 native evidence	﻿2026-12-12T12:04:43.4832110Z ##[group]Run actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+Native differential regression (Windows)	Upload B8 native evidence	2026-12-12T12:04:43.4832762Z with:
+Native differential regression (Windows)	Upload B8 native evidence	2026-12-12T12:04:43.4833051Z   name: b8-native-Windows-48971136474-1
+Native differential regression (Windows)	Upload B8 native evidence	2026-12-12T12:04:43.4833874Z   path: D:\a\_temp/b8-native-48971136474-1/**/*
+Native differential regression (Windows)	Upload B8 native evidence	!D:\a\_temp/b8-native-48971136474-1/**/*.lib
+Native differential regression (Windows)	Upload B8 native evidence	!D:\a\_temp/b8-native-48971136474-1/**/*.a
+Native differential regression (Windows)	Upload B8 native evidence
+Native differential regression (Windows)	Upload B8 native evidence	2026-12-12T12:04:43.4834580Z   if-no-files-found: error
+Native differential regression (Windows)	Upload B8 native evidence	2026-12-12T12:04:43.4834895Z   compression-level: 6
+Native differential regression (Windows)	Upload B8 native evidence	2026-12-12T12:04:43.4835203Z   overwrite: false
+Native differential regression (Windows)	Upload B8 native evidence	2026-12-12T12:04:43.4835480Z   include-hidden-files: false
+Native differential regression (Windows)	Upload B8 native evidence	2026-12-12T12:04:43.4835797Z   archive: true
+Native differential regression (Windows)	Upload B8 native evidence	2026-12-12T12:04:43.4836069Z env:
+Native differential regression (Windows)	Upload B8 native evidence	2026-12-12T12:04:43.4836303Z   XIAO_CI_FULL: 0
+Native differential regression (Windows)	Upload B8 native evidence	2026-12-12T12:04:43.4836585Z   XIAO_B1_F10: 0
+Native differential regression (Windows)	Upload B8 native evidence	2026-12-12T12:04:43.4836842Z   XIAO_B2_A_PERF: 0
+Native differential regression (Windows)	Upload B8 native evidence	2026-12-12T12:04:43.4837126Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+Native differential regression (Windows)	Upload B8 native evidence	2026-12-12T12:04:43.4837489Z   CARGO_INCREMENTAL: 0
+Native differential regression (Windows)	Upload B8 native evidence	2026-12-12T12:04:43.4837787Z   CARGO_TERM_COLOR: always
+Native differential regression (Windows)	Upload B8 native evidence	2026-12-12T12:04:43.4838072Z   CACHE_ON_FAILURE: true
+Native differential regression (Windows)	Upload B8 native evidence	2026-12-12T12:04:43.4838432Z   MSYSTEM: UCRT64
+Native differential regression (Windows)	Upload B8 native evidence	2026-12-12T12:04:43.4839362Z   XIAO_MSVC_LINKER_BIN: C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\bin\Hostx64\x64
+Native differential regression (Windows)	Upload B8 native evidence	2026-12-12T12:04:43.4842209Z   INCLUDE: C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\include;C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\ATLMFC\include;C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Auxiliary\VS\include;C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\ucrt;C:\Program Files (x86)\Windows Kits\10\\include\10.0.26100.0\\um;C:\Program Files (x86)\Windows Kits\10\\include\10.0.26100.0\\shared;C:\Program Files (x86)\Windows Kits\10\\include\10.0.26100.0\\winrt;C:\Program Files (x86)\Windows Kits\10\\include\10.0.26100.0\\cppwinrt;C:\Program Files (x86)\Windows Kits\NETFXSDK\4.8.1\include\um
+Native differential regression (Windows)	Upload B8 native evidence	2026-12-12T12:04:43.4846024Z   LIB: C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\ATLMFC\lib\x64;C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\lib\x64;C:\Program Files (x86)\Windows Kits\NETFXSDK\4.8.1\lib\um\x64;C:\Program Files (x86)\Windows Kits\10\lib\10.0.26100.0\ucrt\x64;C:\Program Files (x86)\Windows Kits\10\\lib\10.0.26100.0\\um\x64
+Native differential regression (Windows)	Upload B8 native evidence	2026-12-12T12:04:43.4848882Z   LIBPATH: C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\ATLMFC\lib\x64;C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\lib\x64;C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Tools\MSVC\14.52.37025\lib\x86\store\references;C:\Program Files (x86)\Windows Kits\10\UnionMetadata\10.0.26100.0;C:\Program Files (x86)\Windows Kits\10\References\10.0.26100.0;C:\Windows\Microsoft.NET\Framework64\v4.0.30319
+Native differential regression (Windows)	Upload B8 native evidence	2026-12-12T12:04:43.4850676Z   XIAO_CLANG: D:\a\_temp\msys64\ucrt64\bin/clang.exe
+Native differential regression (Windows)	Upload B8 native evidence	2026-12-12T12:04:43.4851072Z   XIAO_LLVM_AS: D:\a\_temp\msys64\ucrt64\bin/llvm-as.exe
+Native differential regression (Windows)	Upload B8 native evidence	2026-12-12T12:04:43.4851464Z   XIAO_LLC: D:\a\_temp\msys64\ucrt64\bin/llc.exe
+Native differential regression (Windows)	Upload B8 native evidence	2026-12-12T12:04:43.4851898Z   XIAO_STRIP: D:\a\_temp\msys64\ucrt64\bin/llvm-strip.exe
+Native differential regression (Windows)	Upload B8 native evidence	2026-12-12T12:04:43.4852292Z   XIAO_TARGET_TRIPLE: x86_64-pc-windows-msvc
+Native differential regression (Windows)	Upload B8 native evidence	2026-12-12T12:04:43.4852648Z ##[endgroup]
+Native differential regression (Windows)	Upload B8 native evidence	2026-12-12T12:04:43.7872368Z With the provided path, there will be 227 files uploaded
+Native differential regression (Windows)	Upload B8 native evidence	2026-12-12T12:04:43.7880793Z Artifact name is valid!
+Native differential regression (Windows)	Upload B8 native evidence	2026-12-12T12:04:43.7882145Z Root directory input is valid!
+Native differential regression (Windows)	Upload B8 native evidence	2026-12-12T12:04:44.1651950Z Uploading artifact: b8-native-Windows-48971136474-1.zip
+Native differential regression (Windows)	Upload B8 native evidence	2026-12-12T12:04:44.1692577Z Beginning upload of artifact content to blob storage
+Native differential regression (Windows)	Upload B8 native evidence	2026-12-12T12:04:46.3770006Z Uploaded bytes 8388608
+Native differential regression (Windows)	Upload B8 native evidence	2026-12-12T12:04:46.9983633Z Uploaded bytes 16777216
+Native differential regression (Windows)	Upload B8 native evidence	2026-12-12T12:04:47.6217282Z Uploaded bytes 25165824
+Native differential regression (Windows)	Upload B8 native evidence	2026-12-12T12:04:47.8603178Z Uploaded bytes 33554432
+Native differential regression (Windows)	Upload B8 native evidence	2026-12-12T12:04:48.6247245Z Uploaded bytes 41943040
+Native differential regression (Windows)	Upload B8 native evidence	2026-12-12T12:04:48.7374653Z Uploaded bytes 42269717
+Native differential regression (Windows)	Upload B8 native evidence	2026-12-12T12:04:48.8861927Z Finished uploading artifact content to blob storage!
+Native differential regression (Windows)	Upload B8 native evidence	2026-12-12T12:04:48.8866824Z SHA256 digest of uploaded artifact is 8d78e9c73723411ecf0ece33d556df39f6bd7d0e0f9b3f86ff85f6ee56e2f928
+Native differential regression (Windows)	Upload B8 native evidence	2026-12-12T12:04:48.8869551Z Finalizing artifact upload
+Native differential regression (Windows)	Upload B8 native evidence	2026-12-12T12:04:49.4311356Z Artifact b8-native-Windows-48971136474-1 successfully finalized. Artifact ID 16615736662
+Native differential regression (Windows)	Upload B8 native evidence	2026-12-12T12:04:49.4312706Z Artifact b8-native-Windows-48971136474-1 has been successfully uploaded! Final size is 42269717 bytes. Artifact ID is 16615736662
+Native differential regression (Windows)	Upload B8 native evidence	2026-12-12T12:04:49.4322249Z Artifact download URL: https://github.com/Programming-Language-Xiao/Xiao/actions/runs/48971136474/artifacts/16615736662
+Native differential regression (Windows)	Post Cache Rust dependencies	﻿2026-12-12T12:04:49.4757954Z Post job cleanup.
+Native differential regression (Windows)	Post Cache Rust dependencies	2026-12-12T12:04:49.6303754Z Cache up-to-date.
+Native differential regression (Windows)	Post Checkout	﻿2026-12-12T12:04:49.6640093Z Post job cleanup.
+Native differential regression (Windows)	Post Checkout	2026-12-12T12:04:49.8752432Z [command]"C:\Program Files\Git\bin\git.exe" version
+Native differential regression (Windows)	Post Checkout	2026-12-12T12:04:49.9104856Z git version 2.56.1.windows.2
+Native differential regression (Windows)	Post Checkout	2026-12-12T12:04:49.9174795Z Temporarily overriding HOME='D:\a\_temp\9457f8cb-b2c9-417d-a623-533364fdfb35' before making global git config changes
+Native differential regression (Windows)	Post Checkout	2026-12-12T12:04:49.9176138Z Adding repository directory to the temporary git global config as a safe directory
+Native differential regression (Windows)	Post Checkout	2026-12-12T12:04:49.9186956Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\Xiao\Xiao
+Native differential regression (Windows)	Post Checkout	2026-12-12T12:04:49.9565286Z Removing SSH command configuration
+Native differential regression (Windows)	Post Checkout	2026-12-12T12:04:49.9576926Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+Native differential regression (Windows)	Post Checkout	2026-12-12T12:04:49.9964436Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+Native differential regression (Windows)	Post Checkout	2026-12-12T12:04:50.5780423Z Removing HTTP extra header
+Native differential regression (Windows)	Post Checkout	2026-12-12T12:04:50.5792988Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Native differential regression (Windows)	Post Checkout	2026-12-12T12:04:50.6177503Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+Native differential regression (Windows)	Post Checkout	2026-12-12T12:04:51.2034132Z Removing includeIf entries pointing to credentials config files
+Native differential regression (Windows)	Post Checkout	2026-12-12T12:04:51.2046199Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+Native differential regression (Windows)	Post Checkout	2026-12-12T12:04:51.2386729Z includeif.gitdir:D:/a/Xiao/Xiao/.git.path
+Native differential regression (Windows)	Post Checkout	2026-12-12T12:04:51.2388048Z includeif.gitdir:D:/a/Xiao/Xiao/.git/worktrees/*.path
+Native differential regression (Windows)	Post Checkout	2026-12-12T12:04:51.2389148Z includeif.gitdir:/github/workspace/.git.path
+Native differential regression (Windows)	Post Checkout	2026-12-12T12:04:51.2390260Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Native differential regression (Windows)	Post Checkout	2026-12-12T12:04:51.2437651Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:D:/a/Xiao/Xiao/.git.path
+Native differential regression (Windows)	Post Checkout	2026-12-12T12:04:51.2773397Z D:\a\_temp\git-credentials-1647ba31-0cd5-475a-8fa6-3c560b1ade17.config
+Native differential regression (Windows)	Post Checkout	2026-12-12T12:04:51.2823035Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:D:/a/Xiao/Xiao/.git.path D\:\\a\\_temp\\git\-credentials\-1647ba31\-0cd5\-475a\-8fa6\-3c560b1ade17\.config
+Native differential regression (Windows)	Post Checkout	2026-12-12T12:04:51.3271284Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:D:/a/Xiao/Xiao/.git/worktrees/*.path
+Native differential regression (Windows)	Post Checkout	2026-12-12T12:04:51.3625302Z D:\a\_temp\git-credentials-1647ba31-0cd5-475a-8fa6-3c560b1ade17.config
+Native differential regression (Windows)	Post Checkout	2026-12-12T12:04:51.3671268Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:D:/a/Xiao/Xiao/.git/worktrees/*.path D\:\\a\\_temp\\git\-credentials\-1647ba31\-0cd5\-475a\-8fa6\-3c560b1ade17\.config
+Native differential regression (Windows)	Post Checkout	2026-12-12T12:04:51.4065374Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:/github/workspace/.git.path
+Native differential regression (Windows)	Post Checkout	2026-12-12T12:04:51.4401546Z /github/runner_temp/git-credentials-1647ba31-0cd5-475a-8fa6-3c560b1ade17.config
+Native differential regression (Windows)	Post Checkout	2026-12-12T12:04:51.4444860Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-1647ba31\-0cd5\-475a\-8fa6\-3c560b1ade17\.config
+Native differential regression (Windows)	Post Checkout	2026-12-12T12:04:51.4865224Z [command]"C:\Program Files\Git\bin\git.exe" config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Native differential regression (Windows)	Post Checkout	2026-12-12T12:04:51.5192381Z /github/runner_temp/git-credentials-1647ba31-0cd5-475a-8fa6-3c560b1ade17.config
+Native differential regression (Windows)	Post Checkout	2026-12-12T12:04:51.5233829Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-1647ba31\-0cd5\-475a\-8fa6\-3c560b1ade17\.config
+Native differential regression (Windows)	Post Checkout	2026-12-12T12:04:51.5607401Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+Native differential regression (Windows)	Post Checkout	2026-12-12T12:04:52.1081760Z Removing credentials config 'D:\a\_temp\git-credentials-1647ba31-0cd5-475a-8fa6-3c560b1ade17.config'
+Native differential regression (Windows)	Complete job	﻿2026-12-12T12:04:52.1295828Z Cleaning up orphan processes
+Native differential regression (Windows)	Complete job	2026-12-12T12:04:52.1898359Z Terminate orphan process: pid (4896) (vctip)

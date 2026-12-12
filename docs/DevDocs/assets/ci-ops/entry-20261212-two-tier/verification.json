@@ -78,7 +78,7 @@
     "version": "1.7.12",
     "exit_code": 0
   },
-  "runtime_validation": "first fast run 48970293751 attempt 1 head 398170a0: Linux B8 failed on offline base64 v0.23.1 download; fix pending central push; no commit/push",
+  "runtime_validation": "fast run 48971136474 final success after macOS single-job retry; workspace gates 48971136419 success",
   "remote_failure": {
     "run_id": 48970293751,
     "attempt": 1,
@@ -89,7 +89,7 @@
     "stderr": "logs/fast-first-linux-carrier.stderr.log",
     "cause": "workspace dependency cache incomplete before offline exact driver test"
   },
-  "target_25_minutes_verified": false,
+  "target_25_minutes_verified": true,
   "fix_checks": {
     "actionlint": {
       "exit_code": 0,
@@ -109,6 +109,152 @@
     "runtime_fixture": "archives explicitly built in B8 step, fixture target isolated",
     "benchmarks": "not consumed by native fast; separate workspace job retains online cargo test/run",
     "offline": "unchanged in b8-native.py",
-    "remote_fix_validation": "pending central push"
+    "remote_fix_validation": "locked fetch followed by offline B8 passed on all three platforms (macOS after buffer-assertion retry)"
+  },
+  "target_25_minutes_scope": "observed once including retry, not a no-flake/stability guarantee; full tier and repeated cold/warm comparison remain pending",
+  "remote_measurement": {
+    "head": "0ec4e89d335cd8e6c419f36059f04111ce3e76e5",
+    "event": "push",
+    "full": 0,
+    "run_id": 48971136474,
+    "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/48971136474",
+    "attempt": 2,
+    "conclusion": "success",
+    "created_at": "2026-12-12T11:54:38Z",
+    "updated_at": "2026-12-12T12:17:50Z",
+    "initial_jobs": [
+      {
+        "id": 150622143627,
+        "name": "Rust workspace default tests (Linux)",
+        "conclusion": "success",
+        "started_at": "2026-12-12T11:55:12Z",
+        "completed_at": "2026-12-12T12:08:51Z",
+        "html_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/48971136474/job/150622143627"
+      },
+      {
+        "id": 150622143882,
+        "name": "Native differential regression (Linux)",
+        "conclusion": "success",
+        "started_at": "2026-12-12T11:55:11Z",
+        "completed_at": "2026-12-12T12:00:00Z",
+        "html_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/48971136474/job/150622143882"
+      },
+      {
+        "id": 150622143944,
+        "name": "Deterministic artifact size regression (Windows baseline)",
+        "conclusion": "success",
+        "started_at": "2026-12-12T11:55:11Z",
+        "completed_at": "2026-12-12T11:57:01Z",
+        "html_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/48971136474/job/150622143944"
+      },
+      {
+        "id": 150622143948,
+        "name": "Native differential regression (Windows)",
+        "conclusion": "success",
+        "started_at": "2026-12-12T11:55:11Z",
+        "completed_at": "2026-12-12T12:04:55Z",
+        "html_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/48971136474/job/150622143948"
+      },
+      {
+        "id": 150622143960,
+        "name": "Native differential regression (macOS)",
+        "conclusion": "failure",
+        "started_at": "2026-12-12T11:55:12Z",
+        "completed_at": "2026-12-12T11:59:43Z",
+        "html_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/48971136474/job/150622143960"
+      },
+      {
+        "id": 150622144024,
+        "name": "Deterministic parser and artifact security regression",
+        "conclusion": "success",
+        "started_at": "2026-12-12T11:55:11Z",
+        "completed_at": "2026-12-12T11:56:41Z",
+        "html_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/48971136474/job/150622144024"
+      }
+    ],
+    "actual_retry_jobs": [
+      {
+        "id": 150626661406,
+        "name": "Native differential regression (macOS)",
+        "conclusion": "success",
+        "started_at": "2026-12-12T12:10:58Z",
+        "completed_at": "2026-12-12T12:17:50Z",
+        "html_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/48971136474/job/150626661406"
+      }
+    ],
+    "no_flake_critical_path_approx_seconds": 854,
+    "no_flake_note": "11:54:38 to 12:08:51 = 853 seconds (about 14m14s); macOS initial failed, not an all-green first attempt",
+    "including_retry_wall_seconds": 1392,
+    "workspace_gates": {
+      "run_id": 48971136419,
+      "job_id": 150621998781,
+      "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/48971136419",
+      "conclusion": "success",
+      "wall_seconds": 1131,
+      "baseline_approx_seconds": 834,
+      "increase_approx_seconds": 297,
+      "rust_cache_restore": "No cache found",
+      "cache_save_bytes": 543076705,
+      "cache_post_seconds": 9,
+      "gate_step_seconds": 1065,
+      "caution": "cold build/setup and save overhead observed; 9s post-cache cannot alone explain ~4m57s increase"
+    },
+    "cache": [
+      {
+        "platform": "Linux",
+        "job_id": 150622143882,
+        "exact_hit": true,
+        "restore_key": "v0-rust-ci-ops-v1-native-regression-native-regression-Linux-x64-39ad148e-7608b64b",
+        "size": "~311 MB (326466380 B)",
+        "correct_target_path_in_log": true,
+        "post_cache": "Cache up-to-date; no new upload",
+        "log": "logs/fast-measured-linux-gh.log",
+        "effective_target_reuse": "fresh counts unavailable: artifact download timed out twice; exact restore and correct target path confirmed, effective compilation reuse not independently established"
+      },
+      {
+        "platform": "Windows",
+        "job_id": 150622143948,
+        "exact_hit": true,
+        "restore_key": "v0-rust-ci-ops-v1-native-regression-native-regression-Windows_NT-x64-ac127d31-0121c656",
+        "size": "~297 MB (311242593 B)",
+        "correct_target_path_in_log": true,
+        "post_cache": "Cache up-to-date; no new upload",
+        "log": "logs/fast-measured-windows-gh.log",
+        "effective_target_reuse": "fresh counts unavailable: artifact download timed out twice; exact restore and correct target path confirmed, effective compilation reuse not independently established"
+      },
+      {
+        "platform": "macOS",
+        "job_id": 150622143960,
+        "exact_hit": true,
+        "restore_key": "v0-rust-ci-ops-v1-native-regression-native-regression-Darwin-arm64-876f0bc0-7608b64b",
+        "size": "~288 MB (301541060 B)",
+        "correct_target_path_in_log": true,
+        "post_cache": "Cache up-to-date; no new upload",
+        "log": "logs/fast-measured-macos-failed-gh.log",
+        "effective_target_reuse": "confirmed: product and fixture each 88 fresh / 99 artifacts, 11 rebuilt"
+      },
+      {
+        "platform": "macOS retry",
+        "job_id": 150626661406,
+        "exact_hit": true,
+        "restore_key": "v0-rust-ci-ops-v1-native-regression-native-regression-Darwin-arm64-876f0bc0-7608b64b",
+        "size": "~288 MB (301541060 B)",
+        "correct_target_path_in_log": true,
+        "post_cache": "Cache up-to-date; no new upload",
+        "log": "logs/fast-measured-macos-retry-gh.log",
+        "effective_target_reuse": "fresh counts unavailable: artifact download timed out twice; exact restore and correct target path confirmed, effective compilation reuse not independently established"
+      }
+    ],
+    "unresolved": [
+      "macOS record_buffers bytes <= 512*1024 assertion flake; numeric bytes absent from stdout; root cause unknown",
+      "repeat cold/warm fast timing and full dispatch/nightly validation",
+      "cache transfer/storage cost and hosted-runner variation",
+      "historical B5D performance variation remains outside this change"
+    ],
+    "cache_reuse_evidence": "logs/measured-cache-reuse.json"
+  },
+  "measured_diff_check": {
+    "exit_code": 0,
+    "log": "logs/measured-diff-check.log"
   }
 }

@@ -1,6 +1,6 @@
 # CI-OPS 两层 CI 回执（2026-12-12）
 
-已实施，未 commit / push。仅修改两个 workflow 与本目录回执。未运行产品测试、未改产品、测试、锁、契约或 registry。静态验证通过；首次远端快速层暴露依赖预取缺陷，已修复，待中枢再次推送验证，不能宣称已达到 25 分钟。
+已完成分层与依赖预取修复，并核实远端 fast run 48971136474 最终 success（含一次 macOS 单 job 重试）、workspace gates 48971136419 success。本次记录实测结果，未 commit/push，未修改产品或测试。快速层本次墙钟达标；稳定性与 full 层仍待复核。下文早期“未远端实测/待推送”为历史记录，以末节实测结果为准。
 
 ## 触发与矩阵
 
@@ -62,3 +62,44 @@ B8 performance 在 YAML 顺序上紧随 native，单独设置 AR/NM 和目标/jo
 重新执行 actionlint 1.7.12（本机 shellcheck/pyflakes 未安装，保持关闭）、全部 workflow 的 PyYAML 解析、步骤/命令保全、fetch 顺序和失败传播断言、offline 保留断言，均通过。原始输出与退出码为 logs/fast-fetch-actionlint.*、logs/fast-fetch-conservation.*、logs/fast-fetch-diff-check.*；机器结果见 verification.json。新增断言在本目录 verify.py，仅检查 workflow，不修改产品测试。
 
 前文“尚无远端运行/仍未远端实测”描述的是首次推送前历史；现在已确认首次 fast 的 Linux 失败，修复后的三平台运行、缓存有效命中及 25 分钟目标仍待中枢再次推送实测。本轮未 commit/push；产品、测试、锁、registry 未作修改，工作区已有 B8-4C CLOSE 与日志扩展名调整保留。
+
+
+## 修复后远端实测（0ec4e89d）
+
+[维护回归 48971136474](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/48971136474)，push，head `0ec4e89d335cd8e6c419f36059f04111ce3e76e5`；缓存记录的实际环境为 `XIAO_CI_FULL=0`。API 已核实最终 attempt 2 / success，updated `2026-12-12T12:17:50Z`。原始 run 与两次 jobs 响应见 logs/fast-48971136474-*.json。
+
+| 首次作业 | 实际执行 job | 完成时间（UTC） | 结果 |
+| --- | --- | --- | --- |
+| workspace default tests | [150622143627](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/48971136474/job/150622143627) | 12:08:51 | success |
+| Windows native | [150622143948](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/48971136474/job/150622143948) | 12:04:55 | success |
+| Linux native | [150622143882](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/48971136474/job/150622143882) | 12:00:00 | success |
+| macOS native | [150622143960](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/48971136474/job/150622143960) | 11:59:43 | failure |
+| deterministic size | [150622143944](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/48971136474/job/150622143944) | 11:57:01 | success |
+| deterministic security | [150622144024](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/48971136474/job/150622144024) | 11:56:41 | success |
+
+run 创建于 11:54:38；API 中首次 jobs 创建于 11:55:09、开始于 11:55:11–12，墙钟统一从 run 创建计时。**无 flake 关键路径约 14m14s；含一次单 job 重试实际 23m12s。** 前者按首次最晚成功作业 workspace default 的 12:08:51 估算（精确差 14m13s），是排除 macOS 波动后的关键路径预算，不是首次全绿实测。后者为 11:54:38–12:17:50，包含排队、失败、等待及人工重跑。
+
+仅 macOS 实际重执行：[attempt 2 job 150626661406](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/48971136474/job/150626661406)，12:10:58–12:17:50，success。attempt 2 jobs 响应包含沿用首次 started/completed 时间的其他作业条目，不把它们记作重新运行。
+
+macOS 首次 B8 在 `http::server::tests::b8_2_http_server` 的 `record_buffers` 断言 `bytes <= 512 * 1024` 失败；stderr 保存了后续清理 panic/SIGABRT，stdout 只有 `running 1 test`，没有实际 bytes 数值。已下载 `b8-native-macOS-48971136474-1`，原始文件为 logs/fast-measured-macos-http-server-tests-b8_2_http_server.{stdout,stderr}.log，清单见 logs/fast-measured-artifacts.json。重跑成功只能确认波动，不能证明根因修复；缓冲断言 flake 列为未解决项，未改测试、阈值或产品。
+
+### 缓存实测
+
+三平台首次和 macOS 重跑的 `Record Rust cache restore` 与 `Post Cache Rust dependencies` 均成功取到。首次直接 API 读取因终端转义字符保护退出非零，随后 `gh run view --log` 成功获取完整原始日志，见 logs/fast-measured-*-gh.log；缓存段另提取为 logs/fast-measured-*-cache.log。
+
+| 作业 | exact-hit | 恢复包 | post-cache |
+| --- | --- | --- | --- |
+| Linux 首次 | true | 326466380 B（约 311 MB） | Cache up-to-date |
+| Windows 首次 | true | 311242593 B（约 297 MB） | Cache up-to-date |
+| macOS 首次 | true | 301541060 B（约 288 MB） | Cache up-to-date |
+| macOS 重跑 | true | 301541060 B（约 288 MB） | Cache up-to-date |
+
+本次 native exact 命中 3/3（重跑另 1/1），缓存配置和实际恢复日志均指向正确 core/rust/target，而非旧错误嵌套目录。post-cache 表示精确键已存在，本次 native 无新包上传，不将其解释为一次新保存。实际 Cargo 编译复用统计及未取到部分见 [measured-cache-reuse.json](logs/measured-cache-reuse.json)；不只用 exact-hit 推断全部构建复用，不声称整个 native 无重编译。 macOS 首次 artifact 的 product 与 fixture 各 99 个 compiler-artifact，其中各 88 fresh、11 重编译，证实存在有效 target 复用；Windows/Linux 与 macOS 重跑的 artifact 下载两次超时，其实际 fresh 数及有效编译复用比例未取到，只能确认 exact 缓存和正确 target 路径恢复，不能报告有效 target 命中 3/3。
+
+### Workspace gates 与结论
+
+[workspace gates 48971136419](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/48971136419)，同 head，success；[job 150621998781](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/48971136419/job/150621998781)。run 从 11:54:37 到 12:13:28，**18m51s**，比约 13.9m 基线增加约 4m57s。Rust cache 明确 `No cache found`，本次为该键首次冷启动；Run workspace gates 用时 17m45s，post-cache 约 9s，上传 543076705 B（约 518 MiB）。冷构建、准备及首次清理/压缩/上传均有成本，但日志不支持把全部差值归因于保存；暖缓存是否改善须后续同条件测量。原始日志见 logs/workspace-measured.log，API 响应见 logs/workspace-48971136419-*.json。
+
+分层的快速墙钟目标在本次样本达成：maintenance 包含一次重试 23m12s、并行 workspace gates 18m51s，均低于 25 分钟；若从更早一秒的 workspace run 创建计整个 push 到最后成功，为 23m13s。尚未达成“无 flake 稳定全绿”的结论，不能以单次结果保证冷启动、后续暖缓存或所有 runner 均达标。仍待：macOS 缓冲断言波动定位、重复冷/暖样本、三平台 full dispatch/夜间性能验证、缓存体积成本，以及历史 B5D 波动跟踪。依赖预取缺陷在本次三平台最终 B8 成功中得到复核，offline 保持。
+
+本次仅更新回执与日志，未 commit/push，未改 workflow、产品、测试、阈值、锁或 registry。git diff --check 原始输出及退出码见 logs/measured-diff-check.*。
