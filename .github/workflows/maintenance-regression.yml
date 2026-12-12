@@ -73,7 +73,7 @@ jobs:
   workspace-default-tests:
     name: Rust workspace default tests (Linux)
     runs-on: ubuntu-24.04
-    timeout-minutes: ${{ github.event_name == 'workflow_dispatch' && inputs.b1_f10 && 60 || github.event_name == 'workflow_dispatch' && inputs.b2_a_perf && 40 || 20 }}
+    timeout-minutes: ${{ github.event_name == 'workflow_dispatch' && inputs.b1_f10 && 60 || 40 }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7

@@ -87,5 +87,18 @@ result = {'yaml': 'pass (all workflows)', 'historical_native_steps_preserved': c
           'runtime_validation': 'first fast run 48970293751 attempt 1 head 398170a0: Linux B8 failed on offline base64 v0.23.1 download; fix pending central push; no commit/push',
           'remote_failure': {'run_id': 48970293751, 'attempt': 1, 'head': '398170a0c72abea3c9c996a07bb60c7073a68c5f', 'job_id': 150619326201, 'artifact': 'b8-native-Linux-48970293751-1', 'artifact_inventory': 'logs/fast-first-artifacts.json', 'stderr': 'logs/fast-first-linux-carrier.stderr.log', 'cause': 'workspace dependency cache incomplete before offline exact driver test'},
           'target_25_minutes_verified': False}
+assert old['jobs']['workspace-default-tests']['steps'] == new['jobs']['workspace-default-tests']['steps']
+assert new['jobs']['workspace-default-tests']['timeout-minutes'] == "${{ github.event_name == 'workflow_dispatch' && inputs.b1_f10 && 60 || 40 }}"
+assert new['jobs']['native-regression']['timeout-minutes'] == 150
+for job in ('deterministic-size', 'security-maintenance'):
+    assert new['jobs'][job]['timeout-minutes'] == 20
+assert workspace_gates['jobs']['linux-workspace-gates']['timeout-minutes'] == 20
+result['timeout_followup'] = {
+    'run': 48974239895, 'default_tests_conclusion': 'cancelled after 20m16s',
+    'default_tests_timeout_minutes': 40, 'b1_f10_timeout_minutes': 60,
+    'default_tests_steps_unchanged': True,
+    'other_timeouts': 'native 150; workspace gates/size/security 20 (unchanged)',
+    'post_fix_remote_validation': 'pending; no commit/push performed',
+}
 (ROOT / 'verification.json').write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 print(json.dumps(result, ensure_ascii=False, indent=2))

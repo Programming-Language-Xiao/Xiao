@@ -1,5 +1,20 @@
 # CI-OPS 两层 CI 回执（2026-12-12）
 
+## 全量 dispatch 超时回归修复
+
+中枢已运行 [全量 dispatch 48974239895](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/48974239895)。默认测试 job 150631847271 在 UTC 12:28:36–12:48:52 运行 20分16秒后 cancelled；check-run 注释明确为 `The job has exceeded the maximum execution time of 20m0s`，并非测试断言失败。B3-7A VM 证据未生成的上传警告也保留在注释中，不能视作通过。jobs/annotations 原始响应已归档 logs/full-48974239895-*。取证时三个 native job 尚在运行，本回执不推断其最终结果。
+
+默认测试 timeout 从 20 调到 40 分钟（所有普通快速/全量事件一致），B1 F10 手动测量的 60 分钟保留，B2 测量仍为 40。40 分钟约为本次取消时长的两倍、原 13.9 分钟基线的 2.9 倍，容纳 runner 波动及构建/缓存传输余量。取消时作业未完成，不能据此确定最终需要多少时间；并行负载是待验证解释。测试、命令、阈值、失败处理均未改变。超时上限不是运行预算，快速墙钟 ≤25 分钟目标未变。
+
+| 其他 job | 本次/同期实测 | timeout 决定 |
+| --- | --- | --- |
+| security-maintenance | 12:28:37–12:30:25，1分48秒，success | 保留 20 分钟 |
+| deterministic-size | 12:28:36–12:30:33，1分57秒，success | 保留 20 分钟 |
+| workspace gates（run 48974207142） | 12:28:14–12:41:43，13分29秒，success | 保留 20 分钟，约 48% 余量 |
+| native（三平台） | 取证时仍运行 | 原 150 分钟保留 |
+
+本轮 actionlint、全部 YAML 解析、步骤保全、默认测试完整步骤不变断言、timeout 断言、git diff --check 全部通过。verification.json 已更新。**本次 40 分钟修复未 commit/push、未远端复测**；以上为中枢先前运行的证据。前文“未远端实测”描述实施当时状态，当前应以本节新增证据为准；修复后耗时、有效缓存命中率与 25 分钟达标仍待验证。
+
 已完成分层与依赖预取修复，并核实远端 fast run 48971136474 最终 success（含一次 macOS 单 job 重试）、workspace gates 48971136419 success。本次记录实测结果，未 commit/push，未修改产品或测试。快速层本次墙钟达标；稳定性与 full 层仍待复核。下文早期“未远端实测/待推送”为历史记录，以末节实测结果为准。
 
 ## 触发与矩阵
