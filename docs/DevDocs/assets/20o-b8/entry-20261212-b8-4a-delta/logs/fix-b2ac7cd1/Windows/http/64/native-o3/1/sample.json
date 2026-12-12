@@ -1,0 +1,59 @@
+{
+  "argv": [
+    "D:\\a\\_temp\\b8-native-48980601612-1\\performance\\http\\64\\o3.exe",
+    "http://127.0.0.1:51537/sample"
+  ],
+  "argv_prefix": [
+    "D:\\a\\_temp\\b8-native-48980601612-1\\performance\\http\\64\\o3.exe"
+  ],
+  "baseline": {
+    "event": "baseline",
+    "memory": {
+      "current_bytes": 5103616,
+      "current_raw": 5103616,
+      "method": "working-set/peak-working-set",
+      "peak_bytes": 5103616,
+      "peak_raw": 5103616,
+      "unit": "bytes"
+    },
+    "pid": 7044
+  },
+  "body_bytes": 65536,
+  "client_close_ns": 5200,
+  "client_open_ns": 67400,
+  "entropy_ns": 0,
+  "exit": 0,
+  "external_dns_ns": 0,
+  "external_transport_ns": 0,
+  "host_work_upper_bound_ns": 1741200,
+  "incremental_rss_bytes": 6598656,
+  "kind": "sample",
+  "loopback_transport_wait_upper_bound_ns": 1741200,
+  "measured": {
+    "event": "sample",
+    "memory": {
+      "current_bytes": 6512640,
+      "current_raw": 6512640,
+      "method": "working-set/peak-working-set",
+      "peak_bytes": 11702272,
+      "peak_raw": 11702272,
+      "unit": "bytes"
+    },
+    "repeats": 1,
+    "seconds": 0.0035874
+  },
+  "network_scope": {
+    "address": "127.0.0.1",
+    "proof": "../../../../network-proof.json",
+    "resolver_branch": "numeric_literal",
+    "target": "http://127.0.0.1:51537/sample"
+  },
+  "passed": true,
+  "request_ns": 1741200,
+  "response_body_ns": 941300,
+  "response_close_ns": 3300,
+  "schema": 2,
+  "scheme": "http",
+  "transport_wait_measurement_kind": "inclusive_loopback_request_upper_bound",
+  "transport_wait_ns": 1741200
+}

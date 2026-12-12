@@ -1,0 +1,60 @@
+{
+  "argv": [
+    "/home/runner/work/_temp/b8-native-48980601612-1/performance/https/4/o0",
+    "https://server.xiao.test:38893/sample"
+  ],
+  "argv_prefix": [
+    "/home/runner/work/_temp/b8-native-48980601612-1/performance/https/4/o0"
+  ],
+  "baseline": {
+    "event": "baseline",
+    "memory": {
+      "current_bytes": 2732032,
+      "current_raw": 2668,
+      "method": "proc-vmrss-vmhwm",
+      "peak_bytes": 2732032,
+      "peak_raw": 2668,
+      "unit": "KiB"
+    },
+    "pid": 38674
+  },
+  "body_bytes": 4096,
+  "client_close_ns": 6281,
+  "client_open_ns": 28489,
+  "entropy_ns": 16932,
+  "exit": 0,
+  "external_dns_ns": 0,
+  "external_transport_ns": 0,
+  "handshake_request_upper_bound_ns": 41214699,
+  "host_work_upper_bound_ns": 41214699,
+  "incremental_rss_bytes": 3280896,
+  "kind": "sample",
+  "loopback_transport_wait_upper_bound_ns": 41214699,
+  "measured": {
+    "event": "sample",
+    "memory": {
+      "current_bytes": 6012928,
+      "current_raw": 5872,
+      "method": "proc-vmrss-vmhwm",
+      "peak_bytes": 6012928,
+      "peak_raw": 5872,
+      "unit": "KiB"
+    },
+    "repeats": 1,
+    "seconds": 0.041428472
+  },
+  "network_scope": {
+    "address": "127.0.0.1",
+    "proof": "../../../../network-proof.json",
+    "resolver_branch": "fixture_literal",
+    "target": "https://server.xiao.test:38893/sample"
+  },
+  "passed": true,
+  "request_ns": 41214699,
+  "response_body_ns": 15559,
+  "response_close_ns": 3697,
+  "schema": 2,
+  "scheme": "https",
+  "transport_wait_measurement_kind": "inclusive_loopback_request_upper_bound",
+  "transport_wait_ns": 41214699
+}

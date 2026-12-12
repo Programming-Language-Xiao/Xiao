@@ -1,0 +1,68 @@
+{
+  "external_dns_ns": 0,
+  "external_transport_ns": 0,
+  "http": {
+    "resolver": "numeric literal bypass",
+    "target": "127.0.0.1"
+  },
+  "https": {
+    "fixture_env": "XIAO_B8_TEST_LOOPBACK_TLS=1",
+    "mapped_literal": "127.0.0.1",
+    "resolver": "fixture literal bypass",
+    "target": "server.xiao.test"
+  },
+  "loopback_wait": "request_ns is an inclusive upper bound, not an exact poll duration",
+  "sources": {
+    "core/rust/crates/xiao-driver/src/bin/b3_module_performance.rs": {
+      "branches": [
+        "xiao_runtime_http::b8_evidence::with_loopback(true, |_| {}, run)",
+        "TcpListener::bind((Ipv4Addr::LOCALHOST, 0))"
+      ],
+      "identity": {
+        "bytes": 10955,
+        "path": "D:\\a\\Xiao\\Xiao\\core\\rust\\crates\\xiao-driver\\src\\bin\\b3_module_performance.rs",
+        "sha256": "5bffa19d59fd6bac9b7f7609ddb1d54edf91fe66a58a6c380f0a372f862a45eb"
+      }
+    },
+    "core/rust/crates/xiao-runtime-http/src/http/client/dns.rs": {
+      "branches": [
+        "pub(super) fn literal("
+      ],
+      "identity": {
+        "bytes": 8172,
+        "path": "D:\\a\\Xiao\\Xiao\\core\\rust\\crates\\xiao-runtime-http\\src\\http\\client\\dns.rs",
+        "sha256": "080de4a8d67649468542863ac6e96469b12b0d208c3457d3b4d57a28737b78f1"
+      }
+    },
+    "core/rust/crates/xiao-runtime-http/src/http/client/mod.rs": {
+      "branches": [
+        "None if super::fixture::local_name(target.origin.host.as_str())",
+        "dns::Addresses::literal(std::net::Ipv4Addr::LOCALHOST.into())?",
+        "Some(addresses) => addresses,",
+        "None => dns::resolve("
+      ],
+      "identity": {
+        "bytes": 25653,
+        "path": "D:\\a\\Xiao\\Xiao\\core\\rust\\crates\\xiao-runtime-http\\src\\http\\client\\mod.rs",
+        "sha256": "c99d1286b6285e3796a3d816cc162914e0bf30b071ed133662fbf1bb2fe6f6f4"
+      }
+    },
+    "core/rust/crates/xiao-runtime-http/src/http/fixture.rs": {
+      "branches": [
+        "const NAME: &str = \"server.xiao.test\";",
+        "name == NAME",
+        "fixture.tls",
+        "socket.peer_addr()?.ip().is_loopback()"
+      ],
+      "identity": {
+        "bytes": 4968,
+        "path": "D:\\a\\Xiao\\Xiao\\core\\rust\\crates\\xiao-runtime-http\\src\\http\\fixture.rs",
+        "sha256": "7a638c5a312a30635ea6e039ecf08d5af16b73fa26af7d6c89bc5eb6bd7f15b4"
+      }
+    }
+  },
+  "tls-feed": {
+    "socket_operations": 0,
+    "target": null
+  }
+}

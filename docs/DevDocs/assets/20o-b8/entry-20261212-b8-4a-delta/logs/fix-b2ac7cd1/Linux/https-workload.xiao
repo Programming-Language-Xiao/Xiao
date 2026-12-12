@@ -1,0 +1,36 @@
+import std.http as http
+from std.args import argv
+from std.time import monotonic
+import std.csprng as csprng
+
+url = argv()[0]
+first = monotonic("ns")
+secret = csprng.read(32)
+entropy_ns = monotonic("ns") - first
+csprng.destroy(secret)
+
+first = monotonic("ns")
+client = http.client_open()
+open_ns = monotonic("ns") - first
+first = monotonic("ns")
+response = http.request_tls(client, "GET", url, [], [], 5000)
+request_ns = monotonic("ns") - first
+first = monotonic("ns")
+body = http.response_body(response)
+body_ns = monotonic("ns") - first
+ok = http.response_status(response) == 200 and len(body) == 4096
+if ok
+    ok = body[0] == 73 and body[4095] == 73
+first = monotonic("ns")
+http.response_close(response)
+response_close_ns = monotonic("ns") - first
+first = monotonic("ns")
+http.client_close(client)
+close_ns = monotonic("ns") - first
+print(ok)
+print(open_ns)
+print(request_ns)
+print(body_ns)
+print(response_close_ns)
+print(close_ns)
+print(entropy_ns)

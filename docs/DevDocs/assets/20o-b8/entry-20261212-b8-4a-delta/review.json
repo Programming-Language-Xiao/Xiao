@@ -1,14 +1,14 @@
 {
   "review_id": "B8-4A-DELTA",
-  "recorded_on": "2026-12-12",
+  "recorded_on": "2026-12-13",
   "range": "3f713662..0ec4e89d",
   "base_commit": "3f71366208bcf86a0cda5dbc239efc5d2b4fa31e",
   "target_commit": "0ec4e89d335cd8e6c419f36059f04111ce3e76e5",
   "target_tree": "d37f32a225423d1ad97364b4e66c3d45c298a83f",
-  "workspace_head": "2df83ea575487366a94b629687d417ca0a487c03",
+  "workspace_head": "b2ac7cd1eed88b807fc130d4ce27a0c2b353c57b",
   "independent_session": true,
   "third_party_audit": false,
-  "verdict": "blocked_mandatory_evidence_gap",
+  "verdict": "pass_with_uncovered",
   "implementation_delta": "acceptable_with_uncovered",
   "release_authorized": false,
   "counts": {
@@ -16,23 +16,35 @@
     "critical": 0,
     "high": 0,
     "medium": 0,
-    "low": 2,
-    "release_blocking_evidence_gaps": 1
+    "low": 1,
+    "release_blocking_evidence_gaps": 0,
+    "closed_low": 1,
+    "accepted_low": 1,
+    "open_unaccepted_findings": 0
   },
   "findings": [
     {
       "id": "B8-4A-DELTA-001",
       "severity": "low",
       "classification": "mandatory_evidence_gap",
-      "release_blocking": true,
+      "release_blocking": false,
       "location": "tools/gates/b8-performance.py: sample(), main(); B8 freeze §六 性能验收 / §八",
       "reachable_condition": "将当前 B8 性能工件用于冻结发布验收时",
-      "impact": "外部 DNS/传输与熵未单列测量，不能宣称完整满足冻结性能证据；未发现由此导致的实现漏洞。",
-      "minimal_reproduction": "读取三平台 artifact-*/performance/performance.json：external_wait_and_entropy_breakdown == not_measured；sample.json 的 transport_wait_ns 为 null，HTTPS entropy_ns 为 null。",
-      "remediation": "补充三平台分项测量，或由冻结责任方正式裁定调整验收；不得用当前绿灯替代。",
-      "owner": null,
+      "impact": "TLS 握手内部实际取熵耗时未单列，新增独立 read(32) 不对应握手内部调用；冻结性能分项仍未完整证明，未确认新增实现漏洞。",
+      "minimal_reproduction": "b2ac7cd1 的 workload() 在 tls.client/http.request_tls 前计时一次独立 csprng.read(32)；performance.json 明确 excludes TLS internal entropy。内部取熵仅在 handshake_*_upper_bound_ns 中，不能分离为实际熵耗时。",
+      "remediation": "发布责任人书面裁定接受保守上界方案；无需以精确内部熵拆分作为本项解除阻断的前置条件。保留未覆盖和裁定条件，后续测量变化做差异复审。",
+      "owner": "星崽（B8 发布责任人）",
       "deadline": null,
-      "trigger": "发布签收前"
+      "trigger": "后续 TLS 内部熵测量、采样口径或裁定范围变化时差异复审",
+      "status": "accepted_by_release_owner",
+      "resolved_parts": [
+        "固定回环路径的 external_dns_ns/external_transport_ns=0：源码分支、目标、feature/fixture 和网络证明摘要已核对",
+        "同进程额外 std.csprng.read(32) 的真实计时已与三平台 stdout 对照"
+      ],
+      "residual_risk": "low",
+      "acceptance_evidence": "acceptance.json",
+      "acceptance_sha256": "70a69fbfe1ed6fd747847f6cf6e828bde1b586b0adece18f0e191da6797fc6ef",
+      "acceptance_recorded_on": "2026-12-13"
     },
     {
       "id": "B8-4A-DELTA-002",
@@ -46,7 +58,10 @@
       "remediation": "签收需分别列最终 run attempt 与每份 artifact 的真实 attempt/job；本只读复审未修改原回执。",
       "owner": null,
       "deadline": null,
-      "trigger": "再次引用或最终 B8 收口前"
+      "trigger": "再次引用或最终 B8 收口前",
+      "status": "closed",
+      "closure_commit": "b2ac7cd1eed88b807fc130d4ce27a0c2b353c57b",
+      "closure_evidence": "4C README 更正及 signoff.ci.artifacts 与 fresh API / 原工件内部 attempt 1 job 一致，workspace attempt 2 单独登记。"
     }
   ],
   "checks": {
@@ -55,10 +70,10 @@
     "audit": "current session rescan: both exit 0, vulnerabilities 0, warnings {}, ignore []; DB 9af89d8dc6de67777f9d58b78106c8add835ea2b",
     "peer_hook": "pass: module/import/calls cfg(test); feature does not enable test cfg",
     "driver": "pass: optional evidence feature and benchmark binary only; product ABI and capability checks unchanged",
-    "ci": "fast retains B8 tutorial/ABI/N01-N11/pressure; omits B8 performance and B3-B7 full gates; full schedule/dispatch/release retain them; fast success not release evidence",
+    "ci": "target b2ac7cd1 full dispatch executed; all three B8 native/pressure/performance/upload steps success; run overall failure caused by Linux B3-7F performance, not a full-green run",
     "fetch": "locked fetch precedes offline exact tests; no lock rewrite or removal of offline",
     "registry_usedocs": "verified matches scoped successful B8 tutorial coverage; 5 relative targets exist; not full CLI or release signoff",
-    "performance": "360 sample hashes and medians/ratios checked; measured thresholds pass on all three; required external/entropy breakdown missing"
+    "performance": "schema 2: 360 raw sample hashes/stdout/medians/ratios/RSS/cancellation verified; measured limits pass on Windows/Linux/macOS; actual TLS internal entropy still not separately measured"
   },
   "ci": {
     "run_id": 48958840197,
@@ -70,14 +85,15 @@
     "target_workflow_changed_since_ci": true
   },
   "uncovered": [
-    "当前会话未重新编译执行 peer mismatch 或三平台 Runtime/教程；使用 CI 原始工件与静态源码复核",
-    "外部 DNS/传输等待及熵的独立耗时测量（必测缺证，见 DELTA-001）",
-    "新两层 workflow 的 full schedule/dispatch 未取得目标提交实际运行证据；48958840197 使用拆分前 workflow",
-    "持续高并发 DoS、外部日志采集器或 OS 级敏感扫描",
-    "公网互操作、公共 CA 正例、应用层 SSRF 授权、第三方渗透；继承原审边界"
+    "TLS 内部实际取熵未精确拆分；request_ns/握手调用耗时为包含内部熵和回环等待的保守上界，独立 csprng.read(32) 仅作参考；此残余风险 low 已由发布责任人在 acceptance.json 接受",
+    "未做 OS 全局网络追踪/抓包；network-proof 足以支持指定固定 workload 分支无外部 DNS/目标传输，不能证明整个进程或 OS 零外网",
+    "fast 48980584327 macOS b8_2 缓冲断言波动未定位或稳定性复跑；本 full 同测试通过，不声称问题已消失",
+    "full 48980601612 Linux B3-7F 性能失败仍在，仓库 full 并非全绿；本复核仅确认 B8 证据成功",
+    "本会话未重新编译运行三平台程序；从原始 artifact 复核现有采样",
+    "继承持续高并发 DoS、外部敏感日志扫描、公网互操作、公共 CA 正例、应用层 SSRF 与第三方渗透边界"
   ],
-  "signoff_recommendation": "实现差异可接受；冻结发布签收阻断，先关闭 DELTA-001；更正 DELTA-002 的工件身份引用。不得将本报告解释为发布授权。",
-  "mutations": "仅新增本报告目录；未改产品/测试/契约/锁/registry，未 commit/push",
+  "signoff_recommendation": "按 acceptance.json 的范围和条件接受本差异复审，结论 pass_with_uncovered；DELTA-001 accepted_by_release_owner、DELTA-002 closed，本复审发布阻断 0。非通用安全保证、不代表整仓 full 全绿或产品发布授权。",
+  "mutations": "仅更新本复审目录报告与证据清单；未改 acceptance.json、产品/测试/契约/锁/registry，未 commit/push",
   "evidence": [
     "logs/identity.json",
     "logs/scoped.diff",
@@ -90,6 +106,74 @@
     "logs/ci-jobs.json",
     "logs/ci-attempt1-jobs.json",
     "logs/ci-artifacts.json",
-    "logs/platform-summary.json"
-  ]
+    "logs/platform-summary.json",
+    "logs/fix-b2ac7cd1/recalculated.json",
+    "logs/fix-b2ac7cd1/jobs.json",
+    "acceptance.json",
+    "docs/DevDocs/assets/20o-b8/entry-20261212-b8-4d-fix/ci-48980601612/windows-performance.json",
+    "docs/DevDocs/assets/20o-b8/entry-20261212-b8-4d-fix/ci-48980601612/windows-pressure.json",
+    "docs/DevDocs/assets/20o-b8/entry-20261212-b8-4d-fix/ci-48980601612/linux-performance.json",
+    "docs/DevDocs/assets/20o-b8/entry-20261212-b8-4d-fix/ci-48980601612/linux-pressure.json",
+    "docs/DevDocs/assets/20o-b8/entry-20261212-b8-4d-fix/ci-48980601612/macos-performance.json",
+    "docs/DevDocs/assets/20o-b8/entry-20261212-b8-4d-fix/ci-48980601612/macos-pressure.json"
+  ],
+  "followup_commit": "b2ac7cd1eed88b807fc130d4ce27a0c2b353c57b",
+  "followup_scope": "same independent session; DELTA-001/002 evidence closure only",
+  "followup_ci": {
+    "run_id": 48980601612,
+    "attempt": 1,
+    "head": "b2ac7cd1eed88b807fc130d4ce27a0c2b353c57b",
+    "event": "workflow_dispatch",
+    "tier": "full (Native full regression names and full-only B8 performance steps verified)",
+    "overall_conclusion": "failure",
+    "b8_three_platform_steps": "success",
+    "failure": "Linux Measure B3-7F release module performance",
+    "artifact_attempt": 1
+  },
+  "acceptance": {
+    "path": "acceptance.json",
+    "sha256": "70a69fbfe1ed6fd747847f6cf6e828bde1b586b0adece18f0e191da6797fc6ef",
+    "accepted_by": "星崽（B8 发布责任人）",
+    "decision": "accepted_conservative_upper_bound",
+    "recorded_on": "2026-12-13",
+    "schema_2_run": 48980601612,
+    "schema_2_data": [
+      {
+        "path": "docs/DevDocs/assets/20o-b8/entry-20261212-b8-4d-fix/ci-48980601612/windows-performance.json",
+        "sha256": "70f0ea607e40dbee9336712d0659dceb69ec01f59643b7b6c261574e8b5df929",
+        "passed": true
+      },
+      {
+        "path": "docs/DevDocs/assets/20o-b8/entry-20261212-b8-4d-fix/ci-48980601612/windows-pressure.json",
+        "sha256": "cfb4dbf2649210b47776c36589c1584edf4a84d5eeb7e313116ab05605b758ae",
+        "passed": true
+      },
+      {
+        "path": "docs/DevDocs/assets/20o-b8/entry-20261212-b8-4d-fix/ci-48980601612/linux-performance.json",
+        "sha256": "f1584c0de735bbd346e311d12eb553040fba08d62b5df8ae3e5ebc9ed9b9cfb5",
+        "passed": true
+      },
+      {
+        "path": "docs/DevDocs/assets/20o-b8/entry-20261212-b8-4d-fix/ci-48980601612/linux-pressure.json",
+        "sha256": "a03d54c154f4c363018cd3184cf66efdc2df138bb70fa1854dd72381e79c9ce5",
+        "passed": true
+      },
+      {
+        "path": "docs/DevDocs/assets/20o-b8/entry-20261212-b8-4d-fix/ci-48980601612/macos-performance.json",
+        "sha256": "be7aa24d4710832ea229c8bf27a7836a3259ab5c276466879c80dacaac7efac4",
+        "passed": true
+      },
+      {
+        "path": "docs/DevDocs/assets/20o-b8/entry-20261212-b8-4d-fix/ci-48980601612/macos-pressure.json",
+        "sha256": "046739d533d56aacb9de68a6560cb8558cc92cec88941f41c93724bd1f09a9fa",
+        "passed": true
+      }
+    ],
+    "conditions": [
+      "三平台 B8 性能仍满足冻结阈值（schema 2，run 48980601612）",
+      "文档明确不宣称熵精确耗时；不得把该接受解释为通用安全保证",
+      "后续如补 TLS 内部熵测量，按差异复审更新，不自动推翻本裁定"
+    ],
+    "product_release_authorized": false
+  }
 }

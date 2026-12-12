@@ -1,41 +1,48 @@
-# B8-4A-DELTA 独立安全差异复审
+# B8-4A-DELTA 独立安全差异复审（补证复核）
 
-结论：**实现差异可接受，冻结发布签收阻断**。新增实现漏洞 0；发现 2 项低危证据问题，其中 1 项属于冻结必测缺证，按 §八阻断发布。本报告不授权发布，也不替代原审。
+**结论：可接受并保留未覆盖项（pass_with_uncovered）。DELTA-001 已由发布责任人书面接受，状态 accepted_by_release_owner，残余风险 low；DELTA-002 保持 closed。** 新增实现漏洞 0，本复审发布阻断 0。此结论不是通用安全保证，不代表整仓 full 全绿，也不授权产品发布。
 
-## 身份与方法
+2026-12-13，同一独立复审会话核对[书面裁定 acceptance.json](acceptance.json)：星崽（B8 发布责任人）经 AskUserQuestion 明确选择接受保守上界，范围、条件和未授权产品发布均有明确记录。裁定 SHA-256 与三平台 schema 2 数据 SHA-256 绑定于 [review.json](review.json) 的 acceptance 字段。
 
-只审 `3f713662..0ec4e89d`。完整提交、tree、原始 Git 字节 SHA-256 见 [identity.json](logs/identity.json)，逐项结果见 [review.json](review.json)。工作区 HEAD 晚于目标，指定产品、锁、门禁源码按目标 Git 对象检查；HEAD 与目标的差异均在既有 CI 运维证据目录。阅读原审 README/review/identity、冻结 §八、4C README/signoff/旧 rustsec-summary、当前锁与三个 B8 门禁。未修改产品、测试、契约、锁、registry，未 commit/push。
+同一独立复审会话继续核对补证提交 `b2ac7cd1eed88b807fc130d4ce27a0c2b353c57b`，原范围 `3f713662..0ec4e89d` 保留在 [review.json](review.json)。本轮只复核两个发现；原报告与机器结论保存于 [历史 README](logs/fix-b2ac7cd1/previous-README.md.txt)、[历史 review](logs/fix-b2ac7cd1/previous-review.json)。双锁、peer 钩子、driver、registry 的原审结论未重做。本轮未改产品、测试、锁、契约或 registry，未 commit/push。
 
-这是独立复审会话；不属于第三方认证。安全判断来自代码路径、feature、锁和工件身份检查，功能测试成功只作为对应覆盖的证据。
+## DELTA-001：accepted_by_release_owner，残余风险 low
 
-## 逐项结论
+三平台 schema 2 的新增 `entropy_ns` 确实来自被测进程 stdout，逐样本与原始输出相符；HTTPS/TLS feed 在同进程执行 `std.csprng.read(32)`，明文写 0。该探针在 `http.request_tls` / `tls.client` 之前单独执行，它测量另一笔熵请求，并未观测握手内部实际取熵。performance.json 也明确声明 `excludes TLS internal entropy`。握手内部熵目前仅包含于 `handshake_request_upper_bound_ns` / `handshake_call_upper_bound_ns`，这些值包含其他工作，不能从中分离实际熵耗时。
 
-1. **双锁通过。** 只有 serde、serde_core、serde_derive 1.0.229→1.0.230 与 serde_json 1.0.151→1.0.157 的版本/摘要变化；无包增删、无传递依赖边变化。在线重新读取官方 sparse index，双锁合计 94 个不同 registry 包全部摘要相符、yanked 0，见 [官方索引复核](logs/official-index.json)。本会话复用已安装的 cargo-audit 对两锁重新扫描，均退出 0、漏洞 0、warnings 空、ignore 空，数据库 `9af89d8d`。旧 `supply/rustsec-summary.json` 记录的是升级前 3 个公告与撤回项，不是新锁零结果；FIX 及本次扫描才是升级后结果。公告 0649/0650 修复下界 1.0.157，0659 下界 1.0.156；新锁满足。见 [锁差异](logs/lock-delta.json)、[当前 core 扫描](logs/audit-core.json)、[benchmark 扫描](logs/audit-benchmarks.json)。
-2. **peer 钩子通过。** tests 模块、host observation 导入和两处 reported_peer 调用都由 `cfg(test)` 控制。MISMATCH_PEER 在线程局部单次消费，只更改测试 peer 端口；feature 不会自动置 test cfg。release 非测试编译路径无引用。新测试覆盖 dial/checkout 拒绝、零写入、池清退和不发布响应。未在本会话重新编译验证，CI 客户端固定 N10 标记为补充证据。
-3. **driver 通过。** 新 b8-evidence 显式启用 optional HTTP 依赖及已有证据支持；默认产品依赖未启用。HTTP archive 环境变量、固定回环 TLS 对端与 VM 包装只在 b3_module_performance 工具中使用。该 feature 是编译期证据能力，并非 cfg(test)，因此证据构建不可作为产品归档；B8 archive 校验显式要求产品 features/core_features 为空，fixture 分别为 b8-evidence/tls-test-support。ABI、Runtime 产品入口和能力检查未改。原有 dev-dependency 的 evidence 合并属于测试图，未新增默认产品激活路径。
-4. **CI 有条件接受。** fast/push 保留三平台 B8 产品/fixture 归档、VM/原生教程、ABI、客户端/服务端精确入口及压力。B8 性能与 B3–B7 全量教程/性能移到 full，因此 push success 不代表冻结完整验收。schedule/release 与 dispatch 默认 full 保留全量，矩阵 fail-fast=false，无 continue-on-error；测量/审计退出码向上传递，上传缺文件报错。部分历史上传条件仍为 !cancelled，取消时可能无完整工件，不能用取消 run 签收。fast 的 cargo fetch --locked 仅填充依赖缓存，后续 exact/performance 的 --locked --offline 仍保留。缓存 target 路径修复未改变产品语义。未取得目标拆分后 full 实跑证据，48958840197 是拆分前 workflow。
-5. **registry/UseDocs 范围通过，身份表述需更正。** 两项 registry 与 HTTP frontmatter 的 verified 有新锁三平台 B8 教程成功步骤支持；正式页五处相对链接在目标 tree 均存在，见 [链接核对](logs/usedocs-links.json)。该状态仅对应 B8 教程，不证明完整 CLI、全仓 docs 或最终发布。4C 明确保留 Windows CLI 失败及既有 docs 门禁问题。CI API 最终 run 为 attempt 2 success；三平台可下载 B8 工件与内部身份则是 attempt 1，三作业均 success。不能把工件标成 attempt 2 新测量。
-6. **已测性能/压力达标，但完整冻结缺一项。** 从 run 48958840197 下载三平台工件，校验 360 份 sample.json 摘要，重算五进程中位数及相邻倍增比。产品源码、双锁、driver、三个 gate 与目标一致，见 [CI 源码比较](logs/ci-source-comparison.json)。CI head 为 265561e，目标 workflow 已变化，不声称同一提交全量实跑。
+新增字段是真实测量，TLS 内部熵仍未精确拆分。发布责任人现已书面裁定接受包含 TLS 内部熵与回环等待的保守上界：宿主 ≤250 ms 判定不扣减这些时间，独立 read(32) 仅作 Runtime 熵参考，不冒充内部熵。经核对裁定与既有三平台阈值证据相符，本项解除发布阻断；未覆盖事实仍保留。后续补充内部熵测量或改变口径时继续做差异复审，不自动推翻本裁定。
 
-## 新锁数值
+外部网络分界部分已解决。`external_dns_ns=0` / `external_transport_ns=0` 是固定范围下的结构性零值，并非秒表测量：HTTP 使用 127.0.0.1 数值地址，HTTPS 在 evidence fixture 当前线程将固定名称映射为回环字面量，Some(addresses) 跳过 DNS resolver，TLS feed 不创建传输。已对照 network-proof 的源码 SHA-256、实际分支上下文、fixture 环境/VM 包装、回环 bind/peer 断言和 sample 实际 argv。每份 sample 的相对 proof 路径均能解析至相应证明。
 
-| 平台 | 样本 | 最大相邻倍增比 | 最大新增 RSS 字节 | 宿主调用上界 ms | 取消中位 / 最大 ms |
+`network-proof` 单独的字符串存在性检查不构成通用无外网证明；本轮结合已绑定源码控制流与固定 workload，足以支持这些采样没有外部 DNS 或非回环目标传输。未做 OS 全局 resolver/网络跟踪，不能推及整个进程或 OS 的其他活动。
+
+`transport_wait_ns=request_ns` 是包含计算/握手的回环请求上界，字段已明确标注，不能解释为实际 poll 等待。该时间没有从宿主限额中减去，原宿主上界仍保守，未放宽阈值。外部网络与回环上界的证据可接受；实际内部熵未精确拆分作为已接受的低危残余风险保留。
+
+## 三平台数值与 full CI
+
+从用户指定原始 artifact 目录只读提取三平台 performance/pressure、identity、network-proof 及 360 份 sample 和固定计时 stdout。逐份校验 SHA-256、schema 2 分项、原始 stdout、每档五进程中位数、相邻倍增比、RSS、宿主上界和取消。归档 performance 摘要与原始工件逐对象相符；原始 pressure 的阈值通过。证据见 [独立重算](logs/fix-b2ac7cd1/recalculated.json)。本轮再次核对 [schema 2 归档目录](../entry-20261212-b8-4d-fix/ci-48980601612/) 的三平台 performance/pressure 与此前复核原工件逐对象相同，performance schema 均为 2，六份报告 passed 均为 true；摘要绑定于 review.json。
+
+| 平台 | 最大倍增比 | 最大新增 RSS 字节 | 最大宿主上界 ms | 独立熵探针范围 ns | 取消中位 / 最大 ms |
 | --- | --- | --- | --- | --- | --- |
-| Windows | 120 | 2.243542 | 10,436,608 | 3.538900 | 0.231 / 0.267 |
-| Linux | 120 | 2.372351 | 7,753,728 | 43.094236 | 0.115 / 0.129 |
-| macOS | 120 | 2.285368 | 7,258,112 | 2.543834 | 0.258 / 0.632 |
+| Windows | 2.121622 | 10,219,520 | 15.942600 | 116100–339100 | 0.301 / 0.404 |
+| Linux | 2.350678 | 7,651,328 | 43.109932 | 10471–75880 | 0.141 / 0.308 |
+| macOS | 2.242424 | 7,258,112 | 1.634667 | 8000–108750 | 0.174 / 0.466 |
 
-比值按各后端分别核对 VM ≤3、原生 ≤3.5；RSS ≤64 MiB；宿主调用上界 ≤250 ms；取消中位 ≤100 ms、最大 ≤1000 ms，均通过。完整比值见 `logs/*-recalculated.json`，三平台 pressure/verification.json 均 passed。压力矩阵由精确入口覆盖映射而来，不代表持续高并发 DoS。
+全部已测阈值通过：倍增按后端分别 VM ≤3 / 原生 ≤3.5，RSS ≤64 MiB，宿主 ≤250 ms，取消中位 ≤100 ms / 最大 ≤1000 ms。新增独立熵探针没有新增冻结阈值，也没有计入旧五 API 最大值；此处不将它解释为 TLS 内部熵或完整实际宿主工作分段。
 
-## 发现与签收建议
+GitHub API 独立确认 [run 48980601612](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/48980601612) 为 head b2ac7cd1、workflow_dispatch、attempt 1；full 作业名称和 full-only 性能步骤证明执行 full 路径。三平台 B8 native/ABI/pressure、performance、upload 均 success。工件内部 job 与 API 对应：Windows 150652422856、Linux 150652422952、macOS 150652422578，artifact attempt 均为 1。
 
-- **B8-4A-DELTA-001：低危证据问题，发布阻断。** 三平台 performance.json 明确写 `external_wait_and_entropy_breakdown: not_measured`，采样 transport_wait_ns / HTTPS entropy_ns 为 null。冻结要求外部 DNS/传输与熵单列，绿灯只校验现有倍增/RSS/上界及压力。最小复核：读取任意平台上述字段并对照 b8-performance.py 的 sample/main。宿主端到端上界通过能支持耗时限额，却不能补齐分项测量。需补证或由冻结责任方正式调整验收；本只读复审未代改契约。
-- **B8-4A-DELTA-002：低危工件身份差异。** 4C README/signoff 将三平台数据归于 attempt 2；工件名、identity 的 GITHUB_RUN_ATTEMPT 均为 1，job 分别 Windows 150583076258、Linux 150583076301、macOS 150583076437。API 可确认这三个作业 success；最终 attempt 2 的作业记录单独保存。修正引用即可，不使当前锁数值证据失效。
+该 run 整体 failure，Linux 的 `Measure B3-7F release module performance` 失败；不能把本轮描述为 full 全绿，也不能由此否定其随后成功执行的 B8 采样。新 full 的执行证据关闭了原先“拆分后 full 未实跑”的未覆盖项，但整仓签收仍须保留 B3-7F 失败。
 
-两项均无具名风险签收，本报告不替责任人接受风险。建议接受实现差异审阅结果，先关闭 DELTA-001 再做冻结发布签收，并修正 DELTA-002。
+## DELTA-002：关闭
 
-## 未覆盖
+4C README 的更正段与 signoff.ci.artifacts 已将历史 run 48958840197 的三平台工件明确记为 attempt 1，workspace 重跑及最终 run 状态记为 attempt 2。新读取的 API artifact ID/name、attempt 1 job 与原工件内部 identity 相符；修正没有重写旧原始 API。此项关闭于 b2ac7cd1。最终 run 状态和工件真实来源已分开，不再将 attempt 2 job 用作 attempt 1 样本身份。
 
-本会话未本地重跑 peer 测试、三平台编译或教程；使用原始 CI 采样与静态路径核对。未实跑目标两层 workflow 的 full；未测外部等待/熵分项。继承原审的持续高并发 DoS、外部日志收集器或 OS 级敏感扫描、公网互操作、公共 CA 链正例、应用层 SSRF、宿主失陷及第三方渗透边界。B8 服务端 TLS 不在冻结产品范围。
+## 剩余边界与签收建议
 
-下载有一次重复 macOS 解包文件已存在错误，后续独立下载完整成功；Linux HTTP Range 尝试未被服务端按预期支持且读中断，最终 gh 完整工件下载成功。只保留指标、身份、固定测试标记及 JSON 回执，未保留下载的可执行文件、正文或密钥材料。证据文件清单与摘要见 logs/evidence-manifest.json。
+- DELTA-001 经发布责任人书面裁定接受保守上界，解除本复审发布阻断，残余风险 low；TLS 内部熵未精确拆分仍为未覆盖。DELTA-002 保持 closed。
+- fast run 48980584327 的 macOS b8_2 缓冲断言波动仍未定位。本 full 同测试通过仅说明这一次通过，不能关闭稳定性问题；本复核不重新定级或修复该实现。
+- full Linux B3-7F 性能失败仍未关闭；本结论仅处理 B8 差异安全复审，不替代仓库 full 签收。
+- 本会话未本地重新编译运行三平台；无 OS 全局网络追踪。继承原审持续高并发 DoS、敏感日志外部采集、公网/公共 CA 正例、应用层 SSRF、宿主失陷和第三方渗透边界。
+
+建议按 acceptance.json 范围和条件接受本差异复审。现有 B3-7F、fast macOS 缓冲波动、公网/DoS 等未覆盖与稳定性边界均保持；本裁定不把 full failure 改为 success，不构成通用安全保证或产品发布授权。本轮仅更新本报告目录的 README.md、review.json 与证据清单，未改 acceptance.json，未 commit/push。

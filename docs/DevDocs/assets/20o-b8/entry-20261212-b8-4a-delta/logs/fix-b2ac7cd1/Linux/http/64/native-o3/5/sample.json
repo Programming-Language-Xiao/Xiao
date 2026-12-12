@@ -1,0 +1,59 @@
+{
+  "argv": [
+    "/home/runner/work/_temp/b8-native-48980601612-1/performance/http/64/o3",
+    "http://127.0.0.1:36653/sample"
+  ],
+  "argv_prefix": [
+    "/home/runner/work/_temp/b8-native-48980601612-1/performance/http/64/o3"
+  ],
+  "baseline": {
+    "event": "baseline",
+    "memory": {
+      "current_bytes": 2711552,
+      "current_raw": 2648,
+      "method": "proc-vmrss-vmhwm",
+      "peak_bytes": 2711552,
+      "peak_raw": 2648,
+      "unit": "KiB"
+    },
+    "pid": 38631
+  },
+  "body_bytes": 65536,
+  "client_close_ns": 8206,
+  "client_open_ns": 11863,
+  "entropy_ns": 0,
+  "exit": 0,
+  "external_dns_ns": 0,
+  "external_transport_ns": 0,
+  "host_work_upper_bound_ns": 1144161,
+  "incremental_rss_bytes": 6823936,
+  "kind": "sample",
+  "loopback_transport_wait_upper_bound_ns": 243229,
+  "measured": {
+    "event": "sample",
+    "memory": {
+      "current_bytes": 4399104,
+      "current_raw": 4296,
+      "method": "proc-vmrss-vmhwm",
+      "peak_bytes": 9535488,
+      "peak_raw": 9312,
+      "unit": "KiB"
+    },
+    "repeats": 1,
+    "seconds": 0.001843183
+  },
+  "network_scope": {
+    "address": "127.0.0.1",
+    "proof": "../../../../network-proof.json",
+    "resolver_branch": "numeric_literal",
+    "target": "http://127.0.0.1:36653/sample"
+  },
+  "passed": true,
+  "request_ns": 243229,
+  "response_body_ns": 1144161,
+  "response_close_ns": 3661,
+  "schema": 2,
+  "scheme": "http",
+  "transport_wait_measurement_kind": "inclusive_loopback_request_upper_bound",
+  "transport_wait_ns": 243229
+}
