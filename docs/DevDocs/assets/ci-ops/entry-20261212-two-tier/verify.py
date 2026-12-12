@@ -51,6 +51,16 @@ for step in workspace_gates['jobs']['linux-workspace-gates']['steps']:
             assert target == 'target'
 fast = by_name['Run B8 native tutorials, ABI probes and pressure']
 performance = by_name['Run B8 native performance']
+fetch = by_name['Fetch B8 core workspace dependencies']
+assert fetch['id'] == 'b8-fetch'
+assert fetch['run'] == 'cargo fetch --locked --manifest-path core/rust/Cargo.toml'
+assert fetch['if'] == '${{ !cancelled() }}'
+assert current.index(fetch) < current.index(fast)
+assert current.index(by_name['Cache Rust dependencies']) < current.index(fetch)
+assert current.index(by_name['Configure locked Cargo and numeric environment']) < current.index(fetch)
+assert "steps.b8-fetch.outcome == 'success'" in fast['if']
+assert '"--locked", "--offline"' in Path('tools/gates/b8-native.py').read_text(encoding='utf-8')
+
 assert fast['id'] == 'b8-native'
 for tool in ('XIAO_LLVM_AR', 'XIAO_LLVM_NM'):
     assert fast['run'].index('$env:' + tool + ' =') < fast['run'].index('b8-runtime-archives.py')
@@ -68,12 +78,14 @@ assert "!cancelled() && env.XIAO_CI_FULL == '1'" in performance['if']
 result = {'yaml': 'pass (all workflows)', 'historical_native_steps_preserved': checks,
           'review_followup': {'cache_paths': 'pass: four maintenance caches use one parent target',
                               'workspace_gates_manifests': 'pass: three independent roots exist',
-                              'b8_fast_environment': 'pass: unconditional OS setup plus in-step AR/NM and archives',
+                              'b8_fast_environment': 'pass: OS setup, locked workspace fetch, AR/NM and archives',
+                              'b8_offline_dependencies': 'pass: shared fetch precedes B8 and gates its execution; offline retained',
                               'b8_performance_dependency': 'pass: ordered after native with explicit successful-outcome guard',
                               'action_source_sha': 'd1527c8f67ef9af357290475d4af4b0fab8f12e0'},
           'native_step_count_before': len(previous), 'native_step_count_after': len(current),
           'failure_masking': False, 'actionlint': {'version': '1.7.12', 'exit_code': 0},
-          'runtime_validation': 'pending central push/dispatch; no commit or push performed',
+          'runtime_validation': 'first fast run 48970293751 attempt 1 head 398170a0: Linux B8 failed on offline base64 v0.23.1 download; fix pending central push; no commit/push',
+          'remote_failure': {'run_id': 48970293751, 'attempt': 1, 'head': '398170a0c72abea3c9c996a07bb60c7073a68c5f', 'job_id': 150619326201, 'artifact': 'b8-native-Linux-48970293751-1', 'artifact_inventory': 'logs/fast-first-artifacts.json', 'stderr': 'logs/fast-first-linux-carrier.stderr.log', 'cause': 'workspace dependency cache incomplete before offline exact driver test'},
           'target_25_minutes_verified': False}
 (ROOT / 'verification.json').write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 print(json.dumps(result, ensure_ascii=False, indent=2))

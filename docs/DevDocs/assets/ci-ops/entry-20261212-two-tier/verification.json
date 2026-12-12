@@ -6,9 +6,13 @@
     "Setup Rust",
     "Configure locked Cargo and numeric environment",
     "Cache Rust dependencies",
+    "Record Rust cache restore",
     "Install Windows LLVM",
+    "Setup Windows native tools",
     "Build runtime and run native gates",
+    "Setup Linux native tools",
     "Build runtime and run Linux native gates",
+    "Setup macOS native tools",
     "Build runtime and run macOS native gates",
     "Run B3-7A VM tutorial entries",
     "Run B3-7A controlled native tutorial entries",
@@ -45,7 +49,8 @@
     "Run B6D tutorials and native host probe",
     "Run B7 tutorials (Windows)",
     "Run B7 tutorials (Linux and macOS)",
-    "Run B8 native tutorials, pressure and performance",
+    "Run B8 native tutorials, ABI probes and pressure",
+    "Run B8 native performance",
     "Upload B8 native evidence",
     "Measure B6D regex host primitive pauses",
     "Run and audit B6D release performance",
@@ -61,17 +66,49 @@
   "review_followup": {
     "cache_paths": "pass: four maintenance caches use one parent target",
     "workspace_gates_manifests": "pass: three independent roots exist",
-    "b8_fast_environment": "pass: unconditional OS setup plus in-step AR/NM and archives",
+    "b8_fast_environment": "pass: OS setup, locked workspace fetch, AR/NM and archives",
+    "b8_offline_dependencies": "pass: shared fetch precedes B8 and gates its execution; offline retained",
     "b8_performance_dependency": "pass: ordered after native with explicit successful-outcome guard",
     "action_source_sha": "d1527c8f67ef9af357290475d4af4b0fab8f12e0"
   },
-  "native_step_count_before": 56,
-  "native_step_count_after": 61,
+  "native_step_count_before": 61,
+  "native_step_count_after": 62,
   "failure_masking": false,
   "actionlint": {
     "version": "1.7.12",
     "exit_code": 0
   },
-  "runtime_validation": "pending central push/dispatch; no commit or push performed",
-  "target_25_minutes_verified": false
+  "runtime_validation": "first fast run 48970293751 attempt 1 head 398170a0: Linux B8 failed on offline base64 v0.23.1 download; fix pending central push; no commit/push",
+  "remote_failure": {
+    "run_id": 48970293751,
+    "attempt": 1,
+    "head": "398170a0c72abea3c9c996a07bb60c7073a68c5f",
+    "job_id": 150619326201,
+    "artifact": "b8-native-Linux-48970293751-1",
+    "artifact_inventory": "logs/fast-first-artifacts.json",
+    "stderr": "logs/fast-first-linux-carrier.stderr.log",
+    "cause": "workspace dependency cache incomplete before offline exact driver test"
+  },
+  "target_25_minutes_verified": false,
+  "fix_checks": {
+    "actionlint": {
+      "exit_code": 0,
+      "log": "logs/fast-fetch-actionlint.log"
+    },
+    "conservation": {
+      "exit_code": 0,
+      "log": "logs/fast-fetch-conservation.log"
+    },
+    "diff-check": {
+      "exit_code": 0,
+      "log": "logs/fast-fetch-diff-check.log"
+    }
+  },
+  "dependency_audit": {
+    "driver_bins": "built by exact cargo integration-test invocation; no separate prebuild required",
+    "runtime_fixture": "archives explicitly built in B8 step, fixture target isolated",
+    "benchmarks": "not consumed by native fast; separate workspace job retains online cargo test/run",
+    "offline": "unchanged in b8-native.py",
+    "remote_fix_validation": "pending central push"
+  }
 }

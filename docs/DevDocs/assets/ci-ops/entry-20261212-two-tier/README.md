@@ -1,6 +1,6 @@
 # CI-OPS 两层 CI 回执（2026-12-12）
 
-已实施，未 commit / push。仅修改两个 workflow 与本目录回执。未运行产品测试、未改产品、测试、锁、契约或 registry。静态验证通过；远端耗时和修复后命中率待中枢实测，不能宣称已达到 25 分钟。
+已实施，未 commit / push。仅修改两个 workflow 与本目录回执。未运行产品测试、未改产品、测试、锁、契约或 registry。静态验证通过；首次远端快速层暴露依赖预取缺陷，已修复，待中枢再次推送验证，不能宣称已达到 25 分钟。
 
 ## 触发与矩阵
 
@@ -42,3 +42,23 @@ B8 fast 依赖审计：三平台 Setup native tools 只有 OS 条件，没有 fu
 B8 performance 在 YAML 顺序上紧随 native，单独设置 AR/NM 和目标/job ID；增加前置 native outcome 显式检查。保持 `!cancelled() && full`，即便前面的历史矩阵失败也会执行；若 B8 前置失败，performance 明确报依赖失败，避免用 skipped 隐藏全量失败。native 成功时 archives 和 pressure 文件已由同一步骤产生且退出码已检查。证据上传保持 `!cancelled()`。
 
 本轮重新执行 actionlint、全 workflow PyYAML、步骤保全和新增缓存/B8 依赖断言、git diff --check，全部通过。仍未远端实测，修复后命中率、实际耗时及 25 分钟目标均待中枢验证。未 commit/push。
+
+
+## 首次 fast 远端缺陷与修复（48970293751）
+
+[首次快速层 run](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/48970293751) attempt 1，head `398170a0c72abea3c9c996a07bb60c7073a68c5f`。Linux Native differential job `150619326201` 的 `Run B8 native tutorials, ABI probes and pressure` 失败（约 3.7 分钟）。已实际下载 artifact `b8-native-Linux-48970293751-1` 并提取 `validation/carrier-b8_3b_carriers.stderr.log`；原始 stderr 见 [fast-first-linux-carrier.stderr.log](logs/fast-first-linux-carrier.stderr.log)，artifact 元数据见 [fast-first-artifacts.json](logs/fast-first-artifacts.json)。报错为 `failed to download base64 v0.23.1`，随后明确 `attempting to make an HTTP request, but --offline was specified`。本次查询时整条 run 尚未结束，未把 Linux job 失败写成整条 run 最终结论。
+
+前轮静态审计遗漏了 Cargo 下载缓存前置：fast 跳过 full workspace 构建，product/fixture 两个 runtime 包的构建不会获取 driver 的全部依赖。B8 精确 driver 入口保持 `--locked --offline`，冷/不完整缓存因而失败。
+
+最小修复是在 B8 前新增三平台共用步骤 `Fetch B8 core workspace dependencies`，执行 `cargo fetch --locked --manifest-path core/rust/Cargo.toml`。该步骤在锁定 Cargo 代理、缓存恢复之后执行，不限制 target/package，使核心 workspace 含测试依赖的下载不依赖历史全量构建或缓存命中。fast/full 均使用，full 只增加幂等预取。B8 的条件要求该步骤 outcome 为 success；fetch 失败会使 job 失败，原证据上传仍保持 `!cancelled()`，full performance 原有前置失败检查保留。未放宽 offline、未新增重试或忽略错误。
+
+其余前置复查：
+
+- driver/bin：B8 调用 `cargo test -p xiao-driver --test 20o_b8_vm`，Cargo 自行构建测试及相应 binary；carrier 通过 driver 库生成并运行载体，无须恢复 full 的预先 driver build。
+- product/fixture：B8 内依次显式调用 archives 脚本构建；fixture 使用独立持久 target 与 evidence feature。LLVM/MSVC 工具仍由三平台 setup 提供，AR/NM 在 archives 前设置，不依赖 full build。
+- benchmarks：native fast 不运行 benchmark/performance 脚本；独立 workspace default job 的 benchmark tests 与 performance_driver self-test 仍在线执行，Cargo 自行获取独立 manifest 依赖并构建。无需在 B8 额外 fetch benchmarks 或预构建。
+- pressure 的精确入口同属 core workspace，复用此次 fetch；没有发现另一项确定需要补充的全量构建前置。
+
+重新执行 actionlint 1.7.12（本机 shellcheck/pyflakes 未安装，保持关闭）、全部 workflow 的 PyYAML 解析、步骤/命令保全、fetch 顺序和失败传播断言、offline 保留断言，均通过。原始输出与退出码为 logs/fast-fetch-actionlint.*、logs/fast-fetch-conservation.*、logs/fast-fetch-diff-check.*；机器结果见 verification.json。新增断言在本目录 verify.py，仅检查 workflow，不修改产品测试。
+
+前文“尚无远端运行/仍未远端实测”描述的是首次推送前历史；现在已确认首次 fast 的 Linux 失败，修复后的三平台运行、缓存有效命中及 25 分钟目标仍待中枢再次推送实测。本轮未 commit/push；产品、测试、锁、registry 未作修改，工作区已有 B8-4C CLOSE 与日志扩展名调整保留。

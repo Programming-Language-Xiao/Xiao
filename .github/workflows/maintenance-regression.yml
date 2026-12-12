@@ -1075,9 +1075,14 @@ jobs:
           cat "$bundle/tutorials.stdout.log" "$bundle/tutorials.stderr.log"
           exit "$code"
 
+      - name: Fetch B8 core workspace dependencies
+        id: b8-fetch
+        if: ${{ !cancelled() }}
+        run: cargo fetch --locked --manifest-path core/rust/Cargo.toml
+
       - name: Run B8 native tutorials, ABI probes and pressure
         id: b8-native
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.b8-fetch.outcome == 'success' }}
         env:
           XIAO_B8_TARGET: ${{ matrix.target }}
           XIAO_B8_JOB_ID: ${{ job.check_run_id }}
