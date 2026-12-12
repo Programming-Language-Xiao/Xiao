@@ -3,6 +3,48 @@
   "schemaVersion": 1,
   "modules": [
     {
+      "id": "stdlib.http",
+      "stage": "20O-B8",
+      "status": "planned",
+      "code": [
+        "stdlib/http.xiao",
+        "core/rust/crates/xiao-runtime-http"
+      ],
+      "tests": [
+        "core/rust/crates/xiao-driver/tests/20o_b8_vm.rs",
+        "core/rust/crates/xiao-driver/tests/support/b8_carrier.rs",
+        "core/rust/crates/xiao-runtime-http/src/abi_http.rs",
+        "core/rust/crates/xiao-runtime-http/src/http/client/tests.rs",
+        "core/rust/crates/xiao-runtime-http/src/http/server/tests.rs",
+        "tests/fixtures/docs/http"
+      ],
+      "usedocs": [
+        "docs/DevDocs/assets/20o-b8/entry-20261207-b8-0/tutorials/docs/UseDocs/library/http.md",
+        "docs/UseDocs/library/http.md"
+      ]
+    },
+    {
+      "id": "rust.xiao-runtime-http",
+      "stage": "20O-B8",
+      "status": "planned",
+      "code": [
+        "stdlib/http.xiao",
+        "core/rust/crates/xiao-runtime-http"
+      ],
+      "tests": [
+        "core/rust/crates/xiao-driver/tests/20o_b8_vm.rs",
+        "core/rust/crates/xiao-driver/tests/support/b8_carrier.rs",
+        "core/rust/crates/xiao-runtime-http/src/abi_http.rs",
+        "core/rust/crates/xiao-runtime-http/src/http/client/tests.rs",
+        "core/rust/crates/xiao-runtime-http/src/http/server/tests.rs",
+        "tests/fixtures/docs/http"
+      ],
+      "usedocs": [
+        "docs/DevDocs/assets/20o-b8/entry-20261207-b8-0/tutorials/docs/UseDocs/library/http.md",
+        "docs/UseDocs/library/http.md"
+      ]
+    },
+    {
       "id": "stdlib.hash",
       "stage": "20O-B7",
       "status": "verified",

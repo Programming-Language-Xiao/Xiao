@@ -1,0 +1,184 @@
+{
+  "batch": "B8-4C",
+  "status": "blocked_no_upgrade",
+  "tutorial_status": "planned",
+  "registry_status": "planned",
+  "gates": [
+    {
+      "check": "actionlint-native",
+      "exit": 0,
+      "receipt": "logs/actionlint-native.exit"
+    },
+    {
+      "check": "actionlint",
+      "exit": 1,
+      "receipt": "logs/actionlint.exit"
+    },
+    {
+      "check": "audit-install",
+      "exit": 0,
+      "receipt": "logs/audit-install.exit"
+    },
+    {
+      "check": "benchmark-independent",
+      "exit": 0,
+      "receipt": "logs/benchmark-independent.exit"
+    },
+    {
+      "check": "benchmark",
+      "exit": 0,
+      "receipt": "logs/benchmark.exit"
+    },
+    {
+      "check": "cli-retry",
+      "exit": 1,
+      "receipt": "logs/cli-retry.exit"
+    },
+    {
+      "check": "cli",
+      "exit": 1,
+      "receipt": "logs/cli.exit"
+    },
+    {
+      "check": "clippy",
+      "exit": 0,
+      "receipt": "logs/clippy.exit"
+    },
+    {
+      "check": "coverage-final",
+      "exit": 0,
+      "receipt": "logs/coverage-final.exit"
+    },
+    {
+      "check": "coverage",
+      "exit": 0,
+      "receipt": "logs/coverage.exit"
+    },
+    {
+      "check": "diff-check-final",
+      "exit": 0,
+      "receipt": "logs/diff-check-final.exit"
+    },
+    {
+      "check": "diff-check",
+      "exit": 0,
+      "receipt": "logs/diff-check.exit"
+    },
+    {
+      "check": "docs-final",
+      "exit": 0,
+      "receipt": "logs/docs-final.exit"
+    },
+    {
+      "check": "docs",
+      "exit": 0,
+      "receipt": "logs/docs.exit"
+    },
+    {
+      "check": "fmt",
+      "exit": 0,
+      "receipt": "logs/fmt.exit"
+    },
+    {
+      "check": "layout-final",
+      "exit": 0,
+      "receipt": "logs/layout-final.exit"
+    },
+    {
+      "check": "layout",
+      "exit": 0,
+      "receipt": "logs/layout.exit"
+    },
+    {
+      "check": "lock-independent",
+      "exit": 0,
+      "receipt": "logs/lock-independent.exit"
+    },
+    {
+      "check": "lock",
+      "exit": 0,
+      "receipt": "logs/lock.exit"
+    },
+    {
+      "check": "rustsec-benchmarks",
+      "exit": 1,
+      "receipt": "logs/rustsec-benchmarks.exit"
+    },
+    {
+      "check": "rustsec-core",
+      "exit": 1,
+      "receipt": "logs/rustsec-core.exit"
+    },
+    {
+      "check": "supply-inventory",
+      "exit": 0,
+      "receipt": "logs/supply-inventory.exit"
+    },
+    {
+      "check": "supply-retry",
+      "exit": 1,
+      "receipt": "logs/supply-retry.exit"
+    },
+    {
+      "check": "supply",
+      "exit": 1,
+      "receipt": "logs/supply.exit"
+    },
+    {
+      "check": "typescript",
+      "exit": 0,
+      "receipt": "logs/typescript.exit"
+    },
+    {
+      "check": "usedocs-final",
+      "exit": 1,
+      "receipt": "logs/usedocs-final.exit"
+    },
+    {
+      "check": "usedocs",
+      "exit": 1,
+      "receipt": "logs/usedocs.exit"
+    },
+    {
+      "check": "workspace",
+      "exit": 0,
+      "receipt": "logs/workspace.exit"
+    }
+  ],
+  "unfinished": [],
+  "blockers": [
+    "RustSec serde_json advisories",
+    "three yanked serde packages",
+    "CLI tests failed",
+    "frozen relative links invalid at formal location; clarification pending"
+  ],
+  "tutorials": {
+    "vm_cases": 18,
+    "native_cases": 36,
+    "ci_run": 48938081181,
+    "actual_b8_attempt": 1
+  },
+  "new_macos_execution": false,
+  "commit": false,
+  "push": false,
+  "engineering_passed": [
+    "Windows workspace default tests (2225.66 seconds)",
+    "workspace Clippy",
+    "fmt",
+    "docs",
+    "layout",
+    "documentation coverage",
+    "TypeScript",
+    "benchmark locked build",
+    "check:lock",
+    "native actionlint 1.7.12",
+    "git diff --check"
+  ],
+  "engineering_failed": [
+    "UseDocs links and missing index",
+    "CLI full run and isolated retry",
+    "RustSec scans on both locks",
+    "online index: three yanked versions"
+  ],
+  "actionlint_note": "bun x actionlint failed to locate executable; official rhysd/actionlint 1.7.12 native binary rerun exited 0"
+}

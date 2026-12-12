@@ -1,0 +1,141 @@
+[
+  {
+    "name": "fmt",
+    "argv": [
+      "cargo",
+      "fmt",
+      "--all",
+      "--manifest-path",
+      "core/rust/Cargo.toml",
+      "--",
+      "--check"
+    ],
+    "exit": 0,
+    "seconds": 7.19
+  },
+  {
+    "name": "docs",
+    "argv": [
+      "bun",
+      "run",
+      "check:docs"
+    ],
+    "exit": 1,
+    "seconds": 4.35
+  },
+  {
+    "name": "usedocs",
+    "argv": [
+      "bun",
+      "run",
+      "check:usedocs"
+    ],
+    "exit": 1,
+    "seconds": 1.14
+  },
+  {
+    "name": "layout",
+    "argv": [
+      "bun",
+      "run",
+      "check:layout"
+    ],
+    "exit": 0,
+    "seconds": 11.1
+  },
+  {
+    "name": "coverage",
+    "argv": [
+      "bun",
+      "run",
+      "check:coverage"
+    ],
+    "exit": 0,
+    "seconds": 43.06
+  },
+  {
+    "name": "typescript",
+    "argv": [
+      "bun",
+      "x",
+      "tsc",
+      "--noEmit",
+      "-p",
+      "tsconfig.json"
+    ],
+    "exit": 0,
+    "seconds": 0.64
+  },
+  {
+    "name": "clippy",
+    "argv": [
+      "cargo",
+      "clippy",
+      "--locked",
+      "--manifest-path",
+      "core/rust/Cargo.toml",
+      "--workspace",
+      "--all-targets",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "exit": 0,
+    "seconds": 55.27
+  },
+  {
+    "name": "workspace",
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "--manifest-path",
+      "core/rust/Cargo.toml",
+      "--workspace",
+      "--no-fail-fast"
+    ],
+    "exit": 0,
+    "seconds": 2365.86
+  },
+  {
+    "name": "benchmark",
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "--manifest-path",
+      "tests/benchmarks/Cargo.toml",
+      "--no-fail-fast"
+    ],
+    "exit": 0,
+    "seconds": 2.8
+  },
+  {
+    "name": "lock",
+    "argv": [
+      "bun",
+      "run",
+      "check:lock"
+    ],
+    "exit": 1,
+    "seconds": 2.3
+  },
+  {
+    "name": "actionlint",
+    "argv": [
+      "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\b8-4c-actionlint\\actionlint.exe"
+    ],
+    "exit": 0,
+    "seconds": 0.33
+  },
+  {
+    "name": "diff-check",
+    "argv": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "exit": 0,
+    "seconds": 0.17
+  }
+]

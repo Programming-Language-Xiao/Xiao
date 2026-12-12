@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "C:\Users\xiaoc\AppData\Local\Temp/b8-4c-supply.py", line 9, in <module>
+    rows={k:s.distribution(p,pathlib.Path(os.environ['USERPROFILE'])/'.cargo/registry',archive) for k,p in sorted(packages.items())}
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\project\Xiao\Xiao\docs\DevDocs\assets\20o-b8\entry-20261207-b8-0\probe\supply.py", line 27, in distribution
+    cached, = list((registry / "cache").glob(f"index.crates.io-*/{key}.crate"))
+    ^^^^^^^
+ValueError: not enough values to unpack (expected 1, got 0)

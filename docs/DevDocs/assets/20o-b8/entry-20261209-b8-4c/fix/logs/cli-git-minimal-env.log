@@ -1,0 +1,11 @@
+bun test v1.4.5 (a7733435c)
+killed 1 dangling process
+
+cli\ts\src\ui\git.test.ts:
+(fail) 冷进程首次探测及时返回真实无上游分支 [12001.46ms]
+  ^ this test timed out after 12000ms.
+
+ 3 pass
+ 1 fail
+ 10 expect() calls
+Ran 4 tests across 1 file. [12.58s]

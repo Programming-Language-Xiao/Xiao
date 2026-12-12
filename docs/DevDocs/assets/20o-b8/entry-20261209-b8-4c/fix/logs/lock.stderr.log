@@ -1,0 +1,6 @@
+$ cargo check --manifest-path core/rust/Cargo.toml --workspace && cargo check --manifest-path tests/benchmarks/Cargo.toml && git diff --exit-code -- core/rust/Cargo.lock tests/benchmarks/Cargo.lock
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.58s
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.39s
+warning: in the working copy of 'core/rust/Cargo.lock', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/benchmarks/Cargo.lock', LF will be replaced by CRLF the next time Git touches it
+error: script "check:lock" exited with code 1
