@@ -1,9 +1,37 @@
 {
   "batch": "B8-4C",
-  "status": "blocked_no_upgrade",
-  "tutorial_status": "planned",
-  "registry_status": "planned",
-  "gates": [
+  "status": "signed_off",
+  "tutorial_status": "verified",
+  "registry_status": "verified",
+  "unfinished": [],
+  "blockers": [],
+  "tutorials": {
+    "vm_cases": 18,
+    "native_cases": 36,
+    "historical_ci_run": 48938081181,
+    "historical_actual_b8_attempt": 1,
+    "ci_run": 48958840197,
+    "actual_b8_attempt": 2,
+    "three_platform_tutorials_pressure_performance": "success; see close/ci-run.json steps and close/ci-jobs.json"
+  },
+  "new_macos_execution": true,
+  "commit": false,
+  "push": false,
+  "engineering_passed": [
+    "Windows workspace default tests (2225.66 seconds)",
+    "workspace Clippy",
+    "fmt",
+    "docs",
+    "layout",
+    "documentation coverage",
+    "TypeScript",
+    "benchmark locked build",
+    "check:lock",
+    "native actionlint 1.7.12",
+    "git diff --check"
+  ],
+  "actionlint_note": "bun x actionlint failed to locate executable; official rhysd/actionlint 1.7.12 native binary rerun exited 0",
+  "historical_gates": [
     {
       "check": "actionlint-native",
       "exit": 0,
@@ -145,40 +173,157 @@
       "receipt": "logs/workspace.exit"
     }
   ],
-  "unfinished": [],
-  "blockers": [
-    "RustSec serde_json advisories",
-    "three yanked serde packages",
-    "CLI tests failed",
-    "frozen relative links invalid at formal location; clarification pending"
-  ],
-  "tutorials": {
-    "vm_cases": 18,
-    "native_cases": 36,
-    "ci_run": 48938081181,
-    "actual_b8_attempt": 1
-  },
-  "new_macos_execution": false,
-  "commit": false,
-  "push": false,
-  "engineering_passed": [
-    "Windows workspace default tests (2225.66 seconds)",
-    "workspace Clippy",
-    "fmt",
-    "docs",
-    "layout",
-    "documentation coverage",
-    "TypeScript",
-    "benchmark locked build",
-    "check:lock",
-    "native actionlint 1.7.12",
-    "git diff --check"
-  ],
-  "engineering_failed": [
+  "historical_engineering_failed": [
     "UseDocs links and missing index",
     "CLI full run and isolated retry",
     "RustSec scans on both locks",
     "online index: three yanked versions"
   ],
-  "actionlint_note": "bun x actionlint failed to locate executable; official rhysd/actionlint 1.7.12 native binary rerun exited 0"
+  "engineering_failed": [
+    "check:docs: pre-existing ci-ops rust-cache-README.md link/title errors"
+  ],
+  "gates": [
+    {
+      "check": "docs",
+      "command": [
+        "bun",
+        "run",
+        "check:docs"
+      ],
+      "started_at": "2026-12-12T11:47:55.294203+00:00",
+      "exit": 1,
+      "stdout": "close/docs.stdout.log",
+      "stderr": "close/docs.stderr.log",
+      "receipt": "close/docs.exit"
+    },
+    {
+      "check": "usedocs",
+      "command": [
+        "bun",
+        "run",
+        "check:usedocs"
+      ],
+      "started_at": "2026-12-12T11:48:00.151260+00:00",
+      "exit": 0,
+      "stdout": "close/usedocs.stdout.log",
+      "stderr": "close/usedocs.stderr.log",
+      "receipt": "close/usedocs.exit"
+    },
+    {
+      "check": "layout",
+      "command": [
+        "bun",
+        "run",
+        "check:layout"
+      ],
+      "started_at": "2026-12-12T11:48:01.596738+00:00",
+      "exit": 0,
+      "stdout": "close/layout.stdout.log",
+      "stderr": "close/layout.stderr.log",
+      "receipt": "close/layout.exit"
+    },
+    {
+      "check": "diff-check",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "started_at": "2026-12-12T11:48:12.851067+00:00",
+      "exit": 0,
+      "stdout": "close/diff-check.stdout.log",
+      "stderr": "close/diff-check.stderr.log",
+      "receipt": "close/diff-check.exit"
+    }
+  ],
+  "ci": {
+    "run_id": 48958840197,
+    "attempt": 2,
+    "head_sha": "265561e21ba86a9b10b7796a22afbdef5483a523",
+    "conclusion": "success",
+    "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/48958840197",
+    "evidence": [
+      "close/ci-run.json",
+      "close/ci-jobs.json"
+    ],
+    "jobs": [
+      {
+        "id": 150614177194,
+        "name": "Rust workspace default tests (Linux)",
+        "attempt": 2,
+        "conclusion": "success",
+        "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/48958840197/job/150614177194"
+      },
+      {
+        "id": 150614178319,
+        "name": "Deterministic parser and artifact security regression",
+        "attempt": 2,
+        "conclusion": "success",
+        "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/48958840197/job/150614178319"
+      },
+      {
+        "id": 150614178841,
+        "name": "Native differential regression (Windows)",
+        "attempt": 2,
+        "conclusion": "success",
+        "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/48958840197/job/150614178841"
+      },
+      {
+        "id": 150614178904,
+        "name": "Native differential regression (Linux)",
+        "attempt": 2,
+        "conclusion": "success",
+        "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/48958840197/job/150614178904"
+      },
+      {
+        "id": 150614178951,
+        "name": "Native differential regression (macOS)",
+        "attempt": 2,
+        "conclusion": "success",
+        "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/48958840197/job/150614178951"
+      },
+      {
+        "id": 150614179224,
+        "name": "Deterministic artifact size regression (Windows baseline)",
+        "attempt": 2,
+        "conclusion": "success",
+        "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/48958840197/job/150614179224"
+      }
+    ]
+  },
+  "dependencies": {
+    "serde": "1.0.230",
+    "serde_core": "1.0.230",
+    "serde_derive": "1.0.230",
+    "serde_json": "1.0.157",
+    "audit": "both locks: exit 0, no advisories/warnings/ignores in FIX evidence",
+    "evidence": "fix/README.md",
+    "new_audit_in_close": false
+  },
+  "links": {
+    "status": "fixed in FIX; five targets and topic index",
+    "evidence": "fix/links.json",
+    "tutorial_body_and_code_changed_in_close": false
+  },
+  "cli_limitations": [
+    "Windows: PowerShell ExecutionPolicy rejects ps1; Bun child startup about 10 seconds exceeds existing deadline; historical 245 pass / 13 fail / 5 skip retained in fix/",
+    "Linux WSL Bun unavailable; Linux/macOS full CLI not demonstrated by this maintenance run",
+    "CLI full suite is not claimed green; scoped B8-4C signoff per CLOSE authorization"
+  ],
+  "uncovered": [
+    "持续高并发 DoS",
+    "外部日志扫描与公网互操作",
+    "生产服务端 TLS",
+    "CLI 三平台完整复核",
+    "依赖公告可达性与安全定级"
+  ],
+  "pending": [
+    "B5D 历史性能波动持续跟踪（本次三平台通过）",
+    "持续 DoS",
+    "服务端 TLS",
+    "23 批",
+    "最终 B8 收口"
+  ],
+  "gate_status": "failed_existing_docs_issue",
+  "gate_note": "check:docs 退出 1：既有 docs/DevDocs/assets/ci-ops/entry-20261212-two-tier/logs/rust-cache-README.md 存在 ./.github/workflows/ 失效链接及缺少标题（A0-DOCS-001）；非本批变更，未越界修复。UseDocs、layout、git diff --check 均退出 0。本次 B8-4C 已签收，但仓库文档门禁非全绿。"
 }

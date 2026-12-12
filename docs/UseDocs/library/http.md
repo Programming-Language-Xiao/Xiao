@@ -1,7 +1,7 @@
 ---
 id: library.http
 title: 用 HTTP 客户端和服务端交换字节
-status: planned
+status: verified
 audience: learner
 module: stdlib.http
 stage: 20O-B8
