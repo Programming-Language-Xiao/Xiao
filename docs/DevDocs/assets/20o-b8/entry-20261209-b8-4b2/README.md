@@ -86,3 +86,7 @@ Windows 本机 workspace 默认测试、workspace Clippy、Rust fmt、docs、Use
 - 三平台 `performance.passed=true`、`pressure.passed=true`、client/server/ABI 三入口全过；取消清退中位 Windows 0.227 ms、Linux 0.209 ms、macOS 0.262 ms；最大 macOS TLS feed O3 8→16 倍增 2.831（上限 3.5）。
 - 该 run 的**整体结论仍为 failure**：macOS 作业 step 40 `Run and audit B5D numeric release performance` 失败，发生在 B8 步骤之前，属历史 B5D 欠账，不计入 B8-4B 结论；B5D 需另批处理。
 - 原始三平台 `performance.json`/`pressure/verification.json` 摘录与作业身份见 [ci-48938081181/ci.json](ci-48938081181/ci.json)。
+
+## B8-4D-FIX 交叉引用
+
+上述数值保留历史采样身份与未单列分项的限制；新增分项测量见 [4D-FIX](../entry-20261212-b8-4d-fix/README.md)。当前锁 CI `48958840197` 的三平台 B8 artifact 实际为 attempt 1，最终 run 为 attempt 2 success，逐份 artifact/job 对应见 [4C 更正](../entry-20261209-b8-4c/README.md#b8-4d-fix-工件身份更正)。本回执的旧 run `48938081181` 也须区分最终 attempt 2 与三平台 artifact attempt 1；不将历史数值视为新分项测量。

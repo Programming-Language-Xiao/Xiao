@@ -1,0 +1,42 @@
+[
+  {
+    "command": [
+      "bun",
+      "run",
+      "check:docs"
+    ],
+    "exit": 0,
+    "stdout": "通过：未发现 A0 规则问题。\n",
+    "stderr": "$ bun tools/repo-check/src/cli.ts docs\n"
+  },
+  {
+    "command": [
+      "bun",
+      "run",
+      "check:usedocs"
+    ],
+    "exit": 0,
+    "stdout": "通过：未发现 A0 规则问题。\n",
+    "stderr": "$ bun tools/repo-check/src/cli.ts usedocs\n"
+  },
+  {
+    "command": [
+      "bun",
+      "run",
+      "check:layout"
+    ],
+    "exit": 0,
+    "stdout": "通过：未发现 A0 规则问题。\n",
+    "stderr": "$ bun tools/repo-check/src/cli.ts layout\n"
+  },
+  {
+    "command": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": "warning: in the working copy of 'tools/gates/b8-performance.py', LF will be replaced by CRLF the next time Git touches it\n"
+  }
+]

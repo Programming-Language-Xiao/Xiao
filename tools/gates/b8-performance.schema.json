@@ -1,0 +1,187 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "B8 performance evidence v2",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/sample"
+    },
+    {
+      "$ref": "#/$defs/performance"
+    }
+  ],
+  "$defs": {
+    "sample": {
+      "type": "object",
+      "required": [
+        "schema",
+        "kind",
+        "scheme",
+        "passed"
+      ],
+      "properties": {
+        "schema": {
+          "const": 2
+        },
+        "kind": {
+          "const": "sample"
+        },
+        "scheme": {
+          "enum": [
+            "http",
+            "https",
+            "tls-feed"
+          ]
+        },
+        "passed": {
+          "type": "boolean"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "passed": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "external_dns_ns",
+              "external_transport_ns",
+              "transport_wait_ns",
+              "loopback_transport_wait_upper_bound_ns",
+              "entropy_ns",
+              "network_scope",
+              "host_work_upper_bound_ns",
+              "request_ns"
+            ],
+            "properties": {
+              "transport_wait_ns": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "loopback_transport_wait_upper_bound_ns": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "entropy_ns": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "host_work_upper_bound_ns": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "request_ns": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "external_dns_ns": {
+                "const": 0
+              },
+              "external_transport_ns": {
+                "const": 0
+              },
+              "transport_wait_measurement_kind": {
+                "const": "inclusive_loopback_request_upper_bound"
+              },
+              "network_scope": {
+                "type": "object",
+                "required": [
+                  "target",
+                  "address",
+                  "resolver_branch",
+                  "proof"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "passed": {
+                "const": true
+              },
+              "scheme": {
+                "enum": [
+                  "https",
+                  "tls-feed"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "entropy_ns": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "performance": {
+      "type": "object",
+      "required": [
+        "schema",
+        "kind",
+        "target",
+        "passed",
+        "processes_per_size",
+        "rss_limit_bytes",
+        "host_work_limit_ns"
+      ],
+      "properties": {
+        "schema": {
+          "const": 2
+        },
+        "kind": {
+          "const": "performance"
+        },
+        "processes_per_size": {
+          "const": 5
+        },
+        "rss_limit_bytes": {
+          "const": 67108864
+        },
+        "host_work_limit_ns": {
+          "const": 250000000
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "passed": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "matrix",
+              "external_wait_and_entropy_breakdown",
+              "pressure",
+              "cancellation"
+            ],
+            "properties": {
+              "external_wait_and_entropy_breakdown": {
+                "type": "object",
+                "required": [
+                  "external_dns_ns",
+                  "external_transport_ns",
+                  "network_proof",
+                  "entropy_ns",
+                  "host_work"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

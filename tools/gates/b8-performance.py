@@ -29,10 +29,17 @@ WAIT = 15
 
 
 def workload(scheme, size):
+    entropy = '''first = monotonic("ns")
+secret = csprng.read(32)
+entropy_ns = monotonic("ns") - first
+csprng.destroy(secret)
+''' if scheme != "http" else 'entropy_ns = 0\n'
     if scheme == "tls-feed":
         # B7 合法的不完整握手片段，单次 feed 的输入恰为目标字节数。
         return f'''import std.tls as tls
+import std.csprng as csprng
 from std.time import monotonic
+{entropy}
 fragment = [22, 3, 3, 64, 0, 2, 0, 63, 252]
 while len(fragment) < {size}
     array_push(fragment, 0)
@@ -52,13 +59,16 @@ print(feed_ns)
 print(0)
 print(0)
 print(close_ns)
+print(entropy_ns)
 '''
     request = "request_tls" if scheme == "https" else "request"
     return f'''import std.http as http
 from std.args import argv
 from std.time import monotonic
+{ 'import std.csprng as csprng' if scheme == 'https' else '' }
 
 url = argv()[0]
+{entropy}
 first = monotonic("ns")
 client = http.client_open()
 open_ns = monotonic("ns") - first
@@ -83,6 +93,7 @@ print(request_ns)
 print(body_ns)
 print(response_close_ns)
 print(close_ns)
+print(entropy_ns)
 '''
 
 
@@ -96,6 +107,8 @@ def plain_peer(listener, child, size):
             if child.poll() is not None or time.monotonic() >= until:
                 raise
     with peer:
+        b3.require(peer.getpeername()[0] == "127.0.0.1"
+                   and peer.getsockname()[0] == "127.0.0.1", "非回环对端")
         peer.settimeout(WAIT)
         with peer.makefile("rb") as stream:
             b3.require(stream.readline(4096) == b"GET /sample HTTP/1.1\r\n", "请求行不符")
@@ -159,7 +172,8 @@ def execute(directory, command, env, runner, scheme, size):
 
 def sample(directory, command, env, runner, scheme, size):
     directory.mkdir(parents=True)
-    report = {"passed": False, "argv_prefix": command, "body_bytes": size}
+    report = {"schema": 2, "kind": "sample", "scheme": scheme,
+              "passed": False, "argv_prefix": command, "body_bytes": size}
     try:
         result = execute(directory, command, env, runner, scheme, size)
         report.update(exit=result.returncode, argv=result.args)
@@ -172,10 +186,12 @@ def sample(directory, command, env, runner, scheme, size):
                    and baseline["memory"]["method"] == measured["memory"]["method"]
                    and baseline["memory"]["peak_bytes"] <= measured["memory"]["peak_bytes"],
                    "独立进程采样协议不符")
-        ok, opened, request, body, response_close, close = (
+        ok, opened, request, body, response_close, close, entropy = (
             directory / "stdout.log").read_bytes().splitlines()
         opened, request, body, response_close, close = map(
             int, (opened, request, body, response_close, close))
+        entropy = int(entropy)
+        b3.require(entropy > 0 if scheme != "http" else entropy == 0, "熵采样无效")
         b3.require(ok == b"true" and request > 0 and min(opened, body, response_close, close) >= 0,
                    "回环结果或计时错误")
         rss = measured["memory"]["peak_bytes"] - baseline["memory"]["current_bytes"]
@@ -184,12 +200,22 @@ def sample(directory, command, env, runner, scheme, size):
                       request_ns=request, response_body_ns=body, response_close_ns=response_close,
                       client_close_ns=close, incremental_rss_bytes=rss,
                       host_work_upper_bound_ns=host,
-                      external_dns_ns=0, transport_wait_ns=None,
-                      entropy_ns=None if scheme == "https" else 0,
+                      external_dns_ns=0, external_transport_ns=0,
+                      transport_wait_ns=request if scheme != "tls-feed" else 0,
+                      transport_wait_measurement_kind="inclusive_loopback_request_upper_bound",
+                      loopback_transport_wait_upper_bound_ns=request if scheme != "tls-feed" else 0,
+                      entropy_ns=entropy,
+                      network_scope={"target": result.args[-1] if scheme != "tls-feed" else None,
+                                     "address": "127.0.0.1" if scheme != "tls-feed" else None,
+                                     "resolver_branch": "fixture_literal" if scheme == "https"
+                                     else "numeric_literal" if scheme == "http" else "no_transport",
+                                     "proof": "../../../../network-proof.json"},
                       passed=rss <= RSS_LIMIT and host <= HOST_NS_LIMIT)
         if scheme == "tls-feed":
             report.update(tls_feed_ns=request, entropy_bearing_call_upper_bound_ns=opened,
-                          transport_wait_ns=0, entropy_ns=None)
+                          handshake_call_upper_bound_ns=opened)
+        elif scheme == "https":
+            report["handshake_request_upper_bound_ns"] = request
     except (OSError, ValueError, KeyError, TypeError, Empty, subprocess.TimeoutExpired) as error:
         report["error"] = str(error)
         report["passed"] = False
@@ -207,6 +233,36 @@ def command_path(events, name):
 def run(args, root):
     target = args.target
     b3.require(b3.TARGETS.get(platform.system()) == target, "目标须等于当前宿主")
+    # Bind the zero external waits to the actual branches, not a prose assertion.
+    branches = {
+        "core/rust/crates/xiao-runtime-http/src/http/client/mod.rs": [
+            'None if super::fixture::local_name(target.origin.host.as_str())',
+            'dns::Addresses::literal(std::net::Ipv4Addr::LOCALHOST.into())?',
+            'Some(addresses) => addresses,', 'None => dns::resolve('],
+        "core/rust/crates/xiao-runtime-http/src/http/fixture.rs": [
+            'const NAME: &str = "server.xiao.test";',
+            'name == NAME', 'fixture.tls', 'socket.peer_addr()?.ip().is_loopback()'],
+        "core/rust/crates/xiao-runtime-http/src/http/client/dns.rs": [
+            'pub(super) fn literal('],
+        "core/rust/crates/xiao-driver/src/bin/b3_module_performance.rs": [
+            'xiao_runtime_http::b8_evidence::with_loopback(true, |_| {}, run)',
+            'TcpListener::bind((Ipv4Addr::LOCALHOST, 0))'],
+    }
+    proof = {}
+    for name, markers in branches.items():
+        path = b3.REPO / name
+        source = path.read_text(encoding="utf-8")
+        b3.require(all(marker in source for marker in markers), "网络分界源码已变化")
+        proof[name] = {"identity": common.identity(path), "branches": markers}
+    evidence.write_json(root / "network-proof.json", {
+        "sources": proof,
+        "http": {"target": "127.0.0.1", "resolver": "numeric literal bypass"},
+        "https": {"target": "server.xiao.test", "fixture_env": "XIAO_B8_TEST_LOOPBACK_TLS=1",
+                  "mapped_literal": "127.0.0.1", "resolver": "fixture literal bypass"},
+        "tls-feed": {"target": None, "socket_operations": 0},
+        "external_dns_ns": 0, "external_transport_ns": 0,
+        "loopback_wait": "request_ns is an inclusive upper bound, not an exact poll duration",
+    })
     env = {key: value for key, value in os.environ.items()
            if key != "XIAO_ACTIVE_ENV" and not key.startswith("RUST_BIGDECIMAL_")}
     env.update(XIAO_TARGET_TRIPLE=target, XIAO_STDLIB_ROOT=str(b3.REPO / "stdlib"),
@@ -264,8 +320,9 @@ def run(args, root):
                 if not image.is_file() or (mode != "vm" and build_exit):
                     group["sizes"][kib] = {"state": "build_failed", "build_exit": build_exit}
                     continue
-                modules = (["tls,time"] if scheme == "tls-feed"
-                           else ["http,args,time", "b8-performance"])
+                modules = (["tls,time,csprng"] if scheme == "tls-feed"
+                           else ["http,args,time" + (",csprng" if scheme == "https" else ""),
+                                 "b8-performance"])
                 command = ([str(runner), "vm", str(image), str(MASK[scheme]), *modules]
                            if mode == "vm" else [str(image)])
                 paths = [task / mode / str(i) for i in range(1, PROCESSES + 1)]
@@ -301,7 +358,7 @@ def main():
     args = parser.parse_args()
     root = args.output_dir.resolve()
     root.mkdir(parents=True)
-    report = {"schema": 1, "target": args.target, "passed": False,
+    report = {"schema": 2, "kind": "performance", "target": args.target, "passed": False,
               "processes_per_size": PROCESSES, "rss_limit_bytes": RSS_LIMIT,
               "host_work_limit_ns": HOST_NS_LIMIT}
     try:
@@ -312,7 +369,13 @@ def main():
         report["http_exchange_checks_passed"] = (
             all(group["passed"] for groups in report["matrix"].values() for group in groups.values())
             and pressure["passed"])
-        report["external_wait_and_entropy_breakdown"] = "not_measured"
+        report["external_wait_and_entropy_breakdown"] = {
+            "external_dns_ns": 0, "external_transport_ns": 0,
+            "network_proof": "network-proof.json",
+            "transport_wait_ns": "inclusive loopback request upper bound; no subtraction from host limit",
+            "entropy_ns": "same-process std.csprng.read(32); excludes TLS internal entropy",
+            "host_work": "unchanged max API duration including loopback wait and TLS internal entropy",
+        }
         report["passed"] = report["http_exchange_checks_passed"]
     except (OSError, ValueError, KeyError, subprocess.SubprocessError) as error:
         report["error"] = str(error)

@@ -11,8 +11,9 @@
     "historical_ci_run": 48938081181,
     "historical_actual_b8_attempt": 1,
     "ci_run": 48958840197,
-    "actual_b8_attempt": 2,
-    "three_platform_tutorials_pressure_performance": "success; see close/ci-run.json steps and close/ci-jobs.json"
+    "actual_b8_attempt": 1,
+    "three_platform_tutorials_pressure_performance": "success; see close/ci-run.json steps and close/ci-jobs.json",
+    "artifact_provenance": "../entry-20261212-b8-4d-fix/artifact-provenance.json"
   },
   "new_macos_execution": true,
   "commit": false,
@@ -288,6 +289,38 @@
         "attempt": 2,
         "conclusion": "success",
         "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/48958840197/job/150614179224"
+      }
+    ],
+    "final_run_attempt": 2,
+    "attempt_scope": "final run status and listed attempt-2 jobs only; B8 artifacts use artifact_provenance",
+    "artifact_provenance": "../entry-20261212-b8-4d-fix/artifact-provenance.json",
+    "artifacts": [
+      {
+        "platform": "Windows",
+        "artifact_id": 16613461214,
+        "artifact_name": "b8-native-Windows-48958840197-1",
+        "attempt": 1,
+        "job_id": 150583076258,
+        "conclusion": "success",
+        "identity_evidence": "../entry-20261212-b8-4a-delta/logs/artifact-Windows/performance/identity.json"
+      },
+      {
+        "platform": "Linux",
+        "artifact_id": 16612101948,
+        "artifact_name": "b8-native-Linux-48958840197-1",
+        "attempt": 1,
+        "job_id": 150583076301,
+        "conclusion": "success",
+        "identity_evidence": "../entry-20261212-b8-4a-delta/logs/artifact-Linux/performance/identity.json"
+      },
+      {
+        "platform": "macOS",
+        "artifact_id": 16613515166,
+        "artifact_name": "b8-native-macOS-48958840197-1",
+        "attempt": 1,
+        "job_id": 150583076437,
+        "conclusion": "success",
+        "identity_evidence": "../entry-20261212-b8-4a-delta/logs/artifact-macOS/performance/identity.json"
       }
     ]
   },

@@ -1,0 +1,50 @@
+{
+  "batch": "B8-4D-FIX",
+  "local": {
+    "windows": {
+      "samples": 120,
+      "passed": true,
+      "max_host_ns": 27497700,
+      "max_rss_bytes": 10297344,
+      "entropy_ns": {
+        "http": {
+          "min": 0,
+          "max": 0
+        },
+        "https": {
+          "min": 322600,
+          "max": 742600
+        },
+        "tls-feed": {
+          "min": 336200,
+          "max": 727300
+        }
+      }
+    },
+    "wsl": {
+      "samples": 120,
+      "passed": true,
+      "max_host_ns": 50838101,
+      "max_rss_bytes": 7798784,
+      "entropy_ns": {
+        "http": {
+          "min": 0,
+          "max": 0
+        },
+        "https": {
+          "min": 20918,
+          "max": 179658
+        },
+        "tls-feed": {
+          "min": 27781,
+          "max": 236582
+        }
+      }
+    }
+  },
+  "ci_artifacts": "artifact-provenance.json",
+  "three_platform_final": "pending subsequent full CI",
+  "delta_report_changed": false,
+  "commit": false,
+  "push": false
+}

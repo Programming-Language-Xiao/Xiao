@@ -6,7 +6,7 @@ B8-4C-CLOSE 于 2026-12-12 签收。`stdlib.http`、`rust.xiao-runtime-http` 与
 
 已通过 GitHub CLI/API 独立核实 [维护回归 48958840197](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/48958840197)，head `265561e21ba86a9b10b7796a22afbdef5483a523`，最终 attempt 2，completed / success，六作业全部 success。attempt 1 曾 cancelled；最终 Linux workspace default tests job `150614177194` 重跑成功，Run default workspace tests 步骤 success，完成于 2026-12-12T11:43:36Z。
 
-| 平台 | attempt 2 Native differential job | B5D 教程/性能 | B8 教程/压力/性能及证据上传 |
+| 平台 | attempt 2 Native differential job（最终状态） | B5D 教程/性能 | B8 教程/压力/性能步骤状态 |
 |---|---|---|---|
 | Windows | 150614178841 | success | success |
 | Linux | 150614178904 | success | success |
@@ -33,3 +33,15 @@ Windows CLI 的已实测结果为 245 pass / 13 fail / 5 skip：12 个 activatio
 本次运行 bun run check:docs、bun run check:usedocs、bun run check:layout、git diff --check。命令、退出码、时间及原始 stdout/stderr 保存在 close/，结果写入 verification.json 与 signoff.json。历史门禁保留于 historical_gates，不作为本次执行结果。
 
 check:docs 退出 1：既有 docs/DevDocs/assets/ci-ops/entry-20261212-two-tier/logs/rust-cache-README.md 存在 ./.github/workflows/ 失效链接及缺少标题（A0-DOCS-001）；非本批变更，未越界修复。UseDocs、layout、git diff --check 均退出 0。本次 B8-4C 已签收，但仓库文档门禁非全绿。
+
+## B8-4D-FIX 工件身份更正
+
+最终 run attempt 2 success 与可下载 B8 工件的来源分别登记。三份工件均来自同 head 的 attempt 1，不将其数值归于 attempt 2。Linux workspace 重跑作业为 attempt 2 / `150614177194`。上表仅表示最终 attempt 2 作业状态。
+
+| 平台 | artifact ID / 名称 | 实际 attempt | 实际 job |
+| --- | --- | ---: | ---: |
+| Windows | 16613461214 / `b8-native-Windows-48958840197-1` | 1 | 150583076258 |
+| Linux | 16612101948 / `b8-native-Linux-48958840197-1` | 1 | 150583076301 |
+| macOS | 16613515166 / `b8-native-macOS-48958840197-1` | 1 | 150583076437 |
+
+API 原始响应、工件内部身份交叉核对见 [4D-FIX 回执](../entry-20261212-b8-4d-fix/README.md)与[机器工件来源](../entry-20261212-b8-4d-fix/artifact-provenance.json)。历史性能口径见 [4B-2](../entry-20261209-b8-4b2/README.md)，新增分项证据另见 4D-FIX。delta 报告结论由原复审会话更新。
