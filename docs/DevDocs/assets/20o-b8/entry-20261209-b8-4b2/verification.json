@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "batch": "B8-4B-2",
+  "recorded_on": "2026-12-09",
+  "reproduced_on": "2026-12-12",
+  "status": "local_pass_three_platform_ci_pending",
+  "thresholds": {
+    "vm_doubling": 3.0,
+    "native_doubling": 3.5,
+    "rss_bytes": 67108864,
+    "host_work_ns": 250000000,
+    "cancel_median_ms": 100,
+    "cancel_max_ms": 1000,
+    "processes_per_size": 5
+  },
+  "local": {
+    "windows": {
+      "target": "x86_64-pc-windows-msvc",
+      "performance_passed": true,
+      "pressure_passed": true,
+      "cancellation": {
+        "attempts": [
+          {
+            "cleanup_ms": 0.93,
+            "directory": "cancel-1"
+          },
+          {
+            "cleanup_ms": 0.843,
+            "directory": "cancel-2"
+          },
+          {
+            "cleanup_ms": 0.767,
+            "directory": "cancel-3"
+          },
+          {
+            "cleanup_ms": 0.751,
+            "directory": "cancel-4"
+          },
+          {
+            "cleanup_ms": 0.749,
+            "directory": "cancel-5"
+          }
+        ],
+        "max_ms": 0.93,
+        "median_ms": 0.767,
+        "passed": true
+      },
+      "artifacts": [
+        "windows-performance.json",
+        "windows-performance.zip",
+        "windows-pressure/"
+      ]
+    },
+    "wsl2": {
+      "target": "x86_64-unknown-linux-gnu",
+      "performance_passed": true,
+      "pressure_passed": true,
+      "cancellation": {
+        "attempts": [
+          {
+            "cleanup_ms": 0.3,
+            "directory": "cancel-1"
+          },
+          {
+            "cleanup_ms": 0.3,
+            "directory": "cancel-2"
+          },
+          {
+            "cleanup_ms": 0.231,
+            "directory": "cancel-3"
+          },
+          {
+            "cleanup_ms": 0.26,
+            "directory": "cancel-4"
+          },
+          {
+            "cleanup_ms": 0.266,
+            "directory": "cancel-5"
+          }
+        ],
+        "max_ms": 0.3,
+        "median_ms": 0.266,
+        "passed": true
+      },
+      "artifacts": [
+        "wsl-performance.json",
+        "wsl-performance.zip",
+        "wsl-attempts.zip",
+        "wsl-pressure/"
+      ]
+    }
+  },
+  "reproduction": {
+    "date": "2026-12-12",
+    "command": "tools/gates/b8-pressure.py",
+    "result": "passed",
+    "cancel_median_ms": 0.652,
+    "cancel_max_ms": 0.763,
+    "entries": [
+      "b8_1_http_client",
+      "b8_2_http_server",
+      "b8_3b_http_abi"
+    ]
+  },
+  "ci": {
+    "head": "cf357739",
+    "maintenance": 48938081181,
+    "workspace_gates": 48938081162,
+    "state": "pending_fix_of_doc_links"
+  },
+  "limitations": [
+    "macOS ARM64 未在本机执行",
+    "持续高并发 DoS 未运行",
+    "服务端 TLS 不在 B8 生产范围",
+    "DNS/传输/熵未拆分计时"
+  ]
+}
