@@ -139,6 +139,11 @@ impl HttpRuntime {
         let memory = budget.result(Shared::reserve(&self.allocated).map_err(Into::into))?;
         budget.prepare()?;
         let listener = host::listen(SocketAddr::new(ip, port), &mut budget)?;
+        #[cfg(test)]
+        tests::record_buffers(
+            host::buffer_bytes(&listener).expect("读取监听缓冲"),
+            "listener",
+        );
         let actual = budget.result(listener.local_addr().map_err(|_| Error::Io.into()))?;
         let shared = Shared::new(
             Listener {

@@ -1,0 +1,10 @@
+F7-CARGO command=test locked=true removed=0
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.20s
+     Running unittests src/lib.rs (core/rust/target/debug/deps/xiao_runtime_http-a7a637b5fa59c29f)
+
+thread 'http::client::tests::b8_1_http_client' (28578) panicked at crates/xiao-runtime-http/src/http/client/tests/resolver.rs:201:9:
+assertion `left == right` failed
+  left: 0
+ right: 1
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+error: test failed, to rerun pass `-p xiao-runtime-http --lib`

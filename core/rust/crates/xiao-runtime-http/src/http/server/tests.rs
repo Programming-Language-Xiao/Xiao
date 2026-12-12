@@ -24,14 +24,36 @@ const CANCELLED: &str = "X09-DRIVER-001";
 type Outcome<T> = Result<T, &'static str>;
 
 thread_local! {
-    /// 记录客户端对端所见的真实服务端缓冲上界。
-    static PEAK_SOCKET_BYTES: Cell<usize> = const { Cell::new(0) };
+    /// 分别记录 listener 和 accepted 的真实服务端缓冲上界。
+    static PEAK_SOCKET_BYTES: Cell<[usize; 2]> = const { Cell::new([0; 2]) };
 }
 
-/// 记录实际 socket 选项并检查预算。
-pub(super) fn record_buffers(bytes: usize) {
-    assert!(bytes <= 512 * 1024);
-    PEAK_SOCKET_BYTES.set(PEAK_SOCKET_BYTES.get().max(bytes));
+/// 记录实际 socket 选项；只有已连接 socket 参与冻结预算断言。
+pub(super) fn record_buffers(buffers: host::BufferBytes, role: &str) {
+    let bytes = buffers.rcvbuf + buffers.sndbuf;
+    if role == "accepted" {
+        assert!(
+            bytes <= 512 * 1024,
+            "bytes={bytes} SO_RCVBUF={} SO_SNDBUF={} platform={}-{} socket={role}",
+            buffers.rcvbuf,
+            buffers.sndbuf,
+            std::env::consts::OS,
+            std::env::consts::ARCH
+        );
+    }
+    let mut peaks = PEAK_SOCKET_BYTES.get();
+    let peak = &mut peaks[usize::from(role == "accepted")];
+    if bytes > *peak {
+        println!(
+            "server-socket-buffer bytes={bytes} SO_RCVBUF={} SO_SNDBUF={} platform={}-{} socket={role}",
+            buffers.rcvbuf,
+            buffers.sndbuf,
+            std::env::consts::OS,
+            std::env::consts::ARCH
+        );
+    }
+    *peak = (*peak).max(bytes);
+    PEAK_SOCKET_BYTES.set(peaks);
 }
 
 /// 生成实际宿主时钟和隔离停机入口。
@@ -122,7 +144,7 @@ fn b8_2_http_server() {
         assert_eq!(limits::server_snapshot(), [0; 2]);
         assert_eq!(limits::snapshot(), [0; 6]);
     }
-    println!("server-socket-buffer-peak={}", PEAK_SOCKET_BYTES.get());
+    println!("server-socket-buffer-peak={}", PEAK_SOCKET_BYTES.get()[1]);
 }
 
 /// N11、端口零、IPv4 与 IPv6 回环、独占绑定和监听器额度。

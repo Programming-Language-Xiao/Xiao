@@ -80,7 +80,8 @@ pub(super) fn remember_resolver_socket(socket: host::Socket) {
 }
 
 /// 记录客户端真实 socket 选项之和。
-pub(super) fn record_buffers(bytes: usize) {
+pub(super) fn record_buffers(buffers: host::BufferBytes) {
+    let bytes = buffers.rcvbuf + buffers.sndbuf;
     PEAK_SOCKET_BYTES.set(PEAK_SOCKET_BYTES.get().max(bytes));
 }
 

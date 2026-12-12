@@ -226,6 +226,7 @@ impl Shared {
         #[cfg(test)]
         super::tests::record_buffers(
             host::buffer_bytes(&connection.socket).expect("读取服务端缓冲"),
+            "accepted",
         );
         state.connections[index] = Some(connection);
         Ok(())

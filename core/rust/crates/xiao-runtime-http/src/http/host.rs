@@ -590,22 +590,44 @@ fn buffers(fd: Socket) -> io::Result<()> {
     set_option(fd, SO_SNDBUF, BUFFER_BYTES)
 }
 
-/// 读取回环验收客户端的实际双向缓冲大小。
+/// 保留 getsockopt 的两个方向，避免求和后丢失失败证据。
 #[cfg(test)]
-pub(super) fn buffer_bytes(stream: &TcpStream) -> io::Result<usize> {
+#[derive(Clone, Copy, Debug)]
+pub(super) struct BufferBytes {
+    pub(super) rcvbuf: usize,
+    pub(super) sndbuf: usize,
+}
+
+#[cfg(test)]
+#[cfg(unix)]
+pub(super) fn buffer_bytes(socket: &impl std::os::fd::AsRawFd) -> io::Result<BufferBytes> {
+    buffer_options(raw_socket(socket))
+}
+
+#[cfg(test)]
+#[cfg(windows)]
+pub(super) fn buffer_bytes(
+    socket: &impl std::os::windows::io::AsRawSocket,
+) -> io::Result<BufferBytes> {
+    buffer_options(raw_socket(socket))
+}
+
+/// 回读同一个存活描述符的双向缓冲。
+#[cfg(test)]
+fn buffer_options(fd: Socket) -> io::Result<BufferBytes> {
     #[cfg(unix)]
     use libc::{SO_RCVBUF, SO_SNDBUF, SOL_SOCKET, getsockopt};
     #[cfg(windows)]
     use windows_sys::Win32::Networking::WinSock::{SO_RCVBUF, SO_SNDBUF, SOL_SOCKET, getsockopt};
 
-    let mut total = 0;
-    for name in [SO_RCVBUF, SO_SNDBUF] {
+    let mut values = [0usize; 2];
+    for (index, name) in [SO_RCVBUF, SO_SNDBUF].into_iter().enumerate() {
         let mut value = 0_i32;
         let mut size = size_of::<i32>() as _;
         // SAFETY: 套接字在调用期间存活，value 和 size 提供可写的选项输出。
         let result = unsafe {
             getsockopt(
-                raw_socket(stream) as _,
+                fd as _,
                 SOL_SOCKET,
                 name,
                 (&raw mut value).cast(),
@@ -615,9 +637,12 @@ pub(super) fn buffer_bytes(stream: &TcpStream) -> io::Result<usize> {
         if result < 0 {
             return Err(last_error());
         }
-        total += value as usize;
+        values[index] = value as usize;
     }
-    Ok(total)
+    Ok(BufferBytes {
+        rcvbuf: values[0],
+        sndbuf: values[1],
+    })
 }
 
 /// 把已批准的数值地址交给非阻塞 connect。

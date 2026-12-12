@@ -1,0 +1,82 @@
+[
+  {
+    "run": 48980584327,
+    "attempt": 1,
+    "artifact": 16619825313,
+    "zip_sha256": "c852f8fb550d11251ceed41ee28890805c59f04dd2eb4094f84ccc2b42d85f96",
+    "scanned_text_files": 93,
+    "panics": [
+      {
+        "path": "pressure/cancel-1/http-client-tests-b8_1_http_client.stderr.log",
+        "text": "F7-CARGO command=test locked=true removed=0\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.12s\n     Running unittests src/lib.rs (core/rust/target/debug/deps/xiao_runtime_http-a7a637b5fa59c29f)\n\nthread 'http::client::tests::b8_1_http_client' (27683) panicked at crates/xiao-runtime-http/src/http/client/tests/resolver.rs:201:9:\nassertion `left == right` failed\n  left: 0\n right: 1\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\nerror: test failed, to rerun pass `-p xiao-runtime-http --lib`\n"
+      }
+    ],
+    "server_buffer_assertion_matches": [],
+    "server_result": {
+      "exit": 0,
+      "argv": [
+        "cargo",
+        "+1.96.0",
+        "test",
+        "--locked",
+        "--offline",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-p",
+        "xiao-runtime-http",
+        "--lib",
+        "--",
+        "http::server::tests::b8_2_http_server",
+        "--exact",
+        "--nocapture"
+      ],
+      "exact_passes": 1,
+      "counts": [
+        1,
+        0,
+        0
+      ]
+    },
+    "server_stdout": "\nrunning 1 test\nserver-socket-buffer-peak=392384\ntest http::server::tests::b8_2_http_server ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 7.27s\n\n"
+  },
+  {
+    "run": 48980584327,
+    "attempt": 2,
+    "artifact": 16627326046,
+    "zip_sha256": "6b54207284b1b4c5af3e79c9be34df87db6220d4cd5ada0b0a217d5a8776890c",
+    "scanned_text_files": 93,
+    "panics": [
+      {
+        "path": "pressure/cancel-1/http-client-tests-b8_1_http_client.stderr.log",
+        "text": "F7-CARGO command=test locked=true removed=0\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.20s\n     Running unittests src/lib.rs (core/rust/target/debug/deps/xiao_runtime_http-a7a637b5fa59c29f)\n\nthread 'http::client::tests::b8_1_http_client' (28578) panicked at crates/xiao-runtime-http/src/http/client/tests/resolver.rs:201:9:\nassertion `left == right` failed\n  left: 0\n right: 1\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\nerror: test failed, to rerun pass `-p xiao-runtime-http --lib`\n"
+      }
+    ],
+    "server_buffer_assertion_matches": [],
+    "server_result": {
+      "exit": 0,
+      "argv": [
+        "cargo",
+        "+1.96.0",
+        "test",
+        "--locked",
+        "--offline",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "-p",
+        "xiao-runtime-http",
+        "--lib",
+        "--",
+        "http::server::tests::b8_2_http_server",
+        "--exact",
+        "--nocapture"
+      ],
+      "exact_passes": 1,
+      "counts": [
+        1,
+        0,
+        0
+      ]
+    },
+    "server_stdout": "\nrunning 1 test\nserver-socket-buffer-peak=392384\ntest http::server::tests::b8_2_http_server ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 6.96s\n\n"
+  }
+]
