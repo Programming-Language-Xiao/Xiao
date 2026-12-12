@@ -1,0 +1,47 @@
+{
+  "argv": [
+    "/home/runner/work/_temp/b8-native-48958840197-1/performance/https/16/o0",
+    "https://server.xiao.test:36161/sample"
+  ],
+  "argv_prefix": [
+    "/home/runner/work/_temp/b8-native-48958840197-1/performance/https/16/o0"
+  ],
+  "baseline": {
+    "event": "baseline",
+    "memory": {
+      "current_bytes": 2658304,
+      "current_raw": 2596,
+      "method": "proc-vmrss-vmhwm",
+      "peak_bytes": 2658304,
+      "peak_raw": 2596,
+      "unit": "KiB"
+    },
+    "pid": 52305
+  },
+  "body_bytes": 16384,
+  "client_close_ns": 8040,
+  "client_open_ns": 28392,
+  "entropy_ns": null,
+  "exit": 0,
+  "external_dns_ns": 0,
+  "host_work_upper_bound_ns": 41962102,
+  "incremental_rss_bytes": 4427776,
+  "measured": {
+    "event": "sample",
+    "memory": {
+      "current_bytes": 5939200,
+      "current_raw": 5800,
+      "method": "proc-vmrss-vmhwm",
+      "peak_bytes": 7086080,
+      "peak_raw": 6920,
+      "unit": "KiB"
+    },
+    "repeats": 1,
+    "seconds": 0.042653923
+  },
+  "passed": true,
+  "request_ns": 41962102,
+  "response_body_ns": 390100,
+  "response_close_ns": 4435,
+  "transport_wait_ns": null
+}

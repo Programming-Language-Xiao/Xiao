@@ -1,0 +1,48 @@
+{
+  "argv": [
+    "D:\\a\\_temp\\b8-native-48958840197-1\\performance\\tls-feed\\16\\o0.exe"
+  ],
+  "argv_prefix": [
+    "D:\\a\\_temp\\b8-native-48958840197-1\\performance\\tls-feed\\16\\o0.exe"
+  ],
+  "baseline": {
+    "event": "baseline",
+    "memory": {
+      "current_bytes": 4202496,
+      "current_raw": 4202496,
+      "method": "working-set/peak-working-set",
+      "peak_bytes": 4202496,
+      "peak_raw": 4202496,
+      "unit": "bytes"
+    },
+    "pid": 3948
+  },
+  "body_bytes": 16384,
+  "client_close_ns": 21100,
+  "client_open_ns": 297800,
+  "entropy_bearing_call_upper_bound_ns": 297800,
+  "entropy_ns": null,
+  "exit": 0,
+  "external_dns_ns": 0,
+  "host_work_upper_bound_ns": 297800,
+  "incremental_rss_bytes": 3579904,
+  "measured": {
+    "event": "sample",
+    "memory": {
+      "current_bytes": 5300224,
+      "current_raw": 5300224,
+      "method": "working-set/peak-working-set",
+      "peak_bytes": 7782400,
+      "peak_raw": 7782400,
+      "unit": "bytes"
+    },
+    "repeats": 1,
+    "seconds": 0.0058899
+  },
+  "passed": true,
+  "request_ns": 127500,
+  "response_body_ns": 0,
+  "response_close_ns": 0,
+  "tls_feed_ns": 127500,
+  "transport_wait_ns": 0
+}

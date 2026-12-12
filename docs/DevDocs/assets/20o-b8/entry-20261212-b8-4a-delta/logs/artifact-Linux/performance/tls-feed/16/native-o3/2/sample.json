@@ -1,0 +1,48 @@
+{
+  "argv": [
+    "/home/runner/work/_temp/b8-native-48958840197-1/performance/tls-feed/16/o3"
+  ],
+  "argv_prefix": [
+    "/home/runner/work/_temp/b8-native-48958840197-1/performance/tls-feed/16/o3"
+  ],
+  "baseline": {
+    "event": "baseline",
+    "memory": {
+      "current_bytes": 2629632,
+      "current_raw": 2568,
+      "method": "proc-vmrss-vmhwm",
+      "peak_bytes": 2629632,
+      "peak_raw": 2568,
+      "unit": "KiB"
+    },
+    "pid": 52428
+  },
+  "body_bytes": 16384,
+  "client_close_ns": 14413,
+  "client_open_ns": 100908,
+  "entropy_bearing_call_upper_bound_ns": 100908,
+  "entropy_ns": null,
+  "exit": 0,
+  "external_dns_ns": 0,
+  "host_work_upper_bound_ns": 100908,
+  "incremental_rss_bytes": 3764224,
+  "measured": {
+    "event": "sample",
+    "memory": {
+      "current_bytes": 5156864,
+      "current_raw": 5036,
+      "method": "proc-vmrss-vmhwm",
+      "peak_bytes": 6393856,
+      "peak_raw": 6244,
+      "unit": "KiB"
+    },
+    "repeats": 1,
+    "seconds": 0.003223111
+  },
+  "passed": true,
+  "request_ns": 53621,
+  "response_body_ns": 0,
+  "response_close_ns": 0,
+  "tls_feed_ns": 53621,
+  "transport_wait_ns": 0
+}

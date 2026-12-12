@@ -1,0 +1,24 @@
+{
+  "exit": 0,
+  "argv": [
+    "/usr/lib/llvm-18/bin/clang",
+    "-target",
+    "x86_64-unknown-linux-gnu",
+    "-std=c11",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "/home/runner/work/Xiao/Xiao/docs/DevDocs/assets/20o-b8/entry-20261208-b8-3b/probe.c",
+    "/home/runner/work/_temp/b8-native-48958840197-1/product/http/libxiao_runtime_http.a",
+    "/home/runner/work/_temp/b8-native-48958840197-1/product/libxiao_runtime.a",
+    "-lgcc_s",
+    "-lutil",
+    "-lrt",
+    "-lpthread",
+    "-lm",
+    "-ldl",
+    "-lc",
+    "-o",
+    "/home/runner/work/_temp/b8-native-48958840197-1/validation/probe"
+  ]
+}

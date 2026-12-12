@@ -1,0 +1,95 @@
+{
+  "binary": {
+    "bytes": 3440472,
+    "path": "/Users/runner/work/_temp/b8-native-48958840197-1/validation/tutorials/client-tls-stdlib-o3/program",
+    "sha256": "ca067982f6ca26264b1d021940f7a3e97fc2eb89f21dc4f74fab25d3cd1af5ce"
+  },
+  "components": [
+    "args",
+    "concurrency",
+    "containers",
+    "env",
+    "http",
+    "rc",
+    "value",
+    "weak"
+  ],
+  "dependencies": [
+    "/usr/lib/libSystem.B.dylib",
+    "/usr/lib/libresolv.9.dylib"
+  ],
+  "llvm": {
+    "bytes": 162962,
+    "path": "/Users/runner/work/_temp/b8-native-48958840197-1/validation/tutorials/client-tls-stdlib-o3/program.ll",
+    "sha256": "cfd59501103a7cda1fab9abe99192e9e2968b55652e658a29948b6088d3ca6c9"
+  },
+  "map": null,
+  "metadata": {
+    "generator_version": 33,
+    "pointer_width": 64,
+    "required_capabilities": 266,
+    "required_features": 0,
+    "runtime_abi_max": 65561,
+    "runtime_abi_min": 65561,
+    "stdlib": {
+      "language_version": "0.1.0",
+      "runtime_abi_major": 1,
+      "runtime_abi_minor": 25,
+      "stdlib_interface_version": 1,
+      "target": "portable"
+    },
+    "target": "aarch64-apple-darwin",
+    "version": 1
+  },
+  "runtime": {
+    "bytes": 35528880,
+    "path": "/Users/runner/work/_temp/b8-native-48958840197-1/product/libxiao_runtime.a",
+    "sha256": "cac52d842b6a9ea953e69b2a09ed500cc6dc93fe54a1704c22c4e064df58eb0d"
+  },
+  "runtime_http": {
+    "bytes": 1786832,
+    "path": "/Users/runner/work/_temp/b8-native-48958840197-1/product/http/libxiao_runtime_http.a",
+    "sha256": "4f46d86edda23b96537741e0911d54cd972adf3707b53ba44fce8d797db0920f"
+  },
+  "symbols": [
+    "xiao_runtime_abi_is_compatible",
+    "xiao_runtime_args_argv",
+    "xiao_runtime_array_new",
+    "xiao_runtime_concurrency_cancellation_check",
+    "xiao_runtime_env_run_native",
+    "xiao_runtime_error_attach_span",
+    "xiao_runtime_error_checkpoint_begin",
+    "xiao_runtime_error_checkpoint_finish",
+    "xiao_runtime_error_checkpoint_reset",
+    "xiao_runtime_error_class",
+    "xiao_runtime_error_clear",
+    "xiao_runtime_error_exit_code",
+    "xiao_runtime_error_push_native_frame",
+    "xiao_runtime_error_report",
+    "xiao_runtime_fatal_abi",
+    "xiao_runtime_http_client_close",
+    "xiao_runtime_http_client_open",
+    "xiao_runtime_http_request_tls",
+    "xiao_runtime_http_response_body",
+    "xiao_runtime_http_response_close",
+    "xiao_runtime_http_response_status",
+    "xiao_runtime_language_context_set",
+    "xiao_runtime_print_values_with_capabilities",
+    "xiao_runtime_release",
+    "xiao_runtime_release_trace_begin",
+    "xiao_runtime_release_trace_flush",
+    "xiao_runtime_retain",
+    "xiao_runtime_string_new",
+    "xiao_runtime_value_array_owned",
+    "xiao_runtime_value_copy",
+    "xiao_runtime_value_int",
+    "xiao_runtime_value_iter_get",
+    "xiao_runtime_value_iter_len",
+    "xiao_runtime_value_none",
+    "xiao_runtime_value_release_strong",
+    "xiao_runtime_value_str_owned",
+    "xiao_runtime_weak_release",
+    "xiao_runtime_weak_retain"
+  ],
+  "verification": "complete"
+}

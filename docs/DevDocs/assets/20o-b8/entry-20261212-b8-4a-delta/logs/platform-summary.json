@@ -1,0 +1,632 @@
+{
+  "Windows": {
+    "platform": "Windows",
+    "samples": 120,
+    "max_rss_bytes": 10436608,
+    "max_host_ns": 3538900,
+    "ratios": [
+      {
+        "scheme": "http",
+        "mode": "native-o0",
+        "sizes": [
+          32,
+          64
+        ],
+        "ratio": 0.9027399986731242,
+        "limit": 3.5
+      },
+      {
+        "scheme": "http",
+        "mode": "native-o3",
+        "sizes": [
+          32,
+          64
+        ],
+        "ratio": 1.0120348493797993,
+        "limit": 3.5
+      },
+      {
+        "scheme": "http",
+        "mode": "vm",
+        "sizes": [
+          32,
+          64
+        ],
+        "ratio": 1.0062133587212507,
+        "limit": 3
+      },
+      {
+        "scheme": "https",
+        "mode": "native-o0",
+        "sizes": [
+          4,
+          8
+        ],
+        "ratio": 1.0991201055873294,
+        "limit": 3.5
+      },
+      {
+        "scheme": "https",
+        "mode": "native-o0",
+        "sizes": [
+          8,
+          16
+        ],
+        "ratio": 1.1023896249449625,
+        "limit": 3.5
+      },
+      {
+        "scheme": "https",
+        "mode": "native-o3",
+        "sizes": [
+          4,
+          8
+        ],
+        "ratio": 1.1264476686614715,
+        "limit": 3.5
+      },
+      {
+        "scheme": "https",
+        "mode": "native-o3",
+        "sizes": [
+          8,
+          16
+        ],
+        "ratio": 1.1457345971563981,
+        "limit": 3.5
+      },
+      {
+        "scheme": "https",
+        "mode": "vm",
+        "sizes": [
+          4,
+          8
+        ],
+        "ratio": 1.022032866707243,
+        "limit": 3
+      },
+      {
+        "scheme": "https",
+        "mode": "vm",
+        "sizes": [
+          8,
+          16
+        ],
+        "ratio": 1.048535016674607,
+        "limit": 3
+      },
+      {
+        "scheme": "tls-feed",
+        "mode": "native-o0",
+        "sizes": [
+          4,
+          8
+        ],
+        "ratio": 1.7712418300653594,
+        "limit": 3.5
+      },
+      {
+        "scheme": "tls-feed",
+        "mode": "native-o0",
+        "sizes": [
+          8,
+          16
+        ],
+        "ratio": 2.243542435424354,
+        "limit": 3.5
+      },
+      {
+        "scheme": "tls-feed",
+        "mode": "native-o3",
+        "sizes": [
+          4,
+          8
+        ],
+        "ratio": 1.6923076923076923,
+        "limit": 3.5
+      },
+      {
+        "scheme": "tls-feed",
+        "mode": "native-o3",
+        "sizes": [
+          8,
+          16
+        ],
+        "ratio": 2.013986013986014,
+        "limit": 3.5
+      },
+      {
+        "scheme": "tls-feed",
+        "mode": "vm",
+        "sizes": [
+          4,
+          8
+        ],
+        "ratio": 1.2424242424242424,
+        "limit": 3
+      },
+      {
+        "scheme": "tls-feed",
+        "mode": "vm",
+        "sizes": [
+          8,
+          16
+        ],
+        "ratio": 1.3102439024390244,
+        "limit": 3
+      }
+    ],
+    "hash_mismatches": [],
+    "cancellation": {
+      "attempts": [
+        {
+          "cleanup_ms": 0.233,
+          "directory": "cancel-1"
+        },
+        {
+          "cleanup_ms": 0.267,
+          "directory": "cancel-2"
+        },
+        {
+          "cleanup_ms": 0.231,
+          "directory": "cancel-3"
+        },
+        {
+          "cleanup_ms": 0.207,
+          "directory": "cancel-4"
+        },
+        {
+          "cleanup_ms": 0.226,
+          "directory": "cancel-5"
+        }
+      ],
+      "max_ms": 0.267,
+      "median_ms": 0.231,
+      "passed": true
+    },
+    "external_wait_and_entropy_breakdown": "not_measured",
+    "ci": {
+      "GITHUB_JOB": "native-regression",
+      "GITHUB_RUN_ATTEMPT": "1",
+      "GITHUB_RUN_ID": "48958840197",
+      "GITHUB_SHA": "265561e21ba86a9b10b7796a22afbdef5483a523",
+      "XIAO_B8_JOB_ID": "150583076258"
+    },
+    "archive_features": {
+      "http": {
+        "features": [],
+        "core_features": []
+      },
+      "https": {
+        "features": [
+          "b8-evidence"
+        ],
+        "core_features": [
+          "tls-test-support"
+        ]
+      }
+    },
+    "pressure_passed": true,
+    "source_manifest_mismatches": []
+  },
+  "Linux": {
+    "platform": "Linux",
+    "samples": 120,
+    "max_rss_bytes": 7753728,
+    "max_host_ns": 43094236,
+    "ratios": [
+      {
+        "scheme": "http",
+        "mode": "native-o0",
+        "sizes": [
+          32,
+          64
+        ],
+        "ratio": 1.2431725093994832,
+        "limit": 3.5
+      },
+      {
+        "scheme": "http",
+        "mode": "native-o3",
+        "sizes": [
+          32,
+          64
+        ],
+        "ratio": 1.1892537091128745,
+        "limit": 3.5
+      },
+      {
+        "scheme": "http",
+        "mode": "vm",
+        "sizes": [
+          32,
+          64
+        ],
+        "ratio": 0.9576087354656486,
+        "limit": 3
+      },
+      {
+        "scheme": "https",
+        "mode": "native-o0",
+        "sizes": [
+          4,
+          8
+        ],
+        "ratio": 1.0118313605840619,
+        "limit": 3.5
+      },
+      {
+        "scheme": "https",
+        "mode": "native-o0",
+        "sizes": [
+          8,
+          16
+        ],
+        "ratio": 1.0045173727316783,
+        "limit": 3.5
+      },
+      {
+        "scheme": "https",
+        "mode": "native-o3",
+        "sizes": [
+          4,
+          8
+        ],
+        "ratio": 0.9979065469488919,
+        "limit": 3.5
+      },
+      {
+        "scheme": "https",
+        "mode": "native-o3",
+        "sizes": [
+          8,
+          16
+        ],
+        "ratio": 1.0062583375728384,
+        "limit": 3.5
+      },
+      {
+        "scheme": "https",
+        "mode": "vm",
+        "sizes": [
+          4,
+          8
+        ],
+        "ratio": 1.005613429817725,
+        "limit": 3
+      },
+      {
+        "scheme": "https",
+        "mode": "vm",
+        "sizes": [
+          8,
+          16
+        ],
+        "ratio": 1.0134621105552755,
+        "limit": 3
+      },
+      {
+        "scheme": "tls-feed",
+        "mode": "native-o0",
+        "sizes": [
+          4,
+          8
+        ],
+        "ratio": 1.9892633462570832,
+        "limit": 3.5
+      },
+      {
+        "scheme": "tls-feed",
+        "mode": "native-o0",
+        "sizes": [
+          8,
+          16
+        ],
+        "ratio": 2.1567216391804096,
+        "limit": 3.5
+      },
+      {
+        "scheme": "tls-feed",
+        "mode": "native-o3",
+        "sizes": [
+          4,
+          8
+        ],
+        "ratio": 2.0403099151921267,
+        "limit": 3.5
+      },
+      {
+        "scheme": "tls-feed",
+        "mode": "native-o3",
+        "sizes": [
+          8,
+          16
+        ],
+        "ratio": 2.372350797967876,
+        "limit": 3.5
+      },
+      {
+        "scheme": "tls-feed",
+        "mode": "vm",
+        "sizes": [
+          4,
+          8
+        ],
+        "ratio": 1.247293214664816,
+        "limit": 3
+      },
+      {
+        "scheme": "tls-feed",
+        "mode": "vm",
+        "sizes": [
+          8,
+          16
+        ],
+        "ratio": 1.8750556442954778,
+        "limit": 3
+      }
+    ],
+    "hash_mismatches": [],
+    "cancellation": {
+      "attempts": [
+        {
+          "cleanup_ms": 0.115,
+          "directory": "cancel-1"
+        },
+        {
+          "cleanup_ms": 0.088,
+          "directory": "cancel-2"
+        },
+        {
+          "cleanup_ms": 0.116,
+          "directory": "cancel-3"
+        },
+        {
+          "cleanup_ms": 0.114,
+          "directory": "cancel-4"
+        },
+        {
+          "cleanup_ms": 0.129,
+          "directory": "cancel-5"
+        }
+      ],
+      "max_ms": 0.129,
+      "median_ms": 0.115,
+      "passed": true
+    },
+    "external_wait_and_entropy_breakdown": "not_measured",
+    "ci": {
+      "GITHUB_JOB": "native-regression",
+      "GITHUB_RUN_ATTEMPT": "1",
+      "GITHUB_RUN_ID": "48958840197",
+      "GITHUB_SHA": "265561e21ba86a9b10b7796a22afbdef5483a523",
+      "XIAO_B8_JOB_ID": "150583076301"
+    },
+    "archive_features": {
+      "http": {
+        "features": [],
+        "core_features": []
+      },
+      "https": {
+        "features": [
+          "b8-evidence"
+        ],
+        "core_features": [
+          "tls-test-support"
+        ]
+      }
+    },
+    "pressure_passed": true,
+    "source_manifest_mismatches": []
+  },
+  "macOS": {
+    "platform": "macOS",
+    "samples": 120,
+    "max_rss_bytes": 7258112,
+    "max_host_ns": 2543834,
+    "ratios": [
+      {
+        "scheme": "http",
+        "mode": "native-o0",
+        "sizes": [
+          32,
+          64
+        ],
+        "ratio": 0.9379286820940851,
+        "limit": 3.5
+      },
+      {
+        "scheme": "http",
+        "mode": "native-o3",
+        "sizes": [
+          32,
+          64
+        ],
+        "ratio": 0.8997596220813385,
+        "limit": 3.5
+      },
+      {
+        "scheme": "http",
+        "mode": "vm",
+        "sizes": [
+          32,
+          64
+        ],
+        "ratio": 0.735655223967736,
+        "limit": 3
+      },
+      {
+        "scheme": "https",
+        "mode": "native-o0",
+        "sizes": [
+          4,
+          8
+        ],
+        "ratio": 1.062346465613516,
+        "limit": 3.5
+      },
+      {
+        "scheme": "https",
+        "mode": "native-o0",
+        "sizes": [
+          8,
+          16
+        ],
+        "ratio": 1.0788960589483085,
+        "limit": 3.5
+      },
+      {
+        "scheme": "https",
+        "mode": "native-o3",
+        "sizes": [
+          4,
+          8
+        ],
+        "ratio": 0.9653625694717965,
+        "limit": 3.5
+      },
+      {
+        "scheme": "https",
+        "mode": "native-o3",
+        "sizes": [
+          8,
+          16
+        ],
+        "ratio": 1.189466899104899,
+        "limit": 3.5
+      },
+      {
+        "scheme": "https",
+        "mode": "vm",
+        "sizes": [
+          4,
+          8
+        ],
+        "ratio": 0.9629720329447922,
+        "limit": 3
+      },
+      {
+        "scheme": "https",
+        "mode": "vm",
+        "sizes": [
+          8,
+          16
+        ],
+        "ratio": 1.0890289270823592,
+        "limit": 3
+      },
+      {
+        "scheme": "tls-feed",
+        "mode": "native-o0",
+        "sizes": [
+          4,
+          8
+        ],
+        "ratio": 1.5183667495975413,
+        "limit": 3.5
+      },
+      {
+        "scheme": "tls-feed",
+        "mode": "native-o0",
+        "sizes": [
+          8,
+          16
+        ],
+        "ratio": 1.863421686746988,
+        "limit": 3.5
+      },
+      {
+        "scheme": "tls-feed",
+        "mode": "native-o3",
+        "sizes": [
+          4,
+          8
+        ],
+        "ratio": 1.4382962962962964,
+        "limit": 3.5
+      },
+      {
+        "scheme": "tls-feed",
+        "mode": "native-o3",
+        "sizes": [
+          8,
+          16
+        ],
+        "ratio": 2.2853684915280423,
+        "limit": 3.5
+      },
+      {
+        "scheme": "tls-feed",
+        "mode": "vm",
+        "sizes": [
+          4,
+          8
+        ],
+        "ratio": 1.1957431543704413,
+        "limit": 3
+      },
+      {
+        "scheme": "tls-feed",
+        "mode": "vm",
+        "sizes": [
+          8,
+          16
+        ],
+        "ratio": 1.3154714285714286,
+        "limit": 3
+      }
+    ],
+    "hash_mismatches": [],
+    "cancellation": {
+      "attempts": [
+        {
+          "cleanup_ms": 0.205,
+          "directory": "cancel-1"
+        },
+        {
+          "cleanup_ms": 0.632,
+          "directory": "cancel-2"
+        },
+        {
+          "cleanup_ms": 0.258,
+          "directory": "cancel-3"
+        },
+        {
+          "cleanup_ms": 0.192,
+          "directory": "cancel-4"
+        },
+        {
+          "cleanup_ms": 0.371,
+          "directory": "cancel-5"
+        }
+      ],
+      "max_ms": 0.632,
+      "median_ms": 0.258,
+      "passed": true
+    },
+    "external_wait_and_entropy_breakdown": "not_measured",
+    "ci": {
+      "GITHUB_JOB": "native-regression",
+      "GITHUB_RUN_ATTEMPT": "1",
+      "GITHUB_RUN_ID": "48958840197",
+      "GITHUB_SHA": "265561e21ba86a9b10b7796a22afbdef5483a523",
+      "XIAO_B8_JOB_ID": "150583076437"
+    },
+    "archive_features": {
+      "http": {
+        "features": [],
+        "core_features": []
+      },
+      "https": {
+        "features": [
+          "b8-evidence"
+        ],
+        "core_features": [
+          "tls-test-support"
+        ]
+      }
+    },
+    "pressure_passed": true,
+    "source_manifest_mismatches": []
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "argv": [
+    "/Users/runner/work/Xiao/Xiao/core/rust/target/release/b3_module_performance",
+    "vm",
+    "/Users/runner/work/_temp/b8-native-48958840197-1/performance/tls-feed/8/workload.xiaoc",
+    "290",
+    "tls,time"
+  ],
+  "argv_prefix": [
+    "/Users/runner/work/Xiao/Xiao/core/rust/target/release/b3_module_performance",
+    "vm",
+    "/Users/runner/work/_temp/b8-native-48958840197-1/performance/tls-feed/8/workload.xiaoc",
+    "290",
+    "tls,time"
+  ],
+  "baseline": {
+    "event": "baseline",
+    "memory": {
+      "current_bytes": 18317312,
+      "current_raw": 18317312,
+      "method": "resident-size/getrusage-ru-maxrss",
+      "peak_bytes": 19152896,
+      "peak_raw": 19152896,
+      "unit": "bytes"
+    },
+    "pid": 83132
+  },
+  "body_bytes": 8192,
+  "client_close_ns": 77709,
+  "client_open_ns": 166833,
+  "entropy_bearing_call_upper_bound_ns": 166833,
+  "entropy_ns": null,
+  "exit": 0,
+  "external_dns_ns": 0,
+  "host_work_upper_bound_ns": 166833,
+  "incremental_rss_bytes": 2146304,
+  "measured": {
+    "event": "sample",
+    "memory": {
+      "current_bytes": 20463616,
+      "current_raw": 20463616,
+      "method": "resident-size/getrusage-ru-maxrss",
+      "peak_bytes": 20463616,
+      "peak_raw": 20463616,
+      "unit": "bytes"
+    },
+    "repeats": 1,
+    "seconds": 0.004919791
+  },
+  "passed": true,
+  "request_ns": 66375,
+  "response_body_ns": 0,
+  "response_close_ns": 0,
+  "tls_feed_ns": 66375,
+  "transport_wait_ns": 0
+}

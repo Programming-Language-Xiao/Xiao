@@ -1,0 +1,57 @@
+{
+  "argv": [
+    "/home/runner/work/Xiao/Xiao/core/rust/target/release/b3_module_performance",
+    "vm",
+    "/home/runner/work/_temp/b8-native-48958840197-1/performance/http/32/workload.xiaoc",
+    "46",
+    "http,args,time",
+    "b8-performance",
+    "http://127.0.0.1:34033/sample"
+  ],
+  "argv_prefix": [
+    "/home/runner/work/Xiao/Xiao/core/rust/target/release/b3_module_performance",
+    "vm",
+    "/home/runner/work/_temp/b8-native-48958840197-1/performance/http/32/workload.xiaoc",
+    "46",
+    "http,args,time",
+    "b8-performance"
+  ],
+  "baseline": {
+    "event": "baseline",
+    "memory": {
+      "current_bytes": 14979072,
+      "current_raw": 14628,
+      "method": "proc-vmrss-vmhwm",
+      "peak_bytes": 19386368,
+      "peak_raw": 18932,
+      "unit": "KiB"
+    },
+    "pid": 52049
+  },
+  "body_bytes": 32768,
+  "client_close_ns": 71890,
+  "client_open_ns": 96823,
+  "entropy_ns": 0,
+  "exit": 0,
+  "external_dns_ns": 0,
+  "host_work_upper_bound_ns": 807513,
+  "incremental_rss_bytes": 5005312,
+  "measured": {
+    "event": "sample",
+    "memory": {
+      "current_bytes": 17371136,
+      "current_raw": 16964,
+      "method": "proc-vmrss-vmhwm",
+      "peak_bytes": 19984384,
+      "peak_raw": 19516,
+      "unit": "KiB"
+    },
+    "repeats": 1,
+    "seconds": 0.002483149
+  },
+  "passed": true,
+  "request_ns": 488330,
+  "response_body_ns": 807513,
+  "response_close_ns": 69575,
+  "transport_wait_ns": null
+}

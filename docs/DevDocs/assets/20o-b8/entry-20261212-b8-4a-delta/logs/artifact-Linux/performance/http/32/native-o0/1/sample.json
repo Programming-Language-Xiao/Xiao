@@ -1,0 +1,47 @@
+{
+  "argv": [
+    "/home/runner/work/_temp/b8-native-48958840197-1/performance/http/32/o0",
+    "http://127.0.0.1:60907/sample"
+  ],
+  "argv_prefix": [
+    "/home/runner/work/_temp/b8-native-48958840197-1/performance/http/32/o0"
+  ],
+  "baseline": {
+    "event": "baseline",
+    "memory": {
+      "current_bytes": 2629632,
+      "current_raw": 2568,
+      "method": "proc-vmrss-vmhwm",
+      "peak_bytes": 2629632,
+      "peak_raw": 2568,
+      "unit": "KiB"
+    },
+    "pid": 52053
+  },
+  "body_bytes": 32768,
+  "client_close_ns": 9041,
+  "client_open_ns": 31263,
+  "entropy_ns": 0,
+  "exit": 0,
+  "external_dns_ns": 0,
+  "host_work_upper_bound_ns": 678042,
+  "incremental_rss_bytes": 4526080,
+  "measured": {
+    "event": "sample",
+    "memory": {
+      "current_bytes": 4612096,
+      "current_raw": 4504,
+      "method": "proc-vmrss-vmhwm",
+      "peak_bytes": 7155712,
+      "peak_raw": 6988,
+      "unit": "KiB"
+    },
+    "repeats": 1,
+    "seconds": 0.00141993
+  },
+  "passed": true,
+  "request_ns": 311262,
+  "response_body_ns": 678042,
+  "response_close_ns": 3963,
+  "transport_wait_ns": null
+}

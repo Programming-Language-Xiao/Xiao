@@ -1,0 +1,64 @@
+{
+  "base": "3f71366208bcf86a0cda5dbc239efc5d2b4fa31e",
+  "target": "0ec4e89d335cd8e6c419f36059f04111ce3e76e5",
+  "tree": "d37f32a225423d1ad97364b4e66c3d45c298a83f",
+  "workspace_head": "2df83ea575487366a94b629687d417ca0a487c03",
+  "files": [
+    {
+      "path": "core/rust/Cargo.lock",
+      "sha256": "b08bb85981ba3659c34afa2e07072c029daa4c6f2149652625dd54451ff89eab"
+    },
+    {
+      "path": "tests/benchmarks/Cargo.lock",
+      "sha256": "9351703578a53ac3a8ddf52455da326cd009df293bd3947202ab7f14772ce0fe"
+    },
+    {
+      "path": "core/rust/crates/xiao-runtime-http/src/http/client/transport.rs",
+      "sha256": "8693e89b727b60439f924638d7477ad820039c675b5ae8be5efc95ddac0d08f0"
+    },
+    {
+      "path": "core/rust/crates/xiao-runtime-http/src/http/host.rs",
+      "sha256": "6ed403b8ee4387f6cbf7bd67437f09ccd6aa794c2fb04273d60ba0f2be8391fc"
+    },
+    {
+      "path": "core/rust/crates/xiao-runtime-http/src/http/client/tests.rs",
+      "sha256": "ef1bcfa31ba148279cec4b9ceb3c0c3cb6ac42982dd4466c087a8fdc49cd8e9c"
+    },
+    {
+      "path": "core/rust/crates/xiao-driver/Cargo.toml",
+      "sha256": "4a8ee9ea2b12018879b3f58e7fea717384131a6ee8d91f704a325ea220870b7b"
+    },
+    {
+      "path": "core/rust/crates/xiao-driver/src/bin/b3_module_performance.rs",
+      "sha256": "0c2f9cec5995844379f8f535f799e3ce43b2b191e93f1a17c5c180b411e12585"
+    },
+    {
+      "path": ".github/workflows/maintenance-regression.yml",
+      "sha256": "3d36a4e8f4e4876b257ce40b291fe9a4f264258906a627ffd37b295c4ee1b768"
+    },
+    {
+      "path": ".github/workflows/workspace-gates.yml",
+      "sha256": "721045e5e143bef202e7925f5ea9ba4582582e948a9469b33c73484013cb2f46"
+    },
+    {
+      "path": "docs/module-registry.json",
+      "sha256": "718b5c87991df3d9f0dce1ba2f8d89ffb93fb2ef193538f44787967b177abd65"
+    },
+    {
+      "path": "docs/UseDocs/library/http.md",
+      "sha256": "e6e103ff72e07a4751d9511a671d03101f4648f96d2014d6cf1232196f1ccf28"
+    },
+    {
+      "path": "tools/gates/b8-native.py",
+      "sha256": "336b8530bfccfef4f0ca89d57b66143f87304cd7ec70c0aa8806316ab4000171"
+    },
+    {
+      "path": "tools/gates/b8-pressure.py",
+      "sha256": "cc11204ac6a3e01d0cd0f555df51b188a5eba029f5ebf0b5ef67477e24a8345e"
+    },
+    {
+      "path": "tools/gates/b8-performance.py",
+      "sha256": "9ecf707a4b72a3d8ff65f0f743abf7b2a6098b41447c0a2bebc545a27c0aeac7"
+    }
+  ]
+}

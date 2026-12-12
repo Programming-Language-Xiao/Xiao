@@ -1,0 +1,24 @@
+{
+  "exit": 0,
+  "argv": [
+    "D:\\a\\_temp\\msys64\\ucrt64\\bin\\clang.exe",
+    "-target",
+    "x86_64-pc-windows-msvc",
+    "-std=c11",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "D:\\a\\Xiao\\Xiao\\docs\\DevDocs\\assets\\20o-b8\\entry-20261208-b8-3b\\probe.c",
+    "D:\\a\\_temp\\b8-native-48958840197-1\\product\\http\\xiao_runtime_http.lib",
+    "D:\\a\\_temp\\b8-native-48958840197-1\\product\\xiao_runtime.lib",
+    "-lkernel32",
+    "-lntdll",
+    "-luserenv",
+    "-lws2_32",
+    "-ldbghelp",
+    "-Wl,bcrypt.lib,advapi32.lib,iphlpapi.lib",
+    "-Wl,/NODEFAULTLIB:msvcrt,/NODEFAULTLIB:libucrt,ucrt.lib",
+    "-o",
+    "D:\\a\\_temp\\b8-native-48958840197-1\\validation\\probe.exe"
+  ]
+}

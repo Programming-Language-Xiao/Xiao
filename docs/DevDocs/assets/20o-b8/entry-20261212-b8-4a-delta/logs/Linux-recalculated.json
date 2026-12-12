@@ -1,0 +1,187 @@
+{
+  "platform": "Linux",
+  "samples": 120,
+  "max_rss_bytes": 7753728,
+  "max_host_ns": 43094236,
+  "ratios": [
+    {
+      "scheme": "http",
+      "mode": "native-o0",
+      "sizes": [
+        32,
+        64
+      ],
+      "ratio": 1.2431725093994832,
+      "limit": 3.5
+    },
+    {
+      "scheme": "http",
+      "mode": "native-o3",
+      "sizes": [
+        32,
+        64
+      ],
+      "ratio": 1.1892537091128745,
+      "limit": 3.5
+    },
+    {
+      "scheme": "http",
+      "mode": "vm",
+      "sizes": [
+        32,
+        64
+      ],
+      "ratio": 0.9576087354656486,
+      "limit": 3
+    },
+    {
+      "scheme": "https",
+      "mode": "native-o0",
+      "sizes": [
+        4,
+        8
+      ],
+      "ratio": 1.0118313605840619,
+      "limit": 3.5
+    },
+    {
+      "scheme": "https",
+      "mode": "native-o0",
+      "sizes": [
+        8,
+        16
+      ],
+      "ratio": 1.0045173727316783,
+      "limit": 3.5
+    },
+    {
+      "scheme": "https",
+      "mode": "native-o3",
+      "sizes": [
+        4,
+        8
+      ],
+      "ratio": 0.9979065469488919,
+      "limit": 3.5
+    },
+    {
+      "scheme": "https",
+      "mode": "native-o3",
+      "sizes": [
+        8,
+        16
+      ],
+      "ratio": 1.0062583375728384,
+      "limit": 3.5
+    },
+    {
+      "scheme": "https",
+      "mode": "vm",
+      "sizes": [
+        4,
+        8
+      ],
+      "ratio": 1.005613429817725,
+      "limit": 3
+    },
+    {
+      "scheme": "https",
+      "mode": "vm",
+      "sizes": [
+        8,
+        16
+      ],
+      "ratio": 1.0134621105552755,
+      "limit": 3
+    },
+    {
+      "scheme": "tls-feed",
+      "mode": "native-o0",
+      "sizes": [
+        4,
+        8
+      ],
+      "ratio": 1.9892633462570832,
+      "limit": 3.5
+    },
+    {
+      "scheme": "tls-feed",
+      "mode": "native-o0",
+      "sizes": [
+        8,
+        16
+      ],
+      "ratio": 2.1567216391804096,
+      "limit": 3.5
+    },
+    {
+      "scheme": "tls-feed",
+      "mode": "native-o3",
+      "sizes": [
+        4,
+        8
+      ],
+      "ratio": 2.0403099151921267,
+      "limit": 3.5
+    },
+    {
+      "scheme": "tls-feed",
+      "mode": "native-o3",
+      "sizes": [
+        8,
+        16
+      ],
+      "ratio": 2.372350797967876,
+      "limit": 3.5
+    },
+    {
+      "scheme": "tls-feed",
+      "mode": "vm",
+      "sizes": [
+        4,
+        8
+      ],
+      "ratio": 1.247293214664816,
+      "limit": 3
+    },
+    {
+      "scheme": "tls-feed",
+      "mode": "vm",
+      "sizes": [
+        8,
+        16
+      ],
+      "ratio": 1.8750556442954778,
+      "limit": 3
+    }
+  ],
+  "hash_mismatches": [],
+  "cancellation": {
+    "attempts": [
+      {
+        "cleanup_ms": 0.115,
+        "directory": "cancel-1"
+      },
+      {
+        "cleanup_ms": 0.088,
+        "directory": "cancel-2"
+      },
+      {
+        "cleanup_ms": 0.116,
+        "directory": "cancel-3"
+      },
+      {
+        "cleanup_ms": 0.114,
+        "directory": "cancel-4"
+      },
+      {
+        "cleanup_ms": 0.129,
+        "directory": "cancel-5"
+      }
+    ],
+    "max_ms": 0.129,
+    "median_ms": 0.115,
+    "passed": true
+  },
+  "external_wait_and_entropy_breakdown": "not_measured"
+}

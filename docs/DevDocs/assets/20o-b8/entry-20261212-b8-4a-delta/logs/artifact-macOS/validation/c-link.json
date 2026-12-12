@@ -1,0 +1,21 @@
+{
+  "exit": 0,
+  "argv": [
+    "/opt/homebrew/Cellar/llvm/23.1.7_1/bin/clang-23",
+    "-target",
+    "aarch64-apple-darwin",
+    "-std=c11",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "/Users/runner/work/Xiao/Xiao/docs/DevDocs/assets/20o-b8/entry-20261208-b8-3b/probe.c",
+    "/Users/runner/work/_temp/b8-native-48958840197-1/product/http/libxiao_runtime_http.a",
+    "/Users/runner/work/_temp/b8-native-48958840197-1/product/libxiao_runtime.a",
+    "-lSystem",
+    "-lc",
+    "-lm",
+    "-lresolv",
+    "-o",
+    "/Users/runner/work/_temp/b8-native-48958840197-1/validation/probe"
+  ]
+}
