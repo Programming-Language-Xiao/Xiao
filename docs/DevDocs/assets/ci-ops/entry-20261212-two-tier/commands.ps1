@@ -1,0 +1,13 @@
+# Run from repository root. Read-only remote evidence; no commit/push/dispatch.
+$receipt = 'docs/DevDocs/assets/ci-ops/entry-20261212-two-tier'
+gh api repos/Programming-Language-Xiao/Xiao/actions/runs/48938081181/attempts/2/jobs > "$receipt/logs/baseline-jobs.json"
+gh api repos/Programming-Language-Xiao/Xiao/actions/jobs/150547421623/logs --allow-escape-sequences > "$receipt/logs/baseline-windows.log"
+gh api repos/Programming-Language-Xiao/Xiao/actions/jobs/150547421300/logs --allow-escape-sequences > "$receipt/logs/baseline-macos.log"
+gh api repos/Programming-Language-Xiao/Xiao/actions/jobs/150547459643/logs --allow-escape-sequences > "$receipt/logs/baseline-linux.log"
+# Installed PyYAML 6.x locally via python -m pip install PyYAML.
+# Downloaded actionlint v1.7.12 Windows zip and checksums via gh release download.
+& "$env:TEMP/ci-ops-actionlint/bin/actionlint.exe" -shellcheck= -pyflakes= .github/workflows/maintenance-regression.yml .github/workflows/workspace-gates.yml > "$receipt/logs/actionlint.log" 2>&1
+if ($LASTEXITCODE -ne 0) { throw 'actionlint failed' }
+python "$receipt/verify.py" > "$receipt/logs/yaml-conservation.log" 2>&1
+if ($LASTEXITCODE -ne 0) { throw 'YAML/conservation failed' }
+git diff --check

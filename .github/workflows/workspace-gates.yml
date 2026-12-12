@@ -14,7 +14,8 @@ on:
       - "bun.lock"
       - "tsconfig.json"
       - "tsconfig.*"
-      - "core/rust/rust-toolchain.toml"
+      - "core/rust/**"
+      - ".github/workflows/maintenance-regression.yml"
       - ".gitattributes"
   pull_request:
     paths:
@@ -29,7 +30,8 @@ on:
       - "bun.lock"
       - "tsconfig.json"
       - "tsconfig.*"
-      - "core/rust/rust-toolchain.toml"
+      - "core/rust/**"
+      - ".github/workflows/maintenance-regression.yml"
       - ".gitattributes"
   workflow_dispatch:
 
@@ -61,6 +63,17 @@ jobs:
 
       - name: Configure locked Cargo and numeric environment
         run: python tools/gates/controlled-cargo.py --install
+
+      - name: Cache Rust dependencies
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            core/rust -> target
+            tests/benchmarks -> target
+            tests/research/concurrency -> target
+          cache-workspace-crates: true
+          key: ci-ops-v1-workspace-gates
+          save-if: ${{ github.event_name != 'pull_request' }}
 
       - name: Run workspace gates
         shell: bash

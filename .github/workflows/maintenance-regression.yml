@@ -37,8 +37,17 @@ on:
       - ".gitattributes"
   pull_request:
     paths: *maintenance-paths
+  schedule:
+    - cron: "17 18 * * *"
+  release:
+    types: [published]
   workflow_dispatch:
     inputs:
+      tier:
+        description: "CI tier: full for nightly/pre-release validation; fast for required push gates"
+        type: choice
+        options: [full, fast]
+        default: full
       b1_f10:
         description: "Run controlled B1 F10 measurements on VM and three native platforms"
         type: boolean
@@ -49,6 +58,7 @@ on:
         default: false
 
 env:
+  XIAO_CI_FULL: ${{ (github.event_name == 'schedule' || github.event_name == 'release' || (github.event_name == 'workflow_dispatch' && inputs.tier == 'full')) && '1' || '0' }}
   XIAO_B1_F10: ${{ github.event_name == 'workflow_dispatch' && inputs.b1_f10 && '1' || '0' }}
   XIAO_B2_A_PERF: ${{ github.event_name == 'workflow_dispatch' && inputs.b2_a_perf && '1' || '0' }}
 
@@ -56,7 +66,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}-${{ inputs.tier || 'default' }}
   cancel-in-progress: true
 
 jobs:
@@ -80,7 +90,11 @@ jobs:
       - name: Cache Rust dependencies
         uses: Swatinem/rust-cache@v2
         with:
-          workspaces: core/rust -> core/rust/target
+          workspaces: core/rust -> target
+          cache-workspace-crates: true
+          cache-on-failure: true
+          key: ci-ops-v1-${{ github.job }}
+          save-if: ${{ github.event_name != 'pull_request' }}
 
       - name: Verify B1 exact-count guards
         shell: pwsh
@@ -181,7 +195,11 @@ jobs:
       - name: Cache Rust dependencies
         uses: Swatinem/rust-cache@v2
         with:
-          workspaces: core/rust -> core/rust/target
+          workspaces: core/rust -> target
+          cache-workspace-crates: true
+          cache-on-failure: true
+          key: ci-ops-v1-${{ github.job }}
+          save-if: ${{ github.event_name != 'pull_request' }}
 
       - name: Check deterministic artifact size baseline
         run: cargo test --manifest-path core/rust/Cargo.toml -p xiao-driver --test artifact_size_regression
@@ -203,7 +221,11 @@ jobs:
       - name: Cache Rust dependencies
         uses: Swatinem/rust-cache@v2
         with:
-          workspaces: core/rust -> core/rust/target
+          workspaces: core/rust -> target
+          cache-workspace-crates: true
+          cache-on-failure: true
+          key: ci-ops-v1-${{ github.job }}
+          save-if: ${{ github.event_name != 'pull_request' }}
 
       - name: Run parser and archive fuzz regressions
         run: |
@@ -217,7 +239,7 @@ jobs:
           cargo test --manifest-path core/rust/Cargo.toml -p xiao-driver --test cross_platform_release --test release_report
 
   native-regression:
-    name: Native differential regression (${{ matrix.name }})
+    name: ${{ (github.event_name == 'schedule' || github.event_name == 'release' || (github.event_name == 'workflow_dispatch' && inputs.tier == 'full')) && format('Native full regression ({0})', matrix.name) || format('Native differential regression ({0})', matrix.name) }}
     strategy:
       fail-fast: false
       matrix:
@@ -249,9 +271,22 @@ jobs:
         run: python tools/gates/controlled-cargo.py --install
 
       - name: Cache Rust dependencies
+        id: rust-cache
         uses: Swatinem/rust-cache@v2
         with:
-          workspaces: core/rust -> core/rust/target
+          workspaces: core/rust -> target
+          cache-workspace-crates: true
+          cache-on-failure: true
+          key: ci-ops-v1-${{ github.job }}
+          save-if: ${{ github.event_name != 'pull_request' }}
+      - name: Record Rust cache restore
+        if: always()
+        env:
+          CACHE_HIT: ${{ steps.rust-cache.outputs.cache-hit }}
+        run: |
+          "Rust cache exact hit: $env:CACHE_HIT; tier full: $env:XIAO_CI_FULL" >> $env:GITHUB_STEP_SUMMARY
+          "Target: core/rust/target (includes fixed and b8-fixture subdirectories)." >> $env:GITHUB_STEP_SUMMARY
+
       - name: Install Windows LLVM
         if: runner.os == 'Windows'
         id: msys2
@@ -262,7 +297,7 @@ jobs:
           install: >-
             mingw-w64-ucrt-x86_64-clang
             mingw-w64-ucrt-x86_64-llvm
-      - name: Build runtime and run native gates
+      - name: Setup Windows native tools
         if: runner.os == 'Windows'
         env:
           XIAO_LLVM_ROOT: ${{ steps.msys2.outputs.msys2-location }}
@@ -298,9 +333,17 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'rustc host probe failed' }
           $linkerBin >> $env:GITHUB_PATH
           "XIAO_MSVC_LINKER_BIN=$linkerBin" >> $env:GITHUB_ENV
-          foreach ($name in @('INCLUDE', 'LIB', 'LIBPATH', 'XIAO_CLANG', 'XIAO_LLVM_AS', 'XIAO_LLC')) {
+          foreach ($name in @('INCLUDE', 'LIB', 'LIBPATH', 'XIAO_CLANG', 'XIAO_LLVM_AS', 'XIAO_LLC', 'XIAO_STRIP', 'XIAO_TARGET_TRIPLE')) {
             "$name=$([Environment]::GetEnvironmentVariable($name))" >> $env:GITHUB_ENV
           }
+
+      - name: Build runtime and run native gates
+        if: ${{ (runner.os == 'Windows') && env.XIAO_CI_FULL == '1' }}
+        env:
+          XIAO_LLVM_ROOT: ${{ steps.msys2.outputs.msys2-location }}
+          XIAO_B3_JOB_ID: ${{ job.check_run_id }}
+        run: |
+          $ErrorActionPreference = 'Stop'
           python -B -X utf8 tools/gates/b3-tutorials.py runtime --target "${{ matrix.target }}" --output-dir "$env:RUNNER_TEMP/b3-7a-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT/runtime"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           cargo build --manifest-path core/rust/Cargo.toml -p xiao-diagnostics
@@ -391,7 +434,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           exit $LASTEXITCODE
 
-      - name: Build runtime and run Linux native gates
+      - name: Setup Linux native tools
         if: runner.os == 'Linux'
         shell: bash
         env:
@@ -408,7 +451,15 @@ jobs:
           export XIAO_TARGET_TRIPLE="$(rustc -vV | sed -n 's/^host: //p')"
           test -n "$XIAO_TARGET_TRIPLE"
           test -x "$XIAO_STRIP"
-          printf '%s\n' "XIAO_CLANG=$XIAO_CLANG" "XIAO_LLVM_AS=$XIAO_LLVM_AS" "XIAO_LLC=$XIAO_LLC" >> "$GITHUB_ENV"
+          printf '%s\n' "XIAO_CLANG=$XIAO_CLANG" "XIAO_LLVM_AS=$XIAO_LLVM_AS" "XIAO_LLC=$XIAO_LLC" "XIAO_STRIP=$XIAO_STRIP" "XIAO_TARGET_TRIPLE=$XIAO_TARGET_TRIPLE" >> "$GITHUB_ENV"
+
+      - name: Build runtime and run Linux native gates
+        if: ${{ (runner.os == 'Linux') && env.XIAO_CI_FULL == '1' }}
+        shell: bash
+        env:
+          XIAO_B3_JOB_ID: ${{ job.check_run_id }}
+        run: |
+          set -euo pipefail
           python3 -B -X utf8 tools/gates/b3-tutorials.py runtime --target "${{ matrix.target }}" \
             --output-dir "$RUNNER_TEMP/b3-7a-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT/runtime"
           cargo build --manifest-path core/rust/Cargo.toml -p xiao-diagnostics
@@ -475,7 +526,7 @@ jobs:
           fi
           python3 -X utf8 tools/gates/b3-log-tutorial.py --capabilities-only --target "${{ matrix.target }}" --output-dir "$RUNNER_TEMP/b3-5d-log-capabilities"
 
-      - name: Build runtime and run macOS native gates
+      - name: Setup macOS native tools
         if: runner.os == 'macOS'
         shell: bash
         env:
@@ -493,7 +544,15 @@ jobs:
           test -x "$XIAO_LLVM_AS"
           test -x "$XIAO_LLC"
           test -x "$XIAO_STRIP"
-          printf '%s\n' "XIAO_CLANG=$XIAO_CLANG" "XIAO_LLVM_AS=$XIAO_LLVM_AS" "XIAO_LLC=$XIAO_LLC" >> "$GITHUB_ENV"
+          printf '%s\n' "XIAO_CLANG=$XIAO_CLANG" "XIAO_LLVM_AS=$XIAO_LLVM_AS" "XIAO_LLC=$XIAO_LLC" "XIAO_STRIP=$XIAO_STRIP" "XIAO_TARGET_TRIPLE=$XIAO_TARGET_TRIPLE" >> "$GITHUB_ENV"
+
+      - name: Build runtime and run macOS native gates
+        if: ${{ (runner.os == 'macOS') && env.XIAO_CI_FULL == '1' }}
+        shell: bash
+        env:
+          XIAO_B3_JOB_ID: ${{ job.check_run_id }}
+        run: |
+          set -euo pipefail
           python3 -B -X utf8 tools/gates/b3-tutorials.py runtime --target "${{ matrix.target }}" \
             --output-dir "$RUNNER_TEMP/b3-7a-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT/runtime"
           cargo build --manifest-path core/rust/Cargo.toml -p xiao-diagnostics
@@ -562,7 +621,7 @@ jobs:
           python3 -X utf8 tools/gates/b3-log-tutorial.py --capabilities-only --target "${{ matrix.target }}" --output-dir "$RUNNER_TEMP/b3-5d-log-capabilities"
 
       - name: Run B3-7A VM tutorial entries
-        if: ${{ !cancelled() }}
+        if: ${{ (!cancelled()) && env.XIAO_CI_FULL == '1' }}
         env:
           XIAO_B3_JOB_ID: ${{ job.check_run_id }}
         run: |
@@ -570,7 +629,7 @@ jobs:
           python -B -X utf8 tools/gates/b3-tutorials.py vm --target "${{ matrix.target }}" --output-dir "$tutorialRoot/vm"
 
       - name: Run B3-7A controlled native tutorial entries
-        if: ${{ !cancelled() }}
+        if: ${{ (!cancelled()) && env.XIAO_CI_FULL == '1' }}
         env:
           XIAO_B3_JOB_ID: ${{ job.check_run_id }}
         run: |
@@ -581,7 +640,7 @@ jobs:
           python -B -X utf8 tools/gates/b3-tutorials.py native --target "${{ matrix.target }}" --output-dir "$tutorialRoot/native"
 
       - name: Pack B3-7A tutorial evidence
-        if: always()
+        if: ${{ (always()) && env.XIAO_CI_FULL == '1' }}
         run: |
           $name = "b3-7a-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
           if (Test-Path (Join-Path $env:RUNNER_TEMP $name)) {
@@ -591,7 +650,7 @@ jobs:
           }
 
       - name: Upload B3-7A tutorial evidence
-        if: always()
+        if: ${{ (always()) && env.XIAO_CI_FULL == '1' }}
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: b3-7a-${{ matrix.name }}-${{ github.run_id }}-${{ github.run_attempt }}
@@ -599,7 +658,7 @@ jobs:
           if-no-files-found: warn
 
       - name: Run B4D JSON and TOML tutorial entries
-        if: ${{ !cancelled() }}
+        if: ${{ (!cancelled()) && env.XIAO_CI_FULL == '1' }}
         env:
           XIAO_B4_JOB_ID: ${{ job.check_run_id }}
         run: |
@@ -610,7 +669,7 @@ jobs:
           python -B -X utf8 tools/gates/b4-tutorials.py --target "${{ matrix.target }}" --runtime-build-log "$runtimeLog" --output-dir "$env:RUNNER_TEMP/b4d-$run"
 
       - name: Pack B4D tutorial evidence
-        if: always()
+        if: ${{ (always()) && env.XIAO_CI_FULL == '1' }}
         run: |
           $name = "b4d-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
           if (Test-Path (Join-Path $env:RUNNER_TEMP $name)) {
@@ -622,7 +681,7 @@ jobs:
           }
 
       - name: Upload B4D tutorial evidence
-        if: always()
+        if: ${{ (always()) && env.XIAO_CI_FULL == '1' }}
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: b4d-${{ matrix.name }}-${{ github.run_id }}-${{ github.run_attempt }}
@@ -630,7 +689,7 @@ jobs:
           if-no-files-found: warn
 
       - name: Run B5D numeric tutorials and host probe
-        if: ${{ !cancelled() }}
+        if: ${{ (!cancelled()) && env.XIAO_CI_FULL == '1' }}
         env:
           XIAO_B5_JOB_ID: ${{ job.check_run_id }}
           XIAO_B5_TARGET: ${{ matrix.target }}
@@ -653,7 +712,7 @@ jobs:
           exit $probeExit
 
       - name: Pack B3-5D log capability evidence
-        if: always()
+        if: ${{ (always()) && env.XIAO_CI_FULL == '1' }}
         run: |
           if (Test-Path (Join-Path $env:RUNNER_TEMP 'b3-5d-log-capabilities')) {
             tar -czf (Join-Path $env:RUNNER_TEMP 'b3-5d-log-capabilities.tar.gz') -C $env:RUNNER_TEMP b3-5d-log-capabilities
@@ -661,7 +720,7 @@ jobs:
           }
 
       - name: Upload B3-5D log capability evidence
-        if: always()
+        if: ${{ (always()) && env.XIAO_CI_FULL == '1' }}
         uses: actions/upload-artifact@v7
         with:
           name: b3-5d-log-capabilities-${{ matrix.name }}-${{ github.run_id }}-${{ github.run_attempt }}
@@ -669,7 +728,7 @@ jobs:
           if-no-files-found: warn
 
       - name: Run and audit B3-5E release log performance
-        if: always() && !cancelled()
+        if: ${{ (always() && !cancelled()) && env.XIAO_CI_FULL == '1' }}
         env:
           XIAO_B3_LOG_TARGET: ${{ matrix.target }}
         run: |
@@ -696,7 +755,7 @@ jobs:
           exit $auditExit
 
       - name: Upload B3-5E release log performance evidence
-        if: always() && !cancelled()
+        if: ${{ (always() && !cancelled()) && env.XIAO_CI_FULL == '1' }}
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: b3-5e-log-perf-${{ matrix.name }}-${{ github.run_id }}-${{ github.run_attempt }}
@@ -705,6 +764,7 @@ jobs:
           compression-level: 0
 
       - name: Run B3-6 carrier native entry with evidence
+        if: env.XIAO_CI_FULL == '1'
         shell: bash
         run: |
           set -euo pipefail
@@ -738,7 +798,7 @@ jobs:
           exit "$code"
 
       - name: Pack B3-6 carrier native evidence
-        if: always() && !cancelled()
+        if: ${{ (always() && !cancelled()) && env.XIAO_CI_FULL == '1' }}
         shell: bash
         run: |
           set -euo pipefail
@@ -749,7 +809,7 @@ jobs:
             tar -czf "$evidence.tar.gz" -C "$evidence" .
           fi
       - name: Upload B3-6 carrier native evidence
-        if: always() && !cancelled()
+        if: ${{ (always() && !cancelled()) && env.XIAO_CI_FULL == '1' }}
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: b3-6-carrier-native-${{ matrix.name }}-${{ github.run_id }}-${{ github.run_attempt }}
@@ -757,7 +817,7 @@ jobs:
           if-no-files-found: error
           compression-level: 0
       - name: Upload B2-A6 native measurements
-        if: always() && github.event_name == 'workflow_dispatch' && inputs.b2_a_perf
+        if: ${{ (always() && github.event_name == 'workflow_dispatch' && inputs.b2_a_perf) && env.XIAO_CI_FULL == '1' }}
         uses: actions/upload-artifact@v7
         with:
           name: b2-a6-native-${{ matrix.name }}-${{ github.run_id }}-${{ github.run_attempt }}
@@ -767,7 +827,7 @@ jobs:
           if-no-files-found: warn
 
       - name: Upload B1 native measurement report
-        if: always() && github.event_name == 'workflow_dispatch' && inputs.b1_f10
+        if: ${{ (always() && github.event_name == 'workflow_dispatch' && inputs.b1_f10) && env.XIAO_CI_FULL == '1' }}
         uses: actions/upload-artifact@v7
         with:
           name: b1-f10-native-${{ matrix.name }}
@@ -775,7 +835,7 @@ jobs:
           if-no-files-found: warn
 
       - name: Run B3-4E macOS env coverage
-        if: runner.os == 'macOS'
+        if: ${{ (runner.os == 'macOS') && env.XIAO_CI_FULL == '1' }}
         shell: bash
         run: |
           set -euo pipefail
@@ -793,7 +853,7 @@ jobs:
           cargo run --manifest-path core/rust/Cargo.toml --release -p xiao-driver --bin b3_env_performance -- --output-dir "$perf_root/output" --artifact-dir "$perf_root/artifacts" --identity "$perf_root/identity.json"
 
       - name: Upload B3-4E env performance
-        if: always() && runner.os == 'macOS'
+        if: ${{ (always() && runner.os == 'macOS') && env.XIAO_CI_FULL == '1' }}
         uses: actions/upload-artifact@v7
         with:
           name: b3-4e-env-performance-macos-${{ github.run_id }}-${{ github.run_attempt }}
@@ -801,17 +861,17 @@ jobs:
           if-no-files-found: warn
 
       - name: Run 20D and 20E resource, process and archive fixtures (Windows)
-        if: runner.os == 'Windows'
+        if: ${{ (runner.os == 'Windows') && env.XIAO_CI_FULL == '1' }}
         shell: pwsh
         run: cargo test --manifest-path core/rust/Cargo.toml -p xiao-driver --test 20d_first_api --test 20d_process_api --test 20e_archive_wiring
 
       - name: Run 20D and 20E resource, process and archive fixtures (Linux and macOS)
-        if: runner.os != 'Windows'
+        if: ${{ (runner.os != 'Windows') && env.XIAO_CI_FULL == '1' }}
         shell: bash
         run: cargo test --manifest-path core/rust/Cargo.toml -p xiao-driver --test 20d_first_api --test 20d_process_api --test 20e_archive_wiring
 
       - name: Run B3-7G module resource tests (macOS)
-        if: always() && !cancelled() && runner.os == 'macOS'
+        if: ${{ (always() && !cancelled() && runner.os == 'macOS') && env.XIAO_CI_FULL == '1' }}
         shell: bash
         env:
           XIAO_B3_JOB_ID: ${{ job.check_run_id }}
@@ -820,7 +880,7 @@ jobs:
             "$RUNNER_TEMP/b3-7g-resources-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
 
       - name: Upload B3-7G module resource evidence (macOS)
-        if: always() && !cancelled() && runner.os == 'macOS'
+        if: ${{ (always() && !cancelled() && runner.os == 'macOS') && env.XIAO_CI_FULL == '1' }}
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: b3-7g-resources-macOS-${{ github.run_id }}-${{ github.run_attempt }}
@@ -828,7 +888,7 @@ jobs:
           if-no-files-found: error
 
       - name: Measure B3-7F release module performance
-        if: always() && !cancelled()
+        if: ${{ (always() && !cancelled()) && env.XIAO_CI_FULL == '1' }}
         env:
           XIAO_B3_JOB_ID: ${{ job.check_run_id }}
           XIAO_B3_MODULE_TARGET: ${{ matrix.target }}
@@ -851,7 +911,7 @@ jobs:
           exit $code
 
       - name: Pack B3-7F module performance evidence
-        if: always() && !cancelled()
+        if: ${{ (always() && !cancelled()) && env.XIAO_CI_FULL == '1' }}
         run: |
           $name = "b3-7f-perf-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
           Push-Location $env:RUNNER_TEMP
@@ -859,7 +919,7 @@ jobs:
           finally { Pop-Location }
 
       - name: Upload B3-7F module performance evidence
-        if: always() && !cancelled()
+        if: ${{ (always() && !cancelled()) && env.XIAO_CI_FULL == '1' }}
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: b3-7f-perf-${{ matrix.name }}-${{ github.run_id }}-${{ github.run_attempt }}
@@ -868,7 +928,7 @@ jobs:
           compression-level: 0
 
       - name: Run and audit B4E JSON and TOML release performance
-        if: always() && !cancelled()
+        if: ${{ (always() && !cancelled()) && env.XIAO_CI_FULL == '1' }}
         env:
           XIAO_B4_JOB_ID: ${{ job.check_run_id }}
           XIAO_B4_TARGET: ${{ matrix.target }}
@@ -890,7 +950,7 @@ jobs:
           exit $code
 
       - name: Pack B4E performance evidence
-        if: always() && !cancelled()
+        if: ${{ (always() && !cancelled()) && env.XIAO_CI_FULL == '1' }}
         run: |
           $name = "b4e-perf-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
           Push-Location $env:RUNNER_TEMP
@@ -900,7 +960,7 @@ jobs:
           } finally { Pop-Location }
 
       - name: Upload B4E performance evidence
-        if: always() && !cancelled()
+        if: ${{ (always() && !cancelled()) && env.XIAO_CI_FULL == '1' }}
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: b4e-perf-${{ matrix.name }}-${{ github.run_id }}-${{ github.run_attempt }}
@@ -909,7 +969,7 @@ jobs:
           compression-level: 0
 
       - name: Run and audit B5D numeric release performance
-        if: ${{ !cancelled() }}
+        if: ${{ (!cancelled()) && env.XIAO_CI_FULL == '1' }}
         env:
           XIAO_B5_JOB_ID: ${{ job.check_run_id }}
           XIAO_B5_TARGET: ${{ matrix.target }}
@@ -934,7 +994,7 @@ jobs:
           exit $auditExit
 
       - name: Pack B5D evidence
-        if: ${{ !cancelled() }}
+        if: ${{ (!cancelled()) && env.XIAO_CI_FULL == '1' }}
         run: |
           $name = "b5d-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
           Push-Location $env:RUNNER_TEMP
@@ -942,7 +1002,7 @@ jobs:
           finally { Pop-Location }
 
       - name: Upload B5D evidence
-        if: ${{ !cancelled() }}
+        if: ${{ (!cancelled()) && env.XIAO_CI_FULL == '1' }}
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: b5d-${{ matrix.name }}-${{ github.run_id }}-${{ github.run_attempt }}
@@ -951,7 +1011,7 @@ jobs:
           compression-level: 0
 
       - name: Run B6D tutorials and native host probe
-        if: ${{ !cancelled() }}
+        if: ${{ (!cancelled()) && env.XIAO_CI_FULL == '1' }}
         env:
           XIAO_B6_JOB_ID: ${{ job.check_run_id }}
           XIAO_B6_TARGET: ${{ matrix.target }}
@@ -979,7 +1039,7 @@ jobs:
           exit $probeExit
 
       - name: Run B7 tutorials (Windows)
-        if: ${{ !cancelled() && runner.os == 'Windows' }}
+        if: ${{ (!cancelled() && runner.os == 'Windows') && env.XIAO_CI_FULL == '1' }}
         env:
           XIAO_B7_TARGET: ${{ matrix.target }}
         run: |
@@ -996,7 +1056,7 @@ jobs:
           exit $code
 
       - name: Run B7 tutorials (Linux and macOS)
-        if: ${{ !cancelled() && runner.os != 'Windows' }}
+        if: ${{ (!cancelled() && runner.os != 'Windows') && env.XIAO_CI_FULL == '1' }}
         shell: bash
         env:
           XIAO_B7_TARGET: ${{ matrix.target }}
@@ -1015,7 +1075,8 @@ jobs:
           cat "$bundle/tutorials.stdout.log" "$bundle/tutorials.stderr.log"
           exit "$code"
 
-      - name: Run B8 native tutorials, pressure and performance
+      - name: Run B8 native tutorials, ABI probes and pressure
+        id: b8-native
         if: ${{ !cancelled() }}
         env:
           XIAO_B8_TARGET: ${{ matrix.target }}
@@ -1036,7 +1097,7 @@ jobs:
             Get-Content "$bundle/product/cargo.stderr.log" -ErrorAction SilentlyContinue
             exit $code
           }
-          python -B -X utf8 tools/gates/b8-runtime-archives.py --target $env:XIAO_B8_TARGET --target-dir "$env:RUNNER_TEMP/b8-fixture-target" --output-dir "$bundle/fixture" --fixture
+          python -B -X utf8 tools/gates/b8-runtime-archives.py --target $env:XIAO_B8_TARGET --target-dir "core/rust/target/b8-fixture" --output-dir "$bundle/fixture" --fixture
           if ($LASTEXITCODE -ne 0) {
             $code = $LASTEXITCODE
             Get-Content "$bundle/fixture/cargo.stderr.log" -ErrorAction SilentlyContinue
@@ -1049,8 +1110,25 @@ jobs:
           python -B -X utf8 tools/gates/b8-pressure.py --native-dir "$bundle/validation" --output "$bundle/pressure/verification.json"
           $pressureExit = $LASTEXITCODE
           if ($nativeExit -ne 0) { exit $nativeExit }
-          python -B -X utf8 tools/gates/b8-performance.py --target $env:XIAO_B8_TARGET --product "$bundle/product" --fixture "$bundle/fixture" --pressure "$bundle/pressure/verification.json" --output-dir "$bundle/performance"
           if ($pressureExit -ne 0) { exit $pressureExit }
+          exit 0
+
+      - name: Run B8 native performance
+        if: ${{ !cancelled() && env.XIAO_CI_FULL == '1' }}
+        env:
+          B8_NATIVE_OUTCOME: ${{ steps.b8-native.outcome }}
+          XIAO_B8_TARGET: ${{ matrix.target }}
+          XIAO_B8_JOB_ID: ${{ job.check_run_id }}
+        run: |
+          if ($env:B8_NATIVE_OUTCOME -ne 'success') {
+            throw "B8 performance requires successful native archives, ABI/tutorials and pressure; outcome=$env:B8_NATIVE_OUTCOME"
+          }
+          $bundle = Join-Path $env:RUNNER_TEMP "b8-native-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+          $llvm = Split-Path -Parent $env:XIAO_CLANG
+          $suffix = if ($IsWindows) { '.exe' } else { '' }
+          $env:XIAO_LLVM_AR = Join-Path $llvm "llvm-ar$suffix"
+          $env:XIAO_LLVM_NM = Join-Path $llvm "llvm-nm$suffix"
+          python -B -X utf8 tools/gates/b8-performance.py --target $env:XIAO_B8_TARGET --product "$bundle/product" --fixture "$bundle/fixture" --pressure "$bundle/pressure/verification.json" --output-dir "$bundle/performance"
           exit $LASTEXITCODE
 
       - name: Upload B8 native evidence
@@ -1065,7 +1143,7 @@ jobs:
           if-no-files-found: error
 
       - name: Measure B6D regex host primitive pauses
-        if: ${{ !cancelled() }}
+        if: ${{ (!cancelled()) && env.XIAO_CI_FULL == '1' }}
         run: |
           $PSNativeCommandUseErrorActionPreference = $false
           $bundle = Join-Path $env:RUNNER_TEMP "b6d-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
@@ -1085,7 +1163,7 @@ jobs:
           exit $status
 
       - name: Run and audit B6D release performance
-        if: ${{ !cancelled() }}
+        if: ${{ (!cancelled()) && env.XIAO_CI_FULL == '1' }}
         env:
           XIAO_B6_JOB_ID: ${{ job.check_run_id }}
           XIAO_B6_TARGET: ${{ matrix.target }}
@@ -1110,7 +1188,7 @@ jobs:
           exit $auditExit
 
       - name: Measure B7 release performance and RSS
-        if: ${{ !cancelled() }}
+        if: ${{ (!cancelled()) && env.XIAO_CI_FULL == '1' }}
         env:
           XIAO_B7_JOB_ID: ${{ job.check_run_id }}
           XIAO_B7_TARGET: ${{ matrix.target }}
@@ -1129,7 +1207,7 @@ jobs:
           exit $code
 
       - name: Run B7 evidence probes
-        if: ${{ !cancelled() }}
+        if: ${{ (!cancelled()) && env.XIAO_CI_FULL == '1' }}
         env:
           XIAO_B7_TARGET: ${{ matrix.target }}
         run: |
@@ -1144,7 +1222,7 @@ jobs:
           if ($code -ne 0) { exit $code }
 
       - name: Pack B7 evidence
-        if: ${{ !cancelled() }}
+        if: ${{ (!cancelled()) && env.XIAO_CI_FULL == '1' }}
         run: |
           $name = "b7-evidence-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
           Push-Location $env:RUNNER_TEMP
@@ -1154,7 +1232,7 @@ jobs:
           } finally { Pop-Location }
 
       - name: Upload B7 evidence
-        if: ${{ !cancelled() }}
+        if: ${{ (!cancelled()) && env.XIAO_CI_FULL == '1' }}
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: b7-evidence-${{ matrix.name }}-${{ github.run_id }}-${{ github.run_attempt }}
@@ -1163,7 +1241,7 @@ jobs:
           compression-level: 0
 
       - name: Pack B6D evidence
-        if: ${{ !cancelled() }}
+        if: ${{ (!cancelled()) && env.XIAO_CI_FULL == '1' }}
         run: |
           $name = "b6d-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
           Push-Location $env:RUNNER_TEMP
@@ -1173,7 +1251,7 @@ jobs:
           } finally { Pop-Location }
 
       - name: Upload B6D evidence
-        if: ${{ !cancelled() }}
+        if: ${{ (!cancelled()) && env.XIAO_CI_FULL == '1' }}
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: b6d-${{ matrix.name }}-${{ github.run_id }}-${{ github.run_attempt }}
@@ -1182,7 +1260,7 @@ jobs:
           compression-level: 0
 
       - name: Pack B7 evidence
-        if: ${{ !cancelled() }}
+        if: ${{ (!cancelled()) && env.XIAO_CI_FULL == '1' }}
         run: |
           $name = "b7-7a-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
           Push-Location $env:RUNNER_TEMP
@@ -1192,7 +1270,7 @@ jobs:
           } finally { Pop-Location }
 
       - name: Upload B7 evidence
-        if: ${{ !cancelled() }}
+        if: ${{ (!cancelled()) && env.XIAO_CI_FULL == '1' }}
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: b7-7a-${{ matrix.name }}-${{ github.run_id }}-${{ github.run_attempt }}
