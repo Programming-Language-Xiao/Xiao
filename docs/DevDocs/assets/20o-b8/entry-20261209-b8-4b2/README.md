@@ -4,7 +4,7 @@
 
 Windows 11 x64 MSVC 与 Ubuntu 26.04 WSL2 x86_64 GNU 的压力矩阵、性能样本和本机工程门禁均已实测通过。性能门禁按每档五个独立进程保留原始调用计时与 RSS，HTTP 请求体、HTTPS 响应体及 B7 TLS feed 片段分为独立矩阵。三平台维护回归已接入本批压力及性能脚本。
 
-本回执不代表三平台 CI 通过。本批没有推送，也没有 GitHub Actions run/job/attempt。macOS ARM64 尚未执行。分平台读数、工具与映像身份、失败尝试及未覆盖项见 [verification.json](verification.json)、[tool-identity.json](tool-identity.json) 和各性能压缩包。
+三平台维护回归已实测：run `48938081181` attempt 2 的 Windows/Linux/macOS B8 步骤均为 success，性能与压力门禁通过；macOS ARM64 由该 run 覆盖。整条 run 因历史 B5D 数值性能步骤失败而结论为 failure，与 B8 无关，详见文末。分平台读数、工具与映像身份、失败尝试及未覆盖项见 [verification.json](verification.json)、[tool-identity.json](tool-identity.json) 与 `ci-48938081181/`。
 
 ## 冻结阈值
 
@@ -72,6 +72,17 @@ Windows 本机 workspace 默认测试、workspace Clippy、Rust fmt、docs、Use
 - WSL2 后续轮次有一个 HTTP 64 KiB VM 进程在回环 accept 等待中超时。对端等待改为跟踪被测进程退出后，最终 120 个样本全部通过。
 - WSL2 的 WSL 配置打印重复 `boot.systemd` 键警告，Rust 用例和性能脚本仍正常执行。
 
-## CI 未实测范围
+## CI 实测（2026-12-12）
 
-`maintenance-regression.yml` 的三平台 native-regression 矩阵依次运行 B8 native 精确入口、压力报告和性能采样，并上传同一 run/job/attempt 的日志与报告。按本批“不 push”的约束，没有触发 GitHub Actions。Windows runner、Linux runner 和 macOS runner 的远端结果均未验证，WSL2 数据只作为本机 GNU 宿主结果。
+维护回归 run `48938081181`（attempt 2，head `cf357739`）的三平台 native-regression 均执行了 B8 精确入口、压力报告与性能采样：
+
+| 平台 | 作业 | B8 步骤 | 结果 |
+| --- | ---: | --- | --- |
+| Windows MSVC x64 | `150547421623` | 46/47 success | 性能/压力通过 |
+| Linux GNU x64 | `150547459643` | 46/47 success | 性能/压力通过 |
+| macOS ARM64 | `150547421300` | 46/47 success | 性能/压力通过 |
+
+- Linux 工作区默认测试 `150547419855` attempt 2 success（attempt 1 被取消后单 job 重跑）。
+- 三平台 `performance.passed=true`、`pressure.passed=true`、client/server/ABI 三入口全过；取消清退中位 Windows 0.227 ms、Linux 0.209 ms、macOS 0.262 ms；最大 macOS TLS feed O3 8→16 倍增 2.831（上限 3.5）。
+- 该 run 的**整体结论仍为 failure**：macOS 作业 step 40 `Run and audit B5D numeric release performance` 失败，发生在 B8 步骤之前，属历史 B5D 欠账，不计入 B8-4B 结论；B5D 需另批处理。
+- 原始三平台 `performance.json`/`pressure/verification.json` 摘录与作业身份见 [ci-48938081181/ci.json](ci-48938081181/ci.json)。

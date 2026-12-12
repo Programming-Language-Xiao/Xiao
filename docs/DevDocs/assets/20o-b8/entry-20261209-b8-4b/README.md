@@ -1,5 +1,7 @@
 # B8-4B 互操作、性能与压力回执
 
+> 本批只完成部分交付；性能采样与完整压力矩阵由 [B8-4B-2](../entry-20261209-b8-4b2/README.md) 补齐并通过三平台维护回归。验收以 4B-2 的 [signoff.json](../entry-20261209-b8-4b2/signoff.json) 为准。
+
 ## 范围与阈值
 
 按冻结条款验证回环 HTTP/TLS、N01–N11 framing 拒绝、慢速输入、配额边界、keep-alive 池、取消、关闭 drain、资源归零和失败原子性。性能验收要求 Windows MSVC、Linux GNU、macOS ARM64 三平台的 VM/O0/O3 明文 32→64 KiB 与 TLS 合法片段 4→8→16 KiB，每档五个独立进程。相邻倍增比上限为 VM 3、原生 3.5，单调用新增 RSS 上限 64 MiB，正常单次宿主工作段上限 250 ms，取消清退中位数上限 100 ms、最大 1 s。
