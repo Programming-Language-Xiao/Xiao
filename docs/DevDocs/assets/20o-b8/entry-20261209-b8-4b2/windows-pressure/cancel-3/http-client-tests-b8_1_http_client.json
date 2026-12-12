@@ -1,0 +1,25 @@
+{
+  "exit": 0,
+  "argv": [
+    "cargo",
+    "+1.96.0",
+    "test",
+    "--locked",
+    "--offline",
+    "--manifest-path",
+    "core/rust/Cargo.toml",
+    "-p",
+    "xiao-runtime-http",
+    "--lib",
+    "--",
+    "http::client::tests::b8_1_http_client",
+    "--exact",
+    "--nocapture"
+  ],
+  "exact_passes": 1,
+  "counts": [
+    1,
+    0,
+    0
+  ]
+}

@@ -63,6 +63,15 @@ thread_local! {
     static EVENTS: Cell<[usize; 11]> = const { Cell::new([0; 11]) };
     static RESOLVER_SOCKET: Cell<Option<host::Socket>> = const { Cell::new(None) };
     static PEAK_SOCKET_BYTES: Cell<usize> = const { Cell::new(0) };
+    static MISMATCH_PEER: Cell<bool> = const { Cell::new(false) };
+}
+
+/// 仅在当前测试线程模拟下一次宿主 peer 查询返回错误端口。
+pub(in crate::http) fn reported_peer(mut actual: SocketAddr) -> SocketAddr {
+    if MISMATCH_PEER.replace(false) {
+        actual.set_port(0);
+    }
+    actual
 }
 
 /// 观测 c-ares 真实的描述符，供清退后检查。
@@ -217,11 +226,52 @@ fn b8_1_http_client() {
     time_and_cancel();
     handles_and_limits();
     resolver::verify();
+    mismatched_peer();
+    println!("N10 peer-mismatch dial=closed checkout=closed");
     tls_peer::verify();
     resources::verify();
     assert!((1..=512 * 1_024).contains(&PEAK_SOCKET_BYTES.get()));
     println!("socket-buffer-peak={}", PEAK_SOCKET_BYTES.get());
     assert_eq!(limits::snapshot(), before);
+}
+
+/// N10：拨号及 checkout 的 peer 不匹配均在写入或发布前关闭。
+fn mismatched_peer() {
+    for pooled in [false, true] {
+        let runtime = runtime();
+        let client = open(&runtime);
+        with_peer(
+            |mut socket| {
+                if pooled {
+                    request_head(&mut socket);
+                    socket.write_all(CLEAN).unwrap();
+                }
+                peer_closed(&mut socket);
+            },
+            |url| {
+                if pooled {
+                    let response = runtime
+                        .request(client, get(url), NET, run(&mut || Ok(())))
+                        .unwrap();
+                    clear(&runtime, response);
+                    assert_eq!(pool::count(runtime.owner.request), 1);
+                }
+                let writes = count(Event::Write);
+                let dials = count(Event::Dial);
+                MISMATCH_PEER.set(true);
+                code(
+                    runtime.request(client, get(url), NET, run(&mut || Ok(()))),
+                    "HTTP_TARGET_DENIED",
+                );
+                assert!(!MISMATCH_PEER.get());
+                assert_eq!(count(Event::Write), writes);
+                assert_eq!(count(Event::Dial) - dials, usize::from(!pooled));
+                assert_eq!(pool::count(runtime.owner.request), 0);
+                assert_eq!(runtime.pending_responses.get(), 0);
+                assert!(runtime.responses.borrow().iter().all(Option::is_none));
+            },
+        );
+    }
 }
 
 /// N08、N11 与入口错误优先级。
@@ -537,7 +587,7 @@ fn positive_and_reuse() {
     );
 }
 
-/// N01–N07 的原始帧、优先级和发布边界。
+/// N01–N07 的原始帧、优先级和发布边界。N08/N11 在 preflight，N09 在 tls_peer。
 fn framing() {
     let runtime = runtime();
     let client = open(&runtime);

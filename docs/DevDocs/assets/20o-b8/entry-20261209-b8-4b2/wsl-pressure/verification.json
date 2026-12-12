@@ -1,0 +1,293 @@
+{
+  "schema": 1,
+  "platform": "Linux-6.6.114.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "ci": {
+    "GITHUB_SHA": null,
+    "GITHUB_RUN_ID": null,
+    "GITHUB_JOB": null,
+    "XIAO_B8_JOB_ID": null,
+    "GITHUB_RUN_ATTEMPT": null
+  },
+  "native_entries": {
+    "client": {
+      "passed": true,
+      "evidence": "http-client-tests-b8_1_http_client.json",
+      "counts": [
+        1,
+        0,
+        0
+      ],
+      "exact_passes": 1
+    },
+    "server": {
+      "passed": true,
+      "evidence": "http-server-tests-b8_2_http_server.json",
+      "counts": [
+        1,
+        0,
+        0
+      ],
+      "exact_passes": 1
+    },
+    "abi": {
+      "passed": true,
+      "evidence": "abi_http-tests-b8_3b_http_abi.json",
+      "counts": [
+        1,
+        0,
+        0
+      ],
+      "exact_passes": 1
+    }
+  },
+  "numbered_matrix": {
+    "N01": {
+      "client": {
+        "state": "passed",
+        "tests": [
+          "http::client::tests::framing"
+        ],
+        "entry": "http-client-tests-b8_1_http_client.json"
+      },
+      "server": {
+        "state": "passed",
+        "tests": [
+          "http::server::tests::rejected_messages"
+        ],
+        "entry": "http-server-tests-b8_2_http_server.json"
+      }
+    },
+    "N02": {
+      "client": {
+        "state": "passed",
+        "tests": [
+          "http::client::tests::framing"
+        ],
+        "entry": "http-client-tests-b8_1_http_client.json"
+      },
+      "server": {
+        "state": "passed",
+        "tests": [
+          "http::server::tests::rejected_messages"
+        ],
+        "entry": "http-server-tests-b8_2_http_server.json"
+      }
+    },
+    "N03": {
+      "client": {
+        "state": "passed",
+        "tests": [
+          "http::client::tests::framing"
+        ],
+        "entry": "http-client-tests-b8_1_http_client.json"
+      },
+      "server": {
+        "state": "passed",
+        "tests": [
+          "http::server::tests::rejected_messages"
+        ],
+        "entry": "http-server-tests-b8_2_http_server.json"
+      }
+    },
+    "N04": {
+      "client": {
+        "state": "passed",
+        "tests": [
+          "http::client::tests::framing"
+        ],
+        "entry": "http-client-tests-b8_1_http_client.json"
+      },
+      "server": {
+        "state": "passed",
+        "tests": [
+          "http::server::tests::rejected_messages"
+        ],
+        "entry": "http-server-tests-b8_2_http_server.json"
+      }
+    },
+    "N05": {
+      "client": {
+        "state": "passed",
+        "tests": [
+          "http::client::tests::framing"
+        ],
+        "entry": "http-client-tests-b8_1_http_client.json"
+      },
+      "server": {
+        "state": "passed",
+        "tests": [
+          "http::server::tests::rejected_messages"
+        ],
+        "entry": "http-server-tests-b8_2_http_server.json"
+      }
+    },
+    "N06": {
+      "client": {
+        "state": "passed",
+        "tests": [
+          "http::client::tests::framing"
+        ],
+        "entry": "http-client-tests-b8_1_http_client.json"
+      },
+      "server": {
+        "state": "passed",
+        "tests": [
+          "http::server::tests::rejected_messages"
+        ],
+        "entry": "http-server-tests-b8_2_http_server.json"
+      }
+    },
+    "N07": {
+      "client": {
+        "state": "passed",
+        "tests": [
+          "http::client::tests::framing"
+        ],
+        "entry": "http-client-tests-b8_1_http_client.json"
+      },
+      "server": {
+        "state": "passed",
+        "tests": [
+          "http::server::tests::rejected_messages"
+        ],
+        "entry": "http-server-tests-b8_2_http_server.json"
+      }
+    },
+    "N08": {
+      "client": {
+        "state": "passed",
+        "tests": [
+          "http::client::tests::preflight"
+        ],
+        "entry": "http-client-tests-b8_1_http_client.json"
+      },
+      "server": {
+        "state": "passed",
+        "tests": [
+          "http::server::tests::valid_messages"
+        ],
+        "entry": "http-server-tests-b8_2_http_server.json"
+      }
+    },
+    "N09": {
+      "client": {
+        "state": "passed",
+        "tests": [
+          "http::client::tests::tls_peer::verify",
+          "http::client::tests::positive_and_reuse"
+        ],
+        "entry": "http-client-tests-b8_1_http_client.json"
+      },
+      "server": {
+        "state": "not_applicable",
+        "tests": []
+      }
+    },
+    "N10": {
+      "client": {
+        "state": "passed",
+        "tests": [
+          "http::client::tests::resolver::verify",
+          "http::client::tests::mismatched_peer"
+        ],
+        "entry": "http-client-tests-b8_1_http_client.json"
+      },
+      "server": {
+        "state": "not_applicable",
+        "tests": []
+      }
+    },
+    "N11": {
+      "client": {
+        "state": "passed",
+        "tests": [
+          "http::client::tests::preflight"
+        ],
+        "entry": "http-client-tests-b8_1_http_client.json"
+      },
+      "server": {
+        "state": "passed",
+        "tests": [
+          "http::server::tests::binding_and_capabilities"
+        ],
+        "entry": "http-server-tests-b8_2_http_server.json"
+      }
+    }
+  },
+  "pressure_matrix": {
+    "slow_head_body": {
+      "state": "passed",
+      "tests": [
+        "http::server::tests::deadlines_and_queue"
+      ]
+    },
+    "connection_queue_rate_limits": {
+      "state": "passed",
+      "tests": [
+        "http::server::tests::deadlines_and_queue",
+        "http::client::tests::handles_and_limits",
+        "http::client::tests::resources::reservation_limits"
+      ]
+    },
+    "keep_alive_pool_reuse_and_idle_drain": {
+      "state": "passed",
+      "tests": [
+        "http::client::tests::positive_and_reuse",
+        "http::client::tests::resources::exchange_life",
+        "http::client::tests::resources::idle_drain"
+      ]
+    },
+    "dns_cancel_and_snapshot_change": {
+      "state": "passed",
+      "tests": [
+        "http::client::tests::resolver::verify"
+      ]
+    },
+    "cancel_close_drain_resource_zero": {
+      "state": "passed",
+      "tests": [
+        "http::client::tests::time_and_cancel",
+        "http::server::tests::cancellation_and_drain"
+      ]
+    },
+    "failure_old_output_and_no_partial_publish": {
+      "state": "passed",
+      "tests": [
+        "http::client::tests::framing",
+        "abi_http::tests::b8_3b_http_abi"
+      ]
+    }
+  },
+  "cancellation": {
+    "attempts": [
+      {
+        "directory": "cancel-1",
+        "cleanup_ms": 0.3
+      },
+      {
+        "directory": "cancel-2",
+        "cleanup_ms": 0.3
+      },
+      {
+        "directory": "cancel-3",
+        "cleanup_ms": 0.231
+      },
+      {
+        "directory": "cancel-4",
+        "cleanup_ms": 0.26
+      },
+      {
+        "directory": "cancel-5",
+        "cleanup_ms": 0.266
+      }
+    ],
+    "median_ms": 0.266,
+    "max_ms": 0.3,
+    "passed": true
+  },
+  "limitations": [
+    "持续高并发拒绝服务负载未运行",
+    "服务端 TLS 不在冻结 B8 生产范围内"
+  ],
+  "passed": true
+}

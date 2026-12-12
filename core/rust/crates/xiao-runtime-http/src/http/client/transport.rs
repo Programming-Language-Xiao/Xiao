@@ -122,6 +122,8 @@ impl Flow {
         let actual = self.socket.peer_addr();
         budget.check()?;
         let Ok(actual) = actual else { return Ok(false) };
+        #[cfg(test)]
+        let actual = super::tests::reported_peer(actual);
         if actual.port() != address.port() || actual.ip().to_canonical() != address.ip() {
             return Err(Error::TargetDenied.into());
         }

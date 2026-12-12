@@ -59,6 +59,9 @@ fn build(root: &Path, mask: u64, worker: &Path, project: &str) {
         .unwrap()
         .probe_versions()
         .unwrap();
+    if let Some(http) = std::env::var_os("XIAO_B8_PERF_HTTP_ARCHIVE") {
+        tools = tools.with_runtime_http_library(PathBuf::from(http));
+    }
     tools
         .native_static_libraries
         .push(worker.to_str().unwrap().to_owned());
@@ -160,6 +163,7 @@ fn vm_worker(args: &[String]) {
         "csprng" => "stdlib.csprng",
         "aead" => "stdlib.aead",
         "tls" => "stdlib.tls",
+        "http" => "stdlib.http",
         _ => panic!("未知模块 {name}"),
     });
     let loader = modules::VmModules::prepare(modules);
@@ -179,17 +183,27 @@ fn vm_worker(args: &[String]) {
         }
         let start = Instant::now();
         for _ in 0..repeats {
-            let outcome = xiao_vm::run_xiaoc_production_with_arguments(
-                &bytecode,
-                VmOptions::default(),
-                256,
-                None,
-                mask,
-                Some(&loader),
-                xiao_bytecode::SUPPORTED_REQUIRED_FEATURES,
-                snapshot.clone(),
-            )
-            .unwrap();
+            let run = || {
+                xiao_vm::run_xiaoc_production_with_arguments(
+                    &bytecode,
+                    VmOptions::default(),
+                    256,
+                    None,
+                    mask,
+                    Some(&loader),
+                    xiao_bytecode::SUPPORTED_REQUIRED_FEATURES,
+                    snapshot.clone(),
+                )
+            };
+            #[cfg(feature = "b8-evidence")]
+            let outcome = if std::env::var_os("XIAO_B8_TEST_LOOPBACK_TLS").is_some() {
+                xiao_runtime_http::b8_evidence::with_loopback(true, |_| {}, run)
+            } else {
+                run()
+            };
+            #[cfg(not(feature = "b8-evidence"))]
+            let outcome = run();
+            let outcome = outcome.unwrap();
             assert!(
                 matches!(outcome.result, RunResult::Success),
                 "{:?}",
@@ -214,6 +228,31 @@ fn vm_worker(args: &[String]) {
     }
 }
 
+#[cfg(feature = "b8-evidence")]
+/// 运行一个进程外的冻结 TLS 对端，避免将对端内存计入采样进程。
+fn tls_peer(size: usize) {
+    use std::net::{Ipv4Addr, TcpListener};
+    use std::time::Duration;
+
+    assert!(matches!(size, 4096 | 8192 | 16384));
+    let listener = TcpListener::bind((Ipv4Addr::LOCALHOST, 0)).unwrap();
+    println!("{}", listener.local_addr().unwrap().port());
+    io::stdout().flush().unwrap();
+    let (socket, _) = listener.accept().unwrap();
+    socket
+        .set_read_timeout(Some(Duration::from_secs(8)))
+        .unwrap();
+    socket
+        .set_write_timeout(Some(Duration::from_secs(8)))
+        .unwrap();
+    let mut response =
+        format!("HTTP/1.1 200 OK\r\nContent-Length: {size}\r\nConnection: close\r\n\r\n")
+            .into_bytes();
+    response.resize(response.len() + size, 73);
+    let request = xiao_runtime_http::b8_evidence::serve_tls(socket, &response).unwrap();
+    assert!(request.starts_with(b"GET /sample HTTP/1.1\r\n"));
+}
+
 fn main() {
     assert!(
         !xiao_runtime::test_failpoints_enabled(),
@@ -235,6 +274,8 @@ fn main() {
             );
         }
         [flag, rest @ ..] if flag == "vm" && rest.len() >= 3 => vm_worker(rest),
+        #[cfg(feature = "b8-evidence")]
+        [flag, size] if flag == "b8-tls-peer" => tls_peer(size.parse().unwrap()),
         _ => panic!("{HELP}"),
     }
 }

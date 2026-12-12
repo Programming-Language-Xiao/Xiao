@@ -412,7 +412,7 @@ fn reject(runtime: &HttpRuntime, server: HttpServer, port: u16, input: &[u8], er
     assert!(receive_response(peer).is_empty());
 }
 
-/// N01–N07 的服务端入站子集，N08 另在正常回复路径检查。
+/// N01–N07 服务端入站矩阵。N08 在 valid_messages，N11 在 binding_and_capabilities。
 fn rejected_messages() {
     let runtime = runtime();
     let (server, port) = listen(&runtime, "");

@@ -1015,10 +1015,11 @@ jobs:
           cat "$bundle/tutorials.stdout.log" "$bundle/tutorials.stderr.log"
           exit "$code"
 
-      - name: Run B8 native tutorials and C ABI probe
+      - name: Run B8 native tutorials, pressure and performance
         if: ${{ !cancelled() }}
         env:
           XIAO_B8_TARGET: ${{ matrix.target }}
+          XIAO_B8_JOB_ID: ${{ job.check_run_id }}
         run: |
           $PSNativeCommandUseErrorActionPreference = $false
           $bundle = Join-Path $env:RUNNER_TEMP "b8-native-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
@@ -1044,6 +1045,12 @@ jobs:
           $env:XIAO_RUNTIME_LIBRARY = Join-Path $bundle "product/$core"
           $env:XIAO_B8_FIXTURE_LIBRARY = Join-Path $bundle "fixture/http/$http"
           python -B -X utf8 tools/gates/b8-native.py --target $env:XIAO_B8_TARGET --output-dir "$bundle/validation" --runtime-build-log "$bundle/product/cargo.stdout.log" --fixture-build-log "$bundle/fixture/cargo.stdout.log"
+          $nativeExit = $LASTEXITCODE
+          python -B -X utf8 tools/gates/b8-pressure.py --native-dir "$bundle/validation" --output "$bundle/pressure/verification.json"
+          $pressureExit = $LASTEXITCODE
+          if ($nativeExit -ne 0) { exit $nativeExit }
+          python -B -X utf8 tools/gates/b8-performance.py --target $env:XIAO_B8_TARGET --product "$bundle/product" --fixture "$bundle/fixture" --pressure "$bundle/pressure/verification.json" --output-dir "$bundle/performance"
+          if ($pressureExit -ne 0) { exit $pressureExit }
           exit $LASTEXITCODE
 
       - name: Upload B8 native evidence
@@ -1053,6 +1060,8 @@ jobs:
           name: b8-native-${{ matrix.name }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             ${{ runner.temp }}/b8-native-${{ github.run_id }}-${{ github.run_attempt }}/**/*
+            !${{ runner.temp }}/b8-native-${{ github.run_id }}-${{ github.run_attempt }}/**/*.lib
+            !${{ runner.temp }}/b8-native-${{ github.run_id }}-${{ github.run_attempt }}/**/*.a
           if-no-files-found: error
 
       - name: Measure B6D regex host primitive pauses

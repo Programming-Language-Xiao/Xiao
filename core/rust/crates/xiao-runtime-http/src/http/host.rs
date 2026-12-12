@@ -291,6 +291,8 @@ pub(super) fn dial<C>(
     }
     // Windows 的失败连接可被 WSAPoll 标为 HUP；核对 TCP 实际已建立。
     let actual = budget.result(stream.peer_addr().map_err(|_| Error::Connect.into()))?;
+    #[cfg(test)]
+    let actual = observation::reported_peer(actual);
     if actual.port() != address.port() || actual.ip().to_canonical() != address.ip() {
         return Err(Error::TargetDenied.into());
     }
