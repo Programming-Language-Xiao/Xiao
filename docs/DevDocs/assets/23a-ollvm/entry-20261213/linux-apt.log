@@ -1,0 +1,93 @@
+Get:1 http://security.ubuntu.com/ubuntu resolute-security InRelease [137 kB]
+Hit:2 http://archive.ubuntu.com/ubuntu resolute InRelease
+Get:3 http://archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]
+Get:4 http://archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]
+Get:5 http://security.ubuntu.com/ubuntu resolute-security/main amd64 Components [46.7 kB]
+Get:6 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 Packages [990 kB]
+Get:7 http://security.ubuntu.com/ubuntu resolute-security/universe amd64 Components [62.7 kB]
+Get:8 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 Components [110 kB]
+Get:9 http://archive.ubuntu.com/ubuntu resolute-updates/universe amd64 Packages [477 kB]
+Get:10 http://archive.ubuntu.com/ubuntu resolute-updates/universe amd64 Components [208 kB]
+Get:11 http://archive.ubuntu.com/ubuntu resolute-backports/universe amd64 Components [1056 B]
+Fetched 2307 kB in 7s (331 kB/s)
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+Solving dependencies...
+The following additional packages will be installed:
+  libffi-dev liblzma-dev liblzma5 libncurses-dev libncurses6 libxml2-16
+  libxml2-dev llvm-21-tools xz-utils zlib1g zlib1g-dev
+Suggested packages:
+  liblzma-doc ncurses-doc
+The following NEW packages will be installed:
+  libffi-dev liblzma-dev libncurses-dev libncurses6 libxml2-dev llvm-21-dev
+  llvm-21-tools zlib1g-dev
+The following packages will be upgraded:
+  liblzma5 libxml2-16 xz-utils zlib1g
+4 upgraded, 8 newly installed, 0 to remove and 181 not upgraded.
+Need to get 55.7 MB of archives.
+After this operation, 397 MB of additional disk space will be used.
+Get:1 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 liblzma5 amd64 5.8.3-1ubuntu0.1 [146 kB]
+Get:2 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 zlib1g amd64 1:1.3.dfsg+really1.3.1-1ubuntu3.2 [61.8 kB]
+Get:3 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 libxml2-16 amd64 2.15.2+dfsg-0.1ubuntu0.3 [607 kB]
+Get:4 http://archive.ubuntu.com/ubuntu resolute/main amd64 libncurses6 amd64 6.6+20251231-1 [114 kB]
+Get:5 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 xz-utils amd64 5.8.3-1ubuntu0.1 [406 kB]
+Get:6 http://archive.ubuntu.com/ubuntu resolute/main amd64 libncurses-dev amd64 6.6+20251231-1 [389 kB]
+Get:7 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 liblzma-dev amd64 5.8.3-1ubuntu0.1 [179 kB]
+Get:8 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 zlib1g-dev amd64 1:1.3.dfsg+really1.3.1-1ubuntu3.2 [895 kB]
+Get:9 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 libxml2-dev amd64 2.15.2+dfsg-0.1ubuntu0.3 [712 kB]
+Get:10 http://archive.ubuntu.com/ubuntu resolute/main amd64 libffi-dev amd64 3.5.2-4 [66.5 kB]
+Get:11 http://archive.ubuntu.com/ubuntu resolute/universe amd64 llvm-21-tools amd64 1:21.1.8-6ubuntu1 [476 kB]
+Get:12 http://archive.ubuntu.com/ubuntu resolute/universe amd64 llvm-21-dev amd64 1:21.1.8-6ubuntu1 [51.7 MB]
+Fetched 55.7 MB in 19s (2935 kB/s)
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 47980 files and directories currently installed.)
+Preparing to unpack .../liblzma5_5.8.3-1ubuntu0.1_amd64.deb ...
+Unpacking liblzma5:amd64 (5.8.3-1ubuntu0.1) over (5.8.3-1) ...
+Setting up liblzma5:amd64 (5.8.3-1ubuntu0.1) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 47980 files and directories currently installed.)
+Preparing to unpack .../zlib1g_1%3a1.3.dfsg+really1.3.1-1ubuntu3.2_amd64.deb ...
+Unpacking zlib1g:amd64 (1:1.3.dfsg+really1.3.1-1ubuntu3.2) over (1:1.3.dfsg+really1.3.1-1ubuntu3) ...
+Setting up zlib1g:amd64 (1:1.3.dfsg+really1.3.1-1ubuntu3.2) ...
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 47980 files and directories currently installed.)
+Preparing to unpack .../0-libxml2-16_2.15.2+dfsg-0.1ubuntu0.3_amd64.deb ...
+Unpacking libxml2-16:amd64 (2.15.2+dfsg-0.1ubuntu0.3) over (2.15.2+dfsg-0.1ubuntu0.1) ...
+Selecting previously unselected package libncurses6:amd64.
+Preparing to unpack .../1-libncurses6_6.6+20251231-1_amd64.deb ...
+Unpacking libncurses6:amd64 (6.6+20251231-1) ...
+Preparing to unpack .../2-xz-utils_5.8.3-1ubuntu0.1_amd64.deb ...
+Unpacking xz-utils (5.8.3-1ubuntu0.1) over (5.8.3-1) ...
+Selecting previously unselected package libncurses-dev:amd64.
+Preparing to unpack .../3-libncurses-dev_6.6+20251231-1_amd64.deb ...
+Unpacking libncurses-dev:amd64 (6.6+20251231-1) ...
+Selecting previously unselected package liblzma-dev:amd64.
+Preparing to unpack .../4-liblzma-dev_5.8.3-1ubuntu0.1_amd64.deb ...
+Unpacking liblzma-dev:amd64 (5.8.3-1ubuntu0.1) ...
+Selecting previously unselected package zlib1g-dev:amd64.
+Preparing to unpack .../5-zlib1g-dev_1%3a1.3.dfsg+really1.3.1-1ubuntu3.2_amd64.deb ...
+Unpacking zlib1g-dev:amd64 (1:1.3.dfsg+really1.3.1-1ubuntu3.2) ...
+Selecting previously unselected package libxml2-dev:amd64.
+Preparing to unpack .../6-libxml2-dev_2.15.2+dfsg-0.1ubuntu0.3_amd64.deb ...
+Unpacking libxml2-dev:amd64 (2.15.2+dfsg-0.1ubuntu0.3) ...
+Selecting previously unselected package libffi-dev:amd64.
+Preparing to unpack .../7-libffi-dev_3.5.2-4_amd64.deb ...
+Unpacking libffi-dev:amd64 (3.5.2-4) ...
+Selecting previously unselected package llvm-21-tools.
+Preparing to unpack .../8-llvm-21-tools_1%3a21.1.8-6ubuntu1_amd64.deb ...
+Unpacking llvm-21-tools (1:21.1.8-6ubuntu1) ...
+Selecting previously unselected package llvm-21-dev.
+Preparing to unpack .../9-llvm-21-dev_1%3a21.1.8-6ubuntu1_amd64.deb ...
+Unpacking llvm-21-dev (1:21.1.8-6ubuntu1) ...
+Setting up libxml2-16:amd64 (2.15.2+dfsg-0.1ubuntu0.3) ...
+Setting up libffi-dev:amd64 (3.5.2-4) ...
+Setting up llvm-21-tools (1:21.1.8-6ubuntu1) ...
+Setting up libncurses6:amd64 (6.6+20251231-1) ...
+Setting up xz-utils (5.8.3-1ubuntu0.1) ...
+Setting up liblzma-dev:amd64 (5.8.3-1ubuntu0.1) ...
+Setting up zlib1g-dev:amd64 (1:1.3.dfsg+really1.3.1-1ubuntu3.2) ...
+Setting up libncurses-dev:amd64 (6.6+20251231-1) ...
+Setting up libxml2-dev:amd64 (2.15.2+dfsg-0.1ubuntu0.3) ...
+Setting up llvm-21-dev (1:21.1.8-6ubuntu1) ...
+Processing triggers for man-db (2.13.1-1build1) ...
+Processing triggers for install-info (7.2-5ubuntu2) ...
+Processing triggers for libc-bin (2.43-2ubuntu2.8) ...

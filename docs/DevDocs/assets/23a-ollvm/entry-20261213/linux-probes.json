@@ -1,0 +1,672 @@
+[
+  {
+    "argv": [
+      "opt-21",
+      "--version"
+    ],
+    "exit": 0,
+    "stdout": "Ubuntu LLVM version 21.1.8\n  Optimized build.\n  Default target: x86_64-pc-linux-gnu\n  Host CPU: znver5\n",
+    "stderr": "",
+    "seconds": 0.12779640899998412
+  },
+  {
+    "argv": [
+      "clang-21",
+      "--version"
+    ],
+    "exit": 0,
+    "stdout": "Ubuntu clang version 21.1.8 (6ubuntu1)\nTarget: x86_64-pc-linux-gnu\nThread model: posix\nInstalledDir: /usr/lib/llvm-21/bin\n",
+    "stderr": "",
+    "seconds": 0.07822006999998621
+  },
+  {
+    "argv": [
+      "llc-21",
+      "--version"
+    ],
+    "exit": 0,
+    "stdout": "Ubuntu LLVM version 21.1.8\n  Optimized build.\n  Default target: x86_64-pc-linux-gnu\n  Host CPU: znver5\n\n  Registered Targets:\n    aarch64     - AArch64 (little endian)\n    aarch64_32  - AArch64 (little endian ILP32)\n    aarch64_be  - AArch64 (big endian)\n    amdgcn      - AMD GCN GPUs\n    arm         - ARM\n    arm64       - ARM64 (little endian)\n    arm64_32    - ARM64 (little endian ILP32)\n    armeb       - ARM (big endian)\n    avr         - Atmel AVR Microcontroller\n    bpf         - BPF (host endian)\n    bpfeb       - BPF (big endian)\n    bpfel       - BPF (little endian)\n    hexagon     - Hexagon\n    lanai       - Lanai\n    loongarch32 - 32-bit LoongArch\n    loongarch64 - 64-bit LoongArch\n    m68k        - Motorola 68000 family\n    mips        - MIPS (32-bit big endian)\n    mips64      - MIPS (64-bit big endian)\n    mips64el    - MIPS (64-bit little endian)\n    mipsel      - MIPS (32-bit little endian)\n    msp430      - MSP430 [experimental]\n    nvptx       - NVIDIA PTX 32-bit\n    nvptx64     - NVIDIA PTX 64-bit\n    ppc32       - PowerPC 32\n    ppc32le     - PowerPC 32 LE\n    ppc64       - PowerPC 64\n    ppc64le     - PowerPC 64 LE\n    r600        - AMD GPUs HD2XXX-HD6XXX\n    riscv32     - 32-bit RISC-V\n    riscv64     - 64-bit RISC-V\n    sparc       - Sparc\n    sparcel     - Sparc LE\n    sparcv9     - Sparc V9\n    spirv       - SPIR-V Logical\n    spirv32     - SPIR-V 32-bit\n    spirv64     - SPIR-V 64-bit\n    systemz     - SystemZ\n    thumb       - Thumb\n    thumbeb     - Thumb (big endian)\n    ve          - VE\n    wasm32      - WebAssembly 32-bit\n    wasm64      - WebAssembly 64-bit\n    x86         - 32-bit X86: Pentium-Pro and above\n    x86-64      - 64-bit X86: EM64T and AMD64\n    xcore       - XCore\n    xtensa      - Xtensa 32\n",
+    "stderr": "",
+    "seconds": 0.022379516000000876
+  },
+  {
+    "argv": [
+      "llvm-config-21",
+      "--version"
+    ],
+    "exit": 0,
+    "stdout": "21.1.8\n",
+    "stderr": "",
+    "seconds": 0.005830220999996527
+  },
+  {
+    "argv": [
+      "llvm-config-21",
+      "--cmakedir"
+    ],
+    "exit": 0,
+    "stdout": "/usr/lib/llvm-21/lib/cmake/llvm\n",
+    "stderr": "",
+    "seconds": 0.003659881000032783
+  },
+  {
+    "argv": [
+      "clang-21",
+      "-O0",
+      "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23a-ollvm/entry-20261213/sample.ll",
+      "-o",
+      "/root/xiao-23a-baseline-0"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": "warning: overriding the module target triple with x86_64-pc-linux-gnu [-Woverride-module]\n1 warning generated.\n",
+    "seconds": 0.32586906299997054
+  },
+  {
+    "argv": [
+      "/root/xiao-23a-baseline-0"
+    ],
+    "exit": 0,
+    "stdout": "23A OK\n",
+    "stderr": "",
+    "seconds": 0.0016267529999822727
+  },
+  {
+    "argv": [
+      "clang-21",
+      "-O1",
+      "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23a-ollvm/entry-20261213/sample.ll",
+      "-o",
+      "/root/xiao-23a-baseline-1"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": "warning: overriding the module target triple with x86_64-pc-linux-gnu [-Woverride-module]\n1 warning generated.\n",
+    "seconds": 0.3109543670000221
+  },
+  {
+    "argv": [
+      "/root/xiao-23a-baseline-1"
+    ],
+    "exit": 0,
+    "stdout": "23A OK\n",
+    "stderr": "",
+    "seconds": 0.0016298990000223057
+  },
+  {
+    "argv": [
+      "clang-21",
+      "-O2",
+      "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23a-ollvm/entry-20261213/sample.ll",
+      "-o",
+      "/root/xiao-23a-baseline-2"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": "warning: overriding the module target triple with x86_64-pc-linux-gnu [-Woverride-module]\n1 warning generated.\n",
+    "seconds": 0.3220969370000262
+  },
+  {
+    "argv": [
+      "/root/xiao-23a-baseline-2"
+    ],
+    "exit": 0,
+    "stdout": "23A OK\n",
+    "stderr": "",
+    "seconds": 0.0016741470000170011
+  },
+  {
+    "argv": [
+      "clang-21",
+      "-O3",
+      "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23a-ollvm/entry-20261213/sample.ll",
+      "-o",
+      "/root/xiao-23a-baseline-3"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": "warning: overriding the module target triple with x86_64-pc-linux-gnu [-Woverride-module]\n1 warning generated.\n",
+    "seconds": 0.31025325899997824
+  },
+  {
+    "argv": [
+      "/root/xiao-23a-baseline-3"
+    ],
+    "exit": 0,
+    "stdout": "23A OK\n",
+    "stderr": "",
+    "seconds": 0.0016977619999920535
+  },
+  {
+    "argv": [
+      "opt-21",
+      "-load-pass-plugin=/root/xiao-23a-build/Obfuscator.so",
+      "-passes=obfuscation",
+      "-obf-all=flattening(minBlocks=2)",
+      "-obf-seed=1",
+      "-obf-deterministic",
+      "-obf-verify",
+      "-S",
+      "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23a-ollvm/entry-20261213/sample.ll",
+      "-o",
+      "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23a-ollvm/entry-20261213/linux-fla.ll"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": "[validation] Instrumented exit trampoline for function calc\n[validation] Instrumented 1 dispatchers with state logging\n\n=== State Transition Map ===\nFunction: calc\nNum Dispatchers: 1\nState XOR Key: 1279354753\nState ADD Key: 2002018177\n\nBlock: yes\n  State ID: 476725888 (0x1C6A4280)\n  Encoded: 3347022978 (0xC77F8482)\n  Group: 0\n  Dispatcher: fla.dispatch.0\n  Successors: \n\nBlock: no\n  State ID: 1472394557 (0x57C2F53D)\n  Encoded: 2463625789 (0x92D7F23D)\n  Group: 0\n  Dispatcher: fla.dispatch.0\n  Successors: \n\n\n=== Dispatcher Switch Coverage (encoded keys) ===\nFunction: calc\nDispatchers: 1\nPerDispatcherDomain: ON\nFakeTransitions: OFF (FakeCases=0)\nStateXorKey=0x4C416781 StateAddKey=0x77545F81\nRouterXorKey=0xEDF9E5DA RouterMulKey=0x2BBBD3E7 RouterAddKey=0xE3C993E5\n\n--- Dispatcher 0 (fla.dispatch.0) ---\nDefault: fla.exit.trampoline\nNumCases: 2\nDomain keys: x1=0xC013DBCD mul=0x7239FE87 add=0x58685FDA rot=13 x2=0x426711B9\nExpected real blocks in group: 2\nExpected real case-keys: 2\n  expect key=0x82F7744F -> yes (raw=0x1C6A4280 enc=0xC77F8482)\n  expect key=0x91CA4B05 -> no (raw=0x57C2F53D enc=0x92D7F23D)\nCases:\n  case key=0x82F7744F -> yes  [real] (raw=0x1C6A4280 enc=0xC77F8482)\n  case key=0x91CA4B05 -> no  [real] (raw=0x57C2F53D enc=0x92D7F23D)\nSummary: realPresent=2/2 missing=0 wrongSucc=0 extraCases=0\n\n=== Cross-Dispatcher Transitions (router group view) ===\n[flattening] Verifying function: calc\n[flattening] Verification OK\n",
+    "seconds": 0.04980811999996604
+  },
+  {
+    "argv": [
+      "opt-21",
+      "-load-pass-plugin=/root/xiao-23a-build/Obfuscator.so",
+      "-passes=obfuscation",
+      "-obf-all=flattening(minBlocks=2)",
+      "-obf-seed=1",
+      "-obf-deterministic",
+      "-obf-verify",
+      "-S",
+      "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23a-ollvm/entry-20261213/sample.ll",
+      "-o",
+      "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23a-ollvm/entry-20261213/linux-fla-repeat.ll"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": "[validation] Instrumented exit trampoline for function calc\n[validation] Instrumented 1 dispatchers with state logging\n\n=== State Transition Map ===\nFunction: calc\nNum Dispatchers: 1\nState XOR Key: 1279354753\nState ADD Key: 2002018177\n\nBlock: yes\n  State ID: 476725888 (0x1C6A4280)\n  Encoded: 3347022978 (0xC77F8482)\n  Group: 0\n  Dispatcher: fla.dispatch.0\n  Successors: \n\nBlock: no\n  State ID: 1472394557 (0x57C2F53D)\n  Encoded: 2463625789 (0x92D7F23D)\n  Group: 0\n  Dispatcher: fla.dispatch.0\n  Successors: \n\n\n=== Dispatcher Switch Coverage (encoded keys) ===\nFunction: calc\nDispatchers: 1\nPerDispatcherDomain: ON\nFakeTransitions: OFF (FakeCases=0)\nStateXorKey=0x4C416781 StateAddKey=0x77545F81\nRouterXorKey=0xEDF9E5DA RouterMulKey=0x2BBBD3E7 RouterAddKey=0xE3C993E5\n\n--- Dispatcher 0 (fla.dispatch.0) ---\nDefault: fla.exit.trampoline\nNumCases: 2\nDomain keys: x1=0xC013DBCD mul=0x7239FE87 add=0x58685FDA rot=13 x2=0x426711B9\nExpected real blocks in group: 2\nExpected real case-keys: 2\n  expect key=0x82F7744F -> yes (raw=0x1C6A4280 enc=0xC77F8482)\n  expect key=0x91CA4B05 -> no (raw=0x57C2F53D enc=0x92D7F23D)\nCases:\n  case key=0x82F7744F -> yes  [real] (raw=0x1C6A4280 enc=0xC77F8482)\n  case key=0x91CA4B05 -> no  [real] (raw=0x57C2F53D enc=0x92D7F23D)\nSummary: realPresent=2/2 missing=0 wrongSucc=0 extraCases=0\n\n=== Cross-Dispatcher Transitions (router group view) ===\n[flattening] Verifying function: calc\n[flattening] Verification OK\n",
+    "seconds": 0.046099540999989586
+  },
+  {
+    "argv": [
+      "clang-21",
+      "-O0",
+      "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23a-ollvm/entry-20261213/linux-fla.ll",
+      "-o",
+      "/root/xiao-23a-fla-0"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": "warning: overriding the module target triple with x86_64-pc-linux-gnu [-Woverride-module]\n1 warning generated.\n",
+    "seconds": 0.32552614799999446
+  },
+  {
+    "argv": [
+      "/root/xiao-23a-fla-0"
+    ],
+    "exit": 0,
+    "stdout": "23A OK\n",
+    "stderr": "",
+    "seconds": 0.0017249930000389213
+  },
+  {
+    "argv": [
+      "clang-21",
+      "-O1",
+      "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23a-ollvm/entry-20261213/linux-fla.ll",
+      "-o",
+      "/root/xiao-23a-fla-1"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": "warning: overriding the module target triple with x86_64-pc-linux-gnu [-Woverride-module]\n1 warning generated.\n",
+    "seconds": 0.3214655740000012
+  },
+  {
+    "argv": [
+      "/root/xiao-23a-fla-1"
+    ],
+    "exit": 0,
+    "stdout": "23A OK\n",
+    "stderr": "",
+    "seconds": 0.0016552319999618703
+  },
+  {
+    "argv": [
+      "clang-21",
+      "-O2",
+      "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23a-ollvm/entry-20261213/linux-fla.ll",
+      "-o",
+      "/root/xiao-23a-fla-2"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": "warning: overriding the module target triple with x86_64-pc-linux-gnu [-Woverride-module]\n1 warning generated.\n",
+    "seconds": 0.318255583999985
+  },
+  {
+    "argv": [
+      "/root/xiao-23a-fla-2"
+    ],
+    "exit": 0,
+    "stdout": "23A OK\n",
+    "stderr": "",
+    "seconds": 0.002077256000006855
+  },
+  {
+    "argv": [
+      "clang-21",
+      "-O3",
+      "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23a-ollvm/entry-20261213/linux-fla.ll",
+      "-o",
+      "/root/xiao-23a-fla-3"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": "warning: overriding the module target triple with x86_64-pc-linux-gnu [-Woverride-module]\n1 warning generated.\n",
+    "seconds": 0.337807411999961
+  },
+  {
+    "argv": [
+      "/root/xiao-23a-fla-3"
+    ],
+    "exit": 0,
+    "stdout": "23A OK\n",
+    "stderr": "",
+    "seconds": 0.0017268870000179959
+  },
+  {
+    "argv": [
+      "opt-21",
+      "-load-pass-plugin=/root/xiao-23a-build/Obfuscator.so",
+      "-passes=obfuscation",
+      "-obf-all=bcf(prob=100,loop=1)",
+      "-obf-seed=1",
+      "-obf-deterministic",
+      "-obf-verify",
+      "-S",
+      "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23a-ollvm/entry-20261213/sample.ll",
+      "-o",
+      "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23a-ollvm/entry-20261213/linux-bcf.ll"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": "",
+    "seconds": 0.04776279800000793
+  },
+  {
+    "argv": [
+      "opt-21",
+      "-load-pass-plugin=/root/xiao-23a-build/Obfuscator.so",
+      "-passes=obfuscation",
+      "-obf-all=bcf(prob=100,loop=1)",
+      "-obf-seed=1",
+      "-obf-deterministic",
+      "-obf-verify",
+      "-S",
+      "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23a-ollvm/entry-20261213/sample.ll",
+      "-o",
+      "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23a-ollvm/entry-20261213/linux-bcf-repeat.ll"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": "",
+    "seconds": 0.04654187300002377
+  },
+  {
+    "argv": [
+      "clang-21",
+      "-O0",
+      "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23a-ollvm/entry-20261213/linux-bcf.ll",
+      "-o",
+      "/root/xiao-23a-bcf-0"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": "warning: overriding the module target triple with x86_64-pc-linux-gnu [-Woverride-module]\n1 warning generated.\n",
+    "seconds": 0.2965760589999604
+  },
+  {
+    "argv": [
+      "/root/xiao-23a-bcf-0"
+    ],
+    "exit": 0,
+    "stdout": "23A OK\n",
+    "stderr": "",
+    "seconds": 0.0017089639999881001
+  },
+  {
+    "argv": [
+      "clang-21",
+      "-O1",
+      "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23a-ollvm/entry-20261213/linux-bcf.ll",
+      "-o",
+      "/root/xiao-23a-bcf-1"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": "warning: overriding the module target triple with x86_64-pc-linux-gnu [-Woverride-module]\n1 warning generated.\n",
+    "seconds": 0.30447692399997095
+  },
+  {
+    "argv": [
+      "/root/xiao-23a-bcf-1"
+    ],
+    "exit": 0,
+    "stdout": "23A OK\n",
+    "stderr": "",
+    "seconds": 0.0019031170000403108
+  },
+  {
+    "argv": [
+      "clang-21",
+      "-O2",
+      "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23a-ollvm/entry-20261213/linux-bcf.ll",
+      "-o",
+      "/root/xiao-23a-bcf-2"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": "warning: overriding the module target triple with x86_64-pc-linux-gnu [-Woverride-module]\n1 warning generated.\n",
+    "seconds": 0.3035770710000065
+  },
+  {
+    "argv": [
+      "/root/xiao-23a-bcf-2"
+    ],
+    "exit": 0,
+    "stdout": "23A OK\n",
+    "stderr": "",
+    "seconds": 0.001685429000019667
+  },
+  {
+    "argv": [
+      "clang-21",
+      "-O3",
+      "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23a-ollvm/entry-20261213/linux-bcf.ll",
+      "-o",
+      "/root/xiao-23a-bcf-3"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": "warning: overriding the module target triple with x86_64-pc-linux-gnu [-Woverride-module]\n1 warning generated.\n",
+    "seconds": 0.30808616899997787
+  },
+  {
+    "argv": [
+      "/root/xiao-23a-bcf-3"
+    ],
+    "exit": 0,
+    "stdout": "23A OK\n",
+    "stderr": "",
+    "seconds": 0.0017329230000200369
+  },
+  {
+    "argv": [
+      "opt-21",
+      "-load-pass-plugin=/root/xiao-23a-build/Obfuscator.so",
+      "-passes=obfuscation",
+      "-obf-all=substitution(loop=1)",
+      "-obf-seed=1",
+      "-obf-deterministic",
+      "-obf-verify",
+      "-S",
+      "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23a-ollvm/entry-20261213/sample.ll",
+      "-o",
+      "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23a-ollvm/entry-20261213/linux-sub.ll"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": "",
+    "seconds": 0.04249436899999637
+  },
+  {
+    "argv": [
+      "opt-21",
+      "-load-pass-plugin=/root/xiao-23a-build/Obfuscator.so",
+      "-passes=obfuscation",
+      "-obf-all=substitution(loop=1)",
+      "-obf-seed=1",
+      "-obf-deterministic",
+      "-obf-verify",
+      "-S",
+      "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23a-ollvm/entry-20261213/sample.ll",
+      "-o",
+      "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23a-ollvm/entry-20261213/linux-sub-repeat.ll"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": "",
+    "seconds": 0.04303634699999748
+  },
+  {
+    "argv": [
+      "clang-21",
+      "-O0",
+      "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23a-ollvm/entry-20261213/linux-sub.ll",
+      "-o",
+      "/root/xiao-23a-sub-0"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": "warning: overriding the module target triple with x86_64-pc-linux-gnu [-Woverride-module]\n1 warning generated.\n",
+    "seconds": 0.2926819659999751
+  },
+  {
+    "argv": [
+      "/root/xiao-23a-sub-0"
+    ],
+    "exit": 0,
+    "stdout": "23A OK\n",
+    "stderr": "",
+    "seconds": 0.0016536589999986973
+  },
+  {
+    "argv": [
+      "clang-21",
+      "-O1",
+      "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23a-ollvm/entry-20261213/linux-sub.ll",
+      "-o",
+      "/root/xiao-23a-sub-1"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": "warning: overriding the module target triple with x86_64-pc-linux-gnu [-Woverride-module]\n1 warning generated.\n",
+    "seconds": 0.302510806999976
+  },
+  {
+    "argv": [
+      "/root/xiao-23a-sub-1"
+    ],
+    "exit": 0,
+    "stdout": "23A OK\n",
+    "stderr": "",
+    "seconds": 0.0016022030000044651
+  },
+  {
+    "argv": [
+      "clang-21",
+      "-O2",
+      "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23a-ollvm/entry-20261213/linux-sub.ll",
+      "-o",
+      "/root/xiao-23a-sub-2"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": "warning: overriding the module target triple with x86_64-pc-linux-gnu [-Woverride-module]\n1 warning generated.\n",
+    "seconds": 0.30093411600000763
+  },
+  {
+    "argv": [
+      "/root/xiao-23a-sub-2"
+    ],
+    "exit": 0,
+    "stdout": "23A OK\n",
+    "stderr": "",
+    "seconds": 0.0017504710000366686
+  },
+  {
+    "argv": [
+      "clang-21",
+      "-O3",
+      "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23a-ollvm/entry-20261213/linux-sub.ll",
+      "-o",
+      "/root/xiao-23a-sub-3"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": "warning: overriding the module target triple with x86_64-pc-linux-gnu [-Woverride-module]\n1 warning generated.\n",
+    "seconds": 0.3051967549999972
+  },
+  {
+    "argv": [
+      "/root/xiao-23a-sub-3"
+    ],
+    "exit": 0,
+    "stdout": "23A OK\n",
+    "stderr": "",
+    "seconds": 0.0016876290000027439
+  },
+  {
+    "argv": [
+      "opt-21",
+      "-load-pass-plugin=/root/xiao-23a-build/Obfuscator.so",
+      "-passes=obfuscation",
+      "-obf-all=substitution(loop=1),bcf(prob=100,loop=1),flattening(minBlocks=2)",
+      "-obf-seed=1",
+      "-obf-deterministic",
+      "-obf-verify",
+      "-S",
+      "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23a-ollvm/entry-20261213/sample.ll",
+      "-o",
+      "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23a-ollvm/entry-20261213/linux-all.ll"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": "[validation] Instrumented exit trampoline for function calc\n[validation] Instrumented 2 dispatchers with state logging\n\n=== State Transition Map ===\nFunction: calc\nNum Dispatchers: 2\nState XOR Key: 1279354753\nState ADD Key: 2002018177\n\nBlock: yes\n  State ID: 241914464 (0x0E6B5260)\n  Encoded: 3112080738 (0xB97E9562)\n  Group: 1\n  Dispatcher: fla.dispatch.1\n  Successors: fla.dispatch.router\n\nBlock: bcf.bogus.hdr105\n  State ID: 1133135087 (0x438A44EF)\n  Encoded: 2266989295 (0x871F82EF)\n  Group: 0\n  Dispatcher: fla.dispatch.0\n  Successors: fla.dispatch.router\n\nBlock: bcf.bogus.body106\n  State ID: 476725888 (0x1C6A4280)\n  Encoded: 3347022978 (0xC77F8482)\n  Group: 1\n  Dispatcher: fla.dispatch.1\n  Successors: fla.dispatch.router\n\nBlock: bcf.bogus.exit107\n  State ID: 294346682 (0x118B5FBA)\n  Encoded: 3575551932 (0xD51E97BC)\n  Group: 1\n  Dispatcher: fla.dispatch.1\n  Successors: fla.dispatch.router\n\nBlock: bcf.real88\n  State ID: 1472394557 (0x57C2F53D)\n  Encoded: 2463625789 (0x92D7F23D)\n  Group: 0\n  Dispatcher: fla.dispatch.0\n  Successors: \n\nBlock: no\n  State ID: 1203462924 (0x47BB630C)\n  Encoded: 2202952718 (0x834E640E)\n  Group: 1\n  Dispatcher: fla.dispatch.1\n  Successors: fla.dispatch.router\n\nBlock: bcf.bogus.hdr\n  State ID: 788420341 (0x2EFE56F5)\n  Encoded: 3658715381 (0xDA1390F5)\n  Group: 0\n  Dispatcher: fla.dispatch.0\n  Successors: fla.dispatch.router\n\nBlock: bcf.bogus.body\n  State ID: 4024104567 (0xEFDAF677)\n  Encoded: 451932535 (0x1AEFF177)\n  Group: 0\n  Dispatcher: fla.dispatch.0\n  Successors: fla.dispatch.router\n\nBlock: bcf.bogus.exit\n  State ID: 4217498321 (0xFB61EAD1)\n  Encoded: 779414737 (0x2E74ECD1)\n  Group: 0\n  Dispatcher: fla.dispatch.0\n  Successors: fla.dispatch.router\n\nBlock: bcf.real\n  State ID: 2438324622 (0x9155E18E)\n  Encoded: 1416160656 (0x5468E590)\n  Group: 1\n  Dispatcher: fla.dispatch.1\n  Successors: \n\n\n=== Dispatcher Switch Coverage (encoded keys) ===\nFunction: calc\nDispatchers: 2\nPerDispatcherDomain: ON\nFakeTransitions: OFF (FakeCases=0)\nStateXorKey=0x4C416781 StateAddKey=0x77545F81\nRouterXorKey=0xEDF9E5DA RouterMulKey=0x2BBBD3E7 RouterAddKey=0xE3C993E5\n\n--- Dispatcher 0 (fla.dispatch.0) ---\nDefault: fla.exit.trampoline\nNumCases: 5\nDomain keys: x1=0xC013DBCD mul=0x7239FE87 add=0x58685FDA rot=13 x2=0x426711B9\nExpected real blocks in group: 5\nExpected real case-keys: 5\n  expect key=0x4494D761 -> bcf.bogus.exit (raw=0xFB61EAD1 enc=0x2E74ECD1)\n  expect key=0x6C191A1F -> bcf.bogus.body (raw=0xEFDAF677 enc=0x1AEFF177)\n  expect key=0x712B50AC -> bcf.bogus.hdr (raw=0x2EFE56F5 enc=0xDA1390F5)\n  expect key=0x91CA4B05 -> bcf.real88 (raw=0x57C2F53D enc=0x92D7F23D)\n  expect key=0xE1FE1024 -> bcf.bogus.hdr105 (raw=0x438A44EF enc=0x871F82EF)\nCases:\n  case key=0xE1FE1024 -> bcf.bogus.hdr105  [real] (raw=0x438A44EF enc=0x871F82EF)\n  case key=0x91CA4B05 -> bcf.real88  [real] (raw=0x57C2F53D enc=0x92D7F23D)\n  case key=0x712B50AC -> bcf.bogus.hdr  [real] (raw=0x2EFE56F5 enc=0xDA1390F5)\n  case key=0x6C191A1F -> bcf.bogus.body  [real] (raw=0xEFDAF677 enc=0x1AEFF177)\n  case key=0x4494D761 -> bcf.bogus.exit  [real] (raw=0xFB61EAD1 enc=0x2E74ECD1)\nSummary: realPresent=5/5 missing=0 wrongSucc=0 extraCases=0\n\n--- Dispatcher 1 (fla.dispatch.1) ---\nDefault: fla.exit.trampoline\nNumCases: 5\nDomain keys: x1=0x00149DBE mul=0xD08DE56D add=0x24EF5CAD rot=28 x2=0x5C6DDA76\nExpected real blocks in group: 5\nExpected real case-keys: 5\n  expect key=0x23E9ECEE -> bcf.bogus.exit107 (raw=0x118B5FBA enc=0xD51E97BC)\n  expect key=0x6C018092 -> bcf.real (raw=0x9155E18E enc=0x5468E590)\n  expect key=0x83F2BBBF -> no (raw=0x47BB630C enc=0x834E640E)\n  expect key=0xC47FA605 -> bcf.bogus.body106 (raw=0x1C6A4280 enc=0xC77F8482)\n  expect key=0xC54F0493 -> yes (raw=0x0E6B5260 enc=0xB97E9562)\nCases:\n  case key=0xC54F0493 -> yes  [real] (raw=0x0E6B5260 enc=0xB97E9562)\n  case key=0xC47FA605 -> bcf.bogus.body106  [real] (raw=0x1C6A4280 enc=0xC77F8482)\n  case key=0x23E9ECEE -> bcf.bogus.exit107  [real] (raw=0x118B5FBA enc=0xD51E97BC)\n  case key=0x83F2BBBF -> no  [real] (raw=0x47BB630C enc=0x834E640E)\n  case key=0x6C018092 -> bcf.real  [real] (raw=0x9155E18E enc=0x5468E590)\nSummary: realPresent=5/5 missing=0 wrongSucc=0 extraCases=0\n\n=== Cross-Dispatcher Transitions (router group view) ===\n[flattening] Verifying function: calc\n[flattening] Verification OK\n",
+    "seconds": 0.06211861899998894
+  },
+  {
+    "argv": [
+      "opt-21",
+      "-load-pass-plugin=/root/xiao-23a-build/Obfuscator.so",
+      "-passes=obfuscation",
+      "-obf-all=substitution(loop=1),bcf(prob=100,loop=1),flattening(minBlocks=2)",
+      "-obf-seed=1",
+      "-obf-deterministic",
+      "-obf-verify",
+      "-S",
+      "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23a-ollvm/entry-20261213/sample.ll",
+      "-o",
+      "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23a-ollvm/entry-20261213/linux-all-repeat.ll"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": "[validation] Instrumented exit trampoline for function calc\n[validation] Instrumented 2 dispatchers with state logging\n\n=== State Transition Map ===\nFunction: calc\nNum Dispatchers: 2\nState XOR Key: 1279354753\nState ADD Key: 2002018177\n\nBlock: yes\n  State ID: 241914464 (0x0E6B5260)\n  Encoded: 3112080738 (0xB97E9562)\n  Group: 1\n  Dispatcher: fla.dispatch.1\n  Successors: fla.dispatch.router\n\nBlock: bcf.bogus.hdr105\n  State ID: 1133135087 (0x438A44EF)\n  Encoded: 2266989295 (0x871F82EF)\n  Group: 0\n  Dispatcher: fla.dispatch.0\n  Successors: fla.dispatch.router\n\nBlock: bcf.bogus.body106\n  State ID: 476725888 (0x1C6A4280)\n  Encoded: 3347022978 (0xC77F8482)\n  Group: 1\n  Dispatcher: fla.dispatch.1\n  Successors: fla.dispatch.router\n\nBlock: bcf.bogus.exit107\n  State ID: 294346682 (0x118B5FBA)\n  Encoded: 3575551932 (0xD51E97BC)\n  Group: 1\n  Dispatcher: fla.dispatch.1\n  Successors: fla.dispatch.router\n\nBlock: bcf.real88\n  State ID: 1472394557 (0x57C2F53D)\n  Encoded: 2463625789 (0x92D7F23D)\n  Group: 0\n  Dispatcher: fla.dispatch.0\n  Successors: \n\nBlock: no\n  State ID: 1203462924 (0x47BB630C)\n  Encoded: 2202952718 (0x834E640E)\n  Group: 1\n  Dispatcher: fla.dispatch.1\n  Successors: fla.dispatch.router\n\nBlock: bcf.bogus.hdr\n  State ID: 788420341 (0x2EFE56F5)\n  Encoded: 3658715381 (0xDA1390F5)\n  Group: 0\n  Dispatcher: fla.dispatch.0\n  Successors: fla.dispatch.router\n\nBlock: bcf.bogus.body\n  State ID: 4024104567 (0xEFDAF677)\n  Encoded: 451932535 (0x1AEFF177)\n  Group: 0\n  Dispatcher: fla.dispatch.0\n  Successors: fla.dispatch.router\n\nBlock: bcf.bogus.exit\n  State ID: 4217498321 (0xFB61EAD1)\n  Encoded: 779414737 (0x2E74ECD1)\n  Group: 0\n  Dispatcher: fla.dispatch.0\n  Successors: fla.dispatch.router\n\nBlock: bcf.real\n  State ID: 2438324622 (0x9155E18E)\n  Encoded: 1416160656 (0x5468E590)\n  Group: 1\n  Dispatcher: fla.dispatch.1\n  Successors: \n\n\n=== Dispatcher Switch Coverage (encoded keys) ===\nFunction: calc\nDispatchers: 2\nPerDispatcherDomain: ON\nFakeTransitions: OFF (FakeCases=0)\nStateXorKey=0x4C416781 StateAddKey=0x77545F81\nRouterXorKey=0xEDF9E5DA RouterMulKey=0x2BBBD3E7 RouterAddKey=0xE3C993E5\n\n--- Dispatcher 0 (fla.dispatch.0) ---\nDefault: fla.exit.trampoline\nNumCases: 5\nDomain keys: x1=0xC013DBCD mul=0x7239FE87 add=0x58685FDA rot=13 x2=0x426711B9\nExpected real blocks in group: 5\nExpected real case-keys: 5\n  expect key=0x4494D761 -> bcf.bogus.exit (raw=0xFB61EAD1 enc=0x2E74ECD1)\n  expect key=0x6C191A1F -> bcf.bogus.body (raw=0xEFDAF677 enc=0x1AEFF177)\n  expect key=0x712B50AC -> bcf.bogus.hdr (raw=0x2EFE56F5 enc=0xDA1390F5)\n  expect key=0x91CA4B05 -> bcf.real88 (raw=0x57C2F53D enc=0x92D7F23D)\n  expect key=0xE1FE1024 -> bcf.bogus.hdr105 (raw=0x438A44EF enc=0x871F82EF)\nCases:\n  case key=0xE1FE1024 -> bcf.bogus.hdr105  [real] (raw=0x438A44EF enc=0x871F82EF)\n  case key=0x91CA4B05 -> bcf.real88  [real] (raw=0x57C2F53D enc=0x92D7F23D)\n  case key=0x712B50AC -> bcf.bogus.hdr  [real] (raw=0x2EFE56F5 enc=0xDA1390F5)\n  case key=0x6C191A1F -> bcf.bogus.body  [real] (raw=0xEFDAF677 enc=0x1AEFF177)\n  case key=0x4494D761 -> bcf.bogus.exit  [real] (raw=0xFB61EAD1 enc=0x2E74ECD1)\nSummary: realPresent=5/5 missing=0 wrongSucc=0 extraCases=0\n\n--- Dispatcher 1 (fla.dispatch.1) ---\nDefault: fla.exit.trampoline\nNumCases: 5\nDomain keys: x1=0x00149DBE mul=0xD08DE56D add=0x24EF5CAD rot=28 x2=0x5C6DDA76\nExpected real blocks in group: 5\nExpected real case-keys: 5\n  expect key=0x23E9ECEE -> bcf.bogus.exit107 (raw=0x118B5FBA enc=0xD51E97BC)\n  expect key=0x6C018092 -> bcf.real (raw=0x9155E18E enc=0x5468E590)\n  expect key=0x83F2BBBF -> no (raw=0x47BB630C enc=0x834E640E)\n  expect key=0xC47FA605 -> bcf.bogus.body106 (raw=0x1C6A4280 enc=0xC77F8482)\n  expect key=0xC54F0493 -> yes (raw=0x0E6B5260 enc=0xB97E9562)\nCases:\n  case key=0xC54F0493 -> yes  [real] (raw=0x0E6B5260 enc=0xB97E9562)\n  case key=0xC47FA605 -> bcf.bogus.body106  [real] (raw=0x1C6A4280 enc=0xC77F8482)\n  case key=0x23E9ECEE -> bcf.bogus.exit107  [real] (raw=0x118B5FBA enc=0xD51E97BC)\n  case key=0x83F2BBBF -> no  [real] (raw=0x47BB630C enc=0x834E640E)\n  case key=0x6C018092 -> bcf.real  [real] (raw=0x9155E18E enc=0x5468E590)\nSummary: realPresent=5/5 missing=0 wrongSucc=0 extraCases=0\n\n=== Cross-Dispatcher Transitions (router group view) ===\n[flattening] Verifying function: calc\n[flattening] Verification OK\n",
+    "seconds": 0.0641835050000168
+  },
+  {
+    "argv": [
+      "clang-21",
+      "-O0",
+      "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23a-ollvm/entry-20261213/linux-all.ll",
+      "-o",
+      "/root/xiao-23a-all-0"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": "warning: overriding the module target triple with x86_64-pc-linux-gnu [-Woverride-module]\n1 warning generated.\n",
+    "seconds": 0.29371426200003725
+  },
+  {
+    "argv": [
+      "/root/xiao-23a-all-0"
+    ],
+    "exit": 0,
+    "stdout": "23A OK\n",
+    "stderr": "",
+    "seconds": 0.0016966500000421547
+  },
+  {
+    "argv": [
+      "clang-21",
+      "-O1",
+      "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23a-ollvm/entry-20261213/linux-all.ll",
+      "-o",
+      "/root/xiao-23a-all-1"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": "warning: overriding the module target triple with x86_64-pc-linux-gnu [-Woverride-module]\n1 warning generated.\n",
+    "seconds": 0.33007726900001444
+  },
+  {
+    "argv": [
+      "/root/xiao-23a-all-1"
+    ],
+    "exit": 0,
+    "stdout": "23A OK\n",
+    "stderr": "",
+    "seconds": 0.0017535169999973732
+  },
+  {
+    "argv": [
+      "clang-21",
+      "-O2",
+      "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23a-ollvm/entry-20261213/linux-all.ll",
+      "-o",
+      "/root/xiao-23a-all-2"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": "warning: overriding the module target triple with x86_64-pc-linux-gnu [-Woverride-module]\n1 warning generated.\n",
+    "seconds": 0.3396012740000174
+  },
+  {
+    "argv": [
+      "/root/xiao-23a-all-2"
+    ],
+    "exit": 0,
+    "stdout": "23A OK\n",
+    "stderr": "",
+    "seconds": 0.0018185989999892627
+  },
+  {
+    "argv": [
+      "clang-21",
+      "-O3",
+      "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23a-ollvm/entry-20261213/linux-all.ll",
+      "-o",
+      "/root/xiao-23a-all-3"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": "warning: overriding the module target triple with x86_64-pc-linux-gnu [-Woverride-module]\n1 warning generated.\n",
+    "seconds": 0.35000613699997984
+  },
+  {
+    "argv": [
+      "/root/xiao-23a-all-3"
+    ],
+    "exit": 0,
+    "stdout": "23A OK\n",
+    "stderr": "",
+    "seconds": 0.0018587190000403098
+  },
+  {
+    "argv": [
+      "llc-21",
+      "-load-pass-plugin=/root/xiao-23a-build/Obfuscator.so",
+      "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23a-ollvm/entry-20261213/sample.ll",
+      "-o",
+      "/root/xiao-23a-llc.s"
+    ],
+    "exit": 1,
+    "stdout": "",
+    "stderr": "llc-21: Unknown command line argument '-load-pass-plugin=/root/xiao-23a-build/Obfuscator.so'.  Try: 'llc-21 --help'\nllc-21: Did you mean '--debug-pass-manager=/root/xiao-23a-build/Obfuscator.so'?\n",
+    "seconds": 0.02392927599998984
+  },
+  {
+    "argv": [
+      "opt-21",
+      "-load-pass-plugin=/root/missing-23a.so",
+      "-passes=obfuscation",
+      "-S",
+      "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23a-ollvm/entry-20261213/sample.ll",
+      "-o",
+      "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23a-ollvm/entry-20261213/linux-missing-output.ll"
+    ],
+    "exit": 1,
+    "stdout": "",
+    "stderr": "LLVM ERROR: Could not load library '/root/missing-23a.so': /root/missing-23a.so: cannot open shared object file: No such file or directory\n\n",
+    "seconds": 0.02149290900001688
+  }
+]

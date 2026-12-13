@@ -1,0 +1,2449 @@
+[validation] Instrumented exit trampoline for function xiao_entry
+[validation] Instrumented 3 dispatchers with state logging
+
+=== State Transition Map ===
+Function: xiao_entry
+Num Dispatchers: 3
+State XOR Key: 2135431771
+State ADD Key: 100242176
+
+Block: abi.status.fail1
+  State ID: 578899854 (0x22814F8E)
+  Encoded: 1673717973 (0x63C2E8D5)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.hdr491
+  State ID: 1404599461 (0x53B87CA5)
+  Encoded: 854194686 (0x32E9F9FE)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.body492
+  State ID: 1223118535 (0x48E74EC7)
+  Encoded: 1034479516 (0x3DA8E79C)
+  Group: 1
+  Dispatcher: fla.dispatch.1
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.exit493
+  State ID: 3732978927 (0xDE80BCEF)
+  Encoded: 2814523828 (0xA7C239B4)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: fla.dispatch.router
+
+Block: bcf.real473
+  State ID: 777902172 (0x2E5DD85C)
+  Encoded: 1460622599 (0x570F5507)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: fla.dispatch.router
+
+Block: abi.ok0
+  State ID: 3542003201 (0xD31EAE01)
+  Encoded: 2991605594 (0xB250475A)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.hdr1980
+  State ID: 360222960 (0x157890F0)
+  Encoded: 1881808299 (0x702A1DAB)
+  Group: 1
+  Dispatcher: fla.dispatch.1
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.body1981
+  State ID: 54175273 (0x033AA629)
+  Encoded: 2188136306 (0x826C4F72)
+  Group: 1
+  Dispatcher: fla.dispatch.1
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.exit1982
+  State ID: 2564270057 (0x98D7A7E9)
+  Encoded: 3986247858 (0xED9950B2)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: fla.dispatch.router
+
+Block: bcf.real1962
+  State ID: 1325607502 (0x4F032A4E)
+  Encoded: 910476053 (0x3644C315)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: abi.entry.ok
+  State ID: 2830058999 (0xA8AF45F7)
+  Encoded: 3722506924 (0xDDE0F2AC)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.hdr1733
+  State ID: 2454922043 (0x9253233B)
+  Encoded: 4078226528 (0xF314CC60)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.body1734
+  State ID: 3527182595 (0xD23C8903)
+  Encoded: 3010340440 (0xB36E2658)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.exit1735
+  State ID: 1467653446 (0x577A9D46)
+  Encoded: 774642205 (0x2E2C1A1D)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: bcf.real1716
+  State ID: 1052422474 (0x3EBAB14A)
+  Encoded: 1206664721 (0x47EC3E11)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: fla.dispatch.router
+
+Block: dynamic.call.arguments.ready3
+  State ID: 4103274457 (0xF492FFD9)
+  Encoded: 2446620802 (0x91D47882)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.hdr1046
+  State ID: 2089183016 (0x7C866728)
+  Encoded: 164106355 (0x09C81073)
+  Group: 1
+  Dispatcher: fla.dispatch.1
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.body1047
+  State ID: 220649960 (0x0D26D9E8)
+  Encoded: 2020103859 (0x786856B3)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.exit1048
+  State ID: 1104474824 (0x41D4F2C8)
+  Encoded: 1150712723 (0x44967B93)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: fla.dispatch.router
+
+Block: bcf.real1028
+  State ID: 2993747600 (0xB270F690)
+  Encoded: 3543302091 (0xD3327FCB)
+  Group: 1
+  Dispatcher: fla.dispatch.1
+  Successors: fla.dispatch.router
+
+Block: dynamic.call.fail5
+  State ID: 3516757250 (0xD19D7502)
+  Encoded: 3033465433 (0xB4CF0259)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.hdr2224
+  State ID: 1305702751 (0x4DD3715F)
+  Encoded: 949288452 (0x3894FE04)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.body2225
+  State ID: 4221277251 (0xFB9B9443)
+  Encoded: 2328699160 (0x8ACD2118)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.exit2226
+  State ID: 3926860460 (0xEA0F22AC)
+  Encoded: 2604714999 (0x9B40CBF7)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: bcf.real2207
+  State ID: 2385484874 (0x8E2F9C4A)
+  Encoded: 4150335761 (0xF7611911)
+  Group: 1
+  Dispatcher: fla.dispatch.1
+  Successors: fla.dispatch.router
+
+Block: dynamic.call.ok4
+  State ID: 3938129603 (0xEABB16C3)
+  Encoded: 2615975832 (0x9BEC9F98)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.hdr890
+  State ID: 3274694025 (0xC32FDD89)
+  Encoded: 3261160146 (0xC2615AD2)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.body891
+  State ID: 1599095911 (0x5F504467)
+  Encoded: 638710076 (0x2611F13C)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.exit892
+  State ID: 2787522858 (0xA626392A)
+  Encoded: 3748116081 (0xDF67B671)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: bcf.real872
+  State ID: 3130994204 (0xBA9F2E1C)
+  Encoded: 3419457351 (0xCBD0C747)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: abi.status.fail7
+  State ID: 140592430 (0x0861452E)
+  Encoded: 2099442293 (0x7D22F275)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.hdr2425
+  State ID: 2466747885 (0x930795ED)
+  Encoded: 4064879286 (0xF24922B6)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.body2426
+  State ID: 3927592806 (0xEA1A4F66)
+  Encoded: 2605443133 (0x9B4BE83D)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.exit2427
+  State ID: 2514454747 (0x95DF88DB)
+  Encoded: 4036044160 (0xF0912580)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: bcf.real2407
+  State ID: 3651519833 (0xD9A5C559)
+  Encoded: 2900849154 (0xACE77202)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: fla.dispatch.router
+
+Block: abi.ok6
+  State ID: 1872058377 (0x6F955809)
+  Encoded: 383178066 (0x16D6D552)
+  Group: 1
+  Dispatcher: fla.dispatch.1
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.hdr1247
+  State ID: 3983140399 (0xED69E62F)
+  Encoded: 2551943028 (0x981B8F74)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.body1248
+  State ID: 17299518 (0x0107F83E)
+  Encoded: 2219406693 (0x84497565)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.exit1249
+  State ID: 3248346484 (0xC19DD574)
+  Encoded: 3301925423 (0xC4CF622F)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: fla.dispatch.router
+
+Block: bcf.real1230
+  State ID: 2975640761 (0xB15CACB9)
+  Encoded: 3557706210 (0xD40E49E2)
+  Group: 1
+  Dispatcher: fla.dispatch.1
+  Successors: fla.dispatch.router
+
+Block: abi.status.fail9
+  State ID: 4060773181 (0xF20A7B3D)
+  Encoded: 2470179942 (0x933BF466)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.hdr
+  State ID: 1326647204 (0x4F1307A4)
+  Encoded: 911519999 (0x3654B0FF)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.body
+  State ID: 3081997675 (0xB7B38D6B)
+  Encoded: 3472173616 (0xCEF52A30)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.exit
+  State ID: 3368449933 (0xC8C6778D)
+  Encoded: 3179806934 (0xBD8800D6)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: bcf.real
+  State ID: 3380280647 (0xC97AFD47)
+  Encoded: 3157031452 (0xBC2C7A1C)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: abi.ok8
+  State ID: 405188366 (0x1826AF0E)
+  Encoded: 1835550805 (0x6D684855)
+  Group: 1
+  Dispatcher: fla.dispatch.1
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.hdr288
+  State ID: 307930803 (0x125AA6B3)
+  Encoded: 1930186728 (0x730C4FE8)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.body289
+  State ID: 137735238 (0x0835AC46)
+  Encoded: 2104969501 (0x7D77491D)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.exit290
+  State ID: 1735634052 (0x6773AC84)
+  Encoded: 506808799 (0x1E3549DF)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: bcf.real270
+  State ID: 2780713300 (0xA5BE5154)
+  Encoded: 3773816335 (0xE0EFDE0F)
+  Group: 1
+  Dispatcher: fla.dispatch.1
+  Successors: 
+
+Block: xiao.error.terminal
+  State ID: 599049894 (0x23B4C6A6)
+  Encoded: 1660317693 (0x62F66FFD)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.hdr87
+  State ID: 3927797808 (0xEA1D7030)
+  Encoded: 2605645163 (0x9B4EFD6B)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.body88
+  State ID: 3582932616 (0xD58F3688)
+  Encoded: 2965422035 (0xB0C0BFD3)
+  Group: 1
+  Dispatcher: fla.dispatch.1
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.exit89
+  State ID: 575973773 (0x2254A98D)
+  Encoded: 1662404310 (0x631646D6)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: bcf.real70
+  State ID: 3176192012 (0xBD50D80C)
+  Encoded: 3356644695 (0xC8125557)
+  Group: 1
+  Dispatcher: fla.dispatch.1
+  Successors: fla.dispatch.router
+
+Block: xiao.error.unmatched11
+  State ID: 3797836541 (0xE25E62FD)
+  Encoded: 2735737766 (0xA3100BA6)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.hdr733
+  State ID: 3094643620 (0xB87483A4)
+  Encoded: 3442879743 (0xCD362CFF)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.body734
+  State ID: 581510631 (0x22A925E7)
+  Encoded: 1675285180 (0x63DAD2BC)
+  Group: 1
+  Dispatcher: fla.dispatch.1
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.exit735
+  State ID: 4107822226 (0xF4D86492)
+  Encoded: 2441744841 (0x918A11C9)
+  Group: 1
+  Dispatcher: fla.dispatch.1
+  Successors: fla.dispatch.router
+
+Block: bcf.real716
+  State ID: 4137121525 (0xF69776F5)
+  Encoded: 2413363118 (0x8FD8FFAE)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: xiao.error.report10
+  State ID: 3816875941 (0xE380E7A5)
+  Encoded: 2730660094 (0xA2C290FE)
+  Group: 1
+  Dispatcher: fla.dispatch.1
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.hdr2673
+  State ID: 1113785468 (0x4263047C)
+  Encoded: 1126478119 (0x4324B127)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.body2674
+  State ID: 1934585657 (0x734F6F39)
+  Encoded: 302057570 (0x12010862)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.exit2675
+  State ID: 3763924897 (0xE058EFA1)
+  Encoded: 2768931066 (0xA50A88FA)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: bcf.real2656
+  State ID: 1060679607 (0x3F38AFB7)
+  Encoded: 1181370604 (0x466A48EC)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: 
+
+Block: abi.fail
+  State ID: 349940915 (0x14DBACB3)
+  Encoded: 1905084904 (0x718D49E8)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.hdr1491
+  State ID: 78684471 (0x04B0A137)
+  Encoded: 2180140652 (0x81F24E6C)
+  Group: 1
+  Dispatcher: fla.dispatch.1
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.body1492
+  State ID: 1565078286 (0x5D49330E)
+  Encoded: 670743637 (0x27FABC55)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.exit1493
+  State ID: 1956891671 (0x74A3CC17)
+  Encoded: 300247372 (0x11E5694C)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: fla.dispatch.router
+
+Block: bcf.real1473
+  State ID: 477715438 (0x1C795BEE)
+  Encoded: 1764414645 (0x692AD4B5)
+  Group: 1
+  Dispatcher: fla.dispatch.1
+  Successors: 
+
+
+=== Dispatcher Switch Coverage (encoded keys) ===
+Function: xiao_entry
+Dispatchers: 3
+PerDispatcherDomain: ON
+FakeTransitions: OFF (FakeCases=0)
+StateXorKey=0x7F481A5B StateAddKey=0x05F99300
+RouterXorKey=0xA5BB0157 RouterMulKey=0xBE4D7F5B RouterAddKey=0x1CD60D1D
+
+--- Dispatcher 0 (fla.dispatch.0) ---
+Default: fla.exit.trampoline
+NumCases: 24
+Domain keys: x1=0xE94A0AB4 mul=0xD2410927 add=0x8993D762 rot=8 x2=0x1F0E9D39
+Expected real blocks in group: 24
+Expected real case-keys: 24
+  expect key=0x0192FF04 -> bcf.bogus.exit493 (raw=0xDE80BCEF enc=0xA7C239B4)
+  expect key=0x11923407 -> bcf.bogus.body1492 (raw=0x5D49330E enc=0x27FABC55)
+  expect key=0x157DCE46 -> bcf.bogus.exit1048 (raw=0x41D4F2C8 enc=0x44967B93)
+  expect key=0x2605FD13 -> abi.status.fail9 (raw=0xF20A7B3D enc=0x933BF466)
+  expect key=0x2C19BC2F -> bcf.bogus.body289 (raw=0x0835AC46 enc=0x7D77491D)
+  expect key=0x40138BED -> dynamic.call.ok4 (raw=0xEABB16C3 enc=0x9BEC9F98)
+  expect key=0x40D81C35 -> xiao.error.terminal (raw=0x23B4C6A6 enc=0x62F66FFD)
+  expect key=0x4561E3E0 -> bcf.bogus.body (raw=0xB7B38D6B enc=0xCEF52A30)
+  expect key=0x4A86E01D -> dynamic.call.fail5 (raw=0xD19D7502 enc=0xB4CF0259)
+  expect key=0x69CAD142 -> bcf.bogus.exit1982 (raw=0x98D7A7E9 enc=0xED9950B2)
+  expect key=0x6AAF810B -> bcf.real2407 (raw=0xD9A5C559 enc=0xACE77202)
+  expect key=0x6E2D01FE -> dynamic.call.arguments.ready3 (raw=0xF492FFD9 enc=0x91D47882)
+  expect key=0x8225DCE6 -> bcf.bogus.body2426 (raw=0xEA1A4F66 enc=0x9B4BE83D)
+  expect key=0xB4A7A413 -> bcf.bogus.body1248 (raw=0x0107F83E enc=0x84497565)
+  expect key=0xB658FB5A -> abi.fail (raw=0x14DBACB3 enc=0x718D49E8)
+  expect key=0xBBA7188D -> bcf.real1716 (raw=0x3EBAB14A enc=0x47EC3E11)
+  expect key=0xCA40AFE0 -> bcf.bogus.hdr2224 (raw=0x4DD3715F enc=0x3894FE04)
+  expect key=0xD8C4B751 -> bcf.bogus.exit1493 (raw=0x74A3CC17 enc=0x11E5694C)
+  expect key=0xDE1A3965 -> abi.ok0 (raw=0xD31EAE01 enc=0xB250475A)
+  expect key=0xE60F2DB6 -> bcf.bogus.hdr2425 (raw=0x930795ED enc=0xF24922B6)
+  expect key=0xEAB83A21 -> bcf.real473 (raw=0x2E5DD85C enc=0x570F5507)
+  expect key=0xF03762E7 -> bcf.bogus.exit1249 (raw=0xC19DD574 enc=0xC4CF622F)
+  expect key=0xF9A27181 -> bcf.bogus.hdr890 (raw=0xC32FDD89 enc=0xC2615AD2)
+  expect key=0xFAADBD29 -> xiao.error.unmatched11 (raw=0xE25E62FD enc=0xA3100BA6)
+Cases:
+  case key=0x0192FF04 -> bcf.bogus.exit493  [real] (raw=0xDE80BCEF enc=0xA7C239B4)
+  case key=0xEAB83A21 -> bcf.real473  [real] (raw=0x2E5DD85C enc=0x570F5507)
+  case key=0xDE1A3965 -> abi.ok0  [real] (raw=0xD31EAE01 enc=0xB250475A)
+  case key=0x69CAD142 -> bcf.bogus.exit1982  [real] (raw=0x98D7A7E9 enc=0xED9950B2)
+  case key=0xBBA7188D -> bcf.real1716  [real] (raw=0x3EBAB14A enc=0x47EC3E11)
+  case key=0x6E2D01FE -> dynamic.call.arguments.ready3  [real] (raw=0xF492FFD9 enc=0x91D47882)
+  case key=0x157DCE46 -> bcf.bogus.exit1048  [real] (raw=0x41D4F2C8 enc=0x44967B93)
+  case key=0x4A86E01D -> dynamic.call.fail5  [real] (raw=0xD19D7502 enc=0xB4CF0259)
+  case key=0xCA40AFE0 -> bcf.bogus.hdr2224  [real] (raw=0x4DD3715F enc=0x3894FE04)
+  case key=0x40138BED -> dynamic.call.ok4  [real] (raw=0xEABB16C3 enc=0x9BEC9F98)
+  case key=0xF9A27181 -> bcf.bogus.hdr890  [real] (raw=0xC32FDD89 enc=0xC2615AD2)
+  case key=0xE60F2DB6 -> bcf.bogus.hdr2425  [real] (raw=0x930795ED enc=0xF24922B6)
+  case key=0x8225DCE6 -> bcf.bogus.body2426  [real] (raw=0xEA1A4F66 enc=0x9B4BE83D)
+  case key=0x6AAF810B -> bcf.real2407  [real] (raw=0xD9A5C559 enc=0xACE77202)
+  case key=0xB4A7A413 -> bcf.bogus.body1248  [real] (raw=0x0107F83E enc=0x84497565)
+  case key=0xF03762E7 -> bcf.bogus.exit1249  [real] (raw=0xC19DD574 enc=0xC4CF622F)
+  case key=0x2605FD13 -> abi.status.fail9  [real] (raw=0xF20A7B3D enc=0x933BF466)
+  case key=0x4561E3E0 -> bcf.bogus.body  [real] (raw=0xB7B38D6B enc=0xCEF52A30)
+  case key=0x2C19BC2F -> bcf.bogus.body289  [real] (raw=0x0835AC46 enc=0x7D77491D)
+  case key=0x40D81C35 -> xiao.error.terminal  [real] (raw=0x23B4C6A6 enc=0x62F66FFD)
+  case key=0xFAADBD29 -> xiao.error.unmatched11  [real] (raw=0xE25E62FD enc=0xA3100BA6)
+  case key=0xB658FB5A -> abi.fail  [real] (raw=0x14DBACB3 enc=0x718D49E8)
+  case key=0x11923407 -> bcf.bogus.body1492  [real] (raw=0x5D49330E enc=0x27FABC55)
+  case key=0xD8C4B751 -> bcf.bogus.exit1493  [real] (raw=0x74A3CC17 enc=0x11E5694C)
+Summary: realPresent=24/24 missing=0 wrongSucc=0 extraCases=0
+
+--- Dispatcher 1 (fla.dispatch.1) ---
+Default: fla.exit.trampoline
+NumCases: 17
+Domain keys: x1=0x7EDB857F mul=0xEC662313 add=0x81D0A6C7 rot=2 x2=0x2CD40565
+Expected real blocks in group: 17
+Expected real case-keys: 17
+  expect key=0x20DB8C0E -> xiao.error.report10 (raw=0xE380E7A5 enc=0xA2C290FE)
+  expect key=0x23127EF1 -> abi.ok8 (raw=0x1826AF0E enc=0x6D684855)
+  expect key=0x62BB4867 -> bcf.bogus.body734 (raw=0x22A925E7 enc=0x63DAD2BC)
+  expect key=0x75D54DA7 -> bcf.bogus.hdr1491 (raw=0x04B0A137 enc=0x81F24E6C)
+  expect key=0x779B0539 -> bcf.real270 (raw=0xA5BE5154 enc=0xE0EFDE0F)
+  expect key=0x79455E71 -> bcf.real1473 (raw=0x1C795BEE enc=0x692AD4B5)
+  expect key=0x980D30DF -> bcf.real1230 (raw=0xB15CACB9 enc=0xD40E49E2)
+  expect key=0xA9DDB79E -> bcf.bogus.body1981 (raw=0x033AA629 enc=0x826C4F72)
+  expect key=0xC0677DE9 -> bcf.real1028 (raw=0xB270F690 enc=0xD3327FCB)
+  expect key=0xC4164398 -> bcf.real70 (raw=0xBD50D80C enc=0xC8125557)
+  expect key=0xC4BBEF6A -> bcf.bogus.hdr1980 (raw=0x157890F0 enc=0x702A1DAB)
+  expect key=0xC613011C -> abi.ok6 (raw=0x6F955809 enc=0x16D6D552)
+  expect key=0xCB5136A2 -> bcf.real2207 (raw=0x8E2F9C4A enc=0xF7611911)
+  expect key=0xCD616FC8 -> bcf.bogus.hdr1046 (raw=0x7C866728 enc=0x09C81073)
+  expect key=0xF15A1348 -> bcf.bogus.body88 (raw=0xD58F3688 enc=0xB0C0BFD3)
+  expect key=0xFDB41FE6 -> bcf.bogus.body492 (raw=0x48E74EC7 enc=0x3DA8E79C)
+  expect key=0xFE0A4C40 -> bcf.bogus.exit735 (raw=0xF4D86492 enc=0x918A11C9)
+Cases:
+  case key=0xFDB41FE6 -> bcf.bogus.body492  [real] (raw=0x48E74EC7 enc=0x3DA8E79C)
+  case key=0xC4BBEF6A -> bcf.bogus.hdr1980  [real] (raw=0x157890F0 enc=0x702A1DAB)
+  case key=0xA9DDB79E -> bcf.bogus.body1981  [real] (raw=0x033AA629 enc=0x826C4F72)
+  case key=0xCD616FC8 -> bcf.bogus.hdr1046  [real] (raw=0x7C866728 enc=0x09C81073)
+  case key=0xC0677DE9 -> bcf.real1028  [real] (raw=0xB270F690 enc=0xD3327FCB)
+  case key=0xCB5136A2 -> bcf.real2207  [real] (raw=0x8E2F9C4A enc=0xF7611911)
+  case key=0xC613011C -> abi.ok6  [real] (raw=0x6F955809 enc=0x16D6D552)
+  case key=0x980D30DF -> bcf.real1230  [real] (raw=0xB15CACB9 enc=0xD40E49E2)
+  case key=0x23127EF1 -> abi.ok8  [real] (raw=0x1826AF0E enc=0x6D684855)
+  case key=0x779B0539 -> bcf.real270  [real] (raw=0xA5BE5154 enc=0xE0EFDE0F)
+  case key=0xF15A1348 -> bcf.bogus.body88  [real] (raw=0xD58F3688 enc=0xB0C0BFD3)
+  case key=0xC4164398 -> bcf.real70  [real] (raw=0xBD50D80C enc=0xC8125557)
+  case key=0x62BB4867 -> bcf.bogus.body734  [real] (raw=0x22A925E7 enc=0x63DAD2BC)
+  case key=0xFE0A4C40 -> bcf.bogus.exit735  [real] (raw=0xF4D86492 enc=0x918A11C9)
+  case key=0x20DB8C0E -> xiao.error.report10  [real] (raw=0xE380E7A5 enc=0xA2C290FE)
+  case key=0x75D54DA7 -> bcf.bogus.hdr1491  [real] (raw=0x04B0A137 enc=0x81F24E6C)
+  case key=0x79455E71 -> bcf.real1473  [real] (raw=0x1C795BEE enc=0x692AD4B5)
+Summary: realPresent=17/17 missing=0 wrongSucc=0 extraCases=0
+
+--- Dispatcher 2 (fla.dispatch.2) ---
+Default: fla.exit.trampoline
+NumCases: 29
+Domain keys: x1=0x74D99E5F mul=0x769EA085 add=0x83ED6F06 rot=16 x2=0x387AF1E7
+Expected real blocks in group: 29
+Expected real case-keys: 29
+  expect key=0x0227CBE2 -> bcf.bogus.hdr1247 (raw=0xED69E62F enc=0x981B8F74)
+  expect key=0x045C1A3E -> bcf.bogus.hdr733 (raw=0xB87483A4 enc=0xCD362CFF)
+  expect key=0x150FDD20 -> bcf.bogus.body891 (raw=0x5F504467 enc=0x2611F13C)
+  expect key=0x1693B5F4 -> bcf.bogus.body2225 (raw=0xFB9B9443 enc=0x8ACD2118)
+  expect key=0x1E02D84E -> bcf.real1962 (raw=0x4F032A4E enc=0x3644C315)
+  expect key=0x202485D5 -> bcf.bogus.hdr2673 (raw=0x4263047C enc=0x4324B127)
+  expect key=0x369666DE -> bcf.bogus.exit892 (raw=0xA626392A enc=0xDF67B671)
+  expect key=0x41703C4B -> bcf.bogus.hdr87 (raw=0xEA1D7030 enc=0x9B4EFD6B)
+  expect key=0x519B8123 -> bcf.bogus.exit2427 (raw=0x95DF88DB enc=0xF0912580)
+  expect key=0x52D31651 -> bcf.bogus.body1734 (raw=0xD23C8903 enc=0xB36E2658)
+  expect key=0x5449ED1F -> bcf.bogus.exit (raw=0xC8C6778D enc=0xBD8800D6)
+  expect key=0x5CFCE94E -> bcf.bogus.exit290 (raw=0x6773AC84 enc=0x1E3549DF)
+  expect key=0x5D2AB507 -> bcf.bogus.exit1735 (raw=0x577A9D46 enc=0x2E2C1A1D)
+  expect key=0x69D8F261 -> bcf.bogus.body1047 (raw=0x0D26D9E8 enc=0x786856B3)
+  expect key=0x6AC58D72 -> bcf.bogus.exit2675 (raw=0xE058EFA1 enc=0xA50A88FA)
+  expect key=0x7CC28593 -> abi.status.fail1 (raw=0x22814F8E enc=0x63C2E8D5)
+  expect key=0x800459A0 -> bcf.real872 (raw=0xBA9F2E1C enc=0xCBD0C747)
+  expect key=0x905C2ACD -> bcf.bogus.hdr (raw=0x4F1307A4 enc=0x3654B0FF)
+  expect key=0xA4CDD618 -> bcf.bogus.body2674 (raw=0x734F6F39 enc=0x12010862)
+  expect key=0xB1BBC005 -> bcf.bogus.hdr1733 (raw=0x9253233B enc=0xF314CC60)
+  expect key=0xB649652B -> bcf.bogus.exit89 (raw=0x2254A98D enc=0x631646D6)
+  expect key=0xC941A07E -> bcf.real716 (raw=0xF69776F5 enc=0x8FD8FFAE)
+  expect key=0xD13F6333 -> abi.entry.ok (raw=0xA8AF45F7 enc=0xDDE0F2AC)
+  expect key=0xD734D028 -> bcf.bogus.exit2226 (raw=0xEA0F22AC enc=0x9B40CBF7)
+  expect key=0xD8A204F5 -> abi.status.fail7 (raw=0x0861452E enc=0x7D22F275)
+  expect key=0xDDAFAC57 -> bcf.real (raw=0xC97AFD47 enc=0xBC2C7A1C)
+  expect key=0xDDD196D2 -> bcf.bogus.hdr491 (raw=0x53B87CA5 enc=0x32E9F9FE)
+  expect key=0xE27FB7E2 -> bcf.real2656 (raw=0x3F38AFB7 enc=0x466A48EC)
+  expect key=0xFB63F3E0 -> bcf.bogus.hdr288 (raw=0x125AA6B3 enc=0x730C4FE8)
+Cases:
+  case key=0x7CC28593 -> abi.status.fail1  [real] (raw=0x22814F8E enc=0x63C2E8D5)
+  case key=0xDDD196D2 -> bcf.bogus.hdr491  [real] (raw=0x53B87CA5 enc=0x32E9F9FE)
+  case key=0x1E02D84E -> bcf.real1962  [real] (raw=0x4F032A4E enc=0x3644C315)
+  case key=0xD13F6333 -> abi.entry.ok  [real] (raw=0xA8AF45F7 enc=0xDDE0F2AC)
+  case key=0xB1BBC005 -> bcf.bogus.hdr1733  [real] (raw=0x9253233B enc=0xF314CC60)
+  case key=0x52D31651 -> bcf.bogus.body1734  [real] (raw=0xD23C8903 enc=0xB36E2658)
+  case key=0x5D2AB507 -> bcf.bogus.exit1735  [real] (raw=0x577A9D46 enc=0x2E2C1A1D)
+  case key=0x69D8F261 -> bcf.bogus.body1047  [real] (raw=0x0D26D9E8 enc=0x786856B3)
+  case key=0x1693B5F4 -> bcf.bogus.body2225  [real] (raw=0xFB9B9443 enc=0x8ACD2118)
+  case key=0xD734D028 -> bcf.bogus.exit2226  [real] (raw=0xEA0F22AC enc=0x9B40CBF7)
+  case key=0x150FDD20 -> bcf.bogus.body891  [real] (raw=0x5F504467 enc=0x2611F13C)
+  case key=0x369666DE -> bcf.bogus.exit892  [real] (raw=0xA626392A enc=0xDF67B671)
+  case key=0x800459A0 -> bcf.real872  [real] (raw=0xBA9F2E1C enc=0xCBD0C747)
+  case key=0xD8A204F5 -> abi.status.fail7  [real] (raw=0x0861452E enc=0x7D22F275)
+  case key=0x519B8123 -> bcf.bogus.exit2427  [real] (raw=0x95DF88DB enc=0xF0912580)
+  case key=0x0227CBE2 -> bcf.bogus.hdr1247  [real] (raw=0xED69E62F enc=0x981B8F74)
+  case key=0x905C2ACD -> bcf.bogus.hdr  [real] (raw=0x4F1307A4 enc=0x3654B0FF)
+  case key=0x5449ED1F -> bcf.bogus.exit  [real] (raw=0xC8C6778D enc=0xBD8800D6)
+  case key=0xDDAFAC57 -> bcf.real  [real] (raw=0xC97AFD47 enc=0xBC2C7A1C)
+  case key=0xFB63F3E0 -> bcf.bogus.hdr288  [real] (raw=0x125AA6B3 enc=0x730C4FE8)
+  case key=0x5CFCE94E -> bcf.bogus.exit290  [real] (raw=0x6773AC84 enc=0x1E3549DF)
+  case key=0x41703C4B -> bcf.bogus.hdr87  [real] (raw=0xEA1D7030 enc=0x9B4EFD6B)
+  case key=0xB649652B -> bcf.bogus.exit89  [real] (raw=0x2254A98D enc=0x631646D6)
+  case key=0x045C1A3E -> bcf.bogus.hdr733  [real] (raw=0xB87483A4 enc=0xCD362CFF)
+  case key=0xC941A07E -> bcf.real716  [real] (raw=0xF69776F5 enc=0x8FD8FFAE)
+  case key=0x202485D5 -> bcf.bogus.hdr2673  [real] (raw=0x4263047C enc=0x4324B127)
+  case key=0xA4CDD618 -> bcf.bogus.body2674  [real] (raw=0x734F6F39 enc=0x12010862)
+  case key=0x6AC58D72 -> bcf.bogus.exit2675  [real] (raw=0xE058EFA1 enc=0xA50A88FA)
+  case key=0xE27FB7E2 -> bcf.real2656  [real] (raw=0x3F38AFB7 enc=0x466A48EC)
+Summary: realPresent=29/29 missing=0 wrongSucc=0 extraCases=0
+
+=== Cross-Dispatcher Transitions (router group view) ===
+[flattening] Verifying function: xiao_entry
+[flattening] Verification OK
+[validation] Instrumented exit trampoline for function xiao.fn.40b8dba18b83e293
+[validation] Instrumented 3 dispatchers with state logging
+
+=== State Transition Map ===
+Function: xiao.fn.40b8dba18b83e293
+Num Dispatchers: 3
+State XOR Key: 2517841685
+State ADD Key: 2646978081
+
+Block: args.arguments.ready1
+  State ID: 3707663428 (0xDCFE7444)
+  Encoded: 3904041330 (0xE8B2F172)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.hdr93
+  State ID: 894830782 (0x355608BE)
+  Encoded: 1091235276 (0x410AEDCC)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.body94
+  State ID: 2213028123 (0x83E8211B)
+  Encoded: 3015754799 (0xB3C0C42F)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.exit95
+  State ID: 1414462661 (0x544EFCC5)
+  Encoded: 1612937713 (0x602379F1)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: fla.dispatch.router
+
+Block: bcf.real76
+  State ID: 1961394181 (0x74E88005)
+  Encoded: 2160158001 (0x80C16531)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: NodeBlock
+  State ID: 3393931804 (0xCA4B4A1C)
+  Encoded: 4196281130 (0xFA1E2B2A)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: LeafBlock3070
+  State ID: 442959609 (0x1A6706F9)
+  Encoded: 708435981 (0x2A39E00D)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: LeafBlock
+  State ID: 3624220335 (0xD80536AF)
+  Encoded: 3957043163 (0xEBDBAFDB)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: args.abi.failure4
+  State ID: 694378079 (0x29635E5F)
+  Encoded: 1563826027 (0x5D36176B)
+  Group: 1
+  Dispatcher: fla.dispatch.1
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.hdr2206
+  State ID: 793831686 (0x2F50E906)
+  Encoded: 1460243508 (0x57098C34)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.body2207
+  State ID: 4100489984 (0xF4688300)
+  Encoded: 4284982 (0x00416236)
+  Group: 1
+  Dispatcher: fla.dispatch.1
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.exit2208
+  State ID: 1171835283 (0x45D8C993)
+  Encoded: 1905372327 (0x7191ACA7)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: bcf.real2189
+  State ID: 1888436407 (0x708F40B7)
+  Encoded: 2221024707 (0x846225C3)
+  Group: 1
+  Dispatcher: fla.dispatch.1
+  Successors: 
+
+Block: args.error3
+  State ID: 3071553148 (0xB7142E7C)
+  Encoded: 3201091466 (0xBECCC78A)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.hdr675
+  State ID: 3252667157 (0xC1DFC315)
+  Encoded: 4120027681 (0xF592A221)
+  Group: 1
+  Dispatcher: fla.dispatch.1
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.body676
+  State ID: 1115368561 (0x427B2C71)
+  Encoded: 1915603333 (0x722DC985)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.exit677
+  State ID: 1144518979 (0x4437F943)
+  Encoded: 1877638263 (0x6FEA7C77)
+  Group: 1
+  Dispatcher: fla.dispatch.1
+  Successors: fla.dispatch.router
+
+Block: bcf.real658
+  State ID: 856604848 (0x330EC0B0)
+  Encoded: 1122215366 (0x42E3A5C6)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: args.ok2
+  State ID: 2475087538 (0x9386D6B2)
+  Encoded: 2740686792 (0xA35B8FC8)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.hdr2886
+  State ID: 3109782380 (0xB95B836C)
+  Encoded: 3440272026 (0xCD0E629A)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.body2887
+  State ID: 4291619262 (0xFFCCE9BE)
+  Encoded: 128289996 (0x07A58CCC)
+  Group: 1
+  Dispatcher: fla.dispatch.1
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.exit2888
+  State ID: 1595135310 (0x5F13D54E)
+  Encoded: 1724289148 (0x66C6907C)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: fla.dispatch.router
+
+Block: bcf.real2869
+  State ID: 4251119824 (0xFD62F0D0)
+  Encoded: 154629606 (0x093775E6)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: xiao.fn.return
+  State ID: 2243414067 (0x85B7C833)
+  Encoded: 2976558407 (0xB16AAD47)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.hdr1263
+  State ID: 2095164715 (0x7CE1AD2B)
+  Encoded: 2293778527 (0x88B8485F)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.body1264
+  State ID: 2653497776 (0x9E2929B0)
+  Encoded: 2785004742 (0xA5FFCCC6)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.exit1265
+  State ID: 1767621034 (0x695BC1AA)
+  Encoded: 2634982624 (0x9D0EA4E0)
+  Group: 1
+  Dispatcher: fla.dispatch.1
+  Successors: fla.dispatch.router
+
+Block: bcf.real1245
+  State ID: 4076229863 (0xF2F654E7)
+  Encoded: 44765715 (0x02AB1213)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: fla.dispatch.router
+
+Block: abi.status.fail6
+  State ID: 2691250371 (0xA06938C3)
+  Encoded: 3560947191 (0xD43FBDF7)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.hdr1147
+  State ID: 3228839107 (0xC0742CC3)
+  Encoded: 4096575991 (0xF42CC9F7)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.body1148
+  State ID: 887899795 (0x34EC4693)
+  Encoded: 1086660519 (0x40C51FA7)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.exit1149
+  State ID: 2859007806 (0xAA68FF3E)
+  Encoded: 3661723212 (0xDA41764C)
+  Group: 1
+  Dispatcher: fla.dispatch.1
+  Successors: fla.dispatch.router
+
+Block: bcf.real1130
+  State ID: 2294026547 (0x88BC1133)
+  Encoded: 3161773127 (0xBC74D447)
+  Group: 1
+  Dispatcher: fla.dispatch.1
+  Successors: fla.dispatch.router
+
+Block: abi.ok5
+  State ID: 3796592843 (0xE24B68CB)
+  Encoded: 303959551 (0x121E0DFF)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.hdr1510
+  State ID: 3553546523 (0xD3CED11B)
+  Encoded: 3819148335 (0xE3A3942F)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.body1511
+  State ID: 2730355771 (0xA2BDEC3B)
+  Encoded: 3530852687 (0xD274894F)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.exit1512
+  State ID: 1600183452 (0x5F60DC9C)
+  Encoded: 1731828138 (0x673999AA)
+  Group: 1
+  Dispatcher: fla.dispatch.1
+  Successors: fla.dispatch.router
+
+Block: bcf.real1492
+  State ID: 825809203 (0x3138D933)
+  Encoded: 1156684871 (0x44F19C47)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: fla.dispatch.router
+
+Block: xiao.fn.return.value
+  State ID: 1298390592 (0x4D63DE40)
+  Encoded: 2033620854 (0x79369776)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.hdr2409
+  State ID: 2419513877 (0x9036DA15)
+  Encoded: 2750126881 (0xA3EB9B21)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.body2410
+  State ID: 1994476684 (0x76E14C8C)
+  Encoded: 2125998522 (0x7EB829BA)
+  Group: 1
+  Dispatcher: fla.dispatch.1
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.exit2411
+  State ID: 3629983211 (0xD85D25EB)
+  Encoded: 3960717599 (0xEC13C11F)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: bcf.real2392
+  State ID: 4054207232 (0xF1A64B00)
+  Encoded: 91957814 (0x057B2A36)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: fla.dispatch.router
+
+Block: xiao.fn.return.copy
+  State ID: 1847041278 (0x6E179CFE)
+  Encoded: 2513066508 (0x95CA5A0C)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.hdr1759
+  State ID: 2029769266 (0x78FBD232)
+  Encoded: 2360251208 (0x8CAE9348)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.body1760
+  State ID: 1990558993 (0x76A58511)
+  Encoded: 2122080293 (0x7E7C6025)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.exit1761
+  State ID: 989805872 (0x3AFF3D30)
+  Encoded: 1253161030 (0x4AB1B846)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: bcf.real1741
+  State ID: 1553388495 (0x5C96D3CF)
+  Encoded: 1749783291 (0x684B92FB)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: abi.status.fail8
+  State ID: 2580966505 (0x99D66C69)
+  Encoded: 2911570333 (0xAD8B099D)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.hdr558
+  State ID: 3447802199 (0xCD814957)
+  Encoded: 4183305315 (0xF9582C63)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.body559
+  State ID: 2893437806 (0xAC765B6E)
+  Encoded: 3626703516 (0xD82B1A9C)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.exit560
+  State ID: 2444012881 (0x91ACAD51)
+  Encoded: 2776975461 (0xA5854865)
+  Group: 1
+  Dispatcher: fla.dispatch.1
+  Successors: fla.dispatch.router
+
+Block: bcf.real540
+  State ID: 2603610995 (0x9B2FF373)
+  Encoded: 2869064327 (0xAB027287)
+  Group: 1
+  Dispatcher: fla.dispatch.1
+  Successors: fla.dispatch.router
+
+Block: abi.ok7
+  State ID: 1897913231 (0x711FDB8F)
+  Encoded: 2228394683 (0x84D29ABB)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.hdr
+  State ID: 3877025551 (0xE716B70F)
+  Encoded: 248196667 (0x0ECB2E3B)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.body
+  State ID: 345675151 (0x149A958F)
+  Encoded: 542068923 (0x204F50BB)
+  Group: 1
+  Dispatcher: fla.dispatch.1
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.exit
+  State ID: 2961390068 (0xB08339F4)
+  Encoded: 3293953282 (0xC455BD02)
+  Group: 1
+  Dispatcher: fla.dispatch.1
+  Successors: fla.dispatch.router
+
+Block: bcf.real
+  State ID: 1662106579 (0x6311BBD3)
+  Encoded: 2462595815 (0x92C83AE7)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: fla.dispatch.router
+
+Block: xiao.fn.return.move
+  State ID: 3787611001 (0xE1C25B79)
+  Encoded: 362224269 (0x15971A8D)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.hdr832
+  State ID: 1167273089 (0x45932C81)
+  Encoded: 1900399029 (0x7145C9B5)
+  Group: 1
+  Dispatcher: fla.dispatch.1
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.body833
+  State ID: 979232473 (0x3A5DE6D9)
+  Encoded: 1242857453 (0x4A147FED)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.exit834
+  State ID: 3197635705 (0xBE980C79)
+  Encoded: 3327191437 (0xC650E98D)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: bcf.real815
+  State ID: 949758757 (0x389C2B25)
+  Encoded: 1280625233 (0x4C54CA51)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: fla.dispatch.router
+
+Block: xiao.fn.return.cleanup
+  State ID: 2688112492 (0xA039576C)
+  Encoded: 3555724954 (0xD3F00E9A)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.hdr2729
+  State ID: 3384546425 (0xC9BC1479)
+  Encoded: 4252291469 (0xFD74D18D)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.body2730
+  State ID: 3681860200 (0xDB74BA68)
+  Encoded: 3945610142 (0xEB2D3B9E)
+  Group: 1
+  Dispatcher: fla.dispatch.1
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.exit2731
+  State ID: 280548551 (0x10B8D4C7)
+  Encoded: 611422707 (0x247191F3)
+  Group: 1
+  Dispatcher: fla.dispatch.1
+  Successors: fla.dispatch.router
+
+Block: bcf.real2712
+  State ID: 2516424986 (0x95FD991A)
+  Encoded: 2712951856 (0xA1B45C30)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: fla.dispatch.router
+
+Block: abi.status.fail10
+  State ID: 596149255 (0x23888407)
+  Encoded: 1398890803 (0x53616133)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.hdr2568
+  State ID: 1224953466 (0x49034E7A)
+  Encoded: 2094409616 (0x7CD62790)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.body2569
+  State ID: 3179821794 (0xBD883AE2)
+  Encoded: 3378560024 (0xC960BC18)
+  Group: 1
+  Dispatcher: fla.dispatch.1
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.exit2570
+  State ID: 2658126487 (0x9E6FCA97)
+  Encoded: 2789387171 (0xA642ABA3)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: fla.dispatch.router
+
+Block: bcf.real2551
+  State ID: 727913453 (0x2B6313ED)
+  Encoded: 1530254105 (0x5B35D319)
+  Group: 1
+  Dispatcher: fla.dispatch.1
+  Successors: fla.dispatch.router
+
+Block: abi.ok9
+  State ID: 2201332275 (0x8335AA33)
+  Encoded: 3001830215 (0xB2EC4B47)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.hdr2002
+  State ID: 1799269934 (0x6B3EAE2E)
+  Encoded: 2599634780 (0x9AF3475C)
+  Group: 1
+  Dispatcher: fla.dispatch.1
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.body2003
+  State ID: 342483485 (0x1469E21D)
+  Encoded: 541098793 (0x20408329)
+  Group: 1
+  Dispatcher: fla.dispatch.1
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.exit2004
+  State ID: 1950511453 (0x7442715D)
+  Encoded: 2148988009 (0x8016F469)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: fla.dispatch.router
+
+Block: bcf.real1985
+  State ID: 742238971 (0x2C3DAAFB)
+  Encoded: 1475628047 (0x57F44C0F)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: 
+
+Block: xiao.fn.error
+  State ID: 3718132619 (0xDD9E338B)
+  Encoded: 3914511039 (0xE952B2BF)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.hdr401
+  State ID: 827715115 (0x3155EE2B)
+  Encoded: 1158448991 (0x450C875F)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.body402
+  State ID: 2786191971 (0xA611EA63)
+  Encoded: 3452472215 (0xCDC88B97)
+  Group: 1
+  Dispatcher: fla.dispatch.1
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.exit403
+  State ID: 1390549544 (0x52E21A28)
+  Encoded: 1656150878 (0x62B6DB5E)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: bcf.real384
+  State ID: 2423642717 (0x9075DA5D)
+  Encoded: 2754386793 (0xA42C9B69)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: fla.dispatch.router
+
+Block: xiao.fn.error.cleanup
+  State ID: 3916454902 (0xE9705BF6)
+  Encoded: 489233156 (0x1D291B04)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.hdr243
+  State ID: 2550210112 (0x98011E40)
+  Encoded: 2883049334 (0xABD7D776)
+  Group: 1
+  Dispatcher: fla.dispatch.1
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.body244
+  State ID: 2230137971 (0x84ED3473)
+  Encoded: 2965614983 (0xB0C3B187)
+  Group: 1
+  Dispatcher: fla.dispatch.1
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.exit245
+  State ID: 3092605089 (0xB85568A1)
+  Encoded: 3423342037 (0xCC0C0DD5)
+  Group: 1
+  Dispatcher: fla.dispatch.1
+  Successors: fla.dispatch.router
+
+Block: bcf.real225
+  State ID: 3631516711 (0xD8748C27)
+  Encoded: 3962399059 (0xEC2D6953)
+  Group: 1
+  Dispatcher: fla.dispatch.1
+  Successors: fla.dispatch.router
+
+Block: xiao.fn.error.return
+  State ID: 1481115189 (0x58480635)
+  Encoded: 1814093633 (0x6C20DF41)
+  Group: 1
+  Dispatcher: fla.dispatch.1
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.hdr989
+  State ID: 3509724113 (0xD13223D1)
+  Encoded: 3840328421 (0xE4E6C2E5)
+  Group: 1
+  Dispatcher: fla.dispatch.1
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.body990
+  State ID: 4115869997 (0xF553312D)
+  Encoded: 17151065 (0x0105B459)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.exit991
+  State ID: 29397141 (0x01C09095)
+  Encoded: 899241377 (0x359955A1)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: fla.dispatch.router
+
+Block: bcf.real972
+  State ID: 3877141519 (0xE7187C0F)
+  Encoded: 248576315 (0x0ED0F93B)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: 
+
+
+=== Dispatcher Switch Coverage (encoded keys) ===
+Function: xiao.fn.40b8dba18b83e293
+Dispatchers: 3
+PerDispatcherDomain: ON
+FakeTransitions: OFF (FakeCases=0)
+StateXorKey=0x96133715 StateAddKey=0x9DC5AE21
+RouterXorKey=0x3C9D74CC RouterMulKey=0x3A1CAB8D RouterAddKey=0x9131F9DD
+
+--- Dispatcher 0 (fla.dispatch.0) ---
+Default: fla.exit.trampoline
+NumCases: 24
+Domain keys: x1=0xF6B4904A mul=0x20B44D9D add=0xF301574B rot=12 x2=0xA388BFD9
+Expected real blocks in group: 24
+Expected real case-keys: 24
+  expect key=0x01579224 -> bcf.bogus.body990 (raw=0xF553312D enc=0x0105B459)
+  expect key=0x108D7864 -> bcf.bogus.body1511 (raw=0xA2BDEC3B enc=0xD274894F)
+  expect key=0x17450E18 -> xiao.fn.return.cleanup (raw=0xA039576C enc=0xD3F00E9A)
+  expect key=0x404AA75C -> xiao.fn.error.cleanup (raw=0xE9705BF6 enc=0x1D291B04)
+  expect key=0x439DC6E3 -> bcf.real2392 (raw=0xF1A64B00 enc=0x057B2A36)
+  expect key=0x48051393 -> bcf.real815 (raw=0x389C2B25 enc=0x4C54CA51)
+  expect key=0x4B1DDE60 -> bcf.bogus.hdr2729 (raw=0xC9BC1479 enc=0xFD74D18D)
+  expect key=0x712BB144 -> bcf.bogus.exit2570 (raw=0x9E6FCA97 enc=0xA642ABA3)
+  expect key=0x71617271 -> bcf.real1985 (raw=0x2C3DAAFB enc=0x57F44C0F)
+  expect key=0x7346B168 -> bcf.real1245 (raw=0xF2F654E7 enc=0x02AB1213)
+  expect key=0x798F20D5 -> bcf.bogus.hdr93 (raw=0x355608BE enc=0x410AEDCC)
+  expect key=0x79CCFD88 -> bcf.real1492 (raw=0x3138D933 enc=0x44F19C47)
+  expect key=0x801BFEBC -> bcf.bogus.hdr1147 (raw=0xC0742CC3 enc=0xF42CC9F7)
+  expect key=0x805BF359 -> abi.status.fail6 (raw=0xA06938C3 enc=0xD43FBDF7)
+  expect key=0x84AB2EE4 -> xiao.fn.return.copy (raw=0x6E179CFE enc=0x95CA5A0C)
+  expect key=0x97F49A8C -> bcf.bogus.exit2004 (raw=0x7442715D enc=0x8016F469)
+  expect key=0x98EE2456 -> bcf.bogus.exit2888 (raw=0x5F13D54E enc=0x66C6907C)
+  expect key=0xA34EF49E -> bcf.real (raw=0x6311BBD3 enc=0x92C83AE7)
+  expect key=0xD48966C5 -> bcf.real2712 (raw=0x95FD991A enc=0xA1B45C30)
+  expect key=0xD5FE10E4 -> bcf.bogus.exit991 (raw=0x01C09095 enc=0x359955A1)
+  expect key=0xED5714B6 -> bcf.bogus.exit95 (raw=0x544EFCC5 enc=0x602379F1)
+  expect key=0xEF10EF8D -> bcf.bogus.hdr1759 (raw=0x78FBD232 enc=0x8CAE9348)
+  expect key=0xF52B778E -> bcf.bogus.hdr1510 (raw=0xD3CED11B enc=0xE3A3942F)
+  expect key=0xF8A4977A -> bcf.real384 (raw=0x9075DA5D enc=0xA42C9B69)
+Cases:
+  case key=0x798F20D5 -> bcf.bogus.hdr93  [real] (raw=0x355608BE enc=0x410AEDCC)
+  case key=0xED5714B6 -> bcf.bogus.exit95  [real] (raw=0x544EFCC5 enc=0x602379F1)
+  case key=0x98EE2456 -> bcf.bogus.exit2888  [real] (raw=0x5F13D54E enc=0x66C6907C)
+  case key=0x7346B168 -> bcf.real1245  [real] (raw=0xF2F654E7 enc=0x02AB1213)
+  case key=0x805BF359 -> abi.status.fail6  [real] (raw=0xA06938C3 enc=0xD43FBDF7)
+  case key=0x801BFEBC -> bcf.bogus.hdr1147  [real] (raw=0xC0742CC3 enc=0xF42CC9F7)
+  case key=0xF52B778E -> bcf.bogus.hdr1510  [real] (raw=0xD3CED11B enc=0xE3A3942F)
+  case key=0x108D7864 -> bcf.bogus.body1511  [real] (raw=0xA2BDEC3B enc=0xD274894F)
+  case key=0x79CCFD88 -> bcf.real1492  [real] (raw=0x3138D933 enc=0x44F19C47)
+  case key=0x439DC6E3 -> bcf.real2392  [real] (raw=0xF1A64B00 enc=0x057B2A36)
+  case key=0x84AB2EE4 -> xiao.fn.return.copy  [real] (raw=0x6E179CFE enc=0x95CA5A0C)
+  case key=0xEF10EF8D -> bcf.bogus.hdr1759  [real] (raw=0x78FBD232 enc=0x8CAE9348)
+  case key=0xA34EF49E -> bcf.real  [real] (raw=0x6311BBD3 enc=0x92C83AE7)
+  case key=0x48051393 -> bcf.real815  [real] (raw=0x389C2B25 enc=0x4C54CA51)
+  case key=0x17450E18 -> xiao.fn.return.cleanup  [real] (raw=0xA039576C enc=0xD3F00E9A)
+  case key=0x4B1DDE60 -> bcf.bogus.hdr2729  [real] (raw=0xC9BC1479 enc=0xFD74D18D)
+  case key=0xD48966C5 -> bcf.real2712  [real] (raw=0x95FD991A enc=0xA1B45C30)
+  case key=0x712BB144 -> bcf.bogus.exit2570  [real] (raw=0x9E6FCA97 enc=0xA642ABA3)
+  case key=0x97F49A8C -> bcf.bogus.exit2004  [real] (raw=0x7442715D enc=0x8016F469)
+  case key=0x71617271 -> bcf.real1985  [real] (raw=0x2C3DAAFB enc=0x57F44C0F)
+  case key=0xF8A4977A -> bcf.real384  [real] (raw=0x9075DA5D enc=0xA42C9B69)
+  case key=0x404AA75C -> xiao.fn.error.cleanup  [real] (raw=0xE9705BF6 enc=0x1D291B04)
+  case key=0x01579224 -> bcf.bogus.body990  [real] (raw=0xF553312D enc=0x0105B459)
+  case key=0xD5FE10E4 -> bcf.bogus.exit991  [real] (raw=0x01C09095 enc=0x359955A1)
+Summary: realPresent=24/24 missing=0 wrongSucc=0 extraCases=0
+
+--- Dispatcher 1 (fla.dispatch.1) ---
+Default: fla.exit.trampoline
+NumCases: 29
+Domain keys: x1=0x78C4AF3F mul=0xEF178CE9 add=0xEE0A2AC5 rot=20 x2=0x673B8A0E
+Expected real blocks in group: 29
+Expected real case-keys: 29
+  expect key=0x02CDDE91 -> bcf.bogus.hdr832 (raw=0x45932C81 enc=0x7145C9B5)
+  expect key=0x083AC512 -> bcf.bogus.body2887 (raw=0xFFCCE9BE enc=0x07A58CCC)
+  expect key=0x13E6E0B3 -> bcf.bogus.exit677 (raw=0x4437F943 enc=0x6FEA7C77)
+  expect key=0x14E9A727 -> bcf.real540 (raw=0x9B2FF373 enc=0xAB027287)
+  expect key=0x1DEC59B8 -> bcf.bogus.body402 (raw=0xA611EA63 enc=0xCDC88B97)
+  expect key=0x2113F1DB -> bcf.bogus.exit1512 (raw=0x5F60DC9C enc=0x673999AA)
+  expect key=0x300246B9 -> xiao.fn.error.return (raw=0x58480635 enc=0x6C20DF41)
+  expect key=0x3A19744B -> bcf.bogus.body2410 (raw=0x76E14C8C enc=0x7EB829BA)
+  expect key=0x4023D0B0 -> bcf.bogus.exit2731 (raw=0x10B8D4C7 enc=0x247191F3)
+  expect key=0x4B8FECCB -> bcf.bogus.body2003 (raw=0x1469E21D enc=0x20408329)
+  expect key=0x560689A6 -> bcf.bogus.hdr675 (raw=0xC1DFC315 enc=0xF592A221)
+  expect key=0x5624FA63 -> bcf.real225 (raw=0xD8748C27 enc=0xEC2D6953)
+  expect key=0x58526615 -> bcf.bogus.body2207 (raw=0xF4688300 enc=0x00416236)
+  expect key=0x5DC90001 -> bcf.bogus.exit560 (raw=0x91ACAD51 enc=0xA5854865)
+  expect key=0x639C228C -> bcf.bogus.exit (raw=0xB08339F4 enc=0xC455BD02)
+  expect key=0x64ED3792 -> bcf.bogus.body244 (raw=0x84ED3473 enc=0xB0C3B187)
+  expect key=0x6930B473 -> bcf.bogus.hdr2002 (raw=0x6B3EAE2E enc=0x9AF3475C)
+  expect key=0x728EE821 -> bcf.real2551 (raw=0x2B6313ED enc=0x5B35D319)
+  expect key=0x7451EB97 -> bcf.bogus.hdr243 (raw=0x98011E40 enc=0xABD7D776)
+  expect key=0x85CFAA9B -> bcf.bogus.hdr989 (raw=0xD13223D1 enc=0xE4E6C2E5)
+  expect key=0x94A88ED3 -> args.abi.failure4 (raw=0x29635E5F enc=0x5D36176B)
+  expect key=0xACF6BD50 -> bcf.bogus.exit1265 (raw=0x695BC1AA enc=0x9D0EA4E0)
+  expect key=0xB37C0F90 -> bcf.bogus.body2569 (raw=0xBD883AE2 enc=0xC960BC18)
+  expect key=0xB3D4CC19 -> bcf.bogus.body2730 (raw=0xDB74BA68 enc=0xEB2D3B9E)
+  expect key=0xC520EE49 -> bcf.real2189 (raw=0x708F40B7 enc=0x846225C3)
+  expect key=0xC8E2D58C -> bcf.real1130 (raw=0x88BC1133 enc=0xBC74D447)
+  expect key=0xE034BBC1 -> bcf.bogus.exit1149 (raw=0xAA68FF3E enc=0xDA41764C)
+  expect key=0xF9AFEAD0 -> bcf.bogus.body (raw=0x149A958F enc=0x204F50BB)
+  expect key=0xFCCF2648 -> bcf.bogus.exit245 (raw=0xB85568A1 enc=0xCC0C0DD5)
+Cases:
+  case key=0x94A88ED3 -> args.abi.failure4  [real] (raw=0x29635E5F enc=0x5D36176B)
+  case key=0x58526615 -> bcf.bogus.body2207  [real] (raw=0xF4688300 enc=0x00416236)
+  case key=0xC520EE49 -> bcf.real2189  [real] (raw=0x708F40B7 enc=0x846225C3)
+  case key=0x560689A6 -> bcf.bogus.hdr675  [real] (raw=0xC1DFC315 enc=0xF592A221)
+  case key=0x13E6E0B3 -> bcf.bogus.exit677  [real] (raw=0x4437F943 enc=0x6FEA7C77)
+  case key=0x083AC512 -> bcf.bogus.body2887  [real] (raw=0xFFCCE9BE enc=0x07A58CCC)
+  case key=0xACF6BD50 -> bcf.bogus.exit1265  [real] (raw=0x695BC1AA enc=0x9D0EA4E0)
+  case key=0xE034BBC1 -> bcf.bogus.exit1149  [real] (raw=0xAA68FF3E enc=0xDA41764C)
+  case key=0xC8E2D58C -> bcf.real1130  [real] (raw=0x88BC1133 enc=0xBC74D447)
+  case key=0x2113F1DB -> bcf.bogus.exit1512  [real] (raw=0x5F60DC9C enc=0x673999AA)
+  case key=0x3A19744B -> bcf.bogus.body2410  [real] (raw=0x76E14C8C enc=0x7EB829BA)
+  case key=0x5DC90001 -> bcf.bogus.exit560  [real] (raw=0x91ACAD51 enc=0xA5854865)
+  case key=0x14E9A727 -> bcf.real540  [real] (raw=0x9B2FF373 enc=0xAB027287)
+  case key=0xF9AFEAD0 -> bcf.bogus.body  [real] (raw=0x149A958F enc=0x204F50BB)
+  case key=0x639C228C -> bcf.bogus.exit  [real] (raw=0xB08339F4 enc=0xC455BD02)
+  case key=0x02CDDE91 -> bcf.bogus.hdr832  [real] (raw=0x45932C81 enc=0x7145C9B5)
+  case key=0xB3D4CC19 -> bcf.bogus.body2730  [real] (raw=0xDB74BA68 enc=0xEB2D3B9E)
+  case key=0x4023D0B0 -> bcf.bogus.exit2731  [real] (raw=0x10B8D4C7 enc=0x247191F3)
+  case key=0xB37C0F90 -> bcf.bogus.body2569  [real] (raw=0xBD883AE2 enc=0xC960BC18)
+  case key=0x728EE821 -> bcf.real2551  [real] (raw=0x2B6313ED enc=0x5B35D319)
+  case key=0x6930B473 -> bcf.bogus.hdr2002  [real] (raw=0x6B3EAE2E enc=0x9AF3475C)
+  case key=0x4B8FECCB -> bcf.bogus.body2003  [real] (raw=0x1469E21D enc=0x20408329)
+  case key=0x1DEC59B8 -> bcf.bogus.body402  [real] (raw=0xA611EA63 enc=0xCDC88B97)
+  case key=0x7451EB97 -> bcf.bogus.hdr243  [real] (raw=0x98011E40 enc=0xABD7D776)
+  case key=0x64ED3792 -> bcf.bogus.body244  [real] (raw=0x84ED3473 enc=0xB0C3B187)
+  case key=0xFCCF2648 -> bcf.bogus.exit245  [real] (raw=0xB85568A1 enc=0xCC0C0DD5)
+  case key=0x5624FA63 -> bcf.real225  [real] (raw=0xD8748C27 enc=0xEC2D6953)
+  case key=0x300246B9 -> xiao.fn.error.return  [real] (raw=0x58480635 enc=0x6C20DF41)
+  case key=0x85CFAA9B -> bcf.bogus.hdr989  [real] (raw=0xD13223D1 enc=0xE4E6C2E5)
+Summary: realPresent=29/29 missing=0 wrongSucc=0 extraCases=0
+
+--- Dispatcher 2 (fla.dispatch.2) ---
+Default: fla.exit.trampoline
+NumCases: 40
+Domain keys: x1=0xE9C80EFE mul=0x11442069 add=0xF976ECBB rot=18 x2=0x1A695D8F
+Expected real blocks in group: 40
+Expected real case-keys: 40
+  expect key=0x0853A870 -> bcf.bogus.body1760 (raw=0x76A58511 enc=0x7E7C6025)
+  expect key=0x08E32AA7 -> bcf.real76 (raw=0x74E88005 enc=0x80C16531)
+  expect key=0x0978E9FF -> bcf.bogus.hdr1263 (raw=0x7CE1AD2B enc=0x88B8485F)
+  expect key=0x0EA09192 -> bcf.bogus.hdr2409 (raw=0x9036DA15 enc=0xA3EB9B21)
+  expect key=0x17FAD766 -> xiao.fn.error (raw=0xDD9E338B enc=0xE952B2BF)
+  expect key=0x23F199FE -> LeafBlock3070 (raw=0x1A6706F9 enc=0x2A39E00D)
+  expect key=0x2F54B43F -> args.error3 (raw=0xB7142E7C enc=0xBECCC78A)
+  expect key=0x31481495 -> bcf.real1741 (raw=0x5C96D3CF enc=0x684B92FB)
+  expect key=0x3704FB4D -> bcf.bogus.exit403 (raw=0x52E21A28 enc=0x62B6DB5E)
+  expect key=0x39DFA535 -> bcf.bogus.body559 (raw=0xAC765B6E enc=0xD82B1A9C)
+  expect key=0x3AFADA06 -> abi.ok5 (raw=0xE24B68CB enc=0x121E0DFF)
+  expect key=0x4B32D13A -> abi.status.fail8 (raw=0x99D66C69 enc=0xAD8B099D)
+  expect key=0x4CA7507D -> bcf.bogus.body1264 (raw=0x9E2929B0 enc=0xA5FFCCC6)
+  expect key=0x5A7950F2 -> bcf.bogus.exit2411 (raw=0xD85D25EB enc=0xEC13C11F)
+  expect key=0x5C3F66D4 -> bcf.bogus.hdr2206 (raw=0x2F50E906 enc=0x57098C34)
+  expect key=0x62A6A5E8 -> bcf.bogus.exit1761 (raw=0x3AFF3D30 enc=0x4AB1B846)
+  expect key=0x62D270CB -> bcf.bogus.body676 (raw=0x427B2C71 enc=0x722DC985)
+  expect key=0x6E495166 -> abi.ok7 (raw=0x711FDB8F enc=0x84D29ABB)
+  expect key=0x80A60713 -> bcf.real658 (raw=0x330EC0B0 enc=0x42E3A5C6)
+  expect key=0x85294402 -> abi.status.fail10 (raw=0x23888407 enc=0x53616133)
+  expect key=0x89CB747D -> LeafBlock (raw=0xD80536AF enc=0xEBDBAFDB)
+  expect key=0x8C1B9545 -> abi.ok9 (raw=0x8335AA33 enc=0xB2EC4B47)
+  expect key=0x8C65095C -> xiao.fn.return.value (raw=0x4D63DE40 enc=0x79369776)
+  expect key=0x969B9129 -> bcf.bogus.exit2208 (raw=0x45D8C993 enc=0x7191ACA7)
+  expect key=0x9C947658 -> bcf.bogus.hdr2886 (raw=0xB95B836C enc=0xCD0E629A)
+  expect key=0xA5F09FCD -> xiao.fn.return.move (raw=0xE1C25B79 enc=0x15971A8D)
+  expect key=0xA84A418B -> bcf.real972 (raw=0xE7187C0F enc=0x0ED0F93B)
+  expect key=0xAC7179B1 -> bcf.bogus.body833 (raw=0x3A5DE6D9 enc=0x4A147FED)
+  expect key=0xB10D8161 -> bcf.bogus.hdr2568 (raw=0x49034E7A enc=0x7CD62790)
+  expect key=0xB2988707 -> bcf.bogus.body1148 (raw=0x34EC4693 enc=0x40C51FA7)
+  expect key=0xB5EEFC59 -> args.ok2 (raw=0x9386D6B2 enc=0xA35B8FC8)
+  expect key=0xBC24AD82 -> bcf.real2869 (raw=0xFD62F0D0 enc=0x093775E6)
+  expect key=0xD418E693 -> xiao.fn.return (raw=0x85B7C833 enc=0xB16AAD47)
+  expect key=0xD8D558D4 -> NodeBlock (raw=0xCA4B4A1C enc=0xFA1E2B2A)
+  expect key=0xE57BC1A2 -> bcf.bogus.hdr401 (raw=0x3155EE2B enc=0x450C875F)
+  expect key=0xE6E8C3FD -> bcf.bogus.hdr558 (raw=0xCD814957 enc=0xF9582C63)
+  expect key=0xEBBA5E4F -> bcf.bogus.body94 (raw=0x83E8211B enc=0xB3C0C42F)
+  expect key=0xEC4AC120 -> bcf.bogus.hdr (raw=0xE716B70F enc=0x0ECB2E3B)
+  expect key=0xEEF5D5A3 -> args.arguments.ready1 (raw=0xDCFE7444 enc=0xE8B2F172)
+  expect key=0xF1F3BB2F -> bcf.bogus.exit834 (raw=0xBE980C79 enc=0xC650E98D)
+Cases:
+  case key=0xEEF5D5A3 -> args.arguments.ready1  [real] (raw=0xDCFE7444 enc=0xE8B2F172)
+  case key=0xEBBA5E4F -> bcf.bogus.body94  [real] (raw=0x83E8211B enc=0xB3C0C42F)
+  case key=0x08E32AA7 -> bcf.real76  [real] (raw=0x74E88005 enc=0x80C16531)
+  case key=0xD8D558D4 -> NodeBlock  [real] (raw=0xCA4B4A1C enc=0xFA1E2B2A)
+  case key=0x23F199FE -> LeafBlock3070  [real] (raw=0x1A6706F9 enc=0x2A39E00D)
+  case key=0x89CB747D -> LeafBlock  [real] (raw=0xD80536AF enc=0xEBDBAFDB)
+  case key=0x5C3F66D4 -> bcf.bogus.hdr2206  [real] (raw=0x2F50E906 enc=0x57098C34)
+  case key=0x969B9129 -> bcf.bogus.exit2208  [real] (raw=0x45D8C993 enc=0x7191ACA7)
+  case key=0x2F54B43F -> args.error3  [real] (raw=0xB7142E7C enc=0xBECCC78A)
+  case key=0x62D270CB -> bcf.bogus.body676  [real] (raw=0x427B2C71 enc=0x722DC985)
+  case key=0x80A60713 -> bcf.real658  [real] (raw=0x330EC0B0 enc=0x42E3A5C6)
+  case key=0xB5EEFC59 -> args.ok2  [real] (raw=0x9386D6B2 enc=0xA35B8FC8)
+  case key=0x9C947658 -> bcf.bogus.hdr2886  [real] (raw=0xB95B836C enc=0xCD0E629A)
+  case key=0xBC24AD82 -> bcf.real2869  [real] (raw=0xFD62F0D0 enc=0x093775E6)
+  case key=0xD418E693 -> xiao.fn.return  [real] (raw=0x85B7C833 enc=0xB16AAD47)
+  case key=0x0978E9FF -> bcf.bogus.hdr1263  [real] (raw=0x7CE1AD2B enc=0x88B8485F)
+  case key=0x4CA7507D -> bcf.bogus.body1264  [real] (raw=0x9E2929B0 enc=0xA5FFCCC6)
+  case key=0xB2988707 -> bcf.bogus.body1148  [real] (raw=0x34EC4693 enc=0x40C51FA7)
+  case key=0x3AFADA06 -> abi.ok5  [real] (raw=0xE24B68CB enc=0x121E0DFF)
+  case key=0x8C65095C -> xiao.fn.return.value  [real] (raw=0x4D63DE40 enc=0x79369776)
+  case key=0x0EA09192 -> bcf.bogus.hdr2409  [real] (raw=0x9036DA15 enc=0xA3EB9B21)
+  case key=0x5A7950F2 -> bcf.bogus.exit2411  [real] (raw=0xD85D25EB enc=0xEC13C11F)
+  case key=0x0853A870 -> bcf.bogus.body1760  [real] (raw=0x76A58511 enc=0x7E7C6025)
+  case key=0x62A6A5E8 -> bcf.bogus.exit1761  [real] (raw=0x3AFF3D30 enc=0x4AB1B846)
+  case key=0x31481495 -> bcf.real1741  [real] (raw=0x5C96D3CF enc=0x684B92FB)
+  case key=0x4B32D13A -> abi.status.fail8  [real] (raw=0x99D66C69 enc=0xAD8B099D)
+  case key=0xE6E8C3FD -> bcf.bogus.hdr558  [real] (raw=0xCD814957 enc=0xF9582C63)
+  case key=0x39DFA535 -> bcf.bogus.body559  [real] (raw=0xAC765B6E enc=0xD82B1A9C)
+  case key=0x6E495166 -> abi.ok7  [real] (raw=0x711FDB8F enc=0x84D29ABB)
+  case key=0xEC4AC120 -> bcf.bogus.hdr  [real] (raw=0xE716B70F enc=0x0ECB2E3B)
+  case key=0xA5F09FCD -> xiao.fn.return.move  [real] (raw=0xE1C25B79 enc=0x15971A8D)
+  case key=0xAC7179B1 -> bcf.bogus.body833  [real] (raw=0x3A5DE6D9 enc=0x4A147FED)
+  case key=0xF1F3BB2F -> bcf.bogus.exit834  [real] (raw=0xBE980C79 enc=0xC650E98D)
+  case key=0x85294402 -> abi.status.fail10  [real] (raw=0x23888407 enc=0x53616133)
+  case key=0xB10D8161 -> bcf.bogus.hdr2568  [real] (raw=0x49034E7A enc=0x7CD62790)
+  case key=0x8C1B9545 -> abi.ok9  [real] (raw=0x8335AA33 enc=0xB2EC4B47)
+  case key=0x17FAD766 -> xiao.fn.error  [real] (raw=0xDD9E338B enc=0xE952B2BF)
+  case key=0xE57BC1A2 -> bcf.bogus.hdr401  [real] (raw=0x3155EE2B enc=0x450C875F)
+  case key=0x3704FB4D -> bcf.bogus.exit403  [real] (raw=0x52E21A28 enc=0x62B6DB5E)
+  case key=0xA84A418B -> bcf.real972  [real] (raw=0xE7187C0F enc=0x0ED0F93B)
+Summary: realPresent=40/40 missing=0 wrongSucc=0 extraCases=0
+
+=== Cross-Dispatcher Transitions (router group view) ===
+[flattening] Verifying function: xiao.fn.40b8dba18b83e293
+[flattening] Verification OK
+[validation] Instrumented exit trampoline for function xiao.fn.274236ea8fa65b5b
+[validation] Instrumented 3 dispatchers with state logging
+
+=== State Transition Map ===
+Function: xiao.fn.274236ea8fa65b5b
+Num Dispatchers: 3
+State XOR Key: 1874831525
+State ADD Key: 196656126
+
+Block: args.arguments.ready1
+  State ID: 2220137491 (0x84549C13)
+  Encoded: 4154716340 (0xF7A3F0B4)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.hdr2958
+  State ID: 1114640835 (0x427011C3)
+  Encoded: 965244260 (0x39887564)
+  Group: 1
+  Dispatcher: fla.dispatch.1
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.body2959
+  State ID: 1623740047 (0x60C84E8F)
+  Encoded: 456172072 (0x1B30A228)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.exit2960
+  State ID: 92779039 (0x0587B21F)
+  Encoded: 1978717880 (0x75F0D6B8)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: bcf.real2941
+  State ID: 3243126141 (0xC14E2D7D)
+  Encoded: 3131720150 (0xBAAA41D6)
+  Group: 1
+  Dispatcher: fla.dispatch.1
+  Successors: fla.dispatch.router
+
+Block: NodeBlock
+  State ID: 757946726 (0x2D2D5966)
+  Encoded: 1313582529 (0x4E4BADC1)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: fla.dispatch.router
+
+Block: LeafBlock3301
+  State ID: 351690411 (0x14F65EAB)
+  Encoded: 2265100812 (0x8702B20C)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: LeafBlock
+  State ID: 2037447777 (0x7970FC61)
+  Encoded: 579342530 (0x228810C2)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: args.abi.failure4
+  State ID: 2564167605 (0x98D617B5)
+  Encoded: 52591374 (0x03227B0E)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.hdr1491
+  State ID: 4125164106 (0xF5E1024A)
+  Encoded: 2786551533 (0xA61766ED)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.body1492
+  State ID: 1933807130 (0x73438E1A)
+  Encoded: 682943165 (0x28B4E2BD)
+  Group: 1
+  Dispatcher: fla.dispatch.1
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.exit1493
+  State ID: 3955376705 (0xEBC24241)
+  Encoded: 2419500770 (0x9036A6E2)
+  Group: 1
+  Dispatcher: fla.dispatch.1
+  Successors: fla.dispatch.router
+
+Block: bcf.real1474
+  State ID: 43172109 (0x0292C10D)
+  Encoded: 2028348838 (0x78E625A6)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: 
+
+Block: args.error3
+  State ID: 2809468051 (0xA7751493)
+  Encoded: 3565385780 (0xD4837834)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.hdr2516
+  State ID: 2065132216 (0x7B176AB8)
+  Encoded: 543260187 (0x20617E1B)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.body2517
+  State ID: 422617467 (0x1930A17B)
+  Encoded: 2185741788 (0x8247C5DC)
+  Group: 1
+  Dispatcher: fla.dispatch.1
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.exit2518
+  State ID: 4095945273 (0xF4232A39)
+  Encoded: 2807381658 (0xA7553E9A)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: fla.dispatch.router
+
+Block: bcf.real2499
+  State ID: 390000556 (0x173EEFAC)
+  Encoded: 2218394375 (0x843A0307)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: args.ok2
+  State ID: 2155212224 (0x8075EDC0)
+  Encoded: 4219666787 (0xFB830163)
+  Group: 1
+  Dispatcher: fla.dispatch.1
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.hdr2757
+  State ID: 1125797073 (0x431A4CD1)
+  Encoded: 945725554 (0x385EA072)
+  Group: 1
+  Dispatcher: fla.dispatch.1
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.body2758
+  State ID: 1337140057 (0x4FB32359)
+  Encoded: 734349306 (0x2BC547FA)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.exit2759
+  State ID: 1226108714 (0x4914EF2A)
+  Encoded: 845415309 (0x3264038D)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: fla.dispatch.router
+
+Block: bcf.real2740
+  State ID: 1619359137 (0x608575A1)
+  Encoded: 452172034 (0x1AF39902)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: xiao.fn.return
+  State ID: 4093321755 (0xF3FB221B)
+  Encoded: 2818393788 (0xA7FD46BC)
+  Group: 1
+  Dispatcher: fla.dispatch.1
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.hdr2045
+  State ID: 1464394447 (0x5748E2CF)
+  Encoded: 1152386664 (0x44B00668)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.body2046
+  State ID: 2865256223 (0xAAC8571F)
+  Encoded: 3509631928 (0xD130BBB8)
+  Group: 1
+  Dispatcher: fla.dispatch.1
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.exit2047
+  State ID: 2580149798 (0x99C9F626)
+  Encoded: 36641409 (0x022F1A81)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: fla.dispatch.router
+
+Block: bcf.real2028
+  State ID: 954391806 (0x38E2DCFE)
+  Encoded: 1662398553 (0x63163059)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: fla.dispatch.router
+
+Block: abi.status.fail6
+  State ID: 2094645217 (0x7CD9BFE1)
+  Encoded: 522113858 (0x1F1ED342)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.hdr2357
+  State ID: 2437043363 (0x914254A3)
+  Encoded: 179746820 (0x0AB6B804)
+  Group: 1
+  Dispatcher: fla.dispatch.1
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.body2358
+  State ID: 3836371200 (0xE4AA6100)
+  Encoded: 2530117027 (0x96CE85A3)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.exit2359
+  State ID: 3804558964 (0xE2C4F674)
+  Encoded: 2570328783 (0x99341ACF)
+  Group: 1
+  Dispatcher: fla.dispatch.1
+  Successors: fla.dispatch.router
+
+Block: bcf.real2339
+  State ID: 675931338 (0x2849E4CA)
+  Encoded: 1403979885 (0x53AF086D)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: abi.ok5
+  State ID: 1698877962 (0x6542D20A)
+  Encoded: 381040301 (0x16B636AD)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.hdr1250
+  State ID: 2721202354 (0xA23240B2)
+  Encoded: 3645285397 (0xD946A415)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.body1251
+  State ID: 1057123894 (0x3F026E36)
+  Encoded: 1551270545 (0x5C768291)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.exit1252
+  State ID: 2999587383 (0xB2CA1237)
+  Encoded: 3912136336 (0xE92E7690)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: fla.dispatch.router
+
+Block: bcf.real1233
+  State ID: 4130889477 (0xF6385F05)
+  Encoded: 2772480926 (0xA540B39E)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: xiao.fn.return.value
+  State ID: 2357392131 (0x8C82F303)
+  Encoded: 4009105316 (0xEEF617A4)
+  Group: 1
+  Dispatcher: fla.dispatch.1
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.hdr1094
+  State ID: 551543279 (0x20DFE1EF)
+  Encoded: 1528366408 (0x5B190548)
+  Group: 1
+  Dispatcher: fla.dispatch.1
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.body1095
+  State ID: 1186875615 (0x46BE48DF)
+  Encoded: 884644984 (0x34BA9C78)
+  Group: 1
+  Dispatcher: fla.dispatch.1
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.exit1096
+  State ID: 4110267725 (0xF4FDB54D)
+  Encoded: 2801457638 (0xA6FAD9E6)
+  Group: 1
+  Dispatcher: fla.dispatch.1
+  Successors: fla.dispatch.router
+
+Block: bcf.real1077
+  State ID: 2282536578 (0x880CBE82)
+  Encoded: 4083929637 (0xF36BD225)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: fla.dispatch.router
+
+Block: xiao.fn.return.copy
+  State ID: 3026719758 (0xB468140E)
+  Encoded: 3885004969 (0xE79078A9)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.hdr3117
+  State ID: 2506022130 (0x955EDCF2)
+  Encoded: 110768213 (0x069A3055)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.body3118
+  State ID: 2819104941 (0xA80820AD)
+  Encoded: 3547350022 (0xD3704406)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.exit3119
+  State ID: 3451573868 (0xCDBAD66C)
+  Encoded: 2914925255 (0xADBE3AC7)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: fla.dispatch.router
+
+Block: bcf.real3100
+  State ID: 2508965327 (0x958BC5CF)
+  Encoded: 99428712 (0x05ED2968)
+  Group: 1
+  Dispatcher: fla.dispatch.1
+  Successors: fla.dispatch.router
+
+Block: abi.status.fail8
+  State ID: 828800297 (0x31667D29)
+  Encoded: 1787990410 (0x6A92918A)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.hdr490
+  State ID: 2604305922 (0x9B3A8E02)
+  Encoded: 4055717 (0x003DE2A5)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.body491
+  State ID: 3690053003 (0xDBF1BD8B)
+  Encoded: 3221672236 (0xC006D12C)
+  Group: 1
+  Dispatcher: fla.dispatch.1
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.exit492
+  State ID: 3784399548 (0xE1915ABC)
+  Encoded: 2582097431 (0x99E7AE17)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: bcf.real473
+  State ID: 1011685152 (0x3C4D1720)
+  Encoded: 1605073795 (0x5FAB7B83)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: abi.ok7
+  State ID: 2459657599 (0x929B657F)
+  Encoded: 148736472 (0x08DD89D8)
+  Group: 1
+  Dispatcher: fla.dispatch.1
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.hdr2243
+  State ID: 2332450987 (0x8B0660AB)
+  Encoded: 4034036748 (0xF072840C)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.body2244
+  State ID: 2029952029 (0x78FE9C1D)
+  Encoded: 586805430 (0x22F9F0B6)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.exit2245
+  State ID: 3707184920 (0xDCF72718)
+  Encoded: 3204533179 (0xBF014BBB)
+  Group: 1
+  Dispatcher: fla.dispatch.1
+  Successors: fla.dispatch.router
+
+Block: bcf.real2226
+  State ID: 1978595054 (0x75EEF6EE)
+  Encoded: 638196297 (0x260A1A49)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: xiao.fn.return.move
+  State ID: 3722467084 (0xDDE0570C)
+  Encoded: 3189291943 (0xBE18BBA7)
+  Group: 1
+  Dispatcher: fla.dispatch.1
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.hdr1648
+  State ID: 898766008 (0x359214B8)
+  Encoded: 1709602843 (0x65E6781B)
+  Group: 1
+  Dispatcher: fla.dispatch.1
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.body1649
+  State ID: 3396904419 (0xCA78A5E3)
+  Encoded: 2977941828 (0xB17FC944)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.exit1650
+  State ID: 1404688932 (0x53B9DA24)
+  Encoded: 1203711615 (0x47BF2E7F)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: fla.dispatch.router
+
+Block: bcf.real1630
+  State ID: 737476899 (0x2BF50123)
+  Encoded: 1342399876 (0x50036584)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: xiao.fn.return.cleanup
+  State ID: 2924235848 (0xAE4C4C48)
+  Encoded: 3450642667 (0xCDACA0EB)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.hdr936
+  State ID: 4073529776 (0xF2CD21B0)
+  Encoded: 2838185235 (0xA92B4513)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.body937
+  State ID: 3317485218 (0xC5BCCEA2)
+  Encoded: 3049005573 (0xB5BC2205)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.exit938
+  State ID: 2262900908 (0x86E120AC)
+  Encoded: 4111942663 (0xF5174407)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: bcf.real918
+  State ID: 2223942101 (0x848EA9D5)
+  Encoded: 4142513518 (0xF6E9BD6E)
+  Group: 1
+  Dispatcher: fla.dispatch.1
+  Successors: fla.dispatch.router
+
+Block: abi.status.fail10
+  State ID: 1903995238 (0x717CA966)
+  Encoded: 712752577 (0x2A7BBDC1)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.hdr736
+  State ID: 153885288 (0x092C1A68)
+  Encoded: 1917611723 (0x724C6ECB)
+  Group: 1
+  Dispatcher: fla.dispatch.1
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.body737
+  State ID: 903511314 (0x35DA7D12)
+  Encoded: 1713279413 (0x661E91B5)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.exit738
+  State ID: 2033040262 (0x792DBB86)
+  Encoded: 575328033 (0x224ACF21)
+  Group: 1
+  Dispatcher: fla.dispatch.1
+  Successors: fla.dispatch.router
+
+Block: bcf.real719
+  State ID: 1663719748 (0x632A5944)
+  Encoded: 407809503 (0x184EADDF)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: abi.ok9
+  State ID: 1793052070 (0x6ADFCDA6)
+  Encoded: 286859521 (0x11192101)
+  Group: 1
+  Dispatcher: fla.dispatch.1
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.hdr335
+  State ID: 2560140925 (0x9898A67D)
+  Encoded: 48220886 (0x02DFCAD6)
+  Group: 1
+  Dispatcher: fla.dispatch.1
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.body336
+  State ID: 2874562154 (0xAB56566A)
+  Encoded: 3500325581 (0xD0A2BACD)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.exit337
+  State ID: 679959606 (0x28875C36)
+  Encoded: 1391571089 (0x52F1B091)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: fla.dispatch.router
+
+Block: bcf.real318
+  State ID: 2242236180 (0x85A5CF14)
+  Encoded: 4124255151 (0xF5D323AF)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: 
+
+Block: xiao.fn.error
+  State ID: 2111590379 (0x7DDC4FEB)
+  Encoded: 505193292 (0x1E1CA34C)
+  Group: 1
+  Dispatcher: fla.dispatch.1
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.hdr219
+  State ID: 482107592 (0x1CBC60C8)
+  Encoded: 2126283883 (0x7EBC846B)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.body220
+  State ID: 3833990371 (0xE4860CE3)
+  Encoded: 2532466756 (0x96F26044)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.exit221
+  State ID: 2083406936 (0x7C2E4458)
+  Encoded: 524986619 (0x1F4AA8FB)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: fla.dispatch.router
+
+Block: bcf.real201
+  State ID: 1372629459 (0x51D0A9D3)
+  Encoded: 1244118388 (0x4A27BD74)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: xiao.fn.error.cleanup
+  State ID: 1909906113 (0x71D6DAC1)
+  Encoded: 706883170 (0x2A222E62)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.hdr
+  State ID: 940661545 (0x38115B29)
+  Encoded: 1667739530 (0x6367AF8A)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.body
+  State ID: 1497075955 (0x593B90F3)
+  Encoded: 1111290964 (0x423CF454)
+  Group: 1
+  Dispatcher: fla.dispatch.1
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.exit
+  State ID: 1001567970 (0x3BB2B6E2)
+  Encoded: 1606801989 (0x5FC5DA45)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: fla.dispatch.router
+
+Block: bcf.real
+  State ID: 4099454392 (0xF458B5B8)
+  Encoded: 2812270875 (0xA79FD91B)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: fla.dispatch.router
+
+Block: xiao.fn.error.return
+  State ID: 76881816 (0x04951F98)
+  Encoded: 1994617659 (0x76E3733B)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.hdr1803
+  State ID: 1309259293 (0x4E09B61D)
+  Encoded: 762239670 (0x2D6EDAB6)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.body1804
+  State ID: 1572902266 (0x5DC0957A)
+  Encoded: 1043855837 (0x3E37F9DD)
+  Group: 2
+  Dispatcher: fla.dispatch.2
+  Successors: fla.dispatch.router
+
+Block: bcf.bogus.exit1805
+  State ID: 2874330459 (0xAB52CD5B)
+  Encoded: 3500548604 (0xD0A621FC)
+  Group: 0
+  Dispatcher: fla.dispatch.0
+  Successors: fla.dispatch.router
+
+Block: bcf.real1786
+  State ID: 1266188224 (0x4B787FC0)
+  Encoded: 813732707 (0x30809363)
+  Group: 1
+  Dispatcher: fla.dispatch.1
+  Successors: 
+
+
+=== Dispatcher Switch Coverage (encoded keys) ===
+Function: xiao.fn.274236ea8fa65b5b
+Dispatchers: 3
+PerDispatcherDomain: ON
+FakeTransitions: OFF (FakeCases=0)
+StateXorKey=0x6FBFA8A5 StateAddKey=0x0BB8BBFE
+RouterXorKey=0x27FA56FF RouterMulKey=0x709E9157 RouterAddKey=0x3977CFF9
+
+--- Dispatcher 0 (fla.dispatch.0) ---
+Default: fla.exit.trampoline
+NumCases: 32
+Domain keys: x1=0xFEFC3902 mul=0x95E372AB add=0x34ABC9BD rot=16 x2=0xB98FEDA4
+Expected real blocks in group: 32
+Expected real case-keys: 32
+  expect key=0x065FE38E -> xiao.fn.error.return (raw=0x04951F98 enc=0x76E3733B)
+  expect key=0x1576B353 -> bcf.bogus.body2244 (raw=0x78FE9C1D enc=0x22F9F0B6)
+  expect key=0x25FF4AFC -> bcf.real (raw=0xF458B5B8 enc=0xA79FD91B)
+  expect key=0x2CCD3D9F -> bcf.bogus.exit2759 (raw=0x4914EF2A enc=0x3264038D)
+  expect key=0x2EE8A491 -> bcf.bogus.exit1805 (raw=0xAB52CD5B enc=0xD0A621FC)
+  expect key=0x35CA7C19 -> bcf.bogus.exit2518 (raw=0xF4232A39 enc=0xA7553E9A)
+  expect key=0x3609C77F -> bcf.real2028 (raw=0x38E2DCFE enc=0x63163059)
+  expect key=0x40758DDC -> bcf.bogus.body737 (raw=0x35DA7D12 enc=0x661E91B5)
+  expect key=0x44718AD7 -> NodeBlock (raw=0x2D2D5966 enc=0x4E4BADC1)
+  expect key=0x4AC6AFED -> bcf.real1474 (raw=0x0292C10D enc=0x78E625A6)
+  expect key=0x4CE5E31F -> bcf.bogus.body937 (raw=0xC5BCCEA2 enc=0xB5BC2205)
+  expect key=0x4DCCA3AF -> bcf.bogus.exit1252 (raw=0xB2CA1237 enc=0xE92E7690)
+  expect key=0x5F1A8A9D -> bcf.bogus.hdr (raw=0x38115B29 enc=0x6367AF8A)
+  expect key=0x61B13A09 -> bcf.bogus.exit2047 (raw=0x99C9F626 enc=0x022F1A81)
+  expect key=0x7579CB7E -> xiao.fn.return.copy (raw=0xB468140E enc=0xE79078A9)
+  expect key=0x7BF2F7EA -> abi.status.fail6 (raw=0x7CD9BFE1 enc=0x1F1ED342)
+  expect key=0x81A56525 -> bcf.bogus.exit (raw=0x3BB2B6E2 enc=0x5FC5DA45)
+  expect key=0x8297534A -> bcf.bogus.hdr936 (raw=0xF2CD21B0 enc=0xA92B4513)
+  expect key=0x8345CBD6 -> bcf.real1077 (raw=0x880CBE82 enc=0xF36BD225)
+  expect key=0x949F4ECF -> bcf.bogus.exit221 (raw=0x7C2E4458 enc=0x1F4AA8FB)
+  expect key=0x9D6158F7 -> bcf.bogus.exit337 (raw=0x28875C36 enc=0x52F1B091)
+  expect key=0x9DB3846D -> bcf.bogus.exit1650 (raw=0x53B9DA24 enc=0x47BF2E7F)
+  expect key=0x9F52082A -> xiao.fn.error.cleanup (raw=0x71D6DAC1 enc=0x2A222E62)
+  expect key=0xA96F28FA -> bcf.bogus.hdr219 (raw=0x1CBC60C8 enc=0x7EBC846B)
+  expect key=0xB0EAC722 -> bcf.bogus.body2758 (raw=0x4FB32359 enc=0x2BC547FA)
+  expect key=0xB1DBD585 -> bcf.bogus.exit3119 (raw=0xCDBAD66C enc=0xADBE3AC7)
+  expect key=0xBA8D4DA9 -> bcf.bogus.body336 (raw=0xAB56566A enc=0xD0A2BACD)
+  expect key=0xCDF0337A -> bcf.bogus.body1649 (raw=0xCA78A5E3 enc=0xB17FC944)
+  expect key=0xDD406E3C -> args.error3 (raw=0xA7751493 enc=0xD4837834)
+  expect key=0xE0046B71 -> bcf.bogus.hdr2045 (raw=0x5748E2CF enc=0x44B00668)
+  expect key=0xF471519D -> abi.status.fail10 (raw=0x717CA966 enc=0x2A7BBDC1)
+  expect key=0xF798AA3A -> bcf.bogus.hdr2243 (raw=0x8B0660AB enc=0xF072840C)
+Cases:
+  case key=0x44718AD7 -> NodeBlock  [real] (raw=0x2D2D5966 enc=0x4E4BADC1)
+  case key=0x4AC6AFED -> bcf.real1474  [real] (raw=0x0292C10D enc=0x78E625A6)
+  case key=0xDD406E3C -> args.error3  [real] (raw=0xA7751493 enc=0xD4837834)
+  case key=0x35CA7C19 -> bcf.bogus.exit2518  [real] (raw=0xF4232A39 enc=0xA7553E9A)
+  case key=0xB0EAC722 -> bcf.bogus.body2758  [real] (raw=0x4FB32359 enc=0x2BC547FA)
+  case key=0x2CCD3D9F -> bcf.bogus.exit2759  [real] (raw=0x4914EF2A enc=0x3264038D)
+  case key=0xE0046B71 -> bcf.bogus.hdr2045  [real] (raw=0x5748E2CF enc=0x44B00668)
+  case key=0x61B13A09 -> bcf.bogus.exit2047  [real] (raw=0x99C9F626 enc=0x022F1A81)
+  case key=0x3609C77F -> bcf.real2028  [real] (raw=0x38E2DCFE enc=0x63163059)
+  case key=0x7BF2F7EA -> abi.status.fail6  [real] (raw=0x7CD9BFE1 enc=0x1F1ED342)
+  case key=0x4DCCA3AF -> bcf.bogus.exit1252  [real] (raw=0xB2CA1237 enc=0xE92E7690)
+  case key=0x8345CBD6 -> bcf.real1077  [real] (raw=0x880CBE82 enc=0xF36BD225)
+  case key=0x7579CB7E -> xiao.fn.return.copy  [real] (raw=0xB468140E enc=0xE79078A9)
+  case key=0xB1DBD585 -> bcf.bogus.exit3119  [real] (raw=0xCDBAD66C enc=0xADBE3AC7)
+  case key=0xF798AA3A -> bcf.bogus.hdr2243  [real] (raw=0x8B0660AB enc=0xF072840C)
+  case key=0x1576B353 -> bcf.bogus.body2244  [real] (raw=0x78FE9C1D enc=0x22F9F0B6)
+  case key=0xCDF0337A -> bcf.bogus.body1649  [real] (raw=0xCA78A5E3 enc=0xB17FC944)
+  case key=0x9DB3846D -> bcf.bogus.exit1650  [real] (raw=0x53B9DA24 enc=0x47BF2E7F)
+  case key=0x8297534A -> bcf.bogus.hdr936  [real] (raw=0xF2CD21B0 enc=0xA92B4513)
+  case key=0x4CE5E31F -> bcf.bogus.body937  [real] (raw=0xC5BCCEA2 enc=0xB5BC2205)
+  case key=0xF471519D -> abi.status.fail10  [real] (raw=0x717CA966 enc=0x2A7BBDC1)
+  case key=0x40758DDC -> bcf.bogus.body737  [real] (raw=0x35DA7D12 enc=0x661E91B5)
+  case key=0xBA8D4DA9 -> bcf.bogus.body336  [real] (raw=0xAB56566A enc=0xD0A2BACD)
+  case key=0x9D6158F7 -> bcf.bogus.exit337  [real] (raw=0x28875C36 enc=0x52F1B091)
+  case key=0xA96F28FA -> bcf.bogus.hdr219  [real] (raw=0x1CBC60C8 enc=0x7EBC846B)
+  case key=0x949F4ECF -> bcf.bogus.exit221  [real] (raw=0x7C2E4458 enc=0x1F4AA8FB)
+  case key=0x9F52082A -> xiao.fn.error.cleanup  [real] (raw=0x71D6DAC1 enc=0x2A222E62)
+  case key=0x5F1A8A9D -> bcf.bogus.hdr  [real] (raw=0x38115B29 enc=0x6367AF8A)
+  case key=0x81A56525 -> bcf.bogus.exit  [real] (raw=0x3BB2B6E2 enc=0x5FC5DA45)
+  case key=0x25FF4AFC -> bcf.real  [real] (raw=0xF458B5B8 enc=0xA79FD91B)
+  case key=0x065FE38E -> xiao.fn.error.return  [real] (raw=0x04951F98 enc=0x76E3733B)
+  case key=0x2EE8A491 -> bcf.bogus.exit1805  [real] (raw=0xAB52CD5B enc=0xD0A621FC)
+Summary: realPresent=32/32 missing=0 wrongSucc=0 extraCases=0
+
+--- Dispatcher 1 (fla.dispatch.1) ---
+Default: fla.exit.trampoline
+NumCases: 29
+Domain keys: x1=0xE44E62C9 mul=0xC932678B add=0x84D00E95 rot=24 x2=0xC3F6A6C4
+Expected real blocks in group: 29
+Expected real case-keys: 29
+  expect key=0x07E4266F -> xiao.fn.return.value (raw=0x8C82F303 enc=0xEEF617A4)
+  expect key=0x0F023360 -> xiao.fn.error (raw=0x7DDC4FEB enc=0x1E1CA34C)
+  expect key=0x1349A043 -> abi.ok7 (raw=0x929B657F enc=0x08DD89D8)
+  expect key=0x14E56367 -> bcf.bogus.exit2359 (raw=0xE2C4F674 enc=0x99341ACF)
+  expect key=0x1759EDC4 -> bcf.bogus.body (raw=0x593B90F3 enc=0x423CF454)
+  expect key=0x20AB0455 -> args.ok2 (raw=0x8075EDC0 enc=0xFB830163)
+  expect key=0x20F73A6F -> bcf.real1786 (raw=0x4B787FC0 enc=0x30809363)
+  expect key=0x27E1A792 -> bcf.bogus.hdr2357 (raw=0x914254A3 enc=0x0AB6B804)
+  expect key=0x2D9A131A -> bcf.bogus.exit1493 (raw=0xEBC24241 enc=0x9036A6E2)
+  expect key=0x2F9EC21A -> bcf.bogus.body491 (raw=0xDBF1BD8B enc=0xC006D12C)
+  expect key=0x333D9851 -> bcf.bogus.body2046 (raw=0xAAC8571F enc=0xD130BBB8)
+  expect key=0x3F1BC7FD -> bcf.bogus.body2517 (raw=0x1930A17B enc=0x8247C5DC)
+  expect key=0x47E10940 -> bcf.bogus.hdr2958 (raw=0x427011C3 enc=0x39887564)
+  expect key=0x4EFC0417 -> bcf.bogus.exit738 (raw=0x792DBB86 enc=0x224ACF21)
+  expect key=0x52338CBD -> bcf.bogus.body1492 (raw=0x73438E1A enc=0x28B4E2BD)
+  expect key=0x585A43D8 -> bcf.bogus.hdr1648 (raw=0x359214B8 enc=0x65E6781B)
+  expect key=0x63E2BAEC -> bcf.bogus.hdr1094 (raw=0x20DFE1EF enc=0x5B190548)
+  expect key=0x684383A5 -> bcf.bogus.hdr736 (raw=0x092C1A68 enc=0x724C6ECB)
+  expect key=0x73B5474B -> bcf.bogus.body1095 (raw=0x46BE48DF enc=0x34BA9C78)
+  expect key=0x8108366B -> bcf.real918 (raw=0x848EA9D5 enc=0xF6E9BD6E)
+  expect key=0x8CAE499B -> xiao.fn.return.move (raw=0xDDE0570C enc=0xBE18BBA7)
+  expect key=0xA98B3E14 -> bcf.bogus.hdr335 (raw=0x9898A67D enc=0x02DFCAD6)
+  expect key=0xA9F1785D -> bcf.real2941 (raw=0xC14E2D7D enc=0xBAAA41D6)
+  expect key=0xB87A1AA9 -> bcf.bogus.exit2245 (raw=0xDCF72718 enc=0xBF014BBB)
+  expect key=0xC31CFF22 -> bcf.real3100 (raw=0x958BC5CF enc=0x05ED2968)
+  expect key=0xD91CC95E -> bcf.bogus.exit1096 (raw=0xF4FDB54D enc=0xA6FAD9E6)
+  expect key=0xDD6D6FC3 -> bcf.bogus.hdr2757 (raw=0x431A4CD1 enc=0x385EA072)
+  expect key=0xDFA03F29 -> xiao.fn.return (raw=0xF3FB221B enc=0xA7FD46BC)
+  expect key=0xEEEA2190 -> abi.ok9 (raw=0x6ADFCDA6 enc=0x11192101)
+Cases:
+  case key=0x47E10940 -> bcf.bogus.hdr2958  [real] (raw=0x427011C3 enc=0x39887564)
+  case key=0xA9F1785D -> bcf.real2941  [real] (raw=0xC14E2D7D enc=0xBAAA41D6)
+  case key=0x52338CBD -> bcf.bogus.body1492  [real] (raw=0x73438E1A enc=0x28B4E2BD)
+  case key=0x2D9A131A -> bcf.bogus.exit1493  [real] (raw=0xEBC24241 enc=0x9036A6E2)
+  case key=0x3F1BC7FD -> bcf.bogus.body2517  [real] (raw=0x1930A17B enc=0x8247C5DC)
+  case key=0x20AB0455 -> args.ok2  [real] (raw=0x8075EDC0 enc=0xFB830163)
+  case key=0xDD6D6FC3 -> bcf.bogus.hdr2757  [real] (raw=0x431A4CD1 enc=0x385EA072)
+  case key=0xDFA03F29 -> xiao.fn.return  [real] (raw=0xF3FB221B enc=0xA7FD46BC)
+  case key=0x333D9851 -> bcf.bogus.body2046  [real] (raw=0xAAC8571F enc=0xD130BBB8)
+  case key=0x27E1A792 -> bcf.bogus.hdr2357  [real] (raw=0x914254A3 enc=0x0AB6B804)
+  case key=0x14E56367 -> bcf.bogus.exit2359  [real] (raw=0xE2C4F674 enc=0x99341ACF)
+  case key=0x07E4266F -> xiao.fn.return.value  [real] (raw=0x8C82F303 enc=0xEEF617A4)
+  case key=0x63E2BAEC -> bcf.bogus.hdr1094  [real] (raw=0x20DFE1EF enc=0x5B190548)
+  case key=0x73B5474B -> bcf.bogus.body1095  [real] (raw=0x46BE48DF enc=0x34BA9C78)
+  case key=0xD91CC95E -> bcf.bogus.exit1096  [real] (raw=0xF4FDB54D enc=0xA6FAD9E6)
+  case key=0xC31CFF22 -> bcf.real3100  [real] (raw=0x958BC5CF enc=0x05ED2968)
+  case key=0x2F9EC21A -> bcf.bogus.body491  [real] (raw=0xDBF1BD8B enc=0xC006D12C)
+  case key=0x1349A043 -> abi.ok7  [real] (raw=0x929B657F enc=0x08DD89D8)
+  case key=0xB87A1AA9 -> bcf.bogus.exit2245  [real] (raw=0xDCF72718 enc=0xBF014BBB)
+  case key=0x8CAE499B -> xiao.fn.return.move  [real] (raw=0xDDE0570C enc=0xBE18BBA7)
+  case key=0x585A43D8 -> bcf.bogus.hdr1648  [real] (raw=0x359214B8 enc=0x65E6781B)
+  case key=0x8108366B -> bcf.real918  [real] (raw=0x848EA9D5 enc=0xF6E9BD6E)
+  case key=0x684383A5 -> bcf.bogus.hdr736  [real] (raw=0x092C1A68 enc=0x724C6ECB)
+  case key=0x4EFC0417 -> bcf.bogus.exit738  [real] (raw=0x792DBB86 enc=0x224ACF21)
+  case key=0xEEEA2190 -> abi.ok9  [real] (raw=0x6ADFCDA6 enc=0x11192101)
+  case key=0xA98B3E14 -> bcf.bogus.hdr335  [real] (raw=0x9898A67D enc=0x02DFCAD6)
+  case key=0x0F023360 -> xiao.fn.error  [real] (raw=0x7DDC4FEB enc=0x1E1CA34C)
+  case key=0x1759EDC4 -> bcf.bogus.body  [real] (raw=0x593B90F3 enc=0x423CF454)
+  case key=0x20F73A6F -> bcf.real1786  [real] (raw=0x4B787FC0 enc=0x30809363)
+Summary: realPresent=29/29 missing=0 wrongSucc=0 extraCases=0
+
+--- Dispatcher 2 (fla.dispatch.2) ---
+Default: fla.exit.trampoline
+NumCases: 32
+Domain keys: x1=0x63884083 mul=0xE5A517ED add=0x98B40CED rot=4 x2=0xA9435963
+Expected real blocks in group: 32
+Expected real case-keys: 32
+  expect key=0x0036001D -> bcf.bogus.body1251 (raw=0x3F026E36 enc=0x5C768291)
+  expect key=0x043889DC -> bcf.bogus.hdr3117 (raw=0x955EDCF2 enc=0x069A3055)
+  expect key=0x0B302679 -> bcf.bogus.exit492 (raw=0xE1915ABC enc=0x99E7AE17)
+  expect key=0x0D841C6D -> LeafBlock3301 (raw=0x14F65EAB enc=0x8702B20C)
+  expect key=0x207E53F7 -> bcf.real318 (raw=0x85A5CF14 enc=0xF5D323AF)
+  expect key=0x2FA154E4 -> args.arguments.ready1 (raw=0x84549C13 enc=0xF7A3F0B4)
+  expect key=0x37EA18D8 -> bcf.bogus.hdr490 (raw=0x9B3A8E02 enc=0x003DE2A5)
+  expect key=0x3A0A7681 -> bcf.bogus.hdr1803 (raw=0x4E09B61D enc=0x2D6EDAB6)
+  expect key=0x3E51A98A -> bcf.bogus.body3118 (raw=0xA80820AD enc=0xD3704406)
+  expect key=0x4280A79E -> bcf.real2226 (raw=0x75EEF6EE enc=0x260A1A49)
+  expect key=0x68D058C9 -> LeafBlock (raw=0x7970FC61 enc=0x228810C2)
+  expect key=0x691C6D5A -> bcf.real2339 (raw=0x2849E4CA enc=0x53AF086D)
+  expect key=0x69D10A3F -> xiao.fn.return.cleanup (raw=0xAE4C4C48 enc=0xCDACA0EB)
+  expect key=0x6AE92338 -> bcf.bogus.hdr2516 (raw=0x7B176AB8 enc=0x20617E1B)
+  expect key=0x6E42F651 -> bcf.bogus.body1804 (raw=0x5DC0957A enc=0x3E37F9DD)
+  expect key=0x9326E0E9 -> bcf.real201 (raw=0x51D0A9D3 enc=0x4A27BD74)
+  expect key=0x9E1105D9 -> bcf.bogus.hdr1250 (raw=0xA23240B2 enc=0xD946A415)
+  expect key=0xAF322B76 -> bcf.bogus.exit938 (raw=0x86E120AC enc=0xF5174407)
+  expect key=0xB5FA2152 -> abi.ok5 (raw=0x6542D20A enc=0x16B636AD)
+  expect key=0xBCFC0FEC -> bcf.real1630 (raw=0x2BF50123 enc=0x50036584)
+  expect key=0xBD18C506 -> bcf.real1233 (raw=0xF6385F05 enc=0xA540B39E)
+  expect key=0xC0A9E7B4 -> bcf.real473 (raw=0x3C4D1720 enc=0x5FAB7B83)
+  expect key=0xC495B1AE -> bcf.bogus.exit2960 (raw=0x0587B21F enc=0x75F0D6B8)
+  expect key=0xC6D73BEC -> bcf.bogus.body220 (raw=0xE4860CE3 enc=0x96F26044)
+  expect key=0xC9835CCF -> bcf.real2740 (raw=0x608575A1 enc=0x1AF39902)
+  expect key=0xD8854D40 -> abi.status.fail8 (raw=0x31667D29 enc=0x6A92918A)
+  expect key=0xDE677AA3 -> bcf.bogus.body2959 (raw=0x60C84E8F enc=0x1B30A228)
+  expect key=0xDE93A8F6 -> bcf.real719 (raw=0x632A5944 enc=0x184EADDF)
+  expect key=0xE13ECE0D -> args.abi.failure4 (raw=0x98D617B5 enc=0x03227B0E)
+  expect key=0xE1A5E1B8 -> bcf.bogus.body2358 (raw=0xE4AA6100 enc=0x96CE85A3)
+  expect key=0xE755FB78 -> bcf.real2499 (raw=0x173EEFAC enc=0x843A0307)
+  expect key=0xEF0B7553 -> bcf.bogus.hdr1491 (raw=0xF5E1024A enc=0xA61766ED)
+Cases:
+  case key=0x2FA154E4 -> args.arguments.ready1  [real] (raw=0x84549C13 enc=0xF7A3F0B4)
+  case key=0xDE677AA3 -> bcf.bogus.body2959  [real] (raw=0x60C84E8F enc=0x1B30A228)
+  case key=0xC495B1AE -> bcf.bogus.exit2960  [real] (raw=0x0587B21F enc=0x75F0D6B8)
+  case key=0x0D841C6D -> LeafBlock3301  [real] (raw=0x14F65EAB enc=0x8702B20C)
+  case key=0x68D058C9 -> LeafBlock  [real] (raw=0x7970FC61 enc=0x228810C2)
+  case key=0xE13ECE0D -> args.abi.failure4  [real] (raw=0x98D617B5 enc=0x03227B0E)
+  case key=0xEF0B7553 -> bcf.bogus.hdr1491  [real] (raw=0xF5E1024A enc=0xA61766ED)
+  case key=0x6AE92338 -> bcf.bogus.hdr2516  [real] (raw=0x7B176AB8 enc=0x20617E1B)
+  case key=0xE755FB78 -> bcf.real2499  [real] (raw=0x173EEFAC enc=0x843A0307)
+  case key=0xC9835CCF -> bcf.real2740  [real] (raw=0x608575A1 enc=0x1AF39902)
+  case key=0xE1A5E1B8 -> bcf.bogus.body2358  [real] (raw=0xE4AA6100 enc=0x96CE85A3)
+  case key=0x691C6D5A -> bcf.real2339  [real] (raw=0x2849E4CA enc=0x53AF086D)
+  case key=0xB5FA2152 -> abi.ok5  [real] (raw=0x6542D20A enc=0x16B636AD)
+  case key=0x9E1105D9 -> bcf.bogus.hdr1250  [real] (raw=0xA23240B2 enc=0xD946A415)
+  case key=0x0036001D -> bcf.bogus.body1251  [real] (raw=0x3F026E36 enc=0x5C768291)
+  case key=0xBD18C506 -> bcf.real1233  [real] (raw=0xF6385F05 enc=0xA540B39E)
+  case key=0x043889DC -> bcf.bogus.hdr3117  [real] (raw=0x955EDCF2 enc=0x069A3055)
+  case key=0x3E51A98A -> bcf.bogus.body3118  [real] (raw=0xA80820AD enc=0xD3704406)
+  case key=0xD8854D40 -> abi.status.fail8  [real] (raw=0x31667D29 enc=0x6A92918A)
+  case key=0x37EA18D8 -> bcf.bogus.hdr490  [real] (raw=0x9B3A8E02 enc=0x003DE2A5)
+  case key=0x0B302679 -> bcf.bogus.exit492  [real] (raw=0xE1915ABC enc=0x99E7AE17)
+  case key=0xC0A9E7B4 -> bcf.real473  [real] (raw=0x3C4D1720 enc=0x5FAB7B83)
+  case key=0x4280A79E -> bcf.real2226  [real] (raw=0x75EEF6EE enc=0x260A1A49)
+  case key=0xBCFC0FEC -> bcf.real1630  [real] (raw=0x2BF50123 enc=0x50036584)
+  case key=0x69D10A3F -> xiao.fn.return.cleanup  [real] (raw=0xAE4C4C48 enc=0xCDACA0EB)
+  case key=0xAF322B76 -> bcf.bogus.exit938  [real] (raw=0x86E120AC enc=0xF5174407)
+  case key=0xDE93A8F6 -> bcf.real719  [real] (raw=0x632A5944 enc=0x184EADDF)
+  case key=0x207E53F7 -> bcf.real318  [real] (raw=0x85A5CF14 enc=0xF5D323AF)
+  case key=0xC6D73BEC -> bcf.bogus.body220  [real] (raw=0xE4860CE3 enc=0x96F26044)
+  case key=0x9326E0E9 -> bcf.real201  [real] (raw=0x51D0A9D3 enc=0x4A27BD74)
+  case key=0x3A0A7681 -> bcf.bogus.hdr1803  [real] (raw=0x4E09B61D enc=0x2D6EDAB6)
+  case key=0x6E42F651 -> bcf.bogus.body1804  [real] (raw=0x5DC0957A enc=0x3E37F9DD)
+Summary: realPresent=32/32 missing=0 wrongSucc=0 extraCases=0
+
+=== Cross-Dispatcher Transitions (router group view) ===
+[flattening] Verifying function: xiao.fn.274236ea8fa65b5b
+[flattening] Verification OK
+exit=0

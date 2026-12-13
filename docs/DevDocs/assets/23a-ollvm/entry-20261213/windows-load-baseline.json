@@ -1,0 +1,98 @@
+[
+  {
+    "argv": [
+      "D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/opt.exe",
+      "-load-pass-plugin=D:/Temp/xiao-23a/build-win/Obfuscator.dll",
+      "-passes=obfuscation",
+      "-S",
+      "docs\\DevDocs\\assets\\23a-ollvm\\entry-20261213\\sample.ll",
+      "-o",
+      "docs\\DevDocs\\assets\\23a-ollvm\\entry-20261213\\should-not-exist.ll"
+    ],
+    "exit": 1,
+    "stdout": "",
+    "stderr": "LLVM ERROR: Could not load library 'D:/Temp/xiao-23a/build-win/Obfuscator.dll': D:/Temp/xiao-23a/build-win/Obfuscator.dll: Can't open: 找不到指定的模块。  (0x7E)\n\nPLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace and instructions to reproduce the bug.\nStack dump:\n0.\tProgram arguments: D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/opt.exe -load-pass-plugin=D:/Temp/xiao-23a/build-win/Obfuscator.dll -passes=obfuscation -S docs\\\\DevDocs\\\\assets\\\\23a-ollvm\\\\entry-20261213\\\\sample.ll -o docs\\\\DevDocs\\\\assets\\\\23a-ollvm\\\\entry-20261213\\\\should-not-exist.ll\n",
+    "seconds": 0.07619380002142861
+  },
+  {
+    "argv": [
+      "D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/llc.exe",
+      "-load-pass-plugin=D:/Temp/xiao-23a/build-win/Obfuscator.dll",
+      "docs\\DevDocs\\assets\\23a-ollvm\\entry-20261213\\sample.ll",
+      "-o",
+      "docs\\DevDocs\\assets\\23a-ollvm\\entry-20261213\\should-not-exist.s"
+    ],
+    "exit": 1,
+    "stdout": "",
+    "stderr": "LLVM ERROR: Could not load library 'D:/Temp/xiao-23a/build-win/Obfuscator.dll': D:/Temp/xiao-23a/build-win/Obfuscator.dll: Can't open: 找不到指定的模块。  (0x7E)\n\nPLEASE submit a bug report to https://github.com/llvm/llvm-project/issues/ and include the crash backtrace and instructions to reproduce the bug.\nStack dump:\n0.\tProgram arguments: D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/llc.exe -load-pass-plugin=D:/Temp/xiao-23a/build-win/Obfuscator.dll docs\\\\DevDocs\\\\assets\\\\23a-ollvm\\\\entry-20261213\\\\sample.ll -o docs\\\\DevDocs\\\\assets\\\\23a-ollvm\\\\entry-20261213\\\\should-not-exist.s\n",
+    "seconds": 0.06815149998874404
+  },
+  {
+    "argv": [
+      "D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/opt.exe",
+      "-passes=default<O0>",
+      "-S",
+      "docs\\DevDocs\\assets\\23a-ollvm\\entry-20261213\\sample.ll",
+      "-o",
+      "docs\\DevDocs\\assets\\23a-ollvm\\entry-20261213\\baseline-o0.ll"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": "",
+    "seconds": 0.07384070000262
+  },
+  {
+    "argv": [
+      "D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/opt.exe",
+      "-passes=default<O1>",
+      "-S",
+      "docs\\DevDocs\\assets\\23a-ollvm\\entry-20261213\\sample.ll",
+      "-o",
+      "docs\\DevDocs\\assets\\23a-ollvm\\entry-20261213\\baseline-o1.ll"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": "",
+    "seconds": 0.08032529999036342
+  },
+  {
+    "argv": [
+      "D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/opt.exe",
+      "-passes=default<O2>",
+      "-S",
+      "docs\\DevDocs\\assets\\23a-ollvm\\entry-20261213\\sample.ll",
+      "-o",
+      "docs\\DevDocs\\assets\\23a-ollvm\\entry-20261213\\baseline-o2.ll"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": "",
+    "seconds": 0.08090530001209117
+  },
+  {
+    "argv": [
+      "D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/opt.exe",
+      "-passes=default<O3>",
+      "-S",
+      "docs\\DevDocs\\assets\\23a-ollvm\\entry-20261213\\sample.ll",
+      "-o",
+      "docs\\DevDocs\\assets\\23a-ollvm\\entry-20261213\\baseline-o3.ll"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": "",
+    "seconds": 0.07916590000968426
+  },
+  {
+    "argv": [
+      "D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/llvm-as.exe",
+      "docs\\DevDocs\\assets\\20o-b3\\entry-20261127-b3-4\\logs\\1b\\llvm\\control-26-o0.ll",
+      "-o",
+      "D:/Temp/xiao-23a/xiao-control.bc"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": "",
+    "seconds": 0.06322359998011962
+  }
+]

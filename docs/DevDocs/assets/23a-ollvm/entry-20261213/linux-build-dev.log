@@ -1,0 +1,278 @@
+[1/54] aes: compiling AES-CTR stub → LLVM bitcode
+[2/54] aes: embedding bitcode as C array
+[3/54] Building CXX object CMakeFiles/Obfuscator.dir/ObfDebug.cpp.o
+[4/54] Building CXX object CMakeFiles/Obfuscator.dir/OpaqueUtils.cpp.o
+[5/54] Building CXX object CMakeFiles/Obfuscator.dir/ObfMetrics.cpp.o
+[6/54] Building CXX object CMakeFiles/Obfuscator.dir/ObfReport.cpp.o
+In file included from /mnt/d/Temp/xiao-23a/xollvm/ObfReport.cpp:16:
+/mnt/d/Temp/xiao-23a/xollvm/include/llvm/Transforms/Obfuscator/IRBudget.h:236:12: warning: private field 'Cap' is not used [-Wunused-private-field]
+  236 |                 unsigned Cap = 0;
+      |                          ^
+1 warning generated.
+[7/54] Building CXX object CMakeFiles/Obfuscator.dir/ObfuscationPipeline.cpp.o
+[8/54] Building CXX object CMakeFiles/Obfuscator.dir/Utils.cpp.o
+/mnt/d/Temp/xiao-23a/xollvm/Utils.cpp:120:13: warning: 'moveBefore' is deprecated: Use iterators as instruction positions [-Wdeprecated-declarations]
+  120 |                         Entropy->moveBefore(InsertBefore);
+      |                                  ^
+/usr/lib/llvm-21/include/llvm/IR/Instruction.h:245:12: note: 'moveBefore' has been explicitly marked deprecated here
+  245 |   LLVM_ABI LLVM_DEPRECATED("Use iterators as instruction positions",
+      |            ^
+/usr/lib/llvm-21/include/llvm/Support/Compiler.h:250:50: note: expanded from macro 'LLVM_DEPRECATED'
+  250 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+1 warning generated.
+[9/54] Building CXX object CMakeFiles/Obfuscator.dir/Substitution.cpp.o
+/mnt/d/Temp/xiao-23a/xollvm/Substitution.cpp:151:13: warning: 'moveBefore' is deprecated: Use iterators as instruction positions [-Wdeprecated-declarations]
+  151 |                         Entropy->moveBefore(InsertBefore);
+      |                                  ^
+/usr/lib/llvm-21/include/llvm/IR/Instruction.h:245:12: note: 'moveBefore' has been explicitly marked deprecated here
+  245 |   LLVM_ABI LLVM_DEPRECATED("Use iterators as instruction positions",
+      |            ^
+/usr/lib/llvm-21/include/llvm/Support/Compiler.h:250:50: note: expanded from macro 'LLVM_DEPRECATED'
+  250 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+In file included from /mnt/d/Temp/xiao-23a/xollvm/Substitution.cpp:8:
+/mnt/d/Temp/xiao-23a/xollvm/include/llvm/Transforms/Obfuscator/IRBudget.h:236:12: warning: private field 'Cap' is not used [-Wunused-private-field]
+  236 |                 unsigned Cap = 0;
+      |                          ^
+2 warnings generated.
+[10/54] Building CXX object CMakeFiles/Obfuscator.dir/MBAUtils.cpp.o
+In file included from /mnt/d/Temp/xiao-23a/xollvm/MBAUtils.cpp:10:
+/mnt/d/Temp/xiao-23a/xollvm/include/llvm/Transforms/Obfuscator/MBAUtils.h:264:11: warning: private field 'M' is not used [-Wunused-private-field]
+  264 |                 Module& M;
+      |                         ^
+1 warning generated.
+[11/54] Building CXX object CMakeFiles/Obfuscator.dir/Flattening.cpp.o
+/mnt/d/Temp/xiao-23a/xollvm/Flattening.cpp:172:4: warning: field 'FakeRng' will be initialized after field 'IdRng' [-Wreorder-ctor]
+  171 |                         OpaqueRng(R.fork("opaque")),
+      |                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                         IdRng(R.fork("ids"))
+  172 |                         FakeRng(R.fork("fake")),
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~
+      |                         OpaqueRng(R.fork("opaque"))
+  173 |                         IdRng(R.fork("ids")),
+      |                         ~~~~~~~~~~~~~~~~~~~~
+      |                         FakeRng(R.fork("fake"))
+/mnt/d/Temp/xiao-23a/xollvm/Flattening.cpp:857:13: warning: variable 'FakeHits' set but not used [-Wunused-but-set-variable]
+  857 |                         unsigned FakeHits = 0;
+      |                                  ^
+2 warnings generated.
+[12/54] Building CXX object CMakeFiles/Obfuscator.dir/BogusControlFlow.cpp.o
+/mnt/d/Temp/xiao-23a/xollvm/BogusControlFlow.cpp:167:34: warning: 'getFirstNonPHI' is deprecated: Use iterators as instruction positions instead [-Wdeprecated-declarations]
+  167 |                 Instruction* firstNonPHI = BB->getFirstNonPHI();
+      |                                                ^~~~~~~~~~~~~~
+      |                                                getFirstNonPHIIt
+/usr/lib/llvm-21/include/llvm/IR/BasicBlock.h:283:12: note: 'getFirstNonPHI' has been explicitly marked deprecated here
+  283 |   LLVM_ABI LLVM_DEPRECATED("Use iterators as instruction positions instead",
+      |            ^
+/usr/lib/llvm-21/include/llvm/Support/Compiler.h:250:50: note: expanded from macro 'LLVM_DEPRECATED'
+  250 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+In file included from /mnt/d/Temp/xiao-23a/xollvm/BogusControlFlow.cpp:15:
+/mnt/d/Temp/xiao-23a/xollvm/include/llvm/Transforms/Obfuscator/IRBudget.h:236:12: warning: private field 'Cap' is not used [-Wunused-private-field]
+  236 |                 unsigned Cap = 0;
+      |                          ^
+2 warnings generated.
+[13/54] Building CXX object CMakeFiles/Obfuscator.dir/SplitBasicBlock.cpp.o
+/mnt/d/Temp/xiao-23a/xollvm/SplitBasicBlock.cpp:192:37: warning: 'getFirstNonPHI' is deprecated: Use iterators as instruction positions instead [-Wdeprecated-declarations]
+  192 |                         Instruction* FirstNonPHI = curr->getFirstNonPHI();
+      |                                                          ^~~~~~~~~~~~~~
+      |                                                          getFirstNonPHIIt
+/usr/lib/llvm-21/include/llvm/IR/BasicBlock.h:283:12: note: 'getFirstNonPHI' has been explicitly marked deprecated here
+  283 |   LLVM_ABI LLVM_DEPRECATED("Use iterators as instruction positions instead",
+      |            ^
+/usr/lib/llvm-21/include/llvm/Support/Compiler.h:250:50: note: expanded from macro 'LLVM_DEPRECATED'
+  250 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+1 warning generated.
+[14/54] Building CXX object CMakeFiles/Obfuscator.dir/MBAObfuscation.cpp.o
+In file included from /mnt/d/Temp/xiao-23a/xollvm/MBAObfuscation.cpp:13:
+/mnt/d/Temp/xiao-23a/xollvm/include/llvm/Transforms/Obfuscator/IRBudget.h:236:12: warning: private field 'Cap' is not used [-Wunused-private-field]
+  236 |                 unsigned Cap = 0;
+      |                          ^
+1 warning generated.
+[15/54] Building CXX object CMakeFiles/Obfuscator.dir/ConstantEncryption.cpp.o
+In file included from /mnt/d/Temp/xiao-23a/xollvm/ConstantEncryption.cpp:14:
+/mnt/d/Temp/xiao-23a/xollvm/include/llvm/Transforms/Obfuscator/IRBudget.h:236:12: warning: private field 'Cap' is not used [-Wunused-private-field]
+  236 |                 unsigned Cap = 0;
+      |                          ^
+1 warning generated.
+[16/54] Building CXX object CMakeFiles/Obfuscator.dir/SemanticDiffusion.cpp.o
+[17/54] Building CXX object CMakeFiles/Obfuscator.dir/FunctionMerging.cpp.o
+[18/54] Building CXX object CMakeFiles/Obfuscator.dir/VirtualCall.cpp.o
+/mnt/d/Temp/xiao-23a/xollvm/VirtualCall.cpp:478:21: warning: unused variable 'kMergedMDKey' [-Wunused-variable]
+  478 |         static const char* kMergedMDKey = "obf.vcall.merged.info";
+      |                            ^~~~~~~~~~~~
+1 warning generated.
+[19/54] Building CXX object CMakeFiles/Obfuscator.dir/AntiDecompiler.cpp.o
+[20/54] Building CXX object CMakeFiles/Obfuscator.dir/ADec/ArchBackend.cpp.o
+[21/54] Building CXX object CMakeFiles/Obfuscator.dir/ADec/Arch_X86_64.cpp.o
+[22/54] Building CXX object CMakeFiles/Obfuscator.dir/StringEncryption.cpp.o
+/mnt/d/Temp/xiao-23a/xollvm/StringEncryption.cpp:1040:25: warning: 'insertBefore' is deprecated: Use iterators as instruction positions [-Wdeprecated-declarations]
+ 1040 |                     NI->insertBefore(Pred->getTerminator());
+      |                         ^
+/usr/lib/llvm-21/include/llvm/IR/Instruction.h:216:12: note: 'insertBefore' has been explicitly marked deprecated here
+  216 |   LLVM_ABI LLVM_DEPRECATED("Use iterators as instruction positions",
+      |            ^
+/usr/lib/llvm-21/include/llvm/Support/Compiler.h:250:50: note: expanded from macro 'LLVM_DEPRECATED'
+  250 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+/mnt/d/Temp/xiao-23a/xollvm/StringEncryption.cpp:1046:21: warning: 'insertBefore' is deprecated: Use iterators as instruction positions [-Wdeprecated-declarations]
+ 1046 |                 NI->insertBefore(I);
+      |                     ^
+/usr/lib/llvm-21/include/llvm/IR/Instruction.h:216:12: note: 'insertBefore' has been explicitly marked deprecated here
+  216 |   LLVM_ABI LLVM_DEPRECATED("Use iterators as instruction positions",
+      |            ^
+/usr/lib/llvm-21/include/llvm/Support/Compiler.h:250:50: note: expanded from macro 'LLVM_DEPRECATED'
+  250 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+/mnt/d/Temp/xiao-23a/xollvm/StringEncryption.cpp:1844:29: warning: 'insertBefore' is deprecated: Use iterators as instruction positions [-Wdeprecated-declarations]
+ 1844 |                         NI->insertBefore(Pred->getTerminator());
+      |                             ^
+/usr/lib/llvm-21/include/llvm/IR/Instruction.h:216:12: note: 'insertBefore' has been explicitly marked deprecated here
+  216 |   LLVM_ABI LLVM_DEPRECATED("Use iterators as instruction positions",
+      |            ^
+/usr/lib/llvm-21/include/llvm/Support/Compiler.h:250:50: note: expanded from macro 'LLVM_DEPRECATED'
+  250 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+/mnt/d/Temp/xiao-23a/xollvm/StringEncryption.cpp:1850:25: warning: 'insertBefore' is deprecated: Use iterators as instruction positions [-Wdeprecated-declarations]
+ 1850 |                     NI->insertBefore(I);
+      |                         ^
+/usr/lib/llvm-21/include/llvm/IR/Instruction.h:216:12: note: 'insertBefore' has been explicitly marked deprecated here
+  216 |   LLVM_ABI LLVM_DEPRECATED("Use iterators as instruction positions",
+      |            ^
+/usr/lib/llvm-21/include/llvm/Support/Compiler.h:250:50: note: expanded from macro 'LLVM_DEPRECATED'
+  250 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+4 warnings generated.
+[23/54] Building CXX object CMakeFiles/Obfuscator.dir/ADec/Arch_AArch64.cpp.o
+[24/54] Building CXX object CMakeFiles/Obfuscator.dir/ADec/Technique.cpp.o
+[25/54] Building CXX object CMakeFiles/Obfuscator.dir/ADec/GadgetPool.cpp.o
+[26/54] Building CXX object CMakeFiles/Obfuscator.dir/ADec/Tech_AsmGadgets.cpp.o
+/mnt/d/Temp/xiao-23a/xollvm/ADec/Tech_AsmGadgets.cpp:71:22: warning: 'getFirstNonPHI' is deprecated: Use iterators as instruction positions instead [-Wdeprecated-declarations]
+   71 |                         for (auto It = BB.getFirstNonPHI()->getIterator(),
+      |                                           ^~~~~~~~~~~~~~
+      |                                           getFirstNonPHIIt
+/usr/lib/llvm-21/include/llvm/IR/BasicBlock.h:283:12: note: 'getFirstNonPHI' has been explicitly marked deprecated here
+  283 |   LLVM_ABI LLVM_DEPRECATED("Use iterators as instruction positions instead",
+      |            ^
+/usr/lib/llvm-21/include/llvm/Support/Compiler.h:250:50: note: expanded from macro 'LLVM_DEPRECATED'
+  250 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+/mnt/d/Temp/xiao-23a/xollvm/ADec/Tech_AsmGadgets.cpp:107:39: warning: 'InsertPosition' is deprecated: Use BasicBlock::iterators for insertion instead [-Wdeprecated-declarations]
+  107 |                         llvm::CallInst::Create(IA, {}, "", IP);
+      |                                                            ^~
+      |                                                            BasicBlock::iterator
+/usr/lib/llvm-21/include/llvm/IR/Instruction.h:56:12: note: 'InsertPosition' has been explicitly marked deprecated here
+   56 |   LLVM_ABI LLVM_DEPRECATED("Use BasicBlock::iterators for insertion instead",
+      |            ^
+/usr/lib/llvm-21/include/llvm/Support/Compiler.h:250:50: note: expanded from macro 'LLVM_DEPRECATED'
+  250 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+2 warnings generated.
+[27/54] Building CXX object CMakeFiles/Obfuscator.dir/ADec/Tech_IndirectBr.cpp.o
+/mnt/d/Temp/xiao-23a/xollvm/ADec/Tech_IndirectBr.cpp:152:52: warning: 'InsertPosition' is deprecated: Use BasicBlock::iterators for insertion instead [-Wdeprecated-declarations]
+  152 |                         auto* IBr = llvm::IndirectBrInst::Create(Ld, 2, BI);
+      |                                                                         ^~
+      |                                                                         BasicBlock::iterator
+/usr/lib/llvm-21/include/llvm/IR/Instruction.h:56:12: note: 'InsertPosition' has been explicitly marked deprecated here
+   56 |   LLVM_ABI LLVM_DEPRECATED("Use BasicBlock::iterators for insertion instead",
+      |            ^
+/usr/lib/llvm-21/include/llvm/Support/Compiler.h:250:50: note: expanded from macro 'LLVM_DEPRECATED'
+  250 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+1 warning generated.
+[28/54] Building CXX object CMakeFiles/Obfuscator.dir/ADec/Tech_DeadDecoy.cpp.o
+[29/54] Building CXX object CMakeFiles/Obfuscator.dir/ADec/Tech_StackPollution.cpp.o
+[30/54] Building CXX object CMakeFiles/Obfuscator.dir/ADec/Tech_CallTrampoline.cpp.o
+[31/54] Building CXX object CMakeFiles/Obfuscator.dir/ADec/Tech_AliasConfusion.cpp.o
+[32/54] Building CXX object CMakeFiles/Obfuscator.dir/ADec/Tech_FakeLoop.cpp.o
+[33/54] Building CXX object CMakeFiles/Obfuscator.dir/AntiOptimizationShield.cpp.o
+[34/54] Building CXX object CMakeFiles/Obfuscator.dir/VMPass_Verifier.cpp.o
+[35/54] Building CXX object CMakeFiles/Obfuscator.dir/VMPass_Emitter.cpp.o
+[36/54] Building CXX object CMakeFiles/Obfuscator.dir/ADec/Tech_ConstLaunder.cpp.o
+[37/54] Building CXX object CMakeFiles/Obfuscator.dir/VMPass.cpp.o
+[38/54] Building CXX object CMakeFiles/Obfuscator.dir/VMPass_Impl.cpp.o
+In file included from /mnt/d/Temp/xiao-23a/xollvm/VMPass_Impl.cpp:23:
+/mnt/d/Temp/xiao-23a/xollvm/include/llvm/Transforms/Obfuscator/VMPass_Impl.h:78:14: warning: unused function 'isVMEligible' [-Wunused-function]
+   78 |         static bool isVMEligible(Function& F, const FunctionObfContext& FOC,
+      |                     ^~~~~~~~~~~~
+1 warning generated.
+[39/54] Building CXX object CMakeFiles/Obfuscator.dir/VMPass_AntiDebug.cpp.o
+In file included from /mnt/d/Temp/xiao-23a/xollvm/VMPass_AntiDebug.cpp:23:
+/mnt/d/Temp/xiao-23a/xollvm/include/llvm/Transforms/Obfuscator/VMPass_Impl.h:78:14: warning: unused function 'isVMEligible' [-Wunused-function]
+   78 |         static bool isVMEligible(Function& F, const FunctionObfContext& FOC,
+      |                     ^~~~~~~~~~~~
+1 warning generated.
+[40/54] Building CXX object CMakeFiles/Obfuscator.dir/VMPass_Crypto.cpp.o
+In file included from /mnt/d/Temp/xiao-23a/xollvm/VMPass_Crypto.cpp:26:
+/mnt/d/Temp/xiao-23a/xollvm/include/llvm/Transforms/Obfuscator/VMPass_Impl.h:78:14: warning: unused function 'isVMEligible' [-Wunused-function]
+   78 |         static bool isVMEligible(Function& F, const FunctionObfContext& FOC,
+      |                     ^~~~~~~~~~~~
+1 warning generated.
+[41/54] Building CXX object CMakeFiles/Obfuscator.dir/VMPass_Dispatch.cpp.o
+In file included from /mnt/d/Temp/xiao-23a/xollvm/VMPass_Dispatch.cpp:23:
+/mnt/d/Temp/xiao-23a/xollvm/include/llvm/Transforms/Obfuscator/VMPass_Impl.h:78:14: warning: unused function 'isVMEligible' [-Wunused-function]
+   78 |         static bool isVMEligible(Function& F, const FunctionObfContext& FOC,
+      |                     ^~~~~~~~~~~~
+/mnt/d/Temp/xiao-23a/xollvm/VMPass_Dispatch.cpp:399:28: warning: unused variable 'kParamNames' [-Wunused-const-variable]
+  399 |                 static const char* const kParamNames[kNumParams] = {
+      |                                          ^~~~~~~~~~~
+2 warnings generated.
+[42/54] Building CXX object CMakeFiles/Obfuscator.dir/VMPass_Handlers.cpp.o
+/mnt/d/Temp/xiao-23a/xollvm/VMPass_Handlers.cpp:911:4: warning: 'InsertPosition' is deprecated: Use BasicBlock::iterators for insertion instead [-Wdeprecated-declarations]
+  911 |                         &*HFn->getEntryBlock().getFirstInsertionPt());
+      |                         ^
+      |                         BasicBlock::iterator
+/usr/lib/llvm-21/include/llvm/IR/Instruction.h:56:12: note: 'InsertPosition' has been explicitly marked deprecated here
+   56 |   LLVM_ABI LLVM_DEPRECATED("Use BasicBlock::iterators for insertion instead",
+      |            ^
+/usr/lib/llvm-21/include/llvm/Support/Compiler.h:250:50: note: expanded from macro 'LLVM_DEPRECATED'
+  250 | #define LLVM_DEPRECATED(MSG, FIX) __attribute__((deprecated(MSG, FIX)))
+      |                                                  ^
+In file included from /mnt/d/Temp/xiao-23a/xollvm/VMPass_Handlers.cpp:23:
+/mnt/d/Temp/xiao-23a/xollvm/include/llvm/Transforms/Obfuscator/VMPass_Impl.h:78:14: warning: unused function 'isVMEligible' [-Wunused-function]
+   78 |         static bool isVMEligible(Function& F, const FunctionObfContext& FOC,
+      |                     ^~~~~~~~~~~~
+2 warnings generated.
+[43/54] Building CXX object CMakeFiles/Obfuscator.dir/VMPass_Harden.cpp.o
+/mnt/d/Temp/xiao-23a/xollvm/VMPass_Harden.cpp:244:29: warning: comparison of integers of different signs: 'uint32_t' (aka 'unsigned int') and 'int' [-Wsign-compare]
+  244 |                         if (HardenRng.range(100) >= (int)Cfg.adHandlerProb) continue;
+      |                             ~~~~~~~~~~~~~~~~~~~~ ^  ~~~~~~~~~~~~~~~~~~~~~~
+In file included from /mnt/d/Temp/xiao-23a/xollvm/VMPass_Harden.cpp:23:
+/mnt/d/Temp/xiao-23a/xollvm/include/llvm/Transforms/Obfuscator/VMPass_Impl.h:78:14: warning: unused function 'isVMEligible' [-Wunused-function]
+   78 |         static bool isVMEligible(Function& F, const FunctionObfContext& FOC,
+      |                     ^~~~~~~~~~~~
+2 warnings generated.
+[44/54] Building CXX object CMakeFiles/Obfuscator.dir/TargetCompat.cpp.o
+[45/54] Building CXX object CMakeFiles/Obfuscator.dir/EHUtils.cpp.o
+[46/54] Building CXX object CMakeFiles/Obfuscator.dir/VMPass_Nested.cpp.o
+In file included from /mnt/d/Temp/xiao-23a/xollvm/VMPass_Nested.cpp:23:
+/mnt/d/Temp/xiao-23a/xollvm/include/llvm/Transforms/Obfuscator/VMPass_Impl.h:78:14: warning: unused function 'isVMEligible' [-Wunused-function]
+   78 |         static bool isVMEligible(Function& F, const FunctionObfContext& FOC,
+      |                     ^~~~~~~~~~~~
+1 warning generated.
+[47/54] Building CXX object CMakeFiles/Obfuscator.dir/VMPass_Wrapper.cpp.o
+In file included from /mnt/d/Temp/xiao-23a/xollvm/VMPass_Wrapper.cpp:23:
+/mnt/d/Temp/xiao-23a/xollvm/include/llvm/Transforms/Obfuscator/VMPass_Impl.h:78:14: warning: unused function 'isVMEligible' [-Wunused-function]
+   78 |         static bool isVMEligible(Function& F, const FunctionObfContext& FOC,
+      |                     ^~~~~~~~~~~~
+1 warning generated.
+[48/54] Building CXX object CMakeFiles/Obfuscator.dir/ObfuscationOptions.cpp.o
+[49/54] Building CXX object CMakeFiles/Obfuscator.dir/FunctionObfContextAnalysis.cpp.o
+[50/54] Building CXX object CMakeFiles/Obfuscator.dir/VMPass_Decoys.cpp.o
+In file included from /mnt/d/Temp/xiao-23a/xollvm/VMPass_Decoys.cpp:14:
+/mnt/d/Temp/xiao-23a/xollvm/include/llvm/Transforms/Obfuscator/VMPass_Impl.h:78:14: warning: unused function 'isVMEligible' [-Wunused-function]
+   78 |         static bool isVMEligible(Function& F, const FunctionObfContext& FOC,
+      |                     ^~~~~~~~~~~~
+1 warning generated.
+[51/54] Building CXX object CMakeFiles/Obfuscator.dir/ObfuscationAnnotationAnalysis.cpp.o
+[52/54] Building CXX object CMakeFiles/Obfuscator.dir/ObfuscationConfig.cpp.o
+[53/54] Building CXX object CMakeFiles/Obfuscator.dir/registration/PluginEntry.cpp.o
+In file included from /mnt/d/Temp/xiao-23a/xollvm/registration/PluginEntry.cpp:35:
+In file included from /mnt/d/Temp/xiao-23a/xollvm/include/llvm/Transforms/Obfuscator.h:16:
+/mnt/d/Temp/xiao-23a/xollvm/include/llvm/Transforms/Obfuscator/IRBudget.h:236:12: warning: private field 'Cap' is not used [-Wunused-private-field]
+  236 |                 unsigned Cap = 0;
+      |                          ^
+1 warning generated.
+[54/54] Linking CXX shared module Obfuscator.so
