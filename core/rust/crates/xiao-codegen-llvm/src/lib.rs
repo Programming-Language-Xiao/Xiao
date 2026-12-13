@@ -335,5 +335,16 @@ pub fn lower_program(program: &xiao_ir::IrProgram, options: &CodegenOptions) -> 
             })?,
         );
     }
+    if !program.import_fingerprints.is_empty() {
+        use sha2::{Digest, Sha256};
+        let mut hash = Sha256::new();
+        hash.update(module.codegen_fingerprint.as_bytes());
+        for identity in &program.import_fingerprints {
+            hash.update(identity.as_bytes());
+            hash.update([0]);
+        }
+        module.codegen_fingerprint =
+            format!("xiao-codegen-{CODEGEN_VERSION}-{:x}", hash.finalize());
+    }
     Ok(module)
 }

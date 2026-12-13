@@ -1241,6 +1241,36 @@ impl FrontendCompiler {
             ));
             return Err(FrontendError { diagnostics });
         }
+        if let Some(span) = xiao_syntax::day1::origin(&program.statements) {
+            if project.as_ref().is_some_and(|project| {
+                project
+                    .modules
+                    .keys()
+                    .chain(project.namespaces.keys())
+                    .any(|name| name.segments().first().is_some_and(|name| name == "day1"))
+            }) {
+                diagnostics.push(Diagnostic::error_at(
+                    "X05-DAY1-003",
+                    "x220.day1.reserved",
+                    span,
+                    "项目模块不得占用保留名 day1",
+                ));
+            }
+            let target = request.context.target.as_str();
+            if !matches!(target, "" | "host" | "portable")
+                && !matches!(
+                    target,
+                    "x86_64-pc-windows-msvc" | "x86_64-unknown-linux-gnu" | "aarch64-apple-darwin"
+                )
+            {
+                diagnostics.push(Diagnostic::error_at(
+                    "X05-DAY1-004",
+                    "x220.day1.target",
+                    span,
+                    format!("day1 冻结清单不支持目标: {target}"),
+                ));
+            }
+        }
         let package_namespaces = request.context.package_namespaces.as_ref().or_else(|| {
             request
                 .context
@@ -1248,6 +1278,21 @@ impl FrontendCompiler {
                 .as_ref()
                 .map(|registry| &registry.namespaces)
         });
+        if let Some(span) = xiao_syntax::day1::origin(&program.statements) {
+            if package_namespaces.is_some_and(|namespaces| {
+                namespaces
+                    .members
+                    .keys()
+                    .any(|name| name == "day1" || name.starts_with("day1."))
+            }) {
+                diagnostics.push(Diagnostic::error_at(
+                    "X05-DAY1-003",
+                    "x220.day1.reserved",
+                    span,
+                    "普通包不得占用保留名 day1",
+                ));
+            }
+        }
         if package_namespaces.is_some_and(uses_reserved_standard_library_namespace_external) {
             diagnostics.push(standard_library_namespace_conflict_diagnostic(
                 "普通包不得声明",
@@ -1528,6 +1573,23 @@ impl FrontendCompiler {
             },
         );
         ir.module_exports = request.context.module_exports.clone();
+        if xiao_syntax::day1::origin(&program.statements).is_some()
+            || project.as_ref().is_some_and(|project| {
+                project.modules.values().any(|record| {
+                    record.program.as_ref().is_some_and(|program| {
+                        xiao_syntax::day1::origin(&program.statements).is_some()
+                    })
+                })
+            })
+        {
+            ir.import_fingerprints.push(format!(
+                "day1:sha256={}",
+                xiao_artifacts::Digest256::of_bytes(
+                    xiao_syntax::day1::MANIFEST.replace("\r\n", "\n").as_bytes()
+                )
+            ));
+        }
+        crate::official_imports::prune(&mut ir);
 
         let validation = IrValidator::new().validate(&ir);
         if !validation.is_success() {

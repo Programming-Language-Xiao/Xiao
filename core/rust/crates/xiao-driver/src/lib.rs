@@ -84,3 +84,6 @@ pub use protocol::{
     core_crash_response, decode_frame, dispatch, encode_frame, read_frame, read_request, serve,
     serve_stdio, write_frame,
 };
+
+/// 已验证官方库的无引用导入消除。
+mod official_imports;

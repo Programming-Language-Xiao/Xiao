@@ -63,3 +63,25 @@ Runtime 只有执行到对应语句时才初始化目标模块，同一模块在
 
 模块中的单例表可以作为导出值读取；实例表声明不会阻断所在模块的导入，
 但实例表类型本身暂不能跨模块构造或作为运行时值引用，访问时返回明确的错误。
+
+## 一次导入已验证官方库
+
+```xiao
+import day1
+print(text.length("雪😀"))
+print(hash.hex_digest("sha256", []))
+```
+
+`import day1` 等价于逐条写出冻结清单中的 `import std.<模块> as <模块>`。
+本批清单包含 31 个模块：aead、args、base64、cli、cmath、compression、concurrent、
+csprng、csv、decimal、env、fmt、fractions、fs、hash、hex、hmac、http、json、log、
+math、path、random、regex、set、statistics、text、time、tls、toml、url。
+
+直接使用 `json`、`http` 等名字；`day1.xxx`、`import day1 as api` 和
+`from day1 import http` 会报 `X05-DAY1-001`。与显式导入或用户声明同名报
+`X05-DAY1-002`。如只需要部分库，也可继续逐条显式导入。
+未 verified 库不会加入，清单不会随构建机器上的 registry 动态变化。
+导入不授予网络、文件、时钟或密码能力；实际调用仍要求原有能力。
+
+[冻结规则和目标范围](../../../DevDocs/05a-import-syntax.md#批次-220import-day1-聚合导入)
+描述了三个原生平台、VM/归档、诊断和缓存身份。

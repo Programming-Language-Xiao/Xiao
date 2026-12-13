@@ -1,0 +1,41 @@
+   Compiling xiao-driver v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-driver)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.16s
+     Running tests\20c_first_modules.rs (core\rust\target\debug\deps\20c_first_modules-97eaac4f715dbce0.exe)
+
+running 15 tests
+
+thread 'first_modules_match_native_results' (54612) panicked at crates\xiao-driver\tests\20c_first_modules.rs:793:10:
+原生首批模块测试需要 XIAO_TARGET_TRIPLE；准备方式见 10D §4: NotPresent
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test first_modules_match_native_results ... FAILED
+test fixed_named_calls_preserve_argument_evaluation_and_binding ... ok
+test project_cannot_shadow_the_reserved_standard_library_namespace ... ok
+
+thread 'removing_llvm_standard_library_function_binding_rejects_native_build' (68696) panicked at crates\xiao-driver\tests\20c_first_modules.rs:793:10:
+原生首批模块测试需要 XIAO_TARGET_TRIPLE；准备方式见 10D §4: NotPresent
+test removing_llvm_standard_library_function_binding_rejects_native_build ... FAILED
+
+thread 'set_remove_missing_native_matches_vm' (48456) panicked at crates\xiao-driver\tests\20c_first_modules.rs:793:10:
+原生首批模块测试需要 XIAO_TARGET_TRIPLE；准备方式见 10D §4: NotPresent
+test set_remove_missing_native_matches_vm ... FAILED
+test b1_release_edges_have_vm_golden_outputs ... ok
+test standard_library_import_requires_vm_loader_binding ... ok
+test helper_module_can_import_standard_library ... ok
+test std_aliases_preserve_imported_function_contracts ... ok
+test path_module_vm_result_and_removal_boundary_are_stable ... ok
+test string_indices_preserve_unicode_iteration_and_negative_bounds ... ok
+test std_alias_native_lowering_matches_the_canonical_capability_boundary ... ok
+test std_alias_archives_record_canonical_host_requirements ... ok
+test std_aliases_use_the_canonical_official_module ... ok
+test text_module_vm_result_and_removal_boundary_are_stable ... ok
+
+failures:
+
+failures:
+    first_modules_match_native_results
+    removing_llvm_standard_library_function_binding_rejects_native_build
+    set_remove_missing_native_matches_vm
+
+test result: FAILED. 12 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 15.81s
+
+error: test failed, to rerun pass `-p xiao-driver --test 20c_first_modules`

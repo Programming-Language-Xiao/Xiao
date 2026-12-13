@@ -1,0 +1,18 @@
+   Compiling xiao-driver v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-driver)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.78s
+     Running tests\220_day1.rs (core\rust\target\debug\deps\220_day1-0301f3a92ac1085d.exe)
+
+running 9 tests
+test conflicts_and_forms ... ok
+test all_frozen_aliases_compile ... ok
+test platform_and_nonverified_rejections ... ok
+test reserved_project_and_source_spans ... ok
+220 compile aggregate=373.3956ms explicit=372.896ms; indexed modules=32/32
+test frozen_registry_coverage_and_equivalence ... ok
+test usedocs_example_matches_vm ... ok
+test unused_imports_have_empty_runtime_closure ... ok
+220 Windows native output=42 imports exclude WS2_32/IPHLPAPI
+test native_executable_import_table ... ok
+test archive_closure_and_cache ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 15.96s

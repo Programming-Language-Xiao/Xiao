@@ -42,3 +42,6 @@ pub use token::{KeywordKind, LexDiagnostic, Token, TokenKind};
 
 /// Type-check directives and statement ownership traversal.
 pub use type_directives::{TypeDirective, TypeDirectiveKind, statement_spans};
+
+/// 冻结的 day1 官方导入清单和编译期展开。
+pub mod day1;

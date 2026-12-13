@@ -1,0 +1,12 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.16s
+     Running tests\d0_imports.rs (core\rust\target\debug\deps\d0_imports-639893ff6f2444a4.exe)
+
+running 6 tests
+test diagnoses_unsupported_import_forms ... ok
+test attaches_docs_and_indexes_import_statement ... ok
+test parses_multiple_module_imports_and_aliases ... ok
+test parses_selected_imports_and_backticked_names ... ok
+test preserves_imports_inside_nested_blocks ... ok
+test rejects_non_ascii_module_path_segments ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
