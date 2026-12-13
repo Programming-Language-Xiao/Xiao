@@ -40,6 +40,12 @@ Xiao 是一个正在构建中的编程语言与工具链工程：用 Rust 建立
 
 这些能力目前主要面向工程验证和语言设计迭代；它们不等同于已经发布的 Xiao 编译器或可执行程序。四平台（Windows、Linux amd64/arm64、macOS arm64）的原生功能证据通过周期性 CI 采集。
 
+## 第三方与来源披露
+
+23B 混淆工具链候选使用的固定 xollvm 源码共 282 文件，其中 **236 个来源不可证**。星崽于 **2026-12-13 书面接受该风险，仅限 23B**；这不是来源已证明，也不是发布授权。详见[书面风险接受记录](./docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source-risk-acceptance.json)与 [23B-0 设计冻结](./docs/DevDocs/23b-ollvm-freeze.md)，产品实现仍待另行授权。
+
+鸣谢 **xollvm 作者与贡献者**。贡献者可通过 [Xiao Issues](https://github.com/Programming-Language-Xiao/Xiao/issues) 联系我们，提供来源、署名或授权线索；鸣谢不代表逐文件来源或授权链已获证明。
+
 ## 语义如何汇入两条路径
 
 <p align="center">

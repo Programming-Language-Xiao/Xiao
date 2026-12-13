@@ -1,5 +1,17 @@
 # 23A-FIX2：三平台有限技术矩阵通过，23B待来源与冻结签收
 
+2026-12-13 后续设计：[23B-0 工具链与 CLI 冻结](../../../23b-ollvm-freeze.md)。[星崽书面来源风险接受](source-risk-acceptance.json)允许固定源码的 23B 候选推进，不等于来源已证或发布授权；以下来源阻断描述保留为当时审计结论，后续授权边界以书面接受及 23B-0 待决清单为准。本批仍不改产品。
+
+## 第三方与来源披露（23 回执增补）
+
+固定 xollvm 的 **282 文件中有 236 个来源不可证**。星崽于 **2026-12-13 书面接受风险，仅限 23B**，见[接受原记录及披露引用](source-risk-acceptance.json)；这不是来源已证明，也不是发布授权。鸣谢 **xollvm 作者与贡献者**；贡献者可通过 [Xiao Issues](https://github.com/Programming-Language-Xiao/Xiao/issues) 联系我们，提供来源、署名或授权线索。鸣谢不证明逐文件来源/授权。
+
+23B-0 中枢决定已回填冻结：批准 Windows MSYS2 UCRT LLVM 23.1.7 GNU opt/匹配插件隔离于 MSVC clang 后端，Linux/macOS 同固定身份；诊断 `X11-CLI-OBF-001` 至 `010` 查重无既有占用；批准 seed 0/非原生/零生效拒绝与 EXE 唯一原子发布物（元数据内嵌）。性能阈值留 23C 基线后书面批准，具名审阅者仍待指定且阻止发布签收；等待中枢另开 23B-1，不在本批写产品。
+
+### 下次 root README 更新清单
+
+- [x] 已在[根 README](../../../../../README.md)加入“282/236、2026-12-13 星崽书面接受仅限 23B、不是来源已证明/发布授权”的披露、xollvm 作者与贡献者鸣谢及 [Issues 联系方式](https://github.com/Programming-Language-Xiao/Xiao/issues)；后续 README 更新须保留。
+
 最新扩展追源：完成LLVM14.0.6/17.0.6全源包扫描、xollvm非shallow全部175可达commit树检索，并检查同作者und3ath/ollvm固定commit。46文件具体内容对应闭合、236仍缺精确对应，其中20有fork改写候选及补丁；原始作者/授权独立证明与发布签收仍0/282。完整逐项状态/命中commit/tag/失败来源见[source/audit-llvm23/extended/REPORT.md](source/audit-llvm23/extended/REPORT.md)。下段1/281是上一轮仅LLVM23基准的结果，不能与同作者fork内容对应混为授权闭合。
 
 来源审计增量：已取得并完整校验LLVM23.1.7官方源码包，扫描180651文件，与固定xollvm282文件逐项比较。内容映射闭合1（仅LICENSE与官方许可文本相同）、未决281；发布来源签收0/282。逐文件原始/当前摘要、源路径候选、许可头与继承缺口、108份仓库历史改写patch及中文报告见[source/audit-llvm23/REPORT.md](source/audit-llvm23/REPORT.md)。Git作者记录/无官方匹配不证明自有，保持23B关闭。

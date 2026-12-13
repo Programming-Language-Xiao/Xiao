@@ -24,5 +24,18 @@
     "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/files.json",
     "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/extended/REPORT.md"
   ],
-  "product_release_authorized": false
+  "product_release_authorized": false,
+  "disclosure_reference": {
+    "recorded_on": "2026-12-13",
+    "purpose": "23B-0 中枢要求的第三方与来源披露引用；不修改原风险接受范围",
+    "statement": "固定 xollvm 282 文件中 236 个来源不可证；星崽于 2026-12-13 书面接受风险，仅限 23B，不是来源已证明，也不是发布授权",
+    "acknowledgements": "鸣谢 xollvm 作者与贡献者；鸣谢不证明逐文件来源或授权链",
+    "contributor_contact": "https://github.com/Programming-Language-Xiao/Xiao/issues",
+    "contact_purpose": "贡献者可联系我们，提供来源、署名或授权线索",
+    "documents": [
+      "docs/DevDocs/23b-ollvm-freeze.md",
+      "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/README.md",
+      "README.md"
+    ]
+  }
 }
