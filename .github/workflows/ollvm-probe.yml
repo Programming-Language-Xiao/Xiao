@@ -1,0 +1,48 @@
+name: OLLVM 23 isolated macOS probe
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ollvm-probe-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  macos-arm64:
+    runs-on: macos-15
+    timeout-minutes: 120
+    env:
+      FIX2_WORK: ${{ runner.temp }}/ollvm-probe
+      FIX2_TARGET: ${{ runner.temp }}/ollvm-cargo
+      FIX2_RECEIPT: ${{ runner.temp }}/ollvm-receipt
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@1.96.0
+      - name: Prepare exact LLVM and fixed plugin
+        shell: bash
+        run: bash docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/prepare-macos.sh
+      - name: Build unchanged Xiao host tools
+        shell: bash
+        env:
+          CARGO_TARGET_DIR: ${{ env.FIX2_TARGET }}
+        run: |
+          set -euo pipefail
+          cargo build --locked --manifest-path core/rust/Cargo.toml -p xiao-driver --bin xiao-core
+          cargo build --locked --release --manifest-path core/rust/Cargo.toml -p xiao-runtime --lib
+      - name: Minimal, real Xiao and effectiveness probes
+        shell: bash
+        run: bash docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/run-host.sh
+      - name: Freeze logs and identities even on failure
+        if: always()
+        shell: bash
+        run: python3 docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/ci-finalize.py
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: ollvm23-macos-arm64-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.FIX2_RECEIPT }}
+          if-no-files-found: error
+          retention-days: 30

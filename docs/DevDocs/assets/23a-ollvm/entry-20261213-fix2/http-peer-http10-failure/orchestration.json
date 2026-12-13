@@ -1,0 +1,23 @@
+[
+  {
+    "argv": [
+      "python3",
+      "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/generate.py",
+      "--core",
+      "/root/23fix2-target/debug/xiao-core",
+      "--runtime",
+      "/root/23fix2-http/libxiao_runtime.a",
+      "--llvm",
+      "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/",
+      "--work",
+      "/root/23fix2-work/http/real",
+      "--out",
+      "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux/http/real",
+      "--fixtures",
+      "/root/23fix2-work/http/suite.json"
+    ],
+    "exit": 1,
+    "stdout_hex": "",
+    "stderr_hex": "7265616c205869616f2067656e65726174696f6e2f676f6c64656e206661696c65643b206e6f206f6266757363617465642066616c6c6261636b0a"
+  }
+]

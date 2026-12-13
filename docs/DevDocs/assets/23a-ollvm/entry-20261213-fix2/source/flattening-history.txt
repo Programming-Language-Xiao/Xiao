@@ -1,0 +1,8 @@
+cf68c849da481cafb02f5673112d2956ad0cacaf 2026-09-17T16:34:10+02:00 undx <undx@cc.com> flattening: return none() when a bailed flatten already demoted SSA
+67579924025d8187d97a06cbf187751f33db1744 2026-09-14T07:46:58+02:00 undx <undx@cc.com> fix: version-agnostic terminator check (hasTerminator is LLVM 23-only)
+4f105e75f53c3c097b2093f7056d8459a8d937b9 2026-09-13T21:35:13+02:00 undx <undx@cc.com> port: support LLVM 23 alongside LLVM 22
+6b029cb39d768b744c8471d661daa22fce09d7d1 2026-08-05T21:11:28+02:00 undx <undx@cc.com> fix: correctness in bcf, flattening, split passes
+a99a433f4aafc0218ac4411b85372a3bd07ebfa7 2026-07-16T15:38:51+02:00 undx <undx@cc.com> Remove dead code and unused locals
+094e06a0da08fdc98e03996640d294f411129c5c 2026-06-29T21:13:16+02:00 undx <undx@cc.com> feat(driver): pass-skip channel + strict-skip enforcement + entropy fix
+f9387cace614f49d7179002eecb96dc20ec80d7e 2026-06-27T15:57:37+02:00 undx <undx@cc.com> reworked test suite, now modulare and more covering + edge case total antidecompiler pass rewrite allow custome pipeline order override(see doc)
+2066d80b72552c425f00f656b6630ba951859622 2026-04-15T18:23:03+02:00 undx <undx@cc.com> Initial release

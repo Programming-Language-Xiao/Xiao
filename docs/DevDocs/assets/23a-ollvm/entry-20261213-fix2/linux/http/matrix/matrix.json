@@ -1,0 +1,1642 @@
+[
+  {
+    "input": "http-close",
+    "input_sha256": "e45542a08a8f4f39eba17e6302000da8538cee7d4c350eebed1e9af82cc71f60",
+    "level": 0,
+    "passes": [],
+    "seed": 1,
+    "optimized_counts": {
+      "bytes": 204001,
+      "blocks": 647,
+      "branches": 570,
+      "switches": 19,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 204001,
+      "blocks": 647,
+      "branches": 570,
+      "switches": 19,
+      "arithmetic": 0
+    },
+    "object_sha256": "91a7db8f30719467368fed5d3cce8471a7ccbb05cfa59152f944eed063fd2552",
+    "object_bytes": 53408,
+    "object_differs": false,
+    "machine_branches": 642,
+    "executable_sha256": "6f693b78f1d221c218b6c0e09f8808553697ce202ae8ffdf98ea6a6b10398320",
+    "executable_bytes": 19089016,
+    "observable": [
+      0,
+      "3230300a320a636c6f7365640a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.005063037000013537,
+      0.0044743349999407656,
+      0.004242724999926395,
+      0.004576692999989973,
+      0.004626511999958893
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "http-close",
+    "input_sha256": "e45542a08a8f4f39eba17e6302000da8538cee7d4c350eebed1e9af82cc71f60",
+    "level": 0,
+    "passes": [
+      "fla"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 2442746,
+      "blocks": 842,
+      "branches": 684,
+      "switches": 80,
+      "arithmetic": 14120
+    },
+    "optimized_counts": {
+      "bytes": 204001,
+      "blocks": 647,
+      "branches": 570,
+      "switches": 19,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 2442745,
+      "blocks": 842,
+      "branches": 684,
+      "switches": 80,
+      "arithmetic": 14120
+    },
+    "object_sha256": "e8b4b10bc8df55155d0e05552d28ae176636b9e03a21b87bbfa2b3b4394cd5ad",
+    "object_bytes": 204736,
+    "object_differs": true,
+    "machine_branches": 2166,
+    "executable_sha256": "5fa922b5e399c825abd1d7ba157eb69e77fd25a3af1f03f791f6153d219c07fe",
+    "executable_bytes": 19240568,
+    "observable": [
+      0,
+      "3230300a320a636c6f7365640a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.0050560539999651155,
+      0.005248776000030375,
+      0.005336601999943014,
+      0.005115264999972169,
+      0.005346951000092304
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "http-close",
+    "input_sha256": "e45542a08a8f4f39eba17e6302000da8538cee7d4c350eebed1e9af82cc71f60",
+    "level": 0,
+    "passes": [
+      "bcf"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 5257515,
+      "blocks": 2663,
+      "branches": 2586,
+      "switches": 19,
+      "arithmetic": 36683
+    },
+    "optimized_counts": {
+      "bytes": 204001,
+      "blocks": 647,
+      "branches": 570,
+      "switches": 19,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 5257514,
+      "blocks": 2663,
+      "branches": 2586,
+      "switches": 19,
+      "arithmetic": 36683
+    },
+    "object_sha256": "eccabeab360c96c02c7cbc9418a3a87f023084dbd8e573955147f0e496d8ebd5",
+    "object_bytes": 150152,
+    "object_differs": true,
+    "machine_branches": 1650,
+    "executable_sha256": "095dc89c299f54e56441bd39b41ec2f6df9f0872bf432d6cb69bc96ec4ad0aa2",
+    "executable_bytes": 19187320,
+    "observable": [
+      0,
+      "3230300a320a636c6f7365640a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.005182831999945847,
+      0.004962077999948633,
+      0.005082693999952426,
+      0.005099409999957061,
+      0.004970943999978772
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "http-close",
+    "input_sha256": "e45542a08a8f4f39eba17e6302000da8538cee7d4c350eebed1e9af82cc71f60",
+    "level": 0,
+    "passes": [
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 207256,
+      "blocks": 647,
+      "branches": 570,
+      "switches": 19,
+      "arithmetic": 0
+    },
+    "optimized_counts": {
+      "bytes": 204001,
+      "blocks": 647,
+      "branches": 570,
+      "switches": 19,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 207255,
+      "blocks": 647,
+      "branches": 570,
+      "switches": 19,
+      "arithmetic": 0
+    },
+    "object_sha256": "36119b650d48c03b5d48585db4932d3d7e32a9d6193e55dfb723ab44e6e06c83",
+    "object_bytes": 53824,
+    "object_differs": true,
+    "machine_branches": 642,
+    "executable_sha256": "222e2b9b70726c63d0720895d6812f0f9c087dabff8082b7d0fe8f5f3b2411e3",
+    "executable_bytes": 19093112,
+    "observable": [
+      0,
+      "3230300a320a636c6f7365640a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.005138378999959059,
+      0.005041183000003002,
+      0.005420931000003293,
+      0.005095196999945983,
+      0.005469347000030211
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "http-close",
+    "input_sha256": "e45542a08a8f4f39eba17e6302000da8538cee7d4c350eebed1e9af82cc71f60",
+    "level": 0,
+    "passes": [
+      "fla",
+      "bcf"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 18977033,
+      "blocks": 2853,
+      "branches": 2700,
+      "switches": 76,
+      "arithmetic": 84362
+    },
+    "optimized_counts": {
+      "bytes": 204001,
+      "blocks": 647,
+      "branches": 570,
+      "switches": 19,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 18977032,
+      "blocks": 2853,
+      "branches": 2700,
+      "switches": 76,
+      "arithmetic": 84362
+    },
+    "object_sha256": "40cfb05163882151e7df6754e3cfe05f1d02a759e1b26236cd12b108adc38951",
+    "object_bytes": 2303936,
+    "object_differs": true,
+    "machine_branches": 7646,
+    "executable_sha256": "af0fb54e4de4f861880593a55aee9acf26996dd8af5e5f0f3d041629b8c42c89",
+    "executable_bytes": 21341816,
+    "observable": [
+      0,
+      "3230300a320a636c6f7365640a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.005899083000031169,
+      0.0057386529999803315,
+      0.005301680999991731,
+      0.005219186000090303,
+      0.0054125689999864335
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "http-close",
+    "input_sha256": "e45542a08a8f4f39eba17e6302000da8538cee7d4c350eebed1e9af82cc71f60",
+    "level": 0,
+    "passes": [
+      "fla",
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 2445205,
+      "blocks": 842,
+      "branches": 684,
+      "switches": 80,
+      "arithmetic": 14120
+    },
+    "optimized_counts": {
+      "bytes": 204001,
+      "blocks": 647,
+      "branches": 570,
+      "switches": 19,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 2445204,
+      "blocks": 842,
+      "branches": 684,
+      "switches": 80,
+      "arithmetic": 14120
+    },
+    "object_sha256": "8262eabcceb58053a9543534c8de8f8e75be401f96659a26bee5ba967497dc2a",
+    "object_bytes": 204992,
+    "object_differs": true,
+    "machine_branches": 2166,
+    "executable_sha256": "33fde1b7b0d42ef4acd51fb5ebf08b8714f4388bfd02aa720a8263840ac59c70",
+    "executable_bytes": 19240568,
+    "observable": [
+      0,
+      "3230300a320a636c6f7365640a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.005295945000057145,
+      0.005269526000006408,
+      0.005106678999936776,
+      0.00522898399992755,
+      0.005362109000088822
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "http-close",
+    "input_sha256": "e45542a08a8f4f39eba17e6302000da8538cee7d4c350eebed1e9af82cc71f60",
+    "level": 0,
+    "passes": [
+      "bcf",
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 5259974,
+      "blocks": 2663,
+      "branches": 2586,
+      "switches": 19,
+      "arithmetic": 36683
+    },
+    "optimized_counts": {
+      "bytes": 204001,
+      "blocks": 647,
+      "branches": 570,
+      "switches": 19,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 5259973,
+      "blocks": 2663,
+      "branches": 2586,
+      "switches": 19,
+      "arithmetic": 36683
+    },
+    "object_sha256": "08a94d5018f12d56d7479ea8feb64ce5ddc95bcb63fde61e6d26b6d1171b739d",
+    "object_bytes": 150424,
+    "object_differs": true,
+    "machine_branches": 1650,
+    "executable_sha256": "aba63eba0df94677a6c21da9354b4150383867ccafc5d30c3d06343331896928",
+    "executable_bytes": 19187320,
+    "observable": [
+      0,
+      "3230300a320a636c6f7365640a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.005109855999990032,
+      0.005104214999960277,
+      0.005281357000058051,
+      0.005392217000007804,
+      0.005350367999994887
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "http-close",
+    "input_sha256": "e45542a08a8f4f39eba17e6302000da8538cee7d4c350eebed1e9af82cc71f60",
+    "level": 0,
+    "passes": [
+      "fla",
+      "bcf",
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 18979492,
+      "blocks": 2853,
+      "branches": 2700,
+      "switches": 76,
+      "arithmetic": 84362
+    },
+    "optimized_counts": {
+      "bytes": 204001,
+      "blocks": 647,
+      "branches": 570,
+      "switches": 19,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 18979491,
+      "blocks": 2853,
+      "branches": 2700,
+      "switches": 76,
+      "arithmetic": 84362
+    },
+    "object_sha256": "86a6c90d74b5d7d57d43bf7fd1f0941251513a1ea0ac016b6d843559aaf974d6",
+    "object_bytes": 2300160,
+    "object_differs": true,
+    "machine_branches": 7646,
+    "executable_sha256": "5bd8c504db30593e526ebd9001d1101e76d4237e037111a2a92d97c2466f7e21",
+    "executable_bytes": 21337720,
+    "observable": [
+      0,
+      "3230300a320a636c6f7365640a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.00545195799998055,
+      0.005271117999996022,
+      0.010178408999991007,
+      0.005545670000060454,
+      0.005729620000010982
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "http-close",
+    "input_sha256": "e45542a08a8f4f39eba17e6302000da8538cee7d4c350eebed1e9af82cc71f60",
+    "level": 1,
+    "passes": [],
+    "seed": 1,
+    "optimized_counts": {
+      "bytes": 184298,
+      "blocks": 480,
+      "branches": 421,
+      "switches": 19,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 184298,
+      "blocks": 480,
+      "branches": 421,
+      "switches": 19,
+      "arithmetic": 0
+    },
+    "object_sha256": "7b58a23c4c4aca396243c42d229f5069ddaf544bccd1e62e3bbe7e5c55a5438c",
+    "object_bytes": 41424,
+    "object_differs": false,
+    "machine_branches": 373,
+    "executable_sha256": "5a1637ab58f367b53fca7395703bfbf3b7c834eb2de8e2b2a500442251f34cea",
+    "executable_bytes": 19084920,
+    "observable": [
+      0,
+      "3230300a320a636c6f7365640a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.006576191999897674,
+      0.005146182999965276,
+      0.0051018999999996595,
+      0.005096078999940801,
+      0.005203045000030215
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "http-close",
+    "input_sha256": "e45542a08a8f4f39eba17e6302000da8538cee7d4c350eebed1e9af82cc71f60",
+    "level": 1,
+    "passes": [
+      "fla"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 2346924,
+      "blocks": 715,
+      "branches": 555,
+      "switches": 80,
+      "arithmetic": 10101
+    },
+    "optimized_counts": {
+      "bytes": 184298,
+      "blocks": 480,
+      "branches": 421,
+      "switches": 19,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 2052204,
+      "blocks": 675,
+      "branches": 535,
+      "switches": 80,
+      "arithmetic": 11592
+    },
+    "object_sha256": "d9d0bbe2646b9a797b8a4bd74f5cffce4a4a15e7ef679e5cc744174f2974fa90",
+    "object_bytes": 129616,
+    "object_differs": true,
+    "machine_branches": 1315,
+    "executable_sha256": "8d58f230117d49ab6608b8e106d7d9c26282442c160095f3823feed806c6eda7",
+    "executable_bytes": 19170936,
+    "observable": [
+      0,
+      "3230300a320a636c6f7365640a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.0077716890000374406,
+      0.006708670999955757,
+      0.00668789199994535,
+      0.005405988000006801,
+      0.005215009000039572
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "http-close",
+    "input_sha256": "e45542a08a8f4f39eba17e6302000da8538cee7d4c350eebed1e9af82cc71f60",
+    "level": 1,
+    "passes": [
+      "bcf"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 1406491,
+      "blocks": 2080,
+      "branches": 2021,
+      "switches": 19,
+      "arithmetic": 3127
+    },
+    "optimized_counts": {
+      "bytes": 184298,
+      "blocks": 480,
+      "branches": 421,
+      "switches": 19,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 4195376,
+      "blocks": 2080,
+      "branches": 2021,
+      "switches": 19,
+      "arithmetic": 29206
+    },
+    "object_sha256": "21fc289cd1a288391aef7693abc73386b3747be3757cf74781de784c6294512c",
+    "object_bytes": 81160,
+    "object_differs": true,
+    "machine_branches": 1210,
+    "executable_sha256": "354b158185a5de688687ba80e29c78a92b019931808ff39b1d9fc933ffffce6b",
+    "executable_bytes": 19125880,
+    "observable": [
+      0,
+      "3230300a320a636c6f7365640a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.005252765000022919,
+      0.005591212000013002,
+      0.006132897999918896,
+      0.005404304000080629,
+      0.005270196999958898
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "http-close",
+    "input_sha256": "e45542a08a8f4f39eba17e6302000da8538cee7d4c350eebed1e9af82cc71f60",
+    "level": 1,
+    "passes": [
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 186721,
+      "blocks": 480,
+      "branches": 421,
+      "switches": 19,
+      "arithmetic": 0
+    },
+    "optimized_counts": {
+      "bytes": 184298,
+      "blocks": 480,
+      "branches": 421,
+      "switches": 19,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 187513,
+      "blocks": 480,
+      "branches": 421,
+      "switches": 19,
+      "arithmetic": 0
+    },
+    "object_sha256": "bc4070a2e512da477836751a31b2fce25bb23f1e5aa0cb80e28366333c16f641",
+    "object_bytes": 41712,
+    "object_differs": true,
+    "machine_branches": 373,
+    "executable_sha256": "fc5e0edbb1fa99d6ce4932f3ed7f32cedb7dcb97d0faab4dfde5bd8773181141",
+    "executable_bytes": 19084920,
+    "observable": [
+      0,
+      "3230300a320a636c6f7365640a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.005194824999989578,
+      0.005204022000043551,
+      0.00517272399997637,
+      0.0051276899999948,
+      0.005305644000031862
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "http-close",
+    "input_sha256": "e45542a08a8f4f39eba17e6302000da8538cee7d4c350eebed1e9af82cc71f60",
+    "level": 1,
+    "passes": [
+      "fla",
+      "bcf"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 12400259,
+      "blocks": 2308,
+      "branches": 2154,
+      "switches": 76,
+      "arithmetic": 36243
+    },
+    "optimized_counts": {
+      "bytes": 184298,
+      "blocks": 480,
+      "branches": 421,
+      "switches": 19,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 14080999,
+      "blocks": 2270,
+      "branches": 2135,
+      "switches": 76,
+      "arithmetic": 67009
+    },
+    "object_sha256": "aa3d6103f42b4d339a13b5024ffa5cea3333db5eb81c615a78f31a4a2847d33a",
+    "object_bytes": 376528,
+    "object_differs": true,
+    "machine_branches": 4972,
+    "executable_sha256": "ba77cf3e840a89d63cb693acffcfe8ed3cd1b69d66a4dbe5c22e2a5dd9a54dc5",
+    "executable_bytes": 19416696,
+    "observable": [
+      0,
+      "3230300a320a636c6f7365640a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.005716545999916889,
+      0.005100527999957194,
+      0.005088925999984895,
+      0.005216802000063581,
+      0.005327684000008048
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "http-close",
+    "input_sha256": "e45542a08a8f4f39eba17e6302000da8538cee7d4c350eebed1e9af82cc71f60",
+    "level": 1,
+    "passes": [
+      "fla",
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 2349305,
+      "blocks": 715,
+      "branches": 555,
+      "switches": 80,
+      "arithmetic": 10101
+    },
+    "optimized_counts": {
+      "bytes": 184298,
+      "blocks": 480,
+      "branches": 421,
+      "switches": 19,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 2054663,
+      "blocks": 675,
+      "branches": 535,
+      "switches": 80,
+      "arithmetic": 11592
+    },
+    "object_sha256": "b013748378da58c23f8e4dd08882953ec8a1996017344fda9e3817202d7644e7",
+    "object_bytes": 129760,
+    "object_differs": true,
+    "machine_branches": 1315,
+    "executable_sha256": "ea767160d87ef6d5ce8b4cbe94dce19c7dbea6ce6621a6250182754235931651",
+    "executable_bytes": 19170936,
+    "observable": [
+      0,
+      "3230300a320a636c6f7365640a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.005594666999968467,
+      0.0052012479999348216,
+      0.005400011000006089,
+      0.005119864000107555,
+      0.005160834999969666
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "http-close",
+    "input_sha256": "e45542a08a8f4f39eba17e6302000da8538cee7d4c350eebed1e9af82cc71f60",
+    "level": 1,
+    "passes": [
+      "bcf",
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 1408872,
+      "blocks": 2080,
+      "branches": 2021,
+      "switches": 19,
+      "arithmetic": 3127
+    },
+    "optimized_counts": {
+      "bytes": 184298,
+      "blocks": 480,
+      "branches": 421,
+      "switches": 19,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 4197835,
+      "blocks": 2080,
+      "branches": 2021,
+      "switches": 19,
+      "arithmetic": 29206
+    },
+    "object_sha256": "d2ae455cd876d9ec5338d4946becb15daef6d06fc6561e29cbd4bd06ad612734",
+    "object_bytes": 80072,
+    "object_differs": true,
+    "machine_branches": 1210,
+    "executable_sha256": "09789efe9316af6d16acda7043c9526f4f0ac724adbc3bac70789b783cb12aa8",
+    "executable_bytes": 19121784,
+    "observable": [
+      0,
+      "3230300a320a636c6f7365640a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.005285450999963359,
+      0.005100748000018029,
+      0.005486552999968808,
+      0.0053899330000604095,
+      0.005213950999973349
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "http-close",
+    "input_sha256": "e45542a08a8f4f39eba17e6302000da8538cee7d4c350eebed1e9af82cc71f60",
+    "level": 1,
+    "passes": [
+      "fla",
+      "bcf",
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 12402640,
+      "blocks": 2308,
+      "branches": 2154,
+      "switches": 76,
+      "arithmetic": 36243
+    },
+    "optimized_counts": {
+      "bytes": 184298,
+      "blocks": 480,
+      "branches": 421,
+      "switches": 19,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 14083458,
+      "blocks": 2270,
+      "branches": 2135,
+      "switches": 76,
+      "arithmetic": 67009
+    },
+    "object_sha256": "9f065e7efdbc1713d983715af49237498d67e5b1cfed333340d7cd991d76290b",
+    "object_bytes": 376768,
+    "object_differs": true,
+    "machine_branches": 4972,
+    "executable_sha256": "762cb2e41b4cba39bf01d4800d1ea16bbc7eafa481d69da9b82809d10bcaa913",
+    "executable_bytes": 19416696,
+    "observable": [
+      0,
+      "3230300a320a636c6f7365640a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.005314583999961542,
+      0.005465203999960977,
+      0.005391365000036785,
+      0.005720252999935838,
+      0.005113301999926989
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "http-close",
+    "input_sha256": "e45542a08a8f4f39eba17e6302000da8538cee7d4c350eebed1e9af82cc71f60",
+    "level": 2,
+    "passes": [],
+    "seed": 1,
+    "optimized_counts": {
+      "bytes": 184298,
+      "blocks": 480,
+      "branches": 421,
+      "switches": 19,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 184298,
+      "blocks": 480,
+      "branches": 421,
+      "switches": 19,
+      "arithmetic": 0
+    },
+    "object_sha256": "7b58a23c4c4aca396243c42d229f5069ddaf544bccd1e62e3bbe7e5c55a5438c",
+    "object_bytes": 41424,
+    "object_differs": false,
+    "machine_branches": 373,
+    "executable_sha256": "5a1637ab58f367b53fca7395703bfbf3b7c834eb2de8e2b2a500442251f34cea",
+    "executable_bytes": 19084920,
+    "observable": [
+      0,
+      "3230300a320a636c6f7365640a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.005567951999978504,
+      0.005032555000070715,
+      0.005224842000075114,
+      0.005160990999911519,
+      0.005137042999990626
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "http-close",
+    "input_sha256": "e45542a08a8f4f39eba17e6302000da8538cee7d4c350eebed1e9af82cc71f60",
+    "level": 2,
+    "passes": [
+      "fla"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 2345874,
+      "blocks": 715,
+      "branches": 555,
+      "switches": 80,
+      "arithmetic": 10101
+    },
+    "optimized_counts": {
+      "bytes": 184298,
+      "blocks": 480,
+      "branches": 421,
+      "switches": 19,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 2052204,
+      "blocks": 675,
+      "branches": 535,
+      "switches": 80,
+      "arithmetic": 11592
+    },
+    "object_sha256": "d9d0bbe2646b9a797b8a4bd74f5cffce4a4a15e7ef679e5cc744174f2974fa90",
+    "object_bytes": 129616,
+    "object_differs": true,
+    "machine_branches": 1315,
+    "executable_sha256": "8d58f230117d49ab6608b8e106d7d9c26282442c160095f3823feed806c6eda7",
+    "executable_bytes": 19170936,
+    "observable": [
+      0,
+      "3230300a320a636c6f7365640a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.0060131039999760105,
+      0.0052160760000106166,
+      0.005163946999914515,
+      0.006080999000005249,
+      0.006979699999988043
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "http-close",
+    "input_sha256": "e45542a08a8f4f39eba17e6302000da8538cee7d4c350eebed1e9af82cc71f60",
+    "level": 2,
+    "passes": [
+      "bcf"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 1409691,
+      "blocks": 2080,
+      "branches": 2021,
+      "switches": 19,
+      "arithmetic": 3127
+    },
+    "optimized_counts": {
+      "bytes": 184298,
+      "blocks": 480,
+      "branches": 421,
+      "switches": 19,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 4195376,
+      "blocks": 2080,
+      "branches": 2021,
+      "switches": 19,
+      "arithmetic": 29206
+    },
+    "object_sha256": "21fc289cd1a288391aef7693abc73386b3747be3757cf74781de784c6294512c",
+    "object_bytes": 81160,
+    "object_differs": true,
+    "machine_branches": 1210,
+    "executable_sha256": "354b158185a5de688687ba80e29c78a92b019931808ff39b1d9fc933ffffce6b",
+    "executable_bytes": 19125880,
+    "observable": [
+      0,
+      "3230300a320a636c6f7365640a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.005282934999968347,
+      0.0052580640000314816,
+      0.005085324999981822,
+      0.0050962959999196755,
+      0.005105648000039764
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "http-close",
+    "input_sha256": "e45542a08a8f4f39eba17e6302000da8538cee7d4c350eebed1e9af82cc71f60",
+    "level": 2,
+    "passes": [
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 186721,
+      "blocks": 480,
+      "branches": 421,
+      "switches": 19,
+      "arithmetic": 0
+    },
+    "optimized_counts": {
+      "bytes": 184298,
+      "blocks": 480,
+      "branches": 421,
+      "switches": 19,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 187513,
+      "blocks": 480,
+      "branches": 421,
+      "switches": 19,
+      "arithmetic": 0
+    },
+    "object_sha256": "bc4070a2e512da477836751a31b2fce25bb23f1e5aa0cb80e28366333c16f641",
+    "object_bytes": 41712,
+    "object_differs": true,
+    "machine_branches": 373,
+    "executable_sha256": "fc5e0edbb1fa99d6ce4932f3ed7f32cedb7dcb97d0faab4dfde5bd8773181141",
+    "executable_bytes": 19084920,
+    "observable": [
+      0,
+      "3230300a320a636c6f7365640a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.005075537000038821,
+      0.005087833999937175,
+      0.005314751000014439,
+      0.0051475369999707254,
+      0.005150121999918156
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "http-close",
+    "input_sha256": "e45542a08a8f4f39eba17e6302000da8538cee7d4c350eebed1e9af82cc71f60",
+    "level": 2,
+    "passes": [
+      "fla",
+      "bcf"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 12367436,
+      "blocks": 2308,
+      "branches": 2154,
+      "switches": 76,
+      "arithmetic": 35545
+    },
+    "optimized_counts": {
+      "bytes": 184298,
+      "blocks": 480,
+      "branches": 421,
+      "switches": 19,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 14080999,
+      "blocks": 2270,
+      "branches": 2135,
+      "switches": 76,
+      "arithmetic": 67009
+    },
+    "object_sha256": "aa3d6103f42b4d339a13b5024ffa5cea3333db5eb81c615a78f31a4a2847d33a",
+    "object_bytes": 376528,
+    "object_differs": true,
+    "machine_branches": 4972,
+    "executable_sha256": "ba77cf3e840a89d63cb693acffcfe8ed3cd1b69d66a4dbe5c22e2a5dd9a54dc5",
+    "executable_bytes": 19416696,
+    "observable": [
+      0,
+      "3230300a320a636c6f7365640a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.006267201000014211,
+      0.005668324999987817,
+      0.005628900999909092,
+      0.005003410999961488,
+      0.005155922000085411
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "http-close",
+    "input_sha256": "e45542a08a8f4f39eba17e6302000da8538cee7d4c350eebed1e9af82cc71f60",
+    "level": 2,
+    "passes": [
+      "fla",
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 2348255,
+      "blocks": 715,
+      "branches": 555,
+      "switches": 80,
+      "arithmetic": 10101
+    },
+    "optimized_counts": {
+      "bytes": 184298,
+      "blocks": 480,
+      "branches": 421,
+      "switches": 19,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 2054663,
+      "blocks": 675,
+      "branches": 535,
+      "switches": 80,
+      "arithmetic": 11592
+    },
+    "object_sha256": "b013748378da58c23f8e4dd08882953ec8a1996017344fda9e3817202d7644e7",
+    "object_bytes": 129760,
+    "object_differs": true,
+    "machine_branches": 1315,
+    "executable_sha256": "ea767160d87ef6d5ce8b4cbe94dce19c7dbea6ce6621a6250182754235931651",
+    "executable_bytes": 19170936,
+    "observable": [
+      0,
+      "3230300a320a636c6f7365640a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.005943000999991455,
+      0.005575796000016453,
+      0.005631697000012537,
+      0.005398268000021744,
+      0.005657523999843761
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "http-close",
+    "input_sha256": "e45542a08a8f4f39eba17e6302000da8538cee7d4c350eebed1e9af82cc71f60",
+    "level": 2,
+    "passes": [
+      "bcf",
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 1412072,
+      "blocks": 2080,
+      "branches": 2021,
+      "switches": 19,
+      "arithmetic": 3127
+    },
+    "optimized_counts": {
+      "bytes": 184298,
+      "blocks": 480,
+      "branches": 421,
+      "switches": 19,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 4197835,
+      "blocks": 2080,
+      "branches": 2021,
+      "switches": 19,
+      "arithmetic": 29206
+    },
+    "object_sha256": "d2ae455cd876d9ec5338d4946becb15daef6d06fc6561e29cbd4bd06ad612734",
+    "object_bytes": 80072,
+    "object_differs": true,
+    "machine_branches": 1210,
+    "executable_sha256": "09789efe9316af6d16acda7043c9526f4f0ac724adbc3bac70789b783cb12aa8",
+    "executable_bytes": 19121784,
+    "observable": [
+      0,
+      "3230300a320a636c6f7365640a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.006822564999993119,
+      0.005299115999832793,
+      0.005383694000101968,
+      0.005523903000039354,
+      0.005168776000118669
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "http-close",
+    "input_sha256": "e45542a08a8f4f39eba17e6302000da8538cee7d4c350eebed1e9af82cc71f60",
+    "level": 2,
+    "passes": [
+      "fla",
+      "bcf",
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 12369817,
+      "blocks": 2308,
+      "branches": 2154,
+      "switches": 76,
+      "arithmetic": 35545
+    },
+    "optimized_counts": {
+      "bytes": 184298,
+      "blocks": 480,
+      "branches": 421,
+      "switches": 19,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 14083458,
+      "blocks": 2270,
+      "branches": 2135,
+      "switches": 76,
+      "arithmetic": 67009
+    },
+    "object_sha256": "9f065e7efdbc1713d983715af49237498d67e5b1cfed333340d7cd991d76290b",
+    "object_bytes": 376768,
+    "object_differs": true,
+    "machine_branches": 4972,
+    "executable_sha256": "762cb2e41b4cba39bf01d4800d1ea16bbc7eafa481d69da9b82809d10bcaa913",
+    "executable_bytes": 19416696,
+    "observable": [
+      0,
+      "3230300a320a636c6f7365640a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.0075981300001330965,
+      0.005188703999920108,
+      0.005353062999802205,
+      0.0051644479999595205,
+      0.005595898999899873
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "http-close",
+    "input_sha256": "e45542a08a8f4f39eba17e6302000da8538cee7d4c350eebed1e9af82cc71f60",
+    "level": 3,
+    "passes": [],
+    "seed": 1,
+    "optimized_counts": {
+      "bytes": 184298,
+      "blocks": 480,
+      "branches": 421,
+      "switches": 19,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 184298,
+      "blocks": 480,
+      "branches": 421,
+      "switches": 19,
+      "arithmetic": 0
+    },
+    "object_sha256": "620efd55f0fa078682e6238b1e82a7ef3578bbc2fdbbd7a193f8396552452ef8",
+    "object_bytes": 43312,
+    "object_differs": false,
+    "machine_branches": 410,
+    "executable_sha256": "f68e4913a0f1370463d4ed0a716aeb812f8c352ee8022d5838b297d76e0b098b",
+    "executable_bytes": 19084920,
+    "observable": [
+      0,
+      "3230300a320a636c6f7365640a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.005984709000131261,
+      0.005245203999947989,
+      0.005229391000057149,
+      0.005160862000138877,
+      0.005168515999912415
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "http-close",
+    "input_sha256": "e45542a08a8f4f39eba17e6302000da8538cee7d4c350eebed1e9af82cc71f60",
+    "level": 3,
+    "passes": [
+      "fla"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 2345874,
+      "blocks": 715,
+      "branches": 555,
+      "switches": 80,
+      "arithmetic": 10101
+    },
+    "optimized_counts": {
+      "bytes": 184298,
+      "blocks": 480,
+      "branches": 421,
+      "switches": 19,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 2052204,
+      "blocks": 675,
+      "branches": 535,
+      "switches": 80,
+      "arithmetic": 11592
+    },
+    "object_sha256": "2f5a488764a19fb858390009a38e266fc33a062c50b2522965bff61fa6efcba6",
+    "object_bytes": 129920,
+    "object_differs": true,
+    "machine_branches": 1340,
+    "executable_sha256": "268234ecd47ee63d1ea9091b65a783180729b4f30f4f39140129ea06a84d5c5d",
+    "executable_bytes": 19170936,
+    "observable": [
+      0,
+      "3230300a320a636c6f7365640a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.005623617000082959,
+      0.008711816999948496,
+      0.008086326000011468,
+      0.005142012000078466,
+      0.007350496999833922
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "http-close",
+    "input_sha256": "e45542a08a8f4f39eba17e6302000da8538cee7d4c350eebed1e9af82cc71f60",
+    "level": 3,
+    "passes": [
+      "bcf"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 1409691,
+      "blocks": 2080,
+      "branches": 2021,
+      "switches": 19,
+      "arithmetic": 3127
+    },
+    "optimized_counts": {
+      "bytes": 184298,
+      "blocks": 480,
+      "branches": 421,
+      "switches": 19,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 4195376,
+      "blocks": 2080,
+      "branches": 2021,
+      "switches": 19,
+      "arithmetic": 29206
+    },
+    "object_sha256": "21fc289cd1a288391aef7693abc73386b3747be3757cf74781de784c6294512c",
+    "object_bytes": 81160,
+    "object_differs": true,
+    "machine_branches": 1210,
+    "executable_sha256": "354b158185a5de688687ba80e29c78a92b019931808ff39b1d9fc933ffffce6b",
+    "executable_bytes": 19125880,
+    "observable": [
+      0,
+      "3230300a320a636c6f7365640a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.0063879780000206665,
+      0.007243456999958653,
+      0.006348522999815032,
+      0.005433323000033852,
+      0.005039392999833581
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "http-close",
+    "input_sha256": "e45542a08a8f4f39eba17e6302000da8538cee7d4c350eebed1e9af82cc71f60",
+    "level": 3,
+    "passes": [
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 186721,
+      "blocks": 480,
+      "branches": 421,
+      "switches": 19,
+      "arithmetic": 0
+    },
+    "optimized_counts": {
+      "bytes": 184298,
+      "blocks": 480,
+      "branches": 421,
+      "switches": 19,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 187513,
+      "blocks": 480,
+      "branches": 421,
+      "switches": 19,
+      "arithmetic": 0
+    },
+    "object_sha256": "1f147eb4878698e8f574ac3cd492c289f11474a1a7dcdbff8c5c690029e3236a",
+    "object_bytes": 43648,
+    "object_differs": true,
+    "machine_branches": 410,
+    "executable_sha256": "67735a8c89dc172b48fc5a1cc2d388212641c644d762fab0a22be703d9b2475d",
+    "executable_bytes": 19084920,
+    "observable": [
+      0,
+      "3230300a320a636c6f7365640a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.005803979999882358,
+      0.005646384999863585,
+      0.005042008999907921,
+      0.005008073999988483,
+      0.01110590799999045
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "http-close",
+    "input_sha256": "e45542a08a8f4f39eba17e6302000da8538cee7d4c350eebed1e9af82cc71f60",
+    "level": 3,
+    "passes": [
+      "fla",
+      "bcf"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 12367436,
+      "blocks": 2308,
+      "branches": 2154,
+      "switches": 76,
+      "arithmetic": 35545
+    },
+    "optimized_counts": {
+      "bytes": 184298,
+      "blocks": 480,
+      "branches": 421,
+      "switches": 19,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 14080999,
+      "blocks": 2270,
+      "branches": 2135,
+      "switches": 76,
+      "arithmetic": 67009
+    },
+    "object_sha256": "476b191359ba3759cefcce2afedef692e0e2801f3c992cae4291fa2b2de1b533",
+    "object_bytes": 377328,
+    "object_differs": true,
+    "machine_branches": 5041,
+    "executable_sha256": "c1134f1675297b0907f48a351a335c2d71a2f3c3e0c62dc565c4daa35f51df83",
+    "executable_bytes": 19416696,
+    "observable": [
+      0,
+      "3230300a320a636c6f7365640a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.006707758999937141,
+      0.006240932000082466,
+      0.005580916999861074,
+      0.005199023000159286,
+      0.00515732000008029
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "http-close",
+    "input_sha256": "e45542a08a8f4f39eba17e6302000da8538cee7d4c350eebed1e9af82cc71f60",
+    "level": 3,
+    "passes": [
+      "fla",
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 2348255,
+      "blocks": 715,
+      "branches": 555,
+      "switches": 80,
+      "arithmetic": 10101
+    },
+    "optimized_counts": {
+      "bytes": 184298,
+      "blocks": 480,
+      "branches": 421,
+      "switches": 19,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 2054663,
+      "blocks": 675,
+      "branches": 535,
+      "switches": 80,
+      "arithmetic": 11592
+    },
+    "object_sha256": "21ec32d8303f6427fac94eba030f65660a8e6d78dcc2f2ccd2fc85ef5624d65b",
+    "object_bytes": 130080,
+    "object_differs": true,
+    "machine_branches": 1340,
+    "executable_sha256": "2dbfb55cb85dae11debb956d6c32953237351b8700b34ce03e5df11881da90f6",
+    "executable_bytes": 19170936,
+    "observable": [
+      0,
+      "3230300a320a636c6f7365640a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.005832974999975704,
+      0.008015496999860261,
+      0.006584882999959518,
+      0.0051863139999568375,
+      0.0059245170000394864
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "http-close",
+    "input_sha256": "e45542a08a8f4f39eba17e6302000da8538cee7d4c350eebed1e9af82cc71f60",
+    "level": 3,
+    "passes": [
+      "bcf",
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 1412072,
+      "blocks": 2080,
+      "branches": 2021,
+      "switches": 19,
+      "arithmetic": 3127
+    },
+    "optimized_counts": {
+      "bytes": 184298,
+      "blocks": 480,
+      "branches": 421,
+      "switches": 19,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 4197835,
+      "blocks": 2080,
+      "branches": 2021,
+      "switches": 19,
+      "arithmetic": 29206
+    },
+    "object_sha256": "d2ae455cd876d9ec5338d4946becb15daef6d06fc6561e29cbd4bd06ad612734",
+    "object_bytes": 80072,
+    "object_differs": true,
+    "machine_branches": 1210,
+    "executable_sha256": "09789efe9316af6d16acda7043c9526f4f0ac724adbc3bac70789b783cb12aa8",
+    "executable_bytes": 19121784,
+    "observable": [
+      0,
+      "3230300a320a636c6f7365640a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.010180999000112934,
+      0.00533763400017051,
+      0.006463109999913286,
+      0.006212839999989228,
+      0.004934976999948049
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "http-close",
+    "input_sha256": "e45542a08a8f4f39eba17e6302000da8538cee7d4c350eebed1e9af82cc71f60",
+    "level": 3,
+    "passes": [
+      "fla",
+      "bcf",
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 12369817,
+      "blocks": 2308,
+      "branches": 2154,
+      "switches": 76,
+      "arithmetic": 35545
+    },
+    "optimized_counts": {
+      "bytes": 184298,
+      "blocks": 480,
+      "branches": 421,
+      "switches": 19,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 14083458,
+      "blocks": 2270,
+      "branches": 2135,
+      "switches": 76,
+      "arithmetic": 67009
+    },
+    "object_sha256": "951f8ac3316fd4d197e3c3527caa1a12ed3c042a6af141ead4776f3ee40824fc",
+    "object_bytes": 377568,
+    "object_differs": true,
+    "machine_branches": 5041,
+    "executable_sha256": "1d55c116d7fcecbfd2a0603341ab4366beb452f77932103c34245783998b78f5",
+    "executable_bytes": 19416696,
+    "observable": [
+      0,
+      "3230300a320a636c6f7365640a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.00634158100001514,
+      0.005266741000014008,
+      0.005199533999984851,
+      0.005180152999855636,
+      0.005403326000077868
+    ],
+    "status": "executed"
+  }
+]

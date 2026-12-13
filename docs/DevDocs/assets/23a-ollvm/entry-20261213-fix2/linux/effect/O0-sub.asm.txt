@@ -1,0 +1,214 @@
+0:      	movl	%esi, -0x14(%rsp)
+4:      	movl	$0x5e5f03cf, -0x8(%rsp) # imm = 0x5E5F03CF
+c:      	xorl	%eax, %eax
+e:      	movl	%eax, -0x10(%rsp)
+12:      	movl	%edi, -0xc(%rsp)
+16:      	movl	-0x10(%rsp), %edx
+1a:      	movl	-0xc(%rsp), %r8d
+1f:      	movl	%edx, -0x1c(%rsp)
+23:      	subl	$0xffffcfc7, %r8d       # imm = 0xFFFFCFC7
+2a:      	movl	-0x8(%rsp), %eax
+2e:      	movl	-0x8(%rsp), %ecx
+32:      	addl	$0xe02db985, %eax       # imm = 0xE02DB985
+37:      	addl	$0xe02db985, %ecx       # imm = 0xE02DB985
+3d:      	xorl	%ecx, %eax
+3f:      	xorl	%eax, %r8d
+42:      	leaq	-0x1(%rsp), %rax
+47:      	movl	%eax, %edi
+49:      	xorl	$0x6f138ad1, %edi       # imm = 0x6F138AD1
+4f:      	movl	%r8d, %ecx
+52:      	xorl	$-0x1, %ecx
+55:      	movl	%edx, %eax
+57:      	xorl	$-0x1, %eax
+5a:      	movl	%edi, %esi
+5c:      	xorl	$-0x1, %esi
+5f:      	andl	%edi, %ecx
+61:      	andl	%esi, %r8d
+64:      	orl	%r8d, %ecx
+67:      	andl	%edi, %eax
+69:      	andl	%esi, %edx
+6b:      	orl	%edx, %eax
+6d:      	xorl	%eax, %ecx
+6f:      	movl	-0x8(%rsp), %eax
+73:      	movl	-0x8(%rsp), %edx
+77:      	addl	$0x5f0d791f, %eax       # imm = 0x5F0D791F
+7c:      	addl	$0x5f0d791f, %edx       # imm = 0x5F0D791F
+82:      	xorl	%edx, %eax
+84:      	xorl	%eax, %ecx
+86:      	movl	%ecx, -0x18(%rsp)
+8a:      	movl	%ecx, %eax
+8c:      	xorl	$-0x8, %eax
+8f:      	andl	%ecx, %eax
+91:      	cmpl	$0x3, %eax
+94:      	jae	0xb4 <mix+0xb4>
+96:      	movl	-0x18(%rsp), %eax
+9a:      	leaq	-0x1(%rsp), %rcx
+9f:      	xorl	$0x7746653b, %ecx       # imm = 0x7746653B
+a5:      	addl	%ecx, %eax
+a7:      	subl	$0x319, %eax            # imm = 0x319
+ac:      	subl	%ecx, %eax
+ae:      	movl	%eax, -0x20(%rsp)
+b2:      	jmp	0xe6 <mix+0xe6>
+b4:      	movl	-0x18(%rsp), %ecx
+b8:      	movl	%ecx, %eax
+ba:      	xorl	$-0x1, %eax
+bd:      	andl	$0xfff1, %eax           # imm = 0xFFF1
+c2:      	andl	$0xffff000e, %ecx       # imm = 0xFFFF000E
+c8:      	orl	%ecx, %eax
+ca:      	movl	-0x8(%rsp), %ecx
+ce:      	movl	-0x8(%rsp), %edx
+d2:      	addl	$0x4fa5d157, %ecx       # imm = 0x4FA5D157
+d8:      	addl	$0x4fa5d157, %edx       # imm = 0x4FA5D157
+de:      	subl	%edx, %ecx
+e0:      	xorl	%ecx, %eax
+e2:      	movl	%eax, -0x20(%rsp)
+e6:      	movl	-0x14(%rsp), %edx
+ea:      	movl	-0x1c(%rsp), %ecx
+ee:      	movl	-0x20(%rsp), %eax
+f2:      	movl	%eax, -0x24(%rsp)
+f6:      	xorl	%esi, %esi
+f8:      	subl	%ecx, %esi
+fa:      	addl	$-0x1, %esi
+fd:      	xorl	%ecx, %ecx
+ff:      	subl	%esi, %ecx
+101:      	movl	-0x8(%rsp), %esi
+105:      	movl	-0x8(%rsp), %edi
+109:      	addl	$0x9442bed7, %esi       # imm = 0x9442BED7
+10f:      	addl	$0x9442bed7, %edi       # imm = 0x9442BED7
+115:      	subl	%edi, %esi
+117:      	xorl	%esi, %ecx
+119:      	cmpl	%edx, %ecx
+11b:      	movl	%ecx, -0x10(%rsp)
+11f:      	movl	%eax, -0xc(%rsp)
+123:      	jne	0x16 <mix+0x16>
+129:      	movl	-0x24(%rsp), %eax
+12d:      	retq
+12e:      	nop
+130:      	subq	$0x18, %rsp
+134:      	movl	$0xc7b6bcf, 0x10(%rsp)  # imm = 0xC7B6BCF
+13c:      	movq	(%rip), %rax            # 0x143 <main+0x13>
+143:      	movl	(%rax), %edi
+145:      	movl	$0x13, %esi
+14a:      	callq	0x14f <main+0x1f>
+14f:      	movl	%eax, %esi
+151:      	movl	%esi, 0xc(%rsp)
+155:      	movq	(%rip), %rax            # 0x15c <main+0x2c>
+15c:      	movl	%esi, (%rax)
+15e:      	leaq	(%rip), %rdi            # 0x165 <main+0x35>
+165:      	movb	$0x0, %al
+167:      	callq	0x16c <main+0x3c>
+16c:      	movl	0xc(%rsp), %eax
+170:      	cmpl	$0xad, %eax
+175:      	sete	%al
+178:      	andb	$0x1, %al
+17a:      	movzbl	%al, %eax
+17d:      	addq	$0x18, %rsp
+181:      	retq
+
+; diagnostic postopt
+0:      	movl	%esi, -0x14(%rsp)
+4:      	movl	$0x5e5f03cf, -0x8(%rsp) # imm = 0x5E5F03CF
+c:      	xorl	%eax, %eax
+e:      	movl	%eax, -0x10(%rsp)
+12:      	movl	%edi, -0xc(%rsp)
+16:      	movl	-0x10(%rsp), %edx
+1a:      	movl	-0xc(%rsp), %r8d
+1f:      	movl	%edx, -0x1c(%rsp)
+23:      	subl	$0xffffcfc7, %r8d       # imm = 0xFFFFCFC7
+2a:      	movl	-0x8(%rsp), %eax
+2e:      	movl	-0x8(%rsp), %ecx
+32:      	addl	$0xe02db985, %eax       # imm = 0xE02DB985
+37:      	addl	$0xe02db985, %ecx       # imm = 0xE02DB985
+3d:      	xorl	%ecx, %eax
+3f:      	xorl	%eax, %r8d
+42:      	leaq	-0x1(%rsp), %rax
+47:      	movl	%eax, %edi
+49:      	xorl	$0x6f138ad1, %edi       # imm = 0x6F138AD1
+4f:      	movl	%r8d, %ecx
+52:      	xorl	$-0x1, %ecx
+55:      	movl	%edx, %eax
+57:      	xorl	$-0x1, %eax
+5a:      	movl	%edi, %esi
+5c:      	xorl	$-0x1, %esi
+5f:      	andl	%edi, %ecx
+61:      	andl	%esi, %r8d
+64:      	orl	%r8d, %ecx
+67:      	andl	%edi, %eax
+69:      	andl	%esi, %edx
+6b:      	orl	%edx, %eax
+6d:      	xorl	%eax, %ecx
+6f:      	movl	-0x8(%rsp), %eax
+73:      	movl	-0x8(%rsp), %edx
+77:      	addl	$0x5f0d791f, %eax       # imm = 0x5F0D791F
+7c:      	addl	$0x5f0d791f, %edx       # imm = 0x5F0D791F
+82:      	xorl	%edx, %eax
+84:      	xorl	%eax, %ecx
+86:      	movl	%ecx, -0x18(%rsp)
+8a:      	movl	%ecx, %eax
+8c:      	xorl	$-0x8, %eax
+8f:      	andl	%ecx, %eax
+91:      	cmpl	$0x3, %eax
+94:      	jae	0xb4 <mix+0xb4>
+96:      	movl	-0x18(%rsp), %eax
+9a:      	leaq	-0x1(%rsp), %rcx
+9f:      	xorl	$0x7746653b, %ecx       # imm = 0x7746653B
+a5:      	addl	%ecx, %eax
+a7:      	subl	$0x319, %eax            # imm = 0x319
+ac:      	subl	%ecx, %eax
+ae:      	movl	%eax, -0x20(%rsp)
+b2:      	jmp	0xe6 <mix+0xe6>
+b4:      	movl	-0x18(%rsp), %ecx
+b8:      	movl	%ecx, %eax
+ba:      	xorl	$-0x1, %eax
+bd:      	andl	$0xfff1, %eax           # imm = 0xFFF1
+c2:      	andl	$0xffff000e, %ecx       # imm = 0xFFFF000E
+c8:      	orl	%ecx, %eax
+ca:      	movl	-0x8(%rsp), %ecx
+ce:      	movl	-0x8(%rsp), %edx
+d2:      	addl	$0x4fa5d157, %ecx       # imm = 0x4FA5D157
+d8:      	addl	$0x4fa5d157, %edx       # imm = 0x4FA5D157
+de:      	subl	%edx, %ecx
+e0:      	xorl	%ecx, %eax
+e2:      	movl	%eax, -0x20(%rsp)
+e6:      	movl	-0x14(%rsp), %edx
+ea:      	movl	-0x1c(%rsp), %ecx
+ee:      	movl	-0x20(%rsp), %eax
+f2:      	movl	%eax, -0x24(%rsp)
+f6:      	xorl	%esi, %esi
+f8:      	subl	%ecx, %esi
+fa:      	addl	$-0x1, %esi
+fd:      	xorl	%ecx, %ecx
+ff:      	subl	%esi, %ecx
+101:      	movl	-0x8(%rsp), %esi
+105:      	movl	-0x8(%rsp), %edi
+109:      	addl	$0x9442bed7, %esi       # imm = 0x9442BED7
+10f:      	addl	$0x9442bed7, %edi       # imm = 0x9442BED7
+115:      	subl	%edi, %esi
+117:      	xorl	%esi, %ecx
+119:      	cmpl	%edx, %ecx
+11b:      	movl	%ecx, -0x10(%rsp)
+11f:      	movl	%eax, -0xc(%rsp)
+123:      	jne	0x16 <mix+0x16>
+129:      	movl	-0x24(%rsp), %eax
+12d:      	retq
+12e:      	nop
+130:      	subq	$0x18, %rsp
+134:      	movl	$0xc7b6bcf, 0x10(%rsp)  # imm = 0xC7B6BCF
+13c:      	movq	(%rip), %rax            # 0x143 <main+0x13>
+143:      	movl	(%rax), %edi
+145:      	movl	$0x13, %esi
+14a:      	callq	0x14f <main+0x1f>
+14f:      	movl	%eax, %esi
+151:      	movl	%esi, 0xc(%rsp)
+155:      	movq	(%rip), %rax            # 0x15c <main+0x2c>
+15c:      	movl	%esi, (%rax)
+15e:      	leaq	(%rip), %rdi            # 0x165 <main+0x35>
+165:      	movb	$0x0, %al
+167:      	callq	0x16c <main+0x3c>
+16c:      	movl	0xc(%rsp), %eax
+170:      	cmpl	$0xad, %eax
+175:      	sete	%al
+178:      	andb	$0x1, %al
+17a:      	movzbl	%al, %eax
+17d:      	addq	$0x18, %rsp
+181:      	retq

@@ -1,0 +1,458 @@
+0:      	movl	%esi, -0x14(%rsp)
+4:      	leaq	-0x1(%rsp), %rax
+9:      	xorl	$0xd87ccea1, %eax       # imm = 0xD87CCEA1
+e:      	movl	%eax, -0x8(%rsp)
+12:      	xorl	%eax, %eax
+14:      	movl	%eax, -0x10(%rsp)
+18:      	movl	%edi, -0xc(%rsp)
+1c:      	movl	-0x10(%rsp), %eax
+20:      	movl	-0xc(%rsp), %ecx
+24:      	movl	%ecx, -0x1c(%rsp)
+28:      	movl	%eax, -0x18(%rsp)
+2c:      	movl	-0x8(%rsp), %eax
+30:      	leaq	-0x1(%rsp), %rcx
+35:      	xorl	%ecx, %eax
+37:      	addl	$0xc256e1d, %eax        # imm = 0xC256E1D
+3c:      	xorl	$0xd4dc15d6, %eax       # imm = 0xD4DC15D6
+41:      	imull	$0xd8f97bcb, %eax, %ecx # imm = 0xD8F97BCB
+47:      	movl	%ecx, %eax
+49:      	shll	$0xb, %eax
+4c:      	shrl	$0x15, %ecx
+4f:      	orl	%ecx, %eax
+51:      	shrl	$0xd, %eax
+54:      	andl	$0x1, %eax
+57:      	cmpl	$0x0, %eax
+5a:      	je	0xac <mix+0xac>
+5c:      	leaq	-0x1(%rsp), %rax
+61:      	andl	$0x3, %eax
+64:      	addl	$0x1, %eax
+67:      	xorl	%ecx, %ecx
+69:      	movl	%ecx, -0x24(%rsp)
+6d:      	movl	%eax, -0x20(%rsp)
+71:      	movl	-0x20(%rsp), %eax
+75:      	movl	-0x24(%rsp), %ecx
+79:      	movl	-0x8(%rsp), %edx
+7d:      	movl	-0x8(%rsp), %edx
+81:      	movl	-0x8(%rsp), %edx
+85:      	addl	$0x1, %ecx
+88:      	cmpl	%eax, %ecx
+8a:      	movl	%ecx, -0x24(%rsp)
+8e:      	movl	%eax, -0x20(%rsp)
+92:      	jb	0x71 <mix+0x71>
+94:      	movl	-0x8(%rsp), %eax
+98:      	movl	-0x8(%rsp), %eax
+9c:      	movl	-0x8(%rsp), %eax
+a0:      	movl	-0x8(%rsp), %eax
+a4:      	movl	-0x8(%rsp), %eax
+a8:      	movl	-0x8(%rsp), %eax
+ac:      	movl	-0x18(%rsp), %ecx
+b0:      	movl	-0x1c(%rsp), %eax
+b4:      	addl	$0x3039, %eax           # imm = 0x3039
+b9:      	xorl	%ecx, %eax
+bb:      	movl	%eax, -0x28(%rsp)
+bf:      	andl	$0x7, %eax
+c2:      	cmpl	$0x3, %eax
+c5:      	jae	0x157 <mix+0x157>
+cb:      	movl	-0x8(%rsp), %ecx
+cf:      	leaq	-0x1(%rsp), %rax
+d4:      	xorl	%eax, %ecx
+d6:      	xorl	$0x2598c403, %ecx       # imm = 0x2598C403
+dc:      	movl	%ecx, %eax
+de:      	addl	$0x7ca3446b, %eax       # imm = 0x7CA3446B
+e3:      	xorl	%eax, %ecx
+e5:      	imull	$0x7ca3446b, %ecx, %ecx # imm = 0x7CA3446B
+eb:      	addl	%ecx, %eax
+ed:      	shrl	$0x16, %eax
+f0:      	andl	$0x1, %eax
+f3:      	cmpl	$0x0, %eax
+f6:      	je	0x148 <mix+0x148>
+f8:      	leaq	-0x1(%rsp), %rax
+fd:      	andl	$0x3, %eax
+100:      	addl	$0x1, %eax
+103:      	xorl	%ecx, %ecx
+105:      	movl	%ecx, -0x30(%rsp)
+109:      	movl	%eax, -0x2c(%rsp)
+10d:      	movl	-0x2c(%rsp), %eax
+111:      	movl	-0x30(%rsp), %ecx
+115:      	movl	-0x8(%rsp), %edx
+119:      	movl	-0x8(%rsp), %edx
+11d:      	movl	-0x8(%rsp), %edx
+121:      	addl	$0x1, %ecx
+124:      	cmpl	%eax, %ecx
+126:      	movl	%ecx, -0x30(%rsp)
+12a:      	movl	%eax, -0x2c(%rsp)
+12e:      	jb	0x10d <mix+0x10d>
+130:      	movl	-0x8(%rsp), %eax
+134:      	movl	-0x8(%rsp), %eax
+138:      	movl	-0x8(%rsp), %eax
+13c:      	movl	-0x8(%rsp), %eax
+140:      	movl	-0x8(%rsp), %eax
+144:      	movl	-0x8(%rsp), %eax
+148:      	movl	-0x28(%rsp), %eax
+14c:      	subl	$0x319, %eax            # imm = 0x319
+151:      	movl	%eax, -0x34(%rsp)
+155:      	jmp	0x1d5 <mix+0x1d5>
+157:      	movl	-0x8(%rsp), %ecx
+15b:      	leaq	-0x1(%rsp), %rax
+160:      	xorl	%eax, %ecx
+162:      	xorl	$0xae0079d2, %ecx       # imm = 0xAE0079D2
+168:      	movl	%ecx, %eax
+16a:      	addl	$0x86e63921, %eax       # imm = 0x86E63921
+16f:      	xorl	%eax, %ecx
+171:      	imull	$0x86e63921, %ecx, %ecx # imm = 0x86E63921
+177:      	addl	%ecx, %eax
+179:      	shrl	$0xe, %eax
+17c:      	andl	$0x1, %eax
+17f:      	cmpl	$0x0, %eax
+182:      	je	0x1c8 <mix+0x1c8>
+184:      	leaq	-0x1(%rsp), %rax
+189:      	andl	$0x3, %eax
+18c:      	addl	$0x1, %eax
+18f:      	xorl	%ecx, %ecx
+191:      	movl	%ecx, -0x3c(%rsp)
+195:      	movl	%eax, -0x38(%rsp)
+199:      	movl	-0x38(%rsp), %eax
+19d:      	movl	-0x3c(%rsp), %ecx
+1a1:      	movl	-0x8(%rsp), %edx
+1a5:      	movl	-0x8(%rsp), %edx
+1a9:      	movl	-0x8(%rsp), %edx
+1ad:      	addl	$0x1, %ecx
+1b0:      	cmpl	%eax, %ecx
+1b2:      	movl	%ecx, -0x3c(%rsp)
+1b6:      	movl	%eax, -0x38(%rsp)
+1ba:      	jb	0x199 <mix+0x199>
+1bc:      	movl	-0x8(%rsp), %eax
+1c0:      	movl	-0x8(%rsp), %eax
+1c4:      	movl	-0x8(%rsp), %eax
+1c8:      	movl	-0x28(%rsp), %eax
+1cc:      	xorl	$0xfff1, %eax           # imm = 0xFFF1
+1d1:      	movl	%eax, -0x34(%rsp)
+1d5:      	movl	-0x34(%rsp), %eax
+1d9:      	movl	%eax, -0x40(%rsp)
+1dd:      	movl	-0x8(%rsp), %eax
+1e1:      	leaq	-0x1(%rsp), %rcx
+1e6:      	xorl	%ecx, %eax
+1e8:      	xorl	$0x9cd1d3ef, %eax       # imm = 0x9CD1D3EF
+1ed:      	imull	$0xd67923f7, %eax, %ecx # imm = 0xD67923F7
+1f3:      	movl	%ecx, %eax
+1f5:      	shll	$0x7, %eax
+1f8:      	shrl	$0xd, %ecx
+1fb:      	xorl	%ecx, %eax
+1fd:      	shrl	$0xe, %eax
+200:      	andl	$0x1, %eax
+203:      	cmpl	$0x0, %eax
+206:      	je	0x258 <mix+0x258>
+208:      	leaq	-0x1(%rsp), %rax
+20d:      	andl	$0x3, %eax
+210:      	addl	$0x1, %eax
+213:      	xorl	%ecx, %ecx
+215:      	movl	%ecx, -0x48(%rsp)
+219:      	movl	%eax, -0x44(%rsp)
+21d:      	movl	-0x44(%rsp), %eax
+221:      	movl	-0x48(%rsp), %ecx
+225:      	movl	-0x8(%rsp), %edx
+229:      	movl	-0x8(%rsp), %edx
+22d:      	movl	-0x8(%rsp), %edx
+231:      	movl	-0x8(%rsp), %edx
+235:      	movl	-0x8(%rsp), %edx
+239:      	movl	-0x8(%rsp), %edx
+23d:      	addl	$0x1, %ecx
+240:      	cmpl	%eax, %ecx
+242:      	movl	%ecx, -0x48(%rsp)
+246:      	movl	%eax, -0x44(%rsp)
+24a:      	jb	0x21d <mix+0x21d>
+24c:      	movl	-0x8(%rsp), %eax
+250:      	movl	-0x8(%rsp), %eax
+254:      	movl	-0x8(%rsp), %eax
+258:      	movl	-0x40(%rsp), %eax
+25c:      	movl	-0x14(%rsp), %edx
+260:      	movl	-0x18(%rsp), %ecx
+264:      	addl	$0x1, %ecx
+267:      	cmpl	%edx, %ecx
+269:      	movl	%ecx, -0x10(%rsp)
+26d:      	movl	%eax, -0xc(%rsp)
+271:      	jne	0x1c <mix+0x1c>
+277:      	movl	-0x8(%rsp), %eax
+27b:      	leaq	-0x1(%rsp), %rcx
+280:      	xorl	%ecx, %eax
+282:      	xorl	$0x9294ee96, %eax       # imm = 0x9294EE96
+287:      	imull	$0xb830db11, %eax, %ecx # imm = 0xB830DB11
+28d:      	movl	%ecx, %eax
+28f:      	shll	$0x7, %eax
+292:      	shrl	$0xd, %ecx
+295:      	xorl	%ecx, %eax
+297:      	shrl	$0x8, %eax
+29a:      	andl	$0x1, %eax
+29d:      	cmpl	$0x0, %eax
+2a0:      	je	0x2e6 <mix+0x2e6>
+2a2:      	leaq	-0x1(%rsp), %rax
+2a7:      	andl	$0x3, %eax
+2aa:      	addl	$0x1, %eax
+2ad:      	xorl	%ecx, %ecx
+2af:      	movl	%ecx, -0x50(%rsp)
+2b3:      	movl	%eax, -0x4c(%rsp)
+2b7:      	movl	-0x4c(%rsp), %eax
+2bb:      	movl	-0x50(%rsp), %ecx
+2bf:      	movl	-0x8(%rsp), %edx
+2c3:      	movl	-0x8(%rsp), %edx
+2c7:      	movl	-0x8(%rsp), %edx
+2cb:      	addl	$0x1, %ecx
+2ce:      	cmpl	%eax, %ecx
+2d0:      	movl	%ecx, -0x50(%rsp)
+2d4:      	movl	%eax, -0x4c(%rsp)
+2d8:      	jb	0x2b7 <mix+0x2b7>
+2da:      	movl	-0x8(%rsp), %eax
+2de:      	movl	-0x8(%rsp), %eax
+2e2:      	movl	-0x8(%rsp), %eax
+2e6:      	movl	-0x40(%rsp), %eax
+2ea:      	retq
+2eb:      	nopl	(%rax,%rax)
+2f0:      	pushq	%rax
+2f1:      	movq	(%rip), %rax            # 0x2f8 <main+0x8>
+2f8:      	movl	(%rax), %edi
+2fa:      	movl	$0x13, %esi
+2ff:      	callq	0x304 <main+0x14>
+304:      	movl	%eax, %esi
+306:      	movl	%esi, 0x4(%rsp)
+30a:      	movq	(%rip), %rax            # 0x311 <main+0x21>
+311:      	movl	%esi, (%rax)
+313:      	leaq	(%rip), %rdi            # 0x31a <main+0x2a>
+31a:      	movb	$0x0, %al
+31c:      	callq	0x321 <main+0x31>
+321:      	movl	0x4(%rsp), %eax
+325:      	cmpl	$0xad, %eax
+32a:      	sete	%al
+32d:      	andb	$0x1, %al
+32f:      	movzbl	%al, %eax
+332:      	popq	%rcx
+333:      	retq
+
+; diagnostic postopt
+0:      	movl	%esi, -0x14(%rsp)
+4:      	leaq	-0x1(%rsp), %rax
+9:      	xorl	$0xd87ccea1, %eax       # imm = 0xD87CCEA1
+e:      	movl	%eax, -0x8(%rsp)
+12:      	xorl	%eax, %eax
+14:      	movl	%eax, -0x10(%rsp)
+18:      	movl	%edi, -0xc(%rsp)
+1c:      	movl	-0x10(%rsp), %eax
+20:      	movl	-0xc(%rsp), %ecx
+24:      	movl	%ecx, -0x1c(%rsp)
+28:      	movl	%eax, -0x18(%rsp)
+2c:      	movl	-0x8(%rsp), %eax
+30:      	leaq	-0x1(%rsp), %rcx
+35:      	xorl	%ecx, %eax
+37:      	addl	$0xc256e1d, %eax        # imm = 0xC256E1D
+3c:      	xorl	$0xd4dc15d6, %eax       # imm = 0xD4DC15D6
+41:      	imull	$0xd8f97bcb, %eax, %ecx # imm = 0xD8F97BCB
+47:      	movl	%ecx, %eax
+49:      	shll	$0xb, %eax
+4c:      	shrl	$0x15, %ecx
+4f:      	orl	%ecx, %eax
+51:      	shrl	$0xd, %eax
+54:      	andl	$0x1, %eax
+57:      	cmpl	$0x0, %eax
+5a:      	je	0xac <mix+0xac>
+5c:      	leaq	-0x1(%rsp), %rax
+61:      	andl	$0x3, %eax
+64:      	addl	$0x1, %eax
+67:      	xorl	%ecx, %ecx
+69:      	movl	%ecx, -0x24(%rsp)
+6d:      	movl	%eax, -0x20(%rsp)
+71:      	movl	-0x20(%rsp), %eax
+75:      	movl	-0x24(%rsp), %ecx
+79:      	movl	-0x8(%rsp), %edx
+7d:      	movl	-0x8(%rsp), %edx
+81:      	movl	-0x8(%rsp), %edx
+85:      	addl	$0x1, %ecx
+88:      	cmpl	%eax, %ecx
+8a:      	movl	%ecx, -0x24(%rsp)
+8e:      	movl	%eax, -0x20(%rsp)
+92:      	jb	0x71 <mix+0x71>
+94:      	movl	-0x8(%rsp), %eax
+98:      	movl	-0x8(%rsp), %eax
+9c:      	movl	-0x8(%rsp), %eax
+a0:      	movl	-0x8(%rsp), %eax
+a4:      	movl	-0x8(%rsp), %eax
+a8:      	movl	-0x8(%rsp), %eax
+ac:      	movl	-0x18(%rsp), %ecx
+b0:      	movl	-0x1c(%rsp), %eax
+b4:      	addl	$0x3039, %eax           # imm = 0x3039
+b9:      	xorl	%ecx, %eax
+bb:      	movl	%eax, -0x28(%rsp)
+bf:      	andl	$0x7, %eax
+c2:      	cmpl	$0x3, %eax
+c5:      	jae	0x157 <mix+0x157>
+cb:      	movl	-0x8(%rsp), %ecx
+cf:      	leaq	-0x1(%rsp), %rax
+d4:      	xorl	%eax, %ecx
+d6:      	xorl	$0x2598c403, %ecx       # imm = 0x2598C403
+dc:      	movl	%ecx, %eax
+de:      	addl	$0x7ca3446b, %eax       # imm = 0x7CA3446B
+e3:      	xorl	%eax, %ecx
+e5:      	imull	$0x7ca3446b, %ecx, %ecx # imm = 0x7CA3446B
+eb:      	addl	%ecx, %eax
+ed:      	shrl	$0x16, %eax
+f0:      	andl	$0x1, %eax
+f3:      	cmpl	$0x0, %eax
+f6:      	je	0x148 <mix+0x148>
+f8:      	leaq	-0x1(%rsp), %rax
+fd:      	andl	$0x3, %eax
+100:      	addl	$0x1, %eax
+103:      	xorl	%ecx, %ecx
+105:      	movl	%ecx, -0x30(%rsp)
+109:      	movl	%eax, -0x2c(%rsp)
+10d:      	movl	-0x2c(%rsp), %eax
+111:      	movl	-0x30(%rsp), %ecx
+115:      	movl	-0x8(%rsp), %edx
+119:      	movl	-0x8(%rsp), %edx
+11d:      	movl	-0x8(%rsp), %edx
+121:      	addl	$0x1, %ecx
+124:      	cmpl	%eax, %ecx
+126:      	movl	%ecx, -0x30(%rsp)
+12a:      	movl	%eax, -0x2c(%rsp)
+12e:      	jb	0x10d <mix+0x10d>
+130:      	movl	-0x8(%rsp), %eax
+134:      	movl	-0x8(%rsp), %eax
+138:      	movl	-0x8(%rsp), %eax
+13c:      	movl	-0x8(%rsp), %eax
+140:      	movl	-0x8(%rsp), %eax
+144:      	movl	-0x8(%rsp), %eax
+148:      	movl	-0x28(%rsp), %eax
+14c:      	subl	$0x319, %eax            # imm = 0x319
+151:      	movl	%eax, -0x34(%rsp)
+155:      	jmp	0x1d5 <mix+0x1d5>
+157:      	movl	-0x8(%rsp), %ecx
+15b:      	leaq	-0x1(%rsp), %rax
+160:      	xorl	%eax, %ecx
+162:      	xorl	$0xae0079d2, %ecx       # imm = 0xAE0079D2
+168:      	movl	%ecx, %eax
+16a:      	addl	$0x86e63921, %eax       # imm = 0x86E63921
+16f:      	xorl	%eax, %ecx
+171:      	imull	$0x86e63921, %ecx, %ecx # imm = 0x86E63921
+177:      	addl	%ecx, %eax
+179:      	shrl	$0xe, %eax
+17c:      	andl	$0x1, %eax
+17f:      	cmpl	$0x0, %eax
+182:      	je	0x1c8 <mix+0x1c8>
+184:      	leaq	-0x1(%rsp), %rax
+189:      	andl	$0x3, %eax
+18c:      	addl	$0x1, %eax
+18f:      	xorl	%ecx, %ecx
+191:      	movl	%ecx, -0x3c(%rsp)
+195:      	movl	%eax, -0x38(%rsp)
+199:      	movl	-0x38(%rsp), %eax
+19d:      	movl	-0x3c(%rsp), %ecx
+1a1:      	movl	-0x8(%rsp), %edx
+1a5:      	movl	-0x8(%rsp), %edx
+1a9:      	movl	-0x8(%rsp), %edx
+1ad:      	addl	$0x1, %ecx
+1b0:      	cmpl	%eax, %ecx
+1b2:      	movl	%ecx, -0x3c(%rsp)
+1b6:      	movl	%eax, -0x38(%rsp)
+1ba:      	jb	0x199 <mix+0x199>
+1bc:      	movl	-0x8(%rsp), %eax
+1c0:      	movl	-0x8(%rsp), %eax
+1c4:      	movl	-0x8(%rsp), %eax
+1c8:      	movl	-0x28(%rsp), %eax
+1cc:      	xorl	$0xfff1, %eax           # imm = 0xFFF1
+1d1:      	movl	%eax, -0x34(%rsp)
+1d5:      	movl	-0x34(%rsp), %eax
+1d9:      	movl	%eax, -0x40(%rsp)
+1dd:      	movl	-0x8(%rsp), %eax
+1e1:      	leaq	-0x1(%rsp), %rcx
+1e6:      	xorl	%ecx, %eax
+1e8:      	xorl	$0x9cd1d3ef, %eax       # imm = 0x9CD1D3EF
+1ed:      	imull	$0xd67923f7, %eax, %ecx # imm = 0xD67923F7
+1f3:      	movl	%ecx, %eax
+1f5:      	shll	$0x7, %eax
+1f8:      	shrl	$0xd, %ecx
+1fb:      	xorl	%ecx, %eax
+1fd:      	shrl	$0xe, %eax
+200:      	andl	$0x1, %eax
+203:      	cmpl	$0x0, %eax
+206:      	je	0x258 <mix+0x258>
+208:      	leaq	-0x1(%rsp), %rax
+20d:      	andl	$0x3, %eax
+210:      	addl	$0x1, %eax
+213:      	xorl	%ecx, %ecx
+215:      	movl	%ecx, -0x48(%rsp)
+219:      	movl	%eax, -0x44(%rsp)
+21d:      	movl	-0x44(%rsp), %eax
+221:      	movl	-0x48(%rsp), %ecx
+225:      	movl	-0x8(%rsp), %edx
+229:      	movl	-0x8(%rsp), %edx
+22d:      	movl	-0x8(%rsp), %edx
+231:      	movl	-0x8(%rsp), %edx
+235:      	movl	-0x8(%rsp), %edx
+239:      	movl	-0x8(%rsp), %edx
+23d:      	addl	$0x1, %ecx
+240:      	cmpl	%eax, %ecx
+242:      	movl	%ecx, -0x48(%rsp)
+246:      	movl	%eax, -0x44(%rsp)
+24a:      	jb	0x21d <mix+0x21d>
+24c:      	movl	-0x8(%rsp), %eax
+250:      	movl	-0x8(%rsp), %eax
+254:      	movl	-0x8(%rsp), %eax
+258:      	movl	-0x40(%rsp), %eax
+25c:      	movl	-0x14(%rsp), %edx
+260:      	movl	-0x18(%rsp), %ecx
+264:      	addl	$0x1, %ecx
+267:      	cmpl	%edx, %ecx
+269:      	movl	%ecx, -0x10(%rsp)
+26d:      	movl	%eax, -0xc(%rsp)
+271:      	jne	0x1c <mix+0x1c>
+277:      	movl	-0x8(%rsp), %eax
+27b:      	leaq	-0x1(%rsp), %rcx
+280:      	xorl	%ecx, %eax
+282:      	xorl	$0x9294ee96, %eax       # imm = 0x9294EE96
+287:      	imull	$0xb830db11, %eax, %ecx # imm = 0xB830DB11
+28d:      	movl	%ecx, %eax
+28f:      	shll	$0x7, %eax
+292:      	shrl	$0xd, %ecx
+295:      	xorl	%ecx, %eax
+297:      	shrl	$0x8, %eax
+29a:      	andl	$0x1, %eax
+29d:      	cmpl	$0x0, %eax
+2a0:      	je	0x2e6 <mix+0x2e6>
+2a2:      	leaq	-0x1(%rsp), %rax
+2a7:      	andl	$0x3, %eax
+2aa:      	addl	$0x1, %eax
+2ad:      	xorl	%ecx, %ecx
+2af:      	movl	%ecx, -0x50(%rsp)
+2b3:      	movl	%eax, -0x4c(%rsp)
+2b7:      	movl	-0x4c(%rsp), %eax
+2bb:      	movl	-0x50(%rsp), %ecx
+2bf:      	movl	-0x8(%rsp), %edx
+2c3:      	movl	-0x8(%rsp), %edx
+2c7:      	movl	-0x8(%rsp), %edx
+2cb:      	addl	$0x1, %ecx
+2ce:      	cmpl	%eax, %ecx
+2d0:      	movl	%ecx, -0x50(%rsp)
+2d4:      	movl	%eax, -0x4c(%rsp)
+2d8:      	jb	0x2b7 <mix+0x2b7>
+2da:      	movl	-0x8(%rsp), %eax
+2de:      	movl	-0x8(%rsp), %eax
+2e2:      	movl	-0x8(%rsp), %eax
+2e6:      	movl	-0x40(%rsp), %eax
+2ea:      	retq
+2eb:      	nopl	(%rax,%rax)
+2f0:      	pushq	%rax
+2f1:      	movq	(%rip), %rax            # 0x2f8 <main+0x8>
+2f8:      	movl	(%rax), %edi
+2fa:      	movl	$0x13, %esi
+2ff:      	callq	0x304 <main+0x14>
+304:      	movl	%eax, %esi
+306:      	movl	%esi, 0x4(%rsp)
+30a:      	movq	(%rip), %rax            # 0x311 <main+0x21>
+311:      	movl	%esi, (%rax)
+313:      	leaq	(%rip), %rdi            # 0x31a <main+0x2a>
+31a:      	movb	$0x0, %al
+31c:      	callq	0x321 <main+0x31>
+321:      	movl	0x4(%rsp), %eax
+325:      	cmpl	$0xad, %eax
+32a:      	sete	%al
+32d:      	andb	$0x1, %al
+32f:      	movzbl	%al, %eax
+332:      	popq	%rcx
+333:      	retq

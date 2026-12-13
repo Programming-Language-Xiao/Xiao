@@ -1,0 +1,1175 @@
+0:      	pushq	%rbp
+1:      	pushq	%r15
+3:      	pushq	%r14
+5:      	pushq	%r13
+7:      	pushq	%r12
+9:      	pushq	%rbx
+a:      	movl	$0x3aed4469, -0x8(%rsp) # imm = 0x3AED4469
+12:      	leaq	-0x4(%rsp), %rax
+17:      	movq	%rax, -0x38(%rsp)
+1c:      	leaq	-0x8(%rsp), %rax
+21:      	movq	%rax, -0x40(%rsp)
+26:      	leaq	-0x15(%rsp), %rax
+2b:      	movl	%eax, %ecx
+2d:      	xorl	$0xf09f2ab5, %ecx       # imm = 0xF09F2AB5
+33:      	movl	%ecx, -0x48(%rsp)
+37:      	movl	$0x0, -0x1c(%rsp)
+3f:      	movl	$0x0, -0xc(%rsp)
+47:      	movl	$0x0, -0x20(%rsp)
+4f:      	movl	$0x0, -0x10(%rsp)
+57:      	movl	$0x0, -0x24(%rsp)
+5f:      	movl	$0x0, -0x28(%rsp)
+67:      	movl	$0x0, -0x2c(%rsp)
+6f:      	movl	$0x0, -0x14(%rsp)
+77:      	movl	%eax, %ecx
+79:      	xorl	$0xd87ccea1, %ecx       # imm = 0xD87CCEA1
+7f:      	movl	%ecx, -0x44(%rsp)
+83:      	movl	-0x48(%rsp), %edx
+87:      	movl	-0x48(%rsp), %ecx
+8b:      	xorl	%edx, %ecx
+8d:      	imull	$0x7b923673, %ecx, %edx # imm = 0x7B923673
+93:      	xorl	$0x8593e2b1, %ecx       # imm = 0x8593E2B1
+99:      	addl	%edx, %ecx
+9b:      	movq	-0x38(%rsp), %r8
+a0:      	movq	-0x40(%rsp), %rdx
+a5:      	movl	-0x48(%rsp), %r9d
+aa:      	movl	-0x48(%rsp), %r10d
+af:      	xorl	$0x25fe4ef, %r9d        # imm = 0x25FE4EF
+b6:      	imull	$0xc2d12371, %r9d, %r9d # imm = 0xC2D12371
+bd:      	movl	%r9d, %r11d
+c0:      	shll	$0x7, %r11d
+c4:      	shrl	$0xd, %r9d
+c8:      	xorl	%r11d, %r9d
+cb:      	xorl	$0x25fe4ef, %r10d       # imm = 0x25FE4EF
+d2:      	imull	$0xc2d12371, %r10d, %r10d # imm = 0xC2D12371
+d9:      	movl	%r10d, %r11d
+dc:      	shll	$0x7, %r11d
+e0:      	shrl	$0xd, %r10d
+e4:      	xorl	%r11d, %r10d
+e7:      	incl	%r10d
+ea:      	cmpl	%r10d, %r9d
+ed:      	cmovneq	%r8, %rdx
+f1:      	movl	-0x48(%rsp), %r8d
+f6:      	movl	-0x48(%rsp), %r9d
+fb:      	xorl	%r8d, %r9d
+fe:      	movl	%ecx, (%rdx,%r9)
+102:      	xorl	%r9d, %r9d
+105:      	xorl	%r10d, %r10d
+108:      	xorl	%edx, %edx
+10a:      	xorl	%r11d, %r11d
+10d:      	xorl	%r8d, %r8d
+110:      	jmp	0x125 <mix+0x125>
+112:      	movq	%r15, %r14
+115:      	movl	-0x48(%rsp), %ecx
+119:      	movl	-0x48(%rsp), %r15d
+11e:      	xorl	%ecx, %r15d
+121:      	movl	%ebx, (%r14,%r15)
+125:      	movq	-0x38(%rsp), %rcx
+12a:      	movq	-0x40(%rsp), %rbx
+12f:      	movl	-0x48(%rsp), %ebp
+133:      	movl	-0x48(%rsp), %r14d
+138:      	xorl	$0x28639f6f, %ebp       # imm = 0x28639F6F
+13e:      	imull	$0x4bd39b95, %ebp, %ebp # imm = 0x4BD39B95
+144:      	movl	%ebp, %r15d
+147:      	shll	$0x7, %r15d
+14b:      	shrl	$0xd, %ebp
+14e:      	xorl	%r15d, %ebp
+151:      	xorl	$0x28639f6f, %r14d      # imm = 0x28639F6F
+158:      	imull	$0x4bd39b95, %r14d, %r14d # imm = 0x4BD39B95
+15f:      	movl	%r14d, %r15d
+162:      	shll	$0x7, %r15d
+166:      	shrl	$0xd, %r14d
+16a:      	xorl	%r15d, %r14d
+16d:      	incl	%r14d
+170:      	cmpl	%r14d, %ebp
+173:      	cmovneq	%rcx, %rbx
+177:      	movl	-0x48(%rsp), %ecx
+17b:      	movl	-0x48(%rsp), %r14d
+180:      	xorl	%ecx, %r14d
+183:      	movl	(%rbx,%r14), %ecx
+187:      	notl	%ecx
+189:      	decl	%ecx
+18b:      	andl	$0x1, %ecx
+18e:      	jne	0x320 <mix+0x320>
+194:      	movq	-0x38(%rsp), %rcx
+199:      	movq	-0x40(%rsp), %rbx
+19e:      	movl	-0x48(%rsp), %ebp
+1a2:      	movl	-0x48(%rsp), %r14d
+1a7:      	xorl	$0x9aab3854, %ebp       # imm = 0x9AAB3854
+1ad:      	imull	$0x71f109fd, %ebp, %ebp # imm = 0x71F109FD
+1b3:      	movl	%ebp, %r15d
+1b6:      	shll	$0x7, %r15d
+1ba:      	shrl	$0xd, %ebp
+1bd:      	xorl	%r15d, %ebp
+1c0:      	xorl	$0x9aab3854, %r14d      # imm = 0x9AAB3854
+1c7:      	imull	$0x71f109fd, %r14d, %r14d # imm = 0x71F109FD
+1ce:      	movl	%r14d, %r15d
+1d1:      	shll	$0x7, %r15d
+1d5:      	shrl	$0xd, %r14d
+1d9:      	xorl	%r15d, %r14d
+1dc:      	incl	%r14d
+1df:      	cmpl	%r14d, %ebp
+1e2:      	cmovneq	%rcx, %rbx
+1e6:      	movl	-0x48(%rsp), %ecx
+1ea:      	movl	-0x48(%rsp), %r14d
+1ef:      	xorl	%ecx, %r14d
+1f2:      	movl	(%rbx,%r14), %ecx
+1f6:      	xorl	$0xc426d0cd, %ecx       # imm = 0xC426D0CD
+1fc:      	imull	$0x179ca54b, %ecx, %ebx # imm = 0x179CA54B
+202:      	addl	$0x6586a560, %ebx       # imm = 0x6586A560
+208:      	roll	$0x14, %ebx
+20b:      	xorl	$0x6bc641de, %ebx       # imm = 0x6BC641DE
+211:      	cmpl	$0x5c996999, %ebx       # imm = 0x5C996999
+217:      	jg	0x460 <mix+0x460>
+21d:      	cmpl	$0xa6363b4c, %ebx       # imm = 0xA6363B4C
+223:      	je	0x666 <mix+0x666>
+229:      	cmpl	$0x4c121f88, %ebx       # imm = 0x4C121F88
+22f:      	jne	0x942 <mix+0x942>
+235:      	movl	-0xc(%rsp), %ecx
+239:      	movl	$0x3039, %edi           # imm = 0x3039
+23e:      	addl	%edi, %ecx
+240:      	xorl	-0x1c(%rsp), %ecx
+244:      	movl	%ecx, %edi
+246:      	andl	$0x7, %edi
+249:      	leal	-0x319(%rcx), %r9d
+250:      	xorl	$0xfff1, %ecx           # imm = 0xFFF1
+256:      	cmpl	$0x3, %edi
+259:      	cmovbl	%r9d, %ecx
+25d:      	movl	%ecx, -0x28(%rsp)
+261:      	movl	-0x1c(%rsp), %ecx
+265:      	incl	%ecx
+267:      	movl	%ecx, -0x24(%rsp)
+26b:      	movl	-0x24(%rsp), %ecx
+26f:      	movl	-0x28(%rsp), %edi
+273:      	movl	-0x24(%rsp), %r9d
+278:      	movl	-0x48(%rsp), %ebx
+27c:      	movl	-0x48(%rsp), %ebp
+280:      	xorl	%ebx, %ebp
+282:      	imull	$0x73040bd3, %ebp, %ebx # imm = 0x73040BD3
+288:      	xorl	$0xeec67ad0, %ebp       # imm = 0xEEC67AD0
+28e:      	addl	%ebx, %ebp
+290:      	movl	-0x48(%rsp), %r14d
+295:      	movl	-0x48(%rsp), %ebx
+299:      	xorl	%r14d, %ebx
+29c:      	imull	$0x88bef9ef, %ebx, %r14d # imm = 0x88BEF9EF
+2a3:      	xorl	$0x8593e2b1, %ebx       # imm = 0x8593E2B1
+2a9:      	addl	%r14d, %ebx
+2ac:      	cmpl	%esi, %ecx
+2ae:      	cmovel	%ebp, %ebx
+2b1:      	movq	-0x38(%rsp), %r15
+2b6:      	movq	-0x40(%rsp), %r14
+2bb:      	movl	-0x48(%rsp), %ecx
+2bf:      	movl	-0x48(%rsp), %r12d
+2c4:      	xorl	$0xf1e11093, %ecx       # imm = 0xF1E11093
+2ca:      	leal	0x4eefaa72(%rcx), %ebp
+2d0:      	xorl	%ecx, %ebp
+2d2:      	imull	$0x4eefaa73, %ebp, %r13d # imm = 0x4EEFAA73
+2d9:      	addl	%r13d, %ecx
+2dc:      	addl	$0x4eefaa72, %ecx       # imm = 0x4EEFAA72
+2e2:      	xorl	$0xf1e11093, %r12d      # imm = 0xF1E11093
+2e9:      	leal	0x4eefaa72(%r12), %ebp
+2f1:      	xorl	%r12d, %ebp
+2f4:      	imull	$0x4eefaa73, %ebp, %r13d # imm = 0x4EEFAA73
+2fb:      	leal	(%r12,%r13), %ebp
+2ff:      	addl	$0x4eefaa73, %ebp       # imm = 0x4EEFAA73
+305:      	cmpl	%ebp, %ecx
+307:      	je	0x115 <mix+0x115>
+30d:      	jmp	0x112 <mix+0x112>
+312:      	nopw	%cs:(%rax,%rax)
+320:      	movq	-0x38(%rsp), %rcx
+325:      	movq	-0x40(%rsp), %rbx
+32a:      	movl	-0x48(%rsp), %r14d
+32f:      	movl	-0x48(%rsp), %r15d
+334:      	xorl	$0x9777c066, %r14d      # imm = 0x9777C066
+33b:      	leal	-0x17344097(%r14), %ebp
+342:      	xorl	%r14d, %ebp
+345:      	imull	$0xe8cbbf69, %ebp, %r12d # imm = 0xE8CBBF69
+34c:      	leal	(%r14,%r12), %ebp
+350:      	addl	$0xe8cbbf69, %ebp       # imm = 0xE8CBBF69
+356:      	xorl	$0x9777c066, %r15d      # imm = 0x9777C066
+35d:      	leal	-0x17344097(%r15), %r14d
+364:      	xorl	%r15d, %r14d
+367:      	imull	$0xe8cbbf69, %r14d, %r14d # imm = 0xE8CBBF69
+36e:      	addl	%r15d, %r14d
+371:      	addl	$0xe8cbbf6a, %r14d      # imm = 0xE8CBBF6A
+378:      	cmpl	%r14d, %ebp
+37b:      	cmovneq	%rcx, %rbx
+37f:      	movl	-0x48(%rsp), %ecx
+383:      	movl	-0x48(%rsp), %r14d
+388:      	xorl	%ecx, %r14d
+38b:      	movl	(%rbx,%r14), %ecx
+38f:      	xorl	$0xa1ee477a, %ecx       # imm = 0xA1EE477A
+395:      	imull	$0x23cf77c9, %ecx, %ebx # imm = 0x23CF77C9
+39b:      	addl	$0xca7aa622, %ebx       # imm = 0xCA7AA622
+3a1:      	roll	$0x1e, %ebx
+3a4:      	xorl	$0x74bf73d6, %ebx       # imm = 0x74BF73D6
+3aa:      	cmpl	$0x1ee97836, %ebx       # imm = 0x1EE97836
+3b0:      	jle	0x524 <mix+0x524>
+3b6:      	cmpl	$0x1ee97837, %ebx       # imm = 0x1EE97837
+3bc:      	je	0x6b4 <mix+0x6b4>
+3c2:      	cmpl	$0x2d62ad56, %ebx       # imm = 0x2D62AD56
+3c8:      	jne	0x71e <mix+0x71e>
+3ce:      	movl	-0x44(%rsp), %ecx
+3d2:      	movl	-0x44(%rsp), %ecx
+3d6:      	movl	-0x44(%rsp), %ecx
+3da:      	movl	-0x48(%rsp), %ebx
+3de:      	movl	-0x48(%rsp), %ebp
+3e2:      	movq	-0x38(%rsp), %r15
+3e7:      	movq	-0x40(%rsp), %r14
+3ec:      	movl	-0x48(%rsp), %ecx
+3f0:      	movl	-0x48(%rsp), %r12d
+3f5:      	xorl	$0xc96cb9e8, %ecx       # imm = 0xC96CB9E8
+3fb:      	leal	-0x386bbaa2(%rcx), %r13d
+402:      	xorl	%ecx, %r13d
+405:      	imull	$0xc794455f, %r13d, %r13d # imm = 0xC794455F
+40c:      	addl	%r13d, %ecx
+40f:      	addl	$0xc794455e, %ecx       # imm = 0xC794455E
+415:      	xorl	$0xc96cb9e8, %r12d      # imm = 0xC96CB9E8
+41c:      	leal	-0x386bbaa2(%r12), %r13d
+424:      	xorl	%r12d, %r13d
+427:      	imull	$0xc794455f, %r13d, %r13d # imm = 0xC794455F
+42e:      	addl	%r13d, %r12d
+431:      	addl	$0xc794455f, %r12d      # imm = 0xC794455F
+438:      	cmpl	%r12d, %ecx
+43b:      	je	0x440 <mix+0x440>
+43d:      	movq	%r15, %r14
+440:      	xorl	%ebp, %ebx
+442:      	imull	$0xf9199983, %ebx, %ecx # imm = 0xF9199983
+448:      	xorl	$0x4f007bd4, %ebx       # imm = 0x4F007BD4
+44e:      	jmp	0x65f <mix+0x65f>
+453:      	nopw	%cs:(%rax,%rax)
+460:      	cmpl	$0x5c99699a, %ebx       # imm = 0x5C99699A
+466:      	jne	0x5d2 <mix+0x5d2>
+46c:      	movl	-0x44(%rsp), %ecx
+470:      	movl	-0x44(%rsp), %ecx
+474:      	movl	-0x44(%rsp), %ecx
+478:      	incl	%r11d
+47b:      	movl	%r11d, -0x20(%rsp)
+480:      	movl	-0x20(%rsp), %ecx
+484:      	movl	-0x20(%rsp), %r11d
+489:      	movl	-0x48(%rsp), %ebx
+48d:      	movl	-0x48(%rsp), %ebp
+491:      	xorl	%ebx, %ebp
+493:      	imull	$0x5f67d7bb, %ebp, %ebx # imm = 0x5F67D7BB
+499:      	xorl	$0x54645ed2, %ebp       # imm = 0x54645ED2
+49f:      	addl	%ebx, %ebp
+4a1:      	movl	-0x48(%rsp), %r14d
+4a6:      	movl	-0x48(%rsp), %ebx
+4aa:      	xorl	%r14d, %ebx
+4ad:      	imull	$0xfa33fe2b, %ebx, %r14d # imm = 0xFA33FE2B
+4b4:      	xorl	$0xe1f5d51d, %ebx       # imm = 0xE1F5D51D
+4ba:      	addl	%r14d, %ebx
+4bd:      	cmpl	%r8d, %ecx
+4c0:      	cmovbl	%ebp, %ebx
+4c3:      	movq	-0x38(%rsp), %r15
+4c8:      	movq	-0x40(%rsp), %r14
+4cd:      	movl	-0x48(%rsp), %ecx
+4d1:      	movl	-0x48(%rsp), %r12d
+4d6:      	xorl	$0x9860ccc6, %ecx       # imm = 0x9860CCC6
+4dc:      	leal	0x359ade78(%rcx), %ebp
+4e2:      	xorl	%ecx, %ebp
+4e4:      	imull	$0x359ade79, %ebp, %r13d # imm = 0x359ADE79
+4eb:      	addl	%r13d, %ecx
+4ee:      	addl	$0x359ade78, %ecx       # imm = 0x359ADE78
+4f4:      	xorl	$0x9860ccc6, %r12d      # imm = 0x9860CCC6
+4fb:      	leal	0x359ade78(%r12), %ebp
+503:      	xorl	%r12d, %ebp
+506:      	imull	$0x359ade79, %ebp, %r13d # imm = 0x359ADE79
+50d:      	leal	(%r12,%r13), %ebp
+511:      	addl	$0x359ade79, %ebp       # imm = 0x359ADE79
+517:      	cmpl	%ebp, %ecx
+519:      	je	0x115 <mix+0x115>
+51f:      	jmp	0x112 <mix+0x112>
+524:      	cmpl	$0x86a64595, %ebx       # imm = 0x86A64595
+52a:      	jne	0x7df <mix+0x7df>
+530:      	movl	%eax, %ecx
+532:      	andl	$0x3, %ecx
+535:      	incl	%ecx
+537:      	movl	%ecx, -0x10(%rsp)
+53b:      	movl	-0x10(%rsp), %r8d
+540:      	movl	-0x48(%rsp), %r11d
+545:      	movl	-0x48(%rsp), %ebp
+549:      	movq	-0x38(%rsp), %r14
+54e:      	movq	-0x40(%rsp), %rbx
+553:      	movl	-0x48(%rsp), %ecx
+557:      	movl	-0x48(%rsp), %r15d
+55c:      	xorl	$0x1531e228, %ecx       # imm = 0x1531E228
+562:      	leal	-0x4ea6b3b8(%rcx), %r12d
+569:      	xorl	%ecx, %r12d
+56c:      	imull	$0xb1594c49, %r12d, %r12d # imm = 0xB1594C49
+573:      	addl	%r12d, %ecx
+576:      	addl	$0xb1594c48, %ecx       # imm = 0xB1594C48
+57c:      	xorl	$0x1531e228, %r15d      # imm = 0x1531E228
+583:      	leal	-0x4ea6b3b8(%r15), %r12d
+58a:      	xorl	%r15d, %r12d
+58d:      	imull	$0xb1594c49, %r12d, %r12d # imm = 0xB1594C49
+594:      	addl	%r12d, %r15d
+597:      	addl	$0xb1594c49, %r15d      # imm = 0xB1594C49
+59e:      	cmpl	%r15d, %ecx
+5a1:      	je	0x5a6 <mix+0x5a6>
+5a3:      	movq	%r14, %rbx
+5a6:      	xorl	%ebp, %r11d
+5a9:      	imull	$0x4ba88a37, %r11d, %ecx # imm = 0x4BA88A37
+5b0:      	xorl	$0x54645ed2, %r11d      # imm = 0x54645ED2
+5b7:      	addl	%ecx, %r11d
+5ba:      	movl	-0x48(%rsp), %ecx
+5be:      	movl	-0x48(%rsp), %r14d
+5c3:      	xorl	%ecx, %r14d
+5c6:      	movl	%r11d, (%rbx,%r14)
+5ca:      	xorl	%r11d, %r11d
+5cd:      	jmp	0x125 <mix+0x125>
+5d2:      	movl	-0x44(%rsp), %ebx
+5d6:      	movl	-0x44(%rsp), %ebx
+5da:      	movl	-0x44(%rsp), %ebx
+5de:      	movl	-0x44(%rsp), %ebx
+5e2:      	movl	-0x44(%rsp), %ebx
+5e6:      	movl	-0x44(%rsp), %ebx
+5ea:      	movl	-0x48(%rsp), %ebx
+5ee:      	movl	-0x48(%rsp), %ebp
+5f2:      	movq	-0x38(%rsp), %r15
+5f7:      	movq	-0x40(%rsp), %r14
+5fc:      	movl	-0x48(%rsp), %r12d
+601:      	movl	-0x48(%rsp), %r13d
+606:      	xorl	$0xd2f3d43a, %r12d      # imm = 0xD2F3D43A
+60d:      	leal	-0x7eedc47d(%r12), %ecx
+615:      	xorl	%r12d, %ecx
+618:      	imull	$0x81123b83, %ecx, %ecx # imm = 0x81123B83
+61e:      	addl	%r12d, %ecx
+621:      	addl	$0x81123b83, %ecx       # imm = 0x81123B83
+627:      	xorl	$0xd2f3d43a, %r13d      # imm = 0xD2F3D43A
+62e:      	leal	-0x7eedc47d(%r13), %r12d
+635:      	xorl	%r13d, %r12d
+638:      	imull	$0x81123b83, %r12d, %r12d # imm = 0x81123B83
+63f:      	addl	%r13d, %r12d
+642:      	addl	$0x81123b84, %r12d      # imm = 0x81123B84
+649:      	cmpl	%r12d, %ecx
+64c:      	je	0x651 <mix+0x651>
+64e:      	movq	%r15, %r14
+651:      	xorl	%ebp, %ebx
+653:      	imull	$0xbc030101, %ebx, %ecx # imm = 0xBC030101
+659:      	xorl	$0x3e55befa, %ebx       # imm = 0x3E55BEFA
+65f:      	addl	%ecx, %ebx
+661:      	jmp	0x115 <mix+0x115>
+666:      	movl	-0x44(%rsp), %ecx
+66a:      	xorl	%eax, %ecx
+66c:      	xorl	$0x9294ee96, %ecx       # imm = 0x9294EE96
+672:      	imull	$0xb830db11, %ecx, %ecx # imm = 0xB830DB11
+678:      	movl	%ecx, %ebx
+67a:      	shrl	%ebx
+67c:      	shrl	$0x15, %ecx
+67f:      	xorl	%ebx, %ecx
+681:      	movl	-0x48(%rsp), %ebx
+685:      	movl	-0x48(%rsp), %r14d
+68a:      	movl	-0x48(%rsp), %ebp
+68e:      	movl	-0x48(%rsp), %r15d
+693:      	testb	$0x1, %cl
+696:      	je	0x874 <mix+0x874>
+69c:      	xorl	%r15d, %ebp
+69f:      	imull	$0x755b4e57, %ebp, %ecx # imm = 0x755B4E57
+6a5:      	xorl	$0x7935bb7f, %ebp       # imm = 0x7935BB7F
+6ab:      	addl	%ecx, %ebp
+6ad:      	movl	%ebp, %ebx
+6af:      	jmp	0x885 <mix+0x885>
+6b4:      	movl	%edi, -0xc(%rsp)
+6b8:      	movl	%r9d, -0x1c(%rsp)
+6bd:      	movl	-0x44(%rsp), %ebx
+6c1:      	movl	%eax, %r14d
+6c4:      	xorl	%ebx, %r14d
+6c7:      	xorl	$0x2598c403, %r14d      # imm = 0x2598C403
+6ce:      	leal	0x7ca3446b(%r14), %ebx
+6d5:      	xorl	%r14d, %ebx
+6d8:      	imull	$0x7ca3446b, %ebx, %ebx # imm = 0x7CA3446B
+6de:      	leal	(%r14,%rbx), %r12d
+6e2:      	addl	$0x7ca3446b, %r12d      # imm = 0x7CA3446B
+6e9:      	movl	-0x48(%rsp), %ebx
+6ed:      	movl	-0x48(%rsp), %r14d
+6f2:      	movl	-0x48(%rsp), %ebp
+6f6:      	movl	-0x48(%rsp), %r15d
+6fb:      	btl	$0x16, %r12d
+700:      	jae	0x8d0 <mix+0x8d0>
+706:      	xorl	%r15d, %ebp
+709:      	imull	$0x59088b09, %ebp, %ebx # imm = 0x59088B09
+70f:      	xorl	$0xdc56c49d, %ebp       # imm = 0xDC56C49D
+715:      	addl	%ebx, %ebp
+717:      	movl	%ebp, %ebx
+719:      	jmp	0x8e1 <mix+0x8e1>
+71e:      	movl	-0x44(%rsp), %ebx
+722:      	movl	-0x44(%rsp), %ebx
+726:      	movl	-0x44(%rsp), %ebx
+72a:      	incl	%r10d
+72d:      	movl	%r10d, -0x2c(%rsp)
+732:      	movl	-0x2c(%rsp), %ebp
+736:      	movl	-0x2c(%rsp), %r10d
+73b:      	movl	-0x48(%rsp), %ebx
+73f:      	movl	-0x48(%rsp), %r14d
+744:      	xorl	%ebx, %r14d
+747:      	imull	$0xb54ba3fb, %r14d, %ebx # imm = 0xB54BA3FB
+74e:      	xorl	$0xe707a2fd, %r14d      # imm = 0xE707A2FD
+755:      	addl	%ebx, %r14d
+758:      	movl	-0x48(%rsp), %r15d
+75d:      	movl	-0x48(%rsp), %ebx
+761:      	xorl	%r15d, %ebx
+764:      	imull	$0x785bd903, %ebx, %r15d # imm = 0x785BD903
+76b:      	xorl	$0xddcf00a2, %ebx       # imm = 0xDDCF00A2
+771:      	addl	%r15d, %ebx
+774:      	cmpl	%edx, %ebp
+776:      	cmovbl	%r14d, %ebx
+77a:      	movq	-0x38(%rsp), %r15
+77f:      	movq	-0x40(%rsp), %r14
+784:      	movl	-0x48(%rsp), %r12d
+789:      	movl	-0x48(%rsp), %r13d
+78e:      	xorl	$0x2592be0e, %r12d      # imm = 0x2592BE0E
+795:      	leal	-0x38c82cec(%r12), %ebp
+79d:      	xorl	%r12d, %ebp
+7a0:      	imull	$0xc737d315, %ebp, %ebp # imm = 0xC737D315
+7a6:      	addl	%r12d, %ebp
+7a9:      	addl	$0xc737d314, %ebp       # imm = 0xC737D314
+7af:      	xorl	$0x2592be0e, %r13d      # imm = 0x2592BE0E
+7b6:      	leal	-0x38c82cec(%r13), %r12d
+7bd:      	xorl	%r13d, %r12d
+7c0:      	imull	$0xc737d315, %r12d, %r12d # imm = 0xC737D315
+7c7:      	addl	%r13d, %r12d
+7ca:      	addl	$0xc737d315, %r12d      # imm = 0xC737D315
+7d1:      	cmpl	%r12d, %ebp
+7d4:      	jne	0x92a <mix+0x92a>
+7da:      	jmp	0x92d <mix+0x92d>
+7df:      	movl	%eax, %edx
+7e1:      	andl	$0x3, %edx
+7e4:      	incl	%edx
+7e6:      	movl	%edx, -0x14(%rsp)
+7ea:      	movl	-0x14(%rsp), %edx
+7ee:      	movl	-0x48(%rsp), %r10d
+7f3:      	movl	-0x48(%rsp), %ebp
+7f7:      	movq	-0x38(%rsp), %r14
+7fc:      	movq	-0x40(%rsp), %rbx
+801:      	movl	-0x48(%rsp), %r15d
+806:      	addl	$0x5ce8c07d, %r15d      # imm = 0x5CE8C07D
+80d:      	xorl	$0x2d1b6564, %r15d      # imm = 0x2D1B6564
+814:      	imull	$0x71f3a519, %r15d, %r15d # imm = 0x71F3A519
+81b:      	roll	$0xb, %r15d
+81f:      	movl	-0x48(%rsp), %r12d
+824:      	addl	$0x5ce8c07d, %r12d      # imm = 0x5CE8C07D
+82b:      	xorl	$0x2d1b6564, %r12d      # imm = 0x2D1B6564
+832:      	imull	$0x71f3a519, %r12d, %r12d # imm = 0x71F3A519
+839:      	roll	$0xb, %r12d
+83d:      	incl	%r12d
+840:      	cmpl	%r12d, %r15d
+843:      	je	0x848 <mix+0x848>
+845:      	movq	%r14, %rbx
+848:      	xorl	%ebp, %r10d
+84b:      	imull	$0x8211700f, %r10d, %ebp # imm = 0x8211700F
+852:      	xorl	$0xe707a2fd, %r10d      # imm = 0xE707A2FD
+859:      	addl	%ebp, %r10d
+85c:      	movl	-0x48(%rsp), %ebp
+860:      	movl	-0x48(%rsp), %r14d
+865:      	xorl	%ebp, %r14d
+868:      	movl	%r10d, (%rbx,%r14)
+86c:      	xorl	%r10d, %r10d
+86f:      	jmp	0x125 <mix+0x125>
+874:      	xorl	%r14d, %ebx
+877:      	imull	$0x48f9643, %ebx, %ecx  # imm = 0x48F9643
+87d:      	xorl	$0x4f007bd4, %ebx       # imm = 0x4F007BD4
+883:      	addl	%ecx, %ebx
+885:      	movq	-0x38(%rsp), %r15
+88a:      	movq	-0x40(%rsp), %r14
+88f:      	movl	-0x48(%rsp), %ecx
+893:      	addl	$0xfa1e0da4, %ecx       # imm = 0xFA1E0DA4
+899:      	xorl	$0xefb3cf22, %ecx       # imm = 0xEFB3CF22
+89f:      	imull	$0x15adc287, %ecx, %ecx # imm = 0x15ADC287
+8a5:      	roll	$0xb, %ecx
+8a8:      	movl	-0x48(%rsp), %ebp
+8ac:      	addl	$0xfa1e0da4, %ebp       # imm = 0xFA1E0DA4
+8b2:      	xorl	$0xefb3cf22, %ebp       # imm = 0xEFB3CF22
+8b8:      	imull	$0x15adc287, %ebp, %ebp # imm = 0x15ADC287
+8be:      	roll	$0xb, %ebp
+8c1:      	incl	%ebp
+8c3:      	cmpl	%ebp, %ecx
+8c5:      	je	0x115 <mix+0x115>
+8cb:      	jmp	0x112 <mix+0x112>
+8d0:      	xorl	%r14d, %ebx
+8d3:      	imull	$0xd463b00d, %ebx, %ebp # imm = 0xD463B00D
+8d9:      	xorl	$0x3e55befa, %ebx       # imm = 0x3E55BEFA
+8df:      	addl	%ebp, %ebx
+8e1:      	movq	-0x38(%rsp), %r15
+8e6:      	movq	-0x40(%rsp), %r14
+8eb:      	movl	-0x48(%rsp), %ebp
+8ef:      	addl	$0x88a8f6f6, %ebp       # imm = 0x88A8F6F6
+8f5:      	xorl	$0xcbccadad, %ebp       # imm = 0xCBCCADAD
+8fb:      	imull	$0x43645b5b, %ebp, %ebp # imm = 0x43645B5B
+901:      	roll	$0xb, %ebp
+904:      	movl	-0x48(%rsp), %r12d
+909:      	addl	$0x88a8f6f6, %r12d      # imm = 0x88A8F6F6
+910:      	xorl	$0xcbccadad, %r12d      # imm = 0xCBCCADAD
+917:      	imull	$0x43645b5b, %r12d, %r12d # imm = 0x43645B5B
+91e:      	roll	$0xb, %r12d
+922:      	incl	%r12d
+925:      	cmpl	%r12d, %ebp
+928:      	je	0x92d <mix+0x92d>
+92a:      	movq	%r15, %r14
+92d:      	movl	-0x48(%rsp), %ebp
+931:      	movl	-0x48(%rsp), %r15d
+936:      	xorl	%ebp, %r15d
+939:      	movl	%ebx, (%r14,%r15)
+93d:      	jmp	0x125 <mix+0x125>
+942:      	movl	-0x28(%rsp), %eax
+946:      	popq	%rbx
+947:      	popq	%r12
+949:      	popq	%r13
+94b:      	popq	%r14
+94d:      	popq	%r15
+94f:      	popq	%rbp
+950:      	retq
+951:      	nopw	%cs:(%rax,%rax)
+960:      	pushq	%rbx
+961:      	movq	(%rip), %rax            # 0x968 <main+0x8>
+968:      	movl	(%rax), %edi
+96a:      	movl	$0x13, %esi
+96f:      	callq	0x974 <main+0x14>
+974:      	movl	%eax, %ebx
+976:      	movq	(%rip), %rax            # 0x97d <main+0x1d>
+97d:      	movl	%ebx, (%rax)
+97f:      	leaq	(%rip), %rdi            # 0x986 <main+0x26>
+986:      	movl	%ebx, %esi
+988:      	xorl	%eax, %eax
+98a:      	callq	0x98f <main+0x2f>
+98f:      	xorl	%eax, %eax
+991:      	cmpl	$0xad, %ebx
+997:      	sete	%al
+99a:      	popq	%rbx
+99b:      	retq
+
+; diagnostic postopt
+0:      	pushq	%rbp
+1:      	pushq	%r15
+3:      	pushq	%r14
+5:      	pushq	%r13
+7:      	pushq	%r12
+9:      	pushq	%rbx
+a:      	movl	$0x3aed4469, -0x14(%rsp) # imm = 0x3AED4469
+12:      	leaq	-0x4(%rsp), %rax
+17:      	movq	%rax, -0x40(%rsp)
+1c:      	leaq	-0x14(%rsp), %rax
+21:      	movq	%rax, -0x48(%rsp)
+26:      	leaq	-0x21(%rsp), %rax
+2b:      	movl	%eax, %ecx
+2d:      	xorl	$0xf09f2ab5, %ecx       # imm = 0xF09F2AB5
+33:      	movl	%ecx, -0x50(%rsp)
+37:      	movl	$0x0, -0x28(%rsp)
+3f:      	movl	$0x0, -0x18(%rsp)
+47:      	movl	$0x0, -0x2c(%rsp)
+4f:      	movl	$0x0, -0x1c(%rsp)
+57:      	movl	$0x0, -0x30(%rsp)
+5f:      	movl	$0x0, -0x34(%rsp)
+67:      	movl	$0x0, -0x38(%rsp)
+6f:      	movl	$0x0, -0x20(%rsp)
+77:      	movl	%eax, %ecx
+79:      	xorl	$0xd87ccea1, %ecx       # imm = 0xD87CCEA1
+7f:      	movl	%ecx, -0x4c(%rsp)
+83:      	movl	-0x50(%rsp), %edx
+87:      	movl	-0x50(%rsp), %ecx
+8b:      	xorl	%edx, %ecx
+8d:      	imull	$0x7b923673, %ecx, %edx # imm = 0x7B923673
+93:      	xorl	$0x8593e2b1, %ecx       # imm = 0x8593E2B1
+99:      	addl	%edx, %ecx
+9b:      	movq	-0x40(%rsp), %r8
+a0:      	movq	-0x48(%rsp), %rdx
+a5:      	movl	-0x50(%rsp), %r9d
+aa:      	movl	-0x50(%rsp), %r10d
+af:      	movd	%r9d, %xmm0
+b4:      	movd	%r10d, %xmm1
+b9:      	punpckldq	%xmm1, %xmm0    # xmm0 = xmm0[0],xmm1[0],xmm0[1],xmm1[1]
+bd:      	pxor	(%rip), %xmm0           # 0xc5 <mix+0xc5>
+c5:      	movdqa	(%rip), %xmm1           # 0xcd <mix+0xcd>
+cd:      	movdqa	%xmm0, %xmm2
+d1:      	pmuludq	%xmm1, %xmm2
+d5:      	pshufd	$0xe8, %xmm2, %xmm2     # xmm2 = xmm2[0,2,2,3]
+da:      	pshufd	$0x55, %xmm0, %xmm3     # xmm3 = xmm0[1,1,1,1]
+df:      	pmuludq	%xmm3, %xmm1
+e3:      	pshufd	$0xe8, %xmm1, %xmm1     # xmm1 = xmm1[0,2,2,3]
+e8:      	punpckldq	%xmm1, %xmm2    # xmm2 = xmm2[0],xmm1[0],xmm2[1],xmm1[1]
+ec:      	movdqa	(%rip), %xmm1           # 0xf4 <mix+0xf4>
+f4:      	pmuludq	%xmm1, %xmm0
+f8:      	pshufd	$0xe8, %xmm0, %xmm0     # xmm0 = xmm0[0,2,2,3]
+fd:      	pmuludq	%xmm1, %xmm3
+101:      	pshufd	$0xe8, %xmm3, %xmm1     # xmm1 = xmm3[0,2,2,3]
+106:      	punpckldq	%xmm1, %xmm0    # xmm0 = xmm0[0],xmm1[0],xmm0[1],xmm1[1]
+10a:      	psrld	$0xd, %xmm2
+10f:      	pxor	%xmm0, %xmm2
+113:      	pshufd	$0x55, %xmm2, %xmm0     # xmm0 = xmm2[1,1,1,1]
+118:      	movd	%xmm0, %r9d
+11d:      	incl	%r9d
+120:      	movd	%xmm2, %r10d
+125:      	cmpl	%r9d, %r10d
+128:      	cmovneq	%r8, %rdx
+12c:      	movl	-0x50(%rsp), %r8d
+131:      	movl	-0x50(%rsp), %r9d
+136:      	xorl	%r8d, %r9d
+139:      	movl	%ecx, (%rdx,%r9)
+13d:      	movl	%eax, %ecx
+13f:      	andl	$0x3, %ecx
+142:      	incl	%ecx
+144:      	movl	%eax, %edx
+146:      	xorl	$0x9294ee96, %edx       # imm = 0x9294EE96
+14c:      	xorl	$0x2598c403, %eax       # imm = 0x2598C403
+151:      	movq	%rax, -0x10(%rsp)
+156:      	xorl	%r8d, %r8d
+159:      	movdqa	(%rip), %xmm0           # 0x161 <mix+0x161>
+161:      	movdqa	(%rip), %xmm1           # 0x169 <mix+0x169>
+169:      	movdqa	(%rip), %xmm2           # 0x171 <mix+0x171>
+171:      	movdqa	(%rip), %xmm3           # 0x179 <mix+0x179>
+179:      	movdqa	(%rip), %xmm4           # 0x181 <mix+0x181>
+181:      	movq	(%rip), %xmm5           # 0x189 <mix+0x189>
+189:      	xorl	%ebp, %ebp
+18b:      	xorl	%r10d, %r10d
+18e:      	xorl	%ebx, %ebx
+190:      	xorl	%r11d, %r11d
+193:      	pcmpeqd	%xmm14, %xmm14
+198:      	movdqa	(%rip), %xmm15          # 0x1a1 <mix+0x1a1>
+1a1:      	movdqa	(%rip), %xmm7           # 0x1a9 <mix+0x1a9>
+1a9:      	movdqa	(%rip), %xmm8           # 0x1b2 <mix+0x1b2>
+1b2:      	movdqa	(%rip), %xmm11          # 0x1bb <mix+0x1bb>
+1bb:      	jmp	0x1d4 <mix+0x1d4>
+1bd:      	nopl	(%rax)
+1c0:      	movq	%r12, %r15
+1c3:      	movl	-0x50(%rsp), %r9d
+1c8:      	movl	-0x50(%rsp), %r12d
+1cd:      	xorl	%r9d, %r12d
+1d0:      	movl	%r14d, (%r15,%r12)
+1d4:      	movq	-0x40(%rsp), %r15
+1d9:      	movq	-0x48(%rsp), %r14
+1de:      	movl	-0x50(%rsp), %eax
+1e2:      	movl	-0x50(%rsp), %r9d
+1e7:      	movd	%eax, %xmm6
+1eb:      	movd	%r9d, %xmm10
+1f0:      	punpckldq	%xmm10, %xmm6   # xmm6 = xmm6[0],xmm10[0],xmm6[1],xmm10[1]
+1f5:      	pxor	%xmm0, %xmm6
+1f9:      	movdqa	%xmm6, %xmm10
+1fe:      	pmuludq	%xmm1, %xmm10
+203:      	pshufd	$0xe8, %xmm10, %xmm10   # xmm10 = xmm10[0,2,2,3]
+209:      	pshufd	$0x55, %xmm6, %xmm12    # xmm12 = xmm6[1,1,1,1]
+20f:      	movdqa	%xmm12, %xmm13
+214:      	pmuludq	%xmm1, %xmm13
+219:      	pshufd	$0xe8, %xmm13, %xmm13   # xmm13 = xmm13[0,2,2,3]
+21f:      	punpckldq	%xmm13, %xmm10  # xmm10 = xmm10[0],xmm13[0],xmm10[1],xmm13[1]
+224:      	pmuludq	%xmm2, %xmm6
+228:      	pshufd	$0xe8, %xmm6, %xmm6     # xmm6 = xmm6[0,2,2,3]
+22d:      	pmuludq	%xmm2, %xmm12
+232:      	pshufd	$0xe8, %xmm12, %xmm12   # xmm12 = xmm12[0,2,2,3]
+238:      	punpckldq	%xmm12, %xmm6   # xmm6 = xmm6[0],xmm12[0],xmm6[1],xmm12[1]
+23d:      	psrld	$0xd, %xmm10
+243:      	pxor	%xmm6, %xmm10
+248:      	pshufd	$0x55, %xmm10, %xmm6    # xmm6 = xmm10[1,1,1,1]
+24e:      	movd	%xmm6, %eax
+252:      	incl	%eax
+254:      	movd	%xmm10, %r9d
+259:      	cmpl	%eax, %r9d
+25c:      	cmovneq	%r15, %r14
+260:      	movl	-0x50(%rsp), %eax
+264:      	movl	-0x50(%rsp), %r9d
+269:      	xorl	%eax, %r9d
+26c:      	movl	(%r14,%r9), %eax
+270:      	movq	-0x40(%rsp), %r14
+275:      	movq	-0x48(%rsp), %r15
+27a:      	movl	-0x50(%rsp), %r9d
+27f:      	movl	-0x50(%rsp), %r12d
+284:      	movd	%r9d, %xmm10
+289:      	movd	%r12d, %xmm6
+28e:      	punpckldq	%xmm6, %xmm10   # xmm10 = xmm10[0],xmm6[0],xmm10[1],xmm6[1]
+293:      	movl	-0x50(%rsp), %r9d
+298:      	movl	-0x50(%rsp), %r12d
+29d:      	xorl	%r9d, %r12d
+2a0:      	testb	$0x1, %al
+2a2:      	je	0x410 <mix+0x410>
+2a8:      	pxor	%xmm3, %xmm10
+2ad:      	movdqa	%xmm10, %xmm6
+2b2:      	paddd	%xmm4, %xmm6
+2b6:      	pxor	%xmm10, %xmm6
+2bb:      	pshufd	$0xf5, %xmm6, %xmm12    # xmm12 = xmm6[1,1,3,3]
+2c1:      	pmuludq	%xmm4, %xmm6
+2c5:      	pshufd	$0xe8, %xmm6, %xmm6     # xmm6 = xmm6[0,2,2,3]
+2ca:      	pmuludq	%xmm4, %xmm12
+2cf:      	pshufd	$0xe8, %xmm12, %xmm12   # xmm12 = xmm12[0,2,2,3]
+2d5:      	punpckldq	%xmm12, %xmm6   # xmm6 = xmm6[0],xmm12[0],xmm6[1],xmm12[1]
+2da:      	paddd	%xmm10, %xmm6
+2df:      	paddd	%xmm5, %xmm6
+2e3:      	pshufd	$0x55, %xmm6, %xmm10    # xmm10 = xmm6[1,1,1,1]
+2e9:      	pcmpeqd	%xmm6, %xmm10
+2ee:      	movd	%xmm10, %eax
+2f3:      	testb	$0x1, %al
+2f5:      	cmovneq	%r15, %r14
+2f9:      	movl	(%r14,%r12), %eax
+2fd:      	xorl	$0xa1ee477a, %eax       # imm = 0xA1EE477A
+302:      	imull	$0x23cf77c9, %eax, %r14d # imm = 0x23CF77C9
+309:      	addl	$0xca7aa622, %r14d      # imm = 0xCA7AA622
+310:      	roll	$0x1e, %r14d
+314:      	cmpl	$0x59ddde7f, %r14d      # imm = 0x59DDDE7F
+31b:      	jle	0x6af <mix+0x6af>
+321:      	cmpl	$0x59ddde80, %r14d      # imm = 0x59DDDE80
+328:      	je	0x943 <mix+0x943>
+32e:      	cmpl	$0x609ce5e0, %r14d      # imm = 0x609CE5E0
+335:      	jne	0x9fc <mix+0x9fc>
+33b:      	movl	%ecx, -0x20(%rsp)
+33f:      	movl	-0x20(%rsp), %r10d
+344:      	movl	-0x50(%rsp), %ebp
+348:      	movl	-0x50(%rsp), %r14d
+34d:      	movq	-0x40(%rsp), %r12
+352:      	movq	-0x48(%rsp), %r15
+357:      	movl	-0x50(%rsp), %r9d
+35c:      	movl	-0x50(%rsp), %r13d
+361:      	movd	%r9d, %xmm6
+366:      	movd	%r13d, %xmm10
+36b:      	punpckldq	%xmm10, %xmm6   # xmm6 = xmm6[0],xmm10[0],xmm6[1],xmm10[1]
+370:      	paddd	(%rip), %xmm6           # 0x378 <mix+0x378>
+378:      	pxor	(%rip), %xmm6           # 0x380 <mix+0x380>
+380:      	movdqa	%xmm6, %xmm10
+385:      	movdqa	(%rip), %xmm9           # 0x38e <mix+0x38e>
+38e:      	pmuludq	%xmm9, %xmm10
+393:      	pshufd	$0xe8, %xmm10, %xmm10   # xmm10 = xmm10[0,2,2,3]
+399:      	pshufd	$0x55, %xmm6, %xmm12    # xmm12 = xmm6[1,1,1,1]
+39f:      	movdqa	%xmm12, %xmm13
+3a4:      	pmuludq	%xmm9, %xmm13
+3a9:      	pshufd	$0xe8, %xmm13, %xmm13   # xmm13 = xmm13[0,2,2,3]
+3af:      	punpckldq	%xmm13, %xmm10  # xmm10 = xmm10[0],xmm13[0],xmm10[1],xmm13[1]
+3b4:      	movdqa	(%rip), %xmm9           # 0x3bd <mix+0x3bd>
+3bd:      	pmuludq	%xmm9, %xmm12
+3c2:      	pmuludq	%xmm9, %xmm6
+3c7:      	psrld	$0x15, %xmm10
+3cd:      	por	%xmm10, %xmm6
+3d2:      	pshufd	$0x55, %xmm10, %xmm10   # xmm10 = xmm10[1,1,1,1]
+3d8:      	por	%xmm12, %xmm10
+3dd:      	psubd	%xmm14, %xmm10
+3e2:      	pcmpeqd	%xmm6, %xmm10
+3e7:      	movd	%xmm10, %r9d
+3ec:      	testb	$0x1, %r9b
+3f0:      	jne	0x3f5 <mix+0x3f5>
+3f2:      	movq	%r12, %r15
+3f5:      	xorl	%ebp, %r14d
+3f8:      	imull	$0x8211700f, %r14d, %r9d # imm = 0x8211700F
+3ff:      	xorl	$0xe707a2fd, %r14d      # imm = 0xE707A2FD
+406:      	addl	%r9d, %r14d
+409:      	xorl	%ebp, %ebp
+40b:      	jmp	0x1c3 <mix+0x1c3>
+410:      	pxor	%xmm15, %xmm10
+415:      	movdqa	%xmm10, %xmm6
+41a:      	pmuludq	%xmm7, %xmm6
+41e:      	pshufd	$0xe8, %xmm6, %xmm6     # xmm6 = xmm6[0,2,2,3]
+423:      	pshufd	$0xf5, %xmm10, %xmm12   # xmm12 = xmm10[1,1,3,3]
+429:      	movdqa	%xmm12, %xmm13
+42e:      	pmuludq	%xmm7, %xmm13
+433:      	pshufd	$0xe8, %xmm13, %xmm13   # xmm13 = xmm13[0,2,2,3]
+439:      	punpckldq	%xmm13, %xmm6   # xmm6 = xmm6[0],xmm13[0],xmm6[1],xmm13[1]
+43e:      	pmuludq	%xmm8, %xmm10
+443:      	pshufd	$0xe8, %xmm10, %xmm10   # xmm10 = xmm10[0,2,2,3]
+449:      	pmuludq	%xmm8, %xmm12
+44e:      	pshufd	$0xe8, %xmm12, %xmm12   # xmm12 = xmm12[0,2,2,3]
+454:      	punpckldq	%xmm12, %xmm10  # xmm10 = xmm10[0],xmm12[0],xmm10[1],xmm12[1]
+459:      	psrld	$0xd, %xmm6
+45e:      	pxor	%xmm10, %xmm6
+463:      	pshufd	$0x55, %xmm6, %xmm10    # xmm10 = xmm6[1,1,1,1]
+469:      	movd	%xmm10, %eax
+46e:      	incl	%eax
+470:      	movd	%xmm6, %r9d
+475:      	cmpl	%eax, %r9d
+478:      	cmoveq	%r15, %r14
+47c:      	movl	(%r14,%r12), %eax
+480:      	xorl	$0xc426d0cd, %eax       # imm = 0xC426D0CD
+485:      	imull	$0x179ca54b, %eax, %r14d # imm = 0x179CA54B
+48c:      	addl	$0x6586a560, %r14d      # imm = 0x6586A560
+493:      	roll	$0x14, %r14d
+497:      	cmpl	$0x27d45e55, %r14d      # imm = 0x27D45E55
+49e:      	jle	0x5a0 <mix+0x5a0>
+4a4:      	cmpl	$0x27d45e56, %r14d      # imm = 0x27D45E56
+4ab:      	je	0x82f <mix+0x82f>
+4b1:      	cmpl	$0x375f2844, %r14d      # imm = 0x375F2844
+4b8:      	jne	0xc15 <mix+0xc15>
+4be:      	movl	-0x4c(%rsp), %eax
+4c2:      	movl	-0x4c(%rsp), %eax
+4c6:      	movl	-0x4c(%rsp), %eax
+4ca:      	incl	%ebx
+4cc:      	movl	%ebx, -0x2c(%rsp)
+4d0:      	movl	-0x2c(%rsp), %eax
+4d4:      	movl	-0x2c(%rsp), %ebx
+4d8:      	movl	-0x50(%rsp), %r9d
+4dd:      	movl	-0x50(%rsp), %r15d
+4e2:      	xorl	%r9d, %r15d
+4e5:      	imull	$0x5f67d7bb, %r15d, %r9d # imm = 0x5F67D7BB
+4ec:      	xorl	$0x54645ed2, %r15d      # imm = 0x54645ED2
+4f3:      	addl	%r9d, %r15d
+4f6:      	movl	-0x50(%rsp), %r9d
+4fb:      	movl	-0x50(%rsp), %r14d
+500:      	xorl	%r9d, %r14d
+503:      	imull	$0xfa33fe2b, %r14d, %r9d # imm = 0xFA33FE2B
+50a:      	xorl	$0xe1f5d51d, %r14d      # imm = 0xE1F5D51D
+511:      	addl	%r9d, %r14d
+514:      	cmpl	%r11d, %eax
+517:      	cmovbl	%r15d, %r14d
+51b:      	movq	-0x40(%rsp), %r12
+520:      	movq	-0x48(%rsp), %r15
+525:      	movl	-0x50(%rsp), %eax
+529:      	movl	-0x50(%rsp), %r9d
+52e:      	movd	%eax, %xmm6
+532:      	movd	%r9d, %xmm10
+537:      	punpckldq	%xmm10, %xmm6   # xmm6 = xmm6[0],xmm10[0],xmm6[1],xmm10[1]
+53c:      	pxor	(%rip), %xmm6           # 0x544 <mix+0x544>
+544:      	movdqa	%xmm6, %xmm10
+549:      	paddd	(%rip), %xmm10          # 0x552 <mix+0x552>
+552:      	pxor	%xmm6, %xmm10
+557:      	pshufd	$0x55, %xmm10, %xmm12   # xmm12 = xmm10[1,1,1,1]
+55d:      	movdqa	(%rip), %xmm9           # 0x566 <mix+0x566>
+566:      	pmuludq	%xmm9, %xmm10
+56b:      	pshufd	$0xe8, %xmm10, %xmm10   # xmm10 = xmm10[0,2,2,3]
+571:      	pmuludq	%xmm9, %xmm12
+576:      	pshufd	$0xe8, %xmm12, %xmm12   # xmm12 = xmm12[0,2,2,3]
+57c:      	punpckldq	%xmm12, %xmm10  # xmm10 = xmm10[0],xmm12[0],xmm10[1],xmm12[1]
+581:      	paddd	%xmm6, %xmm10
+586:      	paddd	(%rip), %xmm10          # 0x58f <mix+0x58f>
+58f:      	jmp	0x927 <mix+0x927>
+594:      	nopw	%cs:(%rax,%rax)
+5a0:      	cmpl	$0xcdf07a92, %r14d      # imm = 0xCDF07A92
+5a7:      	jne	0x773 <mix+0x773>
+5ad:      	movl	-0x4c(%rsp), %eax
+5b1:      	xorl	%edx, %eax
+5b3:      	imull	$0x30db11, %eax, %r9d   # imm = 0x30DB11
+5ba:      	shrl	$0x15, %r9d
+5be:      	shrl	%eax
+5c0:      	xorl	%r9d, %eax
+5c3:      	movl	-0x50(%rsp), %r9d
+5c8:      	movl	-0x50(%rsp), %r15d
+5cd:      	xorl	%r9d, %r15d
+5d0:      	imull	$0x48f9643, %r15d, %r9d # imm = 0x48F9643
+5d7:      	xorl	$0x4f007bd4, %r15d      # imm = 0x4F007BD4
+5de:      	addl	%r9d, %r15d
+5e1:      	movl	-0x50(%rsp), %r9d
+5e6:      	movl	-0x50(%rsp), %r14d
+5eb:      	xorl	%r9d, %r14d
+5ee:      	imull	$0x755b4e57, %r14d, %r9d # imm = 0x755B4E57
+5f5:      	xorl	$0x7935bb7f, %r14d      # imm = 0x7935BB7F
+5fc:      	addl	%r9d, %r14d
+5ff:      	testb	$0x1, %al
+601:      	cmovel	%r15d, %r14d
+605:      	movq	-0x40(%rsp), %r12
+60a:      	movq	-0x48(%rsp), %r15
+60f:      	movl	-0x50(%rsp), %eax
+613:      	movl	-0x50(%rsp), %r9d
+618:      	movd	%eax, %xmm6
+61c:      	movd	%r9d, %xmm10
+621:      	punpckldq	%xmm10, %xmm6   # xmm6 = xmm6[0],xmm10[0],xmm6[1],xmm10[1]
+626:      	paddd	(%rip), %xmm6           # 0x62e <mix+0x62e>
+62e:      	pxor	(%rip), %xmm6           # 0x636 <mix+0x636>
+636:      	movdqa	%xmm6, %xmm10
+63b:      	movdqa	(%rip), %xmm9           # 0x644 <mix+0x644>
+644:      	pmuludq	%xmm9, %xmm10
+649:      	pshufd	$0xe8, %xmm10, %xmm10   # xmm10 = xmm10[0,2,2,3]
+64f:      	pshufd	$0x55, %xmm6, %xmm12    # xmm12 = xmm6[1,1,1,1]
+655:      	movdqa	%xmm12, %xmm13
+65a:      	pmuludq	%xmm9, %xmm13
+65f:      	pshufd	$0xe8, %xmm13, %xmm13   # xmm13 = xmm13[0,2,2,3]
+665:      	punpckldq	%xmm13, %xmm10  # xmm10 = xmm10[0],xmm13[0],xmm10[1],xmm13[1]
+66a:      	movdqa	(%rip), %xmm9           # 0x673 <mix+0x673>
+673:      	pmuludq	%xmm9, %xmm12
+678:      	pmuludq	%xmm9, %xmm6
+67d:      	psrld	$0x15, %xmm10
+683:      	por	%xmm10, %xmm6
+688:      	pshufd	$0x55, %xmm10, %xmm10   # xmm10 = xmm10[1,1,1,1]
+68e:      	por	%xmm12, %xmm10
+693:      	psubd	%xmm14, %xmm10
+698:      	pcmpeqd	%xmm6, %xmm10
+69d:      	movd	%xmm10, %eax
+6a2:      	testb	$0x1, %al
+6a4:      	jne	0x1c3 <mix+0x1c3>
+6aa:      	jmp	0x1c0 <mix+0x1c0>
+6af:      	cmpl	$0xf2193643, %r14d      # imm = 0xF2193643
+6b6:      	jne	0xb1f <mix+0xb1f>
+6bc:      	movl	%ecx, -0x1c(%rsp)
+6c0:      	movl	-0x1c(%rsp), %r11d
+6c5:      	movl	-0x50(%rsp), %ebx
+6c9:      	movl	-0x50(%rsp), %r14d
+6ce:      	movq	-0x40(%rsp), %r12
+6d3:      	movq	-0x48(%rsp), %r15
+6d8:      	movl	-0x50(%rsp), %eax
+6dc:      	movl	-0x50(%rsp), %r9d
+6e1:      	movd	%eax, %xmm6
+6e5:      	movd	%r9d, %xmm10
+6ea:      	punpckldq	%xmm10, %xmm6   # xmm6 = xmm6[0],xmm10[0],xmm6[1],xmm10[1]
+6ef:      	pxor	(%rip), %xmm6           # 0x6f7 <mix+0x6f7>
+6f7:      	movdqa	%xmm6, %xmm10
+6fc:      	paddd	(%rip), %xmm10          # 0x705 <mix+0x705>
+705:      	pxor	%xmm6, %xmm10
+70a:      	pshufd	$0x55, %xmm10, %xmm12   # xmm12 = xmm10[1,1,1,1]
+710:      	movdqa	(%rip), %xmm13          # 0x719 <mix+0x719>
+719:      	pmuludq	%xmm13, %xmm10
+71e:      	pshufd	$0xe8, %xmm10, %xmm10   # xmm10 = xmm10[0,2,2,3]
+724:      	pmuludq	%xmm13, %xmm12
+729:      	pshufd	$0xe8, %xmm12, %xmm12   # xmm12 = xmm12[0,2,2,3]
+72f:      	punpckldq	%xmm12, %xmm10  # xmm10 = xmm10[0],xmm12[0],xmm10[1],xmm12[1]
+734:      	paddd	%xmm6, %xmm10
+739:      	paddd	(%rip), %xmm10          # 0x742 <mix+0x742>
+742:      	pshufd	$0x55, %xmm10, %xmm6    # xmm6 = xmm10[1,1,1,1]
+748:      	pcmpeqd	%xmm10, %xmm6
+74d:      	movd	%xmm6, %eax
+751:      	testb	$0x1, %al
+753:      	jne	0x758 <mix+0x758>
+755:      	movq	%r12, %r15
+758:      	xorl	%ebx, %r14d
+75b:      	imull	$0x4ba88a37, %r14d, %eax # imm = 0x4BA88A37
+762:      	xorl	$0x54645ed2, %r14d      # imm = 0x54645ED2
+769:      	addl	%eax, %r14d
+76c:      	xorl	%ebx, %ebx
+76e:      	jmp	0x1c3 <mix+0x1c3>
+773:      	movl	-0x4c(%rsp), %r9d
+778:      	movl	-0x4c(%rsp), %r9d
+77d:      	movl	-0x4c(%rsp), %r9d
+782:      	movl	-0x4c(%rsp), %r9d
+787:      	movl	-0x4c(%rsp), %r9d
+78c:      	movl	-0x4c(%rsp), %r9d
+791:      	movl	-0x50(%rsp), %r12d
+796:      	movl	-0x50(%rsp), %r14d
+79b:      	movq	-0x40(%rsp), %r13
+7a0:      	movq	-0x48(%rsp), %r15
+7a5:      	movl	-0x50(%rsp), %r9d
+7aa:      	movl	-0x50(%rsp), %eax
+7ae:      	movd	%r9d, %xmm6
+7b3:      	movd	%eax, %xmm10
+7b8:      	punpckldq	%xmm10, %xmm6   # xmm6 = xmm6[0],xmm10[0],xmm6[1],xmm10[1]
+7bd:      	pxor	(%rip), %xmm6           # 0x7c5 <mix+0x7c5>
+7c5:      	movdqa	%xmm6, %xmm10
+7ca:      	paddd	%xmm11, %xmm10
+7cf:      	pxor	%xmm6, %xmm10
+7d4:      	pshufd	$0x55, %xmm10, %xmm12   # xmm12 = xmm10[1,1,1,1]
+7da:      	pmuludq	%xmm11, %xmm10
+7df:      	pshufd	$0xe8, %xmm10, %xmm10   # xmm10 = xmm10[0,2,2,3]
+7e5:      	pmuludq	%xmm11, %xmm12
+7ea:      	pshufd	$0xe8, %xmm12, %xmm12   # xmm12 = xmm12[0,2,2,3]
+7f0:      	punpckldq	%xmm12, %xmm10  # xmm10 = xmm10[0],xmm12[0],xmm10[1],xmm12[1]
+7f5:      	paddd	%xmm6, %xmm10
+7fa:      	paddd	(%rip), %xmm10          # 0x803 <mix+0x803>
+803:      	pshufd	$0x55, %xmm10, %xmm6    # xmm6 = xmm10[1,1,1,1]
+809:      	pcmpeqd	%xmm10, %xmm6
+80e:      	movd	%xmm6, %eax
+812:      	testb	$0x1, %al
+814:      	jne	0x819 <mix+0x819>
+816:      	movq	%r13, %r15
+819:      	xorl	%r12d, %r14d
+81c:      	imull	$0xbc030101, %r14d, %eax # imm = 0xBC030101
+823:      	xorl	$0x3e55befa, %r14d      # imm = 0x3E55BEFA
+82a:      	jmp	0x9f4 <mix+0x9f4>
+82f:      	movl	-0x18(%rsp), %eax
+833:      	movl	$0x3039, %edi           # imm = 0x3039
+838:      	addl	%edi, %eax
+83a:      	xorl	-0x28(%rsp), %eax
+83e:      	movl	%eax, %edi
+840:      	andl	$0x7, %edi
+843:      	leal	-0x319(%rax), %r8d
+84a:      	xorl	$0xfff1, %eax           # imm = 0xFFF1
+84f:      	cmpl	$0x3, %edi
+852:      	cmovbl	%r8d, %eax
+856:      	movl	%eax, -0x34(%rsp)
+85a:      	movl	-0x28(%rsp), %eax
+85e:      	incl	%eax
+860:      	movl	%eax, -0x30(%rsp)
+864:      	movl	-0x30(%rsp), %eax
+868:      	movl	-0x34(%rsp), %edi
+86c:      	movl	-0x30(%rsp), %r8d
+871:      	movl	-0x50(%rsp), %r9d
+876:      	movl	-0x50(%rsp), %r15d
+87b:      	xorl	%r9d, %r15d
+87e:      	imull	$0x73040bd3, %r15d, %r9d # imm = 0x73040BD3
+885:      	xorl	$0xeec67ad0, %r15d      # imm = 0xEEC67AD0
+88c:      	addl	%r9d, %r15d
+88f:      	movl	-0x50(%rsp), %r9d
+894:      	movl	-0x50(%rsp), %r14d
+899:      	xorl	%r9d, %r14d
+89c:      	imull	$0x88bef9ef, %r14d, %r9d # imm = 0x88BEF9EF
+8a3:      	xorl	$0x8593e2b1, %r14d      # imm = 0x8593E2B1
+8aa:      	addl	%r9d, %r14d
+8ad:      	cmpl	%esi, %eax
+8af:      	cmovel	%r15d, %r14d
+8b3:      	movq	-0x40(%rsp), %r12
+8b8:      	movq	-0x48(%rsp), %r15
+8bd:      	movl	-0x50(%rsp), %eax
+8c1:      	movl	-0x50(%rsp), %r9d
+8c6:      	movd	%eax, %xmm6
+8ca:      	movd	%r9d, %xmm10
+8cf:      	punpckldq	%xmm10, %xmm6   # xmm6 = xmm6[0],xmm10[0],xmm6[1],xmm10[1]
+8d4:      	pxor	(%rip), %xmm6           # 0x8dc <mix+0x8dc>
+8dc:      	movdqa	%xmm6, %xmm10
+8e1:      	paddd	(%rip), %xmm10          # 0x8ea <mix+0x8ea>
+8ea:      	pxor	%xmm6, %xmm10
+8ef:      	pshufd	$0x55, %xmm10, %xmm12   # xmm12 = xmm10[1,1,1,1]
+8f5:      	movdqa	(%rip), %xmm9           # 0x8fe <mix+0x8fe>
+8fe:      	pmuludq	%xmm9, %xmm10
+903:      	pshufd	$0xe8, %xmm10, %xmm10   # xmm10 = xmm10[0,2,2,3]
+909:      	pmuludq	%xmm9, %xmm12
+90e:      	pshufd	$0xe8, %xmm12, %xmm12   # xmm12 = xmm12[0,2,2,3]
+914:      	punpckldq	%xmm12, %xmm10  # xmm10 = xmm10[0],xmm12[0],xmm10[1],xmm12[1]
+919:      	paddd	%xmm6, %xmm10
+91e:      	paddd	(%rip), %xmm10          # 0x927 <mix+0x927>
+927:      	pshufd	$0x55, %xmm10, %xmm6    # xmm6 = xmm10[1,1,1,1]
+92d:      	pcmpeqd	%xmm10, %xmm6
+932:      	movd	%xmm6, %eax
+936:      	testb	$0x1, %al
+938:      	jne	0x1c3 <mix+0x1c3>
+93e:      	jmp	0x1c0 <mix+0x1c0>
+943:      	movl	-0x4c(%rsp), %eax
+947:      	movl	-0x4c(%rsp), %eax
+94b:      	movl	-0x4c(%rsp), %eax
+94f:      	movl	-0x50(%rsp), %r12d
+954:      	movl	-0x50(%rsp), %r14d
+959:      	movq	-0x40(%rsp), %r13
+95e:      	movq	-0x48(%rsp), %r15
+963:      	movl	-0x50(%rsp), %eax
+967:      	movl	-0x50(%rsp), %r9d
+96c:      	movd	%eax, %xmm6
+970:      	movd	%r9d, %xmm10
+975:      	punpckldq	%xmm10, %xmm6   # xmm6 = xmm6[0],xmm10[0],xmm6[1],xmm10[1]
+97a:      	pxor	(%rip), %xmm6           # 0x982 <mix+0x982>
+982:      	movdqa	%xmm6, %xmm10
+987:      	paddd	(%rip), %xmm10          # 0x990 <mix+0x990>
+990:      	pxor	%xmm6, %xmm10
+995:      	pshufd	$0x55, %xmm10, %xmm12   # xmm12 = xmm10[1,1,1,1]
+99b:      	movdqa	(%rip), %xmm13          # 0x9a4 <mix+0x9a4>
+9a4:      	pmuludq	%xmm13, %xmm10
+9a9:      	pshufd	$0xe8, %xmm10, %xmm10   # xmm10 = xmm10[0,2,2,3]
+9af:      	pmuludq	%xmm13, %xmm12
+9b4:      	pshufd	$0xe8, %xmm12, %xmm12   # xmm12 = xmm12[0,2,2,3]
+9ba:      	punpckldq	%xmm12, %xmm10  # xmm10 = xmm10[0],xmm12[0],xmm10[1],xmm12[1]
+9bf:      	paddd	%xmm6, %xmm10
+9c4:      	paddd	(%rip), %xmm10          # 0x9cd <mix+0x9cd>
+9cd:      	pshufd	$0x55, %xmm10, %xmm6    # xmm6 = xmm10[1,1,1,1]
+9d3:      	pcmpeqd	%xmm10, %xmm6
+9d8:      	movd	%xmm6, %eax
+9dc:      	testb	$0x1, %al
+9de:      	jne	0x9e3 <mix+0x9e3>
+9e0:      	movq	%r13, %r15
+9e3:      	xorl	%r12d, %r14d
+9e6:      	imull	$0xf9199983, %r14d, %eax # imm = 0xF9199983
+9ed:      	xorl	$0x4f007bd4, %r14d      # imm = 0x4F007BD4
+9f4:      	addl	%eax, %r14d
+9f7:      	jmp	0x1c3 <mix+0x1c3>
+9fc:      	movl	%edi, -0x18(%rsp)
+a00:      	movl	%r8d, -0x28(%rsp)
+a05:      	movl	-0x4c(%rsp), %r14d
+a0a:      	xorl	-0x10(%rsp), %r14d
+a0f:      	leal	0x7ca3446b(%r14), %r15d
+a16:      	xorl	%r14d, %r15d
+a19:      	imull	$0x23446b, %r15d, %r15d # imm = 0x23446B
+a20:      	addl	%r14d, %r15d
+a23:      	addl	$0x7ca3446b, %r15d      # imm = 0x7CA3446B
+a2a:      	movl	-0x50(%rsp), %r14d
+a2f:      	movl	-0x50(%rsp), %r12d
+a34:      	xorl	%r14d, %r12d
+a37:      	imull	$0xd463b00d, %r12d, %r14d # imm = 0xD463B00D
+a3e:      	xorl	$0x3e55befa, %r12d      # imm = 0x3E55BEFA
+a45:      	addl	%r14d, %r12d
+a48:      	movl	-0x50(%rsp), %r13d
+a4d:      	movl	-0x50(%rsp), %r14d
+a52:      	xorl	%r13d, %r14d
+a55:      	imull	$0x59088b09, %r14d, %r13d # imm = 0x59088B09
+a5c:      	xorl	$0xdc56c49d, %r14d      # imm = 0xDC56C49D
+a63:      	addl	%r13d, %r14d
+a66:      	testl	$0x400000, %r15d        # imm = 0x400000
+a6d:      	cmovel	%r12d, %r14d
+a71:      	movq	-0x40(%rsp), %r12
+a76:      	movq	-0x48(%rsp), %r15
+a7b:      	movl	-0x50(%rsp), %r13d
+a80:      	movl	-0x50(%rsp), %r9d
+a85:      	movd	%r13d, %xmm10
+a8a:      	movd	%r9d, %xmm12
+a8f:      	punpckldq	%xmm12, %xmm10  # xmm10 = xmm10[0],xmm12[0],xmm10[1],xmm12[1]
+a94:      	paddd	(%rip), %xmm10          # 0xa9d <mix+0xa9d>
+a9d:      	pxor	(%rip), %xmm10          # 0xaa6 <mix+0xaa6>
+aa6:      	movdqa	%xmm10, %xmm12
+aab:      	movdqa	(%rip), %xmm9           # 0xab4 <mix+0xab4>
+ab4:      	pmuludq	%xmm9, %xmm12
+ab9:      	pshufd	$0xe8, %xmm12, %xmm12   # xmm12 = xmm12[0,2,2,3]
+abf:      	pshufd	$0x55, %xmm10, %xmm13   # xmm13 = xmm10[1,1,1,1]
+ac5:      	movdqa	%xmm13, %xmm6
+aca:      	pmuludq	%xmm9, %xmm6
+acf:      	pshufd	$0xe8, %xmm6, %xmm6     # xmm6 = xmm6[0,2,2,3]
+ad4:      	punpckldq	%xmm6, %xmm12   # xmm12 = xmm12[0],xmm6[0],xmm12[1],xmm6[1]
+ad9:      	movdqa	(%rip), %xmm6           # 0xae1 <mix+0xae1>
+ae1:      	pmuludq	%xmm6, %xmm13
+ae6:      	pmuludq	%xmm6, %xmm10
+aeb:      	psrld	$0x15, %xmm12
+af1:      	por	%xmm12, %xmm10
+af6:      	pshufd	$0x55, %xmm12, %xmm6    # xmm6 = xmm12[1,1,1,1]
+afc:      	por	%xmm13, %xmm6
+b01:      	psubd	%xmm14, %xmm6
+b06:      	pcmpeqd	%xmm10, %xmm6
+b0b:      	movd	%xmm6, %r9d
+b10:      	testb	$0x1, %r9b
+b14:      	jne	0x1c3 <mix+0x1c3>
+b1a:      	jmp	0x1c0 <mix+0x1c0>
+b1f:      	movl	-0x4c(%rsp), %r9d
+b24:      	movl	-0x4c(%rsp), %r9d
+b29:      	movl	-0x4c(%rsp), %r9d
+b2e:      	incl	%ebp
+b30:      	movl	%ebp, -0x38(%rsp)
+b34:      	movl	-0x38(%rsp), %r9d
+b39:      	movl	-0x38(%rsp), %ebp
+b3d:      	movl	-0x50(%rsp), %r14d
+b42:      	movl	-0x50(%rsp), %r15d
+b47:      	xorl	%r14d, %r15d
+b4a:      	imull	$0xb54ba3fb, %r15d, %r14d # imm = 0xB54BA3FB
+b51:      	xorl	$0xe707a2fd, %r15d      # imm = 0xE707A2FD
+b58:      	addl	%r14d, %r15d
+b5b:      	movl	-0x50(%rsp), %r12d
+b60:      	movl	-0x50(%rsp), %r14d
+b65:      	xorl	%r12d, %r14d
+b68:      	imull	$0x785bd903, %r14d, %r12d # imm = 0x785BD903
+b6f:      	xorl	$0xddcf00a2, %r14d      # imm = 0xDDCF00A2
+b76:      	addl	%r12d, %r14d
+b79:      	cmpl	%r10d, %r9d
+b7c:      	cmovbl	%r15d, %r14d
+b80:      	movq	-0x40(%rsp), %r12
+b85:      	movq	-0x48(%rsp), %r15
+b8a:      	movl	-0x50(%rsp), %r9d
+b8f:      	movl	-0x50(%rsp), %r13d
+b94:      	movd	%r9d, %xmm6
+b99:      	movd	%r13d, %xmm10
+b9e:      	punpckldq	%xmm10, %xmm6   # xmm6 = xmm6[0],xmm10[0],xmm6[1],xmm10[1]
+ba3:      	pxor	(%rip), %xmm6           # 0xbab <mix+0xbab>
+bab:      	movdqa	%xmm6, %xmm10
+bb0:      	paddd	(%rip), %xmm10          # 0xbb9 <mix+0xbb9>
+bb9:      	pxor	%xmm6, %xmm10
+bbe:      	pshufd	$0x55, %xmm10, %xmm12   # xmm12 = xmm10[1,1,1,1]
+bc4:      	movdqa	(%rip), %xmm13          # 0xbcd <mix+0xbcd>
+bcd:      	pmuludq	%xmm13, %xmm10
+bd2:      	pshufd	$0xe8, %xmm10, %xmm10   # xmm10 = xmm10[0,2,2,3]
+bd8:      	pmuludq	%xmm13, %xmm12
+bdd:      	pshufd	$0xe8, %xmm12, %xmm12   # xmm12 = xmm12[0,2,2,3]
+be3:      	punpckldq	%xmm12, %xmm10  # xmm10 = xmm10[0],xmm12[0],xmm10[1],xmm12[1]
+be8:      	paddd	%xmm6, %xmm10
+bed:      	paddd	(%rip), %xmm10          # 0xbf6 <mix+0xbf6>
+bf6:      	pshufd	$0x55, %xmm10, %xmm6    # xmm6 = xmm10[1,1,1,1]
+bfc:      	pcmpeqd	%xmm10, %xmm6
+c01:      	movd	%xmm6, %r9d
+c06:      	testb	$0x1, %r9b
+c0a:      	jne	0x1c3 <mix+0x1c3>
+c10:      	jmp	0x1c0 <mix+0x1c0>
+c15:      	movl	-0x34(%rsp), %eax
+c19:      	popq	%rbx
+c1a:      	popq	%r12
+c1c:      	popq	%r13
+c1e:      	popq	%r14
+c20:      	popq	%r15
+c22:      	popq	%rbp
+c23:      	retq
+c24:      	nopw	%cs:(%rax,%rax)
+c30:      	pushq	%rbx
+c31:      	movq	(%rip), %rax            # 0xc38 <main+0x8>
+c38:      	movl	(%rax), %edi
+c3a:      	movl	$0x13, %esi
+c3f:      	callq	0xc44 <main+0x14>
+c44:      	movl	%eax, %ebx
+c46:      	movq	(%rip), %rax            # 0xc4d <main+0x1d>
+c4d:      	movl	%ebx, (%rax)
+c4f:      	leaq	(%rip), %rdi            # 0xc56 <main+0x26>
+c56:      	movl	%ebx, %esi
+c58:      	xorl	%eax, %eax
+c5a:      	callq	0xc5f <main+0x2f>
+c5f:      	xorl	%eax, %eax
+c61:      	cmpl	$0xad, %ebx
+c67:      	sete	%al
+c6a:      	popq	%rbx
+c6b:      	retq

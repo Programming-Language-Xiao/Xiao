@@ -1,0 +1,51 @@
+{
+  "target": "x86_64-unknown-linux-gnu",
+  "features": [],
+  "core_features": [],
+  "core": {
+    "path": "/root/23fix2-http/libxiao_runtime.a",
+    "bytes": 52630216,
+    "sha256": "f48d50cfc50aa589ef3412a371612b92d0db252a9aa3bef3acca5ca88a4db64b"
+  },
+  "http": {
+    "path": "/root/23fix2-http/http/libxiao_runtime_http.a",
+    "bytes": 2775204,
+    "sha256": "f66f093e46812a6a860e54a8db8e0453507c6d08c08daa6c6577dc71a6fdeb02"
+  },
+  "cargo": {
+    "path": "/root/23fix2-http/cargo.stdout.log",
+    "bytes": 79659,
+    "sha256": "ed0eac32ed10a9a147d4ebbfca920b576fec3d78c3374deb5daa11ff25715608"
+  },
+  "cargo_http": {
+    "path": "/root/23fix2-target/release/libxiao_runtime_http.a",
+    "bytes": 55405292,
+    "sha256": "71c63a25271774ac074b5f60b0677e90ade922246a1d3ff9c7729849efeba365"
+  },
+  "core_members": 651,
+  "http_members": 129,
+  "core_abi_count": 279,
+  "http_abi": [
+    "xiao_runtime_http_client_close",
+    "xiao_runtime_http_client_open",
+    "xiao_runtime_http_request",
+    "xiao_runtime_http_request_body",
+    "xiao_runtime_http_request_headers",
+    "xiao_runtime_http_request_method",
+    "xiao_runtime_http_request_path",
+    "xiao_runtime_http_request_target",
+    "xiao_runtime_http_request_tls",
+    "xiao_runtime_http_response_body",
+    "xiao_runtime_http_response_close",
+    "xiao_runtime_http_response_headers",
+    "xiao_runtime_http_response_status",
+    "xiao_runtime_http_server_close",
+    "xiao_runtime_http_server_discard",
+    "xiao_runtime_http_server_listen",
+    "xiao_runtime_http_server_next",
+    "xiao_runtime_http_server_port",
+    "xiao_runtime_http_server_reply"
+  ],
+  "core_http_symbols": 0,
+  "duplicate_abi_symbols": 0
+}

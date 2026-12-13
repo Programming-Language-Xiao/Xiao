@@ -1,0 +1,1642 @@
+[
+  {
+    "input": "sample",
+    "input_sha256": "2c96d6532eb67e15681942dc391a501e33048bd78b6358b42f00d302d7051821",
+    "level": 0,
+    "passes": [],
+    "seed": 1,
+    "optimized_counts": {
+      "bytes": 716,
+      "blocks": 4,
+      "branches": 1,
+      "switches": 0,
+      "arithmetic": 4
+    },
+    "obfuscated_counts": {
+      "bytes": 716,
+      "blocks": 4,
+      "branches": 1,
+      "switches": 0,
+      "arithmetic": 4
+    },
+    "object_sha256": "19235b1e8cc4150462f1b8d623aae242851f4df3c737fe95c50774fe9c3df0a8",
+    "object_bytes": 1256,
+    "object_differs": false,
+    "machine_branches": 1,
+    "executable_sha256": "c77406002198f01bb14342a8b573c412936a780e341ced4417cba5826f82fbb2",
+    "executable_bytes": 15912,
+    "observable": [
+      0,
+      "323341204f4b0a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.0018098570000120162,
+      0.001504338000017924,
+      0.001979816000016399,
+      0.0014933109999901717,
+      0.0015427459999273196
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "sample",
+    "input_sha256": "2c96d6532eb67e15681942dc391a501e33048bd78b6358b42f00d302d7051821",
+    "level": 0,
+    "passes": [
+      "fla"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 9337,
+      "blocks": 7,
+      "branches": 1,
+      "switches": 2,
+      "arithmetic": 55
+    },
+    "optimized_counts": {
+      "bytes": 716,
+      "blocks": 4,
+      "branches": 1,
+      "switches": 0,
+      "arithmetic": 4
+    },
+    "obfuscated_counts": {
+      "bytes": 9336,
+      "blocks": 7,
+      "branches": 1,
+      "switches": 2,
+      "arithmetic": 55
+    },
+    "object_sha256": "51be2870b8e6840168aa7474ddc8c63d455c79694bec788fda6de54aee7db780",
+    "object_bytes": 1752,
+    "object_differs": true,
+    "machine_branches": 5,
+    "executable_sha256": "886626231c8cdda9b681cd644d6a4b7b49a6260b563bad8e33fe51c8672d6922",
+    "executable_bytes": 15912,
+    "observable": [
+      0,
+      "323341204f4b0a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.0016389510000180962,
+      0.0015665150000359063,
+      0.001575691999960327,
+      0.0016462599999158556,
+      0.0017850209999323852
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "sample",
+    "input_sha256": "2c96d6532eb67e15681942dc391a501e33048bd78b6358b42f00d302d7051821",
+    "level": 0,
+    "passes": [
+      "bcf"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 15347,
+      "blocks": 12,
+      "branches": 9,
+      "switches": 0,
+      "arithmetic": 115
+    },
+    "optimized_counts": {
+      "bytes": 716,
+      "blocks": 4,
+      "branches": 1,
+      "switches": 0,
+      "arithmetic": 4
+    },
+    "obfuscated_counts": {
+      "bytes": 15346,
+      "blocks": 12,
+      "branches": 9,
+      "switches": 0,
+      "arithmetic": 115
+    },
+    "object_sha256": "90aa64c6456fda37c92518d856324747dbfd57c85360acaa352d8999cbfb8684",
+    "object_bytes": 1512,
+    "object_differs": true,
+    "machine_branches": 5,
+    "executable_sha256": "a277334efa4e46444660c1cc1cf2cc1cde14ce143f711ab65d90f0606b393cd7",
+    "executable_bytes": 15912,
+    "observable": [
+      0,
+      "323341204f4b0a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.0016098369999326678,
+      0.0015846280000459956,
+      0.001757233999910568,
+      0.0014851860000817396,
+      0.0015001649999248912
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "sample",
+    "input_sha256": "2c96d6532eb67e15681942dc391a501e33048bd78b6358b42f00d302d7051821",
+    "level": 0,
+    "passes": [
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 3366,
+      "blocks": 4,
+      "branches": 1,
+      "switches": 0,
+      "arithmetic": 28
+    },
+    "optimized_counts": {
+      "bytes": 716,
+      "blocks": 4,
+      "branches": 1,
+      "switches": 0,
+      "arithmetic": 4
+    },
+    "obfuscated_counts": {
+      "bytes": 3365,
+      "blocks": 4,
+      "branches": 1,
+      "switches": 0,
+      "arithmetic": 28
+    },
+    "object_sha256": "f05006dd62e83ed2ea0ec85963131f929c0e289907467f65a4a0d1f7b867b8f2",
+    "object_bytes": 1392,
+    "object_differs": true,
+    "machine_branches": 1,
+    "executable_sha256": "5afb07de121be0cf9a219f002ec2d7b3cf0cef13c34853ff6484c8cee3a4be99",
+    "executable_bytes": 15912,
+    "observable": [
+      0,
+      "323341204f4b0a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.001636341999983415,
+      0.0016423170000052778,
+      0.001543507000064892,
+      0.0015532250000660497,
+      0.001528828000004978
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "sample",
+    "input_sha256": "2c96d6532eb67e15681942dc391a501e33048bd78b6358b42f00d302d7051821",
+    "level": 0,
+    "passes": [
+      "fla",
+      "bcf"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 52458,
+      "blocks": 16,
+      "branches": 9,
+      "switches": 3,
+      "arithmetic": 335
+    },
+    "optimized_counts": {
+      "bytes": 716,
+      "blocks": 4,
+      "branches": 1,
+      "switches": 0,
+      "arithmetic": 4
+    },
+    "obfuscated_counts": {
+      "bytes": 52457,
+      "blocks": 16,
+      "branches": 9,
+      "switches": 3,
+      "arithmetic": 335
+    },
+    "object_sha256": "485af872133d6e00ee49012a0ce3041df584cf726d34c6cc0e7aab8c125b65fe",
+    "object_bytes": 4072,
+    "object_differs": true,
+    "machine_branches": 30,
+    "executable_sha256": "c6881f365bd9c8552c54f93f66fc2e64d659f56ea36b2982d40604b12dd43967",
+    "executable_bytes": 15912,
+    "observable": [
+      0,
+      "323341204f4b0a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.0018243650000613343,
+      0.001500290000080895,
+      0.0015711040000496723,
+      0.0015956940000023678,
+      0.001468264000095587
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "sample",
+    "input_sha256": "2c96d6532eb67e15681942dc391a501e33048bd78b6358b42f00d302d7051821",
+    "level": 0,
+    "passes": [
+      "fla",
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 12223,
+      "blocks": 7,
+      "branches": 1,
+      "switches": 2,
+      "arithmetic": 79
+    },
+    "optimized_counts": {
+      "bytes": 716,
+      "blocks": 4,
+      "branches": 1,
+      "switches": 0,
+      "arithmetic": 4
+    },
+    "obfuscated_counts": {
+      "bytes": 12222,
+      "blocks": 7,
+      "branches": 1,
+      "switches": 2,
+      "arithmetic": 79
+    },
+    "object_sha256": "01c5a02c0cf6b5bb2f32fa18e6b184d070eeed48232543ce92ef57ce00fbba46",
+    "object_bytes": 1888,
+    "object_differs": true,
+    "machine_branches": 5,
+    "executable_sha256": "55acd460560aceba35eb9339ffddfe928cac8a6b32744d1980f48c30d2abf70c",
+    "executable_bytes": 15912,
+    "observable": [
+      0,
+      "323341204f4b0a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.0015485210000178995,
+      0.0015440229999512667,
+      0.0018158739999307727,
+      0.001633025000046473,
+      0.0014919650000138063
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "sample",
+    "input_sha256": "2c96d6532eb67e15681942dc391a501e33048bd78b6358b42f00d302d7051821",
+    "level": 0,
+    "passes": [
+      "bcf",
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 18048,
+      "blocks": 12,
+      "branches": 9,
+      "switches": 0,
+      "arithmetic": 139
+    },
+    "optimized_counts": {
+      "bytes": 716,
+      "blocks": 4,
+      "branches": 1,
+      "switches": 0,
+      "arithmetic": 4
+    },
+    "obfuscated_counts": {
+      "bytes": 18047,
+      "blocks": 12,
+      "branches": 9,
+      "switches": 0,
+      "arithmetic": 139
+    },
+    "object_sha256": "240696ab68afec868459b5040f265da1002fb18c4a6f8c22775a0fc55532f315",
+    "object_bytes": 1648,
+    "object_differs": true,
+    "machine_branches": 5,
+    "executable_sha256": "fb82282d90154dc67c17c125de0866086d8d4950cb9fa4471208b55ab06b926b",
+    "executable_bytes": 15912,
+    "observable": [
+      0,
+      "323341204f4b0a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.0015669050000042262,
+      0.0015896680000651031,
+      0.001522992999980488,
+      0.0017209350000939594,
+      0.001573137000036695
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "sample",
+    "input_sha256": "2c96d6532eb67e15681942dc391a501e33048bd78b6358b42f00d302d7051821",
+    "level": 0,
+    "passes": [
+      "fla",
+      "bcf",
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 55379,
+      "blocks": 16,
+      "branches": 9,
+      "switches": 3,
+      "arithmetic": 359
+    },
+    "optimized_counts": {
+      "bytes": 716,
+      "blocks": 4,
+      "branches": 1,
+      "switches": 0,
+      "arithmetic": 4
+    },
+    "obfuscated_counts": {
+      "bytes": 55378,
+      "blocks": 16,
+      "branches": 9,
+      "switches": 3,
+      "arithmetic": 359
+    },
+    "object_sha256": "e6d0e58e52e4b6de78d2ded7531f2265075e113c78a77d724523bd426f9010b3",
+    "object_bytes": 4208,
+    "object_differs": true,
+    "machine_branches": 30,
+    "executable_sha256": "00893804148117ceac52509c47740e7660d8e26f73281145994261a2f825a0f3",
+    "executable_bytes": 15912,
+    "observable": [
+      0,
+      "323341204f4b0a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.001620445999947151,
+      0.0015501979999044124,
+      0.00163292900003853,
+      0.0014983259999326037,
+      0.0014864639999814244
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "sample",
+    "input_sha256": "2c96d6532eb67e15681942dc391a501e33048bd78b6358b42f00d302d7051821",
+    "level": 1,
+    "passes": [],
+    "seed": 1,
+    "optimized_counts": {
+      "bytes": 970,
+      "blocks": 2,
+      "branches": 0,
+      "switches": 0,
+      "arithmetic": 3
+    },
+    "obfuscated_counts": {
+      "bytes": 970,
+      "blocks": 2,
+      "branches": 0,
+      "switches": 0,
+      "arithmetic": 3
+    },
+    "object_sha256": "7c4542970d019937b26af2d9957d842213fa16cab4e37b35881d681cf3765af7",
+    "object_bytes": 920,
+    "object_differs": false,
+    "machine_branches": 0,
+    "executable_sha256": "acfb577ebbd88333ff52d269d755156ef4a646f3be73bd17b150788a16278ed7",
+    "executable_bytes": 15912,
+    "observable": [
+      0,
+      "323341204f4b0a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.0016966189999720882,
+      0.0015740590000632437,
+      0.0015361419999635473,
+      0.00167861600004926,
+      0.0017449800000122195
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "sample",
+    "input_sha256": "2c96d6532eb67e15681942dc391a501e33048bd78b6358b42f00d302d7051821",
+    "level": 1,
+    "passes": [
+      "fla"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 944,
+      "blocks": 2,
+      "branches": 0,
+      "switches": 0,
+      "arithmetic": 3
+    },
+    "optimized_counts": {
+      "bytes": 970,
+      "blocks": 2,
+      "branches": 0,
+      "switches": 0,
+      "arithmetic": 3
+    },
+    "obfuscated_counts": {
+      "bytes": 943,
+      "blocks": 2,
+      "branches": 0,
+      "switches": 0,
+      "arithmetic": 3
+    },
+    "object_sha256": "7c4542970d019937b26af2d9957d842213fa16cab4e37b35881d681cf3765af7",
+    "object_bytes": 920,
+    "object_differs": false,
+    "machine_branches": 0,
+    "executable_sha256": "acfb577ebbd88333ff52d269d755156ef4a646f3be73bd17b150788a16278ed7",
+    "executable_bytes": 15912,
+    "observable": [
+      0,
+      "323341204f4b0a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.0016551660000914126,
+      0.001546562000044105,
+      0.0015591469999662877,
+      0.0014866850000316845,
+      0.0015027489999965837
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "sample",
+    "input_sha256": "2c96d6532eb67e15681942dc391a501e33048bd78b6358b42f00d302d7051821",
+    "level": 1,
+    "passes": [
+      "bcf"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 944,
+      "blocks": 2,
+      "branches": 0,
+      "switches": 0,
+      "arithmetic": 3
+    },
+    "optimized_counts": {
+      "bytes": 970,
+      "blocks": 2,
+      "branches": 0,
+      "switches": 0,
+      "arithmetic": 3
+    },
+    "obfuscated_counts": {
+      "bytes": 943,
+      "blocks": 2,
+      "branches": 0,
+      "switches": 0,
+      "arithmetic": 3
+    },
+    "object_sha256": "7c4542970d019937b26af2d9957d842213fa16cab4e37b35881d681cf3765af7",
+    "object_bytes": 920,
+    "object_differs": false,
+    "machine_branches": 0,
+    "executable_sha256": "acfb577ebbd88333ff52d269d755156ef4a646f3be73bd17b150788a16278ed7",
+    "executable_bytes": 15912,
+    "observable": [
+      0,
+      "323341204f4b0a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.001572345999989011,
+      0.0016116790000069159,
+      0.0015539710000211926,
+      0.0015120779999051592,
+      0.0016800419999754013
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "sample",
+    "input_sha256": "2c96d6532eb67e15681942dc391a501e33048bd78b6358b42f00d302d7051821",
+    "level": 1,
+    "passes": [
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 2315,
+      "blocks": 2,
+      "branches": 0,
+      "switches": 0,
+      "arithmetic": 14
+    },
+    "optimized_counts": {
+      "bytes": 970,
+      "blocks": 2,
+      "branches": 0,
+      "switches": 0,
+      "arithmetic": 3
+    },
+    "obfuscated_counts": {
+      "bytes": 2958,
+      "blocks": 2,
+      "branches": 0,
+      "switches": 0,
+      "arithmetic": 22
+    },
+    "object_sha256": "03cc89d01d9fa4df1e2915c13bd1228ae04f10f301770d57680ebe51a6553ba3",
+    "object_bytes": 960,
+    "object_differs": true,
+    "machine_branches": 0,
+    "executable_sha256": "95b607c3af81ed0502bf98fe1f07fea1bf59165f0d9781f5f9abbca54f2c4250",
+    "executable_bytes": 15912,
+    "observable": [
+      0,
+      "323341204f4b0a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.001636235999967539,
+      0.0015515370000684925,
+      0.0015322500000820582,
+      0.0015741490000209524,
+      0.0015134149999767033
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "sample",
+    "input_sha256": "2c96d6532eb67e15681942dc391a501e33048bd78b6358b42f00d302d7051821",
+    "level": 1,
+    "passes": [
+      "fla",
+      "bcf"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 948,
+      "blocks": 2,
+      "branches": 0,
+      "switches": 0,
+      "arithmetic": 3
+    },
+    "optimized_counts": {
+      "bytes": 970,
+      "blocks": 2,
+      "branches": 0,
+      "switches": 0,
+      "arithmetic": 3
+    },
+    "obfuscated_counts": {
+      "bytes": 947,
+      "blocks": 2,
+      "branches": 0,
+      "switches": 0,
+      "arithmetic": 3
+    },
+    "object_sha256": "7c4542970d019937b26af2d9957d842213fa16cab4e37b35881d681cf3765af7",
+    "object_bytes": 920,
+    "object_differs": false,
+    "machine_branches": 0,
+    "executable_sha256": "acfb577ebbd88333ff52d269d755156ef4a646f3be73bd17b150788a16278ed7",
+    "executable_bytes": 15912,
+    "observable": [
+      0,
+      "323341204f4b0a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.0016338809999751902,
+      0.001634543000022859,
+      0.0016437000000451008,
+      0.0015538310000238198,
+      0.001580150999984653
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "sample",
+    "input_sha256": "2c96d6532eb67e15681942dc391a501e33048bd78b6358b42f00d302d7051821",
+    "level": 1,
+    "passes": [
+      "fla",
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 2319,
+      "blocks": 2,
+      "branches": 0,
+      "switches": 0,
+      "arithmetic": 14
+    },
+    "optimized_counts": {
+      "bytes": 970,
+      "blocks": 2,
+      "branches": 0,
+      "switches": 0,
+      "arithmetic": 3
+    },
+    "obfuscated_counts": {
+      "bytes": 2962,
+      "blocks": 2,
+      "branches": 0,
+      "switches": 0,
+      "arithmetic": 22
+    },
+    "object_sha256": "03cc89d01d9fa4df1e2915c13bd1228ae04f10f301770d57680ebe51a6553ba3",
+    "object_bytes": 960,
+    "object_differs": true,
+    "machine_branches": 0,
+    "executable_sha256": "95b607c3af81ed0502bf98fe1f07fea1bf59165f0d9781f5f9abbca54f2c4250",
+    "executable_bytes": 15912,
+    "observable": [
+      0,
+      "323341204f4b0a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.0015810220000957997,
+      0.0015827959999796803,
+      0.0015251070000203981,
+      0.0015680980000070122,
+      0.0014856269999654614
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "sample",
+    "input_sha256": "2c96d6532eb67e15681942dc391a501e33048bd78b6358b42f00d302d7051821",
+    "level": 1,
+    "passes": [
+      "bcf",
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 2319,
+      "blocks": 2,
+      "branches": 0,
+      "switches": 0,
+      "arithmetic": 14
+    },
+    "optimized_counts": {
+      "bytes": 970,
+      "blocks": 2,
+      "branches": 0,
+      "switches": 0,
+      "arithmetic": 3
+    },
+    "obfuscated_counts": {
+      "bytes": 2962,
+      "blocks": 2,
+      "branches": 0,
+      "switches": 0,
+      "arithmetic": 22
+    },
+    "object_sha256": "03cc89d01d9fa4df1e2915c13bd1228ae04f10f301770d57680ebe51a6553ba3",
+    "object_bytes": 960,
+    "object_differs": true,
+    "machine_branches": 0,
+    "executable_sha256": "95b607c3af81ed0502bf98fe1f07fea1bf59165f0d9781f5f9abbca54f2c4250",
+    "executable_bytes": 15912,
+    "observable": [
+      0,
+      "323341204f4b0a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.0017026809999833858,
+      0.0015322250000053828,
+      0.0014510130000644494,
+      0.0016208969999524925,
+      0.001475694000077965
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "sample",
+    "input_sha256": "2c96d6532eb67e15681942dc391a501e33048bd78b6358b42f00d302d7051821",
+    "level": 1,
+    "passes": [
+      "fla",
+      "bcf",
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 2323,
+      "blocks": 2,
+      "branches": 0,
+      "switches": 0,
+      "arithmetic": 14
+    },
+    "optimized_counts": {
+      "bytes": 970,
+      "blocks": 2,
+      "branches": 0,
+      "switches": 0,
+      "arithmetic": 3
+    },
+    "obfuscated_counts": {
+      "bytes": 2966,
+      "blocks": 2,
+      "branches": 0,
+      "switches": 0,
+      "arithmetic": 22
+    },
+    "object_sha256": "03cc89d01d9fa4df1e2915c13bd1228ae04f10f301770d57680ebe51a6553ba3",
+    "object_bytes": 960,
+    "object_differs": true,
+    "machine_branches": 0,
+    "executable_sha256": "95b607c3af81ed0502bf98fe1f07fea1bf59165f0d9781f5f9abbca54f2c4250",
+    "executable_bytes": 15912,
+    "observable": [
+      0,
+      "323341204f4b0a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.0018645889999788778,
+      0.0016656960000318577,
+      0.0016293020000830438,
+      0.0016371469999967303,
+      0.0018400989999918238
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "sample",
+    "input_sha256": "2c96d6532eb67e15681942dc391a501e33048bd78b6358b42f00d302d7051821",
+    "level": 2,
+    "passes": [],
+    "seed": 1,
+    "optimized_counts": {
+      "bytes": 970,
+      "blocks": 2,
+      "branches": 0,
+      "switches": 0,
+      "arithmetic": 3
+    },
+    "obfuscated_counts": {
+      "bytes": 970,
+      "blocks": 2,
+      "branches": 0,
+      "switches": 0,
+      "arithmetic": 3
+    },
+    "object_sha256": "7c4542970d019937b26af2d9957d842213fa16cab4e37b35881d681cf3765af7",
+    "object_bytes": 920,
+    "object_differs": false,
+    "machine_branches": 0,
+    "executable_sha256": "acfb577ebbd88333ff52d269d755156ef4a646f3be73bd17b150788a16278ed7",
+    "executable_bytes": 15912,
+    "observable": [
+      0,
+      "323341204f4b0a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.0016650200000185578,
+      0.0016051019999849814,
+      0.001663718000031622,
+      0.001604061000080037,
+      0.0015638699999271921
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "sample",
+    "input_sha256": "2c96d6532eb67e15681942dc391a501e33048bd78b6358b42f00d302d7051821",
+    "level": 2,
+    "passes": [
+      "fla"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 944,
+      "blocks": 2,
+      "branches": 0,
+      "switches": 0,
+      "arithmetic": 3
+    },
+    "optimized_counts": {
+      "bytes": 970,
+      "blocks": 2,
+      "branches": 0,
+      "switches": 0,
+      "arithmetic": 3
+    },
+    "obfuscated_counts": {
+      "bytes": 943,
+      "blocks": 2,
+      "branches": 0,
+      "switches": 0,
+      "arithmetic": 3
+    },
+    "object_sha256": "7c4542970d019937b26af2d9957d842213fa16cab4e37b35881d681cf3765af7",
+    "object_bytes": 920,
+    "object_differs": false,
+    "machine_branches": 0,
+    "executable_sha256": "acfb577ebbd88333ff52d269d755156ef4a646f3be73bd17b150788a16278ed7",
+    "executable_bytes": 15912,
+    "observable": [
+      0,
+      "323341204f4b0a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.0016275640000458225,
+      0.0015209889999141524,
+      0.0015322259999948074,
+      0.0015814220000720525,
+      0.0015966860000844463
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "sample",
+    "input_sha256": "2c96d6532eb67e15681942dc391a501e33048bd78b6358b42f00d302d7051821",
+    "level": 2,
+    "passes": [
+      "bcf"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 944,
+      "blocks": 2,
+      "branches": 0,
+      "switches": 0,
+      "arithmetic": 3
+    },
+    "optimized_counts": {
+      "bytes": 970,
+      "blocks": 2,
+      "branches": 0,
+      "switches": 0,
+      "arithmetic": 3
+    },
+    "obfuscated_counts": {
+      "bytes": 943,
+      "blocks": 2,
+      "branches": 0,
+      "switches": 0,
+      "arithmetic": 3
+    },
+    "object_sha256": "7c4542970d019937b26af2d9957d842213fa16cab4e37b35881d681cf3765af7",
+    "object_bytes": 920,
+    "object_differs": false,
+    "machine_branches": 0,
+    "executable_sha256": "acfb577ebbd88333ff52d269d755156ef4a646f3be73bd17b150788a16278ed7",
+    "executable_bytes": 15912,
+    "observable": [
+      0,
+      "323341204f4b0a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.0015803300000243325,
+      0.001670566000029794,
+      0.001652911999940443,
+      0.0017922389999966981,
+      0.0016017950000559722
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "sample",
+    "input_sha256": "2c96d6532eb67e15681942dc391a501e33048bd78b6358b42f00d302d7051821",
+    "level": 2,
+    "passes": [
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 2315,
+      "blocks": 2,
+      "branches": 0,
+      "switches": 0,
+      "arithmetic": 14
+    },
+    "optimized_counts": {
+      "bytes": 970,
+      "blocks": 2,
+      "branches": 0,
+      "switches": 0,
+      "arithmetic": 3
+    },
+    "obfuscated_counts": {
+      "bytes": 2958,
+      "blocks": 2,
+      "branches": 0,
+      "switches": 0,
+      "arithmetic": 22
+    },
+    "object_sha256": "03cc89d01d9fa4df1e2915c13bd1228ae04f10f301770d57680ebe51a6553ba3",
+    "object_bytes": 960,
+    "object_differs": true,
+    "machine_branches": 0,
+    "executable_sha256": "95b607c3af81ed0502bf98fe1f07fea1bf59165f0d9781f5f9abbca54f2c4250",
+    "executable_bytes": 15912,
+    "observable": [
+      0,
+      "323341204f4b0a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.0018463800000745323,
+      0.0015876940000225659,
+      0.0016337220000650632,
+      0.0015930089999756092,
+      0.0015149729999848205
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "sample",
+    "input_sha256": "2c96d6532eb67e15681942dc391a501e33048bd78b6358b42f00d302d7051821",
+    "level": 2,
+    "passes": [
+      "fla",
+      "bcf"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 948,
+      "blocks": 2,
+      "branches": 0,
+      "switches": 0,
+      "arithmetic": 3
+    },
+    "optimized_counts": {
+      "bytes": 970,
+      "blocks": 2,
+      "branches": 0,
+      "switches": 0,
+      "arithmetic": 3
+    },
+    "obfuscated_counts": {
+      "bytes": 947,
+      "blocks": 2,
+      "branches": 0,
+      "switches": 0,
+      "arithmetic": 3
+    },
+    "object_sha256": "7c4542970d019937b26af2d9957d842213fa16cab4e37b35881d681cf3765af7",
+    "object_bytes": 920,
+    "object_differs": false,
+    "machine_branches": 0,
+    "executable_sha256": "acfb577ebbd88333ff52d269d755156ef4a646f3be73bd17b150788a16278ed7",
+    "executable_bytes": 15912,
+    "observable": [
+      0,
+      "323341204f4b0a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.0017245379999621946,
+      0.0015117119999104034,
+      0.001684627000031469,
+      0.0014857029999575389,
+      0.0015472939999199298
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "sample",
+    "input_sha256": "2c96d6532eb67e15681942dc391a501e33048bd78b6358b42f00d302d7051821",
+    "level": 2,
+    "passes": [
+      "fla",
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 2319,
+      "blocks": 2,
+      "branches": 0,
+      "switches": 0,
+      "arithmetic": 14
+    },
+    "optimized_counts": {
+      "bytes": 970,
+      "blocks": 2,
+      "branches": 0,
+      "switches": 0,
+      "arithmetic": 3
+    },
+    "obfuscated_counts": {
+      "bytes": 2962,
+      "blocks": 2,
+      "branches": 0,
+      "switches": 0,
+      "arithmetic": 22
+    },
+    "object_sha256": "03cc89d01d9fa4df1e2915c13bd1228ae04f10f301770d57680ebe51a6553ba3",
+    "object_bytes": 960,
+    "object_differs": true,
+    "machine_branches": 0,
+    "executable_sha256": "95b607c3af81ed0502bf98fe1f07fea1bf59165f0d9781f5f9abbca54f2c4250",
+    "executable_bytes": 15912,
+    "observable": [
+      0,
+      "323341204f4b0a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.0017738650000183043,
+      0.0016730950000010125,
+      0.0014870949999021832,
+      0.0015123030000268045,
+      0.0014647039999999834
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "sample",
+    "input_sha256": "2c96d6532eb67e15681942dc391a501e33048bd78b6358b42f00d302d7051821",
+    "level": 2,
+    "passes": [
+      "bcf",
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 2319,
+      "blocks": 2,
+      "branches": 0,
+      "switches": 0,
+      "arithmetic": 14
+    },
+    "optimized_counts": {
+      "bytes": 970,
+      "blocks": 2,
+      "branches": 0,
+      "switches": 0,
+      "arithmetic": 3
+    },
+    "obfuscated_counts": {
+      "bytes": 2962,
+      "blocks": 2,
+      "branches": 0,
+      "switches": 0,
+      "arithmetic": 22
+    },
+    "object_sha256": "03cc89d01d9fa4df1e2915c13bd1228ae04f10f301770d57680ebe51a6553ba3",
+    "object_bytes": 960,
+    "object_differs": true,
+    "machine_branches": 0,
+    "executable_sha256": "95b607c3af81ed0502bf98fe1f07fea1bf59165f0d9781f5f9abbca54f2c4250",
+    "executable_bytes": 15912,
+    "observable": [
+      0,
+      "323341204f4b0a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.001670269999976881,
+      0.00167288499994811,
+      0.0015387220000775415,
+      0.0015138159999423806,
+      0.0016923709999900893
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "sample",
+    "input_sha256": "2c96d6532eb67e15681942dc391a501e33048bd78b6358b42f00d302d7051821",
+    "level": 2,
+    "passes": [
+      "fla",
+      "bcf",
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 2323,
+      "blocks": 2,
+      "branches": 0,
+      "switches": 0,
+      "arithmetic": 14
+    },
+    "optimized_counts": {
+      "bytes": 970,
+      "blocks": 2,
+      "branches": 0,
+      "switches": 0,
+      "arithmetic": 3
+    },
+    "obfuscated_counts": {
+      "bytes": 2966,
+      "blocks": 2,
+      "branches": 0,
+      "switches": 0,
+      "arithmetic": 22
+    },
+    "object_sha256": "03cc89d01d9fa4df1e2915c13bd1228ae04f10f301770d57680ebe51a6553ba3",
+    "object_bytes": 960,
+    "object_differs": true,
+    "machine_branches": 0,
+    "executable_sha256": "95b607c3af81ed0502bf98fe1f07fea1bf59165f0d9781f5f9abbca54f2c4250",
+    "executable_bytes": 15912,
+    "observable": [
+      0,
+      "323341204f4b0a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.0016357350000362203,
+      0.001566215000025295,
+      0.0016534879999881014,
+      0.0015521480000870724,
+      0.0014813950000416298
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "sample",
+    "input_sha256": "2c96d6532eb67e15681942dc391a501e33048bd78b6358b42f00d302d7051821",
+    "level": 3,
+    "passes": [],
+    "seed": 1,
+    "optimized_counts": {
+      "bytes": 970,
+      "blocks": 2,
+      "branches": 0,
+      "switches": 0,
+      "arithmetic": 3
+    },
+    "obfuscated_counts": {
+      "bytes": 970,
+      "blocks": 2,
+      "branches": 0,
+      "switches": 0,
+      "arithmetic": 3
+    },
+    "object_sha256": "7c4542970d019937b26af2d9957d842213fa16cab4e37b35881d681cf3765af7",
+    "object_bytes": 920,
+    "object_differs": false,
+    "machine_branches": 0,
+    "executable_sha256": "acfb577ebbd88333ff52d269d755156ef4a646f3be73bd17b150788a16278ed7",
+    "executable_bytes": 15912,
+    "observable": [
+      0,
+      "323341204f4b0a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.0017486369999915041,
+      0.001526018999925327,
+      0.0016623540000182402,
+      0.001640123000015592,
+      0.001709343000015906
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "sample",
+    "input_sha256": "2c96d6532eb67e15681942dc391a501e33048bd78b6358b42f00d302d7051821",
+    "level": 3,
+    "passes": [
+      "fla"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 944,
+      "blocks": 2,
+      "branches": 0,
+      "switches": 0,
+      "arithmetic": 3
+    },
+    "optimized_counts": {
+      "bytes": 970,
+      "blocks": 2,
+      "branches": 0,
+      "switches": 0,
+      "arithmetic": 3
+    },
+    "obfuscated_counts": {
+      "bytes": 943,
+      "blocks": 2,
+      "branches": 0,
+      "switches": 0,
+      "arithmetic": 3
+    },
+    "object_sha256": "7c4542970d019937b26af2d9957d842213fa16cab4e37b35881d681cf3765af7",
+    "object_bytes": 920,
+    "object_differs": false,
+    "machine_branches": 0,
+    "executable_sha256": "acfb577ebbd88333ff52d269d755156ef4a646f3be73bd17b150788a16278ed7",
+    "executable_bytes": 15912,
+    "observable": [
+      0,
+      "323341204f4b0a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.0017364940000561546,
+      0.0015219400000887617,
+      0.0015353210000057516,
+      0.0016568139999435516,
+      0.0015574929999502274
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "sample",
+    "input_sha256": "2c96d6532eb67e15681942dc391a501e33048bd78b6358b42f00d302d7051821",
+    "level": 3,
+    "passes": [
+      "bcf"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 944,
+      "blocks": 2,
+      "branches": 0,
+      "switches": 0,
+      "arithmetic": 3
+    },
+    "optimized_counts": {
+      "bytes": 970,
+      "blocks": 2,
+      "branches": 0,
+      "switches": 0,
+      "arithmetic": 3
+    },
+    "obfuscated_counts": {
+      "bytes": 943,
+      "blocks": 2,
+      "branches": 0,
+      "switches": 0,
+      "arithmetic": 3
+    },
+    "object_sha256": "7c4542970d019937b26af2d9957d842213fa16cab4e37b35881d681cf3765af7",
+    "object_bytes": 920,
+    "object_differs": false,
+    "machine_branches": 0,
+    "executable_sha256": "acfb577ebbd88333ff52d269d755156ef4a646f3be73bd17b150788a16278ed7",
+    "executable_bytes": 15912,
+    "observable": [
+      0,
+      "323341204f4b0a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.0017179189999296796,
+      0.0017055660000551143,
+      0.0017673879999620112,
+      0.001608383999951002,
+      0.0015759220000290952
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "sample",
+    "input_sha256": "2c96d6532eb67e15681942dc391a501e33048bd78b6358b42f00d302d7051821",
+    "level": 3,
+    "passes": [
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 2315,
+      "blocks": 2,
+      "branches": 0,
+      "switches": 0,
+      "arithmetic": 14
+    },
+    "optimized_counts": {
+      "bytes": 970,
+      "blocks": 2,
+      "branches": 0,
+      "switches": 0,
+      "arithmetic": 3
+    },
+    "obfuscated_counts": {
+      "bytes": 2958,
+      "blocks": 2,
+      "branches": 0,
+      "switches": 0,
+      "arithmetic": 22
+    },
+    "object_sha256": "03cc89d01d9fa4df1e2915c13bd1228ae04f10f301770d57680ebe51a6553ba3",
+    "object_bytes": 960,
+    "object_differs": true,
+    "machine_branches": 0,
+    "executable_sha256": "95b607c3af81ed0502bf98fe1f07fea1bf59165f0d9781f5f9abbca54f2c4250",
+    "executable_bytes": 15912,
+    "observable": [
+      0,
+      "323341204f4b0a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.0017441679999592452,
+      0.0017920989999993253,
+      0.0015943870000683091,
+      0.0016571050000493415,
+      0.001641214999949625
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "sample",
+    "input_sha256": "2c96d6532eb67e15681942dc391a501e33048bd78b6358b42f00d302d7051821",
+    "level": 3,
+    "passes": [
+      "fla",
+      "bcf"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 948,
+      "blocks": 2,
+      "branches": 0,
+      "switches": 0,
+      "arithmetic": 3
+    },
+    "optimized_counts": {
+      "bytes": 970,
+      "blocks": 2,
+      "branches": 0,
+      "switches": 0,
+      "arithmetic": 3
+    },
+    "obfuscated_counts": {
+      "bytes": 947,
+      "blocks": 2,
+      "branches": 0,
+      "switches": 0,
+      "arithmetic": 3
+    },
+    "object_sha256": "7c4542970d019937b26af2d9957d842213fa16cab4e37b35881d681cf3765af7",
+    "object_bytes": 920,
+    "object_differs": false,
+    "machine_branches": 0,
+    "executable_sha256": "acfb577ebbd88333ff52d269d755156ef4a646f3be73bd17b150788a16278ed7",
+    "executable_bytes": 15912,
+    "observable": [
+      0,
+      "323341204f4b0a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.001776970999912919,
+      0.0015262790000178938,
+      0.0015450439999540322,
+      0.0017885629999909725,
+      0.0014976740000065547
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "sample",
+    "input_sha256": "2c96d6532eb67e15681942dc391a501e33048bd78b6358b42f00d302d7051821",
+    "level": 3,
+    "passes": [
+      "fla",
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 2319,
+      "blocks": 2,
+      "branches": 0,
+      "switches": 0,
+      "arithmetic": 14
+    },
+    "optimized_counts": {
+      "bytes": 970,
+      "blocks": 2,
+      "branches": 0,
+      "switches": 0,
+      "arithmetic": 3
+    },
+    "obfuscated_counts": {
+      "bytes": 2962,
+      "blocks": 2,
+      "branches": 0,
+      "switches": 0,
+      "arithmetic": 22
+    },
+    "object_sha256": "03cc89d01d9fa4df1e2915c13bd1228ae04f10f301770d57680ebe51a6553ba3",
+    "object_bytes": 960,
+    "object_differs": true,
+    "machine_branches": 0,
+    "executable_sha256": "95b607c3af81ed0502bf98fe1f07fea1bf59165f0d9781f5f9abbca54f2c4250",
+    "executable_bytes": 15912,
+    "observable": [
+      0,
+      "323341204f4b0a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.001787113999967005,
+      0.001706081999941489,
+      0.0016055180000194014,
+      0.0015833200000088254,
+      0.0015439969999988534
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "sample",
+    "input_sha256": "2c96d6532eb67e15681942dc391a501e33048bd78b6358b42f00d302d7051821",
+    "level": 3,
+    "passes": [
+      "bcf",
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 2319,
+      "blocks": 2,
+      "branches": 0,
+      "switches": 0,
+      "arithmetic": 14
+    },
+    "optimized_counts": {
+      "bytes": 970,
+      "blocks": 2,
+      "branches": 0,
+      "switches": 0,
+      "arithmetic": 3
+    },
+    "obfuscated_counts": {
+      "bytes": 2962,
+      "blocks": 2,
+      "branches": 0,
+      "switches": 0,
+      "arithmetic": 22
+    },
+    "object_sha256": "03cc89d01d9fa4df1e2915c13bd1228ae04f10f301770d57680ebe51a6553ba3",
+    "object_bytes": 960,
+    "object_differs": true,
+    "machine_branches": 0,
+    "executable_sha256": "95b607c3af81ed0502bf98fe1f07fea1bf59165f0d9781f5f9abbca54f2c4250",
+    "executable_bytes": 15912,
+    "observable": [
+      0,
+      "323341204f4b0a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.0018573060000335317,
+      0.0015705770000522534,
+      0.0018930890000774525,
+      0.001522988000033365,
+      0.0016479520000984849
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "sample",
+    "input_sha256": "2c96d6532eb67e15681942dc391a501e33048bd78b6358b42f00d302d7051821",
+    "level": 3,
+    "passes": [
+      "fla",
+      "bcf",
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 2323,
+      "blocks": 2,
+      "branches": 0,
+      "switches": 0,
+      "arithmetic": 14
+    },
+    "optimized_counts": {
+      "bytes": 970,
+      "blocks": 2,
+      "branches": 0,
+      "switches": 0,
+      "arithmetic": 3
+    },
+    "obfuscated_counts": {
+      "bytes": 2966,
+      "blocks": 2,
+      "branches": 0,
+      "switches": 0,
+      "arithmetic": 22
+    },
+    "object_sha256": "03cc89d01d9fa4df1e2915c13bd1228ae04f10f301770d57680ebe51a6553ba3",
+    "object_bytes": 960,
+    "object_differs": true,
+    "machine_branches": 0,
+    "executable_sha256": "95b607c3af81ed0502bf98fe1f07fea1bf59165f0d9781f5f9abbca54f2c4250",
+    "executable_bytes": 15912,
+    "observable": [
+      0,
+      "323341204f4b0a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.0016107980000015232,
+      0.0015645809999114135,
+      0.0016664319999790678,
+      0.0015918929999543252,
+      0.0016061579999586684
+    ],
+    "status": "executed"
+  }
+]

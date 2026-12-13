@@ -1,0 +1,290 @@
+[
+  {
+    "request": {
+      "type": "build",
+      "request_id": "control",
+      "protocol_version": 1,
+      "core_version": 1,
+      "language_version": "0.1.0",
+      "runtime_version": "0.1.0",
+      "locale": "en-US",
+      "target": {
+        "triple": "x86_64-unknown-linux-gnu",
+        "pointer_width": 64,
+        "endian": "little",
+        "object_format": "elf"
+      },
+      "optimization": {
+        "level": 0,
+        "debug": false,
+        "diagnostics": null
+      },
+      "capabilities": 127,
+      "source": {
+        "module": "main",
+        "path": "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux/real/control.xiao",
+        "text": "def choose(bool flag) -> int\n    if flag\n        return 1\n    return 0\n\nvalue = 0\nwhile value < 4\n    print(choose(value > 1))\n    value = value + 1\n"
+      },
+      "output": "/root/23fix2-work/real/control",
+      "llvm_ir_output": "/root/23fix2-work/real/control.ll",
+      "toolchain": {
+        "clang": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang",
+        "llvm_as": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/llvm-as",
+        "llc": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/llc",
+        "runtime_library": "/root/23fix2-target/debug/libxiao_runtime.a",
+        "native_static_libraries": [],
+        "rustc": "rustc",
+        "versions": {
+          "clang": "23.1.7",
+          "llvm_as": "23.1.7",
+          "llc": "23.1.7"
+        }
+      }
+    },
+    "exit": 0,
+    "responses": [
+      {
+        "type": "hello",
+        "request_id": "hello",
+        "accepted": true,
+        "protocol_version": 1,
+        "core_version": 1,
+        "versions": {
+          "protocol": 1,
+          "core": 1,
+          "language": "0.1.0",
+          "runtime_abi": 65561,
+          "frontend": 1,
+          "driver": 1,
+          "bytecode_format": 4,
+          "codegen": 33
+        },
+        "capabilities": [
+          "run",
+          "run_archive",
+          "run_xiaoc",
+          "arguments",
+          "verify",
+          "cache",
+          "test",
+          "build",
+          "build_archive",
+          "environment",
+          "package",
+          "repl_packages",
+          "cancel"
+        ],
+        "error": null
+      },
+      {
+        "type": "error",
+        "request_id": "control",
+        "error": {
+          "code": "X11-PROTOCOL-007",
+          "message_id": "x11.protocol.request",
+          "message": "无法查询 Rust 原生库清单：工具链不可用（rustc）：No such file or directory (os error 2)",
+          "text": "invalid protocol request: 无法查询 Rust 原生库清单：工具链不可用（rustc）：No such file or directory (os error 2)",
+          "phase": "protocol",
+          "next_step": "修正请求字段后重试",
+          "details": {}
+        },
+        "report": null,
+        "exit_code": 2
+      }
+    ],
+    "stderr_hex": "",
+    "status": "build-blocked"
+  },
+  {
+    "request": {
+      "type": "build",
+      "request_id": "denied",
+      "protocol_version": 1,
+      "core_version": 1,
+      "language_version": "0.1.0",
+      "runtime_version": "0.1.0",
+      "locale": "en-US",
+      "target": {
+        "triple": "x86_64-unknown-linux-gnu",
+        "pointer_width": 64,
+        "endian": "little",
+        "object_format": "elf"
+      },
+      "optimization": {
+        "level": 0,
+        "debug": false,
+        "diagnostics": null
+      },
+      "capabilities": 0,
+      "source": {
+        "module": "main",
+        "path": "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux/real/denied.xiao",
+        "text": "print(\"must-not-print\")\n"
+      },
+      "output": "/root/23fix2-work/real/denied",
+      "llvm_ir_output": "/root/23fix2-work/real/denied.ll",
+      "toolchain": {
+        "clang": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang",
+        "llvm_as": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/llvm-as",
+        "llc": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/llc",
+        "runtime_library": "/root/23fix2-target/debug/libxiao_runtime.a",
+        "native_static_libraries": [],
+        "rustc": "rustc",
+        "versions": {
+          "clang": "23.1.7",
+          "llvm_as": "23.1.7",
+          "llc": "23.1.7"
+        }
+      }
+    },
+    "exit": 0,
+    "responses": [
+      {
+        "type": "hello",
+        "request_id": "hello",
+        "accepted": true,
+        "protocol_version": 1,
+        "core_version": 1,
+        "versions": {
+          "protocol": 1,
+          "core": 1,
+          "language": "0.1.0",
+          "runtime_abi": 65561,
+          "frontend": 1,
+          "driver": 1,
+          "bytecode_format": 4,
+          "codegen": 33
+        },
+        "capabilities": [
+          "run",
+          "run_archive",
+          "run_xiaoc",
+          "arguments",
+          "verify",
+          "cache",
+          "test",
+          "build",
+          "build_archive",
+          "environment",
+          "package",
+          "repl_packages",
+          "cancel"
+        ],
+        "error": null
+      },
+      {
+        "type": "error",
+        "request_id": "denied",
+        "error": {
+          "code": "X11-PROTOCOL-007",
+          "message_id": "x11.protocol.request",
+          "message": "无法查询 Rust 原生库清单：工具链不可用（rustc）：No such file or directory (os error 2)",
+          "text": "invalid protocol request: 无法查询 Rust 原生库清单：工具链不可用（rustc）：No such file or directory (os error 2)",
+          "phase": "protocol",
+          "next_step": "修正请求字段后重试",
+          "details": {}
+        },
+        "report": null,
+        "exit_code": 2
+      }
+    ],
+    "stderr_hex": "",
+    "status": "build-blocked"
+  },
+  {
+    "request": {
+      "type": "build",
+      "request_id": "error",
+      "protocol_version": 1,
+      "core_version": 1,
+      "language_version": "0.1.0",
+      "runtime_version": "0.1.0",
+      "locale": "en-US",
+      "target": {
+        "triple": "x86_64-unknown-linux-gnu",
+        "pointer_width": 64,
+        "endian": "little",
+        "object_format": "elf"
+      },
+      "optimization": {
+        "level": 0,
+        "debug": false,
+        "diagnostics": null
+      },
+      "capabilities": 127,
+      "source": {
+        "module": "main",
+        "path": "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/linux/real/error.xiao",
+        "text": "value = 0\nprint(10 // value)\n"
+      },
+      "output": "/root/23fix2-work/real/error",
+      "llvm_ir_output": "/root/23fix2-work/real/error.ll",
+      "toolchain": {
+        "clang": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/clang",
+        "llvm_as": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/llvm-as",
+        "llc": "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/llc",
+        "runtime_library": "/root/23fix2-target/debug/libxiao_runtime.a",
+        "native_static_libraries": [],
+        "rustc": "rustc",
+        "versions": {
+          "clang": "23.1.7",
+          "llvm_as": "23.1.7",
+          "llc": "23.1.7"
+        }
+      }
+    },
+    "exit": 0,
+    "responses": [
+      {
+        "type": "hello",
+        "request_id": "hello",
+        "accepted": true,
+        "protocol_version": 1,
+        "core_version": 1,
+        "versions": {
+          "protocol": 1,
+          "core": 1,
+          "language": "0.1.0",
+          "runtime_abi": 65561,
+          "frontend": 1,
+          "driver": 1,
+          "bytecode_format": 4,
+          "codegen": 33
+        },
+        "capabilities": [
+          "run",
+          "run_archive",
+          "run_xiaoc",
+          "arguments",
+          "verify",
+          "cache",
+          "test",
+          "build",
+          "build_archive",
+          "environment",
+          "package",
+          "repl_packages",
+          "cancel"
+        ],
+        "error": null
+      },
+      {
+        "type": "error",
+        "request_id": "error",
+        "error": {
+          "code": "X11-PROTOCOL-007",
+          "message_id": "x11.protocol.request",
+          "message": "无法查询 Rust 原生库清单：工具链不可用（rustc）：No such file or directory (os error 2)",
+          "text": "invalid protocol request: 无法查询 Rust 原生库清单：工具链不可用（rustc）：No such file or directory (os error 2)",
+          "phase": "protocol",
+          "next_step": "修正请求字段后重试",
+          "details": {}
+        },
+        "report": null,
+        "exit_code": 2
+      }
+    ],
+    "stderr_hex": "",
+    "status": "build-blocked"
+  }
+]
