@@ -1,5 +1,7 @@
 # 23B-1 实现候选与 Windows 续跑
 
+最新：[FIX2/3 observer manifest 与 COFF/map 修复](manifest-fix3.md)。失败 run 的 sdk-tool 是 llvm-config，macOS 将从固定 bottle 受控重建，禁止使用旧插件清单或跳过身份校验。
+
 最新续批：[产品探针补齐与 macOS 手动 dispatch](product-probe-followup.md)。包含三样本全矩阵、实际 Runtime/链接身份缓存变更和真实 opt 故障证据；macOS 仅准备工作流，尚未执行。
 
 2026-12-14 授权续批见[统计补丁与预算回填](continuation-20261214.md)及[独立差异复审材料](source-delta-review.md)。下文保留 12-13 发现缺口时的历史记录，当前统计补丁、成功差分与预算状态以续批页为准。

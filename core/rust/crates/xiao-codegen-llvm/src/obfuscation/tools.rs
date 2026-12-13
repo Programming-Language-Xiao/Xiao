@@ -1,4 +1,4 @@
-//! Compiled, fixed 23A tool manifests; local paths never enter content identity.
+//! Compiled observer-v1 manifests derived from fixed 23A tools and observed source.
 use super::{ObfuscationBuild, failure, file_digest};
 use crate::{BuildRequest, LlvmModule, Result};
 use serde::Deserialize;
@@ -16,6 +16,9 @@ struct File {
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct Manifest {
+    manifest_variant: String,
+    parameters_version: u8,
+    build_state: String,
     schema_version: u8,
     llvm: String,
     host: String,
@@ -91,6 +94,18 @@ pub(super) fn preflight(request: &BuildRequest, plan: &ObfuscationBuild) -> Resu
     };
     let manifest: Manifest = serde_json::from_str(raw).map_err(|_| failure(3, "fixed-manifest"))?;
     if manifest.schema_version != 1
+        || manifest.manifest_variant != "23b-observer-v1"
+        || manifest.parameters_version != 1
+        || manifest.build_state != "ready"
+        || manifest.source_manifest_sha256
+            != "7df20a09919dd8ad86fdc7f5bbcf6deebbfb54d9630d2a7620241aaa79e28c3e"
+        || manifest.applied_content_tree_sha256
+            != "4f5272bc396043942f33bb77617eb16d595a5b57ca01aa01e5c002d12014d3dc"
+        || manifest.patches
+            != [
+                "f54a85cd868fb7717d25e1a6ca3d8bac07d86aeefbcb05634dd78cc321ae6c2b",
+                "59848628553611302b3f3517b2670538698e99ebe2517389e9d236c1f8e5e329",
+            ]
         || manifest.llvm != "23.1.7"
         || manifest.source_commit != "fd20aaf2f8a14097b16552c0f8d7422cbe6105f1"
         || manifest.source_tree != "c18e4bc9fc2b770f7957dbbedddb15b32c7910ed"
@@ -163,7 +178,7 @@ pub(super) fn preflight(request: &BuildRequest, plan: &ObfuscationBuild) -> Resu
         plugin,
         linker: find("linker")?.path.clone(),
         link_directories: manifest.link_directories.clone(),
-        identity: json!({"llvm":manifest.llvm,"host":manifest.host,
+        identity: json!({"manifest_variant":manifest.manifest_variant,"parameters_version":manifest.parameters_version,"llvm":manifest.llvm,"host":manifest.host,
         "source_commit":manifest.source_commit,"source_tree":manifest.source_tree,
         "source_manifest_sha256":manifest.source_manifest_sha256,"patches":manifest.patches,"applied_content_tree_sha256":manifest.applied_content_tree_sha256,"abi":manifest.abi,"files":files,"budget":"23b-candidate-50x-64MiB-300s-1GiB-v1"}),
     })
@@ -264,12 +279,17 @@ mod tests {
     use super::*;
     #[test]
     fn real_opt_invalid_ir_and_missing_registration_fail_closed() {
-        let raw = if cfg!(windows) {
+        let raw = if cfg!(target_os = "macos") {
+            include_str!("macos.json")
+        } else if cfg!(windows) {
             include_str!("windows.json")
         } else {
             include_str!("linux.json")
         };
         let manifest: Manifest = serde_json::from_str(raw).unwrap();
+        if manifest.build_state != "ready" {
+            return;
+        }
         let opt = manifest
             .files
             .iter()

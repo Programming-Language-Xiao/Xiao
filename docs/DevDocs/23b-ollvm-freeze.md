@@ -1,5 +1,7 @@
 # 23B-0：混淆工具链与 CLI 设计冻结
 
+FIX2/3 实现状态见[observer manifest 与 COFF/map 回执](assets/23b/entry-20261213/manifest-fix3.md)：三平台显式 observer-v1，macOS 未生成受控新插件身份前拒绝；Windows 修复 `/Brepro` map 时间戳不一致采用 `/timestamp:0`，保持严格映像校验。macOS 待中枢重新 dispatch，未计通过。
+
 日期：2026-12-13。状态：**已按中枢决定更新设计冻结；等待中枢另开 23B-1，未授权本批产品实现或发布**。本批只写文档，不改 CLI、Runtime、ABI、registry，不 commit/push。下文“冻结”是后续实现的设计约束，不表示现有产品已支持。标作“待中枢/星崽决策”的项不得由实现 Agent 自行补定。
 
 23B-1 续批：用户已授权在当前工作区继续实现和验证，默认关闭、不发布、不 commit/push；上段为 23B-0 历史状态。协议/身份候选见[具体格式提案](assets/23b/entry-20261213/implementation-proposal.md)，本次进度和未覆盖见[23B-1 回执](assets/23b/entry-20261213/README.md)。固定插件缺实际变换计数，覆盖不可证必须失败关闭，不得把实现候选写成验收完成。

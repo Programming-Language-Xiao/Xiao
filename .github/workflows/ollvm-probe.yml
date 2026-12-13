@@ -78,6 +78,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          cmp "$OBF_RECEIPT/compiled-macos-manifest.json" core/rust/crates/xiao-codegen-llvm/src/obfuscation/macos.json
           bun install --frozen-lockfile
           cargo build --locked --manifest-path core/rust/Cargo.toml --config profile.dev.package.sha2.opt-level=3 -p xiao-driver --bin xiao-core -j 2 > "$OBF_RECEIPT/core-build.log" 2>&1
           cargo build --locked --release --manifest-path core/rust/Cargo.toml -p xiao-runtime --lib -j 2 > "$OBF_RECEIPT/runtime-build.log" 2>&1

@@ -712,7 +712,7 @@ impl Toolchain {
             }
             match target.object_format {
                 ObjectFormat::Coff => {
-                    args.push("-Wl,/include:xiao_obfuscation_identity,/Brepro".to_owned())
+                    args.push("-Wl,/include:xiao_obfuscation_identity,/timestamp:0".to_owned())
                 }
                 ObjectFormat::Elf => args.extend([
                     "-Wl,--undefined=xiao_obfuscation_identity".to_owned(),

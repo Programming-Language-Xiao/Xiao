@@ -1,0 +1,31 @@
+{
+  "records": [
+    {
+      "case": "missing-plugin",
+      "code": "X11-CLI-OBF-002",
+      "stage": "missing-tool",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_success_cache": true
+    },
+    {
+      "case": "wrong-plugin-identity-or-abi",
+      "code": "X11-CLI-OBF-003",
+      "stage": "dependency-digest",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_success_cache": true
+    },
+    {
+      "case": "zero-effective",
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_success_cache": true
+    }
+  ],
+  "complete": true,
+  "plugin_restored": true,
+  "original_plugin_sha256": "c48b517f4c225279d5f987ecfab9f8f4662159786a27213a140c8fcf346a8b5a"
+}
