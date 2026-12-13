@@ -35,6 +35,13 @@ struct ExtendedAssignment<'source> {
 impl<'source> TypeChecker<'source> {
     /// 检查一条顶层语句并更新名称环境。
     pub(super) fn check_statement(&mut self, statement: &Statement) {
+        let previous = self.current_statement.replace(statement.span());
+        self.check_statement_inner(statement);
+        self.current_statement = previous;
+    }
+
+    /// Dispatch with an explicit owner, restoring it after nested statements.
+    fn check_statement_inner(&mut self, statement: &Statement) {
         self.last_concurrency_flow = None;
         match statement {
             Statement::Expression { expression, .. } => {

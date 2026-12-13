@@ -34,6 +34,7 @@ impl<'source> TypeChecker<'source> {
                 ..
             } = statement
             {
+                let previous = self.current_statement.replace(statement.span());
                 self.register_function_signature(
                     *name,
                     parameters,
@@ -41,6 +42,7 @@ impl<'source> TypeChecker<'source> {
                     *span,
                     type_parameters,
                 );
+                self.current_statement = previous;
             }
         }
     }
@@ -776,7 +778,7 @@ impl<'source> TypeChecker<'source> {
                     error.to_string(),
                 );
             } else {
-                self.type_error_with_params(
+                self.pure_call_error_with_params(
                     FUNCTION_CALL_CODE,
                     message_id,
                     span,
@@ -798,11 +800,12 @@ impl<'source> TypeChecker<'source> {
 
     /// 追加一个调用参数诊断。
     pub(super) fn call_error(&mut self, span: SourceSpan, message: &str) {
-        self.type_error(
+        self.pure_call_error_with_params(
             FUNCTION_CALL_CODE,
             "x04.type.call_argument",
             span,
             message.to_string(),
+            [],
         );
     }
 }

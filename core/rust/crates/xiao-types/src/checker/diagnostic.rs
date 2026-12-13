@@ -108,15 +108,42 @@ impl<'source> TypeChecker<'source> {
         message: String,
         params: impl IntoIterator<Item = (String, DiagnosticParam)>,
     ) {
+        let pure = super::directives::is_pure_type_code(code, message_id);
+        self.classified_type_error((code, message_id), span, message, params, pure);
+    }
+
+    /// Report with an internal semantic category; no public diagnostic identity changes.
+    pub(super) fn classified_type_error(
+        &mut self,
+        identity: (&'static str, &'static str),
+        span: SourceSpan,
+        message: String,
+        params: impl IntoIterator<Item = (String, DiagnosticParam)>,
+        pure: bool,
+    ) {
+        let (code, message_id) = identity;
+        let file_type_error = pure || super::directives::is_file_type_code(code);
         // 同一编号、同一源码位置的诊断是重复上报：两条检查路径报告了同一件事，
         // 用户会在同一行看到两遍相同的错误。同一条错误只保留首次。
-        if self
+        if let Some(index) = self
             .diagnostics
             .iter()
-            .any(|existing| existing.code() == code && existing.span() == Some(span))
+            .position(|existing| existing.code() == code && existing.span() == Some(span))
         {
+            // A protected category always wins over a same-code/span pure error.
+            if !pure {
+                self.directive_owners[index] = None;
+            }
+            self.file_type_errors[index] &= file_type_error;
             return;
         }
+        let owner = if pure {
+            self.directive_owner(span)
+        } else {
+            None
+        };
+        self.directive_owners.push(owner);
+        self.file_type_errors.push(file_type_error);
         self.diagnostics.push(
             Diagnostic::new(code, message_id, Severity::Error, Some(span), message)
                 .with_params(params),

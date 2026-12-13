@@ -17,6 +17,8 @@ mod parser;
 mod selectors;
 /// Token、关键字和字面量类别。
 mod token;
+/// Structured type-check directives.
+mod type_directives;
 
 /// 重新导出 AST、声明和节点索引类型。
 pub use ast::{
@@ -37,3 +39,6 @@ pub use parser::{ParseDiagnostic, ParseResult, Parser, parse};
 pub use selectors::{IndexPath, PathSegment, RandomMode, Selector, SelectorItem};
 /// 重新导出 Token、关键字和词法诊断别名。
 pub use token::{KeywordKind, LexDiagnostic, Token, TokenKind};
+
+/// Type-check directives and statement ownership traversal.
+pub use type_directives::{TypeDirective, TypeDirectiveKind, statement_spans};

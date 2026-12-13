@@ -25,3 +25,7 @@ P2 声明回归位于 `tests/p2_declarations.rs` 和 `tests/p2_snapshots.rs`，C
 
 不做类型推断、运行时执行或终端输入处理；不得依赖 `xiao-types`、Runtime、VM、LLVM、
 CLI 或平台代码。词法错误通过 `xiao-diagnostics::Diagnostic` 输出稳定结构。
+
+批次 24：`src/type_directives.rs` 保存指令种类、注释 span、目标语句 span 和 AST 语句枚举；lexer 在独立注释行识别，parser 只在成功解析后绑定。测试见 `tests/type_directives.rs`。
+
+24 增量：文件首个非空行 `# @nochak` 以结构化指令保留；新增 X02/X03 静态类型类别过滤、逐行指令优先级及文件范围隔离，保护能力/限额和其他阶段。对应回归加入现有 `type_directives.rs`，不新增 registry 条目或 Runtime/ABI。

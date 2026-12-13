@@ -97,3 +97,7 @@ B4-4将wrapper的30条双路径测试迁为实际执行；`20o_b2_b4_cmath_libra
 删除应用源码后的协议/驱动器 `.xiaoc` / `.xar` 重放，以及float负零的子VM/XCON承载。
 原生O0/O3精确目标要求显式Runtime/LLVM工具链，不属于默认环境；边界回归同时保留未知官方模块拒绝，
 不修改容器、XCON或Runtime布局。`22c_vm_concurrency.rs`仍为29项。
+
+批次 24：`type_directives.rs` 验证生产协议 JSON、VM/原生前端一致、并发消费/参数限额、运行时异常和 .xar 重放身份。真实原生执行测试须显式提供 LLVM/Runtime 环境并使用 `--ignored`。
+
+24 增量：文件首个非空行 `# @nochak` 以结构化指令保留；新增 X02/X03 静态类型类别过滤、逐行指令优先级及文件范围隔离，保护能力/限额和其他阶段。对应回归加入现有 `type_directives.rs`，不新增 registry 条目或 Runtime/ABI。

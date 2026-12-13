@@ -14,6 +14,8 @@ use crate::token::{KeywordKind, LexDiagnostic, Token, TokenKind};
 /// 一次完整词法扫描的结果。
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct LexResult {
+    /// Directives recognized on standalone comment lines.
+    pub type_directives: Vec<crate::TypeDirective>,
     /// 按源码顺序产生的 Token（包含 Invalid 和 Eof）。
     pub tokens: Vec<Token>,
     /// 扫描过程中收集的诊断。
@@ -62,6 +64,9 @@ pub struct Lexer<'source> {
     delimiters: Vec<OpenDelimiter>,
     at_line_start: bool,
     emitted_eof: bool,
+    /// 前面是否已经出现非空物理行（包括注释）。
+    seen_nonempty_line: bool,
+    type_directives: Vec<crate::TypeDirective>,
 }
 
 impl<'source> Lexer<'source> {
@@ -77,6 +82,8 @@ impl<'source> Lexer<'source> {
             delimiters: Vec::new(),
             at_line_start: true,
             emitted_eof: false,
+            seen_nonempty_line: false,
+            type_directives: Vec::new(),
         }
     }
 
@@ -202,6 +209,7 @@ impl<'source> Lexer<'source> {
             }
         }
         LexResult {
+            type_directives: self.type_directives,
             tokens,
             diagnostics: self.diagnostics,
         }
@@ -222,17 +230,38 @@ impl<'source> Lexer<'source> {
             return;
         }
         if bytes.get(self.offset) == Some(&b'#') {
+            let first_nonempty_line = !self.seen_nonempty_line;
+            self.seen_nonempty_line = true;
             if starts_doc_comment(bytes, self.offset) {
                 let token = self.scan_doc_comment();
                 self.pending.push_back(token);
                 self.at_line_start = false;
             } else {
+                let start = self.offset;
                 self.skip_line_comment();
+                if self.delimiters.is_empty() {
+                    let text = self.source.text()[start + 1..self.offset].trim_matches([' ', '\t']);
+                    let kind = match text {
+                        "@nochak" if first_nonempty_line => Some(crate::TypeDirectiveKind::Nochak),
+                        "@ignore-type" => Some(crate::TypeDirectiveKind::Ignore),
+                        "@expect-type-error" => Some(crate::TypeDirectiveKind::Expect),
+                        _ => None,
+                    };
+                    if let Some(kind) = kind {
+                        self.type_directives.push(crate::TypeDirective {
+                            kind,
+                            span: self.source.span(start, self.offset).expect("comment span"),
+                            indentation: logical_width,
+                            target: None,
+                        });
+                    }
+                }
                 // 保持行首状态，下一轮会发出该行的 Newline 或处理 EOF。
             }
             return;
         }
 
+        self.seen_nonempty_line = true;
         if self.delimiters.is_empty() {
             self.apply_indentation(whitespace_start, self.offset, logical_width);
         }

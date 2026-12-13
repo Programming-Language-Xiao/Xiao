@@ -36,6 +36,9 @@ mod conversion;
 /// 类型诊断与运行时检查标记上报。
 #[path = "checker/diagnostic.rs"]
 mod diagnostic;
+/// Directive ownership, classification and final filtering.
+#[path = "checker/directives.rs"]
+mod directives;
 /// 表达式类型检查、运算推导和调用检查。
 #[path = "checker/expression.rs"]
 mod expression;
@@ -96,6 +99,12 @@ pub struct TypeChecker<'source> {
     /// 等类型推断完成后核对容器和擦除类型参数中的值。
     data_storage_checks: Vec<(SourceSpan, Type)>,
     diagnostics: Vec<Diagnostic>,
+    /// Pure static errors and their owning AST statement, parallel to diagnostics.
+    directive_owners: Vec<Option<SourceSpan>>,
+    /// 文件级豁免允许过滤的内部静态类别，与诊断数组平行。
+    file_type_errors: Vec<bool>,
+    statement_spans: Vec<SourceSpan>,
+    current_statement: Option<SourceSpan>,
     nodes: Vec<TypedNode>,
     /// 已确定为lint/lfloat的表达式区间；值求值只能交给共享Runtime。
     runtime_numeric_spans: BTreeSet<(usize, usize)>,
@@ -191,6 +200,10 @@ impl<'source> TypeChecker<'source> {
             resource_parameters: Vec::new(),
             data_storage_checks: Vec::new(),
             diagnostics: Vec::new(),
+            directive_owners: Vec::new(),
+            file_type_errors: Vec::new(),
+            statement_spans: Vec::new(),
+            current_statement: None,
             nodes: Vec::new(),
             runtime_numeric_spans: BTreeSet::new(),
             runtime_checks: Vec::new(),
@@ -536,6 +549,7 @@ impl<'source> TypeChecker<'source> {
     /// 使用当前环境检查整个程序并返回结果。
     #[must_use]
     pub fn check_program(mut self, program: &Program) -> TypeCheckResult {
+        self.statement_spans = xiao_syntax::statement_spans(&program.statements);
         self.collect_mutating_functions(&program.statements);
         self.register_top_level_functions(&program.statements);
         self.register_top_level_tables(&program.statements);
@@ -549,6 +563,7 @@ impl<'source> TypeChecker<'source> {
         for node in &mut self.nodes {
             node.ty = self.context.apply(&node.ty);
         }
+        self.apply_type_directives(program);
         TypeCheckResult {
             nodes: self.nodes,
             diagnostics: self.diagnostics,
