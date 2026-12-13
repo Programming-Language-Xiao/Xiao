@@ -1,5 +1,9 @@
 # 23B-1 实现候选与 Windows 续跑
 
+当前状态：[macOS 产品 CLI 成功回填](macos/README.md)，run `49156803838`/attempt1，product-arm64 与 macos-arm64 均 success；product_complete 和 real_opt_faults_complete 均 true，release_ready=false。下文“macOS 未执行/待 dispatch”均为历次修复历史，不代表当前实测状态。
+
+三平台有限产品证据现已具备：Windows [真实CLI三样本/身份/种子/缓存/失败关闭](windows-fix3-cli.json)及[三样本全矩阵](windows-three-product-matrix.json)；Linux [真实产品核心三样本/种子/缓存](linux-fix3-observer.json)及[全矩阵](linux-three-product-matrix.json)；macOS [真实CLI全矩阵与额外检查](macos/product.json)。Linux 本地证据入口是产品协议/driver，不冒充其全部已由CLI外壳运行；macOS已真实执行xiao build外壳。全物料缓存、产品端到端故障矩阵、独立复审仍未完成，性能留23C，不宣称发布就绪。
+
 最新：[FIX2/3 observer manifest 与 COFF/map 修复](manifest-fix3.md)。失败 run 的 sdk-tool 是 llvm-config，macOS 将从固定 bottle 受控重建，禁止使用旧插件清单或跳过身份校验。
 
 最新续批：[产品探针补齐与 macOS 手动 dispatch](product-probe-followup.md)。包含三样本全矩阵、实际 Runtime/链接身份缓存变更和真实 opt 故障证据；macOS 仅准备工作流，尚未执行。

@@ -1,0 +1,1538 @@
+{
+  "scope": "actual-xiao-build-cli",
+  "core_sha256": "599c15ae30804a773e00a1ee046565bcf29bbc50867368b5dadb786b3a211876",
+  "runtime_sha256": "2a5eaca06dc0a89a9941f17bda0619d014a5d80dc9e67d2f886ff303221f5d64",
+  "records": [
+    {
+      "case": "control-O0-plain",
+      "level": 0,
+      "passes": [],
+      "exit": 0,
+      "code": null,
+      "stage": null,
+      "stdout_hex": "300a300a310a310a",
+      "stderr_hex": "",
+      "runtime_exit": 0
+    },
+    {
+      "case": "control-O0-sub",
+      "level": 0,
+      "passes": [
+        "sub"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_new_success_cache": true
+    },
+    {
+      "case": "control-O0-bcf",
+      "level": 0,
+      "passes": [
+        "bcf"
+      ],
+      "exit": 0,
+      "code": null,
+      "stage": null,
+      "semantic_equal": true,
+      "exe_sha256": "ca2c743ae3fa4810cbbf07ee60f38d250de19589f5841ca304cd916b21cbb422",
+      "identity_readback": true,
+      "cache_hit": false,
+      "stdout_hex": "300a300a310a310a",
+      "stderr_hex": "",
+      "runtime_exit": 0
+    },
+    {
+      "case": "control-O0-sub-bcf",
+      "level": 0,
+      "passes": [
+        "sub",
+        "bcf"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_new_success_cache": true
+    },
+    {
+      "case": "control-O0-fla",
+      "level": 0,
+      "passes": [
+        "fla"
+      ],
+      "exit": 0,
+      "code": null,
+      "stage": null,
+      "semantic_equal": true,
+      "exe_sha256": "255029947ded6d9b87417dee57a5fac23d50ab3643b669ea87ca931d9f90a03b",
+      "identity_readback": true,
+      "cache_hit": false,
+      "stdout_hex": "300a300a310a310a",
+      "stderr_hex": "",
+      "runtime_exit": 0
+    },
+    {
+      "case": "control-O0-sub-fla",
+      "level": 0,
+      "passes": [
+        "sub",
+        "fla"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_new_success_cache": true
+    },
+    {
+      "case": "control-O0-bcf-fla",
+      "level": 0,
+      "passes": [
+        "bcf",
+        "fla"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_new_success_cache": true
+    },
+    {
+      "case": "control-O0-sub-bcf-fla",
+      "level": 0,
+      "passes": [
+        "sub",
+        "bcf",
+        "fla"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_new_success_cache": true
+    },
+    {
+      "case": "control-O1-plain",
+      "level": 1,
+      "passes": [],
+      "exit": 0,
+      "code": null,
+      "stage": null,
+      "stdout_hex": "300a300a310a310a",
+      "stderr_hex": "",
+      "runtime_exit": 0
+    },
+    {
+      "case": "control-O1-sub",
+      "level": 1,
+      "passes": [
+        "sub"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_new_success_cache": true
+    },
+    {
+      "case": "control-O1-bcf",
+      "level": 1,
+      "passes": [
+        "bcf"
+      ],
+      "exit": 0,
+      "code": null,
+      "stage": null,
+      "semantic_equal": true,
+      "exe_sha256": "650eefd905659ec55c7db90125d6c427a8661c320273cdbbb2dc1430417d4d8f",
+      "identity_readback": true,
+      "cache_hit": false,
+      "stdout_hex": "300a300a310a310a",
+      "stderr_hex": "",
+      "runtime_exit": 0
+    },
+    {
+      "case": "control-O1-sub-bcf",
+      "level": 1,
+      "passes": [
+        "sub",
+        "bcf"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_new_success_cache": true
+    },
+    {
+      "case": "control-O1-fla",
+      "level": 1,
+      "passes": [
+        "fla"
+      ],
+      "exit": 0,
+      "code": null,
+      "stage": null,
+      "semantic_equal": true,
+      "exe_sha256": "6fbd39f1fd3cb74107c56d96cc4b3d3ed781e3cd561860b8a9ccd6549d89de7a",
+      "identity_readback": true,
+      "cache_hit": false,
+      "stdout_hex": "300a300a310a310a",
+      "stderr_hex": "",
+      "runtime_exit": 0
+    },
+    {
+      "case": "control-O1-sub-fla",
+      "level": 1,
+      "passes": [
+        "sub",
+        "fla"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_new_success_cache": true
+    },
+    {
+      "case": "control-O1-bcf-fla",
+      "level": 1,
+      "passes": [
+        "bcf",
+        "fla"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_new_success_cache": true
+    },
+    {
+      "case": "control-O1-sub-bcf-fla",
+      "level": 1,
+      "passes": [
+        "sub",
+        "bcf",
+        "fla"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_new_success_cache": true
+    },
+    {
+      "case": "control-O2-plain",
+      "level": 2,
+      "passes": [],
+      "exit": 0,
+      "code": null,
+      "stage": null,
+      "stdout_hex": "300a300a310a310a",
+      "stderr_hex": "",
+      "runtime_exit": 0
+    },
+    {
+      "case": "control-O2-sub",
+      "level": 2,
+      "passes": [
+        "sub"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_new_success_cache": true
+    },
+    {
+      "case": "control-O2-bcf",
+      "level": 2,
+      "passes": [
+        "bcf"
+      ],
+      "exit": 0,
+      "code": null,
+      "stage": null,
+      "semantic_equal": true,
+      "exe_sha256": "dba35a01d43e6e449e4565d7fac58fc5c3b61f849144201bb0157d5bf8f1a24a",
+      "identity_readback": true,
+      "cache_hit": false,
+      "stdout_hex": "300a300a310a310a",
+      "stderr_hex": "",
+      "runtime_exit": 0
+    },
+    {
+      "case": "control-O2-sub-bcf",
+      "level": 2,
+      "passes": [
+        "sub",
+        "bcf"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_new_success_cache": true
+    },
+    {
+      "case": "control-O2-fla",
+      "level": 2,
+      "passes": [
+        "fla"
+      ],
+      "exit": 0,
+      "code": null,
+      "stage": null,
+      "semantic_equal": true,
+      "exe_sha256": "f6bc42537ff4c2caf3fd292ecff980d15217c07aad14551b6e2863a7faa729b1",
+      "identity_readback": true,
+      "cache_hit": false,
+      "stdout_hex": "300a300a310a310a",
+      "stderr_hex": "",
+      "runtime_exit": 0
+    },
+    {
+      "case": "control-O2-sub-fla",
+      "level": 2,
+      "passes": [
+        "sub",
+        "fla"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_new_success_cache": true
+    },
+    {
+      "case": "control-O2-bcf-fla",
+      "level": 2,
+      "passes": [
+        "bcf",
+        "fla"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_new_success_cache": true
+    },
+    {
+      "case": "control-O2-sub-bcf-fla",
+      "level": 2,
+      "passes": [
+        "sub",
+        "bcf",
+        "fla"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_new_success_cache": true
+    },
+    {
+      "case": "control-O3-plain",
+      "level": 3,
+      "passes": [],
+      "exit": 0,
+      "code": null,
+      "stage": null,
+      "stdout_hex": "300a300a310a310a",
+      "stderr_hex": "",
+      "runtime_exit": 0
+    },
+    {
+      "case": "control-O3-sub",
+      "level": 3,
+      "passes": [
+        "sub"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_new_success_cache": true
+    },
+    {
+      "case": "control-O3-bcf",
+      "level": 3,
+      "passes": [
+        "bcf"
+      ],
+      "exit": 0,
+      "code": null,
+      "stage": null,
+      "semantic_equal": true,
+      "exe_sha256": "cfb7f9c31622af7bc281669c7a7505200981285c8cb5fecbac20533c07313463",
+      "identity_readback": true,
+      "cache_hit": false,
+      "stdout_hex": "300a300a310a310a",
+      "stderr_hex": "",
+      "runtime_exit": 0
+    },
+    {
+      "case": "control-O3-sub-bcf",
+      "level": 3,
+      "passes": [
+        "sub",
+        "bcf"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_new_success_cache": true
+    },
+    {
+      "case": "control-O3-fla",
+      "level": 3,
+      "passes": [
+        "fla"
+      ],
+      "exit": 0,
+      "code": null,
+      "stage": null,
+      "semantic_equal": true,
+      "exe_sha256": "60d7c635c1f42517ff8c8d0633b0f347831a8ea16c5352ff54d87b0eb359f896",
+      "identity_readback": true,
+      "cache_hit": false,
+      "stdout_hex": "300a300a310a310a",
+      "stderr_hex": "",
+      "runtime_exit": 0
+    },
+    {
+      "case": "control-O3-sub-fla",
+      "level": 3,
+      "passes": [
+        "sub",
+        "fla"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_new_success_cache": true
+    },
+    {
+      "case": "control-O3-bcf-fla",
+      "level": 3,
+      "passes": [
+        "bcf",
+        "fla"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_new_success_cache": true
+    },
+    {
+      "case": "control-O3-sub-bcf-fla",
+      "level": 3,
+      "passes": [
+        "sub",
+        "bcf",
+        "fla"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_new_success_cache": true
+    },
+    {
+      "case": "denied-O0-plain",
+      "level": 0,
+      "passes": [],
+      "exit": 0,
+      "code": null,
+      "stage": null,
+      "stdout_hex": "",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303236206d6573736167655f69643d72756e74696d652e6361706162696c6974795f756e617661696c61626c6520706172616d733d7b7d207370616e3d33382e2e353420657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3032365d3a20e5bd93e5898de883bde58a9be4b88ae4b88be69687e4b88de58581e8aeb8e6ada4e5a496e983a8e6938de4bd9c0a61742062797465732033382e2e35340a6174207374646c69622e656e763a3a676574202855736572290a",
+      "runtime_exit": 3
+    },
+    {
+      "case": "denied-O0-sub",
+      "level": 0,
+      "passes": [
+        "sub"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_new_success_cache": true
+    },
+    {
+      "case": "denied-O0-bcf",
+      "level": 0,
+      "passes": [
+        "bcf"
+      ],
+      "exit": 0,
+      "code": null,
+      "stage": null,
+      "semantic_equal": true,
+      "exe_sha256": "8adb5489a8fb71ef1adc6989de63b7f587f2dd5072b35c6b93b85a5298008dad",
+      "identity_readback": true,
+      "cache_hit": false,
+      "stdout_hex": "",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303236206d6573736167655f69643d72756e74696d652e6361706162696c6974795f756e617661696c61626c6520706172616d733d7b7d207370616e3d33382e2e353420657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3032365d3a20e5bd93e5898de883bde58a9be4b88ae4b88be69687e4b88de58581e8aeb8e6ada4e5a496e983a8e6938de4bd9c0a61742062797465732033382e2e35340a6174207374646c69622e656e763a3a676574202855736572290a",
+      "runtime_exit": 3
+    },
+    {
+      "case": "denied-O0-sub-bcf",
+      "level": 0,
+      "passes": [
+        "sub",
+        "bcf"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_new_success_cache": true
+    },
+    {
+      "case": "denied-O0-fla",
+      "level": 0,
+      "passes": [
+        "fla"
+      ],
+      "exit": 0,
+      "code": null,
+      "stage": null,
+      "semantic_equal": true,
+      "exe_sha256": "8b82573250ae80ff245dddaa954e58ad673248ee5e6ccbcf204c96a7b8c67e7c",
+      "identity_readback": true,
+      "cache_hit": false,
+      "stdout_hex": "",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303236206d6573736167655f69643d72756e74696d652e6361706162696c6974795f756e617661696c61626c6520706172616d733d7b7d207370616e3d33382e2e353420657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3032365d3a20e5bd93e5898de883bde58a9be4b88ae4b88be69687e4b88de58581e8aeb8e6ada4e5a496e983a8e6938de4bd9c0a61742062797465732033382e2e35340a6174207374646c69622e656e763a3a676574202855736572290a",
+      "runtime_exit": 3
+    },
+    {
+      "case": "denied-O0-sub-fla",
+      "level": 0,
+      "passes": [
+        "sub",
+        "fla"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_new_success_cache": true
+    },
+    {
+      "case": "denied-O0-bcf-fla",
+      "level": 0,
+      "passes": [
+        "bcf",
+        "fla"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_new_success_cache": true
+    },
+    {
+      "case": "denied-O0-sub-bcf-fla",
+      "level": 0,
+      "passes": [
+        "sub",
+        "bcf",
+        "fla"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_new_success_cache": true
+    },
+    {
+      "case": "denied-O1-plain",
+      "level": 1,
+      "passes": [],
+      "exit": 0,
+      "code": null,
+      "stage": null,
+      "stdout_hex": "",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303236206d6573736167655f69643d72756e74696d652e6361706162696c6974795f756e617661696c61626c6520706172616d733d7b7d207370616e3d33382e2e353420657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3032365d3a20e5bd93e5898de883bde58a9be4b88ae4b88be69687e4b88de58581e8aeb8e6ada4e5a496e983a8e6938de4bd9c0a61742062797465732033382e2e35340a6174207374646c69622e656e763a3a676574202855736572290a",
+      "runtime_exit": 3
+    },
+    {
+      "case": "denied-O1-sub",
+      "level": 1,
+      "passes": [
+        "sub"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_new_success_cache": true
+    },
+    {
+      "case": "denied-O1-bcf",
+      "level": 1,
+      "passes": [
+        "bcf"
+      ],
+      "exit": 0,
+      "code": null,
+      "stage": null,
+      "semantic_equal": true,
+      "exe_sha256": "e16c69c7d98795c716cb0f7255527bd4c7591f70bfeda6c80e837e5e43991074",
+      "identity_readback": true,
+      "cache_hit": false,
+      "stdout_hex": "",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303236206d6573736167655f69643d72756e74696d652e6361706162696c6974795f756e617661696c61626c6520706172616d733d7b7d207370616e3d33382e2e353420657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3032365d3a20e5bd93e5898de883bde58a9be4b88ae4b88be69687e4b88de58581e8aeb8e6ada4e5a496e983a8e6938de4bd9c0a61742062797465732033382e2e35340a6174207374646c69622e656e763a3a676574202855736572290a",
+      "runtime_exit": 3
+    },
+    {
+      "case": "denied-O1-sub-bcf",
+      "level": 1,
+      "passes": [
+        "sub",
+        "bcf"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_new_success_cache": true
+    },
+    {
+      "case": "denied-O1-fla",
+      "level": 1,
+      "passes": [
+        "fla"
+      ],
+      "exit": 0,
+      "code": null,
+      "stage": null,
+      "semantic_equal": true,
+      "exe_sha256": "945e1c7aff552749c0242fe5abdd4e9e6d118e011ab720becc02749122306453",
+      "identity_readback": true,
+      "cache_hit": false,
+      "stdout_hex": "",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303236206d6573736167655f69643d72756e74696d652e6361706162696c6974795f756e617661696c61626c6520706172616d733d7b7d207370616e3d33382e2e353420657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3032365d3a20e5bd93e5898de883bde58a9be4b88ae4b88be69687e4b88de58581e8aeb8e6ada4e5a496e983a8e6938de4bd9c0a61742062797465732033382e2e35340a6174207374646c69622e656e763a3a676574202855736572290a",
+      "runtime_exit": 3
+    },
+    {
+      "case": "denied-O1-sub-fla",
+      "level": 1,
+      "passes": [
+        "sub",
+        "fla"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_new_success_cache": true
+    },
+    {
+      "case": "denied-O1-bcf-fla",
+      "level": 1,
+      "passes": [
+        "bcf",
+        "fla"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_new_success_cache": true
+    },
+    {
+      "case": "denied-O1-sub-bcf-fla",
+      "level": 1,
+      "passes": [
+        "sub",
+        "bcf",
+        "fla"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_new_success_cache": true
+    },
+    {
+      "case": "denied-O2-plain",
+      "level": 2,
+      "passes": [],
+      "exit": 0,
+      "code": null,
+      "stage": null,
+      "stdout_hex": "",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303236206d6573736167655f69643d72756e74696d652e6361706162696c6974795f756e617661696c61626c6520706172616d733d7b7d207370616e3d33382e2e353420657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3032365d3a20e5bd93e5898de883bde58a9be4b88ae4b88be69687e4b88de58581e8aeb8e6ada4e5a496e983a8e6938de4bd9c0a61742062797465732033382e2e35340a6174207374646c69622e656e763a3a676574202855736572290a",
+      "runtime_exit": 3
+    },
+    {
+      "case": "denied-O2-sub",
+      "level": 2,
+      "passes": [
+        "sub"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_new_success_cache": true
+    },
+    {
+      "case": "denied-O2-bcf",
+      "level": 2,
+      "passes": [
+        "bcf"
+      ],
+      "exit": 0,
+      "code": null,
+      "stage": null,
+      "semantic_equal": true,
+      "exe_sha256": "b646d0a69b93436edd23cf41ac1c05a25b78e9ea6302af246ffcbb2af9c0fc9c",
+      "identity_readback": true,
+      "cache_hit": false,
+      "stdout_hex": "",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303236206d6573736167655f69643d72756e74696d652e6361706162696c6974795f756e617661696c61626c6520706172616d733d7b7d207370616e3d33382e2e353420657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3032365d3a20e5bd93e5898de883bde58a9be4b88ae4b88be69687e4b88de58581e8aeb8e6ada4e5a496e983a8e6938de4bd9c0a61742062797465732033382e2e35340a6174207374646c69622e656e763a3a676574202855736572290a",
+      "runtime_exit": 3
+    },
+    {
+      "case": "denied-O2-sub-bcf",
+      "level": 2,
+      "passes": [
+        "sub",
+        "bcf"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_new_success_cache": true
+    },
+    {
+      "case": "denied-O2-fla",
+      "level": 2,
+      "passes": [
+        "fla"
+      ],
+      "exit": 0,
+      "code": null,
+      "stage": null,
+      "semantic_equal": true,
+      "exe_sha256": "7477662fb8f969ae9dbc9013685573739871cc85dd6351d6bbbdceefa6e9f32f",
+      "identity_readback": true,
+      "cache_hit": false,
+      "stdout_hex": "",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303236206d6573736167655f69643d72756e74696d652e6361706162696c6974795f756e617661696c61626c6520706172616d733d7b7d207370616e3d33382e2e353420657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3032365d3a20e5bd93e5898de883bde58a9be4b88ae4b88be69687e4b88de58581e8aeb8e6ada4e5a496e983a8e6938de4bd9c0a61742062797465732033382e2e35340a6174207374646c69622e656e763a3a676574202855736572290a",
+      "runtime_exit": 3
+    },
+    {
+      "case": "denied-O2-sub-fla",
+      "level": 2,
+      "passes": [
+        "sub",
+        "fla"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_new_success_cache": true
+    },
+    {
+      "case": "denied-O2-bcf-fla",
+      "level": 2,
+      "passes": [
+        "bcf",
+        "fla"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_new_success_cache": true
+    },
+    {
+      "case": "denied-O2-sub-bcf-fla",
+      "level": 2,
+      "passes": [
+        "sub",
+        "bcf",
+        "fla"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_new_success_cache": true
+    },
+    {
+      "case": "denied-O3-plain",
+      "level": 3,
+      "passes": [],
+      "exit": 0,
+      "code": null,
+      "stage": null,
+      "stdout_hex": "",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303236206d6573736167655f69643d72756e74696d652e6361706162696c6974795f756e617661696c61626c6520706172616d733d7b7d207370616e3d33382e2e353420657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3032365d3a20e5bd93e5898de883bde58a9be4b88ae4b88be69687e4b88de58581e8aeb8e6ada4e5a496e983a8e6938de4bd9c0a61742062797465732033382e2e35340a6174207374646c69622e656e763a3a676574202855736572290a",
+      "runtime_exit": 3
+    },
+    {
+      "case": "denied-O3-sub",
+      "level": 3,
+      "passes": [
+        "sub"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_new_success_cache": true
+    },
+    {
+      "case": "denied-O3-bcf",
+      "level": 3,
+      "passes": [
+        "bcf"
+      ],
+      "exit": 0,
+      "code": null,
+      "stage": null,
+      "semantic_equal": true,
+      "exe_sha256": "26a9593b96370a23792f2371b52894f75db0d46366136998aa3d04fee40a6a03",
+      "identity_readback": true,
+      "cache_hit": false,
+      "stdout_hex": "",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303236206d6573736167655f69643d72756e74696d652e6361706162696c6974795f756e617661696c61626c6520706172616d733d7b7d207370616e3d33382e2e353420657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3032365d3a20e5bd93e5898de883bde58a9be4b88ae4b88be69687e4b88de58581e8aeb8e6ada4e5a496e983a8e6938de4bd9c0a61742062797465732033382e2e35340a6174207374646c69622e656e763a3a676574202855736572290a",
+      "runtime_exit": 3
+    },
+    {
+      "case": "denied-O3-sub-bcf",
+      "level": 3,
+      "passes": [
+        "sub",
+        "bcf"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_new_success_cache": true
+    },
+    {
+      "case": "denied-O3-fla",
+      "level": 3,
+      "passes": [
+        "fla"
+      ],
+      "exit": 0,
+      "code": null,
+      "stage": null,
+      "semantic_equal": true,
+      "exe_sha256": "ba9d9ce1ff4f3e0f48f680a175312741490405ee5b67f643c98514b94f077aac",
+      "identity_readback": true,
+      "cache_hit": false,
+      "stdout_hex": "",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303236206d6573736167655f69643d72756e74696d652e6361706162696c6974795f756e617661696c61626c6520706172616d733d7b7d207370616e3d33382e2e353420657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3032365d3a20e5bd93e5898de883bde58a9be4b88ae4b88be69687e4b88de58581e8aeb8e6ada4e5a496e983a8e6938de4bd9c0a61742062797465732033382e2e35340a6174207374646c69622e656e763a3a676574202855736572290a",
+      "runtime_exit": 3
+    },
+    {
+      "case": "denied-O3-sub-fla",
+      "level": 3,
+      "passes": [
+        "sub",
+        "fla"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_new_success_cache": true
+    },
+    {
+      "case": "denied-O3-bcf-fla",
+      "level": 3,
+      "passes": [
+        "bcf",
+        "fla"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_new_success_cache": true
+    },
+    {
+      "case": "denied-O3-sub-bcf-fla",
+      "level": 3,
+      "passes": [
+        "sub",
+        "bcf",
+        "fla"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_new_success_cache": true
+    },
+    {
+      "case": "error-O0-plain",
+      "level": 0,
+      "passes": [],
+      "exit": 0,
+      "code": null,
+      "stage": null,
+      "stdout_hex": "",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303133206d6573736167655f69643d72756e74696d652e6469766973696f6e5f62795f7a65726f20706172616d733d7b226f70657261746f72223a205465787428222f2f22297d207370616e3d31362e2e323720657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3031335d3a20e999a4e695b0e4b88de883bde4b8bae99bb60a61742062797465732031362e2e32370a",
+      "runtime_exit": 3
+    },
+    {
+      "case": "error-O0-sub",
+      "level": 0,
+      "passes": [
+        "sub"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_new_success_cache": true
+    },
+    {
+      "case": "error-O0-bcf",
+      "level": 0,
+      "passes": [
+        "bcf"
+      ],
+      "exit": 0,
+      "code": null,
+      "stage": null,
+      "semantic_equal": true,
+      "exe_sha256": "f11ec5072447a64370a83e61e8c981b9039be0538ba9a0c2c8ded11fc3b50d2e",
+      "identity_readback": true,
+      "cache_hit": false,
+      "stdout_hex": "",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303133206d6573736167655f69643d72756e74696d652e6469766973696f6e5f62795f7a65726f20706172616d733d7b226f70657261746f72223a205465787428222f2f22297d207370616e3d31362e2e323720657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3031335d3a20e999a4e695b0e4b88de883bde4b8bae99bb60a61742062797465732031362e2e32370a",
+      "runtime_exit": 3
+    },
+    {
+      "case": "error-O0-sub-bcf",
+      "level": 0,
+      "passes": [
+        "sub",
+        "bcf"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_new_success_cache": true
+    },
+    {
+      "case": "error-O0-fla",
+      "level": 0,
+      "passes": [
+        "fla"
+      ],
+      "exit": 0,
+      "code": null,
+      "stage": null,
+      "semantic_equal": true,
+      "exe_sha256": "ac472b2173c6952ef352b383215418e19f50d77fcdaca73a005a21ef68b3d967",
+      "identity_readback": true,
+      "cache_hit": false,
+      "stdout_hex": "",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303133206d6573736167655f69643d72756e74696d652e6469766973696f6e5f62795f7a65726f20706172616d733d7b226f70657261746f72223a205465787428222f2f22297d207370616e3d31362e2e323720657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3031335d3a20e999a4e695b0e4b88de883bde4b8bae99bb60a61742062797465732031362e2e32370a",
+      "runtime_exit": 3
+    },
+    {
+      "case": "error-O0-sub-fla",
+      "level": 0,
+      "passes": [
+        "sub",
+        "fla"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_new_success_cache": true
+    },
+    {
+      "case": "error-O0-bcf-fla",
+      "level": 0,
+      "passes": [
+        "bcf",
+        "fla"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_new_success_cache": true
+    },
+    {
+      "case": "error-O0-sub-bcf-fla",
+      "level": 0,
+      "passes": [
+        "sub",
+        "bcf",
+        "fla"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_new_success_cache": true
+    },
+    {
+      "case": "error-O1-plain",
+      "level": 1,
+      "passes": [],
+      "exit": 0,
+      "code": null,
+      "stage": null,
+      "stdout_hex": "",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303133206d6573736167655f69643d72756e74696d652e6469766973696f6e5f62795f7a65726f20706172616d733d7b226f70657261746f72223a205465787428222f2f22297d207370616e3d31362e2e323720657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3031335d3a20e999a4e695b0e4b88de883bde4b8bae99bb60a61742062797465732031362e2e32370a",
+      "runtime_exit": 3
+    },
+    {
+      "case": "error-O1-sub",
+      "level": 1,
+      "passes": [
+        "sub"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_new_success_cache": true
+    },
+    {
+      "case": "error-O1-bcf",
+      "level": 1,
+      "passes": [
+        "bcf"
+      ],
+      "exit": 0,
+      "code": null,
+      "stage": null,
+      "semantic_equal": true,
+      "exe_sha256": "fa6573e0e2cdb7feabfc5940010886edd2627a26136f4f0181a9a0ea64286e2c",
+      "identity_readback": true,
+      "cache_hit": false,
+      "stdout_hex": "",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303133206d6573736167655f69643d72756e74696d652e6469766973696f6e5f62795f7a65726f20706172616d733d7b226f70657261746f72223a205465787428222f2f22297d207370616e3d31362e2e323720657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3031335d3a20e999a4e695b0e4b88de883bde4b8bae99bb60a61742062797465732031362e2e32370a",
+      "runtime_exit": 3
+    },
+    {
+      "case": "error-O1-sub-bcf",
+      "level": 1,
+      "passes": [
+        "sub",
+        "bcf"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_new_success_cache": true
+    },
+    {
+      "case": "error-O1-fla",
+      "level": 1,
+      "passes": [
+        "fla"
+      ],
+      "exit": 0,
+      "code": null,
+      "stage": null,
+      "semantic_equal": true,
+      "exe_sha256": "36b70bae52f7690d34eb1b155df91082efc50f8a4120557a3a7d8e8f8a7dcebe",
+      "identity_readback": true,
+      "cache_hit": false,
+      "stdout_hex": "",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303133206d6573736167655f69643d72756e74696d652e6469766973696f6e5f62795f7a65726f20706172616d733d7b226f70657261746f72223a205465787428222f2f22297d207370616e3d31362e2e323720657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3031335d3a20e999a4e695b0e4b88de883bde4b8bae99bb60a61742062797465732031362e2e32370a",
+      "runtime_exit": 3
+    },
+    {
+      "case": "error-O1-sub-fla",
+      "level": 1,
+      "passes": [
+        "sub",
+        "fla"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_new_success_cache": true
+    },
+    {
+      "case": "error-O1-bcf-fla",
+      "level": 1,
+      "passes": [
+        "bcf",
+        "fla"
+      ],
+      "exit": 0,
+      "code": null,
+      "stage": null,
+      "semantic_equal": true,
+      "exe_sha256": "15e0ae0b4c64f97ef34bc2967eb60c5a44c34fca68a8af08f03bc32a9244c082",
+      "identity_readback": true,
+      "cache_hit": false,
+      "stdout_hex": "",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303133206d6573736167655f69643d72756e74696d652e6469766973696f6e5f62795f7a65726f20706172616d733d7b226f70657261746f72223a205465787428222f2f22297d207370616e3d31362e2e323720657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3031335d3a20e999a4e695b0e4b88de883bde4b8bae99bb60a61742062797465732031362e2e32370a",
+      "runtime_exit": 3
+    },
+    {
+      "case": "error-O1-sub-bcf-fla",
+      "level": 1,
+      "passes": [
+        "sub",
+        "bcf",
+        "fla"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_new_success_cache": true
+    },
+    {
+      "case": "error-O2-plain",
+      "level": 2,
+      "passes": [],
+      "exit": 0,
+      "code": null,
+      "stage": null,
+      "stdout_hex": "",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303133206d6573736167655f69643d72756e74696d652e6469766973696f6e5f62795f7a65726f20706172616d733d7b226f70657261746f72223a205465787428222f2f22297d207370616e3d31362e2e323720657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3031335d3a20e999a4e695b0e4b88de883bde4b8bae99bb60a61742062797465732031362e2e32370a",
+      "runtime_exit": 3
+    },
+    {
+      "case": "error-O2-sub",
+      "level": 2,
+      "passes": [
+        "sub"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_new_success_cache": true
+    },
+    {
+      "case": "error-O2-bcf",
+      "level": 2,
+      "passes": [
+        "bcf"
+      ],
+      "exit": 0,
+      "code": null,
+      "stage": null,
+      "semantic_equal": true,
+      "exe_sha256": "d74f036255efac4ab74028a662ca6d8db3acad9d186c29573d161fb844e5d366",
+      "identity_readback": true,
+      "cache_hit": false,
+      "stdout_hex": "",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303133206d6573736167655f69643d72756e74696d652e6469766973696f6e5f62795f7a65726f20706172616d733d7b226f70657261746f72223a205465787428222f2f22297d207370616e3d31362e2e323720657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3031335d3a20e999a4e695b0e4b88de883bde4b8bae99bb60a61742062797465732031362e2e32370a",
+      "runtime_exit": 3
+    },
+    {
+      "case": "error-O2-sub-bcf",
+      "level": 2,
+      "passes": [
+        "sub",
+        "bcf"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_new_success_cache": true
+    },
+    {
+      "case": "error-O2-fla",
+      "level": 2,
+      "passes": [
+        "fla"
+      ],
+      "exit": 0,
+      "code": null,
+      "stage": null,
+      "semantic_equal": true,
+      "exe_sha256": "fe990592475e3a61e5de0db948339eede3fb3020d661aaac91b72bfeadcd34b4",
+      "identity_readback": true,
+      "cache_hit": false,
+      "stdout_hex": "",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303133206d6573736167655f69643d72756e74696d652e6469766973696f6e5f62795f7a65726f20706172616d733d7b226f70657261746f72223a205465787428222f2f22297d207370616e3d31362e2e323720657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3031335d3a20e999a4e695b0e4b88de883bde4b8bae99bb60a61742062797465732031362e2e32370a",
+      "runtime_exit": 3
+    },
+    {
+      "case": "error-O2-sub-fla",
+      "level": 2,
+      "passes": [
+        "sub",
+        "fla"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_new_success_cache": true
+    },
+    {
+      "case": "error-O2-bcf-fla",
+      "level": 2,
+      "passes": [
+        "bcf",
+        "fla"
+      ],
+      "exit": 0,
+      "code": null,
+      "stage": null,
+      "semantic_equal": true,
+      "exe_sha256": "2f3734af80d406cd9793d1cb6b5409c234c27b299502261336f762de611b33d5",
+      "identity_readback": true,
+      "cache_hit": false,
+      "stdout_hex": "",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303133206d6573736167655f69643d72756e74696d652e6469766973696f6e5f62795f7a65726f20706172616d733d7b226f70657261746f72223a205465787428222f2f22297d207370616e3d31362e2e323720657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3031335d3a20e999a4e695b0e4b88de883bde4b8bae99bb60a61742062797465732031362e2e32370a",
+      "runtime_exit": 3
+    },
+    {
+      "case": "error-O2-sub-bcf-fla",
+      "level": 2,
+      "passes": [
+        "sub",
+        "bcf",
+        "fla"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_new_success_cache": true
+    },
+    {
+      "case": "error-O3-plain",
+      "level": 3,
+      "passes": [],
+      "exit": 0,
+      "code": null,
+      "stage": null,
+      "stdout_hex": "",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303133206d6573736167655f69643d72756e74696d652e6469766973696f6e5f62795f7a65726f20706172616d733d7b226f70657261746f72223a205465787428222f2f22297d207370616e3d31362e2e323720657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3031335d3a20e999a4e695b0e4b88de883bde4b8bae99bb60a61742062797465732031362e2e32370a",
+      "runtime_exit": 3
+    },
+    {
+      "case": "error-O3-sub",
+      "level": 3,
+      "passes": [
+        "sub"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_new_success_cache": true
+    },
+    {
+      "case": "error-O3-bcf",
+      "level": 3,
+      "passes": [
+        "bcf"
+      ],
+      "exit": 0,
+      "code": null,
+      "stage": null,
+      "semantic_equal": true,
+      "exe_sha256": "49c33841261173000ca24916de2bcda66c51daeae7b840402ebbca20880729c9",
+      "identity_readback": true,
+      "cache_hit": false,
+      "stdout_hex": "",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303133206d6573736167655f69643d72756e74696d652e6469766973696f6e5f62795f7a65726f20706172616d733d7b226f70657261746f72223a205465787428222f2f22297d207370616e3d31362e2e323720657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3031335d3a20e999a4e695b0e4b88de883bde4b8bae99bb60a61742062797465732031362e2e32370a",
+      "runtime_exit": 3
+    },
+    {
+      "case": "error-O3-sub-bcf",
+      "level": 3,
+      "passes": [
+        "sub",
+        "bcf"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_new_success_cache": true
+    },
+    {
+      "case": "error-O3-fla",
+      "level": 3,
+      "passes": [
+        "fla"
+      ],
+      "exit": 0,
+      "code": null,
+      "stage": null,
+      "semantic_equal": true,
+      "exe_sha256": "8b04ef4adc7596293b47fb3fdd1f88987d808117d07cf81da0cc5fbc93146f38",
+      "identity_readback": true,
+      "cache_hit": false,
+      "stdout_hex": "",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303133206d6573736167655f69643d72756e74696d652e6469766973696f6e5f62795f7a65726f20706172616d733d7b226f70657261746f72223a205465787428222f2f22297d207370616e3d31362e2e323720657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3031335d3a20e999a4e695b0e4b88de883bde4b8bae99bb60a61742062797465732031362e2e32370a",
+      "runtime_exit": 3
+    },
+    {
+      "case": "error-O3-sub-fla",
+      "level": 3,
+      "passes": [
+        "sub",
+        "fla"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_new_success_cache": true
+    },
+    {
+      "case": "error-O3-bcf-fla",
+      "level": 3,
+      "passes": [
+        "bcf",
+        "fla"
+      ],
+      "exit": 0,
+      "code": null,
+      "stage": null,
+      "semantic_equal": true,
+      "exe_sha256": "dd01dc3c1dee5ace684ace5a36a7457728810179b03f4ab8d8ad327c74b8e3de",
+      "identity_readback": true,
+      "cache_hit": false,
+      "stdout_hex": "",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303133206d6573736167655f69643d72756e74696d652e6469766973696f6e5f62795f7a65726f20706172616d733d7b226f70657261746f72223a205465787428222f2f22297d207370616e3d31362e2e323720657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3031335d3a20e999a4e695b0e4b88de883bde4b8bae99bb60a61742062797465732031362e2e32370a",
+      "runtime_exit": 3
+    },
+    {
+      "case": "error-O3-sub-bcf-fla",
+      "level": 3,
+      "passes": [
+        "sub",
+        "bcf",
+        "fla"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_new_success_cache": true
+    },
+    {
+      "case": "seed-repeat",
+      "level": 0,
+      "passes": [
+        "fla"
+      ],
+      "exit": 0,
+      "code": null,
+      "stage": null,
+      "semantic_equal": true,
+      "exe_sha256": "255029947ded6d9b87417dee57a5fac23d50ab3643b669ea87ca931d9f90a03b",
+      "identity_readback": true,
+      "cache_hit": true,
+      "stdout_hex": "300a300a310a310a",
+      "stderr_hex": "",
+      "runtime_exit": 0
+    },
+    {
+      "case": "seed-2",
+      "level": 0,
+      "passes": [
+        "fla"
+      ],
+      "exit": 0,
+      "code": null,
+      "stage": null,
+      "semantic_equal": true,
+      "exe_sha256": "12a509853f366e6c7d6fddab5e07a25dc435a3f8b97eb87b5f9ee85355368bce",
+      "identity_readback": true,
+      "cache_hit": false,
+      "stdout_hex": "300a300a310a310a",
+      "stderr_hex": "",
+      "runtime_exit": 0
+    },
+    {
+      "case": "seed-18446744073709551615",
+      "level": 0,
+      "passes": [
+        "fla"
+      ],
+      "exit": 0,
+      "code": null,
+      "stage": null,
+      "semantic_equal": true,
+      "exe_sha256": "e4f301eb1bdd283e3820c6ee32623fb1c6cf945da82b37f681ac2d56b22c7e73",
+      "identity_readback": true,
+      "cache_hit": false,
+      "stdout_hex": "300a300a310a310a",
+      "stderr_hex": "",
+      "runtime_exit": 0
+    },
+    {
+      "case": "source-change",
+      "level": 0,
+      "passes": [
+        "fla"
+      ],
+      "exit": 0,
+      "code": null,
+      "stage": null,
+      "semantic_equal": true,
+      "exe_sha256": "211eb89ca65db0aba1147d55acd95fca3a5b727a955859dfa13a8964bfa9961c",
+      "identity_readback": true,
+      "cache_hit": false,
+      "stdout_hex": "300a300a310a310a",
+      "stderr_hex": "",
+      "runtime_exit": 0
+    },
+    {
+      "case": "source-restored",
+      "level": 0,
+      "passes": [
+        "fla"
+      ],
+      "exit": 0,
+      "code": null,
+      "stage": null,
+      "semantic_equal": true,
+      "exe_sha256": "255029947ded6d9b87417dee57a5fac23d50ab3643b669ea87ca931d9f90a03b",
+      "identity_readback": true,
+      "cache_hit": true,
+      "stdout_hex": "300a300a310a310a",
+      "stderr_hex": "",
+      "runtime_exit": 0
+    },
+    {
+      "case": "missing-plugin",
+      "level": 0,
+      "passes": [
+        "fla"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-002",
+      "stage": "missing-tool",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_new_success_cache": true
+    },
+    {
+      "case": "bad-plugin",
+      "level": 0,
+      "passes": [
+        "fla"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-003",
+      "stage": "dependency-digest",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_new_success_cache": true
+    },
+    {
+      "case": "zero-effective",
+      "level": 0,
+      "passes": [
+        "fla"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_new_success_cache": true
+    },
+    {
+      "case": "budget",
+      "level": 0,
+      "passes": [
+        "bcf",
+        "fla"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_new_success_cache": true
+    }
+  ],
+  "complete": true
+}

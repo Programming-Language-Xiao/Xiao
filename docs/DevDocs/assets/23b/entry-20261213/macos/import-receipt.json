@@ -1,0 +1,152 @@
+{
+  "run_id": "49156803838",
+  "attempt": 1,
+  "head": "044c464e662967584a353de8213a38ee9dcb8c38",
+  "job": "product-arm64",
+  "job_id": 151216164069,
+  "job_conclusion": "success",
+  "legacy_job": {
+    "name": "macos-arm64",
+    "id": 151216164292,
+    "conclusion": "success",
+    "evidence_imported": false
+  },
+  "artifact": {
+    "id": 16694776107,
+    "name": "23b-macos-product-49156803838-1",
+    "github_digest": "sha256:abd4f0b1cc80db024a3cf83dcc65bc52d3a430a26295ef4b83291f98a0cdda1f",
+    "size_in_bytes": 67046,
+    "original_manifest_sha256": "dd870fdf1153bda03878a588d47cf3363aa6bee706e943cfd3475e92a2d8e65f",
+    "local_zip_digest_verified": false,
+    "digest_source": "GitHub artifact API; all 29 extracted files independently checked against original manifest"
+  },
+  "verified_original_files": [
+    "1-apply.patch",
+    "2-apply.patch",
+    "CMakeCache.txt",
+    "brew-dependencies.txt",
+    "brew-dependency-formulae.json",
+    "brew-dependency-scope.json",
+    "brew-lld.json",
+    "brew-llvm.json",
+    "compiled-macos-manifest.json",
+    "core-build.log",
+    "dependencies.json",
+    "dependency-roots.json",
+    "fixed-runtime-formula-closure.json",
+    "host.json",
+    "linker-identity.json",
+    "lld-file-inventory.txt",
+    "lld-library-ownership.json",
+    "materialization-identity.json",
+    "observer-tools-before-build.json",
+    "prepare.log",
+    "product.json",
+    "real-opt-faults.json",
+    "resource-tests.log",
+    "run.json",
+    "runtime-build.log",
+    "source-files.json",
+    "source-identity.json",
+    "verdict.json",
+    "xollvm-observation.patch"
+  ],
+  "imported_files": [
+    {
+      "path": "product.json",
+      "bytes": 45865,
+      "sha256": "52e4b32208a981de5b7bb64c39fc4d09de92092ed0ff36a6efc90655074a7f5f"
+    },
+    {
+      "path": "verdict.json",
+      "bytes": 168,
+      "sha256": "e92cb9e4a45c5a4700f5108f508446b18b733f590eb447a848349ab4ae406cff"
+    },
+    {
+      "path": "real-opt-faults.json",
+      "bytes": 11763,
+      "sha256": "250613356cdee4cd2d39d773d4cd1752cc91c0719198613a1fa7d549bbe38414"
+    },
+    {
+      "path": "run.json",
+      "bytes": 533,
+      "sha256": "c7771af3830ee88a4bdacb61012b981666c50860c3871a34b483354a78e0ad0c"
+    },
+    {
+      "path": "host.json",
+      "bytes": 994,
+      "sha256": "9272ee5f9d81c6689231530bb5cdd30c9220f5409bd8988cad9f466041c8e8ed"
+    },
+    {
+      "path": "linker-identity.json",
+      "bytes": 1064,
+      "sha256": "bd5b546abd17edc51605fd38747e5399cd7c85c233963d5b047a386d541607ca"
+    },
+    {
+      "path": "dependencies.json",
+      "bytes": 23158,
+      "sha256": "dcf0b55aea9032d0750d158a805637976d3120e9c75cc7a0d870b19534c9bf04"
+    },
+    {
+      "path": "dependency-roots.json",
+      "bytes": 1793,
+      "sha256": "5e2eda6e1f7449631d08ae5dda32de719910f71e253860683613e08b561d4859"
+    },
+    {
+      "path": "compiled-macos-manifest.json",
+      "bytes": 4423,
+      "sha256": "06100c41bbf22695f84ef91685a4f0bc51eeda268616d14d6d0aa8a6dc81d821"
+    },
+    {
+      "path": "fixed-runtime-formula-closure.json",
+      "bytes": 2313,
+      "sha256": "2c7a11f68226b59365c84d76785944fc8f4d9a1e76a71efb29e7ab2844eafe17"
+    },
+    {
+      "path": "brew-dependency-scope.json",
+      "bytes": 417,
+      "sha256": "84632c547f315fad551787a5529599c0ecde7ec322fe010f0b86f6ea0f2aa071"
+    },
+    {
+      "path": "materialization-identity.json",
+      "bytes": 1686,
+      "sha256": "f0dd75c155200ef23e59840ad936159c5fb4ae5fd62e4f216c519f4324a1de79"
+    },
+    {
+      "path": "source-identity.json",
+      "bytes": 678,
+      "sha256": "69e6c43a26fdd7701e7b19ced935b57aedf8d4195e7f7b4ac370a06aea190557"
+    },
+    {
+      "path": "lld-library-ownership.json",
+      "bytes": 3237,
+      "sha256": "f631e7406a43c44996b3c8af4b081b972e51c80f66d7abfb904e2bf1d9f7e4a4"
+    },
+    {
+      "path": "observer-tools-before-build.json",
+      "bytes": 2250,
+      "sha256": "6e1755bcdbf7342d2b733b9bbc1f6d76a64f655e6993b5d2e0e73bb65a996d2c"
+    },
+    {
+      "path": "resource-tests.log",
+      "bytes": 2466,
+      "sha256": "b6a2ee725b8082d3fd2164637e9928a700fa748a02108659cf32f83d878aa542"
+    },
+    {
+      "path": "artifact-manifest.json",
+      "bytes": 4183,
+      "sha256": "dd870fdf1153bda03878a588d47cf3363aa6bee706e943cfd3475e92a2d8e65f"
+    }
+  ],
+  "coverage": {
+    "matrix_rows": 96,
+    "plain_baselines": 12,
+    "obfuscated_success": 27,
+    "zero_effect_rejection": 48,
+    "budget_rejection": 9,
+    "extra_cli_checks": 9,
+    "real_opt_faults": 4
+  },
+  "release_ready": false,
+  "independent_review": "pending"
+}

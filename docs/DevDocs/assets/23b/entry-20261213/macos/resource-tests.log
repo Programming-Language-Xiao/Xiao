@@ -1,0 +1,29 @@
+[1m[92m   Compiling[0m xiao-i18n v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-i18n)
+[1m[92m   Compiling[0m xiao-diagnostics v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-diagnostics)
+[1m[92m   Compiling[0m xiao-syntax v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-syntax)
+[1m[92m   Compiling[0m xiao-types v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-types)
+[1m[92m   Compiling[0m xiao-modules v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-modules)
+[1m[92m   Compiling[0m xiao-lifetime v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-lifetime)
+[1m[92m   Compiling[0m xiao-ir v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-ir)
+[1m[92m   Compiling[0m xiao-optimizer v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-optimizer)
+[1m[92m   Compiling[0m xiao-codegen-llvm v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-codegen-llvm)
+[1m[92m    Finished[0m `test` profile [unoptimized + debuginfo] target(s) in 12.67s
+[1m[92m     Running[0m unittests src/lib.rs (/Users/runner/work/_temp/23b-target/debug/deps/xiao_codegen_llvm-862ec9797448cac5)
+
+running 13 tests
+test obfuscation::tests::budget_fixture ... ignored, only launched as an isolated process by budget tests
+test obfuscation::tests::crash_fixture ... ignored, only launched by the isolated crash mapping test
+test obfuscation::process::monitor_tests::group_measurement_sums_children_and_rejects_bad_output ... ok
+test obfuscation::tests::config_is_lossless_normalized_and_redacted ... ok
+test obfuscation::tests::each_requested_pass_must_report_changed ... ok
+test obfuscation::tests::embedded_identity_is_framed_and_integrity_checked ... ok
+test obfuscation::tests::missing_duplicate_and_unsupported_records_fail_closed ... ok
+test obfuscation::tests::startup_is_not_sent_to_obfuscation_and_definition_ids_are_stable ... ok
+test obfuscation::tests::staging_failure_preserves_existing_executable ... ok
+test obfuscation::tools::tests::isolated_crashing_process_maps_to_pass_crash ... ok
+test obfuscation::tests::atomic_publish_replaces_whole_file_and_failures_preserve_old_bytes ... ok
+test obfuscation::tools::tests::real_opt_invalid_ir_and_missing_registration_fail_closed ... ok
+test obfuscation::tests::process_budget_terminates_and_reaps_timeout_and_memory ... ok
+
+test result: ok. 11 passed; 0 failed; 2 ignored; 0 measured; 62 filtered out; finished in 8.37s
+

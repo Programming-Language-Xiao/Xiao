@@ -1,5 +1,9 @@
 # 23B-1：只观测统计与临时候选预算续批
 
+最新回填：[macOS 产品CLI证据](macos/README.md)，run49156803838/attempt1/HEAD044c464e662967584a353de8213a38ee9dcb8c38。product/macos jobs均success，product_complete=true、real_opt_faults_complete=true、release_ready=false；本页后文“macOS未执行”保留为此前时点记录，已由该成功证据更新。
+
+Windows真实CLI三样本和Linux真实产品协议矩阵已有本目录证据；macOS新增真实CLI三样本×七集合×O0–O3：27混淆成功、48零生效拒绝、9预算拒绝，另12普通基线；成功输出/错误码/exit逐字节一致，seed/缓存/身份读回及失败关闭额外9项完成，真实opt故障4项完成。仅形成三平台有限产品实现证据，不能替代全物料cache miss/hit、配套身份接纳后的故障插件端到端矩阵或独立复审；正式性能仍留23C。
+
 本页记录 2026-12-14 星崽明确授权后的实现候选；默认关闭，不 commit/push，不改 Runtime/ABI、registry、归档能力或根 README 披露。不宣称发布就绪，独立差异审阅可由后续具名会话签收。
 
 ## 源码与工具
