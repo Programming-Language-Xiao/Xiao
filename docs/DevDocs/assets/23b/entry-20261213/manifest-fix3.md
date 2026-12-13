@@ -1,5 +1,15 @@
 # 23B-1-FIX2/3：observer 清单与 COFF/map
 
+## FIX4：恢复已验证的 Homebrew 安装路径
+
+中枢报告手工提取 LLVM bottle 后在 CMake clang 探测连续触发 dyld `_Z3_ast_to_string` 缺失，属于 libLLVM 与 Z3 动态依赖未按完整 Homebrew 安装/链接闭包配套；不是 CMake/observation 补丁应用失败。本次按用户明确授权恢复 23A 已成功的 `brew install llvm cmake ninja` 路径，不再手工下载/解包 GHCR bottle，不移动、替换或自建 Cellar/opt 链接，不跳过依赖或改签名检查。
+
+安装后必须核对 llvm-config 精确 23.1.7、formula stable/revision=23.1.7/1、源码包 SHA256、arm64_sequoia bottle SHA256 与归档一致、poured_from_bottle；任何漂移直接失败，不接受“同主版本”。归档 brew info、已安装版本及递归依赖 formula；依赖集合和各依赖安装版本严格比对 23A 快照，otool 递归动态库必须来自该版本核验后的 Homebrew 闭包、固定 LLVM 或 OS，实际字节全部进入 observer manifest；构建前后继续逐文件 SHA256 复核，产品运行期校验未删。Homebrew 安装导致重定位的文件身份在受控安装完成后冻结，不能用旧 runner 文件差异绕过校验。
+
+固定 commit、显式 LF checkout、CMake → observation 严格应用顺序及源码树摘要全部保持。FIX4 本地再次完成 282 blob 摘要核验与两个补丁 check/apply，materialization identity 与 [FIX3 LF 证据](fix3-lf-materialization.json)字节完全相同，无需更新源码或三平台 observer 模板。Python 语法、actionlint 及文档/diff 检查通过；本机没有 macOS，dyld/插件重建仍待中枢重新 dispatch，不将等价 LF 校验写成 macOS 成功。
+
+以下 FIX3 手工 bottle 安装描述保留为失败历史，已被本 FIX4 安装路径替代。Windows/Linux 成功证据不变；本次仅修改 macOS 准备脚本与回执，不改产品/Runtime/ABI/registry/根 README，不 commit/push。
+
 ## run 49146022774：严格 LF 补丁准备修复
 
 中枢报告该 run 在 CMake 补丁应用失败。旧 prepare-observer 强制 `git archive -c core.autocrlf=true`，令补丁输入成为 CRLF；其非仓库目录又隐含使用宿主 git apply 配置，macOS 与 Windows 的补丁上下文行为不同。现改为与 23A 成功路径一致的固定 fetch/checkout：目标独占 Git 仓库显式 `core.autocrlf=false`、`core.eol=lf`，fetch 固定 commit 后 detached checkout；先逐项核验 282 个 Git blob SHA256，再依次 `git apply --check`、`git apply` 归档 CMake 补丁及归档 observation 补丁。不再依赖 archive/autocrlf，不重新拼造观察代码，不使用 `--ignore-whitespace` 或其他宽松匹配。

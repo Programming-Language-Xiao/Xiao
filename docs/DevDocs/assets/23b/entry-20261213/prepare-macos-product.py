@@ -1,5 +1,5 @@
-"""Prepare only the frozen bottle/source; write an explicit CI-local pinned manifest before Rust builds."""
-import hashlib,json,os,pathlib,platform,shutil,subprocess,sys,urllib.request
+"""Prepare the validated Homebrew installation and fixed source; write an explicit CI-local pinned manifest before Rust builds."""
+import hashlib,json,os,pathlib,platform,shutil,subprocess,sys
 
 def sha(path):return hashlib.sha256(pathlib.Path(path).read_bytes()).hexdigest()
 def run(*args):return subprocess.check_output(args,text=True).strip()
@@ -8,36 +8,46 @@ def main():
     repo=pathlib.Path(os.environ["GITHUB_WORKSPACE"]);work=pathlib.Path(os.environ["OBF_WORK"]);receipt=pathlib.Path(os.environ["OBF_RECEIPT"])
     work.mkdir(parents=True,exist_ok=True);receipt.mkdir(parents=True,exist_ok=True)
     recipe=repo/"docs/DevDocs/assets/23b/entry-20261213";old=repo/"docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2"
-    sdk=pathlib.Path("/opt/homebrew/Cellar/llvm/23.1.7_1")
     baseline=json.loads((recipe/"manifest-history/macos-before-fix3.json").read_text())
     observer=json.loads((repo/"core/rust/crates/xiao-codegen-llvm/src/obfuscation/macos.json").read_text())
     assert observer["manifest_variant"]=="23b-observer-v1" and observer["parameters_version"]==1
-    bottle=json.loads((old/"macos/brew-llvm.json").read_text())["formulae"][0]["bottle"]["stable"]["files"]["arm64_sequoia"]
+    archived=json.loads((old/"macos/brew-llvm.json").read_text())["formulae"][0]
+    bottle=archived["bottle"]["stable"]["files"]["arm64_sequoia"]
     assert bottle["sha256"]=="c93fada41d7af629c53e6db771d2f64e77ff1a8c9b1b19fdb59bab5003c329a8"
-    token=json.load(urllib.request.urlopen("https://ghcr.io/token?service=ghcr.io&scope=repository:homebrew/core/llvm:pull"))["token"]
-    request=urllib.request.Request(bottle["url"],headers={"Authorization":"Bearer "+token})
-    archive=work/"llvm-fixed.tar.gz"
-    with urllib.request.urlopen(request) as response,archive.open("wb") as output:shutil.copyfileobj(response,output)
-    assert sha(archive)==bottle["sha256"],"fixed bottle digest mismatch"
-    # This is a disposable CI runner. Preserve its existing installation as
-    # evidence, then materialize the exact verified bottle at its fixed install
-    # name so dyld cannot silently use the old libLLVM from the runner.
-    if sdk.exists():shutil.move(str(sdk),str(work/"runner-preexisting-llvm"))
-    subprocess.run(["tar","-xzf",str(archive),"-C","/opt/homebrew/Cellar"],check=True)
-    opt_link=pathlib.Path("/opt/homebrew/opt/llvm")
-    if opt_link.exists():assert opt_link.resolve()==sdk.resolve(),"llvm opt link drift"
-    else:opt_link.symlink_to(sdk,target_is_directory=True)
-    # Derive exact file identities from the authenticated-by-digest bottle, never
-    # from the runner's relocatable Homebrew llvm-config executable.
+    # Match the previously successful 23A installation path. Homebrew resolves,
+    # relocates and links dependencies; never move or manually overwrite Cellar.
+    subprocess.run(["brew","install","llvm","cmake","ninja"],check=True)
+    sdk=pathlib.Path(run("brew","--prefix","llvm")).resolve()
+    assert run(str(sdk/"bin/llvm-config"),"--version")=="23.1.7"
+    info=run("brew","info","--json=v2","llvm")
+    (receipt/"brew-llvm.json").write_text(info+"\n")
+    formula=json.loads(info)["formulae"][0]
+    assert formula["versions"]["stable"]==archived["versions"]["stable"]=="23.1.7"
+    assert formula["revision"]==archived["revision"]==1
+    assert formula["urls"]["stable"]["checksum"]==archived["urls"]["stable"]["checksum"]=="dad1251bcc0b96000c6dc68097b571b7de9794cb77c30c0adbd35d297de6923c"
+    assert formula["bottle"]["stable"]["files"]["arm64_sequoia"]["sha256"]==bottle["sha256"]
+    assert formula["dependencies"]==archived["dependencies"],"LLVM dependency set drift"
+    llvm_installed=next(item for item in formula["installed"] if item["version"]=="23.1.7_1")
+    assert llvm_installed["poured_from_bottle"],"LLVM must use the verified bottle route"
+    os.environ["PATH"]=str(sdk/"bin")+os.pathsep+os.environ["PATH"]
+    versions=run("brew","list","--versions")
+    (receipt/"brew-dependencies.txt").write_text(versions+"\n")
+    installed=dict(line.split(" ",1) for line in versions.splitlines() if " " in line)
+    frozen=dict(line.split(" ",1) for line in (old/"macos/brew-dependencies.txt").read_text().splitlines() if " " in line)
+    dependency_roots=[]
+    dependency_info=[]
+    for name in run("brew","deps","--recursive","llvm").splitlines():
+        assert name in frozen and installed.get(name)==frozen[name],"dependency version drift: "+name
+        dependency_roots.append(pathlib.Path(run("brew","--prefix",name)).resolve())
+        dependency_info.append(json.loads(run("brew","info","--json=v2",name)))
+    (receipt/"brew-dependency-formulae.json").write_text(json.dumps(dependency_info,indent=2)+"\n")
     manifest=observer.copy();manifest["files"]=[]
     for entry in baseline["files"]:
         if entry["role"]=="plugin":continue
         relative=pathlib.Path(entry["path"]).relative_to("/opt/homebrew/Cellar/llvm/23.1.7_1")
         path=sdk/relative;assert path.is_file(),str(relative)
         manifest["files"].append(dict(role=entry["role"],path=str(path),sha256=sha(path)))
-    # Freeze the verified bottle-derived bytes before executing build tools.
     (receipt/"observer-tools-before-build.json").write_text(json.dumps(manifest,indent=2)+"\n")
-    assert run(str(sdk/"bin/llvm-config"),"--version")=="23.1.7"
     source=work/"fixed-source"
     subprocess.run(["git","init",str(source)],check=True)
     subprocess.run(["git","-C",str(source),"config","core.autocrlf","false"],check=True)
@@ -59,8 +69,8 @@ def main():
     manifest["files"].append(dict(role="plugin",path=str(plugin),sha256=sha(plugin)))
     linker=sdk/"bin/ld64.lld";assert linker.is_file()
     manifest["files"].append(dict(role="linker",path=str(linker),sha256=sha(linker)))
-    # Resolve recursively, permit only this fixed bottle and OS libraries. Missing or
-    # external Homebrew dependencies fail instead of installing an unverified version.
+    # Resolve recursively through LLVM, the version-checked Homebrew dependency
+    # closure and OS libraries. Pin every actual dependency file in the manifest.
     pending=[pathlib.Path(f["path"]) for f in manifest["files"] if f["role"]!="sdk-config"];seen=set()
     dependencies=[]
     while pending:
@@ -74,7 +84,7 @@ def main():
             if dependency.startswith("@loader_path/"):dependency=str(path.parent/dependency[len("@loader_path/"):])
             elif dependency.startswith("@rpath/"):dependency=str(sdk/"lib"/dependency[len("@rpath/"):])
             dep=pathlib.Path(dependency).resolve()
-            assert dep.is_relative_to(sdk) or dep==plugin.resolve(),"unregistered dependency: "+dependency
+            assert dep.is_relative_to(sdk) or dep==plugin.resolve() or any(dep.is_relative_to(root) for root in dependency_roots),"unregistered dependency: "+dependency
             assert dep.is_file(),dependency
             if dep not in seen:
                 pending.append(dep)
