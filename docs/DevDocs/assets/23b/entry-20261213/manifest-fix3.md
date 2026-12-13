@@ -1,5 +1,15 @@
 # 23B-1-FIX2/3：observer 清单与 COFF/map
 
+## FIX7：按实际 LC_RPATH 核验独立 lld 库归属
+
+run `49153866063` 插件链接成功，扫描 ld64.lld 依赖时错误把 `@rpath/liblldELF.23.1.dylib` 一律拼到 LLVM keg。已下载该 run artifact，linker-identity.json 记录实际 linker `/opt/homebrew/Cellar/lld/23.1.7/bin/ld64.lld`，解析到同 keg 的 `bin/lld`，SHA256 `28df90fbcadf4ab20db9e9dd2fd0ada63d5dce0dd92839774508ce6dbc8544bd`；这不是 LLVM SDK 内置 linker。该失败 artifact 未证明 liblldELF 实物位置，本次不虚构其 SHA256。
+
+修复扫描：从当前 Mach-O 与入口可执行文件的 `otool -l` 读取 LC_RPATH，按记录顺序解析 @loader_path/@executable_path/@rpath；不再把所有 @rpath 映射到 sdk/lib，不以搜索安装任意库补缺。解析路径必须存在、符号链接解析后仍在固定 LLVM/lld keg 内；liblld* 更须属于已校验版本/revision/bottle 的 lld keg，否则停止。按本次明确边界，其他 Homebrew keg/外部动态库均拒绝，即使旧依赖版本快照列出该 formula 也不能获得目录放行；系统 `/usr/lib`、`/System/Library` 保持系统库边界。
+
+artifact 新增 `dependency-roots.json`（两个固定 keg、版本/revision/bottle）、`lld-file-inventory.txt` 与 `lld-library-ownership.json`（brew list lld 实际声明的 liblld 路径、解析路径和 SHA256）。递归扫描的 dependencies.json 逐步记录 install name→实际路径→SHA256→LLVM/lld 归属，失败前已解析证据也保留。缺 liblldELF、错误版本、未知/缺失 rpath 或外部库均直接报告，不安装未验证库。最终 observer manifest 仍登记实际插件、linker 与全部准入依赖文件，并在写入产品清单前逐项复核摘要。
+
+本地仅验证了解析逻辑（lld @loader_path/../lib 正确归属、缺库/外部路径拒绝），不是 macOS 真机库证据。Python 语法、严格 LF 源码/补丁及 unchanged materialization identity、actionlint、docs/usedocs/layout/diff 检查通过；真机 liblldELF 归属与执行结果待中枢重新 dispatch。本次不改产品语义/Runtime/ABI/registry/根 README，不 commit/push。
+
 ## FIX6：独立 Homebrew LLD formula
 
 中枢报告 run `49152484579` 已成功重建统计插件，最后因 LLVM formula 的 bin 不再包含 ld64.lld 失败。本次在 Homebrew 安装列表增加 lld，从 `brew --prefix lld` 定位实际 `bin/ld64.lld`，不使用其他系统链接器或猜测 LLVM SDK 路径。
