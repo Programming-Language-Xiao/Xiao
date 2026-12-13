@@ -123,6 +123,7 @@ const EXECUTABLE_STANDARD_MODULES: &[&str] = &[
     "hash",
     "hex",
     "hmac",
+    "http",
     "json",
     "log",
     "math",

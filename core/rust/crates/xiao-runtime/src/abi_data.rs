@@ -1,5 +1,7 @@
 //! 官方库的借读值槽与 JSON/TOML 字节入口。
 
+use std::mem::MaybeUninit;
+
 use super::{abi_env::entry_environment, abi_value_validation::validate_structure_checked, *};
 use crate::{data_intrinsics, json_value};
 use xiao_intrinsics::{DataOperation, ValueType};
@@ -34,7 +36,7 @@ fn runtime_status(error: &RuntimeError) -> i32 {
 }
 
 /// 拒绝非法值槽，保持输出中已有的拥有值。
-pub(super) fn invalid_slot(status: i32) -> i32 {
+pub fn invalid_slot(status: i32) -> i32 {
     if status != XiaoAbiStatus::RuntimeError.code() {
         set_pending_runtime_error(RuntimeError::invalid_value("官方库值槽无效"));
     }
@@ -42,7 +44,10 @@ pub(super) fn invalid_slot(status: i32) -> i32 {
 }
 
 /// 验证独立输出槽，调用者持有该槽内的旧值。
-pub(super) unsafe fn validate_output(out: *mut XiaoValue, require_owner: bool) -> Result<(), i32> {
+///
+/// # Safety
+/// 非空且对齐的输出指针须指向已初始化的值，槽中的句柄须满足 C ABI 的有效性要求。
+pub unsafe fn validate_output(out: *mut XiaoValue, require_owner: bool) -> Result<(), i32> {
     if out.is_null() || !out.is_aligned() {
         return Err(invalid_slot(XiaoAbiStatus::Null.code()));
     }
@@ -150,30 +155,51 @@ unsafe fn execute<const N: usize>(
     guarded(run)
 }
 
+/// 在有状态操作的提交点前预留 C 盒子。
+pub struct OutputBox {
+    slot: Box<MaybeUninit<AbiStrong>>,
+    inners: Vec<StrongHandle>,
+}
+
+impl OutputBox {
+    /// 可恢复地分配盒子和首个拥有引用。
+    pub fn try_new(message: &'static str) -> RuntimeResult<Self> {
+        let mut inners = Vec::new();
+        inners.try_reserve_exact(1).map_err(|_| {
+            RuntimeError::new(
+                XiaoErrorKind::Resource,
+                crate::ALLOCATION_CODE,
+                "runtime.allocation",
+                message,
+            )
+        })?;
+        Ok(Self {
+            slot: crate::memory::try_boxed_slot()?,
+            inners,
+        })
+    }
+
+    /// 将已拥有的引用直接交给预留的 C 槽。
+    pub fn publish(mut self, tag: XiaoValueTag, handle: StrongHandle) -> XiaoValue {
+        let object_tag = handle.type_tag();
+        self.inners.push(handle);
+        self.slot.write(abi_strong(object_tag, self.inners));
+        XiaoValue {
+            tag,
+            payload: XiaoValuePayload {
+                handle: Box::into_raw(self.slot).cast(),
+            },
+        }
+    }
+}
+
 /// 为有界操作包装拥有的结果，分配失败时原输出槽仍由调用者持有。
 fn boxed_output(tag: XiaoValueTag, handle: StrongHandle) -> Result<XiaoValue, i32> {
-    let mut inners = Vec::new();
-    status(inners.try_reserve_exact(1).map_err(|_| {
-        RuntimeError::new(
-            XiaoErrorKind::Resource,
-            crate::ALLOCATION_CODE,
-            "runtime.allocation",
-            "无法分配值槽结果句柄",
-        )
-    }))?;
-    let object_tag = handle.type_tag();
-    inners.push(handle);
-    let mut slot = status(crate::memory::try_boxed_slot())?;
-    slot.write(abi_strong(object_tag, inners));
-    let handle = Box::into_raw(slot).cast();
-    Ok(XiaoValue {
-        tag,
-        payload: XiaoValuePayload { handle },
-    })
+    Ok(status(OutputBox::try_new("无法分配值槽结果句柄"))?.publish(tag, handle))
 }
 
 /// 防止内部 Rust panic 越过 C 边界。
-pub(super) fn guarded(run: impl FnOnce() -> Result<(), i32>) -> i32 {
+pub fn guarded(run: impl FnOnce() -> Result<(), i32>) -> i32 {
     match std::panic::catch_unwind(std::panic::AssertUnwindSafe(run)) {
         Ok(result) => result.map_or_else(|status| status, |()| XiaoAbiStatus::Ok.code()),
         Err(_) => {

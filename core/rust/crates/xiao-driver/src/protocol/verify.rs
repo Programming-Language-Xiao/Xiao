@@ -81,6 +81,7 @@ pub(super) fn verify_response(
                     "format_minor": file.header.format_minor,
                     "runtime_abi_min": file.header.runtime_abi_min,
                     "runtime_abi_max": file.header.runtime_abi_max,
+                    "required_capabilities": file.metadata.required_capabilities().expect("已验证载体"),
                     "detail": detail,
                     "details": details,
                     "release_report": xiaoc_release_report(&file, &bytes),

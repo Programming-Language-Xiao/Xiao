@@ -719,6 +719,10 @@ fn standard_module_function_signatures(
             FunctionTypeAnnotation::Secret => Type::Secret,
             FunctionTypeAnnotation::AeadKey => Type::AeadKey,
             FunctionTypeAnnotation::TlsSession => Type::TlsSession,
+            FunctionTypeAnnotation::HttpClient => Type::HttpClient,
+            FunctionTypeAnnotation::HttpResponse => Type::HttpResponse,
+            FunctionTypeAnnotation::HttpServer => Type::HttpServer,
+            FunctionTypeAnnotation::HttpRequest => Type::HttpRequest,
             FunctionTypeAnnotation::None => Type::None,
             FunctionTypeAnnotation::Set(annotation) => Type::Set(SetType::heterogeneous(
                 annotation

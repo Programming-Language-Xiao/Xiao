@@ -1,0 +1,3538 @@
+[
+  {
+    "path": ".github/workflows/maintenance-regression.yml",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/Cargo.lock",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/Cargo.toml",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-artifacts/Cargo.toml",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-artifacts/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-artifacts/src/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-artifacts/src/lib.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-artifacts/src/tests.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-bytecode/Cargo.toml",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-bytecode/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-bytecode/src/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-bytecode/src/bin/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-bytecode/src/bin/xiaoc-check.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-bytecode/src/cfg.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-bytecode/src/concurrency.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-bytecode/src/encode.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-bytecode/src/encode/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-bytecode/src/encode/codec.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-bytecode/src/encode/decoder.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-bytecode/src/encode/encoder.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-bytecode/src/encode/tags.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-bytecode/src/encode/tests.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-bytecode/src/encode/validate.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-bytecode/src/lib.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-bytecode/src/liveness.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-bytecode/src/lower/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-bytecode/src/lower/expr.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-bytecode/src/lower/imports.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-bytecode/src/lower/mod.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-bytecode/src/lower/plan.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-bytecode/src/lower/stmt.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-bytecode/src/lower/tables.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-bytecode/src/optimize.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-bytecode/src/research/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-bytecode/src/research/encode/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-bytecode/src/research/lower/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-bytecode/src/research/mod.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-bytecode/src/sig.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-bytecode/src/tac.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-bytecode/src/verify.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-bytecode/src/xiaoc.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-bytecode/tests/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-bytecode/tests/b0_a_api.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-bytecode/tests/b4_cmath_tac.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-bytecode/tests/fuzz_xiaoc.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-bytecode/tests/r2_tac.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-codegen-llvm/Cargo.toml",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-codegen-llvm/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-codegen-llvm/src/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-codegen-llvm/src/arguments.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-codegen-llvm/src/artifact.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-codegen-llvm/src/artifact/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-codegen-llvm/src/artifact/coff_link.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-codegen-llvm/src/artifact_components.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-codegen-llvm/src/artifact_link_tests.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-codegen-llvm/src/baseline.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-codegen-llvm/src/build.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-codegen-llvm/src/cmath.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-codegen-llvm/src/dynamic.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-codegen-llvm/src/dynamic/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-codegen-llvm/src/dynamic/cmath.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-codegen-llvm/src/dynamic/container.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-codegen-llvm/src/dynamic/control.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-codegen-llvm/src/dynamic/entry.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-codegen-llvm/src/dynamic/expression.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-codegen-llvm/src/dynamic/imports.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-codegen-llvm/src/dynamic/methods.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-codegen-llvm/src/dynamic/predicate.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-codegen-llvm/src/dynamic/release.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-codegen-llvm/src/dynamic/runtime_abi.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-codegen-llvm/src/dynamic/slot.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-codegen-llvm/src/dynamic/text.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-codegen-llvm/src/dynamic_architecture_tests.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-codegen-llvm/src/error.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-codegen-llvm/src/ir.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-codegen-llvm/src/lib.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-codegen-llvm/src/native_concurrency.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-codegen-llvm/src/native_metadata.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-codegen-llvm/src/native_metadata_sections.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-codegen-llvm/src/native_metadata_tests.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-codegen-llvm/src/optimization.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-codegen-llvm/src/reproducible.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-codegen-llvm/src/static_cmath.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-codegen-llvm/src/target.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-codegen-llvm/src/text.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-codegen-llvm/src/toolchain.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-codegen-llvm/tests/15e_ci_gated.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-codegen-llvm/tests/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-codegen-llvm/tests/n0_a.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-codegen-llvm/tests/n0_b_dynamic.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-codegen-llvm/tests/n0_c_errors.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-codegen-llvm/tests/stdlib_bindings.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-config/Cargo.toml",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-config/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-config/src/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-config/src/dependencies.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-config/src/diagnostics.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-config/src/lib.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-config/src/model.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-config/src/parser.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-config/src/validation.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-config/tests/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-config/tests/d05_config.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-config/tests/spec_snapshots.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-diagnostics/Cargo.toml",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-diagnostics/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-diagnostics/src/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-diagnostics/src/bin/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-diagnostics/src/bin/xiao-diagnostics.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-diagnostics/src/lib.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-diagnostics/src/window.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-doc-coverage-rust/Cargo.toml",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-doc-coverage-rust/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-doc-coverage-rust/src/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-doc-coverage-rust/src/lib.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-doc-coverage-rust/src/main.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/Cargo.toml",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/examples/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/examples/b1_library_performance.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/examples/b1_release_diagnostic.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/examples/b2_b6_performance.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/examples/b2_numeric_performance.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/examples/numeric_perf/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/examples/numeric_perf/b6_cases.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/examples/numeric_perf/calibration.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/examples/numeric_perf/cases.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/examples/numeric_perf/identity.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/examples/numeric_perf/memory.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/examples/numeric_perf/native.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/examples/numeric_perf/process.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/examples/numeric_perf/worker.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/examples/perf/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/examples/perf/calibration.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/examples/perf/cases.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/examples/perf/memory.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/examples/perf/native.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/examples/perf/run_directory.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/examples/perf/source_snapshot.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/src/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/src/archive.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/src/archive_closure.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/src/archive_output.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/src/archive_run.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/src/b7_run_control_tests.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/src/bin/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/src/bin/b3_env_performance.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/src/bin/b3_log_performance.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/src/bin/b3_log_worker.c",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/src/bin/b3_module_performance.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/src/bin/b3_module_worker.c",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/src/bin/env_perf/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/src/bin/env_perf/modules.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/src/bin/env_perf/native.c",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/src/bin/env_perf/native.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/src/bin/env_perf/process.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/src/bin/env_perf/worker.h",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/src/bin/env_perf/workload.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/src/bin/process_child_abort.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/src/bin/process_child_exit7.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/src/bin/xiao_launcher.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/src/compatibility.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/src/data_dependencies.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/src/diagnostics.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/src/frontend.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/src/lib.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/src/module_loader.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/src/native.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/src/packages.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/src/protocol.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/src/protocol/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/src/protocol/archive.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/src/protocol/build.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/src/protocol/config.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/src/protocol/frame.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/src/protocol/localize.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/src/protocol/mapping.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/src/protocol/message.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/src/protocol/package_view.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/src/protocol/request.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/src/protocol/run.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/src/protocol/service.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/src/protocol/test.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/src/protocol/validate.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/src/protocol/verify.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/src/protocol_architecture_tests.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/src/protocol_main.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/src/protocol_package_view_tests.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/src/protocol_tests.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/src/run.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/18b_build_archive.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/20c_first_modules.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/20d_first_api.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/20d_process_api.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/20e_archive_wiring.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/20f_container_parameters.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/20g_set_mutation.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/20h_set_methods.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/20i_indexing_and_text.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/20j_dynamic_dict_keys.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/20k_dict_write.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/20l_dict_methods.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/20m_text_and_path.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/20o_b1_imp_contract.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/20o_b1_imp_resources.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/20o_b1_imp_vm_performance.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/20o_b1_probe.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/20o_b2_a1_identity.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/20o_b2_a_contract.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/20o_b2_a_performance_protocol.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/20o_b2_a_resources.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/20o_b2_a_support/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/20o_b2_a_support/mod.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/20o_b2_a_support/replay.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/20o_b2_a_support/resources.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/20o_b2_b2_divide.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/20o_b2_b3_wrapper.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/20o_b2_b4_cmath_boundary.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/20o_b2_b4_cmath_library.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/20o_b2_b4_cmath_llvm.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/20o_b2_b4_cmath_vm.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/20o_b2_b4_frontend.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/20o_b2_b4_numeric_range_routing.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/20o_b2_b5_versions.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/20o_b2_b6_resources.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/20o_b3_args_cli.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/20o_b3_args_tutorial.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/20o_b3_carrier.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/20o_b3_carrier/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/20o_b3_carrier/concurrency.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/20o_b3_carrier/control_boundaries.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/20o_b3_carrier/control_native.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/20o_b3_carrier/control_pipe_windows.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/20o_b3_carrier/native.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/20o_b3_carrier/replays.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/20o_b3_carrier/run_control.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/20o_b3_carrier/types_ir_tac.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/20o_b3_cli_tutorial.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/20o_b3_env.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/20o_b3_env_tutorial.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/20o_b3_fs_tutorial.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/20o_b3_log_native.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/20o_b3_log_tutorial.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/20o_b3_log_vm.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/20o_b3_time_tutorial.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/20o_b4_carrier.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/20o_b4_carrier/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/20o_b4_carrier/data.xiao",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/20o_b4_carrier/isolation.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/20o_b4_carrier/native.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/20o_b4_tutorial.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/20o_b5_carrier.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/20o_b5_carrier/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/20o_b5_carrier/isolation.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/20o_b5_carrier/numeric.xiao",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/20o_b5_carrier/types.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/20o_b5_tutorial.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/20o_b6_carrier.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/20o_b6_carrier/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/20o_b6_carrier/isolation.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/20o_b6_carrier/tools.xiao",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/20o_b6_carrier/types.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/20o_b6_tutorial.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/20o_b7_carrier.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/20o_b7_tutorial.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/20o_b7_vm.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/20o_b8_vm.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/20o_static_float_equality.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/22b_concurrency_wiring.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/22c_runtime_gates.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/22c_vm_concurrency.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/22d_llvm_concurrency.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/22e_release.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/artifact_size_regression.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/b0_c_driver.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/b0_d_exit_codes.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/c20_capability_probe.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/compatibility_matrix.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/concurrency_closure/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/concurrency_closure/fixtures.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/concurrency_closure/layout.c",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/concurrency_closure/release_trace.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/cross_platform_release.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/d17c_archive.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/d19a_differential.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/d19a_regression.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/eighth_batch.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/i4a2_module_loading.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/i4a2_retry.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/i4b_session.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/n0_a_native_driver.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/n0_b_dynamic_native.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/native_benchmark_probe.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/ninth_batch.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/release_report.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/seventh_batch.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/support/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/support/b1_imp.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/support/b1_release.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/support/b2_divide.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/support/b3_args_cli_native.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/support/b3_env_artifact.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/support/b3_env_control.c",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/support/b3_env_native.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/support/b3_fs_native.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/support/b3_log_native.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/support/b3_tutorial.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/support/b3_tutorial_artifact.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/support/b3_tutorial_native.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/support/b4_cmath_harness.c",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/support/b4_cmath_library_native.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/support/b4_cmath_native.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/support/b4_tutorial.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/support/b5_tutorial.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/support/b6_tutorial.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/support/b8_carrier.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/support/float_equality.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/support/tutorial_execution.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/support/value_slot_carrier.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/support/value_slot_carrier_products.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/u0_frontend.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/x0_a_protocol.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-driver/tests/y3_selector_plan.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-i18n/Cargo.toml",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-i18n/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-i18n/src/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-i18n/src/language_pack.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-i18n/src/lib.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-i18n/tests/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-i18n/tests/catalog.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-i18n/tests/language_pack.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-intrinsics/Cargo.toml",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-intrinsics/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-intrinsics/build.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-intrinsics/intrinsics.json",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-intrinsics/src/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-intrinsics/src/lib.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-ir/Cargo.toml",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-ir/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-ir/src/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-ir/src/concurrency_features.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-ir/src/lib.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-ir/src/lower.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-ir/src/model.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-ir/src/snapshot.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-ir/src/tables.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-ir/src/validate.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-ir/tests/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-ir/tests/fuzz_snapshots.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-ir/tests/r2_release_reconciliation.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-ir/tests/structure_snapshots.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-ir/tests/u0_ir.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-lifetime/Cargo.toml",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-lifetime/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-lifetime/src/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-lifetime/src/diagnostics.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-lifetime/src/escape.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-lifetime/src/graph.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-lifetime/src/lib.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-lifetime/src/model.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-lifetime/src/release.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-lifetime/tests/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-lifetime/tests/a06_lifetime.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-lock/Cargo.toml",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-lock/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-lock/src/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-lock/src/lib.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-modules/Cargo.toml",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-modules/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-modules/src/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-modules/src/diagnostics.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-modules/src/discovery.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-modules/src/lib.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-modules/src/model.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-modules/src/resolver.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-modules/tests/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-modules/tests/c05_tables.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-modules/tests/d0_modules.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-optimizer/Cargo.toml",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-optimizer/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-optimizer/src/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-optimizer/src/config.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-optimizer/src/differential.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-optimizer/src/facts.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-optimizer/src/lib.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-optimizer/src/pipeline.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-optimizer/tests/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-optimizer/tests/boundary_inputs.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-package/Cargo.toml",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-package/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-package/src/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-package/src/adapters.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-package/src/adapters/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-package/src/adapters/git_refs.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-package/src/adapters/github.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-package/src/adapters/http_static.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-package/src/adapters/multi.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-package/src/cache.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-package/src/config_edit.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-package/src/credentials.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-package/src/diagnostics.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-package/src/environment.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-package/src/fastpath.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-package/src/federation.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-package/src/federation_cache.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-package/src/fetch.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-package/src/jcs.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-package/src/lib.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-package/src/lockfile.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-package/src/mapping.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-package/src/model.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-package/src/remote.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-package/src/resolver.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-package/src/selection.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-package/src/snapshot_store.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-package/src/solver.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-package/src/source.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-package/src/source_lists.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-package/src/sync.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-package/src/version.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-package/tests/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-package/tests/d1_package.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-package/tests/e0_environment.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-package/tests/e1_cache.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-package/tests/e2a_lockfile.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-package/tests/e2b_sync.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-package/tests/e3a_source.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-package/tests/e3b_cache.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-package/tests/e3c_remote.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-package/tests/e3d1_remote.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-package/tests/e3d_config_edit.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-package/tests/e3d_operations.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-package/tests/e3d_solver.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-package/tests/e3d_version.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-package/tests/e4_language_pack.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-platform/Cargo.toml",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-platform/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-platform/src/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-platform/src/common/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-platform/src/lib.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-platform/src/linux/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-platform/src/macos/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-platform/src/windows/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime-abi/Cargo.toml",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime-abi/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime-abi/src/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime-abi/src/data.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime-abi/src/lib.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime-abi/src/native_control.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime-abi/src/native_crypto.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime-abi/src/native_http.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime-abi/src/native_tools.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime-abi/src/numeric_values.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime-http/Cargo.toml",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime-http/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime-http/src/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime-http/src/abi_http.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime-http/src/abi_http_tests.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime-http/src/http/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime-http/src/http/budget.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime-http/src/http/client/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime-http/src/http/client/dns.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime-http/src/http/client/mod.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime-http/src/http/client/pool.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime-http/src/http/client/tests.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime-http/src/http/client/tests/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime-http/src/http/client/tests/resolver.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime-http/src/http/client/tests/resources.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime-http/src/http/client/tests/tls_peer.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime-http/src/http/client/transport.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime-http/src/http/fixture.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime-http/src/http/framing.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime-http/src/http/host.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime-http/src/http/input.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime-http/src/http/limits.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime-http/src/http/mod.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime-http/src/http/output.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime-http/src/http/protocol.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime-http/src/http/server/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime-http/src/http/server/mod.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime-http/src/http/server/receive.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime-http/src/http/server/socket.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime-http/src/http/server/tests.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime-http/src/http/unsupported.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime-http/src/http/vm.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime-http/src/lib.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/Cargo.toml",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/abi.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/abi_args.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/abi_cmath.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/abi_cmath_tests.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/abi_collections.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/abi_component.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/abi_concurrency.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/abi_concurrency_tests.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/abi_crypto.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/abi_crypto_tests.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/abi_data.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/abi_data_tests.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/abi_diagnostics.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/abi_dynamic.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/abi_env.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/abi_env_tests.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/abi_error_code_tests.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/abi_fs.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/abi_io.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/abi_lfloat_divide.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/abi_log.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/abi_log_stdout.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/abi_log_tests.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/abi_numeric.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/abi_numeric_identity_tests.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/abi_resource.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/abi_table_tests.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/abi_tables.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/abi_tests.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/abi_time.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/abi_value_validation.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/abi_version.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/aead/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/aead/mod.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/aead/tests.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/allocation_testing.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/arguments.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/b7_evidence.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/cmath_facade_tests.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/component_support.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/compression/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/compression/buffer.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/compression/codec.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/compression/frame.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/compression/mod.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/compression/tests.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/concurrency.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/containers/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/containers/array.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/containers/dict.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/containers/mod.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/containers/set.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/containers/tuple.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/crash.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/crypto.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/crypto_intrinsics.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/crypto_tests.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/crypto_vm.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/crypto_vm_tests.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/csprng/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/csprng/mod.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/csprng/tests.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/data_intrinsics.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/environment.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/environment_tests.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/errors/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/errors/mod.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/filesystem.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/filesystem_host.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/filesystem_tests.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/fmt.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/fmt_tests.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/hash/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/hash/mod.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/hash/tests.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/heap_observation.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/hmac/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/hmac/mod.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/hmac/tests.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/json_value/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/json_value/mod.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/json_value/parser.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/json_value/tests.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/json_value/toml_memory_tests.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/json_value/toml_parser.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/json_value/toml_scan.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/json_value/toml_tests.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/json_value/toml_writer.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/json_value/writer.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/lib.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/log.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/log_tests.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/memory/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/memory/mod.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/numeric_values/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/numeric_values/binary64.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/numeric_values/decimal.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/numeric_values/fractions.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/numeric_values/integer.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/numeric_values/mod.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/numeric_values/random.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/numeric_values/random_tests.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/numeric_values/statistics.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/numeric_values/statistics_tests.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/numeric_values/tests.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/numeric_values/text.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/operation_control.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/regex/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/regex/mod.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/regex/pattern.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/regex/replacement.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/regex/tests.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/resources.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/scheduler.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/scheduler/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/scheduler/runtime_helpers.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/scheduler_tests.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/serialization.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/tables/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/tables/mod.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/testing/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/testing/mod.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/time.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/tls/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/tls/buffer.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/tls/config.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/tls/mod.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/tls/tests.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/tls/tests/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/tls/tests/evidence.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/value/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/value/arithmetic/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/value/arithmetic/cmath.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/value/arithmetic/cmath_tests.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/value/arithmetic/common.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/value/arithmetic/comparison.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/value/arithmetic/decimal.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/value/arithmetic/decimal_power.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/value/arithmetic/decimal_tests.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/value/arithmetic/exact_division.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/value/arithmetic/explicit_division.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/value/arithmetic/float_lift.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/value/arithmetic/integer.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/value/arithmetic/integer_tests.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/value/arithmetic/mod.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/value/arithmetic/modulus.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/value/arithmetic/power.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/value/arithmetic/quotient.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/value/arithmetic/resource_tests.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/value/arithmetic/text_add.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/value/arithmetic/text_add_tests.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/value/conversions/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/value/conversions/binary.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/value/conversions/binary_tests.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/value/conversions/budget.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/value/conversions/decimal.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/value/conversions/ieee.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/value/conversions/integer.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/value/conversions/mod.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/value/conversions/resource_tests.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/value/conversions/tests.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/value/language.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/value/mod.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/value/numeric.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/value/numeric_tests.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/value/ops.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/value/string_index_tests.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/vm_concurrency.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/vm_concurrency_tests.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/src/vm_numeric_identity_tests.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/tests/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/tests/b06_runtime.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/tests/b1_string_bridge.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/tests/b2_a1_identity_allocations.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/tests/b7_linux_fork.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/tests/n0_c2_error_boundary.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-runtime/tests/r2a_containers.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-source/Cargo.toml",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-source/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-source/src/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-source/src/lib.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-standard-library/Cargo.toml",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-standard-library/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-standard-library/src/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-standard-library/src/lib.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-syntax/Cargo.toml",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-syntax/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-syntax/src/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-syntax/src/ast.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-syntax/src/diagnostics.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-syntax/src/imports.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-syntax/src/lexer.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-syntax/src/lib.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-syntax/src/parser.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-syntax/src/parser/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-syntax/src/parser/imports.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-syntax/src/parser/statements.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-syntax/src/selectors.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-syntax/src/token.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-syntax/tests/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-syntax/tests/c05_tables.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-syntax/tests/c0_containers.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-syntax/tests/c0_snapshots.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-syntax/tests/c2a_sets.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-syntax/tests/c2b_sets.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-syntax/tests/c2c_set_operations.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-syntax/tests/concurrency_annotations.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-syntax/tests/d0_imports.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-syntax/tests/f04_functions.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-syntax/tests/lexical_snapshots.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-syntax/tests/p1_expression.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-syntax/tests/p2_declarations.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-syntax/tests/p2_snapshots.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-syntax/tests/p2_type_parameters.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-syntax/tests/parser_snapshots.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-types/Cargo.toml",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-types/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-types/src/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-types/src/checker.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-types/src/checker/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-types/src/checker/constant.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-types/src/checker/conversion.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-types/src/checker/diagnostic.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-types/src/checker/expression.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-types/src/checker/imports.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-types/src/checker/result.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-types/src/checker/statement.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-types/src/checker_architecture_tests.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-types/src/concurrency.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-types/src/container_checker.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-types/src/containers.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-types/src/control_checker.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-types/src/conversion.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-types/src/diagnostics.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-types/src/environment.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-types/src/function_checker.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-types/src/functions.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-types/src/lib.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-types/src/materialization.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-types/src/numeric.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-types/src/numeric_text.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-types/src/numeric_text_tests.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-types/src/path_constraints.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-types/src/selection_model.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-types/src/selection_random.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-types/src/selection_shape.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-types/src/selector_checker.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-types/src/set_checker.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-types/src/set_operations.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-types/src/set_types.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-types/src/table_checker.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-types/src/tables.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-types/src/types.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-types/src/unify.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-types/tests/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-types/tests/c05_tables.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-types/tests/c0_containers.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-types/tests/c0c1_snapshots.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-types/tests/c1_selectors.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-types/tests/c2a_sets.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-types/tests/c2a_snapshots.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-types/tests/c2b_heterogeneous_sets.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-types/tests/c2b_snapshots.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-types/tests/c2c_set_operations.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-types/tests/c2c_snapshots.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-types/tests/control_flow_snapshots.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-types/tests/d19a_fixed_random.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-types/tests/f04_functions.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-types/tests/i4a2_external_namespaces.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-types/tests/s0_types.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-vm/Cargo.toml",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-vm/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-vm/src/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-vm/src/b7_deadline_clock.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-vm/src/carrier.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-vm/src/frame.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-vm/src/lib.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-vm/src/machine/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-vm/src/machine/hybrid.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-vm/src/machine/mod.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-vm/src/machine/register.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-vm/src/machine/stack.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-vm/src/modules.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-vm/src/ops.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-vm/src/research/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-vm/src/research/machine/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-vm/src/research/mod.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-vm/src/research/semantics/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-vm/src/run.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-vm/src/semantics/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-vm/src/semantics/array_intrinsics.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-vm/src/semantics/call_arguments.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-vm/src/semantics/concurrent.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-vm/src/semantics/constants.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-vm/src/semantics/data_intrinsics.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-vm/src/semantics/env_intrinsics.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-vm/src/semantics/exec.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-vm/src/semantics/fs_intrinsics.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-vm/src/semantics/log_intrinsics.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-vm/src/semantics/log_intrinsics_tests.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-vm/src/semantics/mod.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-vm/src/semantics/module_exec.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-vm/src/semantics/numeric_identity_tests.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-vm/src/semantics/numeric_intrinsics.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-vm/src/semantics/resource_intrinsics.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-vm/src/semantics/runtime_checks.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-vm/src/semantics/set_intrinsics.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-vm/src/semantics/tables.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-vm/src/semantics/time_intrinsics.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-vm/src/sink.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-vm/tests/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-vm/tests/b0_b_production.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-vm/tests/b0_e_checkpoint_performance.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-vm/tests/r2_iteration_values.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-vm/tests/r2_selector_values.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-vm/tests/r2_set_values.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-vm/tests/r2_stack.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-vm/tests/r2_table_values.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-vm/tests/r2_vectors.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-xar/Cargo.toml",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-xar/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-xar/src/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-xar/src/lib.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-xar/src/runner.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-xar/src/tests.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-xar/tests/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/crates/xiao-xar/tests/fuzz_archive.rs",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/llvm-toolchain.toml",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "core/rust/rust-toolchain.toml",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "stdlib/README.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "stdlib/aead.xiao",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "stdlib/args.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "stdlib/args.xiao",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "stdlib/base64.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "stdlib/base64.xiao",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "stdlib/cli.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "stdlib/cli.xiao",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "stdlib/cmath.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "stdlib/cmath.xiao",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "stdlib/compression.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "stdlib/compression.xiao",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "stdlib/csprng.xiao",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "stdlib/csv.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "stdlib/csv.xiao",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "stdlib/decimal.xiao",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "stdlib/dict.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "stdlib/dict.xiao",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "stdlib/env.xiao",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "stdlib/fmt.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "stdlib/fmt.xiao",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "stdlib/fractions.xiao",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "stdlib/fs.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "stdlib/fs.xiao",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "stdlib/hash.xiao",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "stdlib/hex.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "stdlib/hex.xiao",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "stdlib/hmac.xiao",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "stdlib/http.xiao",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "stdlib/json.xiao",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "stdlib/log.xiao",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "stdlib/math.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "stdlib/math.xiao",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "stdlib/os.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "stdlib/os.xiao",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "stdlib/path.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "stdlib/path.xiao",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "stdlib/random.xiao",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "stdlib/regex.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "stdlib/regex.xiao",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "stdlib/set.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "stdlib/set.xiao",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "stdlib/statistics.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "stdlib/statistics.xiao",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "stdlib/text.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "stdlib/text.xiao",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "stdlib/time.xiao",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "stdlib/tls.xiao",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "stdlib/toml.xiao",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "stdlib/url.md",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "stdlib/url.xiao",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "tools/gates/b3-carrier-audit.py",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "tools/gates/b3-carrier-links.py",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "tools/gates/b3-log-audit.py",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "tools/gates/b3-log-performance.py",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "tools/gates/b3-log-tutorial.py",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "tools/gates/b3-module-performance.py",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "tools/gates/b3-resource-tests.py",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "tools/gates/b3-tutorials.py",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "tools/gates/b8-native.py",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "tools/gates/b8-performance.py",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "tools/gates/b8-pressure.py",
+    "match_git_or_crlf": true
+  },
+  {
+    "path": "tools/gates/b8-runtime-archives.py",
+    "match_git_or_crlf": true
+  }
+]

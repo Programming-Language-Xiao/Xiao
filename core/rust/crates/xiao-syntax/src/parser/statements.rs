@@ -661,10 +661,16 @@ impl<'source> Parser<'source> {
                 return None;
             };
             let _ = self.expect_delimiter(TokenKind::RightBracket, open.span());
-            if matches!(
-                element,
-                FunctionTypeAnnotation::Array(_) | FunctionTypeAnnotation::Set(_)
-            ) {
+            // HTTP 头使用固定的二维字符串类型。
+            let unsupported = match &element {
+                FunctionTypeAnnotation::Array(inner) => !matches!(
+                    inner.as_ref(),
+                    FunctionTypeAnnotation::Scalar(ScalarType::Str)
+                ),
+                FunctionTypeAnnotation::Set(_) => true,
+                _ => false,
+            };
+            if unsupported {
                 self.push_error(
                     INVALID_FUNCTION_TYPE_CODE,
                     "x04.parse.invalid_array_element_type",
@@ -962,6 +968,10 @@ impl<'source> Parser<'source> {
                 | FunctionTypeAnnotation::Secret
                 | FunctionTypeAnnotation::AeadKey
                 | FunctionTypeAnnotation::TlsSession
+                | FunctionTypeAnnotation::HttpClient
+                | FunctionTypeAnnotation::HttpResponse
+                | FunctionTypeAnnotation::HttpServer
+                | FunctionTypeAnnotation::HttpRequest
                 | FunctionTypeAnnotation::Dict(_)
                 | FunctionTypeAnnotation::Runtime
                 | FunctionTypeAnnotation::Pool
@@ -1004,6 +1014,10 @@ impl<'source> Parser<'source> {
                 | FunctionTypeAnnotation::Secret
                 | FunctionTypeAnnotation::AeadKey
                 | FunctionTypeAnnotation::TlsSession
+                | FunctionTypeAnnotation::HttpClient
+                | FunctionTypeAnnotation::HttpResponse
+                | FunctionTypeAnnotation::HttpServer
+                | FunctionTypeAnnotation::HttpRequest
                 | FunctionTypeAnnotation::Dict(_)
                 | FunctionTypeAnnotation::Runtime
                 | FunctionTypeAnnotation::Pool
@@ -1024,6 +1038,10 @@ impl<'source> Parser<'source> {
             | FunctionTypeAnnotation::Secret
             | FunctionTypeAnnotation::AeadKey
             | FunctionTypeAnnotation::TlsSession
+            | FunctionTypeAnnotation::HttpClient
+            | FunctionTypeAnnotation::HttpResponse
+            | FunctionTypeAnnotation::HttpServer
+            | FunctionTypeAnnotation::HttpRequest
             | FunctionTypeAnnotation::Runtime
             | FunctionTypeAnnotation::Pool => {}
             FunctionTypeAnnotation::Thread(element)

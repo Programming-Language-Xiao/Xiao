@@ -23,7 +23,7 @@
 /// 当前 ABI 的主版本。
 pub const ABI_MAJOR_VERSION: u32 = 1;
 /// 当前 ABI 的次版本；新增兼容入口只递增此字段。
-pub const ABI_MINOR_VERSION: u32 = 24;
+pub const ABI_MINOR_VERSION: u32 = 25;
 
 /// 原生驱动向启动适配器传递单次 stdin 注入随机数的参数前缀。
 #[doc(hidden)]
@@ -42,6 +42,10 @@ pub use native_tools::*;
 mod native_crypto;
 /// B7 密码标准库的 C 函数声明。
 pub use native_crypto::*;
+/// HTTP 借读入口与独立拥有结果槽。
+mod native_http;
+/// HTTP 标准库的 C 函数声明。
+pub use native_http::*;
 /// B5 数值的借读调用和拥有结果槽。
 mod numeric_values;
 /// B5 数值的 C ABI 入口。
@@ -516,6 +520,14 @@ impl XiaoValueTag {
     pub const AeadKey: Self = Self(25);
     /// 不透明的 TLS 会话强句柄。
     pub const TlsSession: Self = Self(26);
+    /// 请求所属的 HTTP 客户端池。
+    pub const HttpClient: Self = Self(27);
+    /// 完整物化的 HTTP 响应。
+    pub const HttpResponse: Self = Self(28);
+    /// 请求所属的 HTTP 监听器。
+    pub const HttpServer: Self = Self(29);
+    /// 已交付的 HTTP 入站请求及回复权。
+    pub const HttpRequest: Self = Self(30);
 
     /// 从 ABI 原始标签构造值；未知标签由 Runtime 入口拒绝。
     #[must_use]
@@ -532,7 +544,7 @@ impl XiaoValueTag {
     /// 判断标签是否属于当前 ABI 版本。
     #[must_use]
     pub const fn is_known(self) -> bool {
-        self.0 <= Self::TlsSession.0
+        self.0 <= Self::HttpRequest.0
     }
 }
 
@@ -596,6 +608,10 @@ impl XiaoValueTag {
                 | Self::Secret
                 | Self::AeadKey
                 | Self::TlsSession
+                | Self::HttpClient
+                | Self::HttpResponse
+                | Self::HttpServer
+                | Self::HttpRequest
         )
     }
 
@@ -622,6 +638,10 @@ impl XiaoValueTag {
                 | Self::Secret
                 | Self::AeadKey
                 | Self::TlsSession
+                | Self::HttpClient
+                | Self::HttpResponse
+                | Self::HttpServer
+                | Self::HttpRequest
         )
     }
 
@@ -1574,9 +1594,9 @@ mod tests {
     #[test]
     /// 版本编码能区分主版本并保留次版本比较空间。
     fn version_encoding_is_stable() {
-        assert_eq!(ABI_ENCODED_VERSION, 0x0001_0018);
+        assert_eq!(ABI_ENCODED_VERSION, 0x0001_0019);
         assert_eq!(ABI_MAJOR_VERSION, 1);
-        assert_eq!(ABI_MINOR_VERSION, 24);
+        assert_eq!(ABI_MINOR_VERSION, 25);
     }
 
     #[test]

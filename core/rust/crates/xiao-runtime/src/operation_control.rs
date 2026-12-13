@@ -3,9 +3,9 @@
 use crate::{FatalError, RuntimeError};
 
 /// 两次安全点之间累计处理的字节上限。
-pub(crate) const CHECKPOINT_BYTES: usize = 4_096;
+pub const CHECKPOINT_BYTES: usize = 4_096;
 /// 两次安全点之间累计处理的节点或项数上限。
-pub(crate) const CHECKPOINT_NODES: usize = 1_024;
+pub const CHECKPOINT_NODES: usize = 1_024;
 
 /// 值错误和调用方提供的运行控制错误沿各自通道返回。
 #[derive(Debug)]
@@ -55,10 +55,10 @@ impl<C> From<RuntimeError> for ExecutionFailure<C> {
 }
 
 /// 运行控制回调的结果，错误类型由调用方提供。
-pub(crate) type CheckpointResult<C> = std::result::Result<(), C>;
+pub type CheckpointResult<C> = std::result::Result<(), C>;
 
 /// 持有运行控制回调并累计安全点之间处理的字节和节点。
-pub(crate) struct Control<'a, C> {
+pub struct Control<'a, C> {
     checkpoint: &'a mut dyn FnMut() -> CheckpointResult<C>,
     bytes: usize,
     nodes: usize,
@@ -66,7 +66,7 @@ pub(crate) struct Control<'a, C> {
 
 impl<'a, C> Control<'a, C> {
     /// 初始化计数并通过入口安全点。
-    pub(crate) fn begin(checkpoint: &'a mut dyn FnMut() -> CheckpointResult<C>) -> Result<Self, C> {
+    pub fn begin(checkpoint: &'a mut dyn FnMut() -> CheckpointResult<C>) -> Result<Self, C> {
         let mut control = Self {
             checkpoint,
             bytes: 0,

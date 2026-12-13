@@ -1,0 +1,19 @@
+被审源码提交 3f71366208bcf86a0cda5dbc239efc5d2b4fa31e
+被审源码 tree 61d0d5abae874649f969f51972deb50c30c7e024
+Git archive 解压目录 /home/xiaoczx/xiao-source-review-3f713
+工作目录 /home/xiaoczx/xiao-source-review-3f713/core/rust
+独立构建目录 /home/xiaoczx/xiao-target-review
+环境变量 CARGO_TARGET_DIR=/home/xiaoczx/xiao-target-review
+feature b8-evidence
+
+git -C /mnt/d/project/Xiao/Xiao archive 3f71366208bcf86a0cda5dbc239efc5d2b4fa31e | tar -x -C /home/xiaoczx/xiao-source-review-3f713
+cargo test -p xiao-runtime-http --features b8-evidence --lib http::client::tests::b8_1_http_client -- --exact --nocapture
+cargo test -p xiao-runtime-http --features b8-evidence --lib http::server::tests::b8_2_http_server -- --exact --nocapture
+cargo test -p xiao-runtime-http --features b8-evidence --lib abi_http::tests::b8_3b_http_abi -- --exact --nocapture
+cargo test -p xiao-runtime-http --features b8-evidence --lib -- --nocapture
+
+四条测试命令各自 stdout 与 stderr 分流至 *-commit-wsl.stdout.log 和 *-commit-wsl.stderr.log。
+
+双锁 SHA-256（精确提交 Git archive 原始字节）
+core/rust/Cargo.lock d376838fb33e640badcbfde09946a35979d06102062b473423608d126c50e392
+tests/benchmarks/Cargo.lock 4b420e2d79db64971e98871103e701b02bedc38a1d4a1714d9750fb20d9b0f7c

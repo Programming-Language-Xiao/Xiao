@@ -1,0 +1,12 @@
+{
+  "before": {
+    "core\\rust\\Cargo.lock": "b08bb85981ba3659c34afa2e07072c029daa4c6f2149652625dd54451ff89eab",
+    "tests\\benchmarks\\Cargo.lock": "9351703578a53ac3a8ddf52455da326cd009df293bd3947202ab7f14772ce0fe"
+  },
+  "after": {
+    "core\\rust\\Cargo.lock": "b08bb85981ba3659c34afa2e07072c029daa4c6f2149652625dd54451ff89eab",
+    "tests\\benchmarks\\Cargo.lock": "9351703578a53ac3a8ddf52455da326cd009df293bd3947202ab7f14772ce0fe"
+  },
+  "unchanged": true,
+  "note": "check:lock compares HEAD and therefore rejects the intentional uncommitted lock upgrade"
+}

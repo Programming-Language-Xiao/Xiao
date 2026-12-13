@@ -63,7 +63,7 @@ pub(super) fn static_module_reference(
 ///
 /// 函数、表和控制流中的语法导入均保守纳入所属模块的边；不据运行时分支条件删边。
 /// `std.` 使用既有规范身份，项目模块也可作为通往标准库依赖的中间节点。
-pub(super) fn reachable_modules(program: &IrProgram) -> BTreeSet<String> {
+pub(crate) fn reachable_modules(program: &IrProgram) -> BTreeSet<String> {
     let index = program
         .modules
         .iter()

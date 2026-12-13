@@ -73,6 +73,8 @@ pub enum IntrinsicKind {
     Data,
     /// B7 密码与 TLS 的值槽操作。
     Crypto,
+    /// B8 HTTP 的值槽操作。
+    Http,
     Print,
     Input,
     ResourceOpenFile,
@@ -91,6 +93,9 @@ pub fn value_slot_module(identity: &str) -> Option<&'static str> {
         .iter()
         .find_map(|declaration| match declaration.vm_binding {
             VmBinding::Data(operation) if operation.module() == identity => {
+                Some(operation.module())
+            }
+            VmBinding::Http(operation) if operation.module() == identity => {
                 Some(operation.module())
             }
             _ => None,
@@ -125,6 +130,7 @@ pub enum Arity {
     Two,
     Three,
     Four,
+    Six,
     Variadic,
     Error,
     None,
@@ -173,6 +179,12 @@ pub enum ValueType {
     AeadKey,
     /// 请求所属的 TLS 会话。
     TlsSession,
+    /// HTTP 头的二维字符串数组。
+    StrArrayArray,
+    HttpClient,
+    HttpResponse,
+    HttpServer,
+    HttpRequest,
     /// 由各数据操作声明的多个必填参数。
     DataParameters,
     Error,
@@ -209,6 +221,12 @@ pub enum Effects {
     ReadsClockAndEntropyAndMutatesState,
     ReadsClockAndMutatesState,
     ReadsClockAndMutatesStateAndAllocates,
+    ExchangesHttp,
+    ExchangesHttpTls,
+    ClosesNetwork,
+    ListensNetwork,
+    AcceptsNetwork,
+    WritesNetwork,
     None,
 }
 /// 能力需求。
@@ -224,6 +242,8 @@ pub enum Capability {
     ClockAndStdout,
     Crypto,
     ClockAndCrypto,
+    Network,
+    NetworkClockAndCrypto,
 }
 
 /// 文件系统能力位。
@@ -291,12 +311,21 @@ impl Capability {
             Self::ClockAndStdout => Some(CAPABILITY_CLOCK | CAPABILITY_STDOUT),
             Self::Crypto => Some(CAPABILITY_CRYPTO),
             Self::ClockAndCrypto => Some(CAPABILITY_CLOCK | CAPABILITY_CRYPTO),
+            Self::Network => Some(CAPABILITY_NETWORK),
+            Self::NetworkClockAndCrypto => {
+                Some(CAPABILITY_NETWORK | CAPABILITY_CLOCK | CAPABILITY_CRYPTO)
+            }
         }
     }
 
-    /// 返回首项缺失的能力，联合要求依次核对 clock 与 stdout。
+    /// 返回首项缺失的能力。HTTPS 依次核对 network、clock、crypto。
     #[must_use]
     pub fn missing_from(self, granted: u64) -> Option<Self> {
+        if self == Self::NetworkClockAndCrypto {
+            return Self::Network
+                .missing_from(granted)
+                .or_else(|| Self::ClockAndCrypto.missing_from(granted));
+        }
         let secondary = match self {
             Self::ClockAndStdout => Some(Self::Stdout),
             Self::ClockAndCrypto => Some(Self::Crypto),
@@ -324,6 +353,8 @@ impl Capability {
             Self::ClockAndStdout => "clock_and_stdout",
             Self::Crypto => "crypto",
             Self::ClockAndCrypto => "clock_and_crypto",
+            Self::Network => "network",
+            Self::NetworkClockAndCrypto => "network_clock_and_crypto",
         }
     }
 }
@@ -343,6 +374,8 @@ pub enum VmBinding {
     Data(DataOperation),
     /// B7 值槽操作的 VM 入口。
     Crypto(CryptoOperation),
+    /// HTTP 的 Runtime 值槽入口。
+    Http(HttpOperation),
     ScalarCast,
     CharConstructor,
     SetNew,
@@ -727,6 +760,16 @@ pub fn validate_table() -> Result<(), ContractError> {
                         return Err(ContractError::SignatureMismatch(declaration.id));
                     }
                 }
+                IntrinsicKind::Http => {
+                    let VmBinding::Http(operation) = declaration.vm_binding else {
+                        return Err(ContractError::MissingVmBinding(declaration.id));
+                    };
+                    if declaration.abi_binding != AbiBinding::None
+                        || declaration.capability != operation.capability()
+                    {
+                        return Err(ContractError::SignatureMismatch(declaration.id));
+                    }
+                }
                 IntrinsicKind::ScalarConversion => {
                     if declaration.signature.arity != Arity::One
                         || declaration.signature.parameter != ValueType::Dynamic
@@ -1061,7 +1104,7 @@ mod tests {
         active.sort_unstable();
         assert_eq!(
             active,
-            (1..=159).filter(|&id| id != 100).collect::<Vec<_>>()
+            (1..=178).filter(|&id| id != 100).collect::<Vec<_>>()
         );
         for (index, &(name, vm, abi)) in CMATH_DECLARATIONS.iter().enumerate() {
             let id = IntrinsicId::new(34 + index as u32).unwrap();

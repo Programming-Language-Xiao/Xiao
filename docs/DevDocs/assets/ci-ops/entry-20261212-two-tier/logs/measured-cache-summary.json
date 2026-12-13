@@ -1,0 +1,46 @@
+[
+  {
+    "platform": "Linux",
+    "job_id": 150622143882,
+    "exact_hit": true,
+    "restore_key": "v0-rust-ci-ops-v1-native-regression-native-regression-Linux-x64-39ad148e-7608b64b",
+    "size": "~311 MB (326466380 B)",
+    "correct_target_path_in_log": true,
+    "post_cache": "Cache up-to-date; no new upload",
+    "log": "logs/fast-measured-linux-gh.log",
+    "effective_target_reuse": "see artifact compiler-artifact fresh counts in measured-cache-reuse.json"
+  },
+  {
+    "platform": "Windows",
+    "job_id": 150622143948,
+    "exact_hit": true,
+    "restore_key": "v0-rust-ci-ops-v1-native-regression-native-regression-Windows_NT-x64-ac127d31-0121c656",
+    "size": "~297 MB (311242593 B)",
+    "correct_target_path_in_log": true,
+    "post_cache": "Cache up-to-date; no new upload",
+    "log": "logs/fast-measured-windows-gh.log",
+    "effective_target_reuse": "see artifact compiler-artifact fresh counts in measured-cache-reuse.json"
+  },
+  {
+    "platform": "macOS",
+    "job_id": 150622143960,
+    "exact_hit": true,
+    "restore_key": "v0-rust-ci-ops-v1-native-regression-native-regression-Darwin-arm64-876f0bc0-7608b64b",
+    "size": "~288 MB (301541060 B)",
+    "correct_target_path_in_log": true,
+    "post_cache": "Cache up-to-date; no new upload",
+    "log": "logs/fast-measured-macos-failed-gh.log",
+    "effective_target_reuse": "see artifact compiler-artifact fresh counts in measured-cache-reuse.json"
+  },
+  {
+    "platform": "macOS retry",
+    "job_id": 150626661406,
+    "exact_hit": true,
+    "restore_key": "v0-rust-ci-ops-v1-native-regression-native-regression-Darwin-arm64-876f0bc0-7608b64b",
+    "size": "~288 MB (301541060 B)",
+    "correct_target_path_in_log": true,
+    "post_cache": "Cache up-to-date; no new upload",
+    "log": "logs/fast-measured-macos-retry-gh.log",
+    "effective_target_reuse": "see artifact compiler-artifact fresh counts in measured-cache-reuse.json"
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "exit": 0,
+  "argv": [
+    "cargo",
+    "+1.96.0",
+    "test",
+    "--locked",
+    "--offline",
+    "--manifest-path",
+    "core/rust/Cargo.toml",
+    "-p",
+    "xiao-codegen-llvm",
+    "--lib",
+    "--",
+    "native_metadata::tests::b8_3b_native_metadata_network",
+    "--exact",
+    "--nocapture"
+  ],
+  "exact_passes": 1,
+  "counts": [
+    1,
+    0,
+    0
+  ]
+}

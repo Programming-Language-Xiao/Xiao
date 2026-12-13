@@ -1,0 +1,755 @@
+{
+  "batch": "B8-3C",
+  "baseline": "dd8648d0",
+  "abi": 65561,
+  "generator": 33,
+  "platforms": {
+    "windows": {
+      "target": "x86_64-pc-windows-msvc",
+      "archive": {
+        "product": {
+          "features": [],
+          "core_features": [],
+          "core": {
+            "bytes": 44733494,
+            "sha256": "2e4ddacdb381e69d397d65f532fcc2380de7d81cb9c0a4f7894321d2e879c1b9"
+          },
+          "http": {
+            "bytes": 3183372,
+            "sha256": "1efef395730e0de33be8d4d6924c9757ca16b283a2a4242f47d9aa255d25427e"
+          },
+          "core_members": 616,
+          "http_members": 345,
+          "core_abi_count": 279,
+          "core_http_symbols": 0,
+          "duplicate_abi_symbols": 0
+        },
+        "fixture": {
+          "features": [
+            "b8-evidence"
+          ],
+          "core_features": [
+            "tls-test-support"
+          ],
+          "core": {
+            "bytes": 44803270,
+            "sha256": "42afe50ee46debcb4d7729be0d76b0d30c6a1b1ebb5ba466c86d91401e4e5596"
+          },
+          "http": {
+            "bytes": 3594892,
+            "sha256": "68f7128e02d2cdfadb7f4d43d470ee8b8037637d3e0ccbf9c962e292e0af3e09"
+          },
+          "core_members": 616,
+          "http_members": 345,
+          "core_abi_count": 279,
+          "core_http_symbols": 0,
+          "duplicate_abi_symbols": 0
+        },
+        "http_abi": [
+          "xiao_runtime_http_client_close",
+          "xiao_runtime_http_client_open",
+          "xiao_runtime_http_request",
+          "xiao_runtime_http_request_body",
+          "xiao_runtime_http_request_headers",
+          "xiao_runtime_http_request_method",
+          "xiao_runtime_http_request_path",
+          "xiao_runtime_http_request_target",
+          "xiao_runtime_http_request_tls",
+          "xiao_runtime_http_response_body",
+          "xiao_runtime_http_response_close",
+          "xiao_runtime_http_response_headers",
+          "xiao_runtime_http_response_status",
+          "xiao_runtime_http_server_close",
+          "xiao_runtime_http_server_discard",
+          "xiao_runtime_http_server_listen",
+          "xiao_runtime_http_server_next",
+          "xiao_runtime_http_server_port",
+          "xiao_runtime_http_server_reply"
+        ]
+      },
+      "component_selection": {
+        "core": {
+          "binary": {
+            "bytes": 992768,
+            "sha256": "9eec1276b12ab0575088ffc5c518bc2c945c87540c637079781b70610caea091"
+          },
+          "components": [
+            "rc",
+            "value"
+          ],
+          "imports": [
+            "KERNEL32.dll",
+            "api-ms-win-core-synch-l1-2-0.dll",
+            "bcryptprimitives.dll",
+            "ntdll.dll"
+          ],
+          "verification": "unverified-coff-exports"
+        },
+        "unused-http": {
+          "binary": {
+            "bytes": 1120256,
+            "sha256": "15d926fd969722d16a2aa983face09347312a271ae91eea1650bbb50566eed09"
+          },
+          "components": [
+            "concurrency",
+            "env",
+            "rc",
+            "value"
+          ],
+          "imports": [
+            "KERNEL32.dll",
+            "api-ms-win-core-synch-l1-2-0.dll",
+            "bcryptprimitives.dll",
+            "ntdll.dll"
+          ],
+          "verification": "complete"
+        },
+        "local-http": {
+          "binary": {
+            "bytes": 2868736,
+            "sha256": "242963f1b7361f704e9e77e896254614334597779ebf096c57277da41fe542d5"
+          },
+          "components": [
+            "concurrency",
+            "env",
+            "http",
+            "rc",
+            "value",
+            "weak"
+          ],
+          "imports": [
+            "ADVAPI32.dll",
+            "IPHLPAPI.DLL",
+            "KERNEL32.dll",
+            "WS2_32.dll",
+            "api-ms-win-core-synch-l1-2-0.dll",
+            "api-ms-win-crt-convert-l1-1-0.dll",
+            "api-ms-win-crt-environment-l1-1-0.dll",
+            "api-ms-win-crt-filesystem-l1-1-0.dll",
+            "api-ms-win-crt-heap-l1-1-0.dll",
+            "api-ms-win-crt-locale-l1-1-0.dll",
+            "api-ms-win-crt-math-l1-1-0.dll",
+            "api-ms-win-crt-runtime-l1-1-0.dll",
+            "api-ms-win-crt-stdio-l1-1-0.dll",
+            "api-ms-win-crt-string-l1-1-0.dll",
+            "api-ms-win-crt-time-l1-1-0.dll",
+            "api-ms-win-crt-utility-l1-1-0.dll",
+            "bcrypt.dll",
+            "bcryptprimitives.dll",
+            "kernel32.dll",
+            "ntdll.dll",
+            "ws2_32.dll"
+          ],
+          "verification": "complete"
+        }
+      },
+      "b7": {
+        "tutorials": {
+          "hash-vm": "passed",
+          "hash-native": "passed",
+          "hmac-vm": "passed",
+          "hmac-native": "passed",
+          "csprng-vm": "passed",
+          "csprng-native": "passed",
+          "aead-vm": "passed",
+          "aead-native": "passed",
+          "tls-vm": "passed",
+          "tls-native": "passed"
+        },
+        "native_runs": 20
+      },
+      "b8": {
+        "gate_exit": 0,
+        "exact": {
+          "abi_http-tests-b8_3b_http_abi": {
+            "exit": 0,
+            "matches": 1,
+            "counts": [
+              1,
+              0,
+              0
+            ]
+          },
+          "native_metadata-tests-b8_3b_native_metadata_network": {
+            "exit": 0,
+            "matches": 1,
+            "counts": [
+              1,
+              0,
+              0
+            ]
+          },
+          "carrier-b8_3b_carriers": {
+            "exit": 0,
+            "matches": 1,
+            "counts": [
+              1,
+              0,
+              0
+            ]
+          },
+          "b8_3a_http_vm": {
+            "exit": 0,
+            "matches": 1,
+            "counts": [
+              1,
+              0,
+              0
+            ]
+          },
+          "carrier-b8_3b_native_tutorials": {
+            "exit": 0,
+            "matches": 1,
+            "counts": [
+              1,
+              0,
+              0
+            ]
+          }
+        },
+        "tutorials": {
+          "client-std-o0": {
+            "product_sha256": "602278262475cb04f2bebd00a6cc062e85bb83e1365e08e26ef72273cd1138f7",
+            "map_sha256": "d2a5a50ffb556b2187792813c36c5df4d510e4ff5b800780ff2e384842bc0da8",
+            "runtime_http_sha256": "1efef395730e0de33be8d4d6924c9757ca16b283a2a4242f47d9aa255d25427e",
+            "required_capabilities": 8,
+            "verification": "complete",
+            "exit": 0,
+            "stderr_bytes": 0,
+            "stdout_sha256": "78491e53475aa935c94b8574752a549e7a12560cf513e9e57bad38edad03fad4",
+            "fixture": false
+          },
+          "client-std-o3": {
+            "product_sha256": "ddb6733d23e3c2140e1baf1ed1c191ab1446559c23da8ba2c1fa5017acee745a",
+            "map_sha256": "bdde71c635fad8bd3bbbe416963096ae78e2b3eb8e728621a040966fb761f7ff",
+            "runtime_http_sha256": "1efef395730e0de33be8d4d6924c9757ca16b283a2a4242f47d9aa255d25427e",
+            "required_capabilities": 8,
+            "verification": "complete",
+            "exit": 0,
+            "stderr_bytes": 0,
+            "stdout_sha256": "78491e53475aa935c94b8574752a549e7a12560cf513e9e57bad38edad03fad4",
+            "fixture": false
+          },
+          "client-stdlib-o0": {
+            "product_sha256": "6fcd27afa55e25fa289ce9097f0ef35a35d1b15d8379deaaceca4f3b8df57126",
+            "map_sha256": "4476f996348375d21e235810de5fe4d100fb01126873e619a63dfa85aa309d6f",
+            "runtime_http_sha256": "1efef395730e0de33be8d4d6924c9757ca16b283a2a4242f47d9aa255d25427e",
+            "required_capabilities": 8,
+            "verification": "complete",
+            "exit": 0,
+            "stderr_bytes": 0,
+            "stdout_sha256": "78491e53475aa935c94b8574752a549e7a12560cf513e9e57bad38edad03fad4",
+            "fixture": false
+          },
+          "client-stdlib-o3": {
+            "product_sha256": "c11d97fc7b0c87dd75220541fcd5ee50959713ebb08ee8dc612cd6339f41725a",
+            "map_sha256": "366a1b52be19f740dcccc06775d9f9d230fa9969ced78dbdfe1b1fa2fdbfdf4a",
+            "runtime_http_sha256": "1efef395730e0de33be8d4d6924c9757ca16b283a2a4242f47d9aa255d25427e",
+            "required_capabilities": 8,
+            "verification": "complete",
+            "exit": 0,
+            "stderr_bytes": 0,
+            "stdout_sha256": "78491e53475aa935c94b8574752a549e7a12560cf513e9e57bad38edad03fad4",
+            "fixture": false
+          },
+          "client-tls-std-o0": {
+            "product_sha256": "5ef9ce911e5f8c6298d283584e63e27906a515966d4213ec64128866a89d4f42",
+            "map_sha256": "cfe05e196831ac5680b5866ec0761b9a2d01d85f0c941bc70304ca0ffa01e1da",
+            "runtime_http_sha256": "1efef395730e0de33be8d4d6924c9757ca16b283a2a4242f47d9aa255d25427e",
+            "required_capabilities": 266,
+            "verification": "complete",
+            "exit": 0,
+            "stderr_bytes": 0,
+            "stdout_sha256": "31debb5515b7c6169d8944cfeed132ea8e7bd3b6e51e3b9644626e00a8ed9924",
+            "fixture": true
+          },
+          "client-tls-std-o3": {
+            "product_sha256": "c09aeb6e4d3deb5eee7ad4000e23ef969155205e29d053fbd18d8c77824f4c6c",
+            "map_sha256": "bff88f1ab300ffceb9ec2e953b1e931b3cc19148fd7dc6dee53be04d0f62df4c",
+            "runtime_http_sha256": "1efef395730e0de33be8d4d6924c9757ca16b283a2a4242f47d9aa255d25427e",
+            "required_capabilities": 266,
+            "verification": "complete",
+            "exit": 0,
+            "stderr_bytes": 0,
+            "stdout_sha256": "31debb5515b7c6169d8944cfeed132ea8e7bd3b6e51e3b9644626e00a8ed9924",
+            "fixture": true
+          },
+          "client-tls-stdlib-o0": {
+            "product_sha256": "caafd62ab1f4afe53d8b9547d07e5dea54428f23f0db7188d88b40a1f84218a9",
+            "map_sha256": "06aeeb84d2d1004cbfa9da7c32cfb297ff3e09f8f23fd6380c482c8fc453329c",
+            "runtime_http_sha256": "1efef395730e0de33be8d4d6924c9757ca16b283a2a4242f47d9aa255d25427e",
+            "required_capabilities": 266,
+            "verification": "complete",
+            "exit": 0,
+            "stderr_bytes": 0,
+            "stdout_sha256": "31debb5515b7c6169d8944cfeed132ea8e7bd3b6e51e3b9644626e00a8ed9924",
+            "fixture": true
+          },
+          "client-tls-stdlib-o3": {
+            "product_sha256": "d191924a08716a220f847e738a51c65813c24cfd2ab9fcb6a1cc3a873df148ce",
+            "map_sha256": "66912323eeafb45d35b4fdc8de4058dcdd5a9f1dac502e6ecb1b36dc74cf93dd",
+            "runtime_http_sha256": "1efef395730e0de33be8d4d6924c9757ca16b283a2a4242f47d9aa255d25427e",
+            "required_capabilities": 266,
+            "verification": "complete",
+            "exit": 0,
+            "stderr_bytes": 0,
+            "stdout_sha256": "31debb5515b7c6169d8944cfeed132ea8e7bd3b6e51e3b9644626e00a8ed9924",
+            "fixture": true
+          },
+          "server-std-o0": {
+            "product_sha256": "4d612682ecc025b91ad19273027b1c83284f49dbbc4c03f4343dd81c46c6c22d",
+            "map_sha256": "abe851f515376fdcf13402974990cd6b83ca88e5950e6fdb5d7ed51cf3f88412",
+            "runtime_http_sha256": "1efef395730e0de33be8d4d6924c9757ca16b283a2a4242f47d9aa255d25427e",
+            "required_capabilities": 8,
+            "verification": "complete",
+            "exit": 0,
+            "stderr_bytes": 0,
+            "stdout_sha256": "6067324586b08b9afa2cb7593f35da51ec90f074687404470a56736ee1efb711",
+            "fixture": true
+          },
+          "server-std-o3": {
+            "product_sha256": "8ff40369d0b47a693f20971a909356911e3753a26606745380b15d3741621024",
+            "map_sha256": "d45c767c9184a823c76c6dd08708c0ab98ac268a276eb29a97c4f4f7ca9b7566",
+            "runtime_http_sha256": "1efef395730e0de33be8d4d6924c9757ca16b283a2a4242f47d9aa255d25427e",
+            "required_capabilities": 8,
+            "verification": "complete",
+            "exit": 0,
+            "stderr_bytes": 0,
+            "stdout_sha256": "6067324586b08b9afa2cb7593f35da51ec90f074687404470a56736ee1efb711",
+            "fixture": true
+          },
+          "server-stdlib-o0": {
+            "product_sha256": "790b3c4f5025810673ab3a336cab671bd0e2f8f98db3b636bc92044b79ec8096",
+            "map_sha256": "bdb6ed7dbb7ebb91c81f3e6834ebb778c7aa7348339b2e58ffa777a0bea01e10",
+            "runtime_http_sha256": "1efef395730e0de33be8d4d6924c9757ca16b283a2a4242f47d9aa255d25427e",
+            "required_capabilities": 8,
+            "verification": "complete",
+            "exit": 0,
+            "stderr_bytes": 0,
+            "stdout_sha256": "6067324586b08b9afa2cb7593f35da51ec90f074687404470a56736ee1efb711",
+            "fixture": true
+          },
+          "server-stdlib-o3": {
+            "product_sha256": "a476605dad14ee22446b4d1b7f7f8b291716167035f2ff7f4f99e2eed9961b97",
+            "map_sha256": "cd19eeb705cb0d0bebadd29d1da4843204d3bdabd2ba2572c7ece67457ec3218",
+            "runtime_http_sha256": "1efef395730e0de33be8d4d6924c9757ca16b283a2a4242f47d9aa255d25427e",
+            "required_capabilities": 8,
+            "verification": "complete",
+            "exit": 0,
+            "stderr_bytes": 0,
+            "stdout_sha256": "6067324586b08b9afa2cb7593f35da51ec90f074687404470a56736ee1efb711",
+            "fixture": true
+          }
+        },
+        "c_probe": {
+          "link_exit": 0,
+          "archive_order": [
+            "xiao_runtime_http.lib",
+            "xiao_runtime.lib"
+          ],
+          "client": 0,
+          "server": 0,
+          "denied": 0,
+          "cancel": 2,
+          "cancel_abi_status": 8
+        }
+      },
+      "workspace": {
+        "exit": 101,
+        "counts": {
+          "summaries": 215,
+          "passed": 2015,
+          "failed": 1,
+          "ignored": 89
+        },
+        "failed": "20o_b3_carrier::carrier_capabilities_and_run_control"
+      },
+      "n0_a": {
+        "exit": 0,
+        "counts": {
+          "summaries": 1,
+          "passed": 7,
+          "failed": 0,
+          "ignored": 0
+        },
+        "static_overflow_imports": [
+          "KERNEL32.dll",
+          "api-ms-win-core-synch-l1-2-0.dll",
+          "ntdll.dll"
+        ]
+      },
+      "coff_map_symbol_origins": {
+        "xiao_runtime_http_client_open": "xiao_runtime_http:xiao_runtime_http-9fb7b1b30a9511fa.xiao_runtime_http.9f950a551a2d7d29-cgu.07.rcgu.o",
+        "xiao_runtime_env_run_native": "xiao_runtime:xiao_runtime-66c233c8c2653439.xiao_runtime.9d414276899c99a2-cgu.08.rcgu.o"
+      }
+    },
+    "linux": {
+      "target": "x86_64-unknown-linux-gnu",
+      "archive": {
+        "product": {
+          "features": [],
+          "core_features": [],
+          "core": {
+            "bytes": 52521512,
+            "sha256": "1084b5981f19a40d9335cd84b585154f8e3a6beed65aa92327e6c222905da38d"
+          },
+          "http": {
+            "bytes": 2762674,
+            "sha256": "d2dfab754691dd2b7aaf094edfc7f5c460a7b2aea890aae14724343e5efd2ec7"
+          },
+          "core_members": 648,
+          "http_members": 129,
+          "core_abi_count": 279,
+          "core_http_symbols": 0,
+          "duplicate_abi_symbols": 0
+        },
+        "fixture": {
+          "features": [
+            "b8-evidence"
+          ],
+          "core_features": [
+            "tls-test-support"
+          ],
+          "core": {
+            "bytes": 52535852,
+            "sha256": "ad32abbb7ee0b20d15f81acf0b52c1f24f0fa7c2e9fc94171530a877cb32c6e5"
+          },
+          "http": {
+            "bytes": 3115836,
+            "sha256": "7923984e32afea2f7c8ac2068260ed54b8d2ecec156ed190ade76983b3e22e03"
+          },
+          "core_members": 648,
+          "http_members": 129,
+          "core_abi_count": 279,
+          "core_http_symbols": 0,
+          "duplicate_abi_symbols": 0
+        },
+        "http_abi": [
+          "xiao_runtime_http_client_close",
+          "xiao_runtime_http_client_open",
+          "xiao_runtime_http_request",
+          "xiao_runtime_http_request_body",
+          "xiao_runtime_http_request_headers",
+          "xiao_runtime_http_request_method",
+          "xiao_runtime_http_request_path",
+          "xiao_runtime_http_request_target",
+          "xiao_runtime_http_request_tls",
+          "xiao_runtime_http_response_body",
+          "xiao_runtime_http_response_close",
+          "xiao_runtime_http_response_headers",
+          "xiao_runtime_http_response_status",
+          "xiao_runtime_http_server_close",
+          "xiao_runtime_http_server_discard",
+          "xiao_runtime_http_server_listen",
+          "xiao_runtime_http_server_next",
+          "xiao_runtime_http_server_port",
+          "xiao_runtime_http_server_reply"
+        ]
+      },
+      "component_selection": {
+        "core": {
+          "binary": {
+            "bytes": 6824016,
+            "sha256": "820b97237526f20cee86614bad5d1212af1a9431241a15d6ec67bac953a8d19c"
+          },
+          "components": [
+            "rc",
+            "value"
+          ],
+          "imports": [
+            "ld-linux-x86-64.so.2",
+            "libc.so.6",
+            "libgcc_s.so.1",
+            "libm.so.6"
+          ],
+          "verification": "complete"
+        },
+        "unused-http": {
+          "binary": {
+            "bytes": 6970144,
+            "sha256": "09458d928ff6fc5c8a29d0833c1bb13a224ba0c286ae4cceafdb2f72799dbc98"
+          },
+          "components": [
+            "concurrency",
+            "env",
+            "rc",
+            "value"
+          ],
+          "imports": [
+            "ld-linux-x86-64.so.2",
+            "libc.so.6",
+            "libgcc_s.so.1",
+            "libm.so.6"
+          ],
+          "verification": "complete"
+        },
+        "local-http": {
+          "binary": {
+            "bytes": 9531208,
+            "sha256": "548f987ea9803863375f09aee087eeb35695d3433070381ee93c7bd23e342710"
+          },
+          "components": [
+            "concurrency",
+            "env",
+            "http",
+            "rc",
+            "value",
+            "weak"
+          ],
+          "imports": [
+            "ld-linux-x86-64.so.2",
+            "libc.so.6",
+            "libgcc_s.so.1",
+            "libm.so.6"
+          ],
+          "verification": "complete"
+        }
+      },
+      "b7": {
+        "tutorials": {
+          "hash-vm": "passed",
+          "hash-native": "passed",
+          "hmac-vm": "passed",
+          "hmac-native": "passed",
+          "csprng-vm": "passed",
+          "csprng-native": "passed",
+          "aead-vm": "passed",
+          "aead-native": "passed",
+          "tls-vm": "passed",
+          "tls-native": "passed"
+        },
+        "native_runs": 20
+      },
+      "b8": {
+        "gate_exit": 0,
+        "exact": {
+          "abi_http-tests-b8_3b_http_abi": {
+            "exit": 0,
+            "matches": 1,
+            "counts": [
+              1,
+              0,
+              0
+            ]
+          },
+          "native_metadata-tests-b8_3b_native_metadata_network": {
+            "exit": 0,
+            "matches": 1,
+            "counts": [
+              1,
+              0,
+              0
+            ]
+          },
+          "carrier-b8_3b_carriers": {
+            "exit": 0,
+            "matches": 1,
+            "counts": [
+              1,
+              0,
+              0
+            ]
+          },
+          "b8_3a_http_vm": {
+            "exit": 0,
+            "matches": 1,
+            "counts": [
+              1,
+              0,
+              0
+            ]
+          },
+          "carrier-b8_3b_native_tutorials": {
+            "exit": 0,
+            "matches": 1,
+            "counts": [
+              1,
+              0,
+              0
+            ]
+          }
+        },
+        "tutorials": {
+          "client-std-o0": {
+            "product_sha256": "f8a1e8e6e4663f7743bfa158c5b24a64db5f1b9c74570828754280a4e8d8c1a4",
+            "map_sha256": null,
+            "runtime_http_sha256": "d2dfab754691dd2b7aaf094edfc7f5c460a7b2aea890aae14724343e5efd2ec7",
+            "required_capabilities": 8,
+            "verification": "complete",
+            "exit": 0,
+            "stderr_bytes": 0,
+            "stdout_sha256": "78491e53475aa935c94b8574752a549e7a12560cf513e9e57bad38edad03fad4",
+            "fixture": false
+          },
+          "client-std-o3": {
+            "product_sha256": "3637edfae0c1c945999abcc91748d26194dfab52e332e321e9d3952ea3a9bfdd",
+            "map_sha256": null,
+            "runtime_http_sha256": "d2dfab754691dd2b7aaf094edfc7f5c460a7b2aea890aae14724343e5efd2ec7",
+            "required_capabilities": 8,
+            "verification": "complete",
+            "exit": 0,
+            "stderr_bytes": 0,
+            "stdout_sha256": "78491e53475aa935c94b8574752a549e7a12560cf513e9e57bad38edad03fad4",
+            "fixture": false
+          },
+          "client-stdlib-o0": {
+            "product_sha256": "f607990c36aed76d18ee44bd609782cd9fc075f2ed65b4e854d3ed8b5470eb50",
+            "map_sha256": null,
+            "runtime_http_sha256": "d2dfab754691dd2b7aaf094edfc7f5c460a7b2aea890aae14724343e5efd2ec7",
+            "required_capabilities": 8,
+            "verification": "complete",
+            "exit": 0,
+            "stderr_bytes": 0,
+            "stdout_sha256": "78491e53475aa935c94b8574752a549e7a12560cf513e9e57bad38edad03fad4",
+            "fixture": false
+          },
+          "client-stdlib-o3": {
+            "product_sha256": "1c3835f7fb328b3b1ca238b51d73d2fbb58b3f5ff05d7699a4bf9b333dd0b505",
+            "map_sha256": null,
+            "runtime_http_sha256": "d2dfab754691dd2b7aaf094edfc7f5c460a7b2aea890aae14724343e5efd2ec7",
+            "required_capabilities": 8,
+            "verification": "complete",
+            "exit": 0,
+            "stderr_bytes": 0,
+            "stdout_sha256": "78491e53475aa935c94b8574752a549e7a12560cf513e9e57bad38edad03fad4",
+            "fixture": false
+          },
+          "client-tls-std-o0": {
+            "product_sha256": "e718d524847dd62149c6efe911252f3248b09b1f2e8e03d5d05f991758891587",
+            "map_sha256": null,
+            "runtime_http_sha256": "d2dfab754691dd2b7aaf094edfc7f5c460a7b2aea890aae14724343e5efd2ec7",
+            "required_capabilities": 266,
+            "verification": "complete",
+            "exit": 0,
+            "stderr_bytes": 0,
+            "stdout_sha256": "31debb5515b7c6169d8944cfeed132ea8e7bd3b6e51e3b9644626e00a8ed9924",
+            "fixture": true
+          },
+          "client-tls-std-o3": {
+            "product_sha256": "26182aa5bd5e6b782d896507cc1e6d5223ee9db822c05a6b9df8d4fe55a0b030",
+            "map_sha256": null,
+            "runtime_http_sha256": "d2dfab754691dd2b7aaf094edfc7f5c460a7b2aea890aae14724343e5efd2ec7",
+            "required_capabilities": 266,
+            "verification": "complete",
+            "exit": 0,
+            "stderr_bytes": 0,
+            "stdout_sha256": "31debb5515b7c6169d8944cfeed132ea8e7bd3b6e51e3b9644626e00a8ed9924",
+            "fixture": true
+          },
+          "client-tls-stdlib-o0": {
+            "product_sha256": "4b6215b9c2a37855b1f660cf8d7c5ea5509ea65d6458a44850fc706218862241",
+            "map_sha256": null,
+            "runtime_http_sha256": "d2dfab754691dd2b7aaf094edfc7f5c460a7b2aea890aae14724343e5efd2ec7",
+            "required_capabilities": 266,
+            "verification": "complete",
+            "exit": 0,
+            "stderr_bytes": 0,
+            "stdout_sha256": "31debb5515b7c6169d8944cfeed132ea8e7bd3b6e51e3b9644626e00a8ed9924",
+            "fixture": true
+          },
+          "client-tls-stdlib-o3": {
+            "product_sha256": "333b75696b34f8c5dc7c5613835d40fc3507ee516863b20b76eb9bbf7faef3e8",
+            "map_sha256": null,
+            "runtime_http_sha256": "d2dfab754691dd2b7aaf094edfc7f5c460a7b2aea890aae14724343e5efd2ec7",
+            "required_capabilities": 266,
+            "verification": "complete",
+            "exit": 0,
+            "stderr_bytes": 0,
+            "stdout_sha256": "31debb5515b7c6169d8944cfeed132ea8e7bd3b6e51e3b9644626e00a8ed9924",
+            "fixture": true
+          },
+          "server-std-o0": {
+            "product_sha256": "9f8a0abd8fc8929bb6a164372b2105c3fc294d4a74f624c0b9e6547b2e788f86",
+            "map_sha256": null,
+            "runtime_http_sha256": "d2dfab754691dd2b7aaf094edfc7f5c460a7b2aea890aae14724343e5efd2ec7",
+            "required_capabilities": 8,
+            "verification": "complete",
+            "exit": 0,
+            "stderr_bytes": 0,
+            "stdout_sha256": "6067324586b08b9afa2cb7593f35da51ec90f074687404470a56736ee1efb711",
+            "fixture": true
+          },
+          "server-std-o3": {
+            "product_sha256": "2c41e767eae8f872f9bfdc314f5df8a2b33c1ccbd211fe96b376eb858ea71439",
+            "map_sha256": null,
+            "runtime_http_sha256": "d2dfab754691dd2b7aaf094edfc7f5c460a7b2aea890aae14724343e5efd2ec7",
+            "required_capabilities": 8,
+            "verification": "complete",
+            "exit": 0,
+            "stderr_bytes": 0,
+            "stdout_sha256": "6067324586b08b9afa2cb7593f35da51ec90f074687404470a56736ee1efb711",
+            "fixture": true
+          },
+          "server-stdlib-o0": {
+            "product_sha256": "c6ac9fd6103187972e7dba28719334ed8c095c1f4b662e6b45a47c90c67f1461",
+            "map_sha256": null,
+            "runtime_http_sha256": "d2dfab754691dd2b7aaf094edfc7f5c460a7b2aea890aae14724343e5efd2ec7",
+            "required_capabilities": 8,
+            "verification": "complete",
+            "exit": 0,
+            "stderr_bytes": 0,
+            "stdout_sha256": "6067324586b08b9afa2cb7593f35da51ec90f074687404470a56736ee1efb711",
+            "fixture": true
+          },
+          "server-stdlib-o3": {
+            "product_sha256": "17216d567245b3c250a4f8f3075bf174f83b858f3296f235628fee70d909f42a",
+            "map_sha256": null,
+            "runtime_http_sha256": "d2dfab754691dd2b7aaf094edfc7f5c460a7b2aea890aae14724343e5efd2ec7",
+            "required_capabilities": 8,
+            "verification": "complete",
+            "exit": 0,
+            "stderr_bytes": 0,
+            "stdout_sha256": "6067324586b08b9afa2cb7593f35da51ec90f074687404470a56736ee1efb711",
+            "fixture": true
+          }
+        },
+        "c_probe": {
+          "link_exit": 0,
+          "archive_order": [
+            "libxiao_runtime_http.a",
+            "libxiao_runtime.a"
+          ],
+          "client": 0,
+          "server": 0,
+          "denied": 0,
+          "cancel": 2,
+          "cancel_abi_status": 8
+        }
+      },
+      "workspace": {
+        "exit": 101,
+        "counts": {
+          "summaries": 214,
+          "passed": 2015,
+          "failed": 1,
+          "ignored": 91
+        },
+        "failed": "20o_b3_carrier::carrier_capabilities_and_run_control"
+      }
+    }
+  },
+  "gates": {
+    "clippy-verified": 0,
+    "fmt-verified": 0,
+    "docs-verified": 0,
+    "layout-final": 0,
+    "usedocs-final": 0,
+    "coverage-final": 0,
+    "git-diff-check": 0,
+    "actionlint-final": 0,
+    "tsc": 0,
+    "cli-toolchain": 0,
+    "documentation_coverage": {
+      "overall_percent": 90.59,
+      "public_api_percent": 100
+    }
+  },
+  "isolated_b3": {
+    "windows": 101,
+    "linux_native_filesystem": 101,
+    "scenario": "running-deadline",
+    "driver_code": "X09-DRIVER-002",
+    "expected_file": "demo/control.txt"
+  },
+  "macos_arm64": "unverified"
+}

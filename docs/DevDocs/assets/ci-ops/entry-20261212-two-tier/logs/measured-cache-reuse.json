@@ -1,0 +1,35 @@
+[
+  {
+    "artifact": "b8-native-macOS-48971136474-2",
+    "error": "Command '['gh', 'api', 'repos/Programming-Language-Xiao/Xiao/actions/artifacts/16616426752/zip']' timed out after 25 seconds",
+    "effective_target_reuse": "not independently established; cache target restore confirmed by job log"
+  },
+  {
+    "artifact": "b8-native-macOS-48971136474-1",
+    "artifact_id": 16616150083,
+    "build_reuse": [
+      {
+        "file": "fixture/cargo.stdout.log",
+        "artifacts": 99,
+        "fresh": 88,
+        "built": 11
+      },
+      {
+        "file": "product/cargo.stdout.log",
+        "artifacts": 99,
+        "fresh": 88,
+        "built": 11
+      }
+    ]
+  },
+  {
+    "artifact": "b8-native-Windows-48971136474-1",
+    "error": "Command '['gh', 'api', 'repos/Programming-Language-Xiao/Xiao/actions/artifacts/16615736662/zip']' timed out after 25 seconds",
+    "effective_target_reuse": "not independently established; cache target restore confirmed by job log"
+  },
+  {
+    "artifact": "b8-native-Linux-48971136474-1",
+    "error": "Command '['gh', 'api', 'repos/Programming-Language-Xiao/Xiao/actions/artifacts/16615721081/zip']' timed out after 25 seconds",
+    "effective_target_reuse": "not independently established; cache target restore confirmed by job log"
+  }
+]

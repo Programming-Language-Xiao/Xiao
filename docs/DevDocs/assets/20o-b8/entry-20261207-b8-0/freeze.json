@@ -1,0 +1,1344 @@
+{
+  "schema_version": 1,
+  "stage": "B8-0",
+  "recorded_on": "2026-12-07",
+  "status": "pending_central_signoff",
+  "product_implementation_authorized": false,
+  "independent_review_completed": false,
+  "contract": "../../../20o-b8-0-freeze.md",
+  "baseline": {
+    "pr": 8,
+    "head": "df03fe0a4e9c89c2b2dac6394abc4cec449ae3ed",
+    "tree": "0683e9994c2fe1e5452549af79b01b5aabb6e9b9",
+    "b2c": {
+      "head": "e79fab3cdd3ea9d3a7eff31f529dec2498434114",
+      "tree": "80be41eefc3983001cd3968db0ccceee541f698d",
+      "record": "../../../20o-b2-c-final-closeout-plan.md"
+    },
+    "b3": {
+      "head": "a7c8d730c30e3fe8916366f9e4ce4acb44449a0a",
+      "tree": "56a9bc430e7e1e71570f6ba9f57bfbf63fc27df1",
+      "record": "../../../20o-b3-7-closeout-plan.md",
+      "time_closeout": "8d1c09f0"
+    },
+    "b7": {
+      "head": "743aa4ea6cd72692740925e6727542ee548aeed3",
+      "tree": "3cbc677d92b6ec813cd9dea6f66002e57ad6f4e4",
+      "record": "../../20o-b7/entry-20261206-b7-final/signoff.json",
+      "maintenance_ci": {
+        "run": 47664298612,
+        "attempt": 1
+      },
+      "workspace_ci": {
+        "run": 47674681489,
+        "attempt": 1
+      }
+    },
+    "product_file_sha256": {
+      "core/rust/Cargo.lock": "bcd99652cad35fd81f02fcab219e4f5268155306a7041421a1d2a5bb0279f625",
+      "tests/benchmarks/Cargo.lock": "3dae0024138d33444017d08c42ce40380c66f064e0cc6321ae28206b91346d6c",
+      "docs/module-registry.json": "ed30f85b375309258404e205882b424dd26b49bdde5ff301f95122ca5c120864"
+    },
+    "product_file_lf_sha256": {
+      "core/rust/Cargo.lock": "bcd99652cad35fd81f02fcab219e4f5268155306a7041421a1d2a5bb0279f625",
+      "tests/benchmarks/Cargo.lock": "3dae0024138d33444017d08c42ce40380c66f064e0cc6321ae28206b91346d6c",
+      "docs/module-registry.json": "65d9e23522b843095cced29225dd1843250b7d8515ab5b6496335a1696558723"
+    }
+  },
+  "plan_items": {
+    "1": [
+      "threat_model"
+    ],
+    "2": [
+      "candidates.json"
+    ],
+    "3": [
+      "protocol"
+    ],
+    "4": [
+      "framing",
+      "negative_cases"
+    ],
+    "5": [
+      "client"
+    ],
+    "6": [
+      "tls"
+    ],
+    "7": [
+      "server"
+    ],
+    "8": [
+      "message"
+    ],
+    "9": [
+      "limits",
+      "errors",
+      "diagnostics"
+    ],
+    "10": [
+      "capability"
+    ],
+    "11": [
+      "api"
+    ],
+    "12": [
+      "carrier",
+      "candidates.json",
+      "advisories.json"
+    ],
+    "13": [
+      "review"
+    ],
+    "14": [
+      "tutorials/fixtures.json"
+    ],
+    "15": [
+      "deferred"
+    ]
+  },
+  "threat_model": {
+    "untrusted": [
+      "active_network_peer",
+      "server",
+      "client",
+      "url",
+      "headers",
+      "body",
+      "dns_answers",
+      "timing_and_close"
+    ],
+    "threats": [
+      "message_smuggling",
+      "parser_differential",
+      "oversize",
+      "slow_sender",
+      "resource_exhaustion",
+      "dns_rebinding",
+      "redirect_loop",
+      "credential_leak",
+      "cancel_close_race",
+      "application_ssrf"
+    ],
+    "responsibility": {
+      "runtime": "冻结连接、时间与消息边界。HTTPS 沿 B7 验证",
+      "application": "负责目标授权、业务认证与出口隔离。network 可访问本机、私有地址及允许的链路本地地址",
+      "outside": [
+        "宿主失陷",
+        "公共 CA 误签与实时撤销限制",
+        "应用转发",
+        "外部网络拥塞"
+      ]
+    }
+  },
+  "protocol": {
+    "version": "HTTP/1.1",
+    "rfc": [
+      9110,
+      9112,
+      3986,
+      5952
+    ],
+    "methods": [
+      "GET",
+      "HEAD",
+      "POST",
+      "PUT",
+      "PATCH",
+      "DELETE",
+      "OPTIONS"
+    ],
+    "nonempty_request_body_methods": [
+      "POST",
+      "PUT",
+      "PATCH"
+    ],
+    "server_target_form": "origin-form",
+    "status": [
+      200,
+      599
+    ],
+    "informational_response": false,
+    "expect": false,
+    "connect": false,
+    "trace": false,
+    "upgrade": false,
+    "tunnel": false,
+    "pipelining": false,
+    "close_delimited": false,
+    "response_without_body": {
+      "204": "禁 CL",
+      "205": "省略或 CL=0",
+      "304": "可单 CL 作为元数据",
+      "HEAD": "可单 CL 作为元数据",
+      "all": "禁 TE，发出时仅 205 写入 CL=0"
+    }
+  },
+  "framing": {
+    "line_end": "CRLF",
+    "leading_empty_lines": false,
+    "obs_fold": false,
+    "whitespace_before_colon": false,
+    "obs_text": false,
+    "field_name": "ASCII HTTP token",
+    "field_value": "SP、HTAB、可见 ASCII，去外层 OWS",
+    "request_host_count": 1,
+    "response_host_count": 0,
+    "single_field": [
+      "host",
+      "content-length",
+      "transfer-encoding",
+      "connection",
+      "keep-alive",
+      "content-type",
+      "authorization",
+      "cookie"
+    ],
+    "inbound_connection_tokens": [
+      "close",
+      "keep-alive"
+    ],
+    "reserved_send": [
+      "host",
+      "connection",
+      "keep-alive",
+      "content-length",
+      "transfer-encoding"
+    ],
+    "rejected_fields": [
+      "te",
+      "trailer",
+      "upgrade",
+      "proxy-connection",
+      "proxy-authenticate",
+      "proxy-authorization",
+      "expect"
+    ],
+    "strip_received": [
+      "host",
+      "connection",
+      "keep-alive",
+      "content-length",
+      "transfer-encoding"
+    ],
+    "content_length": {
+      "count_max": 1,
+      "syntax": "0 或首位非零的 ASCII 十进制",
+      "combined_list": false,
+      "checked_arithmetic": true
+    },
+    "transfer_encoding": {
+      "count_max": 1,
+      "accepted": "chunked",
+      "with_content_length": false
+    },
+    "chunk": {
+      "size_hex_digits_min": 1,
+      "size_hex_digits_max": 8,
+      "terminal_size": "0",
+      "extensions": false,
+      "trailer_fields": false,
+      "checked_arithmetic": true
+    },
+    "send_framing": "固定长体由成熟库生成唯一 CL，无体规则按 protocol",
+    "on_reject": [
+      "丢弃暂存",
+      "关闭连接",
+      "零应用分派或发布",
+      "零复用"
+    ]
+  },
+  "negative_cases": [
+    {
+      "id": "N01",
+      "conditions": [
+        "缺或重复 Host",
+        "非法 Host authority",
+        "出现在响应的 Host"
+      ],
+      "error": "HTTP_PROTOCOL"
+    },
+    {
+      "id": "N02",
+      "conditions": [
+        "重复相同 CL",
+        "冲突 CL",
+        "CL 列表",
+        "TE+CL 两种顺序"
+      ],
+      "error": "HTTP_PROTOCOL"
+    },
+    {
+      "id": "N03",
+      "conditions": [
+        "裸 CR/LF",
+        "前导空行",
+        "obs-fold",
+        "非法字段名或冒号前空白",
+        "头控制字符"
+      ],
+      "error": "HTTP_PROTOCOL"
+    },
+    {
+      "id": "N04",
+      "conditions": [
+        "块尺寸格式坏",
+        "块边界缺字节",
+        "块扩展",
+        "末块缺失",
+        "真实或声明的 Trailer"
+      ],
+      "error": "HTTP_PROTOCOL"
+    },
+    {
+      "id": "N05",
+      "conditions": [
+        "合规数字溢出消息上限",
+        "头/体/块总量上限加一"
+      ],
+      "error": "HTTP_LIMIT_EXCEEDED"
+    },
+    {
+      "id": "N06",
+      "conditions": [
+        "HTTP/1.0",
+        "100 或其他 1xx",
+        "Expect",
+        "CONNECT/TRACE/Upgrade",
+        "非 origin-form"
+      ],
+      "error": "HTTP_UNSUPPORTED"
+    },
+    {
+      "id": "N07",
+      "conditions": [
+        "已读额外消息",
+        "无体消息的可见额外体",
+        "仅 EOF 定界",
+        "明文截断"
+      ],
+      "error": "HTTP_PROTOCOL"
+    },
+    {
+      "id": "N08",
+      "conditions": [
+        "本地响应头 CRLF",
+        "出站保留 framing 头"
+      ],
+      "error": "HTTP_INVALID_INPUT",
+      "publish_bytes": 0
+    },
+    {
+      "id": "N09",
+      "conditions": [
+        "TLS 发布前截断"
+      ],
+      "error": "HTTP_TLS_FAILED"
+    },
+    {
+      "id": "N10",
+      "conditions": [
+        "混合禁止地址结果",
+        "实际 peer 不符"
+      ],
+      "error": "HTTP_TARGET_DENIED"
+    },
+    {
+      "id": "N11",
+      "conditions": [
+        "缺网络位",
+        "HTTPS 缺 clock 或 crypto"
+      ],
+      "error": "X06-RUNTIME-026",
+      "host_calls": 0
+    }
+  ],
+  "client": {
+    "schemes": {
+      "request": "http",
+      "request_tls": "https"
+    },
+    "default_ports": {
+      "http": 80,
+      "https": 443
+    },
+    "explicit_port": [
+      1,
+      65535
+    ],
+    "reject_url": [
+      "userinfo",
+      "fragment",
+      "空 authority",
+      "无效百分号",
+      "authority 百分号",
+      "异常端口",
+      "Unicode/IDNA",
+      "点分名尾点",
+      "非规范 IPv4",
+      "IPv6 zone 或 mapped 字面量"
+    ],
+    "path": {
+      "empty": "/",
+      "decode": "once",
+      "reject": [
+        "编码斜线或反斜线",
+        "解码后的百分号",
+        "点段",
+        "非法 UTF-8",
+        "NUL/ASCII 控制字符/DEL"
+      ],
+      "query": "原始编码，保留 +，不作路由"
+    },
+    "address_policy": {
+      "allowed": [
+        "loopback",
+        "RFC1918",
+        "ULA",
+        "IPv4 link-local",
+        "其余可路由单播"
+      ],
+      "denied": [
+        "unspecified",
+        "multicast",
+        "IPv4 全 1 广播",
+        "IPv6 link-local"
+      ],
+      "dns_mapped": "归一 IPv4",
+      "mixed_denied": "reject_all",
+      "application_ssrf_prevention": false
+    },
+    "dns": {
+      "snapshot_per_request": true,
+      "search_suffix": false,
+      "resolve_literal": false,
+      "numeric_dial": true,
+      "check_connected_peer": true,
+      "pool_recheck": true
+    },
+    "pool": {
+      "owner": [
+        "Runtime request",
+        "HttpClient"
+      ],
+      "key": [
+        "scheme",
+        "canonical_host",
+        "effective_port",
+        "connected_ip",
+        "tls_policy_and_roots",
+        "alpn",
+        "client_identity"
+      ],
+      "one_active_per_client": true
+    },
+    "redirects": 0,
+    "automatic_retries": 0,
+    "proxy": false,
+    "environment_proxy": false,
+    "cookie_jar": false,
+    "decompression": false,
+    "explicit_credentials": "仅用于本次原始 origin"
+  },
+  "tls": {
+    "client_role": "B7 TLS 1.3 client",
+    "server_role": "pending_separate_b7",
+    "alpn": "http/1.1",
+    "trust": "B7 固定 Mozilla 根与 DNS SAN/SNI 校验",
+    "tls_downgrade": false,
+    "roots_crate": "webpki-roots 1.0.12",
+    "roots_source_sha256": "450571c348b121e61b516aaaaf3f3754354faabaf67f24b6bb3f18ca007b360b",
+    "fragment_bytes": 16384,
+    "handshake_bytes_per_direction": 262144,
+    "wire_bytes_per_direction": 16777216,
+    "queue_bytes_per_direction": 131072,
+    "session_peak_bytes": 2097152,
+    "protected_process_bytes": 134217728,
+    "close_sequence": [
+      "finish",
+      "take_output",
+      "eof",
+      "destroy"
+    ],
+    "sec001": {
+      "owner": "星崽和中枢",
+      "date_limit": "2026-12-31 Asia/Shanghai",
+      "prior_refresh_triggers_recheck": true,
+      "logging_or_upstream_change_triggers_recheck": true
+    }
+  },
+  "server": {
+    "default_address": "127.0.0.1",
+    "ipv6_loopback": "::1",
+    "port_range": [
+      0,
+      65535
+    ],
+    "numeric_bind": true,
+    "explicit_wildcard": [
+      "0.0.0.0",
+      "::"
+    ],
+    "ipv6_only": true,
+    "port_reuse": false,
+    "ephemeral_port_accessor": "server_port",
+    "handler_signature": "def handle(HttpRequest request) -> none",
+    "dispatch": "调用线程 pull，应用按方法及一次解码路径精确路由",
+    "tls": false,
+    "keep_alive": false,
+    "per_connection_requests": 1,
+    "ready_queue": 0,
+    "response_injection": "完整验证生成头后才可写",
+    "shutdown": {
+      "states": [
+        "open",
+        "draining",
+        "closed"
+      ],
+      "new_admission_when_draining": false,
+      "fail_unstarted": true,
+      "active_uses_remaining_deadline": true,
+      "root_cancel": "停止收发并清退"
+    }
+  },
+  "message": {
+    "representation": "whole_materialization",
+    "headers_type": "[[str]]",
+    "header_row_arity": 2,
+    "duplicate_headers": "同名值顺序保留，字段名小写排序",
+    "body_type": "[int]",
+    "byte_range": [
+      0,
+      255
+    ],
+    "compressed_body": "原始编码字节",
+    "input": "borrowed",
+    "output": "owned",
+    "atomic_publication": true,
+    "outbound_network_rollback": false
+  },
+  "limits": {
+    "bytes": {
+      "url": 4096,
+      "target": 4096,
+      "start_line": 8192,
+      "reason_phrase": 1024,
+      "header_block": 16384,
+      "header_line": 4096,
+      "body": 262144,
+      "encoded_body": 294912,
+      "io_step": 16384,
+      "byte_checkpoint": 4096,
+      "http_request": 16777216,
+      "http_process": 134217728,
+      "kernel_socket_buffer_acceptance": 524288
+    },
+    "counts": {
+      "header_fields": 64,
+      "nonzero_chunks": 1024,
+      "array_checkpoint_items": 1024,
+      "clients_global": 16,
+      "listeners_global": 8,
+      "sockets_global": 64,
+      "client_active_global": 16,
+      "server_connections_global": 32,
+      "server_connections_listener": 8,
+      "server_connections_peer_ip": 4,
+      "server_delivered_per_listener": 1,
+      "server_requests_per_connection": 1,
+      "server_ready_queue": 0,
+      "listen_backlog_requested": 16,
+      "client_requests_per_client": 1,
+      "client_queue": 0,
+      "responses_per_runtime_request": 8,
+      "responses_global": 32,
+      "client_normalized_host_connections": 4,
+      "client_normalized_host_idle": 2,
+      "client_global_idle": 8,
+      "client_requests_per_connection": 16,
+      "dns_active": 4,
+        "dns_address_records": 16,
+      "dns_unique_addresses": 16,
+      "tcp_connect_attempts": 2
+    },
+    "ms": {
+      "timeout_parameter_min": 1,
+      "timeout_parameter_max": 30000,
+      "client_dns": 2000,
+      "client_connect": 3000,
+      "client_tls": 5000,
+      "client_write": 5000,
+      "client_read_headers": 3000,
+      "client_read_body": 10000,
+      "client_keepalive_idle": 5000,
+      "client_connection_life": 30000,
+      "server_first_byte": 2000,
+      "server_exchange": 10000,
+      "server_read_headers": 3000,
+      "server_read_body": 5000,
+      "server_write": 5000,
+      "server_bind": 1000,
+      "drain": 2000,
+      "no_progress": 1000
+    },
+    "rate": {
+      "clock": "B3 进程单调时钟",
+      "window_ms": 1000,
+      "type": "fixed_window",
+      "client_global": 128,
+      "client_normalized_host": 32,
+      "server_global": 128,
+      "server_peer_ip": 16,
+      "keys_per_direction": 128,
+      "server_head_bytes_min_per_full_window": 256,
+      "server_body_bytes_min_per_full_window": 1024
+    },
+      "in_flight_bytes_per_direction": {
+        "connection": { "head": 16384, "body": 262144 },
+        "client_normalized_host_or_server_peer_ip": { "head": 65536, "body": 1048576 },
+        "process": { "head": 786432, "body": 12582912 }
+      },
+      "performance": {
+      "targets": [
+        "x86_64-pc-windows-msvc",
+        "x86_64-unknown-linux-gnu",
+        "aarch64-apple-darwin"
+      ],
+      "modes": [
+        "vm",
+        "native-O0",
+        "native-O3"
+      ],
+      "plain_kib": [
+        32,
+        64
+      ],
+      "tls_kib": [
+        4,
+        8,
+        16
+      ],
+      "processes_each_size": 5,
+      "vm_max_scaling": 3,
+      "native_max_scaling": 3.5,
+      "max_call_rss_delta_mib": 64,
+      "host_work_segment_ms_max": 250,
+      "cancel_cleanup_p50_ms_max": 100,
+      "cancel_cleanup_max_ms": 1000
+    }
+  },
+  "errors": {
+    "existing": {
+      "static_type": "X04-TYPE-002",
+      "dynamic_type": "X06-RUNTIME-002",
+      "thread": "X06-RUNTIME-010",
+      "owner_or_stale": "X06-RUNTIME-025",
+      "capability": "X06-RUNTIME-026",
+      "root_cancel": "X09-DRIVER-001",
+      "root_deadline": "X09-DRIVER-002",
+      "child_cancel": "X06-RUNTIME-027",
+      "allocation": "X06-RUNTIME-011"
+    },
+    "candidate": {
+      "HTTP_INVALID_INPUT": "Error",
+      "HTTP_STATE": "Error",
+      "HTTP_PROTOCOL": "Error",
+      "HTTP_UNSUPPORTED": "Error",
+      "HTTP_TARGET_DENIED": "Error",
+      "HTTP_ADDRESS_IN_USE": "ResourceError",
+      "HTTP_DNS_FAILED": "ResourceError",
+      "HTTP_CONNECT_FAILED": "ResourceError",
+      "HTTP_IO_FAILED": "ResourceError",
+      "HTTP_TLS_FAILED": "Error",
+      "HTTP_TIMEOUT": "ResourceError",
+      "HTTP_LIMIT_EXCEEDED": "ResourceError",
+      "HTTP_RATE_LIMITED": "ResourceError",
+      "HTTP_UNSUPPORTED_PLATFORM": "ResourceError",
+      "HTTP_INTERNAL": "Error"
+    },
+    "priority": {
+      "entry": [
+        "abi_slot_and_outer_types",
+        "owner_context",
+        "capabilities_in_api_order",
+        "root_cancel",
+        "root_deadline",
+        "child_cancel",
+        "live_handle",
+        "scalar_semantics",
+        "local_deadline",
+        "length_shape_elements",
+        "destination_and_quota",
+        "allocation_and_host"
+      ],
+      "publish": [
+        "root_cancel",
+        "root_deadline",
+        "child_cancel",
+        "local_deadline",
+        "stage_error",
+        "success"
+      ],
+      "framing": [
+        "raw_syntax_and_ambiguity",
+        "unsupported_semantics",
+        "well_formed_limit"
+      ]
+    },
+    "exit": {
+      "success": 0,
+      "static": 1,
+      "run_control_or_carrier_preflight": 2,
+      "uncaught_runtime": 3
+    }
+  },
+  "diagnostics": {
+    "allow": [
+      "operation",
+      "phase",
+      "stable_code",
+      "direction",
+      "closed_reason",
+      "count",
+      "duration"
+    ],
+    "redact": [
+      "url",
+      "host",
+      "address",
+      "target",
+      "userinfo",
+      "query",
+      "authorization",
+      "cookie",
+      "set-cookie",
+      "all_header_values",
+      "body",
+      "certificate",
+      "alert",
+      "os_error_text",
+      "dependency_error_text"
+    ]
+  },
+  "capability": {
+    "bits": {
+      "network": 3,
+      "clock": 1,
+      "crypto": 8
+    },
+    "default_mask": 127,
+    "known_mask": 511,
+    "new_bits": [],
+    "must_precede": [
+      "DNS",
+      "socket",
+      "bind",
+      "listen",
+      "getsockname",
+      "connect",
+      "accept",
+      "poll",
+      "flow_read",
+      "flow_write",
+      "TLS transport"
+    ],
+    "minimal_masks": {
+      "local": 0,
+      "plain": 8,
+      "tls": 266
+    },
+    "archive_index_field": 16,
+    "archive_value_kind": "u64 union of reachable actual effects",
+    "denial": "X06-RUNTIME-026",
+    "denial_host_effects": 0
+  },
+  "api": [
+    {
+      "id": 160,
+      "name": "client_open",
+      "parameters": [],
+      "returns": "HttpClient",
+      "capabilities": [],
+      "effects": [
+        "allocates"
+      ],
+      "result": "空池",
+      "capability_mask": 0,
+      "abi_symbol": "xiao_runtime_http_client_open"
+    },
+    {
+      "id": 161,
+      "name": "request",
+      "parameters": [
+        {
+          "name": "client",
+          "type": "HttpClient"
+        },
+        {
+          "name": "method",
+          "type": "str"
+        },
+        {
+          "name": "url",
+          "type": "str"
+        },
+        {
+          "name": "headers",
+          "type": "[[str]]"
+        },
+        {
+          "name": "body",
+          "type": "[int]"
+        },
+        {
+          "name": "timeout_ms",
+          "type": "int"
+        }
+      ],
+      "returns": "HttpResponse",
+      "capabilities": [
+        "network"
+      ],
+      "effects": [
+        "dns",
+        "connect",
+        "read",
+        "write",
+        "allocates"
+      ],
+      "result": "完整明文响应",
+      "capability_mask": 8,
+      "abi_symbol": "xiao_runtime_http_request"
+    },
+    {
+      "id": 162,
+      "name": "request_tls",
+      "parameters": [
+        {
+          "name": "client",
+          "type": "HttpClient"
+        },
+        {
+          "name": "method",
+          "type": "str"
+        },
+        {
+          "name": "url",
+          "type": "str"
+        },
+        {
+          "name": "headers",
+          "type": "[[str]]"
+        },
+        {
+          "name": "body",
+          "type": "[int]"
+        },
+        {
+          "name": "timeout_ms",
+          "type": "int"
+        }
+      ],
+      "returns": "HttpResponse",
+      "capabilities": [
+        "network",
+        "clock",
+        "crypto"
+      ],
+      "effects": [
+        "dns",
+        "connect",
+        "read",
+        "write",
+        "clock",
+        "entropy",
+        "allocates"
+      ],
+      "result": "完整认证响应",
+      "capability_mask": 266,
+      "abi_symbol": "xiao_runtime_http_request_tls"
+    },
+    {
+      "id": 163,
+      "name": "client_close",
+      "parameters": [
+        {
+          "name": "client",
+          "type": "HttpClient"
+        }
+      ],
+      "returns": "none",
+      "capabilities": [
+        "network"
+      ],
+      "effects": [
+        "drain",
+        "close"
+      ],
+      "result": "消费池",
+      "capability_mask": 8,
+      "abi_symbol": "xiao_runtime_http_client_close"
+    },
+    {
+      "id": 164,
+      "name": "response_status",
+      "parameters": [
+        {
+          "name": "response",
+          "type": "HttpResponse"
+        }
+      ],
+      "returns": "int",
+      "capabilities": [],
+      "effects": [
+        "reads_local"
+      ],
+      "result": "状态码",
+      "capability_mask": 0,
+      "abi_symbol": "xiao_runtime_http_response_status"
+    },
+    {
+      "id": 165,
+      "name": "response_headers",
+      "parameters": [
+        {
+          "name": "response",
+          "type": "HttpResponse"
+        }
+      ],
+      "returns": "[[str]]",
+      "capabilities": [],
+      "effects": [
+        "copies"
+      ],
+      "result": "头副本",
+      "capability_mask": 0,
+      "abi_symbol": "xiao_runtime_http_response_headers"
+    },
+    {
+      "id": 166,
+      "name": "response_body",
+      "parameters": [
+        {
+          "name": "response",
+          "type": "HttpResponse"
+        }
+      ],
+      "returns": "[int]",
+      "capabilities": [],
+      "effects": [
+        "copies"
+      ],
+      "result": "正文副本",
+      "capability_mask": 0,
+      "abi_symbol": "xiao_runtime_http_response_body"
+    },
+    {
+      "id": 167,
+      "name": "response_close",
+      "parameters": [
+        {
+          "name": "response",
+          "type": "HttpResponse"
+        }
+      ],
+      "returns": "none",
+      "capabilities": [],
+      "effects": [
+        "releases"
+      ],
+      "result": "消费响应",
+      "capability_mask": 0,
+      "abi_symbol": "xiao_runtime_http_response_close"
+    },
+    {
+      "id": 168,
+      "name": "server_listen",
+      "parameters": [
+        {
+          "name": "address",
+          "type": "str"
+        },
+        {
+          "name": "port",
+          "type": "int"
+        }
+      ],
+      "returns": "HttpServer",
+      "capabilities": [
+        "network"
+      ],
+      "effects": [
+        "socket",
+        "bind",
+        "listen",
+        "allocates"
+      ],
+      "result": "监听句柄",
+      "capability_mask": 8,
+      "abi_symbol": "xiao_runtime_http_server_listen"
+    },
+    {
+      "id": 169,
+      "name": "server_port",
+      "parameters": [
+        {
+          "name": "server",
+          "type": "HttpServer"
+        }
+      ],
+      "returns": "int",
+      "capabilities": [],
+      "effects": [
+        "reads_local"
+      ],
+      "result": "已保存端口",
+      "capability_mask": 0,
+      "abi_symbol": "xiao_runtime_http_server_port"
+    },
+    {
+      "id": 170,
+      "name": "server_next",
+      "parameters": [
+        {
+          "name": "server",
+          "type": "HttpServer"
+        },
+        {
+          "name": "timeout_ms",
+          "type": "int"
+        }
+      ],
+      "returns": "HttpRequest",
+      "capabilities": [
+        "network"
+      ],
+      "effects": [
+        "accept",
+        "read",
+        "poll",
+        "allocates"
+      ],
+      "result": "完整请求与一次回复权",
+      "capability_mask": 8,
+      "abi_symbol": "xiao_runtime_http_server_next"
+    },
+    {
+      "id": 171,
+      "name": "request_method",
+      "parameters": [
+        {
+          "name": "request",
+          "type": "HttpRequest"
+        }
+      ],
+      "returns": "str",
+      "capabilities": [],
+      "effects": [
+        "copies"
+      ],
+      "result": "方法",
+      "capability_mask": 0,
+      "abi_symbol": "xiao_runtime_http_request_method"
+    },
+    {
+      "id": 172,
+      "name": "request_target",
+      "parameters": [
+        {
+          "name": "request",
+          "type": "HttpRequest"
+        }
+      ],
+      "returns": "str",
+      "capabilities": [],
+      "effects": [
+        "copies"
+      ],
+      "result": "原始 target",
+      "capability_mask": 0,
+      "abi_symbol": "xiao_runtime_http_request_target"
+    },
+    {
+      "id": 173,
+      "name": "request_path",
+      "parameters": [
+        {
+          "name": "request",
+          "type": "HttpRequest"
+        }
+      ],
+      "returns": "str",
+      "capabilities": [],
+      "effects": [
+        "copies"
+      ],
+      "result": "解码路径",
+      "capability_mask": 0,
+      "abi_symbol": "xiao_runtime_http_request_path"
+    },
+    {
+      "id": 174,
+      "name": "request_headers",
+      "parameters": [
+        {
+          "name": "request",
+          "type": "HttpRequest"
+        }
+      ],
+      "returns": "[[str]]",
+      "capabilities": [],
+      "effects": [
+        "copies"
+      ],
+      "result": "头副本",
+      "capability_mask": 0,
+      "abi_symbol": "xiao_runtime_http_request_headers"
+    },
+    {
+      "id": 175,
+      "name": "request_body",
+      "parameters": [
+        {
+          "name": "request",
+          "type": "HttpRequest"
+        }
+      ],
+      "returns": "[int]",
+      "capabilities": [],
+      "effects": [
+        "copies"
+      ],
+      "result": "正文副本",
+      "capability_mask": 0,
+      "abi_symbol": "xiao_runtime_http_request_body"
+    },
+    {
+      "id": 176,
+      "name": "server_reply",
+      "parameters": [
+        {
+          "name": "request",
+          "type": "HttpRequest"
+        },
+        {
+          "name": "status",
+          "type": "int"
+        },
+        {
+          "name": "headers",
+          "type": "[[str]]"
+        },
+        {
+          "name": "body",
+          "type": "[int]"
+        }
+      ],
+      "returns": "none",
+      "capabilities": [
+        "network"
+      ],
+      "effects": [
+        "serialize",
+        "write",
+        "close"
+      ],
+      "result": "开始写入即消费请求",
+      "capability_mask": 8,
+      "abi_symbol": "xiao_runtime_http_server_reply"
+    },
+    {
+      "id": 177,
+      "name": "server_discard",
+      "parameters": [
+        {
+          "name": "request",
+          "type": "HttpRequest"
+        }
+      ],
+      "returns": "none",
+      "capabilities": [
+        "network"
+      ],
+      "effects": [
+        "close",
+        "releases"
+      ],
+      "result": "消费请求",
+      "capability_mask": 8,
+      "abi_symbol": "xiao_runtime_http_server_discard"
+    },
+    {
+      "id": 178,
+      "name": "server_close",
+      "parameters": [
+        {
+          "name": "server",
+          "type": "HttpServer"
+        }
+      ],
+      "returns": "none",
+      "capabilities": [
+        "network"
+      ],
+      "effects": [
+        "drain",
+        "close"
+      ],
+      "result": "消费监听及其未发请求",
+      "capability_mask": 8,
+      "abi_symbol": "xiao_runtime_http_server_close"
+    }
+  ],
+  "carrier": {
+    "module": "stdlib.http",
+    "alias": "std.http",
+    "stdlib_interface": 1,
+    "tac_abi": 1,
+    "base": {
+      "runtime_abi": "1.24",
+      "generator": 32
+    },
+    "candidate": {
+      "runtime_abi": "1.25",
+      "generator": 33
+    },
+    "xiaoc_format": "1.0",
+    "xar_format": "1.0",
+    "xar_index": "1.1",
+    "c_slot_bytes": 16,
+    "handles": [
+      {
+        "name": "HttpClient",
+        "abi_tag": 27,
+        "type_tag": 28
+      },
+      {
+        "name": "HttpResponse",
+        "abi_tag": 28,
+        "type_tag": 29
+      },
+      {
+        "name": "HttpServer",
+        "abi_tag": 29,
+        "type_tag": 30
+      },
+      {
+        "name": "HttpRequest",
+        "abi_tag": 30,
+        "type_tag": 31
+      }
+    ],
+    "intrinsic_id_preserve": [
+      1,
+      159
+    ],
+    "tombstones": [
+      100
+    ],
+    "intrinsic_id_candidate": [
+      160,
+      178
+    ],
+    "fingerprint_fields": [
+      "runtime_abi_range",
+      "generator",
+      "intrinsics_sha256",
+      "stdlib_tree",
+      "optimization",
+      "target",
+      "required_capabilities",
+      "static_features"
+    ],
+    "mixed_version": "reject_before_execution",
+    "mixed_version_errors": {
+      "xiaoc": "X11-XIAOC-001",
+      "xar_and_native_metadata": "X17-XAR-007",
+      "exit": 2,
+      "user_events": 0
+    },
+    "source_cache": "已有 stale-cache 重建",
+    "remove_source": "只接受同代兼容载体",
+    "windows_release_coff": "Complete"
+  },
+  "review": {
+    "state": "pending_independent_review",
+    "signoff": "pending_central_signoff",
+    "blockers": [
+      "strict_framing_interface",
+      "bounded_cancelable_resolver",
+      "native_darwin_smoke",
+      "product_lock_and_feature_merge",
+      "product_capabilities_and_carriers",
+      "vm_and_native_tutorial_goldens",
+      "independent_http_review"
+    ],
+    "hard_fail": [
+      "critical",
+      "high",
+      "missing_required_evidence",
+      "candidate_identity_mismatch"
+    ],
+    "lower_risk_signoff": [
+      "named_independent_reviewer",
+      "named_release_owner",
+      "scope",
+      "mitigation",
+      "assigned_owner",
+      "deadline",
+      "reopen_triggers"
+    ],
+    "product_evidence": [
+      "tls_trust",
+      "framing_differential",
+      "limits_and_rate",
+      "destination_dns_and_redirects",
+      "cancel_and_drain",
+      "redaction",
+      "capability_no_host_effects",
+      "source_and_artifact_identity"
+    ]
+  },
+  "dependencies": {
+    "policy": "20P D-15",
+    "linkage": "static_builtin",
+    "locked": true,
+    "selected_for_exploration": "hyper",
+    "approved_product_dependency": null,
+    "candidate_record": "candidates.json",
+    "advisory_record": "advisories.json"
+  },
+  "tutorials": {
+    "document": "tutorials/docs/UseDocs/library/http.md",
+    "fixtures": "tutorials/fixtures.json",
+    "dest": "tests/fixtures/docs/http/",
+    "execution": "pending_product_vm_and_native",
+    "network": "isolated_loopback_only"
+  },
+  "deferred": [
+    "HTTP/2",
+    "HTTP/3",
+    "HTTP/1.0",
+    "WebSocket",
+    "CONNECT",
+    "Upgrade",
+    "tunnel",
+    "proxy",
+    "cookie jar",
+    "HTTP cache",
+    "automatic decompression",
+    "automatic redirects and replay",
+    "streaming",
+    "Trailer",
+    "chunk extensions",
+    "Expect and 1xx",
+    "close delimited responses",
+    "server keep-alive and pipelining",
+    "multiplexing",
+    "IDNA and IPv6 zone",
+    "mTLS and custom roots",
+    "online revocation",
+    "TLS server",
+    "database B9"
+  ]
+}

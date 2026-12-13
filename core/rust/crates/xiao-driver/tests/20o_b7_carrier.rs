@@ -278,9 +278,9 @@ fn b7b_native_product_preflight_and_metadata() {
     assert_eq!(metadata.required_capabilities, CLOCK | CRYPTO);
     assert_eq!(
         (metadata.runtime_abi_min, metadata.runtime_abi_max),
-        (65_560, 65_560)
+        (65_561, 65_561)
     );
-    for runtime_abi in [65_559, 65_561] {
+    for runtime_abi in [65_560, 65_562] {
         let old = NativeRuntimeSupport {
             runtime_abi,
             generator_version: 31,

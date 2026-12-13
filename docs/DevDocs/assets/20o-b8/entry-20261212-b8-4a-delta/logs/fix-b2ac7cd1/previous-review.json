@@ -1,0 +1,95 @@
+{
+  "review_id": "B8-4A-DELTA",
+  "recorded_on": "2026-12-12",
+  "range": "3f713662..0ec4e89d",
+  "base_commit": "3f71366208bcf86a0cda5dbc239efc5d2b4fa31e",
+  "target_commit": "0ec4e89d335cd8e6c419f36059f04111ce3e76e5",
+  "target_tree": "d37f32a225423d1ad97364b4e66c3d45c298a83f",
+  "workspace_head": "2df83ea575487366a94b629687d417ca0a487c03",
+  "independent_session": true,
+  "third_party_audit": false,
+  "verdict": "blocked_mandatory_evidence_gap",
+  "implementation_delta": "acceptable_with_uncovered",
+  "release_authorized": false,
+  "counts": {
+    "confirmed_new_implementation_vulnerabilities": 0,
+    "critical": 0,
+    "high": 0,
+    "medium": 0,
+    "low": 2,
+    "release_blocking_evidence_gaps": 1
+  },
+  "findings": [
+    {
+      "id": "B8-4A-DELTA-001",
+      "severity": "low",
+      "classification": "mandatory_evidence_gap",
+      "release_blocking": true,
+      "location": "tools/gates/b8-performance.py: sample(), main(); B8 freeze §六 性能验收 / §八",
+      "reachable_condition": "将当前 B8 性能工件用于冻结发布验收时",
+      "impact": "外部 DNS/传输与熵未单列测量，不能宣称完整满足冻结性能证据；未发现由此导致的实现漏洞。",
+      "minimal_reproduction": "读取三平台 artifact-*/performance/performance.json：external_wait_and_entropy_breakdown == not_measured；sample.json 的 transport_wait_ns 为 null，HTTPS entropy_ns 为 null。",
+      "remediation": "补充三平台分项测量，或由冻结责任方正式裁定调整验收；不得用当前绿灯替代。",
+      "owner": null,
+      "deadline": null,
+      "trigger": "发布签收前"
+    },
+    {
+      "id": "B8-4A-DELTA-002",
+      "severity": "low",
+      "classification": "evidence_identity_mismatch",
+      "release_blocking": false,
+      "location": "entry-20261209-b8-4c/README.md 与 signoff.json 的 attempt 2 描述",
+      "reachable_condition": "按该签收将三平台性能数值归于 attempt 2 作业时",
+      "impact": "三平台可下载工件及内部 ci 身份均为 attempt 1，作业 ID 与签收列出的 attempt 2 ID 不同；同 head 的 attempt 1 作业均 success，未使当前锁数值证据失效。",
+      "minimal_reproduction": "比较 logs/ci-attempt1-jobs.json、ci-jobs.json、ci-artifacts.json 与 logs/artifact-*/performance/identity.json 的 GITHUB_RUN_ATTEMPT / XIAO_B8_JOB_ID。",
+      "remediation": "签收需分别列最终 run attempt 与每份 artifact 的真实 attempt/job；本只读复审未修改原回执。",
+      "owner": null,
+      "deadline": null,
+      "trigger": "再次引用或最终 B8 收口前"
+    }
+  ],
+  "checks": {
+    "locks": "pass: only four version/checksum changes; no added/removed packages or dependency edge changes",
+    "official_index": "pass: 94 unique registry packages, checksum matches 94, yanked 0",
+    "audit": "current session rescan: both exit 0, vulnerabilities 0, warnings {}, ignore []; DB 9af89d8dc6de67777f9d58b78106c8add835ea2b",
+    "peer_hook": "pass: module/import/calls cfg(test); feature does not enable test cfg",
+    "driver": "pass: optional evidence feature and benchmark binary only; product ABI and capability checks unchanged",
+    "ci": "fast retains B8 tutorial/ABI/N01-N11/pressure; omits B8 performance and B3-B7 full gates; full schedule/dispatch/release retain them; fast success not release evidence",
+    "fetch": "locked fetch precedes offline exact tests; no lock rewrite or removal of offline",
+    "registry_usedocs": "verified matches scoped successful B8 tutorial coverage; 5 relative targets exist; not full CLI or release signoff",
+    "performance": "360 sample hashes and medians/ratios checked; measured thresholds pass on all three; required external/entropy breakdown missing"
+  },
+  "ci": {
+    "run_id": 48958840197,
+    "head": "265561e21ba86a9b10b7796a22afbdef5483a523",
+    "final_attempt": 2,
+    "conclusion": "success",
+    "artifact_attempt": 1,
+    "product_lock_driver_and_gate_sources_equal_target": true,
+    "target_workflow_changed_since_ci": true
+  },
+  "uncovered": [
+    "当前会话未重新编译执行 peer mismatch 或三平台 Runtime/教程；使用 CI 原始工件与静态源码复核",
+    "外部 DNS/传输等待及熵的独立耗时测量（必测缺证，见 DELTA-001）",
+    "新两层 workflow 的 full schedule/dispatch 未取得目标提交实际运行证据；48958840197 使用拆分前 workflow",
+    "持续高并发 DoS、外部日志采集器或 OS 级敏感扫描",
+    "公网互操作、公共 CA 正例、应用层 SSRF 授权、第三方渗透；继承原审边界"
+  ],
+  "signoff_recommendation": "实现差异可接受；冻结发布签收阻断，先关闭 DELTA-001；更正 DELTA-002 的工件身份引用。不得将本报告解释为发布授权。",
+  "mutations": "仅新增本报告目录；未改产品/测试/契约/锁/registry，未 commit/push",
+  "evidence": [
+    "logs/identity.json",
+    "logs/scoped.diff",
+    "logs/lock-delta.json",
+    "logs/official-index.json",
+    "logs/audit-core.json",
+    "logs/audit-benchmarks.json",
+    "logs/ci-source-comparison.json",
+    "logs/ci-run.json",
+    "logs/ci-jobs.json",
+    "logs/ci-attempt1-jobs.json",
+    "logs/ci-artifacts.json",
+    "logs/platform-summary.json"
+  ]
+}

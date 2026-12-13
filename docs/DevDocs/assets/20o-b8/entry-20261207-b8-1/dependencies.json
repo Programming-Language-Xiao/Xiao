@@ -1,0 +1,560 @@
+{
+  "schema_version": 1,
+  "stage": "B8-1",
+  "signed_supply_reference": "../entry-20261207-b8-0a/dependencies.json",
+  "signed_license_archive": "../entry-20261207-b8-0a/logs/supply.zip",
+  "parser": {
+    "name": "httparse",
+    "version": "1.10.1",
+    "crate_sha256": "6dbf3de79e51f3d586ab4cb9d5c3e2c14aa28ed23d180cf89b4df0454a69cc87",
+    "license": "MIT OR Apache-2.0",
+    "yanked_in_signed_index": false,
+    "license_documents": {
+      "licenses/httparse-1.10.1/LICENSE-APACHE": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+      "licenses/httparse-1.10.1/LICENSE-MIT": "391a5396cec6230bfabd4ef4eb2350eb895bc5efce377a2218f5702ed020d3e3"
+    },
+    "features": [
+      "std"
+    ],
+    "default_features": false,
+    "scope": "HTTP 语法与原始偏移"
+  },
+  "resolver": {
+    "crate": "c-ares",
+    "version": "13.1.0",
+    "binding": "c-ares-sys 13.0.0",
+    "native_version": "1.34.9",
+    "linkage": "static",
+    "features": [
+      "vendored",
+      "build-cmake"
+    ],
+    "default_features": false,
+    "native_license": "c-ares/LICENSE.md 的 MIT 风格条款，随源码另附 LICENSES 原文",
+    "native_license_sha256": "460f5e768fda3752ca2169a95df062578a10fb126bfd65f3b9b1a1bed2f84807",
+    "upstream_advisory_context": "2026-10-20 的 11 个公告修复于 1.34.9。GHSA-6wfj-rwm7-3542 的简写下界与修复列一并读，1.34.9 晚于修复 1.34.7。",
+    "most_recent_signed_upstream_notices": [
+      "GHSA-cfcv-8v2j-qj6r",
+      "GHSA-ph6c-3cvx-mq6v",
+      "GHSA-fqh5-3x7m-wp44",
+      "GHSA-mw23-pfg6-2x9r",
+      "GHSA-wrgc-prmw-27xh",
+      "GHSA-97vq-4mxv-7vhm",
+      "GHSA-rf6g-ww74-97qh",
+      "GHSA-pj7p-v3cw-hq66",
+      "GHSA-grv7-fq5q-9vfc",
+      "GHSA-v33j-65h4-4ch8",
+      "GHSA-wpr3-8q3r-4q8c"
+    ],
+    "system_links": {
+      "windows": [
+        "ws2_32",
+        "iphlpapi",
+        "MSVC CRT"
+      ],
+      "linux": [
+        "libc"
+      ],
+      "macos": [
+        "libresolv",
+        "libSystem"
+      ]
+    }
+  },
+  "windows_socket_binding": {
+    "crate": "windows-sys",
+    "version": "0.61.2",
+    "features": [
+      "Win32_Networking_WinSock"
+    ],
+    "from_c_ares_lock_closure": true
+  },
+  "rustsec_snapshot": "7720381ba9643c278c87f0a39c94c5e129d1522d",
+  "locks": {
+    "workspace": {
+      "path": "core/rust/Cargo.lock",
+      "sha256": "c9dee7a330121a37f8e4d87f0fa5b83348eef8715b80885678b953b474efed1c",
+      "registry_packages_added": [
+        {
+          "name": "bitflags",
+          "version": "2.13.2",
+          "crate_sha256": "3ded4057c258ba199e2d26386d3af3780957ecaee6c4ef4041c6b4b8b97c0b06",
+          "license": "MIT OR Apache-2.0",
+          "yanked_in_signed_index": false,
+          "license_documents": {
+            "licenses/bitflags-2.13.2/LICENSE-APACHE": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+            "licenses/bitflags-2.13.2/LICENSE-MIT": "6485b8ed310d3f0340bf1ad1f47645069ce4069dcc6bb46c7d5c6faf41de1fdb"
+          }
+        },
+        {
+          "name": "c-ares",
+          "version": "13.1.0",
+          "crate_sha256": "99ed9c8a40e79803519984d9b9ee2202acf948f66917eeefcc5fc537a58c51ff",
+          "license": "MIT",
+          "yanked_in_signed_index": false,
+          "license_documents": {},
+          "upstream_license_fallback": {
+            "tree_url": "https://api.github.com/repos/dimbleby/rust-c-ares/git/trees/4516229539198455ae8df3739a664dee05cf5c93?recursive=1",
+            "licenses": {
+              "upstream-licenses/c-ares-13.1.0/LICENSE.txt": {
+                "url": "https://raw.githubusercontent.com/dimbleby/rust-c-ares/4516229539198455ae8df3739a664dee05cf5c93/LICENSE.txt",
+                "sha256": "b63636ea77ff698b4347265e9636c3efa7f2df61c0ca5f587ec9c6b77409b718"
+              },
+              "upstream-licenses/c-ares-13.1.0/c-ares-sys/LICENSE.txt": {
+                "url": "https://raw.githubusercontent.com/dimbleby/rust-c-ares/4516229539198455ae8df3739a664dee05cf5c93/c-ares-sys/LICENSE.txt",
+                "sha256": "b63636ea77ff698b4347265e9636c3efa7f2df61c0ca5f587ec9c6b77409b718"
+              }
+            }
+          }
+        },
+        {
+          "name": "c-ares-sys",
+          "version": "13.0.0",
+          "crate_sha256": "9c99f6bad6b5a6230a4e8a40eb51766946ff5c78166a6376d4f7b0f2c0e14fd1",
+          "license": "MIT",
+          "yanked_in_signed_index": false,
+          "license_documents": {
+            "licenses/c-ares-sys-13.0.0/LICENSE.txt": "b63636ea77ff698b4347265e9636c3efa7f2df61c0ca5f587ec9c6b77409b718",
+            "licenses/c-ares-sys-13.0.0/c-ares/LICENSE.md": "460f5e768fda3752ca2169a95df062578a10fb126bfd65f3b9b1a1bed2f84807"
+          }
+        },
+        {
+          "name": "c-types",
+          "version": "6.0.0",
+          "crate_sha256": "b2af3d25e10d58786fe80ccc21ae6574bca87e9a8c23fbdac63a8e62cfc37a7e",
+          "license": "MIT",
+          "yanked_in_signed_index": false,
+          "license_documents": {
+            "licenses/c-types-6.0.0/LICENSE.txt": "b63636ea77ff698b4347265e9636c3efa7f2df61c0ca5f587ec9c6b77409b718"
+          }
+        },
+        {
+          "name": "cmake",
+          "version": "0.1.58",
+          "crate_sha256": "c0f78a02292a74a88ac736019ab962ece0bc380e3f977bf72e376c5d78ff0678",
+          "license": "MIT OR Apache-2.0",
+          "yanked_in_signed_index": false,
+          "license_documents": {
+            "licenses/cmake-0.1.58/LICENSE-APACHE": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+            "licenses/cmake-0.1.58/LICENSE-MIT": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397"
+          }
+        },
+        {
+          "name": "either",
+          "version": "1.19.0",
+          "crate_sha256": "0e9c71c2167ca323c882b99918929403426e2373ea17242ff5653e0d5e1058be",
+          "license": "MIT OR Apache-2.0",
+          "yanked_in_signed_index": false,
+          "license_documents": {
+            "licenses/either-1.19.0/LICENSE-APACHE": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+            "licenses/either-1.19.0/LICENSE-MIT": "7576269ea71f767b99297934c0b2367532690f8c4badc695edf8e04ab6a1e545"
+          }
+        },
+        {
+          "name": "fs_extra",
+          "version": "1.3.0",
+          "crate_sha256": "42703706b716c37f96a77aea830392ad231f44c9e9a67872fa5548707e11b11c",
+          "license": "MIT",
+          "yanked_in_signed_index": false,
+          "license_documents": {
+            "licenses/fs_extra-1.3.0/LICENSE": "251ea8ccb1205ce5fa847d6e264d6b6753af62de2cecf2fd9abc0eb02c7c83fc"
+          }
+        },
+        {
+          "name": "itertools",
+          "version": "0.15.0",
+          "crate_sha256": "8b4baf93f58d4425749ca49a51c50ebab072c5df6994d08fed93541c331481dc",
+          "license": "MIT OR Apache-2.0",
+          "yanked_in_signed_index": false,
+          "license_documents": {
+            "licenses/itertools-0.15.0/LICENSE-APACHE": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+            "licenses/itertools-0.15.0/LICENSE-MIT": "7576269ea71f767b99297934c0b2367532690f8c4badc695edf8e04ab6a1e545"
+          }
+        },
+        {
+          "name": "jni-sys",
+          "version": "0.4.1",
+          "crate_sha256": "c6377a88cb3910bee9b0fa88d4f42e1d2da8e79915598f65fb0c7ee14c878af2",
+          "license": "MIT OR Apache-2.0",
+          "yanked_in_signed_index": false,
+          "license_documents": {
+            "licenses/jni-sys-0.4.1/LICENSE-APACHE": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08",
+            "licenses/jni-sys-0.4.1/LICENSE-MIT": "1d85bd754b04ceec93e98e890edd1fa3c6a22e81bcb32135806beeccefa51cd1"
+          }
+        },
+        {
+          "name": "jni-sys-macros",
+          "version": "0.4.1",
+          "crate_sha256": "38c0b942f458fe50cdac086d2f946512305e5631e720728f2a61aabcd47a6264",
+          "license": "MIT OR Apache-2.0",
+          "yanked_in_signed_index": false,
+          "license_documents": {},
+          "upstream_license_fallback": {
+            "tree_url": "https://api.github.com/repos/jni-rs/jni-sys/git/trees/64d77b7a5f119d7b55b4e2c169a4668067ff59e6?recursive=1",
+            "licenses": {
+              "upstream-licenses/jni-sys-macros-0.4.1/LICENSE-APACHE": {
+                "url": "https://raw.githubusercontent.com/jni-rs/jni-sys/64d77b7a5f119d7b55b4e2c169a4668067ff59e6/LICENSE-APACHE",
+                "sha256": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08"
+              },
+              "upstream-licenses/jni-sys-macros-0.4.1/LICENSE-MIT": {
+                "url": "https://raw.githubusercontent.com/jni-rs/jni-sys/64d77b7a5f119d7b55b4e2c169a4668067ff59e6/LICENSE-MIT",
+                "sha256": "1d85bd754b04ceec93e98e890edd1fa3c6a22e81bcb32135806beeccefa51cd1"
+              }
+            }
+          }
+        },
+        {
+          "name": "pkg-config",
+          "version": "0.3.34",
+          "crate_sha256": "f6b464fbc74e149a392436b17d523f769e057cb6877f6a5c4618bc6f11800548",
+          "license": "MIT OR Apache-2.0",
+          "yanked_in_signed_index": false,
+          "license_documents": {
+            "licenses/pkg-config-0.3.34/LICENSE-APACHE": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+            "licenses/pkg-config-0.3.34/LICENSE-MIT": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397"
+          }
+        },
+        {
+          "name": "vcpkg",
+          "version": "0.2.15",
+          "crate_sha256": "accd4ea62f7bb7a82fe23066fb0957d48ef677f6eeb8215f372f52e48bb32426",
+          "license": "MIT/Apache-2.0",
+          "yanked_in_signed_index": false,
+          "license_documents": {
+            "licenses/vcpkg-0.2.15/LICENSE-APACHE": "60c93a31f490375aadf64098b75f10715010379541021e00261045d7800611d3",
+            "licenses/vcpkg-0.2.15/LICENSE-MIT": "016d20f335060a70e79d9fcf8dfaa6201114d65d592211f4bdfb8ae9ca2bc1dc"
+          }
+        },
+        {
+          "name": "windows-link",
+          "version": "0.2.1",
+          "crate_sha256": "f0805222e57f7521d6a62e36fa9163bc891acd422f971defe97d64e70d0a4fe5",
+          "license": "MIT OR Apache-2.0",
+          "yanked_in_signed_index": false,
+          "license_documents": {
+            "licenses/windows-link-0.2.1/license-apache-2.0": "c16f8dcf1a368b83be78d826ea23de4079fe1b4469a0ab9ee20563f37ff3d44b",
+            "licenses/windows-link-0.2.1/license-mit": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+          }
+        },
+        {
+          "name": "windows-sys",
+          "version": "0.61.2",
+          "crate_sha256": "ae137229bcbd6cdf0f7b80a31df61766145077ddf49416a728b02cb3921ff3fc",
+          "license": "MIT OR Apache-2.0",
+          "yanked_in_signed_index": false,
+          "license_documents": {
+            "licenses/windows-sys-0.61.2/license-apache-2.0": "c16f8dcf1a368b83be78d826ea23de4079fe1b4469a0ab9ee20563f37ff3d44b",
+            "licenses/windows-sys-0.61.2/license-mit": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+          }
+        }
+      ],
+      "removed": [],
+      "replaced": [],
+      "existing_packages_with_lock_edge_changes": {
+        "ring": {
+          "added": [
+            "windows-sys 0.52.0"
+          ],
+          "removed": [
+            "windows-sys"
+          ]
+        },
+        "xiao-artifacts": {
+          "added": [
+            "windows-sys 0.52.0"
+          ],
+          "removed": [
+            "windows-sys"
+          ]
+        },
+        "xiao-runtime": {
+          "added": [
+            "c-ares",
+            "httparse",
+            "windows-sys 0.61.2"
+          ],
+          "removed": []
+        }
+      },
+      "rustsec": {
+        "database": {
+          "advisory-count": 1617,
+          "last-commit": null,
+          "last-updated": null
+        },
+        "lockfile": {
+          "dependency-count": 116
+        },
+        "settings": {
+          "target_arch": [],
+          "target_os": [],
+          "severity": null,
+          "ignore": [],
+          "informational_warnings": [
+            "unmaintained",
+            "unsound",
+            "notice"
+          ]
+        },
+        "vulnerabilities": {
+          "found": false,
+          "count": 0,
+          "list": []
+        },
+        "warnings": {}
+      }
+    },
+    "benchmark": {
+      "path": "tests/benchmarks/Cargo.lock",
+      "sha256": "1bb5681af4e1f06dfbabb0c861cdabbe335a228c7a71586d94474b1b368f5ba5",
+      "registry_packages_added": [
+        {
+          "name": "bitflags",
+          "version": "2.13.2",
+          "crate_sha256": "3ded4057c258ba199e2d26386d3af3780957ecaee6c4ef4041c6b4b8b97c0b06",
+          "license": "MIT OR Apache-2.0",
+          "yanked_in_signed_index": false,
+          "license_documents": {
+            "licenses/bitflags-2.13.2/LICENSE-APACHE": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+            "licenses/bitflags-2.13.2/LICENSE-MIT": "6485b8ed310d3f0340bf1ad1f47645069ce4069dcc6bb46c7d5c6faf41de1fdb"
+          }
+        },
+        {
+          "name": "c-ares",
+          "version": "13.1.0",
+          "crate_sha256": "99ed9c8a40e79803519984d9b9ee2202acf948f66917eeefcc5fc537a58c51ff",
+          "license": "MIT",
+          "yanked_in_signed_index": false,
+          "license_documents": {},
+          "upstream_license_fallback": {
+            "tree_url": "https://api.github.com/repos/dimbleby/rust-c-ares/git/trees/4516229539198455ae8df3739a664dee05cf5c93?recursive=1",
+            "licenses": {
+              "upstream-licenses/c-ares-13.1.0/LICENSE.txt": {
+                "url": "https://raw.githubusercontent.com/dimbleby/rust-c-ares/4516229539198455ae8df3739a664dee05cf5c93/LICENSE.txt",
+                "sha256": "b63636ea77ff698b4347265e9636c3efa7f2df61c0ca5f587ec9c6b77409b718"
+              },
+              "upstream-licenses/c-ares-13.1.0/c-ares-sys/LICENSE.txt": {
+                "url": "https://raw.githubusercontent.com/dimbleby/rust-c-ares/4516229539198455ae8df3739a664dee05cf5c93/c-ares-sys/LICENSE.txt",
+                "sha256": "b63636ea77ff698b4347265e9636c3efa7f2df61c0ca5f587ec9c6b77409b718"
+              }
+            }
+          }
+        },
+        {
+          "name": "c-ares-sys",
+          "version": "13.0.0",
+          "crate_sha256": "9c99f6bad6b5a6230a4e8a40eb51766946ff5c78166a6376d4f7b0f2c0e14fd1",
+          "license": "MIT",
+          "yanked_in_signed_index": false,
+          "license_documents": {
+            "licenses/c-ares-sys-13.0.0/LICENSE.txt": "b63636ea77ff698b4347265e9636c3efa7f2df61c0ca5f587ec9c6b77409b718",
+            "licenses/c-ares-sys-13.0.0/c-ares/LICENSE.md": "460f5e768fda3752ca2169a95df062578a10fb126bfd65f3b9b1a1bed2f84807"
+          }
+        },
+        {
+          "name": "c-types",
+          "version": "6.0.0",
+          "crate_sha256": "b2af3d25e10d58786fe80ccc21ae6574bca87e9a8c23fbdac63a8e62cfc37a7e",
+          "license": "MIT",
+          "yanked_in_signed_index": false,
+          "license_documents": {
+            "licenses/c-types-6.0.0/LICENSE.txt": "b63636ea77ff698b4347265e9636c3efa7f2df61c0ca5f587ec9c6b77409b718"
+          }
+        },
+        {
+          "name": "cmake",
+          "version": "0.1.58",
+          "crate_sha256": "c0f78a02292a74a88ac736019ab962ece0bc380e3f977bf72e376c5d78ff0678",
+          "license": "MIT OR Apache-2.0",
+          "yanked_in_signed_index": false,
+          "license_documents": {
+            "licenses/cmake-0.1.58/LICENSE-APACHE": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+            "licenses/cmake-0.1.58/LICENSE-MIT": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397"
+          }
+        },
+        {
+          "name": "either",
+          "version": "1.19.0",
+          "crate_sha256": "0e9c71c2167ca323c882b99918929403426e2373ea17242ff5653e0d5e1058be",
+          "license": "MIT OR Apache-2.0",
+          "yanked_in_signed_index": false,
+          "license_documents": {
+            "licenses/either-1.19.0/LICENSE-APACHE": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+            "licenses/either-1.19.0/LICENSE-MIT": "7576269ea71f767b99297934c0b2367532690f8c4badc695edf8e04ab6a1e545"
+          }
+        },
+        {
+          "name": "fs_extra",
+          "version": "1.3.0",
+          "crate_sha256": "42703706b716c37f96a77aea830392ad231f44c9e9a67872fa5548707e11b11c",
+          "license": "MIT",
+          "yanked_in_signed_index": false,
+          "license_documents": {
+            "licenses/fs_extra-1.3.0/LICENSE": "251ea8ccb1205ce5fa847d6e264d6b6753af62de2cecf2fd9abc0eb02c7c83fc"
+          }
+        },
+        {
+          "name": "itertools",
+          "version": "0.15.0",
+          "crate_sha256": "8b4baf93f58d4425749ca49a51c50ebab072c5df6994d08fed93541c331481dc",
+          "license": "MIT OR Apache-2.0",
+          "yanked_in_signed_index": false,
+          "license_documents": {
+            "licenses/itertools-0.15.0/LICENSE-APACHE": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+            "licenses/itertools-0.15.0/LICENSE-MIT": "7576269ea71f767b99297934c0b2367532690f8c4badc695edf8e04ab6a1e545"
+          }
+        },
+        {
+          "name": "jni-sys",
+          "version": "0.4.1",
+          "crate_sha256": "c6377a88cb3910bee9b0fa88d4f42e1d2da8e79915598f65fb0c7ee14c878af2",
+          "license": "MIT OR Apache-2.0",
+          "yanked_in_signed_index": false,
+          "license_documents": {
+            "licenses/jni-sys-0.4.1/LICENSE-APACHE": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08",
+            "licenses/jni-sys-0.4.1/LICENSE-MIT": "1d85bd754b04ceec93e98e890edd1fa3c6a22e81bcb32135806beeccefa51cd1"
+          }
+        },
+        {
+          "name": "jni-sys-macros",
+          "version": "0.4.1",
+          "crate_sha256": "38c0b942f458fe50cdac086d2f946512305e5631e720728f2a61aabcd47a6264",
+          "license": "MIT OR Apache-2.0",
+          "yanked_in_signed_index": false,
+          "license_documents": {},
+          "upstream_license_fallback": {
+            "tree_url": "https://api.github.com/repos/jni-rs/jni-sys/git/trees/64d77b7a5f119d7b55b4e2c169a4668067ff59e6?recursive=1",
+            "licenses": {
+              "upstream-licenses/jni-sys-macros-0.4.1/LICENSE-APACHE": {
+                "url": "https://raw.githubusercontent.com/jni-rs/jni-sys/64d77b7a5f119d7b55b4e2c169a4668067ff59e6/LICENSE-APACHE",
+                "sha256": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08"
+              },
+              "upstream-licenses/jni-sys-macros-0.4.1/LICENSE-MIT": {
+                "url": "https://raw.githubusercontent.com/jni-rs/jni-sys/64d77b7a5f119d7b55b4e2c169a4668067ff59e6/LICENSE-MIT",
+                "sha256": "1d85bd754b04ceec93e98e890edd1fa3c6a22e81bcb32135806beeccefa51cd1"
+              }
+            }
+          }
+        },
+        {
+          "name": "pkg-config",
+          "version": "0.3.34",
+          "crate_sha256": "f6b464fbc74e149a392436b17d523f769e057cb6877f6a5c4618bc6f11800548",
+          "license": "MIT OR Apache-2.0",
+          "yanked_in_signed_index": false,
+          "license_documents": {
+            "licenses/pkg-config-0.3.34/LICENSE-APACHE": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+            "licenses/pkg-config-0.3.34/LICENSE-MIT": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397"
+          }
+        },
+        {
+          "name": "syn",
+          "version": "2.0.119",
+          "crate_sha256": "872831b642d1a07999a962a351ed35b955ea2cfc8f3862091e2a240a84f17297",
+          "license": "MIT OR Apache-2.0",
+          "yanked_in_signed_index": false,
+          "license_documents": {
+            "licenses/syn-2.0.119/LICENSE-APACHE": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a",
+            "licenses/syn-2.0.119/LICENSE-MIT": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+          }
+        },
+        {
+          "name": "vcpkg",
+          "version": "0.2.15",
+          "crate_sha256": "accd4ea62f7bb7a82fe23066fb0957d48ef677f6eeb8215f372f52e48bb32426",
+          "license": "MIT/Apache-2.0",
+          "yanked_in_signed_index": false,
+          "license_documents": {
+            "licenses/vcpkg-0.2.15/LICENSE-APACHE": "60c93a31f490375aadf64098b75f10715010379541021e00261045d7800611d3",
+            "licenses/vcpkg-0.2.15/LICENSE-MIT": "016d20f335060a70e79d9fcf8dfaa6201114d65d592211f4bdfb8ae9ca2bc1dc"
+          }
+        },
+        {
+          "name": "windows-link",
+          "version": "0.2.1",
+          "crate_sha256": "f0805222e57f7521d6a62e36fa9163bc891acd422f971defe97d64e70d0a4fe5",
+          "license": "MIT OR Apache-2.0",
+          "yanked_in_signed_index": false,
+          "license_documents": {
+            "licenses/windows-link-0.2.1/license-apache-2.0": "c16f8dcf1a368b83be78d826ea23de4079fe1b4469a0ab9ee20563f37ff3d44b",
+            "licenses/windows-link-0.2.1/license-mit": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+          }
+        },
+        {
+          "name": "windows-sys",
+          "version": "0.61.2",
+          "crate_sha256": "ae137229bcbd6cdf0f7b80a31df61766145077ddf49416a728b02cb3921ff3fc",
+          "license": "MIT OR Apache-2.0",
+          "yanked_in_signed_index": false,
+          "license_documents": {
+            "licenses/windows-sys-0.61.2/license-apache-2.0": "c16f8dcf1a368b83be78d826ea23de4079fe1b4469a0ab9ee20563f37ff3d44b",
+            "licenses/windows-sys-0.61.2/license-mit": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+          }
+        }
+      ],
+      "removed": [],
+      "replaced": [],
+      "existing_packages_with_lock_edge_changes": {
+        "ring": {
+          "added": [
+            "windows-sys 0.52.0"
+          ],
+          "removed": [
+            "windows-sys"
+          ]
+        },
+        "serde_derive": {
+          "added": [
+            "syn 3.0.6"
+          ],
+          "removed": [
+            "syn"
+          ]
+        },
+        "xiao-artifacts": {
+          "added": [
+            "windows-sys 0.52.0"
+          ],
+          "removed": [
+            "windows-sys"
+          ]
+        },
+        "xiao-runtime": {
+          "added": [
+            "c-ares",
+            "httparse",
+            "windows-sys 0.61.2"
+          ],
+          "removed": []
+        }
+      },
+      "rustsec": {
+        "database": {
+          "advisory-count": 1617,
+          "last-commit": null,
+          "last-updated": null
+        },
+        "lockfile": {
+          "dependency-count": 115
+        },
+        "settings": {
+          "target_arch": [],
+          "target_os": [],
+          "severity": null,
+          "ignore": [],
+          "informational_warnings": [
+            "unmaintained",
+            "unsound",
+            "notice"
+          ]
+        },
+        "vulnerabilities": {
+          "found": false,
+          "count": 0,
+          "list": []
+        },
+        "warnings": {}
+      }
+    }
+  }
+}

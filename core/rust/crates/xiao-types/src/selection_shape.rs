@@ -72,7 +72,11 @@ pub fn direct_selection_children(root: &Type) -> Option<Vec<(ContainerPathSegmen
         | Type::RegexProgram
         | Type::Secret
         | Type::AeadKey
-        | Type::TlsSession => None,
+        | Type::TlsSession
+        | Type::HttpClient
+        | Type::HttpResponse
+        | Type::HttpServer
+        | Type::HttpRequest => None,
     }
 }
 

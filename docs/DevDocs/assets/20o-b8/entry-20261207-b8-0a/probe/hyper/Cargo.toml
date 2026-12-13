@@ -1,0 +1,9 @@
+[package]
+name = "b8a-hyper"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+hyper = { version = "=1.13.0", default-features = false, features = ["client", "http1", "server"] }
+tokio = { version = "=1.54.1", default-features = false, features = ["rt", "time", "io-util"] }

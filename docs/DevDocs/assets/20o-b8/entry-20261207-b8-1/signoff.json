@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "stage": "B8-1",
+  "recorded_on": "2026-12-07",
+  "signer": "调度中枢（Claude 会话）",
+  "baseline_commit": "bc2723f0",
+  "ci": {
+    "maintenance": "47764893181 六作业全绿",
+    "workspace_gates": "47781601390 成功"
+  },
+  "accepted": [
+    "Runtime 私有 HTTP/1.1 客户端：URL/方法/头/正文预检、httparse 语法、唯一帧判定、N01–N11 负例",
+    "同步有界 IO、静态 c-ares 可取消 DNS、B7 TLS 默认校验、能力先于宿主、总截止/取消、连接池 peer 复核/drain、256 KiB 物化"
+  ],
+  "pending": [
+    "Darwin ARM64 原生运行",
+    "建连中取消",
+    "持续写背压",
+    "多请求内存压力",
+    "Linux SIGBUS 的独立复现记录"
+  ],
+  "conditions": [
+    "B8-2 可开工；上述项在 B8-4 收口前补齐",
+    "不得接语言/registry，直至 B8-3"
+  ],
+  "product_release_authorized": false
+}

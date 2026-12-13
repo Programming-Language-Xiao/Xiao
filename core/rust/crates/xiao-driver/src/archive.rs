@@ -271,6 +271,7 @@ pub fn build_archive(
     };
     let identity = xiao_standard_library::current_standard_library_identity();
     let data_modules = &closure.stdlib_modules;
+    let http_capabilities = closure.http_requirements();
     let mut builder = XarBuilder::new(ArchiveIndex {
         schema_major: INDEX_SCHEMA_MAJOR,
         schema_minor: ARCHIVE_INDEX_SCHEMA_MINOR,
@@ -298,15 +299,20 @@ pub fn build_archive(
             continue;
         }
         check_cancelled(cancellation)?;
-        let (bytes, record, hit) = cached_module(
-            module,
-            compiled,
-            request,
-            &lock_digest,
-            &store,
-            &cached,
-            data_modules,
-        )?;
+        let mut metadata = XiaocMetadata::new(module);
+        metadata.dependencies =
+            crate::data_dependencies::for_modules(&compiled.artifact.ir, |name| {
+                data_modules.contains(name)
+            });
+        if let Some(mask) = http_capabilities {
+            metadata.set_required_capabilities(mask);
+            metadata
+                .dependencies
+                .push(xiao_codegen_llvm::http_dependency_fingerprint());
+            metadata.dependencies.sort_unstable();
+        }
+        let (bytes, record, hit) =
+            cached_module(metadata, compiled, request, &lock_digest, &store, &cached)?;
         let logical_path = if module == "entry" {
             "entry.xiaoc".to_owned()
         } else {
@@ -397,13 +403,12 @@ fn project_entry(root: &Path) -> Result<PathBuf, ArchiveBuildError> {
 
 /// 命中只免重新物化；每次读取都重算完整摘要并解码验证。
 fn cached_module(
-    module: &str,
+    mut metadata: XiaocMetadata,
     compiled: &ClosureModule,
     request: &ArchiveBuildRequest,
     lock_digest: &str,
     store: &ArtifactStore,
     cached: &[GlobalRecord],
-    data_modules: &std::collections::BTreeSet<String>,
 ) -> Result<(Vec<u8>, GlobalRecord, bool), ArchiveBuildError> {
     let mut optimization =
         OptimizationConfig::baseline("portable").with_level(request.optimization_level);
@@ -414,9 +419,8 @@ fn cached_module(
         .as_str()
         .to_owned();
     let source_digest = Digest256::of_bytes(compiled.request.source.text().as_bytes()).as_hex();
-    let dependencies = crate::data_dependencies::for_modules(&compiled.artifact.ir, |name| {
-        data_modules.contains(name)
-    });
+    let module = &metadata.module_id;
+    let dependencies = &metadata.dependencies;
     let request_key = Digest256::of_bytes(
         &serde_json::to_vec(&json!({
             "archive_cache_version": 1, "generator": xiao_codegen_llvm::CODEGEN_VERSION,
@@ -439,12 +443,12 @@ fn cached_module(
             .map_err(failure)?;
         let file = decode_xiaoc(&bytes).map_err(failure)?;
         if bytes.len() as u64 != record.length
-            || file.metadata.module_id != module
+            || file.metadata.module_id != *module
             || file.metadata.source_digest != source_digest
             || file.metadata.optimization_fingerprint != fingerprint
             || file.metadata.dependency_lock_digest != lock_digest
             || file.metadata.debug_active != request.debug
-            || file.metadata.dependencies != dependencies
+            || file.metadata.dependencies != *dependencies
         {
             return Err(failure("归档缓存记录与已验证对象的构建身份不一致"));
         }
@@ -453,11 +457,10 @@ fn cached_module(
     let optimized =
         optimize_bytecode_checked(&compiled.artifact.ir, &compiled.program, optimization)
             .map_err(failure)?;
-    let mut metadata = XiaocMetadata::new(module)
+    metadata = metadata
         .with_source_digest(source_digest)
         .with_optimization_fingerprint(fingerprint)
         .with_dependency_lock_digest(lock_digest);
-    metadata.dependencies = dependencies;
     if request.debug {
         metadata = metadata.with_debug("0.1.0");
     }

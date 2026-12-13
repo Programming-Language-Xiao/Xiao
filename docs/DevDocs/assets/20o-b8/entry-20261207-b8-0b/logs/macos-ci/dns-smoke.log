@@ -1,0 +1,33 @@
+case|N11|mask=0x000 tls=false missing=network|Capability|X06-RUNTIME-026|channels=0|socket_calls=0|delivered=0|slots=0
+case|N11|mask=0x000 tls=true missing=network|Capability|X06-RUNTIME-026|channels=0|socket_calls=0|delivered=0|slots=0
+case|N11|mask=0x008 tls=true missing=clock|Capability|X06-RUNTIME-026|channels=0|socket_calls=0|delivered=0|slots=0
+case|N11|mask=0x00a tls=true missing=crypto|Capability|X06-RUNTIME-026|channels=0|socket_calls=0|delivered=0|slots=0
+native_c_ares=1.34.9
+dns|resolve|ok|wait_us=100|elapsed_us=2535|poll_calls=1|resolver_ready=1|wake_ready=false|callback=success|closed_sockets=1|slots=0|late_results=0|dials=0|cleanup_us=9
+dns|resolve|ok|wait_us=140|elapsed_us=1032|poll_calls=1|resolver_ready=1|wake_ready=false|callback=success|closed_sockets=1|slots=0|late_results=0|dials=0|cleanup_us=60
+dns|resolve|ok|wait_us=78|elapsed_us=967|poll_calls=1|resolver_ready=1|wake_ready=false|callback=success|closed_sockets=1|slots=0|late_results=0|dials=0|cleanup_us=13
+dns|resolve|HTTP_LIMIT_EXCEEDED|wait_us=52|elapsed_us=588|poll_calls=1|resolver_ready=1|wake_ready=false|callback=success|closed_sockets=1|slots=0|late_results=0|dials=0|cleanup_us=15
+dns|resolve|HTTP_TARGET_DENIED|wait_us=102|elapsed_us=1001|poll_calls=1|resolver_ready=1|wake_ready=false|callback=success|closed_sockets=1|slots=0|late_results=0|dials=0|cleanup_us=8
+case|N10|127.0.0.1 and 0.0.0.0|AddressSet|HTTP_TARGET_DENIED|dials=0|delivered=0|resolver_closed=1
+case|N10|loopback peer with different port|ConnectedPeer|HTTP_TARGET_DENIED|delivered=0|closed=1|peer_eof=1
+quota|max=4|fifth_rejected=1|queued=0|extra_channels=0|extra_sockets=0|final=0
+wake_latency_us=160
+dns|cancel|X09-DRIVER-001|wait_us=17811|elapsed_us=18344|poll_calls=1|resolver_ready=0|wake_ready=true|callback=ECANCELLED|closed_sockets=1|slots=0|late_results=0|dials=0|cleanup_us=254
+wake_latency_us=156
+dns|cancel|X09-DRIVER-001|wait_us=75423|elapsed_us=76504|poll_calls=1|resolver_ready=0|wake_ready=true|callback=ECANCELLED|closed_sockets=1|slots=0|late_results=0|dials=0|cleanup_us=350
+wake_latency_us=97
+dns|cancel|X09-DRIVER-001|wait_us=75162|elapsed_us=75867|poll_calls=1|resolver_ready=0|wake_ready=true|callback=ECANCELLED|closed_sockets=1|slots=0|late_results=0|dials=0|cleanup_us=188
+wake_latency_us=205
+dns|cancel|X09-DRIVER-001|wait_us=36715|elapsed_us=37358|poll_calls=1|resolver_ready=0|wake_ready=true|callback=ECANCELLED|closed_sockets=1|slots=0|late_results=0|dials=0|cleanup_us=361
+wake_latency_us=242
+dns|cancel|X09-DRIVER-001|wait_us=49192|elapsed_us=50452|poll_calls=1|resolver_ready=0|wake_ready=true|callback=ECANCELLED|closed_sockets=1|slots=0|late_results=0|dials=0|cleanup_us=454
+dns|deadline|HTTP_TIMEOUT|wait_us=153566|elapsed_us=154732|poll_calls=1|resolver_ready=0|wake_ready=false|callback=ECANCELLED|closed_sockets=1|slots=0|late_results=0|dials=0|cleanup_us=4732
+dns|deadline|HTTP_TIMEOUT|wait_us=153038|elapsed_us=154049|poll_calls=1|resolver_ready=0|wake_ready=false|callback=ECANCELLED|closed_sockets=1|slots=0|late_results=0|dials=0|cleanup_us=4049
+dns|deadline|HTTP_TIMEOUT|wait_us=150258|elapsed_us=151853|poll_calls=1|resolver_ready=0|wake_ready=false|callback=ECANCELLED|closed_sockets=1|slots=0|late_results=0|dials=0|cleanup_us=1853
+dns|deadline|HTTP_TIMEOUT|wait_us=150106|elapsed_us=151035|poll_calls=1|resolver_ready=0|wake_ready=false|callback=ECANCELLED|closed_sockets=1|slots=0|late_results=0|dials=0|cleanup_us=1034
+dns|deadline|HTTP_TIMEOUT|wait_us=154919|elapsed_us=155532|poll_calls=1|resolver_ready=0|wake_ready=false|callback=ECANCELLED|closed_sockets=1|slots=0|late_results=0|dials=0|cleanup_us=5532
+dns|root_deadline|X09-DRIVER-002|wait_us=150051|elapsed_us=151369|poll_calls=1|resolver_ready=0|wake_ready=false|callback=ECANCELLED|closed_sockets=1|slots=0|late_results=0|dials=0|cleanup_us=1369
+dns|native_timeout|HTTP_TIMEOUT|wait_us=251156|elapsed_us=251721|poll_calls=1|resolver_ready=0|wake_ready=false|callback=ETIMEOUT|closed_sockets=1|slots=0|late_results=0|dials=0|cleanup_us=35
+dns|resolve|ok|wait_us=109|elapsed_us=1213|poll_calls=1|resolver_ready=1|wake_ready=false|callback=success|closed_sockets=1|slots=0|late_results=0|dials=0|cleanup_us=16
+resources|steady_handles=3|steady_threads=2|final_handles=3|final_threads=2|fixture_signal_threads=5|resolver_background_threads_observed=0
+dns-smoke=ok

@@ -1,0 +1,35 @@
+   Compiling c-ares-sys v13.0.0
+error: failed to run custom build command for `c-ares-sys v13.0.0`
+
+Caused by:
+  process didn't exit successfully: `D:\project\Xiao\Xiao\core\rust\target\debug\build\c-ares-sys-cfcba618c27602b0\build-script-main` (exit code: 101)
+  --- stdout
+  cargo:rerun-if-changed=c-ares
+  cargo:include=D:\project\Xiao\Xiao\core\rust\target\debug\build\c-ares-sys-a27e63be67f1160b\out\c-ares\include
+  cargo:rustc-link-lib=iphlpapi
+  CMAKE_TOOLCHAIN_FILE_x86_64-pc-windows-msvc = None
+  CMAKE_TOOLCHAIN_FILE_x86_64_pc_windows_msvc = None
+  HOST_CMAKE_TOOLCHAIN_FILE = None
+  CMAKE_TOOLCHAIN_FILE = None
+  CMAKE_GENERATOR_x86_64-pc-windows-msvc = None
+  CMAKE_GENERATOR_x86_64_pc_windows_msvc = None
+  HOST_CMAKE_GENERATOR = None
+  CMAKE_GENERATOR = Some("Ninja")
+  CMAKE_PREFIX_PATH_x86_64-pc-windows-msvc = None
+  CMAKE_PREFIX_PATH_x86_64_pc_windows_msvc = None
+  HOST_CMAKE_PREFIX_PATH = None
+  CMAKE_PREFIX_PATH = None
+  CMAKE_x86_64-pc-windows-msvc = None
+  CMAKE_x86_64_pc_windows_msvc = None
+  HOST_CMAKE = None
+  CMAKE = None
+
+  --- stderr
+  running: "cmake" "D:\\project\\Xiao\\Xiao\\core\\rust\\target\\debug\\build\\c-ares-sys-a27e63be67f1160b\\out\\c-ares" "-B" "D:\\project\\Xiao\\Xiao\\core\\rust\\target\\debug\\build\\c-ares-sys-a27e63be67f1160b\\out\\build" "-G" "Ninja" "-DCARES_STATIC=ON" "-DCARES_SHARED=OFF" "-DCARES_BUILD_TOOLS=OFF" "-DCARES_THREADS=ON" "-DCMAKE_INSTALL_LIBDIR=lib" "-DCMAKE_INSTALL_PREFIX=D:\\project\\Xiao\\Xiao\\core\\rust\\target\\debug\\build\\c-ares-sys-a27e63be67f1160b\\out" "-DCMAKE_C_FLAGS= -nologo -MD -Brepro -W0" "-DCMAKE_C_COMPILER=D:/Program Files/Microsoft Visual Studio/18/Insiders/VC/Tools/MSVC/14.51.36231/bin/HostX64/x64/cl.exe" "-DCMAKE_CXX_FLAGS= -nologo -MD -Brepro -W0" "-DCMAKE_CXX_COMPILER=D:/Program Files/Microsoft Visual Studio/18/Insiders/VC/Tools/MSVC/14.51.36231/bin/HostX64/x64/cl.exe" "-DCMAKE_ASM_FLAGS= -nologo -MD -Brepro -W0" "-DCMAKE_ASM_COMPILER=D:/Program Files/Microsoft Visual Studio/18/Insiders/VC/Tools/MSVC/14.51.36231/bin/HostX64/x64/cl.exe" "-DCMAKE_BUILD_TYPE=Debug"
+
+  thread 'main' (29828) panicked at C:\Users\xiaoc\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\cmake-0.1.58\src\lib.rs:1132:5:
+
+  command did not execute successfully, got: exit code: 0xc0000139
+
+  build script failed, must exit now
+  note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

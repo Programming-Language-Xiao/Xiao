@@ -73,7 +73,7 @@ fn main() {
                 );
             }
             match row.kind.as_str() {
-                "data" | "crypto" => {
+                "data" | "crypto" | "http" => {
                     let module = match row.id {
                         64..=87 => "json",
                         88..=89 => "toml",
@@ -89,6 +89,7 @@ fn main() {
                         142..=144 => "csprng",
                         145..=149 => "aead",
                         150..=159 => "tls",
+                        160..=178 => "http",
                         _ => panic!("值槽 intrinsic 编号超出已分配范围"),
                     };
                     assert_eq!(
@@ -102,7 +103,8 @@ fn main() {
                     );
                     assert_eq!(
                         row.arity,
-                        ["zero", "one", "two", "three", "four"][row.parameters.len()]
+                        ["zero", "one", "two", "three", "four", "five", "six"]
+                            [row.parameters.len()]
                     );
                     assert_eq!(
                         row.parameter_type,
@@ -116,8 +118,13 @@ fn main() {
                     assert_eq!(names.len(), row.parameters.len());
                     assert_eq!(row.vm_binding, row.kind);
                     if row.id >= 138 {
-                        assert_eq!(row.kind, "crypto");
-                        assert_eq!(row.abi_binding, "crypto");
+                        let (kind, abi) = if row.id >= 160 {
+                            ("http", "none")
+                        } else {
+                            ("crypto", "crypto")
+                        };
+                        assert_eq!(row.kind, kind);
+                        assert_eq!(row.abi_binding, abi);
                         assert_eq!(row.slot_symbol(), format!("xiao_runtime_{}", row.name));
                         assert!(!row.effects.is_empty());
                         assert_eq!(
@@ -512,7 +519,7 @@ fn main() {
     }
     assert!(ids.contains(&63), "缺少日志 intrinsic 63");
     assert!(
-        (64..=159).all(|id| ids.contains(&id)),
+        (64..=178).all(|id| ids.contains(&id)),
         "数据 intrinsic 编号缺失"
     );
     assert!(
@@ -528,6 +535,7 @@ fn main() {
         let binding = |name: &str| match name {
             "data" => format!("Data(DataOperation::{})", pascal(&row.name)),
             "crypto" => format!("Crypto(CryptoOperation::{})", pascal(&row.name)),
+            "http" => format!("Http(HttpOperation::{})", pascal(&row.name)),
             _ => pascal(name),
         };
         generated.push_str(&format!("    IntrinsicDecl {{ id: IntrinsicId::new_unchecked({}), public_name: {:?}, kind: IntrinsicKind::{}, signature: Signature {{ arity: Arity::{}, parameter: ValueType::{}, return_type: ValueType::{} }}, effects: Effects::{}, capability: Capability::{}, error_code: {:?}, vm_binding: VmBinding::{}, abi_binding: AbiBinding::{}, status: DeclarationStatus::{}, }},\n", row.id, row.name, pascal(&row.kind), pascal(&row.arity), pascal(&row.parameter_type), pascal(&row.return_type), pascal(&row.effect), pascal(&row.capability), row.error, binding(&row.vm_binding), binding(&row.abi_binding), pascal(&row.status)));
@@ -540,6 +548,7 @@ fn main() {
         "crypto",
         "CryptoOperation",
     );
+    generate_slot_operations(&mut generated, &model.intrinsics, "http", "HttpOperation");
     fs::write(out.join("intrinsics_generated.rs"), generated).expect("写入 intrinsic 生成产物失败");
 }
 
@@ -584,7 +593,7 @@ fn generate_slot_operations(output: &mut String, rows: &[Row], kind: &str, name:
         ),
         ("symbol", "返回借读 C ABI 的稳定符号。", "&'static str"),
     ];
-    if kind == "crypto" {
+    if matches!(kind, "crypto" | "http") {
         methods.extend([
             ("capability", "返回生效前必须具备的能力。", "Capability"),
             ("effects", "返回冻结的操作效果。", "&'static [&'static str]"),

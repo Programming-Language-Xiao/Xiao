@@ -22,6 +22,30 @@ thread_local! {
     static ENTRY_ENVIRONMENT: RefCell<Option<Arc<NativeEnvironment>>> = const { RefCell::new(None) };
     /// 延迟建立当前线程的密码请求，环境入口本身无需链接密码内核。
     pub(super) static ENTRY_CRYPTO: RefCell<Option<Box<dyn Any>>> = const { RefCell::new(None) };
+    /// 独立组件的请求状态在首次调用时注册。
+    pub(super) static ENTRY_COMPONENT: RefCell<Option<ComponentEntry>> = const { RefCell::new(None) };
+}
+
+/// 当前作用域注册的组件状态及其检查函数。
+pub(super) struct ComponentEntry {
+    pub(super) context: Box<dyn Any>,
+    pub(super) checkpoint: fn(&dyn Any) -> RuntimeResult<()>,
+}
+
+/// 在原生语句安全点检查已注册的组件。
+pub(super) fn component_checkpoint() -> i32 {
+    ENTRY_COMPONENT.with_borrow(|entry| {
+        let Some(entry) = entry else {
+            return super::abi_concurrency::cancellation_status();
+        };
+        if let Err(status) = super::abi_data::checkpoint(entry_environment().as_deref()) {
+            return status;
+        }
+        (entry.checkpoint)(&*entry.context).map_or_else(
+            |error| status_from_error(&error),
+            |()| XiaoAbiStatus::Ok.code(),
+        )
+    })
 }
 
 /// 启动入口固定的快照和授权，在线程之间一起传递。
@@ -108,11 +132,13 @@ pub(super) fn entry_environment() -> Option<Arc<NativeEnvironment>> {
 pub(super) struct EnvironmentGuard {
     environment: Option<Arc<NativeEnvironment>>,
     crypto: Option<Box<dyn Any>>,
+    component: Option<ComponentEntry>,
 }
 
 impl Drop for EnvironmentGuard {
     /// 恢复进入前保存的线程上下文。
     fn drop(&mut self) {
+        ENTRY_COMPONENT.replace(self.component.take());
         ENTRY_CRYPTO.replace(self.crypto.take());
         ENTRY_ENVIRONMENT.replace(self.environment.take());
     }
@@ -123,6 +149,7 @@ pub(super) fn enter_environment(environment: Option<Arc<NativeEnvironment>>) -> 
     EnvironmentGuard {
         environment: ENTRY_ENVIRONMENT.replace(environment),
         crypto: ENTRY_CRYPTO.replace(None),
+        component: ENTRY_COMPONENT.replace(None),
     }
 }
 

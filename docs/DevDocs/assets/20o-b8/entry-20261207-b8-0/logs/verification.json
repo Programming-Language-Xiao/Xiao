@@ -1,0 +1,152 @@
+{
+  "schema_version": 1,
+  "syntax_exit": 0,
+  "commands": {
+    "docs": {
+      "argv": [
+        "bun",
+        "run",
+        "check:docs"
+      ],
+      "exit": 0,
+      "stdout": "通过：未发现 A0 规则问题。\n",
+      "stderr": "$ bun tools/repo-check/src/cli.ts docs\n"
+    },
+    "usedocs": {
+      "argv": [
+        "bun",
+        "run",
+        "check:usedocs"
+      ],
+      "exit": 0,
+      "stdout": "通过：未发现 A0 规则问题。\n",
+      "stderr": "$ bun tools/repo-check/src/cli.ts usedocs\n"
+    },
+    "layout": {
+      "argv": [
+        "bun",
+        "run",
+        "check:layout"
+      ],
+      "exit": 0,
+      "stdout": "通过：未发现 A0 规则问题。\n",
+      "stderr": "$ bun tools/repo-check/src/cli.ts layout\n"
+    },
+    "git-diff-check": {
+      "argv": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "product-scope": {
+      "argv": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "git",
+        "diff",
+        "--exit-code",
+        "df03fe0a",
+        "--",
+        "core",
+        "stdlib",
+        "tests",
+        "docs/UseDocs",
+        "docs/module-registry.json"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "verify": {
+      "argv": [
+        "D:\\msys64\\ucrt64\\bin\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "docs\\DevDocs\\assets\\20o-b8\\entry-20261207-b8-0\\verify.py"
+      ],
+      "exit": 0,
+      "stdout": "B8-0 复算通过：15 项、19 个签名、58 个发行包、15 轮候选记录、3 个教程黄金及产品树范围。\r\n",
+      "stderr": ""
+    },
+    "temporary-index-read-tree": {
+      "argv": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "git",
+        "read-tree",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "temporary-index-intent-to-add": {
+      "argv": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "git",
+        "-c",
+        "core.autocrlf=false",
+        "add",
+        "-N",
+        "--",
+        "docs/DevDocs/20o-b8-0-freeze.md",
+        "docs\\DevDocs\\assets\\20o-b8\\entry-20261207-b8-0"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "temporary-index-diff-check": {
+      "argv": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "git",
+        "-c",
+        "core.autocrlf=false",
+        "diff",
+        "--check",
+        "--",
+        "docs/DevDocs/20o-b8-0-freeze.md",
+        "docs\\DevDocs\\assets\\20o-b8\\entry-20261207-b8-0"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  },
+  "whitespace_index": "target\\b8-0\\check-only.index",
+  "earlier_attempts": [
+    {
+      "log": "verification-first.json",
+      "note": "修正两个 B7 链接锚点，门禁回执落位后复跑。"
+    },
+    {
+      "sha256": "cd237c11dc2f4f8db23ef4f9ee939708a19d23c41a0c362183ec0bd7effebf6d",
+      "scratch_log": "target\\b8-0\\verification-unscoped-index.json",
+      "note": "另一个临时索引首轮的 autocrlf 覆盖扫描了历史文件。修正为本批路径。"
+    },
+    {
+      "log": "tutorial-syntax-first.json",
+      "note": "基线语法拒绝尚未登记的 HttpRequest 注解。教程将路由匹配只用已知标量类型，成功复跑双导入。"
+    }
+  ],
+  "logs_sha256": {
+    "freeze.json": "fd2a9e87f795810b0f98456868b9190011601fe8f0260f969b8609d3f2682ce8",
+    "candidates.json": "9ed39f5dd6dddebd42a702841a03c68ebc130cf57880c1520e159af4bf59c081",
+    "advisories.json": "950ed9cf9c8324bc1dfd399bb62808f0a54fe9cf27d3d7519931392dfc30075f",
+    "tutorials/fixtures.json": "21ac1b868a26e8d0c3b8f360f609a007c9b9aa3c7a33ad1ef75e7e0960beba9f"
+  }
+}

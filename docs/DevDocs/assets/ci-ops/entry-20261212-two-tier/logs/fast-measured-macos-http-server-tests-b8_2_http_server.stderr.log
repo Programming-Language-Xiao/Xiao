@@ -1,0 +1,132 @@
+F7-CARGO command=test locked=true removed=0
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.10s
+     Running unittests src/lib.rs (core/rust/target/debug/deps/xiao_runtime_http-a7a637b5fa59c29f)
+
+thread 'http::server::tests::b8_2_http_server' (18635) panicked at crates/xiao-runtime-http/src/http/server/tests.rs:33:5:
+assertion failed: bytes <= 512 * 1024
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+thread 'http::server::tests::b8_2_http_server' (18635) panicked at crates/xiao-runtime-http/src/http/server/socket.rs:102:27:
+HTTP 服务端状态: PoisonError { .. }
+stack backtrace:
+   0:        0x1007ca684 - std[7d7552da0923e8b2]::backtrace_rs::backtrace::libunwind::trace
+                               at /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library/std/src/../../backtrace/src/backtrace/libunwind.rs:117:9
+   1:        0x1007ca684 - std[7d7552da0923e8b2]::backtrace_rs::backtrace::trace_unsynchronized::<std[7d7552da0923e8b2]::sys::backtrace::_print_fmt::{closure#1}>
+                               at /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library/std/src/../../backtrace/src/backtrace/mod.rs:66:14
+   2:        0x1007ca684 - std[7d7552da0923e8b2]::sys::backtrace::_print_fmt
+                               at /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library/std/src/sys/backtrace.rs:74:9
+   3:        0x1007ca684 - <<std[7d7552da0923e8b2]::sys::backtrace::BacktraceLock>::print::DisplayBacktrace as core[4b39a0a778b8475a]::fmt::Display>::fmt
+                               at /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library/std/src/sys/backtrace.rs:44:26
+   4:        0x1007dca10 - <core[4b39a0a778b8475a]::fmt::rt::Argument>::fmt
+                               at /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library/core/src/fmt/rt.rs:152:76
+   5:        0x1007dca10 - core[4b39a0a778b8475a]::fmt::write
+                               at /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library/core/src/fmt/mod.rs:1687:22
+   6:        0x1007cf1ec - std[7d7552da0923e8b2]::io::default_write_fmt::<std[7d7552da0923e8b2]::sys::stdio::unix::Stderr>
+                               at /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library/std/src/io/mod.rs:621:11
+   7:        0x1007cf1ec - <std[7d7552da0923e8b2]::sys::stdio::unix::Stderr as std[7d7552da0923e8b2]::io::Write>::write_fmt
+                               at /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library/std/src/io/mod.rs:1976:13
+   8:        0x1007b0dc8 - <std[7d7552da0923e8b2]::sys::backtrace::BacktraceLock>::print
+                               at /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library/std/src/sys/backtrace.rs:47:25
+   9:        0x1007b0dc8 - std[7d7552da0923e8b2]::panicking::default_hook::{closure#0}
+                               at /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library/std/src/panicking.rs:292:27
+  10:        0x1007c3be8 - std[7d7552da0923e8b2]::panicking::default_hook
+                               at /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library/std/src/panicking.rs:319:9
+  11:        0x1007c3f10 - std[7d7552da0923e8b2]::panicking::panic_with_hook
+                               at /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library/std/src/panicking.rs:825:13
+  12:        0x1007b0e74 - std[7d7552da0923e8b2]::panicking::panic_handler::{closure#0}
+                               at /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library/std/src/panicking.rs:698:13
+  13:        0x1007a65a0 - std[7d7552da0923e8b2]::sys::backtrace::__rust_end_short_backtrace::<std[7d7552da0923e8b2]::panicking::panic_handler::{closure#0}, !>
+                               at /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library/std/src/sys/backtrace.rs:182:18
+  14:        0x1007b142c - __rustc[8068f81614cfe5c]::rust_begin_unwind
+                               at /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library/std/src/panicking.rs:689:5
+  15:        0x1007f0e24 - core[4b39a0a778b8475a]::panicking::panic_fmt
+                               at /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library/core/src/panicking.rs:80:14
+  16:        0x1007f0bfc - core[4b39a0a778b8475a]::result::unwrap_failed
+                               at /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library/core/src/result.rs:1867:5
+  17:        0x10047f744 - expect<std::sync::poison::mutex::MutexGuard<xiao_runtime_http::http::server::socket::State>, std::sync::poison::PoisonError<std::sync::poison::mutex::MutexGuard<xiao_runtime_http::http::server::socket::State>>>
+                               at /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library/core/src/result.rs:1185:23
+  18:        0x100496c74 - lock
+                               at /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-runtime-http/src/http/server/socket.rs:102:27
+  19:        0x10049cc50 - drop
+                               at /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-runtime-http/src/http/server/socket.rs:457:16
+  20:        0x100476b94 - drop_in_place<xiao_runtime_http::http::server::socket::Pull>
+                               at /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library/core/src/ptr/mod.rs:810:1
+  21:        0x1004a8770 - server_next<&str>
+                               at /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-runtime-http/src/http/server/mod.rs:208:5
+  22:        0x100442740 - next
+                               at /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-runtime-http/src/http/server/tests.rs:106:13
+  23:        0x100438f78 - {closure#7}
+                               at /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-runtime-http/src/http/server/tests.rs:395:23
+  24:        0x10050b860 - {closure#0}<xiao_runtime_http::http::server::tests::valid_messages::{closure_env#7}, ()>
+                               at /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library/std/src/thread/scoped.rs:158:51
+  25:        0x1004c844c - call_once<(), std::thread::scoped::scope::{closure_env#0}<xiao_runtime_http::http::server::tests::valid_messages::{closure_env#7}, ()>>
+                               at /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library/core/src/panic/unwind_safe.rs:275:9
+  26:        0x10049aa60 - do_call<core::panic::unwind_safe::AssertUnwindSafe<std::thread::scoped::scope::{closure_env#0}<xiao_runtime_http::http::server::tests::valid_messages::{closure_env#7}, ()>>, ()>
+                               at /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library/std/src/panicking.rs:581:40
+  27:        0x10050c9dc - ___rust_try
+  28:        0x10050878c - catch_unwind<(), core::panic::unwind_safe::AssertUnwindSafe<std::thread::scoped::scope::{closure_env#0}<xiao_runtime_http::http::server::tests::valid_messages::{closure_env#7}, ()>>>
+                               at /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library/std/src/panicking.rs:544:19
+  29:        0x10050878c - catch_unwind<core::panic::unwind_safe::AssertUnwindSafe<std::thread::scoped::scope::{closure_env#0}<xiao_runtime_http::http::server::tests::valid_messages::{closure_env#7}, ()>>, ()>
+                               at /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library/std/src/panic.rs:359:14
+  30:        0x10050878c - scope<xiao_runtime_http::http::server::tests::valid_messages::{closure_env#7}, ()>
+                               at /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library/std/src/thread/scoped.rs:158:18
+  31:        0x100438ae4 - valid_messages
+                               at /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-runtime-http/src/http/server/tests.rs:372:5
+  32:        0x100439c20 - b8_2_http_server
+                               at /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-runtime-http/src/http/server/tests.rs:121:9
+  33:        0x100439d04 - {closure#0}
+                               at /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-runtime-http/src/http/server/tests.rs:111:22
+  34:        0x100470fa4 - call_once<xiao_runtime_http::http::server::tests::b8_2_http_server::{closure_env#0}, ()>
+                               at /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library/core/src/ops/function.rs:250:5
+  35:        0x10052818c - <fn() -> core[4b39a0a778b8475a]::result::Result<(), alloc[5fb21198b8c4fd0a]::string::String> as core[4b39a0a778b8475a]::ops::function::FnOnce<()>>::call_once
+                               at /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library/core/src/ops/function.rs:250:5
+  36:        0x10052818c - test[cab13d442f8e29c8]::__rust_begin_short_backtrace::<core[4b39a0a778b8475a]::result::Result<(), alloc[5fb21198b8c4fd0a]::string::String>, fn() -> core[4b39a0a778b8475a]::result::Result<(), alloc[5fb21198b8c4fd0a]::string::String>>
+                               at /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library/test/src/lib.rs:663:18
+  37:        0x1005323b4 - test[cab13d442f8e29c8]::run_test_in_process::{closure#0}
+                               at /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library/test/src/lib.rs:686:74
+  38:        0x1005323b4 - <core[4b39a0a778b8475a]::panic::unwind_safe::AssertUnwindSafe<test[cab13d442f8e29c8]::run_test_in_process::{closure#0}> as core[4b39a0a778b8475a]::ops::function::FnOnce<()>>::call_once
+                               at /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library/core/src/panic/unwind_safe.rs:275:9
+  39:        0x1005323b4 - std[7d7552da0923e8b2]::panicking::catch_unwind::do_call::<core[4b39a0a778b8475a]::panic::unwind_safe::AssertUnwindSafe<test[cab13d442f8e29c8]::run_test_in_process::{closure#0}>, core[4b39a0a778b8475a]::result::Result<(), alloc[5fb21198b8c4fd0a]::string::String>>
+                               at /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library/std/src/panicking.rs:581:40
+  40:        0x1005323b4 - std[7d7552da0923e8b2]::panicking::catch_unwind::<core[4b39a0a778b8475a]::result::Result<(), alloc[5fb21198b8c4fd0a]::string::String>, core[4b39a0a778b8475a]::panic::unwind_safe::AssertUnwindSafe<test[cab13d442f8e29c8]::run_test_in_process::{closure#0}>>
+                               at /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library/std/src/panicking.rs:544:19
+  41:        0x1005323b4 - std[7d7552da0923e8b2]::panic::catch_unwind::<core[4b39a0a778b8475a]::panic::unwind_safe::AssertUnwindSafe<test[cab13d442f8e29c8]::run_test_in_process::{closure#0}>, core[4b39a0a778b8475a]::result::Result<(), alloc[5fb21198b8c4fd0a]::string::String>>
+                               at /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library/std/src/panic.rs:359:14
+  42:        0x1005323b4 - test[cab13d442f8e29c8]::run_test_in_process
+                               at /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library/test/src/lib.rs:686:27
+  43:        0x1005323b4 - test[cab13d442f8e29c8]::run_test::{closure#0}
+                               at /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library/test/src/lib.rs:607:43
+  44:        0x10052ed08 - test[cab13d442f8e29c8]::run_test::{closure#1}
+                               at /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library/test/src/lib.rs:637:41
+  45:        0x10052ed08 - std[7d7552da0923e8b2]::sys::backtrace::__rust_begin_short_backtrace::<test[cab13d442f8e29c8]::run_test::{closure#1}, ()>
+                               at /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library/std/src/sys/backtrace.rs:166:18
+  46:        0x10053468c - std[7d7552da0923e8b2]::thread::lifecycle::spawn_unchecked::<test[cab13d442f8e29c8]::run_test::{closure#1}, ()>::{closure#1}::{closure#0}
+                               at /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library/std/src/thread/lifecycle.rs:91:13
+  47:        0x10053468c - <core[4b39a0a778b8475a]::panic::unwind_safe::AssertUnwindSafe<std[7d7552da0923e8b2]::thread::lifecycle::spawn_unchecked<test[cab13d442f8e29c8]::run_test::{closure#1}, ()>::{closure#1}::{closure#0}> as core[4b39a0a778b8475a]::ops::function::FnOnce<()>>::call_once
+                               at /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library/core/src/panic/unwind_safe.rs:275:9
+  48:        0x10053468c - std[7d7552da0923e8b2]::panicking::catch_unwind::do_call::<core[4b39a0a778b8475a]::panic::unwind_safe::AssertUnwindSafe<std[7d7552da0923e8b2]::thread::lifecycle::spawn_unchecked<test[cab13d442f8e29c8]::run_test::{closure#1}, ()>::{closure#1}::{closure#0}>, ()>
+                               at /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library/std/src/panicking.rs:581:40
+  49:        0x10053468c - std[7d7552da0923e8b2]::panicking::catch_unwind::<(), core[4b39a0a778b8475a]::panic::unwind_safe::AssertUnwindSafe<std[7d7552da0923e8b2]::thread::lifecycle::spawn_unchecked<test[cab13d442f8e29c8]::run_test::{closure#1}, ()>::{closure#1}::{closure#0}>>
+                               at /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library/std/src/panicking.rs:544:19
+  50:        0x10053468c - std[7d7552da0923e8b2]::panic::catch_unwind::<core[4b39a0a778b8475a]::panic::unwind_safe::AssertUnwindSafe<std[7d7552da0923e8b2]::thread::lifecycle::spawn_unchecked<test[cab13d442f8e29c8]::run_test::{closure#1}, ()>::{closure#1}::{closure#0}>, ()>
+                               at /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library/std/src/panic.rs:359:14
+  51:        0x10053468c - std[7d7552da0923e8b2]::thread::lifecycle::spawn_unchecked::<test[cab13d442f8e29c8]::run_test::{closure#1}, ()>::{closure#1}
+                               at /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library/std/src/thread/lifecycle.rs:89:26
+  52:        0x10053468c - <std[7d7552da0923e8b2]::thread::lifecycle::spawn_unchecked<test[cab13d442f8e29c8]::run_test::{closure#1}, ()>::{closure#1} as core[4b39a0a778b8475a]::ops::function::FnOnce<()>>::call_once::{shim:vtable#0}
+                               at /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library/core/src/ops/function.rs:250:5
+  53:        0x1007c9b94 - <alloc[5fb21198b8c4fd0a]::boxed::Box<dyn core[4b39a0a778b8475a]::ops::function::FnOnce<(), Output = ()> + core[4b39a0a778b8475a]::marker::Send> as core[4b39a0a778b8475a]::ops::function::FnOnce<()>>::call_once
+                               at /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library/alloc/src/boxed.rs:2249:9
+  54:        0x1007c9b94 - <std[7d7552da0923e8b2]::sys::thread::unix::Thread>::new::thread_start
+                               at /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library/std/src/sys/thread/unix.rs:118:17
+  55:        0x19e75bbc8 - __pthread_cond_wait
+
+thread '<unnamed>' (18637) panicked at crates/xiao-runtime-http/src/http/server/tests.rs:387:18:
+called `Result::unwrap()` on an `Err` value: Runtime(XiaoError(XiaoErrorData { code: "HTTP_IO_FAILED", message_id: "runtime.http_io_failed", params: {}, kind: Resource, message: "HTTP 传输失败", location: None, context: {}, stack: [], cause: None, suppressed: [], error_id: 24 }))
+
+thread 'http::server::tests::b8_2_http_server' (18635) panicked at /rustc/ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96/library/core/src/panicking.rs:233:5:
+panic in a destructor during cleanup
+thread caused non-unwinding panic. aborting.
+error: test failed, to rerun pass `-p xiao-runtime-http --lib`
+
+Caused by:
+  process didn't exit successfully: `/Users/runner/work/Xiao/Xiao/core/rust/target/debug/deps/xiao_runtime_http-a7a637b5fa59c29f 'http::server::tests::b8_2_http_server' --exact --nocapture` (signal: 6, SIGABRT: process abort signal)

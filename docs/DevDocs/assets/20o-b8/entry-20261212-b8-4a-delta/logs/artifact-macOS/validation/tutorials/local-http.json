@@ -1,0 +1,43 @@
+{
+  "binary": {
+    "bytes": 3306696,
+    "path": "/Users/runner/work/_temp/b8-native-48958840197-1/validation/tutorials/local-http",
+    "sha256": "10e1bffee687362f91a22105a202f64cea37820980be2e2bb53bae2dca88bff8"
+  },
+  "components": [
+    "concurrency",
+    "env",
+    "http",
+    "rc",
+    "value",
+    "weak"
+  ],
+  "dependencies": [
+    "/usr/lib/libSystem.B.dylib",
+    "/usr/lib/libresolv.9.dylib"
+  ],
+  "symbols": [
+    "xiao_runtime_abi_is_compatible",
+    "xiao_runtime_concurrency_cancellation_check",
+    "xiao_runtime_env_run_native",
+    "xiao_runtime_error_attach_span",
+    "xiao_runtime_error_checkpoint_reset",
+    "xiao_runtime_error_class",
+    "xiao_runtime_error_clear",
+    "xiao_runtime_error_exit_code",
+    "xiao_runtime_error_push_native_frame",
+    "xiao_runtime_error_report",
+    "xiao_runtime_fatal_abi",
+    "xiao_runtime_http_client_open",
+    "xiao_runtime_language_context_set",
+    "xiao_runtime_release",
+    "xiao_runtime_release_trace_begin",
+    "xiao_runtime_release_trace_flush",
+    "xiao_runtime_retain",
+    "xiao_runtime_value_copy",
+    "xiao_runtime_value_release_strong",
+    "xiao_runtime_weak_release",
+    "xiao_runtime_weak_retain"
+  ],
+  "verification": "complete"
+}

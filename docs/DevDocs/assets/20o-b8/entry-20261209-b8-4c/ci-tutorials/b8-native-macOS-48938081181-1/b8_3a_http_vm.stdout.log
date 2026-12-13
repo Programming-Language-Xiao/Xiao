@@ -1,0 +1,17 @@
+
+running 1 test
+B8-3A 160–178 冻结签名、ABI 1.25、生成器 33、TAC 四类签名双宽度
+B8-3A client std VM exit=0 stdout=6 stderr=0
+B8-3A client stdlib VM exit=0 stdout=6 stderr=0
+B8-3A client-tls std VM exit=0 stdout=6 stderr=0
+B8-3A client-tls stdlib VM exit=0 stdout=6 stderr=0
+B8-3A server std VM exit=0 stdout=14 stderr=0
+B8-3A server stdlib VM exit=0 stdout=14 stderr=0
+B8-3A 容器、常量、比较、日志、跨线程、缺位和重复长度拒绝
+B8-3A 官方模块归一，普通同名包与私有 intrinsic 隔离
+B8-3A 四类句柄传递，别名与代际，独立副本，跨请求和请求退出清退
+B8-3A 处理器安全点清退逾期回复权，零输出及回复字节
+B8-3A 另一监听器等待时处理器过期，保留监听和原超时身份
+test b8_3a_http_vm ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 14.14s

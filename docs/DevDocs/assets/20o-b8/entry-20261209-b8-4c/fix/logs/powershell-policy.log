@@ -1,0 +1,7 @@
+Get-ExecutionPolicy : The 'Get-ExecutionPolicy' command was found in the module 'Microsoft.PowerShell.Security', but th
+e module could not be loaded. For more information, run 'Import-Module Microsoft.PowerShell.Security'.
+At line:1 char:1
++ Get-ExecutionPolicy -List | Format-Table
++ ~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (Get-ExecutionPolicy:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CouldNotAutoloadMatchingModule

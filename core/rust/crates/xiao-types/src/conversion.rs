@@ -137,8 +137,8 @@ pub fn can_assign(source: &Type, target: &Type) -> bool {
     if source.is_data_value() || target.is_data_value() {
         return source == target;
     }
-    if (source.is_crypto_handle() && target.is_dynamic())
-        || (source.is_dynamic() && target.is_crypto_handle())
+    if (source.is_request_handle() && target.is_dynamic())
+        || (source.is_dynamic() && target.is_request_handle())
     {
         return false;
     }

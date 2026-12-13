@@ -1443,12 +1443,19 @@ fn reachable_runtime_symbols(text: &str) -> BTreeSet<&str> {
     symbols
 }
 
-/// 用可达的密码符号推导产物实际要求的 clock 和 crypto 位。
-pub(crate) fn required_crypto_capabilities(text: &str) -> u64 {
+/// 用可达的密码和 HTTP 符号推导产物实际要求的外部能力。
+pub(crate) fn required_native_capabilities(text: &str) -> u64 {
     reachable_runtime_symbols(text)
         .into_iter()
-        .filter_map(artifact_components::crypto_operation)
-        .filter_map(|operation| operation.capability().bit())
+        .filter_map(|symbol| {
+            artifact_components::crypto_operation(symbol)
+                .map(xiao_intrinsics::CryptoOperation::capability)
+                .or_else(|| {
+                    artifact_components::http_operation(symbol)
+                        .map(xiao_intrinsics::HttpOperation::capability)
+                })
+        })
+        .filter_map(xiao_intrinsics::Capability::bit)
         .fold(0, |mask, bits| mask | bits)
 }
 
@@ -1460,8 +1467,8 @@ fn runtime_link_dependencies(symbol: &str) -> &'static [&'static str] {
     }
     if let Some(component) = value_slot_component(symbol) {
         // 借读值槽共享取消后回收和写入路径，发布库保留弱值释放入口。
-        // JSON/TOML 的字节解析和密码入口直接走强槽写入，只链接强释放。
-        return if component == "crypto"
+        // JSON/TOML 的字节解析、密码和 HTTP 入口直接走强槽写入。
+        return if matches!(component, "crypto" | "http")
             || symbol == "xiao_runtime_json_parse_bytes"
             || symbol == "xiao_runtime_toml_parse_bytes"
         {

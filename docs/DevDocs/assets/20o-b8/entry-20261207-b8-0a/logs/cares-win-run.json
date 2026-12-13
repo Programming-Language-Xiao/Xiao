@@ -1,0 +1,22 @@
+{
+  "binary": {
+    "bytes": 494080,
+    "sha256": "c3b9c844a039fa8c7cf2f9516392900dbf08f27f45196de7a2378729fcf01bf8"
+  },
+  "build": [
+    "cargo",
+    "+1.96.0",
+    "build",
+    "--offline",
+    "--locked",
+    "--release",
+    "--manifest-path",
+    "probe/cares/Cargo.toml"
+  ],
+  "build_exit": 0,
+  "smoke_exit": 0,
+  "cmake": "4.2.3",
+  "generator": "Ninja 1.13.2",
+  "lock_sha256": "0ef4b9644a0833624f1ae8ca17ecf3bffcb96acdfdc71416c88a24e7b5acb8e9",
+  "source_sha256": "5cef33c315401c81616ade7ab5bc39e1281f1b5e97a36ba6c03d4653f8e9c00c"
+}

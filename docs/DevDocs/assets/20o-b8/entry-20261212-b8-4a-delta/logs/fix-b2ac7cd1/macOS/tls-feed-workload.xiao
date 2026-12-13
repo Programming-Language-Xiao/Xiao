@@ -1,0 +1,28 @@
+import std.tls as tls
+import std.csprng as csprng
+from std.time import monotonic
+first = monotonic("ns")
+secret = csprng.read(32)
+entropy_ns = monotonic("ns") - first
+csprng.destroy(secret)
+
+fragment = [22, 3, 3, 64, 0, 2, 0, 63, 252]
+while len(fragment) < 4096
+    array_push(fragment, 0)
+first = monotonic("ns")
+session = tls.client("server.xiao.test", "", 5000)
+open_ns = monotonic("ns") - first
+hello = tls.take_output(session, 4096)
+first = monotonic("ns")
+phase = tls.feed(session, fragment)
+feed_ns = monotonic("ns") - first
+first = monotonic("ns")
+tls.destroy(session)
+close_ns = monotonic("ns") - first
+print(len(hello) > 5 and phase == "handshaking")
+print(open_ns)
+print(feed_ns)
+print(0)
+print(0)
+print(close_ns)
+print(entropy_ns)

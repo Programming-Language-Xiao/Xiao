@@ -4,7 +4,7 @@ use crate::{CODEGEN_VERSION, ObjectFormat, TargetDescription};
 use serde::{Deserialize, Serialize};
 use std::fmt;
 use std::path::Path;
-use xiao_intrinsics::{CAPABILITY_CLOCK, CAPABILITY_CRYPTO, Capability};
+use xiao_intrinsics::{CAPABILITY_CLOCK, CAPABILITY_CRYPTO, CAPABILITY_NETWORK, Capability};
 use xiao_runtime_abi::{ABI_ENCODED_VERSION, SUPPORTED_CONCURRENCY_FEATURES};
 use xiao_standard_library::{StandardLibraryIdentity, current_standard_library_identity};
 
@@ -24,8 +24,12 @@ const MAX_METADATA_BYTES: usize = 64 * 1024;
 const MAGIC: &[u8; 8] = b"XIAOMETA";
 /// B7 原生元数据仅登记实际密码操作要求的外部能力。
 const CRYPTO_CAPABILITIES: u64 = CAPABILITY_CLOCK | CAPABILITY_CRYPTO;
+/// B8 在同一字段登记网络能力。
+const NATIVE_CAPABILITIES: u64 = CRYPTO_CAPABILITIES | CAPABILITY_NETWORK;
 /// 密码 ABI 槽与入口开始可用的版本。
 const CRYPTO_ABI: u64 = xiao_runtime_abi::encoded_abi_version(1, 24);
+/// HTTP 网络位开始可用的 ABI。
+const HTTP_ABI: u64 = xiao_runtime_abi::encoded_abi_version(1, 25);
 
 /// 可独立校验的原生产物要求；required-feature 沿用 `.xar` 位表，bit 0 不允许出现。
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
@@ -38,7 +42,7 @@ pub struct NativeMetadata {
     pub runtime_abi_max: u64,
     /// 冻结并发能力位，不含 archive_requirements。
     pub required_features: u64,
-    /// 可达密码操作实际要求的能力位。
+    /// 可达密码和 HTTP 操作实际要求的能力位。
     #[serde(default)]
     pub required_capabilities: u64,
     /// LLVM 生成器版本。
@@ -187,7 +191,7 @@ impl NativeMetadata {
         let mut reader = Reader { bytes, offset: 8 };
         let version = reader.u16()?;
         let required_capabilities = u64::from(reader.u16()?);
-        if version != NATIVE_METADATA_VERSION || required_capabilities & !CRYPTO_CAPABILITIES != 0 {
+        if version != NATIVE_METADATA_VERSION || required_capabilities & !NATIVE_CAPABILITIES != 0 {
             return Err(invalid("元数据版本或能力字段无效"));
         }
         if reader.u32()? as usize != bytes.len() {
@@ -254,8 +258,10 @@ impl NativeMetadata {
             .validate()
             .map_err(|error| invalid(error.to_string()))?;
         if self.version != NATIVE_METADATA_VERSION
-            || self.required_capabilities & !CRYPTO_CAPABILITIES != 0
-            || (self.required_capabilities != 0
+            || self.required_capabilities & !NATIVE_CAPABILITIES != 0
+            || (self.required_capabilities & CAPABILITY_NETWORK != 0
+                && (self.runtime_abi_min < HTTP_ABI || self.generator_version < 33))
+            || (self.required_capabilities & CRYPTO_CAPABILITIES != 0
                 && (self.runtime_abi_min < CRYPTO_ABI || self.generator_version < 32))
             || self.runtime_abi_min > ABI_ENCODED_VERSION
             || self.runtime_abi_max > ABI_ENCODED_VERSION
@@ -273,9 +279,10 @@ impl NativeMetadata {
         Ok(())
     }
 
-    /// 在启动用户映像前按冻结顺序核对 clock、crypto 两位。
+    /// 在启动用户映像前依次核对 network、clock、crypto。
     pub fn validate_capabilities(&self, granted: u64) -> Result<(), NativeMetadataError> {
         for (mask, capability) in [
+            (CAPABILITY_NETWORK, Capability::Network),
             (CAPABILITY_CLOCK, Capability::Clock),
             (CAPABILITY_CRYPTO, Capability::Crypto),
         ] {

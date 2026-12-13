@@ -48,6 +48,9 @@ mod abi_args;
 /// B3的15个cmath借读输入与拥有输出适配。
 #[path = "abi_cmath.rs"]
 mod abi_cmath;
+/// 独立组件使用的核心 ABI 接口。
+#[path = "abi_component.rs"]
+pub mod abi_component;
 #[path = "abi_concurrency.rs"]
 mod abi_concurrency;
 #[path = "abi_crypto.rs"]
@@ -254,7 +257,7 @@ struct AbiStrong {
     inners: RefCell<Vec<StrongHandle>>,
     owner: (std::thread::ThreadId, Option<u64>),
     thread_local_data: bool,
-    crypto_process: Option<u32>,
+    owner_process: Option<u32>,
 }
 
 /// ABI 弱句柄的内部盒子；它不拥有目标载荷。
@@ -356,7 +359,7 @@ fn pending_exit_code() -> i32 {
 }
 
 /// 把 Runtime 错误映射到 ABI 稳定状态码。
-fn status_from_error(error: &RuntimeError) -> i32 {
+pub fn status_from_error(error: &RuntimeError) -> i32 {
     let status = match error.code() {
         INVALID_HANDLE_CODE | USE_AFTER_RELEASE_CODE | WEAK_UPGRADE_CODE => {
             XiaoAbiStatus::InvalidHandle.code()
@@ -408,9 +411,15 @@ fn abi_strong(tag: RuntimeTypeTag, inners: Vec<StrongHandle>) -> AbiStrong {
         kind: ABI_KIND_STRONG,
         _reserved: 0,
         owner: abi_owner(),
-        crypto_process: matches!(
+        owner_process: matches!(
             tag,
-            RuntimeTypeTag::Secret | RuntimeTypeTag::AeadKey | RuntimeTypeTag::TlsSession
+            RuntimeTypeTag::Secret
+                | RuntimeTypeTag::AeadKey
+                | RuntimeTypeTag::TlsSession
+                | RuntimeTypeTag::HttpClient
+                | RuntimeTypeTag::HttpResponse
+                | RuntimeTypeTag::HttpServer
+                | RuntimeTypeTag::HttpRequest
         )
         .then(std::process::id),
         thread_local_data: matches!(
@@ -423,6 +432,10 @@ fn abi_strong(tag: RuntimeTypeTag, inners: Vec<StrongHandle>) -> AbiStrong {
                 | RuntimeTypeTag::Secret
                 | RuntimeTypeTag::AeadKey
                 | RuntimeTypeTag::TlsSession
+                | RuntimeTypeTag::HttpClient
+                | RuntimeTypeTag::HttpResponse
+                | RuntimeTypeTag::HttpServer
+                | RuntimeTypeTag::HttpRequest
         ),
         inners: RefCell::new(inners),
     }
@@ -482,7 +495,7 @@ unsafe fn strong_ref_checked<'a>(
     }
     let strong = unsafe { &*raw };
     if strong
-        .crypto_process
+        .owner_process
         .is_some_and(|pid| pid != std::process::id())
     {
         return Err(status_from_error(&RuntimeError::resource_closed()));
@@ -830,7 +843,11 @@ fn runtime_to_value(value: &RuntimeValue) -> Result<XiaoValue, i32> {
         | RuntimeValue::ModuleFunction(_, _)
         | RuntimeValue::Secret(_)
         | RuntimeValue::AeadKey(_)
-        | RuntimeValue::TlsSession(_) => Err(XiaoAbiStatus::InvalidArgument.code()),
+        | RuntimeValue::TlsSession(_)
+        | RuntimeValue::HttpClient(_)
+        | RuntimeValue::HttpResponse(_)
+        | RuntimeValue::HttpServer(_)
+        | RuntimeValue::HttpRequest(_) => Err(XiaoAbiStatus::InvalidArgument.code()),
     }
 }
 
@@ -875,9 +892,12 @@ unsafe fn write_handle(out: *mut XiaoHandle, handle: XiaoHandle) -> Result<(), i
 
 /// 将值替换到调用方输出槽，并释放槽中原有的强拥有值。
 ///
-/// 调用方必须先把槽初始化为有效值；弱表观察值只能通过值复制路径覆盖。
 /// 失败时新值由本函数回收，旧值保持不变。
-unsafe fn write_value(out: *mut XiaoValue, value: XiaoValue) -> Result<(), i32> {
+///
+/// # Safety
+/// 非空输出须指向已初始化的有效槽，新值须持有其携带的句柄。
+/// 弱表观察值只能通过值复制路径覆盖。
+pub unsafe fn write_value(out: *mut XiaoValue, value: XiaoValue) -> Result<(), i32> {
     if out.is_null() {
         let mut value = value;
         xiao_runtime_value_release_strong(&mut value);
@@ -928,7 +948,11 @@ fn release_value_slot(value: &mut XiaoValue) {
         | XiaoValueTag::RegexProgram
         | XiaoValueTag::Secret
         | XiaoValueTag::AeadKey
-        | XiaoValueTag::TlsSession => xiao_runtime_release(unsafe { value.payload.handle }),
+        | XiaoValueTag::TlsSession
+        | XiaoValueTag::HttpClient
+        | XiaoValueTag::HttpResponse
+        | XiaoValueTag::HttpServer
+        | XiaoValueTag::HttpRequest => xiao_runtime_release(unsafe { value.payload.handle }),
         XiaoValueTag::Concurrency => {
             abi_concurrency::release_handle(unsafe { value.payload.handle }.cast())
         }
@@ -1857,7 +1881,11 @@ pub extern "C" fn xiao_runtime_value_copy(value: *const XiaoValue, out: *mut Xia
         | XiaoValueTag::RegexProgram
         | XiaoValueTag::Secret
         | XiaoValueTag::AeadKey
-        | XiaoValueTag::TlsSession => {
+        | XiaoValueTag::TlsSession
+        | XiaoValueTag::HttpClient
+        | XiaoValueTag::HttpResponse
+        | XiaoValueTag::HttpServer
+        | XiaoValueTag::HttpRequest => {
             let handle = unsafe { value.payload.handle };
             if let Err(status) = unsafe {
                 abi_value_validation::validate_structure(value, false)
@@ -1949,6 +1977,10 @@ pub extern "C" fn xiao_runtime_value_release_strong(value: *mut XiaoValue) {
         | XiaoValueTag::Secret
         | XiaoValueTag::AeadKey
         | XiaoValueTag::TlsSession
+        | XiaoValueTag::HttpClient
+        | XiaoValueTag::HttpResponse
+        | XiaoValueTag::HttpServer
+        | XiaoValueTag::HttpRequest
         | XiaoValueTag::ExternalResource => {
             xiao_runtime_release(unsafe { value.payload.handle });
             true

@@ -1,0 +1,1143 @@
+Native differential regression (macOS)	UNKNOWN STEP	﻿2026-12-12T13:36:07.9918160Z Current runner version: '2.338.2'
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:07.9936860Z ##[group]Runner Image Provisioner
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:07.9937670Z Hosted Compute Agent
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:07.9938160Z Version: 20261111.635
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:07.9938950Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:07.9939600Z Build Date: 2026-11-11T01:49:01Z
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:07.9940130Z Worker ID: {68edba3a-0616-41cd-8e0e-230121f20e78}
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:07.9940810Z Region: westus
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:07.9941320Z Cloud: MacCloud
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:07.9941930Z ##[endgroup]
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:07.9943010Z ##[group]Operating System
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:07.9943590Z macOS
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:07.9944090Z 15.8.3
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:07.9944650Z 24H241
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:07.9945250Z ##[endgroup]
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:07.9945790Z ##[group]Runner Image
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:07.9946350Z Image: macos-15-arm64
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:07.9946880Z Version: 20261207.0585.1
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:07.9947990Z Included Software: https://github.com/actions/runner-images/blob/macos-15-arm64/20261207.0585/images/macos/macos-15-arm64-Readme.md
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:07.9949250Z Image Release: https://github.com/actions/runner-images/releases/tag/macos-15-arm64%2F20261207.0585
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:07.9950020Z ##[endgroup]
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:07.9950990Z ##[group]GITHUB_TOKEN Permissions
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:07.9952380Z Contents: read
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:07.9952930Z Metadata: read
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:07.9953390Z ##[endgroup]
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:07.9955040Z Secret source: Actions
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:07.9955840Z Cache mode: write
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:07.9956470Z Prepare workflow directory
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:08.0455830Z Prepare all required actions
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:08.0544550Z Getting action download info
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:08.5062260Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:09.3102320Z Download action repository 'dtolnay/rust-toolchain@1.96.0' (SHA:9681addb66443584de5037dd6593c03758c0f8d0)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:09.5881410Z Download action repository 'Swatinem/rust-cache@v2' (SHA:d1527c8f67ef9af357290475d4af4b0fab8f12e0)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:10.0103270Z Download action repository 'msys2/setup-msys2@v2' (SHA:3c51bf698df1e37b2261f53cb67797b97761185c)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:10.3549790Z Download action repository 'actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a' (SHA:043fb46d1a93c77aae656e7c1c64a875d1fc6a0a)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:10.4505620Z Download action repository 'actions/upload-artifact@v7' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:10.7543850Z Complete job name: Native differential regression (macOS)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:10.8444800Z ##[group]Run actions/checkout@v7
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:10.8445530Z with:
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:10.8446000Z   repository: Programming-Language-Xiao/Xiao
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:10.8449020Z   token: ***
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:10.8449420Z   ssh-strict: true
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:10.8449840Z   ssh-user: git
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:10.8450260Z   persist-credentials: true
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:10.8450720Z   clean: true
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:10.8451150Z   sparse-checkout-cone-mode: true
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:10.8451690Z   fetch-depth: 1
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:10.8452110Z   fetch-tags: false
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:10.8452550Z   show-progress: true
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:10.8452970Z   lfs: false
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:10.8453370Z   submodules: false
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:10.8453790Z   set-safe-directory: true
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:10.8454260Z   allow-unsafe-pr-checkout: false
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:10.8454920Z env:
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:10.8455320Z   XIAO_CI_FULL: 0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:10.8455730Z   XIAO_B1_F10: 0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:10.8456130Z   XIAO_B2_A_PERF: 0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:10.8456580Z ##[endgroup]
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:11.2682720Z Syncing repository: Programming-Language-Xiao/Xiao
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:11.2688040Z ##[group]Getting Git version info
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:11.2689560Z Working directory is '/Users/runner/work/Xiao/Xiao'
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:11.2695000Z [command]/opt/homebrew/bin/git version
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:11.3019410Z git version 2.56.1
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:11.3032850Z ##[endgroup]
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:11.3041400Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/172891dd-32e1-48c1-aa91-8e20103da269/.gitconfig'
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:11.3048760Z Temporarily overriding HOME='/Users/runner/work/_temp/172891dd-32e1-48c1-aa91-8e20103da269' before making global git config changes
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:11.3053030Z Adding repository directory to the temporary git global config as a safe directory
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:11.3055620Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/Xiao/Xiao
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:11.3197570Z Deleting the contents of '/Users/runner/work/Xiao/Xiao'
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:11.3200470Z ##[group]Determining repository object format
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:11.3202430Z ##[endgroup]
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:11.3204090Z ##[group]Initializing the repository
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:11.3205650Z [command]/opt/homebrew/bin/git init /Users/runner/work/Xiao/Xiao
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:11.3467000Z hint: Using 'master' as the name for the initial branch. This default branch name
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:11.3467950Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:11.3468940Z hint: to use in all of your new repositories, which will suppress this warning,
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:11.3469710Z hint: call:
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:11.3470280Z hint:
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:11.3470810Z hint: 	git config --global init.defaultBranch <name>
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:11.3471360Z hint:
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:11.3471920Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:11.3472840Z hint: 'development'. The just-created branch can be renamed via this command:
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:11.3473500Z hint:
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:11.3473940Z hint: 	git branch -m <name>
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:11.3474400Z hint:
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:11.3474980Z hint: Disable this message with "git config set advice.defaultBranchName false"
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:11.3483120Z Initialized empty Git repository in /Users/runner/work/Xiao/Xiao/.git/
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:11.3495500Z [command]/opt/homebrew/bin/git remote add origin https://github.com/Programming-Language-Xiao/Xiao
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:11.3588920Z ##[endgroup]
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:11.3590260Z ##[group]Disabling automatic garbage collection
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:11.3591090Z [command]/opt/homebrew/bin/git config --local gc.auto 0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:11.3658970Z ##[endgroup]
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:11.3660950Z ##[group]Setting up auth
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:11.3661600Z Removing SSH command configuration
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:11.3662350Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:11.3756530Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:11.4798560Z Removing HTTP extra header
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:11.4800810Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:11.4873710Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:11.5795500Z Removing includeIf entries pointing to credentials config files
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:11.5797770Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:11.5865480Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:11.6814350Z [command]/opt/homebrew/bin/git config --file /Users/runner/work/_temp/git-credentials-a58841c6-ed7f-4bc8-90ef-7ef09c7c568a.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:11.6892640Z [command]/opt/homebrew/bin/git config --local includeIf.gitdir:/Users/runner/work/Xiao/Xiao/.git.path /Users/runner/work/_temp/git-credentials-a58841c6-ed7f-4bc8-90ef-7ef09c7c568a.config
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:11.6951400Z [command]/opt/homebrew/bin/git config --local includeIf.gitdir:/Users/runner/work/Xiao/Xiao/.git/worktrees/*.path /Users/runner/work/_temp/git-credentials-a58841c6-ed7f-4bc8-90ef-7ef09c7c568a.config
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:11.7015520Z [command]/opt/homebrew/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-a58841c6-ed7f-4bc8-90ef-7ef09c7c568a.config
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:11.7082340Z [command]/opt/homebrew/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-a58841c6-ed7f-4bc8-90ef-7ef09c7c568a.config
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:11.7142290Z ##[endgroup]
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:11.7143920Z ##[group]Fetching the repository
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:11.7147020Z [command]/opt/homebrew/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +b2ac7cd1eed88b807fc130d4ce27a0c2b353c57b:refs/remotes/origin/codex/b8-http
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:59.5039570Z From https://github.com/Programming-Language-Xiao/Xiao
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:59.5042910Z  * [new ref]           b2ac7cd1eed88b807fc130d4ce27a0c2b353c57b -> origin/codex/b8-http
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:59.5065600Z [command]/opt/homebrew/bin/git branch --list --remote origin/codex/b8-http
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:59.5149080Z   origin/codex/b8-http
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:59.5157580Z [command]/opt/homebrew/bin/git rev-parse refs/remotes/origin/codex/b8-http
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:59.5219370Z b2ac7cd1eed88b807fc130d4ce27a0c2b353c57b
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:59.5221420Z ##[endgroup]
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:59.5222070Z ##[group]Determining the checkout info
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:59.5222740Z ##[endgroup]
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:59.5227910Z [command]/opt/homebrew/bin/git sparse-checkout disable
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:59.5319620Z [command]/opt/homebrew/bin/git config --local --unset-all extensions.worktreeConfig
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:59.5382490Z ##[group]Checking out the ref
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:36:59.5385640Z [command]/opt/homebrew/bin/git checkout --progress --force -B codex/b8-http refs/remotes/origin/codex/b8-http
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:00.7486910Z Updating files:  17% (3500/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:00.7759060Z Updating files:  18% (3655/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:00.8073700Z Updating files:  19% (3858/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:00.8418690Z Updating files:  20% (4061/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:00.8952420Z Updating files:  21% (4264/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:00.9252050Z Updating files:  22% (4467/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:00.9999630Z Updating files:  23% (4670/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:01.0353070Z Updating files:  24% (4873/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:01.0624300Z Updating files:  25% (5076/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:01.1209270Z Updating files:  26% (5279/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:01.1974990Z Updating files:  27% (5482/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:01.2357200Z Updating files:  28% (5685/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:01.3290130Z Updating files:  29% (5888/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:01.7270380Z Updating files:  30% (6091/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:01.7465300Z Updating files:  30% (6213/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:01.7775470Z Updating files:  31% (6294/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:01.8041310Z Updating files:  32% (6497/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:01.8266440Z Updating files:  33% (6700/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:01.8688620Z Updating files:  34% (6903/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:02.3343130Z Updating files:  35% (7106/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:02.3636560Z Updating files:  36% (7309/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:02.4632910Z Updating files:  37% (7512/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:02.4880860Z Updating files:  38% (7715/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:02.5126310Z Updating files:  39% (7918/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:02.5759340Z Updating files:  40% (8121/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:02.5854980Z Updating files:  40% (8284/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:02.6591920Z Updating files:  41% (8324/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:02.6884510Z Updating files:  42% (8527/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:02.7178730Z Updating files:  43% (8730/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:02.7498090Z Updating files:  44% (8933/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:02.7705260Z Updating files:  45% (9136/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:02.7893480Z Updating files:  46% (9339/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:02.8062330Z Updating files:  47% (9542/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:02.8244980Z Updating files:  48% (9745/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:02.8477200Z Updating files:  49% (9948/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:02.8656110Z Updating files:  50% (10151/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:02.8848410Z Updating files:  51% (10355/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:02.9170520Z Updating files:  52% (10558/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:02.9406030Z Updating files:  53% (10761/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:02.9656110Z Updating files:  54% (10964/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:02.9856570Z Updating files:  55% (11167/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:03.0037950Z Updating files:  56% (11370/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:03.0287530Z Updating files:  57% (11573/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:03.0528720Z Updating files:  58% (11776/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:03.0849530Z Updating files:  59% (11979/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:03.1225210Z Updating files:  60% (12182/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:03.1479910Z Updating files:  61% (12385/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:03.2206030Z Updating files:  62% (12588/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:03.2452040Z Updating files:  63% (12791/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:03.2651780Z Updating files:  64% (12994/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:03.5939380Z Updating files:  65% (13197/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:03.6310490Z Updating files:  65% (13383/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:03.6556040Z Updating files:  66% (13400/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:03.7855090Z Updating files:  67% (13603/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:04.3247620Z Updating files:  68% (13806/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:04.3481360Z Updating files:  69% (14009/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:04.4195470Z Updating files:  70% (14212/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:04.6565710Z Updating files:  71% (14415/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:04.8014590Z Updating files:  71% (14469/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:04.8452330Z Updating files:  72% (14618/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:04.8715000Z Updating files:  73% (14821/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:05.6237830Z Updating files:  74% (15024/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:05.6652280Z Updating files:  74% (15207/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:05.7241340Z Updating files:  75% (15227/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:05.7616220Z Updating files:  76% (15430/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:05.7844210Z Updating files:  77% (15633/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:05.8307120Z Updating files:  78% (15836/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:06.3279750Z Updating files:  79% (16039/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:06.3447360Z Updating files:  80% (16242/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:06.3630900Z Updating files:  81% (16445/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:06.4349620Z Updating files:  82% (16648/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:06.4868660Z Updating files:  83% (16851/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:06.5073370Z Updating files:  84% (17054/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:06.5249190Z Updating files:  85% (17257/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:06.7138160Z Updating files:  86% (17460/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:06.7264480Z Updating files:  86% (17523/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:06.7470160Z Updating files:  87% (17663/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:06.7870610Z Updating files:  88% (17866/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:06.8212670Z Updating files:  89% (18069/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:06.8506540Z Updating files:  90% (18272/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:06.8983170Z Updating files:  91% (18475/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:06.9622880Z Updating files:  92% (18678/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:06.9945300Z Updating files:  93% (18881/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:07.0214350Z Updating files:  94% (19084/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:07.0507430Z Updating files:  95% (19287/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:07.2904970Z Updating files:  96% (19490/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:07.3169580Z Updating files:  97% (19693/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:07.3435380Z Updating files:  98% (19896/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:07.3685760Z Updating files:  99% (20099/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:07.3686720Z Updating files: 100% (20302/20302)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:07.3687330Z Updating files: 100% (20302/20302), done.
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:07.3998270Z Switched to a new branch 'codex/b8-http'
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:07.4007510Z branch 'codex/b8-http' set up to track 'origin/codex/b8-http'.
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:07.4175750Z ##[endgroup]
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:07.4392620Z [command]/opt/homebrew/bin/git log -1 --format=%H
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:07.4524500Z b2ac7cd1eed88b807fc130d4ce27a0c2b353c57b
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:07.5076960Z ##[group]Run python tools/gates/b2-a6-selection.py
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:07.5083690Z ^[[36;1mpython tools/gates/b2-a6-selection.py^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:07.5235470Z shell: /usr/local/bin/pwsh -command ". '{0}'"
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:07.5235800Z env:
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:07.5236010Z   XIAO_CI_FULL: 0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:07.5236270Z   XIAO_B1_F10: 0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:07.5236480Z   XIAO_B2_A_PERF: 0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:07.5286360Z ##[endgroup]
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.6054930Z {"measurement_mode": "off"}
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.7878710Z ##[group]Run dtolnay/rust-toolchain@1.96.0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.7879030Z with:
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.7879310Z env:
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.7879600Z   XIAO_CI_FULL: 0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.7879860Z   XIAO_B1_F10: 0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.7880150Z   XIAO_B2_A_PERF: 0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.7880420Z ##[endgroup]
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.7936370Z ##[start-action display=Parse toolchain version;id=__dtolnay_rust-toolchain.parse]
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.7979370Z ##[group]Run if [[ -z $toolchain ]]; then
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.7979700Z ^[[36;1mif [[ -z $toolchain ]]; then^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.7980280Z ^[[36;1m  # GitHub does not enforce `required: true` inputs itself. https://github.com/actions/runner/issues/1070^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.7980760Z ^[[36;1m  echo "'toolchain' is a required input" >&2^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.7981000Z ^[[36;1m  exit 1^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.7981320Z ^[[36;1melif [[ $toolchain =~ ^stable' '[0-9]+' '(year|month|week|day)s?' 'ago$ ]]; then^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.7981740Z ^[[36;1m  if [[ macOS == macOS ]]; then^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.7982290Z ^[[36;1m    echo "toolchain=1.$((($(date -v-$(sed 's/stable \([0-9]*\) \(.\).*/\1\2/' <<< $toolchain) +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.7982820Z ^[[36;1m  else^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.7983240Z ^[[36;1m    echo "toolchain=1.$((($(date --date "${toolchain#stable }" +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.7983750Z ^[[36;1m  fi^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.7984060Z ^[[36;1melif [[ $toolchain =~ ^stable' 'minus' '[0-9]+' 'releases?$ ]]; then^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.7984580Z ^[[36;1m  echo "toolchain=1.$((($(date +%s)/60/60/24-16569)/7/6-${toolchain//[^0-9]/}))" >> $GITHUB_OUTPUT^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.7985070Z ^[[36;1melif [[ $toolchain =~ ^1\.[0-9]+$ ]]; then^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.7985610Z ^[[36;1m  echo "toolchain=1.$((i=${toolchain#1.}, c=($(date +%s)/60/60/24-16569)/7/6, i+9*i*(10*i<=c)+90*i*(100*i<=c)))" >> $GITHUB_OUTPUT^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.7986080Z ^[[36;1melse^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.7986390Z ^[[36;1m  delimiter=EOF^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.7986670Z ^[[36;1m  while [[ $toolchain == *$delimiter* ]]; do delimiter+=_; done^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.7987130Z ^[[36;1m  printf 'toolchain<<%s\n%s\n%s\n' "$delimiter" "$toolchain" "$delimiter" >> $GITHUB_OUTPUT^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.7987500Z ^[[36;1mfi^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.8021220Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.8021520Z env:
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.8021690Z   XIAO_CI_FULL: 0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.8021850Z   XIAO_B1_F10: 0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.8022100Z   XIAO_B2_A_PERF: 0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.8022320Z   toolchain: 1.96.0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.8022540Z ##[endgroup]
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.8551680Z ##[end-action id=__dtolnay_rust-toolchain.parse;outcome=success;conclusion=success;duration_ms=61]
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.8555210Z ##[start-action display=Set $CARGO_HOME;id=__dtolnay_rust-toolchain.__run]
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.8574140Z ##[group]Run echo CARGO_HOME=${CARGO_HOME:-"$HOME/.cargo"} >> $GITHUB_ENV
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.8574570Z ^[[36;1mecho CARGO_HOME=${CARGO_HOME:-"$HOME/.cargo"} >> $GITHUB_ENV^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.8607960Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.8608220Z env:
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.8608380Z   XIAO_CI_FULL: 0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.8608540Z   XIAO_B1_F10: 0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.8608700Z   XIAO_B2_A_PERF: 0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.8608860Z ##[endgroup]
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.8954150Z ##[end-action id=__dtolnay_rust-toolchain.__run;outcome=success;conclusion=success;duration_ms=39]
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.8956530Z ##[start-action display=Install rustup if needed;id=__dtolnay_rust-toolchain.__run_2]
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.8981180Z ##[group]Run if ! command -v rustup &>/dev/null; then
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.8981500Z ^[[36;1mif ! command -v rustup &>/dev/null; then^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.8982270Z ^[[36;1m  curl --proto '=https' --tlsv1.2 --retry 10 --retry-connrefused --location --silent --show-error --fail https://sh.rustup.rs | sh -s -- --default-toolchain none -y^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.8983360Z ^[[36;1m  echo "$CARGO_HOME/bin" >> $GITHUB_PATH^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.8983630Z ^[[36;1mfi^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.9019610Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.9019930Z env:
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.9020150Z   XIAO_CI_FULL: 0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.9020350Z   XIAO_B1_F10: 0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.9020520Z   XIAO_B2_A_PERF: 0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.9020700Z   CARGO_HOME: /Users/runner/.cargo
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.9020910Z ##[endgroup]
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.9352260Z ##[end-action id=__dtolnay_rust-toolchain.__run_2;outcome=success;conclusion=success;duration_ms=39]
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.9354420Z ##[start-action display=Install rustup if needed on windows;id=__dtolnay_rust-toolchain.__run_3]
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.9360600Z ##[end-action id=__dtolnay_rust-toolchain.__run_3;outcome=skipped;conclusion=skipped;duration_ms=0]
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.9370810Z ##[start-action display=rustup toolchain install 1.96.0;id=__dtolnay_rust-toolchain.__run_4]
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.9389150Z ##[group]Run set -f  # split targets and components on commas and whitespace, without glob expansion
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.9389850Z ^[[36;1mset -f  # split targets and components on commas and whitespace, without glob expansion^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.9390210Z ^[[36;1mflags=()^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.9390450Z ^[[36;1mfor t in ${targets//,/ }; do flags+=(--target "$t"); done^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.9390800Z ^[[36;1mfor c in ${components//,/ }; do flags+=(--component "$c"); done^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.9391230Z ^[[36;1mif [[ $toolchain == nightly && -n $components ]]; then flags+=(--allow-downgrade); fi^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.9391590Z ^[[36;1mlog=$(mktemp)^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.9391780Z ^[[36;1mtrap 'rm -f "$log"' EXIT^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.9392020Z ^[[36;1mfor attempt in 1 2 3 4 5; do^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.9392510Z ^[[36;1m  if rustup toolchain install "$toolchain" "${flags[@]}" --profile minimal --no-self-update --force-non-host 2>&1 | tee "$log"; then^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.9393000Z ^[[36;1m    break^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.9393170Z ^[[36;1m  else^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.9393340Z ^[[36;1m    status=$?^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.9393550Z ^[[36;1m  fi^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.9393860Z ^[[36;1m  if [[ $attempt == 5 ]] || ! grep -Fq 'checksum failed for ' "$log" \^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.9394430Z ^[[36;1m      || ! grep -Fq 'this is likely due to an ongoing update of the official release server' "$log"; then^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.9394820Z ^[[36;1m    exit "$status"^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.9395010Z ^[[36;1m  fi^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.9395310Z ^[[36;1m  echo "Retrying rustup toolchain install in 30 seconds (retry $attempt of 4)" >&2^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.9395710Z ^[[36;1m  sleep 30^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.9395880Z ^[[36;1mdone^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.9428380Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.9428640Z env:
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.9428800Z   XIAO_CI_FULL: 0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.9428970Z   XIAO_B1_F10: 0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.9429120Z   XIAO_B2_A_PERF: 0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.9429310Z   CARGO_HOME: /Users/runner/.cargo
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.9429520Z   toolchain: 1.96.0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.9429680Z   targets: 
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.9429830Z   components: 
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.9430000Z   RUSTUP_PERMIT_COPY_RENAME: 1
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:08.9430190Z ##[endgroup]
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:09.0301570Z info: syncing channel updates for 1.96.0-aarch64-apple-darwin
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:09.2398080Z info: latest update on 2026-05-28 for version 1.96.0 (ac68faa20 2026-05-25)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:09.2404050Z info: downloading 3 components
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:16.5314050Z 
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:16.6575150Z   1.96.0-aarch64-apple-darwin installed - rustc 1.96.0 (ac68faa20 2026-05-25)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:16.6586280Z 
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:16.6586530Z info: self-update is disabled for this build of rustup
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:16.6587140Z info: any updates to rustup will need to be fetched with your system package manager
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:16.6982560Z ##[end-action id=__dtolnay_rust-toolchain.__run_4;outcome=success;conclusion=success;duration_ms=7756]
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:16.7013350Z ##[start-action display=rustup default 1.96.0;id=__dtolnay_rust-toolchain.__run_5]
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:16.7049700Z ##[group]Run rustup default "$toolchain" --force-non-host
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:16.7050320Z ^[[36;1mrustup default "$toolchain" --force-non-host^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:16.7107390Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:16.7107860Z env:
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:16.7108180Z   XIAO_CI_FULL: 0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:16.7109380Z   XIAO_B1_F10: 0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:16.7109730Z   XIAO_B2_A_PERF: 0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:16.7110110Z   CARGO_HOME: /Users/runner/.cargo
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:16.7110510Z   toolchain: 1.96.0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:16.7110810Z ##[endgroup]
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:16.8440510Z info: using existing install for 1.96.0-aarch64-apple-darwin
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:16.8469300Z info: default toolchain set to 1.96.0-aarch64-apple-darwin
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:16.8469550Z 
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:16.8597530Z   1.96.0-aarch64-apple-darwin unchanged - rustc 1.96.0 (ac68faa20 2026-05-25)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:16.8597920Z 
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:16.8616970Z ##[end-action id=__dtolnay_rust-toolchain.__run_5;outcome=success;conclusion=success;duration_ms=160]
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:16.8621190Z ##[start-action display=Create cachekey;id=__dtolnay_rust-toolchain.rustc-version]
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:16.8643500Z ##[group]Run DATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:16.8644750Z ^[[36;1mDATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:16.8645550Z ^[[36;1mHASH=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-hash: //p')^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:16.8646080Z ^[[36;1mecho "cachekey=$(echo $DATE$HASH | head -c12)" >> $GITHUB_OUTPUT^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:16.8701740Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:16.8702140Z env:
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:16.8702430Z   XIAO_CI_FULL: 0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:16.8702690Z   XIAO_B1_F10: 0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:16.8703680Z   XIAO_B2_A_PERF: 0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:16.8703910Z   CARGO_HOME: /Users/runner/.cargo
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:16.8704730Z   toolchain: 1.96.0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:16.8705480Z ##[endgroup]
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.0078130Z ##[end-action id=__dtolnay_rust-toolchain.rustc-version;outcome=success;conclusion=success;duration_ms=145]
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.0081350Z ##[start-action display=Disable incremental compilation;id=__dtolnay_rust-toolchain.__run_6]
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.0103510Z ##[group]Run if [ -z "${CARGO_INCREMENTAL+set}" ]; then
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.0103990Z ^[[36;1mif [ -z "${CARGO_INCREMENTAL+set}" ]; then^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.0104440Z ^[[36;1m  echo CARGO_INCREMENTAL=0 >> $GITHUB_ENV^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.0104770Z ^[[36;1mfi^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.0144770Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.0145180Z env:
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.0145390Z   XIAO_CI_FULL: 0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.0145690Z   XIAO_B1_F10: 0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.0145950Z   XIAO_B2_A_PERF: 0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.0146630Z   CARGO_HOME: /Users/runner/.cargo
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.0147010Z ##[endgroup]
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.0665670Z ##[end-action id=__dtolnay_rust-toolchain.__run_6;outcome=success;conclusion=success;duration_ms=58]
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.0671630Z ##[start-action display=Enable colors in Cargo output;id=__dtolnay_rust-toolchain.__run_7]
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.0714290Z ##[group]Run if [ -z "${CARGO_TERM_COLOR+set}" ]; then
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.0715750Z ^[[36;1mif [ -z "${CARGO_TERM_COLOR+set}" ]; then^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.0716090Z ^[[36;1m  echo CARGO_TERM_COLOR=always >> $GITHUB_ENV^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.0716530Z ^[[36;1mfi^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.0785480Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.0786290Z env:
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.0786730Z   XIAO_CI_FULL: 0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.0787260Z   XIAO_B1_F10: 0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.0787730Z   XIAO_B2_A_PERF: 0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.0788210Z   CARGO_HOME: /Users/runner/.cargo
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.0788820Z   CARGO_INCREMENTAL: 0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.0790090Z ##[endgroup]
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.1292610Z ##[end-action id=__dtolnay_rust-toolchain.__run_7;outcome=success;conclusion=success;duration_ms=61]
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.1296600Z ##[start-action display=Enable Cargo sparse registry;id=__dtolnay_rust-toolchain.__run_8]
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.1317210Z ##[group]Run # implemented in 1.66, stabilized in 1.68, made default in 1.70
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.1317830Z ^[[36;1m# implemented in 1.66, stabilized in 1.68, made default in 1.70^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.1318510Z ^[[36;1mif [ -z "${CARGO_REGISTRIES_CRATES_IO_PROTOCOL+set}" -o -f "/Users/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol ]; then^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.1319200Z ^[[36;1m  if rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[89]\.'; then^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.1319890Z ^[[36;1m    touch "/Users/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol || true^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.1320370Z ^[[36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=sparse >> $GITHUB_ENV^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.1320960Z ^[[36;1m  elif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[67]\.'; then^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.1321540Z ^[[36;1m    touch "/Users/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol || true^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.1322030Z ^[[36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=git >> $GITHUB_ENV^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.1322400Z ^[[36;1m  fi^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.1322570Z ^[[36;1mfi^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.1364060Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.1364430Z env:
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.1364610Z   XIAO_CI_FULL: 0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.1364800Z   XIAO_B1_F10: 0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.1364970Z   XIAO_B2_A_PERF: 0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.1365150Z   CARGO_HOME: /Users/runner/.cargo
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.1365370Z   CARGO_INCREMENTAL: 0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.1365550Z   CARGO_TERM_COLOR: always
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.1365740Z   toolchain: 1.96.0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.1365910Z ##[endgroup]
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.2392540Z ##[end-action id=__dtolnay_rust-toolchain.__run_8;outcome=success;conclusion=success;duration_ms=109]
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.2395670Z ##[start-action display=Work around spurious network errors in curl 8.0;id=__dtolnay_rust-toolchain.__run_9]
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.2419100Z ##[group]Run # https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.2419820Z ^[[36;1m# https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.2420380Z ^[[36;1mif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.7[01]\.'; then^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.2420840Z ^[[36;1m  echo CARGO_HTTP_MULTIPLEXING=false >> $GITHUB_ENV^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.2421120Z ^[[36;1mfi^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.2456180Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.2456530Z env:
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.2456690Z   XIAO_CI_FULL: 0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.2456860Z   XIAO_B1_F10: 0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.2457020Z   XIAO_B2_A_PERF: 0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.2457240Z   CARGO_HOME: /Users/runner/.cargo
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.2457470Z   CARGO_INCREMENTAL: 0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.2457650Z   CARGO_TERM_COLOR: always
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.2457970Z   toolchain: 1.96.0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.2458170Z ##[endgroup]
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.3264290Z ##[end-action id=__dtolnay_rust-toolchain.__run_9;outcome=success;conclusion=success;duration_ms=86]
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.3280040Z ##[start-action display=rustc +1.96.0 --version --verbose;id=__dtolnay_rust-toolchain.__run_10]
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.3323050Z ##[group]Run rustc +"$toolchain" --version --verbose
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.3323530Z ^[[36;1mrustc +"$toolchain" --version --verbose^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.3369170Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.3369560Z env:
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.3369750Z   XIAO_CI_FULL: 0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.3369970Z   XIAO_B1_F10: 0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.3370170Z   XIAO_B2_A_PERF: 0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.3370410Z   CARGO_HOME: /Users/runner/.cargo
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.3370670Z   CARGO_INCREMENTAL: 0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.3371280Z   CARGO_TERM_COLOR: always
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.3371510Z   toolchain: 1.96.0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.3371690Z ##[endgroup]
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.4010360Z rustc 1.96.0 (ac68faa20 2026-05-25)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.4010710Z binary: rustc
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.4010970Z commit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.4011300Z commit-date: 2026-05-25
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.4011510Z host: aarch64-apple-darwin
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.4011750Z release: 1.96.0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.4015040Z LLVM version: 22.1.2
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.4028280Z ##[end-action id=__dtolnay_rust-toolchain.__run_10;outcome=success;conclusion=success;duration_ms=74]
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.4078410Z ##[group]Run python tools/gates/controlled-cargo.py --install
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.4078920Z ^[[36;1mpython tools/gates/controlled-cargo.py --install^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.4102990Z shell: /usr/local/bin/pwsh -command ". '{0}'"
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.4103320Z env:
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.4103520Z   XIAO_CI_FULL: 0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.4103730Z   XIAO_B1_F10: 0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.4103900Z   XIAO_B2_A_PERF: 0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.4104120Z   CARGO_HOME: /Users/runner/.cargo
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.4104390Z   CARGO_INCREMENTAL: 0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.4104610Z   CARGO_TERM_COLOR: always
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.4104850Z ##[endgroup]
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.7523790Z {"cargo_control_directory": "/Users/runner/work/_temp/xiao-controlled-cargo-16f224b429b641a4bbbef3d83e1bcdb8", "delegate": "/opt/homebrew/opt/rustup/bin/cargo", "scope": "\u4ec5\u5f53\u524dCI\u4f5c\u4e1a\u540e\u7eed\u6b65\u9aa4\uff1b\u4e0d\u6539\u5168\u5c40\u73af\u5883\u6216Cargo\u914d\u7f6e"}
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.8542210Z ##[group]Run Swatinem/rust-cache@v2
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.8542450Z with:
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.8542620Z   workspaces: core/rust -> target
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.8542860Z   cache-workspace-crates: true
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.8543060Z   cache-on-failure: true
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.8543260Z   key: ci-ops-v1-native-regression
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.8543480Z   save-if: true
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.8543680Z   prefix-key: v0-rust
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.8543900Z   add-job-id-key: true
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.8544090Z   add-rust-environment-hash-key: true
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.8544320Z   cache-targets: true
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.8544500Z   cache-all-crates: false
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.8544690Z   cache-provider: github
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.8544850Z   cache-bin: true
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.8545010Z   lookup-only: false
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.8545180Z   cmd-format: {0}
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.8545320Z env:
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.8545460Z   XIAO_CI_FULL: 0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.8545640Z   XIAO_B1_F10: 0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.8545870Z   XIAO_B2_A_PERF: 0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.8546080Z   CARGO_HOME: /Users/runner/.cargo
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.8546290Z   CARGO_INCREMENTAL: 0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.8546460Z   CARGO_TERM_COLOR: always
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:17.8546640Z ##[endgroup]
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:21.1828770Z ##[group]Cache Configuration
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:21.1830030Z Cache Provider:
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:21.1830580Z     github
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:21.1833640Z Workspaces:
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:21.1834040Z     /Users/runner/work/Xiao/Xiao/core/rust
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:21.1834450Z Cache Paths:
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:21.1834730Z     /Users/runner/.cargo/bin
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:21.1835210Z     /Users/runner/.cargo/.crates.toml
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:21.1836670Z     /Users/runner/.cargo/.crates2.json
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:21.1837190Z     /Users/runner/.cargo/registry
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:21.1837550Z     /Users/runner/.cargo/git
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:21.1837910Z     /Users/runner/work/Xiao/Xiao/core/rust/target
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:21.1838310Z Restore Key:
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:21.1838880Z     v0-rust-ci-ops-v1-native-regression-native-regression-Darwin-arm64-876f0bc0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:21.1841790Z Cache Key:
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:21.1845570Z     v0-rust-ci-ops-v1-native-regression-native-regression-Darwin-arm64-876f0bc0-7608b64b
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:21.1846310Z .. Prefix:
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:21.1847010Z   - v0-rust-ci-ops-v1-native-regression-native-regression-Darwin-arm64
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:21.1847710Z .. Environment considered:
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:21.1848170Z   - Rust Versions:
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:21.1848770Z     - 1.100.1 aarch64-apple-darwin 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:21.1849850Z     - 1.96.0 aarch64-apple-darwin ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:21.1851610Z   - CARGO_HOME
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:21.1852170Z   - CARGO_INCREMENTAL
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:21.1852660Z   - CARGO_TERM_COLOR
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:21.1853340Z .. Lockfiles considered:
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:21.1854220Z   - /Users/runner/work/Xiao/Xiao/.cargo/config.toml
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:21.1856570Z   - /Users/runner/work/Xiao/Xiao/core/rust/Cargo.lock
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:21.1857890Z   - /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-artifacts/Cargo.toml
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:21.1858450Z   - /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-bytecode/Cargo.toml
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:21.1860420Z   - /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-codegen-llvm/Cargo.toml
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:21.1861580Z   - /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-config/Cargo.toml
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:21.1862150Z   - /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-diagnostics/Cargo.toml
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:21.1862840Z   - /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-doc-coverage-rust/Cargo.toml
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:21.1863390Z   - /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-driver/Cargo.toml
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:21.1864120Z   - /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-i18n/Cargo.toml
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:21.1864660Z   - /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-intrinsics/Cargo.toml
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:21.1866920Z   - /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-ir/Cargo.toml
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:21.1867460Z   - /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-lifetime/Cargo.toml
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:21.1867930Z   - /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-lock/Cargo.toml
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:21.1869570Z   - /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-modules/Cargo.toml
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:21.1870700Z   - /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-optimizer/Cargo.toml
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:21.1872460Z   - /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-package/Cargo.toml
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:21.1873830Z   - /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-platform/Cargo.toml
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:21.1874580Z   - /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-runtime-abi/Cargo.toml
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:21.1875160Z   - /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-runtime-http/Cargo.toml
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:21.1876990Z   - /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-runtime/Cargo.toml
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:21.1878910Z   - /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-source/Cargo.toml
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:21.1879680Z   - /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-standard-library/Cargo.toml
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:21.1880290Z   - /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-syntax/Cargo.toml
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:21.1881000Z   - /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-types/Cargo.toml
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:21.1881510Z   - /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-vm/Cargo.toml
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:21.1881900Z   - /Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-xar/Cargo.toml
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:21.1882290Z   - /Users/runner/work/Xiao/Xiao/core/rust/rust-toolchain.toml
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:21.1883690Z ##[endgroup]
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:21.1883870Z 
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:21.1883970Z ... Restoring cache ...
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:21.6839070Z Cache hit for: v0-rust-ci-ops-v1-native-regression-native-regression-Darwin-arm64-876f0bc0-7608b64b
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:22.8681870Z Received 58720256 of 301541060 (19.5%), 55.8 MBs/sec
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:23.8732870Z Received 167772160 of 301541060 (55.6%), 79.6 MBs/sec
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:24.9038110Z Received 268435456 of 301541060 (89.0%), 84.3 MBs/sec
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:25.3532440Z Received 301541060 of 301541060 (100.0%), 82.4 MBs/sec
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:25.3657510Z Cache Size: ~288 MB (301541060 B)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:25.3742280Z [command]/opt/homebrew/bin/gtar -xf /Users/runner/work/_temp/989fd7aa-708e-4dc5-ae7b-c622d8bdfcfb/cache.tzst -P -C /Users/runner/work/Xiao/Xiao --delay-directory-restore --use-compress-program unzstd
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:28.7931390Z Cache restored successfully
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:28.7981970Z Restored from cache key "v0-rust-ci-ops-v1-native-regression-native-regression-Darwin-arm64-876f0bc0-7608b64b" full match: true.
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:28.8260750Z ##[group]Run "Rust cache exact hit: $env:CACHE_HIT; tier full: $env:XIAO_CI_FULL" >> $env:GITHUB_STEP_SUMMARY
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:28.8261530Z ^[[36;1m"Rust cache exact hit: $env:CACHE_HIT; tier full: $env:XIAO_CI_FULL" >> $env:GITHUB_STEP_SUMMARY^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:28.8262310Z ^[[36;1m"Target: core/rust/target (includes fixed and b8-fixture subdirectories)." >> $env:GITHUB_STEP_SUMMARY^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:28.8294520Z shell: /usr/local/bin/pwsh -command ". '{0}'"
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:28.8294890Z env:
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:28.8295120Z   XIAO_CI_FULL: 0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:28.8295530Z   XIAO_B1_F10: 0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:28.8295770Z   XIAO_B2_A_PERF: 0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:28.8296120Z   CARGO_HOME: /Users/runner/.cargo
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:28.8296450Z   CARGO_INCREMENTAL: 0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:28.8296740Z   CARGO_TERM_COLOR: always
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:28.8297050Z   CACHE_ON_FAILURE: true
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:28.8297330Z   CACHE_HIT: true
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:28.8297560Z ##[endgroup]
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:29.2677440Z ##[group]Run set -euo pipefail
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:29.2677750Z ^[[36;1mset -euo pipefail^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:29.2678070Z ^[[36;1mbrew install llvm^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:29.2678340Z ^[[36;1mllvm_root="$(brew --prefix llvm)"^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:29.2678780Z ^[[36;1mexport XIAO_CLANG="$llvm_root/bin/clang"^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:29.2679220Z ^[[36;1mexport XIAO_LLVM_AS="$llvm_root/bin/llvm-as"^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:29.2679580Z ^[[36;1mexport XIAO_LLC="$llvm_root/bin/llc"^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:29.2679980Z ^[[36;1mexport XIAO_STRIP="$llvm_root/bin/llvm-strip"^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:29.2680390Z ^[[36;1mexport XIAO_TARGET_TRIPLE="$(rustc -vV | sed -n 's/^host: //p')"^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:29.2680820Z ^[[36;1mtest -x "$XIAO_CLANG"^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:29.2681110Z ^[[36;1mtest -x "$XIAO_LLVM_AS"^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:29.2681360Z ^[[36;1mtest -x "$XIAO_LLC"^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:29.2681570Z ^[[36;1mtest -x "$XIAO_STRIP"^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:29.2682190Z ^[[36;1mprintf '%s\n' "XIAO_CLANG=$XIAO_CLANG" "XIAO_LLVM_AS=$XIAO_LLVM_AS" "XIAO_LLC=$XIAO_LLC" "XIAO_STRIP=$XIAO_STRIP" "XIAO_TARGET_TRIPLE=$XIAO_TARGET_TRIPLE" >> "$GITHUB_ENV"^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:29.2723650Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:29.2723940Z env:
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:29.2724150Z   XIAO_CI_FULL: 0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:29.2724350Z   XIAO_B1_F10: 0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:29.2724550Z   XIAO_B2_A_PERF: 0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:29.2724800Z   CARGO_HOME: /Users/runner/.cargo
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:29.2725070Z   CARGO_INCREMENTAL: 0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:29.2725260Z   CARGO_TERM_COLOR: always
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:29.2725510Z   CACHE_ON_FAILURE: true
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:29.2725740Z   XIAO_B3_JOB_ID: 150652253241
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:29.2725950Z ##[endgroup]
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:32.4722500Z ^[[32m==>^[[0m ^[[1mDownloading bottle manifests^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:32.4789160Z ✔︎ Bottle Manifest llvm (23.1.7_1)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:32.5386840Z ^[[34m==>^[[0m ^[[1mWould install 1 formula:^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:32.5396690Z llvm 23.1.7_1 (456.2MB)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:32.5399320Z ^[[34m==>^[[0m ^[[1mWould install 1 dependency for llvm:^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:32.5399780Z z3 5.5.0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:32.5541740Z ^[[32m==>^[[0m ^[[1mFetching downloads for: ^[[32mllvm^[[39m^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:32.7926920Z ✔︎ Bottle Manifest z3 (5.5.0)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:36.4004360Z ✔︎ Bottle z3 (5.5.0)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:43.3280360Z ✔︎ Bottle llvm (23.1.7_1)
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:43.3709560Z ^[[32m==>^[[0m ^[[1mInstalling llvm dependency: ^[[32mz3^[[39m (5.5.0)^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:43.3828890Z ^[[34m==>^[[0m ^[[1mPouring z3--5.5.0.arm64_sequoia.bottle.tar.gz^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:45.2386640Z 🍺  /opt/homebrew/Cellar/z3/5.5.0: 173 files, 48.9MB
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:45.2387440Z ^[[32m==>^[[0m ^[[1mInstalling ^[[32mllvm^[[39m^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:45.2389240Z ^[[34m==>^[[0m ^[[1mPouring llvm--23.1.7_1.arm64_sequoia.bottle.tar.gz^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:57.9593530Z 🍺  /opt/homebrew/Cellar/llvm/23.1.7_1: 9,338 files, 1.9GB
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:57.9614970Z ^[[32m==>^[[0m ^[[1mCaveats^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:57.9615570Z ^[[34m==>^[[0m ^[[1mllvm^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:57.9618120Z CLANG_CONFIG_FILE_SYSTEM_DIR: /opt/homebrew/etc/clang
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:57.9619970Z CLANG_CONFIG_FILE_USER_DIR:   ~/.config/clang
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:57.9620360Z 
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:57.9620920Z LLD and LLDB are now provided in separate formulae:
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:57.9621500Z   brew install lld
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:57.9622070Z   brew install lldb
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:57.9622520Z 
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:57.9623240Z Z3 solver support will be removed in LLVM 24 as it is unsupported upstream,
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:57.9626500Z see https://github.com/llvm/llvm-project/pull/205370
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:57.9634750Z 
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:57.9722730Z Using `clang`, `clang++`, etc., requires a CLT installation at `/Library/Developer/CommandLineTools`.
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:57.9725190Z If you don't want to install the CLT, you can write appropriate configuration files pointing to your
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:57.9727950Z SDK at ~/.config/clang.
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:57.9729530Z 
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:57.9730240Z To use the bundled libunwind please use the following LDFLAGS:
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:57.9733600Z   LDFLAGS="-L/opt/homebrew/opt/llvm/lib/unwind -lunwind"
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:57.9734040Z 
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:57.9734370Z To use the bundled libc++ please use the following LDFLAGS:
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:57.9735690Z   LDFLAGS="-L/opt/homebrew/opt/llvm/lib/c++ -L/opt/homebrew/opt/llvm/lib/unwind -lunwind"
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:57.9736450Z Features newer than system libc++ will require the following define to enable
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:57.9738770Z (support for this may be removed in a future major LLVM release):
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:57.9739550Z   CPPFLAGS="-D_LIBCPP_DISABLE_AVAILABILITY"
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:57.9739830Z 
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:57.9740350Z NOTE: You probably want to use the libunwind and libc++ provided by macOS unless you know what you're doing.
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:57.9740920Z 
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:57.9741260Z llvm is keg-only, which means it was not symlinked into /opt/homebrew,
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:57.9742090Z because macOS already provides this software and installing another version in
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:57.9742710Z parallel can cause all kinds of trouble.
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:57.9744140Z 
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:57.9744830Z If you need to have llvm first in your PATH, run:
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:57.9746320Z   printf '%s\n' export\ PATH\=/opt/homebrew/opt/llvm/bin:\$PATH >> /Users/runner/.bash_profile
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:57.9747040Z 
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:57.9754650Z For compilers to find llvm you may need to set:
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:57.9757720Z   export LDFLAGS=-L/opt/homebrew/opt/llvm/lib
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:57.9758460Z   export CPPFLAGS=-I/opt/homebrew/opt/llvm/include
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:57.9758860Z 
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:57.9759100Z For cmake to find llvm you may need to set:
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:57.9776060Z   export CMAKE_PREFIX_PATH=/opt/homebrew/opt/llvm
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:58.5132760Z ##[group]Run cargo fetch --locked --manifest-path core/rust/Cargo.toml
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:58.5133250Z ^[[36;1mcargo fetch --locked --manifest-path core/rust/Cargo.toml^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:58.5163430Z shell: /usr/local/bin/pwsh -command ". '{0}'"
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:58.5163760Z env:
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:58.5163930Z   XIAO_CI_FULL: 0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:58.5164080Z   XIAO_B1_F10: 0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:58.5164230Z   XIAO_B2_A_PERF: 0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:58.5164400Z   CARGO_HOME: /Users/runner/.cargo
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:58.5164610Z   CARGO_INCREMENTAL: 0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:58.5164820Z   CARGO_TERM_COLOR: always
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:58.5165040Z   CACHE_ON_FAILURE: true
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:58.5173890Z   XIAO_CLANG: /opt/homebrew/opt/llvm/bin/clang
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:58.5174190Z   XIAO_LLVM_AS: /opt/homebrew/opt/llvm/bin/llvm-as
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:58.5174440Z   XIAO_LLC: /opt/homebrew/opt/llvm/bin/llc
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:58.5174730Z   XIAO_STRIP: /opt/homebrew/opt/llvm/bin/llvm-strip
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:58.5175260Z   XIAO_TARGET_TRIPLE: aarch64-apple-darwin
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:58.5175520Z ##[endgroup]
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:59.3284600Z F7-CARGO command=fetch locked=true removed=0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:37:59.4935450Z ^[[1m^[[92m    Updating^[[0m crates.io index
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:38:01.8610360Z ##[group]Run $PSNativeCommandUseErrorActionPreference = $false
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:38:01.8611430Z ^[[36;1m$PSNativeCommandUseErrorActionPreference = $false^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:38:01.8612130Z ^[[36;1m$bundle = Join-Path $env:RUNNER_TEMP "b8-native-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:38:01.8612680Z ^[[36;1mNew-Item -ItemType Directory -Path $bundle | Out-Null^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:38:01.8613230Z ^[[36;1m$llvm = Split-Path -Parent $env:XIAO_CLANG^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:38:01.8613760Z ^[[36;1m$suffix = if ($IsWindows) { '.exe' } else { '' }^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:38:01.8614280Z ^[[36;1m$env:XIAO_LLVM_AR = Join-Path $llvm "llvm-ar$suffix"^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:38:01.8614800Z ^[[36;1m$env:XIAO_LLVM_NM = Join-Path $llvm "llvm-nm$suffix"^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:38:01.8615390Z ^[[36;1m$core = if ($IsWindows) { 'xiao_runtime.lib' } else { 'libxiao_runtime.a' }^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:38:01.8616100Z ^[[36;1m$http = if ($IsWindows) { 'xiao_runtime_http.lib' } else { 'libxiao_runtime_http.a' }^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:38:01.8617130Z ^[[36;1mpython -B -X utf8 tools/gates/b8-runtime-archives.py --target $env:XIAO_B8_TARGET --output-dir "$bundle/product"^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:38:01.8617670Z ^[[36;1mif ($LASTEXITCODE -ne 0) {^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:38:01.8618060Z ^[[36;1m  $code = $LASTEXITCODE^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:38:01.8618460Z ^[[36;1m  Get-Content "$bundle/product/cargo.stderr.log" -ErrorAction SilentlyContinue^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:38:01.8619100Z ^[[36;1m  exit $code^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:38:01.8619340Z ^[[36;1m}^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:38:01.8620090Z ^[[36;1mpython -B -X utf8 tools/gates/b8-runtime-archives.py --target $env:XIAO_B8_TARGET --target-dir "core/rust/target/b8-fixture" --output-dir "$bundle/fixture" --fixture^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:38:01.8620970Z ^[[36;1mif ($LASTEXITCODE -ne 0) {^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:38:01.8621320Z ^[[36;1m  $code = $LASTEXITCODE^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:38:01.8621810Z ^[[36;1m  Get-Content "$bundle/fixture/cargo.stderr.log" -ErrorAction SilentlyContinue^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:38:01.8622400Z ^[[36;1m  exit $code^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:38:01.8622800Z ^[[36;1m}^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:38:01.8623150Z ^[[36;1m$env:XIAO_RUNTIME_LIBRARY = Join-Path $bundle "product/$core"^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:38:01.8623620Z ^[[36;1m$env:XIAO_B8_FIXTURE_LIBRARY = Join-Path $bundle "fixture/http/$http"^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:38:01.8624820Z ^[[36;1mpython -B -X utf8 tools/gates/b8-native.py --target $env:XIAO_B8_TARGET --output-dir "$bundle/validation" --runtime-build-log "$bundle/product/cargo.stdout.log" --fixture-build-log "$bundle/fixture/cargo.stdout.log"^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:38:01.8625860Z ^[[36;1m$nativeExit = $LASTEXITCODE^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:38:01.8626460Z ^[[36;1mpython -B -X utf8 tools/gates/b8-pressure.py --native-dir "$bundle/validation" --output "$bundle/pressure/verification.json"^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:38:01.8627270Z ^[[36;1m$pressureExit = $LASTEXITCODE^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:38:01.8627660Z ^[[36;1mif ($nativeExit -ne 0) { exit $nativeExit }^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:38:01.8628030Z ^[[36;1mif ($pressureExit -ne 0) { exit $pressureExit }^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:38:01.8628520Z ^[[36;1mexit 0^[[0m
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:38:01.8657370Z shell: /usr/local/bin/pwsh -command ". '{0}'"
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:38:01.8657890Z env:
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:38:01.8658170Z   XIAO_CI_FULL: 0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:38:01.8658400Z   XIAO_B1_F10: 0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:38:01.8658850Z   XIAO_B2_A_PERF: 0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:38:01.8659280Z   CARGO_HOME: /Users/runner/.cargo
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:38:01.8659610Z   CARGO_INCREMENTAL: 0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:38:01.8660160Z   CARGO_TERM_COLOR: always
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:38:01.8660560Z   CACHE_ON_FAILURE: true
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:38:01.8661900Z   XIAO_CLANG: /opt/homebrew/opt/llvm/bin/clang
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:38:01.8662350Z   XIAO_LLVM_AS: /opt/homebrew/opt/llvm/bin/llvm-as
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:38:01.8662710Z   XIAO_LLC: /opt/homebrew/opt/llvm/bin/llc
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:38:01.8663140Z   XIAO_STRIP: /opt/homebrew/opt/llvm/bin/llvm-strip
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:38:01.8663580Z   XIAO_TARGET_TRIPLE: aarch64-apple-darwin
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:38:01.8664010Z   XIAO_B8_TARGET: aarch64-apple-darwin
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:38:01.8664380Z   XIAO_B8_JOB_ID: 150652253241
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:38:01.8664890Z ##[endgroup]
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:38:43.8053610Z /Users/runner/work/Xiao/Xiao/core/rust/target/release/libxiao_runtime.a[cfg_if-d5af2b774562630e.cfg_if.7de9c12eb7a3ba2d-cgu.0.rcgu.o]: no symbols
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:38:43.8100210Z /Users/runner/work/Xiao/Xiao/core/rust/target/release/libxiao_runtime.a[rustc_std_workspace_alloc-458cd96b757afe02.rustc_std_workspace_alloc.100152db48db28ed-cgu.0.rcgu.o]: no symbols
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:38:43.8101860Z /Users/runner/work/Xiao/Xiao/core/rust/target/release/libxiao_runtime.a[unwind-77ad253c30d1dfb4.unwind.279b9b2216ecad83-cgu.0.rcgu.o]: no symbols
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:38:43.8103180Z /Users/runner/work/Xiao/Xiao/core/rust/target/release/libxiao_runtime.a[rustc_std_workspace_core-49a94c2deaefa424.rustc_std_workspace_core.6f29d4bbf194c4d3-cgu.0.rcgu.o]: no symbols
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:38:43.8240130Z /Users/runner/work/Xiao/Xiao/core/rust/target/release/libxiao_runtime.a[compiler_builtins-a3b0c64e605d713b.compiler_builtins.8d60f5bf3199eb17-cgu.227.rcgu.o]: no symbols
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:38:43.8241710Z /Users/runner/work/Xiao/Xiao/core/rust/target/release/libxiao_runtime.a[compiler_builtins-a3b0c64e605d713b.compiler_builtins.8d60f5bf3199eb17-cgu.228.rcgu.o]: no symbols
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:38:43.8244340Z /Users/runner/work/Xiao/Xiao/core/rust/target/release/libxiao_runtime.a[compiler_builtins-a3b0c64e605d713b.compiler_builtins.8d60f5bf3199eb17-cgu.230.rcgu.o]: no symbols
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:38:43.9579930Z /Users/runner/work/Xiao/Xiao/core/rust/target/release/libxiao_runtime.a[cfg_if-d5af2b774562630e.cfg_if.7de9c12eb7a3ba2d-cgu.0.rcgu.o]: no symbols
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:38:43.9589930Z /Users/runner/work/Xiao/Xiao/core/rust/target/release/libxiao_runtime.a[rustc_std_workspace_alloc-458cd96b757afe02.rustc_std_workspace_alloc.100152db48db28ed-cgu.0.rcgu.o]: no symbols
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:38:43.9593260Z /Users/runner/work/Xiao/Xiao/core/rust/target/release/libxiao_runtime.a[unwind-77ad253c30d1dfb4.unwind.279b9b2216ecad83-cgu.0.rcgu.o]: no symbols
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:38:43.9596050Z /Users/runner/work/Xiao/Xiao/core/rust/target/release/libxiao_runtime.a[rustc_std_workspace_core-49a94c2deaefa424.rustc_std_workspace_core.6f29d4bbf194c4d3-cgu.0.rcgu.o]: no symbols
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:38:43.9681040Z /Users/runner/work/Xiao/Xiao/core/rust/target/release/libxiao_runtime.a[compiler_builtins-a3b0c64e605d713b.compiler_builtins.8d60f5bf3199eb17-cgu.227.rcgu.o]: no symbols
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:38:43.9683990Z /Users/runner/work/Xiao/Xiao/core/rust/target/release/libxiao_runtime.a[compiler_builtins-a3b0c64e605d713b.compiler_builtins.8d60f5bf3199eb17-cgu.228.rcgu.o]: no symbols
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:38:43.9686840Z /Users/runner/work/Xiao/Xiao/core/rust/target/release/libxiao_runtime.a[compiler_builtins-a3b0c64e605d713b.compiler_builtins.8d60f5bf3199eb17-cgu.230.rcgu.o]: no symbols
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:39:22.6623350Z /Users/runner/work/Xiao/Xiao/core/rust/target/b8-fixture/release/libxiao_runtime.a[cfg_if-d5af2b774562630e.cfg_if.7de9c12eb7a3ba2d-cgu.0.rcgu.o]: no symbols
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:39:22.6630170Z /Users/runner/work/Xiao/Xiao/core/rust/target/b8-fixture/release/libxiao_runtime.a[rustc_std_workspace_alloc-458cd96b757afe02.rustc_std_workspace_alloc.100152db48db28ed-cgu.0.rcgu.o]: no symbols
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:39:22.6634580Z /Users/runner/work/Xiao/Xiao/core/rust/target/b8-fixture/release/libxiao_runtime.a[unwind-77ad253c30d1dfb4.unwind.279b9b2216ecad83-cgu.0.rcgu.o]: no symbols
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:39:22.6636780Z /Users/runner/work/Xiao/Xiao/core/rust/target/b8-fixture/release/libxiao_runtime.a[rustc_std_workspace_core-49a94c2deaefa424.rustc_std_workspace_core.6f29d4bbf194c4d3-cgu.0.rcgu.o]: no symbols
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:39:22.6750520Z /Users/runner/work/Xiao/Xiao/core/rust/target/b8-fixture/release/libxiao_runtime.a[compiler_builtins-a3b0c64e605d713b.compiler_builtins.8d60f5bf3199eb17-cgu.227.rcgu.o]: no symbols
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:39:22.6751840Z /Users/runner/work/Xiao/Xiao/core/rust/target/b8-fixture/release/libxiao_runtime.a[compiler_builtins-a3b0c64e605d713b.compiler_builtins.8d60f5bf3199eb17-cgu.228.rcgu.o]: no symbols
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:39:22.6757680Z /Users/runner/work/Xiao/Xiao/core/rust/target/b8-fixture/release/libxiao_runtime.a[compiler_builtins-a3b0c64e605d713b.compiler_builtins.8d60f5bf3199eb17-cgu.230.rcgu.o]: no symbols
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:39:22.7928380Z /Users/runner/work/Xiao/Xiao/core/rust/target/b8-fixture/release/libxiao_runtime.a[cfg_if-d5af2b774562630e.cfg_if.7de9c12eb7a3ba2d-cgu.0.rcgu.o]: no symbols
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:39:22.8027590Z /Users/runner/work/Xiao/Xiao/core/rust/target/b8-fixture/release/libxiao_runtime.a[rustc_std_workspace_alloc-458cd96b757afe02.rustc_std_workspace_alloc.100152db48db28ed-cgu.0.rcgu.o]: no symbols
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:39:22.8129780Z /Users/runner/work/Xiao/Xiao/core/rust/target/b8-fixture/release/libxiao_runtime.a[unwind-77ad253c30d1dfb4.unwind.279b9b2216ecad83-cgu.0.rcgu.o]: no symbols
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:39:22.8180420Z /Users/runner/work/Xiao/Xiao/core/rust/target/b8-fixture/release/libxiao_runtime.a[rustc_std_workspace_core-49a94c2deaefa424.rustc_std_workspace_core.6f29d4bbf194c4d3-cgu.0.rcgu.o]: no symbols
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:39:22.8182110Z /Users/runner/work/Xiao/Xiao/core/rust/target/b8-fixture/release/libxiao_runtime.a[compiler_builtins-a3b0c64e605d713b.compiler_builtins.8d60f5bf3199eb17-cgu.227.rcgu.o]: no symbols
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:39:22.8184640Z /Users/runner/work/Xiao/Xiao/core/rust/target/b8-fixture/release/libxiao_runtime.a[compiler_builtins-a3b0c64e605d713b.compiler_builtins.8d60f5bf3199eb17-cgu.228.rcgu.o]: no symbols
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:39:22.8185960Z /Users/runner/work/Xiao/Xiao/core/rust/target/b8-fixture/release/libxiao_runtime.a[compiler_builtins-a3b0c64e605d713b.compiler_builtins.8d60f5bf3199eb17-cgu.230.rcgu.o]: no symbols
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:39:23.2256100Z /Users/runner/work/_temp/b8-native-48980584327-1/product/libxiao_runtime.a[cfg_if-d5af2b774562630e.cfg_if.7de9c12eb7a3ba2d-cgu.0.rcgu.o]: no symbols
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:39:23.2360450Z /Users/runner/work/_temp/b8-native-48980584327-1/product/libxiao_runtime.a[rustc_std_workspace_alloc-458cd96b757afe02.rustc_std_workspace_alloc.100152db48db28ed-cgu.0.rcgu.o]: no symbols
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:39:23.2462490Z /Users/runner/work/_temp/b8-native-48980584327-1/product/libxiao_runtime.a[unwind-77ad253c30d1dfb4.unwind.279b9b2216ecad83-cgu.0.rcgu.o]: no symbols
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:39:23.2565780Z /Users/runner/work/_temp/b8-native-48980584327-1/product/libxiao_runtime.a[rustc_std_workspace_core-49a94c2deaefa424.rustc_std_workspace_core.6f29d4bbf194c4d3-cgu.0.rcgu.o]: no symbols
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:39:23.2666720Z /Users/runner/work/_temp/b8-native-48980584327-1/product/libxiao_runtime.a[compiler_builtins-a3b0c64e605d713b.compiler_builtins.8d60f5bf3199eb17-cgu.227.rcgu.o]: no symbols
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:39:23.2769710Z /Users/runner/work/_temp/b8-native-48980584327-1/product/libxiao_runtime.a[compiler_builtins-a3b0c64e605d713b.compiler_builtins.8d60f5bf3199eb17-cgu.228.rcgu.o]: no symbols
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:39:23.2869580Z /Users/runner/work/_temp/b8-native-48980584327-1/product/libxiao_runtime.a[compiler_builtins-a3b0c64e605d713b.compiler_builtins.8d60f5bf3199eb17-cgu.230.rcgu.o]: no symbols
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:39:23.4097640Z /Users/runner/work/_temp/b8-native-48980584327-1/product/libxiao_runtime.a[cfg_if-d5af2b774562630e.cfg_if.7de9c12eb7a3ba2d-cgu.0.rcgu.o]: no symbols
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:39:23.4106250Z /Users/runner/work/_temp/b8-native-48980584327-1/product/libxiao_runtime.a[rustc_std_workspace_alloc-458cd96b757afe02.rustc_std_workspace_alloc.100152db48db28ed-cgu.0.rcgu.o]: no symbols
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:39:23.4109300Z /Users/runner/work/_temp/b8-native-48980584327-1/product/libxiao_runtime.a[unwind-77ad253c30d1dfb4.unwind.279b9b2216ecad83-cgu.0.rcgu.o]: no symbols
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:39:23.4111220Z /Users/runner/work/_temp/b8-native-48980584327-1/product/libxiao_runtime.a[rustc_std_workspace_core-49a94c2deaefa424.rustc_std_workspace_core.6f29d4bbf194c4d3-cgu.0.rcgu.o]: no symbols
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:39:23.4192430Z /Users/runner/work/_temp/b8-native-48980584327-1/product/libxiao_runtime.a[compiler_builtins-a3b0c64e605d713b.compiler_builtins.8d60f5bf3199eb17-cgu.227.rcgu.o]: no symbols
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:39:23.4194150Z /Users/runner/work/_temp/b8-native-48980584327-1/product/libxiao_runtime.a[compiler_builtins-a3b0c64e605d713b.compiler_builtins.8d60f5bf3199eb17-cgu.228.rcgu.o]: no symbols
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:39:23.4195290Z /Users/runner/work/_temp/b8-native-48980584327-1/product/libxiao_runtime.a[compiler_builtins-a3b0c64e605d713b.compiler_builtins.8d60f5bf3199eb17-cgu.230.rcgu.o]: no symbols
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:39:23.5351830Z /Users/runner/work/_temp/b8-native-48980584327-1/fixture/libxiao_runtime.a[cfg_if-d5af2b774562630e.cfg_if.7de9c12eb7a3ba2d-cgu.0.rcgu.o]: no symbols
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:39:23.5371310Z /Users/runner/work/_temp/b8-native-48980584327-1/fixture/libxiao_runtime.a[rustc_std_workspace_alloc-458cd96b757afe02.rustc_std_workspace_alloc.100152db48db28ed-cgu.0.rcgu.o]: no symbols
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:39:23.5372790Z /Users/runner/work/_temp/b8-native-48980584327-1/fixture/libxiao_runtime.a[unwind-77ad253c30d1dfb4.unwind.279b9b2216ecad83-cgu.0.rcgu.o]: no symbols
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:39:23.5473660Z /Users/runner/work/_temp/b8-native-48980584327-1/fixture/libxiao_runtime.a[rustc_std_workspace_core-49a94c2deaefa424.rustc_std_workspace_core.6f29d4bbf194c4d3-cgu.0.rcgu.o]: no symbols
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:39:23.5576560Z /Users/runner/work/_temp/b8-native-48980584327-1/fixture/libxiao_runtime.a[compiler_builtins-a3b0c64e605d713b.compiler_builtins.8d60f5bf3199eb17-cgu.227.rcgu.o]: no symbols
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:39:23.5678530Z /Users/runner/work/_temp/b8-native-48980584327-1/fixture/libxiao_runtime.a[compiler_builtins-a3b0c64e605d713b.compiler_builtins.8d60f5bf3199eb17-cgu.228.rcgu.o]: no symbols
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:39:23.5779970Z /Users/runner/work/_temp/b8-native-48980584327-1/fixture/libxiao_runtime.a[compiler_builtins-a3b0c64e605d713b.compiler_builtins.8d60f5bf3199eb17-cgu.230.rcgu.o]: no symbols
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:39:23.6917980Z /Users/runner/work/_temp/b8-native-48980584327-1/fixture/libxiao_runtime.a[cfg_if-d5af2b774562630e.cfg_if.7de9c12eb7a3ba2d-cgu.0.rcgu.o]: no symbols
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:39:23.6925720Z /Users/runner/work/_temp/b8-native-48980584327-1/fixture/libxiao_runtime.a[rustc_std_workspace_alloc-458cd96b757afe02.rustc_std_workspace_alloc.100152db48db28ed-cgu.0.rcgu.o]: no symbols
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:39:23.6928780Z /Users/runner/work/_temp/b8-native-48980584327-1/fixture/libxiao_runtime.a[unwind-77ad253c30d1dfb4.unwind.279b9b2216ecad83-cgu.0.rcgu.o]: no symbols
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:39:23.6931600Z /Users/runner/work/_temp/b8-native-48980584327-1/fixture/libxiao_runtime.a[rustc_std_workspace_core-49a94c2deaefa424.rustc_std_workspace_core.6f29d4bbf194c4d3-cgu.0.rcgu.o]: no symbols
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:39:23.7067170Z /Users/runner/work/_temp/b8-native-48980584327-1/fixture/libxiao_runtime.a[compiler_builtins-a3b0c64e605d713b.compiler_builtins.8d60f5bf3199eb17-cgu.227.rcgu.o]: no symbols
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:39:23.7070770Z /Users/runner/work/_temp/b8-native-48980584327-1/fixture/libxiao_runtime.a[compiler_builtins-a3b0c64e605d713b.compiler_builtins.8d60f5bf3199eb17-cgu.228.rcgu.o]: no symbols
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:39:23.7072920Z /Users/runner/work/_temp/b8-native-48980584327-1/fixture/libxiao_runtime.a[compiler_builtins-a3b0c64e605d713b.compiler_builtins.8d60f5bf3199eb17-cgu.230.rcgu.o]: no symbols
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6381820Z {
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6383910Z   "schema": 1,
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6385360Z   "platform": "macOS-15.8.3-arm64-arm-64bit-Mach-O",
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6386790Z   "ci": {
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6387830Z     "GITHUB_SHA": "b2ac7cd1eed88b807fc130d4ce27a0c2b353c57b",
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6389090Z     "GITHUB_RUN_ID": "48980584327",
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6389960Z     "GITHUB_JOB": "native-regression",
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6391020Z     "XIAO_B8_JOB_ID": "150652253241",
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6392210Z     "GITHUB_RUN_ATTEMPT": "1"
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6396050Z   },
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6396690Z   "native_entries": {
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6397340Z     "client": {
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6398080Z       "passed": true,
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6398940Z       "evidence": "http-client-tests-b8_1_http_client.json",
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6399750Z       "counts": [
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6400390Z         1,
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6400910Z         0,
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6401480Z         0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6402170Z       ],
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6402640Z       "exact_passes": 1
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6417330Z     },
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6417980Z     "server": {
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6418670Z       "passed": true,
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6419500Z       "evidence": "http-server-tests-b8_2_http_server.json",
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6420320Z       "counts": [
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6420930Z         1,
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6421580Z         0,
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6422050Z         0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6422600Z       ],
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6423090Z       "exact_passes": 1
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6423780Z     },
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6424350Z     "abi": {
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6424840Z       "passed": true,
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6425590Z       "evidence": "abi_http-tests-b8_3b_http_abi.json",
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6426380Z       "counts": [
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6427000Z         1,
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6427860Z         0,
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6428350Z         0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6432560Z       ],
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6432990Z       "exact_passes": 1
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6433310Z     }
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6433570Z   },
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6433800Z   "numbered_matrix": {
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6434100Z     "N01": {
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6434320Z       "client": {
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6434630Z         "state": "passed",
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6434930Z         "tests": [
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6451370Z           "http::client::tests::framing"
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6451910Z         ],
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6452360Z         "entry": "http-client-tests-b8_1_http_client.json"
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6452740Z       },
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6454220Z       "server": {
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6454500Z         "state": "passed",
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6454830Z         "tests": [
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6458210Z           "http::server::tests::rejected_messages"
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6458560Z         ],
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6459130Z         "entry": "http-server-tests-b8_2_http_server.json"
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6459890Z       }
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6460700Z     },
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6461000Z     "N02": {
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6461200Z       "client": {
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6461530Z         "state": "passed",
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6461800Z         "tests": [
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6462380Z           "http::client::tests::framing"
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6462720Z         ],
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6462990Z         "entry": "http-client-tests-b8_1_http_client.json"
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6469020Z       },
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6469340Z       "server": {
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6469580Z         "state": "passed",
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6469880Z         "tests": [
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6470190Z           "http::server::tests::rejected_messages"
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6470510Z         ],
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6470830Z         "entry": "http-server-tests-b8_2_http_server.json"
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6471150Z       }
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6471400Z     },
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6471580Z     "N03": {
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6471850Z       "client": {
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6472100Z         "state": "passed",
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6472330Z         "tests": [
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6472870Z           "http::client::tests::framing"
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6473860Z         ],
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6474400Z         "entry": "http-client-tests-b8_1_http_client.json"
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6475110Z       },
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6475390Z       "server": {
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6476290Z         "state": "passed",
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6476760Z         "tests": [
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6477120Z           "http::server::tests::rejected_messages"
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6478820Z         ],
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6479260Z         "entry": "http-server-tests-b8_2_http_server.json"
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6483160Z       }
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6485420Z     },
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6489260Z     "N04": {
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6490110Z       "client": {
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6490620Z         "state": "passed",
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6491150Z         "tests": [
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6491650Z           "http::client::tests::framing"
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6493180Z         ],
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6493690Z         "entry": "http-client-tests-b8_1_http_client.json"
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6496210Z       },
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6498000Z       "server": {
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6558390Z         "state": "passed",
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6559340Z         "tests": [
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6560960Z           "http::server::tests::rejected_messages"
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6561300Z         ],
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6561660Z         "entry": "http-server-tests-b8_2_http_server.json"
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6562040Z       }
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6562320Z     },
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6562560Z     "N05": {
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6563190Z       "client": {
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6564100Z         "state": "passed",
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6564870Z         "tests": [
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6565530Z           "http::client::tests::framing"
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6566210Z         ],
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6566750Z         "entry": "http-client-tests-b8_1_http_client.json"
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6567520Z       },
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6568100Z       "server": {
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6568650Z         "state": "passed",
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6572650Z         "tests": [
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6573000Z           "http::server::tests::rejected_messages"
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6573360Z         ],
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6573690Z         "entry": "http-server-tests-b8_2_http_server.json"
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6574000Z       }
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6576870Z     },
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6581290Z     "N06": {
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6581550Z       "client": {
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6581810Z         "state": "passed",
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6582030Z         "tests": [
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6582350Z           "http::client::tests::framing"
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6582620Z         ],
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6583000Z         "entry": "http-client-tests-b8_1_http_client.json"
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6583410Z       },
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6583650Z       "server": {
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6583850Z         "state": "passed",
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6584130Z         "tests": [
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6584390Z           "http::server::tests::rejected_messages"
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6584720Z         ],
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6585040Z         "entry": "http-server-tests-b8_2_http_server.json"
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6585340Z       }
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6585570Z     },
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6585760Z     "N07": {
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6585960Z       "client": {
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6586250Z         "state": "passed",
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6586480Z         "tests": [
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6586790Z           "http::client::tests::framing"
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6587140Z         ],
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6587410Z         "entry": "http-client-tests-b8_1_http_client.json"
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6587790Z       },
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6587970Z       "server": {
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6592030Z         "state": "passed",
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6592360Z         "tests": [
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6592560Z           "http::server::tests::rejected_messages"
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6592870Z         ],
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6595510Z         "entry": "http-server-tests-b8_2_http_server.json"
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6600900Z       }
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6601360Z     },
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6601620Z     "N08": {
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6604430Z       "client": {
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6604740Z         "state": "passed",
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6605030Z         "tests": [
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6605280Z           "http::client::tests::preflight"
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6605620Z         ],
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6605920Z         "entry": "http-client-tests-b8_1_http_client.json"
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6606210Z       },
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6606500Z       "server": {
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6606710Z         "state": "passed",
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6607510Z         "tests": [
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6607790Z           "http::server::tests::valid_messages"
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6608060Z         ],
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6608280Z         "entry": "http-server-tests-b8_2_http_server.json"
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6608570Z       }
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6608780Z     },
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6608970Z     "N09": {
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6609180Z       "client": {
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6609440Z         "state": "passed",
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6609730Z         "tests": [
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6610740Z           "http::client::tests::tls_peer::verify",
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6611210Z           "http::client::tests::positive_and_reuse"
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6611560Z         ],
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6612170Z         "entry": "http-client-tests-b8_1_http_client.json"
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6613330Z       },
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6613800Z       "server": {
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6614450Z         "state": "not_applicable",
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6615210Z         "tests": []
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6615750Z       }
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6616250Z     },
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6616750Z     "N10": {
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6617260Z       "client": {
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6617880Z         "state": "passed",
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6618390Z         "tests": [
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6619140Z           "http::client::tests::resolver::verify",
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6620010Z           "http::client::tests::mismatched_peer"
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6620750Z         ],
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6621640Z         "entry": "http-client-tests-b8_1_http_client.json"
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6621960Z       },
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6623650Z       "server": {
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6627280Z         "state": "not_applicable",
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6628280Z         "tests": []
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6629250Z       }
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6629970Z     },
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6630950Z     "N11": {
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6631540Z       "client": {
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6631790Z         "state": "passed",
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6632680Z         "tests": [
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6633380Z           "http::client::tests::preflight"
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6634720Z         ],
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6636070Z         "entry": "http-client-tests-b8_1_http_client.json"
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6636760Z       },
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6637070Z       "server": {
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6637450Z         "state": "passed",
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6638610Z         "tests": [
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6639340Z           "http::server::tests::binding_and_capabilities"
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6640930Z         ],
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6641370Z         "entry": "http-server-tests-b8_2_http_server.json"
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6642230Z       }
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6642710Z     }
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6643880Z   },
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6644110Z   "pressure_matrix": {
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6645630Z     "slow_head_body": {
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6646700Z       "state": "passed",
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6647060Z       "tests": [
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6648320Z         "http::server::tests::deadlines_and_queue"
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6648660Z       ]
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6649240Z     },
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6649750Z     "connection_queue_rate_limits": {
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6650320Z       "state": "passed",
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6651330Z       "tests": [
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6653130Z         "http::server::tests::deadlines_and_queue",
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6653500Z         "http::client::tests::handles_and_limits",
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6654220Z         "http::client::tests::resources::reservation_limits"
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6654510Z       ]
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6654650Z     },
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6654820Z     "keep_alive_pool_reuse_and_idle_drain": {
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6655060Z       "state": "passed",
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6655240Z       "tests": [
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6655440Z         "http::client::tests::positive_and_reuse",
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6656090Z         "http::client::tests::resources::exchange_life",
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6656570Z         "http::client::tests::resources::idle_drain"
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6656830Z       ]
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6656960Z     },
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6657470Z     "dns_cancel_and_snapshot_change": {
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6657750Z       "state": "passed",
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6657970Z       "tests": [
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6658170Z         "http::client::tests::resolver::verify"
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6658450Z       ]
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6658620Z     },
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6658780Z     "cancel_close_drain_resource_zero": {
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6659000Z       "state": "passed",
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6659170Z       "tests": [
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6660130Z         "http::client::tests::time_and_cancel",
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6661080Z         "http::server::tests::cancellation_and_drain"
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6662230Z       ]
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6662750Z     },
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6663310Z     "failure_old_output_and_no_partial_publish": {
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6664190Z       "state": "passed",
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6664730Z       "tests": [
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6665360Z         "http::client::tests::framing",
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6666230Z         "abi_http::tests::b8_3b_http_abi"
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6666980Z       ]
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6667380Z     }
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6667890Z   },
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6668650Z   "cancellation": {
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6669290Z     "attempts": [
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6669480Z       {
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6669700Z         "directory": "cancel-1",
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6676540Z         "error": "http-client-tests-b8_1_http_client 验证失败，见 /Users/runner/work/_temp/b8-native-48980584327-1/pressure/cancel-1"
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6676980Z       },
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6677110Z       {
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6677260Z         "directory": "cancel-2",
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6677470Z         "cleanup_ms": 0.127
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6677640Z       },
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6677790Z       {
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6677930Z         "directory": "cancel-3",
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6678120Z         "cleanup_ms": 0.384
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6678290Z       },
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6678410Z       {
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6678550Z         "directory": "cancel-4",
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6678740Z         "cleanup_ms": 0.221
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6678920Z       },
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6679040Z       {
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6679180Z         "directory": "cancel-5",
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6679370Z         "cleanup_ms": 0.133
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6679530Z       }
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6679650Z     ],
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6679790Z     "median_ms": null,
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6679950Z     "max_ms": null,
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6680100Z     "passed": false
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6680290Z   },
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6680450Z   "limitations": [
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6681400Z     "持续高并发拒绝服务负载未运行",
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6682360Z     "服务端 TLS 不在冻结 B8 生产范围内"
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6682550Z   ],
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6682690Z   "passed": false
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.6682840Z }
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.7215410Z ##[error]Process completed with exit code 1.
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.7470930Z ##[group]Run actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.7472100Z with:
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.7472540Z   name: b8-native-macOS-48980584327-1
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.7474080Z   path: /Users/runner/work/_temp/b8-native-48980584327-1/**/*
+Native differential regression (macOS)	UNKNOWN STEP	!/Users/runner/work/_temp/b8-native-48980584327-1/**/*.lib
+Native differential regression (macOS)	UNKNOWN STEP	!/Users/runner/work/_temp/b8-native-48980584327-1/**/*.a
+Native differential regression (macOS)	UNKNOWN STEP	
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.7474740Z   if-no-files-found: error
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.7474950Z   compression-level: 6
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.7475130Z   overwrite: false
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.7475320Z   include-hidden-files: false
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.7475510Z   archive: true
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.7475680Z env:
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.7475830Z   XIAO_CI_FULL: 0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.7475990Z   XIAO_B1_F10: 0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.7476150Z   XIAO_B2_A_PERF: 0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.7476550Z   CARGO_HOME: /Users/runner/.cargo
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.7476770Z   CARGO_INCREMENTAL: 0
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.7477000Z   CARGO_TERM_COLOR: always
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.7477170Z   CACHE_ON_FAILURE: true
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.7477370Z   XIAO_CLANG: /opt/homebrew/opt/llvm/bin/clang
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.7477650Z   XIAO_LLVM_AS: /opt/homebrew/opt/llvm/bin/llvm-as
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.7478190Z   XIAO_LLC: /opt/homebrew/opt/llvm/bin/llc
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.7478440Z   XIAO_STRIP: /opt/homebrew/opt/llvm/bin/llvm-strip
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.7478700Z   XIAO_TARGET_TRIPLE: aarch64-apple-darwin
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:04.7478920Z ##[endgroup]
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:05.2701850Z With the provided path, there will be 204 files uploaded
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:05.2702490Z Artifact name is valid!
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:05.2702690Z Root directory input is valid!
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:05.5781930Z Uploading artifact: b8-native-macOS-48980584327-1.zip
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:05.5782950Z Beginning upload of artifact content to blob storage
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:06.6484320Z Uploaded bytes 8388608
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:06.9494470Z Uploaded bytes 16777216
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:07.6313930Z Uploaded bytes 25165824
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:08.2703320Z Uploaded bytes 33554432
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:08.5934550Z Uploaded bytes 38238894
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:08.6337020Z Finished uploading artifact content to blob storage!
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:08.6356720Z SHA256 digest of uploaded artifact is c852f8fb550d11251ceed41ee28890805c59f04dd2eb4094f84ccc2b42d85f96
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:08.6363890Z Finalizing artifact upload
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:09.0591210Z Artifact b8-native-macOS-48980584327-1 successfully finalized. Artifact ID 16619825313
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:09.0594010Z Artifact b8-native-macOS-48980584327-1 has been successfully uploaded! Final size is 38238894 bytes. Artifact ID is 16619825313
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:09.0611590Z Artifact download URL: https://github.com/Programming-Language-Xiao/Xiao/actions/runs/48980584327/artifacts/16619825313
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:09.0861510Z Post job cleanup.
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:09.2706290Z Cache up-to-date.
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:09.2818200Z Post job cleanup.
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:09.3786320Z [command]/opt/homebrew/bin/git version
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:09.4067680Z git version 2.56.1
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:09.4085580Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/b29ab724-3422-4d4b-9cf6-ef72946ff868/.gitconfig'
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:09.4094940Z Temporarily overriding HOME='/Users/runner/work/_temp/b29ab724-3422-4d4b-9cf6-ef72946ff868' before making global git config changes
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:09.4095840Z Adding repository directory to the temporary git global config as a safe directory
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:09.4096550Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/Xiao/Xiao
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:09.4210130Z Removing SSH command configuration
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:09.4213490Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:09.4278250Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:09.5677000Z Removing HTTP extra header
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:09.5679950Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:09.5747020Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:09.6515920Z Removing includeIf entries pointing to credentials config files
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:09.6523170Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:09.6611650Z includeif.gitdir:/Users/runner/work/Xiao/Xiao/.git.path
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:09.6613530Z includeif.gitdir:/Users/runner/work/Xiao/Xiao/.git/worktrees/*.path
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:09.6614350Z includeif.gitdir:/github/workspace/.git.path
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:09.6616090Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:09.6622780Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/Users/runner/work/Xiao/Xiao/.git.path
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:09.6743510Z /Users/runner/work/_temp/git-credentials-a58841c6-ed7f-4bc8-90ef-7ef09c7c568a.config
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:09.6745640Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/Users/runner/work/Xiao/Xiao/.git.path \/Users\/runner\/work\/_temp\/git\-credentials\-a58841c6\-ed7f\-4bc8\-90ef\-7ef09c7c568a\.config
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:09.6839020Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/Users/runner/work/Xiao/Xiao/.git/worktrees/*.path
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:09.6872810Z /Users/runner/work/_temp/git-credentials-a58841c6-ed7f-4bc8-90ef-7ef09c7c568a.config
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:09.7011080Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/Users/runner/work/Xiao/Xiao/.git/worktrees/*.path \/Users\/runner\/work\/_temp\/git\-credentials\-a58841c6\-ed7f\-4bc8\-90ef\-7ef09c7c568a\.config
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:09.7196920Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:09.7197990Z /github/runner_temp/git-credentials-a58841c6-ed7f-4bc8-90ef-7ef09c7c568a.config
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:09.7200660Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-a58841c6\-ed7f\-4bc8\-90ef\-7ef09c7c568a\.config
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:09.7202300Z [command]/opt/homebrew/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:09.7202920Z /github/runner_temp/git-credentials-a58841c6-ed7f-4bc8-90ef-7ef09c7c568a.config
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:09.7204320Z [command]/opt/homebrew/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-a58841c6\-ed7f\-4bc8\-90ef\-7ef09c7c568a\.config
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:09.7208940Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:09.8113190Z Removing credentials config '/Users/runner/work/_temp/git-credentials-a58841c6-ed7f-4bc8-90ef-7ef09c7c568a.config'
+Native differential regression (macOS)	UNKNOWN STEP	2026-12-12T13:43:09.8214530Z Cleaning up orphan processes

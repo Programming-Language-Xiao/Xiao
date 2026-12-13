@@ -1,0 +1,4621 @@
+{
+  "archives": {
+    "http": {
+      "cargo": {
+        "bytes": 86941,
+        "path": "/home/runner/work/_temp/b8-native-48958840197-1/product/cargo.stdout.log",
+        "sha256": "eb7af86653124e43069677114b2bb72499a879822267d083ef2f4b8596418451"
+      },
+      "core": {
+        "bytes": 52396808,
+        "path": "/home/runner/work/_temp/b8-native-48958840197-1/product/libxiao_runtime.a",
+        "sha256": "62bcbf5c057135ef745fa851351eb45c186f07c0fdaa8fa285aacaa07e490d53"
+      },
+      "core_abi_count": 279,
+      "core_features": [],
+      "core_http_symbols": 0,
+      "duplicate_abi_symbols": 0,
+      "features": [],
+      "http": {
+        "bytes": 2774768,
+        "path": "/home/runner/work/_temp/b8-native-48958840197-1/product/http/libxiao_runtime_http.a",
+        "sha256": "0e59416ed43d636dca801bd51b876f0e195da9f5c9e13a30163959399e41c999"
+      },
+      "http_abi": [
+        "xiao_runtime_http_client_close",
+        "xiao_runtime_http_client_open",
+        "xiao_runtime_http_request",
+        "xiao_runtime_http_request_body",
+        "xiao_runtime_http_request_headers",
+        "xiao_runtime_http_request_method",
+        "xiao_runtime_http_request_path",
+        "xiao_runtime_http_request_target",
+        "xiao_runtime_http_request_tls",
+        "xiao_runtime_http_response_body",
+        "xiao_runtime_http_response_close",
+        "xiao_runtime_http_response_headers",
+        "xiao_runtime_http_response_status",
+        "xiao_runtime_http_server_close",
+        "xiao_runtime_http_server_discard",
+        "xiao_runtime_http_server_listen",
+        "xiao_runtime_http_server_next",
+        "xiao_runtime_http_server_port",
+        "xiao_runtime_http_server_reply"
+      ],
+      "target": "x86_64-unknown-linux-gnu"
+    },
+    "https": {
+      "cargo": {
+        "bytes": 86454,
+        "path": "/home/runner/work/_temp/b8-native-48958840197-1/fixture/cargo.stdout.log",
+        "sha256": "4408965498702e33dba59d47fad4f6a9a07f8098d30308322d7ec2dffb51d153"
+      },
+      "core": {
+        "bytes": 52409240,
+        "path": "/home/runner/work/_temp/b8-native-48958840197-1/fixture/libxiao_runtime.a",
+        "sha256": "94267af0fe69db6fc9cea3db6f5b405eedd80641fb62b1579f102f4447d32b0a"
+      },
+      "core_abi_count": 279,
+      "core_features": [
+        "tls-test-support"
+      ],
+      "core_http_symbols": 0,
+      "duplicate_abi_symbols": 0,
+      "features": [
+        "b8-evidence"
+      ],
+      "http": {
+        "bytes": 3115540,
+        "path": "/home/runner/work/_temp/b8-native-48958840197-1/fixture/http/libxiao_runtime_http.a",
+        "sha256": "66b0a52e198830e7cbd230b8c811400c1380a4c1c72cfb41047e86033773bfa5"
+      },
+      "http_abi": [
+        "xiao_runtime_http_client_close",
+        "xiao_runtime_http_client_open",
+        "xiao_runtime_http_request",
+        "xiao_runtime_http_request_body",
+        "xiao_runtime_http_request_headers",
+        "xiao_runtime_http_request_method",
+        "xiao_runtime_http_request_path",
+        "xiao_runtime_http_request_target",
+        "xiao_runtime_http_request_tls",
+        "xiao_runtime_http_response_body",
+        "xiao_runtime_http_response_close",
+        "xiao_runtime_http_response_headers",
+        "xiao_runtime_http_response_status",
+        "xiao_runtime_http_server_close",
+        "xiao_runtime_http_server_discard",
+        "xiao_runtime_http_server_listen",
+        "xiao_runtime_http_server_next",
+        "xiao_runtime_http_server_port",
+        "xiao_runtime_http_server_reply"
+      ],
+      "target": "x86_64-unknown-linux-gnu"
+    }
+  },
+  "ci": {
+    "GITHUB_JOB": "native-regression",
+    "GITHUB_RUN_ATTEMPT": "1",
+    "GITHUB_RUN_ID": "48958840197",
+    "GITHUB_SHA": "265561e21ba86a9b10b7796a22afbdef5483a523",
+    "XIAO_B8_JOB_ID": "150583076301"
+  },
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "python": {
+    "bytes": 8020928,
+    "path": "/usr/bin/python3.12",
+    "sha256": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f"
+  },
+  "runner": {
+    "bytes": 18235928,
+    "path": "/home/runner/work/Xiao/Xiao/core/rust/target/release/b3_module_performance",
+    "sha256": "012a12cc5dd3d64785b2b1a680996a692b6be1d78564d20bb2fd64205575adc0"
+  },
+  "source": {
+    "commit": "265561e21ba86a9b10b7796a22afbdef5483a523",
+    "files": [
+      {
+        "bytes": 63831,
+        "path": ".github/workflows/maintenance-regression.yml",
+        "sha256": "08450fac21521b00776b137d5494ca4a1f5b6a9e85aaffbbcc9dbaa9099f3223"
+      },
+      {
+        "bytes": 25421,
+        "path": "core/rust/Cargo.lock",
+        "sha256": "b08bb85981ba3659c34afa2e07072c029daa4c6f2149652625dd54451ff89eab"
+      },
+      {
+        "bytes": 1880,
+        "path": "core/rust/Cargo.toml",
+        "sha256": "e7319ff0eb2729aa307eedf7d3b2bbb7f4bd9683be4ac260fd973b8b68a9e0e9"
+      },
+      {
+        "bytes": 870,
+        "path": "core/rust/README.md",
+        "sha256": "1eeb8dc821c847075252514300c4959cedb5569eca01573741f4ad5d486e9cd8"
+      },
+      {
+        "bytes": 693,
+        "path": "core/rust/crates/README.md",
+        "sha256": "f4e1e6a084bda3c26391c40e4b20f7747d32788e975279985f72f148d936358a"
+      },
+      {
+        "bytes": 744,
+        "path": "core/rust/crates/xiao-artifacts/Cargo.toml",
+        "sha256": "0f0487d90d35e3e54aeeaa70ee7f4932e8c8671ae0be055b27a8708262f2f13c"
+      },
+      {
+        "bytes": 1158,
+        "path": "core/rust/crates/xiao-artifacts/README.md",
+        "sha256": "7b582697ea4479f060fa54ea898e9844e444a39657dfa30d6219db91eb43dcc6"
+      },
+      {
+        "bytes": 167,
+        "path": "core/rust/crates/xiao-artifacts/src/README.md",
+        "sha256": "36bb510feba28157c1d712d57532836cc0dab6d0d6e4383beeda858e97b0a131"
+      },
+      {
+        "bytes": 70450,
+        "path": "core/rust/crates/xiao-artifacts/src/lib.rs",
+        "sha256": "9e7102171309cedf6155de05628ab83f17b04d22b74bd75043d9c6d704c500be"
+      },
+      {
+        "bytes": 33092,
+        "path": "core/rust/crates/xiao-artifacts/src/tests.rs",
+        "sha256": "15782e2f1cc5dd15a088653e0c6dec13777587db25b7aab3b93c889ca2461f73"
+      },
+      {
+        "bytes": 736,
+        "path": "core/rust/crates/xiao-bytecode/Cargo.toml",
+        "sha256": "a4bd8bab2dfbd6683ec615b6831af62f41b3e798491d15a1ee37a4a591c46273"
+      },
+      {
+        "bytes": 3002,
+        "path": "core/rust/crates/xiao-bytecode/README.md",
+        "sha256": "042bb4c513bc10ba571a1e93ee8dad154955d40b6728c6ef5a7e8bbc5aac4811"
+      },
+      {
+        "bytes": 790,
+        "path": "core/rust/crates/xiao-bytecode/src/README.md",
+        "sha256": "fa3fe760804fb97d60aaf04dc2c40c86581fbfc0d3e4a583fb016ea92fa10467"
+      },
+      {
+        "bytes": 325,
+        "path": "core/rust/crates/xiao-bytecode/src/bin/README.md",
+        "sha256": "c10b80da5544f460969233d373bbaa4657450e99e8d6fbbaf53a24d36540e898"
+      },
+      {
+        "bytes": 1142,
+        "path": "core/rust/crates/xiao-bytecode/src/bin/xiaoc-check.rs",
+        "sha256": "6b7c75c792f7cfd89d299a16783124b9e1e72d322c9d53358bcad0eb35e10e6d"
+      },
+      {
+        "bytes": 2819,
+        "path": "core/rust/crates/xiao-bytecode/src/cfg.rs",
+        "sha256": "84b9326658ebf668c83036345e7ff15a0004ce7bbab9311e6fe0316503e68f89"
+      },
+      {
+        "bytes": 8916,
+        "path": "core/rust/crates/xiao-bytecode/src/concurrency.rs",
+        "sha256": "d8f4e490f7ef8bea7230e032b24dacba397c5d7e9dd97cbd6cef389031f430fb"
+      },
+      {
+        "bytes": 17196,
+        "path": "core/rust/crates/xiao-bytecode/src/encode.rs",
+        "sha256": "f888f3d8312bc74ffe3ec6e7ec15b90b7799b4ac072c031bc63b98e1cd2e7aaa"
+      },
+      {
+        "bytes": 504,
+        "path": "core/rust/crates/xiao-bytecode/src/encode/README.md",
+        "sha256": "670075e0582f4c94ba6096f5d03b31389d5a695bfe03c0d7ca0635324b147efc"
+      },
+      {
+        "bytes": 20702,
+        "path": "core/rust/crates/xiao-bytecode/src/encode/codec.rs",
+        "sha256": "38016a0c3e4fc934aebb781dc50a5f835ccbe092b6d4c848e73b6cc205849302"
+      },
+      {
+        "bytes": 46527,
+        "path": "core/rust/crates/xiao-bytecode/src/encode/decoder.rs",
+        "sha256": "43c374fec491cbb5caa288b5372cadacc9b25932d9c9240b8bb52ccc2c4c0676"
+      },
+      {
+        "bytes": 34540,
+        "path": "core/rust/crates/xiao-bytecode/src/encode/encoder.rs",
+        "sha256": "29ca352d21a29491be9e829a8a8cdf11c7391cc167a6b9c6ab34c4a9adc70cc2"
+      },
+      {
+        "bytes": 14224,
+        "path": "core/rust/crates/xiao-bytecode/src/encode/tags.rs",
+        "sha256": "13956daf081e25c8341acb97f5bbce4caa8bb253889725af7d42b70cd721b136"
+      },
+      {
+        "bytes": 34472,
+        "path": "core/rust/crates/xiao-bytecode/src/encode/tests.rs",
+        "sha256": "56ba836c91ed990a83edd9e57eaac9dbb961b0fe50a87320804c31ab12b42340"
+      },
+      {
+        "bytes": 21523,
+        "path": "core/rust/crates/xiao-bytecode/src/encode/validate.rs",
+        "sha256": "e63cc16f7d47cf356badf6674f43d89e8484ebaba3785b696729efc2bb29b555"
+      },
+      {
+        "bytes": 3657,
+        "path": "core/rust/crates/xiao-bytecode/src/lib.rs",
+        "sha256": "483defb8945441a61b12cbaf443183292f2c835d7ce6ee0d5eae7f56d2ce5488"
+      },
+      {
+        "bytes": 16178,
+        "path": "core/rust/crates/xiao-bytecode/src/liveness.rs",
+        "sha256": "899263b25bcf875a3509908120367c13e59892051fde044ece7f06564d4f7130"
+      },
+      {
+        "bytes": 745,
+        "path": "core/rust/crates/xiao-bytecode/src/lower/README.md",
+        "sha256": "b4dec8183b00efe010aa2edf1d1607625372c30dbba8e614d9e61829387c70cf"
+      },
+      {
+        "bytes": 40641,
+        "path": "core/rust/crates/xiao-bytecode/src/lower/expr.rs",
+        "sha256": "51d9a8634f178021a9e5c16df064c3db9143b1893e85982cf83d09a25828f8fd"
+      },
+      {
+        "bytes": 4895,
+        "path": "core/rust/crates/xiao-bytecode/src/lower/imports.rs",
+        "sha256": "c0aaae6b6f103f8345b7603b1475cf0dff82bee09fa8b5a490655a3bb05ce56e"
+      },
+      {
+        "bytes": 51884,
+        "path": "core/rust/crates/xiao-bytecode/src/lower/mod.rs",
+        "sha256": "834e9889432d5219fbf4199c98b5bcd2ab3ef24943830b796b7912c25c6cdafe"
+      },
+      {
+        "bytes": 1212,
+        "path": "core/rust/crates/xiao-bytecode/src/lower/plan.rs",
+        "sha256": "3b715a4a7b8de9ec1b8933797f3e6ba4a69f32f48c94acee69d45305630b250b"
+      },
+      {
+        "bytes": 30166,
+        "path": "core/rust/crates/xiao-bytecode/src/lower/stmt.rs",
+        "sha256": "419e774f153a743f844c8683acbd43ddc4343b99d8e9546fd9e68a5b8495d599"
+      },
+      {
+        "bytes": 19686,
+        "path": "core/rust/crates/xiao-bytecode/src/lower/tables.rs",
+        "sha256": "ef348dcb7a8b1a5689feaf282d29246759c6a37b868a8ac14f882e3ec6bf26b7"
+      },
+      {
+        "bytes": 44435,
+        "path": "core/rust/crates/xiao-bytecode/src/optimize.rs",
+        "sha256": "c5ef8681a1d0065c44daa91dcd783a39199c1044081e186c24da06b0c44ef45f"
+      },
+      {
+        "bytes": 1499,
+        "path": "core/rust/crates/xiao-bytecode/src/research/README.md",
+        "sha256": "26edbde89db9924fff78bad6ea4f03279adcd098d58e6d36fc6e593389f29d22"
+      },
+      {
+        "bytes": 3295,
+        "path": "core/rust/crates/xiao-bytecode/src/research/encode/README.md",
+        "sha256": "52fcc91a9f8691834d0464c2fba8c531864b4d282aa1b281a0fc1972ecbc7dc4"
+      },
+      {
+        "bytes": 721,
+        "path": "core/rust/crates/xiao-bytecode/src/research/lower/README.md",
+        "sha256": "f3ccf18fb3420b1f1eaa340db57efed2bd06ac42be37b9ced6a20d8727d03081"
+      },
+      {
+        "bytes": 1923,
+        "path": "core/rust/crates/xiao-bytecode/src/research/mod.rs",
+        "sha256": "92b4e57abad950b13e74583bba40d872c6b8821d4d1caccb149c48f044a0e43a"
+      },
+      {
+        "bytes": 7070,
+        "path": "core/rust/crates/xiao-bytecode/src/sig.rs",
+        "sha256": "fdce62eab852d97475c2bd87c423beadf1d13cacb6b670a0b5a52ea6d297ccb2"
+      },
+      {
+        "bytes": 29538,
+        "path": "core/rust/crates/xiao-bytecode/src/tac.rs",
+        "sha256": "0c4961cc9c54ca9d2c8b2ef3a6ba72a9e4cad411a4ba38ddcfb743d77b585b96"
+      },
+      {
+        "bytes": 57306,
+        "path": "core/rust/crates/xiao-bytecode/src/verify.rs",
+        "sha256": "a02554ed564ff7bcfe46a15df69a3c96e0a2e54e2dfa4b839d902d1d9e14dd0d"
+      },
+      {
+        "bytes": 69141,
+        "path": "core/rust/crates/xiao-bytecode/src/xiaoc.rs",
+        "sha256": "881c3a58ecb1ef947bcabbd3922650f0eb53c01ee9a1824289b0d68396c269f0"
+      },
+      {
+        "bytes": 450,
+        "path": "core/rust/crates/xiao-bytecode/tests/README.md",
+        "sha256": "56e08d98f0c3081fe3e017bf973b933d55be87a32a53dfcc6b0e418d8e8adcf6"
+      },
+      {
+        "bytes": 1213,
+        "path": "core/rust/crates/xiao-bytecode/tests/b0_a_api.rs",
+        "sha256": "edbf8aacaed696bae00bb909f31f1211530ed831e363655e1beb2699dbca09da"
+      },
+      {
+        "bytes": 13107,
+        "path": "core/rust/crates/xiao-bytecode/tests/b4_cmath_tac.rs",
+        "sha256": "c31cdc8a0891e6c1c6107c4921c88b868d9a8a6955bc8fcf64366a1339f4e1d1"
+      },
+      {
+        "bytes": 4178,
+        "path": "core/rust/crates/xiao-bytecode/tests/fuzz_xiaoc.rs",
+        "sha256": "ef34c0aa80f34fef11464dc65bfdd61a5a2b75201514819c8f7f4dd199549f8c"
+      },
+      {
+        "bytes": 23934,
+        "path": "core/rust/crates/xiao-bytecode/tests/r2_tac.rs",
+        "sha256": "676ac821c056e02db0781333449a22e5d2484279cc4d386cee44ba20c7e473cd"
+      },
+      {
+        "bytes": 706,
+        "path": "core/rust/crates/xiao-codegen-llvm/Cargo.toml",
+        "sha256": "6b033f7fae231ac87f5acad398b75eeb8178c090cac1305e0c3e4b1ec7ec3cd4"
+      },
+      {
+        "bytes": 4950,
+        "path": "core/rust/crates/xiao-codegen-llvm/README.md",
+        "sha256": "a9da4920212df5e6df0222b4e26ebcc1c8cfb8d6d9f855b49fbf3eaa8a9da747"
+      },
+      {
+        "bytes": 1704,
+        "path": "core/rust/crates/xiao-codegen-llvm/src/README.md",
+        "sha256": "f9c364a5777055583f40ebe6561bf543d94ca0f52ec0bf44e4d0a1007c2f6b80"
+      },
+      {
+        "bytes": 2082,
+        "path": "core/rust/crates/xiao-codegen-llvm/src/arguments.rs",
+        "sha256": "68d8fbbd28237ad2483730ad6672e1aaad296b6dffd33ab78dd3dab08476c23e"
+      },
+      {
+        "bytes": 96377,
+        "path": "core/rust/crates/xiao-codegen-llvm/src/artifact.rs",
+        "sha256": "b440069fac7e86e544a861104d891c10296854682bfcc4ffedde10a89ecad684"
+      },
+      {
+        "bytes": 379,
+        "path": "core/rust/crates/xiao-codegen-llvm/src/artifact/README.md",
+        "sha256": "db36ebfeee361812131c415989ab56dee2c97175f725ea0a635b2e7207597ad9"
+      },
+      {
+        "bytes": 6415,
+        "path": "core/rust/crates/xiao-codegen-llvm/src/artifact/coff_link.rs",
+        "sha256": "1c380f5c6a819060b78daf62aacaf18173430eb9e96345cfb893ce5d1a5953d8"
+      },
+      {
+        "bytes": 5518,
+        "path": "core/rust/crates/xiao-codegen-llvm/src/artifact_components.rs",
+        "sha256": "43cff2ed44af0a12578c45ca1fdba2ae8798ce87899724bcd87a2e2921ae66ac"
+      },
+      {
+        "bytes": 4730,
+        "path": "core/rust/crates/xiao-codegen-llvm/src/artifact_link_tests.rs",
+        "sha256": "2199b879a82c98817f0333ff1609b7bd496689b8c6983527771b1c9dc75022a4"
+      },
+      {
+        "bytes": 9148,
+        "path": "core/rust/crates/xiao-codegen-llvm/src/baseline.rs",
+        "sha256": "0270a41a847bf39c7d7fe82425866ae9cc370aa3724ed492550d1360ea0cce7c"
+      },
+      {
+        "bytes": 24704,
+        "path": "core/rust/crates/xiao-codegen-llvm/src/build.rs",
+        "sha256": "cd639e9b0eda1d47d5fc28e47f095029d383dba3e6f61239a6c65e15d7287a5a"
+      },
+      {
+        "bytes": 1498,
+        "path": "core/rust/crates/xiao-codegen-llvm/src/cmath.rs",
+        "sha256": "487b78eb7d30d1cfa096c6e0032c789efa3d63eedacc9bf7091a4d4a5d4b6e88"
+      },
+      {
+        "bytes": 38569,
+        "path": "core/rust/crates/xiao-codegen-llvm/src/dynamic.rs",
+        "sha256": "ef8ab9d3064b534a9896551df30106a0d951c26c1362eb64f68efa02b48d0000"
+      },
+      {
+        "bytes": 5626,
+        "path": "core/rust/crates/xiao-codegen-llvm/src/dynamic/README.md",
+        "sha256": "95d9672396d569ac5c29d8402775da94e4e20a3e1568d45afb7a32c66bf8df6f"
+      },
+      {
+        "bytes": 9316,
+        "path": "core/rust/crates/xiao-codegen-llvm/src/dynamic/cmath.rs",
+        "sha256": "386ea7d0402e866312d0cba43ab350e6f9fdb398fa0ddae805a54fdbc1dcf589"
+      },
+      {
+        "bytes": 17925,
+        "path": "core/rust/crates/xiao-codegen-llvm/src/dynamic/container.rs",
+        "sha256": "034eae69a92098d909d92e6497ca99dc5f0c415e8f891021a3abfd28ce4f665b"
+      },
+      {
+        "bytes": 54166,
+        "path": "core/rust/crates/xiao-codegen-llvm/src/dynamic/control.rs",
+        "sha256": "27d3e9b31a46483e16a14dd6da72cabbd446329bf3d09d3abcd0d318b97fc0bc"
+      },
+      {
+        "bytes": 9968,
+        "path": "core/rust/crates/xiao-codegen-llvm/src/dynamic/entry.rs",
+        "sha256": "435584dfeed0b20ceaed9346d1900ea22f44dd7914e0a4b6180b552686ad48a9"
+      },
+      {
+        "bytes": 81389,
+        "path": "core/rust/crates/xiao-codegen-llvm/src/dynamic/expression.rs",
+        "sha256": "4d71588438b151308846c270dc390e48d1412042451052820639d744bea0e80e"
+      },
+      {
+        "bytes": 7393,
+        "path": "core/rust/crates/xiao-codegen-llvm/src/dynamic/imports.rs",
+        "sha256": "de5fb82a760cd9f0727a319cac21b6627d98b2212ff73a84a7c92a9ee47e9b0f"
+      },
+      {
+        "bytes": 28541,
+        "path": "core/rust/crates/xiao-codegen-llvm/src/dynamic/methods.rs",
+        "sha256": "7c6850b039a25dc5b9ca3bde81c84706bf547f604392f543b48fa7f1aa5074b8"
+      },
+      {
+        "bytes": 16602,
+        "path": "core/rust/crates/xiao-codegen-llvm/src/dynamic/predicate.rs",
+        "sha256": "11b50d4baa01a68b3b40ca98d060b213b8a9ed424b673fa7c6d03e2d2e2a71e4"
+      },
+      {
+        "bytes": 19640,
+        "path": "core/rust/crates/xiao-codegen-llvm/src/dynamic/release.rs",
+        "sha256": "530e846d83ffc417d1b607d5b83f92e1e8ab4c8d6530154034a4996b11a224ad"
+      },
+      {
+        "bytes": 30769,
+        "path": "core/rust/crates/xiao-codegen-llvm/src/dynamic/runtime_abi.rs",
+        "sha256": "f7e20fdcb45b4d4000322f17ad2d69cdf9a9a39ed4f8fc687ae61ec63da98d3b"
+      },
+      {
+        "bytes": 12467,
+        "path": "core/rust/crates/xiao-codegen-llvm/src/dynamic/slot.rs",
+        "sha256": "08ff526abe73343ca5e7e64e57a038af5076f095bae9d2802bd5e81f6a058ec9"
+      },
+      {
+        "bytes": 2622,
+        "path": "core/rust/crates/xiao-codegen-llvm/src/dynamic/text.rs",
+        "sha256": "c6e454bf8e9d67e5cda301ec38fca3b62eac5f60e4f0aeec2d48416bc32c9d89"
+      },
+      {
+        "bytes": 5044,
+        "path": "core/rust/crates/xiao-codegen-llvm/src/dynamic_architecture_tests.rs",
+        "sha256": "bec81b62fca21a0eedeebc6acd7a319f21af4c1df5f3f249db7979c375bb47f9"
+      },
+      {
+        "bytes": 4329,
+        "path": "core/rust/crates/xiao-codegen-llvm/src/error.rs",
+        "sha256": "513cfcb540f57581513ead76c3bf7b92e2151ec9551b37df6eba85c9c1b1c7ea"
+      },
+      {
+        "bytes": 89243,
+        "path": "core/rust/crates/xiao-codegen-llvm/src/ir.rs",
+        "sha256": "1794b4197843315876b4804be0854ea0b5ed3120a3fa576badc97aafea270b74"
+      },
+      {
+        "bytes": 14487,
+        "path": "core/rust/crates/xiao-codegen-llvm/src/lib.rs",
+        "sha256": "4f26dcff2d8aa794c312e45e81627993c410014b01b893f009267c11f1db49ca"
+      },
+      {
+        "bytes": 27827,
+        "path": "core/rust/crates/xiao-codegen-llvm/src/native_concurrency.rs",
+        "sha256": "83dd98afc907140de39be225adf2aa41f0fbfa1f1202f5d663bdff6fe1785390"
+      },
+      {
+        "bytes": 18081,
+        "path": "core/rust/crates/xiao-codegen-llvm/src/native_metadata.rs",
+        "sha256": "c80e74050709fcb9d66420fc5eea48da0ab1ce480ddd5042aa0057161fa4e963"
+      },
+      {
+        "bytes": 7694,
+        "path": "core/rust/crates/xiao-codegen-llvm/src/native_metadata_sections.rs",
+        "sha256": "8d4945e5a64bc78eaab1cf737ba0bb1187674cd6f96635b7c770cdd1e4f6befe"
+      },
+      {
+        "bytes": 7302,
+        "path": "core/rust/crates/xiao-codegen-llvm/src/native_metadata_tests.rs",
+        "sha256": "c3d644bade82fc516fb1542a42f42b831d3a9952f2c1e0c108c3d7557b4e6ced"
+      },
+      {
+        "bytes": 10793,
+        "path": "core/rust/crates/xiao-codegen-llvm/src/optimization.rs",
+        "sha256": "d2938f5d2058305e8b6316ae5b1235c7b7fb8c2693a30f73f2e3ced22827f0cc"
+      },
+      {
+        "bytes": 22014,
+        "path": "core/rust/crates/xiao-codegen-llvm/src/reproducible.rs",
+        "sha256": "df92455a6f6847507c4f5087defd40c49f099cb02f5d271311efe8fbf2fc0263"
+      },
+      {
+        "bytes": 5585,
+        "path": "core/rust/crates/xiao-codegen-llvm/src/static_cmath.rs",
+        "sha256": "4674282677d770665dcdc81cca3b213452e049719f4d90400568b40b06a32195"
+      },
+      {
+        "bytes": 11370,
+        "path": "core/rust/crates/xiao-codegen-llvm/src/target.rs",
+        "sha256": "f24934816f87abc58e2e455e8ca2b1b156657ac48bdf339587797d331ecc3f27"
+      },
+      {
+        "bytes": 511,
+        "path": "core/rust/crates/xiao-codegen-llvm/src/text.rs",
+        "sha256": "1284afed399667f2cdacc963a19dd219ca7e477714d95fa1e4702e42c1de4d34"
+      },
+      {
+        "bytes": 56691,
+        "path": "core/rust/crates/xiao-codegen-llvm/src/toolchain.rs",
+        "sha256": "6cfc0f2ce8db9e1dc840cf781739588145dfda843d685888c6d39898dd6bbeb4"
+      },
+      {
+        "bytes": 19711,
+        "path": "core/rust/crates/xiao-codegen-llvm/tests/15e_ci_gated.rs",
+        "sha256": "db845af771812595a6e7a70dab6269515f582623b656280c5b32a826de754a77"
+      },
+      {
+        "bytes": 2134,
+        "path": "core/rust/crates/xiao-codegen-llvm/tests/README.md",
+        "sha256": "b319cfe62082df4dc150a3a4ddf580632bdc7e0fbef4755036ca2c813fab7342"
+      },
+      {
+        "bytes": 47129,
+        "path": "core/rust/crates/xiao-codegen-llvm/tests/n0_a.rs",
+        "sha256": "5a75cf8b2b80d642292989b4848b488a2dbd414d4aed3fbb7f05a2d304e8aac2"
+      },
+      {
+        "bytes": 36788,
+        "path": "core/rust/crates/xiao-codegen-llvm/tests/n0_b_dynamic.rs",
+        "sha256": "52dc840dafde3eb4d97162348d4f1daec87cf1e325b92427660fc851d86af369"
+      },
+      {
+        "bytes": 23606,
+        "path": "core/rust/crates/xiao-codegen-llvm/tests/n0_c_errors.rs",
+        "sha256": "098db592523c43e7b6203c0b41f0bdce145be7a1d4e6d5c31bb56758394bbef5"
+      },
+      {
+        "bytes": 9751,
+        "path": "core/rust/crates/xiao-codegen-llvm/tests/stdlib_bindings.rs",
+        "sha256": "91ed77114086afa1be4946b7599f9c8c8559394a2fe84394c88419ed88301766"
+      },
+      {
+        "bytes": 510,
+        "path": "core/rust/crates/xiao-config/Cargo.toml",
+        "sha256": "960b5dbffee0e3ade11b2ea7b51ffadef7d3f492894ee32c0fb21c2a9983c60c"
+      },
+      {
+        "bytes": 1842,
+        "path": "core/rust/crates/xiao-config/README.md",
+        "sha256": "b8269b090839f4b0cb62f4909c3a40bedc22eb78c01b817dbe9e411db21ec7a8"
+      },
+      {
+        "bytes": 844,
+        "path": "core/rust/crates/xiao-config/src/README.md",
+        "sha256": "1daf694a82f60b458bd74fddc59d9053a6d621dd534ab477cca483fa27f19f88"
+      },
+      {
+        "bytes": 7124,
+        "path": "core/rust/crates/xiao-config/src/dependencies.rs",
+        "sha256": "a44299c8d9587dd6cb2ff258fa019bab3e23c42295350fedbb39e8aeb4081755"
+      },
+      {
+        "bytes": 2960,
+        "path": "core/rust/crates/xiao-config/src/diagnostics.rs",
+        "sha256": "f7941598461dabd166a54319f89cdf43ddb7df8ea9ffdb25e317d79b482071f1"
+      },
+      {
+        "bytes": 1511,
+        "path": "core/rust/crates/xiao-config/src/lib.rs",
+        "sha256": "e76e44175dda06cec85af76f1dcb35e3dbe10dc2a1bf36c57c16662dd5de937f"
+      },
+      {
+        "bytes": 9116,
+        "path": "core/rust/crates/xiao-config/src/model.rs",
+        "sha256": "5486b635cb16ae31653bf631514cae468eb0eff734a9a1eae50c5f409b1cf803"
+      },
+      {
+        "bytes": 30713,
+        "path": "core/rust/crates/xiao-config/src/parser.rs",
+        "sha256": "af3571baae14e0e2dd37c0dcdb5efe012a505a73d090de62ffcf97ebdea6fd0d"
+      },
+      {
+        "bytes": 26691,
+        "path": "core/rust/crates/xiao-config/src/validation.rs",
+        "sha256": "1eab826a8a31ad4574ad5c3f017b164c576aeb8c10fc13dc20501206f91058e3"
+      },
+      {
+        "bytes": 420,
+        "path": "core/rust/crates/xiao-config/tests/README.md",
+        "sha256": "b1b646abd52b8cfaef05bd2626fcbedfe302d3b045ec15e1af4db992fc3b8b2e"
+      },
+      {
+        "bytes": 11011,
+        "path": "core/rust/crates/xiao-config/tests/d05_config.rs",
+        "sha256": "46cb177d387959427726aabeb6d4e5db69b1ba74ad97e4a7e52a680fb08e34ee"
+      },
+      {
+        "bytes": 2028,
+        "path": "core/rust/crates/xiao-config/tests/spec_snapshots.rs",
+        "sha256": "cc6518c25f5f6f15cb573c60868297dfdd20f76f54502bc006f360246eb5e6b8"
+      },
+      {
+        "bytes": 501,
+        "path": "core/rust/crates/xiao-diagnostics/Cargo.toml",
+        "sha256": "c272307cffde82f7d5175872fea77b597245313bdccf247d5370b7766c3e5017"
+      },
+      {
+        "bytes": 1166,
+        "path": "core/rust/crates/xiao-diagnostics/README.md",
+        "sha256": "d424af95228b04c03f9b717e2bff141aab443593ad262e620b368b6536b8dffa"
+      },
+      {
+        "bytes": 883,
+        "path": "core/rust/crates/xiao-diagnostics/src/README.md",
+        "sha256": "6c340dbf76f36fd230307f0e58ddd784a5e8cbcaa43a8e0e949a5c3f518664b4"
+      },
+      {
+        "bytes": 675,
+        "path": "core/rust/crates/xiao-diagnostics/src/bin/README.md",
+        "sha256": "d178e8f86c49c949feb8f0f591ee2a6a0196a23edb9a54970774242fb4f3634c"
+      },
+      {
+        "bytes": 16530,
+        "path": "core/rust/crates/xiao-diagnostics/src/bin/xiao-diagnostics.rs",
+        "sha256": "5c94c2cd5caabfda5bf7964c70deda90410516735dc42960486c2049c919a16e"
+      },
+      {
+        "bytes": 57856,
+        "path": "core/rust/crates/xiao-diagnostics/src/lib.rs",
+        "sha256": "97eb55433b444b78378de87c39669cfdef8cd03f9687525e681400d9a241b54f"
+      },
+      {
+        "bytes": 14452,
+        "path": "core/rust/crates/xiao-diagnostics/src/window.rs",
+        "sha256": "0c11d3c3533aea8ce47e1f04fcbe520d3a8635f1892e3ad4f4e3bade8724656d"
+      },
+      {
+        "bytes": 568,
+        "path": "core/rust/crates/xiao-doc-coverage-rust/Cargo.toml",
+        "sha256": "f62285d553ef1e881ed8410eee0c537ea5476ff67ed250546200eaee8c5a9874"
+      },
+      {
+        "bytes": 693,
+        "path": "core/rust/crates/xiao-doc-coverage-rust/README.md",
+        "sha256": "0cce3407175040c8d457b1ff3730716abbe261102c353c370a27a7b11600e6c4"
+      },
+      {
+        "bytes": 867,
+        "path": "core/rust/crates/xiao-doc-coverage-rust/src/README.md",
+        "sha256": "174c141bf222ee145ba039955bc675dd3c65ff9e989bedbc88b33b602f981cf5"
+      },
+      {
+        "bytes": 27485,
+        "path": "core/rust/crates/xiao-doc-coverage-rust/src/lib.rs",
+        "sha256": "b7b435c1a64b529bddcbe91103a4969906b3d76d2ad5cc11c91ee69fb7a10385"
+      },
+      {
+        "bytes": 848,
+        "path": "core/rust/crates/xiao-doc-coverage-rust/src/main.rs",
+        "sha256": "901a69e809f1448a039e8e631ac2e46ef1f2a77fe9400930d54a3095c9f0d2e0"
+      },
+      {
+        "bytes": 2514,
+        "path": "core/rust/crates/xiao-driver/Cargo.toml",
+        "sha256": "4a8ee9ea2b12018879b3f58e7fea717384131a6ee8d91f704a325ea220870b7b"
+      },
+      {
+        "bytes": 4405,
+        "path": "core/rust/crates/xiao-driver/README.md",
+        "sha256": "703a2d752c9dcb22625623fed06892686173ddb11df3981685d7a18be5aff1e1"
+      },
+      {
+        "bytes": 2423,
+        "path": "core/rust/crates/xiao-driver/examples/README.md",
+        "sha256": "e8499b0236bcea31d40975f9a96dd38af4e31d43bf5f02193bc9dbcdc473e8c1"
+      },
+      {
+        "bytes": 11277,
+        "path": "core/rust/crates/xiao-driver/examples/b1_library_performance.rs",
+        "sha256": "c951b507bf1de88315d7f0a2b6084597ebd2e5a6ead23b2ddfe8c7b4ac328410"
+      },
+      {
+        "bytes": 6495,
+        "path": "core/rust/crates/xiao-driver/examples/b1_release_diagnostic.rs",
+        "sha256": "37f6a20d714b4806b7f5bb16b613d51e8923074ac908e3a8fe8a5e1f426bf9a7"
+      },
+      {
+        "bytes": 12934,
+        "path": "core/rust/crates/xiao-driver/examples/b2_b6_performance.rs",
+        "sha256": "b74196fd3d122a03d2dde43970f76b353e06a270c2964fc1fc2d5b568518f779"
+      },
+      {
+        "bytes": 12428,
+        "path": "core/rust/crates/xiao-driver/examples/b2_numeric_performance.rs",
+        "sha256": "744d082d4c1cab255d0acb2356ceff2b4d3de4ebb84278cc0658794287473405"
+      },
+      {
+        "bytes": 720,
+        "path": "core/rust/crates/xiao-driver/examples/numeric_perf/README.md",
+        "sha256": "b024fdef7c6c2558c5bd48daa83c184942f0232abc7620903938d194584898d6"
+      },
+      {
+        "bytes": 18471,
+        "path": "core/rust/crates/xiao-driver/examples/numeric_perf/b6_cases.rs",
+        "sha256": "53b8896273de0b78999c953b9f003c326ce6af83070f9d2a8c991d38c5e1928c"
+      },
+      {
+        "bytes": 796,
+        "path": "core/rust/crates/xiao-driver/examples/numeric_perf/calibration.rs",
+        "sha256": "93ae4e4d7c6f8ca9220ff076e8825f5c803f4fc9bb39c314584d9e019a30a4f2"
+      },
+      {
+        "bytes": 5622,
+        "path": "core/rust/crates/xiao-driver/examples/numeric_perf/cases.rs",
+        "sha256": "27b25caee5202ecfba2372fb487e47cb9155a55a831e65a737c21e9ba8d85322"
+      },
+      {
+        "bytes": 5949,
+        "path": "core/rust/crates/xiao-driver/examples/numeric_perf/identity.rs",
+        "sha256": "eb6c7777f1846171758cc59fdec066c6173759166d131df7fc1a723e322adff8"
+      },
+      {
+        "bytes": 6004,
+        "path": "core/rust/crates/xiao-driver/examples/numeric_perf/memory.rs",
+        "sha256": "7da47e0dfc147a5bb72671e527718cb8c64e834642353fcfa696293a78b6890e"
+      },
+      {
+        "bytes": 2773,
+        "path": "core/rust/crates/xiao-driver/examples/numeric_perf/native.rs",
+        "sha256": "afdc94be4a6a8adc26de912f762c50b6db36dcef8efbb08c5844fcf4840b7db2"
+      },
+      {
+        "bytes": 9245,
+        "path": "core/rust/crates/xiao-driver/examples/numeric_perf/process.rs",
+        "sha256": "aa418d619c095162277c125fe5239eb63cf4c6f91d23c4f1a665884102f0acb4"
+      },
+      {
+        "bytes": 3266,
+        "path": "core/rust/crates/xiao-driver/examples/numeric_perf/worker.rs",
+        "sha256": "6a4f03e572416bf0fbd2df6b5c66410f85f117d9176e96f1b316682600763343"
+      },
+      {
+        "bytes": 1641,
+        "path": "core/rust/crates/xiao-driver/examples/perf/README.md",
+        "sha256": "ab5196624d02f6805b6124238327f543863a10c81096815e6808e76e1af2c5f4"
+      },
+      {
+        "bytes": 1162,
+        "path": "core/rust/crates/xiao-driver/examples/perf/calibration.rs",
+        "sha256": "9462427d3fd7adf52f56b7d72c77422337ec1d0fa0e79ac3c73db169e4ac7a2d"
+      },
+      {
+        "bytes": 18573,
+        "path": "core/rust/crates/xiao-driver/examples/perf/cases.rs",
+        "sha256": "23d52194ad4d1ef150ac2548facff774a497d568ad27fb380bc506bd7e641eff"
+      },
+      {
+        "bytes": 2987,
+        "path": "core/rust/crates/xiao-driver/examples/perf/memory.rs",
+        "sha256": "4e9fc78e58cddf5fa071efc69096de03108375fac8efdc832d06fa6e06b9b975"
+      },
+      {
+        "bytes": 5602,
+        "path": "core/rust/crates/xiao-driver/examples/perf/native.rs",
+        "sha256": "a7a753e819ee38d3f0cf10588b1cfbda42a9fff2b8ea91f608a8b8b9bec19a6f"
+      },
+      {
+        "bytes": 2306,
+        "path": "core/rust/crates/xiao-driver/examples/perf/run_directory.rs",
+        "sha256": "1b0acb3dc6d36f882e1d2559ecb083800b9f9cb1b7dc3cdf12d16f386018ae67"
+      },
+      {
+        "bytes": 4888,
+        "path": "core/rust/crates/xiao-driver/examples/perf/source_snapshot.rs",
+        "sha256": "0054a9fa9f0c5b7c26d138bd3fe02a26e212922650a11467b042e74d28afdecd"
+      },
+      {
+        "bytes": 3391,
+        "path": "core/rust/crates/xiao-driver/src/README.md",
+        "sha256": "e4880a28b105a5c732cce65696b53f9a868b0f3f628173bd358a5e65e3d97671"
+      },
+      {
+        "bytes": 18743,
+        "path": "core/rust/crates/xiao-driver/src/archive.rs",
+        "sha256": "9983a22b91f56e2b865ca04c43bb3ac3d661f3b440432d290f116112767ccd96"
+      },
+      {
+        "bytes": 22227,
+        "path": "core/rust/crates/xiao-driver/src/archive_closure.rs",
+        "sha256": "42f343bebc66e626ffa64a65b24e86bd31abd342184dedcc08a2129ab6343c8c"
+      },
+      {
+        "bytes": 1716,
+        "path": "core/rust/crates/xiao-driver/src/archive_output.rs",
+        "sha256": "ff81c1ef8e21ec67b4259f7b004e2be3802bb54975204c398065a9a0516020ca"
+      },
+      {
+        "bytes": 1417,
+        "path": "core/rust/crates/xiao-driver/src/archive_run.rs",
+        "sha256": "a7c0b8c097d127fe46c8bb834ab2ad13db82285f84441c4e9b4265c9a3b4e48f"
+      },
+      {
+        "bytes": 11921,
+        "path": "core/rust/crates/xiao-driver/src/b7_run_control_tests.rs",
+        "sha256": "cb6e798b32743af25d9ba8957797df953ecfed1e418447a383e97a690dff6703"
+      },
+      {
+        "bytes": 1246,
+        "path": "core/rust/crates/xiao-driver/src/bin/README.md",
+        "sha256": "99932c409a60e28eb18dedc668166d999726ef05a915003f0f268e6bb07c580f"
+      },
+      {
+        "bytes": 17850,
+        "path": "core/rust/crates/xiao-driver/src/bin/b3_env_performance.rs",
+        "sha256": "049d7b8d4a5a72b2d563df979b9592963c63c5d0572443edd3232213bc4ba749"
+      },
+      {
+        "bytes": 18694,
+        "path": "core/rust/crates/xiao-driver/src/bin/b3_log_performance.rs",
+        "sha256": "fcb486539d41df62ee8d1c18aa91402f6410a6b319bcc35058916b92b18e41e4"
+      },
+      {
+        "bytes": 1037,
+        "path": "core/rust/crates/xiao-driver/src/bin/b3_log_worker.c",
+        "sha256": "494265f328dfcf0dd558ff5430f5b49d552006ff0ab335a8ff9fb264a1324ce0"
+      },
+      {
+        "bytes": 10674,
+        "path": "core/rust/crates/xiao-driver/src/bin/b3_module_performance.rs",
+        "sha256": "0c2f9cec5995844379f8f535f799e3ce43b2b191e93f1a17c5c180b411e12585"
+      },
+      {
+        "bytes": 1325,
+        "path": "core/rust/crates/xiao-driver/src/bin/b3_module_worker.c",
+        "sha256": "111de8e40d8cc89995157fc53211c06e18ca2a5059985111cc84d5b9513c797c"
+      },
+      {
+        "bytes": 894,
+        "path": "core/rust/crates/xiao-driver/src/bin/env_perf/README.md",
+        "sha256": "fd5ddd53454e6a97d07bfb7c967366249e90432ea26abf42a186dc04487a8d38"
+      },
+      {
+        "bytes": 1624,
+        "path": "core/rust/crates/xiao-driver/src/bin/env_perf/modules.rs",
+        "sha256": "ea8b89c45095a7e2da32bff8d636a161e21ac93272f62db28754702caf9ff544"
+      },
+      {
+        "bytes": 2904,
+        "path": "core/rust/crates/xiao-driver/src/bin/env_perf/native.c",
+        "sha256": "a58d11fa8c45969300f7ba4e88803fe4d1a891b4b12e8c226379726d053ba6ef"
+      },
+      {
+        "bytes": 4772,
+        "path": "core/rust/crates/xiao-driver/src/bin/env_perf/native.rs",
+        "sha256": "be37880537d71cac0bc32a05713b9c2c904ca22a3a8f2a69954a0a11e4c6ae2f"
+      },
+      {
+        "bytes": 7258,
+        "path": "core/rust/crates/xiao-driver/src/bin/env_perf/process.rs",
+        "sha256": "0de21749f813b0c7b20e9fbeee11284b55f9875f3d084cdeaaf833bb270adc33"
+      },
+      {
+        "bytes": 2952,
+        "path": "core/rust/crates/xiao-driver/src/bin/env_perf/worker.h",
+        "sha256": "3a56f7450f14d40c9bce9942dfee489b26be61c973eecfa202520418c19fa134"
+      },
+      {
+        "bytes": 4746,
+        "path": "core/rust/crates/xiao-driver/src/bin/env_perf/workload.rs",
+        "sha256": "53caa77fc0debf6241d524a63ad9ee5c0fdbb111ad27598116c48eb8fd0390bd"
+      },
+      {
+        "bytes": 385,
+        "path": "core/rust/crates/xiao-driver/src/bin/process_child_abort.rs",
+        "sha256": "a5b9c6a4ae1ac082d7136255fb81c26bf82e460afc171a1cc1dec8b023755f8c"
+      },
+      {
+        "bytes": 1406,
+        "path": "core/rust/crates/xiao-driver/src/bin/process_child_exit7.rs",
+        "sha256": "f6665d8a754775fafc72ac2dc66d1f69a9eb4462ff2e8ba1a3cb8e07b6738ff8"
+      },
+      {
+        "bytes": 2549,
+        "path": "core/rust/crates/xiao-driver/src/bin/xiao_launcher.rs",
+        "sha256": "6951ede9dd3fa196897eab99a1b6a68927aa67acf44647097a88b3b558489a01"
+      },
+      {
+        "bytes": 17560,
+        "path": "core/rust/crates/xiao-driver/src/compatibility.rs",
+        "sha256": "4c97dc9cf9e02f50e0fad590b8ccce32f4056a3cc218f924accda5078212717c"
+      },
+      {
+        "bytes": 3854,
+        "path": "core/rust/crates/xiao-driver/src/data_dependencies.rs",
+        "sha256": "ce204e67dd838d8f2413033fe813e4f11542fce354883c68e514f5c6f9b78c20"
+      },
+      {
+        "bytes": 41890,
+        "path": "core/rust/crates/xiao-driver/src/diagnostics.rs",
+        "sha256": "1d4f70cc32d71cfc1f1ae70dd19f43271b6ad3bcabc3cacbf0c4d98552df62c9"
+      },
+      {
+        "bytes": 75408,
+        "path": "core/rust/crates/xiao-driver/src/frontend.rs",
+        "sha256": "d6e143d2fbb2b62d165a99b22c93a4174efbd04a6f83b4d1b7b33a666216ed57"
+      },
+      {
+        "bytes": 4140,
+        "path": "core/rust/crates/xiao-driver/src/lib.rs",
+        "sha256": "dc1cc43f51c4c6f91341d81c5bac53cd1001fd7898f3616af3216d7a39276fd4"
+      },
+      {
+        "bytes": 14964,
+        "path": "core/rust/crates/xiao-driver/src/module_loader.rs",
+        "sha256": "08dd62920e1f9d005e1ee37bc017428ce3391cf53a6a8e67643b331994518e16"
+      },
+      {
+        "bytes": 12777,
+        "path": "core/rust/crates/xiao-driver/src/native.rs",
+        "sha256": "2b6cf378da042d6c6113439cd4fa77a78f03deb8758972dadbd4485e2ec33c01"
+      },
+      {
+        "bytes": 8279,
+        "path": "core/rust/crates/xiao-driver/src/packages.rs",
+        "sha256": "e5144d2f9e078af271e4b1d005d0431cae77c8915ab2adfa3d4f3e50e64d0c53"
+      },
+      {
+        "bytes": 3028,
+        "path": "core/rust/crates/xiao-driver/src/protocol.rs",
+        "sha256": "147503a9e9f817e6959238e184ff893eb16acc68a1cd4e211360837f6f21a838"
+      },
+      {
+        "bytes": 2806,
+        "path": "core/rust/crates/xiao-driver/src/protocol/README.md",
+        "sha256": "1f999e5b2ebb8090ab8c9e265e03c84acb5397e6319704409aab483e8ab6774c"
+      },
+      {
+        "bytes": 3271,
+        "path": "core/rust/crates/xiao-driver/src/protocol/archive.rs",
+        "sha256": "f0bf47dfbcd8809b80d8495d5fd62293f4c2308f877c40ae220d1b1804942ff2"
+      },
+      {
+        "bytes": 23504,
+        "path": "core/rust/crates/xiao-driver/src/protocol/build.rs",
+        "sha256": "88d31401db828377f938f6d3d42582649420448f42b2f7ca85d88df151105a2d"
+      },
+      {
+        "bytes": 4909,
+        "path": "core/rust/crates/xiao-driver/src/protocol/config.rs",
+        "sha256": "f4a8f440a0eacdd532bea06988c723fffcf846f087aad37b01fa2113ec057547"
+      },
+      {
+        "bytes": 5310,
+        "path": "core/rust/crates/xiao-driver/src/protocol/frame.rs",
+        "sha256": "58a92d8142daad3201546334ad3acb7a67ba4d9f6fba0258fe034fff4fb8102b"
+      },
+      {
+        "bytes": 4930,
+        "path": "core/rust/crates/xiao-driver/src/protocol/localize.rs",
+        "sha256": "59e2d6dc02e9b329f505d4037d900d2be6ad70206e18fe9c4dee2b18738cef3c"
+      },
+      {
+        "bytes": 11595,
+        "path": "core/rust/crates/xiao-driver/src/protocol/mapping.rs",
+        "sha256": "536c8628f114f78fb0f6a4cfd6618c54163aeaea23187d24f254c64c5de5ce82"
+      },
+      {
+        "bytes": 18942,
+        "path": "core/rust/crates/xiao-driver/src/protocol/message.rs",
+        "sha256": "3c04d1551fca240d99d5acb55a856d3f13465b2a136f1376bad0b9cb230a0f13"
+      },
+      {
+        "bytes": 11392,
+        "path": "core/rust/crates/xiao-driver/src/protocol/package_view.rs",
+        "sha256": "acbae72a0d18689bc42f19e2df6d30cc878ea5849eae6023a0f6ef227dcc34fc"
+      },
+      {
+        "bytes": 24606,
+        "path": "core/rust/crates/xiao-driver/src/protocol/request.rs",
+        "sha256": "93964f0a8999a7cdfdb33559de8ab05e578dbe7cf27b4a24854823559450ac41"
+      },
+      {
+        "bytes": 40686,
+        "path": "core/rust/crates/xiao-driver/src/protocol/run.rs",
+        "sha256": "6e86e51b7eaca24d2a3f1837fabb9078b44675e6cdf327a41fa344c1bf95e305"
+      },
+      {
+        "bytes": 41832,
+        "path": "core/rust/crates/xiao-driver/src/protocol/service.rs",
+        "sha256": "a18ef917b26cd56ccb9e70f7be97be42eb68895e5905a6a88e0c5599ec195171"
+      },
+      {
+        "bytes": 5781,
+        "path": "core/rust/crates/xiao-driver/src/protocol/test.rs",
+        "sha256": "f2cc8a810bee362d65d983756617f11b9c4483b575ad0a7d3d98777648557e02"
+      },
+      {
+        "bytes": 1434,
+        "path": "core/rust/crates/xiao-driver/src/protocol/validate.rs",
+        "sha256": "4f45c31abedd49d2e40c4a279b6bc4412485dd10522a159fbf0b99f4418dd18b"
+      },
+      {
+        "bytes": 27558,
+        "path": "core/rust/crates/xiao-driver/src/protocol/verify.rs",
+        "sha256": "54080cc434a1ef15f5fbff24cdf9887537b81c967c8665c1dbb6c216881c62b3"
+      },
+      {
+        "bytes": 4779,
+        "path": "core/rust/crates/xiao-driver/src/protocol_architecture_tests.rs",
+        "sha256": "0fbde441aaef58925e2b118b5e51fe516c34da23fa767212805fc295c09e7255"
+      },
+      {
+        "bytes": 1711,
+        "path": "core/rust/crates/xiao-driver/src/protocol_main.rs",
+        "sha256": "b7df50a05fe994071e7c7c2e9980586c85f03c2392c858bf350b94088fe11c77"
+      },
+      {
+        "bytes": 8025,
+        "path": "core/rust/crates/xiao-driver/src/protocol_package_view_tests.rs",
+        "sha256": "42fbe55f62cd6f83be99ad3e442bde5c204223b8faef38d77afb2d3cf1874de4"
+      },
+      {
+        "bytes": 54232,
+        "path": "core/rust/crates/xiao-driver/src/protocol_tests.rs",
+        "sha256": "d6facf5f3a22e1d4fac6c71e97159b9e918c22b44a3f5798b7bb43a1cbc82956"
+      },
+      {
+        "bytes": 47596,
+        "path": "core/rust/crates/xiao-driver/src/run.rs",
+        "sha256": "f55afd9f12af41ea0922d892fe541a61d7ce220f68ba1bf7ccbb6e0b031f18a7"
+      },
+      {
+        "bytes": 27859,
+        "path": "core/rust/crates/xiao-driver/tests/18b_build_archive.rs",
+        "sha256": "d22d3808dd0676e128e6a5ecf17b13eb78949e1a43797b81f90af5861e1335ac"
+      },
+      {
+        "bytes": 44041,
+        "path": "core/rust/crates/xiao-driver/tests/20c_first_modules.rs",
+        "sha256": "9c3ca2e7bbcf25f4a68f51c5ba48801504a9cddf804b5ef2e4dbc2113b4f9b32"
+      },
+      {
+        "bytes": 26155,
+        "path": "core/rust/crates/xiao-driver/tests/20d_first_api.rs",
+        "sha256": "e7dfefedc1a94b7ee09b47dd4c0844364beaf5dd8533dc7147b675fa41a318f3"
+      },
+      {
+        "bytes": 34878,
+        "path": "core/rust/crates/xiao-driver/tests/20d_process_api.rs",
+        "sha256": "d3e1cc518e89851eafcf4a438e3901452ce0e10bcab01c070d06a20d73091db7"
+      },
+      {
+        "bytes": 20694,
+        "path": "core/rust/crates/xiao-driver/tests/20e_archive_wiring.rs",
+        "sha256": "d8ab9913654ff9d8e657b30182618f046e19ebd0bdd4bb77a6352226eabc7bf7"
+      },
+      {
+        "bytes": 7591,
+        "path": "core/rust/crates/xiao-driver/tests/20f_container_parameters.rs",
+        "sha256": "7dc10ff0411284e9d6899d29817048dbe761ac0a0fa6e2fd1b2d7acc8e3d4057"
+      },
+      {
+        "bytes": 5434,
+        "path": "core/rust/crates/xiao-driver/tests/20g_set_mutation.rs",
+        "sha256": "b9950ab7827f63deaa29a609301fd3ec75563de485c15b6d4e789fc9772a57aa"
+      },
+      {
+        "bytes": 6666,
+        "path": "core/rust/crates/xiao-driver/tests/20h_set_methods.rs",
+        "sha256": "9c38b7fab59d46e1d322457a615e58fcafd8c4d8939a4031ee4a27d40e75c417"
+      },
+      {
+        "bytes": 7625,
+        "path": "core/rust/crates/xiao-driver/tests/20i_indexing_and_text.rs",
+        "sha256": "f611a7978881c1b5e123e261aaf13120627fd54dcdfb414f2a6b477b7fa4439e"
+      },
+      {
+        "bytes": 3510,
+        "path": "core/rust/crates/xiao-driver/tests/20j_dynamic_dict_keys.rs",
+        "sha256": "e43a357ab54588c69adc67715e369844df548344e979743cde9434b1f876982a"
+      },
+      {
+        "bytes": 4558,
+        "path": "core/rust/crates/xiao-driver/tests/20k_dict_write.rs",
+        "sha256": "2e99a23740baf5bacab6b0463a4951620be82955aaad50b7d79ff0f7927fff3b"
+      },
+      {
+        "bytes": 7401,
+        "path": "core/rust/crates/xiao-driver/tests/20l_dict_methods.rs",
+        "sha256": "de0a5d0a3b89c90372ee927872e3de648070a63251f4a2575fd527da6141017e"
+      },
+      {
+        "bytes": 16565,
+        "path": "core/rust/crates/xiao-driver/tests/20m_text_and_path.rs",
+        "sha256": "b5d559b80984f8d83bc92477d22092a60dcc01bbd27571ec647ec85dcba84b89"
+      },
+      {
+        "bytes": 23588,
+        "path": "core/rust/crates/xiao-driver/tests/20o_b1_imp_contract.rs",
+        "sha256": "8efb0260029ecec320dbd46fba34a528fad5cc64edb01b2d1b7c62d231ea581c"
+      },
+      {
+        "bytes": 13183,
+        "path": "core/rust/crates/xiao-driver/tests/20o_b1_imp_resources.rs",
+        "sha256": "609ed448759ea0aac9d411ca6670c1148f7403fed512307977b7e1cc10bab6e2"
+      },
+      {
+        "bytes": 8838,
+        "path": "core/rust/crates/xiao-driver/tests/20o_b1_imp_vm_performance.rs",
+        "sha256": "d4cfa311997bf4631c493b08271ae060de862366170085c44ef988ad5f4f0442"
+      },
+      {
+        "bytes": 42650,
+        "path": "core/rust/crates/xiao-driver/tests/20o_b1_probe.rs",
+        "sha256": "73c48078779b4aeaedca2b8404f919fbcdcfb126b9f2228ae82080c93d84b9fd"
+      },
+      {
+        "bytes": 6331,
+        "path": "core/rust/crates/xiao-driver/tests/20o_b2_a1_identity.rs",
+        "sha256": "2016fb71ced4d5295c525534d311a91aef94d0808d325764271dfd574454dde0"
+      },
+      {
+        "bytes": 7539,
+        "path": "core/rust/crates/xiao-driver/tests/20o_b2_a_contract.rs",
+        "sha256": "d7bd28c2b2e38fbcf12f737d8f29830219ddb5b5e290b50aa1595c5627543adf"
+      },
+      {
+        "bytes": 1622,
+        "path": "core/rust/crates/xiao-driver/tests/20o_b2_a_performance_protocol.rs",
+        "sha256": "e6a38a766c0ac9135b82303c35174e9bc20d0a8311ca3755af4a967e4ad57fb3"
+      },
+      {
+        "bytes": 11460,
+        "path": "core/rust/crates/xiao-driver/tests/20o_b2_a_resources.rs",
+        "sha256": "e2284c8d27eb2f0cbfcbdcd85e2844028a908a09276df1788152bddd626be153"
+      },
+      {
+        "bytes": 701,
+        "path": "core/rust/crates/xiao-driver/tests/20o_b2_a_support/README.md",
+        "sha256": "18d2a05393ffa57528fc394c2f12eb11ab5f577708bd184fab252e1daf2cd57d"
+      },
+      {
+        "bytes": 7349,
+        "path": "core/rust/crates/xiao-driver/tests/20o_b2_a_support/mod.rs",
+        "sha256": "04200ae049e484b229d65b4300ca6803e236d1b036688b1207d0888a72051dcf"
+      },
+      {
+        "bytes": 4245,
+        "path": "core/rust/crates/xiao-driver/tests/20o_b2_a_support/replay.rs",
+        "sha256": "d7c0933f2eb8b9280b1b8540bcb23e55154e60bd93c9fe3dfb759007d722d5b2"
+      },
+      {
+        "bytes": 11975,
+        "path": "core/rust/crates/xiao-driver/tests/20o_b2_a_support/resources.rs",
+        "sha256": "20de568bcb3906ab2f861651c32cb87dba74b04172986463c195c9c1b9d2c3c4"
+      },
+      {
+        "bytes": 3267,
+        "path": "core/rust/crates/xiao-driver/tests/20o_b2_b2_divide.rs",
+        "sha256": "62f41100ed18a785e81bbfec5f6344b0b79133d6d2786fb9acfff2787785ec23"
+      },
+      {
+        "bytes": 14918,
+        "path": "core/rust/crates/xiao-driver/tests/20o_b2_b3_wrapper.rs",
+        "sha256": "5eccdabcc7587dbd6015bbbe3feaab23596b27c3cba9a98296f7ff13e59e1e5a"
+      },
+      {
+        "bytes": 9285,
+        "path": "core/rust/crates/xiao-driver/tests/20o_b2_b4_cmath_boundary.rs",
+        "sha256": "179487f69e1ebce5d0484ea544c9b608be68ac866a0f25eff7ffb189ba0725f1"
+      },
+      {
+        "bytes": 12716,
+        "path": "core/rust/crates/xiao-driver/tests/20o_b2_b4_cmath_library.rs",
+        "sha256": "8306d879c4325933997786676d141576c6aedfe0d61e7cc0272ffd661c9cc7a6"
+      },
+      {
+        "bytes": 7518,
+        "path": "core/rust/crates/xiao-driver/tests/20o_b2_b4_cmath_llvm.rs",
+        "sha256": "40ea058fbf3e2e071f7c8892fb22574e4851f4c4136bfdd2ac8ddfbea7a0faab"
+      },
+      {
+        "bytes": 20603,
+        "path": "core/rust/crates/xiao-driver/tests/20o_b2_b4_cmath_vm.rs",
+        "sha256": "3dd9c214168c84a4bb416cee85c10e5bd9c399e00c194a33eb496162dfb90207"
+      },
+      {
+        "bytes": 7976,
+        "path": "core/rust/crates/xiao-driver/tests/20o_b2_b4_frontend.rs",
+        "sha256": "cd409fb85465e31ab851ddfb0cc4d3b16588d099b4506207c8dc7d868856d1f8"
+      },
+      {
+        "bytes": 7385,
+        "path": "core/rust/crates/xiao-driver/tests/20o_b2_b4_numeric_range_routing.rs",
+        "sha256": "8c255df7a16dab5066d71893a664c5d6289ffdc2b5343b1656fb5c28ccc65206"
+      },
+      {
+        "bytes": 4201,
+        "path": "core/rust/crates/xiao-driver/tests/20o_b2_b5_versions.rs",
+        "sha256": "cc928c562d4c0da5655f7446cb623e2e3e11b590fccf32186b8d1ffbd9db7059"
+      },
+      {
+        "bytes": 6139,
+        "path": "core/rust/crates/xiao-driver/tests/20o_b2_b6_resources.rs",
+        "sha256": "741714e3477de2e9942edfd1f36d2edd2e144e2a92a2e83b8245be296509ba77"
+      },
+      {
+        "bytes": 13609,
+        "path": "core/rust/crates/xiao-driver/tests/20o_b3_args_cli.rs",
+        "sha256": "05236a56f90f8df7cb622f4c72de19200efc77eab4607760f1d5c0863e51cee0"
+      },
+      {
+        "bytes": 719,
+        "path": "core/rust/crates/xiao-driver/tests/20o_b3_args_tutorial.rs",
+        "sha256": "05a02f64a2f4f5e26fb459e4fdac0017656cd7ed341fc5f5cc2dabb253709aef"
+      },
+      {
+        "bytes": 39935,
+        "path": "core/rust/crates/xiao-driver/tests/20o_b3_carrier.rs",
+        "sha256": "1b76eb68b6fd30c4a132cafeeaa627a090c01ee9b1a11e4bb41ad32c31aa8276"
+      },
+      {
+        "bytes": 837,
+        "path": "core/rust/crates/xiao-driver/tests/20o_b3_carrier/README.md",
+        "sha256": "b86326901c6f1a9607cbdbf1eb7f3e1cf0f0762563ba627d98b7a63aec636f92"
+      },
+      {
+        "bytes": 15540,
+        "path": "core/rust/crates/xiao-driver/tests/20o_b3_carrier/concurrency.rs",
+        "sha256": "ddd3e07349fe7327832843ab274194489a7bf0b10b8cf07adb1f6c6bc5cd1340"
+      },
+      {
+        "bytes": 22958,
+        "path": "core/rust/crates/xiao-driver/tests/20o_b3_carrier/control_boundaries.rs",
+        "sha256": "ce2329f40debba598e1e7a4771eb20f9ea421b13ed7f4d4fb30ca0fd85017e1b"
+      },
+      {
+        "bytes": 12995,
+        "path": "core/rust/crates/xiao-driver/tests/20o_b3_carrier/control_native.rs",
+        "sha256": "91aacfe5609dcf6540f6259be67274e2285c680b9d191307965d24a2e0cb85b5"
+      },
+      {
+        "bytes": 6685,
+        "path": "core/rust/crates/xiao-driver/tests/20o_b3_carrier/control_pipe_windows.rs",
+        "sha256": "e6abcbc4757912dee8d52fcfc087ece1ed2e841417f2273f8c06d7b6504bea64"
+      },
+      {
+        "bytes": 14564,
+        "path": "core/rust/crates/xiao-driver/tests/20o_b3_carrier/native.rs",
+        "sha256": "c19801d3cab55986dbd5039d54ca6896cdbd8b38f9a55bea756496b2e70f1291"
+      },
+      {
+        "bytes": 24893,
+        "path": "core/rust/crates/xiao-driver/tests/20o_b3_carrier/replays.rs",
+        "sha256": "e9aea84644c4804cddb0d17e271d15b9b653d41fd73c4ff9755f746baca80187"
+      },
+      {
+        "bytes": 22272,
+        "path": "core/rust/crates/xiao-driver/tests/20o_b3_carrier/run_control.rs",
+        "sha256": "f873bdf410b9b45d40f4e28809e5cd4ec9c6b475f930c46b7fa658fe0573cc96"
+      },
+      {
+        "bytes": 35372,
+        "path": "core/rust/crates/xiao-driver/tests/20o_b3_carrier/types_ir_tac.rs",
+        "sha256": "9e9bbc502797f643ecdf716c18d9962c2b328c07d5c5bb908176ec039973f688"
+      },
+      {
+        "bytes": 715,
+        "path": "core/rust/crates/xiao-driver/tests/20o_b3_cli_tutorial.rs",
+        "sha256": "9b2c87a406a3f4c8a0c8fae75dc9f825e18d77391546775c25a84ab041b52f37"
+      },
+      {
+        "bytes": 15806,
+        "path": "core/rust/crates/xiao-driver/tests/20o_b3_env.rs",
+        "sha256": "1b24dc478dba166dc8636f6ef62ad5b86ec107a07f139b6458bd59ab8f673754"
+      },
+      {
+        "bytes": 3584,
+        "path": "core/rust/crates/xiao-driver/tests/20o_b3_env_tutorial.rs",
+        "sha256": "2168bc52835f2ccf20d06f9a5fa8f93e2478898dde326e16ec8813aa06f7a646"
+      },
+      {
+        "bytes": 5147,
+        "path": "core/rust/crates/xiao-driver/tests/20o_b3_fs_tutorial.rs",
+        "sha256": "87c9b76e1694d3cc2df0497ea2c888424812b10cd7220e1deaba7cd14a0ef88e"
+      },
+      {
+        "bytes": 11477,
+        "path": "core/rust/crates/xiao-driver/tests/20o_b3_log_native.rs",
+        "sha256": "92fc8f99c543db0f6d28df925350db13c0f765b18076ff88fcafd586d944f8e8"
+      },
+      {
+        "bytes": 2863,
+        "path": "core/rust/crates/xiao-driver/tests/20o_b3_log_tutorial.rs",
+        "sha256": "e87dba9c20b0216983ed08813827e0467f0493358ee384a193446af722cdbc84"
+      },
+      {
+        "bytes": 10810,
+        "path": "core/rust/crates/xiao-driver/tests/20o_b3_log_vm.rs",
+        "sha256": "b587db78244fd68388e07aeb4151da98e90a9023d3f7649c01bdb0e3a079ebe7"
+      },
+      {
+        "bytes": 11190,
+        "path": "core/rust/crates/xiao-driver/tests/20o_b3_time_tutorial.rs",
+        "sha256": "6c0b0c77f83957b9da2fe0e8c21934a3acf813b1a04df955ee7fdc31002a4c2f"
+      },
+      {
+        "bytes": 21483,
+        "path": "core/rust/crates/xiao-driver/tests/20o_b4_carrier.rs",
+        "sha256": "af7f631d63edb81c47893251ef7c6000111f5dc3d35e84d592340f0f469f1e9f"
+      },
+      {
+        "bytes": 417,
+        "path": "core/rust/crates/xiao-driver/tests/20o_b4_carrier/README.md",
+        "sha256": "95514f79b0cbdd852ac0946daacfaa814ff0c6d863c8c40dd1a56f4d7c7225e3"
+      },
+      {
+        "bytes": 2336,
+        "path": "core/rust/crates/xiao-driver/tests/20o_b4_carrier/data.xiao",
+        "sha256": "f9e7874c4c18ed0db3e60551f090425dafffcffc45322c3575d35f349f915d5f"
+      },
+      {
+        "bytes": 4905,
+        "path": "core/rust/crates/xiao-driver/tests/20o_b4_carrier/isolation.rs",
+        "sha256": "11967505030f80715a5270411c99b37dbd7a9c3c381c1820306fda86482378d2"
+      },
+      {
+        "bytes": 6344,
+        "path": "core/rust/crates/xiao-driver/tests/20o_b4_carrier/native.rs",
+        "sha256": "51b96657244316bcc7dc7e0af99383fafc40de192b4421cbc7e2e8e59bd831ac"
+      },
+      {
+        "bytes": 1132,
+        "path": "core/rust/crates/xiao-driver/tests/20o_b4_tutorial.rs",
+        "sha256": "447a9b49d967bc8e0034c57e0854bc06ca00299b019d181d06efdf1ad54c7cd6"
+      },
+      {
+        "bytes": 4392,
+        "path": "core/rust/crates/xiao-driver/tests/20o_b5_carrier.rs",
+        "sha256": "8fd5db7b3ffd9b67e37206231356ca3e135a8fec6199ba0b920f66cf61d4fdd4"
+      },
+      {
+        "bytes": 416,
+        "path": "core/rust/crates/xiao-driver/tests/20o_b5_carrier/README.md",
+        "sha256": "72bdcadb75b49c2e335d955768c54acecf2e3df79303d152afe336de8fe4b182"
+      },
+      {
+        "bytes": 6589,
+        "path": "core/rust/crates/xiao-driver/tests/20o_b5_carrier/isolation.rs",
+        "sha256": "aa0f2f131c5c93a5dbe00aef86200cd7a11ce6c75f12acdef6b2a8b9fd2dbbcf"
+      },
+      {
+        "bytes": 3879,
+        "path": "core/rust/crates/xiao-driver/tests/20o_b5_carrier/numeric.xiao",
+        "sha256": "94ec7ea71adbe61a485f40249465a79348368952331745e8bff898c9da02bbcf"
+      },
+      {
+        "bytes": 7926,
+        "path": "core/rust/crates/xiao-driver/tests/20o_b5_carrier/types.rs",
+        "sha256": "b9cb5ac68d2be8e7016d90e3c0424c2bf8084db26faa764598372d5d65b8a852"
+      },
+      {
+        "bytes": 1242,
+        "path": "core/rust/crates/xiao-driver/tests/20o_b5_tutorial.rs",
+        "sha256": "24fba97b706c9e71b83829372e92d1e7ead26a11373d3578a06174c622f9648e"
+      },
+      {
+        "bytes": 5506,
+        "path": "core/rust/crates/xiao-driver/tests/20o_b6_carrier.rs",
+        "sha256": "5108e2c9ba162ee928cd2f54d47ceff96ac476ce52eae4d62800c03c9fe62527"
+      },
+      {
+        "bytes": 577,
+        "path": "core/rust/crates/xiao-driver/tests/20o_b6_carrier/README.md",
+        "sha256": "3b09f5de063570ff762d4333a5d34078f5040ba734d1532b6cc61323e9a93241"
+      },
+      {
+        "bytes": 7984,
+        "path": "core/rust/crates/xiao-driver/tests/20o_b6_carrier/isolation.rs",
+        "sha256": "b50c00b8e0e4c3bdc3829b9667a38291ea3c607856921d62d72c8709839a64df"
+      },
+      {
+        "bytes": 2835,
+        "path": "core/rust/crates/xiao-driver/tests/20o_b6_carrier/tools.xiao",
+        "sha256": "92ae10504a848d436ae13b7764cd002d77c42bcfbaa5aae312eeda57e5e6ee07"
+      },
+      {
+        "bytes": 8061,
+        "path": "core/rust/crates/xiao-driver/tests/20o_b6_carrier/types.rs",
+        "sha256": "29a2c652ee1a9f82624945c68a45f7618f1d2041478a003b2b0de1127a0fc2c8"
+      },
+      {
+        "bytes": 1217,
+        "path": "core/rust/crates/xiao-driver/tests/20o_b6_tutorial.rs",
+        "sha256": "e0f5a216c6d871d591e79014f73c21d3502b3e29d301de18b5a68c74a1bede3f"
+      },
+      {
+        "bytes": 11568,
+        "path": "core/rust/crates/xiao-driver/tests/20o_b7_carrier.rs",
+        "sha256": "8115f1c1cdea2dfd912f20e49f26e0b10aefe2a60d5eb6f5203bfc60aaf953f5"
+      },
+      {
+        "bytes": 4486,
+        "path": "core/rust/crates/xiao-driver/tests/20o_b7_tutorial.rs",
+        "sha256": "b0927b98d9c9b1e73a2bc9351b63ec9d24fa2b242191a2b02376254d08f5a380"
+      },
+      {
+        "bytes": 25059,
+        "path": "core/rust/crates/xiao-driver/tests/20o_b7_vm.rs",
+        "sha256": "18e382efe5ba0a3da7789d0496596196c97d8e61c12e6e810cb8672750c31659"
+      },
+      {
+        "bytes": 26906,
+        "path": "core/rust/crates/xiao-driver/tests/20o_b8_vm.rs",
+        "sha256": "1ebb29850e5b0e2d0e9d0a1c57a11d919ae2b3289ce43f7a3e84fbae38b50a84"
+      },
+      {
+        "bytes": 9848,
+        "path": "core/rust/crates/xiao-driver/tests/20o_static_float_equality.rs",
+        "sha256": "264dc42ec475ffe07ba4092897046e61cc23f05cb54628d47caa82752945318a"
+      },
+      {
+        "bytes": 16570,
+        "path": "core/rust/crates/xiao-driver/tests/22b_concurrency_wiring.rs",
+        "sha256": "33f9e60d129e3f47f46bfceeba7d19aa4947352fa9fd8a8de14e599981386390"
+      },
+      {
+        "bytes": 3316,
+        "path": "core/rust/crates/xiao-driver/tests/22c_runtime_gates.rs",
+        "sha256": "6b1740e4fbce21e9c781efc549a439c858a7287644500803bbcab43ebdd73f41"
+      },
+      {
+        "bytes": 34787,
+        "path": "core/rust/crates/xiao-driver/tests/22c_vm_concurrency.rs",
+        "sha256": "72421074094eec94f02a2e89d5f38bafe7517ec91fb69a4f400e3fd76d6902eb"
+      },
+      {
+        "bytes": 44803,
+        "path": "core/rust/crates/xiao-driver/tests/22d_llvm_concurrency.rs",
+        "sha256": "e8bebe6c2a8d8d6fd8a2b2107592d2540e239b537b95c35d0b07f52276a5c497"
+      },
+      {
+        "bytes": 20583,
+        "path": "core/rust/crates/xiao-driver/tests/22e_release.rs",
+        "sha256": "d76db44030bb846a6f718632f5d3c3e7e834a561383acf4c7978f922a2ba5271"
+      },
+      {
+        "bytes": 9329,
+        "path": "core/rust/crates/xiao-driver/tests/README.md",
+        "sha256": "ae65025802821a73b8af4830bfa5c16c70101313acbe5b96852ab1b5b2892483"
+      },
+      {
+        "bytes": 3856,
+        "path": "core/rust/crates/xiao-driver/tests/artifact_size_regression.rs",
+        "sha256": "63f9ac69b8cffe25f8fd76cbb98387da7d78f2236d43daff326a5c698bec5d07"
+      },
+      {
+        "bytes": 5696,
+        "path": "core/rust/crates/xiao-driver/tests/b0_c_driver.rs",
+        "sha256": "16ff6c823c98ce9746dc20208b516d470c74ad83501886df607fb63f9c06b76b"
+      },
+      {
+        "bytes": 5783,
+        "path": "core/rust/crates/xiao-driver/tests/b0_d_exit_codes.rs",
+        "sha256": "7f08058903d3456e7591c7191d48caf8373b803c96f425b7e10285fb83e20d79"
+      },
+      {
+        "bytes": 35208,
+        "path": "core/rust/crates/xiao-driver/tests/c20_capability_probe.rs",
+        "sha256": "199e5a5b0dee991dd291b0d7aac42a1fa40d6033faaeedb35cbeff1e2bace795"
+      },
+      {
+        "bytes": 7905,
+        "path": "core/rust/crates/xiao-driver/tests/compatibility_matrix.rs",
+        "sha256": "ca946a47bebef660b09dbb679aaeb484bb0f3ae06cc1fc054012ea7281061825"
+      },
+      {
+        "bytes": 1001,
+        "path": "core/rust/crates/xiao-driver/tests/concurrency_closure/README.md",
+        "sha256": "8164f6029450abebd4cddc22f8612b1faa74467218ea067871cd23308c4f7cd9"
+      },
+      {
+        "bytes": 8375,
+        "path": "core/rust/crates/xiao-driver/tests/concurrency_closure/fixtures.rs",
+        "sha256": "6f2d6c3365076d7eefc2475e29373044a53e8179a7176412e7744a49ae690f9d"
+      },
+      {
+        "bytes": 1231,
+        "path": "core/rust/crates/xiao-driver/tests/concurrency_closure/layout.c",
+        "sha256": "c1949fdbc98974ddc603e6b808f19a1a901ff98986218bd7668617e5455e141e"
+      },
+      {
+        "bytes": 13134,
+        "path": "core/rust/crates/xiao-driver/tests/concurrency_closure/release_trace.rs",
+        "sha256": "498ac0bd4ea426d701a016995ddadfe820e8e8b5a7a0296818b07331fb304205"
+      },
+      {
+        "bytes": 5353,
+        "path": "core/rust/crates/xiao-driver/tests/cross_platform_release.rs",
+        "sha256": "e2a3270c46adb0a192a238e18f54c29380c4cf2626b7ff7fbead91324be7c542"
+      },
+      {
+        "bytes": 19979,
+        "path": "core/rust/crates/xiao-driver/tests/d17c_archive.rs",
+        "sha256": "5541b78f5a10e9cb05d29c45d4ea1ced90f230cfc86134fb26d7f0993ad33259"
+      },
+      {
+        "bytes": 49132,
+        "path": "core/rust/crates/xiao-driver/tests/d19a_differential.rs",
+        "sha256": "31f0215915268f5627a9eb405615b313516187d79ae9fc4f1c0e2e2c4865f7be"
+      },
+      {
+        "bytes": 9679,
+        "path": "core/rust/crates/xiao-driver/tests/d19a_regression.rs",
+        "sha256": "7df688c3884eb822ffdb8759a2f6ef3a110986da290f7bb90bb8a47386aac751"
+      },
+      {
+        "bytes": 12860,
+        "path": "core/rust/crates/xiao-driver/tests/eighth_batch.rs",
+        "sha256": "fb94c232d3590e12dfca88d7858f160074ba8a8a1b1e933b67742e18531148b3"
+      },
+      {
+        "bytes": 17272,
+        "path": "core/rust/crates/xiao-driver/tests/i4a2_module_loading.rs",
+        "sha256": "eedb04ac6ea7b76af8c14ccb3718b024690e954264f2f05ad373ab9a455c290c"
+      },
+      {
+        "bytes": 4874,
+        "path": "core/rust/crates/xiao-driver/tests/i4a2_retry.rs",
+        "sha256": "8a0094a86978fd5267358bdabe4b36124fdb4f978779d87f5fb7b685d40da937"
+      },
+      {
+        "bytes": 15545,
+        "path": "core/rust/crates/xiao-driver/tests/i4b_session.rs",
+        "sha256": "3e0a81f23cf10ff80255fdc6693229735f258f1fd5151bbfbf51a81fb4564d54"
+      },
+      {
+        "bytes": 13587,
+        "path": "core/rust/crates/xiao-driver/tests/n0_a_native_driver.rs",
+        "sha256": "18886138cd3ccc9735a4b06ac5ea13c9fad8618d0eb32c05b7f452283630df15"
+      },
+      {
+        "bytes": 21129,
+        "path": "core/rust/crates/xiao-driver/tests/n0_b_dynamic_native.rs",
+        "sha256": "3626095732f423b60afea8bde6398bf0d2b3467d56e9fde513d22ebe8b960593"
+      },
+      {
+        "bytes": 7317,
+        "path": "core/rust/crates/xiao-driver/tests/native_benchmark_probe.rs",
+        "sha256": "59bb2255597b9efe79b83cbfc45039270769a25bdf4ec5d31ff7960a1751540f"
+      },
+      {
+        "bytes": 3320,
+        "path": "core/rust/crates/xiao-driver/tests/ninth_batch.rs",
+        "sha256": "8b0c6bec38edb6a7a25e106d39c1cc06bd66063e9cbfd6f6574fa33c2a95f66c"
+      },
+      {
+        "bytes": 5689,
+        "path": "core/rust/crates/xiao-driver/tests/release_report.rs",
+        "sha256": "f85b2364b8ff911671a7dfffaf85db39a052766962d91ef5612f1816ef73b450"
+      },
+      {
+        "bytes": 8146,
+        "path": "core/rust/crates/xiao-driver/tests/seventh_batch.rs",
+        "sha256": "14d6a2c310d1c136115a28176fe608aebe9dacf55b2f47032a865b4fa8bef54b"
+      },
+      {
+        "bytes": 790,
+        "path": "core/rust/crates/xiao-driver/tests/support/README.md",
+        "sha256": "7c07c8af19171db47045f7daf41dee792c15e187c9fbaf7d4df002bb2b29e9bf"
+      },
+      {
+        "bytes": 967,
+        "path": "core/rust/crates/xiao-driver/tests/support/b1_imp.rs",
+        "sha256": "7d05056093030e82d231b8b928384c60149f768631f27551758714c123377302"
+      },
+      {
+        "bytes": 1043,
+        "path": "core/rust/crates/xiao-driver/tests/support/b1_release.rs",
+        "sha256": "e502bec3a106bbfce00d6628731508e81eab49f8a79875ae716284933677c048"
+      },
+      {
+        "bytes": 4914,
+        "path": "core/rust/crates/xiao-driver/tests/support/b2_divide.rs",
+        "sha256": "d415a042fd4b8e21e7f56ffa4cac53d22c62ab86753b14273dcbd3e4a61dfbcf"
+      },
+      {
+        "bytes": 11134,
+        "path": "core/rust/crates/xiao-driver/tests/support/b3_args_cli_native.rs",
+        "sha256": "53ba4e802678efbfa249a4797ca341753b97a0e39ac4af8d373a1cdc195f60d5"
+      },
+      {
+        "bytes": 5751,
+        "path": "core/rust/crates/xiao-driver/tests/support/b3_env_artifact.rs",
+        "sha256": "d5f8e5aea31d72eced99fabeb9b995ac252877f42464e12bc84a52069cef433c"
+      },
+      {
+        "bytes": 4321,
+        "path": "core/rust/crates/xiao-driver/tests/support/b3_env_control.c",
+        "sha256": "d7b444c0ba9deca1ef006cf25c264d1f1f90f6fe47b925add414b7e19f4b07ab"
+      },
+      {
+        "bytes": 27481,
+        "path": "core/rust/crates/xiao-driver/tests/support/b3_env_native.rs",
+        "sha256": "c4f1bb2c40471e628d555b581dfaacfe99d8710d069b6f2bee691538ab680ad8"
+      },
+      {
+        "bytes": 7967,
+        "path": "core/rust/crates/xiao-driver/tests/support/b3_fs_native.rs",
+        "sha256": "50410d1dae9dde2970ec6f8f7e5ade41f1456655ad81820af19a09989adedc34"
+      },
+      {
+        "bytes": 7519,
+        "path": "core/rust/crates/xiao-driver/tests/support/b3_log_native.rs",
+        "sha256": "47cc60b41b31f1bdfd01c8cd4067a352d9a7e92668d1786a00949938def1b68c"
+      },
+      {
+        "bytes": 10223,
+        "path": "core/rust/crates/xiao-driver/tests/support/b3_tutorial.rs",
+        "sha256": "efa986045ac6d5db6ce55f5ce7e41888fda0b09d2691880583acaffa05b5d52d"
+      },
+      {
+        "bytes": 5652,
+        "path": "core/rust/crates/xiao-driver/tests/support/b3_tutorial_artifact.rs",
+        "sha256": "a303843a36720dade987a240a9a6057a7edd8afa6586a32b1ad2107f712a3fce"
+      },
+      {
+        "bytes": 3872,
+        "path": "core/rust/crates/xiao-driver/tests/support/b3_tutorial_native.rs",
+        "sha256": "33698ea7fbb0ded0e821e810f9a14130c122d67dae43ff9b3f0e86709f122574"
+      },
+      {
+        "bytes": 2476,
+        "path": "core/rust/crates/xiao-driver/tests/support/b4_cmath_harness.c",
+        "sha256": "910b3e2f705d6407337aaf414a3defa23f0a60b6c302e85f524c78a38df1d817"
+      },
+      {
+        "bytes": 5739,
+        "path": "core/rust/crates/xiao-driver/tests/support/b4_cmath_library_native.rs",
+        "sha256": "dbdbe6f6b761f47e8d0b2c8b6c1aff2259e5cc95d2c58ab0e209da226f22f5cf"
+      },
+      {
+        "bytes": 15968,
+        "path": "core/rust/crates/xiao-driver/tests/support/b4_cmath_native.rs",
+        "sha256": "bf70500d2973cc256df11618e5348f2fd04b20e2d62aad59b1927a8a42800325"
+      },
+      {
+        "bytes": 3905,
+        "path": "core/rust/crates/xiao-driver/tests/support/b4_tutorial.rs",
+        "sha256": "3741525dd88a8ab82e52ceebb8302d66ba043a6a88a3fdcbc7d4475a5d3ac9e9"
+      },
+      {
+        "bytes": 3825,
+        "path": "core/rust/crates/xiao-driver/tests/support/b5_tutorial.rs",
+        "sha256": "bfbe1aa2377ae28e7aef656003700dd044354edf1309c9fda668c46ca4e2f85d"
+      },
+      {
+        "bytes": 3883,
+        "path": "core/rust/crates/xiao-driver/tests/support/b6_tutorial.rs",
+        "sha256": "e5b74a56a6142188e5be98396c3ac1ec02603259f838d0fbc2e4078cf510ab5d"
+      },
+      {
+        "bytes": 23694,
+        "path": "core/rust/crates/xiao-driver/tests/support/b8_carrier.rs",
+        "sha256": "05915fcd3605c4694fd6a3516e982de5995bff5c713d5ee53555b29c4a77af13"
+      },
+      {
+        "bytes": 5572,
+        "path": "core/rust/crates/xiao-driver/tests/support/float_equality.rs",
+        "sha256": "44fae51391e695c3bde60f43ce46a9666e48c9884e01661d527cb81274a35bbc"
+      },
+      {
+        "bytes": 6576,
+        "path": "core/rust/crates/xiao-driver/tests/support/tutorial_execution.rs",
+        "sha256": "f3659d711dfb06472c85ef5cc32c0686b27284367dff5a761f635b79d6b4cb8a"
+      },
+      {
+        "bytes": 4907,
+        "path": "core/rust/crates/xiao-driver/tests/support/value_slot_carrier.rs",
+        "sha256": "39e8fbb47b23ddd03e09481a47de88e7b651a87bbc62a9ee0458bd16aa137b1a"
+      },
+      {
+        "bytes": 11859,
+        "path": "core/rust/crates/xiao-driver/tests/support/value_slot_carrier_products.rs",
+        "sha256": "b526f1347dc10b8fdfcf3a718fbf8db7f414781e3abb2711d2fe6ee1b849eb3e"
+      },
+      {
+        "bytes": 2303,
+        "path": "core/rust/crates/xiao-driver/tests/u0_frontend.rs",
+        "sha256": "f6284da58638352fde11485376e9238cad04b0be6c1b0e77acb2b0e726988ec8"
+      },
+      {
+        "bytes": 11075,
+        "path": "core/rust/crates/xiao-driver/tests/x0_a_protocol.rs",
+        "sha256": "a48148a4e3f9f83d3248ac271749fec5c0f4b6931f579be80fb7498735206d50"
+      },
+      {
+        "bytes": 899,
+        "path": "core/rust/crates/xiao-driver/tests/y3_selector_plan.rs",
+        "sha256": "5ca6905a743bd9416f18f2533affb66303deaa28052aa4aa5a5b0467a95531d9"
+      },
+      {
+        "bytes": 423,
+        "path": "core/rust/crates/xiao-i18n/Cargo.toml",
+        "sha256": "fa840f694e84df217957b26a99b4286fbdc1642af80ec39c5c112c2b92ceb3f3"
+      },
+      {
+        "bytes": 704,
+        "path": "core/rust/crates/xiao-i18n/README.md",
+        "sha256": "5c3fa71dfc054745f36635fb3e5ef6273cfde897957a71add56bda4e883de47c"
+      },
+      {
+        "bytes": 391,
+        "path": "core/rust/crates/xiao-i18n/src/README.md",
+        "sha256": "e3cb1b06130020b586ac9ee42402aece09f13b2d9414f772831a2567d8657880"
+      },
+      {
+        "bytes": 41531,
+        "path": "core/rust/crates/xiao-i18n/src/language_pack.rs",
+        "sha256": "4a0203ce4b90747fac5e64aed1ff1ace1b0df7a781c5c84bf8fe6dfb2583bcfd"
+      },
+      {
+        "bytes": 55837,
+        "path": "core/rust/crates/xiao-i18n/src/lib.rs",
+        "sha256": "7d40fd138f4fc05afaf6d276c0c5c7bd3d7930d7d5d72b2870373aac332187d3"
+      },
+      {
+        "bytes": 432,
+        "path": "core/rust/crates/xiao-i18n/tests/README.md",
+        "sha256": "a305615f03667dd316687cc6b60a2e0cbbcfa39fa9b7c92da5e0e34240b5d7e7"
+      },
+      {
+        "bytes": 4806,
+        "path": "core/rust/crates/xiao-i18n/tests/catalog.rs",
+        "sha256": "5a695484e41ea3bb231c1faf802d10cb26549367de3ba377773a1e7962e09b54"
+      },
+      {
+        "bytes": 11784,
+        "path": "core/rust/crates/xiao-i18n/tests/language_pack.rs",
+        "sha256": "a8fd370324a0da8bb0a4eeb05d2b599363d22923f6745442891c62257737070f"
+      },
+      {
+        "bytes": 387,
+        "path": "core/rust/crates/xiao-intrinsics/Cargo.toml",
+        "sha256": "574585c2aca187cfd4f64b65e486b837d66433b5e51459765b98ce52d9c3d640"
+      },
+      {
+        "bytes": 1120,
+        "path": "core/rust/crates/xiao-intrinsics/README.md",
+        "sha256": "372c8cbd51f21e2550ec5274ecd863e612058f7e95cc194164445e6738812554"
+      },
+      {
+        "bytes": 30198,
+        "path": "core/rust/crates/xiao-intrinsics/build.rs",
+        "sha256": "eaa091b3ab948b92703e5758e15b81a47a0b88a34e3dabdb0bd80a285fa0dd97"
+      },
+      {
+        "bytes": 70025,
+        "path": "core/rust/crates/xiao-intrinsics/intrinsics.json",
+        "sha256": "7b19c7cd9f9e511deeffd624072173d52fa5060b50f34921124240e9d95c1ec6"
+      },
+      {
+        "bytes": 472,
+        "path": "core/rust/crates/xiao-intrinsics/src/README.md",
+        "sha256": "b00d4d83416b512eaf31995150e06f84c932f2e5aec2fcbb8eed8eebd34b8de0"
+      },
+      {
+        "bytes": 51942,
+        "path": "core/rust/crates/xiao-intrinsics/src/lib.rs",
+        "sha256": "369985621e5ae32235f14e7ca8dd69e9fd9f84c2092e9f32fd32c67f50f9268d"
+      },
+      {
+        "bytes": 719,
+        "path": "core/rust/crates/xiao-ir/Cargo.toml",
+        "sha256": "2364b42d1976c3b3ed94def3bca69e6c4a6f5d73f020f9cf0ceadbf9a9c7b643"
+      },
+      {
+        "bytes": 1793,
+        "path": "core/rust/crates/xiao-ir/README.md",
+        "sha256": "5e4be4eb313c75f931bccbac7ae38ab93dfe097ee0230ae2887a9b3b295ec91f"
+      },
+      {
+        "bytes": 800,
+        "path": "core/rust/crates/xiao-ir/src/README.md",
+        "sha256": "c898c30931413a405b171bcc887a4891e8727b3f4d62813895609d13a2672c75"
+      },
+      {
+        "bytes": 2633,
+        "path": "core/rust/crates/xiao-ir/src/concurrency_features.rs",
+        "sha256": "13f28958be28d25123bf56ca5d69a3311cfe2fbb381eefe1e72f9d7278625473"
+      },
+      {
+        "bytes": 1519,
+        "path": "core/rust/crates/xiao-ir/src/lib.rs",
+        "sha256": "a9e5aaef7006cda7fbc4156489b76980ef787ec84560c8691fb4861c9770ab01"
+      },
+      {
+        "bytes": 69904,
+        "path": "core/rust/crates/xiao-ir/src/lower.rs",
+        "sha256": "93620e1f53ac437303a2b3b5675ecfad6f3a88e4d66abde82417c61f459f47d8"
+      },
+      {
+        "bytes": 36535,
+        "path": "core/rust/crates/xiao-ir/src/model.rs",
+        "sha256": "1bc000cb3c0d30bf91630d21bcf3924dc5167b4f52fd2acdcedb82863451a206"
+      },
+      {
+        "bytes": 1950,
+        "path": "core/rust/crates/xiao-ir/src/snapshot.rs",
+        "sha256": "c8c43572878ee962e3d23404781453babd29182b5a69fb615e7d73faa8f5d01e"
+      },
+      {
+        "bytes": 8716,
+        "path": "core/rust/crates/xiao-ir/src/tables.rs",
+        "sha256": "d2a05315299377b0441327c20d53ddcfffd70969d4c29c3616f3beac46da02be"
+      },
+      {
+        "bytes": 48799,
+        "path": "core/rust/crates/xiao-ir/src/validate.rs",
+        "sha256": "a8dcc8cc520f4a77b467e018c4e07eae4b1d6d148b461c0a84639c683b0cc400"
+      },
+      {
+        "bytes": 734,
+        "path": "core/rust/crates/xiao-ir/tests/README.md",
+        "sha256": "702b54fa3478777cf3bed0078ddd4f2a6a0ad7a4f35985d633c7708556a27c61"
+      },
+      {
+        "bytes": 3261,
+        "path": "core/rust/crates/xiao-ir/tests/fuzz_snapshots.rs",
+        "sha256": "9aafa777e4ba7e4b429dab1675b9b11b6bca4ae01349f72497cc029a9448670d"
+      },
+      {
+        "bytes": 5735,
+        "path": "core/rust/crates/xiao-ir/tests/r2_release_reconciliation.rs",
+        "sha256": "ac00f240072fd4d2042e689b342169a8e5e39263f126cd2fa9c110862d9b1edc"
+      },
+      {
+        "bytes": 8089,
+        "path": "core/rust/crates/xiao-ir/tests/structure_snapshots.rs",
+        "sha256": "2626993bc0c633bef5f542221ccaa14d6acfbab9e2c935d5afe15623af5d62ce"
+      },
+      {
+        "bytes": 12346,
+        "path": "core/rust/crates/xiao-ir/tests/u0_ir.rs",
+        "sha256": "b1d15f4e0695d23f4202e1bc9a73ca975d98b6b0398efc5ec1681d3a26b9628d"
+      },
+      {
+        "bytes": 539,
+        "path": "core/rust/crates/xiao-lifetime/Cargo.toml",
+        "sha256": "f33b4c734ccd023e04530ee6b4277d70a3a92008403ed5c9911e482350a6bc34"
+      },
+      {
+        "bytes": 1839,
+        "path": "core/rust/crates/xiao-lifetime/README.md",
+        "sha256": "30fcff2be37771de2369223b552e70d3109dc98830d9d3bf3453999b9387f9ea"
+      },
+      {
+        "bytes": 406,
+        "path": "core/rust/crates/xiao-lifetime/src/README.md",
+        "sha256": "0841889e08684025b87d2e0574c1b9961e94f7c9bbbbe11dba8ed1fd22206586"
+      },
+      {
+        "bytes": 8637,
+        "path": "core/rust/crates/xiao-lifetime/src/diagnostics.rs",
+        "sha256": "509ecda8e8c3dd3cb7680dd460cff869c92b622160bfb15124700877368f9858"
+      },
+      {
+        "bytes": 90707,
+        "path": "core/rust/crates/xiao-lifetime/src/escape.rs",
+        "sha256": "8bb2e8857bea0d71d4f11f7411e31d3f8ce5c4dcdc70257ef7d29593b0e6ed11"
+      },
+      {
+        "bytes": 9667,
+        "path": "core/rust/crates/xiao-lifetime/src/graph.rs",
+        "sha256": "635658a14c1dd4b96707a9760537e0ad494b96cfac9690e484b0f78b47dda15c"
+      },
+      {
+        "bytes": 6581,
+        "path": "core/rust/crates/xiao-lifetime/src/lib.rs",
+        "sha256": "0a5fa973adec2784c97101344983ac2c73c2cba2cdf3b48efe93b37757246386"
+      },
+      {
+        "bytes": 55556,
+        "path": "core/rust/crates/xiao-lifetime/src/model.rs",
+        "sha256": "5f10075c29e8485be2f7c51824b31b86824b286ef60704a860451a9a5c96f363"
+      },
+      {
+        "bytes": 6285,
+        "path": "core/rust/crates/xiao-lifetime/src/release.rs",
+        "sha256": "4643d0d6ab995152355a49069ad23004280d651c159a4342c0fa19ffc498361b"
+      },
+      {
+        "bytes": 651,
+        "path": "core/rust/crates/xiao-lifetime/tests/README.md",
+        "sha256": "98c8075c0eb17c086c629edb63126bcedc22966e6da933088da8dfa8b760c288"
+      },
+      {
+        "bytes": 33901,
+        "path": "core/rust/crates/xiao-lifetime/tests/a06_lifetime.rs",
+        "sha256": "55223190e3ae62ecdf7137078136ce4d79b594a42fc0c8e6e33c2a16241effa6"
+      },
+      {
+        "bytes": 390,
+        "path": "core/rust/crates/xiao-lock/Cargo.toml",
+        "sha256": "1ab694510acd758148f5faa23e2ba34ba0c5107ed179852f21f1d5377f8c0d64"
+      },
+      {
+        "bytes": 480,
+        "path": "core/rust/crates/xiao-lock/README.md",
+        "sha256": "f6306da0658a4bc602e2a76cf943a32cbb013b5d549543fa0c7e2d99b1aebdbd"
+      },
+      {
+        "bytes": 280,
+        "path": "core/rust/crates/xiao-lock/src/README.md",
+        "sha256": "032190cddb8f39f950ba10a796af645ed43bc2887e7085df003978d11d67c254"
+      },
+      {
+        "bytes": 9460,
+        "path": "core/rust/crates/xiao-lock/src/lib.rs",
+        "sha256": "4b6dee652cdb2f04e9213f8c851e4b01fa83d2548e3889c59bc3500feb033630"
+      },
+      {
+        "bytes": 510,
+        "path": "core/rust/crates/xiao-modules/Cargo.toml",
+        "sha256": "69a0a9a50400651285260da460b4509d10c88e63742048e97b41b5692cca3f0a"
+      },
+      {
+        "bytes": 1042,
+        "path": "core/rust/crates/xiao-modules/README.md",
+        "sha256": "558196f3e0a17e6637ed54bf3fe72c0f3173e74eb47dd1c853262a852185e317"
+      },
+      {
+        "bytes": 537,
+        "path": "core/rust/crates/xiao-modules/src/README.md",
+        "sha256": "48214140651b1257d90549320987b96f1c57c63315530347a0c6f2abde665080"
+      },
+      {
+        "bytes": 883,
+        "path": "core/rust/crates/xiao-modules/src/diagnostics.rs",
+        "sha256": "0880fe57ccd2bc9896636d0e2290ea91e82d9744649e497f09de711c1ff4e79d"
+      },
+      {
+        "bytes": 15205,
+        "path": "core/rust/crates/xiao-modules/src/discovery.rs",
+        "sha256": "32d5580cfda9c6d1653983a7486f906cc94d641ef7abe7b89e01b12c181df210"
+      },
+      {
+        "bytes": 1154,
+        "path": "core/rust/crates/xiao-modules/src/lib.rs",
+        "sha256": "3ab4fb6338abe4672c8e7edc6ada2ad235db1f0021dc59778b58bd014ce68339"
+      },
+      {
+        "bytes": 8285,
+        "path": "core/rust/crates/xiao-modules/src/model.rs",
+        "sha256": "99df5843a6e12abe37b2947c493f677358f3a150baa721fdf1e2e37f9209c776"
+      },
+      {
+        "bytes": 46840,
+        "path": "core/rust/crates/xiao-modules/src/resolver.rs",
+        "sha256": "9ddd32dc9bae5e4695cf422819a5e2e00da2815ea36077a74191be03900837dd"
+      },
+      {
+        "bytes": 766,
+        "path": "core/rust/crates/xiao-modules/tests/README.md",
+        "sha256": "2ae96fdd9f4019d342912141869217ea1b0000fb2a8a30496dfcb2f42d860c12"
+      },
+      {
+        "bytes": 1802,
+        "path": "core/rust/crates/xiao-modules/tests/c05_tables.rs",
+        "sha256": "ff23947cfa1182a494b7780fe18c5e96282258ec3be899137b1ea190ec6d13ae"
+      },
+      {
+        "bytes": 16285,
+        "path": "core/rust/crates/xiao-modules/tests/d0_modules.rs",
+        "sha256": "1f4fa75142d4041e51018f20faeb509a9a370a112eb4cef5634f5d98dc804172"
+      },
+      {
+        "bytes": 495,
+        "path": "core/rust/crates/xiao-optimizer/Cargo.toml",
+        "sha256": "c56e6d541e4e6565fd9d92ef481bed6ce8d74f6a660393e0bddd9faf358e82c8"
+      },
+      {
+        "bytes": 1075,
+        "path": "core/rust/crates/xiao-optimizer/README.md",
+        "sha256": "451496f5f55022b4433dcc9cfc50c3ffe91ee064c83bb33b1e0363ae4de26e79"
+      },
+      {
+        "bytes": 164,
+        "path": "core/rust/crates/xiao-optimizer/src/README.md",
+        "sha256": "bea8ca3e879f30a403cec05311a11ad8a913fc4014173b7611bdfb15b15125a3"
+      },
+      {
+        "bytes": 9681,
+        "path": "core/rust/crates/xiao-optimizer/src/config.rs",
+        "sha256": "c22a78f8b15c9cad02a2b7beef1077f0800f03a7ba9e1a7ffa3f7b84aaaae11f"
+      },
+      {
+        "bytes": 25696,
+        "path": "core/rust/crates/xiao-optimizer/src/differential.rs",
+        "sha256": "0e31afcb72aa75f8773fe18fc4e8de136420fca0fb54b12e2189cf8297bb1594"
+      },
+      {
+        "bytes": 5104,
+        "path": "core/rust/crates/xiao-optimizer/src/facts.rs",
+        "sha256": "f6b458c90c2a6e5928f2a9275b80dca09ae1e8f60ac1e0b113637afedf946f48"
+      },
+      {
+        "bytes": 1604,
+        "path": "core/rust/crates/xiao-optimizer/src/lib.rs",
+        "sha256": "9b16c119895bdf048f278b780529fc34cc84ac674d0a9704fc02c7f3afed08c6"
+      },
+      {
+        "bytes": 22783,
+        "path": "core/rust/crates/xiao-optimizer/src/pipeline.rs",
+        "sha256": "51f61ebec32773cdcfac12ec4d53ac560b97ec410f72bad35861cea4100b4d18"
+      },
+      {
+        "bytes": 434,
+        "path": "core/rust/crates/xiao-optimizer/tests/README.md",
+        "sha256": "b2176587c3219b935032f85cf6d7c1b8cab0cf66f1fab8e80981d4305b6bd3b6"
+      },
+      {
+        "bytes": 6817,
+        "path": "core/rust/crates/xiao-optimizer/tests/boundary_inputs.rs",
+        "sha256": "b8eab0c8c57939637aa9faab91afa6e95d295fb690e3b5e64ee945aa62048721"
+      },
+      {
+        "bytes": 933,
+        "path": "core/rust/crates/xiao-package/Cargo.toml",
+        "sha256": "856df4b089a21100846d9b4ba6d96a1ffe4366548727700ae930cafe2050aaed"
+      },
+      {
+        "bytes": 3815,
+        "path": "core/rust/crates/xiao-package/README.md",
+        "sha256": "eeca5da6bb543b44d6c7a01f6c22e2882cd54ada3d4674501ab295331a9788c2"
+      },
+      {
+        "bytes": 2276,
+        "path": "core/rust/crates/xiao-package/src/README.md",
+        "sha256": "eb97e900362cda5d9a564116244b936934145cf3b221b95f94ee8a6533f2edde"
+      },
+      {
+        "bytes": 9359,
+        "path": "core/rust/crates/xiao-package/src/adapters.rs",
+        "sha256": "b2a80d2d3cf027cfa6ba9b86f934a4a8183323c06b78b5f5ca3e1154a56aa001"
+      },
+      {
+        "bytes": 568,
+        "path": "core/rust/crates/xiao-package/src/adapters/README.md",
+        "sha256": "aca82e149e6dd3de47a45ccd1c3ca3d4d4e7c1d86311e204d6c5fe40b0ce075a"
+      },
+      {
+        "bytes": 6551,
+        "path": "core/rust/crates/xiao-package/src/adapters/git_refs.rs",
+        "sha256": "e06b44921aee21fbd5aa9254a10c300fd6b4cd97d78a22211deb2ce72ac80fe0"
+      },
+      {
+        "bytes": 9983,
+        "path": "core/rust/crates/xiao-package/src/adapters/github.rs",
+        "sha256": "a5cb198fe8340731cced9f4a658008d282ed02debe984ae9f0011f7d96ab3822"
+      },
+      {
+        "bytes": 13019,
+        "path": "core/rust/crates/xiao-package/src/adapters/http_static.rs",
+        "sha256": "8345778c4cc50b775473485a9d0143f1fcdad256527496816529917f60c6fac6"
+      },
+      {
+        "bytes": 3191,
+        "path": "core/rust/crates/xiao-package/src/adapters/multi.rs",
+        "sha256": "87fcbf7d862576dc27f491eb5bf6c8acc5126d1d559cca8a58918291f933402f"
+      },
+      {
+        "bytes": 39016,
+        "path": "core/rust/crates/xiao-package/src/cache.rs",
+        "sha256": "a23dfb21ac4cb6b44a1c146a45220548877b46439fed5fa114786371956c8b06"
+      },
+      {
+        "bytes": 6928,
+        "path": "core/rust/crates/xiao-package/src/config_edit.rs",
+        "sha256": "593041d91e585f9775c6d65ccf24a0291d7bf2103c63d98d8195f879470168b6"
+      },
+      {
+        "bytes": 4522,
+        "path": "core/rust/crates/xiao-package/src/credentials.rs",
+        "sha256": "5abb7656b16a6aa7a5d0f08f24626c4cabb354074a7bd30e04783ee033cf2532"
+      },
+      {
+        "bytes": 5507,
+        "path": "core/rust/crates/xiao-package/src/diagnostics.rs",
+        "sha256": "f4261b03e98d2d5208c89f3566d4f623f683b4b03844a5906b84187222ec2366"
+      },
+      {
+        "bytes": 22325,
+        "path": "core/rust/crates/xiao-package/src/environment.rs",
+        "sha256": "2d9407552ee86d7f351580ef5edf4e724fcf440e44b73265927f60d68b8b0944"
+      },
+      {
+        "bytes": 24257,
+        "path": "core/rust/crates/xiao-package/src/fastpath.rs",
+        "sha256": "5d53aba4d0b2ad063ef5abdaff0d60d4c3cd2fa5c801386e8db83225f7114766"
+      },
+      {
+        "bytes": 14349,
+        "path": "core/rust/crates/xiao-package/src/federation.rs",
+        "sha256": "e4b41841db203f9d25accfab06f547451903220a921b180a51d347958a240c4d"
+      },
+      {
+        "bytes": 11914,
+        "path": "core/rust/crates/xiao-package/src/federation_cache.rs",
+        "sha256": "ebe67c69535a0177c65e73cc8382aa758b6a4fa0d58aa74fa92caec5b9936e07"
+      },
+      {
+        "bytes": 8192,
+        "path": "core/rust/crates/xiao-package/src/fetch.rs",
+        "sha256": "74aa12f53772036efaa4c1a0de29e18bc4d861f234ef67de532e5f1f6931165e"
+      },
+      {
+        "bytes": 8040,
+        "path": "core/rust/crates/xiao-package/src/jcs.rs",
+        "sha256": "956f168a7bfe87b80222f920f18a9306bee6f7107f6d0d3c388521243a1bde72"
+      },
+      {
+        "bytes": 5896,
+        "path": "core/rust/crates/xiao-package/src/lib.rs",
+        "sha256": "2269116c1454c8fe7cfc5933ba6d4912df59684954a830fbda17c9d4ceb952af"
+      },
+      {
+        "bytes": 32127,
+        "path": "core/rust/crates/xiao-package/src/lockfile.rs",
+        "sha256": "78f0edee102bf1f19a3d87bb120b5c76ac91091fed40dfb76c928fae43aa38a5"
+      },
+      {
+        "bytes": 6068,
+        "path": "core/rust/crates/xiao-package/src/mapping.rs",
+        "sha256": "98111f61311632d52fc2ec2bd0e29fc1062de89b4cb9e874758fec6947bead79"
+      },
+      {
+        "bytes": 7159,
+        "path": "core/rust/crates/xiao-package/src/model.rs",
+        "sha256": "a4ca259972e22a1dfa160cf0b66b4f0940b9f2dd50a219bc9c1b673d6db8692a"
+      },
+      {
+        "bytes": 24964,
+        "path": "core/rust/crates/xiao-package/src/remote.rs",
+        "sha256": "84c3adf6803d0b615a2ef1d961dad951e54d186e95c3f0afed5658c063002794"
+      },
+      {
+        "bytes": 19490,
+        "path": "core/rust/crates/xiao-package/src/resolver.rs",
+        "sha256": "697ce0a65761df2c5855a0349685ad1e335212e27f63b271de578b4c99fb5992"
+      },
+      {
+        "bytes": 4543,
+        "path": "core/rust/crates/xiao-package/src/selection.rs",
+        "sha256": "79f35991a26b4fc48d61245f63074cd65f8809c169bb75ce24a85b9632885fee"
+      },
+      {
+        "bytes": 8380,
+        "path": "core/rust/crates/xiao-package/src/snapshot_store.rs",
+        "sha256": "7a953df8fba916e7567525819029f12fdf0e4727b7634cfc4b14fe36e98f6c40"
+      },
+      {
+        "bytes": 11815,
+        "path": "core/rust/crates/xiao-package/src/solver.rs",
+        "sha256": "5a5b231b231df69ceb21a03a1c2461c20897ecf57bb09682946197afe99fc3fb"
+      },
+      {
+        "bytes": 17954,
+        "path": "core/rust/crates/xiao-package/src/source.rs",
+        "sha256": "1528a09507690de3e994913f2f91b63886886c859f41d160f5f8b0a0d945d5e2"
+      },
+      {
+        "bytes": 3110,
+        "path": "core/rust/crates/xiao-package/src/source_lists.rs",
+        "sha256": "0972248d5ab41409f24d266ad65daf23b8456f9381f30228fc990cd399afdb56"
+      },
+      {
+        "bytes": 17772,
+        "path": "core/rust/crates/xiao-package/src/sync.rs",
+        "sha256": "ec9d2b126f666e9e9264cb4434d76ca85be8b36e6800a34b3a516bed59b6b2c4"
+      },
+      {
+        "bytes": 14569,
+        "path": "core/rust/crates/xiao-package/src/version.rs",
+        "sha256": "05666a868ea6d47d412a7771dd4be3e6c752bf87ff2445a4604032d3382c0a52"
+      },
+      {
+        "bytes": 2176,
+        "path": "core/rust/crates/xiao-package/tests/README.md",
+        "sha256": "96ac57cf3daa6d0e7504317a89289335fec419316b6f28e87d8b2bea8fa04a2e"
+      },
+      {
+        "bytes": 7261,
+        "path": "core/rust/crates/xiao-package/tests/d1_package.rs",
+        "sha256": "2fe2eb9064843fd41f15076b57ff13a2fc319d7456b05d8441b680849f410426"
+      },
+      {
+        "bytes": 4994,
+        "path": "core/rust/crates/xiao-package/tests/e0_environment.rs",
+        "sha256": "8f6e378ae4c296ba6bd93a9cb9e68c7c265f11eb9b251a8f4973c0d760016a9c"
+      },
+      {
+        "bytes": 16866,
+        "path": "core/rust/crates/xiao-package/tests/e1_cache.rs",
+        "sha256": "5da531707ba2d4398b9b25e516108450cfb27b96770f99abc87b8d32819de673"
+      },
+      {
+        "bytes": 18710,
+        "path": "core/rust/crates/xiao-package/tests/e2a_lockfile.rs",
+        "sha256": "89815e9f2c058500c32486e707bb61d6aaf912c646aa970614f03491c114365c"
+      },
+      {
+        "bytes": 16728,
+        "path": "core/rust/crates/xiao-package/tests/e2b_sync.rs",
+        "sha256": "7371ce296e779ba2a7c74e7db2a850eb790d1d3178236660abba69416b09595e"
+      },
+      {
+        "bytes": 20457,
+        "path": "core/rust/crates/xiao-package/tests/e3a_source.rs",
+        "sha256": "7f61c7d93cfb9d0f808d74bf63c5067f542df12c4a08091d5a7b4422ed07048e"
+      },
+      {
+        "bytes": 29900,
+        "path": "core/rust/crates/xiao-package/tests/e3b_cache.rs",
+        "sha256": "97f8b28d9e47de0ce658bae6b661a81bd6eca0e7137a9db50bf2572321d471d3"
+      },
+      {
+        "bytes": 38983,
+        "path": "core/rust/crates/xiao-package/tests/e3c_remote.rs",
+        "sha256": "8abe79cd956b6c4e26da85b531aa289747313650d56cf1919b742e7be0c6813a"
+      },
+      {
+        "bytes": 15009,
+        "path": "core/rust/crates/xiao-package/tests/e3d1_remote.rs",
+        "sha256": "40064df327a55357ccf168cb8a2ca114b6f98aeb2f035078ad4c3c47ec79e4ea"
+      },
+      {
+        "bytes": 5035,
+        "path": "core/rust/crates/xiao-package/tests/e3d_config_edit.rs",
+        "sha256": "c554f84b98ee537b5a176fc00cf9b23c273d7fba1dec4f4de860ec80ce520ec2"
+      },
+      {
+        "bytes": 11415,
+        "path": "core/rust/crates/xiao-package/tests/e3d_operations.rs",
+        "sha256": "992f6148b9146696c507eeaf82d2ca506ed887fa73eb721fdcdb8856d7c9af45"
+      },
+      {
+        "bytes": 12232,
+        "path": "core/rust/crates/xiao-package/tests/e3d_solver.rs",
+        "sha256": "9af13d0d5ecda65fc7cf0288d433d5c541b5866fba86a7a4afb6e529e9d8038b"
+      },
+      {
+        "bytes": 3779,
+        "path": "core/rust/crates/xiao-package/tests/e3d_version.rs",
+        "sha256": "2c0063426ad6efa3a59328cf623ac1086d6abbda821ecea77644216c18b4a0a3"
+      },
+      {
+        "bytes": 7624,
+        "path": "core/rust/crates/xiao-package/tests/e4_language_pack.rs",
+        "sha256": "522c41ea93db174a0ea2ae66f43d7bcfe2617c596ae5fd20dbe36b3f9deb9358"
+      },
+      {
+        "bytes": 258,
+        "path": "core/rust/crates/xiao-platform/Cargo.toml",
+        "sha256": "1740df4cf8eb2cc14dfe13b655f15bedb34f888a65c0309a1b6b193bfd294dc4"
+      },
+      {
+        "bytes": 749,
+        "path": "core/rust/crates/xiao-platform/README.md",
+        "sha256": "0e37cce81c6b9dc734be833bafd60b427cb3a546f15520b020ea8de88e606988"
+      },
+      {
+        "bytes": 170,
+        "path": "core/rust/crates/xiao-platform/src/README.md",
+        "sha256": "5397b10efc918c795cf73c3bc7ae915310458a168faf180241bc560578cb38e6"
+      },
+      {
+        "bytes": 200,
+        "path": "core/rust/crates/xiao-platform/src/common/README.md",
+        "sha256": "a61f77a645435b7170d8d1b6c31b167c808d63317fa53b7b9f5dcc3e9cc7e0c5"
+      },
+      {
+        "bytes": 67,
+        "path": "core/rust/crates/xiao-platform/src/lib.rs",
+        "sha256": "eea74e50f6cf19ac19aef970c82da88c250dbed8f58081fe697e992c01a227f7"
+      },
+      {
+        "bytes": 224,
+        "path": "core/rust/crates/xiao-platform/src/linux/README.md",
+        "sha256": "5fee654daca44e915ca2e72fa51679e266302279acde769ac655db048469532f"
+      },
+      {
+        "bytes": 247,
+        "path": "core/rust/crates/xiao-platform/src/macos/README.md",
+        "sha256": "8a4f5db90aa58316a04cbf8b8e796c71bfd69eb7130b3bf567e3aaca87dfe6c2"
+      },
+      {
+        "bytes": 231,
+        "path": "core/rust/crates/xiao-platform/src/windows/README.md",
+        "sha256": "6482401ce992e8362917b907e57dd49addd0a41e1a135a9a5cbbd17c91fbae1d"
+      },
+      {
+        "bytes": 333,
+        "path": "core/rust/crates/xiao-runtime-abi/Cargo.toml",
+        "sha256": "5e1733c35cfaa41377ea355a0c21f8a51c117fdd920fcb2c656f9c9189a156c0"
+      },
+      {
+        "bytes": 6847,
+        "path": "core/rust/crates/xiao-runtime-abi/README.md",
+        "sha256": "ef69b829775bd7e69aaca18de1ba5c3237f6dfffffc18315bd8d6c3a9ef0d4ee"
+      },
+      {
+        "bytes": 334,
+        "path": "core/rust/crates/xiao-runtime-abi/src/README.md",
+        "sha256": "164f15509eaf05dca2ff67afede8da6ef0b47b8533bd897422d30eeb63fb8531"
+      },
+      {
+        "bytes": 8626,
+        "path": "core/rust/crates/xiao-runtime-abi/src/data.rs",
+        "sha256": "3fe6f831328a46bc0f0ca8ed4a606a9beee70f27083df1d1fffe3c3ff29c16e9"
+      },
+      {
+        "bytes": 76680,
+        "path": "core/rust/crates/xiao-runtime-abi/src/lib.rs",
+        "sha256": "cb5d4d048dbeb61ea173c174011f35e67a92f328f448803305e3d84d900c34e5"
+      },
+      {
+        "bytes": 3130,
+        "path": "core/rust/crates/xiao-runtime-abi/src/native_control.rs",
+        "sha256": "ea5080be2479208fd12a97737caa79e96afe3fdf1cc1269a93980af075672bf9"
+      },
+      {
+        "bytes": 9762,
+        "path": "core/rust/crates/xiao-runtime-abi/src/native_crypto.rs",
+        "sha256": "11e97040dba9e562c1afd939efd24c54487b74fafb9a6b907387203f973a42a3"
+      },
+      {
+        "bytes": 8553,
+        "path": "core/rust/crates/xiao-runtime-abi/src/native_http.rs",
+        "sha256": "fdb0cb6729c9684b61d107da369bca7c437541f532855303672d2a117f7a62da"
+      },
+      {
+        "bytes": 4970,
+        "path": "core/rust/crates/xiao-runtime-abi/src/native_tools.rs",
+        "sha256": "24a72edf14e7cc550fa454fdf126c4ea45075ab0470a44abcdc2049ac8627385"
+      },
+      {
+        "bytes": 11366,
+        "path": "core/rust/crates/xiao-runtime-abi/src/numeric_values.rs",
+        "sha256": "90963ad8c01daee26a00c837fc709fecc9a3e7983f39834808e882e2823a30f6"
+      },
+      {
+        "bytes": 1788,
+        "path": "core/rust/crates/xiao-runtime-http/Cargo.toml",
+        "sha256": "e6368a41b47d0936d03d29c2f316333cb1ed045e58bddd825071d2c005c598ae"
+      },
+      {
+        "bytes": 1273,
+        "path": "core/rust/crates/xiao-runtime-http/README.md",
+        "sha256": "f319d38a3060bc1a02d579c3b7ded92ac01bbd67d392b3dfb8baf6c163e3907e"
+      },
+      {
+        "bytes": 342,
+        "path": "core/rust/crates/xiao-runtime-http/src/README.md",
+        "sha256": "2ae8e2b63b362980caa1f4d6e06daf0b42a9fd55fcf40564feb32818ed0fd1e8"
+      },
+      {
+        "bytes": 8939,
+        "path": "core/rust/crates/xiao-runtime-http/src/abi_http.rs",
+        "sha256": "7d2693d3af544d647de923ab5c8ba208b0569b0c4e112ea9ce0c74cfb919a9b3"
+      },
+      {
+        "bytes": 6513,
+        "path": "core/rust/crates/xiao-runtime-http/src/abi_http_tests.rs",
+        "sha256": "d96e71eacad8c64dc19c78181fed40bc10bf8ab00ca18d51351b816e46749cba"
+      },
+      {
+        "bytes": 1026,
+        "path": "core/rust/crates/xiao-runtime-http/src/http/README.md",
+        "sha256": "335850bf08646bcc809dd4bb3b1d74fd38e4d389bd93adba52808c08908c6597"
+      },
+      {
+        "bytes": 5313,
+        "path": "core/rust/crates/xiao-runtime-http/src/http/budget.rs",
+        "sha256": "27d8155e6bd835e200858007990e43d72150488dfa5ea48acb87bcfc58e42172"
+      },
+      {
+        "bytes": 558,
+        "path": "core/rust/crates/xiao-runtime-http/src/http/client/README.md",
+        "sha256": "b45bef8a15b84eeee0212dffe36838924980431295668b250a92d934fff342e9"
+      },
+      {
+        "bytes": 7947,
+        "path": "core/rust/crates/xiao-runtime-http/src/http/client/dns.rs",
+        "sha256": "4cb8e63047570d2b36bda35f178a3587491b8a454b43a3989ddbab572f77a71a"
+      },
+      {
+        "bytes": 24920,
+        "path": "core/rust/crates/xiao-runtime-http/src/http/client/mod.rs",
+        "sha256": "ff44daf2cecb377a1adae09d93ace93c46923b7c1890f5261ae35fbab8e53b19"
+      },
+      {
+        "bytes": 5335,
+        "path": "core/rust/crates/xiao-runtime-http/src/http/client/pool.rs",
+        "sha256": "21c137db2da237a1a91fe41eb9c886b2f060de038cfad5a26cc6aa1e51a6cc86"
+      },
+      {
+        "bytes": 30708,
+        "path": "core/rust/crates/xiao-runtime-http/src/http/client/tests.rs",
+        "sha256": "ef1bcfa31ba148279cec4b9ceb3c0c3cb6ac42982dd4466c087a8fdc49cd8e9c"
+      },
+      {
+        "bytes": 366,
+        "path": "core/rust/crates/xiao-runtime-http/src/http/client/tests/README.md",
+        "sha256": "1f0808a9be196379b41279b357ef80d1acdbcb64e71e2bb960ed69c0e69a95f6"
+      },
+      {
+        "bytes": 10812,
+        "path": "core/rust/crates/xiao-runtime-http/src/http/client/tests/resolver.rs",
+        "sha256": "ecee30d3c4743609a8b83bb6557d18ea4d6f5281f789fa1c3518b374061d3010"
+      },
+      {
+        "bytes": 5707,
+        "path": "core/rust/crates/xiao-runtime-http/src/http/client/tests/resources.rs",
+        "sha256": "0d03a7040ad6bc6ecb64e92fd9e2504f7c648d90ee6f67aa3e14889739b90c55"
+      },
+      {
+        "bytes": 7467,
+        "path": "core/rust/crates/xiao-runtime-http/src/http/client/tests/tls_peer.rs",
+        "sha256": "c51a0267c65042c20764d4ad422b33274363c5a9912f7b2f09bb650c53e9d59d"
+      },
+      {
+        "bytes": 15567,
+        "path": "core/rust/crates/xiao-runtime-http/src/http/client/transport.rs",
+        "sha256": "8693e89b727b60439f924638d7477ad820039c675b5ae8be5efc95ddac0d08f0"
+      },
+      {
+        "bytes": 4824,
+        "path": "core/rust/crates/xiao-runtime-http/src/http/fixture.rs",
+        "sha256": "de190a39ca29c7e4d3df7e93020ea3695e5e212bf27c8950a54f7b7a3142ce6f"
+      },
+      {
+        "bytes": 20661,
+        "path": "core/rust/crates/xiao-runtime-http/src/http/framing.rs",
+        "sha256": "46bc23b37997ed033c50ae0e69b2e70f26bed78dbf9abcf6fba7cc195ce7492c"
+      },
+      {
+        "bytes": 25573,
+        "path": "core/rust/crates/xiao-runtime-http/src/http/host.rs",
+        "sha256": "6ed403b8ee4387f6cbf7bd67437f09ccd6aa794c2fb04273d60ba0f2be8391fc"
+      },
+      {
+        "bytes": 5478,
+        "path": "core/rust/crates/xiao-runtime-http/src/http/input.rs",
+        "sha256": "c78c6e1e0426369256e3f8a944070ec6852c968dd30ad68e1c277d8f1c45218a"
+      },
+      {
+        "bytes": 14218,
+        "path": "core/rust/crates/xiao-runtime-http/src/http/limits.rs",
+        "sha256": "3362dcac79478a86387f6c8e094a76920696d8fc6c7dd47de8ddfa6b945f65b0"
+      },
+      {
+        "bytes": 11515,
+        "path": "core/rust/crates/xiao-runtime-http/src/http/mod.rs",
+        "sha256": "21c9eb678d45ae8fe00a658d8a3583e6a436192c0a1f8d8b44180da6f3ff2c4b"
+      },
+      {
+        "bytes": 3249,
+        "path": "core/rust/crates/xiao-runtime-http/src/http/output.rs",
+        "sha256": "5bbcfef12a34481b5057b014db64aa83a89c50791d18665d0bf8e6b8dd230911"
+      },
+      {
+        "bytes": 18646,
+        "path": "core/rust/crates/xiao-runtime-http/src/http/protocol.rs",
+        "sha256": "3f4ddb98e85e10d88c77b48152ceae87f402788845fc878577fda06ba33d200a"
+      },
+      {
+        "bytes": 1004,
+        "path": "core/rust/crates/xiao-runtime-http/src/http/server/README.md",
+        "sha256": "1bcc9e10749b560297e6b9d89e327f87025d19784f1a6d9a1a6fcefd02e8ad30"
+      },
+      {
+        "bytes": 20170,
+        "path": "core/rust/crates/xiao-runtime-http/src/http/server/mod.rs",
+        "sha256": "cd5b0b9d91c4c344e65db4ed307af4de98c5504bf45a50162e2017535134013d"
+      },
+      {
+        "bytes": 4744,
+        "path": "core/rust/crates/xiao-runtime-http/src/http/server/receive.rs",
+        "sha256": "11b3053c1c2e687cf2774aae73e99045b05319752c1c625d804d39a8247442b8"
+      },
+      {
+        "bytes": 18472,
+        "path": "core/rust/crates/xiao-runtime-http/src/http/server/socket.rs",
+        "sha256": "f7daa8be24f5d44bda7a26282cd9e3a2146ee7c18301652f5ae7e8945ca305dd"
+      },
+      {
+        "bytes": 28239,
+        "path": "core/rust/crates/xiao-runtime-http/src/http/server/tests.rs",
+        "sha256": "6de386d02c4316e03ce6aba61b9fdebc553b16dd18001f564a113a5c9d23f230"
+      },
+      {
+        "bytes": 5298,
+        "path": "core/rust/crates/xiao-runtime-http/src/http/unsupported.rs",
+        "sha256": "62c88109abeb0c16778958a8231b768291035b745aadb8cf3cee8b33613fea0f"
+      },
+      {
+        "bytes": 13300,
+        "path": "core/rust/crates/xiao-runtime-http/src/http/vm.rs",
+        "sha256": "a2d0d248e72382c2e782e59da1fc4c022e417c2b41f51f68cab22c1c0a6f53b0"
+      },
+      {
+        "bytes": 992,
+        "path": "core/rust/crates/xiao-runtime-http/src/lib.rs",
+        "sha256": "c232f4cb4de8e09926b777365b0a5e49e07871c3b8aaf19e106af8b16f9e14d0"
+      },
+      {
+        "bytes": 2497,
+        "path": "core/rust/crates/xiao-runtime/Cargo.toml",
+        "sha256": "6f52a263f171bfadc4b66f342b8e05a19e6e0fee4ba1421cc0ef29903378025b"
+      },
+      {
+        "bytes": 1870,
+        "path": "core/rust/crates/xiao-runtime/README.md",
+        "sha256": "1c7856683ca2eeed2c3b8b6e758fc63c7854cdbd49e86fbffe8f5726ff4f2560"
+      },
+      {
+        "bytes": 3683,
+        "path": "core/rust/crates/xiao-runtime/src/README.md",
+        "sha256": "8e23091d1e50b6668d1399316b9e051e79b590a7bdd9da352daebed83b395800"
+      },
+      {
+        "bytes": 87346,
+        "path": "core/rust/crates/xiao-runtime/src/abi.rs",
+        "sha256": "e29120bffdde26318c0af396faa85c429d7ecae1b2abf377d10b1e06856930a4"
+      },
+      {
+        "bytes": 5976,
+        "path": "core/rust/crates/xiao-runtime/src/abi_args.rs",
+        "sha256": "d212dec7d72ca66043d02d42fe978ffe0f26b5f9387056d0e24c93c73e83083b"
+      },
+      {
+        "bytes": 4342,
+        "path": "core/rust/crates/xiao-runtime/src/abi_cmath.rs",
+        "sha256": "c473a75b875b64171a0aea454bcc346a7dd08eae36844959e2318ab6e99d23f8"
+      },
+      {
+        "bytes": 16089,
+        "path": "core/rust/crates/xiao-runtime/src/abi_cmath_tests.rs",
+        "sha256": "a152584397b36ab64127a6322568f49fe82a0ddbacc7a1fa51fb5a915ccaec2e"
+      },
+      {
+        "bytes": 17076,
+        "path": "core/rust/crates/xiao-runtime/src/abi_collections.rs",
+        "sha256": "baff9a7fd176b98c35fd2378babb483145dd6cf756c7222614865389f2cd9e0a"
+      },
+      {
+        "bytes": 3681,
+        "path": "core/rust/crates/xiao-runtime/src/abi_component.rs",
+        "sha256": "71702144438d3bae041934b1b0ff8a5750a577832da310030a8778e64996a55b"
+      },
+      {
+        "bytes": 63809,
+        "path": "core/rust/crates/xiao-runtime/src/abi_concurrency.rs",
+        "sha256": "1e22d6fc11c8c5ae9d41012c025d245bdab3f48b59f579df738e3364951cb6dd"
+      },
+      {
+        "bytes": 46212,
+        "path": "core/rust/crates/xiao-runtime/src/abi_concurrency_tests.rs",
+        "sha256": "934fd98f8d9a40f0ece5e37a1b4f43cd47dba9583bf0b12dde20d77bbb1be9ff"
+      },
+      {
+        "bytes": 7893,
+        "path": "core/rust/crates/xiao-runtime/src/abi_crypto.rs",
+        "sha256": "3b6fe9b354461844308d60e3d47ce6c11ea9ffd23695888131eb93223226fa39"
+      },
+      {
+        "bytes": 9282,
+        "path": "core/rust/crates/xiao-runtime/src/abi_crypto_tests.rs",
+        "sha256": "3477a2ecd0ce7593e73da5bb391052cb84901fdd0b4c0387e23870da6726c71e"
+      },
+      {
+        "bytes": 16220,
+        "path": "core/rust/crates/xiao-runtime/src/abi_data.rs",
+        "sha256": "0df16325eb58d246bed967210d029bc4292eaeaaaf80800b47a7142f29541d6f"
+      },
+      {
+        "bytes": 10962,
+        "path": "core/rust/crates/xiao-runtime/src/abi_data_tests.rs",
+        "sha256": "6e375ef28a36a46246cadb8ffd42614075e375aec7573ceae8d2d7a2341129a1"
+      },
+      {
+        "bytes": 10351,
+        "path": "core/rust/crates/xiao-runtime/src/abi_diagnostics.rs",
+        "sha256": "d9e5874a347c7561c3980edd504d335429aa2ee16978bb68bea8ea251f0a4943"
+      },
+      {
+        "bytes": 34917,
+        "path": "core/rust/crates/xiao-runtime/src/abi_dynamic.rs",
+        "sha256": "f473a98ebd112bd0e080d36de3ef947d36bc6d66a88fda45aa61d63e33928cd4"
+      },
+      {
+        "bytes": 16707,
+        "path": "core/rust/crates/xiao-runtime/src/abi_env.rs",
+        "sha256": "d2149fcd979ad92cee9f989630f00e54fe9948a88a7d930a3122ce7eb6e9f572"
+      },
+      {
+        "bytes": 13379,
+        "path": "core/rust/crates/xiao-runtime/src/abi_env_tests.rs",
+        "sha256": "f40c62cf9536c55007e9112d170818f6a1865cba39a8bdbbb87cb7ec6f6ad315"
+      },
+      {
+        "bytes": 8808,
+        "path": "core/rust/crates/xiao-runtime/src/abi_error_code_tests.rs",
+        "sha256": "fba5b705aad6b1a5728a76867df4f5609e834eb8b2dd033978bffaed66a46b1d"
+      },
+      {
+        "bytes": 8472,
+        "path": "core/rust/crates/xiao-runtime/src/abi_fs.rs",
+        "sha256": "e45ac8d7976d158d7e8771bb9872f6200a28b77a9b725a304e168a9429116518"
+      },
+      {
+        "bytes": 9239,
+        "path": "core/rust/crates/xiao-runtime/src/abi_io.rs",
+        "sha256": "f55319f4cdb49a159c109dbfc271885a8f08ed79f1744bbd8dc1cff9fe9a8d45"
+      },
+      {
+        "bytes": 9714,
+        "path": "core/rust/crates/xiao-runtime/src/abi_lfloat_divide.rs",
+        "sha256": "eb2843b30621a530e8a2c54622b487c35913022cc1bd0e2c9847674d67bd3042"
+      },
+      {
+        "bytes": 6543,
+        "path": "core/rust/crates/xiao-runtime/src/abi_log.rs",
+        "sha256": "02d6dadf6b9baa11f8d3545592942a2dd3abced657855b60165bc513ab93ed81"
+      },
+      {
+        "bytes": 9864,
+        "path": "core/rust/crates/xiao-runtime/src/abi_log_stdout.rs",
+        "sha256": "c75221b2894f7396988c3354cbc973ca7e7a071c133e8de77754b0ce7452b35d"
+      },
+      {
+        "bytes": 7752,
+        "path": "core/rust/crates/xiao-runtime/src/abi_log_tests.rs",
+        "sha256": "cbcaab9c57660fb7a495eabbef5511cd69cf5403429b3ce0a27b0fcf37c5e45f"
+      },
+      {
+        "bytes": 1708,
+        "path": "core/rust/crates/xiao-runtime/src/abi_numeric.rs",
+        "sha256": "c2acb32809d3ebe7cc8bc82fae3fa1efdff65576d9cb29b2a9d96224ecdb91bd"
+      },
+      {
+        "bytes": 4890,
+        "path": "core/rust/crates/xiao-runtime/src/abi_numeric_identity_tests.rs",
+        "sha256": "d5f1c0cde66c1c5ed67614cd6c3ea47cf3b97191a51d985af5ab7c292acbdc11"
+      },
+      {
+        "bytes": 15473,
+        "path": "core/rust/crates/xiao-runtime/src/abi_resource.rs",
+        "sha256": "51dbaa126b5280dda813303733e2c979ee0e91457eb1e524093bb46753357ac2"
+      },
+      {
+        "bytes": 17329,
+        "path": "core/rust/crates/xiao-runtime/src/abi_table_tests.rs",
+        "sha256": "966e356fd329513df990a37c7341932613a7084553eb7e707c4e8ccd68967b4a"
+      },
+      {
+        "bytes": 20310,
+        "path": "core/rust/crates/xiao-runtime/src/abi_tables.rs",
+        "sha256": "6fb55a94b70bd7234c0e890ffee241c5c93c2acbdb021d916beb0ef4e75f37eb"
+      },
+      {
+        "bytes": 40877,
+        "path": "core/rust/crates/xiao-runtime/src/abi_tests.rs",
+        "sha256": "1cbedcf08497d97735526a66fb3f0416cbd4a4924e4a0825a730495531df1be9"
+      },
+      {
+        "bytes": 13120,
+        "path": "core/rust/crates/xiao-runtime/src/abi_time.rs",
+        "sha256": "f3e706aacd43bd76d6110d901a522379203eada40a902065345bf5e95e8d9314"
+      },
+      {
+        "bytes": 3946,
+        "path": "core/rust/crates/xiao-runtime/src/abi_value_validation.rs",
+        "sha256": "75673463e34dcd3f6274bc6dc1920bf85929a07b9786b1f379b3694922ebc1bf"
+      },
+      {
+        "bytes": 846,
+        "path": "core/rust/crates/xiao-runtime/src/abi_version.rs",
+        "sha256": "9daf50953d38230594fb37390e49c1824bb9ceb470a0b9aa4832a0219cd291a1"
+      },
+      {
+        "bytes": 564,
+        "path": "core/rust/crates/xiao-runtime/src/aead/README.md",
+        "sha256": "6616fdd9f2935939b6435fc7d455b52159ef99f5833802373e50d9e64f81ee7c"
+      },
+      {
+        "bytes": 19246,
+        "path": "core/rust/crates/xiao-runtime/src/aead/mod.rs",
+        "sha256": "863c8c72f579e09258bf6a466dc37c233a1f81db636f789368e9b2e9d1934674"
+      },
+      {
+        "bytes": 31372,
+        "path": "core/rust/crates/xiao-runtime/src/aead/tests.rs",
+        "sha256": "f52d10326b27ad33a5726b29bc17eb973b395af1cd2ff24b5196847391c19fd3"
+      },
+      {
+        "bytes": 2745,
+        "path": "core/rust/crates/xiao-runtime/src/allocation_testing.rs",
+        "sha256": "78f90d1f3a3b65d2e4a9cba1f15e73a790733732adc3b013fca324ee62df4010"
+      },
+      {
+        "bytes": 9762,
+        "path": "core/rust/crates/xiao-runtime/src/arguments.rs",
+        "sha256": "e6968566bd8b42ee0662dcb7bbd55a3a175177b43aabf4c4ab677a813b329e0c"
+      },
+      {
+        "bytes": 2710,
+        "path": "core/rust/crates/xiao-runtime/src/b7_evidence.rs",
+        "sha256": "110c11f15658eeb33336b4a7bf9928f8392545d884b3705399a2e318b8f8c2d9"
+      },
+      {
+        "bytes": 4731,
+        "path": "core/rust/crates/xiao-runtime/src/cmath_facade_tests.rs",
+        "sha256": "f8a4f078b9d31a46dc28c93a5ab2a36441a6df064263cf7fa187e50d0a84f5ee"
+      },
+      {
+        "bytes": 3304,
+        "path": "core/rust/crates/xiao-runtime/src/component_support.rs",
+        "sha256": "a31d25599d2122a3e623c281fc080ed87287007170a6e84568faf0c30b9a0053"
+      },
+      {
+        "bytes": 785,
+        "path": "core/rust/crates/xiao-runtime/src/compression/README.md",
+        "sha256": "5994d969bde370c7c5849ef33cec97b072f7cb219ee0e5212f46905147d7e900"
+      },
+      {
+        "bytes": 4081,
+        "path": "core/rust/crates/xiao-runtime/src/compression/buffer.rs",
+        "sha256": "2dfcd9650205fc7945641687a67daa6ed3f6f865769125f9fa3e2fa2a3024aaa"
+      },
+      {
+        "bytes": 5098,
+        "path": "core/rust/crates/xiao-runtime/src/compression/codec.rs",
+        "sha256": "47d3b4f40d03a1e25d1b0c7ebacaa43be7c99ec378b453d0c93e5728f83fe1f9"
+      },
+      {
+        "bytes": 5254,
+        "path": "core/rust/crates/xiao-runtime/src/compression/frame.rs",
+        "sha256": "6da90172c038eae93cdf856f1117a345bbe7f442b0ccb0e64e79ff59936248ae"
+      },
+      {
+        "bytes": 6733,
+        "path": "core/rust/crates/xiao-runtime/src/compression/mod.rs",
+        "sha256": "ee98b5fa7df1141fe0d8d892ab1b5dc5107f675e3f1fe41609c45656a506c742"
+      },
+      {
+        "bytes": 23952,
+        "path": "core/rust/crates/xiao-runtime/src/compression/tests.rs",
+        "sha256": "e0e6dcb2f5d4f5c6dfa089046edb9f067af582a62a091beb41b92b61b35177f2"
+      },
+      {
+        "bytes": 30088,
+        "path": "core/rust/crates/xiao-runtime/src/concurrency.rs",
+        "sha256": "f745fd07ddf75918b200fcc047ff13eb61297373dd041d2bf7eb3b94c0406182"
+      },
+      {
+        "bytes": 1034,
+        "path": "core/rust/crates/xiao-runtime/src/containers/README.md",
+        "sha256": "3ab509476aa02cf74716f0df6535c24ad7e808c444b464595cfffae84a0ccc3c"
+      },
+      {
+        "bytes": 5926,
+        "path": "core/rust/crates/xiao-runtime/src/containers/array.rs",
+        "sha256": "30e8d26e1104a4dc19b08cbb7bc0bba6ad983756c45652b8e37050c9116e8163"
+      },
+      {
+        "bytes": 7346,
+        "path": "core/rust/crates/xiao-runtime/src/containers/dict.rs",
+        "sha256": "26be42f986fe13d106deb02e2426780aea0f9ae2710f1a0eb2f11d53d34ee675"
+      },
+      {
+        "bytes": 3456,
+        "path": "core/rust/crates/xiao-runtime/src/containers/mod.rs",
+        "sha256": "9896a4ef99c556095b828bd5b30f075c1c07cd621d50eb04cb19ce82bbf13b39"
+      },
+      {
+        "bytes": 11153,
+        "path": "core/rust/crates/xiao-runtime/src/containers/set.rs",
+        "sha256": "a5e3996f07bd080e5f0cdbf8fc9914f57f244883f06095a08664dab7fbbbdaf0"
+      },
+      {
+        "bytes": 4938,
+        "path": "core/rust/crates/xiao-runtime/src/containers/tuple.rs",
+        "sha256": "0c75adff57b8d6ea123e141e9b1cb496c07d63e8698c8dbf35587629fd938b83"
+      },
+      {
+        "bytes": 9299,
+        "path": "core/rust/crates/xiao-runtime/src/crash.rs",
+        "sha256": "9343d89a72bd8768c30b04e2f39cc715ddae0cdc5cd5c939a342245f0fd1e54e"
+      },
+      {
+        "bytes": 6148,
+        "path": "core/rust/crates/xiao-runtime/src/crypto.rs",
+        "sha256": "ee19e321cad22b78c29f7f948869e4cf16103aefe41c145aef17c14e723dd5c4"
+      },
+      {
+        "bytes": 3280,
+        "path": "core/rust/crates/xiao-runtime/src/crypto_intrinsics.rs",
+        "sha256": "b6c52df7dd99fb9ccfd58efee77e16f4ce94e668a3d97fc66b2e5fe1e0af966b"
+      },
+      {
+        "bytes": 12457,
+        "path": "core/rust/crates/xiao-runtime/src/crypto_tests.rs",
+        "sha256": "76b2566a1667218e03abe68c9542963e6a6dee9307031472975570f49f475695"
+      },
+      {
+        "bytes": 26037,
+        "path": "core/rust/crates/xiao-runtime/src/crypto_vm.rs",
+        "sha256": "e3821c6018b44611f2803b004e5549ea0c8c132dd5c4569a70de5c8021d2583c"
+      },
+      {
+        "bytes": 8086,
+        "path": "core/rust/crates/xiao-runtime/src/crypto_vm_tests.rs",
+        "sha256": "6385ba01d5671f95eda82368bf45e1bc576e9adc460028b5c59a7bf3e5630602"
+      },
+      {
+        "bytes": 463,
+        "path": "core/rust/crates/xiao-runtime/src/csprng/README.md",
+        "sha256": "3737f1b825c6869581e1e9f251f18fb41759d54094fc0da1bbdc236697848b05"
+      },
+      {
+        "bytes": 8142,
+        "path": "core/rust/crates/xiao-runtime/src/csprng/mod.rs",
+        "sha256": "698f064ffa6c2a88697eb1bb3995b84d417eebab708b4f28a2551e1c521054e9"
+      },
+      {
+        "bytes": 12071,
+        "path": "core/rust/crates/xiao-runtime/src/csprng/tests.rs",
+        "sha256": "2d090ce181a3e69f811e6518755e086019818c5586b6c7dd2ab62c6b30f9c4a1"
+      },
+      {
+        "bytes": 11752,
+        "path": "core/rust/crates/xiao-runtime/src/data_intrinsics.rs",
+        "sha256": "4da7daf583ff4efaff73c674bb725befa087da102e2f0d8acd48774f3c1dd05f"
+      },
+      {
+        "bytes": 16651,
+        "path": "core/rust/crates/xiao-runtime/src/environment.rs",
+        "sha256": "e6bc853cf73b56c68cf6312fcc2c8d72c476b6105c25d84ae8fbf10c65cc9792"
+      },
+      {
+        "bytes": 18478,
+        "path": "core/rust/crates/xiao-runtime/src/environment_tests.rs",
+        "sha256": "fac8db484980b89ea6cd196f8de223efbf80460b10e374f49426426b933a29da"
+      },
+      {
+        "bytes": 516,
+        "path": "core/rust/crates/xiao-runtime/src/errors/README.md",
+        "sha256": "4b1a99f9f4b111b34c6adacf4f2caaf88c55ae8eafac2b6794a3d8c3d1da27d3"
+      },
+      {
+        "bytes": 2031,
+        "path": "core/rust/crates/xiao-runtime/src/errors/mod.rs",
+        "sha256": "c26d2dd6d0adabfd8667208f1564fc1afbf929407537247ca21be62553d170a3"
+      },
+      {
+        "bytes": 17698,
+        "path": "core/rust/crates/xiao-runtime/src/filesystem.rs",
+        "sha256": "42269f04ceafa5253283ed41529847d7474f267641c5ef7b8c246c6926d9460a"
+      },
+      {
+        "bytes": 4978,
+        "path": "core/rust/crates/xiao-runtime/src/filesystem_host.rs",
+        "sha256": "751ca316de4c2dc03f7cd8af41e96d1cd4b6f4a22367976b4abe096cb21f9a6f"
+      },
+      {
+        "bytes": 19133,
+        "path": "core/rust/crates/xiao-runtime/src/filesystem_tests.rs",
+        "sha256": "9d935807dcf51593f18df314f7a2fc31d1053b5b72c16af6160e27f9aad4b5df"
+      },
+      {
+        "bytes": 13205,
+        "path": "core/rust/crates/xiao-runtime/src/fmt.rs",
+        "sha256": "374a987eb1ed73acecaf8e57eb7543682107745a0b66467f3d9fdba3e0f7a383"
+      },
+      {
+        "bytes": 6400,
+        "path": "core/rust/crates/xiao-runtime/src/fmt_tests.rs",
+        "sha256": "552007064afa10fb7176d8f3f5149fdaf82b0b9aabbdb07e18c1cafeba89f138"
+      },
+      {
+        "bytes": 432,
+        "path": "core/rust/crates/xiao-runtime/src/hash/README.md",
+        "sha256": "ec38977bd1a4fff3403fffe5869de2d043f5b437f6b503f3f6468c13019398fe"
+      },
+      {
+        "bytes": 4844,
+        "path": "core/rust/crates/xiao-runtime/src/hash/mod.rs",
+        "sha256": "98c0b13dc37713910c615de560ce9721a393badf741d43dca445cb1929900274"
+      },
+      {
+        "bytes": 9819,
+        "path": "core/rust/crates/xiao-runtime/src/hash/tests.rs",
+        "sha256": "8ac42d145f4730fca581d458c653b23b62eb5a398d9d689c70c81dccbe71eb4a"
+      },
+      {
+        "bytes": 5634,
+        "path": "core/rust/crates/xiao-runtime/src/heap_observation.rs",
+        "sha256": "996e515aa915ff347dbcba5677f3a05c5034f5f1924c6f261b30f53a2346cf54"
+      },
+      {
+        "bytes": 537,
+        "path": "core/rust/crates/xiao-runtime/src/hmac/README.md",
+        "sha256": "68bc8342666a45c3f8abe2cc10822b7983fbe3347afa4c8e88af7708efc52796"
+      },
+      {
+        "bytes": 6213,
+        "path": "core/rust/crates/xiao-runtime/src/hmac/mod.rs",
+        "sha256": "d9b24c329958af91b406945a2d6e7d33ccd640a5197cfb1d5be725989842ed2f"
+      },
+      {
+        "bytes": 15198,
+        "path": "core/rust/crates/xiao-runtime/src/hmac/tests.rs",
+        "sha256": "b91693acd2a294bbf513dc6d0a7fc0fa7e4b5a63f11442b1ff9cf899abc110fe"
+      },
+      {
+        "bytes": 2620,
+        "path": "core/rust/crates/xiao-runtime/src/json_value/README.md",
+        "sha256": "2b12e91adae0762b4d3355fa6f5be0b110d1ff1e908baf5dac887c45754e983b"
+      },
+      {
+        "bytes": 29542,
+        "path": "core/rust/crates/xiao-runtime/src/json_value/mod.rs",
+        "sha256": "313aaf45f16a1692d75160e0813f1668d92d7cfbda0aaa6a0df8eeceec46444e"
+      },
+      {
+        "bytes": 21422,
+        "path": "core/rust/crates/xiao-runtime/src/json_value/parser.rs",
+        "sha256": "59fb215ccbc8b9c4c996224eda39ec67cf9c94161166eef7fa6a6503e310f4ae"
+      },
+      {
+        "bytes": 33544,
+        "path": "core/rust/crates/xiao-runtime/src/json_value/tests.rs",
+        "sha256": "dea6bca5dcae851becbb7ea30ccf4df7e73ac708b38ac2894d5167326c6f8fc0"
+      },
+      {
+        "bytes": 3128,
+        "path": "core/rust/crates/xiao-runtime/src/json_value/toml_memory_tests.rs",
+        "sha256": "558eb2c31ddc59fc906315f941ce81851501dccd615a739dd6456ded058bb421"
+      },
+      {
+        "bytes": 21499,
+        "path": "core/rust/crates/xiao-runtime/src/json_value/toml_parser.rs",
+        "sha256": "fd58ee63b96de5b7443e530363e091e1d1ff8988c764fbb0b5ac01ca59522a0b"
+      },
+      {
+        "bytes": 16663,
+        "path": "core/rust/crates/xiao-runtime/src/json_value/toml_scan.rs",
+        "sha256": "43beb8a5a1add5c038fc663ac29bd234f31291639b31d1175a780e6cb5f9ccd2"
+      },
+      {
+        "bytes": 18134,
+        "path": "core/rust/crates/xiao-runtime/src/json_value/toml_tests.rs",
+        "sha256": "7816f33668908aae804a80b85834de3396f4f34ebcba183f5511456a26b0839f"
+      },
+      {
+        "bytes": 6794,
+        "path": "core/rust/crates/xiao-runtime/src/json_value/toml_writer.rs",
+        "sha256": "774e9af965a7d4b1b45f692820e9e016809da6853cdff7586736c7b5f91a3bf8"
+      },
+      {
+        "bytes": 4483,
+        "path": "core/rust/crates/xiao-runtime/src/json_value/writer.rs",
+        "sha256": "932de55a35463e4364342bfdb0fe6f12626eb4c8a840a019f67f75ed6bed3600"
+      },
+      {
+        "bytes": 11287,
+        "path": "core/rust/crates/xiao-runtime/src/lib.rs",
+        "sha256": "eabe45aa39d7ec659292873230bf0984992f832e4e60aacdfbbfb2a7e1ca32ae"
+      },
+      {
+        "bytes": 13118,
+        "path": "core/rust/crates/xiao-runtime/src/log.rs",
+        "sha256": "e82bffece41d6ebedbc5190e500d8347c67ceebbba921619ab93650fd648c521"
+      },
+      {
+        "bytes": 19783,
+        "path": "core/rust/crates/xiao-runtime/src/log_tests.rs",
+        "sha256": "16e213516e43b923dc5df6ab6a34740e17f8ad7c95431ec1988dc7b478496d2e"
+      },
+      {
+        "bytes": 772,
+        "path": "core/rust/crates/xiao-runtime/src/memory/README.md",
+        "sha256": "fdd3b093941404e9e1d97a13d03a8a57dd0a405a7a33a929f9378485201495d0"
+      },
+      {
+        "bytes": 45118,
+        "path": "core/rust/crates/xiao-runtime/src/memory/mod.rs",
+        "sha256": "535a1ed742ae191b2a98e92fe2b76baa1e82afdf91c323f7a3b92901624f8894"
+      },
+      {
+        "bytes": 1735,
+        "path": "core/rust/crates/xiao-runtime/src/numeric_values/README.md",
+        "sha256": "c6958a843f88ece35923a91889c58dddf7fcd50220edbc5b8278d15f22fd30b7"
+      },
+      {
+        "bytes": 5393,
+        "path": "core/rust/crates/xiao-runtime/src/numeric_values/binary64.rs",
+        "sha256": "f3a3b997b4a31dd83f2b5832ebd58b5f4ad13206407b47c53745d78a8a4ef7d4"
+      },
+      {
+        "bytes": 17631,
+        "path": "core/rust/crates/xiao-runtime/src/numeric_values/decimal.rs",
+        "sha256": "71a1a52d09b8cf6b7896da5e5387318911f3d6dda24dea67c0c1b85dc7baee8c"
+      },
+      {
+        "bytes": 12278,
+        "path": "core/rust/crates/xiao-runtime/src/numeric_values/fractions.rs",
+        "sha256": "894161dee8cb0eb0acd479a6b4fa595e4f56b8018fe812f9aeecebc3bf65371e"
+      },
+      {
+        "bytes": 3360,
+        "path": "core/rust/crates/xiao-runtime/src/numeric_values/integer.rs",
+        "sha256": "4ccc6bbf0c59493b071a15d88e672aa36c1f30a8846aa3ab559ea03a1521b166"
+      },
+      {
+        "bytes": 5050,
+        "path": "core/rust/crates/xiao-runtime/src/numeric_values/mod.rs",
+        "sha256": "44ee983047369f27256ce8e7264dde836084903141885e35d5fc0b1136a5086e"
+      },
+      {
+        "bytes": 4501,
+        "path": "core/rust/crates/xiao-runtime/src/numeric_values/random.rs",
+        "sha256": "e7b3a7658f3c8ae39122fd49d5b8357596655cb00fbcdb23a8bc4d6009fd6d0a"
+      },
+      {
+        "bytes": 10397,
+        "path": "core/rust/crates/xiao-runtime/src/numeric_values/random_tests.rs",
+        "sha256": "88fb5c11ca4b062c0662c6778e3652b77fe2f5ec04a05b5fb04eb1e4106524fc"
+      },
+      {
+        "bytes": 11505,
+        "path": "core/rust/crates/xiao-runtime/src/numeric_values/statistics.rs",
+        "sha256": "2f1c2f07352c913c6c7ace418b4796136007d915962f5afd8c7bbd41531af87f"
+      },
+      {
+        "bytes": 19555,
+        "path": "core/rust/crates/xiao-runtime/src/numeric_values/statistics_tests.rs",
+        "sha256": "67ef07ce73b7d79037ee767b9e60ae5f11aaa2e020f0240d368b7d5bcd0a9018"
+      },
+      {
+        "bytes": 29081,
+        "path": "core/rust/crates/xiao-runtime/src/numeric_values/tests.rs",
+        "sha256": "aaad326a8ab9f164b7addd27894cc1a05bbec1734eea12b4578e9c216d6e0ff7"
+      },
+      {
+        "bytes": 9418,
+        "path": "core/rust/crates/xiao-runtime/src/numeric_values/text.rs",
+        "sha256": "47d24028e30a91c8ea1282f355407298f8ad1d6ea757e0caf4af2646c0cc10d5"
+      },
+      {
+        "bytes": 4652,
+        "path": "core/rust/crates/xiao-runtime/src/operation_control.rs",
+        "sha256": "097c5972d334f57763bd38ede1c493b3510d827983b90f62c1866a47ac9bd664"
+      },
+      {
+        "bytes": 867,
+        "path": "core/rust/crates/xiao-runtime/src/regex/README.md",
+        "sha256": "335200ef552bd7b79adac4173eab2f65916176c1bbd68511d4833f5f4dd91df0"
+      },
+      {
+        "bytes": 9831,
+        "path": "core/rust/crates/xiao-runtime/src/regex/mod.rs",
+        "sha256": "e5e466967a12e763579cedc234ca76535fff9340bdb4b387286e7a83937ab4fb"
+      },
+      {
+        "bytes": 9595,
+        "path": "core/rust/crates/xiao-runtime/src/regex/pattern.rs",
+        "sha256": "59e57a8efce9c44050141036dd1e1b56a9e8511e512a64f156eb3202df319f76"
+      },
+      {
+        "bytes": 6558,
+        "path": "core/rust/crates/xiao-runtime/src/regex/replacement.rs",
+        "sha256": "34008dcf22ae6a189b62d0cbe8d7ec1ac27b5f9f0096f646451cf1c7a2315874"
+      },
+      {
+        "bytes": 27110,
+        "path": "core/rust/crates/xiao-runtime/src/regex/tests.rs",
+        "sha256": "57b572b69a9a7649dfb81b1c4427d2cb2164667bf1ebc3a3b68e6cfdbbfbf7d3"
+      },
+      {
+        "bytes": 10522,
+        "path": "core/rust/crates/xiao-runtime/src/resources.rs",
+        "sha256": "693a148443aea300e7e44514a198f39b5cfebbfeda76db7d77295a9e89a7080f"
+      },
+      {
+        "bytes": 46652,
+        "path": "core/rust/crates/xiao-runtime/src/scheduler.rs",
+        "sha256": "7ad190cbfebf1059450782981d80a766476238cbbbb3698fdb01f81c6314d2cc"
+      },
+      {
+        "bytes": 536,
+        "path": "core/rust/crates/xiao-runtime/src/scheduler/README.md",
+        "sha256": "4865b0f6b7fe545606d4e4039364b94332c1a7c6111ecde0911b676e71d93a49"
+      },
+      {
+        "bytes": 5520,
+        "path": "core/rust/crates/xiao-runtime/src/scheduler/runtime_helpers.rs",
+        "sha256": "c7f84e431238e2468e8f116fa789b343395327a1df52a6cbd8851d8e6477a517"
+      },
+      {
+        "bytes": 47535,
+        "path": "core/rust/crates/xiao-runtime/src/scheduler_tests.rs",
+        "sha256": "0292085eb064f36e81a9d494b522324b40cc993700e2cc4cf5970f223d29cdc3"
+      },
+      {
+        "bytes": 20449,
+        "path": "core/rust/crates/xiao-runtime/src/serialization.rs",
+        "sha256": "97d816888dbc78597b4d49c2d380e2530aa64afb0718ac640a82fe7b10df7e18"
+      },
+      {
+        "bytes": 885,
+        "path": "core/rust/crates/xiao-runtime/src/tables/README.md",
+        "sha256": "fcf63c9181784bda943a419ec7322c12e15a3566dfdb7cae90fdc3b76acdc19c"
+      },
+      {
+        "bytes": 33551,
+        "path": "core/rust/crates/xiao-runtime/src/tables/mod.rs",
+        "sha256": "d2823e58144bb15aa607197d13bee965852068750587be6accdd1dd5e55a78a2"
+      },
+      {
+        "bytes": 363,
+        "path": "core/rust/crates/xiao-runtime/src/testing/README.md",
+        "sha256": "019e76d8a54b394193822776463f33a8e6f81ac2bbfda9b9da55f887d2af16c4"
+      },
+      {
+        "bytes": 12007,
+        "path": "core/rust/crates/xiao-runtime/src/testing/mod.rs",
+        "sha256": "8cbf382c515a30534e0a6fde8423d96f1393208938b2241df56b136251e61801"
+      },
+      {
+        "bytes": 14215,
+        "path": "core/rust/crates/xiao-runtime/src/time.rs",
+        "sha256": "4bf0af55728ae27f4831f8eaf6cd4bdd41e076961691bf1542e9b9e16bb63ac7"
+      },
+      {
+        "bytes": 558,
+        "path": "core/rust/crates/xiao-runtime/src/tls/README.md",
+        "sha256": "f824e59ef4f45d9ed3d0f3b3cd95c9fc7143990f8f061d95dce2eb36d063f838"
+      },
+      {
+        "bytes": 7950,
+        "path": "core/rust/crates/xiao-runtime/src/tls/buffer.rs",
+        "sha256": "fe0ed0661ef5face23e549a7e13f04b2cab4560f780824c6c9229f4129a6fcb5"
+      },
+      {
+        "bytes": 5683,
+        "path": "core/rust/crates/xiao-runtime/src/tls/config.rs",
+        "sha256": "976e460c9c5f38fa479b8e3029911fdbfa00e3d8320959af97285a1a29daa5d2"
+      },
+      {
+        "bytes": 33829,
+        "path": "core/rust/crates/xiao-runtime/src/tls/mod.rs",
+        "sha256": "89cc60f33c8cf139530a138737285b99eafefa8d6a8533432b765d9eb112b372"
+      },
+      {
+        "bytes": 40576,
+        "path": "core/rust/crates/xiao-runtime/src/tls/tests.rs",
+        "sha256": "8bfc65cfbc887fbe0e70b9a191fe1c4996fc453a8e5a1c52a12104e47fb24b2e"
+      },
+      {
+        "bytes": 312,
+        "path": "core/rust/crates/xiao-runtime/src/tls/tests/README.md",
+        "sha256": "8f778de933faa78bf8993424bf5329f5060fc7376dfd656763eef79543a320f2"
+      },
+      {
+        "bytes": 26903,
+        "path": "core/rust/crates/xiao-runtime/src/tls/tests/evidence.rs",
+        "sha256": "c228a7c2b716daea3e8d125cf708fb802e2382866c56323070c0c8e9756a32ad"
+      },
+      {
+        "bytes": 3189,
+        "path": "core/rust/crates/xiao-runtime/src/value/README.md",
+        "sha256": "82b3b9963136a01351841c71c582b6d769c4ba8870a5280a333c010bb5cc0a2b"
+      },
+      {
+        "bytes": 849,
+        "path": "core/rust/crates/xiao-runtime/src/value/arithmetic/README.md",
+        "sha256": "8552050537a75d0d95ce9abfff21afa8613afde0224faa520a6ca88f22883678"
+      },
+      {
+        "bytes": 5716,
+        "path": "core/rust/crates/xiao-runtime/src/value/arithmetic/cmath.rs",
+        "sha256": "cd9d91545855f01359bad55ce2829957c0c1d2cc2e739b3ba1ffef2b9704ef36"
+      },
+      {
+        "bytes": 5969,
+        "path": "core/rust/crates/xiao-runtime/src/value/arithmetic/cmath_tests.rs",
+        "sha256": "4933812c94eabe6d79a003544c9f3588a9b77ee27b25956f435c06925cb009ed"
+      },
+      {
+        "bytes": 11281,
+        "path": "core/rust/crates/xiao-runtime/src/value/arithmetic/common.rs",
+        "sha256": "285794825bb5a9b22d1b831637766c526399da013b99dfd21fc7017c54aa83e4"
+      },
+      {
+        "bytes": 3471,
+        "path": "core/rust/crates/xiao-runtime/src/value/arithmetic/comparison.rs",
+        "sha256": "3bab24efb7db62bc5ed0ebb3e241597b1b8c6ad65ff18ad8aa3ed8b80a8e3eb3"
+      },
+      {
+        "bytes": 4323,
+        "path": "core/rust/crates/xiao-runtime/src/value/arithmetic/decimal.rs",
+        "sha256": "f542907132cd15c789bf441c3a69fe67d551d8e4b4bc0fa4b6c706aada9450b8"
+      },
+      {
+        "bytes": 2555,
+        "path": "core/rust/crates/xiao-runtime/src/value/arithmetic/decimal_power.rs",
+        "sha256": "ab6a4d5e8653330d038c51d32e7617406a12a3cdea67dc932e47384967ece9bf"
+      },
+      {
+        "bytes": 11298,
+        "path": "core/rust/crates/xiao-runtime/src/value/arithmetic/decimal_tests.rs",
+        "sha256": "dc81ebda2d7b00e0ab61fe4ecd83f934a7165b3f2053a6f66af749b01c8b9036"
+      },
+      {
+        "bytes": 5840,
+        "path": "core/rust/crates/xiao-runtime/src/value/arithmetic/exact_division.rs",
+        "sha256": "1512371f1309a75ebaa7822ebb9cdb7071dbbd0f90f496973a9c84166e4ac9b8"
+      },
+      {
+        "bytes": 11036,
+        "path": "core/rust/crates/xiao-runtime/src/value/arithmetic/explicit_division.rs",
+        "sha256": "336e35b7884454357336fec804ae3287ab55c5ec616f9abe74dd63f0e5f5bf8d"
+      },
+      {
+        "bytes": 3400,
+        "path": "core/rust/crates/xiao-runtime/src/value/arithmetic/float_lift.rs",
+        "sha256": "106ba1fdc3d233f80bda7fb2bfb0f9f92d7e47ee26dec55899d4609823e77022"
+      },
+      {
+        "bytes": 3747,
+        "path": "core/rust/crates/xiao-runtime/src/value/arithmetic/integer.rs",
+        "sha256": "2c566aac2ddfe94aa24d5e17aa69c38b41faa38444528e662064b4ba3adf8fe4"
+      },
+      {
+        "bytes": 6568,
+        "path": "core/rust/crates/xiao-runtime/src/value/arithmetic/integer_tests.rs",
+        "sha256": "282719f6327da9d34d7a572b27b8882d5f69c8b3edddcbd9bea12ee6db54b908"
+      },
+      {
+        "bytes": 6765,
+        "path": "core/rust/crates/xiao-runtime/src/value/arithmetic/mod.rs",
+        "sha256": "1e0a490b11989d09e1048ebf35d04a00f1d74058c5116ec79583547045c203b4"
+      },
+      {
+        "bytes": 4021,
+        "path": "core/rust/crates/xiao-runtime/src/value/arithmetic/modulus.rs",
+        "sha256": "4b8e9542349a5ee2129be8b645df0810bd92c5c559da5d65441e94956688228d"
+      },
+      {
+        "bytes": 2576,
+        "path": "core/rust/crates/xiao-runtime/src/value/arithmetic/power.rs",
+        "sha256": "5ac65a23c9bba63aa03952b2397384a758660f4307a862684d8437068100e8a5"
+      },
+      {
+        "bytes": 1843,
+        "path": "core/rust/crates/xiao-runtime/src/value/arithmetic/quotient.rs",
+        "sha256": "f3ce0200d1b632a4deee33b128e13034b19864b0af97cab3662e653e056d91f9"
+      },
+      {
+        "bytes": 13403,
+        "path": "core/rust/crates/xiao-runtime/src/value/arithmetic/resource_tests.rs",
+        "sha256": "b9d5f3d18024bc564b40d1469b28c0db392549419de60abdc046afe3a00fa22f"
+      },
+      {
+        "bytes": 6060,
+        "path": "core/rust/crates/xiao-runtime/src/value/arithmetic/text_add.rs",
+        "sha256": "cf7ac9c23f5c004bc38a403e7ba73e379bf6cf9693d04b4cd7ca9b7f24cc225b"
+      },
+      {
+        "bytes": 6166,
+        "path": "core/rust/crates/xiao-runtime/src/value/arithmetic/text_add_tests.rs",
+        "sha256": "d01fc5cd68adaa593f55ffabc5930077308712b6b20cca6b346266f2ea7f372d"
+      },
+      {
+        "bytes": 717,
+        "path": "core/rust/crates/xiao-runtime/src/value/conversions/README.md",
+        "sha256": "a339efbf651d4d3a8cd886373a7750f6d35e57555e8e3fb0309eeea04133c04f"
+      },
+      {
+        "bytes": 6272,
+        "path": "core/rust/crates/xiao-runtime/src/value/conversions/binary.rs",
+        "sha256": "9e205041720a4823c289439aaad1a85b3296ab760606beae1e596932506260e8"
+      },
+      {
+        "bytes": 9233,
+        "path": "core/rust/crates/xiao-runtime/src/value/conversions/binary_tests.rs",
+        "sha256": "21eb90d49c88ba5925c8554e6286f47fa7f338804ca0f90de25539340352a4c5"
+      },
+      {
+        "bytes": 4644,
+        "path": "core/rust/crates/xiao-runtime/src/value/conversions/budget.rs",
+        "sha256": "48d4a3c3ca3cf0c1591ccf4ef33c37ee8b58ec959965c16064bcbc5453fbad34"
+      },
+      {
+        "bytes": 1882,
+        "path": "core/rust/crates/xiao-runtime/src/value/conversions/decimal.rs",
+        "sha256": "86648087fd8ab281c0a343aedc04fa6726a60941e4ef138783620251d13e5818"
+      },
+      {
+        "bytes": 3137,
+        "path": "core/rust/crates/xiao-runtime/src/value/conversions/ieee.rs",
+        "sha256": "6a031a2ba665cbfc57b229278c91afe374b4d614c41b7f695ba69fe63f516670"
+      },
+      {
+        "bytes": 3776,
+        "path": "core/rust/crates/xiao-runtime/src/value/conversions/integer.rs",
+        "sha256": "04b79b927f2b41feb40a0807f013a75d9d58a1832738d5b008185148993af676"
+      },
+      {
+        "bytes": 3015,
+        "path": "core/rust/crates/xiao-runtime/src/value/conversions/mod.rs",
+        "sha256": "54f30d3f607c21547ca22bf7db37ce0c50479e18ce3150bc29d4f858aa268bdc"
+      },
+      {
+        "bytes": 9941,
+        "path": "core/rust/crates/xiao-runtime/src/value/conversions/resource_tests.rs",
+        "sha256": "e12b63826b4f854fcd04c6a8bed99f5d21ab4b3779e2df8abab87c88874ddd28"
+      },
+      {
+        "bytes": 9812,
+        "path": "core/rust/crates/xiao-runtime/src/value/conversions/tests.rs",
+        "sha256": "ed2a66a819e6b4a763ecbc6b5ded580f9cdda6311bcc8f3ea31b16e13ad444f5"
+      },
+      {
+        "bytes": 7285,
+        "path": "core/rust/crates/xiao-runtime/src/value/language.rs",
+        "sha256": "b25f898b024d3c6faccdbb4e2664aa7e417c4a540661e2b8c5693a812d40c5b4"
+      },
+      {
+        "bytes": 38351,
+        "path": "core/rust/crates/xiao-runtime/src/value/mod.rs",
+        "sha256": "ba776a096ab9dbdac1a9958882e4007245a3d11ba633783c3b275f5766ece101"
+      },
+      {
+        "bytes": 5742,
+        "path": "core/rust/crates/xiao-runtime/src/value/numeric.rs",
+        "sha256": "d002439486f32e4a90d9955a10bdf620d1768bbaa4ac74be11619cad34231cd2"
+      },
+      {
+        "bytes": 7394,
+        "path": "core/rust/crates/xiao-runtime/src/value/numeric_tests.rs",
+        "sha256": "e6de7768865d1f832c4dc5695e05f3ef9a39fb474b2efd1830a5db33c8b49b7d"
+      },
+      {
+        "bytes": 33941,
+        "path": "core/rust/crates/xiao-runtime/src/value/ops.rs",
+        "sha256": "aa9a11d72cea146cc5554d71877d83fae6e02cd07f81d8267a6942c949dfc84f"
+      },
+      {
+        "bytes": 2647,
+        "path": "core/rust/crates/xiao-runtime/src/value/string_index_tests.rs",
+        "sha256": "92efdd0fd567b09f11bc9f1644d19256458bab79e92dd6bcebd6a79639f3df4b"
+      },
+      {
+        "bytes": 25283,
+        "path": "core/rust/crates/xiao-runtime/src/vm_concurrency.rs",
+        "sha256": "0437b909709ff6225531148170bdaf02d7173695d955b9cf24935fd7f8b4aaac"
+      },
+      {
+        "bytes": 5600,
+        "path": "core/rust/crates/xiao-runtime/src/vm_concurrency_tests.rs",
+        "sha256": "d080e7d14a83240b3d067e651bcda50af52d8338c6650535b19cf1d150760bc2"
+      },
+      {
+        "bytes": 1547,
+        "path": "core/rust/crates/xiao-runtime/src/vm_numeric_identity_tests.rs",
+        "sha256": "2b705aae4b710f9ee8ce4d15de69f6c87fe2cc426bd9ab60d0f94d529c9b19a0"
+      },
+      {
+        "bytes": 553,
+        "path": "core/rust/crates/xiao-runtime/tests/README.md",
+        "sha256": "304b8237c4fe75a7b303115a77ad20a50036b83ab1c279102c638b1d1a99cb22"
+      },
+      {
+        "bytes": 10824,
+        "path": "core/rust/crates/xiao-runtime/tests/b06_runtime.rs",
+        "sha256": "1b22b88760d1854a27825104e1500d44fe06fadc266e9d8c1ba66ad983468d91"
+      },
+      {
+        "bytes": 4954,
+        "path": "core/rust/crates/xiao-runtime/tests/b1_string_bridge.rs",
+        "sha256": "70ae533e2eab41018021f22671c6dee070c793e64df5a5c4140068d0514f00c4"
+      },
+      {
+        "bytes": 3562,
+        "path": "core/rust/crates/xiao-runtime/tests/b2_a1_identity_allocations.rs",
+        "sha256": "aecdd21c5826808717430779ec1e216f29ce906d1918672b8f9718d2cbc0ef67"
+      },
+      {
+        "bytes": 6899,
+        "path": "core/rust/crates/xiao-runtime/tests/b7_linux_fork.rs",
+        "sha256": "fc2d71db86824cc5d922704e2e51e3ca33ac7e8e4807d1a4817e329a4d193b48"
+      },
+      {
+        "bytes": 2360,
+        "path": "core/rust/crates/xiao-runtime/tests/n0_c2_error_boundary.rs",
+        "sha256": "9405e67f825b65b47241742f8eececdf4196c0e04931a7a8875e29fc23ded62c"
+      },
+      {
+        "bytes": 13548,
+        "path": "core/rust/crates/xiao-runtime/tests/r2a_containers.rs",
+        "sha256": "d6464089d347c2925dc146c3885f8f8d3cbc57aa26b03680e7925438928b7aa1"
+      },
+      {
+        "bytes": 268,
+        "path": "core/rust/crates/xiao-source/Cargo.toml",
+        "sha256": "096e65f944ef0e6eb6d8f598b76c8985aeee6b57b27b8bc537558f6eb7e79410"
+      },
+      {
+        "bytes": 801,
+        "path": "core/rust/crates/xiao-source/README.md",
+        "sha256": "b9c4b347451f2edbfd77d5b664330eeb5c3635150128a58c92c581cfee8f5e97"
+      },
+      {
+        "bytes": 148,
+        "path": "core/rust/crates/xiao-source/src/README.md",
+        "sha256": "b2e1b0c1137222181771558af5c405e108a9aa4d854f23e4bdcbff258f31be61"
+      },
+      {
+        "bytes": 14697,
+        "path": "core/rust/crates/xiao-source/src/lib.rs",
+        "sha256": "0b07ae6320872a56ca621419e0afd9aaf34ee678675a04a47067e8cf6bb0cb18"
+      },
+      {
+        "bytes": 415,
+        "path": "core/rust/crates/xiao-standard-library/Cargo.toml",
+        "sha256": "47910b7fb288e412d1e659d9d3930d4d30301fba7fac910a5bb29b0bdfd232b1"
+      },
+      {
+        "bytes": 1536,
+        "path": "core/rust/crates/xiao-standard-library/README.md",
+        "sha256": "ec193fd8c06f46ddc0f7c1c589b18bd90a8062a083ff2356f89c613066dd7ba2"
+      },
+      {
+        "bytes": 528,
+        "path": "core/rust/crates/xiao-standard-library/src/README.md",
+        "sha256": "09db36899cb4736fe2db8144151579557fafbf72d5233b04b7894e10ba74a92f"
+      },
+      {
+        "bytes": 3398,
+        "path": "core/rust/crates/xiao-standard-library/src/lib.rs",
+        "sha256": "801a884293f29f54e61ffc6a05a1836e639cffcd78a6eb7a12f4d931f65dd1f5"
+      },
+      {
+        "bytes": 465,
+        "path": "core/rust/crates/xiao-syntax/Cargo.toml",
+        "sha256": "9d2e9658bbbb50c51ff917dd3247b1340b85372bdd3622a42536d74ba339e100"
+      },
+      {
+        "bytes": 2102,
+        "path": "core/rust/crates/xiao-syntax/README.md",
+        "sha256": "93cdb36fec8860c876fc191168d40edb6ec9376fd7ee8acc889053f721474268"
+      },
+      {
+        "bytes": 2036,
+        "path": "core/rust/crates/xiao-syntax/src/README.md",
+        "sha256": "212d8603d5587b17d1054a91156c3be0eb41d1b21a7bbbc486587211dd3d1fed"
+      },
+      {
+        "bytes": 61005,
+        "path": "core/rust/crates/xiao-syntax/src/ast.rs",
+        "sha256": "8ec27d1ac6cd2b86f730da0dfd4e685532bc0efafa18dfd626939069cf18bfe9"
+      },
+      {
+        "bytes": 6570,
+        "path": "core/rust/crates/xiao-syntax/src/diagnostics.rs",
+        "sha256": "d932cc2470119f00729d71fbfac92fa645e33e0d27de14688a37713d6561f173"
+      },
+      {
+        "bytes": 2904,
+        "path": "core/rust/crates/xiao-syntax/src/imports.rs",
+        "sha256": "ab13b7114acf18d157d8fe0611ee46124d3beeb36fed27500c3b60dcc894ab1b"
+      },
+      {
+        "bytes": 52148,
+        "path": "core/rust/crates/xiao-syntax/src/lexer.rs",
+        "sha256": "612c9f4da178ff856eb9c4e6250da5d68ecf80256cb426c6c6c130336a2ae08f"
+      },
+      {
+        "bytes": 1849,
+        "path": "core/rust/crates/xiao-syntax/src/lib.rs",
+        "sha256": "4487ef5c22eb175923114d32399aece230cee268822f1b5f8608355dec15d1b9"
+      },
+      {
+        "bytes": 88448,
+        "path": "core/rust/crates/xiao-syntax/src/parser.rs",
+        "sha256": "5c222e3bd6d022d3fe78f189df3781c1c564f38e3e55b5defa3737a6fc89809e"
+      },
+      {
+        "bytes": 1473,
+        "path": "core/rust/crates/xiao-syntax/src/parser/README.md",
+        "sha256": "fc37a7fcd8f672ed41fcba1acd53174f77a733c3fc91769e479bc02547240f72"
+      },
+      {
+        "bytes": 9166,
+        "path": "core/rust/crates/xiao-syntax/src/parser/imports.rs",
+        "sha256": "2e85ee8da9abc3faf1504fbd1c540cfc6d2ff8a73955442c11737567ae9950ec"
+      },
+      {
+        "bytes": 63104,
+        "path": "core/rust/crates/xiao-syntax/src/parser/statements.rs",
+        "sha256": "5e453eb65bc45c925136b522ff23c744b67869caae30610dbd7b69a6fc1e1b96"
+      },
+      {
+        "bytes": 5163,
+        "path": "core/rust/crates/xiao-syntax/src/selectors.rs",
+        "sha256": "3436ef569fd45384331b97b33800c8764affb66f3be485f5494351be2b615a17"
+      },
+      {
+        "bytes": 13850,
+        "path": "core/rust/crates/xiao-syntax/src/token.rs",
+        "sha256": "8503d5d62d098ca377033a2b3ce17f19f0139099b07341c43a0acd255e315f66"
+      },
+      {
+        "bytes": 2321,
+        "path": "core/rust/crates/xiao-syntax/tests/README.md",
+        "sha256": "20d1bccc53568bdf705c90a9228d80adac8a4156c0af9caf74bfad49d68eb72a"
+      },
+      {
+        "bytes": 2437,
+        "path": "core/rust/crates/xiao-syntax/tests/c05_tables.rs",
+        "sha256": "f76d839157d8338db109766b276552e6ac6ecee684ac4ca06645dc86bef26cf9"
+      },
+      {
+        "bytes": 4523,
+        "path": "core/rust/crates/xiao-syntax/tests/c0_containers.rs",
+        "sha256": "524c7a2c56bded530fbc5d4f7cea7bbf77bec91065ff6b2049e2357102bb0076"
+      },
+      {
+        "bytes": 1240,
+        "path": "core/rust/crates/xiao-syntax/tests/c0_snapshots.rs",
+        "sha256": "812191edcdba68f64bb8babe684b60c0b613b004252ddacfaba78bc45c68e40d"
+      },
+      {
+        "bytes": 4011,
+        "path": "core/rust/crates/xiao-syntax/tests/c2a_sets.rs",
+        "sha256": "c016d0020534f8106a57873e1d28aeacddb6fa6444f734ca6e45c1c440ac68fd"
+      },
+      {
+        "bytes": 5255,
+        "path": "core/rust/crates/xiao-syntax/tests/c2b_sets.rs",
+        "sha256": "3b92da1006f3992f0e1ebbb8ac3fbf9ba5ba7f1ff3842d03d1315fce8f81b974"
+      },
+      {
+        "bytes": 3081,
+        "path": "core/rust/crates/xiao-syntax/tests/c2c_set_operations.rs",
+        "sha256": "f445ba3373e3de15688b345ab1cbca34e95cb8875288693e90340c55507a04ff"
+      },
+      {
+        "bytes": 2660,
+        "path": "core/rust/crates/xiao-syntax/tests/concurrency_annotations.rs",
+        "sha256": "19a26dbe1017c22f3e1ad0e5897fbb24c381b0c93347e0ff4e3abd8753353404"
+      },
+      {
+        "bytes": 4842,
+        "path": "core/rust/crates/xiao-syntax/tests/d0_imports.rs",
+        "sha256": "8cc7c4f83247c26c2e428d5fbc9e646fe0fdc525dce525d67637a3263f2d79b2"
+      },
+      {
+        "bytes": 8639,
+        "path": "core/rust/crates/xiao-syntax/tests/f04_functions.rs",
+        "sha256": "b0eb0d6f1b98d8e8e1f637f139558c9484d64dee50b68c918fe3b9d018312dc0"
+      },
+      {
+        "bytes": 5978,
+        "path": "core/rust/crates/xiao-syntax/tests/lexical_snapshots.rs",
+        "sha256": "4a63fb1b6f52134e5bfef26323783f4c92975e4316d82c195a7d4311e67ca374"
+      },
+      {
+        "bytes": 17940,
+        "path": "core/rust/crates/xiao-syntax/tests/p1_expression.rs",
+        "sha256": "8661d87e98c723cb300ea9528ffcbb49425822c8cb06454c169ccddcc03c582e"
+      },
+      {
+        "bytes": 3342,
+        "path": "core/rust/crates/xiao-syntax/tests/p2_declarations.rs",
+        "sha256": "c1f3f03dfb4f18942d1bc31762b37edb0c137fe1952efae029ea44209a8f534f"
+      },
+      {
+        "bytes": 1850,
+        "path": "core/rust/crates/xiao-syntax/tests/p2_snapshots.rs",
+        "sha256": "bec6277bb8870aacd01a0adba6cfef9882182a63ca5f408450df671088c75165"
+      },
+      {
+        "bytes": 3068,
+        "path": "core/rust/crates/xiao-syntax/tests/p2_type_parameters.rs",
+        "sha256": "a66dc547ee19beb646d17db5bdfc363e43b0c9a667ac7353e5cd668eb9806458"
+      },
+      {
+        "bytes": 15128,
+        "path": "core/rust/crates/xiao-syntax/tests/parser_snapshots.rs",
+        "sha256": "5899393223333ceadb7a79ae79c67acdd80c3be3b9826ac1e5095cf27ba522ab"
+      },
+      {
+        "bytes": 554,
+        "path": "core/rust/crates/xiao-types/Cargo.toml",
+        "sha256": "e811a67a419be30653f8d7dc6105be8d2958ed98e4be5128ef5c08d34822b7cc"
+      },
+      {
+        "bytes": 3829,
+        "path": "core/rust/crates/xiao-types/README.md",
+        "sha256": "f6f0ac9f32b6034cb4092704beac6507b3d2fdea6bce8311684d27eca14f6a1b"
+      },
+      {
+        "bytes": 3959,
+        "path": "core/rust/crates/xiao-types/src/README.md",
+        "sha256": "e9643212714ab51e212d8bc1734151667c138986eb91837c5a9487759a5ff4f5"
+      },
+      {
+        "bytes": 38268,
+        "path": "core/rust/crates/xiao-types/src/checker.rs",
+        "sha256": "de2ba80d2eba4a86dba93a88cbd0c3e621a83d17aaafc6e99e44ab20cc45e67f"
+      },
+      {
+        "bytes": 3989,
+        "path": "core/rust/crates/xiao-types/src/checker/README.md",
+        "sha256": "d43ec725b73fd114c290b75a74abaef1256a46b85a1cb12b919ec3ea478157ea"
+      },
+      {
+        "bytes": 16664,
+        "path": "core/rust/crates/xiao-types/src/checker/constant.rs",
+        "sha256": "e4fd0b2e7a65c0fd2d842ce2ffcc065ad578d928f6da12309d2da92e8015e531"
+      },
+      {
+        "bytes": 10990,
+        "path": "core/rust/crates/xiao-types/src/checker/conversion.rs",
+        "sha256": "f127769bea5f1b40e32c49e810db3b8aafe87e37858a4b3f9e38f98c7a3c36bb"
+      },
+      {
+        "bytes": 5469,
+        "path": "core/rust/crates/xiao-types/src/checker/diagnostic.rs",
+        "sha256": "cdeffb4f87a163943cfe1276a76e163fc7304e1da8cd65d1091c1e862bce59b9"
+      },
+      {
+        "bytes": 66284,
+        "path": "core/rust/crates/xiao-types/src/checker/expression.rs",
+        "sha256": "fa1c0bc5e37e171daae8e55b754bbe426cc98d4ef86891a74c87ef44d95985e7"
+      },
+      {
+        "bytes": 18798,
+        "path": "core/rust/crates/xiao-types/src/checker/imports.rs",
+        "sha256": "4f7d4337cd56ea87662b98b2b92d3a88d14d2a57e0a30166e9f79a23436aaee9"
+      },
+      {
+        "bytes": 11286,
+        "path": "core/rust/crates/xiao-types/src/checker/result.rs",
+        "sha256": "ead339edacfeec4d78f13df5c78c6a0a79fbb25192bf1d9785d7d302cad941a0"
+      },
+      {
+        "bytes": 44608,
+        "path": "core/rust/crates/xiao-types/src/checker/statement.rs",
+        "sha256": "ef45f565ee08053b1a890a258bb170375d7c2b4f29c6ac7faece9b51fce58eab"
+      },
+      {
+        "bytes": 3439,
+        "path": "core/rust/crates/xiao-types/src/checker_architecture_tests.rs",
+        "sha256": "b72ddb80ab2c1acf6b0e7280b343350c36fe439f1227b497fc7b9de5525c4f80"
+      },
+      {
+        "bytes": 15244,
+        "path": "core/rust/crates/xiao-types/src/concurrency.rs",
+        "sha256": "f88dc8cfcc9ed909d62bb0ef994d48a1e435f0f38565595e9c5726bb4a49f259"
+      },
+      {
+        "bytes": 27540,
+        "path": "core/rust/crates/xiao-types/src/container_checker.rs",
+        "sha256": "0f9e0286ce1bb7fce87e366f0f9f7c45455df2d7dbcc927b85e8de5ec4a0448b"
+      },
+      {
+        "bytes": 12066,
+        "path": "core/rust/crates/xiao-types/src/containers.rs",
+        "sha256": "859d06de68b00c31623f9cdac690c1e61821afa0d07b2a6accbb6a06afec88d1"
+      },
+      {
+        "bytes": 22336,
+        "path": "core/rust/crates/xiao-types/src/control_checker.rs",
+        "sha256": "ec4a6d2a0c4457f0efec042063107a04e231ad09a883c331ff56e698ffedd693"
+      },
+      {
+        "bytes": 14314,
+        "path": "core/rust/crates/xiao-types/src/conversion.rs",
+        "sha256": "00e771dc58e98b4ebddca6832aabddcddc249608b2759751f3e189b59bbc4643"
+      },
+      {
+        "bytes": 6763,
+        "path": "core/rust/crates/xiao-types/src/diagnostics.rs",
+        "sha256": "8ae912adfade761801929773c2618184523daaba1490a4567c1237cc30055dd3"
+      },
+      {
+        "bytes": 14767,
+        "path": "core/rust/crates/xiao-types/src/environment.rs",
+        "sha256": "2d6f28fb362ce08f0a162c513122e3f3b55f341991af246872c8b9a6733e3170"
+      },
+      {
+        "bytes": 41099,
+        "path": "core/rust/crates/xiao-types/src/function_checker.rs",
+        "sha256": "b25ef8e2e72f28e1d09e3d31542f71cc2c67d4169e7690f6d03ea54756529540"
+      },
+      {
+        "bytes": 3913,
+        "path": "core/rust/crates/xiao-types/src/functions.rs",
+        "sha256": "7d40ccd479f760122427c73bf5586533751262d412ae4d7795c4685d8ecc4fa1"
+      },
+      {
+        "bytes": 5112,
+        "path": "core/rust/crates/xiao-types/src/lib.rs",
+        "sha256": "8f35601547eb7005aa70709a7b5423b423c67ed5738c38618fdd4ca885bcb995"
+      },
+      {
+        "bytes": 2024,
+        "path": "core/rust/crates/xiao-types/src/materialization.rs",
+        "sha256": "706c3adf56f54abd91f55cb88dfcdbbfa891706743f175f27eff4fa0bdf819c3"
+      },
+      {
+        "bytes": 16291,
+        "path": "core/rust/crates/xiao-types/src/numeric.rs",
+        "sha256": "dae926ae3498869b5b669565591bb6cfe083c1e9f73d89900cc8e9283a42d08c"
+      },
+      {
+        "bytes": 8685,
+        "path": "core/rust/crates/xiao-types/src/numeric_text.rs",
+        "sha256": "8a0a7e7521e6625e5387e42ca18eef24f3b029901f2ee5930b1880abbd07b361"
+      },
+      {
+        "bytes": 5280,
+        "path": "core/rust/crates/xiao-types/src/numeric_text_tests.rs",
+        "sha256": "463ae7edf7f23c61b7a5833318f1727b70baa49ffa56f86d4966eb56f5ef62e5"
+      },
+      {
+        "bytes": 11874,
+        "path": "core/rust/crates/xiao-types/src/path_constraints.rs",
+        "sha256": "7e2419514d03784502abce8c651d3bc4a36bb1caf5189585dca9e78c40ebfbda"
+      },
+      {
+        "bytes": 8275,
+        "path": "core/rust/crates/xiao-types/src/selection_model.rs",
+        "sha256": "5f92b94e21c799fb8d2df6a067f0b9ae2027e10b59fe618716b0f8414bf5484f"
+      },
+      {
+        "bytes": 6095,
+        "path": "core/rust/crates/xiao-types/src/selection_random.rs",
+        "sha256": "b0ef57b7fe197ef439362a74400a7dad0117b884825a380e76e168b3fc5f7e7e"
+      },
+      {
+        "bytes": 12075,
+        "path": "core/rust/crates/xiao-types/src/selection_shape.rs",
+        "sha256": "787bd38d8c13ec28567a106e6a3a37bcec4938e64ee9deddb71d25d51b928d2b"
+      },
+      {
+        "bytes": 73092,
+        "path": "core/rust/crates/xiao-types/src/selector_checker.rs",
+        "sha256": "dd6669fa19503143a9b5e17f6a093688ac3f290181ae8f27c2a15176fe5194ee"
+      },
+      {
+        "bytes": 17386,
+        "path": "core/rust/crates/xiao-types/src/set_checker.rs",
+        "sha256": "2d961a0279ac36e4f8e7fb287be56f9a07b52b79f1e98c66d7b35e005d31a79b"
+      },
+      {
+        "bytes": 8736,
+        "path": "core/rust/crates/xiao-types/src/set_operations.rs",
+        "sha256": "ae53cc3386e261559c5fbd565354afb32825a3ebfd6b1e5ed6eeaf7e36742276"
+      },
+      {
+        "bytes": 16980,
+        "path": "core/rust/crates/xiao-types/src/set_types.rs",
+        "sha256": "c9d58d8434a27f1e85504a1b88a38f98b0eb8c7de9b22c72fb94e264b3b93608"
+      },
+      {
+        "bytes": 57402,
+        "path": "core/rust/crates/xiao-types/src/table_checker.rs",
+        "sha256": "21a81489f56e3dbf9b5f24cfec0412d3d8bae523b91d1a1c51c08ff54cd79590"
+      },
+      {
+        "bytes": 8085,
+        "path": "core/rust/crates/xiao-types/src/tables.rs",
+        "sha256": "c1c89f6cd0f5d0fbf0e248102c33d644aea0a4102682d165dfb9dc3dc1db2549"
+      },
+      {
+        "bytes": 18571,
+        "path": "core/rust/crates/xiao-types/src/types.rs",
+        "sha256": "d519cef892d5940f25d37cbeb4460bf2961f050a5a7307bb33000af0481c7171"
+      },
+      {
+        "bytes": 34407,
+        "path": "core/rust/crates/xiao-types/src/unify.rs",
+        "sha256": "9780f7d9f2c7e0b617805fad423ebe101c779b8fb4c3fe152e7d7bf5883be8e3"
+      },
+      {
+        "bytes": 2875,
+        "path": "core/rust/crates/xiao-types/tests/README.md",
+        "sha256": "a74a063ac2e569996df6d9327422326d4741fecca2c02707a87fd9fd90f720f9"
+      },
+      {
+        "bytes": 5740,
+        "path": "core/rust/crates/xiao-types/tests/c05_tables.rs",
+        "sha256": "667d5597782ba892360c2c1927e36f10809c8632f0153a62f15a86b487bbe7c2"
+      },
+      {
+        "bytes": 10658,
+        "path": "core/rust/crates/xiao-types/tests/c0_containers.rs",
+        "sha256": "5fbdbe7a650e7c915becbecc1263a333cb2b2f34eaeaf4e0de9ae4ea26e8feee"
+      },
+      {
+        "bytes": 4919,
+        "path": "core/rust/crates/xiao-types/tests/c0c1_snapshots.rs",
+        "sha256": "68d82d6a41ee377f9cd89d6af62d8608cd3ecb5ac42405cf271550a4a1c4d8c3"
+      },
+      {
+        "bytes": 12754,
+        "path": "core/rust/crates/xiao-types/tests/c1_selectors.rs",
+        "sha256": "93e41f0b9c9dbdaf7c8fd0b2046536b957a7994b9efc98fbb9e89b5df0ceed1d"
+      },
+      {
+        "bytes": 7187,
+        "path": "core/rust/crates/xiao-types/tests/c2a_sets.rs",
+        "sha256": "43d6ab4e726a12457152c41c3bb75e3ae892e1016eeb19f3ef42bd23ace2abe5"
+      },
+      {
+        "bytes": 5456,
+        "path": "core/rust/crates/xiao-types/tests/c2a_snapshots.rs",
+        "sha256": "4d5999fb27a436457fd0f7d777228945e7039528ff56d518d6aa13b1e8bc6e32"
+      },
+      {
+        "bytes": 5347,
+        "path": "core/rust/crates/xiao-types/tests/c2b_heterogeneous_sets.rs",
+        "sha256": "778f556737750daa4fa0a44486efe86066555fce9c2c898f6315cbb6db4900b7"
+      },
+      {
+        "bytes": 5045,
+        "path": "core/rust/crates/xiao-types/tests/c2b_snapshots.rs",
+        "sha256": "1db54998f5cbea8423e2d7c809dd11c3372e8c3feb1d3c742f3168cd69dc15d5"
+      },
+      {
+        "bytes": 5871,
+        "path": "core/rust/crates/xiao-types/tests/c2c_set_operations.rs",
+        "sha256": "86ee30462832fe93eae343da7abd803e5ba19eaff512866a313e7725df6847dc"
+      },
+      {
+        "bytes": 5018,
+        "path": "core/rust/crates/xiao-types/tests/c2c_snapshots.rs",
+        "sha256": "0e5363ee21a2239bc951cf71bff7f14806c8af9d6ca83172860dd88df862f625"
+      },
+      {
+        "bytes": 2481,
+        "path": "core/rust/crates/xiao-types/tests/control_flow_snapshots.rs",
+        "sha256": "6b16270aa60e0c13fd78af7ab02f4e3d27e1bd5b8e88d8bd46ea3bfd0842d8fe"
+      },
+      {
+        "bytes": 5347,
+        "path": "core/rust/crates/xiao-types/tests/d19a_fixed_random.rs",
+        "sha256": "5d694e427cf23c62d007ce9ccbed301bbcb5f407d686336c4b13b53bad7ce515"
+      },
+      {
+        "bytes": 9347,
+        "path": "core/rust/crates/xiao-types/tests/f04_functions.rs",
+        "sha256": "bef2bddcd07bd0fea8df757b0b2cba52489228ffda94e2d8119d0ce2e95fad66"
+      },
+      {
+        "bytes": 1116,
+        "path": "core/rust/crates/xiao-types/tests/i4a2_external_namespaces.rs",
+        "sha256": "089690af79ce3cfdb7e5aa0da6e20651b06c502d6380e8d891f759dac92ab5ed"
+      },
+      {
+        "bytes": 9829,
+        "path": "core/rust/crates/xiao-types/tests/s0_types.rs",
+        "sha256": "5cc609d3205e2f7fde77035b4f4470cf13d905f8c7aab713eb0ad44a308bab2d"
+      },
+      {
+        "bytes": 984,
+        "path": "core/rust/crates/xiao-vm/Cargo.toml",
+        "sha256": "9f9cf7073518d23815beeb6216aa46a334ed3ea8b50f091e1357182eb51bc306"
+      },
+      {
+        "bytes": 3594,
+        "path": "core/rust/crates/xiao-vm/README.md",
+        "sha256": "7ed1b2990891f1a6a38ad74d785c4255d004efec50778ebe12c1d7754fbcf3b4"
+      },
+      {
+        "bytes": 312,
+        "path": "core/rust/crates/xiao-vm/src/README.md",
+        "sha256": "f314b6e297b76f480f2c8152cf42dce83c8cdc41026863e1bfc2952f7704f9cd"
+      },
+      {
+        "bytes": 1089,
+        "path": "core/rust/crates/xiao-vm/src/b7_deadline_clock.rs",
+        "sha256": "6492ef2d4faad8917eaaba131a8b8abc42f87940ea20fe6fd50f7a4f3eab9b74"
+      },
+      {
+        "bytes": 4461,
+        "path": "core/rust/crates/xiao-vm/src/carrier.rs",
+        "sha256": "d040c2832294024a339cd9ce7055356b6370b88e8a4ea8f36d83ab9731163927"
+      },
+      {
+        "bytes": 2611,
+        "path": "core/rust/crates/xiao-vm/src/frame.rs",
+        "sha256": "d6c85555a415fb1200882c67937e834d488efd009931821f67ab03b3697af061"
+      },
+      {
+        "bytes": 2901,
+        "path": "core/rust/crates/xiao-vm/src/lib.rs",
+        "sha256": "c4e1b61cc83c369b13681eeba27d50ef832b3cc725110bbb52cf0d05f1d3ec0e"
+      },
+      {
+        "bytes": 420,
+        "path": "core/rust/crates/xiao-vm/src/machine/README.md",
+        "sha256": "af427112a54312a0bf4c17ba8424f7e076e997fe9418136f6f66f60ddda5186c"
+      },
+      {
+        "bytes": 14819,
+        "path": "core/rust/crates/xiao-vm/src/machine/hybrid.rs",
+        "sha256": "978e2c7302eb2f6294269b99f46cdbc91aa3796d2d0a38119208653ef64e399f"
+      },
+      {
+        "bytes": 289,
+        "path": "core/rust/crates/xiao-vm/src/machine/mod.rs",
+        "sha256": "93cf92ad2cd94a4856bd674d0a7c710646ca7c97709a3561f3de59dcc366d439"
+      },
+      {
+        "bytes": 18557,
+        "path": "core/rust/crates/xiao-vm/src/machine/register.rs",
+        "sha256": "9880db176ba2e38e1c0a27a6c7698953f0e5416d0db5609e0be72ffbb53fabe3"
+      },
+      {
+        "bytes": 3106,
+        "path": "core/rust/crates/xiao-vm/src/machine/stack.rs",
+        "sha256": "de7fc4fa0c988f7b62efebb698d0745a7ad7b6cb7b0a38c126f32e84118e26f3"
+      },
+      {
+        "bytes": 2775,
+        "path": "core/rust/crates/xiao-vm/src/modules.rs",
+        "sha256": "d83ae09fd7f921bc602b2483fa1bbde54c4970a0b760c66a8eb009eaa2bd7b56"
+      },
+      {
+        "bytes": 75588,
+        "path": "core/rust/crates/xiao-vm/src/ops.rs",
+        "sha256": "12982521dacea63c2cc29826dc0d8c68ed9dfa2bbdc54206c27729f6932bf400"
+      },
+      {
+        "bytes": 1994,
+        "path": "core/rust/crates/xiao-vm/src/research/README.md",
+        "sha256": "1ba868059c250c7c19a39eecaa489f12027791116978e35d391f38ff2965b9bd"
+      },
+      {
+        "bytes": 544,
+        "path": "core/rust/crates/xiao-vm/src/research/machine/README.md",
+        "sha256": "1bac6a1ceffd5e1ff0d95a4e2398e16f2fac3e1d80a9c6289d27db8688af8728"
+      },
+      {
+        "bytes": 1663,
+        "path": "core/rust/crates/xiao-vm/src/research/mod.rs",
+        "sha256": "21fa2ea81c109b5ca66eaffc98ba3f2cf32ebde2bd80c9aad039803290a1f4b3"
+      },
+      {
+        "bytes": 858,
+        "path": "core/rust/crates/xiao-vm/src/research/semantics/README.md",
+        "sha256": "1c1fb4c8a3f99ca03be4c92483e6f7923ac33afa89f97eb47048afc955958ca6"
+      },
+      {
+        "bytes": 31701,
+        "path": "core/rust/crates/xiao-vm/src/run.rs",
+        "sha256": "26be93e514953e99f79914e7cf245a1f1c68d68eb1bd57439512aaa49ce37cbf"
+      },
+      {
+        "bytes": 2294,
+        "path": "core/rust/crates/xiao-vm/src/semantics/README.md",
+        "sha256": "7efdeefb67fbac30c06574190d96ee4c6567732de6f676e5473e5f497920ddf2"
+      },
+      {
+        "bytes": 1396,
+        "path": "core/rust/crates/xiao-vm/src/semantics/array_intrinsics.rs",
+        "sha256": "31ef379c93d75bb845b3927053c7b455e0da9aa42a26a85b0d857798cdc1051b"
+      },
+      {
+        "bytes": 5151,
+        "path": "core/rust/crates/xiao-vm/src/semantics/call_arguments.rs",
+        "sha256": "e3f0187f555f506d898ecc073911d9aed940edb532f9d7cbffb30d32258b61fb"
+      },
+      {
+        "bytes": 48560,
+        "path": "core/rust/crates/xiao-vm/src/semantics/concurrent.rs",
+        "sha256": "a76745e63c70dad6dfbae533588168e6ffcdb15f28ae00865eaeca4cadd7bc47"
+      },
+      {
+        "bytes": 1051,
+        "path": "core/rust/crates/xiao-vm/src/semantics/constants.rs",
+        "sha256": "076c49470b105b9550f3c880dcd1497c89e78018b02a6d78b3eaa8c1ab841fd9"
+      },
+      {
+        "bytes": 5696,
+        "path": "core/rust/crates/xiao-vm/src/semantics/data_intrinsics.rs",
+        "sha256": "0763b03b2cd84540799c85ae30634ba035697b8d64475c826ac5ba6cfb43c3b9"
+      },
+      {
+        "bytes": 2604,
+        "path": "core/rust/crates/xiao-vm/src/semantics/env_intrinsics.rs",
+        "sha256": "f47c15349eafbb6864819425136f5f4fa6af64171142d9960abb53a1b18d2ece"
+      },
+      {
+        "bytes": 103176,
+        "path": "core/rust/crates/xiao-vm/src/semantics/exec.rs",
+        "sha256": "53c85748324a0203c6e82e1bb7fee2de829babb8028b755510fac58c01e681ba"
+      },
+      {
+        "bytes": 3368,
+        "path": "core/rust/crates/xiao-vm/src/semantics/fs_intrinsics.rs",
+        "sha256": "c5ac494735dcd72fd43cf1d50bc0e3bdbbeb36d1244636d2f75f7acdb444d42c"
+      },
+      {
+        "bytes": 8005,
+        "path": "core/rust/crates/xiao-vm/src/semantics/log_intrinsics.rs",
+        "sha256": "555faa36b593db3f905face146b4563aba6c092086c5eb20884d0b9e9cfc609c"
+      },
+      {
+        "bytes": 8745,
+        "path": "core/rust/crates/xiao-vm/src/semantics/log_intrinsics_tests.rs",
+        "sha256": "b41ee566e5661b18f3be969adf91139e20c1706ff3d42eb3734d6543e84f9b46"
+      },
+      {
+        "bytes": 442,
+        "path": "core/rust/crates/xiao-vm/src/semantics/mod.rs",
+        "sha256": "6f0b8b07e2ff0381b8f44853134af44ee4e23ac797756c4696beb5ee22f3eb71"
+      },
+      {
+        "bytes": 8106,
+        "path": "core/rust/crates/xiao-vm/src/semantics/module_exec.rs",
+        "sha256": "6fb1a6e4c07ffd6f8f33cadcffa84ccf74cc94ea87d92755e9d786ef71cdae89"
+      },
+      {
+        "bytes": 1356,
+        "path": "core/rust/crates/xiao-vm/src/semantics/numeric_identity_tests.rs",
+        "sha256": "e4e1616ec8fd5a6497a9a0b3812c0efa7f32b0ce637b2c50664e072eb0a69881"
+      },
+      {
+        "bytes": 4282,
+        "path": "core/rust/crates/xiao-vm/src/semantics/numeric_intrinsics.rs",
+        "sha256": "a4097e3bc4d27de67523b0416a99bfeaeed6b486ed6251b432d19778d69fa13e"
+      },
+      {
+        "bytes": 1684,
+        "path": "core/rust/crates/xiao-vm/src/semantics/resource_intrinsics.rs",
+        "sha256": "1a27aacb86d99dc6f6ebdeb31565d24164b9eafae93bfea9f960050b251c02a3"
+      },
+      {
+        "bytes": 6141,
+        "path": "core/rust/crates/xiao-vm/src/semantics/runtime_checks.rs",
+        "sha256": "bb1ae19e4ecbbd1c13b350354c471105dc7795109c05190f96ff709673a8c1b8"
+      },
+      {
+        "bytes": 1201,
+        "path": "core/rust/crates/xiao-vm/src/semantics/set_intrinsics.rs",
+        "sha256": "d6c159736456bed4e5b05f93db60b45e8a14f0d45ceaad32b0207e76afe74b93"
+      },
+      {
+        "bytes": 14698,
+        "path": "core/rust/crates/xiao-vm/src/semantics/tables.rs",
+        "sha256": "643e03d04a5dcefbc95d5e6c6e30fbe6284b0792173034c31bd8010151c78dff"
+      },
+      {
+        "bytes": 4900,
+        "path": "core/rust/crates/xiao-vm/src/semantics/time_intrinsics.rs",
+        "sha256": "f5b3ac62767882a5170896975abd4ff7d1a5694a3e2ebaf0d951169101d01fd6"
+      },
+      {
+        "bytes": 12845,
+        "path": "core/rust/crates/xiao-vm/src/sink.rs",
+        "sha256": "2a10b773846ac9f73e3f543fb6337425df7056c7f4e8a77f83a338d3cbd3a444"
+      },
+      {
+        "bytes": 1244,
+        "path": "core/rust/crates/xiao-vm/tests/README.md",
+        "sha256": "2ba78025266b2f7c92abf265beef7cb2a7949e755df8f75a393293a044fe67ab"
+      },
+      {
+        "bytes": 8549,
+        "path": "core/rust/crates/xiao-vm/tests/b0_b_production.rs",
+        "sha256": "d14f02fb4b5053465b025ffb1f305ca5f9ab6fd681c2feedca0557107f8595fa"
+      },
+      {
+        "bytes": 3218,
+        "path": "core/rust/crates/xiao-vm/tests/b0_e_checkpoint_performance.rs",
+        "sha256": "4c6e4545008c49aa9512daba390f4d111697d657e07620c395d93648c2f3c263"
+      },
+      {
+        "bytes": 8054,
+        "path": "core/rust/crates/xiao-vm/tests/r2_iteration_values.rs",
+        "sha256": "b758ae073cc067826b324ab438083f497fa8c0029644500c7635ea99487e3209"
+      },
+      {
+        "bytes": 27768,
+        "path": "core/rust/crates/xiao-vm/tests/r2_selector_values.rs",
+        "sha256": "7d95b86f9491491914f874cadf870ead4a631b7df426b2059bfa960262c76fb6"
+      },
+      {
+        "bytes": 22813,
+        "path": "core/rust/crates/xiao-vm/tests/r2_set_values.rs",
+        "sha256": "91a57498c43b338af8ef08c83128e55f17aef03d1bd2e98b9bce6d636a124e1a"
+      },
+      {
+        "bytes": 51466,
+        "path": "core/rust/crates/xiao-vm/tests/r2_stack.rs",
+        "sha256": "0a3363a510289e3d523c8c71e8f5642a7c10a96cfbe2e4c2deb2b289ba9acabc"
+      },
+      {
+        "bytes": 14162,
+        "path": "core/rust/crates/xiao-vm/tests/r2_table_values.rs",
+        "sha256": "966f7ccd8b977d43fe87a32d3ac41077293f0bbb975a3ff72c35059e1a041392"
+      },
+      {
+        "bytes": 11590,
+        "path": "core/rust/crates/xiao-vm/tests/r2_vectors.rs",
+        "sha256": "95bade7a2f24ab2b22872bab25835855fb3b9e0508f01939fd1da18019deaf25"
+      },
+      {
+        "bytes": 1007,
+        "path": "core/rust/crates/xiao-xar/Cargo.toml",
+        "sha256": "4eeda9b540e00be1db7a2d227b265c22c9803feca87c5e0abbadeda9d641e10e"
+      },
+      {
+        "bytes": 3231,
+        "path": "core/rust/crates/xiao-xar/README.md",
+        "sha256": "879e4e9986624d7bfa7b380cac99c2c9e8914434d910e437f112a4edaf1aca67"
+      },
+      {
+        "bytes": 145,
+        "path": "core/rust/crates/xiao-xar/src/README.md",
+        "sha256": "7a2ae96f0b6ec9f4f871a360be51913234761e5bcbd001d85140befb4bdb4171"
+      },
+      {
+        "bytes": 77181,
+        "path": "core/rust/crates/xiao-xar/src/lib.rs",
+        "sha256": "09db703c6d356b8d64294cab94f199f3ab4475f26d724531788175266e3868a8"
+      },
+      {
+        "bytes": 22585,
+        "path": "core/rust/crates/xiao-xar/src/runner.rs",
+        "sha256": "521677b7cf551b40cb8170795c2b74c7dc452a93298c4079e830d81c1b3d0ae1"
+      },
+      {
+        "bytes": 26102,
+        "path": "core/rust/crates/xiao-xar/src/tests.rs",
+        "sha256": "2f1d5fdb71f63c6cd964da368e4a5029d623a026f40bc71bbaa6c7a2db8ce303"
+      },
+      {
+        "bytes": 343,
+        "path": "core/rust/crates/xiao-xar/tests/README.md",
+        "sha256": "3a0ca79410f25cef04f731f7249cf064e4b2aa6c960355c781811b6aa548bf9c"
+      },
+      {
+        "bytes": 4880,
+        "path": "core/rust/crates/xiao-xar/tests/fuzz_archive.rs",
+        "sha256": "9e9f4a4ab4b4c8b2db085ccbf78b95eef62e2c27e6f6c7999e29b5d471d1ed5c"
+      },
+      {
+        "bytes": 452,
+        "path": "core/rust/llvm-toolchain.toml",
+        "sha256": "f984300b1ce8aee1cc7c1d95f30bea9d6eea2c3f17ee82c45ae2659ea64c5100"
+      },
+      {
+        "bytes": 86,
+        "path": "core/rust/rust-toolchain.toml",
+        "sha256": "2c388180d0d5476ed0d69975b382feaf709bb072d51a342add3030cfb3d1bdb2"
+      },
+      {
+        "bytes": 4832,
+        "path": "stdlib/README.md",
+        "sha256": "52d44afcbdba29691fe3cd891c908b431b49bd6fa07c6fc13f132a398eac2199"
+      },
+      {
+        "bytes": 453,
+        "path": "stdlib/aead.xiao",
+        "sha256": "4393ecbb321dc255ab0a1b799d40e51eb4549536060871072027d6c74ce2c653"
+      },
+      {
+        "bytes": 661,
+        "path": "stdlib/args.md",
+        "sha256": "b0f5be7cf95124f3006c23862759bd5e42fd9c0111dcc76aa4293d83f6a91ea2"
+      },
+      {
+        "bytes": 107,
+        "path": "stdlib/args.xiao",
+        "sha256": "5b2644f61ddce540a68130f3d0267d2dd54cd6921c586cdafb2595da67bf6150"
+      },
+      {
+        "bytes": 1872,
+        "path": "stdlib/base64.md",
+        "sha256": "789770cfb9e2a9d063e23c9cff04beca8bbc755f86143eade7779fdb31cf0f2c"
+      },
+      {
+        "bytes": 4639,
+        "path": "stdlib/base64.xiao",
+        "sha256": "de0fe3ef8079258a39c8b3e29e1014902d684254c7cf0ca4a41c29d67372e946"
+      },
+      {
+        "bytes": 568,
+        "path": "stdlib/cli.md",
+        "sha256": "ace4f3d1c683805720ee60562b27919eed5b4c462a3c79b3501d17214d530d41"
+      },
+      {
+        "bytes": 1232,
+        "path": "stdlib/cli.xiao",
+        "sha256": "a4f3dc1185aa5958ecbbded6f0a2bc20cb2d82971f859a40f6b3461e6c44c916"
+      },
+      {
+        "bytes": 2186,
+        "path": "stdlib/cmath.md",
+        "sha256": "98d100cc82baef901f81d6d2ef2a2f609222266f9237225aad4b5145dd3a50dd"
+      },
+      {
+        "bytes": 1030,
+        "path": "stdlib/cmath.xiao",
+        "sha256": "7774267d040e03243059504b1050700f632a0c22f25997887c1f044c85104ec1"
+      },
+      {
+        "bytes": 531,
+        "path": "stdlib/compression.md",
+        "sha256": "a1f81ecff458f4739e02d3b8a4c943a33bd25f41965aa47ddbb20af3f989fc95"
+      },
+      {
+        "bytes": 383,
+        "path": "stdlib/compression.xiao",
+        "sha256": "2f76785d1e25bdb1fa26db7b31b2e73e314f81e3e1e5908ddfa66e09531ec810"
+      },
+      {
+        "bytes": 186,
+        "path": "stdlib/csprng.xiao",
+        "sha256": "ad7fd434ca0e81d92e7ce847d87ef6d3af8d1e4f48b099a58c1cefea1f3b6141"
+      },
+      {
+        "bytes": 1966,
+        "path": "stdlib/csv.md",
+        "sha256": "31e195e9dfe01a96b1bcdcf184c4af5831d841cf7ac2947a4fa16db3bfb7adee"
+      },
+      {
+        "bytes": 7648,
+        "path": "stdlib/csv.xiao",
+        "sha256": "58001e847de6bc1664f849227e89ae711fa4d1495185067d54352bb27b528159"
+      },
+      {
+        "bytes": 1254,
+        "path": "stdlib/decimal.xiao",
+        "sha256": "f9d9ab3f8dd7ab924c0739d528a7c3675af4155b4d7a292df15d4547fdfbc868"
+      },
+      {
+        "bytes": 968,
+        "path": "stdlib/dict.md",
+        "sha256": "061f718b6b074a70fc401a59d83e79b2198691fc1669125946f0b36f63d9f5a6"
+      },
+      {
+        "bytes": 1013,
+        "path": "stdlib/dict.xiao",
+        "sha256": "256710ae1132c3be2dc5479b0477d62fd9c073eb3dd9c87cb831cc389b634c02"
+      },
+      {
+        "bytes": 180,
+        "path": "stdlib/env.xiao",
+        "sha256": "3128504df16322fce5b390f834f832d6f83ca03bc8af9bbee0e7484a0a3473dd"
+      },
+      {
+        "bytes": 1940,
+        "path": "stdlib/fmt.md",
+        "sha256": "19739691e9516d4505d1bc792de4341e4896a5c74ef95821cef0855ea61a10d7"
+      },
+      {
+        "bytes": 3996,
+        "path": "stdlib/fmt.xiao",
+        "sha256": "b2911df08833eab859007673d46d4d21adae6beeadf5e1f9d240e9939cbef192"
+      },
+      {
+        "bytes": 1092,
+        "path": "stdlib/fractions.xiao",
+        "sha256": "faa5bd96537900536a501d67a4c44c30b1b6945c7cfd0cf0955d1deebf88a19c"
+      },
+      {
+        "bytes": 1137,
+        "path": "stdlib/fs.md",
+        "sha256": "cead57159fa10a53fcc82891de925a9081d5d3b7b8ab817ac00f4df2aedfe442"
+      },
+      {
+        "bytes": 409,
+        "path": "stdlib/fs.xiao",
+        "sha256": "ffea2258aee023f4ceaf10bce9e703234695ce6c2d879dd697d711757f2a736e"
+      },
+      {
+        "bytes": 181,
+        "path": "stdlib/hash.xiao",
+        "sha256": "342ed5766c02b01f097ba1d2848e032092a3f99a9db07401b8ebf7aaee9125d3"
+      },
+      {
+        "bytes": 1461,
+        "path": "stdlib/hex.md",
+        "sha256": "d5c1dab3272dd0d3e1b0dce61c3915c2b5a37c841b4dd4d2bde8077f196a8311"
+      },
+      {
+        "bytes": 2461,
+        "path": "stdlib/hex.xiao",
+        "sha256": "2480c9350da1f5ad12892932816109f1dda48750ddb70572df422cac5fe03d25"
+      },
+      {
+        "bytes": 220,
+        "path": "stdlib/hmac.xiao",
+        "sha256": "fce6d382be2b00a93e15c4da986578906f2112882d83a4e5e019bb68ddc27063"
+      },
+      {
+        "bytes": 1919,
+        "path": "stdlib/http.xiao",
+        "sha256": "1264b014d61ca64e93e347401b0c1930e4b0d52f69b204411185c68a4e04d30e"
+      },
+      {
+        "bytes": 1978,
+        "path": "stdlib/json.xiao",
+        "sha256": "6e38e8c93ae7a1c2be4f605f9175ce14c311951a7e9e5b0eacfc711508f812bc"
+      },
+      {
+        "bytes": 95,
+        "path": "stdlib/log.xiao",
+        "sha256": "59545fb45a0fc9fcfef8aa9882a676b3d0f1e68818b4186088e97b139ca8e047"
+      },
+      {
+        "bytes": 1556,
+        "path": "stdlib/math.md",
+        "sha256": "95f98e3163f196165dc4251a27d89afa8334136521150e4bb7611611ada97bff"
+      },
+      {
+        "bytes": 1386,
+        "path": "stdlib/math.xiao",
+        "sha256": "8f72577259348ab84adb66511885c04e86ec5353a3867d1872497964879a8482"
+      },
+      {
+        "bytes": 2679,
+        "path": "stdlib/os.md",
+        "sha256": "2e7794ff035bdae0d4d699c133bdc1cbfff6928c2294a3b97a63d14675eabe7b"
+      },
+      {
+        "bytes": 830,
+        "path": "stdlib/os.xiao",
+        "sha256": "621dc326a9b74732ec0568b3782b324df2da47b1d13d39369f6f9c32035cadaa"
+      },
+      {
+        "bytes": 1761,
+        "path": "stdlib/path.md",
+        "sha256": "a42b5ae984c79b9a02bc07e75b1efa23a8b00d36dd9986c8362694ecd6ebacd1"
+      },
+      {
+        "bytes": 1060,
+        "path": "stdlib/path.xiao",
+        "sha256": "1286a766b42df1cff6ec688feeaf9f74e7e97302505511d4f5610aa3b15795c9"
+      },
+      {
+        "bytes": 350,
+        "path": "stdlib/random.xiao",
+        "sha256": "acbf633d66c7f9d348b53d82f97c12c4a3a275c823cbb68ba78d3be5a30ac430"
+      },
+      {
+        "bytes": 469,
+        "path": "stdlib/regex.md",
+        "sha256": "ba8635ef006b29ffca2e89d8b83bd2686777726fa92ac855b405bd6c80895d6d"
+      },
+      {
+        "bytes": 499,
+        "path": "stdlib/regex.xiao",
+        "sha256": "491a4b667ff7d961f1d6e760de47e44f5b6b78ff8a27f2ea498720de69c8c973"
+      },
+      {
+        "bytes": 1170,
+        "path": "stdlib/set.md",
+        "sha256": "586a1463778cb73522e7559a35da20fbd300994bac0aea72543cee37e72ed986"
+      },
+      {
+        "bytes": 978,
+        "path": "stdlib/set.xiao",
+        "sha256": "56456fe661ff1ba024e3ec0c9edb9353357cb333e1dfa74bf9341f0cf902b35c"
+      },
+      {
+        "bytes": 1339,
+        "path": "stdlib/statistics.md",
+        "sha256": "c9b783e5d4b86200f2ce5accb3835c03bcd49ef40d4f4618df8ff5e2ae47e14d"
+      },
+      {
+        "bytes": 1417,
+        "path": "stdlib/statistics.xiao",
+        "sha256": "0de9eeb353c1bd24bb24c367d88d19030ac60292c694bae14b057f549bbf53da"
+      },
+      {
+        "bytes": 2944,
+        "path": "stdlib/text.md",
+        "sha256": "cb0a5021b2ccf8962825283012b9bbe0bde3be81a1654ea1fce9482da6544cb2"
+      },
+      {
+        "bytes": 4173,
+        "path": "stdlib/text.xiao",
+        "sha256": "e0b132881bf5787d66dc19e149de76017cdfdc624de29680b906ca3e5bada40b"
+      },
+      {
+        "bytes": 301,
+        "path": "stdlib/time.xiao",
+        "sha256": "c8138fce43a15b10c73021ffdd7cf6d998e475fbb83141556bb453ff6ff3e281"
+      },
+      {
+        "bytes": 831,
+        "path": "stdlib/tls.xiao",
+        "sha256": "198fe44b38b15dbbba05a2222213e6cc3542e19f4136fb1916a0169780a41ebe"
+      },
+      {
+        "bytes": 135,
+        "path": "stdlib/toml.xiao",
+        "sha256": "5284221ecef2ce3c989ce8eee34954ef3ce45b5f65586cef485969f3a0168c09"
+      },
+      {
+        "bytes": 1555,
+        "path": "stdlib/url.md",
+        "sha256": "7db89984b603c0bc33b7fafbf800a076258fe156d0cef2c71fe5b7846291cdb5"
+      },
+      {
+        "bytes": 8068,
+        "path": "stdlib/url.xiao",
+        "sha256": "8adffe3608cbac2278566cf024a5ce20868b35a57345ff76d86afdd2db06418c"
+      },
+      {
+        "bytes": 43251,
+        "path": "tools/gates/b3-carrier-audit.py",
+        "sha256": "2be8968e394330ea3b4ed24c224c008d39e595282015c551b9334d5e391375d3"
+      },
+      {
+        "bytes": 5210,
+        "path": "tools/gates/b3-carrier-links.py",
+        "sha256": "146f8dd33fd27b983bbe45d1aedcfefcb6c460bd4732bd0573efd69abfc19c75"
+      },
+      {
+        "bytes": 40233,
+        "path": "tools/gates/b3-log-audit.py",
+        "sha256": "a36401e0af1a3bf011726e03ca3340e63361f719d92042fa1a21758ee43076c8"
+      },
+      {
+        "bytes": 10313,
+        "path": "tools/gates/b3-log-performance.py",
+        "sha256": "d4bd69800e21e6842b61ebb20ede1b1a888240c1e1eb4c11d3c63de8693d6361"
+      },
+      {
+        "bytes": 4362,
+        "path": "tools/gates/b3-log-tutorial.py",
+        "sha256": "bc2afbbf8e381beb28293e8e10974121f6014ece5b49f1a33814a56f77785f5f"
+      },
+      {
+        "bytes": 43152,
+        "path": "tools/gates/b3-module-performance.py",
+        "sha256": "fadafa203d81e4471ae8cf8193f314e27cc0d218e6c38fe7282323f56c98b0b1"
+      },
+      {
+        "bytes": 6269,
+        "path": "tools/gates/b3-resource-tests.py",
+        "sha256": "f884643b4db023e5f35d6796e76f1b6aee976dfa2be4e2d1cad2914d694e86cb"
+      },
+      {
+        "bytes": 14779,
+        "path": "tools/gates/b3-tutorials.py",
+        "sha256": "87334a24a3861ca9ae172479a626063e157a09d3e35127abf577bb059f36c26a"
+      },
+      {
+        "bytes": 10395,
+        "path": "tools/gates/b8-native.py",
+        "sha256": "336b8530bfccfef4f0ca89d57b66143f87304cd7ec70c0aa8806316ab4000171"
+      },
+      {
+        "bytes": 15769,
+        "path": "tools/gates/b8-performance.py",
+        "sha256": "9ecf707a4b72a3d8ff65f0f743abf7b2a6098b41447c0a2bebc545a27c0aeac7"
+      },
+      {
+        "bytes": 7659,
+        "path": "tools/gates/b8-pressure.py",
+        "sha256": "cc11204ac6a3e01d0cd0f555df51b188a5eba029f5ebf0b5ef67477e24a8345e"
+      },
+      {
+        "bytes": 7053,
+        "path": "tools/gates/b8-runtime-archives.py",
+        "sha256": "8ee7b9f3bc357e6c8d9be2beae088e3f4684dca40b032d344aa199cadff43992"
+      }
+    ],
+    "status": [],
+    "tree": "83a42a31e5433d2a3d02f7f3e96e14a95f6eaf16"
+  },
+  "target": "x86_64-unknown-linux-gnu",
+  "tools": {
+    "cargo-version": {
+      "receipt": {
+        "bytes": 520,
+        "path": "cargo-version.json",
+        "sha256": "55811062f6f7689fad4533955121adcf7fbb4bf99463e3c156189d2b6481425e"
+      },
+      "tool": {
+        "bytes": 42865872,
+        "path": "/home/runner/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "sha256": "f30f9fd1b1d0b8fd10dc33219eb4cd4bec3543f40e434ac71f5a03fd0359063f"
+      }
+    },
+    "clang": {
+      "receipt": {
+        "bytes": 451,
+        "path": "clang.json",
+        "sha256": "b33c81b337b3909788b284af6e98538ba3f7d0bf306707f8d0d06110436b5399"
+      },
+      "tool": {
+        "bytes": 140592,
+        "path": "/usr/lib/llvm-18/bin/clang",
+        "sha256": "8ef402d453d1ba4902e4ee0f0f847f6cfa01400c95aa43c24e97818b9c0e3f45"
+      }
+    },
+    "linker": {
+      "receipt": {
+        "bytes": 452,
+        "path": "linker.json",
+        "sha256": "6e8c81bcbf74532b168e36c135db623be8ab7989f781c2166159058d4ac95b81"
+      },
+      "tool": {
+        "bytes": 1359128,
+        "path": "/usr/bin/x86_64-linux-gnu-ld.bfd",
+        "sha256": "53573e462af34c7f18048f8f497cc1c8ce586ce398148f40e222d33b58459abb"
+      }
+    },
+    "llc": {
+      "receipt": {
+        "bytes": 447,
+        "path": "llc.json",
+        "sha256": "2f99864334fe8d8c1b1c332fa5f156a98c0d9b5731c46c5f198e7b3e7d6beac1"
+      },
+      "tool": {
+        "bytes": 164560,
+        "path": "/usr/lib/llvm-18/bin/llc",
+        "sha256": "1efd161c597a2c4255987800505303e298eba00dbee1e93468271c1f7f738181"
+      }
+    },
+    "llvm-as": {
+      "receipt": {
+        "bytes": 457,
+        "path": "llvm-as.json",
+        "sha256": "81628b6ab9a7ba5b66ebc1556c0ffab51ac7fda91ff42b16ca89fc4fe36c0ea6"
+      },
+      "tool": {
+        "bytes": 31480,
+        "path": "/usr/lib/llvm-18/bin/llvm-as",
+        "sha256": "8e7460eff4ba4e22d8ae881404bb24c5fc346996264e883ba26d41da4188215d"
+      }
+    },
+    "rustc": {
+      "receipt": {
+        "bytes": 505,
+        "path": "rustc.json",
+        "sha256": "59deaf85be503caf1755bd60daf6661e9aeec8a74bab2d416e515847f8578475"
+      },
+      "tool": {
+        "bytes": 646032,
+        "path": "/home/runner/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "sha256": "ba4b837efb6612dfa8d941c5a72b8a50d1d03a0f36216743b173949aa8d9eb75"
+      }
+    }
+  },
+  "worker": {
+    "bytes": 4848,
+    "path": "/home/runner/work/_temp/b8-native-48958840197-1/performance/worker.o",
+    "sha256": "e09350a641fdaf69c414019b0da3318e8b43f8614d417043121f0ad5f3821dca"
+  }
+}

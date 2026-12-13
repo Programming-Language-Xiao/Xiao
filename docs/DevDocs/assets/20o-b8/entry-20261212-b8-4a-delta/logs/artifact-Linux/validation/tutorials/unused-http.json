@@ -1,0 +1,39 @@
+{
+  "binary": {
+    "bytes": 6969496,
+    "path": "/home/runner/work/_temp/b8-native-48958840197-1/validation/tutorials/unused-http",
+    "sha256": "de37fc108245afeadc181f0a8250bd49d6513c8b8369a8efc710b5e8cc0af962"
+  },
+  "components": [
+    "concurrency",
+    "env",
+    "rc",
+    "value"
+  ],
+  "dependencies": [
+    "ld-linux-x86-64.so.2",
+    "libc.so.6",
+    "libgcc_s.so.1",
+    "libm.so.6"
+  ],
+  "symbols": [
+    "xiao_runtime_abi_is_compatible",
+    "xiao_runtime_concurrency_cancellation_check",
+    "xiao_runtime_env_run_native",
+    "xiao_runtime_error_attach_span",
+    "xiao_runtime_error_checkpoint_reset",
+    "xiao_runtime_error_class",
+    "xiao_runtime_error_clear",
+    "xiao_runtime_error_exit_code",
+    "xiao_runtime_error_report",
+    "xiao_runtime_fatal_abi",
+    "xiao_runtime_language_context_set",
+    "xiao_runtime_release",
+    "xiao_runtime_release_trace_begin",
+    "xiao_runtime_release_trace_flush",
+    "xiao_runtime_string_new",
+    "xiao_runtime_value_release_strong",
+    "xiao_runtime_value_str_owned"
+  ],
+  "verification": "complete"
+}

@@ -1,11 +1,9 @@
 //! B7 借读值槽，沿用 Runtime 的请求归属和结果预留。
 
-use std::mem::MaybeUninit;
-
 use xiao_intrinsics::{CryptoOperation, ValueType, validate_capability_mask};
 
 use super::{
-    abi_data::{checkpoint, guarded, invalid_slot, validate_output},
+    abi_data::{OutputBox, checkpoint, guarded, invalid_slot, validate_output},
     abi_env::{ENTRY_CRYPTO, entry_environment},
     abi_value_validation::validate_structure_checked,
     *,
@@ -22,44 +20,6 @@ use crate::crypto_intrinsics::{CryptoHandle, CryptoRequest, Failure};
 ))]
 #[path = "abi_crypto_tests.rs"]
 mod tests;
-
-/// 为有状态操作预留 C 盒子，提交内核结果后只移交所有权。
-struct OutputBox {
-    slot: Box<MaybeUninit<AbiStrong>>,
-    inners: Vec<StrongHandle>,
-}
-
-impl OutputBox {
-    /// 分配盒子和唯一强引用所需的空间。
-    fn try_new() -> RuntimeResult<Self> {
-        let mut inners = Vec::new();
-        inners.try_reserve_exact(1).map_err(|_| {
-            RuntimeError::new(
-                XiaoErrorKind::Resource,
-                crate::ALLOCATION_CODE,
-                "runtime.allocation",
-                "无法分配密码值槽结果",
-            )
-        })?;
-        Ok(Self {
-            slot: crate::memory::try_boxed_slot()?,
-            inners,
-        })
-    }
-
-    /// 直接写入已预留的盒子，将唯一拥有引用交给 C 槽。
-    fn publish(mut self, tag: XiaoValueTag, handle: StrongHandle) -> XiaoValue {
-        let object_tag = handle.type_tag();
-        self.inners.push(handle);
-        self.slot.write(abi_strong(object_tag, self.inners));
-        XiaoValue {
-            tag,
-            payload: XiaoValuePayload {
-                handle: Box::into_raw(self.slot).cast(),
-            },
-        }
-    }
-}
 
 /// 声明类型对应的 ABI 标签和固定诊断名称。
 fn parameter_type(expected: ValueType) -> (XiaoValueTag, &'static str) {
@@ -146,7 +106,7 @@ unsafe fn execute<const N: usize>(
                     abi_time::current_clock,
                     || checkpoint(environment.as_deref()),
                     || {
-                        owned = Some(OutputBox::try_new()?);
+                        owned = Some(OutputBox::try_new("无法分配密码值槽结果")?);
                         Ok(())
                     },
                 )

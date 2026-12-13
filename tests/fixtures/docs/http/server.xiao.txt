@@ -1,0 +1,19 @@
+import std.http as http
+
+def matches_hello(str method, str path) -> bool
+    return method == "GET" and path == "/hello"
+
+server = http.server_listen("", 0)
+try
+    request = http.server_next(server, 10000)
+    try
+        if matches_hello(http.request_method(request), http.request_path(request))
+            http.server_reply(request, 200, [["content-type", "text/plain"]], [111, 107])
+            print("served /hello")
+        else
+            http.server_reply(request, 404, [], [])
+            print("route missing")
+    finally
+        http.server_discard(request)
+finally
+    http.server_close(server)

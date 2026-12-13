@@ -1,0 +1,336 @@
+{
+  "schema_version": 1,
+  "stage": "B8-3B",
+  "base": "04ddb8a8",
+  "recorded_on": "2026-12-08",
+  "versions": {
+    "runtime_abi": "1.25",
+    "generator": 33,
+    "tac_abi": 1,
+    "stdlib_interface": 1,
+    "archive_index": [
+      1,
+      1
+    ]
+  },
+  "platforms": {
+    "x86_64-pc-windows-msvc": {
+      "native_tutorial_runs": 12,
+      "vm_tutorial_runs": 6,
+      "exact": {
+        "abi-abi_http-tests-b8_3b_http_abi": {
+          "exit": 0,
+          "argv": [
+            "cargo",
+            "+1.96.0",
+            "test",
+            "--locked",
+            "--offline",
+            "--manifest-path",
+            "core/rust/Cargo.toml",
+            "-p",
+            "xiao-runtime",
+            "--lib",
+            "--",
+            "abi::abi_http::tests::b8_3b_http_abi",
+            "--exact",
+            "--nocapture"
+          ],
+          "exact_passes": 1,
+          "counts": [
+            1,
+            0,
+            0
+          ],
+          "log": {
+            "path": "target/b8-3b/windows-final/abi-abi_http-tests-b8_3b_http_abi.stdout.log",
+            "bytes": 163,
+            "sha256": "9b44897e7f5f990786d76c596529a5c778e334ed4d2cd258314a63c31cdeabe2"
+          }
+        },
+        "b8_3a_http_vm": {
+          "exit": 0,
+          "argv": [
+            "cargo",
+            "+1.96.0",
+            "test",
+            "--locked",
+            "--offline",
+            "--manifest-path",
+            "core/rust/Cargo.toml",
+            "-p",
+            "xiao-driver",
+            "--test",
+            "20o_b8_vm",
+            "--",
+            "b8_3a_http_vm",
+            "--exact",
+            "--nocapture"
+          ],
+          "exact_passes": 1,
+          "counts": [
+            1,
+            0,
+            0
+          ],
+          "log": {
+            "path": "target/b8-3b/windows-final/b8_3a_http_vm.stdout.log",
+            "bytes": 904,
+            "sha256": "629815f503b24e0cc02813729c8cb04a194dd0023218c50c3c83e7ee10a000fa"
+          }
+        },
+        "carrier-b8_3b_carriers": {
+          "exit": 0,
+          "argv": [
+            "cargo",
+            "+1.96.0",
+            "test",
+            "--locked",
+            "--offline",
+            "--manifest-path",
+            "core/rust/Cargo.toml",
+            "-p",
+            "xiao-driver",
+            "--test",
+            "20o_b8_vm",
+            "--",
+            "carrier::b8_3b_carriers",
+            "--exact",
+            "--nocapture"
+          ],
+          "exact_passes": 1,
+          "counts": [
+            1,
+            0,
+            0
+          ],
+          "log": {
+            "path": "target/b8-3b/windows-final/carrier-b8_3b_carriers.stdout.log",
+            "bytes": 447,
+            "sha256": "bd733d5076e595889fe1cd8f8528355fdb426bfa087b5222c4041d5f3cbd003f"
+          }
+        },
+        "carrier-b8_3b_native_tutorials": {
+          "exit": 0,
+          "argv": [
+            "cargo",
+            "+1.96.0",
+            "test",
+            "--locked",
+            "--offline",
+            "--manifest-path",
+            "core/rust/Cargo.toml",
+            "-p",
+            "xiao-driver",
+            "--test",
+            "20o_b8_vm",
+            "--",
+            "carrier::b8_3b_native_tutorials",
+            "--exact",
+            "--nocapture",
+            "--ignored"
+          ],
+          "exact_passes": 1,
+          "counts": [
+            1,
+            0,
+            0
+          ],
+          "log": {
+            "path": "target/b8-3b/windows-final/carrier-b8_3b_native_tutorials.stdout.log",
+            "bytes": 735,
+            "sha256": "12f4b504cee534c401db4a7ee419307fdee61f29b7788029c041edcff4891ccc"
+          }
+        },
+        "native_metadata-tests-b8_3b_native_metadata_network": {
+          "exit": 0,
+          "argv": [
+            "cargo",
+            "+1.96.0",
+            "test",
+            "--locked",
+            "--offline",
+            "--manifest-path",
+            "core/rust/Cargo.toml",
+            "-p",
+            "xiao-codegen-llvm",
+            "--lib",
+            "--",
+            "native_metadata::tests::b8_3b_native_metadata_network",
+            "--exact",
+            "--nocapture"
+          ],
+          "exact_passes": 1,
+          "counts": [
+            1,
+            0,
+            0
+          ],
+          "log": {
+            "path": "target/b8-3b/windows-final/native_metadata-tests-b8_3b_native_metadata_network.stdout.log",
+            "bytes": 179,
+            "sha256": "cdea10d03345cae4148969c3cc6a973608d876e76277145498d7e8b1cad48d37"
+          }
+        }
+      },
+      "product_c_probe": {
+        "client": 0,
+        "server": 0,
+        "denied": 0,
+        "cancel": 2
+      },
+      "transport": "仅本机回环"
+    },
+    "x86_64-unknown-linux-gnu": {
+      "state": "未执行"
+    },
+    "aarch64-apple-darwin": {
+      "state": "未执行"
+    }
+  },
+  "test_settings": {
+    "CARGO_PROFILE_TEST_OPT_LEVEL": "1",
+    "RUST_TEST_THREADS": "2",
+    "cargo": "锁定且离线",
+    "windows_toolchain": "Rust 1.96.0，LLVM 22.1.2，原生 CMake 4.2.3 与 Ninja"
+  },
+  "gates": {
+    "workspace-final": {
+      "command": "cargo test --locked --offline --manifest-path core/rust/Cargo.toml --workspace --no-fail-fast",
+      "exit": 0,
+      "log": {
+        "path": "target/b8-3b/workspace-final.log",
+        "bytes": 194788,
+        "sha256": "591acd10aef648558229299eebbf991c7e55130fc0b681e89b6275ba31ab20f2"
+      },
+      "passed": 2016,
+      "failed": 0,
+      "ignored": 89,
+      "groups": 213
+    },
+    "clippy-verified": {
+      "command": "cargo clippy --locked --offline --manifest-path core/rust/Cargo.toml --workspace --all-targets -- -D warnings",
+      "exit": 0,
+      "log": {
+        "path": "target/b8-3b/clippy-verified.log",
+        "bytes": 732,
+        "sha256": "4adb0b921c6f6063701f97baa8881d6ad478146b2a967d1be7d29d90de93970c"
+      }
+    },
+    "fmt-check": {
+      "command": "cargo fmt --manifest-path core/rust/Cargo.toml --all -- --check",
+      "exit": 0,
+      "log": {
+        "path": "target/b8-3b/fmt-check.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "coverage-final": {
+      "command": "bun run check:coverage",
+      "exit": 0,
+      "log": {
+        "path": "target/b8-3b/coverage-final.log",
+        "bytes": 218982,
+        "sha256": "c85696538224186af049c4790ebc12f617fa35151969d018f87840d329d6d0c2"
+      },
+      "totals": [
+        "总体：14828/16374（90.56%）",
+        "公共 API：6585/6585（100.00%）"
+      ]
+    },
+    "docs-verified": {
+      "command": "bun run check:docs",
+      "exit": 0,
+      "log": {
+        "path": "target/b8-3b/docs-verified.log",
+        "bytes": 79,
+        "sha256": "0865b69651fbda813ecf573fba26fb89073b9d0e58a4f69d1ef92967c0b9bca3"
+      }
+    },
+    "usedocs-final": {
+      "command": "bun run check:usedocs",
+      "exit": 0,
+      "log": {
+        "path": "target/b8-3b/usedocs-final.log",
+        "bytes": 82,
+        "sha256": "1ad79a42aa94aab703c6d5bcc18a3df09a11cf8041120f76f8887ff9fef5184c"
+      }
+    },
+    "layout-final": {
+      "command": "bun run check:layout",
+      "exit": 0,
+      "log": {
+        "path": "target/b8-3b/layout-final.log",
+        "bytes": 81,
+        "sha256": "e57dac384a1d891c993dc8622263b4b4cb3d1909436667da1e0a5f852e4351db"
+      }
+    },
+    "diff-check": {
+      "command": "cmd /c git diff --check",
+      "exit": 0,
+      "log": {
+        "path": "target/b8-3b/diff-check.log",
+        "bytes": 5156,
+        "sha256": "b1fc2f4335715078ed20905f59b52479ac1faa68ce539049348167bbad99d69d"
+      }
+    },
+    "bench-final": {
+      "command": "cargo check --locked --offline --manifest-path tests/benchmarks/Cargo.toml",
+      "exit": 0,
+      "log": {
+        "path": "target/b8-3b/bench-final.log",
+        "bytes": 1819,
+        "sha256": "e854e4464d3d67862e38264c56c9eb1b634be5e7b100c93675f2bc9de4204b46"
+      }
+    },
+    "features-final": {
+      "command": "cargo tree --locked --offline --manifest-path core/rust/Cargo.toml -p xiao-runtime -e normal,build,features",
+      "exit": 0,
+      "log": {
+        "path": "target/b8-3b/features-final.log",
+        "bytes": 20934,
+        "sha256": "7ac5e2c0f2a7c20c09ed8841353d8cbe7d403104b3adf69e093e8517af934633"
+      }
+    }
+  },
+  "unchanged_lf_sha256": {
+    "core/rust/Cargo.lock": "c9dee7a330121a37f8e4d87f0fa5b83348eef8715b80885678b953b474efed1c",
+    "tests/benchmarks/Cargo.lock": "1bb5681af4e1f06dfbabb0c861cdabbe335a228c7a71586d94474b1b368f5ba5",
+    "core/rust/crates/xiao-runtime/Cargo.toml": "1aa5a8446573394cb77ad0cca2ba988d921b8ff2321987eed2a003a9c37108dd",
+    "core/rust/crates/xiao-intrinsics/intrinsics.json": "7b19c7cd9f9e511deeffd624072173d52fa5060b50f34921124240e9d95c1ec6",
+    "docs/module-registry.json": "65d9e23522b843095cced29225dd1843250b7d8515ab5b6496335a1696558723",
+    "docs/DevDocs/20o-b8-0-freeze.md": "e17fffffe23d4386bc2c69373e460e6c9c8e7fd9ce9c81807d2aad26460481db",
+    "docs/DevDocs/assets/20o-b8/entry-20261207-b8-0/freeze.json": "fd2a9e87f795810b0f98456868b9190011601fe8f0260f969b8609d3f2682ce8"
+  },
+  "retries": [
+    {
+      "observed": "归档 HTTPS 负例的 catch 漏写错误类型",
+      "action": "声明 catch e as Error，两个导入名精确复跑"
+    },
+    {
+      "observed": "Windows clang LNK1120，c-ares 引用系统 UCRT",
+      "action": "链接系统 ucrt.lib 并保留静态 VC Runtime，发布映像、探针与 19 个单符号链接复验"
+    },
+    {
+      "observed": "完全清空环境时 Winsock 无法初始化",
+      "action": "测试子进程继承 SystemRoot，保留回环隔离，12 个原生运行复验"
+    },
+    {
+      "observed": "独立 .xiaoc 位于内容寻址缓存时，转引的项目源码不在相邻目录",
+      "action": "把入口对象复制至项目目录后移除入口源码，转引模块与预检复验"
+    },
+    {
+      "observed": "中途 docs 门禁早于验收清单写入，发现缺链接",
+      "action": "写入回执后重跑文档门禁"
+    }
+  ],
+  "native_server_cancel": {
+    "image": "target/b8-3b/windows-final/tutorials/server-stdlib-o3/fixture.exe",
+    "sha256": "12ea02931a9578113149c9d7f779f54a2b49e64f573d1cee0e8ac74803bb356f",
+    "exit": 2,
+    "stdout_bytes": 0,
+    "response_bytes": 0,
+    "code": "X09-DRIVER-001"
+  }
+}

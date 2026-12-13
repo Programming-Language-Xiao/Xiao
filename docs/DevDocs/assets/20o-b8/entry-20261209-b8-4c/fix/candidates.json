@@ -1,0 +1,342 @@
+{
+  "serde": {
+    "name": "serde",
+    "vers": "1.0.230",
+    "deps": [
+      {
+        "name": "serde_core",
+        "req": "=1.0.230",
+        "features": [
+          "result"
+        ],
+        "optional": false,
+        "default_features": false,
+        "target": null,
+        "kind": "normal"
+      },
+      {
+        "name": "serde_derive",
+        "req": "^1",
+        "features": [],
+        "optional": true,
+        "default_features": true,
+        "target": null,
+        "kind": "normal"
+      }
+    ],
+    "cksum": "8437a8b4601ee770ce0c773480d21c760ee62f8fd64acfa662c4ab70a984f7a9",
+    "features": {
+      "alloc": [
+        "serde_core/alloc"
+      ],
+      "default": [
+        "std"
+      ],
+      "derive": [
+        "serde_derive"
+      ],
+      "rc": [
+        "serde_core/rc"
+      ],
+      "std": [
+        "serde_core/std"
+      ],
+      "unstable": [
+        "serde_core/unstable"
+      ]
+    },
+    "yanked": false,
+    "rust_version": "1.71",
+    "pubtime": "2026-12-08T22:29:31Z"
+  },
+  "serde_core": {
+    "name": "serde_core",
+    "vers": "1.0.230",
+    "deps": [
+      {
+        "name": "serde",
+        "req": "^1",
+        "features": [],
+        "optional": false,
+        "default_features": true,
+        "target": null,
+        "kind": "dev"
+      },
+      {
+        "name": "serde_derive",
+        "req": "=1.0.230",
+        "features": [],
+        "optional": false,
+        "default_features": true,
+        "target": "cfg(any())",
+        "kind": "normal"
+      },
+      {
+        "name": "serde_derive",
+        "req": "^1",
+        "features": [],
+        "optional": false,
+        "default_features": true,
+        "target": null,
+        "kind": "dev"
+      }
+    ],
+    "cksum": "10d1b8f4d9b0d838d1d99669695e4f1624eee663c864b8082bf19e9ee97d9d28",
+    "features": {
+      "alloc": [],
+      "default": [
+        "std",
+        "result"
+      ],
+      "rc": [],
+      "result": [],
+      "std": [],
+      "unstable": []
+    },
+    "yanked": false,
+    "rust_version": "1.71",
+    "pubtime": "2026-12-08T22:29:27Z"
+  },
+  "serde_derive": {
+    "name": "serde_derive",
+    "vers": "1.0.230",
+    "deps": [
+      {
+        "name": "proc-macro2",
+        "req": "^1.0.74",
+        "features": [
+          "proc-macro"
+        ],
+        "optional": false,
+        "default_features": false,
+        "target": null,
+        "kind": "normal"
+      },
+      {
+        "name": "quote",
+        "req": "^1.0.35",
+        "features": [
+          "proc-macro"
+        ],
+        "optional": false,
+        "default_features": false,
+        "target": null,
+        "kind": "normal"
+      },
+      {
+        "name": "serde",
+        "req": "^1",
+        "features": [],
+        "optional": false,
+        "default_features": true,
+        "target": null,
+        "kind": "dev"
+      },
+      {
+        "name": "syn",
+        "req": "^3",
+        "features": [
+          "clone-impls",
+          "derive",
+          "parsing",
+          "printing",
+          "proc-macro"
+        ],
+        "optional": false,
+        "default_features": false,
+        "target": null,
+        "kind": "normal"
+      }
+    ],
+    "cksum": "b0ae7ca74a3d1f19b1f0505dd53c9be96d8f4b54175516764124da7422cfb85e",
+    "features": {
+      "default": [],
+      "deserialize_in_place": []
+    },
+    "yanked": false,
+    "rust_version": "1.71",
+    "pubtime": "2026-12-08T22:29:05Z"
+  },
+  "serde_json": {
+    "name": "serde_json",
+    "vers": "1.0.157",
+    "deps": [
+      {
+        "name": "automod",
+        "req": "^1.0.11",
+        "features": [],
+        "optional": false,
+        "default_features": true,
+        "target": null,
+        "kind": "dev"
+      },
+      {
+        "name": "foldhash",
+        "req": "^0.2",
+        "features": [],
+        "optional": true,
+        "default_features": false,
+        "target": null,
+        "kind": "normal"
+      },
+      {
+        "name": "indexmap",
+        "req": "^2.2.3",
+        "features": [],
+        "optional": true,
+        "default_features": false,
+        "target": null,
+        "kind": "normal"
+      },
+      {
+        "name": "indoc",
+        "req": "^2.0.2",
+        "features": [],
+        "optional": false,
+        "default_features": true,
+        "target": null,
+        "kind": "dev"
+      },
+      {
+        "name": "itoa",
+        "req": "^1.0",
+        "features": [],
+        "optional": false,
+        "default_features": true,
+        "target": null,
+        "kind": "normal"
+      },
+      {
+        "name": "memchr",
+        "req": "^2",
+        "features": [],
+        "optional": false,
+        "default_features": false,
+        "target": null,
+        "kind": "normal"
+      },
+      {
+        "name": "ref-cast",
+        "req": "^1.0.18",
+        "features": [],
+        "optional": false,
+        "default_features": true,
+        "target": null,
+        "kind": "dev"
+      },
+      {
+        "name": "rustversion",
+        "req": "^1.0.13",
+        "features": [],
+        "optional": false,
+        "default_features": true,
+        "target": null,
+        "kind": "dev"
+      },
+      {
+        "name": "serde",
+        "req": "^1.0.220",
+        "features": [],
+        "optional": false,
+        "default_features": false,
+        "target": "cfg(any())",
+        "kind": "normal"
+      },
+      {
+        "name": "serde",
+        "req": "^1.0.194",
+        "features": [
+          "derive"
+        ],
+        "optional": false,
+        "default_features": true,
+        "target": null,
+        "kind": "dev"
+      },
+      {
+        "name": "serde_bytes",
+        "req": "^0.11.10",
+        "features": [],
+        "optional": false,
+        "default_features": true,
+        "target": null,
+        "kind": "dev"
+      },
+      {
+        "name": "serde_core",
+        "req": "^1.0.220",
+        "features": [],
+        "optional": false,
+        "default_features": false,
+        "target": null,
+        "kind": "normal"
+      },
+      {
+        "name": "serde_derive",
+        "req": "^1.0.166",
+        "features": [],
+        "optional": false,
+        "default_features": true,
+        "target": null,
+        "kind": "dev"
+      },
+      {
+        "name": "serde_stacker",
+        "req": "^0.1.8",
+        "features": [],
+        "optional": false,
+        "default_features": true,
+        "target": null,
+        "kind": "dev"
+      },
+      {
+        "name": "trybuild",
+        "req": "^1.0.125",
+        "features": [
+          "diff"
+        ],
+        "optional": false,
+        "default_features": true,
+        "target": null,
+        "kind": "dev"
+      },
+      {
+        "name": "zmij",
+        "req": "^1.0",
+        "features": [],
+        "optional": false,
+        "default_features": true,
+        "target": null,
+        "kind": "normal"
+      }
+    ],
+    "cksum": "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc",
+    "features": {
+      "alloc": [
+        "serde_core/alloc"
+      ],
+      "arbitrary_precision": [],
+      "default": [
+        "std"
+      ],
+      "float_roundtrip": [],
+      "raw_value": [],
+      "std": [
+        "memchr/std",
+        "serde_core/std"
+      ],
+      "unbounded_depth": []
+    },
+    "features2": {
+      "preserve_order": [
+        "indexmap",
+        "alloc",
+        "dep:foldhash"
+      ]
+    },
+    "yanked": false,
+    "rust_version": "1.71",
+    "pubtime": "2026-12-07T03:08:15Z",
+    "v": 2
+  }
+}

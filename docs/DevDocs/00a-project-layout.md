@@ -56,6 +56,7 @@ xiao-types → xiao-modules
 xiao-ir
     ├─ xiao-optimizer
     ├─ xiao-bytecode → xiao-vm → xiao-runtime
+    │                          ↘ xiao-runtime-http → xiao-runtime
     └─ xiao-codegen-llvm → xiao-runtime ABI
                          ↓
                     xiao-driver
@@ -96,6 +97,7 @@ xiao-package ─→ xiao-codegen-llvm (共享工具链/稳定哈希接口)
 | `xiao-modules` | 文件模块、命名空间、导入图、导出和初始化顺序 | 05、08、11A | 包下载和 Shell 激活 |
 | `xiao-ir` | 类型化 Xiao IR、效果、所有权、源码映射和后端契约 | 08、13 | 平台路径、CLI 文案 |
 | `xiao-runtime` | 值、容器、内存、引用计数、`drop`、错误运行库 | 03、06、07、09、10 | 命令参数解析 |
+| `xiao-runtime-http` | HTTP 客户端、服务端、VM 和原生 ABI 适配 | 20O-B8 | 核心值与 TLS 实现 |
 | `xiao-bytecode` | 指令集、常量池、验证输入和 `.xiaoc` 相关接口 | 09、14 | 解释循环本身 |
 | `xiao-vm` | Rust 字节码解释循环、调用栈、调试事件和加载器 | 09、14 | TypeScript REPL 状态 |
 | `xiao-optimizer` | 共享 IR/字节码优化 Pass、效果和验证 | 13、14、15 | CLI 级别解析 |

@@ -1,0 +1,20 @@
+{
+  "samples": 120,
+  "passed": true,
+  "max_host_ns": 27497700,
+  "max_rss_bytes": 10297344,
+  "entropy_ns": {
+    "http": {
+      "min": 0,
+      "max": 0
+    },
+    "https": {
+      "min": 322600,
+      "max": 742600
+    },
+    "tls-feed": {
+      "min": 336200,
+      "max": 727300
+    }
+  }
+}

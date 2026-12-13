@@ -181,6 +181,52 @@ impl Default for XiaocMetadata {
 }
 
 impl XiaocMetadata {
+    /// 在现有依赖元数据中记录可达调用的能力并集，沿用容器 1.0。
+    pub fn set_required_capabilities(&mut self, mask: u64) {
+        self.dependencies
+            .retain(|entry| !entry.starts_with("required_capabilities:"));
+        self.dependencies
+            .push(format!("required_capabilities:{mask:03x}"));
+    }
+
+    /// 读取能力要求，历史载体的依赖表没有此项。
+    pub fn required_capabilities(&self) -> Result<Option<u64>, XiaocError> {
+        let mut entries = self
+            .dependencies
+            .iter()
+            .filter_map(|entry| entry.strip_prefix("required_capabilities:"));
+        let Some(raw) = entries.next() else {
+            if self
+                .dependencies
+                .iter()
+                .any(|entry| entry.starts_with("http-dependencies:"))
+            {
+                return Err(XiaocError::InvalidMetadata(
+                    "HTTP 载体缺少能力要求".to_owned(),
+                ));
+            }
+            return Ok(None);
+        };
+        let mask = u64::from_str_radix(raw, 16)
+            .ok()
+            .filter(|mask| {
+                raw == format!("{mask:03x}")
+                    && xiao_intrinsics::validate_capability_mask(*mask).is_ok()
+            })
+            .filter(|_| entries.next().is_none())
+            .ok_or_else(|| XiaocError::InvalidMetadata("能力要求字段无效".to_owned()))?;
+        Ok(Some(mask))
+    }
+
+    /// 在执行前校验已登记的能力要求。
+    pub fn validate_capabilities(&self, granted: u64) -> Result<(), XiaocError> {
+        let missing = self.required_capabilities()?.unwrap_or(0) & !granted;
+        if missing != 0 {
+            return Err(XiaocError::CapabilityUnavailable(missing));
+        }
+        Ok(())
+    }
+
     /// 创建指定模块身份的元数据。
     #[must_use]
     pub fn new(module_id: impl Into<String>) -> Self {
@@ -259,6 +305,7 @@ impl XiaocMetadata {
             ));
         }
         self.dependencies = normalize_strings(self.dependencies);
+        self.required_capabilities()?;
         if self
             .dependencies
             .iter()
@@ -402,6 +449,8 @@ pub struct XiaocInspection {
 /// `.xiaoc` 编解码和验证错误。
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub enum XiaocError {
+    /// 运行请求缺少载体登记的外部能力。
+    CapabilityUnavailable(u64),
     /// 输入不是 `.xiaoc` 魔数。
     InvalidMagic,
     /// 主版本不受支持。
@@ -439,6 +488,9 @@ pub enum XiaocError {
 impl Display for XiaocError {
     fn fmt(&self, formatter: &mut Formatter<'_>) -> std::fmt::Result {
         match self {
+            Self::CapabilityUnavailable(mask) => {
+                write!(formatter, "X06-RUNTIME-026: 缺少载体要求的能力 {mask:#x}")
+            }
             Self::InvalidMagic => formatter.write_str("XIAOC-001: `.xiaoc` 魔数错误"),
             Self::UnsupportedMajorVersion(version) => {
                 write!(formatter, "XIAOC-002: 不支持的 `.xiaoc` 主版本 {version}")

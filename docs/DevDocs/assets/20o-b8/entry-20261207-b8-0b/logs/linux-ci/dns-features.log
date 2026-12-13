@@ -1,0 +1,54 @@
+b8b-dns v0.0.0 (/home/runner/work/Xiao/Xiao/docs/DevDocs/assets/20o-b8/entry-20261207-b8-0b/dns)
+├── c-ares feature "build-cmake"
+│   ├── c-ares v13.1.0
+│   │   ├── c-ares-sys v13.0.0
+│   │   │   ├── c-types feature "default"
+│   │   │   │   └── c-types v6.0.0
+│   │   │   │       └── libc feature "default"
+│   │   │   │           ├── libc v0.2.191
+│   │   │   │           └── libc feature "std"
+│   │   │   │               └── libc v0.2.191
+│   │   │   └── libc feature "default" (*)
+│   │   │   [build-dependencies]
+│   │   │   ├── cc feature "default"
+│   │   │   │   └── cc v1.13.0
+│   │   │   │       ├── find-msvc-tools feature "default"
+│   │   │   │       │   └── find-msvc-tools v0.1.17
+│   │   │   │       └── shlex feature "default"
+│   │   │   │           ├── shlex v2.0.1
+│   │   │   │           └── shlex feature "std"
+│   │   │   │               └── shlex v2.0.1
+│   │   │   ├── cmake feature "default"
+│   │   │   │   └── cmake v0.1.58
+│   │   │   │       └── cc feature "default" (*)
+│   │   │   ├── fs_extra feature "default"
+│   │   │   │   └── fs_extra v1.3.0
+│   │   │   ├── pkg-config feature "default"
+│   │   │   │   └── pkg-config v0.3.34
+│   │   │   └── vcpkg feature "default"
+│   │   │       └── vcpkg v0.2.15
+│   │   ├── bitflags feature "default"
+│   │   │   └── bitflags v2.13.2
+│   │   ├── c-types feature "default" (*)
+│   │   └── itertools feature "default"
+│   │       ├── itertools v0.15.0
+│   │       │   └── either v1.19.0
+│   │       └── itertools feature "use_std"
+│   │           ├── itertools v0.15.0 (*)
+│   │           ├── itertools feature "use_alloc"
+│   │           │   └── itertools v0.15.0 (*)
+│   │           └── either feature "use_std"
+│   │               ├── either v1.19.0
+│   │               └── either feature "std"
+│   │                   └── either v1.19.0
+│   └── c-ares-sys feature "build-cmake"
+│       ├── c-ares-sys v13.0.0 (*)
+│       └── c-ares-sys feature "cmake"
+│           └── c-ares-sys v13.0.0 (*)
+├── c-ares feature "vendored"
+│   ├── c-ares v13.1.0 (*)
+│   └── c-ares-sys feature "vendored"
+│       ├── c-ares-sys v13.0.0 (*)
+│       └── c-ares-sys feature "maybe-vendored"
+│           └── c-ares-sys v13.0.0 (*)
+└── libc feature "default" (*)

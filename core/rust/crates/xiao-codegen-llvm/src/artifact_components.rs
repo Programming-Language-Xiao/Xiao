@@ -8,6 +8,9 @@ pub(crate) fn value_slot_component(symbol: &str) -> Option<&str> {
     if matches!(component, "hash" | "hmac" | "csprng" | "aead" | "tls") {
         return crypto_operation(symbol).map(|_| "crypto");
     }
+    if component == "http" {
+        return http_operation(symbol).map(|_| "http");
+    }
     (matches!(
         component,
         "json"
@@ -21,6 +24,18 @@ pub(crate) fn value_slot_component(symbol: &str) -> Option<&str> {
             | "fmt"
     ) && symbol != "xiao_runtime_random_seed")
         .then_some(component)
+}
+
+/// 仅把生成声明中的 HTTP C 符号归入 HTTP 组件。
+pub(crate) fn http_operation(symbol: &str) -> Option<xiao_intrinsics::HttpOperation> {
+    xiao_intrinsics::declarations()
+        .iter()
+        .find_map(|declaration| match declaration.vm_binding {
+            xiao_intrinsics::VmBinding::Http(operation) if operation.symbol() == symbol => {
+                Some(operation)
+            }
+            _ => None,
+        })
 }
 
 /// 仅把冻结声明绑定的实际 C 符号归入密码组件。

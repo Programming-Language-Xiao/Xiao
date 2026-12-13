@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "stage": "B8-1",
+  "baseline_commit": "3b3fe53695589a1e540bf07b07efea8f43d9a3aa",
+  "test_filter": "http::client::tests::b8_1_http_client",
+  "exact_output_excerpt": "exact-results.log",
+  "exact_command": "cargo test --locked --offline --manifest-path core/rust/Cargo.toml -p xiao-runtime --lib http::client::tests::b8_1_http_client -- --exact --nocapture",
+  "hosts": {
+    "x86_64-pc-windows-msvc": {
+      "rust": "1.96.0",
+      "network": "本地回环夹具",
+      "exit": 0,
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0,
+      "dns_cancellation_cleanup_ms": 0.906,
+      "peak_socket_buffer_bytes": 131072
+    },
+    "x86_64-unknown-linux-gnu": {
+      "rust": "1.96.0",
+      "network": "Arch WSL 独立网络命名空间，只启用 lo",
+      "exit": 0,
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0,
+      "dns_cancellation_cleanup_ms": 0.392,
+      "peak_socket_buffer_bytes": 262144
+    },
+    "aarch64-apple-darwin": {
+      "rust": "1.96.0",
+      "cross_sdk": "macOS 12.3",
+      "cross_link_exit": 0,
+      "native_runtime_execution": "未执行"
+    }
+  },
+  "binary_dependency_check": {
+    "windows": "dumpbin /DEPENDENTS",
+    "linux": "ldd",
+    "macos_cross": "llvm-objdump --macho --dylibs-used",
+    "dynamic_c_ares_imports": 0
+  },
+  "gates": {
+    "workspace": {
+      "command": "cargo test --locked --offline --manifest-path core/rust/Cargo.toml --workspace --no-fail-fast",
+      "host": "x86_64-pc-windows-msvc",
+      "exit": 0,
+      "passed": 2011,
+      "failed": 0,
+      "ignored": 88,
+      "test_result_groups": 212
+    },
+    "clippy": {
+      "command": "cargo clippy --locked --offline --manifest-path core/rust/Cargo.toml --workspace --all-targets -- -D warnings",
+      "exit": 0
+    },
+    "fmt": {
+      "command": "cargo fmt --all --manifest-path core/rust/Cargo.toml -- --check",
+      "exit": 0
+    },
+    "coverage": {
+      "command": "bun run check:coverage",
+      "exit": 0,
+      "total_percent": 90.59,
+      "public_percent": 100.0
+    },
+    "docs": {"command": "bun run check:docs", "exit": 0},
+    "usedocs": {"command": "bun run check:usedocs", "exit": 0},
+    "layout": {"command": "bun run check:layout", "exit": 0},
+    "git_diff": {"command": "git diff --check", "exit": 0, "includes_new_files_via_temporary_index": true},
+    "runtime": {
+      "command": "cargo test --locked --offline --manifest-path core/rust/Cargo.toml -p xiao-runtime --no-fail-fast",
+      "exit": 0
+    },
+    "benchmark_lock": {
+      "command": "cargo check --locked --offline --manifest-path tests/benchmarks/Cargo.toml",
+      "exit": 0,
+      "windows_cmake": "原生 CMake 4.2.3 配合 Ninja 和 MSVC"
+    }
+  },
+  "retries": [
+    {
+      "check": "Runtime 编译和精确用例",
+      "initial": "开发中间版本缺少模块或测试观测入口，随后发现回环线程闭包捕获了线程局部句柄。",
+      "correction": "补齐编译接线，回环线程只捕获连接数，Windows 和 Linux 精确复跑通过。"
+    },
+    {
+      "check": "Clippy",
+      "initial": "单分支 match 触发 single_match。",
+      "correction": "使用 Option 判断，workspace 严格复跑通过。"
+    },
+    {
+      "check": "覆盖率",
+      "initial": "新增内核声明的文档未补齐时总覆盖率为 88.96%。",
+      "correction": "补齐 B8-1 源码文档后通过 90% 门禁，公共 API 为 100%。"
+    },
+    {
+      "check": "benchmark 锁定构建",
+      "initial": "默认 PATH 解析到 MSYS CMake，c-ares-sys 构建进程返回 0xc0000139。",
+      "correction": "指定 B8-0A 留存的原生 Windows CMake 后锁定构建退出 0。"
+    },
+    {
+      "check": "Darwin ARM64 交叉链接",
+      "initial": "通用 clang 引用了 Linux 链接器，随后一次复跑未传入正确的工具链路径。",
+      "correction": "使用 B8-0A 的 Darwin clang 包装和 12.3 SDK 后生成 ARM64 目标测试二进制。"
+    },
+    {
+      "check": "workspace 回归",
+      "initial": "Windows 的 B3 驱动运行期限用例在控制文件提交前返回 X09-DRIVER-002。C 盘耗尽导致文件系统回归和 doctest 返回宿主错误 112。并行启动的 B3 隔离构建遇到 Windows 可执行文件共享冲突。Linux 全量编译以 SIGBUS 退出。",
+      "correction": "Windows 在 D 盘任务目录写入临时文件，并以两个 libtest 线程复跑。原 B3 用例、文件系统用例和 doctest 均通过，workspace 退出 0。"
+    }
+  ],
+  "uncovered": [
+    "Darwin ARM64 原生 Runtime 运行",
+    "建连中的取消及长时间写入背压",
+    "多请求总内存压力和分配失败注入",
+    "后续批次的产品承载、性能与独立安全审阅"
+  ]
+}

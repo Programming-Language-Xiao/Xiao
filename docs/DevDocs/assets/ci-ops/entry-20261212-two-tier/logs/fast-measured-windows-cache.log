@@ -1,0 +1,105 @@
+Native differential regression (Windows)	Cache Rust dependencies	﻿2026-12-12T11:56:27.3132165Z ##[group]Run Swatinem/rust-cache@v2
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:27.3132520Z with:
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:27.3132729Z   workspaces: core/rust -> target
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:27.3132993Z   cache-workspace-crates: true
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:27.3133228Z   cache-on-failure: true
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:27.3133452Z   key: ci-ops-v1-native-regression
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:27.3133688Z   save-if: true
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:27.3133870Z   prefix-key: v0-rust
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:27.3134090Z   add-job-id-key: true
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:27.3134312Z   add-rust-environment-hash-key: true
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:27.3134564Z   cache-targets: true
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:27.3134766Z   cache-all-crates: false
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:27.3134980Z   cache-provider: github
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:27.3135187Z   cache-bin: true
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:27.3135370Z   lookup-only: false
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:27.3135563Z   cmd-format: {0}
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:27.3135736Z env:
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:27.3135898Z   XIAO_CI_FULL: 0
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:27.3136073Z   XIAO_B1_F10: 0
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:27.3136271Z   XIAO_B2_A_PERF: 0
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:27.3136508Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:27.3136762Z   CARGO_INCREMENTAL: 0
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:27.3136965Z   CARGO_TERM_COLOR: always
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:27.3137171Z ##[endgroup]
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8967753Z ##[group]Cache Configuration
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8968505Z Cache Provider:
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8969267Z     github
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8969607Z Workspaces:
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8970211Z     D:\a\Xiao\Xiao\core\rust
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8970609Z Cache Paths:
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8970976Z     C:\Users\runneradmin\.cargo\bin
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8971755Z     C:\Users\runneradmin\.cargo\.crates.toml
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8972101Z     C:\Users\runneradmin\.cargo\.crates2.json
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8972420Z     C:\Users\runneradmin\.cargo\registry
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8972709Z     C:\Users\runneradmin\.cargo\git
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8972979Z     D:\a\Xiao\Xiao\core\rust\target
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8974432Z Restore Key:
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8974836Z     v0-rust-ci-ops-v1-native-regression-native-regression-Windows_NT-x64-ac127d31
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8975325Z Cache Key:
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8975760Z     v0-rust-ci-ops-v1-native-regression-native-regression-Windows_NT-x64-ac127d31-0121c656
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8976273Z .. Prefix:
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8976633Z   - v0-rust-ci-ops-v1-native-regression-native-regression-Windows_NT-x64
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8977090Z .. Environment considered:
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8977338Z   - Rust Versions:
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8977677Z     - 1.100.1 x86_64-pc-windows-msvc 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8978199Z     - 1.96.0 x86_64-pc-windows-msvc ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8978597Z   - CARGO_HOME
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8978801Z   - CARGO_INCREMENTAL
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8979022Z   - CARGO_TERM_COLOR
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8979242Z .. Lockfiles considered:
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8979491Z   - D:\a\Xiao\Xiao\.cargo\config.toml
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8979781Z   - D:\a\Xiao\Xiao\core\rust\Cargo.lock
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8980144Z   - D:\a\Xiao\Xiao\core\rust\crates\xiao-artifacts\Cargo.toml
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8980553Z   - D:\a\Xiao\Xiao\core\rust\crates\xiao-bytecode\Cargo.toml
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8980963Z   - D:\a\Xiao\Xiao\core\rust\crates\xiao-codegen-llvm\Cargo.toml
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8981372Z   - D:\a\Xiao\Xiao\core\rust\crates\xiao-config\Cargo.toml
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8981766Z   - D:\a\Xiao\Xiao\core\rust\crates\xiao-diagnostics\Cargo.toml
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8982199Z   - D:\a\Xiao\Xiao\core\rust\crates\xiao-doc-coverage-rust\Cargo.toml
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8982629Z   - D:\a\Xiao\Xiao\core\rust\crates\xiao-driver\Cargo.toml
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8982990Z   - D:\a\Xiao\Xiao\core\rust\crates\xiao-i18n\Cargo.toml
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8983336Z   - D:\a\Xiao\Xiao\core\rust\crates\xiao-intrinsics\Cargo.toml
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8983677Z   - D:\a\Xiao\Xiao\core\rust\crates\xiao-ir\Cargo.toml
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8984005Z   - D:\a\Xiao\Xiao\core\rust\crates\xiao-lifetime\Cargo.toml
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8987223Z   - D:\a\Xiao\Xiao\core\rust\crates\xiao-lock\Cargo.toml
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8987617Z   - D:\a\Xiao\Xiao\core\rust\crates\xiao-modules\Cargo.toml
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8988003Z   - D:\a\Xiao\Xiao\core\rust\crates\xiao-optimizer\Cargo.toml
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8988369Z   - D:\a\Xiao\Xiao\core\rust\crates\xiao-package\Cargo.toml
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8988790Z   - D:\a\Xiao\Xiao\core\rust\crates\xiao-platform\Cargo.toml
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8989426Z   - D:\a\Xiao\Xiao\core\rust\crates\xiao-runtime-abi\Cargo.toml
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8989822Z   - D:\a\Xiao\Xiao\core\rust\crates\xiao-runtime-http\Cargo.toml
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8990188Z   - D:\a\Xiao\Xiao\core\rust\crates\xiao-runtime\Cargo.toml
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8991132Z   - D:\a\Xiao\Xiao\core\rust\crates\xiao-source\Cargo.toml
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8991792Z   - D:\a\Xiao\Xiao\core\rust\crates\xiao-standard-library\Cargo.toml
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8992291Z   - D:\a\Xiao\Xiao\core\rust\crates\xiao-syntax\Cargo.toml
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8992666Z   - D:\a\Xiao\Xiao\core\rust\crates\xiao-types\Cargo.toml
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8993014Z   - D:\a\Xiao\Xiao\core\rust\crates\xiao-vm\Cargo.toml
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8993621Z   - D:\a\Xiao\Xiao\core\rust\crates\xiao-xar\Cargo.toml
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8993987Z   - D:\a\Xiao\Xiao\core\rust\rust-toolchain.toml
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8994687Z ##[endgroup]
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8994878Z
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:32.8994969Z ... Restoring cache ...
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:33.2668588Z Cache hit for: v0-rust-ci-ops-v1-native-regression-native-regression-Windows_NT-x64-ac127d31-0121c656
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:34.5599922Z Received 33554432 of 311242593 (10.8%), 31.6 MBs/sec
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:35.5619693Z Received 167772160 of 311242593 (53.9%), 79.4 MBs/sec
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:36.5473718Z Received 311242593 of 311242593 (100.0%), 99.0 MBs/sec
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:36.5477186Z Cache Size: ~297 MB (311242593 B)
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:36.5592747Z [command]"C:\Program Files\Git\usr\bin\tar.exe" -xf D:/a/_temp/55858d1d-57a5-4250-bf3d-c185373c08df/cache.tzst -P -C D:/a/Xiao/Xiao --force-local --use-compress-program "zstd -d"
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:42.4941924Z Cache restored successfully
+Native differential regression (Windows)	Cache Rust dependencies	2026-12-12T11:56:42.5112151Z Restored from cache key "v0-rust-ci-ops-v1-native-regression-native-regression-Windows_NT-x64-ac127d31-0121c656" full match: true.
+Native differential regression (Windows)	Record Rust cache restore	﻿2026-12-12T11:56:42.5425006Z ##[group]Run "Rust cache exact hit: $env:CACHE_HIT; tier full: $env:XIAO_CI_FULL" >> $env:GITHUB_STEP_SUMMARY
+Native differential regression (Windows)	Record Rust cache restore	2026-12-12T11:56:42.5425850Z ^[[36;1m"Rust cache exact hit: $env:CACHE_HIT; tier full: $env:XIAO_CI_FULL" >> $env:GITHUB_STEP_SUMMARY^[[0m
+Native differential regression (Windows)	Record Rust cache restore	2026-12-12T11:56:42.5426552Z ^[[36;1m"Target: core/rust/target (includes fixed and b8-fixture subdirectories)." >> $env:GITHUB_STEP_SUMMARY^[[0m
+Native differential regression (Windows)	Record Rust cache restore	2026-12-12T11:56:42.5498348Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+Native differential regression (Windows)	Record Rust cache restore	2026-12-12T11:56:42.5498726Z env:
+Native differential regression (Windows)	Record Rust cache restore	2026-12-12T11:56:42.5498909Z   XIAO_CI_FULL: 0
+Native differential regression (Windows)	Record Rust cache restore	2026-12-12T11:56:42.5499109Z   XIAO_B1_F10: 0
+Native differential regression (Windows)	Record Rust cache restore	2026-12-12T11:56:42.5499325Z   XIAO_B2_A_PERF: 0
+Native differential regression (Windows)	Record Rust cache restore	2026-12-12T11:56:42.5499714Z   CARGO_HOME: C:\Users\runneradmin\.cargo
+Native differential regression (Windows)	Record Rust cache restore	2026-12-12T11:56:42.5500189Z   CARGO_INCREMENTAL: 0
+Native differential regression (Windows)	Record Rust cache restore	2026-12-12T11:56:42.5500485Z   CARGO_TERM_COLOR: always
+Native differential regression (Windows)	Record Rust cache restore	2026-12-12T11:56:42.5500874Z   CACHE_ON_FAILURE: true
+Native differential regression (Windows)	Record Rust cache restore	2026-12-12T11:56:42.5501108Z   CACHE_HIT: true
+Native differential regression (Windows)	Record Rust cache restore	2026-12-12T11:56:42.5501581Z ##[endgroup]
+Native differential regression (Windows)	Post Cache Rust dependencies	﻿2026-12-12T12:04:49.4757954Z Post job cleanup.
+Native differential regression (Windows)	Post Cache Rust dependencies	2026-12-12T12:04:49.6303754Z Cache up-to-date.

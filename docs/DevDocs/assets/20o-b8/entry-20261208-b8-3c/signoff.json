@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "stage": "B8-3C",
+  "recorded_on": "2026-12-09",
+  "signer": "调度中枢（Claude 会话）",
+  "baseline_commit": "2030c0c0",
+  "ci": {
+    "maintenance": "48222380758 六作业全绿（三平台原生差分与 Linux 工作区默认测试通过）",
+    "workspace_gates": "48222380750 成功（含 A0-WORKSPACE-001 布局登记）"
+  },
+  "accepted": [
+    "核心 xiao-runtime 不含 HTTP 与 c-ares 引用，普通产品导入表无 WS2_32/IPHLPAPI",
+    "xiao-runtime-http 独立静态库承载 19 个 HTTP C ABI，双库重复符号 0",
+    "LLVM 按可达 HTTP 调用选择第二归档与条件系统库，COFF/ELF 校验 Complete",
+    "B7 非 HTTP 教程恢复隔离；B8 教程与 C 探针双库链接通过",
+    "布局清单补登记（219e8da9）；三个共用进程额度的测试统一持 crate::TEST_LOCK（2030c0c0），断言未放宽",
+    "Linux 工作区默认测试与三平台原生差分通过"
+  ],
+  "pending": [
+    "独立 HTTP 安全审阅（不以 B7 TLS 审阅替代）",
+    "三平台互操作、性能与压力实测",
+    "受控宿主有序排空接入",
+    "registry/UseDocs 升级与 B8 收口（B8-4）"
+  ],
+  "product_release_authorized": false
+}

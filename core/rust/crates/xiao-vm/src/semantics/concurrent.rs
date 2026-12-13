@@ -128,6 +128,13 @@ pub(super) struct ConcurrentContext {
 }
 
 impl ConcurrentContext {
+    /// 子任务有独立的可通知取消令牌。
+    pub(super) fn wake_token(&self) -> Option<&RuntimeCancellation> {
+        self.sink_returns_to_events
+            .as_ref()
+            .map(|_| &self.cancellation)
+    }
+
     /// 返回当前 VM 绑定的 Runtime，缺省时延迟创建。
     pub(super) fn runtime(&self) -> RuntimeHandle {
         self.runtime
@@ -884,6 +891,7 @@ fn execute_child(
         .collect::<Result<Vec<_>, _>>()
         .map_err(VmExecutionError::Error)?;
     let outcome = vm.execute(FuncId::new(function), &bound, None);
+    vm.http_context = None;
     // 子执行单元自身的 Runtime 由父方管理；这里只关闭子 VM 显式创建的 Runtime。
     if outcome.is_err() {
         for token in vm.concurrency.children.borrow().iter() {

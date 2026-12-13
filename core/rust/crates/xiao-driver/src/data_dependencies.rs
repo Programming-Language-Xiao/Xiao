@@ -7,7 +7,11 @@ use xiao_bytecode::{TacOp, TacProgram};
 use xiao_ir::IrProgram;
 
 /// 从实际导入指令选出数据模块。直接保留根命名空间时覆盖其候选模块。
-pub(super) fn from_program(ir: &IrProgram, program: &TacProgram) -> Vec<String> {
+pub(super) fn from_program(
+    ir: &IrProgram,
+    program: &TacProgram,
+    include_http: bool,
+) -> Vec<String> {
     let imports: BTreeSet<_> = program
         .functions
         .iter()
@@ -38,7 +42,7 @@ pub(super) fn from_program(ir: &IrProgram, program: &TacProgram) -> Vec<String> 
         .collect();
     let includes_root = imports.contains(xiao_standard_library::STANDARD_LIBRARY_NAMESPACE);
     fingerprints(ir, |name| {
-        (includes_root || imports.contains(name))
+        (includes_root || imports.contains(name) || (include_http && name == "stdlib.http"))
             && (xiao_intrinsics::value_slot_module(name).is_some()
                 || xiao_intrinsics::crypto_module(name))
     })

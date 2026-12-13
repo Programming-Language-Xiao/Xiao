@@ -196,7 +196,9 @@ impl FrontendNativeDriver {
             Err(NativeDriverError::Backend(CodegenError::NativeMetadata { code, message }))
                 if matches!(
                     code.as_str(),
-                    xiao_diagnostics::CAPABILITY_UNAVAILABLE_CODE | "CRYPTO_UNSUPPORTED_PLATFORM"
+                    xiao_diagnostics::CAPABILITY_UNAVAILABLE_CODE
+                        | "CRYPTO_UNSUPPORTED_PLATFORM"
+                        | "HTTP_UNSUPPORTED_PLATFORM"
                 ) =>
             {
                 return Ok(rejected_run(&code, &message));
@@ -208,7 +210,7 @@ impl FrontendNativeDriver {
                 .module
                 .runtime_components
                 .iter()
-                .any(|name| matches!(name.as_str(), "log" | "crypto"));
+                .any(|name| matches!(name.as_str(), "log" | "crypto" | "http"));
         NativeRun::new(&artifact)
             .run_with_control(
                 args,

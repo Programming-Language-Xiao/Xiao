@@ -1,0 +1,239 @@
+
+cli\ts\src\environments\activation.test.ts:
+78 |       : `${windows ? 'export PATH="/usr/bin:$PATH"; export PATH="$(cygpath -u "$XIAO_TEST_DIR"):$PATH"; source "$(cygpath -u "$XIAO_TEST_HOOK")"' : 'source "$XIAO_TEST_HOOK"'}; xiao ${args.join(" ")}; printf "STATUS=%s\\nACTIVE=%s\\nFILE=%s\\n" "$?" "$XIAO_ACTIVE_ENV" "$XIAO_ACTIVATION_FILE"`;
+79 |     const result = shell === "powershell"
+80 |       ? spawnSync("powershell.exe", ["-NoProfile", "-NonInteractive", "-File", hookPath], { env: environment, encoding: "utf8", timeout: 20000 })
+81 |       : spawnSync(shell === "fish" ? "fish" : shell === "zsh" ? "zsh" : optionalWindowsBash ?? "bash", shell === "fish" ? ["--no-config", "-c", shellCommand] : shell === "zsh" ? ["-f", "-c", shellCommand] : ["--noprofile", "--norc", "-c", shellCommand], { env: environment, encoding: "utf8", timeout: 20000 });
+82 |     expect(result.error).toBeUndefined();
+83 |     expect(result.status).toBe(uncaughtFailure ? 1 : 0);
+                               ^
+error: expect(received).toBe(expected)
+
+Expected: 0
+Received: 1
+
+      at checkActivation (D:\project\Xiao\Xiao\cli\ts\src\environments\activation.test.ts:83:27)
+      at async <anonymous> (D:\project\Xiao\Xiao\cli\ts\src\environments\activation.test.ts:105:11)
+(fail) absolute 向量经当前平台 Shell 校验并清理文件 [2658.02ms]
+78 |       : `${windows ? 'export PATH="/usr/bin:$PATH"; export PATH="$(cygpath -u "$XIAO_TEST_DIR"):$PATH"; source "$(cygpath -u "$XIAO_TEST_HOOK")"' : 'source "$XIAO_TEST_HOOK"'}; xiao ${args.join(" ")}; printf "STATUS=%s\\nACTIVE=%s\\nFILE=%s\\n" "$?" "$XIAO_ACTIVE_ENV" "$XIAO_ACTIVATION_FILE"`;
+79 |     const result = shell === "powershell"
+80 |       ? spawnSync("powershell.exe", ["-NoProfile", "-NonInteractive", "-File", hookPath], { env: environment, encoding: "utf8", timeout: 20000 })
+81 |       : spawnSync(shell === "fish" ? "fish" : shell === "zsh" ? "zsh" : optionalWindowsBash ?? "bash", shell === "fish" ? ["--no-config", "-c", shellCommand] : shell === "zsh" ? ["-f", "-c", shellCommand] : ["--noprofile", "--norc", "-c", shellCommand], { env: environment, encoding: "utf8", timeout: 20000 });
+82 |     expect(result.error).toBeUndefined();
+83 |     expect(result.status).toBe(uncaughtFailure ? 1 : 0);
+                               ^
+error: expect(received).toBe(expected)
+
+Expected: 0
+Received: 1
+
+      at checkActivation (D:\project\Xiao\Xiao\cli\ts\src\environments\activation.test.ts:83:27)
+      at async <anonymous> (D:\project\Xiao\Xiao\cli\ts\src\environments\activation.test.ts:105:11)
+(fail) no-final-newline 向量经当前平台 Shell 校验并清理文件 [2240.06ms]
+78 |       : `${windows ? 'export PATH="/usr/bin:$PATH"; export PATH="$(cygpath -u "$XIAO_TEST_DIR"):$PATH"; source "$(cygpath -u "$XIAO_TEST_HOOK")"' : 'source "$XIAO_TEST_HOOK"'}; xiao ${args.join(" ")}; printf "STATUS=%s\\nACTIVE=%s\\nFILE=%s\\n" "$?" "$XIAO_ACTIVE_ENV" "$XIAO_ACTIVATION_FILE"`;
+79 |     const result = shell === "powershell"
+80 |       ? spawnSync("powershell.exe", ["-NoProfile", "-NonInteractive", "-File", hookPath], { env: environment, encoding: "utf8", timeout: 20000 })
+81 |       : spawnSync(shell === "fish" ? "fish" : shell === "zsh" ? "zsh" : optionalWindowsBash ?? "bash", shell === "fish" ? ["--no-config", "-c", shellCommand] : shell === "zsh" ? ["-f", "-c", shellCommand] : ["--noprofile", "--norc", "-c", shellCommand], { env: environment, encoding: "utf8", timeout: 20000 });
+82 |     expect(result.error).toBeUndefined();
+83 |     expect(result.status).toBe(uncaughtFailure ? 1 : 0);
+                               ^
+error: expect(received).toBe(expected)
+
+Expected: 0
+Received: 1
+
+      at checkActivation (D:\project\Xiao\Xiao\cli\ts\src\environments\activation.test.ts:83:27)
+      at async <anonymous> (D:\project\Xiao\Xiao\cli\ts\src\environments\activation.test.ts:105:11)
+(fail) third-line 向量经当前平台 Shell 校验并清理文件 [2359.82ms]
+78 |       : `${windows ? 'export PATH="/usr/bin:$PATH"; export PATH="$(cygpath -u "$XIAO_TEST_DIR"):$PATH"; source "$(cygpath -u "$XIAO_TEST_HOOK")"' : 'source "$XIAO_TEST_HOOK"'}; xiao ${args.join(" ")}; printf "STATUS=%s\\nACTIVE=%s\\nFILE=%s\\n" "$?" "$XIAO_ACTIVE_ENV" "$XIAO_ACTIVATION_FILE"`;
+79 |     const result = shell === "powershell"
+80 |       ? spawnSync("powershell.exe", ["-NoProfile", "-NonInteractive", "-File", hookPath], { env: environment, encoding: "utf8", timeout: 20000 })
+81 |       : spawnSync(shell === "fish" ? "fish" : shell === "zsh" ? "zsh" : optionalWindowsBash ?? "bash", shell === "fish" ? ["--no-config", "-c", shellCommand] : shell === "zsh" ? ["-f", "-c", shellCommand] : ["--noprofile", "--norc", "-c", shellCommand], { env: environment, encoding: "utf8", timeout: 20000 });
+82 |     expect(result.error).toBeUndefined();
+83 |     expect(result.status).toBe(uncaughtFailure ? 1 : 0);
+                               ^
+error: expect(received).toBe(expected)
+
+Expected: 0
+Received: 1
+
+      at checkActivation (D:\project\Xiao\Xiao\cli\ts\src\environments\activation.test.ts:83:27)
+      at async <anonymous> (D:\project\Xiao\Xiao\cli\ts\src\environments\activation.test.ts:105:11)
+(fail) relative 向量经当前平台 Shell 校验并清理文件 [2260.18ms]
+78 |       : `${windows ? 'export PATH="/usr/bin:$PATH"; export PATH="$(cygpath -u "$XIAO_TEST_DIR"):$PATH"; source "$(cygpath -u "$XIAO_TEST_HOOK")"' : 'source "$XIAO_TEST_HOOK"'}; xiao ${args.join(" ")}; printf "STATUS=%s\\nACTIVE=%s\\nFILE=%s\\n" "$?" "$XIAO_ACTIVE_ENV" "$XIAO_ACTIVATION_FILE"`;
+79 |     const result = shell === "powershell"
+80 |       ? spawnSync("powershell.exe", ["-NoProfile", "-NonInteractive", "-File", hookPath], { env: environment, encoding: "utf8", timeout: 20000 })
+81 |       : spawnSync(shell === "fish" ? "fish" : shell === "zsh" ? "zsh" : optionalWindowsBash ?? "bash", shell === "fish" ? ["--no-config", "-c", shellCommand] : shell === "zsh" ? ["-f", "-c", shellCommand] : ["--noprofile", "--norc", "-c", shellCommand], { env: environment, encoding: "utf8", timeout: 20000 });
+82 |     expect(result.error).toBeUndefined();
+83 |     expect(result.status).toBe(uncaughtFailure ? 1 : 0);
+                               ^
+error: expect(received).toBe(expected)
+
+Expected: 0
+Received: 1
+
+      at checkActivation (D:\project\Xiao\Xiao\cli\ts\src\environments\activation.test.ts:83:27)
+      at async <anonymous> (D:\project\Xiao\Xiao\cli\ts\src\environments\activation.test.ts:105:11)
+(fail) wrong-variable 向量经当前平台 Shell 校验并清理文件 [2304.98ms]
+78 |       : `${windows ? 'export PATH="/usr/bin:$PATH"; export PATH="$(cygpath -u "$XIAO_TEST_DIR"):$PATH"; source "$(cygpath -u "$XIAO_TEST_HOOK")"' : 'source "$XIAO_TEST_HOOK"'}; xiao ${args.join(" ")}; printf "STATUS=%s\\nACTIVE=%s\\nFILE=%s\\n" "$?" "$XIAO_ACTIVE_ENV" "$XIAO_ACTIVATION_FILE"`;
+79 |     const result = shell === "powershell"
+80 |       ? spawnSync("powershell.exe", ["-NoProfile", "-NonInteractive", "-File", hookPath], { env: environment, encoding: "utf8", timeout: 20000 })
+81 |       : spawnSync(shell === "fish" ? "fish" : shell === "zsh" ? "zsh" : optionalWindowsBash ?? "bash", shell === "fish" ? ["--no-config", "-c", shellCommand] : shell === "zsh" ? ["-f", "-c", shellCommand] : ["--noprofile", "--norc", "-c", shellCommand], { env: environment, encoding: "utf8", timeout: 20000 });
+82 |     expect(result.error).toBeUndefined();
+83 |     expect(result.status).toBe(uncaughtFailure ? 1 : 0);
+                               ^
+error: expect(received).toBe(expected)
+
+Expected: 0
+Received: 1
+
+      at checkActivation (D:\project\Xiao\Xiao\cli\ts\src\environments\activation.test.ts:83:27)
+      at async <anonymous> (D:\project\Xiao\Xiao\cli\ts\src\environments\activation.test.ts:105:11)
+(fail) embedded-newline 向量经当前平台 Shell 校验并清理文件 [2362.98ms]
+78 |       : `${windows ? 'export PATH="/usr/bin:$PATH"; export PATH="$(cygpath -u "$XIAO_TEST_DIR"):$PATH"; source "$(cygpath -u "$XIAO_TEST_HOOK")"' : 'source "$XIAO_TEST_HOOK"'}; xiao ${args.join(" ")}; printf "STATUS=%s\\nACTIVE=%s\\nFILE=%s\\n" "$?" "$XIAO_ACTIVE_ENV" "$XIAO_ACTIVATION_FILE"`;
+79 |     const result = shell === "powershell"
+80 |       ? spawnSync("powershell.exe", ["-NoProfile", "-NonInteractive", "-File", hookPath], { env: environment, encoding: "utf8", timeout: 20000 })
+81 |       : spawnSync(shell === "fish" ? "fish" : shell === "zsh" ? "zsh" : optionalWindowsBash ?? "bash", shell === "fish" ? ["--no-config", "-c", shellCommand] : shell === "zsh" ? ["-f", "-c", shellCommand] : ["--noprofile", "--norc", "-c", shellCommand], { env: environment, encoding: "utf8", timeout: 20000 });
+82 |     expect(result.error).toBeUndefined();
+83 |     expect(result.status).toBe(uncaughtFailure ? 1 : 0);
+                               ^
+error: expect(received).toBe(expected)
+
+Expected: 0
+Received: 1
+
+      at checkActivation (D:\project\Xiao\Xiao\cli\ts\src\environments\activation.test.ts:83:27)
+      at async <anonymous> (D:\project\Xiao\Xiao\cli\ts\src\environments\activation.test.ts:105:11)
+(fail) quote 向量经当前平台 Shell 校验并清理文件 [2264.60ms]
+78 |       : `${windows ? 'export PATH="/usr/bin:$PATH"; export PATH="$(cygpath -u "$XIAO_TEST_DIR"):$PATH"; source "$(cygpath -u "$XIAO_TEST_HOOK")"' : 'source "$XIAO_TEST_HOOK"'}; xiao ${args.join(" ")}; printf "STATUS=%s\\nACTIVE=%s\\nFILE=%s\\n" "$?" "$XIAO_ACTIVE_ENV" "$XIAO_ACTIVATION_FILE"`;
+79 |     const result = shell === "powershell"
+80 |       ? spawnSync("powershell.exe", ["-NoProfile", "-NonInteractive", "-File", hookPath], { env: environment, encoding: "utf8", timeout: 20000 })
+81 |       : spawnSync(shell === "fish" ? "fish" : shell === "zsh" ? "zsh" : optionalWindowsBash ?? "bash", shell === "fish" ? ["--no-config", "-c", shellCommand] : shell === "zsh" ? ["-f", "-c", shellCommand] : ["--noprofile", "--norc", "-c", shellCommand], { env: environment, encoding: "utf8", timeout: 20000 });
+82 |     expect(result.error).toBeUndefined();
+83 |     expect(result.status).toBe(uncaughtFailure ? 1 : 0);
+                               ^
+error: expect(received).toBe(expected)
+
+Expected: 0
+Received: 1
+
+      at checkActivation (D:\project\Xiao\Xiao\cli\ts\src\environments\activation.test.ts:83:27)
+      at async <anonymous> (D:\project\Xiao\Xiao\cli\ts\src\environments\activation.test.ts:105:11)
+(fail) control-character 向量经当前平台 Shell 校验并清理文件 [2387.78ms]
+78 |       : `${windows ? 'export PATH="/usr/bin:$PATH"; export PATH="$(cygpath -u "$XIAO_TEST_DIR"):$PATH"; source "$(cygpath -u "$XIAO_TEST_HOOK")"' : 'source "$XIAO_TEST_HOOK"'}; xiao ${args.join(" ")}; printf "STATUS=%s\\nACTIVE=%s\\nFILE=%s\\n" "$?" "$XIAO_ACTIVE_ENV" "$XIAO_ACTIVATION_FILE"`;
+79 |     const result = shell === "powershell"
+80 |       ? spawnSync("powershell.exe", ["-NoProfile", "-NonInteractive", "-File", hookPath], { env: environment, encoding: "utf8", timeout: 20000 })
+81 |       : spawnSync(shell === "fish" ? "fish" : shell === "zsh" ? "zsh" : optionalWindowsBash ?? "bash", shell === "fish" ? ["--no-config", "-c", shellCommand] : shell === "zsh" ? ["-f", "-c", shellCommand] : ["--noprofile", "--norc", "-c", shellCommand], { env: environment, encoding: "utf8", timeout: 20000 });
+82 |     expect(result.error).toBeUndefined();
+83 |     expect(result.status).toBe(uncaughtFailure ? 1 : 0);
+                               ^
+error: expect(received).toBe(expected)
+
+Expected: 0
+Received: 1
+
+      at checkActivation (D:\project\Xiao\Xiao\cli\ts\src\environments\activation.test.ts:83:27)
+      at async <anonymous> (D:\project\Xiao\Xiao\cli\ts\src\environments\activation.test.ts:105:11)
+(fail) extra-empty-line 向量经当前平台 Shell 校验并清理文件 [2351.57ms]
+78 |       : `${windows ? 'export PATH="/usr/bin:$PATH"; export PATH="$(cygpath -u "$XIAO_TEST_DIR"):$PATH"; source "$(cygpath -u "$XIAO_TEST_HOOK")"' : 'source "$XIAO_TEST_HOOK"'}; xiao ${args.join(" ")}; printf "STATUS=%s\\nACTIVE=%s\\nFILE=%s\\n" "$?" "$XIAO_ACTIVE_ENV" "$XIAO_ACTIVATION_FILE"`;
+79 |     const result = shell === "powershell"
+80 |       ? spawnSync("powershell.exe", ["-NoProfile", "-NonInteractive", "-File", hookPath], { env: environment, encoding: "utf8", timeout: 20000 })
+81 |       : spawnSync(shell === "fish" ? "fish" : shell === "zsh" ? "zsh" : optionalWindowsBash ?? "bash", shell === "fish" ? ["--no-config", "-c", shellCommand] : shell === "zsh" ? ["-f", "-c", shellCommand] : ["--noprofile", "--norc", "-c", shellCommand], { env: environment, encoding: "utf8", timeout: 20000 });
+82 |     expect(result.error).toBeUndefined();
+83 |     expect(result.status).toBe(uncaughtFailure ? 1 : 0);
+                               ^
+error: expect(received).toBe(expected)
+
+Expected: 0
+Received: 1
+
+      at checkActivation (D:\project\Xiao\Xiao\cli\ts\src\environments\activation.test.ts:83:27)
+      at async <anonymous> (D:\project\Xiao\Xiao\cli\ts\src\environments\activation.test.ts:138:9)
+(fail) 失败命令也清理文件并保持 Shell 未激活 [2390.02ms]
+78 |       : `${windows ? 'export PATH="/usr/bin:$PATH"; export PATH="$(cygpath -u "$XIAO_TEST_DIR"):$PATH"; source "$(cygpath -u "$XIAO_TEST_HOOK")"' : 'source "$XIAO_TEST_HOOK"'}; xiao ${args.join(" ")}; printf "STATUS=%s\\nACTIVE=%s\\nFILE=%s\\n" "$?" "$XIAO_ACTIVE_ENV" "$XIAO_ACTIVATION_FILE"`;
+79 |     const result = shell === "powershell"
+80 |       ? spawnSync("powershell.exe", ["-NoProfile", "-NonInteractive", "-File", hookPath], { env: environment, encoding: "utf8", timeout: 20000 })
+81 |       : spawnSync(shell === "fish" ? "fish" : shell === "zsh" ? "zsh" : optionalWindowsBash ?? "bash", shell === "fish" ? ["--no-config", "-c", shellCommand] : shell === "zsh" ? ["-f", "-c", shellCommand] : ["--noprofile", "--norc", "-c", shellCommand], { env: environment, encoding: "utf8", timeout: 20000 });
+82 |     expect(result.error).toBeUndefined();
+83 |     expect(result.status).toBe(uncaughtFailure ? 1 : 0);
+                               ^
+error: expect(received).toBe(expected)
+
+Expected: 0
+Received: 1
+
+      at checkActivation (D:\project\Xiao\Xiao\cli\ts\src\environments\activation.test.ts:83:27)
+      at async <anonymous> (D:\project\Xiao\Xiao\cli\ts\src\environments\activation.test.ts:144:9)
+(fail) 前置全局选项能激活、取消激活，帮助请求不会更改环境 [2329.80ms]
+82 |     expect(result.error).toBeUndefined();
+83 |     expect(result.status).toBe(uncaughtFailure ? 1 : 0);
+84 |     if (uncaughtFailure) expect(result.stderr).not.toBe("");
+85 |     else expect(result.stderr).toBe("");
+86 |     const output = result.stdout.replaceAll("\r\n", "\n");
+87 |     expect(output).toContain("xiao-test-payload\n");
+                        ^
+error: expect(received).toContain(expected)
+
+Expected to contain: "xiao-test-payload\n"
+Received: ""
+
+      at checkActivation (D:\project\Xiao\Xiao\cli\ts\src\environments\activation.test.ts:87:20)
+      at async <anonymous> (D:\project\Xiao\Xiao\cli\ts\src\environments\activation.test.ts:151:9)
+(fail) PowerShell 钩子失败时保留非零进程码，成功时不混入数字输出 [2267.41ms]
+killed 1 dangling process
+
+cli\ts\src\platform\toolchain.test.ts:
+(fail) 主机工具链发现 > 显式 clang 始终执行所选路径而不是工作目录中的同名文件 [15001.74ms]
+  ^ this test timed out after 15000ms.
+
+# Unhandled error between tests
+-------------------------------
+462 | function explicitOverrideError(
+463 |   tool: ToolchainName,
+464 |   path: string,
+465 |   candidates: readonly ToolchainDiscoveryCandidate[],
+466 | ): ToolchainDiscoveryError {
+467 |   return new ToolchainDiscoveryError(
+               ^
+ToolchainDiscoveryError: X11-CLI-TOOLCHAIN-OVERRIDE-001: 显式 llc 路径不可用：D:\LLVM23-full\clang+llvm-23.1.7-x86_64-pc-windows-msvc\bin\llc.exe
+ candidates: [
+  [Object ...], [Object ...], [Object ...]
+],
+    details: {
+  tool: "llc",
+  path: "D:\\LLVM23-full\\clang+llvm-23.1.7-x86_64-pc-windows-msvc\\bin\\llc.exe",
+  source: "override",
+},
+       code: "X11-CLI-TOOLCHAIN-OVERRIDE-001"
+
+      at explicitOverrideError (D:\project\Xiao\Xiao\cli\ts\src\platform\toolchain.ts:467:10)
+      at discoverToolchainWithMetadata (D:\project\Xiao\Xiao\cli\ts\src\platform\toolchain.ts:144:13)
+      at async <anonymous> (D:\project\Xiao\Xiao\cli\ts\src\platform\toolchain.test.ts:64:28)
+      at async withDirectory (D:\project\Xiao\Xiao\cli\ts\src\platform\toolchain.test.ts:31:18)
+      at async <anonymous> (D:\project\Xiao\Xiao\cli\ts\src\platform\toolchain.test.ts:59:11)
+      at <anonymous> (D:\project\Xiao\Xiao\cli\ts\src\platform\toolchain.test.ts:81:19)
+-------------------------------
+
+
+cli\ts\src\ui\git.test.ts:
+70 |     const deadline = setTimeout(() => child.kill(), spawnBudgetMs);
+71 |     try {
+72 |       const [exitCode, output, errors] = await Promise.all([
+73 |         child.exited, new Response(child.stdout).text(), new Response(child.stderr).text(),
+74 |       ]);
+75 |       expect(exitCode).toBe(0);
+                            ^
+error: expect(received).toBe(expected)
+
+Expected: 0
+Received: 143
+
+      at <anonymous> (D:\project\Xiao\Xiao\cli\ts\src\ui\git.test.ts:75:24)
+(fail) 冷进程首次探测及时返回真实无上游分支 [2264.73ms]
+
+ 292 pass
+ 5 skip
+ 14 fail
+ 1 error
+ 1171 expect() calls
+Ran 311 tests across 38 files. [93.98s]

@@ -574,6 +574,10 @@ impl<'source> TypeChecker<'source> {
             | DeclaredType::Secret
             | DeclaredType::AeadKey
             | DeclaredType::TlsSession
+            | DeclaredType::HttpClient
+            | DeclaredType::HttpResponse
+            | DeclaredType::HttpServer
+            | DeclaredType::HttpRequest
             | DeclaredType::Thread(_)
             | DeclaredType::Task(_)
             | DeclaredType::Runtime
@@ -757,7 +761,11 @@ impl<'source> TypeChecker<'source> {
                 | DeclaredType::RegexProgram
                 | DeclaredType::Secret
                 | DeclaredType::AeadKey
-                | DeclaredType::TlsSession,
+                | DeclaredType::TlsSession
+                | DeclaredType::HttpClient
+                | DeclaredType::HttpResponse
+                | DeclaredType::HttpServer
+                | DeclaredType::HttpRequest,
             )
             | Some(DeclaredType::Set(_))
             | Some(DeclaredType::Thread(_))
@@ -830,6 +838,10 @@ impl<'source> TypeChecker<'source> {
                 DeclaredType::Secret => Type::Secret,
                 DeclaredType::AeadKey => Type::AeadKey,
                 DeclaredType::TlsSession => Type::TlsSession,
+                DeclaredType::HttpClient => Type::HttpClient,
+                DeclaredType::HttpResponse => Type::HttpResponse,
+                DeclaredType::HttpServer => Type::HttpServer,
+                DeclaredType::HttpRequest => Type::HttpRequest,
                 DeclaredType::Thread(_)
                 | DeclaredType::Task(_)
                 | DeclaredType::Runtime
@@ -945,6 +957,10 @@ fn declared_type_to_type(declared: &DeclaredType) -> Type {
         DeclaredType::Secret => Type::Secret,
         DeclaredType::AeadKey => Type::AeadKey,
         DeclaredType::TlsSession => Type::TlsSession,
+        DeclaredType::HttpClient => Type::HttpClient,
+        DeclaredType::HttpResponse => Type::HttpResponse,
+        DeclaredType::HttpServer => Type::HttpServer,
+        DeclaredType::HttpRequest => Type::HttpRequest,
         DeclaredType::Set(annotation) => Type::Set(crate::SetType::heterogeneous(
             annotation
                 .members
@@ -981,6 +997,10 @@ fn annotation_to_type(annotation: &FunctionTypeAnnotation) -> Type {
         FunctionTypeAnnotation::Secret => Type::Secret,
         FunctionTypeAnnotation::AeadKey => Type::AeadKey,
         FunctionTypeAnnotation::TlsSession => Type::TlsSession,
+        FunctionTypeAnnotation::HttpClient => Type::HttpClient,
+        FunctionTypeAnnotation::HttpResponse => Type::HttpResponse,
+        FunctionTypeAnnotation::HttpServer => Type::HttpServer,
+        FunctionTypeAnnotation::HttpRequest => Type::HttpRequest,
         FunctionTypeAnnotation::Set(_) => Type::set(Type::Dynamic),
         FunctionTypeAnnotation::Array(element) => Type::array(annotation_to_type(element)),
         FunctionTypeAnnotation::Dict(annotation) => {

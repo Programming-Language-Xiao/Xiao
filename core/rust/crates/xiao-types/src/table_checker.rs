@@ -1357,6 +1357,10 @@ fn declared_type_to_type(declared: &DeclaredType, _context: &mut super::TypeCont
         DeclaredType::Secret => Type::Secret,
         DeclaredType::AeadKey => Type::AeadKey,
         DeclaredType::TlsSession => Type::TlsSession,
+        DeclaredType::HttpClient => Type::HttpClient,
+        DeclaredType::HttpResponse => Type::HttpResponse,
+        DeclaredType::HttpServer => Type::HttpServer,
+        DeclaredType::HttpRequest => Type::HttpRequest,
         DeclaredType::Set(annotation) => {
             let members = annotation
                 .members
@@ -1394,6 +1398,10 @@ fn annotation_type(annotation: &FunctionTypeAnnotation) -> Type {
         FunctionTypeAnnotation::Secret => Type::Secret,
         FunctionTypeAnnotation::AeadKey => Type::AeadKey,
         FunctionTypeAnnotation::TlsSession => Type::TlsSession,
+        FunctionTypeAnnotation::HttpClient => Type::HttpClient,
+        FunctionTypeAnnotation::HttpResponse => Type::HttpResponse,
+        FunctionTypeAnnotation::HttpServer => Type::HttpServer,
+        FunctionTypeAnnotation::HttpRequest => Type::HttpRequest,
         FunctionTypeAnnotation::Set(_) => Type::set(Type::Dynamic),
         FunctionTypeAnnotation::Array(element) => {
             Type::Array(ArrayType::homogeneous(annotation_type(element)))

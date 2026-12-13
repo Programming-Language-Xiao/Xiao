@@ -1,0 +1,199 @@
+{
+  "schema": 1,
+  "batch": "B8-4B-2",
+  "ci": {
+    "run": 48938081181,
+    "attempt": 2,
+    "head": "cf357739a051cd664457ee0ff8bd7d5e075074c3",
+    "workflow": "Xiao maintenance regression",
+    "jobs": {
+      "windows": {
+        "id": 150547421623,
+        "name": "Native differential regression (Windows)",
+        "b8_step": "success"
+      },
+      "linux": {
+        "id": 150547459643,
+        "name": "Native differential regression (Linux)",
+        "b8_step": "success"
+      },
+      "macos": {
+        "id": 150547421300,
+        "name": "Native differential regression (macOS)",
+        "b8_step": "success"
+      },
+      "workspace_default_tests": {
+        "id": 150547419855,
+        "name": "Rust workspace default tests (Linux)",
+        "conclusion": "success",
+        "note": "attempt 2；attempt 1 被取消后单 job 重跑"
+      }
+    }
+  },
+  "platforms": {
+    "windows": {
+      "performance_passed": true,
+      "pressure_passed": true,
+      "target": "x86_64-pc-windows-msvc",
+      "cancellation": {
+        "attempts": [
+          {
+            "cleanup_ms": 0.297,
+            "directory": "cancel-1"
+          },
+          {
+            "cleanup_ms": 0.218,
+            "directory": "cancel-2"
+          },
+          {
+            "cleanup_ms": 0.197,
+            "directory": "cancel-3"
+          },
+          {
+            "cleanup_ms": 0.228,
+            "directory": "cancel-4"
+          },
+          {
+            "cleanup_ms": 0.227,
+            "directory": "cancel-5"
+          }
+        ],
+        "max_ms": 0.297,
+        "median_ms": 0.227,
+        "passed": true
+      },
+      "ratios": {
+        "http/native-o0/32-64": 1.037551,
+        "http/native-o3/32-64": 1.01903,
+        "http/vm/32-64": 1.026207,
+        "https/native-o0/4-8": 1.069409,
+        "https/native-o0/8-16": 1.125757,
+        "https/native-o3/4-8": 1.101765,
+        "https/native-o3/8-16": 1.117303,
+        "https/vm/4-8": 1.011177,
+        "https/vm/8-16": 1.029838,
+        "tls-feed/native-o0/4-8": 1.733333,
+        "tls-feed/native-o0/8-16": 2.34965,
+        "tls-feed/native-o3/4-8": 1.641618,
+        "tls-feed/native-o3/8-16": 2.295775,
+        "tls-feed/vm/4-8": 2.1602,
+        "tls-feed/vm/8-16": 0.749131
+      },
+      "entries": {
+        "client": true,
+        "server": true,
+        "abi": true
+      }
+    },
+    "linux": {
+      "performance_passed": true,
+      "pressure_passed": true,
+      "target": "x86_64-unknown-linux-gnu",
+      "cancellation": {
+        "attempts": [
+          {
+            "cleanup_ms": 0.253,
+            "directory": "cancel-1"
+          },
+          {
+            "cleanup_ms": 0.094,
+            "directory": "cancel-2"
+          },
+          {
+            "cleanup_ms": 0.243,
+            "directory": "cancel-3"
+          },
+          {
+            "cleanup_ms": 0.13,
+            "directory": "cancel-4"
+          },
+          {
+            "cleanup_ms": 0.209,
+            "directory": "cancel-5"
+          }
+        ],
+        "max_ms": 0.253,
+        "median_ms": 0.209,
+        "passed": true
+      },
+      "ratios": {
+        "http/native-o0/32-64": 1.064754,
+        "http/native-o3/32-64": 1.111747,
+        "http/vm/32-64": 0.873179,
+        "https/native-o0/4-8": 0.996214,
+        "https/native-o0/8-16": 1.014569,
+        "https/native-o3/4-8": 1.000257,
+        "https/native-o3/8-16": 0.993866,
+        "https/vm/4-8": 0.995825,
+        "https/vm/8-16": 1.001352,
+        "tls-feed/native-o0/4-8": 1.629101,
+        "tls-feed/native-o0/8-16": 2.435872,
+        "tls-feed/native-o3/4-8": 1.585607,
+        "tls-feed/native-o3/8-16": 2.515809,
+        "tls-feed/vm/4-8": 1.191252,
+        "tls-feed/vm/8-16": 1.539924
+      },
+      "entries": {
+        "client": true,
+        "server": true,
+        "abi": true
+      }
+    },
+    "macos": {
+      "performance_passed": true,
+      "pressure_passed": true,
+      "target": "aarch64-apple-darwin",
+      "cancellation": {
+        "attempts": [
+          {
+            "cleanup_ms": 0.379,
+            "directory": "cancel-1"
+          },
+          {
+            "cleanup_ms": 0.335,
+            "directory": "cancel-2"
+          },
+          {
+            "cleanup_ms": 0.244,
+            "directory": "cancel-3"
+          },
+          {
+            "cleanup_ms": 0.164,
+            "directory": "cancel-4"
+          },
+          {
+            "cleanup_ms": 0.262,
+            "directory": "cancel-5"
+          }
+        ],
+        "max_ms": 0.379,
+        "median_ms": 0.262,
+        "passed": true
+      },
+      "ratios": {
+        "http/native-o0/32-64": 1.119091,
+        "http/native-o3/32-64": 1.103871,
+        "http/vm/32-64": 0.675425,
+        "https/native-o0/4-8": 0.672023,
+        "https/native-o0/8-16": 0.925716,
+        "https/native-o3/4-8": 0.919138,
+        "https/native-o3/8-16": 0.903977,
+        "https/vm/4-8": 0.851243,
+        "https/vm/8-16": 0.802722,
+        "tls-feed/native-o0/4-8": 1.698274,
+        "tls-feed/native-o0/8-16": 2.320177,
+        "tls-feed/native-o3/4-8": 1.612898,
+        "tls-feed/native-o3/8-16": 2.831122,
+        "tls-feed/vm/4-8": 1.243015,
+        "tls-feed/vm/8-16": 1.409508
+      },
+      "entries": {
+        "client": true,
+        "server": true,
+        "abi": true
+      }
+    }
+  },
+  "run_conclusion": "failure",
+  "run_failure": "macOS job step 40 Run and audit B5D numeric release performance 失败；B8 步骤 46/47 success，属历史 B5D 欠账，不计入 B8-4B 结论"
+}

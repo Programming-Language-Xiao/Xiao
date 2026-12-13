@@ -102,6 +102,10 @@ fn type_uses_runtime(ty: &IrType) -> bool {
         | IrType::Secret
         | IrType::AeadKey
         | IrType::TlsSession
+        | IrType::HttpClient
+        | IrType::HttpResponse
+        | IrType::HttpServer
+        | IrType::HttpRequest
         | IrType::Variable { .. } => true,
         IrType::Function {
             parameters,

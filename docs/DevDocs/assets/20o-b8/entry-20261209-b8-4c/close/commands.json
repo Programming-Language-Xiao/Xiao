@@ -1,0 +1,54 @@
+[
+  {
+    "check": "docs",
+    "command": [
+      "bun",
+      "run",
+      "check:docs"
+    ],
+    "started_at": "2026-12-12T11:47:55.294203+00:00",
+    "exit": 1,
+    "stdout": "close/docs.stdout.log",
+    "stderr": "close/docs.stderr.log",
+    "receipt": "close/docs.exit"
+  },
+  {
+    "check": "usedocs",
+    "command": [
+      "bun",
+      "run",
+      "check:usedocs"
+    ],
+    "started_at": "2026-12-12T11:48:00.151260+00:00",
+    "exit": 0,
+    "stdout": "close/usedocs.stdout.log",
+    "stderr": "close/usedocs.stderr.log",
+    "receipt": "close/usedocs.exit"
+  },
+  {
+    "check": "layout",
+    "command": [
+      "bun",
+      "run",
+      "check:layout"
+    ],
+    "started_at": "2026-12-12T11:48:01.596738+00:00",
+    "exit": 0,
+    "stdout": "close/layout.stdout.log",
+    "stderr": "close/layout.stderr.log",
+    "receipt": "close/layout.exit"
+  },
+  {
+    "check": "diff-check",
+    "command": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "started_at": "2026-12-12T11:48:12.851067+00:00",
+    "exit": 0,
+    "stdout": "close/diff-check.stdout.log",
+    "stderr": "close/diff-check.stderr.log",
+    "receipt": "close/diff-check.exit"
+  }
+]

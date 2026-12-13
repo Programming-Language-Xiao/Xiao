@@ -603,7 +603,20 @@ impl<'a> DynamicGenerator<'a> {
             return self.emit_data(operation, arguments, span);
         }
         if let xiao_intrinsics::AbiBinding::Crypto(operation) = declaration.abi_binding {
-            return self.emit_crypto(operation, arguments, span);
+            return self.emit_capability_intrinsic(
+                operation.symbol(),
+                operation.parameters(),
+                arguments,
+                span,
+            );
+        }
+        if let xiao_intrinsics::VmBinding::Http(operation) = declaration.vm_binding {
+            return self.emit_capability_intrinsic(
+                operation.symbol(),
+                operation.parameters(),
+                arguments,
+                span,
+            );
         }
         if declaration.kind == xiao_intrinsics::IntrinsicKind::Cmath {
             return self.emit_cmath(declaration, arguments, span);

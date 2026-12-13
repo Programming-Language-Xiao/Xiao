@@ -1,0 +1,212 @@
+   Compiling xiao-i18n v0.1.0 (D:\project\Xiao\Xiao\target\b8-0a\b7-base\core\rust\crates\xiao-i18n)
+   Compiling xiao-intrinsics v0.1.0 (D:\project\Xiao\Xiao\target\b8-0a\b7-base\core\rust\crates\xiao-intrinsics)
+   Compiling getrandom v0.2.17
+   Compiling libm v0.2.16
+   Compiling crc32fast v1.5.2
+   Compiling untrusted v0.9.0
+   Compiling ring v0.17.14
+   Compiling xiao-diagnostics v0.1.0 (D:\project\Xiao\Xiao\target\b8-0a\b7-base\core\rust\crates\xiao-diagnostics)
+   Compiling xiao-syntax v0.1.0 (D:\project\Xiao\Xiao\target\b8-0a\b7-base\core\rust\crates\xiao-syntax)
+   Compiling num-integer v0.1.47
+   Compiling bigdecimal v0.4.11
+   Compiling simd-adler32 v0.3.10
+   Compiling adler2 v2.0.1
+   Compiling equivalent v1.0.3
+   Compiling hashbrown v0.17.2
+   Compiling rustls v0.23.48
+   Compiling miniz_oxide v0.9.1
+   Compiling xiao-types v0.1.0 (D:\project\Xiao\Xiao\target\b8-0a\b7-base\core\rust\crates\xiao-types)
+   Compiling indexmap v2.14.2
+   Compiling rustls-webpki v0.103.17
+   Compiling num-bigint v0.4.8
+   Compiling once_cell v1.21.4
+   Compiling toml_datetime v0.6.11
+   Compiling regex-syntax v0.8.12
+   Compiling winnow v0.7.15
+   Compiling subtle v2.6.1
+   Compiling toml_edit v0.22.27
+   Compiling regex-automata v0.4.19
+   Compiling xiao-lifetime v0.1.0 (D:\project\Xiao\Xiao\target\b8-0a\b7-base\core\rust\crates\xiao-lifetime)
+   Compiling flate2 v1.1.10
+   Compiling webpki-roots v1.0.12
+   Compiling zlib-rs v0.6.9
+   Compiling xiao-runtime v0.1.0 (D:\project\Xiao\Xiao\target\b8-0a\b7-base\core\rust\crates\xiao-runtime)
+error: couldn't read `D:\project\Xiao\Xiao\target\b8-0a\b7-base\core\rust\crates\xiao-runtime/../../../../tests/fixtures/docs/cmath/reference-vectors.tsv`: 系统找不到指定的路径。 (os error 3)
+   --> crates\xiao-runtime\src\abi_cmath_tests.rs:383:21
+    |
+383 |       let reference = include_str!(concat!(
+    |  _____________________^
+384 | |         env!("CARGO_MANIFEST_DIR"),
+385 | |         "/../../../../tests/fixtures/docs/cmath/reference-vectors.tsv"
+386 | |     ));
+    | |______^
+
+error: couldn't read `D:\project\Xiao\Xiao\target\b8-0a\b7-base\core\rust\crates\xiao-runtime/../../../../docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/vectors/known-answer.tsv`: 系统找不到指定的路径。 (os error 3)
+  --> crates\xiao-runtime\src\aead\tests.rs:19:30
+   |
+19 |   const FROZEN_VECTORS: &str = include_str!(concat!(
+   |  ______________________________^
+20 | |     env!("CARGO_MANIFEST_DIR"),
+21 | |     "/../../../../docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/vectors/known-answer.tsv"
+22 | | ));
+   | |__^
+
+error: couldn't read `D:\project\Xiao\Xiao\target\b8-0a\b7-base\core\rust\crates\xiao-runtime/../../../../docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/vectors.tsv`: 系统找不到指定的路径。 (os error 3)
+  --> crates\xiao-runtime\src\compression\tests.rs:28:23
+   |
+28 |   const VECTORS: &str = include_str!(concat!(
+   |  _______________________^
+29 | |     env!("CARGO_MANIFEST_DIR"),
+30 | |     "/../../../../docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/probe/vectors.tsv"
+31 | | ));
+   | |__^
+
+error: couldn't read `D:\project\Xiao\Xiao\target\b8-0a\b7-base\core\rust\crates\xiao-runtime/../../../../docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/freeze.json`: 系统找不到指定的路径。 (os error 3)
+   --> crates\xiao-runtime\src\compression\tests.rs:160:48
+    |
+160 |       let manifest: Value = serde_json::from_str(include_str!(concat!(
+    |  ________________________________________________^
+161 | |         env!("CARGO_MANIFEST_DIR"),
+162 | |         "/../../../../docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/freeze.json"
+163 | |     )))
+    | |______^
+
+error: couldn't read `D:\project\Xiao\Xiao\target\b8-0a\b7-base\core\rust\crates\xiao-runtime/../../../../docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/logs/windows.log`: 系统找不到指定的路径。 (os error 3)
+   --> crates\xiao-runtime\src\compression\tests.rs:239:18
+    |
+239 |       let golden = include_str!(concat!(
+    |  __________________^
+240 | |         env!("CARGO_MANIFEST_DIR"),
+241 | |         "/../../../../docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/logs/windows.log"
+242 | |     ));
+    | |______^
+
+error: couldn't read `D:\project\Xiao\Xiao\target\b8-0a\b7-base\core\rust\crates\xiao-runtime/../../../../docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/vectors/known-answer.tsv`: 系统找不到指定的路径。 (os error 3)
+  --> crates\xiao-runtime\src\hash\tests.rs:12:30
+   |
+12 |   const FROZEN_VECTORS: &str = include_str!(concat!(
+   |  ______________________________^
+13 | |     env!("CARGO_MANIFEST_DIR"),
+14 | |     "/../../../../docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/vectors/known-answer.tsv"
+15 | | ));
+   | |__^
+
+error: couldn't read `D:\project\Xiao\Xiao\target\b8-0a\b7-base\core\rust\crates\xiao-runtime/../../../../docs/DevDocs/assets/20o-b7/entry-20261204-b7-1/vectors.tsv`: 系统找不到指定的路径。 (os error 3)
+  --> crates\xiao-runtime\src\hash\tests.rs:18:29
+   |
+18 |   const EXTRA_VECTORS: &str = include_str!(concat!(
+   |  _____________________________^
+19 | |     env!("CARGO_MANIFEST_DIR"),
+20 | |     "/../../../../docs/DevDocs/assets/20o-b7/entry-20261204-b7-1/vectors.tsv"
+21 | | ));
+   | |__^
+
+error: couldn't read `D:\project\Xiao\Xiao\target\b8-0a\b7-base\core\rust\crates\xiao-runtime/../../../../docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/vectors/known-answer.tsv`: 系统找不到指定的路径。 (os error 3)
+  --> crates\xiao-runtime\src\hmac\tests.rs:13:30
+   |
+13 |   const FROZEN_VECTORS: &str = include_str!(concat!(
+   |  ______________________________^
+14 | |     env!("CARGO_MANIFEST_DIR"),
+15 | |     "/../../../../docs/DevDocs/assets/20o-b7/entry-20261204-b7-0/vectors/known-answer.tsv"
+16 | | ));
+   | |__^
+
+error: couldn't read `D:\project\Xiao\Xiao\target\b8-0a\b7-base\core\rust\crates\xiao-runtime/../../../../docs/DevDocs/assets/20o-b7/entry-20261204-b7-2/rfc4231-case-6.tsv`: 系统找不到指定的路径。 (os error 3)
+  --> crates\xiao-runtime\src\hmac\tests.rs:18:32
+   |
+18 |   const LONG_KEY_VECTORS: &str = include_str!(concat!(
+   |  ________________________________^
+19 | |     env!("CARGO_MANIFEST_DIR"),
+20 | |     "/../../../../docs/DevDocs/assets/20o-b7/entry-20261204-b7-2/rfc4231-case-6.tsv"
+21 | | ));
+   | |__^
+
+error: couldn't read `crates\xiao-runtime\src\json_value\../../../../../../docs/DevDocs/assets/20o-b4/entry-20261201-b4-0/freeze.json`: 系统找不到指定的路径。 (os error 3)
+   --> crates\xiao-runtime\src\json_value\tests.rs:121:45
+    |
+121 |       let table: Value = serde_json::from_str(include_str!(
+    |  _____________________________________________^
+122 | |         "../../../../../../docs/DevDocs/assets/20o-b4/entry-20261201-b4-0/freeze.json"
+123 | |     ))
+    | |_____^
+    |
+help: there is a file with the same name in a different directory
+    |
+122 |         "../../../../../../../../../docs/DevDocs/assets/20o-b4/entry-20261201-b4-0/freeze.json"
+    |                            +++++++++
+
+error: couldn't read `crates\xiao-runtime\src\numeric_values\../../../../../../docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/freeze.json`: 系统找不到指定的路径。 (os error 3)
+  --> crates\xiao-runtime\src\numeric_values\tests.rs:94:26
+   |
+94 |       serde_json::from_str(include_str!(
+   |  __________________________^
+95 | |         "../../../../../../docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/freeze.json"
+96 | |     ))
+   | |_____^
+   |
+help: there is a file with the same name in a different directory
+   |
+95 |         "../../../../../../../../../docs/DevDocs/assets/20o-b5/entry-20261202-b5-0/freeze.json"
+   |                            +++++++++
+
+error: couldn't read `D:\project\Xiao\Xiao\target\b8-0a\b7-base\core\rust\crates\xiao-runtime/../../../../docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/freeze.json`: 系统找不到指定的路径。 (os error 3)
+  --> crates\xiao-runtime\src\regex\tests.rs:81:48
+   |
+81 |       let manifest: Value = serde_json::from_str(include_str!(concat!(
+   |  ________________________________________________^
+82 | |         env!("CARGO_MANIFEST_DIR"),
+83 | |         "/../../../../docs/DevDocs/assets/20o-b6/entry-20261203-b6-0/freeze.json"
+84 | |     )))
+   | |______^
+
+error: couldn't read `D:\project\Xiao\Xiao\target\b8-0a\b7-base\core\rust\crates\xiao-runtime/../../../../docs/DevDocs/assets/20o-b7/entry-20261204-b7-5/fixtures/root.der`: 系统找不到指定的路径。 (os error 3)
+  --> crates\xiao-runtime\src\tls\tests.rs:37:21
+   |
+37 |   const ROOT: &[u8] = include_bytes!(concat!(
+   |  _____________________^
+38 | |     env!("CARGO_MANIFEST_DIR"),
+39 | |     "/../../../../docs/DevDocs/assets/20o-b7/entry-20261204-b7-5/fixtures/root.der"
+40 | | ));
+   | |__^
+
+error: couldn't read `D:\project\Xiao\Xiao\target\b8-0a\b7-base\core\rust\crates\xiao-runtime/../../../../docs/DevDocs/assets/20o-b7/entry-20261204-b7-5/fixtures/server.der`: 系统找不到指定的路径。 (os error 3)
+  --> crates\xiao-runtime\src\tls\tests.rs:42:21
+   |
+42 |   const CERT: &[u8] = include_bytes!(concat!(
+   |  _____________________^
+43 | |     env!("CARGO_MANIFEST_DIR"),
+44 | |     "/../../../../docs/DevDocs/assets/20o-b7/entry-20261204-b7-5/fixtures/server.der"
+45 | | ));
+   | |__^
+
+error: couldn't read `D:\project\Xiao\Xiao\target\b8-0a\b7-base\core\rust\crates\xiao-runtime/../../../../docs/DevDocs/assets/20o-b7/entry-20261204-b7-5/fixtures/server-key.pk8`: 系统找不到指定的路径。 (os error 3)
+  --> crates\xiao-runtime\src\tls\tests.rs:47:20
+   |
+47 |   const KEY: &[u8] = include_bytes!(concat!(
+   |  ____________________^
+48 | |     env!("CARGO_MANIFEST_DIR"),
+49 | |     "/../../../../docs/DevDocs/assets/20o-b7/entry-20261204-b7-5/fixtures/server-key.pk8"
+50 | | ));
+   | |__^
+
+error: couldn't read `D:\project\Xiao\Xiao\target\b8-0a\b7-base\core\rust\crates\xiao-runtime/../../../../tests/fixtures/docs/cmath/reference-vectors.tsv`: 系统找不到指定的路径。 (os error 3)
+  --> crates\xiao-runtime\src\value\arithmetic\cmath_tests.rs:7:23
+   |
+ 7 |   const VECTORS: &str = include_str!(concat!(
+   |  _______________________^
+ 8 | |     env!("CARGO_MANIFEST_DIR"),
+ 9 | |     "/../../../../tests/fixtures/docs/cmath/reference-vectors.tsv"
+10 | | ));
+   | |__^
+
+error: couldn't read `D:\project\Xiao\Xiao\target\b8-0a\b7-base\core\rust\crates\xiao-runtime/../../../../tests/fixtures/docs/cmath/reference-vectors.tsv`: 系统找不到指定的路径。 (os error 3)
+  --> crates\xiao-runtime\src\cmath_facade_tests.rs:55:19
+   |
+55 |       let vectors = include_str!(concat!(
+   |  ___________________^
+56 | |         env!("CARGO_MANIFEST_DIR"),
+57 | |         "/../../../../tests/fixtures/docs/cmath/reference-vectors.tsv"
+58 | |     ));
+   | |______^
+
+error: could not compile `xiao-runtime` (lib test) due to 17 previous errors

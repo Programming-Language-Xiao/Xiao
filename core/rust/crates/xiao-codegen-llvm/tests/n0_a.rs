@@ -1016,8 +1016,14 @@ fn optional_static_overflow_uses_recoverable_runtime_report() {
             .artifact_runtime
             .dependencies
             .iter()
-            .any(|dependency| dependency.eq_ignore_ascii_case("WS2_32.dll")),
+            .any(|dependency| ["WS2_32.dll", "IPHLPAPI.dll"]
+                .iter()
+                .any(|dll| dependency.eq_ignore_ascii_case(dll))),
         "普通报告不能拉入诊断事件网络依赖：{:?}",
+        artifact.artifact_runtime.dependencies
+    );
+    println!(
+        "n0_a static overflow imports={:?}",
         artifact.artifact_runtime.dependencies
     );
     let run = xiao_codegen_llvm::NativeRun::new(&artifact)
@@ -1149,8 +1155,14 @@ fn run_static_numeric_case(
             .artifact_runtime
             .dependencies
             .iter()
-            .any(|dependency| dependency.eq_ignore_ascii_case("WS2_32.dll")),
+            .any(|dependency| ["WS2_32.dll", "IPHLPAPI.dll"]
+                .iter()
+                .any(|dll| dependency.eq_ignore_ascii_case(dll))),
         "{label} 不得链接诊断窗口通道：{:?}",
+        artifact.artifact_runtime.dependencies
+    );
+    println!(
+        "n0_a {label} imports={:?}",
         artifact.artifact_runtime.dependencies
     );
     let run = xiao_codegen_llvm::NativeRun::new(&artifact)

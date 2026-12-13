@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "batch": "B8-4B-2",
+  "recorded_on": "2026-12-09",
+  "note": "绑定 2026-12-09 本机性能运行；2026-12-12 重置后仅复跑压力门禁，工具路径以当次归档为准。",
+  "windows": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "target": "x86_64-pc-windows-msvc",
+    "tools": {
+      "cargo-version": {
+        "path": "C:\\Users\\xiaoc\\.rustup\\toolchains\\1.96.0-x86_64-pc-windows-msvc\\bin\\cargo.exe",
+        "sha256": "122f18d28a63fa358f3db266abee1ff1d8aabf0ab7f2dd9ac38a38da99977ae5",
+        "bytes": 31347200
+      },
+      "clang": {
+        "path": "D:\\msys64\\ucrt64\\bin\\clang.exe",
+        "sha256": "574047f1b98d62bea1da8ae9340fea1ef06d262c3186e1d72d87e5401166c833",
+        "bytes": 157296
+      },
+      "linker": {
+        "path": "C:\\Program Files (x86)\\Microsoft Visual Studio\\18\\BuildTools\\VC\\Tools\\MSVC\\14.50.35717\\bin\\Hostx64\\x64\\link.exe",
+        "sha256": "c988acb4ec7ef964ae4d4e414b693a6a3782dd85f1e200100b3f896db6b1a202",
+        "bytes": 3416136
+      },
+      "llc": {
+        "path": "D:\\msys64\\ucrt64\\bin\\llc.exe",
+        "sha256": "df1409fabacdc625b2c2fefe50712de4ba140e07bf2bb4192101189498152869",
+        "bytes": 211961
+      },
+      "llvm-as": {
+        "path": "D:\\msys64\\ucrt64\\bin\\llvm-as.exe",
+        "sha256": "63f559db3d87798fa4f26923c4cd5839ddc41b40905d884ee341c74a8bd858e9",
+        "bytes": 40741
+      },
+      "rustc": {
+        "path": "C:\\Users\\xiaoc\\.rustup\\toolchains\\1.96.0-x86_64-pc-windows-msvc\\bin\\rustc.exe",
+        "sha256": "acb138286bbe20c6cf3ec39a7e0a68c3fab0cd949baa2912cf466514d0d531ab",
+        "bytes": 111104
+      }
+    },
+    "runner": {
+      "path": "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-b84b2-win-run1\\target-fixture\\release\\b3_module_performance.exe",
+      "sha256": "24f4765f7d8cd5cec9a6bca433b5b986be99825efbdfca0fd59f94b8b5877032",
+      "bytes": 15532032
+    },
+    "worker": {
+      "path": "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-b84b2-win-run1\\performance-retry\\worker.o",
+      "sha256": "dbfd36c1ad4e7cc01a33f1651eef06d6e55b36033f5819fb3c58b03fb70e9a07",
+      "bytes": 6187
+    }
+  },
+  "wsl": {
+    "platform": "Ubuntu 26.04 WSL2 x86_64 GNU (旧发行版，路径 /home/xiaoczx)",
+    "target": "x86_64-unknown-linux-gnu",
+    "tools": {
+      "cargo": "/home/xiaoczx/.rustup/toolchains/1.96.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "clang": "/usr/bin/clang"
+    },
+    "worker": [
+      "/usr/bin/clang",
+      "-target",
+      "x86_64-unknown-linux-gnu",
+      "-std=c11",
+      "-O2",
+      "-c",
+      "/mnt/d/project/Xiao/Xiao/core/rust/crates/xiao-driver/src/bin/b3_module_worker.c",
+      "-o",
+      "/home/xiaoczx/xiao-b84b2-performance-run4/worker.o"
+    ]
+  }
+}

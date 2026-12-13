@@ -1,0 +1,177 @@
+{
+  "stage": "B8-0A",
+  "commands": [
+    {
+      "name": "check-docs",
+      "argv": [
+        "cmd",
+        "/d",
+        "/c",
+        "bun",
+        "run",
+        "check:docs"
+      ],
+      "exit": 0,
+      "stdout": "通过：未发现 A0 规则问题。\n",
+      "stderr": "$ bun tools/repo-check/src/cli.ts docs\n"
+    },
+    {
+      "name": "check-usedocs",
+      "argv": [
+        "cmd",
+        "/d",
+        "/c",
+        "bun",
+        "run",
+        "check:usedocs"
+      ],
+      "exit": 0,
+      "stdout": "通过：未发现 A0 规则问题。\n",
+      "stderr": "$ bun tools/repo-check/src/cli.ts usedocs\n"
+    },
+    {
+      "name": "check-layout",
+      "argv": [
+        "cmd",
+        "/d",
+        "/c",
+        "bun",
+        "run",
+        "check:layout"
+      ],
+      "exit": 0,
+      "stdout": "通过：未发现 A0 规则问题。\n",
+      "stderr": "$ bun tools/repo-check/src/cli.ts layout\n"
+    },
+    {
+      "name": "git-diff-check",
+      "argv": [
+        "cmd",
+        "/d",
+        "/c",
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "verify",
+      "argv": [
+        "python",
+        "-B",
+        "-X",
+        "utf8",
+        "docs\\DevDocs\\assets\\20o-b8\\entry-20261207-b8-0a\\verify.py"
+      ],
+      "exit": 0,
+      "stdout": "B8-0A 复算通过。N01–N11、四份探针锁、候选平台记录、冻结与签收摘要和产品范围。\r\n",
+      "stderr": ""
+    },
+    {
+      "name": "product-diff",
+      "argv": [
+        "cmd",
+        "/d",
+        "/c",
+        "git",
+        "diff",
+        "--exit-code",
+        "17e456fb",
+        "--",
+        "core",
+        "cli",
+        "stdlib",
+        "tests",
+        "resources",
+        ".cargo",
+        ".github",
+        "bun.lock",
+        "package.json",
+        "docs/UseDocs"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "status",
+      "argv": [
+        "cmd",
+        "/d",
+        "/c",
+        "git",
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=normal"
+      ],
+      "exit": 0,
+      "stdout": " M docs/DevDocs/20o-b8-http-plan.md\n?? docs/DevDocs/assets/20o-b8/entry-20261207-b8-0a/\n",
+      "stderr": ""
+    },
+    {
+      "name": "head",
+      "argv": [
+        "cmd",
+        "/d",
+        "/c",
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout": "17e456fb738a1d731dffd267aa129bcc3eac1a0f\n",
+      "stderr": ""
+    },
+    {
+      "name": "real-index-empty",
+      "argv": [
+        "cmd",
+        "/d",
+        "/c",
+        "git",
+        "diff",
+        "--cached",
+        "--exit-code"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "scope-intent-to-add",
+      "argv": [
+        "cmd",
+        "/d",
+        "/c",
+        "git",
+        "add",
+        "--intent-to-add",
+        "--",
+        "docs/DevDocs/20o-b8-http-plan.md",
+        "docs/DevDocs/assets/20o-b8/entry-20261207-b8-0a"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "isolated_index": true
+    },
+    {
+      "name": "git-diff-check-with-new-assets",
+      "argv": [
+        "cmd",
+        "/d",
+        "/c",
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "",
+      "isolated_index": true
+    }
+  ]
+}

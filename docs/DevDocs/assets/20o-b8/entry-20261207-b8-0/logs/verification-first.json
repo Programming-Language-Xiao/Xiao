@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "commands": {
+    "docs": {
+      "argv": [
+        "bun",
+        "run",
+        "check:docs"
+      ],
+      "exit": 1,
+      "stdout": "[error] A0-DOCS-001 docs/DevDocs/20o-b8-0-freeze.md docs/DevDocs/20o-b8-0-freeze.md\n  链接锚点不存在：20o-b7-0-freeze.md#六tls\n  修复：更新文档索引、页面元数据或模块登记后重新运行检查。\n[error] A0-DOCS-001 docs/DevDocs/20o-b8-0-freeze.md docs/DevDocs/20o-b8-0-freeze.md\n  链接锚点不存在：20o-b7-0-freeze.md#六tls\n  修复：更新文档索引、页面元数据或模块登记后重新运行检查。\n[error] A0-DOCS-001 docs/DevDocs/assets/20o-b8/entry-20261207-b8-0/README.md docs/DevDocs/assets/20o-b8/entry-20261207-b8-0/README.md\n  链接目标不存在：logs/verification.json\n  修复：更新文档索引、页面元数据或模块登记后重新运行检查。\n",
+      "stderr": "$ bun tools/repo-check/src/cli.ts docs\nerror: script \"check:docs\" exited with code 1\n"
+    },
+    "usedocs": {
+      "argv": [
+        "bun",
+        "run",
+        "check:usedocs"
+      ],
+      "exit": 0,
+      "stdout": "通过：未发现 A0 规则问题。\n",
+      "stderr": "$ bun tools/repo-check/src/cli.ts usedocs\n"
+    },
+    "layout": {
+      "argv": [
+        "bun",
+        "run",
+        "check:layout"
+      ],
+      "exit": 0,
+      "stdout": "通过：未发现 A0 规则问题。\n",
+      "stderr": "$ bun tools/repo-check/src/cli.ts layout\n"
+    },
+    "git-diff-check": {
+      "argv": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "untracked-contract-check": {
+      "argv": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "git",
+        "diff",
+        "--no-index",
+        "--check",
+        "--",
+        "NUL",
+        "docs/DevDocs/20o-b8-0-freeze.md"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "warning: in the working copy of 'docs/DevDocs/20o-b8-0-freeze.md', LF will be replaced by CRLF the next time Git touches it\n"
+    },
+    "untracked-assets-check": {
+      "argv": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "git",
+        "diff",
+        "--no-index",
+        "--check",
+        "--",
+        "target\\b8-0\\empty",
+        "docs\\DevDocs\\assets\\20o-b8\\entry-20261207-b8-0"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    "product-scope": {
+      "argv": [
+        "cmd.exe",
+        "/d",
+        "/c",
+        "git",
+        "diff",
+        "--exit-code",
+        "df03fe0a",
+        "--",
+        "core",
+        "stdlib",
+        "tests",
+        "docs/UseDocs",
+        "docs/module-registry.json"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  }
+}

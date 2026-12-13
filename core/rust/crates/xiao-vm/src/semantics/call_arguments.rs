@@ -43,7 +43,7 @@ pub(super) fn bind_arguments<C: Carrier>(
                 if signature
                     .is_some_and(|signature| signature.var_args_slot == Some(next_positional))
                 {
-                    super::array_intrinsics::reject_crypto_element(&argument.value)
+                    super::array_intrinsics::reject_request_handle(&argument.value)
                         .map_err(Fault::Error)?;
                     var_args.push(argument.value.clone());
                     continue;
@@ -69,7 +69,7 @@ pub(super) fn bind_arguments<C: Carrier>(
                 if slot.is_none()
                     && signature.is_some_and(|signature| signature.kw_args_slot.is_some())
                 {
-                    super::array_intrinsics::reject_crypto_element(&argument.value)
+                    super::array_intrinsics::reject_request_handle(&argument.value)
                         .map_err(Fault::Error)?;
                     keyword_args.push((name.clone(), argument.value.clone()));
                     continue;
@@ -77,23 +77,27 @@ pub(super) fn bind_arguments<C: Carrier>(
                 slot.unwrap_or(usize::MAX)
             }
         };
-        let crypto_type = match signature.and_then(|signature| signature.parameter_types.get(slot))
+        let request_type = match signature.and_then(|signature| signature.parameter_types.get(slot))
         {
             Some(IrType::Secret) => Some("Secret"),
             Some(IrType::AeadKey) => Some("AeadKey"),
             Some(IrType::TlsSession) => Some("TlsSession"),
+            Some(IrType::HttpClient) => Some("HttpClient"),
+            Some(IrType::HttpResponse) => Some("HttpResponse"),
+            Some(IrType::HttpServer) => Some("HttpServer"),
+            Some(IrType::HttpRequest) => Some("HttpRequest"),
             _ => None,
         };
-        if let Some(expected) = crypto_type {
+        if let Some(expected) = request_type {
             if argument.value.type_name() != expected {
                 return Err(Fault::Error(xiao_runtime::RuntimeError::type_mismatch(
                     expected,
                     "实参槽",
                 )));
             }
-        } else if argument.value.is_crypto_handle() {
+        } else if argument.value.is_request_handle() {
             return Err(Fault::Error(xiao_runtime::RuntimeError::type_mismatch(
-                "静态密码句柄参数",
+                "静态请求句柄参数",
                 argument.value.type_name(),
             )));
         }

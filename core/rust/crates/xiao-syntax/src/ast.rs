@@ -501,6 +501,14 @@ pub enum DeclaredType {
     AeadKey,
     /// 请求所属的 TLS 会话句柄。
     TlsSession,
+    /// HTTP 客户端池。
+    HttpClient,
+    /// 已物化 HTTP 响应。
+    HttpResponse,
+    /// HTTP 监听器。
+    HttpServer,
+    /// 已物化 HTTP 请求和回复权。
+    HttpRequest,
     /// 并发线程句柄 `thread<T>`。
     Thread(Box<FunctionTypeAnnotation>),
     /// 并发任务句柄 `task<T>`。
@@ -532,7 +540,11 @@ impl DeclaredType {
             | Self::RegexProgram
             | Self::Secret
             | Self::AeadKey
-            | Self::TlsSession => None,
+            | Self::TlsSession
+            | Self::HttpClient
+            | Self::HttpResponse
+            | Self::HttpServer
+            | Self::HttpRequest => None,
             Self::Thread(_)
             | Self::Task(_)
             | Self::Runtime
@@ -557,7 +569,11 @@ impl DeclaredType {
             | Self::RegexProgram
             | Self::Secret
             | Self::AeadKey
-            | Self::TlsSession => None,
+            | Self::TlsSession
+            | Self::HttpClient
+            | Self::HttpResponse
+            | Self::HttpServer
+            | Self::HttpRequest => None,
             Self::Thread(_)
             | Self::Task(_)
             | Self::Runtime
@@ -633,6 +649,14 @@ pub enum FunctionTypeAnnotation {
     AeadKey,
     /// 请求所属的 TLS 会话句柄。
     TlsSession,
+    /// HTTP 客户端池。
+    HttpClient,
+    /// 已物化 HTTP 响应。
+    HttpResponse,
+    /// HTTP 监听器。
+    HttpServer,
+    /// 已物化 HTTP 请求和回复权。
+    HttpRequest,
     /// `set<T>` 或 `set<T | U>` 集合类型。
     Set(SetTypeAnnotation),
     /// 一层数组类型注解 `[T]`。
@@ -669,6 +693,10 @@ impl FunctionTypeAnnotation {
             DeclaredType::Secret => Self::Secret,
             DeclaredType::AeadKey => Self::AeadKey,
             DeclaredType::TlsSession => Self::TlsSession,
+            DeclaredType::HttpClient => Self::HttpClient,
+            DeclaredType::HttpResponse => Self::HttpResponse,
+            DeclaredType::HttpServer => Self::HttpServer,
+            DeclaredType::HttpRequest => Self::HttpRequest,
             _ => unreachable!("只接受线程局部值的类型"),
         }
     }
@@ -688,6 +716,10 @@ impl FunctionTypeAnnotation {
             Self::Secret => "Secret".to_owned(),
             Self::AeadKey => "AeadKey".to_owned(),
             Self::TlsSession => "TlsSession".to_owned(),
+            Self::HttpClient => "HttpClient".to_owned(),
+            Self::HttpResponse => "HttpResponse".to_owned(),
+            Self::HttpServer => "HttpServer".to_owned(),
+            Self::HttpRequest => "HttpRequest".to_owned(),
             Self::Set(annotation) => {
                 let members = annotation
                     .members
@@ -1199,6 +1231,10 @@ impl Statement {
                     | DeclaredType::Secret
                     | DeclaredType::AeadKey
                     | DeclaredType::TlsSession
+                    | DeclaredType::HttpClient
+                    | DeclaredType::HttpResponse
+                    | DeclaredType::HttpServer
+                    | DeclaredType::HttpRequest
                     | DeclaredType::Thread(_)
                     | DeclaredType::Task(_)
                     | DeclaredType::Runtime

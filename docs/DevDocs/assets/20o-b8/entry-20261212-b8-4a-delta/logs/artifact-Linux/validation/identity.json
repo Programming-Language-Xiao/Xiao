@@ -1,0 +1,118 @@
+{
+  "target": "x86_64-unknown-linux-gnu",
+  "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)\nbinary: rustc\ncommit-hash: ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96\ncommit-date: 2026-05-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.96.0\nLLVM version: 22.1.2\n",
+  "product": {
+    "target": "x86_64-unknown-linux-gnu",
+    "features": [],
+    "core_features": [],
+    "core": {
+      "path": "/home/runner/work/_temp/b8-native-48958840197-1/product/libxiao_runtime.a",
+      "bytes": 52396808,
+      "sha256": "62bcbf5c057135ef745fa851351eb45c186f07c0fdaa8fa285aacaa07e490d53"
+    },
+    "http": {
+      "path": "/home/runner/work/_temp/b8-native-48958840197-1/product/http/libxiao_runtime_http.a",
+      "bytes": 2774768,
+      "sha256": "0e59416ed43d636dca801bd51b876f0e195da9f5c9e13a30163959399e41c999"
+    },
+    "cargo": {
+      "path": "/home/runner/work/_temp/b8-native-48958840197-1/product/cargo.stdout.log",
+      "bytes": 86941,
+      "sha256": "eb7af86653124e43069677114b2bb72499a879822267d083ef2f4b8596418451"
+    },
+    "core_abi_count": 279,
+    "http_abi": [
+      "xiao_runtime_http_client_close",
+      "xiao_runtime_http_client_open",
+      "xiao_runtime_http_request",
+      "xiao_runtime_http_request_body",
+      "xiao_runtime_http_request_headers",
+      "xiao_runtime_http_request_method",
+      "xiao_runtime_http_request_path",
+      "xiao_runtime_http_request_target",
+      "xiao_runtime_http_request_tls",
+      "xiao_runtime_http_response_body",
+      "xiao_runtime_http_response_close",
+      "xiao_runtime_http_response_headers",
+      "xiao_runtime_http_response_status",
+      "xiao_runtime_http_server_close",
+      "xiao_runtime_http_server_discard",
+      "xiao_runtime_http_server_listen",
+      "xiao_runtime_http_server_next",
+      "xiao_runtime_http_server_port",
+      "xiao_runtime_http_server_reply"
+    ],
+    "core_http_symbols": 0,
+    "duplicate_abi_symbols": 0
+  },
+  "fixture": {
+    "target": "x86_64-unknown-linux-gnu",
+    "features": [
+      "b8-evidence"
+    ],
+    "core_features": [
+      "tls-test-support"
+    ],
+    "core": {
+      "path": "/home/runner/work/_temp/b8-native-48958840197-1/fixture/libxiao_runtime.a",
+      "bytes": 52409240,
+      "sha256": "94267af0fe69db6fc9cea3db6f5b405eedd80641fb62b1579f102f4447d32b0a"
+    },
+    "http": {
+      "path": "/home/runner/work/_temp/b8-native-48958840197-1/fixture/http/libxiao_runtime_http.a",
+      "bytes": 3115540,
+      "sha256": "66b0a52e198830e7cbd230b8c811400c1380a4c1c72cfb41047e86033773bfa5"
+    },
+    "cargo": {
+      "path": "/home/runner/work/_temp/b8-native-48958840197-1/fixture/cargo.stdout.log",
+      "bytes": 86454,
+      "sha256": "4408965498702e33dba59d47fad4f6a9a07f8098d30308322d7ec2dffb51d153"
+    },
+    "core_abi_count": 279,
+    "http_abi": [
+      "xiao_runtime_http_client_close",
+      "xiao_runtime_http_client_open",
+      "xiao_runtime_http_request",
+      "xiao_runtime_http_request_body",
+      "xiao_runtime_http_request_headers",
+      "xiao_runtime_http_request_method",
+      "xiao_runtime_http_request_path",
+      "xiao_runtime_http_request_target",
+      "xiao_runtime_http_request_tls",
+      "xiao_runtime_http_response_body",
+      "xiao_runtime_http_response_close",
+      "xiao_runtime_http_response_headers",
+      "xiao_runtime_http_response_status",
+      "xiao_runtime_http_server_close",
+      "xiao_runtime_http_server_discard",
+      "xiao_runtime_http_server_listen",
+      "xiao_runtime_http_server_next",
+      "xiao_runtime_http_server_port",
+      "xiao_runtime_http_server_reply"
+    ],
+    "core_http_symbols": 0,
+    "duplicate_abi_symbols": 0
+  },
+  "tools": {
+    "XIAO_CLANG": {
+      "path": "/usr/lib/llvm-18/bin/clang",
+      "bytes": 140592,
+      "sha256": "8ef402d453d1ba4902e4ee0f0f847f6cfa01400c95aa43c24e97818b9c0e3f45"
+    },
+    "XIAO_LLVM_AS": {
+      "path": "/usr/lib/llvm-18/bin/llvm-as",
+      "bytes": 31480,
+      "sha256": "8e7460eff4ba4e22d8ae881404bb24c5fc346996264e883ba26d41da4188215d"
+    },
+    "XIAO_LLC": {
+      "path": "/usr/lib/llvm-18/bin/llc",
+      "bytes": 164560,
+      "sha256": "1efd161c597a2c4255987800505303e298eba00dbee1e93468271c1f7f738181"
+    },
+    "XIAO_LLVM_NM": {
+      "path": "/usr/lib/llvm-18/bin/llvm-nm",
+      "bytes": 151440,
+      "sha256": "3f85dd567c2806f2c031e317871e7145f858072fc9595aba4dc33d2e3a671402"
+    }
+  }
+}

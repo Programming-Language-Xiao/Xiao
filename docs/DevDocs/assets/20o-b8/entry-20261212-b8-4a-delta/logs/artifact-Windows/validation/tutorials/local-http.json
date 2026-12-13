@@ -1,0 +1,62 @@
+{
+  "binary": {
+    "bytes": 2868224,
+    "path": "D:\\a\\_temp\\b8-native-48958840197-1\\validation\\tutorials\\local-http.exe",
+    "sha256": "05098ed6d7a055f324eaea6d2e862d25b9853f5059e170e502b5f4b49d2280ed"
+  },
+  "components": [
+    "concurrency",
+    "env",
+    "http",
+    "rc",
+    "value",
+    "weak"
+  ],
+  "dependencies": [
+    "ADVAPI32.dll",
+    "IPHLPAPI.DLL",
+    "KERNEL32.dll",
+    "WS2_32.dll",
+    "api-ms-win-core-synch-l1-2-0.dll",
+    "api-ms-win-crt-convert-l1-1-0.dll",
+    "api-ms-win-crt-environment-l1-1-0.dll",
+    "api-ms-win-crt-filesystem-l1-1-0.dll",
+    "api-ms-win-crt-heap-l1-1-0.dll",
+    "api-ms-win-crt-locale-l1-1-0.dll",
+    "api-ms-win-crt-math-l1-1-0.dll",
+    "api-ms-win-crt-runtime-l1-1-0.dll",
+    "api-ms-win-crt-stdio-l1-1-0.dll",
+    "api-ms-win-crt-string-l1-1-0.dll",
+    "api-ms-win-crt-time-l1-1-0.dll",
+    "api-ms-win-crt-utility-l1-1-0.dll",
+    "bcrypt.dll",
+    "bcryptprimitives.dll",
+    "kernel32.dll",
+    "ntdll.dll",
+    "ws2_32.dll"
+  ],
+  "symbols": [
+    "xiao_runtime_abi_is_compatible",
+    "xiao_runtime_concurrency_cancellation_check",
+    "xiao_runtime_env_run_native",
+    "xiao_runtime_error_attach_span",
+    "xiao_runtime_error_checkpoint_reset",
+    "xiao_runtime_error_class",
+    "xiao_runtime_error_clear",
+    "xiao_runtime_error_exit_code",
+    "xiao_runtime_error_push_native_frame",
+    "xiao_runtime_error_report",
+    "xiao_runtime_fatal_abi",
+    "xiao_runtime_http_client_open",
+    "xiao_runtime_language_context_set",
+    "xiao_runtime_release",
+    "xiao_runtime_release_trace_begin",
+    "xiao_runtime_release_trace_flush",
+    "xiao_runtime_retain",
+    "xiao_runtime_value_copy",
+    "xiao_runtime_value_release_strong",
+    "xiao_runtime_weak_release",
+    "xiao_runtime_weak_retain"
+  ],
+  "verification": "complete"
+}

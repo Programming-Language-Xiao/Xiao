@@ -102,7 +102,7 @@ fn unknown_intrinsic_id_fails_before_execution() {
             .iter()
             .any(|sig| sig.intrinsic_id() == Some(50))
     );
-    for id in [160, 100, u32::MAX] {
+    for id in [179, 100, u32::MAX] {
         let mut invalid = tac.clone();
         let mut signatures = xiao_bytecode::sig::CallSigTable::new();
         for signature in tac.signatures.iter() {

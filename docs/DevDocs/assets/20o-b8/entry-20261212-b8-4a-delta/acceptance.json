@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "finding": "B8-4A-DELTA-001",
+  "decision": "accepted_conservative_upper_bound",
+  "recorded_on": "2026-12-13",
+  "accepted_by": "星崽（B8 发布责任人）",
+  "recorded_by": "调度中枢（Claude 会话）",
+  "channel": "AskUserQuestion 明确选择“书面裁定接受保守上界（推荐）”",
+  "scope": [
+    "TLS 握手内部取熵不单独拆出；request_ns 作为包含 TLS 内部熵与回环等待的保守上界",
+    "宿主工作段 ≤250 ms 判定不扣减该上界；回环 transport 亦不扣减",
+    "external_dns_ns=0、external_transport_ns=0 由 network-proof.json 与全回环夹具证明",
+    "同进程 std.csprng.read(32) 仅作为 Runtime 熵成本参考，不冒充 TLS 内部取熵"
+  ],
+  "conditions": [
+    "三平台 B8 性能仍满足冻结阈值（schema 2，run 48980601612）",
+    "文档明确不宣称熵精确耗时；不得把该接受解释为通用安全保证",
+    "后续如补 TLS 内部熵测量，按差异复审更新，不自动推翻本裁定"
+  ],
+  "residual_risk": "low：TLS 内部熵耗时未精确拆分，但已包含在保守上界；未发现实现漏洞",
+  "related_review": "docs/DevDocs/assets/20o-b8/entry-20261212-b8-4a-delta/review.json",
+  "product_release_authorized": false
+}

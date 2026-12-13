@@ -1,0 +1,104 @@
+Native differential regression (Linux)	Cache Rust dependencies	﻿2026-12-12T11:56:00.8956829Z ##[group]Run Swatinem/rust-cache@v2
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:00.8957086Z with:
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:00.8957281Z   workspaces: core/rust -> target
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:00.8957514Z   cache-workspace-crates: true
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:00.8957740Z   cache-on-failure: true
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:00.8957950Z   key: ci-ops-v1-native-regression
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:00.8958163Z   save-if: true
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:00.8958344Z   prefix-key: v0-rust
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:00.8958535Z   add-job-id-key: true
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:00.8958744Z   add-rust-environment-hash-key: true
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:00.8958977Z   cache-targets: true
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:00.8959178Z   cache-all-crates: false
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:00.8959395Z   cache-provider: github
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:00.8959592Z   cache-bin: true
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:00.8959772Z   lookup-only: false
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:00.8959957Z   cmd-format: {0}
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:00.8960126Z env:
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:00.8960291Z   XIAO_CI_FULL: 0
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:00.8960466Z   XIAO_B1_F10: 0
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:00.8960641Z   XIAO_B2_A_PERF: 0
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:00.8960869Z   CARGO_HOME: /home/runner/.cargo
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:00.8961085Z   CARGO_INCREMENTAL: 0
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:00.8961499Z   CARGO_TERM_COLOR: always
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:00.8961706Z ##[endgroup]
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4747506Z ##[group]Cache Configuration
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4747928Z Cache Provider:
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4748200Z     github
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4748443Z Workspaces:
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4748719Z     /home/runner/work/Xiao/Xiao/core/rust
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4749068Z Cache Paths:
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4749337Z     /home/runner/.cargo/bin
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4749610Z     /home/runner/.cargo/.crates.toml
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4750004Z     /home/runner/.cargo/.crates2.json
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4750378Z     /home/runner/.cargo/registry
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4750700Z     /home/runner/.cargo/git
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4751062Z     /home/runner/work/Xiao/Xiao/core/rust/target
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4751598Z Restore Key:
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4752063Z     v0-rust-ci-ops-v1-native-regression-native-regression-Linux-x64-39ad148e
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4752629Z Cache Key:
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4753063Z     v0-rust-ci-ops-v1-native-regression-native-regression-Linux-x64-39ad148e-7608b64b
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4753592Z .. Prefix:
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4753910Z   - v0-rust-ci-ops-v1-native-regression-native-regression-Linux-x64
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4754346Z .. Environment considered:
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4754646Z   - Rust Versions:
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4755090Z     - 1.100.1 x86_64-unknown-linux-gnu 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4755702Z     - 1.96.0 x86_64-unknown-linux-gnu ac68faa20c58cbccd01ee7208bf3b6e93a7d7f96
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4756187Z   - CARGO_HOME
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4756450Z   - CARGO_INCREMENTAL
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4756712Z   - CARGO_TERM_COLOR
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4756981Z .. Lockfiles considered:
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4757318Z   - /home/runner/work/Xiao/Xiao/.cargo/config.toml
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4757759Z   - /home/runner/work/Xiao/Xiao/core/rust/Cargo.lock
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4758275Z   - /home/runner/work/Xiao/Xiao/core/rust/crates/xiao-artifacts/Cargo.toml
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4758888Z   - /home/runner/work/Xiao/Xiao/core/rust/crates/xiao-bytecode/Cargo.toml
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4759520Z   - /home/runner/work/Xiao/Xiao/core/rust/crates/xiao-codegen-llvm/Cargo.toml
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4760184Z   - /home/runner/work/Xiao/Xiao/core/rust/crates/xiao-config/Cargo.toml
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4760730Z   - /home/runner/work/Xiao/Xiao/core/rust/crates/xiao-diagnostics/Cargo.toml
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4761475Z   - /home/runner/work/Xiao/Xiao/core/rust/crates/xiao-doc-coverage-rust/Cargo.toml
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4762057Z   - /home/runner/work/Xiao/Xiao/core/rust/crates/xiao-driver/Cargo.toml
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4762832Z   - /home/runner/work/Xiao/Xiao/core/rust/crates/xiao-i18n/Cargo.toml
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4763384Z   - /home/runner/work/Xiao/Xiao/core/rust/crates/xiao-intrinsics/Cargo.toml
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4763906Z   - /home/runner/work/Xiao/Xiao/core/rust/crates/xiao-ir/Cargo.toml
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4764467Z   - /home/runner/work/Xiao/Xiao/core/rust/crates/xiao-lifetime/Cargo.toml
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4765495Z   - /home/runner/work/Xiao/Xiao/core/rust/crates/xiao-lock/Cargo.toml
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4766174Z   - /home/runner/work/Xiao/Xiao/core/rust/crates/xiao-modules/Cargo.toml
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4766906Z   - /home/runner/work/Xiao/Xiao/core/rust/crates/xiao-optimizer/Cargo.toml
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4767456Z   - /home/runner/work/Xiao/Xiao/core/rust/crates/xiao-package/Cargo.toml
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4768150Z   - /home/runner/work/Xiao/Xiao/core/rust/crates/xiao-platform/Cargo.toml
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4768848Z   - /home/runner/work/Xiao/Xiao/core/rust/crates/xiao-runtime-abi/Cargo.toml
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4769560Z   - /home/runner/work/Xiao/Xiao/core/rust/crates/xiao-runtime-http/Cargo.toml
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4770231Z   - /home/runner/work/Xiao/Xiao/core/rust/crates/xiao-runtime/Cargo.toml
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4770884Z   - /home/runner/work/Xiao/Xiao/core/rust/crates/xiao-source/Cargo.toml
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4771587Z   - /home/runner/work/Xiao/Xiao/core/rust/crates/xiao-standard-library/Cargo.toml
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4772216Z   - /home/runner/work/Xiao/Xiao/core/rust/crates/xiao-syntax/Cargo.toml
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4772806Z   - /home/runner/work/Xiao/Xiao/core/rust/crates/xiao-types/Cargo.toml
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4773377Z   - /home/runner/work/Xiao/Xiao/core/rust/crates/xiao-vm/Cargo.toml
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4773932Z   - /home/runner/work/Xiao/Xiao/core/rust/crates/xiao-xar/Cargo.toml
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4774480Z   - /home/runner/work/Xiao/Xiao/core/rust/rust-toolchain.toml
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4775208Z ##[endgroup]
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4775363Z
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.4775481Z ... Restoring cache ...
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:03.6098134Z Cache hit for: v0-rust-ci-ops-v1-native-regression-native-regression-Linux-x64-39ad148e-7608b64b
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:04.7505720Z Received 138412032 of 326466380 (42.4%), 132.0 MBs/sec
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:05.6224213Z Received 326466380 of 326466380 (100.0%), 166.3 MBs/sec
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:05.6225016Z Cache Size: ~311 MB (326466380 B)
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:05.6250949Z [command]/usr/bin/tar -xf /home/runner/work/_temp/8bca7d0f-1e71-4124-b979-b52d9d1c7ddb/cache.tzst -P -C /home/runner/work/Xiao/Xiao --use-compress-program unzstd
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:07.1342400Z Cache restored successfully
+Native differential regression (Linux)	Cache Rust dependencies	2026-12-12T11:56:07.1439415Z Restored from cache key "v0-rust-ci-ops-v1-native-regression-native-regression-Linux-x64-39ad148e-7608b64b" full match: true.
+Native differential regression (Linux)	Record Rust cache restore	﻿2026-12-12T11:56:07.2013483Z ##[group]Run "Rust cache exact hit: $env:CACHE_HIT; tier full: $env:XIAO_CI_FULL" >> $env:GITHUB_STEP_SUMMARY
+Native differential regression (Linux)	Record Rust cache restore	2026-12-12T11:56:07.2014075Z ^[[36;1m"Rust cache exact hit: $env:CACHE_HIT; tier full: $env:XIAO_CI_FULL" >> $env:GITHUB_STEP_SUMMARY^[[0m
+Native differential regression (Linux)	Record Rust cache restore	2026-12-12T11:56:07.2014629Z ^[[36;1m"Target: core/rust/target (includes fixed and b8-fixture subdirectories)." >> $env:GITHUB_STEP_SUMMARY^[[0m
+Native differential regression (Linux)	Record Rust cache restore	2026-12-12T11:56:07.2034030Z shell: /usr/bin/pwsh -command ". '{0}'"
+Native differential regression (Linux)	Record Rust cache restore	2026-12-12T11:56:07.2034309Z env:
+Native differential regression (Linux)	Record Rust cache restore	2026-12-12T11:56:07.2034495Z   XIAO_CI_FULL: 0
+Native differential regression (Linux)	Record Rust cache restore	2026-12-12T11:56:07.2034685Z   XIAO_B1_F10: 0
+Native differential regression (Linux)	Record Rust cache restore	2026-12-12T11:56:07.2034868Z   XIAO_B2_A_PERF: 0
+Native differential regression (Linux)	Record Rust cache restore	2026-12-12T11:56:07.2035068Z   CARGO_HOME: /home/runner/.cargo
+Native differential regression (Linux)	Record Rust cache restore	2026-12-12T11:56:07.2035302Z   CARGO_INCREMENTAL: 0
+Native differential regression (Linux)	Record Rust cache restore	2026-12-12T11:56:07.2035506Z   CARGO_TERM_COLOR: always
+Native differential regression (Linux)	Record Rust cache restore	2026-12-12T11:56:07.2035715Z   CACHE_ON_FAILURE: true
+Native differential regression (Linux)	Record Rust cache restore	2026-12-12T11:56:07.2035911Z   CACHE_HIT: true
+Native differential regression (Linux)	Record Rust cache restore	2026-12-12T11:56:07.2036100Z ##[endgroup]
+Native differential regression (Linux)	Post Cache Rust dependencies	﻿2026-12-12T11:59:58.0313185Z Post job cleanup.
+Native differential regression (Linux)	Post Cache Rust dependencies	2026-12-12T11:59:58.1332085Z Cache up-to-date.

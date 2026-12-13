@@ -1,0 +1,39 @@
+{
+  "binary": {
+    "bytes": 1115648,
+    "path": "D:\\a\\_temp\\b8-native-48958840197-1\\validation\\tutorials\\unused-http.exe",
+    "sha256": "f0865727e65a442ae9a2841df65fd069ac9a79b38be553611b11fc0be0aaf128"
+  },
+  "components": [
+    "concurrency",
+    "env",
+    "rc",
+    "value"
+  ],
+  "dependencies": [
+    "KERNEL32.dll",
+    "api-ms-win-core-synch-l1-2-0.dll",
+    "bcryptprimitives.dll",
+    "ntdll.dll"
+  ],
+  "symbols": [
+    "xiao_runtime_abi_is_compatible",
+    "xiao_runtime_concurrency_cancellation_check",
+    "xiao_runtime_env_run_native",
+    "xiao_runtime_error_attach_span",
+    "xiao_runtime_error_checkpoint_reset",
+    "xiao_runtime_error_class",
+    "xiao_runtime_error_clear",
+    "xiao_runtime_error_exit_code",
+    "xiao_runtime_error_report",
+    "xiao_runtime_fatal_abi",
+    "xiao_runtime_language_context_set",
+    "xiao_runtime_release",
+    "xiao_runtime_release_trace_begin",
+    "xiao_runtime_release_trace_flush",
+    "xiao_runtime_string_new",
+    "xiao_runtime_value_release_strong",
+    "xiao_runtime_value_str_owned"
+  ],
+  "verification": "complete"
+}

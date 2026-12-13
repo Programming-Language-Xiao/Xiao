@@ -841,6 +841,10 @@ fn encode_type(writer: &mut Writer, ty: &IrType) -> Result<(), EncodeError> {
         IrType::Secret => writer.byte(25),
         IrType::AeadKey => writer.byte(26),
         IrType::TlsSession => writer.byte(27),
+        IrType::HttpClient => writer.byte(28),
+        IrType::HttpResponse => writer.byte(29),
+        IrType::HttpServer => writer.byte(30),
+        IrType::HttpRequest => writer.byte(31),
     }
     Ok(())
 }

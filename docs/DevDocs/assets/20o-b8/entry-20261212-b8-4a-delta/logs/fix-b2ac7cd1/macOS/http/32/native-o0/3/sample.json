@@ -1,0 +1,59 @@
+{
+  "argv": [
+    "/Users/runner/work/_temp/b8-native-48980601612-1/performance/http/32/o0",
+    "http://127.0.0.1:50238/sample"
+  ],
+  "argv_prefix": [
+    "/Users/runner/work/_temp/b8-native-48980601612-1/performance/http/32/o0"
+  ],
+  "baseline": {
+    "event": "baseline",
+    "memory": {
+      "current_bytes": 1196032,
+      "current_raw": 1196032,
+      "method": "resident-size/getrusage-ru-maxrss",
+      "peak_bytes": 1196032,
+      "peak_raw": 1196032,
+      "unit": "bytes"
+    },
+    "pid": 41638
+  },
+  "body_bytes": 32768,
+  "client_close_ns": 3333,
+  "client_open_ns": 32417,
+  "entropy_ns": 0,
+  "exit": 0,
+  "external_dns_ns": 0,
+  "external_transport_ns": 0,
+  "host_work_upper_bound_ns": 404542,
+  "incremental_rss_bytes": 3964928,
+  "kind": "sample",
+  "loopback_transport_wait_upper_bound_ns": 383750,
+  "measured": {
+    "event": "sample",
+    "memory": {
+      "current_bytes": 5160960,
+      "current_raw": 5160960,
+      "method": "resident-size/getrusage-ru-maxrss",
+      "peak_bytes": 5160960,
+      "peak_raw": 5160960,
+      "unit": "bytes"
+    },
+    "repeats": 1,
+    "seconds": 0.001068
+  },
+  "network_scope": {
+    "address": "127.0.0.1",
+    "proof": "../../../../network-proof.json",
+    "resolver_branch": "numeric_literal",
+    "target": "http://127.0.0.1:50238/sample"
+  },
+  "passed": true,
+  "request_ns": 383750,
+  "response_body_ns": 404542,
+  "response_close_ns": 1834,
+  "schema": 2,
+  "scheme": "http",
+  "transport_wait_measurement_kind": "inclusive_loopback_request_upper_bound",
+  "transport_wait_ns": 383750
+}

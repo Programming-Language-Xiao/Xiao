@@ -1,0 +1,57 @@
+{
+  "argv": [
+    "D:\\a\\Xiao\\Xiao\\core\\rust\\target\\release\\b3_module_performance.exe",
+    "vm",
+    "D:\\a\\_temp\\b8-native-48958840197-1\\performance\\http\\32\\workload.xiaoc",
+    "46",
+    "http,args,time",
+    "b8-performance",
+    "http://127.0.0.1:51982/sample"
+  ],
+  "argv_prefix": [
+    "D:\\a\\Xiao\\Xiao\\core\\rust\\target\\release\\b3_module_performance.exe",
+    "vm",
+    "D:\\a\\_temp\\b8-native-48958840197-1\\performance\\http\\32\\workload.xiaoc",
+    "46",
+    "http,args,time",
+    "b8-performance"
+  ],
+  "baseline": {
+    "event": "baseline",
+    "memory": {
+      "current_bytes": 10588160,
+      "current_raw": 10588160,
+      "method": "working-set/peak-working-set",
+      "peak_bytes": 19795968,
+      "peak_raw": 19795968,
+      "unit": "bytes"
+    },
+    "pid": 7592
+  },
+  "body_bytes": 32768,
+  "client_close_ns": 86600,
+  "client_open_ns": 154100,
+  "entropy_ns": 0,
+  "exit": 0,
+  "external_dns_ns": 0,
+  "host_work_upper_bound_ns": 1949400,
+  "incremental_rss_bytes": 9207808,
+  "measured": {
+    "event": "sample",
+    "memory": {
+      "current_bytes": 12271616,
+      "current_raw": 12271616,
+      "method": "working-set/peak-working-set",
+      "peak_bytes": 19795968,
+      "peak_raw": 19795968,
+      "unit": "bytes"
+    },
+    "repeats": 1,
+    "seconds": 0.0040906
+  },
+  "passed": true,
+  "request_ns": 1949400,
+  "response_body_ns": 557400,
+  "response_close_ns": 86100,
+  "transport_wait_ns": null
+}

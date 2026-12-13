@@ -1,0 +1,182 @@
+{
+  "status": "planned",
+  "exit_codes": {
+    "actionlint-independent": 0,
+    "actionlint": 0,
+    "audit-bench": 0,
+    "audit-core": 0,
+    "benchmark-independent": 0,
+    "benchmark": 0,
+    "cli-clean": 1,
+    "cli-git-minimal-env": 1,
+    "cli-original": 1,
+    "cli-root": 1,
+    "clippy": 0,
+    "coverage": 0,
+    "diff-check-final": 0,
+    "diff-check": 0,
+    "docs-final": 0,
+    "docs": 1,
+    "fmt": 0,
+    "layout": 0,
+    "lock-standard": 1,
+    "lock": 1,
+    "supply": 0,
+    "typescript": 0,
+    "usedocs-final": 0,
+    "usedocs": 1,
+    "workspace": 0,
+    "wsl-benchmark": 0,
+    "wsl-clippy": 0,
+    "wsl-fmt": 0,
+    "wsl-workspace": 0
+  },
+  "windows_gates": [
+    {
+      "name": "fmt",
+      "argv": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "--",
+        "--check"
+      ],
+      "exit": 0,
+      "seconds": 7.19
+    },
+    {
+      "name": "docs",
+      "argv": [
+        "bun",
+        "run",
+        "check:docs"
+      ],
+      "exit": 1,
+      "seconds": 4.35
+    },
+    {
+      "name": "usedocs",
+      "argv": [
+        "bun",
+        "run",
+        "check:usedocs"
+      ],
+      "exit": 1,
+      "seconds": 1.14
+    },
+    {
+      "name": "layout",
+      "argv": [
+        "bun",
+        "run",
+        "check:layout"
+      ],
+      "exit": 0,
+      "seconds": 11.1
+    },
+    {
+      "name": "coverage",
+      "argv": [
+        "bun",
+        "run",
+        "check:coverage"
+      ],
+      "exit": 0,
+      "seconds": 43.06
+    },
+    {
+      "name": "typescript",
+      "argv": [
+        "bun",
+        "x",
+        "tsc",
+        "--noEmit",
+        "-p",
+        "tsconfig.json"
+      ],
+      "exit": 0,
+      "seconds": 0.64
+    },
+    {
+      "name": "clippy",
+      "argv": [
+        "cargo",
+        "clippy",
+        "--locked",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "--workspace",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit": 0,
+      "seconds": 55.27
+    },
+    {
+      "name": "workspace",
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--manifest-path",
+        "core/rust/Cargo.toml",
+        "--workspace",
+        "--no-fail-fast"
+      ],
+      "exit": 0,
+      "seconds": 2365.86
+    },
+    {
+      "name": "benchmark",
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--manifest-path",
+        "tests/benchmarks/Cargo.toml",
+        "--no-fail-fast"
+      ],
+      "exit": 0,
+      "seconds": 2.8
+    },
+    {
+      "name": "lock",
+      "argv": [
+        "bun",
+        "run",
+        "check:lock"
+      ],
+      "exit": 1,
+      "seconds": 2.3
+    },
+    {
+      "name": "actionlint",
+      "argv": [
+        "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\b8-4c-actionlint\\actionlint.exe"
+      ],
+      "exit": 0,
+      "seconds": 0.33
+    },
+    {
+      "name": "diff-check",
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit": 0,
+      "seconds": 0.17
+    }
+  ],
+  "remaining": [
+    "Windows CLI failures: PowerShell script policy and Bun child startup delay; clean CI required",
+    "Linux Bun/CLI not executed: Bun unavailable in WSL",
+    "Current lock macOS gates and three-platform exact native tutorials not executed",
+    "check:lock exits 1 for intentional uncommitted lock diffs; before/after hashes identical"
+  ],
+  "no_commit_no_push": true
+}

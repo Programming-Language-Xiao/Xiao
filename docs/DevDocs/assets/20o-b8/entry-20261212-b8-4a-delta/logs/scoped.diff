@@ -1,0 +1,1704 @@
+diff --git a/.github/workflows/maintenance-regression.yml b/.github/workflows/maintenance-regression.yml
+index 212caef7..9a63fe08 100644
+--- a/.github/workflows/maintenance-regression.yml
++++ b/.github/workflows/maintenance-regression.yml
+@@ -37,8 +37,17 @@ on:
+       - ".gitattributes"
+   pull_request:
+     paths: *maintenance-paths
++  schedule:
++    - cron: "17 18 * * *"
++  release:
++    types: [published]
+   workflow_dispatch:
+     inputs:
++      tier:
++        description: "CI tier: full for nightly/pre-release validation; fast for required push gates"
++        type: choice
++        options: [full, fast]
++        default: full
+       b1_f10:
+         description: "Run controlled B1 F10 measurements on VM and three native platforms"
+         type: boolean
+@@ -49,6 +58,7 @@ on:
+         default: false
+ 
+ env:
++  XIAO_CI_FULL: ${{ (github.event_name == 'schedule' || github.event_name == 'release' || (github.event_name == 'workflow_dispatch' && inputs.tier == 'full')) && '1' || '0' }}
+   XIAO_B1_F10: ${{ github.event_name == 'workflow_dispatch' && inputs.b1_f10 && '1' || '0' }}
+   XIAO_B2_A_PERF: ${{ github.event_name == 'workflow_dispatch' && inputs.b2_a_perf && '1' || '0' }}
+ 
+@@ -56,7 +66,7 @@ permissions:
+   contents: read
+ 
+ concurrency:
+-  group: ${{ github.workflow }}-${{ github.ref }}
++  group: ${{ github.workflow }}-${{ github.ref }}-${{ github.event_name }}-${{ inputs.tier || 'default' }}
+   cancel-in-progress: true
+ 
+ jobs:
+@@ -80,7 +90,11 @@ jobs:
+       - name: Cache Rust dependencies
+         uses: Swatinem/rust-cache@v2
+         with:
+-          workspaces: core/rust -> core/rust/target
++          workspaces: core/rust -> target
++          cache-workspace-crates: true
++          cache-on-failure: true
++          key: ci-ops-v1-${{ github.job }}
++          save-if: ${{ github.event_name != 'pull_request' }}
+ 
+       - name: Verify B1 exact-count guards
+         shell: pwsh
+@@ -181,7 +195,11 @@ jobs:
+       - name: Cache Rust dependencies
+         uses: Swatinem/rust-cache@v2
+         with:
+-          workspaces: core/rust -> core/rust/target
++          workspaces: core/rust -> target
++          cache-workspace-crates: true
++          cache-on-failure: true
++          key: ci-ops-v1-${{ github.job }}
++          save-if: ${{ github.event_name != 'pull_request' }}
+ 
+       - name: Check deterministic artifact size baseline
+         run: cargo test --manifest-path core/rust/Cargo.toml -p xiao-driver --test artifact_size_regression
+@@ -203,7 +221,11 @@ jobs:
+       - name: Cache Rust dependencies
+         uses: Swatinem/rust-cache@v2
+         with:
+-          workspaces: core/rust -> core/rust/target
++          workspaces: core/rust -> target
++          cache-workspace-crates: true
++          cache-on-failure: true
++          key: ci-ops-v1-${{ github.job }}
++          save-if: ${{ github.event_name != 'pull_request' }}
+ 
+       - name: Run parser and archive fuzz regressions
+         run: |
+@@ -217,7 +239,7 @@ jobs:
+           cargo test --manifest-path core/rust/Cargo.toml -p xiao-driver --test cross_platform_release --test release_report
+ 
+   native-regression:
+-    name: Native differential regression (${{ matrix.name }})
++    name: ${{ (github.event_name == 'schedule' || github.event_name == 'release' || (github.event_name == 'workflow_dispatch' && inputs.tier == 'full')) && format('Native full regression ({0})', matrix.name) || format('Native differential regression ({0})', matrix.name) }}
+     strategy:
+       fail-fast: false
+       matrix:
+@@ -249,9 +271,22 @@ jobs:
+         run: python tools/gates/controlled-cargo.py --install
+ 
+       - name: Cache Rust dependencies
++        id: rust-cache
+         uses: Swatinem/rust-cache@v2
+         with:
+-          workspaces: core/rust -> core/rust/target
++          workspaces: core/rust -> target
++          cache-workspace-crates: true
++          cache-on-failure: true
++          key: ci-ops-v1-${{ github.job }}
++          save-if: ${{ github.event_name != 'pull_request' }}
++      - name: Record Rust cache restore
++        if: always()
++        env:
++          CACHE_HIT: ${{ steps.rust-cache.outputs.cache-hit }}
++        run: |
++          "Rust cache exact hit: $env:CACHE_HIT; tier full: $env:XIAO_CI_FULL" >> $env:GITHUB_STEP_SUMMARY
++          "Target: core/rust/target (includes fixed and b8-fixture subdirectories)." >> $env:GITHUB_STEP_SUMMARY
++
+       - name: Install Windows LLVM
+         if: runner.os == 'Windows'
+         id: msys2
+@@ -262,7 +297,7 @@ jobs:
+           install: >-
+             mingw-w64-ucrt-x86_64-clang
+             mingw-w64-ucrt-x86_64-llvm
+-      - name: Build runtime and run native gates
++      - name: Setup Windows native tools
+         if: runner.os == 'Windows'
+         env:
+           XIAO_LLVM_ROOT: ${{ steps.msys2.outputs.msys2-location }}
+@@ -298,9 +333,17 @@ jobs:
+           if ($LASTEXITCODE -ne 0) { throw 'rustc host probe failed' }
+           $linkerBin >> $env:GITHUB_PATH
+           "XIAO_MSVC_LINKER_BIN=$linkerBin" >> $env:GITHUB_ENV
+-          foreach ($name in @('INCLUDE', 'LIB', 'LIBPATH', 'XIAO_CLANG', 'XIAO_LLVM_AS', 'XIAO_LLC')) {
++          foreach ($name in @('INCLUDE', 'LIB', 'LIBPATH', 'XIAO_CLANG', 'XIAO_LLVM_AS', 'XIAO_LLC', 'XIAO_STRIP', 'XIAO_TARGET_TRIPLE')) {
+             "$name=$([Environment]::GetEnvironmentVariable($name))" >> $env:GITHUB_ENV
+           }
++
++      - name: Build runtime and run native gates
++        if: ${{ (runner.os == 'Windows') && env.XIAO_CI_FULL == '1' }}
++        env:
++          XIAO_LLVM_ROOT: ${{ steps.msys2.outputs.msys2-location }}
++          XIAO_B3_JOB_ID: ${{ job.check_run_id }}
++        run: |
++          $ErrorActionPreference = 'Stop'
+           python -B -X utf8 tools/gates/b3-tutorials.py runtime --target "${{ matrix.target }}" --output-dir "$env:RUNNER_TEMP/b3-7a-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT/runtime"
+           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+           cargo build --manifest-path core/rust/Cargo.toml -p xiao-diagnostics
+@@ -391,7 +434,7 @@ jobs:
+           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+           exit $LASTEXITCODE
+ 
+-      - name: Build runtime and run Linux native gates
++      - name: Setup Linux native tools
+         if: runner.os == 'Linux'
+         shell: bash
+         env:
+@@ -408,7 +451,15 @@ jobs:
+           export XIAO_TARGET_TRIPLE="$(rustc -vV | sed -n 's/^host: //p')"
+           test -n "$XIAO_TARGET_TRIPLE"
+           test -x "$XIAO_STRIP"
+-          printf '%s\n' "XIAO_CLANG=$XIAO_CLANG" "XIAO_LLVM_AS=$XIAO_LLVM_AS" "XIAO_LLC=$XIAO_LLC" >> "$GITHUB_ENV"
++          printf '%s\n' "XIAO_CLANG=$XIAO_CLANG" "XIAO_LLVM_AS=$XIAO_LLVM_AS" "XIAO_LLC=$XIAO_LLC" "XIAO_STRIP=$XIAO_STRIP" "XIAO_TARGET_TRIPLE=$XIAO_TARGET_TRIPLE" >> "$GITHUB_ENV"
++
++      - name: Build runtime and run Linux native gates
++        if: ${{ (runner.os == 'Linux') && env.XIAO_CI_FULL == '1' }}
++        shell: bash
++        env:
++          XIAO_B3_JOB_ID: ${{ job.check_run_id }}
++        run: |
++          set -euo pipefail
+           python3 -B -X utf8 tools/gates/b3-tutorials.py runtime --target "${{ matrix.target }}" \
+             --output-dir "$RUNNER_TEMP/b3-7a-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT/runtime"
+           cargo build --manifest-path core/rust/Cargo.toml -p xiao-diagnostics
+@@ -475,7 +526,7 @@ jobs:
+           fi
+           python3 -X utf8 tools/gates/b3-log-tutorial.py --capabilities-only --target "${{ matrix.target }}" --output-dir "$RUNNER_TEMP/b3-5d-log-capabilities"
+ 
+-      - name: Build runtime and run macOS native gates
++      - name: Setup macOS native tools
+         if: runner.os == 'macOS'
+         shell: bash
+         env:
+@@ -493,7 +544,15 @@ jobs:
+           test -x "$XIAO_LLVM_AS"
+           test -x "$XIAO_LLC"
+           test -x "$XIAO_STRIP"
+-          printf '%s\n' "XIAO_CLANG=$XIAO_CLANG" "XIAO_LLVM_AS=$XIAO_LLVM_AS" "XIAO_LLC=$XIAO_LLC" >> "$GITHUB_ENV"
++          printf '%s\n' "XIAO_CLANG=$XIAO_CLANG" "XIAO_LLVM_AS=$XIAO_LLVM_AS" "XIAO_LLC=$XIAO_LLC" "XIAO_STRIP=$XIAO_STRIP" "XIAO_TARGET_TRIPLE=$XIAO_TARGET_TRIPLE" >> "$GITHUB_ENV"
++
++      - name: Build runtime and run macOS native gates
++        if: ${{ (runner.os == 'macOS') && env.XIAO_CI_FULL == '1' }}
++        shell: bash
++        env:
++          XIAO_B3_JOB_ID: ${{ job.check_run_id }}
++        run: |
++          set -euo pipefail
+           python3 -B -X utf8 tools/gates/b3-tutorials.py runtime --target "${{ matrix.target }}" \
+             --output-dir "$RUNNER_TEMP/b3-7a-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT/runtime"
+           cargo build --manifest-path core/rust/Cargo.toml -p xiao-diagnostics
+@@ -562,7 +621,7 @@ jobs:
+           python3 -X utf8 tools/gates/b3-log-tutorial.py --capabilities-only --target "${{ matrix.target }}" --output-dir "$RUNNER_TEMP/b3-5d-log-capabilities"
+ 
+       - name: Run B3-7A VM tutorial entries
+-        if: ${{ !cancelled() }}
++        if: ${{ (!cancelled()) && env.XIAO_CI_FULL == '1' }}
+         env:
+           XIAO_B3_JOB_ID: ${{ job.check_run_id }}
+         run: |
+@@ -570,7 +629,7 @@ jobs:
+           python -B -X utf8 tools/gates/b3-tutorials.py vm --target "${{ matrix.target }}" --output-dir "$tutorialRoot/vm"
+ 
+       - name: Run B3-7A controlled native tutorial entries
+-        if: ${{ !cancelled() }}
++        if: ${{ (!cancelled()) && env.XIAO_CI_FULL == '1' }}
+         env:
+           XIAO_B3_JOB_ID: ${{ job.check_run_id }}
+         run: |
+@@ -581,7 +640,7 @@ jobs:
+           python -B -X utf8 tools/gates/b3-tutorials.py native --target "${{ matrix.target }}" --output-dir "$tutorialRoot/native"
+ 
+       - name: Pack B3-7A tutorial evidence
+-        if: always()
++        if: ${{ (always()) && env.XIAO_CI_FULL == '1' }}
+         run: |
+           $name = "b3-7a-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+           if (Test-Path (Join-Path $env:RUNNER_TEMP $name)) {
+@@ -591,7 +650,7 @@ jobs:
+           }
+ 
+       - name: Upload B3-7A tutorial evidence
+-        if: always()
++        if: ${{ (always()) && env.XIAO_CI_FULL == '1' }}
+         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+         with:
+           name: b3-7a-${{ matrix.name }}-${{ github.run_id }}-${{ github.run_attempt }}
+@@ -599,7 +658,7 @@ jobs:
+           if-no-files-found: warn
+ 
+       - name: Run B4D JSON and TOML tutorial entries
+-        if: ${{ !cancelled() }}
++        if: ${{ (!cancelled()) && env.XIAO_CI_FULL == '1' }}
+         env:
+           XIAO_B4_JOB_ID: ${{ job.check_run_id }}
+         run: |
+@@ -610,7 +669,7 @@ jobs:
+           python -B -X utf8 tools/gates/b4-tutorials.py --target "${{ matrix.target }}" --runtime-build-log "$runtimeLog" --output-dir "$env:RUNNER_TEMP/b4d-$run"
+ 
+       - name: Pack B4D tutorial evidence
+-        if: always()
++        if: ${{ (always()) && env.XIAO_CI_FULL == '1' }}
+         run: |
+           $name = "b4d-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+           if (Test-Path (Join-Path $env:RUNNER_TEMP $name)) {
+@@ -622,7 +681,7 @@ jobs:
+           }
+ 
+       - name: Upload B4D tutorial evidence
+-        if: always()
++        if: ${{ (always()) && env.XIAO_CI_FULL == '1' }}
+         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+         with:
+           name: b4d-${{ matrix.name }}-${{ github.run_id }}-${{ github.run_attempt }}
+@@ -630,7 +689,7 @@ jobs:
+           if-no-files-found: warn
+ 
+       - name: Run B5D numeric tutorials and host probe
+-        if: ${{ !cancelled() }}
++        if: ${{ (!cancelled()) && env.XIAO_CI_FULL == '1' }}
+         env:
+           XIAO_B5_JOB_ID: ${{ job.check_run_id }}
+           XIAO_B5_TARGET: ${{ matrix.target }}
+@@ -653,7 +712,7 @@ jobs:
+           exit $probeExit
+ 
+       - name: Pack B3-5D log capability evidence
+-        if: always()
++        if: ${{ (always()) && env.XIAO_CI_FULL == '1' }}
+         run: |
+           if (Test-Path (Join-Path $env:RUNNER_TEMP 'b3-5d-log-capabilities')) {
+             tar -czf (Join-Path $env:RUNNER_TEMP 'b3-5d-log-capabilities.tar.gz') -C $env:RUNNER_TEMP b3-5d-log-capabilities
+@@ -661,7 +720,7 @@ jobs:
+           }
+ 
+       - name: Upload B3-5D log capability evidence
+-        if: always()
++        if: ${{ (always()) && env.XIAO_CI_FULL == '1' }}
+         uses: actions/upload-artifact@v7
+         with:
+           name: b3-5d-log-capabilities-${{ matrix.name }}-${{ github.run_id }}-${{ github.run_attempt }}
+@@ -669,7 +728,7 @@ jobs:
+           if-no-files-found: warn
+ 
+       - name: Run and audit B3-5E release log performance
+-        if: always() && !cancelled()
++        if: ${{ (always() && !cancelled()) && env.XIAO_CI_FULL == '1' }}
+         env:
+           XIAO_B3_LOG_TARGET: ${{ matrix.target }}
+         run: |
+@@ -696,7 +755,7 @@ jobs:
+           exit $auditExit
+ 
+       - name: Upload B3-5E release log performance evidence
+-        if: always() && !cancelled()
++        if: ${{ (always() && !cancelled()) && env.XIAO_CI_FULL == '1' }}
+         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+         with:
+           name: b3-5e-log-perf-${{ matrix.name }}-${{ github.run_id }}-${{ github.run_attempt }}
+@@ -705,6 +764,7 @@ jobs:
+           compression-level: 0
+ 
+       - name: Run B3-6 carrier native entry with evidence
++        if: env.XIAO_CI_FULL == '1'
+         shell: bash
+         run: |
+           set -euo pipefail
+@@ -738,7 +798,7 @@ jobs:
+           exit "$code"
+ 
+       - name: Pack B3-6 carrier native evidence
+-        if: always() && !cancelled()
++        if: ${{ (always() && !cancelled()) && env.XIAO_CI_FULL == '1' }}
+         shell: bash
+         run: |
+           set -euo pipefail
+@@ -749,7 +809,7 @@ jobs:
+             tar -czf "$evidence.tar.gz" -C "$evidence" .
+           fi
+       - name: Upload B3-6 carrier native evidence
+-        if: always() && !cancelled()
++        if: ${{ (always() && !cancelled()) && env.XIAO_CI_FULL == '1' }}
+         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+         with:
+           name: b3-6-carrier-native-${{ matrix.name }}-${{ github.run_id }}-${{ github.run_attempt }}
+@@ -757,7 +817,7 @@ jobs:
+           if-no-files-found: error
+           compression-level: 0
+       - name: Upload B2-A6 native measurements
+-        if: always() && github.event_name == 'workflow_dispatch' && inputs.b2_a_perf
++        if: ${{ (always() && github.event_name == 'workflow_dispatch' && inputs.b2_a_perf) && env.XIAO_CI_FULL == '1' }}
+         uses: actions/upload-artifact@v7
+         with:
+           name: b2-a6-native-${{ matrix.name }}-${{ github.run_id }}-${{ github.run_attempt }}
+@@ -767,7 +827,7 @@ jobs:
+           if-no-files-found: warn
+ 
+       - name: Upload B1 native measurement report
+-        if: always() && github.event_name == 'workflow_dispatch' && inputs.b1_f10
++        if: ${{ (always() && github.event_name == 'workflow_dispatch' && inputs.b1_f10) && env.XIAO_CI_FULL == '1' }}
+         uses: actions/upload-artifact@v7
+         with:
+           name: b1-f10-native-${{ matrix.name }}
+@@ -775,7 +835,7 @@ jobs:
+           if-no-files-found: warn
+ 
+       - name: Run B3-4E macOS env coverage
+-        if: runner.os == 'macOS'
++        if: ${{ (runner.os == 'macOS') && env.XIAO_CI_FULL == '1' }}
+         shell: bash
+         run: |
+           set -euo pipefail
+@@ -793,7 +853,7 @@ jobs:
+           cargo run --manifest-path core/rust/Cargo.toml --release -p xiao-driver --bin b3_env_performance -- --output-dir "$perf_root/output" --artifact-dir "$perf_root/artifacts" --identity "$perf_root/identity.json"
+ 
+       - name: Upload B3-4E env performance
+-        if: always() && runner.os == 'macOS'
++        if: ${{ (always() && runner.os == 'macOS') && env.XIAO_CI_FULL == '1' }}
+         uses: actions/upload-artifact@v7
+         with:
+           name: b3-4e-env-performance-macos-${{ github.run_id }}-${{ github.run_attempt }}
+@@ -801,17 +861,17 @@ jobs:
+           if-no-files-found: warn
+ 
+       - name: Run 20D and 20E resource, process and archive fixtures (Windows)
+-        if: runner.os == 'Windows'
++        if: ${{ (runner.os == 'Windows') && env.XIAO_CI_FULL == '1' }}
+         shell: pwsh
+         run: cargo test --manifest-path core/rust/Cargo.toml -p xiao-driver --test 20d_first_api --test 20d_process_api --test 20e_archive_wiring
+ 
+       - name: Run 20D and 20E resource, process and archive fixtures (Linux and macOS)
+-        if: runner.os != 'Windows'
++        if: ${{ (runner.os != 'Windows') && env.XIAO_CI_FULL == '1' }}
+         shell: bash
+         run: cargo test --manifest-path core/rust/Cargo.toml -p xiao-driver --test 20d_first_api --test 20d_process_api --test 20e_archive_wiring
+ 
+       - name: Run B3-7G module resource tests (macOS)
+-        if: always() && !cancelled() && runner.os == 'macOS'
++        if: ${{ (always() && !cancelled() && runner.os == 'macOS') && env.XIAO_CI_FULL == '1' }}
+         shell: bash
+         env:
+           XIAO_B3_JOB_ID: ${{ job.check_run_id }}
+@@ -820,7 +880,7 @@ jobs:
+             "$RUNNER_TEMP/b3-7g-resources-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+ 
+       - name: Upload B3-7G module resource evidence (macOS)
+-        if: always() && !cancelled() && runner.os == 'macOS'
++        if: ${{ (always() && !cancelled() && runner.os == 'macOS') && env.XIAO_CI_FULL == '1' }}
+         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+         with:
+           name: b3-7g-resources-macOS-${{ github.run_id }}-${{ github.run_attempt }}
+@@ -828,7 +888,7 @@ jobs:
+           if-no-files-found: error
+ 
+       - name: Measure B3-7F release module performance
+-        if: always() && !cancelled()
++        if: ${{ (always() && !cancelled()) && env.XIAO_CI_FULL == '1' }}
+         env:
+           XIAO_B3_JOB_ID: ${{ job.check_run_id }}
+           XIAO_B3_MODULE_TARGET: ${{ matrix.target }}
+@@ -851,7 +911,7 @@ jobs:
+           exit $code
+ 
+       - name: Pack B3-7F module performance evidence
+-        if: always() && !cancelled()
++        if: ${{ (always() && !cancelled()) && env.XIAO_CI_FULL == '1' }}
+         run: |
+           $name = "b3-7f-perf-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+           Push-Location $env:RUNNER_TEMP
+@@ -859,7 +919,7 @@ jobs:
+           finally { Pop-Location }
+ 
+       - name: Upload B3-7F module performance evidence
+-        if: always() && !cancelled()
++        if: ${{ (always() && !cancelled()) && env.XIAO_CI_FULL == '1' }}
+         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+         with:
+           name: b3-7f-perf-${{ matrix.name }}-${{ github.run_id }}-${{ github.run_attempt }}
+@@ -868,7 +928,7 @@ jobs:
+           compression-level: 0
+ 
+       - name: Run and audit B4E JSON and TOML release performance
+-        if: always() && !cancelled()
++        if: ${{ (always() && !cancelled()) && env.XIAO_CI_FULL == '1' }}
+         env:
+           XIAO_B4_JOB_ID: ${{ job.check_run_id }}
+           XIAO_B4_TARGET: ${{ matrix.target }}
+@@ -890,7 +950,7 @@ jobs:
+           exit $code
+ 
+       - name: Pack B4E performance evidence
+-        if: always() && !cancelled()
++        if: ${{ (always() && !cancelled()) && env.XIAO_CI_FULL == '1' }}
+         run: |
+           $name = "b4e-perf-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+           Push-Location $env:RUNNER_TEMP
+@@ -900,7 +960,7 @@ jobs:
+           } finally { Pop-Location }
+ 
+       - name: Upload B4E performance evidence
+-        if: always() && !cancelled()
++        if: ${{ (always() && !cancelled()) && env.XIAO_CI_FULL == '1' }}
+         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+         with:
+           name: b4e-perf-${{ matrix.name }}-${{ github.run_id }}-${{ github.run_attempt }}
+@@ -909,7 +969,7 @@ jobs:
+           compression-level: 0
+ 
+       - name: Run and audit B5D numeric release performance
+-        if: ${{ !cancelled() }}
++        if: ${{ (!cancelled()) && env.XIAO_CI_FULL == '1' }}
+         env:
+           XIAO_B5_JOB_ID: ${{ job.check_run_id }}
+           XIAO_B5_TARGET: ${{ matrix.target }}
+@@ -934,7 +994,7 @@ jobs:
+           exit $auditExit
+ 
+       - name: Pack B5D evidence
+-        if: ${{ !cancelled() }}
++        if: ${{ (!cancelled()) && env.XIAO_CI_FULL == '1' }}
+         run: |
+           $name = "b5d-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+           Push-Location $env:RUNNER_TEMP
+@@ -942,7 +1002,7 @@ jobs:
+           finally { Pop-Location }
+ 
+       - name: Upload B5D evidence
+-        if: ${{ !cancelled() }}
++        if: ${{ (!cancelled()) && env.XIAO_CI_FULL == '1' }}
+         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+         with:
+           name: b5d-${{ matrix.name }}-${{ github.run_id }}-${{ github.run_attempt }}
+@@ -951,7 +1011,7 @@ jobs:
+           compression-level: 0
+ 
+       - name: Run B6D tutorials and native host probe
+-        if: ${{ !cancelled() }}
++        if: ${{ (!cancelled()) && env.XIAO_CI_FULL == '1' }}
+         env:
+           XIAO_B6_JOB_ID: ${{ job.check_run_id }}
+           XIAO_B6_TARGET: ${{ matrix.target }}
+@@ -979,7 +1039,7 @@ jobs:
+           exit $probeExit
+ 
+       - name: Run B7 tutorials (Windows)
+-        if: ${{ !cancelled() && runner.os == 'Windows' }}
++        if: ${{ (!cancelled() && runner.os == 'Windows') && env.XIAO_CI_FULL == '1' }}
+         env:
+           XIAO_B7_TARGET: ${{ matrix.target }}
+         run: |
+@@ -996,7 +1056,7 @@ jobs:
+           exit $code
+ 
+       - name: Run B7 tutorials (Linux and macOS)
+-        if: ${{ !cancelled() && runner.os != 'Windows' }}
++        if: ${{ (!cancelled() && runner.os != 'Windows') && env.XIAO_CI_FULL == '1' }}
+         shell: bash
+         env:
+           XIAO_B7_TARGET: ${{ matrix.target }}
+@@ -1015,10 +1075,17 @@ jobs:
+           cat "$bundle/tutorials.stdout.log" "$bundle/tutorials.stderr.log"
+           exit "$code"
+ 
+-      - name: Run B8 native tutorials and C ABI probe
++      - name: Fetch B8 core workspace dependencies
++        id: b8-fetch
+         if: ${{ !cancelled() }}
++        run: cargo fetch --locked --manifest-path core/rust/Cargo.toml
++
++      - name: Run B8 native tutorials, ABI probes and pressure
++        id: b8-native
++        if: ${{ !cancelled() && steps.b8-fetch.outcome == 'success' }}
+         env:
+           XIAO_B8_TARGET: ${{ matrix.target }}
++          XIAO_B8_JOB_ID: ${{ job.check_run_id }}
+         run: |
+           $PSNativeCommandUseErrorActionPreference = $false
+           $bundle = Join-Path $env:RUNNER_TEMP "b8-native-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+@@ -1035,7 +1102,7 @@ jobs:
+             Get-Content "$bundle/product/cargo.stderr.log" -ErrorAction SilentlyContinue
+             exit $code
+           }
+-          python -B -X utf8 tools/gates/b8-runtime-archives.py --target $env:XIAO_B8_TARGET --target-dir "$env:RUNNER_TEMP/b8-fixture-target" --output-dir "$bundle/fixture" --fixture
++          python -B -X utf8 tools/gates/b8-runtime-archives.py --target $env:XIAO_B8_TARGET --target-dir "core/rust/target/b8-fixture" --output-dir "$bundle/fixture" --fixture
+           if ($LASTEXITCODE -ne 0) {
+             $code = $LASTEXITCODE
+             Get-Content "$bundle/fixture/cargo.stderr.log" -ErrorAction SilentlyContinue
+@@ -1044,6 +1111,29 @@ jobs:
+           $env:XIAO_RUNTIME_LIBRARY = Join-Path $bundle "product/$core"
+           $env:XIAO_B8_FIXTURE_LIBRARY = Join-Path $bundle "fixture/http/$http"
+           python -B -X utf8 tools/gates/b8-native.py --target $env:XIAO_B8_TARGET --output-dir "$bundle/validation" --runtime-build-log "$bundle/product/cargo.stdout.log" --fixture-build-log "$bundle/fixture/cargo.stdout.log"
++          $nativeExit = $LASTEXITCODE
++          python -B -X utf8 tools/gates/b8-pressure.py --native-dir "$bundle/validation" --output "$bundle/pressure/verification.json"
++          $pressureExit = $LASTEXITCODE
++          if ($nativeExit -ne 0) { exit $nativeExit }
++          if ($pressureExit -ne 0) { exit $pressureExit }
++          exit 0
++
++      - name: Run B8 native performance
++        if: ${{ !cancelled() && env.XIAO_CI_FULL == '1' }}
++        env:
++          B8_NATIVE_OUTCOME: ${{ steps.b8-native.outcome }}
++          XIAO_B8_TARGET: ${{ matrix.target }}
++          XIAO_B8_JOB_ID: ${{ job.check_run_id }}
++        run: |
++          if ($env:B8_NATIVE_OUTCOME -ne 'success') {
++            throw "B8 performance requires successful native archives, ABI/tutorials and pressure; outcome=$env:B8_NATIVE_OUTCOME"
++          }
++          $bundle = Join-Path $env:RUNNER_TEMP "b8-native-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
++          $llvm = Split-Path -Parent $env:XIAO_CLANG
++          $suffix = if ($IsWindows) { '.exe' } else { '' }
++          $env:XIAO_LLVM_AR = Join-Path $llvm "llvm-ar$suffix"
++          $env:XIAO_LLVM_NM = Join-Path $llvm "llvm-nm$suffix"
++          python -B -X utf8 tools/gates/b8-performance.py --target $env:XIAO_B8_TARGET --product "$bundle/product" --fixture "$bundle/fixture" --pressure "$bundle/pressure/verification.json" --output-dir "$bundle/performance"
+           exit $LASTEXITCODE
+ 
+       - name: Upload B8 native evidence
+@@ -1058,7 +1148,7 @@ jobs:
+           if-no-files-found: error
+ 
+       - name: Measure B6D regex host primitive pauses
+-        if: ${{ !cancelled() }}
++        if: ${{ (!cancelled()) && env.XIAO_CI_FULL == '1' }}
+         run: |
+           $PSNativeCommandUseErrorActionPreference = $false
+           $bundle = Join-Path $env:RUNNER_TEMP "b6d-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+@@ -1078,7 +1168,7 @@ jobs:
+           exit $status
+ 
+       - name: Run and audit B6D release performance
+-        if: ${{ !cancelled() }}
++        if: ${{ (!cancelled()) && env.XIAO_CI_FULL == '1' }}
+         env:
+           XIAO_B6_JOB_ID: ${{ job.check_run_id }}
+           XIAO_B6_TARGET: ${{ matrix.target }}
+@@ -1103,7 +1193,7 @@ jobs:
+           exit $auditExit
+ 
+       - name: Measure B7 release performance and RSS
+-        if: ${{ !cancelled() }}
++        if: ${{ (!cancelled()) && env.XIAO_CI_FULL == '1' }}
+         env:
+           XIAO_B7_JOB_ID: ${{ job.check_run_id }}
+           XIAO_B7_TARGET: ${{ matrix.target }}
+@@ -1122,7 +1212,7 @@ jobs:
+           exit $code
+ 
+       - name: Run B7 evidence probes
+-        if: ${{ !cancelled() }}
++        if: ${{ (!cancelled()) && env.XIAO_CI_FULL == '1' }}
+         env:
+           XIAO_B7_TARGET: ${{ matrix.target }}
+         run: |
+@@ -1137,7 +1227,7 @@ jobs:
+           if ($code -ne 0) { exit $code }
+ 
+       - name: Pack B7 evidence
+-        if: ${{ !cancelled() }}
++        if: ${{ (!cancelled()) && env.XIAO_CI_FULL == '1' }}
+         run: |
+           $name = "b7-evidence-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+           Push-Location $env:RUNNER_TEMP
+@@ -1147,7 +1237,7 @@ jobs:
+           } finally { Pop-Location }
+ 
+       - name: Upload B7 evidence
+-        if: ${{ !cancelled() }}
++        if: ${{ (!cancelled()) && env.XIAO_CI_FULL == '1' }}
+         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+         with:
+           name: b7-evidence-${{ matrix.name }}-${{ github.run_id }}-${{ github.run_attempt }}
+@@ -1156,7 +1246,7 @@ jobs:
+           compression-level: 0
+ 
+       - name: Pack B6D evidence
+-        if: ${{ !cancelled() }}
++        if: ${{ (!cancelled()) && env.XIAO_CI_FULL == '1' }}
+         run: |
+           $name = "b6d-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+           Push-Location $env:RUNNER_TEMP
+@@ -1166,7 +1256,7 @@ jobs:
+           } finally { Pop-Location }
+ 
+       - name: Upload B6D evidence
+-        if: ${{ !cancelled() }}
++        if: ${{ (!cancelled()) && env.XIAO_CI_FULL == '1' }}
+         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+         with:
+           name: b6d-${{ matrix.name }}-${{ github.run_id }}-${{ github.run_attempt }}
+@@ -1175,7 +1265,7 @@ jobs:
+           compression-level: 0
+ 
+       - name: Pack B7 evidence
+-        if: ${{ !cancelled() }}
++        if: ${{ (!cancelled()) && env.XIAO_CI_FULL == '1' }}
+         run: |
+           $name = "b7-7a-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+           Push-Location $env:RUNNER_TEMP
+@@ -1185,7 +1275,7 @@ jobs:
+           } finally { Pop-Location }
+ 
+       - name: Upload B7 evidence
+-        if: ${{ !cancelled() }}
++        if: ${{ (!cancelled()) && env.XIAO_CI_FULL == '1' }}
+         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+         with:
+           name: b7-7a-${{ matrix.name }}-${{ github.run_id }}-${{ github.run_attempt }}
+diff --git a/.github/workflows/workspace-gates.yml b/.github/workflows/workspace-gates.yml
+index 13086828..6f6dd0e3 100644
+--- a/.github/workflows/workspace-gates.yml
++++ b/.github/workflows/workspace-gates.yml
+@@ -14,7 +14,8 @@ on:
+       - "bun.lock"
+       - "tsconfig.json"
+       - "tsconfig.*"
+-      - "core/rust/rust-toolchain.toml"
++      - "core/rust/**"
++      - ".github/workflows/maintenance-regression.yml"
+       - ".gitattributes"
+   pull_request:
+     paths:
+@@ -29,7 +30,8 @@ on:
+       - "bun.lock"
+       - "tsconfig.json"
+       - "tsconfig.*"
+-      - "core/rust/rust-toolchain.toml"
++      - "core/rust/**"
++      - ".github/workflows/maintenance-regression.yml"
+       - ".gitattributes"
+   workflow_dispatch:
+ 
+@@ -62,6 +64,17 @@ jobs:
+       - name: Configure locked Cargo and numeric environment
+         run: python tools/gates/controlled-cargo.py --install
+ 
++      - name: Cache Rust dependencies
++        uses: Swatinem/rust-cache@v2
++        with:
++          workspaces: |
++            core/rust -> target
++            tests/benchmarks -> target
++            tests/research/concurrency -> target
++          cache-workspace-crates: true
++          key: ci-ops-v1-workspace-gates
++          save-if: ${{ github.event_name != 'pull_request' }}
++
+       - name: Run workspace gates
+         shell: bash
+         run: bash tools/gates/run.sh
+diff --git a/core/rust/Cargo.lock b/core/rust/Cargo.lock
+index 7bc8c8e3..f52dedc6 100644
+--- a/core/rust/Cargo.lock
++++ b/core/rust/Cargo.lock
+@@ -461,9 +461,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "serde"
+-version = "1.0.229"
++version = "1.0.230"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba"
++checksum = "8437a8b4601ee770ce0c773480d21c760ee62f8fd64acfa662c4ab70a984f7a9"
+ dependencies = [
+  "serde_core",
+  "serde_derive",
+@@ -471,18 +471,18 @@ dependencies = [
+ 
+ [[package]]
+ name = "serde_core"
+-version = "1.0.229"
++version = "1.0.230"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48"
++checksum = "10d1b8f4d9b0d838d1d99669695e4f1624eee663c864b8082bf19e9ee97d9d28"
+ dependencies = [
+  "serde_derive",
+ ]
+ 
+ [[package]]
+ name = "serde_derive"
+-version = "1.0.229"
++version = "1.0.230"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348"
++checksum = "b0ae7ca74a3d1f19b1f0505dd53c9be96d8f4b54175516764124da7422cfb85e"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+@@ -491,9 +491,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "serde_json"
+-version = "1.0.151"
++version = "1.0.157"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "c841b55ecdae098c80dcae9cf767f6f8a0c2cdb3416bbef72181df4d0fe73f14"
++checksum = "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
+ dependencies = [
+  "itoa",
+  "memchr",
+diff --git a/core/rust/crates/xiao-driver/Cargo.toml b/core/rust/crates/xiao-driver/Cargo.toml
+index 14307c95..0f60f913 100644
+--- a/core/rust/crates/xiao-driver/Cargo.toml
++++ b/core/rust/crates/xiao-driver/Cargo.toml
+@@ -11,6 +11,7 @@ description = "Xiao compiler and runtime driver interfaces"
+ workspace = true
+ 
+ [features]
++b8-evidence = ["dep:xiao-runtime-http", "xiao-runtime-http/b8-evidence"]
+ b7-evidence = ["xiao-runtime/b7-evidence", "xiao-vm/b7-evidence"]
+ time-native-test = ["xiao-runtime/test-failpoints"]
+ args-cli-native-test = []
+@@ -79,6 +80,7 @@ xiao-codegen-llvm = { path = "../xiao-codegen-llvm" }
+ xiao-package = { path = "../xiao-package" }
+ xiao-standard-library = { path = "../xiao-standard-library" }
+ xiao-runtime = { path = "../xiao-runtime" }
++xiao-runtime-http = { path = "../xiao-runtime-http", optional = true }
+ xiao-runtime-abi = { path = "../xiao-runtime-abi" }
+ serde = { version = "1.0", features = ["derive"] }
+ serde_json = "1.0"
+diff --git a/core/rust/crates/xiao-driver/src/bin/b3_module_performance.rs b/core/rust/crates/xiao-driver/src/bin/b3_module_performance.rs
+index af7d91c7..c579de43 100644
+--- a/core/rust/crates/xiao-driver/src/bin/b3_module_performance.rs
++++ b/core/rust/crates/xiao-driver/src/bin/b3_module_performance.rs
+@@ -59,6 +59,9 @@ fn build(root: &Path, mask: u64, worker: &Path, project: &str) {
+         .unwrap()
+         .probe_versions()
+         .unwrap();
++    if let Some(http) = std::env::var_os("XIAO_B8_PERF_HTTP_ARCHIVE") {
++        tools = tools.with_runtime_http_library(PathBuf::from(http));
++    }
+     tools
+         .native_static_libraries
+         .push(worker.to_str().unwrap().to_owned());
+@@ -160,6 +163,7 @@ fn vm_worker(args: &[String]) {
+         "csprng" => "stdlib.csprng",
+         "aead" => "stdlib.aead",
+         "tls" => "stdlib.tls",
++        "http" => "stdlib.http",
+         _ => panic!("未知模块 {name}"),
+     });
+     let loader = modules::VmModules::prepare(modules);
+@@ -179,17 +183,27 @@ fn vm_worker(args: &[String]) {
+         }
+         let start = Instant::now();
+         for _ in 0..repeats {
+-            let outcome = xiao_vm::run_xiaoc_production_with_arguments(
+-                &bytecode,
+-                VmOptions::default(),
+-                256,
+-                None,
+-                mask,
+-                Some(&loader),
+-                xiao_bytecode::SUPPORTED_REQUIRED_FEATURES,
+-                snapshot.clone(),
+-            )
+-            .unwrap();
++            let run = || {
++                xiao_vm::run_xiaoc_production_with_arguments(
++                    &bytecode,
++                    VmOptions::default(),
++                    256,
++                    None,
++                    mask,
++                    Some(&loader),
++                    xiao_bytecode::SUPPORTED_REQUIRED_FEATURES,
++                    snapshot.clone(),
++                )
++            };
++            #[cfg(feature = "b8-evidence")]
++            let outcome = if std::env::var_os("XIAO_B8_TEST_LOOPBACK_TLS").is_some() {
++                xiao_runtime_http::b8_evidence::with_loopback(true, |_| {}, run)
++            } else {
++                run()
++            };
++            #[cfg(not(feature = "b8-evidence"))]
++            let outcome = run();
++            let outcome = outcome.unwrap();
+             assert!(
+                 matches!(outcome.result, RunResult::Success),
+                 "{:?}",
+@@ -214,6 +228,31 @@ fn vm_worker(args: &[String]) {
+     }
+ }
+ 
++#[cfg(feature = "b8-evidence")]
++/// 运行一个进程外的冻结 TLS 对端，避免将对端内存计入采样进程。
++fn tls_peer(size: usize) {
++    use std::net::{Ipv4Addr, TcpListener};
++    use std::time::Duration;
++
++    assert!(matches!(size, 4096 | 8192 | 16384));
++    let listener = TcpListener::bind((Ipv4Addr::LOCALHOST, 0)).unwrap();
++    println!("{}", listener.local_addr().unwrap().port());
++    io::stdout().flush().unwrap();
++    let (socket, _) = listener.accept().unwrap();
++    socket
++        .set_read_timeout(Some(Duration::from_secs(8)))
++        .unwrap();
++    socket
++        .set_write_timeout(Some(Duration::from_secs(8)))
++        .unwrap();
++    let mut response =
++        format!("HTTP/1.1 200 OK\r\nContent-Length: {size}\r\nConnection: close\r\n\r\n")
++            .into_bytes();
++    response.resize(response.len() + size, 73);
++    let request = xiao_runtime_http::b8_evidence::serve_tls(socket, &response).unwrap();
++    assert!(request.starts_with(b"GET /sample HTTP/1.1\r\n"));
++}
++
+ fn main() {
+     assert!(
+         !xiao_runtime::test_failpoints_enabled(),
+@@ -235,6 +274,8 @@ fn main() {
+             );
+         }
+         [flag, rest @ ..] if flag == "vm" && rest.len() >= 3 => vm_worker(rest),
++        #[cfg(feature = "b8-evidence")]
++        [flag, size] if flag == "b8-tls-peer" => tls_peer(size.parse().unwrap()),
+         _ => panic!("{HELP}"),
+     }
+ }
+diff --git a/core/rust/crates/xiao-runtime-http/src/http/client/tests.rs b/core/rust/crates/xiao-runtime-http/src/http/client/tests.rs
+index fd8ac9cd..fa01a785 100644
+--- a/core/rust/crates/xiao-runtime-http/src/http/client/tests.rs
++++ b/core/rust/crates/xiao-runtime-http/src/http/client/tests.rs
+@@ -63,6 +63,15 @@ thread_local! {
+     static EVENTS: Cell<[usize; 11]> = const { Cell::new([0; 11]) };
+     static RESOLVER_SOCKET: Cell<Option<host::Socket>> = const { Cell::new(None) };
+     static PEAK_SOCKET_BYTES: Cell<usize> = const { Cell::new(0) };
++    static MISMATCH_PEER: Cell<bool> = const { Cell::new(false) };
++}
++
++/// 仅在当前测试线程模拟下一次宿主 peer 查询返回错误端口。
++pub(in crate::http) fn reported_peer(mut actual: SocketAddr) -> SocketAddr {
++    if MISMATCH_PEER.replace(false) {
++        actual.set_port(0);
++    }
++    actual
+ }
+ 
+ /// 观测 c-ares 真实的描述符，供清退后检查。
+@@ -217,6 +226,8 @@ fn b8_1_http_client() {
+     time_and_cancel();
+     handles_and_limits();
+     resolver::verify();
++    mismatched_peer();
++    println!("N10 peer-mismatch dial=closed checkout=closed");
+     tls_peer::verify();
+     resources::verify();
+     assert!((1..=512 * 1_024).contains(&PEAK_SOCKET_BYTES.get()));
+@@ -224,6 +235,45 @@ fn b8_1_http_client() {
+     assert_eq!(limits::snapshot(), before);
+ }
+ 
++/// N10：拨号及 checkout 的 peer 不匹配均在写入或发布前关闭。
++fn mismatched_peer() {
++    for pooled in [false, true] {
++        let runtime = runtime();
++        let client = open(&runtime);
++        with_peer(
++            |mut socket| {
++                if pooled {
++                    request_head(&mut socket);
++                    socket.write_all(CLEAN).unwrap();
++                }
++                peer_closed(&mut socket);
++            },
++            |url| {
++                if pooled {
++                    let response = runtime
++                        .request(client, get(url), NET, run(&mut || Ok(())))
++                        .unwrap();
++                    clear(&runtime, response);
++                    assert_eq!(pool::count(runtime.owner.request), 1);
++                }
++                let writes = count(Event::Write);
++                let dials = count(Event::Dial);
++                MISMATCH_PEER.set(true);
++                code(
++                    runtime.request(client, get(url), NET, run(&mut || Ok(()))),
++                    "HTTP_TARGET_DENIED",
++                );
++                assert!(!MISMATCH_PEER.get());
++                assert_eq!(count(Event::Write), writes);
++                assert_eq!(count(Event::Dial) - dials, usize::from(!pooled));
++                assert_eq!(pool::count(runtime.owner.request), 0);
++                assert_eq!(runtime.pending_responses.get(), 0);
++                assert!(runtime.responses.borrow().iter().all(Option::is_none));
++            },
++        );
++    }
++}
++
+ /// N08、N11 与入口错误优先级。
+ fn preflight() {
+     let runtime = runtime();
+@@ -537,7 +587,7 @@ fn positive_and_reuse() {
+     );
+ }
+ 
+-/// N01–N07 的原始帧、优先级和发布边界。
++/// N01–N07 的原始帧、优先级和发布边界。N08/N11 在 preflight，N09 在 tls_peer。
+ fn framing() {
+     let runtime = runtime();
+     let client = open(&runtime);
+diff --git a/core/rust/crates/xiao-runtime-http/src/http/client/transport.rs b/core/rust/crates/xiao-runtime-http/src/http/client/transport.rs
+index d18315a1..fccba33d 100644
+--- a/core/rust/crates/xiao-runtime-http/src/http/client/transport.rs
++++ b/core/rust/crates/xiao-runtime-http/src/http/client/transport.rs
+@@ -122,6 +122,8 @@ impl Flow {
+         let actual = self.socket.peer_addr();
+         budget.check()?;
+         let Ok(actual) = actual else { return Ok(false) };
++        #[cfg(test)]
++        let actual = super::tests::reported_peer(actual);
+         if actual.port() != address.port() || actual.ip().to_canonical() != address.ip() {
+             return Err(Error::TargetDenied.into());
+         }
+diff --git a/core/rust/crates/xiao-runtime-http/src/http/host.rs b/core/rust/crates/xiao-runtime-http/src/http/host.rs
+index 6b373e88..aaa846b0 100644
+--- a/core/rust/crates/xiao-runtime-http/src/http/host.rs
++++ b/core/rust/crates/xiao-runtime-http/src/http/host.rs
+@@ -291,6 +291,8 @@ pub(super) fn dial<C>(
+     }
+     // Windows 的失败连接可被 WSAPoll 标为 HUP；核对 TCP 实际已建立。
+     let actual = budget.result(stream.peer_addr().map_err(|_| Error::Connect.into()))?;
++    #[cfg(test)]
++    let actual = observation::reported_peer(actual);
+     if actual.port() != address.port() || actual.ip().to_canonical() != address.ip() {
+         return Err(Error::TargetDenied.into());
+     }
+diff --git a/docs/UseDocs/library/http.md b/docs/UseDocs/library/http.md
+new file mode 100644
+index 00000000..68e5be1d
+--- /dev/null
++++ b/docs/UseDocs/library/http.md
+@@ -0,0 +1,115 @@
++---
++id: library.http
++title: 用 HTTP 客户端和服务端交换字节
++status: verified
++audience: learner
++module: stdlib.http
++stage: 20O-B8
++version: "0.1.0"
++---
++
++# 用 HTTP 客户端和服务端交换字节
++
++本页是 B8-0 教程草案，接口和 Runtime ABI 1.25 / 标准库接口 1 待中枢签收。产品经过验收后，官方库可通过 `std.http` 直接导入，也可使用等价的 `stdlib.http`。三个完整示例的输出均为 UTF-8、LF，stderr 为空，退出 0。 [接口、错误和资源表](../../DevDocs/20o-b8-0-freeze.md)
++
++## 客户端
++
++先启动当前用例独占的回环 HTTP 夹具。将夹具给出的 `http://127.0.0.1:<port>/hello` 作为程序的第一个参数，再运行示例。夹具仅返回状态 200 和正文 `ok` 的两个字节。运行掩码 `0x02c` 授权网络、读取参数和标准输出。打印状态和长度可以避免把响应正文直接带入日志。 [夹具合同](../../DevDocs/assets/20o-b8/entry-20261207-b8-0/tutorials/fixtures.json)
++
++<!-- client-source -->
++```xiao
++import std.http as http
++from std.args import argv
++
++client = http.client_open()
++try
++    response = http.request(client, "GET", argv()[0], [], [], 5000)
++    try
++        print(http.response_status(response))
++        print(len(http.response_body(response)))
++    finally
++        http.response_close(response)
++finally
++    http.client_close(client)
++```
++
++<!-- client-stdout -->
++```text
++200
++2
++```
++
++HTTPS 示例把夹具 URL 换成 `https://server.xiao.test:<port>/hello`。夹具将这个名称仅解析到本次回环服务，协商 TLS 1.3 和 `http/1.1`，返回状态 200 及正文 `secure` 的六个字节。测试构建沿 B7 的认证路径装入固定 CA 和时间。生产构建采用随 B7 发布锁定的 Mozilla 根。HTTPS 掩码 `0x12e` 额外授予时钟和密码学熵。 [测试证书与名称](../../DevDocs/assets/20o-b8/entry-20261207-b8-0/tutorials/fixtures.json)
++
++<!-- client-tls-source -->
++```xiao
++import std.http as http
++from std.args import argv
++
++client = http.client_open()
++try
++    response = http.request_tls(client, "GET", argv()[0], [], [], 5000)
++    try
++        print(http.response_status(response))
++        print(len(http.response_body(response)))
++    finally
++        http.response_close(response)
++finally
++    http.client_close(client)
++```
++
++<!-- client-tls-stdout -->
++```text
++200
++6
++```
++
++复用 `client_open` 创建的客户句柄，可在完成一次请求后发起下一次。头部使用二元字符串数组 `[[name, value]]`，正文用 0～255 的整数数组。两种 request 入口都需要显式传入方法、URL、头、正文和毫秒期限。成功后可读取状态、头和完整正文，`response_close` 归还响应额度，`client_close` 清退连接。超时、取消和协议错误下连接自动清理。3xx 是完整返回，调用方决定是否读取 Location。应用若接收任意用户 URL，须先验证目的端授权，再把经授权的目标交给库。
++
++## 服务端
++
++把以下程序交给隔离的本地驱动。它绑定 `127.0.0.1`，由系统选择端口。产品测试夹具从受控监听确认取实际端口，再发一次 `GET /hello`，检查 200 和 `ok`。需要主动查询实际端口时可调用 `server_port(server)`。掩码 `0x028` 授权网络和标准输出。 [夹具合同](../../DevDocs/assets/20o-b8/entry-20261207-b8-0/tutorials/fixtures.json)
++
++<!-- server-source -->
++```xiao
++import std.http as http
++
++def matches_hello(str method, str path) -> bool
++    return method == "GET" and path == "/hello"
++
++server = http.server_listen("", 0)
++try
++    request = http.server_next(server, 10000)
++    try
++        if matches_hello(http.request_method(request), http.request_path(request))
++            http.server_reply(request, 200, [["content-type", "text/plain"]], [111, 107])
++            print("served /hello")
++        else
++            http.server_reply(request, 404, [], [])
++            print("route missing")
++    finally
++        http.server_discard(request)
++finally
++    http.server_close(server)
++```
++
++<!-- server-stdout -->
++```text
++served /hello
++```
++
++`server_next` 交付完整的请求与一次回复权。按原始方法和解码后的路径匹配路由。用 `request_target` 读取含原始查询的 target，用 `request_headers` / `request_body` 读取副本。每个连接只接收一条请求。`server_reply` 发送响应并消费请求，`server_discard` 可用于放弃或在 finally 中幂等收尾。`server_close` 停止监听并清退资源。公开监听需要明确指定数值 IP，并安排应用访问控制。首批 server 使用明文 HTTP，TLS 服务端在 B7 另批冻结。
++
++## 排查错误与限制
++
++| 稳定错误码 | 排查方式 |
++| --- | --- |
++| `X06-RUNTIME-026` | 根据入口核对网络、时钟、取熵和输出授权。 |
++| `HTTP_INVALID_INPUT` | 检查入口 scheme、白名单方法、保留字段、状态码和字节数组。 |
++| `HTTP_PROTOCOL`、`HTTP_UNSUPPORTED` | 检查隔离对端是否采用 HTTP/1.1、唯一长度和本批支持的方法。 |
++| `HTTP_TIMEOUT` | 查看总期限、慢速读写与驱动器提供的根期限。重发前先确认应用操作的状态。 |
++| `HTTP_ADDRESS_IN_USE` | 选未占用的回环端口，或使用端口 0。 |
++| `HTTP_TLS_FAILED` | 在夹具内核对名字、根、有效期和 ALPN。生产环境继续使用 B7 校验。 |
++| `HTTP_LIMIT_EXCEEDED`、`HTTP_RATE_LIMITED` | 头连起始行至多 16 KiB，每条正文至多 256 KiB。等待额度归还，缩小单次请求，检查每源及全局连接配额。 |
++
++后续版本如新增协议、流式交付或改动错误身份，沿标准库兼容策略登记。三份源码及黄金将进入三平台的 VM、受控原生 O0/O3 门禁。当前草案供 B8-0 签收。 [版本与完整错误表](../../DevDocs/20o-b8-0-freeze.md)
+diff --git a/docs/module-registry.json b/docs/module-registry.json
+index c111405d..a21bf50e 100644
+--- a/docs/module-registry.json
++++ b/docs/module-registry.json
+@@ -2,6 +2,48 @@
+   "$schema": "../resources/schemas/module-registry.schema.json",
+   "schemaVersion": 1,
+   "modules": [
++    {
++      "id": "stdlib.http",
++      "stage": "20O-B8",
++      "status": "verified",
++      "code": [
++        "stdlib/http.xiao",
++        "core/rust/crates/xiao-runtime-http"
++      ],
++      "tests": [
++        "core/rust/crates/xiao-driver/tests/20o_b8_vm.rs",
++        "core/rust/crates/xiao-driver/tests/support/b8_carrier.rs",
++        "core/rust/crates/xiao-runtime-http/src/abi_http.rs",
++        "core/rust/crates/xiao-runtime-http/src/http/client/tests.rs",
++        "core/rust/crates/xiao-runtime-http/src/http/server/tests.rs",
++        "tests/fixtures/docs/http"
++      ],
++      "usedocs": [
++        "docs/DevDocs/assets/20o-b8/entry-20261207-b8-0/tutorials/docs/UseDocs/library/http.md",
++        "docs/UseDocs/library/http.md"
++      ]
++    },
++    {
++      "id": "rust.xiao-runtime-http",
++      "stage": "20O-B8",
++      "status": "verified",
++      "code": [
++        "stdlib/http.xiao",
++        "core/rust/crates/xiao-runtime-http"
++      ],
++      "tests": [
++        "core/rust/crates/xiao-driver/tests/20o_b8_vm.rs",
++        "core/rust/crates/xiao-driver/tests/support/b8_carrier.rs",
++        "core/rust/crates/xiao-runtime-http/src/abi_http.rs",
++        "core/rust/crates/xiao-runtime-http/src/http/client/tests.rs",
++        "core/rust/crates/xiao-runtime-http/src/http/server/tests.rs",
++        "tests/fixtures/docs/http"
++      ],
++      "usedocs": [
++        "docs/DevDocs/assets/20o-b8/entry-20261207-b8-0/tutorials/docs/UseDocs/library/http.md",
++        "docs/UseDocs/library/http.md"
++      ]
++    },
+     {
+       "id": "stdlib.hash",
+       "stage": "20O-B7",
+diff --git a/tests/benchmarks/Cargo.lock b/tests/benchmarks/Cargo.lock
+index 8fa17a10..a1ed56ea 100644
+--- a/tests/benchmarks/Cargo.lock
++++ b/tests/benchmarks/Cargo.lock
+@@ -461,9 +461,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "serde"
+-version = "1.0.229"
++version = "1.0.230"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba"
++checksum = "8437a8b4601ee770ce0c773480d21c760ee62f8fd64acfa662c4ab70a984f7a9"
+ dependencies = [
+  "serde_core",
+  "serde_derive",
+@@ -471,18 +471,18 @@ dependencies = [
+ 
+ [[package]]
+ name = "serde_core"
+-version = "1.0.229"
++version = "1.0.230"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48"
++checksum = "10d1b8f4d9b0d838d1d99669695e4f1624eee663c864b8082bf19e9ee97d9d28"
+ dependencies = [
+  "serde_derive",
+ ]
+ 
+ [[package]]
+ name = "serde_derive"
+-version = "1.0.229"
++version = "1.0.230"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348"
++checksum = "b0ae7ca74a3d1f19b1f0505dd53c9be96d8f4b54175516764124da7422cfb85e"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+@@ -491,9 +491,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "serde_json"
+-version = "1.0.151"
++version = "1.0.157"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "c841b55ecdae098c80dcae9cf767f6f8a0c2cdb3416bbef72181df4d0fe73f14"
++checksum = "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
+ dependencies = [
+  "itoa",
+  "memchr",
+diff --git a/tools/gates/b8-native.py b/tools/gates/b8-native.py
+index 7d434fc9..e59bdaeb 100644
+--- a/tools/gates/b8-native.py
++++ b/tools/gates/b8-native.py
+@@ -177,6 +177,8 @@ def main():
+                   for key in ("XIAO_CLANG", "XIAO_LLVM_AS", "XIAO_LLC", "XIAO_LLVM_NM")},
+     })
+     for crate, name, target, ignored in (
++        ("xiao-runtime-http", "http::client::tests::b8_1_http_client", None, False),
++        ("xiao-runtime-http", "http::server::tests::b8_2_http_server", None, False),
+         ("xiao-runtime-http", "abi_http::tests::b8_3b_http_abi", None, False),
+         ("xiao-codegen-llvm", "native_metadata::tests::b8_3b_native_metadata_network", None, False),
+         ("xiao-driver", "carrier::b8_3b_carriers", "20o_b8_vm", False),
+diff --git a/tools/gates/b8-performance.py b/tools/gates/b8-performance.py
+new file mode 100644
+index 00000000..138a935d
+--- /dev/null
++++ b/tools/gates/b8-performance.py
+@@ -0,0 +1,325 @@
++"""采集回环 HTTP 的 VM、原生 O0/O3 调用时间与进程 RSS。"""
++
++import argparse
++from concurrent.futures import ThreadPoolExecutor
++from importlib import import_module
++import json
++import os
++from pathlib import Path
++import platform
++from queue import Empty, Queue
++import socket
++from statistics import median
++import subprocess
++import sys
++from threading import Thread
++import time
++
++b3 = import_module("b3-module-performance")
++native = import_module("b8-native")
++common = native.common
++evidence = b3.evidence
++SCALES = {"http": (32, 64), "https": (4, 8, 16), "tls-feed": (4, 8, 16)}
++LIMITS = {"vm": 3, "native-o0": 3.5, "native-o3": 3.5}
++PROCESSES = 5
++RSS_LIMIT = 64 * 2**20
++HOST_NS_LIMIT = 250_000_000
++MASK = {"http": 0x2e, "https": 0x12e, "tls-feed": 0x122}
++WAIT = 15
++
++
++def workload(scheme, size):
++    if scheme == "tls-feed":
++        # B7 合法的不完整握手片段，单次 feed 的输入恰为目标字节数。
++        return f'''import std.tls as tls
++from std.time import monotonic
++fragment = [22, 3, 3, 64, 0, 2, 0, 63, 252]
++while len(fragment) < {size}
++    array_push(fragment, 0)
++first = monotonic("ns")
++session = tls.client("server.xiao.test", "", 5000)
++open_ns = monotonic("ns") - first
++hello = tls.take_output(session, 4096)
++first = monotonic("ns")
++phase = tls.feed(session, fragment)
++feed_ns = monotonic("ns") - first
++first = monotonic("ns")
++tls.destroy(session)
++close_ns = monotonic("ns") - first
++print(len(hello) > 5 and phase == "handshaking")
++print(open_ns)
++print(feed_ns)
++print(0)
++print(0)
++print(close_ns)
++'''
++    request = "request_tls" if scheme == "https" else "request"
++    return f'''import std.http as http
++from std.args import argv
++from std.time import monotonic
++
++url = argv()[0]
++first = monotonic("ns")
++client = http.client_open()
++open_ns = monotonic("ns") - first
++first = monotonic("ns")
++response = http.{request}(client, "GET", url, [], [], 5000)
++request_ns = monotonic("ns") - first
++first = monotonic("ns")
++body = http.response_body(response)
++body_ns = monotonic("ns") - first
++ok = http.response_status(response) == 200 and len(body) == {size}
++if ok
++    ok = body[0] == 73 and body[{size - 1}] == 73
++first = monotonic("ns")
++http.response_close(response)
++response_close_ns = monotonic("ns") - first
++first = monotonic("ns")
++http.client_close(client)
++close_ns = monotonic("ns") - first
++print(ok)
++print(open_ns)
++print(request_ns)
++print(body_ns)
++print(response_close_ns)
++print(close_ns)
++'''
++
++
++def plain_peer(listener, child, size):
++    until = time.monotonic() + WAIT
++    while True:
++        try:
++            peer, _ = listener.accept()
++            break
++        except TimeoutError:
++            if child.poll() is not None or time.monotonic() >= until:
++                raise
++    with peer:
++        peer.settimeout(WAIT)
++        with peer.makefile("rb") as stream:
++            b3.require(stream.readline(4096) == b"GET /sample HTTP/1.1\r\n", "请求行不符")
++            for _ in range(64):
++                line = stream.readline(4096)
++                b3.require(line, "请求头提前结束")
++                if line == b"\r\n":
++                    break
++            else:
++                raise ValueError("请求头未结束")
++            head = f"HTTP/1.1 200 OK\r\nContent-Length: {size}\r\nConnection: close\r\n\r\n"
++            peer.sendall(head.encode() + b"I" * size)
++
++
++def execute(directory, command, env, runner, scheme, size):
++    with (directory / "stdout.log").open("xb") as out, (directory / "stderr.log").open("xb") as err:
++        if scheme == "tls-feed":
++            return subprocess.run(command, input=b"1\n0\n", stdout=out, stderr=err,
++                                  env=env, cwd=directory, timeout=WAIT)
++        if scheme == "http":
++            with socket.socket() as listener, ThreadPoolExecutor(max_workers=1) as pool:
++                listener.bind(("127.0.0.1", 0))
++                listener.listen()
++                listener.settimeout(0.2)
++                url = f"http://127.0.0.1:{listener.getsockname()[1]}/sample"
++                argv = [*command, url]
++                with subprocess.Popen(argv, stdin=subprocess.PIPE, stdout=out, stderr=err,
++                                      env=env, cwd=directory) as child:
++                    peer = pool.submit(plain_peer, listener, child, size)
++                    try:
++                        child.communicate(b"1\n0\n", timeout=WAIT)
++                        if child.returncode == 0:
++                            peer.result()
++                        return subprocess.CompletedProcess(argv, child.returncode)
++                    finally:
++                        if child.poll() is None:
++                            child.kill()
++                            child.wait()
++        with (directory / "peer.stderr.log").open("xb") as peer_err:
++            peer = subprocess.Popen([runner, "b8-tls-peer", str(size)], stdout=subprocess.PIPE,
++                                    stderr=peer_err, env=env, cwd=directory)
++            try:
++                ready = Queue()
++                Thread(target=lambda: ready.put(peer.stdout.readline()), daemon=True).start()
++                line = ready.get(timeout=WAIT)
++                (directory / "peer.stdout.log").write_bytes(line)
++                port = int(line)
++                b3.require(0 < port < 65536, "TLS 对端端口无效")
++                url = f"https://server.xiao.test:{port}/sample"
++                result = subprocess.run([*command, url], input=b"1\n0\n", stdout=out,
++                                        stderr=err, env=dict(env, XIAO_B8_TEST_LOOPBACK_TLS="1"),
++                                        cwd=directory, timeout=WAIT)
++                b3.require(peer.wait(timeout=WAIT) == 0, "TLS 回环对端失败")
++                return result
++            finally:
++                if peer.poll() is None:
++                    peer.kill()
++                peer.wait()
++                peer.stdout.close()
++
++
++def sample(directory, command, env, runner, scheme, size):
++    directory.mkdir(parents=True)
++    report = {"passed": False, "argv_prefix": command, "body_bytes": size}
++    try:
++        result = execute(directory, command, env, runner, scheme, size)
++        report.update(exit=result.returncode, argv=result.args)
++        b3.require(result.returncode == 0, "工作进程执行失败")
++        baseline, measured = map(json.loads, (directory / "stderr.log").read_bytes().splitlines())
++        for frame in (baseline, measured):
++            b3.check_memory(frame["memory"])
++        b3.require(baseline["event"] == "baseline" and measured["event"] == "sample"
++                   and measured["repeats"] == 1 and baseline["pid"] > 0
++                   and baseline["memory"]["method"] == measured["memory"]["method"]
++                   and baseline["memory"]["peak_bytes"] <= measured["memory"]["peak_bytes"],
++                   "独立进程采样协议不符")
++        ok, opened, request, body, response_close, close = (
++            directory / "stdout.log").read_bytes().splitlines()
++        opened, request, body, response_close, close = map(
++            int, (opened, request, body, response_close, close))
++        b3.require(ok == b"true" and request > 0 and min(opened, body, response_close, close) >= 0,
++                   "回环结果或计时错误")
++        rss = measured["memory"]["peak_bytes"] - baseline["memory"]["current_bytes"]
++        host = max(opened, request, body, response_close, close)
++        report.update(baseline=baseline, measured=measured, client_open_ns=opened,
++                      request_ns=request, response_body_ns=body, response_close_ns=response_close,
++                      client_close_ns=close, incremental_rss_bytes=rss,
++                      host_work_upper_bound_ns=host,
++                      external_dns_ns=0, transport_wait_ns=None,
++                      entropy_ns=None if scheme == "https" else 0,
++                      passed=rss <= RSS_LIMIT and host <= HOST_NS_LIMIT)
++        if scheme == "tls-feed":
++            report.update(tls_feed_ns=request, entropy_bearing_call_upper_bound_ns=opened,
++                          transport_wait_ns=0, entropy_ns=None)
++    except (OSError, ValueError, KeyError, TypeError, Empty, subprocess.TimeoutExpired) as error:
++        report["error"] = str(error)
++        report["passed"] = False
++    evidence.write_json(directory / "sample.json", report)
++    return report
++
++
++def command_path(events, name):
++    matching = [row["executable"] for row in events if row.get("reason") == "compiler-artifact"
++                and row["target"]["name"] == name and row.get("executable")]
++    path, = matching
++    return Path(path).resolve(strict=True)
++
++
++def run(args, root):
++    target = args.target
++    b3.require(b3.TARGETS.get(platform.system()) == target, "目标须等于当前宿主")
++    env = {key: value for key, value in os.environ.items()
++           if key != "XIAO_ACTIVE_ENV" and not key.startswith("RUST_BIGDECIMAL_")}
++    env.update(XIAO_TARGET_TRIPLE=target, XIAO_STDLIB_ROOT=str(b3.REPO / "stdlib"),
++               CARGO_TERM_COLOR="never")
++    env["RUSTUP_TOOLCHAIN"] = common.RUST
++    tools = evidence.capture_tools(root, env)
++    rustc = (root / "rustc.stdout.log").read_text(encoding="utf-8")
++    b3.require(f"host: {target}" in rustc.splitlines(), "rustc 宿主不符")
++    env["RUSTC"] = tools["rustc"]["tool"]["path"]
++    if os.name == "nt":
++        env["CARGO_TARGET_X86_64_PC_WINDOWS_MSVC_LINKER"] = tools["linker"]["tool"]["path"]
++    core_name, http_name = native.archives.archive_names(target)
++    product = args.product.resolve(strict=True)
++    fixture = args.fixture.resolve(strict=True)
++    nm = env["XIAO_LLVM_NM"]
++    archives = {scheme: native.runtime_identity(path / core_name, path / "http" / http_name,
++                                                path / "cargo.stdout.log", target, scheme == "https", nm)
++                for scheme, path in (("http", product), ("https", fixture))}
++    cargo = [tools["cargo-version"]["tool"]["path"], "build", "--locked", "--offline", "--release",
++             "--manifest-path", common.MANIFEST, "-p", "xiao-driver", "--bin", b3.BIN,
++             "--features", "b8-evidence", "--message-format=json"]
++    b3.require(evidence.run(root, "cargo", cargo, b3.REPO, env, timeout=1800) == 0,
++               "采样器构建失败")
++    events = [json.loads(line) for line in (root / "cargo.stdout.log").read_bytes().splitlines()]
++    runner = command_path(events, b3.BIN)
++    worker = root / "worker.o"
++    compile_worker = [env["XIAO_CLANG"], "-target", target, "-std=c11", "-O2", "-c",
++                      str(b3.DRIVER_BIN / "b3_module_worker.c"), "-o", str(worker)]
++    b3.require(evidence.run(root, "worker", compile_worker, b3.REPO, env, timeout=WAIT) == 0,
++               "原生 RSS 采样入口构建失败")
++    evidence.write_json(root / "identity.json", {
++        "platform": platform.platform(), "target": target, "tools": tools, "archives": archives,
++        "runner": common.identity(runner), "worker": common.identity(worker),
++        "python": common.identity(Path(sys.executable).resolve()),
++        "source": evidence.source_snapshot(("tools/gates/b8-*.py", "tools/gates/b3-*.py",
++                                            "core/rust", "stdlib", ".github/workflows/maintenance-regression.yml")),
++        "ci": {key: env.get(key) for key in ("GITHUB_SHA", "GITHUB_RUN_ID", "GITHUB_JOB",
++                                            "XIAO_B8_JOB_ID", "GITHUB_RUN_ATTEMPT")},
++    })
++    child_env = {key: env[key] for key in ("SYSTEMROOT", "WINDIR") if key in env}
++    matrix = {}
++    for scheme, scales in SCALES.items():
++        archive_dir = fixture if scheme == "https" else product
++        build_env = dict(env, XIAO_RUNTIME_LIBRARY=str(archive_dir / core_name),
++                         XIAO_B8_PERF_HTTP_ARCHIVE=str(archive_dir / "http" / http_name))
++        groups = matrix[scheme] = {mode: {"sizes": {}} for mode in LIMITS}
++        for kib in scales:
++            task = root / scheme / str(kib)
++            task.mkdir(parents=True)
++            (task / "workload.xiao").write_text(workload(scheme, kib * 1024), encoding="utf-8")
++            build = [str(runner), "build", str(task), str(MASK[scheme]), str(worker), "b8-4b2"]
++            build_exit = evidence.run(task, "build", build, b3.REPO, build_env, timeout=180)
++            for mode, group in groups.items():
++                image = task / ("workload.xiaoc" if mode == "vm" else f"o{mode[-1]}{b3.EXE}")
++                if not image.is_file() or (mode != "vm" and build_exit):
++                    group["sizes"][kib] = {"state": "build_failed", "build_exit": build_exit}
++                    continue
++                modules = (["tls,time"] if scheme == "tls-feed"
++                           else ["http,args,time", "b8-performance"])
++                command = ([str(runner), "vm", str(image), str(MASK[scheme]), *modules]
++                           if mode == "vm" else [str(image)])
++                paths = [task / mode / str(i) for i in range(1, PROCESSES + 1)]
++                rows = [sample(path, command, child_env, str(runner), scheme, kib * 1024)
++                        for path in paths]
++                group["sizes"][kib] = {
++                    "state": "passed" if all(row["passed"] for row in rows) else "failed",
++                    "image": evidence.descriptor(image, root),
++                    "samples": [evidence.descriptor(path / "sample.json", root) for path in paths],
++                    "median_request_ns": median(row["request_ns"] for row in rows)
++                    if all("request_ns" in row for row in rows) else None,
++                }
++        for mode, group in groups.items():
++            sizes = group["sizes"]
++            group["doubling"] = {}
++            for small, large in zip(scales, scales[1:]):
++                first, last = (sizes[kib].get("median_request_ns") for kib in (small, large))
++                ratio = last / first if first and last else None
++                group["doubling"][f"{small}-{large}"] = {
++                    "ratio": ratio, "limit": LIMITS[mode],
++                    "passed": ratio is not None and ratio <= LIMITS[mode],
++                }
++            group["passed"] = (all(row["state"] == "passed" for row in sizes.values())
++                               and all(row["passed"] for row in group["doubling"].values()))
++    return matrix
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--target", required=True, choices=common.TARGETS)
++    for name in ("output-dir", "product", "fixture", "pressure"):
++        parser.add_argument(f"--{name}", required=True, type=Path)
++    args = parser.parse_args()
++    root = args.output_dir.resolve()
++    root.mkdir(parents=True)
++    report = {"schema": 1, "target": args.target, "passed": False,
++              "processes_per_size": PROCESSES, "rss_limit_bytes": RSS_LIMIT,
++              "host_work_limit_ns": HOST_NS_LIMIT}
++    try:
++        report["matrix"] = run(args, root)
++        pressure = json.loads(args.pressure.read_bytes())
++        report["pressure"] = common.identity(args.pressure.resolve())
++        report["cancellation"] = pressure["cancellation"]
++        report["http_exchange_checks_passed"] = (
++            all(group["passed"] for groups in report["matrix"].values() for group in groups.values())
++            and pressure["passed"])
++        report["external_wait_and_entropy_breakdown"] = "not_measured"
++        report["passed"] = report["http_exchange_checks_passed"]
++    except (OSError, ValueError, KeyError, subprocess.SubprocessError) as error:
++        report["error"] = str(error)
++        print(f"B8 性能门禁：{error}", file=sys.stderr)
++    evidence.write_json(root / "performance.json", report)
++    return int(not report["passed"])
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())
+diff --git a/tools/gates/b8-pressure.py b/tools/gates/b8-pressure.py
+new file mode 100644
+index 00000000..46328a3a
+--- /dev/null
++++ b/tools/gates/b8-pressure.py
+@@ -0,0 +1,157 @@
++"""将 B8 client/server 精确入口结果复核为逐编号压力矩阵。"""
++
++import argparse
++from importlib import import_module
++import json
++import os
++from pathlib import Path
++import platform
++import re
++from statistics import median
++import subprocess
++
++native = import_module("b8-native")
++
++
++CASES = {
++    "N01": {"client": ["http::client::tests::framing"],
++            "server": ["http::server::tests::rejected_messages"]},
++    "N02": {"client": ["http::client::tests::framing"],
++            "server": ["http::server::tests::rejected_messages"]},
++    "N03": {"client": ["http::client::tests::framing"],
++            "server": ["http::server::tests::rejected_messages"]},
++    "N04": {"client": ["http::client::tests::framing"],
++            "server": ["http::server::tests::rejected_messages"]},
++    "N05": {"client": ["http::client::tests::framing"],
++            "server": ["http::server::tests::rejected_messages"]},
++    "N06": {"client": ["http::client::tests::framing"],
++            "server": ["http::server::tests::rejected_messages"]},
++    "N07": {"client": ["http::client::tests::framing"],
++            "server": ["http::server::tests::rejected_messages"]},
++    "N08": {"client": ["http::client::tests::preflight"],
++            "server": ["http::server::tests::valid_messages"]},
++    "N09": {"client": ["http::client::tests::tls_peer::verify",
++                         "http::client::tests::positive_and_reuse"],
++            "server": []},
++    "N10": {"client": ["http::client::tests::resolver::verify",
++                       "http::client::tests::mismatched_peer"], "server": []},
++    "N11": {"client": ["http::client::tests::preflight"],
++            "server": ["http::server::tests::binding_and_capabilities"]},
++}
++ENTRIES = {
++    "client": "http-client-tests-b8_1_http_client",
++    "server": "http-server-tests-b8_2_http_server",
++    "abi": "abi_http-tests-b8_3b_http_abi",
++}
++STRESS = {
++    "slow_head_body": ["http::server::tests::deadlines_and_queue"],
++    "connection_queue_rate_limits": ["http::server::tests::deadlines_and_queue",
++                                     "http::client::tests::handles_and_limits",
++                                     "http::client::tests::resources::reservation_limits"],
++    "keep_alive_pool_reuse_and_idle_drain": ["http::client::tests::positive_and_reuse",
++                                              "http::client::tests::resources::exchange_life",
++                                              "http::client::tests::resources::idle_drain"],
++    "dns_cancel_and_snapshot_change": ["http::client::tests::resolver::verify"],
++    "cancel_close_drain_resource_zero": ["http::client::tests::time_and_cancel",
++                                         "http::server::tests::cancellation_and_drain"],
++    "failure_old_output_and_no_partial_publish": ["http::client::tests::framing",
++                                                   "abi_http::tests::b8_3b_http_abi"],
++}
++
++
++def exact_result(directory, entry, side):
++    result_path = directory / f"{entry}.json"
++    if not result_path.is_file():
++        tests = {
++            "client": ("xiao-runtime-http", "http::client::tests::b8_1_http_client"),
++            "server": ("xiao-runtime-http", "http::server::tests::b8_2_http_server"),
++            "abi": ("xiao-runtime-http", "abi_http::tests::b8_3b_http_abi"),
++        }
++        crate, name = tests[side]
++        directory.mkdir(parents=True, exist_ok=True)
++        try:
++            native.exact(directory, dict(os.environ, CARGO_TERM_COLOR="never"), crate, None, name)
++        except (OSError, ValueError, subprocess.SubprocessError) as error:
++            return {"passed": False, "error": str(error), "evidence": result_path.name}
++    result = json.loads(result_path.read_text(encoding="utf-8"))
++    passed = result.get("exit") == 0 and result.get("counts") == [1, 0, 0]
++    passed = passed and result.get("exact_passes") == 1
++    if side == "client":
++        log = directory / f"{entry}.stdout.log"
++        marker = b"N10 peer-mismatch dial=closed checkout=closed"
++        passed = passed and log.is_file() and log.read_bytes().splitlines().count(marker) == 1
++    return {"passed": passed, "evidence": result_path.name,
++            "counts": result.get("counts"), "exact_passes": result.get("exact_passes")}
++
++
++def cancellation(output):
++    """每个读数来自重新执行精确客户端入口的独立进程。"""
++    name = "http::client::tests::b8_1_http_client"
++    env = dict(os.environ, CARGO_TERM_COLOR="never")
++    attempts = []
++    for index in range(1, 6):
++        attempt = output / f"cancel-{index}"
++        attempt.mkdir()
++        try:
++            native.exact(attempt, env, "xiao-runtime-http", None, name)
++            log = attempt / f"{ENTRIES['client']}.stdout.log"
++            raw, = re.findall(rb"(?m)^dns-cancel-cleanup-ms=(\d+\.\d+)\r?$", log.read_bytes())
++            attempts.append({"directory": attempt.name, "cleanup_ms": float(raw)})
++        except (OSError, ValueError, subprocess.SubprocessError) as error:
++            attempts.append({"directory": attempt.name, "error": str(error)})
++    values = [item["cleanup_ms"] for item in attempts if "cleanup_ms" in item]
++    middle, largest = (median(values), max(values)) if len(values) == 5 else (None, None)
++    return {"attempts": attempts, "median_ms": middle, "max_ms": largest,
++            "passed": middle is not None and middle <= 100 and largest <= 1000}
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--native-dir", required=True, type=Path)
++    parser.add_argument("--output", required=True, type=Path)
++    args = parser.parse_args()
++    directory = args.native_dir.resolve()
++    output = args.output.resolve()
++    output.parent.mkdir(parents=True, exist_ok=True)
++    entries = {side: exact_result(directory, entry, side) for side, entry in ENTRIES.items()}
++    numbering = {}
++    for case, coverage in CASES.items():
++        sides = {}
++        for side, tests in coverage.items():
++            if not tests:
++                sides[side] = {"state": "not_applicable", "tests": []}
++                continue
++            result = entries[side]
++            sides[side] = {"state": "passed" if result["passed"] else "failed",
++                           "tests": tests, "entry": result["evidence"]}
++        numbering[case] = sides
++    pressure = {}
++    for name, tests in STRESS.items():
++        sides = {"abi" if test.startswith("abi_http::") else test.split("::")[1] for test in tests}
++        pressure[name] = {"state": "passed" if all(entries[side]["passed"] for side in sides)
++                          else "failed", "tests": tests}
++    cleanup = cancellation(output.parent) if entries["client"]["passed"] else {
++        "attempts": [], "passed": False}
++    passed = all(value["passed"] for value in entries.values()) and cleanup["passed"]
++    report = {
++        "schema": 1,
++        "platform": platform.platform(),
++        "ci": {key: os.environ.get(key) for key in ("GITHUB_SHA", "GITHUB_RUN_ID", "GITHUB_JOB",
++                                                   "XIAO_B8_JOB_ID", "GITHUB_RUN_ATTEMPT")},
++        "native_entries": entries,
++        "numbered_matrix": numbering,
++        "pressure_matrix": pressure,
++        "cancellation": cleanup,
++        "limitations": [
++            "持续高并发拒绝服务负载未运行",
++            "服务端 TLS 不在冻结 B8 生产范围内",
++        ],
++        "passed": passed,
++    }
++    output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
++    print(json.dumps(report, ensure_ascii=False, indent=2))
++    return int(not passed)
++
++
++if __name__ == "__main__":
++    raise SystemExit(main())

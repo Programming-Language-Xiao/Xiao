@@ -1,0 +1,2261 @@
+{
+  "target": "x86_64-pc-windows-msvc",
+  "runtime": {
+    "archive": {
+      "path": "target/b8-3b/runtime-release/release/xiao_runtime.lib",
+      "bytes": 47735970,
+      "sha256": "4212aa043e30db3c520cc919fd274c3cb38428d83cc780087ebcac02f8804313"
+    },
+    "build": {
+      "path": "target/b8-3b/runtime-release.jsonl",
+      "bytes": 95394,
+      "sha256": "644c189bb725b8200cee4fbbef5963253cccf3035f2a1c446b64ba6faeabc2ae"
+    }
+  },
+  "fixture_runtime": {
+    "archive": {
+      "path": "target/b8-3b/fixture-release/release/xiao_runtime.lib",
+      "bytes": 48124806,
+      "sha256": "160be549daee1f0588cfcf39076e8d6ad8442b8b5a7e954cc30b7aad32a5008e"
+    },
+    "build": {
+      "path": "target/b8-3b/fixture-release.jsonl",
+      "bytes": 95407,
+      "sha256": "b3f489636b614c6bc2621122b9229b16447fb7bd078fd2c94295005d201c3023"
+    }
+  },
+  "llvm_tools": {
+    "XIAO_CLANG": {
+      "path": "D:\\msys64\\ucrt64\\bin\\clang.exe",
+      "bytes": 157296,
+      "sha256": "574047f1b98d62bea1da8ae9340fea1ef06d262c3186e1d72d87e5401166c833"
+    },
+    "XIAO_LLVM_AS": {
+      "path": "D:\\msys64\\ucrt64\\bin\\llvm-as.exe",
+      "bytes": 40741,
+      "sha256": "63f559db3d87798fa4f26923c4cd5839ddc41b40905d884ee341c74a8bd858e9"
+    },
+    "XIAO_LLC": {
+      "path": "D:\\msys64\\ucrt64\\bin\\llc.exe",
+      "bytes": 211961,
+      "sha256": "df1409fabacdc625b2c2fefe50712de4ba140e07bf2bb4192101189498152869"
+    },
+    "XIAO_LLVM_NM": {
+      "path": "D:\\msys64\\ucrt64\\bin\\llvm-nm.exe",
+      "bytes": 187169,
+      "sha256": "297b4fa9e633e861f6be676f6923e13729c977bab6337d6dd78f47babc0003e3"
+    }
+  },
+  "native": [
+    {
+      "case": "client-std-o0",
+      "binary": {
+        "bytes": 2842624,
+        "path": "target/b8-3b/windows-final/tutorials/client-std-o0/program.exe",
+        "sha256": "8b23f772b1a5378de0a696e597e7443c81286d36b5cd87d041c55dc9224ed851"
+      },
+      "components": [
+        "args",
+        "concurrency",
+        "containers",
+        "env",
+        "http",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "dependencies": [
+        "ADVAPI32.dll",
+        "IPHLPAPI.DLL",
+        "KERNEL32.dll",
+        "WS2_32.dll",
+        "api-ms-win-core-synch-l1-2-0.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll",
+        "bcrypt.dll",
+        "bcryptprimitives.dll",
+        "kernel32.dll",
+        "ntdll.dll",
+        "ws2_32.dll"
+      ],
+      "llvm": {
+        "bytes": 169136,
+        "path": "target/b8-3b/windows-final/tutorials/client-std-o0/program.ll",
+        "sha256": "30dd72352f42351bf2aa71049cebd252d212e12b8902b6dc078b5eaf3fd729a4"
+      },
+      "map": {
+        "bytes": 4253009,
+        "path": "target/b8-3b/windows-final/tutorials/client-std-o0/program.exe.map",
+        "sha256": "d7b35746047527f8e74d8d2d715e9490fc7cc34fc0e27e9fa777772c55121c64"
+      },
+      "metadata": {
+        "generator_version": 33,
+        "pointer_width": 64,
+        "required_capabilities": 8,
+        "required_features": 0,
+        "runtime_abi_max": 65561,
+        "runtime_abi_min": 65561,
+        "stdlib": {
+          "language_version": "0.1.0",
+          "runtime_abi_major": 1,
+          "runtime_abi_minor": 25,
+          "stdlib_interface_version": 1,
+          "target": "portable"
+        },
+        "target": "x86_64-pc-windows-msvc",
+        "version": 1
+      },
+      "runtime": {
+        "bytes": 47735970,
+        "path": "target/b8-3b/runtime-release/release/xiao_runtime.lib",
+        "sha256": "4212aa043e30db3c520cc919fd274c3cb38428d83cc780087ebcac02f8804313"
+      },
+      "symbols": [
+        "xiao_runtime_abi_is_compatible",
+        "xiao_runtime_args_argv",
+        "xiao_runtime_array_new",
+        "xiao_runtime_concurrency_cancellation_check",
+        "xiao_runtime_env_run_native",
+        "xiao_runtime_error_attach_span",
+        "xiao_runtime_error_checkpoint_begin",
+        "xiao_runtime_error_checkpoint_finish",
+        "xiao_runtime_error_checkpoint_reset",
+        "xiao_runtime_error_class",
+        "xiao_runtime_error_clear",
+        "xiao_runtime_error_exit_code",
+        "xiao_runtime_error_push_native_frame",
+        "xiao_runtime_error_report",
+        "xiao_runtime_fatal_abi",
+        "xiao_runtime_http_client_close",
+        "xiao_runtime_http_client_open",
+        "xiao_runtime_http_request",
+        "xiao_runtime_http_response_body",
+        "xiao_runtime_http_response_close",
+        "xiao_runtime_http_response_status",
+        "xiao_runtime_language_context_set",
+        "xiao_runtime_print_values_with_capabilities",
+        "xiao_runtime_release",
+        "xiao_runtime_release_trace_begin",
+        "xiao_runtime_release_trace_flush",
+        "xiao_runtime_retain",
+        "xiao_runtime_string_new",
+        "xiao_runtime_value_array_owned",
+        "xiao_runtime_value_copy",
+        "xiao_runtime_value_int",
+        "xiao_runtime_value_iter_get",
+        "xiao_runtime_value_iter_len",
+        "xiao_runtime_value_none",
+        "xiao_runtime_value_release_strong",
+        "xiao_runtime_value_str_owned",
+        "xiao_runtime_weak_release",
+        "xiao_runtime_weak_retain"
+      ],
+      "verification": "complete",
+      "run": {
+        "binary": {
+          "bytes": 2842624,
+          "path": "target/b8-3b/windows-final/tutorials/client-std-o0/program.exe",
+          "sha256": "8b23f772b1a5378de0a696e597e7443c81286d36b5cd87d041c55dc9224ed851"
+        },
+        "exit": 0,
+        "stderr": {
+          "bytes": 0,
+          "path": "target/b8-3b/windows-final/tutorials/client-std-o0/stderr.bin",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 6,
+          "path": "target/b8-3b/windows-final/tutorials/client-std-o0/stdout.bin",
+          "sha256": "78491e53475aa935c94b8574752a549e7a12560cf513e9e57bad38edad03fad4"
+        }
+      },
+      "fixture_map": null,
+      "source": {
+        "path": "target/b8-3b/windows-final/tutorials/client-std-o0/program.xiao",
+        "bytes": 342,
+        "sha256": "06fa18ba3502a11b584284cff2d43b8e931abd0be93dac3339dd98130180dfb6"
+      }
+    },
+    {
+      "case": "client-std-o3",
+      "binary": {
+        "bytes": 2839552,
+        "path": "target/b8-3b/windows-final/tutorials/client-std-o3/program.exe",
+        "sha256": "cc671ed1c9d92ccc4e393cd5a2a429f6ca706ac3de5ca40ef59b25ae3ad37078"
+      },
+      "components": [
+        "args",
+        "concurrency",
+        "containers",
+        "env",
+        "http",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "dependencies": [
+        "ADVAPI32.dll",
+        "IPHLPAPI.DLL",
+        "KERNEL32.dll",
+        "WS2_32.dll",
+        "api-ms-win-core-synch-l1-2-0.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll",
+        "bcrypt.dll",
+        "bcryptprimitives.dll",
+        "kernel32.dll",
+        "ntdll.dll",
+        "ws2_32.dll"
+      ],
+      "llvm": {
+        "bytes": 169136,
+        "path": "target/b8-3b/windows-final/tutorials/client-std-o3/program.ll",
+        "sha256": "30dd72352f42351bf2aa71049cebd252d212e12b8902b6dc078b5eaf3fd729a4"
+      },
+      "map": {
+        "bytes": 4250531,
+        "path": "target/b8-3b/windows-final/tutorials/client-std-o3/program.exe.map",
+        "sha256": "1e75948d36cfc41c47673f28e4b6f3b29ba31d975d876fb61e8792fd66d87ba7"
+      },
+      "metadata": {
+        "generator_version": 33,
+        "pointer_width": 64,
+        "required_capabilities": 8,
+        "required_features": 0,
+        "runtime_abi_max": 65561,
+        "runtime_abi_min": 65561,
+        "stdlib": {
+          "language_version": "0.1.0",
+          "runtime_abi_major": 1,
+          "runtime_abi_minor": 25,
+          "stdlib_interface_version": 1,
+          "target": "portable"
+        },
+        "target": "x86_64-pc-windows-msvc",
+        "version": 1
+      },
+      "runtime": {
+        "bytes": 47735970,
+        "path": "target/b8-3b/runtime-release/release/xiao_runtime.lib",
+        "sha256": "4212aa043e30db3c520cc919fd274c3cb38428d83cc780087ebcac02f8804313"
+      },
+      "symbols": [
+        "xiao_runtime_abi_is_compatible",
+        "xiao_runtime_args_argv",
+        "xiao_runtime_array_new",
+        "xiao_runtime_concurrency_cancellation_check",
+        "xiao_runtime_env_run_native",
+        "xiao_runtime_error_attach_span",
+        "xiao_runtime_error_checkpoint_begin",
+        "xiao_runtime_error_checkpoint_finish",
+        "xiao_runtime_error_checkpoint_reset",
+        "xiao_runtime_error_class",
+        "xiao_runtime_error_clear",
+        "xiao_runtime_error_exit_code",
+        "xiao_runtime_error_push_native_frame",
+        "xiao_runtime_error_report",
+        "xiao_runtime_fatal_abi",
+        "xiao_runtime_http_client_close",
+        "xiao_runtime_http_client_open",
+        "xiao_runtime_http_request",
+        "xiao_runtime_http_response_body",
+        "xiao_runtime_http_response_close",
+        "xiao_runtime_http_response_status",
+        "xiao_runtime_language_context_set",
+        "xiao_runtime_print_values_with_capabilities",
+        "xiao_runtime_release",
+        "xiao_runtime_release_trace_begin",
+        "xiao_runtime_release_trace_flush",
+        "xiao_runtime_retain",
+        "xiao_runtime_string_new",
+        "xiao_runtime_value_array_owned",
+        "xiao_runtime_value_copy",
+        "xiao_runtime_value_int",
+        "xiao_runtime_value_iter_get",
+        "xiao_runtime_value_iter_len",
+        "xiao_runtime_value_none",
+        "xiao_runtime_value_release_strong",
+        "xiao_runtime_value_str_owned",
+        "xiao_runtime_weak_release",
+        "xiao_runtime_weak_retain"
+      ],
+      "verification": "complete",
+      "run": {
+        "binary": {
+          "bytes": 2839552,
+          "path": "target/b8-3b/windows-final/tutorials/client-std-o3/program.exe",
+          "sha256": "cc671ed1c9d92ccc4e393cd5a2a429f6ca706ac3de5ca40ef59b25ae3ad37078"
+        },
+        "exit": 0,
+        "stderr": {
+          "bytes": 0,
+          "path": "target/b8-3b/windows-final/tutorials/client-std-o3/stderr.bin",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 6,
+          "path": "target/b8-3b/windows-final/tutorials/client-std-o3/stdout.bin",
+          "sha256": "78491e53475aa935c94b8574752a549e7a12560cf513e9e57bad38edad03fad4"
+        }
+      },
+      "fixture_map": null,
+      "source": {
+        "path": "target/b8-3b/windows-final/tutorials/client-std-o3/program.xiao",
+        "bytes": 342,
+        "sha256": "06fa18ba3502a11b584284cff2d43b8e931abd0be93dac3339dd98130180dfb6"
+      }
+    },
+    {
+      "case": "client-stdlib-o0",
+      "binary": {
+        "bytes": 2842624,
+        "path": "target/b8-3b/windows-final/tutorials/client-stdlib-o0/program.exe",
+        "sha256": "663adcf9f6f753878fc2e6ced23eb0a4bb8587e2094363de98df8260edc808e5"
+      },
+      "components": [
+        "args",
+        "concurrency",
+        "containers",
+        "env",
+        "http",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "dependencies": [
+        "ADVAPI32.dll",
+        "IPHLPAPI.DLL",
+        "KERNEL32.dll",
+        "WS2_32.dll",
+        "api-ms-win-core-synch-l1-2-0.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll",
+        "bcrypt.dll",
+        "bcryptprimitives.dll",
+        "kernel32.dll",
+        "ntdll.dll",
+        "ws2_32.dll"
+      ],
+      "llvm": {
+        "bytes": 169136,
+        "path": "target/b8-3b/windows-final/tutorials/client-stdlib-o0/program.ll",
+        "sha256": "5687f10ee758cb5ecc8fe79c44e4353165bd5244ef0284b76a76609c1b87a9f4"
+      },
+      "map": {
+        "bytes": 4253053,
+        "path": "target/b8-3b/windows-final/tutorials/client-stdlib-o0/program.exe.map",
+        "sha256": "a929fd207a7ca591965e7b1866fd6dcb146dee52d9088a4e36e7b11828ada5ed"
+      },
+      "metadata": {
+        "generator_version": 33,
+        "pointer_width": 64,
+        "required_capabilities": 8,
+        "required_features": 0,
+        "runtime_abi_max": 65561,
+        "runtime_abi_min": 65561,
+        "stdlib": {
+          "language_version": "0.1.0",
+          "runtime_abi_major": 1,
+          "runtime_abi_minor": 25,
+          "stdlib_interface_version": 1,
+          "target": "portable"
+        },
+        "target": "x86_64-pc-windows-msvc",
+        "version": 1
+      },
+      "runtime": {
+        "bytes": 47735970,
+        "path": "target/b8-3b/runtime-release/release/xiao_runtime.lib",
+        "sha256": "4212aa043e30db3c520cc919fd274c3cb38428d83cc780087ebcac02f8804313"
+      },
+      "symbols": [
+        "xiao_runtime_abi_is_compatible",
+        "xiao_runtime_args_argv",
+        "xiao_runtime_array_new",
+        "xiao_runtime_concurrency_cancellation_check",
+        "xiao_runtime_env_run_native",
+        "xiao_runtime_error_attach_span",
+        "xiao_runtime_error_checkpoint_begin",
+        "xiao_runtime_error_checkpoint_finish",
+        "xiao_runtime_error_checkpoint_reset",
+        "xiao_runtime_error_class",
+        "xiao_runtime_error_clear",
+        "xiao_runtime_error_exit_code",
+        "xiao_runtime_error_push_native_frame",
+        "xiao_runtime_error_report",
+        "xiao_runtime_fatal_abi",
+        "xiao_runtime_http_client_close",
+        "xiao_runtime_http_client_open",
+        "xiao_runtime_http_request",
+        "xiao_runtime_http_response_body",
+        "xiao_runtime_http_response_close",
+        "xiao_runtime_http_response_status",
+        "xiao_runtime_language_context_set",
+        "xiao_runtime_print_values_with_capabilities",
+        "xiao_runtime_release",
+        "xiao_runtime_release_trace_begin",
+        "xiao_runtime_release_trace_flush",
+        "xiao_runtime_retain",
+        "xiao_runtime_string_new",
+        "xiao_runtime_value_array_owned",
+        "xiao_runtime_value_copy",
+        "xiao_runtime_value_int",
+        "xiao_runtime_value_iter_get",
+        "xiao_runtime_value_iter_len",
+        "xiao_runtime_value_none",
+        "xiao_runtime_value_release_strong",
+        "xiao_runtime_value_str_owned",
+        "xiao_runtime_weak_release",
+        "xiao_runtime_weak_retain"
+      ],
+      "verification": "complete",
+      "run": {
+        "binary": {
+          "bytes": 2842624,
+          "path": "target/b8-3b/windows-final/tutorials/client-stdlib-o0/program.exe",
+          "sha256": "663adcf9f6f753878fc2e6ced23eb0a4bb8587e2094363de98df8260edc808e5"
+        },
+        "exit": 0,
+        "stderr": {
+          "bytes": 0,
+          "path": "target/b8-3b/windows-final/tutorials/client-stdlib-o0/stderr.bin",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 6,
+          "path": "target/b8-3b/windows-final/tutorials/client-stdlib-o0/stdout.bin",
+          "sha256": "78491e53475aa935c94b8574752a549e7a12560cf513e9e57bad38edad03fad4"
+        }
+      },
+      "fixture_map": null,
+      "source": {
+        "path": "target/b8-3b/windows-final/tutorials/client-stdlib-o0/program.xiao",
+        "bytes": 348,
+        "sha256": "e0360947b971334ff014b552e6c0c96cf4b551cae49868fc1069858e0b553835"
+      }
+    },
+    {
+      "case": "client-stdlib-o3",
+      "binary": {
+        "bytes": 2839552,
+        "path": "target/b8-3b/windows-final/tutorials/client-stdlib-o3/program.exe",
+        "sha256": "53068e4f8ea367d91e5124ea8ac1c458d7d5ccb03f2bc2369c59c8c33be70cf3"
+      },
+      "components": [
+        "args",
+        "concurrency",
+        "containers",
+        "env",
+        "http",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "dependencies": [
+        "ADVAPI32.dll",
+        "IPHLPAPI.DLL",
+        "KERNEL32.dll",
+        "WS2_32.dll",
+        "api-ms-win-core-synch-l1-2-0.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll",
+        "bcrypt.dll",
+        "bcryptprimitives.dll",
+        "kernel32.dll",
+        "ntdll.dll",
+        "ws2_32.dll"
+      ],
+      "llvm": {
+        "bytes": 169136,
+        "path": "target/b8-3b/windows-final/tutorials/client-stdlib-o3/program.ll",
+        "sha256": "5687f10ee758cb5ecc8fe79c44e4353165bd5244ef0284b76a76609c1b87a9f4"
+      },
+      "map": {
+        "bytes": 4250554,
+        "path": "target/b8-3b/windows-final/tutorials/client-stdlib-o3/program.exe.map",
+        "sha256": "4939e0913996af3ef1fb4821dcaeeb554863f98d6a3da71e5903e63c6594acc0"
+      },
+      "metadata": {
+        "generator_version": 33,
+        "pointer_width": 64,
+        "required_capabilities": 8,
+        "required_features": 0,
+        "runtime_abi_max": 65561,
+        "runtime_abi_min": 65561,
+        "stdlib": {
+          "language_version": "0.1.0",
+          "runtime_abi_major": 1,
+          "runtime_abi_minor": 25,
+          "stdlib_interface_version": 1,
+          "target": "portable"
+        },
+        "target": "x86_64-pc-windows-msvc",
+        "version": 1
+      },
+      "runtime": {
+        "bytes": 47735970,
+        "path": "target/b8-3b/runtime-release/release/xiao_runtime.lib",
+        "sha256": "4212aa043e30db3c520cc919fd274c3cb38428d83cc780087ebcac02f8804313"
+      },
+      "symbols": [
+        "xiao_runtime_abi_is_compatible",
+        "xiao_runtime_args_argv",
+        "xiao_runtime_array_new",
+        "xiao_runtime_concurrency_cancellation_check",
+        "xiao_runtime_env_run_native",
+        "xiao_runtime_error_attach_span",
+        "xiao_runtime_error_checkpoint_begin",
+        "xiao_runtime_error_checkpoint_finish",
+        "xiao_runtime_error_checkpoint_reset",
+        "xiao_runtime_error_class",
+        "xiao_runtime_error_clear",
+        "xiao_runtime_error_exit_code",
+        "xiao_runtime_error_push_native_frame",
+        "xiao_runtime_error_report",
+        "xiao_runtime_fatal_abi",
+        "xiao_runtime_http_client_close",
+        "xiao_runtime_http_client_open",
+        "xiao_runtime_http_request",
+        "xiao_runtime_http_response_body",
+        "xiao_runtime_http_response_close",
+        "xiao_runtime_http_response_status",
+        "xiao_runtime_language_context_set",
+        "xiao_runtime_print_values_with_capabilities",
+        "xiao_runtime_release",
+        "xiao_runtime_release_trace_begin",
+        "xiao_runtime_release_trace_flush",
+        "xiao_runtime_retain",
+        "xiao_runtime_string_new",
+        "xiao_runtime_value_array_owned",
+        "xiao_runtime_value_copy",
+        "xiao_runtime_value_int",
+        "xiao_runtime_value_iter_get",
+        "xiao_runtime_value_iter_len",
+        "xiao_runtime_value_none",
+        "xiao_runtime_value_release_strong",
+        "xiao_runtime_value_str_owned",
+        "xiao_runtime_weak_release",
+        "xiao_runtime_weak_retain"
+      ],
+      "verification": "complete",
+      "run": {
+        "binary": {
+          "bytes": 2839552,
+          "path": "target/b8-3b/windows-final/tutorials/client-stdlib-o3/program.exe",
+          "sha256": "53068e4f8ea367d91e5124ea8ac1c458d7d5ccb03f2bc2369c59c8c33be70cf3"
+        },
+        "exit": 0,
+        "stderr": {
+          "bytes": 0,
+          "path": "target/b8-3b/windows-final/tutorials/client-stdlib-o3/stderr.bin",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 6,
+          "path": "target/b8-3b/windows-final/tutorials/client-stdlib-o3/stdout.bin",
+          "sha256": "78491e53475aa935c94b8574752a549e7a12560cf513e9e57bad38edad03fad4"
+        }
+      },
+      "fixture_map": null,
+      "source": {
+        "path": "target/b8-3b/windows-final/tutorials/client-stdlib-o3/program.xiao",
+        "bytes": 348,
+        "sha256": "e0360947b971334ff014b552e6c0c96cf4b551cae49868fc1069858e0b553835"
+      }
+    },
+    {
+      "case": "client-tls-std-o0",
+      "binary": {
+        "bytes": 2842624,
+        "path": "target/b8-3b/windows-final/tutorials/client-tls-std-o0/program.exe",
+        "sha256": "2485d8e6ff8758eb2950991aaf8305c5210a535cfac682c1c430e168051966ed"
+      },
+      "components": [
+        "args",
+        "concurrency",
+        "containers",
+        "env",
+        "http",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "dependencies": [
+        "ADVAPI32.dll",
+        "IPHLPAPI.DLL",
+        "KERNEL32.dll",
+        "WS2_32.dll",
+        "api-ms-win-core-synch-l1-2-0.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll",
+        "bcrypt.dll",
+        "bcryptprimitives.dll",
+        "kernel32.dll",
+        "ntdll.dll",
+        "ws2_32.dll"
+      ],
+      "llvm": {
+        "bytes": 169160,
+        "path": "target/b8-3b/windows-final/tutorials/client-tls-std-o0/program.ll",
+        "sha256": "dd8a660a372d831b5f54f90b07dfeb537bd0c60bdd332e1d6366029fbca12ea8"
+      },
+      "map": {
+        "bytes": 4253080,
+        "path": "target/b8-3b/windows-final/tutorials/client-tls-std-o0/program.exe.map",
+        "sha256": "155a5508a50bd7bb9dcd27871ef48495aa12657d72379b9c3d1b76954ed57b95"
+      },
+      "metadata": {
+        "generator_version": 33,
+        "pointer_width": 64,
+        "required_capabilities": 266,
+        "required_features": 0,
+        "runtime_abi_max": 65561,
+        "runtime_abi_min": 65561,
+        "stdlib": {
+          "language_version": "0.1.0",
+          "runtime_abi_major": 1,
+          "runtime_abi_minor": 25,
+          "stdlib_interface_version": 1,
+          "target": "portable"
+        },
+        "target": "x86_64-pc-windows-msvc",
+        "version": 1
+      },
+      "runtime": {
+        "bytes": 47735970,
+        "path": "target/b8-3b/runtime-release/release/xiao_runtime.lib",
+        "sha256": "4212aa043e30db3c520cc919fd274c3cb38428d83cc780087ebcac02f8804313"
+      },
+      "symbols": [
+        "xiao_runtime_abi_is_compatible",
+        "xiao_runtime_args_argv",
+        "xiao_runtime_array_new",
+        "xiao_runtime_concurrency_cancellation_check",
+        "xiao_runtime_env_run_native",
+        "xiao_runtime_error_attach_span",
+        "xiao_runtime_error_checkpoint_begin",
+        "xiao_runtime_error_checkpoint_finish",
+        "xiao_runtime_error_checkpoint_reset",
+        "xiao_runtime_error_class",
+        "xiao_runtime_error_clear",
+        "xiao_runtime_error_exit_code",
+        "xiao_runtime_error_push_native_frame",
+        "xiao_runtime_error_report",
+        "xiao_runtime_fatal_abi",
+        "xiao_runtime_http_client_close",
+        "xiao_runtime_http_client_open",
+        "xiao_runtime_http_request_tls",
+        "xiao_runtime_http_response_body",
+        "xiao_runtime_http_response_close",
+        "xiao_runtime_http_response_status",
+        "xiao_runtime_language_context_set",
+        "xiao_runtime_print_values_with_capabilities",
+        "xiao_runtime_release",
+        "xiao_runtime_release_trace_begin",
+        "xiao_runtime_release_trace_flush",
+        "xiao_runtime_retain",
+        "xiao_runtime_string_new",
+        "xiao_runtime_value_array_owned",
+        "xiao_runtime_value_copy",
+        "xiao_runtime_value_int",
+        "xiao_runtime_value_iter_get",
+        "xiao_runtime_value_iter_len",
+        "xiao_runtime_value_none",
+        "xiao_runtime_value_release_strong",
+        "xiao_runtime_value_str_owned",
+        "xiao_runtime_weak_release",
+        "xiao_runtime_weak_retain"
+      ],
+      "verification": "complete",
+      "run": {
+        "binary": {
+          "bytes": 2902016,
+          "path": "target/b8-3b/windows-final/tutorials/client-tls-std-o0/fixture.exe",
+          "sha256": "c272fe96802dd3acfc59617b1636591707b281e73a51b49fd5da5d2a46703719"
+        },
+        "exit": 0,
+        "stderr": {
+          "bytes": 0,
+          "path": "target/b8-3b/windows-final/tutorials/client-tls-std-o0/stderr.bin",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 6,
+          "path": "target/b8-3b/windows-final/tutorials/client-tls-std-o0/stdout.bin",
+          "sha256": "31debb5515b7c6169d8944cfeed132ea8e7bd3b6e51e3b9644626e00a8ed9924"
+        }
+      },
+      "fixture_map": {
+        "bytes": 4396234,
+        "path": "target/b8-3b/windows-final/tutorials/client-tls-std-o0/fixture.exe.map",
+        "sha256": "e32c4502a22d4923f8e0242fbe51a4b435280fd9768e2272d65155865f3aa510"
+      },
+      "source": {
+        "path": "target/b8-3b/windows-final/tutorials/client-tls-std-o0/program.xiao",
+        "bytes": 346,
+        "sha256": "aa18c82f2ab9a1514b4f4d8adff62f0566e7f2a343156ae5e9e40f71d7911caa"
+      }
+    },
+    {
+      "case": "client-tls-std-o3",
+      "binary": {
+        "bytes": 2839552,
+        "path": "target/b8-3b/windows-final/tutorials/client-tls-std-o3/program.exe",
+        "sha256": "b2d3f7f7035a8792670d9eb3161e13d76ad733a53fadda3da4166f2b10c63dfa"
+      },
+      "components": [
+        "args",
+        "concurrency",
+        "containers",
+        "env",
+        "http",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "dependencies": [
+        "ADVAPI32.dll",
+        "IPHLPAPI.DLL",
+        "KERNEL32.dll",
+        "WS2_32.dll",
+        "api-ms-win-core-synch-l1-2-0.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll",
+        "bcrypt.dll",
+        "bcryptprimitives.dll",
+        "kernel32.dll",
+        "ntdll.dll",
+        "ws2_32.dll"
+      ],
+      "llvm": {
+        "bytes": 169160,
+        "path": "target/b8-3b/windows-final/tutorials/client-tls-std-o3/program.ll",
+        "sha256": "dd8a660a372d831b5f54f90b07dfeb537bd0c60bdd332e1d6366029fbca12ea8"
+      },
+      "map": {
+        "bytes": 4250581,
+        "path": "target/b8-3b/windows-final/tutorials/client-tls-std-o3/program.exe.map",
+        "sha256": "7b6afe88d0d8ef4b784f41ca84db474b2242bf4a2211a3fec37ab5d79724e1ad"
+      },
+      "metadata": {
+        "generator_version": 33,
+        "pointer_width": 64,
+        "required_capabilities": 266,
+        "required_features": 0,
+        "runtime_abi_max": 65561,
+        "runtime_abi_min": 65561,
+        "stdlib": {
+          "language_version": "0.1.0",
+          "runtime_abi_major": 1,
+          "runtime_abi_minor": 25,
+          "stdlib_interface_version": 1,
+          "target": "portable"
+        },
+        "target": "x86_64-pc-windows-msvc",
+        "version": 1
+      },
+      "runtime": {
+        "bytes": 47735970,
+        "path": "target/b8-3b/runtime-release/release/xiao_runtime.lib",
+        "sha256": "4212aa043e30db3c520cc919fd274c3cb38428d83cc780087ebcac02f8804313"
+      },
+      "symbols": [
+        "xiao_runtime_abi_is_compatible",
+        "xiao_runtime_args_argv",
+        "xiao_runtime_array_new",
+        "xiao_runtime_concurrency_cancellation_check",
+        "xiao_runtime_env_run_native",
+        "xiao_runtime_error_attach_span",
+        "xiao_runtime_error_checkpoint_begin",
+        "xiao_runtime_error_checkpoint_finish",
+        "xiao_runtime_error_checkpoint_reset",
+        "xiao_runtime_error_class",
+        "xiao_runtime_error_clear",
+        "xiao_runtime_error_exit_code",
+        "xiao_runtime_error_push_native_frame",
+        "xiao_runtime_error_report",
+        "xiao_runtime_fatal_abi",
+        "xiao_runtime_http_client_close",
+        "xiao_runtime_http_client_open",
+        "xiao_runtime_http_request_tls",
+        "xiao_runtime_http_response_body",
+        "xiao_runtime_http_response_close",
+        "xiao_runtime_http_response_status",
+        "xiao_runtime_language_context_set",
+        "xiao_runtime_print_values_with_capabilities",
+        "xiao_runtime_release",
+        "xiao_runtime_release_trace_begin",
+        "xiao_runtime_release_trace_flush",
+        "xiao_runtime_retain",
+        "xiao_runtime_string_new",
+        "xiao_runtime_value_array_owned",
+        "xiao_runtime_value_copy",
+        "xiao_runtime_value_int",
+        "xiao_runtime_value_iter_get",
+        "xiao_runtime_value_iter_len",
+        "xiao_runtime_value_none",
+        "xiao_runtime_value_release_strong",
+        "xiao_runtime_value_str_owned",
+        "xiao_runtime_weak_release",
+        "xiao_runtime_weak_retain"
+      ],
+      "verification": "complete",
+      "run": {
+        "binary": {
+          "bytes": 2898944,
+          "path": "target/b8-3b/windows-final/tutorials/client-tls-std-o3/fixture.exe",
+          "sha256": "ad512de7b02dfb06b82d2ecda33e486d48a8386ec093a8bb20e34903ba873f78"
+        },
+        "exit": 0,
+        "stderr": {
+          "bytes": 0,
+          "path": "target/b8-3b/windows-final/tutorials/client-tls-std-o3/stderr.bin",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 6,
+          "path": "target/b8-3b/windows-final/tutorials/client-tls-std-o3/stdout.bin",
+          "sha256": "31debb5515b7c6169d8944cfeed132ea8e7bd3b6e51e3b9644626e00a8ed9924"
+        }
+      },
+      "fixture_map": {
+        "bytes": 4393735,
+        "path": "target/b8-3b/windows-final/tutorials/client-tls-std-o3/fixture.exe.map",
+        "sha256": "cecc1389fa116f6b06d0b99883ee3d0dfa985341403b8672848f4dc5f124f543"
+      },
+      "source": {
+        "path": "target/b8-3b/windows-final/tutorials/client-tls-std-o3/program.xiao",
+        "bytes": 346,
+        "sha256": "aa18c82f2ab9a1514b4f4d8adff62f0566e7f2a343156ae5e9e40f71d7911caa"
+      }
+    },
+    {
+      "case": "client-tls-stdlib-o0",
+      "binary": {
+        "bytes": 2842624,
+        "path": "target/b8-3b/windows-final/tutorials/client-tls-stdlib-o0/program.exe",
+        "sha256": "4e51a27f70248ef32a46569ba2d25c5bbcd4487e09186e7ed7a25b876a6ae326"
+      },
+      "components": [
+        "args",
+        "concurrency",
+        "containers",
+        "env",
+        "http",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "dependencies": [
+        "ADVAPI32.dll",
+        "IPHLPAPI.DLL",
+        "KERNEL32.dll",
+        "WS2_32.dll",
+        "api-ms-win-core-synch-l1-2-0.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll",
+        "bcrypt.dll",
+        "bcryptprimitives.dll",
+        "kernel32.dll",
+        "ntdll.dll",
+        "ws2_32.dll"
+      ],
+      "llvm": {
+        "bytes": 169160,
+        "path": "target/b8-3b/windows-final/tutorials/client-tls-stdlib-o0/program.ll",
+        "sha256": "fa089bd55493ff076853a8e8d1c7a6b92760e51dba0a87749383689b51e9035a"
+      },
+      "map": {
+        "bytes": 4253080,
+        "path": "target/b8-3b/windows-final/tutorials/client-tls-stdlib-o0/program.exe.map",
+        "sha256": "deb9808ba7477e31c26e521d355d0aa34632ada086a4e9af526377f7bdfbd7e4"
+      },
+      "metadata": {
+        "generator_version": 33,
+        "pointer_width": 64,
+        "required_capabilities": 266,
+        "required_features": 0,
+        "runtime_abi_max": 65561,
+        "runtime_abi_min": 65561,
+        "stdlib": {
+          "language_version": "0.1.0",
+          "runtime_abi_major": 1,
+          "runtime_abi_minor": 25,
+          "stdlib_interface_version": 1,
+          "target": "portable"
+        },
+        "target": "x86_64-pc-windows-msvc",
+        "version": 1
+      },
+      "runtime": {
+        "bytes": 47735970,
+        "path": "target/b8-3b/runtime-release/release/xiao_runtime.lib",
+        "sha256": "4212aa043e30db3c520cc919fd274c3cb38428d83cc780087ebcac02f8804313"
+      },
+      "symbols": [
+        "xiao_runtime_abi_is_compatible",
+        "xiao_runtime_args_argv",
+        "xiao_runtime_array_new",
+        "xiao_runtime_concurrency_cancellation_check",
+        "xiao_runtime_env_run_native",
+        "xiao_runtime_error_attach_span",
+        "xiao_runtime_error_checkpoint_begin",
+        "xiao_runtime_error_checkpoint_finish",
+        "xiao_runtime_error_checkpoint_reset",
+        "xiao_runtime_error_class",
+        "xiao_runtime_error_clear",
+        "xiao_runtime_error_exit_code",
+        "xiao_runtime_error_push_native_frame",
+        "xiao_runtime_error_report",
+        "xiao_runtime_fatal_abi",
+        "xiao_runtime_http_client_close",
+        "xiao_runtime_http_client_open",
+        "xiao_runtime_http_request_tls",
+        "xiao_runtime_http_response_body",
+        "xiao_runtime_http_response_close",
+        "xiao_runtime_http_response_status",
+        "xiao_runtime_language_context_set",
+        "xiao_runtime_print_values_with_capabilities",
+        "xiao_runtime_release",
+        "xiao_runtime_release_trace_begin",
+        "xiao_runtime_release_trace_flush",
+        "xiao_runtime_retain",
+        "xiao_runtime_string_new",
+        "xiao_runtime_value_array_owned",
+        "xiao_runtime_value_copy",
+        "xiao_runtime_value_int",
+        "xiao_runtime_value_iter_get",
+        "xiao_runtime_value_iter_len",
+        "xiao_runtime_value_none",
+        "xiao_runtime_value_release_strong",
+        "xiao_runtime_value_str_owned",
+        "xiao_runtime_weak_release",
+        "xiao_runtime_weak_retain"
+      ],
+      "verification": "complete",
+      "run": {
+        "binary": {
+          "bytes": 2902016,
+          "path": "target/b8-3b/windows-final/tutorials/client-tls-stdlib-o0/fixture.exe",
+          "sha256": "6b12f8f02d61741cde7c31c8afba6ef1ad29a0a95082881ea9f932552c329eba"
+        },
+        "exit": 0,
+        "stderr": {
+          "bytes": 0,
+          "path": "target/b8-3b/windows-final/tutorials/client-tls-stdlib-o0/stderr.bin",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 6,
+          "path": "target/b8-3b/windows-final/tutorials/client-tls-stdlib-o0/stdout.bin",
+          "sha256": "31debb5515b7c6169d8944cfeed132ea8e7bd3b6e51e3b9644626e00a8ed9924"
+        }
+      },
+      "fixture_map": {
+        "bytes": 4396234,
+        "path": "target/b8-3b/windows-final/tutorials/client-tls-stdlib-o0/fixture.exe.map",
+        "sha256": "571fe41f05e3edf2e4b27f0bef6261854776c445e85e6529ea623aa60ea9f87e"
+      },
+      "source": {
+        "path": "target/b8-3b/windows-final/tutorials/client-tls-stdlib-o0/program.xiao",
+        "bytes": 352,
+        "sha256": "d5ddb3ba712db134363c9a42bdc8be28f13c551d0a0ae7bd8923369a619d1121"
+      }
+    },
+    {
+      "case": "client-tls-stdlib-o3",
+      "binary": {
+        "bytes": 2839552,
+        "path": "target/b8-3b/windows-final/tutorials/client-tls-stdlib-o3/program.exe",
+        "sha256": "870026afe7b2be28dc4a51499f5511b2cfed17d0a2364f1300b73ba01562a1b7"
+      },
+      "components": [
+        "args",
+        "concurrency",
+        "containers",
+        "env",
+        "http",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "dependencies": [
+        "ADVAPI32.dll",
+        "IPHLPAPI.DLL",
+        "KERNEL32.dll",
+        "WS2_32.dll",
+        "api-ms-win-core-synch-l1-2-0.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll",
+        "bcrypt.dll",
+        "bcryptprimitives.dll",
+        "kernel32.dll",
+        "ntdll.dll",
+        "ws2_32.dll"
+      ],
+      "llvm": {
+        "bytes": 169160,
+        "path": "target/b8-3b/windows-final/tutorials/client-tls-stdlib-o3/program.ll",
+        "sha256": "fa089bd55493ff076853a8e8d1c7a6b92760e51dba0a87749383689b51e9035a"
+      },
+      "map": {
+        "bytes": 4250581,
+        "path": "target/b8-3b/windows-final/tutorials/client-tls-stdlib-o3/program.exe.map",
+        "sha256": "674fac21904d3199452a60b51ebbacc1c9c09d739998e79ddbc925ac8cd582d5"
+      },
+      "metadata": {
+        "generator_version": 33,
+        "pointer_width": 64,
+        "required_capabilities": 266,
+        "required_features": 0,
+        "runtime_abi_max": 65561,
+        "runtime_abi_min": 65561,
+        "stdlib": {
+          "language_version": "0.1.0",
+          "runtime_abi_major": 1,
+          "runtime_abi_minor": 25,
+          "stdlib_interface_version": 1,
+          "target": "portable"
+        },
+        "target": "x86_64-pc-windows-msvc",
+        "version": 1
+      },
+      "runtime": {
+        "bytes": 47735970,
+        "path": "target/b8-3b/runtime-release/release/xiao_runtime.lib",
+        "sha256": "4212aa043e30db3c520cc919fd274c3cb38428d83cc780087ebcac02f8804313"
+      },
+      "symbols": [
+        "xiao_runtime_abi_is_compatible",
+        "xiao_runtime_args_argv",
+        "xiao_runtime_array_new",
+        "xiao_runtime_concurrency_cancellation_check",
+        "xiao_runtime_env_run_native",
+        "xiao_runtime_error_attach_span",
+        "xiao_runtime_error_checkpoint_begin",
+        "xiao_runtime_error_checkpoint_finish",
+        "xiao_runtime_error_checkpoint_reset",
+        "xiao_runtime_error_class",
+        "xiao_runtime_error_clear",
+        "xiao_runtime_error_exit_code",
+        "xiao_runtime_error_push_native_frame",
+        "xiao_runtime_error_report",
+        "xiao_runtime_fatal_abi",
+        "xiao_runtime_http_client_close",
+        "xiao_runtime_http_client_open",
+        "xiao_runtime_http_request_tls",
+        "xiao_runtime_http_response_body",
+        "xiao_runtime_http_response_close",
+        "xiao_runtime_http_response_status",
+        "xiao_runtime_language_context_set",
+        "xiao_runtime_print_values_with_capabilities",
+        "xiao_runtime_release",
+        "xiao_runtime_release_trace_begin",
+        "xiao_runtime_release_trace_flush",
+        "xiao_runtime_retain",
+        "xiao_runtime_string_new",
+        "xiao_runtime_value_array_owned",
+        "xiao_runtime_value_copy",
+        "xiao_runtime_value_int",
+        "xiao_runtime_value_iter_get",
+        "xiao_runtime_value_iter_len",
+        "xiao_runtime_value_none",
+        "xiao_runtime_value_release_strong",
+        "xiao_runtime_value_str_owned",
+        "xiao_runtime_weak_release",
+        "xiao_runtime_weak_retain"
+      ],
+      "verification": "complete",
+      "run": {
+        "binary": {
+          "bytes": 2898944,
+          "path": "target/b8-3b/windows-final/tutorials/client-tls-stdlib-o3/fixture.exe",
+          "sha256": "f8fc23546fe38cfacc6514b60526a33e269eb2dfd3d6295547a7b741ec2c76d6"
+        },
+        "exit": 0,
+        "stderr": {
+          "bytes": 0,
+          "path": "target/b8-3b/windows-final/tutorials/client-tls-stdlib-o3/stderr.bin",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 6,
+          "path": "target/b8-3b/windows-final/tutorials/client-tls-stdlib-o3/stdout.bin",
+          "sha256": "31debb5515b7c6169d8944cfeed132ea8e7bd3b6e51e3b9644626e00a8ed9924"
+        }
+      },
+      "fixture_map": {
+        "bytes": 4393735,
+        "path": "target/b8-3b/windows-final/tutorials/client-tls-stdlib-o3/fixture.exe.map",
+        "sha256": "9970f83220351ae7b03e04ae1633d612030491b5b867e92c8c091031e82e18bc"
+      },
+      "source": {
+        "path": "target/b8-3b/windows-final/tutorials/client-tls-stdlib-o3/program.xiao",
+        "bytes": 352,
+        "sha256": "d5ddb3ba712db134363c9a42bdc8be28f13c551d0a0ae7bd8923369a619d1121"
+      }
+    },
+    {
+      "case": "server-std-o0",
+      "binary": {
+        "bytes": 3154944,
+        "path": "target/b8-3b/windows-final/tutorials/server-std-o0/program.exe",
+        "sha256": "1010bbd1e7e707e590f2b1a68640c1901cdbd4ab11c2a5e40ba067842f6a6003"
+      },
+      "components": [
+        "concurrency",
+        "containers",
+        "env",
+        "http",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "dependencies": [
+        "ADVAPI32.dll",
+        "IPHLPAPI.DLL",
+        "KERNEL32.dll",
+        "WS2_32.dll",
+        "api-ms-win-core-synch-l1-2-0.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll",
+        "bcrypt.dll",
+        "bcryptprimitives.dll",
+        "kernel32.dll",
+        "ntdll.dll",
+        "ws2_32.dll"
+      ],
+      "llvm": {
+        "bytes": 184967,
+        "path": "target/b8-3b/windows-final/tutorials/server-std-o0/program.ll",
+        "sha256": "c7a2dbf58c8abbbdc39ff55912c0a9216dd10c26f0a543a95f0389d1300ebde7"
+      },
+      "map": {
+        "bytes": 4618594,
+        "path": "target/b8-3b/windows-final/tutorials/server-std-o0/program.exe.map",
+        "sha256": "a2e01b7ce32f4690df17e18b7da94548f55cc4e4b0ca996aa2477ef361ec2910"
+      },
+      "metadata": {
+        "generator_version": 33,
+        "pointer_width": 64,
+        "required_capabilities": 8,
+        "required_features": 0,
+        "runtime_abi_max": 65561,
+        "runtime_abi_min": 65561,
+        "stdlib": {
+          "language_version": "0.1.0",
+          "runtime_abi_major": 1,
+          "runtime_abi_minor": 25,
+          "stdlib_interface_version": 1,
+          "target": "portable"
+        },
+        "target": "x86_64-pc-windows-msvc",
+        "version": 1
+      },
+      "runtime": {
+        "bytes": 47735970,
+        "path": "target/b8-3b/runtime-release/release/xiao_runtime.lib",
+        "sha256": "4212aa043e30db3c520cc919fd274c3cb38428d83cc780087ebcac02f8804313"
+      },
+      "symbols": [
+        "xiao_runtime_abi_is_compatible",
+        "xiao_runtime_array_new",
+        "xiao_runtime_concurrency_cancellation_check",
+        "xiao_runtime_env_run_native",
+        "xiao_runtime_error_attach_span",
+        "xiao_runtime_error_checkpoint_begin",
+        "xiao_runtime_error_checkpoint_finish",
+        "xiao_runtime_error_checkpoint_reset",
+        "xiao_runtime_error_class",
+        "xiao_runtime_error_clear",
+        "xiao_runtime_error_exit_code",
+        "xiao_runtime_error_push_native_frame",
+        "xiao_runtime_error_report",
+        "xiao_runtime_fatal_abi",
+        "xiao_runtime_http_request_method",
+        "xiao_runtime_http_request_path",
+        "xiao_runtime_http_server_close",
+        "xiao_runtime_http_server_discard",
+        "xiao_runtime_http_server_listen",
+        "xiao_runtime_http_server_next",
+        "xiao_runtime_http_server_reply",
+        "xiao_runtime_language_context_set",
+        "xiao_runtime_print_values_with_capabilities",
+        "xiao_runtime_release",
+        "xiao_runtime_release_trace_begin",
+        "xiao_runtime_release_trace_flush",
+        "xiao_runtime_retain",
+        "xiao_runtime_string_new",
+        "xiao_runtime_value_array_owned",
+        "xiao_runtime_value_binary",
+        "xiao_runtime_value_bool",
+        "xiao_runtime_value_copy",
+        "xiao_runtime_value_int",
+        "xiao_runtime_value_none",
+        "xiao_runtime_value_release_strong",
+        "xiao_runtime_value_str_owned",
+        "xiao_runtime_weak_release",
+        "xiao_runtime_weak_retain"
+      ],
+      "verification": "complete",
+      "run": {
+        "binary": {
+          "bytes": 3215360,
+          "path": "target/b8-3b/windows-final/tutorials/server-std-o0/fixture.exe",
+          "sha256": "2bf53e6e0df9289a0fe0f5c7de9243584f1684cb116eca7466506117f6412403"
+        },
+        "exit": 0,
+        "stderr": {
+          "bytes": 0,
+          "path": "target/b8-3b/windows-final/tutorials/server-std-o0/stderr.bin",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 14,
+          "path": "target/b8-3b/windows-final/tutorials/server-std-o0/stdout.bin",
+          "sha256": "6067324586b08b9afa2cb7593f35da51ec90f074687404470a56736ee1efb711"
+        }
+      },
+      "fixture_map": {
+        "bytes": 4773311,
+        "path": "target/b8-3b/windows-final/tutorials/server-std-o0/fixture.exe.map",
+        "sha256": "296ac20b39146dabe5eb2258096253a11166c6ec1ccd6b321396bcb1deebc065"
+      },
+      "source": {
+        "path": "target/b8-3b/windows-final/tutorials/server-std-o0/program.xiao",
+        "bytes": 610,
+        "sha256": "1f339e3cc3657721d1fa5057a38cb42cf9ba4b892e2041dece5dc58d7dc00ba2"
+      }
+    },
+    {
+      "case": "server-std-o3",
+      "binary": {
+        "bytes": 3146752,
+        "path": "target/b8-3b/windows-final/tutorials/server-std-o3/program.exe",
+        "sha256": "9aa9c2c8a156cf7cfcb98b8b5b22915f091c4086bcaea0a857950732bfe06cf3"
+      },
+      "components": [
+        "concurrency",
+        "containers",
+        "env",
+        "http",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "dependencies": [
+        "ADVAPI32.dll",
+        "IPHLPAPI.DLL",
+        "KERNEL32.dll",
+        "WS2_32.dll",
+        "api-ms-win-core-synch-l1-2-0.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll",
+        "bcrypt.dll",
+        "bcryptprimitives.dll",
+        "kernel32.dll",
+        "ntdll.dll",
+        "ws2_32.dll"
+      ],
+      "llvm": {
+        "bytes": 184967,
+        "path": "target/b8-3b/windows-final/tutorials/server-std-o3/program.ll",
+        "sha256": "c7a2dbf58c8abbbdc39ff55912c0a9216dd10c26f0a543a95f0389d1300ebde7"
+      },
+      "map": {
+        "bytes": 4615619,
+        "path": "target/b8-3b/windows-final/tutorials/server-std-o3/program.exe.map",
+        "sha256": "4ab2464011c2214b8231b9a48f7b4e8ef0c26e1db57930a3b53350286724eafd"
+      },
+      "metadata": {
+        "generator_version": 33,
+        "pointer_width": 64,
+        "required_capabilities": 8,
+        "required_features": 0,
+        "runtime_abi_max": 65561,
+        "runtime_abi_min": 65561,
+        "stdlib": {
+          "language_version": "0.1.0",
+          "runtime_abi_major": 1,
+          "runtime_abi_minor": 25,
+          "stdlib_interface_version": 1,
+          "target": "portable"
+        },
+        "target": "x86_64-pc-windows-msvc",
+        "version": 1
+      },
+      "runtime": {
+        "bytes": 47735970,
+        "path": "target/b8-3b/runtime-release/release/xiao_runtime.lib",
+        "sha256": "4212aa043e30db3c520cc919fd274c3cb38428d83cc780087ebcac02f8804313"
+      },
+      "symbols": [
+        "xiao_runtime_abi_is_compatible",
+        "xiao_runtime_array_new",
+        "xiao_runtime_concurrency_cancellation_check",
+        "xiao_runtime_env_run_native",
+        "xiao_runtime_error_attach_span",
+        "xiao_runtime_error_checkpoint_begin",
+        "xiao_runtime_error_checkpoint_finish",
+        "xiao_runtime_error_checkpoint_reset",
+        "xiao_runtime_error_class",
+        "xiao_runtime_error_clear",
+        "xiao_runtime_error_exit_code",
+        "xiao_runtime_error_push_native_frame",
+        "xiao_runtime_error_report",
+        "xiao_runtime_fatal_abi",
+        "xiao_runtime_http_request_method",
+        "xiao_runtime_http_request_path",
+        "xiao_runtime_http_server_close",
+        "xiao_runtime_http_server_discard",
+        "xiao_runtime_http_server_listen",
+        "xiao_runtime_http_server_next",
+        "xiao_runtime_http_server_reply",
+        "xiao_runtime_language_context_set",
+        "xiao_runtime_print_values_with_capabilities",
+        "xiao_runtime_release",
+        "xiao_runtime_release_trace_begin",
+        "xiao_runtime_release_trace_flush",
+        "xiao_runtime_retain",
+        "xiao_runtime_string_new",
+        "xiao_runtime_value_array_owned",
+        "xiao_runtime_value_binary",
+        "xiao_runtime_value_bool",
+        "xiao_runtime_value_copy",
+        "xiao_runtime_value_int",
+        "xiao_runtime_value_none",
+        "xiao_runtime_value_release_strong",
+        "xiao_runtime_value_str_owned",
+        "xiao_runtime_weak_release",
+        "xiao_runtime_weak_retain"
+      ],
+      "verification": "complete",
+      "run": {
+        "binary": {
+          "bytes": 3210752,
+          "path": "target/b8-3b/windows-final/tutorials/server-std-o3/fixture.exe",
+          "sha256": "7cb43c1b7043721ddbc663b54caf8f5546c809c7e57ff6af123240504ed80793"
+        },
+        "exit": 0,
+        "stderr": {
+          "bytes": 0,
+          "path": "target/b8-3b/windows-final/tutorials/server-std-o3/stderr.bin",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 14,
+          "path": "target/b8-3b/windows-final/tutorials/server-std-o3/stdout.bin",
+          "sha256": "6067324586b08b9afa2cb7593f35da51ec90f074687404470a56736ee1efb711"
+        }
+      },
+      "fixture_map": {
+        "bytes": 4770336,
+        "path": "target/b8-3b/windows-final/tutorials/server-std-o3/fixture.exe.map",
+        "sha256": "e5fc1d12b10919dfaa6b46d6f37674cf3c9c5c0486397081a70f81a7dbf28982"
+      },
+      "source": {
+        "path": "target/b8-3b/windows-final/tutorials/server-std-o3/program.xiao",
+        "bytes": 610,
+        "sha256": "1f339e3cc3657721d1fa5057a38cb42cf9ba4b892e2041dece5dc58d7dc00ba2"
+      }
+    },
+    {
+      "case": "server-stdlib-o0",
+      "binary": {
+        "bytes": 3154944,
+        "path": "target/b8-3b/windows-final/tutorials/server-stdlib-o0/program.exe",
+        "sha256": "f34d3b5276acbaf54bb1ba88c43b1927562e14842ebf88e3769b116bff0efa70"
+      },
+      "components": [
+        "concurrency",
+        "containers",
+        "env",
+        "http",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "dependencies": [
+        "ADVAPI32.dll",
+        "IPHLPAPI.DLL",
+        "KERNEL32.dll",
+        "WS2_32.dll",
+        "api-ms-win-core-synch-l1-2-0.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll",
+        "bcrypt.dll",
+        "bcryptprimitives.dll",
+        "kernel32.dll",
+        "ntdll.dll",
+        "ws2_32.dll"
+      ],
+      "llvm": {
+        "bytes": 184968,
+        "path": "target/b8-3b/windows-final/tutorials/server-stdlib-o0/program.ll",
+        "sha256": "ed3ad1e27309105b067312c33af7f78d51f1d344058c147afa8ce5f7b97adf75"
+      },
+      "map": {
+        "bytes": 4618594,
+        "path": "target/b8-3b/windows-final/tutorials/server-stdlib-o0/program.exe.map",
+        "sha256": "ee6d5268cf20af353c99fc4dc7a2fb88a853f9f98c646815059f43da5498db41"
+      },
+      "metadata": {
+        "generator_version": 33,
+        "pointer_width": 64,
+        "required_capabilities": 8,
+        "required_features": 0,
+        "runtime_abi_max": 65561,
+        "runtime_abi_min": 65561,
+        "stdlib": {
+          "language_version": "0.1.0",
+          "runtime_abi_major": 1,
+          "runtime_abi_minor": 25,
+          "stdlib_interface_version": 1,
+          "target": "portable"
+        },
+        "target": "x86_64-pc-windows-msvc",
+        "version": 1
+      },
+      "runtime": {
+        "bytes": 47735970,
+        "path": "target/b8-3b/runtime-release/release/xiao_runtime.lib",
+        "sha256": "4212aa043e30db3c520cc919fd274c3cb38428d83cc780087ebcac02f8804313"
+      },
+      "symbols": [
+        "xiao_runtime_abi_is_compatible",
+        "xiao_runtime_array_new",
+        "xiao_runtime_concurrency_cancellation_check",
+        "xiao_runtime_env_run_native",
+        "xiao_runtime_error_attach_span",
+        "xiao_runtime_error_checkpoint_begin",
+        "xiao_runtime_error_checkpoint_finish",
+        "xiao_runtime_error_checkpoint_reset",
+        "xiao_runtime_error_class",
+        "xiao_runtime_error_clear",
+        "xiao_runtime_error_exit_code",
+        "xiao_runtime_error_push_native_frame",
+        "xiao_runtime_error_report",
+        "xiao_runtime_fatal_abi",
+        "xiao_runtime_http_request_method",
+        "xiao_runtime_http_request_path",
+        "xiao_runtime_http_server_close",
+        "xiao_runtime_http_server_discard",
+        "xiao_runtime_http_server_listen",
+        "xiao_runtime_http_server_next",
+        "xiao_runtime_http_server_reply",
+        "xiao_runtime_language_context_set",
+        "xiao_runtime_print_values_with_capabilities",
+        "xiao_runtime_release",
+        "xiao_runtime_release_trace_begin",
+        "xiao_runtime_release_trace_flush",
+        "xiao_runtime_retain",
+        "xiao_runtime_string_new",
+        "xiao_runtime_value_array_owned",
+        "xiao_runtime_value_binary",
+        "xiao_runtime_value_bool",
+        "xiao_runtime_value_copy",
+        "xiao_runtime_value_int",
+        "xiao_runtime_value_none",
+        "xiao_runtime_value_release_strong",
+        "xiao_runtime_value_str_owned",
+        "xiao_runtime_weak_release",
+        "xiao_runtime_weak_retain"
+      ],
+      "verification": "complete",
+      "run": {
+        "binary": {
+          "bytes": 3215360,
+          "path": "target/b8-3b/windows-final/tutorials/server-stdlib-o0/fixture.exe",
+          "sha256": "1063b7998be130faaac4b6e844ea8636b11b18a19942a469f3f4f01d0408236c"
+        },
+        "exit": 0,
+        "stderr": {
+          "bytes": 0,
+          "path": "target/b8-3b/windows-final/tutorials/server-stdlib-o0/stderr.bin",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 14,
+          "path": "target/b8-3b/windows-final/tutorials/server-stdlib-o0/stdout.bin",
+          "sha256": "6067324586b08b9afa2cb7593f35da51ec90f074687404470a56736ee1efb711"
+        }
+      },
+      "fixture_map": {
+        "bytes": 4773311,
+        "path": "target/b8-3b/windows-final/tutorials/server-stdlib-o0/fixture.exe.map",
+        "sha256": "cbb2d9314c323f8edde38d914be4e20eacf603524851085d93a5367e56410fdf"
+      },
+      "source": {
+        "path": "target/b8-3b/windows-final/tutorials/server-stdlib-o0/program.xiao",
+        "bytes": 613,
+        "sha256": "d7e6849dcc79cd1a67fc4d05efedab4020a12513e64b653d9b8c789a9d50588b"
+      }
+    },
+    {
+      "case": "server-stdlib-o3",
+      "binary": {
+        "bytes": 3146752,
+        "path": "target/b8-3b/windows-final/tutorials/server-stdlib-o3/program.exe",
+        "sha256": "2500374833547a13d8693e45ad92acee8435cb39abffbf53fd1fb297e4681eb6"
+      },
+      "components": [
+        "concurrency",
+        "containers",
+        "env",
+        "http",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "dependencies": [
+        "ADVAPI32.dll",
+        "IPHLPAPI.DLL",
+        "KERNEL32.dll",
+        "WS2_32.dll",
+        "api-ms-win-core-synch-l1-2-0.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll",
+        "bcrypt.dll",
+        "bcryptprimitives.dll",
+        "kernel32.dll",
+        "ntdll.dll",
+        "ws2_32.dll"
+      ],
+      "llvm": {
+        "bytes": 184968,
+        "path": "target/b8-3b/windows-final/tutorials/server-stdlib-o3/program.ll",
+        "sha256": "ed3ad1e27309105b067312c33af7f78d51f1d344058c147afa8ce5f7b97adf75"
+      },
+      "map": {
+        "bytes": 4615619,
+        "path": "target/b8-3b/windows-final/tutorials/server-stdlib-o3/program.exe.map",
+        "sha256": "800ec79c79147f0d4da2b04cbd2c4b4544e31cc1db476fc615077be4d68afbba"
+      },
+      "metadata": {
+        "generator_version": 33,
+        "pointer_width": 64,
+        "required_capabilities": 8,
+        "required_features": 0,
+        "runtime_abi_max": 65561,
+        "runtime_abi_min": 65561,
+        "stdlib": {
+          "language_version": "0.1.0",
+          "runtime_abi_major": 1,
+          "runtime_abi_minor": 25,
+          "stdlib_interface_version": 1,
+          "target": "portable"
+        },
+        "target": "x86_64-pc-windows-msvc",
+        "version": 1
+      },
+      "runtime": {
+        "bytes": 47735970,
+        "path": "target/b8-3b/runtime-release/release/xiao_runtime.lib",
+        "sha256": "4212aa043e30db3c520cc919fd274c3cb38428d83cc780087ebcac02f8804313"
+      },
+      "symbols": [
+        "xiao_runtime_abi_is_compatible",
+        "xiao_runtime_array_new",
+        "xiao_runtime_concurrency_cancellation_check",
+        "xiao_runtime_env_run_native",
+        "xiao_runtime_error_attach_span",
+        "xiao_runtime_error_checkpoint_begin",
+        "xiao_runtime_error_checkpoint_finish",
+        "xiao_runtime_error_checkpoint_reset",
+        "xiao_runtime_error_class",
+        "xiao_runtime_error_clear",
+        "xiao_runtime_error_exit_code",
+        "xiao_runtime_error_push_native_frame",
+        "xiao_runtime_error_report",
+        "xiao_runtime_fatal_abi",
+        "xiao_runtime_http_request_method",
+        "xiao_runtime_http_request_path",
+        "xiao_runtime_http_server_close",
+        "xiao_runtime_http_server_discard",
+        "xiao_runtime_http_server_listen",
+        "xiao_runtime_http_server_next",
+        "xiao_runtime_http_server_reply",
+        "xiao_runtime_language_context_set",
+        "xiao_runtime_print_values_with_capabilities",
+        "xiao_runtime_release",
+        "xiao_runtime_release_trace_begin",
+        "xiao_runtime_release_trace_flush",
+        "xiao_runtime_retain",
+        "xiao_runtime_string_new",
+        "xiao_runtime_value_array_owned",
+        "xiao_runtime_value_binary",
+        "xiao_runtime_value_bool",
+        "xiao_runtime_value_copy",
+        "xiao_runtime_value_int",
+        "xiao_runtime_value_none",
+        "xiao_runtime_value_release_strong",
+        "xiao_runtime_value_str_owned",
+        "xiao_runtime_weak_release",
+        "xiao_runtime_weak_retain"
+      ],
+      "verification": "complete",
+      "run": {
+        "binary": {
+          "bytes": 3210752,
+          "path": "target/b8-3b/windows-final/tutorials/server-stdlib-o3/fixture.exe",
+          "sha256": "12ea02931a9578113149c9d7f779f54a2b49e64f573d1cee0e8ac74803bb356f"
+        },
+        "exit": 0,
+        "stderr": {
+          "bytes": 0,
+          "path": "target/b8-3b/windows-final/tutorials/server-stdlib-o3/stderr.bin",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 14,
+          "path": "target/b8-3b/windows-final/tutorials/server-stdlib-o3/stdout.bin",
+          "sha256": "6067324586b08b9afa2cb7593f35da51ec90f074687404470a56736ee1efb711"
+        }
+      },
+      "fixture_map": {
+        "bytes": 4770336,
+        "path": "target/b8-3b/windows-final/tutorials/server-stdlib-o3/fixture.exe.map",
+        "sha256": "90633ed3f00b41603fc664ff91d8f806ade99a74fa7ce2bff8891cc5341c2750"
+      },
+      "source": {
+        "path": "target/b8-3b/windows-final/tutorials/server-stdlib-o3/program.xiao",
+        "bytes": 613,
+        "sha256": "d7e6849dcc79cd1a67fc4d05efedab4020a12513e64b653d9b8c789a9d50588b"
+      }
+    }
+  ],
+  "portable": [
+    {
+      "case": "std-plain",
+      "cold_hot": true,
+      "mask": 8,
+      "native_mask": 8,
+      "xar": {
+        "bytes": 1583,
+        "path": "target/b8-3b/windows-final/carriers/std-plain/main.xar",
+        "sha256": "736c9f19867c078669b58adf5092703fb387e70d2270d8d11bde3eba841b23ea"
+      },
+      "xiaoc": {
+        "bytes": 1968,
+        "path": "target/b8-3b/windows-final/carriers/std-plain/entry.xiaoc",
+        "sha256": "a9c12ebb2560942f2adf32db061d2f69d638b17d31020e878db0b87c4d5d4dcd"
+      }
+    },
+    {
+      "case": "std-pure",
+      "cold_hot": true,
+      "mask": 0,
+      "native_mask": 0,
+      "xar": {
+        "bytes": 1527,
+        "path": "target/b8-3b/windows-final/carriers/std-pure/main.xar",
+        "sha256": "76ef5095e5913b9f4182920e96bff15c8aa2d6a4e3a20cd439bef3a9d9509dee"
+      },
+      "xiaoc": {
+        "bytes": 1836,
+        "path": "target/b8-3b/windows-final/carriers/std-pure/entry.xiaoc",
+        "sha256": "7591dfb3ea448ab51e935d5487a376d5cf93e1334fb19b64727cae83d3bf4a7e"
+      }
+    },
+    {
+      "case": "std-tls",
+      "cold_hot": true,
+      "mask": 298,
+      "native_mask": 266,
+      "xar": {
+        "bytes": 2233,
+        "path": "target/b8-3b/windows-final/carriers/std-tls/main.xar",
+        "sha256": "af7ea1496925a95dd1e9bde228e59278d067b02ec0365fde62d14587e0f7e744"
+      },
+      "xiaoc": {
+        "bytes": 3920,
+        "path": "target/b8-3b/windows-final/carriers/std-tls/entry.xiaoc",
+        "sha256": "b545371bf896fb1f9d9343e12e2ea7a1f4ce2a541ba12ebbc4b9a757e2f6814d"
+      }
+    },
+    {
+      "case": "stdlib-plain",
+      "cold_hot": true,
+      "mask": 8,
+      "native_mask": 8,
+      "xar": {
+        "bytes": 1585,
+        "path": "target/b8-3b/windows-final/carriers/stdlib-plain/main.xar",
+        "sha256": "b9bc8ac8e10cdb90a5576275ccfbef2ebab9572c9fb09dca4eba9b96fdb6afb2"
+      },
+      "xiaoc": {
+        "bytes": 1976,
+        "path": "target/b8-3b/windows-final/carriers/stdlib-plain/entry.xiaoc",
+        "sha256": "7301155becf99aec00a179e93e39665c298c9a2082ebfe572990fcd7b6edf408"
+      }
+    },
+    {
+      "case": "stdlib-pure",
+      "cold_hot": true,
+      "mask": 0,
+      "native_mask": 0,
+      "xar": {
+        "bytes": 1528,
+        "path": "target/b8-3b/windows-final/carriers/stdlib-pure/main.xar",
+        "sha256": "c47ab3b04b4c46948e940da995dea7a0b7dc0acc1d4e78229cb6273498372d80"
+      },
+      "xiaoc": {
+        "bytes": 1844,
+        "path": "target/b8-3b/windows-final/carriers/stdlib-pure/entry.xiaoc",
+        "sha256": "65e89d50f34ee2bbc5debee252322c776d045409400d7a90c4e8eeb3a0b6243b"
+      }
+    },
+    {
+      "case": "stdlib-tls",
+      "cold_hot": true,
+      "mask": 298,
+      "native_mask": 266,
+      "xar": {
+        "bytes": 2235,
+        "path": "target/b8-3b/windows-final/carriers/stdlib-tls/main.xar",
+        "sha256": "b244759e47cb974fc08a8d378486c3a6fd924455a0fc1283f15265f3978b01d7"
+      },
+      "xiaoc": {
+        "bytes": 3928,
+        "path": "target/b8-3b/windows-final/carriers/stdlib-tls/entry.xiaoc",
+        "sha256": "b3954defdf8a22527f28a658fa6b3cda3197b583e835cd8fdf6c2d4e41738998"
+      }
+    }
+  ],
+  "replay": {
+    "direct": {
+      "cache": [
+        "written",
+        "hit"
+      ],
+      "sha256": "4eee25b30454c555eb841c4a69ab7f8379c6ce8949aa4831655bd3ff4936881a",
+      "bytecode": "target/b8-3b/carrier-replay-final/direct/entry.xiaoc",
+      "mask": 40,
+      "replay_exit": 0,
+      "denied_exit": 2,
+      "denied_events": 0
+    },
+    "transitive": {
+      "cache": [
+        "written",
+        "hit"
+      ],
+      "sha256": "5b10a88909def7bb35e9e88d81a318be12f3853058657cebc7a2d9141c9a35c2",
+      "bytecode": "target/b8-3b/carrier-replay-final/transitive/entry.xiaoc",
+      "mask": 40,
+      "replay_exit": 0,
+      "denied_exit": 2,
+      "denied_events": 0
+    },
+    "b8_3a_http": {
+      "bytecode": "target/b8-3a-replay-verified/33/home/cache/objects/xiaoc/sha256/7d/7d0d31f39e57280ddda1fbcb0e8861db89504c9fed5de6f3265d7cbd4002d2af.xiaoc",
+      "sha256": "7d0d31f39e57280ddda1fbcb0e8861db89504c9fed5de6f3265d7cbd4002d2af",
+      "exit": 0
+    },
+    "b7_image": {
+      "path": "target/b7-6b/products/b7b_hash_tutorial_native/as-written-o0/program.exe",
+      "sha256": "85ff0671a3f9cf0aa94b5ae2c7fe643a6ff3638ff644f69d4f58075ac232b52e",
+      "exit": 2,
+      "error": "X17-XAR-007"
+    },
+    "b8_image": {
+      "path": "target/b8-3b/windows-final/tutorials/client-tls-std-o0/program.exe",
+      "sha256": "2485d8e6ff8758eb2950991aaf8305c5210a535cfac682c1c430e168051966ed",
+      "exit": 0
+    }
+  },
+  "c_probe": {
+    "program": {
+      "path": "target/b8-3b/c-final/probe.exe",
+      "bytes": 2572800,
+      "sha256": "8466c63bf64267ad3d1cd453097ac773a1f87c4d0ced663a862008a7df07676a"
+    },
+    "source": {
+      "path": "docs/DevDocs/assets/20o-b8/entry-20261208-b8-3b/probe.c",
+      "bytes": 10939,
+      "sha256": "281d1b05b51e85834322e9839a192d6ae7cd62bcfe3d9bec3821ca2cb8dc56d3"
+    },
+    "runs": {
+      "client": {
+        "exit": 0,
+        "stdout": {
+          "path": "target/b8-3b/c-final/client.run.stdout",
+          "bytes": 26,
+          "sha256": "9a0ea5d83ca3fc119be99697cb5da527e31ee793aa14538502a02dfca89ded2c"
+        },
+        "stderr": {
+          "path": "target/b8-3b/c-final/client.run.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "server": {
+        "exit": 0,
+        "stdout": {
+          "path": "target/b8-3b/c-final/server.run.stdout",
+          "bytes": 26,
+          "sha256": "c5f4f4ea762bb45eec39f73d803a944fc6473094fe42a2aa42b0d6c98246d717"
+        },
+        "stderr": {
+          "path": "target/b8-3b/c-final/server.run.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "denied": {
+        "exit": 0,
+        "stdout": {
+          "path": "target/b8-3b/c-final/denied.run.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "target/b8-3b/c-final/denied.run.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "cancel": {
+        "exit": 2,
+        "stdout": {
+          "path": "target/b8-3b/c-final/cancel.run.stdout",
+          "bytes": 28,
+          "sha256": "f4d576bc402ceceda1d10e3162073d01491390d54c02bf5290051b9eb56bc649"
+        },
+        "stderr": {
+          "path": "target/b8-3b/c-final/cancel.run.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    }
+  },
+  "coff_single_symbol": {
+    "target": "x86_64-pc-windows-msvc",
+    "runtime_abi_export_count": 298,
+    "rows": [
+      {
+        "symbol": "xiao_runtime_http_client_close",
+        "image": {
+          "path": "target/b8-3b/coff-symbols/xiao_runtime_http_client_close.exe",
+          "bytes": 2350592,
+          "sha256": "5ee20766ba632554276f755805535da5b4cbe5377c141b6a536ffa3bd3e3b44f"
+        },
+        "map": {
+          "path": "target/b8-3b/coff-symbols/xiao_runtime_http_client_close.map",
+          "bytes": 3393778,
+          "sha256": "b1b9f8b4bff11ebf036ac45f25eafba6e95dc475851816cd039aff5912abcb81"
+        },
+        "strong_release": true,
+        "weak_release": false
+      },
+      {
+        "symbol": "xiao_runtime_http_client_open",
+        "image": {
+          "path": "target/b8-3b/coff-symbols/xiao_runtime_http_client_open.exe",
+          "bytes": 2327040,
+          "sha256": "fde08bfd2e8c13adf77fe00ac582d6969036a66f715c75a7ca97058838164e93"
+        },
+        "map": {
+          "path": "target/b8-3b/coff-symbols/xiao_runtime_http_client_open.map",
+          "bytes": 3343869,
+          "sha256": "f6690f9314d8c6d06e09ebdcc164072d00c0f34cad95d20caef474ae703e8e59"
+        },
+        "strong_release": true,
+        "weak_release": false
+      },
+      {
+        "symbol": "xiao_runtime_http_request",
+        "image": {
+          "path": "target/b8-3b/coff-symbols/xiao_runtime_http_request.exe",
+          "bytes": 2351616,
+          "sha256": "4de188db31ec8faf1aa940f93d6843f3141d2a2cba41cbdf4b978a7b6316088b"
+        },
+        "map": {
+          "path": "target/b8-3b/coff-symbols/xiao_runtime_http_request.map",
+          "bytes": 3395184,
+          "sha256": "749311dcdf2effdcd8cc962a30575a272e492c0d95a60dbd659b5208a2ec7f54"
+        },
+        "strong_release": true,
+        "weak_release": false
+      },
+      {
+        "symbol": "xiao_runtime_http_request_body",
+        "image": {
+          "path": "target/b8-3b/coff-symbols/xiao_runtime_http_request_body.exe",
+          "bytes": 2350592,
+          "sha256": "e40d37dbde8e27c9f713b04a6d01fbedfaa2e79dc3bb535e129bf824c99e3d4b"
+        },
+        "map": {
+          "path": "target/b8-3b/coff-symbols/xiao_runtime_http_request_body.map",
+          "bytes": 3393778,
+          "sha256": "240771172df0f32a17007e64735a3a7250f062f1469a67af3830cd4c3e5c6108"
+        },
+        "strong_release": true,
+        "weak_release": false
+      },
+      {
+        "symbol": "xiao_runtime_http_request_headers",
+        "image": {
+          "path": "target/b8-3b/coff-symbols/xiao_runtime_http_request_headers.exe",
+          "bytes": 2350592,
+          "sha256": "7af7c7f254699d259e401eeafebaf72f4bd44ce224a3abbb50fdc2e2f52da7d7"
+        },
+        "map": {
+          "path": "target/b8-3b/coff-symbols/xiao_runtime_http_request_headers.map",
+          "bytes": 3393805,
+          "sha256": "fdedd720a7250f6c0afe1f775f999c65c02e1a483cdd368ce514291bd913614f"
+        },
+        "strong_release": true,
+        "weak_release": false
+      },
+      {
+        "symbol": "xiao_runtime_http_request_method",
+        "image": {
+          "path": "target/b8-3b/coff-symbols/xiao_runtime_http_request_method.exe",
+          "bytes": 2350592,
+          "sha256": "6a0b7cd3147180ff276a185b31475deee8d72e9a58fc4c8dee2e71e91dd5726c"
+        },
+        "map": {
+          "path": "target/b8-3b/coff-symbols/xiao_runtime_http_request_method.map",
+          "bytes": 3393796,
+          "sha256": "c866e66fc5c5b212e8204af425c8153730023e101789badb0b00facc70eb8a62"
+        },
+        "strong_release": true,
+        "weak_release": false
+      },
+      {
+        "symbol": "xiao_runtime_http_request_path",
+        "image": {
+          "path": "target/b8-3b/coff-symbols/xiao_runtime_http_request_path.exe",
+          "bytes": 2350592,
+          "sha256": "59563ba92e3ffeece10f5c2ecc901ca5776e50d7c93fda6e015a306833974867"
+        },
+        "map": {
+          "path": "target/b8-3b/coff-symbols/xiao_runtime_http_request_path.map",
+          "bytes": 3393778,
+          "sha256": "bfe0fba15b99c252ba37618a0d5c120d90976865e5e3454d5f2685d502cbf5cc"
+        },
+        "strong_release": true,
+        "weak_release": false
+      },
+      {
+        "symbol": "xiao_runtime_http_request_target",
+        "image": {
+          "path": "target/b8-3b/coff-symbols/xiao_runtime_http_request_target.exe",
+          "bytes": 2350592,
+          "sha256": "d2cea2384185c972926bbb1a82246821b1d949ec565310e75779f7cdd4269b06"
+        },
+        "map": {
+          "path": "target/b8-3b/coff-symbols/xiao_runtime_http_request_target.map",
+          "bytes": 3393796,
+          "sha256": "5a897cd08af105c62f92b658b448d54f961b1c6b6e906f0d6879b9074f31d12e"
+        },
+        "strong_release": true,
+        "weak_release": false
+      },
+      {
+        "symbol": "xiao_runtime_http_request_tls",
+        "image": {
+          "path": "target/b8-3b/coff-symbols/xiao_runtime_http_request_tls.exe",
+          "bytes": 2351616,
+          "sha256": "7615cde4afb18c66f1a4daa3eeba3b66e41d852d0e0133cf6146dc90384d61a3"
+        },
+        "map": {
+          "path": "target/b8-3b/coff-symbols/xiao_runtime_http_request_tls.map",
+          "bytes": 3395219,
+          "sha256": "17ba4199c2b3c5a5c17bb8deef74a545fab509fa7c818244ee39832fe7a7ee96"
+        },
+        "strong_release": true,
+        "weak_release": false
+      },
+      {
+        "symbol": "xiao_runtime_http_response_body",
+        "image": {
+          "path": "target/b8-3b/coff-symbols/xiao_runtime_http_response_body.exe",
+          "bytes": 2350592,
+          "sha256": "71832974c51691cceecd63de44c69d57fd4ca3b6b83753f0b0c91892d073651c"
+        },
+        "map": {
+          "path": "target/b8-3b/coff-symbols/xiao_runtime_http_response_body.map",
+          "bytes": 3393787,
+          "sha256": "14f36fcda9bfdcafd59b656a893b357d565565e35982e7ac468cefecc656ab43"
+        },
+        "strong_release": true,
+        "weak_release": false
+      },
+      {
+        "symbol": "xiao_runtime_http_response_close",
+        "image": {
+          "path": "target/b8-3b/coff-symbols/xiao_runtime_http_response_close.exe",
+          "bytes": 2350592,
+          "sha256": "25a11e8e08502b3b3619861ace0b454a7224c77e7b17cecfbe40206e65537e56"
+        },
+        "map": {
+          "path": "target/b8-3b/coff-symbols/xiao_runtime_http_response_close.map",
+          "bytes": 3393796,
+          "sha256": "d372f6672a8d6e6525712d4231c50e4be68b7431e7aff4c3997dacce354605fa"
+        },
+        "strong_release": true,
+        "weak_release": false
+      },
+      {
+        "symbol": "xiao_runtime_http_response_headers",
+        "image": {
+          "path": "target/b8-3b/coff-symbols/xiao_runtime_http_response_headers.exe",
+          "bytes": 2350592,
+          "sha256": "a2c78c749e9ec292294ace5c9a4fbc5c636839df58a597bdc8830ac7b31787e8"
+        },
+        "map": {
+          "path": "target/b8-3b/coff-symbols/xiao_runtime_http_response_headers.map",
+          "bytes": 3393814,
+          "sha256": "7f92e96e482e48aaa821b335bbe99b4707ddc028cd330a6465ad627aa08864bf"
+        },
+        "strong_release": true,
+        "weak_release": false
+      },
+      {
+        "symbol": "xiao_runtime_http_response_status",
+        "image": {
+          "path": "target/b8-3b/coff-symbols/xiao_runtime_http_response_status.exe",
+          "bytes": 2350592,
+          "sha256": "bea3b34e7005d35700cd5f6cb95361572e34662269098bade08d8dcfd53eef1d"
+        },
+        "map": {
+          "path": "target/b8-3b/coff-symbols/xiao_runtime_http_response_status.map",
+          "bytes": 3393805,
+          "sha256": "4c352b2501e71d9c6a78764c55264efd529e0743912a5e1cd8815f76fecf9aa6"
+        },
+        "strong_release": true,
+        "weak_release": false
+      },
+      {
+        "symbol": "xiao_runtime_http_server_close",
+        "image": {
+          "path": "target/b8-3b/coff-symbols/xiao_runtime_http_server_close.exe",
+          "bytes": 2350592,
+          "sha256": "cbe27db2ee0b8bf1c51dcf7ff7b0396f92b97ba71b2d11824342b8cfb4b95e87"
+        },
+        "map": {
+          "path": "target/b8-3b/coff-symbols/xiao_runtime_http_server_close.map",
+          "bytes": 3393778,
+          "sha256": "83ef4207501ae9a490d9618599fd078424cc995d7ac0084c4df1ed16c6372adf"
+        },
+        "strong_release": true,
+        "weak_release": false
+      },
+      {
+        "symbol": "xiao_runtime_http_server_discard",
+        "image": {
+          "path": "target/b8-3b/coff-symbols/xiao_runtime_http_server_discard.exe",
+          "bytes": 2350592,
+          "sha256": "20c70c7c77a8da4d38c6d2e7d05366f16fdaf4b8ef1f2dd6ba3a30c1b6cd2308"
+        },
+        "map": {
+          "path": "target/b8-3b/coff-symbols/xiao_runtime_http_server_discard.map",
+          "bytes": 3393796,
+          "sha256": "81afa81af04640c7e476a52bb633849531c5e2e9599d7db5a8e55175cf21c8c5"
+        },
+        "strong_release": true,
+        "weak_release": false
+      },
+      {
+        "symbol": "xiao_runtime_http_server_listen",
+        "image": {
+          "path": "target/b8-3b/coff-symbols/xiao_runtime_http_server_listen.exe",
+          "bytes": 2351104,
+          "sha256": "65a7571015e9d225d3f83aa45b0c4ebe4107c69533a2518fe55c3987ea82be71"
+        },
+        "map": {
+          "path": "target/b8-3b/coff-symbols/xiao_runtime_http_server_listen.map",
+          "bytes": 3394586,
+          "sha256": "529420451f67b10f4a8819e7dda6f1d907c7e887bdfde0e292218556ac8674d0"
+        },
+        "strong_release": true,
+        "weak_release": false
+      },
+      {
+        "symbol": "xiao_runtime_http_server_next",
+        "image": {
+          "path": "target/b8-3b/coff-symbols/xiao_runtime_http_server_next.exe",
+          "bytes": 2351104,
+          "sha256": "b281e424150b6e285a24193462c4eb390248c02d7aeb08eadd8bcd17c32dff49"
+        },
+        "map": {
+          "path": "target/b8-3b/coff-symbols/xiao_runtime_http_server_next.map",
+          "bytes": 3394568,
+          "sha256": "d4b1eb68c82442189f4015dec8a3cfc09e3899c9ae5e4a63cd342cc45d7a6b09"
+        },
+        "strong_release": true,
+        "weak_release": false
+      },
+      {
+        "symbol": "xiao_runtime_http_server_port",
+        "image": {
+          "path": "target/b8-3b/coff-symbols/xiao_runtime_http_server_port.exe",
+          "bytes": 2350592,
+          "sha256": "bacfdabd587713849fc5c8af55a1a81041cb617b5974d32b7bdcf68d08aa562a"
+        },
+        "map": {
+          "path": "target/b8-3b/coff-symbols/xiao_runtime_http_server_port.map",
+          "bytes": 3393769,
+          "sha256": "5991e6e2ab4a507148fca4bf2cbb7db3f27be53cf36bf87f201fea77895e1a37"
+        },
+        "strong_release": true,
+        "weak_release": false
+      },
+      {
+        "symbol": "xiao_runtime_http_server_reply",
+        "image": {
+          "path": "target/b8-3b/coff-symbols/xiao_runtime_http_server_reply.exe",
+          "bytes": 2352128,
+          "sha256": "8d146fc990627bfe4f26ceb74dcc358e2a4fa5da0986a6ac19b89e0126a8fe41"
+        },
+        "map": {
+          "path": "target/b8-3b/coff-symbols/xiao_runtime_http_server_reply.map",
+          "bytes": 3395029,
+          "sha256": "6eb3a3286740964e5ac76de1629f95f66b674cffc59c3426a493e78feef05153"
+        },
+        "strong_release": true,
+        "weak_release": false
+      }
+    ]
+  },
+  "http_abi_symbols": [
+    "xiao_runtime_http_client_close",
+    "xiao_runtime_http_client_open",
+    "xiao_runtime_http_request",
+    "xiao_runtime_http_request_body",
+    "xiao_runtime_http_request_headers",
+    "xiao_runtime_http_request_method",
+    "xiao_runtime_http_request_path",
+    "xiao_runtime_http_request_target",
+    "xiao_runtime_http_request_tls",
+    "xiao_runtime_http_response_body",
+    "xiao_runtime_http_response_close",
+    "xiao_runtime_http_response_headers",
+    "xiao_runtime_http_response_status",
+    "xiao_runtime_http_server_close",
+    "xiao_runtime_http_server_discard",
+    "xiao_runtime_http_server_listen",
+    "xiao_runtime_http_server_next",
+    "xiao_runtime_http_server_port",
+    "xiao_runtime_http_server_reply"
+  ],
+  "native_server_cancel": {
+    "image": "target/b8-3b/windows-final/tutorials/server-stdlib-o3/fixture.exe",
+    "sha256": "12ea02931a9578113149c9d7f779f54a2b49e64f573d1cee0e8ac74803bb356f",
+    "exit": 2,
+    "stdout_bytes": 0,
+    "response_bytes": 0,
+    "code": "X09-DRIVER-001"
+  }
+}

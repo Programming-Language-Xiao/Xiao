@@ -1,0 +1,368 @@
+{
+  "Windows": {
+    "samples": 120,
+    "max_rss_bytes": 10219520,
+    "max_host_ns": 15942600,
+    "entropy_ns_range": [
+      116100,
+      339100
+    ],
+    "ratios": [
+      {
+        "scheme": "http",
+        "mode": "native-o0",
+        "ratio": 1.0175523838445186
+      },
+      {
+        "scheme": "http",
+        "mode": "native-o3",
+        "ratio": 0.9552337063857801
+      },
+      {
+        "scheme": "http",
+        "mode": "vm",
+        "ratio": 1.0190021529532902
+      },
+      {
+        "scheme": "https",
+        "mode": "native-o0",
+        "ratio": 1.0267715494447383
+      },
+      {
+        "scheme": "https",
+        "mode": "native-o0",
+        "ratio": 1.0741003025816005
+      },
+      {
+        "scheme": "https",
+        "mode": "native-o3",
+        "ratio": 1.086372555653292
+      },
+      {
+        "scheme": "https",
+        "mode": "native-o3",
+        "ratio": 1.069508891034225
+      },
+      {
+        "scheme": "https",
+        "mode": "vm",
+        "ratio": 0.9810314009017421
+      },
+      {
+        "scheme": "https",
+        "mode": "vm",
+        "ratio": 1.024447949526814
+      },
+      {
+        "scheme": "tls-feed",
+        "mode": "native-o0",
+        "ratio": 1.9291666666666667
+      },
+      {
+        "scheme": "tls-feed",
+        "mode": "native-o0",
+        "ratio": 1.9416846652267818
+      },
+      {
+        "scheme": "tls-feed",
+        "mode": "native-o3",
+        "ratio": 2.1216216216216215
+      },
+      {
+        "scheme": "tls-feed",
+        "mode": "native-o3",
+        "ratio": 1.9023354564755839
+      },
+      {
+        "scheme": "tls-feed",
+        "mode": "vm",
+        "ratio": 1.300469483568075
+      },
+      {
+        "scheme": "tls-feed",
+        "mode": "vm",
+        "ratio": 1.3176895306859207
+      }
+    ],
+    "cancellation": {
+      "attempts": [
+        {
+          "directory": "cancel-1",
+          "cleanup_ms": 0.301
+        },
+        {
+          "directory": "cancel-2",
+          "cleanup_ms": 0.243
+        },
+        {
+          "directory": "cancel-3",
+          "cleanup_ms": 0.34
+        },
+        {
+          "directory": "cancel-4",
+          "cleanup_ms": 0.263
+        },
+        {
+          "directory": "cancel-5",
+          "cleanup_ms": 0.404
+        }
+      ],
+      "median_ms": 0.301,
+      "max_ms": 0.404,
+      "passed": true
+    },
+    "ci": {
+      "GITHUB_JOB": "native-regression",
+      "GITHUB_RUN_ATTEMPT": "1",
+      "GITHUB_RUN_ID": "48980601612",
+      "GITHUB_SHA": "b2ac7cd1eed88b807fc130d4ce27a0c2b353c57b",
+      "XIAO_B8_JOB_ID": "150652422856"
+    },
+    "network_source_hashes_verified": true,
+    "archived_summary_matches": true
+  },
+  "Linux": {
+    "samples": 120,
+    "max_rss_bytes": 7651328,
+    "max_host_ns": 43109932,
+    "entropy_ns_range": [
+      10471,
+      75880
+    ],
+    "ratios": [
+      {
+        "scheme": "http",
+        "mode": "native-o0",
+        "ratio": 1.142027440690937
+      },
+      {
+        "scheme": "http",
+        "mode": "native-o3",
+        "ratio": 1.1811475967094975
+      },
+      {
+        "scheme": "http",
+        "mode": "vm",
+        "ratio": 1.0366845449047022
+      },
+      {
+        "scheme": "https",
+        "mode": "native-o0",
+        "ratio": 1.0148622188088996
+      },
+      {
+        "scheme": "https",
+        "mode": "native-o0",
+        "ratio": 0.9905519358915765
+      },
+      {
+        "scheme": "https",
+        "mode": "native-o3",
+        "ratio": 0.9938554697479814
+      },
+      {
+        "scheme": "https",
+        "mode": "native-o3",
+        "ratio": 1.0026284530213299
+      },
+      {
+        "scheme": "https",
+        "mode": "vm",
+        "ratio": 0.9978946765978953
+      },
+      {
+        "scheme": "https",
+        "mode": "vm",
+        "ratio": 1.0025454300336458
+      },
+      {
+        "scheme": "tls-feed",
+        "mode": "native-o0",
+        "ratio": 1.6950536409380044
+      },
+      {
+        "scheme": "tls-feed",
+        "mode": "native-o0",
+        "ratio": 2.350677719278593
+      },
+      {
+        "scheme": "tls-feed",
+        "mode": "native-o3",
+        "ratio": 1.6589110327071612
+      },
+      {
+        "scheme": "tls-feed",
+        "mode": "native-o3",
+        "ratio": 2.25636604012186
+      },
+      {
+        "scheme": "tls-feed",
+        "mode": "vm",
+        "ratio": 1.1953586232885316
+      },
+      {
+        "scheme": "tls-feed",
+        "mode": "vm",
+        "ratio": 1.5136345724418758
+      }
+    ],
+    "cancellation": {
+      "attempts": [
+        {
+          "directory": "cancel-1",
+          "cleanup_ms": 0.308
+        },
+        {
+          "directory": "cancel-2",
+          "cleanup_ms": 0.225
+        },
+        {
+          "directory": "cancel-3",
+          "cleanup_ms": 0.141
+        },
+        {
+          "directory": "cancel-4",
+          "cleanup_ms": 0.09
+        },
+        {
+          "directory": "cancel-5",
+          "cleanup_ms": 0.14
+        }
+      ],
+      "median_ms": 0.141,
+      "max_ms": 0.308,
+      "passed": true
+    },
+    "ci": {
+      "GITHUB_JOB": "native-regression",
+      "GITHUB_RUN_ATTEMPT": "1",
+      "GITHUB_RUN_ID": "48980601612",
+      "GITHUB_SHA": "b2ac7cd1eed88b807fc130d4ce27a0c2b353c57b",
+      "XIAO_B8_JOB_ID": "150652422952"
+    },
+    "network_source_hashes_verified": true,
+    "archived_summary_matches": true
+  },
+  "macOS": {
+    "samples": 120,
+    "max_rss_bytes": 7258112,
+    "max_host_ns": 1634667,
+    "entropy_ns_range": [
+      8000,
+      108750
+    ],
+    "ratios": [
+      {
+        "scheme": "http",
+        "mode": "native-o0",
+        "ratio": 0.9013299183322641
+      },
+      {
+        "scheme": "http",
+        "mode": "native-o3",
+        "ratio": 0.9560067681895094
+      },
+      {
+        "scheme": "http",
+        "mode": "vm",
+        "ratio": 0.8738719370090657
+      },
+      {
+        "scheme": "https",
+        "mode": "native-o0",
+        "ratio": 1.0434724857038735
+      },
+      {
+        "scheme": "https",
+        "mode": "native-o0",
+        "ratio": 1.1299246566027472
+      },
+      {
+        "scheme": "https",
+        "mode": "native-o3",
+        "ratio": 1.0491920791580356
+      },
+      {
+        "scheme": "https",
+        "mode": "native-o3",
+        "ratio": 1.1399268758526604
+      },
+      {
+        "scheme": "https",
+        "mode": "vm",
+        "ratio": 0.9997419133716747
+      },
+      {
+        "scheme": "https",
+        "mode": "vm",
+        "ratio": 1.094140230912923
+      },
+      {
+        "scheme": "tls-feed",
+        "mode": "native-o0",
+        "ratio": 1.6708860759493671
+      },
+      {
+        "scheme": "tls-feed",
+        "mode": "native-o0",
+        "ratio": 2.242424242424242
+      },
+      {
+        "scheme": "tls-feed",
+        "mode": "native-o3",
+        "ratio": 1.7212550408183338
+      },
+      {
+        "scheme": "tls-feed",
+        "mode": "native-o3",
+        "ratio": 2.1809714285714286
+      },
+      {
+        "scheme": "tls-feed",
+        "mode": "vm",
+        "ratio": 1.2025134880534383
+      },
+      {
+        "scheme": "tls-feed",
+        "mode": "vm",
+        "ratio": 1.3130485872487403
+      }
+    ],
+    "cancellation": {
+      "attempts": [
+        {
+          "directory": "cancel-1",
+          "cleanup_ms": 0.466
+        },
+        {
+          "directory": "cancel-2",
+          "cleanup_ms": 0.407
+        },
+        {
+          "directory": "cancel-3",
+          "cleanup_ms": 0.174
+        },
+        {
+          "directory": "cancel-4",
+          "cleanup_ms": 0.149
+        },
+        {
+          "directory": "cancel-5",
+          "cleanup_ms": 0.173
+        }
+      ],
+      "median_ms": 0.174,
+      "max_ms": 0.466,
+      "passed": true
+    },
+    "ci": {
+      "GITHUB_JOB": "native-regression",
+      "GITHUB_RUN_ATTEMPT": "1",
+      "GITHUB_RUN_ID": "48980601612",
+      "GITHUB_SHA": "b2ac7cd1eed88b807fc130d4ce27a0c2b353c57b",
+      "XIAO_B8_JOB_ID": "150652422578"
+    },
+    "network_source_hashes_verified": true,
+    "archived_summary_matches": true
+  }
+}

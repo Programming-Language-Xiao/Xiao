@@ -1,0 +1,70 @@
+{
+  "argv": [
+    "D:\\a\\Xiao\\Xiao\\core\\rust\\target\\release\\b3_module_performance.exe",
+    "vm",
+    "D:\\a\\_temp\\b8-native-48980601612-1\\performance\\https\\8\\workload.xiaoc",
+    "302",
+    "http,args,time,csprng",
+    "b8-performance",
+    "https://server.xiao.test:51582/sample"
+  ],
+  "argv_prefix": [
+    "D:\\a\\Xiao\\Xiao\\core\\rust\\target\\release\\b3_module_performance.exe",
+    "vm",
+    "D:\\a\\_temp\\b8-native-48980601612-1\\performance\\https\\8\\workload.xiaoc",
+    "302",
+    "http,args,time,csprng",
+    "b8-performance"
+  ],
+  "baseline": {
+    "event": "baseline",
+    "memory": {
+      "current_bytes": 11001856,
+      "current_raw": 11001856,
+      "method": "working-set/peak-working-set",
+      "peak_bytes": 20480000,
+      "peak_raw": 20480000,
+      "unit": "bytes"
+    },
+    "pid": 5764
+  },
+  "body_bytes": 8192,
+  "client_close_ns": 133500,
+  "client_open_ns": 202100,
+  "entropy_ns": 251000,
+  "exit": 0,
+  "external_dns_ns": 0,
+  "external_transport_ns": 0,
+  "handshake_request_upper_bound_ns": 3647100,
+  "host_work_upper_bound_ns": 3647100,
+  "incremental_rss_bytes": 9478144,
+  "kind": "sample",
+  "loopback_transport_wait_upper_bound_ns": 3647100,
+  "measured": {
+    "event": "sample",
+    "memory": {
+      "current_bytes": 13996032,
+      "current_raw": 13996032,
+      "method": "working-set/peak-working-set",
+      "peak_bytes": 20480000,
+      "peak_raw": 20480000,
+      "unit": "bytes"
+    },
+    "repeats": 1,
+    "seconds": 0.0063698
+  },
+  "network_scope": {
+    "address": "127.0.0.1",
+    "proof": "../../../../network-proof.json",
+    "resolver_branch": "fixture_literal",
+    "target": "https://server.xiao.test:51582/sample"
+  },
+  "passed": true,
+  "request_ns": 3647100,
+  "response_body_ns": 287900,
+  "response_close_ns": 141500,
+  "schema": 2,
+  "scheme": "https",
+  "transport_wait_measurement_kind": "inclusive_loopback_request_upper_bound",
+  "transport_wait_ns": 3647100
+}

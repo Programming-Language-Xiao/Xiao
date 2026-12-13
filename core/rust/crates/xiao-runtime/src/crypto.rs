@@ -161,7 +161,7 @@ pub(crate) fn validate_bytes<'a, C>(
 }
 
 /// 逐项区分错误的 Runtime 类型和越界整数。
-pub(crate) fn byte_value(value: &RuntimeValue) -> RuntimeResult<u8> {
+pub fn byte_value(value: &RuntimeValue) -> RuntimeResult<u8> {
     let RuntimeValue::Int(value) = value else {
         return Err(RuntimeError::type_mismatch("int", value.type_name()));
     };
@@ -176,7 +176,7 @@ pub(crate) fn byte_value(value: &RuntimeValue) -> RuntimeResult<u8> {
 }
 
 /// 一次申请所需缓冲，沿用 Runtime 的受控分配错误。
-pub(crate) fn reserve<T>(capacity: usize, message: &'static str) -> RuntimeResult<Vec<T>> {
+pub fn reserve<T>(capacity: usize, message: &'static str) -> RuntimeResult<Vec<T>> {
     let mut buffer = Vec::new();
     buffer.try_reserve_exact(capacity).map_err(|_| {
         RuntimeError::new(

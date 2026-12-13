@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "stage": "B8-0",
+  "recorded_on": "2026-12-07",
+  "signer": "调度中枢（Claude 会话）",
+  "freeze_sha256": "fd2a9e87f795810b0f98456868b9190011601fe8f0260f969b8609d3f2682ce8",
+  "accepted": [
+    "威胁模型与责任边界（Runtime 冻结连接/时间/消息边界，应用负责 SSRF 目标授权）",
+    "HTTP/1.1 子集、方法/状态/头/正文/分块规则与 N01-N11 走私拒绝负例",
+    "client/server 19 个签名、限制/错误/诊断/能力（network 位 3，缺位先于宿主）",
+    "client 默认无重定向/重试/代理/Cookie/自动解压，DNS 快照与 peer 复核",
+    "server 默认回环、单请求每连接、无 TLS、同步 handler",
+    "教程三例与黄金草案（仅本地隔离）"
+  ],
+  "conditions": {
+    "product_implementation_authorized": false,
+    "dependency": "hyper 1.13.0 仍为探索候选，非产品批准；须完成严格帧接口、同步承载与产品锁合并后另行签收",
+    "blockers": [
+      "strict_framing_interface",
+      "bounded_cancelable_resolver",
+      "native_darwin_smoke",
+      "product_lock_and_feature_merge",
+      "product_capabilities_and_carriers",
+      "vm_and_native_tutorial_goldens",
+      "independent_http_review"
+    ],
+    "next": "B8-0A 依赖/帧接口闭合；未闭合前不得开始 B8-1 产品代码"
+  },
+  "deferred": "HTTP/2/3、WebSocket、CONNECT/Upgrade/隧道、代理、Cookie/缓存、自动解压、流式/Trailer/Expect、IDNA/IPv6 zone、mTLS、TLS 服务端、B9"
+}

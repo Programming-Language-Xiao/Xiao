@@ -93,7 +93,8 @@ impl ArrayHandle {
     }
 
     /// 在有界值运算中以可恢复分配构造数组对象。
-    pub(crate) fn try_new(elements: Vec<RuntimeValue>) -> RuntimeResult<Self> {
+    #[doc(hidden)]
+    pub fn try_new(elements: Vec<RuntimeValue>) -> RuntimeResult<Self> {
         let inner = try_allocate_payload(ArrayObject { elements })?;
         Ok(Self { inner })
     }

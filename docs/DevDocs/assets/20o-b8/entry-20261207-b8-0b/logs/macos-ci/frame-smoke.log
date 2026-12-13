@@ -1,0 +1,153 @@
+case|N01|missing host|Framing|HTTP_PROTOCOL|input_bytes=18|authority=1|delivered=0|closed=1|staged=0|role=Request|end=Eof|input_prefix="GET / HTTP/1.1\r\n\r\n"
+case|N01|duplicate host|Framing|HTTP_PROTOCOL|input_bytes=59|authority=1|delivered=0|closed=1|staged=0|role=Request|end=Eof|input_prefix="POST / HTTP/1.1\r\nHost: fixture.test\r\nhOSt: fixture.test\r\n\r\n"
+case|N01|bad host|Framing|HTTP_PROTOCOL|input_bytes=34|authority=1|delivered=0|closed=1|staged=0|role=Request|end=Eof|input_prefix="GET / HTTP/1.1\r\nHost: bad host\r\n\r\n"
+case|N01|user@fixture.test|Framing|HTTP_PROTOCOL|input_bytes=43|authority=1|delivered=0|closed=1|staged=0|role=Request|end=Eof|input_prefix="GET / HTTP/1.1\r\nHost: user@fixture.test\r\n\r\n"
+case|N01|fixture.test:080|Framing|HTTP_PROTOCOL|input_bytes=42|authority=1|delivered=0|closed=1|staged=0|role=Request|end=Eof|input_prefix="GET / HTTP/1.1\r\nHost: fixture.test:080\r\n\r\n"
+case|N01|[::ffff:127.0.0.1]|Framing|HTTP_PROTOCOL|input_bytes=44|authority=1|delivered=0|closed=1|staged=0|role=Request|end=Eof|input_prefix="GET / HTTP/1.1\r\nHost: [::ffff:127.0.0.1]\r\n\r\n"
+case|N01|fixture.test:65536|Framing|HTTP_PROTOCOL|input_bytes=44|authority=1|delivered=0|closed=1|staged=0|role=Request|end=Eof|input_prefix="GET / HTTP/1.1\r\nHost: fixture.test:65536\r\n\r\n"
+case|N01|xn--x.test|Framing|HTTP_PROTOCOL|input_bytes=36|authority=1|delivered=0|closed=1|staged=0|role=Request|end=Eof|input_prefix="GET / HTTP/1.1\r\nHost: xn--x.test\r\n\r\n"
+case|N01|response host|Framing|HTTP_PROTOCOL|input_bytes=58|authority=1|delivered=0|closed=1|staged=0|role=Response { head_request: false }|end=Eof|input_prefix="HTTP/1.1 200 OK\r\nHost: fixture.test\r\nContent-Length: 0\r\n\r\n"
+case|N02|same CL|Framing|HTTP_PROTOCOL|input_bytes=77|authority=1|delivered=0|closed=1|staged=0|role=Request|end=Eof|input_prefix="POST / HTTP/1.1\r\nHost: fixture.test\r\nContent-Length: 0\r\ncontent-length: 0\r\n\r\n"
+case|N02|same CL|Framing|HTTP_PROTOCOL|input_bytes=57|authority=1|delivered=0|closed=1|staged=0|role=Response { head_request: false }|end=Eof|input_prefix="HTTP/1.1 200 OK\r\nContent-Length: 0\r\ncontent-length: 0\r\n\r\n"
+case|N02|different CL|Framing|HTTP_PROTOCOL|input_bytes=77|authority=1|delivered=0|closed=1|staged=0|role=Request|end=Eof|input_prefix="POST / HTTP/1.1\r\nHost: fixture.test\r\nContent-Length: 0\r\nContent-Length: 1\r\n\r\n"
+case|N02|different CL|Framing|HTTP_PROTOCOL|input_bytes=57|authority=1|delivered=0|closed=1|staged=0|role=Response { head_request: false }|end=Eof|input_prefix="HTTP/1.1 200 OK\r\nContent-Length: 0\r\nContent-Length: 1\r\n\r\n"
+case|N02|list CL|Framing|HTTP_PROTOCOL|input_bytes=61|authority=1|delivered=0|closed=1|staged=0|role=Request|end=Eof|input_prefix="POST / HTTP/1.1\r\nHost: fixture.test\r\nContent-Length: 0, 0\r\n\r\n"
+case|N02|list CL|Framing|HTTP_PROTOCOL|input_bytes=41|authority=1|delivered=0|closed=1|staged=0|role=Response { head_request: false }|end=Eof|input_prefix="HTTP/1.1 200 OK\r\nContent-Length: 0, 0\r\n\r\n"
+case|N02|CL then TE|Framing|HTTP_PROTOCOL|input_bytes=86|authority=1|delivered=0|closed=1|staged=0|role=Request|end=Eof|input_prefix="POST / HTTP/1.1\r\nHost: fixture.test\r\nContent-Length: 0\r\nTransfer-Encoding: chunked\r\n\r\n"
+case|N02|CL then TE|Framing|HTTP_PROTOCOL|input_bytes=66|authority=1|delivered=0|closed=1|staged=0|role=Response { head_request: false }|end=Eof|input_prefix="HTTP/1.1 200 OK\r\nContent-Length: 0\r\nTransfer-Encoding: chunked\r\n\r\n"
+case|N02|TE then CL|Framing|HTTP_PROTOCOL|input_bytes=86|authority=1|delivered=0|closed=1|staged=0|role=Request|end=Eof|input_prefix="POST / HTTP/1.1\r\nHost: fixture.test\r\nTransfer-Encoding: chunked\r\nContent-Length: 0\r\n\r\n"
+case|N02|TE then CL|Framing|HTTP_PROTOCOL|input_bytes=66|authority=1|delivered=0|closed=1|staged=0|role=Response { head_request: false }|end=Eof|input_prefix="HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\nContent-Length: 0\r\n\r\n"
+case|N02|duplicate TE|Framing|HTTP_PROTOCOL|input_bytes=95|authority=1|delivered=0|closed=1|staged=0|role=Request|end=Eof|input_prefix="POST / HTTP/1.1\r\nHost: fixture.test\r\nTransfer-Encoding: chunked\r\ntransfer-encoding: chunked\r\n\r\n"
+case|N02|duplicate TE|Framing|HTTP_PROTOCOL|input_bytes=75|authority=1|delivered=0|closed=1|staged=0|role=Response { head_request: false }|end=Eof|input_prefix="HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\ntransfer-encoding: chunked\r\n\r\n"
+case|N02|TE list|Framing|HTTP_PROTOCOL|input_bytes=73|authority=1|delivered=0|closed=1|staged=0|role=Request|end=Eof|input_prefix="POST / HTTP/1.1\r\nHost: fixture.test\r\nTransfer-Encoding: gzip, chunked\r\n\r\n"
+case|N02|TE list|Framing|HTTP_PROTOCOL|input_bytes=53|authority=1|delivered=0|closed=1|staged=0|role=Response { head_request: false }|end=Eof|input_prefix="HTTP/1.1 200 OK\r\nTransfer-Encoding: gzip, chunked\r\n\r\n"
+case|N02|CL sign|Framing|HTTP_PROTOCOL|input_bytes=59|authority=1|delivered=0|closed=1|staged=0|role=Request|end=Eof|input_prefix="POST / HTTP/1.1\r\nHost: fixture.test\r\nContent-Length: +1\r\n\r\n"
+case|N02|CL sign|Framing|HTTP_PROTOCOL|input_bytes=39|authority=1|delivered=0|closed=1|staged=0|role=Response { head_request: false }|end=Eof|input_prefix="HTTP/1.1 200 OK\r\nContent-Length: +1\r\n\r\n"
+case|N02|CL leading zero|Framing|HTTP_PROTOCOL|input_bytes=59|authority=1|delivered=0|closed=1|staged=0|role=Request|end=Eof|input_prefix="POST / HTTP/1.1\r\nHost: fixture.test\r\nContent-Length: 01\r\n\r\n"
+case|N02|CL leading zero|Framing|HTTP_PROTOCOL|input_bytes=39|authority=1|delivered=0|closed=1|staged=0|role=Response { head_request: false }|end=Eof|input_prefix="HTTP/1.1 200 OK\r\nContent-Length: 01\r\n\r\n"
+case|N02|connection nomination|Framing|HTTP_PROTOCOL|input_bytes=70|authority=1|delivered=0|closed=1|staged=0|role=Request|end=Eof|input_prefix="POST / HTTP/1.1\r\nHost: fixture.test\r\nConnection: x-test\r\nX-Test: v\r\n\r\n"
+case|N02|connection nomination|Framing|HTTP_PROTOCOL|input_bytes=50|authority=1|delivered=0|closed=1|staged=0|role=Response { head_request: false }|end=Eof|input_prefix="HTTP/1.1 200 OK\r\nConnection: x-test\r\nX-Test: v\r\n\r\n"
+case|N02|duplicate single application field|Framing|HTTP_PROTOCOL|input_bytes=73|authority=1|delivered=0|closed=1|staged=0|role=Request|end=Eof|input_prefix="POST / HTTP/1.1\r\nHost: fixture.test\r\nContent-Type: a\r\ncontent-type: b\r\n\r\n"
+case|N02|duplicate single application field|Framing|HTTP_PROTOCOL|input_bytes=53|authority=1|delivered=0|closed=1|staged=0|role=Response { head_request: false }|end=Eof|input_prefix="HTTP/1.1 200 OK\r\nContent-Type: a\r\ncontent-type: b\r\n\r\n"
+case|N03|bare LF|HeadBytes|HTTP_PROTOCOL|input_bytes=46|authority=0|delivered=0|closed=1|staged=0|role=Request|end=Eof|input_prefix="POST / HTTP/1.1\r\nHost: fixture.test\r\nX: abc\n\r\n"
+case|N03|bare CR|HeadBytes|HTTP_PROTOCOL|input_bytes=47|authority=0|delivered=0|closed=1|staged=0|role=Request|end=Eof|input_prefix="POST / HTTP/1.1\r\nHost: fixture.test\r\nX: a\rb\r\n\r\n"
+case|N03|obs-fold|Grammar|HTTP_PROTOCOL|input_bytes=49|authority=0|delivered=0|closed=1|staged=0|role=Request|end=Eof|input_prefix="POST / HTTP/1.1\r\nHost: fixture.test\r\nX: a\r\n b\r\n\r\n"
+case|N03|colon whitespace|Grammar|HTTP_PROTOCOL|input_bytes=46|authority=0|delivered=0|closed=1|staged=0|role=Request|end=Eof|input_prefix="POST / HTTP/1.1\r\nHost: fixture.test\r\nX : a\r\n\r\n"
+case|N03|non-token name|Grammar|HTTP_PROTOCOL|input_bytes=46|authority=0|delivered=0|closed=1|staged=0|role=Request|end=Eof|input_prefix="POST / HTTP/1.1\r\nHost: fixture.test\r\nX(: a\r\n\r\n"
+case|N03|control value|HeadBytes|HTTP_PROTOCOL|input_bytes=46|authority=0|delivered=0|closed=1|staged=0|role=Request|end=Eof|input_prefix="POST / HTTP/1.1\r\nHost: fixture.test\r\nX: a\u{1}\r\n\r\n"
+case|N03|obs-text|HeadBytes|HTTP_PROTOCOL|input_bytes=46|authority=0|delivered=0|closed=1|staged=0|role=Request|end=Eof|input_prefix="POST / HTTP/1.1\r\nHost: fixture.test\r\nX: \u{80}\r\n\r\n"
+case|N03|leading CRLF|HeadBytes|HTTP_PROTOCOL|input_bytes=41|authority=0|delivered=0|closed=1|staged=0|role=Request|end=Eof|input_prefix="\r\nPOST / HTTP/1.1\r\nHost: fixture.test\r\n\r\n"
+case|N03|double request SP|Grammar|HTTP_PROTOCOL|input_bytes=39|authority=0|delivered=0|closed=1|staged=0|role=Request|end=Eof|input_prefix="GET  / HTTP/1.1\r\nHost: fixture.test\r\n\r\n"
+case|N03|double status SP|Grammar|HTTP_PROTOCOL|input_bytes=39|authority=0|delivered=0|closed=1|staged=0|role=Response { head_request: false }|end=Eof|input_prefix="HTTP/1.1  200 OK\r\nContent-Length: 0\r\n\r\n"
+case|N03|four status digits|Grammar|HTTP_PROTOCOL|input_bytes=39|authority=0|delivered=0|closed=1|staged=0|role=Response { head_request: false }|end=Eof|input_prefix="HTTP/1.1 2000 OK\r\nContent-Length: 0\r\n\r\n"
+case|N04|invalid digit|ChunkSize|HTTP_PROTOCOL|input_bytes=50|authority=1|delivered=0|closed=1|staged=0|role=Response { head_request: false }|end=Eof|input_prefix="HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\ng\r\n"
+case|N04|size OWS|ChunkSize|HTTP_PROTOCOL|input_bytes=51|authority=1|delivered=0|closed=1|staged=0|role=Response { head_request: false }|end=Eof|input_prefix="HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n1 \r\n"
+case|N04|extension|ChunkSize|HTTP_PROTOCOL|input_bytes=54|authority=1|delivered=0|closed=1|staged=0|role=Response { head_request: false }|end=Eof|input_prefix="HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n1;x=y\r\n"
+case|N04|short data|ChunkData|HTTP_PROTOCOL|input_bytes=51|authority=1|delivered=0|closed=1|staged=0|role=Response { head_request: false }|end=Eof|input_prefix="HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n3\r\nx"
+case|N04|bad data CRLF|ChunkData|HTTP_PROTOCOL|input_bytes=52|authority=1|delivered=0|closed=1|staged=0|role=Response { head_request: false }|end=Eof|input_prefix="HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n1\r\nx\n"
+case|N04|partial data CRLF|ChunkData|HTTP_PROTOCOL|input_bytes=52|authority=1|delivered=0|closed=1|staged=0|role=Response { head_request: false }|end=Eof|input_prefix="HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n1\r\nx\r"
+case|N04|missing last chunk|ChunkSize|HTTP_PROTOCOL|input_bytes=53|authority=1|delivered=0|closed=1|staged=0|role=Response { head_request: false }|end=Eof|input_prefix="HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n1\r\nx\r\n"
+case|N04|last size not single zero|ChunkSize|HTTP_PROTOCOL|input_bytes=53|authority=1|delivered=0|closed=1|staged=0|role=Response { head_request: false }|end=Eof|input_prefix="HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n00\r\n\r\n"
+case|N04|incomplete last chunk|ChunkEnd|HTTP_PROTOCOL|input_bytes=51|authority=1|delivered=0|closed=1|staged=0|role=Response { head_request: false }|end=Eof|input_prefix="HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n0\r\n\r"
+case|N04|actual trailer|ChunkEnd|HTTP_PROTOCOL|input_bytes=58|authority=1|delivered=0|closed=1|staged=0|role=Response { head_request: false }|end=Eof|input_prefix="HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n0\r\nX: v\r\n\r\n"
+case|N04|declared trailer|Framing|HTTP_PROTOCOL|input_bytes=59|authority=1|delivered=0|closed=1|staged=0|role=Response { head_request: false }|end=Eof|input_prefix="HTTP/1.1 200 OK\r\nTrailer: X\r\nTransfer-Encoding: chunked\r\n\r\n"
+case|N05|262145|Framing|HTTP_LIMIT_EXCEEDED|input_bytes=43|authority=1|delivered=0|closed=1|staged=0|role=Response { head_request: false }|end=Eof|input_prefix="HTTP/1.1 200 OK\r\nContent-Length: 262145\r\n\r\n"
+case|N05|99999999999999999999999999999999999999|Framing|HTTP_LIMIT_EXCEEDED|input_bytes=75|authority=1|delivered=0|closed=1|staged=0|role=Response { head_request: false }|end=Eof|input_prefix="HTTP/1.1 200 OK\r\nContent-Length: 99999999999999999999999999999999999999\r\n\r\n"
+case|N05|field count +1|Grammar|HTTP_LIMIT_EXCEEDED|input_bytes=422|authority=0|delivered=0|closed=1|staged=0|role=Response { head_request: false }|end=Eof|input_prefix="HTTP/1.1 200 OK\r\nContent-Length: 0\r\nX: a\r\nX: a\r\nX: a\r\nX: a\r\nX: a\r\nX: a\r\nX: a\r\nX: a\r\nX: a\r\nX: a\r\nX: a\r\nX: a\r\nX: a\r\nX: a\r\n"
+case|N05|field line +1|Framing|HTTP_LIMIT_EXCEEDED|input_bytes=4136|authority=1|delivered=0|closed=1|staged=0|role=Request|end=Eof|input_prefix="POST / HTTP/1.1\r\nHost: fixture.test\r\nX: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+case|N05|head bytes +1|HeadBytes|HTTP_LIMIT_EXCEEDED|input_bytes=16385|authority=0|delivered=0|closed=1|staged=0|role=Request|end=Eof|input_prefix="POST / HTTP/1.1\r\nHost: fixture.test\r\nXX: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+case|N05|reason bytes +1|Framing|HTTP_LIMIT_EXCEEDED|input_bytes=1061|authority=1|delivered=0|closed=1|staged=0|role=Response { head_request: false }|end=Eof|input_prefix="HTTP/1.1 200 rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr"
+case|N05|target bytes +1|Framing|HTTP_LIMIT_EXCEEDED|input_bytes=4134|authority=1|delivered=0|closed=1|staged=0|role=Request|end=Eof|input_prefix="GET /ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp"
+case|N05|start line +1|Framing|HTTP_LIMIT_EXCEEDED|input_bytes=8214|authority=1|delivered=0|closed=1|staged=0|role=Response { head_request: false }|end=Eof|input_prefix="HTTP/1.1 200 rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr"
+case|N05|40001|ChunkSize|HTTP_LIMIT_EXCEEDED|input_bytes=54|authority=1|delivered=0|closed=1|staged=0|role=Response { head_request: false }|end=Eof|input_prefix="HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n40001\r\n"
+case|N05|ffffffff|ChunkSize|HTTP_LIMIT_EXCEEDED|input_bytes=57|authority=1|delivered=0|closed=1|staged=0|role=Response { head_request: false }|end=Eof|input_prefix="HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\nffffffff\r\n"
+case|N05|100000000|ChunkSize|HTTP_LIMIT_EXCEEDED|input_bytes=58|authority=1|delivered=0|closed=1|staged=0|role=Response { head_request: false }|end=Eof|input_prefix="HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n100000000\r\n"
+case|N05|nonzero chunks +1|ChunkSize|HTTP_LIMIT_EXCEEDED|input_bytes=6202|authority=1|delivered=0|closed=1|staged=0|role=Response { head_request: false }|end=Eof|input_prefix="HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n1\r\nx\r\n1\r\nx\r\n1\r\nx\r\n1\r\nx\r\n1\r\nx\r\n1\r\nx\r\n1\r\nx\r\n1\r\nx\r\n1\r\nx\r\n1\r\nx\r\n1\r\nx\r\n1\r\nx\r\n1"
+case|N05|cumulative body +1|ChunkSize|HTTP_LIMIT_EXCEEDED|input_bytes=262203|authority=1|delivered=0|closed=1|staged=0|role=Response { head_request: false }|end=Eof|input_prefix="HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n40000\r\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+case|N06|HTTP/1.0|Framing|HTTP_UNSUPPORTED|input_bytes=38|authority=1|delivered=0|closed=1|staged=0|role=Request|end=Eof|input_prefix="GET / HTTP/1.0\r\nHost: fixture.test\r\n\r\n"
+case|N06|100|Framing|HTTP_UNSUPPORTED|input_bytes=21|authority=1|delivered=0|closed=1|staged=0|role=Response { head_request: false }|end=Eof|input_prefix="HTTP/1.1 100 Info\r\n\r\n"
+case|N06|101|Framing|HTTP_UNSUPPORTED|input_bytes=21|authority=1|delivered=0|closed=1|staged=0|role=Response { head_request: false }|end=Eof|input_prefix="HTTP/1.1 101 Info\r\n\r\n"
+case|N06|103|Framing|HTTP_UNSUPPORTED|input_bytes=21|authority=1|delivered=0|closed=1|staged=0|role=Response { head_request: false }|end=Eof|input_prefix="HTTP/1.1 103 Info\r\n\r\n"
+case|N06|Expect: 100-continue|Framing|HTTP_UNSUPPORTED|input_bytes=61|authority=1|delivered=0|closed=1|staged=0|role=Request|end=Eof|input_prefix="POST / HTTP/1.1\r\nHost: fixture.test\r\nExpect: 100-continue\r\n\r\n"
+case|N06|Upgrade: websocket|Framing|HTTP_UNSUPPORTED|input_bytes=59|authority=1|delivered=0|closed=1|staged=0|role=Request|end=Eof|input_prefix="POST / HTTP/1.1\r\nHost: fixture.test\r\nUpgrade: websocket\r\n\r\n"
+case|N06|Proxy-Connection: close|Framing|HTTP_UNSUPPORTED|input_bytes=64|authority=1|delivered=0|closed=1|staged=0|role=Request|end=Eof|input_prefix="POST / HTTP/1.1\r\nHost: fixture.test\r\nProxy-Connection: close\r\n\r\n"
+case|N06|CONNECT fixture.test:80|Framing|HTTP_UNSUPPORTED|input_bytes=56|authority=1|delivered=0|closed=1|staged=0|role=Request|end=Eof|input_prefix="CONNECT fixture.test:80 HTTP/1.1\r\nHost: fixture.test\r\n\r\n"
+case|N06|TRACE /|Framing|HTTP_UNSUPPORTED|input_bytes=40|authority=1|delivered=0|closed=1|staged=0|role=Request|end=Eof|input_prefix="TRACE / HTTP/1.1\r\nHost: fixture.test\r\n\r\n"
+case|N06|COPY /|Framing|HTTP_UNSUPPORTED|input_bytes=39|authority=1|delivered=0|closed=1|staged=0|role=Request|end=Eof|input_prefix="COPY / HTTP/1.1\r\nHost: fixture.test\r\n\r\n"
+case|N06|get /|Framing|HTTP_UNSUPPORTED|input_bytes=38|authority=1|delivered=0|closed=1|staged=0|role=Request|end=Eof|input_prefix="get / HTTP/1.1\r\nHost: fixture.test\r\n\r\n"
+case|N06|OPTIONS *|Framing|HTTP_UNSUPPORTED|input_bytes=42|authority=1|delivered=0|closed=1|staged=0|role=Request|end=Eof|input_prefix="OPTIONS * HTTP/1.1\r\nHost: fixture.test\r\n\r\n"
+case|N06|GET http://fixture.test/|Framing|HTTP_UNSUPPORTED|input_bytes=57|authority=1|delivered=0|closed=1|staged=0|role=Request|end=Eof|input_prefix="GET http://fixture.test/ HTTP/1.1\r\nHost: fixture.test\r\n\r\n"
+case|N06|GET /x%2Fy|Framing|HTTP_UNSUPPORTED|input_bytes=43|authority=1|delivered=0|closed=1|staged=0|role=Request|end=Eof|input_prefix="GET /x%2Fy HTTP/1.1\r\nHost: fixture.test\r\n\r\n"
+case|N06|GET /x/%2e%2e|Framing|HTTP_UNSUPPORTED|input_bytes=46|authority=1|delivered=0|closed=1|staged=0|role=Request|end=Eof|input_prefix="GET /x/%2e%2e HTTP/1.1\r\nHost: fixture.test\r\n\r\n"
+case|N06|GET /%ff|Framing|HTTP_UNSUPPORTED|input_bytes=41|authority=1|delivered=0|closed=1|staged=0|role=Request|end=Eof|input_prefix="GET /%ff HTTP/1.1\r\nHost: fixture.test\r\n\r\n"
+case|N06|GET /?x=%00|Framing|HTTP_UNSUPPORTED|input_bytes=44|authority=1|delivered=0|closed=1|staged=0|role=Request|end=Eof|input_prefix="GET /?x=%00 HTTP/1.1\r\nHost: fixture.test\r\n\r\n"
+case|N06|GET /?x=%z0|Framing|HTTP_UNSUPPORTED|input_bytes=44|authority=1|delivered=0|closed=1|staged=0|role=Request|end=Eof|input_prefix="GET /?x=%z0 HTTP/1.1\r\nHost: fixture.test\r\n\r\n"
+case|N06|GET declared body|Framing|HTTP_UNSUPPORTED|input_bytes=58|authority=1|delivered=0|closed=1|staged=0|role=Request|end=Eof|input_prefix="GET / HTTP/1.1\r\nHost: fixture.test\r\nContent-Length: 1\r\n\r\nx"
+case|N06|GET chunked body|ChunkSize|HTTP_UNSUPPORTED|input_bytes=77|authority=1|delivered=0|closed=1|staged=0|role=Request|end=Eof|input_prefix="GET / HTTP/1.1\r\nHost: fixture.test\r\nTransfer-Encoding: chunked\r\n\r\n1\r\nx\r\n0\r\n\r\n"
+case|N07|two complete benign frames|Boundary|HTTP_PROTOCOL|input_bytes=82|authority=1|delivered=0|closed=1|staged=0|role=Response { head_request: false }|end=Eof|input_prefix="HTTP/1.1 200 OK\r\nContent-Length: 3\r\n\r\nabcHTTP/1.1 200 OK\r\nContent-Length: 3\r\n\r\ndef"
+case|N07|body after 204|Boundary|HTTP_PROTOCOL|input_bytes=28|authority=1|delivered=0|closed=1|staged=0|role=Response { head_request: false }|end=Eof|input_prefix="HTTP/1.1 204 No Content\r\n\r\nx"
+case|N07|body after HEAD|Boundary|HTTP_PROTOCOL|input_bytes=41|authority=1|delivered=0|closed=1|staged=0|role=Response { head_request: true }|end=Eof|input_prefix="HTTP/1.1 200 OK\r\nContent-Length: 3\r\n\r\nabc"
+case|N07|CL on 204|Framing|HTTP_PROTOCOL|input_bytes=46|authority=1|delivered=0|closed=1|staged=0|role=Response { head_request: false }|end=Eof|input_prefix="HTTP/1.1 204 No Content\r\nContent-Length: 0\r\n\r\n"
+case|N07|nonzero CL on 205|Framing|HTTP_PROTOCOL|input_bytes=49|authority=1|delivered=0|closed=1|staged=0|role=Response { head_request: false }|end=Eof|input_prefix="HTTP/1.1 205 Reset Content\r\nContent-Length: 1\r\n\r\n"
+case|N07|TE on 304|Framing|HTTP_PROTOCOL|input_bytes=57|authority=1|delivered=0|closed=1|staged=0|role=Response { head_request: false }|end=Eof|input_prefix="HTTP/1.1 304 Not Modified\r\nTransfer-Encoding: chunked\r\n\r\n"
+case|N07|EOF-delimited response|Framing|HTTP_PROTOCOL|input_bytes=22|authority=1|delivered=0|closed=1|staged=0|role=Response { head_request: false }|end=Eof|input_prefix="HTTP/1.1 200 OK\r\n\r\nabc"
+case|N07|truncated head|HeadBytes|HTTP_PROTOCOL|input_bytes=28|authority=0|delivered=0|closed=1|staged=0|role=Response { head_request: false }|end=Eof|input_prefix="HTTP/1.1 200 OK\r\nContent-Len"
+case|N07|truncated fixed body|Boundary|HTTP_PROTOCOL|input_bytes=40|authority=1|delivered=0|closed=1|staged=0|role=Response { head_request: false }|end=Eof|input_prefix="HTTP/1.1 200 OK\r\nContent-Length: 3\r\n\r\nab"
+case|N09|incomplete pending body|Transport|HTTP_TLS_FAILED|input_bytes=40|authority=1|delivered=0|closed=1|staged=0|role=Response { head_request: false }|end=TlsTruncated|input_prefix="HTTP/1.1 200 OK\r\nContent-Length: 3\r\n\r\nab"
+case|N09|complete pending HTTP frame|Transport|HTTP_TLS_FAILED|input_bytes=41|authority=1|delivered=0|closed=1|staged=0|role=Response { head_request: false }|end=TlsTruncated|input_prefix="HTTP/1.1 200 OK\r\nContent-Length: 3\r\n\r\nabc"
+positive|fixed|Fixed(3)|input_bytes=41|body_bytes=3|authority=1|delivered=1
+positive|chunked|Chunked|input_bytes=65|body_bytes=3|authority=1|delivered=1
+positive|HEAD metadata CL|Empty|input_bytes=38|body_bytes=0|authority=1|delivered=1
+positive|304 metadata CL|Empty|input_bytes=53|body_bytes=0|authority=1|delivered=1
+positive|205 zero CL|Empty|input_bytes=49|body_bytes=0|authority=1|delivered=1
+positive|204 without CL|Empty|input_bytes=27|body_bytes=0|authority=1|delivered=1
+positive|empty request|Empty|input_bytes=39|body_bytes=0|authority=1|delivered=1
+positive|empty chunked GET|Chunked|input_bytes=71|body_bytes=0|authority=1|delivered=1
+positive|max head|Empty|input_bytes=16384|body_bytes=0|authority=1|delivered=1
+positive|max chunks|Chunked|input_bytes=6196|body_bytes=1024|authority=1|delivered=1
+positive|max body|Fixed(262144)|input_bytes=262187|body_bytes=262144|authority=1|delivered=1
+positive|maximum reachable encoded chunk bytes|Chunked|input_bytes=274484|body_bytes=262144|authority=1|delivered=1
+positive|normalized fields and decoded path|authority=1|delivered=1|close_after_reply=1
+case|N08|Request { method: "POST", target: "/?x=+%26", host: "fixture.test" }/"X-T"/"v\r\nX-U: v"|Preflight|HTTP_INVALID_INPUT|fields=1|body_bytes=1|write_calls=0|wire_bytes=0
+case|N08|Request { method: "POST", target: "/?x=+%26", host: "fixture.test" }/"X\r\nT"/"v"|Preflight|HTTP_INVALID_INPUT|fields=1|body_bytes=1|write_calls=0|wire_bytes=0
+case|N08|Request { method: "POST", target: "/?x=+%26", host: "fixture.test" }/"X-T"/"\0"|Preflight|HTTP_INVALID_INPUT|fields=1|body_bytes=1|write_calls=0|wire_bytes=0
+case|N08|Request { method: "POST", target: "/?x=+%26", host: "fixture.test" }/"X-T"/"\u{80}"|Preflight|HTTP_INVALID_INPUT|fields=1|body_bytes=1|write_calls=0|wire_bytes=0
+case|N08|Request { method: "POST", target: "/?x=+%26", host: "fixture.test" }/"hOsT"/"fixture.test"|Preflight|HTTP_INVALID_INPUT|fields=1|body_bytes=1|write_calls=0|wire_bytes=0
+case|N08|Request { method: "POST", target: "/?x=+%26", host: "fixture.test" }/"coNneCTion"/"close"|Preflight|HTTP_INVALID_INPUT|fields=1|body_bytes=1|write_calls=0|wire_bytes=0
+case|N08|Request { method: "POST", target: "/?x=+%26", host: "fixture.test" }/"Keep-Alive"/"v"|Preflight|HTTP_INVALID_INPUT|fields=1|body_bytes=1|write_calls=0|wire_bytes=0
+case|N08|Request { method: "POST", target: "/?x=+%26", host: "fixture.test" }/"CoNTent-LenGth"/"1"|Preflight|HTTP_INVALID_INPUT|fields=1|body_bytes=1|write_calls=0|wire_bytes=0
+case|N08|Request { method: "POST", target: "/?x=+%26", host: "fixture.test" }/"tRANsfer-Encoding"/"chunked"|Preflight|HTTP_INVALID_INPUT|fields=1|body_bytes=1|write_calls=0|wire_bytes=0
+case|N08|Request { method: "POST", target: "/?x=+%26", host: "fixture.test" }/"Trailer"/"X-T"|Preflight|HTTP_INVALID_INPUT|fields=1|body_bytes=1|write_calls=0|wire_bytes=0
+case|N08|duplicate application single field|Preflight|HTTP_INVALID_INPUT|fields=2|body_bytes=0|write_calls=0|wire_bytes=0
+case|N08|body plus one|Preflight|HTTP_LIMIT_EXCEEDED|fields=0|body_bytes=262145|write_calls=0|wire_bytes=0
+case|N08|line plus one|Preflight|HTTP_LIMIT_EXCEEDED|fields=1|body_bytes=0|write_calls=0|wire_bytes=0
+case|N08|field count includes controlled fields|Preflight|HTTP_LIMIT_EXCEEDED|fields=63|body_bytes=0|write_calls=0|wire_bytes=0
+case|N08|head aggregate plus limit|Preflight|HTTP_LIMIT_EXCEEDED|fields=5|body_bytes=0|write_calls=0|wire_bytes=0
+case|N08|Response { status: 200, head_request: false }/"X-T"/"v\r\nX-U: v"|Preflight|HTTP_INVALID_INPUT|fields=1|body_bytes=1|write_calls=0|wire_bytes=0
+case|N08|Response { status: 200, head_request: false }/"X\r\nT"/"v"|Preflight|HTTP_INVALID_INPUT|fields=1|body_bytes=1|write_calls=0|wire_bytes=0
+case|N08|Response { status: 200, head_request: false }/"X-T"/"\0"|Preflight|HTTP_INVALID_INPUT|fields=1|body_bytes=1|write_calls=0|wire_bytes=0
+case|N08|Response { status: 200, head_request: false }/"X-T"/"\u{80}"|Preflight|HTTP_INVALID_INPUT|fields=1|body_bytes=1|write_calls=0|wire_bytes=0
+case|N08|Response { status: 200, head_request: false }/"hOsT"/"fixture.test"|Preflight|HTTP_INVALID_INPUT|fields=1|body_bytes=1|write_calls=0|wire_bytes=0
+case|N08|Response { status: 200, head_request: false }/"coNneCTion"/"close"|Preflight|HTTP_INVALID_INPUT|fields=1|body_bytes=1|write_calls=0|wire_bytes=0
+case|N08|Response { status: 200, head_request: false }/"Keep-Alive"/"v"|Preflight|HTTP_INVALID_INPUT|fields=1|body_bytes=1|write_calls=0|wire_bytes=0
+case|N08|Response { status: 200, head_request: false }/"CoNTent-LenGth"/"1"|Preflight|HTTP_INVALID_INPUT|fields=1|body_bytes=1|write_calls=0|wire_bytes=0
+case|N08|Response { status: 200, head_request: false }/"tRANsfer-Encoding"/"chunked"|Preflight|HTTP_INVALID_INPUT|fields=1|body_bytes=1|write_calls=0|wire_bytes=0
+case|N08|Response { status: 200, head_request: false }/"Trailer"/"X-T"|Preflight|HTTP_INVALID_INPUT|fields=1|body_bytes=1|write_calls=0|wire_bytes=0
+case|N08|duplicate application single field|Preflight|HTTP_INVALID_INPUT|fields=2|body_bytes=0|write_calls=0|wire_bytes=0
+case|N08|body plus one|Preflight|HTTP_LIMIT_EXCEEDED|fields=0|body_bytes=262145|write_calls=0|wire_bytes=0
+case|N08|line plus one|Preflight|HTTP_LIMIT_EXCEEDED|fields=1|body_bytes=0|write_calls=0|wire_bytes=0
+case|N08|field count includes controlled fields|Preflight|HTTP_LIMIT_EXCEEDED|fields=63|body_bytes=0|write_calls=0|wire_bytes=0
+case|N08|head aggregate plus limit|Preflight|HTTP_LIMIT_EXCEEDED|fields=5|body_bytes=0|write_calls=0|wire_bytes=0
+case|N08|injected target|Preflight|HTTP_INVALID_INPUT|fields=0|body_bytes=0|write_calls=0|wire_bytes=0
+case|N08|injected authority|Preflight|HTTP_INVALID_INPUT|fields=0|body_bytes=0|write_calls=0|wire_bytes=0
+case|N08|body on 204|Preflight|HTTP_INVALID_INPUT|fields=0|body_bytes=1|write_calls=0|wire_bytes=0
+positive|POST|Fixed(2)|input_bytes=109|body_bytes=2|authority=1|delivered=1
+positive|POST empty|Fixed(0)|input_bytes=107|body_bytes=0|authority=1|delivered=1
+positive|GET|Empty|input_bytes=80|body_bytes=0|authority=1|delivered=1
+positive|200|Fixed(3)|input_bytes=102|body_bytes=3|authority=1|delivered=1
+positive|200 empty|Fixed(0)|input_bytes=99|body_bytes=0|authority=1|delivered=1
+positive|204|Empty|input_bytes=88|body_bytes=0|authority=1|delivered=1
+positive|205|Empty|input_bytes=110|body_bytes=0|authority=1|delivered=1
+positive|304|Empty|input_bytes=90|body_bytes=0|authority=1|delivered=1
+positive|HEAD|Empty|input_bytes=80|body_bytes=0|authority=1|delivered=1
+frame-smoke=ok

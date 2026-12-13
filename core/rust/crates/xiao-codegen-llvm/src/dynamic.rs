@@ -57,6 +57,7 @@ mod slot;
 #[path = "dynamic/text.rs"]
 /// 动态路径文本解析、转义和 Cast 安全辅助。
 mod text;
+pub(crate) use self::imports::reachable_modules;
 pub(crate) use self::predicate::program_uses_runtime;
 
 /// 识别需要借读值槽调用并继承原生运行控制的 ABI 声明。
@@ -121,7 +122,9 @@ pub(crate) fn lower_program_with_concurrency(
             span: Some(program.span),
         });
     }
-    DynamicGenerator::new(program, options, concurrency_plan).generate()
+    let mut generator = DynamicGenerator::new(program, options, concurrency_plan);
+    generator.http_checkpoints = crate::program_imports_http(program);
+    generator.generate()
 }
 
 /// 动态值局部槽。
@@ -178,6 +181,8 @@ struct DynamicGenerator<'a> {
     concurrency_trampolines: BTreeSet<String>,
     /// 是否正在生成一个动态函数体。
     function_mode: bool,
+    /// HTTP 处理器期限在原生语句边界检查。
+    http_checkpoints: bool,
     /// 当前词法位置处于多少层尚未结束的 finally checkpoint。
     error_checkpoint_depth: usize,
     /// 动态函数的返回槽和成功/错误出口。
@@ -235,6 +240,7 @@ impl<'a> DynamicGenerator<'a> {
             function_texts: Vec::new(),
             concurrency_trampolines: BTreeSet::new(),
             function_mode: false,
+            http_checkpoints: false,
             error_checkpoint_depth: 0,
             function_return_slot: None,
             function_return_label: None,
@@ -547,6 +553,7 @@ impl<'a> DynamicGenerator<'a> {
         generator.body = body;
         generator.next_global = self.next_global;
         generator.function_mode = true;
+        generator.http_checkpoints = self.http_checkpoints;
         generator.function_scope = generator
             .program
             .ownership

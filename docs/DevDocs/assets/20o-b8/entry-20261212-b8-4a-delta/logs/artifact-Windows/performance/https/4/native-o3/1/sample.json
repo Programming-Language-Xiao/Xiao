@@ -1,0 +1,47 @@
+{
+  "argv": [
+    "D:\\a\\_temp\\b8-native-48958840197-1\\performance\\https\\4\\o3.exe",
+    "https://server.xiao.test:52066/sample"
+  ],
+  "argv_prefix": [
+    "D:\\a\\_temp\\b8-native-48958840197-1\\performance\\https\\4\\o3.exe"
+  ],
+  "baseline": {
+    "event": "baseline",
+    "memory": {
+      "current_bytes": 5103616,
+      "current_raw": 5103616,
+      "method": "working-set/peak-working-set",
+      "peak_bytes": 5103616,
+      "peak_raw": 5103616,
+      "unit": "bytes"
+    },
+    "pid": 8792
+  },
+  "body_bytes": 4096,
+  "client_close_ns": 4900,
+  "client_open_ns": 124200,
+  "entropy_ns": null,
+  "exit": 0,
+  "external_dns_ns": 0,
+  "host_work_upper_bound_ns": 2985700,
+  "incremental_rss_bytes": 2764800,
+  "measured": {
+    "event": "sample",
+    "memory": {
+      "current_bytes": 7868416,
+      "current_raw": 7868416,
+      "method": "working-set/peak-working-set",
+      "peak_bytes": 7868416,
+      "peak_raw": 7868416,
+      "unit": "bytes"
+    },
+    "repeats": 1,
+    "seconds": 0.003666
+  },
+  "passed": true,
+  "request_ns": 2985700,
+  "response_body_ns": 101900,
+  "response_close_ns": 3300,
+  "transport_wait_ns": null
+}

@@ -19,6 +19,7 @@
 - [语言指南](language/README.md)
 - [工具与交互](tooling/README.md)
 - [任务指南](guides/README.md)
+- [HTTP 客户端与服务端](library/http.md)
 - [稳定参考](reference/README.md)
 - [故障排查](troubleshooting/README.md)
 - [页面模板](_templates/README.md)

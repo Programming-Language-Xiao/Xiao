@@ -413,6 +413,10 @@ impl<'source> Parser<'source> {
             "Secret" => DeclaredType::Secret,
             "AeadKey" => DeclaredType::AeadKey,
             "TlsSession" => DeclaredType::TlsSession,
+            "HttpClient" => DeclaredType::HttpClient,
+            "HttpResponse" => DeclaredType::HttpResponse,
+            "HttpServer" => DeclaredType::HttpServer,
+            "HttpRequest" => DeclaredType::HttpRequest,
             _ => return None,
         })
     }
@@ -578,7 +582,11 @@ impl<'source> Parser<'source> {
                 | DeclaredType::RegexProgram
                 | DeclaredType::Secret
                 | DeclaredType::AeadKey
-                | DeclaredType::TlsSession => {
+                | DeclaredType::TlsSession
+                | DeclaredType::HttpClient
+                | DeclaredType::HttpResponse
+                | DeclaredType::HttpServer
+                | DeclaredType::HttpRequest => {
                     return None;
                 }
             });

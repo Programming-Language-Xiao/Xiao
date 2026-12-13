@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "stage": "B8-4B-2",
+  "covers": ["B8-4B", "B8-4B-2"],
+  "recorded_on": "2026-12-12",
+  "signer": "调度中枢（Claude 会话）",
+  "baseline_commit": "cf357739",
+  "doc_commits": ["56b1ceca", "6585bb42"],
+  "ci": {
+    "maintenance": "48938081181 attempt 2：Windows/Linux/macOS B8 步骤 success；整条 run failure 仅因历史 macOS B5D 数值性能步骤",
+    "workspace_gates": "6585bb42 success",
+    "workspace_default_tests": "150547419855 attempt 2 success"
+  },
+  "accepted": [
+    "N01–N11 在 client/server 的逐编号覆盖；N09 为 TLS 正负例，N10 覆盖 DNS 快照与 dial/checkout peer 不匹配（钩子仅 cfg(test)）",
+    "Windows 与 WSL 各 120 个独立进程性能样本；三平台 CI 性能与压力门禁均通过",
+    "冻结阈值：VM 倍增 ≤3、原生 ≤3.5、RSS ≤64 MiB、宿主段 ≤250 ms、取消中位 ≤100 ms/最大 ≤1 s",
+    "三平台取消清退中位 0.209–0.262 ms；最高 TLS feed 8→16 倍增 2.831（macOS O3）",
+    "压力矩阵覆盖慢速头/体、连接/队列/速率/池上限、keep-alive、DNS 取消、drain 与资源归零",
+    "性能/压力脚本接入维护回归三平台；artifact 恢复 .lib/.a 排除，避免海量归档"
+  ],
+  "pending": [
+    "持续高并发 DoS 压力未运行（已在回执列为限制）",
+    "服务端 TLS 不在冻结 B8 生产范围（§四）",
+    "macOS B5D 数值性能历史失败需另批处理，不计入本批",
+    "registry/UseDocs 升级与 B8 最终收口（B8-4C）"
+  ],
+  "product_release_authorized": false
+}

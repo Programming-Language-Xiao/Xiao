@@ -51,6 +51,9 @@ mod aead;
 ))]
 #[doc(hidden)]
 pub mod b7_evidence;
+/// 为独立 Runtime 组件提供值、运行控制和原生入口。
+#[doc(hidden)]
+pub mod component_support;
 /// gzip 与 zlib 的整块压缩和解压。
 pub mod compression;
 /// 数组、元组、字典表、字典列和集合的运行对象。

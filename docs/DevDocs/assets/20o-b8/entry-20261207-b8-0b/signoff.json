@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "stage": "B8-0B",
+  "recorded_on": "2026-12-07",
+  "signer": "调度中枢（Claude 会话）",
+  "baseline_commit": "9c2486a0",
+  "ci": {
+    "run": "47748955447",
+    "linux": "success",
+    "macos_arm64": "success",
+    "windows": "local pass"
+  },
+  "approved_dependencies": {
+    "http_grammar": {
+      "crate": "httparse",
+      "version": "1.10.1",
+      "default_features": false,
+      "features": [
+        "std"
+      ],
+      "scope": "仅语法解析；帧判定/组装由 Runtime 冻结状态机"
+    },
+    "dns": {
+      "crate": "c-ares",
+      "version": "13.1.0",
+      "binding": "c-ares-sys 13.0.0",
+      "native": "c-ares 1.34.9",
+      "features": [
+        "vendored",
+        "build-cmake"
+      ],
+      "scope": "静态内置、可取消等待；产品锁合并时须固定源码哈希并复审"
+    },
+    "rejected_as_framing_authority": [
+      "hyper 1.13.0",
+      "actix-http 3.22.3"
+    ]
+  },
+  "closed_blockers": [
+    "strict_framing_interface",
+    "fixed_length_send_precheck",
+    "three_platform_cancellable_dns",
+    "native_macos_smoke"
+  ],
+  "product_implementation_authorized": true,
+  "conditions": [
+    "B8-1 合并依赖时保持精确版本/特性，双锁增量与许可证/公告入回执",
+    "product_capabilities_and_carriers、vm_and_native_tutorial_goldens、independent_http_review、release_signoff 仍为后续门禁",
+    "不得引入 hyper/actix 作为帧判定权威"
+  ],
+  "next": "B8-1 HTTP 客户端按冻结契约实现"
+}

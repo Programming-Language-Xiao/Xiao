@@ -1,0 +1,47 @@
+{
+  "argv": [
+    "D:\\a\\_temp\\b8-native-48958840197-1\\performance\\http\\32\\o3.exe",
+    "http://127.0.0.1:52007/sample"
+  ],
+  "argv_prefix": [
+    "D:\\a\\_temp\\b8-native-48958840197-1\\performance\\http\\32\\o3.exe"
+  ],
+  "baseline": {
+    "event": "baseline",
+    "memory": {
+      "current_bytes": 4640768,
+      "current_raw": 4640768,
+      "method": "working-set/peak-working-set",
+      "peak_bytes": 4640768,
+      "peak_raw": 4640768,
+      "unit": "bytes"
+    },
+    "pid": 1108
+  },
+  "body_bytes": 32768,
+  "client_close_ns": 5700,
+  "client_open_ns": 33400,
+  "entropy_ns": 0,
+  "exit": 0,
+  "external_dns_ns": 0,
+  "host_work_upper_bound_ns": 1401400,
+  "incremental_rss_bytes": 3973120,
+  "measured": {
+    "event": "sample",
+    "memory": {
+      "current_bytes": 6037504,
+      "current_raw": 6037504,
+      "method": "working-set/peak-working-set",
+      "peak_bytes": 8613888,
+      "peak_raw": 8613888,
+      "unit": "bytes"
+    },
+    "repeats": 1,
+    "seconds": 0.002314599999
+  },
+  "passed": true,
+  "request_ns": 1401400,
+  "response_body_ns": 484500,
+  "response_close_ns": 2300,
+  "transport_wait_ns": null
+}

@@ -824,6 +824,10 @@ fn annotation_type(
         FunctionTypeAnnotation::Secret => Type::Secret,
         FunctionTypeAnnotation::AeadKey => Type::AeadKey,
         FunctionTypeAnnotation::TlsSession => Type::TlsSession,
+        FunctionTypeAnnotation::HttpClient => Type::HttpClient,
+        FunctionTypeAnnotation::HttpResponse => Type::HttpResponse,
+        FunctionTypeAnnotation::HttpServer => Type::HttpServer,
+        FunctionTypeAnnotation::HttpRequest => Type::HttpRequest,
         FunctionTypeAnnotation::Set(annotation) => Type::Set(SetType::heterogeneous(
             annotation
                 .members
@@ -919,7 +923,11 @@ fn contains_unresolved_variable(ty: &Type, quantified: &BTreeSet<crate::types::T
         | Type::RegexProgram
         | Type::Secret
         | Type::AeadKey
-        | Type::TlsSession => false,
+        | Type::TlsSession
+        | Type::HttpClient
+        | Type::HttpResponse
+        | Type::HttpServer
+        | Type::HttpRequest => false,
     }
 }
 

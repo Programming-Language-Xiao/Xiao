@@ -725,6 +725,14 @@ pub enum IrType {
     AeadKey,
     /// 请求所属的 TLS 会话句柄。
     TlsSession,
+    /// HTTP 客户端池。
+    HttpClient,
+    /// 已物化 HTTP 响应。
+    HttpResponse,
+    /// HTTP 监听器。
+    HttpServer,
+    /// 已物化 HTTP 请求和回复权。
+    HttpRequest,
     /// 动态类型。
     Dynamic,
     /// 可跨任务边界传递的线程句柄类型。

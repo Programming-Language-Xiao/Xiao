@@ -1,0 +1,32 @@
+{
+  "binary": {
+    "bytes": 1011368,
+    "path": "/Users/runner/work/_temp/b8-native-48958840197-1/validation/tutorials/core",
+    "sha256": "c1e1606736a99260384918dbe00405f2676ef0581db729370213093e60706bf0"
+  },
+  "components": [
+    "rc",
+    "value"
+  ],
+  "dependencies": [
+    "/usr/lib/libSystem.B.dylib"
+  ],
+  "symbols": [
+    "xiao_runtime_abi_is_compatible",
+    "xiao_runtime_error_attach_span",
+    "xiao_runtime_error_checkpoint_reset",
+    "xiao_runtime_error_class",
+    "xiao_runtime_error_clear",
+    "xiao_runtime_error_exit_code",
+    "xiao_runtime_error_report",
+    "xiao_runtime_fatal_abi",
+    "xiao_runtime_language_context_set",
+    "xiao_runtime_release",
+    "xiao_runtime_release_trace_begin",
+    "xiao_runtime_release_trace_flush",
+    "xiao_runtime_string_new",
+    "xiao_runtime_value_release_strong",
+    "xiao_runtime_value_str_owned"
+  ],
+  "verification": "complete"
+}
