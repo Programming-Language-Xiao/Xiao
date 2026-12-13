@@ -14,11 +14,14 @@ jobs:
   macos-arm64:
     runs-on: macos-15
     timeout-minutes: 120
-    env:
-      FIX2_WORK: ${{ runner.temp }}/ollvm-probe
-      FIX2_TARGET: ${{ runner.temp }}/ollvm-cargo
-      FIX2_RECEIPT: ${{ runner.temp }}/ollvm-receipt
     steps:
+      - name: Initialize probe paths
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf 'FIX2_WORK=%s/ollvm-probe\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
+          printf 'FIX2_TARGET=%s/ollvm-cargo\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
+          printf 'FIX2_RECEIPT=%s/ollvm-receipt\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@1.96.0
       - name: Prepare exact LLVM and fixed plugin

@@ -2,6 +2,8 @@
 
 2026-12-13。同一工作树继续，仅新增本目录和独立 `.github/workflows/ollvm-probe.yml`；不修改产品CLI/Runtime/ABI/registry，不commit/push。SDK、第三方源码、Rust归档、IR、对象与EXE留在外部/root、D:/Temp目录。
 
+dispatch修复增量：中枢首次手动触发遭GitHub 422（路径env中的runner上下文不允许）。现改为首个shell step用RUNNER_TEMP写GITHUB_ENV；actionlint1.7.12复现旧版错误、修复版通过，环境变量传播实跑通过。详见macos-ci.md及dispatch-422-validation.json；远端需中枢推送后再试，macOS仍未执行。
+
 ## 已完成与待回填
 
 | 证据 | 状态 |

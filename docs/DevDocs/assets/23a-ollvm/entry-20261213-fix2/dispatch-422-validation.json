@@ -1,0 +1,37 @@
+{
+  "actionlint_version": "v1.7.12\ninstalled by building from source\nbuilt with go1.27.4 compiler for windows/amd64\n",
+  "actionlint_sha256": "75313d6eba6ff2ee384d99b67740c33f38e627516693d2562edb0bb5aa9d73fa",
+  "checks": [
+    {
+      "case": "before",
+      "argv": [
+        "D:\\Temp\\xiao-23a-fix2-tools\\actionlint.exe",
+        "-oneline",
+        "D:\\Temp\\xiao-23a-fix2-tools\\ollvm-before.yml"
+      ],
+      "exit": 1,
+      "stdout": "..\\..\\..\\Temp\\xiao-23a-fix2-tools\\ollvm-before.yml:18:22: context \"runner\" is not allowed here. available contexts are \"github\", \"inputs\", \"matrix\", \"needs\", \"secrets\", \"strategy\", \"vars\". see https://docs.github.com/en/actions/learn-github-actions/contexts#context-availability for more details [expression]\n..\\..\\..\\Temp\\xiao-23a-fix2-tools\\ollvm-before.yml:19:24: context \"runner\" is not allowed here. available contexts are \"github\", \"inputs\", \"matrix\", \"needs\", \"secrets\", \"strategy\", \"vars\". see https://docs.github.com/en/actions/learn-github-actions/contexts#context-availability for more details [expression]\n..\\..\\..\\Temp\\xiao-23a-fix2-tools\\ollvm-before.yml:20:25: context \"runner\" is not allowed here. available contexts are \"github\", \"inputs\", \"matrix\", \"needs\", \"secrets\", \"strategy\", \"vars\". see https://docs.github.com/en/actions/learn-github-actions/contexts#context-availability for more details [expression]\n",
+      "stderr": ""
+    },
+    {
+      "case": "fixed",
+      "argv": [
+        "D:\\Temp\\xiao-23a-fix2-tools\\actionlint.exe",
+        "-oneline",
+        ".github\\workflows\\ollvm-probe.yml"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "environment_test": {
+    "exit": 0,
+    "github_env_lines": [
+      "FIX2_WORK=/tmp/ollvm path probe/ollvm-probe",
+      "FIX2_TARGET=/tmp/ollvm path probe/ollvm-cargo",
+      "FIX2_RECEIPT=/tmp/ollvm path probe/ollvm-receipt"
+    ]
+  },
+  "remote_dispatch": "not rerun; requires central push/dispatch"
+}

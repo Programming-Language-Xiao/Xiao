@@ -1,5 +1,15 @@
 # macOS ARM64：待中枢推送/手动执行
 
+## dispatch 422 修复回执
+
+中枢手动dispatch曾收到GitHub 422：`Unrecognized named-value: 'runner'`，原第18–20行路径定义被解析拒绝。本地旧文件实际位于job env；无论层级描述如何，该位置的runner表达式均已移除。该失败发生在workflow解析阶段，不是macOS构建或语义探针失败，也没有产生通过证据。
+
+修复为首个`Initialize probe paths` shell step，以`$RUNNER_TEMP`生成FIX2_WORK/FIX2_TARGET/FIX2_RECEIPT并写入`$GITHUB_ENV`。后续prepare-macos.sh、run-host.sh、ci-finalize.py读取相同变量；Cargo step的env和upload-artifact路径沿用这些已初始化值。仍仅workflow_dispatch、contents:read，无产品变更。
+
+actionlint 1.7.12对HEAD旧版复现runner上下文错误，对修复版退出0、无诊断。另实际执行初始化shell（临时路径含空格），核验三条GITHUB_ENV值准确。完整命令/诊断/版本/工具摘要见dispatch-422-validation.json。不是仅YAML解析检查。Go默认代理首次超时，随后取得官方release预编译actionlint完成校验，工具留在仓库外。
+
+远端尚未重试：本会话不commit/push，中枢推送修复后须再次dispatch并回填结果。actionlint通过不能写成GitHub API已经不返回422，更不能写成macOS探针通过。
+
 独立 `.github/workflows/ollvm-probe.yml` 仅 workflow_dispatch，permissions contents:read；未改maintenance/workspace-gates。runner macos-15，入口强制uname=arm64，Rust1.96.0、锁定Cargo依赖；Homebrew LLVM必须23.1.7 revision1及固定源包checksum，不符即失败。不是浮动版本自动通过。获取的formula/bottle、依赖版本完整归档，源码构建备选沿用FIX/platforms.md固定LLVM23.1.7源包及SHA256。
 
 prepare-macos.sh验证xollvm固定commit/tree及每个Git blob摘要，保存许可证后应用固定CMake补丁，按SDK实际RTTI选择-fno-rtti，clang/opt/插件使用同一SDK。记录runner、Xcode、SDK、uname、brew、CMakeCache、otool依赖、签名/quarantine诊断。未执行codesign签发或系统授权修改。单纯有文件/成功上传artifact不构成加载通过。
