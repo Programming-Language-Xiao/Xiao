@@ -1,5 +1,13 @@
 # 23B-1-FIX2/3：observer 清单与 COFF/map
 
+## FIX5：brew deps 参数兼容
+
+中枢报告 run `49151072400` 安装 LLVM 已成功，但当前 brew 不支持 `deps --recursive`，脚本在插件构建前退出。本次改为 `brew deps llvm`，与 `brew info --json=v2 llvm` 的 dependencies 字段取并集；每个名称仍须在归档依赖版本快照中存在且安装版本精确匹配，不补装未知依赖、不因参数失败跳过校验。精确 LLVM 23.1.7/revision 1/源码包及 bottle 摘要、poured_from_bottle、observer 文件 SHA256 和固定补丁验证保持不变。
+
+新增 artifact `brew-dependency-scope.json` 保存命令、原始输出、声明依赖及核验名称，明确 `recursive_formula_closure_verified=false`。该查询不作为完整传递 formula/构建依赖闭包证明；后续 otool 仍递归核验实际加载动态文件的允许目录及 SHA256，但不将动态链接闭包外推为完整源码/静态供应链闭包。发现未登记目录、缺失文件或版本漂移继续拒绝，不安装未验证依赖。
+
+本地 Python 语法、等价 LF checkout 下的 282 blob 与 CMake→observation 严格 check/apply、actionlint、docs/usedocs/layout/diff 检查通过。最终 materialization identity 与 FIX3 相同，无需更改产品 manifest 或 Windows/Linux 证据。macOS 真实插件构建仍待中枢重新 dispatch；本次只改准备脚本和回执，不改产品/Runtime/ABI/registry/根 README，不 commit/push。
+
 ## FIX4：恢复已验证的 Homebrew 安装路径
 
 中枢报告手工提取 LLVM bottle 后在 CMake clang 探测连续触发 dyld `_Z3_ast_to_string` 缺失，属于 libLLVM 与 Z3 动态依赖未按完整 Homebrew 安装/链接闭包配套；不是 CMake/observation 补丁应用失败。本次按用户明确授权恢复 23A 已成功的 `brew install llvm cmake ninja` 路径，不再手工下载/解包 GHCR bottle，不移动、替换或自建 Cellar/opt 链接，不跳过依赖或改签名检查。

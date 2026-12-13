@@ -36,7 +36,17 @@ def main():
     frozen=dict(line.split(" ",1) for line in (old/"macos/brew-dependencies.txt").read_text().splitlines() if " " in line)
     dependency_roots=[]
     dependency_info=[]
-    for name in run("brew","deps","--recursive","llvm").splitlines():
+    # Do not assume a --recursive flag exists. Record the supported command's
+    # output plus LLVM's declared runtime dependencies, without claiming this
+    # proves every transitive formula/build dependency.
+    dependency_output=run("brew","deps","llvm")
+    dependency_names=sorted(set(dependency_output.splitlines()) | set(formula["dependencies"]))
+    (receipt/"brew-dependency-scope.json").write_text(json.dumps(dict(
+        command=["brew","deps","llvm"],output=dependency_output,
+        declared_runtime_dependencies=formula["dependencies"],checked_names=dependency_names,
+        recursive_formula_closure_verified=False,
+        boundary="Checked names must match archived installed versions; otool recursively verifies actual dynamic files. This does not prove a complete transitive formula/build dependency closure; no dependency installation fallback."),indent=2)+"\n")
+    for name in dependency_names:
         assert name in frozen and installed.get(name)==frozen[name],"dependency version drift: "+name
         dependency_roots.append(pathlib.Path(run("brew","--prefix",name)).resolve())
         dependency_info.append(json.loads(run("brew","info","--json=v2",name)))
