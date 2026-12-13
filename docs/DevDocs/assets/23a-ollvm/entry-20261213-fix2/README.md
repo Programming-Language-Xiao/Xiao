@@ -1,5 +1,7 @@
 # 23A-FIX2：三平台有限技术矩阵通过，23B待来源与冻结签收
 
+最新扩展追源：完成LLVM14.0.6/17.0.6全源包扫描、xollvm非shallow全部175可达commit树检索，并检查同作者und3ath/ollvm固定commit。46文件具体内容对应闭合、236仍缺精确对应，其中20有fork改写候选及补丁；原始作者/授权独立证明与发布签收仍0/282。完整逐项状态/命中commit/tag/失败来源见[source/audit-llvm23/extended/REPORT.md](source/audit-llvm23/extended/REPORT.md)。下段1/281是上一轮仅LLVM23基准的结果，不能与同作者fork内容对应混为授权闭合。
+
 来源审计增量：已取得并完整校验LLVM23.1.7官方源码包，扫描180651文件，与固定xollvm282文件逐项比较。内容映射闭合1（仅LICENSE与官方许可文本相同）、未决281；发布来源签收0/282。逐文件原始/当前摘要、源路径候选、许可头与继承缺口、108份仓库历史改写patch及中文报告见[source/audit-llvm23/REPORT.md](source/audit-llvm23/REPORT.md)。Git作者记录/无官方匹配不证明自有，保持23B关闭。
 
 2026-12-13。同一工作树继续，仅新增本目录和独立 `.github/workflows/ollvm-probe.yml`；不修改产品CLI/Runtime/ABI/registry，不commit/push。SDK、第三方源码、Rust归档、IR、对象与EXE留在外部/root、D:/Temp目录。

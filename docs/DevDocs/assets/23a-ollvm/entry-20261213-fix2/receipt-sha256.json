@@ -35,6 +35,11 @@
     "sha256": "a2b5645b4dca57902ee01ac3e5de305e701963b036cf1693ac1a4ac912443677"
   },
   {
+    "path": "extend-source-audit.py",
+    "bytes": 9021,
+    "sha256": "87150f8da2661cf4678122fceca92c0fe45d44777211ee1d54c108f19c4da4ef"
+  },
+  {
     "path": "finalize.py",
     "bytes": 1820,
     "sha256": "0ad88eddc4461cc23b5a288cdf0f0aeae32db96ca54baed78581687a4fa04151"
@@ -121,8 +126,8 @@
   },
   {
     "path": "licenses.md",
-    "bytes": 4485,
-    "sha256": "f0de5feda87fa815749ec741fba7bd1b0f1276f1f59b05d3e94fc7a30d53a3bb"
+    "bytes": 5138,
+    "sha256": "0e65d7ef781dedfbd15a12e0fd40121df4fe6d7ba93833f3a80fd765299a86f4"
   },
   {
     "path": "linux/core-build.log",
@@ -836,8 +841,13 @@
   },
   {
     "path": "README.md",
-    "bytes": 7545,
-    "sha256": "3a5ff7a6014dd1ae92ccc480a3ae3eb45781791ed9548b49cc5f79272cbcdce4"
+    "bytes": 8098,
+    "sha256": "aaffa51161040e131ff622b85c2b3b67f77b2919ec58bc4fad4e63619808da01"
+  },
+  {
+    "path": "report-extended-source.py",
+    "bytes": 5320,
+    "sha256": "18f03e0281bc095707f72a973c4bfa4ef32de9a6c8b05deabd5f50a26f4f70dd"
   },
   {
     "path": "run-host.sh",
@@ -860,9 +870,174 @@
     "sha256": "a7121fe02c729da738ad3873dc402ae2160f9d7bbc304ef7c681c5753c0006a1"
   },
   {
+    "path": "source/audit-llvm23/extended/author-fork-head.json",
+    "bytes": 8929,
+    "sha256": "05d0b1fb2723d3080cc49b649a6d0272fe651961aa4c010b147711dbe1a4592a"
+  },
+  {
+    "path": "source/audit-llvm23/extended/author-fork-path-commits.json",
+    "bytes": 44428,
+    "sha256": "f326b49f1fcd468dac798c04e38e80dcb3d1c54e420c8e0af52d9528960edf8e"
+  },
+  {
+    "path": "source/audit-llvm23/extended/author-ollvm-meta.json",
+    "bytes": 17405,
+    "sha256": "2126a8aa3e20960777e62d58aa20daf52b1f08c8d96cf2d74db5d37bdbdbd488"
+  },
+  {
+    "path": "source/audit-llvm23/extended/author-repos.json",
+    "bytes": 135663,
+    "sha256": "d647ba832f7636d34db1e5a2add3e2fe5b860ab4e6cf3e6260dcb9ec3def3687"
+  },
+  {
+    "path": "source/audit-llvm23/extended/files-progress.json",
+    "bytes": 2520715,
+    "sha256": "02dbcb738f2a677ef31e6e19f8ae8bbe0b6f58020e0e9045c9190022c4f9fd00"
+  },
+  {
+    "path": "source/audit-llvm23/extended/files.json",
+    "bytes": 6986751,
+    "sha256": "99b99bb6787bc005087e9fd180e3b0c73727eff2eed8a578b34a9940ecd39983"
+  },
+  {
+    "path": "source/audit-llvm23/extended/files.tsv",
+    "bytes": 74453,
+    "sha256": "9979cf62773faad2aff54c921bd991173bd307e5647ff53aa1f030201c5eb8d7"
+  },
+  {
+    "path": "source/audit-llvm23/extended/fork-patches/ADec/Tech_CallTrampoline.cpp.diff.gz",
+    "bytes": 585,
+    "sha256": "b9998824cb07b50ad77e99fef5c6bd532519ae0df6cce17829310f3e666c78eb"
+  },
+  {
+    "path": "source/audit-llvm23/extended/fork-patches/ADec/Tech_IndirectBr.cpp.diff.gz",
+    "bytes": 2331,
+    "sha256": "81e5c4b3e790d426c13f9b87e3dec92d39cdc95e43811195b7a88d0d373a8526"
+  },
+  {
+    "path": "source/audit-llvm23/extended/fork-patches/ADec/Technique.cpp.diff.gz",
+    "bytes": 299,
+    "sha256": "cdc06bf90c6c700e7ef3e570d4963d8ba37caad6a2ee619456c08fd49828cfae"
+  },
+  {
+    "path": "source/audit-llvm23/extended/fork-patches/AntiDecompiler.cpp.diff.gz",
+    "bytes": 618,
+    "sha256": "fedaa74d4d40489d98c2c650e39e5562fb89d5ae1294872b5518bb0bb588daf5"
+  },
+  {
+    "path": "source/audit-llvm23/extended/fork-patches/AntiOptimizationShield.cpp.diff.gz",
+    "bytes": 353,
+    "sha256": "8b5f593589c7a3c031d81fdaa434e854f2b00f8f0340a941f9e95814a720a410"
+  },
+  {
+    "path": "source/audit-llvm23/extended/fork-patches/BogusControlFlow.cpp.diff.gz",
+    "bytes": 640,
+    "sha256": "4fac688606fddad7fd997f763b4f28c7998ac730f53eee1b4459603827719f99"
+  },
+  {
+    "path": "source/audit-llvm23/extended/fork-patches/EHUtils.cpp.diff.gz",
+    "bytes": 1549,
+    "sha256": "e1e1222f0772d571c00e6c9872ed250d0c05eff7817806aaf60e2d71f2a69587"
+  },
+  {
+    "path": "source/audit-llvm23/extended/fork-patches/Flattening.cpp.diff.gz",
+    "bytes": 2543,
+    "sha256": "97155b678bd9eb4fe2a4dabbb53717be892456ad5c4298460a57bd5c22e8b3d3"
+  },
+  {
+    "path": "source/audit-llvm23/extended/fork-patches/MBAObfuscation.cpp.diff.gz",
+    "bytes": 1456,
+    "sha256": "7bacae5d92d12ef1d686d0de0be1fb48ad40237aad4abc23e84276175d5a724d"
+  },
+  {
+    "path": "source/audit-llvm23/extended/fork-patches/MBAUtils.cpp.diff.gz",
+    "bytes": 6396,
+    "sha256": "c6dd7748519d79f789b6d01893fdcdcbb110059175c3162f372ce816808c262b"
+  },
+  {
+    "path": "source/audit-llvm23/extended/fork-patches/ObfMetrics.cpp.diff.gz",
+    "bytes": 535,
+    "sha256": "7a463e562d06ffd9b080d68455097b5601055574d416c5e52646d0da2c9a348b"
+  },
+  {
+    "path": "source/audit-llvm23/extended/fork-patches/ObfuscationAnnotationAnalysis.cpp.diff.gz",
+    "bytes": 945,
+    "sha256": "af03088b9fa44aba744432c7dbe6699ad340c0c0fc4f2c6e403558480307f5f0"
+  },
+  {
+    "path": "source/audit-llvm23/extended/fork-patches/ObfuscationConfig.cpp.diff.gz",
+    "bytes": 3835,
+    "sha256": "1b946f3f8f7d028a99b3bf8f48d0df3ee04a1300886ca90721ef072d2f2fcf92"
+  },
+  {
+    "path": "source/audit-llvm23/extended/fork-patches/ObfuscationOptions.cpp.diff.gz",
+    "bytes": 390,
+    "sha256": "0d30f35a050826a2690298e4c9257b5adb76f37f9f50a8f2642b3bc9e9ecba32"
+  },
+  {
+    "path": "source/audit-llvm23/extended/fork-patches/ObfuscationPipeline.cpp.diff.gz",
+    "bytes": 1005,
+    "sha256": "f2ff3695f8fdeac7f2fd83a6775765bfcfe801a5e0ab231780b4dec0f60fc649"
+  },
+  {
+    "path": "source/audit-llvm23/extended/fork-patches/OpaqueUtils.cpp.diff.gz",
+    "bytes": 891,
+    "sha256": "24386a2a4e2c3aae1910b441e582062436a49701fb2d93946362a12a2ffd712a"
+  },
+  {
+    "path": "source/audit-llvm23/extended/fork-patches/SplitBasicBlock.cpp.diff.gz",
+    "bytes": 614,
+    "sha256": "450cb334932ba9ccd18ab8ec829e9f0e998511987199f672df7a2af153509f69"
+  },
+  {
+    "path": "source/audit-llvm23/extended/fork-patches/StringEncryption.cpp.diff.gz",
+    "bytes": 10091,
+    "sha256": "1f96d96bb1bfb573ee0872e4063f66f183237946f7c3802367aae088467f54d7"
+  },
+  {
+    "path": "source/audit-llvm23/extended/fork-patches/VMPass.cpp.diff.gz",
+    "bytes": 1983,
+    "sha256": "75b2614905f162ef402c14abced1b3ef9a264a228e38f1474161177c3af45e90"
+  },
+  {
+    "path": "source/audit-llvm23/extended/fork-patches/VMPass_Emitter.cpp.diff.gz",
+    "bytes": 6248,
+    "sha256": "760ceacf6548953b6596f4bdd21e24935a5dedf797a5e7e7d5b5914a81b7f554"
+  },
+  {
+    "path": "source/audit-llvm23/extended/historical-tags.json",
+    "bytes": 4305,
+    "sha256": "c3e0194d2b6028311ae2b781e3ba078d61378dd87e976321cdd4b9349ca2bfe6"
+  },
+  {
+    "path": "source/audit-llvm23/extended/history-blob-hits.json.gz",
+    "bytes": 246925,
+    "sha256": "453533a14fa761a46878b285b97afd9c5f2a11aba46bb4d92a6c12b0ab8d7e8b"
+  },
+  {
+    "path": "source/audit-llvm23/extended/repo-meta.json",
+    "bytes": 5567,
+    "sha256": "9569b4571b9e016a6f8a0e4c8320aff5af23978632ec4ce027dd56bc18267945"
+  },
+  {
+    "path": "source/audit-llvm23/extended/REPORT.md",
+    "bytes": 2706,
+    "sha256": "d948cbb6df9f88246c1cd71e0dd3b0dd322740085b34a2c8fab667c2d65ee0a5"
+  },
+  {
+    "path": "source/audit-llvm23/extended/summary.json",
+    "bytes": 1626,
+    "sha256": "1d5e4c8bf1e462022c3ca3f47f2d86a0a4ea846e9587cb3c291120c823fd0703"
+  },
+  {
+    "path": "source/audit-llvm23/extended/validation.json",
+    "bytes": 186,
+    "sha256": "d29ac5827f0b538350ab86788de2e0c2470259dcd825e9be38ce97b36d5f3e73"
+  },
+  {
     "path": "source/audit-llvm23/files.json",
-    "bytes": 2373777,
-    "sha256": "d91363fd0eeb9a296abe8f91b8c191e3263b0cc2223641cf9250e8c136eec1ba"
+    "bytes": 7156306,
+    "sha256": "d2b25ad6bea4f4722900ed4f396ac2ba96746c4679539eb7ff3a34a3acd8de0f"
   },
   {
     "path": "source/audit-llvm23/files.tsv",
@@ -1441,8 +1616,8 @@
   },
   {
     "path": "source/audit-llvm23/REPORT.md",
-    "bytes": 3499,
-    "sha256": "f7cd4dd8e8d627979c74075ffe18a4a63b502d11d4b0965759f79034179baf0d"
+    "bytes": 3793,
+    "sha256": "fd18049e8af7a8568cf0839f097672e89ee6c2b4bba242108041242d4b1686ba"
   },
   {
     "path": "source/audit-llvm23/summary.json",

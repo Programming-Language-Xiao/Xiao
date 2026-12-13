@@ -1,0 +1,109 @@
+{
+  "sha": "edd79f804a4cdd32dde27c24d2c42fb5d1e131c9",
+  "node_id": "C_kwDOSDgxONoAKGVkZDc5ZjgwNGE0Y2RkMzJkZGUyN2MyNGQyYzQyZmI1ZDFlMTMxYzk",
+  "commit": {
+    "author": {
+      "name": "undx",
+      "email": "undx@cc.com",
+      "date": "2026-07-18T15:47:08Z"
+    },
+    "committer": {
+      "name": "undx",
+      "email": "undx@cc.com",
+      "date": "2026-07-18T15:47:08Z"
+    },
+    "message": "repo switch information",
+    "tree": {
+      "sha": "71d10aee4a9e72587c45138c2442c7a3628adf4a",
+      "url": "https://api.github.com/repos/und3ath/ollvm/git/trees/71d10aee4a9e72587c45138c2442c7a3628adf4a"
+    },
+    "url": "https://api.github.com/repos/und3ath/ollvm/git/commits/edd79f804a4cdd32dde27c24d2c42fb5d1e131c9",
+    "comment_count": 0,
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "url": "https://api.github.com/repos/und3ath/ollvm/commits/edd79f804a4cdd32dde27c24d2c42fb5d1e131c9",
+  "html_url": "https://github.com/und3ath/ollvm/commit/edd79f804a4cdd32dde27c24d2c42fb5d1e131c9",
+  "comments_url": "https://api.github.com/repos/und3ath/ollvm/commits/edd79f804a4cdd32dde27c24d2c42fb5d1e131c9/comments",
+  "author": null,
+  "committer": null,
+  "parents": [
+    {
+      "sha": "331dfc99399758c5d8f84a0a8411f008e1b6e33a",
+      "url": "https://api.github.com/repos/und3ath/ollvm/commits/331dfc99399758c5d8f84a0a8411f008e1b6e33a",
+      "html_url": "https://github.com/und3ath/ollvm/commit/331dfc99399758c5d8f84a0a8411f008e1b6e33a"
+    }
+  ],
+  "stats": {
+    "total": 41,
+    "additions": 18,
+    "deletions": 23
+  },
+  "files": [
+    {
+      "sha": "9c79cedd27f3b198492ab8a4e758cd965c75db78",
+      "filename": "README.md",
+      "status": "modified",
+      "additions": 18,
+      "deletions": 1,
+      "changes": 19,
+      "blob_url": "https://github.com/und3ath/ollvm/blob/edd79f804a4cdd32dde27c24d2c42fb5d1e131c9/README.md",
+      "raw_url": "https://github.com/und3ath/ollvm/raw/edd79f804a4cdd32dde27c24d2c42fb5d1e131c9/README.md",
+      "contents_url": "https://api.github.com/repos/und3ath/ollvm/contents/README.md?ref=edd79f804a4cdd32dde27c24d2c42fb5d1e131c9",
+      "patch": "@@ -1,4 +1,21 @@\n-# LLVM Obfuscator (LLVM 22, in-tree)\n+# LLVM Obfuscator (LLVM 22, in-tree) \u2014 MOVED\n+\n+> [!IMPORTANT]\n+> **This project now lives at \ud83d\udc49 https://github.com/und3ath/xollvm**\n+>\n+> This tree is the **legacy in-tree fork**, kept for reference only. New work happens in\n+> **xollvm**.\n+>\n+> **Why the move:** the in-tree design forced the obfuscator to live *inside* an LLVM\n+> checkout \u2014 you had to fork the monorepo, patch `PassBuilder.cpp` / `PassRegistry.def` /\n+> the CMake files, and rebuild all of LLVM just to change a pass. Every LLVM release meant\n+> re-rebasing the fork. **xollvm** drops all of that: it is **fork-free with zero LLVM source\n+> edits**, plugging into **stock LLVM** as a static extension (`LLVM_EXTERNAL_PROJECTS`) or a\n+> loadable `-fpass-plugin` (`Obfuscator.so`). Same passes, no monorepo pain.\n+\n+<p align=\"center\">\n+  <img src=\"docs/img/ollvm.png\" alt=\"LLVM Obfuscator logo\" width=\"200\">\n+</p>\n \n An **in-tree** LLVM obfuscation framework integrated into the **new pass manager** (NPM).\n Configuration is driven by **source-level annotations** (`llvm.global.annotations`) and resolved once per module into a cached, deterministic configuration map."
+    },
+    {
+      "sha": "5d7cd3689f3ff2621d34cc7b43373cfd0faaa71e",
+      "filename": "llvm/lib/Passes/CMakeLists.txt",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1,
+      "changes": 1,
+      "blob_url": "https://github.com/und3ath/ollvm/blob/edd79f804a4cdd32dde27c24d2c42fb5d1e131c9/llvm%2Flib%2FPasses%2FCMakeLists.txt",
+      "raw_url": "https://github.com/und3ath/ollvm/raw/edd79f804a4cdd32dde27c24d2c42fb5d1e131c9/llvm%2Flib%2FPasses%2FCMakeLists.txt",
+      "contents_url": "https://api.github.com/repos/und3ath/ollvm/contents/llvm%2Flib%2FPasses%2FCMakeLists.txt?ref=edd79f804a4cdd32dde27c24d2c42fb5d1e131c9",
+      "patch": "@@ -32,5 +32,4 @@ add_llvm_component_library(LLVMPasses\n   TransformUtils\n   Vectorize\n   Instrumentation\n-  Obfuscator\n   )"
+    },
+    {
+      "sha": "8bb78c8c7df6334ed13872dee873cd1ef38ccf19",
+      "filename": "llvm/lib/Passes/PassBuilder.cpp",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 5,
+      "changes": 5,
+      "blob_url": "https://github.com/und3ath/ollvm/blob/edd79f804a4cdd32dde27c24d2c42fb5d1e131c9/llvm%2Flib%2FPasses%2FPassBuilder.cpp",
+      "raw_url": "https://github.com/und3ath/ollvm/raw/edd79f804a4cdd32dde27c24d2c42fb5d1e131c9/llvm%2Flib%2FPasses%2FPassBuilder.cpp",
+      "contents_url": "https://api.github.com/repos/und3ath/ollvm/contents/llvm%2Flib%2FPasses%2FPassBuilder.cpp?ref=edd79f804a4cdd32dde27c24d2c42fb5d1e131c9",
+      "patch": "@@ -382,11 +382,6 @@\n #include \"llvm/Transforms/Vectorize/SLPVectorizer.h\"\n #include \"llvm/Transforms/Vectorize/SandboxVectorizer/SandboxVectorizer.h\"\n #include \"llvm/Transforms/Vectorize/VectorCombine.h\"\n-#include \"llvm/Transforms/Obfuscator.h\"\n-#include \"llvm/Transforms/Obfuscator/ObfuscationAnnotationAnalysis.h\"\n-#include \"llvm/Transforms/Obfuscator/ObfDebug.h\"\n-#include \"llvm/Transforms/Obfuscator/ObfMetrics.h\"\n-#include \"llvm/Transforms/Obfuscator/FunctionObfContextAnalysis.h\" // only if you register it\n #include <optional>\n \n using namespace llvm;"
+    },
+    {
+      "sha": "2cfb5b25926013fe31e56188a10b7109abf5edaa",
+      "filename": "llvm/lib/Passes/PassRegistry.def",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 15,
+      "changes": 15,
+      "blob_url": "https://github.com/und3ath/ollvm/blob/edd79f804a4cdd32dde27c24d2c42fb5d1e131c9/llvm%2Flib%2FPasses%2FPassRegistry.def",
+      "raw_url": "https://github.com/und3ath/ollvm/raw/edd79f804a4cdd32dde27c24d2c42fb5d1e131c9/llvm%2Flib%2FPasses%2FPassRegistry.def",
+      "contents_url": "https://api.github.com/repos/und3ath/ollvm/contents/llvm%2Flib%2FPasses%2FPassRegistry.def?ref=edd79f804a4cdd32dde27c24d2c42fb5d1e131c9",
+      "patch": "@@ -40,9 +40,6 @@ MODULE_ANALYSIS(\"runtime-libcall-info\", RuntimeLibraryAnalysis())\n MODULE_ANALYSIS(\"stack-safety\", StackSafetyGlobalAnalysis())\n MODULE_ANALYSIS(\"verify\", VerifierAnalysis())\n \n-MODULE_ANALYSIS(\"obf-annotations\", ObfuscationAnnotationAnalysis())\n-MODULE_ANALYSIS(\"obf-report\", ObfReportAnalysis())\n-\n #ifndef MODULE_ALIAS_ANALYSIS\n #define MODULE_ALIAS_ANALYSIS(NAME, CREATE_PASS)                               \\\n   MODULE_ANALYSIS(NAME, CREATE_PASS)\n@@ -182,11 +179,6 @@ MODULE_PASS(\"tysan\", TypeSanitizerPass())\n MODULE_PASS(\"verify\", VerifierPass())\n MODULE_PASS(\"view-callgraph\", CallGraphViewerPass())\n MODULE_PASS(\"wholeprogramdevirt\", WholeProgramDevirtPass())\n-\n-MODULE_PASS(\"obfuscation\", ObfuscationModulePass())\n-MODULE_PASS(\"obf-dump-config\", ObfDumpConfigPass())\n-MODULE_PASS(\"obf-metrics\", ObfMetricsPass())\n-\n #undef MODULE_PASS\n \n #ifndef MODULE_PASS_WITH_PARAMS\n@@ -393,9 +385,6 @@ FUNCTION_ANALYSIS(\"target-lib-info\", TargetLibraryAnalysis())\n FUNCTION_ANALYSIS(\"uniformity\", UniformityInfoAnalysis())\n FUNCTION_ANALYSIS(\"verify\", VerifierAnalysis())\n \n-\n-FUNCTION_ANALYSIS(\"function-obf-context\", FunctionObfContextAnalysis())\n-\n #ifndef FUNCTION_ALIAS_ANALYSIS\n #define FUNCTION_ALIAS_ANALYSIS(NAME, CREATE_PASS)                             \\\n   FUNCTION_ANALYSIS(NAME, CREATE_PASS)\n@@ -579,10 +568,6 @@ FUNCTION_PASS(\"view-dom-only\", DomOnlyViewer())\n FUNCTION_PASS(\"view-post-dom\", PostDomViewer())\n FUNCTION_PASS(\"view-post-dom-only\", PostDomOnlyViewer())\n FUNCTION_PASS(\"wasm-eh-prepare\", WasmEHPreparePass())\n-\n-\n-FUNCTION_PASS(\"obfuscation-fn\", ObfuscationFunctionDriverPass())\n-\n #undef FUNCTION_PASS\n \n #ifndef FUNCTION_PASS_WITH_PARAMS"
+    },
+    {
+      "sha": "7046f2f4b1d2c198ea31f1e34dba9bac08411f49",
+      "filename": "llvm/lib/Transforms/CMakeLists.txt",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 1,
+      "changes": 1,
+      "blob_url": "https://github.com/und3ath/ollvm/blob/edd79f804a4cdd32dde27c24d2c42fb5d1e131c9/llvm%2Flib%2FTransforms%2FCMakeLists.txt",
+      "raw_url": "https://github.com/und3ath/ollvm/raw/edd79f804a4cdd32dde27c24d2c42fb5d1e131c9/llvm%2Flib%2FTransforms%2FCMakeLists.txt",
+      "contents_url": "https://api.github.com/repos/und3ath/ollvm/contents/llvm%2Flib%2FTransforms%2FCMakeLists.txt?ref=edd79f804a4cdd32dde27c24d2c42fb5d1e131c9",
+      "patch": "@@ -9,4 +9,3 @@ add_subdirectory(ObjCARC)\n add_subdirectory(Coroutines)\n add_subdirectory(CFGuard)\n add_subdirectory(HipStdPar)\n-add_subdirectory(Obfuscator)\n\\ No newline at end of file"
+    }
+  ]
+}

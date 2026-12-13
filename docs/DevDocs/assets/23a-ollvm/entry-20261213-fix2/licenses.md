@@ -1,5 +1,7 @@
 # 来源签收状态：研究固定，产品拒绝待补证
 
+最新扩展审计见source/audit-llvm23/extended/：LLVM14.0.6、17.0.6官方全源包分别扫描112452、132062文件，tag commit及源包摘要已归档；xollvm非shallow全部175可达commit逐树精确blob检索；同作者und3ath/ollvm固定edd79f804a4cdd32dde27c24d2c42fb5d1e131c9提供46非微小文件精确对应，20改写候选有原始/当前摘要与补丁。具体内容对应46闭合/236未闭合，不是原始权属授权闭合；自有已证明0，发布签收仍0/282。API树截断、原文抓取403限流/404逐文件保留，未命中不推定原创。历史源包仅官方URL+本地完整摘要，GPG/attestation未验证。
+
 新增LLVM23.1.7全源码逐文件审计：见source/audit-llvm23/REPORT.md、files.json/tsv及validation.json。已校验源包179158188字节、SHA256 dad1251bcc0b96000c6dc68097b571b7de9794cb77c30c0adbd35d297de6923c并扫描180651个普通文件；仅LICENSE找到官方全字节匹配（路径迁移），281文件仍无法证明外部来源或原创权属。108份仓库最早可达版本到固定commit的改写patch不等同LLVM派生证明；本地CMake探针补丁另有原始摘要/工作树摘要及反向应用检查。审阅优先级128高、153中、1内容低风险，不是侵权判断。旧unresolved-files清单保留为先前基线，最新逐项证据以audit-llvm23为准；独立签收仍0。
 
 ## 逐文件未决清单

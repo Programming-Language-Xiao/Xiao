@@ -1,0 +1,40 @@
+{
+  "files": 282,
+  "content_correspondence_closed": 46,
+  "correspondence_pending": 236,
+  "independent_original_authorship_closed": 0,
+  "release_signoffs": 0,
+  "self_owned_proven": 0,
+  "history_commits_scanned": 175,
+  "historical_sources": [
+    {
+      "version": "14.0.6",
+      "url": "https://github.com/llvm/llvm-project/releases/download/llvmorg-14.0.6/llvm-project-14.0.6.src.tar.xz",
+      "archive_sha256": "8b3cfd7bc695bd6cea0f37f53f0981f34f87496e79e2529874fd03a2f9dd3a8a",
+      "bytes": 105618228,
+      "files_scanned": 112452,
+      "signature_verified": false,
+      "tag_commit": "f28c006a5895fc0e329fe15fead81e37457cb1d1",
+      "trust_limit": "official release URL + local full archive SHA256; GPG/attestation not validated"
+    },
+    {
+      "version": "17.0.6",
+      "url": "https://github.com/llvm/llvm-project/releases/download/llvmorg-17.0.6/llvm-project-17.0.6.src.tar.xz",
+      "archive_sha256": "58a8818c60e6627064f312dbf46c02d9949956558340938b71cf731ad8bc0813",
+      "bytes": 127838860,
+      "files_scanned": 132062,
+      "signature_verified": false,
+      "tag_commit": "6009708b4367171ccdbf4b5905cb6a803753fe18",
+      "trust_limit": "official release URL + local full archive SHA256; GPG/attestation not validated"
+    }
+  ],
+  "fork_commit": "edd79f804a4cdd32dde27c24d2c42fb5d1e131c9",
+  "fork_tree_truncated": true,
+  "fork_exact_discriminating": 46,
+  "fork_comparisons": 38,
+  "statuses": {
+    "origin_unproven_after_listed_searches": 216,
+    "external_exact_content_correspondence": 46,
+    "same_author_fork_modified_candidate": 20
+  }
+}

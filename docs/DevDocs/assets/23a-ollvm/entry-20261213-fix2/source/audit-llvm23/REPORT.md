@@ -1,5 +1,7 @@
 # 固定282文件来源审计（LLVM23.1.7基准）
 
+后续扩展结果见extended/REPORT.md：LLVM14/17全源包、175个非shallow历史commit树、同作者fork检索后，具体内容对应46闭合、236仍缺；原始权属授权与发布签收仍0/282。下文1/281仅为本轮LLVM23官方基准映射，不是最新扩展对应计数。
+
 内容映射已闭合 **1**，未决 **281**；法律/发布责任人来源签收 **0/282**。这里的“闭合”仅指官方源码内容映射可独立校验，不等于发布签收。完整逐文件状态、源路径/原始与当前摘要、许可头行号、Git首次出现/改写差异及缺口见files.json和files.tsv。
 
 已闭合内容：LICENSE → LICENSE.TXT, bolt/LICENSE.TXT, cross-project-tests/debuginfo-tests/dexter/LICENSE.txt, llvm/LICENSE.TXT, llvm/utils/lit/LICENSE.TXT。
