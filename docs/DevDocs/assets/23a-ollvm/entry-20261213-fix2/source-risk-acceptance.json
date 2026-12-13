@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "batch": "23A",
+  "recorded_on": "2026-12-13",
+  "accepted_by": "星崽（23 发布责任人）",
+  "recorded_by": "调度中枢（Claude 会话）",
+  "channel": "AskUserQuestion 明确选择“接受不可证风险”",
+  "decision": "accept_unproven_source_risk_for_23b",
+  "scope": [
+    "固定 xollvm commit/tree 与已归档 282 文件摘要；不得自动升级、拉取新提交或替换来源",
+    "仅用于 23B 隔离工具链实验/实现候选；产品发布前仍须独立安全审阅与最终来源复核",
+    "Apache-2.0 WITH LLVM-exception 许可与补丁已归档；GPL/来源不明候选仍拒绝",
+    "不可证文件 236 个、签收 0/282 的事实保留，不写成已证明自有"
+  ],
+  "conditions": [
+    "23B 必须失败关闭：插件/opt 缺失或加载失败不得产出未混淆或半混淆二进制",
+    "固定种子与产物身份/缓存键；清单/插件摘要变化触发差异复审",
+    "任何上游/来源变化、CVE 或供应链公告触发重新审计",
+    "独立安全审阅不得以本风险接受替代"
+  ],
+  "residual_risk": "high：236 文件来源不可证，存在未发现许可/供应链风险；接受仅限 23B 推进，不等于发布授权",
+  "related_reports": [
+    "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/REPORT.md",
+    "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/files.json",
+    "docs/DevDocs/assets/23a-ollvm/entry-20261213-fix2/source/audit-llvm23/extended/REPORT.md"
+  ],
+  "product_release_authorized": false
+}
