@@ -1,0 +1,33 @@
+CMake Warning:
+  Ignoring extra path from command line:
+
+   ".1.7-Linux-X64/bin/clang++"
+
+
+-- The C compiler identification is unknown
+-- The CXX compiler identification is unknown
+CMake Error at CMakeLists.txt:32 (project):
+  The CMAKE_C_COMPILER:
+
+    /root/23fix-sdk/LLVM-23
+
+  is not a full path to an existing compiler tool.
+
+  Tell CMake where to find the compiler by setting either the environment
+  variable "CC" or the CMake cache entry CMAKE_C_COMPILER to the full path to
+  the compiler, or to the compiler name if it is in the PATH.
+
+
+CMake Error at CMakeLists.txt:32 (project):
+  The CMAKE_CXX_COMPILER:
+
+    /root/23fix-sdk/LLVM-23
+
+  is not a full path to an existing compiler tool.
+
+  Tell CMake where to find the compiler by setting either the environment
+  variable "CXX" or the CMake cache entry CMAKE_CXX_COMPILER to the full path
+  to the compiler, or to the compiler name if it is in the PATH.
+
+
+-- Configuring incomplete, errors occurred!

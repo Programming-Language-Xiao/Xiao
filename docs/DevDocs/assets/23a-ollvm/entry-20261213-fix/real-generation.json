@@ -1,0 +1,489 @@
+[
+  {
+    "request": {
+      "type": "build",
+      "request_id": "control",
+      "protocol_version": 1,
+      "core_version": 1,
+      "language_version": "0.1.0",
+      "runtime_version": "0.1.0",
+      "locale": "en-US",
+      "target": {
+        "triple": "x86_64-pc-windows-msvc",
+        "pointer_width": 64,
+        "endian": "little",
+        "object_format": "coff"
+      },
+      "optimization": {
+        "level": 0,
+        "debug": false,
+        "diagnostics": null
+      },
+      "capabilities": 127,
+      "source": {
+        "module": "main",
+        "path": "D:\\project\\Xiao\\Xiao\\docs\\DevDocs\\assets\\23a-ollvm\\entry-20261213-fix\\control.xiao",
+        "text": "def choose(bool flag) -> int\n    if flag\n        return 1\n    return 0\n\nvalue = 0\nwhile value < 4\n    print(choose(value > 1))\n    value = value + 1\n"
+      },
+      "output": "D:\\Temp\\xiao-23a-fix\\real\\control.exe",
+      "llvm_ir_output": "D:\\Temp\\xiao-23a-fix\\real\\control.ll",
+      "toolchain": {
+        "clang": "D:\\LLVM23-full\\clang+llvm-23.1.7-x86_64-pc-windows-msvc\\bin\\clang.exe",
+        "llvm_as": "D:\\LLVM23-full\\clang+llvm-23.1.7-x86_64-pc-windows-msvc\\bin\\llvm-as.exe",
+        "llc": "D:\\LLVM23-full\\clang+llvm-23.1.7-x86_64-pc-windows-msvc\\bin\\llc.exe",
+        "runtime_library": "D:\\project\\Xiao\\Xiao\\core\\rust\\target\\debug\\xiao_runtime.lib",
+        "native_static_libraries": [
+          "-lkernel32",
+          "-lntdll",
+          "-luserenv",
+          "-lws2_32",
+          "-ldbghelp"
+        ],
+        "versions": {
+          "clang": "23.1.7",
+          "llvm_as": "23.1.7",
+          "llc": "23.1.7"
+        }
+      }
+    },
+    "exit": 0,
+    "responses": [
+      {
+        "type": "hello",
+        "request_id": "hello",
+        "accepted": true,
+        "protocol_version": 1,
+        "core_version": 1,
+        "versions": {
+          "protocol": 1,
+          "core": 1,
+          "language": "0.1.0",
+          "runtime_abi": 65561,
+          "frontend": 1,
+          "driver": 1,
+          "bytecode_format": 4,
+          "codegen": 33
+        },
+        "capabilities": [
+          "run",
+          "run_archive",
+          "run_xiaoc",
+          "arguments",
+          "verify",
+          "cache",
+          "test",
+          "build",
+          "build_archive",
+          "environment",
+          "package",
+          "repl_packages",
+          "cancel"
+        ],
+        "error": null
+      },
+      {
+        "type": "result",
+        "request_id": "control",
+        "operation": "build",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [
+          {
+            "code": "X06-LIFETIME-005",
+            "message_id": "x06.lifetime.dynamic_check",
+            "severity": "warning",
+            "span": {
+              "start": 139,
+              "end": 148
+            },
+            "params": {
+              "reason": {
+                "type": "text",
+                "value": "值的具体类型需要运行时检查"
+              },
+              "value": {
+                "type": "text",
+                "value": "2"
+              }
+            },
+            "message": "值 2 的生命周期需要运行时检查：值的具体类型需要运行时检查",
+            "text": "lifetime error: 值 2 的生命周期需要运行时检查：值的具体类型需要运行时检查"
+          }
+        ],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": null,
+        "artifact": {
+          "executable": "D:\\Temp\\xiao-23a-fix\\real\\control.exe",
+          "llvm_ir_output": "D:\\Temp\\xiao-23a-fix\\real\\control.ll",
+          "toolchain_fingerprint": "xiao-fnv1a64-4de7d6ee143d4e11",
+          "uses_runtime": true,
+          "runtime_components": [
+            "rc",
+            "value",
+            "weak"
+          ],
+          "optimization_level": 0,
+          "optimization_fingerprint": "xiao-llvm-fnv1a64-89a7942f09f58ded",
+          "optimization_backend": "clang",
+          "xiao_passes_registered": false,
+          "object_digest": "2353572fb547721c9b6957e596c5bd116ede17e15accd83f92373b9a80b0682b",
+          "artifact_runtime": {
+            "object_format": "coff",
+            "declared_components": [
+              "rc",
+              "value",
+              "weak"
+            ],
+            "observed_components": [
+              "rc",
+              "value",
+              "weak"
+            ],
+            "runtime_symbols": [
+              "xiao_runtime_value_none",
+              "xiao_runtime_value_release_strong",
+              "xiao_runtime_value_release_weak"
+            ],
+            "unclassified_runtime_symbols": [],
+            "dependencies": [
+              "KERNEL32.dll",
+              "VCRUNTIME140.dll",
+              "api-ms-win-core-synch-l1-2-0.dll",
+              "api-ms-win-crt-heap-l1-1-0.dll",
+              "api-ms-win-crt-locale-l1-1-0.dll",
+              "api-ms-win-crt-math-l1-1-0.dll",
+              "api-ms-win-crt-runtime-l1-1-0.dll",
+              "api-ms-win-crt-stdio-l1-1-0.dll",
+              "bcryptprimitives.dll",
+              "ntdll.dll"
+            ],
+            "diagnostic_symbols": [],
+            "verification": "unverified-coff-exports"
+          },
+          "diagnostic_activation": null,
+          "diagnostics_component": null,
+          "runtime_config": null
+        }
+      }
+    ],
+    "stderr": ""
+  },
+  {
+    "request": {
+      "type": "build",
+      "request_id": "denied",
+      "protocol_version": 1,
+      "core_version": 1,
+      "language_version": "0.1.0",
+      "runtime_version": "0.1.0",
+      "locale": "en-US",
+      "target": {
+        "triple": "x86_64-pc-windows-msvc",
+        "pointer_width": 64,
+        "endian": "little",
+        "object_format": "coff"
+      },
+      "optimization": {
+        "level": 0,
+        "debug": false,
+        "diagnostics": null
+      },
+      "capabilities": 0,
+      "source": {
+        "module": "main",
+        "path": "D:\\project\\Xiao\\Xiao\\docs\\DevDocs\\assets\\23a-ollvm\\entry-20261213-fix\\denied.xiao",
+        "text": "print(\"must-not-print\")\n"
+      },
+      "output": "D:\\Temp\\xiao-23a-fix\\real\\denied.exe",
+      "llvm_ir_output": "D:\\Temp\\xiao-23a-fix\\real\\denied.ll",
+      "toolchain": {
+        "clang": "D:\\LLVM23-full\\clang+llvm-23.1.7-x86_64-pc-windows-msvc\\bin\\clang.exe",
+        "llvm_as": "D:\\LLVM23-full\\clang+llvm-23.1.7-x86_64-pc-windows-msvc\\bin\\llvm-as.exe",
+        "llc": "D:\\LLVM23-full\\clang+llvm-23.1.7-x86_64-pc-windows-msvc\\bin\\llc.exe",
+        "runtime_library": "D:\\project\\Xiao\\Xiao\\core\\rust\\target\\debug\\xiao_runtime.lib",
+        "native_static_libraries": [
+          "-lkernel32",
+          "-lntdll",
+          "-luserenv",
+          "-lws2_32",
+          "-ldbghelp"
+        ],
+        "versions": {
+          "clang": "23.1.7",
+          "llvm_as": "23.1.7",
+          "llc": "23.1.7"
+        }
+      }
+    },
+    "exit": 0,
+    "responses": [
+      {
+        "type": "hello",
+        "request_id": "hello",
+        "accepted": true,
+        "protocol_version": 1,
+        "core_version": 1,
+        "versions": {
+          "protocol": 1,
+          "core": 1,
+          "language": "0.1.0",
+          "runtime_abi": 65561,
+          "frontend": 1,
+          "driver": 1,
+          "bytecode_format": 4,
+          "codegen": 33
+        },
+        "capabilities": [
+          "run",
+          "run_archive",
+          "run_xiaoc",
+          "arguments",
+          "verify",
+          "cache",
+          "test",
+          "build",
+          "build_archive",
+          "environment",
+          "package",
+          "repl_packages",
+          "cancel"
+        ],
+        "error": null
+      },
+      {
+        "type": "result",
+        "request_id": "denied",
+        "operation": "build",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": null,
+        "artifact": {
+          "executable": "D:\\Temp\\xiao-23a-fix\\real\\denied.exe",
+          "llvm_ir_output": "D:\\Temp\\xiao-23a-fix\\real\\denied.ll",
+          "toolchain_fingerprint": "xiao-fnv1a64-4de7d6ee143d4e11",
+          "uses_runtime": true,
+          "runtime_components": [
+            "rc",
+            "value"
+          ],
+          "optimization_level": 0,
+          "optimization_fingerprint": "xiao-llvm-fnv1a64-89a7942f09f58ded",
+          "optimization_backend": "clang",
+          "xiao_passes_registered": false,
+          "object_digest": "f9ae422ce35a5da7837a21ecb56ee7296223a9657ab4afc84aaf4c40adca84ad",
+          "artifact_runtime": {
+            "object_format": "coff",
+            "declared_components": [
+              "rc",
+              "value"
+            ],
+            "observed_components": [
+              "rc",
+              "value"
+            ],
+            "runtime_symbols": [
+              "xiao_runtime_value_none",
+              "xiao_runtime_value_release_strong"
+            ],
+            "unclassified_runtime_symbols": [],
+            "dependencies": [
+              "KERNEL32.dll",
+              "VCRUNTIME140.dll",
+              "api-ms-win-core-synch-l1-2-0.dll",
+              "api-ms-win-crt-heap-l1-1-0.dll",
+              "api-ms-win-crt-locale-l1-1-0.dll",
+              "api-ms-win-crt-math-l1-1-0.dll",
+              "api-ms-win-crt-runtime-l1-1-0.dll",
+              "api-ms-win-crt-stdio-l1-1-0.dll",
+              "bcryptprimitives.dll",
+              "ntdll.dll"
+            ],
+            "diagnostic_symbols": [],
+            "verification": "unverified-coff-exports"
+          },
+          "diagnostic_activation": null,
+          "diagnostics_component": null,
+          "runtime_config": null
+        }
+      }
+    ],
+    "stderr": ""
+  },
+  {
+    "request": {
+      "type": "build",
+      "request_id": "error",
+      "protocol_version": 1,
+      "core_version": 1,
+      "language_version": "0.1.0",
+      "runtime_version": "0.1.0",
+      "locale": "en-US",
+      "target": {
+        "triple": "x86_64-pc-windows-msvc",
+        "pointer_width": 64,
+        "endian": "little",
+        "object_format": "coff"
+      },
+      "optimization": {
+        "level": 0,
+        "debug": false,
+        "diagnostics": null
+      },
+      "capabilities": 127,
+      "source": {
+        "module": "main",
+        "path": "D:\\project\\Xiao\\Xiao\\docs\\DevDocs\\assets\\23a-ollvm\\entry-20261213-fix\\error.xiao",
+        "text": "value = 0\nprint(10 // value)\n"
+      },
+      "output": "D:\\Temp\\xiao-23a-fix\\real\\error.exe",
+      "llvm_ir_output": "D:\\Temp\\xiao-23a-fix\\real\\error.ll",
+      "toolchain": {
+        "clang": "D:\\LLVM23-full\\clang+llvm-23.1.7-x86_64-pc-windows-msvc\\bin\\clang.exe",
+        "llvm_as": "D:\\LLVM23-full\\clang+llvm-23.1.7-x86_64-pc-windows-msvc\\bin\\llvm-as.exe",
+        "llc": "D:\\LLVM23-full\\clang+llvm-23.1.7-x86_64-pc-windows-msvc\\bin\\llc.exe",
+        "runtime_library": "D:\\project\\Xiao\\Xiao\\core\\rust\\target\\debug\\xiao_runtime.lib",
+        "native_static_libraries": [
+          "-lkernel32",
+          "-lntdll",
+          "-luserenv",
+          "-lws2_32",
+          "-ldbghelp"
+        ],
+        "versions": {
+          "clang": "23.1.7",
+          "llvm_as": "23.1.7",
+          "llc": "23.1.7"
+        }
+      }
+    },
+    "exit": 0,
+    "responses": [
+      {
+        "type": "hello",
+        "request_id": "hello",
+        "accepted": true,
+        "protocol_version": 1,
+        "core_version": 1,
+        "versions": {
+          "protocol": 1,
+          "core": 1,
+          "language": "0.1.0",
+          "runtime_abi": 65561,
+          "frontend": 1,
+          "driver": 1,
+          "bytecode_format": 4,
+          "codegen": 33
+        },
+        "capabilities": [
+          "run",
+          "run_archive",
+          "run_xiaoc",
+          "arguments",
+          "verify",
+          "cache",
+          "test",
+          "build",
+          "build_archive",
+          "environment",
+          "package",
+          "repl_packages",
+          "cancel"
+        ],
+        "error": null
+      },
+      {
+        "type": "result",
+        "request_id": "error",
+        "operation": "build",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [
+          {
+            "code": "X06-LIFETIME-005",
+            "message_id": "x06.lifetime.dynamic_check",
+            "severity": "warning",
+            "span": {
+              "start": 16,
+              "end": 27
+            },
+            "params": {
+              "reason": {
+                "type": "text",
+                "value": "值的具体类型需要运行时检查"
+              },
+              "value": {
+                "type": "text",
+                "value": "0"
+              }
+            },
+            "message": "值 0 的生命周期需要运行时检查：值的具体类型需要运行时检查",
+            "text": "lifetime error: 值 0 的生命周期需要运行时检查：值的具体类型需要运行时检查"
+          }
+        ],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": null,
+        "artifact": {
+          "executable": "D:\\Temp\\xiao-23a-fix\\real\\error.exe",
+          "llvm_ir_output": "D:\\Temp\\xiao-23a-fix\\real\\error.ll",
+          "toolchain_fingerprint": "xiao-fnv1a64-4de7d6ee143d4e11",
+          "uses_runtime": true,
+          "runtime_components": [
+            "rc",
+            "value",
+            "weak"
+          ],
+          "optimization_level": 0,
+          "optimization_fingerprint": "xiao-llvm-fnv1a64-89a7942f09f58ded",
+          "optimization_backend": "clang",
+          "xiao_passes_registered": false,
+          "object_digest": "28bada62ef0b65d084c5a27ddc6955f220aab4d37ac5efbf979f1d42150b190c",
+          "artifact_runtime": {
+            "object_format": "coff",
+            "declared_components": [
+              "rc",
+              "value",
+              "weak"
+            ],
+            "observed_components": [
+              "rc",
+              "value",
+              "weak"
+            ],
+            "runtime_symbols": [
+              "xiao_runtime_value_none",
+              "xiao_runtime_value_release_strong",
+              "xiao_runtime_value_release_weak"
+            ],
+            "unclassified_runtime_symbols": [],
+            "dependencies": [
+              "KERNEL32.dll",
+              "VCRUNTIME140.dll",
+              "api-ms-win-core-synch-l1-2-0.dll",
+              "api-ms-win-crt-heap-l1-1-0.dll",
+              "api-ms-win-crt-locale-l1-1-0.dll",
+              "api-ms-win-crt-math-l1-1-0.dll",
+              "api-ms-win-crt-runtime-l1-1-0.dll",
+              "api-ms-win-crt-stdio-l1-1-0.dll",
+              "bcryptprimitives.dll",
+              "ntdll.dll"
+            ],
+            "diagnostic_symbols": [],
+            "verification": "unverified-coff-exports"
+          },
+          "diagnostic_activation": null,
+          "diagnostics_component": null,
+          "runtime_config": null
+        }
+      }
+    ],
+    "stderr": ""
+  }
+]

@@ -1,0 +1,4141 @@
+{
+  "windows": {
+    "rows": 96,
+    "status": {
+      "executed": 96
+    },
+    "repeats": {
+      "True": 84
+    },
+    "same_objects": [],
+    "performance": [
+      {
+        "input": "control",
+        "level": 0,
+        "passes": [],
+        "object_bytes": 5916,
+        "executable_bytes": 2077696,
+        "median_run_seconds": 0.03305269998963922,
+        "machine_branches": 53,
+        "optimized": {
+          "bytes": 28227,
+          "blocks": 65,
+          "branches": 59,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 28227,
+          "blocks": 65,
+          "branches": 59,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "postopt": null
+      },
+      {
+        "input": "control",
+        "level": 0,
+        "passes": [
+          "fla"
+        ],
+        "object_bytes": 20499,
+        "executable_bytes": 2092544,
+        "median_run_seconds": 0.03006920000188984,
+        "machine_branches": 187,
+        "optimized": {
+          "bytes": 28227,
+          "blocks": 65,
+          "branches": 59,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 223415,
+          "blocks": 75,
+          "branches": 59,
+          "switches": 8,
+          "arithmetic": 1210
+        },
+        "postopt": {
+          "bytes": 223416,
+          "blocks": 75,
+          "branches": 59,
+          "switches": 8,
+          "arithmetic": 1210
+        }
+      },
+      {
+        "input": "control",
+        "level": 0,
+        "passes": [
+          "bcf"
+        ],
+        "object_bytes": 16353,
+        "executable_bytes": 2088448,
+        "median_run_seconds": 0.033016899978974834,
+        "machine_branches": 161,
+        "optimized": {
+          "bytes": 28227,
+          "blocks": 65,
+          "branches": 59,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 572322,
+          "blocks": 281,
+          "branches": 275,
+          "switches": 0,
+          "arithmetic": 3995
+        },
+        "postopt": {
+          "bytes": 572323,
+          "blocks": 281,
+          "branches": 275,
+          "switches": 0,
+          "arithmetic": 3995
+        }
+      },
+      {
+        "input": "control",
+        "level": 0,
+        "passes": [
+          "sub"
+        ],
+        "object_bytes": 5956,
+        "executable_bytes": 2077696,
+        "median_run_seconds": 0.03011520000291057,
+        "machine_branches": 53,
+        "optimized": {
+          "bytes": 28227,
+          "blocks": 65,
+          "branches": 59,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 28696,
+          "blocks": 65,
+          "branches": 59,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "postopt": {
+          "bytes": 28697,
+          "blocks": 65,
+          "branches": 59,
+          "switches": 0,
+          "arithmetic": 0
+        }
+      },
+      {
+        "input": "control",
+        "level": 0,
+        "passes": [
+          "fla",
+          "bcf"
+        ],
+        "object_bytes": 291822,
+        "executable_bytes": 2363904,
+        "median_run_seconds": 0.03650839999318123,
+        "machine_branches": 835,
+        "optimized": {
+          "bytes": 28227,
+          "blocks": 65,
+          "branches": 59,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 2186733,
+          "blocks": 291,
+          "branches": 275,
+          "switches": 8,
+          "arithmetic": 9359
+        },
+        "postopt": {
+          "bytes": 2186734,
+          "blocks": 291,
+          "branches": 275,
+          "switches": 8,
+          "arithmetic": 9359
+        }
+      },
+      {
+        "input": "control",
+        "level": 0,
+        "passes": [
+          "fla",
+          "sub"
+        ],
+        "object_bytes": 20507,
+        "executable_bytes": 2092544,
+        "median_run_seconds": 0.03088279999792576,
+        "machine_branches": 187,
+        "optimized": {
+          "bytes": 28227,
+          "blocks": 65,
+          "branches": 59,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 223781,
+          "blocks": 75,
+          "branches": 59,
+          "switches": 8,
+          "arithmetic": 1210
+        },
+        "postopt": {
+          "bytes": 223782,
+          "blocks": 75,
+          "branches": 59,
+          "switches": 8,
+          "arithmetic": 1210
+        }
+      },
+      {
+        "input": "control",
+        "level": 0,
+        "passes": [
+          "bcf",
+          "sub"
+        ],
+        "object_bytes": 16364,
+        "executable_bytes": 2088448,
+        "median_run_seconds": 0.03159420000156388,
+        "machine_branches": 161,
+        "optimized": {
+          "bytes": 28227,
+          "blocks": 65,
+          "branches": 59,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 572688,
+          "blocks": 281,
+          "branches": 275,
+          "switches": 0,
+          "arithmetic": 3995
+        },
+        "postopt": {
+          "bytes": 572689,
+          "blocks": 281,
+          "branches": 275,
+          "switches": 0,
+          "arithmetic": 3995
+        }
+      },
+      {
+        "input": "control",
+        "level": 0,
+        "passes": [
+          "fla",
+          "bcf",
+          "sub"
+        ],
+        "object_bytes": 290702,
+        "executable_bytes": 2362368,
+        "median_run_seconds": 0.03671369998482987,
+        "machine_branches": 835,
+        "optimized": {
+          "bytes": 28227,
+          "blocks": 65,
+          "branches": 59,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 2187099,
+          "blocks": 291,
+          "branches": 275,
+          "switches": 8,
+          "arithmetic": 9359
+        },
+        "postopt": {
+          "bytes": 2187100,
+          "blocks": 291,
+          "branches": 275,
+          "switches": 8,
+          "arithmetic": 9359
+        }
+      },
+      {
+        "input": "control",
+        "level": 1,
+        "passes": [],
+        "object_bytes": 5003,
+        "executable_bytes": 2077184,
+        "median_run_seconds": 0.034528099989984185,
+        "machine_branches": 33,
+        "optimized": {
+          "bytes": 25948,
+          "blocks": 44,
+          "branches": 40,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 25948,
+          "blocks": 44,
+          "branches": 40,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "postopt": null
+      },
+      {
+        "input": "control",
+        "level": 1,
+        "passes": [
+          "fla"
+        ],
+        "object_bytes": 13142,
+        "executable_bytes": 2084864,
+        "median_run_seconds": 0.03331239998806268,
+        "machine_branches": 90,
+        "optimized": {
+          "bytes": 25948,
+          "blocks": 44,
+          "branches": 40,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 180076,
+          "blocks": 53,
+          "branches": 40,
+          "switches": 7,
+          "arithmetic": 863
+        },
+        "postopt": {
+          "bytes": 218918,
+          "blocks": 56,
+          "branches": 43,
+          "switches": 6,
+          "arithmetic": 758
+        }
+      },
+      {
+        "input": "control",
+        "level": 1,
+        "passes": [
+          "bcf"
+        ],
+        "object_bytes": 9307,
+        "executable_bytes": 2081280,
+        "median_run_seconds": 0.031317300017690286,
+        "machine_branches": 119,
+        "optimized": {
+          "bytes": 25948,
+          "blocks": 44,
+          "branches": 40,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 440401,
+          "blocks": 208,
+          "branches": 204,
+          "switches": 0,
+          "arithmetic": 3056
+        },
+        "postopt": {
+          "bytes": 150619,
+          "blocks": 188,
+          "branches": 184,
+          "switches": 0,
+          "arithmetic": 317
+        }
+      },
+      {
+        "input": "control",
+        "level": 1,
+        "passes": [
+          "sub"
+        ],
+        "object_bytes": 5014,
+        "executable_bytes": 2077184,
+        "median_run_seconds": 0.034522000001743436,
+        "machine_branches": 33,
+        "optimized": {
+          "bytes": 25948,
+          "blocks": 44,
+          "branches": 40,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 26417,
+          "blocks": 44,
+          "branches": 40,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "postopt": {
+          "bytes": 26327,
+          "blocks": 44,
+          "branches": 40,
+          "switches": 0,
+          "arithmetic": 0
+        }
+      },
+      {
+        "input": "control",
+        "level": 1,
+        "passes": [
+          "fla",
+          "bcf"
+        ],
+        "object_bytes": 43826,
+        "executable_bytes": 2115584,
+        "median_run_seconds": 0.03182030000607483,
+        "machine_branches": 464,
+        "optimized": {
+          "bytes": 25948,
+          "blocks": 44,
+          "branches": 40,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 1566080,
+          "blocks": 218,
+          "branches": 204,
+          "switches": 8,
+          "arithmetic": 7050
+        },
+        "postopt": {
+          "bytes": 1412028,
+          "blocks": 222,
+          "branches": 206,
+          "switches": 8,
+          "arithmetic": 3842
+        }
+      },
+      {
+        "input": "control",
+        "level": 1,
+        "passes": [
+          "fla",
+          "sub"
+        ],
+        "object_bytes": 13142,
+        "executable_bytes": 2084864,
+        "median_run_seconds": 0.03314539999701083,
+        "machine_branches": 90,
+        "optimized": {
+          "bytes": 25948,
+          "blocks": 44,
+          "branches": 40,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 180442,
+          "blocks": 53,
+          "branches": 40,
+          "switches": 7,
+          "arithmetic": 863
+        },
+        "postopt": {
+          "bytes": 219245,
+          "blocks": 56,
+          "branches": 43,
+          "switches": 6,
+          "arithmetic": 758
+        }
+      },
+      {
+        "input": "control",
+        "level": 1,
+        "passes": [
+          "bcf",
+          "sub"
+        ],
+        "object_bytes": 9355,
+        "executable_bytes": 2081280,
+        "median_run_seconds": 0.03458790000877343,
+        "machine_branches": 119,
+        "optimized": {
+          "bytes": 25948,
+          "blocks": 44,
+          "branches": 40,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 440767,
+          "blocks": 208,
+          "branches": 204,
+          "switches": 0,
+          "arithmetic": 3056
+        },
+        "postopt": {
+          "bytes": 150946,
+          "blocks": 188,
+          "branches": 184,
+          "switches": 0,
+          "arithmetic": 317
+        }
+      },
+      {
+        "input": "control",
+        "level": 1,
+        "passes": [
+          "fla",
+          "bcf",
+          "sub"
+        ],
+        "object_bytes": 43858,
+        "executable_bytes": 2115584,
+        "median_run_seconds": 0.03781690000323579,
+        "machine_branches": 464,
+        "optimized": {
+          "bytes": 25948,
+          "blocks": 44,
+          "branches": 40,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 1566446,
+          "blocks": 218,
+          "branches": 204,
+          "switches": 8,
+          "arithmetic": 7050
+        },
+        "postopt": {
+          "bytes": 1412355,
+          "blocks": 222,
+          "branches": 206,
+          "switches": 8,
+          "arithmetic": 3842
+        }
+      },
+      {
+        "input": "control",
+        "level": 2,
+        "passes": [],
+        "object_bytes": 5003,
+        "executable_bytes": 2077184,
+        "median_run_seconds": 0.03513910001493059,
+        "machine_branches": 33,
+        "optimized": {
+          "bytes": 25948,
+          "blocks": 44,
+          "branches": 40,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 25948,
+          "blocks": 44,
+          "branches": 40,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "postopt": null
+      },
+      {
+        "input": "control",
+        "level": 2,
+        "passes": [
+          "fla"
+        ],
+        "object_bytes": 13142,
+        "executable_bytes": 2084864,
+        "median_run_seconds": 0.03333350000320934,
+        "machine_branches": 90,
+        "optimized": {
+          "bytes": 25948,
+          "blocks": 44,
+          "branches": 40,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 180076,
+          "blocks": 53,
+          "branches": 40,
+          "switches": 7,
+          "arithmetic": 863
+        },
+        "postopt": {
+          "bytes": 218759,
+          "blocks": 56,
+          "branches": 43,
+          "switches": 6,
+          "arithmetic": 758
+        }
+      },
+      {
+        "input": "control",
+        "level": 2,
+        "passes": [
+          "bcf"
+        ],
+        "object_bytes": 9307,
+        "executable_bytes": 2081280,
+        "median_run_seconds": 0.03912370000034571,
+        "machine_branches": 119,
+        "optimized": {
+          "bytes": 25948,
+          "blocks": 44,
+          "branches": 40,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 440401,
+          "blocks": 208,
+          "branches": 204,
+          "switches": 0,
+          "arithmetic": 3056
+        },
+        "postopt": {
+          "bytes": 150667,
+          "blocks": 187,
+          "branches": 183,
+          "switches": 0,
+          "arithmetic": 316
+        }
+      },
+      {
+        "input": "control",
+        "level": 2,
+        "passes": [
+          "sub"
+        ],
+        "object_bytes": 5014,
+        "executable_bytes": 2077184,
+        "median_run_seconds": 0.03478509999695234,
+        "machine_branches": 33,
+        "optimized": {
+          "bytes": 25948,
+          "blocks": 44,
+          "branches": 40,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 26417,
+          "blocks": 44,
+          "branches": 40,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "postopt": {
+          "bytes": 26327,
+          "blocks": 44,
+          "branches": 40,
+          "switches": 0,
+          "arithmetic": 0
+        }
+      },
+      {
+        "input": "control",
+        "level": 2,
+        "passes": [
+          "fla",
+          "bcf"
+        ],
+        "object_bytes": 43826,
+        "executable_bytes": 2115584,
+        "median_run_seconds": 0.03837220001150854,
+        "machine_branches": 464,
+        "optimized": {
+          "bytes": 25948,
+          "blocks": 44,
+          "branches": 40,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 1566080,
+          "blocks": 218,
+          "branches": 204,
+          "switches": 8,
+          "arithmetic": 7050
+        },
+        "postopt": {
+          "bytes": 1408271,
+          "blocks": 222,
+          "branches": 206,
+          "switches": 8,
+          "arithmetic": 3764
+        }
+      },
+      {
+        "input": "control",
+        "level": 2,
+        "passes": [
+          "fla",
+          "sub"
+        ],
+        "object_bytes": 13142,
+        "executable_bytes": 2084864,
+        "median_run_seconds": 0.03429219999816269,
+        "machine_branches": 90,
+        "optimized": {
+          "bytes": 25948,
+          "blocks": 44,
+          "branches": 40,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 180442,
+          "blocks": 53,
+          "branches": 40,
+          "switches": 7,
+          "arithmetic": 863
+        },
+        "postopt": {
+          "bytes": 219086,
+          "blocks": 56,
+          "branches": 43,
+          "switches": 6,
+          "arithmetic": 758
+        }
+      },
+      {
+        "input": "control",
+        "level": 2,
+        "passes": [
+          "bcf",
+          "sub"
+        ],
+        "object_bytes": 9355,
+        "executable_bytes": 2081280,
+        "median_run_seconds": 0.034344300016527995,
+        "machine_branches": 119,
+        "optimized": {
+          "bytes": 25948,
+          "blocks": 44,
+          "branches": 40,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 440767,
+          "blocks": 208,
+          "branches": 204,
+          "switches": 0,
+          "arithmetic": 3056
+        },
+        "postopt": {
+          "bytes": 150994,
+          "blocks": 187,
+          "branches": 183,
+          "switches": 0,
+          "arithmetic": 316
+        }
+      },
+      {
+        "input": "control",
+        "level": 2,
+        "passes": [
+          "fla",
+          "bcf",
+          "sub"
+        ],
+        "object_bytes": 43858,
+        "executable_bytes": 2115584,
+        "median_run_seconds": 0.030692500004079193,
+        "machine_branches": 464,
+        "optimized": {
+          "bytes": 25948,
+          "blocks": 44,
+          "branches": 40,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 1566446,
+          "blocks": 218,
+          "branches": 204,
+          "switches": 8,
+          "arithmetic": 7050
+        },
+        "postopt": {
+          "bytes": 1408598,
+          "blocks": 222,
+          "branches": 206,
+          "switches": 8,
+          "arithmetic": 3764
+        }
+      },
+      {
+        "input": "control",
+        "level": 3,
+        "passes": [],
+        "object_bytes": 5020,
+        "executable_bytes": 2077184,
+        "median_run_seconds": 0.032169399986742064,
+        "machine_branches": 33,
+        "optimized": {
+          "bytes": 25948,
+          "blocks": 44,
+          "branches": 40,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 25948,
+          "blocks": 44,
+          "branches": 40,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "postopt": null
+      },
+      {
+        "input": "control",
+        "level": 3,
+        "passes": [
+          "fla"
+        ],
+        "object_bytes": 13154,
+        "executable_bytes": 2084864,
+        "median_run_seconds": 0.034416900016367435,
+        "machine_branches": 92,
+        "optimized": {
+          "bytes": 25948,
+          "blocks": 44,
+          "branches": 40,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 180076,
+          "blocks": 53,
+          "branches": 40,
+          "switches": 7,
+          "arithmetic": 863
+        },
+        "postopt": {
+          "bytes": 218759,
+          "blocks": 56,
+          "branches": 43,
+          "switches": 6,
+          "arithmetic": 758
+        }
+      },
+      {
+        "input": "control",
+        "level": 3,
+        "passes": [
+          "bcf"
+        ],
+        "object_bytes": 9307,
+        "executable_bytes": 2081280,
+        "median_run_seconds": 0.03393609999329783,
+        "machine_branches": 119,
+        "optimized": {
+          "bytes": 25948,
+          "blocks": 44,
+          "branches": 40,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 440401,
+          "blocks": 208,
+          "branches": 204,
+          "switches": 0,
+          "arithmetic": 3056
+        },
+        "postopt": {
+          "bytes": 150667,
+          "blocks": 187,
+          "branches": 183,
+          "switches": 0,
+          "arithmetic": 316
+        }
+      },
+      {
+        "input": "control",
+        "level": 3,
+        "passes": [
+          "sub"
+        ],
+        "object_bytes": 5031,
+        "executable_bytes": 2077184,
+        "median_run_seconds": 0.03429440001491457,
+        "machine_branches": 33,
+        "optimized": {
+          "bytes": 25948,
+          "blocks": 44,
+          "branches": 40,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 26417,
+          "blocks": 44,
+          "branches": 40,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "postopt": {
+          "bytes": 26327,
+          "blocks": 44,
+          "branches": 40,
+          "switches": 0,
+          "arithmetic": 0
+        }
+      },
+      {
+        "input": "control",
+        "level": 3,
+        "passes": [
+          "fla",
+          "bcf"
+        ],
+        "object_bytes": 43862,
+        "executable_bytes": 2115584,
+        "median_run_seconds": 0.03461460000835359,
+        "machine_branches": 467,
+        "optimized": {
+          "bytes": 25948,
+          "blocks": 44,
+          "branches": 40,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 1566080,
+          "blocks": 218,
+          "branches": 204,
+          "switches": 8,
+          "arithmetic": 7050
+        },
+        "postopt": {
+          "bytes": 1408271,
+          "blocks": 222,
+          "branches": 206,
+          "switches": 8,
+          "arithmetic": 3764
+        }
+      },
+      {
+        "input": "control",
+        "level": 3,
+        "passes": [
+          "fla",
+          "sub"
+        ],
+        "object_bytes": 13170,
+        "executable_bytes": 2084864,
+        "median_run_seconds": 0.03129040001658723,
+        "machine_branches": 92,
+        "optimized": {
+          "bytes": 25948,
+          "blocks": 44,
+          "branches": 40,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 180442,
+          "blocks": 53,
+          "branches": 40,
+          "switches": 7,
+          "arithmetic": 863
+        },
+        "postopt": {
+          "bytes": 219086,
+          "blocks": 56,
+          "branches": 43,
+          "switches": 6,
+          "arithmetic": 758
+        }
+      },
+      {
+        "input": "control",
+        "level": 3,
+        "passes": [
+          "bcf",
+          "sub"
+        ],
+        "object_bytes": 9355,
+        "executable_bytes": 2081280,
+        "median_run_seconds": 0.030473400023765862,
+        "machine_branches": 119,
+        "optimized": {
+          "bytes": 25948,
+          "blocks": 44,
+          "branches": 40,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 440767,
+          "blocks": 208,
+          "branches": 204,
+          "switches": 0,
+          "arithmetic": 3056
+        },
+        "postopt": {
+          "bytes": 150994,
+          "blocks": 187,
+          "branches": 183,
+          "switches": 0,
+          "arithmetic": 316
+        }
+      },
+      {
+        "input": "control",
+        "level": 3,
+        "passes": [
+          "fla",
+          "bcf",
+          "sub"
+        ],
+        "object_bytes": 43894,
+        "executable_bytes": 2115584,
+        "median_run_seconds": 0.03188709999085404,
+        "machine_branches": 467,
+        "optimized": {
+          "bytes": 25948,
+          "blocks": 44,
+          "branches": 40,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 1566446,
+          "blocks": 218,
+          "branches": 204,
+          "switches": 8,
+          "arithmetic": 7050
+        },
+        "postopt": {
+          "bytes": 1408598,
+          "blocks": 222,
+          "branches": 206,
+          "switches": 8,
+          "arithmetic": 3764
+        }
+      },
+      {
+        "input": "denied",
+        "level": 0,
+        "passes": [],
+        "object_bytes": 2322,
+        "executable_bytes": 1547264,
+        "median_run_seconds": 0.0338247999898158,
+        "machine_branches": 11,
+        "optimized": {
+          "bytes": 11394,
+          "blocks": 15,
+          "branches": 11,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 11394,
+          "blocks": 15,
+          "branches": 11,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "postopt": null
+      },
+      {
+        "input": "denied",
+        "level": 0,
+        "passes": [
+          "fla"
+        ],
+        "object_bytes": 5314,
+        "executable_bytes": 1550336,
+        "median_run_seconds": 0.03684640000574291,
+        "machine_branches": 38,
+        "optimized": {
+          "bytes": 11394,
+          "blocks": 15,
+          "branches": 11,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 51548,
+          "blocks": 19,
+          "branches": 11,
+          "switches": 3,
+          "arithmetic": 252
+        },
+        "postopt": {
+          "bytes": 51549,
+          "blocks": 19,
+          "branches": 11,
+          "switches": 3,
+          "arithmetic": 252
+        }
+      },
+      {
+        "input": "denied",
+        "level": 0,
+        "passes": [
+          "bcf"
+        ],
+        "object_bytes": 4930,
+        "executable_bytes": 1549824,
+        "median_run_seconds": 0.039178699982585385,
+        "machine_branches": 37,
+        "optimized": {
+          "bytes": 11394,
+          "blocks": 15,
+          "branches": 11,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 158371,
+          "blocks": 67,
+          "branches": 63,
+          "switches": 0,
+          "arithmetic": 1087
+        },
+        "postopt": {
+          "bytes": 158372,
+          "blocks": 67,
+          "branches": 63,
+          "switches": 0,
+          "arithmetic": 1087
+        }
+      },
+      {
+        "input": "denied",
+        "level": 0,
+        "passes": [
+          "sub"
+        ],
+        "object_bytes": 2346,
+        "executable_bytes": 1547264,
+        "median_run_seconds": 0.033018199988873675,
+        "machine_branches": 11,
+        "optimized": {
+          "bytes": 11394,
+          "blocks": 15,
+          "branches": 11,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 11716,
+          "blocks": 15,
+          "branches": 11,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "postopt": {
+          "bytes": 11717,
+          "blocks": 15,
+          "branches": 11,
+          "switches": 0,
+          "arithmetic": 0
+        }
+      },
+      {
+        "input": "denied",
+        "level": 0,
+        "passes": [
+          "fla",
+          "bcf"
+        ],
+        "object_bytes": 40434,
+        "executable_bytes": 1585152,
+        "median_run_seconds": 0.0343808000034187,
+        "machine_branches": 195,
+        "optimized": {
+          "bytes": 11394,
+          "blocks": 15,
+          "branches": 11,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 439949,
+          "blocks": 72,
+          "branches": 63,
+          "switches": 4,
+          "arithmetic": 2340
+        },
+        "postopt": {
+          "bytes": 439950,
+          "blocks": 72,
+          "branches": 63,
+          "switches": 4,
+          "arithmetic": 2340
+        }
+      },
+      {
+        "input": "denied",
+        "level": 0,
+        "passes": [
+          "fla",
+          "sub"
+        ],
+        "object_bytes": 5354,
+        "executable_bytes": 1550336,
+        "median_run_seconds": 0.040312199998879805,
+        "machine_branches": 38,
+        "optimized": {
+          "bytes": 11394,
+          "blocks": 15,
+          "branches": 11,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 51806,
+          "blocks": 19,
+          "branches": 11,
+          "switches": 3,
+          "arithmetic": 252
+        },
+        "postopt": {
+          "bytes": 51807,
+          "blocks": 19,
+          "branches": 11,
+          "switches": 3,
+          "arithmetic": 252
+        }
+      },
+      {
+        "input": "denied",
+        "level": 0,
+        "passes": [
+          "bcf",
+          "sub"
+        ],
+        "object_bytes": 4986,
+        "executable_bytes": 1549824,
+        "median_run_seconds": 0.03656170002068393,
+        "machine_branches": 37,
+        "optimized": {
+          "bytes": 11394,
+          "blocks": 15,
+          "branches": 11,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 158629,
+          "blocks": 67,
+          "branches": 63,
+          "switches": 0,
+          "arithmetic": 1087
+        },
+        "postopt": {
+          "bytes": 158630,
+          "blocks": 67,
+          "branches": 63,
+          "switches": 0,
+          "arithmetic": 1087
+        }
+      },
+      {
+        "input": "denied",
+        "level": 0,
+        "passes": [
+          "fla",
+          "bcf",
+          "sub"
+        ],
+        "object_bytes": 41018,
+        "executable_bytes": 1585664,
+        "median_run_seconds": 0.036420199990971014,
+        "machine_branches": 195,
+        "optimized": {
+          "bytes": 11394,
+          "blocks": 15,
+          "branches": 11,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 440207,
+          "blocks": 72,
+          "branches": 63,
+          "switches": 4,
+          "arithmetic": 2340
+        },
+        "postopt": {
+          "bytes": 440208,
+          "blocks": 72,
+          "branches": 63,
+          "switches": 4,
+          "arithmetic": 2340
+        }
+      },
+      {
+        "input": "denied",
+        "level": 1,
+        "passes": [],
+        "object_bytes": 2198,
+        "executable_bytes": 1547264,
+        "median_run_seconds": 0.037245200015604496,
+        "machine_branches": 8,
+        "optimized": {
+          "bytes": 5840,
+          "blocks": 10,
+          "branches": 7,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 5840,
+          "blocks": 10,
+          "branches": 7,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "postopt": null
+      },
+      {
+        "input": "denied",
+        "level": 1,
+        "passes": [
+          "fla"
+        ],
+        "object_bytes": 3826,
+        "executable_bytes": 1548800,
+        "median_run_seconds": 0.038162199984071776,
+        "machine_branches": 14,
+        "optimized": {
+          "bytes": 5840,
+          "blocks": 10,
+          "branches": 7,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 35432,
+          "blocks": 14,
+          "branches": 7,
+          "switches": 3,
+          "arithmetic": 188
+        },
+        "postopt": {
+          "bytes": 43007,
+          "blocks": 17,
+          "branches": 11,
+          "switches": 2,
+          "arithmetic": 163
+        }
+      },
+      {
+        "input": "denied",
+        "level": 1,
+        "passes": [
+          "bcf"
+        ],
+        "object_bytes": 3094,
+        "executable_bytes": 1547776,
+        "median_run_seconds": 0.0390843000204768,
+        "machine_branches": 24,
+        "optimized": {
+          "bytes": 5840,
+          "blocks": 10,
+          "branches": 7,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 87703,
+          "blocks": 42,
+          "branches": 39,
+          "switches": 0,
+          "arithmetic": 605
+        },
+        "postopt": {
+          "bytes": 32004,
+          "blocks": 42,
+          "branches": 39,
+          "switches": 0,
+          "arithmetic": 68
+        }
+      },
+      {
+        "input": "denied",
+        "level": 1,
+        "passes": [
+          "sub"
+        ],
+        "object_bytes": 2222,
+        "executable_bytes": 1547264,
+        "median_run_seconds": 0.04078090001712553,
+        "machine_branches": 8,
+        "optimized": {
+          "bytes": 5840,
+          "blocks": 10,
+          "branches": 7,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 6162,
+          "blocks": 10,
+          "branches": 7,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "postopt": {
+          "bytes": 6085,
+          "blocks": 10,
+          "branches": 7,
+          "switches": 0,
+          "arithmetic": 0
+        }
+      },
+      {
+        "input": "denied",
+        "level": 1,
+        "passes": [
+          "fla",
+          "bcf"
+        ],
+        "object_bytes": 9778,
+        "executable_bytes": 1554432,
+        "median_run_seconds": 0.038689799985149875,
+        "machine_branches": 78,
+        "optimized": {
+          "bytes": 5840,
+          "blocks": 10,
+          "branches": 7,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 249722,
+          "blocks": 47,
+          "branches": 39,
+          "switches": 4,
+          "arithmetic": 1416
+        },
+        "postopt": {
+          "bytes": 218238,
+          "blocks": 49,
+          "branches": 40,
+          "switches": 4,
+          "arithmetic": 779
+        }
+      },
+      {
+        "input": "denied",
+        "level": 1,
+        "passes": [
+          "fla",
+          "sub"
+        ],
+        "object_bytes": 3850,
+        "executable_bytes": 1548800,
+        "median_run_seconds": 0.040134400012902915,
+        "machine_branches": 14,
+        "optimized": {
+          "bytes": 5840,
+          "blocks": 10,
+          "branches": 7,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 35690,
+          "blocks": 14,
+          "branches": 7,
+          "switches": 3,
+          "arithmetic": 188
+        },
+        "postopt": {
+          "bytes": 43226,
+          "blocks": 17,
+          "branches": 11,
+          "switches": 2,
+          "arithmetic": 163
+        }
+      },
+      {
+        "input": "denied",
+        "level": 1,
+        "passes": [
+          "bcf",
+          "sub"
+        ],
+        "object_bytes": 3102,
+        "executable_bytes": 1547776,
+        "median_run_seconds": 0.03415389999281615,
+        "machine_branches": 24,
+        "optimized": {
+          "bytes": 5840,
+          "blocks": 10,
+          "branches": 7,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 87961,
+          "blocks": 42,
+          "branches": 39,
+          "switches": 0,
+          "arithmetic": 605
+        },
+        "postopt": {
+          "bytes": 32223,
+          "blocks": 42,
+          "branches": 39,
+          "switches": 0,
+          "arithmetic": 68
+        }
+      },
+      {
+        "input": "denied",
+        "level": 1,
+        "passes": [
+          "fla",
+          "bcf",
+          "sub"
+        ],
+        "object_bytes": 9802,
+        "executable_bytes": 1554432,
+        "median_run_seconds": 0.03376530000241473,
+        "machine_branches": 78,
+        "optimized": {
+          "bytes": 5840,
+          "blocks": 10,
+          "branches": 7,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 249980,
+          "blocks": 47,
+          "branches": 39,
+          "switches": 4,
+          "arithmetic": 1416
+        },
+        "postopt": {
+          "bytes": 218457,
+          "blocks": 49,
+          "branches": 40,
+          "switches": 4,
+          "arithmetic": 779
+        }
+      },
+      {
+        "input": "denied",
+        "level": 2,
+        "passes": [],
+        "object_bytes": 2198,
+        "executable_bytes": 1547264,
+        "median_run_seconds": 0.03525000001536682,
+        "machine_branches": 8,
+        "optimized": {
+          "bytes": 5840,
+          "blocks": 10,
+          "branches": 7,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 5840,
+          "blocks": 10,
+          "branches": 7,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "postopt": null
+      },
+      {
+        "input": "denied",
+        "level": 2,
+        "passes": [
+          "fla"
+        ],
+        "object_bytes": 3826,
+        "executable_bytes": 1548800,
+        "median_run_seconds": 0.03838790001464076,
+        "machine_branches": 14,
+        "optimized": {
+          "bytes": 5840,
+          "blocks": 10,
+          "branches": 7,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 35432,
+          "blocks": 14,
+          "branches": 7,
+          "switches": 3,
+          "arithmetic": 188
+        },
+        "postopt": {
+          "bytes": 43007,
+          "blocks": 17,
+          "branches": 11,
+          "switches": 2,
+          "arithmetic": 163
+        }
+      },
+      {
+        "input": "denied",
+        "level": 2,
+        "passes": [
+          "bcf"
+        ],
+        "object_bytes": 3094,
+        "executable_bytes": 1547776,
+        "median_run_seconds": 0.03480319998925552,
+        "machine_branches": 24,
+        "optimized": {
+          "bytes": 5840,
+          "blocks": 10,
+          "branches": 7,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 87703,
+          "blocks": 42,
+          "branches": 39,
+          "switches": 0,
+          "arithmetic": 605
+        },
+        "postopt": {
+          "bytes": 32068,
+          "blocks": 42,
+          "branches": 39,
+          "switches": 0,
+          "arithmetic": 68
+        }
+      },
+      {
+        "input": "denied",
+        "level": 2,
+        "passes": [
+          "sub"
+        ],
+        "object_bytes": 2222,
+        "executable_bytes": 1547264,
+        "median_run_seconds": 0.03567720000864938,
+        "machine_branches": 8,
+        "optimized": {
+          "bytes": 5840,
+          "blocks": 10,
+          "branches": 7,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 6162,
+          "blocks": 10,
+          "branches": 7,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "postopt": {
+          "bytes": 6085,
+          "blocks": 10,
+          "branches": 7,
+          "switches": 0,
+          "arithmetic": 0
+        }
+      },
+      {
+        "input": "denied",
+        "level": 2,
+        "passes": [
+          "fla",
+          "bcf"
+        ],
+        "object_bytes": 9778,
+        "executable_bytes": 1554432,
+        "median_run_seconds": 0.037181799998506904,
+        "machine_branches": 78,
+        "optimized": {
+          "bytes": 5840,
+          "blocks": 10,
+          "branches": 7,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 249722,
+          "blocks": 47,
+          "branches": 39,
+          "switches": 4,
+          "arithmetic": 1416
+        },
+        "postopt": {
+          "bytes": 217597,
+          "blocks": 49,
+          "branches": 40,
+          "switches": 4,
+          "arithmetic": 765
+        }
+      },
+      {
+        "input": "denied",
+        "level": 2,
+        "passes": [
+          "fla",
+          "sub"
+        ],
+        "object_bytes": 3850,
+        "executable_bytes": 1548800,
+        "median_run_seconds": 0.032887799985473976,
+        "machine_branches": 14,
+        "optimized": {
+          "bytes": 5840,
+          "blocks": 10,
+          "branches": 7,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 35690,
+          "blocks": 14,
+          "branches": 7,
+          "switches": 3,
+          "arithmetic": 188
+        },
+        "postopt": {
+          "bytes": 43226,
+          "blocks": 17,
+          "branches": 11,
+          "switches": 2,
+          "arithmetic": 163
+        }
+      },
+      {
+        "input": "denied",
+        "level": 2,
+        "passes": [
+          "bcf",
+          "sub"
+        ],
+        "object_bytes": 3102,
+        "executable_bytes": 1547776,
+        "median_run_seconds": 0.036292800010414794,
+        "machine_branches": 24,
+        "optimized": {
+          "bytes": 5840,
+          "blocks": 10,
+          "branches": 7,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 87961,
+          "blocks": 42,
+          "branches": 39,
+          "switches": 0,
+          "arithmetic": 605
+        },
+        "postopt": {
+          "bytes": 32287,
+          "blocks": 42,
+          "branches": 39,
+          "switches": 0,
+          "arithmetic": 68
+        }
+      },
+      {
+        "input": "denied",
+        "level": 2,
+        "passes": [
+          "fla",
+          "bcf",
+          "sub"
+        ],
+        "object_bytes": 9802,
+        "executable_bytes": 1554432,
+        "median_run_seconds": 0.036829099990427494,
+        "machine_branches": 78,
+        "optimized": {
+          "bytes": 5840,
+          "blocks": 10,
+          "branches": 7,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 249980,
+          "blocks": 47,
+          "branches": 39,
+          "switches": 4,
+          "arithmetic": 1416
+        },
+        "postopt": {
+          "bytes": 217816,
+          "blocks": 49,
+          "branches": 40,
+          "switches": 4,
+          "arithmetic": 765
+        }
+      },
+      {
+        "input": "denied",
+        "level": 3,
+        "passes": [],
+        "object_bytes": 2214,
+        "executable_bytes": 1547264,
+        "median_run_seconds": 0.03623450000304729,
+        "machine_branches": 7,
+        "optimized": {
+          "bytes": 5840,
+          "blocks": 10,
+          "branches": 7,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 5840,
+          "blocks": 10,
+          "branches": 7,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "postopt": null
+      },
+      {
+        "input": "denied",
+        "level": 3,
+        "passes": [
+          "fla"
+        ],
+        "object_bytes": 3826,
+        "executable_bytes": 1548800,
+        "median_run_seconds": 0.03715829999418929,
+        "machine_branches": 14,
+        "optimized": {
+          "bytes": 5840,
+          "blocks": 10,
+          "branches": 7,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 35432,
+          "blocks": 14,
+          "branches": 7,
+          "switches": 3,
+          "arithmetic": 188
+        },
+        "postopt": {
+          "bytes": 43007,
+          "blocks": 17,
+          "branches": 11,
+          "switches": 2,
+          "arithmetic": 163
+        }
+      },
+      {
+        "input": "denied",
+        "level": 3,
+        "passes": [
+          "bcf"
+        ],
+        "object_bytes": 3094,
+        "executable_bytes": 1547776,
+        "median_run_seconds": 0.04356679998454638,
+        "machine_branches": 24,
+        "optimized": {
+          "bytes": 5840,
+          "blocks": 10,
+          "branches": 7,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 87703,
+          "blocks": 42,
+          "branches": 39,
+          "switches": 0,
+          "arithmetic": 605
+        },
+        "postopt": {
+          "bytes": 32068,
+          "blocks": 42,
+          "branches": 39,
+          "switches": 0,
+          "arithmetic": 68
+        }
+      },
+      {
+        "input": "denied",
+        "level": 3,
+        "passes": [
+          "sub"
+        ],
+        "object_bytes": 2238,
+        "executable_bytes": 1547264,
+        "median_run_seconds": 0.03999160000239499,
+        "machine_branches": 7,
+        "optimized": {
+          "bytes": 5840,
+          "blocks": 10,
+          "branches": 7,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 6162,
+          "blocks": 10,
+          "branches": 7,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "postopt": {
+          "bytes": 6085,
+          "blocks": 10,
+          "branches": 7,
+          "switches": 0,
+          "arithmetic": 0
+        }
+      },
+      {
+        "input": "denied",
+        "level": 3,
+        "passes": [
+          "fla",
+          "bcf"
+        ],
+        "object_bytes": 9778,
+        "executable_bytes": 1554432,
+        "median_run_seconds": 0.039756799989845604,
+        "machine_branches": 78,
+        "optimized": {
+          "bytes": 5840,
+          "blocks": 10,
+          "branches": 7,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 249722,
+          "blocks": 47,
+          "branches": 39,
+          "switches": 4,
+          "arithmetic": 1416
+        },
+        "postopt": {
+          "bytes": 217597,
+          "blocks": 49,
+          "branches": 40,
+          "switches": 4,
+          "arithmetic": 765
+        }
+      },
+      {
+        "input": "denied",
+        "level": 3,
+        "passes": [
+          "fla",
+          "sub"
+        ],
+        "object_bytes": 3850,
+        "executable_bytes": 1548800,
+        "median_run_seconds": 0.040863200003514066,
+        "machine_branches": 14,
+        "optimized": {
+          "bytes": 5840,
+          "blocks": 10,
+          "branches": 7,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 35690,
+          "blocks": 14,
+          "branches": 7,
+          "switches": 3,
+          "arithmetic": 188
+        },
+        "postopt": {
+          "bytes": 43226,
+          "blocks": 17,
+          "branches": 11,
+          "switches": 2,
+          "arithmetic": 163
+        }
+      },
+      {
+        "input": "denied",
+        "level": 3,
+        "passes": [
+          "bcf",
+          "sub"
+        ],
+        "object_bytes": 3102,
+        "executable_bytes": 1547776,
+        "median_run_seconds": 0.03571659998851828,
+        "machine_branches": 24,
+        "optimized": {
+          "bytes": 5840,
+          "blocks": 10,
+          "branches": 7,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 87961,
+          "blocks": 42,
+          "branches": 39,
+          "switches": 0,
+          "arithmetic": 605
+        },
+        "postopt": {
+          "bytes": 32287,
+          "blocks": 42,
+          "branches": 39,
+          "switches": 0,
+          "arithmetic": 68
+        }
+      },
+      {
+        "input": "denied",
+        "level": 3,
+        "passes": [
+          "fla",
+          "bcf",
+          "sub"
+        ],
+        "object_bytes": 9802,
+        "executable_bytes": 1554432,
+        "median_run_seconds": 0.03993700002320111,
+        "machine_branches": 78,
+        "optimized": {
+          "bytes": 5840,
+          "blocks": 10,
+          "branches": 7,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 249980,
+          "blocks": 47,
+          "branches": 39,
+          "switches": 4,
+          "arithmetic": 1416
+        },
+        "postopt": {
+          "bytes": 217816,
+          "blocks": 49,
+          "branches": 40,
+          "switches": 4,
+          "arithmetic": 765
+        }
+      },
+      {
+        "input": "error",
+        "level": 0,
+        "passes": [],
+        "object_bytes": 2948,
+        "executable_bytes": 2070528,
+        "median_run_seconds": 0.041479599982267246,
+        "machine_branches": 15,
+        "optimized": {
+          "bytes": 13501,
+          "blocks": 20,
+          "branches": 16,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 13501,
+          "blocks": 20,
+          "branches": 16,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "postopt": null
+      },
+      {
+        "input": "error",
+        "level": 0,
+        "passes": [
+          "fla"
+        ],
+        "object_bytes": 7236,
+        "executable_bytes": 2074624,
+        "median_run_seconds": 0.04247310000937432,
+        "machine_branches": 54,
+        "optimized": {
+          "bytes": 13501,
+          "blocks": 20,
+          "branches": 16,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 70544,
+          "blocks": 25,
+          "branches": 16,
+          "switches": 4,
+          "arithmetic": 347
+        },
+        "postopt": {
+          "bytes": 70545,
+          "blocks": 25,
+          "branches": 16,
+          "switches": 4,
+          "arithmetic": 347
+        }
+      },
+      {
+        "input": "error",
+        "level": 0,
+        "passes": [
+          "bcf"
+        ],
+        "object_bytes": 6516,
+        "executable_bytes": 2074112,
+        "median_run_seconds": 0.044124200008809566,
+        "machine_branches": 51,
+        "optimized": {
+          "bytes": 13501,
+          "blocks": 20,
+          "branches": 16,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 207064,
+          "blocks": 92,
+          "branches": 88,
+          "switches": 0,
+          "arithmetic": 1413
+        },
+        "postopt": {
+          "bytes": 207065,
+          "blocks": 92,
+          "branches": 88,
+          "switches": 0,
+          "arithmetic": 1413
+        }
+      },
+      {
+        "input": "error",
+        "level": 0,
+        "passes": [
+          "sub"
+        ],
+        "object_bytes": 2956,
+        "executable_bytes": 2070528,
+        "median_run_seconds": 0.041330300009576604,
+        "machine_branches": 15,
+        "optimized": {
+          "bytes": 13501,
+          "blocks": 20,
+          "branches": 16,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 13823,
+          "blocks": 20,
+          "branches": 16,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "postopt": {
+          "bytes": 13824,
+          "blocks": 20,
+          "branches": 16,
+          "switches": 0,
+          "arithmetic": 0
+        }
+      },
+      {
+        "input": "error",
+        "level": 0,
+        "passes": [
+          "fla",
+          "bcf"
+        ],
+        "object_bytes": 68948,
+        "executable_bytes": 2136064,
+        "median_run_seconds": 0.04142120000324212,
+        "machine_branches": 270,
+        "optimized": {
+          "bytes": 13501,
+          "blocks": 20,
+          "branches": 16,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 637805,
+          "blocks": 97,
+          "branches": 88,
+          "switches": 4,
+          "arithmetic": 3122
+        },
+        "postopt": {
+          "bytes": 637806,
+          "blocks": 97,
+          "branches": 88,
+          "switches": 4,
+          "arithmetic": 3122
+        }
+      },
+      {
+        "input": "error",
+        "level": 0,
+        "passes": [
+          "fla",
+          "sub"
+        ],
+        "object_bytes": 7244,
+        "executable_bytes": 2074624,
+        "median_run_seconds": 0.04426130000501871,
+        "machine_branches": 54,
+        "optimized": {
+          "bytes": 13501,
+          "blocks": 20,
+          "branches": 16,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 70802,
+          "blocks": 25,
+          "branches": 16,
+          "switches": 4,
+          "arithmetic": 347
+        },
+        "postopt": {
+          "bytes": 70803,
+          "blocks": 25,
+          "branches": 16,
+          "switches": 4,
+          "arithmetic": 347
+        }
+      },
+      {
+        "input": "error",
+        "level": 0,
+        "passes": [
+          "bcf",
+          "sub"
+        ],
+        "object_bytes": 6540,
+        "executable_bytes": 2074112,
+        "median_run_seconds": 0.044565799995325506,
+        "machine_branches": 51,
+        "optimized": {
+          "bytes": 13501,
+          "blocks": 20,
+          "branches": 16,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 207322,
+          "blocks": 92,
+          "branches": 88,
+          "switches": 0,
+          "arithmetic": 1413
+        },
+        "postopt": {
+          "bytes": 207323,
+          "blocks": 92,
+          "branches": 88,
+          "switches": 0,
+          "arithmetic": 1413
+        }
+      },
+      {
+        "input": "error",
+        "level": 0,
+        "passes": [
+          "fla",
+          "bcf",
+          "sub"
+        ],
+        "object_bytes": 68716,
+        "executable_bytes": 2136064,
+        "median_run_seconds": 0.04425880001508631,
+        "machine_branches": 270,
+        "optimized": {
+          "bytes": 13501,
+          "blocks": 20,
+          "branches": 16,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 638063,
+          "blocks": 97,
+          "branches": 88,
+          "switches": 4,
+          "arithmetic": 3122
+        },
+        "postopt": {
+          "bytes": 638064,
+          "blocks": 97,
+          "branches": 88,
+          "switches": 4,
+          "arithmetic": 3122
+        }
+      },
+      {
+        "input": "error",
+        "level": 1,
+        "passes": [],
+        "object_bytes": 2713,
+        "executable_bytes": 2070016,
+        "median_run_seconds": 0.0427176000084728,
+        "machine_branches": 11,
+        "optimized": {
+          "bytes": 9713,
+          "blocks": 17,
+          "branches": 14,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 9713,
+          "blocks": 17,
+          "branches": 14,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "postopt": null
+      },
+      {
+        "input": "error",
+        "level": 1,
+        "passes": [
+          "fla"
+        ],
+        "object_bytes": 5553,
+        "executable_bytes": 2073088,
+        "median_run_seconds": 0.04170309999608435,
+        "machine_branches": 44,
+        "optimized": {
+          "bytes": 9713,
+          "blocks": 17,
+          "branches": 14,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 63376,
+          "blocks": 22,
+          "branches": 14,
+          "switches": 4,
+          "arithmetic": 315
+        },
+        "postopt": {
+          "bytes": 75193,
+          "blocks": 24,
+          "branches": 15,
+          "switches": 4,
+          "arithmetic": 283
+        }
+      },
+      {
+        "input": "error",
+        "level": 1,
+        "passes": [
+          "bcf"
+        ],
+        "object_bytes": 4345,
+        "executable_bytes": 2071552,
+        "median_run_seconds": 0.039918099995702505,
+        "machine_branches": 42,
+        "optimized": {
+          "bytes": 9713,
+          "blocks": 17,
+          "branches": 14,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 174494,
+          "blocks": 77,
+          "branches": 74,
+          "switches": 0,
+          "arithmetic": 1208
+        },
+        "postopt": {
+          "bytes": 58736,
+          "blocks": 77,
+          "branches": 74,
+          "switches": 0,
+          "arithmetic": 117
+        }
+      },
+      {
+        "input": "error",
+        "level": 1,
+        "passes": [
+          "sub"
+        ],
+        "object_bytes": 2737,
+        "executable_bytes": 2070016,
+        "median_run_seconds": 0.04464780000853352,
+        "machine_branches": 11,
+        "optimized": {
+          "bytes": 9713,
+          "blocks": 17,
+          "branches": 14,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 10035,
+          "blocks": 17,
+          "branches": 14,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "postopt": {
+          "bytes": 9958,
+          "blocks": 17,
+          "branches": 14,
+          "switches": 0,
+          "arithmetic": 0
+        }
+      },
+      {
+        "input": "error",
+        "level": 1,
+        "passes": [
+          "fla",
+          "bcf"
+        ],
+        "object_bytes": 16945,
+        "executable_bytes": 2084352,
+        "median_run_seconds": 0.03892220000852831,
+        "machine_branches": 207,
+        "optimized": {
+          "bytes": 9713,
+          "blocks": 17,
+          "branches": 14,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 519356,
+          "blocks": 82,
+          "branches": 74,
+          "switches": 4,
+          "arithmetic": 2667
+        },
+        "postopt": {
+          "bytes": 450795,
+          "blocks": 84,
+          "branches": 75,
+          "switches": 4,
+          "arithmetic": 1405
+        }
+      },
+      {
+        "input": "error",
+        "level": 1,
+        "passes": [
+          "fla",
+          "sub"
+        ],
+        "object_bytes": 5577,
+        "executable_bytes": 2073088,
+        "median_run_seconds": 0.04312620000564493,
+        "machine_branches": 44,
+        "optimized": {
+          "bytes": 9713,
+          "blocks": 17,
+          "branches": 14,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 63634,
+          "blocks": 22,
+          "branches": 14,
+          "switches": 4,
+          "arithmetic": 315
+        },
+        "postopt": {
+          "bytes": 75412,
+          "blocks": 24,
+          "branches": 15,
+          "switches": 4,
+          "arithmetic": 283
+        }
+      },
+      {
+        "input": "error",
+        "level": 1,
+        "passes": [
+          "bcf",
+          "sub"
+        ],
+        "object_bytes": 4369,
+        "executable_bytes": 2071552,
+        "median_run_seconds": 0.03789159998996183,
+        "machine_branches": 42,
+        "optimized": {
+          "bytes": 9713,
+          "blocks": 17,
+          "branches": 14,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 174752,
+          "blocks": 77,
+          "branches": 74,
+          "switches": 0,
+          "arithmetic": 1208
+        },
+        "postopt": {
+          "bytes": 58955,
+          "blocks": 77,
+          "branches": 74,
+          "switches": 0,
+          "arithmetic": 117
+        }
+      },
+      {
+        "input": "error",
+        "level": 1,
+        "passes": [
+          "fla",
+          "bcf",
+          "sub"
+        ],
+        "object_bytes": 16969,
+        "executable_bytes": 2084352,
+        "median_run_seconds": 0.04087470000376925,
+        "machine_branches": 207,
+        "optimized": {
+          "bytes": 9713,
+          "blocks": 17,
+          "branches": 14,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 519614,
+          "blocks": 82,
+          "branches": 74,
+          "switches": 4,
+          "arithmetic": 2667
+        },
+        "postopt": {
+          "bytes": 451014,
+          "blocks": 84,
+          "branches": 75,
+          "switches": 4,
+          "arithmetic": 1405
+        }
+      },
+      {
+        "input": "error",
+        "level": 2,
+        "passes": [],
+        "object_bytes": 2713,
+        "executable_bytes": 2070016,
+        "median_run_seconds": 0.03662189998431131,
+        "machine_branches": 11,
+        "optimized": {
+          "bytes": 9713,
+          "blocks": 17,
+          "branches": 14,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 9713,
+          "blocks": 17,
+          "branches": 14,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "postopt": null
+      },
+      {
+        "input": "error",
+        "level": 2,
+        "passes": [
+          "fla"
+        ],
+        "object_bytes": 5553,
+        "executable_bytes": 2073088,
+        "median_run_seconds": 0.04151720000663772,
+        "machine_branches": 44,
+        "optimized": {
+          "bytes": 9713,
+          "blocks": 17,
+          "branches": 14,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 63376,
+          "blocks": 22,
+          "branches": 14,
+          "switches": 4,
+          "arithmetic": 315
+        },
+        "postopt": {
+          "bytes": 75140,
+          "blocks": 24,
+          "branches": 15,
+          "switches": 4,
+          "arithmetic": 283
+        }
+      },
+      {
+        "input": "error",
+        "level": 2,
+        "passes": [
+          "bcf"
+        ],
+        "object_bytes": 4345,
+        "executable_bytes": 2071552,
+        "median_run_seconds": 0.04358899997896515,
+        "machine_branches": 42,
+        "optimized": {
+          "bytes": 9713,
+          "blocks": 17,
+          "branches": 14,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 174494,
+          "blocks": 77,
+          "branches": 74,
+          "switches": 0,
+          "arithmetic": 1208
+        },
+        "postopt": {
+          "bytes": 58856,
+          "blocks": 77,
+          "branches": 74,
+          "switches": 0,
+          "arithmetic": 117
+        }
+      },
+      {
+        "input": "error",
+        "level": 2,
+        "passes": [
+          "sub"
+        ],
+        "object_bytes": 2737,
+        "executable_bytes": 2070016,
+        "median_run_seconds": 0.03878539998549968,
+        "machine_branches": 11,
+        "optimized": {
+          "bytes": 9713,
+          "blocks": 17,
+          "branches": 14,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 10035,
+          "blocks": 17,
+          "branches": 14,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "postopt": {
+          "bytes": 9958,
+          "blocks": 17,
+          "branches": 14,
+          "switches": 0,
+          "arithmetic": 0
+        }
+      },
+      {
+        "input": "error",
+        "level": 2,
+        "passes": [
+          "fla",
+          "bcf"
+        ],
+        "object_bytes": 16945,
+        "executable_bytes": 2084352,
+        "median_run_seconds": 0.04044159999466501,
+        "machine_branches": 207,
+        "optimized": {
+          "bytes": 9713,
+          "blocks": 17,
+          "branches": 14,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 519356,
+          "blocks": 82,
+          "branches": 74,
+          "switches": 4,
+          "arithmetic": 2667
+        },
+        "postopt": {
+          "bytes": 449436,
+          "blocks": 84,
+          "branches": 75,
+          "switches": 4,
+          "arithmetic": 1377
+        }
+      },
+      {
+        "input": "error",
+        "level": 2,
+        "passes": [
+          "fla",
+          "sub"
+        ],
+        "object_bytes": 5577,
+        "executable_bytes": 2073088,
+        "median_run_seconds": 0.037522299971897155,
+        "machine_branches": 44,
+        "optimized": {
+          "bytes": 9713,
+          "blocks": 17,
+          "branches": 14,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 63634,
+          "blocks": 22,
+          "branches": 14,
+          "switches": 4,
+          "arithmetic": 315
+        },
+        "postopt": {
+          "bytes": 75359,
+          "blocks": 24,
+          "branches": 15,
+          "switches": 4,
+          "arithmetic": 283
+        }
+      },
+      {
+        "input": "error",
+        "level": 2,
+        "passes": [
+          "bcf",
+          "sub"
+        ],
+        "object_bytes": 4369,
+        "executable_bytes": 2071552,
+        "median_run_seconds": 0.03682370000751689,
+        "machine_branches": 42,
+        "optimized": {
+          "bytes": 9713,
+          "blocks": 17,
+          "branches": 14,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 174752,
+          "blocks": 77,
+          "branches": 74,
+          "switches": 0,
+          "arithmetic": 1208
+        },
+        "postopt": {
+          "bytes": 59075,
+          "blocks": 77,
+          "branches": 74,
+          "switches": 0,
+          "arithmetic": 117
+        }
+      },
+      {
+        "input": "error",
+        "level": 2,
+        "passes": [
+          "fla",
+          "bcf",
+          "sub"
+        ],
+        "object_bytes": 16969,
+        "executable_bytes": 2084352,
+        "median_run_seconds": 0.03985089997877367,
+        "machine_branches": 207,
+        "optimized": {
+          "bytes": 9713,
+          "blocks": 17,
+          "branches": 14,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 519614,
+          "blocks": 82,
+          "branches": 74,
+          "switches": 4,
+          "arithmetic": 2667
+        },
+        "postopt": {
+          "bytes": 449655,
+          "blocks": 84,
+          "branches": 75,
+          "switches": 4,
+          "arithmetic": 1377
+        }
+      },
+      {
+        "input": "error",
+        "level": 3,
+        "passes": [],
+        "object_bytes": 2713,
+        "executable_bytes": 2070016,
+        "median_run_seconds": 0.04032480000751093,
+        "machine_branches": 11,
+        "optimized": {
+          "bytes": 9713,
+          "blocks": 17,
+          "branches": 14,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 9713,
+          "blocks": 17,
+          "branches": 14,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "postopt": null
+      },
+      {
+        "input": "error",
+        "level": 3,
+        "passes": [
+          "fla"
+        ],
+        "object_bytes": 5553,
+        "executable_bytes": 2073088,
+        "median_run_seconds": 0.03820039998390712,
+        "machine_branches": 44,
+        "optimized": {
+          "bytes": 9713,
+          "blocks": 17,
+          "branches": 14,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 63376,
+          "blocks": 22,
+          "branches": 14,
+          "switches": 4,
+          "arithmetic": 315
+        },
+        "postopt": {
+          "bytes": 75140,
+          "blocks": 24,
+          "branches": 15,
+          "switches": 4,
+          "arithmetic": 283
+        }
+      },
+      {
+        "input": "error",
+        "level": 3,
+        "passes": [
+          "bcf"
+        ],
+        "object_bytes": 4345,
+        "executable_bytes": 2071552,
+        "median_run_seconds": 0.04456840001512319,
+        "machine_branches": 42,
+        "optimized": {
+          "bytes": 9713,
+          "blocks": 17,
+          "branches": 14,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 174494,
+          "blocks": 77,
+          "branches": 74,
+          "switches": 0,
+          "arithmetic": 1208
+        },
+        "postopt": {
+          "bytes": 58856,
+          "blocks": 77,
+          "branches": 74,
+          "switches": 0,
+          "arithmetic": 117
+        }
+      },
+      {
+        "input": "error",
+        "level": 3,
+        "passes": [
+          "sub"
+        ],
+        "object_bytes": 2737,
+        "executable_bytes": 2070016,
+        "median_run_seconds": 0.0386651000007987,
+        "machine_branches": 11,
+        "optimized": {
+          "bytes": 9713,
+          "blocks": 17,
+          "branches": 14,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 10035,
+          "blocks": 17,
+          "branches": 14,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "postopt": {
+          "bytes": 9958,
+          "blocks": 17,
+          "branches": 14,
+          "switches": 0,
+          "arithmetic": 0
+        }
+      },
+      {
+        "input": "error",
+        "level": 3,
+        "passes": [
+          "fla",
+          "bcf"
+        ],
+        "object_bytes": 16961,
+        "executable_bytes": 2084352,
+        "median_run_seconds": 0.038719700009096414,
+        "machine_branches": 208,
+        "optimized": {
+          "bytes": 9713,
+          "blocks": 17,
+          "branches": 14,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 519356,
+          "blocks": 82,
+          "branches": 74,
+          "switches": 4,
+          "arithmetic": 2667
+        },
+        "postopt": {
+          "bytes": 449436,
+          "blocks": 84,
+          "branches": 75,
+          "switches": 4,
+          "arithmetic": 1377
+        }
+      },
+      {
+        "input": "error",
+        "level": 3,
+        "passes": [
+          "fla",
+          "sub"
+        ],
+        "object_bytes": 5577,
+        "executable_bytes": 2073088,
+        "median_run_seconds": 0.04193940002005547,
+        "machine_branches": 44,
+        "optimized": {
+          "bytes": 9713,
+          "blocks": 17,
+          "branches": 14,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 63634,
+          "blocks": 22,
+          "branches": 14,
+          "switches": 4,
+          "arithmetic": 315
+        },
+        "postopt": {
+          "bytes": 75359,
+          "blocks": 24,
+          "branches": 15,
+          "switches": 4,
+          "arithmetic": 283
+        }
+      },
+      {
+        "input": "error",
+        "level": 3,
+        "passes": [
+          "bcf",
+          "sub"
+        ],
+        "object_bytes": 4369,
+        "executable_bytes": 2071552,
+        "median_run_seconds": 0.040974700008518994,
+        "machine_branches": 42,
+        "optimized": {
+          "bytes": 9713,
+          "blocks": 17,
+          "branches": 14,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 174752,
+          "blocks": 77,
+          "branches": 74,
+          "switches": 0,
+          "arithmetic": 1208
+        },
+        "postopt": {
+          "bytes": 59075,
+          "blocks": 77,
+          "branches": 74,
+          "switches": 0,
+          "arithmetic": 117
+        }
+      },
+      {
+        "input": "error",
+        "level": 3,
+        "passes": [
+          "fla",
+          "bcf",
+          "sub"
+        ],
+        "object_bytes": 16985,
+        "executable_bytes": 2084352,
+        "median_run_seconds": 0.045558599987998605,
+        "machine_branches": 208,
+        "optimized": {
+          "bytes": 9713,
+          "blocks": 17,
+          "branches": 14,
+          "switches": 0,
+          "arithmetic": 0
+        },
+        "obfuscated": {
+          "bytes": 519614,
+          "blocks": 82,
+          "branches": 74,
+          "switches": 4,
+          "arithmetic": 2667
+        },
+        "postopt": {
+          "bytes": 449655,
+          "blocks": 84,
+          "branches": 75,
+          "switches": 4,
+          "arithmetic": 1377
+        }
+      }
+    ]
+  },
+  "linux": {
+    "rows": 32,
+    "status": {
+      "executed": 32
+    },
+    "repeats": {
+      "True": 28
+    },
+    "same_objects": [
+      {
+        "input": "sample",
+        "level": 1,
+        "passes": [
+          "fla"
+        ]
+      },
+      {
+        "input": "sample",
+        "level": 1,
+        "passes": [
+          "bcf"
+        ]
+      },
+      {
+        "input": "sample",
+        "level": 1,
+        "passes": [
+          "fla",
+          "bcf"
+        ]
+      },
+      {
+        "input": "sample",
+        "level": 2,
+        "passes": [
+          "fla"
+        ]
+      },
+      {
+        "input": "sample",
+        "level": 2,
+        "passes": [
+          "bcf"
+        ]
+      },
+      {
+        "input": "sample",
+        "level": 2,
+        "passes": [
+          "fla",
+          "bcf"
+        ]
+      },
+      {
+        "input": "sample",
+        "level": 3,
+        "passes": [
+          "fla"
+        ]
+      },
+      {
+        "input": "sample",
+        "level": 3,
+        "passes": [
+          "bcf"
+        ]
+      },
+      {
+        "input": "sample",
+        "level": 3,
+        "passes": [
+          "fla",
+          "bcf"
+        ]
+      }
+    ],
+    "performance": [
+      {
+        "input": "sample",
+        "level": 0,
+        "passes": [],
+        "object_bytes": 1256,
+        "executable_bytes": 15912,
+        "median_run_seconds": 0.001593053999997096,
+        "machine_branches": 1,
+        "optimized": {
+          "bytes": 716,
+          "blocks": 4,
+          "branches": 1,
+          "switches": 0,
+          "arithmetic": 4
+        },
+        "obfuscated": {
+          "bytes": 716,
+          "blocks": 4,
+          "branches": 1,
+          "switches": 0,
+          "arithmetic": 4
+        },
+        "postopt": null
+      },
+      {
+        "input": "sample",
+        "level": 0,
+        "passes": [
+          "fla"
+        ],
+        "object_bytes": 1752,
+        "executable_bytes": 15912,
+        "median_run_seconds": 0.0015266300000007504,
+        "machine_branches": 5,
+        "optimized": {
+          "bytes": 716,
+          "blocks": 4,
+          "branches": 1,
+          "switches": 0,
+          "arithmetic": 4
+        },
+        "obfuscated": {
+          "bytes": 9329,
+          "blocks": 7,
+          "branches": 1,
+          "switches": 2,
+          "arithmetic": 55
+        },
+        "postopt": {
+          "bytes": 9330,
+          "blocks": 7,
+          "branches": 1,
+          "switches": 2,
+          "arithmetic": 55
+        }
+      },
+      {
+        "input": "sample",
+        "level": 0,
+        "passes": [
+          "bcf"
+        ],
+        "object_bytes": 1512,
+        "executable_bytes": 15912,
+        "median_run_seconds": 0.001589697000000001,
+        "machine_branches": 5,
+        "optimized": {
+          "bytes": 716,
+          "blocks": 4,
+          "branches": 1,
+          "switches": 0,
+          "arithmetic": 4
+        },
+        "obfuscated": {
+          "bytes": 15339,
+          "blocks": 12,
+          "branches": 9,
+          "switches": 0,
+          "arithmetic": 115
+        },
+        "postopt": {
+          "bytes": 15340,
+          "blocks": 12,
+          "branches": 9,
+          "switches": 0,
+          "arithmetic": 115
+        }
+      },
+      {
+        "input": "sample",
+        "level": 0,
+        "passes": [
+          "sub"
+        ],
+        "object_bytes": 1392,
+        "executable_bytes": 15912,
+        "median_run_seconds": 0.0015679680000033613,
+        "machine_branches": 1,
+        "optimized": {
+          "bytes": 716,
+          "blocks": 4,
+          "branches": 1,
+          "switches": 0,
+          "arithmetic": 4
+        },
+        "obfuscated": {
+          "bytes": 3358,
+          "blocks": 4,
+          "branches": 1,
+          "switches": 0,
+          "arithmetic": 28
+        },
+        "postopt": {
+          "bytes": 3359,
+          "blocks": 4,
+          "branches": 1,
+          "switches": 0,
+          "arithmetic": 28
+        }
+      },
+      {
+        "input": "sample",
+        "level": 0,
+        "passes": [
+          "fla",
+          "bcf"
+        ],
+        "object_bytes": 4072,
+        "executable_bytes": 15912,
+        "median_run_seconds": 0.0015847699999937959,
+        "machine_branches": 30,
+        "optimized": {
+          "bytes": 716,
+          "blocks": 4,
+          "branches": 1,
+          "switches": 0,
+          "arithmetic": 4
+        },
+        "obfuscated": {
+          "bytes": 52450,
+          "blocks": 16,
+          "branches": 9,
+          "switches": 3,
+          "arithmetic": 335
+        },
+        "postopt": {
+          "bytes": 52451,
+          "blocks": 16,
+          "branches": 9,
+          "switches": 3,
+          "arithmetic": 335
+        }
+      },
+      {
+        "input": "sample",
+        "level": 0,
+        "passes": [
+          "fla",
+          "sub"
+        ],
+        "object_bytes": 1888,
+        "executable_bytes": 15912,
+        "median_run_seconds": 0.0015615249999996195,
+        "machine_branches": 5,
+        "optimized": {
+          "bytes": 716,
+          "blocks": 4,
+          "branches": 1,
+          "switches": 0,
+          "arithmetic": 4
+        },
+        "obfuscated": {
+          "bytes": 12215,
+          "blocks": 7,
+          "branches": 1,
+          "switches": 2,
+          "arithmetic": 79
+        },
+        "postopt": {
+          "bytes": 12216,
+          "blocks": 7,
+          "branches": 1,
+          "switches": 2,
+          "arithmetic": 79
+        }
+      },
+      {
+        "input": "sample",
+        "level": 0,
+        "passes": [
+          "bcf",
+          "sub"
+        ],
+        "object_bytes": 1648,
+        "executable_bytes": 15912,
+        "median_run_seconds": 0.001570912999994789,
+        "machine_branches": 5,
+        "optimized": {
+          "bytes": 716,
+          "blocks": 4,
+          "branches": 1,
+          "switches": 0,
+          "arithmetic": 4
+        },
+        "obfuscated": {
+          "bytes": 18040,
+          "blocks": 12,
+          "branches": 9,
+          "switches": 0,
+          "arithmetic": 139
+        },
+        "postopt": {
+          "bytes": 18041,
+          "blocks": 12,
+          "branches": 9,
+          "switches": 0,
+          "arithmetic": 139
+        }
+      },
+      {
+        "input": "sample",
+        "level": 0,
+        "passes": [
+          "fla",
+          "bcf",
+          "sub"
+        ],
+        "object_bytes": 4208,
+        "executable_bytes": 15912,
+        "median_run_seconds": 0.0016274190000018507,
+        "machine_branches": 30,
+        "optimized": {
+          "bytes": 716,
+          "blocks": 4,
+          "branches": 1,
+          "switches": 0,
+          "arithmetic": 4
+        },
+        "obfuscated": {
+          "bytes": 55371,
+          "blocks": 16,
+          "branches": 9,
+          "switches": 3,
+          "arithmetic": 359
+        },
+        "postopt": {
+          "bytes": 55372,
+          "blocks": 16,
+          "branches": 9,
+          "switches": 3,
+          "arithmetic": 359
+        }
+      },
+      {
+        "input": "sample",
+        "level": 1,
+        "passes": [],
+        "object_bytes": 920,
+        "executable_bytes": 15912,
+        "median_run_seconds": 0.0017060659999970085,
+        "machine_branches": 0,
+        "optimized": {
+          "bytes": 970,
+          "blocks": 2,
+          "branches": 0,
+          "switches": 0,
+          "arithmetic": 3
+        },
+        "obfuscated": {
+          "bytes": 970,
+          "blocks": 2,
+          "branches": 0,
+          "switches": 0,
+          "arithmetic": 3
+        },
+        "postopt": null
+      },
+      {
+        "input": "sample",
+        "level": 1,
+        "passes": [
+          "fla"
+        ],
+        "object_bytes": 920,
+        "executable_bytes": 15912,
+        "median_run_seconds": 0.0016171289999959981,
+        "machine_branches": 0,
+        "optimized": {
+          "bytes": 970,
+          "blocks": 2,
+          "branches": 0,
+          "switches": 0,
+          "arithmetic": 3
+        },
+        "obfuscated": {
+          "bytes": 936,
+          "blocks": 2,
+          "branches": 0,
+          "switches": 0,
+          "arithmetic": 3
+        },
+        "postopt": {
+          "bytes": 937,
+          "blocks": 2,
+          "branches": 0,
+          "switches": 0,
+          "arithmetic": 3
+        }
+      },
+      {
+        "input": "sample",
+        "level": 1,
+        "passes": [
+          "bcf"
+        ],
+        "object_bytes": 920,
+        "executable_bytes": 15912,
+        "median_run_seconds": 0.001575762000001646,
+        "machine_branches": 0,
+        "optimized": {
+          "bytes": 970,
+          "blocks": 2,
+          "branches": 0,
+          "switches": 0,
+          "arithmetic": 3
+        },
+        "obfuscated": {
+          "bytes": 936,
+          "blocks": 2,
+          "branches": 0,
+          "switches": 0,
+          "arithmetic": 3
+        },
+        "postopt": {
+          "bytes": 937,
+          "blocks": 2,
+          "branches": 0,
+          "switches": 0,
+          "arithmetic": 3
+        }
+      },
+      {
+        "input": "sample",
+        "level": 1,
+        "passes": [
+          "sub"
+        ],
+        "object_bytes": 960,
+        "executable_bytes": 15912,
+        "median_run_seconds": 0.0015441230000021733,
+        "machine_branches": 0,
+        "optimized": {
+          "bytes": 970,
+          "blocks": 2,
+          "branches": 0,
+          "switches": 0,
+          "arithmetic": 3
+        },
+        "obfuscated": {
+          "bytes": 2951,
+          "blocks": 2,
+          "branches": 0,
+          "switches": 0,
+          "arithmetic": 22
+        },
+        "postopt": {
+          "bytes": 2308,
+          "blocks": 2,
+          "branches": 0,
+          "switches": 0,
+          "arithmetic": 14
+        }
+      },
+      {
+        "input": "sample",
+        "level": 1,
+        "passes": [
+          "fla",
+          "bcf"
+        ],
+        "object_bytes": 920,
+        "executable_bytes": 15912,
+        "median_run_seconds": 0.0015773249999995187,
+        "machine_branches": 0,
+        "optimized": {
+          "bytes": 970,
+          "blocks": 2,
+          "branches": 0,
+          "switches": 0,
+          "arithmetic": 3
+        },
+        "obfuscated": {
+          "bytes": 940,
+          "blocks": 2,
+          "branches": 0,
+          "switches": 0,
+          "arithmetic": 3
+        },
+        "postopt": {
+          "bytes": 941,
+          "blocks": 2,
+          "branches": 0,
+          "switches": 0,
+          "arithmetic": 3
+        }
+      },
+      {
+        "input": "sample",
+        "level": 1,
+        "passes": [
+          "fla",
+          "sub"
+        ],
+        "object_bytes": 960,
+        "executable_bytes": 15912,
+        "median_run_seconds": 0.001548522000007324,
+        "machine_branches": 0,
+        "optimized": {
+          "bytes": 970,
+          "blocks": 2,
+          "branches": 0,
+          "switches": 0,
+          "arithmetic": 3
+        },
+        "obfuscated": {
+          "bytes": 2955,
+          "blocks": 2,
+          "branches": 0,
+          "switches": 0,
+          "arithmetic": 22
+        },
+        "postopt": {
+          "bytes": 2312,
+          "blocks": 2,
+          "branches": 0,
+          "switches": 0,
+          "arithmetic": 14
+        }
+      },
+      {
+        "input": "sample",
+        "level": 1,
+        "passes": [
+          "bcf",
+          "sub"
+        ],
+        "object_bytes": 960,
+        "executable_bytes": 15912,
+        "median_run_seconds": 0.0016097220000119705,
+        "machine_branches": 0,
+        "optimized": {
+          "bytes": 970,
+          "blocks": 2,
+          "branches": 0,
+          "switches": 0,
+          "arithmetic": 3
+        },
+        "obfuscated": {
+          "bytes": 2955,
+          "blocks": 2,
+          "branches": 0,
+          "switches": 0,
+          "arithmetic": 22
+        },
+        "postopt": {
+          "bytes": 2312,
+          "blocks": 2,
+          "branches": 0,
+          "switches": 0,
+          "arithmetic": 14
+        }
+      },
+      {
+        "input": "sample",
+        "level": 1,
+        "passes": [
+          "fla",
+          "bcf",
+          "sub"
+        ],
+        "object_bytes": 960,
+        "executable_bytes": 15912,
+        "median_run_seconds": 0.0015597120000023779,
+        "machine_branches": 0,
+        "optimized": {
+          "bytes": 970,
+          "blocks": 2,
+          "branches": 0,
+          "switches": 0,
+          "arithmetic": 3
+        },
+        "obfuscated": {
+          "bytes": 2959,
+          "blocks": 2,
+          "branches": 0,
+          "switches": 0,
+          "arithmetic": 22
+        },
+        "postopt": {
+          "bytes": 2316,
+          "blocks": 2,
+          "branches": 0,
+          "switches": 0,
+          "arithmetic": 14
+        }
+      },
+      {
+        "input": "sample",
+        "level": 2,
+        "passes": [],
+        "object_bytes": 920,
+        "executable_bytes": 15912,
+        "median_run_seconds": 0.0016136469999992187,
+        "machine_branches": 0,
+        "optimized": {
+          "bytes": 970,
+          "blocks": 2,
+          "branches": 0,
+          "switches": 0,
+          "arithmetic": 3
+        },
+        "obfuscated": {
+          "bytes": 970,
+          "blocks": 2,
+          "branches": 0,
+          "switches": 0,
+          "arithmetic": 3
+        },
+        "postopt": null
+      },
+      {
+        "input": "sample",
+        "level": 2,
+        "passes": [
+          "fla"
+        ],
+        "object_bytes": 920,
+        "executable_bytes": 15912,
+        "median_run_seconds": 0.0016966780000018389,
+        "machine_branches": 0,
+        "optimized": {
+          "bytes": 970,
+          "blocks": 2,
+          "branches": 0,
+          "switches": 0,
+          "arithmetic": 3
+        },
+        "obfuscated": {
+          "bytes": 936,
+          "blocks": 2,
+          "branches": 0,
+          "switches": 0,
+          "arithmetic": 3
+        },
+        "postopt": {
+          "bytes": 937,
+          "blocks": 2,
+          "branches": 0,
+          "switches": 0,
+          "arithmetic": 3
+        }
+      },
+      {
+        "input": "sample",
+        "level": 2,
+        "passes": [
+          "bcf"
+        ],
+        "object_bytes": 920,
+        "executable_bytes": 15912,
+        "median_run_seconds": 0.0015971919999913098,
+        "machine_branches": 0,
+        "optimized": {
+          "bytes": 970,
+          "blocks": 2,
+          "branches": 0,
+          "switches": 0,
+          "arithmetic": 3
+        },
+        "obfuscated": {
+          "bytes": 936,
+          "blocks": 2,
+          "branches": 0,
+          "switches": 0,
+          "arithmetic": 3
+        },
+        "postopt": {
+          "bytes": 937,
+          "blocks": 2,
+          "branches": 0,
+          "switches": 0,
+          "arithmetic": 3
+        }
+      },
+      {
+        "input": "sample",
+        "level": 2,
+        "passes": [
+          "sub"
+        ],
+        "object_bytes": 960,
+        "executable_bytes": 15912,
+        "median_run_seconds": 0.0016444110000009005,
+        "machine_branches": 0,
+        "optimized": {
+          "bytes": 970,
+          "blocks": 2,
+          "branches": 0,
+          "switches": 0,
+          "arithmetic": 3
+        },
+        "obfuscated": {
+          "bytes": 2951,
+          "blocks": 2,
+          "branches": 0,
+          "switches": 0,
+          "arithmetic": 22
+        },
+        "postopt": {
+          "bytes": 2308,
+          "blocks": 2,
+          "branches": 0,
+          "switches": 0,
+          "arithmetic": 14
+        }
+      },
+      {
+        "input": "sample",
+        "level": 2,
+        "passes": [
+          "fla",
+          "bcf"
+        ],
+        "object_bytes": 920,
+        "executable_bytes": 15912,
+        "median_run_seconds": 0.0015638190000117902,
+        "machine_branches": 0,
+        "optimized": {
+          "bytes": 970,
+          "blocks": 2,
+          "branches": 0,
+          "switches": 0,
+          "arithmetic": 3
+        },
+        "obfuscated": {
+          "bytes": 940,
+          "blocks": 2,
+          "branches": 0,
+          "switches": 0,
+          "arithmetic": 3
+        },
+        "postopt": {
+          "bytes": 941,
+          "blocks": 2,
+          "branches": 0,
+          "switches": 0,
+          "arithmetic": 3
+        }
+      },
+      {
+        "input": "sample",
+        "level": 2,
+        "passes": [
+          "fla",
+          "sub"
+        ],
+        "object_bytes": 960,
+        "executable_bytes": 15912,
+        "median_run_seconds": 0.0015507110000072544,
+        "machine_branches": 0,
+        "optimized": {
+          "bytes": 970,
+          "blocks": 2,
+          "branches": 0,
+          "switches": 0,
+          "arithmetic": 3
+        },
+        "obfuscated": {
+          "bytes": 2955,
+          "blocks": 2,
+          "branches": 0,
+          "switches": 0,
+          "arithmetic": 22
+        },
+        "postopt": {
+          "bytes": 2312,
+          "blocks": 2,
+          "branches": 0,
+          "switches": 0,
+          "arithmetic": 14
+        }
+      },
+      {
+        "input": "sample",
+        "level": 2,
+        "passes": [
+          "bcf",
+          "sub"
+        ],
+        "object_bytes": 960,
+        "executable_bytes": 15912,
+        "median_run_seconds": 0.001653227000005586,
+        "machine_branches": 0,
+        "optimized": {
+          "bytes": 970,
+          "blocks": 2,
+          "branches": 0,
+          "switches": 0,
+          "arithmetic": 3
+        },
+        "obfuscated": {
+          "bytes": 2955,
+          "blocks": 2,
+          "branches": 0,
+          "switches": 0,
+          "arithmetic": 22
+        },
+        "postopt": {
+          "bytes": 2312,
+          "blocks": 2,
+          "branches": 0,
+          "switches": 0,
+          "arithmetic": 14
+        }
+      },
+      {
+        "input": "sample",
+        "level": 2,
+        "passes": [
+          "fla",
+          "bcf",
+          "sub"
+        ],
+        "object_bytes": 960,
+        "executable_bytes": 15912,
+        "median_run_seconds": 0.0015845989999974108,
+        "machine_branches": 0,
+        "optimized": {
+          "bytes": 970,
+          "blocks": 2,
+          "branches": 0,
+          "switches": 0,
+          "arithmetic": 3
+        },
+        "obfuscated": {
+          "bytes": 2959,
+          "blocks": 2,
+          "branches": 0,
+          "switches": 0,
+          "arithmetic": 22
+        },
+        "postopt": {
+          "bytes": 2316,
+          "blocks": 2,
+          "branches": 0,
+          "switches": 0,
+          "arithmetic": 14
+        }
+      },
+      {
+        "input": "sample",
+        "level": 3,
+        "passes": [],
+        "object_bytes": 920,
+        "executable_bytes": 15912,
+        "median_run_seconds": 0.0016864270000098713,
+        "machine_branches": 0,
+        "optimized": {
+          "bytes": 970,
+          "blocks": 2,
+          "branches": 0,
+          "switches": 0,
+          "arithmetic": 3
+        },
+        "obfuscated": {
+          "bytes": 970,
+          "blocks": 2,
+          "branches": 0,
+          "switches": 0,
+          "arithmetic": 3
+        },
+        "postopt": null
+      },
+      {
+        "input": "sample",
+        "level": 3,
+        "passes": [
+          "fla"
+        ],
+        "object_bytes": 920,
+        "executable_bytes": 15912,
+        "median_run_seconds": 0.0016739559999905396,
+        "machine_branches": 0,
+        "optimized": {
+          "bytes": 970,
+          "blocks": 2,
+          "branches": 0,
+          "switches": 0,
+          "arithmetic": 3
+        },
+        "obfuscated": {
+          "bytes": 936,
+          "blocks": 2,
+          "branches": 0,
+          "switches": 0,
+          "arithmetic": 3
+        },
+        "postopt": {
+          "bytes": 937,
+          "blocks": 2,
+          "branches": 0,
+          "switches": 0,
+          "arithmetic": 3
+        }
+      },
+      {
+        "input": "sample",
+        "level": 3,
+        "passes": [
+          "bcf"
+        ],
+        "object_bytes": 920,
+        "executable_bytes": 15912,
+        "median_run_seconds": 0.0015217509999985168,
+        "machine_branches": 0,
+        "optimized": {
+          "bytes": 970,
+          "blocks": 2,
+          "branches": 0,
+          "switches": 0,
+          "arithmetic": 3
+        },
+        "obfuscated": {
+          "bytes": 936,
+          "blocks": 2,
+          "branches": 0,
+          "switches": 0,
+          "arithmetic": 3
+        },
+        "postopt": {
+          "bytes": 937,
+          "blocks": 2,
+          "branches": 0,
+          "switches": 0,
+          "arithmetic": 3
+        }
+      },
+      {
+        "input": "sample",
+        "level": 3,
+        "passes": [
+          "sub"
+        ],
+        "object_bytes": 960,
+        "executable_bytes": 15912,
+        "median_run_seconds": 0.00161719999999832,
+        "machine_branches": 0,
+        "optimized": {
+          "bytes": 970,
+          "blocks": 2,
+          "branches": 0,
+          "switches": 0,
+          "arithmetic": 3
+        },
+        "obfuscated": {
+          "bytes": 2951,
+          "blocks": 2,
+          "branches": 0,
+          "switches": 0,
+          "arithmetic": 22
+        },
+        "postopt": {
+          "bytes": 2308,
+          "blocks": 2,
+          "branches": 0,
+          "switches": 0,
+          "arithmetic": 14
+        }
+      },
+      {
+        "input": "sample",
+        "level": 3,
+        "passes": [
+          "fla",
+          "bcf"
+        ],
+        "object_bytes": 920,
+        "executable_bytes": 15912,
+        "median_run_seconds": 0.0016412250000001904,
+        "machine_branches": 0,
+        "optimized": {
+          "bytes": 970,
+          "blocks": 2,
+          "branches": 0,
+          "switches": 0,
+          "arithmetic": 3
+        },
+        "obfuscated": {
+          "bytes": 940,
+          "blocks": 2,
+          "branches": 0,
+          "switches": 0,
+          "arithmetic": 3
+        },
+        "postopt": {
+          "bytes": 941,
+          "blocks": 2,
+          "branches": 0,
+          "switches": 0,
+          "arithmetic": 3
+        }
+      },
+      {
+        "input": "sample",
+        "level": 3,
+        "passes": [
+          "fla",
+          "sub"
+        ],
+        "object_bytes": 960,
+        "executable_bytes": 15912,
+        "median_run_seconds": 0.0015475189999989425,
+        "machine_branches": 0,
+        "optimized": {
+          "bytes": 970,
+          "blocks": 2,
+          "branches": 0,
+          "switches": 0,
+          "arithmetic": 3
+        },
+        "obfuscated": {
+          "bytes": 2955,
+          "blocks": 2,
+          "branches": 0,
+          "switches": 0,
+          "arithmetic": 22
+        },
+        "postopt": {
+          "bytes": 2312,
+          "blocks": 2,
+          "branches": 0,
+          "switches": 0,
+          "arithmetic": 14
+        }
+      },
+      {
+        "input": "sample",
+        "level": 3,
+        "passes": [
+          "bcf",
+          "sub"
+        ],
+        "object_bytes": 960,
+        "executable_bytes": 15912,
+        "median_run_seconds": 0.0015497139999922638,
+        "machine_branches": 0,
+        "optimized": {
+          "bytes": 970,
+          "blocks": 2,
+          "branches": 0,
+          "switches": 0,
+          "arithmetic": 3
+        },
+        "obfuscated": {
+          "bytes": 2955,
+          "blocks": 2,
+          "branches": 0,
+          "switches": 0,
+          "arithmetic": 22
+        },
+        "postopt": {
+          "bytes": 2312,
+          "blocks": 2,
+          "branches": 0,
+          "switches": 0,
+          "arithmetic": 14
+        }
+      },
+      {
+        "input": "sample",
+        "level": 3,
+        "passes": [
+          "fla",
+          "bcf",
+          "sub"
+        ],
+        "object_bytes": 960,
+        "executable_bytes": 15912,
+        "median_run_seconds": 0.001516190000003803,
+        "machine_branches": 0,
+        "optimized": {
+          "bytes": 970,
+          "blocks": 2,
+          "branches": 0,
+          "switches": 0,
+          "arithmetic": 3
+        },
+        "obfuscated": {
+          "bytes": 2959,
+          "blocks": 2,
+          "branches": 0,
+          "switches": 0,
+          "arithmetic": 22
+        },
+        "postopt": {
+          "bytes": 2316,
+          "blocks": 2,
+          "branches": 0,
+          "switches": 0,
+          "arithmetic": 14
+        }
+      }
+    ]
+  }
+}

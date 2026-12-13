@@ -1,0 +1,172 @@
+[
+  {
+    "path": "Flattening.cpp",
+    "argv": [
+      "git",
+      "-C",
+      "D:/Temp/xiao-23a/xollvm",
+      "log",
+      "--follow",
+      "--format=%H %aI %an <%ae> %s",
+      "--",
+      "Flattening.cpp"
+    ],
+    "exit": 0,
+    "history": [
+      "cf68c849da481cafb02f5673112d2956ad0cacaf 2026-09-17T16:34:10+02:00 undx <undx@cc.com> flattening: return none() when a bailed flatten already demoted SSA",
+      "67579924025d8187d97a06cbf187751f33db1744 2026-09-14T07:46:58+02:00 undx <undx@cc.com> fix: version-agnostic terminator check (hasTerminator is LLVM 23-only)",
+      "4f105e75f53c3c097b2093f7056d8459a8d937b9 2026-09-13T21:35:13+02:00 undx <undx@cc.com> port: support LLVM 23 alongside LLVM 22",
+      "6b029cb39d768b744c8471d661daa22fce09d7d1 2026-08-05T21:11:28+02:00 undx <undx@cc.com> fix: correctness in bcf, flattening, split passes",
+      "a99a433f4aafc0218ac4411b85372a3bd07ebfa7 2026-07-16T15:38:51+02:00 undx <undx@cc.com> Remove dead code and unused locals",
+      "094e06a0da08fdc98e03996640d294f411129c5c 2026-06-29T21:13:16+02:00 undx <undx@cc.com> feat(driver): pass-skip channel + strict-skip enforcement + entropy fix",
+      "f9387cace614f49d7179002eecb96dc20ec80d7e 2026-06-27T15:57:37+02:00 undx <undx@cc.com> reworked test suite, now modulare and more covering + edge case total antidecompiler pass rewrite allow custome pipeline order override(see doc)",
+      "2066d80b72552c425f00f656b6630ba951859622 2026-04-15T18:23:03+02:00 undx <undx@cc.com> Initial release"
+    ],
+    "verdict": "history evidence only; imported origin/notice closure unsigned"
+  },
+  {
+    "path": "BogusControlFlow.cpp",
+    "argv": [
+      "git",
+      "-C",
+      "D:/Temp/xiao-23a/xollvm",
+      "log",
+      "--follow",
+      "--format=%H %aI %an <%ae> %s",
+      "--",
+      "BogusControlFlow.cpp"
+    ],
+    "exit": 0,
+    "history": [
+      "67579924025d8187d97a06cbf187751f33db1744 2026-09-14T07:46:58+02:00 undx <undx@cc.com> fix: version-agnostic terminator check (hasTerminator is LLVM 23-only)",
+      "4f105e75f53c3c097b2093f7056d8459a8d937b9 2026-09-13T21:35:13+02:00 undx <undx@cc.com> port: support LLVM 23 alongside LLVM 22",
+      "6b029cb39d768b744c8471d661daa22fce09d7d1 2026-08-05T21:11:28+02:00 undx <undx@cc.com> fix: correctness in bcf, flattening, split passes",
+      "76ef80c617062ac9e5430d5dde24a027fc7e246a 2026-06-30T18:52:00+02:00 undx <undx@cc.com> fix: clear 54 strict-skip combo failures across Shield/MBA/Sub/BCF/ADec/VM",
+      "094e06a0da08fdc98e03996640d294f411129c5c 2026-06-29T21:13:16+02:00 undx <undx@cc.com> feat(driver): pass-skip channel + strict-skip enforcement + entropy fix",
+      "f9387cace614f49d7179002eecb96dc20ec80d7e 2026-06-27T15:57:37+02:00 undx <undx@cc.com> reworked test suite, now modulare and more covering + edge case total antidecompiler pass rewrite allow custome pipeline order override(see doc)",
+      "2066d80b72552c425f00f656b6630ba951859622 2026-04-15T18:23:03+02:00 undx <undx@cc.com> Initial release"
+    ],
+    "verdict": "history evidence only; imported origin/notice closure unsigned"
+  },
+  {
+    "path": "Substitution.cpp",
+    "argv": [
+      "git",
+      "-C",
+      "D:/Temp/xiao-23a/xollvm",
+      "log",
+      "--follow",
+      "--format=%H %aI %an <%ae> %s",
+      "--",
+      "Substitution.cpp"
+    ],
+    "exit": 0,
+    "history": [
+      "76ef80c617062ac9e5430d5dde24a027fc7e246a 2026-06-30T18:52:00+02:00 undx <undx@cc.com> fix: clear 54 strict-skip combo failures across Shield/MBA/Sub/BCF/ADec/VM",
+      "f3df10b6e4e63bf6188d08ea37e8b6ec0f216145 2026-06-30T13:36:36+02:00 undx <undx@cc.com> fix(budget): live mid-pass cap + correct cost estimate (NEW-15)",
+      "094e06a0da08fdc98e03996640d294f411129c5c 2026-06-29T21:13:16+02:00 undx <undx@cc.com> feat(driver): pass-skip channel + strict-skip enforcement + entropy fix",
+      "f9387cace614f49d7179002eecb96dc20ec80d7e 2026-06-27T15:57:37+02:00 undx <undx@cc.com> reworked test suite, now modulare and more covering + edge case total antidecompiler pass rewrite allow custome pipeline order override(see doc)",
+      "2066d80b72552c425f00f656b6630ba951859622 2026-04-15T18:23:03+02:00 undx <undx@cc.com> Initial release"
+    ],
+    "verdict": "history evidence only; imported origin/notice closure unsigned"
+  },
+  {
+    "path": "Utils.cpp",
+    "argv": [
+      "git",
+      "-C",
+      "D:/Temp/xiao-23a/xollvm",
+      "log",
+      "--follow",
+      "--format=%H %aI %an <%ae> %s",
+      "--",
+      "Utils.cpp"
+    ],
+    "exit": 0,
+    "history": [
+      "094e06a0da08fdc98e03996640d294f411129c5c 2026-06-29T21:13:16+02:00 undx <undx@cc.com> feat(driver): pass-skip channel + strict-skip enforcement + entropy fix",
+      "2066d80b72552c425f00f656b6630ba951859622 2026-04-15T18:23:03+02:00 undx <undx@cc.com> Initial release"
+    ],
+    "verdict": "history evidence only; imported origin/notice closure unsigned"
+  },
+  {
+    "path": "OpaqueUtils.cpp",
+    "argv": [
+      "git",
+      "-C",
+      "D:/Temp/xiao-23a/xollvm",
+      "log",
+      "--follow",
+      "--format=%H %aI %an <%ae> %s",
+      "--",
+      "OpaqueUtils.cpp"
+    ],
+    "exit": 0,
+    "history": [
+      "a99a433f4aafc0218ac4411b85372a3bd07ebfa7 2026-07-16T15:38:51+02:00 undx <undx@cc.com> Remove dead code and unused locals",
+      "f55f68dac77a991fe8115630d3e5990fc03e03ee 2026-06-29T18:24:34+02:00 undx <undx@cc.com> fix(opaque): drop deprecated getPointerTo() (BUG-09)",
+      "2066d80b72552c425f00f656b6630ba951859622 2026-04-15T18:23:03+02:00 undx <undx@cc.com> Initial release"
+    ],
+    "verdict": "history evidence only; imported origin/notice closure unsigned"
+  },
+  {
+    "path": "aes_stub/aes_stub.c",
+    "argv": [
+      "git",
+      "-C",
+      "D:/Temp/xiao-23a/xollvm",
+      "log",
+      "--follow",
+      "--format=%H %aI %an <%ae> %s",
+      "--",
+      "aes_stub/aes_stub.c"
+    ],
+    "exit": 0,
+    "history": [
+      "79f964a8fac2e48db200d43e00ade45a366b973a 2026-09-17T20:45:25+02:00 undx <undx@cc.com> strenc: stop self-labeling encrypted artifacts in the binary",
+      "82bf1d1f8f81e7589b15c1fa3fee7576ec64c114 2026-07-29T17:55:23+02:00 undx <undx@cc.com> feat(vm): lazy per-fetch AES bytecode decryption",
+      "b61c58a81211dd9c8b4c32475e845f24819f7797 2026-07-03T17:40:02+02:00 undx <undx@cc.com> feat(strenc): ChaCha20 string-encryption rework",
+      "2066d80b72552c425f00f656b6630ba951859622 2026-04-15T18:23:03+02:00 undx <undx@cc.com> Initial release"
+    ],
+    "verdict": "history evidence only; imported origin/notice closure unsigned"
+  },
+  {
+    "path": "LICENSE",
+    "argv": [
+      "git",
+      "-C",
+      "D:/Temp/xiao-23a/xollvm",
+      "log",
+      "--follow",
+      "--format=%H %aI %an <%ae> %s",
+      "--",
+      "LICENSE"
+    ],
+    "exit": 0,
+    "history": [
+      "b985f4f9fcee9c2b0cde114acc5355b3a3f53876 2026-07-18T08:48:22+02:00 undx <undx@cc.com> Add LICENSE, track cfg_svg.py, ignore CLAUDE.md"
+    ],
+    "verdict": "history evidence only; imported origin/notice closure unsigned"
+  },
+  {
+    "path": "registration/PluginEntry.cpp",
+    "argv": [
+      "git",
+      "-C",
+      "D:/Temp/xiao-23a/xollvm",
+      "log",
+      "--follow",
+      "--format=%H %aI %an <%ae> %s",
+      "--",
+      "registration/PluginEntry.cpp"
+    ],
+    "exit": 0,
+    "history": [
+      "6a46b44d91e3d2292e4dd136e389e8f66c80322a 2026-10-12T14:38:22+01:00 SlowRiot <slowriot@voxelstorm.com> Add optional whole-program pass specification overriding annotations",
+      "d7b83b792266da46a897ec81fcde5e8ac05d87a8 2026-08-08T18:08:35+02:00 undx <undx@cc.com> feat: add -enable-obfuscation EP hook for in-compiler obfuscation",
+      "8250407cb1d5529853aca9e70c859097aae6975f 2026-07-10T19:06:25+02:00 undx <undx@cc.com> feat: build as LLVM static extension (Option B, fork-free)",
+      "81da153730838fab964736ac02ae95f9c92a8dbf 2026-07-09T19:52:16+02:00 undx <undx@cc.com> feat(plugin): dual-mode build — in-tree component + out-of-tree plugin"
+    ],
+    "verdict": "history evidence only; imported origin/notice closure unsigned"
+  }
+]

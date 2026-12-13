@@ -1,0 +1,1413 @@
+[
+  {
+    "input": "control",
+    "input_sha256": "c767b785ee823adb7d56d20a5960799524dbb96aada482b8fdba95e677294de1",
+    "level": 0,
+    "passes": [],
+    "seed": 1,
+    "optimized_counts": {
+      "bytes": 28227,
+      "blocks": 65,
+      "branches": 59,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 28227,
+      "blocks": 65,
+      "branches": 59,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "object_sha256": "424ac6d31dfe1b71046367ecf7b616c5106d6f3e0b3f9605fc253e2bce0a773d",
+    "object_bytes": 5916,
+    "object_differs": false,
+    "machine_branches": 53,
+    "status": "failed-closed",
+    "reason": "stage failed: D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/clang.exe"
+  },
+  {
+    "input": "control",
+    "input_sha256": "c767b785ee823adb7d56d20a5960799524dbb96aada482b8fdba95e677294de1",
+    "level": 0,
+    "passes": [
+      "fla"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 223410,
+      "blocks": 75,
+      "branches": 59,
+      "switches": 8,
+      "arithmetic": 1210
+    },
+    "optimized_counts": {
+      "bytes": 28227,
+      "blocks": 65,
+      "branches": 59,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 223409,
+      "blocks": 75,
+      "branches": 59,
+      "switches": 8,
+      "arithmetic": 1210
+    },
+    "object_sha256": "6f1525ca8deba2c603d30384170b2edd4ee773834a5af29c39d63b2b30ba74e2",
+    "object_bytes": 20499,
+    "object_differs": true,
+    "machine_branches": 187,
+    "status": "failed-closed",
+    "reason": "stage failed: D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/clang.exe"
+  },
+  {
+    "input": "control",
+    "input_sha256": "c767b785ee823adb7d56d20a5960799524dbb96aada482b8fdba95e677294de1",
+    "level": 0,
+    "passes": [
+      "bcf"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 572317,
+      "blocks": 281,
+      "branches": 275,
+      "switches": 0,
+      "arithmetic": 3995
+    },
+    "optimized_counts": {
+      "bytes": 28227,
+      "blocks": 65,
+      "branches": 59,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 572316,
+      "blocks": 281,
+      "branches": 275,
+      "switches": 0,
+      "arithmetic": 3995
+    },
+    "object_sha256": "0937e9b7fe39a75ed48b7d4cac0b2130e5f8c1bff6b3cf5ba2b001d974692d73",
+    "object_bytes": 16353,
+    "object_differs": true,
+    "machine_branches": 161,
+    "status": "failed-closed",
+    "reason": "stage failed: D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/clang.exe"
+  },
+  {
+    "input": "control",
+    "input_sha256": "c767b785ee823adb7d56d20a5960799524dbb96aada482b8fdba95e677294de1",
+    "level": 0,
+    "passes": [
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 28691,
+      "blocks": 65,
+      "branches": 59,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "optimized_counts": {
+      "bytes": 28227,
+      "blocks": 65,
+      "branches": 59,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 28690,
+      "blocks": 65,
+      "branches": 59,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "object_sha256": "9646bd0430ac3efc0ccddd15a8b25e36614e532bb1eb85b62e66e45f5836990d",
+    "object_bytes": 5956,
+    "object_differs": true,
+    "machine_branches": 53,
+    "status": "failed-closed",
+    "reason": "stage failed: D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/clang.exe"
+  },
+  {
+    "input": "control",
+    "input_sha256": "c767b785ee823adb7d56d20a5960799524dbb96aada482b8fdba95e677294de1",
+    "level": 0,
+    "passes": [
+      "fla",
+      "bcf"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 2186728,
+      "blocks": 291,
+      "branches": 275,
+      "switches": 8,
+      "arithmetic": 9359
+    },
+    "optimized_counts": {
+      "bytes": 28227,
+      "blocks": 65,
+      "branches": 59,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 2186727,
+      "blocks": 291,
+      "branches": 275,
+      "switches": 8,
+      "arithmetic": 9359
+    },
+    "object_sha256": "ecd47789f6826a83f39334d77573994933715f5f1a570bb4df588c5d373ff442",
+    "object_bytes": 291822,
+    "object_differs": true,
+    "machine_branches": 835,
+    "status": "failed-closed",
+    "reason": "stage failed: D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/clang.exe"
+  },
+  {
+    "input": "control",
+    "input_sha256": "c767b785ee823adb7d56d20a5960799524dbb96aada482b8fdba95e677294de1",
+    "level": 0,
+    "passes": [
+      "fla",
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 223776,
+      "blocks": 75,
+      "branches": 59,
+      "switches": 8,
+      "arithmetic": 1210
+    },
+    "optimized_counts": {
+      "bytes": 28227,
+      "blocks": 65,
+      "branches": 59,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 223775,
+      "blocks": 75,
+      "branches": 59,
+      "switches": 8,
+      "arithmetic": 1210
+    },
+    "object_sha256": "6416f407f7fc3a435436bcb6c8f2001bfbc213d4c04d8e539aa0b104a749a47c",
+    "object_bytes": 20507,
+    "object_differs": true,
+    "machine_branches": 187,
+    "status": "failed-closed",
+    "reason": "stage failed: D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/clang.exe"
+  },
+  {
+    "input": "control",
+    "input_sha256": "c767b785ee823adb7d56d20a5960799524dbb96aada482b8fdba95e677294de1",
+    "level": 0,
+    "passes": [
+      "bcf",
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 572683,
+      "blocks": 281,
+      "branches": 275,
+      "switches": 0,
+      "arithmetic": 3995
+    },
+    "optimized_counts": {
+      "bytes": 28227,
+      "blocks": 65,
+      "branches": 59,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 572682,
+      "blocks": 281,
+      "branches": 275,
+      "switches": 0,
+      "arithmetic": 3995
+    },
+    "object_sha256": "2b3cdf7ffa8302d4647f1a5b434b2a195a735479ce2822eef04c5dd0b649cba3",
+    "object_bytes": 16364,
+    "object_differs": true,
+    "machine_branches": 161,
+    "status": "failed-closed",
+    "reason": "stage failed: D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/clang.exe"
+  },
+  {
+    "input": "control",
+    "input_sha256": "c767b785ee823adb7d56d20a5960799524dbb96aada482b8fdba95e677294de1",
+    "level": 0,
+    "passes": [
+      "fla",
+      "bcf",
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 2187094,
+      "blocks": 291,
+      "branches": 275,
+      "switches": 8,
+      "arithmetic": 9359
+    },
+    "optimized_counts": {
+      "bytes": 28227,
+      "blocks": 65,
+      "branches": 59,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 2187093,
+      "blocks": 291,
+      "branches": 275,
+      "switches": 8,
+      "arithmetic": 9359
+    },
+    "object_sha256": "6e4a13325bb61a445ea137ca145f28eec71c173d1b97b5c88410a016b440d654",
+    "object_bytes": 290702,
+    "object_differs": true,
+    "machine_branches": 835,
+    "status": "failed-closed",
+    "reason": "stage failed: D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/clang.exe"
+  },
+  {
+    "input": "control",
+    "input_sha256": "c767b785ee823adb7d56d20a5960799524dbb96aada482b8fdba95e677294de1",
+    "level": 1,
+    "passes": [],
+    "seed": 1,
+    "optimized_counts": {
+      "bytes": 25948,
+      "blocks": 44,
+      "branches": 40,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 25948,
+      "blocks": 44,
+      "branches": 40,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "object_sha256": "2fdebad0d17f94950c6b8f8bb0ec1491040116046c85916383182790c559cc47",
+    "object_bytes": 5003,
+    "object_differs": false,
+    "machine_branches": 33,
+    "status": "failed-closed",
+    "reason": "stage failed: D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/clang.exe"
+  },
+  {
+    "input": "control",
+    "input_sha256": "c767b785ee823adb7d56d20a5960799524dbb96aada482b8fdba95e677294de1",
+    "level": 1,
+    "passes": [
+      "fla"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 218912,
+      "blocks": 56,
+      "branches": 43,
+      "switches": 6,
+      "arithmetic": 758
+    },
+    "optimized_counts": {
+      "bytes": 25948,
+      "blocks": 44,
+      "branches": 40,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 180070,
+      "blocks": 53,
+      "branches": 40,
+      "switches": 7,
+      "arithmetic": 863
+    },
+    "object_sha256": "accf747f159aa070cd23407bf898a4d560ac1b780d225bd04f3c1afb68cf5aeb",
+    "object_bytes": 13142,
+    "object_differs": true,
+    "machine_branches": 90,
+    "status": "failed-closed",
+    "reason": "stage failed: D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/clang.exe"
+  },
+  {
+    "input": "control",
+    "input_sha256": "c767b785ee823adb7d56d20a5960799524dbb96aada482b8fdba95e677294de1",
+    "level": 1,
+    "passes": [
+      "bcf"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 150613,
+      "blocks": 188,
+      "branches": 184,
+      "switches": 0,
+      "arithmetic": 317
+    },
+    "optimized_counts": {
+      "bytes": 25948,
+      "blocks": 44,
+      "branches": 40,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 440395,
+      "blocks": 208,
+      "branches": 204,
+      "switches": 0,
+      "arithmetic": 3056
+    },
+    "object_sha256": "50df4da0458cd7806b8d531f77d846d9f43e90c50cea654793cc5f02dd89a70e",
+    "object_bytes": 9307,
+    "object_differs": true,
+    "machine_branches": 119,
+    "status": "failed-closed",
+    "reason": "stage failed: D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/clang.exe"
+  },
+  {
+    "input": "control",
+    "input_sha256": "c767b785ee823adb7d56d20a5960799524dbb96aada482b8fdba95e677294de1",
+    "level": 1,
+    "passes": [
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 26321,
+      "blocks": 44,
+      "branches": 40,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "optimized_counts": {
+      "bytes": 25948,
+      "blocks": 44,
+      "branches": 40,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 26411,
+      "blocks": 44,
+      "branches": 40,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "object_sha256": "4a333d2bacaeb7425c0719b032b93e62df721e448da89a305a9e25ed3b7eadd3",
+    "object_bytes": 5014,
+    "object_differs": true,
+    "machine_branches": 33,
+    "status": "failed-closed",
+    "reason": "stage failed: D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/clang.exe"
+  },
+  {
+    "input": "control",
+    "input_sha256": "c767b785ee823adb7d56d20a5960799524dbb96aada482b8fdba95e677294de1",
+    "level": 1,
+    "passes": [
+      "fla",
+      "bcf"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 1412022,
+      "blocks": 222,
+      "branches": 206,
+      "switches": 8,
+      "arithmetic": 3842
+    },
+    "optimized_counts": {
+      "bytes": 25948,
+      "blocks": 44,
+      "branches": 40,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 1566074,
+      "blocks": 218,
+      "branches": 204,
+      "switches": 8,
+      "arithmetic": 7050
+    },
+    "object_sha256": "95d34ba6c3da5e2bac61eb1c9edc7840d1b8ee54a4c08ec1c50839a10a8feeb6",
+    "object_bytes": 43826,
+    "object_differs": true,
+    "machine_branches": 464,
+    "status": "failed-closed",
+    "reason": "stage failed: D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/clang.exe"
+  },
+  {
+    "input": "control",
+    "input_sha256": "c767b785ee823adb7d56d20a5960799524dbb96aada482b8fdba95e677294de1",
+    "level": 1,
+    "passes": [
+      "fla",
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 219239,
+      "blocks": 56,
+      "branches": 43,
+      "switches": 6,
+      "arithmetic": 758
+    },
+    "optimized_counts": {
+      "bytes": 25948,
+      "blocks": 44,
+      "branches": 40,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 180436,
+      "blocks": 53,
+      "branches": 40,
+      "switches": 7,
+      "arithmetic": 863
+    },
+    "object_sha256": "0a0461ed24f1ca0cdb250562b80839e282cd632f15d774161b6d082a7f7a3768",
+    "object_bytes": 13142,
+    "object_differs": true,
+    "machine_branches": 90,
+    "status": "failed-closed",
+    "reason": "stage failed: D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/clang.exe"
+  },
+  {
+    "input": "control",
+    "input_sha256": "c767b785ee823adb7d56d20a5960799524dbb96aada482b8fdba95e677294de1",
+    "level": 1,
+    "passes": [
+      "bcf",
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 150940,
+      "blocks": 188,
+      "branches": 184,
+      "switches": 0,
+      "arithmetic": 317
+    },
+    "optimized_counts": {
+      "bytes": 25948,
+      "blocks": 44,
+      "branches": 40,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 440761,
+      "blocks": 208,
+      "branches": 204,
+      "switches": 0,
+      "arithmetic": 3056
+    },
+    "object_sha256": "30e7aa8ddeea58ab884822967318c202957b5ae6327d473918b783106bc66606",
+    "object_bytes": 9355,
+    "object_differs": true,
+    "machine_branches": 119,
+    "status": "failed-closed",
+    "reason": "stage failed: D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/clang.exe"
+  },
+  {
+    "input": "control",
+    "input_sha256": "c767b785ee823adb7d56d20a5960799524dbb96aada482b8fdba95e677294de1",
+    "level": 1,
+    "passes": [
+      "fla",
+      "bcf",
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 1412349,
+      "blocks": 222,
+      "branches": 206,
+      "switches": 8,
+      "arithmetic": 3842
+    },
+    "optimized_counts": {
+      "bytes": 25948,
+      "blocks": 44,
+      "branches": 40,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 1566440,
+      "blocks": 218,
+      "branches": 204,
+      "switches": 8,
+      "arithmetic": 7050
+    },
+    "object_sha256": "8c46046c9a93da0f76389dabc7abffe144e16988ab282cf72f68a10478a9f206",
+    "object_bytes": 43858,
+    "object_differs": true,
+    "machine_branches": 464,
+    "status": "failed-closed",
+    "reason": "stage failed: D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/clang.exe"
+  },
+  {
+    "input": "control",
+    "input_sha256": "c767b785ee823adb7d56d20a5960799524dbb96aada482b8fdba95e677294de1",
+    "level": 2,
+    "passes": [],
+    "seed": 1,
+    "optimized_counts": {
+      "bytes": 25948,
+      "blocks": 44,
+      "branches": 40,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 25948,
+      "blocks": 44,
+      "branches": 40,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "object_sha256": "858644a95a2df6e510d22f7797cf1bc0b9d7b29ff0ff0097143232c18a14f437",
+    "object_bytes": 5003,
+    "object_differs": false,
+    "machine_branches": 33,
+    "status": "failed-closed",
+    "reason": "stage failed: D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/clang.exe"
+  },
+  {
+    "input": "control",
+    "input_sha256": "c767b785ee823adb7d56d20a5960799524dbb96aada482b8fdba95e677294de1",
+    "level": 2,
+    "passes": [
+      "fla"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 218753,
+      "blocks": 56,
+      "branches": 43,
+      "switches": 6,
+      "arithmetic": 758
+    },
+    "optimized_counts": {
+      "bytes": 25948,
+      "blocks": 44,
+      "branches": 40,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 180070,
+      "blocks": 53,
+      "branches": 40,
+      "switches": 7,
+      "arithmetic": 863
+    },
+    "object_sha256": "d4ad492e1e12984a37067a3c120245fe501ff3acb1f317b3bb5d714d5ee6340d",
+    "object_bytes": 13142,
+    "object_differs": true,
+    "machine_branches": 90,
+    "status": "failed-closed",
+    "reason": "stage failed: D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/clang.exe"
+  },
+  {
+    "input": "control",
+    "input_sha256": "c767b785ee823adb7d56d20a5960799524dbb96aada482b8fdba95e677294de1",
+    "level": 2,
+    "passes": [
+      "bcf"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 150661,
+      "blocks": 187,
+      "branches": 183,
+      "switches": 0,
+      "arithmetic": 316
+    },
+    "optimized_counts": {
+      "bytes": 25948,
+      "blocks": 44,
+      "branches": 40,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 440395,
+      "blocks": 208,
+      "branches": 204,
+      "switches": 0,
+      "arithmetic": 3056
+    },
+    "object_sha256": "792f1b3b6505caf68ac01b40de5d782183476aca3b0cb839bf05ff82f3ab64d4",
+    "object_bytes": 9307,
+    "object_differs": true,
+    "machine_branches": 119,
+    "status": "failed-closed",
+    "reason": "stage failed: D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/clang.exe"
+  },
+  {
+    "input": "control",
+    "input_sha256": "c767b785ee823adb7d56d20a5960799524dbb96aada482b8fdba95e677294de1",
+    "level": 2,
+    "passes": [
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 26321,
+      "blocks": 44,
+      "branches": 40,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "optimized_counts": {
+      "bytes": 25948,
+      "blocks": 44,
+      "branches": 40,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 26411,
+      "blocks": 44,
+      "branches": 40,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "object_sha256": "14cd5203a7496213d6e7a775bc4e8cdc1a23d9752f83effdde3f39cf2658a818",
+    "object_bytes": 5014,
+    "object_differs": true,
+    "machine_branches": 33,
+    "status": "failed-closed",
+    "reason": "stage failed: D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/clang.exe"
+  },
+  {
+    "input": "control",
+    "input_sha256": "c767b785ee823adb7d56d20a5960799524dbb96aada482b8fdba95e677294de1",
+    "level": 2,
+    "passes": [
+      "fla",
+      "bcf"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 1408265,
+      "blocks": 222,
+      "branches": 206,
+      "switches": 8,
+      "arithmetic": 3764
+    },
+    "optimized_counts": {
+      "bytes": 25948,
+      "blocks": 44,
+      "branches": 40,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 1566074,
+      "blocks": 218,
+      "branches": 204,
+      "switches": 8,
+      "arithmetic": 7050
+    },
+    "object_sha256": "9ef221b7838b2358337aa075c1ce31840c7d4fcaca290be28cc1390d4120a480",
+    "object_bytes": 43826,
+    "object_differs": true,
+    "machine_branches": 464,
+    "status": "failed-closed",
+    "reason": "stage failed: D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/clang.exe"
+  },
+  {
+    "input": "control",
+    "input_sha256": "c767b785ee823adb7d56d20a5960799524dbb96aada482b8fdba95e677294de1",
+    "level": 2,
+    "passes": [
+      "fla",
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 219080,
+      "blocks": 56,
+      "branches": 43,
+      "switches": 6,
+      "arithmetic": 758
+    },
+    "optimized_counts": {
+      "bytes": 25948,
+      "blocks": 44,
+      "branches": 40,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 180436,
+      "blocks": 53,
+      "branches": 40,
+      "switches": 7,
+      "arithmetic": 863
+    },
+    "object_sha256": "06023c11bdbc107d5d7f692d31fb0362d9ed8827688037539636c1de34a8d4be",
+    "object_bytes": 13142,
+    "object_differs": true,
+    "machine_branches": 90,
+    "status": "failed-closed",
+    "reason": "stage failed: D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/clang.exe"
+  },
+  {
+    "input": "control",
+    "input_sha256": "c767b785ee823adb7d56d20a5960799524dbb96aada482b8fdba95e677294de1",
+    "level": 2,
+    "passes": [
+      "bcf",
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 150988,
+      "blocks": 187,
+      "branches": 183,
+      "switches": 0,
+      "arithmetic": 316
+    },
+    "optimized_counts": {
+      "bytes": 25948,
+      "blocks": 44,
+      "branches": 40,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 440761,
+      "blocks": 208,
+      "branches": 204,
+      "switches": 0,
+      "arithmetic": 3056
+    },
+    "object_sha256": "7e5f613eb3fd306efe25462db1beef915aec62ee191c659620a5c074c1d6624c",
+    "object_bytes": 9355,
+    "object_differs": true,
+    "machine_branches": 119,
+    "status": "failed-closed",
+    "reason": "stage failed: D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/clang.exe"
+  },
+  {
+    "input": "control",
+    "input_sha256": "c767b785ee823adb7d56d20a5960799524dbb96aada482b8fdba95e677294de1",
+    "level": 2,
+    "passes": [
+      "fla",
+      "bcf",
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 1408592,
+      "blocks": 222,
+      "branches": 206,
+      "switches": 8,
+      "arithmetic": 3764
+    },
+    "optimized_counts": {
+      "bytes": 25948,
+      "blocks": 44,
+      "branches": 40,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 1566440,
+      "blocks": 218,
+      "branches": 204,
+      "switches": 8,
+      "arithmetic": 7050
+    },
+    "object_sha256": "6ac40677cf55d25d45dfc30f79f4d0935a1723c8d65a05b269e76685cc866535",
+    "object_bytes": 43858,
+    "object_differs": true,
+    "machine_branches": 464,
+    "status": "failed-closed",
+    "reason": "stage failed: D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/clang.exe"
+  },
+  {
+    "input": "control",
+    "input_sha256": "c767b785ee823adb7d56d20a5960799524dbb96aada482b8fdba95e677294de1",
+    "level": 3,
+    "passes": [],
+    "seed": 1,
+    "optimized_counts": {
+      "bytes": 25948,
+      "blocks": 44,
+      "branches": 40,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 25948,
+      "blocks": 44,
+      "branches": 40,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "object_sha256": "e4b90b07e9f20fbdef5a51b9d962a15fb54409e6da94e879bd140c561e404b27",
+    "object_bytes": 5020,
+    "object_differs": false,
+    "machine_branches": 33,
+    "status": "failed-closed",
+    "reason": "stage failed: D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/clang.exe"
+  },
+  {
+    "input": "control",
+    "input_sha256": "c767b785ee823adb7d56d20a5960799524dbb96aada482b8fdba95e677294de1",
+    "level": 3,
+    "passes": [
+      "fla"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 218753,
+      "blocks": 56,
+      "branches": 43,
+      "switches": 6,
+      "arithmetic": 758
+    },
+    "optimized_counts": {
+      "bytes": 25948,
+      "blocks": 44,
+      "branches": 40,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 180070,
+      "blocks": 53,
+      "branches": 40,
+      "switches": 7,
+      "arithmetic": 863
+    },
+    "object_sha256": "f0c503a4aa0335be509081020789006880fc6d23b23c7a4dd0d5873fc5b3ed92",
+    "object_bytes": 13154,
+    "object_differs": true,
+    "machine_branches": 92,
+    "status": "failed-closed",
+    "reason": "stage failed: D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/clang.exe"
+  },
+  {
+    "input": "control",
+    "input_sha256": "c767b785ee823adb7d56d20a5960799524dbb96aada482b8fdba95e677294de1",
+    "level": 3,
+    "passes": [
+      "bcf"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 150661,
+      "blocks": 187,
+      "branches": 183,
+      "switches": 0,
+      "arithmetic": 316
+    },
+    "optimized_counts": {
+      "bytes": 25948,
+      "blocks": 44,
+      "branches": 40,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 440395,
+      "blocks": 208,
+      "branches": 204,
+      "switches": 0,
+      "arithmetic": 3056
+    },
+    "object_sha256": "b39e89b144d928799b7112b2dee372c88dc237750b2e91c36d79047c79b3b8d9",
+    "object_bytes": 9307,
+    "object_differs": true,
+    "machine_branches": 119,
+    "status": "failed-closed",
+    "reason": "stage failed: D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/clang.exe"
+  },
+  {
+    "input": "control",
+    "input_sha256": "c767b785ee823adb7d56d20a5960799524dbb96aada482b8fdba95e677294de1",
+    "level": 3,
+    "passes": [
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 26321,
+      "blocks": 44,
+      "branches": 40,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "optimized_counts": {
+      "bytes": 25948,
+      "blocks": 44,
+      "branches": 40,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 26411,
+      "blocks": 44,
+      "branches": 40,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "object_sha256": "9ed0d2ce9e5344c08eb7476329e5215a8dfc2b243031bbd2e6dd717c59f722e4",
+    "object_bytes": 5031,
+    "object_differs": true,
+    "machine_branches": 33,
+    "status": "failed-closed",
+    "reason": "stage failed: D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/clang.exe"
+  },
+  {
+    "input": "control",
+    "input_sha256": "c767b785ee823adb7d56d20a5960799524dbb96aada482b8fdba95e677294de1",
+    "level": 3,
+    "passes": [
+      "fla",
+      "bcf"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 1408265,
+      "blocks": 222,
+      "branches": 206,
+      "switches": 8,
+      "arithmetic": 3764
+    },
+    "optimized_counts": {
+      "bytes": 25948,
+      "blocks": 44,
+      "branches": 40,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 1566074,
+      "blocks": 218,
+      "branches": 204,
+      "switches": 8,
+      "arithmetic": 7050
+    },
+    "object_sha256": "95d6c986fc0c9b973d1f4f0cfa8dfd6bc642950c8aa71bc4e44bb468862ab92e",
+    "object_bytes": 43862,
+    "object_differs": true,
+    "machine_branches": 467,
+    "status": "failed-closed",
+    "reason": "stage failed: D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/clang.exe"
+  },
+  {
+    "input": "control",
+    "input_sha256": "c767b785ee823adb7d56d20a5960799524dbb96aada482b8fdba95e677294de1",
+    "level": 3,
+    "passes": [
+      "fla",
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 219080,
+      "blocks": 56,
+      "branches": 43,
+      "switches": 6,
+      "arithmetic": 758
+    },
+    "optimized_counts": {
+      "bytes": 25948,
+      "blocks": 44,
+      "branches": 40,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 180436,
+      "blocks": 53,
+      "branches": 40,
+      "switches": 7,
+      "arithmetic": 863
+    },
+    "object_sha256": "e8f9b4967d3dac46547e7df96969b50ce4c23826a8ed478262b1e840e29ed3c4",
+    "object_bytes": 13170,
+    "object_differs": true,
+    "machine_branches": 92,
+    "status": "failed-closed",
+    "reason": "stage failed: D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/clang.exe"
+  },
+  {
+    "input": "control",
+    "input_sha256": "c767b785ee823adb7d56d20a5960799524dbb96aada482b8fdba95e677294de1",
+    "level": 3,
+    "passes": [
+      "bcf",
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 150988,
+      "blocks": 187,
+      "branches": 183,
+      "switches": 0,
+      "arithmetic": 316
+    },
+    "optimized_counts": {
+      "bytes": 25948,
+      "blocks": 44,
+      "branches": 40,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 440761,
+      "blocks": 208,
+      "branches": 204,
+      "switches": 0,
+      "arithmetic": 3056
+    },
+    "object_sha256": "28d665a2ae29473297f27ab6023e8d30ca02fa8892a49d7dad72d0c20d806926",
+    "object_bytes": 9355,
+    "object_differs": true,
+    "machine_branches": 119,
+    "status": "failed-closed",
+    "reason": "stage failed: D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/clang.exe"
+  },
+  {
+    "input": "control",
+    "input_sha256": "c767b785ee823adb7d56d20a5960799524dbb96aada482b8fdba95e677294de1",
+    "level": 3,
+    "passes": [
+      "fla",
+      "bcf",
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 1408592,
+      "blocks": 222,
+      "branches": 206,
+      "switches": 8,
+      "arithmetic": 3764
+    },
+    "optimized_counts": {
+      "bytes": 25948,
+      "blocks": 44,
+      "branches": 40,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 1566440,
+      "blocks": 218,
+      "branches": 204,
+      "switches": 8,
+      "arithmetic": 7050
+    },
+    "object_sha256": "0a95754d354c272c2124b688127209b4785b466e0712eca413fa1a40bad86279",
+    "object_bytes": 43894,
+    "object_differs": true,
+    "machine_branches": 467,
+    "status": "failed-closed",
+    "reason": "stage failed: D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/clang.exe"
+  },
+  {
+    "input": "denied",
+    "input_sha256": "a6f195a8bb1aba87fffe5dccfda3887271fbdaab489c0ce4458276bc90b59817",
+    "level": 0,
+    "passes": [],
+    "seed": 1,
+    "optimized_counts": {
+      "bytes": 11394,
+      "blocks": 15,
+      "branches": 11,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 11394,
+      "blocks": 15,
+      "branches": 11,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "object_sha256": "f92e8a8e27e07682fb5aa0576074826086bd4c3503a9e9ab7abfa51164ff154f",
+    "object_bytes": 2322,
+    "object_differs": false,
+    "machine_branches": 11,
+    "status": "failed-closed",
+    "reason": "stage failed: D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/clang.exe"
+  },
+  {
+    "input": "denied",
+    "input_sha256": "a6f195a8bb1aba87fffe5dccfda3887271fbdaab489c0ce4458276bc90b59817",
+    "level": 0,
+    "passes": [
+      "fla"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 51543,
+      "blocks": 19,
+      "branches": 11,
+      "switches": 3,
+      "arithmetic": 252
+    },
+    "optimized_counts": {
+      "bytes": 11394,
+      "blocks": 15,
+      "branches": 11,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 51542,
+      "blocks": 19,
+      "branches": 11,
+      "switches": 3,
+      "arithmetic": 252
+    },
+    "object_sha256": "96e4d9a5e728a0fb7a30a49627d7d680b3f48dda1b06aec3dd31045ead63fd0c",
+    "object_bytes": 5314,
+    "object_differs": true,
+    "machine_branches": 38,
+    "status": "failed-closed",
+    "reason": "stage failed: D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/clang.exe"
+  },
+  {
+    "input": "denied",
+    "input_sha256": "a6f195a8bb1aba87fffe5dccfda3887271fbdaab489c0ce4458276bc90b59817",
+    "level": 0,
+    "passes": [
+      "bcf"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 158366,
+      "blocks": 67,
+      "branches": 63,
+      "switches": 0,
+      "arithmetic": 1087
+    },
+    "optimized_counts": {
+      "bytes": 11394,
+      "blocks": 15,
+      "branches": 11,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 158365,
+      "blocks": 67,
+      "branches": 63,
+      "switches": 0,
+      "arithmetic": 1087
+    },
+    "object_sha256": "83c1dd2c5618fe855bf3018a0ccb51c509f36485137a1376211323bfc0a34370",
+    "object_bytes": 4930,
+    "object_differs": true,
+    "machine_branches": 37,
+    "status": "failed-closed",
+    "reason": "stage failed: D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/clang.exe"
+  },
+  {
+    "input": "denied",
+    "input_sha256": "a6f195a8bb1aba87fffe5dccfda3887271fbdaab489c0ce4458276bc90b59817",
+    "level": 0,
+    "passes": [
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 11711,
+      "blocks": 15,
+      "branches": 11,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "optimized_counts": {
+      "bytes": 11394,
+      "blocks": 15,
+      "branches": 11,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 11710,
+      "blocks": 15,
+      "branches": 11,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "object_sha256": "0c016e76ce3741b68cc4b7359489cad6518415b3270253ba2ffa2d98e0478122",
+    "object_bytes": 2346,
+    "object_differs": true,
+    "machine_branches": 11,
+    "status": "failed-closed",
+    "reason": "stage failed: D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/clang.exe"
+  },
+  {
+    "input": "denied",
+    "input_sha256": "a6f195a8bb1aba87fffe5dccfda3887271fbdaab489c0ce4458276bc90b59817",
+    "level": 0,
+    "passes": [
+      "fla",
+      "bcf"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 439944,
+      "blocks": 72,
+      "branches": 63,
+      "switches": 4,
+      "arithmetic": 2340
+    },
+    "optimized_counts": {
+      "bytes": 11394,
+      "blocks": 15,
+      "branches": 11,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 439943,
+      "blocks": 72,
+      "branches": 63,
+      "switches": 4,
+      "arithmetic": 2340
+    },
+    "object_sha256": "bb400a8453e1167a94f820fd8d5549d145045074344d768d3571d30093dd4ed2",
+    "object_bytes": 40434,
+    "object_differs": true,
+    "machine_branches": 195,
+    "status": "failed-closed",
+    "reason": "stage failed: D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/clang.exe"
+  },
+  {
+    "input": "denied",
+    "input_sha256": "a6f195a8bb1aba87fffe5dccfda3887271fbdaab489c0ce4458276bc90b59817",
+    "level": 0,
+    "passes": [
+      "fla",
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 51801,
+      "blocks": 19,
+      "branches": 11,
+      "switches": 3,
+      "arithmetic": 252
+    },
+    "optimized_counts": {
+      "bytes": 11394,
+      "blocks": 15,
+      "branches": 11,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 51800,
+      "blocks": 19,
+      "branches": 11,
+      "switches": 3,
+      "arithmetic": 252
+    },
+    "object_sha256": "46753f84d8c800649bb0add0cd521bf2f6ebd1398a32d9bb05d62763602b274a",
+    "object_bytes": 5354,
+    "object_differs": true,
+    "machine_branches": 38,
+    "status": "failed-closed",
+    "reason": "stage failed: D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/clang.exe"
+  }
+]

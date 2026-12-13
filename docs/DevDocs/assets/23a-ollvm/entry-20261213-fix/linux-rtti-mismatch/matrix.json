@@ -1,0 +1,494 @@
+[
+  {
+    "input": "sample",
+    "input_sha256": "2c96d6532eb67e15681942dc391a501e33048bd78b6358b42f00d302d7051821",
+    "level": 0,
+    "passes": [],
+    "seed": 1,
+    "optimized_counts": {
+      "bytes": 716,
+      "blocks": 4,
+      "branches": 1,
+      "switches": 0,
+      "arithmetic": 4
+    },
+    "obfuscated_counts": {
+      "bytes": 716,
+      "blocks": 4,
+      "branches": 1,
+      "switches": 0,
+      "arithmetic": 4
+    },
+    "object_sha256": "19235b1e8cc4150462f1b8d623aae242851f4df3c737fe95c50774fe9c3df0a8",
+    "object_bytes": 1256,
+    "object_differs": false,
+    "machine_branches": 1,
+    "executable_sha256": "c77406002198f01bb14342a8b573c412936a780e341ced4417cba5826f82fbb2",
+    "executable_bytes": 15912,
+    "observable": [
+      0,
+      "323341204f4b0a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.00173437900002682,
+      0.001623712000082378,
+      0.0017310929999894142,
+      0.0017027369999595976,
+      0.001683707999973194
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "sample",
+    "input_sha256": "2c96d6532eb67e15681942dc391a501e33048bd78b6358b42f00d302d7051821",
+    "level": 0,
+    "passes": [
+      "fla"
+    ],
+    "seed": 1,
+    "status": "failed-closed",
+    "reason": "stage failed: /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/opt"
+  },
+  {
+    "input": "sample",
+    "input_sha256": "2c96d6532eb67e15681942dc391a501e33048bd78b6358b42f00d302d7051821",
+    "level": 0,
+    "passes": [
+      "bcf"
+    ],
+    "seed": 1,
+    "status": "failed-closed",
+    "reason": "stage failed: /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/opt"
+  },
+  {
+    "input": "sample",
+    "input_sha256": "2c96d6532eb67e15681942dc391a501e33048bd78b6358b42f00d302d7051821",
+    "level": 0,
+    "passes": [
+      "sub"
+    ],
+    "seed": 1,
+    "status": "failed-closed",
+    "reason": "stage failed: /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/opt"
+  },
+  {
+    "input": "sample",
+    "input_sha256": "2c96d6532eb67e15681942dc391a501e33048bd78b6358b42f00d302d7051821",
+    "level": 0,
+    "passes": [
+      "fla",
+      "bcf"
+    ],
+    "seed": 1,
+    "status": "failed-closed",
+    "reason": "stage failed: /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/opt"
+  },
+  {
+    "input": "sample",
+    "input_sha256": "2c96d6532eb67e15681942dc391a501e33048bd78b6358b42f00d302d7051821",
+    "level": 0,
+    "passes": [
+      "fla",
+      "sub"
+    ],
+    "seed": 1,
+    "status": "failed-closed",
+    "reason": "stage failed: /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/opt"
+  },
+  {
+    "input": "sample",
+    "input_sha256": "2c96d6532eb67e15681942dc391a501e33048bd78b6358b42f00d302d7051821",
+    "level": 0,
+    "passes": [
+      "bcf",
+      "sub"
+    ],
+    "seed": 1,
+    "status": "failed-closed",
+    "reason": "stage failed: /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/opt"
+  },
+  {
+    "input": "sample",
+    "input_sha256": "2c96d6532eb67e15681942dc391a501e33048bd78b6358b42f00d302d7051821",
+    "level": 0,
+    "passes": [
+      "fla",
+      "bcf",
+      "sub"
+    ],
+    "seed": 1,
+    "status": "failed-closed",
+    "reason": "stage failed: /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/opt"
+  },
+  {
+    "input": "sample",
+    "input_sha256": "2c96d6532eb67e15681942dc391a501e33048bd78b6358b42f00d302d7051821",
+    "level": 1,
+    "passes": [],
+    "seed": 1,
+    "optimized_counts": {
+      "bytes": 970,
+      "blocks": 2,
+      "branches": 0,
+      "switches": 0,
+      "arithmetic": 3
+    },
+    "obfuscated_counts": {
+      "bytes": 970,
+      "blocks": 2,
+      "branches": 0,
+      "switches": 0,
+      "arithmetic": 3
+    },
+    "object_sha256": "7c4542970d019937b26af2d9957d842213fa16cab4e37b35881d681cf3765af7",
+    "object_bytes": 920,
+    "object_differs": false,
+    "machine_branches": 0,
+    "executable_sha256": "acfb577ebbd88333ff52d269d755156ef4a646f3be73bd17b150788a16278ed7",
+    "executable_bytes": 15912,
+    "observable": [
+      0,
+      "323341204f4b0a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.0017828509999162634,
+      0.0016714809999029967,
+      0.0017645829998400586,
+      0.0017749610001374094,
+      0.0018258310001328937
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "sample",
+    "input_sha256": "2c96d6532eb67e15681942dc391a501e33048bd78b6358b42f00d302d7051821",
+    "level": 1,
+    "passes": [
+      "fla"
+    ],
+    "seed": 1,
+    "status": "failed-closed",
+    "reason": "stage failed: /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/opt"
+  },
+  {
+    "input": "sample",
+    "input_sha256": "2c96d6532eb67e15681942dc391a501e33048bd78b6358b42f00d302d7051821",
+    "level": 1,
+    "passes": [
+      "bcf"
+    ],
+    "seed": 1,
+    "status": "failed-closed",
+    "reason": "stage failed: /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/opt"
+  },
+  {
+    "input": "sample",
+    "input_sha256": "2c96d6532eb67e15681942dc391a501e33048bd78b6358b42f00d302d7051821",
+    "level": 1,
+    "passes": [
+      "sub"
+    ],
+    "seed": 1,
+    "status": "failed-closed",
+    "reason": "stage failed: /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/opt"
+  },
+  {
+    "input": "sample",
+    "input_sha256": "2c96d6532eb67e15681942dc391a501e33048bd78b6358b42f00d302d7051821",
+    "level": 1,
+    "passes": [
+      "fla",
+      "bcf"
+    ],
+    "seed": 1,
+    "status": "failed-closed",
+    "reason": "stage failed: /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/opt"
+  },
+  {
+    "input": "sample",
+    "input_sha256": "2c96d6532eb67e15681942dc391a501e33048bd78b6358b42f00d302d7051821",
+    "level": 1,
+    "passes": [
+      "fla",
+      "sub"
+    ],
+    "seed": 1,
+    "status": "failed-closed",
+    "reason": "stage failed: /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/opt"
+  },
+  {
+    "input": "sample",
+    "input_sha256": "2c96d6532eb67e15681942dc391a501e33048bd78b6358b42f00d302d7051821",
+    "level": 1,
+    "passes": [
+      "bcf",
+      "sub"
+    ],
+    "seed": 1,
+    "status": "failed-closed",
+    "reason": "stage failed: /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/opt"
+  },
+  {
+    "input": "sample",
+    "input_sha256": "2c96d6532eb67e15681942dc391a501e33048bd78b6358b42f00d302d7051821",
+    "level": 1,
+    "passes": [
+      "fla",
+      "bcf",
+      "sub"
+    ],
+    "seed": 1,
+    "status": "failed-closed",
+    "reason": "stage failed: /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/opt"
+  },
+  {
+    "input": "sample",
+    "input_sha256": "2c96d6532eb67e15681942dc391a501e33048bd78b6358b42f00d302d7051821",
+    "level": 2,
+    "passes": [],
+    "seed": 1,
+    "optimized_counts": {
+      "bytes": 970,
+      "blocks": 2,
+      "branches": 0,
+      "switches": 0,
+      "arithmetic": 3
+    },
+    "obfuscated_counts": {
+      "bytes": 970,
+      "blocks": 2,
+      "branches": 0,
+      "switches": 0,
+      "arithmetic": 3
+    },
+    "object_sha256": "7c4542970d019937b26af2d9957d842213fa16cab4e37b35881d681cf3765af7",
+    "object_bytes": 920,
+    "object_differs": false,
+    "machine_branches": 0,
+    "executable_sha256": "acfb577ebbd88333ff52d269d755156ef4a646f3be73bd17b150788a16278ed7",
+    "executable_bytes": 15912,
+    "observable": [
+      0,
+      "323341204f4b0a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.0016182920001028833,
+      0.0016376180001316243,
+      0.0015603790000113804,
+      0.0016568949999964389,
+      0.0015565119999791932
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "sample",
+    "input_sha256": "2c96d6532eb67e15681942dc391a501e33048bd78b6358b42f00d302d7051821",
+    "level": 2,
+    "passes": [
+      "fla"
+    ],
+    "seed": 1,
+    "status": "failed-closed",
+    "reason": "stage failed: /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/opt"
+  },
+  {
+    "input": "sample",
+    "input_sha256": "2c96d6532eb67e15681942dc391a501e33048bd78b6358b42f00d302d7051821",
+    "level": 2,
+    "passes": [
+      "bcf"
+    ],
+    "seed": 1,
+    "status": "failed-closed",
+    "reason": "stage failed: /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/opt"
+  },
+  {
+    "input": "sample",
+    "input_sha256": "2c96d6532eb67e15681942dc391a501e33048bd78b6358b42f00d302d7051821",
+    "level": 2,
+    "passes": [
+      "sub"
+    ],
+    "seed": 1,
+    "status": "failed-closed",
+    "reason": "stage failed: /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/opt"
+  },
+  {
+    "input": "sample",
+    "input_sha256": "2c96d6532eb67e15681942dc391a501e33048bd78b6358b42f00d302d7051821",
+    "level": 2,
+    "passes": [
+      "fla",
+      "bcf"
+    ],
+    "seed": 1,
+    "status": "failed-closed",
+    "reason": "stage failed: /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/opt"
+  },
+  {
+    "input": "sample",
+    "input_sha256": "2c96d6532eb67e15681942dc391a501e33048bd78b6358b42f00d302d7051821",
+    "level": 2,
+    "passes": [
+      "fla",
+      "sub"
+    ],
+    "seed": 1,
+    "status": "failed-closed",
+    "reason": "stage failed: /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/opt"
+  },
+  {
+    "input": "sample",
+    "input_sha256": "2c96d6532eb67e15681942dc391a501e33048bd78b6358b42f00d302d7051821",
+    "level": 2,
+    "passes": [
+      "bcf",
+      "sub"
+    ],
+    "seed": 1,
+    "status": "failed-closed",
+    "reason": "stage failed: /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/opt"
+  },
+  {
+    "input": "sample",
+    "input_sha256": "2c96d6532eb67e15681942dc391a501e33048bd78b6358b42f00d302d7051821",
+    "level": 2,
+    "passes": [
+      "fla",
+      "bcf",
+      "sub"
+    ],
+    "seed": 1,
+    "status": "failed-closed",
+    "reason": "stage failed: /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/opt"
+  },
+  {
+    "input": "sample",
+    "input_sha256": "2c96d6532eb67e15681942dc391a501e33048bd78b6358b42f00d302d7051821",
+    "level": 3,
+    "passes": [],
+    "seed": 1,
+    "optimized_counts": {
+      "bytes": 970,
+      "blocks": 2,
+      "branches": 0,
+      "switches": 0,
+      "arithmetic": 3
+    },
+    "obfuscated_counts": {
+      "bytes": 970,
+      "blocks": 2,
+      "branches": 0,
+      "switches": 0,
+      "arithmetic": 3
+    },
+    "object_sha256": "7c4542970d019937b26af2d9957d842213fa16cab4e37b35881d681cf3765af7",
+    "object_bytes": 920,
+    "object_differs": false,
+    "machine_branches": 0,
+    "executable_sha256": "acfb577ebbd88333ff52d269d755156ef4a646f3be73bd17b150788a16278ed7",
+    "executable_bytes": 15912,
+    "observable": [
+      0,
+      "323341204f4b0a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.0015155790001699643,
+      0.0016692629999397468,
+      0.0015573030000268773,
+      0.0015487059999941266,
+      0.001534819999960746
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "sample",
+    "input_sha256": "2c96d6532eb67e15681942dc391a501e33048bd78b6358b42f00d302d7051821",
+    "level": 3,
+    "passes": [
+      "fla"
+    ],
+    "seed": 1,
+    "status": "failed-closed",
+    "reason": "stage failed: /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/opt"
+  },
+  {
+    "input": "sample",
+    "input_sha256": "2c96d6532eb67e15681942dc391a501e33048bd78b6358b42f00d302d7051821",
+    "level": 3,
+    "passes": [
+      "bcf"
+    ],
+    "seed": 1,
+    "status": "failed-closed",
+    "reason": "stage failed: /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/opt"
+  },
+  {
+    "input": "sample",
+    "input_sha256": "2c96d6532eb67e15681942dc391a501e33048bd78b6358b42f00d302d7051821",
+    "level": 3,
+    "passes": [
+      "sub"
+    ],
+    "seed": 1,
+    "status": "failed-closed",
+    "reason": "stage failed: /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/opt"
+  },
+  {
+    "input": "sample",
+    "input_sha256": "2c96d6532eb67e15681942dc391a501e33048bd78b6358b42f00d302d7051821",
+    "level": 3,
+    "passes": [
+      "fla",
+      "bcf"
+    ],
+    "seed": 1,
+    "status": "failed-closed",
+    "reason": "stage failed: /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/opt"
+  },
+  {
+    "input": "sample",
+    "input_sha256": "2c96d6532eb67e15681942dc391a501e33048bd78b6358b42f00d302d7051821",
+    "level": 3,
+    "passes": [
+      "fla",
+      "sub"
+    ],
+    "seed": 1,
+    "status": "failed-closed",
+    "reason": "stage failed: /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/opt"
+  },
+  {
+    "input": "sample",
+    "input_sha256": "2c96d6532eb67e15681942dc391a501e33048bd78b6358b42f00d302d7051821",
+    "level": 3,
+    "passes": [
+      "bcf",
+      "sub"
+    ],
+    "seed": 1,
+    "status": "failed-closed",
+    "reason": "stage failed: /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/opt"
+  },
+  {
+    "input": "sample",
+    "input_sha256": "2c96d6532eb67e15681942dc391a501e33048bd78b6358b42f00d302d7051821",
+    "level": 3,
+    "passes": [
+      "fla",
+      "bcf",
+      "sub"
+    ],
+    "seed": 1,
+    "status": "failed-closed",
+    "reason": "stage failed: /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/opt"
+  }
+]

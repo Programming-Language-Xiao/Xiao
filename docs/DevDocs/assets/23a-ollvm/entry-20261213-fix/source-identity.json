@@ -1,0 +1,52 @@
+{
+  "commit": {
+    "argv": [
+      "git",
+      "-C",
+      "D:\\Temp\\xiao-23a\\xollvm",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit": 0,
+    "stdout": "fd20aaf2f8a14097b16552c0f8d7422cbe6105f1\n",
+    "stderr": ""
+  },
+  "tree": {
+    "argv": [
+      "git",
+      "-C",
+      "D:\\Temp\\xiao-23a\\xollvm",
+      "rev-parse",
+      "HEAD^{tree}"
+    ],
+    "exit": 0,
+    "stdout": "c18e4bc9fc2b770f7957dbbedddb15b32c7910ed\n",
+    "stderr": ""
+  },
+  "dirty": {
+    "argv": [
+      "git",
+      "-C",
+      "D:\\Temp\\xiao-23a\\xollvm",
+      "status",
+      "--short"
+    ],
+    "exit": 0,
+    "stdout": " M CMakeLists.txt\n",
+    "stderr": ""
+  },
+  "remotes": {
+    "argv": [
+      "git",
+      "-C",
+      "D:\\Temp\\xiao-23a\\xollvm",
+      "remote",
+      "-v"
+    ],
+    "exit": 0,
+    "stdout": "origin\thttps://github.com/und3ath/xollvm.git (fetch)\norigin\thttps://github.com/und3ath/xollvm.git (push)\n",
+    "stderr": ""
+  },
+  "inventory_sha256": "88ffc8caf57f7bf5403125bd3084659f8bb67326631d511577545992c574f2a2",
+  "files": 282
+}

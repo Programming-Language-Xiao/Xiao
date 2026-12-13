@@ -1,0 +1,541 @@
+[0/1] Re-running CMake...
+CMake Warning (policy) at D:/Program Dev/msys64/ucrt64/lib/cmake/llvm/HandleLLVMOptions.cmake:945 (CHECK_C_SOURCE_COMPILES):
+  Policy CMP0219 is not set: Macro invocations preserve backslashes in
+  arguments.  Run "cmake --help-policy CMP0219" for policy details.  Use the
+  cmake_policy command to set the policy and suppress this warning.
+
+  Command "CHECK_C_SOURCE_COMPILES" called with arguments containing
+  backslashes.
+
+  Since the policy is not set, backslashes in the arguments:
+
+   "// \\\n//\nint main(void) {return 0;}"
+
+  will be interpreted as escape sequences for compatibility.
+
+  Set the policy to NEW to instead pass
+
+   "// \\\\\\n//\\nint main(void) {return 0;}"
+
+  so that argument parsing will preserve the original values.
+Call Stack (most recent call first):
+  CMakeLists.txt:36 (include)
+This warning is for project developers.  Use -Wno-author or -Wno-policy to
+suppress it.
+
+-- Precompiled headers disabled.
+Precompiled headers are disabled by default with GCC. Pass -DCMAKE_DISABLE_PRECOMPILE_HEADERS=OFF to override.
+-- Registering Obfuscator as a pass plugin (static build: OFF)
+-- Configuring done (1.2s)
+-- Generating done (0.1s)
+-- Build files have been written to: D:/Temp/xiao-23a-fix/build-ucrt
+[1/53] Building CXX object CMakeFiles/Obfuscator.dir/ObfDebug.cpp.obj
+[2/53] Building CXX object CMakeFiles/Obfuscator.dir/ObfMetrics.cpp.obj
+D:/Temp/xiao-23a/xollvm/ObfMetrics.cpp: In function '{anonymous}::FnMetrics {anonymous}::computeMetrics(llvm::Function&)':
+D:/Temp/xiao-23a/xollvm/ObfMetrics.cpp:98:38: warning: 'BranchInst' is deprecated: Use UncondBrInst/CondBrInst/Instruction instead [-Wdeprecated-declarations]
+   98 |                         else if (isa<BranchInst>(T))
+      |                                      ^~~~~~~~~~
+In file included from D:/Temp/xiao-23a/xollvm/ObfMetrics.cpp:8:
+D:/Program Dev/msys64/ucrt64/include/llvm/IR/Instructions.h:3126:5: note: declared here
+ 3126 |     BranchInst : public Instruction {
+      |     ^~~~~~~~~~
+[3/53] Building CXX object CMakeFiles/Obfuscator.dir/OpaqueUtils.cpp.obj
+[4/53] Building CXX object CMakeFiles/Obfuscator.dir/Utils.cpp.obj
+D:/Temp/xiao-23a/xollvm/Utils.cpp: In function 'llvm::AllocaInst* llvm::obf::ensureEntropyAllocaAtEntryBegin(llvm::Function&)':
+D:/Temp/xiao-23a/xollvm/Utils.cpp:120:44: warning: 'void llvm::Instruction::moveBefore(llvm::Instruction*)' is deprecated: Use iterators as instruction positions [-Wdeprecated-declarations]
+  120 |                         Entropy->moveBefore(InsertBefore);
+      |                         ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~
+In file included from D:/Program Dev/msys64/ucrt64/include/llvm/IR/DebugProgramInstruction.h:55,
+                 from D:/Program Dev/msys64/ucrt64/include/llvm/IR/BasicBlock.h:23,
+                 from D:/Program Dev/msys64/ucrt64/include/llvm/IR/Function.h:27,
+                 from D:/Temp/xiao-23a/xollvm/include/llvm/Transforms/Obfuscator/FunctionObfContext.h:3,
+                 from D:/Temp/xiao-23a/xollvm/include/llvm/Transforms/Obfuscator/Utils.h:3,
+                 from D:/Temp/xiao-23a/xollvm/Utils.cpp:1:
+D:/Program Dev/msys64/ucrt64/include/llvm/IR/Instruction.h:278:37: note: declared here
+  278 |                            "") void moveBefore(Instruction *MovePos);
+      |                                     ^~~~~~~~~~
+[5/53] Building CXX object CMakeFiles/Obfuscator.dir/ObfuscationPipeline.cpp.obj
+[6/53] Building CXX object CMakeFiles/Obfuscator.dir/ObfReport.cpp.obj
+D:/Temp/xiao-23a/xollvm/ObfReport.cpp: In function 'llvm::obf::DifficultyComponents llvm::obf::computeDifficultyComponents(const llvm::Function&)':
+D:/Temp/xiao-23a/xollvm/ObfReport.cpp:94:55: warning: 'BranchInst' is deprecated: Use UncondBrInst/CondBrInst/Instruction instead [-Wdeprecated-declarations]
+   94 |                         if (const auto* Br = dyn_cast<BranchInst>(BB.getTerminator()))
+      |                                                       ^~~~~~~~~~
+In file included from D:/Temp/xiao-23a/xollvm/ObfReport.cpp:9:
+D:/Program Dev/msys64/ucrt64/include/llvm/IR/Instructions.h:3126:5: note: declared here
+ 3126 |     BranchInst : public Instruction {
+      |     ^~~~~~~~~~
+D:/Temp/xiao-23a/xollvm/ObfReport.cpp:95:54: warning: 'bool llvm::BranchInst::isConditional() const' is deprecated: Use isa<CondBrInst> instead [-Wdeprecated-declarations]
+   95 |                                 if (Br->isConditional())
+      |                                     ~~~~~~~~~~~~~~~~~^~
+D:/Program Dev/msys64/ucrt64/include/llvm/IR/Instructions.h:3355:13: note: declared here
+ 3355 | inline bool BranchInst::isConditional() const { return isa<CondBrInst>(this); }
+      |             ^~~~~~~~~~
+[7/53] Building CXX object CMakeFiles/Obfuscator.dir/Substitution.cpp.obj
+D:/Temp/xiao-23a/xollvm/Substitution.cpp: In static member function 'static llvm::AllocaInst* {anonymous}::SubstImpl::ensureEntropyAllocaAtEntryBegin(llvm::Function&)':
+D:/Temp/xiao-23a/xollvm/Substitution.cpp:151:44: warning: 'void llvm::Instruction::moveBefore(llvm::Instruction*)' is deprecated: Use iterators as instruction positions [-Wdeprecated-declarations]
+  151 |                         Entropy->moveBefore(InsertBefore);
+      |                         ~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~
+In file included from D:/Program Dev/msys64/ucrt64/include/llvm/IR/DebugProgramInstruction.h:55,
+                 from D:/Program Dev/msys64/ucrt64/include/llvm/IR/BasicBlock.h:23,
+                 from D:/Program Dev/msys64/ucrt64/include/llvm/IR/Function.h:27,
+                 from D:/Temp/xiao-23a/xollvm/include/llvm/Transforms/Obfuscator/FunctionObfContext.h:3,
+                 from D:/Temp/xiao-23a/xollvm/include/llvm/Transforms/Obfuscator/Utils.h:3,
+                 from D:/Temp/xiao-23a/xollvm/Substitution.cpp:4:
+D:/Program Dev/msys64/ucrt64/include/llvm/IR/Instruction.h:278:37: note: declared here
+  278 |                            "") void moveBefore(Instruction *MovePos);
+      |                                     ^~~~~~~~~~
+[8/53] Building CXX object CMakeFiles/Obfuscator.dir/BogusControlFlow.cpp.obj
+D:/Temp/xiao-23a/xollvm/BogusControlFlow.cpp: In static member function 'static bool {anonymous}::BcfImpl::canObfuscateBlock(llvm::BasicBlock*)':
+D:/Temp/xiao-23a/xollvm/BogusControlFlow.cpp:167:62: warning: 'llvm::Instruction* llvm::BasicBlock::getFirstNonPHI()' is deprecated: Use iterators as instruction positions instead [-Wdeprecated-declarations]
+  167 |                 Instruction* firstNonPHI = BB->getFirstNonPHI();
+      |                                            ~~~~~~~~~~~~~~~~~~^~
+In file included from D:/Temp/xiao-23a/xollvm/BogusControlFlow.cpp:3:
+D:/Program Dev/msys64/ucrt64/include/llvm/IR/BasicBlock.h:296:61: note: declared here
+  296 |                            "getFirstNonPHIIt") Instruction *getFirstNonPHI();
+      |                                                             ^~~~~~~~~~~~~~
+[9/53] Building CXX object CMakeFiles/Obfuscator.dir/SplitBasicBlock.cpp.obj
+D:/Temp/xiao-23a/xollvm/SplitBasicBlock.cpp: In static member function 'static bool {anonymous}::SplitImpl::doSplit(llvm::Function&, int, llvm::obf::Rng&)':
+D:/Temp/xiao-23a/xollvm/SplitBasicBlock.cpp:192:72: warning: 'llvm::Instruction* llvm::BasicBlock::getFirstNonPHI()' is deprecated: Use iterators as instruction positions instead [-Wdeprecated-declarations]
+  192 |                         Instruction* FirstNonPHI = curr->getFirstNonPHI();
+      |                                                    ~~~~~~~~~~~~~~~~~~~~^~
+In file included from D:/Program Dev/msys64/ucrt64/include/llvm/IR/Function.h:27,
+                 from D:/Temp/xiao-23a/xollvm/include/llvm/Transforms/Obfuscator/ObfuscationAnnotationAnalysis.h:5,
+                 from D:/Temp/xiao-23a/xollvm/SplitBasicBlock.cpp:2:
+D:/Program Dev/msys64/ucrt64/include/llvm/IR/BasicBlock.h:296:61: note: declared here
+  296 |                            "getFirstNonPHIIt") Instruction *getFirstNonPHI();
+      |                                                             ^~~~~~~~~~~~~~
+[10/53] Building CXX object CMakeFiles/Obfuscator.dir/Flattening.cpp.obj
+D:/Temp/xiao-23a/xollvm/Flattening.cpp: In constructor '{anonymous}::FlaCtx::FlaCtx(llvm::Function&, llvm::FunctionAnalysisManager&)':
+D:/Temp/xiao-23a/xollvm/Flattening.cpp:138:32: warning: '{anonymous}::FlaCtx::FakeRng' will be initialized after [-Wreorder]
+  138 |                 llvm::obf::Rng FakeRng;   // fake edges/cases selection
+      |                                ^~~~~~~
+D:/Temp/xiao-23a/xollvm/Flattening.cpp:136:32: warning:   'llvm::obf::Rng {anonymous}::FlaCtx::IdRng' [-Wreorder]
+  136 |                 llvm::obf::Rng IdRng;     // block IDs + shuffle
+      |                                ^~~~~
+D:/Temp/xiao-23a/xollvm/Flattening.cpp:166:17: warning:   when initialized here [-Wreorder]
+  166 |                 FlaCtx(Function& F, FunctionAnalysisManager& AM)
+      |                 ^~~~~~
+D:/Temp/xiao-23a/xollvm/Flattening.cpp: In lambda function:
+D:/Temp/xiao-23a/xollvm/Flattening.cpp:1127:45: warning: 'BranchInst' is deprecated: Use UncondBrInst/CondBrInst/Instruction instead [-Wdeprecated-declarations]
+ 1127 |                         auto* Br = dyn_cast<BranchInst>(BB.getTerminator());
+      |                                             ^~~~~~~~~~
+In file included from D:/Program Dev/msys64/ucrt64/include/llvm/IR/IRBuilder.h:34,
+                 from D:/Temp/xiao-23a/xollvm/Flattening.cpp:5:
+D:/Program Dev/msys64/ucrt64/include/llvm/IR/Instructions.h:3126:5: note: declared here
+ 3126 |     BranchInst : public Instruction {
+      |     ^~~~~~~~~~
+D:/Temp/xiao-23a/xollvm/Flattening.cpp: In static member function 'static void {anonymous}::FlaImpl::rewriteEntryBlockRouter(llvm::Function&, llvm::FunctionObfContext&, {anonymous}::FlaCtx&)':
+D:/Temp/xiao-23a/xollvm/Flattening.cpp:1361:37: warning: 'BranchInst' is deprecated: Use UncondBrInst/CondBrInst/Instruction instead [-Wdeprecated-declarations]
+ 1361 |                 auto* Br = dyn_cast<BranchInst>(TI);
+      |                                     ^~~~~~~~~~
+D:/Program Dev/msys64/ucrt64/include/llvm/IR/Instructions.h:3126:5: note: declared here
+ 3126 |     BranchInst : public Instruction {
+      |     ^~~~~~~~~~
+D:/Temp/xiao-23a/xollvm/Flattening.cpp:1365:40: warning: 'bool llvm::BranchInst::isUnconditional() const' is deprecated: Use isa<UncondBrInst> instead [-Wdeprecated-declarations]
+ 1365 |                 if (Br->isUnconditional()) {
+      |                     ~~~~~~~~~~~~~~~~~~~^~
+D:/Program Dev/msys64/ucrt64/include/llvm/IR/Instructions.h:3356:13: note: declared here
+ 3356 | inline bool BranchInst::isUnconditional() const {
+      |             ^~~~~~~~~~
+D:/Temp/xiao-23a/xollvm/Flattening.cpp:1376:55: warning: 'llvm::Value* llvm::BranchInst::getCondition() const' is deprecated: Cast to CondBrInst [-Wdeprecated-declarations]
+ 1376 |                         Value* Cond = Br->getCondition();
+      |                                       ~~~~~~~~~~~~~~~~^~
+D:/Program Dev/msys64/ucrt64/include/llvm/IR/Instructions.h:3360:15: note: declared here
+ 3360 | inline Value *BranchInst::getCondition() const {
+      |               ^~~~~~~~~~
+D:/Temp/xiao-23a/xollvm/Flattening.cpp: In static member function 'static void {anonymous}::FlaImpl::rewriteFlattenedBlocksRouter(llvm::Function&, llvm::FunctionObfContext&, {anonymous}::FlaCtx&)':
+D:/Temp/xiao-23a/xollvm/Flattening.cpp:1440:45: warning: 'BranchInst' is deprecated: Use UncondBrInst/CondBrInst/Instruction instead [-Wdeprecated-declarations]
+ 1440 |                         auto* Br = dyn_cast<BranchInst>(TI);
+      |                                             ^~~~~~~~~~
+D:/Program Dev/msys64/ucrt64/include/llvm/IR/Instructions.h:3126:5: note: declared here
+ 3126 |     BranchInst : public Instruction {
+      |     ^~~~~~~~~~
+D:/Temp/xiao-23a/xollvm/Flattening.cpp:1448:48: warning: 'bool llvm::BranchInst::isUnconditional() const' is deprecated: Use isa<UncondBrInst> instead [-Wdeprecated-declarations]
+ 1448 |                         if (Br->isUnconditional()) {
+      |                             ~~~~~~~~~~~~~~~~~~~^~
+D:/Program Dev/msys64/ucrt64/include/llvm/IR/Instructions.h:3356:13: note: declared here
+ 3356 | inline bool BranchInst::isUnconditional() const {
+      |             ^~~~~~~~~~
+D:/Temp/xiao-23a/xollvm/Flattening.cpp:1460:63: warning: 'llvm::Value* llvm::BranchInst::getCondition() const' is deprecated: Cast to CondBrInst [-Wdeprecated-declarations]
+ 1460 |                                 Value* Cond = Br->getCondition();
+      |                                               ~~~~~~~~~~~~~~~~^~
+D:/Program Dev/msys64/ucrt64/include/llvm/IR/Instructions.h:3360:15: note: declared here
+ 3360 | inline Value *BranchInst::getCondition() const {
+      |               ^~~~~~~~~~
+D:/Temp/xiao-23a/xollvm/Flattening.cpp: At global scope:
+D:/Temp/xiao-23a/xollvm/Flattening.cpp:385:14: warning: 'static void {anonymous}::FlaImpl::fixStack(llvm::Function&)' defined but not used [-Wunused-function]
+  385 |         void FlaImpl::fixStack(Function& F) {
+      |              ^~~~~~~
+[11/53] Building CXX object CMakeFiles/Obfuscator.dir/MBAObfuscation.cpp.obj
+[12/53] Building CXX object CMakeFiles/Obfuscator.dir/MBAUtils.cpp.obj
+D:/Temp/xiao-23a/xollvm/MBAUtils.cpp: In member function 'llvm::Value* llvm::obf::MbaUtils::mulAlt2(llvm::IRBuilder<>&, llvm::Value*, llvm::Value*)':
+D:/Temp/xiao-23a/xollvm/MBAUtils.cpp:289:18: warning: unused variable 'BW' [-Wunused-variable]
+  289 |         unsigned BW = T->getScalarSizeInBits();
+      |                  ^~
+[13/53] Building CXX object CMakeFiles/Obfuscator.dir/SemanticDiffusion.cpp.obj
+[14/53] Building CXX object CMakeFiles/Obfuscator.dir/ConstantEncryption.cpp.obj
+[15/53] Building CXX object CMakeFiles/Obfuscator.dir/AntiDecompiler.cpp.obj
+[16/53] Building CXX object CMakeFiles/Obfuscator.dir/ADec/Arch_X86_64.cpp.obj
+[17/53] Building CXX object CMakeFiles/Obfuscator.dir/ADec/ArchBackend.cpp.obj
+[18/53] Building CXX object CMakeFiles/Obfuscator.dir/VirtualCall.cpp.obj
+D:/Temp/xiao-23a/xollvm/VirtualCall.cpp:478:28: warning: '{anonymous}::kMergedMDKey' defined but not used [-Wunused-variable]
+  478 |         static const char* kMergedMDKey = "obf.vcall.merged.info";
+      |                            ^~~~~~~~~~~~
+[19/53] Building CXX object CMakeFiles/Obfuscator.dir/FunctionMerging.cpp.obj
+[20/53] Building CXX object CMakeFiles/Obfuscator.dir/ADec/Arch_AArch64.cpp.obj
+[21/53] Building CXX object CMakeFiles/Obfuscator.dir/ADec/Technique.cpp.obj
+[22/53] Building CXX object CMakeFiles/Obfuscator.dir/ADec/GadgetPool.cpp.obj
+[23/53] Building CXX object CMakeFiles/Obfuscator.dir/ADec/Tech_AsmGadgets.cpp.obj
+D:/Temp/xiao-23a/xollvm/ADec/Tech_AsmGadgets.cpp: In member function 'virtual unsigned int {anonymous}::AsmGadgetsTechnique::run(llvm::obf::adec::ADecCtx&, unsigned int)':
+D:/Temp/xiao-23a/xollvm/ADec/Tech_AsmGadgets.cpp:71:57: warning: 'llvm::Instruction* llvm::BasicBlock::getFirstNonPHI()' is deprecated: Use iterators as instruction positions instead [-Wdeprecated-declarations]
+   71 |                         for (auto It = BB.getFirstNonPHI()->getIterator(),
+      |                                        ~~~~~~~~~~~~~~~~~^~
+In file included from D:/Program Dev/msys64/ucrt64/include/llvm/IR/Function.h:27,
+                 from D:/Temp/xiao-23a/xollvm/include/llvm/Transforms/Obfuscator/ADec/Types.h:3,
+                 from D:/Temp/xiao-23a/xollvm/include/llvm/Transforms/Obfuscator/ADec/ArchBackend.h:5,
+                 from D:/Temp/xiao-23a/xollvm/ADec/Tech_AsmGadgets.cpp:1:
+D:/Program Dev/msys64/ucrt64/include/llvm/IR/BasicBlock.h:296:61: note: declared here
+  296 |                            "getFirstNonPHIIt") Instruction *getFirstNonPHI();
+      |                                                             ^~~~~~~~~~~~~~
+D:/Temp/xiao-23a/xollvm/ADec/Tech_AsmGadgets.cpp:107:60: warning: 'llvm::InsertPosition::InsertPosition(llvm::Instruction*)' is deprecated: Use BasicBlock::iterators for insertion instead [-Wdeprecated-declarations]
+  107 |                         llvm::CallInst::Create(IA, {}, "", IP);
+      |                                                            ^~
+In file included from D:/Program Dev/msys64/ucrt64/include/llvm/IR/DebugProgramInstruction.h:55,
+                 from D:/Program Dev/msys64/ucrt64/include/llvm/IR/BasicBlock.h:23:
+D:/Program Dev/msys64/ucrt64/include/llvm/IR/Instruction.h:59:7: note: declared here
+   59 |       InsertPosition(Instruction *InsertBefore);
+      |       ^~~~~~~~~~~~~~
+[24/53] Building CXX object CMakeFiles/Obfuscator.dir/StringEncryption.cpp.obj
+D:/Temp/xiao-23a/xollvm/StringEncryption.cpp: In static member function 'static void {anonymous}::StrEncImpl::materializeConstExprUsers(llvm::GlobalVariable*)':
+D:/Temp/xiao-23a/xollvm/StringEncryption.cpp:1040:37: warning: 'void llvm::Instruction::insertBefore(llvm::Instruction*)' is deprecated: Use iterators as instruction positions [-Wdeprecated-declarations]
+ 1040 |                     NI->insertBefore(Pred->getTerminator());
+      |                     ~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+In file included from D:/Program Dev/msys64/ucrt64/include/llvm/IR/DebugProgramInstruction.h:55,
+                 from D:/Program Dev/msys64/ucrt64/include/llvm/IR/BasicBlock.h:23,
+                 from D:/Program Dev/msys64/ucrt64/include/llvm/IR/Function.h:27,
+                 from D:/Temp/xiao-23a/xollvm/include/llvm/Transforms/Obfuscator/ObfuscationAnnotationAnalysis.h:5,
+                 from D:/Temp/xiao-23a/xollvm/StringEncryption.cpp:2:
+D:/Program Dev/msys64/ucrt64/include/llvm/IR/Instruction.h:249:37: note: declared here
+  249 |                            "") void insertBefore(Instruction *InsertPos);
+      |                                     ^~~~~~~~~~~~
+D:/Temp/xiao-23a/xollvm/StringEncryption.cpp:1046:33: warning: 'void llvm::Instruction::insertBefore(llvm::Instruction*)' is deprecated: Use iterators as instruction positions [-Wdeprecated-declarations]
+ 1046 |                 NI->insertBefore(I);
+      |                 ~~~~~~~~~~~~~~~~^~~
+D:/Program Dev/msys64/ucrt64/include/llvm/IR/Instruction.h:249:37: note: declared here
+  249 |                            "") void insertBefore(Instruction *InsertPos);
+      |                                     ^~~~~~~~~~~~
+D:/Temp/xiao-23a/xollvm/StringEncryption.cpp: In lambda function:
+D:/Temp/xiao-23a/xollvm/StringEncryption.cpp:1844:41: warning: 'void llvm::Instruction::insertBefore(llvm::Instruction*)' is deprecated: Use iterators as instruction positions [-Wdeprecated-declarations]
+ 1844 |                         NI->insertBefore(Pred->getTerminator());
+      |                         ~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~
+D:/Program Dev/msys64/ucrt64/include/llvm/IR/Instruction.h:249:37: note: declared here
+  249 |                            "") void insertBefore(Instruction *InsertPos);
+      |                                     ^~~~~~~~~~~~
+D:/Temp/xiao-23a/xollvm/StringEncryption.cpp:1850:37: warning: 'void llvm::Instruction::insertBefore(llvm::Instruction*)' is deprecated: Use iterators as instruction positions [-Wdeprecated-declarations]
+ 1850 |                     NI->insertBefore(I);
+      |                     ~~~~~~~~~~~~~~~~^~~
+D:/Program Dev/msys64/ucrt64/include/llvm/IR/Instruction.h:249:37: note: declared here
+  249 |                            "") void insertBefore(Instruction *InsertPos);
+      |                                     ^~~~~~~~~~~~
+[25/53] Building CXX object CMakeFiles/Obfuscator.dir/ADec/Tech_IndirectBr.cpp.obj
+D:/Temp/xiao-23a/xollvm/ADec/Tech_IndirectBr.cpp:19:50: warning: 'BranchInst' is deprecated: Use UncondBrInst/CondBrInst/Instruction instead [-Wdeprecated-declarations]
+   19 | static bool canConvertBranch(llvm::BranchInst* BI) {
+      |                                                  ^
+In file included from D:/Temp/xiao-23a/xollvm/include/llvm/Transforms/Obfuscator/FunctionObfContext.h:4,
+                 from D:/Temp/xiao-23a/xollvm/include/llvm/Transforms/Obfuscator/ADec/Types.h:5,
+                 from D:/Temp/xiao-23a/xollvm/include/llvm/Transforms/Obfuscator/ADec/Technique.h:4,
+                 from D:/Temp/xiao-23a/xollvm/ADec/Tech_IndirectBr.cpp:1:
+D:/Program Dev/msys64/ucrt64/include/llvm/IR/Instructions.h:3126:5: note: declared here
+ 3126 |     BranchInst : public Instruction {
+      |     ^~~~~~~~~~
+D:/Temp/xiao-23a/xollvm/ADec/Tech_IndirectBr.cpp: In function 'bool {anonymous}::canConvertBranch(llvm::BranchInst*)':
+D:/Temp/xiao-23a/xollvm/ADec/Tech_IndirectBr.cpp:20:40: warning: 'bool llvm::BranchInst::isUnconditional() const' is deprecated: Use isa<UncondBrInst> instead [-Wdeprecated-declarations]
+   20 |         if (!BI || !BI->isUnconditional())
+      |                     ~~~~~~~~~~~~~~~~~~~^~
+D:/Program Dev/msys64/ucrt64/include/llvm/IR/Instructions.h:3356:13: note: declared here
+ 3356 | inline bool BranchInst::isUnconditional() const {
+      |             ^~~~~~~~~~
+D:/Temp/xiao-23a/xollvm/ADec/Tech_IndirectBr.cpp: In member function 'virtual unsigned int {anonymous}::IndirectBrTechnique::run(llvm::obf::adec::ADecCtx&, unsigned int)':
+D:/Temp/xiao-23a/xollvm/ADec/Tech_IndirectBr.cpp:47:51: warning: 'BranchInst' is deprecated: Use UncondBrInst/CondBrInst/Instruction instead [-Wdeprecated-declarations]
+   47 |                 llvm::SmallVector<llvm::BranchInst*, 32> Cands;
+      |                                                   ^
+D:/Program Dev/msys64/ucrt64/include/llvm/IR/Instructions.h:3126:5: note: declared here
+ 3126 |     BranchInst : public Instruction {
+      |     ^~~~~~~~~~
+D:/Temp/xiao-23a/xollvm/ADec/Tech_IndirectBr.cpp:49:57: warning: 'BranchInst' is deprecated: Use UncondBrInst/CondBrInst/Instruction instead [-Wdeprecated-declarations]
+   49 |                         auto* BI = llvm::dyn_cast<llvm::BranchInst>(BB.getTerminator());
+      |                                                         ^~~~~~~~~~
+D:/Program Dev/msys64/ucrt64/include/llvm/IR/Instructions.h:3126:5: note: declared here
+ 3126 |     BranchInst : public Instruction {
+      |     ^~~~~~~~~~
+D:/Temp/xiao-23a/xollvm/ADec/Tech_IndirectBr.cpp:57:78: warning: 'BranchInst' is deprecated: Use UncondBrInst/CondBrInst/Instruction instead [-Wdeprecated-declarations]
+   57 |                 Ctx.ShuffleRng.shuffle(llvm::MutableArrayRef<llvm::BranchInst*>(
+      |                                                                              ^
+D:/Program Dev/msys64/ucrt64/include/llvm/IR/Instructions.h:3126:5: note: declared here
+ 3126 |     BranchInst : public Instruction {
+      |     ^~~~~~~~~~
+D:/Temp/xiao-23a/xollvm/ADec/Tech_IndirectBr.cpp:83:40: warning: 'BranchInst' is deprecated: Use UncondBrInst/CondBrInst/Instruction instead [-Wdeprecated-declarations]
+   83 |                 for (llvm::BranchInst* BI : Cands) {
+      |                                        ^~
+D:/Program Dev/msys64/ucrt64/include/llvm/IR/Instructions.h:3126:5: note: declared here
+ 3126 |     BranchInst : public Instruction {
+      |     ^~~~~~~~~~
+D:/Temp/xiao-23a/xollvm/ADec/Tech_IndirectBr.cpp:152:73: warning: 'llvm::InsertPosition::InsertPosition(llvm::Instruction*)' is deprecated: Use BasicBlock::iterators for insertion instead [-Wdeprecated-declarations]
+  152 |                         auto* IBr = llvm::IndirectBrInst::Create(Ld, 2, BI);
+      |                                                                         ^~
+In file included from D:/Program Dev/msys64/ucrt64/include/llvm/IR/DebugProgramInstruction.h:55,
+                 from D:/Program Dev/msys64/ucrt64/include/llvm/IR/BasicBlock.h:23,
+                 from D:/Program Dev/msys64/ucrt64/include/llvm/IR/Function.h:27,
+                 from D:/Temp/xiao-23a/xollvm/include/llvm/Transforms/Obfuscator/ADec/Types.h:3:
+D:/Program Dev/msys64/ucrt64/include/llvm/IR/Instruction.h:59:7: note: declared here
+   59 |       InsertPosition(Instruction *InsertBefore);
+      |       ^~~~~~~~~~~~~~
+[26/53] Building CXX object CMakeFiles/Obfuscator.dir/ADec/Tech_DeadDecoy.cpp.obj
+[27/53] Building CXX object CMakeFiles/Obfuscator.dir/ADec/Tech_StackPollution.cpp.obj
+[28/53] Building CXX object CMakeFiles/Obfuscator.dir/ADec/Tech_CallTrampoline.cpp.obj
+[29/53] Building CXX object CMakeFiles/Obfuscator.dir/ADec/Tech_AliasConfusion.cpp.obj
+[30/53] Building CXX object CMakeFiles/Obfuscator.dir/ADec/Tech_FakeLoop.cpp.obj
+[31/53] Building CXX object CMakeFiles/Obfuscator.dir/ADec/Tech_ConstLaunder.cpp.obj
+D:/Temp/xiao-23a/xollvm/ADec/Tech_ConstLaunder.cpp: In function 'bool {anonymous}::isUnsafeUse(llvm::Instruction*, unsigned int)':
+D:/Temp/xiao-23a/xollvm/ADec/Tech_ConstLaunder.cpp:47:45: warning: 'BranchInst' is deprecated: Use UncondBrInst/CondBrInst/Instruction instead [-Wdeprecated-declarations]
+   47 |         if (auto* BR = llvm::dyn_cast<llvm::BranchInst>(User)) {
+      |                                             ^~~~~~~~~~
+In file included from D:/Temp/xiao-23a/xollvm/include/llvm/Transforms/Obfuscator/FunctionObfContext.h:4,
+                 from D:/Temp/xiao-23a/xollvm/include/llvm/Transforms/Obfuscator/ADec/Types.h:5,
+                 from D:/Temp/xiao-23a/xollvm/include/llvm/Transforms/Obfuscator/ADec/Technique.h:4,
+                 from D:/Temp/xiao-23a/xollvm/ADec/Tech_ConstLaunder.cpp:11:
+D:/Program Dev/msys64/ucrt64/include/llvm/IR/Instructions.h:3126:5: note: declared here
+ 3126 |     BranchInst : public Instruction {
+      |     ^~~~~~~~~~
+D:/Temp/xiao-23a/xollvm/ADec/Tech_ConstLaunder.cpp:48:38: warning: 'bool llvm::BranchInst::isConditional() const' is deprecated: Use isa<CondBrInst> instead [-Wdeprecated-declarations]
+   48 |                 if (BR->isConditional() && OpIdx == 0)
+      |                     ~~~~~~~~~~~~~~~~~^~
+D:/Program Dev/msys64/ucrt64/include/llvm/IR/Instructions.h:3355:13: note: declared here
+ 3355 | inline bool BranchInst::isConditional() const { return isa<CondBrInst>(this); }
+      |             ^~~~~~~~~~
+[32/53] Building CXX object CMakeFiles/Obfuscator.dir/AntiOptimizationShield.cpp.obj
+D:/Temp/xiao-23a/xollvm/AntiOptimizationShield.cpp: In function 'unsigned int {anonymous}::injectVolatileBarriers(ShieldCtx&)':
+D:/Temp/xiao-23a/xollvm/AntiOptimizationShield.cpp:170:57: warning: 'BranchInst' is deprecated: Use UncondBrInst/CondBrInst/Instruction instead [-Wdeprecated-declarations]
+  170 |                                                 if (isa<BranchInst>(U) || isa<SwitchInst>(U) || isa<SelectInst>(U))
+      |                                                         ^~~~~~~~~~
+In file included from D:/Program Dev/msys64/ucrt64/include/llvm/IR/IRBuilder.h:34,
+                 from D:/Temp/xiao-23a/xollvm/AntiOptimizationShield.cpp:23:
+D:/Program Dev/msys64/ucrt64/include/llvm/IR/Instructions.h:3126:5: note: declared here
+ 3126 |     BranchInst : public Instruction {
+      |     ^~~~~~~~~~
+D:/Temp/xiao-23a/xollvm/AntiOptimizationShield.cpp: In function 'unsigned int {anonymous}::insertCFGGuards(ShieldCtx&)':
+D:/Temp/xiao-23a/xollvm/AntiOptimizationShield.cpp:382:39: warning: 'BranchInst' is deprecated: Use UncondBrInst/CondBrInst/Instruction instead [-Wdeprecated-declarations]
+  382 |                 SmallVector<BranchInst*, 32> UncondBranches;
+      |                                       ^
+D:/Program Dev/msys64/ucrt64/include/llvm/IR/Instructions.h:3126:5: note: declared here
+ 3126 |     BranchInst : public Instruction {
+      |     ^~~~~~~~~~
+D:/Temp/xiao-23a/xollvm/AntiOptimizationShield.cpp:384:45: warning: 'BranchInst' is deprecated: Use UncondBrInst/CondBrInst/Instruction instead [-Wdeprecated-declarations]
+  384 |                         auto* BI = dyn_cast<BranchInst>(BB.getTerminator());
+      |                                             ^~~~~~~~~~
+D:/Program Dev/msys64/ucrt64/include/llvm/IR/Instructions.h:3126:5: note: declared here
+ 3126 |     BranchInst : public Instruction {
+      |     ^~~~~~~~~~
+D:/Temp/xiao-23a/xollvm/AntiOptimizationShield.cpp:385:53: warning: 'bool llvm::BranchInst::isConditional() const' is deprecated: Use isa<CondBrInst> instead [-Wdeprecated-declarations]
+  385 |                         if (!BI || BI->isConditional())
+      |                                    ~~~~~~~~~~~~~~~~~^~
+D:/Program Dev/msys64/ucrt64/include/llvm/IR/Instructions.h:3355:13: note: declared here
+ 3355 | inline bool BranchInst::isConditional() const { return isa<CondBrInst>(this); }
+      |             ^~~~~~~~~~
+D:/Temp/xiao-23a/xollvm/AntiOptimizationShield.cpp:404:34: warning: 'BranchInst' is deprecated: Use UncondBrInst/CondBrInst/Instruction instead [-Wdeprecated-declarations]
+  404 |                 for (BranchInst* BI : UncondBranches) {
+      |                                  ^~
+D:/Program Dev/msys64/ucrt64/include/llvm/IR/Instructions.h:3126:5: note: declared here
+ 3126 |     BranchInst : public Instruction {
+      |     ^~~~~~~~~~
+[33/53] Building CXX object CMakeFiles/Obfuscator.dir/VMPass_Verifier.cpp.obj
+[34/53] Building CXX object CMakeFiles/Obfuscator.dir/VMPass.cpp.obj
+[35/53] Building CXX object CMakeFiles/Obfuscator.dir/VMPass_Impl.cpp.obj
+In file included from D:/Temp/xiao-23a/xollvm/VMPass_Impl.cpp:23:
+D:/Temp/xiao-23a/xollvm/include/llvm/Transforms/Obfuscator/VMPass_Impl.h:78:21: warning: 'bool llvm::isVMEligible(Function&, const FunctionObfContext&, const VMPassConfig&, raw_ostream*)' defined but not used [-Wunused-function]
+   78 |         static bool isVMEligible(Function& F, const FunctionObfContext& FOC,
+      |                     ^~~~~~~~~~~~
+[36/53] Building CXX object CMakeFiles/Obfuscator.dir/VMPass_Emitter.cpp.obj
+D:/Temp/xiao-23a/xollvm/VMPass_Emitter.cpp: In member function 'uint32_t llvm::BytecodeEmitter::isize(llvm::Instruction*)':
+D:/Temp/xiao-23a/xollvm/VMPass_Emitter.cpp:264:29: warning: 'BranchInst' is deprecated: Use UncondBrInst/CondBrInst/Instruction instead [-Wdeprecated-declarations]
+  264 |                 return cast<BranchInst>(I)->isUnconditional() ? 5 : 10;
+      |                             ^~~~~~~~~~
+In file included from D:/Temp/xiao-23a/xollvm/include/llvm/Transforms/Obfuscator/VMPass_Emitter.h:34,
+                 from D:/Temp/xiao-23a/xollvm/VMPass_Emitter.cpp:5:
+D:/Program Dev/msys64/ucrt64/include/llvm/IR/Instructions.h:3126:5: note: declared here
+ 3126 |     BranchInst : public Instruction {
+      |     ^~~~~~~~~~
+D:/Temp/xiao-23a/xollvm/VMPass_Emitter.cpp:264:60: warning: 'bool llvm::BranchInst::isUnconditional() const' is deprecated: Use isa<UncondBrInst> instead [-Wdeprecated-declarations]
+  264 |                 return cast<BranchInst>(I)->isUnconditional() ? 5 : 10;
+      |                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~
+D:/Program Dev/msys64/ucrt64/include/llvm/IR/Instructions.h:3356:13: note: declared here
+ 3356 | inline bool BranchInst::isUnconditional() const {
+      |             ^~~~~~~~~~
+D:/Temp/xiao-23a/xollvm/VMPass_Emitter.cpp: In member function 'void llvm::BytecodeEmitter::emit(llvm::Instruction*)':
+D:/Temp/xiao-23a/xollvm/VMPass_Emitter.cpp:991:33: warning: 'BranchInst' is deprecated: Use UncondBrInst/CondBrInst/Instruction instead [-Wdeprecated-declarations]
+  991 |                 auto* BI = cast<BranchInst>(I);
+      |                                 ^~~~~~~~~~
+D:/Program Dev/msys64/ucrt64/include/llvm/IR/Instructions.h:3126:5: note: declared here
+ 3126 |     BranchInst : public Instruction {
+      |     ^~~~~~~~~~
+D:/Temp/xiao-23a/xollvm/VMPass_Emitter.cpp:992:40: warning: 'bool llvm::BranchInst::isUnconditional() const' is deprecated: Use isa<UncondBrInst> instead [-Wdeprecated-declarations]
+  992 |                 if (BI->isUnconditional()) {
+      |                     ~~~~~~~~~~~~~~~~~~~^~
+D:/Program Dev/msys64/ucrt64/include/llvm/IR/Instructions.h:3356:13: note: declared here
+ 3356 | inline bool BranchInst::isUnconditional() const {
+      |             ^~~~~~~~~~
+D:/Temp/xiao-23a/xollvm/VMPass_Emitter.cpp:996:69: warning: 'llvm::Value* llvm::BranchInst::getCondition() const' is deprecated: Cast to CondBrInst [-Wdeprecated-declarations]
+  996 |                         bop(OP_JMPC); b8(xorSalt(vr(BI->getCondition())));
+      |                                                     ~~~~~~~~~~~~~~~~^~
+D:/Program Dev/msys64/ucrt64/include/llvm/IR/Instructions.h:3360:15: note: declared here
+ 3360 | inline Value *BranchInst::getCondition() const {
+      |               ^~~~~~~~~~
+[37/53] Building CXX object CMakeFiles/Obfuscator.dir/VMPass_AntiDebug.cpp.obj
+D:/Temp/xiao-23a/xollvm/VMPass_AntiDebug.cpp: In member function 'void llvm::VMImpl::buildAntiDebugGate(llvm::VMEngine::SharedState*)':
+D:/Temp/xiao-23a/xollvm/VMPass_AntiDebug.cpp:269:35: warning: 'BranchInst' is deprecated: Use UncondBrInst/CondBrInst/Instruction instead [-Wdeprecated-declarations]
+  269 |         auto* DispTerm = dyn_cast<BranchInst>(SS->Dispatch->getTerminator());
+      |                                   ^~~~~~~~~~
+In file included from D:/Program Dev/msys64/ucrt64/include/llvm/IR/IRBuilder.h:34,
+                 from D:/Temp/xiao-23a/xollvm/VMPass_AntiDebug.cpp:12:
+D:/Program Dev/msys64/ucrt64/include/llvm/IR/Instructions.h:3126:5: note: declared here
+ 3126 |     BranchInst : public Instruction {
+      |     ^~~~~~~~~~
+D:/Temp/xiao-23a/xollvm/VMPass_AntiDebug.cpp:270:50: warning: 'bool llvm::BranchInst::isConditional() const' is deprecated: Use isa<CondBrInst> instead [-Wdeprecated-declarations]
+  270 |         if (!DispTerm || !DispTerm->isConditional()) return;
+      |                           ~~~~~~~~~~~~~~~~~~~~~~~^~
+D:/Program Dev/msys64/ucrt64/include/llvm/IR/Instructions.h:3355:13: note: declared here
+ 3355 | inline bool BranchInst::isConditional() const { return isa<CondBrInst>(this); }
+      |             ^~~~~~~~~~
+In file included from D:/Temp/xiao-23a/xollvm/VMPass_AntiDebug.cpp:23:
+D:/Temp/xiao-23a/xollvm/include/llvm/Transforms/Obfuscator/VMPass_Impl.h: At global scope:
+D:/Temp/xiao-23a/xollvm/include/llvm/Transforms/Obfuscator/VMPass_Impl.h:78:21: warning: 'bool llvm::isVMEligible(Function&, const FunctionObfContext&, const VMPassConfig&, raw_ostream*)' defined but not used [-Wunused-function]
+   78 |         static bool isVMEligible(Function& F, const FunctionObfContext& FOC,
+      |                     ^~~~~~~~~~~~
+[38/53] Building CXX object CMakeFiles/Obfuscator.dir/VMPass_Crypto.cpp.obj
+In file included from D:/Temp/xiao-23a/xollvm/VMPass_Crypto.cpp:26:
+D:/Temp/xiao-23a/xollvm/include/llvm/Transforms/Obfuscator/VMPass_Impl.h:78:21: warning: 'bool llvm::isVMEligible(Function&, const FunctionObfContext&, const VMPassConfig&, raw_ostream*)' defined but not used [-Wunused-function]
+   78 |         static bool isVMEligible(Function& F, const FunctionObfContext& FOC,
+      |                     ^~~~~~~~~~~~
+[39/53] Building CXX object CMakeFiles/Obfuscator.dir/VMPass_Harden.cpp.obj
+D:/Temp/xiao-23a/xollvm/VMPass_Harden.cpp: In member function 'void llvm::VMImpl::hardenVMEngine(llvm::Function*, llvm::VMEngine::SharedState*)':
+D:/Temp/xiao-23a/xollvm/VMPass_Harden.cpp:244:50: warning: comparison of integer expressions of different signedness: 'uint32_t' {aka 'unsigned int'} and 'int' [-Wsign-compare]
+  244 |                         if (HardenRng.range(100) >= (int)Cfg.adHandlerProb) continue;
+      |                             ~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from D:/Temp/xiao-23a/xollvm/VMPass_Harden.cpp:23:
+D:/Temp/xiao-23a/xollvm/include/llvm/Transforms/Obfuscator/VMPass_Impl.h: At global scope:
+D:/Temp/xiao-23a/xollvm/include/llvm/Transforms/Obfuscator/VMPass_Impl.h:78:21: warning: 'bool llvm::isVMEligible(Function&, const FunctionObfContext&, const VMPassConfig&, raw_ostream*)' defined but not used [-Wunused-function]
+   78 |         static bool isVMEligible(Function& F, const FunctionObfContext& FOC,
+      |                     ^~~~~~~~~~~~
+[40/53] Building CXX object CMakeFiles/Obfuscator.dir/VMPass_Dispatch.cpp.obj
+D:/Temp/xiao-23a/xollvm/VMPass_Dispatch.cpp: In member function 'void llvm::VMImpl::buildHandlerTable()':
+D:/Temp/xiao-23a/xollvm/VMPass_Dispatch.cpp:66:54: warning: enumerated and non-enumerated type in conditional expression [-Wextra]
+   66 |         unsigned TableSize = OP_COUNT * K + 1u + (ED ? OP_COUNT : 0u) + Nd;
+      |                                                   ~~~^~~~~~~~~~~~~~~
+D:/Temp/xiao-23a/xollvm/VMPass_Dispatch.cpp:133:62: warning: enumerated and non-enumerated type in conditional expression [-Wextra]
+  133 |                 unsigned DecoyBase = OP_COUNT * K + 1u + (ED ? OP_COUNT : 0u);
+      |                                                           ~~~^~~~~~~~~~~~~~~
+In file included from D:/Temp/xiao-23a/xollvm/VMPass_Dispatch.cpp:23:
+D:/Temp/xiao-23a/xollvm/include/llvm/Transforms/Obfuscator/VMPass_Impl.h: At global scope:
+D:/Temp/xiao-23a/xollvm/include/llvm/Transforms/Obfuscator/VMPass_Impl.h:78:21: warning: 'bool llvm::isVMEligible(Function&, const FunctionObfContext&, const VMPassConfig&, raw_ostream*)' defined but not used [-Wunused-function]
+   78 |         static bool isVMEligible(Function& F, const FunctionObfContext& FOC,
+      |                     ^~~~~~~~~~~~
+[41/53] Building CXX object CMakeFiles/Obfuscator.dir/VMPass_Handlers.cpp.obj
+D:/Temp/xiao-23a/xollvm/VMPass_Handlers.cpp: In member function 'void llvm::VMImpl::buildHandlersFloat()':
+D:/Temp/xiao-23a/xollvm/VMPass_Handlers.cpp:911:25: warning: 'llvm::InsertPosition::InsertPosition(llvm::Instruction*)' is deprecated: Use BasicBlock::iterators for insertion instead [-Wdeprecated-declarations]
+  911 |                         &*HFn->getEntryBlock().getFirstInsertionPt());
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from D:/Program Dev/msys64/ucrt64/include/llvm/IR/DebugProgramInstruction.h:55,
+                 from D:/Program Dev/msys64/ucrt64/include/llvm/IR/BasicBlock.h:23,
+                 from D:/Temp/xiao-23a/xollvm/VMPass_Handlers.cpp:5:
+D:/Program Dev/msys64/ucrt64/include/llvm/IR/Instruction.h:59:7: note: declared here
+   59 |       InsertPosition(Instruction *InsertBefore);
+      |       ^~~~~~~~~~~~~~
+In file included from D:/Temp/xiao-23a/xollvm/VMPass_Handlers.cpp:23:
+D:/Temp/xiao-23a/xollvm/include/llvm/Transforms/Obfuscator/VMPass_Impl.h: At global scope:
+D:/Temp/xiao-23a/xollvm/include/llvm/Transforms/Obfuscator/VMPass_Impl.h:78:21: warning: 'bool llvm::isVMEligible(Function&, const FunctionObfContext&, const VMPassConfig&, raw_ostream*)' defined but not used [-Wunused-function]
+   78 |         static bool isVMEligible(Function& F, const FunctionObfContext& FOC,
+      |                     ^~~~~~~~~~~~
+[42/53] Building CXX object CMakeFiles/Obfuscator.dir/VMPass_Nested.cpp.obj
+In file included from D:/Temp/xiao-23a/xollvm/VMPass_Nested.cpp:23:
+D:/Temp/xiao-23a/xollvm/include/llvm/Transforms/Obfuscator/VMPass_Impl.h:78:21: warning: 'bool llvm::isVMEligible(Function&, const FunctionObfContext&, const VMPassConfig&, raw_ostream*)' defined but not used [-Wunused-function]
+   78 |         static bool isVMEligible(Function& F, const FunctionObfContext& FOC,
+      |                     ^~~~~~~~~~~~
+[43/53] Building CXX object CMakeFiles/Obfuscator.dir/TargetCompat.cpp.obj
+[44/53] Building CXX object CMakeFiles/Obfuscator.dir/EHUtils.cpp.obj
+[45/53] Building CXX object CMakeFiles/Obfuscator.dir/VMPass_Decoys.cpp.obj
+D:/Temp/xiao-23a/xollvm/VMPass_Decoys.cpp: In member function 'void llvm::VMImpl::wireLiveDecoys(llvm::Function*)':
+D:/Temp/xiao-23a/xollvm/VMPass_Decoys.cpp:221:45: warning: 'BranchInst' is deprecated: Use UncondBrInst/CondBrInst/Instruction instead [-Wdeprecated-declarations]
+  221 |                 auto* Br = dyn_cast_or_null<BranchInst>(Term);
+      |                                             ^~~~~~~~~~
+In file included from D:/Program Dev/msys64/ucrt64/include/llvm/IR/IRBuilder.h:34,
+                 from D:/Temp/xiao-23a/xollvm/VMPass_Decoys.cpp:8:
+D:/Program Dev/msys64/ucrt64/include/llvm/IR/Instructions.h:3126:5: note: declared here
+ 3126 |     BranchInst : public Instruction {
+      |     ^~~~~~~~~~
+In file included from D:/Temp/xiao-23a/xollvm/VMPass_Decoys.cpp:14:
+D:/Temp/xiao-23a/xollvm/include/llvm/Transforms/Obfuscator/VMPass_Impl.h: At global scope:
+D:/Temp/xiao-23a/xollvm/include/llvm/Transforms/Obfuscator/VMPass_Impl.h:78:21: warning: 'bool llvm::isVMEligible(Function&, const FunctionObfContext&, const VMPassConfig&, raw_ostream*)' defined but not used [-Wunused-function]
+   78 |         static bool isVMEligible(Function& F, const FunctionObfContext& FOC,
+      |                     ^~~~~~~~~~~~
+[46/53] Building CXX object CMakeFiles/Obfuscator.dir/VMPass_Wrapper.cpp.obj
+D:/Temp/xiao-23a/xollvm/VMPass_Wrapper.cpp: In lambda function:
+D:/Temp/xiao-23a/xollvm/VMPass_Wrapper.cpp:776:35: warning: 'BranchInst' is deprecated: Use UncondBrInst/CondBrInst/Instruction instead [-Wdeprecated-declarations]
+  776 |                 if (!Term || !isa<BranchInst>(Term)) return;
+      |                                   ^~~~~~~~~~
+In file included from D:/Program Dev/msys64/ucrt64/include/llvm/IR/IRBuilder.h:34,
+                 from D:/Temp/xiao-23a/xollvm/VMPass_Wrapper.cpp:12:
+D:/Program Dev/msys64/ucrt64/include/llvm/IR/Instructions.h:3126:5: note: declared here
+ 3126 |     BranchInst : public Instruction {
+      |     ^~~~~~~~~~
+D:/Temp/xiao-23a/xollvm/VMPass_Wrapper.cpp:777:33: warning: 'BranchInst' is deprecated: Use UncondBrInst/CondBrInst/Instruction instead [-Wdeprecated-declarations]
+  777 |                 auto* BI = cast<BranchInst>(Term);
+      |                                 ^~~~~~~~~~
+D:/Program Dev/msys64/ucrt64/include/llvm/IR/Instructions.h:3126:5: note: declared here
+ 3126 |     BranchInst : public Instruction {
+      |     ^~~~~~~~~~
+D:/Temp/xiao-23a/xollvm/VMPass_Wrapper.cpp:778:41: warning: 'bool llvm::BranchInst::isUnconditional() const' is deprecated: Use isa<UncondBrInst> instead [-Wdeprecated-declarations]
+  778 |                 if (!BI->isUnconditional()) return;
+      |                      ~~~~~~~~~~~~~~~~~~~^~
+D:/Program Dev/msys64/ucrt64/include/llvm/IR/Instructions.h:3356:13: note: declared here
+ 3356 | inline bool BranchInst::isUnconditional() const {
+      |             ^~~~~~~~~~
+D:/Temp/xiao-23a/xollvm/VMPass_Wrapper.cpp: In member function 'void llvm::VMImpl::flattenWrapper()':
+D:/Temp/xiao-23a/xollvm/VMPass_Wrapper.cpp:846:33: warning: 'BranchInst' is deprecated: Use UncondBrInst/CondBrInst/Instruction instead [-Wdeprecated-declarations]
+  846 |         if (auto* BI = dyn_cast<BranchInst>(EntryBB->getTerminator())) {
+      |                                 ^~~~~~~~~~
+D:/Program Dev/msys64/ucrt64/include/llvm/IR/Instructions.h:3126:5: note: declared here
+ 3126 |     BranchInst : public Instruction {
+      |     ^~~~~~~~~~
+D:/Temp/xiao-23a/xollvm/VMPass_Wrapper.cpp:880:41: warning: 'BranchInst' is deprecated: Use UncondBrInst/CondBrInst/Instruction instead [-Wdeprecated-declarations]
+  880 |                 if (auto* BI = dyn_cast<BranchInst>(Term)) {
+      |                                         ^~~~~~~~~~
+D:/Program Dev/msys64/ucrt64/include/llvm/IR/Instructions.h:3126:5: note: declared here
+ 3126 |     BranchInst : public Instruction {
+      |     ^~~~~~~~~~
+D:/Temp/xiao-23a/xollvm/VMPass_Wrapper.cpp:884:48: warning: 'bool llvm::BranchInst::isUnconditional() const' is deprecated: Use isa<UncondBrInst> instead [-Wdeprecated-declarations]
+  884 |                         if (BI->isUnconditional()) {
+      |                             ~~~~~~~~~~~~~~~~~~~^~
+D:/Program Dev/msys64/ucrt64/include/llvm/IR/Instructions.h:3356:13: note: declared here
+ 3356 | inline bool BranchInst::isUnconditional() const {
+      |             ^~~~~~~~~~
+D:/Temp/xiao-23a/xollvm/VMPass_Wrapper.cpp:902:63: warning: 'llvm::Value* llvm::BranchInst::getCondition() const' is deprecated: Cast to CondBrInst [-Wdeprecated-declarations]
+  902 |                                 Value* Cond = BI->getCondition();
+      |                                               ~~~~~~~~~~~~~~~~^~
+D:/Program Dev/msys64/ucrt64/include/llvm/IR/Instructions.h:3360:15: note: declared here
+ 3360 | inline Value *BranchInst::getCondition() const {
+      |               ^~~~~~~~~~
+D:/Temp/xiao-23a/xollvm/VMPass_Wrapper.cpp: In member function 'void llvm::VMImpl::mbaHardenWrapper()':
+D:/Temp/xiao-23a/xollvm/VMPass_Wrapper.cpp:957:18: warning: variable 'Sites' set but not used [-Wunused-but-set-variable=]
+  957 |         unsigned Sites = 0;
+      |                  ^~~~~
+In file included from D:/Temp/xiao-23a/xollvm/VMPass_Wrapper.cpp:23:
+D:/Temp/xiao-23a/xollvm/include/llvm/Transforms/Obfuscator/VMPass_Impl.h: At global scope:
+D:/Temp/xiao-23a/xollvm/include/llvm/Transforms/Obfuscator/VMPass_Impl.h:78:21: warning: 'bool llvm::isVMEligible(Function&, const FunctionObfContext&, const VMPassConfig&, raw_ostream*)' defined but not used [-Wunused-function]
+   78 |         static bool isVMEligible(Function& F, const FunctionObfContext& FOC,
+      |                     ^~~~~~~~~~~~
+[47/53] Building CXX object CMakeFiles/Obfuscator.dir/ObfuscationOptions.cpp.obj
+[48/53] Building CXX object CMakeFiles/Obfuscator.dir/ObfuscationAnnotationAnalysis.cpp.obj
+[49/53] Building CXX object CMakeFiles/Obfuscator.dir/FunctionObfContextAnalysis.cpp.obj
+[50/53] Building CXX object CMakeFiles/Obfuscator.dir/ObfuscationConfig.cpp.obj
+[51/53] Building CXX object CMakeFiles/Obfuscator.dir/registration/PluginEntry.cpp.obj
+[52/53] Linking CXX shared module Obfuscator.dll
