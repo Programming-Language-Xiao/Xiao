@@ -13,7 +13,7 @@ dispatch修复增量：中枢首次手动触发遭GitHub 422（路径env中的ru
 | Linux低Runtime算术/控制流有效性 | 32/32运行差分通过；28个非空配置后端指令流不同，额外普通优化后28个仍不同且语义一致 |
 | Linux HTTP/close 扩展 | 32/32差分通过，每行5次运行，161次本地GET；显式response/client close路径执行 |
 | Windows23 | 沿用FIX有效证据，不在FIX2重写或冒充新运行 |
-| macOS ARM64 | workflow与脚本已准备，未执行，无run URL；待中枢推送后手动dispatch |
+| macOS ARM64 | run49101437958在Prepare因Bash3.2空数组失败；标量兼容修复及本地YES/NO验证通过，待中枢重新dispatch，尚无语义通过 |
 | 来源签收 | 固定commit/tree、282文件Git blob SHA256、根许可证和补丁已归档；逐文件导入来源未获证明，拒绝产品引入 |
 
 Linux由当前未修改核心协议生成host IR，release Runtime同工作树构建。控制流stdout `0\n0\n1\n1\n`、stderr空、退出0；能力拒绝stdout空、stderr含`X06-RUNTIME-026`、退出3；除零stdout空、stderr含`X06-RUNTIME-013`、退出3。每行stdout/stderr/exit与同O级基线逐字节一致，错误码包含在原始stderr比较中。未用verifier替代运行。

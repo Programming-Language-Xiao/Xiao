@@ -29,13 +29,13 @@ git -C "$src" checkout --detach FETCH_HEAD
 python3 "$recipe/source-audit.py" --source "$src" --out "$FIX2_RECEIPT/source"
 git -C "$src" apply "$recipe/xollvm-cmake.patch"
 git -C "$src" diff --binary > "$FIX2_RECEIPT/source/applied.patch"
-rtti=()
-if [[ $("$sdk/bin/llvm-config" --has-rtti) == NO ]]; then rtti=(-DCMAKE_CXX_FLAGS=-fno-rtti); fi
+rtti_flag=''
+if [[ $("$sdk/bin/llvm-config" --has-rtti) == NO ]]; then rtti_flag=-DCMAKE_CXX_FLAGS=-fno-rtti; fi
 export PATH="$sdk/bin:$PATH"
 cmake -S "$src" -B "$FIX2_WORK/build" -G Ninja \
   -DLLVM_DIR="$sdk/lib/cmake/llvm" -DCMAKE_C_COMPILER="$sdk/bin/clang" \
   -DCMAKE_CXX_COMPILER="$sdk/bin/clang++" -D_AES_CLANG_EXE="$sdk/bin/clang" \
-  -DOBF_ENABLE_RDTSC_STRETCH=OFF -DCMAKE_BUILD_TYPE=Release "${rtti[@]}"
+  -DOBF_ENABLE_RDTSC_STRETCH=OFF -DCMAKE_BUILD_TYPE=Release ${rtti_flag:+"$rtti_flag"}
 cmake --build "$FIX2_WORK/build" -j 3
 plugin=$(find "$FIX2_WORK/build" -maxdepth 2 \( -name Obfuscator.so -o -name Obfuscator.dylib \) -print -quit)
 test -n "$plugin"

@@ -1,0 +1,21 @@
+{
+  "reported_run": "49101437958",
+  "shell": "GNU bash, version 5.3.20(1)-release (x86_64-pc-cygwin)",
+  "mode": "bash --posix, set -euo pipefail; actual source fragment with mocked cmake and RTTI query",
+  "checks": [
+    {
+      "rtti": "YES",
+      "exit": 0,
+      "stdout": "<-S>\n</tmp/source path>\n<-B>\n</tmp/work path/build>\n<-G>\n<Ninja>\n<-DLLVM_DIR=/tmp/sdk path/lib/cmake/llvm>\n<-DCMAKE_C_COMPILER=/tmp/sdk path/bin/clang>\n<-DCMAKE_CXX_COMPILER=/tmp/sdk path/bin/clang++>\n<-D_AES_CLANG_EXE=/tmp/sdk path/bin/clang>\n<-DOBF_ENABLE_RDTSC_STRETCH=OFF>\n<-DCMAKE_BUILD_TYPE=Release>\n",
+      "stderr": ""
+    },
+    {
+      "rtti": "NO",
+      "exit": 0,
+      "stdout": "<-S>\n</tmp/source path>\n<-B>\n</tmp/work path/build>\n<-G>\n<Ninja>\n<-DLLVM_DIR=/tmp/sdk path/lib/cmake/llvm>\n<-DCMAKE_C_COMPILER=/tmp/sdk path/bin/clang>\n<-DCMAKE_CXX_COMPILER=/tmp/sdk path/bin/clang++>\n<-D_AES_CLANG_EXE=/tmp/sdk path/bin/clang>\n<-DOBF_ENABLE_RDTSC_STRETCH=OFF>\n<-DCMAKE_BUILD_TYPE=Release>\n<-DCMAKE_CXX_FLAGS=-fno-rtti>\n",
+      "stderr": ""
+    }
+  ],
+  "syntax_exit": 0,
+  "limitation": "local Bash is not macOS Bash 3.2; remote rerun pending"
+}
