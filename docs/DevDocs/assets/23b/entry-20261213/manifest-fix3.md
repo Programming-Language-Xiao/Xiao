@@ -1,5 +1,15 @@
 # 23B-1-FIX2/3：observer 清单与 COFF/map
 
+## FIX8：固定运行 formula 依赖闭包
+
+run `49155245661` 在 libz3 动态库准入失败。本次取消 FIX7 的“仅 LLVM/lld 两根”边界，改为从 llvm/lld 开始，逐层 `brew info --json=v2 <formula>` 遍历声明运行依赖，并用受支持的 `brew deps <formula>` 交叉核验。不是按报错逐个加目录，不使用动态元数据自动放行。
+
+固定 [运行闭包清单](macos-formula-closure.json)来自各 formula 的 Homebrew 官方 API，记录源码 SHA256、arm64_sequoia bottle SHA256、版本/revision 与依赖边：llvm 23.1.7_1、lld 23.1.7、z3 5.5.0、zstd 1.6.0、lz4 1.11.1、xz 5.8.5。运行时必须精确匹配固定节点、所有依赖边、安装 bottle 状态和解析后的 keg 版本；缺元数据、额外依赖、缺依赖、版本/摘要或路径漂移均失败，不能安装未核验库作为补救。范围是递归运行 formula 闭包，不宣称 build/test-only formula 或独立供应链审阅完成。
+
+artifact 的 dependency-roots.json 记录闭包内每个实际 root 和其版本/revision/bottle/源码摘要；brew-dependency-formulae.json 保存逐层原始 JSON 和命令输出，brew-dependency-scope.json 区分运行与构建测试边界。observer manifest 新增固定闭包 JSON 的内容身份，并继续登记实际插件/linker/递归动态库 SHA256，构建结束与产品加载前仍复核摘要。动态扫描按实际 LC_RPATH 解析，符号链接解析后只接受固定闭包内的 root 或系统库，liblld* 仍须属于固定 lld keg；未知路径或无法解析继续失败。
+
+本地语法、严格 LF 的固定 commit/补丁 check/apply、282 文件摘要及 materialization identity 不变，actionlint、docs/usedocs/layout/diff 检查通过。本机无 macOS，固定闭包的 runner 实际安装、动态解析与产品执行待中枢重新 dispatch，不声明真机通过。不改产品语义/Runtime/ABI/registry/根 README，不 commit/push。
+
 ## FIX7：按实际 LC_RPATH 核验独立 lld 库归属
 
 run `49153866063` 插件链接成功，扫描 ld64.lld 依赖时错误把 `@rpath/liblldELF.23.1.dylib` 一律拼到 LLVM keg。已下载该 run artifact，linker-identity.json 记录实际 linker `/opt/homebrew/Cellar/lld/23.1.7/bin/ld64.lld`，解析到同 keg 的 `bin/lld`，SHA256 `28df90fbcadf4ab20db9e9dd2fd0ada63d5dce0dd92839774508ce6dbc8544bd`；这不是 LLVM SDK 内置 linker。该失败 artifact 未证明 liblldELF 实物位置，本次不虚构其 SHA256。

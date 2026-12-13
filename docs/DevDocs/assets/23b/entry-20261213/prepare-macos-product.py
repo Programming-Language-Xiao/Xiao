@@ -4,7 +4,7 @@ import hashlib,json,os,pathlib,platform,shutil,subprocess,sys
 def sha(path):return hashlib.sha256(pathlib.Path(path).read_bytes()).hexdigest()
 def run(*args):return subprocess.check_output(args,text=True).strip()
 
-def resolve_dependency(dependency,path,sdk,lld_root,executable):
+def resolve_dependency(dependency,path,sdk,lld_root,executable,fixed_roots):
     """Resolve recorded dyld rpaths, never substitute LLVM/lib for every @rpath."""
     def expand(value,owner=path):
         if value.startswith("@loader_path/"):return owner.parent/value[len("@loader_path/"):]
@@ -25,7 +25,7 @@ def resolve_dependency(dependency,path,sdk,lld_root,executable):
         assert dep is not None,"unresolved dyld dependency: "+dependency+"; candidates="+str(candidates)
     else:dep=expand(dependency).resolve()
     assert dep.is_file(),"missing dependency: "+str(dep)
-    assert dep.is_relative_to(sdk) or dep.is_relative_to(lld_root),"unregistered dependency: "+str(dep)
+    assert any(dep.is_relative_to(root) for root in fixed_roots),"unregistered dependency: "+str(dep)
     if dep.name.startswith("liblld"):
         assert dep.is_relative_to(lld_root),"liblld library outside fixed lld keg: "+str(dep)
     return dep
@@ -82,26 +82,43 @@ def main():
     os.environ["PATH"]=str(sdk/"bin")+os.pathsep+os.environ["PATH"]
     versions=run("brew","list","--versions")
     (receipt/"brew-dependencies.txt").write_text(versions+"\n")
-    installed=dict(line.split(" ",1) for line in versions.splitlines() if " " in line)
-    frozen=dict(line.split(" ",1) for line in (old/"macos/brew-dependencies.txt").read_text().splitlines() if " " in line)
-    dependency_info=[]
-    # Do not assume a --recursive flag exists. Record the supported command's
-    # output plus LLVM's declared runtime dependencies, without claiming this
-    # proves every transitive formula/build dependency.
-    dependency_output=run("brew","deps","llvm")
-    lld_dependency_output=run("brew","deps","lld")
-    dependency_names=sorted(set(dependency_output.splitlines()) | set(lld_dependency_output.splitlines()) | set(formula["dependencies"]) | set(lld_formula["dependencies"]))
+    closure=json.loads((recipe/"macos-formula-closure.json").read_text())
+    pins=closure["formulae"];pending=["llvm","lld"];checked={};roots=[]
+    while pending:
+        name=pending.pop()
+        if name in checked:continue
+        assert name in pins,"unfrozen formula dependency: "+name
+        pin=pins[name]
+        metadata=json.loads(run("brew","info","--json=v2",name))
+        current=metadata["formulae"][0]
+        assert current["name"]==name
+        assert current["versions"]["stable"]==pin["version"] and current["revision"]==pin["revision"],"formula version drift: "+name
+        assert current["urls"]["stable"]["checksum"]==pin["source_sha256"],"formula source drift: "+name
+        assert current["bottle"]["stable"]["files"][closure["bottle_tag"]]["sha256"]==pin["bottle_sha256"],"formula bottle drift: "+name
+        assert sorted(current["dependencies"])==sorted(pin["dependencies"]),"formula dependency edge drift: "+name
+        keg_version=pin["version"]+("_"+str(pin["revision"]) if pin["revision"] else "")
+        installed=next(item for item in current["installed"] if item["version"]==keg_version)
+        assert installed["poured_from_bottle"],"non-bottle formula: "+name
+        root=pathlib.Path(run("brew","--prefix",name)).resolve()
+        assert root.name==keg_version and root.parent.name==name,"formula keg drift: "+name
+        declared=run("brew","deps",name).splitlines()
+        assert set(pin["dependencies"]).issubset(declared),"brew dependency query incomplete: "+name
+        assert all(dep in pins for dep in declared),"brew query has unpinned dependency: "+name
+        roots.append(dict(formula=name,path=str(root),version=pin["version"],revision=pin["revision"],bottle_sha256=pin["bottle_sha256"],source_sha256=pin["source_sha256"]))
+        checked[name]=dict(info=metadata,brew_deps=declared)
+        pending+=current["dependencies"]
+        (receipt/"brew-dependency-formulae.json").write_text(json.dumps(checked,indent=2)+"\n")
+        (receipt/"dependency-roots.json").write_text(json.dumps(roots,indent=2)+"\n")
+    assert set(checked)==set(pins),"frozen closure has unreachable formulae"
+    fixed_roots=[pathlib.Path(entry["path"]) for entry in roots]
     (receipt/"brew-dependency-scope.json").write_text(json.dumps(dict(
-        command=["brew","deps","llvm"],output=dependency_output,
-        declared_runtime_dependencies=formula["dependencies"],checked_names=dependency_names,
-        lld_command=["brew","deps","lld"],lld_output=lld_dependency_output,lld_declared_dependencies=lld_formula["dependencies"],
-        recursive_formula_closure_verified=False,
-        boundary="Checked names must match archived installed versions; otool recursively verifies actual dynamic files. This does not prove a complete transitive formula/build dependency closure; no dependency installation fallback."),indent=2)+"\n")
-    for name in dependency_names:
-        assert name in frozen and installed.get(name)==frozen[name],"dependency version drift: "+name
-        dependency_info.append(json.loads(run("brew","info","--json=v2",name)))
-    (receipt/"brew-dependency-formulae.json").write_text(json.dumps(dependency_info,indent=2)+"\n")
+        runtime_formula_closure_verified=True,build_test_formula_closure_verified=False,
+        frozen_closure_sha256=sha(recipe/"macos-formula-closure.json"),checked_formulae=sorted(checked),
+        boundary="Runtime dependency edges recursively traversed and pinned; no runtime metadata auto-acceptance or install fallback."),indent=2)+"\n")
     manifest=observer.copy();manifest["files"]=[]
+    closure_record=receipt/"fixed-runtime-formula-closure.json"
+    closure_record.write_bytes((recipe/"macos-formula-closure.json").read_bytes())
+    manifest["files"].append(dict(role="formula-closure",path=str(closure_record),sha256=sha(closure_record)))
     for entry in baseline["files"]:
         if entry["role"]=="plugin":continue
         relative=pathlib.Path(entry["path"]).relative_to("/opt/homebrew/Cellar/llvm/23.1.7_1")
@@ -129,11 +146,8 @@ def main():
     plugin=next(p for p in [build/"Obfuscator.dylib",build/"Obfuscator.so"] if p.is_file())
     manifest["files"].append(dict(role="plugin",path=str(plugin),sha256=sha(plugin)))
     (receipt/"linker-identity.json").write_text(json.dumps(dict(path=str(linker),resolved_path=str(linker.resolve()),sha256=sha(linker),version=linker_version,source=lld_frozen),indent=2)+"\n")
-    roots=[dict(formula="llvm",path=str(sdk),version="23.1.7",revision=1,bottle_sha256=bottle["sha256"]),
-        dict(formula="lld",path=str(lld_root),version=lld_frozen["version"],revision=lld_frozen["revision"],bottle_sha256=lld_frozen["bottle_sha256"])]
-    (receipt/"dependency-roots.json").write_text(json.dumps(roots,indent=2)+"\n")
-    # Only the fixed LLVM/lld kegs and system libraries are admitted here.
-    pending=[pathlib.Path(f["path"]) for f in manifest["files"] if f["role"]!="sdk-config"];seen=set()
+    # Only fixed runtime formula kegs and system libraries are admitted.
+    pending=[pathlib.Path(f["path"]) for f in manifest["files"] if f["role"] not in ["sdk-config","formula-closure"]];seen=set()
     dependencies=[]
     while pending:
         path=pending.pop();resolved=path.resolve()
@@ -143,8 +157,8 @@ def main():
         for line in output.splitlines()[1:]:
             dependency=line.strip().split(" (",1)[0]
             if dependency.startswith(("/usr/lib/","/System/Library/")):continue
-            dep=resolve_dependency(dependency,path,sdk,lld_root,linker if path.resolve().is_relative_to(lld_root) else sdk/"bin/opt")
-            record["resolved_dependencies"].append(dict(install_name=dependency,path=str(dep),sha256=sha(dep),owner="lld" if dep.is_relative_to(lld_root) else "llvm"))
+            dep=resolve_dependency(dependency,path,sdk,lld_root,linker if path.resolve().is_relative_to(lld_root) else sdk/"bin/opt",fixed_roots)
+            record["resolved_dependencies"].append(dict(install_name=dependency,path=str(dep),sha256=sha(dep),owner=next(root["formula"] for root in roots if dep.is_relative_to(pathlib.Path(root["path"])))))
             (receipt/"dependencies.json").write_text(json.dumps(dependencies,indent=2)+"\n")
             if dep not in seen:
                 pending.append(dep)
