@@ -4,7 +4,9 @@
 
 ## macOS 手动入口
 
-[独立工作流](../../../../../.github/workflows/23b-macos-probe.yml)只有 workflow_dispatch，权限 contents:read，macos-15 ARM64，Cargo jobs=2、顺序构建 core/Runtime。中枢负责 dispatch；工作流会记录 run URL、job、attempt、checkout HEAD、runner、Xcode/SDK，失败也上传日志与逐文件 SHA256 artifact manifest，产物完整与否由 verdict.json 标识，不以上传成功当通过。
+23B-1-FIX2 调度修复：独立 `23b-macos-probe.yml` 未被 GitHub 注册（dispatch 404），已删除，避免误用；产品探针原步骤迁入已有 `ollvm-probe.yml` 的 `product-arm64` job，复用原脚本及隔离路径初始化，原 `macos-arm64` job 保持不变。中枢在分支包含本次改动后使用 `gh workflow run ollvm-probe.yml --ref codex/23a-ollvm-probe` 调度。这里只准备入口，未执行 dispatch，不 commit/push，不改产品或 maintenance/workspace-gates。
+
+[已注册工作流 ollvm-probe.yml 的 product-arm64 job](../../../../../.github/workflows/ollvm-probe.yml)只有 workflow_dispatch，权限 contents:read，macos-15 ARM64，Cargo jobs=2、顺序构建 core/Runtime。中枢负责 dispatch；工作流会记录 run URL、job、attempt、checkout HEAD、runner、Xcode/SDK，失败也上传日志与逐文件 SHA256 artifact manifest，产物完整与否由 verdict.json 标识，不以上传成功当通过。
 
 [准备脚本](prepare-macos-product.py)只接受归档 LLVM 23.1.7_1 arm64_sequoia bottle 的 SHA256 与 23A 工具内容摘要；缺少时直接从固定 GHCR blob 获取并校验，不滚动 brew install/upgrade。源码按固定 commit 物化，重现 CMake+只观测补丁，复核补丁、282 文件及应用后树身份；重建插件后将本次受控插件/链接器/依赖清单编译进本 checkout 的核心并归档该 CI-local manifest。只允许固定 bottle 与 OS 动态依赖，其他依赖不匹配直接失败，不动态接受未知版本。该清单生成是隔离 CI 工具交付步骤，不是产品运行时任意插件入口。
 

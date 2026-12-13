@@ -1,10 +1,13 @@
 {
   "macos": {
-    "workflow": ".github/workflows/23b-macos-probe.yml",
+    "workflow": ".github/workflows/ollvm-probe.yml",
     "dispatch": "pending central",
     "executed": false,
     "actionlint": "pass",
-    "product_cli_assertions": "prepared, not passed"
+    "product_cli_assertions": "prepared, not passed",
+    "job": "product-arm64",
+    "superseded_unregistered_workflow": "23b-macos-probe.yml removed in FIX2 after dispatch 404",
+    "dispatch_command": "gh workflow run ollvm-probe.yml --ref codex/23a-ollvm-probe"
   },
   "windows_linux": {
     "rows_per_platform": 96,
