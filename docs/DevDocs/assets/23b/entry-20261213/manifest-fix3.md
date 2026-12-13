@@ -1,5 +1,13 @@
 # 23B-1-FIX2/3：observer 清单与 COFF/map
 
+## run 49146022774：严格 LF 补丁准备修复
+
+中枢报告该 run 在 CMake 补丁应用失败。旧 prepare-observer 强制 `git archive -c core.autocrlf=true`，令补丁输入成为 CRLF；其非仓库目录又隐含使用宿主 git apply 配置，macOS 与 Windows 的补丁上下文行为不同。现改为与 23A 成功路径一致的固定 fetch/checkout：目标独占 Git 仓库显式 `core.autocrlf=false`、`core.eol=lf`，fetch 固定 commit 后 detached checkout；先逐项核验 282 个 Git blob SHA256，再依次 `git apply --check`、`git apply` 归档 CMake 补丁及归档 observation 补丁。不再依赖 archive/autocrlf，不重新拼造观察代码，不使用 `--ignore-whitespace` 或其他宽松匹配。
+
+Windows 本地 macOS 等价 LF 树和 WSL 原生 LF 树均实际通过严格应用，两边 [materialization identity](fix3-lf-materialization.json) 完全一致，LF 应用后内容树为 `33ee3d779686e2b990aa184ae548b53a61de541bc01e4f84777bfb0e627babeb`。两个归档补丁均原本 LF，应用副本摘要与归档摘要相同。应用补丁后，另一步显式恢复原已验证物化规则：六个观察文件保持 LF；其余文本按已归档物料恢复 CRLF，原字节已匹配的二进制不转码；每个最终文件长度与 SHA256 必须精确匹配现有 source-files.json，否则失败。该步骤发生在严格补丁应用之后，不掩盖上下文差异。
+
+最终 282 文件清单、source-identity、补丁摘要、应用后物化树摘要均不变，因此 observer manifest 无需重生成，Windows/Linux 已通过的构建身份和结果保留。macOS prepare 同时显式设置 LF fetch/checkout，并归档 materialization-identity.json 到 artifact。macOS 真机执行仍待中枢重新 dispatch，本机验证不冒充 macOS 成功。本次仅修改两个准备脚本及回执，不改产品、Runtime/ABI/registry/根 README，不 commit/push。
+
 ## 失败归因与身份边界
 
 [run 49143538600](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/49143538600)，attempt 1、product-arm64、HEAD `456543dfb37427ac40e56aec425277d62edfe632`，prepare 在 `sdk-tool` 摘要处失败；下载的 prepare.log 确认发生于插件构建之前，sdk-tool 是 `llvm-config`。因此不能将这次失败仅归因为统计插件 SHA256；不接受 runner 上同版本不同字节，也不删校验后继续。

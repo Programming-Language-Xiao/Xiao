@@ -1,0 +1,34 @@
+{
+  "commit": "fd20aaf2f8a14097b16552c0f8d7422cbe6105f1",
+  "checkout": "git init; core.autocrlf=false; core.eol=lf; fetch fixed commit; checkout --detach FETCH_HEAD",
+  "patches": [
+    {
+      "path": "xollvm-cmake.patch",
+      "archived_sha256": "f54a85cd868fb7717d25e1a6ca3d8bac07d86aeefbcb05634dd78cc321ae6c2b",
+      "lf_application_sha256": "f54a85cd868fb7717d25e1a6ca3d8bac07d86aeefbcb05634dd78cc321ae6c2b"
+    },
+    {
+      "path": "xollvm-observation.patch",
+      "archived_sha256": "59848628553611302b3f3517b2670538698e99ebe2517389e9d236c1f8e5e329",
+      "lf_application_sha256": "59848628553611302b3f3517b2670538698e99ebe2517389e9d236c1f8e5e329"
+    }
+  ],
+  "strict_apply": true,
+  "ignore_whitespace": false,
+  "lf_tree_sha256": "33ee3d779686e2b990aa184ae548b53a61de541bc01e4f84777bfb0e627babeb",
+  "final_materialization": "explicit CRLF for unchanged files including CMake, LF for six observation files; after strict LF patch application",
+  "final_identity": {
+    "commit": "fd20aaf2f8a14097b16552c0f8d7422cbe6105f1",
+    "baseline_tree": "c18e4bc9fc2b770f7957dbbedddb15b32c7910ed",
+    "files": 282,
+    "patch_order": [
+      "23A xollvm-cmake.patch",
+      "23B xollvm-observation.patch"
+    ],
+    "observation_patch_sha256": "59848628553611302b3f3517b2670538698e99ebe2517389e9d236c1f8e5e329",
+    "applied_content_tree_sha256": "4f5272bc396043942f33bb77617eb16d595a5b57ca01aa01e5c002d12014d3dc",
+    "manifest_sha256": "7df20a09919dd8ad86fdc7f5bbcf6deebbfb54d9630d2a7620241aaa79e28c3e",
+    "independent_review": "pending",
+    "source_risk_acceptance": "23A entry-20261213-fix2/source-risk-acceptance.json; 236 unproven; not extended provenance proof"
+  }
+}

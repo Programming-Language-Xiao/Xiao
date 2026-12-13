@@ -40,7 +40,10 @@ def main():
     assert run(str(sdk/"bin/llvm-config"),"--version")=="23.1.7"
     source=work/"fixed-source"
     subprocess.run(["git","init",str(source)],check=True)
+    subprocess.run(["git","-C",str(source),"config","core.autocrlf","false"],check=True)
+    subprocess.run(["git","-C",str(source),"config","core.eol","lf"],check=True)
     subprocess.run(["git","-C",str(source),"fetch","--depth=1","https://github.com/und3ath/xollvm.git","fd20aaf2f8a14097b16552c0f8d7422cbe6105f1"],check=True)
+    subprocess.run(["git","-C",str(source),"checkout","--detach","FETCH_HEAD"],check=True)
     subprocess.run([sys.executable,str(recipe/"prepare-observer.py"),"--source",str(source),"--destination",str(work/"observed-source"),"--receipt",str(receipt),"--cmake-patch",str(old/"xollvm-cmake.patch")],check=True)
     expected=json.loads((recipe/"source-identity.json").read_text());actual=json.loads((receipt/"source-identity.json").read_text())
     assert actual==expected,"observation patch/source drift"
