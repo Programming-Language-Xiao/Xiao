@@ -1,0 +1,28 @@
+{
+  "macos": {
+    "workflow": ".github/workflows/23b-macos-probe.yml",
+    "dispatch": "pending central",
+    "executed": false,
+    "actionlint": "pass",
+    "product_cli_assertions": "prepared, not passed"
+  },
+  "windows_linux": {
+    "rows_per_platform": 96,
+    "obfuscated_success_per_platform": 31,
+    "zero_effect_rejections_per_platform": 48,
+    "budget_rejections_per_platform": 5,
+    "baseline_success_per_platform": 12,
+    "real_runtime_bytes_replayed": true,
+    "real_opt_fault_processes_per_platform": 4
+  },
+  "cli_env_obfuscation": {
+    "windows": "blocked X11-PROTOCOL-007; failures retained",
+    "macos": "unexecuted",
+    "localized_backend_error": "Windows COFF link evidence verification: MSVC link map or image identity invalid; no bypass applied"
+  },
+  "all_material_cache_matrix": "not complete; runtime and link-input actual changes added",
+  "independent_review": "pending",
+  "full_23b_acceptance": false,
+  "commit_push": false,
+  "runtime_abi_registry_root_readme_changes": false
+}

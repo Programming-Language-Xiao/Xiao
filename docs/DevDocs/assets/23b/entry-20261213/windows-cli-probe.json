@@ -1,0 +1,44 @@
+{
+  "scope": "actual-xiao-build-cli",
+  "core_sha256": "af1a860592ef357cc8d5e20a9fad11963da60e1ec3bbc06ffa7f005a5f445d4a",
+  "runtime_sha256": "c38fc9a42c1bd6aa4c4e1d889cbf271c88c2d90348f37c6805e2c0f5f2e2acb0",
+  "records": [
+    {
+      "case": "control-O0-plain",
+      "level": 0,
+      "passes": [],
+      "exit": 0,
+      "code": null,
+      "stage": null,
+      "stdout_hex": "300a300a310a310a",
+      "stderr_hex": "",
+      "runtime_exit": 0
+    },
+    {
+      "case": "control-O0-fla",
+      "level": 0,
+      "passes": [
+        "fla"
+      ],
+      "exit": 0,
+      "code": null,
+      "stage": null,
+      "semantic_equal": true,
+      "exe_sha256": "e7c2fa3baac1cbe75af1ea3c3f3005a38d7d5b286cff3b0440fe4128034eb1c8",
+      "identity_readback": true,
+      "cache_hit": false,
+      "stdout_hex": "300a300a310a310a",
+      "stderr_hex": "",
+      "runtime_exit": 0
+    },
+    {
+      "case": "denied-O0-plain",
+      "level": 0,
+      "passes": [],
+      "exit": 2,
+      "code": "X11-PROTOCOL-007",
+      "stage": "build"
+    }
+  ],
+  "complete": false
+}

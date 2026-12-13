@@ -1,0 +1,808 @@
+{
+  "records": [
+    {
+      "case": "control-O0-plain-1",
+      "code": null,
+      "stage": null,
+      "stdout_hex": "300a300a310a310a",
+      "stderr_hex": "",
+      "runtime_exit": 0,
+      "exe_sha256": "f1987f9de61e5b7c54e8dfac719afb7e52bbb2aecf32da96e0ceccefb3c48949",
+      "golden_equal": true
+    },
+    {
+      "case": "control-O0-sub-1",
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true
+    },
+    {
+      "case": "control-O0-bcf-1",
+      "code": null,
+      "stage": null,
+      "stdout_hex": "300a300a310a310a",
+      "stderr_hex": "",
+      "runtime_exit": 0,
+      "exe_sha256": "f49a8a381c67fe4cceda1aa58e6c6ba523eb0b5b653b3f5a82426058362ed06a",
+      "golden_equal": true
+    },
+    {
+      "case": "control-O0-sub-bcf-1",
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true
+    },
+    {
+      "case": "control-O0-fla-1",
+      "code": null,
+      "stage": null,
+      "stdout_hex": "300a300a310a310a",
+      "stderr_hex": "",
+      "runtime_exit": 0,
+      "exe_sha256": "575a55853c2f25995aff8f0f1ad684226dc69465ae273c995f19a9f9d66379f0",
+      "golden_equal": true
+    },
+    {
+      "case": "control-O0-sub-fla-1",
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true
+    },
+    {
+      "case": "control-O0-bcf-fla-1",
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size",
+      "old_preserved": true,
+      "no_new_ir": true
+    },
+    {
+      "case": "control-O0-sub-bcf-fla-1",
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true
+    },
+    {
+      "case": "control-O1-plain-1",
+      "code": null,
+      "stage": null,
+      "stdout_hex": "300a300a310a310a",
+      "stderr_hex": "",
+      "runtime_exit": 0,
+      "exe_sha256": "30bf340b8e1194804b1bb0be9ebf0a70fc5566b001e74f468840fddfca1f1c42",
+      "golden_equal": true
+    },
+    {
+      "case": "control-O1-sub-1",
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true
+    },
+    {
+      "case": "control-O1-bcf-1",
+      "code": null,
+      "stage": null,
+      "stdout_hex": "300a300a310a310a",
+      "stderr_hex": "",
+      "runtime_exit": 0,
+      "exe_sha256": "50c89b4a34305730f313cc61d2c01f01dc9419c2f1788f693c428efb1b87d90d",
+      "golden_equal": true
+    },
+    {
+      "case": "control-O1-sub-bcf-1",
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true
+    },
+    {
+      "case": "control-O1-fla-1",
+      "code": null,
+      "stage": null,
+      "stdout_hex": "300a300a310a310a",
+      "stderr_hex": "",
+      "runtime_exit": 0,
+      "exe_sha256": "6554567d16878849e2f06eba69cd84d86d41cbc1fbf0777b7f31bf0587fad6be",
+      "golden_equal": true
+    },
+    {
+      "case": "control-O1-sub-fla-1",
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true
+    },
+    {
+      "case": "control-O1-bcf-fla-1",
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size",
+      "old_preserved": true,
+      "no_new_ir": true
+    },
+    {
+      "case": "control-O1-sub-bcf-fla-1",
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true
+    },
+    {
+      "case": "control-O2-plain-1",
+      "code": null,
+      "stage": null,
+      "stdout_hex": "300a300a310a310a",
+      "stderr_hex": "",
+      "runtime_exit": 0,
+      "exe_sha256": "2e607474e2754f6c49ec941ab9d06e950d16576699cff0ed48f16a83f9c04f5d",
+      "golden_equal": true
+    },
+    {
+      "case": "control-O2-sub-1",
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true
+    },
+    {
+      "case": "control-O2-bcf-1",
+      "code": null,
+      "stage": null,
+      "stdout_hex": "300a300a310a310a",
+      "stderr_hex": "",
+      "runtime_exit": 0,
+      "exe_sha256": "910ca5b5afbb5d6126dbc2bc42e27141d103cd768b0e0b316c98fd804287e4ca",
+      "golden_equal": true
+    },
+    {
+      "case": "control-O2-sub-bcf-1",
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true
+    },
+    {
+      "case": "control-O2-fla-1",
+      "code": null,
+      "stage": null,
+      "stdout_hex": "300a300a310a310a",
+      "stderr_hex": "",
+      "runtime_exit": 0,
+      "exe_sha256": "c4a959be8559d4fc0890e8baf1eebe26a8209e85e9d0644a37fada1173c37e3c",
+      "golden_equal": true
+    },
+    {
+      "case": "control-O2-sub-fla-1",
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true
+    },
+    {
+      "case": "control-O2-bcf-fla-1",
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size",
+      "old_preserved": true,
+      "no_new_ir": true
+    },
+    {
+      "case": "control-O2-sub-bcf-fla-1",
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true
+    },
+    {
+      "case": "control-O3-plain-1",
+      "code": null,
+      "stage": null,
+      "stdout_hex": "300a300a310a310a",
+      "stderr_hex": "",
+      "runtime_exit": 0,
+      "exe_sha256": "de98ba67a5172daf96aa0c5dcfacc41e8adc5f64c33d4f8825627be2b0231d29",
+      "golden_equal": true
+    },
+    {
+      "case": "control-O3-sub-1",
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true
+    },
+    {
+      "case": "control-O3-bcf-1",
+      "code": null,
+      "stage": null,
+      "stdout_hex": "300a300a310a310a",
+      "stderr_hex": "",
+      "runtime_exit": 0,
+      "exe_sha256": "8b1c9a2eb11266a5752e34eabd18fc6f62c36c391b7fd213fa83a87c5f6d1987",
+      "golden_equal": true
+    },
+    {
+      "case": "control-O3-sub-bcf-1",
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true
+    },
+    {
+      "case": "control-O3-fla-1",
+      "code": null,
+      "stage": null,
+      "stdout_hex": "300a300a310a310a",
+      "stderr_hex": "",
+      "runtime_exit": 0,
+      "exe_sha256": "113b87aa8dbfb832c3017d2db7a76145315aaed15e51559291c92fad23c7f378",
+      "golden_equal": true
+    },
+    {
+      "case": "control-O3-sub-fla-1",
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true
+    },
+    {
+      "case": "control-O3-bcf-fla-1",
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size",
+      "old_preserved": true,
+      "no_new_ir": true
+    },
+    {
+      "case": "control-O3-sub-bcf-fla-1",
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true
+    },
+    {
+      "case": "denied-O0-plain-1",
+      "code": null,
+      "stage": null,
+      "stdout_hex": "",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303236206d6573736167655f69643d72756e74696d652e6361706162696c6974795f756e617661696c61626c6520706172616d733d7b7d207370616e3d302e2e323320657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3032365d3a207468652063757272656e74206361706162696c69747920636f6e7465787420646f6573206e6f7420616c6c6f7720746869732065787465726e616c206f7065726174696f6e0a617420627974657320302e2e32330a",
+      "runtime_exit": 3,
+      "exe_sha256": "ea45db79e74d82fe994d579dc7fd3b6795bab77f6298c0a5739141479a9462de",
+      "golden_equal": true
+    },
+    {
+      "case": "denied-O0-sub-1",
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true
+    },
+    {
+      "case": "denied-O0-bcf-1",
+      "code": null,
+      "stage": null,
+      "stdout_hex": "",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303236206d6573736167655f69643d72756e74696d652e6361706162696c6974795f756e617661696c61626c6520706172616d733d7b7d207370616e3d302e2e323320657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3032365d3a207468652063757272656e74206361706162696c69747920636f6e7465787420646f6573206e6f7420616c6c6f7720746869732065787465726e616c206f7065726174696f6e0a617420627974657320302e2e32330a",
+      "runtime_exit": 3,
+      "exe_sha256": "b70cafbed1d4458878675f040ce478514eee2b94c000b3e1152b273034c0f9c9",
+      "golden_equal": true
+    },
+    {
+      "case": "denied-O0-sub-bcf-1",
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true
+    },
+    {
+      "case": "denied-O0-fla-1",
+      "code": null,
+      "stage": null,
+      "stdout_hex": "",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303236206d6573736167655f69643d72756e74696d652e6361706162696c6974795f756e617661696c61626c6520706172616d733d7b7d207370616e3d302e2e323320657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3032365d3a207468652063757272656e74206361706162696c69747920636f6e7465787420646f6573206e6f7420616c6c6f7720746869732065787465726e616c206f7065726174696f6e0a617420627974657320302e2e32330a",
+      "runtime_exit": 3,
+      "exe_sha256": "f9fcb3a957b14378ce47d106086f7e32e27f4a0d1cacddf3e0d78c8dce6b4a83",
+      "golden_equal": true
+    },
+    {
+      "case": "denied-O0-sub-fla-1",
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true
+    },
+    {
+      "case": "denied-O0-bcf-fla-1",
+      "code": null,
+      "stage": null,
+      "stdout_hex": "",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303236206d6573736167655f69643d72756e74696d652e6361706162696c6974795f756e617661696c61626c6520706172616d733d7b7d207370616e3d302e2e323320657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3032365d3a207468652063757272656e74206361706162696c69747920636f6e7465787420646f6573206e6f7420616c6c6f7720746869732065787465726e616c206f7065726174696f6e0a617420627974657320302e2e32330a",
+      "runtime_exit": 3,
+      "exe_sha256": "5274c1eac9a03df94a39e3eec7bdd9fb244911744624388d1ac03eb5cba5bff8",
+      "golden_equal": true
+    },
+    {
+      "case": "denied-O0-sub-bcf-fla-1",
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true
+    },
+    {
+      "case": "denied-O1-plain-1",
+      "code": null,
+      "stage": null,
+      "stdout_hex": "",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303236206d6573736167655f69643d72756e74696d652e6361706162696c6974795f756e617661696c61626c6520706172616d733d7b7d207370616e3d302e2e323320657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3032365d3a207468652063757272656e74206361706162696c69747920636f6e7465787420646f6573206e6f7420616c6c6f7720746869732065787465726e616c206f7065726174696f6e0a617420627974657320302e2e32330a",
+      "runtime_exit": 3,
+      "exe_sha256": "1f68fe01ecce51fe1308f4a1a76bbbe3ff8c18f571d46089522f717ac08fa076",
+      "golden_equal": true
+    },
+    {
+      "case": "denied-O1-sub-1",
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true
+    },
+    {
+      "case": "denied-O1-bcf-1",
+      "code": null,
+      "stage": null,
+      "stdout_hex": "",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303236206d6573736167655f69643d72756e74696d652e6361706162696c6974795f756e617661696c61626c6520706172616d733d7b7d207370616e3d302e2e323320657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3032365d3a207468652063757272656e74206361706162696c69747920636f6e7465787420646f6573206e6f7420616c6c6f7720746869732065787465726e616c206f7065726174696f6e0a617420627974657320302e2e32330a",
+      "runtime_exit": 3,
+      "exe_sha256": "d22741919e6aad07297b05d75527d2ef6db6ded89bcc2900590e91b394a16587",
+      "golden_equal": true
+    },
+    {
+      "case": "denied-O1-sub-bcf-1",
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true
+    },
+    {
+      "case": "denied-O1-fla-1",
+      "code": null,
+      "stage": null,
+      "stdout_hex": "",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303236206d6573736167655f69643d72756e74696d652e6361706162696c6974795f756e617661696c61626c6520706172616d733d7b7d207370616e3d302e2e323320657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3032365d3a207468652063757272656e74206361706162696c69747920636f6e7465787420646f6573206e6f7420616c6c6f7720746869732065787465726e616c206f7065726174696f6e0a617420627974657320302e2e32330a",
+      "runtime_exit": 3,
+      "exe_sha256": "e866d8ced48ed7c214145310d7f8c250106f428023fb49d792535e5f423c4e46",
+      "golden_equal": true
+    },
+    {
+      "case": "denied-O1-sub-fla-1",
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true
+    },
+    {
+      "case": "denied-O1-bcf-fla-1",
+      "code": null,
+      "stage": null,
+      "stdout_hex": "",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303236206d6573736167655f69643d72756e74696d652e6361706162696c6974795f756e617661696c61626c6520706172616d733d7b7d207370616e3d302e2e323320657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3032365d3a207468652063757272656e74206361706162696c69747920636f6e7465787420646f6573206e6f7420616c6c6f7720746869732065787465726e616c206f7065726174696f6e0a617420627974657320302e2e32330a",
+      "runtime_exit": 3,
+      "exe_sha256": "52c6f5d6c362287787970d6d84f2a2601fb3ee3f30b900524f9b11a5bed271e1",
+      "golden_equal": true
+    },
+    {
+      "case": "denied-O1-sub-bcf-fla-1",
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true
+    },
+    {
+      "case": "denied-O2-plain-1",
+      "code": null,
+      "stage": null,
+      "stdout_hex": "",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303236206d6573736167655f69643d72756e74696d652e6361706162696c6974795f756e617661696c61626c6520706172616d733d7b7d207370616e3d302e2e323320657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3032365d3a207468652063757272656e74206361706162696c69747920636f6e7465787420646f6573206e6f7420616c6c6f7720746869732065787465726e616c206f7065726174696f6e0a617420627974657320302e2e32330a",
+      "runtime_exit": 3,
+      "exe_sha256": "eab7abad83abfe0441f3751fdb205212a75d565aa44eb4cf2aefcebe682c1544",
+      "golden_equal": true
+    },
+    {
+      "case": "denied-O2-sub-1",
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true
+    },
+    {
+      "case": "denied-O2-bcf-1",
+      "code": null,
+      "stage": null,
+      "stdout_hex": "",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303236206d6573736167655f69643d72756e74696d652e6361706162696c6974795f756e617661696c61626c6520706172616d733d7b7d207370616e3d302e2e323320657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3032365d3a207468652063757272656e74206361706162696c69747920636f6e7465787420646f6573206e6f7420616c6c6f7720746869732065787465726e616c206f7065726174696f6e0a617420627974657320302e2e32330a",
+      "runtime_exit": 3,
+      "exe_sha256": "4bf8c925dd829fdb78a92a8e99e66fcb261ee949db197c37ecbe7cf49092b36d",
+      "golden_equal": true
+    },
+    {
+      "case": "denied-O2-sub-bcf-1",
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true
+    },
+    {
+      "case": "denied-O2-fla-1",
+      "code": null,
+      "stage": null,
+      "stdout_hex": "",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303236206d6573736167655f69643d72756e74696d652e6361706162696c6974795f756e617661696c61626c6520706172616d733d7b7d207370616e3d302e2e323320657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3032365d3a207468652063757272656e74206361706162696c69747920636f6e7465787420646f6573206e6f7420616c6c6f7720746869732065787465726e616c206f7065726174696f6e0a617420627974657320302e2e32330a",
+      "runtime_exit": 3,
+      "exe_sha256": "a804f580ba83685a03737974e2b8503cd553016d845566f64248c6203c36ac54",
+      "golden_equal": true
+    },
+    {
+      "case": "denied-O2-sub-fla-1",
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true
+    },
+    {
+      "case": "denied-O2-bcf-fla-1",
+      "code": null,
+      "stage": null,
+      "stdout_hex": "",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303236206d6573736167655f69643d72756e74696d652e6361706162696c6974795f756e617661696c61626c6520706172616d733d7b7d207370616e3d302e2e323320657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3032365d3a207468652063757272656e74206361706162696c69747920636f6e7465787420646f6573206e6f7420616c6c6f7720746869732065787465726e616c206f7065726174696f6e0a617420627974657320302e2e32330a",
+      "runtime_exit": 3,
+      "exe_sha256": "e2f8df15e21770a4a8e663c7d01e61183d33d118e12abfd2b6d7450449b57c2e",
+      "golden_equal": true
+    },
+    {
+      "case": "denied-O2-sub-bcf-fla-1",
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true
+    },
+    {
+      "case": "denied-O3-plain-1",
+      "code": null,
+      "stage": null,
+      "stdout_hex": "",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303236206d6573736167655f69643d72756e74696d652e6361706162696c6974795f756e617661696c61626c6520706172616d733d7b7d207370616e3d302e2e323320657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3032365d3a207468652063757272656e74206361706162696c69747920636f6e7465787420646f6573206e6f7420616c6c6f7720746869732065787465726e616c206f7065726174696f6e0a617420627974657320302e2e32330a",
+      "runtime_exit": 3,
+      "exe_sha256": "058a8d7f2bfca24ef0ff461c32ef0618b0d828363d4ca1b003a9f94f5f5577e1",
+      "golden_equal": true
+    },
+    {
+      "case": "denied-O3-sub-1",
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true
+    },
+    {
+      "case": "denied-O3-bcf-1",
+      "code": null,
+      "stage": null,
+      "stdout_hex": "",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303236206d6573736167655f69643d72756e74696d652e6361706162696c6974795f756e617661696c61626c6520706172616d733d7b7d207370616e3d302e2e323320657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3032365d3a207468652063757272656e74206361706162696c69747920636f6e7465787420646f6573206e6f7420616c6c6f7720746869732065787465726e616c206f7065726174696f6e0a617420627974657320302e2e32330a",
+      "runtime_exit": 3,
+      "exe_sha256": "ce3e589dd5191f0c3dd5365d526321c9598524b36ea96e4eb0c1ef97de00bfc1",
+      "golden_equal": true
+    },
+    {
+      "case": "denied-O3-sub-bcf-1",
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true
+    },
+    {
+      "case": "denied-O3-fla-1",
+      "code": null,
+      "stage": null,
+      "stdout_hex": "",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303236206d6573736167655f69643d72756e74696d652e6361706162696c6974795f756e617661696c61626c6520706172616d733d7b7d207370616e3d302e2e323320657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3032365d3a207468652063757272656e74206361706162696c69747920636f6e7465787420646f6573206e6f7420616c6c6f7720746869732065787465726e616c206f7065726174696f6e0a617420627974657320302e2e32330a",
+      "runtime_exit": 3,
+      "exe_sha256": "da3451d8bf4117ff51c99442d92fca6554bd09abaa0f31f1963ca367821adf03",
+      "golden_equal": true
+    },
+    {
+      "case": "denied-O3-sub-fla-1",
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true
+    },
+    {
+      "case": "denied-O3-bcf-fla-1",
+      "code": null,
+      "stage": null,
+      "stdout_hex": "",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303236206d6573736167655f69643d72756e74696d652e6361706162696c6974795f756e617661696c61626c6520706172616d733d7b7d207370616e3d302e2e323320657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3032365d3a207468652063757272656e74206361706162696c69747920636f6e7465787420646f6573206e6f7420616c6c6f7720746869732065787465726e616c206f7065726174696f6e0a617420627974657320302e2e32330a",
+      "runtime_exit": 3,
+      "exe_sha256": "ad8da82340cca8877823a4cd965e41e52c128e076d1df3acd59d163d0b701290",
+      "golden_equal": true
+    },
+    {
+      "case": "denied-O3-sub-bcf-fla-1",
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true
+    },
+    {
+      "case": "error-O0-plain-1",
+      "code": null,
+      "stage": null,
+      "stdout_hex": "",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303133206d6573736167655f69643d72756e74696d652e6469766973696f6e5f62795f7a65726f20706172616d733d7b226f70657261746f72223a205465787428222f2f22297d207370616e3d31362e2e323720657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3031335d3a206469766973696f6e206279207a65726f207768696c65206576616c756174696e67202f2f0a61742062797465732031362e2e32370a",
+      "runtime_exit": 3,
+      "exe_sha256": "5e42c00f3d65efd2c0cebf960cd3ad0f1f35ddbe5bd16f1cf8c90ccc6fa119d4",
+      "golden_equal": true
+    },
+    {
+      "case": "error-O0-sub-1",
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true
+    },
+    {
+      "case": "error-O0-bcf-1",
+      "code": null,
+      "stage": null,
+      "stdout_hex": "",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303133206d6573736167655f69643d72756e74696d652e6469766973696f6e5f62795f7a65726f20706172616d733d7b226f70657261746f72223a205465787428222f2f22297d207370616e3d31362e2e323720657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3031335d3a206469766973696f6e206279207a65726f207768696c65206576616c756174696e67202f2f0a61742062797465732031362e2e32370a",
+      "runtime_exit": 3,
+      "exe_sha256": "dd7a08ea1babfa3cfd3c748cbcd340efe8b220ca6448f87045ac40a100390cba",
+      "golden_equal": true
+    },
+    {
+      "case": "error-O0-sub-bcf-1",
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true
+    },
+    {
+      "case": "error-O0-fla-1",
+      "code": null,
+      "stage": null,
+      "stdout_hex": "",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303133206d6573736167655f69643d72756e74696d652e6469766973696f6e5f62795f7a65726f20706172616d733d7b226f70657261746f72223a205465787428222f2f22297d207370616e3d31362e2e323720657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3031335d3a206469766973696f6e206279207a65726f207768696c65206576616c756174696e67202f2f0a61742062797465732031362e2e32370a",
+      "runtime_exit": 3,
+      "exe_sha256": "985a38661504a1e9072250ade997a009251f1c7bbe47a1e9bed9cef4c39dccd7",
+      "golden_equal": true
+    },
+    {
+      "case": "error-O0-sub-fla-1",
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true
+    },
+    {
+      "case": "error-O0-bcf-fla-1",
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size",
+      "old_preserved": true,
+      "no_new_ir": true
+    },
+    {
+      "case": "error-O0-sub-bcf-fla-1",
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true
+    },
+    {
+      "case": "error-O1-plain-1",
+      "code": null,
+      "stage": null,
+      "stdout_hex": "",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303133206d6573736167655f69643d72756e74696d652e6469766973696f6e5f62795f7a65726f20706172616d733d7b226f70657261746f72223a205465787428222f2f22297d207370616e3d31362e2e323720657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3031335d3a206469766973696f6e206279207a65726f207768696c65206576616c756174696e67202f2f0a61742062797465732031362e2e32370a",
+      "runtime_exit": 3,
+      "exe_sha256": "49302f24a8bea878ebcee732eb96a2822efaa7e2acc5b2d91b288995fb78936d",
+      "golden_equal": true
+    },
+    {
+      "case": "error-O1-sub-1",
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true
+    },
+    {
+      "case": "error-O1-bcf-1",
+      "code": null,
+      "stage": null,
+      "stdout_hex": "",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303133206d6573736167655f69643d72756e74696d652e6469766973696f6e5f62795f7a65726f20706172616d733d7b226f70657261746f72223a205465787428222f2f22297d207370616e3d31362e2e323720657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3031335d3a206469766973696f6e206279207a65726f207768696c65206576616c756174696e67202f2f0a61742062797465732031362e2e32370a",
+      "runtime_exit": 3,
+      "exe_sha256": "45129451bc2d7a9c984a515002e03f0f1979ffe95a603cd5530c913e81211069",
+      "golden_equal": true
+    },
+    {
+      "case": "error-O1-sub-bcf-1",
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true
+    },
+    {
+      "case": "error-O1-fla-1",
+      "code": null,
+      "stage": null,
+      "stdout_hex": "",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303133206d6573736167655f69643d72756e74696d652e6469766973696f6e5f62795f7a65726f20706172616d733d7b226f70657261746f72223a205465787428222f2f22297d207370616e3d31362e2e323720657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3031335d3a206469766973696f6e206279207a65726f207768696c65206576616c756174696e67202f2f0a61742062797465732031362e2e32370a",
+      "runtime_exit": 3,
+      "exe_sha256": "e40dbd3b4d881f9d60399e3a0835344c606f55b166ef74813a5941b3e163b186",
+      "golden_equal": true
+    },
+    {
+      "case": "error-O1-sub-fla-1",
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true
+    },
+    {
+      "case": "error-O1-bcf-fla-1",
+      "code": null,
+      "stage": null,
+      "stdout_hex": "",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303133206d6573736167655f69643d72756e74696d652e6469766973696f6e5f62795f7a65726f20706172616d733d7b226f70657261746f72223a205465787428222f2f22297d207370616e3d31362e2e323720657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3031335d3a206469766973696f6e206279207a65726f207768696c65206576616c756174696e67202f2f0a61742062797465732031362e2e32370a",
+      "runtime_exit": 3,
+      "exe_sha256": "47f15bb53dece804ef087fedc52bc2588267b64c41b3b4bc3df0dcf499f9f9f2",
+      "golden_equal": true
+    },
+    {
+      "case": "error-O1-sub-bcf-fla-1",
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true
+    },
+    {
+      "case": "error-O2-plain-1",
+      "code": null,
+      "stage": null,
+      "stdout_hex": "",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303133206d6573736167655f69643d72756e74696d652e6469766973696f6e5f62795f7a65726f20706172616d733d7b226f70657261746f72223a205465787428222f2f22297d207370616e3d31362e2e323720657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3031335d3a206469766973696f6e206279207a65726f207768696c65206576616c756174696e67202f2f0a61742062797465732031362e2e32370a",
+      "runtime_exit": 3,
+      "exe_sha256": "4b79d82fd03062681312c580851ad6399462967026c0b608c0d0087f78704862",
+      "golden_equal": true
+    },
+    {
+      "case": "error-O2-sub-1",
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true
+    },
+    {
+      "case": "error-O2-bcf-1",
+      "code": null,
+      "stage": null,
+      "stdout_hex": "",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303133206d6573736167655f69643d72756e74696d652e6469766973696f6e5f62795f7a65726f20706172616d733d7b226f70657261746f72223a205465787428222f2f22297d207370616e3d31362e2e323720657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3031335d3a206469766973696f6e206279207a65726f207768696c65206576616c756174696e67202f2f0a61742062797465732031362e2e32370a",
+      "runtime_exit": 3,
+      "exe_sha256": "bff9e9bbd95d815b5bdbf2c6957dc3aedb274cb2704fc5bf0f451c1be95646f9",
+      "golden_equal": true
+    },
+    {
+      "case": "error-O2-sub-bcf-1",
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true
+    },
+    {
+      "case": "error-O2-fla-1",
+      "code": null,
+      "stage": null,
+      "stdout_hex": "",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303133206d6573736167655f69643d72756e74696d652e6469766973696f6e5f62795f7a65726f20706172616d733d7b226f70657261746f72223a205465787428222f2f22297d207370616e3d31362e2e323720657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3031335d3a206469766973696f6e206279207a65726f207768696c65206576616c756174696e67202f2f0a61742062797465732031362e2e32370a",
+      "runtime_exit": 3,
+      "exe_sha256": "cb27aa657584a1e23877ed171dfafc8b1e3af2bfc837d07897e3a4cf53b38c30",
+      "golden_equal": true
+    },
+    {
+      "case": "error-O2-sub-fla-1",
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true
+    },
+    {
+      "case": "error-O2-bcf-fla-1",
+      "code": null,
+      "stage": null,
+      "stdout_hex": "",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303133206d6573736167655f69643d72756e74696d652e6469766973696f6e5f62795f7a65726f20706172616d733d7b226f70657261746f72223a205465787428222f2f22297d207370616e3d31362e2e323720657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3031335d3a206469766973696f6e206279207a65726f207768696c65206576616c756174696e67202f2f0a61742062797465732031362e2e32370a",
+      "runtime_exit": 3,
+      "exe_sha256": "b846cee52a9d3d8a07191608aeffea330e06cbcee5b15a4f612a94e4e3de29bd",
+      "golden_equal": true
+    },
+    {
+      "case": "error-O2-sub-bcf-fla-1",
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true
+    },
+    {
+      "case": "error-O3-plain-1",
+      "code": null,
+      "stage": null,
+      "stdout_hex": "",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303133206d6573736167655f69643d72756e74696d652e6469766973696f6e5f62795f7a65726f20706172616d733d7b226f70657261746f72223a205465787428222f2f22297d207370616e3d31362e2e323720657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3031335d3a206469766973696f6e206279207a65726f207768696c65206576616c756174696e67202f2f0a61742062797465732031362e2e32370a",
+      "runtime_exit": 3,
+      "exe_sha256": "2e4f297fa8a0b91ec9097e98492673bdca07ccbadf385409101c2e3f25fe3461",
+      "golden_equal": true
+    },
+    {
+      "case": "error-O3-sub-1",
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true
+    },
+    {
+      "case": "error-O3-bcf-1",
+      "code": null,
+      "stage": null,
+      "stdout_hex": "",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303133206d6573736167655f69643d72756e74696d652e6469766973696f6e5f62795f7a65726f20706172616d733d7b226f70657261746f72223a205465787428222f2f22297d207370616e3d31362e2e323720657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3031335d3a206469766973696f6e206279207a65726f207768696c65206576616c756174696e67202f2f0a61742062797465732031362e2e32370a",
+      "runtime_exit": 3,
+      "exe_sha256": "3aff8f7ca26717bc3eaed973fc76ecaaca77b44fc5bd8a679c04a639815a9899",
+      "golden_equal": true
+    },
+    {
+      "case": "error-O3-sub-bcf-1",
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true
+    },
+    {
+      "case": "error-O3-fla-1",
+      "code": null,
+      "stage": null,
+      "stdout_hex": "",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303133206d6573736167655f69643d72756e74696d652e6469766973696f6e5f62795f7a65726f20706172616d733d7b226f70657261746f72223a205465787428222f2f22297d207370616e3d31362e2e323720657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3031335d3a206469766973696f6e206279207a65726f207768696c65206576616c756174696e67202f2f0a61742062797465732031362e2e32370a",
+      "runtime_exit": 3,
+      "exe_sha256": "2e2b49ffaa44a5c44acf07d0d336ed8d881c6b102f35a02688375322bb7cb451",
+      "golden_equal": true
+    },
+    {
+      "case": "error-O3-sub-fla-1",
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true
+    },
+    {
+      "case": "error-O3-bcf-fla-1",
+      "code": null,
+      "stage": null,
+      "stdout_hex": "",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303133206d6573736167655f69643d72756e74696d652e6469766973696f6e5f62795f7a65726f20706172616d733d7b226f70657261746f72223a205465787428222f2f22297d207370616e3d31362e2e323720657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3031335d3a206469766973696f6e206279207a65726f207768696c65206576616c756174696e67202f2f0a61742062797465732031362e2e32370a",
+      "runtime_exit": 3,
+      "exe_sha256": "dcc61442a458aa6491232db18ff74b76aa72168caf566db42e761459f4dc4661",
+      "golden_equal": true
+    },
+    {
+      "case": "error-O3-sub-bcf-fla-1",
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true
+    }
+  ],
+  "complete": true,
+  "matrix_sha256": "d8fc40039f797986229f1d9611ed101c6d46c35529db97c689037409ef19f5d4",
+  "scope": "actual-published-executable-rerun"
+}

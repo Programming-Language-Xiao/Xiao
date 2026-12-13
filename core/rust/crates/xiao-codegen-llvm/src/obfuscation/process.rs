@@ -101,9 +101,6 @@ pub(crate) fn run(command: &mut Command, deadline: Instant, stage: &'static str)
         use std::os::windows::process::CommandExt;
         command.creation_flags(windows_sys::Win32::System::Threading::CREATE_SUSPENDED);
     }
-    // macOS resource enforcement is not yet verified; never run an unbounded candidate.
-    #[cfg(target_os = "macos")]
-    return Err(failure(7, "macos-resource-monitor-unverified"));
     command.stdout(Stdio::piped()).stderr(Stdio::piped());
     let mut child = command.spawn().map_err(|_| failure(2, stage))?;
     #[cfg(windows)]
@@ -149,6 +146,20 @@ pub(crate) fn run(command: &mut Command, deadline: Instant, stage: &'static str)
             #[cfg(target_os = "linux")]
             {
                 exceeded |= rss(child.id()) > RSS_BYTES;
+            }
+            #[cfg(target_os = "macos")]
+            {
+                // ps reports resident KiB. Include every descendant in our isolated group;
+                // a failed monitor is a resource-policy failure, never an unlimited run.
+                let measured = Command::new("/bin/ps")
+                    .args(["-axo", "pgid=,rss="])
+                    .env_clear()
+                    .output()
+                    .ok()
+                    .filter(|o| o.status.success())
+                    .and_then(|o| String::from_utf8(o.stdout).ok())
+                    .and_then(|text| group_rss(&text, child.id()));
+                exceeded |= measured.is_none_or(|bytes| bytes > RSS_BYTES);
             }
             #[cfg(windows)]
             unsafe {
@@ -216,4 +227,27 @@ pub(crate) fn run(command: &mut Command, deadline: Instant, stage: &'static str)
             stderr,
         })
     })
+}
+
+#[cfg(any(target_os = "macos", test))]
+fn group_rss(text: &str, group: u32) -> Option<u64> {
+    let mut total = 0u64;
+    for line in text.lines().filter(|line| !line.trim().is_empty()) {
+        let mut fields = line.split_whitespace();
+        let id = fields.next()?.parse::<u32>().ok()?;
+        let kib = fields.next()?.parse::<u64>().ok()?;
+        if id == group {
+            total = total.checked_add(kib.checked_mul(1024)?)?;
+        }
+    }
+    Some(total)
+}
+
+#[cfg(test)]
+mod monitor_tests {
+    #[test]
+    fn group_measurement_sums_children_and_rejects_bad_output() {
+        assert_eq!(super::group_rss(" 12 10\n12 20\n13 999\n", 12), Some(30720));
+        assert_eq!(super::group_rss("12 unavailable", 12), None);
+    }
 }

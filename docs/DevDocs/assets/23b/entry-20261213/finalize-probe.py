@@ -1,0 +1,17 @@
+"""Persist immutable run identity and hash every uploaded evidence file, even on failure."""
+import argparse,hashlib,json,os,pathlib,subprocess
+p=argparse.ArgumentParser();p.add_argument("--initialize");p.add_argument("--finalize");a=p.parse_args()
+root=pathlib.Path(a.initialize or a.finalize);root.mkdir(parents=True,exist_ok=True)
+if a.initialize:
+    keys=["GITHUB_RUN_ID","GITHUB_RUN_ATTEMPT","GITHUB_JOB","GITHUB_SHA","GITHUB_REF","GITHUB_REPOSITORY","RUNNER_OS","RUNNER_ARCH","ImageOS","ImageVersion"]
+    data={k:os.environ.get(k) for k in keys};data["checkout_head"]=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip()
+    data["run_url"]="https://github.com/"+os.environ["GITHUB_REPOSITORY"]+"/actions/runs/"+os.environ["GITHUB_RUN_ID"]
+    (root/"run.json").write_text(json.dumps(data,indent=2)+"\n")
+else:
+    product=root/"product.json";product_passed=product.exists() and json.loads(product.read_text()).get("complete") is True
+    faults=root/"real-opt-faults.json";faults_passed=faults.exists() and json.loads(faults.read_text()).get("complete") is True
+    passed=product_passed and faults_passed
+    (root/"verdict.json").write_text(json.dumps(dict(product_complete=product_passed,real_opt_faults_complete=faults_passed,all_required_probes_complete=passed,release_ready=False,independent_review="pending"),indent=2)+"\n")
+    files=[dict(path=str(f.relative_to(root)),bytes=f.stat().st_size,sha256=hashlib.sha256(f.read_bytes()).hexdigest()) for f in sorted(root.rglob("*")) if f.is_file() and f.name!="artifact-manifest.json"]
+    (root/"artifact-manifest.json").write_text(json.dumps(files,indent=2)+"\n")
+    if not passed:raise SystemExit("product probe incomplete/failed; evidence preserved")

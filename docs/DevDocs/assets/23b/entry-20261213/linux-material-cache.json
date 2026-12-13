@@ -1,0 +1,29 @@
+{
+  "records": [
+    {
+      "case": "initial",
+      "cache_hit": false,
+      "identity": "40df4c6461d408c85717e82b89463de586a3340b1956e7295d6b2a9129be95d3",
+      "golden_equal": true
+    },
+    {
+      "case": "same-inputs",
+      "cache_hit": true,
+      "identity": "40df4c6461d408c85717e82b89463de586a3340b1956e7295d6b2a9129be95d3",
+      "golden_equal": true
+    },
+    {
+      "case": "runtime-content-change",
+      "cache_hit": false,
+      "identity": "c0c63d5eb639aee5f60694f55e8d73fc78e07e65c4e07e4ea7f0f654c2956385",
+      "golden_equal": true
+    },
+    {
+      "case": "runtime-restored",
+      "cache_hit": true,
+      "identity": "40df4c6461d408c85717e82b89463de586a3340b1956e7295d6b2a9129be95d3",
+      "golden_equal": true
+    }
+  ],
+  "complete": false
+}

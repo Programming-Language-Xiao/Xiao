@@ -1,0 +1,66 @@
+name: 23B macOS real product probe
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: 23b-macos-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  product-arm64:
+    runs-on: macos-15
+    timeout-minutes: 120
+    env:
+      CARGO_BUILD_JOBS: 2
+      CARGO_INCREMENTAL: 0
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@1.96.0
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+      - name: Initialize isolated paths and run identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf 'OBF_WORK=%s/23b-work\nOBF_RECEIPT=%s/23b-receipt\nCARGO_TARGET_DIR=%s/23b-target\n' "$RUNNER_TEMP" "$RUNNER_TEMP" "$RUNNER_TEMP" >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/23b-receipt"
+          python3 docs/DevDocs/assets/23b/entry-20261213/finalize-probe.py --initialize "$RUNNER_TEMP/23b-receipt"
+      - name: Prepare frozen LLVM bottle and observed plugin
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 docs/DevDocs/assets/23b/entry-20261213/prepare-macos-product.py > "$OBF_RECEIPT/prepare.log" 2>&1
+      - name: Build this checkout and its Runtime sequentially
+        shell: bash
+        run: |
+          set -euo pipefail
+          bun install --frozen-lockfile
+          cargo build --locked --manifest-path core/rust/Cargo.toml --config profile.dev.package.sha2.opt-level=3 -p xiao-driver --bin xiao-core -j 2 > "$OBF_RECEIPT/core-build.log" 2>&1
+          cargo build --locked --release --manifest-path core/rust/Cargo.toml -p xiao-runtime --lib -j 2 > "$OBF_RECEIPT/runtime-build.log" 2>&1
+          cargo test --locked --manifest-path core/rust/Cargo.toml --config profile.dev.package.sha2.opt-level=3 -p xiao-codegen-llvm --lib obfuscation -j 2 > "$OBF_RECEIPT/resource-tests.log" 2>&1
+      - name: Actual xiao build CLI matrix, seeds, cache and fail closed
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 docs/DevDocs/assets/23b/entry-20261213/probe-cli.py --core "$CARGO_TARGET_DIR/debug/xiao-core" --runtime "$CARGO_TARGET_DIR/release/libxiao_runtime.a" --sdk "$OBF_SDK" --manifest "$GITHUB_WORKSPACE/core/rust/crates/xiao-codegen-llvm/src/obfuscation/macos.json" --work "$OBF_WORK/product" --summary "$OBF_RECEIPT/product.json"
+      - name: Real opt fault processes, separate from product admission
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 docs/DevDocs/assets/23b/entry-20261213/probe-real-faults.py --sdk "$OBF_SDK" --compiler "$OBF_SDK/bin/clang++" --work "$OBF_WORK/faults" --summary "$OBF_RECEIPT/real-opt-faults.json"
+      - name: Freeze evidence even after a failed stage
+        if: always()
+        shell: bash
+        run: python3 docs/DevDocs/assets/23b/entry-20261213/finalize-probe.py --finalize "$OBF_RECEIPT"
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: 23b-macos-product-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.OBF_RECEIPT }}
+          if-no-files-found: error
+          retention-days: 30

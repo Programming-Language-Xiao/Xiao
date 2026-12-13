@@ -9,6 +9,7 @@ def main():
     parser.add_argument("--source", required=True)
     parser.add_argument("--destination", required=True)
     parser.add_argument("--receipt", required=True)
+    parser.add_argument("--cmake-patch")
     args = parser.parse_args()
     destination = pathlib.Path(args.destination)
     destination.mkdir(parents=True, exist_ok=False)
@@ -19,7 +20,8 @@ def main():
     archive = subprocess.check_output(["git", "-c", "core.autocrlf=true", "-C", args.source, "archive", commit])
     with tarfile.open(fileobj=io.BytesIO(archive)) as tar:
         tar.extractall(destination, filter="data")
-    subprocess.run(["git", "apply", str((receipt.parents[1]/"23a-ollvm/entry-20261213-fix2/xollvm-cmake.patch").resolve())], cwd=destination, check=True)
+    cmake_patch = pathlib.Path(args.cmake_patch).resolve() if args.cmake_patch else (receipt.parents[1]/"23a-ollvm/entry-20261213-fix2/xollvm-cmake.patch").resolve()
+    subprocess.run(["git", "apply", str(cmake_patch)], cwd=destination, check=True)
     changes = {}
     def edit(name, replacements):
         path = destination/name

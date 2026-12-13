@@ -14,6 +14,7 @@ def main():
     for key in ["core","fixtures","work","summary"]:p.add_argument("--"+key,required=True)
     p.add_argument("--quick",action="store_true")
     p.add_argument("--matrix-only",action="store_true")
+    p.add_argument("--all-samples",action="store_true")
     a=p.parse_args();work=pathlib.Path(a.work).resolve();work.mkdir(parents=True,exist_ok=True)
     fixtures=json.loads(pathlib.Path(a.fixtures).read_text(encoding="utf-8"));records=[];baselines={}
     def save():pathlib.Path(a.summary).write_text(json.dumps(dict(core_sha256=sha(a.core),records=records,scope="actual-product-candidate",complete=False),indent=2)+"\n")
@@ -40,11 +41,11 @@ def main():
             assert not pathlib.Path(r["llvm_ir_output"]).exists()
             row["old_preserved"]=True
         save();return row,r
-    for fixture in (fixtures[:1] if a.matrix_only else fixtures[:3]):
-        levels=[0] if a.quick or fixture!=fixtures[0] else range(4)
+    for fixture in (fixtures[:1] if a.matrix_only and not a.all_samples else fixtures[:3]):
+        levels=[0] if a.quick or (fixture!=fixtures[0] and not a.all_samples) else range(4)
         for level in levels:
             build(fixture,level,[])
-            masks=[4] if a.quick or fixture!=fixtures[0] else range(1,8)
+            masks=[4] if a.quick or (fixture!=fixtures[0] and not a.all_samples) else range(1,8)
             for mask in masks:
                 build(fixture,level,[p for i,p in enumerate(["sub","bcf","fla"]) if mask&(1<<i)])
     good=next((r for r in records if r.get("semantic_equal")),None)
