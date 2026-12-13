@@ -181,6 +181,7 @@ impl<'source> Parser<'source> {
             program.type_directives = self.type_directives;
             crate::type_directives::bind(self.source, &mut program);
         }
+        crate::day1::expand(self.source, &mut program.statements, &mut self.diagnostics);
         ParseResult {
             program: Some(program),
             diagnostics: self.diagnostics,
@@ -786,6 +787,7 @@ impl<'source> Parser<'source> {
     fn parse_name(&mut self) -> Name {
         let token = self.bump();
         Name {
+            generated: None,
             span: token.span(),
             backticked: token.kind() == TokenKind::BacktickIdentifier,
         }
@@ -1300,6 +1302,7 @@ impl<'source> Parser<'source> {
                     TokenKind::Identifier | TokenKind::BacktickIdentifier => {
                         self.bump();
                         DictKey::Name(Name {
+                            generated: None,
                             span: key_token.span(),
                             backticked: key_token.kind() == TokenKind::BacktickIdentifier,
                         })
@@ -1875,6 +1878,7 @@ impl<'source> Parser<'source> {
             kind if is_expression_name_token(kind) => {
                 self.bump();
                 Some(PathSegment::Name(Name {
+                    generated: None,
                     span: token.span(),
                     backticked: token.kind() == TokenKind::BacktickIdentifier,
                 }))

@@ -78,3 +78,45 @@ from path[.segment] import name [as name] [, ...]
 模块发现、名称绑定、顶层再导出、循环检测由 [05B. 本地模块解析](05b-local-module-resolution.md)
 负责；跨模块类型统一由 08 阶段负责。任何新增导入形式必须先更新 `00-decisions.md`、本页、
 AST/诊断测试和 UseDocs，不得在解析器里以字符串或文件扫描偷偷扩展语义。
+
+## 批次 220：`import day1` 聚合导入
+
+`import day1` 在编译期展开成冻结清单中的全部 `import std.<module> as <module>`。
+例如 `json`、`http`、`text` 可直接作为模块名使用；不会创建 `day1` 变量或 `day1.xxx`
+命名空间。允许在既有导入可出现的位置使用，也可与其他导入项写在同一行。
+
+```xiao
+import day1
+print(text.length("雪😀"))
+print(hash.hex_digest("sha256", []))
+```
+
+冻结清单是 [day1.tsv](../../core/rust/crates/xiao-syntax/src/day1.tsv)，共 31 个模块。
+`stdlib.fmt.template` 记录覆盖 `fmt` 的功能；`first-modules` 对应 `text/path`；
+并发记录对应虚拟模块 `concurrent`；集合记录对应 `set`。Rust 实现记录不重复绑定。
+`dict/os/process` 等 draft、`statistics.float` 等 planned 记录不会加入。
+构建时不读取 registry；清单升级必须修改随工具链发布的 TSV 并更新冻结回执。
+
+同一语句列表内，与任何显式模块导入或选择导入产生同名绑定均报 `X05-DAY1-002`，
+顺序不影响结果；重复 `import day1` 同样报错。用户声明与聚合别名同名也报该码。
+普通项目的 `http.xiao` 不会覆盖 `std.http`；显式 `import http` 再聚合会产生绑定冲突。
+不同词法作用域仍遵循既有名称解析规则。
+`day1` 是保留的聚合入口，`as`、子路径和 `from day1` 报 `X05-DAY1-001`；
+聚合入口遇到项目/包占用 `day1` 报 `X05-DAY1-003`。
+未聚合库的裸名仍按既有未定义名称诊断；显式导入非 verified 库的原有规则不变。
+
+冻结目标为 `x86_64-pc-windows-msvc`、`x86_64-unknown-linux-gnu`、
+`aarch64-apple-darwin`，以及 `host`/`portable` 前端与 VM/归档目标。
+其他显式目标在聚合导入处报 `X05-DAY1-004`，避免整包静默缺项。
+导入不授予能力。HTTP/TLS/ABI、限额、能力位和宿主库错误契约保持原定义。
+类型检查保留全部绑定，随后消除没有名称读取且模块顶层仅含函数定义的冻结官方导入；
+逐条显式导入应用同一消除规则。项目初始化不参与此消除，名称读取与遮蔽采取保守保留。
+因此仅聚合后执行非网络代码不会把网络库加入运行时导入、归档闭包或原生链接组件。
+
+VM、native 和 `.xar` 共用展开后的 AST/IR；没有新的运行时模块、ABI 或 intrinsic。
+生成名称保留原 `import day1` 源码跨度，冲突定位到聚合或显式冲突项。
+清单规范化 LF 后的 SHA-256 进入 IR `import_fingerprints`、`.xiaoc` 依赖元数据、
+归档缓存身份和原生代码生成指纹；该身份不代表运行时模块依赖。
+清单改变会使相应缓存失效。标准库自身源码和能力闭包继续沿既有指纹计算。
+
+冻结清单、诊断、测试和未覆盖项见 [220 回执](assets/220-day1/entry-20261213/README.md)。

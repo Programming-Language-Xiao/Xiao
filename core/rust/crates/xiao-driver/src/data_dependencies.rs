@@ -92,5 +92,8 @@ fn fingerprints(ir: &IrProgram, included: impl Fn(&str) -> bool) -> Vec<String> 
         }
         fingerprints.sort_unstable();
     }
+    fingerprints.extend(ir.import_fingerprints.iter().cloned());
+    fingerprints.sort_unstable();
+    fingerprints.dedup();
     fingerprints
 }

@@ -43,6 +43,9 @@ pub struct IrProgram {
     pub config_present: bool,
     /// 外部包图中的稳定包身份摘要。
     pub external_packages: Vec<String>,
+    /// 编译期聚合导入清单的稳定身份；不代表运行时模块依赖。
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub import_fingerprints: Vec<String>,
     /// 自动可见的包根名称；字节码降低只能对这些根生成延迟命名空间。
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub package_roots: Vec<String>,
@@ -90,6 +93,7 @@ impl IrProgram {
             target: "host".to_owned(),
             config_present: false,
             external_packages: Vec::new(),
+            import_fingerprints: Vec::new(),
             package_roots: Vec::new(),
             module_exports: Vec::new(),
             entry_mode,

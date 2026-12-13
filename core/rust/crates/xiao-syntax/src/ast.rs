@@ -1319,6 +1319,8 @@ impl Statement {
 /// P0 支持的名称及其原始源码位置。
 #[derive(Clone, Copy, Debug, Eq, Hash, PartialEq)]
 pub struct Name {
+    /// 编译期导入展开的固定拼写；普通源码名称为空。
+    pub generated: Option<&'static str>,
     /// 名称完整源码区间；反引号名称包含首尾反引号。
     pub span: SourceSpan,
     /// 名称是否由反引号包裹。
@@ -1337,7 +1339,7 @@ impl Name {
     /// 返回值保留反引号和其中的转义，不在 P0 阶段执行名称解码。
     #[must_use]
     pub fn text(self, source: &SourceFile) -> &str {
-        source.slice(self.span)
+        self.generated.unwrap_or_else(|| source.slice(self.span))
     }
 
     /// 从源码中读取名称去除外层反引号后的文本。
