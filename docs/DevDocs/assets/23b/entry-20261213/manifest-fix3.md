@@ -1,5 +1,15 @@
 # 23B-1-FIX2/3：observer 清单与 COFF/map
 
+## FIX6：独立 Homebrew LLD formula
+
+中枢报告 run `49152484579` 已成功重建统计插件，最后因 LLVM formula 的 bin 不再包含 ld64.lld 失败。本次在 Homebrew 安装列表增加 lld，从 `brew --prefix lld` 定位实际 `bin/ld64.lld`，不使用其他系统链接器或猜测 LLVM SDK 路径。
+
+固定来源记录见 [macOS LLD 身份](macos-lld-source.json)，依据 [Homebrew 官方 formula API](https://formulae.brew.sh/api/formula/lld.json)（返回 generated_date 2026-12-10）：stable 23.1.7、revision 0、源码 SHA256 `dad1251bcc0b96000c6dc68097b571b7de9794cb77c30c0adbd35d297de6923c`，arm64_sequoia bottle SHA256 `e3583b85234f2f099ca2664ed32b45cecb90babd4de86d9512aced43b3ac0d91`。脚本严格比较 formula 与归档记录、安装来自 bottle、执行 ld64.lld --version 精确包含 23.1.7；版本/来源摘要漂移直接失败，不回退未验证 linker。元数据核验不声称本机已获得 macOS linker 实物摘要。
+
+LLD formula 的声明依赖固定为 llvm/zstd，与 brew deps lld/llvm 输出合并后逐项比对归档安装版本；递归 otool 现在允许经过版本校验的 lld 安装根，并把实际链接器及动态依赖字节 SHA256 编入 observer manifest。链接器在插件构建前记录摘要，结束时全文件重查；artifact 保存 brew-lld.json、linker-identity.json（实际路径、resolved path、版本、SHA256 与固定来源）及依赖证据。产品原有 manifest linker → --ld-path 参数会自动使用此实际路径，无需改动产品逻辑或语义；缺文件/身份不符继续失败关闭。
+
+本次本地 Python 语法、严格 LF 的固定 commit/两个补丁应用与 282 文件核验通过，materialization identity 与 FIX3 完全相同；actionlint、docs/usedocs/layout/diff 检查通过。实际 macOS 安装/执行仍待中枢重新 dispatch，不用元数据或本地 LF 验证冒充真机通过。不改产品/Runtime/ABI/registry/根 README，不 commit/push。
+
 ## FIX5：brew deps 参数兼容
 
 中枢报告 run `49151072400` 安装 LLVM 已成功，但当前 brew 不支持 `deps --recursive`，脚本在插件构建前退出。本次改为 `brew deps llvm`，与 `brew info --json=v2 llvm` 的 dependencies 字段取并集；每个名称仍须在归档依赖版本快照中存在且安装版本精确匹配，不补装未知依赖、不因参数失败跳过校验。精确 LLVM 23.1.7/revision 1/源码包及 bottle 摘要、poured_from_bottle、observer 文件 SHA256 和固定补丁验证保持不变。

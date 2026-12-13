@@ -16,7 +16,7 @@ def main():
     assert bottle["sha256"]=="c93fada41d7af629c53e6db771d2f64e77ff1a8c9b1b19fdb59bab5003c329a8"
     # Match the previously successful 23A installation path. Homebrew resolves,
     # relocates and links dependencies; never move or manually overwrite Cellar.
-    subprocess.run(["brew","install","llvm","cmake","ninja"],check=True)
+    subprocess.run(["brew","install","llvm","cmake","ninja","lld"],check=True)
     sdk=pathlib.Path(run("brew","--prefix","llvm")).resolve()
     assert run(str(sdk/"bin/llvm-config"),"--version")=="23.1.7"
     info=run("brew","info","--json=v2","llvm")
@@ -29,21 +29,37 @@ def main():
     assert formula["dependencies"]==archived["dependencies"],"LLVM dependency set drift"
     llvm_installed=next(item for item in formula["installed"] if item["version"]=="23.1.7_1")
     assert llvm_installed["poured_from_bottle"],"LLVM must use the verified bottle route"
+    lld_frozen=json.loads((recipe/"macos-lld-source.json").read_text())
+    lld_info=run("brew","info","--json=v2","lld")
+    (receipt/"brew-lld.json").write_text(lld_info+"\n")
+    lld_formula=json.loads(lld_info)["formulae"][0]
+    assert lld_formula["versions"]["stable"]==lld_frozen["version"]=="23.1.7","LLD version drift"
+    assert lld_formula["revision"]==lld_frozen["revision"]==0,"LLD revision drift"
+    assert lld_formula["urls"]["stable"]["checksum"]==lld_frozen["source_sha256"]
+    assert lld_formula["bottle"]["stable"]["files"][lld_frozen["bottle_tag"]]["sha256"]==lld_frozen["bottle_sha256"]
+    assert lld_formula["dependencies"]==lld_frozen["dependencies"],"LLD dependency drift"
+    assert next(item for item in lld_formula["installed"] if item["version"]==lld_frozen["version"])["poured_from_bottle"]
+    lld_root=pathlib.Path(run("brew","--prefix","lld")).resolve()
+    linker=lld_root/"bin/ld64.lld";assert linker.is_file(),"LLD formula lacks ld64.lld"
+    linker_version=run(str(linker),"--version")
+    assert "23.1.7" in linker_version.split(),"ld64.lld executable version drift"
     os.environ["PATH"]=str(sdk/"bin")+os.pathsep+os.environ["PATH"]
     versions=run("brew","list","--versions")
     (receipt/"brew-dependencies.txt").write_text(versions+"\n")
     installed=dict(line.split(" ",1) for line in versions.splitlines() if " " in line)
     frozen=dict(line.split(" ",1) for line in (old/"macos/brew-dependencies.txt").read_text().splitlines() if " " in line)
-    dependency_roots=[]
+    dependency_roots=[lld_root]
     dependency_info=[]
     # Do not assume a --recursive flag exists. Record the supported command's
     # output plus LLVM's declared runtime dependencies, without claiming this
     # proves every transitive formula/build dependency.
     dependency_output=run("brew","deps","llvm")
-    dependency_names=sorted(set(dependency_output.splitlines()) | set(formula["dependencies"]))
+    lld_dependency_output=run("brew","deps","lld")
+    dependency_names=sorted(set(dependency_output.splitlines()) | set(lld_dependency_output.splitlines()) | set(formula["dependencies"]) | set(lld_formula["dependencies"]))
     (receipt/"brew-dependency-scope.json").write_text(json.dumps(dict(
         command=["brew","deps","llvm"],output=dependency_output,
         declared_runtime_dependencies=formula["dependencies"],checked_names=dependency_names,
+        lld_command=["brew","deps","lld"],lld_output=lld_dependency_output,lld_declared_dependencies=lld_formula["dependencies"],
         recursive_formula_closure_verified=False,
         boundary="Checked names must match archived installed versions; otool recursively verifies actual dynamic files. This does not prove a complete transitive formula/build dependency closure; no dependency installation fallback."),indent=2)+"\n")
     for name in dependency_names:
@@ -57,6 +73,7 @@ def main():
         relative=pathlib.Path(entry["path"]).relative_to("/opt/homebrew/Cellar/llvm/23.1.7_1")
         path=sdk/relative;assert path.is_file(),str(relative)
         manifest["files"].append(dict(role=entry["role"],path=str(path),sha256=sha(path)))
+    manifest["files"].append(dict(role="linker",path=str(linker),sha256=sha(linker)))
     (receipt/"observer-tools-before-build.json").write_text(json.dumps(manifest,indent=2)+"\n")
     source=work/"fixed-source"
     subprocess.run(["git","init",str(source)],check=True)
@@ -77,8 +94,7 @@ def main():
     subprocess.run(cmd,check=True);subprocess.run(["cmake","--build",str(build),"-j","2"],check=True)
     plugin=next(p for p in [build/"Obfuscator.dylib",build/"Obfuscator.so"] if p.is_file())
     manifest["files"].append(dict(role="plugin",path=str(plugin),sha256=sha(plugin)))
-    linker=sdk/"bin/ld64.lld";assert linker.is_file()
-    manifest["files"].append(dict(role="linker",path=str(linker),sha256=sha(linker)))
+    (receipt/"linker-identity.json").write_text(json.dumps(dict(path=str(linker),resolved_path=str(linker.resolve()),sha256=sha(linker),version=linker_version,source=lld_frozen),indent=2)+"\n")
     # Resolve recursively through LLVM, the version-checked Homebrew dependency
     # closure and OS libraries. Pin every actual dependency file in the manifest.
     pending=[pathlib.Path(f["path"]) for f in manifest["files"] if f["role"]!="sdk-config"];seen=set()
