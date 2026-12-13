@@ -41,3 +41,7 @@
 `control_checker.rs` 负责检查错误对象、`FatalError` 禁止捕获以及具体到宽泛的处理器顺序；它不执行
 `try` 主体，也不决定 Runtime 的错误文本。`tests/f04_functions.rs` 中的 07-B 用例只断言稳定诊断和动态
 检查标记；错误码匹配、模式匹配和 `Result` 泛型留给后续阶段。
+
+批次 24：`src/checker/directives.rs` 负责内部纯类型分类、AST 最小节点归属和完整检查后的过滤/expect 结算；`tests/type_directives.rs` 覆盖作用域与不可抑制类别。新增批准编号 `X24-TYPE-DIRECTIVE-001`，不修改运行时检查计划。
+
+24 增量：文件首个非空行 `# @nochak` 以结构化指令保留；新增 X02/X03 静态类型类别过滤、逐行指令优先级及文件范围隔离，保护能力/限额和其他阶段。对应回归加入现有 `type_directives.rs`，不新增 registry 条目或 Runtime/ABI。

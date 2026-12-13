@@ -34,3 +34,5 @@ Runtime、VM 或 CLI，也不把快照测试变成第二套词法器。
 07-B 在 `f04_functions.rs` 中增加 `try`/`catch`/`finally`/`raise` 正反例，只验证 AST 和 `X07-PARSE-*` 诊断，
 不执行用户代码。04 阶段暂不增加字节码快照；待 IR 布局冻结后由后续阶段建立跨后端快照。新增测试辅助函数必须带
 Rustdoc，且公共测试入口继续遵守全仓库覆盖率门槛。
+
+批次 24：`type_directives.rs` 验证词法结构化保留、Token 流不变、AST 邻接、缩进、间隔、重复、EOF 和解析失败边界。

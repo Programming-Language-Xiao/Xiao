@@ -16,6 +16,8 @@ use crate::token::{KeywordKind, TokenKind};
 /// 结果；没有能够绑定到后续语句的文档注释会保存在 `orphan_doc_comments`。
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct Program {
+    /// Type-check directives, including directives without a target.
+    pub type_directives: Vec<crate::TypeDirective>,
     /// 按源码顺序解析出的顶层语句。
     pub statements: Vec<Statement>,
     /// 文件末尾没有相邻后续语句的文档注释区间。

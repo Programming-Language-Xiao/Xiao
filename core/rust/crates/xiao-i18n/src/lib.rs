@@ -1195,6 +1195,10 @@ pub fn builtin_renderer() -> MessageRenderer {
         ),
         ("x04.type.break_outside_loop", "type error: {message}"),
         ("x04.type.call_argument", "type error: {message}"),
+        (
+            "x24.type.unused_directive",
+            "unused type-check directive: {message}",
+        ),
         ("x04.type.call_argument_type", "type error: {message}"),
         ("x04.type.continue_outside_loop", "type error: {message}"),
         ("x04.type.default_parameter_type", "type error: {message}"),

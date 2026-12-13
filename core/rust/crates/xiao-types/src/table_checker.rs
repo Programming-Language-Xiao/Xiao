@@ -276,6 +276,7 @@ impl<'source> TypeChecker<'source> {
         self.declare_table_fields(&signature);
 
         for statement in body {
+            let previous_statement = self.current_statement.replace(statement.span());
             // 方法体从全局签名表查成员；及时发布已检查字段和先前方法，
             // 不能直到整个表结束才让 self 看见新的接口。
             self.table_signatures
@@ -336,6 +337,7 @@ impl<'source> TypeChecker<'source> {
                     "表体只能包含字段或 def 方法".to_owned(),
                 ),
             }
+            self.current_statement = previous_statement;
         }
 
         self.pop_scope();

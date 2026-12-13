@@ -125,3 +125,6 @@ pub const TABLE_CONSTRUCTOR_CODE: &str = "X05-TYPE-004";
 pub const TABLE_LIFECYCLE_CODE: &str = "X05-TYPE-005";
 /// 表字段初始化器不是允许的静态纯表达式。
 pub const TABLE_INITIALIZER_CODE: &str = "X05-TYPE-006";
+
+/// Unused expectation or directive without an adjacent target. Never suppressible.
+pub const TYPE_DIRECTIVE_CODE: &str = "X24-TYPE-DIRECTIVE-001";

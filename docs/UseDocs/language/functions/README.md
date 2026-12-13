@@ -7,7 +7,7 @@
 
 1. [定义函数](definitions.md)
 2. [调用函数](calls.md)
-3. [函数错误](errors.md)
+3. [函数错误与逐行/文件级类型检查指令](errors.md)
 
 函数与控制流的整体交接范围见[开发文档 04](../../../DevDocs/04-functions-and-control.md)。条件和循环见
 [控制流](../control-flow/README.md)，程序入口见[入口模式](../entry/README.md)。

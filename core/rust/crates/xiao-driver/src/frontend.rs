@@ -1069,6 +1069,16 @@ fn link_standard_sources(source: &SourceFile, plan: &StandardLinkPlan) -> (Sourc
     let mut program = parsed
         .program
         .expect("standard library sources are validated before static linking");
+    // Static source linking must not expand a file directive into appended modules.
+    for directive in &mut program.type_directives {
+        if directive.kind == xiao_syntax::TypeDirectiveKind::Nochak {
+            directive.target = Some(
+                source
+                    .span(0, source.len_bytes())
+                    .expect("original source span"),
+            );
+        }
+    }
     program.statements.retain(|statement| {
         !plan
             .import_spans

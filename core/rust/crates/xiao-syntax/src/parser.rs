@@ -66,6 +66,7 @@ pub struct Parser<'source> {
     /// 当前正在解析的缩进块层数；用于决定顶层条件链是否需要消费
     /// 其最后一个延迟产生的 `Dedent`。
     block_context_depth: usize,
+    type_directives: Vec<crate::TypeDirective>,
 }
 
 impl<'source> Parser<'source> {
@@ -81,6 +82,7 @@ impl<'source> Parser<'source> {
             soft_newline_depth: 0,
             angle_depth: 0,
             block_context_depth: 0,
+            type_directives: lexical.type_directives,
         }
     }
 
@@ -168,13 +170,19 @@ impl<'source> Parser<'source> {
             .source
             .span(0, self.source.len_bytes())
             .expect("源码整体区间必须有效");
+        let mut program = Program {
+            statements,
+            orphan_doc_comments,
+            span,
+            entry_mode,
+            type_directives: Vec::new(),
+        };
+        if !self.diagnostics.iter().any(Diagnostic::is_error) {
+            program.type_directives = self.type_directives;
+            crate::type_directives::bind(self.source, &mut program);
+        }
         ParseResult {
-            program: Some(Program {
-                statements,
-                orphan_doc_comments,
-                span,
-                entry_mode,
-            }),
+            program: Some(program),
             diagnostics: self.diagnostics,
         }
     }

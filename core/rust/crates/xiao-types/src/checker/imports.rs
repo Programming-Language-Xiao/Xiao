@@ -91,6 +91,8 @@ impl TypeChecker<'_> {
             return false;
         };
         if !self.diagnostics.contains(&diagnostic) {
+            self.directive_owners.push(None);
+            self.file_type_errors.push(false);
             self.diagnostics.push(diagnostic);
         }
         true
@@ -220,11 +222,12 @@ impl TypeChecker<'_> {
                 }
             }
         } else {
-            self.type_error(
+            self.pure_call_error_with_params(
                 FUNCTION_CALL_CODE,
                 "x04.type.call_argument_type",
                 arguments.get(1).map_or(span, |argument| argument.span),
                 "spawn/submit 的第二个参数必须是函数值".to_owned(),
+                [],
             );
         }
         self.context.apply(&signature.return_type)

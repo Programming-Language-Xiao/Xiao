@@ -870,7 +870,7 @@ impl<'source> TypeChecker<'source> {
         span: SourceSpan,
     ) -> Type {
         let Some(parameters) = cmath_parameters(declaration.id) else {
-            self.call_error(span, "cmath intrinsic ID 缺少冻结参数表");
+            self.protected_call_error(span, "cmath intrinsic ID 缺少冻结参数表");
             return Type::Dynamic;
         };
         let Some((expected_name, _, _)) = declaration
@@ -879,7 +879,7 @@ impl<'source> TypeChecker<'source> {
             .checked_sub(34)
             .and_then(|index| CMATH_DECLARATIONS.get(index as usize))
         else {
-            self.call_error(span, "cmath intrinsic ID 超出冻结范围");
+            self.protected_call_error(span, "cmath intrinsic ID 超出冻结范围");
             return Type::Dynamic;
         };
         if declaration.public_name != *expected_name
@@ -892,13 +892,13 @@ impl<'source> TypeChecker<'source> {
                     xiao_intrinsics::Arity::Two
                 }
         {
-            self.call_error(span, "cmath intrinsic 声明签名与冻结参数表不一致");
+            self.protected_call_error(span, "cmath intrinsic 声明签名与冻结参数表不一致");
             return Type::Dynamic;
         }
         let mut signature_parameters = Vec::with_capacity(parameters.len());
         for &(name, parameter_type) in parameters {
             if parameter_type != ValueType::Float {
-                self.call_error(span, "cmath intrinsic 参数表必须全部为 float");
+                self.protected_call_error(span, "cmath intrinsic 参数表必须全部为 float");
                 return Type::Dynamic;
             }
             signature_parameters.push(FunctionParameterSignature {
@@ -958,7 +958,7 @@ impl<'source> TypeChecker<'source> {
             });
             let actual = self.context.apply(&actual[index]);
             if actual != expected && !matches!(actual, Type::Dynamic | Type::Variable(_)) {
-                self.type_error_with_params(
+                self.pure_call_error_with_params(
                     FUNCTION_CALL_CODE,
                     "x04.type.call_argument_type",
                     arguments[index].value.span(),
@@ -991,7 +991,7 @@ impl<'source> TypeChecker<'source> {
             let actual = self.check_expression(&argument.value);
             let actual = self.context.apply(&actual);
             if valid_shape && !matches!(actual, Type::Dynamic | Type::Variable(_)) {
-                self.type_error_with_params(
+                self.pure_call_error_with_params(
                     FUNCTION_CALL_CODE,
                     "x04.type.call_argument_type",
                     argument.value.span(),

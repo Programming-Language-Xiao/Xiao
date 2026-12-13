@@ -44,3 +44,5 @@
 
 `f04_functions.rs` 还覆盖 `raise` 操作数、`FatalError` 禁止捕获和具体到宽泛的 `catch` 顺序；测试只检查
 `X07-TYPE-*` 诊断，不执行错误处理器。
+
+批次 24：`type_directives.rs` 验证单错/多错、嵌套隔离、延迟推断、重复/无目标、X02/X03 和结构约束不被抑制。
