@@ -1,0 +1,25 @@
+{
+  "recorded_on": "2026-12-13",
+  "checks": [
+    {
+      "command": "bun run check:usedocs",
+      "exit": 0,
+      "output": "通过：未发现 A0 规则问题。"
+    },
+    {
+      "command": "bun run check:layout",
+      "exit": 0,
+      "output": "通过：未发现 A0 规则问题。"
+    },
+    {
+      "command": "bun run check:docs",
+      "exit": 0,
+      "output": "通过：未发现 A0 规则问题。"
+    },
+    {
+      "command": "git diff --check",
+      "exit": 0,
+      "output": ""
+    }
+  ]
+}

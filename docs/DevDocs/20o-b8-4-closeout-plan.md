@@ -1,5 +1,7 @@
 # 20O-B8-4. HTTP 安全、互操作与收口计划
 
+> **B8-4D 状态（2026-12-13）：内部收口（可合并/交接），未授权产品发布。** fast `49002545567`（head `2875af26`）最终六绿、macOS attempt 2 复核成功；full `48980601612`（head `b2ac7cd1`）Linux job `150731830395` 重跑后最终 success。B3-7F/macOS 波动继续观察，持续 DoS/服务端 TLS/公网与公共 CA 边界保留。冻结出口不变。[最终汇总](assets/20o-b8/entry-20261213-b8-final/README.md) · [最终记录](assets/20o-b8/entry-20261213-b8-final/signoff.json) · [B9 交接](assets/20o-b8/entry-20261213-b8-final/b9-handoff.md)
+
 > 入口：B8-3B、B8-3C 已于 2026-12-09 签收，基线 `3f713662`。三平台原生差分、Linux 工作区默认测试与工作区门禁由 CI 运行 `48222380758`、`48222380750` 覆盖。本批只做 B8 收口，不启动 B9。 [B8 总规划](20o-b8-http-plan.md) · [冻结契约](20o-b8-0-freeze.md) · [B8-3C 签收](assets/20o-b8/entry-20261208-b8-3c/signoff.json)
 
 ## 一、目标与出口

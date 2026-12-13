@@ -20,7 +20,7 @@
 
 ## 三平台数值与 full CI
 
-从用户指定原始 artifact 目录只读提取三平台 performance/pressure、identity、network-proof 及 360 份 sample 和固定计时 stdout。逐份校验 SHA-256、schema 2 分项、原始 stdout、每档五进程中位数、相邻倍增比、RSS、宿主上界和取消。归档 performance 摘要与原始工件逐对象相符；原始 pressure 的阈值通过。证据见 [独立重算](logs/fix-b2ac7cd1/recalculated.json)。本轮再次核对 [schema 2 归档目录](../entry-20261212-b8-4d-fix/ci-48980601612/) 的三平台 performance/pressure 与此前复核原工件逐对象相同，performance schema 均为 2，六份报告 passed 均为 true；摘要绑定于 review.json。
+从用户指定原始 artifact 目录只读提取三平台 performance/pressure、identity、network-proof 及 360 份 sample 和固定计时 stdout。逐份校验 SHA-256、schema 2 分项、原始 stdout、每档五进程中位数、相邻倍增比、RSS、宿主上界和取消。归档 performance 摘要与原始工件逐对象相符；原始 pressure 的阈值通过。证据见 [独立重算](logs/fix-b2ac7cd1/recalculated.json)。本轮再次核对 [schema 2 归档样例](../entry-20261212-b8-4d-fix/ci-48980601612/windows-performance.json) 的三平台 performance/pressure 与此前复核原工件逐对象相同，performance schema 均为 2，六份报告 passed 均为 true；摘要绑定于 review.json。
 
 | 平台 | 最大倍增比 | 最大新增 RSS 字节 | 最大宿主上界 ms | 独立熵探针范围 ns | 取消中位 / 最大 ms |
 | --- | --- | --- | --- | --- | --- |

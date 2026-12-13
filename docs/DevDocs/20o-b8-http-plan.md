@@ -1,5 +1,7 @@
 # 20O-B8. HTTP 客户端/服务端实施规划
 
+> **B8-4D 状态（2026-12-13）：内部收口（可合并/交接），未授权产品发布。** fast `49002545567`（head `2875af26`）最终六绿、macOS attempt 2 复核成功；full `48980601612`（head `b2ac7cd1`）Linux job `150731830395` 重跑后最终 success。B3-7F/macOS 波动继续观察，持续 DoS/服务端 TLS/公网与公共 CA 边界保留。冻结出口不变。[最终汇总](assets/20o-b8/entry-20261213-b8-final/README.md) · [最终记录](assets/20o-b8/entry-20261213-b8-final/signoff.json) · [B9 交接](assets/20o-b8/entry-20261213-b8-final/b9-handoff.md)
+
 > **B8-4 收口计划（2026-12-09）：** [安全、互操作与收口](20o-b8-4-closeout-plan.md)
 
 > **B8-0 契约已由中枢有条件签收（2026-12-07）：协议/API/限制/能力/教程冻结通过，依赖与严格帧接口仍阻断，B8-1 不得开工。** [B8-0 冻结](20o-b8-0-freeze.md) · [签收](assets/20o-b8/entry-20261207-b8-0/signoff.json)
