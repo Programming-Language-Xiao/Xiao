@@ -1,0 +1,44 @@
+{
+  "windows": {
+    "real_rows": 96,
+    "real_semantic_equal": 96,
+    "scope": [
+      "control-flow",
+      "stdout-capability-denial",
+      "division-by-zero"
+    ],
+    "http_close_rows": 0,
+    "tls": false,
+    "cancellation": false,
+    "resource_zero": false,
+    "low_runtime_effect_fix2": false
+  },
+  "linux": {
+    "real_rows": 96,
+    "real_semantic_equal": 96,
+    "scope": [
+      "control-flow",
+      "stdout-capability-denial",
+      "division-by-zero"
+    ],
+    "http_close_rows": 32,
+    "tls": false,
+    "cancellation": false,
+    "resource_zero": false,
+    "low_runtime_effect_fix2": true
+  },
+  "macos": {
+    "real_rows": 96,
+    "real_semantic_equal": 96,
+    "scope": [
+      "control-flow",
+      "stdout-capability-denial",
+      "division-by-zero"
+    ],
+    "http_close_rows": 0,
+    "tls": false,
+    "cancellation": false,
+    "resource_zero": false,
+    "low_runtime_effect_fix2": true
+  }
+}

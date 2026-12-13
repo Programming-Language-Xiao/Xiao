@@ -4,7 +4,7 @@
 
 | 候选 | 工具结论 | 来源/产品结论 |
 | --- | --- | --- |
-| xollvm | FIX Windows GNU opt23插件与MSVC后端运行；FIX2 Linux匹配官方23.1.7插件继续探针；macOS待dispatch | 根Apache-2.0 WITH LLVM-exception + legacy NCSA已归档；逐文件来源签收未完成，产品引入拒绝 |
+| xollvm | Windows GNU opt23插件→MSVC后端真实96/96；Linux23.1.7真实96/96与HTTP关闭32/32；macOS run49102044904真实96/96、最小/effect各32/32 | 根Apache-2.0 WITH LLVM-exception + legacy NCSA已归档；282文件逐文件来源签收未完成，产品引入拒绝 |
 | eshard | 未验证23工具与真实语义 | 不作为通过备用，逐文件来源缺证 |
 | 原始OLLVM | 旧接口，非stock23插件 | 不进入本批构建 |
 | Pluto | 不满足来源要求 | 许可不明拒绝 |

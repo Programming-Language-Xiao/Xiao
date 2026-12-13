@@ -9,4 +9,4 @@
 - 物料：core/Runtime、opt/clang/llvm-as/llc/llvm-config、plugin/SDK配置、源码commit/tree/逐文件摘要、补丁、依赖、目标、O级、pass参数/顺序、种子、输入IR与链接闭包均纳入探针身份；这些尚未接入产品缓存。
 - 性能：每行5次运行与对象/EXE体积、命令耗时；仍不是5次独立冷编译/RSS代表性基线。最终二进制确定性、不同种子和完整错ABI/崩溃/预算失败注入仍缺。
 
-macOS独立手动workflow只负责工具与探针，无发布、PR、registry或产品修改。中枢推送后dispatch，回填run/job/attempt、commit、runner/Xcode/SDK身份、artifact摘要及真实矩阵结论；未执行前保持缺证。许可证来源闭包独立阻断，技术通过不能代替来源签收。
+macOS独立手动workflow只负责工具与探针，无发布、PR、registry或产品修改。run49102044904已由中枢dispatch成功并回填run/attempt/head、runner/Xcode/SDK身份、artifact manifest摘要及真实矩阵；三平台有限技术证据已齐。许可证来源闭包仍独立阻断，技术通过不能代替来源签收；实现前必须冻结项和建议见gate-recommendation.md。

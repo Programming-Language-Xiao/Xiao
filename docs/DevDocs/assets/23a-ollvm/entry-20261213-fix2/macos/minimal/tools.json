@@ -1,0 +1,21 @@
+{
+  "opt": {
+    "path": "/opt/homebrew/opt/llvm/bin/opt",
+    "sha256": "4457cf2c70a8dfacb58138ef788b84d030c410e5965ee0829763c50cd23cc9b3",
+    "version": "Homebrew LLVM version 23.1.7\n  Optimized build.\n  Default target: arm64-apple-darwin24.6.0\n  Host CPU: (unknown)\n"
+  },
+  "clang": {
+    "path": "/opt/homebrew/opt/llvm/bin/clang",
+    "sha256": "e82266fa320dcc28f8e13b2a5966458c57116ff27a4bc12f1c1d1318c5c6049f",
+    "version": "Homebrew clang version 23.1.7\nTarget: arm64-apple-darwin24.6.0\nThread model: posix\nInstalledDir: /opt/homebrew/Cellar/llvm/23.1.7_1/bin\n"
+  },
+  "plugin": {
+    "path": "/Users/runner/work/_temp/ollvm-probe/build/Obfuscator.dylib",
+    "sha256": "4647592d7d62b4adb799d99667f334c1b63dfd5cbc14f68d0fa063899332c7b1"
+  },
+  "objdump": {
+    "path": "/opt/homebrew/opt/llvm/bin/llvm-objdump",
+    "sha256": "8a3edc7cebb35a3a4499a475b2664fae12ce09e1710cb3fb7ca04c4908fa08f5",
+    "version": "Homebrew LLVM version 23.1.7\n  Optimized build.\n\n\n  Registered Targets:\n    aarch64     - AArch64 (little endian)\n    aarch64_32  - AArch64 (little endian ILP32)\n    aarch64_be  - AArch64 (big endian)\n    amdgcn      - legacy name for amdgpu\n    amdgpu      - AMDGPU gfx6+\n    arm         - ARM\n    arm64       - ARM64 (little endian)\n    arm64_32    - ARM64 (little endian ILP32)\n    armeb       - ARM (big endian)\n    avr         - Atmel AVR Microcontroller\n    bpf         - BPF (host endian)\n    bpfeb       - BPF (big endian)\n    bpfel       - BPF (little endian)\n    hexagon     - Hexagon\n    lanai       - Lanai\n    loongarch32 - 32-bit LoongArch\n    loongarch64 - 64-bit LoongArch\n    mips        - MIPS (32-bit big endian)\n    mips64      - MIPS (64-bit big endian)\n    mips64el    - MIPS (64-bit little endian)\n    mipsel      - MIPS (32-bit little endian)\n    msp430      - MSP430 [experimental]\n    nvptx       - NVIDIA PTX 32-bit\n    nvptx64     - NVIDIA PTX 64-bit\n    ppc32       - PowerPC 32\n    ppc32le     - PowerPC 32 LE\n    ppc64       - PowerPC 64\n    ppc64le     - PowerPC 64 LE\n    r600        - AMD GPUs HD2XXX-HD6XXX\n    riscv32     - 32-bit RISC-V\n    riscv32be   - 32-bit big endian RISC-V\n    riscv64     - 64-bit RISC-V\n    riscv64be   - 64-bit big endian RISC-V\n    sparc       - Sparc\n    sparcel     - Sparc LE\n    sparcv9     - Sparc V9\n    spirv       - SPIR-V Logical\n    spirv32     - SPIR-V 32-bit\n    spirv64     - SPIR-V 64-bit\n    systemz     - SystemZ\n    thumb       - Thumb\n    thumbeb     - Thumb (big endian)\n    ve          - VE\n    wasm32      - WebAssembly 32-bit\n    wasm64      - WebAssembly 64-bit\n    x86         - 32-bit X86: Pentium-Pro and above\n    x86-64      - 64-bit X86: EM64T and AMD64\n    xcore       - XCore\n"
+  }
+}

@@ -1,0 +1,520 @@
+[
+  {
+    "request": {
+      "type": "build",
+      "request_id": "control",
+      "protocol_version": 1,
+      "core_version": 1,
+      "language_version": "0.1.0",
+      "runtime_version": "0.1.0",
+      "locale": "en-US",
+      "target": {
+        "triple": "aarch64-apple-darwin",
+        "pointer_width": 64,
+        "endian": "little",
+        "object_format": "macho"
+      },
+      "optimization": {
+        "level": 0,
+        "debug": false,
+        "diagnostics": null
+      },
+      "capabilities": 127,
+      "source": {
+        "module": "main",
+        "path": "/Users/runner/work/_temp/ollvm-receipt/real/control.xiao",
+        "text": "def choose(bool flag) -> int\n    if flag\n        return 1\n    return 0\n\nvalue = 0\nwhile value < 4\n    print(choose(value > 1))\n    value = value + 1\n"
+      },
+      "output": "/Users/runner/work/_temp/ollvm-probe/real/control",
+      "llvm_ir_output": "/Users/runner/work/_temp/ollvm-probe/real/control.ll",
+      "toolchain": {
+        "clang": "/opt/homebrew/Cellar/llvm/23.1.7_1/bin/clang",
+        "llvm_as": "/opt/homebrew/Cellar/llvm/23.1.7_1/bin/llvm-as",
+        "llc": "/opt/homebrew/Cellar/llvm/23.1.7_1/bin/llc",
+        "runtime_library": "/Users/runner/work/_temp/ollvm-cargo/release/libxiao_runtime.a",
+        "native_static_libraries": [],
+        "rustc": "rustc",
+        "versions": {
+          "clang": "23.1.7",
+          "llvm_as": "23.1.7",
+          "llc": "23.1.7"
+        }
+      }
+    },
+    "exit": 0,
+    "responses": [
+      {
+        "type": "hello",
+        "request_id": "hello",
+        "accepted": true,
+        "protocol_version": 1,
+        "core_version": 1,
+        "versions": {
+          "protocol": 1,
+          "core": 1,
+          "language": "0.1.0",
+          "runtime_abi": 65561,
+          "frontend": 1,
+          "driver": 1,
+          "bytecode_format": 4,
+          "codegen": 33
+        },
+        "capabilities": [
+          "run",
+          "run_archive",
+          "run_xiaoc",
+          "arguments",
+          "verify",
+          "cache",
+          "test",
+          "build",
+          "build_archive",
+          "environment",
+          "package",
+          "repl_packages",
+          "cancel"
+        ],
+        "error": null
+      },
+      {
+        "type": "result",
+        "request_id": "control",
+        "operation": "build",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [
+          {
+            "code": "X06-LIFETIME-005",
+            "message_id": "x06.lifetime.dynamic_check",
+            "severity": "warning",
+            "span": {
+              "start": 139,
+              "end": 148
+            },
+            "params": {
+              "reason": {
+                "type": "text",
+                "value": "值的具体类型需要运行时检查"
+              },
+              "value": {
+                "type": "text",
+                "value": "2"
+              }
+            },
+            "message": "值 2 的生命周期需要运行时检查：值的具体类型需要运行时检查",
+            "text": "lifetime error: 值 2 的生命周期需要运行时检查：值的具体类型需要运行时检查"
+          }
+        ],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": null,
+        "artifact": {
+          "executable": "/Users/runner/work/_temp/ollvm-probe/real/control",
+          "llvm_ir_output": "/Users/runner/work/_temp/ollvm-probe/real/control.ll",
+          "toolchain_fingerprint": "xiao-fnv1a64-0a2fdc7ac1db458c",
+          "uses_runtime": true,
+          "runtime_components": [
+            "rc",
+            "value",
+            "weak"
+          ],
+          "optimization_level": 0,
+          "optimization_fingerprint": "xiao-llvm-fnv1a64-39aab87f83774d8a",
+          "optimization_backend": "clang",
+          "xiao_passes_registered": false,
+          "object_digest": "d11c6d83fff2ca3c7e12bffa0d46c8a0a30b5eb93dd911c9d35e0dec49f152a8",
+          "artifact_runtime": {
+            "object_format": "macho",
+            "declared_components": [
+              "rc",
+              "value",
+              "weak"
+            ],
+            "observed_components": [
+              "rc",
+              "value",
+              "weak"
+            ],
+            "runtime_symbols": [
+              "xiao_runtime_abi_is_compatible",
+              "xiao_runtime_error_attach_span",
+              "xiao_runtime_error_checkpoint_reset",
+              "xiao_runtime_error_class",
+              "xiao_runtime_error_clear",
+              "xiao_runtime_error_exit_code",
+              "xiao_runtime_error_push_native_frame",
+              "xiao_runtime_error_report",
+              "xiao_runtime_fatal_abi",
+              "xiao_runtime_language_context_set",
+              "xiao_runtime_print_values_with_capabilities",
+              "xiao_runtime_release",
+              "xiao_runtime_release_trace_begin",
+              "xiao_runtime_release_trace_flush",
+              "xiao_runtime_retain",
+              "xiao_runtime_value_binary",
+              "xiao_runtime_value_copy",
+              "xiao_runtime_value_int",
+              "xiao_runtime_value_none",
+              "xiao_runtime_value_release_strong",
+              "xiao_runtime_weak_release",
+              "xiao_runtime_weak_retain"
+            ],
+            "unclassified_runtime_symbols": [],
+            "dependencies": [
+              "/usr/lib/libSystem.B.dylib"
+            ],
+            "diagnostic_symbols": [],
+            "verification": "complete"
+          },
+          "diagnostic_activation": null,
+          "diagnostics_component": null,
+          "runtime_config": null
+        }
+      }
+    ],
+    "stderr_hex": "",
+    "run": {
+      "exit": 0,
+      "stdout_hex": "300a300a310a310a",
+      "stderr_hex": ""
+    },
+    "golden_equal": true,
+    "ir_sha256": "c888efb7e1054223511d610359a0a75ea88c7b24b5472aaa3d6901d809158443"
+  },
+  {
+    "request": {
+      "type": "build",
+      "request_id": "denied",
+      "protocol_version": 1,
+      "core_version": 1,
+      "language_version": "0.1.0",
+      "runtime_version": "0.1.0",
+      "locale": "en-US",
+      "target": {
+        "triple": "aarch64-apple-darwin",
+        "pointer_width": 64,
+        "endian": "little",
+        "object_format": "macho"
+      },
+      "optimization": {
+        "level": 0,
+        "debug": false,
+        "diagnostics": null
+      },
+      "capabilities": 0,
+      "source": {
+        "module": "main",
+        "path": "/Users/runner/work/_temp/ollvm-receipt/real/denied.xiao",
+        "text": "print(\"must-not-print\")\n"
+      },
+      "output": "/Users/runner/work/_temp/ollvm-probe/real/denied",
+      "llvm_ir_output": "/Users/runner/work/_temp/ollvm-probe/real/denied.ll",
+      "toolchain": {
+        "clang": "/opt/homebrew/Cellar/llvm/23.1.7_1/bin/clang",
+        "llvm_as": "/opt/homebrew/Cellar/llvm/23.1.7_1/bin/llvm-as",
+        "llc": "/opt/homebrew/Cellar/llvm/23.1.7_1/bin/llc",
+        "runtime_library": "/Users/runner/work/_temp/ollvm-cargo/release/libxiao_runtime.a",
+        "native_static_libraries": [],
+        "rustc": "rustc",
+        "versions": {
+          "clang": "23.1.7",
+          "llvm_as": "23.1.7",
+          "llc": "23.1.7"
+        }
+      }
+    },
+    "exit": 0,
+    "responses": [
+      {
+        "type": "hello",
+        "request_id": "hello",
+        "accepted": true,
+        "protocol_version": 1,
+        "core_version": 1,
+        "versions": {
+          "protocol": 1,
+          "core": 1,
+          "language": "0.1.0",
+          "runtime_abi": 65561,
+          "frontend": 1,
+          "driver": 1,
+          "bytecode_format": 4,
+          "codegen": 33
+        },
+        "capabilities": [
+          "run",
+          "run_archive",
+          "run_xiaoc",
+          "arguments",
+          "verify",
+          "cache",
+          "test",
+          "build",
+          "build_archive",
+          "environment",
+          "package",
+          "repl_packages",
+          "cancel"
+        ],
+        "error": null
+      },
+      {
+        "type": "result",
+        "request_id": "denied",
+        "operation": "build",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": null,
+        "artifact": {
+          "executable": "/Users/runner/work/_temp/ollvm-probe/real/denied",
+          "llvm_ir_output": "/Users/runner/work/_temp/ollvm-probe/real/denied.ll",
+          "toolchain_fingerprint": "xiao-fnv1a64-0a2fdc7ac1db458c",
+          "uses_runtime": true,
+          "runtime_components": [
+            "rc",
+            "value"
+          ],
+          "optimization_level": 0,
+          "optimization_fingerprint": "xiao-llvm-fnv1a64-39aab87f83774d8a",
+          "optimization_backend": "clang",
+          "xiao_passes_registered": false,
+          "object_digest": "65edb9a1647f6c6132e1b288d8d9e139b726199023b61e915c2a7a434f24eeef",
+          "artifact_runtime": {
+            "object_format": "macho",
+            "declared_components": [
+              "rc",
+              "value"
+            ],
+            "observed_components": [
+              "rc",
+              "value"
+            ],
+            "runtime_symbols": [
+              "xiao_runtime_abi_is_compatible",
+              "xiao_runtime_error_attach_span",
+              "xiao_runtime_error_checkpoint_reset",
+              "xiao_runtime_error_class",
+              "xiao_runtime_error_clear",
+              "xiao_runtime_error_exit_code",
+              "xiao_runtime_error_report",
+              "xiao_runtime_fatal_abi",
+              "xiao_runtime_language_context_set",
+              "xiao_runtime_print_values_with_capabilities",
+              "xiao_runtime_release",
+              "xiao_runtime_release_trace_begin",
+              "xiao_runtime_release_trace_flush",
+              "xiao_runtime_string_new",
+              "xiao_runtime_value_none",
+              "xiao_runtime_value_release_strong",
+              "xiao_runtime_value_str_owned"
+            ],
+            "unclassified_runtime_symbols": [],
+            "dependencies": [
+              "/usr/lib/libSystem.B.dylib"
+            ],
+            "diagnostic_symbols": [],
+            "verification": "complete"
+          },
+          "diagnostic_activation": null,
+          "diagnostics_component": null,
+          "runtime_config": null
+        }
+      }
+    ],
+    "stderr_hex": "",
+    "run": {
+      "exit": 3,
+      "stdout_hex": "",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303236206d6573736167655f69643d72756e74696d652e6361706162696c6974795f756e617661696c61626c6520706172616d733d7b7d207370616e3d302e2e323320657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3032365d3a207468652063757272656e74206361706162696c69747920636f6e7465787420646f6573206e6f7420616c6c6f7720746869732065787465726e616c206f7065726174696f6e0a617420627974657320302e2e32330a"
+    },
+    "golden_equal": true,
+    "ir_sha256": "c40704ad0cf7588cf0b226929700ac21073fcdbda677d0730e5c5c2072ad5d99"
+  },
+  {
+    "request": {
+      "type": "build",
+      "request_id": "error",
+      "protocol_version": 1,
+      "core_version": 1,
+      "language_version": "0.1.0",
+      "runtime_version": "0.1.0",
+      "locale": "en-US",
+      "target": {
+        "triple": "aarch64-apple-darwin",
+        "pointer_width": 64,
+        "endian": "little",
+        "object_format": "macho"
+      },
+      "optimization": {
+        "level": 0,
+        "debug": false,
+        "diagnostics": null
+      },
+      "capabilities": 127,
+      "source": {
+        "module": "main",
+        "path": "/Users/runner/work/_temp/ollvm-receipt/real/error.xiao",
+        "text": "value = 0\nprint(10 // value)\n"
+      },
+      "output": "/Users/runner/work/_temp/ollvm-probe/real/error",
+      "llvm_ir_output": "/Users/runner/work/_temp/ollvm-probe/real/error.ll",
+      "toolchain": {
+        "clang": "/opt/homebrew/Cellar/llvm/23.1.7_1/bin/clang",
+        "llvm_as": "/opt/homebrew/Cellar/llvm/23.1.7_1/bin/llvm-as",
+        "llc": "/opt/homebrew/Cellar/llvm/23.1.7_1/bin/llc",
+        "runtime_library": "/Users/runner/work/_temp/ollvm-cargo/release/libxiao_runtime.a",
+        "native_static_libraries": [],
+        "rustc": "rustc",
+        "versions": {
+          "clang": "23.1.7",
+          "llvm_as": "23.1.7",
+          "llc": "23.1.7"
+        }
+      }
+    },
+    "exit": 0,
+    "responses": [
+      {
+        "type": "hello",
+        "request_id": "hello",
+        "accepted": true,
+        "protocol_version": 1,
+        "core_version": 1,
+        "versions": {
+          "protocol": 1,
+          "core": 1,
+          "language": "0.1.0",
+          "runtime_abi": 65561,
+          "frontend": 1,
+          "driver": 1,
+          "bytecode_format": 4,
+          "codegen": 33
+        },
+        "capabilities": [
+          "run",
+          "run_archive",
+          "run_xiaoc",
+          "arguments",
+          "verify",
+          "cache",
+          "test",
+          "build",
+          "build_archive",
+          "environment",
+          "package",
+          "repl_packages",
+          "cancel"
+        ],
+        "error": null
+      },
+      {
+        "type": "result",
+        "request_id": "error",
+        "operation": "build",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [
+          {
+            "code": "X06-LIFETIME-005",
+            "message_id": "x06.lifetime.dynamic_check",
+            "severity": "warning",
+            "span": {
+              "start": 16,
+              "end": 27
+            },
+            "params": {
+              "reason": {
+                "type": "text",
+                "value": "值的具体类型需要运行时检查"
+              },
+              "value": {
+                "type": "text",
+                "value": "0"
+              }
+            },
+            "message": "值 0 的生命周期需要运行时检查：值的具体类型需要运行时检查",
+            "text": "lifetime error: 值 0 的生命周期需要运行时检查：值的具体类型需要运行时检查"
+          }
+        ],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": null,
+        "artifact": {
+          "executable": "/Users/runner/work/_temp/ollvm-probe/real/error",
+          "llvm_ir_output": "/Users/runner/work/_temp/ollvm-probe/real/error.ll",
+          "toolchain_fingerprint": "xiao-fnv1a64-0a2fdc7ac1db458c",
+          "uses_runtime": true,
+          "runtime_components": [
+            "rc",
+            "value",
+            "weak"
+          ],
+          "optimization_level": 0,
+          "optimization_fingerprint": "xiao-llvm-fnv1a64-39aab87f83774d8a",
+          "optimization_backend": "clang",
+          "xiao_passes_registered": false,
+          "object_digest": "16f86c5ce9b9adfb800c5d4baa6a37f93bbf4d74aee3da6ea24e19e2595f1f8d",
+          "artifact_runtime": {
+            "object_format": "macho",
+            "declared_components": [
+              "rc",
+              "value",
+              "weak"
+            ],
+            "observed_components": [
+              "rc",
+              "value",
+              "weak"
+            ],
+            "runtime_symbols": [
+              "xiao_runtime_abi_is_compatible",
+              "xiao_runtime_error_attach_span",
+              "xiao_runtime_error_checkpoint_reset",
+              "xiao_runtime_error_class",
+              "xiao_runtime_error_clear",
+              "xiao_runtime_error_exit_code",
+              "xiao_runtime_error_report",
+              "xiao_runtime_fatal_abi",
+              "xiao_runtime_language_context_set",
+              "xiao_runtime_print_values_with_capabilities",
+              "xiao_runtime_release",
+              "xiao_runtime_release_trace_begin",
+              "xiao_runtime_release_trace_flush",
+              "xiao_runtime_retain",
+              "xiao_runtime_value_binary",
+              "xiao_runtime_value_copy",
+              "xiao_runtime_value_int",
+              "xiao_runtime_value_none",
+              "xiao_runtime_value_release_strong",
+              "xiao_runtime_weak_release",
+              "xiao_runtime_weak_retain"
+            ],
+            "unclassified_runtime_symbols": [],
+            "dependencies": [
+              "/usr/lib/libSystem.B.dylib"
+            ],
+            "diagnostic_symbols": [],
+            "verification": "complete"
+          },
+          "diagnostic_activation": null,
+          "diagnostics_component": null,
+          "runtime_config": null
+        }
+      }
+    ],
+    "stderr_hex": "",
+    "run": {
+      "exit": 3,
+      "stdout_hex": "",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303133206d6573736167655f69643d72756e74696d652e6469766973696f6e5f62795f7a65726f20706172616d733d7b226f70657261746f72223a205465787428222f2f22297d207370616e3d31362e2e323720657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3031335d3a206469766973696f6e206279207a65726f207768696c65206576616c756174696e67202f2f0a61742062797465732031362e2e32370a"
+    },
+    "golden_equal": true,
+    "ir_sha256": "6c85b5fb181c3e097a806b8d8bd96893c8f4f6e500a56038d8b677a55b109062"
+  }
+]

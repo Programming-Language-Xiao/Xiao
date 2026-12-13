@@ -1,0 +1,2832 @@
+{
+  "commit": "fd20aaf2f8a14097b16552c0f8d7422cbe6105f1",
+  "tree": "c18e4bc9fc2b770f7957dbbedddb15b32c7910ed",
+  "files": [
+    {
+      "path": ".github/workflows/build.yml",
+      "sha256": "91dba98da698311b5774f41ff232f10c48d33cf4999fd3a283c36414dad975a6",
+      "category": "build-test-doc",
+      "declaration_keyword_match": true,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": ".github/workflows/release.yml",
+      "sha256": "615170f4206c7b8406966fae69351e4f4c002bdb1f4375e0fab40c978227bba7",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "02ac8654a8d1ee0af7e9f1a97ef473cdd82b9a99f31132c4c0237f4c68fa8783",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "ADec/ArchBackend.cpp",
+      "sha256": "305493aadbc14e02340a3f503cea9212279c1ccbe578a6ff46d1438dc5941454",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "ADec/Arch_AArch64.cpp",
+      "sha256": "3fbc206898ec5cbe951ecae4e3ae1973622b4e14bca20edcd712e71e2ba016a5",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "ADec/Arch_X86_64.cpp",
+      "sha256": "e692f8b1ffe346a059c0d6958b833f1a74ad023e334b009f52b190c235ef208b",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "ADec/GadgetPool.cpp",
+      "sha256": "0523bc9b90258a5798b0c70c362386dfbe7a179d8e10ff0a366a5f4ba6673168",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "ADec/Tech_AliasConfusion.cpp",
+      "sha256": "7ac238215c804e83f96d94c18ccee2db75e91f67c015da1db4d4db63510e9bd9",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "ADec/Tech_AsmGadgets.cpp",
+      "sha256": "d2c72c2d544bee93a611cb4aa786e4911420c8d0b2cb687c6d78999eb221fb3c",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "ADec/Tech_CallTrampoline.cpp",
+      "sha256": "2b2f8674538147e9b4f960a4cc5d553026df63cf3f640471ed0926064ee7a639",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "ADec/Tech_ConstLaunder.cpp",
+      "sha256": "287150a0752dfc0e9a5731dc4e89a7229adfe151a816c15256ad6bcdf7a35e28",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "ADec/Tech_DeadDecoy.cpp",
+      "sha256": "1db2efe6625e27e70e9048541740a18821e0f58a7aec7f53912673f1a8af2833",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "ADec/Tech_FakeLoop.cpp",
+      "sha256": "fa7f1d22f2291b017483e29942edafd508887cd0a229683e61af02de83e1f4a2",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "ADec/Tech_IndirectBr.cpp",
+      "sha256": "ca8508dea7bcd0d897182a1af0827679f79074e0a32c479b871c2298d5ba6361",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "ADec/Tech_RdtscStretch.cpp",
+      "sha256": "733dd209ce69edc8292f043c65395029e9475869de1f43e0addf2c8262d3879a",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "ADec/Tech_StackPollution.cpp",
+      "sha256": "d372e8e776e506f5bdc4050a5d49d1cbac89eaf52ecf42609cb8d7de6e8f6fcd",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "ADec/Technique.cpp",
+      "sha256": "05d3f7301d93a6e5f92eed1439c5e11cec9487010802bbde36860e12858ebf24",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "AntiDecompiler.cpp",
+      "sha256": "e8e20f79f1da7f449a64ea5b72d0156659cdf1444f9c5ab076227a776a97c765",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "AntiOptimizationShield.cpp",
+      "sha256": "9e87be7858fded9c8e1e8b15a957ae79041b023f664ce3bb4b64609b335814c3",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "BogusControlFlow.cpp",
+      "sha256": "88fe64ee2a2cba5a09493b679008a66ff3524edeb4d329cf02e1c55dccf7792a",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "87d4c2698c654be48b27be7d98d13aaf0f29dae5538f1ae148c71797f4924e67",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "ConstantEncryption.cpp",
+      "sha256": "70240f5887fa5eda728d517d3558441def054de1269453fcf212dfdf9752f83c",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "EHUtils.cpp",
+      "sha256": "6ac529eff48ff7f367f7a781e66f00573f92ac899a3f0784cf72a0ecfb7cae2f",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "Flattening.cpp",
+      "sha256": "a214be3c505b2f1dd43fec2814b8a86e8249ce13c9d4afc6902441afe6a3fd0b",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "FunctionMerging.cpp",
+      "sha256": "4b51d182da13606911f0f0b44456338089fa500760c415dac17e9f786461678d",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "FunctionObfContextAnalysis.cpp",
+      "sha256": "970e6861346061f44231f2b4be2bee072fb7d3a44d9909976ffbc00d081c15c0",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "8d85c1057d742e597985c7d4e6320b015a9139385cff4cbae06ffc0ebe89afee",
+      "category": "license-text",
+      "declaration_keyword_match": true,
+      "signed_off": false,
+      "missing_proof": "root license licensor/coverage authority",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "MBAObfuscation.cpp",
+      "sha256": "479cc38cae01630a1eaad1b1bbe9891380405c05e132738da9f030bedec8eeec",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "MBAUtils.cpp",
+      "sha256": "bb193066f31f1c0eb6d6587d21c118fa2beb6b20c16ba833e1b654bf224247c7",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "ObfDebug.cpp",
+      "sha256": "6121938ce31d5153692b3dc427371c1e9a465af19c538b3c036056fd68744017",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "ObfMetrics.cpp",
+      "sha256": "e23bc2264a07ce364d19099b94b384310f6de498a039d05353f3a0f68eef7ee0",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "ObfReport.cpp",
+      "sha256": "38c6e80ecdce26482a8879c91000a8e776f36365dc753db1bed349185e17b6c2",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "ObfuscationAnnotationAnalysis.cpp",
+      "sha256": "e7aa4eced8f88017ea1acc59d64b29f351916c0e90b1fb15acbfd69683d6c596",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "ObfuscationConfig.cpp",
+      "sha256": "7ddde97ace9dba03535385df9fef37f1ac17b9f346e5a953694584eda28c657b",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "ObfuscationOptions.cpp",
+      "sha256": "86dc68715d66efa3b33f74c8bf8b943f7178add9f8b140ed344cf442d4d72068",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "ObfuscationPipeline.cpp",
+      "sha256": "2923f02df79e648c412431383afec899d07826acdda4a1dbc9b7955e26f4f02d",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "OpaqueUtils.cpp",
+      "sha256": "476b599c116ce2ef4841854ab505c47076d200ad999af4c3b62b9e5da36ec2e4",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "README.md",
+      "sha256": "0092831651fac3ecfcac3ab96efb17a6a4560c4a95b827e67973ce8f670e6823",
+      "category": "build-test-doc",
+      "declaration_keyword_match": true,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "SemanticDiffusion.cpp",
+      "sha256": "b8b8e9d34fd953165062f489672df82eb722c28f0638cfe7b6836c7044ce03b3",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "SplitBasicBlock.cpp",
+      "sha256": "2d290d89c859b895f44dd8c350faaf48431733598c76ceea072456237469fd42",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "StringEncryption.cpp",
+      "sha256": "c62d70726c09bebfbbef78a7b6d521e1d67a832efa7a91ea66845ffc85aef104",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "Substitution.cpp",
+      "sha256": "4c8bb1c0909c78d6cd145d4039f1fe67550ba01746aca49bf722af64ff84e260",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "TargetCompat.cpp",
+      "sha256": "ace632564a312d40875059510712b8cd0a522fee579e01da30f8b7458fad4acb",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "Utils.cpp",
+      "sha256": "da83604380c533ec62a9508821b13ceb7407be185428446b9787c7309d984e27",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "VMPass.cpp",
+      "sha256": "3872eae0f433eeab55d6dce6fb546d02518763a55287952b9b83b112000be2df",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "VMPass_AntiDebug.cpp",
+      "sha256": "937a501f9370ad7c478ce068993eb8cf47c8bf11e5a2a9400a3767dccb8f8161",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "VMPass_Crypto.cpp",
+      "sha256": "aec08445ea3bce2c56df92e5a5210aa327e6c5ea3f9a827f2008a79d8720160b",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "VMPass_Decoys.cpp",
+      "sha256": "7908964d84d2513608927420efd9eb5139a4c3ebd804cfb92d984ab09b625dfa",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "VMPass_Dispatch.cpp",
+      "sha256": "5a0a30403c05e79bb5cce676dc20c3c362ed0631c13fd6eb5019e9774d8eb945",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "VMPass_Emitter.cpp",
+      "sha256": "70c1d037b134753fcdf3ba9e77d5843c61e6aa8534be0b11a126fa3d8fcaa9e8",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "VMPass_Handlers.cpp",
+      "sha256": "f6de216ec9095661d163650a590c684cca73c13114c1f481f502f9038bd9f9cc",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "VMPass_Harden.cpp",
+      "sha256": "f0170dc4fcd4579f472815394bdcee42a2279dbb7fc7bb7541eb2fc49ec9ae3f",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "VMPass_Impl.cpp",
+      "sha256": "aa74799e34e5c06e7e72f84fb199d61ea4c6565dfe6da7e7c547c8f117fcfa8a",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "VMPass_Nested.cpp",
+      "sha256": "1e225bedd9ab1dcedf1452221f36ec72ae8bfc99d2e30f6b910fba74e1e4e81a",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "VMPass_Verifier.cpp",
+      "sha256": "1e1920edfa187ddc58580ec50370fd4edce8e5635c5306bcd9f91491a7da4044",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "VMPass_Wrapper.cpp",
+      "sha256": "23a03187398e2df1d584230658310fc02cc7ce433a18417a953d2d023304b801",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "VirtualCall.cpp",
+      "sha256": "5fac3a1a392a6b6c442dd0057bd4b550c1c2502404aa31dd446a0c355565f310",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "aes_stub/CMakeLists.txt",
+      "sha256": "6f7cd4e5e9ff496dffb5080f227ea876bc26d142d27d2d4e2393ddc4a8cd0f2a",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "aes_stub/aes_bin2c.py",
+      "sha256": "4ee59cbc2c9540a46e160b9578eefaec983ea9f33a9865eefcdef6a095e91a2d",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "aes_stub/aes_stub.c",
+      "sha256": "f08d363b0150229d185eee3d5810d67c16dbd68ad49f8d645ec1b5a4af617be0",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "docs/BUILD.md",
+      "sha256": "d46e086f985d4fa1139649dd6080c2faf2f3679badd618f0c1c2ebe90d1ee7b1",
+      "category": "build-test-doc",
+      "declaration_keyword_match": true,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "docs/DEV.md",
+      "sha256": "f8c5f95de361e73024d79211e0e77ffc622327edec2809d5649b6829ce6e8fcd",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "docs/FMERGE.md",
+      "sha256": "c6ef26740cf6a9b6bc17fb97ca1de9be5d72e04a4c4ae857aa39c18d63fa1719",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "docs/TESTS.md",
+      "sha256": "e5d46bbfe07647ea058d5ef1e3c3c781632a714a1b6f1efb7c3a57184f5f4cf8",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "docs/USER.md",
+      "sha256": "d811ff8826e770bc4d09175dbf1bbad74de91c87abd2f465a6de31177f01ed24",
+      "category": "build-test-doc",
+      "declaration_keyword_match": true,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "docs/VM.md",
+      "sha256": "4b9449d774cca824a5bcf21f515bc2bfaebcb5f47b4976a6b34bcd46a506fd55",
+      "category": "build-test-doc",
+      "declaration_keyword_match": true,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "docs/embind-signatures.md",
+      "sha256": "d7d52cc5561fdf931b4f47cd1a6f9c70ad7e44ea1eaf63a1fe2f2ecb13d5bc70",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "docs/global-strings.md",
+      "sha256": "357158363f36c87a9c928f0464c85be414171fba41ef0f560c89d810fd2e5b54",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "docs/img/advanced_mba.png",
+      "sha256": "78ed1f86fa45deb059b6aa8a98c7c012f867b61f8a2266a8112ce9f0bc2aaa92",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "docs/img/architecture.svg",
+      "sha256": "8a443b80b5ed2331537c2adaea7f6628a5facb57aae613f2ee0e77fd70a46817",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "docs/img/basic_no_transform_cfg.png",
+      "sha256": "fe085d9e4a8efd5b210d24003d32e9b628fa4745d7316741752a7b2ee033babf",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "docs/img/bcf.png",
+      "sha256": "d7e339b4c8e13fc84e2d0c183dff78cafacc41d4a6a18d6d7a35daa02f55731c",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "docs/img/cfg_adec.svg",
+      "sha256": "1685e2eb18b502c919c7844e282ee65f52bda02a07352fa2d38dbd9c62e2d970",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "docs/img/cfg_bcf.svg",
+      "sha256": "78a63782c779f974aa0759f0c9aa98ea2580416fd4f766ef29a6032074a1c04f",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "docs/img/cfg_before.svg",
+      "sha256": "0b24965a92045caeaf493eba173d9965ddd1c08f99835a42fc66681e6e8cacde",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "docs/img/cfg_flattening.svg",
+      "sha256": "156ac20e2c02bd533d2c335b81f7abca1a98179391f4391184de8ad157169264",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "docs/img/cfg_pair_bcf.svg",
+      "sha256": "692a29d36fb214a5b401daa598909a8d568885e045471b376b8bfe6e41d4accd",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "docs/img/cfg_pair_flattening.svg",
+      "sha256": "b889f59506f8048b338e6f44f469dd805376cf47c011c841f93cfed1dff39f44",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "docs/img/cfg_pair_vm.svg",
+      "sha256": "d7c4bc4710898a57a9fda79e3f2b929310947dbe73e5d7ed0128ceddb544a677",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "docs/img/cfg_split.svg",
+      "sha256": "2fa4c4812599a3b3564011827c95187e97de5e859535772d00f9f55c6afb584a",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "docs/img/cfg_vm.svg",
+      "sha256": "0fdb42e1af60bb02007f423e5d07c3c3721c975291abd94a9488df3b1398574a",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "docs/img/cross_arch_tests.png",
+      "sha256": "a230d959ea23738ffcb5cb09c867d9f2049e4ccea2edc186b1598cb883e83bc8",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "docs/img/flattening_cfg.png",
+      "sha256": "4ea04d8ff3c74b2955061af939c01be9dd69b5b13885e780bd4605aca41668ca",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "docs/img/hexray_no_transform.png",
+      "sha256": "f23a677cba0a719d9394abb42e63fad989f2b60fd8534e101336cd389b6ad869",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "docs/img/mba.png",
+      "sha256": "6e668d782e85729b74bf749193ca0e3b1aa242f50a55c7e34288e605ee812790",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "docs/img/ollvm.png",
+      "sha256": "0a28d56d31a5eac123f3b64f6f048aff0128a973e60bacd3fed130700a031d50",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "docs/img/pipeline_order.svg",
+      "sha256": "da6cf455844d136ca1c846b2d424b9e34990225afbdcde608319aa3acd8d119f",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "docs/img/pipeline_overview.svg",
+      "sha256": "2d1ddd7955e00afba56c5d08c6caf8989576655894d2a5d6ceeae97dc96f2494",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "docs/img/runtime_tests.png",
+      "sha256": "de37e40766220aa19a61043d0380def0556ffaaf2addaf3c37786d0ee1baba27",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "docs/img/seed_hierarchy.svg",
+      "sha256": "6e9ecda79112575bae7a325be37e4b88d25ec964a63db273c3e06262ae9a1d4d",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "docs/img/test_html_report1.png",
+      "sha256": "c57eeceaa6e72dc7f58350cd429513bb8b491476f890b45a97a52934017bd4cc",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "docs/img/test_html_report2.png",
+      "sha256": "3f0aa0cb3c20fc361d126e49ae28711c7b028d36417895390aa742a3e72da2d7",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "docs/img/vm_dispatch_loop.svg",
+      "sha256": "1e45ca4e81a24a5b814fa897cc1ba6154af17ed05a9d291752109dfa9748731c",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "docs/img/vm_hardening_layers.svg",
+      "sha256": "def5eac320e488ab7c462a404bdf3690a1ba6bb658cfd14f6dd4f9ba8dbcf47d",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "docs/img/vm_overview.svg",
+      "sha256": "d7748ec363dc9db743781d4c2616f552ada152873e46fc5235d000d79c888309",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "docs/obf_annotations.h",
+      "sha256": "1338933a9e95ca20d39d1733d1374067e02f715c4cca041f873126fe24976c66",
+      "category": "implementation",
+      "declaration_keyword_match": true,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "docs/optional-rdtsc.md",
+      "sha256": "0d5cb68a83deac18fa4e59a16f560b8e355f4430fcc27abdf7598d896561a7b6",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "docs/string-sections.md",
+      "sha256": "8a7245cd845a086e29a677c82df031e071743584e822d395e6f6fe7c7f66c273",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "docs/whole-program.md",
+      "sha256": "5e52bcaea26640b54ad28dc77b51ac27da1a1d7da2aded57b7f9013a909145fa",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "include/llvm/Transforms/Obfuscator.h",
+      "sha256": "22ce2e556d4631cf63b8fe6630750c18627a6913c416baaf94b6330ca7e40f7b",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "include/llvm/Transforms/Obfuscator/ADec/ArchBackend.h",
+      "sha256": "3ba6025aa3a4ba519870d96f13ac3035076c584a06eacc01094e7c2496790d7b",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "include/llvm/Transforms/Obfuscator/ADec/GadgetPool.h",
+      "sha256": "3330fa0ebde05c90bd9be0e49a23851cbed1662c0328d495bc8ba7fc2c7aa321",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "include/llvm/Transforms/Obfuscator/ADec/Technique.h",
+      "sha256": "e27246391ccb441e3b9d89dae2f28582ce6baccc4fd125968e2fbc06e1fe120b",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "include/llvm/Transforms/Obfuscator/ADec/Types.h",
+      "sha256": "de99704466dbac02fde0c85a2b96cc785f4ccf84fdff47e39c45f2739a98d4dd",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "include/llvm/Transforms/Obfuscator/AESStubBitcode.h",
+      "sha256": "52e8d431bcb2cf0f5a6872025d01c44e1ba24df3cc0ce21c70562802bb8fb68d",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "include/llvm/Transforms/Obfuscator/AntiDecompiler.h",
+      "sha256": "17ee25037171b8ab5bdcf8e7eaad27ab9a8fdb2899f7574136199fed8d8aa1c0",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "include/llvm/Transforms/Obfuscator/AntiOptimizationShield.h",
+      "sha256": "1aaa63d1988bc73c71904537bb05ee8a262b4b4f7d72e65879aec5f13375130a",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "include/llvm/Transforms/Obfuscator/BogusControlFlow.h",
+      "sha256": "6a5f19a0d0cf2a034b67f36f7129c4de124fbc455403b75b382f0e9a00c30c43",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "include/llvm/Transforms/Obfuscator/ConstantEncryption.h",
+      "sha256": "f2ae6113e24ab656cae591d6ab2087fe404ec3f14dba9af377bebdf0d5dab3e9",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "include/llvm/Transforms/Obfuscator/EHUtils.h",
+      "sha256": "e04d1bd6700209819cc3a50e221b7ee0275201b7d2178c57043c1af4b2d28d28",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "include/llvm/Transforms/Obfuscator/Flattening.h",
+      "sha256": "99c4f5ce1436b9dd81aefc19c15d7342c687fe0e6e7243ed124d846167f6a1f9",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "include/llvm/Transforms/Obfuscator/FunctionMerging.h",
+      "sha256": "c510dc0aa4b403460d150ff1f2f9ebcfe97d9ac995802c9da3c6dfee6577993c",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "include/llvm/Transforms/Obfuscator/FunctionObfContext.h",
+      "sha256": "fbab1a1937bd5b388c30eadd0246a396f5cfddfcad17085053eb1b0a4cf1f74f",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "include/llvm/Transforms/Obfuscator/FunctionObfContextAnalysis.h",
+      "sha256": "f24866e867116f0be6a2c16a70a52b0f10a7cdf37e8ee525b412d1282136d406",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "include/llvm/Transforms/Obfuscator/IRBudget.h",
+      "sha256": "5e9b0e3463bc8503b7796a7ae59396fdbed07843500c118fec2fad2b6e9b4a04",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "include/llvm/Transforms/Obfuscator/MBAObfuscation.h",
+      "sha256": "5926e5718510c4250be66d7eaf2cbbe72d1486213508ac68147b81ae06eb23c3",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "include/llvm/Transforms/Obfuscator/MBASlePool.inc",
+      "sha256": "004fed575c924e7c552c280449afb3e23e53f5ddd4b9af0cddce91649247e0f4",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "include/llvm/Transforms/Obfuscator/MBAUtils.h",
+      "sha256": "56146197fcbe2ee2262bc0cbcaab4d9fd7734646b016f249b180a4ea25bad663",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "include/llvm/Transforms/Obfuscator/ObfDebug.h",
+      "sha256": "f75c652bfbbc9c1e6fd4929d5ed5a1c88e6181d7c4e3855937b1e28e2e0afde4",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "include/llvm/Transforms/Obfuscator/ObfMetrics.h",
+      "sha256": "55cb9e5239a1bd1597ebdb02b01fb3b43c628f648bab06b1be6c5a05bf4659f7",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "include/llvm/Transforms/Obfuscator/ObfRepairSSA.h",
+      "sha256": "b09861a77cc415be1b81ff0c767fd014a971028a5ae1d26948c5d56aca824121",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "include/llvm/Transforms/Obfuscator/ObfReport.h",
+      "sha256": "599f86b930fd7fd2879b42635325dbb9f6757141cb46aa1499a091e3aee0b5a4",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "include/llvm/Transforms/Obfuscator/ObfVerify.h",
+      "sha256": "cbff261b4c64ce20ec78327a9d765f2542a1008d17fa20af08d9ef300c27e072",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "include/llvm/Transforms/Obfuscator/ObfuscationAnnotationAnalysis.h",
+      "sha256": "8d086dbe0a04aedd06a735c51818ab4d401116c9e7ece7e21bc7196bd0ba27fd",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "include/llvm/Transforms/Obfuscator/ObfuscationConfig.h",
+      "sha256": "fabf97f0d0128ab8a8d81e4e4b6d1fda3137c6ac671b6e58d55b3439af5cc392",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "include/llvm/Transforms/Obfuscator/ObfuscationOptions.h",
+      "sha256": "c11ff65448cb0726aabb22c0f32e3ea1df0feaa6d27e5c2c0e53dfecdfe89a0d",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "include/llvm/Transforms/Obfuscator/ObfuscationPipeline.h",
+      "sha256": "e852b9ad1fe5fa77a342a3dd4780f0baaa7ecdd760338a16946b8997d8925a66",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "include/llvm/Transforms/Obfuscator/OpaqueUtils.h",
+      "sha256": "b60aeb1c641c79493ef23c878d6a302f49b1b8e1aa729de48aaa80ea81b25d68",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "include/llvm/Transforms/Obfuscator/PassCtx.h",
+      "sha256": "9c7f7b5d9e4558c3491e31b632abe5a11bf6efb97c24a4853a7ddf9e9dfd3d72",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "include/llvm/Transforms/Obfuscator/PassIds.h",
+      "sha256": "e81fdfdc16971122423d95b23bb2f071425cb9c310760ef36b9239d7179905dd",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "include/llvm/Transforms/Obfuscator/PassRng.h",
+      "sha256": "71a72fea0adb700b8734a2c8661698b6c2dd53bd5b7f87c1064dd44179db079f",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "include/llvm/Transforms/Obfuscator/Rng.h",
+      "sha256": "203e8001c53aa152cf0831ea345d6de7577beb984dc119f3054d29b9f408041b",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "include/llvm/Transforms/Obfuscator/SeedManifest.h",
+      "sha256": "86546540aef5b2d08bb30131eba7633bf70f1a1cba5f4f5095b2f5ae9a03d7a5",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "include/llvm/Transforms/Obfuscator/SemanticDiffusion.h",
+      "sha256": "63583c61a10b72d0be912d125ed87ef28b44511d3cebb229bacc1f28e7dcc383",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "include/llvm/Transforms/Obfuscator/SplitBasicBlock.h",
+      "sha256": "af5ee4bbbc20c5976bc911b01fdf5168ead3157a877d87128ad7f101c892c298",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "include/llvm/Transforms/Obfuscator/StringEncryption.h",
+      "sha256": "c74ca97d379d6b88e22ecae4d853e6561d29aba0bf1f0591086ae0373f63b238",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "include/llvm/Transforms/Obfuscator/Substitution.h",
+      "sha256": "66d003790a2b29d3cfcdc2f300b8e3b9164058130f1740b33917c79b42335065",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "include/llvm/Transforms/Obfuscator/TargetCompat.h",
+      "sha256": "7dcc9013e1c81b45c3e7f150635c0ddea985b6779467d5714255edd5c1337ce2",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "include/llvm/Transforms/Obfuscator/Utils.h",
+      "sha256": "4caaf0ce655f1112c7bb0279f89a0fbcf4d205a6b5f304a4532da1e67f7d999a",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "include/llvm/Transforms/Obfuscator/VMPass.h",
+      "sha256": "76b20daf6f4d85768924ab6496ae1f4e2ac0dc16c0496eab61092125fd625cd9",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "include/llvm/Transforms/Obfuscator/VMPass_Emitter.h",
+      "sha256": "2dcae2dadc92163b23dfb9f1ba149b512f36fbe0a69c23262602e741e63a5520",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "include/llvm/Transforms/Obfuscator/VMPass_ISA.h",
+      "sha256": "c9fc636187a5c970ea2ebf49c28ecdb3f716a20073d7b5be09a237f11538c37b",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "include/llvm/Transforms/Obfuscator/VMPass_Impl.h",
+      "sha256": "430d3425bbb1dc83d86d94488dfc12b38f1e9eaddba2c855e950d0757955b211",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "include/llvm/Transforms/Obfuscator/VMPass_Verifier.h",
+      "sha256": "eb8a08b58629a95cc4be8a4fefbcc232e16604319f42501476aebc0dc8d05525",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "include/llvm/Transforms/Obfuscator/VirtualCall.h",
+      "sha256": "869faf26a08dc84454816c0dd732ebaca4f2e3830c81189a7d9e2b0042090c48",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "registration/ObfPasses.inc",
+      "sha256": "240c7e3ac8b71ca539d3ed1cc6d8a2b5d065e630443211eadb0e38f407948fb3",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "registration/PluginEntry.cpp",
+      "sha256": "31233923cc83907fdb87b7947cf1d8add82899086e9c9e70441577fb4013b363",
+      "category": "implementation",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/cases/__init__.py",
+      "sha256": "8e55b0f91e98be4731d37827771c665fea5a12ee7f1e4126a0f5a3831529b610",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/cases/_common.py",
+      "sha256": "887e710ca8cc0ac7db16cda7297cafaf3d555a226c36ed166e290bbdafc7aff5",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/cases/_runner.py",
+      "sha256": "aa80bb28db89abaa879f7d979ef584cc89a30ee803b8a101934e240340c4518f",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/cases/adec.py",
+      "sha256": "14306bd4ad90c80be8e2109e429bc94035ae5e67821c4227daa69863bc0fc0da",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/cases/budget.py",
+      "sha256": "6a226a7c4a0118b00b5908c4d8d3611bb8f7912f184f95e6c7e2ab1695f2d168",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/cases/constenc.py",
+      "sha256": "94727f835043efbf26539d4ae7520c0b54f3c9c473cb5c2dbf0597051a9cc8cd",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/cases/edge.py",
+      "sha256": "73620ed8c196679561dfd9ab92fb8a515cd2e81e18e7c10ca1d1f1969fb1a3dc",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/cases/eh.py",
+      "sha256": "f82d15114de8ce8692115cf4a179568fd9205bd0d3b4cf376359a5e9c161aec0",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/cases/exhaustive.py",
+      "sha256": "58733ca460aa8fabc8633fb3577dd9dea5ccaf97168c9469a7736bf132399bee",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/cases/extended.py",
+      "sha256": "ae5d3e4cb40864dfc01f48bcd3bf94fb387177ac17d2512352751f6710cd8600",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/cases/features.py",
+      "sha256": "6cd74cd69372a6c481a40bd7ecd544f83294b5d13b23f949b20fefa3a1b31815",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/cases/fmerge.py",
+      "sha256": "60ae23a86d66b97ba65c2869f02d3119e749a27ee03730d48f701247b3e13e86",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/cases/passes.py",
+      "sha256": "fb9a1f588fbfb7774ccf5100dfd29891016626b06cb3405940918b2340c729be",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/cases/seed.py",
+      "sha256": "036f7f3ac77f93800df3b790e3cbd47c8eed2eafe4b9f7ef7bd583cb28db40e8",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/cases/strenc.py",
+      "sha256": "1891d091aee0cf46e73a3f2efd9480305b156ecbd0e7b8955a47c3c55d1a0de8",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/cases/vm.py",
+      "sha256": "c7604e7b9cfd4a3f7a9f74ef93cf123400061333e44c2186435c7236d98cc106",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/cases/whole_program.py",
+      "sha256": "cfd1ba1d763441849d7f0a5762bacf775bcdc55e2f175d18cc8e8c260e1d3917",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/cfg_svg.py",
+      "sha256": "de5cab9e07bcdf1c9e8a3a0f8bdb6c9f1fc64703bd0c89d3e82aaa1934ee7f7d",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/deobf_bench/__init__.py",
+      "sha256": "551f0f1c3b44774711a91009e5273e7ebe00ffdbd135e8bb87261e19859ae371",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/deobf_bench/attacks/__init__.py",
+      "sha256": "24089af1567d06fc0aa89a9f22ebc51df0c41dec83e65df90cd48d1027f62314",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/deobf_bench/attacks/call_target_recovery.py",
+      "sha256": "10fe7fa31d1546e3049c1d17e6d31433f1c53528dfe06ee715eed4834c9db4f1",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/deobf_bench/attacks/cfg_recovery.py",
+      "sha256": "397803bb01112c600b9b58f695225d6ea0a87ffb1a0f50263b2b3cf4a57f27d1",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/deobf_bench/attacks/decompile_quality.py",
+      "sha256": "d17c250857ff27686664df212390f721f100ff75f55920c786f779554d70125b",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/deobf_bench/attacks/dse_coverage.py",
+      "sha256": "ae51ba2fcd520c96b48b0d142cde8c42a1a3a178b02857cc21ac8d70531c44f6",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/deobf_bench/attacks/handler_sig.py",
+      "sha256": "d2a0c99fe9e9ab61ce43edae10ed739744dc0cb782f3a10d97d909b5d6a8cd6d",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/deobf_bench/attacks/latopq_opaque.py",
+      "sha256": "6b0c86c71a4176c7567fa4bf784d8dee38be2402ac9f318f6ad1bf8be333b163",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/deobf_bench/attacks/mba_smt.py",
+      "sha256": "91a201238238be819b9be6770fa399354fa71e63bd3957c9b11f06ebde594532",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/deobf_bench/attacks/opaque_predicate.py",
+      "sha256": "3b8387b0495c24236f4c93a440b63355554589dfdbcef72352700d864c3f8dc9",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/deobf_bench/attacks/opt_survival.py",
+      "sha256": "bb6d463a9733bcdb3726b0aa5309ff10674790914a50ecc6ec6840cc07e97108",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/deobf_bench/attacks/simba.py",
+      "sha256": "a05bf65a23281891e8520a723b4f7971a867eb46e510d2a8539da5d18b303e2b",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/deobf_bench/attacks/string_extract.py",
+      "sha256": "8e0bf1b6475a9ffee9aa881f4d5fc16eac24b4c54389a2788dfa6ff4c0251398",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/deobf_bench/attacks/vm_bytecode.py",
+      "sha256": "6406d788497795cecbf23ba6cedde73cc81c35a73bda96173039941b55172ee9",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/deobf_bench/bench.py",
+      "sha256": "fffc4a2adb0fcc1325f72e4bb4bf0068a5b1e8446f5eeb9197b7b1c2758d37f0",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/deobf_bench/cases.py",
+      "sha256": "1211d749c430c84de8150fd92a9ff43d6ee835a7cd3a70d0cb3a41057680a5bc",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/deobf_bench/cli.py",
+      "sha256": "5fba35761b1f303e5da1bd7211550f5d2b567fcde9fc7a2405a07942ab9507b7",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/deobf_bench/report.py",
+      "sha256": "9f9a260e9fae42839f39fe303e115242417b8b6a10ea4a2d3fdabf1f523b7d49",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/deobf_bench/runner_glue.py",
+      "sha256": "4710927070f5816a2451e8a30e228c5e1858f963355c9aed9ebdde34837c533b",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/deobf_bench/scorer.py",
+      "sha256": "f403daaf23291bbcb6a96b55f99c1c0bb96b15ec5a65ff6c9f028b59be17433f",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/gates/__init__.py",
+      "sha256": "a636617654ec309d0a66b30c00430d295ca697760f290816e187f2aaddf44134",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/gates/_ir.py",
+      "sha256": "213bacb0981d324523668c3250e2266bf338f81e5404c7d34cf59c133ace766c",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/gates/adec.py",
+      "sha256": "c4092d34ff19052f51e490d9c2a20423e87773b8706b6adffebf01e9e2277ea5",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/gates/aes_stub.py",
+      "sha256": "325d4482546fa56941e185ae93a3aa1afc2b1e30e3a8e33e8c51d4b5e5523cd0",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/gates/budget.py",
+      "sha256": "16bbb50a1db2ea5f443dd7b391f8f9b67e0e28c73848b4adc5f5f66f8b0d9710",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/gates/constenc.py",
+      "sha256": "1161794a1d137bf97e918e031e1a38ad1745d836d9075bd5ec3b657fc7baeb9a",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/gates/fmerge.py",
+      "sha256": "a0514c9eeda0645de431ce783e003a613b31c96e6b02e2fc918709cee98a5e1e",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/gates/mba.py",
+      "sha256": "606a89a2b0c4d8cdb870fd892498f41c28b75d14e4b13e7175191d0cf95b9a9f",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/gates/seed.py",
+      "sha256": "6333a9718f59b7983199c3d4a17ce5ad1b967d5aff1d04ef06ae51c94d2a7d55",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/gates/strenc.py",
+      "sha256": "e632d46f43186d72d83d8742d064693fa68e58b62ff83c610d23b05d096dd185",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/gates/vm.py",
+      "sha256": "f3a6e2f0db686d9f1187e757a0c716e0373d1201c9f573c6a9a87840ba16f142",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/gates/vm_engine.py",
+      "sha256": "409bbf06e6be3cca169ae79b6c7dfbcd11f38e1839795d61f56e2d5ed1e03669",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/gates/vm_hardened.py",
+      "sha256": "e0186a8cfa357d5ed2ccff33de4750bd219a94b3a73d8aa3b358d4b625f3cb65",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/gates/vm_regenc.py",
+      "sha256": "62bfb0679ef98a5c7773f4a747b35d83e871c45f3b245021861c8597cc1be9ce",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/mba_correctness.py",
+      "sha256": "a72ce389e35e6b8d4b144b9fdd1deda4563146d91071a99124d9981e405ebcbb",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/mba_fold_check.py",
+      "sha256": "7b0b102819535a684180ab3843c26ae7c3d13a16b4bf2faf9363af1fecdd8d1a",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/mba_sle_gen.py",
+      "sha256": "c0f9e8cf5f7a1046629261f21aaaa3283d0144ab4c5328f2d26f815ccbf52c77",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/mba_sle_verify.py",
+      "sha256": "ddbae9e604afc63083e4f4a10f898f25261a0e359f785b7069c084cfa231ea64",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/obf_cross_test_wsl.py",
+      "sha256": "d8675e98fdeda80068e55dc89b4dd0900c87a870d192cde8deac1ff035deb4b2",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/obf_report_html.py",
+      "sha256": "b35ec852f510407651e03b17e052e82115a51d64cda3d40d32c62a16c75346e2",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/obf_runtime_tests.py",
+      "sha256": "480ed28c0418b5a7ea6705bdc18171dbae61050373b2d975bd001142fb6b973f",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/programs/__init__.py",
+      "sha256": "80a2d02ef8ed424d3c44a259ba7e4c37d371ac115ad8ef2b2fcd0ce12422c160",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/programs/aes_stub/obfuscated.c.tmpl",
+      "sha256": "a582f9091c8f41773f655db60ce0c40e75347f0e56ec58894650140b2bf04b12",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/programs/aes_stub/passes.c.tmpl",
+      "sha256": "3fd4f770b259bf4e0f82bd0e589bbe212630123a31105191e0000880319ee63d",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/programs/base/complex_logic.c.tmpl",
+      "sha256": "03433f246017acbc86f9b458e6c81db70a7e49f162f94614ba62fbce138bdc79",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/programs/base/host_arith.c.tmpl",
+      "sha256": "80733bbde0baa6bb7fb35f756bfb514f7b7f4ca63b5b2297b5f5a71bec2d6967",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/programs/budget/recursive_flatten.c.tmpl",
+      "sha256": "1bb8b072156fc7e33cdb3ee864d1833344832b630aa95cf3af89a5b50c2fbf0f",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/programs/constenc/basic.c.tmpl",
+      "sha256": "3ec5adfa6e0470ab7a3805ce1994e9d3cfef6ac1b4ee92494e579ea9eb2f8596",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/programs/constenc/traps.c.tmpl",
+      "sha256": "2e1a8dacdb9218e156763327bda73775ec6ec4129da8616de9db388433821cea",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/programs/edge/indirectbr_cgoto.c.tmpl",
+      "sha256": "f30e6a400f4ca370c38b318bb1622bb0b7870499b0f95481ca1aa4dfb601232b",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/programs/edge/indirectbr_phi.c.tmpl",
+      "sha256": "306e7434ba28a68e8d5f2d091548f5ca1218b04f67758a5637d3b4a12050a9c4",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/programs/edge/int_widths.c.tmpl",
+      "sha256": "db03058eadc774ab3a2545ab16c13a27bce902a0dbb789f80605bc702d83d45c",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/programs/edge/loops_nested.c.tmpl",
+      "sha256": "328b760b3d0708c41e79141dee535d27edeedeec192079cd54056fd89549775f",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/programs/edge/recursion_direct.c.tmpl",
+      "sha256": "1d6b9dd8bf73a3dc50b4c810030b013751d30509b0c4023b33ab773e0899124f",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/programs/edge/recursion_mutual.c.tmpl",
+      "sha256": "0b9bb672b0eb086418a5a88a483e9207988e4906017f92903480fa7810e9f596",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/programs/edge/struct_value.c.tmpl",
+      "sha256": "5526f38201726dc98bf155297aa5979764d3efdd137b9a025af9cc83d99c211e",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/programs/edge/switch_jumptable.c.tmpl",
+      "sha256": "b3504d608194f3f700c21d0e3b587c89f0cf22827747b73fffbf030beb13a97a",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/programs/edge/switch_sparse.c.tmpl",
+      "sha256": "bc6269ee6cabc2c4c4a23c952b4f1345f0603e3f6d75620c8ea99b3938f47ba4",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/programs/edge/tail_calls.c.tmpl",
+      "sha256": "14425b26dc781f2bfb8b4630cffd9ab5e5baea2c053878d0d202884a7be23131",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/programs/edge/vector_i32x4.c.tmpl",
+      "sha256": "4e26c41d0c3d5e27569f61c5bf820983a2caa5dd06cbb3915de4eb2b30f7a54e",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/programs/eh/throw_catch.cpp.tmpl",
+      "sha256": "6e4cab3499a97dec258e329ac345cfdee600a11fc5c0bff57bccba68c0cfab25",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/programs/fmerge/basic.c.tmpl",
+      "sha256": "31e3c9cd854866bc69ff2f8f7efd58852800a1a0f4fe6f57c7104449f054a565",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/programs/fmerge/combo.c.tmpl",
+      "sha256": "17c4d0fd07c1bfb45ebbec281824786f448a8b03cee0c467e58c711cfd3f5067",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/programs/fmerge/thunk.c.tmpl",
+      "sha256": "18ccf88e84eea72df4e71c469536fd3d83860837c70efd472adad617ea13db2f",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/programs/mba_ops/add32.c.tmpl",
+      "sha256": "3b297986e124a91dca79d748cca88fbbb0012388312a73c27972090f8930d7d6",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/programs/mba_ops/and32.c.tmpl",
+      "sha256": "1449899275b1e0137c74fdb5af21bb8ff2bb3b1c7abc9cfd17aa58fbb0d9baf1",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/programs/mba_ops/or32.c.tmpl",
+      "sha256": "3f156ceb6e399c670577d2d4d422bb81406c467987c47a73bc8bf0e81bc14db7",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/programs/mba_ops/poison_operand.c.tmpl",
+      "sha256": "8f95e769e09b5d4c79e6a17f20b14ff7a372ae14a82c0e716e6ca708d2fe3e02",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/programs/mba_ops/sub32.c.tmpl",
+      "sha256": "3fb919e4c211cc396cddaff8f464bd7204d6d6dc001db8cda709d9451ad8d685",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/programs/mba_ops/xor32.c.tmpl",
+      "sha256": "2b972376a52ac7a4ab6d50c11596d0752ca0fb99203c57252b2b62c27a3e9a4f",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/programs/strenc/basic.c.tmpl",
+      "sha256": "00ec59305529ab8a159dae1f6653b0901f26f85715fc7f5e2c11520c4e935758",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/programs/strenc/global_table.c.tmpl",
+      "sha256": "4b28f15cedd6faca26c9b4cdfb5a615e1fac5fe808a441f39d69adfa0be73f36",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/programs/strenc/minlen.c.tmpl",
+      "sha256": "2fbd2b54e059bf2a6ea27eaaf7af7934da26afca26d719f8fb610b71466ad87e",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/programs/strenc/multi.c.tmpl",
+      "sha256": "2fbd752486efb3c4347bd6815ca527d76df329992e6efe36fb0ad716b40db094",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/programs/strenc/xor_fallback.c.tmpl",
+      "sha256": "86e6eb4cc920666f522296904080da46dc5a89e36fed43b0ff581b13d6d4b171",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/programs/vm/andcmpz.c.tmpl",
+      "sha256": "83e6944c6e9654ffc4f1e8125b564d57eb8f459c43b2d028c4d9452d5171c936",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/programs/vm/call.c.tmpl",
+      "sha256": "5a226023fb56c4e0dd5eb6cc3d2054463afad89c398452c07d14894b1610503d",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/programs/vm/call_i64_args.c.tmpl",
+      "sha256": "23bf91dcfb28900d71548945aaaf158f2bf4ef31a25758eea585d7a8150631e2",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/programs/vm/call_i64_ret.c.tmpl",
+      "sha256": "c53b1352017d0e66080951f7c186784a35f3b3bd8ea7935edd3e188df94a60d4",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/programs/vm/call_vararg.c.tmpl",
+      "sha256": "c3e8965658ed4d8f2d0687095b36327919959edca6b4c1ca4c103b25eaf44ca2",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/programs/vm/casts.c.tmpl",
+      "sha256": "5326b1213966b8d84782bbaa62f5a1fef36726e4386be023c702afc72277449e",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/programs/vm/cmpsel.c.tmpl",
+      "sha256": "9444669787f600d66e63786c6b6b0894755baff4b87138de5af3842ca62e1da9",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/programs/vm/enginepool.c.tmpl",
+      "sha256": "8ddf4394e42f53adb92a058d7bfe839ecde5fd7b91bd4e9e4cb907a436de57b2",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/programs/vm/float_basic.c.tmpl",
+      "sha256": "4b05fd2791d41cfb61f11228499209df69d5f3d196ef8de977715af94efbfc6a",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/programs/vm/float_cast.c.tmpl",
+      "sha256": "156e37e435f25ea8a0438a401aa1782b9374ff134c319ad2cca2437153b4bbc2",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/programs/vm/float_comprehensive.c.tmpl",
+      "sha256": "177de9104ebb7b3dac5e09ebea2984a35933b9fe99f9fb434a9ac01fb62bb086",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/programs/vm/float_fcmp.c.tmpl",
+      "sha256": "ef5255097ff17731d7dfb694cadb62eaee50fd1b10b84f68fea6fb7d550e22e9",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/programs/vm/float_mem.c.tmpl",
+      "sha256": "9223284bb531b0045f4fea8aa906b3a645d4e9b5e4500fa742a4ba64db0b21cc",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/programs/vm/float_ret.c.tmpl",
+      "sha256": "ad06bf9f7f0b4d11ea7e28dc52e506cd2c00b5d1fb5c171259e7bc36797e2111",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/programs/vm/gep_chain.c.tmpl",
+      "sha256": "3266d3d434f371fc297bca8580da002726e4fc3f71e7ce65e0809edc2e71ac4c",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/programs/vm/i64_ops.c.tmpl",
+      "sha256": "ea8224909c8a290d041108bdea9817c66b26e87205375d50ec9b96ccd237859b",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/programs/vm/i64_ret_highslot.c.tmpl",
+      "sha256": "0d3c3f74d57f0c80e9c1fb7fa32f8739ed4fb602b8b3444c547747fe838a3078",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/programs/vm/icmp.c.tmpl",
+      "sha256": "c5d83fc08c1bd92cda0648e79f0d655d63cf220021256cd57b437ca32b9914a6",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/programs/vm/memory.c.tmpl",
+      "sha256": "d45f294a84e49acf35f46a07b7f958d4d239c9c3fa2e3c22221201e5b89e047c",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/programs/vm/multi_fn_aes.c.tmpl",
+      "sha256": "7601701db54ec87a12d327a1f1608a1cb7ad2f3eefd02686a7bc70279b3c5720",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/programs/vm/multi_function.c.tmpl",
+      "sha256": "cbb541590d4d50feb4b0e9f234376df7f5138197a9559f28a9e07eb04d33547a",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/programs/vm/multiblock.c.tmpl",
+      "sha256": "45b458f5eb72417facc656528b43f056801b59e8de3f2cffef2d81fda172aefc",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/programs/vm/shladd.c.tmpl",
+      "sha256": "cc711121c2a16633f52fd6b5bdd0b96da13c5b72397e605d69235a8e7cb6d3ef",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/programs/vm/superops_muladd.c.tmpl",
+      "sha256": "7df2a8be2656e3bf4c0db5251b9518365f560771623e9a46ce033a02e2ffb42a",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/programs/vm/switch_dispatch.c.tmpl",
+      "sha256": "0a791e5ee1c997e7c65256b69dd6c2b04e5bb6979214abfa87236d0736366c60",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/runner/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/runner/cli.py",
+      "sha256": "c49b0c9b2930312fe95b3bf9508d149bd0b73f406c5401b37d60cef5d6ee8884",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/runner/config.py",
+      "sha256": "b603d5535d63a7ba4f568f27c89aac4fecc31016156267d1838533ea194f9e43",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/runner/cross.py",
+      "sha256": "1a5d26fd089cc2fa3c390a35834a7fdeed211eef8d0dc8a4b5a47b097bf8dc86",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/runner/fmt.py",
+      "sha256": "2719e7a6353030f34209ef85db541613446b99ba1d768186d5f9c18483717f13",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/runner/pipeline.py",
+      "sha256": "7ab01a561f650066abfa2f634c8fb4369c53defef5d04c24c173bd4879a999b3",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/runner/reporter/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/runner/reporter/console.py",
+      "sha256": "9daca36e6ab86eb75ccbb74ee160aae0d815aaf904dbdc40d039c5fcc6741126",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/runner/reporter/html.py",
+      "sha256": "b564c2981956e4fd73b9cb75c7009d2a658d6a7e354cbc055f7519dacc5a20a0",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/runner/reporter/json_report.py",
+      "sha256": "465af6c7c29d3b6749b5a9d899d63fa3fb0232dc8f4a8cb5aa40d33b801d7a72",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/runner/targets.py",
+      "sha256": "af472a6d865c07a89e60661e71d5f5a30dbfa455fe0e43abe108c3eaa08763ee",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/runner/util.py",
+      "sha256": "11074cc291e3bf968d3308117337fd2c846e5a37cbae1eed05435c6fdfc973aa",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/sle_pool.txt",
+      "sha256": "ff129124c3814c41421f676e0220ca6c48dcea11447dd69aa6a8d49e1ae69dab",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/test_embind_signatures.py",
+      "sha256": "df65f309fdbe2c9e28f9aa3f40b26ec99f0cd1cc5899de7cc206c3ea5a4bd78c",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/test_global_strings.py",
+      "sha256": "4f7ac308ecafcfdac10d7f79072f25e53a294cfd45ce531d6f12b8fce73c78dd",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/test_string_sections.py",
+      "sha256": "86a0e063d2cb796f7e1a630bf52606d0218b57a83bce6d2616b68db3174762bb",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    },
+    {
+      "path": "utils/test_whole_program.py",
+      "sha256": "1beabdee222a56704a3de1ea72ed703ac328436533ebf8bc011e0ab11733838d",
+      "category": "build-test-doc",
+      "declaration_keyword_match": false,
+      "signed_off": false,
+      "missing_proof": "author/import origin, upstream revision and retained notices; no independent per-file provenance approval",
+      "risk": "inherited notice/license obligations may be missing; ownership not established",
+      "required_evidence": "maintainer origin mapping + upstream comparison + independent named reviewer"
+    }
+  ],
+  "counts": {
+    "build-test-doc": 182,
+    "implementation": 99,
+    "license-text": 1
+  },
+  "note": "all 282 provenance approvals pending; 275 lack keyword matches; other seven are not automatically cleared"
+}

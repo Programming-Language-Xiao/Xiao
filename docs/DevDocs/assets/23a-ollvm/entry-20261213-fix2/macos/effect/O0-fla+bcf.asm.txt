@@ -1,0 +1,4796 @@
+0:      	sub	sp, sp, #0x130
+4:      	stp	x28, x27, [sp, #0x100]
+8:      	stp	x22, x21, [sp, #0x110]
+c:      	stp	x20, x19, [sp, #0x120]
+10:      	str	w1, [sp, #0x44]
+14:      	mov	w8, #0xbf69             ; =49001
+18:      	movk	w8, #0xe8cb, lsl #16
+1c:      	str	w8, [sp, #0x48]
+20:      	mov	w8, #0x5ac7             ; =23239
+24:      	movk	w8, #0x168d, lsl #16
+28:      	str	w8, [sp, #0x4c]
+2c:      	mov	w8, #0x984f             ; =38991
+30:      	movk	w8, #0x97e9, lsl #16
+34:      	str	w8, [sp, #0x50]
+38:      	mov	w8, #0x425b             ; =16987
+3c:      	movk	w8, #0xe4a3, lsl #16
+40:      	str	w8, [sp, #0x54]
+44:      	mov	w8, #0xa3fb             ; =41979
+48:      	movk	w8, #0xb54b, lsl #16
+4c:      	str	w8, [sp, #0x58]
+50:      	add	x8, sp, #0xec
+54:      	mov	w9, #0x4469             ; =17513
+58:      	movk	w9, #0x3aed, lsl #16
+5c:      	str	w9, [sp, #0xec]
+60:      	add	x9, sp, #0xf4
+64:      	str	x9, [sp, #0xe0]
+68:      	str	x8, [sp, #0xd8]
+6c:      	add	x9, sp, #0xff
+70:      	mov	x8, x9
+74:      	mov	w10, #0x2ab5            ; =10933
+78:      	movk	w10, #0xf09f, lsl #16
+7c:      	eor	w8, w8, w10
+80:      	str	w8, [sp, #0xf0]
+84:      	mov	w8, #0x0                ; =0
+88:      	str	w8, [sp, #0x5c]
+8c:      	str	wzr, [sp, #0xf8]
+90:      	str	wzr, [sp, #0xd4]
+94:      	str	wzr, [sp, #0xd0]
+98:      	str	wzr, [sp, #0xcc]
+9c:      	str	wzr, [sp, #0xc8]
+a0:      	str	wzr, [sp, #0xc4]
+a4:      	str	wzr, [sp, #0xc0]
+a8:      	str	wzr, [sp, #0xbc]
+ac:      	str	wzr, [sp, #0xb8]
+b0:      	str	wzr, [sp, #0xb4]
+b4:      	str	wzr, [sp, #0xb0]
+b8:      	str	wzr, [sp, #0xac]
+bc:      	str	wzr, [sp, #0xa8]
+c0:      	str	wzr, [sp, #0xa4]
+c4:      	str	wzr, [sp, #0xa0]
+c8:      	str	wzr, [sp, #0x9c]
+cc:      	str	wzr, [sp, #0x98]
+d0:      	mov	w10, #0xcea1            ; =52897
+d4:      	movk	w10, #0xd87c, lsl #16
+d8:      	eor	w9, w9, w10
+dc:      	str	w9, [sp, #0x94]
+e0:      	ldr	w10, [sp, #0xf0]
+e4:      	ldr	w11, [sp, #0xf0]
+e8:      	mov	w9, #0xd2b6             ; =53942
+ec:      	movk	w9, #0x818a, lsl #16
+f0:      	eor	w9, w10, w9
+f4:      	mov	w12, #0xa8b1            ; =43185
+f8:      	movk	w12, #0xab8d, lsl #16
+fc:      	eor	w12, w11, w12
+100:      	eor	w9, w9, w12
+104:      	eor	w10, w10, w11
+108:      	mov	w11, #0x3673            ; =13939
+10c:      	movk	w11, #0x7b92, lsl #16
+110:      	mul	w10, w10, w11
+114:      	add	w9, w9, w10
+118:      	ldr	x11, [sp, #0xe0]
+11c:      	ldr	x10, [sp, #0xd8]
+120:      	ldr	w12, [sp, #0xf0]
+124:      	ldr	w13, [sp, #0xf0]
+128:      	mov	w15, #0xe4ef            ; =58607
+12c:      	movk	w15, #0x25f, lsl #16
+130:      	eor	w12, w12, w15
+134:      	mov	w14, #0x2371            ; =9073
+138:      	movk	w14, #0xc2d1, lsl #16
+13c:      	mul	w16, w12, w14
+140:      	lsr	w12, w16, #13
+144:      	eor	w12, w12, w16, lsl #7
+148:      	eor	w13, w13, w15
+14c:      	mul	w14, w13, w14
+150:      	lsr	w13, w14, #13
+154:      	eor	w13, w13, w14, lsl #7
+158:      	add	w13, w13, #0x1
+15c:      	subs	w12, w12, w13
+160:      	csel	x10, x10, x11, eq
+164:      	ldr	w11, [sp, #0xf0]
+168:      	ldr	w12, [sp, #0xf0]
+16c:      	eor	w11, w11, w12
+170:      	str	w9, [x10, w11, uxtw]
+174:      	mov	x9, x8
+178:      	str	w9, [sp, #0x60]
+17c:      	str	w0, [sp, #0x64]
+180:      	mov	x9, x8
+184:      	str	w9, [sp, #0x68]
+188:      	mov	x9, x8
+18c:      	str	w9, [sp, #0x6c]
+190:      	mov	x9, x8
+194:      	str	w9, [sp, #0x70]
+198:      	mov	x9, x8
+19c:      	str	w9, [sp, #0x74]
+1a0:      	mov	x9, x8
+1a4:      	str	w9, [sp, #0x78]
+1a8:      	mov	x9, x8
+1ac:      	str	w9, [sp, #0x7c]
+1b0:      	mov	x9, x8
+1b4:      	str	w9, [sp, #0x80]
+1b8:      	mov	x9, x8
+1bc:      	str	w9, [sp, #0x84]
+1c0:      	mov	x9, x8
+1c4:      	str	w9, [sp, #0x88]
+1c8:      	mov	x9, x8
+1cc:      	str	w9, [sp, #0x8c]
+1d0:      	str	w8, [sp, #0x90]
+1d4:      	b	0x2408 <ltmp0+0x2408>
+1d8:      	ldr	w8, [sp, #0x40]
+1dc:      	ldr	w9, [sp, #0x3c]
+1e0:      	ldr	w10, [sp, #0x38]
+1e4:      	ldr	w11, [sp, #0x34]
+1e8:      	ldr	w12, [sp, #0x30]
+1ec:      	ldr	w13, [sp, #0x2c]
+1f0:      	ldr	w14, [sp, #0x28]
+1f4:      	ldr	w15, [sp, #0x24]
+1f8:      	ldr	w16, [sp, #0x20]
+1fc:      	ldr	w17, [sp, #0x1c]
+200:      	ldr	w0, [sp, #0x18]
+204:      	ldr	w1, [sp, #0x14]
+208:      	ldr	w2, [sp, #0x10]
+20c:      	str	w1, [sp, #0xd0]
+210:      	str	w2, [sp, #0xd4]
+214:      	ldr	w3, [sp, #0x94]
+218:      	add	x4, sp, #0xff
+21c:      	eor	w3, w3, w4
+220:      	mov	w4, #0x6e1d             ; =28189
+224:      	movk	w4, #0xc25, lsl #16
+228:      	add	w3, w3, w4
+22c:      	mov	w4, #0x15d6             ; =5590
+230:      	movk	w4, #0xd4dc, lsl #16
+234:      	eor	w3, w3, w4
+238:      	mov	w4, #0x7bcb             ; =31691
+23c:      	movk	w4, #0xd8f9, lsl #16
+240:      	mul	w4, w3, w4
+244:      	lsr	w3, w4, #21
+248:      	orr	w3, w3, w4, lsl #11
+24c:      	lsr	w5, w3, #13
+250:      	ldr	w4, [sp, #0xf0]
+254:      	ldr	w6, [sp, #0xf0]
+258:      	mov	w3, #0x8b08             ; =35592
+25c:      	movk	w3, #0x5908, lsl #16
+260:      	eor	w3, w4, w3
+264:      	mov	w7, #0x5e15             ; =24085
+268:      	movk	w7, #0xb8fd, lsl #16
+26c:      	eor	w7, w6, w7
+270:      	eor	w3, w3, w7
+274:      	eor	w4, w4, w6
+278:      	mov	w6, #0xf6f7             ; =63223
+27c:      	movk	w6, #0x88a8, lsl #16
+280:      	mul	w4, w4, w6
+284:      	add	w3, w3, w4
+288:      	ldr	w6, [sp, #0xf0]
+28c:      	ldr	w7, [sp, #0xf0]
+290:      	mov	w4, #0xadad             ; =44461
+294:      	movk	w4, #0xcbcc, lsl #16
+298:      	eor	w4, w6, w4
+29c:      	mov	w19, #0x1357            ; =4951
+2a0:      	movk	w19, #0xf599, lsl #16
+2a4:      	eor	w19, w7, w19
+2a8:      	eor	w4, w4, w19
+2ac:      	eor	w6, w6, w7
+2b0:      	mov	w7, #0x20b              ; =523
+2b4:      	movk	w7, #0x8dfd, lsl #16
+2b8:      	mul	w6, w6, w7
+2bc:      	add	w4, w4, w6
+2c0:      	ands	w5, w5, #0x1
+2c4:      	csel	w3, w3, w4, eq
+2c8:      	ldr	x5, [sp, #0xe0]
+2cc:      	ldr	x4, [sp, #0xd8]
+2d0:      	ldr	w6, [sp, #0xf0]
+2d4:      	ldr	w7, [sp, #0xf0]
+2d8:      	mov	w21, #0x1b8f            ; =7055
+2dc:      	movk	w21, #0x9be2, lsl #16
+2e0:      	add	w6, w6, w21
+2e4:      	mov	w20, #0x700f            ; =28687
+2e8:      	movk	w20, #0x8211, lsl #16
+2ec:      	eor	w6, w6, w20
+2f0:      	mov	w19, #0x6b81            ; =27521
+2f4:      	movk	w19, #0x19f3, lsl #16
+2f8:      	mul	w22, w6, w19
+2fc:      	lsr	w6, w22, #21
+300:      	orr	w6, w6, w22, lsl #11
+304:      	add	w7, w7, w21
+308:      	eor	w7, w7, w20
+30c:      	mul	w19, w7, w19
+310:      	lsr	w7, w19, #21
+314:      	orr	w7, w7, w19, lsl #11
+318:      	add	w7, w7, #0x1
+31c:      	subs	w6, w6, w7
+320:      	csel	x4, x4, x5, eq
+324:      	ldr	w5, [sp, #0xf0]
+328:      	ldr	w6, [sp, #0xf0]
+32c:      	eor	w5, w5, w6
+330:      	str	w3, [x4, w5, uxtw]
+334:      	str	w2, [sp, #0x60]
+338:      	str	w1, [sp, #0x64]
+33c:      	str	w0, [sp, #0x68]
+340:      	str	w17, [sp, #0x6c]
+344:      	str	w16, [sp, #0x70]
+348:      	str	w15, [sp, #0x74]
+34c:      	str	w14, [sp, #0x78]
+350:      	str	w13, [sp, #0x7c]
+354:      	str	w12, [sp, #0x80]
+358:      	str	w11, [sp, #0x84]
+35c:      	str	w10, [sp, #0x88]
+360:      	str	w9, [sp, #0x8c]
+364:      	str	w8, [sp, #0x90]
+368:      	b	0x2408 <ltmp0+0x2408>
+36c:      	ldr	w8, [sp, #0x40]
+370:      	ldr	w9, [sp, #0x3c]
+374:      	ldr	w10, [sp, #0x38]
+378:      	ldr	w11, [sp, #0x34]
+37c:      	ldr	w12, [sp, #0x30]
+380:      	ldr	w13, [sp, #0x2c]
+384:      	ldr	w14, [sp, #0x28]
+388:      	ldr	w15, [sp, #0x24]
+38c:      	ldr	w16, [sp, #0x20]
+390:      	ldr	w1, [sp, #0x14]
+394:      	ldr	w2, [sp, #0x10]
+398:      	ldr	w19, [sp, #0x58]
+39c:      	add	x17, sp, #0xff
+3a0:      	and	w17, w17, #0x3
+3a4:      	add	w17, w17, #0x1
+3a8:      	str	w17, [sp, #0x98]
+3ac:      	ldr	w17, [sp, #0x98]
+3b0:      	ldr	w3, [sp, #0xf0]
+3b4:      	ldr	w4, [sp, #0xf0]
+3b8:      	mov	w0, #0x6564             ; =25956
+3bc:      	movk	w0, #0x2d1b, lsl #16
+3c0:      	eor	w0, w3, w0
+3c4:      	mov	w5, #0xf623             ; =63011
+3c8:      	movk	w5, #0x968d, lsl #16
+3cc:      	eor	w5, w4, w5
+3d0:      	eor	w0, w0, w5
+3d4:      	eor	w3, w3, w4
+3d8:      	mov	w4, #0x58bf             ; =22719
+3dc:      	movk	w4, #0x912f, lsl #16
+3e0:      	mul	w3, w3, w4
+3e4:      	add	w0, w0, w3
+3e8:      	ldr	x4, [sp, #0xe0]
+3ec:      	ldr	x3, [sp, #0xd8]
+3f0:      	ldr	w5, [sp, #0xf0]
+3f4:      	ldr	w6, [sp, #0xf0]
+3f8:      	mov	w7, #0x4478             ; =17528
+3fc:      	movk	w7, #0x3289, lsl #16
+400:      	eor	w20, w5, w7
+404:      	add	w5, w20, w19
+408:      	eor	w20, w20, w5
+40c:      	mul	w20, w20, w19
+410:      	add	w5, w5, w20
+414:      	eor	w7, w6, w7
+418:      	add	w6, w7, w19
+41c:      	eor	w7, w7, w6
+420:      	mul	w7, w7, w19
+424:      	add	w6, w6, w7
+428:      	add	w6, w6, #0x1
+42c:      	subs	w5, w5, w6
+430:      	csel	x3, x3, x4, eq
+434:      	ldr	w4, [sp, #0xf0]
+438:      	ldr	w5, [sp, #0xf0]
+43c:      	eor	w4, w4, w5
+440:      	str	w0, [x3, w4, uxtw]
+444:      	mov	w0, #0x0                ; =0
+448:      	str	w2, [sp, #0x60]
+44c:      	str	w1, [sp, #0x64]
+450:      	str	w0, [sp, #0x68]
+454:      	str	w17, [sp, #0x6c]
+458:      	str	w16, [sp, #0x70]
+45c:      	str	w15, [sp, #0x74]
+460:      	str	w14, [sp, #0x78]
+464:      	str	w13, [sp, #0x7c]
+468:      	str	w12, [sp, #0x80]
+46c:      	str	w11, [sp, #0x84]
+470:      	str	w10, [sp, #0x88]
+474:      	str	w9, [sp, #0x8c]
+478:      	str	w8, [sp, #0x90]
+47c:      	b	0x2408 <ltmp0+0x2408>
+480:      	ldr	w8, [sp, #0x40]
+484:      	ldr	w9, [sp, #0x3c]
+488:      	ldr	w10, [sp, #0x38]
+48c:      	ldr	w11, [sp, #0x34]
+490:      	ldr	w12, [sp, #0x30]
+494:      	ldr	w13, [sp, #0x2c]
+498:      	ldr	w14, [sp, #0x28]
+49c:      	ldr	w15, [sp, #0x24]
+4a0:      	ldr	w16, [sp, #0x20]
+4a4:      	ldr	w17, [sp, #0x1c]
+4a8:      	ldr	w1, [sp, #0x14]
+4ac:      	ldr	w2, [sp, #0x10]
+4b0:      	ldr	w0, [sp, #0x18]
+4b4:      	ldr	w3, [sp, #0x94]
+4b8:      	ldr	w3, [sp, #0x94]
+4bc:      	ldr	w3, [sp, #0x94]
+4c0:      	add	w0, w0, #0x1
+4c4:      	str	w0, [sp, #0x9c]
+4c8:      	ldr	w5, [sp, #0x9c]
+4cc:      	ldr	w0, [sp, #0x9c]
+4d0:      	ldr	w4, [sp, #0xf0]
+4d4:      	ldr	w6, [sp, #0xf0]
+4d8:      	mov	w3, #0xd902             ; =55554
+4dc:      	movk	w3, #0x785b, lsl #16
+4e0:      	eor	w3, w4, w3
+4e4:      	mov	w7, #0x4a45             ; =19013
+4e8:      	movk	w7, #0xc3cd, lsl #16
+4ec:      	eor	w7, w6, w7
+4f0:      	eor	w3, w3, w7
+4f4:      	eor	w4, w4, w6
+4f8:      	mov	w6, #0xbe0f             ; =48655
+4fc:      	movk	w6, #0x2592, lsl #16
+500:      	mul	w4, w4, w6
+504:      	add	w3, w3, w4
+508:      	ldr	w6, [sp, #0xf0]
+50c:      	ldr	w7, [sp, #0xf0]
+510:      	mov	w4, #0xd314             ; =54036
+514:      	movk	w4, #0xc737, lsl #16
+518:      	eor	w4, w6, w4
+51c:      	mov	w19, #0xae91            ; =44689
+520:      	movk	w19, #0x1e8b, lsl #16
+524:      	eor	w19, w7, w19
+528:      	eor	w4, w4, w19
+52c:      	eor	w6, w6, w7
+530:      	mov	w7, #0xcab3             ; =51891
+534:      	movk	w7, #0xd799, lsl #16
+538:      	mul	w6, w6, w7
+53c:      	add	w4, w4, w6
+540:      	subs	w5, w5, w17
+544:      	csel	w3, w3, w4, lo
+548:      	ldr	x5, [sp, #0xe0]
+54c:      	ldr	x4, [sp, #0xd8]
+550:      	ldr	w6, [sp, #0xf0]
+554:      	ldr	w19, [sp, #0xf0]
+558:      	mov	w21, #0x2398            ; =9112
+55c:      	movk	w21, #0xd6a, lsl #16
+560:      	eor	w20, w6, w21
+564:      	mov	w7, #0x100              ; =256
+568:      	movk	w7, #0xbc03, lsl #16
+56c:      	add	w6, w20, w7
+570:      	eor	w22, w20, w6
+574:      	mov	w20, #0x101             ; =257
+578:      	movk	w20, #0xbc03, lsl #16
+57c:      	mul	w22, w22, w20
+580:      	add	w6, w6, w22
+584:      	eor	w19, w19, w21
+588:      	add	w7, w19, w7
+58c:      	eor	w19, w19, w7
+590:      	mul	w19, w19, w20
+594:      	add	w7, w7, w19
+598:      	add	w7, w7, #0x1
+59c:      	subs	w6, w6, w7
+5a0:      	csel	x4, x4, x5, eq
+5a4:      	ldr	w5, [sp, #0xf0]
+5a8:      	ldr	w6, [sp, #0xf0]
+5ac:      	eor	w5, w5, w6
+5b0:      	str	w3, [x4, w5, uxtw]
+5b4:      	str	w2, [sp, #0x60]
+5b8:      	str	w1, [sp, #0x64]
+5bc:      	str	w0, [sp, #0x68]
+5c0:      	str	w17, [sp, #0x6c]
+5c4:      	str	w16, [sp, #0x70]
+5c8:      	str	w15, [sp, #0x74]
+5cc:      	str	w14, [sp, #0x78]
+5d0:      	str	w13, [sp, #0x7c]
+5d4:      	str	w12, [sp, #0x80]
+5d8:      	str	w11, [sp, #0x84]
+5dc:      	str	w10, [sp, #0x88]
+5e0:      	str	w9, [sp, #0x8c]
+5e4:      	str	w8, [sp, #0x90]
+5e8:      	b	0x2408 <ltmp0+0x2408>
+5ec:      	ldr	w8, [sp, #0x40]
+5f0:      	ldr	w9, [sp, #0x3c]
+5f4:      	ldr	w10, [sp, #0x38]
+5f8:      	ldr	w11, [sp, #0x34]
+5fc:      	ldr	w12, [sp, #0x30]
+600:      	ldr	w13, [sp, #0x2c]
+604:      	ldr	w14, [sp, #0x28]
+608:      	ldr	w15, [sp, #0x24]
+60c:      	ldr	w16, [sp, #0x20]
+610:      	ldr	w17, [sp, #0x1c]
+614:      	ldr	w0, [sp, #0x18]
+618:      	ldr	w1, [sp, #0x14]
+61c:      	ldr	w2, [sp, #0x10]
+620:      	ldr	w3, [sp, #0x94]
+624:      	ldr	w3, [sp, #0x94]
+628:      	ldr	w3, [sp, #0x94]
+62c:      	ldr	w3, [sp, #0x94]
+630:      	ldr	w3, [sp, #0x94]
+634:      	ldr	w3, [sp, #0x94]
+638:      	ldr	w4, [sp, #0xf0]
+63c:      	ldr	w5, [sp, #0xf0]
+640:      	mov	w3, #0x3b83             ; =15235
+644:      	movk	w3, #0x8112, lsl #16
+648:      	eor	w3, w4, w3
+64c:      	mov	w6, #0xee9e             ; =61086
+650:      	movk	w6, #0x60e7, lsl #16
+654:      	eor	w6, w5, w6
+658:      	eor	w3, w3, w6
+65c:      	eor	w4, w4, w5
+660:      	mov	w5, #0xabd7             ; =43991
+664:      	movk	w5, #0xbce6, lsl #16
+668:      	mul	w4, w4, w5
+66c:      	add	w3, w3, w4
+670:      	ldr	x5, [sp, #0xe0]
+674:      	ldr	x4, [sp, #0xd8]
+678:      	ldr	w6, [sp, #0xf0]
+67c:      	ldr	w7, [sp, #0xf0]
+680:      	mov	w21, #0xd690            ; =54928
+684:      	movk	w21, #0x8aa7, lsl #16
+688:      	add	w6, w6, w21
+68c:      	mov	w20, #0xbd2             ; =3026
+690:      	movk	w20, #0x7304, lsl #16
+694:      	eor	w6, w6, w20
+698:      	mov	w19, #0xdd43            ; =56643
+69c:      	movk	w19, #0xf9a3, lsl #16
+6a0:      	mul	w22, w6, w19
+6a4:      	lsr	w6, w22, #21
+6a8:      	orr	w6, w6, w22, lsl #11
+6ac:      	add	w7, w7, w21
+6b0:      	eor	w7, w7, w20
+6b4:      	mul	w19, w7, w19
+6b8:      	lsr	w7, w19, #21
+6bc:      	orr	w7, w7, w19, lsl #11
+6c0:      	add	w7, w7, #0x1
+6c4:      	subs	w6, w6, w7
+6c8:      	csel	x4, x4, x5, eq
+6cc:      	ldr	w5, [sp, #0xf0]
+6d0:      	ldr	w6, [sp, #0xf0]
+6d4:      	eor	w5, w5, w6
+6d8:      	str	w3, [x4, w5, uxtw]
+6dc:      	str	w2, [sp, #0x60]
+6e0:      	str	w1, [sp, #0x64]
+6e4:      	str	w0, [sp, #0x68]
+6e8:      	str	w17, [sp, #0x6c]
+6ec:      	str	w16, [sp, #0x70]
+6f0:      	str	w15, [sp, #0x74]
+6f4:      	str	w14, [sp, #0x78]
+6f8:      	str	w13, [sp, #0x7c]
+6fc:      	str	w12, [sp, #0x80]
+700:      	str	w11, [sp, #0x84]
+704:      	str	w10, [sp, #0x88]
+708:      	str	w9, [sp, #0x8c]
+70c:      	str	w8, [sp, #0x90]
+710:      	b	0x2408 <ltmp0+0x2408>
+714:      	ldr	w8, [sp, #0x40]
+718:      	ldr	w9, [sp, #0x3c]
+71c:      	ldr	w10, [sp, #0x38]
+720:      	ldr	w11, [sp, #0x34]
+724:      	ldr	w12, [sp, #0x30]
+728:      	ldr	w13, [sp, #0x2c]
+72c:      	ldr	w14, [sp, #0x28]
+730:      	ldr	w15, [sp, #0x24]
+734:      	ldr	w16, [sp, #0x20]
+738:      	ldr	w17, [sp, #0x1c]
+73c:      	ldr	w0, [sp, #0x18]
+740:      	ldr	w1, [sp, #0x14]
+744:      	ldr	w2, [sp, #0x10]
+748:      	ldr	w3, [sp, #0xd0]
+74c:      	mov	w4, #0x3039             ; =12345
+750:      	add	w3, w3, w4
+754:      	ldr	w4, [sp, #0xd4]
+758:      	eor	w3, w3, w4
+75c:      	str	w3, [sp, #0xa0]
+760:      	ldr	w3, [sp, #0xa0]
+764:      	and	w5, w3, #0x7
+768:      	ldr	w4, [sp, #0xf0]
+76c:      	ldr	w6, [sp, #0xf0]
+770:      	mov	w3, #0xf9ef             ; =63983
+774:      	movk	w3, #0x88be, lsl #16
+778:      	eor	w3, w4, w3
+77c:      	mov	w7, #0xf94d             ; =63821
+780:      	movk	w7, #0x5571, lsl #16
+784:      	eor	w7, w6, w7
+788:      	eor	w3, w3, w7
+78c:      	eor	w4, w4, w6
+790:      	mov	w6, #0x1093             ; =4243
+794:      	movk	w6, #0xf1e1, lsl #16
+798:      	mul	w4, w4, w6
+79c:      	add	w3, w3, w4
+7a0:      	ldr	w6, [sp, #0xf0]
+7a4:      	ldr	w7, [sp, #0xf0]
+7a8:      	mov	w4, #0xaa72             ; =43634
+7ac:      	movk	w4, #0x4eef, lsl #16
+7b0:      	eor	w4, w6, w4
+7b4:      	mov	w19, #0x3eca            ; =16074
+7b8:      	movk	w19, #0xdd1f, lsl #16
+7bc:      	eor	w19, w7, w19
+7c0:      	eor	w4, w4, w19
+7c4:      	eor	w6, w6, w7
+7c8:      	mov	w7, #0xb857             ; =47191
+7cc:      	movk	w7, #0xc93d, lsl #16
+7d0:      	mul	w6, w6, w7
+7d4:      	add	w4, w4, w6
+7d8:      	subs	w5, w5, #0x3
+7dc:      	csel	w3, w3, w4, lo
+7e0:      	ldr	x5, [sp, #0xe0]
+7e4:      	ldr	x4, [sp, #0xd8]
+7e8:      	ldr	w6, [sp, #0xf0]
+7ec:      	ldr	w7, [sp, #0xf0]
+7f0:      	mov	w20, #0xb0a2            ; =45218
+7f4:      	movk	w20, #0x227f, lsl #16
+7f8:      	eor	w6, w6, w20
+7fc:      	mov	w19, #0x9643            ; =38467
+800:      	movk	w19, #0x48f, lsl #16
+804:      	mul	w21, w6, w19
+808:      	lsr	w6, w21, #13
+80c:      	eor	w6, w6, w21, lsl #7
+810:      	eor	w7, w7, w20
+814:      	mul	w19, w7, w19
+818:      	lsr	w7, w19, #13
+81c:      	eor	w7, w7, w19, lsl #7
+820:      	add	w7, w7, #0x1
+824:      	subs	w6, w6, w7
+828:      	csel	x4, x4, x5, eq
+82c:      	ldr	w5, [sp, #0xf0]
+830:      	ldr	w6, [sp, #0xf0]
+834:      	eor	w5, w5, w6
+838:      	str	w3, [x4, w5, uxtw]
+83c:      	str	w2, [sp, #0x60]
+840:      	str	w1, [sp, #0x64]
+844:      	str	w0, [sp, #0x68]
+848:      	str	w17, [sp, #0x6c]
+84c:      	str	w16, [sp, #0x70]
+850:      	str	w15, [sp, #0x74]
+854:      	str	w14, [sp, #0x78]
+858:      	str	w13, [sp, #0x7c]
+85c:      	str	w12, [sp, #0x80]
+860:      	str	w11, [sp, #0x84]
+864:      	str	w10, [sp, #0x88]
+868:      	str	w9, [sp, #0x8c]
+86c:      	str	w8, [sp, #0x90]
+870:      	b	0x2408 <ltmp0+0x2408>
+874:      	ldr	w8, [sp, #0x40]
+878:      	ldr	w9, [sp, #0x3c]
+87c:      	ldr	w10, [sp, #0x38]
+880:      	ldr	w11, [sp, #0x34]
+884:      	ldr	w12, [sp, #0x30]
+888:      	ldr	w13, [sp, #0x2c]
+88c:      	ldr	w14, [sp, #0x28]
+890:      	ldr	w15, [sp, #0x24]
+894:      	ldr	w16, [sp, #0x20]
+898:      	ldr	w17, [sp, #0x1c]
+89c:      	ldr	w0, [sp, #0x18]
+8a0:      	ldr	w1, [sp, #0x14]
+8a4:      	ldr	w2, [sp, #0x10]
+8a8:      	ldr	w3, [sp, #0x94]
+8ac:      	add	x4, sp, #0xff
+8b0:      	eor	w3, w3, w4
+8b4:      	mov	w4, #0xc403             ; =50179
+8b8:      	movk	w4, #0x2598, lsl #16
+8bc:      	eor	w4, w3, w4
+8c0:      	mov	w5, #0x446b             ; =17515
+8c4:      	movk	w5, #0x7ca3, lsl #16
+8c8:      	add	w3, w4, w5
+8cc:      	eor	w4, w4, w3
+8d0:      	mul	w4, w4, w5
+8d4:      	add	w3, w3, w4
+8d8:      	lsr	w5, w3, #22
+8dc:      	ldr	w4, [sp, #0xf0]
+8e0:      	ldr	w6, [sp, #0xf0]
+8e4:      	mov	w3, #0x4e57             ; =20055
+8e8:      	movk	w3, #0x755b, lsl #16
+8ec:      	eor	w3, w4, w3
+8f0:      	mov	w7, #0x8aca             ; =35530
+8f4:      	movk	w7, #0xa90d, lsl #16
+8f8:      	eor	w7, w6, w7
+8fc:      	eor	w3, w3, w7
+900:      	eor	w4, w4, w6
+904:      	mov	w6, #0xda5              ; =3493
+908:      	movk	w6, #0xfa1e, lsl #16
+90c:      	mul	w4, w4, w6
+910:      	add	w3, w3, w4
+914:      	ldr	w6, [sp, #0xf0]
+918:      	ldr	w7, [sp, #0xf0]
+91c:      	mov	w4, #0xcf22             ; =53026
+920:      	movk	w4, #0xefb3, lsl #16
+924:      	eor	w4, w6, w4
+928:      	mov	w19, #0xd5e4            ; =54756
+92c:      	movk	w19, #0xf9e2, lsl #16
+930:      	eor	w19, w7, w19
+934:      	eor	w4, w4, w19
+938:      	eor	w6, w6, w7
+93c:      	mov	w7, #0xe7d              ; =3709
+940:      	movk	w7, #0x6e5b, lsl #16
+944:      	mul	w6, w6, w7
+948:      	add	w4, w4, w6
+94c:      	ands	w5, w5, #0x1
+950:      	csel	w3, w3, w4, eq
+954:      	ldr	x5, [sp, #0xe0]
+958:      	ldr	x4, [sp, #0xd8]
+95c:      	ldr	w6, [sp, #0xf0]
+960:      	ldr	w7, [sp, #0xf0]
+964:      	mov	w20, #0x1a79            ; =6777
+968:      	movk	w20, #0x1a36, lsl #16
+96c:      	eor	w6, w6, w20
+970:      	mov	w19, #0x8a37            ; =35383
+974:      	movk	w19, #0x4ba8, lsl #16
+978:      	mul	w21, w6, w19
+97c:      	lsr	w6, w21, #13
+980:      	eor	w6, w6, w21, lsl #7
+984:      	eor	w7, w7, w20
+988:      	mul	w19, w7, w19
+98c:      	lsr	w7, w19, #13
+990:      	eor	w7, w7, w19, lsl #7
+994:      	add	w7, w7, #0x1
+998:      	subs	w6, w6, w7
+99c:      	csel	x4, x4, x5, eq
+9a0:      	ldr	w5, [sp, #0xf0]
+9a4:      	ldr	w6, [sp, #0xf0]
+9a8:      	eor	w5, w5, w6
+9ac:      	str	w3, [x4, w5, uxtw]
+9b0:      	str	w2, [sp, #0x60]
+9b4:      	str	w1, [sp, #0x64]
+9b8:      	str	w0, [sp, #0x68]
+9bc:      	str	w17, [sp, #0x6c]
+9c0:      	str	w16, [sp, #0x70]
+9c4:      	str	w15, [sp, #0x74]
+9c8:      	str	w14, [sp, #0x78]
+9cc:      	str	w13, [sp, #0x7c]
+9d0:      	str	w12, [sp, #0x80]
+9d4:      	str	w11, [sp, #0x84]
+9d8:      	str	w10, [sp, #0x88]
+9dc:      	str	w9, [sp, #0x8c]
+9e0:      	str	w8, [sp, #0x90]
+9e4:      	b	0x2408 <ltmp0+0x2408>
+9e8:      	ldr	w8, [sp, #0x40]
+9ec:      	ldr	w9, [sp, #0x3c]
+9f0:      	ldr	w10, [sp, #0x38]
+9f4:      	ldr	w11, [sp, #0x34]
+9f8:      	ldr	w12, [sp, #0x30]
+9fc:      	ldr	w13, [sp, #0x2c]
+a00:      	ldr	w14, [sp, #0x28]
+a04:      	ldr	w17, [sp, #0x1c]
+a08:      	ldr	w0, [sp, #0x18]
+a0c:      	ldr	w1, [sp, #0x14]
+a10:      	ldr	w2, [sp, #0x10]
+a14:      	add	x15, sp, #0xff
+a18:      	and	w15, w15, #0x3
+a1c:      	add	w15, w15, #0x1
+a20:      	str	w15, [sp, #0xa4]
+a24:      	ldr	w15, [sp, #0xa4]
+a28:      	ldr	w3, [sp, #0xf0]
+a2c:      	ldr	w4, [sp, #0xf0]
+a30:      	mov	w16, #0x4c48            ; =19528
+a34:      	movk	w16, #0xb159, lsl #16
+a38:      	eor	w16, w3, w16
+a3c:      	mov	w5, #0x129a             ; =4762
+a40:      	movk	w5, #0xe53d, lsl #16
+a44:      	eor	w5, w4, w5
+a48:      	eor	w16, w16, w5
+a4c:      	eor	w3, w3, w4
+a50:      	mov	w4, #0xa4c1             ; =42177
+a54:      	movk	w4, #0xf36c, lsl #16
+a58:      	mul	w3, w3, w4
+a5c:      	add	w16, w16, w3
+a60:      	ldr	x4, [sp, #0xe0]
+a64:      	ldr	x3, [sp, #0xd8]
+a68:      	ldr	w5, [sp, #0xf0]
+a6c:      	ldr	w6, [sp, #0xf0]
+a70:      	mov	w19, #0x3f              ; =63
+a74:      	movk	w19, #0xd019, lsl #16
+a78:      	eor	w5, w5, w19
+a7c:      	mov	w7, #0xd7bb             ; =55227
+a80:      	movk	w7, #0x5f67, lsl #16
+a84:      	mul	w20, w5, w7
+a88:      	lsr	w5, w20, #13
+a8c:      	eor	w5, w5, w20, lsl #7
+a90:      	eor	w6, w6, w19
+a94:      	mul	w7, w6, w7
+a98:      	lsr	w6, w7, #13
+a9c:      	eor	w6, w6, w7, lsl #7
+aa0:      	add	w6, w6, #0x1
+aa4:      	subs	w5, w5, w6
+aa8:      	csel	x3, x3, x4, eq
+aac:      	ldr	w4, [sp, #0xf0]
+ab0:      	ldr	w5, [sp, #0xf0]
+ab4:      	eor	w4, w4, w5
+ab8:      	str	w16, [x3, w4, uxtw]
+abc:      	mov	w16, #0x0               ; =0
+ac0:      	str	w2, [sp, #0x60]
+ac4:      	str	w1, [sp, #0x64]
+ac8:      	str	w0, [sp, #0x68]
+acc:      	str	w17, [sp, #0x6c]
+ad0:      	str	w16, [sp, #0x70]
+ad4:      	str	w15, [sp, #0x74]
+ad8:      	str	w14, [sp, #0x78]
+adc:      	str	w13, [sp, #0x7c]
+ae0:      	str	w12, [sp, #0x80]
+ae4:      	str	w11, [sp, #0x84]
+ae8:      	str	w10, [sp, #0x88]
+aec:      	str	w9, [sp, #0x8c]
+af0:      	str	w8, [sp, #0x90]
+af4:      	b	0x2408 <ltmp0+0x2408>
+af8:      	ldr	w8, [sp, #0x40]
+afc:      	ldr	w9, [sp, #0x3c]
+b00:      	ldr	w10, [sp, #0x38]
+b04:      	ldr	w11, [sp, #0x34]
+b08:      	ldr	w12, [sp, #0x30]
+b0c:      	ldr	w13, [sp, #0x2c]
+b10:      	ldr	w14, [sp, #0x28]
+b14:      	ldr	w15, [sp, #0x24]
+b18:      	ldr	w17, [sp, #0x1c]
+b1c:      	ldr	w0, [sp, #0x18]
+b20:      	ldr	w1, [sp, #0x14]
+b24:      	ldr	w2, [sp, #0x10]
+b28:      	ldr	w16, [sp, #0x20]
+b2c:      	ldr	w3, [sp, #0x94]
+b30:      	ldr	w3, [sp, #0x94]
+b34:      	ldr	w3, [sp, #0x94]
+b38:      	add	w16, w16, #0x1
+b3c:      	str	w16, [sp, #0xa8]
+b40:      	ldr	w5, [sp, #0xa8]
+b44:      	ldr	w16, [sp, #0xa8]
+b48:      	ldr	w4, [sp, #0xf0]
+b4c:      	ldr	w6, [sp, #0xf0]
+b50:      	mov	w3, #0xfe2a             ; =65066
+b54:      	movk	w3, #0xfa33, lsl #16
+b58:      	eor	w3, w4, w3
+b5c:      	mov	w7, #0xa0f8             ; =41208
+b60:      	movk	w7, #0xae57, lsl #16
+b64:      	eor	w7, w6, w7
+b68:      	eor	w3, w3, w7
+b6c:      	eor	w4, w4, w6
+b70:      	mov	w6, #0xccc7             ; =52423
+b74:      	movk	w6, #0x9860, lsl #16
+b78:      	mul	w4, w4, w6
+b7c:      	add	w3, w3, w4
+b80:      	ldr	w6, [sp, #0xf0]
+b84:      	ldr	w7, [sp, #0xf0]
+b88:      	mov	w4, #0xde78             ; =56952
+b8c:      	movk	w4, #0x359a, lsl #16
+b90:      	eor	w4, w6, w4
+b94:      	mov	w19, #0x6507            ; =25863
+b98:      	movk	w19, #0x4caf, lsl #16
+b9c:      	eor	w19, w7, w19
+ba0:      	eor	w4, w4, w19
+ba4:      	eor	w6, w6, w7
+ba8:      	mov	w7, #0xbe67             ; =48743
+bac:      	movk	w7, #0xd99e, lsl #16
+bb0:      	mul	w6, w6, w7
+bb4:      	add	w4, w4, w6
+bb8:      	subs	w5, w5, w15
+bbc:      	csel	w3, w3, w4, lo
+bc0:      	ldr	x5, [sp, #0xe0]
+bc4:      	ldr	x4, [sp, #0xd8]
+bc8:      	ldr	w6, [sp, #0xf0]
+bcc:      	ldr	w19, [sp, #0xf0]
+bd0:      	mov	w21, #0x388e            ; =14478
+bd4:      	movk	w21, #0xd9e8, lsl #16
+bd8:      	eor	w20, w6, w21
+bdc:      	mov	w7, #0x9982             ; =39298
+be0:      	movk	w7, #0xf919, lsl #16
+be4:      	add	w6, w20, w7
+be8:      	eor	w22, w20, w6
+bec:      	mov	w20, #0x9983            ; =39299
+bf0:      	movk	w20, #0xf919, lsl #16
+bf4:      	mul	w22, w22, w20
+bf8:      	add	w6, w6, w22
+bfc:      	eor	w19, w19, w21
+c00:      	add	w7, w19, w7
+c04:      	eor	w19, w19, w7
+c08:      	mul	w19, w19, w20
+c0c:      	add	w7, w7, w19
+c10:      	add	w7, w7, #0x1
+c14:      	subs	w6, w6, w7
+c18:      	csel	x4, x4, x5, eq
+c1c:      	ldr	w5, [sp, #0xf0]
+c20:      	ldr	w6, [sp, #0xf0]
+c24:      	eor	w5, w5, w6
+c28:      	str	w3, [x4, w5, uxtw]
+c2c:      	str	w2, [sp, #0x60]
+c30:      	str	w1, [sp, #0x64]
+c34:      	str	w0, [sp, #0x68]
+c38:      	str	w17, [sp, #0x6c]
+c3c:      	str	w16, [sp, #0x70]
+c40:      	str	w15, [sp, #0x74]
+c44:      	str	w14, [sp, #0x78]
+c48:      	str	w13, [sp, #0x7c]
+c4c:      	str	w12, [sp, #0x80]
+c50:      	str	w11, [sp, #0x84]
+c54:      	str	w10, [sp, #0x88]
+c58:      	str	w9, [sp, #0x8c]
+c5c:      	str	w8, [sp, #0x90]
+c60:      	b	0x2408 <ltmp0+0x2408>
+c64:      	ldr	w8, [sp, #0x40]
+c68:      	ldr	w9, [sp, #0x3c]
+c6c:      	ldr	w10, [sp, #0x38]
+c70:      	ldr	w11, [sp, #0x34]
+c74:      	ldr	w12, [sp, #0x30]
+c78:      	ldr	w13, [sp, #0x2c]
+c7c:      	ldr	w14, [sp, #0x28]
+c80:      	ldr	w15, [sp, #0x24]
+c84:      	ldr	w16, [sp, #0x20]
+c88:      	ldr	w17, [sp, #0x1c]
+c8c:      	ldr	w0, [sp, #0x18]
+c90:      	ldr	w1, [sp, #0x14]
+c94:      	ldr	w2, [sp, #0x10]
+c98:      	ldr	w20, [sp, #0x54]
+c9c:      	ldr	w3, [sp, #0x94]
+ca0:      	ldr	w3, [sp, #0x94]
+ca4:      	ldr	w3, [sp, #0x94]
+ca8:      	ldr	w3, [sp, #0x94]
+cac:      	ldr	w3, [sp, #0x94]
+cb0:      	ldr	w3, [sp, #0x94]
+cb4:      	ldr	w4, [sp, #0xf0]
+cb8:      	ldr	w5, [sp, #0xf0]
+cbc:      	mov	w3, #0x455e             ; =17758
+cc0:      	movk	w3, #0xc794, lsl #16
+cc4:      	eor	w3, w4, w3
+cc8:      	mov	w6, #0x81c3             ; =33219
+ccc:      	movk	w6, #0x1bc2, lsl #16
+cd0:      	eor	w6, w5, w6
+cd4:      	eor	w3, w3, w6
+cd8:      	eor	w4, w4, w5
+cdc:      	mov	w5, #0x217f             ; =8575
+ce0:      	movk	w5, #0xb167, lsl #16
+ce4:      	mul	w4, w4, w5
+ce8:      	add	w3, w3, w4
+cec:      	ldr	x5, [sp, #0xe0]
+cf0:      	ldr	x4, [sp, #0xd8]
+cf4:      	ldr	w6, [sp, #0xf0]
+cf8:      	ldr	w7, [sp, #0xf0]
+cfc:      	mov	w19, #0x8779            ; =34681
+d00:      	movk	w19, #0x982d, lsl #16
+d04:      	eor	w21, w6, w19
+d08:      	add	w6, w21, w20
+d0c:      	eor	w21, w21, w6
+d10:      	mul	w21, w21, w20
+d14:      	add	w6, w6, w21
+d18:      	eor	w19, w7, w19
+d1c:      	add	w7, w19, w20
+d20:      	eor	w19, w19, w7
+d24:      	mul	w19, w19, w20
+d28:      	add	w7, w7, w19
+d2c:      	add	w7, w7, #0x1
+d30:      	subs	w6, w6, w7
+d34:      	csel	x4, x4, x5, eq
+d38:      	ldr	w5, [sp, #0xf0]
+d3c:      	ldr	w6, [sp, #0xf0]
+d40:      	eor	w5, w5, w6
+d44:      	str	w3, [x4, w5, uxtw]
+d48:      	str	w2, [sp, #0x60]
+d4c:      	str	w1, [sp, #0x64]
+d50:      	str	w0, [sp, #0x68]
+d54:      	str	w17, [sp, #0x6c]
+d58:      	str	w16, [sp, #0x70]
+d5c:      	str	w15, [sp, #0x74]
+d60:      	str	w14, [sp, #0x78]
+d64:      	str	w13, [sp, #0x7c]
+d68:      	str	w12, [sp, #0x80]
+d6c:      	str	w11, [sp, #0x84]
+d70:      	str	w10, [sp, #0x88]
+d74:      	str	w9, [sp, #0x8c]
+d78:      	str	w8, [sp, #0x90]
+d7c:      	b	0x2408 <ltmp0+0x2408>
+d80:      	ldr	w8, [sp, #0x40]
+d84:      	ldr	w9, [sp, #0x3c]
+d88:      	ldr	w10, [sp, #0x38]
+d8c:      	ldr	w11, [sp, #0x34]
+d90:      	ldr	w13, [sp, #0x2c]
+d94:      	ldr	w14, [sp, #0x28]
+d98:      	ldr	w15, [sp, #0x24]
+d9c:      	ldr	w16, [sp, #0x20]
+da0:      	ldr	w17, [sp, #0x1c]
+da4:      	ldr	w0, [sp, #0x18]
+da8:      	ldr	w1, [sp, #0x14]
+dac:      	ldr	w2, [sp, #0x10]
+db0:      	ldr	w12, [sp, #0xa0]
+db4:      	subs	w12, w12, #0x319
+db8:      	str	w12, [sp, #0xac]
+dbc:      	ldr	w12, [sp, #0xac]
+dc0:      	ldr	w4, [sp, #0xf0]
+dc4:      	ldr	w5, [sp, #0xf0]
+dc8:      	mov	w3, #0xfd4f             ; =64847
+dcc:      	movk	w3, #0x9e70, lsl #16
+dd0:      	eor	w3, w4, w3
+dd4:      	mov	w6, #0x8ca1             ; =36001
+dd8:      	movk	w6, #0xa805, lsl #16
+ddc:      	eor	w6, w5, w6
+de0:      	eor	w3, w3, w6
+de4:      	eor	w4, w4, w5
+de8:      	mov	w5, #0x45bd             ; =17853
+dec:      	movk	w5, #0xe99f, lsl #16
+df0:      	mul	w4, w4, w5
+df4:      	add	w3, w3, w4
+df8:      	ldr	x5, [sp, #0xe0]
+dfc:      	ldr	x4, [sp, #0xd8]
+e00:      	ldr	w6, [sp, #0xf0]
+e04:      	ldr	w7, [sp, #0xf0]
+e08:      	mov	w20, #0x5d7b            ; =23931
+e0c:      	movk	w20, #0xffa9, lsl #16
+e10:      	eor	w6, w6, w20
+e14:      	mov	w19, #0x55d3            ; =21971
+e18:      	movk	w19, #0xc278, lsl #16
+e1c:      	mul	w21, w6, w19
+e20:      	lsr	w6, w21, #13
+e24:      	eor	w6, w6, w21, lsl #7
+e28:      	eor	w7, w7, w20
+e2c:      	mul	w19, w7, w19
+e30:      	lsr	w7, w19, #13
+e34:      	eor	w7, w7, w19, lsl #7
+e38:      	add	w7, w7, #0x1
+e3c:      	subs	w6, w6, w7
+e40:      	csel	x4, x4, x5, eq
+e44:      	ldr	w5, [sp, #0xf0]
+e48:      	ldr	w6, [sp, #0xf0]
+e4c:      	eor	w5, w5, w6
+e50:      	str	w3, [x4, w5, uxtw]
+e54:      	str	w2, [sp, #0x60]
+e58:      	str	w1, [sp, #0x64]
+e5c:      	str	w0, [sp, #0x68]
+e60:      	str	w17, [sp, #0x6c]
+e64:      	str	w16, [sp, #0x70]
+e68:      	str	w15, [sp, #0x74]
+e6c:      	str	w14, [sp, #0x78]
+e70:      	str	w13, [sp, #0x7c]
+e74:      	str	w12, [sp, #0x80]
+e78:      	str	w11, [sp, #0x84]
+e7c:      	str	w10, [sp, #0x88]
+e80:      	str	w9, [sp, #0x8c]
+e84:      	str	w8, [sp, #0x90]
+e88:      	b	0x2408 <ltmp0+0x2408>
+e8c:      	ldr	w8, [sp, #0x40]
+e90:      	ldr	w9, [sp, #0x3c]
+e94:      	ldr	w10, [sp, #0x38]
+e98:      	ldr	w11, [sp, #0x34]
+e9c:      	ldr	w12, [sp, #0x30]
+ea0:      	ldr	w13, [sp, #0x2c]
+ea4:      	ldr	w14, [sp, #0x28]
+ea8:      	ldr	w15, [sp, #0x24]
+eac:      	ldr	w16, [sp, #0x20]
+eb0:      	ldr	w17, [sp, #0x1c]
+eb4:      	ldr	w0, [sp, #0x18]
+eb8:      	ldr	w1, [sp, #0x14]
+ebc:      	ldr	w2, [sp, #0x10]
+ec0:      	ldr	w3, [sp, #0x94]
+ec4:      	add	x4, sp, #0xff
+ec8:      	eor	w3, w3, w4
+ecc:      	mov	w4, #0x79d2             ; =31186
+ed0:      	movk	w4, #0xae00, lsl #16
+ed4:      	eor	w4, w3, w4
+ed8:      	mov	w5, #0x3921             ; =14625
+edc:      	movk	w5, #0x86e6, lsl #16
+ee0:      	add	w3, w4, w5
+ee4:      	eor	w4, w4, w3
+ee8:      	mul	w4, w4, w5
+eec:      	add	w3, w3, w4
+ef0:      	lsr	w5, w3, #14
+ef4:      	ldr	w4, [sp, #0xf0]
+ef8:      	ldr	w6, [sp, #0xf0]
+efc:      	mov	w3, #0x19c7             ; =6599
+f00:      	movk	w3, #0x548f, lsl #16
+f04:      	eor	w3, w4, w3
+f08:      	mov	w7, #0xbb3a             ; =47930
+f0c:      	movk	w7, #0xb388, lsl #16
+f10:      	eor	w7, w6, w7
+f14:      	eor	w3, w3, w7
+f18:      	eor	w4, w4, w6
+f1c:      	mov	w6, #0x147b             ; =5243
+f20:      	movk	w6, #0x99db, lsl #16
+f24:      	mul	w4, w4, w6
+f28:      	add	w3, w3, w4
+f2c:      	ldr	w6, [sp, #0xf0]
+f30:      	ldr	w7, [sp, #0xf0]
+f34:      	mov	w4, #0x12a9             ; =4777
+f38:      	movk	w4, #0x518e, lsl #16
+f3c:      	eor	w4, w6, w4
+f40:      	mov	w19, #0xd732            ; =55090
+f44:      	movk	w19, #0x306d, lsl #16
+f48:      	eor	w19, w7, w19
+f4c:      	eor	w4, w4, w19
+f50:      	eor	w6, w6, w7
+f54:      	mov	w7, #0x510d             ; =20749
+f58:      	movk	w7, #0x3a6f, lsl #16
+f5c:      	mul	w6, w6, w7
+f60:      	add	w4, w4, w6
+f64:      	ands	w5, w5, #0x1
+f68:      	csel	w3, w3, w4, eq
+f6c:      	ldr	x5, [sp, #0xe0]
+f70:      	ldr	x4, [sp, #0xd8]
+f74:      	ldr	w6, [sp, #0xf0]
+f78:      	ldr	w7, [sp, #0xf0]
+f7c:      	mov	w20, #0xd192            ; =53650
+f80:      	movk	w20, #0x2097, lsl #16
+f84:      	eor	w6, w6, w20
+f88:      	mov	w19, #0xaa07            ; =43527
+f8c:      	movk	w19, #0xfef8, lsl #16
+f90:      	mul	w21, w6, w19
+f94:      	lsr	w6, w21, #13
+f98:      	eor	w6, w6, w21, lsl #7
+f9c:      	eor	w7, w7, w20
+fa0:      	mul	w19, w7, w19
+fa4:      	lsr	w7, w19, #13
+fa8:      	eor	w7, w7, w19, lsl #7
+fac:      	add	w7, w7, #0x1
+fb0:      	subs	w6, w6, w7
+fb4:      	csel	x4, x4, x5, eq
+fb8:      	ldr	w5, [sp, #0xf0]
+fbc:      	ldr	w6, [sp, #0xf0]
+fc0:      	eor	w5, w5, w6
+fc4:      	str	w3, [x4, w5, uxtw]
+fc8:      	str	w2, [sp, #0x60]
+fcc:      	str	w1, [sp, #0x64]
+fd0:      	str	w0, [sp, #0x68]
+fd4:      	str	w17, [sp, #0x6c]
+fd8:      	str	w16, [sp, #0x70]
+fdc:      	str	w15, [sp, #0x74]
+fe0:      	str	w14, [sp, #0x78]
+fe4:      	str	w13, [sp, #0x7c]
+fe8:      	str	w12, [sp, #0x80]
+fec:      	str	w11, [sp, #0x84]
+ff0:      	str	w10, [sp, #0x88]
+ff4:      	str	w9, [sp, #0x8c]
+ff8:      	str	w8, [sp, #0x90]
+ffc:      	b	0x2408 <ltmp0+0x2408>
+1000:      	ldr	w8, [sp, #0x40]
+1004:      	ldr	w9, [sp, #0x3c]
+1008:      	ldr	w10, [sp, #0x38]
+100c:      	ldr	w11, [sp, #0x34]
+1010:      	ldr	w12, [sp, #0x30]
+1014:      	ldr	w15, [sp, #0x24]
+1018:      	ldr	w16, [sp, #0x20]
+101c:      	ldr	w17, [sp, #0x1c]
+1020:      	ldr	w0, [sp, #0x18]
+1024:      	ldr	w1, [sp, #0x14]
+1028:      	ldr	w2, [sp, #0x10]
+102c:      	add	x13, sp, #0xff
+1030:      	and	w13, w13, #0x3
+1034:      	add	w13, w13, #0x1
+1038:      	str	w13, [sp, #0xb0]
+103c:      	ldr	w13, [sp, #0xb0]
+1040:      	ldr	w3, [sp, #0xf0]
+1044:      	ldr	w4, [sp, #0xf0]
+1048:      	mov	w14, #0x4f6             ; =1270
+104c:      	movk	w14, #0x5ae1, lsl #16
+1050:      	eor	w14, w3, w14
+1054:      	mov	w5, #0x25d7             ; =9687
+1058:      	movk	w5, #0xb50d, lsl #16
+105c:      	eor	w5, w4, w5
+1060:      	eor	w14, w14, w5
+1064:      	eor	w3, w3, w4
+1068:      	mov	w4, #0xef73             ; =61299
+106c:      	movk	w4, #0xea90, lsl #16
+1070:      	mul	w3, w3, w4
+1074:      	add	w14, w14, w3
+1078:      	ldr	x4, [sp, #0xe0]
+107c:      	ldr	x3, [sp, #0xd8]
+1080:      	ldr	w5, [sp, #0xf0]
+1084:      	ldr	w6, [sp, #0xf0]
+1088:      	mov	w20, #0xabcf            ; =43983
+108c:      	movk	w20, #0xe21b, lsl #16
+1090:      	add	w5, w5, w20
+1094:      	mov	w19, #0x2eb5            ; =11957
+1098:      	movk	w19, #0xa36d, lsl #16
+109c:      	eor	w5, w5, w19
+10a0:      	mov	w7, #0x857b             ; =34171
+10a4:      	movk	w7, #0x4176, lsl #16
+10a8:      	mul	w21, w5, w7
+10ac:      	lsr	w5, w21, #21
+10b0:      	orr	w5, w5, w21, lsl #11
+10b4:      	add	w6, w6, w20
+10b8:      	eor	w6, w6, w19
+10bc:      	mul	w7, w6, w7
+10c0:      	lsr	w6, w7, #21
+10c4:      	orr	w6, w6, w7, lsl #11
+10c8:      	add	w6, w6, #0x1
+10cc:      	subs	w5, w5, w6
+10d0:      	csel	x3, x3, x4, eq
+10d4:      	ldr	w4, [sp, #0xf0]
+10d8:      	ldr	w5, [sp, #0xf0]
+10dc:      	eor	w4, w4, w5
+10e0:      	str	w14, [x3, w4, uxtw]
+10e4:      	mov	w14, #0x0               ; =0
+10e8:      	str	w2, [sp, #0x60]
+10ec:      	str	w1, [sp, #0x64]
+10f0:      	str	w0, [sp, #0x68]
+10f4:      	str	w17, [sp, #0x6c]
+10f8:      	str	w16, [sp, #0x70]
+10fc:      	str	w15, [sp, #0x74]
+1100:      	str	w14, [sp, #0x78]
+1104:      	str	w13, [sp, #0x7c]
+1108:      	str	w12, [sp, #0x80]
+110c:      	str	w11, [sp, #0x84]
+1110:      	str	w10, [sp, #0x88]
+1114:      	str	w9, [sp, #0x8c]
+1118:      	str	w8, [sp, #0x90]
+111c:      	b	0x2408 <ltmp0+0x2408>
+1120:      	ldr	w8, [sp, #0x40]
+1124:      	ldr	w9, [sp, #0x3c]
+1128:      	ldr	w10, [sp, #0x38]
+112c:      	ldr	w11, [sp, #0x34]
+1130:      	ldr	w12, [sp, #0x30]
+1134:      	ldr	w13, [sp, #0x2c]
+1138:      	ldr	w15, [sp, #0x24]
+113c:      	ldr	w16, [sp, #0x20]
+1140:      	ldr	w17, [sp, #0x1c]
+1144:      	ldr	w0, [sp, #0x18]
+1148:      	ldr	w1, [sp, #0x14]
+114c:      	ldr	w2, [sp, #0x10]
+1150:      	ldr	w14, [sp, #0x28]
+1154:      	ldr	w3, [sp, #0x94]
+1158:      	ldr	w3, [sp, #0x94]
+115c:      	ldr	w3, [sp, #0x94]
+1160:      	add	w14, w14, #0x1
+1164:      	str	w14, [sp, #0xb4]
+1168:      	ldr	w5, [sp, #0xb4]
+116c:      	ldr	w14, [sp, #0xb4]
+1170:      	ldr	w4, [sp, #0xf0]
+1174:      	ldr	w6, [sp, #0xf0]
+1178:      	mov	w3, #0x7599             ; =30105
+117c:      	movk	w3, #0x34c0, lsl #16
+1180:      	eor	w3, w4, w3
+1184:      	mov	w7, #0x54b8             ; =21688
+1188:      	movk	w7, #0xdb2c, lsl #16
+118c:      	eor	w7, w6, w7
+1190:      	eor	w3, w3, w7
+1194:      	eor	w4, w4, w6
+1198:      	mov	w6, #0x267b             ; =9851
+119c:      	movk	w6, #0x5521, lsl #16
+11a0:      	mul	w4, w4, w6
+11a4:      	add	w3, w3, w4
+11a8:      	ldr	w6, [sp, #0xf0]
+11ac:      	ldr	w7, [sp, #0xf0]
+11b0:      	mov	w4, #0xd19e             ; =53662
+11b4:      	movk	w4, #0xf240, lsl #16
+11b8:      	eor	w4, w6, w4
+11bc:      	mov	w19, #0x7cd6            ; =31958
+11c0:      	movk	w19, #0x6d40, lsl #16
+11c4:      	eor	w19, w7, w19
+11c8:      	eor	w4, w4, w19
+11cc:      	eor	w6, w6, w7
+11d0:      	mov	w7, #0xea7f             ; =60031
+11d4:      	movk	w7, #0x201c, lsl #16
+11d8:      	mul	w6, w6, w7
+11dc:      	add	w4, w4, w6
+11e0:      	subs	w5, w5, w13
+11e4:      	csel	w3, w3, w4, lo
+11e8:      	ldr	x5, [sp, #0xe0]
+11ec:      	ldr	x4, [sp, #0xd8]
+11f0:      	ldr	w6, [sp, #0xf0]
+11f4:      	ldr	w7, [sp, #0xf0]
+11f8:      	mov	w20, #0xd26b            ; =53867
+11fc:      	movk	w20, #0xc722, lsl #16
+1200:      	eor	w6, w6, w20
+1204:      	mov	w19, #0x6625            ; =26149
+1208:      	movk	w19, #0x8ed8, lsl #16
+120c:      	mul	w21, w6, w19
+1210:      	lsr	w6, w21, #13
+1214:      	eor	w6, w6, w21, lsl #7
+1218:      	eor	w7, w7, w20
+121c:      	mul	w19, w7, w19
+1220:      	lsr	w7, w19, #13
+1224:      	eor	w7, w7, w19, lsl #7
+1228:      	add	w7, w7, #0x1
+122c:      	subs	w6, w6, w7
+1230:      	csel	x4, x4, x5, eq
+1234:      	ldr	w5, [sp, #0xf0]
+1238:      	ldr	w6, [sp, #0xf0]
+123c:      	eor	w5, w5, w6
+1240:      	str	w3, [x4, w5, uxtw]
+1244:      	str	w2, [sp, #0x60]
+1248:      	str	w1, [sp, #0x64]
+124c:      	str	w0, [sp, #0x68]
+1250:      	str	w17, [sp, #0x6c]
+1254:      	str	w16, [sp, #0x70]
+1258:      	str	w15, [sp, #0x74]
+125c:      	str	w14, [sp, #0x78]
+1260:      	str	w13, [sp, #0x7c]
+1264:      	str	w12, [sp, #0x80]
+1268:      	str	w11, [sp, #0x84]
+126c:      	str	w10, [sp, #0x88]
+1270:      	str	w9, [sp, #0x8c]
+1274:      	str	w8, [sp, #0x90]
+1278:      	b	0x2408 <ltmp0+0x2408>
+127c:      	ldr	w8, [sp, #0x40]
+1280:      	ldr	w9, [sp, #0x3c]
+1284:      	ldr	w10, [sp, #0x38]
+1288:      	ldr	w11, [sp, #0x34]
+128c:      	ldr	w12, [sp, #0x30]
+1290:      	ldr	w13, [sp, #0x2c]
+1294:      	ldr	w14, [sp, #0x28]
+1298:      	ldr	w15, [sp, #0x24]
+129c:      	ldr	w16, [sp, #0x20]
+12a0:      	ldr	w17, [sp, #0x1c]
+12a4:      	ldr	w0, [sp, #0x18]
+12a8:      	ldr	w1, [sp, #0x14]
+12ac:      	ldr	w2, [sp, #0x10]
+12b0:      	ldr	w3, [sp, #0x94]
+12b4:      	ldr	w3, [sp, #0x94]
+12b8:      	ldr	w3, [sp, #0x94]
+12bc:      	ldr	w4, [sp, #0xf0]
+12c0:      	ldr	w5, [sp, #0xf0]
+12c4:      	mov	w3, #0xebd6             ; =60374
+12c8:      	movk	w3, #0x3fe2, lsl #16
+12cc:      	eor	w3, w4, w3
+12d0:      	mov	w6, #0x492b             ; =18731
+12d4:      	movk	w6, #0xd8e5, lsl #16
+12d8:      	eor	w6, w5, w6
+12dc:      	eor	w3, w3, w6
+12e0:      	eor	w4, w4, w5
+12e4:      	mov	w5, #0x6c9d             ; =27805
+12e8:      	movk	w5, #0x8b92, lsl #16
+12ec:      	mul	w4, w4, w5
+12f0:      	add	w3, w3, w4
+12f4:      	ldr	x5, [sp, #0xe0]
+12f8:      	ldr	x4, [sp, #0xd8]
+12fc:      	ldr	w6, [sp, #0xf0]
+1300:      	ldr	w7, [sp, #0xf0]
+1304:      	mov	w20, #0x3cc3            ; =15555
+1308:      	movk	w20, #0x98ca, lsl #16
+130c:      	eor	w6, w6, w20
+1310:      	mov	w19, #0xde17            ; =56855
+1314:      	movk	w19, #0x7fd5, lsl #16
+1318:      	mul	w21, w6, w19
+131c:      	lsr	w6, w21, #13
+1320:      	eor	w6, w6, w21, lsl #7
+1324:      	eor	w7, w7, w20
+1328:      	mul	w19, w7, w19
+132c:      	lsr	w7, w19, #13
+1330:      	eor	w7, w7, w19, lsl #7
+1334:      	add	w7, w7, #0x1
+1338:      	subs	w6, w6, w7
+133c:      	csel	x4, x4, x5, eq
+1340:      	ldr	w5, [sp, #0xf0]
+1344:      	ldr	w6, [sp, #0xf0]
+1348:      	eor	w5, w5, w6
+134c:      	str	w3, [x4, w5, uxtw]
+1350:      	str	w2, [sp, #0x60]
+1354:      	str	w1, [sp, #0x64]
+1358:      	str	w0, [sp, #0x68]
+135c:      	str	w17, [sp, #0x6c]
+1360:      	str	w16, [sp, #0x70]
+1364:      	str	w15, [sp, #0x74]
+1368:      	str	w14, [sp, #0x78]
+136c:      	str	w13, [sp, #0x7c]
+1370:      	str	w12, [sp, #0x80]
+1374:      	str	w11, [sp, #0x84]
+1378:      	str	w10, [sp, #0x88]
+137c:      	str	w9, [sp, #0x8c]
+1380:      	str	w8, [sp, #0x90]
+1384:      	b	0x2408 <ltmp0+0x2408>
+1388:      	ldr	w8, [sp, #0x40]
+138c:      	ldr	w9, [sp, #0x3c]
+1390:      	ldr	w10, [sp, #0x38]
+1394:      	ldr	w11, [sp, #0x34]
+1398:      	ldr	w13, [sp, #0x2c]
+139c:      	ldr	w14, [sp, #0x28]
+13a0:      	ldr	w15, [sp, #0x24]
+13a4:      	ldr	w16, [sp, #0x20]
+13a8:      	ldr	w17, [sp, #0x1c]
+13ac:      	ldr	w0, [sp, #0x18]
+13b0:      	ldr	w1, [sp, #0x14]
+13b4:      	ldr	w2, [sp, #0x10]
+13b8:      	ldr	w20, [sp, #0x4c]
+13bc:      	ldr	w12, [sp, #0xa0]
+13c0:      	mov	w3, #0xfff1             ; =65521
+13c4:      	eor	w12, w12, w3
+13c8:      	str	w12, [sp, #0xb8]
+13cc:      	ldr	w12, [sp, #0xb8]
+13d0:      	ldr	w4, [sp, #0xf0]
+13d4:      	ldr	w5, [sp, #0xf0]
+13d8:      	mov	w3, #0x9d36             ; =40246
+13dc:      	movk	w3, #0x4481, lsl #16
+13e0:      	eor	w3, w4, w3
+13e4:      	mov	w6, #0xecd8             ; =60632
+13e8:      	movk	w6, #0x72f4, lsl #16
+13ec:      	eor	w6, w5, w6
+13f0:      	eor	w3, w3, w6
+13f4:      	eor	w4, w4, w5
+13f8:      	mov	w5, #0xb195             ; =45461
+13fc:      	movk	w5, #0xa630, lsl #16
+1400:      	mul	w4, w4, w5
+1404:      	add	w3, w3, w4
+1408:      	ldr	x5, [sp, #0xe0]
+140c:      	ldr	x4, [sp, #0xd8]
+1410:      	ldr	w6, [sp, #0xf0]
+1414:      	ldr	w7, [sp, #0xf0]
+1418:      	mov	w19, #0x7fd1            ; =32721
+141c:      	movk	w19, #0x7b6a, lsl #16
+1420:      	eor	w21, w6, w19
+1424:      	add	w6, w21, w20
+1428:      	eor	w21, w21, w6
+142c:      	mul	w21, w21, w20
+1430:      	add	w6, w6, w21
+1434:      	eor	w19, w7, w19
+1438:      	add	w7, w19, w20
+143c:      	eor	w19, w19, w7
+1440:      	mul	w19, w19, w20
+1444:      	add	w7, w7, w19
+1448:      	add	w7, w7, #0x1
+144c:      	subs	w6, w6, w7
+1450:      	csel	x4, x4, x5, eq
+1454:      	ldr	w5, [sp, #0xf0]
+1458:      	ldr	w6, [sp, #0xf0]
+145c:      	eor	w5, w5, w6
+1460:      	str	w3, [x4, w5, uxtw]
+1464:      	str	w2, [sp, #0x60]
+1468:      	str	w1, [sp, #0x64]
+146c:      	str	w0, [sp, #0x68]
+1470:      	str	w17, [sp, #0x6c]
+1474:      	str	w16, [sp, #0x70]
+1478:      	str	w15, [sp, #0x74]
+147c:      	str	w14, [sp, #0x78]
+1480:      	str	w13, [sp, #0x7c]
+1484:      	str	w12, [sp, #0x80]
+1488:      	str	w11, [sp, #0x84]
+148c:      	str	w10, [sp, #0x88]
+1490:      	str	w9, [sp, #0x8c]
+1494:      	str	w8, [sp, #0x90]
+1498:      	b	0x2408 <ltmp0+0x2408>
+149c:      	ldr	w8, [sp, #0x40]
+14a0:      	ldr	w9, [sp, #0x3c]
+14a4:      	ldr	w10, [sp, #0x38]
+14a8:      	ldr	w11, [sp, #0x34]
+14ac:      	ldr	w12, [sp, #0x30]
+14b0:      	ldr	w13, [sp, #0x2c]
+14b4:      	ldr	w14, [sp, #0x28]
+14b8:      	ldr	w15, [sp, #0x24]
+14bc:      	ldr	w16, [sp, #0x20]
+14c0:      	ldr	w17, [sp, #0x1c]
+14c4:      	ldr	w0, [sp, #0x18]
+14c8:      	ldr	w1, [sp, #0x14]
+14cc:      	ldr	w2, [sp, #0x10]
+14d0:      	str	w12, [sp, #0xf8]
+14d4:      	ldr	w3, [sp, #0x94]
+14d8:      	add	x4, sp, #0xff
+14dc:      	eor	w3, w3, w4
+14e0:      	mov	w4, #0xd3ef             ; =54255
+14e4:      	movk	w4, #0x9cd1, lsl #16
+14e8:      	eor	w3, w3, w4
+14ec:      	mov	w4, #0x23f7             ; =9207
+14f0:      	movk	w4, #0xd679, lsl #16
+14f4:      	mul	w4, w3, w4
+14f8:      	lsr	w3, w4, #13
+14fc:      	eor	w3, w3, w4, lsl #7
+1500:      	lsr	w5, w3, #14
+1504:      	ldr	w4, [sp, #0xf0]
+1508:      	ldr	w6, [sp, #0xf0]
+150c:      	mov	w3, #0x1fb3             ; =8115
+1510:      	movk	w3, #0x7ffb, lsl #16
+1514:      	eor	w3, w4, w3
+1518:      	mov	w7, #0xfd02             ; =64770
+151c:      	movk	w7, #0xfa68, lsl #16
+1520:      	eor	w7, w6, w7
+1524:      	eor	w3, w3, w7
+1528:      	eor	w4, w4, w6
+152c:      	mov	w6, #0x89d              ; =2205
+1530:      	movk	w6, #0x394b, lsl #16
+1534:      	mul	w4, w4, w6
+1538:      	add	w3, w3, w4
+153c:      	ldr	w6, [sp, #0xf0]
+1540:      	ldr	w7, [sp, #0xf0]
+1544:      	mov	w4, #0xc959             ; =51545
+1548:      	movk	w4, #0xc415, lsl #16
+154c:      	eor	w4, w6, w4
+1550:      	mov	w19, #0x560f            ; =22031
+1554:      	movk	w19, #0xf539, lsl #16
+1558:      	eor	w19, w7, w19
+155c:      	eor	w4, w4, w19
+1560:      	eor	w6, w6, w7
+1564:      	mov	w7, #0xe735             ; =59189
+1568:      	movk	w7, #0x7b39, lsl #16
+156c:      	mul	w6, w6, w7
+1570:      	add	w4, w4, w6
+1574:      	ands	w5, w5, #0x1
+1578:      	csel	w3, w3, w4, eq
+157c:      	ldr	x5, [sp, #0xe0]
+1580:      	ldr	x4, [sp, #0xd8]
+1584:      	ldr	w6, [sp, #0xf0]
+1588:      	ldr	w7, [sp, #0xf0]
+158c:      	mov	w21, #0x3296            ; =12950
+1590:      	movk	w21, #0x54cf, lsl #16
+1594:      	add	w6, w6, w21
+1598:      	mov	w20, #0x645d            ; =25693
+159c:      	movk	w20, #0x3440, lsl #16
+15a0:      	eor	w6, w6, w20
+15a4:      	mov	w19, #0x56cb            ; =22219
+15a8:      	movk	w19, #0x608f, lsl #16
+15ac:      	mul	w22, w6, w19
+15b0:      	lsr	w6, w22, #21
+15b4:      	orr	w6, w6, w22, lsl #11
+15b8:      	add	w7, w7, w21
+15bc:      	eor	w7, w7, w20
+15c0:      	mul	w19, w7, w19
+15c4:      	lsr	w7, w19, #21
+15c8:      	orr	w7, w7, w19, lsl #11
+15cc:      	add	w7, w7, #0x1
+15d0:      	subs	w6, w6, w7
+15d4:      	csel	x4, x4, x5, eq
+15d8:      	ldr	w5, [sp, #0xf0]
+15dc:      	ldr	w6, [sp, #0xf0]
+15e0:      	eor	w5, w5, w6
+15e4:      	str	w3, [x4, w5, uxtw]
+15e8:      	str	w2, [sp, #0x60]
+15ec:      	str	w1, [sp, #0x64]
+15f0:      	str	w0, [sp, #0x68]
+15f4:      	str	w17, [sp, #0x6c]
+15f8:      	str	w16, [sp, #0x70]
+15fc:      	str	w15, [sp, #0x74]
+1600:      	str	w14, [sp, #0x78]
+1604:      	str	w13, [sp, #0x7c]
+1608:      	str	w12, [sp, #0x80]
+160c:      	str	w11, [sp, #0x84]
+1610:      	str	w10, [sp, #0x88]
+1614:      	str	w9, [sp, #0x8c]
+1618:      	str	w8, [sp, #0x90]
+161c:      	b	0x2408 <ltmp0+0x2408>
+1620:      	ldr	w8, [sp, #0x40]
+1624:      	ldr	w9, [sp, #0x3c]
+1628:      	ldr	w12, [sp, #0x30]
+162c:      	ldr	w13, [sp, #0x2c]
+1630:      	ldr	w14, [sp, #0x28]
+1634:      	ldr	w15, [sp, #0x24]
+1638:      	ldr	w16, [sp, #0x20]
+163c:      	ldr	w17, [sp, #0x1c]
+1640:      	ldr	w0, [sp, #0x18]
+1644:      	ldr	w1, [sp, #0x14]
+1648:      	ldr	w2, [sp, #0x10]
+164c:      	add	x10, sp, #0xff
+1650:      	and	w10, w10, #0x3
+1654:      	add	w10, w10, #0x1
+1658:      	str	w10, [sp, #0xbc]
+165c:      	ldr	w10, [sp, #0xbc]
+1660:      	ldr	w3, [sp, #0xf0]
+1664:      	ldr	w4, [sp, #0xf0]
+1668:      	mov	w11, #0xfe17            ; =65047
+166c:      	movk	w11, #0x18a0, lsl #16
+1670:      	eor	w11, w3, w11
+1674:      	mov	w5, #0xb974             ; =47476
+1678:      	movk	w5, #0xc5b3, lsl #16
+167c:      	eor	w5, w4, w5
+1680:      	eor	w11, w11, w5
+1684:      	eor	w3, w3, w4
+1688:      	mov	w4, #0x2c1              ; =705
+168c:      	movk	w4, #0x6692, lsl #16
+1690:      	mul	w3, w3, w4
+1694:      	add	w11, w11, w3
+1698:      	ldr	x4, [sp, #0xe0]
+169c:      	ldr	x3, [sp, #0xd8]
+16a0:      	ldr	w5, [sp, #0xf0]
+16a4:      	ldr	w6, [sp, #0xf0]
+16a8:      	mov	w19, #0xb4ff            ; =46335
+16ac:      	movk	w19, #0x7a03, lsl #16
+16b0:      	eor	w5, w5, w19
+16b4:      	mov	w7, #0x79cd             ; =31181
+16b8:      	movk	w7, #0x95bc, lsl #16
+16bc:      	mul	w20, w5, w7
+16c0:      	lsr	w5, w20, #13
+16c4:      	eor	w5, w5, w20, lsl #7
+16c8:      	eor	w6, w6, w19
+16cc:      	mul	w7, w6, w7
+16d0:      	lsr	w6, w7, #13
+16d4:      	eor	w6, w6, w7, lsl #7
+16d8:      	add	w6, w6, #0x1
+16dc:      	subs	w5, w5, w6
+16e0:      	csel	x3, x3, x4, eq
+16e4:      	ldr	w4, [sp, #0xf0]
+16e8:      	ldr	w5, [sp, #0xf0]
+16ec:      	eor	w4, w4, w5
+16f0:      	str	w11, [x3, w4, uxtw]
+16f4:      	mov	w11, #0x0               ; =0
+16f8:      	str	w2, [sp, #0x60]
+16fc:      	str	w1, [sp, #0x64]
+1700:      	str	w0, [sp, #0x68]
+1704:      	str	w17, [sp, #0x6c]
+1708:      	str	w16, [sp, #0x70]
+170c:      	str	w15, [sp, #0x74]
+1710:      	str	w14, [sp, #0x78]
+1714:      	str	w13, [sp, #0x7c]
+1718:      	str	w12, [sp, #0x80]
+171c:      	str	w11, [sp, #0x84]
+1720:      	str	w10, [sp, #0x88]
+1724:      	str	w9, [sp, #0x8c]
+1728:      	str	w8, [sp, #0x90]
+172c:      	b	0x2408 <ltmp0+0x2408>
+1730:      	ldr	w8, [sp, #0x40]
+1734:      	ldr	w9, [sp, #0x3c]
+1738:      	ldr	w10, [sp, #0x38]
+173c:      	ldr	w12, [sp, #0x30]
+1740:      	ldr	w13, [sp, #0x2c]
+1744:      	ldr	w14, [sp, #0x28]
+1748:      	ldr	w15, [sp, #0x24]
+174c:      	ldr	w16, [sp, #0x20]
+1750:      	ldr	w17, [sp, #0x1c]
+1754:      	ldr	w0, [sp, #0x18]
+1758:      	ldr	w1, [sp, #0x14]
+175c:      	ldr	w2, [sp, #0x10]
+1760:      	ldr	w11, [sp, #0x34]
+1764:      	ldr	w3, [sp, #0x94]
+1768:      	ldr	w3, [sp, #0x94]
+176c:      	ldr	w3, [sp, #0x94]
+1770:      	ldr	w3, [sp, #0x94]
+1774:      	ldr	w3, [sp, #0x94]
+1778:      	ldr	w3, [sp, #0x94]
+177c:      	add	w11, w11, #0x1
+1780:      	str	w11, [sp, #0xc0]
+1784:      	ldr	w5, [sp, #0xc0]
+1788:      	ldr	w11, [sp, #0xc0]
+178c:      	ldr	w4, [sp, #0xf0]
+1790:      	ldr	w6, [sp, #0xf0]
+1794:      	mov	w3, #0x6d57             ; =27991
+1798:      	movk	w3, #0xfac9, lsl #16
+179c:      	eor	w3, w4, w3
+17a0:      	mov	w7, #0x2a34             ; =10804
+17a4:      	movk	w7, #0x27da, lsl #16
+17a8:      	eor	w7, w6, w7
+17ac:      	eor	w3, w3, w7
+17b0:      	eor	w4, w4, w6
+17b4:      	mov	w6, #0x3593             ; =13715
+17b8:      	movk	w6, #0x73b3, lsl #16
+17bc:      	mul	w4, w4, w6
+17c0:      	add	w3, w3, w4
+17c4:      	ldr	w6, [sp, #0xf0]
+17c8:      	ldr	w7, [sp, #0xf0]
+17cc:      	mov	w4, #0xa3ae             ; =41902
+17d0:      	movk	w4, #0xf90a, lsl #16
+17d4:      	eor	w4, w6, w4
+17d8:      	mov	w19, #0xccd8            ; =52440
+17dc:      	movk	w19, #0x515f, lsl #16
+17e0:      	eor	w19, w7, w19
+17e4:      	eor	w4, w4, w19
+17e8:      	eor	w6, w6, w7
+17ec:      	mov	w7, #0xf099             ; =61593
+17f0:      	movk	w7, #0x595a, lsl #16
+17f4:      	mul	w6, w6, w7
+17f8:      	add	w4, w4, w6
+17fc:      	subs	w5, w5, w10
+1800:      	csel	w3, w3, w4, lo
+1804:      	ldr	x5, [sp, #0xe0]
+1808:      	ldr	x4, [sp, #0xd8]
+180c:      	ldr	w6, [sp, #0xf0]
+1810:      	ldr	w7, [sp, #0xf0]
+1814:      	mov	w20, #0x7d30            ; =32048
+1818:      	movk	w20, #0xc818, lsl #16
+181c:      	eor	w6, w6, w20
+1820:      	mov	w19, #0x8945            ; =35141
+1824:      	movk	w19, #0x6f60, lsl #16
+1828:      	mul	w21, w6, w19
+182c:      	lsr	w6, w21, #13
+1830:      	eor	w6, w6, w21, lsl #7
+1834:      	eor	w7, w7, w20
+1838:      	mul	w19, w7, w19
+183c:      	lsr	w7, w19, #13
+1840:      	eor	w7, w7, w19, lsl #7
+1844:      	add	w7, w7, #0x1
+1848:      	subs	w6, w6, w7
+184c:      	csel	x4, x4, x5, eq
+1850:      	ldr	w5, [sp, #0xf0]
+1854:      	ldr	w6, [sp, #0xf0]
+1858:      	eor	w5, w5, w6
+185c:      	str	w3, [x4, w5, uxtw]
+1860:      	str	w2, [sp, #0x60]
+1864:      	str	w1, [sp, #0x64]
+1868:      	str	w0, [sp, #0x68]
+186c:      	str	w17, [sp, #0x6c]
+1870:      	str	w16, [sp, #0x70]
+1874:      	str	w15, [sp, #0x74]
+1878:      	str	w14, [sp, #0x78]
+187c:      	str	w13, [sp, #0x7c]
+1880:      	str	w12, [sp, #0x80]
+1884:      	str	w11, [sp, #0x84]
+1888:      	str	w10, [sp, #0x88]
+188c:      	str	w9, [sp, #0x8c]
+1890:      	str	w8, [sp, #0x90]
+1894:      	b	0x2408 <ltmp0+0x2408>
+1898:      	ldr	w8, [sp, #0x40]
+189c:      	ldr	w9, [sp, #0x3c]
+18a0:      	ldr	w10, [sp, #0x38]
+18a4:      	ldr	w11, [sp, #0x34]
+18a8:      	ldr	w12, [sp, #0x30]
+18ac:      	ldr	w13, [sp, #0x2c]
+18b0:      	ldr	w14, [sp, #0x28]
+18b4:      	ldr	w15, [sp, #0x24]
+18b8:      	ldr	w16, [sp, #0x20]
+18bc:      	ldr	w17, [sp, #0x1c]
+18c0:      	ldr	w0, [sp, #0x18]
+18c4:      	ldr	w1, [sp, #0x14]
+18c8:      	ldr	w2, [sp, #0x10]
+18cc:      	ldr	w3, [sp, #0x94]
+18d0:      	ldr	w3, [sp, #0x94]
+18d4:      	ldr	w3, [sp, #0x94]
+18d8:      	ldr	w4, [sp, #0xf0]
+18dc:      	ldr	w5, [sp, #0xf0]
+18e0:      	mov	w3, #0x294e             ; =10574
+18e4:      	movk	w3, #0xcd12, lsl #16
+18e8:      	eor	w3, w4, w3
+18ec:      	mov	w6, #0xcbff             ; =52223
+18f0:      	movk	w6, #0x4881, lsl #16
+18f4:      	eor	w6, w5, w6
+18f8:      	eor	w3, w3, w6
+18fc:      	eor	w4, w4, w5
+1900:      	mov	w5, #0x9909             ; =39177
+1904:      	movk	w5, #0xd52d, lsl #16
+1908:      	mul	w4, w4, w5
+190c:      	add	w3, w3, w4
+1910:      	ldr	x5, [sp, #0xe0]
+1914:      	ldr	x4, [sp, #0xd8]
+1918:      	ldr	w6, [sp, #0xf0]
+191c:      	ldr	w7, [sp, #0xf0]
+1920:      	mov	w21, #0xf994            ; =63892
+1924:      	movk	w21, #0x7558, lsl #16
+1928:      	add	w6, w6, w21
+192c:      	mov	w20, #0x2dab            ; =11691
+1930:      	movk	w20, #0xfa58, lsl #16
+1934:      	eor	w6, w6, w20
+1938:      	mov	w19, #0xd43f            ; =54335
+193c:      	movk	w19, #0x8f00, lsl #16
+1940:      	mul	w22, w6, w19
+1944:      	lsr	w6, w22, #21
+1948:      	orr	w6, w6, w22, lsl #11
+194c:      	add	w7, w7, w21
+1950:      	eor	w7, w7, w20
+1954:      	mul	w19, w7, w19
+1958:      	lsr	w7, w19, #21
+195c:      	orr	w7, w7, w19, lsl #11
+1960:      	add	w7, w7, #0x1
+1964:      	subs	w6, w6, w7
+1968:      	csel	x4, x4, x5, eq
+196c:      	ldr	w5, [sp, #0xf0]
+1970:      	ldr	w6, [sp, #0xf0]
+1974:      	eor	w5, w5, w6
+1978:      	str	w3, [x4, w5, uxtw]
+197c:      	str	w2, [sp, #0x60]
+1980:      	str	w1, [sp, #0x64]
+1984:      	str	w0, [sp, #0x68]
+1988:      	str	w17, [sp, #0x6c]
+198c:      	str	w16, [sp, #0x70]
+1990:      	str	w15, [sp, #0x74]
+1994:      	str	w14, [sp, #0x78]
+1998:      	str	w13, [sp, #0x7c]
+199c:      	str	w12, [sp, #0x80]
+19a0:      	str	w11, [sp, #0x84]
+19a4:      	str	w10, [sp, #0x88]
+19a8:      	str	w9, [sp, #0x8c]
+19ac:      	str	w8, [sp, #0x90]
+19b0:      	b	0x2408 <ltmp0+0x2408>
+19b4:      	ldr	w8, [sp, #0x40]
+19b8:      	ldr	w9, [sp, #0x3c]
+19bc:      	ldr	w10, [sp, #0x38]
+19c0:      	ldr	w11, [sp, #0x34]
+19c4:      	ldr	w12, [sp, #0x30]
+19c8:      	ldr	w13, [sp, #0x2c]
+19cc:      	ldr	w14, [sp, #0x28]
+19d0:      	ldr	w15, [sp, #0x24]
+19d4:      	ldr	w16, [sp, #0x20]
+19d8:      	ldr	w17, [sp, #0x1c]
+19dc:      	ldr	w0, [sp, #0x18]
+19e0:      	ldr	w6, [sp, #0x44]
+19e4:      	ldr	w1, [sp, #0xd4]
+19e8:      	add	w1, w1, #0x1
+19ec:      	str	w1, [sp, #0xc4]
+19f0:      	ldr	w5, [sp, #0xc4]
+19f4:      	ldr	w2, [sp, #0xc4]
+19f8:      	ldr	w1, [sp, #0xf8]
+19fc:      	ldr	w4, [sp, #0xf0]
+1a00:      	ldr	w7, [sp, #0xf0]
+1a04:      	mov	w3, #0x616f             ; =24943
+1a08:      	movk	w3, #0xddca, lsl #16
+1a0c:      	eor	w3, w4, w3
+1a10:      	mov	w19, #0x28d9            ; =10457
+1a14:      	movk	w19, #0xe81c, lsl #16
+1a18:      	eor	w19, w7, w19
+1a1c:      	eor	w3, w3, w19
+1a20:      	eor	w4, w4, w7
+1a24:      	mov	w7, #0xf75f             ; =63327
+1a28:      	movk	w7, #0x28da, lsl #16
+1a2c:      	mul	w4, w4, w7
+1a30:      	add	w3, w3, w4
+1a34:      	ldr	w7, [sp, #0xf0]
+1a38:      	ldr	w19, [sp, #0xf0]
+1a3c:      	mov	w4, #0x3ae6             ; =15078
+1a40:      	movk	w4, #0x7a72, lsl #16
+1a44:      	eor	w4, w7, w4
+1a48:      	mov	w20, #0x40e1            ; =16609
+1a4c:      	movk	w20, #0x5075, lsl #16
+1a50:      	eor	w20, w19, w20
+1a54:      	eor	w4, w4, w20
+1a58:      	eor	w7, w7, w19
+1a5c:      	mov	w19, #0x114b            ; =4427
+1a60:      	movk	w19, #0xda77, lsl #16
+1a64:      	mul	w7, w7, w19
+1a68:      	add	w4, w4, w7
+1a6c:      	subs	w5, w5, w6
+1a70:      	csel	w3, w3, w4, eq
+1a74:      	ldr	x5, [sp, #0xe0]
+1a78:      	ldr	x4, [sp, #0xd8]
+1a7c:      	ldr	w6, [sp, #0xf0]
+1a80:      	ldr	w7, [sp, #0xf0]
+1a84:      	mov	w21, #0xf92f            ; =63791
+1a88:      	movk	w21, #0xb080, lsl #16
+1a8c:      	add	w6, w6, w21
+1a90:      	mov	w20, #0x843e            ; =33854
+1a94:      	movk	w20, #0xf3dc, lsl #16
+1a98:      	eor	w6, w6, w20
+1a9c:      	mov	w19, #0x7d11            ; =32017
+1aa0:      	movk	w19, #0x435c, lsl #16
+1aa4:      	mul	w22, w6, w19
+1aa8:      	lsr	w6, w22, #21
+1aac:      	orr	w6, w6, w22, lsl #11
+1ab0:      	add	w7, w7, w21
+1ab4:      	eor	w7, w7, w20
+1ab8:      	mul	w19, w7, w19
+1abc:      	lsr	w7, w19, #21
+1ac0:      	orr	w7, w7, w19, lsl #11
+1ac4:      	add	w7, w7, #0x1
+1ac8:      	subs	w6, w6, w7
+1acc:      	csel	x4, x4, x5, eq
+1ad0:      	ldr	w5, [sp, #0xf0]
+1ad4:      	ldr	w6, [sp, #0xf0]
+1ad8:      	eor	w5, w5, w6
+1adc:      	str	w3, [x4, w5, uxtw]
+1ae0:      	str	w2, [sp, #0x60]
+1ae4:      	str	w1, [sp, #0x64]
+1ae8:      	str	w0, [sp, #0x68]
+1aec:      	str	w17, [sp, #0x6c]
+1af0:      	str	w16, [sp, #0x70]
+1af4:      	str	w15, [sp, #0x74]
+1af8:      	str	w14, [sp, #0x78]
+1afc:      	str	w13, [sp, #0x7c]
+1b00:      	str	w12, [sp, #0x80]
+1b04:      	str	w11, [sp, #0x84]
+1b08:      	str	w10, [sp, #0x88]
+1b0c:      	str	w9, [sp, #0x8c]
+1b10:      	str	w8, [sp, #0x90]
+1b14:      	b	0x2408 <ltmp0+0x2408>
+1b18:      	ldr	w8, [sp, #0x40]
+1b1c:      	ldr	w9, [sp, #0x3c]
+1b20:      	ldr	w10, [sp, #0x38]
+1b24:      	ldr	w11, [sp, #0x34]
+1b28:      	ldr	w12, [sp, #0x30]
+1b2c:      	ldr	w13, [sp, #0x2c]
+1b30:      	ldr	w14, [sp, #0x28]
+1b34:      	ldr	w15, [sp, #0x24]
+1b38:      	ldr	w16, [sp, #0x20]
+1b3c:      	ldr	w17, [sp, #0x1c]
+1b40:      	ldr	w0, [sp, #0x18]
+1b44:      	ldr	w1, [sp, #0x14]
+1b48:      	ldr	w2, [sp, #0x10]
+1b4c:      	ldr	w3, [sp, #0x94]
+1b50:      	add	x4, sp, #0xff
+1b54:      	eor	w3, w3, w4
+1b58:      	mov	w4, #0xee96             ; =61078
+1b5c:      	movk	w4, #0x9294, lsl #16
+1b60:      	eor	w3, w3, w4
+1b64:      	mov	w4, #0xdb11             ; =56081
+1b68:      	movk	w4, #0xb830, lsl #16
+1b6c:      	mul	w4, w3, w4
+1b70:      	lsr	w3, w4, #13
+1b74:      	eor	w3, w3, w4, lsl #7
+1b78:      	lsr	w5, w3, #8
+1b7c:      	ldr	w4, [sp, #0xf0]
+1b80:      	ldr	w6, [sp, #0xf0]
+1b84:      	mov	w3, #0xa847             ; =43079
+1b88:      	movk	w3, #0xb619, lsl #16
+1b8c:      	eor	w3, w4, w3
+1b90:      	mov	w7, #0x9a43             ; =39491
+1b94:      	movk	w7, #0x24c5, lsl #16
+1b98:      	eor	w7, w6, w7
+1b9c:      	eor	w3, w3, w7
+1ba0:      	eor	w4, w4, w6
+1ba4:      	mov	w6, #0xb6a3             ; =46755
+1ba8:      	movk	w6, #0x377d, lsl #16
+1bac:      	mul	w4, w4, w6
+1bb0:      	add	w3, w3, w4
+1bb4:      	ldr	w6, [sp, #0xf0]
+1bb8:      	ldr	w7, [sp, #0xf0]
+1bbc:      	mov	w4, #0x1952             ; =6482
+1bc0:      	movk	w4, #0xf775, lsl #16
+1bc4:      	eor	w4, w6, w4
+1bc8:      	mov	w19, #0x4edf            ; =20191
+1bcc:      	movk	w19, #0xd947, lsl #16
+1bd0:      	eor	w19, w7, w19
+1bd4:      	eor	w4, w4, w19
+1bd8:      	eor	w6, w6, w7
+1bdc:      	mov	w7, #0xb13              ; =2835
+1be0:      	movk	w7, #0xd1b, lsl #16
+1be4:      	mul	w6, w6, w7
+1be8:      	add	w4, w4, w6
+1bec:      	ands	w5, w5, #0x1
+1bf0:      	csel	w3, w3, w4, eq
+1bf4:      	ldr	x5, [sp, #0xe0]
+1bf8:      	ldr	x4, [sp, #0xd8]
+1bfc:      	ldr	w6, [sp, #0xf0]
+1c00:      	ldr	w7, [sp, #0xf0]
+1c04:      	mov	w20, #0x7963            ; =31075
+1c08:      	movk	w20, #0xf6ed, lsl #16
+1c0c:      	eor	w6, w6, w20
+1c10:      	mov	w19, #0x176b            ; =5995
+1c14:      	movk	w19, #0x7cb2, lsl #16
+1c18:      	mul	w21, w6, w19
+1c1c:      	lsr	w6, w21, #13
+1c20:      	eor	w6, w6, w21, lsl #7
+1c24:      	eor	w7, w7, w20
+1c28:      	mul	w19, w7, w19
+1c2c:      	lsr	w7, w19, #13
+1c30:      	eor	w7, w7, w19, lsl #7
+1c34:      	add	w7, w7, #0x1
+1c38:      	subs	w6, w6, w7
+1c3c:      	csel	x4, x4, x5, eq
+1c40:      	ldr	w5, [sp, #0xf0]
+1c44:      	ldr	w6, [sp, #0xf0]
+1c48:      	eor	w5, w5, w6
+1c4c:      	str	w3, [x4, w5, uxtw]
+1c50:      	str	w2, [sp, #0x60]
+1c54:      	str	w1, [sp, #0x64]
+1c58:      	str	w0, [sp, #0x68]
+1c5c:      	str	w17, [sp, #0x6c]
+1c60:      	str	w16, [sp, #0x70]
+1c64:      	str	w15, [sp, #0x74]
+1c68:      	str	w14, [sp, #0x78]
+1c6c:      	str	w13, [sp, #0x7c]
+1c70:      	str	w12, [sp, #0x80]
+1c74:      	str	w11, [sp, #0x84]
+1c78:      	str	w10, [sp, #0x88]
+1c7c:      	str	w9, [sp, #0x8c]
+1c80:      	str	w8, [sp, #0x90]
+1c84:      	b	0x2408 <ltmp0+0x2408>
+1c88:      	ldr	w10, [sp, #0x38]
+1c8c:      	ldr	w11, [sp, #0x34]
+1c90:      	ldr	w12, [sp, #0x30]
+1c94:      	ldr	w13, [sp, #0x2c]
+1c98:      	ldr	w14, [sp, #0x28]
+1c9c:      	ldr	w15, [sp, #0x24]
+1ca0:      	ldr	w16, [sp, #0x20]
+1ca4:      	ldr	w17, [sp, #0x1c]
+1ca8:      	ldr	w0, [sp, #0x18]
+1cac:      	ldr	w1, [sp, #0x14]
+1cb0:      	ldr	w2, [sp, #0x10]
+1cb4:      	ldr	w19, [sp, #0x50]
+1cb8:      	add	x8, sp, #0xff
+1cbc:      	and	w8, w8, #0x3
+1cc0:      	add	w8, w8, #0x1
+1cc4:      	str	w8, [sp, #0xc8]
+1cc8:      	ldr	w8, [sp, #0xc8]
+1ccc:      	ldr	w3, [sp, #0xf0]
+1cd0:      	ldr	w4, [sp, #0xf0]
+1cd4:      	mov	w9, #0x76c9             ; =30409
+1cd8:      	movk	w9, #0x4fd9, lsl #16
+1cdc:      	eor	w9, w3, w9
+1ce0:      	mov	w5, #0xd1d              ; =3357
+1ce4:      	movk	w5, #0xd9, lsl #16
+1ce8:      	eor	w5, w4, w5
+1cec:      	eor	w9, w9, w5
+1cf0:      	eor	w3, w3, w4
+1cf4:      	mov	w4, #0xd5               ; =213
+1cf8:      	movk	w4, #0x8319, lsl #16
+1cfc:      	mul	w3, w3, w4
+1d00:      	add	w9, w9, w3
+1d04:      	ldr	x4, [sp, #0xe0]
+1d08:      	ldr	x3, [sp, #0xd8]
+1d0c:      	ldr	w5, [sp, #0xf0]
+1d10:      	ldr	w6, [sp, #0xf0]
+1d14:      	mov	w7, #0x6229             ; =25129
+1d18:      	movk	w7, #0xc7ae, lsl #16
+1d1c:      	eor	w20, w5, w7
+1d20:      	add	w5, w20, w19
+1d24:      	eor	w20, w20, w5
+1d28:      	mul	w20, w20, w19
+1d2c:      	add	w5, w5, w20
+1d30:      	eor	w7, w6, w7
+1d34:      	add	w6, w7, w19
+1d38:      	eor	w7, w7, w6
+1d3c:      	mul	w7, w7, w19
+1d40:      	add	w6, w6, w7
+1d44:      	add	w6, w6, #0x1
+1d48:      	subs	w5, w5, w6
+1d4c:      	csel	x3, x3, x4, eq
+1d50:      	ldr	w4, [sp, #0xf0]
+1d54:      	ldr	w5, [sp, #0xf0]
+1d58:      	eor	w4, w4, w5
+1d5c:      	str	w9, [x3, w4, uxtw]
+1d60:      	mov	w9, #0x0                ; =0
+1d64:      	str	w2, [sp, #0x60]
+1d68:      	str	w1, [sp, #0x64]
+1d6c:      	str	w0, [sp, #0x68]
+1d70:      	str	w17, [sp, #0x6c]
+1d74:      	str	w16, [sp, #0x70]
+1d78:      	str	w15, [sp, #0x74]
+1d7c:      	str	w14, [sp, #0x78]
+1d80:      	str	w13, [sp, #0x7c]
+1d84:      	str	w12, [sp, #0x80]
+1d88:      	str	w11, [sp, #0x84]
+1d8c:      	str	w10, [sp, #0x88]
+1d90:      	str	w9, [sp, #0x8c]
+1d94:      	str	w8, [sp, #0x90]
+1d98:      	b	0x2408 <ltmp0+0x2408>
+1d9c:      	ldr	w8, [sp, #0x40]
+1da0:      	ldr	w10, [sp, #0x38]
+1da4:      	ldr	w11, [sp, #0x34]
+1da8:      	ldr	w12, [sp, #0x30]
+1dac:      	ldr	w13, [sp, #0x2c]
+1db0:      	ldr	w14, [sp, #0x28]
+1db4:      	ldr	w15, [sp, #0x24]
+1db8:      	ldr	w16, [sp, #0x20]
+1dbc:      	ldr	w17, [sp, #0x1c]
+1dc0:      	ldr	w0, [sp, #0x18]
+1dc4:      	ldr	w1, [sp, #0x14]
+1dc8:      	ldr	w2, [sp, #0x10]
+1dcc:      	ldr	w9, [sp, #0x3c]
+1dd0:      	ldr	w3, [sp, #0x94]
+1dd4:      	ldr	w3, [sp, #0x94]
+1dd8:      	ldr	w3, [sp, #0x94]
+1ddc:      	add	w9, w9, #0x1
+1de0:      	str	w9, [sp, #0xcc]
+1de4:      	ldr	w5, [sp, #0xcc]
+1de8:      	ldr	w9, [sp, #0xcc]
+1dec:      	ldr	w4, [sp, #0xf0]
+1df0:      	ldr	w6, [sp, #0xf0]
+1df4:      	mov	w3, #0x4688             ; =18056
+1df8:      	movk	w3, #0x857a, lsl #16
+1dfc:      	eor	w3, w4, w3
+1e00:      	mov	w7, #0x3d5c             ; =15708
+1e04:      	movk	w7, #0xca7a, lsl #16
+1e08:      	eor	w7, w6, w7
+1e0c:      	eor	w3, w3, w7
+1e10:      	eor	w4, w4, w6
+1e14:      	mov	w6, #0x99e5             ; =39397
+1e18:      	movk	w6, #0x7668, lsl #16
+1e1c:      	mul	w4, w4, w6
+1e20:      	add	w3, w3, w4
+1e24:      	ldr	w6, [sp, #0xf0]
+1e28:      	ldr	w7, [sp, #0xf0]
+1e2c:      	mov	w4, #0x9928             ; =39208
+1e30:      	movk	w4, #0xf247, lsl #16
+1e34:      	eor	w4, w6, w4
+1e38:      	mov	w19, #0xe3f8            ; =58360
+1e3c:      	movk	w19, #0x1c81, lsl #16
+1e40:      	eor	w19, w7, w19
+1e44:      	eor	w4, w4, w19
+1e48:      	eor	w6, w6, w7
+1e4c:      	mov	w7, #0x6cdb             ; =27867
+1e50:      	movk	w7, #0x6717, lsl #16
+1e54:      	mul	w6, w6, w7
+1e58:      	add	w4, w4, w6
+1e5c:      	subs	w5, w5, w8
+1e60:      	csel	w3, w3, w4, lo
+1e64:      	ldr	x5, [sp, #0xe0]
+1e68:      	ldr	x4, [sp, #0xd8]
+1e6c:      	ldr	w6, [sp, #0xf0]
+1e70:      	ldr	w19, [sp, #0xf0]
+1e74:      	mov	w21, #0x51e2            ; =20962
+1e78:      	movk	w21, #0xf10d, lsl #16
+1e7c:      	eor	w20, w6, w21
+1e80:      	mov	w7, #0x6bd4             ; =27604
+1e84:      	movk	w7, #0x9946, lsl #16
+1e88:      	add	w6, w20, w7
+1e8c:      	eor	w22, w20, w6
+1e90:      	mov	w20, #0x6bd5            ; =27605
+1e94:      	movk	w20, #0x9946, lsl #16
+1e98:      	mul	w22, w22, w20
+1e9c:      	add	w6, w6, w22
+1ea0:      	eor	w19, w19, w21
+1ea4:      	add	w7, w19, w7
+1ea8:      	eor	w19, w19, w7
+1eac:      	mul	w19, w19, w20
+1eb0:      	add	w7, w7, w19
+1eb4:      	add	w7, w7, #0x1
+1eb8:      	subs	w6, w6, w7
+1ebc:      	csel	x4, x4, x5, eq
+1ec0:      	ldr	w5, [sp, #0xf0]
+1ec4:      	ldr	w6, [sp, #0xf0]
+1ec8:      	eor	w5, w5, w6
+1ecc:      	str	w3, [x4, w5, uxtw]
+1ed0:      	str	w2, [sp, #0x60]
+1ed4:      	str	w1, [sp, #0x64]
+1ed8:      	str	w0, [sp, #0x68]
+1edc:      	str	w17, [sp, #0x6c]
+1ee0:      	str	w16, [sp, #0x70]
+1ee4:      	str	w15, [sp, #0x74]
+1ee8:      	str	w14, [sp, #0x78]
+1eec:      	str	w13, [sp, #0x7c]
+1ef0:      	str	w12, [sp, #0x80]
+1ef4:      	str	w11, [sp, #0x84]
+1ef8:      	str	w10, [sp, #0x88]
+1efc:      	str	w9, [sp, #0x8c]
+1f00:      	str	w8, [sp, #0x90]
+1f04:      	b	0x2408 <ltmp0+0x2408>
+1f08:      	ldr	w8, [sp, #0x40]
+1f0c:      	ldr	w9, [sp, #0x3c]
+1f10:      	ldr	w10, [sp, #0x38]
+1f14:      	ldr	w11, [sp, #0x34]
+1f18:      	ldr	w12, [sp, #0x30]
+1f1c:      	ldr	w13, [sp, #0x2c]
+1f20:      	ldr	w14, [sp, #0x28]
+1f24:      	ldr	w15, [sp, #0x24]
+1f28:      	ldr	w16, [sp, #0x20]
+1f2c:      	ldr	w17, [sp, #0x1c]
+1f30:      	ldr	w0, [sp, #0x18]
+1f34:      	ldr	w1, [sp, #0x14]
+1f38:      	ldr	w2, [sp, #0x10]
+1f3c:      	ldr	w3, [sp, #0x94]
+1f40:      	ldr	w3, [sp, #0x94]
+1f44:      	ldr	w3, [sp, #0x94]
+1f48:      	ldr	w4, [sp, #0xf0]
+1f4c:      	ldr	w5, [sp, #0xf0]
+1f50:      	mov	w3, #0x3b1b             ; =15131
+1f54:      	movk	w3, #0xc5e7, lsl #16
+1f58:      	eor	w3, w4, w3
+1f5c:      	mov	w6, #0x91f              ; =2335
+1f60:      	movk	w6, #0x573b, lsl #16
+1f64:      	eor	w6, w5, w6
+1f68:      	eor	w3, w3, w6
+1f6c:      	eor	w4, w4, w5
+1f70:      	mov	w5, #0xf53d             ; =62781
+1f74:      	movk	w5, #0xd2ad, lsl #16
+1f78:      	mul	w4, w4, w5
+1f7c:      	add	w3, w3, w4
+1f80:      	ldr	x5, [sp, #0xe0]
+1f84:      	ldr	x4, [sp, #0xd8]
+1f88:      	ldr	w6, [sp, #0xf0]
+1f8c:      	ldr	w7, [sp, #0xf0]
+1f90:      	mov	w20, #0x37a1            ; =14241
+1f94:      	movk	w20, #0x9250, lsl #16
+1f98:      	eor	w6, w6, w20
+1f9c:      	mov	w19, #0xd659            ; =54873
+1fa0:      	movk	w19, #0xea65, lsl #16
+1fa4:      	mul	w21, w6, w19
+1fa8:      	lsr	w6, w21, #13
+1fac:      	eor	w6, w6, w21, lsl #7
+1fb0:      	eor	w7, w7, w20
+1fb4:      	mul	w19, w7, w19
+1fb8:      	lsr	w7, w19, #13
+1fbc:      	eor	w7, w7, w19, lsl #7
+1fc0:      	add	w7, w7, #0x1
+1fc4:      	subs	w6, w6, w7
+1fc8:      	csel	x4, x4, x5, eq
+1fcc:      	ldr	w5, [sp, #0xf0]
+1fd0:      	ldr	w6, [sp, #0xf0]
+1fd4:      	eor	w5, w5, w6
+1fd8:      	str	w3, [x4, w5, uxtw]
+1fdc:      	str	w2, [sp, #0x60]
+1fe0:      	str	w1, [sp, #0x64]
+1fe4:      	str	w0, [sp, #0x68]
+1fe8:      	str	w17, [sp, #0x6c]
+1fec:      	str	w16, [sp, #0x70]
+1ff0:      	str	w15, [sp, #0x74]
+1ff4:      	str	w14, [sp, #0x78]
+1ff8:      	str	w13, [sp, #0x7c]
+1ffc:      	str	w12, [sp, #0x80]
+2000:      	str	w11, [sp, #0x84]
+2004:      	str	w10, [sp, #0x88]
+2008:      	str	w9, [sp, #0x8c]
+200c:      	str	w8, [sp, #0x90]
+2010:      	b	0x2408 <ltmp0+0x2408>
+2014:      	ldr	w0, [sp, #0xf8]
+2018:      	ldp	x20, x19, [sp, #0x120]
+201c:      	ldp	x22, x21, [sp, #0x110]
+2020:      	ldp	x28, x27, [sp, #0x100]
+2024:      	add	sp, sp, #0x130
+2028:      	ret
+202c:      	ldr	x9, [sp, #0xe0]
+2030:      	ldr	x8, [sp, #0xd8]
+2034:      	ldr	w10, [sp, #0xf0]
+2038:      	ldr	w11, [sp, #0xf0]
+203c:      	mov	w13, #0x3854            ; =14420
+2040:      	movk	w13, #0x9aab, lsl #16
+2044:      	eor	w10, w10, w13
+2048:      	mov	w12, #0x9fd             ; =2557
+204c:      	movk	w12, #0x71f1, lsl #16
+2050:      	mul	w14, w10, w12
+2054:      	lsr	w10, w14, #13
+2058:      	eor	w10, w10, w14, lsl #7
+205c:      	eor	w11, w11, w13
+2060:      	mul	w12, w11, w12
+2064:      	lsr	w11, w12, #13
+2068:      	eor	w11, w11, w12, lsl #7
+206c:      	add	w11, w11, #0x1
+2070:      	subs	w10, w10, w11
+2074:      	csel	x8, x8, x9, eq
+2078:      	ldr	w9, [sp, #0xf0]
+207c:      	ldr	w10, [sp, #0xf0]
+2080:      	eor	w9, w9, w10
+2084:      	ldr	w8, [x8, w9, uxtw]
+2088:      	mov	w9, #0xd0cd             ; =53453
+208c:      	movk	w9, #0xc426, lsl #16
+2090:      	eor	w8, w8, w9
+2094:      	mov	w9, #0xa54b             ; =42315
+2098:      	movk	w9, #0x179c, lsl #16
+209c:      	mul	w8, w8, w9
+20a0:      	mov	w9, #0xa560             ; =42336
+20a4:      	movk	w9, #0x6586, lsl #16
+20a8:      	add	w9, w8, w9
+20ac:      	lsr	w8, w9, #12
+20b0:      	orr	w8, w8, w9, lsl #20
+20b4:      	mov	w9, #0x41de             ; =16862
+20b8:      	movk	w9, #0x6bc6, lsl #16
+20bc:      	eor	w8, w8, w9
+20c0:      	str	w8, [sp, #0xc]
+20c4:      	mov	w9, #0x1a5f             ; =6751
+20c8:      	movk	w9, #0xa1b1, lsl #16
+20cc:      	subs	w8, w8, w9
+20d0:      	b.eq	0xe8c <ltmp0+0xe8c>
+20d4:      	b	0x20d8 <ltmp0+0x20d8>
+20d8:      	ldr	w8, [sp, #0xc]
+20dc:      	mov	w9, #0x9050             ; =36944
+20e0:      	movk	w9, #0xa3a8, lsl #16
+20e4:      	subs	w8, w8, w9
+20e8:      	b.eq	0xc64 <ltmp0+0xc64>
+20ec:      	b	0x20f0 <ltmp0+0x20f0>
+20f0:      	ldr	w8, [sp, #0xc]
+20f4:      	mov	w9, #0x3b4c             ; =15180
+20f8:      	movk	w9, #0xa636, lsl #16
+20fc:      	subs	w8, w8, w9
+2100:      	b.eq	0x1f08 <ltmp0+0x1f08>
+2104:      	b	0x2108 <ltmp0+0x2108>
+2108:      	ldr	w8, [sp, #0xc]
+210c:      	mov	w9, #0x2abb             ; =10939
+2110:      	movk	w9, #0xd083, lsl #16
+2114:      	subs	w8, w8, w9
+2118:      	b.eq	0x19b4 <ltmp0+0x19b4>
+211c:      	b	0x2120 <ltmp0+0x2120>
+2120:      	ldr	w8, [sp, #0xc]
+2124:      	mov	w9, #0x829c             ; =33436
+2128:      	movk	w9, #0xe6c3, lsl #16
+212c:      	subs	w8, w8, w9
+2130:      	b.eq	0xd80 <ltmp0+0xd80>
+2134:      	b	0x2138 <ltmp0+0x2138>
+2138:      	ldr	w8, [sp, #0xc]
+213c:      	mov	w9, #0x3c58             ; =15448
+2140:      	movk	w9, #0xfecd, lsl #16
+2144:      	subs	w8, w8, w9
+2148:      	b.eq	0x714 <ltmp0+0x714>
+214c:      	b	0x2150 <ltmp0+0x2150>
+2150:      	ldr	w8, [sp, #0xc]
+2154:      	mov	w9, #0xbab6             ; =47798
+2158:      	movk	w9, #0x39c3, lsl #16
+215c:      	subs	w8, w8, w9
+2160:      	b.eq	0x1c88 <ltmp0+0x1c88>
+2164:      	b	0x2168 <ltmp0+0x2168>
+2168:      	ldr	w8, [sp, #0xc]
+216c:      	mov	w9, #0x1f88             ; =8072
+2170:      	movk	w9, #0x4c12, lsl #16
+2174:      	subs	w8, w8, w9
+2178:      	b.eq	0x36c <ltmp0+0x36c>
+217c:      	b	0x2180 <ltmp0+0x2180>
+2180:      	ldr	w8, [sp, #0xc]
+2184:      	mov	w9, #0x371b             ; =14107
+2188:      	movk	w9, #0x52ed, lsl #16
+218c:      	subs	w8, w8, w9
+2190:      	b.eq	0x1000 <ltmp0+0x1000>
+2194:      	b	0x2198 <ltmp0+0x2198>
+2198:      	b	0xaf8 <ltmp0+0xaf8>
+219c:      	ldr	w13, [sp, #0x48]
+21a0:      	ldr	x9, [sp, #0xe0]
+21a4:      	ldr	x8, [sp, #0xd8]
+21a8:      	ldr	w10, [sp, #0xf0]
+21ac:      	ldr	w11, [sp, #0xf0]
+21b0:      	mov	w12, #0xc066            ; =49254
+21b4:      	movk	w12, #0x9777, lsl #16
+21b8:      	eor	w14, w10, w12
+21bc:      	add	w10, w14, w13
+21c0:      	eor	w14, w14, w10
+21c4:      	mul	w14, w14, w13
+21c8:      	add	w10, w10, w14
+21cc:      	eor	w12, w11, w12
+21d0:      	add	w11, w12, w13
+21d4:      	eor	w12, w12, w11
+21d8:      	mul	w12, w12, w13
+21dc:      	add	w11, w11, w12
+21e0:      	add	w11, w11, #0x1
+21e4:      	subs	w10, w10, w11
+21e8:      	csel	x8, x8, x9, eq
+21ec:      	ldr	w9, [sp, #0xf0]
+21f0:      	ldr	w10, [sp, #0xf0]
+21f4:      	eor	w9, w9, w10
+21f8:      	ldr	w8, [x8, w9, uxtw]
+21fc:      	mov	w9, #0x477a             ; =18298
+2200:      	movk	w9, #0xa1ee, lsl #16
+2204:      	eor	w8, w8, w9
+2208:      	mov	w9, #0x77c9             ; =30665
+220c:      	movk	w9, #0x23cf, lsl #16
+2210:      	mul	w8, w8, w9
+2214:      	mov	w9, #0xa622             ; =42530
+2218:      	movk	w9, #0xca7a, lsl #16
+221c:      	add	w9, w8, w9
+2220:      	lsr	w8, w9, #2
+2224:      	orr	w8, w8, w9, lsl #30
+2228:      	mov	w9, #0x73d6             ; =29654
+222c:      	movk	w9, #0x74bf, lsl #16
+2230:      	eor	w8, w8, w9
+2234:      	str	w8, [sp, #0x8]
+2238:      	mov	w9, #0xc6fd             ; =50941
+223c:      	movk	w9, #0xc1de, lsl #16
+2240:      	subs	w8, w8, w9
+2244:      	b.eq	0x1620 <ltmp0+0x1620>
+2248:      	b	0x224c <ltmp0+0x224c>
+224c:      	ldr	w8, [sp, #0x8]
+2250:      	mov	w9, #0xa0c3             ; =41155
+2254:      	movk	w9, #0xe167, lsl #16
+2258:      	subs	w8, w8, w9
+225c:      	b.eq	0x149c <ltmp0+0x149c>
+2260:      	b	0x2264 <ltmp0+0x2264>
+2264:      	ldr	w8, [sp, #0x8]
+2268:      	mov	w9, #0xb5c5             ; =46533
+226c:      	movk	w9, #0xf1ab, lsl #16
+2270:      	subs	w8, w8, w9
+2274:      	b.eq	0x1b18 <ltmp0+0x1b18>
+2278:      	b	0x227c <ltmp0+0x227c>
+227c:      	ldr	w8, [sp, #0x8]
+2280:      	mov	w9, #0xd45e             ; =54366
+2284:      	movk	w9, #0x3b01, lsl #16
+2288:      	subs	w8, w8, w9
+228c:      	b.eq	0x1388 <ltmp0+0x1388>
+2290:      	b	0x2294 <ltmp0+0x2294>
+2294:      	ldr	w8, [sp, #0x8]
+2298:      	mov	w9, #0xb8e6             ; =47334
+229c:      	movk	w9, #0x4ba4, lsl #16
+22a0:      	subs	w8, w8, w9
+22a4:      	b.eq	0x1d9c <ltmp0+0x1d9c>
+22a8:      	b	0x22ac <ltmp0+0x22ac>
+22ac:      	ldr	w8, [sp, #0x8]
+22b0:      	mov	w9, #0x6dd2             ; =28114
+22b4:      	movk	w9, #0x5f99, lsl #16
+22b8:      	subs	w8, w8, w9
+22bc:      	b.eq	0x2014 <ltmp0+0x2014>
+22c0:      	b	0x22c4 <ltmp0+0x22c4>
+22c4:      	b	0x127c <ltmp0+0x127c>
+22c8:      	ldr	x9, [sp, #0xe0]
+22cc:      	ldr	x8, [sp, #0xd8]
+22d0:      	ldr	w10, [sp, #0xf0]
+22d4:      	ldr	w11, [sp, #0xf0]
+22d8:      	mov	w13, #0xcf74            ; =53108
+22dc:      	movk	w13, #0x13af, lsl #16
+22e0:      	eor	w10, w10, w13
+22e4:      	mov	w12, #0xb00d            ; =45069
+22e8:      	movk	w12, #0xd463, lsl #16
+22ec:      	mul	w14, w10, w12
+22f0:      	lsr	w10, w14, #13
+22f4:      	eor	w10, w10, w14, lsl #7
+22f8:      	eor	w11, w11, w13
+22fc:      	mul	w12, w11, w12
+2300:      	lsr	w11, w12, #13
+2304:      	eor	w11, w11, w12, lsl #7
+2308:      	add	w11, w11, #0x1
+230c:      	subs	w10, w10, w11
+2310:      	csel	x8, x8, x9, eq
+2314:      	ldr	w9, [sp, #0xf0]
+2318:      	ldr	w10, [sp, #0xf0]
+231c:      	eor	w9, w9, w10
+2320:      	ldr	w8, [x8, w9, uxtw]
+2324:      	mov	w9, #0x76d5             ; =30421
+2328:      	movk	w9, #0x8b1c, lsl #16
+232c:      	eor	w8, w8, w9
+2330:      	mov	w9, #0x1149             ; =4425
+2334:      	movk	w9, #0x7ad, lsl #16
+2338:      	mul	w8, w8, w9
+233c:      	mov	w9, #0x44c7             ; =17607
+2340:      	movk	w9, #0x1c3f, lsl #16
+2344:      	add	w9, w8, w9
+2348:      	lsr	w8, w9, #12
+234c:      	orr	w8, w8, w9, lsl #20
+2350:      	mov	w9, #0xc597             ; =50583
+2354:      	movk	w9, #0x4b9d, lsl #16
+2358:      	eor	w8, w8, w9
+235c:      	str	w8, [sp, #0x4]
+2360:      	mov	w9, #0x29a1             ; =10657
+2364:      	movk	w9, #0x9d09, lsl #16
+2368:      	subs	w8, w8, w9
+236c:      	b.eq	0x480 <ltmp0+0x480>
+2370:      	b	0x2374 <ltmp0+0x2374>
+2374:      	ldr	w8, [sp, #0x4]
+2378:      	mov	w9, #0xadaf             ; =44463
+237c:      	movk	w9, #0x9e22, lsl #16
+2380:      	subs	w8, w8, w9
+2384:      	b.eq	0x1120 <ltmp0+0x1120>
+2388:      	b	0x238c <ltmp0+0x238c>
+238c:      	ldr	w8, [sp, #0x4]
+2390:      	mov	w9, #0xce0a             ; =52746
+2394:      	movk	w9, #0xa109, lsl #16
+2398:      	subs	w8, w8, w9
+239c:      	b.eq	0x1d8 <ltmp0+0x1d8>
+23a0:      	b	0x23a4 <ltmp0+0x23a4>
+23a4:      	ldr	w8, [sp, #0x4]
+23a8:      	mov	w9, #0xdebb             ; =57019
+23ac:      	movk	w9, #0xa2ef, lsl #16
+23b0:      	subs	w8, w8, w9
+23b4:      	b.eq	0x5ec <ltmp0+0x5ec>
+23b8:      	b	0x23bc <ltmp0+0x23bc>
+23bc:      	ldr	w8, [sp, #0x4]
+23c0:      	mov	w9, #0x50e2             ; =20706
+23c4:      	movk	w9, #0xd8b7, lsl #16
+23c8:      	subs	w8, w8, w9
+23cc:      	b.eq	0x9e8 <ltmp0+0x9e8>
+23d0:      	b	0x23d4 <ltmp0+0x23d4>
+23d4:      	ldr	w8, [sp, #0x4]
+23d8:      	mov	w9, #0x686f             ; =26735
+23dc:      	movk	w9, #0x314e, lsl #16
+23e0:      	subs	w8, w8, w9
+23e4:      	b.eq	0x1730 <ltmp0+0x1730>
+23e8:      	b	0x23ec <ltmp0+0x23ec>
+23ec:      	ldr	w8, [sp, #0x4]
+23f0:      	mov	w9, #0x2ab1             ; =10929
+23f4:      	movk	w9, #0x3fb1, lsl #16
+23f8:      	subs	w8, w8, w9
+23fc:      	b.eq	0x1898 <ltmp0+0x1898>
+2400:      	b	0x2404 <ltmp0+0x2404>
+2404:      	b	0x874 <ltmp0+0x874>
+2408:      	ldr	w8, [sp, #0x60]
+240c:      	ldr	w9, [sp, #0x64]
+2410:      	ldr	w10, [sp, #0x68]
+2414:      	ldr	w11, [sp, #0x6c]
+2418:      	ldr	w12, [sp, #0x70]
+241c:      	ldr	w13, [sp, #0x74]
+2420:      	ldr	w14, [sp, #0x78]
+2424:      	ldr	w15, [sp, #0x7c]
+2428:      	ldr	w16, [sp, #0x80]
+242c:      	ldr	w17, [sp, #0x84]
+2430:      	ldr	w0, [sp, #0x88]
+2434:      	ldr	w1, [sp, #0x8c]
+2438:      	ldr	w2, [sp, #0x90]
+243c:      	str	w2, [sp, #0x40]
+2440:      	str	w1, [sp, #0x3c]
+2444:      	str	w0, [sp, #0x38]
+2448:      	str	w17, [sp, #0x34]
+244c:      	str	w16, [sp, #0x30]
+2450:      	str	w15, [sp, #0x2c]
+2454:      	str	w14, [sp, #0x28]
+2458:      	str	w13, [sp, #0x24]
+245c:      	str	w12, [sp, #0x20]
+2460:      	str	w11, [sp, #0x1c]
+2464:      	str	w10, [sp, #0x18]
+2468:      	str	w9, [sp, #0x14]
+246c:      	str	w8, [sp, #0x10]
+2470:      	ldr	x9, [sp, #0xe0]
+2474:      	ldr	x8, [sp, #0xd8]
+2478:      	ldr	w10, [sp, #0xf0]
+247c:      	ldr	w11, [sp, #0xf0]
+2480:      	mov	w13, #0x9f6f            ; =40815
+2484:      	movk	w13, #0x2863, lsl #16
+2488:      	eor	w10, w10, w13
+248c:      	mov	w12, #0x9b95            ; =39829
+2490:      	movk	w12, #0x4bd3, lsl #16
+2494:      	mul	w14, w10, w12
+2498:      	lsr	w10, w14, #13
+249c:      	eor	w10, w10, w14, lsl #7
+24a0:      	eor	w11, w11, w13
+24a4:      	mul	w12, w11, w12
+24a8:      	lsr	w11, w12, #13
+24ac:      	eor	w11, w11, w12, lsl #7
+24b0:      	add	w11, w11, #0x1
+24b4:      	subs	w10, w10, w11
+24b8:      	csel	x8, x8, x9, eq
+24bc:      	ldr	w9, [sp, #0xf0]
+24c0:      	ldr	w10, [sp, #0xf0]
+24c4:      	eor	w9, w9, w10
+24c8:      	ldr	w8, [x8, w9, uxtw]
+24cc:      	mov	w9, #0xae7b             ; =44667
+24d0:      	movk	w9, #0x8bda, lsl #16
+24d4:      	eor	w8, w8, w9
+24d8:      	mov	w9, #0x5ce5             ; =23781
+24dc:      	movk	w9, #0x81f6, lsl #16
+24e0:      	mul	w8, w8, w9
+24e4:      	mov	w9, #0x1987             ; =6535
+24e8:      	movk	w9, #0x43f3, lsl #16
+24ec:      	add	w8, w8, w9
+24f0:      	mov	w10, #0x3               ; =3
+24f4:      	udiv	w9, w8, w10
+24f8:      	mul	w9, w9, w10
+24fc:      	subs	w8, w8, w9
+2500:      	str	w8, [sp]
+2504:      	cbz	w8, 0x202c <ltmp0+0x202c>
+2508:      	b	0x250c <ltmp0+0x250c>
+250c:      	ldr	w8, [sp]
+2510:      	subs	w8, w8, #0x1
+2514:      	b.eq	0x219c <ltmp0+0x219c>
+2518:      	b	0x251c <ltmp0+0x251c>
+251c:      	b	0x22c8 <ltmp0+0x22c8>
+2520:      	sub	sp, sp, #0x20
+2524:      	stp	x29, x30, [sp, #0x10]
+2528:      	adrp	x8, 0x2000 <ltmp0+0x2000>
+252c:      	ldr	w0, [x8]
+2530:      	mov	w1, #0x13               ; =19
+2534:      	bl	0x2534 <_main+0x14>
+2538:      	str	w0, [sp, #0xc]
+253c:      	adrp	x8, 0x2000 <ltmp0+0x2000>
+2540:      	str	w0, [x8]
+2544:      	mov	x9, sp
+2548:      	mov	x8, x0
+254c:      	str	x8, [x9]
+2550:      	adrp	x0, 0x2000 <ltmp0+0x2000>
+2554:      	add	x0, x0, #0x0
+2558:      	bl	0x2558 <_main+0x38>
+255c:      	ldr	w0, [sp, #0xc]
+2560:      	subs	w8, w0, #0xad
+2564:      	cset	w0, eq
+2568:      	ldp	x29, x30, [sp, #0x10]
+256c:      	add	sp, sp, #0x20
+2570:      	ret
+
+; diagnostic postopt
+0:      	sub	sp, sp, #0x130
+4:      	stp	x28, x27, [sp, #0x100]
+8:      	stp	x22, x21, [sp, #0x110]
+c:      	stp	x20, x19, [sp, #0x120]
+10:      	str	w1, [sp, #0x44]
+14:      	mov	w8, #0xbf69             ; =49001
+18:      	movk	w8, #0xe8cb, lsl #16
+1c:      	str	w8, [sp, #0x48]
+20:      	mov	w8, #0x5ac7             ; =23239
+24:      	movk	w8, #0x168d, lsl #16
+28:      	str	w8, [sp, #0x4c]
+2c:      	mov	w8, #0x984f             ; =38991
+30:      	movk	w8, #0x97e9, lsl #16
+34:      	str	w8, [sp, #0x50]
+38:      	mov	w8, #0x425b             ; =16987
+3c:      	movk	w8, #0xe4a3, lsl #16
+40:      	str	w8, [sp, #0x54]
+44:      	mov	w8, #0xa3fb             ; =41979
+48:      	movk	w8, #0xb54b, lsl #16
+4c:      	str	w8, [sp, #0x58]
+50:      	add	x8, sp, #0xec
+54:      	mov	w9, #0x4469             ; =17513
+58:      	movk	w9, #0x3aed, lsl #16
+5c:      	str	w9, [sp, #0xec]
+60:      	add	x9, sp, #0xf4
+64:      	str	x9, [sp, #0xe0]
+68:      	str	x8, [sp, #0xd8]
+6c:      	add	x9, sp, #0xff
+70:      	mov	x8, x9
+74:      	mov	w10, #0x2ab5            ; =10933
+78:      	movk	w10, #0xf09f, lsl #16
+7c:      	eor	w8, w8, w10
+80:      	str	w8, [sp, #0xf0]
+84:      	mov	w8, #0x0                ; =0
+88:      	str	w8, [sp, #0x5c]
+8c:      	str	wzr, [sp, #0xf8]
+90:      	str	wzr, [sp, #0xd4]
+94:      	str	wzr, [sp, #0xd0]
+98:      	str	wzr, [sp, #0xcc]
+9c:      	str	wzr, [sp, #0xc8]
+a0:      	str	wzr, [sp, #0xc4]
+a4:      	str	wzr, [sp, #0xc0]
+a8:      	str	wzr, [sp, #0xbc]
+ac:      	str	wzr, [sp, #0xb8]
+b0:      	str	wzr, [sp, #0xb4]
+b4:      	str	wzr, [sp, #0xb0]
+b8:      	str	wzr, [sp, #0xac]
+bc:      	str	wzr, [sp, #0xa8]
+c0:      	str	wzr, [sp, #0xa4]
+c4:      	str	wzr, [sp, #0xa0]
+c8:      	str	wzr, [sp, #0x9c]
+cc:      	str	wzr, [sp, #0x98]
+d0:      	mov	w10, #0xcea1            ; =52897
+d4:      	movk	w10, #0xd87c, lsl #16
+d8:      	eor	w9, w9, w10
+dc:      	str	w9, [sp, #0x94]
+e0:      	ldr	w10, [sp, #0xf0]
+e4:      	ldr	w11, [sp, #0xf0]
+e8:      	mov	w9, #0xd2b6             ; =53942
+ec:      	movk	w9, #0x818a, lsl #16
+f0:      	eor	w9, w10, w9
+f4:      	mov	w12, #0xa8b1            ; =43185
+f8:      	movk	w12, #0xab8d, lsl #16
+fc:      	eor	w12, w11, w12
+100:      	eor	w9, w9, w12
+104:      	eor	w10, w10, w11
+108:      	mov	w11, #0x3673            ; =13939
+10c:      	movk	w11, #0x7b92, lsl #16
+110:      	mul	w10, w10, w11
+114:      	add	w9, w9, w10
+118:      	ldr	x11, [sp, #0xe0]
+11c:      	ldr	x10, [sp, #0xd8]
+120:      	ldr	w12, [sp, #0xf0]
+124:      	ldr	w13, [sp, #0xf0]
+128:      	mov	w15, #0xe4ef            ; =58607
+12c:      	movk	w15, #0x25f, lsl #16
+130:      	eor	w12, w12, w15
+134:      	mov	w14, #0x2371            ; =9073
+138:      	movk	w14, #0xc2d1, lsl #16
+13c:      	mul	w16, w12, w14
+140:      	lsr	w12, w16, #13
+144:      	eor	w12, w12, w16, lsl #7
+148:      	eor	w13, w13, w15
+14c:      	mul	w14, w13, w14
+150:      	lsr	w13, w14, #13
+154:      	eor	w13, w13, w14, lsl #7
+158:      	add	w13, w13, #0x1
+15c:      	subs	w12, w12, w13
+160:      	csel	x10, x10, x11, eq
+164:      	ldr	w11, [sp, #0xf0]
+168:      	ldr	w12, [sp, #0xf0]
+16c:      	eor	w11, w11, w12
+170:      	str	w9, [x10, w11, uxtw]
+174:      	mov	x9, x8
+178:      	str	w9, [sp, #0x60]
+17c:      	str	w0, [sp, #0x64]
+180:      	mov	x9, x8
+184:      	str	w9, [sp, #0x68]
+188:      	mov	x9, x8
+18c:      	str	w9, [sp, #0x6c]
+190:      	mov	x9, x8
+194:      	str	w9, [sp, #0x70]
+198:      	mov	x9, x8
+19c:      	str	w9, [sp, #0x74]
+1a0:      	mov	x9, x8
+1a4:      	str	w9, [sp, #0x78]
+1a8:      	mov	x9, x8
+1ac:      	str	w9, [sp, #0x7c]
+1b0:      	mov	x9, x8
+1b4:      	str	w9, [sp, #0x80]
+1b8:      	mov	x9, x8
+1bc:      	str	w9, [sp, #0x84]
+1c0:      	mov	x9, x8
+1c4:      	str	w9, [sp, #0x88]
+1c8:      	mov	x9, x8
+1cc:      	str	w9, [sp, #0x8c]
+1d0:      	str	w8, [sp, #0x90]
+1d4:      	b	0x2408 <ltmp0+0x2408>
+1d8:      	ldr	w8, [sp, #0x40]
+1dc:      	ldr	w9, [sp, #0x3c]
+1e0:      	ldr	w10, [sp, #0x38]
+1e4:      	ldr	w11, [sp, #0x34]
+1e8:      	ldr	w12, [sp, #0x30]
+1ec:      	ldr	w13, [sp, #0x2c]
+1f0:      	ldr	w14, [sp, #0x28]
+1f4:      	ldr	w15, [sp, #0x24]
+1f8:      	ldr	w16, [sp, #0x20]
+1fc:      	ldr	w17, [sp, #0x1c]
+200:      	ldr	w0, [sp, #0x18]
+204:      	ldr	w1, [sp, #0x14]
+208:      	ldr	w2, [sp, #0x10]
+20c:      	str	w1, [sp, #0xd0]
+210:      	str	w2, [sp, #0xd4]
+214:      	ldr	w3, [sp, #0x94]
+218:      	add	x4, sp, #0xff
+21c:      	eor	w3, w3, w4
+220:      	mov	w4, #0x6e1d             ; =28189
+224:      	movk	w4, #0xc25, lsl #16
+228:      	add	w3, w3, w4
+22c:      	mov	w4, #0x15d6             ; =5590
+230:      	movk	w4, #0xd4dc, lsl #16
+234:      	eor	w3, w3, w4
+238:      	mov	w4, #0x7bcb             ; =31691
+23c:      	movk	w4, #0xd8f9, lsl #16
+240:      	mul	w4, w3, w4
+244:      	lsr	w3, w4, #21
+248:      	orr	w3, w3, w4, lsl #11
+24c:      	lsr	w5, w3, #13
+250:      	ldr	w4, [sp, #0xf0]
+254:      	ldr	w6, [sp, #0xf0]
+258:      	mov	w3, #0x8b08             ; =35592
+25c:      	movk	w3, #0x5908, lsl #16
+260:      	eor	w3, w4, w3
+264:      	mov	w7, #0x5e15             ; =24085
+268:      	movk	w7, #0xb8fd, lsl #16
+26c:      	eor	w7, w6, w7
+270:      	eor	w3, w3, w7
+274:      	eor	w4, w4, w6
+278:      	mov	w6, #0xf6f7             ; =63223
+27c:      	movk	w6, #0x88a8, lsl #16
+280:      	mul	w4, w4, w6
+284:      	add	w3, w3, w4
+288:      	ldr	w6, [sp, #0xf0]
+28c:      	ldr	w7, [sp, #0xf0]
+290:      	mov	w4, #0xadad             ; =44461
+294:      	movk	w4, #0xcbcc, lsl #16
+298:      	eor	w4, w6, w4
+29c:      	mov	w19, #0x1357            ; =4951
+2a0:      	movk	w19, #0xf599, lsl #16
+2a4:      	eor	w19, w7, w19
+2a8:      	eor	w4, w4, w19
+2ac:      	eor	w6, w6, w7
+2b0:      	mov	w7, #0x20b              ; =523
+2b4:      	movk	w7, #0x8dfd, lsl #16
+2b8:      	mul	w6, w6, w7
+2bc:      	add	w4, w4, w6
+2c0:      	ands	w5, w5, #0x1
+2c4:      	csel	w3, w3, w4, eq
+2c8:      	ldr	x5, [sp, #0xe0]
+2cc:      	ldr	x4, [sp, #0xd8]
+2d0:      	ldr	w6, [sp, #0xf0]
+2d4:      	ldr	w7, [sp, #0xf0]
+2d8:      	mov	w21, #0x1b8f            ; =7055
+2dc:      	movk	w21, #0x9be2, lsl #16
+2e0:      	add	w6, w6, w21
+2e4:      	mov	w20, #0x700f            ; =28687
+2e8:      	movk	w20, #0x8211, lsl #16
+2ec:      	eor	w6, w6, w20
+2f0:      	mov	w19, #0x6b81            ; =27521
+2f4:      	movk	w19, #0x19f3, lsl #16
+2f8:      	mul	w22, w6, w19
+2fc:      	lsr	w6, w22, #21
+300:      	orr	w6, w6, w22, lsl #11
+304:      	add	w7, w7, w21
+308:      	eor	w7, w7, w20
+30c:      	mul	w19, w7, w19
+310:      	lsr	w7, w19, #21
+314:      	orr	w7, w7, w19, lsl #11
+318:      	add	w7, w7, #0x1
+31c:      	subs	w6, w6, w7
+320:      	csel	x4, x4, x5, eq
+324:      	ldr	w5, [sp, #0xf0]
+328:      	ldr	w6, [sp, #0xf0]
+32c:      	eor	w5, w5, w6
+330:      	str	w3, [x4, w5, uxtw]
+334:      	str	w2, [sp, #0x60]
+338:      	str	w1, [sp, #0x64]
+33c:      	str	w0, [sp, #0x68]
+340:      	str	w17, [sp, #0x6c]
+344:      	str	w16, [sp, #0x70]
+348:      	str	w15, [sp, #0x74]
+34c:      	str	w14, [sp, #0x78]
+350:      	str	w13, [sp, #0x7c]
+354:      	str	w12, [sp, #0x80]
+358:      	str	w11, [sp, #0x84]
+35c:      	str	w10, [sp, #0x88]
+360:      	str	w9, [sp, #0x8c]
+364:      	str	w8, [sp, #0x90]
+368:      	b	0x2408 <ltmp0+0x2408>
+36c:      	ldr	w8, [sp, #0x40]
+370:      	ldr	w9, [sp, #0x3c]
+374:      	ldr	w10, [sp, #0x38]
+378:      	ldr	w11, [sp, #0x34]
+37c:      	ldr	w12, [sp, #0x30]
+380:      	ldr	w13, [sp, #0x2c]
+384:      	ldr	w14, [sp, #0x28]
+388:      	ldr	w15, [sp, #0x24]
+38c:      	ldr	w16, [sp, #0x20]
+390:      	ldr	w1, [sp, #0x14]
+394:      	ldr	w2, [sp, #0x10]
+398:      	ldr	w19, [sp, #0x58]
+39c:      	add	x17, sp, #0xff
+3a0:      	and	w17, w17, #0x3
+3a4:      	add	w17, w17, #0x1
+3a8:      	str	w17, [sp, #0x98]
+3ac:      	ldr	w17, [sp, #0x98]
+3b0:      	ldr	w3, [sp, #0xf0]
+3b4:      	ldr	w4, [sp, #0xf0]
+3b8:      	mov	w0, #0x6564             ; =25956
+3bc:      	movk	w0, #0x2d1b, lsl #16
+3c0:      	eor	w0, w3, w0
+3c4:      	mov	w5, #0xf623             ; =63011
+3c8:      	movk	w5, #0x968d, lsl #16
+3cc:      	eor	w5, w4, w5
+3d0:      	eor	w0, w0, w5
+3d4:      	eor	w3, w3, w4
+3d8:      	mov	w4, #0x58bf             ; =22719
+3dc:      	movk	w4, #0x912f, lsl #16
+3e0:      	mul	w3, w3, w4
+3e4:      	add	w0, w0, w3
+3e8:      	ldr	x4, [sp, #0xe0]
+3ec:      	ldr	x3, [sp, #0xd8]
+3f0:      	ldr	w5, [sp, #0xf0]
+3f4:      	ldr	w6, [sp, #0xf0]
+3f8:      	mov	w7, #0x4478             ; =17528
+3fc:      	movk	w7, #0x3289, lsl #16
+400:      	eor	w20, w5, w7
+404:      	add	w5, w20, w19
+408:      	eor	w20, w20, w5
+40c:      	mul	w20, w20, w19
+410:      	add	w5, w5, w20
+414:      	eor	w7, w6, w7
+418:      	add	w6, w7, w19
+41c:      	eor	w7, w7, w6
+420:      	mul	w7, w7, w19
+424:      	add	w6, w6, w7
+428:      	add	w6, w6, #0x1
+42c:      	subs	w5, w5, w6
+430:      	csel	x3, x3, x4, eq
+434:      	ldr	w4, [sp, #0xf0]
+438:      	ldr	w5, [sp, #0xf0]
+43c:      	eor	w4, w4, w5
+440:      	str	w0, [x3, w4, uxtw]
+444:      	mov	w0, #0x0                ; =0
+448:      	str	w2, [sp, #0x60]
+44c:      	str	w1, [sp, #0x64]
+450:      	str	w0, [sp, #0x68]
+454:      	str	w17, [sp, #0x6c]
+458:      	str	w16, [sp, #0x70]
+45c:      	str	w15, [sp, #0x74]
+460:      	str	w14, [sp, #0x78]
+464:      	str	w13, [sp, #0x7c]
+468:      	str	w12, [sp, #0x80]
+46c:      	str	w11, [sp, #0x84]
+470:      	str	w10, [sp, #0x88]
+474:      	str	w9, [sp, #0x8c]
+478:      	str	w8, [sp, #0x90]
+47c:      	b	0x2408 <ltmp0+0x2408>
+480:      	ldr	w8, [sp, #0x40]
+484:      	ldr	w9, [sp, #0x3c]
+488:      	ldr	w10, [sp, #0x38]
+48c:      	ldr	w11, [sp, #0x34]
+490:      	ldr	w12, [sp, #0x30]
+494:      	ldr	w13, [sp, #0x2c]
+498:      	ldr	w14, [sp, #0x28]
+49c:      	ldr	w15, [sp, #0x24]
+4a0:      	ldr	w16, [sp, #0x20]
+4a4:      	ldr	w17, [sp, #0x1c]
+4a8:      	ldr	w1, [sp, #0x14]
+4ac:      	ldr	w2, [sp, #0x10]
+4b0:      	ldr	w0, [sp, #0x18]
+4b4:      	ldr	w3, [sp, #0x94]
+4b8:      	ldr	w3, [sp, #0x94]
+4bc:      	ldr	w3, [sp, #0x94]
+4c0:      	add	w0, w0, #0x1
+4c4:      	str	w0, [sp, #0x9c]
+4c8:      	ldr	w5, [sp, #0x9c]
+4cc:      	ldr	w0, [sp, #0x9c]
+4d0:      	ldr	w4, [sp, #0xf0]
+4d4:      	ldr	w6, [sp, #0xf0]
+4d8:      	mov	w3, #0xd902             ; =55554
+4dc:      	movk	w3, #0x785b, lsl #16
+4e0:      	eor	w3, w4, w3
+4e4:      	mov	w7, #0x4a45             ; =19013
+4e8:      	movk	w7, #0xc3cd, lsl #16
+4ec:      	eor	w7, w6, w7
+4f0:      	eor	w3, w3, w7
+4f4:      	eor	w4, w4, w6
+4f8:      	mov	w6, #0xbe0f             ; =48655
+4fc:      	movk	w6, #0x2592, lsl #16
+500:      	mul	w4, w4, w6
+504:      	add	w3, w3, w4
+508:      	ldr	w6, [sp, #0xf0]
+50c:      	ldr	w7, [sp, #0xf0]
+510:      	mov	w4, #0xd314             ; =54036
+514:      	movk	w4, #0xc737, lsl #16
+518:      	eor	w4, w6, w4
+51c:      	mov	w19, #0xae91            ; =44689
+520:      	movk	w19, #0x1e8b, lsl #16
+524:      	eor	w19, w7, w19
+528:      	eor	w4, w4, w19
+52c:      	eor	w6, w6, w7
+530:      	mov	w7, #0xcab3             ; =51891
+534:      	movk	w7, #0xd799, lsl #16
+538:      	mul	w6, w6, w7
+53c:      	add	w4, w4, w6
+540:      	subs	w5, w5, w17
+544:      	csel	w3, w3, w4, lo
+548:      	ldr	x5, [sp, #0xe0]
+54c:      	ldr	x4, [sp, #0xd8]
+550:      	ldr	w6, [sp, #0xf0]
+554:      	ldr	w19, [sp, #0xf0]
+558:      	mov	w21, #0x2398            ; =9112
+55c:      	movk	w21, #0xd6a, lsl #16
+560:      	eor	w20, w6, w21
+564:      	mov	w7, #0x100              ; =256
+568:      	movk	w7, #0xbc03, lsl #16
+56c:      	add	w6, w20, w7
+570:      	eor	w22, w20, w6
+574:      	mov	w20, #0x101             ; =257
+578:      	movk	w20, #0xbc03, lsl #16
+57c:      	mul	w22, w22, w20
+580:      	add	w6, w6, w22
+584:      	eor	w19, w19, w21
+588:      	add	w7, w19, w7
+58c:      	eor	w19, w19, w7
+590:      	mul	w19, w19, w20
+594:      	add	w7, w7, w19
+598:      	add	w7, w7, #0x1
+59c:      	subs	w6, w6, w7
+5a0:      	csel	x4, x4, x5, eq
+5a4:      	ldr	w5, [sp, #0xf0]
+5a8:      	ldr	w6, [sp, #0xf0]
+5ac:      	eor	w5, w5, w6
+5b0:      	str	w3, [x4, w5, uxtw]
+5b4:      	str	w2, [sp, #0x60]
+5b8:      	str	w1, [sp, #0x64]
+5bc:      	str	w0, [sp, #0x68]
+5c0:      	str	w17, [sp, #0x6c]
+5c4:      	str	w16, [sp, #0x70]
+5c8:      	str	w15, [sp, #0x74]
+5cc:      	str	w14, [sp, #0x78]
+5d0:      	str	w13, [sp, #0x7c]
+5d4:      	str	w12, [sp, #0x80]
+5d8:      	str	w11, [sp, #0x84]
+5dc:      	str	w10, [sp, #0x88]
+5e0:      	str	w9, [sp, #0x8c]
+5e4:      	str	w8, [sp, #0x90]
+5e8:      	b	0x2408 <ltmp0+0x2408>
+5ec:      	ldr	w8, [sp, #0x40]
+5f0:      	ldr	w9, [sp, #0x3c]
+5f4:      	ldr	w10, [sp, #0x38]
+5f8:      	ldr	w11, [sp, #0x34]
+5fc:      	ldr	w12, [sp, #0x30]
+600:      	ldr	w13, [sp, #0x2c]
+604:      	ldr	w14, [sp, #0x28]
+608:      	ldr	w15, [sp, #0x24]
+60c:      	ldr	w16, [sp, #0x20]
+610:      	ldr	w17, [sp, #0x1c]
+614:      	ldr	w0, [sp, #0x18]
+618:      	ldr	w1, [sp, #0x14]
+61c:      	ldr	w2, [sp, #0x10]
+620:      	ldr	w3, [sp, #0x94]
+624:      	ldr	w3, [sp, #0x94]
+628:      	ldr	w3, [sp, #0x94]
+62c:      	ldr	w3, [sp, #0x94]
+630:      	ldr	w3, [sp, #0x94]
+634:      	ldr	w3, [sp, #0x94]
+638:      	ldr	w4, [sp, #0xf0]
+63c:      	ldr	w5, [sp, #0xf0]
+640:      	mov	w3, #0x3b83             ; =15235
+644:      	movk	w3, #0x8112, lsl #16
+648:      	eor	w3, w4, w3
+64c:      	mov	w6, #0xee9e             ; =61086
+650:      	movk	w6, #0x60e7, lsl #16
+654:      	eor	w6, w5, w6
+658:      	eor	w3, w3, w6
+65c:      	eor	w4, w4, w5
+660:      	mov	w5, #0xabd7             ; =43991
+664:      	movk	w5, #0xbce6, lsl #16
+668:      	mul	w4, w4, w5
+66c:      	add	w3, w3, w4
+670:      	ldr	x5, [sp, #0xe0]
+674:      	ldr	x4, [sp, #0xd8]
+678:      	ldr	w6, [sp, #0xf0]
+67c:      	ldr	w7, [sp, #0xf0]
+680:      	mov	w21, #0xd690            ; =54928
+684:      	movk	w21, #0x8aa7, lsl #16
+688:      	add	w6, w6, w21
+68c:      	mov	w20, #0xbd2             ; =3026
+690:      	movk	w20, #0x7304, lsl #16
+694:      	eor	w6, w6, w20
+698:      	mov	w19, #0xdd43            ; =56643
+69c:      	movk	w19, #0xf9a3, lsl #16
+6a0:      	mul	w22, w6, w19
+6a4:      	lsr	w6, w22, #21
+6a8:      	orr	w6, w6, w22, lsl #11
+6ac:      	add	w7, w7, w21
+6b0:      	eor	w7, w7, w20
+6b4:      	mul	w19, w7, w19
+6b8:      	lsr	w7, w19, #21
+6bc:      	orr	w7, w7, w19, lsl #11
+6c0:      	add	w7, w7, #0x1
+6c4:      	subs	w6, w6, w7
+6c8:      	csel	x4, x4, x5, eq
+6cc:      	ldr	w5, [sp, #0xf0]
+6d0:      	ldr	w6, [sp, #0xf0]
+6d4:      	eor	w5, w5, w6
+6d8:      	str	w3, [x4, w5, uxtw]
+6dc:      	str	w2, [sp, #0x60]
+6e0:      	str	w1, [sp, #0x64]
+6e4:      	str	w0, [sp, #0x68]
+6e8:      	str	w17, [sp, #0x6c]
+6ec:      	str	w16, [sp, #0x70]
+6f0:      	str	w15, [sp, #0x74]
+6f4:      	str	w14, [sp, #0x78]
+6f8:      	str	w13, [sp, #0x7c]
+6fc:      	str	w12, [sp, #0x80]
+700:      	str	w11, [sp, #0x84]
+704:      	str	w10, [sp, #0x88]
+708:      	str	w9, [sp, #0x8c]
+70c:      	str	w8, [sp, #0x90]
+710:      	b	0x2408 <ltmp0+0x2408>
+714:      	ldr	w8, [sp, #0x40]
+718:      	ldr	w9, [sp, #0x3c]
+71c:      	ldr	w10, [sp, #0x38]
+720:      	ldr	w11, [sp, #0x34]
+724:      	ldr	w12, [sp, #0x30]
+728:      	ldr	w13, [sp, #0x2c]
+72c:      	ldr	w14, [sp, #0x28]
+730:      	ldr	w15, [sp, #0x24]
+734:      	ldr	w16, [sp, #0x20]
+738:      	ldr	w17, [sp, #0x1c]
+73c:      	ldr	w0, [sp, #0x18]
+740:      	ldr	w1, [sp, #0x14]
+744:      	ldr	w2, [sp, #0x10]
+748:      	ldr	w3, [sp, #0xd0]
+74c:      	mov	w4, #0x3039             ; =12345
+750:      	add	w3, w3, w4
+754:      	ldr	w4, [sp, #0xd4]
+758:      	eor	w3, w3, w4
+75c:      	str	w3, [sp, #0xa0]
+760:      	ldr	w3, [sp, #0xa0]
+764:      	and	w5, w3, #0x7
+768:      	ldr	w4, [sp, #0xf0]
+76c:      	ldr	w6, [sp, #0xf0]
+770:      	mov	w3, #0xf9ef             ; =63983
+774:      	movk	w3, #0x88be, lsl #16
+778:      	eor	w3, w4, w3
+77c:      	mov	w7, #0xf94d             ; =63821
+780:      	movk	w7, #0x5571, lsl #16
+784:      	eor	w7, w6, w7
+788:      	eor	w3, w3, w7
+78c:      	eor	w4, w4, w6
+790:      	mov	w6, #0x1093             ; =4243
+794:      	movk	w6, #0xf1e1, lsl #16
+798:      	mul	w4, w4, w6
+79c:      	add	w3, w3, w4
+7a0:      	ldr	w6, [sp, #0xf0]
+7a4:      	ldr	w7, [sp, #0xf0]
+7a8:      	mov	w4, #0xaa72             ; =43634
+7ac:      	movk	w4, #0x4eef, lsl #16
+7b0:      	eor	w4, w6, w4
+7b4:      	mov	w19, #0x3eca            ; =16074
+7b8:      	movk	w19, #0xdd1f, lsl #16
+7bc:      	eor	w19, w7, w19
+7c0:      	eor	w4, w4, w19
+7c4:      	eor	w6, w6, w7
+7c8:      	mov	w7, #0xb857             ; =47191
+7cc:      	movk	w7, #0xc93d, lsl #16
+7d0:      	mul	w6, w6, w7
+7d4:      	add	w4, w4, w6
+7d8:      	subs	w5, w5, #0x3
+7dc:      	csel	w3, w3, w4, lo
+7e0:      	ldr	x5, [sp, #0xe0]
+7e4:      	ldr	x4, [sp, #0xd8]
+7e8:      	ldr	w6, [sp, #0xf0]
+7ec:      	ldr	w7, [sp, #0xf0]
+7f0:      	mov	w20, #0xb0a2            ; =45218
+7f4:      	movk	w20, #0x227f, lsl #16
+7f8:      	eor	w6, w6, w20
+7fc:      	mov	w19, #0x9643            ; =38467
+800:      	movk	w19, #0x48f, lsl #16
+804:      	mul	w21, w6, w19
+808:      	lsr	w6, w21, #13
+80c:      	eor	w6, w6, w21, lsl #7
+810:      	eor	w7, w7, w20
+814:      	mul	w19, w7, w19
+818:      	lsr	w7, w19, #13
+81c:      	eor	w7, w7, w19, lsl #7
+820:      	add	w7, w7, #0x1
+824:      	subs	w6, w6, w7
+828:      	csel	x4, x4, x5, eq
+82c:      	ldr	w5, [sp, #0xf0]
+830:      	ldr	w6, [sp, #0xf0]
+834:      	eor	w5, w5, w6
+838:      	str	w3, [x4, w5, uxtw]
+83c:      	str	w2, [sp, #0x60]
+840:      	str	w1, [sp, #0x64]
+844:      	str	w0, [sp, #0x68]
+848:      	str	w17, [sp, #0x6c]
+84c:      	str	w16, [sp, #0x70]
+850:      	str	w15, [sp, #0x74]
+854:      	str	w14, [sp, #0x78]
+858:      	str	w13, [sp, #0x7c]
+85c:      	str	w12, [sp, #0x80]
+860:      	str	w11, [sp, #0x84]
+864:      	str	w10, [sp, #0x88]
+868:      	str	w9, [sp, #0x8c]
+86c:      	str	w8, [sp, #0x90]
+870:      	b	0x2408 <ltmp0+0x2408>
+874:      	ldr	w8, [sp, #0x40]
+878:      	ldr	w9, [sp, #0x3c]
+87c:      	ldr	w10, [sp, #0x38]
+880:      	ldr	w11, [sp, #0x34]
+884:      	ldr	w12, [sp, #0x30]
+888:      	ldr	w13, [sp, #0x2c]
+88c:      	ldr	w14, [sp, #0x28]
+890:      	ldr	w15, [sp, #0x24]
+894:      	ldr	w16, [sp, #0x20]
+898:      	ldr	w17, [sp, #0x1c]
+89c:      	ldr	w0, [sp, #0x18]
+8a0:      	ldr	w1, [sp, #0x14]
+8a4:      	ldr	w2, [sp, #0x10]
+8a8:      	ldr	w3, [sp, #0x94]
+8ac:      	add	x4, sp, #0xff
+8b0:      	eor	w3, w3, w4
+8b4:      	mov	w4, #0xc403             ; =50179
+8b8:      	movk	w4, #0x2598, lsl #16
+8bc:      	eor	w4, w3, w4
+8c0:      	mov	w5, #0x446b             ; =17515
+8c4:      	movk	w5, #0x7ca3, lsl #16
+8c8:      	add	w3, w4, w5
+8cc:      	eor	w4, w4, w3
+8d0:      	mul	w4, w4, w5
+8d4:      	add	w3, w3, w4
+8d8:      	lsr	w5, w3, #22
+8dc:      	ldr	w4, [sp, #0xf0]
+8e0:      	ldr	w6, [sp, #0xf0]
+8e4:      	mov	w3, #0x4e57             ; =20055
+8e8:      	movk	w3, #0x755b, lsl #16
+8ec:      	eor	w3, w4, w3
+8f0:      	mov	w7, #0x8aca             ; =35530
+8f4:      	movk	w7, #0xa90d, lsl #16
+8f8:      	eor	w7, w6, w7
+8fc:      	eor	w3, w3, w7
+900:      	eor	w4, w4, w6
+904:      	mov	w6, #0xda5              ; =3493
+908:      	movk	w6, #0xfa1e, lsl #16
+90c:      	mul	w4, w4, w6
+910:      	add	w3, w3, w4
+914:      	ldr	w6, [sp, #0xf0]
+918:      	ldr	w7, [sp, #0xf0]
+91c:      	mov	w4, #0xcf22             ; =53026
+920:      	movk	w4, #0xefb3, lsl #16
+924:      	eor	w4, w6, w4
+928:      	mov	w19, #0xd5e4            ; =54756
+92c:      	movk	w19, #0xf9e2, lsl #16
+930:      	eor	w19, w7, w19
+934:      	eor	w4, w4, w19
+938:      	eor	w6, w6, w7
+93c:      	mov	w7, #0xe7d              ; =3709
+940:      	movk	w7, #0x6e5b, lsl #16
+944:      	mul	w6, w6, w7
+948:      	add	w4, w4, w6
+94c:      	ands	w5, w5, #0x1
+950:      	csel	w3, w3, w4, eq
+954:      	ldr	x5, [sp, #0xe0]
+958:      	ldr	x4, [sp, #0xd8]
+95c:      	ldr	w6, [sp, #0xf0]
+960:      	ldr	w7, [sp, #0xf0]
+964:      	mov	w20, #0x1a79            ; =6777
+968:      	movk	w20, #0x1a36, lsl #16
+96c:      	eor	w6, w6, w20
+970:      	mov	w19, #0x8a37            ; =35383
+974:      	movk	w19, #0x4ba8, lsl #16
+978:      	mul	w21, w6, w19
+97c:      	lsr	w6, w21, #13
+980:      	eor	w6, w6, w21, lsl #7
+984:      	eor	w7, w7, w20
+988:      	mul	w19, w7, w19
+98c:      	lsr	w7, w19, #13
+990:      	eor	w7, w7, w19, lsl #7
+994:      	add	w7, w7, #0x1
+998:      	subs	w6, w6, w7
+99c:      	csel	x4, x4, x5, eq
+9a0:      	ldr	w5, [sp, #0xf0]
+9a4:      	ldr	w6, [sp, #0xf0]
+9a8:      	eor	w5, w5, w6
+9ac:      	str	w3, [x4, w5, uxtw]
+9b0:      	str	w2, [sp, #0x60]
+9b4:      	str	w1, [sp, #0x64]
+9b8:      	str	w0, [sp, #0x68]
+9bc:      	str	w17, [sp, #0x6c]
+9c0:      	str	w16, [sp, #0x70]
+9c4:      	str	w15, [sp, #0x74]
+9c8:      	str	w14, [sp, #0x78]
+9cc:      	str	w13, [sp, #0x7c]
+9d0:      	str	w12, [sp, #0x80]
+9d4:      	str	w11, [sp, #0x84]
+9d8:      	str	w10, [sp, #0x88]
+9dc:      	str	w9, [sp, #0x8c]
+9e0:      	str	w8, [sp, #0x90]
+9e4:      	b	0x2408 <ltmp0+0x2408>
+9e8:      	ldr	w8, [sp, #0x40]
+9ec:      	ldr	w9, [sp, #0x3c]
+9f0:      	ldr	w10, [sp, #0x38]
+9f4:      	ldr	w11, [sp, #0x34]
+9f8:      	ldr	w12, [sp, #0x30]
+9fc:      	ldr	w13, [sp, #0x2c]
+a00:      	ldr	w14, [sp, #0x28]
+a04:      	ldr	w17, [sp, #0x1c]
+a08:      	ldr	w0, [sp, #0x18]
+a0c:      	ldr	w1, [sp, #0x14]
+a10:      	ldr	w2, [sp, #0x10]
+a14:      	add	x15, sp, #0xff
+a18:      	and	w15, w15, #0x3
+a1c:      	add	w15, w15, #0x1
+a20:      	str	w15, [sp, #0xa4]
+a24:      	ldr	w15, [sp, #0xa4]
+a28:      	ldr	w3, [sp, #0xf0]
+a2c:      	ldr	w4, [sp, #0xf0]
+a30:      	mov	w16, #0x4c48            ; =19528
+a34:      	movk	w16, #0xb159, lsl #16
+a38:      	eor	w16, w3, w16
+a3c:      	mov	w5, #0x129a             ; =4762
+a40:      	movk	w5, #0xe53d, lsl #16
+a44:      	eor	w5, w4, w5
+a48:      	eor	w16, w16, w5
+a4c:      	eor	w3, w3, w4
+a50:      	mov	w4, #0xa4c1             ; =42177
+a54:      	movk	w4, #0xf36c, lsl #16
+a58:      	mul	w3, w3, w4
+a5c:      	add	w16, w16, w3
+a60:      	ldr	x4, [sp, #0xe0]
+a64:      	ldr	x3, [sp, #0xd8]
+a68:      	ldr	w5, [sp, #0xf0]
+a6c:      	ldr	w6, [sp, #0xf0]
+a70:      	mov	w19, #0x3f              ; =63
+a74:      	movk	w19, #0xd019, lsl #16
+a78:      	eor	w5, w5, w19
+a7c:      	mov	w7, #0xd7bb             ; =55227
+a80:      	movk	w7, #0x5f67, lsl #16
+a84:      	mul	w20, w5, w7
+a88:      	lsr	w5, w20, #13
+a8c:      	eor	w5, w5, w20, lsl #7
+a90:      	eor	w6, w6, w19
+a94:      	mul	w7, w6, w7
+a98:      	lsr	w6, w7, #13
+a9c:      	eor	w6, w6, w7, lsl #7
+aa0:      	add	w6, w6, #0x1
+aa4:      	subs	w5, w5, w6
+aa8:      	csel	x3, x3, x4, eq
+aac:      	ldr	w4, [sp, #0xf0]
+ab0:      	ldr	w5, [sp, #0xf0]
+ab4:      	eor	w4, w4, w5
+ab8:      	str	w16, [x3, w4, uxtw]
+abc:      	mov	w16, #0x0               ; =0
+ac0:      	str	w2, [sp, #0x60]
+ac4:      	str	w1, [sp, #0x64]
+ac8:      	str	w0, [sp, #0x68]
+acc:      	str	w17, [sp, #0x6c]
+ad0:      	str	w16, [sp, #0x70]
+ad4:      	str	w15, [sp, #0x74]
+ad8:      	str	w14, [sp, #0x78]
+adc:      	str	w13, [sp, #0x7c]
+ae0:      	str	w12, [sp, #0x80]
+ae4:      	str	w11, [sp, #0x84]
+ae8:      	str	w10, [sp, #0x88]
+aec:      	str	w9, [sp, #0x8c]
+af0:      	str	w8, [sp, #0x90]
+af4:      	b	0x2408 <ltmp0+0x2408>
+af8:      	ldr	w8, [sp, #0x40]
+afc:      	ldr	w9, [sp, #0x3c]
+b00:      	ldr	w10, [sp, #0x38]
+b04:      	ldr	w11, [sp, #0x34]
+b08:      	ldr	w12, [sp, #0x30]
+b0c:      	ldr	w13, [sp, #0x2c]
+b10:      	ldr	w14, [sp, #0x28]
+b14:      	ldr	w15, [sp, #0x24]
+b18:      	ldr	w17, [sp, #0x1c]
+b1c:      	ldr	w0, [sp, #0x18]
+b20:      	ldr	w1, [sp, #0x14]
+b24:      	ldr	w2, [sp, #0x10]
+b28:      	ldr	w16, [sp, #0x20]
+b2c:      	ldr	w3, [sp, #0x94]
+b30:      	ldr	w3, [sp, #0x94]
+b34:      	ldr	w3, [sp, #0x94]
+b38:      	add	w16, w16, #0x1
+b3c:      	str	w16, [sp, #0xa8]
+b40:      	ldr	w5, [sp, #0xa8]
+b44:      	ldr	w16, [sp, #0xa8]
+b48:      	ldr	w4, [sp, #0xf0]
+b4c:      	ldr	w6, [sp, #0xf0]
+b50:      	mov	w3, #0xfe2a             ; =65066
+b54:      	movk	w3, #0xfa33, lsl #16
+b58:      	eor	w3, w4, w3
+b5c:      	mov	w7, #0xa0f8             ; =41208
+b60:      	movk	w7, #0xae57, lsl #16
+b64:      	eor	w7, w6, w7
+b68:      	eor	w3, w3, w7
+b6c:      	eor	w4, w4, w6
+b70:      	mov	w6, #0xccc7             ; =52423
+b74:      	movk	w6, #0x9860, lsl #16
+b78:      	mul	w4, w4, w6
+b7c:      	add	w3, w3, w4
+b80:      	ldr	w6, [sp, #0xf0]
+b84:      	ldr	w7, [sp, #0xf0]
+b88:      	mov	w4, #0xde78             ; =56952
+b8c:      	movk	w4, #0x359a, lsl #16
+b90:      	eor	w4, w6, w4
+b94:      	mov	w19, #0x6507            ; =25863
+b98:      	movk	w19, #0x4caf, lsl #16
+b9c:      	eor	w19, w7, w19
+ba0:      	eor	w4, w4, w19
+ba4:      	eor	w6, w6, w7
+ba8:      	mov	w7, #0xbe67             ; =48743
+bac:      	movk	w7, #0xd99e, lsl #16
+bb0:      	mul	w6, w6, w7
+bb4:      	add	w4, w4, w6
+bb8:      	subs	w5, w5, w15
+bbc:      	csel	w3, w3, w4, lo
+bc0:      	ldr	x5, [sp, #0xe0]
+bc4:      	ldr	x4, [sp, #0xd8]
+bc8:      	ldr	w6, [sp, #0xf0]
+bcc:      	ldr	w19, [sp, #0xf0]
+bd0:      	mov	w21, #0x388e            ; =14478
+bd4:      	movk	w21, #0xd9e8, lsl #16
+bd8:      	eor	w20, w6, w21
+bdc:      	mov	w7, #0x9982             ; =39298
+be0:      	movk	w7, #0xf919, lsl #16
+be4:      	add	w6, w20, w7
+be8:      	eor	w22, w20, w6
+bec:      	mov	w20, #0x9983            ; =39299
+bf0:      	movk	w20, #0xf919, lsl #16
+bf4:      	mul	w22, w22, w20
+bf8:      	add	w6, w6, w22
+bfc:      	eor	w19, w19, w21
+c00:      	add	w7, w19, w7
+c04:      	eor	w19, w19, w7
+c08:      	mul	w19, w19, w20
+c0c:      	add	w7, w7, w19
+c10:      	add	w7, w7, #0x1
+c14:      	subs	w6, w6, w7
+c18:      	csel	x4, x4, x5, eq
+c1c:      	ldr	w5, [sp, #0xf0]
+c20:      	ldr	w6, [sp, #0xf0]
+c24:      	eor	w5, w5, w6
+c28:      	str	w3, [x4, w5, uxtw]
+c2c:      	str	w2, [sp, #0x60]
+c30:      	str	w1, [sp, #0x64]
+c34:      	str	w0, [sp, #0x68]
+c38:      	str	w17, [sp, #0x6c]
+c3c:      	str	w16, [sp, #0x70]
+c40:      	str	w15, [sp, #0x74]
+c44:      	str	w14, [sp, #0x78]
+c48:      	str	w13, [sp, #0x7c]
+c4c:      	str	w12, [sp, #0x80]
+c50:      	str	w11, [sp, #0x84]
+c54:      	str	w10, [sp, #0x88]
+c58:      	str	w9, [sp, #0x8c]
+c5c:      	str	w8, [sp, #0x90]
+c60:      	b	0x2408 <ltmp0+0x2408>
+c64:      	ldr	w8, [sp, #0x40]
+c68:      	ldr	w9, [sp, #0x3c]
+c6c:      	ldr	w10, [sp, #0x38]
+c70:      	ldr	w11, [sp, #0x34]
+c74:      	ldr	w12, [sp, #0x30]
+c78:      	ldr	w13, [sp, #0x2c]
+c7c:      	ldr	w14, [sp, #0x28]
+c80:      	ldr	w15, [sp, #0x24]
+c84:      	ldr	w16, [sp, #0x20]
+c88:      	ldr	w17, [sp, #0x1c]
+c8c:      	ldr	w0, [sp, #0x18]
+c90:      	ldr	w1, [sp, #0x14]
+c94:      	ldr	w2, [sp, #0x10]
+c98:      	ldr	w20, [sp, #0x54]
+c9c:      	ldr	w3, [sp, #0x94]
+ca0:      	ldr	w3, [sp, #0x94]
+ca4:      	ldr	w3, [sp, #0x94]
+ca8:      	ldr	w3, [sp, #0x94]
+cac:      	ldr	w3, [sp, #0x94]
+cb0:      	ldr	w3, [sp, #0x94]
+cb4:      	ldr	w4, [sp, #0xf0]
+cb8:      	ldr	w5, [sp, #0xf0]
+cbc:      	mov	w3, #0x455e             ; =17758
+cc0:      	movk	w3, #0xc794, lsl #16
+cc4:      	eor	w3, w4, w3
+cc8:      	mov	w6, #0x81c3             ; =33219
+ccc:      	movk	w6, #0x1bc2, lsl #16
+cd0:      	eor	w6, w5, w6
+cd4:      	eor	w3, w3, w6
+cd8:      	eor	w4, w4, w5
+cdc:      	mov	w5, #0x217f             ; =8575
+ce0:      	movk	w5, #0xb167, lsl #16
+ce4:      	mul	w4, w4, w5
+ce8:      	add	w3, w3, w4
+cec:      	ldr	x5, [sp, #0xe0]
+cf0:      	ldr	x4, [sp, #0xd8]
+cf4:      	ldr	w6, [sp, #0xf0]
+cf8:      	ldr	w7, [sp, #0xf0]
+cfc:      	mov	w19, #0x8779            ; =34681
+d00:      	movk	w19, #0x982d, lsl #16
+d04:      	eor	w21, w6, w19
+d08:      	add	w6, w21, w20
+d0c:      	eor	w21, w21, w6
+d10:      	mul	w21, w21, w20
+d14:      	add	w6, w6, w21
+d18:      	eor	w19, w7, w19
+d1c:      	add	w7, w19, w20
+d20:      	eor	w19, w19, w7
+d24:      	mul	w19, w19, w20
+d28:      	add	w7, w7, w19
+d2c:      	add	w7, w7, #0x1
+d30:      	subs	w6, w6, w7
+d34:      	csel	x4, x4, x5, eq
+d38:      	ldr	w5, [sp, #0xf0]
+d3c:      	ldr	w6, [sp, #0xf0]
+d40:      	eor	w5, w5, w6
+d44:      	str	w3, [x4, w5, uxtw]
+d48:      	str	w2, [sp, #0x60]
+d4c:      	str	w1, [sp, #0x64]
+d50:      	str	w0, [sp, #0x68]
+d54:      	str	w17, [sp, #0x6c]
+d58:      	str	w16, [sp, #0x70]
+d5c:      	str	w15, [sp, #0x74]
+d60:      	str	w14, [sp, #0x78]
+d64:      	str	w13, [sp, #0x7c]
+d68:      	str	w12, [sp, #0x80]
+d6c:      	str	w11, [sp, #0x84]
+d70:      	str	w10, [sp, #0x88]
+d74:      	str	w9, [sp, #0x8c]
+d78:      	str	w8, [sp, #0x90]
+d7c:      	b	0x2408 <ltmp0+0x2408>
+d80:      	ldr	w8, [sp, #0x40]
+d84:      	ldr	w9, [sp, #0x3c]
+d88:      	ldr	w10, [sp, #0x38]
+d8c:      	ldr	w11, [sp, #0x34]
+d90:      	ldr	w13, [sp, #0x2c]
+d94:      	ldr	w14, [sp, #0x28]
+d98:      	ldr	w15, [sp, #0x24]
+d9c:      	ldr	w16, [sp, #0x20]
+da0:      	ldr	w17, [sp, #0x1c]
+da4:      	ldr	w0, [sp, #0x18]
+da8:      	ldr	w1, [sp, #0x14]
+dac:      	ldr	w2, [sp, #0x10]
+db0:      	ldr	w12, [sp, #0xa0]
+db4:      	subs	w12, w12, #0x319
+db8:      	str	w12, [sp, #0xac]
+dbc:      	ldr	w12, [sp, #0xac]
+dc0:      	ldr	w4, [sp, #0xf0]
+dc4:      	ldr	w5, [sp, #0xf0]
+dc8:      	mov	w3, #0xfd4f             ; =64847
+dcc:      	movk	w3, #0x9e70, lsl #16
+dd0:      	eor	w3, w4, w3
+dd4:      	mov	w6, #0x8ca1             ; =36001
+dd8:      	movk	w6, #0xa805, lsl #16
+ddc:      	eor	w6, w5, w6
+de0:      	eor	w3, w3, w6
+de4:      	eor	w4, w4, w5
+de8:      	mov	w5, #0x45bd             ; =17853
+dec:      	movk	w5, #0xe99f, lsl #16
+df0:      	mul	w4, w4, w5
+df4:      	add	w3, w3, w4
+df8:      	ldr	x5, [sp, #0xe0]
+dfc:      	ldr	x4, [sp, #0xd8]
+e00:      	ldr	w6, [sp, #0xf0]
+e04:      	ldr	w7, [sp, #0xf0]
+e08:      	mov	w20, #0x5d7b            ; =23931
+e0c:      	movk	w20, #0xffa9, lsl #16
+e10:      	eor	w6, w6, w20
+e14:      	mov	w19, #0x55d3            ; =21971
+e18:      	movk	w19, #0xc278, lsl #16
+e1c:      	mul	w21, w6, w19
+e20:      	lsr	w6, w21, #13
+e24:      	eor	w6, w6, w21, lsl #7
+e28:      	eor	w7, w7, w20
+e2c:      	mul	w19, w7, w19
+e30:      	lsr	w7, w19, #13
+e34:      	eor	w7, w7, w19, lsl #7
+e38:      	add	w7, w7, #0x1
+e3c:      	subs	w6, w6, w7
+e40:      	csel	x4, x4, x5, eq
+e44:      	ldr	w5, [sp, #0xf0]
+e48:      	ldr	w6, [sp, #0xf0]
+e4c:      	eor	w5, w5, w6
+e50:      	str	w3, [x4, w5, uxtw]
+e54:      	str	w2, [sp, #0x60]
+e58:      	str	w1, [sp, #0x64]
+e5c:      	str	w0, [sp, #0x68]
+e60:      	str	w17, [sp, #0x6c]
+e64:      	str	w16, [sp, #0x70]
+e68:      	str	w15, [sp, #0x74]
+e6c:      	str	w14, [sp, #0x78]
+e70:      	str	w13, [sp, #0x7c]
+e74:      	str	w12, [sp, #0x80]
+e78:      	str	w11, [sp, #0x84]
+e7c:      	str	w10, [sp, #0x88]
+e80:      	str	w9, [sp, #0x8c]
+e84:      	str	w8, [sp, #0x90]
+e88:      	b	0x2408 <ltmp0+0x2408>
+e8c:      	ldr	w8, [sp, #0x40]
+e90:      	ldr	w9, [sp, #0x3c]
+e94:      	ldr	w10, [sp, #0x38]
+e98:      	ldr	w11, [sp, #0x34]
+e9c:      	ldr	w12, [sp, #0x30]
+ea0:      	ldr	w13, [sp, #0x2c]
+ea4:      	ldr	w14, [sp, #0x28]
+ea8:      	ldr	w15, [sp, #0x24]
+eac:      	ldr	w16, [sp, #0x20]
+eb0:      	ldr	w17, [sp, #0x1c]
+eb4:      	ldr	w0, [sp, #0x18]
+eb8:      	ldr	w1, [sp, #0x14]
+ebc:      	ldr	w2, [sp, #0x10]
+ec0:      	ldr	w3, [sp, #0x94]
+ec4:      	add	x4, sp, #0xff
+ec8:      	eor	w3, w3, w4
+ecc:      	mov	w4, #0x79d2             ; =31186
+ed0:      	movk	w4, #0xae00, lsl #16
+ed4:      	eor	w4, w3, w4
+ed8:      	mov	w5, #0x3921             ; =14625
+edc:      	movk	w5, #0x86e6, lsl #16
+ee0:      	add	w3, w4, w5
+ee4:      	eor	w4, w4, w3
+ee8:      	mul	w4, w4, w5
+eec:      	add	w3, w3, w4
+ef0:      	lsr	w5, w3, #14
+ef4:      	ldr	w4, [sp, #0xf0]
+ef8:      	ldr	w6, [sp, #0xf0]
+efc:      	mov	w3, #0x19c7             ; =6599
+f00:      	movk	w3, #0x548f, lsl #16
+f04:      	eor	w3, w4, w3
+f08:      	mov	w7, #0xbb3a             ; =47930
+f0c:      	movk	w7, #0xb388, lsl #16
+f10:      	eor	w7, w6, w7
+f14:      	eor	w3, w3, w7
+f18:      	eor	w4, w4, w6
+f1c:      	mov	w6, #0x147b             ; =5243
+f20:      	movk	w6, #0x99db, lsl #16
+f24:      	mul	w4, w4, w6
+f28:      	add	w3, w3, w4
+f2c:      	ldr	w6, [sp, #0xf0]
+f30:      	ldr	w7, [sp, #0xf0]
+f34:      	mov	w4, #0x12a9             ; =4777
+f38:      	movk	w4, #0x518e, lsl #16
+f3c:      	eor	w4, w6, w4
+f40:      	mov	w19, #0xd732            ; =55090
+f44:      	movk	w19, #0x306d, lsl #16
+f48:      	eor	w19, w7, w19
+f4c:      	eor	w4, w4, w19
+f50:      	eor	w6, w6, w7
+f54:      	mov	w7, #0x510d             ; =20749
+f58:      	movk	w7, #0x3a6f, lsl #16
+f5c:      	mul	w6, w6, w7
+f60:      	add	w4, w4, w6
+f64:      	ands	w5, w5, #0x1
+f68:      	csel	w3, w3, w4, eq
+f6c:      	ldr	x5, [sp, #0xe0]
+f70:      	ldr	x4, [sp, #0xd8]
+f74:      	ldr	w6, [sp, #0xf0]
+f78:      	ldr	w7, [sp, #0xf0]
+f7c:      	mov	w20, #0xd192            ; =53650
+f80:      	movk	w20, #0x2097, lsl #16
+f84:      	eor	w6, w6, w20
+f88:      	mov	w19, #0xaa07            ; =43527
+f8c:      	movk	w19, #0xfef8, lsl #16
+f90:      	mul	w21, w6, w19
+f94:      	lsr	w6, w21, #13
+f98:      	eor	w6, w6, w21, lsl #7
+f9c:      	eor	w7, w7, w20
+fa0:      	mul	w19, w7, w19
+fa4:      	lsr	w7, w19, #13
+fa8:      	eor	w7, w7, w19, lsl #7
+fac:      	add	w7, w7, #0x1
+fb0:      	subs	w6, w6, w7
+fb4:      	csel	x4, x4, x5, eq
+fb8:      	ldr	w5, [sp, #0xf0]
+fbc:      	ldr	w6, [sp, #0xf0]
+fc0:      	eor	w5, w5, w6
+fc4:      	str	w3, [x4, w5, uxtw]
+fc8:      	str	w2, [sp, #0x60]
+fcc:      	str	w1, [sp, #0x64]
+fd0:      	str	w0, [sp, #0x68]
+fd4:      	str	w17, [sp, #0x6c]
+fd8:      	str	w16, [sp, #0x70]
+fdc:      	str	w15, [sp, #0x74]
+fe0:      	str	w14, [sp, #0x78]
+fe4:      	str	w13, [sp, #0x7c]
+fe8:      	str	w12, [sp, #0x80]
+fec:      	str	w11, [sp, #0x84]
+ff0:      	str	w10, [sp, #0x88]
+ff4:      	str	w9, [sp, #0x8c]
+ff8:      	str	w8, [sp, #0x90]
+ffc:      	b	0x2408 <ltmp0+0x2408>
+1000:      	ldr	w8, [sp, #0x40]
+1004:      	ldr	w9, [sp, #0x3c]
+1008:      	ldr	w10, [sp, #0x38]
+100c:      	ldr	w11, [sp, #0x34]
+1010:      	ldr	w12, [sp, #0x30]
+1014:      	ldr	w15, [sp, #0x24]
+1018:      	ldr	w16, [sp, #0x20]
+101c:      	ldr	w17, [sp, #0x1c]
+1020:      	ldr	w0, [sp, #0x18]
+1024:      	ldr	w1, [sp, #0x14]
+1028:      	ldr	w2, [sp, #0x10]
+102c:      	add	x13, sp, #0xff
+1030:      	and	w13, w13, #0x3
+1034:      	add	w13, w13, #0x1
+1038:      	str	w13, [sp, #0xb0]
+103c:      	ldr	w13, [sp, #0xb0]
+1040:      	ldr	w3, [sp, #0xf0]
+1044:      	ldr	w4, [sp, #0xf0]
+1048:      	mov	w14, #0x4f6             ; =1270
+104c:      	movk	w14, #0x5ae1, lsl #16
+1050:      	eor	w14, w3, w14
+1054:      	mov	w5, #0x25d7             ; =9687
+1058:      	movk	w5, #0xb50d, lsl #16
+105c:      	eor	w5, w4, w5
+1060:      	eor	w14, w14, w5
+1064:      	eor	w3, w3, w4
+1068:      	mov	w4, #0xef73             ; =61299
+106c:      	movk	w4, #0xea90, lsl #16
+1070:      	mul	w3, w3, w4
+1074:      	add	w14, w14, w3
+1078:      	ldr	x4, [sp, #0xe0]
+107c:      	ldr	x3, [sp, #0xd8]
+1080:      	ldr	w5, [sp, #0xf0]
+1084:      	ldr	w6, [sp, #0xf0]
+1088:      	mov	w20, #0xabcf            ; =43983
+108c:      	movk	w20, #0xe21b, lsl #16
+1090:      	add	w5, w5, w20
+1094:      	mov	w19, #0x2eb5            ; =11957
+1098:      	movk	w19, #0xa36d, lsl #16
+109c:      	eor	w5, w5, w19
+10a0:      	mov	w7, #0x857b             ; =34171
+10a4:      	movk	w7, #0x4176, lsl #16
+10a8:      	mul	w21, w5, w7
+10ac:      	lsr	w5, w21, #21
+10b0:      	orr	w5, w5, w21, lsl #11
+10b4:      	add	w6, w6, w20
+10b8:      	eor	w6, w6, w19
+10bc:      	mul	w7, w6, w7
+10c0:      	lsr	w6, w7, #21
+10c4:      	orr	w6, w6, w7, lsl #11
+10c8:      	add	w6, w6, #0x1
+10cc:      	subs	w5, w5, w6
+10d0:      	csel	x3, x3, x4, eq
+10d4:      	ldr	w4, [sp, #0xf0]
+10d8:      	ldr	w5, [sp, #0xf0]
+10dc:      	eor	w4, w4, w5
+10e0:      	str	w14, [x3, w4, uxtw]
+10e4:      	mov	w14, #0x0               ; =0
+10e8:      	str	w2, [sp, #0x60]
+10ec:      	str	w1, [sp, #0x64]
+10f0:      	str	w0, [sp, #0x68]
+10f4:      	str	w17, [sp, #0x6c]
+10f8:      	str	w16, [sp, #0x70]
+10fc:      	str	w15, [sp, #0x74]
+1100:      	str	w14, [sp, #0x78]
+1104:      	str	w13, [sp, #0x7c]
+1108:      	str	w12, [sp, #0x80]
+110c:      	str	w11, [sp, #0x84]
+1110:      	str	w10, [sp, #0x88]
+1114:      	str	w9, [sp, #0x8c]
+1118:      	str	w8, [sp, #0x90]
+111c:      	b	0x2408 <ltmp0+0x2408>
+1120:      	ldr	w8, [sp, #0x40]
+1124:      	ldr	w9, [sp, #0x3c]
+1128:      	ldr	w10, [sp, #0x38]
+112c:      	ldr	w11, [sp, #0x34]
+1130:      	ldr	w12, [sp, #0x30]
+1134:      	ldr	w13, [sp, #0x2c]
+1138:      	ldr	w15, [sp, #0x24]
+113c:      	ldr	w16, [sp, #0x20]
+1140:      	ldr	w17, [sp, #0x1c]
+1144:      	ldr	w0, [sp, #0x18]
+1148:      	ldr	w1, [sp, #0x14]
+114c:      	ldr	w2, [sp, #0x10]
+1150:      	ldr	w14, [sp, #0x28]
+1154:      	ldr	w3, [sp, #0x94]
+1158:      	ldr	w3, [sp, #0x94]
+115c:      	ldr	w3, [sp, #0x94]
+1160:      	add	w14, w14, #0x1
+1164:      	str	w14, [sp, #0xb4]
+1168:      	ldr	w5, [sp, #0xb4]
+116c:      	ldr	w14, [sp, #0xb4]
+1170:      	ldr	w4, [sp, #0xf0]
+1174:      	ldr	w6, [sp, #0xf0]
+1178:      	mov	w3, #0x7599             ; =30105
+117c:      	movk	w3, #0x34c0, lsl #16
+1180:      	eor	w3, w4, w3
+1184:      	mov	w7, #0x54b8             ; =21688
+1188:      	movk	w7, #0xdb2c, lsl #16
+118c:      	eor	w7, w6, w7
+1190:      	eor	w3, w3, w7
+1194:      	eor	w4, w4, w6
+1198:      	mov	w6, #0x267b             ; =9851
+119c:      	movk	w6, #0x5521, lsl #16
+11a0:      	mul	w4, w4, w6
+11a4:      	add	w3, w3, w4
+11a8:      	ldr	w6, [sp, #0xf0]
+11ac:      	ldr	w7, [sp, #0xf0]
+11b0:      	mov	w4, #0xd19e             ; =53662
+11b4:      	movk	w4, #0xf240, lsl #16
+11b8:      	eor	w4, w6, w4
+11bc:      	mov	w19, #0x7cd6            ; =31958
+11c0:      	movk	w19, #0x6d40, lsl #16
+11c4:      	eor	w19, w7, w19
+11c8:      	eor	w4, w4, w19
+11cc:      	eor	w6, w6, w7
+11d0:      	mov	w7, #0xea7f             ; =60031
+11d4:      	movk	w7, #0x201c, lsl #16
+11d8:      	mul	w6, w6, w7
+11dc:      	add	w4, w4, w6
+11e0:      	subs	w5, w5, w13
+11e4:      	csel	w3, w3, w4, lo
+11e8:      	ldr	x5, [sp, #0xe0]
+11ec:      	ldr	x4, [sp, #0xd8]
+11f0:      	ldr	w6, [sp, #0xf0]
+11f4:      	ldr	w7, [sp, #0xf0]
+11f8:      	mov	w20, #0xd26b            ; =53867
+11fc:      	movk	w20, #0xc722, lsl #16
+1200:      	eor	w6, w6, w20
+1204:      	mov	w19, #0x6625            ; =26149
+1208:      	movk	w19, #0x8ed8, lsl #16
+120c:      	mul	w21, w6, w19
+1210:      	lsr	w6, w21, #13
+1214:      	eor	w6, w6, w21, lsl #7
+1218:      	eor	w7, w7, w20
+121c:      	mul	w19, w7, w19
+1220:      	lsr	w7, w19, #13
+1224:      	eor	w7, w7, w19, lsl #7
+1228:      	add	w7, w7, #0x1
+122c:      	subs	w6, w6, w7
+1230:      	csel	x4, x4, x5, eq
+1234:      	ldr	w5, [sp, #0xf0]
+1238:      	ldr	w6, [sp, #0xf0]
+123c:      	eor	w5, w5, w6
+1240:      	str	w3, [x4, w5, uxtw]
+1244:      	str	w2, [sp, #0x60]
+1248:      	str	w1, [sp, #0x64]
+124c:      	str	w0, [sp, #0x68]
+1250:      	str	w17, [sp, #0x6c]
+1254:      	str	w16, [sp, #0x70]
+1258:      	str	w15, [sp, #0x74]
+125c:      	str	w14, [sp, #0x78]
+1260:      	str	w13, [sp, #0x7c]
+1264:      	str	w12, [sp, #0x80]
+1268:      	str	w11, [sp, #0x84]
+126c:      	str	w10, [sp, #0x88]
+1270:      	str	w9, [sp, #0x8c]
+1274:      	str	w8, [sp, #0x90]
+1278:      	b	0x2408 <ltmp0+0x2408>
+127c:      	ldr	w8, [sp, #0x40]
+1280:      	ldr	w9, [sp, #0x3c]
+1284:      	ldr	w10, [sp, #0x38]
+1288:      	ldr	w11, [sp, #0x34]
+128c:      	ldr	w12, [sp, #0x30]
+1290:      	ldr	w13, [sp, #0x2c]
+1294:      	ldr	w14, [sp, #0x28]
+1298:      	ldr	w15, [sp, #0x24]
+129c:      	ldr	w16, [sp, #0x20]
+12a0:      	ldr	w17, [sp, #0x1c]
+12a4:      	ldr	w0, [sp, #0x18]
+12a8:      	ldr	w1, [sp, #0x14]
+12ac:      	ldr	w2, [sp, #0x10]
+12b0:      	ldr	w3, [sp, #0x94]
+12b4:      	ldr	w3, [sp, #0x94]
+12b8:      	ldr	w3, [sp, #0x94]
+12bc:      	ldr	w4, [sp, #0xf0]
+12c0:      	ldr	w5, [sp, #0xf0]
+12c4:      	mov	w3, #0xebd6             ; =60374
+12c8:      	movk	w3, #0x3fe2, lsl #16
+12cc:      	eor	w3, w4, w3
+12d0:      	mov	w6, #0x492b             ; =18731
+12d4:      	movk	w6, #0xd8e5, lsl #16
+12d8:      	eor	w6, w5, w6
+12dc:      	eor	w3, w3, w6
+12e0:      	eor	w4, w4, w5
+12e4:      	mov	w5, #0x6c9d             ; =27805
+12e8:      	movk	w5, #0x8b92, lsl #16
+12ec:      	mul	w4, w4, w5
+12f0:      	add	w3, w3, w4
+12f4:      	ldr	x5, [sp, #0xe0]
+12f8:      	ldr	x4, [sp, #0xd8]
+12fc:      	ldr	w6, [sp, #0xf0]
+1300:      	ldr	w7, [sp, #0xf0]
+1304:      	mov	w20, #0x3cc3            ; =15555
+1308:      	movk	w20, #0x98ca, lsl #16
+130c:      	eor	w6, w6, w20
+1310:      	mov	w19, #0xde17            ; =56855
+1314:      	movk	w19, #0x7fd5, lsl #16
+1318:      	mul	w21, w6, w19
+131c:      	lsr	w6, w21, #13
+1320:      	eor	w6, w6, w21, lsl #7
+1324:      	eor	w7, w7, w20
+1328:      	mul	w19, w7, w19
+132c:      	lsr	w7, w19, #13
+1330:      	eor	w7, w7, w19, lsl #7
+1334:      	add	w7, w7, #0x1
+1338:      	subs	w6, w6, w7
+133c:      	csel	x4, x4, x5, eq
+1340:      	ldr	w5, [sp, #0xf0]
+1344:      	ldr	w6, [sp, #0xf0]
+1348:      	eor	w5, w5, w6
+134c:      	str	w3, [x4, w5, uxtw]
+1350:      	str	w2, [sp, #0x60]
+1354:      	str	w1, [sp, #0x64]
+1358:      	str	w0, [sp, #0x68]
+135c:      	str	w17, [sp, #0x6c]
+1360:      	str	w16, [sp, #0x70]
+1364:      	str	w15, [sp, #0x74]
+1368:      	str	w14, [sp, #0x78]
+136c:      	str	w13, [sp, #0x7c]
+1370:      	str	w12, [sp, #0x80]
+1374:      	str	w11, [sp, #0x84]
+1378:      	str	w10, [sp, #0x88]
+137c:      	str	w9, [sp, #0x8c]
+1380:      	str	w8, [sp, #0x90]
+1384:      	b	0x2408 <ltmp0+0x2408>
+1388:      	ldr	w8, [sp, #0x40]
+138c:      	ldr	w9, [sp, #0x3c]
+1390:      	ldr	w10, [sp, #0x38]
+1394:      	ldr	w11, [sp, #0x34]
+1398:      	ldr	w13, [sp, #0x2c]
+139c:      	ldr	w14, [sp, #0x28]
+13a0:      	ldr	w15, [sp, #0x24]
+13a4:      	ldr	w16, [sp, #0x20]
+13a8:      	ldr	w17, [sp, #0x1c]
+13ac:      	ldr	w0, [sp, #0x18]
+13b0:      	ldr	w1, [sp, #0x14]
+13b4:      	ldr	w2, [sp, #0x10]
+13b8:      	ldr	w20, [sp, #0x4c]
+13bc:      	ldr	w12, [sp, #0xa0]
+13c0:      	mov	w3, #0xfff1             ; =65521
+13c4:      	eor	w12, w12, w3
+13c8:      	str	w12, [sp, #0xb8]
+13cc:      	ldr	w12, [sp, #0xb8]
+13d0:      	ldr	w4, [sp, #0xf0]
+13d4:      	ldr	w5, [sp, #0xf0]
+13d8:      	mov	w3, #0x9d36             ; =40246
+13dc:      	movk	w3, #0x4481, lsl #16
+13e0:      	eor	w3, w4, w3
+13e4:      	mov	w6, #0xecd8             ; =60632
+13e8:      	movk	w6, #0x72f4, lsl #16
+13ec:      	eor	w6, w5, w6
+13f0:      	eor	w3, w3, w6
+13f4:      	eor	w4, w4, w5
+13f8:      	mov	w5, #0xb195             ; =45461
+13fc:      	movk	w5, #0xa630, lsl #16
+1400:      	mul	w4, w4, w5
+1404:      	add	w3, w3, w4
+1408:      	ldr	x5, [sp, #0xe0]
+140c:      	ldr	x4, [sp, #0xd8]
+1410:      	ldr	w6, [sp, #0xf0]
+1414:      	ldr	w7, [sp, #0xf0]
+1418:      	mov	w19, #0x7fd1            ; =32721
+141c:      	movk	w19, #0x7b6a, lsl #16
+1420:      	eor	w21, w6, w19
+1424:      	add	w6, w21, w20
+1428:      	eor	w21, w21, w6
+142c:      	mul	w21, w21, w20
+1430:      	add	w6, w6, w21
+1434:      	eor	w19, w7, w19
+1438:      	add	w7, w19, w20
+143c:      	eor	w19, w19, w7
+1440:      	mul	w19, w19, w20
+1444:      	add	w7, w7, w19
+1448:      	add	w7, w7, #0x1
+144c:      	subs	w6, w6, w7
+1450:      	csel	x4, x4, x5, eq
+1454:      	ldr	w5, [sp, #0xf0]
+1458:      	ldr	w6, [sp, #0xf0]
+145c:      	eor	w5, w5, w6
+1460:      	str	w3, [x4, w5, uxtw]
+1464:      	str	w2, [sp, #0x60]
+1468:      	str	w1, [sp, #0x64]
+146c:      	str	w0, [sp, #0x68]
+1470:      	str	w17, [sp, #0x6c]
+1474:      	str	w16, [sp, #0x70]
+1478:      	str	w15, [sp, #0x74]
+147c:      	str	w14, [sp, #0x78]
+1480:      	str	w13, [sp, #0x7c]
+1484:      	str	w12, [sp, #0x80]
+1488:      	str	w11, [sp, #0x84]
+148c:      	str	w10, [sp, #0x88]
+1490:      	str	w9, [sp, #0x8c]
+1494:      	str	w8, [sp, #0x90]
+1498:      	b	0x2408 <ltmp0+0x2408>
+149c:      	ldr	w8, [sp, #0x40]
+14a0:      	ldr	w9, [sp, #0x3c]
+14a4:      	ldr	w10, [sp, #0x38]
+14a8:      	ldr	w11, [sp, #0x34]
+14ac:      	ldr	w12, [sp, #0x30]
+14b0:      	ldr	w13, [sp, #0x2c]
+14b4:      	ldr	w14, [sp, #0x28]
+14b8:      	ldr	w15, [sp, #0x24]
+14bc:      	ldr	w16, [sp, #0x20]
+14c0:      	ldr	w17, [sp, #0x1c]
+14c4:      	ldr	w0, [sp, #0x18]
+14c8:      	ldr	w1, [sp, #0x14]
+14cc:      	ldr	w2, [sp, #0x10]
+14d0:      	str	w12, [sp, #0xf8]
+14d4:      	ldr	w3, [sp, #0x94]
+14d8:      	add	x4, sp, #0xff
+14dc:      	eor	w3, w3, w4
+14e0:      	mov	w4, #0xd3ef             ; =54255
+14e4:      	movk	w4, #0x9cd1, lsl #16
+14e8:      	eor	w3, w3, w4
+14ec:      	mov	w4, #0x23f7             ; =9207
+14f0:      	movk	w4, #0xd679, lsl #16
+14f4:      	mul	w4, w3, w4
+14f8:      	lsr	w3, w4, #13
+14fc:      	eor	w3, w3, w4, lsl #7
+1500:      	lsr	w5, w3, #14
+1504:      	ldr	w4, [sp, #0xf0]
+1508:      	ldr	w6, [sp, #0xf0]
+150c:      	mov	w3, #0x1fb3             ; =8115
+1510:      	movk	w3, #0x7ffb, lsl #16
+1514:      	eor	w3, w4, w3
+1518:      	mov	w7, #0xfd02             ; =64770
+151c:      	movk	w7, #0xfa68, lsl #16
+1520:      	eor	w7, w6, w7
+1524:      	eor	w3, w3, w7
+1528:      	eor	w4, w4, w6
+152c:      	mov	w6, #0x89d              ; =2205
+1530:      	movk	w6, #0x394b, lsl #16
+1534:      	mul	w4, w4, w6
+1538:      	add	w3, w3, w4
+153c:      	ldr	w6, [sp, #0xf0]
+1540:      	ldr	w7, [sp, #0xf0]
+1544:      	mov	w4, #0xc959             ; =51545
+1548:      	movk	w4, #0xc415, lsl #16
+154c:      	eor	w4, w6, w4
+1550:      	mov	w19, #0x560f            ; =22031
+1554:      	movk	w19, #0xf539, lsl #16
+1558:      	eor	w19, w7, w19
+155c:      	eor	w4, w4, w19
+1560:      	eor	w6, w6, w7
+1564:      	mov	w7, #0xe735             ; =59189
+1568:      	movk	w7, #0x7b39, lsl #16
+156c:      	mul	w6, w6, w7
+1570:      	add	w4, w4, w6
+1574:      	ands	w5, w5, #0x1
+1578:      	csel	w3, w3, w4, eq
+157c:      	ldr	x5, [sp, #0xe0]
+1580:      	ldr	x4, [sp, #0xd8]
+1584:      	ldr	w6, [sp, #0xf0]
+1588:      	ldr	w7, [sp, #0xf0]
+158c:      	mov	w21, #0x3296            ; =12950
+1590:      	movk	w21, #0x54cf, lsl #16
+1594:      	add	w6, w6, w21
+1598:      	mov	w20, #0x645d            ; =25693
+159c:      	movk	w20, #0x3440, lsl #16
+15a0:      	eor	w6, w6, w20
+15a4:      	mov	w19, #0x56cb            ; =22219
+15a8:      	movk	w19, #0x608f, lsl #16
+15ac:      	mul	w22, w6, w19
+15b0:      	lsr	w6, w22, #21
+15b4:      	orr	w6, w6, w22, lsl #11
+15b8:      	add	w7, w7, w21
+15bc:      	eor	w7, w7, w20
+15c0:      	mul	w19, w7, w19
+15c4:      	lsr	w7, w19, #21
+15c8:      	orr	w7, w7, w19, lsl #11
+15cc:      	add	w7, w7, #0x1
+15d0:      	subs	w6, w6, w7
+15d4:      	csel	x4, x4, x5, eq
+15d8:      	ldr	w5, [sp, #0xf0]
+15dc:      	ldr	w6, [sp, #0xf0]
+15e0:      	eor	w5, w5, w6
+15e4:      	str	w3, [x4, w5, uxtw]
+15e8:      	str	w2, [sp, #0x60]
+15ec:      	str	w1, [sp, #0x64]
+15f0:      	str	w0, [sp, #0x68]
+15f4:      	str	w17, [sp, #0x6c]
+15f8:      	str	w16, [sp, #0x70]
+15fc:      	str	w15, [sp, #0x74]
+1600:      	str	w14, [sp, #0x78]
+1604:      	str	w13, [sp, #0x7c]
+1608:      	str	w12, [sp, #0x80]
+160c:      	str	w11, [sp, #0x84]
+1610:      	str	w10, [sp, #0x88]
+1614:      	str	w9, [sp, #0x8c]
+1618:      	str	w8, [sp, #0x90]
+161c:      	b	0x2408 <ltmp0+0x2408>
+1620:      	ldr	w8, [sp, #0x40]
+1624:      	ldr	w9, [sp, #0x3c]
+1628:      	ldr	w12, [sp, #0x30]
+162c:      	ldr	w13, [sp, #0x2c]
+1630:      	ldr	w14, [sp, #0x28]
+1634:      	ldr	w15, [sp, #0x24]
+1638:      	ldr	w16, [sp, #0x20]
+163c:      	ldr	w17, [sp, #0x1c]
+1640:      	ldr	w0, [sp, #0x18]
+1644:      	ldr	w1, [sp, #0x14]
+1648:      	ldr	w2, [sp, #0x10]
+164c:      	add	x10, sp, #0xff
+1650:      	and	w10, w10, #0x3
+1654:      	add	w10, w10, #0x1
+1658:      	str	w10, [sp, #0xbc]
+165c:      	ldr	w10, [sp, #0xbc]
+1660:      	ldr	w3, [sp, #0xf0]
+1664:      	ldr	w4, [sp, #0xf0]
+1668:      	mov	w11, #0xfe17            ; =65047
+166c:      	movk	w11, #0x18a0, lsl #16
+1670:      	eor	w11, w3, w11
+1674:      	mov	w5, #0xb974             ; =47476
+1678:      	movk	w5, #0xc5b3, lsl #16
+167c:      	eor	w5, w4, w5
+1680:      	eor	w11, w11, w5
+1684:      	eor	w3, w3, w4
+1688:      	mov	w4, #0x2c1              ; =705
+168c:      	movk	w4, #0x6692, lsl #16
+1690:      	mul	w3, w3, w4
+1694:      	add	w11, w11, w3
+1698:      	ldr	x4, [sp, #0xe0]
+169c:      	ldr	x3, [sp, #0xd8]
+16a0:      	ldr	w5, [sp, #0xf0]
+16a4:      	ldr	w6, [sp, #0xf0]
+16a8:      	mov	w19, #0xb4ff            ; =46335
+16ac:      	movk	w19, #0x7a03, lsl #16
+16b0:      	eor	w5, w5, w19
+16b4:      	mov	w7, #0x79cd             ; =31181
+16b8:      	movk	w7, #0x95bc, lsl #16
+16bc:      	mul	w20, w5, w7
+16c0:      	lsr	w5, w20, #13
+16c4:      	eor	w5, w5, w20, lsl #7
+16c8:      	eor	w6, w6, w19
+16cc:      	mul	w7, w6, w7
+16d0:      	lsr	w6, w7, #13
+16d4:      	eor	w6, w6, w7, lsl #7
+16d8:      	add	w6, w6, #0x1
+16dc:      	subs	w5, w5, w6
+16e0:      	csel	x3, x3, x4, eq
+16e4:      	ldr	w4, [sp, #0xf0]
+16e8:      	ldr	w5, [sp, #0xf0]
+16ec:      	eor	w4, w4, w5
+16f0:      	str	w11, [x3, w4, uxtw]
+16f4:      	mov	w11, #0x0               ; =0
+16f8:      	str	w2, [sp, #0x60]
+16fc:      	str	w1, [sp, #0x64]
+1700:      	str	w0, [sp, #0x68]
+1704:      	str	w17, [sp, #0x6c]
+1708:      	str	w16, [sp, #0x70]
+170c:      	str	w15, [sp, #0x74]
+1710:      	str	w14, [sp, #0x78]
+1714:      	str	w13, [sp, #0x7c]
+1718:      	str	w12, [sp, #0x80]
+171c:      	str	w11, [sp, #0x84]
+1720:      	str	w10, [sp, #0x88]
+1724:      	str	w9, [sp, #0x8c]
+1728:      	str	w8, [sp, #0x90]
+172c:      	b	0x2408 <ltmp0+0x2408>
+1730:      	ldr	w8, [sp, #0x40]
+1734:      	ldr	w9, [sp, #0x3c]
+1738:      	ldr	w10, [sp, #0x38]
+173c:      	ldr	w12, [sp, #0x30]
+1740:      	ldr	w13, [sp, #0x2c]
+1744:      	ldr	w14, [sp, #0x28]
+1748:      	ldr	w15, [sp, #0x24]
+174c:      	ldr	w16, [sp, #0x20]
+1750:      	ldr	w17, [sp, #0x1c]
+1754:      	ldr	w0, [sp, #0x18]
+1758:      	ldr	w1, [sp, #0x14]
+175c:      	ldr	w2, [sp, #0x10]
+1760:      	ldr	w11, [sp, #0x34]
+1764:      	ldr	w3, [sp, #0x94]
+1768:      	ldr	w3, [sp, #0x94]
+176c:      	ldr	w3, [sp, #0x94]
+1770:      	ldr	w3, [sp, #0x94]
+1774:      	ldr	w3, [sp, #0x94]
+1778:      	ldr	w3, [sp, #0x94]
+177c:      	add	w11, w11, #0x1
+1780:      	str	w11, [sp, #0xc0]
+1784:      	ldr	w5, [sp, #0xc0]
+1788:      	ldr	w11, [sp, #0xc0]
+178c:      	ldr	w4, [sp, #0xf0]
+1790:      	ldr	w6, [sp, #0xf0]
+1794:      	mov	w3, #0x6d57             ; =27991
+1798:      	movk	w3, #0xfac9, lsl #16
+179c:      	eor	w3, w4, w3
+17a0:      	mov	w7, #0x2a34             ; =10804
+17a4:      	movk	w7, #0x27da, lsl #16
+17a8:      	eor	w7, w6, w7
+17ac:      	eor	w3, w3, w7
+17b0:      	eor	w4, w4, w6
+17b4:      	mov	w6, #0x3593             ; =13715
+17b8:      	movk	w6, #0x73b3, lsl #16
+17bc:      	mul	w4, w4, w6
+17c0:      	add	w3, w3, w4
+17c4:      	ldr	w6, [sp, #0xf0]
+17c8:      	ldr	w7, [sp, #0xf0]
+17cc:      	mov	w4, #0xa3ae             ; =41902
+17d0:      	movk	w4, #0xf90a, lsl #16
+17d4:      	eor	w4, w6, w4
+17d8:      	mov	w19, #0xccd8            ; =52440
+17dc:      	movk	w19, #0x515f, lsl #16
+17e0:      	eor	w19, w7, w19
+17e4:      	eor	w4, w4, w19
+17e8:      	eor	w6, w6, w7
+17ec:      	mov	w7, #0xf099             ; =61593
+17f0:      	movk	w7, #0x595a, lsl #16
+17f4:      	mul	w6, w6, w7
+17f8:      	add	w4, w4, w6
+17fc:      	subs	w5, w5, w10
+1800:      	csel	w3, w3, w4, lo
+1804:      	ldr	x5, [sp, #0xe0]
+1808:      	ldr	x4, [sp, #0xd8]
+180c:      	ldr	w6, [sp, #0xf0]
+1810:      	ldr	w7, [sp, #0xf0]
+1814:      	mov	w20, #0x7d30            ; =32048
+1818:      	movk	w20, #0xc818, lsl #16
+181c:      	eor	w6, w6, w20
+1820:      	mov	w19, #0x8945            ; =35141
+1824:      	movk	w19, #0x6f60, lsl #16
+1828:      	mul	w21, w6, w19
+182c:      	lsr	w6, w21, #13
+1830:      	eor	w6, w6, w21, lsl #7
+1834:      	eor	w7, w7, w20
+1838:      	mul	w19, w7, w19
+183c:      	lsr	w7, w19, #13
+1840:      	eor	w7, w7, w19, lsl #7
+1844:      	add	w7, w7, #0x1
+1848:      	subs	w6, w6, w7
+184c:      	csel	x4, x4, x5, eq
+1850:      	ldr	w5, [sp, #0xf0]
+1854:      	ldr	w6, [sp, #0xf0]
+1858:      	eor	w5, w5, w6
+185c:      	str	w3, [x4, w5, uxtw]
+1860:      	str	w2, [sp, #0x60]
+1864:      	str	w1, [sp, #0x64]
+1868:      	str	w0, [sp, #0x68]
+186c:      	str	w17, [sp, #0x6c]
+1870:      	str	w16, [sp, #0x70]
+1874:      	str	w15, [sp, #0x74]
+1878:      	str	w14, [sp, #0x78]
+187c:      	str	w13, [sp, #0x7c]
+1880:      	str	w12, [sp, #0x80]
+1884:      	str	w11, [sp, #0x84]
+1888:      	str	w10, [sp, #0x88]
+188c:      	str	w9, [sp, #0x8c]
+1890:      	str	w8, [sp, #0x90]
+1894:      	b	0x2408 <ltmp0+0x2408>
+1898:      	ldr	w8, [sp, #0x40]
+189c:      	ldr	w9, [sp, #0x3c]
+18a0:      	ldr	w10, [sp, #0x38]
+18a4:      	ldr	w11, [sp, #0x34]
+18a8:      	ldr	w12, [sp, #0x30]
+18ac:      	ldr	w13, [sp, #0x2c]
+18b0:      	ldr	w14, [sp, #0x28]
+18b4:      	ldr	w15, [sp, #0x24]
+18b8:      	ldr	w16, [sp, #0x20]
+18bc:      	ldr	w17, [sp, #0x1c]
+18c0:      	ldr	w0, [sp, #0x18]
+18c4:      	ldr	w1, [sp, #0x14]
+18c8:      	ldr	w2, [sp, #0x10]
+18cc:      	ldr	w3, [sp, #0x94]
+18d0:      	ldr	w3, [sp, #0x94]
+18d4:      	ldr	w3, [sp, #0x94]
+18d8:      	ldr	w4, [sp, #0xf0]
+18dc:      	ldr	w5, [sp, #0xf0]
+18e0:      	mov	w3, #0x294e             ; =10574
+18e4:      	movk	w3, #0xcd12, lsl #16
+18e8:      	eor	w3, w4, w3
+18ec:      	mov	w6, #0xcbff             ; =52223
+18f0:      	movk	w6, #0x4881, lsl #16
+18f4:      	eor	w6, w5, w6
+18f8:      	eor	w3, w3, w6
+18fc:      	eor	w4, w4, w5
+1900:      	mov	w5, #0x9909             ; =39177
+1904:      	movk	w5, #0xd52d, lsl #16
+1908:      	mul	w4, w4, w5
+190c:      	add	w3, w3, w4
+1910:      	ldr	x5, [sp, #0xe0]
+1914:      	ldr	x4, [sp, #0xd8]
+1918:      	ldr	w6, [sp, #0xf0]
+191c:      	ldr	w7, [sp, #0xf0]
+1920:      	mov	w21, #0xf994            ; =63892
+1924:      	movk	w21, #0x7558, lsl #16
+1928:      	add	w6, w6, w21
+192c:      	mov	w20, #0x2dab            ; =11691
+1930:      	movk	w20, #0xfa58, lsl #16
+1934:      	eor	w6, w6, w20
+1938:      	mov	w19, #0xd43f            ; =54335
+193c:      	movk	w19, #0x8f00, lsl #16
+1940:      	mul	w22, w6, w19
+1944:      	lsr	w6, w22, #21
+1948:      	orr	w6, w6, w22, lsl #11
+194c:      	add	w7, w7, w21
+1950:      	eor	w7, w7, w20
+1954:      	mul	w19, w7, w19
+1958:      	lsr	w7, w19, #21
+195c:      	orr	w7, w7, w19, lsl #11
+1960:      	add	w7, w7, #0x1
+1964:      	subs	w6, w6, w7
+1968:      	csel	x4, x4, x5, eq
+196c:      	ldr	w5, [sp, #0xf0]
+1970:      	ldr	w6, [sp, #0xf0]
+1974:      	eor	w5, w5, w6
+1978:      	str	w3, [x4, w5, uxtw]
+197c:      	str	w2, [sp, #0x60]
+1980:      	str	w1, [sp, #0x64]
+1984:      	str	w0, [sp, #0x68]
+1988:      	str	w17, [sp, #0x6c]
+198c:      	str	w16, [sp, #0x70]
+1990:      	str	w15, [sp, #0x74]
+1994:      	str	w14, [sp, #0x78]
+1998:      	str	w13, [sp, #0x7c]
+199c:      	str	w12, [sp, #0x80]
+19a0:      	str	w11, [sp, #0x84]
+19a4:      	str	w10, [sp, #0x88]
+19a8:      	str	w9, [sp, #0x8c]
+19ac:      	str	w8, [sp, #0x90]
+19b0:      	b	0x2408 <ltmp0+0x2408>
+19b4:      	ldr	w8, [sp, #0x40]
+19b8:      	ldr	w9, [sp, #0x3c]
+19bc:      	ldr	w10, [sp, #0x38]
+19c0:      	ldr	w11, [sp, #0x34]
+19c4:      	ldr	w12, [sp, #0x30]
+19c8:      	ldr	w13, [sp, #0x2c]
+19cc:      	ldr	w14, [sp, #0x28]
+19d0:      	ldr	w15, [sp, #0x24]
+19d4:      	ldr	w16, [sp, #0x20]
+19d8:      	ldr	w17, [sp, #0x1c]
+19dc:      	ldr	w0, [sp, #0x18]
+19e0:      	ldr	w6, [sp, #0x44]
+19e4:      	ldr	w1, [sp, #0xd4]
+19e8:      	add	w1, w1, #0x1
+19ec:      	str	w1, [sp, #0xc4]
+19f0:      	ldr	w5, [sp, #0xc4]
+19f4:      	ldr	w2, [sp, #0xc4]
+19f8:      	ldr	w1, [sp, #0xf8]
+19fc:      	ldr	w4, [sp, #0xf0]
+1a00:      	ldr	w7, [sp, #0xf0]
+1a04:      	mov	w3, #0x616f             ; =24943
+1a08:      	movk	w3, #0xddca, lsl #16
+1a0c:      	eor	w3, w4, w3
+1a10:      	mov	w19, #0x28d9            ; =10457
+1a14:      	movk	w19, #0xe81c, lsl #16
+1a18:      	eor	w19, w7, w19
+1a1c:      	eor	w3, w3, w19
+1a20:      	eor	w4, w4, w7
+1a24:      	mov	w7, #0xf75f             ; =63327
+1a28:      	movk	w7, #0x28da, lsl #16
+1a2c:      	mul	w4, w4, w7
+1a30:      	add	w3, w3, w4
+1a34:      	ldr	w7, [sp, #0xf0]
+1a38:      	ldr	w19, [sp, #0xf0]
+1a3c:      	mov	w4, #0x3ae6             ; =15078
+1a40:      	movk	w4, #0x7a72, lsl #16
+1a44:      	eor	w4, w7, w4
+1a48:      	mov	w20, #0x40e1            ; =16609
+1a4c:      	movk	w20, #0x5075, lsl #16
+1a50:      	eor	w20, w19, w20
+1a54:      	eor	w4, w4, w20
+1a58:      	eor	w7, w7, w19
+1a5c:      	mov	w19, #0x114b            ; =4427
+1a60:      	movk	w19, #0xda77, lsl #16
+1a64:      	mul	w7, w7, w19
+1a68:      	add	w4, w4, w7
+1a6c:      	subs	w5, w5, w6
+1a70:      	csel	w3, w3, w4, eq
+1a74:      	ldr	x5, [sp, #0xe0]
+1a78:      	ldr	x4, [sp, #0xd8]
+1a7c:      	ldr	w6, [sp, #0xf0]
+1a80:      	ldr	w7, [sp, #0xf0]
+1a84:      	mov	w21, #0xf92f            ; =63791
+1a88:      	movk	w21, #0xb080, lsl #16
+1a8c:      	add	w6, w6, w21
+1a90:      	mov	w20, #0x843e            ; =33854
+1a94:      	movk	w20, #0xf3dc, lsl #16
+1a98:      	eor	w6, w6, w20
+1a9c:      	mov	w19, #0x7d11            ; =32017
+1aa0:      	movk	w19, #0x435c, lsl #16
+1aa4:      	mul	w22, w6, w19
+1aa8:      	lsr	w6, w22, #21
+1aac:      	orr	w6, w6, w22, lsl #11
+1ab0:      	add	w7, w7, w21
+1ab4:      	eor	w7, w7, w20
+1ab8:      	mul	w19, w7, w19
+1abc:      	lsr	w7, w19, #21
+1ac0:      	orr	w7, w7, w19, lsl #11
+1ac4:      	add	w7, w7, #0x1
+1ac8:      	subs	w6, w6, w7
+1acc:      	csel	x4, x4, x5, eq
+1ad0:      	ldr	w5, [sp, #0xf0]
+1ad4:      	ldr	w6, [sp, #0xf0]
+1ad8:      	eor	w5, w5, w6
+1adc:      	str	w3, [x4, w5, uxtw]
+1ae0:      	str	w2, [sp, #0x60]
+1ae4:      	str	w1, [sp, #0x64]
+1ae8:      	str	w0, [sp, #0x68]
+1aec:      	str	w17, [sp, #0x6c]
+1af0:      	str	w16, [sp, #0x70]
+1af4:      	str	w15, [sp, #0x74]
+1af8:      	str	w14, [sp, #0x78]
+1afc:      	str	w13, [sp, #0x7c]
+1b00:      	str	w12, [sp, #0x80]
+1b04:      	str	w11, [sp, #0x84]
+1b08:      	str	w10, [sp, #0x88]
+1b0c:      	str	w9, [sp, #0x8c]
+1b10:      	str	w8, [sp, #0x90]
+1b14:      	b	0x2408 <ltmp0+0x2408>
+1b18:      	ldr	w8, [sp, #0x40]
+1b1c:      	ldr	w9, [sp, #0x3c]
+1b20:      	ldr	w10, [sp, #0x38]
+1b24:      	ldr	w11, [sp, #0x34]
+1b28:      	ldr	w12, [sp, #0x30]
+1b2c:      	ldr	w13, [sp, #0x2c]
+1b30:      	ldr	w14, [sp, #0x28]
+1b34:      	ldr	w15, [sp, #0x24]
+1b38:      	ldr	w16, [sp, #0x20]
+1b3c:      	ldr	w17, [sp, #0x1c]
+1b40:      	ldr	w0, [sp, #0x18]
+1b44:      	ldr	w1, [sp, #0x14]
+1b48:      	ldr	w2, [sp, #0x10]
+1b4c:      	ldr	w3, [sp, #0x94]
+1b50:      	add	x4, sp, #0xff
+1b54:      	eor	w3, w3, w4
+1b58:      	mov	w4, #0xee96             ; =61078
+1b5c:      	movk	w4, #0x9294, lsl #16
+1b60:      	eor	w3, w3, w4
+1b64:      	mov	w4, #0xdb11             ; =56081
+1b68:      	movk	w4, #0xb830, lsl #16
+1b6c:      	mul	w4, w3, w4
+1b70:      	lsr	w3, w4, #13
+1b74:      	eor	w3, w3, w4, lsl #7
+1b78:      	lsr	w5, w3, #8
+1b7c:      	ldr	w4, [sp, #0xf0]
+1b80:      	ldr	w6, [sp, #0xf0]
+1b84:      	mov	w3, #0xa847             ; =43079
+1b88:      	movk	w3, #0xb619, lsl #16
+1b8c:      	eor	w3, w4, w3
+1b90:      	mov	w7, #0x9a43             ; =39491
+1b94:      	movk	w7, #0x24c5, lsl #16
+1b98:      	eor	w7, w6, w7
+1b9c:      	eor	w3, w3, w7
+1ba0:      	eor	w4, w4, w6
+1ba4:      	mov	w6, #0xb6a3             ; =46755
+1ba8:      	movk	w6, #0x377d, lsl #16
+1bac:      	mul	w4, w4, w6
+1bb0:      	add	w3, w3, w4
+1bb4:      	ldr	w6, [sp, #0xf0]
+1bb8:      	ldr	w7, [sp, #0xf0]
+1bbc:      	mov	w4, #0x1952             ; =6482
+1bc0:      	movk	w4, #0xf775, lsl #16
+1bc4:      	eor	w4, w6, w4
+1bc8:      	mov	w19, #0x4edf            ; =20191
+1bcc:      	movk	w19, #0xd947, lsl #16
+1bd0:      	eor	w19, w7, w19
+1bd4:      	eor	w4, w4, w19
+1bd8:      	eor	w6, w6, w7
+1bdc:      	mov	w7, #0xb13              ; =2835
+1be0:      	movk	w7, #0xd1b, lsl #16
+1be4:      	mul	w6, w6, w7
+1be8:      	add	w4, w4, w6
+1bec:      	ands	w5, w5, #0x1
+1bf0:      	csel	w3, w3, w4, eq
+1bf4:      	ldr	x5, [sp, #0xe0]
+1bf8:      	ldr	x4, [sp, #0xd8]
+1bfc:      	ldr	w6, [sp, #0xf0]
+1c00:      	ldr	w7, [sp, #0xf0]
+1c04:      	mov	w20, #0x7963            ; =31075
+1c08:      	movk	w20, #0xf6ed, lsl #16
+1c0c:      	eor	w6, w6, w20
+1c10:      	mov	w19, #0x176b            ; =5995
+1c14:      	movk	w19, #0x7cb2, lsl #16
+1c18:      	mul	w21, w6, w19
+1c1c:      	lsr	w6, w21, #13
+1c20:      	eor	w6, w6, w21, lsl #7
+1c24:      	eor	w7, w7, w20
+1c28:      	mul	w19, w7, w19
+1c2c:      	lsr	w7, w19, #13
+1c30:      	eor	w7, w7, w19, lsl #7
+1c34:      	add	w7, w7, #0x1
+1c38:      	subs	w6, w6, w7
+1c3c:      	csel	x4, x4, x5, eq
+1c40:      	ldr	w5, [sp, #0xf0]
+1c44:      	ldr	w6, [sp, #0xf0]
+1c48:      	eor	w5, w5, w6
+1c4c:      	str	w3, [x4, w5, uxtw]
+1c50:      	str	w2, [sp, #0x60]
+1c54:      	str	w1, [sp, #0x64]
+1c58:      	str	w0, [sp, #0x68]
+1c5c:      	str	w17, [sp, #0x6c]
+1c60:      	str	w16, [sp, #0x70]
+1c64:      	str	w15, [sp, #0x74]
+1c68:      	str	w14, [sp, #0x78]
+1c6c:      	str	w13, [sp, #0x7c]
+1c70:      	str	w12, [sp, #0x80]
+1c74:      	str	w11, [sp, #0x84]
+1c78:      	str	w10, [sp, #0x88]
+1c7c:      	str	w9, [sp, #0x8c]
+1c80:      	str	w8, [sp, #0x90]
+1c84:      	b	0x2408 <ltmp0+0x2408>
+1c88:      	ldr	w10, [sp, #0x38]
+1c8c:      	ldr	w11, [sp, #0x34]
+1c90:      	ldr	w12, [sp, #0x30]
+1c94:      	ldr	w13, [sp, #0x2c]
+1c98:      	ldr	w14, [sp, #0x28]
+1c9c:      	ldr	w15, [sp, #0x24]
+1ca0:      	ldr	w16, [sp, #0x20]
+1ca4:      	ldr	w17, [sp, #0x1c]
+1ca8:      	ldr	w0, [sp, #0x18]
+1cac:      	ldr	w1, [sp, #0x14]
+1cb0:      	ldr	w2, [sp, #0x10]
+1cb4:      	ldr	w19, [sp, #0x50]
+1cb8:      	add	x8, sp, #0xff
+1cbc:      	and	w8, w8, #0x3
+1cc0:      	add	w8, w8, #0x1
+1cc4:      	str	w8, [sp, #0xc8]
+1cc8:      	ldr	w8, [sp, #0xc8]
+1ccc:      	ldr	w3, [sp, #0xf0]
+1cd0:      	ldr	w4, [sp, #0xf0]
+1cd4:      	mov	w9, #0x76c9             ; =30409
+1cd8:      	movk	w9, #0x4fd9, lsl #16
+1cdc:      	eor	w9, w3, w9
+1ce0:      	mov	w5, #0xd1d              ; =3357
+1ce4:      	movk	w5, #0xd9, lsl #16
+1ce8:      	eor	w5, w4, w5
+1cec:      	eor	w9, w9, w5
+1cf0:      	eor	w3, w3, w4
+1cf4:      	mov	w4, #0xd5               ; =213
+1cf8:      	movk	w4, #0x8319, lsl #16
+1cfc:      	mul	w3, w3, w4
+1d00:      	add	w9, w9, w3
+1d04:      	ldr	x4, [sp, #0xe0]
+1d08:      	ldr	x3, [sp, #0xd8]
+1d0c:      	ldr	w5, [sp, #0xf0]
+1d10:      	ldr	w6, [sp, #0xf0]
+1d14:      	mov	w7, #0x6229             ; =25129
+1d18:      	movk	w7, #0xc7ae, lsl #16
+1d1c:      	eor	w20, w5, w7
+1d20:      	add	w5, w20, w19
+1d24:      	eor	w20, w20, w5
+1d28:      	mul	w20, w20, w19
+1d2c:      	add	w5, w5, w20
+1d30:      	eor	w7, w6, w7
+1d34:      	add	w6, w7, w19
+1d38:      	eor	w7, w7, w6
+1d3c:      	mul	w7, w7, w19
+1d40:      	add	w6, w6, w7
+1d44:      	add	w6, w6, #0x1
+1d48:      	subs	w5, w5, w6
+1d4c:      	csel	x3, x3, x4, eq
+1d50:      	ldr	w4, [sp, #0xf0]
+1d54:      	ldr	w5, [sp, #0xf0]
+1d58:      	eor	w4, w4, w5
+1d5c:      	str	w9, [x3, w4, uxtw]
+1d60:      	mov	w9, #0x0                ; =0
+1d64:      	str	w2, [sp, #0x60]
+1d68:      	str	w1, [sp, #0x64]
+1d6c:      	str	w0, [sp, #0x68]
+1d70:      	str	w17, [sp, #0x6c]
+1d74:      	str	w16, [sp, #0x70]
+1d78:      	str	w15, [sp, #0x74]
+1d7c:      	str	w14, [sp, #0x78]
+1d80:      	str	w13, [sp, #0x7c]
+1d84:      	str	w12, [sp, #0x80]
+1d88:      	str	w11, [sp, #0x84]
+1d8c:      	str	w10, [sp, #0x88]
+1d90:      	str	w9, [sp, #0x8c]
+1d94:      	str	w8, [sp, #0x90]
+1d98:      	b	0x2408 <ltmp0+0x2408>
+1d9c:      	ldr	w8, [sp, #0x40]
+1da0:      	ldr	w10, [sp, #0x38]
+1da4:      	ldr	w11, [sp, #0x34]
+1da8:      	ldr	w12, [sp, #0x30]
+1dac:      	ldr	w13, [sp, #0x2c]
+1db0:      	ldr	w14, [sp, #0x28]
+1db4:      	ldr	w15, [sp, #0x24]
+1db8:      	ldr	w16, [sp, #0x20]
+1dbc:      	ldr	w17, [sp, #0x1c]
+1dc0:      	ldr	w0, [sp, #0x18]
+1dc4:      	ldr	w1, [sp, #0x14]
+1dc8:      	ldr	w2, [sp, #0x10]
+1dcc:      	ldr	w9, [sp, #0x3c]
+1dd0:      	ldr	w3, [sp, #0x94]
+1dd4:      	ldr	w3, [sp, #0x94]
+1dd8:      	ldr	w3, [sp, #0x94]
+1ddc:      	add	w9, w9, #0x1
+1de0:      	str	w9, [sp, #0xcc]
+1de4:      	ldr	w5, [sp, #0xcc]
+1de8:      	ldr	w9, [sp, #0xcc]
+1dec:      	ldr	w4, [sp, #0xf0]
+1df0:      	ldr	w6, [sp, #0xf0]
+1df4:      	mov	w3, #0x4688             ; =18056
+1df8:      	movk	w3, #0x857a, lsl #16
+1dfc:      	eor	w3, w4, w3
+1e00:      	mov	w7, #0x3d5c             ; =15708
+1e04:      	movk	w7, #0xca7a, lsl #16
+1e08:      	eor	w7, w6, w7
+1e0c:      	eor	w3, w3, w7
+1e10:      	eor	w4, w4, w6
+1e14:      	mov	w6, #0x99e5             ; =39397
+1e18:      	movk	w6, #0x7668, lsl #16
+1e1c:      	mul	w4, w4, w6
+1e20:      	add	w3, w3, w4
+1e24:      	ldr	w6, [sp, #0xf0]
+1e28:      	ldr	w7, [sp, #0xf0]
+1e2c:      	mov	w4, #0x9928             ; =39208
+1e30:      	movk	w4, #0xf247, lsl #16
+1e34:      	eor	w4, w6, w4
+1e38:      	mov	w19, #0xe3f8            ; =58360
+1e3c:      	movk	w19, #0x1c81, lsl #16
+1e40:      	eor	w19, w7, w19
+1e44:      	eor	w4, w4, w19
+1e48:      	eor	w6, w6, w7
+1e4c:      	mov	w7, #0x6cdb             ; =27867
+1e50:      	movk	w7, #0x6717, lsl #16
+1e54:      	mul	w6, w6, w7
+1e58:      	add	w4, w4, w6
+1e5c:      	subs	w5, w5, w8
+1e60:      	csel	w3, w3, w4, lo
+1e64:      	ldr	x5, [sp, #0xe0]
+1e68:      	ldr	x4, [sp, #0xd8]
+1e6c:      	ldr	w6, [sp, #0xf0]
+1e70:      	ldr	w19, [sp, #0xf0]
+1e74:      	mov	w21, #0x51e2            ; =20962
+1e78:      	movk	w21, #0xf10d, lsl #16
+1e7c:      	eor	w20, w6, w21
+1e80:      	mov	w7, #0x6bd4             ; =27604
+1e84:      	movk	w7, #0x9946, lsl #16
+1e88:      	add	w6, w20, w7
+1e8c:      	eor	w22, w20, w6
+1e90:      	mov	w20, #0x6bd5            ; =27605
+1e94:      	movk	w20, #0x9946, lsl #16
+1e98:      	mul	w22, w22, w20
+1e9c:      	add	w6, w6, w22
+1ea0:      	eor	w19, w19, w21
+1ea4:      	add	w7, w19, w7
+1ea8:      	eor	w19, w19, w7
+1eac:      	mul	w19, w19, w20
+1eb0:      	add	w7, w7, w19
+1eb4:      	add	w7, w7, #0x1
+1eb8:      	subs	w6, w6, w7
+1ebc:      	csel	x4, x4, x5, eq
+1ec0:      	ldr	w5, [sp, #0xf0]
+1ec4:      	ldr	w6, [sp, #0xf0]
+1ec8:      	eor	w5, w5, w6
+1ecc:      	str	w3, [x4, w5, uxtw]
+1ed0:      	str	w2, [sp, #0x60]
+1ed4:      	str	w1, [sp, #0x64]
+1ed8:      	str	w0, [sp, #0x68]
+1edc:      	str	w17, [sp, #0x6c]
+1ee0:      	str	w16, [sp, #0x70]
+1ee4:      	str	w15, [sp, #0x74]
+1ee8:      	str	w14, [sp, #0x78]
+1eec:      	str	w13, [sp, #0x7c]
+1ef0:      	str	w12, [sp, #0x80]
+1ef4:      	str	w11, [sp, #0x84]
+1ef8:      	str	w10, [sp, #0x88]
+1efc:      	str	w9, [sp, #0x8c]
+1f00:      	str	w8, [sp, #0x90]
+1f04:      	b	0x2408 <ltmp0+0x2408>
+1f08:      	ldr	w8, [sp, #0x40]
+1f0c:      	ldr	w9, [sp, #0x3c]
+1f10:      	ldr	w10, [sp, #0x38]
+1f14:      	ldr	w11, [sp, #0x34]
+1f18:      	ldr	w12, [sp, #0x30]
+1f1c:      	ldr	w13, [sp, #0x2c]
+1f20:      	ldr	w14, [sp, #0x28]
+1f24:      	ldr	w15, [sp, #0x24]
+1f28:      	ldr	w16, [sp, #0x20]
+1f2c:      	ldr	w17, [sp, #0x1c]
+1f30:      	ldr	w0, [sp, #0x18]
+1f34:      	ldr	w1, [sp, #0x14]
+1f38:      	ldr	w2, [sp, #0x10]
+1f3c:      	ldr	w3, [sp, #0x94]
+1f40:      	ldr	w3, [sp, #0x94]
+1f44:      	ldr	w3, [sp, #0x94]
+1f48:      	ldr	w4, [sp, #0xf0]
+1f4c:      	ldr	w5, [sp, #0xf0]
+1f50:      	mov	w3, #0x3b1b             ; =15131
+1f54:      	movk	w3, #0xc5e7, lsl #16
+1f58:      	eor	w3, w4, w3
+1f5c:      	mov	w6, #0x91f              ; =2335
+1f60:      	movk	w6, #0x573b, lsl #16
+1f64:      	eor	w6, w5, w6
+1f68:      	eor	w3, w3, w6
+1f6c:      	eor	w4, w4, w5
+1f70:      	mov	w5, #0xf53d             ; =62781
+1f74:      	movk	w5, #0xd2ad, lsl #16
+1f78:      	mul	w4, w4, w5
+1f7c:      	add	w3, w3, w4
+1f80:      	ldr	x5, [sp, #0xe0]
+1f84:      	ldr	x4, [sp, #0xd8]
+1f88:      	ldr	w6, [sp, #0xf0]
+1f8c:      	ldr	w7, [sp, #0xf0]
+1f90:      	mov	w20, #0x37a1            ; =14241
+1f94:      	movk	w20, #0x9250, lsl #16
+1f98:      	eor	w6, w6, w20
+1f9c:      	mov	w19, #0xd659            ; =54873
+1fa0:      	movk	w19, #0xea65, lsl #16
+1fa4:      	mul	w21, w6, w19
+1fa8:      	lsr	w6, w21, #13
+1fac:      	eor	w6, w6, w21, lsl #7
+1fb0:      	eor	w7, w7, w20
+1fb4:      	mul	w19, w7, w19
+1fb8:      	lsr	w7, w19, #13
+1fbc:      	eor	w7, w7, w19, lsl #7
+1fc0:      	add	w7, w7, #0x1
+1fc4:      	subs	w6, w6, w7
+1fc8:      	csel	x4, x4, x5, eq
+1fcc:      	ldr	w5, [sp, #0xf0]
+1fd0:      	ldr	w6, [sp, #0xf0]
+1fd4:      	eor	w5, w5, w6
+1fd8:      	str	w3, [x4, w5, uxtw]
+1fdc:      	str	w2, [sp, #0x60]
+1fe0:      	str	w1, [sp, #0x64]
+1fe4:      	str	w0, [sp, #0x68]
+1fe8:      	str	w17, [sp, #0x6c]
+1fec:      	str	w16, [sp, #0x70]
+1ff0:      	str	w15, [sp, #0x74]
+1ff4:      	str	w14, [sp, #0x78]
+1ff8:      	str	w13, [sp, #0x7c]
+1ffc:      	str	w12, [sp, #0x80]
+2000:      	str	w11, [sp, #0x84]
+2004:      	str	w10, [sp, #0x88]
+2008:      	str	w9, [sp, #0x8c]
+200c:      	str	w8, [sp, #0x90]
+2010:      	b	0x2408 <ltmp0+0x2408>
+2014:      	ldr	w0, [sp, #0xf8]
+2018:      	ldp	x20, x19, [sp, #0x120]
+201c:      	ldp	x22, x21, [sp, #0x110]
+2020:      	ldp	x28, x27, [sp, #0x100]
+2024:      	add	sp, sp, #0x130
+2028:      	ret
+202c:      	ldr	x9, [sp, #0xe0]
+2030:      	ldr	x8, [sp, #0xd8]
+2034:      	ldr	w10, [sp, #0xf0]
+2038:      	ldr	w11, [sp, #0xf0]
+203c:      	mov	w13, #0x3854            ; =14420
+2040:      	movk	w13, #0x9aab, lsl #16
+2044:      	eor	w10, w10, w13
+2048:      	mov	w12, #0x9fd             ; =2557
+204c:      	movk	w12, #0x71f1, lsl #16
+2050:      	mul	w14, w10, w12
+2054:      	lsr	w10, w14, #13
+2058:      	eor	w10, w10, w14, lsl #7
+205c:      	eor	w11, w11, w13
+2060:      	mul	w12, w11, w12
+2064:      	lsr	w11, w12, #13
+2068:      	eor	w11, w11, w12, lsl #7
+206c:      	add	w11, w11, #0x1
+2070:      	subs	w10, w10, w11
+2074:      	csel	x8, x8, x9, eq
+2078:      	ldr	w9, [sp, #0xf0]
+207c:      	ldr	w10, [sp, #0xf0]
+2080:      	eor	w9, w9, w10
+2084:      	ldr	w8, [x8, w9, uxtw]
+2088:      	mov	w9, #0xd0cd             ; =53453
+208c:      	movk	w9, #0xc426, lsl #16
+2090:      	eor	w8, w8, w9
+2094:      	mov	w9, #0xa54b             ; =42315
+2098:      	movk	w9, #0x179c, lsl #16
+209c:      	mul	w8, w8, w9
+20a0:      	mov	w9, #0xa560             ; =42336
+20a4:      	movk	w9, #0x6586, lsl #16
+20a8:      	add	w9, w8, w9
+20ac:      	lsr	w8, w9, #12
+20b0:      	orr	w8, w8, w9, lsl #20
+20b4:      	mov	w9, #0x41de             ; =16862
+20b8:      	movk	w9, #0x6bc6, lsl #16
+20bc:      	eor	w8, w8, w9
+20c0:      	str	w8, [sp, #0xc]
+20c4:      	mov	w9, #0x1a5f             ; =6751
+20c8:      	movk	w9, #0xa1b1, lsl #16
+20cc:      	subs	w8, w8, w9
+20d0:      	b.eq	0xe8c <ltmp0+0xe8c>
+20d4:      	b	0x20d8 <ltmp0+0x20d8>
+20d8:      	ldr	w8, [sp, #0xc]
+20dc:      	mov	w9, #0x9050             ; =36944
+20e0:      	movk	w9, #0xa3a8, lsl #16
+20e4:      	subs	w8, w8, w9
+20e8:      	b.eq	0xc64 <ltmp0+0xc64>
+20ec:      	b	0x20f0 <ltmp0+0x20f0>
+20f0:      	ldr	w8, [sp, #0xc]
+20f4:      	mov	w9, #0x3b4c             ; =15180
+20f8:      	movk	w9, #0xa636, lsl #16
+20fc:      	subs	w8, w8, w9
+2100:      	b.eq	0x1f08 <ltmp0+0x1f08>
+2104:      	b	0x2108 <ltmp0+0x2108>
+2108:      	ldr	w8, [sp, #0xc]
+210c:      	mov	w9, #0x2abb             ; =10939
+2110:      	movk	w9, #0xd083, lsl #16
+2114:      	subs	w8, w8, w9
+2118:      	b.eq	0x19b4 <ltmp0+0x19b4>
+211c:      	b	0x2120 <ltmp0+0x2120>
+2120:      	ldr	w8, [sp, #0xc]
+2124:      	mov	w9, #0x829c             ; =33436
+2128:      	movk	w9, #0xe6c3, lsl #16
+212c:      	subs	w8, w8, w9
+2130:      	b.eq	0xd80 <ltmp0+0xd80>
+2134:      	b	0x2138 <ltmp0+0x2138>
+2138:      	ldr	w8, [sp, #0xc]
+213c:      	mov	w9, #0x3c58             ; =15448
+2140:      	movk	w9, #0xfecd, lsl #16
+2144:      	subs	w8, w8, w9
+2148:      	b.eq	0x714 <ltmp0+0x714>
+214c:      	b	0x2150 <ltmp0+0x2150>
+2150:      	ldr	w8, [sp, #0xc]
+2154:      	mov	w9, #0xbab6             ; =47798
+2158:      	movk	w9, #0x39c3, lsl #16
+215c:      	subs	w8, w8, w9
+2160:      	b.eq	0x1c88 <ltmp0+0x1c88>
+2164:      	b	0x2168 <ltmp0+0x2168>
+2168:      	ldr	w8, [sp, #0xc]
+216c:      	mov	w9, #0x1f88             ; =8072
+2170:      	movk	w9, #0x4c12, lsl #16
+2174:      	subs	w8, w8, w9
+2178:      	b.eq	0x36c <ltmp0+0x36c>
+217c:      	b	0x2180 <ltmp0+0x2180>
+2180:      	ldr	w8, [sp, #0xc]
+2184:      	mov	w9, #0x371b             ; =14107
+2188:      	movk	w9, #0x52ed, lsl #16
+218c:      	subs	w8, w8, w9
+2190:      	b.eq	0x1000 <ltmp0+0x1000>
+2194:      	b	0x2198 <ltmp0+0x2198>
+2198:      	b	0xaf8 <ltmp0+0xaf8>
+219c:      	ldr	w13, [sp, #0x48]
+21a0:      	ldr	x9, [sp, #0xe0]
+21a4:      	ldr	x8, [sp, #0xd8]
+21a8:      	ldr	w10, [sp, #0xf0]
+21ac:      	ldr	w11, [sp, #0xf0]
+21b0:      	mov	w12, #0xc066            ; =49254
+21b4:      	movk	w12, #0x9777, lsl #16
+21b8:      	eor	w14, w10, w12
+21bc:      	add	w10, w14, w13
+21c0:      	eor	w14, w14, w10
+21c4:      	mul	w14, w14, w13
+21c8:      	add	w10, w10, w14
+21cc:      	eor	w12, w11, w12
+21d0:      	add	w11, w12, w13
+21d4:      	eor	w12, w12, w11
+21d8:      	mul	w12, w12, w13
+21dc:      	add	w11, w11, w12
+21e0:      	add	w11, w11, #0x1
+21e4:      	subs	w10, w10, w11
+21e8:      	csel	x8, x8, x9, eq
+21ec:      	ldr	w9, [sp, #0xf0]
+21f0:      	ldr	w10, [sp, #0xf0]
+21f4:      	eor	w9, w9, w10
+21f8:      	ldr	w8, [x8, w9, uxtw]
+21fc:      	mov	w9, #0x477a             ; =18298
+2200:      	movk	w9, #0xa1ee, lsl #16
+2204:      	eor	w8, w8, w9
+2208:      	mov	w9, #0x77c9             ; =30665
+220c:      	movk	w9, #0x23cf, lsl #16
+2210:      	mul	w8, w8, w9
+2214:      	mov	w9, #0xa622             ; =42530
+2218:      	movk	w9, #0xca7a, lsl #16
+221c:      	add	w9, w8, w9
+2220:      	lsr	w8, w9, #2
+2224:      	orr	w8, w8, w9, lsl #30
+2228:      	mov	w9, #0x73d6             ; =29654
+222c:      	movk	w9, #0x74bf, lsl #16
+2230:      	eor	w8, w8, w9
+2234:      	str	w8, [sp, #0x8]
+2238:      	mov	w9, #0xc6fd             ; =50941
+223c:      	movk	w9, #0xc1de, lsl #16
+2240:      	subs	w8, w8, w9
+2244:      	b.eq	0x1620 <ltmp0+0x1620>
+2248:      	b	0x224c <ltmp0+0x224c>
+224c:      	ldr	w8, [sp, #0x8]
+2250:      	mov	w9, #0xa0c3             ; =41155
+2254:      	movk	w9, #0xe167, lsl #16
+2258:      	subs	w8, w8, w9
+225c:      	b.eq	0x149c <ltmp0+0x149c>
+2260:      	b	0x2264 <ltmp0+0x2264>
+2264:      	ldr	w8, [sp, #0x8]
+2268:      	mov	w9, #0xb5c5             ; =46533
+226c:      	movk	w9, #0xf1ab, lsl #16
+2270:      	subs	w8, w8, w9
+2274:      	b.eq	0x1b18 <ltmp0+0x1b18>
+2278:      	b	0x227c <ltmp0+0x227c>
+227c:      	ldr	w8, [sp, #0x8]
+2280:      	mov	w9, #0xd45e             ; =54366
+2284:      	movk	w9, #0x3b01, lsl #16
+2288:      	subs	w8, w8, w9
+228c:      	b.eq	0x1388 <ltmp0+0x1388>
+2290:      	b	0x2294 <ltmp0+0x2294>
+2294:      	ldr	w8, [sp, #0x8]
+2298:      	mov	w9, #0xb8e6             ; =47334
+229c:      	movk	w9, #0x4ba4, lsl #16
+22a0:      	subs	w8, w8, w9
+22a4:      	b.eq	0x1d9c <ltmp0+0x1d9c>
+22a8:      	b	0x22ac <ltmp0+0x22ac>
+22ac:      	ldr	w8, [sp, #0x8]
+22b0:      	mov	w9, #0x6dd2             ; =28114
+22b4:      	movk	w9, #0x5f99, lsl #16
+22b8:      	subs	w8, w8, w9
+22bc:      	b.eq	0x2014 <ltmp0+0x2014>
+22c0:      	b	0x22c4 <ltmp0+0x22c4>
+22c4:      	b	0x127c <ltmp0+0x127c>
+22c8:      	ldr	x9, [sp, #0xe0]
+22cc:      	ldr	x8, [sp, #0xd8]
+22d0:      	ldr	w10, [sp, #0xf0]
+22d4:      	ldr	w11, [sp, #0xf0]
+22d8:      	mov	w13, #0xcf74            ; =53108
+22dc:      	movk	w13, #0x13af, lsl #16
+22e0:      	eor	w10, w10, w13
+22e4:      	mov	w12, #0xb00d            ; =45069
+22e8:      	movk	w12, #0xd463, lsl #16
+22ec:      	mul	w14, w10, w12
+22f0:      	lsr	w10, w14, #13
+22f4:      	eor	w10, w10, w14, lsl #7
+22f8:      	eor	w11, w11, w13
+22fc:      	mul	w12, w11, w12
+2300:      	lsr	w11, w12, #13
+2304:      	eor	w11, w11, w12, lsl #7
+2308:      	add	w11, w11, #0x1
+230c:      	subs	w10, w10, w11
+2310:      	csel	x8, x8, x9, eq
+2314:      	ldr	w9, [sp, #0xf0]
+2318:      	ldr	w10, [sp, #0xf0]
+231c:      	eor	w9, w9, w10
+2320:      	ldr	w8, [x8, w9, uxtw]
+2324:      	mov	w9, #0x76d5             ; =30421
+2328:      	movk	w9, #0x8b1c, lsl #16
+232c:      	eor	w8, w8, w9
+2330:      	mov	w9, #0x1149             ; =4425
+2334:      	movk	w9, #0x7ad, lsl #16
+2338:      	mul	w8, w8, w9
+233c:      	mov	w9, #0x44c7             ; =17607
+2340:      	movk	w9, #0x1c3f, lsl #16
+2344:      	add	w9, w8, w9
+2348:      	lsr	w8, w9, #12
+234c:      	orr	w8, w8, w9, lsl #20
+2350:      	mov	w9, #0xc597             ; =50583
+2354:      	movk	w9, #0x4b9d, lsl #16
+2358:      	eor	w8, w8, w9
+235c:      	str	w8, [sp, #0x4]
+2360:      	mov	w9, #0x29a1             ; =10657
+2364:      	movk	w9, #0x9d09, lsl #16
+2368:      	subs	w8, w8, w9
+236c:      	b.eq	0x480 <ltmp0+0x480>
+2370:      	b	0x2374 <ltmp0+0x2374>
+2374:      	ldr	w8, [sp, #0x4]
+2378:      	mov	w9, #0xadaf             ; =44463
+237c:      	movk	w9, #0x9e22, lsl #16
+2380:      	subs	w8, w8, w9
+2384:      	b.eq	0x1120 <ltmp0+0x1120>
+2388:      	b	0x238c <ltmp0+0x238c>
+238c:      	ldr	w8, [sp, #0x4]
+2390:      	mov	w9, #0xce0a             ; =52746
+2394:      	movk	w9, #0xa109, lsl #16
+2398:      	subs	w8, w8, w9
+239c:      	b.eq	0x1d8 <ltmp0+0x1d8>
+23a0:      	b	0x23a4 <ltmp0+0x23a4>
+23a4:      	ldr	w8, [sp, #0x4]
+23a8:      	mov	w9, #0xdebb             ; =57019
+23ac:      	movk	w9, #0xa2ef, lsl #16
+23b0:      	subs	w8, w8, w9
+23b4:      	b.eq	0x5ec <ltmp0+0x5ec>
+23b8:      	b	0x23bc <ltmp0+0x23bc>
+23bc:      	ldr	w8, [sp, #0x4]
+23c0:      	mov	w9, #0x50e2             ; =20706
+23c4:      	movk	w9, #0xd8b7, lsl #16
+23c8:      	subs	w8, w8, w9
+23cc:      	b.eq	0x9e8 <ltmp0+0x9e8>
+23d0:      	b	0x23d4 <ltmp0+0x23d4>
+23d4:      	ldr	w8, [sp, #0x4]
+23d8:      	mov	w9, #0x686f             ; =26735
+23dc:      	movk	w9, #0x314e, lsl #16
+23e0:      	subs	w8, w8, w9
+23e4:      	b.eq	0x1730 <ltmp0+0x1730>
+23e8:      	b	0x23ec <ltmp0+0x23ec>
+23ec:      	ldr	w8, [sp, #0x4]
+23f0:      	mov	w9, #0x2ab1             ; =10929
+23f4:      	movk	w9, #0x3fb1, lsl #16
+23f8:      	subs	w8, w8, w9
+23fc:      	b.eq	0x1898 <ltmp0+0x1898>
+2400:      	b	0x2404 <ltmp0+0x2404>
+2404:      	b	0x874 <ltmp0+0x874>
+2408:      	ldr	w8, [sp, #0x60]
+240c:      	ldr	w9, [sp, #0x64]
+2410:      	ldr	w10, [sp, #0x68]
+2414:      	ldr	w11, [sp, #0x6c]
+2418:      	ldr	w12, [sp, #0x70]
+241c:      	ldr	w13, [sp, #0x74]
+2420:      	ldr	w14, [sp, #0x78]
+2424:      	ldr	w15, [sp, #0x7c]
+2428:      	ldr	w16, [sp, #0x80]
+242c:      	ldr	w17, [sp, #0x84]
+2430:      	ldr	w0, [sp, #0x88]
+2434:      	ldr	w1, [sp, #0x8c]
+2438:      	ldr	w2, [sp, #0x90]
+243c:      	str	w2, [sp, #0x40]
+2440:      	str	w1, [sp, #0x3c]
+2444:      	str	w0, [sp, #0x38]
+2448:      	str	w17, [sp, #0x34]
+244c:      	str	w16, [sp, #0x30]
+2450:      	str	w15, [sp, #0x2c]
+2454:      	str	w14, [sp, #0x28]
+2458:      	str	w13, [sp, #0x24]
+245c:      	str	w12, [sp, #0x20]
+2460:      	str	w11, [sp, #0x1c]
+2464:      	str	w10, [sp, #0x18]
+2468:      	str	w9, [sp, #0x14]
+246c:      	str	w8, [sp, #0x10]
+2470:      	ldr	x9, [sp, #0xe0]
+2474:      	ldr	x8, [sp, #0xd8]
+2478:      	ldr	w10, [sp, #0xf0]
+247c:      	ldr	w11, [sp, #0xf0]
+2480:      	mov	w13, #0x9f6f            ; =40815
+2484:      	movk	w13, #0x2863, lsl #16
+2488:      	eor	w10, w10, w13
+248c:      	mov	w12, #0x9b95            ; =39829
+2490:      	movk	w12, #0x4bd3, lsl #16
+2494:      	mul	w14, w10, w12
+2498:      	lsr	w10, w14, #13
+249c:      	eor	w10, w10, w14, lsl #7
+24a0:      	eor	w11, w11, w13
+24a4:      	mul	w12, w11, w12
+24a8:      	lsr	w11, w12, #13
+24ac:      	eor	w11, w11, w12, lsl #7
+24b0:      	add	w11, w11, #0x1
+24b4:      	subs	w10, w10, w11
+24b8:      	csel	x8, x8, x9, eq
+24bc:      	ldr	w9, [sp, #0xf0]
+24c0:      	ldr	w10, [sp, #0xf0]
+24c4:      	eor	w9, w9, w10
+24c8:      	ldr	w8, [x8, w9, uxtw]
+24cc:      	mov	w9, #0xae7b             ; =44667
+24d0:      	movk	w9, #0x8bda, lsl #16
+24d4:      	eor	w8, w8, w9
+24d8:      	mov	w9, #0x5ce5             ; =23781
+24dc:      	movk	w9, #0x81f6, lsl #16
+24e0:      	mul	w8, w8, w9
+24e4:      	mov	w9, #0x1987             ; =6535
+24e8:      	movk	w9, #0x43f3, lsl #16
+24ec:      	add	w8, w8, w9
+24f0:      	mov	w10, #0x3               ; =3
+24f4:      	udiv	w9, w8, w10
+24f8:      	mul	w9, w9, w10
+24fc:      	subs	w8, w8, w9
+2500:      	str	w8, [sp]
+2504:      	cbz	w8, 0x202c <ltmp0+0x202c>
+2508:      	b	0x250c <ltmp0+0x250c>
+250c:      	ldr	w8, [sp]
+2510:      	subs	w8, w8, #0x1
+2514:      	b.eq	0x219c <ltmp0+0x219c>
+2518:      	b	0x251c <ltmp0+0x251c>
+251c:      	b	0x22c8 <ltmp0+0x22c8>
+2520:      	sub	sp, sp, #0x20
+2524:      	stp	x29, x30, [sp, #0x10]
+2528:      	adrp	x8, 0x2000 <ltmp0+0x2000>
+252c:      	ldr	w0, [x8]
+2530:      	mov	w1, #0x13               ; =19
+2534:      	bl	0x2534 <_main+0x14>
+2538:      	str	w0, [sp, #0xc]
+253c:      	adrp	x8, 0x2000 <ltmp0+0x2000>
+2540:      	str	w0, [x8]
+2544:      	mov	x9, sp
+2548:      	mov	x8, x0
+254c:      	str	x8, [x9]
+2550:      	adrp	x0, 0x2000 <ltmp0+0x2000>
+2554:      	add	x0, x0, #0x0
+2558:      	bl	0x2558 <_main+0x38>
+255c:      	ldr	w0, [sp, #0xc]
+2560:      	subs	w8, w0, #0xad
+2564:      	cset	w0, eq
+2568:      	ldp	x29, x30, [sp, #0x10]
+256c:      	add	sp, sp, #0x20
+2570:      	ret

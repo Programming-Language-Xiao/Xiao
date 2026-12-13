@@ -1,4 +1,10 @@
-# macOS ARM64：待中枢推送/手动执行
+# macOS ARM64：run49102044904通过并回填
+
+## 最新有效结果
+
+[run49102044904](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/49102044904)，attempt1，head bf493771c0c35ea03aa52b37529da60f0014ea8d，中枢报告success。artifact名ollvm23-macos-arm64-49102044904-1，本地从中枢下载目录核验原manifest每个文件大小/SHA256并回填macos/；manifest摘要和工具/源码身份见macos-validation.json。真实96/96、最小32/32、effect32/32，failures=[]；各缺插件exit=1且零新IR/无后端调用；28个effect非空配置后端和后普通优化指令流均不同，语义一致。macOS HTTP/TLS/取消/关闭未跑。
+
+下述422、run49101437958及“待重新dispatch”文字保留为当时历史，不代表最新状态。macOS实际有限语义已通过；产品来源许可、完整发布退出条件仍未签收。
 
 ## run 49101437958：Bash空数组修复
 
@@ -26,4 +32,4 @@ run-host.sh调用未修改的核心协议生成macOS真实控制流/能力拒绝
 
 下载 `ollvm23-macos-arm64-<run_id>-<attempt>` artifact到外部临时目录，校验sha256.json；把小日志和摘要回填本目录macos/，保持SDK/对象/EXE在仓库外。回填同时登记run URL、job结论、attempt、GITHUB_SHA/REF、ImageVersion、Xcode/SDK、三套矩阵summary、缺插件失败记录、工具/插件/Runtime摘要、逐pass effectiveness、失败尝试。失败记录不能删去或改写成通过；修复探针须另一次run/attempt。
 
-当前待回填：已知run_id=49101437958、Prepare失败，完整run URL/artifact仍待中枢提供，macos_actual_semantics=false。TLS、HTTP及取消/关闭不在macOS此初始CI覆盖内，不能从Linux结果外推。
+历史失败run_id=49101437958的Prepare失败仍保留。当前有效run_id=49102044904，macos_actual_semantics=true仅指本次控制流/能力/除零有限矩阵；TLS、HTTP及取消/关闭不在macOS此初始CI覆盖内，不能从Linux结果外推。

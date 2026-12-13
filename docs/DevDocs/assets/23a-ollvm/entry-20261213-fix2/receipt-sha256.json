@@ -6,8 +6,8 @@
   },
   {
     "path": "candidates.md",
-    "bytes": 1083,
-    "sha256": "0c8e3c51aed45e084d047f3fd6bf118826e74b038690115533e055fedaeaf8e0"
+    "bytes": 1126,
+    "sha256": "7b9309023100326e7ed39a9ba27ebe475206f825274ce4f4c361c8b64ddcee0f"
   },
   {
     "path": "ci-finalize.py",
@@ -41,8 +41,13 @@
   },
   {
     "path": "freeze.md",
-    "bytes": 2133,
-    "sha256": "2e6d904b37041ccf5192c4753a9ce7bf2528894ada5ddbd4b4b5e2fb44c50351"
+    "bytes": 2218,
+    "sha256": "3c7a0327edea5fec0dffa5a161c957dd7e5f9d0895d2c336e0a8658562d3d018"
+  },
+  {
+    "path": "gate-recommendation.md",
+    "bytes": 2168,
+    "sha256": "876212c4eb774e00c82adbd2f3e52ad3ae49b3841c18ff5f6118ee90dcb56e55"
   },
   {
     "path": "generate.py",
@@ -110,9 +115,14 @@
     "sha256": "af140be341127f6e25b78df612e72c04d9cafb0dfe07bf674044789f65774fae"
   },
   {
+    "path": "import-macos.py",
+    "bytes": 3235,
+    "sha256": "116b8a3397367d9338e2e8a1c101e537951856a9897f2e5faa3e7fddf647dc72"
+  },
+  {
     "path": "licenses.md",
-    "bytes": 1949,
-    "sha256": "638c761ed6b15d257fa78f39e4a8b8ad352ba386ed2c0e3e4089b74ae501f8e1"
+    "bytes": 3770,
+    "sha256": "fd421c9951753b08e10d9624eba11cdf95ffad99813e75a29ee9438b6894861d"
   },
   {
     "path": "linux/core-build.log",
@@ -500,9 +510,314 @@
     "sha256": "aca3ed972335767af9a5afc69e75d9fe3813eedff7103674ac7d2985a12daa82"
   },
   {
+    "path": "macos/brew-dependencies.txt",
+    "bytes": 2136,
+    "sha256": "c56e9c6d47775c433b764080ae432bac6ba2d572f0c793b83b010c886ae51606"
+  },
+  {
+    "path": "macos/brew-llvm.json",
+    "bytes": 6504,
+    "sha256": "62b8c89e177aa7f11775d2c1094278c06e0330ed802749393b494121826d8823"
+  },
+  {
+    "path": "macos/CMakeCache.txt",
+    "bytes": 35981,
+    "sha256": "8b16c56cd7cd904149f40b79c7c94b747590ec434faa2367424ad5540770de05"
+  },
+  {
+    "path": "macos/effect/commands.json.gz",
+    "bytes": 169710,
+    "sha256": "b1ad57dee3dd674aa37928b284806a2274f3437f9b45d7dd12d6e6c54f900f41"
+  },
+  {
+    "path": "macos/effect/effectiveness.json",
+    "bytes": 14714,
+    "sha256": "e2b08b05cdba0774740319bbd62c193b9621a37221a7cc6aee784aa18d1e074e"
+  },
+  {
+    "path": "macos/effect/fail-closed.json",
+    "bytes": 117,
+    "sha256": "7bf14d288b7859e091b44678d3578a03b5dd5cf99c91f000b14ec5a6db5fe790"
+  },
+  {
+    "path": "macos/effect/matrix.json",
+    "bytes": 39021,
+    "sha256": "5456a526c85b4f1b932850f370eaa1e6d04155650c587b055396702bd7b59c8c"
+  },
+  {
+    "path": "macos/effect/O0-bcf+sub.asm.txt",
+    "bytes": 20435,
+    "sha256": "141487f257b5dc625e8ff9a75c1be36a63934f1e18f9beafd93df50d69a95b9c"
+  },
+  {
+    "path": "macos/effect/O0-bcf.asm.txt",
+    "bytes": 16355,
+    "sha256": "4626f40d057b4745be780108c6650feceb755f37a18f3aeb39d41bf8296482ef"
+  },
+  {
+    "path": "macos/effect/O0-fla+bcf+sub.asm.txt",
+    "bytes": 163837,
+    "sha256": "d0a76034cd388adf4c8de06183385fbbd200fb790d7a5bf9199a6069772cff64"
+  },
+  {
+    "path": "macos/effect/O0-fla+bcf.asm.txt",
+    "bytes": 159101,
+    "sha256": "26d72af30bf32dcd0c1822fdd4e0a4e087a9406c3927b60ef141f52dd2897b3b"
+  },
+  {
+    "path": "macos/effect/O0-fla+sub.asm.txt",
+    "bytes": 35641,
+    "sha256": "d60e5a17659f3bbc63e36a197456c360bfceed67c60ed2d62332a6a0042b9c90"
+  },
+  {
+    "path": "macos/effect/O0-fla.asm.txt",
+    "bytes": 31343,
+    "sha256": "97fc50e898e3d04f11e1603df53f70ed446436c4922ef4e2c3bfc605b7021d79"
+  },
+  {
+    "path": "macos/effect/O0-sub.asm.txt",
+    "bytes": 7581,
+    "sha256": "c5f3a146a8b0b1c840e53d4bae30f9eace41fae8c954de7cdab030da71b2aa27"
+  },
+  {
+    "path": "macos/effect/O1-bcf+sub.asm.txt",
+    "bytes": 9018,
+    "sha256": "ceeeef05a3553fc111cf145e327d0408433310aa1335f3a178b2f6f151704f38"
+  },
+  {
+    "path": "macos/effect/O1-bcf.asm.txt",
+    "bytes": 5892,
+    "sha256": "0f7c955b137a6fe256d9efdcc348ceaad50dd41d826c099955f2ff1e4687d859"
+  },
+  {
+    "path": "macos/effect/O1-fla+bcf+sub.asm.txt",
+    "bytes": 44360,
+    "sha256": "2e18f2c04cca3e90041ff1e68c7d45f3898b4e402fe817a1d188f46198fe9044"
+  },
+  {
+    "path": "macos/effect/O1-fla+bcf.asm.txt",
+    "bytes": 41348,
+    "sha256": "443990a1e5306ba97f56a6c141124ce8ba54bf03793d796489cf7e70da58c555"
+  },
+  {
+    "path": "macos/effect/O1-fla+sub.asm.txt",
+    "bytes": 16671,
+    "sha256": "d8101b2457af2c41ed2ca3cdafb7dbbcf7f5115408b8f6178648497a3e6bdf8e"
+  },
+  {
+    "path": "macos/effect/O1-fla.asm.txt",
+    "bytes": 13019,
+    "sha256": "12d1472f5074889ee4e5eb89ae81ae24fbe39cb77aa03d67b5e386b7c68cdb7a"
+  },
+  {
+    "path": "macos/effect/O1-sub.asm.txt",
+    "bytes": 5289,
+    "sha256": "315c08ddc452fcde4955b3acb124e69291d580782a4dd54c017f9f95f53039b0"
+  },
+  {
+    "path": "macos/effect/O2-bcf+sub.asm.txt",
+    "bytes": 8985,
+    "sha256": "6923c318e91c3e3cca1b301833ec9c90eba2418a45d02b19128cf52d73c19f41"
+  },
+  {
+    "path": "macos/effect/O2-bcf.asm.txt",
+    "bytes": 5862,
+    "sha256": "139addc1fa93d4c1a1ea727a7cc6893a0a631710e6c9fc7dfb0f4a66a0fbd134"
+  },
+  {
+    "path": "macos/effect/O2-fla+bcf+sub.asm.txt",
+    "bytes": 46460,
+    "sha256": "58e44202eb1023e410958da53e92343493e6409b831a7a034d2b1cce79e1f532"
+  },
+  {
+    "path": "macos/effect/O2-fla+bcf.asm.txt",
+    "bytes": 43208,
+    "sha256": "101f87889b7d2ea112692c4dabb41a59442f298ee57796143d886d2badafb0e9"
+  },
+  {
+    "path": "macos/effect/O2-fla+sub.asm.txt",
+    "bytes": 16741,
+    "sha256": "7e7d83df82a9f3fc56b7d956801a71de230fc7f6a4db59d96e58df36251a62ac"
+  },
+  {
+    "path": "macos/effect/O2-fla.asm.txt",
+    "bytes": 13091,
+    "sha256": "fedb778a5531ad542e8f4b3632b07e09943755b33e8b929bea39e32dae15c4f7"
+  },
+  {
+    "path": "macos/effect/O2-sub.asm.txt",
+    "bytes": 5289,
+    "sha256": "315c08ddc452fcde4955b3acb124e69291d580782a4dd54c017f9f95f53039b0"
+  },
+  {
+    "path": "macos/effect/O3-bcf+sub.asm.txt",
+    "bytes": 8983,
+    "sha256": "720fa4e4d0cc04608cd47b151e1e882c1b05d41fb90e7a301a83fa4db5be0ff8"
+  },
+  {
+    "path": "macos/effect/O3-bcf.asm.txt",
+    "bytes": 5860,
+    "sha256": "ab9e350dcea20e8640285a41f444ce6108a23e657284981cb354fc77574475bb"
+  },
+  {
+    "path": "macos/effect/O3-fla+bcf+sub.asm.txt",
+    "bytes": 46458,
+    "sha256": "cdccef951a4873a2c9aa19f90227274c6ddf51bae569bd303451e669733e1ead"
+  },
+  {
+    "path": "macos/effect/O3-fla+bcf.asm.txt",
+    "bytes": 43206,
+    "sha256": "ef928ded692a4f9f81a0eaba57812b0ab8487f6a03b42daefcbf3af8c898e25f"
+  },
+  {
+    "path": "macos/effect/O3-fla+sub.asm.txt",
+    "bytes": 16739,
+    "sha256": "e5da9bd3f2df7b839c510453be7160b0bd3c977d2e1c76edebac8e1436ccc080"
+  },
+  {
+    "path": "macos/effect/O3-fla.asm.txt",
+    "bytes": 13089,
+    "sha256": "c46b3653bc97b7eec4eec4ab8de941553f032554587956a6e35c954886c7c0d7"
+  },
+  {
+    "path": "macos/effect/O3-sub.asm.txt",
+    "bytes": 5287,
+    "sha256": "24fcb04377e497fc0846ee260c064be5948c9eeb092467d28288d33790f7d211"
+  },
+  {
+    "path": "macos/effect/tools.json",
+    "bytes": 2761,
+    "sha256": "c07c63a08d8f193686f6064af6b34f5a1809db709723b2de1d89af250bbbb881"
+  },
+  {
+    "path": "macos/host-identity.json",
+    "bytes": 3518,
+    "sha256": "3702c04ace2c441dfc80a2cfc13772e22591c87a10f66a01d61e6ee63f70297f"
+  },
+  {
+    "path": "macos/minimal/commands.json.gz",
+    "bytes": 40536,
+    "sha256": "fbfa4b69287f68163ef6ae67a82570b00bf01d6ab45b65affe6de4081a4e251b"
+  },
+  {
+    "path": "macos/minimal/fail-closed.json",
+    "bytes": 117,
+    "sha256": "7bf14d288b7859e091b44678d3578a03b5dd5cf99c91f000b14ec5a6db5fe790"
+  },
+  {
+    "path": "macos/minimal/matrix.json",
+    "bytes": 38791,
+    "sha256": "1aa59c23d37b56cbd1850af742964dabf016fdcace7395bc5a69d1cbb27a4412"
+  },
+  {
+    "path": "macos/minimal/tools.json",
+    "bytes": 2761,
+    "sha256": "c07c63a08d8f193686f6064af6b34f5a1809db709723b2de1d89af250bbbb881"
+  },
+  {
+    "path": "macos/native-libs.args.txt",
+    "bytes": 17,
+    "sha256": "0438ac877fdd8c1453302f1b7543332fff327717a0069052208d233777f3e19f"
+  },
+  {
+    "path": "macos/native-libs.stderr.txt",
+    "bytes": 204,
+    "sha256": "bf81963d2912937136ae5c995273d95410d25e9f3b0dce83be3f0049c43f8d08"
+  },
+  {
+    "path": "macos/prepare.log",
+    "bytes": 63887,
+    "sha256": "e4612284f790fc641d0631ca6c436c98d90891df51a6a82efd8fc0025e3dec39"
+  },
+  {
+    "path": "macos/real/control.xiao",
+    "bytes": 149,
+    "sha256": "f5ee2b13c31317d1f500ca0cda5706cb767856769b637af6acc8f36f98872318"
+  },
+  {
+    "path": "macos/real/denied.xiao",
+    "bytes": 24,
+    "sha256": "25b5b556ee8ca0c4123b782c857fff403eea59df69158f2c7be8ec5cefa722a6"
+  },
+  {
+    "path": "macos/real/error.xiao",
+    "bytes": 29,
+    "sha256": "3b4a4164afeaecf19f0c35b713ffe1cb939208b037aa92b940e7c7c1f7e657cd"
+  },
+  {
+    "path": "macos/real/generation.json",
+    "bytes": 17303,
+    "sha256": "a6420d30323d8b900c1f3426dab39b10ad48ba6314769cfe215271feef3288e7"
+  },
+  {
+    "path": "macos/real/xiao-identity.json",
+    "bytes": 347,
+    "sha256": "b8071a7468d75770c871b5fccf11ecca2a5c7712572e250f045db5701ceec8ed"
+  },
+  {
+    "path": "macos/real-matrix/commands.json.gz",
+    "bytes": 3067182,
+    "sha256": "cf4894ef0658cd4e88b9ba49674ef71e73d84fd39cf8d8905c226676bf7556d3"
+  },
+  {
+    "path": "macos/real-matrix/fail-closed.json",
+    "bytes": 117,
+    "sha256": "7bf14d288b7859e091b44678d3578a03b5dd5cf99c91f000b14ec5a6db5fe790"
+  },
+  {
+    "path": "macos/real-matrix/matrix.json",
+    "bytes": 146275,
+    "sha256": "a304a0b69f4d95946e4a91f8d8b1709739b4dec07a6566f4f6c7fbb07359b8be"
+  },
+  {
+    "path": "macos/real-matrix/tools.json",
+    "bytes": 2761,
+    "sha256": "c07c63a08d8f193686f6064af6b34f5a1809db709723b2de1d89af250bbbb881"
+  },
+  {
+    "path": "macos/run.json",
+    "bytes": 524,
+    "sha256": "9f83b362cbf03f61ddace0e6277fe38cf632c40bf1aeaa3dc498823d5d35a4a8"
+  },
+  {
+    "path": "macos/sha256.json",
+    "bytes": 8668,
+    "sha256": "5df58b7bc9b9d17168582e9031694a9652ea19b6237c3e68b55ec21776aff952"
+  },
+  {
+    "path": "macos/source/applied.patch",
+    "bytes": 451,
+    "sha256": "f54a85cd868fb7717d25e1a6ca3d8bac07d86aeefbcb05634dd78cc321ae6c2b"
+  },
+  {
+    "path": "macos/source/files.json",
+    "bytes": 63960,
+    "sha256": "3f5267d3a4a399ba190fe97c8bd14c36d3a6235c0d977604cd5d1c646a2a0a37"
+  },
+  {
+    "path": "macos/source/identity.json",
+    "bytes": 239,
+    "sha256": "ca2094c762c07c0185f27b62a9cb1785056fb17aaa1b14049781dcf7c93fe1c4"
+  },
+  {
+    "path": "macos/source/licenses/LICENSE",
+    "bytes": 15141,
+    "sha256": "8d85c1057d742e597985c7d4e6320b015a9139385cff4cbae06ffc0ebe89afee"
+  },
+  {
+    "path": "macos/summary.json",
+    "bytes": 188,
+    "sha256": "a3f755d5d24dd287461ef025cfbc2e44ccf3f9ee272e31d1e262935dcf532a6e"
+  },
+  {
     "path": "macos-ci.md",
-    "bytes": 4663,
-    "sha256": "1768b044db358db59b77d2226370fee59a9c75d0d6894f96ba82655c7951bc43"
+    "bytes": 5522,
+    "sha256": "190ca29d0823deab780cc3ef93aac394b713b8e481d695d85703050830e58476"
+  },
+  {
+    "path": "macos-validation.json",
+    "bytes": 6137,
+    "sha256": "f9d21ad7d18b8ddb7b3148a3b57a3b9d2b8d905940af2011d888a320f05966b9"
   },
   {
     "path": "native-libs.py",
@@ -515,9 +830,14 @@
     "sha256": "306a4562a16460725dfb5094ad5d99b872454193c1e370c20d87ef059c13ac3d"
   },
   {
+    "path": "provenance-gaps.py",
+    "bytes": 1513,
+    "sha256": "ea1ad88d0a2d793bd0808c107349d29239c8ec5d8f1f02259064b7b93653349e"
+  },
+  {
     "path": "README.md",
-    "bytes": 5327,
-    "sha256": "fa32c1666ce2ee411c9d05cea4223a46f898799f8dfdfd7ab1a4f4012b6f0ced"
+    "bytes": 7052,
+    "sha256": "e5ed15584aa841290faa6005351a8bfa9c4974524cf498cc24e207e3ab796c3c"
   },
   {
     "path": "run-host.sh",
@@ -555,9 +875,24 @@
     "sha256": "8d85c1057d742e597985c7d4e6320b015a9139385cff4cbae06ffc0ebe89afee"
   },
   {
+    "path": "source/unresolved-files.json",
+    "bytes": 167877,
+    "sha256": "ed18654cac9e0bb451801ec64a1b781644d4e9efc71de81c0335b50aeb8df975"
+  },
+  {
+    "path": "source/unresolved-files.txt",
+    "bytes": 43169,
+    "sha256": "e9af9e3c1e08e981d9344fb04ca18ffe31c3b6ca67fd9b00a096d633961a0743"
+  },
+  {
     "path": "source-audit.py",
     "bytes": 1955,
     "sha256": "defeb134928bfa9e042eadfe8ac8504719a63ccfd17a594398f7eec7e74039b9"
+  },
+  {
+    "path": "three-platform-validation.json",
+    "bytes": 973,
+    "sha256": "0a1826415a075b8dec2bf96c383566eecbcf2cd27020749bbdbfc077d10a7263"
   },
   {
     "path": "validate-rtti.py",

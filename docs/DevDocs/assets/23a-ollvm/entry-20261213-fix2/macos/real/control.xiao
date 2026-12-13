@@ -1,0 +1,9 @@
+def choose(bool flag) -> int
+    if flag
+        return 1
+    return 0
+
+value = 0
+while value < 4
+    print(choose(value > 1))
+    value = value + 1

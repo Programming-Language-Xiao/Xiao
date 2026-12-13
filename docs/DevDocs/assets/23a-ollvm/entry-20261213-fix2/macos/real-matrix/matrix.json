@@ -1,0 +1,4922 @@
+[
+  {
+    "input": "control",
+    "input_sha256": "c888efb7e1054223511d610359a0a75ea88c7b24b5472aaa3d6901d809158443",
+    "level": 0,
+    "passes": [],
+    "seed": 1,
+    "optimized_counts": {
+      "bytes": 26219,
+      "blocks": 65,
+      "branches": 59,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 26219,
+      "blocks": 65,
+      "branches": 59,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "object_sha256": "152399a4d04c8e75fb5cccccfda2a2ad1b0cb0f0b9afa93f9dcd89d4c824fed0",
+    "object_bytes": 5008,
+    "object_differs": false,
+    "machine_branches": 21,
+    "executable_sha256": "9502c27d6f6cdc9326f2ba90a6d5559c3ee00e2d405ac455db268f855b3d4d9c",
+    "executable_bytes": 10996344,
+    "observable": [
+      0,
+      "300a300a310a310a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.005711874999974498,
+      0.0062399999999911415,
+      0.007355874999973366,
+      0.004896665999979177,
+      0.004313458000012815
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "control",
+    "input_sha256": "c888efb7e1054223511d610359a0a75ea88c7b24b5472aaa3d6901d809158443",
+    "level": 0,
+    "passes": [
+      "fla"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 221403,
+      "blocks": 75,
+      "branches": 59,
+      "switches": 8,
+      "arithmetic": 1210
+    },
+    "optimized_counts": {
+      "bytes": 26219,
+      "blocks": 65,
+      "branches": 59,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 221402,
+      "blocks": 75,
+      "branches": 59,
+      "switches": 8,
+      "arithmetic": 1210
+    },
+    "object_sha256": "53e5979aff7a675ef50d161735bd0dc252f99e74c42ca7ae63a16678dc5599dd",
+    "object_bytes": 18832,
+    "object_differs": true,
+    "machine_branches": 60,
+    "executable_sha256": "5c05fcd3e7f53b51c571b01e6b08eeb4a80bd1fdcb6c0edf87c1b86f2351b3a0",
+    "executable_bytes": 11012872,
+    "observable": [
+      0,
+      "300a300a310a310a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.013474000000030628,
+      0.008493959000020368,
+      0.007226165999952627,
+      0.005902542000001176,
+      0.0064032500000053005
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "control",
+    "input_sha256": "c888efb7e1054223511d610359a0a75ea88c7b24b5472aaa3d6901d809158443",
+    "level": 0,
+    "passes": [
+      "bcf"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 570310,
+      "blocks": 281,
+      "branches": 275,
+      "switches": 0,
+      "arithmetic": 3995
+    },
+    "optimized_counts": {
+      "bytes": 26219,
+      "blocks": 65,
+      "branches": 59,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 570309,
+      "blocks": 281,
+      "branches": 275,
+      "switches": 0,
+      "arithmetic": 3995
+    },
+    "object_sha256": "b586b8eaa32c7c31cc7de6aa6491168c5980bf68807a24f4a250c4e40e17dcbd",
+    "object_bytes": 14120,
+    "object_differs": true,
+    "machine_branches": 75,
+    "executable_sha256": "7e014e8403a786267b1da15893f75cf604f0aec7b247e797b5bd9a37b60bb7c4",
+    "executable_bytes": 11012872,
+    "observable": [
+      0,
+      "300a300a310a310a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.007305542000040077,
+      0.004506958999968447,
+      0.004381625000007716,
+      0.0045752909999805524,
+      0.004401333000032537
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "control",
+    "input_sha256": "c888efb7e1054223511d610359a0a75ea88c7b24b5472aaa3d6901d809158443",
+    "level": 0,
+    "passes": [
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 26684,
+      "blocks": 65,
+      "branches": 59,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "optimized_counts": {
+      "bytes": 26219,
+      "blocks": 65,
+      "branches": 59,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 26683,
+      "blocks": 65,
+      "branches": 59,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "object_sha256": "b8d0903fa117d9655d49de513d89b148dcfd4fa10c7756b3bda5330a7cf31088",
+    "object_bytes": 5056,
+    "object_differs": true,
+    "machine_branches": 21,
+    "executable_sha256": "c6cc000e6bfd20c3855ffc64345a9125670b4fc87f71f255dc911dcf387058e5",
+    "executable_bytes": 10996344,
+    "observable": [
+      0,
+      "300a300a310a310a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.0046661659999927,
+      0.005023875000006228,
+      0.004172500000038326,
+      0.004771500000003925,
+      0.003890040999976918
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "control",
+    "input_sha256": "c888efb7e1054223511d610359a0a75ea88c7b24b5472aaa3d6901d809158443",
+    "level": 0,
+    "passes": [
+      "fla",
+      "bcf"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 2184721,
+      "blocks": 291,
+      "branches": 275,
+      "switches": 8,
+      "arithmetic": 9359
+    },
+    "optimized_counts": {
+      "bytes": 26219,
+      "blocks": 65,
+      "branches": 59,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 2184720,
+      "blocks": 291,
+      "branches": 275,
+      "switches": 8,
+      "arithmetic": 9359
+    },
+    "object_sha256": "0a6696ff8cb68fa0a18aae30e184654020b38d5a5c24e68d67f465a749a88171",
+    "object_bytes": 199760,
+    "object_differs": true,
+    "machine_branches": 276,
+    "executable_sha256": "5db586772e1313c279fe34bc83517e097a612254ec748e46446cfbd9aec8a006",
+    "executable_bytes": 11194712,
+    "observable": [
+      0,
+      "300a300a310a310a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.0086787500000014,
+      0.015157375000001139,
+      0.0050114160000021,
+      0.008828540999957113,
+      0.01372070799999392
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "control",
+    "input_sha256": "c888efb7e1054223511d610359a0a75ea88c7b24b5472aaa3d6901d809158443",
+    "level": 0,
+    "passes": [
+      "fla",
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 221769,
+      "blocks": 75,
+      "branches": 59,
+      "switches": 8,
+      "arithmetic": 1210
+    },
+    "optimized_counts": {
+      "bytes": 26219,
+      "blocks": 65,
+      "branches": 59,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 221768,
+      "blocks": 75,
+      "branches": 59,
+      "switches": 8,
+      "arithmetic": 1210
+    },
+    "object_sha256": "6254c4e6806b12fb34a13a185646e4a6009e83d75733c0d404581bce079c8f97",
+    "object_bytes": 18872,
+    "object_differs": true,
+    "machine_branches": 60,
+    "executable_sha256": "65200f34c269021934cc39faab2c2b7a7c9a896fc568a2d1a22a9b4e2eca705d",
+    "executable_bytes": 11012872,
+    "observable": [
+      0,
+      "300a300a310a310a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.007016375000034714,
+      0.005614750000006552,
+      0.005693083000039678,
+      0.009585582999989128,
+      0.006479249999983949
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "control",
+    "input_sha256": "c888efb7e1054223511d610359a0a75ea88c7b24b5472aaa3d6901d809158443",
+    "level": 0,
+    "passes": [
+      "bcf",
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 570676,
+      "blocks": 281,
+      "branches": 275,
+      "switches": 0,
+      "arithmetic": 3995
+    },
+    "optimized_counts": {
+      "bytes": 26219,
+      "blocks": 65,
+      "branches": 59,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 570675,
+      "blocks": 281,
+      "branches": 275,
+      "switches": 0,
+      "arithmetic": 3995
+    },
+    "object_sha256": "ba3ff78433a5359f9f506eba894a61ea30464f0e5348bf104be21c2f42882267",
+    "object_bytes": 14064,
+    "object_differs": true,
+    "machine_branches": 75,
+    "executable_sha256": "9f189337e1263e38148de105cca6bc2ddaee9594b96612383f6f337aa1a367c4",
+    "executable_bytes": 11012872,
+    "observable": [
+      0,
+      "300a300a310a310a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.008073207999984788,
+      0.007834457999990718,
+      0.0058200409999926705,
+      0.00704958300002545,
+      0.00825858299998572
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "control",
+    "input_sha256": "c888efb7e1054223511d610359a0a75ea88c7b24b5472aaa3d6901d809158443",
+    "level": 0,
+    "passes": [
+      "fla",
+      "bcf",
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 2185087,
+      "blocks": 291,
+      "branches": 275,
+      "switches": 8,
+      "arithmetic": 9359
+    },
+    "optimized_counts": {
+      "bytes": 26219,
+      "blocks": 65,
+      "branches": 59,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 2185086,
+      "blocks": 291,
+      "branches": 275,
+      "switches": 8,
+      "arithmetic": 9359
+    },
+    "object_sha256": "b89a6359832abdd1280ab480e1b5aca9da2b030df53a869ec121dd14e07d7871",
+    "object_bytes": 198544,
+    "object_differs": true,
+    "machine_branches": 276,
+    "executable_sha256": "922b0bdcdf1783e7a157ab79f34db0ac47d393ade769890ad35bed2ca05bb7cb",
+    "executable_bytes": 11194712,
+    "observable": [
+      0,
+      "300a300a310a310a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.008202040999947258,
+      0.009222292000004018,
+      0.01175749999998743,
+      0.007103290999964429,
+      0.008468417000017325
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "control",
+    "input_sha256": "c888efb7e1054223511d610359a0a75ea88c7b24b5472aaa3d6901d809158443",
+    "level": 1,
+    "passes": [],
+    "seed": 1,
+    "optimized_counts": {
+      "bytes": 23752,
+      "blocks": 44,
+      "branches": 40,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 23752,
+      "blocks": 44,
+      "branches": 40,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "object_sha256": "6c6f119b735b2117178627353d44ff7d85bd8666208e3b815bf180cedd203b8e",
+    "object_bytes": 4296,
+    "object_differs": false,
+    "machine_branches": 21,
+    "executable_sha256": "23317ef5067ca50ee7607581a049a74d224a3f58cb33dc2d028fcb1f4c1f2b35",
+    "executable_bytes": 10996344,
+    "observable": [
+      0,
+      "300a300a310a310a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.010053125000013097,
+      0.010427083000024595,
+      0.007139915999971436,
+      0.00800241700000015,
+      0.00873870899999929
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "control",
+    "input_sha256": "c888efb7e1054223511d610359a0a75ea88c7b24b5472aaa3d6901d809158443",
+    "level": 1,
+    "passes": [
+      "fla"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 213464,
+      "blocks": 56,
+      "branches": 43,
+      "switches": 6,
+      "arithmetic": 758
+    },
+    "optimized_counts": {
+      "bytes": 23752,
+      "blocks": 44,
+      "branches": 40,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 176018,
+      "blocks": 53,
+      "branches": 40,
+      "switches": 7,
+      "arithmetic": 863
+    },
+    "object_sha256": "4cd18ab3f1e4e60823716901972649672b3d3702bf886b0324638fdd661df082",
+    "object_bytes": 11664,
+    "object_differs": true,
+    "machine_branches": 38,
+    "executable_sha256": "4d68b172f330eae6a1ce6fcab9d298a38632a1677181c64593d80fb3d0eee3ba",
+    "executable_bytes": 11012856,
+    "observable": [
+      0,
+      "300a300a310a310a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.0056962909999924705,
+      0.007445416999985355,
+      0.005606917000022804,
+      0.00630524999996851,
+      0.008174666999991587
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "control",
+    "input_sha256": "c888efb7e1054223511d610359a0a75ea88c7b24b5472aaa3d6901d809158443",
+    "level": 1,
+    "passes": [
+      "bcf"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 286885,
+      "blocks": 290,
+      "branches": 286,
+      "switches": 0,
+      "arithmetic": 276
+    },
+    "optimized_counts": {
+      "bytes": 23752,
+      "blocks": 44,
+      "branches": 40,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 438200,
+      "blocks": 208,
+      "branches": 204,
+      "switches": 0,
+      "arithmetic": 3056
+    },
+    "object_sha256": "8f3cc1ca307593751e59be4ee89abfd2889bd09723f8a3d1cf265643a5d3f141",
+    "object_bytes": 8968,
+    "object_differs": true,
+    "machine_branches": 61,
+    "executable_sha256": "0ae1755aca43165c9c549acc0b1891ac1b3611674bf0dcb3428f62b736cdc159",
+    "executable_bytes": 10996344,
+    "observable": [
+      0,
+      "300a300a310a310a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.010285667000005105,
+      0.005774291999955494,
+      0.00910316699997793,
+      0.006422583000016857,
+      0.008970792000013716
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "control",
+    "input_sha256": "c888efb7e1054223511d610359a0a75ea88c7b24b5472aaa3d6901d809158443",
+    "level": 1,
+    "passes": [
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 24126,
+      "blocks": 44,
+      "branches": 40,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "optimized_counts": {
+      "bytes": 23752,
+      "blocks": 44,
+      "branches": 40,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 24216,
+      "blocks": 44,
+      "branches": 40,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "object_sha256": "7ef2d775b28dd35924bcb7745d896fd3d78bf715af083fb9a05fdd10e4beecb9",
+    "object_bytes": 4344,
+    "object_differs": true,
+    "machine_branches": 21,
+    "executable_sha256": "82a5abe12f112e55a7cfa8e8d738740e88bf878bdd2b5c86e2da443040451140",
+    "executable_bytes": 10996344,
+    "observable": [
+      0,
+      "300a300a310a310a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.017154791999985264,
+      0.012295291999976143,
+      0.009367250000025251,
+      0.010828791000051297,
+      0.00994341699998813
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "control",
+    "input_sha256": "c888efb7e1054223511d610359a0a75ea88c7b24b5472aaa3d6901d809158443",
+    "level": 1,
+    "passes": [
+      "fla",
+      "bcf"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 1406563,
+      "blocks": 222,
+      "branches": 206,
+      "switches": 8,
+      "arithmetic": 3842
+    },
+    "optimized_counts": {
+      "bytes": 23752,
+      "blocks": 44,
+      "branches": 40,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 1562013,
+      "blocks": 218,
+      "branches": 204,
+      "switches": 8,
+      "arithmetic": 7050
+    },
+    "object_sha256": "57e5a844fd8cd286cd4fe7f414aa47c0722012cf1d7e66cbb258d9e9892f2e0a",
+    "object_bytes": 38736,
+    "object_differs": true,
+    "machine_branches": 203,
+    "executable_sha256": "ca86b907314058635cf69f4086b1167042ba6831ef6db1b82c69ac4d19e7f88b",
+    "executable_bytes": 11029416,
+    "observable": [
+      0,
+      "300a300a310a310a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.012305416999993213,
+      0.0216448329999821,
+      0.009843084000010549,
+      0.012309625000000324,
+      0.0049499159999868425
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "control",
+    "input_sha256": "c888efb7e1054223511d610359a0a75ea88c7b24b5472aaa3d6901d809158443",
+    "level": 1,
+    "passes": [
+      "fla",
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 213791,
+      "blocks": 56,
+      "branches": 43,
+      "switches": 6,
+      "arithmetic": 758
+    },
+    "optimized_counts": {
+      "bytes": 23752,
+      "blocks": 44,
+      "branches": 40,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 176384,
+      "blocks": 53,
+      "branches": 40,
+      "switches": 7,
+      "arithmetic": 863
+    },
+    "object_sha256": "0f257c0ed163b654a7acc82543d08873a10a565ca032e5efd31e0a5254d9e5ca",
+    "object_bytes": 11680,
+    "object_differs": true,
+    "machine_branches": 38,
+    "executable_sha256": "41fbd46a64a76df5da515e627c258983c7c5dcebdd2df71d002ada37e43b748e",
+    "executable_bytes": 11012856,
+    "observable": [
+      0,
+      "300a300a310a310a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.013258415999985118,
+      0.013008584000033352,
+      0.011336959000004754,
+      0.00655462500003523,
+      0.0073023750000515975
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "control",
+    "input_sha256": "c888efb7e1054223511d610359a0a75ea88c7b24b5472aaa3d6901d809158443",
+    "level": 1,
+    "passes": [
+      "bcf",
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 287212,
+      "blocks": 290,
+      "branches": 286,
+      "switches": 0,
+      "arithmetic": 276
+    },
+    "optimized_counts": {
+      "bytes": 23752,
+      "blocks": 44,
+      "branches": 40,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 438566,
+      "blocks": 208,
+      "branches": 204,
+      "switches": 0,
+      "arithmetic": 3056
+    },
+    "object_sha256": "056b4c533cc5732f5164b5642e6df69d61dbcf8eb2f1a789cf35bc26acb9ef36",
+    "object_bytes": 9008,
+    "object_differs": true,
+    "machine_branches": 61,
+    "executable_sha256": "81ad30471d99acb07691aba10c53fc86d50dbfc246364785dcc1ba0798721748",
+    "executable_bytes": 10996344,
+    "observable": [
+      0,
+      "300a300a310a310a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.012443208000036066,
+      0.020030874999974912,
+      0.017665666999960195,
+      0.011797750000027918,
+      0.02203366700001652
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "control",
+    "input_sha256": "c888efb7e1054223511d610359a0a75ea88c7b24b5472aaa3d6901d809158443",
+    "level": 1,
+    "passes": [
+      "fla",
+      "bcf",
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 1406890,
+      "blocks": 222,
+      "branches": 206,
+      "switches": 8,
+      "arithmetic": 3842
+    },
+    "optimized_counts": {
+      "bytes": 23752,
+      "blocks": 44,
+      "branches": 40,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 1562379,
+      "blocks": 218,
+      "branches": 204,
+      "switches": 8,
+      "arithmetic": 7050
+    },
+    "object_sha256": "2d96a4f2d2169c847179ba61bde4a269ddd88da4341cd0f57479e7d3e6298ade",
+    "object_bytes": 38800,
+    "object_differs": true,
+    "machine_branches": 203,
+    "executable_sha256": "84ca259130d34e1595122199d79632c57199329d366884ff584f7a07772fa973",
+    "executable_bytes": 11029416,
+    "observable": [
+      0,
+      "300a300a310a310a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.012343958000030852,
+      0.015229791999956888,
+      0.013942666999980702,
+      0.013762124999971093,
+      0.013745792000008805
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "control",
+    "input_sha256": "c888efb7e1054223511d610359a0a75ea88c7b24b5472aaa3d6901d809158443",
+    "level": 2,
+    "passes": [],
+    "seed": 1,
+    "optimized_counts": {
+      "bytes": 23752,
+      "blocks": 44,
+      "branches": 40,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 23752,
+      "blocks": 44,
+      "branches": 40,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "object_sha256": "6c6f119b735b2117178627353d44ff7d85bd8666208e3b815bf180cedd203b8e",
+    "object_bytes": 4296,
+    "object_differs": false,
+    "machine_branches": 21,
+    "executable_sha256": "23317ef5067ca50ee7607581a049a74d224a3f58cb33dc2d028fcb1f4c1f2b35",
+    "executable_bytes": 10996344,
+    "observable": [
+      0,
+      "300a300a310a310a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.013203624999960084,
+      0.008695165999995424,
+      0.014323416000024736,
+      0.014078208000000814,
+      0.009802041999989797
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "control",
+    "input_sha256": "c888efb7e1054223511d610359a0a75ea88c7b24b5472aaa3d6901d809158443",
+    "level": 2,
+    "passes": [
+      "fla"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 213307,
+      "blocks": 56,
+      "branches": 43,
+      "switches": 6,
+      "arithmetic": 758
+    },
+    "optimized_counts": {
+      "bytes": 23752,
+      "blocks": 44,
+      "branches": 40,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 176018,
+      "blocks": 53,
+      "branches": 40,
+      "switches": 7,
+      "arithmetic": 863
+    },
+    "object_sha256": "4cd18ab3f1e4e60823716901972649672b3d3702bf886b0324638fdd661df082",
+    "object_bytes": 11664,
+    "object_differs": true,
+    "machine_branches": 38,
+    "executable_sha256": "4d68b172f330eae6a1ce6fcab9d298a38632a1677181c64593d80fb3d0eee3ba",
+    "executable_bytes": 11012856,
+    "observable": [
+      0,
+      "300a300a310a310a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.012796583000010742,
+      0.012732166999967376,
+      0.009167625000031876,
+      0.008353499999998348,
+      0.008636040999988381
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "control",
+    "input_sha256": "c888efb7e1054223511d610359a0a75ea88c7b24b5472aaa3d6901d809158443",
+    "level": 2,
+    "passes": [
+      "bcf"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 287243,
+      "blocks": 290,
+      "branches": 286,
+      "switches": 0,
+      "arithmetic": 275
+    },
+    "optimized_counts": {
+      "bytes": 23752,
+      "blocks": 44,
+      "branches": 40,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 438200,
+      "blocks": 208,
+      "branches": 204,
+      "switches": 0,
+      "arithmetic": 3056
+    },
+    "object_sha256": "8f3cc1ca307593751e59be4ee89abfd2889bd09723f8a3d1cf265643a5d3f141",
+    "object_bytes": 8968,
+    "object_differs": true,
+    "machine_branches": 61,
+    "executable_sha256": "0ae1755aca43165c9c549acc0b1891ac1b3611674bf0dcb3428f62b736cdc159",
+    "executable_bytes": 10996344,
+    "observable": [
+      0,
+      "300a300a310a310a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.008646749999968506,
+      0.010275041999989298,
+      0.01970070800001622,
+      0.00643920900000694,
+      0.00798091699999759
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "control",
+    "input_sha256": "c888efb7e1054223511d610359a0a75ea88c7b24b5472aaa3d6901d809158443",
+    "level": 2,
+    "passes": [
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 24126,
+      "blocks": 44,
+      "branches": 40,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "optimized_counts": {
+      "bytes": 23752,
+      "blocks": 44,
+      "branches": 40,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 24216,
+      "blocks": 44,
+      "branches": 40,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "object_sha256": "7ef2d775b28dd35924bcb7745d896fd3d78bf715af083fb9a05fdd10e4beecb9",
+    "object_bytes": 4344,
+    "object_differs": true,
+    "machine_branches": 21,
+    "executable_sha256": "82a5abe12f112e55a7cfa8e8d738740e88bf878bdd2b5c86e2da443040451140",
+    "executable_bytes": 10996344,
+    "observable": [
+      0,
+      "300a300a310a310a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.015198208000015256,
+      0.007163082999966264,
+      0.0084165420000204,
+      0.012898457999995117,
+      0.009611332999952538
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "control",
+    "input_sha256": "c888efb7e1054223511d610359a0a75ea88c7b24b5472aaa3d6901d809158443",
+    "level": 2,
+    "passes": [
+      "fla",
+      "bcf"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 1402808,
+      "blocks": 222,
+      "branches": 206,
+      "switches": 8,
+      "arithmetic": 3764
+    },
+    "optimized_counts": {
+      "bytes": 23752,
+      "blocks": 44,
+      "branches": 40,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 1562013,
+      "blocks": 218,
+      "branches": 204,
+      "switches": 8,
+      "arithmetic": 7050
+    },
+    "object_sha256": "57e5a844fd8cd286cd4fe7f414aa47c0722012cf1d7e66cbb258d9e9892f2e0a",
+    "object_bytes": 38736,
+    "object_differs": true,
+    "machine_branches": 203,
+    "executable_sha256": "ca86b907314058635cf69f4086b1167042ba6831ef6db1b82c69ac4d19e7f88b",
+    "executable_bytes": 11029416,
+    "observable": [
+      0,
+      "300a300a310a310a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.014099208000004637,
+      0.007365542000002279,
+      0.007892500000025393,
+      0.012305416000003788,
+      0.010664000000019769
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "control",
+    "input_sha256": "c888efb7e1054223511d610359a0a75ea88c7b24b5472aaa3d6901d809158443",
+    "level": 2,
+    "passes": [
+      "fla",
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 213634,
+      "blocks": 56,
+      "branches": 43,
+      "switches": 6,
+      "arithmetic": 758
+    },
+    "optimized_counts": {
+      "bytes": 23752,
+      "blocks": 44,
+      "branches": 40,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 176384,
+      "blocks": 53,
+      "branches": 40,
+      "switches": 7,
+      "arithmetic": 863
+    },
+    "object_sha256": "0f257c0ed163b654a7acc82543d08873a10a565ca032e5efd31e0a5254d9e5ca",
+    "object_bytes": 11680,
+    "object_differs": true,
+    "machine_branches": 38,
+    "executable_sha256": "41fbd46a64a76df5da515e627c258983c7c5dcebdd2df71d002ada37e43b748e",
+    "executable_bytes": 11012856,
+    "observable": [
+      0,
+      "300a300a310a310a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.008338541999989957,
+      0.01475033400004122,
+      0.006261917000017547,
+      0.009480666999991172,
+      0.010704125000017939
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "control",
+    "input_sha256": "c888efb7e1054223511d610359a0a75ea88c7b24b5472aaa3d6901d809158443",
+    "level": 2,
+    "passes": [
+      "bcf",
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 287570,
+      "blocks": 290,
+      "branches": 286,
+      "switches": 0,
+      "arithmetic": 275
+    },
+    "optimized_counts": {
+      "bytes": 23752,
+      "blocks": 44,
+      "branches": 40,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 438566,
+      "blocks": 208,
+      "branches": 204,
+      "switches": 0,
+      "arithmetic": 3056
+    },
+    "object_sha256": "056b4c533cc5732f5164b5642e6df69d61dbcf8eb2f1a789cf35bc26acb9ef36",
+    "object_bytes": 9008,
+    "object_differs": true,
+    "machine_branches": 61,
+    "executable_sha256": "81ad30471d99acb07691aba10c53fc86d50dbfc246364785dcc1ba0798721748",
+    "executable_bytes": 10996344,
+    "observable": [
+      0,
+      "300a300a310a310a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.012939417000040976,
+      0.006165749999979653,
+      0.006399209000051087,
+      0.006194875000005595,
+      0.006536124999968251
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "control",
+    "input_sha256": "c888efb7e1054223511d610359a0a75ea88c7b24b5472aaa3d6901d809158443",
+    "level": 2,
+    "passes": [
+      "fla",
+      "bcf",
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 1403135,
+      "blocks": 222,
+      "branches": 206,
+      "switches": 8,
+      "arithmetic": 3764
+    },
+    "optimized_counts": {
+      "bytes": 23752,
+      "blocks": 44,
+      "branches": 40,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 1562379,
+      "blocks": 218,
+      "branches": 204,
+      "switches": 8,
+      "arithmetic": 7050
+    },
+    "object_sha256": "2d96a4f2d2169c847179ba61bde4a269ddd88da4341cd0f57479e7d3e6298ade",
+    "object_bytes": 38800,
+    "object_differs": true,
+    "machine_branches": 203,
+    "executable_sha256": "84ca259130d34e1595122199d79632c57199329d366884ff584f7a07772fa973",
+    "executable_bytes": 11029416,
+    "observable": [
+      0,
+      "300a300a310a310a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.014353749999997945,
+      0.013267625000025873,
+      0.008175583000024744,
+      0.00683841699998311,
+      0.010381582999968941
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "control",
+    "input_sha256": "c888efb7e1054223511d610359a0a75ea88c7b24b5472aaa3d6901d809158443",
+    "level": 3,
+    "passes": [],
+    "seed": 1,
+    "optimized_counts": {
+      "bytes": 23752,
+      "blocks": 44,
+      "branches": 40,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 23752,
+      "blocks": 44,
+      "branches": 40,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "object_sha256": "6c6f119b735b2117178627353d44ff7d85bd8666208e3b815bf180cedd203b8e",
+    "object_bytes": 4296,
+    "object_differs": false,
+    "machine_branches": 21,
+    "executable_sha256": "23317ef5067ca50ee7607581a049a74d224a3f58cb33dc2d028fcb1f4c1f2b35",
+    "executable_bytes": 10996344,
+    "observable": [
+      0,
+      "300a300a310a310a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.015018750000024284,
+      0.01239891600005194,
+      0.012245500000005904,
+      0.013915708000013183,
+      0.008399249999968106
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "control",
+    "input_sha256": "c888efb7e1054223511d610359a0a75ea88c7b24b5472aaa3d6901d809158443",
+    "level": 3,
+    "passes": [
+      "fla"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 213307,
+      "blocks": 56,
+      "branches": 43,
+      "switches": 6,
+      "arithmetic": 758
+    },
+    "optimized_counts": {
+      "bytes": 23752,
+      "blocks": 44,
+      "branches": 40,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 176018,
+      "blocks": 53,
+      "branches": 40,
+      "switches": 7,
+      "arithmetic": 863
+    },
+    "object_sha256": "4cd18ab3f1e4e60823716901972649672b3d3702bf886b0324638fdd661df082",
+    "object_bytes": 11664,
+    "object_differs": true,
+    "machine_branches": 38,
+    "executable_sha256": "4d68b172f330eae6a1ce6fcab9d298a38632a1677181c64593d80fb3d0eee3ba",
+    "executable_bytes": 11012856,
+    "observable": [
+      0,
+      "300a300a310a310a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.014092500000003838,
+      0.011599166999985755,
+      0.01122579200000473,
+      0.010361458000033963,
+      0.006374207999954251
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "control",
+    "input_sha256": "c888efb7e1054223511d610359a0a75ea88c7b24b5472aaa3d6901d809158443",
+    "level": 3,
+    "passes": [
+      "bcf"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 287243,
+      "blocks": 290,
+      "branches": 286,
+      "switches": 0,
+      "arithmetic": 275
+    },
+    "optimized_counts": {
+      "bytes": 23752,
+      "blocks": 44,
+      "branches": 40,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 438200,
+      "blocks": 208,
+      "branches": 204,
+      "switches": 0,
+      "arithmetic": 3056
+    },
+    "object_sha256": "8f3cc1ca307593751e59be4ee89abfd2889bd09723f8a3d1cf265643a5d3f141",
+    "object_bytes": 8968,
+    "object_differs": true,
+    "machine_branches": 61,
+    "executable_sha256": "0ae1755aca43165c9c549acc0b1891ac1b3611674bf0dcb3428f62b736cdc159",
+    "executable_bytes": 10996344,
+    "observable": [
+      0,
+      "300a300a310a310a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.00855779200003326,
+      0.009748000000001866,
+      0.007937291000018831,
+      0.010028000000033899,
+      0.007931582999958664
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "control",
+    "input_sha256": "c888efb7e1054223511d610359a0a75ea88c7b24b5472aaa3d6901d809158443",
+    "level": 3,
+    "passes": [
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 24126,
+      "blocks": 44,
+      "branches": 40,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "optimized_counts": {
+      "bytes": 23752,
+      "blocks": 44,
+      "branches": 40,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 24216,
+      "blocks": 44,
+      "branches": 40,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "object_sha256": "7ef2d775b28dd35924bcb7745d896fd3d78bf715af083fb9a05fdd10e4beecb9",
+    "object_bytes": 4344,
+    "object_differs": true,
+    "machine_branches": 21,
+    "executable_sha256": "82a5abe12f112e55a7cfa8e8d738740e88bf878bdd2b5c86e2da443040451140",
+    "executable_bytes": 10996344,
+    "observable": [
+      0,
+      "300a300a310a310a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.016673416999992696,
+      0.005161000000043714,
+      0.019195875000036722,
+      0.020644874999959484,
+      0.01136558299998569
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "control",
+    "input_sha256": "c888efb7e1054223511d610359a0a75ea88c7b24b5472aaa3d6901d809158443",
+    "level": 3,
+    "passes": [
+      "fla",
+      "bcf"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 1402808,
+      "blocks": 222,
+      "branches": 206,
+      "switches": 8,
+      "arithmetic": 3764
+    },
+    "optimized_counts": {
+      "bytes": 23752,
+      "blocks": 44,
+      "branches": 40,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 1562013,
+      "blocks": 218,
+      "branches": 204,
+      "switches": 8,
+      "arithmetic": 7050
+    },
+    "object_sha256": "43a87626f730a55da11350ed297db9b98655d699f146e2f969461f70995698ba",
+    "object_bytes": 38672,
+    "object_differs": true,
+    "machine_branches": 203,
+    "executable_sha256": "5593a79e419afcda2d1a00d41a0aa39b90085a767809fae623baae6326d2979b",
+    "executable_bytes": 11029416,
+    "observable": [
+      0,
+      "300a300a310a310a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.010773458000016944,
+      0.006608249999999316,
+      0.006979208000018389,
+      0.005454832999987502,
+      0.005574292000005698
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "control",
+    "input_sha256": "c888efb7e1054223511d610359a0a75ea88c7b24b5472aaa3d6901d809158443",
+    "level": 3,
+    "passes": [
+      "fla",
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 213634,
+      "blocks": 56,
+      "branches": 43,
+      "switches": 6,
+      "arithmetic": 758
+    },
+    "optimized_counts": {
+      "bytes": 23752,
+      "blocks": 44,
+      "branches": 40,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 176384,
+      "blocks": 53,
+      "branches": 40,
+      "switches": 7,
+      "arithmetic": 863
+    },
+    "object_sha256": "0f257c0ed163b654a7acc82543d08873a10a565ca032e5efd31e0a5254d9e5ca",
+    "object_bytes": 11680,
+    "object_differs": true,
+    "machine_branches": 38,
+    "executable_sha256": "41fbd46a64a76df5da515e627c258983c7c5dcebdd2df71d002ada37e43b748e",
+    "executable_bytes": 11012856,
+    "observable": [
+      0,
+      "300a300a310a310a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.007800250000002507,
+      0.007000000000005002,
+      0.00805129200000465,
+      0.005734416999985115,
+      0.0054478330000051756
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "control",
+    "input_sha256": "c888efb7e1054223511d610359a0a75ea88c7b24b5472aaa3d6901d809158443",
+    "level": 3,
+    "passes": [
+      "bcf",
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 287570,
+      "blocks": 290,
+      "branches": 286,
+      "switches": 0,
+      "arithmetic": 275
+    },
+    "optimized_counts": {
+      "bytes": 23752,
+      "blocks": 44,
+      "branches": 40,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 438566,
+      "blocks": 208,
+      "branches": 204,
+      "switches": 0,
+      "arithmetic": 3056
+    },
+    "object_sha256": "056b4c533cc5732f5164b5642e6df69d61dbcf8eb2f1a789cf35bc26acb9ef36",
+    "object_bytes": 9008,
+    "object_differs": true,
+    "machine_branches": 61,
+    "executable_sha256": "81ad30471d99acb07691aba10c53fc86d50dbfc246364785dcc1ba0798721748",
+    "executable_bytes": 10996344,
+    "observable": [
+      0,
+      "300a300a310a310a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.01758087500002148,
+      0.009196250000002237,
+      0.010615250000000742,
+      0.01096291599998267,
+      0.007908124999971733
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "control",
+    "input_sha256": "c888efb7e1054223511d610359a0a75ea88c7b24b5472aaa3d6901d809158443",
+    "level": 3,
+    "passes": [
+      "fla",
+      "bcf",
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 1403135,
+      "blocks": 222,
+      "branches": 206,
+      "switches": 8,
+      "arithmetic": 3764
+    },
+    "optimized_counts": {
+      "bytes": 23752,
+      "blocks": 44,
+      "branches": 40,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 1562379,
+      "blocks": 218,
+      "branches": 204,
+      "switches": 8,
+      "arithmetic": 7050
+    },
+    "object_sha256": "03d5682359effa9fb09b193e72f58b7f295c765428292291b7b4ed67fbb79d8d",
+    "object_bytes": 38800,
+    "object_differs": true,
+    "machine_branches": 203,
+    "executable_sha256": "cbaf5c0de98d15a4f38a449023f0e69e2f1960f3405d6770b1c35741153216a6",
+    "executable_bytes": 11029416,
+    "observable": [
+      0,
+      "300a300a310a310a",
+      ""
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.005264708999959566,
+      0.009042207999982566,
+      0.007149333000029401,
+      0.007276082999965183,
+      0.007181541000022662
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "denied",
+    "input_sha256": "c40704ad0cf7588cf0b226929700ac21073fcdbda677d0730e5c5c2072ad5d99",
+    "level": 0,
+    "passes": [],
+    "seed": 1,
+    "optimized_counts": {
+      "bytes": 10433,
+      "blocks": 15,
+      "branches": 11,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 10433,
+      "blocks": 15,
+      "branches": 11,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "object_sha256": "de5cbedd48de00ab19d79b75b7fd42efc199bf4021012fa2f9e55cca640dd9d7",
+    "object_bytes": 2344,
+    "object_differs": false,
+    "machine_branches": 6,
+    "executable_sha256": "44c796e2e1ae86737e00bf2c76fb1f3e498357cbb46bd5972ff40876f3482815",
+    "executable_bytes": 10996264,
+    "observable": [
+      3,
+      "",
+      "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303236206d6573736167655f69643d72756e74696d652e6361706162696c6974795f756e617661696c61626c6520706172616d733d7b7d207370616e3d302e2e323320657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3032365d3a207468652063757272656e74206361706162696c69747920636f6e7465787420646f6573206e6f7420616c6c6f7720746869732065787465726e616c206f7065726174696f6e0a617420627974657320302e2e32330a"
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.007689541999980065,
+      0.0076663750000420805,
+      0.007525041999997484,
+      0.00805170800003907,
+      0.007051958000033665
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "denied",
+    "input_sha256": "c40704ad0cf7588cf0b226929700ac21073fcdbda677d0730e5c5c2072ad5d99",
+    "level": 0,
+    "passes": [
+      "fla"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 50583,
+      "blocks": 19,
+      "branches": 11,
+      "switches": 3,
+      "arithmetic": 252
+    },
+    "optimized_counts": {
+      "bytes": 10433,
+      "blocks": 15,
+      "branches": 11,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 50582,
+      "blocks": 19,
+      "branches": 11,
+      "switches": 3,
+      "arithmetic": 252
+    },
+    "object_sha256": "bd6a1155d3683658027faec69b633daf6c9967fa48aa1401fcb93219d9fe1e76",
+    "object_bytes": 5240,
+    "object_differs": true,
+    "machine_branches": 12,
+    "executable_sha256": "433c8e0094a3f1d1f0637a02ab68dad1c644d6ebb3fecb1586f4d59b070c0729",
+    "executable_bytes": 10996264,
+    "observable": [
+      3,
+      "",
+      "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303236206d6573736167655f69643d72756e74696d652e6361706162696c6974795f756e617661696c61626c6520706172616d733d7b7d207370616e3d302e2e323320657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3032365d3a207468652063757272656e74206361706162696c69747920636f6e7465787420646f6573206e6f7420616c6c6f7720746869732065787465726e616c206f7065726174696f6e0a617420627974657320302e2e32330a"
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.01834845899998072,
+      0.013065625000024284,
+      0.01154637500002309,
+      0.007007667000038964,
+      0.013603624999973363
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "denied",
+    "input_sha256": "c40704ad0cf7588cf0b226929700ac21073fcdbda677d0730e5c5c2072ad5d99",
+    "level": 0,
+    "passes": [
+      "bcf"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 157406,
+      "blocks": 67,
+      "branches": 63,
+      "switches": 0,
+      "arithmetic": 1087
+    },
+    "optimized_counts": {
+      "bytes": 10433,
+      "blocks": 15,
+      "branches": 11,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 157405,
+      "blocks": 67,
+      "branches": 63,
+      "switches": 0,
+      "arithmetic": 1087
+    },
+    "object_sha256": "5b531c45e64feede91a181386947fd20abe9d9daaaed840c2c966f73aa3c8e2e",
+    "object_bytes": 4616,
+    "object_differs": true,
+    "machine_branches": 19,
+    "executable_sha256": "fc12d1bea4fa723239e3efb9370aa98241e51385f895ce5ba811cfe61023e02a",
+    "executable_bytes": 10996264,
+    "observable": [
+      3,
+      "",
+      "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303236206d6573736167655f69643d72756e74696d652e6361706162696c6974795f756e617661696c61626c6520706172616d733d7b7d207370616e3d302e2e323320657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3032365d3a207468652063757272656e74206361706162696c69747920636f6e7465787420646f6573206e6f7420616c6c6f7720746869732065787465726e616c206f7065726174696f6e0a617420627974657320302e2e32330a"
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.01664808299995002,
+      0.011393084000019371,
+      0.009764542000027632,
+      0.00887891600001467,
+      0.007615499999985786
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "denied",
+    "input_sha256": "c40704ad0cf7588cf0b226929700ac21073fcdbda677d0730e5c5c2072ad5d99",
+    "level": 0,
+    "passes": [
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 10751,
+      "blocks": 15,
+      "branches": 11,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "optimized_counts": {
+      "bytes": 10433,
+      "blocks": 15,
+      "branches": 11,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 10750,
+      "blocks": 15,
+      "branches": 11,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "object_sha256": "e73bd567e3ebd3331433966d5f47efe30714a1553631819afe02721fcf673421",
+    "object_bytes": 2376,
+    "object_differs": true,
+    "machine_branches": 6,
+    "executable_sha256": "1ff3c8ec21b5dd0f2e3cc82f5006dd77da24a2b7274d924687f2666eab45a456",
+    "executable_bytes": 10996264,
+    "observable": [
+      3,
+      "",
+      "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303236206d6573736167655f69643d72756e74696d652e6361706162696c6974795f756e617661696c61626c6520706172616d733d7b7d207370616e3d302e2e323320657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3032365d3a207468652063757272656e74206361706162696c69747920636f6e7465787420646f6573206e6f7420616c6c6f7720746869732065787465726e616c206f7065726174696f6e0a617420627974657320302e2e32330a"
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.008589041999982783,
+      0.014026124999986678,
+      0.01248670900002935,
+      0.009355416000005334,
+      0.006775792000041747
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "denied",
+    "input_sha256": "c40704ad0cf7588cf0b226929700ac21073fcdbda677d0730e5c5c2072ad5d99",
+    "level": 0,
+    "passes": [
+      "fla",
+      "bcf"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 438984,
+      "blocks": 72,
+      "branches": 63,
+      "switches": 4,
+      "arithmetic": 2340
+    },
+    "optimized_counts": {
+      "bytes": 10433,
+      "blocks": 15,
+      "branches": 11,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 438983,
+      "blocks": 72,
+      "branches": 63,
+      "switches": 4,
+      "arithmetic": 2340
+    },
+    "object_sha256": "80685c6c6ba0bceaae7b4e853e4cfc80f4c25fe6b2a1139ea3e9dde686a51a1e",
+    "object_bytes": 32432,
+    "object_differs": true,
+    "machine_branches": 64,
+    "executable_sha256": "a11cfb24bf63ef5298f43f3cce93c2ad1879dab6d7a2fe385496a246f2b5ac32",
+    "executable_bytes": 11029336,
+    "observable": [
+      3,
+      "",
+      "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303236206d6573736167655f69643d72756e74696d652e6361706162696c6974795f756e617661696c61626c6520706172616d733d7b7d207370616e3d302e2e323320657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3032365d3a207468652063757272656e74206361706162696c69747920636f6e7465787420646f6573206e6f7420616c6c6f7720746869732065787465726e616c206f7065726174696f6e0a617420627974657320302e2e32330a"
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.010853999999994812,
+      0.015559583000026578,
+      0.011399541000002955,
+      0.013131041999997706,
+      0.016540582999994058
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "denied",
+    "input_sha256": "c40704ad0cf7588cf0b226929700ac21073fcdbda677d0730e5c5c2072ad5d99",
+    "level": 0,
+    "passes": [
+      "fla",
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 50841,
+      "blocks": 19,
+      "branches": 11,
+      "switches": 3,
+      "arithmetic": 252
+    },
+    "optimized_counts": {
+      "bytes": 10433,
+      "blocks": 15,
+      "branches": 11,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 50840,
+      "blocks": 19,
+      "branches": 11,
+      "switches": 3,
+      "arithmetic": 252
+    },
+    "object_sha256": "ed89e38017fba4faf79cd06ab9a1841b2a33c32edf02808149067b64b11ad27d",
+    "object_bytes": 5272,
+    "object_differs": true,
+    "machine_branches": 12,
+    "executable_sha256": "363baff2e8e7fa301710fba0e4799b049edbff539b85b6ece017dd9482c268e5",
+    "executable_bytes": 10996264,
+    "observable": [
+      3,
+      "",
+      "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303236206d6573736167655f69643d72756e74696d652e6361706162696c6974795f756e617661696c61626c6520706172616d733d7b7d207370616e3d302e2e323320657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3032365d3a207468652063757272656e74206361706162696c69747920636f6e7465787420646f6573206e6f7420616c6c6f7720746869732065787465726e616c206f7065726174696f6e0a617420627974657320302e2e32330a"
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.009907957999985229,
+      0.008322500000019772,
+      0.010667792000049303,
+      0.01166816700003892,
+      0.014599332999978287
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "denied",
+    "input_sha256": "c40704ad0cf7588cf0b226929700ac21073fcdbda677d0730e5c5c2072ad5d99",
+    "level": 0,
+    "passes": [
+      "bcf",
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 157664,
+      "blocks": 67,
+      "branches": 63,
+      "switches": 0,
+      "arithmetic": 1087
+    },
+    "optimized_counts": {
+      "bytes": 10433,
+      "blocks": 15,
+      "branches": 11,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 157663,
+      "blocks": 67,
+      "branches": 63,
+      "switches": 0,
+      "arithmetic": 1087
+    },
+    "object_sha256": "416ca42483991a85e653cfabf0bcaf98b3d3ba3744e126658b3b51825c77ded6",
+    "object_bytes": 4648,
+    "object_differs": true,
+    "machine_branches": 19,
+    "executable_sha256": "d0d06aec01ceec510f878498cf007e3cc18f692f49b9b3807e136ca9299adc95",
+    "executable_bytes": 10996264,
+    "observable": [
+      3,
+      "",
+      "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303236206d6573736167655f69643d72756e74696d652e6361706162696c6974795f756e617661696c61626c6520706172616d733d7b7d207370616e3d302e2e323320657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3032365d3a207468652063757272656e74206361706162696c69747920636f6e7465787420646f6573206e6f7420616c6c6f7720746869732065787465726e616c206f7065726174696f6e0a617420627974657320302e2e32330a"
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.0102148749999742,
+      0.007937959000003048,
+      0.007158915999980309,
+      0.006041291000030924,
+      0.008758333999992374
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "denied",
+    "input_sha256": "c40704ad0cf7588cf0b226929700ac21073fcdbda677d0730e5c5c2072ad5d99",
+    "level": 0,
+    "passes": [
+      "fla",
+      "bcf",
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 439242,
+      "blocks": 72,
+      "branches": 63,
+      "switches": 4,
+      "arithmetic": 2340
+    },
+    "optimized_counts": {
+      "bytes": 10433,
+      "blocks": 15,
+      "branches": 11,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 439241,
+      "blocks": 72,
+      "branches": 63,
+      "switches": 4,
+      "arithmetic": 2340
+    },
+    "object_sha256": "18f18ec972b74e8ca3d006d5a0f1243290585241131614c18080e345bed749ee",
+    "object_bytes": 32184,
+    "object_differs": true,
+    "machine_branches": 64,
+    "executable_sha256": "7e188c6c07e0a65f53e864500ead5066adc2689fe98cfe2d899f5f0fa93a481b",
+    "executable_bytes": 11029336,
+    "observable": [
+      3,
+      "",
+      "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303236206d6573736167655f69643d72756e74696d652e6361706162696c6974795f756e617661696c61626c6520706172616d733d7b7d207370616e3d302e2e323320657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3032365d3a207468652063757272656e74206361706162696c69747920636f6e7465787420646f6573206e6f7420616c6c6f7720746869732065787465726e616c206f7065726174696f6e0a617420627974657320302e2e32330a"
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.009570125000038843,
+      0.012254457999972601,
+      0.00785437499996533,
+      0.009722208000027877,
+      0.009357707999981812
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "denied",
+    "input_sha256": "c40704ad0cf7588cf0b226929700ac21073fcdbda677d0730e5c5c2072ad5d99",
+    "level": 1,
+    "passes": [],
+    "seed": 1,
+    "optimized_counts": {
+      "bytes": 5166,
+      "blocks": 10,
+      "branches": 7,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 5166,
+      "blocks": 10,
+      "branches": 7,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "object_sha256": "f5437c2dbeae652267ac51c0f9d6d01dde570cd66bdbdccf6fb99ef820532809",
+    "object_bytes": 2216,
+    "object_differs": false,
+    "machine_branches": 5,
+    "executable_sha256": "fdf5ba26619d2664a11cd64cd5bda45360c8ed662f8b528d47fb0ff43412a3fd",
+    "executable_bytes": 10996264,
+    "observable": [
+      3,
+      "",
+      "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303236206d6573736167655f69643d72756e74696d652e6361706162696c6974795f756e617661696c61626c6520706172616d733d7b7d207370616e3d302e2e323320657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3032365d3a207468652063757272656e74206361706162696c69747920636f6e7465787420646f6573206e6f7420616c6c6f7720746869732065787465726e616c206f7065726174696f6e0a617420627974657320302e2e32330a"
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.014649625000004107,
+      0.006658625000000029,
+      0.007870084000046518,
+      0.006617249999976593,
+      0.006108750000009877
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "denied",
+    "input_sha256": "c40704ad0cf7588cf0b226929700ac21073fcdbda677d0730e5c5c2072ad5d99",
+    "level": 1,
+    "passes": [
+      "fla"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 42520,
+      "blocks": 17,
+      "branches": 11,
+      "switches": 2,
+      "arithmetic": 163
+    },
+    "optimized_counts": {
+      "bytes": 5166,
+      "blocks": 10,
+      "branches": 7,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 34817,
+      "blocks": 14,
+      "branches": 7,
+      "switches": 3,
+      "arithmetic": 188
+    },
+    "object_sha256": "1da595427121c5d6e3fa1da7fd7b6d96673d38e7a2dc6d5936ebaee52429d6d2",
+    "object_bytes": 3800,
+    "object_differs": true,
+    "machine_branches": 6,
+    "executable_sha256": "2736c8dbb659895a3212a318fce4f4ad197b8844373e91e167b26c75c95f4a70",
+    "executable_bytes": 10996264,
+    "observable": [
+      3,
+      "",
+      "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303236206d6573736167655f69643d72756e74696d652e6361706162696c6974795f756e617661696c61626c6520706172616d733d7b7d207370616e3d302e2e323320657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3032365d3a207468652063757272656e74206361706162696c69747920636f6e7465787420646f6573206e6f7420616c6c6f7720746869732065787465726e616c206f7065726174696f6e0a617420627974657320302e2e32330a"
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.007046458000047551,
+      0.006395499999996446,
+      0.010765208999998777,
+      0.00632933399998592,
+      0.006184415999996418
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "denied",
+    "input_sha256": "c40704ad0cf7588cf0b226929700ac21073fcdbda677d0730e5c5c2072ad5d99",
+    "level": 1,
+    "passes": [
+      "bcf"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 58360,
+      "blocks": 58,
+      "branches": 55,
+      "switches": 0,
+      "arithmetic": 60
+    },
+    "optimized_counts": {
+      "bytes": 5166,
+      "blocks": 10,
+      "branches": 7,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 87024,
+      "blocks": 42,
+      "branches": 39,
+      "switches": 0,
+      "arithmetic": 605
+    },
+    "object_sha256": "402425f99540bb9c37eed61fe5686bcc8bfec4bfc3cf2c9bdd30fa26bff168ae",
+    "object_bytes": 3208,
+    "object_differs": true,
+    "machine_branches": 13,
+    "executable_sha256": "8e4826eddf7fcac613d6b01fe7b42a86479e4f018abccdbf76d1ea5b3126149e",
+    "executable_bytes": 10996264,
+    "observable": [
+      3,
+      "",
+      "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303236206d6573736167655f69643d72756e74696d652e6361706162696c6974795f756e617661696c61626c6520706172616d733d7b7d207370616e3d302e2e323320657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3032365d3a207468652063757272656e74206361706162696c69747920636f6e7465787420646f6573206e6f7420616c6c6f7720746869732065787465726e616c206f7065726174696f6e0a617420627974657320302e2e32330a"
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.01003195800001322,
+      0.00828466699999808,
+      0.006495833999963452,
+      0.007872458000008464,
+      0.007069624999985535
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "denied",
+    "input_sha256": "c40704ad0cf7588cf0b226929700ac21073fcdbda677d0730e5c5c2072ad5d99",
+    "level": 1,
+    "passes": [
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 5406,
+      "blocks": 10,
+      "branches": 7,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "optimized_counts": {
+      "bytes": 5166,
+      "blocks": 10,
+      "branches": 7,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 5483,
+      "blocks": 10,
+      "branches": 7,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "object_sha256": "1d453772321dcb703d2490168835b8ddd0edf0bc5edeb305a8b9516e9e5639ec",
+    "object_bytes": 2248,
+    "object_differs": true,
+    "machine_branches": 5,
+    "executable_sha256": "0498309a35636b14f32306626688a36d6bf4ce739e27a1556075b9f0835c349b",
+    "executable_bytes": 10996264,
+    "observable": [
+      3,
+      "",
+      "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303236206d6573736167655f69643d72756e74696d652e6361706162696c6974795f756e617661696c61626c6520706172616d733d7b7d207370616e3d302e2e323320657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3032365d3a207468652063757272656e74206361706162696c69747920636f6e7465787420646f6573206e6f7420616c6c6f7720746869732065787465726e616c206f7065726174696f6e0a617420627974657320302e2e32330a"
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.013432374999979402,
+      0.009329499999978452,
+      0.014117750000025353,
+      0.012316499999997177,
+      0.009515750000048229
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "denied",
+    "input_sha256": "c40704ad0cf7588cf0b226929700ac21073fcdbda677d0730e5c5c2072ad5d99",
+    "level": 1,
+    "passes": [
+      "fla",
+      "bcf"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 217751,
+      "blocks": 49,
+      "branches": 40,
+      "switches": 4,
+      "arithmetic": 779
+    },
+    "optimized_counts": {
+      "bytes": 5166,
+      "blocks": 10,
+      "branches": 7,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 249107,
+      "blocks": 47,
+      "branches": 39,
+      "switches": 4,
+      "arithmetic": 1416
+    },
+    "object_sha256": "d6d4eb3a5b1e8889927b0e524e9d5b444c512f7112fa38a86afc62d35ac37a0e",
+    "object_bytes": 9304,
+    "object_differs": true,
+    "machine_branches": 39,
+    "executable_sha256": "05df9c37a792df94396d23e5773eee97cc19f441c62c186de321f0623caee959",
+    "executable_bytes": 11012792,
+    "observable": [
+      3,
+      "",
+      "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303236206d6573736167655f69643d72756e74696d652e6361706162696c6974795f756e617661696c61626c6520706172616d733d7b7d207370616e3d302e2e323320657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3032365d3a207468652063757272656e74206361706162696c69747920636f6e7465787420646f6573206e6f7420616c6c6f7720746869732065787465726e616c206f7065726174696f6e0a617420627974657320302e2e32330a"
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.008686834000002364,
+      0.0067317909999928816,
+      0.006507666999993944,
+      0.0061146670000198355,
+      0.006412167000007685
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "denied",
+    "input_sha256": "c40704ad0cf7588cf0b226929700ac21073fcdbda677d0730e5c5c2072ad5d99",
+    "level": 1,
+    "passes": [
+      "fla",
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 42739,
+      "blocks": 17,
+      "branches": 11,
+      "switches": 2,
+      "arithmetic": 163
+    },
+    "optimized_counts": {
+      "bytes": 5166,
+      "blocks": 10,
+      "branches": 7,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 35075,
+      "blocks": 14,
+      "branches": 7,
+      "switches": 3,
+      "arithmetic": 188
+    },
+    "object_sha256": "bc42a3f17ccb1ef4566aacf805c1d360e0dbb61aac8ccd2284fac80c0ab04e78",
+    "object_bytes": 3832,
+    "object_differs": true,
+    "machine_branches": 6,
+    "executable_sha256": "93624a96a4b5bea5c769ceca8e153ade23ff3f713446bdd52c9d89aa07155d7c",
+    "executable_bytes": 10996264,
+    "observable": [
+      3,
+      "",
+      "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303236206d6573736167655f69643d72756e74696d652e6361706162696c6974795f756e617661696c61626c6520706172616d733d7b7d207370616e3d302e2e323320657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3032365d3a207468652063757272656e74206361706162696c69747920636f6e7465787420646f6573206e6f7420616c6c6f7720746869732065787465726e616c206f7065726174696f6e0a617420627974657320302e2e32330a"
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.01225583299998334,
+      0.009436749999963467,
+      0.011724749999984851,
+      0.011467792000019017,
+      0.010902666999982102
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "denied",
+    "input_sha256": "c40704ad0cf7588cf0b226929700ac21073fcdbda677d0730e5c5c2072ad5d99",
+    "level": 1,
+    "passes": [
+      "bcf",
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 58579,
+      "blocks": 58,
+      "branches": 55,
+      "switches": 0,
+      "arithmetic": 60
+    },
+    "optimized_counts": {
+      "bytes": 5166,
+      "blocks": 10,
+      "branches": 7,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 87282,
+      "blocks": 42,
+      "branches": 39,
+      "switches": 0,
+      "arithmetic": 605
+    },
+    "object_sha256": "b09735c4122646aae4621241df5cb7fcfaad24ada71d2ba70d02639493af242e",
+    "object_bytes": 3240,
+    "object_differs": true,
+    "machine_branches": 13,
+    "executable_sha256": "e57edce4f314f89afd2fb23bc72274d220fd310b495898c32b4b981372d7665d",
+    "executable_bytes": 10996264,
+    "observable": [
+      3,
+      "",
+      "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303236206d6573736167655f69643d72756e74696d652e6361706162696c6974795f756e617661696c61626c6520706172616d733d7b7d207370616e3d302e2e323320657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3032365d3a207468652063757272656e74206361706162696c69747920636f6e7465787420646f6573206e6f7420616c6c6f7720746869732065787465726e616c206f7065726174696f6e0a617420627974657320302e2e32330a"
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.014962666999963403,
+      0.008994083000004593,
+      0.012731957999960741,
+      0.010379708000016308,
+      0.013728500000013355
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "denied",
+    "input_sha256": "c40704ad0cf7588cf0b226929700ac21073fcdbda677d0730e5c5c2072ad5d99",
+    "level": 1,
+    "passes": [
+      "fla",
+      "bcf",
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 217970,
+      "blocks": 49,
+      "branches": 40,
+      "switches": 4,
+      "arithmetic": 779
+    },
+    "optimized_counts": {
+      "bytes": 5166,
+      "blocks": 10,
+      "branches": 7,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 249365,
+      "blocks": 47,
+      "branches": 39,
+      "switches": 4,
+      "arithmetic": 1416
+    },
+    "object_sha256": "68bed3715b7f204b1f9f3a50a059a0f337dd03483ab31e9606f8b52fe0d3a216",
+    "object_bytes": 9320,
+    "object_differs": true,
+    "machine_branches": 39,
+    "executable_sha256": "99a3b88b00a0f3470a1b68a92b470714910a3cc70b7578fdee95eb88212c93a2",
+    "executable_bytes": 11012792,
+    "observable": [
+      3,
+      "",
+      "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303236206d6573736167655f69643d72756e74696d652e6361706162696c6974795f756e617661696c61626c6520706172616d733d7b7d207370616e3d302e2e323320657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3032365d3a207468652063757272656e74206361706162696c69747920636f6e7465787420646f6573206e6f7420616c6c6f7720746869732065787465726e616c206f7065726174696f6e0a617420627974657320302e2e32330a"
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.008561165999992681,
+      0.007705125000029511,
+      0.0059872909999967305,
+      0.008224750000010772,
+      0.010801958000001832
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "denied",
+    "input_sha256": "c40704ad0cf7588cf0b226929700ac21073fcdbda677d0730e5c5c2072ad5d99",
+    "level": 2,
+    "passes": [],
+    "seed": 1,
+    "optimized_counts": {
+      "bytes": 5695,
+      "blocks": 14,
+      "branches": 11,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 5695,
+      "blocks": 14,
+      "branches": 11,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "object_sha256": "0fee2ee375e0758a6ec4e0b3d329ba541c74a24b986122c820dd4bcd4608ee32",
+    "object_bytes": 2224,
+    "object_differs": false,
+    "machine_branches": 5,
+    "executable_sha256": "a6693014ce5b045f43daa46756a0ec368ab7ab00d62b635834a59de5ce31030b",
+    "executable_bytes": 10996264,
+    "observable": [
+      3,
+      "",
+      "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303236206d6573736167655f69643d72756e74696d652e6361706162696c6974795f756e617661696c61626c6520706172616d733d7b7d207370616e3d302e2e323320657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3032365d3a207468652063757272656e74206361706162696c69747920636f6e7465787420646f6573206e6f7420616c6c6f7720746869732065787465726e616c206f7065726174696f6e0a617420627974657320302e2e32330a"
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.005796291999956793,
+      0.008119083999986287,
+      0.007927999999992608,
+      0.007969665999951303,
+      0.007597207999992861
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "denied",
+    "input_sha256": "c40704ad0cf7588cf0b226929700ac21073fcdbda677d0730e5c5c2072ad5d99",
+    "level": 2,
+    "passes": [
+      "fla"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 53390,
+      "blocks": 19,
+      "branches": 13,
+      "switches": 2,
+      "arithmetic": 220
+    },
+    "optimized_counts": {
+      "bytes": 5695,
+      "blocks": 14,
+      "branches": 11,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 45714,
+      "blocks": 18,
+      "branches": 11,
+      "switches": 3,
+      "arithmetic": 248
+    },
+    "object_sha256": "8c5621850f45963ef04131203572c008919aa0e6f92061d8acf7fe8f50ad7eef",
+    "object_bytes": 4264,
+    "object_differs": true,
+    "machine_branches": 10,
+    "executable_sha256": "9fd90397989d2af0e3b7c2e2633c8cf32328888aada822d7cdf88598d867f998",
+    "executable_bytes": 10996264,
+    "observable": [
+      3,
+      "",
+      "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303236206d6573736167655f69643d72756e74696d652e6361706162696c6974795f756e617661696c61626c6520706172616d733d7b7d207370616e3d302e2e323320657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3032365d3a207468652063757272656e74206361706162696c69747920636f6e7465787420646f6573206e6f7420616c6c6f7720746869732065787465726e616c206f7065726174696f6e0a617420627974657320302e2e32330a"
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.008350416999974186,
+      0.00816333300002725,
+      0.011393542000007528,
+      0.011025791999998091,
+      0.010985457999993287
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "denied",
+    "input_sha256": "c40704ad0cf7588cf0b226929700ac21073fcdbda677d0730e5c5c2072ad5d99",
+    "level": 2,
+    "passes": [
+      "bcf"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 89900,
+      "blocks": 86,
+      "branches": 83,
+      "switches": 0,
+      "arithmetic": 82
+    },
+    "optimized_counts": {
+      "bytes": 5695,
+      "blocks": 14,
+      "branches": 11,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 139018,
+      "blocks": 62,
+      "branches": 59,
+      "switches": 0,
+      "arithmetic": 988
+    },
+    "object_sha256": "473671969b326344d10c29f72142ea37d57831f6a9d6780065d9723ae207b7cf",
+    "object_bytes": 3648,
+    "object_differs": true,
+    "machine_branches": 17,
+    "executable_sha256": "2962c78d70740a4d4e46d5a0b1d95b11d3e18cb386201528c9580b64a5038720",
+    "executable_bytes": 10996264,
+    "observable": [
+      3,
+      "",
+      "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303236206d6573736167655f69643d72756e74696d652e6361706162696c6974795f756e617661696c61626c6520706172616d733d7b7d207370616e3d302e2e323320657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3032365d3a207468652063757272656e74206361706162696c69747920636f6e7465787420646f6573206e6f7420616c6c6f7720746869732065787465726e616c206f7065726174696f6e0a617420627974657320302e2e32330a"
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.019839166999986446,
+      0.010275833999969564,
+      0.015617666000025565,
+      0.010577500000010787,
+      0.012728374999994685
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "denied",
+    "input_sha256": "c40704ad0cf7588cf0b226929700ac21073fcdbda677d0730e5c5c2072ad5d99",
+    "level": 2,
+    "passes": [
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 5935,
+      "blocks": 14,
+      "branches": 11,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "optimized_counts": {
+      "bytes": 5695,
+      "blocks": 14,
+      "branches": 11,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 6012,
+      "blocks": 14,
+      "branches": 11,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "object_sha256": "5fb83de4f557c8e169ddfff0abf8abbfd766472949c67cecf4df47d6f6a6d3d1",
+    "object_bytes": 2256,
+    "object_differs": true,
+    "machine_branches": 5,
+    "executable_sha256": "953e3b7b47061371313356cd1480001a9c203bb906428685682b2fea0bfef834",
+    "executable_bytes": 10996264,
+    "observable": [
+      3,
+      "",
+      "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303236206d6573736167655f69643d72756e74696d652e6361706162696c6974795f756e617661696c61626c6520706172616d733d7b7d207370616e3d302e2e323320657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3032365d3a207468652063757272656e74206361706162696c69747920636f6e7465787420646f6573206e6f7420616c6c6f7720746869732065787465726e616c206f7065726174696f6e0a617420627974657320302e2e32330a"
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.010635583000009774,
+      0.013450332999980219,
+      0.010518834000038169,
+      0.009171666999975514,
+      0.007900416999973459
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "denied",
+    "input_sha256": "c40704ad0cf7588cf0b226929700ac21073fcdbda677d0730e5c5c2072ad5d99",
+    "level": 2,
+    "passes": [
+      "fla",
+      "bcf"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 338217,
+      "blocks": 69,
+      "branches": 60,
+      "switches": 4,
+      "arithmetic": 1113
+    },
+    "optimized_counts": {
+      "bytes": 5695,
+      "blocks": 14,
+      "branches": 11,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 397189,
+      "blocks": 67,
+      "branches": 59,
+      "switches": 4,
+      "arithmetic": 2165
+    },
+    "object_sha256": "dab455c2645949c4107fdba96fe76a807e151a788bedabb22cd45e2ec052753c",
+    "object_bytes": 12280,
+    "object_differs": true,
+    "machine_branches": 59,
+    "executable_sha256": "97060a3efd0caf398a47670704877fe7fa2f0fc3a54b30c7ae95ba65624bd2ea",
+    "executable_bytes": 11012792,
+    "observable": [
+      3,
+      "",
+      "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303236206d6573736167655f69643d72756e74696d652e6361706162696c6974795f756e617661696c61626c6520706172616d733d7b7d207370616e3d302e2e323320657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3032365d3a207468652063757272656e74206361706162696c69747920636f6e7465787420646f6573206e6f7420616c6c6f7720746869732065787465726e616c206f7065726174696f6e0a617420627974657320302e2e32330a"
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.01018570799999452,
+      0.014064583999982005,
+      0.008164416999989044,
+      0.011121750000029351,
+      0.010557040999970013
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "denied",
+    "input_sha256": "c40704ad0cf7588cf0b226929700ac21073fcdbda677d0730e5c5c2072ad5d99",
+    "level": 2,
+    "passes": [
+      "fla",
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 53609,
+      "blocks": 19,
+      "branches": 13,
+      "switches": 2,
+      "arithmetic": 220
+    },
+    "optimized_counts": {
+      "bytes": 5695,
+      "blocks": 14,
+      "branches": 11,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 45972,
+      "blocks": 18,
+      "branches": 11,
+      "switches": 3,
+      "arithmetic": 248
+    },
+    "object_sha256": "c891012f172fa4f20433bafe3f847e1a150fd26e721accd4eaed9b413d5b6061",
+    "object_bytes": 4296,
+    "object_differs": true,
+    "machine_branches": 10,
+    "executable_sha256": "ce9d7a33db9ee3af1ac267400ff235e72a197852755a7ffc9c6c731a519a15cb",
+    "executable_bytes": 10996264,
+    "observable": [
+      3,
+      "",
+      "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303236206d6573736167655f69643d72756e74696d652e6361706162696c6974795f756e617661696c61626c6520706172616d733d7b7d207370616e3d302e2e323320657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3032365d3a207468652063757272656e74206361706162696c69747920636f6e7465787420646f6573206e6f7420616c6c6f7720746869732065787465726e616c206f7065726174696f6e0a617420627974657320302e2e32330a"
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.01190129200000456,
+      0.008286499999996977,
+      0.007542250000028616,
+      0.005868915999997171,
+      0.00659433399999898
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "denied",
+    "input_sha256": "c40704ad0cf7588cf0b226929700ac21073fcdbda677d0730e5c5c2072ad5d99",
+    "level": 2,
+    "passes": [
+      "bcf",
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 90119,
+      "blocks": 86,
+      "branches": 83,
+      "switches": 0,
+      "arithmetic": 82
+    },
+    "optimized_counts": {
+      "bytes": 5695,
+      "blocks": 14,
+      "branches": 11,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 139276,
+      "blocks": 62,
+      "branches": 59,
+      "switches": 0,
+      "arithmetic": 988
+    },
+    "object_sha256": "e35a07d457a4ebc79aab5e27fd482768f233aa3a271bcc086a0264024e77c611",
+    "object_bytes": 3680,
+    "object_differs": true,
+    "machine_branches": 17,
+    "executable_sha256": "9ec5d057a5abe585d82630b41fe1be4f007d9509e5d432c3181d6e38952c7cd5",
+    "executable_bytes": 10996264,
+    "observable": [
+      3,
+      "",
+      "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303236206d6573736167655f69643d72756e74696d652e6361706162696c6974795f756e617661696c61626c6520706172616d733d7b7d207370616e3d302e2e323320657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3032365d3a207468652063757272656e74206361706162696c69747920636f6e7465787420646f6573206e6f7420616c6c6f7720746869732065787465726e616c206f7065726174696f6e0a617420627974657320302e2e32330a"
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.011169999999992797,
+      0.013337250000006406,
+      0.008934250000038446,
+      0.01114524999997002,
+      0.007370417000004181
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "denied",
+    "input_sha256": "c40704ad0cf7588cf0b226929700ac21073fcdbda677d0730e5c5c2072ad5d99",
+    "level": 2,
+    "passes": [
+      "fla",
+      "bcf",
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 338436,
+      "blocks": 69,
+      "branches": 60,
+      "switches": 4,
+      "arithmetic": 1113
+    },
+    "optimized_counts": {
+      "bytes": 5695,
+      "blocks": 14,
+      "branches": 11,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 397447,
+      "blocks": 67,
+      "branches": 59,
+      "switches": 4,
+      "arithmetic": 2165
+    },
+    "object_sha256": "b030314cff491aae6fa59d0b27e1318ce02c167572b5844a7d2d535fbe95bfb9",
+    "object_bytes": 12296,
+    "object_differs": true,
+    "machine_branches": 59,
+    "executable_sha256": "b43381cbf20e35bc70cd371518682c26ec7259526bb08ee55827ad9e7580fbbd",
+    "executable_bytes": 11012792,
+    "observable": [
+      3,
+      "",
+      "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303236206d6573736167655f69643d72756e74696d652e6361706162696c6974795f756e617661696c61626c6520706172616d733d7b7d207370616e3d302e2e323320657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3032365d3a207468652063757272656e74206361706162696c69747920636f6e7465787420646f6573206e6f7420616c6c6f7720746869732065787465726e616c206f7065726174696f6e0a617420627974657320302e2e32330a"
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.0069320000000061555,
+      0.006606207999993785,
+      0.007470209000018713,
+      0.009621291999962978,
+      0.0073403750000125
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "denied",
+    "input_sha256": "c40704ad0cf7588cf0b226929700ac21073fcdbda677d0730e5c5c2072ad5d99",
+    "level": 3,
+    "passes": [],
+    "seed": 1,
+    "optimized_counts": {
+      "bytes": 5695,
+      "blocks": 14,
+      "branches": 11,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 5695,
+      "blocks": 14,
+      "branches": 11,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "object_sha256": "da351c6c0dcaf08942b425f7fe838bbb065f9d1051ca7aacbff41e5696bfc614",
+    "object_bytes": 2232,
+    "object_differs": false,
+    "machine_branches": 5,
+    "executable_sha256": "16805e2b47d5f6c1b90505091cfee63f99b4921530cc9f030fc1f5c5b1e75729",
+    "executable_bytes": 10996264,
+    "observable": [
+      3,
+      "",
+      "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303236206d6573736167655f69643d72756e74696d652e6361706162696c6974795f756e617661696c61626c6520706172616d733d7b7d207370616e3d302e2e323320657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3032365d3a207468652063757272656e74206361706162696c69747920636f6e7465787420646f6573206e6f7420616c6c6f7720746869732065787465726e616c206f7065726174696f6e0a617420627974657320302e2e32330a"
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.02343949999999495,
+      0.016965958000014325,
+      0.006611582999994425,
+      0.00890670799998361,
+      0.009384999999952015
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "denied",
+    "input_sha256": "c40704ad0cf7588cf0b226929700ac21073fcdbda677d0730e5c5c2072ad5d99",
+    "level": 3,
+    "passes": [
+      "fla"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 53390,
+      "blocks": 19,
+      "branches": 13,
+      "switches": 2,
+      "arithmetic": 220
+    },
+    "optimized_counts": {
+      "bytes": 5695,
+      "blocks": 14,
+      "branches": 11,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 45714,
+      "blocks": 18,
+      "branches": 11,
+      "switches": 3,
+      "arithmetic": 248
+    },
+    "object_sha256": "8c5621850f45963ef04131203572c008919aa0e6f92061d8acf7fe8f50ad7eef",
+    "object_bytes": 4264,
+    "object_differs": true,
+    "machine_branches": 10,
+    "executable_sha256": "9fd90397989d2af0e3b7c2e2633c8cf32328888aada822d7cdf88598d867f998",
+    "executable_bytes": 10996264,
+    "observable": [
+      3,
+      "",
+      "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303236206d6573736167655f69643d72756e74696d652e6361706162696c6974795f756e617661696c61626c6520706172616d733d7b7d207370616e3d302e2e323320657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3032365d3a207468652063757272656e74206361706162696c69747920636f6e7465787420646f6573206e6f7420616c6c6f7720746869732065787465726e616c206f7065726174696f6e0a617420627974657320302e2e32330a"
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.00972712500004036,
+      0.011028209000016886,
+      0.007879000000002634,
+      0.012654832999999144,
+      0.010676042000000052
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "denied",
+    "input_sha256": "c40704ad0cf7588cf0b226929700ac21073fcdbda677d0730e5c5c2072ad5d99",
+    "level": 3,
+    "passes": [
+      "bcf"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 89900,
+      "blocks": 86,
+      "branches": 83,
+      "switches": 0,
+      "arithmetic": 82
+    },
+    "optimized_counts": {
+      "bytes": 5695,
+      "blocks": 14,
+      "branches": 11,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 139018,
+      "blocks": 62,
+      "branches": 59,
+      "switches": 0,
+      "arithmetic": 988
+    },
+    "object_sha256": "473671969b326344d10c29f72142ea37d57831f6a9d6780065d9723ae207b7cf",
+    "object_bytes": 3648,
+    "object_differs": true,
+    "machine_branches": 17,
+    "executable_sha256": "2962c78d70740a4d4e46d5a0b1d95b11d3e18cb386201528c9580b64a5038720",
+    "executable_bytes": 10996264,
+    "observable": [
+      3,
+      "",
+      "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303236206d6573736167655f69643d72756e74696d652e6361706162696c6974795f756e617661696c61626c6520706172616d733d7b7d207370616e3d302e2e323320657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3032365d3a207468652063757272656e74206361706162696c69747920636f6e7465787420646f6573206e6f7420616c6c6f7720746869732065787465726e616c206f7065726174696f6e0a617420627974657320302e2e32330a"
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.009024374999967222,
+      0.00805437499997197,
+      0.007290416999978788,
+      0.006134625000015603,
+      0.008420166999997036
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "denied",
+    "input_sha256": "c40704ad0cf7588cf0b226929700ac21073fcdbda677d0730e5c5c2072ad5d99",
+    "level": 3,
+    "passes": [
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 5935,
+      "blocks": 14,
+      "branches": 11,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "optimized_counts": {
+      "bytes": 5695,
+      "blocks": 14,
+      "branches": 11,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 6012,
+      "blocks": 14,
+      "branches": 11,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "object_sha256": "71877f717ffd20541465d8dab9d22443647939cb1330067147f5c9d777c373e5",
+    "object_bytes": 2264,
+    "object_differs": true,
+    "machine_branches": 5,
+    "executable_sha256": "03ed79b816e6dfed559472c25d06b7807324d283c36ca6b2aaa41ff8f6e1e744",
+    "executable_bytes": 10996264,
+    "observable": [
+      3,
+      "",
+      "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303236206d6573736167655f69643d72756e74696d652e6361706162696c6974795f756e617661696c61626c6520706172616d733d7b7d207370616e3d302e2e323320657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3032365d3a207468652063757272656e74206361706162696c69747920636f6e7465787420646f6573206e6f7420616c6c6f7720746869732065787465726e616c206f7065726174696f6e0a617420627974657320302e2e32330a"
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.011599500000045282,
+      0.007319124999980886,
+      0.013906625000004169,
+      0.0074232919999985825,
+      0.0161057089999872
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "denied",
+    "input_sha256": "c40704ad0cf7588cf0b226929700ac21073fcdbda677d0730e5c5c2072ad5d99",
+    "level": 3,
+    "passes": [
+      "fla",
+      "bcf"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 338217,
+      "blocks": 69,
+      "branches": 60,
+      "switches": 4,
+      "arithmetic": 1113
+    },
+    "optimized_counts": {
+      "bytes": 5695,
+      "blocks": 14,
+      "branches": 11,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 397189,
+      "blocks": 67,
+      "branches": 59,
+      "switches": 4,
+      "arithmetic": 2165
+    },
+    "object_sha256": "dab455c2645949c4107fdba96fe76a807e151a788bedabb22cd45e2ec052753c",
+    "object_bytes": 12280,
+    "object_differs": true,
+    "machine_branches": 59,
+    "executable_sha256": "97060a3efd0caf398a47670704877fe7fa2f0fc3a54b30c7ae95ba65624bd2ea",
+    "executable_bytes": 11012792,
+    "observable": [
+      3,
+      "",
+      "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303236206d6573736167655f69643d72756e74696d652e6361706162696c6974795f756e617661696c61626c6520706172616d733d7b7d207370616e3d302e2e323320657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3032365d3a207468652063757272656e74206361706162696c69747920636f6e7465787420646f6573206e6f7420616c6c6f7720746869732065787465726e616c206f7065726174696f6e0a617420627974657320302e2e32330a"
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.018502207999972597,
+      0.012877833000004557,
+      0.016442208000000846,
+      0.01125416600001472,
+      0.014024791999986519
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "denied",
+    "input_sha256": "c40704ad0cf7588cf0b226929700ac21073fcdbda677d0730e5c5c2072ad5d99",
+    "level": 3,
+    "passes": [
+      "fla",
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 53609,
+      "blocks": 19,
+      "branches": 13,
+      "switches": 2,
+      "arithmetic": 220
+    },
+    "optimized_counts": {
+      "bytes": 5695,
+      "blocks": 14,
+      "branches": 11,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 45972,
+      "blocks": 18,
+      "branches": 11,
+      "switches": 3,
+      "arithmetic": 248
+    },
+    "object_sha256": "c891012f172fa4f20433bafe3f847e1a150fd26e721accd4eaed9b413d5b6061",
+    "object_bytes": 4296,
+    "object_differs": true,
+    "machine_branches": 10,
+    "executable_sha256": "ce9d7a33db9ee3af1ac267400ff235e72a197852755a7ffc9c6c731a519a15cb",
+    "executable_bytes": 10996264,
+    "observable": [
+      3,
+      "",
+      "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303236206d6573736167655f69643d72756e74696d652e6361706162696c6974795f756e617661696c61626c6520706172616d733d7b7d207370616e3d302e2e323320657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3032365d3a207468652063757272656e74206361706162696c69747920636f6e7465787420646f6573206e6f7420616c6c6f7720746869732065787465726e616c206f7065726174696f6e0a617420627974657320302e2e32330a"
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.009832125000002634,
+      0.008196208000015304,
+      0.008821208000028946,
+      0.00745512499997858,
+      0.006579124999973374
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "denied",
+    "input_sha256": "c40704ad0cf7588cf0b226929700ac21073fcdbda677d0730e5c5c2072ad5d99",
+    "level": 3,
+    "passes": [
+      "bcf",
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 90119,
+      "blocks": 86,
+      "branches": 83,
+      "switches": 0,
+      "arithmetic": 82
+    },
+    "optimized_counts": {
+      "bytes": 5695,
+      "blocks": 14,
+      "branches": 11,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 139276,
+      "blocks": 62,
+      "branches": 59,
+      "switches": 0,
+      "arithmetic": 988
+    },
+    "object_sha256": "e35a07d457a4ebc79aab5e27fd482768f233aa3a271bcc086a0264024e77c611",
+    "object_bytes": 3680,
+    "object_differs": true,
+    "machine_branches": 17,
+    "executable_sha256": "9ec5d057a5abe585d82630b41fe1be4f007d9509e5d432c3181d6e38952c7cd5",
+    "executable_bytes": 10996264,
+    "observable": [
+      3,
+      "",
+      "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303236206d6573736167655f69643d72756e74696d652e6361706162696c6974795f756e617661696c61626c6520706172616d733d7b7d207370616e3d302e2e323320657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3032365d3a207468652063757272656e74206361706162696c69747920636f6e7465787420646f6573206e6f7420616c6c6f7720746869732065787465726e616c206f7065726174696f6e0a617420627974657320302e2e32330a"
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.02597970799996574,
+      0.016073791999986042,
+      0.013671541999997316,
+      0.013476499999967473,
+      0.011556750000011107
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "denied",
+    "input_sha256": "c40704ad0cf7588cf0b226929700ac21073fcdbda677d0730e5c5c2072ad5d99",
+    "level": 3,
+    "passes": [
+      "fla",
+      "bcf",
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 338436,
+      "blocks": 69,
+      "branches": 60,
+      "switches": 4,
+      "arithmetic": 1113
+    },
+    "optimized_counts": {
+      "bytes": 5695,
+      "blocks": 14,
+      "branches": 11,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 397447,
+      "blocks": 67,
+      "branches": 59,
+      "switches": 4,
+      "arithmetic": 2165
+    },
+    "object_sha256": "b030314cff491aae6fa59d0b27e1318ce02c167572b5844a7d2d535fbe95bfb9",
+    "object_bytes": 12296,
+    "object_differs": true,
+    "machine_branches": 59,
+    "executable_sha256": "b43381cbf20e35bc70cd371518682c26ec7259526bb08ee55827ad9e7580fbbd",
+    "executable_bytes": 11012792,
+    "observable": [
+      3,
+      "",
+      "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303236206d6573736167655f69643d72756e74696d652e6361706162696c6974795f756e617661696c61626c6520706172616d733d7b7d207370616e3d302e2e323320657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3032365d3a207468652063757272656e74206361706162696c69747920636f6e7465787420646f6573206e6f7420616c6c6f7720746869732065787465726e616c206f7065726174696f6e0a617420627974657320302e2e32330a"
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.010704457999963779,
+      0.008342165999977169,
+      0.010586708000005274,
+      0.010156917000017529,
+      0.011682916999973258
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "error",
+    "input_sha256": "6c85b5fb181c3e097a806b8d8bd96893c8f4f6e500a56038d8b677a55b109062",
+    "level": 0,
+    "passes": [],
+    "seed": 1,
+    "optimized_counts": {
+      "bytes": 12387,
+      "blocks": 20,
+      "branches": 16,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 12387,
+      "blocks": 20,
+      "branches": 16,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "object_sha256": "e7657363bfab83d98324a666d8c89c4af741ad4f525873239609633b9d13d82e",
+    "object_bytes": 2760,
+    "object_differs": false,
+    "machine_branches": 7,
+    "executable_sha256": "a28dfe9392370989ad09707cb11054b56d7a2fb4efa47ea70883612c4ad6c818",
+    "executable_bytes": 10996264,
+    "observable": [
+      3,
+      "",
+      "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303133206d6573736167655f69643d72756e74696d652e6469766973696f6e5f62795f7a65726f20706172616d733d7b226f70657261746f72223a205465787428222f2f22297d207370616e3d31362e2e323720657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3031335d3a206469766973696f6e206279207a65726f207768696c65206576616c756174696e67202f2f0a61742062797465732031362e2e32370a"
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.009960417000002053,
+      0.014018749999991087,
+      0.012501291999967634,
+      0.013191624999990381,
+      0.01278670799996462
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "error",
+    "input_sha256": "6c85b5fb181c3e097a806b8d8bd96893c8f4f6e500a56038d8b677a55b109062",
+    "level": 0,
+    "passes": [
+      "fla"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 69416,
+      "blocks": 25,
+      "branches": 16,
+      "switches": 4,
+      "arithmetic": 347
+    },
+    "optimized_counts": {
+      "bytes": 12387,
+      "blocks": 20,
+      "branches": 16,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 69415,
+      "blocks": 25,
+      "branches": 16,
+      "switches": 4,
+      "arithmetic": 347
+    },
+    "object_sha256": "660203b66b99477b86c806570fee99be6dc3583938494a1228cd6ac3990db678",
+    "object_bytes": 6792,
+    "object_differs": true,
+    "machine_branches": 17,
+    "executable_sha256": "846e58e87791120ee8d1e8781fc4a18b39b82dd9e752704ba93a05719589e88c",
+    "executable_bytes": 10996264,
+    "observable": [
+      3,
+      "",
+      "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303133206d6573736167655f69643d72756e74696d652e6469766973696f6e5f62795f7a65726f20706172616d733d7b226f70657261746f72223a205465787428222f2f22297d207370616e3d31362e2e323720657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3031335d3a206469766973696f6e206279207a65726f207768696c65206576616c756174696e67202f2f0a61742062797465732031362e2e32370a"
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.0143095000000244,
+      0.009420207999994545,
+      0.009997375000011743,
+      0.006731666000007408,
+      0.009716833000027236
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "error",
+    "input_sha256": "6c85b5fb181c3e097a806b8d8bd96893c8f4f6e500a56038d8b677a55b109062",
+    "level": 0,
+    "passes": [
+      "bcf"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 205946,
+      "blocks": 92,
+      "branches": 88,
+      "switches": 0,
+      "arithmetic": 1413
+    },
+    "optimized_counts": {
+      "bytes": 12387,
+      "blocks": 20,
+      "branches": 16,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 205945,
+      "blocks": 92,
+      "branches": 88,
+      "switches": 0,
+      "arithmetic": 1413
+    },
+    "object_sha256": "8784809a0efc7cc7f2bc2cb67905fe19035e29d4a43ff0631ba2aeac4900d5bc",
+    "object_bytes": 5856,
+    "object_differs": true,
+    "machine_branches": 25,
+    "executable_sha256": "baf703a6bfb658a953513acb4274e8f13c3984eaaf4c34684dfff99670896d71",
+    "executable_bytes": 10996264,
+    "observable": [
+      3,
+      "",
+      "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303133206d6573736167655f69643d72756e74696d652e6469766973696f6e5f62795f7a65726f20706172616d733d7b226f70657261746f72223a205465787428222f2f22297d207370616e3d31362e2e323720657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3031335d3a206469766973696f6e206279207a65726f207768696c65206576616c756174696e67202f2f0a61742062797465732031362e2e32370a"
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.008749792000003254,
+      0.008293750000007094,
+      0.010746332999985952,
+      0.009418167000035282,
+      0.007162917000016478
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "error",
+    "input_sha256": "6c85b5fb181c3e097a806b8d8bd96893c8f4f6e500a56038d8b677a55b109062",
+    "level": 0,
+    "passes": [
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 12705,
+      "blocks": 20,
+      "branches": 16,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "optimized_counts": {
+      "bytes": 12387,
+      "blocks": 20,
+      "branches": 16,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 12704,
+      "blocks": 20,
+      "branches": 16,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "object_sha256": "59e23c0f209024b0902c277df4c3359855156e27f1f91e280a9b87f381f97186",
+    "object_bytes": 2792,
+    "object_differs": true,
+    "machine_branches": 7,
+    "executable_sha256": "e97d8d33bda61e1a8235445612c3f75604ee4bfefea19278ab531aef5090107b",
+    "executable_bytes": 10996264,
+    "observable": [
+      3,
+      "",
+      "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303133206d6573736167655f69643d72756e74696d652e6469766973696f6e5f62795f7a65726f20706172616d733d7b226f70657261746f72223a205465787428222f2f22297d207370616e3d31362e2e323720657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3031335d3a206469766973696f6e206279207a65726f207768696c65206576616c756174696e67202f2f0a61742062797465732031362e2e32370a"
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.006365207999976974,
+      0.006941750000009961,
+      0.006983417000014924,
+      0.0069362499999670035,
+      0.0065942919999884
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "error",
+    "input_sha256": "6c85b5fb181c3e097a806b8d8bd96893c8f4f6e500a56038d8b677a55b109062",
+    "level": 0,
+    "passes": [
+      "fla",
+      "bcf"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 636677,
+      "blocks": 97,
+      "branches": 88,
+      "switches": 4,
+      "arithmetic": 3122
+    },
+    "optimized_counts": {
+      "bytes": 12387,
+      "blocks": 20,
+      "branches": 16,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 636676,
+      "blocks": 97,
+      "branches": 88,
+      "switches": 4,
+      "arithmetic": 3122
+    },
+    "object_sha256": "f6f072132b8b9ff32ad48bd65ca8e80d12d273bd333619ec8e2ac5b9a7de7637",
+    "object_bytes": 51264,
+    "object_differs": true,
+    "machine_branches": 89,
+    "executable_sha256": "c076c4a00e14abdf2e400e0e913ef6ab9f7c8ee45f374728aadbe030f64906fd",
+    "executable_bytes": 11045880,
+    "observable": [
+      3,
+      "",
+      "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303133206d6573736167655f69643d72756e74696d652e6469766973696f6e5f62795f7a65726f20706172616d733d7b226f70657261746f72223a205465787428222f2f22297d207370616e3d31362e2e323720657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3031335d3a206469766973696f6e206279207a65726f207768696c65206576616c756174696e67202f2f0a61742062797465732031362e2e32370a"
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.016468832999976257,
+      0.014342792000036297,
+      0.007770042000004196,
+      0.010359416999961013,
+      0.008716958000036357
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "error",
+    "input_sha256": "6c85b5fb181c3e097a806b8d8bd96893c8f4f6e500a56038d8b677a55b109062",
+    "level": 0,
+    "passes": [
+      "fla",
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 69674,
+      "blocks": 25,
+      "branches": 16,
+      "switches": 4,
+      "arithmetic": 347
+    },
+    "optimized_counts": {
+      "bytes": 12387,
+      "blocks": 20,
+      "branches": 16,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 69673,
+      "blocks": 25,
+      "branches": 16,
+      "switches": 4,
+      "arithmetic": 347
+    },
+    "object_sha256": "c59cab29e4c31a9aa7cc8edf80ed317d03d532a72e57d194ae7c69cbfc2a45ca",
+    "object_bytes": 6824,
+    "object_differs": true,
+    "machine_branches": 17,
+    "executable_sha256": "ab2d42a70b0a1b2acc44fa03768c520b261d4d9de631b857449aaee479fec0ec",
+    "executable_bytes": 10996264,
+    "observable": [
+      3,
+      "",
+      "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303133206d6573736167655f69643d72756e74696d652e6469766973696f6e5f62795f7a65726f20706172616d733d7b226f70657261746f72223a205465787428222f2f22297d207370616e3d31362e2e323720657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3031335d3a206469766973696f6e206279207a65726f207768696c65206576616c756174696e67202f2f0a61742062797465732031362e2e32370a"
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.009243500000025051,
+      0.010306374999970558,
+      0.008562792000020636,
+      0.010486333000017112,
+      0.012022666999996545
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "error",
+    "input_sha256": "6c85b5fb181c3e097a806b8d8bd96893c8f4f6e500a56038d8b677a55b109062",
+    "level": 0,
+    "passes": [
+      "bcf",
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 206204,
+      "blocks": 92,
+      "branches": 88,
+      "switches": 0,
+      "arithmetic": 1413
+    },
+    "optimized_counts": {
+      "bytes": 12387,
+      "blocks": 20,
+      "branches": 16,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 206203,
+      "blocks": 92,
+      "branches": 88,
+      "switches": 0,
+      "arithmetic": 1413
+    },
+    "object_sha256": "3e70be44eed5e65636b50b7183f052dd02f0edeba7f31f0d62014c3820d42bfc",
+    "object_bytes": 5864,
+    "object_differs": true,
+    "machine_branches": 25,
+    "executable_sha256": "e1b0aab22c6b8b6364c2bf759a8267e1d565003a11841cf108dd6bc154237c7f",
+    "executable_bytes": 10996264,
+    "observable": [
+      3,
+      "",
+      "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303133206d6573736167655f69643d72756e74696d652e6469766973696f6e5f62795f7a65726f20706172616d733d7b226f70657261746f72223a205465787428222f2f22297d207370616e3d31362e2e323720657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3031335d3a206469766973696f6e206279207a65726f207768696c65206576616c756174696e67202f2f0a61742062797465732031362e2e32370a"
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.009616708999999446,
+      0.009760959000004732,
+      0.013580750000016906,
+      0.013301500000011401,
+      0.014322959000026003
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "error",
+    "input_sha256": "6c85b5fb181c3e097a806b8d8bd96893c8f4f6e500a56038d8b677a55b109062",
+    "level": 0,
+    "passes": [
+      "fla",
+      "bcf",
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 636935,
+      "blocks": 97,
+      "branches": 88,
+      "switches": 4,
+      "arithmetic": 3122
+    },
+    "optimized_counts": {
+      "bytes": 12387,
+      "blocks": 20,
+      "branches": 16,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 636934,
+      "blocks": 97,
+      "branches": 88,
+      "switches": 4,
+      "arithmetic": 3122
+    },
+    "object_sha256": "2a73fdfd9c7cc82717fb8bf3439c748a965fb2174ff0458004020efeae321ce3",
+    "object_bytes": 50880,
+    "object_differs": true,
+    "machine_branches": 89,
+    "executable_sha256": "473d90bfb732614cde586c4ac221d8770acc34dddaaf98e364b21fefe0f7a32b",
+    "executable_bytes": 11045880,
+    "observable": [
+      3,
+      "",
+      "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303133206d6573736167655f69643d72756e74696d652e6469766973696f6e5f62795f7a65726f20706172616d733d7b226f70657261746f72223a205465787428222f2f22297d207370616e3d31362e2e323720657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3031335d3a206469766973696f6e206279207a65726f207768696c65206576616c756174696e67202f2f0a61742062797465732031362e2e32370a"
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.011916374999998425,
+      0.00790687500000331,
+      0.011798584000018764,
+      0.006841582999982165,
+      0.010850250000032702
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "error",
+    "input_sha256": "6c85b5fb181c3e097a806b8d8bd96893c8f4f6e500a56038d8b677a55b109062",
+    "level": 1,
+    "passes": [],
+    "seed": 1,
+    "optimized_counts": {
+      "bytes": 8952,
+      "blocks": 17,
+      "branches": 14,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 8952,
+      "blocks": 17,
+      "branches": 14,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "object_sha256": "6e94abea6295165e8c112745ab4739665674ea07e19a354c7b7737765e881864",
+    "object_bytes": 2576,
+    "object_differs": false,
+    "machine_branches": 6,
+    "executable_sha256": "de56e5918ee5f90cec3d9ea26c4b311c21f72ca2f7449aa061f1df8c52017500",
+    "executable_bytes": 10996264,
+    "observable": [
+      3,
+      "",
+      "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303133206d6573736167655f69643d72756e74696d652e6469766973696f6e5f62795f7a65726f20706172616d733d7b226f70657261746f72223a205465787428222f2f22297d207370616e3d31362e2e323720657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3031335d3a206469766973696f6e206279207a65726f207768696c65206576616c756174696e67202f2f0a61742062797465732031362e2e32370a"
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.007697333000010076,
+      0.006158583000001272,
+      0.007766917000026297,
+      0.007391584000004059,
+      0.007237125000017386
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "error",
+    "input_sha256": "6c85b5fb181c3e097a806b8d8bd96893c8f4f6e500a56038d8b677a55b109062",
+    "level": 1,
+    "passes": [
+      "fla"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 75445,
+      "blocks": 24,
+      "branches": 15,
+      "switches": 4,
+      "arithmetic": 283
+    },
+    "optimized_counts": {
+      "bytes": 8952,
+      "blocks": 17,
+      "branches": 14,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 62936,
+      "blocks": 22,
+      "branches": 14,
+      "switches": 4,
+      "arithmetic": 315
+    },
+    "object_sha256": "d91cd280bbd1fbbd6ea7eeb76a34f7962acfbd4a350aa59747eecfc9e89428fd",
+    "object_bytes": 5216,
+    "object_differs": true,
+    "machine_branches": 14,
+    "executable_sha256": "9141c72d522c285ad53971ed7b0060a62f0989f7d941493e1659c5f3f9aa17cf",
+    "executable_bytes": 10996264,
+    "observable": [
+      3,
+      "",
+      "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303133206d6573736167655f69643d72756e74696d652e6469766973696f6e5f62795f7a65726f20706172616d733d7b226f70657261746f72223a205465787428222f2f22297d207370616e3d31362e2e323720657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3031335d3a206469766973696f6e206279207a65726f207768696c65206576616c756174696e67202f2f0a61742062797465732031362e2e32370a"
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.014484000000038577,
+      0.007368291000034333,
+      0.008576417000028869,
+      0.009428791999994246,
+      0.006753749999973024
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "error",
+    "input_sha256": "6c85b5fb181c3e097a806b8d8bd96893c8f4f6e500a56038d8b677a55b109062",
+    "level": 1,
+    "passes": [
+      "bcf"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 110442,
+      "blocks": 107,
+      "branches": 104,
+      "switches": 0,
+      "arithmetic": 102
+    },
+    "optimized_counts": {
+      "bytes": 8952,
+      "blocks": 17,
+      "branches": 14,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 173728,
+      "blocks": 77,
+      "branches": 74,
+      "switches": 0,
+      "arithmetic": 1208
+    },
+    "object_sha256": "d02583a2f758a3c91c05b98d63033e8d44e058508f31dd54c6d90d74b3d6deed",
+    "object_bytes": 4360,
+    "object_differs": true,
+    "machine_branches": 21,
+    "executable_sha256": "5ca1045acb353531df1646081b551981e34c0b67c12ee2e3a3abb35da7fafcde",
+    "executable_bytes": 10996264,
+    "observable": [
+      3,
+      "",
+      "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303133206d6573736167655f69643d72756e74696d652e6469766973696f6e5f62795f7a65726f20706172616d733d7b226f70657261746f72223a205465787428222f2f22297d207370616e3d31362e2e323720657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3031335d3a206469766973696f6e206279207a65726f207768696c65206576616c756174696e67202f2f0a61742062797465732031362e2e32370a"
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.007552500000031159,
+      0.007559500000013486,
+      0.007200667000006433,
+      0.010917250000034073,
+      0.012243042000022797
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "error",
+    "input_sha256": "6c85b5fb181c3e097a806b8d8bd96893c8f4f6e500a56038d8b677a55b109062",
+    "level": 1,
+    "passes": [
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 9192,
+      "blocks": 17,
+      "branches": 14,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "optimized_counts": {
+      "bytes": 8952,
+      "blocks": 17,
+      "branches": 14,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 9269,
+      "blocks": 17,
+      "branches": 14,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "object_sha256": "0cb90707df03314492b00655f830500339530191d98c45e7db1b97583e78292a",
+    "object_bytes": 2608,
+    "object_differs": true,
+    "machine_branches": 6,
+    "executable_sha256": "b7d4c70623736ee9126c0a0963e7ccf5a924c712b79e68c57ece63307e6c8b13",
+    "executable_bytes": 10996264,
+    "observable": [
+      3,
+      "",
+      "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303133206d6573736167655f69643d72756e74696d652e6469766973696f6e5f62795f7a65726f20706172616d733d7b226f70657261746f72223a205465787428222f2f22297d207370616e3d31362e2e323720657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3031335d3a206469766973696f6e206279207a65726f207768696c65206576616c756174696e67202f2f0a61742062797465732031362e2e32370a"
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.005734875000030115,
+      0.005930999999975484,
+      0.007759042000031968,
+      0.006147875000010572,
+      0.008245665999993435
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "error",
+    "input_sha256": "6c85b5fb181c3e097a806b8d8bd96893c8f4f6e500a56038d8b677a55b109062",
+    "level": 1,
+    "passes": [
+      "fla",
+      "bcf"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 451063,
+      "blocks": 84,
+      "branches": 75,
+      "switches": 4,
+      "arithmetic": 1405
+    },
+    "optimized_counts": {
+      "bytes": 8952,
+      "blocks": 17,
+      "branches": 14,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 518918,
+      "blocks": 82,
+      "branches": 74,
+      "switches": 4,
+      "arithmetic": 2667
+    },
+    "object_sha256": "43e21bfd03c8c23ba4b00bd49c536e7d6393dc37635435a828456233a3f39edd",
+    "object_bytes": 14904,
+    "object_differs": true,
+    "machine_branches": 74,
+    "executable_sha256": "9e7ceb13f99ff432bec5b65481733ff6ee13e8cf1f1127963a901dd08afd3182",
+    "executable_bytes": 11012792,
+    "observable": [
+      3,
+      "",
+      "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303133206d6573736167655f69643d72756e74696d652e6469766973696f6e5f62795f7a65726f20706172616d733d7b226f70657261746f72223a205465787428222f2f22297d207370616e3d31362e2e323720657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3031335d3a206469766973696f6e206279207a65726f207768696c65206576616c756174696e67202f2f0a61742062797465732031362e2e32370a"
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.006596833999992668,
+      0.006470542000045043,
+      0.013380999999981213,
+      0.012779041000044344,
+      0.007015916999989713
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "error",
+    "input_sha256": "6c85b5fb181c3e097a806b8d8bd96893c8f4f6e500a56038d8b677a55b109062",
+    "level": 1,
+    "passes": [
+      "fla",
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 75664,
+      "blocks": 24,
+      "branches": 15,
+      "switches": 4,
+      "arithmetic": 283
+    },
+    "optimized_counts": {
+      "bytes": 8952,
+      "blocks": 17,
+      "branches": 14,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 63194,
+      "blocks": 22,
+      "branches": 14,
+      "switches": 4,
+      "arithmetic": 315
+    },
+    "object_sha256": "f0645bd7828239866d1a59ddeab62a472a9b128372b2f468cd56ba3076258bd1",
+    "object_bytes": 5248,
+    "object_differs": true,
+    "machine_branches": 14,
+    "executable_sha256": "22b72b74a81c641f95e6bf3b3eec394003fc43c2244836a206e33dcaadc4fcc0",
+    "executable_bytes": 10996264,
+    "observable": [
+      3,
+      "",
+      "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303133206d6573736167655f69643d72756e74696d652e6469766973696f6e5f62795f7a65726f20706172616d733d7b226f70657261746f72223a205465787428222f2f22297d207370616e3d31362e2e323720657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3031335d3a206469766973696f6e206279207a65726f207768696c65206576616c756174696e67202f2f0a61742062797465732031362e2e32370a"
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.011746666000021833,
+      0.010198833000004015,
+      0.010904208999988896,
+      0.012137709000000996,
+      0.011526165999953264
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "error",
+    "input_sha256": "6c85b5fb181c3e097a806b8d8bd96893c8f4f6e500a56038d8b677a55b109062",
+    "level": 1,
+    "passes": [
+      "bcf",
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 110661,
+      "blocks": 107,
+      "branches": 104,
+      "switches": 0,
+      "arithmetic": 102
+    },
+    "optimized_counts": {
+      "bytes": 8952,
+      "blocks": 17,
+      "branches": 14,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 173986,
+      "blocks": 77,
+      "branches": 74,
+      "switches": 0,
+      "arithmetic": 1208
+    },
+    "object_sha256": "a9ef8c799d0cf9ebb218bfaf0f9bca4b80f7a35dac31635f67cb7a4f60f0b4c7",
+    "object_bytes": 4392,
+    "object_differs": true,
+    "machine_branches": 21,
+    "executable_sha256": "3682ba4647a38d6f673e2cc767f9156ffafcb9ca3f1dbee390016949f642e958",
+    "executable_bytes": 10996264,
+    "observable": [
+      3,
+      "",
+      "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303133206d6573736167655f69643d72756e74696d652e6469766973696f6e5f62795f7a65726f20706172616d733d7b226f70657261746f72223a205465787428222f2f22297d207370616e3d31362e2e323720657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3031335d3a206469766973696f6e206279207a65726f207768696c65206576616c756174696e67202f2f0a61742062797465732031362e2e32370a"
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.014832791999992878,
+      0.00916458300002887,
+      0.014163957999983268,
+      0.025033417000031477,
+      0.00619045799999185
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "error",
+    "input_sha256": "6c85b5fb181c3e097a806b8d8bd96893c8f4f6e500a56038d8b677a55b109062",
+    "level": 1,
+    "passes": [
+      "fla",
+      "bcf",
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 451282,
+      "blocks": 84,
+      "branches": 75,
+      "switches": 4,
+      "arithmetic": 1405
+    },
+    "optimized_counts": {
+      "bytes": 8952,
+      "blocks": 17,
+      "branches": 14,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 519176,
+      "blocks": 82,
+      "branches": 74,
+      "switches": 4,
+      "arithmetic": 2667
+    },
+    "object_sha256": "45806993755354329277c271f46b85af0a52112a9bd82b00606cd258351372c7",
+    "object_bytes": 14920,
+    "object_differs": true,
+    "machine_branches": 74,
+    "executable_sha256": "4b4578b662f5c9364c0d5087486b8d851f8ab99765e974b9a55d4f2145c91c99",
+    "executable_bytes": 11012792,
+    "observable": [
+      3,
+      "",
+      "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303133206d6573736167655f69643d72756e74696d652e6469766973696f6e5f62795f7a65726f20706172616d733d7b226f70657261746f72223a205465787428222f2f22297d207370616e3d31362e2e323720657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3031335d3a206469766973696f6e206279207a65726f207768696c65206576616c756174696e67202f2f0a61742062797465732031362e2e32370a"
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.008962416999963807,
+      0.007297332999996797,
+      0.007954041999994388,
+      0.011722249999991163,
+      0.009891333000041413
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "error",
+    "input_sha256": "6c85b5fb181c3e097a806b8d8bd96893c8f4f6e500a56038d8b677a55b109062",
+    "level": 2,
+    "passes": [],
+    "seed": 1,
+    "optimized_counts": {
+      "bytes": 9170,
+      "blocks": 17,
+      "branches": 14,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 9170,
+      "blocks": 17,
+      "branches": 14,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "object_sha256": "6e94abea6295165e8c112745ab4739665674ea07e19a354c7b7737765e881864",
+    "object_bytes": 2576,
+    "object_differs": false,
+    "machine_branches": 6,
+    "executable_sha256": "de56e5918ee5f90cec3d9ea26c4b311c21f72ca2f7449aa061f1df8c52017500",
+    "executable_bytes": 10996264,
+    "observable": [
+      3,
+      "",
+      "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303133206d6573736167655f69643d72756e74696d652e6469766973696f6e5f62795f7a65726f20706172616d733d7b226f70657261746f72223a205465787428222f2f22297d207370616e3d31362e2e323720657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3031335d3a206469766973696f6e206279207a65726f207768696c65206576616c756174696e67202f2f0a61742062797465732031362e2e32370a"
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.01040479199997435,
+      0.006604040999945937,
+      0.006935749999968266,
+      0.00735229200000731,
+      0.006335958999954983
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "error",
+    "input_sha256": "6c85b5fb181c3e097a806b8d8bd96893c8f4f6e500a56038d8b677a55b109062",
+    "level": 2,
+    "passes": [
+      "fla"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 78510,
+      "blocks": 24,
+      "branches": 15,
+      "switches": 4,
+      "arithmetic": 283
+    },
+    "optimized_counts": {
+      "bytes": 9170,
+      "blocks": 17,
+      "branches": 14,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 65088,
+      "blocks": 22,
+      "branches": 14,
+      "switches": 4,
+      "arithmetic": 315
+    },
+    "object_sha256": "1e03cdf167e9818e603363c049d2953de5b60208283837b9d9fff1af7ffebb3b",
+    "object_bytes": 5288,
+    "object_differs": true,
+    "machine_branches": 14,
+    "executable_sha256": "3c45a5396040b36bcb3f7a2d65045c77e876d7829a7672146d307e0381a922bd",
+    "executable_bytes": 10996264,
+    "observable": [
+      3,
+      "",
+      "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303133206d6573736167655f69643d72756e74696d652e6469766973696f6e5f62795f7a65726f20706172616d733d7b226f70657261746f72223a205465787428222f2f22297d207370616e3d31362e2e323720657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3031335d3a206469766973696f6e206279207a65726f207768696c65206576616c756174696e67202f2f0a61742062797465732031362e2e32370a"
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.0064971250000098735,
+      0.008357500000045093,
+      0.005816958000025352,
+      0.008157415999960449,
+      0.0106685829999833
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "error",
+    "input_sha256": "6c85b5fb181c3e097a806b8d8bd96893c8f4f6e500a56038d8b677a55b109062",
+    "level": 2,
+    "passes": [
+      "bcf"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 111002,
+      "blocks": 107,
+      "branches": 104,
+      "switches": 0,
+      "arithmetic": 102
+    },
+    "optimized_counts": {
+      "bytes": 9170,
+      "blocks": 17,
+      "branches": 14,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 173928,
+      "blocks": 77,
+      "branches": 74,
+      "switches": 0,
+      "arithmetic": 1208
+    },
+    "object_sha256": "d02583a2f758a3c91c05b98d63033e8d44e058508f31dd54c6d90d74b3d6deed",
+    "object_bytes": 4360,
+    "object_differs": true,
+    "machine_branches": 21,
+    "executable_sha256": "5ca1045acb353531df1646081b551981e34c0b67c12ee2e3a3abb35da7fafcde",
+    "executable_bytes": 10996264,
+    "observable": [
+      3,
+      "",
+      "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303133206d6573736167655f69643d72756e74696d652e6469766973696f6e5f62795f7a65726f20706172616d733d7b226f70657261746f72223a205465787428222f2f22297d207370616e3d31362e2e323720657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3031335d3a206469766973696f6e206279207a65726f207768696c65206576616c756174696e67202f2f0a61742062797465732031362e2e32370a"
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.02339779199996883,
+      0.007881207999957951,
+      0.008951916999990317,
+      0.010291666999989957,
+      0.006582708999985698
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "error",
+    "input_sha256": "6c85b5fb181c3e097a806b8d8bd96893c8f4f6e500a56038d8b677a55b109062",
+    "level": 2,
+    "passes": [
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 9410,
+      "blocks": 17,
+      "branches": 14,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "optimized_counts": {
+      "bytes": 9170,
+      "blocks": 17,
+      "branches": 14,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 9487,
+      "blocks": 17,
+      "branches": 14,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "object_sha256": "0cb90707df03314492b00655f830500339530191d98c45e7db1b97583e78292a",
+    "object_bytes": 2608,
+    "object_differs": true,
+    "machine_branches": 6,
+    "executable_sha256": "b7d4c70623736ee9126c0a0963e7ccf5a924c712b79e68c57ece63307e6c8b13",
+    "executable_bytes": 10996264,
+    "observable": [
+      3,
+      "",
+      "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303133206d6573736167655f69643d72756e74696d652e6469766973696f6e5f62795f7a65726f20706172616d733d7b226f70657261746f72223a205465787428222f2f22297d207370616e3d31362e2e323720657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3031335d3a206469766973696f6e206279207a65726f207768696c65206576616c756174696e67202f2f0a61742062797465732031362e2e32370a"
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.00684616600000254,
+      0.006853083999999399,
+      0.008314291999965917,
+      0.007266458000003695,
+      0.007164874999944004
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "error",
+    "input_sha256": "6c85b5fb181c3e097a806b8d8bd96893c8f4f6e500a56038d8b677a55b109062",
+    "level": 2,
+    "passes": [
+      "fla",
+      "bcf"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 461352,
+      "blocks": 84,
+      "branches": 75,
+      "switches": 4,
+      "arithmetic": 1377
+    },
+    "optimized_counts": {
+      "bytes": 9170,
+      "blocks": 17,
+      "branches": 14,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 528936,
+      "blocks": 82,
+      "branches": 74,
+      "switches": 4,
+      "arithmetic": 2667
+    },
+    "object_sha256": "42381c25286b3bd4807206154e742a1f3b222c2943cacdb1af1d0b41988067fb",
+    "object_bytes": 15000,
+    "object_differs": true,
+    "machine_branches": 74,
+    "executable_sha256": "6568021909a0b661b93f48102cc966eda2cf6317731bb5bbfbe1b5b97186a0f3",
+    "executable_bytes": 11012792,
+    "observable": [
+      3,
+      "",
+      "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303133206d6573736167655f69643d72756e74696d652e6469766973696f6e5f62795f7a65726f20706172616d733d7b226f70657261746f72223a205465787428222f2f22297d207370616e3d31362e2e323720657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3031335d3a206469766973696f6e206279207a65726f207768696c65206576616c756174696e67202f2f0a61742062797465732031362e2e32370a"
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.009462415999962559,
+      0.013541041999985737,
+      0.008322916999986774,
+      0.013871124999980111,
+      0.011624792000020534
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "error",
+    "input_sha256": "6c85b5fb181c3e097a806b8d8bd96893c8f4f6e500a56038d8b677a55b109062",
+    "level": 2,
+    "passes": [
+      "fla",
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 78729,
+      "blocks": 24,
+      "branches": 15,
+      "switches": 4,
+      "arithmetic": 283
+    },
+    "optimized_counts": {
+      "bytes": 9170,
+      "blocks": 17,
+      "branches": 14,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 65346,
+      "blocks": 22,
+      "branches": 14,
+      "switches": 4,
+      "arithmetic": 315
+    },
+    "object_sha256": "7fc751f1c61305f0925acebea94d2de9ae73cfdb7336d7f3f807dc0def863267",
+    "object_bytes": 5320,
+    "object_differs": true,
+    "machine_branches": 14,
+    "executable_sha256": "a4e2f8eedd62e692adc6738e192c0742eaa801ed3d733fd1135d576912f5ff14",
+    "executable_bytes": 10996264,
+    "observable": [
+      3,
+      "",
+      "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303133206d6573736167655f69643d72756e74696d652e6469766973696f6e5f62795f7a65726f20706172616d733d7b226f70657261746f72223a205465787428222f2f22297d207370616e3d31362e2e323720657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3031335d3a206469766973696f6e206279207a65726f207768696c65206576616c756174696e67202f2f0a61742062797465732031362e2e32370a"
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.007910417000005054,
+      0.00819441599998072,
+      0.01093108299994583,
+      0.010021625000035783,
+      0.013799915999982204
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "error",
+    "input_sha256": "6c85b5fb181c3e097a806b8d8bd96893c8f4f6e500a56038d8b677a55b109062",
+    "level": 2,
+    "passes": [
+      "bcf",
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 111221,
+      "blocks": 107,
+      "branches": 104,
+      "switches": 0,
+      "arithmetic": 102
+    },
+    "optimized_counts": {
+      "bytes": 9170,
+      "blocks": 17,
+      "branches": 14,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 174186,
+      "blocks": 77,
+      "branches": 74,
+      "switches": 0,
+      "arithmetic": 1208
+    },
+    "object_sha256": "a9ef8c799d0cf9ebb218bfaf0f9bca4b80f7a35dac31635f67cb7a4f60f0b4c7",
+    "object_bytes": 4392,
+    "object_differs": true,
+    "machine_branches": 21,
+    "executable_sha256": "3682ba4647a38d6f673e2cc767f9156ffafcb9ca3f1dbee390016949f642e958",
+    "executable_bytes": 10996264,
+    "observable": [
+      3,
+      "",
+      "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303133206d6573736167655f69643d72756e74696d652e6469766973696f6e5f62795f7a65726f20706172616d733d7b226f70657261746f72223a205465787428222f2f22297d207370616e3d31362e2e323720657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3031335d3a206469766973696f6e206279207a65726f207768696c65206576616c756174696e67202f2f0a61742062797465732031362e2e32370a"
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.013193915999977435,
+      0.011938625000027514,
+      0.006715874999997595,
+      0.013175583000020197,
+      0.03395575000001827
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "error",
+    "input_sha256": "6c85b5fb181c3e097a806b8d8bd96893c8f4f6e500a56038d8b677a55b109062",
+    "level": 2,
+    "passes": [
+      "fla",
+      "bcf",
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 461571,
+      "blocks": 84,
+      "branches": 75,
+      "switches": 4,
+      "arithmetic": 1377
+    },
+    "optimized_counts": {
+      "bytes": 9170,
+      "blocks": 17,
+      "branches": 14,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 529194,
+      "blocks": 82,
+      "branches": 74,
+      "switches": 4,
+      "arithmetic": 2667
+    },
+    "object_sha256": "638f96ccce809773a3972386203703946733ed649433d758101a4bb32e8ba139",
+    "object_bytes": 15016,
+    "object_differs": true,
+    "machine_branches": 74,
+    "executable_sha256": "e6f4cb6576516fee4410e53f4035eab608aa44ddb3eedb4a1a446f8c359661fd",
+    "executable_bytes": 11012792,
+    "observable": [
+      3,
+      "",
+      "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303133206d6573736167655f69643d72756e74696d652e6469766973696f6e5f62795f7a65726f20706172616d733d7b226f70657261746f72223a205465787428222f2f22297d207370616e3d31362e2e323720657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3031335d3a206469766973696f6e206279207a65726f207768696c65206576616c756174696e67202f2f0a61742062797465732031362e2e32370a"
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.010722917000009602,
+      0.008701499999972384,
+      0.00867337500000076,
+      0.0068609999999580396,
+      0.007421582999995735
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "error",
+    "input_sha256": "6c85b5fb181c3e097a806b8d8bd96893c8f4f6e500a56038d8b677a55b109062",
+    "level": 3,
+    "passes": [],
+    "seed": 1,
+    "optimized_counts": {
+      "bytes": 9170,
+      "blocks": 17,
+      "branches": 14,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 9170,
+      "blocks": 17,
+      "branches": 14,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "object_sha256": "6e94abea6295165e8c112745ab4739665674ea07e19a354c7b7737765e881864",
+    "object_bytes": 2576,
+    "object_differs": false,
+    "machine_branches": 6,
+    "executable_sha256": "de56e5918ee5f90cec3d9ea26c4b311c21f72ca2f7449aa061f1df8c52017500",
+    "executable_bytes": 10996264,
+    "observable": [
+      3,
+      "",
+      "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303133206d6573736167655f69643d72756e74696d652e6469766973696f6e5f62795f7a65726f20706172616d733d7b226f70657261746f72223a205465787428222f2f22297d207370616e3d31362e2e323720657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3031335d3a206469766973696f6e206279207a65726f207768696c65206576616c756174696e67202f2f0a61742062797465732031362e2e32370a"
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.013228874999981599,
+      0.01694216700002471,
+      0.007962457999951766,
+      0.012859083000023475,
+      0.012056541999982073
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "error",
+    "input_sha256": "6c85b5fb181c3e097a806b8d8bd96893c8f4f6e500a56038d8b677a55b109062",
+    "level": 3,
+    "passes": [
+      "fla"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 78510,
+      "blocks": 24,
+      "branches": 15,
+      "switches": 4,
+      "arithmetic": 283
+    },
+    "optimized_counts": {
+      "bytes": 9170,
+      "blocks": 17,
+      "branches": 14,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 65088,
+      "blocks": 22,
+      "branches": 14,
+      "switches": 4,
+      "arithmetic": 315
+    },
+    "object_sha256": "1e03cdf167e9818e603363c049d2953de5b60208283837b9d9fff1af7ffebb3b",
+    "object_bytes": 5288,
+    "object_differs": true,
+    "machine_branches": 14,
+    "executable_sha256": "3c45a5396040b36bcb3f7a2d65045c77e876d7829a7672146d307e0381a922bd",
+    "executable_bytes": 10996264,
+    "observable": [
+      3,
+      "",
+      "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303133206d6573736167655f69643d72756e74696d652e6469766973696f6e5f62795f7a65726f20706172616d733d7b226f70657261746f72223a205465787428222f2f22297d207370616e3d31362e2e323720657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3031335d3a206469766973696f6e206279207a65726f207768696c65206576616c756174696e67202f2f0a61742062797465732031362e2e32370a"
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.00812516600001345,
+      0.00952016700000513,
+      0.006091583999989325,
+      0.012456999999983509,
+      0.00974379100000533
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "error",
+    "input_sha256": "6c85b5fb181c3e097a806b8d8bd96893c8f4f6e500a56038d8b677a55b109062",
+    "level": 3,
+    "passes": [
+      "bcf"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 111002,
+      "blocks": 107,
+      "branches": 104,
+      "switches": 0,
+      "arithmetic": 102
+    },
+    "optimized_counts": {
+      "bytes": 9170,
+      "blocks": 17,
+      "branches": 14,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 173928,
+      "blocks": 77,
+      "branches": 74,
+      "switches": 0,
+      "arithmetic": 1208
+    },
+    "object_sha256": "d02583a2f758a3c91c05b98d63033e8d44e058508f31dd54c6d90d74b3d6deed",
+    "object_bytes": 4360,
+    "object_differs": true,
+    "machine_branches": 21,
+    "executable_sha256": "5ca1045acb353531df1646081b551981e34c0b67c12ee2e3a3abb35da7fafcde",
+    "executable_bytes": 10996264,
+    "observable": [
+      3,
+      "",
+      "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303133206d6573736167655f69643d72756e74696d652e6469766973696f6e5f62795f7a65726f20706172616d733d7b226f70657261746f72223a205465787428222f2f22297d207370616e3d31362e2e323720657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3031335d3a206469766973696f6e206279207a65726f207768696c65206576616c756174696e67202f2f0a61742062797465732031362e2e32370a"
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.006870791999972425,
+      0.00694633400001976,
+      0.007592750000014803,
+      0.016442208000000846,
+      0.009450125000000753
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "error",
+    "input_sha256": "6c85b5fb181c3e097a806b8d8bd96893c8f4f6e500a56038d8b677a55b109062",
+    "level": 3,
+    "passes": [
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 9410,
+      "blocks": 17,
+      "branches": 14,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "optimized_counts": {
+      "bytes": 9170,
+      "blocks": 17,
+      "branches": 14,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 9487,
+      "blocks": 17,
+      "branches": 14,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "object_sha256": "0cb90707df03314492b00655f830500339530191d98c45e7db1b97583e78292a",
+    "object_bytes": 2608,
+    "object_differs": true,
+    "machine_branches": 6,
+    "executable_sha256": "b7d4c70623736ee9126c0a0963e7ccf5a924c712b79e68c57ece63307e6c8b13",
+    "executable_bytes": 10996264,
+    "observable": [
+      3,
+      "",
+      "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303133206d6573736167655f69643d72756e74696d652e6469766973696f6e5f62795f7a65726f20706172616d733d7b226f70657261746f72223a205465787428222f2f22297d207370616e3d31362e2e323720657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3031335d3a206469766973696f6e206279207a65726f207768696c65206576616c756174696e67202f2f0a61742062797465732031362e2e32370a"
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.011243125000021337,
+      0.011024874999975509,
+      0.009115791999988687,
+      0.028976000000000113,
+      0.01629854200001546
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "error",
+    "input_sha256": "6c85b5fb181c3e097a806b8d8bd96893c8f4f6e500a56038d8b677a55b109062",
+    "level": 3,
+    "passes": [
+      "fla",
+      "bcf"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 461352,
+      "blocks": 84,
+      "branches": 75,
+      "switches": 4,
+      "arithmetic": 1377
+    },
+    "optimized_counts": {
+      "bytes": 9170,
+      "blocks": 17,
+      "branches": 14,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 528936,
+      "blocks": 82,
+      "branches": 74,
+      "switches": 4,
+      "arithmetic": 2667
+    },
+    "object_sha256": "42381c25286b3bd4807206154e742a1f3b222c2943cacdb1af1d0b41988067fb",
+    "object_bytes": 15000,
+    "object_differs": true,
+    "machine_branches": 74,
+    "executable_sha256": "6568021909a0b661b93f48102cc966eda2cf6317731bb5bbfbe1b5b97186a0f3",
+    "executable_bytes": 11012792,
+    "observable": [
+      3,
+      "",
+      "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303133206d6573736167655f69643d72756e74696d652e6469766973696f6e5f62795f7a65726f20706172616d733d7b226f70657261746f72223a205465787428222f2f22297d207370616e3d31362e2e323720657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3031335d3a206469766973696f6e206279207a65726f207768696c65206576616c756174696e67202f2f0a61742062797465732031362e2e32370a"
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.016411458999982642,
+      0.013437375000023621,
+      0.01542858300001626,
+      0.01295562500001779,
+      0.013024707999989005
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "error",
+    "input_sha256": "6c85b5fb181c3e097a806b8d8bd96893c8f4f6e500a56038d8b677a55b109062",
+    "level": 3,
+    "passes": [
+      "fla",
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 78729,
+      "blocks": 24,
+      "branches": 15,
+      "switches": 4,
+      "arithmetic": 283
+    },
+    "optimized_counts": {
+      "bytes": 9170,
+      "blocks": 17,
+      "branches": 14,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 65346,
+      "blocks": 22,
+      "branches": 14,
+      "switches": 4,
+      "arithmetic": 315
+    },
+    "object_sha256": "7fc751f1c61305f0925acebea94d2de9ae73cfdb7336d7f3f807dc0def863267",
+    "object_bytes": 5320,
+    "object_differs": true,
+    "machine_branches": 14,
+    "executable_sha256": "a4e2f8eedd62e692adc6738e192c0742eaa801ed3d733fd1135d576912f5ff14",
+    "executable_bytes": 10996264,
+    "observable": [
+      3,
+      "",
+      "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303133206d6573736167655f69643d72756e74696d652e6469766973696f6e5f62795f7a65726f20706172616d733d7b226f70657261746f72223a205465787428222f2f22297d207370616e3d31362e2e323720657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3031335d3a206469766973696f6e206279207a65726f207768696c65206576616c756174696e67202f2f0a61742062797465732031362e2e32370a"
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.012345792000019173,
+      0.01130625000001828,
+      0.013566000000025724,
+      0.012305999999966843,
+      0.010263875000021017
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "error",
+    "input_sha256": "6c85b5fb181c3e097a806b8d8bd96893c8f4f6e500a56038d8b677a55b109062",
+    "level": 3,
+    "passes": [
+      "bcf",
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 111221,
+      "blocks": 107,
+      "branches": 104,
+      "switches": 0,
+      "arithmetic": 102
+    },
+    "optimized_counts": {
+      "bytes": 9170,
+      "blocks": 17,
+      "branches": 14,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 174186,
+      "blocks": 77,
+      "branches": 74,
+      "switches": 0,
+      "arithmetic": 1208
+    },
+    "object_sha256": "a9ef8c799d0cf9ebb218bfaf0f9bca4b80f7a35dac31635f67cb7a4f60f0b4c7",
+    "object_bytes": 4392,
+    "object_differs": true,
+    "machine_branches": 21,
+    "executable_sha256": "3682ba4647a38d6f673e2cc767f9156ffafcb9ca3f1dbee390016949f642e958",
+    "executable_bytes": 10996264,
+    "observable": [
+      3,
+      "",
+      "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303133206d6573736167655f69643d72756e74696d652e6469766973696f6e5f62795f7a65726f20706172616d733d7b226f70657261746f72223a205465787428222f2f22297d207370616e3d31362e2e323720657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3031335d3a206469766973696f6e206279207a65726f207768696c65206576616c756174696e67202f2f0a61742062797465732031362e2e32370a"
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.01674074999999675,
+      0.020440875000019787,
+      0.009339624999995522,
+      0.011583667000024889,
+      0.012952000000041153
+    ],
+    "status": "executed"
+  },
+  {
+    "input": "error",
+    "input_sha256": "6c85b5fb181c3e097a806b8d8bd96893c8f4f6e500a56038d8b677a55b109062",
+    "level": 3,
+    "passes": [
+      "fla",
+      "bcf",
+      "sub"
+    ],
+    "seed": 1,
+    "repeat_equal": true,
+    "ir_changed": true,
+    "postopt_counts": {
+      "bytes": 461571,
+      "blocks": 84,
+      "branches": 75,
+      "switches": 4,
+      "arithmetic": 1377
+    },
+    "optimized_counts": {
+      "bytes": 9170,
+      "blocks": 17,
+      "branches": 14,
+      "switches": 0,
+      "arithmetic": 0
+    },
+    "obfuscated_counts": {
+      "bytes": 529194,
+      "blocks": 82,
+      "branches": 74,
+      "switches": 4,
+      "arithmetic": 2667
+    },
+    "object_sha256": "638f96ccce809773a3972386203703946733ed649433d758101a4bb32e8ba139",
+    "object_bytes": 15016,
+    "object_differs": true,
+    "machine_branches": 74,
+    "executable_sha256": "e6f4cb6576516fee4410e53f4035eab608aa44ddb3eedb4a1a446f8c359661fd",
+    "executable_bytes": 11012792,
+    "observable": [
+      3,
+      "",
+      "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303133206d6573736167655f69643d72756e74696d652e6469766973696f6e5f62795f7a65726f20706172616d733d7b226f70657261746f72223a205465787428222f2f22297d207370616e3d31362e2e323720657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3031335d3a206469766973696f6e206279207a65726f207768696c65206576616c756174696e67202f2f0a61742062797465732031362e2e32370a"
+    ],
+    "semantic_equal": true,
+    "run_seconds": [
+      0.013696874999993724,
+      0.015339208000000326,
+      0.01177612499998304,
+      0.014853416999983438,
+      0.01406233299996984
+    ],
+    "status": "executed"
+  }
+]

@@ -1,8 +1,8 @@
-# 23A-FIX2：23B仍阻断，等待macOS实跑与来源签收
+# 23A-FIX2：三平台有限技术矩阵通过，23B待来源与冻结签收
 
 2026-12-13。同一工作树继续，仅新增本目录和独立 `.github/workflows/ollvm-probe.yml`；不修改产品CLI/Runtime/ABI/registry，不commit/push。SDK、第三方源码、Rust归档、IR、对象与EXE留在外部/root、D:/Temp目录。
 
-dispatch修复增量：中枢首次手动触发遭GitHub 422（路径env中的runner上下文不允许）。现改为首个shell step用RUNNER_TEMP写GITHUB_ENV；actionlint1.7.12复现旧版错误、修复版通过，环境变量传播实跑通过。详见macos-ci.md及dispatch-422-validation.json；远端需中枢推送后再试，macOS仍未执行。
+历史失败保留：首次dispatch因runner上下文遭422，随后run49101437958因Bash3.2空数组在Prepare失败；两项修复后，run49102044904成功，结果已本地校验回填，不覆盖旧失败证据。
 
 ## 已完成与待回填
 
@@ -12,13 +12,17 @@ dispatch修复增量：中枢首次手动触发遭GitHub 422（路径env中的ru
 | Linux独立最小IR | 32/32运行差分通过 |
 | Linux低Runtime算术/控制流有效性 | 32/32运行差分通过；28个非空配置后端指令流不同，额外普通优化后28个仍不同且语义一致 |
 | Linux HTTP/close 扩展 | 32/32差分通过，每行5次运行，161次本地GET；显式response/client close路径执行 |
-| Windows23 | 沿用FIX有效证据，不在FIX2重写或冒充新运行 |
-| macOS ARM64 | run49101437958在Prepare因Bash3.2空数组失败；标量兼容修复及本地YES/NO验证通过，待中枢重新dispatch，尚无语义通过 |
+| Windows23 | FIX真实控制流/能力拒绝/除零96/96，每行5次；GNU opt插件→MSVC后端，非MSVC SDK动态插件；HTTP/TLS/取消/关闭未覆盖，未复测FIX2低Runtime有效性样本 |
+| macOS ARM64 | run49102044904 attempt1成功；真实96/96、最小32/32、effect32/32，failures=[]；HTTP/TLS/取消/关闭未跑 |
 | 来源签收 | 固定commit/tree、282文件Git blob SHA256、根许可证和补丁已归档；逐文件导入来源未获证明，拒绝产品引入 |
 
 Linux由当前未修改核心协议生成host IR，release Runtime同工作树构建。控制流stdout `0\n0\n1\n1\n`、stderr空、退出0；能力拒绝stdout空、stderr含`X06-RUNTIME-026`、退出3；除零stdout空、stderr含`X06-RUNTIME-013`、退出3。每行stdout/stderr/exit与同O级基线逐字节一致，错误码包含在原始stderr比较中。未用verifier替代运行。
 
 HTTP由现有b8-runtime-archives.py制作同构建配套归档，回环对端HTTP/1.1，实际源码try/finally调用response_close/client_close；stdout `200\n2\nclosed\n`、stderr空、退出0。32行全部差分一致，28个混淆重复IR一致，161次GET均为/hello。未访问公网；TLS、取消和资源归零没有借此宣称通过。
+
+macOS结果：[run49102044904](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/49102044904)，head `bf493771c0c35ea03aa52b37529da60f0014ea8d`，branch codex/23a-ollvm-probe，artifact `ollvm23-macos-arm64-49102044904-1`。中枢报告job success；本机独立核验artifact manifest全部文件大小/SHA256、160行原始矩阵、84个真实重复IR、28个effect后端/后优化差异与语义一致，三套缺插件exit=1、无新IR/无后端/无发布。原始manifest SHA256 `5df58b7bc9b9d17168582e9031694a9652ea19b6237c3e68b55ec21776aff952`；未提供数字artifact ID和原ZIP摘要，不虚构。记录见macos-validation.json与macos/原始证据。
+
+身份：macOS15.8.3 ARM64、runner image20261207.0585.1、Xcode16.4/16F6；Homebrew LLVM23.1.7_1，opt SHA256 `4457cf2c70a8dfacb58138ef788b84d030c410e5965ee0829763c50cd23cc9b3`，插件 `4647592d7d62b4adb799d99667f334c1b63dfd5cbc14f68d0fa063899332c7b1`。xollvm固定commit/tree与本地282文件Git blob清单一致，干净检出后应用归档补丁。clang/llvm-as/llc/SDK配置及Rust核心/Runtime摘要、动态依赖详见macos/host-identity.json、macos/real/xiao-identity.json；Rust自身LLVM22.1.2不作为插件23证据。macOS没有HTTP/TLS/取消/关闭运行证据。
 
 verify→普通优化→固定sub→bcf→fla混淆+verify→clang禁IR优化仅后端→对象链接。所有7个非空集合、4个O级、种子1；缺插件注入均非零、无新IR、该行不调用后端/链接。finalize.py核对三套完整矩阵及重复IR才返回成功；产品发布事务和旧产物处置仍未实现。
 
@@ -34,8 +38,8 @@ WSL运行 `bash .../entry-20261213-fix2/run-linux.sh`；绝对路径在脚本中
 
 ## 未覆盖与23B裁定
 
-macOS真实执行与run回填、来源闭包独立签收均未完成，**23B不开放**。TLS受控证书、取消注入/close与取消竞争、drain、资源计数归零、panic/abort、完整错误优先级和零宿主副作用未形成FIX2混淆后证据；HTTP成功/close源码finally执行不等于资源归零。VM路径未改，未重跑VM，不声明VM测试通过。
+三平台插件加载与有限真实语义技术矩阵已齐，macOS待跑阻断已解除；来源闭包独立签收仍未完成，**23B产品引入/实现暂不开放，可进入设计评审**。TLS受控证书、取消注入/close与取消竞争、drain、资源计数归零、panic/abort、完整错误优先级和零宿主副作用未形成FIX2混淆后证据；Linux HTTP成功/close源码finally执行不等于资源归零，不能外推Windows/macOS。VM路径未改，未重跑VM，不声明VM测试通过。
 
-不同种子、最终二进制可复现、代表性性能/RSS、错ABI/非法IR/预算/零生效的完整拒绝矩阵、供应链/通知/签名闭包与B8入口主审仍需补齐。来源不明/GPL候选拒绝，根许可证不是逐文件来源证明。推荐先让中枢dispatch已备macOS工作流，再补来源主审；不要以技术有限通过绕过23B门槛。
+不同种子、最终二进制可复现、代表性性能/RSS、错ABI/非法IR/预算/零生效的完整拒绝矩阵、供应链/通知/签名闭包与B8入口主审仍需补齐。来源不明/GPL候选拒绝，根许可证不是逐文件来源证明。全部282文件（99实现、182构建/测试/文档、1许可文本）尚无独立来源签收，逐文件缺证与风险见source/unresolved-files.json和.txt；275无关键词命中，另7个命中也不自动清除。关键FLA/BCF/SUB、Utils/OpaqueUtils、AES/VM/ADec及注册器均需作者/导入来源、上游revision和通知保留证明。建议和必须实现前冻结项见[开闸建议](gate-recommendation.md)，不代发布责任人签收。
 
 导航：[macOS CI及回填](macos-ci.md) · [候选](candidates.md) · [许可证与来源](licenses.md) · [冻结增量](freeze.md) · linux/summary.json、linux/effect/effectiveness.json、source/。
