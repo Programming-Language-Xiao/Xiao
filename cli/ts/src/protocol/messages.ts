@@ -173,8 +173,17 @@ export interface ToolchainVersions {
   rustc?: string | null;
 }
 
+/** 23B 原生混淆配置；种子无损传递，不公开回显。 */
+export interface ObfuscationConfig {
+  schema_version: 1;
+  passes: ("sub" | "bcf" | "fla")[];
+  seed: string;
+}
+
 /** 原生构建工具链描述。 */
 export interface ToolchainSpec {
+  /** 显式注入的 opt 路径；插件来自核心固定清单。 */
+  obfuscation_opt?: string | null;
   clang: string;
   llvm_as: string | null;
   llc: string | null;
@@ -189,6 +198,7 @@ export interface ToolchainSpec {
 
 /** 原生构建请求。 */
 export interface BuildRequest {
+  obfuscation?: ObfuscationConfig;
   type: "build";
   request_id: string;
   protocol_version: number;

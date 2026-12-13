@@ -38,6 +38,7 @@ struct BuildInputs {
     locale: Option<String>,
     target: ProtocolTarget,
     optimization: OptimizationConfig,
+    obfuscation: Option<serde_json::Value>,
     capabilities: u64,
     source: SourceIdentity,
     output: String,
@@ -107,6 +108,7 @@ pub(super) fn build_response(
     locale: Option<String>,
     target: ProtocolTarget,
     optimization: OptimizationConfig,
+    obfuscation: Option<serde_json::Value>,
     capabilities: u64,
     source: SourceIdentity,
     output: String,
@@ -130,6 +132,7 @@ pub(super) fn build_response(
         locale,
         target,
         optimization,
+        obfuscation,
         capabilities,
         source,
         output,
@@ -154,11 +157,13 @@ pub(super) fn build_response(
 /// 清理旧激活位、准备目标/工具链，并生成前端到原生的请求。
 #[allow(clippy::result_large_err)]
 fn prepare_build(request_id: &str, inputs: BuildInputs) -> Result<BuildPlan, ProtocolResponse> {
+    let obfuscation_deadline = std::time::Instant::now() + std::time::Duration::from_secs(300);
     let BuildInputs {
         language_version,
         locale,
         target,
         optimization,
+        obfuscation,
         capabilities,
         source,
         output,
@@ -178,13 +183,57 @@ fn prepare_build(request_id: &str, inputs: BuildInputs) -> Result<BuildPlan, Pro
                 &ProtocolError::request("capabilities", error.to_string()),
             )
         })?;
-    clear_activation(&output, request_id)?;
+    let obfuscation = obfuscation
+        .map(xiao_codegen_llvm::ObfuscationConfig::from_value)
+        .transpose()
+        .map_err(|error| {
+            native_build_error_response(request_id.to_owned(), NativeDriverError::Backend(error))
+        })?;
+    if obfuscation.is_some()
+        && source
+            .path
+            .as_deref()
+            .is_some_and(|p| !p.to_ascii_lowercase().ends_with(".xiao"))
+    {
+        return Err(native_build_error_response(
+            request_id.to_owned(),
+            NativeDriverError::Backend(xiao_codegen_llvm::CodegenError::Obfuscation {
+                code: "X11-CLI-OBF-001",
+                stage: "non-native-input",
+            }),
+        ));
+    }
+    if obfuscation.is_some()
+        && (optimization.debug
+            || config_text.is_some()
+            || activation_path(&output).exists()
+            || runtime_config_path(std::path::Path::new(&output)).exists())
+    {
+        return Err(native_build_error_response(
+            request_id.to_owned(),
+            NativeDriverError::Backend(xiao_codegen_llvm::CodegenError::Obfuscation {
+                code: "X11-CLI-OBF-009",
+                stage: "multifile-consistency-required",
+            }),
+        ));
+    }
+    if obfuscation.is_none() {
+        clear_activation(&output, request_id)?;
+    }
     let diagnostics_source = toolchain_spec.diagnostics_path.clone();
     let diagnostics_path = diagnostics_source
         .as_deref()
         .map(|path| diagnostics_component_path(&output, path));
-    let toolchain = build_toolchain(&toolchain_spec, &target_description)
+    let mut toolchain = build_toolchain(&toolchain_spec, &target_description)
         .map_err(|error| protocol_error_response(Some(request_id.to_owned()), &error))?;
+    if let Some(config) = obfuscation {
+        toolchain.obfuscation = Some(xiao_codegen_llvm::ObfuscationBuild {
+            deadline: obfuscation_deadline,
+            config,
+            opt: toolchain_spec.obfuscation_opt.map(PathBuf::from),
+            source_sha256: xiao_codegen_llvm::obfuscation::digest(source.text.as_bytes()),
+        });
+    }
     let frozen_config = freeze_runtime_config(&output, config_text.as_deref())
         .map_err(|error| protocol_error_response(Some(request_id.to_owned()), &error))?;
     let frontend = frontend_request(&source, &language_version, &target, locale.as_deref());
@@ -296,11 +345,17 @@ fn native_build_error_response(request_id: String, error: NativeDriverError) -> 
             error: protocol_error_body(
                 match &error {
                     xiao_codegen_llvm::CodegenError::NativeMetadata { code, .. } => code.as_str(),
+                    xiao_codegen_llvm::CodegenError::Obfuscation { code, .. } => code,
                     _ => BUILD_ERROR_CODE,
                 },
                 "x11.driver.native_build",
                 error.to_string(),
-                Some("build".to_owned()),
+                Some(match &error {
+                    xiao_codegen_llvm::CodegenError::Obfuscation { stage, .. } => {
+                        (*stage).to_owned()
+                    }
+                    _ => "build".to_owned(),
+                }),
                 Some("检查目标描述、输出路径和外部 LLVM 工具链".to_owned()),
                 BTreeMap::new(),
             ),
@@ -317,6 +372,9 @@ fn finalize_build(
     plan: BuildPlan,
     cancellation: &CancellationToken,
 ) -> ProtocolResponse {
+    if plan.request.toolchain.obfuscation.is_some() {
+        return super::obfuscation::published_response(request_id, &result.native);
+    }
     let BuildPlan {
         request: _,
         source,

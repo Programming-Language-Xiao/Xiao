@@ -15,6 +15,10 @@ pub const FRAME_ERROR_CODE: &str = "X11-PROTOCOL-001";
 /// 帧解码错误。
 #[derive(Debug)]
 pub enum FrameError {
+    /// 非原生入口请求混淆。
+    Obfuscation,
+    /// 显式 LTO 与原生混淆冲突。
+    ObfuscationConflict,
     /// 底层 I/O 错误。
     Io(io::Error),
     /// 长度字段超过协议上限。
@@ -46,7 +50,11 @@ impl FrameError {
     /// 返回稳定错误码。
     #[must_use]
     pub const fn code(&self) -> &'static str {
-        FRAME_ERROR_CODE
+        match self {
+            Self::Obfuscation => "X11-CLI-OBF-001",
+            Self::ObfuscationConflict => "X11-CLI-OBF-009",
+            _ => FRAME_ERROR_CODE,
+        }
     }
 }
 
@@ -54,6 +62,8 @@ impl Display for FrameError {
     /// 将帧错误渲染为调试摘要；调用方仍应读取 [`FrameError::code`]。
     fn fmt(&self, formatter: &mut Formatter<'_>) -> fmt::Result {
         match self {
+            Self::Obfuscation => formatter.write_str("混淆仅支持原生 build"),
+            Self::ObfuscationConflict => formatter.write_str("混淆构建不允许 LTO"),
             Self::Io(error) => write!(formatter, "帧 I/O 失败：{error}"),
             Self::LengthTooLarge { length, maximum } => {
                 write!(formatter, "帧长度 {length} 超过上限 {maximum}")

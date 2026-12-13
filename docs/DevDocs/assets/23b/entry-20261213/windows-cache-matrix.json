@@ -1,0 +1,55 @@
+{
+  "records": [
+    {
+      "case": "initial",
+      "cache_hit": false,
+      "identity_sha256": "2188c9e1df55fcd5a3bb31db4205a0944afb30e656f37eb87bd81e6ace879eb3",
+      "exe_sha256": "575a55853c2f25995aff8f0f1ad684226dc69465ae273c995f19a9f9d66379f0",
+      "golden_equal": true
+    },
+    {
+      "case": "exact-repeat",
+      "cache_hit": true,
+      "identity_sha256": "2188c9e1df55fcd5a3bb31db4205a0944afb30e656f37eb87bd81e6ace879eb3",
+      "exe_sha256": "575a55853c2f25995aff8f0f1ad684226dc69465ae273c995f19a9f9d66379f0",
+      "golden_equal": true
+    },
+    {
+      "case": "seed-change",
+      "cache_hit": false,
+      "identity_sha256": "27f122047b12077bdb606d126c5fe018f11817017eec5b6a4b062d1594a0ae7e",
+      "exe_sha256": "ae37cffd423016eebd7535ebbadb9afbe1f893f781570c6b806bc973b1e4975f",
+      "golden_equal": true
+    },
+    {
+      "case": "source-change",
+      "cache_hit": false,
+      "identity_sha256": "a6cc8331e3a0690f3eec41d3b56ea4476642e78912778f598a6154d8aa6882de",
+      "exe_sha256": "ae0334f37f35865b70d4f0faa085fd94f22f64ac7b91ecf22d8c1504c4ff6fce",
+      "golden_equal": true
+    },
+    {
+      "case": "optimization-change",
+      "cache_hit": false,
+      "identity_sha256": "2686ebd20258464909bfd6c35112447e80f2ced92f8ffc62faec01a015b875bd",
+      "exe_sha256": "6554567d16878849e2f06eba69cd84d86d41cbc1fbf0777b7f31bf0587fad6be",
+      "golden_equal": true
+    },
+    {
+      "case": "pass-change",
+      "cache_hit": false,
+      "identity_sha256": "1dd1709a6758cc55d072d7756db0cd0d333b74312304fa56710a0217565d5b07",
+      "exe_sha256": "f49a8a381c67fe4cceda1aa58e6c6ba523eb0b5b653b3f5a82426058362ed06a",
+      "golden_equal": true
+    },
+    {
+      "case": "source-path-only",
+      "cache_hit": true,
+      "identity_sha256": "2188c9e1df55fcd5a3bb31db4205a0944afb30e656f37eb87bd81e6ace879eb3",
+      "exe_sha256": "575a55853c2f25995aff8f0f1ad684226dc69465ae273c995f19a9f9d66379f0",
+      "golden_equal": true
+    }
+  ],
+  "complete": true,
+  "limitations": "tool/plugin/source-patch manifest changes require a rebuilt pinned core; mismatches are preflight rejection, not accepted cache reuse"
+}

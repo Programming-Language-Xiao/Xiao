@@ -42,6 +42,17 @@ pub fn read_request<R: Read>(reader: &mut R) -> Result<Option<ProtocolRequest>, 
     let Some(payload) = read_frame(reader)? else {
         return Ok(None);
     };
+    let value: serde_json::Value = decode_frame(&payload)?;
+    if value.get("obfuscation").is_some()
+        && (value["optimization"]["allow_lto"] == true || value["optimization"]["allowLto"] == true)
+    {
+        return Err(FrameError::ObfuscationConflict);
+    }
+    if value.get("obfuscation").is_some()
+        && value.get("type").and_then(serde_json::Value::as_str) != Some("build")
+    {
+        return Err(FrameError::Obfuscation);
+    }
     decode_frame(&payload).map(Some)
 }
 
@@ -206,6 +217,7 @@ pub fn dispatch(request: ProtocolRequest) -> ProtocolResponse {
             locale,
             target,
             optimization,
+            obfuscation,
             capabilities,
             source,
             output,
@@ -221,6 +233,7 @@ pub fn dispatch(request: ProtocolRequest) -> ProtocolResponse {
                 locale,
                 target,
                 optimization,
+                obfuscation,
                 capabilities,
                 source,
                 output,
@@ -378,6 +391,7 @@ fn build_request_response(
     locale: Option<String>,
     target: ProtocolTarget,
     optimization: OptimizationConfig,
+    obfuscation: Option<serde_json::Value>,
     capabilities: u64,
     source: SourceIdentity,
     output: String,
@@ -392,12 +406,14 @@ fn build_request_response(
     if let Err(error) = validate_source(&source).and_then(|_| validate_target(&target)) {
         return protocol_error_response(Some(request_id), &error);
     }
-    build::build_response(
+    let obfuscated = obfuscation.is_some();
+    let response = build::build_response(
         request_id,
         language_version,
         locale,
         target,
         optimization,
+        obfuscation,
         capabilities,
         source,
         output,
@@ -405,7 +421,12 @@ fn build_request_response(
         toolchain,
         config_text,
         cancellation,
-    )
+    );
+    if obfuscated {
+        super::obfuscation::sanitize(response)
+    } else {
+        response
+    }
 }
 
 #[allow(clippy::too_many_arguments)]
@@ -924,6 +945,7 @@ pub(super) fn worker_response(
             locale,
             target,
             optimization,
+            obfuscation,
             capabilities,
             source,
             output,
@@ -939,6 +961,7 @@ pub(super) fn worker_response(
                 locale,
                 target,
                 optimization,
+                obfuscation,
                 capabilities,
                 source,
                 output,

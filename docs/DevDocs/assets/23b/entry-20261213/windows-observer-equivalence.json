@@ -1,0 +1,2105 @@
+{
+  "records": [
+    {
+      "level": 0,
+      "mask": 1,
+      "ir_identical": true,
+      "ir_sha256": "dd8ac09b61e54f63baa84bc56208003856e583ff1a2ceb92ff12b49bf37b9d79",
+      "counts": [
+        {
+          "function": "main",
+          "passes": [
+            {
+              "actual_changed": false,
+              "budget_limited": true,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "substitution",
+              "observation_reason": "no_eligible_sites",
+              "status": "ran",
+              "transformations": 0
+            }
+          ]
+        },
+        {
+          "function": "xiao.fn.54270e5fc7c10a07",
+          "passes": [
+            {
+              "actual_changed": false,
+              "budget_limited": false,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "substitution",
+              "observation_reason": "no_eligible_sites",
+              "status": "ran",
+              "transformations": 0
+            }
+          ]
+        },
+        {
+          "function": "xiao_entry",
+          "passes": [
+            {
+              "actual_changed": false,
+              "budget_limited": false,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "substitution",
+              "observation_reason": "no_eligible_sites",
+              "status": "ran",
+              "transformations": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": 0,
+      "mask": 2,
+      "ir_identical": true,
+      "ir_sha256": "51c76ac7906cff551b66b5acb864a6645c3c650de288e6d2dc4f354841332fe9",
+      "counts": [
+        {
+          "function": "main",
+          "passes": [
+            {
+              "actual_changed": false,
+              "budget_limited": false,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "bcf",
+              "observation_reason": "no_eligible_sites",
+              "status": "ran",
+              "transformations": 0
+            }
+          ]
+        },
+        {
+          "function": "xiao.fn.54270e5fc7c10a07",
+          "passes": [
+            {
+              "actual_changed": true,
+              "budget_limited": false,
+              "eligible": true,
+              "eligible_sites": 22,
+              "id": "bcf",
+              "observation_reason": "",
+              "status": "ran",
+              "transformations": 22
+            }
+          ]
+        },
+        {
+          "function": "xiao_entry",
+          "passes": [
+            {
+              "actual_changed": true,
+              "budget_limited": false,
+              "eligible": true,
+              "eligible_sites": 40,
+              "id": "bcf",
+              "observation_reason": "",
+              "status": "ran",
+              "transformations": 32
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": 0,
+      "mask": 3,
+      "ir_identical": true,
+      "ir_sha256": "5a00f54d7fa22800d38760b36920399d9224a47506dd10a0e1ed7414d843d360",
+      "counts": [
+        {
+          "function": "main",
+          "passes": [
+            {
+              "actual_changed": false,
+              "budget_limited": true,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "substitution",
+              "observation_reason": "no_eligible_sites",
+              "status": "ran",
+              "transformations": 0
+            },
+            {
+              "actual_changed": false,
+              "budget_limited": false,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "bcf",
+              "observation_reason": "no_eligible_sites",
+              "status": "ran",
+              "transformations": 0
+            }
+          ]
+        },
+        {
+          "function": "xiao.fn.54270e5fc7c10a07",
+          "passes": [
+            {
+              "actual_changed": false,
+              "budget_limited": false,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "substitution",
+              "observation_reason": "no_eligible_sites",
+              "status": "ran",
+              "transformations": 0
+            },
+            {
+              "actual_changed": true,
+              "budget_limited": false,
+              "eligible": true,
+              "eligible_sites": 22,
+              "id": "bcf",
+              "observation_reason": "",
+              "status": "ran",
+              "transformations": 22
+            }
+          ]
+        },
+        {
+          "function": "xiao_entry",
+          "passes": [
+            {
+              "actual_changed": false,
+              "budget_limited": false,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "substitution",
+              "observation_reason": "no_eligible_sites",
+              "status": "ran",
+              "transformations": 0
+            },
+            {
+              "actual_changed": true,
+              "budget_limited": false,
+              "eligible": true,
+              "eligible_sites": 40,
+              "id": "bcf",
+              "observation_reason": "",
+              "status": "ran",
+              "transformations": 32
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": 0,
+      "mask": 4,
+      "ir_identical": true,
+      "ir_sha256": "c9db871018e1d5c7975586ff256081193a916bd1648c2d01bc61f308b735b54f",
+      "counts": [
+        {
+          "function": "main",
+          "passes": [
+            {
+              "actual_changed": false,
+              "budget_limited": false,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "flattening",
+              "observation_reason": "too few blocks",
+              "skip_reason": "too few blocks",
+              "status": "skipped",
+              "transformations": 0
+            }
+          ]
+        },
+        {
+          "function": "xiao.fn.54270e5fc7c10a07",
+          "passes": [
+            {
+              "actual_changed": true,
+              "budget_limited": false,
+              "eligible": true,
+              "eligible_sites": 1,
+              "id": "flattening",
+              "observation_reason": "",
+              "status": "ran",
+              "transformations": 1
+            }
+          ]
+        },
+        {
+          "function": "xiao_entry",
+          "passes": [
+            {
+              "actual_changed": true,
+              "budget_limited": false,
+              "eligible": true,
+              "eligible_sites": 1,
+              "id": "flattening",
+              "observation_reason": "",
+              "status": "ran",
+              "transformations": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": 0,
+      "mask": 5,
+      "ir_identical": true,
+      "ir_sha256": "785f966d46110df7603b2e24ebdcaeeaca9b39d05869ccc81b6a9077c5012ee5",
+      "counts": [
+        {
+          "function": "main",
+          "passes": [
+            {
+              "actual_changed": false,
+              "budget_limited": true,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "substitution",
+              "observation_reason": "no_eligible_sites",
+              "status": "ran",
+              "transformations": 0
+            },
+            {
+              "actual_changed": false,
+              "budget_limited": false,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "flattening",
+              "observation_reason": "too few blocks",
+              "skip_reason": "too few blocks",
+              "status": "skipped",
+              "transformations": 0
+            }
+          ]
+        },
+        {
+          "function": "xiao.fn.54270e5fc7c10a07",
+          "passes": [
+            {
+              "actual_changed": false,
+              "budget_limited": false,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "substitution",
+              "observation_reason": "no_eligible_sites",
+              "status": "ran",
+              "transformations": 0
+            },
+            {
+              "actual_changed": true,
+              "budget_limited": false,
+              "eligible": true,
+              "eligible_sites": 1,
+              "id": "flattening",
+              "observation_reason": "",
+              "status": "ran",
+              "transformations": 1
+            }
+          ]
+        },
+        {
+          "function": "xiao_entry",
+          "passes": [
+            {
+              "actual_changed": false,
+              "budget_limited": false,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "substitution",
+              "observation_reason": "no_eligible_sites",
+              "status": "ran",
+              "transformations": 0
+            },
+            {
+              "actual_changed": true,
+              "budget_limited": false,
+              "eligible": true,
+              "eligible_sites": 1,
+              "id": "flattening",
+              "observation_reason": "",
+              "status": "ran",
+              "transformations": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": 0,
+      "mask": 6,
+      "ir_identical": true,
+      "ir_sha256": "b0f76f28aa025fafa0984b75e64ae6d6c9abe558c3f33b7faee6152eeec99954",
+      "counts": [
+        {
+          "function": "main",
+          "passes": [
+            {
+              "actual_changed": false,
+              "budget_limited": false,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "bcf",
+              "observation_reason": "no_eligible_sites",
+              "status": "ran",
+              "transformations": 0
+            },
+            {
+              "actual_changed": false,
+              "budget_limited": false,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "flattening",
+              "observation_reason": "too few blocks",
+              "skip_reason": "too few blocks",
+              "status": "skipped",
+              "transformations": 0
+            }
+          ]
+        },
+        {
+          "function": "xiao.fn.54270e5fc7c10a07",
+          "passes": [
+            {
+              "actual_changed": true,
+              "budget_limited": false,
+              "eligible": true,
+              "eligible_sites": 22,
+              "id": "bcf",
+              "observation_reason": "",
+              "status": "ran",
+              "transformations": 22
+            },
+            {
+              "actual_changed": true,
+              "budget_limited": false,
+              "eligible": true,
+              "eligible_sites": 1,
+              "id": "flattening",
+              "observation_reason": "",
+              "status": "ran",
+              "transformations": 1
+            }
+          ]
+        },
+        {
+          "function": "xiao_entry",
+          "passes": [
+            {
+              "actual_changed": true,
+              "budget_limited": false,
+              "eligible": true,
+              "eligible_sites": 40,
+              "id": "bcf",
+              "observation_reason": "",
+              "status": "ran",
+              "transformations": 32
+            },
+            {
+              "actual_changed": true,
+              "budget_limited": false,
+              "eligible": true,
+              "eligible_sites": 1,
+              "id": "flattening",
+              "observation_reason": "",
+              "status": "ran",
+              "transformations": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": 0,
+      "mask": 7,
+      "ir_identical": true,
+      "ir_sha256": "a17eb026282105eec5442302bbbe554e7ab4823b0307204603fb5d7d28b91d79",
+      "counts": [
+        {
+          "function": "main",
+          "passes": [
+            {
+              "actual_changed": false,
+              "budget_limited": true,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "substitution",
+              "observation_reason": "no_eligible_sites",
+              "status": "ran",
+              "transformations": 0
+            },
+            {
+              "actual_changed": false,
+              "budget_limited": false,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "bcf",
+              "observation_reason": "no_eligible_sites",
+              "status": "ran",
+              "transformations": 0
+            },
+            {
+              "actual_changed": false,
+              "budget_limited": false,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "flattening",
+              "observation_reason": "too few blocks",
+              "skip_reason": "too few blocks",
+              "status": "skipped",
+              "transformations": 0
+            }
+          ]
+        },
+        {
+          "function": "xiao.fn.54270e5fc7c10a07",
+          "passes": [
+            {
+              "actual_changed": false,
+              "budget_limited": false,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "substitution",
+              "observation_reason": "no_eligible_sites",
+              "status": "ran",
+              "transformations": 0
+            },
+            {
+              "actual_changed": true,
+              "budget_limited": false,
+              "eligible": true,
+              "eligible_sites": 22,
+              "id": "bcf",
+              "observation_reason": "",
+              "status": "ran",
+              "transformations": 22
+            },
+            {
+              "actual_changed": true,
+              "budget_limited": false,
+              "eligible": true,
+              "eligible_sites": 1,
+              "id": "flattening",
+              "observation_reason": "",
+              "status": "ran",
+              "transformations": 1
+            }
+          ]
+        },
+        {
+          "function": "xiao_entry",
+          "passes": [
+            {
+              "actual_changed": false,
+              "budget_limited": false,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "substitution",
+              "observation_reason": "no_eligible_sites",
+              "status": "ran",
+              "transformations": 0
+            },
+            {
+              "actual_changed": true,
+              "budget_limited": false,
+              "eligible": true,
+              "eligible_sites": 40,
+              "id": "bcf",
+              "observation_reason": "",
+              "status": "ran",
+              "transformations": 32
+            },
+            {
+              "actual_changed": true,
+              "budget_limited": false,
+              "eligible": true,
+              "eligible_sites": 1,
+              "id": "flattening",
+              "observation_reason": "",
+              "status": "ran",
+              "transformations": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": 1,
+      "mask": 1,
+      "ir_identical": true,
+      "ir_sha256": "d1de4b6786a65a7b1187d1434556c6ea926935649d1358e47e995ebb4b581925",
+      "counts": [
+        {
+          "function": "main",
+          "passes": [
+            {
+              "actual_changed": false,
+              "budget_limited": true,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "substitution",
+              "observation_reason": "no_eligible_sites",
+              "status": "ran",
+              "transformations": 0
+            }
+          ]
+        },
+        {
+          "function": "xiao.fn.54270e5fc7c10a07",
+          "passes": [
+            {
+              "actual_changed": false,
+              "budget_limited": false,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "substitution",
+              "observation_reason": "no_eligible_sites",
+              "status": "ran",
+              "transformations": 0
+            }
+          ]
+        },
+        {
+          "function": "xiao_entry",
+          "passes": [
+            {
+              "actual_changed": false,
+              "budget_limited": false,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "substitution",
+              "observation_reason": "no_eligible_sites",
+              "status": "ran",
+              "transformations": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": 1,
+      "mask": 2,
+      "ir_identical": true,
+      "ir_sha256": "dfe0b99cf9c3173e2c41e13f009e6d25c93428912ccefe8691c5801dc9e33733",
+      "counts": [
+        {
+          "function": "main",
+          "passes": [
+            {
+              "actual_changed": false,
+              "budget_limited": false,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "bcf",
+              "observation_reason": "no_eligible_sites",
+              "status": "ran",
+              "transformations": 0
+            }
+          ]
+        },
+        {
+          "function": "xiao.fn.54270e5fc7c10a07",
+          "passes": [
+            {
+              "actual_changed": true,
+              "budget_limited": false,
+              "eligible": true,
+              "eligible_sites": 13,
+              "id": "bcf",
+              "observation_reason": "",
+              "status": "ran",
+              "transformations": 13
+            }
+          ]
+        },
+        {
+          "function": "xiao_entry",
+          "passes": [
+            {
+              "actual_changed": true,
+              "budget_limited": false,
+              "eligible": true,
+              "eligible_sites": 28,
+              "id": "bcf",
+              "observation_reason": "",
+              "status": "ran",
+              "transformations": 28
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": 1,
+      "mask": 3,
+      "ir_identical": true,
+      "ir_sha256": "3fa0509f426a022b835d395da4cd0637ad476a6066ffc05bf35df03ef61e9731",
+      "counts": [
+        {
+          "function": "main",
+          "passes": [
+            {
+              "actual_changed": false,
+              "budget_limited": true,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "substitution",
+              "observation_reason": "no_eligible_sites",
+              "status": "ran",
+              "transformations": 0
+            },
+            {
+              "actual_changed": false,
+              "budget_limited": false,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "bcf",
+              "observation_reason": "no_eligible_sites",
+              "status": "ran",
+              "transformations": 0
+            }
+          ]
+        },
+        {
+          "function": "xiao.fn.54270e5fc7c10a07",
+          "passes": [
+            {
+              "actual_changed": false,
+              "budget_limited": false,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "substitution",
+              "observation_reason": "no_eligible_sites",
+              "status": "ran",
+              "transformations": 0
+            },
+            {
+              "actual_changed": true,
+              "budget_limited": false,
+              "eligible": true,
+              "eligible_sites": 13,
+              "id": "bcf",
+              "observation_reason": "",
+              "status": "ran",
+              "transformations": 13
+            }
+          ]
+        },
+        {
+          "function": "xiao_entry",
+          "passes": [
+            {
+              "actual_changed": false,
+              "budget_limited": false,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "substitution",
+              "observation_reason": "no_eligible_sites",
+              "status": "ran",
+              "transformations": 0
+            },
+            {
+              "actual_changed": true,
+              "budget_limited": false,
+              "eligible": true,
+              "eligible_sites": 28,
+              "id": "bcf",
+              "observation_reason": "",
+              "status": "ran",
+              "transformations": 28
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": 1,
+      "mask": 4,
+      "ir_identical": true,
+      "ir_sha256": "1a32ba0bb8afa5a1698e39c148065c192bf5a0742aee40abe9aa2c11a928c16c",
+      "counts": [
+        {
+          "function": "main",
+          "passes": [
+            {
+              "actual_changed": false,
+              "budget_limited": false,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "flattening",
+              "observation_reason": "too few blocks",
+              "skip_reason": "too few blocks",
+              "status": "skipped",
+              "transformations": 0
+            }
+          ]
+        },
+        {
+          "function": "xiao.fn.54270e5fc7c10a07",
+          "passes": [
+            {
+              "actual_changed": true,
+              "budget_limited": false,
+              "eligible": true,
+              "eligible_sites": 1,
+              "id": "flattening",
+              "observation_reason": "",
+              "status": "ran",
+              "transformations": 1
+            }
+          ]
+        },
+        {
+          "function": "xiao_entry",
+          "passes": [
+            {
+              "actual_changed": true,
+              "budget_limited": false,
+              "eligible": true,
+              "eligible_sites": 1,
+              "id": "flattening",
+              "observation_reason": "",
+              "status": "ran",
+              "transformations": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": 1,
+      "mask": 5,
+      "ir_identical": true,
+      "ir_sha256": "f5d53c86207466d11c4b3a1becf8a9ecd8cbb2a2e8d4053ef2e519b38dfed9ed",
+      "counts": [
+        {
+          "function": "main",
+          "passes": [
+            {
+              "actual_changed": false,
+              "budget_limited": true,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "substitution",
+              "observation_reason": "no_eligible_sites",
+              "status": "ran",
+              "transformations": 0
+            },
+            {
+              "actual_changed": false,
+              "budget_limited": false,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "flattening",
+              "observation_reason": "too few blocks",
+              "skip_reason": "too few blocks",
+              "status": "skipped",
+              "transformations": 0
+            }
+          ]
+        },
+        {
+          "function": "xiao.fn.54270e5fc7c10a07",
+          "passes": [
+            {
+              "actual_changed": false,
+              "budget_limited": false,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "substitution",
+              "observation_reason": "no_eligible_sites",
+              "status": "ran",
+              "transformations": 0
+            },
+            {
+              "actual_changed": true,
+              "budget_limited": false,
+              "eligible": true,
+              "eligible_sites": 1,
+              "id": "flattening",
+              "observation_reason": "",
+              "status": "ran",
+              "transformations": 1
+            }
+          ]
+        },
+        {
+          "function": "xiao_entry",
+          "passes": [
+            {
+              "actual_changed": false,
+              "budget_limited": false,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "substitution",
+              "observation_reason": "no_eligible_sites",
+              "status": "ran",
+              "transformations": 0
+            },
+            {
+              "actual_changed": true,
+              "budget_limited": false,
+              "eligible": true,
+              "eligible_sites": 1,
+              "id": "flattening",
+              "observation_reason": "",
+              "status": "ran",
+              "transformations": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": 1,
+      "mask": 6,
+      "ir_identical": true,
+      "ir_sha256": "e073bc2da7d548475513f43e320bcd676f15ea2deabf31cff4471970819875a0",
+      "counts": [
+        {
+          "function": "main",
+          "passes": [
+            {
+              "actual_changed": false,
+              "budget_limited": false,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "bcf",
+              "observation_reason": "no_eligible_sites",
+              "status": "ran",
+              "transformations": 0
+            },
+            {
+              "actual_changed": false,
+              "budget_limited": false,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "flattening",
+              "observation_reason": "too few blocks",
+              "skip_reason": "too few blocks",
+              "status": "skipped",
+              "transformations": 0
+            }
+          ]
+        },
+        {
+          "function": "xiao.fn.54270e5fc7c10a07",
+          "passes": [
+            {
+              "actual_changed": true,
+              "budget_limited": false,
+              "eligible": true,
+              "eligible_sites": 13,
+              "id": "bcf",
+              "observation_reason": "",
+              "status": "ran",
+              "transformations": 13
+            },
+            {
+              "actual_changed": true,
+              "budget_limited": false,
+              "eligible": true,
+              "eligible_sites": 1,
+              "id": "flattening",
+              "observation_reason": "",
+              "status": "ran",
+              "transformations": 1
+            }
+          ]
+        },
+        {
+          "function": "xiao_entry",
+          "passes": [
+            {
+              "actual_changed": true,
+              "budget_limited": false,
+              "eligible": true,
+              "eligible_sites": 28,
+              "id": "bcf",
+              "observation_reason": "",
+              "status": "ran",
+              "transformations": 28
+            },
+            {
+              "actual_changed": true,
+              "budget_limited": false,
+              "eligible": true,
+              "eligible_sites": 1,
+              "id": "flattening",
+              "observation_reason": "",
+              "status": "ran",
+              "transformations": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": 1,
+      "mask": 7,
+      "ir_identical": true,
+      "ir_sha256": "02ba0b18c1b17e7c9638260025cbbd1dcb2492bfd5ba4a39f1bfc88e0d4bbf96",
+      "counts": [
+        {
+          "function": "main",
+          "passes": [
+            {
+              "actual_changed": false,
+              "budget_limited": true,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "substitution",
+              "observation_reason": "no_eligible_sites",
+              "status": "ran",
+              "transformations": 0
+            },
+            {
+              "actual_changed": false,
+              "budget_limited": false,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "bcf",
+              "observation_reason": "no_eligible_sites",
+              "status": "ran",
+              "transformations": 0
+            },
+            {
+              "actual_changed": false,
+              "budget_limited": false,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "flattening",
+              "observation_reason": "too few blocks",
+              "skip_reason": "too few blocks",
+              "status": "skipped",
+              "transformations": 0
+            }
+          ]
+        },
+        {
+          "function": "xiao.fn.54270e5fc7c10a07",
+          "passes": [
+            {
+              "actual_changed": false,
+              "budget_limited": false,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "substitution",
+              "observation_reason": "no_eligible_sites",
+              "status": "ran",
+              "transformations": 0
+            },
+            {
+              "actual_changed": true,
+              "budget_limited": false,
+              "eligible": true,
+              "eligible_sites": 13,
+              "id": "bcf",
+              "observation_reason": "",
+              "status": "ran",
+              "transformations": 13
+            },
+            {
+              "actual_changed": true,
+              "budget_limited": false,
+              "eligible": true,
+              "eligible_sites": 1,
+              "id": "flattening",
+              "observation_reason": "",
+              "status": "ran",
+              "transformations": 1
+            }
+          ]
+        },
+        {
+          "function": "xiao_entry",
+          "passes": [
+            {
+              "actual_changed": false,
+              "budget_limited": false,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "substitution",
+              "observation_reason": "no_eligible_sites",
+              "status": "ran",
+              "transformations": 0
+            },
+            {
+              "actual_changed": true,
+              "budget_limited": false,
+              "eligible": true,
+              "eligible_sites": 28,
+              "id": "bcf",
+              "observation_reason": "",
+              "status": "ran",
+              "transformations": 28
+            },
+            {
+              "actual_changed": true,
+              "budget_limited": false,
+              "eligible": true,
+              "eligible_sites": 1,
+              "id": "flattening",
+              "observation_reason": "",
+              "status": "ran",
+              "transformations": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "mask": 1,
+      "ir_identical": true,
+      "ir_sha256": "2c6c52d0d51976b378181031758329f6862dd6e86b9cf14159af5e33cdfc3c72",
+      "counts": [
+        {
+          "function": "main",
+          "passes": [
+            {
+              "actual_changed": false,
+              "budget_limited": true,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "substitution",
+              "observation_reason": "no_eligible_sites",
+              "status": "ran",
+              "transformations": 0
+            }
+          ]
+        },
+        {
+          "function": "xiao.fn.54270e5fc7c10a07",
+          "passes": [
+            {
+              "actual_changed": false,
+              "budget_limited": false,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "substitution",
+              "observation_reason": "no_eligible_sites",
+              "status": "ran",
+              "transformations": 0
+            }
+          ]
+        },
+        {
+          "function": "xiao_entry",
+          "passes": [
+            {
+              "actual_changed": false,
+              "budget_limited": false,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "substitution",
+              "observation_reason": "no_eligible_sites",
+              "status": "ran",
+              "transformations": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "mask": 2,
+      "ir_identical": true,
+      "ir_sha256": "f6fde4c1fa926787a3366acc319a4358fad46ad4ced647ed41b3479ef9e2f25c",
+      "counts": [
+        {
+          "function": "main",
+          "passes": [
+            {
+              "actual_changed": false,
+              "budget_limited": false,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "bcf",
+              "observation_reason": "no_eligible_sites",
+              "status": "ran",
+              "transformations": 0
+            }
+          ]
+        },
+        {
+          "function": "xiao.fn.54270e5fc7c10a07",
+          "passes": [
+            {
+              "actual_changed": true,
+              "budget_limited": false,
+              "eligible": true,
+              "eligible_sites": 13,
+              "id": "bcf",
+              "observation_reason": "",
+              "status": "ran",
+              "transformations": 13
+            }
+          ]
+        },
+        {
+          "function": "xiao_entry",
+          "passes": [
+            {
+              "actual_changed": true,
+              "budget_limited": false,
+              "eligible": true,
+              "eligible_sites": 28,
+              "id": "bcf",
+              "observation_reason": "",
+              "status": "ran",
+              "transformations": 28
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "mask": 3,
+      "ir_identical": true,
+      "ir_sha256": "489cf4b547ceb74f928442d9c377cd1f84d9b3717e2cd6b67d8f66d625b50c95",
+      "counts": [
+        {
+          "function": "main",
+          "passes": [
+            {
+              "actual_changed": false,
+              "budget_limited": true,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "substitution",
+              "observation_reason": "no_eligible_sites",
+              "status": "ran",
+              "transformations": 0
+            },
+            {
+              "actual_changed": false,
+              "budget_limited": false,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "bcf",
+              "observation_reason": "no_eligible_sites",
+              "status": "ran",
+              "transformations": 0
+            }
+          ]
+        },
+        {
+          "function": "xiao.fn.54270e5fc7c10a07",
+          "passes": [
+            {
+              "actual_changed": false,
+              "budget_limited": false,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "substitution",
+              "observation_reason": "no_eligible_sites",
+              "status": "ran",
+              "transformations": 0
+            },
+            {
+              "actual_changed": true,
+              "budget_limited": false,
+              "eligible": true,
+              "eligible_sites": 13,
+              "id": "bcf",
+              "observation_reason": "",
+              "status": "ran",
+              "transformations": 13
+            }
+          ]
+        },
+        {
+          "function": "xiao_entry",
+          "passes": [
+            {
+              "actual_changed": false,
+              "budget_limited": false,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "substitution",
+              "observation_reason": "no_eligible_sites",
+              "status": "ran",
+              "transformations": 0
+            },
+            {
+              "actual_changed": true,
+              "budget_limited": false,
+              "eligible": true,
+              "eligible_sites": 28,
+              "id": "bcf",
+              "observation_reason": "",
+              "status": "ran",
+              "transformations": 28
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "mask": 4,
+      "ir_identical": true,
+      "ir_sha256": "a05cb2e377e299679af2d334ae3f35fbdbddf8d85378f5dfdbb0dd1a67a7dafc",
+      "counts": [
+        {
+          "function": "main",
+          "passes": [
+            {
+              "actual_changed": false,
+              "budget_limited": false,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "flattening",
+              "observation_reason": "too few blocks",
+              "skip_reason": "too few blocks",
+              "status": "skipped",
+              "transformations": 0
+            }
+          ]
+        },
+        {
+          "function": "xiao.fn.54270e5fc7c10a07",
+          "passes": [
+            {
+              "actual_changed": true,
+              "budget_limited": false,
+              "eligible": true,
+              "eligible_sites": 1,
+              "id": "flattening",
+              "observation_reason": "",
+              "status": "ran",
+              "transformations": 1
+            }
+          ]
+        },
+        {
+          "function": "xiao_entry",
+          "passes": [
+            {
+              "actual_changed": true,
+              "budget_limited": false,
+              "eligible": true,
+              "eligible_sites": 1,
+              "id": "flattening",
+              "observation_reason": "",
+              "status": "ran",
+              "transformations": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "mask": 5,
+      "ir_identical": true,
+      "ir_sha256": "00d59a9299424e5abd67359b7da8e299720401fb5e7cac6284d987b93e7c2301",
+      "counts": [
+        {
+          "function": "main",
+          "passes": [
+            {
+              "actual_changed": false,
+              "budget_limited": true,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "substitution",
+              "observation_reason": "no_eligible_sites",
+              "status": "ran",
+              "transformations": 0
+            },
+            {
+              "actual_changed": false,
+              "budget_limited": false,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "flattening",
+              "observation_reason": "too few blocks",
+              "skip_reason": "too few blocks",
+              "status": "skipped",
+              "transformations": 0
+            }
+          ]
+        },
+        {
+          "function": "xiao.fn.54270e5fc7c10a07",
+          "passes": [
+            {
+              "actual_changed": false,
+              "budget_limited": false,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "substitution",
+              "observation_reason": "no_eligible_sites",
+              "status": "ran",
+              "transformations": 0
+            },
+            {
+              "actual_changed": true,
+              "budget_limited": false,
+              "eligible": true,
+              "eligible_sites": 1,
+              "id": "flattening",
+              "observation_reason": "",
+              "status": "ran",
+              "transformations": 1
+            }
+          ]
+        },
+        {
+          "function": "xiao_entry",
+          "passes": [
+            {
+              "actual_changed": false,
+              "budget_limited": false,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "substitution",
+              "observation_reason": "no_eligible_sites",
+              "status": "ran",
+              "transformations": 0
+            },
+            {
+              "actual_changed": true,
+              "budget_limited": false,
+              "eligible": true,
+              "eligible_sites": 1,
+              "id": "flattening",
+              "observation_reason": "",
+              "status": "ran",
+              "transformations": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "mask": 6,
+      "ir_identical": true,
+      "ir_sha256": "0ebc7d063f2cb9644d161bf4a46881cb065257a56d326acf41df2d6f4b327f8e",
+      "counts": [
+        {
+          "function": "main",
+          "passes": [
+            {
+              "actual_changed": false,
+              "budget_limited": false,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "bcf",
+              "observation_reason": "no_eligible_sites",
+              "status": "ran",
+              "transformations": 0
+            },
+            {
+              "actual_changed": false,
+              "budget_limited": false,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "flattening",
+              "observation_reason": "too few blocks",
+              "skip_reason": "too few blocks",
+              "status": "skipped",
+              "transformations": 0
+            }
+          ]
+        },
+        {
+          "function": "xiao.fn.54270e5fc7c10a07",
+          "passes": [
+            {
+              "actual_changed": true,
+              "budget_limited": false,
+              "eligible": true,
+              "eligible_sites": 13,
+              "id": "bcf",
+              "observation_reason": "",
+              "status": "ran",
+              "transformations": 13
+            },
+            {
+              "actual_changed": true,
+              "budget_limited": false,
+              "eligible": true,
+              "eligible_sites": 1,
+              "id": "flattening",
+              "observation_reason": "",
+              "status": "ran",
+              "transformations": 1
+            }
+          ]
+        },
+        {
+          "function": "xiao_entry",
+          "passes": [
+            {
+              "actual_changed": true,
+              "budget_limited": false,
+              "eligible": true,
+              "eligible_sites": 28,
+              "id": "bcf",
+              "observation_reason": "",
+              "status": "ran",
+              "transformations": 28
+            },
+            {
+              "actual_changed": true,
+              "budget_limited": false,
+              "eligible": true,
+              "eligible_sites": 1,
+              "id": "flattening",
+              "observation_reason": "",
+              "status": "ran",
+              "transformations": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "mask": 7,
+      "ir_identical": true,
+      "ir_sha256": "07828cadb18c0987ac74b755bdf7c97f5c75922afc0cce011dd800fa6cf4f8a4",
+      "counts": [
+        {
+          "function": "main",
+          "passes": [
+            {
+              "actual_changed": false,
+              "budget_limited": true,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "substitution",
+              "observation_reason": "no_eligible_sites",
+              "status": "ran",
+              "transformations": 0
+            },
+            {
+              "actual_changed": false,
+              "budget_limited": false,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "bcf",
+              "observation_reason": "no_eligible_sites",
+              "status": "ran",
+              "transformations": 0
+            },
+            {
+              "actual_changed": false,
+              "budget_limited": false,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "flattening",
+              "observation_reason": "too few blocks",
+              "skip_reason": "too few blocks",
+              "status": "skipped",
+              "transformations": 0
+            }
+          ]
+        },
+        {
+          "function": "xiao.fn.54270e5fc7c10a07",
+          "passes": [
+            {
+              "actual_changed": false,
+              "budget_limited": false,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "substitution",
+              "observation_reason": "no_eligible_sites",
+              "status": "ran",
+              "transformations": 0
+            },
+            {
+              "actual_changed": true,
+              "budget_limited": false,
+              "eligible": true,
+              "eligible_sites": 13,
+              "id": "bcf",
+              "observation_reason": "",
+              "status": "ran",
+              "transformations": 13
+            },
+            {
+              "actual_changed": true,
+              "budget_limited": false,
+              "eligible": true,
+              "eligible_sites": 1,
+              "id": "flattening",
+              "observation_reason": "",
+              "status": "ran",
+              "transformations": 1
+            }
+          ]
+        },
+        {
+          "function": "xiao_entry",
+          "passes": [
+            {
+              "actual_changed": false,
+              "budget_limited": false,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "substitution",
+              "observation_reason": "no_eligible_sites",
+              "status": "ran",
+              "transformations": 0
+            },
+            {
+              "actual_changed": true,
+              "budget_limited": false,
+              "eligible": true,
+              "eligible_sites": 28,
+              "id": "bcf",
+              "observation_reason": "",
+              "status": "ran",
+              "transformations": 28
+            },
+            {
+              "actual_changed": true,
+              "budget_limited": false,
+              "eligible": true,
+              "eligible_sites": 1,
+              "id": "flattening",
+              "observation_reason": "",
+              "status": "ran",
+              "transformations": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "mask": 1,
+      "ir_identical": true,
+      "ir_sha256": "b15ee1ba1adc9f9195448f1075b5c42adf339b1c1e17d0741d1764a99307e76d",
+      "counts": [
+        {
+          "function": "main",
+          "passes": [
+            {
+              "actual_changed": false,
+              "budget_limited": true,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "substitution",
+              "observation_reason": "no_eligible_sites",
+              "status": "ran",
+              "transformations": 0
+            }
+          ]
+        },
+        {
+          "function": "xiao.fn.54270e5fc7c10a07",
+          "passes": [
+            {
+              "actual_changed": false,
+              "budget_limited": false,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "substitution",
+              "observation_reason": "no_eligible_sites",
+              "status": "ran",
+              "transformations": 0
+            }
+          ]
+        },
+        {
+          "function": "xiao_entry",
+          "passes": [
+            {
+              "actual_changed": false,
+              "budget_limited": false,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "substitution",
+              "observation_reason": "no_eligible_sites",
+              "status": "ran",
+              "transformations": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "mask": 2,
+      "ir_identical": true,
+      "ir_sha256": "c6115edccef46517b2027cbccd2ad26b506714ea4c1f1b1cab7481ef7c12c0db",
+      "counts": [
+        {
+          "function": "main",
+          "passes": [
+            {
+              "actual_changed": false,
+              "budget_limited": false,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "bcf",
+              "observation_reason": "no_eligible_sites",
+              "status": "ran",
+              "transformations": 0
+            }
+          ]
+        },
+        {
+          "function": "xiao.fn.54270e5fc7c10a07",
+          "passes": [
+            {
+              "actual_changed": true,
+              "budget_limited": false,
+              "eligible": true,
+              "eligible_sites": 13,
+              "id": "bcf",
+              "observation_reason": "",
+              "status": "ran",
+              "transformations": 13
+            }
+          ]
+        },
+        {
+          "function": "xiao_entry",
+          "passes": [
+            {
+              "actual_changed": true,
+              "budget_limited": false,
+              "eligible": true,
+              "eligible_sites": 28,
+              "id": "bcf",
+              "observation_reason": "",
+              "status": "ran",
+              "transformations": 28
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "mask": 3,
+      "ir_identical": true,
+      "ir_sha256": "95fec9298fb60c2731b76fbdf2302e94d1377b8768caa3919912800741536bd8",
+      "counts": [
+        {
+          "function": "main",
+          "passes": [
+            {
+              "actual_changed": false,
+              "budget_limited": true,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "substitution",
+              "observation_reason": "no_eligible_sites",
+              "status": "ran",
+              "transformations": 0
+            },
+            {
+              "actual_changed": false,
+              "budget_limited": false,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "bcf",
+              "observation_reason": "no_eligible_sites",
+              "status": "ran",
+              "transformations": 0
+            }
+          ]
+        },
+        {
+          "function": "xiao.fn.54270e5fc7c10a07",
+          "passes": [
+            {
+              "actual_changed": false,
+              "budget_limited": false,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "substitution",
+              "observation_reason": "no_eligible_sites",
+              "status": "ran",
+              "transformations": 0
+            },
+            {
+              "actual_changed": true,
+              "budget_limited": false,
+              "eligible": true,
+              "eligible_sites": 13,
+              "id": "bcf",
+              "observation_reason": "",
+              "status": "ran",
+              "transformations": 13
+            }
+          ]
+        },
+        {
+          "function": "xiao_entry",
+          "passes": [
+            {
+              "actual_changed": false,
+              "budget_limited": false,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "substitution",
+              "observation_reason": "no_eligible_sites",
+              "status": "ran",
+              "transformations": 0
+            },
+            {
+              "actual_changed": true,
+              "budget_limited": false,
+              "eligible": true,
+              "eligible_sites": 28,
+              "id": "bcf",
+              "observation_reason": "",
+              "status": "ran",
+              "transformations": 28
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "mask": 4,
+      "ir_identical": true,
+      "ir_sha256": "d9538f9d9f1a8e5f13fdfaffeee8a30d6258d0ab63fc9db5a1f708267994dc1a",
+      "counts": [
+        {
+          "function": "main",
+          "passes": [
+            {
+              "actual_changed": false,
+              "budget_limited": false,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "flattening",
+              "observation_reason": "too few blocks",
+              "skip_reason": "too few blocks",
+              "status": "skipped",
+              "transformations": 0
+            }
+          ]
+        },
+        {
+          "function": "xiao.fn.54270e5fc7c10a07",
+          "passes": [
+            {
+              "actual_changed": true,
+              "budget_limited": false,
+              "eligible": true,
+              "eligible_sites": 1,
+              "id": "flattening",
+              "observation_reason": "",
+              "status": "ran",
+              "transformations": 1
+            }
+          ]
+        },
+        {
+          "function": "xiao_entry",
+          "passes": [
+            {
+              "actual_changed": true,
+              "budget_limited": false,
+              "eligible": true,
+              "eligible_sites": 1,
+              "id": "flattening",
+              "observation_reason": "",
+              "status": "ran",
+              "transformations": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "mask": 5,
+      "ir_identical": true,
+      "ir_sha256": "838cdbd5d4d7e4fd4fff5690bd685d0dc22187af94998a4e2d838ad276e48d07",
+      "counts": [
+        {
+          "function": "main",
+          "passes": [
+            {
+              "actual_changed": false,
+              "budget_limited": true,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "substitution",
+              "observation_reason": "no_eligible_sites",
+              "status": "ran",
+              "transformations": 0
+            },
+            {
+              "actual_changed": false,
+              "budget_limited": false,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "flattening",
+              "observation_reason": "too few blocks",
+              "skip_reason": "too few blocks",
+              "status": "skipped",
+              "transformations": 0
+            }
+          ]
+        },
+        {
+          "function": "xiao.fn.54270e5fc7c10a07",
+          "passes": [
+            {
+              "actual_changed": false,
+              "budget_limited": false,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "substitution",
+              "observation_reason": "no_eligible_sites",
+              "status": "ran",
+              "transformations": 0
+            },
+            {
+              "actual_changed": true,
+              "budget_limited": false,
+              "eligible": true,
+              "eligible_sites": 1,
+              "id": "flattening",
+              "observation_reason": "",
+              "status": "ran",
+              "transformations": 1
+            }
+          ]
+        },
+        {
+          "function": "xiao_entry",
+          "passes": [
+            {
+              "actual_changed": false,
+              "budget_limited": false,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "substitution",
+              "observation_reason": "no_eligible_sites",
+              "status": "ran",
+              "transformations": 0
+            },
+            {
+              "actual_changed": true,
+              "budget_limited": false,
+              "eligible": true,
+              "eligible_sites": 1,
+              "id": "flattening",
+              "observation_reason": "",
+              "status": "ran",
+              "transformations": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "mask": 6,
+      "ir_identical": true,
+      "ir_sha256": "8852ab93d44ac316a9e076ae36978194ce22636b5396d03f572fefeaea99161a",
+      "counts": [
+        {
+          "function": "main",
+          "passes": [
+            {
+              "actual_changed": false,
+              "budget_limited": false,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "bcf",
+              "observation_reason": "no_eligible_sites",
+              "status": "ran",
+              "transformations": 0
+            },
+            {
+              "actual_changed": false,
+              "budget_limited": false,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "flattening",
+              "observation_reason": "too few blocks",
+              "skip_reason": "too few blocks",
+              "status": "skipped",
+              "transformations": 0
+            }
+          ]
+        },
+        {
+          "function": "xiao.fn.54270e5fc7c10a07",
+          "passes": [
+            {
+              "actual_changed": true,
+              "budget_limited": false,
+              "eligible": true,
+              "eligible_sites": 13,
+              "id": "bcf",
+              "observation_reason": "",
+              "status": "ran",
+              "transformations": 13
+            },
+            {
+              "actual_changed": true,
+              "budget_limited": false,
+              "eligible": true,
+              "eligible_sites": 1,
+              "id": "flattening",
+              "observation_reason": "",
+              "status": "ran",
+              "transformations": 1
+            }
+          ]
+        },
+        {
+          "function": "xiao_entry",
+          "passes": [
+            {
+              "actual_changed": true,
+              "budget_limited": false,
+              "eligible": true,
+              "eligible_sites": 28,
+              "id": "bcf",
+              "observation_reason": "",
+              "status": "ran",
+              "transformations": 28
+            },
+            {
+              "actual_changed": true,
+              "budget_limited": false,
+              "eligible": true,
+              "eligible_sites": 1,
+              "id": "flattening",
+              "observation_reason": "",
+              "status": "ran",
+              "transformations": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "mask": 7,
+      "ir_identical": true,
+      "ir_sha256": "6bda0695f6b7c91f08306e7d5c87a0a45937e10efb2e3157d2e8272f6f959f59",
+      "counts": [
+        {
+          "function": "main",
+          "passes": [
+            {
+              "actual_changed": false,
+              "budget_limited": true,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "substitution",
+              "observation_reason": "no_eligible_sites",
+              "status": "ran",
+              "transformations": 0
+            },
+            {
+              "actual_changed": false,
+              "budget_limited": false,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "bcf",
+              "observation_reason": "no_eligible_sites",
+              "status": "ran",
+              "transformations": 0
+            },
+            {
+              "actual_changed": false,
+              "budget_limited": false,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "flattening",
+              "observation_reason": "too few blocks",
+              "skip_reason": "too few blocks",
+              "status": "skipped",
+              "transformations": 0
+            }
+          ]
+        },
+        {
+          "function": "xiao.fn.54270e5fc7c10a07",
+          "passes": [
+            {
+              "actual_changed": false,
+              "budget_limited": false,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "substitution",
+              "observation_reason": "no_eligible_sites",
+              "status": "ran",
+              "transformations": 0
+            },
+            {
+              "actual_changed": true,
+              "budget_limited": false,
+              "eligible": true,
+              "eligible_sites": 13,
+              "id": "bcf",
+              "observation_reason": "",
+              "status": "ran",
+              "transformations": 13
+            },
+            {
+              "actual_changed": true,
+              "budget_limited": false,
+              "eligible": true,
+              "eligible_sites": 1,
+              "id": "flattening",
+              "observation_reason": "",
+              "status": "ran",
+              "transformations": 1
+            }
+          ]
+        },
+        {
+          "function": "xiao_entry",
+          "passes": [
+            {
+              "actual_changed": false,
+              "budget_limited": false,
+              "eligible": false,
+              "eligible_sites": 0,
+              "id": "substitution",
+              "observation_reason": "no_eligible_sites",
+              "status": "ran",
+              "transformations": 0
+            },
+            {
+              "actual_changed": true,
+              "budget_limited": false,
+              "eligible": true,
+              "eligible_sites": 28,
+              "id": "bcf",
+              "observation_reason": "",
+              "status": "ran",
+              "transformations": 28
+            },
+            {
+              "actual_changed": true,
+              "budget_limited": false,
+              "eligible": true,
+              "eligible_sites": 1,
+              "id": "flattening",
+              "observation_reason": "",
+              "status": "ran",
+              "transformations": 1
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "failures": []
+}

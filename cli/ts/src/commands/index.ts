@@ -57,7 +57,7 @@ export class CliCommandError extends Error {
   readonly details: Record<string, unknown>;
 
   /** 创建命令诊断。 */
-  constructor(code: string, message: string, exitCode = CLI_EXIT_CODES.usage, details: Record<string, unknown> = {}) {
+  constructor(code: string, message: string, exitCode: number = CLI_EXIT_CODES.usage, details: Record<string, unknown> = {}) {
     super(`${code}: ${message}`);
     this.name = "CliCommandError";
     this.code = code;
@@ -408,7 +408,7 @@ async function executeBuild(command: Extract<ParsedCommand, { kind: "build" }>, 
   try {
     locale = context.locale ?? await resolveEffectiveLocale({ cwd, env: context.env });
   } catch (error) {
-    return renderCliError(error, renderOptions(command.options, context));
+    return renderCliError(command.obfuscation === undefined ? error : new CliCommandError("X11-CLI-OBF-003", "混淆构建预检失败", CLI_EXIT_CODES.infrastructure), renderOptions(command.options, context));
   }
   const options = { ...renderOptions(command.options, context), locale: locale.tag };
   let source: string;
@@ -416,7 +416,7 @@ async function executeBuild(command: Extract<ParsedCommand, { kind: "build" }>, 
     const bytes = await readFile(path);
     source = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
   } catch (error) {
-    return renderCliError(new CliCommandError("X11-CLI-FILE-001", `无法读取源码 ${path}：${String(error)}`, CLI_EXIT_CODES.usage, { path }), options);
+    return renderCliError(new CliCommandError(command.obfuscation === undefined ? "X11-CLI-FILE-001" : "X11-CLI-OBF-001", command.obfuscation === undefined ? `无法读取源码 ${path}：${String(error)}` : "混淆构建无法读取源码", CLI_EXIT_CODES.usage, command.obfuscation === undefined ? { path } : {}), options);
   }
   try {
     const configPath = await findProjectConfig(cwd);
@@ -430,6 +430,9 @@ async function executeBuild(command: Extract<ParsedCommand, { kind: "build" }>, 
         locale: locale.tag,
       },
     });
+    if (command.obfuscation !== undefined && normalizedOptimization.allowLto) {
+      return renderCliError(new CliCommandError("X11-CLI-OBF-009", "混淆不允许 LTO", CLI_EXIT_CODES.infrastructure), options);
+    }
     const toolchain = await discoverToolchainWithMetadata({
       cwd,
       env: context.env,
@@ -450,7 +453,8 @@ async function executeBuild(command: Extract<ParsedCommand, { kind: "build" }>, 
       optimizationLevel: normalizedOptimization.level,
       output: resolve(cwd, command.output),
       llvmIrOutput: command.llvmIrOutput === null ? null : resolve(cwd, command.llvmIrOutput),
-      toolchain: toolchain.toolchain,
+      toolchain: { ...toolchain.toolchain, ...(command.obfuscation === undefined ? {} : { obfuscation_opt: (context.env ?? process.env).XIAO_OPT ?? null }) },
+      ...(command.obfuscation === undefined ? {} : { obfuscation: command.obfuscation }),
       debug: command.options.debug,
       diagnostics: normalizedOptimization.config.diagnostics,
       configText,
@@ -460,9 +464,9 @@ async function executeBuild(command: Extract<ParsedCommand, { kind: "build" }>, 
     return renderProtocolResponse(result.response, options);
   } catch (error) {
     if (error instanceof ToolchainDiscoveryError) {
-      return renderCliError(error, { ...options, json: command.options.json });
+      return renderCliError(command.obfuscation === undefined ? error : new CliCommandError("X11-CLI-OBF-003", "混淆构建预检失败", CLI_EXIT_CODES.infrastructure), { ...options, json: command.options.json });
     }
-    return renderCliError(error, options);
+    return renderCliError(command.obfuscation === undefined ? error : new CliCommandError("X11-CLI-OBF-003", "混淆构建预检失败", CLI_EXIT_CODES.infrastructure), options);
   }
 }
 

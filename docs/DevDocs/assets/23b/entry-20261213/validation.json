@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-14",
+  "windows": {
+    "core_build": "pass, locked, jobs=2",
+    "codegen_lib": {
+      "passed": 72,
+      "ignored_workload_fixtures": 2
+    },
+    "driver_lib": {
+      "passed": 74,
+      "ignored_existing": 1
+    },
+    "clippy_related_all_targets": "pass -D warnings",
+    "fmt": "pass",
+    "typescript": {
+      "tests_passed": 59,
+      "assertions": 333,
+      "typecheck": "pass"
+    }
+  },
+  "wsl": {
+    "build": "pass, locked, jobs=2, CARGO_INCREMENTAL=0",
+    "obfuscation_tests": {
+      "passed": 10,
+      "ignored_workload_fixtures": 2
+    },
+    "oom": false
+  },
+  "checks": {
+    "docs": "pass",
+    "usedocs": "pass",
+    "layout": "pass",
+    "diff_check": "pass, CRLF normalization warnings only"
+  },
+  "macos": "not executed",
+  "independent_review": "pending separate session",
+  "commit_push": false,
+  "runtime_abi_registry_root_readme_changes": false,
+  "full_23b_acceptance": false
+}

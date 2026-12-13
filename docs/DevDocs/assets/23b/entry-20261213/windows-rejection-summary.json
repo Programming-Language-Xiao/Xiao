@@ -1,0 +1,85 @@
+{
+  "core_sha256": "f52d5386c01e72afdefa71e21b61e74102fed90dd49468fd862276470cf49423",
+  "records": [
+    {
+      "case": "control-baseline.exe",
+      "exit": 0,
+      "code": null,
+      "elapsed_seconds": 5.907000000006519
+    },
+    {
+      "case": "control-all.exe",
+      "exit": 2,
+      "code": "X11-CLI-OBF-007",
+      "elapsed_seconds": 41.109000000025844,
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_success_cache": true,
+      "baseline_golden_equal": true
+    },
+    {
+      "case": "denied-baseline.exe",
+      "exit": 0,
+      "code": null,
+      "elapsed_seconds": 1.875
+    },
+    {
+      "case": "denied-all.exe",
+      "exit": 2,
+      "code": "X11-CLI-OBF-007",
+      "elapsed_seconds": 41.889999999984866,
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_success_cache": true,
+      "baseline_golden_equal": true
+    },
+    {
+      "case": "error-baseline.exe",
+      "exit": 0,
+      "code": null,
+      "elapsed_seconds": 1.8909999999741558
+    },
+    {
+      "case": "error-all.exe",
+      "exit": 2,
+      "code": "X11-CLI-OBF-007",
+      "elapsed_seconds": 45.39100000000326,
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_success_cache": true,
+      "baseline_golden_equal": true
+    },
+    {
+      "case": "seed-zero",
+      "code": "X11-CLI-OBF-001",
+      "old_preserved": true
+    },
+    {
+      "case": "unknown-pass",
+      "code": "X11-CLI-OBF-001",
+      "old_preserved": true
+    },
+    {
+      "case": "null-config",
+      "code": "X11-CLI-OBF-001",
+      "old_preserved": true
+    },
+    {
+      "case": "non-native",
+      "code": "X11-CLI-OBF-001",
+      "old_preserved": true
+    },
+    {
+      "case": "missing-opt",
+      "code": "X11-CLI-OBF-002",
+      "old_preserved": true
+    },
+    {
+      "case": "wrong-opt-content",
+      "code": "X11-CLI-OBF-003",
+      "old_preserved": true
+    }
+  ],
+  "scope": "coverage-rejection",
+  "failures": []
+}

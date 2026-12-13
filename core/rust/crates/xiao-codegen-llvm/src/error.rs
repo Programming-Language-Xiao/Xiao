@@ -11,6 +11,13 @@ pub type Result<T> = std::result::Result<T, CodegenError>;
 /// LLVM 后端拒绝或工具链失败的结构化原因。
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub enum CodegenError {
+    /// 23B CLI/工具链失败；只保存稳定阶段，不保存第三方输出/路径。
+    Obfuscation {
+        /// 已批准的 CLI 编号。
+        code: &'static str,
+        /// 稳定失败阶段。
+        stage: &'static str,
+    },
     /// 原生并发产物元数据未通过 requirements/feature/目标校验。
     NativeMetadata {
         /// 复用已冻结的稳定诊断码。
@@ -83,6 +90,9 @@ impl Display for CodegenError {
     /// 将结构化后端错误渲染为稳定的诊断文本。
     fn fmt(&self, formatter: &mut Formatter<'_>) -> fmt::Result {
         match self {
+            Self::Obfuscation { code, stage } => {
+                write!(formatter, "{code}: obfuscation failed at {stage}")
+            }
             Self::NativeMetadata { code, message } => write!(formatter, "{code}: {message}"),
             Self::IrVersion { expected, actual } => {
                 write!(formatter, "IR 版本不兼容：需要 {expected}，收到 {actual}")

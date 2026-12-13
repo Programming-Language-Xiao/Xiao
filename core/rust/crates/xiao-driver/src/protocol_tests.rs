@@ -21,6 +21,73 @@ use xiao_xar::{XarObject, encode_xar};
 
 static CACHE_ENV_LOCK: OnceLock<Mutex<()>> = OnceLock::new();
 
+#[test]
+fn obfuscation_wire_rejects_lto_before_tools() {
+    for key in ["allow_lto", "allowLto"] {
+        let mut value = serde_json::json!({"type":"build","obfuscation":{"schema_version":1,"passes":["fla"],"seed":"1"},"optimization":{}});
+        value["optimization"][key] = serde_json::json!(true);
+        assert!(matches!(
+            read_request(&mut Cursor::new(encode_frame(&value).unwrap())),
+            Err(FrameError::ObfuscationConflict)
+        ));
+    }
+}
+
+#[test]
+fn obfuscation_wire_rejects_every_non_native_entry_before_deserialization() {
+    for kind in [
+        "run",
+        "run_xiaoc",
+        "run_archive",
+        "build_archive",
+        "test",
+        "repl",
+        "hello",
+    ] {
+        let value = serde_json::json!({"type":kind,"obfuscation":{"schema_version":1,"passes":["sub"],"seed":"18446744073709551615"}});
+        let mut cursor = Cursor::new(encode_frame(&value).unwrap());
+        assert!(matches!(
+            read_request(&mut cursor),
+            Err(FrameError::Obfuscation)
+        ));
+    }
+}
+
+#[test]
+fn obfuscation_core_rejects_invalid_configuration_before_source_or_tools() {
+    let base = serde_json::json!({"type":"build","request_id":"obf","protocol_version":PROTOCOL_VERSION,"core_version":CORE_VERSION,
+        "language_version":"0.1.0","runtime_version":"0.1.0","target":ProtocolTarget::host(),"optimization":{"level":0,"debug":false,"diagnostics":null},
+        "source":{"module":"main","path":"main.xiao","text":"invalid source must not compile"},"output":"unused-obfuscation.exe","llvm_ir_output":null,
+        "toolchain":{"clang":"missing-tool","llvm_as":null,"llc":null,"runtime_library":null,"native_static_libraries":[],"versions":{"clang":"unused","llvm_as":null,"llc":null}}});
+    let mut invalid = vec![serde_json::Value::Null];
+    for seed in [
+        serde_json::json!(1),
+        serde_json::json!("0"),
+        serde_json::json!("18446744073709551616"),
+        serde_json::json!("secret"),
+    ] {
+        invalid.push(serde_json::json!({"schema_version":1,"passes":["sub"],"seed":seed}));
+    }
+    invalid.push(serde_json::json!({"schema_version":1,"passes":[],"seed":"1"}));
+    invalid.push(serde_json::json!({"schema_version":1,"passes":["unknown"],"seed":"1"}));
+    for config in invalid {
+        let mut value = base.clone();
+        value["obfuscation"] = config;
+        let response = dispatch(serde_json::from_value(value).unwrap());
+        let encoded = serde_json::to_value(response).unwrap();
+        assert_eq!(encoded["error"]["code"], "X11-CLI-OBF-001");
+        assert!(!encoded.to_string().contains("secret"));
+    }
+    for extension in ["xar", "xiaoc"] {
+        let mut value = base.clone();
+        value["source"]["path"] = serde_json::json!(format!("main.{extension}"));
+        value["obfuscation"] = serde_json::json!({"schema_version":1,"passes":["sub"],"seed":"1"});
+        let encoded =
+            serde_json::to_value(dispatch(serde_json::from_value(value).unwrap())).unwrap();
+        assert_eq!(encoded["error"]["code"], "X11-CLI-OBF-001");
+    }
+}
+
 /// 读取数据层接纳后的快照，返回数组中的字符串。
 fn run_environment_values(snapshot: &EnvironmentSnapshot, name: &str) -> Vec<String> {
     let name = RuntimeValue::Str(StringHandle::new(name).unwrap());
@@ -578,6 +645,7 @@ fn environment_request_generates_stable_metadata() {
         config_text: Some("[project]\nname = \"demo\"\nversion = \"0.1.0\"\n".to_owned()),
         target: ProtocolTarget::host(),
         toolchain: ToolchainSpec {
+            obfuscation_opt: None,
             clang: "clang".to_owned(),
             versions: ToolchainVersionsSpec {
                 clang: "clang 18".to_owned(),
@@ -659,6 +727,7 @@ fn package_request_missing_lock_does_not_create_environment() {
             development: false,
             target: ProtocolTarget::host(),
             toolchain: ToolchainSpec {
+                obfuscation_opt: None,
                 clang: "clang".to_owned(),
                 versions: ToolchainVersionsSpec {
                     clang: "clang 18".to_owned(),
@@ -1175,6 +1244,7 @@ fn build_request_round_trips_toolchain_and_config_fields() {
         language_version: "0.1.0".to_owned(),
         runtime_version: "0.1.0".to_owned(),
         target: ProtocolTarget::host(),
+        obfuscation: None,
         optimization: OptimizationConfig {
             level: 0,
             debug: true,
@@ -1189,6 +1259,7 @@ fn build_request_round_trips_toolchain_and_config_fields() {
         output: "build/main.exe".to_owned(),
         llvm_ir_output: Some("build/main.ll".to_owned()),
         toolchain: ToolchainSpec {
+            obfuscation_opt: None,
             clang: "clang".to_owned(),
             llvm_as: None,
             llc: None,
@@ -1257,6 +1328,7 @@ fn build_rejects_unknown_target_before_toolchain() {
             endian: "little".to_owned(),
             object_format: "elf".to_owned(),
         },
+        obfuscation: None,
         optimization: OptimizationConfig::default(),
         capabilities: DEFAULT_CAPABILITY_MASK,
         source: SourceIdentity {
@@ -1424,6 +1496,7 @@ fn debug_build_requires_diagnostics_path() {
         language_version: "0.1.0".to_owned(),
         runtime_version: "0.1.0".to_owned(),
         target: ProtocolTarget::host(),
+        obfuscation: None,
         optimization: OptimizationConfig {
             level: 0,
             debug: true,
@@ -1438,6 +1511,7 @@ fn debug_build_requires_diagnostics_path() {
         output: "build/debug-main.exe".to_owned(),
         llvm_ir_output: None,
         toolchain: ToolchainSpec {
+            obfuscation_opt: None,
             clang: "clang".to_owned(),
             ..ToolchainSpec::default()
         },

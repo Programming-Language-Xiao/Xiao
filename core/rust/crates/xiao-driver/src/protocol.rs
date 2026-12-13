@@ -18,6 +18,8 @@ mod localize;
 mod mapping;
 /// 协议版本、消息和响应类型。
 mod message;
+/// 23B public build observations without seed or paths.
+mod obfuscation;
 /// 环境包视图与静态导出签名查询。
 mod package_view;
 /// 请求配置、请求消息和协议错误。

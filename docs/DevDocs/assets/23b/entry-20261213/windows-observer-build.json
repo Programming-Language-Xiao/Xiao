@@ -1,0 +1,11 @@
+{
+  "plugin": {
+    "role": "plugin",
+    "path": "D:/Temp/xiao-23b-observer-build/Obfuscator.dll",
+    "sha256": "b3ac7b56d0bbf2585c8098af675250283c8557e5e6637fe903eb53b19b90f3ea"
+  },
+  "build": "GNU UCRT64 -j 2; MSVC clang backend unchanged",
+  "initial_failure": "inline thread_local TLS multiple definition; corrected to extern plus one definition",
+  "macos": "not executed",
+  "msvc_plugin": "not built: frozen SDK disables plugins; GNU plugin is the approved Windows route"
+}

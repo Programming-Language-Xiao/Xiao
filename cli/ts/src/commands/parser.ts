@@ -4,6 +4,8 @@ import { cliMessage } from "../i18n.ts";
 import type { SupportedLocale } from "../config/locale.ts";
 import { parseOptimizationLevel, type OptimizationLevel } from "../config/optimization.ts";
 
+import type { ObfuscationConfig } from "../protocol/messages.ts";
+
 const ALLOW_ENVIRONMENT = "--allow-environment";
 
 /** 全局 CLI 选项。 */
@@ -34,7 +36,7 @@ export type ParsedCommand =
   | { kind: "cache"; action: "list" | "verify" | "rebuild" | "clean"; apply: boolean; projectPath?: string; archivePaths: string[]; references: string[]; options: GlobalCliOptions }
   | { kind: "association"; action: "install" | "check" | "uninstall"; platform?: "win32" | "linux" | "darwin"; executable?: string; options: GlobalCliOptions }
   | { kind: "test"; project?: string; timeoutMs?: number; optimizationLevel: OptimizationLevel; optimizationExplicit: boolean; options: GlobalCliOptions }
-  | { kind: "build"; file: string; output: string; llvmIrOutput: string | null; xar: boolean; allowEnvironment: boolean; optimizationLevel: OptimizationLevel; optimizationExplicit: boolean; args: readonly string[]; options: GlobalCliOptions }
+  | { kind: "build"; file: string; output: string; llvmIrOutput: string | null; obfuscation?: ObfuscationConfig; xar: boolean; allowEnvironment: boolean; optimizationLevel: OptimizationLevel; optimizationExplicit: boolean; args: readonly string[]; options: GlobalCliOptions }
   | { kind: "venv"; name?: string; options: GlobalCliOptions }
   | { kind: "sync"; keepExtra: boolean; locked: boolean; frozen: boolean; options: GlobalCliOptions }
   | { kind: "install"; project?: string; options: GlobalCliOptions }
@@ -64,6 +66,11 @@ export class CliArgumentError extends Error {
 /** 解析命令行参数；支持全局选项出现在子命令前后。 */
 export function parseArguments(argv: readonly string[]): ParsedCommand {
   const separator = argv.indexOf("--");
+  const launcherArgs = separator < 0 ? argv : argv.slice(0, separator);
+  const help = launcherArgs.some((arg) => arg === "--help" || arg === "-h" || arg === "--version" || arg === "-v");
+  if (!help && launcherArgs.some(isObfuscationArgument) && launcherArgs.filter((arg) => !arg.startsWith("-") && arg !== "auto")[0] !== "build") {
+    throw new CliArgumentError("混淆仅支持原生 build", "X11-CLI-OBF-001");
+  }
   if (separator < 0) return parseCommand(argv);
   const command = parseCommand(argv.slice(0, separator));
   if (command.kind !== "run" && command.kind !== "xar") {
@@ -182,7 +189,7 @@ function parseArchive(args: readonly string[], options: GlobalCliOptions): Parse
 
 /** 返回稳定帮助文本。 */
 export function helpText(locale: SupportedLocale = "zh-CN"): string {
-  return cliMessage("xiao.cli.help", locale);
+  return cliMessage("xiao.cli.help", locale) + (locale === "en-US" ? "\nNative build only: -sub -bcf -fla [--obf-seed <nonzero uint64 decimal>]; disabled by default.\n" : "\n仅原生 build：-sub -bcf -fla [--obf-seed <非零 uint64 十进制>]；默认关闭。\n");
 }
 
 /** 解析环境创建命令；名称为空时使用冻结的默认环境。 */
@@ -316,10 +323,17 @@ function parseRun(args: readonly string[], options: GlobalCliOptions): ParsedCom
   return { kind: "run", file: positional[0], allowEnvironment: args.includes(ALLOW_ENVIRONMENT), optimizationLevel, optimizationExplicit, options };
 }
 
+/** 识别启动器混淆选项，不检查 -- 后的应用参数。 */
+function isObfuscationArgument(arg: string): boolean {
+  return /^--?(?:sub|bcf|fla)/iu.test(arg) || arg.startsWith("--obf-seed");
+}
+
 /** 解析已经冻结的原生/归档构建参数。 */
 function parseBuild(args: readonly string[], options: GlobalCliOptions): ParsedCommand {
   let output: string | undefined;
   let llvmIrOutput: string | null = null;
+  const passes = new Set<string>();
+  let seed: string | undefined;
   let xar = false;
   let allowEnvironment = false;
   let optimizationLevel: OptimizationLevel = 0;
@@ -327,6 +341,16 @@ function parseBuild(args: readonly string[], options: GlobalCliOptions): ParsedC
   const positional: string[] = [];
   for (let index = 0; index < args.length; index += 1) {
     const argument = args[index];
+    if (["-sub", "-bcf", "-fla"].includes(argument)) { passes.add(argument.slice(1)); continue; }
+    if (argument === "--obf-seed" || argument.startsWith("--obf-seed=")) {
+      const value = argument === "--obf-seed" ? args[++index] : argument.slice("--obf-seed=".length);
+      const canonical = value?.replace(/^0+/u, "") ?? "";
+      if (seed !== undefined || value === undefined || !/^[0-9]+$/u.test(value) || canonical.length === 0 || canonical.length > 20 || BigInt(canonical) > 18446744073709551615n) {
+        throw new CliArgumentError("混淆 seed 必须是不可重复的非零 uint64 十进制字符串", "X11-CLI-OBF-001");
+      }
+      seed = canonical;
+      continue;
+    }
     if (argument === ALLOW_ENVIRONMENT) {
       allowEnvironment = true;
       continue;
@@ -367,8 +391,12 @@ function parseBuild(args: readonly string[], options: GlobalCliOptions): ParsedC
       optimizationExplicit = true;
       continue;
     }
+    if (isObfuscationArgument(argument)) throw new CliArgumentError("无效混淆选项", "X11-CLI-OBF-001");
     if (argument.startsWith("-")) throw new CliArgumentError(`build 不支持选项：${argument}`);
     positional.push(argument);
+  }
+  if ((passes.size > 0 || seed !== undefined) && (xar || positional.some((value) => !value.toLowerCase().endsWith(".xiao")) || passes.size === 0)) {
+    throw new CliArgumentError("混淆需要原生 .xiao build 和至少一个 pass", "X11-CLI-OBF-001");
   }
   if (positional.length !== 1) throw new CliArgumentError("build 需要且只需要一个 .xiao 文件");
   const file = positional[0];
@@ -382,6 +410,7 @@ function parseBuild(args: readonly string[], options: GlobalCliOptions): ParsedC
     file,
     output: output ?? (xar ? file.replace(/\.xiao$/iu, ".xar") : `build/${defaultName}`),
     llvmIrOutput,
+    ...(passes.size === 0 ? {} : { obfuscation: { schema_version: 1 as const, passes: (["sub", "bcf", "fla"] as const).filter((pass) => passes.has(pass)), seed: seed ?? "1" } }),
     xar,
     allowEnvironment,
     optimizationLevel,

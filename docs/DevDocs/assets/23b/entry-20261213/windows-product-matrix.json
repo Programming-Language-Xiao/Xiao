@@ -1,0 +1,649 @@
+{
+  "core_sha256": "97728c673fcea3845629e5a689aeee92dbd43137bc396c86968167375d9f3f9c",
+  "records": [
+    {
+      "case": "control-O0-plain-1",
+      "level": 0,
+      "passes": [],
+      "exit": 0,
+      "code": null,
+      "stage": null,
+      "elapsed_seconds": 6.062000000005355
+    },
+    {
+      "case": "control-O0-sub-1",
+      "level": 0,
+      "passes": [
+        "sub"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "elapsed_seconds": 1.937999999994645,
+      "old_preserved": true
+    },
+    {
+      "case": "control-O0-bcf-1",
+      "level": 0,
+      "passes": [
+        "bcf"
+      ],
+      "exit": 0,
+      "code": null,
+      "stage": null,
+      "elapsed_seconds": 7.4060000000172295,
+      "semantic_equal": true,
+      "exe_sha256": "956e8f8c9d0e002814a62c8434e03b7c479fcefbb4351a4028359051637e4373",
+      "cache_hit": false,
+      "identity_sha256": "71826640a01b1ec970561aff856b83e0b15bf4de19070a019c983d72ede43e81",
+      "coverage": {
+        "check": "23b-counted-coverage-v1",
+        "passes": [
+          {
+            "changed_functions": [
+              "xiao.fn.54270e5fc7c10a07",
+              "xiao_entry"
+            ],
+            "functions": [
+              {
+                "changed": true,
+                "eligible": true,
+                "function": "xiao_entry",
+                "reason": "",
+                "transformations": 32
+              },
+              {
+                "changed": true,
+                "eligible": true,
+                "function": "xiao.fn.54270e5fc7c10a07",
+                "reason": "",
+                "transformations": 22
+              }
+            ],
+            "pass": "bcf"
+          }
+        ]
+      }
+    },
+    {
+      "case": "control-O0-sub-bcf-1",
+      "level": 0,
+      "passes": [
+        "sub",
+        "bcf"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "elapsed_seconds": 2.0,
+      "old_preserved": true
+    },
+    {
+      "case": "control-O0-fla-1",
+      "level": 0,
+      "passes": [
+        "fla"
+      ],
+      "exit": 0,
+      "code": null,
+      "stage": null,
+      "elapsed_seconds": 7.01600000000326,
+      "semantic_equal": true,
+      "exe_sha256": "11e3ce8b306e88497996431b9d39b780ed09b3bd7145c7a71e13148caec8a1f4",
+      "cache_hit": false,
+      "identity_sha256": "5e159587f6b0673eb382b6072dbe7ac532352d017364dbf4b7e590ab941a1513",
+      "coverage": {
+        "check": "23b-counted-coverage-v1",
+        "passes": [
+          {
+            "changed_functions": [
+              "xiao.fn.54270e5fc7c10a07",
+              "xiao_entry"
+            ],
+            "functions": [
+              {
+                "changed": true,
+                "eligible": true,
+                "function": "xiao_entry",
+                "reason": "",
+                "transformations": 1
+              },
+              {
+                "changed": true,
+                "eligible": true,
+                "function": "xiao.fn.54270e5fc7c10a07",
+                "reason": "",
+                "transformations": 1
+              }
+            ],
+            "pass": "fla"
+          }
+        ]
+      }
+    },
+    {
+      "case": "control-O0-sub-fla-1",
+      "level": 0,
+      "passes": [
+        "sub",
+        "fla"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "elapsed_seconds": 1.9070000000065193,
+      "old_preserved": true
+    },
+    {
+      "case": "control-O0-bcf-fla-1",
+      "level": 0,
+      "passes": [
+        "bcf",
+        "fla"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size",
+      "elapsed_seconds": 2.125,
+      "old_preserved": true
+    },
+    {
+      "case": "control-O0-sub-bcf-fla-1",
+      "level": 0,
+      "passes": [
+        "sub",
+        "bcf",
+        "fla"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "elapsed_seconds": 2.0780000000086147,
+      "old_preserved": true
+    },
+    {
+      "case": "control-O1-plain-1",
+      "level": 1,
+      "passes": [],
+      "exit": 0,
+      "code": null,
+      "stage": null,
+      "elapsed_seconds": 2.2820000000065193
+    },
+    {
+      "case": "control-O1-sub-1",
+      "level": 1,
+      "passes": [
+        "sub"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "elapsed_seconds": 1.9219999999913853,
+      "old_preserved": true
+    },
+    {
+      "case": "control-O1-bcf-1",
+      "level": 1,
+      "passes": [
+        "bcf"
+      ],
+      "exit": 0,
+      "code": null,
+      "stage": null,
+      "elapsed_seconds": 6.985000000015134,
+      "semantic_equal": true,
+      "exe_sha256": "a85a467ce23593cc9dd7be94fe0f4a294932f6e3ab9aefdfbbf332bfaaa5e883",
+      "cache_hit": false,
+      "identity_sha256": "1e1a5ebb56f8c08abbc0552017c946ef7ec046df66b3f02790a29cb7110fabba",
+      "coverage": {
+        "check": "23b-counted-coverage-v1",
+        "passes": [
+          {
+            "changed_functions": [
+              "xiao.fn.54270e5fc7c10a07",
+              "xiao_entry"
+            ],
+            "functions": [
+              {
+                "changed": true,
+                "eligible": true,
+                "function": "xiao_entry",
+                "reason": "",
+                "transformations": 28
+              },
+              {
+                "changed": true,
+                "eligible": true,
+                "function": "xiao.fn.54270e5fc7c10a07",
+                "reason": "",
+                "transformations": 13
+              }
+            ],
+            "pass": "bcf"
+          }
+        ]
+      }
+    },
+    {
+      "case": "control-O1-sub-bcf-1",
+      "level": 1,
+      "passes": [
+        "sub",
+        "bcf"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "elapsed_seconds": 2.0,
+      "old_preserved": true
+    },
+    {
+      "case": "control-O1-fla-1",
+      "level": 1,
+      "passes": [
+        "fla"
+      ],
+      "exit": 0,
+      "code": null,
+      "stage": null,
+      "elapsed_seconds": 7.35999999998603,
+      "semantic_equal": true,
+      "exe_sha256": "0aac59166d09e52a6032a4a5c94eff8fcbb48dd8933d81b56586895267298b59",
+      "cache_hit": false,
+      "identity_sha256": "3e853679f5e7aa06b444b8abe99b1d5f10cd8b9778bbd7304384eebf91a60934",
+      "coverage": {
+        "check": "23b-counted-coverage-v1",
+        "passes": [
+          {
+            "changed_functions": [
+              "xiao.fn.54270e5fc7c10a07",
+              "xiao_entry"
+            ],
+            "functions": [
+              {
+                "changed": true,
+                "eligible": true,
+                "function": "xiao_entry",
+                "reason": "",
+                "transformations": 1
+              },
+              {
+                "changed": true,
+                "eligible": true,
+                "function": "xiao.fn.54270e5fc7c10a07",
+                "reason": "",
+                "transformations": 1
+              }
+            ],
+            "pass": "fla"
+          }
+        ]
+      }
+    },
+    {
+      "case": "control-O1-sub-fla-1",
+      "level": 1,
+      "passes": [
+        "sub",
+        "fla"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "elapsed_seconds": 2.1089999999967404,
+      "old_preserved": true
+    },
+    {
+      "case": "control-O1-bcf-fla-1",
+      "level": 1,
+      "passes": [
+        "bcf",
+        "fla"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size",
+      "elapsed_seconds": 2.2820000000065193,
+      "old_preserved": true
+    },
+    {
+      "case": "control-O1-sub-bcf-fla-1",
+      "level": 1,
+      "passes": [
+        "sub",
+        "bcf",
+        "fla"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "elapsed_seconds": 2.2809999999881256,
+      "old_preserved": true
+    },
+    {
+      "case": "control-O2-plain-1",
+      "level": 2,
+      "passes": [],
+      "exit": 0,
+      "code": null,
+      "stage": null,
+      "elapsed_seconds": 2.265999999974156
+    },
+    {
+      "case": "control-O2-sub-1",
+      "level": 2,
+      "passes": [
+        "sub"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "elapsed_seconds": 1.937000000005355,
+      "old_preserved": true
+    },
+    {
+      "case": "control-O2-bcf-1",
+      "level": 2,
+      "passes": [
+        "bcf"
+      ],
+      "exit": 0,
+      "code": null,
+      "stage": null,
+      "elapsed_seconds": 7.219000000011874,
+      "semantic_equal": true,
+      "exe_sha256": "c56955c4a0b4b772c6e9f4a453cf4e9c4215950d5d675f026c87fc7b760d9abf",
+      "cache_hit": false,
+      "identity_sha256": "a03a53c96520efee03d881b5644446cb381712483b774a8d464b9a5921a22d22",
+      "coverage": {
+        "check": "23b-counted-coverage-v1",
+        "passes": [
+          {
+            "changed_functions": [
+              "xiao.fn.54270e5fc7c10a07",
+              "xiao_entry"
+            ],
+            "functions": [
+              {
+                "changed": true,
+                "eligible": true,
+                "function": "xiao_entry",
+                "reason": "",
+                "transformations": 28
+              },
+              {
+                "changed": true,
+                "eligible": true,
+                "function": "xiao.fn.54270e5fc7c10a07",
+                "reason": "",
+                "transformations": 13
+              }
+            ],
+            "pass": "bcf"
+          }
+        ]
+      }
+    },
+    {
+      "case": "control-O2-sub-bcf-1",
+      "level": 2,
+      "passes": [
+        "sub",
+        "bcf"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "elapsed_seconds": 1.9690000000118744,
+      "old_preserved": true
+    },
+    {
+      "case": "control-O2-fla-1",
+      "level": 2,
+      "passes": [
+        "fla"
+      ],
+      "exit": 0,
+      "code": null,
+      "stage": null,
+      "elapsed_seconds": 7.23399999999674,
+      "semantic_equal": true,
+      "exe_sha256": "d3a686fa6e3860ac39ae64b1db8edf91046cb8e6b697c5bfa4bab92fea2a5767",
+      "cache_hit": false,
+      "identity_sha256": "a82720c3bc58ca84d4a50d02d71e60c375a7f7c2c50b536d7249f2ba77676add",
+      "coverage": {
+        "check": "23b-counted-coverage-v1",
+        "passes": [
+          {
+            "changed_functions": [
+              "xiao.fn.54270e5fc7c10a07",
+              "xiao_entry"
+            ],
+            "functions": [
+              {
+                "changed": true,
+                "eligible": true,
+                "function": "xiao_entry",
+                "reason": "",
+                "transformations": 1
+              },
+              {
+                "changed": true,
+                "eligible": true,
+                "function": "xiao.fn.54270e5fc7c10a07",
+                "reason": "",
+                "transformations": 1
+              }
+            ],
+            "pass": "fla"
+          }
+        ]
+      }
+    },
+    {
+      "case": "control-O2-sub-fla-1",
+      "level": 2,
+      "passes": [
+        "sub",
+        "fla"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "elapsed_seconds": 2.0,
+      "old_preserved": true
+    },
+    {
+      "case": "control-O2-bcf-fla-1",
+      "level": 2,
+      "passes": [
+        "bcf",
+        "fla"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size",
+      "elapsed_seconds": 2.0939999999827705,
+      "old_preserved": true
+    },
+    {
+      "case": "control-O2-sub-bcf-fla-1",
+      "level": 2,
+      "passes": [
+        "sub",
+        "bcf",
+        "fla"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "elapsed_seconds": 2.0940000000118744,
+      "old_preserved": true
+    },
+    {
+      "case": "control-O3-plain-1",
+      "level": 3,
+      "passes": [],
+      "exit": 0,
+      "code": null,
+      "stage": null,
+      "elapsed_seconds": 2.3440000000118744
+    },
+    {
+      "case": "control-O3-sub-1",
+      "level": 3,
+      "passes": [
+        "sub"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "elapsed_seconds": 2.0,
+      "old_preserved": true
+    },
+    {
+      "case": "control-O3-bcf-1",
+      "level": 3,
+      "passes": [
+        "bcf"
+      ],
+      "exit": 0,
+      "code": null,
+      "stage": null,
+      "elapsed_seconds": 7.35899999999674,
+      "semantic_equal": true,
+      "exe_sha256": "2bd36c31f0ecb0acc2b3cf6421c6b178eca44db9ea88a40df4fe561443a7cf73",
+      "cache_hit": false,
+      "identity_sha256": "bae39dc23574faa534c85b16187b43d0a941ec9e3e0144e02a449067fe4cb521",
+      "coverage": {
+        "check": "23b-counted-coverage-v1",
+        "passes": [
+          {
+            "changed_functions": [
+              "xiao.fn.54270e5fc7c10a07",
+              "xiao_entry"
+            ],
+            "functions": [
+              {
+                "changed": true,
+                "eligible": true,
+                "function": "xiao_entry",
+                "reason": "",
+                "transformations": 28
+              },
+              {
+                "changed": true,
+                "eligible": true,
+                "function": "xiao.fn.54270e5fc7c10a07",
+                "reason": "",
+                "transformations": 13
+              }
+            ],
+            "pass": "bcf"
+          }
+        ]
+      }
+    },
+    {
+      "case": "control-O3-sub-bcf-1",
+      "level": 3,
+      "passes": [
+        "sub",
+        "bcf"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "elapsed_seconds": 2.0,
+      "old_preserved": true
+    },
+    {
+      "case": "control-O3-fla-1",
+      "level": 3,
+      "passes": [
+        "fla"
+      ],
+      "exit": 0,
+      "code": null,
+      "stage": null,
+      "elapsed_seconds": 6.610000000015134,
+      "semantic_equal": true,
+      "exe_sha256": "aeb3e3514160b9c57eb2cb267b1efe0e91e9256952ad188ab5afb1877a55f597",
+      "cache_hit": false,
+      "identity_sha256": "443a0641ef993b8a923590d5c9d666991605cce0597623c8c9c92f22f938b26d",
+      "coverage": {
+        "check": "23b-counted-coverage-v1",
+        "passes": [
+          {
+            "changed_functions": [
+              "xiao.fn.54270e5fc7c10a07",
+              "xiao_entry"
+            ],
+            "functions": [
+              {
+                "changed": true,
+                "eligible": true,
+                "function": "xiao_entry",
+                "reason": "",
+                "transformations": 1
+              },
+              {
+                "changed": true,
+                "eligible": true,
+                "function": "xiao.fn.54270e5fc7c10a07",
+                "reason": "",
+                "transformations": 1
+              }
+            ],
+            "pass": "fla"
+          }
+        ]
+      }
+    },
+    {
+      "case": "control-O3-sub-fla-1",
+      "level": 3,
+      "passes": [
+        "sub",
+        "fla"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "elapsed_seconds": 1.937999999994645,
+      "old_preserved": true
+    },
+    {
+      "case": "control-O3-bcf-fla-1",
+      "level": 3,
+      "passes": [
+        "bcf",
+        "fla"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size",
+      "elapsed_seconds": 2.110000000015134,
+      "old_preserved": true
+    },
+    {
+      "case": "control-O3-sub-bcf-fla-1",
+      "level": 3,
+      "passes": [
+        "sub",
+        "bcf",
+        "fla"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "elapsed_seconds": 2.0939999999827705,
+      "old_preserved": true
+    }
+  ],
+  "scope": "actual-product-candidate",
+  "complete": true,
+  "successes": 8,
+  "rejections": 20
+}

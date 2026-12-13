@@ -1,0 +1,39 @@
+# 23B-1：只观测统计与临时候选预算续批
+
+本页记录 2026-12-14 星崽明确授权后的实现候选；默认关闭，不 commit/push，不改 Runtime/ABI、registry、归档能力或根 README 披露。不宣称发布就绪，独立差异审阅可由后续具名会话签收。
+
+## 源码与工具
+
+[复审材料](source-delta-review.md)记录统计定义、[补丁](xollvm-observation.patch)、[282 文件物料清单](source-files.json)、[身份/补丁顺序](source-identity.json)和[行尾物化审计](materialization-audit.json)。原 236 文件来源不可证、独立来源签收 0/282 的事实不变，风险接受引用见复审页。未将本批代码观察等同于独立安全/许可审阅。
+
+Windows GNU UCRT 插件与 Linux 固定 LLVM 23.1.7 插件各以 -j 2 重建，摘要见 [Windows build](windows-observer-build.json)、[Linux build](linux-observer-build.json)。原 23A 探针工具保留；产品候选清单固定新插件摘要、统计补丁顺序、应用后内容树与清单摘要，不接受任意插件覆盖。Windows 仍使用 GNU opt/GNU DLL → IR → MSVC clang/链接，不构建或误加载 MSVC 动态插件。官方 MSVC SDK 禁用插件，另建 MSVC opt 不在本冻结路线。
+
+新旧插件同输入、seed 的最终 IR 对照：[Windows 28/28](windows-observer-equivalence.json)、[Linux 28/28](linux-observer-equivalence.json)字节一致；均覆盖七非空集合×O0–O3。该有限样本不代替独立差异复审。新增报告保留原 changed 位，产品使用 eligible/实际完成变换计数/原因；SUB 噪声和 BCF 的原 modified 假阳性不计实际变换。原预算节流只加观测标志，产品读到后拒绝，未改变插件内部算法。
+
+## 临时候选预算
+
+本次批准：IR 增长 ≤50×、IR 硬上限 64 MiB、一次构建 ≤300 s、编译器 RSS ≤1 GiB。策略版本进入内嵌身份和缓存域；不是 23C 正式性能/发布阈值。
+
+产品输入/最终 IR 检查尺寸与比例，工具运行时轮询 staging 的 ll/bc 尺寸。deadline 从 driver 准备开始贯穿 opt、机器后端、链接与发布前检查；工具输出持续排空且最多保存各 64 KiB，原始输出不向公共错误透传。Windows 子进程挂起启动、分配至 Job 后恢复；Job 以 1 GiB 提交内存上限作更保守约束（不能将其宣称为精确 RSS 测量），超时/内存错误终止进程树。Linux 按隔离进程组汇总 /proc VmRSS、超限终止组并 wait；10 ms 轮询有采样间隔，不宣称内核严格瞬时 RSS 上界。macOS 监控未验证，候选继续拒绝，不启动无限制工具。正式跨平台资源计量及平台精确度仍待 23C。
+
+## 产品证据
+
+[Windows 三样本/种子](windows-candidate-quick.json)：控制流、能力拒绝、除零的 FLA 混淆 stdout/stderr/exit 与同 O0 基线逐字节一致；相同 seed 不同输出名完整 EXE 相同，seed 2 与 uint64 最大值完整 EXE 不同且语义一致。
+
+Linux 首次同三样本差分成功，但缓存复用丢失可执行权限，保留[失败尝试](linux-candidate-quick.json)，不计完整通过。修复缓存权限后，[Linux 三样本/种子/缓存](linux-candidate-fixed.json)全部完成，相同 seed 完整 EXE 相同，cache_hit=true；不同 seed cache_hit=false、EXE 不同且语义一致。
+
+两平台产品七集合×O0–O3：[Windows](windows-product-matrix.json)、[Linux](linux-product-matrix.json)。每平台 28 个混淆请求加 4 个同 O 级普通基线：8 个成功并逐字节运行差分，16 个含 SUB 的请求因本样本无整数替换站点返回 OBF-008，4 个 BCF+FLA 请求预算不足返回 OBF-007；所有拒绝预置旧 EXE、验证字节不变、无新公开 IR。不可把拒绝格写成成功混淆；没有为通过修改源码变换或放宽限额。
+
+产品失败注入：[Windows](windows-product-injections.json)、[Linux](linux-product-injections.json)。缺插件 OBF-002、非配套/错误 ABI 格式插件 OBF-003（身份阶段即阻断，**不是声称真正加载了错误 ABI**）、零生效 OBF-008；Windows 额外真实锁定旧 EXE 后发布失败 OBF-010，旧 EXE 保持。注入串行、finally 恢复原插件并复核摘要，未添加产品后门或环境绕过。真实 opt 非法 IR/缺注册映射、真实 abort 子进程崩溃映射和超时/内存进程收割另由资源/工具单测验证，不能冒充全部是产品内加载后的故障。
+
+[Windows 缓存矩阵](windows-cache-matrix.json)、[Linux 缓存矩阵](linux-cache-matrix.json)各 7 格完成：初次 miss、精确重建 hit、seed/源码内容/O级/pass 各 miss、仅源路径变化 hit；命中后二进制完整字节与首次相同、执行语义相同。清单/插件/源码补丁/Runtime 等身份纳入键，但尚无逐项重建配套包后再成功 miss 的全物料实测矩阵；预检摘要不符拒绝不能冒充该矩阵。
+
+最终 Windows 相关两库测试：codegen 72 passed、2 个隔离工作负载 fixture ignored（由父测试显式启动验证，并非跳过预算/崩溃断言）；driver 74 passed、1 个既有 ignored。Linux 混淆相关 10 passed、2 个同样的隔离 fixture ignored。Windows 相关 all-targets clippy -D warnings、fmt、CLI/协议 59 tests/333 assertions 与 TypeScript 类型检查通过。样本核心构建使用 -j 2，SHA256 依赖通过命令级 `profile.dev.package.sha2.opt-level=3` 编译以避免 debug 哈希开销，未更改项目 profile 或候选预算；核心字节摘要分别记录，不混用不同核心身份的缓存结果。
+
+## 平台与剩余边界
+
+macOS **本批未重建、未执行、未 dispatch**；现有手动 workflow 不代表本补丁通过。本批不 commit/push，不能把远程旧 HEAD 的执行当本地改动的证据。
+
+尚待具名独立复审、完整签名/递归依赖闭包、错误 ABI 的真实隔离加载而非摘要拒绝、故障插件在已验证配套身份后的真实崩溃/非法 IR 产品矩阵、全部工具/SDK/Runtime/补丁清单变化对应的重建缓存矩阵、并发发布/中断/断电持久性证明。含 config_text 或 debug 的多文件运行配置目前保守拒绝，不冒充支持单 EXE 的所有配置语义。正常默认关闭路径保留既有工具发现、缓存及构建行为。
+
+临时候选预算未被静默提高；BCF+FLA 的预算拒绝是本批实际结果。正式性能阈值和性能优化仍留 23C。

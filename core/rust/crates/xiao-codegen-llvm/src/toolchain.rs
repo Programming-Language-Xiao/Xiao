@@ -36,6 +36,9 @@ pub struct ToolchainVersions {
 pub struct ToolchainFingerprint(String);
 
 impl ToolchainFingerprint {
+    pub(crate) fn obfuscated(key: &str) -> Self {
+        Self(format!("xiao.obfuscation.v1:{key}"))
+    }
     /// 返回指纹的固定宽度十六进制文本。
     #[must_use]
     pub fn as_str(&self) -> &str {
@@ -53,6 +56,18 @@ impl std::fmt::Display for ToolchainFingerprint {
 /// 调用方注入的 LLVM 工具路径和版本信息。
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct Toolchain {
+    /// Deadline shared by the isolated obfuscation processes; unused by ordinary builds.
+    pub(crate) obfuscation_deadline: Option<std::time::Instant>,
+    /// 已校验配置；仅原生显式混淆请求启用。
+    pub obfuscation: Option<crate::ObfuscationBuild>,
+    /// 混淆分支内部：机器后端不得再次运行普通 IR pass。
+    pub(crate) obfuscated_backend: bool,
+    /// Fixed linker selected by the verified manifest.
+    pub(crate) obfuscated_linker: Option<PathBuf>,
+    /// Fixed SDK library directories; their paths are not content identity.
+    pub(crate) obfuscated_link_directories: Vec<PathBuf>,
+    /// Verified independent-domain cache EXE and optional COFF evidence.
+    pub(crate) cached_obfuscated: Option<(PathBuf, Option<PathBuf>)>,
     /// `clang` 可执行文件路径。
     pub clang: PathBuf,
     /// 可选的 `llvm-as` 路径；提供后优先用它做语法验证。
@@ -77,6 +92,12 @@ impl Toolchain {
     #[must_use]
     pub fn new(clang: impl Into<PathBuf>) -> Self {
         Self {
+            obfuscation_deadline: None,
+            obfuscation: None,
+            obfuscated_backend: false,
+            obfuscated_linker: None,
+            obfuscated_link_directories: Vec::new(),
+            cached_obfuscated: None,
             clang: clang.into(),
             llvm_as: None,
             llc: None,
@@ -116,7 +137,7 @@ impl Toolchain {
     }
 
     /// 从核心归档的位置推导配套的 HTTP 归档位置。
-    fn http_library_path(&self, core: &Path, format: ObjectFormat) -> PathBuf {
+    pub(crate) fn http_library_path(&self, core: &Path, format: ObjectFormat) -> PathBuf {
         self.runtime_http_library.clone().unwrap_or_else(|| {
             core.with_file_name("http").join(match format {
                 ObjectFormat::Coff => "xiao_runtime_http.lib",
@@ -261,7 +282,7 @@ impl Toolchain {
         })?;
         let result = if let Some(llvm_as) = &self.llvm_as {
             let bitcode = temp.path.with_extension("bc");
-            let output = run_command(
+            let output = self.run_build_command(
                 llvm_as,
                 &["-o", &path_text(&bitcode), &path_text(&temp.path)],
                 "llvm-as",
@@ -270,7 +291,7 @@ impl Toolchain {
             output?
         } else {
             let object = temp.path.with_extension("o");
-            let output = run_command(
+            let output = self.run_build_command(
                 &self.clang,
                 &[
                     "-target",
@@ -486,7 +507,15 @@ impl Toolchain {
             message: "COFF 输出文件名缺失".to_owned(),
         })?;
         map_path.set_file_name(format!("{}.map", file_name.to_string_lossy()));
-        let temporary = TempFile::new("xiao-coff-link", "map")?;
+        let temporary = if self.obfuscated_backend {
+            TempFile::new_in(
+                output.parent().unwrap_or(Path::new(".")),
+                "xiao-coff-link",
+                "map",
+            )?
+        } else {
+            TempFile::new("xiao-coff-link", "map")?
+        };
         let executable = self.compile_inner(
             text,
             &options.target,
@@ -504,6 +533,38 @@ impl Toolchain {
                 Err(error)
             }
         }
+    }
+
+    /// Use a clean environment for the obfuscated backend/linker, keeping the default path unchanged.
+    fn run_build_command(&self, path: &Path, args: &[&str], name: &str) -> Result<CommandResult> {
+        if !self.obfuscated_backend {
+            return run_command(path, args, name);
+        }
+        let mut command = Command::new(path);
+        command.args(args).env_clear();
+        if let Some(parent) = path.parent() {
+            command.current_dir(parent);
+        }
+        #[cfg(windows)]
+        command
+            .env("SystemRoot", "C:/Windows")
+            .env("WINDIR", "C:/Windows")
+            .env("PATH", "C:/Windows/System32")
+            .env("TEMP", std::env::temp_dir())
+            .env("TMP", std::env::temp_dir());
+        #[cfg(not(windows))]
+        command.env("PATH", "/usr/bin:/bin").env("LANG", "C");
+        let output = crate::obfuscation::process::run(
+            &mut command,
+            self.obfuscation_deadline
+                .ok_or_else(|| crate::obfuscation::failure(7, "missing-deadline"))?,
+            "backend-or-link",
+        )?;
+        Ok(CommandResult {
+            tool: name.to_owned(),
+            status: output.status,
+            stderr: String::from_utf8_lossy(&output.stderr).into_owned(),
+        })
     }
 
     /// 按是否继承配置中的 Runtime 库执行一次验证、编译和链接。
@@ -554,8 +615,18 @@ impl Toolchain {
                 message: error.to_string(),
             })?;
         }
-        self.validate_llvm_ir(text, target)?;
-        let temp = TempFile::new("xiao-build", "ll")?;
+        if !self.obfuscated_backend {
+            self.validate_llvm_ir(text, target)?;
+        }
+        let temp = if self.obfuscated_backend {
+            TempFile::new_in(
+                output.parent().unwrap_or(Path::new(".")),
+                "xiao-build",
+                "ll",
+            )?
+        } else {
+            TempFile::new("xiao-build", "ll")?
+        };
         fs::write(&temp.path, text).map_err(|error| CodegenError::Io {
             path: temp.path.clone(),
             message: error.to_string(),
@@ -597,6 +668,62 @@ impl Toolchain {
                 ]),
             }
         }
+        let mut obfuscated_object = None;
+        if self.obfuscated_backend {
+            let object = TempFile::new_in(
+                output.parent().unwrap_or(Path::new(".")),
+                "xiao-obfuscated",
+                "o",
+            )?;
+            let compile_args = [
+                "-target".to_owned(),
+                target.triple.clone(),
+                format!("-O{optimization_level}"),
+                "-Xclang".to_owned(),
+                "-disable-llvm-passes".to_owned(),
+                "-c".to_owned(),
+                path_text(&temp.path),
+                "-o".to_owned(),
+                path_text(&object.path),
+            ];
+            let result = self.run_build_command(
+                &self.clang,
+                &compile_args.iter().map(String::as_str).collect::<Vec<_>>(),
+                "clang-backend",
+            )?;
+            if !result.status.success() {
+                return Err(CodegenError::ToolchainFailed {
+                    tool: result.tool,
+                    status: result.status.code(),
+                    stderr: "混淆机器后端失败".to_owned(),
+                });
+            }
+            args[4] = path_text(&object.path);
+            obfuscated_object = Some(object);
+        }
+        if self.obfuscated_backend {
+            let linker = self
+                .obfuscated_linker
+                .as_ref()
+                .ok_or_else(|| crate::obfuscation::failure(3, "linker-missing"))?;
+            args.push(format!("--ld-path={}", linker.display()));
+            for path in &self.obfuscated_link_directories {
+                args.push(format!("-L{}", path.display()));
+            }
+            match target.object_format {
+                ObjectFormat::Coff => {
+                    args.push("-Wl,/include:xiao_obfuscation_identity,/Brepro".to_owned())
+                }
+                ObjectFormat::Elf => args.extend([
+                    "-Wl,--undefined=xiao_obfuscation_identity".to_owned(),
+                    "-fuse-ld=lld".to_owned(),
+                ]),
+                ObjectFormat::MachO => args.extend([
+                    "-Wl,-u,_xiao_obfuscation_identity".to_owned(),
+                    "-Wl,-no_uuid".to_owned(),
+                ]),
+            }
+        }
         let mut startup_object = None;
         if let Some(startup) = startup {
             let source = TempFile::new("xiao-startup", "c")?;
@@ -630,13 +757,14 @@ impl Toolchain {
                 "-ffunction-sections".to_owned(),
             ];
             let compile_refs = compile_args.iter().map(String::as_str).collect::<Vec<_>>();
-            let result = match run_command(&self.clang, &compile_refs, "clang-startup-shim") {
-                Ok(result) => result,
-                Err(error) => {
-                    let _ = fs::remove_file(&object);
-                    return Err(error);
-                }
-            };
+            let result =
+                match self.run_build_command(&self.clang, &compile_refs, "clang-startup-shim") {
+                    Ok(result) => result,
+                    Err(error) => {
+                        let _ = fs::remove_file(&object);
+                        return Err(error);
+                    }
+                };
             if !result.status.success() {
                 let _ = fs::remove_file(&object);
                 return Err(CodegenError::ToolchainFailed {
@@ -695,7 +823,7 @@ impl Toolchain {
             }
         }
         let arg_refs = args.iter().map(String::as_str).collect::<Vec<_>>();
-        let result = match run_command(&self.clang, &arg_refs, "clang") {
+        let result = match self.run_build_command(&self.clang, &arg_refs, "clang") {
             Ok(result) => result,
             Err(error) => {
                 if let Some(object) = startup_object.take() {
@@ -715,6 +843,7 @@ impl Toolchain {
                 stderr: result.stderr,
             });
         }
+        drop(obfuscated_object);
         Ok(output)
     }
 }
@@ -1439,6 +1568,11 @@ struct TempFile {
 impl TempFile {
     /// 在系统临时目录生成唯一文件名，不创建文件本身。
     fn new(prefix: &str, extension: &str) -> Result<Self> {
+        Self::new_in(&std::env::temp_dir(), prefix, extension)
+    }
+
+    /// Keep obfuscation intermediates inside its exclusive staging directory.
+    fn new_in(directory: &Path, prefix: &str, extension: &str) -> Result<Self> {
         let now = SystemTime::now()
             .duration_since(UNIX_EPOCH)
             .unwrap_or_default()
@@ -1449,7 +1583,7 @@ impl TempFile {
             std::process::id()
         );
         Ok(Self {
-            path: std::env::temp_dir().join(file),
+            path: directory.join(file),
         })
     }
 }

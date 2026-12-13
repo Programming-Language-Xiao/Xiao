@@ -162,6 +162,8 @@ export interface CacheOptions {
 
 /** 源码原生构建请求的便捷参数。 */
 export interface SourceBuildOptions {
+  /** 仅原生 build 的无损混淆配置。 */
+  obfuscation?: import("./messages.ts").ObfuscationConfig;
   /** 逻辑模块名。 */
   module?: string;
   /** 源文件路径。 */
@@ -456,6 +458,7 @@ export class ProtocolClient {
       ...(options.capabilities === undefined ? {} : { capabilities: options.capabilities }),
       source: { module, path: sourcePath, text: sourceText },
       output: options.output,
+      ...(options.obfuscation === undefined ? {} : { obfuscation: options.obfuscation }),
       llvm_ir_output: options.llvmIrOutput ?? null,
       toolchain: options.toolchain,
       config_text: options.configText ?? null,

@@ -29,8 +29,11 @@ pub use native_metadata::{
     NATIVE_METADATA_VERSION, NativeMetadata, NativeMetadataError, NativeRuntimeSupport,
     read_native_metadata, read_native_metadata_bytes, validate_native_metadata_file,
 };
+/// 23B 隔离工具链与独立构建身份。
+pub mod obfuscation;
 /// 15A LLVM Pass 映射、开关和 Runtime 裁剪报告。
 mod optimization;
+pub use obfuscation::{ObfuscationBuild, ObfuscationConfig};
 /// 15B 可复现构建比较与差异白名单。
 mod reproducible;
 /// 规范化目标描述和固定宽度约束。

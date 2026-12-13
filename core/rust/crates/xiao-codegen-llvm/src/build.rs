@@ -73,6 +73,10 @@ impl BuildRequest {
 /// 已完成的原生构建产物。
 #[derive(Clone, Debug)]
 pub struct NativeArtifact {
+    /// Independent build identity captured before atomic publication; no Runtime ABI fields.
+    pub obfuscation_identity: Option<serde_json::Value>,
+    /// Whether this obfuscated build reused a fully verified immutable executable.
+    pub obfuscation_cache_hit: bool,
     /// 链接后从专用节读取并校验的原生并发要求；旧的非并发产物为 None。
     pub native_metadata: Option<crate::NativeMetadata>,
     /// 生成的 LLVM 模块。
@@ -130,7 +134,14 @@ impl NativeBuild {
     }
 
     /// 使用同一链接器和产物验证流程完成普通构建及采样构建。
-    fn link_module(&self, request: &BuildRequest, module: LlvmModule) -> Result<NativeArtifact> {
+    pub(crate) fn link_module(
+        &self,
+        request: &BuildRequest,
+        module: LlvmModule,
+    ) -> Result<NativeArtifact> {
+        if request.toolchain.obfuscation.is_some() {
+            return crate::obfuscation::build(self, request, module);
+        }
         if module.uses_runtime && request.toolchain.runtime_library.is_none() {
             return Err(CodegenError::ToolchainUnavailable {
                 tool: "xiao-runtime".to_owned(),
@@ -143,7 +154,21 @@ impl NativeBuild {
             && requires_b3_evidence;
         let link_text = native_link_text(&module);
         let mut link_evidence = None;
-        let executable = if require_coff {
+        let executable = if let Some((cached, map)) = &request.toolchain.cached_obfuscated {
+            fs::copy(cached, &request.output)?;
+            if require_coff {
+                let map = map
+                    .as_ref()
+                    .ok_or_else(|| crate::obfuscation::failure(10, "cache-map"))?;
+                let output_map = request.output.with_extension("exe.map");
+                link_evidence = Some(crate::artifact::CoffLinkEvidence::read(
+                    &request.output,
+                    map,
+                    &output_map,
+                )?);
+            }
+            request.output.clone()
+        } else if require_coff {
             let (path, evidence) = request.toolchain.compile_with_coff_link_evidence(
                 &link_text,
                 &module,
@@ -276,6 +301,8 @@ impl NativeBuild {
             &module.runtime_components,
         );
         Ok(NativeArtifact {
+            obfuscation_identity: None,
+            obfuscation_cache_hit: false,
             native_metadata,
             module,
             executable,
@@ -298,7 +325,7 @@ impl NativeBuild {
 }
 
 /// MSVC 在 O0 裁剪前解析引用。没有可达 HTTP 操作时，仅在链接输入中消去死调用。
-fn native_link_text(module: &LlvmModule) -> Cow<'_, str> {
+pub(crate) fn native_link_text(module: &LlvmModule) -> Cow<'_, str> {
     const HTTP: &str = "@xiao_runtime_http_";
     if !module.text.contains(HTTP)
         || module

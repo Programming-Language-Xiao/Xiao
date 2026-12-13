@@ -176,3 +176,38 @@ describe("xiao 命令解析", () => {
     }
   });
 });
+
+
+describe("23B obfuscation parser", () => {
+  test("normalizes every nonempty set, order and repetitions at all O levels", () => {
+    const passes = ["sub", "bcf", "fla"];
+    for (let mask = 1; mask < 8; mask += 1) for (let level = 0; level < 4; level += 1) {
+      const selected = passes.filter((_, i) => (mask & (1 << i)) !== 0);
+      const args = [...selected].reverse().flatMap((p) => [`-${p}`, `-${p}`]);
+      expect(parseArguments(["build", "main.xiao", `-O${level}`, ...args, "--obf-seed=18446744073709551615"])).toMatchObject({
+        obfuscation: { schema_version: 1, passes: selected, seed: "18446744073709551615" }, optimizationLevel: level,
+      });
+    }
+    expect(parseArguments(["build", "main.xiao", "-sub"])).toMatchObject({ obfuscation: { seed: "1" } });
+    expect(parseArguments(["build", "main.xiao", "-sub", "--obf-seed", "00000000000000000000001"])).toMatchObject({ obfuscation: { seed: "1" } });
+    expect(parseArguments(["build", "main.xiao"])).not.toHaveProperty("obfuscation");
+  });
+  test("rejects seed boundaries and non-native requests without leaking values", () => {
+    for (const seed of ["0", "-1", "18446744073709551616", "1.5", "0xff", "secret-seed"]) {
+      expect(() => parseArguments(["build", "main.xiao", "-sub", `--obf-seed=${seed}`])).toThrow("X11-CLI-OBF-001");
+    }
+    for (const args of [["run", "main.xiao", "-sub"], ["test", "-fla"], ["build", "-xar", "main.xiao", "-bcf"], ["build", "main.xiaoc", "-sub"], ["build", "main.xiao", "--obf-seed=1"]]) {
+      expect(() => parseArguments(args)).toThrow("X11-CLI-OBF-001");
+    }
+    expect(parseArguments(["run", "main.xiao", "--", "-sub"])).toMatchObject({ applicationArguments: ["-sub"] });
+    for (const argument of ["-FLA", "-sub=true", "-bcfsub", "--fla", "--obf-seed-secret"]) {
+      expect(() => parseArguments(["build", "main.xiao", argument])).toThrow("X11-CLI-OBF-001");
+    }
+    for (const args of [["-sub"], ["--inLF", "-fla"], ["build", "main.xar", "-fla"], ["build", "main.xiao", "-sub", "--obf-seed=1", "--obf-seed", "2"]]) {
+      expect(() => parseArguments(args)).toThrow("X11-CLI-OBF-001");
+    }
+    expect(parseArguments(["build", "--help", "--obf-seed=secret"])).toMatchObject({ kind: "help" });
+    expect(helpText()).toContain("--obf-seed");
+    expect(helpText("en-US")).toContain("--obf-seed");
+  });
+});

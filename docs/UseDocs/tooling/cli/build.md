@@ -42,6 +42,14 @@ xiao build -o build/hello-debug.exe examples/hello.xiao -debug
 
 ## 构建字节码归档
 
+23B-1 混淆仍为默认关闭的实现候选，未完成验收：仅原生 build 识别 `-sub`、`-bcf`、
+`-fla` 和 `--obf-seed`（非零 uint64 十进制，默认 1），重复 pass 去重，固定 sub→bcf→fla。
+其他执行入口和归档拒绝显式混淆；工具缺失或身份/覆盖不可证时直接失败，不回退普通构建。
+2026-12-14 已增加只观测计数补丁候选，Windows/WSL 有限差分通过，仍待独立复审；
+临时候选限制为 IR 增长 ≤50×、IR ≤64 MiB、构建 ≤300 秒、编译器 RSS ≤1 GiB，超限拒绝，
+不是正式发布性能阈值。平台实测和未覆盖项见
+[23B-1 回执](../../../DevDocs/assets/23b/entry-20261213/README.md)。本增量不改变本页已有普通构建的验证状态，也不声明混淆 verified。
+
 `-xar` 生成由已安装的 `xiao`/Runtime 运行的 `.xar`，无需 clang。单个 `.xiao` 使用自身
 脚本顶层或 `[main]` 入口；指定 `config.xiao` 时，静态查找项目中唯一带 `[main]` 的
 `.xiao`，缺失或多个都拒绝。默认输出在输入同目录：`hello.xiao` → `hello.xar`，

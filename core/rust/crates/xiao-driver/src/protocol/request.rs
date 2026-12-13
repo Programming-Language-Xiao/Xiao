@@ -284,6 +284,9 @@ impl RunOptions {
 /// LLVM 工具链描述；工具路径由调用方注入，核心不会自行搜索 PATH。
 #[derive(Clone, Debug, Default, Deserialize, Eq, PartialEq, Serialize)]
 pub struct ToolchainSpec {
+    /// 23B 显式 opt 覆盖；不读取核心环境。
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub obfuscation_opt: Option<String>,
     /// clang 可执行文件路径。
     pub clang: String,
     /// 可选 llvm-as 路径。
@@ -318,9 +321,16 @@ pub struct ToolchainVersionsSpec {
     pub rustc: Option<String>,
 }
 
+/// Preserve explicit null so the core rejects it rather than silently disabling obfuscation.
+fn deserialize_obfuscation<'de, D: serde::Deserializer<'de>>(
+    d: D,
+) -> Result<Option<serde_json::Value>, D::Error> {
+    serde_json::Value::deserialize(d).map(Some)
+}
+
 /// Rust/TypeScript 共享的请求消息。
 #[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
-#[serde(tag = "type", rename_all = "snake_case")]
+#[serde(tag = "type", rename_all = "snake_case", deny_unknown_fields)]
 #[allow(clippy::large_enum_variant)]
 pub enum ProtocolRequest {
     /// 通过统一前端构建完整验证的归档；无需 LLVM 工具链。
@@ -498,6 +508,13 @@ pub enum ProtocolRequest {
         target: ProtocolTarget,
         /// 优化/调试配置。
         optimization: OptimizationConfig,
+        /// 可选混淆对象；在核心边界无损校验。
+        #[serde(
+            default,
+            deserialize_with = "deserialize_obfuscation",
+            skip_serializing_if = "Option::is_none"
+        )]
+        obfuscation: Option<serde_json::Value>,
         /// 原生产物启动时允许的能力位；旧请求省略时使用 `0x7F`。
         #[serde(
             default = "default_capabilities",
