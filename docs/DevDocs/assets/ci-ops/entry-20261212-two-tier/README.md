@@ -118,3 +118,11 @@ macOS 首次 B8 在 `http::server::tests::b8_2_http_server` 的 `record_buffers`
 分层的快速墙钟目标在本次样本达成：maintenance 包含一次重试 23m12s、并行 workspace gates 18m51s，均低于 25 分钟；若从更早一秒的 workspace run 创建计整个 push 到最后成功，为 23m13s。尚未达成“无 flake 稳定全绿”的结论，不能以单次结果保证冷启动、后续暖缓存或所有 runner 均达标。仍待：macOS 缓冲断言波动定位、重复冷/暖样本、三平台 full dispatch/夜间性能验证、缓存体积成本，以及历史 B5D 波动跟踪。依赖预取缺陷在本次三平台最终 B8 成功中得到复核，offline 保持。
 
 本次仅更新回执与日志，未 commit/push，未改 workflow、产品、测试、阈值、锁或 registry。git diff --check 原始输出及退出码见 logs/measured-diff-check.*。
+
+## 2026-12-13 workspace gates 超时收紧
+
+提交 `15f9979d` 的 [workspace gates run 49060070716](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/49060070716) 中，job 150909311770 于 UTC 03:09:39–03:29:47 运行 20分08秒后 cancelled。jobs 与 check-run annotations 原始响应已归档 `logs/workspace-49060070716-*`。此前保留 20 分钟的决定已被这次新证据推翻，workspace-gates timeout 现改为 **40 分钟**，约为取消时长的两倍，为完整门禁、构建和缓存处理留余量。所有步骤和测试命令不变；不以超时上限替代快速层 ≤25 分钟的性能目标。缓存处理/并行负载是当前解释，不能仅凭取消记录定量归因。
+
+maintenance 确定性/安全 job 仍保留 20 分钟：给定基线 2.4–4.8 分钟，至少约 4.2 倍上限余量；先前全量 48974239895 中分别 1分57秒/1分48秒成功，没有相同超时证据。native 150 分钟、workspace default tests 40 分钟（B1 F10 60）不变。
+
+重新运行 actionlint、全部 workflow PyYAML/保全脚本（新增 workspace 全部步骤不变与 40 分钟断言）、git diff --check，均通过。verification.json 已更新。本轮未改产品/测试/锁/registry，未 commit/push；40 分钟修复仍待中枢远端复测。

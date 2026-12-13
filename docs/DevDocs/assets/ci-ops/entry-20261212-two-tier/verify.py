@@ -92,12 +92,22 @@ assert new['jobs']['workspace-default-tests']['timeout-minutes'] == "${{ github.
 assert new['jobs']['native-regression']['timeout-minutes'] == 150
 for job in ('deterministic-size', 'security-maintenance'):
     assert new['jobs'][job]['timeout-minutes'] == 20
-assert workspace_gates['jobs']['linux-workspace-gates']['timeout-minutes'] == 20
+assert workspace_gates['jobs']['linux-workspace-gates']['timeout-minutes'] == 40
 result['timeout_followup'] = {
     'run': 48974239895, 'default_tests_conclusion': 'cancelled after 20m16s',
     'default_tests_timeout_minutes': 40, 'b1_f10_timeout_minutes': 60,
     'default_tests_steps_unchanged': True,
-    'other_timeouts': 'native 150; workspace gates/size/security 20 (unchanged)',
+    'other_timeouts': 'native 150; size/security 20 (unchanged); workspace gates 40',
+    'post_fix_remote_validation': 'pending; no commit/push performed',
+}
+baseline_workspace = yaml.safe_load(subprocess.check_output(['git', 'show', 'HEAD:.github/workflows/workspace-gates.yml'], text=True, encoding='utf-8'))
+assert baseline_workspace['jobs']['linux-workspace-gates']['steps'] == workspace_gates['jobs']['linux-workspace-gates']['steps']
+result['workspace_timeout_followup'] = {
+    'run': 49060070716, 'commit': '15f9979d',
+    'observed': 'cancelled after 20m08s at 20-minute limit',
+    'timeout_minutes': 40, 'steps_unchanged': True,
+    'size_security_timeout_minutes': 20,
+    'size_security_basis': 'baseline 2.4–4.8 minutes; prior full run 1m57s/1m48s',
     'post_fix_remote_validation': 'pending; no commit/push performed',
 }
 (ROOT / 'verification.json').write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')

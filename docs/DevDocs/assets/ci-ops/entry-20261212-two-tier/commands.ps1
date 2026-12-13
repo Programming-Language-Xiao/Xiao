@@ -14,3 +14,6 @@ if ($LASTEXITCODE -ne 0) { throw 'actionlint failed' }
 python "$receipt/verify.py" > "$receipt/logs/yaml-conservation.log" 2>&1
 if ($LASTEXITCODE -ne 0) { throw 'YAML/conservation failed' }
 git diff --check
+
+gh api repos/Programming-Language-Xiao/Xiao/actions/runs/49060070716/jobs > "$receipt/logs/workspace-49060070716-jobs.json"
+gh api repos/Programming-Language-Xiao/Xiao/check-runs/150909311770/annotations > "$receipt/logs/workspace-49060070716-annotations.json"
