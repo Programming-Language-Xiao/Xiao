@@ -1,5 +1,7 @@
 # 来源签收状态：研究固定，产品拒绝待补证
 
+新增LLVM23.1.7全源码逐文件审计：见source/audit-llvm23/REPORT.md、files.json/tsv及validation.json。已校验源包179158188字节、SHA256 dad1251bcc0b96000c6dc68097b571b7de9794cb77c30c0adbd35d297de6923c并扫描180651个普通文件；仅LICENSE找到官方全字节匹配（路径迁移），281文件仍无法证明外部来源或原创权属。108份仓库最早可达版本到固定commit的改写patch不等同LLVM派生证明；本地CMake探针补丁另有原始摘要/工作树摘要及反向应用检查。审阅优先级128高、153中、1内容低风险，不是侵权判断。旧unresolved-files清单保留为先前基线，最新逐项证据以audit-llvm23为准；独立签收仍0。
+
 ## 逐文件未决清单
 
 已归档固定commit fd20aaf2f8a14097b16552c0f8d7422cbe6105f1、tree c18e4bc9fc2b770f7957dbbedddb15b32c7910ed，source/files.json含282个原始Git blob的SHA256，source/licenses/LICENSE为许可原文；xollvm-cmake.patch与source/actual-working.patch记录衍生改动。macOS干净检出的282文件清单与本地逐条相同，macos/source/applied.patch记录实际应用，不能把技术复现当作版权来源签收。

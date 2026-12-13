@@ -1,0 +1,39 @@
+{
+  "license_addition": {
+    "argv": [
+      "git",
+      "-C",
+      "D:/Temp/xiao-23a/xollvm",
+      "show",
+      "--format=fuller",
+      "--stat",
+      "b985f4f9fcee9c2b0cde114acc5355b3a3f53876"
+    ],
+    "stdout": "commit b985f4f9fcee9c2b0cde114acc5355b3a3f53876\nAuthor:     undx <undx@cc.com>\nAuthorDate: Sat Jul 18 08:48:22 2026 +0200\nCommit:     undx <undx@cc.com>\nCommitDate: Sat Jul 18 08:48:22 2026 +0200\n\n    Add LICENSE, track cfg_svg.py, ignore CLAUDE.md\n\n .gitignore       |   6 +\n LICENSE          | 279 +++++++++++++++++++++++++++++++++\n utils/cfg_svg.py | 470 +++++++++++++++++++++++++++++++++++++++++++++++++++++++\n 3 files changed, 755 insertions(+)\n",
+    "exit": 0
+  },
+  "initial_import": {
+    "argv": [
+      "git",
+      "-C",
+      "D:/Temp/xiao-23a/xollvm",
+      "show",
+      "--format=fuller",
+      "--stat",
+      "2066d80b72552c425f00f656b6630ba951859622"
+    ],
+    "stdout": "commit 2066d80b72552c425f00f656b6630ba951859622\nAuthor:     undx <undx@cc.com>\nAuthorDate: Wed Apr 15 18:23:03 2026 +0200\nCommit:     undx <undx@cc.com>\nCommitDate: Sun Apr 19 18:40:12 2026 +0200\n\n    Initial release\n\n AntiDecompiler.cpp                                 | 1047 +++++\n AntiOptimizationShield.cpp                         |  500 +++\n BogusControlFlow.cpp                               |  480 +++\n CMakeLists.txt                                     |   85 +\n DebugInfoPreserver.cpp                             |  170 +\n EHUtils.cpp                                        |  230 ++\n Flattening.cpp                                     | 1580 ++++++++\n FunctionObfContextAnalysis.cpp                     |  143 +\n MBAObfuscation.cpp                                 |  392 ++\n MBAUtils.cpp                                       |  623 +++\n ObfDebug.cpp                                       |   66 +\n ObfMetrics.cpp                                     |  153 +\n ObfReport.cpp                                      |  498 +++\n ObfuscationAnnotationAnalysis.cpp                  |   57 +\n ObfuscationConfig.cpp                              |  856 +++++\n ObfuscationOptions.cpp                             |   75 +\n ObfuscationPipeline.cpp                            |  352 ++\n OpaqueUtils.cpp                                    | 1036 +++++\n SemanticDiffusion.cpp                              |  315 ++\n SplitBasicBlock.cpp                                |  303 ++\n StringEncryption.cpp                               |  923 +++++\n Substitution.cpp                                   |  747 ++++\n TargetCompat.cpp                                   |  189 +\n Utils.cpp                                          |  574 +++\n VMPass.cpp                                         |  116 +\n VMPass_Emitter.cpp                                 |  950 +++++\n VMPass_Impl.cpp                                    | 3894 +++++++++++++++++++\n VMPass_Verifier.cpp                                |  512 +++\n VirtualCall.cpp                                    |  782 ++++\n aes_stub/CMakeLists.txt                            |   60 +\n aes_stub/aes_bin2c.py                              |   37 +\n aes_stub/aes_stub.c                                |  223 ++\n include/llvm/Transforms/Obfuscator.h               |  492 +++\n .../llvm/Transforms/Obfuscator/AESStubBitcode.h    |   31 +\n .../llvm/Transforms/Obfuscator/AntiDecompiler.h    |   10 +\n .../Transforms/Obfuscator/AntiOptimizationShield.h |   44 +\n .../llvm/Transforms/Obfuscator/BogusControlFlow.h  |   13 +\n .../Transforms/Obfuscator/DebugInfoPreserver.h     |   80 +\n include/llvm/Transforms/Obfuscator/EHUtils.h       |  109 +\n include/llvm/Transforms/Obfuscator/Flattening.h    |   14 +\n .../Transforms/Obfuscator/FunctionObfContext.h     |   89 +\n .../Obfuscator/FunctionObfContextAnalysis.h        |   19 +\n include/llvm/Transforms/Obfuscator/IRBudget.h      |  224 ++\n .../llvm/Transforms/Obfuscator/MBAObfuscation.h    |   13 +\n include/llvm/Transforms/Obfuscator/MBAUtils.h      |  182 +\n include/llvm/Transforms/Obfuscator/ObfDebug.h      |   13 +\n include/llvm/Transforms/Obfuscator/ObfMetrics.h    |   16 +\n include/llvm/Transforms/Obfuscator/ObfRepairSSA.h  |   24 +\n include/llvm/Transforms/Obfuscator/ObfReport.h     |  149 +\n include/llvm/Transforms/Obfuscator/ObfVerify.h     |   54 +\n .../Obfuscator/ObfuscationAnnotationAnalysis.h     |   83 +\n .../llvm/Transforms/Obfuscator/ObfuscationConfig.h |  235 ++\n .../Transforms/Obfuscator/ObfuscationOptions.h     |   36 +\n .../Transforms/Obfuscator/ObfuscationPipeline.h    |   58 +\n include/llvm/Transforms/Obfuscator/OpaqueUtils.h   |  145 +\n include/llvm/Transforms/Obfuscator/PassCtx.h       |   52 +\n include/llvm/Transforms/Obfuscator/PassIds.h       |   59 +\n include/llvm/Transforms/Obfuscator/PassRng.h       |   33 +\n include/llvm/Transforms/Obfuscator/Rng.h           |  117 +\n include/llvm/Transforms/Obfuscator/SeedManifest.h  |   62 +\n .../llvm/Transforms/Obfuscator/SemanticDiffusion.h |   17 +\n .../llvm/Transforms/Obfuscator/SplitBasicBlock.h   |   12 +\n .../llvm/Transforms/Obfuscator/StringEncryption.h  |   13 +\n include/llvm/Transforms/Obfuscator/Substitution.h  |   14 +\n include/llvm/Transforms/Obfuscator/TargetCompat.h  |  118 +\n include/llvm/Transforms/Obfuscator/Utils.h         |   63 +\n include/llvm/Transforms/Obfuscator/VMPass.h        |   72 +\n .../llvm/Transforms/Obfuscator/VMPass_Emitter.h    |  341 ++\n include/llvm/Transforms/Obfuscator/VMPass_ISA.h    |  289 ++\n include/llvm/Transforms/Obfuscator/VMPass_Impl.h   |  581 +++\n .../llvm/Transforms/Obfuscator/VMPass_Verifier.h   |   42 +\n include/llvm/Transforms/Obfuscator/VirtualCall.h   |   16 +\n utils/obf_cross_test_wsl.py                        |  204 +\n utils/obf_report_html.py                           | 1122 ++++++\n utils/obf_runtime_tests.py                         | 4039 ++++++++++++++++++++\n utils/obf_runtime_tests_with_reports.py            | 1849 +++++++++\n 76 files changed, 29216 insertions(+)\n",
+    "exit": 0
+  },
+  "history_depth": {
+    "argv": [
+      "git",
+      "-C",
+      "D:/Temp/xiao-23a/xollvm",
+      "rev-parse",
+      "--is-shallow-repository"
+    ],
+    "stdout": "false\n",
+    "exit": 0
+  }
+}
