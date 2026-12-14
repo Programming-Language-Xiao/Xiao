@@ -1,0 +1,188 @@
+{
+  "formulae": [
+    {
+      "name": "llvm",
+      "full_name": "llvm",
+      "tap": "homebrew/core",
+      "oldnames": [],
+      "aliases": [
+        "llvm@23"
+      ],
+      "versioned_formulae": [
+        "llvm@22",
+        "llvm@21",
+        "llvm@20",
+        "llvm@19",
+        "llvm@18",
+        "llvm@17",
+        "llvm@16",
+        "llvm@15",
+        "llvm@14"
+      ],
+      "desc": "Next-gen compiler infrastructure",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "homepage": "https://llvm.org/",
+      "versions": {
+        "stable": "23.1.7",
+        "head": "HEAD",
+        "bottle": true
+      },
+      "urls": {
+        "stable": {
+          "url": "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.7/llvm-project-23.1.7.src.tar.xz",
+          "tag": null,
+          "revision": null,
+          "using": null,
+          "checksum": "dad1251bcc0b96000c6dc68097b571b7de9794cb77c30c0adbd35d297de6923c"
+        },
+        "head": {
+          "url": "https://github.com/llvm/llvm-project.git",
+          "branch": "main",
+          "using": null
+        }
+      },
+      "patches": [
+        {
+          "strip": "p1",
+          "file": "Patches/llvm/pull-111397.diff",
+          "resolves": [
+            {
+              "type": "defect",
+              "id": "https://github.com/llvm/llvm-project/pull/111397"
+            }
+          ]
+        }
+      ],
+      "local_patch_checksums": {
+        "Patches/llvm/pull-111397.diff": "88357e2d2e355ad1a58f406f046bf3c5985e77bbf4253ba5181adee36869b77a"
+      },
+      "revision": 1,
+      "version_scheme": 0,
+      "compatibility_version": 2,
+      "autobump": true,
+      "no_autobump_message": null,
+      "skip_livecheck": false,
+      "bottle": {
+        "stable": {
+          "rebuild": 0,
+          "root_url": "https://ghcr.io/v2/homebrew/core",
+          "files": {
+            "arm64_sequoia": {
+              "cellar": "/opt/homebrew/Cellar",
+              "url": "https://ghcr.io/v2/homebrew/core/llvm/blobs/sha256:c93fada41d7af629c53e6db771d2f64e77ff1a8c9b1b19fdb59bab5003c329a8",
+              "sha256": "c93fada41d7af629c53e6db771d2f64e77ff1a8c9b1b19fdb59bab5003c329a8"
+            }
+          }
+        }
+      },
+      "pour_bottle_only_if": null,
+      "keg_only": true,
+      "keg_only_reason": {
+        "reason": ":provided_by_macos",
+        "explanation": ""
+      },
+      "options": [],
+      "build_dependencies": [
+        "cmake",
+        "ninja",
+        "python@3.15"
+      ],
+      "dependencies": [
+        "zstd",
+        "z3"
+      ],
+      "test_dependencies": [
+        "python@3.15"
+      ],
+      "recommended_dependencies": [],
+      "optional_dependencies": [],
+      "no_linkage_dependencies": [],
+      "uses_from_macos": [
+        "libedit",
+        "libffi"
+      ],
+      "uses_from_macos_bounds": [
+        {},
+        {}
+      ],
+      "requirements": [],
+      "conflicts_with": [],
+      "conflicts_with_reasons": [],
+      "link_overwrite": [],
+      "caveats": "CLANG_CONFIG_FILE_SYSTEM_DIR: $HOMEBREW_PREFIX/etc/clang\nCLANG_CONFIG_FILE_USER_DIR:   ~/.config/clang\n\nLLD and LLDB are now provided in separate formulae:\n  brew install lld\n  brew install lldb\n\nZ3 solver support will be removed in LLVM 24 as it is unsupported upstream,\nsee https://github.com/llvm/llvm-project/pull/205370\n\nUsing `clang`, `clang++`, etc., requires a CLT installation at `/Library/Developer/CommandLineTools`.\nIf you don't want to install the CLT, you can write appropriate configuration files pointing to your\nSDK at ~/.config/clang.\n\nTo use the bundled libunwind please use the following LDFLAGS:\n  LDFLAGS=\"-L$HOMEBREW_PREFIX/opt/llvm/lib/unwind -lunwind\"\n\nTo use the bundled libc++ please use the following LDFLAGS:\n  LDFLAGS=\"-L$HOMEBREW_PREFIX/opt/llvm/lib/c++ -L$HOMEBREW_PREFIX/opt/llvm/lib/unwind -lunwind\"\nFeatures newer than system libc++ will require the following define to enable\n(support for this may be removed in a future major LLVM release):\n  CPPFLAGS=\"-D_LIBCPP_DISABLE_AVAILABILITY\"\n\nNOTE: You probably want to use the libunwind and libc++ provided by macOS unless you know what you're doing.\n",
+      "installed": [
+        {
+          "sbom": "/opt/homebrew/Cellar/llvm/23.1.7_1/sbom.spdx.json",
+          "version": "23.1.7_1",
+          "used_options": [],
+          "built_as_bottle": true,
+          "poured_from_bottle": true,
+          "time": 1797232718,
+          "runtime_dependencies": [
+            {
+              "full_name": "lz4",
+              "version": "1.11.1",
+              "revision": 0,
+              "bottle_rebuild": 0,
+              "pkg_version": "1.11.1",
+              "declared_directly": false,
+              "compatibility_version": 1
+            },
+            {
+              "full_name": "xz",
+              "version": "5.8.5",
+              "revision": 0,
+              "bottle_rebuild": 0,
+              "pkg_version": "5.8.5",
+              "declared_directly": false,
+              "compatibility_version": 1
+            },
+            {
+              "full_name": "zstd",
+              "version": "1.6.0",
+              "revision": 0,
+              "bottle_rebuild": 0,
+              "pkg_version": "1.6.0",
+              "declared_directly": true,
+              "compatibility_version": 1
+            },
+            {
+              "full_name": "z3",
+              "version": "5.5.0",
+              "revision": 0,
+              "bottle_rebuild": 0,
+              "pkg_version": "5.5.0",
+              "declared_directly": true,
+              "compatibility_version": 7
+            }
+          ],
+          "installed_on_request": true
+        }
+      ],
+      "linked_keg": null,
+      "pinned": false,
+      "outdated": false,
+      "deprecated": false,
+      "deprecation_date": null,
+      "deprecation_reason": null,
+      "deprecation_replacement_formula": null,
+      "deprecation_replacement_cask": null,
+      "deprecate_args": null,
+      "disabled": false,
+      "disable_date": null,
+      "disable_reason": null,
+      "disable_replacement_formula": null,
+      "disable_replacement_cask": null,
+      "disable_args": null,
+      "post_install_steps": [],
+      "post_install_defined": false,
+      "service": null,
+      "tap_git_head": "80338e784f9ead28e223248167e1c088723cd3b0",
+      "ruby_source_path": "Formula/l/llvm.rb",
+      "ruby_source_checksum": {
+        "sha256": "7ed039724643469769b2e24e8c5168f72ab81b28764df7810c89747d1d076799"
+      }
+    }
+  ],
+  "casks": []
+}

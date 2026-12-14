@@ -1,5 +1,7 @@
 # 23B-1：只观测统计与临时候选预算续批
 
+最终 macOS 探针：[run 49233884665](macos-final-49233884665/README.md)，HEAD `9dfe8a67`，两个 job success；product_complete=true/107 条实际 CLI，resource-tests 30 通过/2 ignored，real_opt_faults_complete=true，crt1.o 与 `-lto_library` 剥离后固定 linker 链接成功。R6–R10 整改在该 HEAD 生效；R4/R5、全物料缓存/故障矩阵、TBD 系统 dylib 闭包与独立复审仍待，release_ready=false。下文“macOS 待 dispatch”均为历史记录。
+
 R6–R9整改：[逐目录选择与固定lld trace](r6-r9-fixes.md)、TAPI严格准入、库存/脚本累计资源上限与deadline、单行rustc标记及rustc版本身份。实际链接计划只保留manifest搜索根；旧跨目录多义/全局共享优先口径已更正。Windows/WSL最终quick结果按新summary回填；macOS仍待重新dispatch，独立复审原结论不改，R1/R3及剩余验收缺口不放宽。
 
 23B-2 dispatch前收尾：macOS新增SDK启动对象存在性探测（crt1/crti前置、crtn后置，缺失保持空），日志/artifact记录实际路径与摘要；不硬编码存在、不改绑定逻辑。link-binding顶部/底部及23b2-environment把WSL quick1拒绝明确标为历史、quick2各17项成功为当前结果；quick1原字节保留。WSL清单摘要未变且Rust21项通过（另2个子进程fixture ignored），macOS仍仅静态验证待dispatch；Windows追加quick3回归见摘要，剩余风险见[链接回执](link-binding.md)。

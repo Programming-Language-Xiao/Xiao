@@ -1,5 +1,7 @@
 # 23B-1 实现候选与 Windows 续跑
 
+最终 macOS 真机证据：[run 49233884665](macos-final-49233884665/README.md)，HEAD `9dfe8a67`，product-arm64/macos-arm64 均 success；product_complete=true、107 条实际 CLI 记录，其中 BCF/FLA 多级成功、SUB 零生效/预算/R1/插件失败关闭齐全；crt1.o 绑定、Darwin `-lto_library` 剥离与固定 linker 链接通过。`release_ready=false`，独立复审 pending；R4/R5 仍阻断完整签收/发布。下文“macOS 待 dispatch”是历史状态。
+
 最新复审整改：[R6–R9搜索语义、TAPI和资源边界](r6-r9-fixes.md)。逐目录选择对齐固定lld，实际linker仅搜索manifest目录；macOS仍待重新dispatch，不宣称本批真机通过。
 
 23B-2最新：[CLI原生库探测与实际内容绑定](link-binding.md)。Windows真实CLI quick已恢复成功；WSL因实际GCC15相对引用脚本明确拒绝，macOS待dispatch；不是三平台完整验收。
