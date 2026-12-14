@@ -80,7 +80,7 @@ fn visit(
     } else if let Ok(text) = std::str::from_utf8(&bytes) {
         script_references(text)?
     } else {
-        return Err(failure(3, "indirect-or-unknown-link-input"));
+        return Err(failure(3, "link-input-unknown-format"));
     };
     // Retain reference names and digest, not parent bytes, across recursion.
     drop(bytes);
@@ -122,52 +122,53 @@ pub(super) fn native_magic(bytes: &[u8]) -> bool {
 }
 
 fn validate_tapi(bytes: &[u8]) -> Result<()> {
-    let fail = || failure(3, "indirect-or-unknown-link-input");
     if bytes.len() > TEXT_BYTES || bytes.contains(&0) {
-        return Err(fail());
+        return Err(failure(3, "tapi-text-size-or-nul"));
     }
-    let text = std::str::from_utf8(bytes).map_err(|_| fail())?;
+    let text = std::str::from_utf8(bytes).map_err(|_| failure(3, "tapi-utf8"))?;
     if text.lines().find(|line| !line.trim().is_empty()) != Some("--- !tapi-tbd") {
-        return Err(fail());
+        return Err(failure(3, "tapi-schema"));
     }
     // Limited top-level SDK schema; no arbitrary YAML interpretation.
-    let field = |name: &str| -> Result<&str> {
+    let field = |name: &str, stage: &'static str| -> Result<&str> {
         if text
             .lines()
             .any(|line| line.trim_start().starts_with(name) && !line.starts_with(name))
         {
-            return Err(fail());
+            return Err(failure(3, stage));
         }
         let mut fields = text.lines().filter_map(|line| line.strip_prefix(name));
-        let value = fields.next().ok_or_else(fail)?;
+        let value = fields.next().ok_or_else(|| failure(3, stage))?;
         if fields.next().is_some() {
-            return Err(fail());
+            return Err(failure(3, "tapi-field-duplicate"));
         }
         Ok(value.trim())
     };
-    let version = field("tbd-version:")?;
+    let version = field("tbd-version:", "tapi-version")?;
     if version.is_empty() || !version.bytes().all(|b| b.is_ascii_digit()) {
-        return Err(fail());
+        return Err(failure(3, "tapi-version"));
     }
-    let install = field("install-name:")?.trim_matches(['\'', '"']);
+    let install = field("install-name:", "tapi-install")?.trim_matches(['\'', '"']);
     if !(install.starts_with("/usr/lib/") || install.starts_with("/System/Library/"))
         || !install.ends_with(".dylib")
         || install.chars().any(char::is_whitespace)
         || install.split('/').any(|p| p == ".." || p == ".")
     {
-        return Err(fail());
+        return Err(failure(3, "tapi-install"));
     }
-    let targets = field("targets:")?;
+    let targets = field("targets:", "tapi-targets")?;
     if !targets.starts_with('[') {
-        return Err(fail());
+        return Err(failure(3, "tapi-targets-syntax"));
     }
     let line = text
         .lines()
         .find(|line| line.starts_with("targets:"))
-        .ok_or_else(fail)?;
+        .ok_or_else(|| failure(3, "tapi-targets-syntax"))?;
     let offset = line.as_ptr() as usize - text.as_ptr() as usize + "targets:".len();
     let tail = text[offset..].trim_start();
-    let end = tail.find(']').ok_or_else(fail)?;
+    let end = tail
+        .find(']')
+        .ok_or_else(|| failure(3, "tapi-targets-syntax"))?;
     if !tail[end + 1..]
         .lines()
         .next()
@@ -175,7 +176,7 @@ fn validate_tapi(bytes: &[u8]) -> Result<()> {
         .trim()
         .is_empty()
     {
-        return Err(fail());
+        return Err(failure(3, "tapi-targets-syntax"));
     }
     let host = match std::env::consts::ARCH {
         "aarch64" => "arm64",
@@ -189,14 +190,14 @@ fn validate_tapi(bytes: &[u8]) -> Result<()> {
                 .bytes()
                 .all(|b| b.is_ascii_alphanumeric() || b == b'-' || b == b'_' || b == b'.')
         {
-            return Err(fail());
+            return Err(failure(3, "tapi-target-token"));
         }
         if target.strip_prefix(host) == Some("-macos") {
             matches_host = true;
         }
     }
     if !matches_host {
-        return Err(fail());
+        return Err(failure(3, "tapi-target-host"));
     }
     Ok(())
 }
@@ -368,7 +369,7 @@ mod tests {
             assert!(matches!(
                 validate_tapi(bytes),
                 Err(crate::CodegenError::Obfuscation {
-                    stage: "indirect-or-unknown-link-input",
+                    code: "X11-CLI-OBF-003",
                     ..
                 })
             ));
@@ -381,6 +382,41 @@ mod tests {
             dirs,
             std::time::Instant::now() + std::time::Duration::from_secs(30),
         )
+    }
+    #[test]
+    fn tapi_rejections_report_specific_stages_without_changing_admission() {
+        let valid = "--- !tapi-tbd\ntbd-version: 4\ntargets: [ arm64-macos, x86_64-macos ]\ninstall-name: /usr/lib/libSystem.B.dylib\n";
+        for (text, expected) in [
+            (
+                valid.replace("tbd-version: 4", "tbd-version: bad"),
+                "tapi-version",
+            ),
+            (valid.replace("/usr/lib/", "/external/"), "tapi-install"),
+            (
+                valid.replace("arm64-macos, x86_64-macos", "bad/target"),
+                "tapi-target-token",
+            ),
+            (
+                valid.replace("arm64-macos, x86_64-macos", "riscv64-macos"),
+                "tapi-target-host",
+            ),
+            (format!("{valid}tbd-version: 4\n"), "tapi-field-duplicate"),
+            (valid.replace("]", ""), "tapi-targets-syntax"),
+            (valid.replace("--- !tapi-tbd", "--- wrong"), "tapi-schema"),
+        ] {
+            assert!(
+                matches!(validate_tapi(text.as_bytes()), Err(crate::CodegenError::Obfuscation {code: "X11-CLI-OBF-003", stage, ..}) if stage == expected),
+                "{expected}"
+            );
+        }
+        for (bytes, expected) in [
+            (b"\xff".as_slice(), "tapi-utf8"),
+            (b"\0", "tapi-text-size-or-nul"),
+        ] {
+            assert!(
+                matches!(validate_tapi(bytes), Err(crate::CodegenError::Obfuscation {stage, ..}) if stage == expected)
+            );
+        }
     }
     #[test]
     fn tapi_dotted_arch_suffixes_preserve_host_match_and_token_rejection() {

@@ -87,6 +87,14 @@ jobs:
           cargo build --locked --manifest-path core/rust/Cargo.toml --config profile.dev.package.sha2.opt-level=3 -p xiao-driver --bin xiao-core -j 2 > "$OBF_RECEIPT/core-build.log" 2>&1
           cargo build --locked --release --manifest-path core/rust/Cargo.toml -p xiao-runtime --lib -j 2 > "$OBF_RECEIPT/runtime-build.log" 2>&1
           cargo test --locked --manifest-path core/rust/Cargo.toml --config profile.dev.package.sha2.opt-level=3 -p xiao-codegen-llvm --lib obfuscation -j 2 > "$OBF_RECEIPT/resource-tests.log" 2>&1
+      - name: Observe rustc native static libraries
+        shell: bash
+        run: |
+          set -euo pipefail
+          probe_dir=$(mktemp -d "$RUNNER_TEMP/23c-native-libs.XXXXXX")
+          trap 'rm -rf "$probe_dir"' EXIT
+          printf 'pub fn xiao_native_library_probe() {}\n' > "$probe_dir/probe.rs"
+          rustc --crate-type=staticlib --print=native-static-libs --target=aarch64-apple-darwin -o "$probe_dir/probe.a" "$probe_dir/probe.rs" > "$OBF_RECEIPT/rustc-native-static-libs.stdout.log" 2> "$OBF_RECEIPT/rustc-native-static-libs.log"
       - name: Actual xiao build CLI matrix, seeds, cache and fail closed
         shell: bash
         run: |

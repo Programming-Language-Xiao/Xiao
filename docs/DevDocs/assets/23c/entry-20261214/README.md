@@ -31,3 +31,13 @@ R8：原生校验改为接收同一有界读取的字节，不再按路径重复
 prepare-macos-product.py只读采集SDK/usr/lib的libSystem/libc/libm/libresolv/libc++.tbd：存在记大小、SHA256、前40行，不存在记null，输出receipt/tapi-samples.json随既有artifact目录上传。保留公开系统路径，不修改SDK，不将解码替换后的展示文本当原始摘要。py_compile通过；实际macOS prepare及stub样本待本修订后中枢dispatch，届时结合原始样本核对其他结构拒绝，不预加未知例外。
 
 Dotted targets修复最终回归：Windows/WSL本修订实际quick各17项complete=true，三样本差分、seed/cache/身份及拒绝保旧通过。Rust全库Windows94通过/3忽略、WSL95通过/5忽略；fmt/相关clippy/TS19测试/类型/py_compile通过。原始日志及摘要见[tapi-dot-validation.json](tapi-dot-validation.json)。macOS仍待本修订重新dispatch；尚未取得本修订真实tapi-samples.json，不预写通过。
+
+## TAPI诊断stage精化（run49245427938后）
+
+run49245427938/6101ef9d仍在control-O0-bcf以OBF-003/indirect-or-unknown-link-input失败。已读取本地导入tapi-samples.json，五个stub前40行含标准顶层对齐字段；libSystem/libc/libm同327843字节摘要。摘要及有限字段见[tapi-stage-input-evidence.json](tapi-stage-input-evidence.json)，未复制Apple全文。前40行不能排除后部多文档/重复/嵌套字段或其他输入失败，故本次不改结构规则、不猜测放宽。
+
+validate_tapi现在保持OBF-003，按text-size-or-nul/utf8/schema/version/install/targets/target-token/target-host/field-duplicate/targets-syntax分别返回tapi-* stage，manifest根外stage保持。visit最终非UTF8/非原生拒绝改link-input-unknown-format。代表性stage有精确单测，来源/内容绑定与准入规则不变。
+
+prepare采样额外保存field_lines，只匹配列首--- /tbd-version:/targets:/install-name:/archs:/platform:，保留原size/SHA256/前40行；不复制Apple全文、不修改SDK。workflow矩阵前新增runner rustc对aarch64-apple-darwin临时staticlib执行--print=native-static-libs，stderr入rustc-native-static-libs.log，stdout另记，trap清理临时源/产物，不改变产品协议或参数。actionlint/py_compile检查；下一次macOS仍由中枢dispatch，本修订未真机验证。
+
+诊断精化最终回归：Windows/WSL本修订实际CLI quick各17项complete=true，Rust全库95/96通过；原始日志tapi-stage-windows-tests.log、tapi-stage-linux-tests.log及摘要见[tapi-stage-validation.json](tapi-stage-validation.json)。fmt/相关clippy/TS19测试/类型/py_compile/actionlint/docs/usedocs/layout/diff通过。本修订不改TAPI结构规则，macOS需中枢重新dispatch，重点核对具体tapi-* stage、完整field_lines（多文档/重复/嵌套范围）及rustc实际native-static-libs列表；不将未定位失败写成已修复真机成功。

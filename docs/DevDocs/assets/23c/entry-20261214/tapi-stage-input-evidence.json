@@ -1,0 +1,64 @@
+{
+  "run": "49245427938",
+  "head": "6101ef9d",
+  "samples_receipt_sha256": "787204e8b7c01fd5789b58d9acf62b140c07089d807a30c3b405ae8b18b12e6f",
+  "scope": "first40 lines only; original SDK files not available locally",
+  "files": [
+    {
+      "path": "/Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/lib/libSystem.tbd",
+      "size": 327843,
+      "sha256": "4f96f1402e1950b1764ac6accd0d2b9c1ca197b7783caae5e838fd0a4b474028",
+      "observed_field_lines": [
+        "--- !tapi-tbd",
+        "tbd-version:     4",
+        "targets:         [ x86_64-macos, x86_64-maccatalyst, arm64-macos, arm64-maccatalyst, ",
+        "install-name:    '/usr/lib/libSystem.B.dylib'"
+      ]
+    },
+    {
+      "path": "/Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/lib/libc.tbd",
+      "size": 327843,
+      "sha256": "4f96f1402e1950b1764ac6accd0d2b9c1ca197b7783caae5e838fd0a4b474028",
+      "observed_field_lines": [
+        "--- !tapi-tbd",
+        "tbd-version:     4",
+        "targets:         [ x86_64-macos, x86_64-maccatalyst, arm64-macos, arm64-maccatalyst, ",
+        "install-name:    '/usr/lib/libSystem.B.dylib'"
+      ]
+    },
+    {
+      "path": "/Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/lib/libm.tbd",
+      "size": 327843,
+      "sha256": "4f96f1402e1950b1764ac6accd0d2b9c1ca197b7783caae5e838fd0a4b474028",
+      "observed_field_lines": [
+        "--- !tapi-tbd",
+        "tbd-version:     4",
+        "targets:         [ x86_64-macos, x86_64-maccatalyst, arm64-macos, arm64-maccatalyst, ",
+        "install-name:    '/usr/lib/libSystem.B.dylib'"
+      ]
+    },
+    {
+      "path": "/Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/lib/libresolv.tbd",
+      "size": 4399,
+      "sha256": "9900a2eb481d99574b7c2690967a3828cb8c09667f3152e1f96adc79bf19882d",
+      "observed_field_lines": [
+        "--- !tapi-tbd",
+        "tbd-version:     4",
+        "targets:         [ x86_64-macos, x86_64-maccatalyst, arm64-macos, arm64-maccatalyst, ",
+        "install-name:    '/usr/lib/libresolv.9.dylib'"
+      ]
+    },
+    {
+      "path": "/Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/lib/libc++.tbd",
+      "size": 149134,
+      "sha256": "9308fbc3ad208130b750f66475035ea10d312b99a97259b3c7a07fa8a2658ac7",
+      "observed_field_lines": [
+        "--- !tapi-tbd",
+        "tbd-version:     4",
+        "targets:         [ x86_64-macos, x86_64-maccatalyst, arm64-macos, arm64-maccatalyst, ",
+        "install-name:    '/usr/lib/libc++.1.dylib'"
+      ]
+    }
+  ],
+  "conclusion": "No proven failing check from truncated samples; full top-level field observation and stage needed. No admission rule changed."
+}

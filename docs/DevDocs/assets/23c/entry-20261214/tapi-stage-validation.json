@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "scope": "23C-0 TAPI diagnostic refinement only",
+  "release_authorized": false,
+  "macos_verified_this_revision": false,
+  "requires_macos_redispatch": true,
+  "admission_rules_changed": false,
+  "previous_failure_run": "49245427938",
+  "previous_failure_head": "6101ef9d",
+  "evidence_assessment": "First40 SDK lines insufficient to prove exact failing check; no speculative widening",
+  "tests": {
+    "windows_lib": {
+      "passed": 95,
+      "ignored": 3
+    },
+    "linux_lib": {
+      "passed": 96,
+      "ignored": 5
+    },
+    "fmt": true,
+    "clippy_D_warnings": true,
+    "ts_passed": 19,
+    "typecheck": true,
+    "py_compile": true,
+    "actionlint": true,
+    "docs_usedocs_layout_diff": true
+  },
+  "platforms": {
+    "windows": {
+      "records": 17,
+      "complete": true,
+      "summary": "windows-tapi-stage-quick.json",
+      "sha256": "b2e71b3c703d998c47d2a691ed573ba0854807444a5be9f3320c5e5f3190170b"
+    },
+    "linux": {
+      "records": 17,
+      "complete": true,
+      "summary": "linux-tapi-stage-quick.json",
+      "sha256": "94ea6dd1102915aa511ceb42b53a7941cd6dcb8851441d46ec1cc1c7a5f94ecb"
+    }
+  }
+}
