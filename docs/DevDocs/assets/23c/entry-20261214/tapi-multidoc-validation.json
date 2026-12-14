@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "batch": "23C-0 TAPI v4 multidocument subset",
+  "release_authorized": false,
+  "macos_verified_this_revision": false,
+  "requires_macos_redispatch": true,
+  "policy": "Exact column-zero schema delimiters; every document validated; nested keys ignored; duplicate column-zero fields within document rejected; conservative host requirement retained for subsequent documents pending real samples",
+  "tests": {
+    "windows_lib": {
+      "passed": 97,
+      "ignored": 3
+    },
+    "linux_lib": {
+      "passed": 98,
+      "ignored": 5
+    },
+    "fmt": true,
+    "clippy_D_warnings": true,
+    "ts_passed": 19,
+    "typecheck": true,
+    "py_compile": true,
+    "actionlint": true
+  },
+  "platforms": {
+    "windows": {
+      "summary": "windows-tapi-multidoc-quick.json",
+      "records": 17,
+      "complete": true,
+      "sha256": "d5a79c3bfeec7adc10dd8b60e8b23ff9d5f910ee3cdab93be9bb133d0630a101"
+    },
+    "linux": {
+      "summary": "linux-tapi-multidoc-quick.json",
+      "records": 17,
+      "complete": true,
+      "sha256": "8ccb9481b2d247d71b810a1bf8a9a42c4e659fb55c0a3edf793dc201be76dddd"
+    }
+  },
+  "residuals": [
+    "Not complete YAML/TAPI; exports/reexports semantics not interpreted",
+    "System dylib bytes outside hash closure",
+    "Trusted local and OS assumption only",
+    "Actual macOS 39-document SDK and product link/run unverified this revision"
+  ]
+}

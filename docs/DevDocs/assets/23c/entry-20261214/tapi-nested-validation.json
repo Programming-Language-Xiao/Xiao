@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "batch": "23C-0 nested TAPI keys",
+  "release_authorized": false,
+  "macos_verified_this_revision": false,
+  "requires_macos_redispatch": true,
+  "field_policy": "Ignore indented keys; require exactly one column-zero occurrence",
+  "known_remaining_blocker": "Actual libSystem/libc/libm field_lines each contain 39 column-zero documents; still rejected as requested. Multi-document admission not implemented.",
+  "tests": {
+    "windows_full_lib": {
+      "passed": 96,
+      "ignored": 3
+    },
+    "linux_full_lib": {
+      "passed": 97,
+      "ignored": 5
+    },
+    "fmt": true,
+    "clippy_D_warnings": true,
+    "ts_passed": 19,
+    "typecheck": true,
+    "py_compile": true,
+    "actionlint": true,
+    "sampling_fixture": "20-line/120-character caps, indentation count and unchanged SDK verified"
+  },
+  "platforms": {
+    "windows": {
+      "summary": "windows-tapi-nested-quick.json",
+      "complete": true,
+      "records": 17,
+      "sha256": "e638b4e073ced5012852711c524fb86f9b3f474795a841f84b4ad17ebb905019"
+    },
+    "linux": {
+      "summary": "linux-tapi-nested-quick.json",
+      "complete": true,
+      "records": 17,
+      "sha256": "9579b9001fdde35f547c817218432bdb1c5d56d01ae5bb8df0e53d28be3163d2"
+    }
+  }
+}

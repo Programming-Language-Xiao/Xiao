@@ -16,7 +16,7 @@
 
 ## R7 限定来源及结构校验
 
-本批.tbd只接受canonical实际文件在manifest显式link_directories根内；显式绝对输入也不能绕过，symlink逃逸拒绝。只支持UTF8/无NUL/精确schema行、数字tbd-version、targets数组含宿主架构、绝对/usr/lib或/System/Library下.dylib install-name；重复关键字段/未知结构失败关闭。限定为受信SDK子集，不是完整TAPI/YAML解析。
+本批.tbd只接受canonical实际文件在manifest显式link_directories根内；显式绝对输入也不能绕过，symlink逃逸拒绝。只支持UTF8/无NUL/精确schema行、数字tbd-version、targets数组含宿主架构、绝对/usr/lib或/System/Library下.dylib install-name；按列0精确schema标记切分TAPI v4多文档，逐文档恰一个必需顶层字段，嵌套键忽略；首文档必须匹配宿主，后续targets仍非空且token合法；按本批保守要求，后续缺宿主也先拒绝并回报，不默认接纳。任一文档重复/缺字段或格式非法均失败关闭。支持TAPI v4多文档结构子集，不是完整TAPI/YAML解析，不解释exports/reexports语义。
 
 install-name系统dylib字节未哈希，仍依赖OS和受信本地假设，不称动态依赖完整闭包。任意TBD接纳需另立设计。完整YAML/TAPI解析的候选是受审版本的YAML库加版本化schema及targets/exports/reexports语义，成本包括依赖来源/复杂标签/多文档/alias资源上限、版本兼容与与ld64解释一致性；本批不引入依赖也不扩大支持。
 

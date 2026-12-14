@@ -1,0 +1,260 @@
+{
+  "scope": "actual-xiao-build-cli",
+  "core_sha256": "4f1a5ce61ea72ec7bf281436ef3ff83392d8c210de5178fb7049d240fca3b911",
+  "runtime_sha256": "359d8ba88fb7e11217b48f01e64519f5c6ea202e87cadf72f0df4b3ef993708e",
+  "records": [
+    {
+      "case": "r1-emit-llvm-sub",
+      "level": 0,
+      "passes": [
+        "sub"
+      ],
+      "exit": 64,
+      "code": "X11-CLI-OBF-009",
+      "stage": null,
+      "check": "R1-auxiliary-output-rejected",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_new_success_cache": true
+    },
+    {
+      "case": "r1-emit-llvm-all",
+      "level": 0,
+      "passes": [
+        "sub",
+        "bcf",
+        "fla"
+      ],
+      "exit": 64,
+      "code": "X11-CLI-OBF-009",
+      "stage": null,
+      "check": "R1-auxiliary-output-rejected",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_new_success_cache": true
+    },
+    {
+      "case": "control-O0-plain",
+      "level": 0,
+      "passes": [],
+      "exit": 0,
+      "code": null,
+      "stage": null,
+      "stdout_hex": "300a300a310a310a",
+      "stderr_hex": "",
+      "runtime_exit": 0
+    },
+    {
+      "case": "control-O0-fla",
+      "level": 0,
+      "passes": [
+        "fla"
+      ],
+      "exit": 0,
+      "code": null,
+      "stage": null,
+      "semantic_equal": true,
+      "exe_sha256": "158d1b7d797dc1d0698976bc0e18104aaa29d7c5f396292ace66531aa8f46a35",
+      "identity_readback": true,
+      "cache_hit": false,
+      "stdout_hex": "300a300a310a310a",
+      "stderr_hex": "",
+      "runtime_exit": 0
+    },
+    {
+      "case": "denied-O0-plain",
+      "level": 0,
+      "passes": [],
+      "exit": 0,
+      "code": null,
+      "stage": null,
+      "stdout_hex": "",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303236206d6573736167655f69643d72756e74696d652e6361706162696c6974795f756e617661696c61626c6520706172616d733d7b7d207370616e3d33382e2e353420657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3032365d3a20e5bd93e5898de883bde58a9be4b88ae4b88be69687e4b88de58581e8aeb8e6ada4e5a496e983a8e6938de4bd9c0a61742062797465732033382e2e35340a6174207374646c69622e656e763a3a676574202855736572290a",
+      "runtime_exit": 3
+    },
+    {
+      "case": "denied-O0-fla",
+      "level": 0,
+      "passes": [
+        "fla"
+      ],
+      "exit": 0,
+      "code": null,
+      "stage": null,
+      "semantic_equal": true,
+      "exe_sha256": "3cb9f1d4110709727db55ba24d362ffc563ed151d0bedc7720f1378d5a373af9",
+      "identity_readback": true,
+      "cache_hit": false,
+      "stdout_hex": "",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303236206d6573736167655f69643d72756e74696d652e6361706162696c6974795f756e617661696c61626c6520706172616d733d7b7d207370616e3d33382e2e353420657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3032365d3a20e5bd93e5898de883bde58a9be4b88ae4b88be69687e4b88de58581e8aeb8e6ada4e5a496e983a8e6938de4bd9c0a61742062797465732033382e2e35340a6174207374646c69622e656e763a3a676574202855736572290a",
+      "runtime_exit": 3
+    },
+    {
+      "case": "error-O0-plain",
+      "level": 0,
+      "passes": [],
+      "exit": 0,
+      "code": null,
+      "stage": null,
+      "stdout_hex": "",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303133206d6573736167655f69643d72756e74696d652e6469766973696f6e5f62795f7a65726f20706172616d733d7b226f70657261746f72223a205465787428222f2f22297d207370616e3d31372e2e323820657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3031335d3a20e999a4e695b0e4b88de883bde4b8bae99bb60a61742062797465732031372e2e32380a",
+      "runtime_exit": 3
+    },
+    {
+      "case": "error-O0-fla",
+      "level": 0,
+      "passes": [
+        "fla"
+      ],
+      "exit": 0,
+      "code": null,
+      "stage": null,
+      "semantic_equal": true,
+      "exe_sha256": "fe4c90e06bf2d48c2df3161b274c66f487cdcb16c27bf60c1f5ed076b98525ff",
+      "identity_readback": true,
+      "cache_hit": false,
+      "stdout_hex": "",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303133206d6573736167655f69643d72756e74696d652e6469766973696f6e5f62795f7a65726f20706172616d733d7b226f70657261746f72223a205465787428222f2f22297d207370616e3d31372e2e323820657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3031335d3a20e999a4e695b0e4b88de883bde4b8bae99bb60a61742062797465732031372e2e32380a",
+      "runtime_exit": 3
+    },
+    {
+      "case": "seed-repeat",
+      "level": 0,
+      "passes": [
+        "fla"
+      ],
+      "exit": 0,
+      "code": null,
+      "stage": null,
+      "semantic_equal": true,
+      "exe_sha256": "158d1b7d797dc1d0698976bc0e18104aaa29d7c5f396292ace66531aa8f46a35",
+      "identity_readback": true,
+      "cache_hit": true,
+      "stdout_hex": "300a300a310a310a",
+      "stderr_hex": "",
+      "runtime_exit": 0
+    },
+    {
+      "case": "seed-2",
+      "level": 0,
+      "passes": [
+        "fla"
+      ],
+      "exit": 0,
+      "code": null,
+      "stage": null,
+      "semantic_equal": true,
+      "exe_sha256": "49a6a51e58f8e8fc691ed0c60b26b7037019c76575a4afb89cd081f771f7cb87",
+      "identity_readback": true,
+      "cache_hit": false,
+      "stdout_hex": "300a300a310a310a",
+      "stderr_hex": "",
+      "runtime_exit": 0
+    },
+    {
+      "case": "seed-18446744073709551615",
+      "level": 0,
+      "passes": [
+        "fla"
+      ],
+      "exit": 0,
+      "code": null,
+      "stage": null,
+      "semantic_equal": true,
+      "exe_sha256": "4cadddb51c71969ebb0a84420fd4c054ace4e7827e604c11708bc4a10b91f17b",
+      "identity_readback": true,
+      "cache_hit": false,
+      "stdout_hex": "300a300a310a310a",
+      "stderr_hex": "",
+      "runtime_exit": 0
+    },
+    {
+      "case": "source-change",
+      "level": 0,
+      "passes": [
+        "fla"
+      ],
+      "exit": 0,
+      "code": null,
+      "stage": null,
+      "semantic_equal": true,
+      "exe_sha256": "b433439a14ec2088b83a30a9cccd32acb92744c1c61eaec2dfad336aa139f2da",
+      "identity_readback": true,
+      "cache_hit": false,
+      "stdout_hex": "300a300a310a310a",
+      "stderr_hex": "",
+      "runtime_exit": 0
+    },
+    {
+      "case": "source-restored",
+      "level": 0,
+      "passes": [
+        "fla"
+      ],
+      "exit": 0,
+      "code": null,
+      "stage": null,
+      "semantic_equal": true,
+      "exe_sha256": "158d1b7d797dc1d0698976bc0e18104aaa29d7c5f396292ace66531aa8f46a35",
+      "identity_readback": true,
+      "cache_hit": true,
+      "stdout_hex": "300a300a310a310a",
+      "stderr_hex": "",
+      "runtime_exit": 0
+    },
+    {
+      "case": "missing-plugin",
+      "level": 0,
+      "passes": [
+        "fla"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-002",
+      "stage": "missing-tool",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_new_success_cache": true
+    },
+    {
+      "case": "bad-plugin",
+      "level": 0,
+      "passes": [
+        "fla"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-003",
+      "stage": "dependency-digest",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_new_success_cache": true
+    },
+    {
+      "case": "zero-effective",
+      "level": 0,
+      "passes": [
+        "fla"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_new_success_cache": true
+    },
+    {
+      "case": "budget",
+      "level": 0,
+      "passes": [
+        "bcf",
+        "fla"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_new_success_cache": true
+    }
+  ],
+  "complete": true
+}

@@ -129,14 +129,26 @@ fn validate_tapi(bytes: &[u8]) -> Result<()> {
     if text.lines().find(|line| !line.trim().is_empty()) != Some("--- !tapi-tbd") {
         return Err(failure(3, "tapi-schema"));
     }
+    let mut start = None;
+    for (offset, line) in text.split_inclusive('\n').scan(0usize, |at, line| {
+        let offset = *at;
+        *at += line.len();
+        Some((offset, line.trim_end_matches(['\r', '\n'])))
+    }) {
+        if line == "--- !tapi-tbd" {
+            if let Some(start) = start {
+                validate_tapi_document(&text[start..offset])?;
+            }
+            start = Some(offset);
+        }
+    }
+    validate_tapi_document(&text[start.ok_or_else(|| failure(3, "tapi-schema"))?..])?;
+    Ok(())
+}
+
+fn validate_tapi_document(text: &str) -> Result<()> {
     // Limited top-level SDK schema; no arbitrary YAML interpretation.
     let field = |name: &str, stage: &'static str| -> Result<&str> {
-        if text
-            .lines()
-            .any(|line| line.trim_start().starts_with(name) && !line.starts_with(name))
-        {
-            return Err(failure(3, stage));
-        }
         let mut fields = text.lines().filter_map(|line| line.strip_prefix(name));
         let value = fields.next().ok_or_else(|| failure(3, stage))?;
         if fields.next().is_some() {
@@ -419,6 +431,84 @@ mod tests {
         }
     }
     #[test]
+    fn tapi_multi_document_subset_checks_every_document() {
+        let first = "--- !tapi-tbd\ntbd-version: 4\ntargets: [ arm64e.x1-macos, arm64-macos, x86_64-macos ]\ninstall-name: /usr/lib/libSystem.B.dylib\nexports:\n  - targets: [ arm64-macos ]\n    install-name: /usr/lib/nested.dylib\n";
+        let next = "--- !tapi-tbd\ntbd-version: 4\ntargets: [ arm64e.x2-macos, arm64-macos, x86_64-macos ]\ninstall-name: /usr/lib/system/libfoo.dylib\n";
+        assert!(validate_tapi(format!("{first}{next}{next}").as_bytes()).is_ok());
+        assert!(
+            validate_tapi(
+                first
+                    .replace("/usr/lib/libSystem.B.dylib", "/usr/lib/libresolv.9.dylib")
+                    .as_bytes()
+            )
+            .is_ok()
+        );
+        assert!(
+            validate_tapi(
+                first
+                    .replace("/usr/lib/libSystem.B.dylib", "/usr/lib/libc++.1.dylib")
+                    .as_bytes()
+            )
+            .is_ok()
+        );
+        for invalid in [
+            format!(
+                "{}{next}",
+                first.replace("arm64-macos, x86_64-macos", "riscv64-macos")
+            ),
+            format!(
+                "{}{next}",
+                first.replace("/usr/lib/libSystem.B.dylib", "/external/libSystem.dylib")
+            ),
+            format!("{first}install-name: /usr/lib/duplicate.dylib\n{next}"),
+            format!(
+                "{first}{}",
+                next.replace("tbd-version: 4", "tbd-version: invalid")
+            ),
+            format!("{first}{}", next.replace("arm64e.x2-macos", "bad/target")),
+            format!(
+                "{first}{}",
+                next.replace("arm64e.x2-macos, arm64-macos, x86_64-macos", "")
+            ),
+            format!("{first}--- !tapi-tbd\n"),
+            format!("unexpected\n{first}"),
+        ] {
+            assert!(validate_tapi(invalid.as_bytes()).is_err());
+        }
+    }
+    #[test]
+    fn tapi_nested_keys_are_not_top_level_duplicates() {
+        let valid = "--- !tapi-tbd\ntbd-version: 4\ntargets: [ arm64e.x1-macos, arm64-macos, x86_64-macos ]\ninstall-name: /usr/lib/libSystem.B.dylib\n";
+        let nested = format!(
+            "{valid}exports:\n  - targets: [ arm64-macos ]\n    targets: [ arm64-macos ]\n    install-name: /usr/lib/nested.dylib\n    tbd-version: 4\n"
+        );
+        assert!(validate_tapi(nested.as_bytes()).is_ok());
+        for (text, expected) in [
+            (
+                format!("{valid}install-name: /usr/lib/second.dylib\n"),
+                "tapi-field-duplicate",
+            ),
+            (
+                valid.replace("install-name:", "  install-name:"),
+                "tapi-install",
+            ),
+            (valid.replace("targets:", "  targets:"), "tapi-targets"),
+            (
+                valid.replace("tbd-version:", "  tbd-version:"),
+                "tapi-version",
+            ),
+            (
+                valid.replace("install-name: /usr/lib/libSystem.B.dylib\n", ""),
+                "tapi-install",
+            ),
+        ] {
+            assert!(
+                matches!(validate_tapi(text.as_bytes()), Err(crate::CodegenError::Obfuscation {code: "X11-CLI-OBF-003", stage, ..}) if stage == expected),
+                "{expected}"
+            );
+        }
+    }
+    #[test]
     fn tapi_dotted_arch_suffixes_preserve_host_match_and_token_rejection() {
         let stub = "--- !tapi-tbd\ntbd-version: 4\ntargets: [ arm64e.x1-macos, arm64e.x2-macos, arm64-macos, x86_64-macos ]\ninstall-name: /usr/lib/system/libsystem_c.dylib\n";
         assert!(validate_tapi(stub.as_bytes()).is_ok());
@@ -471,7 +561,6 @@ mod tests {
             valid.replace("/usr/lib/", "/usr/lib/../"),
             valid.replace("tbd-version: 4", "tbd-version: nope"),
             format!("{valid}tbd-version: 4\n"),
-            format!("{valid}  install-name: /usr/lib/evil.dylib\n"),
         ] {
             std::fs::write(&stub, invalid).unwrap();
             assert!(bind(&stub, std::slice::from_ref(&inside)).is_err());

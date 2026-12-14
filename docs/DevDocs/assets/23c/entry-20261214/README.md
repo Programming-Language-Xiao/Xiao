@@ -41,3 +41,21 @@ validate_tapi现在保持OBF-003，按text-size-or-nul/utf8/schema/version/insta
 prepare采样额外保存field_lines，只匹配列首--- /tbd-version:/targets:/install-name:/archs:/platform:，保留原size/SHA256/前40行；不复制Apple全文、不修改SDK。workflow矩阵前新增runner rustc对aarch64-apple-darwin临时staticlib执行--print=native-static-libs，stderr入rustc-native-static-libs.log，stdout另记，trap清理临时源/产物，不改变产品协议或参数。actionlint/py_compile检查；下一次macOS仍由中枢dispatch，本修订未真机验证。
 
 诊断精化最终回归：Windows/WSL本修订实际CLI quick各17项complete=true，Rust全库95/96通过；原始日志tapi-stage-windows-tests.log、tapi-stage-linux-tests.log及摘要见[tapi-stage-validation.json](tapi-stage-validation.json)。fmt/相关clippy/TS19测试/类型/py_compile/actionlint/docs/usedocs/layout/diff通过。本修订不改TAPI结构规则，macOS需中枢重新dispatch，重点核对具体tapi-* stage、完整field_lines（多文档/重复/嵌套范围）及rustc实际native-static-libs列表；不将未定位失败写成已修复真机成功。
+
+## 列0字段与嵌套字段区分修复
+
+按本批要求，field仅用line.strip_prefix匹配列0顶层键；缩进键不再作为顶层重复，0个列0键仍missing拒绝，多个仍tapi-field-duplicate。新增合法顶层+嵌套targets/install-name/version接受、列0install重复拒绝、顶层缩进/缺失精确stage测试。点后缀/宿主/system install-name/数字version规则不变。prepare增加最多20条indented_key_lines（前导空格数、原行截断120字符），不复制全文，保留既有样本。
+
+重要剩余阻断：已实际读取run49251000154导入的完整field_lines，不仅是前40行。libSystem/libc/libm各39个列0schema、version、targets、install-name，含libSystem.B和system/libcache等独立文档。仅去掉缩进误拒后仍会因多个列0键拒绝，按用户指定恰一个规则保持，不擅自扩展多文档语义。证据摘要见[tapi-nested-input-evidence.json](tapi-nested-input-evidence.json)。rustc原始清单确为-lSystem -lc -lm。实际可见嵌套键例为四空格libraries分节内targets；嵌套行不是当前文件唯一失败条件。下一步需中枢明确多文档TAPI设计/逐文档绑定策略，不能把本次Windows/WSL成功当macOS已修复。
+
+嵌套字段修复最终回归：Windows/WSL实际quick各17项complete=true；全库Windows96通过/3忽略、WSL97通过/5忽略，fmt/clippy/TS19测试/类型/py_compile/actionlint/文档通过。原始日志和摘要见[tapi-nested-validation.json](tapi-nested-validation.json)。macOS本修订未执行；已知39组列0文档仍会按本批规则拒绝，需单独设计决定，不把本次修复称作macOS已恢复。
+
+## TAPI v4多文档结构子集
+
+本次授权后支持按列0精确--- !tapi-tbd行切分文档，每篇单独校验恰一个数字version、系统绝对dylib install-name、非空合法targets（折行/点后缀保留）。首标记前只允许空行；任意一篇缺字段/列0重复/非法格式均拒绝整个文件。嵌套键仍忽略，不当顶层重复。按本批“后续缺宿主先拒绝回报”保守要求，每篇均检查宿主；不默认接纳无宿主的后续文档。整个文件仍受UTF8/无NUL/1MiB及manifest canonical根限制，完整文件摘要进身份，非逐篇名字替代内容。
+
+新增2–3文档夹具包含嵌套-targets和system/libfoo.dylib，单篇libresolv/libc++形态仍接受；首篇缺宿主/错install、列0重复及后篇缺字段/错版本/token/空数组均拒绝。prepare保留field_lines并显式记录schema_count，不扩大采样全文。
+
+仍非完整YAML/TAPI，不解释exports/reexports语义，install-name系统dylib字节未哈希，依赖受信本地/OS假设；不扩展远程/多租户。历史39篇样本只提供有限顶层证据，本修订macOS仍需新dispatch确认所有文档targets/字段及实际链接运行，任何新格式拒绝如实保留，不预写通过。此前“多文档未支持”的记录为历史，本段为本次新增实现，非覆盖旧失败证据。
+
+多文档修复最终回归：Windows/WSL本修订实际quick各17项complete=true；Rust全库97/98通过，fmt/相关clippy/TS19测试/类型/py_compile/actionlint/文档通过。原始日志及summary见[tapi-multidoc-validation.json](tapi-multidoc-validation.json)。macOS仍待中枢重新dispatch，若后续文档缺宿主或有新格式先保留tapi-*拒绝并回报样本，不能用两平台quick冒充真机TAPI通过。

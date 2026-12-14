@@ -1,0 +1,73 @@
+{
+  "run": "49251000154",
+  "source_receipt_sha256": "4e3c1e008d973545f6ba554e11342a2d9ab6352279775e20d67ef9e41c6c80f9",
+  "native_static_libraries": [
+    "-lSystem",
+    "-lc",
+    "-lm"
+  ],
+  "files": [
+    {
+      "name": "libSystem.tbd",
+      "sha256": "4f96f1402e1950b1764ac6accd0d2b9c1ca197b7783caae5e838fd0a4b474028",
+      "size": 327843,
+      "schema_count": 39,
+      "column_zero_install_count": 39,
+      "first_installs": [
+        "install-name:    '/usr/lib/libSystem.B.dylib'",
+        "install-name:    '/usr/lib/system/libcache.dylib'",
+        "install-name:    '/usr/lib/system/libcommonCrypto.dylib'"
+      ],
+      "visible_nested_keys": []
+    },
+    {
+      "name": "libc.tbd",
+      "sha256": "4f96f1402e1950b1764ac6accd0d2b9c1ca197b7783caae5e838fd0a4b474028",
+      "size": 327843,
+      "schema_count": 39,
+      "column_zero_install_count": 39,
+      "first_installs": [
+        "install-name:    '/usr/lib/libSystem.B.dylib'",
+        "install-name:    '/usr/lib/system/libcache.dylib'",
+        "install-name:    '/usr/lib/system/libcommonCrypto.dylib'"
+      ],
+      "visible_nested_keys": []
+    },
+    {
+      "name": "libm.tbd",
+      "sha256": "4f96f1402e1950b1764ac6accd0d2b9c1ca197b7783caae5e838fd0a4b474028",
+      "size": 327843,
+      "schema_count": 39,
+      "column_zero_install_count": 39,
+      "first_installs": [
+        "install-name:    '/usr/lib/libSystem.B.dylib'",
+        "install-name:    '/usr/lib/system/libcache.dylib'",
+        "install-name:    '/usr/lib/system/libcommonCrypto.dylib'"
+      ],
+      "visible_nested_keys": []
+    },
+    {
+      "name": "libresolv.tbd",
+      "sha256": "9900a2eb481d99574b7c2690967a3828cb8c09667f3152e1f96adc79bf19882d",
+      "size": 4399,
+      "schema_count": 1,
+      "column_zero_install_count": 1,
+      "first_installs": [
+        "install-name:    '/usr/lib/libresolv.9.dylib'"
+      ],
+      "visible_nested_keys": []
+    },
+    {
+      "name": "libc++.tbd",
+      "sha256": "9308fbc3ad208130b750f66475035ea10d312b99a97259b3c7a07fa8a2658ac7",
+      "size": 149134,
+      "schema_count": 1,
+      "column_zero_install_count": 1,
+      "first_installs": [
+        "install-name:    '/usr/lib/libc++.1.dylib'"
+      ],
+      "visible_nested_keys": []
+    }
+  ],
+  "remaining_blocker": "Multiple column-zero documents remain rejected per requested exactly-one top-level-field policy; no multi-document support added"
+}

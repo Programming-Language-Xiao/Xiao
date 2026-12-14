@@ -123,7 +123,8 @@ def main():
         path=sdk_root/"usr/lib"/(name+".tbd")
         if path.is_file():
             data=path.read_bytes()
-            tapi_samples[str(path)]=dict(size=len(data),sha256=sha(path),first_40_lines=data.decode("utf-8",errors="replace").splitlines()[:40],field_lines=[line for line in data.decode("utf-8",errors="replace").splitlines() if line.startswith(("--- ","tbd-version:","targets:","install-name:","archs:","platform:"))])
+            tapi_samples[str(path)]=dict(size=len(data),sha256=sha(path),schema_count=sum(line=="--- !tapi-tbd" for line in data.decode("utf-8",errors="replace").splitlines()),first_40_lines=data.decode("utf-8",errors="replace").splitlines()[:40],field_lines=[line for line in data.decode("utf-8",errors="replace").splitlines() if line.startswith(("--- ","tbd-version:","targets:","install-name:","archs:","platform:"))])
+            tapi_samples[str(path)]["indented_key_lines"]=[dict(leading_spaces=len(line)-len(line.lstrip(" ")),line=line[:120]) for line in data.decode("utf-8",errors="replace").splitlines() if not line.startswith(("tbd-version:","targets:","install-name:")) and line.lstrip().startswith(("tbd-version:","targets:","install-name:"))][:20]
         else:tapi_samples[str(path)]=None
     (receipt/"tapi-samples.json").write_text(json.dumps(tapi_samples,indent=2)+"\n",encoding="utf-8")
     startup_probes=[]
