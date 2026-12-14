@@ -1,5 +1,9 @@
 # 23B-0：混淆工具链与 CLI 设计冻结
 
+R3后续书面裁定：[受信本地构建风险接受](assets/23b/entry-20261213/review/r3-acceptance.json)，星崽限23B接受校验/执行间路径TOCTOU，残余high、release_authorized=false；不用于远程/多租户/不可信构建。CLI入口恢复，权限检查保留尽力记录、固定摘要/前后哈希及R1/R2失败关闭不删；原独立复审结论等待独立会话复核，不由实现者改写。
+
+独立复审整改增量：[R1–R4](assets/23b/entry-20261213/review-fixes.md)。本批混淆若请求辅助IR，在发布前OBF-009拒绝，多文件事务留23C；未唯一解析并绑定内容的库、隐式SDK/CRT输入或无法证明受保护的工具路径均失败关闭。CLI受保护发现与跨平台交付未验收，历史三平台成功不表示当前安全准入后已完整复测；保留受限交接而非发布签收。
+
 最新23B产品证据：[macOS run49156803838成功回填](assets/23b/entry-20261213/macos/README.md)，attempt1、HEAD044c464e662967584a353de8213a38ee9dcb8c38；product-arm64与macos-arm64均success，product_complete=true、real_opt_faults_complete=true，**release_ready=false**。三平台有限产品构建/运行证据已具备（Windows/macOS含实际CLI，Linux为产品协议/driver），后文待macOS运行描述是历史状态；全物料缓存/产品端到端故障矩阵、独立复审仍未齐，性能正式门槛留23C，不构成发布签收。
 
 FIX2/3 实现状态见[observer manifest 与 COFF/map 回执](assets/23b/entry-20261213/manifest-fix3.md)：三平台显式 observer-v1，macOS 未生成受控新插件身份前拒绝；Windows 修复 `/Brepro` map 时间戳不一致采用 `/timestamp:0`，保持严格映像校验。macOS 待中枢重新 dispatch，未计通过。

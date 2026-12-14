@@ -36,15 +36,30 @@ struct Manifest {
 /// A preflight-verified opt/plugin pair.
 pub(super) struct Tools {
     opt: PathBuf,
+    /// 固定 observer 清单中已核验内容摘要的插件路径，仅供隔离 opt 进程加载。
     pub plugin: PathBuf,
+    /// 已核验摘要的目标链接器路径，传给 clang 的显式链接器参数，不回退 PATH 搜索。
     pub linker: PathBuf,
+    /// 固定清单登记的目标原生库搜索目录，按清单顺序用于对象链接，不作为插件加载路径。
     pub link_directories: Vec<PathBuf>,
+    /// 不含安装绝对路径的工具、依赖、源码补丁与策略身份，纳入内嵌产物身份和缓存键。
     pub identity: Value,
     deadline: std::time::Instant,
+    checked_files: Vec<(PathBuf, String)>,
 }
 impl Tools {
+    fn recheck(&self) -> Result<()> {
+        for (path, digest) in &self.checked_files {
+            super::inputs::require_immutable(path)?;
+            if file_digest(path)? != *digest {
+                return Err(failure(3, "tool-changed-before-or-after-execution"));
+            }
+        }
+        Ok(())
+    }
     /// No shell, inherited user PATH, preload hooks or third-party output in diagnostics.
     pub fn run(&self, cwd: &Path, args: &[&str], number: usize, stage: &'static str) -> Result<()> {
+        self.recheck()?;
         let mut command = Command::new(&self.opt);
         command.args(args).current_dir(cwd).env_clear();
         let directory = self
@@ -72,6 +87,7 @@ impl Tools {
             .env("HOME", cwd)
             .env("TMPDIR", cwd);
         let result = super::process::run(&mut command, self.deadline, stage)?;
+        self.recheck()?;
         if !result.status.success() {
             if result.status.code().is_none() || result.status.code().is_some_and(|n| n < 0) {
                 return Err(failure(5, stage));
@@ -146,6 +162,7 @@ pub(super) fn preflight(request: &BuildRequest, plan: &ObfuscationBuild) -> Resu
         return Err(failure(3, "tool-digest"));
     }
     let mut files = Vec::new();
+    let mut checked_files = Vec::new();
     for f in &manifest.files {
         let path = if f.role == "opt" {
             &opt
@@ -154,10 +171,12 @@ pub(super) fn preflight(request: &BuildRequest, plan: &ObfuscationBuild) -> Resu
         } else {
             &f.path
         };
+        super::inputs::require_immutable(path)?;
         if file_digest(path)? != f.sha256 {
             return Err(failure(3, "dependency-digest"));
         }
-        files.push(json!({"role":f.role,"sha256":f.sha256}));
+        files.push(json!({"role":f.role,"sha256":f.sha256,"path_protection":super::inputs::protection_status(path)}));
+        checked_files.push((path.clone(), f.sha256.clone()));
     }
     if let Some(path) = &request.toolchain.llvm_as {
         if file_digest(path)? != find("llvm-as")?.sha256 {
@@ -173,18 +192,27 @@ pub(super) fn preflight(request: &BuildRequest, plan: &ObfuscationBuild) -> Resu
         return Err(failure(9, "lto-or-response-file"));
     }
     Ok(Tools {
+        checked_files,
         deadline: plan.deadline,
         opt,
         plugin,
         linker: find("linker")?.path.clone(),
         link_directories: manifest.link_directories.clone(),
-        identity: json!({"manifest_variant":manifest.manifest_variant,"parameters_version":manifest.parameters_version,"llvm":manifest.llvm,"host":manifest.host,
+        identity: json!({"environment_assumption":"23b-trusted-local-r3-accepted-v1","path_protection":"best-effort-not-immutable-execution-proof","manifest_variant":manifest.manifest_variant,"parameters_version":manifest.parameters_version,"llvm":manifest.llvm,"host":manifest.host,
         "source_commit":manifest.source_commit,"source_tree":manifest.source_tree,
         "source_manifest_sha256":manifest.source_manifest_sha256,"patches":manifest.patches,"applied_content_tree_sha256":manifest.applied_content_tree_sha256,"abi":manifest.abi,"files":files,"budget":"23b-candidate-50x-64MiB-300s-1GiB-v1"}),
     })
 }
 /// Ordered link inputs; unreadable file identities never become cache sentinels.
-pub(super) fn link_identity(request: &BuildRequest, module: &LlvmModule) -> Result<Value> {
+pub(super) fn link_identity(
+    request: &BuildRequest,
+    module: &LlvmModule,
+    directories: &[PathBuf],
+) -> Result<(Value, Vec<String>)> {
+    if directories.is_empty() {
+        return Err(failure(3, "implicit-sdk-search-unbound"));
+    }
+    let search_identity = super::inputs::directory_identity(directories)?;
     let mut archives = Vec::new();
     if module.uses_runtime {
         let path = request
@@ -195,10 +223,12 @@ pub(super) fn link_identity(request: &BuildRequest, module: &LlvmModule) -> Resu
         if !path.is_absolute() {
             return Err(failure(3, "runtime-path"));
         }
+        super::inputs::require_immutable(path)?;
         if module.runtime_components.iter().any(|p| p == "http") {
             let http = request
                 .toolchain
                 .http_library_path(path, request.options.target.object_format);
+            super::inputs::require_immutable(&http)?;
             reject_lto(&http)?;
             archives.push(file_digest(&http)?);
         }
@@ -206,11 +236,17 @@ pub(super) fn link_identity(request: &BuildRequest, module: &LlvmModule) -> Resu
         archives.push(file_digest(path)?);
     }
     let mut native = Vec::new();
+    let mut resolved_args = Vec::new();
     for arg in &request.toolchain.native_static_libraries {
         let path = Path::new(arg);
         if path.is_absolute() || path.is_file() {
+            if !path.is_absolute() {
+                return Err(failure(3, "relative-link-input"));
+            }
+            super::inputs::require_immutable(path)?;
             reject_lto(path)?;
             native.push(json!({"file_sha256":file_digest(path)?}));
+            resolved_args.push(path.to_string_lossy().into_owned());
         } else {
             // Preserve semantic order and duplicates; library names are not paths.
             if !arg.starts_with("-l")
@@ -220,10 +256,17 @@ pub(super) fn link_identity(request: &BuildRequest, module: &LlvmModule) -> Resu
             {
                 return Err(failure(3, "link-input-path"));
             }
-            native.push(json!({"argument":arg}));
+            let resolved = super::inputs::resolve_library(&arg[2..], directories)?;
+            super::inputs::require_immutable(&resolved)?;
+            reject_lto(&resolved)?;
+            native.push(json!({"argument":arg,"file_sha256":file_digest(&resolved)?}));
+            resolved_args.push(resolved.to_string_lossy().into_owned());
         }
     }
-    Ok(json!({"archives":archives,"native":native,"components":module.runtime_components}))
+    Ok((
+        json!({"archives":archives,"native":native,"sdk_crt_search_inputs":search_identity,"components":module.runtime_components}),
+        resolved_args,
+    ))
 }
 
 fn reject_lto(path: &Path) -> Result<()> {
@@ -234,7 +277,25 @@ fn reject_lto(path: &Path) -> Result<()> {
         return Err(failure(9, "lto-input"));
     }
     if !bytes.starts_with(b"!<arch>\n") {
-        return Ok(());
+        // Linker scripts, thin archives and text stubs can reference files not
+        // represented by this digest. Admit only self-contained native formats.
+        let native = bytes.starts_with(b"\x7fELF")
+            || bytes.starts_with(b"MZ")
+            || bytes.starts_with(&[0x64, 0x86])
+            || bytes.starts_with(&[0x64, 0xaa])
+            || [
+                [0xcf, 0xfa, 0xed, 0xfe],
+                [0xfe, 0xed, 0xfa, 0xcf],
+                [0xca, 0xfe, 0xba, 0xbe],
+                [0xbe, 0xba, 0xfe, 0xca],
+            ]
+            .iter()
+            .any(|magic| bytes.starts_with(magic));
+        return if native {
+            Ok(())
+        } else {
+            Err(failure(3, "indirect-or-unknown-link-input"))
+        };
     }
     let mut at = 8usize;
     while at < bytes.len() {
@@ -278,6 +339,48 @@ fn reject_lto(path: &Path) -> Result<()> {
 mod tests {
     use super::*;
     #[test]
+    fn trusted_local_policy_still_rejects_observed_file_replacement_before_execution() {
+        let root =
+            super::super::Staging::new(&std::env::temp_dir().join("xiao-obf-trusted-hash.exe"))
+                .unwrap();
+        let file = root.0.join("plugin");
+        std::fs::write(&file, b"fixed").unwrap();
+        let expected = file_digest(&file).unwrap();
+        let tools = Tools {
+            opt: root.0.join("must-not-execute"),
+            plugin: file.clone(),
+            linker: PathBuf::new(),
+            link_directories: vec![],
+            identity: Value::Null,
+            deadline: std::time::Instant::now() + std::time::Duration::from_secs(5),
+            checked_files: vec![(file.clone(), expected)],
+        };
+        assert!(tools.recheck().is_ok());
+        std::fs::write(&file, b"replaced").unwrap();
+        assert!(matches!(
+            tools.run(&root.0, &[], 4, "must-not-start"),
+            Err(crate::CodegenError::Obfuscation {
+                code: "X11-CLI-OBF-003",
+                stage: "tool-changed-before-or-after-execution"
+            })
+        ));
+    }
+    #[test]
+    fn linker_scripts_and_thin_archives_cannot_hide_unbound_inputs() {
+        let root = std::env::temp_dir().join(format!("xiao-link-indirect-{}", std::process::id()));
+        std::fs::create_dir_all(&root).unwrap();
+        let path = root.join("libtest.so");
+        for bytes in [
+            b"GROUP ( /mutable/lib.so )".as_slice(),
+            b"!<thin>\n".as_slice(),
+            b"--- !tapi-tbd".as_slice(),
+        ] {
+            std::fs::write(&path, bytes).unwrap();
+            assert!(reject_lto(&path).is_err());
+        }
+        std::fs::remove_dir_all(root).unwrap();
+    }
+    #[test]
     fn real_opt_invalid_ir_and_missing_registration_fail_closed() {
         let raw = if cfg!(target_os = "macos") {
             include_str!("macos.json")
@@ -302,6 +405,7 @@ mod tests {
         }
         let tools = Tools {
             opt,
+            checked_files: vec![],
             plugin: PathBuf::new(),
             linker: PathBuf::new(),
             link_directories: vec![],
@@ -355,6 +459,7 @@ mod tests {
     fn isolated_crashing_process_maps_to_pass_crash() {
         let tools = Tools {
             opt: std::env::current_exe().unwrap(),
+            checked_files: vec![],
             plugin: PathBuf::new(),
             linker: PathBuf::new(),
             link_directories: vec![],

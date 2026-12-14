@@ -33,6 +33,7 @@ pub use native_metadata::{
 pub mod obfuscation;
 /// 15A LLVM Pass 映射、开关和 Runtime 裁剪报告。
 mod optimization;
+/// 原生构建的显式混淆配置与工具注入描述；默认不启用，身份预检失败时禁止回退普通构建。
 pub use obfuscation::{ObfuscationBuild, ObfuscationConfig};
 /// 15B 可复现构建比较与差异白名单。
 mod reproducible;

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "finding": "R3",
+  "accepted_by": "星崽（发布责任人）",
+  "recorded_on": "2026-12-14",
+  "authorization": "本会话用户转达的书面接受；实现者记录，不代签独立复审",
+  "decision": "accept_path_toctou_under_trusted_local_build_assumption_for_23b",
+  "scope": {
+    "trusted": ["本地构建机", "由本地受信主体控制的工具、插件、依赖及输入目录"],
+    "excluded": ["远程构建服务", "多租户构建", "不可信构建机或可被不可信主体修改的目录"],
+    "path_toctou_between_validation_and_execution": "outside 23B threat model"
+  },
+  "conditions": [
+    "继续固定工具/插件/源码/补丁/依赖摘要，身份不符失败关闭",
+    "保留受保护路径检查为尽力防御，记录证明不足，不将其称为不可变执行保证",
+    "继续执行前后哈希，任何可观察内容变化失败关闭；不宣称可检测替换后恢复攻击",
+    "R1 辅助 IR 拒绝与 R2 实际链接内容绑定不因本接受而放宽",
+    "工具、依赖、来源、威胁模型或交付环境变化必须复审",
+    "独立复审报告结论不改，等待独立会话复核"
+  ],
+  "residual_risk": "high：路径可在校验与执行间被替换并恢复；尽力权限检查和前后哈希不能证明实际执行字节，依赖本地受信主体假设",
+  "release_authorized": false,
+  "full_23b_acceptance": false,
+  "independent_reassessment": "pending"
+}

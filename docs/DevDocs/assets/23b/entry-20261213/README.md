@@ -1,5 +1,9 @@
 # 23B-1 实现候选与 Windows 续跑
 
+当前R3政策：[星崽书面接受](review/r3-acceptance.json)仅适用于**受信本地构建环境**，不推广远程/多租户/不可信构建；CLI混淆入口已恢复，权限证明保留尽力检查、固定摘要及前后哈希保持，R1/R2限制不放宽。残余high、release_authorized=false；独立复审原结论不改，待复核。后文无条件入口关闭描述为接受前历史，当前边界见[整改增量](review-fixes.md)。
+
+当前独立复审整改：[R1–R4 修复与受限状态](review-fixes.md)。混淆辅助IR预检拒绝；链接输入须唯一解析并绑定文件内容；工具不可变性无法证明则拒绝。当前实验安装及CLI未验证的工具发现不开放成功路径，下面历史成功证据不能冒充本次安全收紧后的验收；仍非发布就绪。
+
 当前状态：[macOS 产品 CLI 成功回填](macos/README.md)，run `49156803838`/attempt1，product-arm64 与 macos-arm64 均 success；product_complete 和 real_opt_faults_complete 均 true，release_ready=false。下文“macOS 未执行/待 dispatch”均为历次修复历史，不代表当前实测状态。
 
 三平台有限产品证据现已具备：Windows [真实CLI三样本/身份/种子/缓存/失败关闭](windows-fix3-cli.json)及[三样本全矩阵](windows-three-product-matrix.json)；Linux [真实产品核心三样本/种子/缓存](linux-fix3-observer.json)及[全矩阵](linux-three-product-matrix.json)；macOS [真实CLI全矩阵与额外检查](macos/product.json)。Linux 本地证据入口是产品协议/driver，不冒充其全部已由CLI外壳运行；macOS已真实执行xiao build外壳。全物料缓存、产品端到端故障矩阵、独立复审仍未完成，性能留23C，不宣称发布就绪。

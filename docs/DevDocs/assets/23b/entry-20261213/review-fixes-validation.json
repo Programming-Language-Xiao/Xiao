@@ -1,0 +1,74 @@
+{
+  "scope": "actual core protocol request, no fake tool/plugin",
+  "records": [
+    {
+      "case": "directory",
+      "code": "X11-CLI-OBF-009",
+      "stage": "auxiliary-output-unsupported",
+      "old_exe_preserved": true
+    },
+    {
+      "case": "readonly",
+      "code": "X11-CLI-OBF-009",
+      "stage": "auxiliary-output-unsupported",
+      "old_exe_preserved": true
+    },
+    {
+      "case": "mutable-windows-package",
+      "code": "X11-CLI-OBF-003",
+      "stage": "immutable-package-proof-unavailable",
+      "old_exe_preserved": true
+    }
+  ],
+  "successful_obfuscation_after_hardening": false,
+  "full_fault_or_cache_matrix": false,
+  "actual_cli_records": [
+    {
+      "case": "directory",
+      "code": "X11-CLI-OBF-009",
+      "old_exe_preserved": true,
+      "process_exit": 64
+    },
+    {
+      "case": "readonly",
+      "code": "X11-CLI-OBF-009",
+      "old_exe_preserved": true,
+      "process_exit": 64
+    },
+    {
+      "case": "no-immutable-discovery",
+      "code": "X11-CLI-OBF-003",
+      "old_exe_preserved": true,
+      "process_exit": 70
+    }
+  ],
+  "checks": {
+    "windows_codegen": {
+      "passed": 15,
+      "ignored_child_process_fixtures": 2
+    },
+    "windows_driver": {
+      "passed": 4
+    },
+    "wsl_codegen": {
+      "passed": 15,
+      "ignored_child_process_fixtures": 2
+    },
+    "cli_protocol": {
+      "passed": 61,
+      "assertions": 338
+    },
+    "typecheck": "pass",
+    "fmt": "pass",
+    "clippy_windows_related_all_targets": "pass -D warnings",
+    "clippy_wsl_related_lib": "pass -D warnings",
+    "coverage_public": "6717/6717 (100%)",
+    "docs_usedocs_layout_diff": "pass"
+  },
+  "admission": {
+    "cli": "rejects before unverified discovery",
+    "windows_macos": "immutable proof unsupported: rejects",
+    "linux": "root-owned non-writable path and ancestors required; root/mutable experimental installations reject",
+    "full_success_path_revalidated": false
+  }
+}

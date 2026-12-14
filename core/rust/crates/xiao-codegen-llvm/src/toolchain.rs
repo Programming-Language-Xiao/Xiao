@@ -540,6 +540,10 @@ impl Toolchain {
         if !self.obfuscated_backend {
             return run_command(path, args, name);
         }
+        crate::obfuscation::require_immutable_tool(path)?;
+        let before = crate::obfuscation::digest(
+            &fs::read(path).map_err(|_| crate::obfuscation::failure(3, "backend-content"))?,
+        );
         let mut command = Command::new(path);
         command.args(args).env_clear();
         if let Some(parent) = path.parent() {
@@ -560,6 +564,14 @@ impl Toolchain {
                 .ok_or_else(|| crate::obfuscation::failure(7, "missing-deadline"))?,
             "backend-or-link",
         )?;
+        crate::obfuscation::require_immutable_tool(path)?;
+        if before
+            != crate::obfuscation::digest(
+                &fs::read(path).map_err(|_| crate::obfuscation::failure(3, "backend-content"))?,
+            )
+        {
+            return Err(crate::obfuscation::failure(3, "backend-changed"));
+        }
         Ok(CommandResult {
             tool: name.to_owned(),
             status: output.status,
@@ -702,6 +714,12 @@ impl Toolchain {
             obfuscated_object = Some(object);
         }
         if self.obfuscated_backend {
+            // Every startup/default library must be supplied as a content-bound
+            // explicit input; do not let the driver discover unrecorded SDK/CRT files.
+            args.push("-nostdlib".to_owned());
+            if target.object_format == ObjectFormat::Coff {
+                args.push("-Wl,/NODEFAULTLIB".to_owned());
+            }
             let linker = self
                 .obfuscated_linker
                 .as_ref()
@@ -810,7 +828,7 @@ impl Toolchain {
             }
             args.push(path_text(runtime_library));
             args.extend(self.native_static_libraries.iter().cloned());
-            if target.object_format == ObjectFormat::Coff {
+            if target.object_format == ObjectFormat::Coff && !self.obfuscated_backend {
                 args.push("-Wl,bcrypt.lib,advapi32.lib".to_owned());
                 if http_library.is_some() {
                     args.push(
@@ -818,7 +836,10 @@ impl Toolchain {
                             .to_owned(),
                     );
                 }
-            } else if target.object_format == ObjectFormat::MachO && http_library.is_some() {
+            } else if target.object_format == ObjectFormat::MachO
+                && http_library.is_some()
+                && !self.obfuscated_backend
+            {
                 args.push("-lresolv".to_owned());
             }
         }

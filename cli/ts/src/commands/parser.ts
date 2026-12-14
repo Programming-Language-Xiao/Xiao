@@ -399,6 +399,9 @@ function parseBuild(args: readonly string[], options: GlobalCliOptions): ParsedC
     throw new CliArgumentError("混淆需要原生 .xiao build 和至少一个 pass", "X11-CLI-OBF-001");
   }
   if (positional.length !== 1) throw new CliArgumentError("build 需要且只需要一个 .xiao 文件");
+  if (passes.size > 0 && llvmIrOutput !== null) {
+    throw new CliArgumentError("混淆构建暂不支持辅助 IR 输出", "X11-CLI-OBF-009");
+  }
   const file = positional[0];
   if (!file.toLowerCase().endsWith(".xiao")) throw new CliArgumentError("build 的输入必须是 .xiao 文件");
   if (xar && llvmIrOutput !== null) throw new CliArgumentError("build -xar 不支持 --emit-llvm");

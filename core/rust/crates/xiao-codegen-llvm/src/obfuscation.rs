@@ -10,10 +10,13 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU64, Ordering};
 
+mod inputs;
 pub(crate) mod process;
 #[cfg(test)]
 mod tests;
 mod tools;
+/// Shared protected-package admission for the isolated machine backend.
+pub(crate) use inputs::require_immutable as require_immutable_tool;
 
 /// Independent native identity and cache domain.
 pub const DOMAIN: &str = "xiao.obfuscation.v1";
@@ -364,6 +367,13 @@ fn publish(staged: &Path, output: &Path) -> Result<Vec<u8>> {
     Ok(bytes)
 }
 
+fn reject_auxiliary_output(path: Option<&Path>) -> Result<()> {
+    if path.is_some() {
+        return Err(failure(9, "auxiliary-output-unsupported"));
+    }
+    Ok(())
+}
+
 pub(crate) fn build(
     builder: &NativeBuild,
     request: &BuildRequest,
@@ -375,6 +385,7 @@ pub(crate) fn build(
         .as_ref()
         .ok_or_else(|| failure(1, "config"))?;
     let config = plan.config.clone().normalize()?;
+    reject_auxiliary_output(request.llvm_ir_output.as_deref())?;
     if plan.source_sha256.len() != 64 || !plan.source_sha256.bytes().all(|b| b.is_ascii_hexdigit())
     {
         return Err(failure(3, "source-identity"));
@@ -384,20 +395,6 @@ pub(crate) fn build(
     }
     let tools = tools::preflight(request, plan)?;
     let staging = Staging::new(&request.output)?;
-    if let Some(path) = &request.llvm_ir_output {
-        let absolute = |path: &Path| {
-            fs::canonicalize(path).ok().or_else(|| {
-                let parent = path
-                    .parent()
-                    .filter(|p| !p.as_os_str().is_empty())
-                    .unwrap_or(Path::new("."));
-                Some(fs::canonicalize(parent).ok()?.join(path.file_name()?))
-            })
-        };
-        if absolute(path).is_some() && absolute(path) == absolute(&request.output) {
-            return Err(failure(10, "auxiliary-aliases-executable"));
-        }
-    }
     let (input, startup) =
         isolate_startup(&canonical_ir(&super::build::native_link_text(&module)))?;
     let original_required = definitions(&input);
@@ -489,12 +486,14 @@ pub(crate) fn build(
     {
         return Err(failure(7, "ir-growth-or-size"));
     }
+    let (link_identity, resolved_link_args) =
+        tools::link_identity(request, &module, &tools.link_directories)?;
     let identity = json!({"domain":DOMAIN,"pipeline":"verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1", "parameters_version":1,
         "config":config, "tools":tools.identity, "codegen":crate::CODEGEN_VERSION,
         "source_sha256":plan.source_sha256,"core_sha256":file_digest(&std::env::current_exe().map_err(|_| failure(3,"core-identity"))?)?,
         "target":request.options.target.fingerprint_fields(), "optimization":request.options.optimization_level,
         "source_ir_sha256":digest(input.as_bytes()),"startup_sha256":digest(startup.as_bytes()),"excluded_startup":["main"],"optimization_removed":removed,"final_ir_sha256":digest(final_ir.as_bytes()), "report":changed,
-        "runtime_link_inputs":tools::link_identity(request, &module)?,"budget_policy":"23b-candidate-50x-64MiB-300s-1GiB-v1"});
+        "runtime_link_inputs":link_identity,"budget_policy":"23b-candidate-50x-64MiB-300s-1GiB-v1"});
     let key = digest(&serde_json::to_vec(&identity).map_err(|_| failure(10, "identity-encode"))?);
     module.text = final_ir.clone() + &identity_ir(&identity, request.options.target.object_format)?;
     fs::write(staging.0.join("embedded.ll"), &module.text)
@@ -514,6 +513,7 @@ pub(crate) fn build(
     staged.llvm_ir_output = None;
     staged.toolchain.obfuscation = None;
     staged.toolchain.obfuscated_backend = true;
+    staged.toolchain.native_static_libraries = resolved_link_args;
     staged.toolchain.obfuscation_deadline = Some(plan.deadline);
     staged.toolchain.obfuscated_linker = Some(tools.linker.clone());
     staged.toolchain.obfuscated_link_directories = tools.link_directories.clone();
@@ -556,6 +556,10 @@ pub(crate) fn build(
     }
     // Recheck all pinned files before publication. Tools must reside in a controlled directory.
     tools::preflight(request, plan)?;
+    if tools::link_identity(request, &artifact.module, &tools.link_directories)?.0 != link_identity
+    {
+        return Err(failure(3, "link-input-changed"));
+    }
     if std::time::Instant::now() >= plan.deadline {
         return Err(failure(7, "build-time"));
     }
@@ -566,10 +570,6 @@ pub(crate) fn build(
         .permissions();
     let published_bytes = publish(&artifact.executable, &request.output)?;
     artifact.executable = request.output.clone();
-    if let Some(path) = &request.llvm_ir_output {
-        // Optional, non-authoritative output cannot turn a completed publication into failure.
-        let _ = fs::write(path, final_ir);
-    }
     // Immutable cache entry; success record is part of one atomic directory publication.
     let cache_result = (|| -> Result<()> {
         if !cache.exists() {

@@ -179,6 +179,11 @@ describe("xiao 命令解析", () => {
 
 
 describe("23B obfuscation parser", () => {
+  test("rejects auxiliary IR before filesystem or tool access", () => {
+    for (const target of ["existing-directory", "readonly/output.ll"]) {
+      expect(() => parseArguments(["build", "main.xiao", "-fla", "--emit-llvm", target])).toThrow("X11-CLI-OBF-009");
+    }
+  });
   test("normalizes every nonempty set, order and repetitions at all O levels", () => {
     const passes = ["sub", "bcf", "fla"];
     for (let mask = 1; mask < 8; mask += 1) for (let level = 0; level < 4; level += 1) {

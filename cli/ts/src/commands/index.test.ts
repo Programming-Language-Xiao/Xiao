@@ -11,6 +11,29 @@ import { decodePayload, encodeFrame } from "../protocol/codec.ts";
 import { executeCommand } from "./index.ts";
 import { parseArguments } from "./parser.ts";
 
+test("trusted local obfuscation reaches tool discovery while invalid tools preserve old EXE", async () => {
+  const directory = await mkdtemp(join(tmpdir(), "xiao-obf-immutable-"));
+  const source = join(directory, "main.xiao");
+  const output = join(directory, "old.exe");
+  await writeFile(source, "print(1)\n");
+  await writeFile(output, "old executable");
+  let spawned = false;
+  try {
+    const result = await executeCommand(parseArguments(["build", source, "-fla", "-o", output, "--json"]), {
+      cwd: directory,
+      env: { PATH: "", XIAO_HOME: join(directory, "home"), XIAO_CLANG: "must-not-execute" },
+      spawnProcess: () => { spawned = true; throw new Error("core must not start"); },
+    });
+    expect(JSON.parse(result.stdout).code).toBe("X11-CLI-OBF-003");
+    // This is the existing discovery failure mapping, not an unconditional entry guard.
+    expect(JSON.parse(result.stdout).message).toBe("混淆构建预检失败");
+    expect(spawned).toBe(false);
+    expect(await readFile(output, "utf8")).toBe("old executable");
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
+});
+
 /** 为环境命令集成测试提供最小协议核心替身。 */
 class EnvironmentFakeCore extends EventEmitter {
   readonly stdin = new PassThrough();

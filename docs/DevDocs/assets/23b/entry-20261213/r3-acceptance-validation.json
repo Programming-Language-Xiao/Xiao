@@ -1,0 +1,25 @@
+{
+  "acceptance": "review/r3-acceptance.json",
+  "original_review_sha256": "e34275bd7cf8aa20289777326dea9364cec871899d56ae5fc70ec47afbb8d551",
+  "original_review_verdict": "restricted_handoff_to_23c",
+  "cli_entry": "unconditional guard removed; normal discovery/core path restored",
+  "R1": "auxiliary IR rejected OBF-009",
+  "R2": "content binding not relaxed; unresolved inputs reject",
+  "R3": "protected path proof retained best effort; missing paths and observed hash changes reject",
+  "tests": {
+    "cli_protocol": 61,
+    "assertions": 339,
+    "typescript": "pass",
+    "rust_codegen_passed": 15,
+    "rust_driver_passed": 4,
+    "trusted_local_additional_tests_windows": 2,
+    "trusted_local_additional_tests_wsl": 2,
+    "fmt": "pass",
+    "clippy": "pass -D warnings",
+    "public_coverage": "6717/6717 (100%)",
+    "docs_usedocs_layout_diff": "pass"
+  },
+  "successful_full_build_under_R2": "not revalidated; explicit link material/package requirements remain",
+  "release_authorized": false,
+  "commit_push": false
+}

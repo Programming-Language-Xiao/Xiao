@@ -88,6 +88,39 @@ fn obfuscation_core_rejects_invalid_configuration_before_source_or_tools() {
     }
 }
 
+#[test]
+fn obfuscation_auxiliary_ir_rejected_before_tools_preserves_old_output() {
+    let root = std::env::temp_dir().join(format!("xiao-obf-protocol-aux-{}", std::process::id()));
+    fs::create_dir_all(&root).unwrap();
+    let old = root.join("old.exe");
+    fs::write(&old, b"old executable").unwrap();
+    let directory = root.join("existing.ll");
+    fs::create_dir(&directory).unwrap();
+    let readonly = root.join("readonly.ll");
+    fs::write(&readonly, b"old IR").unwrap();
+    let original_permissions = fs::metadata(&readonly).unwrap().permissions();
+    let mut permissions = original_permissions.clone();
+    permissions.set_readonly(true);
+    fs::set_permissions(&readonly, permissions).unwrap();
+    for path in [&directory, &readonly] {
+        let request = serde_json::json!({"type":"build","request_id":"aux","protocol_version":PROTOCOL_VERSION,"core_version":CORE_VERSION,
+            "language_version":"0.1.0","runtime_version":"0.1.0","target":ProtocolTarget::host(),"optimization":{"level":0,"debug":false,"diagnostics":null},
+            "obfuscation":{"schema_version":1,"passes":["fla"],"seed":"1"},"source":{"module":"main","path":"main.xiao","text":"must not compile"},
+            "output":old,"llvm_ir_output":path,"toolchain":{"clang":"missing tool","llvm_as":null,"llc":null,"runtime_library":null,"native_static_libraries":[],"versions":{"clang":"unused","llvm_as":null,"llc":null}}});
+        let response =
+            serde_json::to_value(dispatch(serde_json::from_value(request).unwrap())).unwrap();
+        assert_eq!(response["error"]["code"], "X11-CLI-OBF-009");
+        assert_eq!(fs::read(&old).unwrap(), b"old executable");
+    }
+    assert_eq!(fs::read(&readonly).unwrap(), b"old IR");
+    assert!(directory.is_dir());
+    #[cfg(windows)]
+    {
+        fs::set_permissions(&readonly, original_permissions).unwrap();
+    }
+    fs::remove_dir_all(root).unwrap();
+}
+
 /// 读取数据层接纳后的快照，返回数组中的字符串。
 fn run_environment_values(snapshot: &EnvironmentSnapshot, name: &str) -> Vec<String> {
     let name = RuntimeValue::Str(StringHandle::new(name).unwrap());

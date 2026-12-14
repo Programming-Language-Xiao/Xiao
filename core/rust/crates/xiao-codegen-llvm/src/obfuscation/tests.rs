@@ -2,6 +2,39 @@
 use super::*;
 
 #[test]
+fn auxiliary_ir_is_rejected_without_touching_existing_or_unwritable_targets() {
+    let root = std::env::temp_dir().join(format!("xiao-obf-no-aux-{}", std::process::id()));
+    fs::create_dir_all(&root).unwrap();
+    let old = root.join("old.exe");
+    fs::write(&old, b"old executable").unwrap();
+    let directory = root.join("directory.ll");
+    fs::create_dir(&directory).unwrap();
+    let readonly = root.join("readonly.ll");
+    fs::write(&readonly, b"old IR").unwrap();
+    let original_permissions = fs::metadata(&readonly).unwrap().permissions();
+    let mut permissions = original_permissions.clone();
+    permissions.set_readonly(true);
+    fs::set_permissions(&readonly, permissions).unwrap();
+    for path in [&directory, &readonly, &root.join("absent-parent/output.ll")] {
+        assert!(matches!(
+            reject_auxiliary_output(Some(path)),
+            Err(CodegenError::Obfuscation {
+                code: "X11-CLI-OBF-009",
+                ..
+            })
+        ));
+    }
+    assert_eq!(fs::read(&old).unwrap(), b"old executable");
+    assert_eq!(fs::read(&readonly).unwrap(), b"old IR");
+    assert!(directory.is_dir());
+    #[cfg(windows)]
+    {
+        fs::set_permissions(&readonly, original_permissions).unwrap();
+    }
+    fs::remove_dir_all(root).unwrap();
+}
+
+#[test]
 #[ignore = "only launched by the isolated crash mapping test"]
 fn crash_fixture() {
     std::process::abort();

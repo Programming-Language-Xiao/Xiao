@@ -189,6 +189,15 @@ fn prepare_build(request_id: &str, inputs: BuildInputs) -> Result<BuildPlan, Pro
         .map_err(|error| {
             native_build_error_response(request_id.to_owned(), NativeDriverError::Backend(error))
         })?;
+    if obfuscation.is_some() && llvm_ir_output.is_some() {
+        return Err(native_build_error_response(
+            request_id.to_owned(),
+            NativeDriverError::Backend(xiao_codegen_llvm::CodegenError::Obfuscation {
+                code: "X11-CLI-OBF-009",
+                stage: "auxiliary-output-unsupported",
+            }),
+        ));
+    }
     if obfuscation.is_some()
         && source
             .path
@@ -214,6 +223,18 @@ fn prepare_build(request_id: &str, inputs: BuildInputs) -> Result<BuildPlan, Pro
             NativeDriverError::Backend(xiao_codegen_llvm::CodegenError::Obfuscation {
                 code: "X11-CLI-OBF-009",
                 stage: "multifile-consistency-required",
+            }),
+        ));
+    }
+    if obfuscation.is_some()
+        && toolchain_spec.runtime_library.is_some()
+        && toolchain_spec.native_static_libraries.is_empty()
+    {
+        return Err(native_build_error_response(
+            request_id.to_owned(),
+            NativeDriverError::Backend(xiao_codegen_llvm::CodegenError::Obfuscation {
+                code: "X11-CLI-OBF-003",
+                stage: "unbound-rustc-native-library-probe",
             }),
         ));
     }

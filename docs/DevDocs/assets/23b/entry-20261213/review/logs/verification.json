@@ -1,0 +1,134 @@
+{
+  "head": "dc030c73de1c7fe6f48a68c5eb88188da77d92ff",
+  "evidence_files_read": 196,
+  "source": {
+    "count": 282,
+    "observation_patch_matches": true,
+    "manifest_matches": true,
+    "tree_matches": true,
+    "changed": [
+      "BogusControlFlow.cpp",
+      "Flattening.cpp",
+      "ObfReport.cpp",
+      "Substitution.cpp",
+      "include/llvm/Transforms/Obfuscator.h",
+      "include/llvm/Transforms/Obfuscator/ObfReport.h"
+    ],
+    "local_materialized_mismatches": []
+  },
+  "matrices": {
+    "windows-three-product-matrix.json": {
+      "rows": 96,
+      "plain": 12,
+      "obfuscated_success": 31,
+      "codes": {
+        "X11-CLI-OBF-008": 48,
+        "X11-CLI-OBF-007": 5
+      },
+      "success_without_semantic_equal": [],
+      "rejection_without_old_preserved": []
+    },
+    "linux-three-product-matrix.json": {
+      "rows": 96,
+      "plain": 12,
+      "obfuscated_success": 31,
+      "codes": {
+        "X11-CLI-OBF-008": 48,
+        "X11-CLI-OBF-007": 5
+      },
+      "success_without_semantic_equal": [],
+      "rejection_without_old_preserved": []
+    },
+    "macos/product.json": {
+      "rows": 96,
+      "plain": 12,
+      "obfuscated_success": 27,
+      "codes": {
+        "X11-CLI-OBF-008": 48,
+        "X11-CLI-OBF-007": 9
+      },
+      "success_without_semantic_equal": [],
+      "rejection_without_old_preserved": []
+    }
+  },
+  "equivalence": {
+    "windows": {
+      "rows": 28,
+      "identical": 28
+    },
+    "linux": {
+      "rows": 28,
+      "identical": 28
+    }
+  },
+  "macos_import": [
+    {
+      "path": "product.json",
+      "matches": true
+    },
+    {
+      "path": "verdict.json",
+      "matches": true
+    },
+    {
+      "path": "real-opt-faults.json",
+      "matches": true
+    },
+    {
+      "path": "run.json",
+      "matches": true
+    },
+    {
+      "path": "host.json",
+      "matches": true
+    },
+    {
+      "path": "linker-identity.json",
+      "matches": true
+    },
+    {
+      "path": "dependencies.json",
+      "matches": true
+    },
+    {
+      "path": "dependency-roots.json",
+      "matches": true
+    },
+    {
+      "path": "compiled-macos-manifest.json",
+      "matches": true
+    },
+    {
+      "path": "fixed-runtime-formula-closure.json",
+      "matches": true
+    },
+    {
+      "path": "brew-dependency-scope.json",
+      "matches": true
+    },
+    {
+      "path": "materialization-identity.json",
+      "matches": true
+    },
+    {
+      "path": "source-identity.json",
+      "matches": true
+    },
+    {
+      "path": "lld-library-ownership.json",
+      "matches": true
+    },
+    {
+      "path": "observer-tools-before-build.json",
+      "matches": true
+    },
+    {
+      "path": "resource-tests.log",
+      "matches": true
+    },
+    {
+      "path": "artifact-manifest.json",
+      "matches": true
+    }
+  ]
+}

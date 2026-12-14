@@ -433,6 +433,8 @@ async function executeBuild(command: Extract<ParsedCommand, { kind: "build" }>, 
     if (command.obfuscation !== undefined && normalizedOptimization.allowLto) {
       return renderCliError(new CliCommandError("X11-CLI-OBF-009", "混淆不允许 LTO", CLI_EXIT_CODES.infrastructure), options);
     }
+    // 23B discovery runs only under the accepted trusted local build assumption;
+    // core still validates pinned content and checks hashes before/after execution.
     const toolchain = await discoverToolchainWithMetadata({
       cwd,
       env: context.env,
