@@ -38,6 +38,8 @@ Windows测量独立测试进程峰值WorkingSet/PeakWorkingSet，构造接近上
 
 23C-2A 本地 Windows/WSL 完整矩阵、SUB/三 pass 调查与未覆盖范围见[语义回执](assets/23c/entry-20261214/semantics/README.md)。执行 complete 与成功覆盖分别统计，不把预算/零生效拒绝算成成功。
 
+23C-2B-1 macOS新语料实际CLI入口与预期拒绝合同见[macOS语义入口](assets/23c/entry-20261215/macos-semantics/README.md)，本机仅合同检查，待中枢push后dispatch，不声明macOS通过。
+
 三平台O0..O3 × 空集合/FLA/BCF/SUB/三pass，共60个平台配置，再乘语料。每格保存plain/obf stdout/stderr原字节、exit、结构化错误码/优先级、逐函数eligible/changed/skipped。语料覆盖算术/控制流、能力负例与零宿主副作用、取消/超时/close竞争/drain/资源归零、受控HTTP/TLS成功与证书/验证失败；复用冻结B8断言，不改Runtime。
 
 至少一例原生教程三pass全部实际生效且逐字输出与exit相同。SUB必须构造实际可替换算术，保留pre/post IR与计数/机器码；macOS历史SUB零生效先对比优化前后IR及pass限制，区分样本结构与实现限制，禁止降低覆盖要求或改统计冒充生效。脚本/HTTP/TLS测试服务仅本机受控，无公网依赖。

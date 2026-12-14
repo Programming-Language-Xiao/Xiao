@@ -1,0 +1,155 @@
+{
+  "scope": "synthetic verdict and workflow/policy contracts only",
+  "initial_cells": 32,
+  "expected_repeat_cells": 17,
+  "expected_total_builds": 49,
+  "invalid_rejections_blocked": [
+    "old_preserved",
+    "no_new_ir",
+    "no_success_cache",
+    "repeat",
+    "code",
+    "stage",
+    "expected_code"
+  ],
+  "verdict_fixtures": [
+    {
+      "case": "legacy",
+      "exit": 0,
+      "verdict": {
+        "product_complete": true,
+        "real_opt_faults_complete": true,
+        "http_complete": false,
+        "http_required": false,
+        "semantics_complete": false,
+        "semantics_required": false,
+        "all_required_probes_complete": true,
+        "release_ready": false,
+        "independent_review": "pending"
+      }
+    },
+    {
+      "case": "legacy-http",
+      "exit": 0,
+      "verdict": {
+        "product_complete": true,
+        "real_opt_faults_complete": true,
+        "http_complete": true,
+        "http_required": true,
+        "semantics_complete": false,
+        "semantics_required": false,
+        "all_required_probes_complete": true,
+        "release_ready": false,
+        "independent_review": "pending"
+      }
+    },
+    {
+      "case": "missing-semantics",
+      "exit": 1,
+      "verdict": {
+        "product_complete": true,
+        "real_opt_faults_complete": true,
+        "http_complete": true,
+        "http_required": true,
+        "semantics_complete": false,
+        "semantics_required": true,
+        "all_required_probes_complete": false,
+        "release_ready": false,
+        "independent_review": "pending"
+      }
+    },
+    {
+      "case": "partial-semantics",
+      "exit": 1,
+      "verdict": {
+        "product_complete": true,
+        "real_opt_faults_complete": true,
+        "http_complete": true,
+        "http_required": true,
+        "semantics_complete": false,
+        "semantics_required": true,
+        "all_required_probes_complete": false,
+        "release_ready": false,
+        "independent_review": "pending"
+      }
+    },
+    {
+      "case": "complete",
+      "exit": 0,
+      "verdict": {
+        "product_complete": true,
+        "real_opt_faults_complete": true,
+        "http_complete": true,
+        "http_required": true,
+        "semantics_complete": true,
+        "semantics_required": true,
+        "all_required_probes_complete": true,
+        "release_ready": false,
+        "independent_review": "pending"
+      }
+    },
+    {
+      "case": "missing-http",
+      "exit": 1,
+      "verdict": {
+        "product_complete": true,
+        "real_opt_faults_complete": true,
+        "http_complete": false,
+        "http_required": true,
+        "semantics_complete": true,
+        "semantics_required": true,
+        "all_required_probes_complete": false,
+        "release_ready": false,
+        "independent_review": "pending"
+      }
+    },
+    {
+      "case": "missing-product",
+      "exit": 1,
+      "verdict": {
+        "product_complete": false,
+        "real_opt_faults_complete": true,
+        "http_complete": true,
+        "http_required": true,
+        "semantics_complete": true,
+        "semantics_required": true,
+        "all_required_probes_complete": false,
+        "release_ready": false,
+        "independent_review": "pending"
+      }
+    },
+    {
+      "case": "missing-faults",
+      "exit": 1,
+      "verdict": {
+        "product_complete": true,
+        "real_opt_faults_complete": false,
+        "http_complete": true,
+        "http_required": true,
+        "semantics_complete": true,
+        "semantics_required": true,
+        "all_required_probes_complete": false,
+        "release_ready": false,
+        "independent_review": "pending"
+      }
+    },
+    {
+      "case": "semantics-only-option",
+      "exit": 0,
+      "verdict": {
+        "product_complete": true,
+        "real_opt_faults_complete": true,
+        "http_complete": false,
+        "http_required": false,
+        "semantics_complete": true,
+        "semantics_required": true,
+        "all_required_probes_complete": true,
+        "release_ready": false,
+        "independent_review": "pending"
+      }
+    }
+  ],
+  "legacy_initialize": true,
+  "passed": true,
+  "macos_executed": false
+}
