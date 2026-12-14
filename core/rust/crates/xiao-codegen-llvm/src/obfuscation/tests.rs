@@ -53,7 +53,19 @@ fn budget_fixture() {
                     *byte = 1;
                 }
                 pages.push(page);
-                std::thread::sleep(std::time::Duration::from_millis(1));
+            }
+            // Keep the over-limit working set active long enough for RSS sampling,
+            // including macOS under memory pressure; do not just retain cold pages.
+            let hold_until = std::time::Instant::now() + std::time::Duration::from_secs(8);
+            while std::time::Instant::now() < hold_until {
+                for page in &mut pages {
+                    for byte in page.iter_mut().step_by(4096) {
+                        *byte = std::hint::black_box(*byte).wrapping_add(1);
+                    }
+                    std::hint::black_box(&mut *page);
+                }
+                std::hint::black_box(&pages);
+                std::thread::sleep(std::time::Duration::from_millis(50));
             }
             std::hint::black_box(&pages);
         }

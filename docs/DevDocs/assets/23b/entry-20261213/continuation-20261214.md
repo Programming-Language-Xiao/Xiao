@@ -1,5 +1,15 @@
 # 23B-1：只观测统计与临时候选预算续批
 
+## macOS run 49196489860 内存夹具驻留窗口修复
+
+中枢提供的 resource-tests.log 显示仅 `process_budget_terminates_and_reaps_timeout_and_memory` 的 memory 分支未触发预算：1200 MiB 分配后立即退出，夹具正常结束约10.06秒；早前 macOS 同监控实现曾通过。根因判断为测试夹具爬升慢且超限驻留窗口过窄，压力下压缩/换页及RSS采样时序可能错过；不是已证明的R1/R2/R3产品逻辑回归，也不能以本地测试保证macOS RSS必定达到阈值。
+
+最小修复仅在 tests.rs：仍分配1200个1 MiB缓冲并每4096字节实际写入，移除逐缓冲1 ms等待；分配完成后至少8秒循环重写每个页面触点，black_box防优化，每轮sleep50 ms。保留1200 MiB工作集并持续重触，扩大被监控器观测到的超限窗口。`process.rs`、1 GiB/64 MiB限额、20秒测试deadline、终止/收割与OBF-007断言均未改。Mac压力下的实际RSS仍须中枢重跑，不能承诺消除所有调度/压缩不确定性。
+
+Windows本地原始结果：[fmt](budget-fixture-fix/fmt.log)退出0；[指定lib/tests clippy -D warnings](budget-fixture-fix/clippy.log)退出0；[obfuscation测试](budget-fixture-fix/obfuscation-tests.log)16通过、2个子进程夹具ignored、0失败；预算测试额外连续三次均通过：[第1次](budget-fixture-fix/budget-repeat-1.log)0.43秒、[第2次](budget-fixture-fix/budget-repeat-2.log)0.42秒、[第3次](budget-fixture-fix/budget-repeat-3.log)0.43秒。父测试仍严格要求OBF-007。另[单独执行内存夹具](budget-fixture-fix/residency.log)正常完成8.35秒，低于15秒目标及20秒deadline，验证保持阶段确实运行；该单独运行不是预算断言的替代。
+
+macOS修复后结果尚未执行，等待中枢重新dispatch回填。本次不改冻结契约/ABI/registry/根README，不commit/push。
+
 最新回填：[macOS 产品CLI证据](macos/README.md)，run49156803838/attempt1/HEAD044c464e662967584a353de8213a38ee9dcb8c38。product/macos jobs均success，product_complete=true、real_opt_faults_complete=true、release_ready=false；本页后文“macOS未执行”保留为此前时点记录，已由该成功证据更新。
 
 Windows真实CLI三样本和Linux真实产品协议矩阵已有本目录证据；macOS新增真实CLI三样本×七集合×O0–O3：27混淆成功、48零生效拒绝、9预算拒绝，另12普通基线；成功输出/错误码/exit逐字节一致，seed/缓存/身份读回及失败关闭额外9项完成，真实opt故障4项完成。仅形成三平台有限产品实现证据，不能替代全物料cache miss/hit、配套身份接纳后的故障插件端到端矩阵或独立复审；正式性能仍留23C。
