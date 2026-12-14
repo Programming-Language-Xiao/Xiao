@@ -1,0 +1,53 @@
+{
+  "scope": "actual-xiao-build-cli",
+  "core_sha256": "a1799fb05f9faed9a5bd34d28f7a056c0bd99fd1abce6c61853a076598ba6559",
+  "runtime_sha256": "8323de7d2d56110d5ae85aa7a24c52f011fa694ef763425db58777d0ceee3f7d",
+  "records": [
+    {
+      "case": "runtime-variant-plain",
+      "level": 0,
+      "passes": [],
+      "exit": 0,
+      "code": null,
+      "stage": null,
+      "stdout_hex": "300a300a310a310a",
+      "stderr_hex": "",
+      "runtime_exit": 0
+    },
+    {
+      "case": "runtime-variant-initial",
+      "level": 0,
+      "passes": [
+        "fla"
+      ],
+      "exit": 0,
+      "code": null,
+      "stage": null,
+      "semantic_equal": true,
+      "exe_sha256": "a7d56fae4d57c5df27fef8b60c428d12e67e85fe7a270eda3215ab39e412fc06",
+      "identity_readback": true,
+      "cache_hit": false,
+      "stdout_hex": "300a300a310a310a",
+      "stderr_hex": "",
+      "runtime_exit": 0
+    },
+    {
+      "case": "runtime-variant-repeat",
+      "level": 0,
+      "passes": [
+        "fla"
+      ],
+      "exit": 0,
+      "code": null,
+      "stage": null,
+      "semantic_equal": true,
+      "exe_sha256": "a7d56fae4d57c5df27fef8b60c428d12e67e85fe7a270eda3215ab39e412fc06",
+      "identity_readback": true,
+      "cache_hit": true,
+      "stdout_hex": "300a300a310a310a",
+      "stderr_hex": "",
+      "runtime_exit": 0
+    }
+  ],
+  "complete": true
+}

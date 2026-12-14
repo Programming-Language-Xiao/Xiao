@@ -1,0 +1,29 @@
+{
+  "scope": "actual-xiao-build-cli",
+  "core_sha256": "a032271c8c9443e80a75fe8e06ac4aa6714c004d7610dfe7a5617c45a8235fa6",
+  "runtime_sha256": "359d8ba88fb7e11217b48f01e64519f5c6ea202e87cadf72f0df4b3ef993708e",
+  "records": [
+    {
+      "case": "linker-plain",
+      "level": 0,
+      "passes": [],
+      "exit": 0,
+      "code": null,
+      "stage": null,
+      "stdout_hex": "300a300a310a310a",
+      "stderr_hex": "",
+      "runtime_exit": 0
+    },
+    {
+      "case": "linker-initial",
+      "level": 0,
+      "passes": [
+        "fla"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-003",
+      "stage": "unexpected-driver-link-command"
+    }
+  ],
+  "complete": false
+}

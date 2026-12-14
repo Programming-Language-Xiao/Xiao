@@ -1,0 +1,54 @@
+{
+  "records": [
+    {
+      "case": "opt",
+      "status": "success",
+      "version_full_stdout_equal": true,
+      "base_material_sha256": "60d43cb8f7e6110cac88a988e3f0c1ea89963e1d9614e3e517de94ecf6fb6a53",
+      "version_banner_equal": true,
+      "variant_material_sha256": "d11a0b3e66fd3eaf6ab4b916cc57245fa05628791d6e92fbec5b41dcf697b573",
+      "manifest_sha256": "71f61500f313990e43041893fbb3e0c7ead2eaf0486c405bee5e688088268967",
+      "core_sha256": "a9433f6723c64647a40f9e7fefb17774ec4faab1de87a373e8b917a87f5639b6",
+      "scope": "matched compiled manifest actual CLI",
+      "restored_original_core_hit": true,
+      "core_sha_confounds_material_only_causality": true
+    },
+    {
+      "case": "clang",
+      "status": "failed",
+      "version_full_stdout_equal": false,
+      "base_material_sha256": "91be9fca29b5750b4e407f530cc81b4f29783721a1818fdd14a288c78ef164d8",
+      "version_banner_equal": true,
+      "variant_material_sha256": "8a5b603948b3589cd8f4fbe251ba9250a853cb7f933e237bbfc42c0fa6a143f3",
+      "manifest_sha256": "80151681d4d6e65681438d1d1c14132915424d9eb931b6aa00733e4d4e699253",
+      "core_sha256": "0370ac1c68670d2568424b4411873e93fc49636a08ec3d3feffb0da1986222c0",
+      "error": "('clang-cli', 1, b'Traceback (most recent call last):\\r\\n  File \"D:\\\\project\\\\Xiao\\\\Xiao\\\\docs\\\\DevDocs\\\\assets\\\\23c\\\\entry-20261214\\\\r4\\\\probe-material-cli.py\", line 73, in <module>\\r\\n    if __name__==\"__main__\":main()\\r\\n                            ^^^^^^\\r\\n  File \"D:\\\\project\\\\Xiao\\\\Xiao\\\\docs\\\\DevDocs\\\\assets\\\\23c\\\\entry-20261214\\\\r4\\\\probe-material-cli.py\", line 68, in main\\r\\n    first=build(\"control\",0,[\"fla\"],label=a.label+\"-initial\")\\r\\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\r\\n  File \"D:\\\\project\\\\Xiao\\\\Xiao\\\\docs\\\\DevDocs\\\\assets\\\\23c\\\\entry-20261214\\\\r4\\\\probe-material-cli.py\", line 42, in build\\r\\n    assert row[\"code\"] in (expect or [\"X11-CLI-OBF-007\",\"X11-CLI-OBF-008\"]),parsed\\r\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\r\\nAssertionError: {\\'type\\': \\'error\\', \\'request_id\\': \\'build-mxn8ss69-4vk5l43e\\', \\'error\\': {\\'code\\': \\'X11-CLI-OBF-003\\', \\'message_id\\': \\'x11.driver.native_build\\', \\'message\\': \\'\\xbb\\xec\\xcf\\xfd\\xb9\\xb9\\xbd\\xa8\\xca\\xa7\\xb0\\xdc\\xa3\\xbb\\xb1\\xbe\\xb4\\xce\\xce\\xb4\\xb1\\xa8\\xb8\\xe6\\xb7\\xa2\\xb2\\xbc\\xb3\\xc9\\xb9\\xa6\\', \\'text\\': \\'\\xbb\\xec\\xcf\\xfd\\xb9\\xb9\\xbd\\xa8\\xca\\xa7\\xb0\\xdc\\xa3\\xbb\\xb1\\xbe\\xb4\\xce\\xce\\xb4\\xb1\\xa8\\xb8\\xe6\\xb7\\xa2\\xb2\\xbc\\xb3\\xc9\\xb9\\xa6\\', \\'phase\\': \\'tool-digest\\', \\'next_step\\': None, \\'details\\': {}}, \\'report\\': None, \\'exit_code\\': 2}\\r\\n')"
+    },
+    {
+      "case": "llc",
+      "status": "success",
+      "version_full_stdout_equal": true,
+      "base_material_sha256": "4d15eb965545a7f487936ac9597c4476830663f36331e01aa7b629d400d8a7c8",
+      "version_banner_equal": true,
+      "variant_material_sha256": "05d78deb5c82c2440d5391517c2ccedef5b265f9198393fc052bb35cabdefa11",
+      "manifest_sha256": "813e4a5646ac23e6227424c726cd709c4c5aba8633bd90e7dcf937d61a05b037",
+      "core_sha256": "a87d1f6accf29fc0b268214339e13123841bb9c4e0a7e048ff45440ddc01573d",
+      "scope": "matched compiled manifest actual CLI",
+      "restored_original_core_hit": true,
+      "core_sha_confounds_material_only_causality": true
+    },
+    {
+      "case": "linker",
+      "status": "failed",
+      "version_full_stdout_equal": true,
+      "base_material_sha256": "2e75d9e8845917c36f73233d0fc6b3f7fca6d6e0423ed452dc54ede81feb9a6c",
+      "version_banner_equal": true,
+      "variant_material_sha256": "9ef8b07860bf4707fbe5aaf9171dda4867f7b9998859d80824acc4878160529b",
+      "manifest_sha256": "e9496ba97de738fb94284c54a19ddd4444946f429597fadcd6332f7b1492ee83",
+      "core_sha256": "a032271c8c9443e80a75fe8e06ac4aa6714c004d7610dfe7a5617c45a8235fa6",
+      "error": "('linker-cli', 1, b'Traceback (most recent call last):\\r\\n  File \"D:\\\\project\\\\Xiao\\\\Xiao\\\\docs\\\\DevDocs\\\\assets\\\\23c\\\\entry-20261214\\\\r4\\\\probe-material-cli.py\", line 73, in <module>\\r\\n    if __name__==\"__main__\":main()\\r\\n                            ^^^^^^\\r\\n  File \"D:\\\\project\\\\Xiao\\\\Xiao\\\\docs\\\\DevDocs\\\\assets\\\\23c\\\\entry-20261214\\\\r4\\\\probe-material-cli.py\", line 68, in main\\r\\n    first=build(\"control\",0,[\"fla\"],label=a.label+\"-initial\")\\r\\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\r\\n  File \"D:\\\\project\\\\Xiao\\\\Xiao\\\\docs\\\\DevDocs\\\\assets\\\\23c\\\\entry-20261214\\\\r4\\\\probe-material-cli.py\", line 42, in build\\r\\n    assert row[\"code\"] in (expect or [\"X11-CLI-OBF-007\",\"X11-CLI-OBF-008\"]),parsed\\r\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\r\\nAssertionError: {\\'type\\': \\'error\\', \\'request_id\\': \\'build-mxn92liz-1x91kon2\\', \\'error\\': {\\'code\\': \\'X11-CLI-OBF-003\\', \\'message_id\\': \\'x11.driver.native_build\\', \\'message\\': \\'\\xbb\\xec\\xcf\\xfd\\xb9\\xb9\\xbd\\xa8\\xca\\xa7\\xb0\\xdc\\xa3\\xbb\\xb1\\xbe\\xb4\\xce\\xce\\xb4\\xb1\\xa8\\xb8\\xe6\\xb7\\xa2\\xb2\\xbc\\xb3\\xc9\\xb9\\xa6\\', \\'text\\': \\'\\xbb\\xec\\xcf\\xfd\\xb9\\xb9\\xbd\\xa8\\xca\\xa7\\xb0\\xdc\\xa3\\xbb\\xb1\\xbe\\xb4\\xce\\xce\\xb4\\xb1\\xa8\\xb8\\xe6\\xb7\\xa2\\xb2\\xbc\\xb3\\xc9\\xb9\\xa6\\', \\'phase\\': \\'unexpected-driver-link-command\\', \\'next_step\\': None, \\'details\\': {}}, \\'report\\': None, \\'exit_code\\': 2}\\r\\n')"
+    }
+  ],
+  "complete": true,
+  "release_authorized": false
+}

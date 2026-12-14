@@ -1,0 +1,32 @@
+{
+  "scope": "actual-xiao-build-cli",
+  "core_sha256": "11317fd067e74e10ac71ec483ac99dfb3bc04ed3132e243e3a8eec7de4248eb7",
+  "runtime_sha256": "359d8ba88fb7e11217b48f01e64519f5c6ea202e87cadf72f0df4b3ef993708e",
+  "records": [
+    {
+      "case": "registration-plain",
+      "level": 0,
+      "passes": [],
+      "exit": 0,
+      "code": null,
+      "stage": null,
+      "stdout_hex": "300a300a310a310a",
+      "stderr_hex": "",
+      "runtime_exit": 0
+    },
+    {
+      "case": "registration",
+      "level": 0,
+      "passes": [
+        "fla"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-004",
+      "stage": "obfuscation",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_new_success_cache": true
+    }
+  ],
+  "complete": true
+}

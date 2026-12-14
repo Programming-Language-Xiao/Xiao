@@ -1,0 +1,177 @@
+{
+  "scope": "actual-xiao-build-cli",
+  "core_sha256": "e88c892aa723f3d86f55473b387371b13df106c670ccc99b3ffad38fcd88a74d",
+  "records": [
+    {
+      "case": "transaction-baseline",
+      "exit": 0,
+      "response": {
+        "type": "result",
+        "request_id": "build-mxn7dhe3-vjnrrnv7",
+        "operation": "build",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": {
+          "kind": "obfuscation",
+          "value": "{\"cache_hit\":true,\"domain\":\"xiao.obfuscation.v1\",\"identity_sha256\":\"fbda14be146f0fde57226098be33b9113d8d9759b01422d91a94b5a2d68d1a8b\",\"parameters_version\":1,\"passes\":[\"fla\"],\"pipeline\":\"verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1\",\"published\":true}"
+        },
+        "artifact": null
+      },
+      "old_sha256": null,
+      "new_sha256": "45e3ac66310f41ff3824f98b1ccbaa2de0d7fce6857b740fe46511d4597d03c8",
+      "cache_before": [
+        "65f318af52b7699a9ba4e8294c481c5361249b1bd835cb29902545434b98b32d",
+        "fbda14be146f0fde57226098be33b9113d8d9759b01422d91a94b5a2d68d1a8b"
+      ],
+      "cache_after": [
+        "65f318af52b7699a9ba4e8294c481c5361249b1bd835cb29902545434b98b32d",
+        "fbda14be146f0fde57226098be33b9113d8d9759b01422d91a94b5a2d68d1a8b"
+      ],
+      "status": "success",
+      "runtime_exit": 0,
+      "stdout_hex": "300a300a310a310a",
+      "stderr_hex": ""
+    },
+    {
+      "case": "transaction-directory",
+      "exit": 2,
+      "response": {
+        "type": "error",
+        "request_id": "build-mxn7e6k7-h5c2oof4",
+        "error": {
+          "code": "X11-CLI-OBF-010",
+          "message_id": "x11.driver.native_build",
+          "message": "\u6df7\u6dc6\u6784\u5efa\u5931\u8d25\uff1b\u672c\u6b21\u672a\u62a5\u544a\u53d1\u5e03\u6210\u529f",
+          "text": "\u6df7\u6dc6\u6784\u5efa\u5931\u8d25\uff1b\u672c\u6b21\u672a\u62a5\u544a\u53d1\u5e03\u6210\u529f",
+          "phase": "atomic-publish",
+          "next_step": null,
+          "details": {}
+        },
+        "report": null,
+        "exit_code": 2
+      },
+      "old_sha256": null,
+      "new_sha256": null,
+      "cache_before": [
+        "65f318af52b7699a9ba4e8294c481c5361249b1bd835cb29902545434b98b32d",
+        "fbda14be146f0fde57226098be33b9113d8d9759b01422d91a94b5a2d68d1a8b"
+      ],
+      "cache_after": [
+        "65f318af52b7699a9ba4e8294c481c5361249b1bd835cb29902545434b98b32d",
+        "fbda14be146f0fde57226098be33b9113d8d9759b01422d91a94b5a2d68d1a8b"
+      ],
+      "status": "rejected",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_success_cache": true
+    },
+    {
+      "case": "transaction-stale-recovery",
+      "exit": 0,
+      "response": {
+        "type": "result",
+        "request_id": "build-mxn7etv5-7r4zf6qm",
+        "operation": "build",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": {
+          "kind": "obfuscation",
+          "value": "{\"cache_hit\":true,\"domain\":\"xiao.obfuscation.v1\",\"identity_sha256\":\"fbda14be146f0fde57226098be33b9113d8d9759b01422d91a94b5a2d68d1a8b\",\"parameters_version\":1,\"passes\":[\"fla\"],\"pipeline\":\"verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1\",\"published\":true}"
+        },
+        "artifact": null
+      },
+      "old_sha256": "45e3ac66310f41ff3824f98b1ccbaa2de0d7fce6857b740fe46511d4597d03c8",
+      "new_sha256": "45e3ac66310f41ff3824f98b1ccbaa2de0d7fce6857b740fe46511d4597d03c8",
+      "cache_before": [
+        "65f318af52b7699a9ba4e8294c481c5361249b1bd835cb29902545434b98b32d",
+        "fbda14be146f0fde57226098be33b9113d8d9759b01422d91a94b5a2d68d1a8b"
+      ],
+      "cache_after": [
+        "65f318af52b7699a9ba4e8294c481c5361249b1bd835cb29902545434b98b32d",
+        "fbda14be146f0fde57226098be33b9113d8d9759b01422d91a94b5a2d68d1a8b"
+      ],
+      "status": "success",
+      "runtime_exit": 0,
+      "stdout_hex": "300a300a310a310a",
+      "stderr_hex": ""
+    },
+    {
+      "case": "same-output-two-cli",
+      "status": "success",
+      "results": [
+        {
+          "exit": 0,
+          "response": {
+            "type": "result",
+            "request_id": "build-mxn7fhl3-7mf0dfld",
+            "operation": "build",
+            "exit_code": 0,
+            "exit_name": "success",
+            "diagnostics": [],
+            "report": null,
+            "events": [],
+            "metrics": null,
+            "value": {
+              "kind": "obfuscation",
+              "value": "{\"cache_hit\":true,\"domain\":\"xiao.obfuscation.v1\",\"identity_sha256\":\"fbda14be146f0fde57226098be33b9113d8d9759b01422d91a94b5a2d68d1a8b\",\"parameters_version\":1,\"passes\":[\"fla\"],\"pipeline\":\"verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1\",\"published\":true}"
+            },
+            "artifact": null
+          }
+        },
+        {
+          "exit": 0,
+          "response": {
+            "type": "result",
+            "request_id": "build-mxn7fhl4-axbuxvnz",
+            "operation": "build",
+            "exit_code": 0,
+            "exit_name": "success",
+            "diagnostics": [],
+            "report": null,
+            "events": [],
+            "metrics": null,
+            "value": {
+              "kind": "obfuscation",
+              "value": "{\"cache_hit\":true,\"domain\":\"xiao.obfuscation.v1\",\"identity_sha256\":\"fbda14be146f0fde57226098be33b9113d8d9759b01422d91a94b5a2d68d1a8b\",\"parameters_version\":1,\"passes\":[\"fla\"],\"pipeline\":\"verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1\",\"published\":true}"
+            },
+            "artifact": null
+          }
+        }
+      ],
+      "exe_sha256": "45e3ac66310f41ff3824f98b1ccbaa2de0d7fce6857b740fe46511d4597d03c8",
+      "stdout_hex": "300a300a310a310a",
+      "runtime_exit": 0,
+      "cached_case_only": true
+    },
+    {
+      "case": "precise-publish-kill",
+      "status": "not_run",
+      "reason": "No exact phase trigger; random delay not evidence"
+    },
+    {
+      "case": "power-loss",
+      "status": "not_run",
+      "reason": "No isolated VM experiment"
+    },
+    {
+      "case": "unwritable-parent",
+      "status": "not_run",
+      "reason": "No unprivileged ACL fixture; directory/lock separate"
+    },
+    {
+      "case": "stale-deletion",
+      "status": "not_run",
+      "reason": "Stale staging preserved; not garbage collection"
+    }
+  ],
+  "complete": true,
+  "release_authorized": false
+}

@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "D:\project\Xiao\Xiao\docs\DevDocs\assets\23c\entry-20261214\r4\probe-material-cli.py", line 73, in <module>
+    if __name__=="__main__":main()
+                            ^^^^^^
+  File "D:\project\Xiao\Xiao\docs\DevDocs\assets\23c\entry-20261214\r4\probe-material-cli.py", line 68, in main
+    first=build("control",0,["fla"],label=a.label+"-initial")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\project\Xiao\Xiao\docs\DevDocs\assets\23c\entry-20261214\r4\probe-material-cli.py", line 42, in build
+    assert row["code"] in (expect or ["X11-CLI-OBF-007","X11-CLI-OBF-008"]),parsed
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'type': 'error', 'request_id': 'build-mxn92liz-1x91kon2', 'error': {'code': 'X11-CLI-OBF-003', 'message_id': 'x11.driver.native_build', 'message': '混淆构建失败；本次未报告发布成功', 'text': '混淆构建失败；本次未报告发布成功', 'phase': 'unexpected-driver-link-command', 'next_step': None, 'details': {}}, 'report': None, 'exit_code': 2}

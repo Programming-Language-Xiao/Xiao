@@ -1,0 +1,62 @@
+{
+  "records": [
+    {
+      "case": "registration",
+      "status": "rejected",
+      "variant_material_sha256": "75d7f8246e51144e051262dec518c7b0ad0f169355ddd984cdedc98b5185ff82",
+      "manifest_sha256": "5dc66d5360b910f2b83dd96394162a79e354aaaf2d2a84bc709b2f15ffb34508",
+      "core_sha256": "11317fd067e74e10ac71ec483ac99dfb3bc04ed3132e243e3a8eec7de4248eb7",
+      "scope": "matched compiled manifest actual CLI"
+    },
+    {
+      "case": "illegal-ir",
+      "status": "rejected",
+      "variant_material_sha256": "700d897a3a4df7bb8a6637f549816df912aea5afdca042ba60e56a99f661c5fd",
+      "manifest_sha256": "09d35f5028a0683db3b4f1b65cab3852c36961bc16e43aa46cd9cc7553ecc31a",
+      "core_sha256": "a4a2e54837bb20a592d16639ba5a0be68063a6fbc64f0da6194a1c8eb80fe0c7",
+      "scope": "matched compiled manifest actual CLI"
+    },
+    {
+      "case": "extra",
+      "status": "success",
+      "variant_material_sha256": "fd0a5c7e24df201de0ccdabc3f07122e9f59413aafc8adcc73b4209ea71d988d",
+      "manifest_sha256": "b227eb39f6c852b69b7b32fa19f4136d1c68158b86450e6b8a7c2cb64982fd40",
+      "core_sha256": "6e42d51eb2c73a10ba83e4b43de5538a9cda9f6786d2102cb501bd1ca83afdec",
+      "scope": "matched compiled manifest actual CLI",
+      "restored_original_core_hit": true,
+      "core_sha_confounds_material_only_causality": true
+    },
+    {
+      "case": "sdk",
+      "status": "success",
+      "base_material_sha256": "bd8315eca6fef014249c5aee085f15b4167bad52fbc453e34b446e3cb0976bba",
+      "variant_material_sha256": "899b998c2636962c49448ddc24476f2f1495087a4e978fec17f2ce89313c50bc",
+      "manifest_sha256": "14ac1e596a9f839609f44dedf782f21fa9c640e0c34eeba47c8851979f0e610e",
+      "core_sha256": "c1759b952ae3f31dad8538dad22650ac27b13b042dcd4553bac4ba2a81a91aa7",
+      "scope": "matched compiled manifest actual CLI",
+      "restored_original_core_hit": true,
+      "core_sha_confounds_material_only_causality": true
+    },
+    {
+      "case": "plugin",
+      "status": "success",
+      "base_material_sha256": "b3ac7b56d0bbf2585c8098af675250283c8557e5e6637fe903eb53b19b90f3ea",
+      "variant_material_sha256": "936a5911aeb15bde52468dd52473339cf8021537df5c3dd1dbe5d823bbe5a39c",
+      "manifest_sha256": "2562ce90889e0c9389948ecb5efc6e546bf03960f2cd8a7928a9933f0ec28588",
+      "core_sha256": "1f5de659ff61adbd1356827769a4016e899208fe0ab374983924803d7a8f6d7a",
+      "scope": "matched compiled manifest actual CLI",
+      "restored_original_core_hit": true,
+      "core_sha_confounds_material_only_causality": true
+    },
+    {
+      "case": "architecture",
+      "status": "rejected",
+      "variant_material_sha256": "938393a1b096932c8421167255bef5a5bd8b5f6650c7beb4abac9e86d88a9103",
+      "manifest_sha256": "3a0f608654a81a93109c16188cd49423e864b568a3e0548a506f5526437e6ee4",
+      "core_sha256": "913f1308853e4682e65d69cc5aa685c72c487e466eead2237d6eaab3964f22ca",
+      "scope": "matched compiled manifest actual CLI"
+    }
+  ],
+  "complete": true,
+  "release_authorized": false
+}
