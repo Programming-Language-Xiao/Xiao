@@ -1,5 +1,7 @@
 # 23B-REVIEW 独立复审
 
+> **最终证据增量：仓库/证据提交9186704d，产品代码9dfe8a67**。macOS run49233884665已核验为success及107条有限产品记录；不再是pending。R1/R6/R9/R10 closed；R2/R3/R7/R8 partially_closed；R4/R5 remains。仍restricted_handoff_to_23c，可进入23C整改补证，full_23b_acceptance=false、release_authorized=false。以下各轮历史不覆盖文末最终增量。
+
 > **最新复核：7008ecc901792957c2778c97235a716113fd9f2c**。R1/R6/R9 closed；R2/R3/R7/R8 partially_closed；R4/R5 remains。结论仍 restricted_handoff_to_23c，完整23B签收与发布授权均 false。macOS run49229234999 仅按中枢给定 pending，不计通过。详见文末本轮增量；以下旧状态保留历史含义。
 
 > **最新：23B-2 / HEAD `2c7fc8eb8f363d55c26e905e37d8da12b9a3cbcb`**。R1 closed，R2/R3 partially_closed，R4/R5 remains；新增 R6 high（已用固定 lld 复现脚本 -l 解析与绑定不一致）、R7 medium（TAPI 仅前缀准入）、R8 medium（无界库存/脚本处理）、R9 low（rustc 标记解析不严格）。结论仍 restricted_handoff_to_23c；full_23b_acceptance=false，release_authorized=false。Windows/Linux 有新增真实 CLI FLA quick 成功证据；macOS run `49217932087` 仅按中枢给定 **pending，不计通过**。以下历史段落不覆盖本轮增量，最新判断见文末。
@@ -193,3 +195,27 @@ toolchain混淆分支先用固定clang -###，link_plan要求恰一条全引号�
 **证据**：独立脚本逐字段核对windows-link-plan-fix-quick.json、linux-link-plan-fix-quick.json，均实际CLI scope、17行、complete=true，三样本O0 FLA输出/错误/退出码/身份相等与seed/cache/拒绝保旧断言一致。link-plan-fix-validation.json明确CARGO_PROFILE_DEV_OPT_LEVEL=1、jobs=2、不修改仓库profile，分别列核心摘要，足以区分优化开发核心成功与未优化debug失败，不构成所有profile均可成功。两个debug-budget摘要均complete=false，首FLA为OBF-007/identity-resource-budget且保旧/无IR/缓存，未写成全绿。历史成功不能覆盖debug拒绝；300s没有放宽。quick不是全O级/多pass矩阵，完整全物料miss/fault仍缺。
 
 R1 closed；R2 partially_closed，直接内容绑定/固定搜索较前轮进步，但TAPI/完整依赖与缓存/三平台证据仍缺；R3 partially_closed受信本地风险接受不变；R4/R5 remains；R6/R9 closed；R7/R8 partially_closed；R10 remains。结论保持restricted_handoff_to_23c，full_23b_acceptance=false，release_authorized=false。R10诊断与R7/R8相应边界阻止完整验收；来源236/282、签名分发、全故障/缓存、HTTP/TLS/取消/drain、正式性能及事务未完成。macOS run **49229234999 / HEAD7008ecc9 pending**，只按中枢给定，不查询/推断通过，不以旧run代替。
+
+## 最终macOS与R10复核：9186704d / 代码9dfe8a67
+
+本轮开始工作区干净，当前HEAD `9186704dce6932cbab617e32b39d52097c9c6a87`；实际产品代码HEAD `9dfe8a677a90dae4c588245407e170173be9565c`。git diff确认9186704d仅导入证据及文档，未改产品。review.json同时记录reviewed_head/reviewed_code_head/evidence_commit，完整保留首轮及后续快照。本轮仅改review，不改接受记录，不commit/push。
+
+**独立摘要核验通过**：[final-verification.json](logs/final-verification.json)。对import-receipt所列33文件逐项重算大小/SHA256全部一致；原artifact-manifest列32文件也全部一致。run.json的run49233884665/attempt1/product-arm64/checkout_head与receipt和代码HEAD一致，host.manifest_sha256匹配compiled-macos-manifest实物。公开[GitHub run页面](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/49233884665)独立核对总状态Success、9dfe8a6、macos-arm64/product-arm64两个job与两个artifact名称；产品artifact公开digest为sha256:5ebfbdf33f658042cc73a77166e3c4f76f39801cb2a127de9e43a335ddb6fcd4。未下载原ZIP，不声称独立重算ZIP digest或远程原始EXE字节。
+
+product.json的scope为actual-xiao-build-cli，107条且complete=true。独立计数为44 exit0、49 OBF-008、10 OBF-007、2 OBF-009、各1 OBF-002/003，与README一致。44个exit0包含12个普通基线、27个主矩阵混淆成功和5个额外seed/source成功；不能称44个混淆矩阵格全绿。每个成功混淆行semantic_equal/identity_readback=true，并逐字段比较对应普通基线stdout_hex/stderr_hex/runtime_exit；额外seed/source行对控制流O0基线比对。seed-repeat/source-restored命中且EXE与初次相同；seed2/max/source-change miss且EXE不同。每个拒绝行均保旧、无新IR/成功缓存。原probe-cli.py确实启动CLI/运行EXE和断言，这些记录是有限真实执行证据；本轮未从原EXE再次提取身份，不把归档布尔值说成重新运行。
+
+macOS resource-tests.log确为30 passed/0 failed/2 ignored，ignored是父测试启动的夹具；real-opt-faults四类仍为独立opt进程证据，不替代产品接纳故障插件端到端矩阵。startup-object-probe实际记录crt1.o存在，SHA256=261e8308524f97f857a7047e676867f83d0469ed8a703613dd42c71fd51cb479，before列表与compiled manifest完全一致；crti/crtn不存在、after空，未虚构启动对象。没有把SDK本机实物复制入review或独立重哈希该系统文件。
+
+**Darwin提示修复成立，证据范围须精确**：9dfe8a67只对MachO的-lto_library分离/等号形式处理，要求绝对路径和libLTO*.dylib文件名后整项删除；不加载该路径，不把它当新LTO开关。缺值/相对/错名/非MachO仍OBF-003；原其余搜索拒绝保留。darwin-link-plan.stderr.log确有-lto_library及Homebrew libLTO.dylib，支持“Darwin驱动会发出此提示”的归因；**该日志是诊断默认源码计划，含cc1和/usr/bin/ld两条，不是产品使用固定ld64的单条归一化argv证据**。不能拿此日志直接证明产品仅一条固定命令；成功产品仍需通过当前严格代码检查才可能到发布，构成间接实测支持。本轮本机独立Rust相关29 passed/2 ignored，含Darwin提示strip及R10精确诊断测试，[原始日志](logs/final-codegen.log)。
+
+**R10 closed**：1eb60fcc将枚举改为for循环，I/O错误仍OBF-003，budget.node()?直接传播OBF-007/identity-resource-budget；零节点实际枚举触发及过期deadline断言code/stage，通过本轮独立重跑。没有更改限额或将预算拒绝算成功。
+
+**R7仍partially_closed**：真实SDK现有.tbd组合已通过当前结构检查、链接并运行，消除“尚无真机成功”缺口；这不证明结构检查是完整TAPI/YAML验证，也不否定先前构造嵌套/重复键、不支持版本、非系统绝对install-name仍可通过静态条件的问题。SDK stub原文和完整嵌入link_identity未导入本目录，不能宣称逐stub语义已独立审计。install-name实际系统dylib未哈希仍是明确残余，依赖受信本地OS接受边界；它不应被描述成来源或动态依赖闭包。可签有限SDK兼容性，不签任意TAPI输入安全边界。
+
+**R8仍partially_closed**：该macOS库存规模下完成产品及资源测试，说明有界方案对这台runner可用；不是形式化整个编译器内存/瞬时时间证明。库存流式哈希与计量有效；原有单输入Vec、reject_native重复fs::read、GNU文本clean/spaced/tokens内存倍增、协作deadline无法中断阻塞syscall等代码未改。30个测试通过不能替代其峰值RSS/放大上界验证，2GiB库存限额也不是内存占用许可。保持该残余，正式计量/阈值留23C。
+
+独立抽查Windows/windows-darwin-lto-quick.json及WSL/linux-darwin-lto-quick.json，均17条complete=true，三样本FLA输出/身份、seed/source缓存及拒绝保旧断言一致。只重算摘要，不重跑会替换插件的故障注入，不把quick升级全矩阵。macOS本轮不是pending；当前代码有限三平台成功证据具备。
+
+**最终状态**：R1/R6/R9/R10 closed；R2/R3/R7/R8 partially_closed；R4/R5 remains。R2因三平台实际链接及身份增加证据，但完整工具/SDK/CRT/Runtime/补丁逐物料成功cache miss/hit和产品接纳身份后的故障矩阵仍缺；R3仅受信本地、TOCTOU接受及rustc版本非字节证明不变；R5的236/282来源不可证和来源签收0/282不变。R7/R8的输入/资源验收、R4证据、R5来源/签名发布门槛仍阻断完整签收。
+
+允许进入23C开展上述整改和语义/资源/性能补证，结论保持restricted_handoff_to_23c，full_23b_acceptance=false、release_authorized=false。不将功能绿等同安全/来源证明，不代星崽或法务签收，不发布。建议优先限定/验证TAPI准入和压平重复身份读取的内存成本，再按受控物料构建故障/cache矩阵；HTTP/TLS/取消/drain/资源归零、有效SUB/最终机器码、并发中断断电、正式性能与签名信任根等原缺项保留。

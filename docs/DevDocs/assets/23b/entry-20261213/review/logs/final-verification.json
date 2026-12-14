@@ -1,0 +1,98 @@
+{
+  "reviewed_head": "9186704dce6932cbab617e32b39d52097c9c6a87",
+  "reviewed_code_head": "9dfe8a677a90dae4c588245407e170173be9565c",
+  "evidence_commit": "9186704dce6932cbab617e32b39d52097c9c6a87",
+  "imported_files_verified": 33,
+  "artifact_manifest_files_verified": 32,
+  "checks": {
+    "macos": {
+      "rows": 107,
+      "distribution": {
+        "X11-CLI-OBF-009": 2,
+        "exit0": 44,
+        "X11-CLI-OBF-008": 49,
+        "X11-CLI-OBF-007": 10,
+        "X11-CLI-OBF-002": 1,
+        "X11-CLI-OBF-003": 1
+      },
+      "sha256": "e98ea9736878afd494149e7453ba7ac1ffc8c4b5741ed9ee12a6a7dd863d5cad",
+      "all_success_and_rejection_assertions_consistent": true,
+      "core_sha256": "a8efe0cb422a3a07c7ee1ddf92a2df411dc52ae15a3842f1acf11d4c8e7a974e"
+    },
+    "windows": {
+      "rows": 17,
+      "distribution": {
+        "X11-CLI-OBF-009": 2,
+        "exit0": 11,
+        "X11-CLI-OBF-002": 1,
+        "X11-CLI-OBF-003": 1,
+        "X11-CLI-OBF-008": 1,
+        "X11-CLI-OBF-007": 1
+      },
+      "sha256": "ccfc52f791a6ecda1db1b74e6243362fd756417c29f4d983aa2944a544461ade",
+      "all_success_and_rejection_assertions_consistent": true,
+      "core_sha256": "ab2765518469420eec047148dfca86b83c0697c382a2048240237e616a847025"
+    },
+    "linux": {
+      "rows": 17,
+      "distribution": {
+        "X11-CLI-OBF-009": 2,
+        "exit0": 11,
+        "X11-CLI-OBF-002": 1,
+        "X11-CLI-OBF-003": 1,
+        "X11-CLI-OBF-008": 1,
+        "X11-CLI-OBF-007": 1
+      },
+      "sha256": "7c57cb884f1d9ee7b89fc14cb1723c2615b60e3d4e76eed5c1c52d2f6ec2368e",
+      "all_success_and_rejection_assertions_consistent": true,
+      "core_sha256": "9b8eb26a6dbe55a6aff058227d4ab17703583e47850efa8eb5bb789c8d4c3bc6"
+    }
+  },
+  "startup": {
+    "sdk": "/Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk",
+    "probes": [
+      {
+        "path": "/Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/lib/crt1.o",
+        "exists": true,
+        "placement": "link_inputs_before",
+        "sha256": "261e8308524f97f857a7047e676867f83d0469ed8a703613dd42c71fd51cb479"
+      },
+      {
+        "path": "/Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/lib/crti.o",
+        "exists": false,
+        "placement": "link_inputs_before",
+        "sha256": null
+      },
+      {
+        "path": "/Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/lib/crtn.o",
+        "exists": false,
+        "placement": "link_inputs_after",
+        "sha256": null
+      }
+    ],
+    "link_inputs_before": [
+      "/Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/lib/crt1.o"
+    ],
+    "link_inputs_after": []
+  },
+  "resource_tests": {
+    "macos_passed": 30,
+    "ignored_child_fixtures": 2,
+    "windows_independent_passed": 29,
+    "windows_ignored": 2
+  },
+  "remote_crosscheck": {
+    "url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/49233884665",
+    "status": "Success",
+    "head_short": "9dfe8a6",
+    "artifact_name": "23b-macos-product-49233884665-1",
+    "public_artifact_digest": "sha256:5ebfbdf33f658042cc73a77166e3c4f76f39801cb2a127de9e43a335ddb6fcd4",
+    "zip_downloaded_or_digest_recomputed": false
+  },
+  "limits": [
+    "no original executable reread",
+    "no TAPI stub bytes imported",
+    "default Darwin plan is diagnostic two-command system linker plan, not actual normalized product argv",
+    "no full material/fault matrix or performance certification"
+  ]
+}
