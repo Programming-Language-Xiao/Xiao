@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261214/r4/probe-http-cli.py", line 51, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261214/r4/probe-http-cli.py", line 50, in main
+    call('plain',baseline,True);first=call('base',baseline,hit=False);call('base-repeat',baseline,hit=True);new=call('http-variant',variant,hit=False);repeat=call('http-repeat',variant,hit=True);assert new['exe_sha256']==repeat['exe_sha256'];restored=call('restored',baseline,hit=True);assert first['exe_sha256']==restored['exe_sha256'];save(True)
+                                      ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261214/r4/probe-http-cli.py", line 32, in call
+    env['XIAO_RUNTIME_LIBRARY']=str(root/P(a.runtime).name);out=work/(label+ext);old=b"previous HTTP EXE";out.write_bytes(old);cache=work/".xiao-cache/xiao.obfuscation.v1";before=sorted(x.name for x in cache.iterdir()) if cache.exists() else [];cmd=cli+['build',str(source),'-o',str(out),'-O0','--json']+([] if plain else ['-fla','--obf-seed','1']);r=subprocess.run(cmd,cwd=work,env=env,capture_output=True,timeout=360)
+                                                                                                          ~~~~~~~~~~~~~~~^^^^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 797, in write_bytes
+    with self.open(mode='wb') as f:
+         ~~~~~~~~~^^^^^^^^^^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 772, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+IsADirectoryError: [Errno 21] Is a directory: '/root/23c1c-http-timeout/base'

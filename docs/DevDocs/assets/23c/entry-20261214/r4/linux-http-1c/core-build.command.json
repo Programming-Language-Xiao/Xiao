@@ -1,0 +1,26 @@
+{
+  "argv": [
+    "cargo",
+    "build",
+    "--locked",
+    "--manifest-path",
+    "core/rust/Cargo.toml",
+    "-p",
+    "xiao-driver",
+    "--bin",
+    "xiao-core",
+    "-j",
+    "2"
+  ],
+  "cwd": "/mnt/d/project/Xiao/Xiao",
+  "status": "success",
+  "started": 1797269136.2853894,
+  "environment": {
+    "CARGO_BUILD_JOBS": "2",
+    "CARGO_TARGET_DIR": "/root/23fix2-target",
+    "CARGO_PROFILE_DEV_OPT_LEVEL": "1",
+    "RUST_TEST_THREADS": "2"
+  },
+  "exit": 0,
+  "seconds": 326.4943358898163
+}

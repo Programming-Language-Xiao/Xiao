@@ -1,0 +1,25 @@
+@echo off
+call "D:\Program Files\Microsoft Visual Studio\18\Community\Common7\Tools\VsDevCmd.bat" -arch=x64 -host_arch=x64
+if errorlevel 1 exit /b %errorlevel%
+set CARGO_BUILD_JOBS=2
+set RUST_TEST_THREADS=2
+set CMAKE_GENERATOR=Ninja
+set CARGO_PROFILE_DEV_OPT_LEVEL=
+set RECEIPT=docs/DevDocs/assets/23c/entry-20261214/r4/windows-http-1c
+set RUNNER=docs/DevDocs/assets/23c/entry-20261214/r4/run-1c-command.py
+python %RUNNER% %RECEIPT% rust-libraries cargo test --locked --manifest-path core/rust/Cargo.toml --workspace --lib -j 2
+if errorlevel 1 exit /b %errorlevel%
+python %RUNNER% %RECEIPT% clippy cargo clippy --locked --manifest-path core/rust/Cargo.toml --workspace --all-targets -j 2 -- -D warnings
+if errorlevel 1 exit /b %errorlevel%
+python %RUNNER% %RECEIPT% fmt cargo fmt --manifest-path core/rust/Cargo.toml --all --check
+if errorlevel 1 exit /b %errorlevel%
+python %RUNNER% %RECEIPT% python-syntax python -m py_compile docs/DevDocs/assets/23b/entry-20261213/prepare-macos-product.py docs/DevDocs/assets/23c/entry-20261214/r4/probe-http-cli.py docs/DevDocs/assets/23c/entry-20261214/r4/audit-1c.py
+if errorlevel 1 exit /b %errorlevel%
+python %RUNNER% %RECEIPT% typescript bunx tsc --noEmit -p tsconfig.json
+if errorlevel 1 exit /b %errorlevel%
+python %RUNNER% %RECEIPT% ts-tests bun test
+if errorlevel 1 exit /b %errorlevel%
+python %RUNNER% %RECEIPT% docs bun run check:docs
+if errorlevel 1 exit /b %errorlevel%
+python %RUNNER% %RECEIPT% usedocs bun run check:usedocs
+exit /b %errorlevel%

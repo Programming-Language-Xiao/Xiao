@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "cargo",
+    "build",
+    "--locked",
+    "--manifest-path",
+    "core/rust/Cargo.toml",
+    "-p",
+    "xiao-driver",
+    "--bin",
+    "xiao-core",
+    "-j",
+    "2"
+  ],
+  "cwd": "D:\\project\\Xiao\\Xiao",
+  "status": "success",
+  "started": 1797267232.3484094,
+  "environment": {
+    "CARGO_BUILD_JOBS": "2",
+    "CARGO_PROFILE_DEV_OPT_LEVEL": "1"
+  },
+  "exit": 0,
+  "seconds": 396.3638436794281
+}

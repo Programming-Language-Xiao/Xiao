@@ -6,6 +6,13 @@
 依赖：`tools.rs` 消费编译进核心的三平台 JSON 清单，校验 SHA256 后才运行外部 opt。
 清单是实验探针身份，不是签名产品包，也不证明完整供应链闭包。
 
+23C-1C：可选 `http_link_inputs` 只在模块选择 `http` 组件时启用，按清单顺序追加到
+Runtime/native 固定链接输入后。每项必须为绝对路径，经现有保护检查与共享预算的原生库、
+链接脚本/TAPI 内容绑定后写入 `runtime_link_inputs.http_inputs`，参与缓存键和发布前复核。
+非 HTTP 模块不读取该字段中的路径，也不新增身份键或参数。Windows 保留 `/NODEFAULTLIB`，
+显式绑定 oldnames/iphlpapi；macOS prepare 仅在 SDK 文件存在时登记 libresolv.tbd，沿用 TAPI
+对系统 dylib 内容未散列的既有信任边界，不恢复按名链接。
+
 测试：`cargo test -p xiao-codegen-llvm --lib obfuscation`。上游报告没有实际变换计数时
 必须返回 OBF-008，不能用 Changed、指令增长或摘要差异替代覆盖证明。
 

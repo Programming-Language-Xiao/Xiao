@@ -1,0 +1,27 @@
+{
+  "platforms": [
+    {
+      "platform": "windows",
+      "http_cases": 6,
+      "quick_cases": 17,
+      "rust_passed": 878,
+      "rust_ignored": 6,
+      "extra_http_inputs": 2,
+      "cleanup_bytes": 186687998
+    },
+    {
+      "platform": "linux",
+      "http_cases": 6,
+      "quick_cases": 17,
+      "rust_passed": 880,
+      "rust_ignored": 8,
+      "extra_http_inputs": 0,
+      "cleanup_bytes": 332435958
+    }
+  ],
+  "product_http_and_quick_passed": true,
+  "ts_status": "failed: real Git cold-start timeout remains; clean path run skipped Git",
+  "macos": "prepare changed; no dispatch",
+  "r4_closed": false,
+  "release_authorized": false
+}

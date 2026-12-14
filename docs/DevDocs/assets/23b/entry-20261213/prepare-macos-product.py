@@ -118,6 +118,8 @@ def main():
     manifest=observer.copy();manifest["files"]=[]
     sdk_root=pathlib.Path(run("xcrun","--show-sdk-path")).resolve()
     manifest["link_directories"]=[str(sdk_root/"usr/lib")]
+    resolv=sdk_root/"usr/lib/libresolv.tbd"
+    manifest["http_link_inputs"]=[str(resolv)] if resolv.is_file() else []
     tapi_samples={}
     for name in ["libSystem", "libc", "libm", "libresolv", "libc++"]:
         path=sdk_root/"usr/lib"/(name+".tbd")

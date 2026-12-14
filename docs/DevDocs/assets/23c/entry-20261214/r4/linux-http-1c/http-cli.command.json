@@ -1,0 +1,28 @@
+{
+  "argv": [
+    "python3",
+    "docs/DevDocs/assets/23c/entry-20261214/r4/probe-http-cli.py",
+    "--repo",
+    "/mnt/d/project/Xiao/Xiao",
+    "--core",
+    "/root/23c1c-core",
+    "--runtime",
+    "/root/23fix2-http/libxiao_runtime.a",
+    "--http",
+    "/root/23fix2-http/http/libxiao_runtime_http.a",
+    "--sdk",
+    "/root/23fix-sdk/LLVM-23.1.7-Linux-X64",
+    "--manifest",
+    "/mnt/d/project/Xiao/Xiao/core/rust/crates/xiao-codegen-llvm/src/obfuscation/linux.json",
+    "--work",
+    "/root/23c1c-http",
+    "--receipt",
+    "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261214/r4/linux-http-1c"
+  ],
+  "cwd": "/mnt/d/project/Xiao/Xiao",
+  "status": "failed",
+  "started": 1797269506.2675679,
+  "environment": {},
+  "exit": 1,
+  "seconds": 4.865691900253296
+}

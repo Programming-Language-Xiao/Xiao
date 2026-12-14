@@ -1,5 +1,7 @@
 # 23C R4 实际证据（1B 本地收尾）
 
+23C-1C HTTP 产品修复与验证见 [Windows HTTP 1C](windows-http-1c/README.md)、[WSL HTTP 1C](linux-http-1c/README.md)。保留全部 1B 失败证据，不以 1C 探针 complete 关闭 R4。现场续跑差异见 [WSL 现场说明](linux-1b/continuation-observation.md)；[macOS 1B 设计](macos-1b.md) 仍待真机。
+
 1B 最终复核见 [Windows README / matrix](windows-1b/README.md)、[WSL README / matrix](linux-1b/README.md)。Windows clang/linker 有效变体成功闭环；CRT 预期坏材料真实链接拒绝；HTTP plain 成功、混淆链接 failed（[根因](windows-http-1b/README.md)）；RTTI/EH not_run。历史 JSON 和历史 matrix 不覆盖，续跑与复核单列，不能把历史 complete 或本轮汇总当作 R4 关闭。
 
 构造方法先见[design.md](design.md)。本批仅23分支、受信本地，不commit/push、不发布，不签收23B。23C-0 macOS run49257872822/ffeaa0df的107条、32混淆成功/resource36是历史入口，不覆盖本批材料变体。

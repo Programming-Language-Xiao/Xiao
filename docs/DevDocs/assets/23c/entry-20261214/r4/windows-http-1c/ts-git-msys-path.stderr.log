@@ -1,0 +1,33 @@
+
+cli\ts\src\ui\git.test.ts:
+73 |         child.exited, new Response(child.stdout).text(), new Response(child.stderr).text(),
+74 |       ]);
+75 |       expect(exitCode).toBe(0);
+76 |       expect(errors).toBe("");
+77 |       expect(performance.now() - started).toBeLessThan(spawnBudgetMs);
+78 |       expect(JSON.parse(output)).toMatchObject({ summary: { branch: "main", ahead: null, behind: null } });
+                                      ^
+error: expect(received).toMatchObject(expected)
+
+  {
+-   "summary": {
+-     "ahead": null,
+-     "behind": null,
+-     "branch": "main",
++   "diagnostic": {
++     "code": "X11-REPL-GIT-001",
++     "reason": "timeout",
+    },
++   "summary": null,
+  }
+
+- Expected  - 4
++ Received  + 4
+
+      at <anonymous> (D:\project\Xiao\Xiao\cli\ts\src\ui\git.test.ts:78:34)
+(fail) 冷进程首次探测及时返回真实无上游分支 [10414.56ms]
+
+ 3 pass
+ 1 fail
+ 13 expect() calls
+Ran 4 tests across 1 file. [10.94s]

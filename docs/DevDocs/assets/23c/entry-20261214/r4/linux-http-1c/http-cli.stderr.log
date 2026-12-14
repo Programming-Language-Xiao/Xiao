@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261214/r4/probe-http-cli.py", line 42, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261214/r4/probe-http-cli.py", line 41, in main
+    call('plain',baseline,True);first=call('base',baseline,hit=False);call('base-repeat',baseline,hit=True);new=call('http-variant',variant,hit=False);repeat=call('http-repeat',variant,hit=True);assert new['exe_sha256']==repeat['exe_sha256'];restored=call('restored',baseline,hit=True);assert first['exe_sha256']==restored['exe_sha256'];save(True)
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261214/r4/probe-http-cli.py", line 30, in call
+    assert run.returncode==3 and b'code=HTTP_TIMEOUT' in run.stderr,observed;golden=observed
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (b'0\n0\n1\n1\n', b'xiao-error class=recoverable code=HTTP_CONNECT_FAILED message_id=runtime.http_connect_failed params={} span=187..247 exit_code=3\nerror [HTTP_CONNECT_FAILED]: HTTP \xe5\xbb\xba\xe8\xbf\x9e\xe5\xa4\xb1\xe8\xb4\xa5\nat bytes 187..247\nat stdlib.http::request (User)\n', 3)

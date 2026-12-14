@@ -35,6 +35,8 @@ struct Manifest {
     #[serde(default)]
     link_inputs: Vec<PathBuf>,
     #[serde(default)]
+    http_link_inputs: Vec<PathBuf>,
+    #[serde(default)]
     link_inputs_before: Vec<PathBuf>,
     #[serde(default)]
     link_inputs_after: Vec<PathBuf>,
@@ -52,6 +54,8 @@ pub(super) struct Tools {
     pub identity: Value,
     /// Explicit startup/default-library files from the fixed platform plan.
     pub link_inputs: Vec<PathBuf>,
+    /// Content-bound system inputs used only by modules selecting HTTP.
+    pub http_link_inputs: Vec<PathBuf>,
     /// Content-bound startup inputs placed before Runtime/native libraries.
     pub link_inputs_before: Vec<PathBuf>,
     /// Content-bound termination inputs placed after every native library.
@@ -205,6 +209,7 @@ pub(super) fn preflight(request: &BuildRequest, plan: &ObfuscationBuild) -> Resu
     }
     Ok(Tools {
         link_inputs: manifest.link_inputs.clone(),
+        http_link_inputs: manifest.http_link_inputs.clone(),
         link_inputs_before: manifest.link_inputs_before.clone(),
         link_inputs_after: manifest.link_inputs_after.clone(),
         checked_files,
@@ -222,12 +227,10 @@ pub(super) fn preflight(request: &BuildRequest, plan: &ObfuscationBuild) -> Resu
 pub(super) fn link_identity(
     request: &BuildRequest,
     module: &LlvmModule,
-    directories: &[PathBuf],
-    extra_inputs: &[PathBuf],
-    before: &[PathBuf],
-    after: &[PathBuf],
-    deadline: std::time::Instant,
+    tools: &Tools,
 ) -> Result<(Value, Vec<String>)> {
+    let directories = &tools.link_directories;
+    let deadline = tools.deadline;
     if directories.is_empty() {
         return Err(failure(3, "implicit-sdk-search-unbound"));
     }
@@ -290,25 +293,43 @@ pub(super) fn link_identity(
             resolved_args.push(resolved.to_string_lossy().into_owned());
         }
     }
-    for path in extra_inputs {
+    for path in &tools.link_inputs {
         super::inputs::require_immutable(path)?;
         native.push(
             json!({"explicit_plan_input":super::link_text::bind_budget(path,directories,&mut script_budget)?}),
         );
         resolved_args.push(path.to_string_lossy().into_owned());
     }
-    let before_identity = before
+    let mut http_inputs = Vec::new();
+    if module.runtime_components.iter().any(|p| p == "http") {
+        for path in &tools.http_link_inputs {
+            if !path.is_absolute() {
+                return Err(failure(3, "relative-link-input"));
+            }
+            super::inputs::require_immutable(path)?;
+            http_inputs.push(super::link_text::bind_budget(
+                path,
+                directories,
+                &mut script_budget,
+            )?);
+            resolved_args.push(path.to_string_lossy().into_owned());
+        }
+    }
+    let before_identity = tools
+        .link_inputs_before
         .iter()
         .map(|p| super::link_text::bind_budget(p, directories, &mut script_budget))
         .collect::<Result<Vec<_>>>()?;
-    let after_identity = after
+    let after_identity = tools
+        .link_inputs_after
         .iter()
         .map(|p| super::link_text::bind_budget(p, directories, &mut script_budget))
         .collect::<Result<Vec<_>>>()?;
-    Ok((
-        json!({"before":before_identity,"after":after_identity,"archives":archives,"native":native,"sdk_crt_search_inputs":search_identity,"components":module.runtime_components}),
-        resolved_args,
-    ))
+    let mut identity = json!({"before":before_identity,"after":after_identity,"archives":archives,"native":native,"sdk_crt_search_inputs":search_identity,"components":module.runtime_components});
+    if module.runtime_components.iter().any(|p| p == "http") {
+        identity["http_inputs"] = json!(http_inputs);
+    }
+    Ok((identity, resolved_args))
 }
 
 #[cfg(test)]
@@ -390,6 +411,73 @@ pub(super) fn reject_native(bytes: &[u8]) -> Result<()> {
 mod tests {
     use super::*;
     #[test]
+    fn http_inputs_are_conditional_ordered_content_bound_and_fail_closed() {
+        let root =
+            super::super::Staging::new(&std::env::temp_dir().join("xiao-http-inputs.exe")).unwrap();
+        let search = root.0.join("sdk");
+        std::fs::create_dir(&search).unwrap();
+        let runtime = root.0.join("runtime.a");
+        let http = root.0.join("http.a");
+        let first = root.0.join("first.lib");
+        let second = root.0.join("second.lib");
+        for path in [&runtime, &http, &first, &second] {
+            std::fs::write(path, b"!<arch>\n").unwrap();
+        }
+        let program = xiao_ir::IrProgram::new(
+            xiao_ir::IrEntryMode::Script,
+            vec![],
+            xiao_ir::IrSpan::new(0, 0),
+        );
+        let request = BuildRequest::new(
+            program,
+            crate::TargetDescription::host(),
+            crate::Toolchain::new("unused")
+                .with_runtime_library(&runtime)
+                .with_runtime_http_library(&http),
+            root.0.join("unused.exe"),
+        );
+        let mut module = crate::lower_program(&request.program, &request.options).unwrap();
+        module.uses_runtime = true;
+        module.runtime_components = vec!["value".to_owned()];
+        let mut tools = Tools {
+            opt: PathBuf::new(),
+            plugin: PathBuf::new(),
+            linker: PathBuf::new(),
+            link_directories: vec![search],
+            link_inputs: vec![],
+            http_link_inputs: vec![],
+            link_inputs_before: vec![],
+            link_inputs_after: vec![],
+            identity: Value::Null,
+            deadline: std::time::Instant::now() + std::time::Duration::from_secs(30),
+            checked_files: vec![],
+        };
+        let plain = link_identity(&request, &module, &tools).unwrap();
+        tools.http_link_inputs = vec![root.0.join("missing.lib"), PathBuf::from("relative.lib")];
+        assert_eq!(link_identity(&request, &module, &tools).unwrap(), plain);
+        assert!(plain.0.get("http_inputs").is_none());
+        module.runtime_components.push("http".to_owned());
+        assert!(link_identity(&request, &module, &tools).is_err());
+        tools.http_link_inputs = vec![first.clone(), second.clone()];
+        let bound = link_identity(&request, &module, &tools).unwrap();
+        assert_eq!(bound.1, [first.to_string_lossy(), second.to_string_lossy()]);
+        assert_eq!(bound.0["http_inputs"].as_array().unwrap().len(), 2);
+        std::fs::write(&first, b"\x7fELFchanged").unwrap();
+        assert_ne!(link_identity(&request, &module, &tools).unwrap().0, bound.0);
+        for rejected in [b"BC\xc0\xde".as_slice(), b"INPUT(-lmissing)", b"unknown"] {
+            std::fs::write(&first, rejected).unwrap();
+            assert!(link_identity(&request, &module, &tools).is_err());
+        }
+        tools.http_link_inputs = vec![PathBuf::from("relative.lib")];
+        assert!(matches!(
+            link_identity(&request, &module, &tools),
+            Err(crate::CodegenError::Obfuscation {
+                stage: "relative-link-input",
+                ..
+            })
+        ));
+    }
+    #[test]
     fn linux_startup_manifest_orders_before_and_after_inputs() {
         let manifest: Manifest = serde_json::from_str(include_str!("linux.json")).unwrap();
         assert_eq!(
@@ -428,6 +516,7 @@ mod tests {
             linker: PathBuf::new(),
             link_directories: vec![],
             link_inputs: vec![],
+            http_link_inputs: vec![],
             link_inputs_before: vec![],
             link_inputs_after: vec![],
             identity: Value::Null,
@@ -489,6 +578,7 @@ mod tests {
             linker: PathBuf::new(),
             link_directories: vec![],
             link_inputs: vec![],
+            http_link_inputs: vec![],
             link_inputs_before: vec![],
             link_inputs_after: vec![],
             identity: Value::Null,
@@ -546,6 +636,7 @@ mod tests {
             linker: PathBuf::new(),
             link_directories: vec![],
             link_inputs: vec![],
+            http_link_inputs: vec![],
             link_inputs_before: vec![],
             link_inputs_after: vec![],
             identity: Value::Null,

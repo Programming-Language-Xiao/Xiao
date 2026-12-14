@@ -1,0 +1,139 @@
+{
+  "scope": "actual-xiao-build-cli",
+  "network": "controlled offline timeout to 127.0.0.1:1; no public network",
+  "records": [
+    {
+      "case": "plain",
+      "exit": 0,
+      "response": {
+        "type": "result",
+        "request_id": "build-mxnjv08m-po8m3f9f",
+        "operation": "build",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [
+          {
+            "code": "X06-LIFETIME-005",
+            "message_id": "x06.lifetime.dynamic_check",
+            "severity": "warning",
+            "span": {
+              "start": 164,
+              "end": 173
+            },
+            "params": {
+              "reason": {
+                "type": "text",
+                "value": "\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5"
+              },
+              "value": {
+                "type": "text",
+                "value": "2"
+              }
+            },
+            "message": "\u503c 2 \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5",
+            "text": "\u503c 2 \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5"
+          }
+        ],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": null,
+        "artifact": {
+          "executable": "/root/23c1c-http/plain",
+          "llvm_ir_output": null,
+          "toolchain_fingerprint": "xiao-fnv1a64-76c874172898af85",
+          "uses_runtime": true,
+          "runtime_components": [
+            "concurrency",
+            "containers",
+            "env",
+            "http",
+            "rc",
+            "value",
+            "weak"
+          ],
+          "optimization_level": 0,
+          "optimization_fingerprint": "xiao-llvm-fnv1a64-2969f92b0e9f7a71",
+          "optimization_backend": "clang",
+          "xiao_passes_registered": false,
+          "object_digest": "13cf01806927d2fe8a1a8a542f0f5a96b132dc341b7c0adfc98c7c4dcd6eb8d8",
+          "artifact_runtime": {
+            "object_format": "elf",
+            "declared_components": [
+              "concurrency",
+              "containers",
+              "env",
+              "http",
+              "rc",
+              "value",
+              "weak"
+            ],
+            "observed_components": [
+              "concurrency",
+              "containers",
+              "env",
+              "http",
+              "rc",
+              "value",
+              "weak"
+            ],
+            "runtime_symbols": [
+              "xiao_runtime_abi_is_compatible",
+              "xiao_runtime_array_new",
+              "xiao_runtime_concurrency_cancellation_check",
+              "xiao_runtime_env_run_native",
+              "xiao_runtime_error_attach_span",
+              "xiao_runtime_error_checkpoint_begin",
+              "xiao_runtime_error_checkpoint_finish",
+              "xiao_runtime_error_checkpoint_reset",
+              "xiao_runtime_error_class",
+              "xiao_runtime_error_clear",
+              "xiao_runtime_error_exit_code",
+              "xiao_runtime_error_push_native_frame",
+              "xiao_runtime_error_report",
+              "xiao_runtime_fatal_abi",
+              "xiao_runtime_http_client_close",
+              "xiao_runtime_http_client_open",
+              "xiao_runtime_http_request",
+              "xiao_runtime_http_response_close",
+              "xiao_runtime_language_context_set",
+              "xiao_runtime_print_values_with_capabilities",
+              "xiao_runtime_release",
+              "xiao_runtime_release_trace_begin",
+              "xiao_runtime_release_trace_flush",
+              "xiao_runtime_retain",
+              "xiao_runtime_string_new",
+              "xiao_runtime_value_array_owned",
+              "xiao_runtime_value_binary",
+              "xiao_runtime_value_copy",
+              "xiao_runtime_value_int",
+              "xiao_runtime_value_none",
+              "xiao_runtime_value_release_strong",
+              "xiao_runtime_value_str_owned",
+              "xiao_runtime_weak_release",
+              "xiao_runtime_weak_retain"
+            ],
+            "unclassified_runtime_symbols": [],
+            "dependencies": [
+              "ld-linux-x86-64.so.2",
+              "libc.so.6",
+              "libgcc_s.so.1",
+              "libm.so.6"
+            ],
+            "diagnostic_symbols": [],
+            "verification": "complete"
+          },
+          "diagnostic_activation": null,
+          "diagnostics_component": null,
+          "runtime_config": null
+        }
+      },
+      "core_sha256": "92ef22ed3bd3abed36bce73c8fdcd850da8ed32e07c57db15a44ded901ee85ec",
+      "manifest_sha256": "d71801668de376c2c6d93089501bc24d834fcf2cff4bf2bd6c74e321c86b736c",
+      "http_sha256": "f66f093e46812a6a860e54a8db8e0453507c6d08c08daa6c6577dc71a6fdeb02",
+      "runtime_sha256": "f48d50cfc50aa589ef3412a371612b92d0db252a9aa3bef3acca5ca88a4db64b"
+    }
+  ],
+  "complete": false,
+  "release_authorized": false
+}

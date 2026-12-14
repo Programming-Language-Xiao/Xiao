@@ -1,0 +1,17 @@
+{
+  "inputs": [
+    {
+      "path": "D:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.52.37025/lib/x64/oldnames.lib",
+      "sha256": "12d4d6b34cf13c22371ce765877fb746b545c01fff4747ea085f772cdc0ba048",
+      "bytes": 150126
+    },
+    {
+      "path": "D:/Windows Kits/10/Lib/10.0.28000.0/um/x64/iphlpapi.lib",
+      "sha256": "2ed02d387d7b7f2eb054892a8796551c3fae3c9e3b9f28a04c40efdf4a2d94c9",
+      "bytes": 76276
+    }
+  ],
+  "base_head": "aef7cb431a9992c4f9aa6afddc9172e202d51970",
+  "no_default_library_search": true,
+  "order": "after native libraries and ordinary explicit inputs; before termination inputs"
+}

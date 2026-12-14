@@ -1,0 +1,23 @@
+   Compiling xiao-i18n v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-i18n)
+   Compiling xiao-diagnostics v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-diagnostics)
+   Compiling xiao-syntax v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-syntax)
+   Compiling xiao-types v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-types)
+   Compiling xiao-modules v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-modules)
+   Compiling xiao-lifetime v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-lifetime)
+   Compiling xiao-ir v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-ir)
+   Compiling xiao-optimizer v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-optimizer)
+   Compiling xiao-codegen-llvm v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-codegen-llvm)
+error[E0063]: missing field `http_link_inputs` in initializer of `tools::Tools`
+   --> crates\xiao-codegen-llvm\src\obfuscation\tools.rs:572:21
+    |
+572 |         let tools = Tools {
+    |                     ^^^^^ missing `http_link_inputs`
+
+error[E0063]: missing field `http_link_inputs` in initializer of `tools::Tools`
+   --> crates\xiao-codegen-llvm\src\obfuscation\tools.rs:629:21
+    |
+629 |         let tools = Tools {
+    |                     ^^^^^ missing `http_link_inputs`
+
+For more information about this error, try `rustc --explain E0063`.
+error: could not compile `xiao-codegen-llvm` (lib test) due to 2 previous errors

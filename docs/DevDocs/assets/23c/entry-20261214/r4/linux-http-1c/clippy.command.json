@@ -1,0 +1,30 @@
+{
+  "argv": [
+    "cargo",
+    "clippy",
+    "--locked",
+    "--manifest-path",
+    "core/rust/Cargo.toml",
+    "-p",
+    "xiao-codegen-llvm",
+    "-p",
+    "xiao-driver",
+    "--all-targets",
+    "-j",
+    "2",
+    "--",
+    "-D",
+    "warnings"
+  ],
+  "cwd": "/mnt/d/project/Xiao/Xiao",
+  "status": "success",
+  "started": 1797270535.4592712,
+  "environment": {
+    "CARGO_BUILD_JOBS": "2",
+    "CARGO_TARGET_DIR": "/root/23fix2-target",
+    "CARGO_PROFILE_DEV_OPT_LEVEL": "1",
+    "RUST_TEST_THREADS": "2"
+  },
+  "exit": 0,
+  "seconds": 65.68480944633484
+}

@@ -1,0 +1,66 @@
+   Compiling xiao-i18n v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-i18n)
+   Compiling ring v0.17.14
+   Compiling xiao-diagnostics v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-diagnostics)
+   Compiling xiao-syntax v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-syntax)
+   Compiling xiao-types v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-types)
+   Compiling xiao-modules v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-modules)
+   Compiling xiao-lifetime v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-lifetime)
+   Compiling xiao-ir v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-ir)
+   Compiling rustls v0.23.48
+   Compiling rustls-webpki v0.103.17
+   Compiling xiao-optimizer v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-optimizer)
+   Compiling c-ares-sys v13.0.0
+   Compiling xiao-runtime v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-runtime)
+   Compiling xiao-bytecode v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-bytecode)
+   Compiling xiao-codegen-llvm v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-codegen-llvm)
+   Compiling xiao-config v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-config)
+   Compiling ureq v3.4.2
+   Compiling xiao-artifacts v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-artifacts)
+   Compiling xiao-package v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-package)
+   Compiling xiao-intrinsics v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-intrinsics)
+   Compiling xiao-standard-library v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-standard-library)
+   Compiling xiao-runtime-abi v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-runtime-abi)
+   Compiling c-ares v13.1.0
+   Compiling xiao-runtime-http v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-runtime-http)
+   Compiling xiao-vm v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-vm)
+   Compiling xiao-xar v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-xar)
+   Compiling xiao-driver v0.1.0 (D:\project\Xiao\Xiao\core\rust\crates\xiao-driver)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4m 39s
+     Running unittests src\lib.rs (core\rust\target\debug\deps\xiao_artifacts-16206a2a5f5ceabf.exe)
+     Running unittests src\lib.rs (core\rust\target\debug\deps\xiao_bytecode-01db3891af83c44b.exe)
+     Running unittests src\lib.rs (core\rust\target\debug\deps\xiao_codegen_llvm-86495684666270d1.exe)
+     Running unittests src\lib.rs (core\rust\target\debug\deps\xiao_config-0846130cc5fa88c6.exe)
+     Running unittests src\lib.rs (core\rust\target\debug\deps\xiao_diagnostics-00ca2d58e9bf018e.exe)
+     Running unittests src\lib.rs (core\rust\target\debug\deps\xiao_doc_coverage_rust-3be53766b1c45f6f.exe)
+     Running unittests src\lib.rs (core\rust\target\debug\deps\xiao_driver-3ab6acf6c9705360.exe)
+     Running unittests src\lib.rs (core\rust\target\debug\deps\xiao_i18n-5c62f0b4fcd985e7.exe)
+     Running unittests src\lib.rs (core\rust\target\debug\deps\xiao_intrinsics-679ef28181516ffd.exe)
+     Running unittests src\lib.rs (core\rust\target\debug\deps\xiao_ir-26d1b0e90301ea52.exe)
+     Running unittests src\lib.rs (core\rust\target\debug\deps\xiao_lifetime-8e415de211ec1c89.exe)
+     Running unittests src\lib.rs (core\rust\target\debug\deps\xiao_lock-09682e99552ea7f7.exe)
+     Running unittests src\lib.rs (core\rust\target\debug\deps\xiao_modules-fc2603f4a26360ff.exe)
+     Running unittests src\lib.rs (core\rust\target\debug\deps\xiao_optimizer-963a70415b830ee9.exe)
+     Running unittests src\lib.rs (core\rust\target\debug\deps\xiao_package-cfcfe2d6cfdb53e4.exe)
+     Running unittests src\lib.rs (core\rust\target\debug\deps\xiao_platform-96edf1cb91921a01.exe)
+     Running unittests src\lib.rs (core\rust\target\debug\deps\xiao_runtime-3ac300a0b7647545.exe)
+X09-DRIVER-007: 环境快照超过接纳上限
+X09-DRIVER-007: 环境快照超过接纳上限
+X09-DRIVER-007: 环境快照超过接纳上限
+X09-DRIVER-007: 环境快照超过接纳上限
+X09-DRIVER-006: 环境快照含无效的宿主编码
+X09-DRIVER-006: 环境快照含无效的宿主编码
+X09-DRIVER-006: 环境快照含无效的宿主编码
+X09-DRIVER-006: 环境名称为空或含等号或 NUL
+X06-RUNTIME-012: 能力掩码含未知位（收到 0x0000000000000280，已知掩码 0x00000000000001ff）
+X09-DRIVER-007: 环境快照超过接纳上限
+xiao-error class=recoverable code=X06-RUNTIME-009 message_id=runtime.user_error params={"message": Text("overflow")} span=4..9 exit_code=3
+error [X06-RUNTIME-009]: overflow
+at bytes 4..9
+     Running unittests src\lib.rs (core\rust\target\debug\deps\xiao_runtime_abi-fa9745591bd1c9ff.exe)
+     Running unittests src\lib.rs (core\rust\target\debug\deps\xiao_runtime_http-228e221c490ce315.exe)
+     Running unittests src\lib.rs (core\rust\target\debug\deps\xiao_source-6b3981710dd11d2a.exe)
+     Running unittests src\lib.rs (core\rust\target\debug\deps\xiao_standard_library-7b1b90a65083732c.exe)
+     Running unittests src\lib.rs (core\rust\target\debug\deps\xiao_syntax-b296207a26f850ec.exe)
+     Running unittests src\lib.rs (core\rust\target\debug\deps\xiao_types-4688271ed67aada7.exe)
+     Running unittests src\lib.rs (core\rust\target\debug\deps\xiao_vm-87c20b0697165b7d.exe)
+     Running unittests src\lib.rs (core\rust\target\debug\deps\xiao_xar-3bacf6708aecd0c0.exe)

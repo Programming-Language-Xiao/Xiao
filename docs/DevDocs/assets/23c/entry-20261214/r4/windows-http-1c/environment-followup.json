@@ -1,0 +1,52 @@
+{
+  "initial_ts": {
+    "pass_count": 299,
+    "skip": 5,
+    "failed": 13,
+    "log": "ts-tests.stderr.log"
+  },
+  "process_execution_policy_retry": {
+    "PSExecutionPolicyPreference": "Bypass",
+    "persistent_policy_changed": false,
+    "pass_count": 311,
+    "skip": 5,
+    "failed": 1,
+    "log": "ts-tests-retry.stderr.log"
+  },
+  "minimal_path_retry": {
+    "PATH": "D:/Program Dev/python312;C:/Users/xiaoc/.bun/bin;C:/Users/xiaoc/.cargo/bin;D:/Program Files/Git/cmd;C:/Windows/System32;C:/Windows;C:/Windows/System32/WindowsPowerShell/v1.0",
+    "PSExecutionPolicyPreference": "Bypass",
+    "pass_count": 311,
+    "skip": 6,
+    "failed": 0,
+    "log": "ts-tests-clean-path.stderr.log",
+    "git_available": false,
+    "additional_skip": "git cold start"
+  },
+  "git_cold_start": {
+    "status": "skipped, not passed",
+    "reason": "initial minimal PATH used nonexistent Git path",
+    "log": "ts-git-clean-path.stderr.log"
+  },
+  "docs": {
+    "initial": "two inherited orphan pages",
+    "fix": "R4 README links to continuation-observation.md and macos-1b.md",
+    "retry": "success"
+  },
+  "real_git_retry": {
+    "PATH_git": "D:/Program Dev/Git/ucrt64/bin;D:/Program Dev/Git/usr/bin",
+    "pass_count": 311,
+    "skip": 5,
+    "failed": 1,
+    "remaining": "git cold spawn 2 second deadline; exit 143",
+    "log": "ts-tests-real-git.stderr.log"
+  },
+  "msys_git_retry": {
+    "status": "failed",
+    "pass_count": 3,
+    "failed": 1,
+    "reason": "child completes within extended existing environment deadline but git probe returns X11-REPL-GIT-001 timeout",
+    "log": "ts-git-msys-path.stderr.log"
+  },
+  "final_ts_status": "failed: one pre-existing git cold-start environment test; not all green"
+}

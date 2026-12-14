@@ -1,0 +1,19 @@
+{
+  "initial_closed_port": {
+    "result": "plain ran with HTTP_CONNECT_FAILED rather than strict expected HTTP_TIMEOUT",
+    "evidence": "initial-closed-port/summary.json",
+    "command": "http-cli.command.json"
+  },
+  "timeout_fixture": {
+    "result": "plain strict timeout passed; then Linux output name collided with base material directory",
+    "evidence": "initial-output-collision/summary.json",
+    "command": "http-cli-timeout-server.command.json"
+  },
+  "final": {
+    "result": "fresh work /root/23c1c-http-fixed; loopback listener accepts without responding; consistent .exe output names",
+    "command": "http-cli-fixed-path.command.json",
+    "assertions_relaxed": false,
+    "http_timeout_assertion_unchanged": true,
+    "product_changes_after_initial_core_build": false
+  }
+}

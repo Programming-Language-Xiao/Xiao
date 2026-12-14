@@ -1,0 +1,369 @@
+{
+  "scope": "actual-xiao-build-cli",
+  "network": "loopback TCP listener accepts without response; no public network",
+  "records": [
+    {
+      "case": "plain",
+      "exit": 0,
+      "response": {
+        "type": "result",
+        "request_id": "build-mxnjx6iw-3hdj2bl2",
+        "operation": "build",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [
+          {
+            "code": "X06-LIFETIME-005",
+            "message_id": "x06.lifetime.dynamic_check",
+            "severity": "warning",
+            "span": {
+              "start": 164,
+              "end": 173
+            },
+            "params": {
+              "reason": {
+                "type": "text",
+                "value": "\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5"
+              },
+              "value": {
+                "type": "text",
+                "value": "2"
+              }
+            },
+            "message": "\u503c 2 \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5",
+            "text": "\u503c 2 \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5"
+          }
+        ],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": null,
+        "artifact": {
+          "executable": "/root/23c1c-http-fixed/plain.exe",
+          "llvm_ir_output": null,
+          "toolchain_fingerprint": "xiao-fnv1a64-76c874172898af85",
+          "uses_runtime": true,
+          "runtime_components": [
+            "concurrency",
+            "containers",
+            "env",
+            "http",
+            "rc",
+            "value",
+            "weak"
+          ],
+          "optimization_level": 0,
+          "optimization_fingerprint": "xiao-llvm-fnv1a64-2969f92b0e9f7a71",
+          "optimization_backend": "clang",
+          "xiao_passes_registered": false,
+          "object_digest": "c0caebf507c9fd8b69ce99546ae85b225dc51fe82f0a26408b073a333df7c97c",
+          "artifact_runtime": {
+            "object_format": "elf",
+            "declared_components": [
+              "concurrency",
+              "containers",
+              "env",
+              "http",
+              "rc",
+              "value",
+              "weak"
+            ],
+            "observed_components": [
+              "concurrency",
+              "containers",
+              "env",
+              "http",
+              "rc",
+              "value",
+              "weak"
+            ],
+            "runtime_symbols": [
+              "xiao_runtime_abi_is_compatible",
+              "xiao_runtime_array_new",
+              "xiao_runtime_concurrency_cancellation_check",
+              "xiao_runtime_env_run_native",
+              "xiao_runtime_error_attach_span",
+              "xiao_runtime_error_checkpoint_begin",
+              "xiao_runtime_error_checkpoint_finish",
+              "xiao_runtime_error_checkpoint_reset",
+              "xiao_runtime_error_class",
+              "xiao_runtime_error_clear",
+              "xiao_runtime_error_exit_code",
+              "xiao_runtime_error_push_native_frame",
+              "xiao_runtime_error_report",
+              "xiao_runtime_fatal_abi",
+              "xiao_runtime_http_client_close",
+              "xiao_runtime_http_client_open",
+              "xiao_runtime_http_request",
+              "xiao_runtime_http_response_close",
+              "xiao_runtime_language_context_set",
+              "xiao_runtime_print_values_with_capabilities",
+              "xiao_runtime_release",
+              "xiao_runtime_release_trace_begin",
+              "xiao_runtime_release_trace_flush",
+              "xiao_runtime_retain",
+              "xiao_runtime_string_new",
+              "xiao_runtime_value_array_owned",
+              "xiao_runtime_value_binary",
+              "xiao_runtime_value_copy",
+              "xiao_runtime_value_int",
+              "xiao_runtime_value_none",
+              "xiao_runtime_value_release_strong",
+              "xiao_runtime_value_str_owned",
+              "xiao_runtime_weak_release",
+              "xiao_runtime_weak_retain"
+            ],
+            "unclassified_runtime_symbols": [],
+            "dependencies": [
+              "ld-linux-x86-64.so.2",
+              "libc.so.6",
+              "libgcc_s.so.1",
+              "libm.so.6"
+            ],
+            "diagnostic_symbols": [],
+            "verification": "complete"
+          },
+          "diagnostic_activation": null,
+          "diagnostics_component": null,
+          "runtime_config": null
+        }
+      },
+      "core_sha256": "92ef22ed3bd3abed36bce73c8fdcd850da8ed32e07c57db15a44ded901ee85ec",
+      "manifest_sha256": "d71801668de376c2c6d93089501bc24d834fcf2cff4bf2bd6c74e321c86b736c",
+      "http_sha256": "f66f093e46812a6a860e54a8db8e0453507c6d08c08daa6c6577dc71a6fdeb02",
+      "runtime_sha256": "f48d50cfc50aa589ef3412a371612b92d0db252a9aa3bef3acca5ca88a4db64b",
+      "status": "success",
+      "argv": [
+        "/root/23b2-tools/bun-linux-x64/bun",
+        "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/root/23c1c-http-fixed/http.xiao",
+        "-o",
+        "/root/23c1c-http-fixed/plain.exe",
+        "-O0",
+        "--json"
+      ],
+      "stdout_hex": "300a300a310a310a",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d485454505f54494d454f5554206d6573736167655f69643d72756e74696d652e687474705f74696d656f757420706172616d733d7b7d207370616e3d3138372e2e32343720657869745f636f64653d330a6572726f72205b485454505f54494d454f55545d3a204854545020e6938de4bd9ce69c9fe99990e5b7b2e588b00a6174206279746573203138372e2e3234370a6174207374646c69622e687474703a3a72657175657374202855736572290a",
+      "runtime_exit": 3,
+      "exe_sha256": "c0caebf507c9fd8b69ce99546ae85b225dc51fe82f0a26408b073a333df7c97c"
+    },
+    {
+      "case": "base",
+      "exit": 0,
+      "response": {
+        "type": "result",
+        "request_id": "build-mxnjx930-53gzc30r",
+        "operation": "build",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": {
+          "kind": "obfuscation",
+          "value": "{\"cache_hit\":false,\"domain\":\"xiao.obfuscation.v1\",\"identity_sha256\":\"eafa60697e098287a3c2472f78eb38e2e92f4a065b3d23ed8b30da15190fdb38\",\"parameters_version\":1,\"passes\":[\"fla\"],\"pipeline\":\"verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1\",\"published\":true}"
+        },
+        "artifact": null
+      },
+      "core_sha256": "92ef22ed3bd3abed36bce73c8fdcd850da8ed32e07c57db15a44ded901ee85ec",
+      "manifest_sha256": "d71801668de376c2c6d93089501bc24d834fcf2cff4bf2bd6c74e321c86b736c",
+      "http_sha256": "f66f093e46812a6a860e54a8db8e0453507c6d08c08daa6c6577dc71a6fdeb02",
+      "runtime_sha256": "f48d50cfc50aa589ef3412a371612b92d0db252a9aa3bef3acca5ca88a4db64b",
+      "status": "success",
+      "argv": [
+        "/root/23b2-tools/bun-linux-x64/bun",
+        "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/root/23c1c-http-fixed/http.xiao",
+        "-o",
+        "/root/23c1c-http-fixed/base.exe",
+        "-O0",
+        "--json",
+        "-fla",
+        "--obf-seed",
+        "1"
+      ],
+      "stdout_hex": "300a300a310a310a",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d485454505f54494d454f5554206d6573736167655f69643d72756e74696d652e687474705f74696d656f757420706172616d733d7b7d207370616e3d3138372e2e32343720657869745f636f64653d330a6572726f72205b485454505f54494d454f55545d3a204854545020e6938de4bd9ce69c9fe99990e5b7b2e588b00a6174206279746573203138372e2e3234370a6174207374646c69622e687474703a3a72657175657374202855736572290a",
+      "runtime_exit": 3,
+      "exe_sha256": "ff8e861c543f09d0f113a32825b61218a0129b2ed0ac2ab6c54ac643dfaefe84",
+      "cache_hit": false
+    },
+    {
+      "case": "base-repeat",
+      "exit": 0,
+      "response": {
+        "type": "result",
+        "request_id": "build-mxnjy106-fhw1ic4s",
+        "operation": "build",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": {
+          "kind": "obfuscation",
+          "value": "{\"cache_hit\":true,\"domain\":\"xiao.obfuscation.v1\",\"identity_sha256\":\"eafa60697e098287a3c2472f78eb38e2e92f4a065b3d23ed8b30da15190fdb38\",\"parameters_version\":1,\"passes\":[\"fla\"],\"pipeline\":\"verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1\",\"published\":true}"
+        },
+        "artifact": null
+      },
+      "core_sha256": "92ef22ed3bd3abed36bce73c8fdcd850da8ed32e07c57db15a44ded901ee85ec",
+      "manifest_sha256": "d71801668de376c2c6d93089501bc24d834fcf2cff4bf2bd6c74e321c86b736c",
+      "http_sha256": "f66f093e46812a6a860e54a8db8e0453507c6d08c08daa6c6577dc71a6fdeb02",
+      "runtime_sha256": "f48d50cfc50aa589ef3412a371612b92d0db252a9aa3bef3acca5ca88a4db64b",
+      "status": "success",
+      "argv": [
+        "/root/23b2-tools/bun-linux-x64/bun",
+        "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/root/23c1c-http-fixed/http.xiao",
+        "-o",
+        "/root/23c1c-http-fixed/base-repeat.exe",
+        "-O0",
+        "--json",
+        "-fla",
+        "--obf-seed",
+        "1"
+      ],
+      "stdout_hex": "300a300a310a310a",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d485454505f54494d454f5554206d6573736167655f69643d72756e74696d652e687474705f74696d656f757420706172616d733d7b7d207370616e3d3138372e2e32343720657869745f636f64653d330a6572726f72205b485454505f54494d454f55545d3a204854545020e6938de4bd9ce69c9fe99990e5b7b2e588b00a6174206279746573203138372e2e3234370a6174207374646c69622e687474703a3a72657175657374202855736572290a",
+      "runtime_exit": 3,
+      "exe_sha256": "ff8e861c543f09d0f113a32825b61218a0129b2ed0ac2ab6c54ac643dfaefe84",
+      "cache_hit": true
+    },
+    {
+      "case": "http-variant",
+      "exit": 0,
+      "response": {
+        "type": "result",
+        "request_id": "build-mxnjyovl-63ikk34o",
+        "operation": "build",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": {
+          "kind": "obfuscation",
+          "value": "{\"cache_hit\":false,\"domain\":\"xiao.obfuscation.v1\",\"identity_sha256\":\"772847db1bb4e05cad974d62ad0359528c0cce2938fb4bf5f890735294073a3d\",\"parameters_version\":1,\"passes\":[\"fla\"],\"pipeline\":\"verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1\",\"published\":true}"
+        },
+        "artifact": null
+      },
+      "core_sha256": "92ef22ed3bd3abed36bce73c8fdcd850da8ed32e07c57db15a44ded901ee85ec",
+      "manifest_sha256": "d71801668de376c2c6d93089501bc24d834fcf2cff4bf2bd6c74e321c86b736c",
+      "http_sha256": "71d1e12561eb8b54d72853e5ee88c0e8bb62d952fd3c71b1f2cc0113b9170930",
+      "runtime_sha256": "f48d50cfc50aa589ef3412a371612b92d0db252a9aa3bef3acca5ca88a4db64b",
+      "status": "success",
+      "argv": [
+        "/root/23b2-tools/bun-linux-x64/bun",
+        "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/root/23c1c-http-fixed/http.xiao",
+        "-o",
+        "/root/23c1c-http-fixed/http-variant.exe",
+        "-O0",
+        "--json",
+        "-fla",
+        "--obf-seed",
+        "1"
+      ],
+      "stdout_hex": "300a300a310a310a",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d485454505f54494d454f5554206d6573736167655f69643d72756e74696d652e687474705f74696d656f757420706172616d733d7b7d207370616e3d3138372e2e32343720657869745f636f64653d330a6572726f72205b485454505f54494d454f55545d3a204854545020e6938de4bd9ce69c9fe99990e5b7b2e588b00a6174206279746573203138372e2e3234370a6174207374646c69622e687474703a3a72657175657374202855736572290a",
+      "runtime_exit": 3,
+      "exe_sha256": "1c84d1b070f20d7beb7a56b8228f4a6de7859dd0d93f6c113e67a1a2c423cf14",
+      "cache_hit": false
+    },
+    {
+      "case": "http-repeat",
+      "exit": 0,
+      "response": {
+        "type": "result",
+        "request_id": "build-mxnjzewn-lkvb6pfs",
+        "operation": "build",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": {
+          "kind": "obfuscation",
+          "value": "{\"cache_hit\":true,\"domain\":\"xiao.obfuscation.v1\",\"identity_sha256\":\"772847db1bb4e05cad974d62ad0359528c0cce2938fb4bf5f890735294073a3d\",\"parameters_version\":1,\"passes\":[\"fla\"],\"pipeline\":\"verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1\",\"published\":true}"
+        },
+        "artifact": null
+      },
+      "core_sha256": "92ef22ed3bd3abed36bce73c8fdcd850da8ed32e07c57db15a44ded901ee85ec",
+      "manifest_sha256": "d71801668de376c2c6d93089501bc24d834fcf2cff4bf2bd6c74e321c86b736c",
+      "http_sha256": "71d1e12561eb8b54d72853e5ee88c0e8bb62d952fd3c71b1f2cc0113b9170930",
+      "runtime_sha256": "f48d50cfc50aa589ef3412a371612b92d0db252a9aa3bef3acca5ca88a4db64b",
+      "status": "success",
+      "argv": [
+        "/root/23b2-tools/bun-linux-x64/bun",
+        "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/root/23c1c-http-fixed/http.xiao",
+        "-o",
+        "/root/23c1c-http-fixed/http-repeat.exe",
+        "-O0",
+        "--json",
+        "-fla",
+        "--obf-seed",
+        "1"
+      ],
+      "stdout_hex": "300a300a310a310a",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d485454505f54494d454f5554206d6573736167655f69643d72756e74696d652e687474705f74696d656f757420706172616d733d7b7d207370616e3d3138372e2e32343720657869745f636f64653d330a6572726f72205b485454505f54494d454f55545d3a204854545020e6938de4bd9ce69c9fe99990e5b7b2e588b00a6174206279746573203138372e2e3234370a6174207374646c69622e687474703a3a72657175657374202855736572290a",
+      "runtime_exit": 3,
+      "exe_sha256": "1c84d1b070f20d7beb7a56b8228f4a6de7859dd0d93f6c113e67a1a2c423cf14",
+      "cache_hit": true
+    },
+    {
+      "case": "restored",
+      "exit": 0,
+      "response": {
+        "type": "result",
+        "request_id": "build-mxnk0234-ffu34owd",
+        "operation": "build",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": {
+          "kind": "obfuscation",
+          "value": "{\"cache_hit\":true,\"domain\":\"xiao.obfuscation.v1\",\"identity_sha256\":\"eafa60697e098287a3c2472f78eb38e2e92f4a065b3d23ed8b30da15190fdb38\",\"parameters_version\":1,\"passes\":[\"fla\"],\"pipeline\":\"verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1\",\"published\":true}"
+        },
+        "artifact": null
+      },
+      "core_sha256": "92ef22ed3bd3abed36bce73c8fdcd850da8ed32e07c57db15a44ded901ee85ec",
+      "manifest_sha256": "d71801668de376c2c6d93089501bc24d834fcf2cff4bf2bd6c74e321c86b736c",
+      "http_sha256": "f66f093e46812a6a860e54a8db8e0453507c6d08c08daa6c6577dc71a6fdeb02",
+      "runtime_sha256": "f48d50cfc50aa589ef3412a371612b92d0db252a9aa3bef3acca5ca88a4db64b",
+      "status": "success",
+      "argv": [
+        "/root/23b2-tools/bun-linux-x64/bun",
+        "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/root/23c1c-http-fixed/http.xiao",
+        "-o",
+        "/root/23c1c-http-fixed/restored.exe",
+        "-O0",
+        "--json",
+        "-fla",
+        "--obf-seed",
+        "1"
+      ],
+      "stdout_hex": "300a300a310a310a",
+      "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d485454505f54494d454f5554206d6573736167655f69643d72756e74696d652e687474705f74696d656f757420706172616d733d7b7d207370616e3d3138372e2e32343720657869745f636f64653d330a6572726f72205b485454505f54494d454f55545d3a204854545020e6938de4bd9ce69c9fe99990e5b7b2e588b00a6174206279746573203138372e2e3234370a6174207374646c69622e687474703a3a72657175657374202855736572290a",
+      "runtime_exit": 3,
+      "exe_sha256": "ff8e861c543f09d0f113a32825b61218a0129b2ed0ac2ab6c54ac643dfaefe84",
+      "cache_hit": true
+    }
+  ],
+  "complete": true,
+  "release_authorized": false
+}
