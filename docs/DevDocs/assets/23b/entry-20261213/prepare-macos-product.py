@@ -118,6 +118,14 @@ def main():
     manifest=observer.copy();manifest["files"]=[]
     sdk_root=pathlib.Path(run("xcrun","--show-sdk-path")).resolve()
     manifest["link_directories"]=[str(sdk_root/"usr/lib")]
+    tapi_samples={}
+    for name in ["libSystem", "libc", "libm", "libresolv", "libc++"]:
+        path=sdk_root/"usr/lib"/(name+".tbd")
+        if path.is_file():
+            data=path.read_bytes()
+            tapi_samples[str(path)]=dict(size=len(data),sha256=sha(path),first_40_lines=data.decode("utf-8",errors="replace").splitlines()[:40])
+        else:tapi_samples[str(path)]=None
+    (receipt/"tapi-samples.json").write_text(json.dumps(tapi_samples,indent=2)+"\n",encoding="utf-8")
     startup_probes=[]
     for key,names in [("link_inputs_before",["crt1.o","crti.o"]),("link_inputs_after",["crtn.o"])]:
         manifest[key]=[]

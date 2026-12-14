@@ -183,11 +183,11 @@ fn validate_tapi(bytes: &[u8]) -> Result<()> {
     };
     let mut matches_host = false;
     for target in tail[1..end].split(',') {
-        let target = target.trim().trim_matches(['\'', '"']);
+        let target = target.trim();
         if target.is_empty()
             || !target
                 .bytes()
-                .all(|b| b.is_ascii_alphanumeric() || b == b'-' || b == b'_')
+                .all(|b| b.is_ascii_alphanumeric() || b == b'-' || b == b'_' || b == b'.')
         {
             return Err(fail());
         }
@@ -381,6 +381,40 @@ mod tests {
             dirs,
             std::time::Instant::now() + std::time::Duration::from_secs(30),
         )
+    }
+    #[test]
+    fn tapi_dotted_arch_suffixes_preserve_host_match_and_token_rejection() {
+        let stub = "--- !tapi-tbd\ntbd-version: 4\ntargets: [ arm64e.x1-macos, arm64e.x2-macos, arm64-macos, x86_64-macos ]\ninstall-name: /usr/lib/system/libsystem_c.dylib\n";
+        assert!(validate_tapi(stub.as_bytes()).is_ok());
+        assert!(
+            validate_tapi(
+                stub.replace(
+                    "/usr/lib/system/libsystem_c.dylib",
+                    "/System/Library/Frameworks/Test.dylib"
+                )
+                .as_bytes()
+            )
+            .is_ok()
+        );
+        for token in [
+            "arm64e x1-macos",
+            "arm64e/x1-macos",
+            "arm64e$x1-macos",
+            "\"arm64e.x1-macos\"",
+            "arm64e\u{0001}x1-macos",
+        ] {
+            assert!(
+                validate_tapi(stub.replace("arm64e.x1-macos", token).as_bytes()).is_err(),
+                "{token:?}"
+            );
+        }
+        assert!(
+            validate_tapi(
+                stub.replace("arm64-macos, x86_64-macos", "riscv64-macos")
+                    .as_bytes()
+            )
+            .is_err()
+        );
     }
     #[test]
     fn tapi_requires_manifest_root_and_host_system_structure() {

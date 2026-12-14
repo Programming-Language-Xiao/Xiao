@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "batch": "23C-0 dotted TAPI target follow-up",
+  "release_authorized": false,
+  "macos_verified_this_revision": false,
+  "requires_macos_redispatch": true,
+  "previous_failure": {
+    "run": "49241651704",
+    "head": "7b8c38e7",
+    "case": "control-O0-bcf",
+    "code": "X11-CLI-OBF-003",
+    "stage": "indirect-or-unknown-link-input"
+  },
+  "tests": {
+    "windows_full_lib": {
+      "passed": 94,
+      "ignored": 3
+    },
+    "linux_full_lib": {
+      "passed": 95,
+      "ignored": 5
+    },
+    "clippy_D_warnings_windows_linux": true,
+    "fmt": true,
+    "ts_related_passed": 19,
+    "typecheck": true,
+    "py_compile": true,
+    "sampling_fixture": "5 entries, absent=null, first40 cap, original bytes unchanged"
+  },
+  "platforms": {
+    "windows": {
+      "summary": "windows-tapi-dot-quick.json",
+      "complete": true,
+      "records": 17,
+      "sha256": "eb6a189b61c883c5a88a26aaf3cbf32c81d5f397439b5c28388268a42805d813"
+    },
+    "linux": {
+      "summary": "linux-tapi-dot-quick.json",
+      "complete": true,
+      "records": 17,
+      "sha256": "75170242cea2bd9f9b67e5ebf97f32a725f007dd79cc9653ab4c80b827efcaeb"
+    }
+  },
+  "install_name_scope_changed": false,
+  "build_environment": {
+    "CARGO_BUILD_JOBS": "2",
+    "CARGO_PROFILE_DEV_OPT_LEVEL": "1"
+  }
+}

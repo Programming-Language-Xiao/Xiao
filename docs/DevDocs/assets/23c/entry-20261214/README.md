@@ -21,3 +21,13 @@ R8：原生校验改为接收同一有界读取的字节，不再按路径重复
 完整R4工具/SDK/CRT/Runtime/补丁逐项有效变化成功cache miss/hit、接纳身份后的产品故障插件、并发/中断/断电恢复仍缺；建议优先23C-1逐物料cache/fault矩阵，然后23C-2语义/有效SUB调查。三平台完整O级/pass/HTTP/TLS/取消/drain及资源归零、来源236/282缺证、签名/最终具名签收、正式性能阈值均不在本批完成。registry/教程verified/根README不改。macOS当前修订TBD准入和链接实际成功待新dispatch，不预写通过。
 
 本批最终实跑：Windows全库93通过/3忽略，WSL94通过/5忽略（含RSS及原固定SDK复现的显式ignored）；Windows/WSL实际CLI quick各17行complete=true。三样本FLA差分、seed/cache/身份及R1/缺坏插件/零生效/预算保旧通过，不能升级全矩阵。原始摘要：[Windows](windows-quick.json)、[WSL](linux-quick.json)；原始全库日志：[Windows](windows-tests.log)、[WSL](linux-tests.log)。[验证汇总](validation.json)记录代码/核心/摘要SHA256及边界。RSS三次内核峰值39768064–39989248字节，仅Windows隔离fixture，非整个编译器。TS19测试/类型、fmt、相关clippy及公共API覆盖100%通过；本修订macOS仍未执行。
+
+## Apple SDK dotted targets修复
+
+中枢报告macOS run49241651704/HEAD7b8c38e7在control-O0-bcf拒绝OBF-003/indirect-or-unknown-link-input，R1/plain及SUB零生效已过；保留为失败历史，不计本修订通过。target token增加点号以容纳arm64e.x1-macos/arm64e.x2-macos；宿主仍精确匹配arm64-macos或x86_64-macos，不把arm64e后缀当宿主替代。明确拒绝token内空白、斜杠、$、引号、控制字符，其他来源/版本/根目录检查不变。
+
+新增单测同时包含arm64e.x1/arm64e.x2与宿主目标，通过；非法token及仅非宿主目标拒绝。现有install-name已接受/usr/lib/system/...dylib及/System/Library/...dylib，新增正例确认；未放宽到任意绝对路径，未声称本机见到新SDK stub实物。
+
+prepare-macos-product.py只读采集SDK/usr/lib的libSystem/libc/libm/libresolv/libc++.tbd：存在记大小、SHA256、前40行，不存在记null，输出receipt/tapi-samples.json随既有artifact目录上传。保留公开系统路径，不修改SDK，不将解码替换后的展示文本当原始摘要。py_compile通过；实际macOS prepare及stub样本待本修订后中枢dispatch，届时结合原始样本核对其他结构拒绝，不预加未知例外。
+
+Dotted targets修复最终回归：Windows/WSL本修订实际quick各17项complete=true，三样本差分、seed/cache/身份及拒绝保旧通过。Rust全库Windows94通过/3忽略、WSL95通过/5忽略；fmt/相关clippy/TS19测试/类型/py_compile通过。原始日志及摘要见[tapi-dot-validation.json](tapi-dot-validation.json)。macOS仍待本修订重新dispatch；尚未取得本修订真实tapi-samples.json，不预写通过。
