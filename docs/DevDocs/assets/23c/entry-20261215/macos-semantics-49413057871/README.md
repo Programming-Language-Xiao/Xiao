@@ -1,7 +1,7 @@
 # macOS 新语义语料证据：run 49413057871
 
 - HEAD：`756ec677`（23C-2B-1 macOS 语义探针步骤）
-- 工作流：`OLLVM 23 isolated macOS probe`，手动 dispatch；`product-arm64` job **success**；`macos-arm64` 因 runner 容量被取消，另行重跑（不冒充本 run 全绿）。
+- 工作流：`OLLVM 23 isolated macOS probe`，手动 dispatch；`product-arm64` job **success**；`macos-arm64` 首次因 runner 容量被取消，单独重跑后 **success**，run 最终结论 success。
 - `verdict.json`（product artifact）：`product_complete=true`、`real_opt_faults_complete=true`、`http_complete=true`、`http_required=true`、`semantics_complete=true`、`semantics_required=true`、`all_required_probes_complete=true`、`release_ready=false`、`independent_review=pending`。
 
 ## 实际结果
@@ -17,4 +17,4 @@
 
 - 本批语义语料为 O0 × 8 pass 子集（4 语料 + repeat），不含 O1–O3 完整组合、macOS 完整 160 格、TLS/证书/取消/drain/close 资源归零、macOS 性能 RSS 测量。
 - 三 pass 的正式阈值仍为未批准草案（`threshold-proposal.json`），实现者未自行放宽。
-- macos-arm64 基础探针另行重跑；本目录的 product job 成功是独立可核对的产品证据，不把取消的 job 写成成功。R4/R5、来源/签名与发布签收仍未完成。
+- macos-arm64 基础探针已单独补跑成功；本目录的 product job 成功是独立可核对的产品证据。R4/R5、来源/签名与发布签收仍未完成。
