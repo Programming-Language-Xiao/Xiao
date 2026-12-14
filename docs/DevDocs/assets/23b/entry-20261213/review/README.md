@@ -1,5 +1,7 @@
 # 23B-REVIEW 独立复审
 
+> **最新复核：7008ecc901792957c2778c97235a716113fd9f2c**。R1/R6/R9 closed；R2/R3/R7/R8 partially_closed；R4/R5 remains。结论仍 restricted_handoff_to_23c，完整23B签收与发布授权均 false。macOS run49229234999 仅按中枢给定 pending，不计通过。详见文末本轮增量；以下旧状态保留历史含义。
+
 > **最新：23B-2 / HEAD `2c7fc8eb8f363d55c26e905e37d8da12b9a3cbcb`**。R1 closed，R2/R3 partially_closed，R4/R5 remains；新增 R6 high（已用固定 lld 复现脚本 -l 解析与绑定不一致）、R7 medium（TAPI 仅前缀准入）、R8 medium（无界库存/脚本处理）、R9 low（rustc 标记解析不严格）。结论仍 restricted_handoff_to_23c；full_23b_acceptance=false，release_authorized=false。Windows/Linux 有新增真实 CLI FLA quick 成功证据；macOS run `49217932087` 仅按中枢给定 **pending，不计通过**。以下历史段落不覆盖本轮增量，最新判断见文末。
 
 > **同会话增量复核（2026-12-14）**：当前 reviewed_head 为 `cf32c3ddf38f1a3ad0983389777fa5b0ffab610c`，复核 `a5a4054d506ec3c5fdd9948d52a6df3341070cc5` 与 `cf32c3dd`。结论仍为 **restricted_handoff_to_23c**，full_23b_acceptance=false、release_authorized=false。R1 closed；R2 partially_closed；R3 partially_closed（受信本地范围内书面接受残余 high，并非技术消除）；R4/R5 remains。最新详细判断见文末“同会话整改复核增量”；下文原审查段落及行号保留为 dc030c73 历史，不应当作当前未整改代码。
@@ -167,3 +169,27 @@ macOS 产品探针 **run49217932087 / HEAD2c7fc8eb：pending**，只按中枢本
 R1 closed（未放宽辅助IR拒绝）；R2 partially_closed（Windows/Linux CLI成功路径及内容身份有新证据，但 R6 high 搜索不一致阻止关闭）；R3 partially_closed（受信本地书面接受继续有效，非技术消除，TAPI系统dylib残余按本轮授权披露）；R4/R5 remains。新增 R6 high 为明确整改项，R7/R8 medium 分别阻断相应输入/资源边界签收，R9 low 建议收紧。
 
 保持 restricted_handoff_to_23c：可继续受限整改/探针，不是完整23B验收。先修脚本绑定与实际搜索一致性、明确合法系统TAPI准入，再补macOS结果和全物料cache/接纳身份后故障端到端。HTTP/TLS/取消/drain、多pass/三平台完整矩阵、正式性能、签名/来源许可/断电并发发布仍未闭合。full_23b_acceptance=false、release_authorized=false；不发布，不扩大236/282来源风险接受。
+
+## 7008ecc9 同会话复核增量
+
+本轮独立检查当前 HEAD、实际代码与归档原始日志。开始工作区干净，只更新 review；上轮提交733d4855中的报告历史保留。没有改产品/冻结/接受记录，不commit/push。本轮 Windows 混淆相关 Rust 27通过/2个子进程夹具ignored，TS三文件31通过/275断言；见 [Rust](logs/7008-codegen.log)、[TS](logs/7008-ts.log)、[核验记录](logs/7008-verification.json)。未重新运行会改插件的quick故障注入，不将摘要核验称为本轮完整CLI重新执行。
+
+**R6 closed（已报告的搜索优先级缺陷）**。实际 resolve_formats 现按目录→格式层级循环，第一个目录的.a胜过后目录.so；同目录同层多个canonical路径拒绝。跨目录遮蔽改为与实际链接器一致，不再称多义。归档r6-lld-trace.log及link-plan-fix-lld-trace.log直接打印Rust binder所选路径与固定lld trace，均选a/libreview.a，后者还执行归一化计划并得到同样trace。本轮核对实现及测试；未把上一轮Python脚本硬编码的旧选择当作新binder复验。固定SDK测试有明确#[ignore]，默认无SDK不会执行硬路径测试；单独 --ignored --nocapture 可重跑。只说明此测试不再因缺固定工具使普通CI必红，不能保证所有CI全绿。
+
+toolchain混淆分支先用固定clang -###，link_plan要求恰一条全引号工具命令，canonical匹配固定linker；Windows只对打印省略.exe补扩展名，不放行其他工具。多工具/cc1、多条/无条、非法引号均拒绝。计划中的-L（分离/拼接）和/libpath:、-libpath:删除后，按manifest顺序重新加入固定根，随后直接调用固定linker。**不是最终没有任何-L**，是没有clang隐式目录。run_build_command对两步均env_clear，故LIBRARY_PATH/LIB/SDKROOT/DYLD_*不继承；cwd为各工具父目录，输出与实际输入来自绝对staging路径。两步共用构建deadline、进程组/Job预算及执行前后工具哈希，发布前仍重算工具和链接身份。普通分支仍调用原clang链接，不取计划。
+
+裸-l、非绝对.lib/.a/.so/.so.N/.dylib/.tbd、defaultlib、框架常见入口、@响应文件被拒绝，已独立重跑其单测。扫描是黑名单而非完整linker option语法，**不能称任意计划参数都已验证**：arg.starts_with("-l")也会拒绝合法但以该前缀开头的选项，例如macOS的-lto_library；绝对库名检测也不区分选项值和输入，带.lib后缀的/out:参数可能被保守误拒绝。当前固定Windows/Linux quick证明它们实际固定参数可过；macOS ld64唯一命令、合法选项兼容性仍待真机。上述主要为失败关闭的可用性风险，未证明未绑定成功发布。本轮不签全部ld64选项已适配。绝对脚本引用仍可在清单根外读取并哈希，是既有允许子集而非本轮新漏洞，不凭此新增“未哈希”指控；仍不是完整受保护包闭包。
+
+**R7 partially_closed**。粘连首行、NUL、非UTF8、>8MiB、缺版本/绝对.dylib install-name已拒绝，原前缀直接接受缺陷有实质收紧。但validate_tapi只是逐行trim/starts_with/any字段检查，不是YAML/TAPI解析器：缩进嵌套的tbd-version/install-name、重复冲突键、不支持的数字版本、非系统绝对路径以及其余任意文本仍可通过这些条件；并未限制macOS宿主或真实.tbd输入。可构造 `--- !tapi-tbd\njunk:\n  tbd-version: 999\n  install-name: /tmp/fake.dylib\n` 通过静态检查，不等于真实linker接受。未展示真实Apple SDK stub或本轮macOS运行结果，不能断言“严格校验已证明支持Apple SDK”；最终linker可再拒绝，未证明非TAPI成功发布。残余文本准确承认install-name系统dylib未哈希，但校验本身未证明install-name确属系统目录。需合法stub/字段范围判据与真机结果，保持部分关闭。
+
+**R8 partially_closed**。实际新增库存20000条目/16层/2GiB累计读取；链接输入共用4096节点/512MiB累计读取/32层，使用同一build deadline，节点与64KiB读取块检查。库存digest流式SHA256，不为整个2GiB库存建字节Vec；条目JSON仍保留，预算限制其数目。regular-file检查先于读取，直接FIFO等拒绝，active canonical环拒绝；symlink目录跳过，选中文件独立检查，未宣称完整symlink闭包。没有新增线程。
+
+2GiB是库存读取上限，归档记录本机四根约955074140字节；它不是把IR64MiB、增长50×、300s或子进程1GiB改成2GiB。可作为候选扫描限额，未有正式性能批准。deadline为协作检查，不中断单个阻塞系统调用。Budget::read仍把单个输入最多512MiB持有Vec；visit递归时父Vec存活，且reject_native又用无预算fs::read重新读一次同文件，故存在额外读取和内存峰值，不能说全部读取都已流式/计量或整个编译器严格≤1GiB。TAPI格式8MiB在完整read后才检查；GNU文本再构建clean/spaced/tokens，存在内存倍增。本轮没有OOM/越限端到端复现，作为未关闭资源边界保留。
+
+**新增 R10 medium：预算诊断丢失**。collect_directory的read_dir映射中Budget::node失败先转io::Error，随后统一映射OBF-003/link-directory-read。因此在枚举时触发条目/截止时间上限，虽然失败关闭，却不保持承诺的OBF-007；读取块/深度等其他预算路径仍007。静态路径确定，无产品注入实测。需保留结构化预算错误并测试准确code/stage，阻止宣称预算错误矩阵已闭合。
+
+**R9 closed（原输出标记解析问题）**。只匹配锚定canonical note且恰一条匹配，token白名单/顺序不变；重复匹配行与内嵌伪标记拒绝，异常/临时清理机制保留。空/无效标记不计为合法清单；并非验证第三方rustc行为可信。request.toolchain.versions.rustc通过driver复制后写入内嵌identity，随后序列化进key，确有缓存影响；只是版本文本，既非rustc二进制摘要也非独立来源证明。未将此前R3受信本地假设扩大为固定rustc供应链证明。
+
+**证据**：独立脚本逐字段核对windows-link-plan-fix-quick.json、linux-link-plan-fix-quick.json，均实际CLI scope、17行、complete=true，三样本O0 FLA输出/错误/退出码/身份相等与seed/cache/拒绝保旧断言一致。link-plan-fix-validation.json明确CARGO_PROFILE_DEV_OPT_LEVEL=1、jobs=2、不修改仓库profile，分别列核心摘要，足以区分优化开发核心成功与未优化debug失败，不构成所有profile均可成功。两个debug-budget摘要均complete=false，首FLA为OBF-007/identity-resource-budget且保旧/无IR/缓存，未写成全绿。历史成功不能覆盖debug拒绝；300s没有放宽。quick不是全O级/多pass矩阵，完整全物料miss/fault仍缺。
+
+R1 closed；R2 partially_closed，直接内容绑定/固定搜索较前轮进步，但TAPI/完整依赖与缓存/三平台证据仍缺；R3 partially_closed受信本地风险接受不变；R4/R5 remains；R6/R9 closed；R7/R8 partially_closed；R10 remains。结论保持restricted_handoff_to_23c，full_23b_acceptance=false，release_authorized=false。R10诊断与R7/R8相应边界阻止完整验收；来源236/282、签名分发、全故障/缓存、HTTP/TLS/取消/drain、正式性能及事务未完成。macOS run **49229234999 / HEAD7008ecc9 pending**，只按中枢给定，不查询/推断通过，不以旧run代替。
