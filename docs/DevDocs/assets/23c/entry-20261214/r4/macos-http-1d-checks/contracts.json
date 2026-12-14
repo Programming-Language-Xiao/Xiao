@@ -1,0 +1,92 @@
+{
+  "scope": "local YAML and synthetic verdict contract tests only; no macOS/HTTP execution",
+  "yaml_parse": true,
+  "workflow_contract": true,
+  "verdict_cases": [
+    {
+      "case": "legacy-no-http",
+      "passed": true,
+      "exit": 0,
+      "verdict": {
+        "product_complete": true,
+        "real_opt_faults_complete": true,
+        "http_complete": false,
+        "http_required": false,
+        "all_required_probes_complete": true,
+        "release_ready": false,
+        "independent_review": "pending"
+      }
+    },
+    {
+      "case": "required-missing-http",
+      "passed": true,
+      "exit": 1,
+      "verdict": {
+        "product_complete": true,
+        "real_opt_faults_complete": true,
+        "http_complete": false,
+        "http_required": true,
+        "all_required_probes_complete": false,
+        "release_ready": false,
+        "independent_review": "pending"
+      }
+    },
+    {
+      "case": "required-incomplete-http",
+      "passed": true,
+      "exit": 1,
+      "verdict": {
+        "product_complete": true,
+        "real_opt_faults_complete": true,
+        "http_complete": false,
+        "http_required": true,
+        "all_required_probes_complete": false,
+        "release_ready": false,
+        "independent_review": "pending"
+      }
+    },
+    {
+      "case": "required-complete-http",
+      "passed": true,
+      "exit": 0,
+      "verdict": {
+        "product_complete": true,
+        "real_opt_faults_complete": true,
+        "http_complete": true,
+        "http_required": true,
+        "all_required_probes_complete": true,
+        "release_ready": false,
+        "independent_review": "pending"
+      }
+    },
+    {
+      "case": "http-cannot-replace-product",
+      "passed": true,
+      "exit": 1,
+      "verdict": {
+        "product_complete": false,
+        "real_opt_faults_complete": true,
+        "http_complete": true,
+        "http_required": true,
+        "all_required_probes_complete": false,
+        "release_ready": false,
+        "independent_review": "pending"
+      }
+    },
+    {
+      "case": "http-cannot-replace-faults",
+      "passed": true,
+      "exit": 1,
+      "verdict": {
+        "product_complete": true,
+        "real_opt_faults_complete": false,
+        "http_complete": true,
+        "http_required": true,
+        "all_required_probes_complete": false,
+        "release_ready": false,
+        "independent_review": "pending"
+      }
+    }
+  ],
+  "macos_executed": false
+}
