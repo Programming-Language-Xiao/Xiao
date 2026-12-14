@@ -1,0 +1,174 @@
+{
+  "formulae": [
+    {
+      "name": "lld",
+      "full_name": "lld",
+      "tap": "homebrew/core",
+      "oldnames": [],
+      "aliases": [
+        "lld@23"
+      ],
+      "versioned_formulae": [
+        "lld@22",
+        "lld@21",
+        "lld@20",
+        "lld@19"
+      ],
+      "desc": "LLVM Project Linker",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "homepage": "https://lld.llvm.org/",
+      "versions": {
+        "stable": "23.1.7",
+        "head": "HEAD",
+        "bottle": true
+      },
+      "urls": {
+        "stable": {
+          "url": "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.7/llvm-project-23.1.7.src.tar.xz",
+          "tag": null,
+          "revision": null,
+          "using": null,
+          "checksum": "dad1251bcc0b96000c6dc68097b571b7de9794cb77c30c0adbd35d297de6923c"
+        },
+        "head": {
+          "url": "https://github.com/llvm/llvm-project.git",
+          "branch": "main",
+          "using": null
+        }
+      },
+      "patches": [],
+      "local_patch_checksums": {},
+      "revision": 0,
+      "version_scheme": 0,
+      "compatibility_version": 2,
+      "autobump": true,
+      "no_autobump_message": null,
+      "skip_livecheck": false,
+      "bottle": {
+        "stable": {
+          "rebuild": 0,
+          "root_url": "https://ghcr.io/v2/homebrew/core",
+          "files": {
+            "arm64_sequoia": {
+              "cellar": ":any",
+              "url": "https://ghcr.io/v2/homebrew/core/lld/blobs/sha256:e3583b85234f2f099ca2664ed32b45cecb90babd4de86d9512aced43b3ac0d91",
+              "sha256": "e3583b85234f2f099ca2664ed32b45cecb90babd4de86d9512aced43b3ac0d91"
+            }
+          }
+        }
+      },
+      "pour_bottle_only_if": null,
+      "keg_only": false,
+      "keg_only_reason": null,
+      "options": [],
+      "build_dependencies": [
+        "cmake"
+      ],
+      "dependencies": [
+        "llvm",
+        "zstd"
+      ],
+      "test_dependencies": [],
+      "recommended_dependencies": [],
+      "optional_dependencies": [],
+      "no_linkage_dependencies": [],
+      "uses_from_macos": [],
+      "uses_from_macos_bounds": [],
+      "requirements": [],
+      "conflicts_with": [],
+      "conflicts_with_reasons": [],
+      "link_overwrite": [
+        "bin/lld",
+        "bin/ld64.lld",
+        "bin/ld.lld",
+        "bin/lld-link",
+        "bin/wasm-ld",
+        "include/lld/*",
+        "lib/cmake/lld/*"
+      ],
+      "caveats": null,
+      "installed": [
+        {
+          "sbom": "/opt/homebrew/Cellar/lld/23.1.7/sbom.spdx.json",
+          "version": "23.1.7",
+          "used_options": [],
+          "built_as_bottle": true,
+          "poured_from_bottle": true,
+          "time": 1797275341,
+          "runtime_dependencies": [
+            {
+              "full_name": "lz4",
+              "version": "1.11.1",
+              "revision": 0,
+              "bottle_rebuild": 0,
+              "pkg_version": "1.11.1",
+              "declared_directly": false,
+              "compatibility_version": 1
+            },
+            {
+              "full_name": "xz",
+              "version": "5.8.5",
+              "revision": 0,
+              "bottle_rebuild": 0,
+              "pkg_version": "5.8.5",
+              "declared_directly": false,
+              "compatibility_version": 1
+            },
+            {
+              "full_name": "zstd",
+              "version": "1.6.0",
+              "revision": 0,
+              "bottle_rebuild": 0,
+              "pkg_version": "1.6.0",
+              "declared_directly": true,
+              "compatibility_version": 1
+            },
+            {
+              "full_name": "z3",
+              "version": "5.5.0",
+              "revision": 0,
+              "bottle_rebuild": 0,
+              "pkg_version": "5.5.0",
+              "declared_directly": false,
+              "compatibility_version": 7
+            },
+            {
+              "full_name": "llvm",
+              "version": "23.1.7",
+              "revision": 1,
+              "bottle_rebuild": 0,
+              "pkg_version": "23.1.7_1",
+              "declared_directly": true,
+              "compatibility_version": 2
+            }
+          ],
+          "installed_on_request": true
+        }
+      ],
+      "linked_keg": "23.1.7",
+      "pinned": false,
+      "outdated": false,
+      "deprecated": false,
+      "deprecation_date": null,
+      "deprecation_reason": null,
+      "deprecation_replacement_formula": null,
+      "deprecation_replacement_cask": null,
+      "deprecate_args": null,
+      "disabled": false,
+      "disable_date": null,
+      "disable_reason": null,
+      "disable_replacement_formula": null,
+      "disable_replacement_cask": null,
+      "disable_args": null,
+      "post_install_steps": [],
+      "post_install_defined": false,
+      "service": null,
+      "tap_git_head": "80338e784f9ead28e223248167e1c088723cd3b0",
+      "ruby_source_path": "Formula/l/lld.rb",
+      "ruby_source_checksum": {
+        "sha256": "bc038994bfd0a6fe68287312ee0ca3806a8c53f2c96ab2db39da358b1c00f036"
+      }
+    }
+  ],
+  "casks": []
+}
