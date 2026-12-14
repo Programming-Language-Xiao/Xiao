@@ -1,0 +1,116 @@
+{
+  "functions": [
+    {
+      "budget": {
+        "enabled": true,
+        "limit": 4600,
+        "remaining": 628,
+        "utilization": 0.8634782608695653
+      },
+      "declaration": false,
+      "difficulty": {
+        "callbrs": 0,
+        "cyclomatic_after": 54,
+        "cyclomatic_before": 10,
+        "cyclomatic_delta": 44,
+        "indirect_branches": 0,
+        "indirect_calls": 0,
+        "mba_avg_depth": 0,
+        "mba_max_depth": 0,
+        "mba_nodes": 0,
+        "opaque_per_100_insts": 4.330312185297079,
+        "opaque_predicates": 172,
+        "score": 43.532225579053375
+      },
+      "insts": {
+        "after": 3972,
+        "before": 92
+      },
+      "name": "xiao.fn.54270e5fc7c10a07",
+      "passes": [
+        {
+          "actual_changed": true,
+          "budget_limited": false,
+          "budget_util_after": 0.8634782608695653,
+          "changed": true,
+          "delta_insts": 3880,
+          "eligible": true,
+          "eligible_sites": 22,
+          "id": "bcf",
+          "insts_after": 3972,
+          "insts_before": 92,
+          "observation_reason": "",
+          "seed": 0,
+          "status": "ran",
+          "transformations": 22
+        }
+      ],
+      "seed": {
+        "base": 1,
+        "function": -485850408250256371,
+        "module": 1
+      },
+      "skipped": false
+    },
+    {
+      "budget": {
+        "enabled": true,
+        "limit": 9800,
+        "remaining": 3613,
+        "utilization": 0.6313265306122449
+      },
+      "declaration": false,
+      "difficulty": {
+        "callbrs": 0,
+        "cyclomatic_after": 77,
+        "cyclomatic_before": 13,
+        "cyclomatic_delta": 64,
+        "indirect_branches": 0,
+        "indirect_calls": 0,
+        "mba_avg_depth": 0,
+        "mba_max_depth": 0,
+        "mba_nodes": 0,
+        "opaque_per_100_insts": 4.29933732018749,
+        "opaque_predicates": 266,
+        "score": 43.435429125585905
+      },
+      "insts": {
+        "after": 6187,
+        "before": 196
+      },
+      "name": "xiao_entry",
+      "passes": [
+        {
+          "actual_changed": true,
+          "budget_limited": false,
+          "budget_util_after": 0.6313265306122449,
+          "changed": true,
+          "delta_insts": 5991,
+          "eligible": true,
+          "eligible_sites": 40,
+          "id": "bcf",
+          "insts_after": 6187,
+          "insts_before": 196,
+          "observation_reason": "",
+          "seed": 0,
+          "status": "ran",
+          "transformations": 32
+        }
+      ],
+      "seed": {
+        "base": 1,
+        "function": -9031726695357104367,
+        "module": 1
+      },
+      "skipped": false
+    }
+  ],
+  "module": {
+    "data_layout": "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128",
+    "identifier": "optimized.ll",
+    "source_file": "input.ll",
+    "target_triple": "x86_64-unknown-linux-gnu"
+  },
+  "schema": "llvm_obfuscator.obf_map",
+  "schema_version": 1
+}

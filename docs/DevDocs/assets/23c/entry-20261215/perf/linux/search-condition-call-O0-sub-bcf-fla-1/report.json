@@ -1,0 +1,180 @@
+{
+  "functions": [
+    {
+      "budget": {
+        "enabled": true,
+        "limit": 4650,
+        "remaining": 0,
+        "utilization": 2.1447311827956987
+      },
+      "declaration": false,
+      "difficulty": {
+        "callbrs": 0,
+        "cyclomatic_after": 112,
+        "cyclomatic_before": 10,
+        "cyclomatic_delta": 102,
+        "indirect_branches": 0,
+        "indirect_calls": 0,
+        "mba_avg_depth": 0,
+        "mba_max_depth": 0,
+        "mba_nodes": 0,
+        "opaque_per_100_insts": 2.837661686553695,
+        "opaque_predicates": 283,
+        "score": 38.867692770480296
+      },
+      "insts": {
+        "after": 9973,
+        "before": 93
+      },
+      "name": "xiao.fn.54270a5fc7c1033b",
+      "passes": [
+        {
+          "actual_changed": true,
+          "budget_limited": false,
+          "budget_util_after": 0.022365591397849462,
+          "changed": true,
+          "delta_insts": 11,
+          "eligible": true,
+          "eligible_sites": 1,
+          "id": "substitution",
+          "insts_after": 104,
+          "insts_before": 93,
+          "observation_reason": "",
+          "seed": 0,
+          "status": "ran",
+          "transformations": 1
+        },
+        {
+          "actual_changed": true,
+          "budget_limited": false,
+          "budget_util_after": 0.8496774193548388,
+          "changed": true,
+          "delta_insts": 3847,
+          "eligible": true,
+          "eligible_sites": 22,
+          "id": "bcf",
+          "insts_after": 3951,
+          "insts_before": 104,
+          "observation_reason": "",
+          "seed": 0,
+          "status": "ran",
+          "transformations": 22
+        },
+        {
+          "actual_changed": true,
+          "budget_limited": false,
+          "budget_util_after": 2.1447311827956987,
+          "changed": true,
+          "delta_insts": 6022,
+          "eligible": true,
+          "eligible_sites": 1,
+          "id": "flattening",
+          "insts_after": 9973,
+          "insts_before": 3951,
+          "observation_reason": "",
+          "seed": 0,
+          "status": "ran",
+          "transformations": 1
+        }
+      ],
+      "seed": {
+        "base": 1,
+        "function": 1841167293933316903,
+        "module": 1
+      },
+      "skipped": false
+    },
+    {
+      "budget": {
+        "enabled": true,
+        "limit": 3100,
+        "remaining": 0,
+        "utilization": 2.184516129032258
+      },
+      "declaration": false,
+      "difficulty": {
+        "callbrs": 0,
+        "cyclomatic_after": 71,
+        "cyclomatic_before": 5,
+        "cyclomatic_delta": 66,
+        "indirect_branches": 0,
+        "indirect_calls": 0,
+        "mba_avg_depth": 0,
+        "mba_max_depth": 0,
+        "mba_nodes": 0,
+        "opaque_per_100_insts": 2.9533372711163617,
+        "opaque_predicates": 200,
+        "score": 39.22917897223863
+      },
+      "insts": {
+        "after": 6772,
+        "before": 62
+      },
+      "name": "xiao_entry",
+      "passes": [
+        {
+          "actual_changed": false,
+          "budget_limited": false,
+          "budget_util_after": 0.020967741935483872,
+          "changed": false,
+          "delta_insts": 3,
+          "eligible": false,
+          "eligible_sites": 0,
+          "id": "substitution",
+          "insts_after": 65,
+          "insts_before": 62,
+          "observation_reason": "no_eligible_sites",
+          "seed": 0,
+          "status": "ran",
+          "transformations": 0
+        },
+        {
+          "actual_changed": true,
+          "budget_limited": false,
+          "budget_util_after": 0.9454838709677419,
+          "changed": true,
+          "delta_insts": 2866,
+          "eligible": true,
+          "eligible_sites": 14,
+          "id": "bcf",
+          "insts_after": 2931,
+          "insts_before": 65,
+          "observation_reason": "",
+          "seed": 0,
+          "status": "ran",
+          "transformations": 14
+        },
+        {
+          "actual_changed": true,
+          "budget_limited": false,
+          "budget_util_after": 2.184516129032258,
+          "changed": true,
+          "delta_insts": 3841,
+          "eligible": true,
+          "eligible_sites": 1,
+          "id": "flattening",
+          "insts_after": 6772,
+          "insts_before": 2931,
+          "observation_reason": "",
+          "seed": 0,
+          "status": "ran",
+          "transformations": 1
+        }
+      ],
+      "seed": {
+        "base": 1,
+        "function": -9031726695357104367,
+        "module": 1
+      },
+      "skipped": false
+    }
+  ],
+  "module": {
+    "data_layout": "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128",
+    "identifier": "optimized.ll",
+    "source_file": "input.ll",
+    "target_triple": "x86_64-unknown-linux-gnu"
+  },
+  "schema": "llvm_obfuscator.obf_map",
+  "schema_version": 1
+}

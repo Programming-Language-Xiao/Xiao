@@ -1,0 +1,96 @@
+{
+  "functions": [
+    {
+      "budget": {
+        "enabled": true,
+        "limit": 4150,
+        "remaining": 0,
+        "utilization": 1.8937349397590362
+      },
+      "declaration": false,
+      "difficulty": {
+        "callbrs": 0,
+        "cyclomatic_after": 86,
+        "cyclomatic_before": 7,
+        "cyclomatic_delta": 79,
+        "indirect_branches": 0,
+        "indirect_calls": 0,
+        "mba_avg_depth": 0,
+        "mba_max_depth": 0,
+        "mba_nodes": 0,
+        "opaque_per_100_insts": 2.8756839292530856,
+        "opaque_predicates": 226,
+        "score": 38.98651227891589
+      },
+      "insts": {
+        "after": 7859,
+        "before": 83
+      },
+      "name": "xiao_entry",
+      "passes": [
+        {
+          "actual_changed": true,
+          "budget_limited": false,
+          "budget_util_after": 0.022650602409638555,
+          "changed": true,
+          "delta_insts": 11,
+          "eligible": true,
+          "eligible_sites": 1,
+          "id": "substitution",
+          "insts_after": 94,
+          "insts_before": 83,
+          "observation_reason": "",
+          "seed": 0,
+          "status": "ran",
+          "transformations": 1
+        },
+        {
+          "actual_changed": true,
+          "budget_limited": false,
+          "budget_util_after": 0.7749397590361445,
+          "changed": true,
+          "delta_insts": 3122,
+          "eligible": true,
+          "eligible_sites": 17,
+          "id": "bcf",
+          "insts_after": 3216,
+          "insts_before": 94,
+          "observation_reason": "",
+          "seed": 0,
+          "status": "ran",
+          "transformations": 17
+        },
+        {
+          "actual_changed": true,
+          "budget_limited": false,
+          "budget_util_after": 1.8937349397590362,
+          "changed": true,
+          "delta_insts": 4643,
+          "eligible": true,
+          "eligible_sites": 1,
+          "id": "flattening",
+          "insts_after": 7859,
+          "insts_before": 3216,
+          "observation_reason": "",
+          "seed": 0,
+          "status": "ran",
+          "transformations": 1
+        }
+      ],
+      "seed": {
+        "base": 3,
+        "function": -2030817608188578558,
+        "module": 3
+      },
+      "skipped": false
+    }
+  ],
+  "module": {
+    "data_layout": "e-m:w-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128",
+    "identifier": "optimized.ll",
+    "source_file": "input.ll",
+    "target_triple": "x86_64-pc-windows-msvc"
+  },
+  "schema": "llvm_obfuscator.obf_map",
+  "schema_version": 1
+}

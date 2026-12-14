@@ -1,0 +1,328 @@
+{
+  "case": "search-condition-no-else-O1-sub-bcf-fla-1",
+  "group": "search",
+  "source": "condition-no-else",
+  "source_sha256": "6fdd9ca51e80455e2771d6fb5cc360dd2101a252bdc409157725b829b6750c15",
+  "level": 1,
+  "passes": [
+    "sub",
+    "bcf",
+    "fla"
+  ],
+  "trial": 1,
+  "argv": [
+    "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+    "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+    "build",
+    "D:\\Temp\\23c3a-windows\\search-condition-no-else-O1-sub-bcf-fla-1\\condition-no-else.xiao",
+    "-o",
+    "D:\\Temp\\23c3a-windows\\search-condition-no-else-O1-sub-bcf-fla-1\\artifact.exe",
+    "-O1",
+    "--json",
+    "-sub",
+    "-bcf",
+    "-fla",
+    "--obf-seed",
+    "1"
+  ],
+  "status": "rejected",
+  "exit": 2,
+  "wall_seconds": 19.1792901000008,
+  "sampled_tree_peak_rss": 215670784,
+  "process_peaks": [
+    {
+      "pid": 5572,
+      "ppid": 80776,
+      "name": "bun.exe",
+      "rss": 24752128,
+      "peak_rss": 44003328
+    },
+    {
+      "pid": 22672,
+      "ppid": 5572,
+      "name": "cmd.exe",
+      "rss": 3039232,
+      "peak_rss": 8982528
+    },
+    {
+      "pid": 300,
+      "ppid": 22672,
+      "name": "conhost.exe",
+      "rss": 8232960,
+      "peak_rss": 8232960
+    },
+    {
+      "pid": 4976,
+      "ppid": 22672,
+      "name": "clang.exe",
+      "rss": 18300928,
+      "peak_rss": 22446080
+    },
+    {
+      "pid": 54672,
+      "ppid": 5572,
+      "name": "cmd.exe",
+      "rss": 8933376,
+      "peak_rss": 8933376
+    },
+    {
+      "pid": 55612,
+      "ppid": 54672,
+      "name": "conhost.exe",
+      "rss": 8220672,
+      "peak_rss": 8220672
+    },
+    {
+      "pid": 31432,
+      "ppid": 5572,
+      "name": "cmd.exe",
+      "rss": 8830976,
+      "peak_rss": 8830976
+    },
+    {
+      "pid": 15808,
+      "ppid": 31432,
+      "name": "conhost.exe",
+      "rss": 8232960,
+      "peak_rss": 8232960
+    },
+    {
+      "pid": 68612,
+      "ppid": 5572,
+      "name": "cmd.exe",
+      "rss": 2732032,
+      "peak_rss": 8851456
+    },
+    {
+      "pid": 72172,
+      "ppid": 68612,
+      "name": "conhost.exe",
+      "rss": 8224768,
+      "peak_rss": 8224768
+    },
+    {
+      "pid": 76044,
+      "ppid": 68612,
+      "name": "rustup.exe",
+      "rss": 1970176,
+      "peak_rss": 1970176
+    },
+    {
+      "pid": 66252,
+      "ppid": 5572,
+      "name": "cmd.exe",
+      "rss": 8765440,
+      "peak_rss": 8765440
+    },
+    {
+      "pid": 80852,
+      "ppid": 66252,
+      "name": "conhost.exe",
+      "rss": 8224768,
+      "peak_rss": 8224768
+    },
+    {
+      "pid": 81008,
+      "ppid": 66252,
+      "name": "clang.exe",
+      "rss": 19349504,
+      "peak_rss": 32149504
+    },
+    {
+      "pid": 67484,
+      "ppid": 5572,
+      "name": "cmd.exe",
+      "rss": 8765440,
+      "peak_rss": 8765440
+    },
+    {
+      "pid": 73488,
+      "ppid": 67484,
+      "name": "conhost.exe",
+      "rss": 8228864,
+      "peak_rss": 8232960
+    },
+    {
+      "pid": 76708,
+      "ppid": 67484,
+      "name": "clang.exe",
+      "rss": 18321408,
+      "peak_rss": 23834624
+    },
+    {
+      "pid": 53552,
+      "ppid": 76708,
+      "name": "lld-link.exe",
+      "rss": 17932288,
+      "peak_rss": 22118400
+    },
+    {
+      "pid": 74728,
+      "ppid": 5572,
+      "name": "rustup.exe",
+      "rss": 1961984,
+      "peak_rss": 11862016
+    },
+    {
+      "pid": 76052,
+      "ppid": 74728,
+      "name": "conhost.exe",
+      "rss": 8040448,
+      "peak_rss": 8040448
+    },
+    {
+      "pid": 40880,
+      "ppid": 74728,
+      "name": "rustc.exe",
+      "rss": 22740992,
+      "peak_rss": 22740992
+    },
+    {
+      "pid": 21272,
+      "ppid": 5572,
+      "name": "23c1c-core.exe",
+      "rss": 2674688,
+      "peak_rss": 163778560
+    },
+    {
+      "pid": 75128,
+      "ppid": 21272,
+      "name": "conhost.exe",
+      "rss": 8048640,
+      "peak_rss": 8048640
+    },
+    {
+      "pid": 51288,
+      "ppid": 21272,
+      "name": "opt.exe",
+      "rss": 19976192,
+      "peak_rss": 19976192
+    }
+  ],
+  "sample_count": 218,
+  "poll_interval_seconds": {
+    "requested": 0.02,
+    "max": 0.12640639999881387,
+    "mean": 0.08793499216588627
+  },
+  "response": {
+    "type": "error",
+    "request_id": "build-mxnsp7yp-phadtkqr",
+    "error": {
+      "code": "X11-CLI-OBF-008",
+      "message_id": "x11.driver.native_build",
+      "message": "\u6df7\u6dc6\u6784\u5efa\u5931\u8d25\uff1b\u672c\u6b21\u672a\u62a5\u544a\u53d1\u5e03\u6210\u529f",
+      "text": "\u6df7\u6dc6\u6784\u5efa\u5931\u8d25\uff1b\u672c\u6b21\u672a\u62a5\u544a\u53d1\u5e03\u6210\u529f",
+      "phase": "zero-changed",
+      "next_step": null,
+      "details": {}
+    },
+    "report": null,
+    "exit_code": 2
+  },
+  "code": "X11-CLI-OBF-008",
+  "stage": "zero-changed",
+  "old_preserved": true,
+  "no_new_ir": true,
+  "no_success_cache": true,
+  "snapshots": {
+    "input.ll": {
+      "bytes": 10684,
+      "sha256": "ee476c8381257d462331a689513e8d082c56b4da830f68abd39f001a47b0e629",
+      "note": "last read; may race writer, completeness checked against identity where available"
+    },
+    "optimized.ll": {
+      "bytes": 7802,
+      "sha256": "9cc3e0d0495e51ede6e79c489a2f3c7e1d89263a51b923a58792cc5a65e24c31",
+      "note": "last read; may race writer, completeness checked against identity where available"
+    },
+    "obfuscated.ll": {
+      "bytes": 523687,
+      "sha256": "9056b0953a8255e4da76db68613876facadd3c32ea7c32fd4ad276d070a6eebc",
+      "note": "last read; may race writer, completeness checked against identity where available"
+    },
+    "report.json": {
+      "bytes": 2575,
+      "sha256": "1468317cf69e58041b05a742bfbe45c37bfa9f296cb345eba7c457c338a0fbff",
+      "note": "last read; may race writer, completeness checked against identity where available"
+    }
+  },
+  "per_function": [
+    {
+      "name": "xiao_entry",
+      "insts": {
+        "after": 7304,
+        "before": 98
+      },
+      "passes": [
+        {
+          "actual_changed": false,
+          "budget_limited": false,
+          "budget_util_after": 0.020612244897959184,
+          "changed": false,
+          "delta_insts": 3,
+          "eligible": false,
+          "eligible_sites": 0,
+          "id": "substitution",
+          "insts_after": 101,
+          "insts_before": 98,
+          "observation_reason": "no_eligible_sites",
+          "seed": 0,
+          "status": "ran",
+          "transformations": 0
+        },
+        {
+          "actual_changed": true,
+          "budget_limited": false,
+          "budget_util_after": 0.6381632653061224,
+          "changed": true,
+          "delta_insts": 3026,
+          "eligible": true,
+          "eligible_sites": 15,
+          "id": "bcf",
+          "insts_after": 3127,
+          "insts_before": 101,
+          "observation_reason": "",
+          "seed": 0,
+          "status": "ran",
+          "transformations": 15
+        },
+        {
+          "actual_changed": true,
+          "budget_limited": false,
+          "budget_util_after": 1.4906122448979593,
+          "changed": true,
+          "delta_insts": 4177,
+          "eligible": true,
+          "eligible_sites": 1,
+          "id": "flattening",
+          "insts_after": 7304,
+          "insts_before": 3127,
+          "observation_reason": "",
+          "seed": 0,
+          "status": "ran",
+          "transformations": 1
+        }
+      ],
+      "budget": {
+        "enabled": true,
+        "limit": 4900,
+        "remaining": 0,
+        "utilization": 1.4906122448979593
+      }
+    }
+  ],
+  "ir": {
+    "input_bytes": 10684,
+    "optimized_bytes": 7802,
+    "obfuscated_bytes": 523687,
+    "startup_bytes": 143,
+    "reconstructed_final_bytes": 516217,
+    "growth_with_startup": 48.31682890303257,
+    "growth_without_startup": 49.01600524148259,
+    "final_sha256": "55faa045aa63d94fc2f0cc29bd462706fba36c6cfc5a0fae71ebdd5ee911f4df",
+    "method": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR"
+  },
+  "object_bytes": null,
+  "finished": true
+}

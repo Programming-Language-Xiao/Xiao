@@ -1,0 +1,6 @@
+def choose(bool flag) -> int
+    if not flag
+        return 1
+    return 0
+
+print(choose(false))

@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "status": "draft_not_approved",
+  "approved": false,
+  "effective": false,
+  "requires_written_approval_by": "星崽",
+  "data_complete": true,
+  "scope": "local trusted Windows x86_64 and WSL Linux x86_64 only; representative cells, instrumented build",
+  "candidate": {
+    "ir_growth_max": 50,
+    "ir_bytes_max": 67108864,
+    "build_seconds_max": 300,
+    "compiler_process_rss_bytes_max": 1073741824
+  },
+  "rationale": [
+    "Retain existing guardrails as the conservative formal candidate: bounded representative measurements do not establish safe resource ceilings for arbitrary programs.",
+    "Five per-cell independent product-cache-cold builds; OS cache warm and polling overhead mean data cannot justify lowering deadline or claiming hard peak limits.",
+    "No exception automatically admits three passes or O2/O3 zero-effect SUB. A successful small seed does not validate broad pass combinations."
+  ],
+  "exceptions": [],
+  "research_only_alternative": {
+    "ir_growth_max": 128,
+    "effective": false,
+    "recommended_as_default": false,
+    "reason": "Potentially admits observed small triple IR expansion but backend compile/link/runtime under that policy were NOT executed; not a validated fix.",
+    "prerequisites": [
+      "Isolated opt/backend worker and hard resource containment",
+      "Five-cold cross-platform macOS included and adversarial/deep-CFG corpus",
+      "Actual successful counted triple CLI artifact with semantic and machine-code evidence",
+      "Independent review and signed written approval with bounded scope and expiry"
+    ]
+  },
+  "evidence": {
+    "linux": {
+      "cold_trials": 80,
+      "complete": true,
+      "max_wall_seconds": 34.08690719200001,
+      "max_sampled_tree_rss_bytes": 364679168,
+      "max_actual_poll_interval_seconds": 0.03250802000002295,
+      "statuses": {
+        "success": 50,
+        "rejected": 30
+      }
+    },
+    "windows": {
+      "cold_trials": 80,
+      "complete": true,
+      "max_wall_seconds": 29.35808450001059,
+      "max_sampled_tree_rss_bytes": 220950528,
+      "max_actual_poll_interval_seconds": 0.14506120001897216,
+      "statuses": {
+        "success": 50,
+        "rejected": 30
+      }
+    }
+  },
+  "smallest_O0_observed_growth": 53.05344440284538,
+  "triple_success_cases": [],
+  "risks": [
+    "Larger IR growth amplifies optimizer/CFG/identity/backend memory and CPU, DoS and staging IO.",
+    "Plugin is in opt; child process shared RSS cannot prove immutable execution or exact peak.",
+    "Frozen BCF opaque branches followed by FLA state routing compounds cost. Changing order would change frozen pipeline identity and is out of scope.",
+    "O2/O3 nuw/nsw or optimization removal can eliminate SUB sites; budget changes cannot fix zero effect."
+  ],
+  "unmeasured_platforms": [
+    "macOS arm64; CI design only"
+  ],
+  "not_measured": [
+    "5 warm runtime repetitions/throughput",
+    "runtime RSS",
+    "adversarial full project workloads",
+    "TLS/cancel/drain/resource-zero 23C-2B"
+  ],
+  "approval_record_format": {
+    "approver": "星崽",
+    "signed_at": "ISO8601",
+    "status": "approved/rejected",
+    "proposal_sha256": "exact reviewed JSON digest",
+    "platforms": [
+      "explicit"
+    ],
+    "limits": {
+      "ir_growth_max": "number",
+      "ir_bytes_max": "bytes",
+      "build_seconds_max": "seconds",
+      "compiler_process_rss_bytes_max": "bytes"
+    },
+    "exceptions": [
+      "explicit bounded source/passes/O/seed list or empty"
+    ],
+    "risk_acceptance": "written rationale",
+    "expiry": "ISO8601 or explicitly none",
+    "evidence": [
+      "immutable run/artifact SHA links"
+    ],
+    "independent_review": "named reviewer and result"
+  },
+  "release_authorized": false
+}

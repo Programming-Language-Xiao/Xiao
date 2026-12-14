@@ -1,0 +1,428 @@
+{
+  "case": "cold-arithmetic-iterator-O2-plain-4",
+  "group": "cold",
+  "source": "arithmetic-iterator",
+  "source_sha256": "36a8ac9407ae649784df17cfd4bde57b294fa3ffd13c7196cac1c10e3efaf4da",
+  "level": 2,
+  "passes": [],
+  "trial": 4,
+  "argv": [
+    "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+    "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+    "build",
+    "D:\\Temp\\23c3a-windows\\cold-arithmetic-iterator-O2-plain-4\\arithmetic-iterator.xiao",
+    "-o",
+    "D:\\Temp\\23c3a-windows\\cold-arithmetic-iterator-O2-plain-4\\artifact.exe",
+    "-O2",
+    "--json",
+    "--emit-llvm",
+    "D:\\Temp\\23c3a-windows\\cold-arithmetic-iterator-O2-plain-4\\artifact.ll"
+  ],
+  "status": "success",
+  "exit": 0,
+  "wall_seconds": 8.228522899968084,
+  "sampled_tree_peak_rss": 116723712,
+  "process_peaks": [
+    {
+      "pid": 21956,
+      "ppid": 80776,
+      "name": "bun.exe",
+      "rss": 24924160,
+      "peak_rss": 43786240
+    },
+    {
+      "pid": 75172,
+      "ppid": 21956,
+      "name": "cmd.exe",
+      "rss": 8855552,
+      "peak_rss": 8978432
+    },
+    {
+      "pid": 34728,
+      "ppid": 75172,
+      "name": "conhost.exe",
+      "rss": 8232960,
+      "peak_rss": 8232960
+    },
+    {
+      "pid": 76888,
+      "ppid": 75172,
+      "name": "clang.exe",
+      "rss": 18276352,
+      "peak_rss": 22757376
+    },
+    {
+      "pid": 58636,
+      "ppid": 21956,
+      "name": "cmd.exe",
+      "rss": 8859648,
+      "peak_rss": 8859648
+    },
+    {
+      "pid": 6956,
+      "ppid": 58636,
+      "name": "conhost.exe",
+      "rss": 8237056,
+      "peak_rss": 8237056
+    },
+    {
+      "pid": 49744,
+      "ppid": 21956,
+      "name": "cmd.exe",
+      "rss": 2727936,
+      "peak_rss": 8622080
+    },
+    {
+      "pid": 39888,
+      "ppid": 21956,
+      "name": "cmd.exe",
+      "rss": 8855552,
+      "peak_rss": 8994816
+    },
+    {
+      "pid": 41176,
+      "ppid": 39888,
+      "name": "conhost.exe",
+      "rss": 8216576,
+      "peak_rss": 8216576
+    },
+    {
+      "pid": 67060,
+      "ppid": 39888,
+      "name": "rustup.exe",
+      "rss": 11894784,
+      "peak_rss": 11894784
+    },
+    {
+      "pid": 77192,
+      "ppid": 21956,
+      "name": "cmd.exe",
+      "rss": 2732032,
+      "peak_rss": 8765440
+    },
+    {
+      "pid": 79008,
+      "ppid": 77192,
+      "name": "conhost.exe",
+      "rss": 8228864,
+      "peak_rss": 8695808
+    },
+    {
+      "pid": 38472,
+      "ppid": 77192,
+      "name": "clang.exe",
+      "rss": 18350080,
+      "peak_rss": 32116736
+    },
+    {
+      "pid": 12020,
+      "ppid": 21956,
+      "name": "cmd.exe",
+      "rss": 8630272,
+      "peak_rss": 8761344
+    },
+    {
+      "pid": 12628,
+      "ppid": 12020,
+      "name": "conhost.exe",
+      "rss": 8228864,
+      "peak_rss": 8228864
+    },
+    {
+      "pid": 46036,
+      "ppid": 12020,
+      "name": "clang.exe",
+      "rss": 18329600,
+      "peak_rss": 23830528
+    },
+    {
+      "pid": 33844,
+      "ppid": 46036,
+      "name": "lld-link.exe",
+      "rss": 17928192,
+      "peak_rss": 17928192
+    },
+    {
+      "pid": 45700,
+      "ppid": 21956,
+      "name": "23c1c-core.exe",
+      "rss": 1961984,
+      "peak_rss": 55652352
+    },
+    {
+      "pid": 51272,
+      "ppid": 45700,
+      "name": "conhost.exe",
+      "rss": 8044544,
+      "peak_rss": 8044544
+    },
+    {
+      "pid": 26068,
+      "ppid": 45700,
+      "name": "rustup.exe",
+      "rss": 1961984,
+      "peak_rss": 11890688
+    },
+    {
+      "pid": 79436,
+      "ppid": 45700,
+      "name": "rustup.exe",
+      "rss": 11509760,
+      "peak_rss": 11509760
+    },
+    {
+      "pid": 24732,
+      "ppid": 45700,
+      "name": "clang.exe",
+      "rss": 19431424,
+      "peak_rss": 24936448
+    },
+    {
+      "pid": 71120,
+      "ppid": 24732,
+      "name": "clang.exe",
+      "rss": 31625216,
+      "peak_rss": 31625216
+    },
+    {
+      "pid": 8604,
+      "ppid": 24732,
+      "name": "lld-link.exe",
+      "rss": 17932288,
+      "peak_rss": 31027200
+    }
+  ],
+  "sample_count": 106,
+  "poll_interval_seconds": {
+    "requested": 0.02,
+    "max": 0.1273776000016369,
+    "mean": 0.07767802380978883
+  },
+  "response": {
+    "type": "result",
+    "request_id": "build-mxnti065-kfjqkhcu",
+    "operation": "build",
+    "exit_code": 0,
+    "exit_name": "success",
+    "diagnostics": [
+      {
+        "code": "X06-LIFETIME-005",
+        "message_id": "x06.lifetime.dynamic_check",
+        "severity": "warning",
+        "span": {
+          "start": 48,
+          "end": 60
+        },
+        "params": {
+          "reason": {
+            "type": "text",
+            "value": "\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5"
+          },
+          "value": {
+            "type": "text",
+            "value": "1"
+          }
+        },
+        "message": "\u503c 1 \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5",
+        "text": "\u503c 1 \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5"
+      },
+      {
+        "code": "X06-LIFETIME-005",
+        "message_id": "x06.lifetime.dynamic_check",
+        "severity": "warning",
+        "span": {
+          "start": 48,
+          "end": 60
+        },
+        "params": {
+          "reason": {
+            "type": "text",
+            "value": "\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5"
+          },
+          "value": {
+            "type": "text",
+            "value": "3"
+          }
+        },
+        "message": "\u503c 3 \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5",
+        "text": "\u503c 3 \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5"
+      },
+      {
+        "code": "X06-LIFETIME-005",
+        "message_id": "x06.lifetime.dynamic_check",
+        "severity": "warning",
+        "span": {
+          "start": 93,
+          "end": 106
+        },
+        "params": {
+          "reason": {
+            "type": "text",
+            "value": "\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5"
+          },
+          "value": {
+            "type": "text",
+            "value": "3"
+          }
+        },
+        "message": "\u503c 3 \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5",
+        "text": "\u503c 3 \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5"
+      },
+      {
+        "code": "X06-LIFETIME-005",
+        "message_id": "x06.lifetime.dynamic_check",
+        "severity": "warning",
+        "span": {
+          "start": 93,
+          "end": 106
+        },
+        "params": {
+          "reason": {
+            "type": "text",
+            "value": "\u51fd\u6570\u8fd4\u56de\u503c\u8de8\u8d8a\u751f\u547d\u5468\u671f\u8fb9\u754c"
+          },
+          "value": {
+            "type": "text",
+            "value": "expression"
+          }
+        },
+        "message": "\u503c expression \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u51fd\u6570\u8fd4\u56de\u503c\u8de8\u8d8a\u751f\u547d\u5468\u671f\u8fb9\u754c",
+        "text": "\u503c expression \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u51fd\u6570\u8fd4\u56de\u503c\u8de8\u8d8a\u751f\u547d\u5468\u671f\u8fb9\u754c"
+      },
+      {
+        "code": "X06-LIFETIME-005",
+        "message_id": "x06.lifetime.dynamic_check",
+        "severity": "warning",
+        "span": {
+          "start": 118,
+          "end": 127
+        },
+        "params": {
+          "reason": {
+            "type": "text",
+            "value": "\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5"
+          },
+          "value": {
+            "type": "text",
+            "value": "3"
+          }
+        },
+        "message": "\u503c 3 \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5",
+        "text": "\u503c 3 \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5"
+      },
+      {
+        "code": "X06-LIFETIME-005",
+        "message_id": "x06.lifetime.dynamic_check",
+        "severity": "warning",
+        "span": {
+          "start": 118,
+          "end": 127
+        },
+        "params": {
+          "reason": {
+            "type": "text",
+            "value": "\u51fd\u6570\u8fd4\u56de\u503c\u8de8\u8d8a\u751f\u547d\u5468\u671f\u8fb9\u754c"
+          },
+          "value": {
+            "type": "text",
+            "value": "expression"
+          }
+        },
+        "message": "\u503c expression \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u51fd\u6570\u8fd4\u56de\u503c\u8de8\u8d8a\u751f\u547d\u5468\u671f\u8fb9\u754c",
+        "text": "\u503c expression \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u51fd\u6570\u8fd4\u56de\u503c\u8de8\u8d8a\u751f\u547d\u5468\u671f\u8fb9\u754c"
+      },
+      {
+        "code": "X06-LIFETIME-005",
+        "message_id": "x06.lifetime.dynamic_check",
+        "severity": "warning",
+        "span": {
+          "start": 189,
+          "end": 210
+        },
+        "params": {
+          "reason": {
+            "type": "text",
+            "value": "\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5"
+          },
+          "value": {
+            "type": "text",
+            "value": "4"
+          }
+        },
+        "message": "\u503c 4 \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5",
+        "text": "\u503c 4 \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5"
+      }
+    ],
+    "report": null,
+    "events": [],
+    "metrics": null,
+    "value": null,
+    "artifact": {
+      "executable": "D:\\Temp\\23c3a-windows\\cold-arithmetic-iterator-O2-plain-4\\artifact.exe",
+      "llvm_ir_output": "D:\\Temp\\23c3a-windows\\cold-arithmetic-iterator-O2-plain-4\\artifact.ll",
+      "toolchain_fingerprint": "xiao-fnv1a64-669b0ed192b88f4d",
+      "uses_runtime": true,
+      "runtime_components": [
+        "containers",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "optimization_level": 2,
+      "optimization_fingerprint": "xiao-llvm-fnv1a64-710d7411c1af8b1a",
+      "optimization_backend": "clang",
+      "xiao_passes_registered": false,
+      "object_digest": "22c4b24f5e9859cd1c17fb71abbb584c668993b1a47f3e042be0d7ccafdd4bdc",
+      "artifact_runtime": {
+        "object_format": "coff",
+        "declared_components": [
+          "containers",
+          "rc",
+          "value",
+          "weak"
+        ],
+        "observed_components": [
+          "containers",
+          "rc",
+          "value",
+          "weak"
+        ],
+        "runtime_symbols": [
+          "xiao_runtime_array_new",
+          "xiao_runtime_value_none",
+          "xiao_runtime_value_release_strong",
+          "xiao_runtime_value_release_weak"
+        ],
+        "unclassified_runtime_symbols": [],
+        "dependencies": [
+          "KERNEL32.dll",
+          "VCRUNTIME140.dll",
+          "api-ms-win-core-synch-l1-2-0.dll",
+          "api-ms-win-crt-heap-l1-1-0.dll",
+          "api-ms-win-crt-locale-l1-1-0.dll",
+          "api-ms-win-crt-math-l1-1-0.dll",
+          "api-ms-win-crt-runtime-l1-1-0.dll",
+          "api-ms-win-crt-stdio-l1-1-0.dll",
+          "bcryptprimitives.dll",
+          "ntdll.dll"
+        ],
+        "diagnostic_symbols": [],
+        "verification": "unverified-coff-exports"
+      },
+      "diagnostic_activation": null,
+      "diagnostics_component": null,
+      "runtime_config": null
+    }
+  },
+  "code": null,
+  "stage": null,
+  "exe_bytes": 1465856,
+  "exe_sha256": "22c4b24f5e9859cd1c17fb71abbb584c668993b1a47f3e042be0d7ccafdd4bdc",
+  "runtime_seconds": 1.3000158999930136,
+  "runtime_exit": 0,
+  "stdout_hex": "31330a",
+  "stderr_hex": "",
+  "snapshots": {},
+  "object_bytes": null,
+  "finished": true
+}

@@ -1,0 +1,216 @@
+{
+  "case": "search-iterator-empty-O1-plain-1",
+  "group": "search",
+  "source": "iterator-empty",
+  "source_sha256": "09c76f0196f7cca3255265206a6f6ad32281d068498a32d2a50ead083de100f1",
+  "level": 1,
+  "passes": [],
+  "trial": 1,
+  "argv": [
+    "/root/23b2-tools/bun-linux-x64/bun",
+    "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+    "build",
+    "/root/23c3a-linux/search-iterator-empty-O1-plain-1/iterator-empty.xiao",
+    "-o",
+    "/root/23c3a-linux/search-iterator-empty-O1-plain-1/artifact.exe",
+    "-O1",
+    "--json",
+    "--emit-llvm",
+    "/root/23c3a-linux/search-iterator-empty-O1-plain-1/artifact.ll"
+  ],
+  "status": "success",
+  "exit": 0,
+  "wall_seconds": 1.671558599000008,
+  "sampled_tree_peak_rss": 173281280,
+  "process_peaks": [
+    {
+      "pid": 1611,
+      "ppid": 361,
+      "name": "bun",
+      "rss": 6311936,
+      "peak_rss": 51916800
+    },
+    {
+      "pid": 1634,
+      "ppid": 1611,
+      "name": "clang-23",
+      "rss": 7520256,
+      "peak_rss": 7520256
+    },
+    {
+      "pid": 1637,
+      "ppid": 1611,
+      "name": "llc",
+      "rss": 13819904,
+      "peak_rss": 13819904
+    },
+    {
+      "pid": 1638,
+      "ppid": 1611,
+      "name": "rustc",
+      "rss": 11984896,
+      "peak_rss": 11984896
+    },
+    {
+      "pid": 1648,
+      "ppid": 1611,
+      "name": "clang-23",
+      "rss": 22822912,
+      "peak_rss": 22822912
+    },
+    {
+      "pid": 1649,
+      "ppid": 1611,
+      "name": "clang-23",
+      "rss": 25235456,
+      "peak_rss": 25759744
+    },
+    {
+      "pid": 1651,
+      "ppid": 1649,
+      "name": "ld",
+      "rss": 5730304,
+      "peak_rss": 5730304
+    },
+    {
+      "pid": 1652,
+      "ppid": 1611,
+      "name": "23c1c-core",
+      "rss": 9158656,
+      "peak_rss": 73867264
+    },
+    {
+      "pid": 1655,
+      "ppid": 1652,
+      "name": "rustc",
+      "rss": 8048640,
+      "peak_rss": 81723392
+    },
+    {
+      "pid": 1670,
+      "ppid": 1652,
+      "name": "rustc",
+      "rss": 2420736,
+      "peak_rss": 2420736
+    },
+    {
+      "pid": 1681,
+      "ppid": 1652,
+      "name": "clang-23",
+      "rss": 26071040,
+      "peak_rss": 26071040
+    },
+    {
+      "pid": 1689,
+      "ppid": 1681,
+      "name": "clang-23",
+      "rss": 19779584,
+      "peak_rss": 19779584
+    },
+    {
+      "pid": 1690,
+      "ppid": 1681,
+      "name": "ld",
+      "rss": 16515072,
+      "peak_rss": 82898944
+    }
+  ],
+  "sample_count": 77,
+  "poll_interval_seconds": {
+    "requested": 0.02,
+    "max": 0.02253732500000183,
+    "mean": 0.02196401290789471
+  },
+  "response": {
+    "type": "result",
+    "request_id": "build-mxntvzao-wwhzyine",
+    "operation": "build",
+    "exit_code": 0,
+    "exit_name": "success",
+    "diagnostics": [],
+    "report": null,
+    "events": [],
+    "metrics": null,
+    "value": null,
+    "artifact": {
+      "executable": "/root/23c3a-linux/search-iterator-empty-O1-plain-1/artifact.exe",
+      "llvm_ir_output": "/root/23c3a-linux/search-iterator-empty-O1-plain-1/artifact.ll",
+      "toolchain_fingerprint": "xiao-fnv1a64-87cbfa747f884c4d",
+      "uses_runtime": true,
+      "runtime_components": [
+        "containers",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "optimization_level": 1,
+      "optimization_fingerprint": "xiao-llvm-fnv1a64-39f347fae405099d",
+      "optimization_backend": "clang",
+      "xiao_passes_registered": false,
+      "object_digest": "18a2e793ec58a2e13da8f40a786c62d92a6b636f961a715bb25b3adf688c985a",
+      "artifact_runtime": {
+        "object_format": "elf",
+        "declared_components": [
+          "containers",
+          "rc",
+          "value",
+          "weak"
+        ],
+        "observed_components": [
+          "containers",
+          "rc",
+          "value",
+          "weak"
+        ],
+        "runtime_symbols": [
+          "xiao_runtime_abi_is_compatible",
+          "xiao_runtime_array_new",
+          "xiao_runtime_dynamic_check",
+          "xiao_runtime_error_attach_span",
+          "xiao_runtime_error_checkpoint_reset",
+          "xiao_runtime_error_class",
+          "xiao_runtime_error_clear",
+          "xiao_runtime_error_exit_code",
+          "xiao_runtime_error_report",
+          "xiao_runtime_fatal_abi",
+          "xiao_runtime_language_context_set",
+          "xiao_runtime_release",
+          "xiao_runtime_release_trace_begin",
+          "xiao_runtime_release_trace_flush",
+          "xiao_runtime_retain",
+          "xiao_runtime_value_array_owned",
+          "xiao_runtime_value_copy",
+          "xiao_runtime_value_int",
+          "xiao_runtime_value_iter_get",
+          "xiao_runtime_value_iter_len",
+          "xiao_runtime_value_release_strong",
+          "xiao_runtime_weak_release",
+          "xiao_runtime_weak_retain"
+        ],
+        "unclassified_runtime_symbols": [],
+        "dependencies": [
+          "ld-linux-x86-64.so.2",
+          "libc.so.6",
+          "libgcc_s.so.1",
+          "libm.so.6"
+        ],
+        "diagnostic_symbols": [],
+        "verification": "complete"
+      },
+      "diagnostic_activation": null,
+      "diagnostics_component": null,
+      "runtime_config": null
+    }
+  },
+  "code": null,
+  "stage": null,
+  "exe_bytes": 7236192,
+  "exe_sha256": "18a2e793ec58a2e13da8f40a786c62d92a6b636f961a715bb25b3adf688c985a",
+  "runtime_seconds": 0.002117849000001115,
+  "runtime_exit": 0,
+  "stdout_hex": "",
+  "stderr_hex": "",
+  "snapshots": {},
+  "object_bytes": null,
+  "finished": true
+}

@@ -1,0 +1,4797 @@
+{
+  "search_scope": "six structures at O0, two at O1; nearest structure seeds1..5; finite search only, no exhaustive proof",
+  "records": [
+    {
+      "platform": "linux",
+      "case": "search-condition-no-else-O0-sub-bcf-fla-1",
+      "source": "condition-no-else",
+      "source_bytes": 38,
+      "level": 0,
+      "seed": "1",
+      "status": "rejected",
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size",
+      "ir": {
+        "input_bytes": 9730,
+        "optimized_bytes": 11104,
+        "obfuscated_bytes": 596837,
+        "startup_bytes": 143,
+        "reconstructed_final_bytes": 596960,
+        "growth_with_startup": 61.35251798561151,
+        "growth_without_startup": 61.3398766700925,
+        "final_sha256": "089d49c22d82b874770405153d9ddb52bd7da53963914308d54da5a261ff1ca8",
+        "method": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR"
+      },
+      "functions": [
+        {
+          "name": "xiao_entry",
+          "budget": {
+            "enabled": true,
+            "limit": 3600,
+            "remaining": 0,
+            "utilization": 2.2575
+          },
+          "instructions": {
+            "after": 8127,
+            "before": 72
+          },
+          "passes": [
+            {
+              "id": "substitution",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 72,
+              "after": 83,
+              "factor": 1.1527777777777777
+            },
+            {
+              "id": "bcf",
+              "transformations": 17,
+              "eligible_sites": 17,
+              "budget_limited": false,
+              "before": 83,
+              "after": 3466,
+              "factor": 41.75903614457831
+            },
+            {
+              "id": "flattening",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 3466,
+              "after": 8127,
+              "factor": 2.3447778418926717
+            }
+          ]
+        }
+      ],
+      "identity": null,
+      "machine_code": null
+    },
+    {
+      "platform": "linux",
+      "case": "search-condition-empty-O0-sub-bcf-fla-1",
+      "source": "condition-empty",
+      "source_bytes": 41,
+      "level": 0,
+      "seed": "1",
+      "status": "rejected",
+      "code": "X11-CLI-OBF-007",
+      "stage": "pass-budget-throttled",
+      "ir": {
+        "input_bytes": 502,
+        "optimized_bytes": 722,
+        "obfuscated_bytes": 60015,
+        "startup_bytes": 68,
+        "reconstructed_final_bytes": 60063,
+        "growth_with_startup": 119.64741035856574,
+        "growth_without_startup": 119.55179282868527,
+        "final_sha256": "e657f8a3e7f9f5693a7ec8e3acf51ebed9afb6dc21d4364253bf74aefde16bdb",
+        "method": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR"
+      },
+      "functions": [
+        {
+          "name": "xiao_entry",
+          "budget": {
+            "enabled": true,
+            "limit": 450,
+            "remaining": 0,
+            "utilization": 2.36
+          },
+          "instructions": {
+            "after": 1062,
+            "before": 9
+          },
+          "passes": [
+            {
+              "id": "substitution",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": true,
+              "before": 9,
+              "after": 20,
+              "factor": 2.2222222222222223
+            },
+            {
+              "id": "bcf",
+              "transformations": 2,
+              "eligible_sites": 3,
+              "budget_limited": true,
+              "before": 20,
+              "after": 341,
+              "factor": 17.05
+            },
+            {
+              "id": "flattening",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 341,
+              "after": 1062,
+              "factor": 3.1143695014662756
+            }
+          ]
+        }
+      ],
+      "identity": null,
+      "machine_code": null
+    },
+    {
+      "platform": "linux",
+      "case": "search-iterator-break-O0-sub-bcf-fla-1",
+      "source": "iterator-break",
+      "source_bytes": 44,
+      "level": 0,
+      "seed": "1",
+      "status": "rejected",
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size",
+      "ir": {
+        "input_bytes": 12859,
+        "optimized_bytes": 15414,
+        "obfuscated_bytes": 1224233,
+        "startup_bytes": 143,
+        "reconstructed_final_bytes": 1224356,
+        "growth_with_startup": 95.21393576483396,
+        "growth_without_startup": 95.20437047981959,
+        "final_sha256": "82e52b6a1a7472675d691dc6731400c2eda78c9d0b151dca18ba5c933988a137",
+        "method": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR"
+      },
+      "functions": [
+        {
+          "name": "xiao_entry",
+          "budget": {
+            "enabled": true,
+            "limit": 6700,
+            "remaining": 0,
+            "utilization": 2.0792537313432837
+          },
+          "instructions": {
+            "after": 13931,
+            "before": 134
+          },
+          "passes": [
+            {
+              "id": "substitution",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 134,
+              "after": 144,
+              "factor": 1.0746268656716418
+            },
+            {
+              "id": "bcf",
+              "transformations": 30,
+              "eligible_sites": 30,
+              "budget_limited": false,
+              "before": 144,
+              "after": 5810,
+              "factor": 40.34722222222222
+            },
+            {
+              "id": "flattening",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 5810,
+              "after": 13931,
+              "factor": 2.39776247848537
+            }
+          ]
+        }
+      ],
+      "identity": null,
+      "machine_code": null
+    },
+    {
+      "platform": "linux",
+      "case": "search-iterator-empty-O0-sub-bcf-fla-1",
+      "source": "iterator-empty",
+      "source_bytes": 35,
+      "level": 0,
+      "seed": "1",
+      "status": "rejected",
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size",
+      "ir": {
+        "input_bytes": 12208,
+        "optimized_bytes": 14605,
+        "obfuscated_bytes": 1167919,
+        "startup_bytes": 143,
+        "reconstructed_final_bytes": 1168042,
+        "growth_with_startup": 95.67840760157274,
+        "growth_without_startup": 95.66833224115334,
+        "final_sha256": "0ce0a06d3fce03193645fe9e5e5fc3fbfcf32fcf63018da27e39771897247191",
+        "method": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR"
+      },
+      "functions": [
+        {
+          "name": "xiao_entry",
+          "budget": {
+            "enabled": true,
+            "limit": 6050,
+            "remaining": 0,
+            "utilization": 2.22198347107438
+          },
+          "instructions": {
+            "after": 13443,
+            "before": 121
+          },
+          "passes": [
+            {
+              "id": "substitution",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 121,
+              "after": 131,
+              "factor": 1.0826446280991735
+            },
+            {
+              "id": "bcf",
+              "transformations": 29,
+              "eligible_sites": 29,
+              "budget_limited": false,
+              "before": 131,
+              "after": 5597,
+              "factor": 42.725190839694655
+            },
+            {
+              "id": "flattening",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 5597,
+              "after": 13443,
+              "factor": 2.4018224048597463
+            }
+          ]
+        }
+      ],
+      "identity": null,
+      "machine_code": null
+    },
+    {
+      "platform": "linux",
+      "case": "search-condition-call-O0-sub-bcf-fla-1",
+      "source": "condition-call",
+      "source_bytes": 97,
+      "level": 0,
+      "seed": "1",
+      "status": "rejected",
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size",
+      "ir": {
+        "input_bytes": 14370,
+        "optimized_bytes": 17277,
+        "obfuscated_bytes": 1268691,
+        "startup_bytes": 143,
+        "reconstructed_final_bytes": 1268814,
+        "growth_with_startup": 88.29603340292276,
+        "growth_without_startup": 88.2874739039666,
+        "final_sha256": "7ffd60a6a473b4688730936fbd03fb40306df30dc04af273b032adc4d07e3c39",
+        "method": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR"
+      },
+      "functions": [
+        {
+          "name": "xiao.fn.54270a5fc7c1033b",
+          "budget": {
+            "enabled": true,
+            "limit": 4650,
+            "remaining": 0,
+            "utilization": 2.1447311827956987
+          },
+          "instructions": {
+            "after": 9973,
+            "before": 93
+          },
+          "passes": [
+            {
+              "id": "substitution",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 93,
+              "after": 104,
+              "factor": 1.118279569892473
+            },
+            {
+              "id": "bcf",
+              "transformations": 22,
+              "eligible_sites": 22,
+              "budget_limited": false,
+              "before": 104,
+              "after": 3951,
+              "factor": 37.99038461538461
+            },
+            {
+              "id": "flattening",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 3951,
+              "after": 9973,
+              "factor": 2.524171095925082
+            }
+          ]
+        },
+        {
+          "name": "xiao_entry",
+          "budget": {
+            "enabled": true,
+            "limit": 3100,
+            "remaining": 0,
+            "utilization": 2.184516129032258
+          },
+          "instructions": {
+            "after": 6772,
+            "before": 62
+          },
+          "passes": [
+            {
+              "id": "substitution",
+              "transformations": 0,
+              "eligible_sites": 0,
+              "budget_limited": false,
+              "before": 62,
+              "after": 65,
+              "factor": 1.0483870967741935
+            },
+            {
+              "id": "bcf",
+              "transformations": 14,
+              "eligible_sites": 14,
+              "budget_limited": false,
+              "before": 65,
+              "after": 2931,
+              "factor": 45.09230769230769
+            },
+            {
+              "id": "flattening",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 2931,
+              "after": 6772,
+              "factor": 2.3104742408734222
+            }
+          ]
+        }
+      ],
+      "identity": null,
+      "machine_code": null
+    },
+    {
+      "platform": "linux",
+      "case": "search-condition-elif-O0-sub-bcf-fla-1",
+      "source": "condition-elif",
+      "source_bytes": 61,
+      "level": 0,
+      "seed": "1",
+      "status": "rejected",
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size",
+      "ir": {
+        "input_bytes": 11409,
+        "optimized_bytes": 13356,
+        "obfuscated_bytes": 908403,
+        "startup_bytes": 143,
+        "reconstructed_final_bytes": 908526,
+        "growth_with_startup": 79.6323954772548,
+        "growth_without_startup": 79.62161451485669,
+        "final_sha256": "7b2666e0bf603f6d92705867e99836916034fc8b17a690fd7ead262b2d2ad4e3",
+        "method": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR"
+      },
+      "functions": [
+        {
+          "name": "xiao_entry",
+          "budget": {
+            "enabled": true,
+            "limit": 5300,
+            "remaining": 0,
+            "utilization": 2.111698113207547
+          },
+          "instructions": {
+            "after": 11192,
+            "before": 106
+          },
+          "passes": [
+            {
+              "id": "substitution",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 106,
+              "after": 117,
+              "factor": 1.1037735849056605
+            },
+            {
+              "id": "bcf",
+              "transformations": 24,
+              "eligible_sites": 24,
+              "budget_limited": false,
+              "before": 117,
+              "after": 4658,
+              "factor": 39.81196581196581
+            },
+            {
+              "id": "flattening",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 4658,
+              "after": 11192,
+              "factor": 2.402747960498068
+            }
+          ]
+        }
+      ],
+      "identity": null,
+      "machine_code": null
+    },
+    {
+      "platform": "linux",
+      "case": "search-condition-no-else-O1-sub-bcf-fla-1",
+      "source": "condition-no-else",
+      "source_bytes": 38,
+      "level": 1,
+      "seed": "1",
+      "status": "rejected",
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "ir": {
+        "input_bytes": 9730,
+        "optimized_bytes": 6882,
+        "obfuscated_bytes": 515389,
+        "startup_bytes": 143,
+        "reconstructed_final_bytes": 515512,
+        "growth_with_startup": 52.98170606372045,
+        "growth_without_startup": 52.96906474820144,
+        "final_sha256": "dc98cb99ca4a20273af8ba15ba52ef59f49fd17c440d49832d1f5e4ab44c92f5",
+        "method": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR"
+      },
+      "functions": [
+        {
+          "name": "xiao_entry",
+          "budget": {
+            "enabled": true,
+            "limit": 4100,
+            "remaining": 0,
+            "utilization": 1.7775609756097561
+          },
+          "instructions": {
+            "after": 7288,
+            "before": 82
+          },
+          "passes": [
+            {
+              "id": "substitution",
+              "transformations": 0,
+              "eligible_sites": 0,
+              "budget_limited": false,
+              "before": 82,
+              "after": 85,
+              "factor": 1.0365853658536586
+            },
+            {
+              "id": "bcf",
+              "transformations": 15,
+              "eligible_sites": 15,
+              "budget_limited": false,
+              "before": 85,
+              "after": 3111,
+              "factor": 36.6
+            },
+            {
+              "id": "flattening",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 3111,
+              "after": 7288,
+              "factor": 2.3426550948248153
+            }
+          ]
+        }
+      ],
+      "identity": null,
+      "machine_code": null
+    },
+    {
+      "platform": "linux",
+      "case": "search-iterator-empty-O1-sub-bcf-fla-1",
+      "source": "iterator-empty",
+      "source_bytes": 35,
+      "level": 1,
+      "seed": "1",
+      "status": "rejected",
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "ir": {
+        "input_bytes": 12208,
+        "optimized_bytes": 11091,
+        "obfuscated_bytes": 1069672,
+        "startup_bytes": 143,
+        "reconstructed_final_bytes": 1069795,
+        "growth_with_startup": 87.63065203145479,
+        "growth_without_startup": 87.62057667103538,
+        "final_sha256": "0c051fb6c750b47b8de9860c25a34db078316311c26bac4a10bbe8a3af5068c8",
+        "method": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR"
+      },
+      "functions": [
+        {
+          "name": "xiao_entry",
+          "budget": {
+            "enabled": true,
+            "limit": 6850,
+            "remaining": 0,
+            "utilization": 1.8427737226277372
+          },
+          "instructions": {
+            "after": 12623,
+            "before": 137
+          },
+          "passes": [
+            {
+              "id": "substitution",
+              "transformations": 0,
+              "eligible_sites": 0,
+              "budget_limited": false,
+              "before": 137,
+              "after": 140,
+              "factor": 1.0218978102189782
+            },
+            {
+              "id": "bcf",
+              "transformations": 27,
+              "eligible_sites": 27,
+              "budget_limited": false,
+              "before": 140,
+              "after": 5202,
+              "factor": 37.15714285714286
+            },
+            {
+              "id": "flattening",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 5202,
+              "after": 12623,
+              "factor": 2.426566705113418
+            }
+          ]
+        }
+      ],
+      "identity": null,
+      "machine_code": null
+    },
+    {
+      "platform": "linux",
+      "case": "cold-arithmetic-iterator-O0-sub-bcf-fla-1",
+      "source": "arithmetic-iterator",
+      "source_bytes": 224,
+      "level": 0,
+      "seed": "1",
+      "status": "rejected",
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size",
+      "ir": {
+        "input_bytes": 34819,
+        "optimized_bytes": 44235,
+        "obfuscated_bytes": 2909187,
+        "startup_bytes": 143,
+        "reconstructed_final_bytes": 2909310,
+        "growth_with_startup": 83.55524282719205,
+        "growth_without_startup": 83.55171027312674,
+        "final_sha256": "3f4b68b9f2f052d555c09fe0311820e0f2fab06082805c1cbd9bb41738634885",
+        "method": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR"
+      },
+      "functions": [
+        {
+          "name": "xiao.fn.53aa84e8b4de2aff",
+          "budget": {
+            "enabled": true,
+            "limit": 13200,
+            "remaining": 0,
+            "utilization": 1.1710606060606061
+          },
+          "instructions": {
+            "after": 15458,
+            "before": 264
+          },
+          "passes": [
+            {
+              "id": "substitution",
+              "transformations": 0,
+              "eligible_sites": 0,
+              "budget_limited": false,
+              "before": 264,
+              "after": 267,
+              "factor": 1.0113636363636365
+            },
+            {
+              "id": "bcf",
+              "transformations": 31,
+              "eligible_sites": 54,
+              "budget_limited": false,
+              "before": 267,
+              "after": 5855,
+              "factor": 21.928838951310862
+            },
+            {
+              "id": "flattening",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 5855,
+              "after": 15458,
+              "factor": 2.640136635354398
+            }
+          ]
+        },
+        {
+          "name": "xiao_entry",
+          "budget": {
+            "enabled": true,
+            "limit": 15350,
+            "remaining": 0,
+            "utilization": 1.0547231270358306
+          },
+          "instructions": {
+            "after": 16190,
+            "before": 307
+          },
+          "passes": [
+            {
+              "id": "substitution",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 307,
+              "after": 317,
+              "factor": 1.0325732899022801
+            },
+            {
+              "id": "bcf",
+              "transformations": 32,
+              "eligible_sites": 56,
+              "budget_limited": false,
+              "before": 317,
+              "after": 6307,
+              "factor": 19.895899053627762
+            },
+            {
+              "id": "flattening",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 6307,
+              "after": 16190,
+              "factor": 2.5669890597748535
+            }
+          ]
+        }
+      ],
+      "identity": null,
+      "machine_code": null
+    },
+    {
+      "platform": "linux",
+      "case": "cold-arithmetic-iterator-O0-sub-bcf-fla-2",
+      "source": "arithmetic-iterator",
+      "source_bytes": 224,
+      "level": 0,
+      "seed": "1",
+      "status": "rejected",
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size",
+      "ir": {
+        "input_bytes": 34819,
+        "optimized_bytes": 44235,
+        "obfuscated_bytes": 2909187,
+        "startup_bytes": 143,
+        "reconstructed_final_bytes": 2909310,
+        "growth_with_startup": 83.55524282719205,
+        "growth_without_startup": 83.55171027312674,
+        "final_sha256": "3f4b68b9f2f052d555c09fe0311820e0f2fab06082805c1cbd9bb41738634885",
+        "method": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR"
+      },
+      "functions": [
+        {
+          "name": "xiao.fn.53aa84e8b4de2aff",
+          "budget": {
+            "enabled": true,
+            "limit": 13200,
+            "remaining": 0,
+            "utilization": 1.1710606060606061
+          },
+          "instructions": {
+            "after": 15458,
+            "before": 264
+          },
+          "passes": [
+            {
+              "id": "substitution",
+              "transformations": 0,
+              "eligible_sites": 0,
+              "budget_limited": false,
+              "before": 264,
+              "after": 267,
+              "factor": 1.0113636363636365
+            },
+            {
+              "id": "bcf",
+              "transformations": 31,
+              "eligible_sites": 54,
+              "budget_limited": false,
+              "before": 267,
+              "after": 5855,
+              "factor": 21.928838951310862
+            },
+            {
+              "id": "flattening",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 5855,
+              "after": 15458,
+              "factor": 2.640136635354398
+            }
+          ]
+        },
+        {
+          "name": "xiao_entry",
+          "budget": {
+            "enabled": true,
+            "limit": 15350,
+            "remaining": 0,
+            "utilization": 1.0547231270358306
+          },
+          "instructions": {
+            "after": 16190,
+            "before": 307
+          },
+          "passes": [
+            {
+              "id": "substitution",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 307,
+              "after": 317,
+              "factor": 1.0325732899022801
+            },
+            {
+              "id": "bcf",
+              "transformations": 32,
+              "eligible_sites": 56,
+              "budget_limited": false,
+              "before": 317,
+              "after": 6307,
+              "factor": 19.895899053627762
+            },
+            {
+              "id": "flattening",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 6307,
+              "after": 16190,
+              "factor": 2.5669890597748535
+            }
+          ]
+        }
+      ],
+      "identity": null,
+      "machine_code": null
+    },
+    {
+      "platform": "linux",
+      "case": "cold-arithmetic-iterator-O0-sub-bcf-fla-3",
+      "source": "arithmetic-iterator",
+      "source_bytes": 224,
+      "level": 0,
+      "seed": "1",
+      "status": "rejected",
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size",
+      "ir": {
+        "input_bytes": 34819,
+        "optimized_bytes": 44235,
+        "obfuscated_bytes": 2909187,
+        "startup_bytes": 143,
+        "reconstructed_final_bytes": 2909310,
+        "growth_with_startup": 83.55524282719205,
+        "growth_without_startup": 83.55171027312674,
+        "final_sha256": "3f4b68b9f2f052d555c09fe0311820e0f2fab06082805c1cbd9bb41738634885",
+        "method": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR"
+      },
+      "functions": [
+        {
+          "name": "xiao.fn.53aa84e8b4de2aff",
+          "budget": {
+            "enabled": true,
+            "limit": 13200,
+            "remaining": 0,
+            "utilization": 1.1710606060606061
+          },
+          "instructions": {
+            "after": 15458,
+            "before": 264
+          },
+          "passes": [
+            {
+              "id": "substitution",
+              "transformations": 0,
+              "eligible_sites": 0,
+              "budget_limited": false,
+              "before": 264,
+              "after": 267,
+              "factor": 1.0113636363636365
+            },
+            {
+              "id": "bcf",
+              "transformations": 31,
+              "eligible_sites": 54,
+              "budget_limited": false,
+              "before": 267,
+              "after": 5855,
+              "factor": 21.928838951310862
+            },
+            {
+              "id": "flattening",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 5855,
+              "after": 15458,
+              "factor": 2.640136635354398
+            }
+          ]
+        },
+        {
+          "name": "xiao_entry",
+          "budget": {
+            "enabled": true,
+            "limit": 15350,
+            "remaining": 0,
+            "utilization": 1.0547231270358306
+          },
+          "instructions": {
+            "after": 16190,
+            "before": 307
+          },
+          "passes": [
+            {
+              "id": "substitution",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 307,
+              "after": 317,
+              "factor": 1.0325732899022801
+            },
+            {
+              "id": "bcf",
+              "transformations": 32,
+              "eligible_sites": 56,
+              "budget_limited": false,
+              "before": 317,
+              "after": 6307,
+              "factor": 19.895899053627762
+            },
+            {
+              "id": "flattening",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 6307,
+              "after": 16190,
+              "factor": 2.5669890597748535
+            }
+          ]
+        }
+      ],
+      "identity": null,
+      "machine_code": null
+    },
+    {
+      "platform": "linux",
+      "case": "cold-arithmetic-iterator-O0-sub-bcf-fla-4",
+      "source": "arithmetic-iterator",
+      "source_bytes": 224,
+      "level": 0,
+      "seed": "1",
+      "status": "rejected",
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size",
+      "ir": {
+        "input_bytes": 34819,
+        "optimized_bytes": 44235,
+        "obfuscated_bytes": 2909187,
+        "startup_bytes": 143,
+        "reconstructed_final_bytes": 2909310,
+        "growth_with_startup": 83.55524282719205,
+        "growth_without_startup": 83.55171027312674,
+        "final_sha256": "3f4b68b9f2f052d555c09fe0311820e0f2fab06082805c1cbd9bb41738634885",
+        "method": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR"
+      },
+      "functions": [
+        {
+          "name": "xiao.fn.53aa84e8b4de2aff",
+          "budget": {
+            "enabled": true,
+            "limit": 13200,
+            "remaining": 0,
+            "utilization": 1.1710606060606061
+          },
+          "instructions": {
+            "after": 15458,
+            "before": 264
+          },
+          "passes": [
+            {
+              "id": "substitution",
+              "transformations": 0,
+              "eligible_sites": 0,
+              "budget_limited": false,
+              "before": 264,
+              "after": 267,
+              "factor": 1.0113636363636365
+            },
+            {
+              "id": "bcf",
+              "transformations": 31,
+              "eligible_sites": 54,
+              "budget_limited": false,
+              "before": 267,
+              "after": 5855,
+              "factor": 21.928838951310862
+            },
+            {
+              "id": "flattening",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 5855,
+              "after": 15458,
+              "factor": 2.640136635354398
+            }
+          ]
+        },
+        {
+          "name": "xiao_entry",
+          "budget": {
+            "enabled": true,
+            "limit": 15350,
+            "remaining": 0,
+            "utilization": 1.0547231270358306
+          },
+          "instructions": {
+            "after": 16190,
+            "before": 307
+          },
+          "passes": [
+            {
+              "id": "substitution",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 307,
+              "after": 317,
+              "factor": 1.0325732899022801
+            },
+            {
+              "id": "bcf",
+              "transformations": 32,
+              "eligible_sites": 56,
+              "budget_limited": false,
+              "before": 317,
+              "after": 6307,
+              "factor": 19.895899053627762
+            },
+            {
+              "id": "flattening",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 6307,
+              "after": 16190,
+              "factor": 2.5669890597748535
+            }
+          ]
+        }
+      ],
+      "identity": null,
+      "machine_code": null
+    },
+    {
+      "platform": "linux",
+      "case": "cold-arithmetic-iterator-O0-sub-bcf-fla-5",
+      "source": "arithmetic-iterator",
+      "source_bytes": 224,
+      "level": 0,
+      "seed": "1",
+      "status": "rejected",
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size",
+      "ir": {
+        "input_bytes": 34819,
+        "optimized_bytes": 44235,
+        "obfuscated_bytes": 2909187,
+        "startup_bytes": 143,
+        "reconstructed_final_bytes": 2909310,
+        "growth_with_startup": 83.55524282719205,
+        "growth_without_startup": 83.55171027312674,
+        "final_sha256": "3f4b68b9f2f052d555c09fe0311820e0f2fab06082805c1cbd9bb41738634885",
+        "method": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR"
+      },
+      "functions": [
+        {
+          "name": "xiao.fn.53aa84e8b4de2aff",
+          "budget": {
+            "enabled": true,
+            "limit": 13200,
+            "remaining": 0,
+            "utilization": 1.1710606060606061
+          },
+          "instructions": {
+            "after": 15458,
+            "before": 264
+          },
+          "passes": [
+            {
+              "id": "substitution",
+              "transformations": 0,
+              "eligible_sites": 0,
+              "budget_limited": false,
+              "before": 264,
+              "after": 267,
+              "factor": 1.0113636363636365
+            },
+            {
+              "id": "bcf",
+              "transformations": 31,
+              "eligible_sites": 54,
+              "budget_limited": false,
+              "before": 267,
+              "after": 5855,
+              "factor": 21.928838951310862
+            },
+            {
+              "id": "flattening",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 5855,
+              "after": 15458,
+              "factor": 2.640136635354398
+            }
+          ]
+        },
+        {
+          "name": "xiao_entry",
+          "budget": {
+            "enabled": true,
+            "limit": 15350,
+            "remaining": 0,
+            "utilization": 1.0547231270358306
+          },
+          "instructions": {
+            "after": 16190,
+            "before": 307
+          },
+          "passes": [
+            {
+              "id": "substitution",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 307,
+              "after": 317,
+              "factor": 1.0325732899022801
+            },
+            {
+              "id": "bcf",
+              "transformations": 32,
+              "eligible_sites": 56,
+              "budget_limited": false,
+              "before": 317,
+              "after": 6307,
+              "factor": 19.895899053627762
+            },
+            {
+              "id": "flattening",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 6307,
+              "after": 16190,
+              "factor": 2.5669890597748535
+            }
+          ]
+        }
+      ],
+      "identity": null,
+      "machine_code": null
+    },
+    {
+      "platform": "linux",
+      "case": "cold-sub-iterator-O0-sub-bcf-fla-1",
+      "source": "sub-iterator",
+      "source_bytes": 34,
+      "level": 0,
+      "seed": "1",
+      "status": "rejected",
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size",
+      "ir": {
+        "input_bytes": 12828,
+        "optimized_bytes": 15408,
+        "obfuscated_bytes": 1275827,
+        "startup_bytes": 143,
+        "reconstructed_final_bytes": 1275950,
+        "growth_with_startup": 99.46601184908013,
+        "growth_without_startup": 99.45642344870596,
+        "final_sha256": "1d02902400561c9717a307c556c0225eba171a3143114eea9372c8e04ec7ad7a",
+        "method": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR"
+      },
+      "functions": [
+        {
+          "name": "xiao_entry",
+          "budget": {
+            "enabled": true,
+            "limit": 6700,
+            "remaining": 0,
+            "utilization": 2.1356716417910446
+          },
+          "instructions": {
+            "after": 14309,
+            "before": 134
+          },
+          "passes": [
+            {
+              "id": "substitution",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 134,
+              "after": 144,
+              "factor": 1.0746268656716418
+            },
+            {
+              "id": "bcf",
+              "transformations": 31,
+              "eligible_sites": 31,
+              "budget_limited": false,
+              "before": 144,
+              "after": 5928,
+              "factor": 41.166666666666664
+            },
+            {
+              "id": "flattening",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 5928,
+              "after": 14309,
+              "factor": 2.4137989203778676
+            }
+          ]
+        }
+      ],
+      "identity": null,
+      "machine_code": null
+    },
+    {
+      "platform": "linux",
+      "case": "cold-sub-iterator-O0-sub-bcf-fla-2",
+      "source": "sub-iterator",
+      "source_bytes": 34,
+      "level": 0,
+      "seed": "1",
+      "status": "rejected",
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size",
+      "ir": {
+        "input_bytes": 12828,
+        "optimized_bytes": 15408,
+        "obfuscated_bytes": 1275827,
+        "startup_bytes": 143,
+        "reconstructed_final_bytes": 1275950,
+        "growth_with_startup": 99.46601184908013,
+        "growth_without_startup": 99.45642344870596,
+        "final_sha256": "1d02902400561c9717a307c556c0225eba171a3143114eea9372c8e04ec7ad7a",
+        "method": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR"
+      },
+      "functions": [
+        {
+          "name": "xiao_entry",
+          "budget": {
+            "enabled": true,
+            "limit": 6700,
+            "remaining": 0,
+            "utilization": 2.1356716417910446
+          },
+          "instructions": {
+            "after": 14309,
+            "before": 134
+          },
+          "passes": [
+            {
+              "id": "substitution",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 134,
+              "after": 144,
+              "factor": 1.0746268656716418
+            },
+            {
+              "id": "bcf",
+              "transformations": 31,
+              "eligible_sites": 31,
+              "budget_limited": false,
+              "before": 144,
+              "after": 5928,
+              "factor": 41.166666666666664
+            },
+            {
+              "id": "flattening",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 5928,
+              "after": 14309,
+              "factor": 2.4137989203778676
+            }
+          ]
+        }
+      ],
+      "identity": null,
+      "machine_code": null
+    },
+    {
+      "platform": "linux",
+      "case": "cold-sub-iterator-O0-sub-bcf-fla-3",
+      "source": "sub-iterator",
+      "source_bytes": 34,
+      "level": 0,
+      "seed": "1",
+      "status": "rejected",
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size",
+      "ir": {
+        "input_bytes": 12828,
+        "optimized_bytes": 15408,
+        "obfuscated_bytes": 1275827,
+        "startup_bytes": 143,
+        "reconstructed_final_bytes": 1275950,
+        "growth_with_startup": 99.46601184908013,
+        "growth_without_startup": 99.45642344870596,
+        "final_sha256": "1d02902400561c9717a307c556c0225eba171a3143114eea9372c8e04ec7ad7a",
+        "method": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR"
+      },
+      "functions": [
+        {
+          "name": "xiao_entry",
+          "budget": {
+            "enabled": true,
+            "limit": 6700,
+            "remaining": 0,
+            "utilization": 2.1356716417910446
+          },
+          "instructions": {
+            "after": 14309,
+            "before": 134
+          },
+          "passes": [
+            {
+              "id": "substitution",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 134,
+              "after": 144,
+              "factor": 1.0746268656716418
+            },
+            {
+              "id": "bcf",
+              "transformations": 31,
+              "eligible_sites": 31,
+              "budget_limited": false,
+              "before": 144,
+              "after": 5928,
+              "factor": 41.166666666666664
+            },
+            {
+              "id": "flattening",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 5928,
+              "after": 14309,
+              "factor": 2.4137989203778676
+            }
+          ]
+        }
+      ],
+      "identity": null,
+      "machine_code": null
+    },
+    {
+      "platform": "linux",
+      "case": "cold-sub-iterator-O0-sub-bcf-fla-4",
+      "source": "sub-iterator",
+      "source_bytes": 34,
+      "level": 0,
+      "seed": "1",
+      "status": "rejected",
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size",
+      "ir": {
+        "input_bytes": 12828,
+        "optimized_bytes": 15408,
+        "obfuscated_bytes": 1275827,
+        "startup_bytes": 143,
+        "reconstructed_final_bytes": 1275950,
+        "growth_with_startup": 99.46601184908013,
+        "growth_without_startup": 99.45642344870596,
+        "final_sha256": "1d02902400561c9717a307c556c0225eba171a3143114eea9372c8e04ec7ad7a",
+        "method": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR"
+      },
+      "functions": [
+        {
+          "name": "xiao_entry",
+          "budget": {
+            "enabled": true,
+            "limit": 6700,
+            "remaining": 0,
+            "utilization": 2.1356716417910446
+          },
+          "instructions": {
+            "after": 14309,
+            "before": 134
+          },
+          "passes": [
+            {
+              "id": "substitution",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 134,
+              "after": 144,
+              "factor": 1.0746268656716418
+            },
+            {
+              "id": "bcf",
+              "transformations": 31,
+              "eligible_sites": 31,
+              "budget_limited": false,
+              "before": 144,
+              "after": 5928,
+              "factor": 41.166666666666664
+            },
+            {
+              "id": "flattening",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 5928,
+              "after": 14309,
+              "factor": 2.4137989203778676
+            }
+          ]
+        }
+      ],
+      "identity": null,
+      "machine_code": null
+    },
+    {
+      "platform": "linux",
+      "case": "cold-sub-iterator-O0-sub-bcf-fla-5",
+      "source": "sub-iterator",
+      "source_bytes": 34,
+      "level": 0,
+      "seed": "1",
+      "status": "rejected",
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size",
+      "ir": {
+        "input_bytes": 12828,
+        "optimized_bytes": 15408,
+        "obfuscated_bytes": 1275827,
+        "startup_bytes": 143,
+        "reconstructed_final_bytes": 1275950,
+        "growth_with_startup": 99.46601184908013,
+        "growth_without_startup": 99.45642344870596,
+        "final_sha256": "1d02902400561c9717a307c556c0225eba171a3143114eea9372c8e04ec7ad7a",
+        "method": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR"
+      },
+      "functions": [
+        {
+          "name": "xiao_entry",
+          "budget": {
+            "enabled": true,
+            "limit": 6700,
+            "remaining": 0,
+            "utilization": 2.1356716417910446
+          },
+          "instructions": {
+            "after": 14309,
+            "before": 134
+          },
+          "passes": [
+            {
+              "id": "substitution",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 134,
+              "after": 144,
+              "factor": 1.0746268656716418
+            },
+            {
+              "id": "bcf",
+              "transformations": 31,
+              "eligible_sites": 31,
+              "budget_limited": false,
+              "before": 144,
+              "after": 5928,
+              "factor": 41.166666666666664
+            },
+            {
+              "id": "flattening",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 5928,
+              "after": 14309,
+              "factor": 2.4137989203778676
+            }
+          ]
+        }
+      ],
+      "identity": null,
+      "machine_code": null
+    },
+    {
+      "platform": "linux",
+      "case": "cold-condition-O0-sub-bcf-fla-1",
+      "source": "condition",
+      "source_bytes": 56,
+      "level": 0,
+      "seed": "1",
+      "status": "rejected",
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size",
+      "ir": {
+        "input_bytes": 10540,
+        "optimized_bytes": 12079,
+        "obfuscated_bytes": 684602,
+        "startup_bytes": 143,
+        "reconstructed_final_bytes": 684725,
+        "growth_with_startup": 64.96442125237192,
+        "growth_without_startup": 64.9527514231499,
+        "final_sha256": "4b91a91d7088365f8610b8684e5633bdaaaf52be37706c9f952e13670a5abbd3",
+        "method": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR"
+      },
+      "functions": [
+        {
+          "name": "xiao_entry",
+          "budget": {
+            "enabled": true,
+            "limit": 4400,
+            "remaining": 0,
+            "utilization": 2.064318181818182
+          },
+          "instructions": {
+            "after": 9083,
+            "before": 88
+          },
+          "passes": [
+            {
+              "id": "substitution",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 88,
+              "after": 99,
+              "factor": 1.125
+            },
+            {
+              "id": "bcf",
+              "transformations": 19,
+              "eligible_sites": 19,
+              "budget_limited": false,
+              "before": 99,
+              "after": 3887,
+              "factor": 39.26262626262626
+            },
+            {
+              "id": "flattening",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 3887,
+              "after": 9083,
+              "factor": 2.336763570877283
+            }
+          ]
+        }
+      ],
+      "identity": null,
+      "machine_code": null
+    },
+    {
+      "platform": "linux",
+      "case": "cold-condition-O0-sub-bcf-fla-2",
+      "source": "condition",
+      "source_bytes": 56,
+      "level": 0,
+      "seed": "1",
+      "status": "rejected",
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size",
+      "ir": {
+        "input_bytes": 10540,
+        "optimized_bytes": 12079,
+        "obfuscated_bytes": 684602,
+        "startup_bytes": 143,
+        "reconstructed_final_bytes": 684725,
+        "growth_with_startup": 64.96442125237192,
+        "growth_without_startup": 64.9527514231499,
+        "final_sha256": "4b91a91d7088365f8610b8684e5633bdaaaf52be37706c9f952e13670a5abbd3",
+        "method": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR"
+      },
+      "functions": [
+        {
+          "name": "xiao_entry",
+          "budget": {
+            "enabled": true,
+            "limit": 4400,
+            "remaining": 0,
+            "utilization": 2.064318181818182
+          },
+          "instructions": {
+            "after": 9083,
+            "before": 88
+          },
+          "passes": [
+            {
+              "id": "substitution",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 88,
+              "after": 99,
+              "factor": 1.125
+            },
+            {
+              "id": "bcf",
+              "transformations": 19,
+              "eligible_sites": 19,
+              "budget_limited": false,
+              "before": 99,
+              "after": 3887,
+              "factor": 39.26262626262626
+            },
+            {
+              "id": "flattening",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 3887,
+              "after": 9083,
+              "factor": 2.336763570877283
+            }
+          ]
+        }
+      ],
+      "identity": null,
+      "machine_code": null
+    },
+    {
+      "platform": "linux",
+      "case": "cold-condition-O0-sub-bcf-fla-3",
+      "source": "condition",
+      "source_bytes": 56,
+      "level": 0,
+      "seed": "1",
+      "status": "rejected",
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size",
+      "ir": {
+        "input_bytes": 10540,
+        "optimized_bytes": 12079,
+        "obfuscated_bytes": 684602,
+        "startup_bytes": 143,
+        "reconstructed_final_bytes": 684725,
+        "growth_with_startup": 64.96442125237192,
+        "growth_without_startup": 64.9527514231499,
+        "final_sha256": "4b91a91d7088365f8610b8684e5633bdaaaf52be37706c9f952e13670a5abbd3",
+        "method": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR"
+      },
+      "functions": [
+        {
+          "name": "xiao_entry",
+          "budget": {
+            "enabled": true,
+            "limit": 4400,
+            "remaining": 0,
+            "utilization": 2.064318181818182
+          },
+          "instructions": {
+            "after": 9083,
+            "before": 88
+          },
+          "passes": [
+            {
+              "id": "substitution",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 88,
+              "after": 99,
+              "factor": 1.125
+            },
+            {
+              "id": "bcf",
+              "transformations": 19,
+              "eligible_sites": 19,
+              "budget_limited": false,
+              "before": 99,
+              "after": 3887,
+              "factor": 39.26262626262626
+            },
+            {
+              "id": "flattening",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 3887,
+              "after": 9083,
+              "factor": 2.336763570877283
+            }
+          ]
+        }
+      ],
+      "identity": null,
+      "machine_code": null
+    },
+    {
+      "platform": "linux",
+      "case": "cold-condition-O0-sub-bcf-fla-4",
+      "source": "condition",
+      "source_bytes": 56,
+      "level": 0,
+      "seed": "1",
+      "status": "rejected",
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size",
+      "ir": {
+        "input_bytes": 10540,
+        "optimized_bytes": 12079,
+        "obfuscated_bytes": 684602,
+        "startup_bytes": 143,
+        "reconstructed_final_bytes": 684725,
+        "growth_with_startup": 64.96442125237192,
+        "growth_without_startup": 64.9527514231499,
+        "final_sha256": "4b91a91d7088365f8610b8684e5633bdaaaf52be37706c9f952e13670a5abbd3",
+        "method": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR"
+      },
+      "functions": [
+        {
+          "name": "xiao_entry",
+          "budget": {
+            "enabled": true,
+            "limit": 4400,
+            "remaining": 0,
+            "utilization": 2.064318181818182
+          },
+          "instructions": {
+            "after": 9083,
+            "before": 88
+          },
+          "passes": [
+            {
+              "id": "substitution",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 88,
+              "after": 99,
+              "factor": 1.125
+            },
+            {
+              "id": "bcf",
+              "transformations": 19,
+              "eligible_sites": 19,
+              "budget_limited": false,
+              "before": 99,
+              "after": 3887,
+              "factor": 39.26262626262626
+            },
+            {
+              "id": "flattening",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 3887,
+              "after": 9083,
+              "factor": 2.336763570877283
+            }
+          ]
+        }
+      ],
+      "identity": null,
+      "machine_code": null
+    },
+    {
+      "platform": "linux",
+      "case": "cold-condition-O0-sub-bcf-fla-5",
+      "source": "condition",
+      "source_bytes": 56,
+      "level": 0,
+      "seed": "1",
+      "status": "rejected",
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size",
+      "ir": {
+        "input_bytes": 10540,
+        "optimized_bytes": 12079,
+        "obfuscated_bytes": 684602,
+        "startup_bytes": 143,
+        "reconstructed_final_bytes": 684725,
+        "growth_with_startup": 64.96442125237192,
+        "growth_without_startup": 64.9527514231499,
+        "final_sha256": "4b91a91d7088365f8610b8684e5633bdaaaf52be37706c9f952e13670a5abbd3",
+        "method": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR"
+      },
+      "functions": [
+        {
+          "name": "xiao_entry",
+          "budget": {
+            "enabled": true,
+            "limit": 4400,
+            "remaining": 0,
+            "utilization": 2.064318181818182
+          },
+          "instructions": {
+            "after": 9083,
+            "before": 88
+          },
+          "passes": [
+            {
+              "id": "substitution",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 88,
+              "after": 99,
+              "factor": 1.125
+            },
+            {
+              "id": "bcf",
+              "transformations": 19,
+              "eligible_sites": 19,
+              "budget_limited": false,
+              "before": 99,
+              "after": 3887,
+              "factor": 39.26262626262626
+            },
+            {
+              "id": "flattening",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 3887,
+              "after": 9083,
+              "factor": 2.336763570877283
+            }
+          ]
+        }
+      ],
+      "identity": null,
+      "machine_code": null
+    },
+    {
+      "platform": "linux-seed-2",
+      "case": "search-condition-no-else-O0-sub-bcf-fla-1",
+      "source": "condition-no-else",
+      "source_bytes": 38,
+      "level": 0,
+      "seed": "2",
+      "status": "rejected",
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size",
+      "ir": {
+        "input_bytes": 9730,
+        "optimized_bytes": 11104,
+        "obfuscated_bytes": 588425,
+        "startup_bytes": 143,
+        "reconstructed_final_bytes": 588548,
+        "growth_with_startup": 60.4879753340185,
+        "growth_without_startup": 60.47533401849949,
+        "final_sha256": "3393962582e249583662d32ab51245dd49daa10248eb6726f96037d9a3cc2e9f",
+        "method": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR"
+      },
+      "functions": [
+        {
+          "name": "xiao_entry",
+          "budget": {
+            "enabled": true,
+            "limit": 3600,
+            "remaining": 0,
+            "utilization": 2.213611111111111
+          },
+          "instructions": {
+            "after": 7969,
+            "before": 72
+          },
+          "passes": [
+            {
+              "id": "substitution",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 72,
+              "after": 101,
+              "factor": 1.4027777777777777
+            },
+            {
+              "id": "bcf",
+              "transformations": 17,
+              "eligible_sites": 17,
+              "budget_limited": false,
+              "before": 101,
+              "after": 3308,
+              "factor": 32.75247524752475
+            },
+            {
+              "id": "flattening",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 3308,
+              "after": 7969,
+              "factor": 2.4090084643289
+            }
+          ]
+        }
+      ],
+      "identity": null,
+      "machine_code": null
+    },
+    {
+      "platform": "linux-seed-2",
+      "case": "search-condition-no-else-O1-sub-bcf-fla-1",
+      "source": "condition-no-else",
+      "source_bytes": 38,
+      "level": 1,
+      "seed": "2",
+      "status": "rejected",
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "ir": {
+        "input_bytes": 9730,
+        "optimized_bytes": 6882,
+        "obfuscated_bytes": 503644,
+        "startup_bytes": 143,
+        "reconstructed_final_bytes": 503767,
+        "growth_with_startup": 51.77461459403906,
+        "growth_without_startup": 51.76197327852004,
+        "final_sha256": "d1759ea22fca19a6e7d0b13c7fe7b41e2f9fa906bc3fac22f9c9b5f431a2a632",
+        "method": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR"
+      },
+      "functions": [
+        {
+          "name": "xiao_entry",
+          "budget": {
+            "enabled": true,
+            "limit": 4100,
+            "remaining": 0,
+            "utilization": 1.7226829268292683
+          },
+          "instructions": {
+            "after": 7063,
+            "before": 82
+          },
+          "passes": [
+            {
+              "id": "substitution",
+              "transformations": 0,
+              "eligible_sites": 0,
+              "budget_limited": false,
+              "before": 82,
+              "after": 85,
+              "factor": 1.0365853658536586
+            },
+            {
+              "id": "bcf",
+              "transformations": 15,
+              "eligible_sites": 15,
+              "budget_limited": false,
+              "before": 85,
+              "after": 2884,
+              "factor": 33.92941176470588
+            },
+            {
+              "id": "flattening",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 2884,
+              "after": 7063,
+              "factor": 2.4490291262135924
+            }
+          ]
+        }
+      ],
+      "identity": null,
+      "machine_code": null
+    },
+    {
+      "platform": "linux-seed-3",
+      "case": "search-condition-no-else-O0-sub-bcf-fla-1",
+      "source": "condition-no-else",
+      "source_bytes": 38,
+      "level": 0,
+      "seed": "3",
+      "status": "rejected",
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size",
+      "ir": {
+        "input_bytes": 9730,
+        "optimized_bytes": 11104,
+        "obfuscated_bytes": 582952,
+        "startup_bytes": 143,
+        "reconstructed_final_bytes": 583075,
+        "growth_with_startup": 59.92548818088387,
+        "growth_without_startup": 59.91284686536485,
+        "final_sha256": "20bffdcf862b4b071a45659677291fc7dd4430810f63a8ffa22f8289608ce65a",
+        "method": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR"
+      },
+      "functions": [
+        {
+          "name": "xiao_entry",
+          "budget": {
+            "enabled": true,
+            "limit": 3600,
+            "remaining": 0,
+            "utilization": 2.18
+          },
+          "instructions": {
+            "after": 7848,
+            "before": 72
+          },
+          "passes": [
+            {
+              "id": "substitution",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 72,
+              "after": 83,
+              "factor": 1.1527777777777777
+            },
+            {
+              "id": "bcf",
+              "transformations": 17,
+              "eligible_sites": 17,
+              "budget_limited": false,
+              "before": 83,
+              "after": 3205,
+              "factor": 38.6144578313253
+            },
+            {
+              "id": "flattening",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 3205,
+              "after": 7848,
+              "factor": 2.448673946957878
+            }
+          ]
+        }
+      ],
+      "identity": null,
+      "machine_code": null
+    },
+    {
+      "platform": "linux-seed-3",
+      "case": "search-condition-no-else-O1-sub-bcf-fla-1",
+      "source": "condition-no-else",
+      "source_bytes": 38,
+      "level": 1,
+      "seed": "3",
+      "status": "rejected",
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "ir": {
+        "input_bytes": 9730,
+        "optimized_bytes": 6882,
+        "obfuscated_bytes": 504240,
+        "startup_bytes": 143,
+        "reconstructed_final_bytes": 504363,
+        "growth_with_startup": 51.835868448098665,
+        "growth_without_startup": 51.82322713257965,
+        "final_sha256": "90372ce26d768ab131d2a08b103873a5838aeab96029a9c1e8e657e316279d4c",
+        "method": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR"
+      },
+      "functions": [
+        {
+          "name": "xiao_entry",
+          "budget": {
+            "enabled": true,
+            "limit": 4100,
+            "remaining": 0,
+            "utilization": 1.7207317073170731
+          },
+          "instructions": {
+            "after": 7055,
+            "before": 82
+          },
+          "passes": [
+            {
+              "id": "substitution",
+              "transformations": 0,
+              "eligible_sites": 0,
+              "budget_limited": false,
+              "before": 82,
+              "after": 85,
+              "factor": 1.0365853658536586
+            },
+            {
+              "id": "bcf",
+              "transformations": 15,
+              "eligible_sites": 15,
+              "budget_limited": false,
+              "before": 85,
+              "after": 2894,
+              "factor": 34.04705882352941
+            },
+            {
+              "id": "flattening",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 2894,
+              "after": 7055,
+              "factor": 2.4378023496890115
+            }
+          ]
+        }
+      ],
+      "identity": null,
+      "machine_code": null
+    },
+    {
+      "platform": "linux-seed-4",
+      "case": "search-condition-no-else-O0-sub-bcf-fla-1",
+      "source": "condition-no-else",
+      "source_bytes": 38,
+      "level": 0,
+      "seed": "4",
+      "status": "rejected",
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size",
+      "ir": {
+        "input_bytes": 9730,
+        "optimized_bytes": 11104,
+        "obfuscated_bytes": 576318,
+        "startup_bytes": 143,
+        "reconstructed_final_bytes": 576441,
+        "growth_with_startup": 59.24367934224049,
+        "growth_without_startup": 59.23103802672148,
+        "final_sha256": "89eee4270e14814e44d7ac656619a6b92ef783b50727960e4f3090932eb2a0d2",
+        "method": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR"
+      },
+      "functions": [
+        {
+          "name": "xiao_entry",
+          "budget": {
+            "enabled": true,
+            "limit": 3600,
+            "remaining": 0,
+            "utilization": 2.149722222222222
+          },
+          "instructions": {
+            "after": 7739,
+            "before": 72
+          },
+          "passes": [
+            {
+              "id": "substitution",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 72,
+              "after": 101,
+              "factor": 1.4027777777777777
+            },
+            {
+              "id": "bcf",
+              "transformations": 17,
+              "eligible_sites": 17,
+              "budget_limited": false,
+              "before": 101,
+              "after": 3066,
+              "factor": 30.356435643564357
+            },
+            {
+              "id": "flattening",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 3066,
+              "after": 7739,
+              "factor": 2.5241356816699283
+            }
+          ]
+        }
+      ],
+      "identity": null,
+      "machine_code": null
+    },
+    {
+      "platform": "linux-seed-4",
+      "case": "search-condition-no-else-O1-sub-bcf-fla-1",
+      "source": "condition-no-else",
+      "source_bytes": 38,
+      "level": 1,
+      "seed": "4",
+      "status": "rejected",
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "ir": {
+        "input_bytes": 9730,
+        "optimized_bytes": 6882,
+        "obfuscated_bytes": 496052,
+        "startup_bytes": 143,
+        "reconstructed_final_bytes": 496175,
+        "growth_with_startup": 50.994347379239464,
+        "growth_without_startup": 50.98170606372045,
+        "final_sha256": "db9bdc74276884be47b8ff3ab0912f353e3ae26668eef72f94865b6a4bb8ec51",
+        "method": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR"
+      },
+      "functions": [
+        {
+          "name": "xiao_entry",
+          "budget": {
+            "enabled": true,
+            "limit": 4100,
+            "remaining": 0,
+            "utilization": 1.6880487804878048
+          },
+          "instructions": {
+            "after": 6921,
+            "before": 82
+          },
+          "passes": [
+            {
+              "id": "substitution",
+              "transformations": 0,
+              "eligible_sites": 0,
+              "budget_limited": false,
+              "before": 82,
+              "after": 85,
+              "factor": 1.0365853658536586
+            },
+            {
+              "id": "bcf",
+              "transformations": 15,
+              "eligible_sites": 15,
+              "budget_limited": false,
+              "before": 85,
+              "after": 2734,
+              "factor": 32.16470588235294
+            },
+            {
+              "id": "flattening",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 2734,
+              "after": 6921,
+              "factor": 2.5314557425018287
+            }
+          ]
+        }
+      ],
+      "identity": null,
+      "machine_code": null
+    },
+    {
+      "platform": "linux-seed-5",
+      "case": "search-condition-no-else-O0-sub-bcf-fla-1",
+      "source": "condition-no-else",
+      "source_bytes": 38,
+      "level": 0,
+      "seed": "5",
+      "status": "rejected",
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size",
+      "ir": {
+        "input_bytes": 9730,
+        "optimized_bytes": 11104,
+        "obfuscated_bytes": 565645,
+        "startup_bytes": 143,
+        "reconstructed_final_bytes": 565768,
+        "growth_with_startup": 58.14676258992806,
+        "growth_without_startup": 58.13412127440905,
+        "final_sha256": "cbabea7b583b2eb9a909307c9cd7b522ada4e289bb4197e93eed326c1ac8afa0",
+        "method": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR"
+      },
+      "functions": [
+        {
+          "name": "xiao_entry",
+          "budget": {
+            "enabled": true,
+            "limit": 3600,
+            "remaining": 0,
+            "utilization": 2.0922222222222224
+          },
+          "instructions": {
+            "after": 7532,
+            "before": 72
+          },
+          "passes": [
+            {
+              "id": "substitution",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 72,
+              "after": 94,
+              "factor": 1.3055555555555556
+            },
+            {
+              "id": "bcf",
+              "transformations": 17,
+              "eligible_sites": 17,
+              "budget_limited": false,
+              "before": 94,
+              "after": 2883,
+              "factor": 30.670212765957448
+            },
+            {
+              "id": "flattening",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 2883,
+              "after": 7532,
+              "factor": 2.612556364897676
+            }
+          ]
+        }
+      ],
+      "identity": null,
+      "machine_code": null
+    },
+    {
+      "platform": "linux-seed-5",
+      "case": "search-condition-no-else-O1-sub-bcf-fla-1",
+      "source": "condition-no-else",
+      "source_bytes": 38,
+      "level": 1,
+      "seed": "5",
+      "status": "rejected",
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "ir": {
+        "input_bytes": 9730,
+        "optimized_bytes": 6882,
+        "obfuscated_bytes": 488401,
+        "startup_bytes": 143,
+        "reconstructed_final_bytes": 488524,
+        "growth_with_startup": 50.20801644398767,
+        "growth_without_startup": 50.195375128468655,
+        "final_sha256": "d8a2db6eafb2b87a22f100acab420fd39ea9ef3bdc6c96fc022a077a3e745b56",
+        "method": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR"
+      },
+      "functions": [
+        {
+          "name": "xiao_entry",
+          "budget": {
+            "enabled": true,
+            "limit": 4100,
+            "remaining": 0,
+            "utilization": 1.6514634146341463
+          },
+          "instructions": {
+            "after": 6771,
+            "before": 82
+          },
+          "passes": [
+            {
+              "id": "substitution",
+              "transformations": 0,
+              "eligible_sites": 0,
+              "budget_limited": false,
+              "before": 82,
+              "after": 85,
+              "factor": 1.0365853658536586
+            },
+            {
+              "id": "bcf",
+              "transformations": 15,
+              "eligible_sites": 15,
+              "budget_limited": false,
+              "before": 85,
+              "after": 2602,
+              "factor": 30.611764705882354
+            },
+            {
+              "id": "flattening",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 2602,
+              "after": 6771,
+              "factor": 2.6022290545734053
+            }
+          ]
+        }
+      ],
+      "identity": null,
+      "machine_code": null
+    },
+    {
+      "platform": "windows",
+      "case": "search-condition-no-else-O0-sub-bcf-fla-1",
+      "source": "condition-no-else",
+      "source_bytes": 38,
+      "level": 0,
+      "seed": "1",
+      "status": "rejected",
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size",
+      "ir": {
+        "input_bytes": 10684,
+        "optimized_bytes": 12493,
+        "obfuscated_bytes": 606519,
+        "startup_bytes": 143,
+        "reconstructed_final_bytes": 598015,
+        "growth_with_startup": 55.97295020591539,
+        "growth_without_startup": 56.76890677648821,
+        "final_sha256": "cad67ebf637f6f58fb24b725974a1c791261e9192f2d6f7f0cca313c6755ce47",
+        "method": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR"
+      },
+      "functions": [
+        {
+          "name": "xiao_entry",
+          "budget": {
+            "enabled": true,
+            "limit": 4150,
+            "remaining": 0,
+            "utilization": 1.9609638554216868
+          },
+          "instructions": {
+            "after": 8138,
+            "before": 83
+          },
+          "passes": [
+            {
+              "id": "substitution",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 83,
+              "after": 94,
+              "factor": 1.1325301204819278
+            },
+            {
+              "id": "bcf",
+              "transformations": 17,
+              "eligible_sites": 17,
+              "budget_limited": false,
+              "before": 94,
+              "after": 3477,
+              "factor": 36.98936170212766
+            },
+            {
+              "id": "flattening",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 3477,
+              "after": 8138,
+              "factor": 2.3405234397469084
+            }
+          ]
+        }
+      ],
+      "identity": null,
+      "machine_code": null
+    },
+    {
+      "platform": "windows",
+      "case": "search-condition-empty-O0-sub-bcf-fla-1",
+      "source": "condition-empty",
+      "source_bytes": 41,
+      "level": 0,
+      "seed": "1",
+      "status": "rejected",
+      "code": "X11-CLI-OBF-007",
+      "stage": "pass-budget-throttled",
+      "ir": {
+        "input_bytes": 498,
+        "optimized_bytes": 743,
+        "obfuscated_bytes": 61129,
+        "startup_bytes": 68,
+        "reconstructed_final_bytes": 60061,
+        "growth_with_startup": 120.60441767068274,
+        "growth_without_startup": 122.74899598393574,
+        "final_sha256": "0a1ab84aed6eb5f51eed261c5a246bef413f425ffe2d08543076eda0586b8607",
+        "method": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR"
+      },
+      "functions": [
+        {
+          "name": "xiao_entry",
+          "budget": {
+            "enabled": true,
+            "limit": 450,
+            "remaining": 0,
+            "utilization": 2.36
+          },
+          "instructions": {
+            "after": 1062,
+            "before": 9
+          },
+          "passes": [
+            {
+              "id": "substitution",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": true,
+              "before": 9,
+              "after": 20,
+              "factor": 2.2222222222222223
+            },
+            {
+              "id": "bcf",
+              "transformations": 2,
+              "eligible_sites": 3,
+              "budget_limited": true,
+              "before": 20,
+              "after": 341,
+              "factor": 17.05
+            },
+            {
+              "id": "flattening",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 341,
+              "after": 1062,
+              "factor": 3.1143695014662756
+            }
+          ]
+        }
+      ],
+      "identity": null,
+      "machine_code": null
+    },
+    {
+      "platform": "windows",
+      "case": "search-iterator-break-O0-sub-bcf-fla-1",
+      "source": "iterator-break",
+      "source_bytes": 44,
+      "level": 0,
+      "seed": "1",
+      "status": "rejected",
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size",
+      "ir": {
+        "input_bytes": 13868,
+        "optimized_bytes": 16969,
+        "obfuscated_bytes": 1239992,
+        "startup_bytes": 143,
+        "reconstructed_final_bytes": 1225484,
+        "growth_with_startup": 88.36775310066339,
+        "growth_without_startup": 89.4139025093741,
+        "final_sha256": "3f1d9a07d6078a3011de21844a4f9ffdcf526b89a0eb3ed87134f4e9885038ad",
+        "method": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR"
+      },
+      "functions": [
+        {
+          "name": "xiao_entry",
+          "budget": {
+            "enabled": true,
+            "limit": 7350,
+            "remaining": 0,
+            "utilization": 1.8971428571428572
+          },
+          "instructions": {
+            "after": 13944,
+            "before": 147
+          },
+          "passes": [
+            {
+              "id": "substitution",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 147,
+              "after": 157,
+              "factor": 1.0680272108843538
+            },
+            {
+              "id": "bcf",
+              "transformations": 30,
+              "eligible_sites": 30,
+              "budget_limited": false,
+              "before": 157,
+              "after": 5823,
+              "factor": 37.089171974522294
+            },
+            {
+              "id": "flattening",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 5823,
+              "after": 13944,
+              "factor": 2.394641937145801
+            }
+          ]
+        }
+      ],
+      "identity": null,
+      "machine_code": null
+    },
+    {
+      "platform": "windows",
+      "case": "search-iterator-empty-O0-sub-bcf-fla-1",
+      "source": "iterator-empty",
+      "source_bytes": 35,
+      "level": 0,
+      "seed": "1",
+      "status": "rejected",
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size",
+      "ir": {
+        "input_bytes": 13095,
+        "optimized_bytes": 15991,
+        "obfuscated_bytes": 1183021,
+        "startup_bytes": 143,
+        "reconstructed_final_bytes": 1169021,
+        "growth_with_startup": 89.27231767850324,
+        "growth_without_startup": 90.3414280259641,
+        "final_sha256": "fba6af55373416441ee0f3e313a432ab13756498280f704e37e193636f433508",
+        "method": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR"
+      },
+      "functions": [
+        {
+          "name": "xiao_entry",
+          "budget": {
+            "enabled": true,
+            "limit": 6550,
+            "remaining": 0,
+            "utilization": 2.0538931297709926
+          },
+          "instructions": {
+            "after": 13453,
+            "before": 131
+          },
+          "passes": [
+            {
+              "id": "substitution",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 131,
+              "after": 141,
+              "factor": 1.0763358778625953
+            },
+            {
+              "id": "bcf",
+              "transformations": 29,
+              "eligible_sites": 29,
+              "budget_limited": false,
+              "before": 141,
+              "after": 5607,
+              "factor": 39.765957446808514
+            },
+            {
+              "id": "flattening",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 5607,
+              "after": 13453,
+              "factor": 2.39932227572677
+            }
+          ]
+        }
+      ],
+      "identity": null,
+      "machine_code": null
+    },
+    {
+      "platform": "windows",
+      "case": "search-condition-call-O0-sub-bcf-fla-1",
+      "source": "condition-call",
+      "source_bytes": 97,
+      "level": 0,
+      "seed": "1",
+      "status": "rejected",
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size",
+      "ir": {
+        "input_bytes": 15560,
+        "optimized_bytes": 19101,
+        "obfuscated_bytes": 1287607,
+        "startup_bytes": 143,
+        "reconstructed_final_bytes": 1270168,
+        "growth_with_startup": 81.63033419023137,
+        "growth_without_startup": 82.75109254498715,
+        "final_sha256": "6545b465d0eef7443721a987fe2548ef8465cd68f26e2289d6312d56f373c599",
+        "method": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR"
+      },
+      "functions": [
+        {
+          "name": "xiao.fn.54270a5fc7c1033b",
+          "budget": {
+            "enabled": true,
+            "limit": 5150,
+            "remaining": 0,
+            "utilization": 1.9384466019417477
+          },
+          "instructions": {
+            "after": 9983,
+            "before": 103
+          },
+          "passes": [
+            {
+              "id": "substitution",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 103,
+              "after": 114,
+              "factor": 1.1067961165048543
+            },
+            {
+              "id": "bcf",
+              "transformations": 22,
+              "eligible_sites": 22,
+              "budget_limited": false,
+              "before": 114,
+              "after": 3961,
+              "factor": 34.74561403508772
+            },
+            {
+              "id": "flattening",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 3961,
+              "after": 9983,
+              "factor": 2.5203231507195154
+            }
+          ]
+        },
+        {
+          "name": "xiao_entry",
+          "budget": {
+            "enabled": true,
+            "limit": 3500,
+            "remaining": 0,
+            "utilization": 1.937142857142857
+          },
+          "instructions": {
+            "after": 6780,
+            "before": 70
+          },
+          "passes": [
+            {
+              "id": "substitution",
+              "transformations": 0,
+              "eligible_sites": 0,
+              "budget_limited": false,
+              "before": 70,
+              "after": 73,
+              "factor": 1.042857142857143
+            },
+            {
+              "id": "bcf",
+              "transformations": 14,
+              "eligible_sites": 14,
+              "budget_limited": false,
+              "before": 73,
+              "after": 2939,
+              "factor": 40.26027397260274
+            },
+            {
+              "id": "flattening",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 2939,
+              "after": 6780,
+              "factor": 2.3069071112623343
+            }
+          ]
+        }
+      ],
+      "identity": null,
+      "machine_code": null
+    },
+    {
+      "platform": "windows",
+      "case": "search-condition-elif-O0-sub-bcf-fla-1",
+      "source": "condition-elif",
+      "source_bytes": 61,
+      "level": 0,
+      "seed": "1",
+      "status": "rejected",
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size",
+      "ir": {
+        "input_bytes": 12609,
+        "optimized_bytes": 15099,
+        "obfuscated_bytes": 921561,
+        "startup_bytes": 143,
+        "reconstructed_final_bytes": 909881,
+        "growth_with_startup": 72.16123403917837,
+        "growth_without_startup": 73.08755650725672,
+        "final_sha256": "d3fd0bea9e082efadf7becf808bb8e5cb299aa1c85438adc8a04d6530cfeb020",
+        "method": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR"
+      },
+      "functions": [
+        {
+          "name": "xiao_entry",
+          "budget": {
+            "enabled": true,
+            "limit": 6150,
+            "remaining": 0,
+            "utilization": 1.82260162601626
+          },
+          "instructions": {
+            "after": 11209,
+            "before": 123
+          },
+          "passes": [
+            {
+              "id": "substitution",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 123,
+              "after": 134,
+              "factor": 1.089430894308943
+            },
+            {
+              "id": "bcf",
+              "transformations": 24,
+              "eligible_sites": 24,
+              "budget_limited": false,
+              "before": 134,
+              "after": 4675,
+              "factor": 34.88805970149254
+            },
+            {
+              "id": "flattening",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 4675,
+              "after": 11209,
+              "factor": 2.3976470588235292
+            }
+          ]
+        }
+      ],
+      "identity": null,
+      "machine_code": null
+    },
+    {
+      "platform": "windows",
+      "case": "search-condition-no-else-O1-sub-bcf-fla-1",
+      "source": "condition-no-else",
+      "source_bytes": 38,
+      "level": 1,
+      "seed": "1",
+      "status": "rejected",
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "ir": {
+        "input_bytes": 10684,
+        "optimized_bytes": 7802,
+        "obfuscated_bytes": 523687,
+        "startup_bytes": 143,
+        "reconstructed_final_bytes": 516217,
+        "growth_with_startup": 48.31682890303257,
+        "growth_without_startup": 49.01600524148259,
+        "final_sha256": "55faa045aa63d94fc2f0cc29bd462706fba36c6cfc5a0fae71ebdd5ee911f4df",
+        "method": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR"
+      },
+      "functions": [
+        {
+          "name": "xiao_entry",
+          "budget": {
+            "enabled": true,
+            "limit": 4900,
+            "remaining": 0,
+            "utilization": 1.4906122448979593
+          },
+          "instructions": {
+            "after": 7304,
+            "before": 98
+          },
+          "passes": [
+            {
+              "id": "substitution",
+              "transformations": 0,
+              "eligible_sites": 0,
+              "budget_limited": false,
+              "before": 98,
+              "after": 101,
+              "factor": 1.030612244897959
+            },
+            {
+              "id": "bcf",
+              "transformations": 15,
+              "eligible_sites": 15,
+              "budget_limited": false,
+              "before": 101,
+              "after": 3127,
+              "factor": 30.96039603960396
+            },
+            {
+              "id": "flattening",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 3127,
+              "after": 7304,
+              "factor": 2.335785097537576
+            }
+          ]
+        }
+      ],
+      "identity": null,
+      "machine_code": null
+    },
+    {
+      "platform": "windows",
+      "case": "search-iterator-empty-O1-sub-bcf-fla-1",
+      "source": "iterator-empty",
+      "source_bytes": 35,
+      "level": 1,
+      "seed": "1",
+      "status": "rejected",
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "ir": {
+        "input_bytes": 13095,
+        "optimized_bytes": 12024,
+        "obfuscated_bytes": 1083259,
+        "startup_bytes": 143,
+        "reconstructed_final_bytes": 1070269,
+        "growth_with_startup": 81.73111874761359,
+        "growth_without_startup": 82.72310042000764,
+        "final_sha256": "02cb7ff17d67dae563dd19d3c287b885e9b69144677cdd01b009c180dfedc269",
+        "method": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR"
+      },
+      "functions": [
+        {
+          "name": "xiao_entry",
+          "budget": {
+            "enabled": true,
+            "limit": 7650,
+            "remaining": 0,
+            "utilization": 1.652156862745098
+          },
+          "instructions": {
+            "after": 12639,
+            "before": 153
+          },
+          "passes": [
+            {
+              "id": "substitution",
+              "transformations": 0,
+              "eligible_sites": 0,
+              "budget_limited": false,
+              "before": 153,
+              "after": 156,
+              "factor": 1.0196078431372548
+            },
+            {
+              "id": "bcf",
+              "transformations": 27,
+              "eligible_sites": 27,
+              "budget_limited": false,
+              "before": 156,
+              "after": 5218,
+              "factor": 33.44871794871795
+            },
+            {
+              "id": "flattening",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 5218,
+              "after": 12639,
+              "factor": 2.4221924108853967
+            }
+          ]
+        }
+      ],
+      "identity": null,
+      "machine_code": null
+    },
+    {
+      "platform": "windows",
+      "case": "cold-arithmetic-iterator-O0-sub-bcf-fla-1",
+      "source": "arithmetic-iterator",
+      "source_bytes": 224,
+      "level": 0,
+      "seed": "1",
+      "status": "rejected",
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size",
+      "ir": {
+        "input_bytes": 37698,
+        "optimized_bytes": 48769,
+        "obfuscated_bytes": 2945728,
+        "startup_bytes": 143,
+        "reconstructed_final_bytes": 2912788,
+        "growth_with_startup": 77.26638017931985,
+        "growth_without_startup": 78.14016658708685,
+        "final_sha256": "f3b8f00fa08dc3f1bba1be552fe80c3915a48ecff020b165076f36cac56064a9",
+        "method": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR"
+      },
+      "functions": [
+        {
+          "name": "xiao.fn.53aa84e8b4de2aff",
+          "budget": {
+            "enabled": true,
+            "limit": 14100,
+            "remaining": 0,
+            "utilization": 1.0975886524822696
+          },
+          "instructions": {
+            "after": 15476,
+            "before": 282
+          },
+          "passes": [
+            {
+              "id": "substitution",
+              "transformations": 0,
+              "eligible_sites": 0,
+              "budget_limited": false,
+              "before": 282,
+              "after": 285,
+              "factor": 1.0106382978723405
+            },
+            {
+              "id": "bcf",
+              "transformations": 31,
+              "eligible_sites": 54,
+              "budget_limited": false,
+              "before": 285,
+              "after": 5873,
+              "factor": 20.607017543859648
+            },
+            {
+              "id": "flattening",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 5873,
+              "after": 15476,
+              "factor": 2.6351098246211477
+            }
+          ]
+        },
+        {
+          "name": "xiao_entry",
+          "budget": {
+            "enabled": true,
+            "limit": 17600,
+            "remaining": 1365,
+            "utilization": 0.9224431818181819
+          },
+          "instructions": {
+            "after": 16235,
+            "before": 352
+          },
+          "passes": [
+            {
+              "id": "substitution",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 352,
+              "after": 362,
+              "factor": 1.0284090909090908
+            },
+            {
+              "id": "bcf",
+              "transformations": 32,
+              "eligible_sites": 56,
+              "budget_limited": false,
+              "before": 362,
+              "after": 6352,
+              "factor": 17.54696132596685
+            },
+            {
+              "id": "flattening",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 6352,
+              "after": 16235,
+              "factor": 2.555887909319899
+            }
+          ]
+        }
+      ],
+      "identity": null,
+      "machine_code": null
+    },
+    {
+      "platform": "windows",
+      "case": "cold-arithmetic-iterator-O0-sub-bcf-fla-2",
+      "source": "arithmetic-iterator",
+      "source_bytes": 224,
+      "level": 0,
+      "seed": "1",
+      "status": "rejected",
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size",
+      "ir": {
+        "input_bytes": 37698,
+        "optimized_bytes": 48769,
+        "obfuscated_bytes": 2945728,
+        "startup_bytes": 143,
+        "reconstructed_final_bytes": 2912788,
+        "growth_with_startup": 77.26638017931985,
+        "growth_without_startup": 78.14016658708685,
+        "final_sha256": "f3b8f00fa08dc3f1bba1be552fe80c3915a48ecff020b165076f36cac56064a9",
+        "method": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR"
+      },
+      "functions": [
+        {
+          "name": "xiao.fn.53aa84e8b4de2aff",
+          "budget": {
+            "enabled": true,
+            "limit": 14100,
+            "remaining": 0,
+            "utilization": 1.0975886524822696
+          },
+          "instructions": {
+            "after": 15476,
+            "before": 282
+          },
+          "passes": [
+            {
+              "id": "substitution",
+              "transformations": 0,
+              "eligible_sites": 0,
+              "budget_limited": false,
+              "before": 282,
+              "after": 285,
+              "factor": 1.0106382978723405
+            },
+            {
+              "id": "bcf",
+              "transformations": 31,
+              "eligible_sites": 54,
+              "budget_limited": false,
+              "before": 285,
+              "after": 5873,
+              "factor": 20.607017543859648
+            },
+            {
+              "id": "flattening",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 5873,
+              "after": 15476,
+              "factor": 2.6351098246211477
+            }
+          ]
+        },
+        {
+          "name": "xiao_entry",
+          "budget": {
+            "enabled": true,
+            "limit": 17600,
+            "remaining": 1365,
+            "utilization": 0.9224431818181819
+          },
+          "instructions": {
+            "after": 16235,
+            "before": 352
+          },
+          "passes": [
+            {
+              "id": "substitution",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 352,
+              "after": 362,
+              "factor": 1.0284090909090908
+            },
+            {
+              "id": "bcf",
+              "transformations": 32,
+              "eligible_sites": 56,
+              "budget_limited": false,
+              "before": 362,
+              "after": 6352,
+              "factor": 17.54696132596685
+            },
+            {
+              "id": "flattening",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 6352,
+              "after": 16235,
+              "factor": 2.555887909319899
+            }
+          ]
+        }
+      ],
+      "identity": null,
+      "machine_code": null
+    },
+    {
+      "platform": "windows",
+      "case": "cold-arithmetic-iterator-O0-sub-bcf-fla-3",
+      "source": "arithmetic-iterator",
+      "source_bytes": 224,
+      "level": 0,
+      "seed": "1",
+      "status": "rejected",
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size",
+      "ir": {
+        "input_bytes": 37698,
+        "optimized_bytes": 48769,
+        "obfuscated_bytes": 2945728,
+        "startup_bytes": 143,
+        "reconstructed_final_bytes": 2912788,
+        "growth_with_startup": 77.26638017931985,
+        "growth_without_startup": 78.14016658708685,
+        "final_sha256": "f3b8f00fa08dc3f1bba1be552fe80c3915a48ecff020b165076f36cac56064a9",
+        "method": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR"
+      },
+      "functions": [
+        {
+          "name": "xiao.fn.53aa84e8b4de2aff",
+          "budget": {
+            "enabled": true,
+            "limit": 14100,
+            "remaining": 0,
+            "utilization": 1.0975886524822696
+          },
+          "instructions": {
+            "after": 15476,
+            "before": 282
+          },
+          "passes": [
+            {
+              "id": "substitution",
+              "transformations": 0,
+              "eligible_sites": 0,
+              "budget_limited": false,
+              "before": 282,
+              "after": 285,
+              "factor": 1.0106382978723405
+            },
+            {
+              "id": "bcf",
+              "transformations": 31,
+              "eligible_sites": 54,
+              "budget_limited": false,
+              "before": 285,
+              "after": 5873,
+              "factor": 20.607017543859648
+            },
+            {
+              "id": "flattening",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 5873,
+              "after": 15476,
+              "factor": 2.6351098246211477
+            }
+          ]
+        },
+        {
+          "name": "xiao_entry",
+          "budget": {
+            "enabled": true,
+            "limit": 17600,
+            "remaining": 1365,
+            "utilization": 0.9224431818181819
+          },
+          "instructions": {
+            "after": 16235,
+            "before": 352
+          },
+          "passes": [
+            {
+              "id": "substitution",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 352,
+              "after": 362,
+              "factor": 1.0284090909090908
+            },
+            {
+              "id": "bcf",
+              "transformations": 32,
+              "eligible_sites": 56,
+              "budget_limited": false,
+              "before": 362,
+              "after": 6352,
+              "factor": 17.54696132596685
+            },
+            {
+              "id": "flattening",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 6352,
+              "after": 16235,
+              "factor": 2.555887909319899
+            }
+          ]
+        }
+      ],
+      "identity": null,
+      "machine_code": null
+    },
+    {
+      "platform": "windows",
+      "case": "cold-arithmetic-iterator-O0-sub-bcf-fla-4",
+      "source": "arithmetic-iterator",
+      "source_bytes": 224,
+      "level": 0,
+      "seed": "1",
+      "status": "rejected",
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size",
+      "ir": {
+        "input_bytes": 37698,
+        "optimized_bytes": 48769,
+        "obfuscated_bytes": 2945728,
+        "startup_bytes": 143,
+        "reconstructed_final_bytes": 2912788,
+        "growth_with_startup": 77.26638017931985,
+        "growth_without_startup": 78.14016658708685,
+        "final_sha256": "f3b8f00fa08dc3f1bba1be552fe80c3915a48ecff020b165076f36cac56064a9",
+        "method": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR"
+      },
+      "functions": [
+        {
+          "name": "xiao.fn.53aa84e8b4de2aff",
+          "budget": {
+            "enabled": true,
+            "limit": 14100,
+            "remaining": 0,
+            "utilization": 1.0975886524822696
+          },
+          "instructions": {
+            "after": 15476,
+            "before": 282
+          },
+          "passes": [
+            {
+              "id": "substitution",
+              "transformations": 0,
+              "eligible_sites": 0,
+              "budget_limited": false,
+              "before": 282,
+              "after": 285,
+              "factor": 1.0106382978723405
+            },
+            {
+              "id": "bcf",
+              "transformations": 31,
+              "eligible_sites": 54,
+              "budget_limited": false,
+              "before": 285,
+              "after": 5873,
+              "factor": 20.607017543859648
+            },
+            {
+              "id": "flattening",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 5873,
+              "after": 15476,
+              "factor": 2.6351098246211477
+            }
+          ]
+        },
+        {
+          "name": "xiao_entry",
+          "budget": {
+            "enabled": true,
+            "limit": 17600,
+            "remaining": 1365,
+            "utilization": 0.9224431818181819
+          },
+          "instructions": {
+            "after": 16235,
+            "before": 352
+          },
+          "passes": [
+            {
+              "id": "substitution",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 352,
+              "after": 362,
+              "factor": 1.0284090909090908
+            },
+            {
+              "id": "bcf",
+              "transformations": 32,
+              "eligible_sites": 56,
+              "budget_limited": false,
+              "before": 362,
+              "after": 6352,
+              "factor": 17.54696132596685
+            },
+            {
+              "id": "flattening",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 6352,
+              "after": 16235,
+              "factor": 2.555887909319899
+            }
+          ]
+        }
+      ],
+      "identity": null,
+      "machine_code": null
+    },
+    {
+      "platform": "windows",
+      "case": "cold-arithmetic-iterator-O0-sub-bcf-fla-5",
+      "source": "arithmetic-iterator",
+      "source_bytes": 224,
+      "level": 0,
+      "seed": "1",
+      "status": "rejected",
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size",
+      "ir": {
+        "input_bytes": 37698,
+        "optimized_bytes": 48769,
+        "obfuscated_bytes": 2945728,
+        "startup_bytes": 143,
+        "reconstructed_final_bytes": 2912788,
+        "growth_with_startup": 77.26638017931985,
+        "growth_without_startup": 78.14016658708685,
+        "final_sha256": "f3b8f00fa08dc3f1bba1be552fe80c3915a48ecff020b165076f36cac56064a9",
+        "method": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR"
+      },
+      "functions": [
+        {
+          "name": "xiao.fn.53aa84e8b4de2aff",
+          "budget": {
+            "enabled": true,
+            "limit": 14100,
+            "remaining": 0,
+            "utilization": 1.0975886524822696
+          },
+          "instructions": {
+            "after": 15476,
+            "before": 282
+          },
+          "passes": [
+            {
+              "id": "substitution",
+              "transformations": 0,
+              "eligible_sites": 0,
+              "budget_limited": false,
+              "before": 282,
+              "after": 285,
+              "factor": 1.0106382978723405
+            },
+            {
+              "id": "bcf",
+              "transformations": 31,
+              "eligible_sites": 54,
+              "budget_limited": false,
+              "before": 285,
+              "after": 5873,
+              "factor": 20.607017543859648
+            },
+            {
+              "id": "flattening",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 5873,
+              "after": 15476,
+              "factor": 2.6351098246211477
+            }
+          ]
+        },
+        {
+          "name": "xiao_entry",
+          "budget": {
+            "enabled": true,
+            "limit": 17600,
+            "remaining": 1365,
+            "utilization": 0.9224431818181819
+          },
+          "instructions": {
+            "after": 16235,
+            "before": 352
+          },
+          "passes": [
+            {
+              "id": "substitution",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 352,
+              "after": 362,
+              "factor": 1.0284090909090908
+            },
+            {
+              "id": "bcf",
+              "transformations": 32,
+              "eligible_sites": 56,
+              "budget_limited": false,
+              "before": 362,
+              "after": 6352,
+              "factor": 17.54696132596685
+            },
+            {
+              "id": "flattening",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 6352,
+              "after": 16235,
+              "factor": 2.555887909319899
+            }
+          ]
+        }
+      ],
+      "identity": null,
+      "machine_code": null
+    },
+    {
+      "platform": "windows",
+      "case": "cold-sub-iterator-O0-sub-bcf-fla-1",
+      "source": "sub-iterator",
+      "source_bytes": 34,
+      "level": 0,
+      "seed": "1",
+      "status": "rejected",
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size",
+      "ir": {
+        "input_bytes": 13837,
+        "optimized_bytes": 16963,
+        "obfuscated_bytes": 1291977,
+        "startup_bytes": 143,
+        "reconstructed_final_bytes": 1277078,
+        "growth_with_startup": 92.29442798294428,
+        "growth_without_startup": 93.3711787237118,
+        "final_sha256": "2ecdbe0ec29a9746d5b1f7af0c7454e8e50a32ce7a90880dd3987981aacab808",
+        "method": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR"
+      },
+      "functions": [
+        {
+          "name": "xiao_entry",
+          "budget": {
+            "enabled": true,
+            "limit": 7350,
+            "remaining": 0,
+            "utilization": 1.9485714285714286
+          },
+          "instructions": {
+            "after": 14322,
+            "before": 147
+          },
+          "passes": [
+            {
+              "id": "substitution",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 147,
+              "after": 157,
+              "factor": 1.0680272108843538
+            },
+            {
+              "id": "bcf",
+              "transformations": 31,
+              "eligible_sites": 31,
+              "budget_limited": false,
+              "before": 157,
+              "after": 5941,
+              "factor": 37.84076433121019
+            },
+            {
+              "id": "flattening",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 5941,
+              "after": 14322,
+              "factor": 2.410705268473321
+            }
+          ]
+        }
+      ],
+      "identity": null,
+      "machine_code": null
+    },
+    {
+      "platform": "windows",
+      "case": "cold-sub-iterator-O0-sub-bcf-fla-2",
+      "source": "sub-iterator",
+      "source_bytes": 34,
+      "level": 0,
+      "seed": "1",
+      "status": "rejected",
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size",
+      "ir": {
+        "input_bytes": 13837,
+        "optimized_bytes": 16963,
+        "obfuscated_bytes": 1291977,
+        "startup_bytes": 143,
+        "reconstructed_final_bytes": 1277078,
+        "growth_with_startup": 92.29442798294428,
+        "growth_without_startup": 93.3711787237118,
+        "final_sha256": "2ecdbe0ec29a9746d5b1f7af0c7454e8e50a32ce7a90880dd3987981aacab808",
+        "method": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR"
+      },
+      "functions": [
+        {
+          "name": "xiao_entry",
+          "budget": {
+            "enabled": true,
+            "limit": 7350,
+            "remaining": 0,
+            "utilization": 1.9485714285714286
+          },
+          "instructions": {
+            "after": 14322,
+            "before": 147
+          },
+          "passes": [
+            {
+              "id": "substitution",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 147,
+              "after": 157,
+              "factor": 1.0680272108843538
+            },
+            {
+              "id": "bcf",
+              "transformations": 31,
+              "eligible_sites": 31,
+              "budget_limited": false,
+              "before": 157,
+              "after": 5941,
+              "factor": 37.84076433121019
+            },
+            {
+              "id": "flattening",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 5941,
+              "after": 14322,
+              "factor": 2.410705268473321
+            }
+          ]
+        }
+      ],
+      "identity": null,
+      "machine_code": null
+    },
+    {
+      "platform": "windows",
+      "case": "cold-sub-iterator-O0-sub-bcf-fla-3",
+      "source": "sub-iterator",
+      "source_bytes": 34,
+      "level": 0,
+      "seed": "1",
+      "status": "rejected",
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size",
+      "ir": {
+        "input_bytes": 13837,
+        "optimized_bytes": 16963,
+        "obfuscated_bytes": 1291977,
+        "startup_bytes": 143,
+        "reconstructed_final_bytes": 1277078,
+        "growth_with_startup": 92.29442798294428,
+        "growth_without_startup": 93.3711787237118,
+        "final_sha256": "2ecdbe0ec29a9746d5b1f7af0c7454e8e50a32ce7a90880dd3987981aacab808",
+        "method": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR"
+      },
+      "functions": [
+        {
+          "name": "xiao_entry",
+          "budget": {
+            "enabled": true,
+            "limit": 7350,
+            "remaining": 0,
+            "utilization": 1.9485714285714286
+          },
+          "instructions": {
+            "after": 14322,
+            "before": 147
+          },
+          "passes": [
+            {
+              "id": "substitution",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 147,
+              "after": 157,
+              "factor": 1.0680272108843538
+            },
+            {
+              "id": "bcf",
+              "transformations": 31,
+              "eligible_sites": 31,
+              "budget_limited": false,
+              "before": 157,
+              "after": 5941,
+              "factor": 37.84076433121019
+            },
+            {
+              "id": "flattening",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 5941,
+              "after": 14322,
+              "factor": 2.410705268473321
+            }
+          ]
+        }
+      ],
+      "identity": null,
+      "machine_code": null
+    },
+    {
+      "platform": "windows",
+      "case": "cold-sub-iterator-O0-sub-bcf-fla-4",
+      "source": "sub-iterator",
+      "source_bytes": 34,
+      "level": 0,
+      "seed": "1",
+      "status": "rejected",
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size",
+      "ir": {
+        "input_bytes": 13837,
+        "optimized_bytes": 16963,
+        "obfuscated_bytes": 1291977,
+        "startup_bytes": 143,
+        "reconstructed_final_bytes": 1277078,
+        "growth_with_startup": 92.29442798294428,
+        "growth_without_startup": 93.3711787237118,
+        "final_sha256": "2ecdbe0ec29a9746d5b1f7af0c7454e8e50a32ce7a90880dd3987981aacab808",
+        "method": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR"
+      },
+      "functions": [
+        {
+          "name": "xiao_entry",
+          "budget": {
+            "enabled": true,
+            "limit": 7350,
+            "remaining": 0,
+            "utilization": 1.9485714285714286
+          },
+          "instructions": {
+            "after": 14322,
+            "before": 147
+          },
+          "passes": [
+            {
+              "id": "substitution",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 147,
+              "after": 157,
+              "factor": 1.0680272108843538
+            },
+            {
+              "id": "bcf",
+              "transformations": 31,
+              "eligible_sites": 31,
+              "budget_limited": false,
+              "before": 157,
+              "after": 5941,
+              "factor": 37.84076433121019
+            },
+            {
+              "id": "flattening",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 5941,
+              "after": 14322,
+              "factor": 2.410705268473321
+            }
+          ]
+        }
+      ],
+      "identity": null,
+      "machine_code": null
+    },
+    {
+      "platform": "windows",
+      "case": "cold-sub-iterator-O0-sub-bcf-fla-5",
+      "source": "sub-iterator",
+      "source_bytes": 34,
+      "level": 0,
+      "seed": "1",
+      "status": "rejected",
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size",
+      "ir": {
+        "input_bytes": 13837,
+        "optimized_bytes": 16963,
+        "obfuscated_bytes": 1291977,
+        "startup_bytes": 143,
+        "reconstructed_final_bytes": 1277078,
+        "growth_with_startup": 92.29442798294428,
+        "growth_without_startup": 93.3711787237118,
+        "final_sha256": "2ecdbe0ec29a9746d5b1f7af0c7454e8e50a32ce7a90880dd3987981aacab808",
+        "method": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR"
+      },
+      "functions": [
+        {
+          "name": "xiao_entry",
+          "budget": {
+            "enabled": true,
+            "limit": 7350,
+            "remaining": 0,
+            "utilization": 1.9485714285714286
+          },
+          "instructions": {
+            "after": 14322,
+            "before": 147
+          },
+          "passes": [
+            {
+              "id": "substitution",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 147,
+              "after": 157,
+              "factor": 1.0680272108843538
+            },
+            {
+              "id": "bcf",
+              "transformations": 31,
+              "eligible_sites": 31,
+              "budget_limited": false,
+              "before": 157,
+              "after": 5941,
+              "factor": 37.84076433121019
+            },
+            {
+              "id": "flattening",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 5941,
+              "after": 14322,
+              "factor": 2.410705268473321
+            }
+          ]
+        }
+      ],
+      "identity": null,
+      "machine_code": null
+    },
+    {
+      "platform": "windows",
+      "case": "cold-condition-O0-sub-bcf-fla-1",
+      "source": "condition",
+      "source_bytes": 56,
+      "level": 0,
+      "seed": "1",
+      "status": "rejected",
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size",
+      "ir": {
+        "input_bytes": 11740,
+        "optimized_bytes": 13794,
+        "obfuscated_bytes": 695576,
+        "startup_bytes": 143,
+        "reconstructed_final_bytes": 686080,
+        "growth_with_startup": 58.439522998296425,
+        "growth_without_startup": 59.248381601362865,
+        "final_sha256": "25c3f2efd72922569045379a5cdad35d1405defdb5e7e3171f9042aab12504cc",
+        "method": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR"
+      },
+      "functions": [
+        {
+          "name": "xiao_entry",
+          "budget": {
+            "enabled": true,
+            "limit": 5250,
+            "remaining": 0,
+            "utilization": 1.7333333333333334
+          },
+          "instructions": {
+            "after": 9100,
+            "before": 105
+          },
+          "passes": [
+            {
+              "id": "substitution",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 105,
+              "after": 116,
+              "factor": 1.1047619047619048
+            },
+            {
+              "id": "bcf",
+              "transformations": 19,
+              "eligible_sites": 19,
+              "budget_limited": false,
+              "before": 116,
+              "after": 3904,
+              "factor": 33.6551724137931
+            },
+            {
+              "id": "flattening",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 3904,
+              "after": 9100,
+              "factor": 2.3309426229508197
+            }
+          ]
+        }
+      ],
+      "identity": null,
+      "machine_code": null
+    },
+    {
+      "platform": "windows",
+      "case": "cold-condition-O0-sub-bcf-fla-2",
+      "source": "condition",
+      "source_bytes": 56,
+      "level": 0,
+      "seed": "1",
+      "status": "rejected",
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size",
+      "ir": {
+        "input_bytes": 11740,
+        "optimized_bytes": 13794,
+        "obfuscated_bytes": 695576,
+        "startup_bytes": 143,
+        "reconstructed_final_bytes": 686080,
+        "growth_with_startup": 58.439522998296425,
+        "growth_without_startup": 59.248381601362865,
+        "final_sha256": "25c3f2efd72922569045379a5cdad35d1405defdb5e7e3171f9042aab12504cc",
+        "method": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR"
+      },
+      "functions": [
+        {
+          "name": "xiao_entry",
+          "budget": {
+            "enabled": true,
+            "limit": 5250,
+            "remaining": 0,
+            "utilization": 1.7333333333333334
+          },
+          "instructions": {
+            "after": 9100,
+            "before": 105
+          },
+          "passes": [
+            {
+              "id": "substitution",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 105,
+              "after": 116,
+              "factor": 1.1047619047619048
+            },
+            {
+              "id": "bcf",
+              "transformations": 19,
+              "eligible_sites": 19,
+              "budget_limited": false,
+              "before": 116,
+              "after": 3904,
+              "factor": 33.6551724137931
+            },
+            {
+              "id": "flattening",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 3904,
+              "after": 9100,
+              "factor": 2.3309426229508197
+            }
+          ]
+        }
+      ],
+      "identity": null,
+      "machine_code": null
+    },
+    {
+      "platform": "windows",
+      "case": "cold-condition-O0-sub-bcf-fla-3",
+      "source": "condition",
+      "source_bytes": 56,
+      "level": 0,
+      "seed": "1",
+      "status": "rejected",
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size",
+      "ir": {
+        "input_bytes": 11740,
+        "optimized_bytes": 13794,
+        "obfuscated_bytes": 695576,
+        "startup_bytes": 143,
+        "reconstructed_final_bytes": 686080,
+        "growth_with_startup": 58.439522998296425,
+        "growth_without_startup": 59.248381601362865,
+        "final_sha256": "25c3f2efd72922569045379a5cdad35d1405defdb5e7e3171f9042aab12504cc",
+        "method": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR"
+      },
+      "functions": [
+        {
+          "name": "xiao_entry",
+          "budget": {
+            "enabled": true,
+            "limit": 5250,
+            "remaining": 0,
+            "utilization": 1.7333333333333334
+          },
+          "instructions": {
+            "after": 9100,
+            "before": 105
+          },
+          "passes": [
+            {
+              "id": "substitution",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 105,
+              "after": 116,
+              "factor": 1.1047619047619048
+            },
+            {
+              "id": "bcf",
+              "transformations": 19,
+              "eligible_sites": 19,
+              "budget_limited": false,
+              "before": 116,
+              "after": 3904,
+              "factor": 33.6551724137931
+            },
+            {
+              "id": "flattening",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 3904,
+              "after": 9100,
+              "factor": 2.3309426229508197
+            }
+          ]
+        }
+      ],
+      "identity": null,
+      "machine_code": null
+    },
+    {
+      "platform": "windows",
+      "case": "cold-condition-O0-sub-bcf-fla-4",
+      "source": "condition",
+      "source_bytes": 56,
+      "level": 0,
+      "seed": "1",
+      "status": "rejected",
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size",
+      "ir": {
+        "input_bytes": 11740,
+        "optimized_bytes": 13794,
+        "obfuscated_bytes": 695576,
+        "startup_bytes": 143,
+        "reconstructed_final_bytes": 686080,
+        "growth_with_startup": 58.439522998296425,
+        "growth_without_startup": 59.248381601362865,
+        "final_sha256": "25c3f2efd72922569045379a5cdad35d1405defdb5e7e3171f9042aab12504cc",
+        "method": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR"
+      },
+      "functions": [
+        {
+          "name": "xiao_entry",
+          "budget": {
+            "enabled": true,
+            "limit": 5250,
+            "remaining": 0,
+            "utilization": 1.7333333333333334
+          },
+          "instructions": {
+            "after": 9100,
+            "before": 105
+          },
+          "passes": [
+            {
+              "id": "substitution",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 105,
+              "after": 116,
+              "factor": 1.1047619047619048
+            },
+            {
+              "id": "bcf",
+              "transformations": 19,
+              "eligible_sites": 19,
+              "budget_limited": false,
+              "before": 116,
+              "after": 3904,
+              "factor": 33.6551724137931
+            },
+            {
+              "id": "flattening",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 3904,
+              "after": 9100,
+              "factor": 2.3309426229508197
+            }
+          ]
+        }
+      ],
+      "identity": null,
+      "machine_code": null
+    },
+    {
+      "platform": "windows",
+      "case": "cold-condition-O0-sub-bcf-fla-5",
+      "source": "condition",
+      "source_bytes": 56,
+      "level": 0,
+      "seed": "1",
+      "status": "rejected",
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size",
+      "ir": {
+        "input_bytes": 11740,
+        "optimized_bytes": 13794,
+        "obfuscated_bytes": 695576,
+        "startup_bytes": 143,
+        "reconstructed_final_bytes": 686080,
+        "growth_with_startup": 58.439522998296425,
+        "growth_without_startup": 59.248381601362865,
+        "final_sha256": "25c3f2efd72922569045379a5cdad35d1405defdb5e7e3171f9042aab12504cc",
+        "method": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR"
+      },
+      "functions": [
+        {
+          "name": "xiao_entry",
+          "budget": {
+            "enabled": true,
+            "limit": 5250,
+            "remaining": 0,
+            "utilization": 1.7333333333333334
+          },
+          "instructions": {
+            "after": 9100,
+            "before": 105
+          },
+          "passes": [
+            {
+              "id": "substitution",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 105,
+              "after": 116,
+              "factor": 1.1047619047619048
+            },
+            {
+              "id": "bcf",
+              "transformations": 19,
+              "eligible_sites": 19,
+              "budget_limited": false,
+              "before": 116,
+              "after": 3904,
+              "factor": 33.6551724137931
+            },
+            {
+              "id": "flattening",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 3904,
+              "after": 9100,
+              "factor": 2.3309426229508197
+            }
+          ]
+        }
+      ],
+      "identity": null,
+      "machine_code": null
+    },
+    {
+      "platform": "windows-seed-2",
+      "case": "search-condition-no-else-O0-sub-bcf-fla-1",
+      "source": "condition-no-else",
+      "source_bytes": 38,
+      "level": 0,
+      "seed": "2",
+      "status": "rejected",
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size",
+      "ir": {
+        "input_bytes": 10684,
+        "optimized_bytes": 12493,
+        "obfuscated_bytes": 597949,
+        "startup_bytes": 143,
+        "reconstructed_final_bytes": 589603,
+        "growth_with_startup": 55.185604642456006,
+        "growth_without_startup": 55.96677274429053,
+        "final_sha256": "2cb0530d8fe60419e140627318867f9b968a2ad5dee7f2d009ba66a6b4cf646c",
+        "method": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR"
+      },
+      "functions": [
+        {
+          "name": "xiao_entry",
+          "budget": {
+            "enabled": true,
+            "limit": 4150,
+            "remaining": 0,
+            "utilization": 1.9228915662650603
+          },
+          "instructions": {
+            "after": 7980,
+            "before": 83
+          },
+          "passes": [
+            {
+              "id": "substitution",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 83,
+              "after": 112,
+              "factor": 1.3493975903614457
+            },
+            {
+              "id": "bcf",
+              "transformations": 17,
+              "eligible_sites": 17,
+              "budget_limited": false,
+              "before": 112,
+              "after": 3319,
+              "factor": 29.633928571428573
+            },
+            {
+              "id": "flattening",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 3319,
+              "after": 7980,
+              "factor": 2.4043386562217535
+            }
+          ]
+        }
+      ],
+      "identity": null,
+      "machine_code": null
+    },
+    {
+      "platform": "windows-seed-2",
+      "case": "search-condition-no-else-O1-sub-bcf-fla-1",
+      "source": "condition-no-else",
+      "source_bytes": 38,
+      "level": 1,
+      "seed": "2",
+      "status": "rejected",
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "ir": {
+        "input_bytes": 10684,
+        "optimized_bytes": 7802,
+        "obfuscated_bytes": 511717,
+        "startup_bytes": 143,
+        "reconstructed_final_bytes": 504472,
+        "growth_with_startup": 47.21752152751778,
+        "growth_without_startup": 47.895638337701236,
+        "final_sha256": "7d6b63349aa06bcaa24e3467a99e06f40d266c3ebc2d2d2a85b05153ceaf7463",
+        "method": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR"
+      },
+      "functions": [
+        {
+          "name": "xiao_entry",
+          "budget": {
+            "enabled": true,
+            "limit": 4900,
+            "remaining": 0,
+            "utilization": 1.4446938775510203
+          },
+          "instructions": {
+            "after": 7079,
+            "before": 98
+          },
+          "passes": [
+            {
+              "id": "substitution",
+              "transformations": 0,
+              "eligible_sites": 0,
+              "budget_limited": false,
+              "before": 98,
+              "after": 101,
+              "factor": 1.030612244897959
+            },
+            {
+              "id": "bcf",
+              "transformations": 15,
+              "eligible_sites": 15,
+              "budget_limited": false,
+              "before": 101,
+              "after": 2900,
+              "factor": 28.712871287128714
+            },
+            {
+              "id": "flattening",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 2900,
+              "after": 7079,
+              "factor": 2.441034482758621
+            }
+          ]
+        }
+      ],
+      "identity": null,
+      "machine_code": null
+    },
+    {
+      "platform": "windows-seed-3",
+      "case": "search-condition-no-else-O0-sub-bcf-fla-1",
+      "source": "condition-no-else",
+      "source_bytes": 38,
+      "level": 0,
+      "seed": "3",
+      "status": "rejected",
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size",
+      "ir": {
+        "input_bytes": 10684,
+        "optimized_bytes": 12493,
+        "obfuscated_bytes": 592355,
+        "startup_bytes": 143,
+        "reconstructed_final_bytes": 584130,
+        "growth_with_startup": 54.6733433171097,
+        "growth_without_startup": 55.443186072631974,
+        "final_sha256": "9fc608007290ca1713b7738c0720d5c3c29c85bb23fb6912fbae1c56e2807414",
+        "method": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR"
+      },
+      "functions": [
+        {
+          "name": "xiao_entry",
+          "budget": {
+            "enabled": true,
+            "limit": 4150,
+            "remaining": 0,
+            "utilization": 1.8937349397590362
+          },
+          "instructions": {
+            "after": 7859,
+            "before": 83
+          },
+          "passes": [
+            {
+              "id": "substitution",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 83,
+              "after": 94,
+              "factor": 1.1325301204819278
+            },
+            {
+              "id": "bcf",
+              "transformations": 17,
+              "eligible_sites": 17,
+              "budget_limited": false,
+              "before": 94,
+              "after": 3216,
+              "factor": 34.212765957446805
+            },
+            {
+              "id": "flattening",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 3216,
+              "after": 7859,
+              "factor": 2.443718905472637
+            }
+          ]
+        }
+      ],
+      "identity": null,
+      "machine_code": null
+    },
+    {
+      "platform": "windows-seed-3",
+      "case": "search-condition-no-else-O1-sub-bcf-fla-1",
+      "source": "condition-no-else",
+      "source_bytes": 38,
+      "level": 1,
+      "seed": "3",
+      "status": "rejected",
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "ir": {
+        "input_bytes": 10684,
+        "optimized_bytes": 7802,
+        "obfuscated_bytes": 512305,
+        "startup_bytes": 143,
+        "reconstructed_final_bytes": 505068,
+        "growth_with_startup": 47.27330587794833,
+        "growth_without_startup": 47.950673904904534,
+        "final_sha256": "9097d258433c6b94925e0c8bfa1687fb7bd401de3e522c45ae7cf64a5a4e1364",
+        "method": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR"
+      },
+      "functions": [
+        {
+          "name": "xiao_entry",
+          "budget": {
+            "enabled": true,
+            "limit": 4900,
+            "remaining": 0,
+            "utilization": 1.443061224489796
+          },
+          "instructions": {
+            "after": 7071,
+            "before": 98
+          },
+          "passes": [
+            {
+              "id": "substitution",
+              "transformations": 0,
+              "eligible_sites": 0,
+              "budget_limited": false,
+              "before": 98,
+              "after": 101,
+              "factor": 1.030612244897959
+            },
+            {
+              "id": "bcf",
+              "transformations": 15,
+              "eligible_sites": 15,
+              "budget_limited": false,
+              "before": 101,
+              "after": 2910,
+              "factor": 28.81188118811881
+            },
+            {
+              "id": "flattening",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 2910,
+              "after": 7071,
+              "factor": 2.4298969072164947
+            }
+          ]
+        }
+      ],
+      "identity": null,
+      "machine_code": null
+    },
+    {
+      "platform": "windows-seed-4",
+      "case": "search-condition-no-else-O0-sub-bcf-fla-1",
+      "source": "condition-no-else",
+      "source_bytes": 38,
+      "level": 0,
+      "seed": "4",
+      "status": "rejected",
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size",
+      "ir": {
+        "input_bytes": 10684,
+        "optimized_bytes": 12493,
+        "obfuscated_bytes": 585612,
+        "startup_bytes": 143,
+        "reconstructed_final_bytes": 577496,
+        "growth_with_startup": 54.0524148259079,
+        "growth_without_startup": 54.812055409958816,
+        "final_sha256": "d1d2a7f058184943677ad6a90341cd92fbdc5b935550b776f7bf7f4632ad055a",
+        "method": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR"
+      },
+      "functions": [
+        {
+          "name": "xiao_entry",
+          "budget": {
+            "enabled": true,
+            "limit": 4150,
+            "remaining": 0,
+            "utilization": 1.8674698795180722
+          },
+          "instructions": {
+            "after": 7750,
+            "before": 83
+          },
+          "passes": [
+            {
+              "id": "substitution",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 83,
+              "after": 112,
+              "factor": 1.3493975903614457
+            },
+            {
+              "id": "bcf",
+              "transformations": 17,
+              "eligible_sites": 17,
+              "budget_limited": false,
+              "before": 112,
+              "after": 3077,
+              "factor": 27.473214285714285
+            },
+            {
+              "id": "flattening",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 3077,
+              "after": 7750,
+              "factor": 2.5186870328241793
+            }
+          ]
+        }
+      ],
+      "identity": null,
+      "machine_code": null
+    },
+    {
+      "platform": "windows-seed-4",
+      "case": "search-condition-no-else-O1-sub-bcf-fla-1",
+      "source": "condition-no-else",
+      "source_bytes": 38,
+      "level": 1,
+      "seed": "4",
+      "status": "rejected",
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "ir": {
+        "input_bytes": 10684,
+        "optimized_bytes": 7802,
+        "obfuscated_bytes": 503983,
+        "startup_bytes": 143,
+        "reconstructed_final_bytes": 496880,
+        "growth_with_startup": 46.50692624485212,
+        "growth_without_startup": 47.17175215275178,
+        "final_sha256": "667bb0f7fd3d227efccc82190e8d588def7cd669e91f2d08d6af873365250295",
+        "method": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR"
+      },
+      "functions": [
+        {
+          "name": "xiao_entry",
+          "budget": {
+            "enabled": true,
+            "limit": 4900,
+            "remaining": 0,
+            "utilization": 1.4157142857142857
+          },
+          "instructions": {
+            "after": 6937,
+            "before": 98
+          },
+          "passes": [
+            {
+              "id": "substitution",
+              "transformations": 0,
+              "eligible_sites": 0,
+              "budget_limited": false,
+              "before": 98,
+              "after": 101,
+              "factor": 1.030612244897959
+            },
+            {
+              "id": "bcf",
+              "transformations": 15,
+              "eligible_sites": 15,
+              "budget_limited": false,
+              "before": 101,
+              "after": 2750,
+              "factor": 27.22772277227723
+            },
+            {
+              "id": "flattening",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 2750,
+              "after": 6937,
+              "factor": 2.5225454545454546
+            }
+          ]
+        }
+      ],
+      "identity": null,
+      "machine_code": null
+    },
+    {
+      "platform": "windows-seed-5",
+      "case": "search-condition-no-else-O0-sub-bcf-fla-1",
+      "source": "condition-no-else",
+      "source_bytes": 38,
+      "level": 0,
+      "seed": "5",
+      "status": "rejected",
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size",
+      "ir": {
+        "input_bytes": 10684,
+        "optimized_bytes": 12493,
+        "obfuscated_bytes": 574732,
+        "startup_bytes": 143,
+        "reconstructed_final_bytes": 566823,
+        "growth_with_startup": 53.05344440284538,
+        "growth_without_startup": 53.79371022089105,
+        "final_sha256": "01b8ebca3c8eecdb20549179f54aa6b0b2b6a3b4ff065ffc8257777c3cf26826",
+        "method": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR"
+      },
+      "functions": [
+        {
+          "name": "xiao_entry",
+          "budget": {
+            "enabled": true,
+            "limit": 4150,
+            "remaining": 0,
+            "utilization": 1.8175903614457831
+          },
+          "instructions": {
+            "after": 7543,
+            "before": 83
+          },
+          "passes": [
+            {
+              "id": "substitution",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 83,
+              "after": 105,
+              "factor": 1.2650602409638554
+            },
+            {
+              "id": "bcf",
+              "transformations": 17,
+              "eligible_sites": 17,
+              "budget_limited": false,
+              "before": 105,
+              "after": 2894,
+              "factor": 27.561904761904763
+            },
+            {
+              "id": "flattening",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 2894,
+              "after": 7543,
+              "factor": 2.6064270905321356
+            }
+          ]
+        }
+      ],
+      "identity": null,
+      "machine_code": null
+    },
+    {
+      "platform": "windows-seed-5",
+      "case": "search-condition-no-else-O1-sub-bcf-fla-1",
+      "source": "condition-no-else",
+      "source_bytes": 38,
+      "level": 1,
+      "seed": "5",
+      "status": "rejected",
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "ir": {
+        "input_bytes": 10684,
+        "optimized_bytes": 7802,
+        "obfuscated_bytes": 496182,
+        "startup_bytes": 143,
+        "reconstructed_final_bytes": 489229,
+        "growth_with_startup": 45.79080868588544,
+        "growth_without_startup": 46.441594908274055,
+        "final_sha256": "ac20f18beeaea45c51c372a68d0559ec0a82a219eee99c8d43956ab92e87e145",
+        "method": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR"
+      },
+      "functions": [
+        {
+          "name": "xiao_entry",
+          "budget": {
+            "enabled": true,
+            "limit": 4900,
+            "remaining": 0,
+            "utilization": 1.3851020408163266
+          },
+          "instructions": {
+            "after": 6787,
+            "before": 98
+          },
+          "passes": [
+            {
+              "id": "substitution",
+              "transformations": 0,
+              "eligible_sites": 0,
+              "budget_limited": false,
+              "before": 98,
+              "after": 101,
+              "factor": 1.030612244897959
+            },
+            {
+              "id": "bcf",
+              "transformations": 15,
+              "eligible_sites": 15,
+              "budget_limited": false,
+              "before": 101,
+              "after": 2618,
+              "factor": 25.92079207920792
+            },
+            {
+              "id": "flattening",
+              "transformations": 1,
+              "eligible_sites": 1,
+              "budget_limited": false,
+              "before": 2618,
+              "after": 6787,
+              "factor": 2.592436974789916
+            }
+          ]
+        }
+      ],
+      "identity": null,
+      "machine_code": null
+    }
+  ],
+  "smallest_O0_observed": {
+    "platform": "windows-seed-5",
+    "case": "search-condition-no-else-O0-sub-bcf-fla-1",
+    "source": "condition-no-else",
+    "source_bytes": 38,
+    "level": 0,
+    "seed": "5",
+    "status": "rejected",
+    "code": "X11-CLI-OBF-007",
+    "stage": "ir-growth-or-size",
+    "ir": {
+      "input_bytes": 10684,
+      "optimized_bytes": 12493,
+      "obfuscated_bytes": 574732,
+      "startup_bytes": 143,
+      "reconstructed_final_bytes": 566823,
+      "growth_with_startup": 53.05344440284538,
+      "growth_without_startup": 53.79371022089105,
+      "final_sha256": "01b8ebca3c8eecdb20549179f54aa6b0b2b6a3b4ff065ffc8257777c3cf26826",
+      "method": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR"
+    },
+    "functions": [
+      {
+        "name": "xiao_entry",
+        "budget": {
+          "enabled": true,
+          "limit": 4150,
+          "remaining": 0,
+          "utilization": 1.8175903614457831
+        },
+        "instructions": {
+          "after": 7543,
+          "before": 83
+        },
+        "passes": [
+          {
+            "id": "substitution",
+            "transformations": 1,
+            "eligible_sites": 1,
+            "budget_limited": false,
+            "before": 83,
+            "after": 105,
+            "factor": 1.2650602409638554
+          },
+          {
+            "id": "bcf",
+            "transformations": 17,
+            "eligible_sites": 17,
+            "budget_limited": false,
+            "before": 105,
+            "after": 2894,
+            "factor": 27.561904761904763
+          },
+          {
+            "id": "flattening",
+            "transformations": 1,
+            "eligible_sites": 1,
+            "budget_limited": false,
+            "before": 2894,
+            "after": 7543,
+            "factor": 2.6064270905321356
+          }
+        ]
+      }
+    ],
+    "identity": null,
+    "machine_code": null
+  },
+  "triple_successes": [],
+  "frozen_order": "sub->bcf->fla unchanged",
+  "risk": "per-function budgets and overall canonical byte growth are separate checks; below50x does not imply counted coverage",
+  "macos_executed": false
+}

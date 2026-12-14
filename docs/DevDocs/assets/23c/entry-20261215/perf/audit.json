@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "platform": "windows",
+      "cells": 16,
+      "independent_cold_builds": 80,
+      "search_builds": 16,
+      "statuses": {
+        "success": 50,
+        "rejected": 30
+      },
+      "sampling_data_verified": true,
+      "semantic_mismatches": 0
+    },
+    {
+      "platform": "linux",
+      "cells": 16,
+      "independent_cold_builds": 80,
+      "search_builds": 16,
+      "statuses": {
+        "success": 50,
+        "rejected": 30
+      },
+      "sampling_data_verified": true,
+      "semantic_mismatches": 0
+    }
+  ],
+  "seed_search_builds": 32,
+  "total_actual_cli_builds": 224,
+  "thresholds_approved": false,
+  "release_authorized": false
+}

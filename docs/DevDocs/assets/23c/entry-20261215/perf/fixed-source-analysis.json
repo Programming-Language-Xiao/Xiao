@@ -1,0 +1,169 @@
+{
+  "scope": "static diagnostic analysis; no source/pipeline changes",
+  "files": [
+    {
+      "path": "D:\\Temp\\xiao-23b-observer-source3\\BogusControlFlow.cpp",
+      "sha256": "0ac6c28392d9146c84d078e7b8629caed10519576a4612eb424db925d7b97189",
+      "excerpts": [
+        {
+          "start": 275,
+          "lines": [
+            "",
+            "",
+            "",
+            "\tvoid BcfImpl::addBogusFlow(BasicBlock* BB, Function& F, BcfCtx &ctx) {",
+            "",
+            "\t\tif (BB == &F.getEntryBlock())",
+            "\t\t\treturn;",
+            "",
+            "",
+            "\t\tif (!canObfuscateBlock(BB))",
+            "\t\t\treturn;",
+            "",
+            "\t\t// Choose a split point that avoids moving entry allocas into a non-entry",
+            "\t\t// block.",
+            "\t\tauto splitIt = BB->getFirstNonPHIOrDbgOrLifetime();",
+            "\t\twhile (splitIt != BB->end() && isa<AllocaInst>(&*splitIt))",
+            "\t\t\t++splitIt;",
+            "",
+            "\t\tif (splitIt == BB->end())",
+            "\t\t\treturn; // nothing meaningful to split",
+            "",
+            "\t\tBasicBlock* realBB = BB->splitBasicBlock(splitIt, \"bcf.real\");",
+            "\t\tDEBUG_WITH_TYPE(\"bcf\", errs() << \"bcf: Block split (phase2)\\n\");",
+            "\t\t// Create a bogus block that is semantics-preserving even if executed.",
+            "\t\tBasicBlock* bogusBB =",
+            "\t\t\tBasicBlock::Create(F.getContext(), \"bcf.bogus\", &F, realBB);",
+            "\t\t// Remove the unconditional branch auto-inserted by splitBasicBlock().",
+            "\t\tif (llvm::obf::hasTerminatorCompat(BB))",
+            "\t\t\tBB->getTerminator()->eraseFromParent();",
+            "",
+            "",
+            "",
+            "\t\t// Entry branch: unpredictable; bogus path is semantics-preserving and now loop-shaped.",
+            "\t\tIRBuilder<> entryB(BB);",
+            "",
+            "\t\tValue* cond = ctx.Opaque.opaqueBool(entryB);",
+            "\t\tBasicBlock* BogusEntry = nullptr;",
+            "",
+            "\t\t// Replace single bogus block with a bounded bogus loop (harder to pattern-match).",
+            "\t\tbogusBB->eraseFromParent(); // remove unused placeholder",
+            "\t\tbuildBogusLoop(F, realBB, realBB, BogusEntry, ctx);",
+            "",
+            "\t\tentryB.CreateCondBr(cond, realBB, BogusEntry);",
+            "",
+            "",
+            ""
+          ]
+        }
+      ]
+    },
+    {
+      "path": "D:\\Temp\\xiao-23b-observer-source3\\Flattening.cpp",
+      "sha256": "f8d98b365cb5fb7414011534a4815188b7a39984bc3f20b9606c71937f53d145",
+      "excerpts": [
+        {
+          "start": 390,
+          "lines": [
+            "\t\tBasicBlock* bbEntry = &F.getEntryBlock();",
+            "",
+            "\t\tInstruction* AllocaIP = getAllocaIP(F); // <--- key change",
+            "",
+            "\t\tdo {",
+            "\t\t\ttmpPhi.clear();",
+            "\t\t\ttmpReg.clear();",
+            "",
+            "\t\t\tfor (BasicBlock& BB : F) {",
+            "\t\t\t\tfor (Instruction& I : BB) {",
+            "\t\t\t\t\tif (PHINode* phi = dyn_cast<PHINode>(&I)) {",
+            "\t\t\t\t\t\ttmpPhi.push_back(phi);",
+            "\t\t\t\t\t\tcontinue;",
+            "\t\t\t\t\t}",
+            "\t\t\t\t\t// Token / label / metadata types are unsized \u2014 DemoteRegToStack",
+            "\t\t\t\t\t// will assert when creating an AllocaInst for them.  Skip early.",
+            "\t\t\t\t\tif (!I.getType()->isSized())",
+            "\t\t\t\t\t\tcontinue;",
+            "\t\t\t\t\tif (!(isa<AllocaInst>(I) && I.getParent() == bbEntry) &&",
+            "\t\t\t\t\t\t(valueEscapes(I) || I.isUsedOutsideOfBlock(&BB))) {",
+            "\t\t\t\t\t\ttmpReg.push_back(&I);",
+            "\t\t\t\t\t}",
+            "\t\t\t\t}",
+            "\t\t\t}",
+            "",
+            "\t\t\tfor (Instruction* I : tmpReg) {",
+            "\t\t\t\tDemoteRegToStack(*I, AllocaIP); // <--- was entry terminator",
+            "\t\t\t}",
+            "",
+            "\t\t\tfor (PHINode* phi : tmpPhi) {",
+            "\t\t\t\t// Keep your current call if your LLVM wants std::optional here.",
+            "\t\t\t\t// If your LLVM has an overload taking Instruction* insertion point, prefer that.",
+            "\t\t\t\tDemotePHIToStack(phi, std::nullopt);",
+            "\t\t\t}",
+            "",
+            "\t\t} while (!tmpReg.empty() || !tmpPhi.empty());",
+            "\t}"
+          ]
+        },
+        {
+          "start": 1485,
+          "lines": [
+            "\t{",
+            "\t\tFunction& F = PCtx.F;",
+            "\t\tFunctionObfContext& Ctx = PCtx.FOC;",
+            "",
+            "\t\t// Strategy: local reg2mem for CFG safety, then mem2reg after flattening.",
+            "\t\tllvm::SmallVector<llvm::AllocaInst*, 64> DemotedAllocas;",
+            "\t\tllvm::obf::demoteForCFGChange(F, DemotedAllocas);",
+            "",
+            "\t\tif (!prepareFlattening(PCtx)) {",
+            "\t\t\t// Restore SSA \u2014 we demoted above but built nothing.",
+            "\t\t\tllvm::obf::promoteDemotedAllocas(F, DemotedAllocas);",
+            "\t\t\treturn false;",
+            "\t\t}",
+            "\t\tassignBlockIDs(PCtx);",
+            "\t\tassignDispatcherGroupsFromEncodedState(Ctx);",
+            "\t\trewriteEntryBlockRouter(F, Ctx, PCtx);",
+            "\t\tbuildRouter(F, Ctx, PCtx);",
+            "\t\tbuildDispatcherSwitchesEncoded(F, Ctx, PCtx);",
+            "\t\trewriteFlattenedBlocksRouter(F, Ctx, PCtx);",
+            "",
+            "\t\t// Restore SSA to avoid leaving reg2mem artifacts and reduce detectability.",
+            "\t\tllvm::obf::promoteDemotedAllocas(F, DemotedAllocas);",
+            "",
+            "#ifndef NDEBUG",
+            "\t\tinsertStateValidation(F, PCtx, Ctx);",
+            "\t\tinsertDispatcherLogging(F, PCtx, Ctx);"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "D:\\Temp\\xiao-23b-observer-source3\\Substitution.cpp",
+      "sha256": "1004c11d7552e20f1274556895afb55a09e2d8e7c612436fa0873ad1b3905f5b",
+      "excerpts": [
+        {
+          "start": 524,
+          "lines": [
+            "\tbool SubstImpl::shouldSubstitute(Instruction& I) {",
+            "\t\tauto* BO = dyn_cast<BinaryOperator>(&I);",
+            "\t\tif (!BO)",
+            "\t\t\treturn false;",
+            "\t\tif (BO->hasName() && BO->getName().starts_with(\"sub.\"))",
+            "\t\t\treturn false;",
+            "",
+            "\t\tif (!BO->getType()->isIntegerTy())",
+            "\t\t\treturn false;",
+            "\t\tif (!isSubstitutionTarget(BO->getOpcode()))",
+            "\t\t\treturn false;",
+            "\t\tif (hasPoisonSensitiveFlags(*BO))",
+            "\t\t\treturn false;",
+            "\t\t// Avoid trivial constant folds.",
+            "\t\tif (isa<Constant>(BO->getOperand(0)) && isa<Constant>(BO->getOperand(1)))",
+            "\t\t\treturn false;",
+            "\t\treturn true;"
+          ]
+        }
+      ]
+    }
+  ]
+}

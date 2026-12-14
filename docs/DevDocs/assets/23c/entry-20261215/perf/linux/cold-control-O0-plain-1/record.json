@@ -1,0 +1,248 @@
+{
+  "case": "cold-control-O0-plain-1",
+  "group": "cold",
+  "source": "control",
+  "source_sha256": "f5ee2b13c31317d1f500ca0cda5706cb767856769b637af6acc8f36f98872318",
+  "level": 0,
+  "passes": [],
+  "trial": 1,
+  "argv": [
+    "/root/23b2-tools/bun-linux-x64/bun",
+    "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+    "build",
+    "/root/23c3a-linux/cold-control-O0-plain-1/control.xiao",
+    "-o",
+    "/root/23c3a-linux/cold-control-O0-plain-1/artifact.exe",
+    "-O0",
+    "--json",
+    "--emit-llvm",
+    "/root/23c3a-linux/cold-control-O0-plain-1/artifact.ll"
+  ],
+  "status": "success",
+  "exit": 0,
+  "wall_seconds": 1.6715454700000123,
+  "sampled_tree_peak_rss": 174366720,
+  "process_peaks": [
+    {
+      "pid": 1770,
+      "ppid": 361,
+      "name": "bun",
+      "rss": 6131712,
+      "peak_rss": 51769344
+    },
+    {
+      "pid": 1791,
+      "ppid": 1770,
+      "name": "clang-23",
+      "rss": 5898240,
+      "peak_rss": 5898240
+    },
+    {
+      "pid": 1794,
+      "ppid": 1770,
+      "name": "llc",
+      "rss": 13443072,
+      "peak_rss": 13443072
+    },
+    {
+      "pid": 1795,
+      "ppid": 1770,
+      "name": "rustc",
+      "rss": 11460608,
+      "peak_rss": 11460608
+    },
+    {
+      "pid": 1805,
+      "ppid": 1770,
+      "name": "clang-23",
+      "rss": 21299200,
+      "peak_rss": 21299200
+    },
+    {
+      "pid": 1806,
+      "ppid": 1770,
+      "name": "clang-23",
+      "rss": 25235456,
+      "peak_rss": 25759744
+    },
+    {
+      "pid": 1807,
+      "ppid": 1806,
+      "name": "clang-23",
+      "rss": 17108992,
+      "peak_rss": 17108992
+    },
+    {
+      "pid": 1808,
+      "ppid": 1806,
+      "name": "ld",
+      "rss": 7921664,
+      "peak_rss": 7921664
+    },
+    {
+      "pid": 1809,
+      "ppid": 1770,
+      "name": "23c1c-core",
+      "rss": 5541888,
+      "peak_rss": 74280960
+    },
+    {
+      "pid": 1812,
+      "ppid": 1809,
+      "name": "rustc",
+      "rss": 28770304,
+      "peak_rss": 85889024
+    },
+    {
+      "pid": 1827,
+      "ppid": 1809,
+      "name": "rustc",
+      "rss": 299008,
+      "peak_rss": 299008
+    },
+    {
+      "pid": 1837,
+      "ppid": 1809,
+      "name": "llvm-as",
+      "rss": 7921664,
+      "peak_rss": 7921664
+    },
+    {
+      "pid": 1838,
+      "ppid": 1809,
+      "name": "clang-23",
+      "rss": 26079232,
+      "peak_rss": 27652096
+    },
+    {
+      "pid": 1846,
+      "ppid": 1838,
+      "name": "clang-23",
+      "rss": 20041728,
+      "peak_rss": 20041728
+    },
+    {
+      "pid": 1847,
+      "ppid": 1838,
+      "name": "ld",
+      "rss": 8294400,
+      "peak_rss": 83111936
+    }
+  ],
+  "sample_count": 77,
+  "poll_interval_seconds": {
+    "requested": 0.02,
+    "max": 0.02282192100000202,
+    "mean": 0.021957878684210567
+  },
+  "response": {
+    "type": "result",
+    "request_id": "build-mxntwetz-5zoyjhzq",
+    "operation": "build",
+    "exit_code": 0,
+    "exit_name": "success",
+    "diagnostics": [
+      {
+        "code": "X06-LIFETIME-005",
+        "message_id": "x06.lifetime.dynamic_check",
+        "severity": "warning",
+        "span": {
+          "start": 139,
+          "end": 148
+        },
+        "params": {
+          "reason": {
+            "type": "text",
+            "value": "\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5"
+          },
+          "value": {
+            "type": "text",
+            "value": "2"
+          }
+        },
+        "message": "\u503c 2 \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5",
+        "text": "\u503c 2 \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5"
+      }
+    ],
+    "report": null,
+    "events": [],
+    "metrics": null,
+    "value": null,
+    "artifact": {
+      "executable": "/root/23c3a-linux/cold-control-O0-plain-1/artifact.exe",
+      "llvm_ir_output": "/root/23c3a-linux/cold-control-O0-plain-1/artifact.ll",
+      "toolchain_fingerprint": "xiao-fnv1a64-87c4ae7dd9cf2f88",
+      "uses_runtime": true,
+      "runtime_components": [
+        "rc",
+        "value",
+        "weak"
+      ],
+      "optimization_level": 0,
+      "optimization_fingerprint": "xiao-llvm-fnv1a64-2969f92b0e9f7a71",
+      "optimization_backend": "clang",
+      "xiao_passes_registered": false,
+      "object_digest": "3d0a8003ddc415b180490962359ca005d1b861532f5f50490f19e75c43f2495d",
+      "artifact_runtime": {
+        "object_format": "elf",
+        "declared_components": [
+          "rc",
+          "value",
+          "weak"
+        ],
+        "observed_components": [
+          "rc",
+          "value",
+          "weak"
+        ],
+        "runtime_symbols": [
+          "xiao_runtime_abi_is_compatible",
+          "xiao_runtime_error_attach_span",
+          "xiao_runtime_error_checkpoint_reset",
+          "xiao_runtime_error_class",
+          "xiao_runtime_error_clear",
+          "xiao_runtime_error_exit_code",
+          "xiao_runtime_error_push_native_frame",
+          "xiao_runtime_error_report",
+          "xiao_runtime_fatal_abi",
+          "xiao_runtime_language_context_set",
+          "xiao_runtime_print_values_with_capabilities",
+          "xiao_runtime_release",
+          "xiao_runtime_release_trace_begin",
+          "xiao_runtime_release_trace_flush",
+          "xiao_runtime_retain",
+          "xiao_runtime_value_binary",
+          "xiao_runtime_value_copy",
+          "xiao_runtime_value_int",
+          "xiao_runtime_value_none",
+          "xiao_runtime_value_release_strong",
+          "xiao_runtime_weak_release",
+          "xiao_runtime_weak_retain"
+        ],
+        "unclassified_runtime_symbols": [],
+        "dependencies": [
+          "ld-linux-x86-64.so.2",
+          "libc.so.6",
+          "libgcc_s.so.1",
+          "libm.so.6"
+        ],
+        "diagnostic_symbols": [],
+        "verification": "complete"
+      },
+      "diagnostic_activation": null,
+      "diagnostics_component": null,
+      "runtime_config": null
+    }
+  },
+  "code": null,
+  "stage": null,
+  "exe_bytes": 7392576,
+  "exe_sha256": "3d0a8003ddc415b180490962359ca005d1b861532f5f50490f19e75c43f2495d",
+  "runtime_seconds": 0.0025263010000173836,
+  "runtime_exit": 0,
+  "stdout_hex": "300a300a310a310a",
+  "stderr_hex": "",
+  "snapshots": {},
+  "object_bytes": null,
+  "finished": true
+}
