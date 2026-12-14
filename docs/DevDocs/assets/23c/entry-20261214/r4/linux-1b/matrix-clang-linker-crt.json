@@ -45,8 +45,19 @@
       "stage": null,
       "original_core_restored_hit": true,
       "core_sha_confounds_material_only_causality": true
+    },
+    {
+      "case": "crt",
+      "status": "failed",
+      "base_material_sha256": "649e1aa91af2551216685f45effca270fcc09ef39e28acd4b22745f0ae77e7f2",
+      "original_input": "/usr/lib/x86_64-linux-gnu/libc.so",
+      "variant_material_sha256": "f0a17a43c74d2fe5474fa2fd29c8f14799e777d7d75a2cc4d11c20a6e7b161c5",
+      "manifest_sha256": "904716b652cfd378b15f2cb406febc90144d8c24b4b0b37ff94a381f15cdac83",
+      "core_sha256": "bea986fa90d06942cae636dd441109e074701b9f8ba32eda56fb6a74f73b2a50",
+      "core_build_seconds": 64.353951994,
+      "error": "('crt-cli', 1, b'Traceback (most recent call last):\\n  File \"/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261214/r4/probe-material-cli.py\", line 74, in <module>\\n    if __name__==\"__main__\":main()\\n                            ~~~~^^\\n  File \"/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261214/r4/probe-material-cli.py\", line 67, in main\\n    build(\"control\",0,[\"fla\"],label=a.label,expect=([a.fault_code] if a.fault_code else [\"X11-CLI-OBF-002\",\"X11-CLI-OBF-003\",\"X11-CLI-OBF-004\",\"X11-CLI-OBF-005\",\"X11-CLI-OBF-006\",\"X11-CLI-OBF-008\",\"X11-CLI-OBF-009\",\"X11-CLI-OBF-010\"]))\\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261214/r4/probe-material-cli.py\", line 43, in build\\n    assert row[\"code\"] in (expect or [\"X11-CLI-OBF-007\",\"X11-CLI-OBF-008\",\"X11-CLI-OBF-009\",\"X11-CLI-OBF-010\"]),parsed\\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\nAssertionError: {\\'type\\': \\'error\\', \\'request_id\\': \\'build-mxnhu6bm-k3gxxiqo\\', \\'error\\': {\\'code\\': \\'X11-PROTOCOL-007\\', \\'message_id\\': \\'x11.driver.native_build\\', \\'message\\': \\'\\xe6\\xb7\\xb7\\xe6\\xb7\\x86\\xe6\\x9e\\x84\\xe5\\xbb\\xba\\xe5\\xa4\\xb1\\xe8\\xb4\\xa5\\xef\\xbc\\x9b\\xe6\\x9c\\xac\\xe6\\xac\\xa1\\xe6\\x9c\\xaa\\xe6\\x8a\\xa5\\xe5\\x91\\x8a\\xe5\\x8f\\x91\\xe5\\xb8\\x83\\xe6\\x88\\x90\\xe5\\x8a\\x9f\\', \\'text\\': \\'\\xe6\\xb7\\xb7\\xe6\\xb7\\x86\\xe6\\x9e\\x84\\xe5\\xbb\\xba\\xe5\\xa4\\xb1\\xe8\\xb4\\xa5\\xef\\xbc\\x9b\\xe6\\x9c\\xac\\xe6\\xac\\xa1\\xe6\\x9c\\xaa\\xe6\\x8a\\xa5\\xe5\\x91\\x8a\\xe5\\x8f\\x91\\xe5\\xb8\\x83\\xe6\\x88\\x90\\xe5\\x8a\\x9f\\', \\'phase\\': \\'build\\', \\'next_step\\': None, \\'details\\': {}}, \\'report\\': None, \\'exit_code\\': 2}\\n')"
     }
   ],
-  "complete": false,
+  "complete": true,
   "release_authorized": false
 }

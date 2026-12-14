@@ -1,0 +1,21 @@
+{
+  "records": [
+    {
+      "case": "rtti-off",
+      "status": "not_run",
+      "configure": "completed",
+      "build": "partial prior progress only; no plugin produced",
+      "load": "not_run"
+    },
+    {
+      "case": "eh-off",
+      "status": "not_run",
+      "configure": "not_run",
+      "build": "not_run",
+      "load": "not_run"
+    }
+  ],
+  "reason": "Resource-bounded closeout: prior configure/partial Ninja progress only, full C++ plugin rebuild and paired core/load test not completed; no fresh heavy build started. Do not infer OS kill from partial log.",
+  "release_authorized": false,
+  "r4_closed": false
+}

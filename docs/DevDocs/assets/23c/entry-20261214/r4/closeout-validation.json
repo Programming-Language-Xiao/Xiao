@@ -1,0 +1,13 @@
+{
+  "checks": [
+    "windows summary source hashes and successful runtime results match",
+    "linux summary source hashes and successful runtime results match",
+    "clang/linker miss-hit and restore evidence verified",
+    "WSL restored independent rerun complete=true, repeat hit, EXE SHA equal",
+    "Windows CRT rejected with all protection assertions",
+    "HTTP actual archive SHA matches release; failure protections verified"
+  ],
+  "passed": true,
+  "r4_closed": false,
+  "release_authorized": false
+}

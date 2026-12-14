@@ -1,0 +1,188 @@
+{
+  "argv": [
+    "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+    "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+    "build",
+    "D:\\Temp\\23c1b-http\\http.xiao",
+    "-o",
+    "D:\\Temp\\23c1b-http\\diagnose.exe",
+    "-O0",
+    "--json",
+    "-fla",
+    "--obf-seed",
+    "1"
+  ],
+  "exit": 2,
+  "captured": [
+    {
+      "argv": [
+        "D:\\LLVM23-full\\clang+llvm-23.1.7-x86_64-pc-windows-msvc\\bin\\lld-link",
+        "-out:C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-toolchain-4gfi3a\\probe.exe",
+        "-defaultlib:libcmt",
+        "-defaultlib:oldnames",
+        "-libpath:D:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\lib\\x64",
+        "-libpath:D:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\atlmfc\\lib\\x64",
+        "-libpath:D:\\Windows Kits\\10\\Lib\\10.0.28000.0\\ucrt\\x64",
+        "-libpath:D:\\Windows Kits\\10\\Lib\\10.0.28000.0\\um\\x64",
+        "-libpath:D:\\LLVM23-full\\clang+llvm-23.1.7-x86_64-pc-windows-msvc\\lib\\clang\\23\\lib\\windows",
+        "-nologo",
+        "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\probe-4a382d.o"
+      ],
+      "object_copies": {
+        "C:\\Users\\xiaoc\\AppData\\Local\\Temp\\probe-4a382d.o": "D:\\Temp\\23c1b-http\\captured-probe-4a382d.o"
+      }
+    },
+    {
+      "argv": [
+        "D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/lld-link.exe",
+        "/libpath:D:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.52.37025/lib/x64",
+        "/libpath:D:/Windows Kits/10/Lib/10.0.28000.0/ucrt/x64",
+        "/libpath:D:/Windows Kits/10/Lib/10.0.28000.0/um/x64",
+        "/libpath:D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/lib/clang/23/lib/windows",
+        "-out:\\\\?\\D:\\Temp\\23c1b-http\\.xiao-obf-6192-0\\artifact.exe",
+        "-nologo",
+        "\\\\?\\D:\\Temp\\23c1b-http\\.xiao-obf-6192-0\\xiao-obfuscated-6192-1797266321597223200-2.o",
+        "/include:xiao_native_metadata",
+        "/NODEFAULTLIB",
+        "/include:xiao_obfuscation_identity",
+        "/timestamp:0",
+        "/MAP:\\\\?\\D:\\Temp\\23c1b-http\\.xiao-obf-6192-0\\xiao-coff-link-6192-1797266321593950800-0.map",
+        "/INCREMENTAL:NO",
+        "/OPT:REF",
+        "D:\\Temp\\23c1b-http\\base\\http\\xiao_runtime_http.lib",
+        "D:\\Temp\\23c1b-http\\base\\xiao_runtime.lib",
+        "\\\\?\\D:\\Windows Kits\\10\\Lib\\10.0.28000.0\\um\\x64\\kernel32.Lib",
+        "\\\\?\\D:\\Windows Kits\\10\\Lib\\10.0.28000.0\\um\\x64\\ntdll.lib",
+        "\\\\?\\D:\\Windows Kits\\10\\Lib\\10.0.28000.0\\um\\x64\\UserEnv.Lib",
+        "\\\\?\\D:\\Windows Kits\\10\\Lib\\10.0.28000.0\\um\\x64\\WS2_32.Lib",
+        "\\\\?\\D:\\Windows Kits\\10\\Lib\\10.0.28000.0\\um\\x64\\DbgHelp.Lib",
+        "\\\\?\\D:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\lib\\x64\\msvcrt.lib",
+        "D:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.52.37025/lib/x64/legacy_stdio_definitions.lib",
+        "D:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.52.37025/lib/x64/vcruntime.lib",
+        "D:/Windows Kits/10/Lib/10.0.28000.0/ucrt/x64/ucrt.lib",
+        "D:/Windows Kits/10/Lib/10.0.28000.0/um/x64/bcrypt.lib",
+        "D:/Windows Kits/10/Lib/10.0.28000.0/um/x64/advapi32.lib"
+      ],
+      "object_copies": {
+        "\\\\?\\D:\\Temp\\23c1b-http\\.xiao-obf-6192-0\\xiao-obfuscated-6192-1797266321597223200-2.o": "D:\\Temp\\23c1b-http\\captured-xiao-obfuscated-6192-1797266321597223200-2.o"
+      }
+    }
+  ],
+  "replays": [
+    {
+      "case": "replay",
+      "argv": [
+        "D:\\LLVM23-full\\clang+llvm-23.1.7-x86_64-pc-windows-msvc\\bin\\lld-link",
+        "-out:C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-toolchain-4gfi3a\\probe.exe",
+        "-defaultlib:libcmt",
+        "-defaultlib:oldnames",
+        "-libpath:D:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\lib\\x64",
+        "-libpath:D:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\atlmfc\\lib\\x64",
+        "-libpath:D:\\Windows Kits\\10\\Lib\\10.0.28000.0\\ucrt\\x64",
+        "-libpath:D:\\Windows Kits\\10\\Lib\\10.0.28000.0\\um\\x64",
+        "-libpath:D:\\LLVM23-full\\clang+llvm-23.1.7-x86_64-pc-windows-msvc\\lib\\clang\\23\\lib\\windows",
+        "-nologo",
+        "D:\\Temp\\23c1b-http\\captured-probe-4a382d.o"
+      ],
+      "exit": 1,
+      "scope": "independent replay; never CLI success"
+    },
+    {
+      "case": "replay-iphlpapi",
+      "argv": [
+        "D:\\LLVM23-full\\clang+llvm-23.1.7-x86_64-pc-windows-msvc\\bin\\lld-link",
+        "-out:C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-toolchain-4gfi3a\\probe.exe",
+        "-defaultlib:libcmt",
+        "-defaultlib:oldnames",
+        "-libpath:D:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\lib\\x64",
+        "-libpath:D:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\atlmfc\\lib\\x64",
+        "-libpath:D:\\Windows Kits\\10\\Lib\\10.0.28000.0\\ucrt\\x64",
+        "-libpath:D:\\Windows Kits\\10\\Lib\\10.0.28000.0\\um\\x64",
+        "-libpath:D:\\LLVM23-full\\clang+llvm-23.1.7-x86_64-pc-windows-msvc\\lib\\clang\\23\\lib\\windows",
+        "-nologo",
+        "D:\\Temp\\23c1b-http\\captured-probe-4a382d.o",
+        "D:\\Windows Kits\\10\\Lib\\10.0.28000.0\\um\\x64\\iphlpapi.lib"
+      ],
+      "exit": 1,
+      "scope": "independent replay; never CLI success"
+    },
+    {
+      "case": "replay",
+      "argv": [
+        "D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/lld-link.exe",
+        "/libpath:D:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.52.37025/lib/x64",
+        "/libpath:D:/Windows Kits/10/Lib/10.0.28000.0/ucrt/x64",
+        "/libpath:D:/Windows Kits/10/Lib/10.0.28000.0/um/x64",
+        "/libpath:D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/lib/clang/23/lib/windows",
+        "-out:\\\\?\\D:\\Temp\\23c1b-http\\.xiao-obf-6192-0\\artifact.exe",
+        "-nologo",
+        "D:\\Temp\\23c1b-http\\captured-xiao-obfuscated-6192-1797266321597223200-2.o",
+        "/include:xiao_native_metadata",
+        "/NODEFAULTLIB",
+        "/include:xiao_obfuscation_identity",
+        "/timestamp:0",
+        "/MAP:\\\\?\\D:\\Temp\\23c1b-http\\.xiao-obf-6192-0\\xiao-coff-link-6192-1797266321593950800-0.map",
+        "/INCREMENTAL:NO",
+        "/OPT:REF",
+        "D:\\Temp\\23c1b-http\\base\\http\\xiao_runtime_http.lib",
+        "D:\\Temp\\23c1b-http\\base\\xiao_runtime.lib",
+        "\\\\?\\D:\\Windows Kits\\10\\Lib\\10.0.28000.0\\um\\x64\\kernel32.Lib",
+        "\\\\?\\D:\\Windows Kits\\10\\Lib\\10.0.28000.0\\um\\x64\\ntdll.lib",
+        "\\\\?\\D:\\Windows Kits\\10\\Lib\\10.0.28000.0\\um\\x64\\UserEnv.Lib",
+        "\\\\?\\D:\\Windows Kits\\10\\Lib\\10.0.28000.0\\um\\x64\\WS2_32.Lib",
+        "\\\\?\\D:\\Windows Kits\\10\\Lib\\10.0.28000.0\\um\\x64\\DbgHelp.Lib",
+        "\\\\?\\D:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\lib\\x64\\msvcrt.lib",
+        "D:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.52.37025/lib/x64/legacy_stdio_definitions.lib",
+        "D:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.52.37025/lib/x64/vcruntime.lib",
+        "D:/Windows Kits/10/Lib/10.0.28000.0/ucrt/x64/ucrt.lib",
+        "D:/Windows Kits/10/Lib/10.0.28000.0/um/x64/bcrypt.lib",
+        "D:/Windows Kits/10/Lib/10.0.28000.0/um/x64/advapi32.lib"
+      ],
+      "exit": 1,
+      "scope": "independent replay; never CLI success"
+    },
+    {
+      "case": "replay-iphlpapi",
+      "argv": [
+        "D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/lld-link.exe",
+        "/libpath:D:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.52.37025/lib/x64",
+        "/libpath:D:/Windows Kits/10/Lib/10.0.28000.0/ucrt/x64",
+        "/libpath:D:/Windows Kits/10/Lib/10.0.28000.0/um/x64",
+        "/libpath:D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/lib/clang/23/lib/windows",
+        "-out:\\\\?\\D:\\Temp\\23c1b-http\\.xiao-obf-6192-0\\artifact.exe",
+        "-nologo",
+        "D:\\Temp\\23c1b-http\\captured-xiao-obfuscated-6192-1797266321597223200-2.o",
+        "/include:xiao_native_metadata",
+        "/NODEFAULTLIB",
+        "/include:xiao_obfuscation_identity",
+        "/timestamp:0",
+        "/MAP:\\\\?\\D:\\Temp\\23c1b-http\\.xiao-obf-6192-0\\xiao-coff-link-6192-1797266321593950800-0.map",
+        "/INCREMENTAL:NO",
+        "/OPT:REF",
+        "D:\\Temp\\23c1b-http\\base\\http\\xiao_runtime_http.lib",
+        "D:\\Temp\\23c1b-http\\base\\xiao_runtime.lib",
+        "\\\\?\\D:\\Windows Kits\\10\\Lib\\10.0.28000.0\\um\\x64\\kernel32.Lib",
+        "\\\\?\\D:\\Windows Kits\\10\\Lib\\10.0.28000.0\\um\\x64\\ntdll.lib",
+        "\\\\?\\D:\\Windows Kits\\10\\Lib\\10.0.28000.0\\um\\x64\\UserEnv.Lib",
+        "\\\\?\\D:\\Windows Kits\\10\\Lib\\10.0.28000.0\\um\\x64\\WS2_32.Lib",
+        "\\\\?\\D:\\Windows Kits\\10\\Lib\\10.0.28000.0\\um\\x64\\DbgHelp.Lib",
+        "\\\\?\\D:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\lib\\x64\\msvcrt.lib",
+        "D:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.52.37025/lib/x64/legacy_stdio_definitions.lib",
+        "D:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.52.37025/lib/x64/vcruntime.lib",
+        "D:/Windows Kits/10/Lib/10.0.28000.0/ucrt/x64/ucrt.lib",
+        "D:/Windows Kits/10/Lib/10.0.28000.0/um/x64/bcrypt.lib",
+        "D:/Windows Kits/10/Lib/10.0.28000.0/um/x64/advapi32.lib",
+        "D:\\Windows Kits\\10\\Lib\\10.0.28000.0\\um\\x64\\iphlpapi.lib"
+      ],
+      "exit": 1,
+      "scope": "independent replay; never CLI success"
+    }
+  ],
+  "core_sha256": "a1799fb05f9faed9a5bd34d28f7a056c0bd99fd1abce6c61853a076598ba6559",
+  "manifest_sha256": "4bb620f6cdb40ef59dd1f91f6be9f642bacf08886ec79cab51995671c5a33078",
+  "http_sha256": "9827bed910cae21e2b91b007df4313fc12aea36fb56d6a097162f111eae546a1",
+  "release_http_sha256": "9827bed910cae21e2b91b007df4313fc12aea36fb56d6a097162f111eae546a1",
+  "old_preserved": true,
+  "no_new_ir": true,
+  "no_success_cache": true
+}

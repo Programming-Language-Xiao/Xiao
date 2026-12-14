@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261214/r4/probe-material-cli.py", line 74, in <module>
+    if __name__=="__main__":main()
+                            ~~~~^^
+  File "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261214/r4/probe-material-cli.py", line 67, in main
+    build("control",0,["fla"],label=a.label,expect=([a.fault_code] if a.fault_code else ["X11-CLI-OBF-002","X11-CLI-OBF-003","X11-CLI-OBF-004","X11-CLI-OBF-005","X11-CLI-OBF-006","X11-CLI-OBF-008","X11-CLI-OBF-009","X11-CLI-OBF-010"]))
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/d/project/Xiao/Xiao/docs/DevDocs/assets/23c/entry-20261214/r4/probe-material-cli.py", line 43, in build
+    assert row["code"] in (expect or ["X11-CLI-OBF-007","X11-CLI-OBF-008","X11-CLI-OBF-009","X11-CLI-OBF-010"]),parsed
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'type': 'error', 'request_id': 'build-mxnhu6bm-k3gxxiqo', 'error': {'code': 'X11-PROTOCOL-007', 'message_id': 'x11.driver.native_build', 'message': '混淆构建失败；本次未报告发布成功', 'text': '混淆构建失败；本次未报告发布成功', 'phase': 'build', 'next_step': None, 'details': {}}, 'report': None, 'exit_code': 2}

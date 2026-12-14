@@ -1,0 +1,7 @@
+lld-link: error: undefined symbol: __declspec(dllimport) strcmpi
+>>> referenced by xiao_runtime_http.lib(ares_str.c.obj):(ares_strcasecmp)
+>>> referenced by xiao_runtime_http.lib(ares_str.c.obj):($LN13)
+
+lld-link: error: undefined symbol: __declspec(dllimport) strnicmp
+>>> referenced by xiao_runtime_http.lib(ares_str.c.obj):(ares_strncasecmp)
+>>> referenced by xiao_runtime_http.lib(ares_str.c.obj):($LN15)

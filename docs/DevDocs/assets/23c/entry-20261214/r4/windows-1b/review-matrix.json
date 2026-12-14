@@ -1,0 +1,825 @@
+{
+  "scope": "23C-1B evidence review",
+  "records": [
+    {
+      "case": "clang",
+      "status": "success",
+      "base_core_sha256": "a1799fb05f9faed9a5bd34d28f7a056c0bd99fd1abce6c61853a076598ba6559",
+      "base_manifest_sha256": "4bb620f6cdb40ef59dd1f91f6be9f642bacf08886ec79cab51995671c5a33078",
+      "variant_manifest_sha256": "c01ee2885ac83d6a0d73b1045864aeeeed8561652343ae989e28ffb47d5b13c8",
+      "changed_materials": [
+        {
+          "role": "clang",
+          "base": {
+            "role": "clang",
+            "path": "D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/clang.exe",
+            "sha256": "91be9fca29b5750b4e407f530cc81b4f29783721a1818fdd14a288c78ef164d8"
+          },
+          "variant": {
+            "role": "clang",
+            "path": "D:\\Temp\\23c1b-paired\\clang-sdk\\bin\\clang.exe",
+            "sha256": "100c0ead75a31f2b0c8fe418989ba2dd264e3db06057aa42516fce50cc5886fb"
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "path": "clang.json",
+          "sha256": "77cc971975241642fd0f38e2ef96d697cd6f404f989d47f2af9320095c1989b4",
+          "complete": false,
+          "core_sha256": "c9c12e3b1192b02c08a35017c4193d91136ecc349f8e44c00e2b9789c7cb3c97",
+          "runtime_sha256": "359d8ba88fb7e11217b48f01e64519f5c6ea202e87cadf72f0df4b3ef993708e",
+          "records": [
+            {
+              "case": "clang-plain",
+              "level": 0,
+              "passes": [],
+              "exit": 0,
+              "code": null,
+              "stage": null,
+              "stdout_hex": "300a300a310a310a",
+              "stderr_hex": "",
+              "runtime_exit": 0
+            },
+            {
+              "case": "clang-initial",
+              "level": 0,
+              "passes": [
+                "fla"
+              ],
+              "exit": 0,
+              "code": null,
+              "stage": null,
+              "semantic_equal": true,
+              "exe_sha256": "200d0ed99f7f9c5708f7ecd6ba6d744fe848bb6050e6b7811be472de4a073420",
+              "identity_readback": true,
+              "cache_hit": false,
+              "stdout_hex": "300a300a310a310a",
+              "stderr_hex": "",
+              "runtime_exit": 0
+            }
+          ]
+        },
+        {
+          "path": "clang-resumed.json",
+          "sha256": "da8451d527d8dbccdffe4fba4a3f36fe9b29fdcf84ea61476e12f6b794156c32",
+          "complete": true,
+          "core_sha256": "c9c12e3b1192b02c08a35017c4193d91136ecc349f8e44c00e2b9789c7cb3c97",
+          "runtime_sha256": "359d8ba88fb7e11217b48f01e64519f5c6ea202e87cadf72f0df4b3ef993708e",
+          "records": [
+            {
+              "case": "clang-resumed-plain",
+              "level": 0,
+              "passes": [],
+              "exit": 0,
+              "code": null,
+              "stage": null,
+              "stdout_hex": "300a300a310a310a",
+              "stderr_hex": "",
+              "runtime_exit": 0
+            },
+            {
+              "case": "clang-resumed-initial",
+              "level": 0,
+              "passes": [
+                "fla"
+              ],
+              "exit": 0,
+              "code": null,
+              "stage": null,
+              "semantic_equal": true,
+              "exe_sha256": "200d0ed99f7f9c5708f7ecd6ba6d744fe848bb6050e6b7811be472de4a073420",
+              "identity_readback": true,
+              "cache_hit": true,
+              "stdout_hex": "300a300a310a310a",
+              "stderr_hex": "",
+              "runtime_exit": 0
+            },
+            {
+              "case": "clang-resumed-repeat",
+              "level": 0,
+              "passes": [
+                "fla"
+              ],
+              "exit": 0,
+              "code": null,
+              "stage": null,
+              "semantic_equal": true,
+              "exe_sha256": "200d0ed99f7f9c5708f7ecd6ba6d744fe848bb6050e6b7811be472de4a073420",
+              "identity_readback": true,
+              "cache_hit": true,
+              "stdout_hex": "300a300a310a310a",
+              "stderr_hex": "",
+              "runtime_exit": 0
+            }
+          ]
+        },
+        {
+          "path": "clang-restored.json",
+          "sha256": "2b4a16d1e64d5ccc6426ac1f1a124d6c9b999786216d0a87161109806fca1918",
+          "complete": true,
+          "core_sha256": "a1799fb05f9faed9a5bd34d28f7a056c0bd99fd1abce6c61853a076598ba6559",
+          "runtime_sha256": "359d8ba88fb7e11217b48f01e64519f5c6ea202e87cadf72f0df4b3ef993708e",
+          "records": [
+            {
+              "case": "clang-restored-plain",
+              "level": 0,
+              "passes": [],
+              "exit": 0,
+              "code": null,
+              "stage": null,
+              "stdout_hex": "300a300a310a310a",
+              "stderr_hex": "",
+              "runtime_exit": 0
+            },
+            {
+              "case": "clang-restored-initial",
+              "level": 0,
+              "passes": [
+                "fla"
+              ],
+              "exit": 0,
+              "code": null,
+              "stage": null,
+              "semantic_equal": true,
+              "exe_sha256": "071bbc5e262749d8a63a7c210bd0d92871417fa745bc12822c0a55f299669d3b",
+              "identity_readback": true,
+              "cache_hit": true,
+              "stdout_hex": "300a300a310a310a",
+              "stderr_hex": "",
+              "runtime_exit": 0
+            },
+            {
+              "case": "clang-restored-repeat",
+              "level": 0,
+              "passes": [
+                "fla"
+              ],
+              "exit": 0,
+              "code": null,
+              "stage": null,
+              "semantic_equal": true,
+              "exe_sha256": "071bbc5e262749d8a63a7c210bd0d92871417fa745bc12822c0a55f299669d3b",
+              "identity_readback": true,
+              "cache_hit": true,
+              "stdout_hex": "300a300a310a310a",
+              "stderr_hex": "",
+              "runtime_exit": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "linker",
+      "status": "success",
+      "base_core_sha256": "a1799fb05f9faed9a5bd34d28f7a056c0bd99fd1abce6c61853a076598ba6559",
+      "base_manifest_sha256": "4bb620f6cdb40ef59dd1f91f6be9f642bacf08886ec79cab51995671c5a33078",
+      "variant_manifest_sha256": "7c957534d9e055975ed0a776fbf99c5525f0419753d25dda5e90c6bc4e0d53f0",
+      "changed_materials": [
+        {
+          "role": "linker",
+          "base": {
+            "role": "linker",
+            "path": "D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/lld-link.exe",
+            "sha256": "2e75d9e8845917c36f73233d0fc6b3f7fca6d6e0423ed452dc54ede81feb9a6c"
+          },
+          "variant": {
+            "role": "linker",
+            "path": "D:\\Temp\\23c1b-paired\\linker-sdk\\bin\\lld-link.exe",
+            "sha256": "27c4a9ecb33114d8addafbb9307392a1a4a27c2f2a3e41033786081c8aa7e8f2"
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "path": "linker-retry.json",
+          "sha256": "1e6e1655e3056f84f47a37b2cb35b82583bad4ecc0b0ef79558046a36c05b1fb",
+          "complete": true,
+          "core_sha256": "22c21142a7e392b11b4176989a3b66a54cae1c650fffb86e41dec6dd7c0f9851",
+          "runtime_sha256": "359d8ba88fb7e11217b48f01e64519f5c6ea202e87cadf72f0df4b3ef993708e",
+          "records": [
+            {
+              "case": "linker-retry-plain",
+              "argv": [
+                "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+                "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+                "build",
+                "D:\\Temp\\23c1b-paired\\cli\\control.xiao",
+                "-o",
+                "D:\\Temp\\23c1b-paired\\cli\\linker-retry-plain.exe",
+                "-O0",
+                "--json"
+              ],
+              "level": 0,
+              "passes": [],
+              "exit": 0,
+              "code": null,
+              "stage": null,
+              "response": {
+                "type": "result",
+                "request_id": "build-mxnhgaen-8tcb0w2z",
+                "operation": "build",
+                "exit_code": 0,
+                "exit_name": "success",
+                "diagnostics": [
+                  {
+                    "code": "X06-LIFETIME-005",
+                    "message_id": "x06.lifetime.dynamic_check",
+                    "severity": "warning",
+                    "span": {
+                      "start": 147,
+                      "end": 156
+                    },
+                    "params": {
+                      "reason": {
+                        "type": "text",
+                        "value": "值的具体类型需要运行时检查"
+                      },
+                      "value": {
+                        "type": "text",
+                        "value": "2"
+                      }
+                    },
+                    "message": "值 2 的生命周期需要运行时检查：值的具体类型需要运行时检查",
+                    "text": "值 2 的生命周期需要运行时检查：值的具体类型需要运行时检查"
+                  }
+                ],
+                "report": null,
+                "events": [],
+                "metrics": null,
+                "value": null,
+                "artifact": {
+                  "executable": "D:\\Temp\\23c1b-paired\\cli\\linker-retry-plain.exe",
+                  "llvm_ir_output": null,
+                  "toolchain_fingerprint": "xiao-fnv1a64-6836f6483b23a4d7",
+                  "uses_runtime": true,
+                  "runtime_components": [
+                    "rc",
+                    "value",
+                    "weak"
+                  ],
+                  "optimization_level": 0,
+                  "optimization_fingerprint": "xiao-llvm-fnv1a64-0806e538bd2d9be1",
+                  "optimization_backend": "clang",
+                  "xiao_passes_registered": false,
+                  "object_digest": "98eb246beeea54e6cd6cc161937ce47cc28e342a171f9a3356efdb38fadd5563",
+                  "artifact_runtime": {
+                    "object_format": "coff",
+                    "declared_components": [
+                      "rc",
+                      "value",
+                      "weak"
+                    ],
+                    "observed_components": [
+                      "rc",
+                      "value",
+                      "weak"
+                    ],
+                    "runtime_symbols": [
+                      "xiao_runtime_value_none",
+                      "xiao_runtime_value_release_strong",
+                      "xiao_runtime_value_release_weak"
+                    ],
+                    "unclassified_runtime_symbols": [],
+                    "dependencies": [
+                      "KERNEL32.dll",
+                      "VCRUNTIME140.dll",
+                      "api-ms-win-core-synch-l1-2-0.dll",
+                      "api-ms-win-crt-heap-l1-1-0.dll",
+                      "api-ms-win-crt-locale-l1-1-0.dll",
+                      "api-ms-win-crt-math-l1-1-0.dll",
+                      "api-ms-win-crt-runtime-l1-1-0.dll",
+                      "api-ms-win-crt-stdio-l1-1-0.dll",
+                      "bcryptprimitives.dll",
+                      "ntdll.dll"
+                    ],
+                    "diagnostic_symbols": [],
+                    "verification": "unverified-coff-exports"
+                  },
+                  "diagnostic_activation": null,
+                  "diagnostics_component": null,
+                  "runtime_config": null
+                }
+              },
+              "stdout_hex": "300a300a310a310a",
+              "stderr_hex": "",
+              "runtime_exit": 0
+            },
+            {
+              "case": "linker-retry-initial",
+              "argv": [
+                "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+                "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+                "build",
+                "D:\\Temp\\23c1b-paired\\cli\\control.xiao",
+                "-o",
+                "D:\\Temp\\23c1b-paired\\cli\\linker-retry-initial.exe",
+                "-O0",
+                "--json",
+                "-fla",
+                "--obf-seed",
+                "1"
+              ],
+              "level": 0,
+              "passes": [
+                "fla"
+              ],
+              "exit": 0,
+              "code": null,
+              "stage": null,
+              "response": {
+                "type": "result",
+                "request_id": "build-mxnhgl4s-txgixddl",
+                "operation": "build",
+                "exit_code": 0,
+                "exit_name": "success",
+                "diagnostics": [],
+                "report": null,
+                "events": [],
+                "metrics": null,
+                "value": {
+                  "kind": "obfuscation",
+                  "value": "{\"cache_hit\":false,\"domain\":\"xiao.obfuscation.v1\",\"identity_sha256\":\"2f4056d072fd926e6785caa30509ccdf946398ddd41c1940d9623457bf11d065\",\"parameters_version\":1,\"passes\":[\"fla\"],\"pipeline\":\"verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1\",\"published\":true}"
+                },
+                "artifact": null
+              },
+              "semantic_equal": true,
+              "exe_sha256": "a5653a397dd64a779ba5b95e6034256c007c6c0b262a9514778376dbf0918a6c",
+              "identity_readback": true,
+              "cache_hit": false,
+              "stdout_hex": "300a300a310a310a",
+              "stderr_hex": "",
+              "runtime_exit": 0
+            },
+            {
+              "case": "linker-retry-repeat",
+              "argv": [
+                "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+                "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+                "build",
+                "D:\\Temp\\23c1b-paired\\cli\\control.xiao",
+                "-o",
+                "D:\\Temp\\23c1b-paired\\cli\\linker-retry-repeat.exe",
+                "-O0",
+                "--json",
+                "-fla",
+                "--obf-seed",
+                "1"
+              ],
+              "level": 0,
+              "passes": [
+                "fla"
+              ],
+              "exit": 0,
+              "code": null,
+              "stage": null,
+              "response": {
+                "type": "result",
+                "request_id": "build-mxnhh8p4-1y3t8jkt",
+                "operation": "build",
+                "exit_code": 0,
+                "exit_name": "success",
+                "diagnostics": [],
+                "report": null,
+                "events": [],
+                "metrics": null,
+                "value": {
+                  "kind": "obfuscation",
+                  "value": "{\"cache_hit\":true,\"domain\":\"xiao.obfuscation.v1\",\"identity_sha256\":\"2f4056d072fd926e6785caa30509ccdf946398ddd41c1940d9623457bf11d065\",\"parameters_version\":1,\"passes\":[\"fla\"],\"pipeline\":\"verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1\",\"published\":true}"
+                },
+                "artifact": null
+              },
+              "semantic_equal": true,
+              "exe_sha256": "a5653a397dd64a779ba5b95e6034256c007c6c0b262a9514778376dbf0918a6c",
+              "identity_readback": true,
+              "cache_hit": true,
+              "stdout_hex": "300a300a310a310a",
+              "stderr_hex": "",
+              "runtime_exit": 0
+            }
+          ]
+        },
+        {
+          "path": "linker-restored.json",
+          "sha256": "71a3680105f5560c26a8d2c821ad8146f4e8d47b1e90f38b123f0db6df59aff3",
+          "complete": true,
+          "core_sha256": "a1799fb05f9faed9a5bd34d28f7a056c0bd99fd1abce6c61853a076598ba6559",
+          "runtime_sha256": "359d8ba88fb7e11217b48f01e64519f5c6ea202e87cadf72f0df4b3ef993708e",
+          "records": [
+            {
+              "case": "linker-restored-plain",
+              "argv": [
+                "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+                "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+                "build",
+                "D:\\Temp\\23c1b-paired\\cli\\control.xiao",
+                "-o",
+                "D:\\Temp\\23c1b-paired\\cli\\linker-restored-plain.exe",
+                "-O0",
+                "--json"
+              ],
+              "level": 0,
+              "passes": [],
+              "exit": 0,
+              "code": null,
+              "stage": null,
+              "response": {
+                "type": "result",
+                "request_id": "build-mxnhj5se-ckj5ly5f",
+                "operation": "build",
+                "exit_code": 0,
+                "exit_name": "success",
+                "diagnostics": [
+                  {
+                    "code": "X06-LIFETIME-005",
+                    "message_id": "x06.lifetime.dynamic_check",
+                    "severity": "warning",
+                    "span": {
+                      "start": 147,
+                      "end": 156
+                    },
+                    "params": {
+                      "reason": {
+                        "type": "text",
+                        "value": "值的具体类型需要运行时检查"
+                      },
+                      "value": {
+                        "type": "text",
+                        "value": "2"
+                      }
+                    },
+                    "message": "值 2 的生命周期需要运行时检查：值的具体类型需要运行时检查",
+                    "text": "值 2 的生命周期需要运行时检查：值的具体类型需要运行时检查"
+                  }
+                ],
+                "report": null,
+                "events": [],
+                "metrics": null,
+                "value": null,
+                "artifact": {
+                  "executable": "D:\\Temp\\23c1b-paired\\cli\\linker-restored-plain.exe",
+                  "llvm_ir_output": null,
+                  "toolchain_fingerprint": "xiao-fnv1a64-6836f6483b23a4d7",
+                  "uses_runtime": true,
+                  "runtime_components": [
+                    "rc",
+                    "value",
+                    "weak"
+                  ],
+                  "optimization_level": 0,
+                  "optimization_fingerprint": "xiao-llvm-fnv1a64-0806e538bd2d9be1",
+                  "optimization_backend": "clang",
+                  "xiao_passes_registered": false,
+                  "object_digest": "6b20d0aa5b91bc5b8cf9377bffd243ac54f87169487ecb960913610ad8c40932",
+                  "artifact_runtime": {
+                    "object_format": "coff",
+                    "declared_components": [
+                      "rc",
+                      "value",
+                      "weak"
+                    ],
+                    "observed_components": [
+                      "rc",
+                      "value",
+                      "weak"
+                    ],
+                    "runtime_symbols": [
+                      "xiao_runtime_value_none",
+                      "xiao_runtime_value_release_strong",
+                      "xiao_runtime_value_release_weak"
+                    ],
+                    "unclassified_runtime_symbols": [],
+                    "dependencies": [
+                      "KERNEL32.dll",
+                      "VCRUNTIME140.dll",
+                      "api-ms-win-core-synch-l1-2-0.dll",
+                      "api-ms-win-crt-heap-l1-1-0.dll",
+                      "api-ms-win-crt-locale-l1-1-0.dll",
+                      "api-ms-win-crt-math-l1-1-0.dll",
+                      "api-ms-win-crt-runtime-l1-1-0.dll",
+                      "api-ms-win-crt-stdio-l1-1-0.dll",
+                      "bcryptprimitives.dll",
+                      "ntdll.dll"
+                    ],
+                    "diagnostic_symbols": [],
+                    "verification": "unverified-coff-exports"
+                  },
+                  "diagnostic_activation": null,
+                  "diagnostics_component": null,
+                  "runtime_config": null
+                }
+              },
+              "stdout_hex": "300a300a310a310a",
+              "stderr_hex": "",
+              "runtime_exit": 0
+            },
+            {
+              "case": "linker-restored-initial",
+              "argv": [
+                "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+                "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+                "build",
+                "D:\\Temp\\23c1b-paired\\cli\\control.xiao",
+                "-o",
+                "D:\\Temp\\23c1b-paired\\cli\\linker-restored-initial.exe",
+                "-O0",
+                "--json",
+                "-fla",
+                "--obf-seed",
+                "1"
+              ],
+              "level": 0,
+              "passes": [
+                "fla"
+              ],
+              "exit": 0,
+              "code": null,
+              "stage": null,
+              "response": {
+                "type": "result",
+                "request_id": "build-mxnhjgno-ic2va4ub",
+                "operation": "build",
+                "exit_code": 0,
+                "exit_name": "success",
+                "diagnostics": [],
+                "report": null,
+                "events": [],
+                "metrics": null,
+                "value": {
+                  "kind": "obfuscation",
+                  "value": "{\"cache_hit\":true,\"domain\":\"xiao.obfuscation.v1\",\"identity_sha256\":\"7070320024057573ee7844c0466d137606aaa8aaf25c55cb995c62aeb805f1ab\",\"parameters_version\":1,\"passes\":[\"fla\"],\"pipeline\":\"verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1\",\"published\":true}"
+                },
+                "artifact": null
+              },
+              "semantic_equal": true,
+              "exe_sha256": "071bbc5e262749d8a63a7c210bd0d92871417fa745bc12822c0a55f299669d3b",
+              "identity_readback": true,
+              "cache_hit": true,
+              "stdout_hex": "300a300a310a310a",
+              "stderr_hex": "",
+              "runtime_exit": 0
+            },
+            {
+              "case": "linker-restored-repeat",
+              "argv": [
+                "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+                "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+                "build",
+                "D:\\Temp\\23c1b-paired\\cli\\control.xiao",
+                "-o",
+                "D:\\Temp\\23c1b-paired\\cli\\linker-restored-repeat.exe",
+                "-O0",
+                "--json",
+                "-fla",
+                "--obf-seed",
+                "1"
+              ],
+              "level": 0,
+              "passes": [
+                "fla"
+              ],
+              "exit": 0,
+              "code": null,
+              "stage": null,
+              "response": {
+                "type": "result",
+                "request_id": "build-mxnhk1ku-0jf5vt10",
+                "operation": "build",
+                "exit_code": 0,
+                "exit_name": "success",
+                "diagnostics": [],
+                "report": null,
+                "events": [],
+                "metrics": null,
+                "value": {
+                  "kind": "obfuscation",
+                  "value": "{\"cache_hit\":true,\"domain\":\"xiao.obfuscation.v1\",\"identity_sha256\":\"7070320024057573ee7844c0466d137606aaa8aaf25c55cb995c62aeb805f1ab\",\"parameters_version\":1,\"passes\":[\"fla\"],\"pipeline\":\"verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1\",\"published\":true}"
+                },
+                "artifact": null
+              },
+              "semantic_equal": true,
+              "exe_sha256": "071bbc5e262749d8a63a7c210bd0d92871417fa745bc12822c0a55f299669d3b",
+              "identity_readback": true,
+              "cache_hit": true,
+              "stdout_hex": "300a300a310a310a",
+              "stderr_hex": "",
+              "runtime_exit": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "crt",
+      "status": "rejected",
+      "base_core_sha256": "a1799fb05f9faed9a5bd34d28f7a056c0bd99fd1abce6c61853a076598ba6559",
+      "base_manifest_sha256": "4bb620f6cdb40ef59dd1f91f6be9f642bacf08886ec79cab51995671c5a33078",
+      "variant_manifest_sha256": "812b663ebdbb10a8191f6f834d8d622fd6311e243a86e92d918601c0d9fce31c",
+      "changed_materials": [
+        {
+          "role": "system-library",
+          "base": {
+            "role": "system-library",
+            "path": "D:/Windows Kits/10/Lib/10.0.28000.0/ucrt/x64/ucrt.lib",
+            "sha256": "7ef4eac926bf597d2f243f16cdfed7e0db22cb3ca34a1d7e088a84c994a03d66"
+          },
+          "variant": {
+            "role": "system-library",
+            "path": "D:\\Temp\\23c1b-paired\\empty-ucrt.lib",
+            "sha256": "f0a17a43c74d2fe5474fa2fd29c8f14799e777d7d75a2cc4d11c20a6e7b161c5"
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "path": "crt-confirmed.json",
+          "sha256": "1257d3de582829ff6725896055532d17338f859d6eabae3fc9ff8a9e95cf9c64",
+          "complete": true,
+          "core_sha256": "bbd699b5f9b7c51c18b349e778208ee5860cf6c5cf9f979e90614580cf42d011",
+          "runtime_sha256": "359d8ba88fb7e11217b48f01e64519f5c6ea202e87cadf72f0df4b3ef993708e",
+          "records": [
+            {
+              "case": "crt-confirmed-plain",
+              "argv": [
+                "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+                "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+                "build",
+                "D:\\Temp\\23c1b-paired\\cli\\control.xiao",
+                "-o",
+                "D:\\Temp\\23c1b-paired\\cli\\crt-confirmed-plain.exe",
+                "-O0",
+                "--json"
+              ],
+              "level": 0,
+              "passes": [],
+              "exit": 0,
+              "code": null,
+              "stage": null,
+              "response": {
+                "type": "result",
+                "request_id": "build-mxnhi6zd-bldnjt1s",
+                "operation": "build",
+                "exit_code": 0,
+                "exit_name": "success",
+                "diagnostics": [
+                  {
+                    "code": "X06-LIFETIME-005",
+                    "message_id": "x06.lifetime.dynamic_check",
+                    "severity": "warning",
+                    "span": {
+                      "start": 147,
+                      "end": 156
+                    },
+                    "params": {
+                      "reason": {
+                        "type": "text",
+                        "value": "值的具体类型需要运行时检查"
+                      },
+                      "value": {
+                        "type": "text",
+                        "value": "2"
+                      }
+                    },
+                    "message": "值 2 的生命周期需要运行时检查：值的具体类型需要运行时检查",
+                    "text": "值 2 的生命周期需要运行时检查：值的具体类型需要运行时检查"
+                  }
+                ],
+                "report": null,
+                "events": [],
+                "metrics": null,
+                "value": null,
+                "artifact": {
+                  "executable": "D:\\Temp\\23c1b-paired\\cli\\crt-confirmed-plain.exe",
+                  "llvm_ir_output": null,
+                  "toolchain_fingerprint": "xiao-fnv1a64-6836f6483b23a4d7",
+                  "uses_runtime": true,
+                  "runtime_components": [
+                    "rc",
+                    "value",
+                    "weak"
+                  ],
+                  "optimization_level": 0,
+                  "optimization_fingerprint": "xiao-llvm-fnv1a64-0806e538bd2d9be1",
+                  "optimization_backend": "clang",
+                  "xiao_passes_registered": false,
+                  "object_digest": "b7dae452bb13465562871501e39e0e8c35460c7a9a3387350d91d526aeb5d867",
+                  "artifact_runtime": {
+                    "object_format": "coff",
+                    "declared_components": [
+                      "rc",
+                      "value",
+                      "weak"
+                    ],
+                    "observed_components": [
+                      "rc",
+                      "value",
+                      "weak"
+                    ],
+                    "runtime_symbols": [
+                      "xiao_runtime_value_none",
+                      "xiao_runtime_value_release_strong",
+                      "xiao_runtime_value_release_weak"
+                    ],
+                    "unclassified_runtime_symbols": [],
+                    "dependencies": [
+                      "KERNEL32.dll",
+                      "VCRUNTIME140.dll",
+                      "api-ms-win-core-synch-l1-2-0.dll",
+                      "api-ms-win-crt-heap-l1-1-0.dll",
+                      "api-ms-win-crt-locale-l1-1-0.dll",
+                      "api-ms-win-crt-math-l1-1-0.dll",
+                      "api-ms-win-crt-runtime-l1-1-0.dll",
+                      "api-ms-win-crt-stdio-l1-1-0.dll",
+                      "bcryptprimitives.dll",
+                      "ntdll.dll"
+                    ],
+                    "diagnostic_symbols": [],
+                    "verification": "unverified-coff-exports"
+                  },
+                  "diagnostic_activation": null,
+                  "diagnostics_component": null,
+                  "runtime_config": null
+                }
+              },
+              "stdout_hex": "300a300a310a310a",
+              "stderr_hex": "",
+              "runtime_exit": 0
+            },
+            {
+              "case": "crt-confirmed",
+              "argv": [
+                "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+                "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+                "build",
+                "D:\\Temp\\23c1b-paired\\cli\\control.xiao",
+                "-o",
+                "D:\\Temp\\23c1b-paired\\cli\\crt-confirmed.exe",
+                "-O0",
+                "--json",
+                "-fla",
+                "--obf-seed",
+                "1"
+              ],
+              "level": 0,
+              "passes": [
+                "fla"
+              ],
+              "exit": 2,
+              "code": "X11-PROTOCOL-007",
+              "stage": "build",
+              "response": {
+                "type": "error",
+                "request_id": "build-mxnhihq2-xed6t1qw",
+                "error": {
+                  "code": "X11-PROTOCOL-007",
+                  "message_id": "x11.driver.native_build",
+                  "message": "混淆构建失败；本次未报告发布成功",
+                  "text": "混淆构建失败；本次未报告发布成功",
+                  "phase": "build",
+                  "next_step": null,
+                  "details": {}
+                },
+                "report": null,
+                "exit_code": 2
+              },
+              "old_preserved": true,
+              "no_new_ir": true,
+              "no_new_success_cache": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "case": "runtime (1A inherited)",
+      "status": "success",
+      "evidence": "../windows-runtime-variant.json",
+      "restored": "../windows-runtime-restored.json"
+    },
+    {
+      "case": "http",
+      "status": "failed",
+      "evidence": "../windows-http-1b/summary.json",
+      "diagnosis": "../windows-http-1b/diagnosis.json",
+      "linker_replay": "../windows-http-1b/link-replay.json"
+    },
+    {
+      "case": "rtti",
+      "status": "not_run",
+      "evidence": "../rtti-eh/status.json"
+    },
+    {
+      "case": "eh",
+      "status": "not_run",
+      "evidence": "../rtti-eh/status.json"
+    },
+    {
+      "case": "abi",
+      "status": "not_run",
+      "reason": "真实 ABI 配置不匹配全类别尚未覆盖；架构/摘要拒绝不能替代"
+    }
+  ],
+  "release_authorized": false,
+  "r4_closed": false
+}

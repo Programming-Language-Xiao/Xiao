@@ -1,0 +1,46 @@
+lld-link: error: undefined symbol: __declspec(dllimport) strcmpi
+>>> referenced by xiao_runtime_http.lib(ares_str.c.obj):(ares_strcasecmp)
+>>> referenced by xiao_runtime_http.lib(ares_str.c.obj):($LN13)
+
+lld-link: error: undefined symbol: __declspec(dllimport) strnicmp
+>>> referenced by xiao_runtime_http.lib(ares_str.c.obj):(ares_strncasecmp)
+>>> referenced by xiao_runtime_http.lib(ares_str.c.obj):($LN15)
+
+lld-link: error: undefined symbol: __declspec(dllimport) if_indextoname
+>>> referenced by xiao_runtime_http.lib(ares_getnameinfo.c.obj):(append_scopeid)
+>>> referenced by xiao_runtime_http.lib(ares_iface_ips.c.obj):(ares_os_if_indextoname)
+
+lld-link: error: undefined symbol: __declspec(dllimport) GetUnicastIpAddressTable
+>>> referenced by xiao_runtime_http.lib(ares_addrinfo_localhost.c.obj):($LN157)
+>>> referenced by xiao_runtime_http.lib(ares_addrinfo_localhost.c.obj):(ares_system_loopback_addrs)
+
+lld-link: error: undefined symbol: __declspec(dllimport) FreeMibTable
+>>> referenced by xiao_runtime_http.lib(ares_addrinfo_localhost.c.obj):($LN157)
+>>> referenced by xiao_runtime_http.lib(ares_addrinfo_localhost.c.obj):($LN157)
+>>> referenced by xiao_runtime_http.lib(ares_addrinfo_localhost.c.obj):(ares_system_loopback_addrs)
+>>> referenced 1 more times
+
+lld-link: error: undefined symbol: __declspec(dllimport) NotifyIpInterfaceChange
+>>> referenced by xiao_runtime_http.lib(ares_event_configchg.c.obj):($LN42)
+
+lld-link: error: undefined symbol: __declspec(dllimport) CancelMibChangeNotify2
+>>> referenced by xiao_runtime_http.lib(ares_event_configchg.c.obj):($LN42)
+>>> referenced by xiao_runtime_http.lib(ares_event_configchg.c.obj):($LN21)
+
+lld-link: error: undefined symbol: __declspec(dllimport) GetAdaptersAddresses
+>>> referenced by xiao_runtime_http.lib(ares_sysconfig_win.c.obj):(get_DNS_Windows)
+>>> referenced by xiao_runtime_http.lib(ares_sysconfig_win.c.obj):(get_DNS_Windows)
+>>> referenced by xiao_runtime_http.lib(ares_iface_ips.c.obj):(ares_iface_ips_enumerate)
+>>> referenced 1 more times
+
+lld-link: error: undefined symbol: __declspec(dllimport) GetBestRoute2
+>>> referenced by xiao_runtime_http.lib(ares_sysconfig_win.c.obj):(getBestRouteMetric)
+
+lld-link: error: undefined symbol: __declspec(dllimport) ConvertInterfaceLuidToNameA
+>>> referenced by xiao_runtime_http.lib(ares_iface_ips.c.obj):(ares_iface_ips_enumerate)
+
+lld-link: error: undefined symbol: __declspec(dllimport) ConvertInterfaceIndexToLuid
+>>> referenced by xiao_runtime_http.lib(ares_iface_ips.c.obj):(ares_iface_ips_enumerate)
+
+lld-link: error: undefined symbol: __declspec(dllimport) if_nametoindex
+>>> referenced by xiao_runtime_http.lib(ares_iface_ips.c.obj):(ares_os_if_nametoindex)
