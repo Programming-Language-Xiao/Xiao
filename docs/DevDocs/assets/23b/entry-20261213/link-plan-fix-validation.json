@@ -67,7 +67,7 @@
     "fix": "Preserve Budget::node OBF-007 directly during directory enumeration; I/O remains OBF-003",
     "macos_run": "49229234999",
     "macos_run_head": "7008ecc9",
-    "macos_status": "pending, central-owned; new revision requires redispatch",
+    "macos_status": "Failed (central report): Actual CLI control-O0-bcf OBF-003/unbound-driver-link-search; not a pass. Requires new revision redispatch.",
     "linux_previous_quick": "Historical prior revision 17 complete=true retained unchanged; this revision full library tests only",
     "tests": {
       "windows_full_lib": {
@@ -91,6 +91,52 @@
       "sha256": "fc1524e1e06b9fe68aa5ee0ab3dfd44fcab21ffe5ceaf4f8c8895bc8e3fd10f1",
       "core_sha256": "df0a9d533de81752dd553ee153c278e523088ad8d23516d29669286099388fb9",
       "CARGO_PROFILE_DEV_OPT_LEVEL": "1"
+    }
+  },
+  "darwin_lto_followup": {
+    "run_failure": "49229234999",
+    "head": "7008ecc9",
+    "reported_case": "control-O0-bcf",
+    "code": "X11-CLI-OBF-003",
+    "stage": "unbound-driver-link-search",
+    "cause_not_yet_confirmed_with_raw_plan": "Darwin -lto_library hint suspected",
+    "macos_verified": false,
+    "requires_redispatch": true,
+    "rule": "MachO only; absolute libLTO*.dylib hint is removed, never loaded; LTO still rejected",
+    "other_exceptions_added": false,
+    "workflow_diagnostic": "darwin-link-plan.stdout.log and darwin-link-plan.stderr.log; observation only",
+    "tests": {
+      "windows_full_lib": {
+        "passed": 91,
+        "ignored": 2
+      },
+      "linux_full_lib": {
+        "passed": 92,
+        "ignored": 4
+      },
+      "typescript_passed": 19,
+      "typecheck": true,
+      "fmt": true,
+      "clippy_D_warnings": true,
+      "actionlint": true
+    },
+    "quick": {
+      "windows": {
+        "complete": true,
+        "records": 17,
+        "summary": "windows-darwin-lto-quick.json",
+        "sha256": "ccfc52f791a6ecda1db1b74e6243362fd756417c29f4d983aa2944a544461ade"
+      },
+      "linux": {
+        "complete": true,
+        "records": 17,
+        "summary": "linux-darwin-lto-quick.json",
+        "sha256": "7c57cb884f1d9ee7b89fc14cb1723c2615b60e3d4e76eed5c1c52d2f6ec2368e"
+      }
+    },
+    "build_environment": {
+      "CARGO_PROFILE_DEV_OPT_LEVEL": "1",
+      "CARGO_BUILD_JOBS": "2"
     }
   }
 }

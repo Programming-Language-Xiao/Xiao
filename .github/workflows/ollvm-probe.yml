@@ -74,6 +74,10 @@ jobs:
         run: |
           set -euo pipefail
           python3 docs/DevDocs/assets/23b/entry-20261213/prepare-macos-product.py > "$OBF_RECEIPT/prepare.log" 2>&1
+      - name: Observe Darwin default driver plan
+        shell: bash
+        run: |
+          "$OBF_SDK/bin/clang" -### -nostdlib -x c /dev/null -o "$OBF_RECEIPT/darwin-plan.out" > "$OBF_RECEIPT/darwin-link-plan.stdout.log" 2> "$OBF_RECEIPT/darwin-link-plan.stderr.log" || true
       - name: Build this checkout and its Runtime sequentially
         shell: bash
         run: |

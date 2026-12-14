@@ -75,3 +75,5 @@ R6–R9最终回归：Windows/WSL实际CLI quick各17项complete=true，固定ll
 链接计划追加修复：固定SDK复现显式ignored并单独执行成功；裸库搜索/框架/响应文件拒绝，Windows/WSL实际对象计划均单条固定linker，macOS仍待dispatch。详见[r6-r9-fixes.md](r6-r9-fixes.md)追加段落。
 
 链接计划追加修复最终回归：Windows/WSL优化开发核心实际quick各17项complete=true；未优化debug身份deadline拒绝另存，不改限额。详见[最终回执](link-plan-fix-validation.json)。macOS本修订未执行，待重新dispatch。
+
+Darwin-lto提示修复：run49229234999保留为CLI矩阵失败历史；仅Mach-O绝对libLTO*.dylib提示严格验证后剥离，LTO禁用/绑定不变。workflow新增原始计划诊断，macOS仍待本修订重新dispatch。详见[r6-r9-fixes.md](r6-r9-fixes.md)。

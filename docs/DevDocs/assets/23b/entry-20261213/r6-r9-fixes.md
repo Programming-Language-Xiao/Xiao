@@ -55,3 +55,13 @@ macOS本批仍待中枢重新dispatch；run49217932087由中枢回填，不计�
 macOS run49229234999（HEAD7008ecc9）仍按中枢pending记录，不计本修订通过；本修订后仍须重新dispatch。独立复核结论保持：R1/R6/R9 closed，R2/R3/R7/R8 partial，R4/R5 remains；实现者不自行改签复核结论。release_ready=false。
 
 R10最终验证：Windows全库90通过/2忽略，WSL全库91通过/4忽略，相关clippy -D warnings及fmt通过。Windows本修订真实CLI quick [windows-r10-quick.json](windows-r10-quick.json)为17项complete=true；WSL上一轮quick摘要SHA256未变，本次未重新运行WSL quick，不将其冒充本修订实跑。测试原始日志：[Windows](r10-windows-tests.log)、[WSL](r10-linux-tests.log)。摘要/核心SHA256记录在link-plan-fix-validation.json的r10_followup，旧证据字段保留历史。docs/usedocs/layout/diff通过。macOS仍pending且需本修订重新dispatch；不宣称发布就绪。
+
+## Darwin -lto_library 提示剥离（待真机复验）
+
+中枢报告macOS run49229234999/HEAD7008ecc9在Actual CLI矩阵的control-O0-bcf返回OBF-003/unbound-driver-link-search；保留为失败/诊断历史，不能计作通过。可能的Darwin驱动-lto_library误拒仍须新原始计划确认，不将推测写成真机定位已证实。
+
+Mach-O计划现在仅识别精确-lto_library后接值、或-lto_library=值：值必须为绝对路径、文件名大小写精确匹配libLTO*.dylib；满足后整个提示从执行参数剥离，不读取/加载该文件。非Mach-O、相对/错名/缺值保持OBF-003/unbound-driver-link-search；其他-lfoo仍拒绝。全部输入的bitcode/LTO拒绝不变，剥离仅删除未进入身份的插件提示，不启用LTO或放宽内容绑定。单测覆盖两种合法形式、非Mach-O、相对/错名/缺值及其他-l。
+
+已注册ollvm-probe.yml在prepare后新增独立观测步骤：固定clang -### -nostdlib -x c /dev/null，stdout/stderr分别保存darwin-link-plan.*.log，失败容忍且随既有receipt artifact上传。此命令输入源码，可能同时打印编译和链接命令；仅作诊断，不作为产品单命令计划执行。产品仍传已生成对象，严格唯一固定linker命令；未知项不新增例外。本机无Darwin实际计划，未额外剥离其他参数。actionlint、fmt、TS19测试/类型检查通过；Windows全库91通过/2忽略，WSL92通过/4忽略，相关clippy通过。macOS必须本修订后由中枢重新dispatch，尚未验证TBD/ld64成功路径。
+
+Darwin提示剥离最终回归：本修订Windows、WSL实际CLI quick各17项complete=true，原始逐项摘要为[Windows](windows-darwin-lto-quick.json)、[WSL](linux-darwin-lto-quick.json)，三样本stdout/stderr/exit等价、seed/cache/身份及R1/故障保旧均通过。全库原始日志：[Windows](darwin-lto-windows-tests.log)、[WSL](darwin-lto-linux-tests.log)。最终摘要SHA256见link-plan-fix-validation.json/darwin_lto_followup。macOS仍待中枢本修订后dispatch；失败run49229234999不计通过，其他未知Darwin参数无新增例外。

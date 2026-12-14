@@ -36,9 +36,29 @@ pub(crate) fn arguments(
     }
     let mut result = Vec::new();
     let mut skip = false;
-    for arg in plans.remove(0).into_iter().skip(1) {
+    let mut args = plans.remove(0).into_iter().skip(1);
+    while let Some(arg) = args.next() {
         if skip {
             skip = false;
+            continue;
+        }
+        // All admitted inputs reject bitcode/LTO. Darwin's plugin hint is removed,
+        // never loaded or treated as a bound input or an instruction to enable LTO.
+        if arg == "-lto_library" || arg.starts_with("-lto_library=") {
+            let value = if arg == "-lto_library" {
+                args.next()
+                    .ok_or_else(|| failure(3, "unbound-driver-link-search"))?
+            } else {
+                arg["-lto_library=".len()..].to_owned()
+            };
+            let path = Path::new(&value);
+            let valid_name = path
+                .file_name()
+                .and_then(|s| s.to_str())
+                .is_some_and(|s| s.starts_with("libLTO") && s.ends_with(".dylib"));
+            if format != ObjectFormat::MachO || !path.is_absolute() || !valid_name {
+                return Err(failure(3, "unbound-driver-link-search"));
+            }
             continue;
         }
         let lower = arg.to_ascii_lowercase();
@@ -146,6 +166,52 @@ mod tests {
         );
         assert!(quoted_tokens("\"tool\" unquoted").is_err());
         assert!(quoted_tokens("\"unfinished").is_err());
+    }
+    #[test]
+    fn darwin_lto_hint_is_stripped_only_with_absolute_lib_lto_path() {
+        let linker = std::env::current_exe().unwrap();
+        let escaped = linker.to_string_lossy().replace('\\', "\\\\");
+        let library = std::env::temp_dir().join("libLTO.23.dylib");
+        let library = library.to_string_lossy().replace('\\', "\\\\");
+        for hint in [
+            format!("\"-lto_library\" \"{library}\""),
+            format!("\"-lto_library={library}\""),
+        ] {
+            let plan = format!("\"{escaped}\" {hint} \"-dead_strip\"");
+            assert_eq!(
+                arguments(&plan, &linker, &[], ObjectFormat::MachO).unwrap(),
+                ["-dead_strip"]
+            );
+            for format in [ObjectFormat::Elf, ObjectFormat::Coff] {
+                assert!(arguments(&plan, &linker, &[], format).is_err());
+            }
+        }
+        for hint in [
+            "\"-lto_library\"",
+            "\"-lto_library=\"",
+            "\"-lto_library\" \"libLTO.dylib\"",
+            "\"-lto_library=/usr/lib/other.dylib\"",
+            "\"-lfoo\"",
+        ] {
+            let error = arguments(
+                &format!("\"{escaped}\" {hint}"),
+                &linker,
+                &[],
+                ObjectFormat::MachO,
+            )
+            .unwrap_err();
+            assert!(
+                matches!(
+                    error,
+                    crate::CodegenError::Obfuscation {
+                        code: "X11-CLI-OBF-003",
+                        stage: "unbound-driver-link-search",
+                        ..
+                    }
+                ),
+                "{error:?}"
+            );
+        }
     }
     #[test]
     fn search_inputs_and_multiple_or_compiler_commands_fail_closed() {
