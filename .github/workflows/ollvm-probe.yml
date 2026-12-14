@@ -106,7 +106,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$OBF_RECEIPT/http"
-          python3 docs/DevDocs/assets/23c/entry-20261214/r4/probe-http-cli.py --repo "$GITHUB_WORKSPACE" --core "$CARGO_TARGET_DIR/debug/xiao-core" --runtime "$CARGO_TARGET_DIR/release/libxiao_runtime.a" --http "$CARGO_TARGET_DIR/release/libxiao_runtime_http.a" --sdk "$OBF_SDK" --manifest "$GITHUB_WORKSPACE/core/rust/crates/xiao-codegen-llvm/src/obfuscation/macos.json" --work "$OBF_WORK/http" --receipt "$OBF_RECEIPT/http" --summary "$OBF_RECEIPT/http.json" > "$OBF_RECEIPT/http-probe.stdout.log" 2> "$OBF_RECEIPT/http-probe.stderr.log"
+          python3 docs/DevDocs/assets/23c/entry-20261214/r4/probe-http-cli.py --timeout-server --repo "$GITHUB_WORKSPACE" --core "$CARGO_TARGET_DIR/debug/xiao-core" --runtime "$CARGO_TARGET_DIR/release/libxiao_runtime.a" --http "$CARGO_TARGET_DIR/release/libxiao_runtime_http.a" --sdk "$OBF_SDK" --manifest "$GITHUB_WORKSPACE/core/rust/crates/xiao-codegen-llvm/src/obfuscation/macos.json" --work "$OBF_WORK/http" --receipt "$OBF_RECEIPT/http" --summary "$OBF_RECEIPT/http.json" > "$OBF_RECEIPT/http-probe.stdout.log" 2> "$OBF_RECEIPT/http-probe.stderr.log"
       - name: Real opt fault processes, separate from product admission
         shell: bash
         run: |
