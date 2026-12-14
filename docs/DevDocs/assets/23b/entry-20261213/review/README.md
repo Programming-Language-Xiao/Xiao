@@ -1,5 +1,7 @@
 # 23B-REVIEW 独立复审
 
+> **最新：23B-2 / HEAD `2c7fc8eb8f363d55c26e905e37d8da12b9a3cbcb`**。R1 closed，R2/R3 partially_closed，R4/R5 remains；新增 R6 high（已用固定 lld 复现脚本 -l 解析与绑定不一致）、R7 medium（TAPI 仅前缀准入）、R8 medium（无界库存/脚本处理）、R9 low（rustc 标记解析不严格）。结论仍 restricted_handoff_to_23c；full_23b_acceptance=false，release_authorized=false。Windows/Linux 有新增真实 CLI FLA quick 成功证据；macOS run `49217932087` 仅按中枢给定 **pending，不计通过**。以下历史段落不覆盖本轮增量，最新判断见文末。
+
 > **同会话增量复核（2026-12-14）**：当前 reviewed_head 为 `cf32c3ddf38f1a3ad0983389777fa5b0ffab610c`，复核 `a5a4054d506ec3c5fdd9948d52a6df3341070cc5` 与 `cf32c3dd`。结论仍为 **restricted_handoff_to_23c**，full_23b_acceptance=false、release_authorized=false。R1 closed；R2 partially_closed；R3 partially_closed（受信本地范围内书面接受残余 high，并非技术消除）；R4/R5 remains。最新详细判断见文末“同会话整改复核增量”；下文原审查段落及行号保留为 dc030c73 历史，不应当作当前未整改代码。
 
 日期：2026-12-14。审阅者：本次独立 Codex 23 复审会话；未参与此前实现，不代签具名法律/发布责任人。审查 HEAD `dc030c73de1c7fe6f48a68c5eb88188da77d92ff`，开始时工作区干净。仅新增本 review 目录，不修改产品、测试、契约、锁或 registry，不 commit/push。
@@ -111,3 +113,57 @@ macOS `49196489860` 失败/flaky 由中枢给定背景及归档夹具修复材�
 R4 remains：当前 R2 加严后成功构建尚未复验，全部工具/SDK/CRT/Runtime/补丁物料成功 miss/hit、产品接纳配套故障插件后的端到端矩阵、逐类 ABI/CRT/RTTI/EH、并发/中断/断电仍缺。R5 remains：236/282 来源不可证、来源签收0/282；R3 的环境接受不扩大来源接受，更不代替签名、许可与发布复核。
 
 结论仍 restricted_handoff_to_23c。R1 已闭合；R2 内容绑定实现有实质改善，但在新成功/缓存/默认库边界证据到齐前不可完整闭合；R3 以明确受信范围接受残余风险，不能记作技术修复。HTTP/TLS/取消/drain、正式性能/资源基线、有效 SUB 与最终机器码判据、签名来源闭包等原缺项不变。full_23b_acceptance=false，release_authorized=false。
+
+## 23B-2 当前 HEAD 独立复核增量
+
+本轮当前 HEAD 为 `2c7fc8eb8f363d55c26e905e37d8da12b9a3cbcb`，对照父提交与当前实现，另确认上次报告由 `b205e1de` 提交；review.json 保留首轮和 cf32c3dd 轮快照。开始工作区干净，本轮仅写 review 报告/核验日志，未改产品、冻结或接受记录，不 commit/push。
+
+### CLI rustc 探针
+
+index.ts 新调用受 `command.obfuscation !== undefined && runtime_library !== null` 保护，普通构建不调用、不更改原 native_static_libraries 请求字段。选择已发现的 rustc，以无 shell execFile 在独占 tmpdir 编译固定源码 staticlib，参数为 --crate-type=staticlib、--print=native-static-libs、--target、-o；当前三种批准宿主的 triple 与 ProtocolClient 使用 hostTarget 一致。它硬编码 OS→架构映射而不是复用 hostTarget：不支持的 Linux ARM64/macOS x64 等不宜据此外推，核心固定 host 准入仍应拒绝。未开启额外优化/自定义 rustc 参数，探测用于获得平台 Runtime 系统库清单，不是重新证明现成 Runtime 的构建 flags 身份。
+
+探针缺 rustc、非零、30s timeout、1MiB 输出上限、空清单/非法 token 均抛错，executeBuild catch 将混淆错误稳定映射 OBF-003/固定中文，不回显第三方 stdout/stderr 或临时路径；finally rm 清理源码和产物，成功/失败/空清单单测独立重跑通过。取消信号未传入新探针，execFile 超时并非完整进程树收割证明；本轮不签取消/探针子进程泄漏全覆盖。传入 env 为受信本地调用环境，不是固定工具清单沙箱；rustc 本身未进入工具 SHA256 清单，最终 native 库实际字节绑定提供后续防线，不能把 rustc 探测说成已通过固定供应链验证。
+
+**R9 / low**：parseNativeLibraries 使用 includes 找第一行标记，没有锚定 canonical rustc note，也没有拒绝多个冲突 marker。例如 `unrelated text native-static-libs: -lc` 会被接受；空列表不会被接受，token 白名单不允许路径、@、额外未知开关，故不是任意参数透传。受信 rustc 假设下风险有限，但“拒绝伪造/多义输出”的断言不足。建议唯一、完整行解析并测试冲突行；不单独阻断候选推进。
+
+### 核心链接绑定与 R2 进展
+
+native -l、MSVC name.lib、/defaultlib:name 正规化后解析，保留顺序/重复；解析结果以绝对文件名传给链接器，同优先级不同 canonical 路径拒绝，缺失拒绝。Windows 大小写由实际文件系统解析，/nodefaultlib 与未知开关不进入 library_name 支持集合。直接存在的相对 .lib 路径保守拒绝，避免相对当前目录文件冒充固定库。canonical 同一文件去重合理，不等于接受两个不同物料。
+
+新增 GNU 脚本严格语法实际允许：块注释、单个 GROUP 或 INPUT、最多一层 AS_NEEDED，另有精确 OUTPUT_FORMAT(elf64-x86-64) 前导例外；不接受 SEARCH_DIR/OUTPUT/TARGET/INCLUDE/PROVIDE、赋值、变量、通配符、-l:、相对目录路径。相对纯文件名在全部清单目录找唯一 canonical；绝对路径直接读取，**不要求属于清单目录**，绝对路径内的 `..` 也未禁止，但读取的是该实际解析文件且参与递归哈希，不能误写为“所有绝对引用都必须在清单根内”。32 层引用深度和 canonical 活跃栈防环，thin archive 经 reject_native 拒绝。不是全 GNU 语法实现；脚本仍原样传给链接器，其内部引用没有重写为已绑定的绝对路径。
+
+**R6 / high / 确认的新不一致，阻断完整 R2/23B 签收**：resolve_library 先遍历所有目录找 .so，再找所有 .a；固定 lld 对脚本内 -l 按目录顺序查找，先目录里的 archive 可以胜过后目录的 shared。本轮在 WSL 用当前 manifest 的固定 ld.lld/clang/llvm-ar 和临时无害文件独立复现：目录 A 有 libreview.a，目录 B 有 libreview.so，脚本 GROUP(-lreview)，-L A -L B；`--trace -u review_symbol` 实际读取 **A/libreview.a(item.o)**，绑定策略却选择 **B/libreview.so**。见 [复现脚本](logs/23b2-link-search.py)与[实际日志](logs/23b2-link-search.log)。临时文件自动清理，未改系统工具/库。首次无未定义符号时 trace 为空，不能作结论；最终加显式符号需求后获得上述真实选择记录。
+
+对顶层 -l，因为已改绝对路径，这个优先级差别是产品固定选择规则；但对**仍保留在原脚本内的 -l**，它导致逐引用 identity 与实际链接物料不一致。库存哈希覆盖清单目录内普通文件，降低了直接字节变化漏记风险，不能修复实际选择了另一个脚本时其清单外递归依赖未被 visit 的问题。尚未复现完整产品缓存错误/安全利用，不能把这一条件风险写成已成功攻破；实际 lld 搜索差异本身已确认。建议把脚本引用物化成绝对绑定计划或严格对齐实际搜索并验证 argv/trace，且覆盖跨目录 .a/.so、脚本相对目录/CWD、默认搜索路径。当前 quick 的固定 WSL 库集成功不能证明所有允许输入的一致性。
+
+### TAPI 准入与接受边界
+
+用户本轮授权明确允许 macOS TAPI .tbd 作为内容绑定输入并披露系统 dylib 残余。实现确实哈希完整 stub 字节并将顶层输入作为绝对路径；identity residual 明确写“install-name system dylib not hashed; relies on OS and trusted local assumption”，没有声称实际系统 dylib 字节闭包完成。该有限接受不等于来源/签名发布接受，原 r3-acceptance.json 未改。
+
+**R7 / medium / 准入验证缺口，阻断 TAPI 边界签收**：bind 只做 `bytes.starts_with(b"--- !tapi-tbd")`，不校验扩展名、平台、合法 tag/YAML schema、架构/target、install-name 是否系统路径；`--- !tapi-tbdNOT_A_SCHEMA` 加任意文本也走接受分支，GNU 严格脚本语法被绕过。现有单测只证明前缀样本被接受并记录 residual，不证明是合法 TAPI。实际链接器可能拒绝非 TAPI，因此**未证明非 TAPI 文本成功发布**；问题是产品将未验证文本标成“系统 dylib”接受边界，超出了仅接受合法 macOS 系统 TAPI 的可证明范围。应限制宿主/输入种类，验证 schema 与 install-name 范围，或以受控合法 stub 清单明确准入；不能由首行前缀推断系统信任。
+
+### 启动顺序、清单和发布前复核
+
+Linux before=[Scrt1.o,crti.o,crtbeginS.o]，after=[crtendS.o,crtn.o]，绝对路径固定为 WSL GCC15 与 x86_64-linux-gnu 目录。生成对象→before→Runtime/HTTP→rustc native/extra→after；各组 bind 后入 before/after 身份，发布前 link_identity 重算包括这些组和递归依赖，-nostdlib 保留。Windows before/after 空，原 native 顺序不动，extra link_inputs 按清单顺序追加 legacy_stdio_definitions、vcruntime、ucrt、bcrypt、advapi32 绝对 .lib；每项实际内容进入身份，不只哈希名字。/NODEFAULTLIB 保留。尚无完整默认库指令/归档成员/所有平台加载传递依赖证明。
+
+macOS prepare 由 xcrun --show-sdk-path 获取实际 SDK，写 SDK/usr/lib；逐项 is_file 检查 crt1.o/crti.o/crtn.o，存在才按 before/after 加入，缺失不猜测。startup-object-probe.json 记录 SDK、每个候选路径、exists、存在时 SHA256 和分组；finalize-probe 的 rglob 物料清单会包含该文件，具备审计结构。这里没有硬编码 runner 临时路径，也没有声明旧 SDK 必然有 crt。**本轮没有实际 macOS startup-object-probe.json 实物**，只有生成逻辑，不计真机存在性/链接通过。对 Linux 路径一致性的证据是实际 quick2 与 EXE 身份摘录，不能外推别的发行版/GCC版本。
+
+directory_identity 仍仅从显式 manifest 目录开始，现递归真实目录且排序，symlink 目录不递归、symlink 常规文件哈希解析后字节；普通特殊文件拒绝，symlink 到缺失/目录/特殊目标可能被跳过，不属于完整目录对象身份。实际选中的文件还由 bind 另读/哈希，不能把“跳过符号链接目录”说成“全闭包证明”。
+
+**R8 / medium / 资源边界未闭合**：库存递归没有深度/条目/累计字节预算，文件整体 fs::read；脚本虽有32层深度却无全局引用节点/字节预算，重复分支可重复遍历。路径准入不确保 regular file，直接脚本绝对引用特殊文件存在阻塞读取可能；本轮未创建特殊文件/未执行阻塞复现。以上同步工作不由 process::run deadline 中断，之后的 deadline 检查只能延后拒绝，不能证明300s一次构建硬上界。受信本地前提限制恶意输入，但真实大 SDK 库存成本仍要测量；建议特殊文件明确拒绝并为库存/脚本计量限额。这不应被写成性能已验收。
+
+### 实际证据和独立复验
+
+独立审查 probe-cli.py：确实 subprocess 启动 bun/main.ts 的 xiao build，随后运行 EXE，比较 plain 的 stdout/stderr/exit，读取内嵌身份和 seed/cache，失败预置旧 EXE 并检查无新 IR/成功缓存。windows-23b2-quick2/quick3 与 linux-23b2-quick2 均 scope=actual-xiao-build-cli、complete=true、17行；本轮逐字段重算三样本 FLA 的完整输出/退出码相等、identity_readback=true，同 seed 完整EXE相同/hit、seed2/max不同/miss、源码变更miss/恢复hit，拒绝旧字节/无新IR/缓存断言均一致。不是只采信 complete 字段。摘要不保留每次原始 argv/进程日志，不能独立从摘要证明所有进程真的执行；脚本实现、分平台 core/Runtime摘要及已有执行记录构成有限证据，本轮未再跑会改插件的 quick 故障注入。
+
+linux-23b2-link-identity.json 的 before=3/after=2，gcc_s/libm/libc 下均有实际引用摘要；exe SHA256 与该次 quick 控制流产物的关联由归档摘录说明，本轮没有重新从原 EXE 读回/逐项拿系统文件重哈希，不能称重新验证整个系统库闭包。该证据弥补“没有成功构建”的前轮缺口，**不弥补 R6 的通用搜索一致性缺口**。
+
+本轮独立跑 Windows Rust 混淆相关 **20 passed/2 child fixtures ignored**，TS native-libraries+parser+commands **31 passed/273 assertions**；见 [Rust 日志](logs/23b2-codegen.log)、[TS 日志](logs/23b2-ts.log)、[核验摘要](logs/23b2-verification.json)。普通构建新增逻辑受条件保护且这些测试通过，不外推三平台完整普通构建回归。quick 仅三样本O0 FLA及seed/cache/拒绝，不升级为多pass或O0–O3全矩阵；budget 的 bcf+fla 拒绝仍为拒绝。
+
+macOS 产品探针 **run49217932087 / HEAD2c7fc8eb：pending**，只按中枢本轮给定状态，不查询或推断完成，不计通过。此前 run 的成功不能替代本提交 TBD/启动对象/nostdlib 真机结果。
+
+### 新状态与建议
+
+R1 closed（未放宽辅助IR拒绝）；R2 partially_closed（Windows/Linux CLI成功路径及内容身份有新证据，但 R6 high 搜索不一致阻止关闭）；R3 partially_closed（受信本地书面接受继续有效，非技术消除，TAPI系统dylib残余按本轮授权披露）；R4/R5 remains。新增 R6 high 为明确整改项，R7/R8 medium 分别阻断相应输入/资源边界签收，R9 low 建议收紧。
+
+保持 restricted_handoff_to_23c：可继续受限整改/探针，不是完整23B验收。先修脚本绑定与实际搜索一致性、明确合法系统TAPI准入，再补macOS结果和全物料cache/接纳身份后故障端到端。HTTP/TLS/取消/drain、多pass/三平台完整矩阵、正式性能、签名/来源许可/断电并发发布仍未闭合。full_23b_acceptance=false、release_authorized=false；不发布，不扩大236/282来源风险接受。

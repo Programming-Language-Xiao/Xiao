@@ -1,0 +1,73 @@
+{
+  "head": "2c7fc8eb8f363d55c26e905e37d8da12b9a3cbcb",
+  "checks": {
+    "windows-23b2-quick2.json": {
+      "sha256": "f46dd71e4cb2d5cdc9e9799205c5f6c6155ce7fd1782aee2031473d9c6536710",
+      "assertions_consistent": true,
+      "rows": 17,
+      "core_sha256": "2bce227d5285971e806579d1e663d109a577e982d1d06bc774e1cf5520a5693b",
+      "runtime_sha256": "359d8ba88fb7e11217b48f01e64519f5c6ea202e87cadf72f0df4b3ef993708e"
+    },
+    "windows-23b2-quick3.json": {
+      "sha256": "edbc9dce7017a5b8a2b25e1584f26cd6369578e1f9dc4527155a109e369f0d4f",
+      "assertions_consistent": true,
+      "rows": 17,
+      "core_sha256": "86b1981c503ff5aeceeb8e6d0ca59bd75454e2a4894047797e70f645a1cdd7e5",
+      "runtime_sha256": "359d8ba88fb7e11217b48f01e64519f5c6ea202e87cadf72f0df4b3ef993708e"
+    },
+    "linux-23b2-quick2.json": {
+      "sha256": "35550f3b1192740a8fb6aaf7d84c711aab34623f22e1c428fcdf79d9e79212fd",
+      "assertions_consistent": true,
+      "rows": 17,
+      "core_sha256": "fc373127785166d7b6ee62532bd3212c3b22002934cc7605b965decf67bdeb2f",
+      "runtime_sha256": "f48d50cfc50aa589ef3412a371612b92d0db252a9aa3bef3acca5ca88a4db64b"
+    },
+    "linux_identity": {
+      "sha256": "bb766fb4cc9ff569c4504362137b04b219f5dd92c034dbdc3efe0b3d19915fca",
+      "startup_counts": [
+        3,
+        2
+      ],
+      "recursive_reference_records_present": true,
+      "scope": "archived excerpt, not independently re-read original executable"
+    }
+  },
+  "source_digests": {
+    "cli/ts/src/platform/native-libraries.ts": "7ef5d0d883625985ff98069e08938e74754199f10d9a2e6a46fc329eeb99f7af",
+    "cli/ts/src/commands/index.ts": "1463398326bee15a92c66a282707b2486f76e5b98ff6756d49d60d8d042b89bc",
+    "core/rust/crates/xiao-codegen-llvm/src/obfuscation/inputs.rs": "f80f1db4fc87aa0cf6a0c980afa112ab59ef0b4fca4868b4c101c30c73c83a86",
+    "core/rust/crates/xiao-codegen-llvm/src/obfuscation/link_text.rs": "3e369b49db54a27365a08ce51398689e54351144ee2660739f9d5437fff7ec06",
+    "core/rust/crates/xiao-codegen-llvm/src/obfuscation/tools.rs": "e527299c998b916eea674d72908f4513fc2e238d5d1d78765c1159fef5394d17",
+    "core/rust/crates/xiao-codegen-llvm/src/obfuscation.rs": "6523446742ec131d33756d515def361cfc3d165d6c45ca9cdeb6c91711e47bc2",
+    "core/rust/crates/xiao-codegen-llvm/src/toolchain.rs": "36fffe9417d3734bf4df76406afe9b1ec94e76be15b440a848f90857d47e1f85",
+    "core/rust/crates/xiao-codegen-llvm/src/obfuscation/linux.json": "d71801668de376c2c6d93089501bc24d834fcf2cff4bf2bd6c74e321c86b736c",
+    "core/rust/crates/xiao-codegen-llvm/src/obfuscation/windows.json": "4bb620f6cdb40ef59dd1f91f6be9f642bacf08886ec79cab51995671c5a33078",
+    "docs/DevDocs/assets/23b/entry-20261213/prepare-macos-product.py": "592a40845f7a150ce5638876aee09a10d59e002e9191ab5eaba01984c4b0fe10"
+  },
+  "independent_tests": {
+    "windows_codegen_obfuscation": {
+      "passed": 20,
+      "ignored_child_fixtures": 2,
+      "log": "23b2-codegen.log"
+    },
+    "ts": {
+      "passed": 31,
+      "assertions": 273,
+      "log": "23b2-ts.log"
+    }
+  },
+  "independent_linker_reproduction": {
+    "log": "23b2-link-search.log",
+    "pinned_lld": true,
+    "actual_trace_selects_first_directory_archive": true,
+    "binder_policy_selects_later_shared_object": true,
+    "product_end_to_end_cache_mismatch_reproduced": false
+  },
+  "macos": {
+    "run": "49217932087",
+    "head": "2c7fc8eb8f363d55c26e905e37d8da12b9a3cbcb",
+    "status": "pending",
+    "source": "central/user only",
+    "counted_as_pass": false
+  }
+}
