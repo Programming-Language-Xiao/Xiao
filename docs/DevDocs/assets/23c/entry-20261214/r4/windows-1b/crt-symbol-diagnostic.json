@@ -1,0 +1,13 @@
+{
+  "scope": "independent symbol diagnostic only; CLI result separately in crt-confirmed.json",
+  "argv": [
+    "D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/lld-link.exe",
+    "/entry:main",
+    "/subsystem:console",
+    "D:\\Temp\\23c1b-paired\\crt-symbol-probe.obj",
+    "D:\\Temp\\23c1b-paired\\empty-ucrt.lib",
+    "/out:D:\\Temp\\23c1b-paired\\crt-symbol-probe.exe"
+  ],
+  "exit": 1,
+  "empty_crt_sha256": "f0a17a43c74d2fe5474fa2fd29c8f14799e777d7d75a2cc4d11c20a6e7b161c5"
+}

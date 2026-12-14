@@ -1,0 +1,507 @@
+{
+  "schema_version": 1,
+  "llvm": "23.1.7",
+  "host": "windows-x86_64",
+  "source_commit": "fd20aaf2f8a14097b16552c0f8d7422cbe6105f1",
+  "source_tree": "c18e4bc9fc2b770f7957dbbedddb15b32c7910ed",
+  "source_manifest_sha256": "7df20a09919dd8ad86fdc7f5bbcf6deebbfb54d9630d2a7620241aaa79e28c3e",
+  "patches": [
+    "f54a85cd868fb7717d25e1a6ca3d8bac07d86aeefbcb05634dd78cc321ae6c2b",
+    "59848628553611302b3f3517b2670538698e99ebe2517389e9d236c1f8e5e329"
+  ],
+  "abi": "UCRT64;RTTI=ON;EH=OFF;MSVC-backend",
+  "files": [
+    {
+      "role": "opt",
+      "path": "D:/Program Dev/msys64/ucrt64/bin/opt.exe",
+      "sha256": "60d43cb8f7e6110cac88a988e3f0c1ea89963e1d9614e3e517de94ecf6fb6a53"
+    },
+    {
+      "role": "plugin",
+      "path": "D:/Temp/xiao-23b-observer-build/Obfuscator.dll",
+      "sha256": "b3ac7b56d0bbf2585c8098af675250283c8557e5e6637fe903eb53b19b90f3ea"
+    },
+    {
+      "role": "clang",
+      "path": "D:\\Temp\\23c1b-paired\\linker-sdk\\bin\\clang.exe",
+      "sha256": "91be9fca29b5750b4e407f530cc81b4f29783721a1818fdd14a288c78ef164d8"
+    },
+    {
+      "role": "llvm-as",
+      "path": "D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/llvm-as.exe",
+      "sha256": "4c31c0089d7acccd518e860211d20a714be6f6c7d2a3656e92d1b889c7fd77c9"
+    },
+    {
+      "role": "llc",
+      "path": "D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/llc.exe",
+      "sha256": "4d15eb965545a7f487936ac9597c4476830663f36331e01aa7b629d400d8a7c8"
+    },
+    {
+      "role": "linker",
+      "path": "D:\\Temp\\23c1b-paired\\linker-sdk\\bin\\lld-link.exe",
+      "sha256": "27c4a9ecb33114d8addafbb9307392a1a4a27c2f2a3e41033786081c8aa7e8f2"
+    },
+    {
+      "role": "sdk-config",
+      "path": "D:/Program Dev/msys64/ucrt64/lib/cmake/llvm/LLVMConfig.cmake",
+      "sha256": "117a60017d050c955ca4ce7e3798a09f2adc350028f14ed4902067368bcac40e"
+    },
+    {
+      "role": "dependency",
+      "path": "D:/Program Dev/msys64/ucrt64/bin/edit.dll",
+      "sha256": "4a52a91d0c5c3bad66c3512e23c78229615bc555c9d4ae41c8531b0effa1f953"
+    },
+    {
+      "role": "dependency",
+      "path": "D:/Program Dev/msys64/ucrt64/bin/libarchive-13.dll",
+      "sha256": "862e1d2ed6c4adf86d60e0c2f08a16c2a49d015a49775f402698511258ac44d8"
+    },
+    {
+      "role": "dependency",
+      "path": "D:/Program Dev/msys64/ucrt64/bin/libasprintf-0.dll",
+      "sha256": "fbc44a3471e250ac170cd8f104c84d225db2a8e9120632431031f2b9615c3ee6"
+    },
+    {
+      "role": "dependency",
+      "path": "D:/Program Dev/msys64/ucrt64/bin/libb2-1.dll",
+      "sha256": "01bbf64090367d511f41d9fc8f34c557f61d4a227b7c9e47ce04052cbfdc3e7d"
+    },
+    {
+      "role": "dependency",
+      "path": "D:/Program Dev/msys64/ucrt64/bin/libbrotlicommon.dll",
+      "sha256": "7b0047dc16dd92a7932124dfd5a6e698d342f533a15d37d61f710def66091436"
+    },
+    {
+      "role": "dependency",
+      "path": "D:/Program Dev/msys64/ucrt64/bin/libbrotlidec.dll",
+      "sha256": "c4c987a01597ddf969d93023f933f999a20f285588b0decb4deeb780c9e9cdf8"
+    },
+    {
+      "role": "dependency",
+      "path": "D:/Program Dev/msys64/ucrt64/bin/libbrotlienc.dll",
+      "sha256": "03f9a82d293caf5b4065a9641dd5309e27aefc5c8111eeec25f906e47ec6c934"
+    },
+    {
+      "role": "dependency",
+      "path": "D:/Program Dev/msys64/ucrt64/bin/libbz2-1.dll",
+      "sha256": "1790bf6473c9d48db14c1f0ee8124142327556d281299ea2a72ee361118ee01a"
+    },
+    {
+      "role": "dependency",
+      "path": "D:/Program Dev/msys64/ucrt64/bin/libcharset-1.dll",
+      "sha256": "cd078e8ff8690fcc89e7666111bf81afcbd1d065724f8197b56cf1b338683c63"
+    },
+    {
+      "role": "dependency",
+      "path": "D:/Program Dev/msys64/ucrt64/bin/libclang-cpp.dll",
+      "sha256": "d2ef2687566632dbd1db35fb86a75e56475836a660c6d2ce59c33b6a39712f66"
+    },
+    {
+      "role": "dependency",
+      "path": "D:/Program Dev/msys64/ucrt64/bin/libclang.dll",
+      "sha256": "ce0a8ad442a1fadeeb84b9e245bdfe4612805b027e419c8acb7cadcfcdb533a7"
+    },
+    {
+      "role": "dependency",
+      "path": "D:/Program Dev/msys64/ucrt64/bin/libcppdap.dll",
+      "sha256": "6e6ef868c133669888202c6620fb40c843e590973b62c4b800fb70f6f4286ae6"
+    },
+    {
+      "role": "dependency",
+      "path": "D:/Program Dev/msys64/ucrt64/bin/libcrypto-4-x64.dll",
+      "sha256": "d34e6d1ae6fc1d6fd6e156de6458f3497edf90d44eed3f27b5a381d9714b2605"
+    },
+    {
+      "role": "dependency",
+      "path": "D:/Program Dev/msys64/ucrt64/bin/libcurl-4.dll",
+      "sha256": "84d346645dbef6da46857bacbafe2ebe0bf1c45f1711cf0712e40593e3692280"
+    },
+    {
+      "role": "dependency",
+      "path": "D:/Program Dev/msys64/ucrt64/bin/libexpat-1.dll",
+      "sha256": "97819cb50d47da017db6eae9b91587ad0a8faedb261d0aaa6863bf7dceee1db5"
+    },
+    {
+      "role": "dependency",
+      "path": "D:/Program Dev/msys64/ucrt64/bin/libffi-8.dll",
+      "sha256": "cc8050cde71033bfd04709ed58721da296dfbfd8986ae1f9a0d8af3aa315c661"
+    },
+    {
+      "role": "dependency",
+      "path": "D:/Program Dev/msys64/ucrt64/bin/libgcc_s_seh-1.dll",
+      "sha256": "44f6318f96eb2aaf6e90400bb1178ab6d55b01ae2cf24846d6b30d96e87e89dd"
+    },
+    {
+      "role": "dependency",
+      "path": "D:/Program Dev/msys64/ucrt64/bin/libgmp-10.dll",
+      "sha256": "657e6dabb425b8a745a4b820c8408c7bc1ef0fc0251b3271d6927c9c36e27897"
+    },
+    {
+      "role": "dependency",
+      "path": "D:/Program Dev/msys64/ucrt64/bin/libgmpxx-4.dll",
+      "sha256": "cbd82935b021cd5a652133350dd662f48f48c131870e4757835a38664df62f46"
+    },
+    {
+      "role": "dependency",
+      "path": "D:/Program Dev/msys64/ucrt64/bin/libgnutls-30.dll",
+      "sha256": "907512c0bca3870ad696a9c55524f7bb9aeee38046a922fd782d3ef5cd2fd243"
+    },
+    {
+      "role": "dependency",
+      "path": "D:/Program Dev/msys64/ucrt64/bin/libgnutls-openssl-27.dll",
+      "sha256": "5acb300ad957f555c41a900c5005b902975482b6556fd3a28183d48de804d0ea"
+    },
+    {
+      "role": "dependency",
+      "path": "D:/Program Dev/msys64/ucrt64/bin/libgnutlsxx-30.dll",
+      "sha256": "f5e0ed8455fb7722fddb4ebe5b0c8a94261cd95706a98a2002197db904d52a75"
+    },
+    {
+      "role": "dependency",
+      "path": "D:/Program Dev/msys64/ucrt64/bin/libhogweed-7.dll",
+      "sha256": "b48e33181b78d715ba310581f4c72376c959854638bf635e1703e5fc1b783498"
+    },
+    {
+      "role": "dependency",
+      "path": "D:/Program Dev/msys64/ucrt64/bin/libiconv-2.dll",
+      "sha256": "9824e9f78e76ad513e5ba0d697c60de2fb24a21c20922bc2f918c86998a08cab"
+    },
+    {
+      "role": "dependency",
+      "path": "D:/Program Dev/msys64/ucrt64/bin/libidn2-0.dll",
+      "sha256": "1103631c9f063083407d05d6baeacd564c774f6803ba54421ee53dfb3e25c1b9"
+    },
+    {
+      "role": "dependency",
+      "path": "D:/Program Dev/msys64/ucrt64/bin/libintl-8.dll",
+      "sha256": "0e5a178731e6be6d115442a6ade3df7f03265cd1fc4338f8b6f86a8001cbf582"
+    },
+    {
+      "role": "dependency",
+      "path": "D:/Program Dev/msys64/ucrt64/bin/libisl-23.dll",
+      "sha256": "2b51430c1c61a6e4dfaeb177217261e83787f86bbad66adaba2783c41bae9fca"
+    },
+    {
+      "role": "dependency",
+      "path": "D:/Program Dev/msys64/ucrt64/bin/libjsoncpp-27.dll",
+      "sha256": "e7b567ef5047ba1a1772aae2786e72678a9358884898c4a28855075074577c10"
+    },
+    {
+      "role": "dependency",
+      "path": "D:/Program Dev/msys64/ucrt64/bin/libLLVM-23.dll",
+      "sha256": "052b305080308b004f6a090280d8e3473eb189dba9a3b81134a28f29458c667e"
+    },
+    {
+      "role": "dependency",
+      "path": "D:/Program Dev/msys64/ucrt64/bin/libLTO.dll",
+      "sha256": "84d862da2ad6ece27da4fada304cfa3643bd90fd339c4883c6526b945d097e56"
+    },
+    {
+      "role": "dependency",
+      "path": "D:/Program Dev/msys64/ucrt64/bin/liblz4.dll",
+      "sha256": "442ffdf3924a0b0cd1f61531879d6ae22d13aa117db3fb836c8a3f585b48e553"
+    },
+    {
+      "role": "dependency",
+      "path": "D:/Program Dev/msys64/ucrt64/bin/liblzma-5.dll",
+      "sha256": "90c5bf14d5d4effd1539807758553e0cf6cb843ef496f067dba05a216fc9980d"
+    },
+    {
+      "role": "dependency",
+      "path": "D:/Program Dev/msys64/ucrt64/bin/libmpc-3.dll",
+      "sha256": "1b1f6f1de1136abf89dd1aa1d2e29e38e2fa9385f09e864dc9f2aa03bc1abe2d"
+    },
+    {
+      "role": "dependency",
+      "path": "D:/Program Dev/msys64/ucrt64/bin/libmpfr-6.dll",
+      "sha256": "061a957ded7bfedee74e71e217e24c768a966d8828caed58fea4b917c7b62187"
+    },
+    {
+      "role": "dependency",
+      "path": "D:/Program Dev/msys64/ucrt64/bin/libnettle-9.dll",
+      "sha256": "9b9f8bffca94d3cca7d1afb77d9deb0fa34427eaa05f1832037f46bc9e3dc134"
+    },
+    {
+      "role": "dependency",
+      "path": "D:/Program Dev/msys64/ucrt64/bin/libnghttp2-14.dll",
+      "sha256": "5e5460b1f9dd489566a747f7fb72bcc7862608213e1cc401e02a9ee0f1866da1"
+    },
+    {
+      "role": "dependency",
+      "path": "D:/Program Dev/msys64/ucrt64/bin/libnghttp3-9.dll",
+      "sha256": "30ed479b0ae35b56bd79c816e2b9010f2d0a9f84c96b0a210d44e188e9222f1e"
+    },
+    {
+      "role": "dependency",
+      "path": "D:/Program Dev/msys64/ucrt64/bin/libngtcp2-16.dll",
+      "sha256": "099bdd982e4c6ec0fc04dd00ebaa9fb8bc090cc5521175cceb7c66ea5b5b4aea"
+    },
+    {
+      "role": "dependency",
+      "path": "D:/Program Dev/msys64/ucrt64/bin/libngtcp2_crypto_gnutls-8.dll",
+      "sha256": "7930da4838d200d925aed134dd1baf1ac11f83fc92a29d8d334c35bcbc5dabb2"
+    },
+    {
+      "role": "dependency",
+      "path": "D:/Program Dev/msys64/ucrt64/bin/libngtcp2_crypto_ossl-0.dll",
+      "sha256": "9ce610fc3d42e4d82e8242a71feace273f5e305fb551d2f6d6b09861362ebec9"
+    },
+    {
+      "role": "dependency",
+      "path": "D:/Program Dev/msys64/ucrt64/bin/libp11-kit-0.dll",
+      "sha256": "55b2acce88372d68d00e95bde8c6155ec7aac55b4e4a401de38100902666f5c6"
+    },
+    {
+      "role": "dependency",
+      "path": "D:/Program Dev/msys64/ucrt64/bin/libpcre2-16-0.dll",
+      "sha256": "0daf3ef8645f738efdb5e67d92b4059bbd50434ba3047e46f9196b003c9a1f00"
+    },
+    {
+      "role": "dependency",
+      "path": "D:/Program Dev/msys64/ucrt64/bin/libpcre2-32-0.dll",
+      "sha256": "ee1933022769c2bff4131e9c312f33cc875ed996a880233ee18e915354f732f6"
+    },
+    {
+      "role": "dependency",
+      "path": "D:/Program Dev/msys64/ucrt64/bin/libpcre2-8-0.dll",
+      "sha256": "82bfffeb1f5cab5d1919b3bf4f744602ecbbdab7332d5e80eda469a9138dba80"
+    },
+    {
+      "role": "dependency",
+      "path": "D:/Program Dev/msys64/ucrt64/bin/libpcre2-posix-3.dll",
+      "sha256": "cd7e40356818c2624474ab520b62321b1b538a30543b9b007c86d2e91b85f732"
+    },
+    {
+      "role": "dependency",
+      "path": "D:/Program Dev/msys64/ucrt64/bin/libpkgconf-8.dll",
+      "sha256": "326acb17aad7be3878bc148aca62f7371127625093071197d60efa9b8473d223"
+    },
+    {
+      "role": "dependency",
+      "path": "D:/Program Dev/msys64/ucrt64/bin/libpsl-5.dll",
+      "sha256": "a0297f1b40ea42cf3601e1132592f170ef55a4c810378b7289b9e51d22ce8de6"
+    },
+    {
+      "role": "dependency",
+      "path": "D:/Program Dev/msys64/ucrt64/bin/libRemarks.dll",
+      "sha256": "a0919746ad1986e50a8643d3efd6a310c2ca2fc8754dc682ea27ad2c41faf4cc"
+    },
+    {
+      "role": "dependency",
+      "path": "D:/Program Dev/msys64/ucrt64/bin/librhash.dll",
+      "sha256": "bb256d9e24537b654ba98b4ff3c0211b7cb02bcabc7c798609caa8bb4e2779da"
+    },
+    {
+      "role": "dependency",
+      "path": "D:/Program Dev/msys64/ucrt64/bin/libssh2-1.dll",
+      "sha256": "682fd57a3d16f00f26025d01672d7ec3bfc4b1694c35e90b7b1ffc321c0fa5aa"
+    },
+    {
+      "role": "dependency",
+      "path": "D:/Program Dev/msys64/ucrt64/bin/libssl-4-x64.dll",
+      "sha256": "01118c3e42c9a57c8364488b52ceb1d70e55f6c70c6858caf0128f31ad7b20eb"
+    },
+    {
+      "role": "dependency",
+      "path": "D:/Program Dev/msys64/ucrt64/bin/libstdc++-6.dll",
+      "sha256": "098e4964e3c8179847f7a1c313d2e8020ca12df3f1d18878a417a8f54d41505a"
+    },
+    {
+      "role": "dependency",
+      "path": "D:/Program Dev/msys64/ucrt64/bin/libtasn1-6.dll",
+      "sha256": "d32d726c2a2068f5f9a9111da399163b288b1e50b5e3cf1a1b26bb02070d97b5"
+    },
+    {
+      "role": "dependency",
+      "path": "D:/Program Dev/msys64/ucrt64/bin/libunistring-5.dll",
+      "sha256": "dfa746de2174d9471be54dd64c8ac478f981abf434d3c95c0e6b500ef78e63e7"
+    },
+    {
+      "role": "dependency",
+      "path": "D:/Program Dev/msys64/ucrt64/bin/libuv-1.dll",
+      "sha256": "3be3fc9a117e6ffef2c6b4e51a9b720a32bc14cfe7c98e414de98a71de374368"
+    },
+    {
+      "role": "dependency",
+      "path": "D:/Program Dev/msys64/ucrt64/bin/libwinpthread-1.dll",
+      "sha256": "8aea76a1541fa76faf73b2c44eeb718dacd988d05c5c6970761a5c4ef94b776c"
+    },
+    {
+      "role": "dependency",
+      "path": "D:/Program Dev/msys64/ucrt64/bin/libxml2-16.dll",
+      "sha256": "2c971559c9bedb5459b35043de25886c9b36fc07536b6d84dfb84d938c46d5a4"
+    },
+    {
+      "role": "dependency",
+      "path": "D:/Program Dev/msys64/ucrt64/bin/libz-1.dll",
+      "sha256": "95cff90b9096e42749ba2b3394aa33d7d8ad49e02f467b8c4e741c6406bb291d"
+    },
+    {
+      "role": "dependency",
+      "path": "D:/Program Dev/msys64/ucrt64/bin/libzlibwapi.dll",
+      "sha256": "1af204ee0bb21ba0f7a44cbbe42ac76ab6021dd81dd7f48da7cf69aa50f9496b"
+    },
+    {
+      "role": "dependency",
+      "path": "D:/Program Dev/msys64/ucrt64/bin/libzstd.dll",
+      "sha256": "c9385b280b42360556b7f343be97615f02ab247a13131fbc5010940da1ed5f42"
+    },
+    {
+      "role": "dependency",
+      "path": "D:/Program Dev/msys64/ucrt64/bin/zlib1.dll",
+      "sha256": "768ea55978163ba5bbdf311e7d8a4bb88c1c268109a969121a62897f10a40dfe"
+    },
+    {
+      "role": "dependency",
+      "path": "D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/libclang.dll",
+      "sha256": "daf94a42cc9c0ef52d98235243db4c1f41744b4bac5785ff289d8e6df3ad3d84"
+    },
+    {
+      "role": "dependency",
+      "path": "D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/libiomp5md.dll",
+      "sha256": "f5fb8dc7cc01ab4db47e864ba6834508babbf883779ced5bcd313b4b96934d23"
+    },
+    {
+      "role": "dependency",
+      "path": "D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/libomp.dll",
+      "sha256": "f5fb8dc7cc01ab4db47e864ba6834508babbf883779ced5bcd313b4b96934d23"
+    },
+    {
+      "role": "dependency",
+      "path": "D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/LLVM-C.dll",
+      "sha256": "b7c8ea36c493098ec63db22e67f36aeb7a7da5a00a2b6db5cb1007d065cfc56d"
+    },
+    {
+      "role": "dependency",
+      "path": "D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/LTO.dll",
+      "sha256": "9db8631fff14e6cdbaa1c9195020dc531855c89f2f77d606b7a6952216d0b5db"
+    },
+    {
+      "role": "dependency",
+      "path": "D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/bin/Remarks.dll",
+      "sha256": "114dfb9702adf041df48472b0b73afce27e541d9bdf779ce0e26518a15e9cd0d"
+    },
+    {
+      "role": "system-library",
+      "path": "D:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.52.37025/lib/x64/libcmt.lib",
+      "sha256": "3e31fc7708c00abdc5f3af055e09b56c846f703754ca85666a4d3493ed2434e8"
+    },
+    {
+      "role": "system-library",
+      "path": "D:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.52.37025/lib/x64/oldnames.lib",
+      "sha256": "12d4d6b34cf13c22371ce765877fb746b545c01fff4747ea085f772cdc0ba048"
+    },
+    {
+      "role": "system-library",
+      "path": "D:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.52.37025/lib/x64/libvcruntime.lib",
+      "sha256": "4af4da72047bd579ef45a3c75fda7c16ee6e2f441c72e32770b3c113c2595a1f"
+    },
+    {
+      "role": "system-library",
+      "path": "D:/Windows Kits/10/Lib/10.0.28000.0/ucrt/x64/libucrt.lib",
+      "sha256": "25b80f4917cf8f9994bc1e1cbf0b19c25f96e24b1a5e244e828cc530f289189c"
+    },
+    {
+      "role": "system-library",
+      "path": "D:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.52.37025/lib/x64/legacy_stdio_definitions.lib",
+      "sha256": "bd8315eca6fef014249c5aee085f15b4167bad52fbc453e34b446e3cb0976bba"
+    },
+    {
+      "role": "system-library",
+      "path": "D:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.52.37025/lib/x64/msvcrt.lib",
+      "sha256": "e61d5927b64d5448675b403b3cb43c33ae737237408cc18a8944da3d27b8acdb"
+    },
+    {
+      "role": "system-library",
+      "path": "D:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.52.37025/lib/x64/vcruntime.lib",
+      "sha256": "54707f836c459a6bab635ca0f91f46f25bab88559b40c6d69ed36c7a1563481b"
+    },
+    {
+      "role": "system-library",
+      "path": "D:/Windows Kits/10/Lib/10.0.28000.0/ucrt/x64/ucrt.lib",
+      "sha256": "7ef4eac926bf597d2f243f16cdfed7e0db22cb3ca34a1d7e088a84c994a03d66"
+    },
+    {
+      "role": "system-library",
+      "path": "D:/Windows Kits/10/Lib/10.0.28000.0/um/x64/kernel32.lib",
+      "sha256": "8ba8dab9adec752047d4f136852e8136d01836bff39bbb56a20ac5f2d56415d8"
+    },
+    {
+      "role": "system-library",
+      "path": "D:/Windows Kits/10/Lib/10.0.28000.0/um/x64/ntdll.lib",
+      "sha256": "2c549f609289517140d9d83d4fe69c0cca857008e2530211b7048e9e08427af6"
+    },
+    {
+      "role": "system-library",
+      "path": "D:/Windows Kits/10/Lib/10.0.28000.0/um/x64/userenv.lib",
+      "sha256": "be4fae576f4093c71e8f2728db6a7cd737a825ecf3e44a02f4c97c6613420e4d"
+    },
+    {
+      "role": "system-library",
+      "path": "D:/Windows Kits/10/Lib/10.0.28000.0/um/x64/ws2_32.lib",
+      "sha256": "a97a8161b657ad80f5648515e5ae4dc3d18eae842be83e48cf306cb5dd55b108"
+    },
+    {
+      "role": "system-library",
+      "path": "D:/Windows Kits/10/Lib/10.0.28000.0/um/x64/dbghelp.lib",
+      "sha256": "7e179287815d6a8626aa9b1da92b3e34ade1d239d69ee0dc574a11350a6f6d4d"
+    },
+    {
+      "role": "system-library",
+      "path": "D:/Windows Kits/10/Lib/10.0.28000.0/um/x64/bcrypt.lib",
+      "sha256": "3565139d497f40184a5dd28a4ac269a2b0f53436bf13d250b721167c2bd80c97"
+    },
+    {
+      "role": "system-library",
+      "path": "D:/Windows Kits/10/Lib/10.0.28000.0/um/x64/advapi32.lib",
+      "sha256": "0d890015525a519938685c761a8e112f71025403dc145c857aa7c3381d5581f0"
+    },
+    {
+      "role": "system-library",
+      "path": "D:/Windows Kits/10/Lib/10.0.28000.0/um/x64/iphlpapi.lib",
+      "sha256": "2ed02d387d7b7f2eb054892a8796551c3fae3c9e3b9f28a04c40efdf4a2d94c9"
+    },
+    {
+      "role": "system-library",
+      "path": "D:/Windows Kits/10/Lib/10.0.28000.0/um/x64/user32.lib",
+      "sha256": "2d61cf1c120cf8c58d70a883232c65f3ebde0c7d9657f5bb37fa74c879d456af"
+    },
+    {
+      "role": "system-library",
+      "path": "D:/Windows Kits/10/Lib/10.0.28000.0/um/x64/secur32.lib",
+      "sha256": "9f7d30429ce623a26e5e623696c9437ae3d9329eae489fd1a8edc47f6e1dbc2d"
+    },
+    {
+      "role": "system-library",
+      "path": "D:/Windows Kits/10/Lib/10.0.28000.0/um/x64/crypt32.lib",
+      "sha256": "a5d927d9515091695fb8277b99cd22bd061a30e4f1024433005f1c124d8a51d4"
+    },
+    {
+      "role": "system-library",
+      "path": "D:/Windows Kits/10/Lib/10.0.28000.0/um/x64/synchronization.lib",
+      "sha256": "31d7ad2d661e6c1017a5607ee692800f1e729836ac79339f7151f444d228f50a"
+    },
+    {
+      "role": "system-library",
+      "path": "D:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.52.37025/lib/x64/libcpmt.lib",
+      "sha256": "38f93a4bc260370875feb1c3ee62e701b368636dca6a6f0718322ab19ecd4acd"
+    }
+  ],
+  "link_directories": [
+    "D:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.52.37025/lib/x64",
+    "D:/Windows Kits/10/Lib/10.0.28000.0/ucrt/x64",
+    "D:/Windows Kits/10/Lib/10.0.28000.0/um/x64",
+    "D:/LLVM23-full/clang+llvm-23.1.7-x86_64-pc-windows-msvc/lib/clang/23/lib/windows"
+  ],
+  "applied_content_tree_sha256": "4f5272bc396043942f33bb77617eb16d595a5b57ca01aa01e5c002d12014d3dc",
+  "manifest_variant": "23b-observer-v1",
+  "parameters_version": 1,
+  "build_state": "ready",
+  "link_inputs": [
+    "D:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.52.37025/lib/x64/legacy_stdio_definitions.lib",
+    "D:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.52.37025/lib/x64/vcruntime.lib",
+    "D:/Windows Kits/10/Lib/10.0.28000.0/ucrt/x64/ucrt.lib",
+    "D:/Windows Kits/10/Lib/10.0.28000.0/um/x64/bcrypt.lib",
+    "D:/Windows Kits/10/Lib/10.0.28000.0/um/x64/advapi32.lib"
+  ]
+}

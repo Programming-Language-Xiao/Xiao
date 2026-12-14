@@ -1,0 +1,272 @@
+{
+  "scope": "actual-xiao-build-cli",
+  "core_sha256": "22c21142a7e392b11b4176989a3b66a54cae1c650fffb86e41dec6dd7c0f9851",
+  "runtime_sha256": "359d8ba88fb7e11217b48f01e64519f5c6ea202e87cadf72f0df4b3ef993708e",
+  "records": [
+    {
+      "case": "linker-plain",
+      "argv": [
+        "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+        "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+        "build",
+        "D:\\Temp\\23c1b-paired\\cli\\control.xiao",
+        "-o",
+        "D:\\Temp\\23c1b-paired\\cli\\linker-plain.exe",
+        "-O0",
+        "--json"
+      ],
+      "level": 0,
+      "passes": [],
+      "exit": 70,
+      "code": "X11-CLI-TOOLCHAIN-LINK-001",
+      "stage": null,
+      "response": {
+        "type": "error",
+        "code": "X11-CLI-TOOLCHAIN-LINK-001",
+        "message": "clang \u65e0\u6cd5\u5b8c\u6210\u76ee\u6807 x86_64-pc-windows-msvc \u7684\u7f16\u8bd1/\u94fe\u63a5\u63a2\u6d4b\uff1aCommand failed: C:\\Windows\\system32\\cmd.exe /d /c call \"D:\\Temp\\23c1b-paired\\linker-sdk\\bin\\clang.exe\" -target x86_64-pc-windows-msvc C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-toolchain-8vqxPn\\probe.c -o C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-toolchain-8vqxPn\\probe.exe",
+        "details": {
+          "path": "D:\\Temp\\23c1b-paired\\linker-sdk\\bin\\clang.exe",
+          "target": "x86_64-pc-windows-msvc",
+          "reported_target": "x86_64-pc-windows-msvc",
+          "phase": "link",
+          "candidates": [
+            {
+              "tool": "clang",
+              "path": "D:\\Temp\\23c1b-paired\\linker-sdk\\bin\\clang.exe",
+              "source": "override",
+              "status": "unusable",
+              "version": "clang version 23.1.7 (https://github.com/llvm/llvm-project 6532c21545b74e8dbc62183785d397da73e2442e)",
+              "target": "x86_64-pc-windows-msvc",
+              "reason": "Command failed: C:\\Windows\\system32\\cmd.exe /d /c call \"D:\\Temp\\23c1b-paired\\linker-sdk\\bin\\clang.exe\" -target x86_64-pc-windows-msvc C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-toolchain-8vqxPn\\probe.c -o C:\\Users\\xiaoc\\AppData\\Local\\Temp\\xiao-toolchain-8vqxPn\\probe.exe"
+            },
+            {
+              "tool": "llvm-as",
+              "path": "D:\\LLVM23-full\\clang+llvm-23.1.7-x86_64-pc-windows-msvc\\bin\\llvm-as.exe",
+              "source": "override",
+              "status": "selected",
+              "version": "LLVM (http://llvm.org/):"
+            },
+            {
+              "tool": "llc",
+              "path": "D:\\LLVM23-full\\clang+llvm-23.1.7-x86_64-pc-windows-msvc\\bin\\llc.exe",
+              "source": "override",
+              "status": "selected",
+              "version": "LLVM (http://llvm.org/):"
+            },
+            {
+              "tool": "rustc",
+              "path": "C:\\Users\\xiaoc\\.bun\\bin\\llvm\\bin\\rustc.exe",
+              "source": "adjacent",
+              "status": "missing",
+              "reason": "\u6587\u4ef6\u4e0d\u5b58\u5728\u6216\u4e0d\u53ef\u6267\u884c"
+            },
+            {
+              "tool": "rustc",
+              "path": "C:\\Users\\xiaoc\\.bun\\bin\\rustc.exe",
+              "source": "adjacent",
+              "status": "missing",
+              "reason": "\u6587\u4ef6\u4e0d\u5b58\u5728\u6216\u4e0d\u53ef\u6267\u884c"
+            },
+            {
+              "tool": "rustc",
+              "path": "C:\\Users\\xiaoc\\AppData\\Local\\Microsoft\\WindowsApps\\Microsoft.PowerShell_8wekyb3d8bbwe\\rustc.exe",
+              "source": "path",
+              "status": "missing",
+              "reason": "\u6587\u4ef6\u4e0d\u5b58\u5728\u6216\u4e0d\u53ef\u6267\u884c"
+            },
+            {
+              "tool": "rustc",
+              "path": "C:\\Users\\xiaoc\\.codex\\tmp\\arg0-windows\\codex-arg0gXYcIC\\rustc.exe",
+              "source": "path",
+              "status": "missing",
+              "reason": "\u6587\u4ef6\u4e0d\u5b58\u5728\u6216\u4e0d\u53ef\u6267\u884c"
+            },
+            {
+              "tool": "rustc",
+              "path": "C:\\Users\\xiaoc\\.bun\\install\\global\\node_modules\\@openai\\codex-win32-x64\\vendor\\x86_64-pc-windows-msvc\\codex-path\\rustc.exe",
+              "source": "path",
+              "status": "missing",
+              "reason": "\u6587\u4ef6\u4e0d\u5b58\u5728\u6216\u4e0d\u53ef\u6267\u884c"
+            },
+            {
+              "tool": "rustc",
+              "path": "C:\\Users\\xiaoc\\bin\\rustc.exe",
+              "source": "path",
+              "status": "missing",
+              "reason": "\u6587\u4ef6\u4e0d\u5b58\u5728\u6216\u4e0d\u53ef\u6267\u884c"
+            },
+            {
+              "tool": "rustc",
+              "path": "D:\\Program Dev\\Git\\ucrt64\\bin\\rustc.exe",
+              "source": "path",
+              "status": "missing",
+              "reason": "\u6587\u4ef6\u4e0d\u5b58\u5728\u6216\u4e0d\u53ef\u6267\u884c"
+            },
+            {
+              "tool": "rustc",
+              "path": "D:\\Program Dev\\Git\\usr\\local\\bin\\rustc.exe",
+              "source": "path",
+              "status": "missing",
+              "reason": "\u6587\u4ef6\u4e0d\u5b58\u5728\u6216\u4e0d\u53ef\u6267\u884c"
+            },
+            {
+              "tool": "rustc",
+              "path": "D:\\Program Dev\\Git\\usr\\bin\\rustc.exe",
+              "source": "path",
+              "status": "missing",
+              "reason": "\u6587\u4ef6\u4e0d\u5b58\u5728\u6216\u4e0d\u53ef\u6267\u884c"
+            },
+            {
+              "tool": "rustc",
+              "path": "D:\\Program Files\\SiYuan\\resources\\kernel\\rustc.exe",
+              "source": "path",
+              "status": "missing",
+              "reason": "\u6587\u4ef6\u4e0d\u5b58\u5728\u6216\u4e0d\u53ef\u6267\u884c"
+            },
+            {
+              "tool": "rustc",
+              "path": "C:\\Program Files\\Common Files\\Oracle\\Java\\javapath\\rustc.exe",
+              "source": "path",
+              "status": "missing",
+              "reason": "\u6587\u4ef6\u4e0d\u5b58\u5728\u6216\u4e0d\u53ef\u6267\u884c"
+            },
+            {
+              "tool": "rustc",
+              "path": "C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\java8path\\rustc.exe",
+              "source": "path",
+              "status": "missing",
+              "reason": "\u6587\u4ef6\u4e0d\u5b58\u5728\u6216\u4e0d\u53ef\u6267\u884c"
+            },
+            {
+              "tool": "rustc",
+              "path": "C:\\Program Files (x86)\\Common Files\\Oracle\\Java\\javapath\\rustc.exe",
+              "source": "path",
+              "status": "missing",
+              "reason": "\u6587\u4ef6\u4e0d\u5b58\u5728\u6216\u4e0d\u53ef\u6267\u884c"
+            },
+            {
+              "tool": "rustc",
+              "path": "D:\\Program Files\\ImageMagick-7.1.2-Q16-HDRI\\rustc.exe",
+              "source": "path",
+              "status": "missing",
+              "reason": "\u6587\u4ef6\u4e0d\u5b58\u5728\u6216\u4e0d\u53ef\u6267\u884c"
+            },
+            {
+              "tool": "rustc",
+              "path": "C:\\Windows\\system32\\rustc.exe",
+              "source": "path",
+              "status": "missing",
+              "reason": "\u6587\u4ef6\u4e0d\u5b58\u5728\u6216\u4e0d\u53ef\u6267\u884c"
+            },
+            {
+              "tool": "rustc",
+              "path": "C:\\Windows\\rustc.exe",
+              "source": "path",
+              "status": "missing",
+              "reason": "\u6587\u4ef6\u4e0d\u5b58\u5728\u6216\u4e0d\u53ef\u6267\u884c"
+            },
+            {
+              "tool": "rustc",
+              "path": "C:\\Windows\\System32\\Wbem\\rustc.exe",
+              "source": "path",
+              "status": "missing",
+              "reason": "\u6587\u4ef6\u4e0d\u5b58\u5728\u6216\u4e0d\u53ef\u6267\u884c"
+            },
+            {
+              "tool": "rustc",
+              "path": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\rustc.exe",
+              "source": "path",
+              "status": "missing",
+              "reason": "\u6587\u4ef6\u4e0d\u5b58\u5728\u6216\u4e0d\u53ef\u6267\u884c"
+            },
+            {
+              "tool": "rustc",
+              "path": "C:\\Windows\\System32\\OpenSSH\\rustc.exe",
+              "source": "path",
+              "status": "missing",
+              "reason": "\u6587\u4ef6\u4e0d\u5b58\u5728\u6216\u4e0d\u53ef\u6267\u884c"
+            },
+            {
+              "tool": "rustc",
+              "path": "D:\\Program Files\\Microsoft VS Code\\bin\\rustc.exe",
+              "source": "path",
+              "status": "missing",
+              "reason": "\u6587\u4ef6\u4e0d\u5b58\u5728\u6216\u4e0d\u53ef\u6267\u884c"
+            },
+            {
+              "tool": "rustc",
+              "path": "D:\\Program Files\\Microsoft VS Code\\bin\\copilot-shim\\rustc.exe",
+              "source": "path",
+              "status": "missing",
+              "reason": "\u6587\u4ef6\u4e0d\u5b58\u5728\u6216\u4e0d\u53ef\u6267\u884c"
+            },
+            {
+              "tool": "rustc",
+              "path": "D:\\Program Dev\\Git\\cmd\\rustc.exe",
+              "source": "path",
+              "status": "missing",
+              "reason": "\u6587\u4ef6\u4e0d\u5b58\u5728\u6216\u4e0d\u53ef\u6267\u884c"
+            },
+            {
+              "tool": "rustc",
+              "path": "D:\\Program Files\\Git LFS\\rustc.exe",
+              "source": "path",
+              "status": "missing",
+              "reason": "\u6587\u4ef6\u4e0d\u5b58\u5728\u6216\u4e0d\u53ef\u6267\u884c"
+            },
+            {
+              "tool": "rustc",
+              "path": "D:\\Program Dev\\Go\\bin\\rustc.exe",
+              "source": "path",
+              "status": "missing",
+              "reason": "\u6587\u4ef6\u4e0d\u5b58\u5728\u6216\u4e0d\u53ef\u6267\u884c"
+            },
+            {
+              "tool": "rustc",
+              "path": "D:\\Windows Kits\\10\\Windows Performance Toolkit\\rustc.exe",
+              "source": "path",
+              "status": "missing",
+              "reason": "\u6587\u4ef6\u4e0d\u5b58\u5728\u6216\u4e0d\u53ef\u6267\u884c"
+            },
+            {
+              "tool": "rustc",
+              "path": "D:\\Program Dev\\nodejs\\rustc.exe",
+              "source": "path",
+              "status": "missing",
+              "reason": "\u6587\u4ef6\u4e0d\u5b58\u5728\u6216\u4e0d\u53ef\u6267\u884c"
+            },
+            {
+              "tool": "rustc",
+              "path": "C:\\Program Files\\WSL\\rustc.exe",
+              "source": "path",
+              "status": "missing",
+              "reason": "\u6587\u4ef6\u4e0d\u5b58\u5728\u6216\u4e0d\u53ef\u6267\u884c"
+            },
+            {
+              "tool": "rustc",
+              "path": "C:\\Program Files\\GitHub CLI\\rustc.exe",
+              "source": "path",
+              "status": "missing",
+              "reason": "\u6587\u4ef6\u4e0d\u5b58\u5728\u6216\u4e0d\u53ef\u6267\u884c"
+            },
+            {
+              "tool": "rustc",
+              "path": "C:\\Users\\xiaoc\\.cargo\\bin\\rustc.exe",
+              "source": "path",
+              "status": "selected",
+              "version": "rustc 1.96.0 (ac68faa20 2026-05-25)"
+            },
+            {
+              "tool": "runtime",
+              "path": "D:\\project\\Xiao\\Xiao\\core\\rust\\target\\release\\xiao_runtime.lib",
+              "source": "override",
+              "status": "selected"
+            }
+          ]
+        },
+        "exit_code": 70
+      }
+    }
+  ],
+  "complete": false
+}

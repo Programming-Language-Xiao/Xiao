@@ -12,6 +12,7 @@ def main():
     p=argparse.ArgumentParser()
     for key in ["core","runtime","sdk","manifest","work","summary"]:p.add_argument("--"+key,required=True)
     p.add_argument("--fault",action="store_true")
+    p.add_argument("--fault-code",default="")
     p.add_argument("--label",default="candidate")
     p.add_argument("--cache-expect",default="miss")
     a=p.parse_args();repo=pathlib.Path(__file__).resolve().parents[6];work=pathlib.Path(a.work).resolve();work.mkdir(parents=True,exist_ok=True)
@@ -37,9 +38,9 @@ def main():
         result=subprocess.run(cmd,cwd=work,env=env,capture_output=True,timeout=360)
         (work/(label+".stdout.log")).write_bytes(result.stdout)
         (work/(label+".stderr.log")).write_bytes(result.stderr)
-        parsed=json.loads(result.stdout);row=dict(case=label,level=level,passes=passes,exit=result.returncode,code=parsed.get("error",{}).get("code",parsed.get("code")),stage=parsed.get("error",{}).get("phase"));rows.append(row);save()
+        parsed=json.loads(result.stdout);row=dict(case=label,argv=cmd,level=level,passes=passes,exit=result.returncode,code=parsed.get("error",{}).get("code",parsed.get("code")),stage=parsed.get("error",{}).get("phase"),response=parsed);rows.append(row);save()
         if result.returncode:
-            assert row["code"] in (expect or ["X11-CLI-OBF-007","X11-CLI-OBF-008"]),parsed
+            assert row["code"] in (expect or ["X11-CLI-OBF-007","X11-CLI-OBF-008","X11-CLI-OBF-009","X11-CLI-OBF-010"]),parsed
             if auxiliary_rejection:
                 assert result.returncode==64,parsed
                 row["check"]="R1-auxiliary-output-rejected"
@@ -63,7 +64,7 @@ def main():
         save();return row
     build("control",0,[],label=a.label+"-plain")
     if a.fault:
-        build("control",0,["fla"],label=a.label,expect=["X11-CLI-OBF-002","X11-CLI-OBF-003","X11-CLI-OBF-004","X11-CLI-OBF-005","X11-CLI-OBF-006","X11-CLI-OBF-008"])
+        build("control",0,["fla"],label=a.label,expect=([a.fault_code] if a.fault_code else ["X11-CLI-OBF-002","X11-CLI-OBF-003","X11-CLI-OBF-004","X11-CLI-OBF-005","X11-CLI-OBF-006","X11-CLI-OBF-008","X11-CLI-OBF-009","X11-CLI-OBF-010"]))
     else:
         first=build("control",0,["fla"],label=a.label+"-initial")
         assert first["exit"]==0 and first["cache_hit"]==(a.cache_expect=="hit"),first
