@@ -14,10 +14,10 @@ def main():
         r=copy.deepcopy(base);r["obfuscation"]=dict(schema_version=1,passes=["fla"],seed="1");r["optimization"]["debug"]=False;r["optimization"]["level"]=0
         out=work/(label+".exe")
         if not out.exists():out.write_bytes(b"old EXE sentinel")
-        r["output"]=str(out);r["llvm_ir_output"]=str(work/(label+".ll"))
+        r["output"]=str(out);r["llvm_ir_output"]=None
         if patch:patch(r)
         result=smoke.call(a.core,r);assert result.get("error",{}).get("code")==code,result
-        assert out.read_bytes()==b"old EXE sentinel" and not pathlib.Path(r["llvm_ir_output"]).exists()
+        assert out.read_bytes()==b"old EXE sentinel" and not (work/(label+".ll")).exists()
         assert not (work/".xiao-cache").exists()
         records.append(dict(case=label,code=code,stage=result["error"].get("phase"),old_preserved=True,no_new_ir=True,no_success_cache=True))
         pathlib.Path(a.summary).write_text(json.dumps(dict(records=records,complete=False),indent=2)+"\n")

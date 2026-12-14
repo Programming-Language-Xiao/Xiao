@@ -21,7 +21,7 @@ def main():
     def build(fixture,level,passes,seed="1",label=None):
         name=fixture["request"]["request_id"];label=label or f"{name}-O{level}-{'-'.join(passes) or 'plain'}-{seed}"
         r=copy.deepcopy(fixture["request"]);r["optimization"]["level"]=level;r["optimization"]["debug"]=False
-        r["output"]=str(work/(label+".exe"));r["llvm_ir_output"]=str(work/(label+".ll")) if passes else None
+        r["output"]=str(work/(label+".exe"));r["llvm_ir_output"]=None
         if passes:r["obfuscation"]=dict(schema_version=1,passes=passes,seed=seed);pathlib.Path(r["output"]).write_bytes(b"old EXE sentinel")
         start=time.monotonic();response=smoke.call(a.core,r)
         row=dict(case=label,level=level,passes=passes,exit=response.get("exit_code"),code=response.get("error",{}).get("code"),stage=response.get("error",{}).get("phase"),elapsed_seconds=time.monotonic()-start)
@@ -38,7 +38,7 @@ def main():
         else:
             assert passes and row["code"] in [f"X11-CLI-OBF-{n:03}" for n in range(1,11)],response
             assert pathlib.Path(r["output"]).read_bytes()==b"old EXE sentinel"
-            assert not pathlib.Path(r["llvm_ir_output"]).exists()
+            assert not (work/(label+".ll")).exists()
             row["old_preserved"]=True
         save();return row,r
     for fixture in (fixtures[:1] if a.matrix_only and not a.all_samples else fixtures[:3]):

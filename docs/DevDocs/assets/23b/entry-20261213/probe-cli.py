@@ -22,17 +22,23 @@ def main():
     for name,text in sources.items():(work/(name+".xiao")).write_text(text)
     rows=[];goldens={};successful=[]
     def save(complete=False):pathlib.Path(a.summary).write_text(json.dumps(dict(scope="actual-xiao-build-cli",core_sha256=sha(a.core),runtime_sha256=sha(a.runtime),records=rows,complete=complete),indent=2)+"\n")
-    def build(name,level,passes,seed="1",label=None,expect=None):
+    def build(name,level,passes,seed="1",label=None,expect=None,auxiliary_rejection=False):
         label=label or f"{name}-O{level}-{'-'.join(passes) or 'plain'}"
         output=work/(label+".exe");ir=work/(label+".ll");old=b"previous EXE sentinel";output.write_bytes(old)
         cmd=cli+["build",str(work/(name+".xiao")),"-o",str(output),f"-O{level}","--json"]+["-"+s for s in passes]
-        if passes:cmd += ["--obf-seed",seed,"--emit-llvm",str(ir)]
+        if passes:cmd += ["--obf-seed",seed]
+        if auxiliary_rejection:
+            assert passes and expect==["X11-CLI-OBF-009"]
+            cmd += ["--emit-llvm",str(ir)]
         cache=work/".xiao-cache/xiao.obfuscation.v1"
         cache_before=set(cache.iterdir()) if cache.exists() else set()
         result=subprocess.run(cmd,cwd=work,env=env,capture_output=True,timeout=360)
         parsed=json.loads(result.stdout);row=dict(case=label,level=level,passes=passes,exit=result.returncode,code=parsed.get("error",{}).get("code",parsed.get("code")),stage=parsed.get("error",{}).get("phase"));rows.append(row);save()
         if result.returncode:
             assert row["code"] in (expect or ["X11-CLI-OBF-007","X11-CLI-OBF-008"]),parsed
+            if auxiliary_rejection:
+                assert result.returncode==64,parsed
+                row["check"]="R1-auxiliary-output-rejected"
             assert output.read_bytes()==old and not ir.exists()
             assert (set(cache.iterdir()) if cache.exists() else set())==cache_before
             row.update(old_preserved=True,no_new_ir=True,no_new_success_cache=True)
@@ -51,6 +57,10 @@ def main():
                 successful.append((name,level,passes,row))
             row.update(stdout_hex=run.stdout.hex(),stderr_hex=run.stderr.hex(),runtime_exit=run.returncode)
         save();return row
+    # Run before the success matrix, including --quick, so a later R2 failure
+    # cannot hide whether the explicit R1 contract was checked.
+    build("control",0,["sub"],label="r1-emit-llvm-sub",expect=["X11-CLI-OBF-009"],auxiliary_rejection=True)
+    build("control",0,["sub","bcf","fla"],label="r1-emit-llvm-all",expect=["X11-CLI-OBF-009"],auxiliary_rejection=True)
     for name in sources:
         for level in ([0] if a.quick else range(4)):
             build(name,level,[])

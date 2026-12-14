@@ -1,0 +1,59 @@
+{
+  "scope": "actual-xiao-build-cli",
+  "core_sha256": "a162671049394d10db23f246164778db3bfbe4852191a6e71701e62539c6fff2",
+  "runtime_sha256": "359d8ba88fb7e11217b48f01e64519f5c6ea202e87cadf72f0df4b3ef993708e",
+  "records": [
+    {
+      "case": "r1-emit-llvm-sub",
+      "level": 0,
+      "passes": [
+        "sub"
+      ],
+      "exit": 64,
+      "code": "X11-CLI-OBF-009",
+      "stage": null,
+      "check": "R1-auxiliary-output-rejected",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_new_success_cache": true
+    },
+    {
+      "case": "r1-emit-llvm-all",
+      "level": 0,
+      "passes": [
+        "sub",
+        "bcf",
+        "fla"
+      ],
+      "exit": 64,
+      "code": "X11-CLI-OBF-009",
+      "stage": null,
+      "check": "R1-auxiliary-output-rejected",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_new_success_cache": true
+    },
+    {
+      "case": "control-O0-plain",
+      "level": 0,
+      "passes": [],
+      "exit": 0,
+      "code": null,
+      "stage": null,
+      "stdout_hex": "300a300a310a310a",
+      "stderr_hex": "",
+      "runtime_exit": 0
+    },
+    {
+      "case": "control-O0-fla",
+      "level": 0,
+      "passes": [
+        "fla"
+      ],
+      "exit": 2,
+      "code": "X11-CLI-OBF-003",
+      "stage": "unbound-rustc-native-library-probe"
+    }
+  ],
+  "complete": false
+}

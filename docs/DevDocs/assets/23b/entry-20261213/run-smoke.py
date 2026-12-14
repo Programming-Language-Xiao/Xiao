@@ -57,7 +57,7 @@ def main():
     def build(name, fixture, config, output=None):
         request = copy.deepcopy(fixture["request"])
         request["output"] = str(output or work/name)
-        request["llvm_ir_output"] = None if config is None else str(work/(name+".ll"))
+        request["llvm_ir_output"] = None
         request["optimization"]["level"] = 0
         request["optimization"]["debug"] = False
         if config is not None:
@@ -89,7 +89,7 @@ def main():
         if args.expect_coverage_rejection:
             assert row["code"] in ["X11-CLI-OBF-007","X11-CLI-OBF-008"],response
             assert pathlib.Path(request["output"]).read_bytes()==b"previous EXE sentinel"
-            assert not pathlib.Path(request["llvm_ir_output"]).exists()
+            assert not (work/(name+"-all.exe.ll")).exists()
             assert not (work/".xiao-cache").exists()
             row.update(old_preserved=True,no_new_ir=True,no_success_cache=True,baseline_golden_equal=golden)
             continue
@@ -110,10 +110,10 @@ def main():
         assert row["different_seed_binary_differs"]
     old=work/"preserved.exe";old.write_bytes(b"previous EXE sentinel")
     for label,patch in [("seed-zero",{"obfuscation":{**config,"seed":"0"}}),("unknown-pass",{"obfuscation":{**config,"passes":["unknown"]}}),("null-config",{"obfuscation":None}),("non-native",{"type":"run"})]:
-        invalid=copy.deepcopy(fixture["request"]);invalid.update(patch);invalid.setdefault("obfuscation",config);invalid["output"]=str(old);invalid["llvm_ir_output"]=str(work/"should-not-exist.ll")
+        invalid=copy.deepcopy(fixture["request"]);invalid.update(patch);invalid.setdefault("obfuscation",config);invalid["output"]=str(old);invalid["llvm_ir_output"]=None
         response=call(args.core,invalid)
         assert response.get("exit_code")!=0 and response["error"]["code"]=="X11-CLI-OBF-001",response
-        assert old.read_bytes()==b"previous EXE sentinel" and not pathlib.Path(invalid["llvm_ir_output"]).exists()
+        assert old.read_bytes()==b"previous EXE sentinel" and not (work/"should-not-exist.ll").exists()
         records.append({"case":label,"code":response["error"]["code"],"old_preserved":True})
     invalid=copy.deepcopy(fixture["request"]);invalid["obfuscation"]=config;invalid["toolchain"]["obfuscation_opt"]=str(work/"missing-opt");invalid["output"]=str(old);invalid["llvm_ir_output"]=None
     response=call(args.core,invalid)

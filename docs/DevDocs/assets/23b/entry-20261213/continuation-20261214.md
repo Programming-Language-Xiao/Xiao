@@ -1,5 +1,15 @@
 # 23B-1：只观测统计与临时候选预算续批
 
+## run 49198516881：探针对齐 R1 辅助 IR 拒绝
+
+中枢报告该macOS run step7预算夹具修复后16通过，但CLI首个混淆control-O0-sub因探针仍追加--emit-llvm而OBF-009。该失败是探针过期，不是产品回归；R1不放宽。probe-cli.py正常混淆build只传seed，不再请求辅助IR；成功仍须真实EXE运行等价、身份读回和缓存断言。新增两个显式R1用例（O0/sub/seed1，以及sub+bcf+fla），在矩阵之前执行，--quick同样覆盖；严格断言退出64/OBF-009、旧EXE不变、无ll及无新增成功缓存，summary保留records/complete结构并用check字段标明拒绝。
+
+同批脚本检查：run-candidate.py、run-smoke.py、inject-product.py也有协议llvm_ir_output过期假设，已改为None并保留独立输出路径不存在断言，避免注入用例被R1提前遮挡。verify-matrix-outputs.py（三样本runtime-bytes重放）只读取已有EXE/验证拒绝无ll，没有构建或emit请求，无需修改；verify-observer.py和probe-real-faults.py的ll为隔离opt进程输出，不是产品辅助输出，不改。历史结果JSON不重写。
+
+本地Windows真实CLI --quick验证见[原始摘要](probe-r1-refresh-windows.json)：两个R1拒绝均退出64/OBF-009，旧EXE/IR/缓存保护通过；普通控制流基线运行成功。随后正常FLA请求已不受R1阻断，但返回OBF-003，stage=unbound-rustc-native-library-probe，summary complete=false，探针严格失败而未伪装成功。R2显式链接输入限制未放宽；macOS还可能进入无link_directories等R2拒绝，须实际dispatch后按新code/stage记录供中枢决策，不跳过断言。
+
+修改脚本py_compile与diff检查通过。本次不改产品、冻结契约、registry、限额，不commit/push；macOS只确认中枢报告的step7已通过，修复后的产品CLI结果仍待中枢重新dispatch，不能宣称macOS矩阵通过。
+
 ## macOS run 49196489860 内存夹具驻留窗口修复
 
 中枢提供的 resource-tests.log 显示仅 `process_budget_terminates_and_reaps_timeout_and_memory` 的 memory 分支未触发预算：1200 MiB 分配后立即退出，夹具正常结束约10.06秒；早前 macOS 同监控实现曾通过。根因判断为测试夹具爬升慢且超限驻留窗口过窄，压力下压缩/换页及RSS采样时序可能错过；不是已证明的R1/R2/R3产品逻辑回归，也不能以本地测试保证macOS RSS必定达到阈值。
