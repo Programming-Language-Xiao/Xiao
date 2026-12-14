@@ -1,5 +1,9 @@
 # 23B-0：混淆工具链与 CLI 设计冻结
 
+23B-2后续批准实现：GNU脚本GROUP/INPUT/AS_NEEDED内相对文件名及-lNAME仅解析manifest显式目录，唯一canonical路径、递归内容摘要、环及32层深度约束，未知指令仍拒绝；Linux启动对象前后列表分开绑定，Windows既有顺序不变。WSL真实control-O0-fla成功，平台quick2最终结果及macOS待dispatch边界见[链接回执](assets/23b/entry-20261213/link-binding.md)。
+
+23B-2实现增量见[链接内容绑定](assets/23b/entry-20261213/link-binding.md)：混淆+Runtime时CLI受信本地rustc探针；核心按实际文件绑定库、严格GNU系统脚本和TBD内容，TBD系统install-name残余显式记录。R1拒绝、R3限域、nostdlib/禁LTO不变。Windows实际CLI成功；WSL相对libgcc脚本阻断，macOS待新dispatch，不把部分证据写成完整通过。
+
 R3后续书面裁定：[受信本地构建风险接受](assets/23b/entry-20261213/review/r3-acceptance.json)，星崽限23B接受校验/执行间路径TOCTOU，残余high、release_authorized=false；不用于远程/多租户/不可信构建。CLI入口恢复，权限检查保留尽力记录、固定摘要/前后哈希及R1/R2失败关闭不删；原独立复审结论等待独立会话复核，不由实现者改写。
 
 独立复审整改增量：[R1–R4](assets/23b/entry-20261213/review-fixes.md)。本批混淆若请求辅助IR，在发布前OBF-009拒绝，多文件事务留23C；未唯一解析并绑定内容的库、隐式SDK/CRT输入或无法证明受保护的工具路径均失败关闭。CLI受保护发现与跨平台交付未验收，历史三平台成功不表示当前安全准入后已完整复测；保留受限交接而非发布签收。

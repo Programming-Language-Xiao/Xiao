@@ -85,5 +85,19 @@
   "applied_content_tree_sha256": "4f5272bc396043942f33bb77617eb16d595a5b57ca01aa01e5c002d12014d3dc",
   "manifest_variant": "23b-observer-v1",
   "parameters_version": 1,
-  "build_state": "ready"
+  "build_state": "ready",
+  "link_directories": [
+    "/usr/lib/x86_64-linux-gnu",
+    "/usr/lib/gcc/x86_64-linux-gnu/15"
+  ],
+  "link_inputs": [],
+  "link_inputs_before": [
+    "/usr/lib/x86_64-linux-gnu/Scrt1.o",
+    "/usr/lib/x86_64-linux-gnu/crti.o",
+    "/usr/lib/gcc/x86_64-linux-gnu/15/crtbeginS.o"
+  ],
+  "link_inputs_after": [
+    "/usr/lib/gcc/x86_64-linux-gnu/15/crtendS.o",
+    "/usr/lib/x86_64-linux-gnu/crtn.o"
+  ]
 }

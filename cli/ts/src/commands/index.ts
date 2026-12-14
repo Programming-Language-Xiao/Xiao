@@ -13,6 +13,7 @@ import { helpText as parserHelpText, type ParsedCommand } from "./parser.ts";
 import { discoverProjectTests, testModuleName } from "./test-discovery.ts";
 import { executeArchiveBuild } from "./build-archive.ts";
 import { discoverToolchainWithMetadata, ToolchainDiscoveryError } from "../platform/toolchain.ts";
+import { probeNativeLibraries } from "../platform/native-libraries.ts";
 import { snapshotForRun } from "../platform/arguments.ts";
 import {
   createEnvironment,
@@ -441,6 +442,9 @@ async function executeBuild(command: Extract<ParsedCommand, { kind: "build" }>, 
       executablePath: context.executablePath,
       requireDiagnostics: command.options.debug,
     });
+    if (command.obfuscation !== undefined && toolchain.toolchain.runtime_library !== null) {
+      toolchain.toolchain.native_static_libraries = await probeNativeLibraries(toolchain.toolchain.rustc, process.platform === "win32" ? "x86_64-pc-windows-msvc" : process.platform === "darwin" ? "aarch64-apple-darwin" : "x86_64-unknown-linux-gnu", context.env ?? process.env);
+    }
     const client = new ProtocolClient({
       cwd,
       env: context.env,

@@ -32,6 +32,12 @@ struct Manifest {
     files: Vec<File>,
     #[serde(default)]
     link_directories: Vec<PathBuf>,
+    #[serde(default)]
+    link_inputs: Vec<PathBuf>,
+    #[serde(default)]
+    link_inputs_before: Vec<PathBuf>,
+    #[serde(default)]
+    link_inputs_after: Vec<PathBuf>,
 }
 /// A preflight-verified opt/plugin pair.
 pub(super) struct Tools {
@@ -44,6 +50,12 @@ pub(super) struct Tools {
     pub link_directories: Vec<PathBuf>,
     /// 不含安装绝对路径的工具、依赖、源码补丁与策略身份，纳入内嵌产物身份和缓存键。
     pub identity: Value,
+    /// Explicit startup/default-library files from the fixed platform plan.
+    pub link_inputs: Vec<PathBuf>,
+    /// Content-bound startup inputs placed before Runtime/native libraries.
+    pub link_inputs_before: Vec<PathBuf>,
+    /// Content-bound termination inputs placed after every native library.
+    pub link_inputs_after: Vec<PathBuf>,
     deadline: std::time::Instant,
     checked_files: Vec<(PathBuf, String)>,
 }
@@ -192,6 +204,9 @@ pub(super) fn preflight(request: &BuildRequest, plan: &ObfuscationBuild) -> Resu
         return Err(failure(9, "lto-or-response-file"));
     }
     Ok(Tools {
+        link_inputs: manifest.link_inputs.clone(),
+        link_inputs_before: manifest.link_inputs_before.clone(),
+        link_inputs_after: manifest.link_inputs_after.clone(),
         checked_files,
         deadline: plan.deadline,
         opt,
@@ -208,6 +223,9 @@ pub(super) fn link_identity(
     request: &BuildRequest,
     module: &LlvmModule,
     directories: &[PathBuf],
+    extra_inputs: &[PathBuf],
+    before: &[PathBuf],
+    after: &[PathBuf],
 ) -> Result<(Value, Vec<String>)> {
     if directories.is_empty() {
         return Err(failure(3, "implicit-sdk-search-unbound"));
@@ -229,11 +247,11 @@ pub(super) fn link_identity(
                 .toolchain
                 .http_library_path(path, request.options.target.object_format);
             super::inputs::require_immutable(&http)?;
-            reject_lto(&http)?;
-            archives.push(file_digest(&http)?);
+
+            archives.push(super::link_text::bind(&http, directories)?);
         }
-        reject_lto(path)?;
-        archives.push(file_digest(path)?);
+
+        archives.push(super::link_text::bind(path, directories)?);
     }
     let mut native = Vec::new();
     let mut resolved_args = Vec::new();
@@ -244,32 +262,43 @@ pub(super) fn link_identity(
                 return Err(failure(3, "relative-link-input"));
             }
             super::inputs::require_immutable(path)?;
-            reject_lto(path)?;
-            native.push(json!({"file_sha256":file_digest(path)?}));
+            native.push(json!({"input":super::link_text::bind(path,directories)?}));
             resolved_args.push(path.to_string_lossy().into_owned());
         } else {
-            // Preserve semantic order and duplicates; library names are not paths.
-            if !arg.starts_with("-l")
-                || !arg[2..]
-                    .bytes()
-                    .all(|b| b.is_ascii_alphanumeric() || b"_+.-".contains(&b))
-            {
-                return Err(failure(3, "link-input-path"));
-            }
-            let resolved = super::inputs::resolve_library(&arg[2..], directories)?;
+            let name = super::inputs::library_name(arg)?;
+            let resolved = super::inputs::resolve_library(name, directories)?;
             super::inputs::require_immutable(&resolved)?;
-            reject_lto(&resolved)?;
-            native.push(json!({"argument":arg,"file_sha256":file_digest(&resolved)?}));
+            native.push(
+                json!({"argument":arg,"input":super::link_text::bind(&resolved,directories)?}),
+            );
             resolved_args.push(resolved.to_string_lossy().into_owned());
         }
     }
+    for path in extra_inputs {
+        super::inputs::require_immutable(path)?;
+        native.push(json!({"explicit_plan_input":super::link_text::bind(path,directories)?}));
+        resolved_args.push(path.to_string_lossy().into_owned());
+    }
+    let before_identity = before
+        .iter()
+        .map(|p| super::link_text::bind(p, directories))
+        .collect::<Result<Vec<_>>>()?;
+    let after_identity = after
+        .iter()
+        .map(|p| super::link_text::bind(p, directories))
+        .collect::<Result<Vec<_>>>()?;
     Ok((
-        json!({"archives":archives,"native":native,"sdk_crt_search_inputs":search_identity,"components":module.runtime_components}),
+        json!({"before":before_identity,"after":after_identity,"archives":archives,"native":native,"sdk_crt_search_inputs":search_identity,"components":module.runtime_components}),
         resolved_args,
     ))
 }
 
+#[cfg(test)]
 fn reject_lto(path: &Path) -> Result<()> {
+    super::link_text::bind(path, &[]).map(|_| ())
+}
+
+pub(super) fn reject_native(path: &Path) -> Result<()> {
     let bytes = std::fs::read(path).map_err(|_| failure(3, "link-input-read"))?;
     let bitcode =
         |b: &[u8]| b.starts_with(b"BC\xc0\xde") || b.starts_with(&[0xde, 0xc0, 0x17, 0x0b]);
@@ -339,6 +368,31 @@ fn reject_lto(path: &Path) -> Result<()> {
 mod tests {
     use super::*;
     #[test]
+    fn linux_startup_manifest_orders_before_and_after_inputs() {
+        let manifest: Manifest = serde_json::from_str(include_str!("linux.json")).unwrap();
+        assert_eq!(
+            manifest
+                .link_inputs_before
+                .iter()
+                .map(|p| p.file_name().unwrap().to_str().unwrap())
+                .collect::<Vec<_>>(),
+            ["Scrt1.o", "crti.o", "crtbeginS.o"]
+        );
+        assert_eq!(
+            manifest
+                .link_inputs_after
+                .iter()
+                .map(|p| p.file_name().unwrap().to_str().unwrap())
+                .collect::<Vec<_>>(),
+            ["crtendS.o", "crtn.o"]
+        );
+        assert!(manifest.link_inputs.is_empty());
+        // Windows retains the exact successful extra-library plan; startup brackets default empty.
+        let windows: Manifest = serde_json::from_str(include_str!("windows.json")).unwrap();
+        assert!(windows.link_inputs_before.is_empty() && windows.link_inputs_after.is_empty());
+        assert!(!windows.link_inputs.is_empty());
+    }
+    #[test]
     fn trusted_local_policy_still_rejects_observed_file_replacement_before_execution() {
         let root =
             super::super::Staging::new(&std::env::temp_dir().join("xiao-obf-trusted-hash.exe"))
@@ -351,6 +405,9 @@ mod tests {
             plugin: file.clone(),
             linker: PathBuf::new(),
             link_directories: vec![],
+            link_inputs: vec![],
+            link_inputs_before: vec![],
+            link_inputs_after: vec![],
             identity: Value::Null,
             deadline: std::time::Instant::now() + std::time::Duration::from_secs(5),
             checked_files: vec![(file.clone(), expected)],
@@ -373,7 +430,7 @@ mod tests {
         for bytes in [
             b"GROUP ( /mutable/lib.so )".as_slice(),
             b"!<thin>\n".as_slice(),
-            b"--- !tapi-tbd".as_slice(),
+            b"unrecognized text input".as_slice(),
         ] {
             std::fs::write(&path, bytes).unwrap();
             assert!(reject_lto(&path).is_err());
@@ -409,6 +466,9 @@ mod tests {
             plugin: PathBuf::new(),
             linker: PathBuf::new(),
             link_directories: vec![],
+            link_inputs: vec![],
+            link_inputs_before: vec![],
+            link_inputs_after: vec![],
             identity: Value::Null,
             deadline: std::time::Instant::now() + std::time::Duration::from_secs(20),
         };
@@ -463,6 +523,9 @@ mod tests {
             plugin: PathBuf::new(),
             linker: PathBuf::new(),
             link_directories: vec![],
+            link_inputs: vec![],
+            link_inputs_before: vec![],
+            link_inputs_after: vec![],
             identity: Value::Null,
             deadline: std::time::Instant::now() + std::time::Duration::from_secs(20),
         };

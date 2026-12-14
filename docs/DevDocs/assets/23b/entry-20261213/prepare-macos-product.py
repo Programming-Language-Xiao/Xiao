@@ -116,6 +116,20 @@ def main():
         frozen_closure_sha256=sha(recipe/"macos-formula-closure.json"),checked_formulae=sorted(checked),
         boundary="Runtime dependency edges recursively traversed and pinned; no runtime metadata auto-acceptance or install fallback."),indent=2)+"\n")
     manifest=observer.copy();manifest["files"]=[]
+    sdk_root=pathlib.Path(run("xcrun","--show-sdk-path")).resolve()
+    manifest["link_directories"]=[str(sdk_root/"usr/lib")]
+    startup_probes=[]
+    for key,names in [("link_inputs_before",["crt1.o","crti.o"]),("link_inputs_after",["crtn.o"])]:
+        manifest[key]=[]
+        for name in names:
+            path=sdk_root/"usr/lib"/name
+            exists=path.is_file()
+            startup_probes.append(dict(path=str(path),exists=exists,placement=key,sha256=sha(path) if exists else None))
+            if exists:manifest[key].append(str(path))
+    startup_record=dict(sdk=str(sdk_root),probes=startup_probes,
+        link_inputs_before=manifest["link_inputs_before"],link_inputs_after=manifest["link_inputs_after"])
+    print("SDK startup object probe: "+json.dumps(startup_record),flush=True)
+    (receipt/"startup-object-probe.json").write_text(json.dumps(startup_record,indent=2)+"\n")
     closure_record=receipt/"fixed-runtime-formula-closure.json"
     closure_record.write_bytes((recipe/"macos-formula-closure.json").read_bytes())
     manifest["files"].append(dict(role="formula-closure",path=str(closure_record),sha256=sha(closure_record)))

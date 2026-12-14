@@ -1,0 +1,12 @@
+{
+  "windows": "MSVC x64 fixed observer tools; msvcrt.lib confirmed in fixed MSVC directory",
+  "wsl": "Ubuntu-26.04 gcc 15; /usr/lib/gcc/x86_64-linux-gnu/15/libgcc_s.so is GROUP(libgcc_s.so.1 -lgcc), not ELF",
+  "linux_directories": [
+    "/usr/lib/x86_64-linux-gnu",
+    "/usr/lib/gcc/x86_64-linux-gnu/15"
+  ],
+  "linux_rejection": "historical quick1: absolute-only script subset rejected relative GCC script; raw quick1 evidence retained",
+  "macos": "not executed; SDK usr/lib link_directories generated before compile",
+  "bun_wsl": "1.4.5 installed as test launcher only, not compiler tool fallback",
+  "linux_current": "quick2 complete=true, 17 actual CLI checks; strict relative exact-name/-l recursion and ordered startup objects; three FLA samples golden/identity/seed/cache checks passed"
+}

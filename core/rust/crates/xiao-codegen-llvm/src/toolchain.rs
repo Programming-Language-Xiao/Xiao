@@ -66,6 +66,10 @@ pub struct Toolchain {
     pub(crate) obfuscated_linker: Option<PathBuf>,
     /// Fixed SDK library directories; their paths are not content identity.
     pub(crate) obfuscated_link_directories: Vec<PathBuf>,
+    /// Fixed startup inputs before Runtime/native libraries.
+    pub(crate) obfuscated_link_inputs_before: Vec<PathBuf>,
+    /// Fixed termination inputs after all Runtime/native libraries.
+    pub(crate) obfuscated_link_inputs_after: Vec<PathBuf>,
     /// Verified independent-domain cache EXE and optional COFF evidence.
     pub(crate) cached_obfuscated: Option<(PathBuf, Option<PathBuf>)>,
     /// `clang` 可执行文件路径。
@@ -97,6 +101,8 @@ impl Toolchain {
             obfuscated_backend: false,
             obfuscated_linker: None,
             obfuscated_link_directories: Vec::new(),
+            obfuscated_link_inputs_before: Vec::new(),
+            obfuscated_link_inputs_after: Vec::new(),
             cached_obfuscated: None,
             clang: clang.into(),
             llvm_as: None,
@@ -812,6 +818,11 @@ impl Toolchain {
                 }
             }
         }
+        args.extend(
+            self.obfuscated_link_inputs_before
+                .iter()
+                .map(|p| path_text(p)),
+        );
         if let Some(runtime_library) = runtime_library {
             if self.native_static_libraries.is_empty() {
                 if let Some(object) = startup_object.take() {
@@ -843,6 +854,11 @@ impl Toolchain {
                 args.push("-lresolv".to_owned());
             }
         }
+        args.extend(
+            self.obfuscated_link_inputs_after
+                .iter()
+                .map(|p| path_text(p)),
+        );
         let arg_refs = args.iter().map(String::as_str).collect::<Vec<_>>();
         let result = match self.run_build_command(&self.clang, &arg_refs, "clang") {
             Ok(result) => result,

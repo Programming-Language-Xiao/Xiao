@@ -1,0 +1,29 @@
+{
+  "linux_manifest_sha256_before": "d71801668de376c2c6d93089501bc24d834fcf2cff4bf2bd6c74e321c86b736c",
+  "macos": "startup object existence probing prepared; not executed on macOS",
+  "quick1_sha256_before": {
+    "linux-23b2-quick1.json": "c50d28d3f235764bb92242ac6677a51cce452eab5599dd3ac4a6b3952c9af086",
+    "windows-23b2-quick1.json": "dd85d23b0cdba96179552da1dc9e84bf8a7076039f73029c204ca47c54518fea"
+  },
+  "linux_manifest_unchanged": true,
+  "quick1_bytes_unchanged": true,
+  "checks": {
+    "python_compile": "pass",
+    "startup_probe_static_layouts": "empty/full/partial fake SDK passed; no macOS execution",
+    "fmt": "pass",
+    "clippy_related_all_targets": "pass -D warnings",
+    "windows_rust_passed": 20,
+    "wsl_rust_passed": 21,
+    "ignored_child_fixtures": 2,
+    "ts_tests": 63,
+    "ts_assertions": 358,
+    "typecheck": "pass",
+    "docs_usedocs_layout_diff": "pass"
+  },
+  "windows_quick3": {
+    "complete": true,
+    "records": 17,
+    "summary": "windows-23b2-quick3.json"
+  },
+  "wsl_revalidation": "manifest unchanged; Rust21 passed; quick2 existing success retained; quick not repeated in this cleanup"
+}

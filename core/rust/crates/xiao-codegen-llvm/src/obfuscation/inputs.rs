@@ -72,35 +72,37 @@ pub(super) fn resolve_library(name: &str, directories: &[PathBuf]) -> Result<Pat
     {
         return Err(failure(3, "link-library-name"));
     }
-    let filenames = if cfg!(windows) {
-        vec![format!("{name}.lib")]
+    let tiers = if cfg!(windows) {
+        vec![vec![format!("{name}.lib")]]
     } else if cfg!(target_os = "macos") {
         vec![
-            format!("lib{name}.a"),
-            format!("lib{name}.dylib"),
-            format!("lib{name}.tbd"),
+            vec![format!("lib{name}.dylib"), format!("lib{name}.tbd")],
+            vec![format!("lib{name}.a")],
         ]
     } else {
-        vec![format!("lib{name}.a"), format!("lib{name}.so")]
+        vec![vec![format!("lib{name}.so")], vec![format!("lib{name}.a")]]
     };
-    let mut found = std::collections::BTreeSet::new();
-    for directory in directories {
-        for filename in &filenames {
-            let path = directory.join(filename);
-            if path.is_file() {
-                found.insert(
-                    std::fs::canonicalize(path).map_err(|_| failure(3, "link-library-resolve"))?,
-                );
+    for filenames in tiers {
+        let mut found = std::collections::BTreeSet::new();
+        for directory in directories {
+            for filename in &filenames {
+                let path = directory.join(filename);
+                if path.is_file() {
+                    found.insert(
+                        std::fs::canonicalize(path)
+                            .map_err(|_| failure(3, "link-library-resolve"))?,
+                    );
+                }
             }
         }
+        if found.len() > 1 {
+            return Err(failure(3, "unresolved-or-ambiguous-link-library"));
+        }
+        if let Some(path) = found.into_iter().next() {
+            return Ok(path);
+        }
     }
-    if found.len() != 1 {
-        return Err(failure(3, "unresolved-or-ambiguous-link-library"));
-    }
-    found
-        .into_iter()
-        .next()
-        .ok_or_else(|| failure(3, "link-library-resolve"))
+    Err(failure(3, "unresolved-or-ambiguous-link-library"))
 }
 
 /// Bind the entire explicit SDK/CRT library search inventory, including implicit defaults.
@@ -108,29 +110,91 @@ pub(super) fn directory_identity(directories: &[PathBuf]) -> Result<Value> {
     let mut result = Vec::new();
     for directory in directories {
         require_immutable(directory)?;
-        let mut entries = std::fs::read_dir(directory)
-            .map_err(|_| failure(3, "link-directory-read"))?
-            .map(|entry| entry.map(|e| e.path()))
-            .collect::<std::io::Result<Vec<_>>>()
-            .map_err(|_| failure(3, "link-directory-read"))?;
-        entries.sort();
         let mut files = Vec::new();
-        for path in entries {
-            // Nested search roots need an explicit package manifest, not a hidden scan.
-            if path.is_dir() {
-                return Err(failure(3, "nested-link-directory-unbound"));
-            }
-            require_immutable(&path)?;
-            files.push(json!({"name":path.file_name().and_then(|s|s.to_str()).ok_or_else(||failure(3,"link-file-name"))?,"sha256":file_digest(&path)?}));
-        }
+        collect_directory(directory, directory, &mut files)?;
         result.push(json!({"files":files}));
     }
     Ok(json!(result))
 }
 
+fn collect_directory(root: &Path, directory: &Path, files: &mut Vec<Value>) -> Result<()> {
+    let mut entries = std::fs::read_dir(directory)
+        .map_err(|_| failure(3, "link-directory-read"))?
+        .map(|entry| entry.map(|e| e.path()))
+        .collect::<std::io::Result<Vec<_>>>()
+        .map_err(|_| failure(3, "link-directory-read"))?;
+    entries.sort();
+    for path in entries {
+        let meta =
+            std::fs::symlink_metadata(&path).map_err(|_| failure(3, "link-directory-read"))?;
+        if meta.is_dir() {
+            collect_directory(root, &path, files)?;
+        } else if path.is_file() {
+            require_immutable(&path)?;
+            files.push(json!({"name":path.strip_prefix(root).map_err(|_|failure(3,"link-file-name"))?.to_string_lossy(),"sha256":file_digest(&path)?}));
+        } else if !meta.file_type().is_symlink() {
+            return Err(failure(3, "link-special-file"));
+        }
+        // Symlink directories are not implicit library search roots; resolved library
+        // files are independently hashed. Do not recursively follow directory cycles.
+    }
+    Ok(())
+}
+
+/// Normalize only the frozen Unix and MSVC library token forms.
+pub(super) fn library_name(argument: &str) -> Result<&str> {
+    let lower = argument.to_ascii_lowercase();
+    let name = if lower.starts_with("/defaultlib:") {
+        &argument[12..]
+    } else if let Some(name) = argument.strip_prefix("-l") {
+        name
+    } else if lower.ends_with(".lib") {
+        argument
+    } else {
+        return Err(failure(3, "link-input-path"));
+    };
+    Ok(if name.to_ascii_lowercase().ends_with(".lib") {
+        &name[..name.len() - 4]
+    } else {
+        name
+    })
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn msvc_directives_and_unix_names_normalize_without_accepting_unknown_flags() {
+        assert_eq!(library_name("kernel32.lib").unwrap(), "kernel32");
+        assert_eq!(library_name("/defaultlib:msvcrt").unwrap(), "msvcrt");
+        assert_eq!(library_name("/DEFAULTLIB:MSVCRT.lib").unwrap(), "MSVCRT");
+        assert_eq!(library_name("-lgcc_s").unwrap(), "gcc_s");
+        assert!(library_name("/nodefaultlib:x").is_err());
+        assert!(library_name("-Wl,other").is_err());
+    }
+    #[test]
+    #[cfg(unix)]
+    fn shared_library_precedes_archive_and_equal_priority_duplicates_reject() {
+        let root = std::env::temp_dir().join(format!("xiao-link-priority-{}", std::process::id()));
+        let a = root.join("a");
+        let b = root.join("b");
+        std::fs::create_dir_all(&a).unwrap();
+        std::fs::create_dir_all(&b).unwrap();
+        let shared = if cfg!(target_os = "macos") {
+            "libdemo.tbd"
+        } else {
+            "libdemo.so"
+        };
+        std::fs::write(a.join("libdemo.a"), b"archive").unwrap();
+        std::fs::write(a.join(shared), b"shared").unwrap();
+        assert_eq!(
+            resolve_library("demo", std::slice::from_ref(&a)).unwrap(),
+            std::fs::canonicalize(a.join(shared)).unwrap()
+        );
+        std::fs::write(b.join(shared), b"other").unwrap();
+        assert!(resolve_library("demo", &[a, b]).is_err());
+        std::fs::remove_dir_all(root).unwrap();
+    }
     #[test]
     fn named_library_requires_one_content_path_and_changes_digest() {
         let root = std::env::temp_dir().join(format!("xiao-link-identity-{}", std::process::id()));

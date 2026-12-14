@@ -1,0 +1,103 @@
+{
+  "scope": "read back from actual CLI-produced executable",
+  "before_count": 3,
+  "after_count": 2,
+  "native_inputs": [
+    {
+      "argument": "-lgcc_s",
+      "input": {
+        "references": [
+          {
+            "references": [],
+            "residual": null,
+            "sha256": "e898b75d98406c52d1297317440c172d435f2f2d8edfe0cc067681a990923343"
+          },
+          {
+            "references": [],
+            "residual": null,
+            "sha256": "d9c2e7a0c0f3dbfc0ff2dec153b0d044cf49d66d64d736b5d1db8ae25ca9c75e"
+          }
+        ],
+        "residual": null,
+        "sha256": "69a56a9993b7729b29b274e65016031c81f2397f176ed5ad44d59bd50425e0bd"
+      }
+    },
+    {
+      "argument": "-lutil",
+      "input": {
+        "references": [],
+        "residual": null,
+        "sha256": "f0a17a43c74d2fe5474fa2fd29c8f14799e777d7d75a2cc4d11c20a6e7b161c5"
+      }
+    },
+    {
+      "argument": "-lrt",
+      "input": {
+        "references": [],
+        "residual": null,
+        "sha256": "f0a17a43c74d2fe5474fa2fd29c8f14799e777d7d75a2cc4d11c20a6e7b161c5"
+      }
+    },
+    {
+      "argument": "-lpthread",
+      "input": {
+        "references": [],
+        "residual": null,
+        "sha256": "f0a17a43c74d2fe5474fa2fd29c8f14799e777d7d75a2cc4d11c20a6e7b161c5"
+      }
+    },
+    {
+      "argument": "-lm",
+      "input": {
+        "references": [
+          {
+            "references": [],
+            "residual": null,
+            "sha256": "5b6e6e88a31ee02d3b4587bdfe7a116a4cb21b941b1b3af09d03ff59b2212cb0"
+          },
+          {
+            "references": [],
+            "residual": null,
+            "sha256": "56fe78235bcea3fc33079f7efc496840a878488a58d1d572834d3dfc0956daea"
+          }
+        ],
+        "residual": null,
+        "sha256": "0789aa234121bb6b77f060e40577027323ae1e7531a430fe208d29e57a697e4a"
+      }
+    },
+    {
+      "argument": "-ldl",
+      "input": {
+        "references": [],
+        "residual": null,
+        "sha256": "f0a17a43c74d2fe5474fa2fd29c8f14799e777d7d75a2cc4d11c20a6e7b161c5"
+      }
+    },
+    {
+      "argument": "-lc",
+      "input": {
+        "references": [
+          {
+            "references": [],
+            "residual": null,
+            "sha256": "84039e504775f21108120293af37094656c586ae974c9b9b13aae26463e4a476"
+          },
+          {
+            "references": [],
+            "residual": null,
+            "sha256": "8fc3f78f6a5cac0cbe80a4fd96a00dcf5269425941fa33a0f2b7d25b96941662"
+          },
+          {
+            "references": [],
+            "residual": null,
+            "sha256": "8ca1a184ad6a9326fa2a9aca9b21e78ee73b74eaf2970ee92131e17b1ba531df"
+          }
+        ],
+        "residual": null,
+        "sha256": "649e1aa91af2551216685f45effca270fcc09ef39e28acd4b22745f0ae77e7f2"
+      }
+    }
+  ],
+  "sdk_inventory_sha256": "c32f657c444f388d6e23239c0f1a3f8e52bb952d96b6a73bd67b6b11d682230b",
+  "exe_sha256": "3b755a1d05e5edd819912ac6369de75eb2e8dbf300e3befe4d6c8ff6871728bd"
+}

@@ -1,5 +1,11 @@
 # 23B-1：只观测统计与临时候选预算续批
 
+23B-2 dispatch前收尾：macOS新增SDK启动对象存在性探测（crt1/crti前置、crtn后置，缺失保持空），日志/artifact记录实际路径与摘要；不硬编码存在、不改绑定逻辑。link-binding顶部/底部及23b2-environment把WSL quick1拒绝明确标为历史、quick2各17项成功为当前结果；quick1原字节保留。WSL清单摘要未变且Rust21项通过（另2个子进程fixture ignored），macOS仍仅静态验证待dispatch；Windows追加quick3回归见摘要，剩余风险见[链接回执](link-binding.md)。
+
+23B-2相对GNU脚本闭环：新增清单目录内唯一相对文件名及-lNAME解析、32层/canonical环拒绝；Linux启动对象显式前置/后置，Windows顺序保留。WSL实际control-O0-fla已成功并运行差分/身份读回，Windows回归及quick完整进度见[最新链接回执](link-binding.md)和两平台quick2摘要。macOS仍待dispatch，TBD系统dylib残余不变，不改限额/Runtime/ABI/registry/根README，不commit/push。
+
+23B-2续批：[CLI实际库探测/内容绑定回执](link-binding.md)。Windows17项实际CLI quick通过；WSL真实CLI在GCC15相对引用libgcc_s脚本处OBF-003，未放宽绝对引用语法；macOS仅更新生成SDK链接目录、待中枢dispatch，历史成功不算本批通过。
+
 ## run 49198516881：探针对齐 R1 辅助 IR 拒绝
 
 中枢报告该macOS run step7预算夹具修复后16通过，但CLI首个混淆control-O0-sub因探针仍追加--emit-llvm而OBF-009。该失败是探针过期，不是产品回归；R1不放宽。probe-cli.py正常混淆build只传seed，不再请求辅助IR；成功仍须真实EXE运行等价、身份读回和缓存断言。新增两个显式R1用例（O0/sub/seed1，以及sub+bcf+fla），在矩阵之前执行，--quick同样覆盖；严格断言退出64/OBF-009、旧EXE不变、无ll及无新增成功缓存，summary保留records/complete结构并用check字段标明拒绝。

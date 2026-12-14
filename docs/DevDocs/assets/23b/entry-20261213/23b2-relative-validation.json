@@ -1,0 +1,39 @@
+{
+  "windows_cli_quick": {
+    "complete": true,
+    "records": 17
+  },
+  "wsl_cli_quick": {
+    "complete": true,
+    "records": 17
+  },
+  "runtime_rebuilt_wsl": true,
+  "linux_link_order": [
+    "generated object",
+    "Scrt1.o",
+    "crti.o",
+    "crtbeginS.o",
+    "Runtime/HTTP archives",
+    "resolved native libraries in rustc order",
+    "explicit extra inputs",
+    "crtendS.o",
+    "crtn.o"
+  ],
+  "script_depth_limit": 32,
+  "script_identity": "recursive actual content including relative exact-name and -l resolved files",
+  "macos": "not executed; SDK/usr/lib generation retained",
+  "checks": {
+    "windows_rust_passed": 20,
+    "wsl_rust_passed": 21,
+    "child_fixtures_ignored": 2,
+    "clippy": "pass -D warnings",
+    "ts_tests": 63,
+    "assertions": 358,
+    "typecheck": "pass",
+    "fmt": "pass",
+    "py_compile": "pass",
+    "docs_usedocs_layout_diff": "pass"
+  },
+  "release_authorized": false,
+  "commit_push": false
+}

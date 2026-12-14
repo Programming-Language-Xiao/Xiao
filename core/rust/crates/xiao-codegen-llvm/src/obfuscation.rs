@@ -11,6 +11,7 @@ use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU64, Ordering};
 
 mod inputs;
+mod link_text;
 pub(crate) mod process;
 #[cfg(test)]
 mod tests;
@@ -486,8 +487,14 @@ pub(crate) fn build(
     {
         return Err(failure(7, "ir-growth-or-size"));
     }
-    let (link_identity, resolved_link_args) =
-        tools::link_identity(request, &module, &tools.link_directories)?;
+    let (link_identity, resolved_link_args) = tools::link_identity(
+        request,
+        &module,
+        &tools.link_directories,
+        &tools.link_inputs,
+        &tools.link_inputs_before,
+        &tools.link_inputs_after,
+    )?;
     let identity = json!({"domain":DOMAIN,"pipeline":"verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1", "parameters_version":1,
         "config":config, "tools":tools.identity, "codegen":crate::CODEGEN_VERSION,
         "source_sha256":plan.source_sha256,"core_sha256":file_digest(&std::env::current_exe().map_err(|_| failure(3,"core-identity"))?)?,
@@ -514,6 +521,8 @@ pub(crate) fn build(
     staged.toolchain.obfuscation = None;
     staged.toolchain.obfuscated_backend = true;
     staged.toolchain.native_static_libraries = resolved_link_args;
+    staged.toolchain.obfuscated_link_inputs_before = tools.link_inputs_before.clone();
+    staged.toolchain.obfuscated_link_inputs_after = tools.link_inputs_after.clone();
     staged.toolchain.obfuscation_deadline = Some(plan.deadline);
     staged.toolchain.obfuscated_linker = Some(tools.linker.clone());
     staged.toolchain.obfuscated_link_directories = tools.link_directories.clone();
@@ -556,7 +565,15 @@ pub(crate) fn build(
     }
     // Recheck all pinned files before publication. Tools must reside in a controlled directory.
     tools::preflight(request, plan)?;
-    if tools::link_identity(request, &artifact.module, &tools.link_directories)?.0 != link_identity
+    if tools::link_identity(
+        request,
+        &artifact.module,
+        &tools.link_directories,
+        &tools.link_inputs,
+        &tools.link_inputs_before,
+        &tools.link_inputs_after,
+    )?
+    .0 != link_identity
     {
         return Err(failure(3, "link-input-changed"));
     }
