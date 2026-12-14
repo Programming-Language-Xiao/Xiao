@@ -1,5 +1,7 @@
 # 23B-REVIEW 独立复审
 
+> **同会话增量复核（2026-12-14）**：当前 reviewed_head 为 `cf32c3ddf38f1a3ad0983389777fa5b0ffab610c`，复核 `a5a4054d506ec3c5fdd9948d52a6df3341070cc5` 与 `cf32c3dd`。结论仍为 **restricted_handoff_to_23c**，full_23b_acceptance=false、release_authorized=false。R1 closed；R2 partially_closed；R3 partially_closed（受信本地范围内书面接受残余 high，并非技术消除）；R4/R5 remains。最新详细判断见文末“同会话整改复核增量”；下文原审查段落及行号保留为 dc030c73 历史，不应当作当前未整改代码。
+
 日期：2026-12-14。审阅者：本次独立 Codex 23 复审会话；未参与此前实现，不代签具名法律/发布责任人。审查 HEAD `dc030c73de1c7fe6f48a68c5eb88188da77d92ff`，开始时工作区干净。仅新增本 review 目录，不修改产品、测试、契约、锁或 registry，不 commit/push。
 
 **结论：受限交接，可进入 23C 补证与整改；不能无条件签收 23B 完整退出，更不能发布。release_authorized=false。** 未发现统计补丁直接改变变换算法的差异；发现一个确定的辅助输出错误处理缺陷，以及链接身份和可变工具目录的高风险边界。原有来源 high 风险仍只在固定 23B 候选范围内被接受。
@@ -61,3 +63,51 @@ macOS run [49156803838](https://github.com/Programming-Language-Xiao/Xiao/action
 先修 R1 并验证已发布 EXE 的明确部分成功回执；对 R2/R3 给出可执行的闭包/不可变工具与链接输入方案，确认候选环境条件。保留所有预算/零生效拒绝，不为“全绿”放宽。随后补真实配套故障端到端、全物料缓存、并发/中断/锁定/辅助输出失败矩阵，以及有实际 SUB 命中的低 Runtime 专属样本与最终机器码判据。
 
 IR ≤50×/64 MiB、300 s、1 GiB 仅临时候选。Windows Job 是提交内存限制，Linux/macOS采样存在间隔；不签严格瞬时 RSS/整个编译器内存上界。未跑正式五次冷编译性能、HTTP/TLS/取消/drain/close/资源归零、全 B8 回归、断电恢复、跨目录全物料复现、签名后包复现及发布信任根/吊销。混淆只增加逆向成本，非安全保证。允许进入 23C 不解除任何发布阻断，也不扩大来源风险接受。
+
+## 同会话整改复核增量：cf32c3dd
+
+本轮开始工作区干净，HEAD 精确为 cf32c3dd；独立阅读两个提交实际 diff、当前实现、接受记录及验证材料。没有修改产品、测试、冻结文档、ABI、registry、根 README 或既有接受记录，不 commit/push。实现者文档中的通过数/“已修复”均不是本轮判断的独立依据；本轮重跑日志见 [codegen](logs/reassessment-codegen.log)、[driver](logs/reassessment-driver.log)、[CLI](logs/reassessment-cli.log)，检查/输入摘要见 [reassessment.json](logs/reassessment.json)。原 logs/verification.json 与 inventory.json 仍代表首轮，不覆盖其历史含义。
+
+### R1：closed，采用拒绝辅助 IR 的范围收紧
+
+当前 parser 的 parseBuild 在规范解析 pass 后，对任何非 null llvmIrOutput 返回 OBF-009；独立于目标是目录、只读文件、EXE 同路径或不存在路径，尚未进入 executeBuild 的工具发现。driver prepare_build 在配置反序列化之后、build_toolchain/clear_activation/源码编译之前，同样拒绝 llvm_ir_output。后端 obfuscation::build 在规范配置之后、preflight/Staging::new/opt/发布之前调用 reject_auxiliary_output；NativeBuild::build 经 lower_program 后进入该分支，故直接 API 的非法程序/非法配置可能先报自身错误，**不能宣称所有无效请求一律优先 OBF-009**，但不会因此启动工具或覆盖产物。
+
+普通 link_module 的 IR 写入分支不构成混淆绕行：有 obfuscation 时在函数入口已转入混淆专用分支；内部 staged 请求明确 llvm_ir_output=None。原发布后 `let _ = fs::write(path, final_ir)` 已删除。未发现混淆请求保留辅助 IR 却继续发布并报成功的可达路径。
+
+本轮 driver 测试用无效源码、缺工具，实际 dispatch 请求目录/只读目标，得到 OBF-009，旧 EXE 和只读 IR 字节不变、目录仍在；CLI parser 拒绝测试通过。后端测试实际调用拒绝 helper 并验证原字节，**不是完整 public NativeBuild::build 端到端测试**；后端直接 API 的前工具拒绝由调用图和实际分支位置确认。此前实际 CLI/core 拒绝 JSON 作为补充归档，不升级为本轮再次真实 CLI 进程注入。关闭的是原确定缺陷；辅助输出目前为不支持，不是实现了多文件事务。普通不混淆 --emit-llvm 入口仍保留。
+
+### R2：partially_closed，内容绑定核心已实现，完整接纳/缓存证据仍不足
+
+实际代码不再仅记录 -l 名称：resolve_library 在固定显式目录搜索平台格式，canonical 路径去重后必须恰有一个，缺失/不同文件多义返回 OBF-003。同一 canonical 文件经两个 symlink 命中视为一个物料，不是两份不同内容；这与内容绑定目标一致。link_identity 同时登记原有序 argument 与所选文件 SHA256，返回 resolved_args，混淆 staged.toolchain.native_static_libraries 被替换为绝对路径，不再让链接器按该 -l 名称二次搜索。显式输入必须绝对路径，可读且可摘要；Runtime/HTTP 归档也校验内容；发布前重算有序输入身份并比较。key 序列化整个身份，因此实际内容改变会改变 key。
+
+SDK/CRT 目录按有序目录的文件名/内容摘要全量入身份，不把目录绝对路径加入内容 key；空目录列表拒绝，嵌套目录、无法枚举/缺路径/无法读取拒绝。目录清单本身不证明链接器实际读取了所有这些文件，只提供保守库存绑定。显式或所选库的文本脚本、thin archive、TAPI stub、未知格式拒绝；普通 ar 成员扫描 bitcode 后拒绝 LTO。该检查不是完整对象/归档验证器（例如损坏但带原生 magic 的输入可能到链接阶段才失败）；未见因此绕过错误而发布的证明。库存内未被选取的脚本只被哈希，不等于全部库存文件均经过 reject_lto。
+
+混淆链接独有 -nostdlib，COFF 独有 /NODEFAULTLIB；此前混淆路径额外按名补 bcrypt/advapi/resolv 的代码被禁用。缺显式启动/CRT 物料应链接失败，不能据“返回失败”视为功能成功；这也意味着旧成功矩阵不能代表当前新参数成功。-nostdlib 并非拒绝开关，而是抑制隐式启动/默认库；/NODEFAULTLIB 抑制 COFF 默认库指令。本轮静态确认参数分支，**没有三平台真实链接 trace/依赖闭包和默认库负例注入来证明所有隐式/传递依赖均已覆盖**，不将直接链接内容绑定外推为完整动态加载供应链闭包。
+
+现有新增测试实际覆盖唯一库解析/内容摘要变化/多义，以及脚本、thin archive、文本 stub 拒绝；没有测试完整 link_identity→key→实际 linker argv→成功 miss/hit 的闭环，也没有目录库存、-nostdlib、/NODEFAULTLIB 的完整集成负例。当前 Linux/macOS 仓库清单缺 link_directories，直接按它们构建会在 link_identity 返回 implicit-sdk-search-unbound；macOS 旧受控生成清单也没有该字段，不能宣称整改后已成功。Windows 清单有目录但未复验新的全链接成功路径。本轮不能证明所有 R2 要求已经可用且一致，故保留 high 残余并标 partially_closed，阻断完整 23B 签收。
+
+普通构建的路径未进入 resolve_library/库存哈希，run_build_command 对非混淆直接 return 既有 run_command；-nostdlib、/NODEFAULTLIB、取消按名默认库均受 obfuscated_backend 条件保护。独立全库/CLI单测未发现普通分支回归，但并非三平台真实普通构建回归矩阵。
+
+### R3：partially_closed，接受记录与实现一致，残余 high 未消除
+
+逐项核对 [r3-acceptance.json](r3-acceptance.json)：接受者为“星崽（发布责任人）”，授权由本会话转达；仅本地受信主体控制构建机/工具/插件/依赖/输入，明确排除远程、多租户、不可信目录；只接受校验与执行间替换恢复风险，不放宽 R1/R2，不授权发布。当前用户再次明确该署名的转达关系，本复审仅记录与实现一致性，不代签，不修改接受记录。
+
+require_immutable 首先 canonicalize，缺路径不被接受；Linux setuid/元数据异常等不在豁免 stage 内仍拒绝；仅 mutable-tool-or-link-input / immutable-package-proof-unavailable 被接受为证明局限。最终 file_digest 仍拒绝不可读文件。Windows/macOS 可写性证明不足允许继续，是该受信环境政策下的恢复入口，不再是先前无条件 OBF-003。工具每次执行前后 recheck，后端调用前后哈希，发布前 preflight 与链接输入重算均保留；本轮替换观测测试确认执行前变化返回 OBF-003。
+
+tools.identity 新增 environment_assumption=`23b-trusted-local-r3-accepted-v1`、path_protection=`best-effort-not-immutable-execution-proof`，各工具记录保护结果；独立基础域仍是 xiao.obfuscation.v1，**不是把主 domain 改名**。新增策略字段参与 key，可区分旧缓存身份。R1/R2 拒绝与内容绑定未因接受删除。
+
+入口没有技术手段辨认“本地/远程/多租户”，没有强制部署模式开关；适用性依赖运行者遵守书面受信环境前提，不能称为代码已自动阻断远程调用。前后哈希也不能证明执行字节不可变或发现替换后恢复。接受后的条件性推进成立，技术风险本身 remains high；本项不再单独阻断满足接受前提的 23B 候选试验，仍阻止向非接受环境或正式分发无条件推广。
+
+### cf32c3dd：夹具最小修复，macOS 未计通过
+
+该提交产品进程监控代码、1 GiB/300s 限额、20s 测试 deadline、OBF-007 断言和退出码均未改。仅在 budget_fixture 移除每 MiB 分配后的 1ms sleep，1200 MiB 逐页触碰分配保持原量；分配后增加至少 8s 循环重触页面与 black_box，50ms 休眠降低忙转，扩大可采样越限驻留窗口。内存数量并未降低，也未把失败改成 ignored。两个 ignored 函数是父测试显式启动的子进程夹具。
+
+本轮 Windows codegen 全库 78 passed/2 ignored，含父测试真实预算子进程；先行混淆子集为 16 passed/2 ignored。完整库中父测试短时间完成，结合 Windows Job 内存上限有实际 OBF-007 拒绝证据；既有独立驻留日志 8.35s 支持夹具无监控时不立即退出，但该日志不是本轮 macOS 实测。父测试统一匹配 OBF-007，不单独断言内存 reason，慢机上也可能因20s timeout通过，故 **不能只凭该测试绿断言 RSS 分支在所有平台都已覆盖**。8s 驻留也不提供 macOS 压缩/采样压力下的必然通过保证。修复合理，仍需 macOS 实际日志确认内存分支与收割。
+
+macOS `49196489860` 失败/flaky 由中枢给定背景及归档夹具修复材料说明；本轮未独立获取其完整远程日志。**macOS 新 run `49198516881`：仅按中枢给定，进行中；未查询、未推断或计入通过。** 首轮 macOS run49156803838 保持历史成功，不能替代当前 HEAD 的结果。
+
+### 保留阻断与新结论
+
+R4 remains：当前 R2 加严后成功构建尚未复验，全部工具/SDK/CRT/Runtime/补丁物料成功 miss/hit、产品接纳配套故障插件后的端到端矩阵、逐类 ABI/CRT/RTTI/EH、并发/中断/断电仍缺。R5 remains：236/282 来源不可证、来源签收0/282；R3 的环境接受不扩大来源接受，更不代替签名、许可与发布复核。
+
+结论仍 restricted_handoff_to_23c。R1 已闭合；R2 内容绑定实现有实质改善，但在新成功/缓存/默认库边界证据到齐前不可完整闭合；R3 以明确受信范围接受残余风险，不能记作技术修复。HTTP/TLS/取消/drain、正式性能/资源基线、有效 SUB 与最终机器码判据、签名来源闭包等原缺项不变。full_23b_acceptance=false，release_authorized=false。

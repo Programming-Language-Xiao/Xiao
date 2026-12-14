@@ -3,28 +3,269 @@
   "batch": "23B-REVIEW",
   "date": "2026-12-14",
   "reviewer": "Independent Codex review session; not legal or release signatory",
-  "reviewed_head": "dc030c73de1c7fe6f48a68c5eb88188da77d92ff",
+  "reviewed_head": "cf32c3ddf38f1a3ad0983389777fa5b0ffab610c",
   "verdict": "restricted_handoff_to_23c",
   "full_23b_acceptance": false,
   "release_authorized": false,
   "product_files_modified": false,
-  "concurrent_external_changes_at_finish": {"files":["core/rust/crates/xiao-codegen-llvm/src/lib.rs","core/rust/crates/xiao-codegen-llvm/src/obfuscation/tools.rs"],"diff":"five documentation-comment lines only; not written or reverted by this review"},
   "commit_or_push": false,
   "observation_delta": "static review found observation-only changes; limited Windows/Linux IR equivalence; not universal proof",
   "findings": [
-    {"id":"R1","severity":"medium","type":"confirmed_implementation_defect","location":"core/rust/crates/xiao-codegen-llvm/src/obfuscation.rs:571","condition":"successful EXE publication followed by auxiliary IR write error","minimal_repro":"successful FLA sample with --emit-llvm pointing to an existing directory","impact":"silent partial success and possible incomplete auxiliary file","reproduced_this_session":false,"blocks":"full_23b_acceptance"},
-    {"id":"R2","severity":"high","type":"conditional_identity_gap","location":"core/rust/crates/xiao-codegen-llvm/src/obfuscation/tools.rs:link_identity","condition":"named library or SDK/CRT input changes outside pinned file manifest","minimal_repro":"change resolved -l library contents with same name and otherwise same inputs; check identity/cache","impact":"identity may omit actual link content and reuse old EXE","reproduced_this_session":false,"blocks":"complete_cache_and_release_acceptance"},
-    {"id":"R3","severity":"high","type":"conditional_supply_chain_gap","location":"preflight/path-based tool invocation and runtime link inputs","condition":"attacker or concurrent process can mutate tool/dependency/input paths during build","minimal_repro":"replace after first hash, restore before final hash","impact":"recorded identity need not describe executed or linked bytes","reproduced_this_session":false,"blocks":"distribution_security_acceptance"},
-    {"id":"R4","severity":"medium","type":"evidence_gap","condition":"claims of complete product fault/cache matrix","minimal_repro":"inspect accepted-identity fault-plugin coverage and material cache records","impact":"partial evidence cannot justify full acceptance","blocks":"full_23b_acceptance"},
-    {"id":"R5","severity":"high","type":"accepted_residual_source_risk","unproven_files":236,"total_files":282,"provenance_signoffs":0,"acceptance_scope":"fixed 23B isolated candidate only","blocks":"release_pending_final_source_review"}
+    {
+      "id": "R1",
+      "severity": "medium",
+      "type": "confirmed_implementation_defect",
+      "location": "core/rust/crates/xiao-codegen-llvm/src/obfuscation.rs:571",
+      "condition": "successful EXE publication followed by auxiliary IR write error",
+      "minimal_repro": "successful FLA sample with --emit-llvm pointing to an existing directory",
+      "impact": "silent partial success and possible incomplete auxiliary file",
+      "reproduced_this_session": false,
+      "blocks": "full_23b_acceptance",
+      "original_fields_basis": "dc030c73de1c7fe6f48a68c5eb88188da77d92ff",
+      "status": "closed",
+      "assessment": "Three-layer OBF-009 pre-tool rejection; post-publication auxiliary write removed. Invalid IR/config may fail earlier; no tool/publish fallback. Backend test covers helper, public call graph checked statically.",
+      "current_blocks": []
+    },
+    {
+      "id": "R2",
+      "severity": "high",
+      "type": "conditional_identity_gap",
+      "location": "core/rust/crates/xiao-codegen-llvm/src/obfuscation/tools.rs:link_identity",
+      "condition": "named library or SDK/CRT input changes outside pinned file manifest",
+      "minimal_repro": "change resolved -l library contents with same name and otherwise same inputs; check identity/cache",
+      "impact": "identity may omit actual link content and reuse old EXE",
+      "reproduced_this_session": false,
+      "blocks": "complete_cache_and_release_acceptance",
+      "original_fields_basis": "dc030c73de1c7fe6f48a68c5eb88188da77d92ff",
+      "status": "partially_closed",
+      "assessment": "Resolved unique actual files are hashed and passed as absolute arguments; explicit SDK/CRT inventory bound; implicit defaults disabled only for obfuscation. Successful current full build, actual argv/content/cache and complete boundary matrix remain unverified; Unix manifest lacks explicit search roots.",
+      "residual_severity": "high",
+      "current_blocks": [
+        "full_23b_acceptance",
+        "complete_cache_and_release_acceptance"
+      ]
+    },
+    {
+      "id": "R3",
+      "severity": "high",
+      "type": "conditional_supply_chain_gap",
+      "location": "preflight/path-based tool invocation and runtime link inputs",
+      "condition": "attacker or concurrent process can mutate tool/dependency/input paths during build",
+      "minimal_repro": "replace after first hash, restore before final hash",
+      "impact": "recorded identity need not describe executed or linked bytes",
+      "reproduced_this_session": false,
+      "blocks": "distribution_security_acceptance",
+      "original_fields_basis": "dc030c73de1c7fe6f48a68c5eb88188da77d92ff",
+      "status": "partially_closed",
+      "assessment": "Acceptance consistent with implementation under trusted local assumption only; remains high technical TOCTOU risk. Policy fields enter identity/key; best-effort proof/hash checks retained. No technical local-versus-remote admission detector.",
+      "acceptance": "r3-acceptance.json",
+      "accepted_by": "星崽（发布责任人，经本会话转达）",
+      "acceptance_verified_not_cosigned": true,
+      "residual_severity": "high",
+      "current_blocks": [
+        "untrusted_remote_multitenant_deployment",
+        "unconditional_distribution_security_acceptance"
+      ]
+    },
+    {
+      "id": "R4",
+      "severity": "medium",
+      "type": "evidence_gap",
+      "condition": "claims of complete product fault/cache matrix",
+      "minimal_repro": "inspect accepted-identity fault-plugin coverage and material cache records",
+      "impact": "partial evidence cannot justify full acceptance",
+      "blocks": "full_23b_acceptance",
+      "original_fields_basis": "dc030c73de1c7fe6f48a68c5eb88188da77d92ff",
+      "status": "remains",
+      "assessment": "No new complete accepted-identity product fault or material cache matrix; historical successes do not validate tightened current pipeline.",
+      "current_blocks": [
+        "full_23b_acceptance"
+      ]
+    },
+    {
+      "id": "R5",
+      "severity": "high",
+      "type": "accepted_residual_source_risk",
+      "unproven_files": 236,
+      "total_files": 282,
+      "provenance_signoffs": 0,
+      "acceptance_scope": "fixed 23B isolated candidate only",
+      "blocks": "release_pending_final_source_review",
+      "original_fields_basis": "dc030c73de1c7fe6f48a68c5eb88188da77d92ff",
+      "status": "remains",
+      "assessment": "236/282 unproven, provenance signoffs 0/282; R3 acceptance does not extend provenance or release authorization.",
+      "current_blocks": [
+        "release_pending_final_source_review"
+      ]
+    }
   ],
   "platform_matrix": {
-    "windows":{"plain":12,"obfuscated_success":31,"zero_effect_rejected":48,"budget_rejected":5,"full_matrix_entry":"core/driver; separate limited actual CLI evidence"},
-    "linux":{"plain":12,"obfuscated_success":31,"zero_effect_rejected":48,"budget_rejected":5,"full_matrix_entry":"protocol/driver"},
-    "macos":{"plain":12,"obfuscated_success":27,"zero_effect_rejected":48,"budget_rejected":9,"full_matrix_entry":"actual CLI","additional_checks":9,"run":"49156803838","attempt":1,"head":"044c464e662967584a353de8213a38ee9dcb8c38","job_id":151216164069}
+    "windows": {
+      "plain": 12,
+      "obfuscated_success": 31,
+      "zero_effect_rejected": 48,
+      "budget_rejected": 5,
+      "full_matrix_entry": "core/driver; separate limited actual CLI evidence"
+    },
+    "linux": {
+      "plain": 12,
+      "obfuscated_success": 31,
+      "zero_effect_rejected": 48,
+      "budget_rejected": 5,
+      "full_matrix_entry": "protocol/driver"
+    },
+    "macos": {
+      "plain": 12,
+      "obfuscated_success": 27,
+      "zero_effect_rejected": 48,
+      "budget_rejected": 9,
+      "full_matrix_entry": "actual CLI",
+      "additional_checks": 9,
+      "run": "49156803838",
+      "attempt": 1,
+      "head": "044c464e662967584a353de8213a38ee9dcb8c38",
+      "job_id": 151216164069
+    }
   },
-  "not_covered": ["complete material-change successful cache miss matrix","accepted-identity fault plugin product end-to-end matrix","real per-class ABI/CRT/RTTI/EH failure loads","macOS upstream-vs-observer IR equivalence","SUB-active equivalence and final machine-code acceptance criteria","concurrent/interrupted/power-loss publication","auxiliary-output failure runtime reproduction","full HTTP/TLS/cancellation/drain/close resource semantics","formal 23C cold-build performance thresholds","release signing trust roots and complete license/dependency closure"],
-  "independent_checks": "logs/verification.json",
-  "input_inventory": "logs/inventory.json",
-  "report": "README.md"
+  "not_covered": [
+    "complete material-change successful cache miss matrix",
+    "accepted-identity fault plugin product end-to-end matrix",
+    "real per-class ABI/CRT/RTTI/EH failure loads",
+    "macOS upstream-vs-observer IR equivalence",
+    "SUB-active equivalence and final machine-code acceptance criteria",
+    "concurrent/interrupted/power-loss publication",
+    "full HTTP/TLS/cancellation/drain/close resource semantics",
+    "formal 23C cold-build performance thresholds",
+    "release signing trust roots and complete license/dependency closure",
+    "successful complete build after R2 tightening",
+    "actual resolved argv/content/cache identity end-to-end matrix",
+    "independent macOS budget fixture memory-path result"
+  ],
+  "independent_checks": "logs/reassessment.json",
+  "input_inventory": "logs/reassessment.json#files",
+  "report": "README.md",
+  "history": [
+    {
+      "reviewed_head": "dc030c73de1c7fe6f48a68c5eb88188da77d92ff",
+      "verdict": "restricted_handoff_to_23c",
+      "full_23b_acceptance": false,
+      "release_authorized": false,
+      "finding_records": [
+        {
+          "id": "R1",
+          "severity": "medium",
+          "type": "confirmed_implementation_defect",
+          "location": "core/rust/crates/xiao-codegen-llvm/src/obfuscation.rs:571",
+          "condition": "successful EXE publication followed by auxiliary IR write error",
+          "minimal_repro": "successful FLA sample with --emit-llvm pointing to an existing directory",
+          "impact": "silent partial success and possible incomplete auxiliary file",
+          "reproduced_this_session": false,
+          "blocks": "full_23b_acceptance"
+        },
+        {
+          "id": "R2",
+          "severity": "high",
+          "type": "conditional_identity_gap",
+          "location": "core/rust/crates/xiao-codegen-llvm/src/obfuscation/tools.rs:link_identity",
+          "condition": "named library or SDK/CRT input changes outside pinned file manifest",
+          "minimal_repro": "change resolved -l library contents with same name and otherwise same inputs; check identity/cache",
+          "impact": "identity may omit actual link content and reuse old EXE",
+          "reproduced_this_session": false,
+          "blocks": "complete_cache_and_release_acceptance"
+        },
+        {
+          "id": "R3",
+          "severity": "high",
+          "type": "conditional_supply_chain_gap",
+          "location": "preflight/path-based tool invocation and runtime link inputs",
+          "condition": "attacker or concurrent process can mutate tool/dependency/input paths during build",
+          "minimal_repro": "replace after first hash, restore before final hash",
+          "impact": "recorded identity need not describe executed or linked bytes",
+          "reproduced_this_session": false,
+          "blocks": "distribution_security_acceptance"
+        },
+        {
+          "id": "R4",
+          "severity": "medium",
+          "type": "evidence_gap",
+          "condition": "claims of complete product fault/cache matrix",
+          "minimal_repro": "inspect accepted-identity fault-plugin coverage and material cache records",
+          "impact": "partial evidence cannot justify full acceptance",
+          "blocks": "full_23b_acceptance"
+        },
+        {
+          "id": "R5",
+          "severity": "high",
+          "type": "accepted_residual_source_risk",
+          "unproven_files": 236,
+          "total_files": 282,
+          "provenance_signoffs": 0,
+          "acceptance_scope": "fixed 23B isolated candidate only",
+          "blocks": "release_pending_final_source_review"
+        }
+      ],
+      "concurrent_external_changes_at_finish": {
+        "files": [
+          "core/rust/crates/xiao-codegen-llvm/src/lib.rs",
+          "core/rust/crates/xiao-codegen-llvm/src/obfuscation/tools.rs"
+        ],
+        "diff": "five documentation-comment lines only; not written or reverted by this review"
+      },
+      "independent_checks": "logs/verification.json",
+      "input_inventory": "logs/inventory.json",
+      "not_covered": [
+        "complete material-change successful cache miss matrix",
+        "accepted-identity fault plugin product end-to-end matrix",
+        "real per-class ABI/CRT/RTTI/EH failure loads",
+        "macOS upstream-vs-observer IR equivalence",
+        "SUB-active equivalence and final machine-code acceptance criteria",
+        "concurrent/interrupted/power-loss publication",
+        "auxiliary-output failure runtime reproduction",
+        "full HTTP/TLS/cancellation/drain/close resource semantics",
+        "formal 23C cold-build performance thresholds",
+        "release signing trust roots and complete license/dependency closure"
+      ]
+    }
+  ],
+  "reviewed_commits": [
+    "a5a4054d506ec3c5fdd9948d52a6df3341070cc5",
+    "cf32c3ddf38f1a3ad0983389777fa5b0ffab610c"
+  ],
+  "platform_matrix_basis": "Historical pre-remediation evidence only; not newly validated on cf32c3dd",
+  "reassessment_tests": {
+    "codegen_lib": {
+      "passed": 78,
+      "failed": 0,
+      "ignored_child_process_fixtures": 2,
+      "log": "reassessment-codegen.log",
+      "sha256": "731f113d0efc3d037e83b85f403eb17be61de4b46e6cbb0c82b7e7cc8b26b2c5"
+    },
+    "driver_obfuscation": {
+      "passed": 4,
+      "failed": 0,
+      "log": "reassessment-driver.log",
+      "sha256": "b9bcd4e7563a1bb31cfa369832e389c14855e3494255a06f4d966c790c97c8ba"
+    },
+    "cli_parser_and_commands": {
+      "passed": 29,
+      "failed": 0,
+      "assertions": 254,
+      "log": "reassessment-cli.log",
+      "sha256": "d89c6d9aaf24820692c8df1da7ee3527c1b2ebfe5c25e3be9294a4031fcf4a17"
+    }
+  },
+  "macos_new_run": {
+    "id": "49198516881",
+    "status": "in_progress",
+    "source": "user/central report only",
+    "counted_as_pass": false
+  },
+  "budget_fixture_review": {
+    "commit": "cf32c3ddf38f1a3ad0983389777fa5b0ffab610c",
+    "status": "minimal_test_only_residency_change",
+    "limit_or_assertion_or_exit_code_changed": false,
+    "windows_budget_test_passed": true,
+    "macos_pass_claimed": false,
+    "caveat": "OBF-007 assertion combines timeout and memory; per-platform memory-path evidence still needed"
+  }
 }

@@ -1,0 +1,130 @@
+{
+  "reviewed_head": "cf32c3ddf38f1a3ad0983389777fa5b0ffab610c",
+  "baseline": "dc030c73de1c7fe6f48a68c5eb88188da77d92ff",
+  "commits": [
+    "a5a4054d506ec3c5fdd9948d52a6df3341070cc5",
+    "cf32c3ddf38f1a3ad0983389777fa5b0ffab610c"
+  ],
+  "acceptance_matches_committed_bytes": true,
+  "files": [
+    {
+      "path": "core/rust/crates/xiao-codegen-llvm/src/obfuscation.rs",
+      "sha256": "6b6fa61c1763ed32ee85dcd0c59b4f50fc25ebf34c841b9f030315454fe174c3"
+    },
+    {
+      "path": "core/rust/crates/xiao-codegen-llvm/src/obfuscation/inputs.rs",
+      "sha256": "715e0344741808bd730e57a3b8fb17d113f66b764977c049e4d2f71ce581f49f"
+    },
+    {
+      "path": "core/rust/crates/xiao-codegen-llvm/src/obfuscation/tools.rs",
+      "sha256": "57a639e7a5263f119b8c240688399a7fdae5988a60615e4d63eb491dc91b1b2f"
+    },
+    {
+      "path": "core/rust/crates/xiao-codegen-llvm/src/obfuscation/tests.rs",
+      "sha256": "948d859e2bb5aa5411fedbd4a2e1ac7e32582b6f0ad1e3a0dbe37e396f26ce13"
+    },
+    {
+      "path": "core/rust/crates/xiao-codegen-llvm/src/obfuscation/process.rs",
+      "sha256": "52c46acf2642eb28f8a4afa4ae74eefcf02a5877ad3eaa5dd54976b06d19ff33"
+    },
+    {
+      "path": "core/rust/crates/xiao-codegen-llvm/src/toolchain.rs",
+      "sha256": "9cabddeea013e4d7d3d005ef8f1966955a3000cf37d70147414dce7fe833ff67"
+    },
+    {
+      "path": "core/rust/crates/xiao-codegen-llvm/src/build.rs",
+      "sha256": "05857dc8f0e1ee5c3febee13ea1392cfe52ce82346ea2db968adf94640dbe67c"
+    },
+    {
+      "path": "core/rust/crates/xiao-driver/src/protocol/build.rs",
+      "sha256": "90d99befbfe9bbebb270dac7b8baebe3fe26570f59ce81d54393a390addbc724"
+    },
+    {
+      "path": "cli/ts/src/commands/parser.ts",
+      "sha256": "f5718ca5555483d58ddb596df994fcf235c157656b76710d365269a7d3de2736"
+    },
+    {
+      "path": "cli/ts/src/commands/index.ts",
+      "sha256": "56b3996740e58090b89bef76b13a9bdaee3293f67ecef01bf0b9a53ee39eff57"
+    },
+    {
+      "path": "docs/DevDocs/assets/23b/entry-20261213/review-fixes.md",
+      "sha256": "0f077bf0caf574f2a0715f4f99fd3b8f5c8a24f0fb1f3b082abb4cb997fe9969"
+    },
+    {
+      "path": "docs/DevDocs/assets/23b/entry-20261213/review-fixes-validation.json",
+      "sha256": "5551b9c899cc9958e7614735538944a8c3dff22693b05fc43c113491fc177bf6"
+    },
+    {
+      "path": "docs/DevDocs/assets/23b/entry-20261213/r3-acceptance-validation.json",
+      "sha256": "5d571e090924bf05a7a81de7ecbfc0b43f0bc15d130bc38f2095e933f7df7ad3"
+    },
+    {
+      "path": "docs/DevDocs/assets/23b/entry-20261213/review/r3-acceptance.json",
+      "sha256": "aac6e9c9358660ec348ef21629a1e37506e1535e47980ed603c7c996057c7ad9"
+    },
+    {
+      "path": "docs/DevDocs/assets/23b/entry-20261213/budget-fixture-fix/budget-repeat-1.log",
+      "sha256": "5258bc5eacc5e546de4c170c390d8f8d6aca807176a51f9c3000388bbbdf726f"
+    },
+    {
+      "path": "docs/DevDocs/assets/23b/entry-20261213/budget-fixture-fix/budget-repeat-2.log",
+      "sha256": "3950162aeff3f8bf6b73a5cdddaf6562097d5b10ac19c2c070793a321cc32231"
+    },
+    {
+      "path": "docs/DevDocs/assets/23b/entry-20261213/budget-fixture-fix/budget-repeat-3.log",
+      "sha256": "5258bc5eacc5e546de4c170c390d8f8d6aca807176a51f9c3000388bbbdf726f"
+    },
+    {
+      "path": "docs/DevDocs/assets/23b/entry-20261213/budget-fixture-fix/clippy.log",
+      "sha256": "e3d3a1e00bca2a405b1e961f84609f1c41ceed38bd86803b2862997cab2e1b3f"
+    },
+    {
+      "path": "docs/DevDocs/assets/23b/entry-20261213/budget-fixture-fix/fmt.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/DevDocs/assets/23b/entry-20261213/budget-fixture-fix/obfuscation-tests.log",
+      "sha256": "57a369fca084157989c68a70f64b2430bb8e28faee0042fa0727cb4d430abbe7"
+    },
+    {
+      "path": "docs/DevDocs/assets/23b/entry-20261213/budget-fixture-fix/residency.log",
+      "sha256": "0b78774e5f1a6c77d6a2719831a9fc20d81c8c81453b7e4cd87e6422fb6d73e5"
+    }
+  ],
+  "independent_tests": {
+    "codegen_lib": {
+      "passed": 78,
+      "failed": 0,
+      "ignored_child_process_fixtures": 2,
+      "log": "reassessment-codegen.log",
+      "sha256": "731f113d0efc3d037e83b85f403eb17be61de4b46e6cbb0c82b7e7cc8b26b2c5"
+    },
+    "driver_obfuscation": {
+      "passed": 4,
+      "failed": 0,
+      "log": "reassessment-driver.log",
+      "sha256": "b9bcd4e7563a1bb31cfa369832e389c14855e3494255a06f4d966c790c97c8ba"
+    },
+    "cli_parser_and_commands": {
+      "passed": 29,
+      "failed": 0,
+      "assertions": 254,
+      "log": "reassessment-cli.log",
+      "sha256": "d89c6d9aaf24820692c8df1da7ee3527c1b2ebfe5c25e3be9294a4031fcf4a17"
+    }
+  },
+  "limitations": [
+    "no new successful obfuscated full build",
+    "no actual public NativeBuild auxiliary-output injection; helper test plus static public call graph",
+    "no three-platform link trace or full material cache matrix",
+    "unified OBF-007 assertion does not independently distinguish memory from timeout",
+    "no independent remote macOS status retrieval"
+  ],
+  "macos_new_run": {
+    "id": "49198516881",
+    "status": "in_progress",
+    "source": "user/central report only",
+    "counted_as_pass": false
+  }
+}

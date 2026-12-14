@@ -1,0 +1,14 @@
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on build directory
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.56s
+     Running unittests src\lib.rs (core\rust\target\debug\deps\xiao_driver-3ab6acf6c9705360.exe)
+
+running 4 tests
+test protocol::tests::obfuscation_auxiliary_ir_rejected_before_tools_preserves_old_output ... ok
+test protocol::tests::obfuscation_core_rejects_invalid_configuration_before_source_or_tools ... ok
+test protocol::tests::obfuscation_wire_rejects_every_non_native_entry_before_deserialization ... ok
+test protocol::tests::obfuscation_wire_rejects_lto_before_tools ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 72 filtered out; finished in 0.02s
+
