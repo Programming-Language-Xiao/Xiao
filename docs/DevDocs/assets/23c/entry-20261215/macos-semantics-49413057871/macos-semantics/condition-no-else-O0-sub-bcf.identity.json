@@ -1,0 +1,4351 @@
+{
+  "budget_policy": "23b-candidate-50x-64MiB-300s-1GiB-v1",
+  "codegen": 33,
+  "config": {
+    "passes": [
+      "sub",
+      "bcf"
+    ],
+    "schema_version": 1,
+    "seed": "1"
+  },
+  "core_sha256": "f5936d6252156a0d60e5d15cc56f8948208a70c83fd724739cc62518818333ef",
+  "domain": "xiao.obfuscation.v1",
+  "excluded_startup": [
+    "main"
+  ],
+  "final_ir_sha256": "cc9dcd5a3ebf8181cc9ea1746564757b3e2e9bfc589e8eeade4aead69db7df76",
+  "optimization": 0,
+  "optimization_removed": [],
+  "parameters_version": 1,
+  "pipeline": "verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1",
+  "report": {
+    "check": "23b-counted-coverage-v1",
+    "passes": [
+      {
+        "changed_functions": [
+          "xiao_entry"
+        ],
+        "functions": [
+          {
+            "changed": true,
+            "eligible": true,
+            "function": "xiao_entry",
+            "reason": "",
+            "transformations": 1
+          }
+        ],
+        "pass": "sub"
+      },
+      {
+        "changed_functions": [
+          "xiao_entry"
+        ],
+        "functions": [
+          {
+            "changed": true,
+            "eligible": true,
+            "function": "xiao_entry",
+            "reason": "",
+            "transformations": 17
+          }
+        ],
+        "pass": "bcf"
+      }
+    ]
+  },
+  "runtime_link_inputs": {
+    "after": [],
+    "archives": [
+      {
+        "references": [],
+        "residual": null,
+        "sha256": "7570695d61a323a2f7336fd66b99d762e252df0dbb531b43a2e09e2ed7eccbf8"
+      }
+    ],
+    "before": [
+      {
+        "references": [],
+        "residual": null,
+        "sha256": "261e8308524f97f857a7047e676867f83d0469ed8a703613dd42c71fd51cb479"
+      }
+    ],
+    "components": [
+      "rc",
+      "value",
+      "weak"
+    ],
+    "native": [
+      {
+        "argument": "-lSystem",
+        "input": {
+          "references": [],
+          "residual": "TAPI install-name system dylib not hashed; relies on OS and trusted local assumption",
+          "sha256": "4f96f1402e1950b1764ac6accd0d2b9c1ca197b7783caae5e838fd0a4b474028"
+        }
+      },
+      {
+        "argument": "-lc",
+        "input": {
+          "references": [],
+          "residual": "TAPI install-name system dylib not hashed; relies on OS and trusted local assumption",
+          "sha256": "4f96f1402e1950b1764ac6accd0d2b9c1ca197b7783caae5e838fd0a4b474028"
+        }
+      },
+      {
+        "argument": "-lm",
+        "input": {
+          "references": [],
+          "residual": "TAPI install-name system dylib not hashed; relies on OS and trusted local assumption",
+          "sha256": "4f96f1402e1950b1764ac6accd0d2b9c1ca197b7783caae5e838fd0a4b474028"
+        }
+      }
+    ],
+    "sdk_crt_search_inputs": [
+      {
+        "files": [
+          {
+            "name": "ACIPCBTLib.tbd",
+            "sha256": "7e166ea4a4240dfb2e4c8c3eb864348bc971930f832d8a106eb024c299738288"
+          },
+          {
+            "name": "AppleConvergedTransport.tbd",
+            "sha256": "c1eda6c10ab3ae12aad8c28cf949b0baa257b9b68e70a29b2c311e7b07308665"
+          },
+          {
+            "name": "bundle1.o",
+            "sha256": "87ede384968a8fe1869f35e4ff6e28645e3d770bc62193a7d31b2ffaa6f33b5c"
+          },
+          {
+            "name": "crt1.10.5.o",
+            "sha256": "05dc4c298dd44957cc26b505d8b8fe7798cee3af6e6c21bf509bc7e18f5c77a7"
+          },
+          {
+            "name": "crt1.10.6.o",
+            "sha256": "894e2a35e7f5e7c7b8d8b1ea1381a0de7367df92570eb777bc33d236c4119982"
+          },
+          {
+            "name": "crt1.o",
+            "sha256": "261e8308524f97f857a7047e676867f83d0469ed8a703613dd42c71fd51cb479"
+          },
+          {
+            "name": "dylib1.10.5.o",
+            "sha256": "ac9014153451d739b857386fa4212bf4c76e464adb54bef25dc4299b593d7acf"
+          },
+          {
+            "name": "dylib1.o",
+            "sha256": "87ede384968a8fe1869f35e4ff6e28645e3d770bc62193a7d31b2ffaa6f33b5c"
+          },
+          {
+            "name": "i18n/libBIG5.tbd",
+            "sha256": "6fe2b19406db170e243e8ac58f9b1632bf7a1dff9703d125e38e4703df130156"
+          },
+          {
+            "name": "i18n/libDECHanyu.tbd",
+            "sha256": "34cd01b2ff6947889401fe7d8744016e449f57308ab72189be3d581ed0558cc6"
+          },
+          {
+            "name": "i18n/libDECKanji.tbd",
+            "sha256": "113aece19aa7ac6cff8d77a7829320359c1d5a48a03246842d69879dcc3f6862"
+          },
+          {
+            "name": "i18n/libEUC.tbd",
+            "sha256": "5016e1bb6478515b2f9dbd394a3f340cba2c481f9fec737e2ca72131dfe1e2a6"
+          },
+          {
+            "name": "i18n/libEUCTW.tbd",
+            "sha256": "a6bf260a8650c8428f47c3af2ea05989a1e1c7b464abc16f7aa092516158b312"
+          },
+          {
+            "name": "i18n/libGBK2K.tbd",
+            "sha256": "cb3cdc683b96ada8313fb92042c0de9bbc16828252cea74c99b9385213171432"
+          },
+          {
+            "name": "i18n/libHZ.tbd",
+            "sha256": "d02a4482c299bb786f9348a1303f155220c1896c100894badb83835a7837c4d1"
+          },
+          {
+            "name": "i18n/libISO2022.tbd",
+            "sha256": "26452488bf2e5ab1b466243a494b3055482cb93398accd46122392a9f6590ce4"
+          },
+          {
+            "name": "i18n/libJOHAB.tbd",
+            "sha256": "9731874ce5a796d0e98cb2f638f7296d83e7113798f133b559686d0ef545740f"
+          },
+          {
+            "name": "i18n/libMSKanji.tbd",
+            "sha256": "16af865a31c9a897cf1c6131294c923b47dfd811b2705f1ab7989b1bd14f45ae"
+          },
+          {
+            "name": "i18n/libUES.tbd",
+            "sha256": "7a783a6fce1b2f1431c602da99609bb4bb73d09848b8e90d665d1f4a183aec81"
+          },
+          {
+            "name": "i18n/libUTF1632.tbd",
+            "sha256": "df3d89046bdfecb90cd843bd6eddd03216a5f57c486b87664a4082933dd254fc"
+          },
+          {
+            "name": "i18n/libUTF7.tbd",
+            "sha256": "52d3199667c1d0183d67cb74d13830c486b7e3495b572be28da1dd6aa4a7cb55"
+          },
+          {
+            "name": "i18n/libUTF8.tbd",
+            "sha256": "715aa8566e6135db1751e7af855dd529c6a3c469eb9821be899943e44d7e782d"
+          },
+          {
+            "name": "i18n/libUTF8MAC.tbd",
+            "sha256": "20ecee14053f1e6271610eeb9f0432a1aeaaca4852162fb56da59fd63604cf80"
+          },
+          {
+            "name": "i18n/libVIQR.tbd",
+            "sha256": "27ec1673edf810976edaac84f8a48cb528ea818690fefb6bcb4c2fe6f0690f34"
+          },
+          {
+            "name": "i18n/libZW.tbd",
+            "sha256": "04564eb77426905363d37763f453a26f8226325f610dc2e51a849ee3ff40e3e5"
+          },
+          {
+            "name": "i18n/libiconv_none.tbd",
+            "sha256": "a5ee0209ba9fbe89dab9ac0184d75814fb4177f0c7b5d35d5a63a994b2772d1d"
+          },
+          {
+            "name": "i18n/libiconv_std.tbd",
+            "sha256": "dc843bbe7fc58aceb87f398007e87c0ab89e84377808764b0101e308a10367dd"
+          },
+          {
+            "name": "i18n/libmapper_646.tbd",
+            "sha256": "8270ea82342bd215ee008edc5dec54bdd40e08625f688ac7e390e601331b897e"
+          },
+          {
+            "name": "i18n/libmapper_none.tbd",
+            "sha256": "c99dfd5e23b9f6434a7a7147f5e2351b0b26a5331cc915750ba2022444bfdcb9"
+          },
+          {
+            "name": "i18n/libmapper_parallel.tbd",
+            "sha256": "f0a6389ee53ca53b5ebd9713d47ed778f300cff4f328322841909126ee8d2d93"
+          },
+          {
+            "name": "i18n/libmapper_serial.tbd",
+            "sha256": "287b15060d4e9689e526c3d1a800748cdf4dc4e113bc1dfe443ee27d6ed4fe9b"
+          },
+          {
+            "name": "i18n/libmapper_std.tbd",
+            "sha256": "4ba5fd7e359d7f4b1ea4559f0532af826dc133220ddf63de092bbfdd8a467d94"
+          },
+          {
+            "name": "i18n/libmapper_zone.tbd",
+            "sha256": "8e790431c28e2539f5365dd94d8da63d3a4ba5017fc420f2d04b6f306b549563"
+          },
+          {
+            "name": "lazydylib1.o",
+            "sha256": "eec239af65011e8061a92e28c99ec334550291f492b0280595b954eecc0bda97"
+          },
+          {
+            "name": "libAHTRestore.tbd",
+            "sha256": "82faf996c69e7dfb465c2e4bcdcd29b8883cc9aac0349d23e010a6dc6e410655"
+          },
+          {
+            "name": "libATCommandStudioDynamic.tbd",
+            "sha256": "1a7cc282d461bcb7ab16c28165de9c14e59e813459464f26b066ce4bdc99ce00"
+          },
+          {
+            "name": "libAXSafeCategoryBundle.tbd",
+            "sha256": "06c38a4612a4911b55194dbcd6946462799adaabca501defe42fe8368d17d157"
+          },
+          {
+            "name": "libAXSpeechManager.tbd",
+            "sha256": "d294f19dfe7b0e4fbf297b4832fa9d7552ca97e630bc516231f482001d029504"
+          },
+          {
+            "name": "libAccessibility.tbd",
+            "sha256": "119aa165603fc53e840536ca5e59c74290ca802387436206ea1ffecb1d192d85"
+          },
+          {
+            "name": "libAccessibilityBaseImplementations.tbd",
+            "sha256": "c5308b214c3680940a56214d4de798cc889fb8855a7f269cea2744f1becc67fb"
+          },
+          {
+            "name": "libAccountPolicyTranslation.tbd",
+            "sha256": "cc34e219887d626424df3515494ce8ce8090d539afee3f2490543beb2ade3cec"
+          },
+          {
+            "name": "libAmber.tbd",
+            "sha256": "19fadc5ba8e332cb162e37933d957d7933c1015262767dd27c202df11ab6bfdb"
+          },
+          {
+            "name": "libAppleArchive.tbd",
+            "sha256": "f268c5d745a7345d6eb063590e68ec8e4108806132c7e30feb64450aedf3611e"
+          },
+          {
+            "name": "libAppleEXR.tbd",
+            "sha256": "dbb0920c0472ad842b3f9de220e2ec2a9424aa804c27e71226806bc1c6f93b12"
+          },
+          {
+            "name": "libAppleSSEExt.tbd",
+            "sha256": "27e147a932082eab09cc29097d456ee094f08cb59354bc0dd5c22aea6fac0f14"
+          },
+          {
+            "name": "libAppletTranslationLibrary.tbd",
+            "sha256": "bc46d7640d4950f72454e93d9fabf1d562611ddf62d017af3c5738cdfaf7f8b8"
+          },
+          {
+            "name": "libAudioDSPCore.tbd",
+            "sha256": "e54de4776ee0c9351fe31fcb4b1a8b7d8752d52ad2d5996de2b0c0584674bc13"
+          },
+          {
+            "name": "libAudioIssueDetector.tbd",
+            "sha256": "d5a9e77fc9538433627daa10fa1c57a463cd471789310af07b2df55a4a347ac3"
+          },
+          {
+            "name": "libAudioStatistics.tbd",
+            "sha256": "42789086cd9d78149fb674f610ef31bf5de354aea97488033506b75ddef6aa17"
+          },
+          {
+            "name": "libAudioToolboxUtility.tbd",
+            "sha256": "b2fc5368d25f519064e7b966cb5fb1935fa03b8775524bbb3db108ce531d5ae5"
+          },
+          {
+            "name": "libBASupport.tbd",
+            "sha256": "ba37511fde9ee7a9992d5f8ff507d5186ea33303bf126e910cf925c121d633be"
+          },
+          {
+            "name": "libBSDPClient.A.tbd",
+            "sha256": "953f9c48ed5e4cab51209d768da9ed360d7acb5add5a358253eb8045dec53327"
+          },
+          {
+            "name": "libBSDPClient.tbd",
+            "sha256": "953f9c48ed5e4cab51209d768da9ed360d7acb5add5a358253eb8045dec53327"
+          },
+          {
+            "name": "libBacktraceRecording.tbd",
+            "sha256": "55552843cf3ca03fa4b75e9aff7bec45dc2a979e02687189a1b4bf131211e601"
+          },
+          {
+            "name": "libBootCacheLib.tbd",
+            "sha256": "cc9e6971d43a668a1836ff3bbb4b36dfd1557bbee981f33005be12124ac301a7"
+          },
+          {
+            "name": "libCGPDFService.a",
+            "sha256": "3d3474d508de4b283467be36b98a4aa7b4ef8532dcdce49119751f461127fcd4"
+          },
+          {
+            "name": "libCRFSuite.tbd",
+            "sha256": "3c6cf2b68502e2fb941b0a5917c2417a469bcf57d6bee60f17a9a74fb8a6b523"
+          },
+          {
+            "name": "libCRFSuite0.12.tbd",
+            "sha256": "3c6cf2b68502e2fb941b0a5917c2417a469bcf57d6bee60f17a9a74fb8a6b523"
+          },
+          {
+            "name": "libCTGreenTeaLogger.tbd",
+            "sha256": "5eeafba496b0f438e67e299a30df303e73813d4bd903a98c72db8e2a1f3429a9"
+          },
+          {
+            "name": "libCheckFix.tbd",
+            "sha256": "cac2c3324c5a202a05be03f65c6bf5a8051c43c2ad17cbb5cbaec8ba58866509"
+          },
+          {
+            "name": "libChineseTokenizer.tbd",
+            "sha256": "30b06a0b457f0ed1d2e1e30883bff5565959fed113d73637020dc797604de856"
+          },
+          {
+            "name": "libCoreEntitlements.tbd",
+            "sha256": "b73b1c10516df23ae05f4695487b4fb84403cfc6c51199e469ff04620d249425"
+          },
+          {
+            "name": "libCoreEntitlements_V2.tbd",
+            "sha256": "463b64a0f9a182a49d5bab3d3d6e688837eccfedf875038ac4d3ea0b42ba8723"
+          },
+          {
+            "name": "libCoreStorage.tbd",
+            "sha256": "125c431036f86dfbff8fd193d4a78560746f8f1e1a2a9350509a28617999a992"
+          },
+          {
+            "name": "libDHCPServer.A.tbd",
+            "sha256": "5a7889af9f403df45b60cdb66c87c2e91f1c519324501c830b7e68512307d353"
+          },
+          {
+            "name": "libDHCPServer.tbd",
+            "sha256": "5a7889af9f403df45b60cdb66c87c2e91f1c519324501c830b7e68512307d353"
+          },
+          {
+            "name": "libDiagnosticMessagesClient.tbd",
+            "sha256": "73b26d6e9de920c6c71332791350a6aa1b8303d027e226c2fb92b719d0b81af5"
+          },
+          {
+            "name": "libDiskUnlock.tbd",
+            "sha256": "aadb92f5cd7b2306e6f6ef359f81d67e49717ec1017d478bf84ef31a75d77e28"
+          },
+          {
+            "name": "libEndpointSecurity.tbd",
+            "sha256": "509952df71cce078f034d60f585d40456cc4464bb3c86509f120236dde2f619b"
+          },
+          {
+            "name": "libEndpointSecuritySystem.tbd",
+            "sha256": "7954fd8f78b3bb119346a59c13e833c136e1a6332761a41f6c2e65cc2af8c943"
+          },
+          {
+            "name": "libFDR.tbd",
+            "sha256": "5c86063d53d7d336b17ea21df738339b1ff22869d7c3e7da5aec6d026a3ff4c2"
+          },
+          {
+            "name": "libFDRDecode.tbd",
+            "sha256": "336938130b6e125b21a99367d75fff524262a7a922c6f53c696c9fcc5d0c43e8"
+          },
+          {
+            "name": "libFDR_osx.tbd",
+            "sha256": "5c86063d53d7d336b17ea21df738339b1ff22869d7c3e7da5aec6d026a3ff4c2"
+          },
+          {
+            "name": "libFosl_dynamic.tbd",
+            "sha256": "308841f0557c673438fd3be8c5fee5f13fbd7e1fe8e1b84adbb0f39d18173fc8"
+          },
+          {
+            "name": "libIASAuthReboot.tbd",
+            "sha256": "82b188a1c7f9e832dca4a9b0d8b4d2f0f04240b7406ad4c5e731aab11d1f2269"
+          },
+          {
+            "name": "libIASUnifiedProgress.tbd",
+            "sha256": "2b3e95a419d8a29ec590a24df950c1f777659ce9e69dc7fb947f1c0132db8719"
+          },
+          {
+            "name": "libIOAccessoryManager.tbd",
+            "sha256": "62ab1df801cd5107b1b7a8e86f9983378b99fbb9cadab8ed03a10aca44bd31c8"
+          },
+          {
+            "name": "libIOGTrace.tbd",
+            "sha256": "47d5ad7fc6b2799cf88e2001f1deac1a3a64439001cd81ec173379477e3eb44a"
+          },
+          {
+            "name": "libIOReport.tbd",
+            "sha256": "9c6de4f9161fdc896ebad233987ca3f8c93e036bbfbf68a01c48657b29d9abde"
+          },
+          {
+            "name": "libInFieldCollection.tbd",
+            "sha256": "9dfe316318b7ac483a5520b0aaaae21ccf5a91ba7a4bc5be724147c1b16f296a"
+          },
+          {
+            "name": "libKernelCollectionBuilder.tbd",
+            "sha256": "864816a916c5439bf91119d72e00551094293625bb5f2acc1d739a0134ade545"
+          },
+          {
+            "name": "libLeaksAtExit.tbd",
+            "sha256": "864e5324b8ec83c114a94114fd578f849357c43673711067bbc5607a5dfc3568"
+          },
+          {
+            "name": "libLogRedirect.tbd",
+            "sha256": "b659680b97bf2195b10c26d20d698fa1294527e27e12c3b032f6413626de20ef"
+          },
+          {
+            "name": "libMTLCapture.tbd",
+            "sha256": "150f1478e3799ea32b5f8a5c6884a7b6e8993d0ec44174a66fcc28d9292d644f"
+          },
+          {
+            "name": "libMTLHud.tbd",
+            "sha256": "62b0731cf2b0244da57eb08deeb8d816a0603453955aa9e9f373b18d7e208761"
+          },
+          {
+            "name": "libMTLToolsDiagnostics.tbd",
+            "sha256": "8d21c4ddfc88002c3f7655a7caf2fe21787d5a4921089b16069dfb7a48b7840c"
+          },
+          {
+            "name": "libMainThreadChecker.tbd",
+            "sha256": "3de50fadc427594d63d3986c1934c0999e8000a60b809a56a942c051b6064767"
+          },
+          {
+            "name": "libManagedConfigurationFiles.tbd",
+            "sha256": "062295c4c5b651a4f21681816ef78665400737f5052fd2609877da6197f98356"
+          },
+          {
+            "name": "libMatch.1.tbd",
+            "sha256": "3bb60b4314de06b1edfc13b8f62b41a729e5ecf91b89ed1d4abd740563ab447c"
+          },
+          {
+            "name": "libMatch.tbd",
+            "sha256": "3bb60b4314de06b1edfc13b8f62b41a729e5ecf91b89ed1d4abd740563ab447c"
+          },
+          {
+            "name": "libMemoryResourceException.tbd",
+            "sha256": "21921b2f1a23c0f13d99b7c59882bf278409611585d4cc63ad24a35ca8283f57"
+          },
+          {
+            "name": "libMobileGestalt.tbd",
+            "sha256": "056ef4fdae4846dea0393dce4c4d0a596d8048abd4cd6b9dac30d3e529bb408d"
+          },
+          {
+            "name": "libNFC_Comet.tbd",
+            "sha256": "79a8f5a5cb8c8a781971b8f0ca40b06521848b0703b627b5d82704827b3374d3"
+          },
+          {
+            "name": "libNFC_HAL.tbd",
+            "sha256": "bf93f4b28a02e2e1ce5728cb6a08c27d7339a99e8ff7325a050143af76eef1c6"
+          },
+          {
+            "name": "libPN548_API.tbd",
+            "sha256": "4bb7a2379fb81100bbe01e21dcd9a44c89ca76e019600f3b3ee859f2403c5ad1"
+          },
+          {
+            "name": "libParallelCompression.tbd",
+            "sha256": "679b929e9bc941acf7a245ee5c1fa631241df282acb397d56bc75569d7bd48f8"
+          },
+          {
+            "name": "libQMIParserDynamic.tbd",
+            "sha256": "bbd590e275c5f0ef09bef513768e58760fae5d9ee1f90c921ecc4a5676208981"
+          },
+          {
+            "name": "libRPAC.tbd",
+            "sha256": "a7f32e90e687a57dfdb238e4777ca3fcff460caad001414264ff5feee250d9f1"
+          },
+          {
+            "name": "libReverseProxyDevice.tbd",
+            "sha256": "cf31132f4631ab4e106ed976590a7e2b720d31cd344b280baf78112b2f030a4a"
+          },
+          {
+            "name": "libSCLM.tbd",
+            "sha256": "424c0d745b666c36485e3f12bc6e2edf8eada9f5206367566dd7231ad9ac285d"
+          },
+          {
+            "name": "libSESShared.tbd",
+            "sha256": "b0ecc8bd2f4235723ccdf63583ecad543cdd02581b04862083ff6b631f6dbf10"
+          },
+          {
+            "name": "libSLAMDynamic.tbd",
+            "sha256": "8136f4cdebb505835a516dd421d1443d24bbc99db053986424a057a6b60c2abf"
+          },
+          {
+            "name": "libSMC.tbd",
+            "sha256": "7cc2f7ae65b0a5ac2e1ff1f4640c45d3f1944568071908ce266a1c3a3232d737"
+          },
+          {
+            "name": "libScreenReader.tbd",
+            "sha256": "fefe38224b835e68064dc93d7e35873c38471d298d36682e7f9cd0bec9dcf501"
+          },
+          {
+            "name": "libSecureMAHelper.tbd",
+            "sha256": "75a2c09ad47d24cd31546b81ee1e875f5ebcd2e58e73af1023c0e0f13ff19c3b"
+          },
+          {
+            "name": "libSoftwareUpdateSSO.tbd",
+            "sha256": "4e0f4fd36a40547b109b2822107fa1ba694812b6144456556451bd9fdb100203"
+          },
+          {
+            "name": "libSpatial.tbd",
+            "sha256": "0897f8158957e298face581d104886158a069315b65a1105bc2d410c778534f5"
+          },
+          {
+            "name": "libSystem.B.tbd",
+            "sha256": "4f96f1402e1950b1764ac6accd0d2b9c1ca197b7783caae5e838fd0a4b474028"
+          },
+          {
+            "name": "libSystem.B_asan.tbd",
+            "sha256": "cddbc0a2dbe219b3f270d1ca6acaba4c92f766406bfec205e99cac455abd7356"
+          },
+          {
+            "name": "libSystem.tbd",
+            "sha256": "4f96f1402e1950b1764ac6accd0d2b9c1ca197b7783caae5e838fd0a4b474028"
+          },
+          {
+            "name": "libSystem_asan.tbd",
+            "sha256": "cddbc0a2dbe219b3f270d1ca6acaba4c92f766406bfec205e99cac455abd7356"
+          },
+          {
+            "name": "libTLE.tbd",
+            "sha256": "3dbf9e97835553a65d77743b312e0688cddcc2090ae761a8465fb5766fc8454f"
+          },
+          {
+            "name": "libTelephonyCapabilities.tbd",
+            "sha256": "64c07579b4f47c2bf6c8f967c388113699fce31b144085d0676d3a96498c3cb0"
+          },
+          {
+            "name": "libTelephonyDebugDynamic.tbd",
+            "sha256": "55fc0f643fdd2a82faf9b19d2c47fe043fa8019f686c0b6ca779385b970cdd7d"
+          },
+          {
+            "name": "libTelephonyIOKitDynamic.tbd",
+            "sha256": "39de02d8a0be18e5c485d4bc2017850667953ae649e58fd6e822dbbdcc635e39"
+          },
+          {
+            "name": "libTelephonyUtilDynamic.tbd",
+            "sha256": "227f1182f4e656a7a1a824e9ee251cdd77f9929af4816a3f74433ad65926e5a9"
+          },
+          {
+            "name": "libThaiTokenizer.tbd",
+            "sha256": "ac4ce03f9a72212615cd96947884577b8ac1edd9168d0106cba6637b9e0fab11"
+          },
+          {
+            "name": "libUSBCfwflasher.tbd",
+            "sha256": "1e78fe907cafdc3fdfc58f69774c7a03276d5243867cc06002b17e9cbc9b5d4d"
+          },
+          {
+            "name": "libUniversalAccess.tbd",
+            "sha256": "7240eb560c0919be20be69ac9e6da713f8e914d957d9060ec642c7dcb01512da"
+          },
+          {
+            "name": "libUpdateMetrics.a",
+            "sha256": "b2a402b93dc39bd214771c28f3f442eb60f3369dec7f8ddfa7594b2eb97aa10e"
+          },
+          {
+            "name": "libXARSigner.tbd",
+            "sha256": "397092cab631af88c0a41d0c156b742d5e7906f5f7c9326c834db11a5ae7eca7"
+          },
+          {
+            "name": "libXplugin.1.tbd",
+            "sha256": "7f86b19cd9be8015815c5df1c5b730f675dc07cfb863ed44b515552360b699fb"
+          },
+          {
+            "name": "libXplugin.tbd",
+            "sha256": "7f86b19cd9be8015815c5df1c5b730f675dc07cfb863ed44b515552360b699fb"
+          },
+          {
+            "name": "libamsupport.tbd",
+            "sha256": "ac331b3cb6b67ccf64fa91e56ec0010afcb4a32202370ad9ab8e9d263404578a"
+          },
+          {
+            "name": "libapp_launch_measurement.tbd",
+            "sha256": "f80990e9d7096e0572026c64b2119ff0b978b9d501bd705f0f6127428445db91"
+          },
+          {
+            "name": "libapple_nghttp2.tbd",
+            "sha256": "3140c2632298726b07307b133c8952bfe5cbc9b6331cdcd70037a6eccac4d28e"
+          },
+          {
+            "name": "libapr-1.0.tbd",
+            "sha256": "ca37922ad454383b05a998a21565c6398aa131a1dcd18c897f1c59605a3cfe69"
+          },
+          {
+            "name": "libapr-1.tbd",
+            "sha256": "ca37922ad454383b05a998a21565c6398aa131a1dcd18c897f1c59605a3cfe69"
+          },
+          {
+            "name": "libaprutil-1.0.tbd",
+            "sha256": "b95ad451f1a54edaa3964b30039818a820c4f600e8fc511f1422d73a5b05193b"
+          },
+          {
+            "name": "libaprutil-1.tbd",
+            "sha256": "b95ad451f1a54edaa3964b30039818a820c4f600e8fc511f1422d73a5b05193b"
+          },
+          {
+            "name": "libarchive.2.tbd",
+            "sha256": "3c1cbf7b23cae7068143080b7ef7b427dd0e70d33fa7a6a1e7c6353a423eb147"
+          },
+          {
+            "name": "libarchive.tbd",
+            "sha256": "3c1cbf7b23cae7068143080b7ef7b427dd0e70d33fa7a6a1e7c6353a423eb147"
+          },
+          {
+            "name": "libate.tbd",
+            "sha256": "794d57140951cc266341bdb36634206e7206b36d87e5a4e3bd05979655d09c31"
+          },
+          {
+            "name": "libauditd.0.tbd",
+            "sha256": "e026505181ae32d78707b1ebe767cfa2bdf12b2166360146876db94583618063"
+          },
+          {
+            "name": "libauditd.tbd",
+            "sha256": "e026505181ae32d78707b1ebe767cfa2bdf12b2166360146876db94583618063"
+          },
+          {
+            "name": "libauthinstall.tbd",
+            "sha256": "f8e19eb60d129aa24428745c388da79311d14ccd9d66c15988b01287e14ab727"
+          },
+          {
+            "name": "libblas.tbd",
+            "sha256": "2fe664a7cb80c3f6f9b4821139a257cc11c11af21f825eea58dee12ad0d08eb7"
+          },
+          {
+            "name": "libbootpolicy.tbd",
+            "sha256": "07be434011db1026d6dfb64e5ad7518218a9212dad160121d6c584cabf066783"
+          },
+          {
+            "name": "libboringssl.tbd",
+            "sha256": "96f60c6e41a334994a4c54b925253be94b1ad45941d2dccedf7b3d3862f520ac"
+          },
+          {
+            "name": "libbsm.0.tbd",
+            "sha256": "d11ed5c98a8fa5ee55296f5567281b6cd06c9c8bbe0ec09abd06da06691f52a8"
+          },
+          {
+            "name": "libbsm.tbd",
+            "sha256": "d11ed5c98a8fa5ee55296f5567281b6cd06c9c8bbe0ec09abd06da06691f52a8"
+          },
+          {
+            "name": "libbz2.1.0.8.tbd",
+            "sha256": "0bf7a86b123074353604f387b58beb7a11f6c997690b0ae2e57607c842f4ba14"
+          },
+          {
+            "name": "libbz2.1.0.tbd",
+            "sha256": "0bf7a86b123074353604f387b58beb7a11f6c997690b0ae2e57607c842f4ba14"
+          },
+          {
+            "name": "libbz2.tbd",
+            "sha256": "0bf7a86b123074353604f387b58beb7a11f6c997690b0ae2e57607c842f4ba14"
+          },
+          {
+            "name": "libc++.1.tbd",
+            "sha256": "9308fbc3ad208130b750f66475035ea10d312b99a97259b3c7a07fa8a2658ac7"
+          },
+          {
+            "name": "libc++.tbd",
+            "sha256": "9308fbc3ad208130b750f66475035ea10d312b99a97259b3c7a07fa8a2658ac7"
+          },
+          {
+            "name": "libc++abi.tbd",
+            "sha256": "7ffe26ecf571e9deeaf8650be089bcfa03cebb6d2733b65da29a4b626820c0af"
+          },
+          {
+            "name": "libc++experimental.a",
+            "sha256": "eb67645479f5a5616189190ed232f09d5d32ac7c8e072c177318ae973bfc226a"
+          },
+          {
+            "name": "libc.tbd",
+            "sha256": "4f96f1402e1950b1764ac6accd0d2b9c1ca197b7783caae5e838fd0a4b474028"
+          },
+          {
+            "name": "libcblas.tbd",
+            "sha256": "2fe664a7cb80c3f6f9b4821139a257cc11c11af21f825eea58dee12ad0d08eb7"
+          },
+          {
+            "name": "libcharset.1.tbd",
+            "sha256": "fcbc0ad240580f14febf5ea036af74a1b0a945c5703f8f2d57e458715ef2ff07"
+          },
+          {
+            "name": "libcharset.tbd",
+            "sha256": "fcbc0ad240580f14febf5ea036af74a1b0a945c5703f8f2d57e458715ef2ff07"
+          },
+          {
+            "name": "libclapack.tbd",
+            "sha256": "877cdd42630aedcd4fa1542ffaaf1d29f9a06598224f37d91111f512096247bc"
+          },
+          {
+            "name": "libcmark-gfm.tbd",
+            "sha256": "6184bd4fe3c43d97047858cec14c72e19f200bff6babe04c06076ed35738789b"
+          },
+          {
+            "name": "libcmph.tbd",
+            "sha256": "88e1f5dfb5b51401d551c6a37a26bc58487dbdbddca6bb699b5aa840dda7ebf9"
+          },
+          {
+            "name": "libcodedirectory.tbd",
+            "sha256": "dbf1799570ebb753b24f56587e6ab2b19ca01ad27a7e97d4f024acf05294f9a5"
+          },
+          {
+            "name": "libcodedirectory_static.a",
+            "sha256": "2cd4e7c1d3bead16c40ecd14b6f432b3476bbd0681d79a56208f70cf734ca2a4"
+          },
+          {
+            "name": "libcom_err.tbd",
+            "sha256": "f0e73ce0297dda1c7cbbde277d09fb2059f8977f846769ca86dc1024341c982a"
+          },
+          {
+            "name": "libcompression.tbd",
+            "sha256": "3f140e6185d7414bf87042a07906a2cee1cc0348c0de5fa5da3718715b0296ca"
+          },
+          {
+            "name": "libcoreroutine.tbd",
+            "sha256": "bd83fad09808e3330550cb306113b358584162c51ad35e2df22e6b9d7ad46ec8"
+          },
+          {
+            "name": "libcoretls.tbd",
+            "sha256": "17c170bf876b7510ebc913fa93e5bac0b047c5313017cc9f14228bd400dbdae6"
+          },
+          {
+            "name": "libcoretls_cfhelpers.tbd",
+            "sha256": "1250cbb9e2e1c677d7b263900f70605294dac05e23b11c311a741951108055d4"
+          },
+          {
+            "name": "libcryptex.tbd",
+            "sha256": "d4548be4a878f54ee6683752a9b67ef56615b2cee2f0a3c956ab30c6def3a778"
+          },
+          {
+            "name": "libcryptex_core.tbd",
+            "sha256": "357db90a1fc790e2df21d340a36cd1b4934b3eb504183fbf86645e06fbacd277"
+          },
+          {
+            "name": "libcryptex_interface.tbd",
+            "sha256": "36b17a4bdbaa375026e7b0ad2cdd8c82679f8fe5f605ba23183da047c36295ad"
+          },
+          {
+            "name": "libcryptex_trampoline.tbd",
+            "sha256": "50e4e0c928db15c783c802f7d1847d5c6978b58029f6ca0d20b34b02d659e0c6"
+          },
+          {
+            "name": "libcsfde.tbd",
+            "sha256": "336787accfeced6fa442982b945552164c90b3ba4f94c8214691350f69ad9083"
+          },
+          {
+            "name": "libcupolicy.tbd",
+            "sha256": "dcdf94b71fd3d285e52d82c56437d0d87746149249c7b4be7e41a1eaf473af74"
+          },
+          {
+            "name": "libcups.2.tbd",
+            "sha256": "219060e8a245062fb744cc02d3c8248f2cec825ad4cec2f27764dc9723a99a32"
+          },
+          {
+            "name": "libcups.tbd",
+            "sha256": "219060e8a245062fb744cc02d3c8248f2cec825ad4cec2f27764dc9723a99a32"
+          },
+          {
+            "name": "libcupsimage.2.tbd",
+            "sha256": "758a66a15f09e2887ac19f6ea880d804204eeaa5dbdd0110f4a11ca14ff8cf12"
+          },
+          {
+            "name": "libcupsimage.tbd",
+            "sha256": "758a66a15f09e2887ac19f6ea880d804204eeaa5dbdd0110f4a11ca14ff8cf12"
+          },
+          {
+            "name": "libcurl.3.tbd",
+            "sha256": "080b9e030bfed3b77776a91f967029b41f5adab7de1e870ba8bfeed5b52ac9da"
+          },
+          {
+            "name": "libcurl.4.tbd",
+            "sha256": "080b9e030bfed3b77776a91f967029b41f5adab7de1e870ba8bfeed5b52ac9da"
+          },
+          {
+            "name": "libcurl.tbd",
+            "sha256": "080b9e030bfed3b77776a91f967029b41f5adab7de1e870ba8bfeed5b52ac9da"
+          },
+          {
+            "name": "libcurses.tbd",
+            "sha256": "ada337d7a9b32307eec15d0ee9aa787aa6ea2eb81c21b51292f5d5b872dc3ee8"
+          },
+          {
+            "name": "libdbm.tbd",
+            "sha256": "4f96f1402e1950b1764ac6accd0d2b9c1ca197b7783caae5e838fd0a4b474028"
+          },
+          {
+            "name": "libdes425.tbd",
+            "sha256": "f0e73ce0297dda1c7cbbde277d09fb2059f8977f846769ca86dc1024341c982a"
+          },
+          {
+            "name": "libdl.tbd",
+            "sha256": "4f96f1402e1950b1764ac6accd0d2b9c1ca197b7783caae5e838fd0a4b474028"
+          },
+          {
+            "name": "libdns_services.tbd",
+            "sha256": "33f818cb1dfc39e2d9de9846173d715179322017f75362799f4b4da24ccb2c9e"
+          },
+          {
+            "name": "libdpfu.tbd",
+            "sha256": "e439d0b78ec1bc2528c1545b5dd0032cd8bfacd6aaffe136f415b1c6b2da412a"
+          },
+          {
+            "name": "libdscsym.tbd",
+            "sha256": "05e1fd017304faf332b4c83ee5a223afecab1488ebeb70d16b12d2ec2e313da7"
+          },
+          {
+            "name": "libdtrace.tbd",
+            "sha256": "3aa7276b556c36033636b5bf343953fc4a1e735be41dcbb40c762736ee44b1a2"
+          },
+          {
+            "name": "libeasyperf.tbd",
+            "sha256": "4f1c40455df2b8e8e9efa1732ed41b207176e67f293ac2f470cdaa3befba7b96"
+          },
+          {
+            "name": "libedit.2.tbd",
+            "sha256": "cb077c56291e31ece1ccad85b1dde2b2cde265cd6e3e3b7d9f4a269f2ee4ce10"
+          },
+          {
+            "name": "libedit.3.0.tbd",
+            "sha256": "cb077c56291e31ece1ccad85b1dde2b2cde265cd6e3e3b7d9f4a269f2ee4ce10"
+          },
+          {
+            "name": "libedit.3.tbd",
+            "sha256": "cb077c56291e31ece1ccad85b1dde2b2cde265cd6e3e3b7d9f4a269f2ee4ce10"
+          },
+          {
+            "name": "libedit.tbd",
+            "sha256": "cb077c56291e31ece1ccad85b1dde2b2cde265cd6e3e3b7d9f4a269f2ee4ce10"
+          },
+          {
+            "name": "libemptyRecovery.tbd",
+            "sha256": "7db9f7f48772167c17f84b25327cf42cb7ca4e70f345aa49a44d5285eee6a7d3"
+          },
+          {
+            "name": "libenergytrace.tbd",
+            "sha256": "e7230df96957eccb144339de70da616cc74e6209829685480fea07bc13f8089b"
+          },
+          {
+            "name": "libexpat.1.tbd",
+            "sha256": "766efd62a9bd9463b0c984058724622b7db093277d2d763ff7741129cb97d269"
+          },
+          {
+            "name": "libexpat.tbd",
+            "sha256": "766efd62a9bd9463b0c984058724622b7db093277d2d763ff7741129cb97d269"
+          },
+          {
+            "name": "libexslt.0.tbd",
+            "sha256": "22bf665e47a8c3ce232eacad431ad5f236757498329119867ea502607c935703"
+          },
+          {
+            "name": "libexslt.tbd",
+            "sha256": "22bf665e47a8c3ce232eacad431ad5f236757498329119867ea502607c935703"
+          },
+          {
+            "name": "libextension.tbd",
+            "sha256": "ad71cf617b1109568ebed6bd87c0ace3eea89bc951002a6c58b185323bd014ab"
+          },
+          {
+            "name": "libf77lapack.tbd",
+            "sha256": "877cdd42630aedcd4fa1542ffaaf1d29f9a06598224f37d91111f512096247bc"
+          },
+          {
+            "name": "libfakelink.tbd",
+            "sha256": "af5d128cdd5de16516ba4b0c323ea69ea2c36ed917aa5b056b3e14191f85b3e7"
+          },
+          {
+            "name": "libffi-trampolines.tbd",
+            "sha256": "b1ec4b461c1a1b237580f41b956187ef554d717b8b613582fd53832182f84883"
+          },
+          {
+            "name": "libffi.tbd",
+            "sha256": "6680d5330564390ce00db8b3705bf0bf17e25c8994788f96728eb74bde383394"
+          },
+          {
+            "name": "libform.5.4.tbd",
+            "sha256": "197f8ee11347ad0b7e7cb9fa02c7d0ac7f3fc7fb600143815a3879822885df17"
+          },
+          {
+            "name": "libform.tbd",
+            "sha256": "197f8ee11347ad0b7e7cb9fa02c7d0ac7f3fc7fb600143815a3879822885df17"
+          },
+          {
+            "name": "libgcc_s.1.tbd",
+            "sha256": "4f96f1402e1950b1764ac6accd0d2b9c1ca197b7783caae5e838fd0a4b474028"
+          },
+          {
+            "name": "libgermantok.tbd",
+            "sha256": "fa0d68a2ecb3790d41744e0021b133e459c21bcacf5fde8ab28a5a84545796d6"
+          },
+          {
+            "name": "libgmalloc.tbd",
+            "sha256": "357ad6172be5be24c46e460826353c027b76f7ffa37307087c1d6fd6445a0a77"
+          },
+          {
+            "name": "libgssapi_krb5.tbd",
+            "sha256": "f0e73ce0297dda1c7cbbde277d09fb2059f8977f846769ca86dc1024341c982a"
+          },
+          {
+            "name": "libheimdal-asn1.tbd",
+            "sha256": "70b5659c45a5f664332582eb46ea8c5fd448b643eddc8335a410883318a16330"
+          },
+          {
+            "name": "libheimdalasn1.tbd",
+            "sha256": "c831c1230475c863834c050af0a406eeac6da653f051815612d1b409dfe8876b"
+          },
+          {
+            "name": "libhunspell-1.2.0.0.0.tbd",
+            "sha256": "79c4640d1c6ff42987b3b5a74d31f52d8c5a6e61830e0f5d65b688e405e21368"
+          },
+          {
+            "name": "libhunspell-1.2.0.tbd",
+            "sha256": "79c4640d1c6ff42987b3b5a74d31f52d8c5a6e61830e0f5d65b688e405e21368"
+          },
+          {
+            "name": "libhunspell-1.2.tbd",
+            "sha256": "79c4640d1c6ff42987b3b5a74d31f52d8c5a6e61830e0f5d65b688e405e21368"
+          },
+          {
+            "name": "libhvf.tbd",
+            "sha256": "c1c41eaba167a7b920ffcbcc1da30765ac905e21e36a59db9c620a0dc78245b6"
+          },
+          {
+            "name": "libhwtrace.tbd",
+            "sha256": "391d27ce6a230d2ff34d6932ed84c5b87565b439f2e3a3f0ddad4169e6609a3c"
+          },
+          {
+            "name": "libiconv.2.tbd",
+            "sha256": "63ee901a4d1f37a8dbe17bff52fa099080f2df44b840dfcc366c9f0c82abcf8f"
+          },
+          {
+            "name": "libiconv.tbd",
+            "sha256": "63ee901a4d1f37a8dbe17bff52fa099080f2df44b840dfcc366c9f0c82abcf8f"
+          },
+          {
+            "name": "libicucore.A.tbd",
+            "sha256": "0db2a96f2fb4653dc297a2411230e5bf8450bd75c05302a7274c5ca882e0536d"
+          },
+          {
+            "name": "libicucore.tbd",
+            "sha256": "0db2a96f2fb4653dc297a2411230e5bf8450bd75c05302a7274c5ca882e0536d"
+          },
+          {
+            "name": "libimage4.tbd",
+            "sha256": "b9d7481e16fdf04eb9d93d1f912ff72d2adbafeb05cebd75b8e6b9e5dc582ac0"
+          },
+          {
+            "name": "libimg4.tbd",
+            "sha256": "b9d7481e16fdf04eb9d93d1f912ff72d2adbafeb05cebd75b8e6b9e5dc582ac0"
+          },
+          {
+            "name": "libinfo.tbd",
+            "sha256": "4f96f1402e1950b1764ac6accd0d2b9c1ca197b7783caae5e838fd0a4b474028"
+          },
+          {
+            "name": "libiodbc.2.1.18.tbd",
+            "sha256": "250b0f74f32104cfc982d066711a2dd8a6f3def71024aae44481c99ae64c795a"
+          },
+          {
+            "name": "libiodbc.2.tbd",
+            "sha256": "250b0f74f32104cfc982d066711a2dd8a6f3def71024aae44481c99ae64c795a"
+          },
+          {
+            "name": "libiodbc.tbd",
+            "sha256": "250b0f74f32104cfc982d066711a2dd8a6f3def71024aae44481c99ae64c795a"
+          },
+          {
+            "name": "libiodbcinst.2.1.18.tbd",
+            "sha256": "cdd7e85855643f85ea2593f8bb8e110a3d6bc9de60b4572aa415a940bb6ce41c"
+          },
+          {
+            "name": "libiodbcinst.2.tbd",
+            "sha256": "cdd7e85855643f85ea2593f8bb8e110a3d6bc9de60b4572aa415a940bb6ce41c"
+          },
+          {
+            "name": "libiodbcinst.tbd",
+            "sha256": "cdd7e85855643f85ea2593f8bb8e110a3d6bc9de60b4572aa415a940bb6ce41c"
+          },
+          {
+            "name": "libipconfig.tbd",
+            "sha256": "0f9941c0ea18a4c708d02934b2996a0f7efc582f9db89dddd84c253ccd8f8a6a"
+          },
+          {
+            "name": "libipsec.A.tbd",
+            "sha256": "737c4b060779e483ac956ac708737a630e752815a6fca4061d2a06710c6ed653"
+          },
+          {
+            "name": "libipsec.tbd",
+            "sha256": "737c4b060779e483ac956ac708737a630e752815a6fca4061d2a06710c6ed653"
+          },
+          {
+            "name": "libk5crypto.tbd",
+            "sha256": "f0e73ce0297dda1c7cbbde277d09fb2059f8977f846769ca86dc1024341c982a"
+          },
+          {
+            "name": "libkmod.a",
+            "sha256": "0ec9d025ccf08f7d363526892213ba1b501fbd784345cb98465017b6c80cfd2d"
+          },
+          {
+            "name": "libkmodc++.a",
+            "sha256": "2651edba426d3c3e00359c3cf5fe86f5a505771fc1c04ed9d88157867d7abf31"
+          },
+          {
+            "name": "libkrb4.tbd",
+            "sha256": "f0e73ce0297dda1c7cbbde277d09fb2059f8977f846769ca86dc1024341c982a"
+          },
+          {
+            "name": "libkrb5.tbd",
+            "sha256": "f0e73ce0297dda1c7cbbde277d09fb2059f8977f846769ca86dc1024341c982a"
+          },
+          {
+            "name": "libkrb524.tbd",
+            "sha256": "f0e73ce0297dda1c7cbbde277d09fb2059f8977f846769ca86dc1024341c982a"
+          },
+          {
+            "name": "libkrb5support.tbd",
+            "sha256": "f0e73ce0297dda1c7cbbde277d09fb2059f8977f846769ca86dc1024341c982a"
+          },
+          {
+            "name": "libktrace.tbd",
+            "sha256": "2f98bc6c162b816ed0621824c601d56abac18e5f62946c35da1c0f87613d8306"
+          },
+          {
+            "name": "libl.a",
+            "sha256": "d567471427b225dcad7a216549dd2d519d7b780cb745a35e1eafe0e0127df9d5"
+          },
+          {
+            "name": "liblangid.tbd",
+            "sha256": "aa0f6f4412d1b34aab70757afec8f46227f9e6c72010084a7761ec743a7e7939"
+          },
+          {
+            "name": "liblapack.tbd",
+            "sha256": "877cdd42630aedcd4fa1542ffaaf1d29f9a06598224f37d91111f512096247bc"
+          },
+          {
+            "name": "liblber.tbd",
+            "sha256": "1a8ebbc6f173742e586445686ae7ee79b50c656b05ee1a5b86744e1219387366"
+          },
+          {
+            "name": "libldap.tbd",
+            "sha256": "1a8ebbc6f173742e586445686ae7ee79b50c656b05ee1a5b86744e1219387366"
+          },
+          {
+            "name": "libldap_r.tbd",
+            "sha256": "1a8ebbc6f173742e586445686ae7ee79b50c656b05ee1a5b86744e1219387366"
+          },
+          {
+            "name": "liblzma.5.tbd",
+            "sha256": "4d0061f313cbd5340eadf83616e193be36c003cdb714c6d06f3562ea4d3b2188"
+          },
+          {
+            "name": "liblzma.tbd",
+            "sha256": "4d0061f313cbd5340eadf83616e193be36c003cdb714c6d06f3562ea4d3b2188"
+          },
+          {
+            "name": "libm.tbd",
+            "sha256": "4f96f1402e1950b1764ac6accd0d2b9c1ca197b7783caae5e838fd0a4b474028"
+          },
+          {
+            "name": "libmarisa.tbd",
+            "sha256": "db90f9171b29c8798173e07f50217c47f7dd266f6a524fa5f9df1600b7642f95"
+          },
+          {
+            "name": "libmd.tbd",
+            "sha256": "dfc7f169ed205cffaea486e3564858b00094d42493dc2f46c4525698a7e6b755"
+          },
+          {
+            "name": "libmdns.tbd",
+            "sha256": "3d7131048fffa62f96a2f810454966853ee924025865a59885621b4a572ff0f8"
+          },
+          {
+            "name": "libmecab.tbd",
+            "sha256": "b93892d26022121bf69e1c55b4175dae6e9a50d083b985a3fb226ae3c800c08a"
+          },
+          {
+            "name": "libmecabra.tbd",
+            "sha256": "7120b737591e7b946523255aa2e2e0e8ff27f8cbad45ca2fa0ecad3b9d73e484"
+          },
+          {
+            "name": "libmenu.5.4.tbd",
+            "sha256": "e067d4781699fc412f5e63aac01d829b5de257acb9db4a6fbcddeefb410215a9"
+          },
+          {
+            "name": "libmenu.tbd",
+            "sha256": "e067d4781699fc412f5e63aac01d829b5de257acb9db4a6fbcddeefb410215a9"
+          },
+          {
+            "name": "libmis.tbd",
+            "sha256": "967dfc47c1e44c2eeab3d58d22b4f87546ac3db454959f9b124879adb8f96a4d"
+          },
+          {
+            "name": "libmobileassetd.tbd",
+            "sha256": "27d47f1fe43b8fd7bf99c909732505f79fe27bc368104c079f6ad193e4c80ec9"
+          },
+          {
+            "name": "libmorphun.tbd",
+            "sha256": "2bd60d811cf84cacc6fc7367756dae9855c8361e201970736b5c65bd754b066c"
+          },
+          {
+            "name": "libmrc.tbd",
+            "sha256": "464d6387cb6b3d8bd2e5f658a98d2b9d45f2ea493f6117abecdbf9d3e48d3e25"
+          },
+          {
+            "name": "libmx.A.tbd",
+            "sha256": "4f96f1402e1950b1764ac6accd0d2b9c1ca197b7783caae5e838fd0a4b474028"
+          },
+          {
+            "name": "libmx.tbd",
+            "sha256": "4f96f1402e1950b1764ac6accd0d2b9c1ca197b7783caae5e838fd0a4b474028"
+          },
+          {
+            "name": "libncurses.5.4.tbd",
+            "sha256": "ada337d7a9b32307eec15d0ee9aa787aa6ea2eb81c21b51292f5d5b872dc3ee8"
+          },
+          {
+            "name": "libncurses.5.tbd",
+            "sha256": "ada337d7a9b32307eec15d0ee9aa787aa6ea2eb81c21b51292f5d5b872dc3ee8"
+          },
+          {
+            "name": "libncurses.tbd",
+            "sha256": "ada337d7a9b32307eec15d0ee9aa787aa6ea2eb81c21b51292f5d5b872dc3ee8"
+          },
+          {
+            "name": "libnetquality.tbd",
+            "sha256": "44bb9603bfe037ef39fd7c93a021a79ad05b8c4a674fb178dd78dde46074de31"
+          },
+          {
+            "name": "libnetsnmp.25.tbd",
+            "sha256": "35d8db7f3e5599ef553ab7437ea89814ba41d0e2c7a3e7db3eaf6eb18f87ebe4"
+          },
+          {
+            "name": "libnetsnmp.tbd",
+            "sha256": "35d8db7f3e5599ef553ab7437ea89814ba41d0e2c7a3e7db3eaf6eb18f87ebe4"
+          },
+          {
+            "name": "libnetsnmpagent.25.tbd",
+            "sha256": "2dc268b1909fec0074fa56d51346d83f8cf0beeb2d4dfd8ca2eed99541c14a68"
+          },
+          {
+            "name": "libnetsnmpagent.tbd",
+            "sha256": "2dc268b1909fec0074fa56d51346d83f8cf0beeb2d4dfd8ca2eed99541c14a68"
+          },
+          {
+            "name": "libnetsnmphelpers.25.tbd",
+            "sha256": "210a0b2cfaf01eb253f37d05308208b16d0ff7123e67ff881dafa70f1510f472"
+          },
+          {
+            "name": "libnetsnmphelpers.tbd",
+            "sha256": "210a0b2cfaf01eb253f37d05308208b16d0ff7123e67ff881dafa70f1510f472"
+          },
+          {
+            "name": "libnetsnmpmibs.25.tbd",
+            "sha256": "8d810200ce68ad35ed37507e304f4d281ad9fd7a98241aea658216be51cfcbd5"
+          },
+          {
+            "name": "libnetsnmpmibs.tbd",
+            "sha256": "8d810200ce68ad35ed37507e304f4d281ad9fd7a98241aea658216be51cfcbd5"
+          },
+          {
+            "name": "libnetsnmptrapd.25.tbd",
+            "sha256": "c4caee5ba402f6f1924c86e495ee05beaa7b72701925a704e7c478a8a90dbc30"
+          },
+          {
+            "name": "libnetsnmptrapd.tbd",
+            "sha256": "c4caee5ba402f6f1924c86e495ee05beaa7b72701925a704e7c478a8a90dbc30"
+          },
+          {
+            "name": "libnetwork.tbd",
+            "sha256": "a9e171b5e59f206b4c75a0c4411b36f650c78a184f9deb67976a6b435c63d9d2"
+          },
+          {
+            "name": "libnetworkextension.tbd",
+            "sha256": "158b49699b3a0fef54d6c2f1a64935c3652fe150f42519a0e263ab6aa6e8a547"
+          },
+          {
+            "name": "libnfrestore.tbd",
+            "sha256": "568add8c9ebcfd01894077f26c4db941d1ce6de7e35bb554fcc30ac6c0521c17"
+          },
+          {
+            "name": "libnfshared.tbd",
+            "sha256": "8ae4ac425d17de7976a9a1d10659ff9f42d94e2c2675ede12b9150086d52a733"
+          },
+          {
+            "name": "libnfstorage.tbd",
+            "sha256": "fa460063557f37f5cba4cde301da48f92dad3193dcc41570ceff00a2ac034ff8"
+          },
+          {
+            "name": "libnwswifttls.tbd",
+            "sha256": "77a13864b6963fe096cf0abc8a5666d3453500a9f9cab69dc9327f5e0bebf7d4"
+          },
+          {
+            "name": "libobjc-trampolines.tbd",
+            "sha256": "05232365078b130d008ab2e37766dd86029efba36f3d3ccb757a6fdea78c6a99"
+          },
+          {
+            "name": "libobjc.A.tbd",
+            "sha256": "bbeab472aafb2dc68eb254a0729cc9a23992c37b79f34f486ccf110b57a595c0"
+          },
+          {
+            "name": "libobjc.tbd",
+            "sha256": "bbeab472aafb2dc68eb254a0729cc9a23992c37b79f34f486ccf110b57a595c0"
+          },
+          {
+            "name": "libodaccesstoken.tbd",
+            "sha256": "cf245262d3be131c9e2a1fc257fb6400889961e2e8d8ff189de778ce5b3be0df"
+          },
+          {
+            "name": "libodfde.tbd",
+            "sha256": "9fd54ab9f2ba504ca2ca24f8904818e7543469bb89199060f97f60d1221a49d3"
+          },
+          {
+            "name": "libodmodule.tbd",
+            "sha256": "0c0a6fccde87266b09ac8f6b864fb598813842d35ebfdce50e012a0b316293b4"
+          },
+          {
+            "name": "libopenthread-rcp2.a",
+            "sha256": "08e79a72898b7435d8100d18a5c8b5eaa5f577d495d9e14821b0a95d8aa95950"
+          },
+          {
+            "name": "libpam.1.tbd",
+            "sha256": "222c28f092c1a2518cb42e62dbafc257ddc40b99e5bff234dc47434694063bc0"
+          },
+          {
+            "name": "libpam.2.tbd",
+            "sha256": "dbbca36b42259cfd00184bd5545529899923cd5ea120a859e448fe8c36bea3d8"
+          },
+          {
+            "name": "libpam.tbd",
+            "sha256": "dbbca36b42259cfd00184bd5545529899923cd5ea120a859e448fe8c36bea3d8"
+          },
+          {
+            "name": "libpanel.5.4.tbd",
+            "sha256": "c606a84097ffbe47808621e5de026bf5dd8b96843581779d7770064cc142e913"
+          },
+          {
+            "name": "libpanel.tbd",
+            "sha256": "c606a84097ffbe47808621e5de026bf5dd8b96843581779d7770064cc142e913"
+          },
+          {
+            "name": "libpartition2_dynamic.tbd",
+            "sha256": "fdfd8561ce0851be36aa0da3dc2783e1ad5eb289cce3b9c2fba0906eea24a79d"
+          },
+          {
+            "name": "libpcap.A.tbd",
+            "sha256": "58675caae1c0b26ef5c54aa30fabd9fe61a6a02e29d38ad8970944d2f33c976c"
+          },
+          {
+            "name": "libpcap.tbd",
+            "sha256": "58675caae1c0b26ef5c54aa30fabd9fe61a6a02e29d38ad8970944d2f33c976c"
+          },
+          {
+            "name": "libpcre.0.tbd",
+            "sha256": "62f9bf4760b3ea5611639411c36612d41750ad788e19416779334aee9ca2aa7b"
+          },
+          {
+            "name": "libpcre.tbd",
+            "sha256": "62f9bf4760b3ea5611639411c36612d41750ad788e19416779334aee9ca2aa7b"
+          },
+          {
+            "name": "libpcre2-8.0.tbd",
+            "sha256": "0c5f3de132dd19dc51eb7ff60936cc5e3f651eacba3066b331c3385f70ca26b4"
+          },
+          {
+            "name": "libpcre2-8.tbd",
+            "sha256": "0c5f3de132dd19dc51eb7ff60936cc5e3f651eacba3066b331c3385f70ca26b4"
+          },
+          {
+            "name": "libpcre2-posix.3.tbd",
+            "sha256": "0033ba3d0035a4ad33b10687183c1aae0296b7cfbe18d43192734989c72923b2"
+          },
+          {
+            "name": "libpcre2-posix.tbd",
+            "sha256": "0033ba3d0035a4ad33b10687183c1aae0296b7cfbe18d43192734989c72923b2"
+          },
+          {
+            "name": "libpcreposix.0.tbd",
+            "sha256": "ee59004f3cb4a436d8b3e520c471b7286b0768d9124dcf01730d60d866efabdb"
+          },
+          {
+            "name": "libpcreposix.tbd",
+            "sha256": "ee59004f3cb4a436d8b3e520c471b7286b0768d9124dcf01730d60d866efabdb"
+          },
+          {
+            "name": "libperfcheck.tbd",
+            "sha256": "4f1c40455df2b8e8e9efa1732ed41b207176e67f293ac2f470cdaa3befba7b96"
+          },
+          {
+            "name": "libpmenergy.tbd",
+            "sha256": "c48a2e4b6a76011c6ad2b7b23183a85e15ef2d41a15fe67bff3fb942d1d1eac1"
+          },
+          {
+            "name": "libpmsample.tbd",
+            "sha256": "4c99a041139731c332212be51a2fa08e6dcd81e86520da5fe03e17cfb310fcf5"
+          },
+          {
+            "name": "libpoll.tbd",
+            "sha256": "4f96f1402e1950b1764ac6accd0d2b9c1ca197b7783caae5e838fd0a4b474028"
+          },
+          {
+            "name": "libprequelite.tbd",
+            "sha256": "ebbe512d23768e376c3b367367dc37df25af27a146502ec2c7649b528b463b9b"
+          },
+          {
+            "name": "libproc.tbd",
+            "sha256": "4f96f1402e1950b1764ac6accd0d2b9c1ca197b7783caae5e838fd0a4b474028"
+          },
+          {
+            "name": "libpthread.tbd",
+            "sha256": "4f96f1402e1950b1764ac6accd0d2b9c1ca197b7783caae5e838fd0a4b474028"
+          },
+          {
+            "name": "libquic.tbd",
+            "sha256": "08d2005fd11e467804cc80101c74b16386b8ca1cf07b9a24a25d7575aacce82a"
+          },
+          {
+            "name": "libquit.tbd",
+            "sha256": "453c24dea771b88d2ad17797c1048acf6bf273b8946eb46b591e489c46c9c409"
+          },
+          {
+            "name": "libramrod.tbd",
+            "sha256": "6fddea9a7e1f8cdf6bc27614cf969e3ac17ae23551736de054b756973b888da6"
+          },
+          {
+            "name": "libreadline.tbd",
+            "sha256": "cb077c56291e31ece1ccad85b1dde2b2cde265cd6e3e3b7d9f4a269f2ee4ce10"
+          },
+          {
+            "name": "librealtime_safety.tbd",
+            "sha256": "e89b94c711c240eae11ed31cca72d595a2966fd9c88d559152104370fcd8b7ba"
+          },
+          {
+            "name": "libresolv.9.tbd",
+            "sha256": "9900a2eb481d99574b7c2690967a3828cb8c09667f3152e1f96adc79bf19882d"
+          },
+          {
+            "name": "libresolv.tbd",
+            "sha256": "9900a2eb481d99574b7c2690967a3828cb8c09667f3152e1f96adc79bf19882d"
+          },
+          {
+            "name": "librpcsvc.tbd",
+            "sha256": "4f96f1402e1950b1764ac6accd0d2b9c1ca197b7783caae5e838fd0a4b474028"
+          },
+          {
+            "name": "libruby.2.6.tbd",
+            "sha256": "6f5ce5837429dc414dcd4f8e3a31dface995178df6c608858c95588aa0168850"
+          },
+          {
+            "name": "libruby.tbd",
+            "sha256": "6f5ce5837429dc414dcd4f8e3a31dface995178df6c608858c95588aa0168850"
+          },
+          {
+            "name": "libsandbox.1.tbd",
+            "sha256": "dc3c794019d473ce4dc1c4a5347294b360c92183862ceadfba87a1e6775afa02"
+          },
+          {
+            "name": "libsandbox.tbd",
+            "sha256": "dc3c794019d473ce4dc1c4a5347294b360c92183862ceadfba87a1e6775afa02"
+          },
+          {
+            "name": "libsasl2.2.0.1.tbd",
+            "sha256": "c3c8e0654514780f9180b859deef92c01c77c675016648a438402c11d04e85f4"
+          },
+          {
+            "name": "libsasl2.2.0.15.tbd",
+            "sha256": "c3c8e0654514780f9180b859deef92c01c77c675016648a438402c11d04e85f4"
+          },
+          {
+            "name": "libsasl2.2.0.21.tbd",
+            "sha256": "c3c8e0654514780f9180b859deef92c01c77c675016648a438402c11d04e85f4"
+          },
+          {
+            "name": "libsasl2.2.0.22.tbd",
+            "sha256": "c3c8e0654514780f9180b859deef92c01c77c675016648a438402c11d04e85f4"
+          },
+          {
+            "name": "libsasl2.2.tbd",
+            "sha256": "c3c8e0654514780f9180b859deef92c01c77c675016648a438402c11d04e85f4"
+          },
+          {
+            "name": "libsasl2.tbd",
+            "sha256": "c3c8e0654514780f9180b859deef92c01c77c675016648a438402c11d04e85f4"
+          },
+          {
+            "name": "libsbuf.tbd",
+            "sha256": "b0b136d8ddf9fedc917a242aa96034cd52a5b430c1e2b7138723941ef8bc9dff"
+          },
+          {
+            "name": "libskit.tbd",
+            "sha256": "ff02025a7f5d976f23a14a87821f99f72aa6c7e7a9ffcf4055cca9c0efa8372d"
+          },
+          {
+            "name": "libspindump.tbd",
+            "sha256": "4b3258ea091e37d8095b831a140363c6393c5f0e1507ae714f787e8a682427d6"
+          },
+          {
+            "name": "libsqlite3.0.tbd",
+            "sha256": "43571f0429fb9c5ef6d179583a8f2d343135ba3c64b2d4a38a98122994e1c4e9"
+          },
+          {
+            "name": "libsqlite3.tbd",
+            "sha256": "43571f0429fb9c5ef6d179583a8f2d343135ba3c64b2d4a38a98122994e1c4e9"
+          },
+          {
+            "name": "libsysdiagnose.tbd",
+            "sha256": "e534707dbbfb984b6282070d91db4efc4f7124f332d50d0adebc6ff0bae09aef"
+          },
+          {
+            "name": "libsysmon.tbd",
+            "sha256": "5aff4607014b780375d0d5d939352f3d856a5ddcd0a9c46cb72ecacbe71d5dc3"
+          },
+          {
+            "name": "libsystemstats.tbd",
+            "sha256": "95580080dec3b96e74388388ffa09f754ef2682fa528f20705ddca22850b2068"
+          },
+          {
+            "name": "libtailspin.tbd",
+            "sha256": "32218c54610596fda3259734ff1d4ac1c85c43302f5d41cfa75d71582c57a011"
+          },
+          {
+            "name": "libtcl.tbd",
+            "sha256": "3567c554de1033fce9349386c28cf9f7f2d2b5328f3d2f63eb374922e7d9bfed"
+          },
+          {
+            "name": "libtcl8.5.tbd",
+            "sha256": "3567c554de1033fce9349386c28cf9f7f2d2b5328f3d2f63eb374922e7d9bfed"
+          },
+          {
+            "name": "libtclstub8.5.a",
+            "sha256": "a6561571ee74e4be741820123872fa9b43c54ef748e7145273f2038a86b2ea54"
+          },
+          {
+            "name": "libtermcap.tbd",
+            "sha256": "ada337d7a9b32307eec15d0ee9aa787aa6ea2eb81c21b51292f5d5b872dc3ee8"
+          },
+          {
+            "name": "libtidy.A.tbd",
+            "sha256": "41172224bca9dcfec564b2cc9f76c521f8d0a2cc88ea532ddc8406f09f985c04"
+          },
+          {
+            "name": "libtidy.tbd",
+            "sha256": "41172224bca9dcfec564b2cc9f76c521f8d0a2cc88ea532ddc8406f09f985c04"
+          },
+          {
+            "name": "libtk.tbd",
+            "sha256": "a8f33355ffa8f44fbec116dfbfe195e429c18db598e59e9e701b95b66ecf820b"
+          },
+          {
+            "name": "libtk8.5.tbd",
+            "sha256": "a8f33355ffa8f44fbec116dfbfe195e429c18db598e59e9e701b95b66ecf820b"
+          },
+          {
+            "name": "libtkstub8.5.a",
+            "sha256": "2306bd838efa01333775c1ac3d0bb3b0478b5792c2ea151b739c5bc431d32cd4"
+          },
+          {
+            "name": "libtzupdate.tbd",
+            "sha256": "24cf5ba27806afdb5f453dbe585ec81673290494bd8f447139b377943562ab00"
+          },
+          {
+            "name": "libusrtcp.tbd",
+            "sha256": "7eec1ba203259531ad69c195d026b8d2ba5565f0395e0640d7eb6b9f542de22a"
+          },
+          {
+            "name": "libutil.tbd",
+            "sha256": "a2e0dfdf77b0f656a2533159af30e72b49425b859127fc3becfabc8901c4d357"
+          },
+          {
+            "name": "libutil1.0.tbd",
+            "sha256": "a2e0dfdf77b0f656a2533159af30e72b49425b859127fc3becfabc8901c4d357"
+          },
+          {
+            "name": "libxar.1.tbd",
+            "sha256": "f6da863489b3c3953aad3b459c5fe8ec8ed1f040969fe1b6865e8a02676b410e"
+          },
+          {
+            "name": "libxar.tbd",
+            "sha256": "f6da863489b3c3953aad3b459c5fe8ec8ed1f040969fe1b6865e8a02676b410e"
+          },
+          {
+            "name": "libxcselect.tbd",
+            "sha256": "43fdc9aba24bf822e73ee2621d4b43b700ee11403a0f579188cfb28cd99a3221"
+          },
+          {
+            "name": "libxml2.2.tbd",
+            "sha256": "4d5cbca54eebbe5a0c008beabdade452a5f470716e3dafd7f32950f30cf85906"
+          },
+          {
+            "name": "libxml2.tbd",
+            "sha256": "4d5cbca54eebbe5a0c008beabdade452a5f470716e3dafd7f32950f30cf85906"
+          },
+          {
+            "name": "libxo.tbd",
+            "sha256": "ccc171b15cba0c53aa238b6448c3327a41166cf65191297fabf20162c8620cc2"
+          },
+          {
+            "name": "libxpc_datastores.tbd",
+            "sha256": "75761f5d91c6df6808d8adf716682ba3e26b2db783a1fc0ceb0be940733e0501"
+          },
+          {
+            "name": "libxslt.1.tbd",
+            "sha256": "80265866f6c4e12304588d54f0c78c90e84a571f47f82904e5fd59bd2f37d151"
+          },
+          {
+            "name": "libxslt.tbd",
+            "sha256": "80265866f6c4e12304588d54f0c78c90e84a571f47f82904e5fd59bd2f37d151"
+          },
+          {
+            "name": "liby.a",
+            "sha256": "3de8d112005c2a8210bf1a84e0c1921236b5871a23970598ed82792bb76114ef"
+          },
+          {
+            "name": "libz.1.1.3.tbd",
+            "sha256": "d8345b4949b529ffd6057d84816b2a741db2ec73c24a61be0a23cab37096a7d7"
+          },
+          {
+            "name": "libz.1.2.11.tbd",
+            "sha256": "d8345b4949b529ffd6057d84816b2a741db2ec73c24a61be0a23cab37096a7d7"
+          },
+          {
+            "name": "libz.1.2.12.tbd",
+            "sha256": "d8345b4949b529ffd6057d84816b2a741db2ec73c24a61be0a23cab37096a7d7"
+          },
+          {
+            "name": "libz.1.2.5.tbd",
+            "sha256": "d8345b4949b529ffd6057d84816b2a741db2ec73c24a61be0a23cab37096a7d7"
+          },
+          {
+            "name": "libz.1.2.8.tbd",
+            "sha256": "d8345b4949b529ffd6057d84816b2a741db2ec73c24a61be0a23cab37096a7d7"
+          },
+          {
+            "name": "libz.1.tbd",
+            "sha256": "d8345b4949b529ffd6057d84816b2a741db2ec73c24a61be0a23cab37096a7d7"
+          },
+          {
+            "name": "libz.tbd",
+            "sha256": "d8345b4949b529ffd6057d84816b2a741db2ec73c24a61be0a23cab37096a7d7"
+          },
+          {
+            "name": "log/liblog_AppStoreDaemon.tbd",
+            "sha256": "dd2247fe09f7ac1a54fab4e0afd7fb593a18e971cb6ddf09e170332854d25df9"
+          },
+          {
+            "name": "log/liblog_SystemConfiguration.tbd",
+            "sha256": "bd3ad9f2c8dd367033f5beb06da271b0ddd00dbad4d5a3df1de07b5a70c9a647"
+          },
+          {
+            "name": "log/liblog_coreacc.tbd",
+            "sha256": "26661a904ebb9ea7cc1bfe309b1ba448778e681feda8ace387de546d739c926c"
+          },
+          {
+            "name": "log/liblog_geo.tbd",
+            "sha256": "d92fbc1c6085f3229702b681930014c1db407b82c5ff86c5c84e7356c9b60d2d"
+          },
+          {
+            "name": "log/liblog_location.tbd",
+            "sha256": "f31ef8a52b45ef1ac78ef34b9adc3e253be78af80de583c3565d89c973a825c0"
+          },
+          {
+            "name": "log/liblog_mdns.tbd",
+            "sha256": "5db2bb65c86795fbdcd958c5aa6cdd236095b5c334cd570461dd87aa1b0e6eb6"
+          },
+          {
+            "name": "log/liblog_mdnsresponder.tbd",
+            "sha256": "2cba290a6078bc81041ad087a6124be6a89dab401a98ab91137d9c27491323c2"
+          },
+          {
+            "name": "log/liblog_network.tbd",
+            "sha256": "88dbb24ec82db24cdb50fa92fff414dcc0d1ed9b19c80f60037e94e89b03136d"
+          },
+          {
+            "name": "log/liblog_odtypes.tbd",
+            "sha256": "406fd51f257490eaf5a29fb0c79f3c9c7a5f49211d718c11c74995d85ea41a9a"
+          },
+          {
+            "name": "log/liblog_signpost.description.tbd",
+            "sha256": "8e4bb28fdc5e062f82a8489d9cad5224e4015cf27b4dcb4cc88867c064c1ddb7"
+          },
+          {
+            "name": "log/liblog_signpost.tbd",
+            "sha256": "7210139c5197985a4353933e0172ad063f22e2ee1df293ef210c8e1658673534"
+          },
+          {
+            "name": "log/liblog_signpost.telemetry.tbd",
+            "sha256": "2156a9550539e1e1989b0fe94f5f17c809f5a23a863bfb31fedd1f6e76e4416e"
+          },
+          {
+            "name": "log/liblog_srp.tbd",
+            "sha256": "bd4866749b428b43cbc65746fe4f171848419d46901dd026595be58a2c3b8b39"
+          },
+          {
+            "name": "ssh-keychain.tbd",
+            "sha256": "d45ccc6c7b6362de2837999ff5179cc238dc2a125ae1c37a525dff0ccf9da52c"
+          },
+          {
+            "name": "swift/AVFoundation.swiftmodule/arm64e-apple-ios-macabi.swiftdoc",
+            "sha256": "182364c52ed6f72faffb149834fa0ba9d7591eff4637dff75086c7cbd73117d3"
+          },
+          {
+            "name": "swift/AVFoundation.swiftmodule/arm64e-apple-ios-macabi.swiftinterface",
+            "sha256": "8663f7238f715a149427ab81ca155cac4601d69475571aea53e350a2091c1d7d"
+          },
+          {
+            "name": "swift/AVFoundation.swiftmodule/arm64e-apple-macos.swiftdoc",
+            "sha256": "0b6488cb6419436c3487d05eb0ca0345aa3976ea27908b50c5720e35a682c3d2"
+          },
+          {
+            "name": "swift/AVFoundation.swiftmodule/arm64e-apple-macos.swiftinterface",
+            "sha256": "9f27ed88e4a795ae3ba053233fff63f9ac25b167d99db68d6f6fd4692014306b"
+          },
+          {
+            "name": "swift/AVFoundation.swiftmodule/x86_64-apple-ios-macabi.swiftdoc",
+            "sha256": "85119e43042e6cb3ab51ceb2c17eded69db47a2fe40ad54d5494f1d116676088"
+          },
+          {
+            "name": "swift/AVFoundation.swiftmodule/x86_64-apple-ios-macabi.swiftinterface",
+            "sha256": "c581ce45833f1f3dbd915bcf60a91d1b40827a1d71c9f107453e5db9e59b391d"
+          },
+          {
+            "name": "swift/AVFoundation.swiftmodule/x86_64-apple-macos.swiftdoc",
+            "sha256": "dd4098f43f4d87caf25da402c4ee70dcd6f0cb6c2c7b2e3f1d9ee758e7a3748a"
+          },
+          {
+            "name": "swift/AVFoundation.swiftmodule/x86_64-apple-macos.swiftinterface",
+            "sha256": "064ad9a7df27ef690058417349499c8b4f9d168c43b7614cb01bf82d8089a037"
+          },
+          {
+            "name": "swift/Accelerate.swiftmodule/arm64e-apple-ios-macabi.swiftdoc",
+            "sha256": "6311be5b3742c567c43af706c7f9b6421c726af840c8f20c91834312f18756cc"
+          },
+          {
+            "name": "swift/Accelerate.swiftmodule/arm64e-apple-ios-macabi.swiftinterface",
+            "sha256": "edf32061b038a788b0d8f55ec4aca2766e192ae792c6e4640240bb6d4d75c776"
+          },
+          {
+            "name": "swift/Accelerate.swiftmodule/arm64e-apple-macos.swiftdoc",
+            "sha256": "711c84db6e9072ec1c3a6d92f9fa299fa7928dc34b3559d49376c5addcf0b983"
+          },
+          {
+            "name": "swift/Accelerate.swiftmodule/arm64e-apple-macos.swiftinterface",
+            "sha256": "06b0088371e0fc7784830ee352b1d2ecf7117a1f8c28413b92ad2f0025c73b20"
+          },
+          {
+            "name": "swift/Accelerate.swiftmodule/x86_64-apple-ios-macabi.swiftdoc",
+            "sha256": "99bc1dc10fbb9eaafd5de0bab9b0c1f69798aee95a3d615f4f4a8101fc12ea7e"
+          },
+          {
+            "name": "swift/Accelerate.swiftmodule/x86_64-apple-ios-macabi.swiftinterface",
+            "sha256": "54b0fcf125394fff2fae32e6c7ff9f70aac9b129268769433fe2108912f3541c"
+          },
+          {
+            "name": "swift/Accelerate.swiftmodule/x86_64-apple-macos.swiftdoc",
+            "sha256": "341c9115ae8075f7c868c1255a279c641247e9482b7fb4e41ad5bea50872e581"
+          },
+          {
+            "name": "swift/Accelerate.swiftmodule/x86_64-apple-macos.swiftinterface",
+            "sha256": "544de6a03c11888b82e18d668d5285e0307da88ebb2b1ec421cf687fc44b1746"
+          },
+          {
+            "name": "swift/AppleArchive.swiftmodule/arm64e-apple-ios-macabi.swiftdoc",
+            "sha256": "f39af2aa0ccf8e6cf086719bb8c4e0b972676856bd0b5bda914fdbfb38cce4e8"
+          },
+          {
+            "name": "swift/AppleArchive.swiftmodule/arm64e-apple-ios-macabi.swiftinterface",
+            "sha256": "bdb0efefa1bbc62c1fd87226f7466213c72c5ed770e0036188069bee14832946"
+          },
+          {
+            "name": "swift/AppleArchive.swiftmodule/arm64e-apple-macos.swiftdoc",
+            "sha256": "59bbdb365ac2f0ffa22ada567d799e2cb857b6287392f066fae0211b73969e24"
+          },
+          {
+            "name": "swift/AppleArchive.swiftmodule/arm64e-apple-macos.swiftinterface",
+            "sha256": "238d15bfe99ffaa8f31bb7bfa6e8b1fa4b422f0e7019d50d6d24cb965b430edd"
+          },
+          {
+            "name": "swift/AppleArchive.swiftmodule/x86_64-apple-ios-macabi.swiftdoc",
+            "sha256": "a6fa80765d7ebb77b66693e7cd2850407c5e7522c9ed7be4be6c6df8eef4c48c"
+          },
+          {
+            "name": "swift/AppleArchive.swiftmodule/x86_64-apple-ios-macabi.swiftinterface",
+            "sha256": "d6634df527ebd8bb4751b265e0fa425246639a7fadf0ccfd69ff5116ffca9c72"
+          },
+          {
+            "name": "swift/AppleArchive.swiftmodule/x86_64-apple-macos.swiftdoc",
+            "sha256": "3da0a72f747f6599b6b16a44a967e49b7863a6bf768f340c2188f1668aa7410c"
+          },
+          {
+            "name": "swift/AppleArchive.swiftmodule/x86_64-apple-macos.swiftinterface",
+            "sha256": "cc819c829e7b5c5ce6828b16cbafd7d1a44f5c877d250ab2e0c5b65d2295a180"
+          },
+          {
+            "name": "swift/CallKit.swiftmodule/arm64e-apple-ios-macabi.swiftdoc",
+            "sha256": "e0442fc433155b376d50cb643e7dc90d36bfcb0b47cbd952df103789a5646a68"
+          },
+          {
+            "name": "swift/CallKit.swiftmodule/arm64e-apple-ios-macabi.swiftinterface",
+            "sha256": "693722e9eb04b2540eaaa38e4825db78eea4c1e0cbaa01e5486baf2e9566cc73"
+          },
+          {
+            "name": "swift/CallKit.swiftmodule/arm64e-apple-macos.swiftdoc",
+            "sha256": "d0e9ea66686223ba8a6b4ea7a3dc925082ddf3eb781e6bfab38a90fcaf8758b0"
+          },
+          {
+            "name": "swift/CallKit.swiftmodule/arm64e-apple-macos.swiftinterface",
+            "sha256": "4ac8effd097240872b557dd59a022f98659b9b245d85109a98a9fc2f878a1bfd"
+          },
+          {
+            "name": "swift/CallKit.swiftmodule/x86_64-apple-ios-macabi.swiftdoc",
+            "sha256": "b54797d3b11d070257b0e3cf7350ff24f4ad8c3c18858d344fd36ce285bf65ac"
+          },
+          {
+            "name": "swift/CallKit.swiftmodule/x86_64-apple-ios-macabi.swiftinterface",
+            "sha256": "255d9fb23549160214ff1f6132cfea4a66c23daba6545910a016f645cabdd5fe"
+          },
+          {
+            "name": "swift/CallKit.swiftmodule/x86_64-apple-macos.swiftdoc",
+            "sha256": "f45cd90631490c5238637874fec197d8b5cdc57582e10e7c982ec2c3bbab40be"
+          },
+          {
+            "name": "swift/CallKit.swiftmodule/x86_64-apple-macos.swiftinterface",
+            "sha256": "c76f87c10d3c43bb64a2f8cfa40d240930fb0ed564730d977dcea42b98222c70"
+          },
+          {
+            "name": "swift/Compression.swiftmodule/arm64e-apple-ios-macabi.swiftdoc",
+            "sha256": "1c5ebd68dbc602a9cd87d001e2e2d96e8d4bce49d3f5ec14af7dc7189410cc97"
+          },
+          {
+            "name": "swift/Compression.swiftmodule/arm64e-apple-ios-macabi.swiftinterface",
+            "sha256": "8a3620787b32b08b477006a4d6484e7c75e8a7da85bd7a0e7cea4a7f462e5f23"
+          },
+          {
+            "name": "swift/Compression.swiftmodule/arm64e-apple-macos.swiftdoc",
+            "sha256": "83995c647823e22d90fb3ea85afe3009ab534b5c00204364ae5bd443cd6c48e0"
+          },
+          {
+            "name": "swift/Compression.swiftmodule/arm64e-apple-macos.swiftinterface",
+            "sha256": "6294b7b9f175a6d72e90441b234a31694ab2bb87c3436f046e51abd2c9ebcd6c"
+          },
+          {
+            "name": "swift/Compression.swiftmodule/x86_64-apple-ios-macabi.swiftdoc",
+            "sha256": "12ce39be7dd853fd0691196cb4c2c809f5bb2ba07c071a1cbe12bbbd2586ceaa"
+          },
+          {
+            "name": "swift/Compression.swiftmodule/x86_64-apple-ios-macabi.swiftinterface",
+            "sha256": "ed0492b299ab6dce373bfd709f9ba015361322ff9b375bdfce44c5b7f461af15"
+          },
+          {
+            "name": "swift/Compression.swiftmodule/x86_64-apple-macos.swiftdoc",
+            "sha256": "9079cb0cfc7fed4cdfd90a4c6a7bcb2946515be007ddf32888b60e2b27f2a9d0"
+          },
+          {
+            "name": "swift/Compression.swiftmodule/x86_64-apple-macos.swiftinterface",
+            "sha256": "1bee9bbee1ec9de361383ddc0128bc92c2bbc730ccbc1c6f17bf22c5b5b48475"
+          },
+          {
+            "name": "swift/Contacts.swiftmodule/arm64e-apple-ios-macabi.swiftdoc",
+            "sha256": "b9d6128bf34ebcb724248a697cbc178d7d2ecf704ddf795110df52efa49c9fa6"
+          },
+          {
+            "name": "swift/Contacts.swiftmodule/arm64e-apple-ios-macabi.swiftinterface",
+            "sha256": "9a512f99897b838b7b4380d78287c17365cebc53b30e95839d15cba1f831ea09"
+          },
+          {
+            "name": "swift/Contacts.swiftmodule/arm64e-apple-macos.swiftdoc",
+            "sha256": "0ecc31d758f00756529c21737d5ca8826169527cd6ab773feffc9a2dd06cc9fa"
+          },
+          {
+            "name": "swift/Contacts.swiftmodule/arm64e-apple-macos.swiftinterface",
+            "sha256": "3dbbd7d0409a7051632df342ff0d616bbb49d03df43dd29ae2c321ca4eb1c216"
+          },
+          {
+            "name": "swift/Contacts.swiftmodule/x86_64-apple-ios-macabi.swiftdoc",
+            "sha256": "f6983021472bd4a550dfb5d3e5ecd83dd1849f4c69f92212aa44fa64b5134b3f"
+          },
+          {
+            "name": "swift/Contacts.swiftmodule/x86_64-apple-ios-macabi.swiftinterface",
+            "sha256": "a5c446be99938cc79fcf77e947a45c33c1a357402f072f36df7887e69d9ddbb8"
+          },
+          {
+            "name": "swift/Contacts.swiftmodule/x86_64-apple-macos.swiftdoc",
+            "sha256": "a484d88c306a558838571574f2fd83cc0c4c2df9636e8fa7040fcd1aa8f5b7a3"
+          },
+          {
+            "name": "swift/Contacts.swiftmodule/x86_64-apple-macos.swiftinterface",
+            "sha256": "ff71cb1c404a0276cf273fd9b893a7bcb234bdf1791ea2dd16474952ddbc0b16"
+          },
+          {
+            "name": "swift/CoreAudio.swiftmodule/arm64e-apple-ios-macabi.swiftdoc",
+            "sha256": "77080fe3b5bf5c667a8a19993b9a72210abdf3ad12812bc747a34df33755227a"
+          },
+          {
+            "name": "swift/CoreAudio.swiftmodule/arm64e-apple-ios-macabi.swiftinterface",
+            "sha256": "c77bf6270fd00b60109412162e4c350cc0ed7a8ce0897ae0674b89ee904d787e"
+          },
+          {
+            "name": "swift/CoreAudio.swiftmodule/arm64e-apple-macos.swiftdoc",
+            "sha256": "75f86ec5e711bfbaf7bd9bb5ffb7c602520a75538aef7fa30c29c054b771e141"
+          },
+          {
+            "name": "swift/CoreAudio.swiftmodule/arm64e-apple-macos.swiftinterface",
+            "sha256": "60a443143283a123af34a53285f5d1b0ba6ca833dee07de19f7cf888e192d14a"
+          },
+          {
+            "name": "swift/CoreAudio.swiftmodule/x86_64-apple-ios-macabi.swiftdoc",
+            "sha256": "7593ba1977d921ace4f76b6bc952b19e097a4687357b5473ad58e7aa891abfc9"
+          },
+          {
+            "name": "swift/CoreAudio.swiftmodule/x86_64-apple-ios-macabi.swiftinterface",
+            "sha256": "c40a44527e6ee9e7b82ef6ad830c3b66acbf58243441cb0e6603f7febfe70593"
+          },
+          {
+            "name": "swift/CoreAudio.swiftmodule/x86_64-apple-macos.swiftdoc",
+            "sha256": "14ad72609df9790c33ba8e56697b728f16b20fbd3a9c658951c825a935504814"
+          },
+          {
+            "name": "swift/CoreAudio.swiftmodule/x86_64-apple-macos.swiftinterface",
+            "sha256": "c2d873e8ba3e58bbe2d0d712cfb46f8dd3daa17b49eaa7dae53f6d0425ffa12b"
+          },
+          {
+            "name": "swift/CoreFoundation.swiftmodule/arm64e-apple-ios-macabi.swiftdoc",
+            "sha256": "7f62ad045f5733f3e7d9b6b25cd640e76b1a535f2692115cc776957f97821058"
+          },
+          {
+            "name": "swift/CoreFoundation.swiftmodule/arm64e-apple-ios-macabi.swiftinterface",
+            "sha256": "050383d5c04fc3f53d4a37a55ca7e6d901d5fbff4acd9ad0f8c488c5ad958103"
+          },
+          {
+            "name": "swift/CoreFoundation.swiftmodule/arm64e-apple-macos.swiftdoc",
+            "sha256": "3d1cf34874da3df5e467c6ac34acbd8abff14f0a57958d8869b17356887e485b"
+          },
+          {
+            "name": "swift/CoreFoundation.swiftmodule/arm64e-apple-macos.swiftinterface",
+            "sha256": "00292dfd90fd56863ec4c96afdf3e11db7019b1b151bbce0bad93c0f74fa8a1d"
+          },
+          {
+            "name": "swift/CoreFoundation.swiftmodule/x86_64-apple-ios-macabi.swiftdoc",
+            "sha256": "5a9822cc6d5c6bceb405db39ce1ea31e2fedb572bbe699f49df3c6ab76c6ed7d"
+          },
+          {
+            "name": "swift/CoreFoundation.swiftmodule/x86_64-apple-ios-macabi.swiftinterface",
+            "sha256": "f3d9ab516fa9b7bad9df0d9d8550470e05dd0708e1d0fa8adbd1f06997697fa3"
+          },
+          {
+            "name": "swift/CoreFoundation.swiftmodule/x86_64-apple-macos.swiftdoc",
+            "sha256": "4612439d6e475dd87aac796ea93db3cc8ff7544fc5b2865a8442ad92c00bedca"
+          },
+          {
+            "name": "swift/CoreFoundation.swiftmodule/x86_64-apple-macos.swiftinterface",
+            "sha256": "e1e2ba39bda005cbdabac2d5f06d31ecf609bfbd21f7bce6ba81621a15c2ec2d"
+          },
+          {
+            "name": "swift/CoreImage.swiftmodule/arm64e-apple-ios-macabi.swiftdoc",
+            "sha256": "92d5505515bdeb69b2b8e8c4172deeecf86f86f451a024cdadf667624d67b023"
+          },
+          {
+            "name": "swift/CoreImage.swiftmodule/arm64e-apple-ios-macabi.swiftinterface",
+            "sha256": "7be02f1ff3c077a0df1c1136628194055a545f9c170a3905e4d4a3a0bcddaf41"
+          },
+          {
+            "name": "swift/CoreImage.swiftmodule/arm64e-apple-macos.swiftdoc",
+            "sha256": "8adb8ac039e143e05d286eef4be5244993ae60b9295ec557308cc1230daedaa4"
+          },
+          {
+            "name": "swift/CoreImage.swiftmodule/arm64e-apple-macos.swiftinterface",
+            "sha256": "b66b7a812e4fc9a079880afb3c71b0245cc56aa6b0e14b41d6b6b56b560d9971"
+          },
+          {
+            "name": "swift/CoreImage.swiftmodule/x86_64-apple-ios-macabi.swiftdoc",
+            "sha256": "2288ea2078363873c33c91f9450191170544c0b4cc2bab88b5cc0403a74f8dd7"
+          },
+          {
+            "name": "swift/CoreImage.swiftmodule/x86_64-apple-ios-macabi.swiftinterface",
+            "sha256": "a846397d76f9aa60e90e110c4873b97ff854575912343b209a1eb4bcdfdbf5f7"
+          },
+          {
+            "name": "swift/CoreImage.swiftmodule/x86_64-apple-macos.swiftdoc",
+            "sha256": "35411ed3c29807554d5b9fb215e7299a7e85852eee0db52af7912243237a2bbd"
+          },
+          {
+            "name": "swift/CoreImage.swiftmodule/x86_64-apple-macos.swiftinterface",
+            "sha256": "b3e5f600be1c27b0b3dd05a2ecfde85bf6df36c6eeb9c3aa568d1ef0a3af73ae"
+          },
+          {
+            "name": "swift/CoreLocation.swiftmodule/arm64e-apple-ios-macabi.swiftdoc",
+            "sha256": "ae4c51db0990ea5b642235a97be1d4a490670d42ccfa1654045e2502c5e7abc6"
+          },
+          {
+            "name": "swift/CoreLocation.swiftmodule/arm64e-apple-ios-macabi.swiftinterface",
+            "sha256": "ce2336b57a45de5e8a2d5caa23e8d353ff38ad2577c323b41ea96bcef8a00e1c"
+          },
+          {
+            "name": "swift/CoreLocation.swiftmodule/arm64e-apple-macos.swiftdoc",
+            "sha256": "d601171a1599735fc3795fe4759a2e4f63b77c6c02e0e910ed3e093c7fd8a48b"
+          },
+          {
+            "name": "swift/CoreLocation.swiftmodule/arm64e-apple-macos.swiftinterface",
+            "sha256": "113e4f88ad9297b48b0e6e6232f118bbbcf919679109ce17eeaabf4265155a4e"
+          },
+          {
+            "name": "swift/CoreLocation.swiftmodule/x86_64-apple-ios-macabi.swiftdoc",
+            "sha256": "312cc825fc93cebb0b3cc1e398f30531c6a19401b00f55c4213a2b203dfa1f7c"
+          },
+          {
+            "name": "swift/CoreLocation.swiftmodule/x86_64-apple-ios-macabi.swiftinterface",
+            "sha256": "d225608e81badc82613bb2def0bb65978d4463a500b4f45e7af65150c034a27a"
+          },
+          {
+            "name": "swift/CoreLocation.swiftmodule/x86_64-apple-macos.swiftdoc",
+            "sha256": "92fa570f10ff8999f55a1baf7f0f590ef27e28cb00b6ac35c214cad6d15bf3fd"
+          },
+          {
+            "name": "swift/CoreLocation.swiftmodule/x86_64-apple-macos.swiftinterface",
+            "sha256": "673537f147665743eaed63607e686c2b1d70e64800e5ee5412ff7575f921dfe0"
+          },
+          {
+            "name": "swift/CoreMIDI.swiftmodule/arm64e-apple-ios-macabi.swiftdoc",
+            "sha256": "c693ea0afd52a82001a3f5c34e3570a143261b547ef198439206fa36cbe79969"
+          },
+          {
+            "name": "swift/CoreMIDI.swiftmodule/arm64e-apple-ios-macabi.swiftinterface",
+            "sha256": "a1a7ffb269d8aade9eaf7222d78b4e403a56c1edebf3fdf5f52054267fb7b493"
+          },
+          {
+            "name": "swift/CoreMIDI.swiftmodule/arm64e-apple-macos.swiftdoc",
+            "sha256": "1be03b4f54a38c85fcec78ed23f01263ee2bc31abdf10d93976bb0cb56e2c1b3"
+          },
+          {
+            "name": "swift/CoreMIDI.swiftmodule/arm64e-apple-macos.swiftinterface",
+            "sha256": "c979358ca14a7673256d30590953e1e506dc793991e955c6673b39a825d54899"
+          },
+          {
+            "name": "swift/CoreMIDI.swiftmodule/x86_64-apple-ios-macabi.swiftdoc",
+            "sha256": "e2f0d72163714f105acd4b5688d498842c1f935e0a1f19f81cacf4ea30a03f15"
+          },
+          {
+            "name": "swift/CoreMIDI.swiftmodule/x86_64-apple-ios-macabi.swiftinterface",
+            "sha256": "29fede2472ba4f1991584ded4afd0f70e0ce56fbc8a5fdb8cd08cf68c55f58ac"
+          },
+          {
+            "name": "swift/CoreMIDI.swiftmodule/x86_64-apple-macos.swiftdoc",
+            "sha256": "992dd48c41ae2e9b229774e02b9e6add2525870c98f4d5fb3ffca6188892a1c9"
+          },
+          {
+            "name": "swift/CoreMIDI.swiftmodule/x86_64-apple-macos.swiftinterface",
+            "sha256": "1ed4fa8755bf0e9a598a0b70daa6405e4140436c71d984e8a985f838463fc039"
+          },
+          {
+            "name": "swift/CoreMedia.swiftmodule/arm64e-apple-ios-macabi.swiftdoc",
+            "sha256": "67870992f94fd18daf65b0b39e6ffeddcff3d431600614516dd190e070ea7783"
+          },
+          {
+            "name": "swift/CoreMedia.swiftmodule/arm64e-apple-ios-macabi.swiftinterface",
+            "sha256": "eeca1513391c2e77b422d60852a0b5acb40f48f39bdbbf6ec8fbfcad6b84d220"
+          },
+          {
+            "name": "swift/CoreMedia.swiftmodule/arm64e-apple-macos.swiftdoc",
+            "sha256": "3cb5496d5fb48afc3b1ad309a0876785c42b014734feb5fcb57970c68e240b62"
+          },
+          {
+            "name": "swift/CoreMedia.swiftmodule/arm64e-apple-macos.swiftinterface",
+            "sha256": "9f173e2b6461dc62a3d4cee7a7f8f62572c12d46693854f9e1bacd35f0716c26"
+          },
+          {
+            "name": "swift/CoreMedia.swiftmodule/x86_64-apple-ios-macabi.swiftdoc",
+            "sha256": "d5144744d777b5f2f6dc8b56afc25aa265ed6c397284387fe3e3aee8e37d4eb7"
+          },
+          {
+            "name": "swift/CoreMedia.swiftmodule/x86_64-apple-ios-macabi.swiftinterface",
+            "sha256": "842ce59778e3f2f4d138632afbf1ea8ac183484007d8bee61836c3f1d411b30b"
+          },
+          {
+            "name": "swift/CoreMedia.swiftmodule/x86_64-apple-macos.swiftdoc",
+            "sha256": "e4e6a9f3596b48aaf5ea953a7693f94819ff1d3c9ff71ad8f4e44c59d8cff4df"
+          },
+          {
+            "name": "swift/CoreMedia.swiftmodule/x86_64-apple-macos.swiftinterface",
+            "sha256": "2067191f176ebe402bd30db3f140d653326c825d517becaa25634e4777d46a5c"
+          },
+          {
+            "name": "swift/CoreMediaIO.swiftmodule/arm64e-apple-ios-macabi.swiftdoc",
+            "sha256": "38ce5e68f38a6421279279922debd703444ab0c4daae14cd482c54722dbfd48c"
+          },
+          {
+            "name": "swift/CoreMediaIO.swiftmodule/arm64e-apple-ios-macabi.swiftinterface",
+            "sha256": "87a2f8cf498f35f90cd7878c2b98df7f5acb19ed8caaf0e17c13f812ae84087f"
+          },
+          {
+            "name": "swift/CoreMediaIO.swiftmodule/arm64e-apple-macos.swiftdoc",
+            "sha256": "567504a37e4e9b7715c09d5af130c77af6ad1d4fd4fe41506583653bcd51ceaf"
+          },
+          {
+            "name": "swift/CoreMediaIO.swiftmodule/arm64e-apple-macos.swiftinterface",
+            "sha256": "444cd671440b3930232d74ecd35655e790ae898f40dfdee5f4bd2ab708389c35"
+          },
+          {
+            "name": "swift/CoreMediaIO.swiftmodule/x86_64-apple-ios-macabi.swiftdoc",
+            "sha256": "1718021f332065566194c848f4ba37ca13dcf7c1a3cfce2779c3ce7cad28cc64"
+          },
+          {
+            "name": "swift/CoreMediaIO.swiftmodule/x86_64-apple-ios-macabi.swiftinterface",
+            "sha256": "65d47c5867b098915b23c2b39b7f3abfc5071722f8f1172a6402d6fdfffb74ee"
+          },
+          {
+            "name": "swift/CoreMediaIO.swiftmodule/x86_64-apple-macos.swiftdoc",
+            "sha256": "ac286d4fbd4cb4f9a68561a33a10d6b4ef91a199cbaa1fdd5977cdf4462c9551"
+          },
+          {
+            "name": "swift/CoreMediaIO.swiftmodule/x86_64-apple-macos.swiftinterface",
+            "sha256": "f9cdf1a39c847fe6686d33f65da86519c94dc70b6f9b93ffc856221017ace19d"
+          },
+          {
+            "name": "swift/CryptoTokenKit.swiftmodule/arm64e-apple-ios-macabi.swiftdoc",
+            "sha256": "a34b4322f84ba0f53d4920060d6dbcc2e2666150a695242fb2955d22870f3623"
+          },
+          {
+            "name": "swift/CryptoTokenKit.swiftmodule/arm64e-apple-ios-macabi.swiftinterface",
+            "sha256": "f23568e0e2863b895c8ceab60431a53edc53a0ff99a73a1c93c11502a053fd22"
+          },
+          {
+            "name": "swift/CryptoTokenKit.swiftmodule/arm64e-apple-macos.swiftdoc",
+            "sha256": "c4456f2674c3f04aae5ddf2ff00bb491c198613cce52f0cb8793ea0b103d5a07"
+          },
+          {
+            "name": "swift/CryptoTokenKit.swiftmodule/arm64e-apple-macos.swiftinterface",
+            "sha256": "6d9cb30693d89e0fe33630ab82e170742681a37636d62c77c1d3ada6d6f0ceb2"
+          },
+          {
+            "name": "swift/CryptoTokenKit.swiftmodule/x86_64-apple-ios-macabi.swiftdoc",
+            "sha256": "4c055ba75a7a66e024e9476b42953783c7da1ae237b96f768fc85d7b7ae7eb9f"
+          },
+          {
+            "name": "swift/CryptoTokenKit.swiftmodule/x86_64-apple-ios-macabi.swiftinterface",
+            "sha256": "b5c88cdffc55000f432f0b43235a982b1f3593db7ad5ef8e0bbe0d9680ca73f7"
+          },
+          {
+            "name": "swift/CryptoTokenKit.swiftmodule/x86_64-apple-macos.swiftdoc",
+            "sha256": "8191a97d3ab0b3acc1b0c2082f7f49b14bbe8f8e886f5787291bf5db5c19acc9"
+          },
+          {
+            "name": "swift/CryptoTokenKit.swiftmodule/x86_64-apple-macos.swiftinterface",
+            "sha256": "074090fdf23c3637bba1d5d97dec48834549fc8c5da98affab677432b0509438"
+          },
+          {
+            "name": "swift/Darwin.swiftmodule/arm64e-apple-ios-macabi.swiftdoc",
+            "sha256": "a40e18133393286c4e12f97e6f6a788a02ac101f814142506673d57d2adfc5e4"
+          },
+          {
+            "name": "swift/Darwin.swiftmodule/arm64e-apple-ios-macabi.swiftinterface",
+            "sha256": "f0ed2a37ad056343b75be9ebea2970d219f181562e8b5dc670368f22e8eac3d4"
+          },
+          {
+            "name": "swift/Darwin.swiftmodule/arm64e-apple-macos.swiftdoc",
+            "sha256": "9b0cd9851bc655c5372c27f54c3412f44109ef49a055100f663e1b9b04e83cc1"
+          },
+          {
+            "name": "swift/Darwin.swiftmodule/arm64e-apple-macos.swiftinterface",
+            "sha256": "ee4302f3b31ba452761468a29b6b83fbc3a2f7dc425a6f613c92e5388e9600fc"
+          },
+          {
+            "name": "swift/Darwin.swiftmodule/x86_64-apple-ios-macabi.swiftdoc",
+            "sha256": "0eb70cd8a1a4227a1eee6c033c95ab0c5cbf3dc9f1e143cf14ef688fd82364ca"
+          },
+          {
+            "name": "swift/Darwin.swiftmodule/x86_64-apple-ios-macabi.swiftinterface",
+            "sha256": "1d63837f7a6ab2ee798f66162befd1e549e10a1f4884697133110d62ea7b957d"
+          },
+          {
+            "name": "swift/Darwin.swiftmodule/x86_64-apple-macos.swiftdoc",
+            "sha256": "b8e357d8a6a143150922fb4a21204c56d662980314987cd99d1aa5b7386483c3"
+          },
+          {
+            "name": "swift/Darwin.swiftmodule/x86_64-apple-macos.swiftinterface",
+            "sha256": "c006ae155155980a62ede0f1af1a3f390c9225c22a6bd1d94f1d87c75df74316"
+          },
+          {
+            "name": "swift/DataDetection.swiftmodule/arm64e-apple-ios-macabi.swiftdoc",
+            "sha256": "dd2692483b3919344b0d4f3715635454432cc5545e795c23d921c51839d529a3"
+          },
+          {
+            "name": "swift/DataDetection.swiftmodule/arm64e-apple-ios-macabi.swiftinterface",
+            "sha256": "434329c89ad21ec9639199437af1900435425137a2e989c9004a9ed3c71481d4"
+          },
+          {
+            "name": "swift/DataDetection.swiftmodule/arm64e-apple-macos.swiftdoc",
+            "sha256": "769204bc2b9aa3cd4c223d6d89345424dee0ec8c09ed9ac35f8e2b18d8df174e"
+          },
+          {
+            "name": "swift/DataDetection.swiftmodule/arm64e-apple-macos.swiftinterface",
+            "sha256": "c14d1c881322cb7b7205512fe8992e80eacffb89403f8425657148efb38acb62"
+          },
+          {
+            "name": "swift/DataDetection.swiftmodule/x86_64-apple-ios-macabi.swiftdoc",
+            "sha256": "d7ad48380378ccf45dbabb20dd061d7fb82455621342341a2947166da0c4b009"
+          },
+          {
+            "name": "swift/DataDetection.swiftmodule/x86_64-apple-ios-macabi.swiftinterface",
+            "sha256": "af9c38758a1af23ab57c043a3cd0c390f98e6522b9a4fe671e740885dd71f389"
+          },
+          {
+            "name": "swift/DataDetection.swiftmodule/x86_64-apple-macos.swiftdoc",
+            "sha256": "155163c4b6385f87ff416abacbdc2e65771d8a5ca04cb2a5476316d329cd15de"
+          },
+          {
+            "name": "swift/DataDetection.swiftmodule/x86_64-apple-macos.swiftinterface",
+            "sha256": "d12714aa20b3b5d7099165b93b9dbb5635bff7aa0d9d1434f71a619811799872"
+          },
+          {
+            "name": "swift/Dispatch.swiftmodule/arm64e-apple-ios-macabi.swiftdoc",
+            "sha256": "ed59074b92f6f31640371f0397bfdb8a44f4e2ee1df29ff29ac0931144d6f8a5"
+          },
+          {
+            "name": "swift/Dispatch.swiftmodule/arm64e-apple-ios-macabi.swiftinterface",
+            "sha256": "4de26b63c2fa3a1a7b4d200cf783467210e6791dc550e95ccdbe1e50aae1b5f8"
+          },
+          {
+            "name": "swift/Dispatch.swiftmodule/arm64e-apple-macos.swiftdoc",
+            "sha256": "251214ac48dbc626b6014479534fb5684f6f043a964b6aa9527f3fc12b507665"
+          },
+          {
+            "name": "swift/Dispatch.swiftmodule/arm64e-apple-macos.swiftinterface",
+            "sha256": "9545f3ed695792e492ac73c9bcb77337fe4aca0b9370b12d2c37162c13a2bc1a"
+          },
+          {
+            "name": "swift/Dispatch.swiftmodule/x86_64-apple-ios-macabi.swiftdoc",
+            "sha256": "adba575279669e23bd6bf3cd9c1d4fbfe243bf843c7f4c4ae29cda4e7734e1e1"
+          },
+          {
+            "name": "swift/Dispatch.swiftmodule/x86_64-apple-ios-macabi.swiftinterface",
+            "sha256": "c485636991a9739c1fda7d8209f66905427456b2f957762cef9cee38c04b22a2"
+          },
+          {
+            "name": "swift/Dispatch.swiftmodule/x86_64-apple-macos.swiftdoc",
+            "sha256": "2a4a90ebd2245be1f5ec2dfef556de47f1f38ab9571631bd832a69b42dd77240"
+          },
+          {
+            "name": "swift/Dispatch.swiftmodule/x86_64-apple-macos.swiftinterface",
+            "sha256": "bb4ec9864d96f19dddf2df9a02c6c6bc4b966248f2f6d45408adde9e166ce806"
+          },
+          {
+            "name": "swift/Distributed.swiftmodule/Distributed.opt.bitstream",
+            "sha256": "418dc0b3e6541f7d2bbb2cfacd8c145b75eac70aaead1b76cfd70570fd4d6e5d"
+          },
+          {
+            "name": "swift/Distributed.swiftmodule/arm64e-apple-macos.swiftdoc",
+            "sha256": "03daa5331063b2ce3d3b001ea1370648ea01382941461e5d77dd026fa65ec94a"
+          },
+          {
+            "name": "swift/Distributed.swiftmodule/arm64e-apple-macos.swiftinterface",
+            "sha256": "f4e7071e02fb47765f753f133990f7f58bf533b8ba58970875e56bbfe126b16a"
+          },
+          {
+            "name": "swift/Distributed.swiftmodule/x86_64-apple-macos.swiftdoc",
+            "sha256": "a5f9ab5759f621a83325abd23d8237969592cfa6f9d56f4ebe7d9c47d0de017d"
+          },
+          {
+            "name": "swift/Distributed.swiftmodule/x86_64-apple-macos.swiftinterface",
+            "sha256": "118f5fef96a84b41509fb1e3b290cad6dc536fbbdb0ce72c18b652868e2e75db"
+          },
+          {
+            "name": "swift/GLKit.swiftmodule/arm64e-apple-macos.swiftdoc",
+            "sha256": "964360ff023a081d85bb0885b3381d1a54ea0d0f889dd42866c76e7a8bab7941"
+          },
+          {
+            "name": "swift/GLKit.swiftmodule/arm64e-apple-macos.swiftinterface",
+            "sha256": "24f2fd79bcc97d0751737857f93030ffcbd2995d764288e0d5f6829a0fa02178"
+          },
+          {
+            "name": "swift/GLKit.swiftmodule/x86_64-apple-macos.swiftdoc",
+            "sha256": "49bebd271af56b3cb20a6250b663cf0d1e0237a14e6ff2643d05e7dd4401f850"
+          },
+          {
+            "name": "swift/GLKit.swiftmodule/x86_64-apple-macos.swiftinterface",
+            "sha256": "f1c348d1d351960f0adceab499d44b745259c814ec6318ebd572715372f545d0"
+          },
+          {
+            "name": "swift/GameplayKit.swiftmodule/arm64e-apple-macos.swiftdoc",
+            "sha256": "76d9afb5f4513200be72bcdbb8c3eb8bf507e330e20215e2cced8f1655de40c8"
+          },
+          {
+            "name": "swift/GameplayKit.swiftmodule/arm64e-apple-macos.swiftinterface",
+            "sha256": "0f1282be8d1e34d5291f49a9ef9a01c298b8802aafeacf6b01835f97675fba53"
+          },
+          {
+            "name": "swift/GameplayKit.swiftmodule/x86_64-apple-macos.swiftdoc",
+            "sha256": "cf98da04958ca6c3247d65a46b2c51c86884d3e3c58ca3ad493e597dba959fb3"
+          },
+          {
+            "name": "swift/GameplayKit.swiftmodule/x86_64-apple-macos.swiftinterface",
+            "sha256": "9697111d3e082828d6565f8ac26095ff546d4f3047a6937c0c9063331776ce3f"
+          },
+          {
+            "name": "swift/IOKit.swiftmodule/arm64e-apple-ios-macabi.swiftdoc",
+            "sha256": "de5d06765bffed6a4920584e290fe8f3d854a2c12388f8928048115fa321a02f"
+          },
+          {
+            "name": "swift/IOKit.swiftmodule/arm64e-apple-ios-macabi.swiftinterface",
+            "sha256": "1ca99d4a1cf8c2ba48113e874df23a6ba44b1706b2d60bdf09cec1e0c81b6849"
+          },
+          {
+            "name": "swift/IOKit.swiftmodule/arm64e-apple-macos.swiftdoc",
+            "sha256": "56287ce80a31610c749056e192ba04a9e280944a678aa807713fcc3090cc005f"
+          },
+          {
+            "name": "swift/IOKit.swiftmodule/arm64e-apple-macos.swiftinterface",
+            "sha256": "d46be438642c61d5474293eaf2cef7091aee5579f16b0937802d1cf49d6c3969"
+          },
+          {
+            "name": "swift/IOKit.swiftmodule/x86_64-apple-ios-macabi.swiftdoc",
+            "sha256": "62c38a0e17ab784b63bc0ecdb8ee23fe64c87c80b55b9074b5151675d7fc22da"
+          },
+          {
+            "name": "swift/IOKit.swiftmodule/x86_64-apple-ios-macabi.swiftinterface",
+            "sha256": "a0df457674d28c92f715d659eedd8d99614981ce579eec31f02a16255aa870a0"
+          },
+          {
+            "name": "swift/IOKit.swiftmodule/x86_64-apple-macos.swiftdoc",
+            "sha256": "6a56598162e5f31457fca781eecac56e55ab139774c29e65d481d82556b06ea6"
+          },
+          {
+            "name": "swift/IOKit.swiftmodule/x86_64-apple-macos.swiftinterface",
+            "sha256": "edf4fe671dfb7fdd189ca59b81778c8afc4c63c9ee69f088fa61df709ddba864"
+          },
+          {
+            "name": "swift/Intents.swiftmodule/arm64e-apple-ios-macabi.swiftdoc",
+            "sha256": "a9dd9b0dc625df801ce1b0e19a8cf1979012ea4e8ae908bc2c862dc3b563df16"
+          },
+          {
+            "name": "swift/Intents.swiftmodule/arm64e-apple-ios-macabi.swiftinterface",
+            "sha256": "b3abb00342e5e0f0a9a85a45050e2d5c87a74db4d2064b64b58f69d95c335911"
+          },
+          {
+            "name": "swift/Intents.swiftmodule/arm64e-apple-macos.swiftdoc",
+            "sha256": "2f3faf5d688546c3117c43bf403889e997a75336d623ae03c87415a9e6d95cdc"
+          },
+          {
+            "name": "swift/Intents.swiftmodule/arm64e-apple-macos.swiftinterface",
+            "sha256": "c1af01dce1a17bbe73ee5f0a68dedd88acf6483baccdd0c6579cf7e89121c968"
+          },
+          {
+            "name": "swift/Intents.swiftmodule/x86_64-apple-ios-macabi.swiftdoc",
+            "sha256": "1c75b146b9f289eaeea533b8ace68bc5b0ef614af2b044e7cf081c179d9ff6d7"
+          },
+          {
+            "name": "swift/Intents.swiftmodule/x86_64-apple-ios-macabi.swiftinterface",
+            "sha256": "7d085a839a532c7095d650ca089663f8e7b71efcf77caf649bccaa8e9a649b8e"
+          },
+          {
+            "name": "swift/Intents.swiftmodule/x86_64-apple-macos.swiftdoc",
+            "sha256": "08ed91bf042a3a04c1aae9b734f0400a016c1ea039462ee4f4c3f81dc60b2655"
+          },
+          {
+            "name": "swift/Intents.swiftmodule/x86_64-apple-macos.swiftinterface",
+            "sha256": "11afac715d01e89c511c7ea4cc6896a240f5522cba29d2718d10f798a3baa335"
+          },
+          {
+            "name": "swift/MLCompute.swiftmodule/arm64e-apple-ios-macabi.swiftdoc",
+            "sha256": "cbdfd94ce8f3d720ec8324a074d6031251472bd88a7d156f3fb4f48ddbf37955"
+          },
+          {
+            "name": "swift/MLCompute.swiftmodule/arm64e-apple-ios-macabi.swiftinterface",
+            "sha256": "4a179db082a6ca3107204ce005c2e930bff24c5ac1187a752fabfca603903543"
+          },
+          {
+            "name": "swift/MLCompute.swiftmodule/arm64e-apple-macos.swiftdoc",
+            "sha256": "7fcea60290702fcd6d7dd190c945efaa3a8d8e596a248ee14cdb6d0d76096665"
+          },
+          {
+            "name": "swift/MLCompute.swiftmodule/arm64e-apple-macos.swiftinterface",
+            "sha256": "1cc9351d416d299792b2c7bf84fa823b0a3d91b719048f1aeb0d7d297208d476"
+          },
+          {
+            "name": "swift/MLCompute.swiftmodule/x86_64-apple-ios-macabi.swiftdoc",
+            "sha256": "52d57d23a510e158c26c61b6a39deca34c5c1345931710bd1c4809dd02db177d"
+          },
+          {
+            "name": "swift/MLCompute.swiftmodule/x86_64-apple-ios-macabi.swiftinterface",
+            "sha256": "8a6c05be4822716c8228444cf1c07f6df454d0f7ed0c8139c904bdf54a07335b"
+          },
+          {
+            "name": "swift/MLCompute.swiftmodule/x86_64-apple-macos.swiftdoc",
+            "sha256": "8fc6451467e7962d8c5c2fc75fe5200eae92d2f7701dae2ad0e4af23f080bfcc"
+          },
+          {
+            "name": "swift/MLCompute.swiftmodule/x86_64-apple-macos.swiftinterface",
+            "sha256": "341b49d433b947f6144b376faf57fa34b9504dc575fd637a10b27898fc87f10c"
+          },
+          {
+            "name": "swift/MapKit.swiftmodule/arm64e-apple-macos.swiftdoc",
+            "sha256": "d0b8c8a26678626e8bb1828848d65f78d0eaec639725ed0a4220439d16d3620c"
+          },
+          {
+            "name": "swift/MapKit.swiftmodule/arm64e-apple-macos.swiftinterface",
+            "sha256": "3f8d20a41735dbcbbd31192893c9cd59dfd062c68cc6358a369dc5a2c4fc4ffe"
+          },
+          {
+            "name": "swift/MapKit.swiftmodule/x86_64-apple-macos.swiftdoc",
+            "sha256": "9ff426ba545faac0b2059dab69d7b1a97f0218e43ae3b869c15dbf6ba438e9dc"
+          },
+          {
+            "name": "swift/MapKit.swiftmodule/x86_64-apple-macos.swiftinterface",
+            "sha256": "7e500fd080eb42bdd391d65e55a2bbaa9d5ceabd731ca6181af45e82b74989dd"
+          },
+          {
+            "name": "swift/Metal.swiftmodule/arm64e-apple-ios-macabi.swiftdoc",
+            "sha256": "cc9a3f59475f152cf8136bb57d82e97c11cd8442d4fe99e1e9241601aff1c12a"
+          },
+          {
+            "name": "swift/Metal.swiftmodule/arm64e-apple-ios-macabi.swiftinterface",
+            "sha256": "d2c0ca5fca4043476fd508fe01510f34f41b39731a37de510f9da2986164aff1"
+          },
+          {
+            "name": "swift/Metal.swiftmodule/arm64e-apple-macos.swiftdoc",
+            "sha256": "dd2868d811183770a13858e2088c9d0203520e6a20ca07a81a7b016bcbd970f1"
+          },
+          {
+            "name": "swift/Metal.swiftmodule/arm64e-apple-macos.swiftinterface",
+            "sha256": "e58c432b1169865ab45dc27b13ff1110cc569d19727d0b0ecbac82e8a9cc86d0"
+          },
+          {
+            "name": "swift/Metal.swiftmodule/x86_64-apple-ios-macabi.swiftdoc",
+            "sha256": "5ff1e721edd05699de1763416f1516548ff8b7477102076aa496262e564aa5ef"
+          },
+          {
+            "name": "swift/Metal.swiftmodule/x86_64-apple-ios-macabi.swiftinterface",
+            "sha256": "17a0e5dd779e3598a5dac9cc11554cf95b66a0089fd38e8cefaae7254fe51228"
+          },
+          {
+            "name": "swift/Metal.swiftmodule/x86_64-apple-macos.swiftdoc",
+            "sha256": "c8ae4906cf831bd5e2f9ed6dc8c3f3942ba04d6ba7234ac5ee66fa748fe9e3a3"
+          },
+          {
+            "name": "swift/Metal.swiftmodule/x86_64-apple-macos.swiftinterface",
+            "sha256": "22f080c1da8abf84d08102897167e82a7d42b874725b8280487b1f4e1537e927"
+          },
+          {
+            "name": "swift/MetalKit.swiftmodule/arm64e-apple-macos.swiftdoc",
+            "sha256": "ad34bac81380ab795c209c8c354ba7af6a95eea3539d3f27b53af1ee0e294b6e"
+          },
+          {
+            "name": "swift/MetalKit.swiftmodule/arm64e-apple-macos.swiftinterface",
+            "sha256": "a1df7f826f12ed82d232e7a843ab7d7914d69b3fd4dfab0e551b34276df821b2"
+          },
+          {
+            "name": "swift/MetalKit.swiftmodule/x86_64-apple-macos.swiftdoc",
+            "sha256": "87ded8e0155aa4b9d298a86610d7cd3f1b76d4eb3c43b23f164e12a056d91d15"
+          },
+          {
+            "name": "swift/MetalKit.swiftmodule/x86_64-apple-macos.swiftinterface",
+            "sha256": "5b455be39da274eaa57d23a9f5b489f8cc313f7eb02c9eb2918b042eec0a09cf"
+          },
+          {
+            "name": "swift/MetricKit.swiftmodule/arm64e-apple-ios-macabi.swiftdoc",
+            "sha256": "ccf20bf04e869b6c2075839870ee7edbf3de26734431befc935a613b3d7ba6b3"
+          },
+          {
+            "name": "swift/MetricKit.swiftmodule/arm64e-apple-ios-macabi.swiftinterface",
+            "sha256": "5ddfd86d7e708b43f7f05ea9648ae59586546fa962db20a215e55e975f5a7bff"
+          },
+          {
+            "name": "swift/MetricKit.swiftmodule/arm64e-apple-macos.swiftdoc",
+            "sha256": "50840c48277a2003ca1c290b7a67e63053f736b132f7b29fd84faed5ae1c2f7b"
+          },
+          {
+            "name": "swift/MetricKit.swiftmodule/arm64e-apple-macos.swiftinterface",
+            "sha256": "df70372000aad7478d3ccaa0aa9a598dcbed7f34951566488505501c0cac4604"
+          },
+          {
+            "name": "swift/MetricKit.swiftmodule/x86_64-apple-ios-macabi.swiftdoc",
+            "sha256": "b9e6feefc7cbda7c7790c5adfc7166dd4505a7c322d4b699ef091d8a0d96318b"
+          },
+          {
+            "name": "swift/MetricKit.swiftmodule/x86_64-apple-ios-macabi.swiftinterface",
+            "sha256": "bc11da705a6bebdc3cfaf5dec077fe88da67d81f885246740073dd4d9fb6cfde"
+          },
+          {
+            "name": "swift/MetricKit.swiftmodule/x86_64-apple-macos.swiftdoc",
+            "sha256": "f3a4edb018a85ec3dd1f46f77e915b04363b2cb61f1599a87125450d38f8e256"
+          },
+          {
+            "name": "swift/MetricKit.swiftmodule/x86_64-apple-macos.swiftinterface",
+            "sha256": "71675096ff7fcfbd4ccff1a5d4199619e5248e2fbc70cb75f8f7ea725f33113f"
+          },
+          {
+            "name": "swift/ModelIO.swiftmodule/arm64e-apple-ios-macabi.swiftdoc",
+            "sha256": "24ae101a07da29c0366658c5e7101e27325c91576a71705a5624d1c1dd7c3c4a"
+          },
+          {
+            "name": "swift/ModelIO.swiftmodule/arm64e-apple-ios-macabi.swiftinterface",
+            "sha256": "09fd4c902e7bd616c6b35cd41befc2d2dafefb54f7cffde68b28d5a2b218ac6d"
+          },
+          {
+            "name": "swift/ModelIO.swiftmodule/arm64e-apple-macos.swiftdoc",
+            "sha256": "a1f59185b48920c249029b456652f9d05c024a6700a6deb3ee24e2a97658140e"
+          },
+          {
+            "name": "swift/ModelIO.swiftmodule/arm64e-apple-macos.swiftinterface",
+            "sha256": "a467d6a75774e1c1d4b8aa4affb55351e4f1a97f2378ee6955d9481970766836"
+          },
+          {
+            "name": "swift/ModelIO.swiftmodule/x86_64-apple-ios-macabi.swiftdoc",
+            "sha256": "3f498dddbc1f1b8e5f5347c1912c19f1ab9a82256ace367543b009d5285c473f"
+          },
+          {
+            "name": "swift/ModelIO.swiftmodule/x86_64-apple-ios-macabi.swiftinterface",
+            "sha256": "cd92c98a221b8576655ef1f14ee3f995ccae55c448d3751a825f09c56f46e9a8"
+          },
+          {
+            "name": "swift/ModelIO.swiftmodule/x86_64-apple-macos.swiftdoc",
+            "sha256": "ab075c461fc79580c36c4a35946ce785a1a7308f6be40ded8498ec7fb64db538"
+          },
+          {
+            "name": "swift/ModelIO.swiftmodule/x86_64-apple-macos.swiftinterface",
+            "sha256": "52c602781f40463ff09e4c9b4f883c723fd180625ea42355699efe9d99072183"
+          },
+          {
+            "name": "swift/NaturalLanguage.swiftmodule/arm64e-apple-ios-macabi.swiftdoc",
+            "sha256": "eca938571b0fcb5467e511aaabad96453192805905464000b935987a6b8c779e"
+          },
+          {
+            "name": "swift/NaturalLanguage.swiftmodule/arm64e-apple-ios-macabi.swiftinterface",
+            "sha256": "5c78be761b41513a721aee26c8148fb707e42d617d648dc0bce6bdd7a58c6119"
+          },
+          {
+            "name": "swift/NaturalLanguage.swiftmodule/arm64e-apple-macos.swiftdoc",
+            "sha256": "1356e4a71b06b29c6d175df89aeacb3af8d6b32670248245e1008cf40187c46d"
+          },
+          {
+            "name": "swift/NaturalLanguage.swiftmodule/arm64e-apple-macos.swiftinterface",
+            "sha256": "21320d2fac70d32cf99bba91ee3fff8f45d03497b413bae4278da98687df6a55"
+          },
+          {
+            "name": "swift/NaturalLanguage.swiftmodule/x86_64-apple-ios-macabi.swiftdoc",
+            "sha256": "2c54541ccd4dadd47a6027d0a0fd42c8acd9a5e4e2bccec4f0cbbf3d8707a6fd"
+          },
+          {
+            "name": "swift/NaturalLanguage.swiftmodule/x86_64-apple-ios-macabi.swiftinterface",
+            "sha256": "63d43a946f69c2b6af03919e28e7834a024eaa993fb56f4e2db12c21852cde33"
+          },
+          {
+            "name": "swift/NaturalLanguage.swiftmodule/x86_64-apple-macos.swiftdoc",
+            "sha256": "af7f84dccbdb0cfc3dda3e71364852d55132506b0512c81a40e4ca8659d73762"
+          },
+          {
+            "name": "swift/NaturalLanguage.swiftmodule/x86_64-apple-macos.swiftinterface",
+            "sha256": "1a50d075bd7ac1482908b91b90d7279e5617f73703535fc9643a4d2b2460197a"
+          },
+          {
+            "name": "swift/NearbyInteraction.swiftmodule/arm64e-apple-ios-macabi.swiftdoc",
+            "sha256": "3122c9994f96b8fbda97dc948b332aa1718c0dfca92028618d31fb2a15574750"
+          },
+          {
+            "name": "swift/NearbyInteraction.swiftmodule/arm64e-apple-ios-macabi.swiftinterface",
+            "sha256": "b21c8f6e860c7235d0cc2c6ca5e21fce1d649c36b7ff0e57a2daca06e5d8b1a8"
+          },
+          {
+            "name": "swift/NearbyInteraction.swiftmodule/arm64e-apple-macos.swiftdoc",
+            "sha256": "822fd75c3ed8456e7d55cc2836f0b10656e82d7171af5e6cb932c1f9727c4faf"
+          },
+          {
+            "name": "swift/NearbyInteraction.swiftmodule/arm64e-apple-macos.swiftinterface",
+            "sha256": "f6503f86b2c8885c74496f9c36654618dbf69bfaa92b7164aad2f6264c9ea73e"
+          },
+          {
+            "name": "swift/NearbyInteraction.swiftmodule/x86_64-apple-ios-macabi.swiftdoc",
+            "sha256": "afff95598f7425bcad93ed5419b6c624d6f90820f255135079938e5b4a592656"
+          },
+          {
+            "name": "swift/NearbyInteraction.swiftmodule/x86_64-apple-ios-macabi.swiftinterface",
+            "sha256": "57175ee8bd46322234ad5141c3b665353e282ebffa8d77d61f32b50d18ca37fc"
+          },
+          {
+            "name": "swift/NearbyInteraction.swiftmodule/x86_64-apple-macos.swiftdoc",
+            "sha256": "fed4bc879e61a35ba725799c5157712e0ee194c74593730a720206245251a244"
+          },
+          {
+            "name": "swift/NearbyInteraction.swiftmodule/x86_64-apple-macos.swiftinterface",
+            "sha256": "0dae287753fae2670803256bd3630cfb9433d698a67ccb831ed6130edcb01994"
+          },
+          {
+            "name": "swift/OSLog.swiftmodule/arm64e-apple-ios-macabi.swiftdoc",
+            "sha256": "f4f1b6179ad41f3e767f6d2bf74712b23057641461fd53542c2a49147cfca275"
+          },
+          {
+            "name": "swift/OSLog.swiftmodule/arm64e-apple-ios-macabi.swiftinterface",
+            "sha256": "d2d415a858baf168b2a92206b77902a9ae447fe67573cb7d1ccba4e4db4bdb82"
+          },
+          {
+            "name": "swift/OSLog.swiftmodule/arm64e-apple-macos.swiftdoc",
+            "sha256": "8ab13831cb6d808cc1a20ecc6d6b795d40751ab13077a772fd2ba8962e6948da"
+          },
+          {
+            "name": "swift/OSLog.swiftmodule/arm64e-apple-macos.swiftinterface",
+            "sha256": "ea1ec6b7fe44a97e7cc6c212afe6f133ea5bc2ceb75ac63eaf00952283759054"
+          },
+          {
+            "name": "swift/OSLog.swiftmodule/x86_64-apple-ios-macabi.swiftdoc",
+            "sha256": "bafc5fe5e86f8436c2e987431d22b44b4978b4135b1daed0e5f925e020db7223"
+          },
+          {
+            "name": "swift/OSLog.swiftmodule/x86_64-apple-ios-macabi.swiftinterface",
+            "sha256": "a0ff72515b59fbf3da0b50dd632cf3cb60e1d7cf0a5fe5fcc2b23c61ec20dfbf"
+          },
+          {
+            "name": "swift/OSLog.swiftmodule/x86_64-apple-macos.swiftdoc",
+            "sha256": "196198ea72c805c7acee1a1ef4746bb3f9b983bb3547967c0e455cf56f2276a6"
+          },
+          {
+            "name": "swift/OSLog.swiftmodule/x86_64-apple-macos.swiftinterface",
+            "sha256": "cbd81df8611d956386fd1bc15c8fa8b850ec8ec7af54177633214671ed0ce2eb"
+          },
+          {
+            "name": "swift/ObjectiveC.swiftmodule/arm64e-apple-ios-macabi.swiftdoc",
+            "sha256": "c484c366ee2aee352105efb189c6122a1215a54a7f40196a8e2ffb3e4df08a82"
+          },
+          {
+            "name": "swift/ObjectiveC.swiftmodule/arm64e-apple-ios-macabi.swiftinterface",
+            "sha256": "5f88a3b6d4e8a01f3ce38ee0f0960a537fa6e44784dab52d9532254d1813da60"
+          },
+          {
+            "name": "swift/ObjectiveC.swiftmodule/arm64e-apple-macos.swiftdoc",
+            "sha256": "b68e73f8e65e7143d28ab8581f427717f63587f7d3f131d111cfad931883e2e6"
+          },
+          {
+            "name": "swift/ObjectiveC.swiftmodule/arm64e-apple-macos.swiftinterface",
+            "sha256": "f47cdc0126d1eca0885173c7f732592b553edb651b76ee9764c700daa30cc577"
+          },
+          {
+            "name": "swift/ObjectiveC.swiftmodule/x86_64-apple-ios-macabi.swiftdoc",
+            "sha256": "abeed20da7ec5b1a36ae60427406bac1d7c1248c176c07ca385fb9792f9c7294"
+          },
+          {
+            "name": "swift/ObjectiveC.swiftmodule/x86_64-apple-ios-macabi.swiftinterface",
+            "sha256": "cb2f746adb910b85937766a69c0a579972f67e728f037567198dc8b077012a20"
+          },
+          {
+            "name": "swift/ObjectiveC.swiftmodule/x86_64-apple-macos.swiftdoc",
+            "sha256": "578ae47633f7d8779b44159d488746cc630e668de25a556fcb83a112829f3067"
+          },
+          {
+            "name": "swift/ObjectiveC.swiftmodule/x86_64-apple-macos.swiftinterface",
+            "sha256": "e33e4ac0b183b3f7798f435edac8b0f9618b3c4b994628d2df98c2226349554b"
+          },
+          {
+            "name": "swift/Observation.swiftmodule/Observation.opt.bitstream",
+            "sha256": "69b69d59bbb0d7ff0eefad34f40d8f2c929eb669e681681295d9b626448b79ac"
+          },
+          {
+            "name": "swift/Observation.swiftmodule/arm64e-apple-macos.swiftdoc",
+            "sha256": "21b18a40328e87fbf9c75c03c26007f4a993d2580134ee597d03768f3ddc9189"
+          },
+          {
+            "name": "swift/Observation.swiftmodule/arm64e-apple-macos.swiftinterface",
+            "sha256": "02211446241591c3e00a0fe7af594d43e6d34e6c06901d5b161aaa348107622e"
+          },
+          {
+            "name": "swift/Observation.swiftmodule/x86_64-apple-macos.swiftdoc",
+            "sha256": "857d54dc7c1bd80590907d9cd47a59add9a6000b97120456c0b4849f2f3d3ca6"
+          },
+          {
+            "name": "swift/Observation.swiftmodule/x86_64-apple-macos.swiftinterface",
+            "sha256": "9fb3b496cde39279dd47ad20438e41939edf544d8259a16a4ce7ba44886eb336"
+          },
+          {
+            "name": "swift/OpenCL.swiftmodule/arm64e-apple-ios-macabi.swiftdoc",
+            "sha256": "aa5ff9b52c19277a17a37d7ff5bcd37e249c1f920f0a19d83fa370ddeaac8fcf"
+          },
+          {
+            "name": "swift/OpenCL.swiftmodule/arm64e-apple-ios-macabi.swiftinterface",
+            "sha256": "2f0ba53c2c154a8f6d0a0d4f16544759c301c9576dc784bb28ef9d6ed52fe8d9"
+          },
+          {
+            "name": "swift/OpenCL.swiftmodule/arm64e-apple-macos.swiftdoc",
+            "sha256": "498a0e74ce2488a0870737c1bbc3150e58e9ce4f120cd569c1885b9506788856"
+          },
+          {
+            "name": "swift/OpenCL.swiftmodule/arm64e-apple-macos.swiftinterface",
+            "sha256": "3fe1f1124a138de74506926e001feedcf86eb9543cef8e1672911aff0518e2af"
+          },
+          {
+            "name": "swift/OpenCL.swiftmodule/x86_64-apple-ios-macabi.swiftdoc",
+            "sha256": "2ff1d42f40de882ab6d1ab5b228618c6c348cdaea0b41e64e757ebed26d771a8"
+          },
+          {
+            "name": "swift/OpenCL.swiftmodule/x86_64-apple-ios-macabi.swiftinterface",
+            "sha256": "81b0a174f0609b2b651af8bcf3bed3b407475539bdc76d2e40840f4e21289f85"
+          },
+          {
+            "name": "swift/OpenCL.swiftmodule/x86_64-apple-macos.swiftdoc",
+            "sha256": "9b55210d85e05ad4f335693b6fa469b6d68189b48d6969968928eb347fff3f8f"
+          },
+          {
+            "name": "swift/OpenCL.swiftmodule/x86_64-apple-macos.swiftinterface",
+            "sha256": "10962ec6c5e676641ddd51c6658f6b22dc588aeaecf7c8f490cf4d9dbf6c7676"
+          },
+          {
+            "name": "swift/PassKit.swiftmodule/arm64e-apple-macos.swiftdoc",
+            "sha256": "1e73c826848c830f25ff8e643b795752374cfa90ca7f8cd329e901bc843f5b98"
+          },
+          {
+            "name": "swift/PassKit.swiftmodule/arm64e-apple-macos.swiftinterface",
+            "sha256": "6444bfef0c0bf4fcb616a0b88a2755594a88a3fc60e098831a0bd803aaed1040"
+          },
+          {
+            "name": "swift/PassKit.swiftmodule/x86_64-apple-macos.swiftdoc",
+            "sha256": "fbca08fe8d700212e6861d1c70f11b649fee83669706f8fcb3cb902180dff4bb"
+          },
+          {
+            "name": "swift/PassKit.swiftmodule/x86_64-apple-macos.swiftinterface",
+            "sha256": "6336d5d406700c68cc2dc0fe13df418914310351a1fbce47bed0e2c3bc582c77"
+          },
+          {
+            "name": "swift/QuartzCore.swiftmodule/arm64e-apple-ios-macabi.swiftdoc",
+            "sha256": "892635022e476609b236d21241b3165a2597cd86277aa45154a9e2c4c3ac0454"
+          },
+          {
+            "name": "swift/QuartzCore.swiftmodule/arm64e-apple-ios-macabi.swiftinterface",
+            "sha256": "7c72b79405ad1d7e4a48d1cb9d3cd95d573b1a391ddb1eff3d7ef15c36eba23e"
+          },
+          {
+            "name": "swift/QuartzCore.swiftmodule/arm64e-apple-macos.swiftdoc",
+            "sha256": "c488828fe69fe8cdae5eb89554f70b6fd4c174d4332182ec69e8d78dda33490b"
+          },
+          {
+            "name": "swift/QuartzCore.swiftmodule/arm64e-apple-macos.swiftinterface",
+            "sha256": "a58fd6b37ef478c46e70fd2a838f3a54cbda5faba045d58ef9b9587000cf1f69"
+          },
+          {
+            "name": "swift/QuartzCore.swiftmodule/x86_64-apple-ios-macabi.swiftdoc",
+            "sha256": "4074540d470c3a5ee131f911f4388bf0b54e7b7b706574c513e51894c2a5178b"
+          },
+          {
+            "name": "swift/QuartzCore.swiftmodule/x86_64-apple-ios-macabi.swiftinterface",
+            "sha256": "4eb0d2bdc3e38416420e0789142032809c0c8fcc44cf7b5ffa3bd1c9ff206a12"
+          },
+          {
+            "name": "swift/QuartzCore.swiftmodule/x86_64-apple-macos.swiftdoc",
+            "sha256": "fba34c1de21173189880954e8851859a41ed672211e318ec23092822570f6854"
+          },
+          {
+            "name": "swift/QuartzCore.swiftmodule/x86_64-apple-macos.swiftinterface",
+            "sha256": "7f3d5fdf6b0036ec875a7fe1fc41c1f117bb7f9857d804087c139cf86ebdb5d0"
+          },
+          {
+            "name": "swift/QuickLookUI.swiftmodule/arm64e-apple-macos.swiftdoc",
+            "sha256": "a701bbf1085735d6c3fb2d793970047c1782a01f0c520658e4a27a95dcabc793"
+          },
+          {
+            "name": "swift/QuickLookUI.swiftmodule/arm64e-apple-macos.swiftinterface",
+            "sha256": "468cc53eda4592b3b4fddafb1f41a0bae6fd7669621ab21e3816fc8a234129c7"
+          },
+          {
+            "name": "swift/QuickLookUI.swiftmodule/x86_64-apple-macos.swiftdoc",
+            "sha256": "726bd9ecb7f59b2869fdb3c90bde13dbd8c7bd789f13f4ff1de0c8b349a3ebdc"
+          },
+          {
+            "name": "swift/QuickLookUI.swiftmodule/x86_64-apple-macos.swiftinterface",
+            "sha256": "e72f7d4c3877a6e2532363616a2bde27995ea3c19597fb6472c8e157bb081f56"
+          },
+          {
+            "name": "swift/RegexBuilder.swiftmodule/RegexBuilder.opt.bitstream",
+            "sha256": "96204531d03c185a9cc128f43386dc44b054cd1ec1061f15c01120b35a9e7ad4"
+          },
+          {
+            "name": "swift/RegexBuilder.swiftmodule/arm64e-apple-macos.swiftdoc",
+            "sha256": "67cc8be8d42246ad668e9d3e951dcb59806e1f2f4e83bc025f6b2c01610376b0"
+          },
+          {
+            "name": "swift/RegexBuilder.swiftmodule/arm64e-apple-macos.swiftinterface",
+            "sha256": "f547c3df052e5bbf081dac38343207ac5cbb831265cddf0500f820beba92476f"
+          },
+          {
+            "name": "swift/RegexBuilder.swiftmodule/x86_64-apple-macos.swiftdoc",
+            "sha256": "7584ed326f1e44da10343574dbc2d712249fef3992984b95a9c96938c32c2730"
+          },
+          {
+            "name": "swift/RegexBuilder.swiftmodule/x86_64-apple-macos.swiftinterface",
+            "sha256": "0b0a0b851a6632c9924825a0ffc6e18e18c96ae07c8c2cb1377a10144d5c9e0c"
+          },
+          {
+            "name": "swift/SafariServices.swiftmodule/arm64e-apple-macos.swiftdoc",
+            "sha256": "a4581e7553722ddf681081d6b6eb13dd02b20b8040a7b9b884ccdf362d064c7b"
+          },
+          {
+            "name": "swift/SafariServices.swiftmodule/arm64e-apple-macos.swiftinterface",
+            "sha256": "379a9256a60c59309840d97be5316ed43f51acfa8bc48afc370b57e3f14a6711"
+          },
+          {
+            "name": "swift/SafariServices.swiftmodule/x86_64-apple-macos.swiftdoc",
+            "sha256": "12a463f8b1f91b752867c9221db9428b1924f6b6d11044f48e0d07f9d08ce855"
+          },
+          {
+            "name": "swift/SafariServices.swiftmodule/x86_64-apple-macos.swiftinterface",
+            "sha256": "d3c58ca88bf3bb9c0369d70ed30723e8a510e6f357ef4256503d8a4b7ce29057"
+          },
+          {
+            "name": "swift/SceneKit.swiftmodule/arm64e-apple-macos.swiftdoc",
+            "sha256": "0257d7ab96d15adaed1c8e379d49ee1414d9cde21fb2fc980e80c46434884130"
+          },
+          {
+            "name": "swift/SceneKit.swiftmodule/arm64e-apple-macos.swiftinterface",
+            "sha256": "2013edb0aac714b1ca06d72cbcfd04eac57a7bca88c36f22108e694038d885b1"
+          },
+          {
+            "name": "swift/SceneKit.swiftmodule/x86_64-apple-macos.swiftdoc",
+            "sha256": "f966c905956d77bc82c65d87407eea73beae3f73c62997e6f40e426d1cd401eb"
+          },
+          {
+            "name": "swift/SceneKit.swiftmodule/x86_64-apple-macos.swiftinterface",
+            "sha256": "7c100690311e1538e181fa0c78198fb2b2086fb0f85a920c5ae29f116ad939de"
+          },
+          {
+            "name": "swift/Spatial.swiftmodule/arm64e-apple-ios-macabi.swiftdoc",
+            "sha256": "4b7a6e83e385e9a935afe551be5f6432bc2dc32956f8fe1f99b7e34d47c90771"
+          },
+          {
+            "name": "swift/Spatial.swiftmodule/arm64e-apple-ios-macabi.swiftinterface",
+            "sha256": "9fd18f68ef0e74dd5b822181d84fa9fe53f830a0c5394f0390acd8d2abda4364"
+          },
+          {
+            "name": "swift/Spatial.swiftmodule/arm64e-apple-macos.swiftdoc",
+            "sha256": "d50045bedd8c0bdede0775c08584cfce377a4c3cfc25071678893bb669e90561"
+          },
+          {
+            "name": "swift/Spatial.swiftmodule/arm64e-apple-macos.swiftinterface",
+            "sha256": "8b22c8e7b4b49e0f55a4cdd5010e5bd1f4af6ce55e02f426bf41142d26fcbd92"
+          },
+          {
+            "name": "swift/Spatial.swiftmodule/x86_64-apple-ios-macabi.swiftdoc",
+            "sha256": "883a5a90637cc4199c0307dd635a006107538045675101049282d812ce509395"
+          },
+          {
+            "name": "swift/Spatial.swiftmodule/x86_64-apple-ios-macabi.swiftinterface",
+            "sha256": "eaa969555ef1269c748f9a476b3f9669755fad115455fc45c7786fb59d9fa3b3"
+          },
+          {
+            "name": "swift/Spatial.swiftmodule/x86_64-apple-macos.swiftdoc",
+            "sha256": "5ac42cb32a7c24ab6c7ebd07a2d66c92b414f68b9bdc4005dcaeeb6bb390fd73"
+          },
+          {
+            "name": "swift/Spatial.swiftmodule/x86_64-apple-macos.swiftinterface",
+            "sha256": "3f0a1341b819aae31679d8bf34da89e66793460124b50408a392b58a43fa0d2a"
+          },
+          {
+            "name": "swift/SpriteKit.swiftmodule/arm64e-apple-macos.swiftdoc",
+            "sha256": "9efc9c034cc597f15454ed266f0d4a467614c3ebf3ee97fa93b1c6a54a655e93"
+          },
+          {
+            "name": "swift/SpriteKit.swiftmodule/arm64e-apple-macos.swiftinterface",
+            "sha256": "520a5ae2c99996079d1f0d845cc7e2552ffe491549492ad68a6c28bbf5cd4468"
+          },
+          {
+            "name": "swift/SpriteKit.swiftmodule/x86_64-apple-macos.swiftdoc",
+            "sha256": "8f7a24cc74c9c424ca565dc37eb495cef10406583fb2174bb6152a7ef622062b"
+          },
+          {
+            "name": "swift/SpriteKit.swiftmodule/x86_64-apple-macos.swiftinterface",
+            "sha256": "9ebedf0708c4a8330f51391a6b5595dba5612c19ed13a8dda385fb15ed7ab90f"
+          },
+          {
+            "name": "swift/Swift.swiftmodule/Swift.opt.bitstream",
+            "sha256": "1c96322e80822d4f5024265ee0c5e9b7ab8142918bb31ac13f24bb0bc609beef"
+          },
+          {
+            "name": "swift/Swift.swiftmodule/arm64e-apple-macos.swiftdoc",
+            "sha256": "35021ce07b4be2ac9ff112b6d7aba5d38d8af36f67522d41dfed1dfe13dd8107"
+          },
+          {
+            "name": "swift/Swift.swiftmodule/arm64e-apple-macos.swiftinterface",
+            "sha256": "cfa6281c18224ddc20de4e3adbd5be91804d975377ae7a81b7abb71d0da7f8a8"
+          },
+          {
+            "name": "swift/Swift.swiftmodule/x86_64-apple-macos.swiftdoc",
+            "sha256": "650e510964b2852b7b1968211c1c7f366af1b2b4a8421c81e96e25b278edf246"
+          },
+          {
+            "name": "swift/Swift.swiftmodule/x86_64-apple-macos.swiftinterface",
+            "sha256": "12be186a1716c77b549ab74374d39db7a8f93bf2eec862e56e50bd602533d168"
+          },
+          {
+            "name": "swift/SwiftOnoneSupport.swiftmodule/SwiftOnoneSupport.opt.bitstream",
+            "sha256": "90bd0a7cc6829dd1fb5ea7fe7a05e3d5905875f0ef9aa8766c914df290cbbd0d"
+          },
+          {
+            "name": "swift/SwiftOnoneSupport.swiftmodule/arm64e-apple-macos.swiftdoc",
+            "sha256": "ff22798dbc0659641466df9c5600430308ed17cf8f6075daf514c3ea0053cbc2"
+          },
+          {
+            "name": "swift/SwiftOnoneSupport.swiftmodule/arm64e-apple-macos.swiftinterface",
+            "sha256": "72df850f7e7f21430917c3bf2ba05424c0a62a3dfe1b8442f28616b59781f8d0"
+          },
+          {
+            "name": "swift/SwiftOnoneSupport.swiftmodule/x86_64-apple-macos.swiftdoc",
+            "sha256": "3dea9617f67999eab7d03ce3b48d4a186d0c9e73681f81cf06d4112360ee9dc8"
+          },
+          {
+            "name": "swift/SwiftOnoneSupport.swiftmodule/x86_64-apple-macos.swiftinterface",
+            "sha256": "f264ff675e9cc495d2c65c96eb5af9dcdf8d22eda8d5f1cb1ecdcdc78b297cda"
+          },
+          {
+            "name": "swift/Synchronization.swiftmodule/Synchronization.opt.bitstream",
+            "sha256": "5bd15fc3fa71a0c68d32b15334f7394465c7fae90f7ac1b41b00af7c07e32216"
+          },
+          {
+            "name": "swift/Synchronization.swiftmodule/arm64e-apple-macos.swiftdoc",
+            "sha256": "a9be867d830aaa64e241ce2f67b048817759503ae15a4208892f494455fa3961"
+          },
+          {
+            "name": "swift/Synchronization.swiftmodule/arm64e-apple-macos.swiftinterface",
+            "sha256": "4b470c5abcd95301a08ce138915c08e10aba992d20fabb5aa323c514f6d31051"
+          },
+          {
+            "name": "swift/Synchronization.swiftmodule/x86_64-apple-macos.swiftdoc",
+            "sha256": "617c739ba59dc03a4127928f9960cd1f7954479343c191367fd66aa08707c8a2"
+          },
+          {
+            "name": "swift/Synchronization.swiftmodule/x86_64-apple-macos.swiftinterface",
+            "sha256": "07baea7f814db62b230f5060787719edd989e5977e0e16edd6312769b31b2f9b"
+          },
+          {
+            "name": "swift/System.swiftmodule/arm64e-apple-ios-macabi.swiftdoc",
+            "sha256": "d7ad19f95827d30730b1f538a5eae90dbd2cffe6b5469b8fe4e50141d3185f54"
+          },
+          {
+            "name": "swift/System.swiftmodule/arm64e-apple-ios-macabi.swiftinterface",
+            "sha256": "0935eb65b99b86e7b5153fe9c618f647a1262776c6f258cacf23f3e3ff99065c"
+          },
+          {
+            "name": "swift/System.swiftmodule/arm64e-apple-macos.swiftdoc",
+            "sha256": "1a81e5907f4e85094724ba3591792eb217cb4af662742cb0c76dd3ec86c47be2"
+          },
+          {
+            "name": "swift/System.swiftmodule/arm64e-apple-macos.swiftinterface",
+            "sha256": "bbd6b149bd7baf567878d4748b3817ac693ec5268011844de059a6059631e41f"
+          },
+          {
+            "name": "swift/System.swiftmodule/x86_64-apple-ios-macabi.swiftdoc",
+            "sha256": "4e3c90815346af823d982a1e9412be3e3f9ddf94096d33a4fe48d688ef45ef31"
+          },
+          {
+            "name": "swift/System.swiftmodule/x86_64-apple-ios-macabi.swiftinterface",
+            "sha256": "8e44f8b377157ed8e702a91c4715b2040c2dc19536674a1ec667201c54dd031c"
+          },
+          {
+            "name": "swift/System.swiftmodule/x86_64-apple-macos.swiftdoc",
+            "sha256": "765d2069f9c56aa15b3687cb522dbde1553cfcd402c37e0c1b6a8790f69d811c"
+          },
+          {
+            "name": "swift/System.swiftmodule/x86_64-apple-macos.swiftinterface",
+            "sha256": "e9f2345b76e40fb10bd04e435cf061b3a94015fcfae0d84adbe2a300b006ad27"
+          },
+          {
+            "name": "swift/UniformTypeIdentifiers.swiftmodule/arm64e-apple-ios-macabi.swiftdoc",
+            "sha256": "adf958f4bff5fb0f0071ae5f3dc9d93e33c21d69208cc5bfe98cd9954e286c3a"
+          },
+          {
+            "name": "swift/UniformTypeIdentifiers.swiftmodule/arm64e-apple-ios-macabi.swiftinterface",
+            "sha256": "4f687821a197bd7e2dd08713cef17d15a62bfb10192c661b9e5f82010b7e6dac"
+          },
+          {
+            "name": "swift/UniformTypeIdentifiers.swiftmodule/arm64e-apple-macos.swiftdoc",
+            "sha256": "19bb56cdf063c052aaa88e5e50cada7671304afdbd20af38816cadafede3990a"
+          },
+          {
+            "name": "swift/UniformTypeIdentifiers.swiftmodule/arm64e-apple-macos.swiftinterface",
+            "sha256": "0ea057983b37625a5d08299f7febbb1c6429d07dc3e3650ef5465b12467fdaa8"
+          },
+          {
+            "name": "swift/UniformTypeIdentifiers.swiftmodule/x86_64-apple-ios-macabi.swiftdoc",
+            "sha256": "f40699a3936f2043a6c261b8daaadc289474b40d1f6dc90e5b20c0d601bcb16f"
+          },
+          {
+            "name": "swift/UniformTypeIdentifiers.swiftmodule/x86_64-apple-ios-macabi.swiftinterface",
+            "sha256": "1f7512d49af658b741d73ee19905cf73f9849322994f49b87123c0d4d47f3864"
+          },
+          {
+            "name": "swift/UniformTypeIdentifiers.swiftmodule/x86_64-apple-macos.swiftdoc",
+            "sha256": "3d2206b479f74ca084bd6b47b3894950401f297a098ef687f951217d13a42a3c"
+          },
+          {
+            "name": "swift/UniformTypeIdentifiers.swiftmodule/x86_64-apple-macos.swiftinterface",
+            "sha256": "b77272125f63cceef545a304ce8cb5351cd8e7fb28f02ea62feefc6ca8dd3762"
+          },
+          {
+            "name": "swift/VideoToolbox.swiftmodule/arm64e-apple-ios-macabi.swiftdoc",
+            "sha256": "a7dd6d46da8bbb8ea122ad91b3342b4121bfa5d0fbe4a5f3bfd40cca54573e74"
+          },
+          {
+            "name": "swift/VideoToolbox.swiftmodule/arm64e-apple-ios-macabi.swiftinterface",
+            "sha256": "9b2da581cbe87b93691c3d4999cc61506be796cd5908f3ae42747a08fdf02dd9"
+          },
+          {
+            "name": "swift/VideoToolbox.swiftmodule/arm64e-apple-macos.swiftdoc",
+            "sha256": "1181d9f00ef7327f1028febce62a4e001472b4918c696de873bc12f0f5b556d3"
+          },
+          {
+            "name": "swift/VideoToolbox.swiftmodule/arm64e-apple-macos.swiftinterface",
+            "sha256": "2af556beb9eb6bf3585246d22c6093db108d87db2e8c797a64f0dc42c1aab8a1"
+          },
+          {
+            "name": "swift/VideoToolbox.swiftmodule/x86_64-apple-ios-macabi.swiftdoc",
+            "sha256": "bf646d14d9c7a4cb7912c79ce7f3814563696d4f969e1cc9767001f281eb167c"
+          },
+          {
+            "name": "swift/VideoToolbox.swiftmodule/x86_64-apple-ios-macabi.swiftinterface",
+            "sha256": "7d3f1281e774f56702f47da0ac7782bc1a33079997c0601ec5ff984fa8f0e5cf"
+          },
+          {
+            "name": "swift/VideoToolbox.swiftmodule/x86_64-apple-macos.swiftdoc",
+            "sha256": "a0eef1ef2e36d5c1df1a9e57db27f42710c280aae6412b8fd1235483d264b304"
+          },
+          {
+            "name": "swift/VideoToolbox.swiftmodule/x86_64-apple-macos.swiftinterface",
+            "sha256": "baef6ed681e27923074fbc3cfca88cf2ac7c1661996264d6e7f0686146487659"
+          },
+          {
+            "name": "swift/Vision.swiftmodule/arm64e-apple-ios-macabi.swiftdoc",
+            "sha256": "0a03b72b705bdeec8ad8434359ef2b24c7eda5c6581a42c8e6ede01fd2509a60"
+          },
+          {
+            "name": "swift/Vision.swiftmodule/arm64e-apple-ios-macabi.swiftinterface",
+            "sha256": "5c37faddaa3cce71e7f456a1571cc71e459116deaed85b2e27e1dac74a9551f2"
+          },
+          {
+            "name": "swift/Vision.swiftmodule/arm64e-apple-macos.swiftdoc",
+            "sha256": "5a5382610e5b76f8e43f65f27d8504a8be798276eecf4a1d2fdf1556b4baab49"
+          },
+          {
+            "name": "swift/Vision.swiftmodule/arm64e-apple-macos.swiftinterface",
+            "sha256": "94bc0d73a6d82b19d990a15b35997e59454145b58727c9f33a2afa1452354572"
+          },
+          {
+            "name": "swift/Vision.swiftmodule/x86_64-apple-ios-macabi.swiftdoc",
+            "sha256": "af44476097d13802432422bed30663e0d7b87c4b7ef7988be832a3380c887774"
+          },
+          {
+            "name": "swift/Vision.swiftmodule/x86_64-apple-ios-macabi.swiftinterface",
+            "sha256": "81fe3317402858ee3cf69fd7ff981e7522f3e0fead931f8976a9a5eea4d1f371"
+          },
+          {
+            "name": "swift/Vision.swiftmodule/x86_64-apple-macos.swiftdoc",
+            "sha256": "ee4e695cff188a0f75255723e88048f6170c56cfa149a8b0bcde890323d88c1e"
+          },
+          {
+            "name": "swift/Vision.swiftmodule/x86_64-apple-macos.swiftinterface",
+            "sha256": "b63c7cdad788aae8e0ae821107a8ebe7bb7a689008fd5091eb3f98ebe11aaa74"
+          },
+          {
+            "name": "swift/XPC.swiftmodule/arm64e-apple-ios-macabi.swiftdoc",
+            "sha256": "cb0a82a959d78e6b3fd19f1fb536ffda1b5f58acab68b5f6d3455a438755e9c0"
+          },
+          {
+            "name": "swift/XPC.swiftmodule/arm64e-apple-ios-macabi.swiftinterface",
+            "sha256": "7bc31a58007eb75c039eaa23945a8c861f42e8151711919622c09782ce4a271e"
+          },
+          {
+            "name": "swift/XPC.swiftmodule/arm64e-apple-macos.swiftdoc",
+            "sha256": "908aa1f6e76129d361a748dd0b337e30acf8a01f37f0923f60f8b516686e1d8b"
+          },
+          {
+            "name": "swift/XPC.swiftmodule/arm64e-apple-macos.swiftinterface",
+            "sha256": "cc112c72863605660b5cbe6aa1f622ac8bb959a5d2fb032d167293edd33b4de5"
+          },
+          {
+            "name": "swift/XPC.swiftmodule/x86_64-apple-ios-macabi.swiftdoc",
+            "sha256": "c4ed273134a57c86ab8d8f5a0bdc35272089b233daa8e62029a8360fc0c144ba"
+          },
+          {
+            "name": "swift/XPC.swiftmodule/x86_64-apple-ios-macabi.swiftinterface",
+            "sha256": "45e3c0a7ea9393376b9166a39bc2a3761380a735bb2c3fc1e6269fc9f4e5d4e4"
+          },
+          {
+            "name": "swift/XPC.swiftmodule/x86_64-apple-macos.swiftdoc",
+            "sha256": "bfecdb5574c48ae477bb80d54a6b185f14c47e885a57c776158078b06ff7df5b"
+          },
+          {
+            "name": "swift/XPC.swiftmodule/x86_64-apple-macos.swiftinterface",
+            "sha256": "3371e324680dcef2136d4806b85fb7f32945c20684cc8be2aae118ae382cdf74"
+          },
+          {
+            "name": "swift/_Backtracing.swiftmodule/_Backtracing.opt.bitstream",
+            "sha256": "015580aa445964d1c5b51aee1306b465a62b6eb56799c881995bfb5f4d55ce1b"
+          },
+          {
+            "name": "swift/_Backtracing.swiftmodule/arm64e-apple-macos.swiftdoc",
+            "sha256": "43e5ff77fd138d5f83460c885e7cdb965e6a026672129a6ee2cdd853c6832e08"
+          },
+          {
+            "name": "swift/_Backtracing.swiftmodule/arm64e-apple-macos.swiftinterface",
+            "sha256": "26b283a59bf26c907f2901d64c75284535b67ff62b1c74c7d5fd27601a1e2a2a"
+          },
+          {
+            "name": "swift/_Backtracing.swiftmodule/x86_64-apple-macos.swiftdoc",
+            "sha256": "70776c17fe9757b43c06d05ca7b007d614ea65c647169fe657daf80a8bf0bcdb"
+          },
+          {
+            "name": "swift/_Backtracing.swiftmodule/x86_64-apple-macos.swiftinterface",
+            "sha256": "7f7d2a5ad81d899abf2cf82aa1a64503552d3a6395cbc834155ab02898a24ad2"
+          },
+          {
+            "name": "swift/_Builtin_float.swiftmodule/arm64e-apple-macos.swiftdoc",
+            "sha256": "b0452af915392c652a6ed6d79322d44af51f10ac397a1b27706f02a89deff4b6"
+          },
+          {
+            "name": "swift/_Builtin_float.swiftmodule/arm64e-apple-macos.swiftinterface",
+            "sha256": "d8b4b6514895fb3e954f1618bc071082e7a664dde190e83effdadefb7a15b20b"
+          },
+          {
+            "name": "swift/_Builtin_float.swiftmodule/x86_64-apple-macos.swiftdoc",
+            "sha256": "52a0d3f42c8cdc4e9aebff058829c5e5674c0231641462755a0caef7a19f34dd"
+          },
+          {
+            "name": "swift/_Builtin_float.swiftmodule/x86_64-apple-macos.swiftinterface",
+            "sha256": "fbcbb29fefde4fb5c83606cf7725074d67d6f2e8167885694cba37cd127d2e9a"
+          },
+          {
+            "name": "swift/_Concurrency.swiftmodule/_Concurrency.opt.bitstream",
+            "sha256": "3a9b90ef7f7a41b7ccb4d7c757f141922390a7af517fb2f375146bd43ae5435c"
+          },
+          {
+            "name": "swift/_Concurrency.swiftmodule/arm64e-apple-macos.swiftdoc",
+            "sha256": "1c80f3e7484e0d6c9569be1e63f6a2fd301c6e365bc389bed05c509f9ca8dc66"
+          },
+          {
+            "name": "swift/_Concurrency.swiftmodule/arm64e-apple-macos.swiftinterface",
+            "sha256": "a83c0d3c6e87d0c3afbba6aacb4ae8ff2024c2913b206c2911476cab4c7e18fc"
+          },
+          {
+            "name": "swift/_Concurrency.swiftmodule/x86_64-apple-macos.swiftdoc",
+            "sha256": "220791b0f04e8219b18bd610ad9646aaf82b8b9a431142f329845a7d5ce70063"
+          },
+          {
+            "name": "swift/_Concurrency.swiftmodule/x86_64-apple-macos.swiftinterface",
+            "sha256": "b61fd04a840c73d6f73c409a1ed74e636c638b26f8373dff8eaef766032b26a1"
+          },
+          {
+            "name": "swift/_StringProcessing.swiftmodule/_StringProcessing.opt.bitstream",
+            "sha256": "0541f55949909927a35c81a208b2b0a54eb1a99b5ba8c8138b87ab515a0a8e17"
+          },
+          {
+            "name": "swift/_StringProcessing.swiftmodule/arm64e-apple-macos.swiftdoc",
+            "sha256": "886314ca2d05f22f673150d2b7ede118d101480b16be11fe1780ce71281fa631"
+          },
+          {
+            "name": "swift/_StringProcessing.swiftmodule/arm64e-apple-macos.swiftinterface",
+            "sha256": "960499d9a7110bb3ba8d80421733e43ff073f61c1595f44abc76c300bd7f6497"
+          },
+          {
+            "name": "swift/_StringProcessing.swiftmodule/x86_64-apple-macos.swiftdoc",
+            "sha256": "a80d6d36afd69587771c926dcf6d19c02b6cdc6caf341d248842d92c710f7ef5"
+          },
+          {
+            "name": "swift/_StringProcessing.swiftmodule/x86_64-apple-macos.swiftinterface",
+            "sha256": "d7e90c3166c0163b0efb9652804880464a80eaf0eade4bd9ab3aad8400b8ccb1"
+          },
+          {
+            "name": "swift/_System_Foundation.swiftmodule/arm64e-apple-ios-macabi.swiftdoc",
+            "sha256": "2b2f8cdaa5c9c8d2906eed625dcbadd7273f3167de8bc94fddd539600725979f"
+          },
+          {
+            "name": "swift/_System_Foundation.swiftmodule/arm64e-apple-ios-macabi.swiftinterface",
+            "sha256": "cbe3fd3d8f67eccf662ce969b3052cf09d99bd16c6fde797730dc26f49cc2a61"
+          },
+          {
+            "name": "swift/_System_Foundation.swiftmodule/arm64e-apple-macos.swiftdoc",
+            "sha256": "d01f000e0bdb2f4449ae6b6be591eb047430a111a712222ebd154fb96f429148"
+          },
+          {
+            "name": "swift/_System_Foundation.swiftmodule/arm64e-apple-macos.swiftinterface",
+            "sha256": "7bcc04fad8261d4fde0a65af51e256c86bfc3f062210ccb18be1213f1d840d22"
+          },
+          {
+            "name": "swift/_System_Foundation.swiftmodule/x86_64-apple-ios-macabi.swiftdoc",
+            "sha256": "6aaf8406e6493ba136f3d2bc0a34067fc2e554e4c8e12727a47339cef46d82cd"
+          },
+          {
+            "name": "swift/_System_Foundation.swiftmodule/x86_64-apple-ios-macabi.swiftinterface",
+            "sha256": "d7275bcec180c88feb04a4693ca5e3a7384ca31736cbcaf3ad8e6d9ec1487b1b"
+          },
+          {
+            "name": "swift/_System_Foundation.swiftmodule/x86_64-apple-macos.swiftdoc",
+            "sha256": "bd047033b666c5e1a9343adc02d4925f331894a99b825594936ddaec761ec770"
+          },
+          {
+            "name": "swift/_System_Foundation.swiftmodule/x86_64-apple-macos.swiftinterface",
+            "sha256": "6abdb40edb5e2be786c51875289a8ee485a84f6f115fca5420ffcf310e177d23"
+          },
+          {
+            "name": "swift/_Volatile.swiftmodule/arm64e-apple-macos.swiftdoc",
+            "sha256": "f82b745c7173dde85283d28753a8f0e1ef2d01b7986bc5704ce2e6699c5f6b29"
+          },
+          {
+            "name": "swift/_Volatile.swiftmodule/arm64e-apple-macos.swiftinterface",
+            "sha256": "47faf92a08ef06ea5f4ffc24c4cf73a2877c612d39d55e320e026bd381882031"
+          },
+          {
+            "name": "swift/_Volatile.swiftmodule/x86_64-apple-macos.swiftdoc",
+            "sha256": "01fbed4b142c7d547b4dcf7625f36d121ebfe6eb1f7eb8e308f1cbea54675116"
+          },
+          {
+            "name": "swift/_Volatile.swiftmodule/x86_64-apple-macos.swiftinterface",
+            "sha256": "c37b9512cc9a34ff920228f1734a48e21296296d780c614684a244d405a25f79"
+          },
+          {
+            "name": "swift/_errno.swiftmodule/arm64e-apple-ios-macabi.swiftdoc",
+            "sha256": "71b58aba19a5b26985e4d82cf8b866fae1a996620c0fa867b4c4c8fca6b29040"
+          },
+          {
+            "name": "swift/_errno.swiftmodule/arm64e-apple-ios-macabi.swiftinterface",
+            "sha256": "f51fdad3b58b11145ed158cf47f17620b33988c224077769afb317393502d1df"
+          },
+          {
+            "name": "swift/_errno.swiftmodule/arm64e-apple-macos.swiftdoc",
+            "sha256": "0c6bd93606cc98064dee84e1e6e54bb57a6dc4b23adfa3abf2cc17fea0e5dabe"
+          },
+          {
+            "name": "swift/_errno.swiftmodule/arm64e-apple-macos.swiftinterface",
+            "sha256": "0949a6ebc3a4e0794432b22dad90d9d5f78856c8f6586c0b8808e06c4673eb96"
+          },
+          {
+            "name": "swift/_errno.swiftmodule/x86_64-apple-ios-macabi.swiftdoc",
+            "sha256": "d23981415bffbcb7450d32ef87da2170457f00454be5f638d5dab81bb0b96250"
+          },
+          {
+            "name": "swift/_errno.swiftmodule/x86_64-apple-ios-macabi.swiftinterface",
+            "sha256": "8bb3c49b81141822ab42b0117f9003a418999f2931510637eaf6079e39b1fe6a"
+          },
+          {
+            "name": "swift/_errno.swiftmodule/x86_64-apple-macos.swiftdoc",
+            "sha256": "d63a6b9ddeeb8a328d558f8f0787493489e536dc53f7dbd5508668e150044c40"
+          },
+          {
+            "name": "swift/_errno.swiftmodule/x86_64-apple-macos.swiftinterface",
+            "sha256": "bedb65ba283de7f3bd6d48169d32cdd41bd4066640b16d04e5965b5b168f9f01"
+          },
+          {
+            "name": "swift/_math.swiftmodule/arm64e-apple-ios-macabi.swiftdoc",
+            "sha256": "73e7092baac657cc7a64f4b2c2927c2c3cd3deed5ce09b97c74bb2c9aef6e8f0"
+          },
+          {
+            "name": "swift/_math.swiftmodule/arm64e-apple-ios-macabi.swiftinterface",
+            "sha256": "2a0491dcea787447d74c4900dd54b1e60185eb81774fca07ff564ef1b05b5c69"
+          },
+          {
+            "name": "swift/_math.swiftmodule/arm64e-apple-macos.swiftdoc",
+            "sha256": "c39119f88c66461fb522fcceed8a061fcd47568f827cbf556d04ee6560582d40"
+          },
+          {
+            "name": "swift/_math.swiftmodule/arm64e-apple-macos.swiftinterface",
+            "sha256": "ad9c8d375134d2f62da8f8e116e75f3cc23753a31bf1d3c1d0f3061dd9c26075"
+          },
+          {
+            "name": "swift/_math.swiftmodule/x86_64-apple-ios-macabi.swiftdoc",
+            "sha256": "be9f31559e7945f670007bb8731cb0bbcb7169e5f1770282c7cec7f80bd4d014"
+          },
+          {
+            "name": "swift/_math.swiftmodule/x86_64-apple-ios-macabi.swiftinterface",
+            "sha256": "dee161a6dff937f527e8b33ed4e52fe88582304bee1ce11f3d90c44a73f90298"
+          },
+          {
+            "name": "swift/_math.swiftmodule/x86_64-apple-macos.swiftdoc",
+            "sha256": "0e55a324d818c5fb426f1b601df13104dd993881df9437ca12af0b2c1ccd6c8b"
+          },
+          {
+            "name": "swift/_math.swiftmodule/x86_64-apple-macos.swiftinterface",
+            "sha256": "24d077911f0cc464daa1b984025f6786a2a482021a29d45a55a02882fedd8b34"
+          },
+          {
+            "name": "swift/_signal.swiftmodule/arm64e-apple-ios-macabi.swiftdoc",
+            "sha256": "2a66a7eae6c5c99ba6e8ba44b8602023dc6e6fed34b46b252ff22c1bfb237b5f"
+          },
+          {
+            "name": "swift/_signal.swiftmodule/arm64e-apple-ios-macabi.swiftinterface",
+            "sha256": "1dfd612ddada76240ecf899aa843ee6b339cf98858fc123d9466f5f9d6aab989"
+          },
+          {
+            "name": "swift/_signal.swiftmodule/arm64e-apple-macos.swiftdoc",
+            "sha256": "4ad4bc9a28dfca1186fd2be508f2d486013d9efbfaad4bc3a57fb0440a4e0265"
+          },
+          {
+            "name": "swift/_signal.swiftmodule/arm64e-apple-macos.swiftinterface",
+            "sha256": "f89bbae121542d102608373a7413cbf7a32c7767e041026596b31ad24143a2dd"
+          },
+          {
+            "name": "swift/_signal.swiftmodule/x86_64-apple-ios-macabi.swiftdoc",
+            "sha256": "26b67ac10c1e53200a95f4fa83d6c39ff26b59458036f7bc35a92fa603cfb0b8"
+          },
+          {
+            "name": "swift/_signal.swiftmodule/x86_64-apple-ios-macabi.swiftinterface",
+            "sha256": "624999cf3f074215c8be0e5b68a9664a9c7bcf6bc85b4a1fd2b5fe9d5be6c1be"
+          },
+          {
+            "name": "swift/_signal.swiftmodule/x86_64-apple-macos.swiftdoc",
+            "sha256": "99a3f00303eae0e41c51c7c50e9df08f29930624ac0e00b56a8d35eb49a44407"
+          },
+          {
+            "name": "swift/_signal.swiftmodule/x86_64-apple-macos.swiftinterface",
+            "sha256": "d4a4efeba997dfeb08ff3c5cd246069eeecd95700f7825ecb8281f40e36ae5cd"
+          },
+          {
+            "name": "swift/_stdio.swiftmodule/arm64e-apple-ios-macabi.swiftdoc",
+            "sha256": "ea125cc7875fc72b7d163a82cd1d89e16b5bf32f5fbb78e353f304c9c52bcfe8"
+          },
+          {
+            "name": "swift/_stdio.swiftmodule/arm64e-apple-ios-macabi.swiftinterface",
+            "sha256": "2e136a873060d4e9d8de41cb61029f554622d88756918294154e5e66c5bf285d"
+          },
+          {
+            "name": "swift/_stdio.swiftmodule/arm64e-apple-macos.swiftdoc",
+            "sha256": "58f69c7c1d502845bea9fb1c3e86ab7a2dbed4b465267dc7a9f793bb1bb397b7"
+          },
+          {
+            "name": "swift/_stdio.swiftmodule/arm64e-apple-macos.swiftinterface",
+            "sha256": "b923e89c7865655c383e7518c5c4307a9e02d58136a7208ba9a605aed46b1d4f"
+          },
+          {
+            "name": "swift/_stdio.swiftmodule/x86_64-apple-ios-macabi.swiftdoc",
+            "sha256": "66b2f1accf5388fab75b12053bcce24fbdab0f6452ad76d105371d5b7c81e92f"
+          },
+          {
+            "name": "swift/_stdio.swiftmodule/x86_64-apple-ios-macabi.swiftinterface",
+            "sha256": "e2902ff6df5010ca02b71a1b40157209b9d3ab3d64b89522aa0b79256554c07c"
+          },
+          {
+            "name": "swift/_stdio.swiftmodule/x86_64-apple-macos.swiftdoc",
+            "sha256": "59b5dea7a04cc1466851c352f72493736dd079db46be1eed479875a164ea5686"
+          },
+          {
+            "name": "swift/_stdio.swiftmodule/x86_64-apple-macos.swiftinterface",
+            "sha256": "4ecff5e05dc31c1224d2153a77f0c106d1f37aba46005034747b319a58ad0d8f"
+          },
+          {
+            "name": "swift/_time.swiftmodule/arm64e-apple-ios-macabi.swiftdoc",
+            "sha256": "0051aa8806f8fee3c207db7bee420f0498f179ebeff8379a9a8c1c431115dee6"
+          },
+          {
+            "name": "swift/_time.swiftmodule/arm64e-apple-ios-macabi.swiftinterface",
+            "sha256": "c3e9b64f49c9ef12d9734d17974374d747c9eb39c3aa868beb18715c838370ba"
+          },
+          {
+            "name": "swift/_time.swiftmodule/arm64e-apple-macos.swiftdoc",
+            "sha256": "afd5c2d21174ef773f5b4e5247efcea944d48136f30913c35ed176833d1a78a4"
+          },
+          {
+            "name": "swift/_time.swiftmodule/arm64e-apple-macos.swiftinterface",
+            "sha256": "2e3093721979dab7e54de99a46b82c6c569b03cdfcaa49e18e8f42bd44bf4f10"
+          },
+          {
+            "name": "swift/_time.swiftmodule/x86_64-apple-ios-macabi.swiftdoc",
+            "sha256": "8ca40c5f102e43cc6ca54da77d4ccc7cd5b971d4dbad58fea65307cd25f56377"
+          },
+          {
+            "name": "swift/_time.swiftmodule/x86_64-apple-ios-macabi.swiftinterface",
+            "sha256": "a29cea7438f6c6e7a69766623dbcf2d892bdd419fbde02310139093e5cc6006a"
+          },
+          {
+            "name": "swift/_time.swiftmodule/x86_64-apple-macos.swiftdoc",
+            "sha256": "4ac7c9ebeb20a87138c31a6fea13a57c723e880a83a75f6900f47cb325abe9c5"
+          },
+          {
+            "name": "swift/_time.swiftmodule/x86_64-apple-macos.swiftinterface",
+            "sha256": "b6662c2d5747918dd8ee2b930e4047cd818488a76b4b8bb5519ad45f0d2a20d0"
+          },
+          {
+            "name": "swift/hvf.swiftmodule/arm64e-apple-ios-macabi.swiftdoc",
+            "sha256": "eca612e4e27ff9aaa01aec19c16deb4525b43c238b8545d9ec2ca50f89dc5fdb"
+          },
+          {
+            "name": "swift/hvf.swiftmodule/arm64e-apple-ios-macabi.swiftinterface",
+            "sha256": "87e486ab9f348175848fcf88580feca4752048cb2f52569189c862694e8bb9f3"
+          },
+          {
+            "name": "swift/hvf.swiftmodule/arm64e-apple-macos.swiftdoc",
+            "sha256": "a3db51c1ff98c1f0c77d8f96e90af5d6830e8679a09abe4a66fead57ebfc07ef"
+          },
+          {
+            "name": "swift/hvf.swiftmodule/arm64e-apple-macos.swiftinterface",
+            "sha256": "b08b0c59a1564dedf3b1f12754281b8b9ed466662cfc560c86904201fe03e342"
+          },
+          {
+            "name": "swift/hvf.swiftmodule/x86_64-apple-ios-macabi.swiftdoc",
+            "sha256": "346c94d86457887a8f201b1f610a928167e9eab55372719a86da7941421bacd9"
+          },
+          {
+            "name": "swift/hvf.swiftmodule/x86_64-apple-ios-macabi.swiftinterface",
+            "sha256": "a3c689a974c4d383b90cbe019796132eada23449c56fc2ba177cca524ad22c0d"
+          },
+          {
+            "name": "swift/hvf.swiftmodule/x86_64-apple-macos.swiftdoc",
+            "sha256": "4528dae26108a5e4534da9524e72d3252e404091e04a91de650a61478e44c8ff"
+          },
+          {
+            "name": "swift/hvf.swiftmodule/x86_64-apple-macos.swiftinterface",
+            "sha256": "53b8ec46b9bcff6c44b4110a15edcca0515b942361720cb479aad58fe32d54ac"
+          },
+          {
+            "name": "swift/libswiftAVFoundation.tbd",
+            "sha256": "518cac5ff18246f7a0e094d1bb8f4a38483dbdb1689977f6ca1139fe61959025"
+          },
+          {
+            "name": "swift/libswiftAccelerate.tbd",
+            "sha256": "d4ef6caf98b28fd36741b5ed00a2752cbf4ffed36351b3b885b0376ed2fa5cfe"
+          },
+          {
+            "name": "swift/libswiftAppKit.tbd",
+            "sha256": "9f40bda8ab19503abfdfb366abf10aeeacf85c75c5f6a02bd80e9b96c053d599"
+          },
+          {
+            "name": "swift/libswiftAppleArchive.tbd",
+            "sha256": "a3d4b3c87f8df26b21c74a82932aeb7cfe7894e69a5911d78d8b13ea0ff96c16"
+          },
+          {
+            "name": "swift/libswiftAuthenticationServicesSwiftSDKOverlay.a",
+            "sha256": "c7d141299822da16b562068bc8e39de82fb58ccc439188eddab3d5913fdfae58"
+          },
+          {
+            "name": "swift/libswiftCallKit.tbd",
+            "sha256": "9fab3ea13e0b2c0045cb265fa523e669d17e97acfddd4663d2564c55db1d4309"
+          },
+          {
+            "name": "swift/libswiftCloudKit.tbd",
+            "sha256": "c218c3ff3bb2a98d00d973e5f06860d65217f8f44c629bf1639ecd9b29e1cb31"
+          },
+          {
+            "name": "swift/libswiftCompression.tbd",
+            "sha256": "5771b148bb3602e35d33a9991b6e0b74eb411dcb32bde588eb0c2a4792134f14"
+          },
+          {
+            "name": "swift/libswiftContacts.tbd",
+            "sha256": "aae1d59939d02b8d40a4cdb504d73e14aa869c7433aa12c2da63cdeb54f265bd"
+          },
+          {
+            "name": "swift/libswiftCore.tbd",
+            "sha256": "e3f92807ec9d4cde4239196b9ccd2b0f02e6aa07e80f779f5a6541ef80dcd889"
+          },
+          {
+            "name": "swift/libswiftCoreAudio.tbd",
+            "sha256": "2ce51002f077a20eb2389f4c58e9e277deec583c06c0a37818e9788fd9022d34"
+          },
+          {
+            "name": "swift/libswiftCoreData.tbd",
+            "sha256": "b737fc3876d34bc70805b22f48b2b95fd64f2d58d4c5729b682f3adff051a59d"
+          },
+          {
+            "name": "swift/libswiftCoreFoundation.tbd",
+            "sha256": "01b3c783d6a0dacbda9a919b42ea31e17b1fe6af2dc5251951d832436de1b711"
+          },
+          {
+            "name": "swift/libswiftCoreGraphics.tbd",
+            "sha256": "e83375f5f4d8f957bed6cf054f25ea80c0f4df284486cc761f699ae667ea4adb"
+          },
+          {
+            "name": "swift/libswiftCoreImage.tbd",
+            "sha256": "be97ee52307a7955e79ec84b392f201a7398b331c16684995980660ddeaa9d0e"
+          },
+          {
+            "name": "swift/libswiftCoreLocation.tbd",
+            "sha256": "9cbfeccd7b26bf02a88a73855ec50d541d28078212b8f48808fd7a3cd87e4d6a"
+          },
+          {
+            "name": "swift/libswiftCoreMIDI.tbd",
+            "sha256": "ce1a67e5b7ebf1624a802b90b699a39ecf9cef122f7199dca5a11ebdaf8f90e5"
+          },
+          {
+            "name": "swift/libswiftCoreML.tbd",
+            "sha256": "3721b7bc0751891369b51933a02f9ee9e98e5d0d6d4aad65d5bd452b1880cf28"
+          },
+          {
+            "name": "swift/libswiftCoreMedia.tbd",
+            "sha256": "57cf66ca2b063c7819e61a48e826e2aec22af765b47bb457823ee2253b60978f"
+          },
+          {
+            "name": "swift/libswiftCoreMediaIO.tbd",
+            "sha256": "52c7046d13c82ab7e20ebb2e900cf8c50e2069e1c7915238a2d1e796577ddf80"
+          },
+          {
+            "name": "swift/libswiftCreateML.tbd",
+            "sha256": "c37c823794086d9b450e5138928fcd31520c5aca037ecdd39a396d020946d8da"
+          },
+          {
+            "name": "swift/libswiftCryptoTokenKit.tbd",
+            "sha256": "4ea0a96376e787b61bfe7373500980b1935d97b7bc515d2081f5498efee648a8"
+          },
+          {
+            "name": "swift/libswiftDarwin.tbd",
+            "sha256": "2ead7e757fba62c7f3c2d89fbffe46b03fad5ed0a18f4974a8a4a6390991cdc1"
+          },
+          {
+            "name": "swift/libswiftDataDetection.tbd",
+            "sha256": "38f36e76f15eefbf40590adf0a5ea17b738473044de6708e36e80fad3b4c5baf"
+          },
+          {
+            "name": "swift/libswiftDemangle.tbd",
+            "sha256": "988670848808c88150491dfa804944d76da7cbf7b33e1fd159fdbe84a84eeb0b"
+          },
+          {
+            "name": "swift/libswiftDispatch.tbd",
+            "sha256": "edd681244014cb68898597937b822462e884fcd137933ae0c6b53c44fde79c9a"
+          },
+          {
+            "name": "swift/libswiftDistributed.tbd",
+            "sha256": "b5b754b39baaf95700197bd79298b9b092bb0d4eca4f322f5efc4ba03728bff5"
+          },
+          {
+            "name": "swift/libswiftExtensionFoundation.tbd",
+            "sha256": "1203bbe20f7cca7511c4dd8b9a19fc072309da8e97a28ccbd177463e2b2bf233"
+          },
+          {
+            "name": "swift/libswiftExtensionKit.tbd",
+            "sha256": "e0bf7a34a51cdaaabef42fb27827f1650f985708dcd2866ac12a214fe910acc0"
+          },
+          {
+            "name": "swift/libswiftFileProvider.tbd",
+            "sha256": "214753a13e1b7307424f8d44175d5c7391e5eafe0d38d92881fbc9449a3ac267"
+          },
+          {
+            "name": "swift/libswiftFoundation.tbd",
+            "sha256": "b8c4b3a4a6ccf6a70db626d954861bd97e522ca6eeafccc8efd3935d0cfa5f14"
+          },
+          {
+            "name": "swift/libswiftGLKit.tbd",
+            "sha256": "61b19f6f7c548685c030fd2a2f9f1de321c1da06082848506211e6c30491b9ab"
+          },
+          {
+            "name": "swift/libswiftGameplayKit.tbd",
+            "sha256": "2291f6e3253d58a47010e319789919a8e6423bea540ddbadd5571a870115206f"
+          },
+          {
+            "name": "swift/libswiftHealthKit.tbd",
+            "sha256": "4a5e78037acd2ad8c16fb6d1895d84a153537469a19e674c108e13bd24591594"
+          },
+          {
+            "name": "swift/libswiftIOKit.tbd",
+            "sha256": "5ee2607c840f077129cf75dbbeedfbe5227a253e77e6c536153f9ce208bcd07f"
+          },
+          {
+            "name": "swift/libswiftIdentityLookup.tbd",
+            "sha256": "624fca518f19240a184834da82eda7dccd5aaa819efa5bcfa77ecc5727503515"
+          },
+          {
+            "name": "swift/libswiftIntents.tbd",
+            "sha256": "80d3c16b34d89c37a1a7bd96042c32c7286c4d1e85ed35bb5d4b6b40eb845bf2"
+          },
+          {
+            "name": "swift/libswiftMLCompute.tbd",
+            "sha256": "d11086beff0260f74b2a20f7bd0713f6ca32547ceb0ea5c7e6a8af761a5c2e91"
+          },
+          {
+            "name": "swift/libswiftMapKit.tbd",
+            "sha256": "b40e48138c368797b4da57b620f4377e41f8224d404aadb2ab66af6699685fce"
+          },
+          {
+            "name": "swift/libswiftMetal.tbd",
+            "sha256": "bdea9caa72baa6bcb477e26bd439d0270d1dc253b444f2c7cea278e8f0752735"
+          },
+          {
+            "name": "swift/libswiftMetalKit.tbd",
+            "sha256": "29afcf0cd4dbe021373abaf24534ff5df8b01db386facb1b9b9a796f236c81c2"
+          },
+          {
+            "name": "swift/libswiftMetricKit.tbd",
+            "sha256": "cdd1a9d8eae9529632b5b53a818b3ed67440f8a34449143ff3a1dc6e22307364"
+          },
+          {
+            "name": "swift/libswiftModelIO.tbd",
+            "sha256": "1a73a1c1953f2bb1b8787f7ecb79841f058988adec79668c6581b5da4a728e4a"
+          },
+          {
+            "name": "swift/libswiftNaturalLanguage.tbd",
+            "sha256": "1daf8e08d9210192cdf3689589eb18441cfc96b0d9482817624fac042c120aee"
+          },
+          {
+            "name": "swift/libswiftNearbyInteraction.tbd",
+            "sha256": "11f2c2e82ec3bd4785132357a833f4e6d684bb5798a387e2a4c13f483dbe8d1e"
+          },
+          {
+            "name": "swift/libswiftNetwork.tbd",
+            "sha256": "0bb73c69b261a5a0e295b77143b0106d73ed7188f7ee28326625f24ecca51615"
+          },
+          {
+            "name": "swift/libswiftOSLog.tbd",
+            "sha256": "43a40207b5add82d795ca565923f6e2449e3fb220b5a7b861370e712165cc57b"
+          },
+          {
+            "name": "swift/libswiftObjectiveC.tbd",
+            "sha256": "e639e4a2e7a106cc17d26d792ae8e9726bee9de6523723746fcb2f4c1bf39c83"
+          },
+          {
+            "name": "swift/libswiftObservation.tbd",
+            "sha256": "402f1c79002cc9a19f9067ff023ab1a0e44f12b3c9e955d7412d8ae839c8d702"
+          },
+          {
+            "name": "swift/libswiftOpenCL.tbd",
+            "sha256": "e3ef95c2dc2d166e05c0fb888019b0597ca3a7d12fa62dfd5270a6ca39caab43"
+          },
+          {
+            "name": "swift/libswiftPassKit.tbd",
+            "sha256": "418b046db6487a980c2ab7b23939087b1355be141dd5acb992ee16fe0b8cee0b"
+          },
+          {
+            "name": "swift/libswiftPencilKit.tbd",
+            "sha256": "feb2e453b7b17bf13e8a5e485a544f4ddb09be4c0927acaa41326923a5735adc"
+          },
+          {
+            "name": "swift/libswiftPhotos.tbd",
+            "sha256": "5269c8a12279a8e7b8e6124bb0da04aa540fac274895e85a292dafa5cfdd3bb5"
+          },
+          {
+            "name": "swift/libswiftPhotosUI.tbd",
+            "sha256": "8fcc24490e5b566ad7f2376a9f89e9560f950fa79e1db507a0b149254e8871ef"
+          },
+          {
+            "name": "swift/libswiftQuartzCore.tbd",
+            "sha256": "adeb550f8b8ad60fa41ea463f825ae93a1d671cb18169d18a97284e534f85615"
+          },
+          {
+            "name": "swift/libswiftQuickLookUI.tbd",
+            "sha256": "9d0cf01e8572e8359736445980b9ea986e83af4e8a22fd6e3d7ad57a5b4e7172"
+          },
+          {
+            "name": "swift/libswiftRegexBuilder.tbd",
+            "sha256": "8534c6ec75b154c53733dbd7140092ff10bf8190e0529fa7eab1fe78b9ec52dc"
+          },
+          {
+            "name": "swift/libswiftRemoteMirror.tbd",
+            "sha256": "40f58987fd21d15e0256e322f69d2ad0e9b87eb7f928c657c68f243506810e5b"
+          },
+          {
+            "name": "swift/libswiftSafariServices.tbd",
+            "sha256": "68f3f242df2bd14c246d9edadeec4018e33b2a0494da48e8b9cd264944efae27"
+          },
+          {
+            "name": "swift/libswiftSceneKit.tbd",
+            "sha256": "39e56a1ecaa4d7577cda4c04b7d3f6ffe0b0b3d8ecd2c0a50befad6b9e86b8ee"
+          },
+          {
+            "name": "swift/libswiftShazamKit.tbd",
+            "sha256": "7eadb2bd1e6abba432e2d3995eac7aae420cdb03d06561c7ad153ccaab71f7ef"
+          },
+          {
+            "name": "swift/libswiftSoundAnalysis.tbd",
+            "sha256": "b893d549bc006dd848d0ed690981f6b1bfeddf75b14ca110162db2c2d26e7344"
+          },
+          {
+            "name": "swift/libswiftSoundAnalysis_Private.tbd",
+            "sha256": "b893d549bc006dd848d0ed690981f6b1bfeddf75b14ca110162db2c2d26e7344"
+          },
+          {
+            "name": "swift/libswiftSpatial.tbd",
+            "sha256": "1f6c830d5e5d77f5874522d570711b8f86dcf1a49b5bdb5cb7e66767326321b3"
+          },
+          {
+            "name": "swift/libswiftSpeech.tbd",
+            "sha256": "ade7bfbf103b2e1338d62edaffb4429a73108c3fe78097988989872d04b0ffec"
+          },
+          {
+            "name": "swift/libswiftSpriteKit.tbd",
+            "sha256": "4f6f774ed08a99748f7b7ed1f410f71ce60b47ab0cb786f76dfeab30f386f274"
+          },
+          {
+            "name": "swift/libswiftSwiftOnoneSupport.tbd",
+            "sha256": "5081b5a52ab9f8572d2a5281aaa077e4dc3a7fc402709d31ed1f80b3dbe8da5b"
+          },
+          {
+            "name": "swift/libswiftSynchronization.tbd",
+            "sha256": "8dfdf358c80544d03c92535b74bf0b0b444abe49a816cefdfd0b8df19ca0f4fa"
+          },
+          {
+            "name": "swift/libswiftSystem.tbd",
+            "sha256": "baee6e1f8e023b44cc7a22164e7078c8f02484b9823328f84a9722426d9dafd7"
+          },
+          {
+            "name": "swift/libswiftSystem_Foundation.tbd",
+            "sha256": "49d800567e3ade0a54d5eb4d9f7000e4bd8c1e4df2be404c331e24a4a05da928"
+          },
+          {
+            "name": "swift/libswiftUniformTypeIdentifiers.tbd",
+            "sha256": "a0380e2fce1feed8e636f2c1f9ff61ccf3ff290d7c69d4b0e5c9b87009bbd5df"
+          },
+          {
+            "name": "swift/libswiftVideoToolbox.tbd",
+            "sha256": "516d283e94c4794e0983a68d16b9a0f8becaed39eb3f93bda91a7c1016c02a29"
+          },
+          {
+            "name": "swift/libswiftVirtualization.tbd",
+            "sha256": "347487214c0c25c39e6fde21eec2c032dde8ab204a81e5b02e716b2cd703afd0"
+          },
+          {
+            "name": "swift/libswiftVision.tbd",
+            "sha256": "9422c6d0ead36bb0aad5f81c1004c3809dbc73635ec2ebab94265a74d6b923bb"
+          },
+          {
+            "name": "swift/libswiftXPC.tbd",
+            "sha256": "0fd07169664743edb8e3d8ca5ebf24c35d6e7bf083385f4fb5ee3fcb12f534df"
+          },
+          {
+            "name": "swift/libswift_Backtracing.tbd",
+            "sha256": "1fadc992b95ab4a21e2c7f72083b6c96050fc911a87071cbd9efa88c77b31dc2"
+          },
+          {
+            "name": "swift/libswift_Builtin_float.tbd",
+            "sha256": "c053ee0624f85c619f35aa59db3f9631979303451face0debae0b06c161a85fb"
+          },
+          {
+            "name": "swift/libswift_Concurrency.tbd",
+            "sha256": "dd358d39a1fd32bbeae23e1fb63259478e12f149537635e732b059559a9423a1"
+          },
+          {
+            "name": "swift/libswift_RegexParser.tbd",
+            "sha256": "c2128f9bb832e8a1312cc63f70a77d430868dc31d49ab2fed2f27f448e822603"
+          },
+          {
+            "name": "swift/libswift_StringProcessing.tbd",
+            "sha256": "4f617e790ddf84f39ab3da96c93d10ae7f4354cd924bba86fe1810e9069f8a75"
+          },
+          {
+            "name": "swift/libswift_Volatile.tbd",
+            "sha256": "587f680bdc6f6a4a8b4f4e8f758f8ac6043a6aa74fc110de7a1cbf8d88eb4ca8"
+          },
+          {
+            "name": "swift/libswift_errno.tbd",
+            "sha256": "a18589b3f2f00867c11a6a6d1d0bf62e7f3bb900de628d24eeda62c401f2ff67"
+          },
+          {
+            "name": "swift/libswift_math.tbd",
+            "sha256": "22d35c7b86d444962fcfc85b9f92669984019a52536dc4ee552b82719005aa91"
+          },
+          {
+            "name": "swift/libswift_signal.tbd",
+            "sha256": "9362b8b0fc0f71f504ccc9c707a658343e347ae1d465a9c1a3ce82c9cf5079b4"
+          },
+          {
+            "name": "swift/libswift_stdio.tbd",
+            "sha256": "0db2df784222b06f4dc4456019f15222f901208be78d49609f151f292e13a531"
+          },
+          {
+            "name": "swift/libswift_time.tbd",
+            "sha256": "9c85382fe0434b7d33f7bb2f7842dd51ee4182edd85cb6222b352eaefdb508ce"
+          },
+          {
+            "name": "swift/libswiftos.tbd",
+            "sha256": "4fc8e27dea693d32c151fcdc9e7f3385ea278e4f3f484229b1f232fb7d3d49b3"
+          },
+          {
+            "name": "swift/libswiftsimd.tbd",
+            "sha256": "7cc08079805543f7ef58416e43d386fe6f08561d04419607ddbf4d633f5578a9"
+          },
+          {
+            "name": "swift/libswiftsys_time.tbd",
+            "sha256": "de151a5f7a17e4b903fe2178758cc240d2554c99cbe07f6815452bedfa248cc8"
+          },
+          {
+            "name": "swift/libswiftunistd.tbd",
+            "sha256": "b8ec3c2da71090cf9c95bacd1496d299e779960a63dabe36f9b03ab3e86d5fb7"
+          },
+          {
+            "name": "swift/os.swiftmodule/arm64e-apple-ios-macabi.swiftdoc",
+            "sha256": "21676e82749825d064743e175859cf55b58cec602ca2e5f8c7291d2d8e3719c0"
+          },
+          {
+            "name": "swift/os.swiftmodule/arm64e-apple-ios-macabi.swiftinterface",
+            "sha256": "8feab9ee9a0e989a9258040d54fef340af708f25215aeec437f3787827c16517"
+          },
+          {
+            "name": "swift/os.swiftmodule/arm64e-apple-macos.swiftdoc",
+            "sha256": "47161d7ca4c20f462754852a734e01f48699398921ae75269965f096ffc6fb17"
+          },
+          {
+            "name": "swift/os.swiftmodule/arm64e-apple-macos.swiftinterface",
+            "sha256": "f33b34a7e5e534cef9f8c333c16f6b0fe5599b8e2e4634e09d2e12dcbbf94115"
+          },
+          {
+            "name": "swift/os.swiftmodule/x86_64-apple-ios-macabi.swiftdoc",
+            "sha256": "245c0e1dc8d69f6b24dc558bec928d882d7d8fc85774d25f5c66455f73350e5e"
+          },
+          {
+            "name": "swift/os.swiftmodule/x86_64-apple-ios-macabi.swiftinterface",
+            "sha256": "5cd82ec88d316d086fe55936431d38348573e7bcc1e418145cd8f35e0a10bfe8"
+          },
+          {
+            "name": "swift/os.swiftmodule/x86_64-apple-macos.swiftdoc",
+            "sha256": "ad213bcc1ea3c53c3ab3729d2320e743cb10c3b7c53e75a638642bcc6f756792"
+          },
+          {
+            "name": "swift/os.swiftmodule/x86_64-apple-macos.swiftinterface",
+            "sha256": "20dd572372233c20c88eebf6c72a198ab1577cae22444654662525a3c388cac9"
+          },
+          {
+            "name": "swift/playgrounds/LiveExecutionResultsRuntime.framework/LiveExecutionResultsRuntime.tbd",
+            "sha256": "14d92a5affc670872b2c2ac4ca99f42108b9d8834bb360313440dd2c6692354b"
+          },
+          {
+            "name": "swift/playgrounds/LiveExecutionResultsRuntime.framework/Versions/A/Headers/LiveExecutionResultsRuntime.h",
+            "sha256": "b815a741d8e5ce5ec91d5d58b1743f6cb9670777d2b6274dfa7b8485ef37efa6"
+          },
+          {
+            "name": "swift/playgrounds/LiveExecutionResultsRuntime.framework/Versions/A/Headers/PlaygroundRuntimeDefines.h",
+            "sha256": "4ead749c92e165ca88b733b2235f7adc3aff5ce7992a71ad480af99a153f6faf"
+          },
+          {
+            "name": "swift/playgrounds/LiveExecutionResultsRuntime.framework/Versions/A/Headers/PlaygroundTransformRuntime.h",
+            "sha256": "923a67a5bf33bbcc91860e3dc13d8baf7a3889abcf1089a2c05970e9f106b516"
+          },
+          {
+            "name": "swift/playgrounds/LiveExecutionResultsRuntime.framework/Versions/A/LiveExecutionResultsRuntime.tbd",
+            "sha256": "14d92a5affc670872b2c2ac4ca99f42108b9d8834bb360313440dd2c6692354b"
+          },
+          {
+            "name": "swift/playgrounds/LiveExecutionResultsRuntime.framework/Versions/A/Modules/LiveExecutionResultsRuntime.swiftmodule/arm64e-apple-ios-macabi.swiftdoc",
+            "sha256": "970be253c6cef69010e7d942a8b5c93673a0c042cec7dad1405ef7ed6cd9ab94"
+          },
+          {
+            "name": "swift/playgrounds/LiveExecutionResultsRuntime.framework/Versions/A/Modules/LiveExecutionResultsRuntime.swiftmodule/arm64e-apple-ios-macabi.swiftinterface",
+            "sha256": "17c98cd2090ce25f8f350bd3cb1f8011bc361b0fbbaa18907946550e9d803ed9"
+          },
+          {
+            "name": "swift/playgrounds/LiveExecutionResultsRuntime.framework/Versions/A/Modules/LiveExecutionResultsRuntime.swiftmodule/arm64e-apple-macos.swiftdoc",
+            "sha256": "052e583cd9518177b7a2f51703bbe8edf3fba4c7aef0d4d2ab416a0423e04c2b"
+          },
+          {
+            "name": "swift/playgrounds/LiveExecutionResultsRuntime.framework/Versions/A/Modules/LiveExecutionResultsRuntime.swiftmodule/arm64e-apple-macos.swiftinterface",
+            "sha256": "cdd0844a18e63591d2caebabaef6f69132ddf8eee07b46ce208d901b280c79ea"
+          },
+          {
+            "name": "swift/playgrounds/LiveExecutionResultsRuntime.framework/Versions/A/Modules/LiveExecutionResultsRuntime.swiftmodule/x86_64-apple-ios-macabi.swiftdoc",
+            "sha256": "6d5960a41aae509885c1f510b808e90bb34734b9d1e1d5a8c6b2f0e36588fd38"
+          },
+          {
+            "name": "swift/playgrounds/LiveExecutionResultsRuntime.framework/Versions/A/Modules/LiveExecutionResultsRuntime.swiftmodule/x86_64-apple-ios-macabi.swiftinterface",
+            "sha256": "37ddf76c9a829d7d86b9cf66b2171753551fd12f55ed9fe16244fe52f42708fe"
+          },
+          {
+            "name": "swift/playgrounds/LiveExecutionResultsRuntime.framework/Versions/A/Modules/LiveExecutionResultsRuntime.swiftmodule/x86_64-apple-macos.swiftdoc",
+            "sha256": "d99da8ff3bb474c97ba113f421a2389e33fc4d078073d7547ac1ff826b2f6837"
+          },
+          {
+            "name": "swift/playgrounds/LiveExecutionResultsRuntime.framework/Versions/A/Modules/LiveExecutionResultsRuntime.swiftmodule/x86_64-apple-macos.swiftinterface",
+            "sha256": "26c72cbfd83720e08a0f80bc37ce900a2136a4cf8081392c9c3647890dffcd9c"
+          },
+          {
+            "name": "swift/playgrounds/LiveExecutionResultsRuntime.framework/Versions/A/Modules/module.modulemap",
+            "sha256": "eba71155e17e1032535872f69fa542799ed3c68456e0e5bda5bcf706ee352c03"
+          },
+          {
+            "name": "swift/shims/AssertionReporting.h",
+            "sha256": "b544df43e97ff37086f9bf0a41090e6f0207010933be016b3bd4ad8806693b09"
+          },
+          {
+            "name": "swift/shims/CoreFoundationShims.h",
+            "sha256": "679f086bfd9fb6d42ec18fd80aa5a005119deff46136d7bb6f60e4649b6f0bf4"
+          },
+          {
+            "name": "swift/shims/EmbeddedShims.h",
+            "sha256": "63038e50a0354298116d85254cc652b2a702e1412fde32521063aefdd02a8f6b"
+          },
+          {
+            "name": "swift/shims/FoundationShims.h",
+            "sha256": "965ce26afaaf84a447604a9a14573af9f852d668d82a53ad1459cdeae27dfbc3"
+          },
+          {
+            "name": "swift/shims/GlobalObjects.h",
+            "sha256": "75ff9d5785b95c5db4037c3d90e12977ce2522a65b004a8000756116c4da9b6f"
+          },
+          {
+            "name": "swift/shims/HeapObject.h",
+            "sha256": "d7701dcb8bf78415062382b6602e60a5c3a4509fd24d9e7ec9c49d1651a22f4f"
+          },
+          {
+            "name": "swift/shims/KeyPath.h",
+            "sha256": "9b1eb4b091e0f94027d20cdf1370e98bb280a08abd13ab4ea7c2de623961c57b"
+          },
+          {
+            "name": "swift/shims/LibcOverlayShims.h",
+            "sha256": "69dcc240d19340b4d60cd948829e20e501109a2e5d266128a5b352812c5cac1e"
+          },
+          {
+            "name": "swift/shims/LibcShims.h",
+            "sha256": "6bf64b996c7dc8e02a2122beb424e8f26c38e43260f86ae0c0bceb15aad598f2"
+          },
+          {
+            "name": "swift/shims/MetadataSections.h",
+            "sha256": "5dd107839fce4454cd23c0525b123ddfa97503cb7f3b1b57b73e1304e5b65aee"
+          },
+          {
+            "name": "swift/shims/OSOverlayShims.h",
+            "sha256": "85b5ec288ef2f04aa4f2c5a4ed33b28ca2887ce5e3555c16747fb26dca3bcfef"
+          },
+          {
+            "name": "swift/shims/Random.h",
+            "sha256": "942ac04105665b7c076901008fcc755e930e0ef8350127a8273ab67bf3ce4820"
+          },
+          {
+            "name": "swift/shims/RefCount.h",
+            "sha256": "ea5064cb16056f1b9a5334549a8e64adfd6f3c8593c0a1ae5a63a546a99b768a"
+          },
+          {
+            "name": "swift/shims/Reflection.h",
+            "sha256": "49fb9609f2748c30dd4db4d4b3ff98543147c2bc4f7d6991dafa422aecb40ff8"
+          },
+          {
+            "name": "swift/shims/RuntimeShims.h",
+            "sha256": "eed9a63acb34334e9ca2f50e0570c1d9be72d9f08ca5200cdde0005aa3dd16d1"
+          },
+          {
+            "name": "swift/shims/RuntimeStubs.h",
+            "sha256": "3daf9fba8fb1ba25ceea71ed561e2910e7ab2b2baf39402f9cf486c39f7dea10"
+          },
+          {
+            "name": "swift/shims/SwiftStdbool.h",
+            "sha256": "29ee078c5d2d5ea3a6c086a388f707b09b9a064db754ea114602985e0dbbe2f6"
+          },
+          {
+            "name": "swift/shims/SwiftStddef.h",
+            "sha256": "972583952d490ff2b623b9fd22cbd63b2dc6bc74ed215448dd91c9bed46ad403"
+          },
+          {
+            "name": "swift/shims/SwiftStdint.h",
+            "sha256": "d6acebeab10ee6485bbf0e3ca5fae7d57db80075cfe9cc412284999c89db8940"
+          },
+          {
+            "name": "swift/shims/System.h",
+            "sha256": "5877ebd8257366a77b63dbcb5dcac14cfd798f855b4f444695053993a397f0cd"
+          },
+          {
+            "name": "swift/shims/Target.h",
+            "sha256": "5739973eee2eab1f369851d4ed342f6a810a0d0949389168869a415b3f7819ef"
+          },
+          {
+            "name": "swift/shims/ThreadLocalStorage.h",
+            "sha256": "0c6d74e30e8921cf0ed57463410d31ca0df08b6dd1519e1251c4008f9c7b7248"
+          },
+          {
+            "name": "swift/shims/UnicodeData.h",
+            "sha256": "e7e400c53d81b744c77e6d7b688f96ccbeb86a1af1d9d3cea5e09ba7b74fbd11"
+          },
+          {
+            "name": "swift/shims/Visibility.h",
+            "sha256": "d175e08fd88726fcc87c4577b05b62f3cdb03da5f862b1c26255c27b7357f38d"
+          },
+          {
+            "name": "swift/shims/XPCOverlayShims.h",
+            "sha256": "86f0fcfaaceb33346bab719cfcc6670d1d759d8561040478318bc138121f34d3"
+          },
+          {
+            "name": "swift/shims/_SwiftConcurrency.h",
+            "sha256": "43bec5f9cda12084a18dd91af11b1c25ec23f07f6283cc28ad2a6560419c2777"
+          },
+          {
+            "name": "swift/shims/_SwiftDistributed.h",
+            "sha256": "59d32c1257e7bf02aabb0bd70094098e361ed9c2748713b08c3275b0b7dad19a"
+          },
+          {
+            "name": "swift/shims/_SynchronizationShims.h",
+            "sha256": "48b272b69b9e8b7c377a6bce9dd47a3350b9847c3deee50218f00b554ce4fb60"
+          },
+          {
+            "name": "swift/shims/module.modulemap",
+            "sha256": "7abb940713a910b5274d17e01c395917ac91e5564df61ee30d1bb4163e5fb276"
+          },
+          {
+            "name": "swift/simd.swiftmodule/arm64e-apple-ios-macabi.swiftdoc",
+            "sha256": "16488ed89e16085f090830023a211f2dd8c4f7c88a8915da083225132dff8958"
+          },
+          {
+            "name": "swift/simd.swiftmodule/arm64e-apple-ios-macabi.swiftinterface",
+            "sha256": "80b698435db0d07d526eb1a79f8c702bde089ec2a2a9274bae30e8a537a3cc31"
+          },
+          {
+            "name": "swift/simd.swiftmodule/arm64e-apple-macos.swiftdoc",
+            "sha256": "818f90e72761204d991ff40a10087f91ce6b406849dbb6c3dd62b3d35b3c00b5"
+          },
+          {
+            "name": "swift/simd.swiftmodule/arm64e-apple-macos.swiftinterface",
+            "sha256": "776300d720f7a496c1f1e093375756b6a71284ca3d8dc6538a09c497d7588d06"
+          },
+          {
+            "name": "swift/simd.swiftmodule/x86_64-apple-ios-macabi.swiftdoc",
+            "sha256": "bcdbf5e2b918119ca6bb501d8ae49483705d0904c0a7199f36be985c13f3d8a7"
+          },
+          {
+            "name": "swift/simd.swiftmodule/x86_64-apple-ios-macabi.swiftinterface",
+            "sha256": "f5f5582ff899da1ad1773c555a2cf593aa184897f6c39a00dd7b10feeacbaba5"
+          },
+          {
+            "name": "swift/simd.swiftmodule/x86_64-apple-macos.swiftdoc",
+            "sha256": "136f52e15f5538002c90c11b04a7fe6660f54f754b5a0d1ec7be882dd50c9e16"
+          },
+          {
+            "name": "swift/simd.swiftmodule/x86_64-apple-macos.swiftinterface",
+            "sha256": "d7538b87d32dbb0765f8d3a06d750dfb7774ddee37eac137a9eac462e3e8d8b7"
+          },
+          {
+            "name": "swift/sys_time.swiftmodule/arm64e-apple-ios-macabi.swiftdoc",
+            "sha256": "af992f051bbe3fd573932e7e5042e42929e3b3975ec030fdb1a462d95c944993"
+          },
+          {
+            "name": "swift/sys_time.swiftmodule/arm64e-apple-ios-macabi.swiftinterface",
+            "sha256": "9883916f9e691cbbd415711987bf4d08d7db37ede3150d1b9e5181dac232f96a"
+          },
+          {
+            "name": "swift/sys_time.swiftmodule/arm64e-apple-macos.swiftdoc",
+            "sha256": "e8157e3c8c46f748a49dab231b4fe9513b02f99557d3e99f957b00af094b1842"
+          },
+          {
+            "name": "swift/sys_time.swiftmodule/arm64e-apple-macos.swiftinterface",
+            "sha256": "ce276567fe0e21147df8af7847053c8598d9757f8a08dee9821a9dfc0bb0f523"
+          },
+          {
+            "name": "swift/sys_time.swiftmodule/x86_64-apple-ios-macabi.swiftdoc",
+            "sha256": "ebc836960752ee52c9e451695c90a0ecc129377d8c30c4787fe72a9d9c5f7ec6"
+          },
+          {
+            "name": "swift/sys_time.swiftmodule/x86_64-apple-ios-macabi.swiftinterface",
+            "sha256": "173106a410e7d50b1b1585bd368e3808145eeb688f042987608e20788d410648"
+          },
+          {
+            "name": "swift/sys_time.swiftmodule/x86_64-apple-macos.swiftdoc",
+            "sha256": "e1a4314e57e480f48d448fe921a922882f40b12ee62533536811a2f29c3913f8"
+          },
+          {
+            "name": "swift/sys_time.swiftmodule/x86_64-apple-macos.swiftinterface",
+            "sha256": "c7479a875228638345b01e59d2c4d98ca238b1022ce32fe32f5f1dc05cd0e1bc"
+          },
+          {
+            "name": "swift/unistd.swiftmodule/arm64e-apple-ios-macabi.swiftdoc",
+            "sha256": "5b4fc5ae2754ddebee7557def7ff574804058ade17b990a82fbda7d6a25029dd"
+          },
+          {
+            "name": "swift/unistd.swiftmodule/arm64e-apple-ios-macabi.swiftinterface",
+            "sha256": "e94125ef5f508c96a38fb980952f5b3b8a5139389e874be59e9c4738f2f3316c"
+          },
+          {
+            "name": "swift/unistd.swiftmodule/arm64e-apple-macos.swiftdoc",
+            "sha256": "7bf948ed20858b7453111c4ac2574eac4161df80b78adacb3d9b98e2b07da7d5"
+          },
+          {
+            "name": "swift/unistd.swiftmodule/arm64e-apple-macos.swiftinterface",
+            "sha256": "8b64e325024840869828236e070cbf0b8098549690acd1ce46bab0d526dd6f01"
+          },
+          {
+            "name": "swift/unistd.swiftmodule/x86_64-apple-ios-macabi.swiftdoc",
+            "sha256": "2078ad9125c8882377f932c152ba946c2ebf38d60d9028b686eb4413ef64ea83"
+          },
+          {
+            "name": "swift/unistd.swiftmodule/x86_64-apple-ios-macabi.swiftinterface",
+            "sha256": "f9b714f2fcba206349ae34e1c393f0a32f7a22ee938f001c3c6ba5a736cf6a27"
+          },
+          {
+            "name": "swift/unistd.swiftmodule/x86_64-apple-macos.swiftdoc",
+            "sha256": "71d730a1870429b08d010133bc6573f83dbd0135a09183a44ca50c26edf07dc1"
+          },
+          {
+            "name": "swift/unistd.swiftmodule/x86_64-apple-macos.swiftinterface",
+            "sha256": "d86621451be2db3fedb92e43b369a56bf3ec92abce9ee7736180c5f2e8a3eee9"
+          },
+          {
+            "name": "system/introspection/libdispatch.tbd",
+            "sha256": "06202c989d5944f062964f74aa12fe6ed455290620fdcafad2b2d5a0e465fed0"
+          },
+          {
+            "name": "system/introspection/libsystem_pthread.tbd",
+            "sha256": "278ec5c5826f8529377f299ba6644b5a912fbb9b9c998b12312d1514c8650ee0"
+          },
+          {
+            "name": "system/libcache.tbd",
+            "sha256": "6fd3be29067a32b455451700d0a839bdbf314d5fb0042d92f58bf23c2fb62db9"
+          },
+          {
+            "name": "system/libcommonCrypto.tbd",
+            "sha256": "32c8cd94ac6e2334e860aee268c3ca56abe29b19045b752c6d070a3419f29a83"
+          },
+          {
+            "name": "system/libcompiler_rt.tbd",
+            "sha256": "eaa03d5cac40dc650439f6a1aba8b8a56a7751fe579c107ec5ded1475e0d722e"
+          },
+          {
+            "name": "system/libcopyfile.tbd",
+            "sha256": "a10ac3f629d80666b507e4592d5c34cd26e8f9763266b4304ebc1d085fb46578"
+          },
+          {
+            "name": "system/libcorecrypto.tbd",
+            "sha256": "794d6f09517a42431a64ed429f5b7ddf8cc3ec87a998fda9d46eece606102d76"
+          },
+          {
+            "name": "system/libcorecrypto_noasm.tbd",
+            "sha256": "cfc1e02414cb76cded912277788d6d2b38317069020f8d5962a163bf3fb268a2"
+          },
+          {
+            "name": "system/libcorecrypto_trace.tbd",
+            "sha256": "b982faf2c2fded462f7074eda673b07248c2869ab0f3520826bb2bd7c08da4c0"
+          },
+          {
+            "name": "system/libdispatch.tbd",
+            "sha256": "a24e76121eb9948b6f6b68d19d68381b80eefed84a9e1b4a81478fb457820a50"
+          },
+          {
+            "name": "system/libdyld.tbd",
+            "sha256": "9b31801ca13227f701fcf270bc3ccb4b26940c606842fba3bee58eb511968dfa"
+          },
+          {
+            "name": "system/libkeymgr.tbd",
+            "sha256": "14592bc77a4302c68d6a7d52513b0dbdd483c82578fa20d1a0077a167b54d2d4"
+          },
+          {
+            "name": "system/libkxld.tbd",
+            "sha256": "218ff497c8d6aa385a2e998378115ab4b746b9a6d8aaa0b0ddb79902d556cdf7"
+          },
+          {
+            "name": "system/liblaunch.tbd",
+            "sha256": "a15837eca1f4e5da43c5ee5a83416e793fbfac76fd37bf25ae8eb8fad67133a9"
+          },
+          {
+            "name": "system/libmacho.tbd",
+            "sha256": "54c404de703d6924a7528162a59290cef5edc6e49e087485fa8775e2a568a0dc"
+          },
+          {
+            "name": "system/libmathCommon.A.tbd",
+            "sha256": "4f96f1402e1950b1764ac6accd0d2b9c1ca197b7783caae5e838fd0a4b474028"
+          },
+          {
+            "name": "system/libmathCommon.tbd",
+            "sha256": "4f96f1402e1950b1764ac6accd0d2b9c1ca197b7783caae5e838fd0a4b474028"
+          },
+          {
+            "name": "system/libquarantine.tbd",
+            "sha256": "f21cd3a82618e1a8959a1bf7e3f6cc1961e5e6cd36de920ab3987b3e005c9191"
+          },
+          {
+            "name": "system/libremovefile.tbd",
+            "sha256": "71ed7da70aea6f69bfa24b2ac5bb1804628c817d53e33cad52cb94a089f762ef"
+          },
+          {
+            "name": "system/libsystem_asl.tbd",
+            "sha256": "b014fa905ccac655bf6513a1f0ca4e67a2c536446f1c5fc85bf0333ab41fa945"
+          },
+          {
+            "name": "system/libsystem_blocks.tbd",
+            "sha256": "b9d26f7a24fca9b68506a84b683d970b56008ce76b54c7af370d4fd34dcc872d"
+          },
+          {
+            "name": "system/libsystem_c.tbd",
+            "sha256": "36ef9c7239b90f1de6ab753e64ed34459f7deab0cb0bebe70a12f93f953e2d07"
+          },
+          {
+            "name": "system/libsystem_collections.tbd",
+            "sha256": "6e7bb87993f47308c7da1b0ec41e38c1b42fe7550d8f13dd2eae0ed662faae0f"
+          },
+          {
+            "name": "system/libsystem_configuration.tbd",
+            "sha256": "144a74427759bfd8bf4b9869a798f638bf8d07f6560ec31ce09aab5bb77474b1"
+          },
+          {
+            "name": "system/libsystem_containermanager.tbd",
+            "sha256": "2007254f25420eee384c1c33c1b994ce9b81f83405dedfa4c24cd4c5eee910dc"
+          },
+          {
+            "name": "system/libsystem_coreservices.tbd",
+            "sha256": "4708fc903f9bd899669b3ef7a81418358f58ae744562577b9c0faf9131fe1164"
+          },
+          {
+            "name": "system/libsystem_darwin.tbd",
+            "sha256": "fd0f1152ccec85e6c7929717c5932bb728154267b0e7facaf3ac5e38e62a9e16"
+          },
+          {
+            "name": "system/libsystem_darwindirectory.tbd",
+            "sha256": "9e68e669dfa8921c6421b1fbf714f76b7e2372febda5bdf2da642a365e39d8ce"
+          },
+          {
+            "name": "system/libsystem_dnssd.tbd",
+            "sha256": "54724a7f88e01829a2563cb5fd9bb172f91c6e4d29423f2da9e69ea0c9460e13"
+          },
+          {
+            "name": "system/libsystem_eligibility.tbd",
+            "sha256": "51c712109f0cd3d3ef0f8d52e64d6e79755bed900e06df4a536a156e0babfca5"
+          },
+          {
+            "name": "system/libsystem_featureflags.tbd",
+            "sha256": "b9f13bc542d3d7ee8830e29c7f144fcfec4b7d5b6050aae0eccb91071f46bf46"
+          },
+          {
+            "name": "system/libsystem_info.tbd",
+            "sha256": "9ba6e1d7adbd75e5583a8fa34fdc3a1ef769f1eeddae5ef66f7831439a64a628"
+          },
+          {
+            "name": "system/libsystem_kernel.tbd",
+            "sha256": "e43e612a310833b16da9d8a8eea02b62877ad5950288cbbd363d68e46940cf98"
+          },
+          {
+            "name": "system/libsystem_m.tbd",
+            "sha256": "85996e30b7fc14da5dbe78cc0fc2027c7e02a907189a643a0095bbff1e2804a1"
+          },
+          {
+            "name": "system/libsystem_malloc.tbd",
+            "sha256": "abe4817ff82f1c06bd88e721cd20b0714e17ad2e9a2210378d211c17adb4306d"
+          },
+          {
+            "name": "system/libsystem_networkextension.tbd",
+            "sha256": "70c76b413b6409fe6954f3bcab802f2fa851a2407b745c738effd30b14e244b3"
+          },
+          {
+            "name": "system/libsystem_notify.tbd",
+            "sha256": "e26ba5e81cf3a97461dafc07f913c3e96044f90062e574ffea73e0872b2013d8"
+          },
+          {
+            "name": "system/libsystem_platform.tbd",
+            "sha256": "e607e3cda6b3c1b5e1f2d77b6848db64c650a52c8191aa69a692c4d7a7e8aea2"
+          },
+          {
+            "name": "system/libsystem_pthread.tbd",
+            "sha256": "76fa53316fc510ec8b24f4a10b57b475c0fa36549b905eb4bfbd4f8d849b3c6d"
+          },
+          {
+            "name": "system/libsystem_sandbox.tbd",
+            "sha256": "1ca27451c293486c04e529a26b832492caeffcf2d738c5b12001ef6fa1cc7c68"
+          },
+          {
+            "name": "system/libsystem_sanitizers.tbd",
+            "sha256": "e0ad25f94464b1bf5d92ba432f6ec7abda2efe0489c9bb3601ce99c5bf92fcc8"
+          },
+          {
+            "name": "system/libsystem_secinit.tbd",
+            "sha256": "a8109884c7a0d2305871b4f615d18b9cc99d9285512105ced62f853728cc2e7c"
+          },
+          {
+            "name": "system/libsystem_symptoms.tbd",
+            "sha256": "662d20211b39a76900e5a2b8a93342a8bae879e09095b0d63d5e6737a6c4b681"
+          },
+          {
+            "name": "system/libsystem_trace.tbd",
+            "sha256": "e7bce626f0ee8bb95904bab2a90f073e901653726ad0bb2eab4a78ae94419f90"
+          },
+          {
+            "name": "system/libunc.tbd",
+            "sha256": "a687c91218ad482c2cbb9be02b4dd838a41c9c2605603af735a92eea0e2705ae"
+          },
+          {
+            "name": "system/libunwind.tbd",
+            "sha256": "c503660b11078801c40ef7d17ebf17e9fccf7818db4bac9da3c8e4d710f1fffb"
+          },
+          {
+            "name": "system/libxpc.tbd",
+            "sha256": "45480c8def4d07dedac3e9fa0d04d49b3cd80f752f207f5496e37ba8ce58a478"
+          },
+          {
+            "name": "updaters/libAce3Updater.tbd",
+            "sha256": "dd8a2bde33a27d780aa097105034ba88b0cdbfea79a63bdbc2f289679b67c060"
+          },
+          {
+            "name": "updaters/libAppleTCONUpdater.tbd",
+            "sha256": "784b32be718fa068ac22920219bdc72d575190e831e410218b280298ab07f4b8"
+          },
+          {
+            "name": "updaters/libAppleTconUARPUpdater.tbd",
+            "sha256": "c520d6d0a14ee8f26764cb9a082e407b9c9bef0463f4fc4fcfbc27285dac99d0"
+          },
+          {
+            "name": "updaters/libAppleTypeCRetimerUpdater.tbd",
+            "sha256": "2c2ecf7ef4be4cc565244ad2f9dca0707a7bf47b065bc407e88e5996e71b25bf"
+          },
+          {
+            "name": "updaters/libPFXUpdater.tbd",
+            "sha256": "eeb993a5e131c23f8d7fc72f1482e994fed677da2f51de677473a19c08150669"
+          },
+          {
+            "name": "updaters/libPS190Updater.tbd",
+            "sha256": "edc7df88094587806205caac5412541c8c6c566a4253c08e21bd810b0e92b698"
+          },
+          {
+            "name": "updaters/libSEUpdater.tbd",
+            "sha256": "423310ee2caa9912e4d0022a1ae81a9ae55a840a1739da1948ffe1ad0db0670b"
+          },
+          {
+            "name": "usd/libAlembic.tbd",
+            "sha256": "3f2bd563bb7e25e3388494f9a41f2fb4bc0761d584e04a8896d30d0b70aff2f3"
+          },
+          {
+            "name": "usd/libHalf.tbd",
+            "sha256": "3f2bd563bb7e25e3388494f9a41f2fb4bc0761d584e04a8896d30d0b70aff2f3"
+          },
+          {
+            "name": "usd/libIex.tbd",
+            "sha256": "3f2bd563bb7e25e3388494f9a41f2fb4bc0761d584e04a8896d30d0b70aff2f3"
+          },
+          {
+            "name": "usd/libImath.tbd",
+            "sha256": "3f2bd563bb7e25e3388494f9a41f2fb4bc0761d584e04a8896d30d0b70aff2f3"
+          },
+          {
+            "name": "usd/libOSD.tbd",
+            "sha256": "3f2bd563bb7e25e3388494f9a41f2fb4bc0761d584e04a8896d30d0b70aff2f3"
+          },
+          {
+            "name": "usd/libtbb.tbd",
+            "sha256": "3f2bd563bb7e25e3388494f9a41f2fb4bc0761d584e04a8896d30d0b70aff2f3"
+          },
+          {
+            "name": "usd/libusd_ms.tbd",
+            "sha256": "3f2bd563bb7e25e3388494f9a41f2fb4bc0761d584e04a8896d30d0b70aff2f3"
+          }
+        ]
+      }
+    ]
+  },
+  "rustc_version": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+  "source_ir_sha256": "4cd2bd7d5e332de50e5cd32ed5307927cf3657b1f0f33541e50d7b7fb935067e",
+  "source_sha256": "6fdd9ca51e80455e2771d6fb5cc360dd2101a252bdc409157725b829b6750c15",
+  "startup_sha256": "785b06c075a0ac567889fd566b2d38d45bbe455b471b5a9408e5487008ae854b",
+  "target": "triple=aarch64-apple-darwin;pointer_width=64;endian=Little;format=MachO",
+  "tools": {
+    "abi": "libc++;EH=OFF;fixed SDK RTTI",
+    "applied_content_tree_sha256": "4f5272bc396043942f33bb77617eb16d595a5b57ca01aa01e5c002d12014d3dc",
+    "budget": "23b-candidate-50x-64MiB-300s-1GiB-v1",
+    "environment_assumption": "23b-trusted-local-r3-accepted-v1",
+    "files": [
+      {
+        "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+        "role": "formula-closure",
+        "sha256": "2c7a11f68226b59365c84d76785944fc8f4d9a1e76a71efb29e7ab2844eafe17"
+      },
+      {
+        "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+        "role": "opt",
+        "sha256": "4457cf2c70a8dfacb58138ef788b84d030c410e5965ee0829763c50cd23cc9b3"
+      },
+      {
+        "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+        "role": "clang",
+        "sha256": "e82266fa320dcc28f8e13b2a5966458c57116ff27a4bc12f1c1d1318c5c6049f"
+      },
+      {
+        "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+        "role": "sdk-tool",
+        "sha256": "502aa3197ea25766bbfae299a576d6dffe8f696cacc588eeaa271c9a9ee127cd"
+      },
+      {
+        "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+        "role": "llvm-as",
+        "sha256": "312cedf6f975c674d921351ce9d06993220a8091e13d37510c4ab66daf6f7e46"
+      },
+      {
+        "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+        "role": "llc",
+        "sha256": "90ec0a200eae02f5b5e3f9af2f09d6c9023ac605858a4a7ec965bb4fc3afcccc"
+      },
+      {
+        "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+        "role": "sdk-config",
+        "sha256": "746ef973470a5f8aa182d37019bc0c336b217d0908418b379524f4aec72f2218"
+      },
+      {
+        "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+        "role": "linker",
+        "sha256": "28df90fbcadf4ab20db9e9dd2fd0ada63d5dce0dd92839774508ce6dbc8544bd"
+      },
+      {
+        "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+        "role": "plugin",
+        "sha256": "b58f90a9f656b247c638508c9f290708bb0877ba6645e1c6f89c22ccb640b3a5"
+      },
+      {
+        "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+        "role": "dependency",
+        "sha256": "64b9d0bc632097717e73eaf311f5797a52c426f31b3eac0125c427808c044074"
+      },
+      {
+        "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+        "role": "dependency",
+        "sha256": "702e32394543a340f937864f6c5071690f8de61f0a33aa16563d5c84efbc5fa1"
+      },
+      {
+        "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+        "role": "dependency",
+        "sha256": "089d7fae38082a920f3eac890fc633fb5d754e16e8898b95617b07a12ac2ae59"
+      },
+      {
+        "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+        "role": "dependency",
+        "sha256": "c9c6a2c6f4b8fce23f1cda386ade33c6a8c1585dda9a394568ae1b6fb2a60601"
+      },
+      {
+        "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+        "role": "dependency",
+        "sha256": "648ca06450d5fe9acc9599c8635dd7bfef8eba2a46cd329dfee0732f236ab451"
+      },
+      {
+        "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+        "role": "dependency",
+        "sha256": "100ae92e3d37463d7efe9a5707a26de08a488302f0d25bd731f29a54e73a0e16"
+      },
+      {
+        "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+        "role": "dependency",
+        "sha256": "778bcad631a6bb8a4e652a3ca03ab2a5e5be15d3aba387e24b454e642ea778dc"
+      },
+      {
+        "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+        "role": "dependency",
+        "sha256": "cb2f32e2408fcb6c261a6b24c100677290a3e47db2311926f283f7c858693853"
+      },
+      {
+        "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+        "role": "dependency",
+        "sha256": "f08103756db989fd32542c309a6b816e4b23a886081ad8e3809b55f1bcd89c8c"
+      },
+      {
+        "path_protection": "proof-unavailable-or-writable-trusted-local-assumption",
+        "role": "dependency",
+        "sha256": "c5a2cd34fdda7de3262c4b1a79aae42a018d6128fecfce8384bb39d7f4cf8292"
+      }
+    ],
+    "host": "macos-aarch64",
+    "llvm": "23.1.7",
+    "manifest_variant": "23b-observer-v1",
+    "parameters_version": 1,
+    "patches": [
+      "f54a85cd868fb7717d25e1a6ca3d8bac07d86aeefbcb05634dd78cc321ae6c2b",
+      "59848628553611302b3f3517b2670538698e99ebe2517389e9d236c1f8e5e329"
+    ],
+    "path_protection": "best-effort-not-immutable-execution-proof",
+    "source_commit": "fd20aaf2f8a14097b16552c0f8d7422cbe6105f1",
+    "source_manifest_sha256": "7df20a09919dd8ad86fdc7f5bbcf6deebbfb54d9630d2a7620241aaa79e28c3e",
+    "source_tree": "c18e4bc9fc2b770f7957dbbedddb15b32c7910ed"
+  }
+}

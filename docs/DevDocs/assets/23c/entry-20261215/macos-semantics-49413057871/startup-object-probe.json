@@ -1,0 +1,27 @@
+{
+  "sdk": "/Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk",
+  "probes": [
+    {
+      "path": "/Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/lib/crt1.o",
+      "exists": true,
+      "placement": "link_inputs_before",
+      "sha256": "261e8308524f97f857a7047e676867f83d0469ed8a703613dd42c71fd51cb479"
+    },
+    {
+      "path": "/Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/lib/crti.o",
+      "exists": false,
+      "placement": "link_inputs_before",
+      "sha256": null
+    },
+    {
+      "path": "/Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/lib/crtn.o",
+      "exists": false,
+      "placement": "link_inputs_after",
+      "sha256": null
+    }
+  ],
+  "link_inputs_before": [
+    "/Applications/Xcode_16.4.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/lib/crt1.o"
+  ],
+  "link_inputs_after": []
+}

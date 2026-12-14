@@ -1,0 +1,2926 @@
+{
+  "scope": "actual-xiao-build-cli O0; no independent opt substitute",
+  "records": [
+    {
+      "case": "control-O0-plain",
+      "source": "control",
+      "level": 0,
+      "passes": [],
+      "repeat": false,
+      "argv": [
+        "/Users/runner/.bun/bin/bun",
+        "/Users/runner/work/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/control.xiao",
+        "-o",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/control-O0-plain-artifact",
+        "-O0",
+        "--json"
+      ],
+      "status": "success",
+      "exit": 0,
+      "response": {
+        "type": "result",
+        "request_id": "build-mxnw90ye-ufecwt4x",
+        "operation": "build",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [
+          {
+            "code": "X06-LIFETIME-005",
+            "message_id": "x06.lifetime.dynamic_check",
+            "severity": "warning",
+            "span": {
+              "start": 139,
+              "end": 148
+            },
+            "params": {
+              "reason": {
+                "type": "text",
+                "value": "\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5"
+              },
+              "value": {
+                "type": "text",
+                "value": "2"
+              }
+            },
+            "message": "\u503c 2 \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5",
+            "text": "\u503c 2 \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5"
+          }
+        ],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": null,
+        "artifact": {
+          "executable": "/Users/runner/work/_temp/23b-work/macos-semantics/control-O0-plain-artifact",
+          "llvm_ir_output": null,
+          "toolchain_fingerprint": "xiao-fnv1a64-6b96ccff27afadbf",
+          "uses_runtime": true,
+          "runtime_components": [
+            "rc",
+            "value",
+            "weak"
+          ],
+          "optimization_level": 0,
+          "optimization_fingerprint": "xiao-llvm-fnv1a64-0fedc9235f430780",
+          "optimization_backend": "clang",
+          "xiao_passes_registered": false,
+          "object_digest": "8026b741a6b2286895ce019e1c41820bfdc6bf52001d5d6d95db8105a48afcbc",
+          "artifact_runtime": {
+            "object_format": "macho",
+            "declared_components": [
+              "rc",
+              "value",
+              "weak"
+            ],
+            "observed_components": [
+              "rc",
+              "value",
+              "weak"
+            ],
+            "runtime_symbols": [
+              "xiao_runtime_abi_is_compatible",
+              "xiao_runtime_error_attach_span",
+              "xiao_runtime_error_checkpoint_reset",
+              "xiao_runtime_error_class",
+              "xiao_runtime_error_clear",
+              "xiao_runtime_error_exit_code",
+              "xiao_runtime_error_push_native_frame",
+              "xiao_runtime_error_report",
+              "xiao_runtime_fatal_abi",
+              "xiao_runtime_language_context_set",
+              "xiao_runtime_print_values_with_capabilities",
+              "xiao_runtime_release",
+              "xiao_runtime_release_trace_begin",
+              "xiao_runtime_release_trace_flush",
+              "xiao_runtime_retain",
+              "xiao_runtime_value_binary",
+              "xiao_runtime_value_copy",
+              "xiao_runtime_value_int",
+              "xiao_runtime_value_none",
+              "xiao_runtime_value_release_strong",
+              "xiao_runtime_weak_release",
+              "xiao_runtime_weak_retain"
+            ],
+            "unclassified_runtime_symbols": [],
+            "dependencies": [
+              "/usr/lib/libSystem.B.dylib"
+            ],
+            "diagnostic_symbols": [],
+            "verification": "complete"
+          },
+          "diagnostic_activation": null,
+          "diagnostics_component": null,
+          "runtime_config": null
+        }
+      },
+      "code": null,
+      "stage": null,
+      "expected_code": null,
+      "runtime_exit": 0,
+      "stdout_hex": "300a300a310a310a",
+      "stderr_hex": "",
+      "exe_sha256": "8026b741a6b2286895ce019e1c41820bfdc6bf52001d5d6d95db8105a48afcbc"
+    },
+    {
+      "case": "control-O0-sub",
+      "source": "control",
+      "level": 0,
+      "passes": [
+        "sub"
+      ],
+      "repeat": false,
+      "argv": [
+        "/Users/runner/.bun/bin/bun",
+        "/Users/runner/work/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/control.xiao",
+        "-o",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/control-O0-sub-artifact",
+        "-O0",
+        "--json",
+        "-sub",
+        "--obf-seed",
+        "1"
+      ],
+      "status": "rejected",
+      "exit": 2,
+      "response": {
+        "type": "error",
+        "request_id": "build-mxnw91vg-93qo8z91",
+        "error": {
+          "code": "X11-CLI-OBF-008",
+          "message_id": "x11.driver.native_build",
+          "message": "\u6df7\u6dc6\u6784\u5efa\u5931\u8d25\uff1b\u672c\u6b21\u672a\u62a5\u544a\u53d1\u5e03\u6210\u529f",
+          "text": "\u6df7\u6dc6\u6784\u5efa\u5931\u8d25\uff1b\u672c\u6b21\u672a\u62a5\u544a\u53d1\u5e03\u6210\u529f",
+          "phase": "zero-changed",
+          "next_step": null,
+          "details": {}
+        },
+        "report": null,
+        "exit_code": 2
+      },
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "expected_code": "X11-CLI-OBF-008",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_success_cache": true
+    },
+    {
+      "case": "control-O0-bcf",
+      "source": "control",
+      "level": 0,
+      "passes": [
+        "bcf"
+      ],
+      "repeat": false,
+      "argv": [
+        "/Users/runner/.bun/bin/bun",
+        "/Users/runner/work/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/control.xiao",
+        "-o",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/control-O0-bcf-artifact",
+        "-O0",
+        "--json",
+        "-bcf",
+        "--obf-seed",
+        "1"
+      ],
+      "status": "success",
+      "exit": 0,
+      "response": {
+        "type": "result",
+        "request_id": "build-mxnw99qp-jiaj5z2q",
+        "operation": "build",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": {
+          "kind": "obfuscation",
+          "value": "{\"cache_hit\":false,\"domain\":\"xiao.obfuscation.v1\",\"identity_sha256\":\"6ec2d8437d1f19180054e9474ef8dc5feab8c5e8e5d97458435726e89d7c3fe3\",\"parameters_version\":1,\"passes\":[\"bcf\"],\"pipeline\":\"verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1\",\"published\":true}"
+        },
+        "artifact": null
+      },
+      "code": null,
+      "stage": null,
+      "expected_code": null,
+      "runtime_exit": 0,
+      "stdout_hex": "300a300a310a310a",
+      "stderr_hex": "",
+      "exe_sha256": "d91a4b2b7b27df01d9d84ad04d9e22621d6cba961e7d91ff070126e401ccb571",
+      "semantic_equal": true,
+      "counts": {
+        "bcf": 54
+      },
+      "cache_hit": false
+    },
+    {
+      "case": "control-O0-bcf-repeat",
+      "source": "control",
+      "level": 0,
+      "passes": [
+        "bcf"
+      ],
+      "repeat": true,
+      "argv": [
+        "/Users/runner/.bun/bin/bun",
+        "/Users/runner/work/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/control.xiao",
+        "-o",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/control-O0-bcf-repeat-artifact",
+        "-O0",
+        "--json",
+        "-bcf",
+        "--obf-seed",
+        "1"
+      ],
+      "status": "success",
+      "exit": 0,
+      "response": {
+        "type": "result",
+        "request_id": "build-mxnw9ljm-2vq31cw3",
+        "operation": "build",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": {
+          "kind": "obfuscation",
+          "value": "{\"cache_hit\":true,\"domain\":\"xiao.obfuscation.v1\",\"identity_sha256\":\"6ec2d8437d1f19180054e9474ef8dc5feab8c5e8e5d97458435726e89d7c3fe3\",\"parameters_version\":1,\"passes\":[\"bcf\"],\"pipeline\":\"verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1\",\"published\":true}"
+        },
+        "artifact": null
+      },
+      "code": null,
+      "stage": null,
+      "expected_code": null,
+      "runtime_exit": 0,
+      "stdout_hex": "300a300a310a310a",
+      "stderr_hex": "",
+      "exe_sha256": "d91a4b2b7b27df01d9d84ad04d9e22621d6cba961e7d91ff070126e401ccb571",
+      "semantic_equal": true,
+      "counts": {
+        "bcf": 54
+      },
+      "cache_hit": true
+    },
+    {
+      "case": "control-O0-sub-bcf",
+      "source": "control",
+      "level": 0,
+      "passes": [
+        "sub",
+        "bcf"
+      ],
+      "repeat": false,
+      "argv": [
+        "/Users/runner/.bun/bin/bun",
+        "/Users/runner/work/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/control.xiao",
+        "-o",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/control-O0-sub-bcf-artifact",
+        "-O0",
+        "--json",
+        "-sub",
+        "-bcf",
+        "--obf-seed",
+        "1"
+      ],
+      "status": "rejected",
+      "exit": 2,
+      "response": {
+        "type": "error",
+        "request_id": "build-mxnw9wvx-6cbcedwo",
+        "error": {
+          "code": "X11-CLI-OBF-008",
+          "message_id": "x11.driver.native_build",
+          "message": "\u6df7\u6dc6\u6784\u5efa\u5931\u8d25\uff1b\u672c\u6b21\u672a\u62a5\u544a\u53d1\u5e03\u6210\u529f",
+          "text": "\u6df7\u6dc6\u6784\u5efa\u5931\u8d25\uff1b\u672c\u6b21\u672a\u62a5\u544a\u53d1\u5e03\u6210\u529f",
+          "phase": "zero-changed",
+          "next_step": null,
+          "details": {}
+        },
+        "report": null,
+        "exit_code": 2
+      },
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "expected_code": "X11-CLI-OBF-008",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_success_cache": true
+    },
+    {
+      "case": "control-O0-fla",
+      "source": "control",
+      "level": 0,
+      "passes": [
+        "fla"
+      ],
+      "repeat": false,
+      "argv": [
+        "/Users/runner/.bun/bin/bun",
+        "/Users/runner/work/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/control.xiao",
+        "-o",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/control-O0-fla-artifact",
+        "-O0",
+        "--json",
+        "-fla",
+        "--obf-seed",
+        "1"
+      ],
+      "status": "success",
+      "exit": 0,
+      "response": {
+        "type": "result",
+        "request_id": "build-mxnwa53e-exnuyw40",
+        "operation": "build",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": {
+          "kind": "obfuscation",
+          "value": "{\"cache_hit\":false,\"domain\":\"xiao.obfuscation.v1\",\"identity_sha256\":\"d5e37f7b7d14a94a939cf5da89190b9b5cf848499391d15ab6efdfb66804a745\",\"parameters_version\":1,\"passes\":[\"fla\"],\"pipeline\":\"verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1\",\"published\":true}"
+        },
+        "artifact": null
+      },
+      "code": null,
+      "stage": null,
+      "expected_code": null,
+      "runtime_exit": 0,
+      "stdout_hex": "300a300a310a310a",
+      "stderr_hex": "",
+      "exe_sha256": "e31c8a97426e2d9d9509c2948c07d10ad9cd33498e2be1d121a9b214ea03a29d",
+      "semantic_equal": true,
+      "counts": {
+        "fla": 2
+      },
+      "cache_hit": false
+    },
+    {
+      "case": "control-O0-fla-repeat",
+      "source": "control",
+      "level": 0,
+      "passes": [
+        "fla"
+      ],
+      "repeat": true,
+      "argv": [
+        "/Users/runner/.bun/bin/bun",
+        "/Users/runner/work/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/control.xiao",
+        "-o",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/control-O0-fla-repeat-artifact",
+        "-O0",
+        "--json",
+        "-fla",
+        "--obf-seed",
+        "1"
+      ],
+      "status": "success",
+      "exit": 0,
+      "response": {
+        "type": "result",
+        "request_id": "build-mxnwahrq-b8s034vn",
+        "operation": "build",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": {
+          "kind": "obfuscation",
+          "value": "{\"cache_hit\":true,\"domain\":\"xiao.obfuscation.v1\",\"identity_sha256\":\"d5e37f7b7d14a94a939cf5da89190b9b5cf848499391d15ab6efdfb66804a745\",\"parameters_version\":1,\"passes\":[\"fla\"],\"pipeline\":\"verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1\",\"published\":true}"
+        },
+        "artifact": null
+      },
+      "code": null,
+      "stage": null,
+      "expected_code": null,
+      "runtime_exit": 0,
+      "stdout_hex": "300a300a310a310a",
+      "stderr_hex": "",
+      "exe_sha256": "e31c8a97426e2d9d9509c2948c07d10ad9cd33498e2be1d121a9b214ea03a29d",
+      "semantic_equal": true,
+      "counts": {
+        "fla": 2
+      },
+      "cache_hit": true
+    },
+    {
+      "case": "control-O0-sub-fla",
+      "source": "control",
+      "level": 0,
+      "passes": [
+        "sub",
+        "fla"
+      ],
+      "repeat": false,
+      "argv": [
+        "/Users/runner/.bun/bin/bun",
+        "/Users/runner/work/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/control.xiao",
+        "-o",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/control-O0-sub-fla-artifact",
+        "-O0",
+        "--json",
+        "-sub",
+        "-fla",
+        "--obf-seed",
+        "1"
+      ],
+      "status": "rejected",
+      "exit": 2,
+      "response": {
+        "type": "error",
+        "request_id": "build-mxnwatsi-r2ax099r",
+        "error": {
+          "code": "X11-CLI-OBF-008",
+          "message_id": "x11.driver.native_build",
+          "message": "\u6df7\u6dc6\u6784\u5efa\u5931\u8d25\uff1b\u672c\u6b21\u672a\u62a5\u544a\u53d1\u5e03\u6210\u529f",
+          "text": "\u6df7\u6dc6\u6784\u5efa\u5931\u8d25\uff1b\u672c\u6b21\u672a\u62a5\u544a\u53d1\u5e03\u6210\u529f",
+          "phase": "zero-changed",
+          "next_step": null,
+          "details": {}
+        },
+        "report": null,
+        "exit_code": 2
+      },
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "expected_code": "X11-CLI-OBF-008",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_success_cache": true
+    },
+    {
+      "case": "control-O0-bcf-fla",
+      "source": "control",
+      "level": 0,
+      "passes": [
+        "bcf",
+        "fla"
+      ],
+      "repeat": false,
+      "argv": [
+        "/Users/runner/.bun/bin/bun",
+        "/Users/runner/work/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/control.xiao",
+        "-o",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/control-O0-bcf-fla-artifact",
+        "-O0",
+        "--json",
+        "-bcf",
+        "-fla",
+        "--obf-seed",
+        "1"
+      ],
+      "status": "rejected",
+      "exit": 2,
+      "response": {
+        "type": "error",
+        "request_id": "build-mxnwb1lg-3j521dj4",
+        "error": {
+          "code": "X11-CLI-OBF-007",
+          "message_id": "x11.driver.native_build",
+          "message": "\u6df7\u6dc6\u6784\u5efa\u5931\u8d25\uff1b\u672c\u6b21\u672a\u62a5\u544a\u53d1\u5e03\u6210\u529f",
+          "text": "\u6df7\u6dc6\u6784\u5efa\u5931\u8d25\uff1b\u672c\u6b21\u672a\u62a5\u544a\u53d1\u5e03\u6210\u529f",
+          "phase": "ir-growth-or-size",
+          "next_step": null,
+          "details": {}
+        },
+        "report": null,
+        "exit_code": 2
+      },
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size",
+      "expected_code": "X11-CLI-OBF-007",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_success_cache": true
+    },
+    {
+      "case": "control-O0-sub-bcf-fla",
+      "source": "control",
+      "level": 0,
+      "passes": [
+        "sub",
+        "bcf",
+        "fla"
+      ],
+      "repeat": false,
+      "argv": [
+        "/Users/runner/.bun/bin/bun",
+        "/Users/runner/work/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/control.xiao",
+        "-o",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/control-O0-sub-bcf-fla-artifact",
+        "-O0",
+        "--json",
+        "-sub",
+        "-bcf",
+        "-fla",
+        "--obf-seed",
+        "1"
+      ],
+      "status": "rejected",
+      "exit": 2,
+      "response": {
+        "type": "error",
+        "request_id": "build-mxnwb98i-ihl83phv",
+        "error": {
+          "code": "X11-CLI-OBF-008",
+          "message_id": "x11.driver.native_build",
+          "message": "\u6df7\u6dc6\u6784\u5efa\u5931\u8d25\uff1b\u672c\u6b21\u672a\u62a5\u544a\u53d1\u5e03\u6210\u529f",
+          "text": "\u6df7\u6dc6\u6784\u5efa\u5931\u8d25\uff1b\u672c\u6b21\u672a\u62a5\u544a\u53d1\u5e03\u6210\u529f",
+          "phase": "zero-changed",
+          "next_step": null,
+          "details": {}
+        },
+        "report": null,
+        "exit_code": 2
+      },
+      "code": "X11-CLI-OBF-008",
+      "stage": "zero-changed",
+      "expected_code": "X11-CLI-OBF-008",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_success_cache": true
+    },
+    {
+      "case": "sub-iterator-O0-plain",
+      "source": "sub-iterator",
+      "level": 0,
+      "passes": [],
+      "repeat": false,
+      "argv": [
+        "/Users/runner/.bun/bin/bun",
+        "/Users/runner/work/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/sub-iterator.xiao",
+        "-o",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/sub-iterator-O0-plain-artifact",
+        "-O0",
+        "--json"
+      ],
+      "status": "success",
+      "exit": 0,
+      "response": {
+        "type": "result",
+        "request_id": "build-mxnwbg8x-a77anl1x",
+        "operation": "build",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": null,
+        "artifact": {
+          "executable": "/Users/runner/work/_temp/23b-work/macos-semantics/sub-iterator-O0-plain-artifact",
+          "llvm_ir_output": null,
+          "toolchain_fingerprint": "xiao-fnv1a64-6b96ccff27afadbf",
+          "uses_runtime": true,
+          "runtime_components": [
+            "containers",
+            "rc",
+            "value",
+            "weak"
+          ],
+          "optimization_level": 0,
+          "optimization_fingerprint": "xiao-llvm-fnv1a64-0fedc9235f430780",
+          "optimization_backend": "clang",
+          "xiao_passes_registered": false,
+          "object_digest": "1db8fe5ecd07c0dcc35c3da62ed1d0b87a4755b8b7ebe66640a2dedfce427838",
+          "artifact_runtime": {
+            "object_format": "macho",
+            "declared_components": [
+              "containers",
+              "rc",
+              "value",
+              "weak"
+            ],
+            "observed_components": [
+              "containers",
+              "rc",
+              "value",
+              "weak"
+            ],
+            "runtime_symbols": [
+              "xiao_runtime_abi_is_compatible",
+              "xiao_runtime_array_new",
+              "xiao_runtime_dynamic_check",
+              "xiao_runtime_error_attach_span",
+              "xiao_runtime_error_checkpoint_reset",
+              "xiao_runtime_error_class",
+              "xiao_runtime_error_clear",
+              "xiao_runtime_error_exit_code",
+              "xiao_runtime_error_report",
+              "xiao_runtime_fatal_abi",
+              "xiao_runtime_language_context_set",
+              "xiao_runtime_print_values_with_capabilities",
+              "xiao_runtime_release",
+              "xiao_runtime_release_trace_begin",
+              "xiao_runtime_release_trace_flush",
+              "xiao_runtime_retain",
+              "xiao_runtime_value_array_owned",
+              "xiao_runtime_value_copy",
+              "xiao_runtime_value_int",
+              "xiao_runtime_value_iter_get",
+              "xiao_runtime_value_iter_len",
+              "xiao_runtime_value_none",
+              "xiao_runtime_value_release_strong",
+              "xiao_runtime_weak_release",
+              "xiao_runtime_weak_retain"
+            ],
+            "unclassified_runtime_symbols": [],
+            "dependencies": [
+              "/usr/lib/libSystem.B.dylib"
+            ],
+            "diagnostic_symbols": [],
+            "verification": "complete"
+          },
+          "diagnostic_activation": null,
+          "diagnostics_component": null,
+          "runtime_config": null
+        }
+      },
+      "code": null,
+      "stage": null,
+      "expected_code": null,
+      "runtime_exit": 0,
+      "stdout_hex": "310a",
+      "stderr_hex": "",
+      "exe_sha256": "1db8fe5ecd07c0dcc35c3da62ed1d0b87a4755b8b7ebe66640a2dedfce427838"
+    },
+    {
+      "case": "sub-iterator-O0-sub",
+      "source": "sub-iterator",
+      "level": 0,
+      "passes": [
+        "sub"
+      ],
+      "repeat": false,
+      "argv": [
+        "/Users/runner/.bun/bin/bun",
+        "/Users/runner/work/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/sub-iterator.xiao",
+        "-o",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/sub-iterator-O0-sub-artifact",
+        "-O0",
+        "--json",
+        "-sub",
+        "--obf-seed",
+        "1"
+      ],
+      "status": "success",
+      "exit": 0,
+      "response": {
+        "type": "result",
+        "request_id": "build-mxnwbgz0-g829kre4",
+        "operation": "build",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": {
+          "kind": "obfuscation",
+          "value": "{\"cache_hit\":false,\"domain\":\"xiao.obfuscation.v1\",\"identity_sha256\":\"a1daca3d658884215479a4310677e9e2bc0d3f8081a5f7f54304a9c007afc4c7\",\"parameters_version\":1,\"passes\":[\"sub\"],\"pipeline\":\"verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1\",\"published\":true}"
+        },
+        "artifact": null
+      },
+      "code": null,
+      "stage": null,
+      "expected_code": null,
+      "runtime_exit": 0,
+      "stdout_hex": "310a",
+      "stderr_hex": "",
+      "exe_sha256": "5147f7f23182afcd9687c22900876c0893e7e7cdcccd0a2f8b395372fec9f3c0",
+      "semantic_equal": true,
+      "counts": {
+        "sub": 1
+      },
+      "cache_hit": false
+    },
+    {
+      "case": "sub-iterator-O0-sub-repeat",
+      "source": "sub-iterator",
+      "level": 0,
+      "passes": [
+        "sub"
+      ],
+      "repeat": true,
+      "argv": [
+        "/Users/runner/.bun/bin/bun",
+        "/Users/runner/work/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/sub-iterator.xiao",
+        "-o",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/sub-iterator-O0-sub-repeat-artifact",
+        "-O0",
+        "--json",
+        "-sub",
+        "--obf-seed",
+        "1"
+      ],
+      "status": "success",
+      "exit": 0,
+      "response": {
+        "type": "result",
+        "request_id": "build-mxnwbstc-1ei5dr9d",
+        "operation": "build",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": {
+          "kind": "obfuscation",
+          "value": "{\"cache_hit\":true,\"domain\":\"xiao.obfuscation.v1\",\"identity_sha256\":\"a1daca3d658884215479a4310677e9e2bc0d3f8081a5f7f54304a9c007afc4c7\",\"parameters_version\":1,\"passes\":[\"sub\"],\"pipeline\":\"verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1\",\"published\":true}"
+        },
+        "artifact": null
+      },
+      "code": null,
+      "stage": null,
+      "expected_code": null,
+      "runtime_exit": 0,
+      "stdout_hex": "310a",
+      "stderr_hex": "",
+      "exe_sha256": "5147f7f23182afcd9687c22900876c0893e7e7cdcccd0a2f8b395372fec9f3c0",
+      "semantic_equal": true,
+      "counts": {
+        "sub": 1
+      },
+      "cache_hit": true
+    },
+    {
+      "case": "sub-iterator-O0-bcf",
+      "source": "sub-iterator",
+      "level": 0,
+      "passes": [
+        "bcf"
+      ],
+      "repeat": false,
+      "argv": [
+        "/Users/runner/.bun/bin/bun",
+        "/Users/runner/work/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/sub-iterator.xiao",
+        "-o",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/sub-iterator-O0-bcf-artifact",
+        "-O0",
+        "--json",
+        "-bcf",
+        "--obf-seed",
+        "1"
+      ],
+      "status": "success",
+      "exit": 0,
+      "response": {
+        "type": "result",
+        "request_id": "build-mxnwc3rr-giy6s1bp",
+        "operation": "build",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": {
+          "kind": "obfuscation",
+          "value": "{\"cache_hit\":false,\"domain\":\"xiao.obfuscation.v1\",\"identity_sha256\":\"525f9ba5eb194899b5fa038470e2448dd45db0eea5939e37620b70ef9fd197a2\",\"parameters_version\":1,\"passes\":[\"bcf\"],\"pipeline\":\"verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1\",\"published\":true}"
+        },
+        "artifact": null
+      },
+      "code": null,
+      "stage": null,
+      "expected_code": null,
+      "runtime_exit": 0,
+      "stdout_hex": "310a",
+      "stderr_hex": "",
+      "exe_sha256": "1eab89bb0b91e9eef676200bdf3d155e9a53dfd26e8766850cf65d55879d7b57",
+      "semantic_equal": true,
+      "counts": {
+        "bcf": 31
+      },
+      "cache_hit": false
+    },
+    {
+      "case": "sub-iterator-O0-bcf-repeat",
+      "source": "sub-iterator",
+      "level": 0,
+      "passes": [
+        "bcf"
+      ],
+      "repeat": true,
+      "argv": [
+        "/Users/runner/.bun/bin/bun",
+        "/Users/runner/work/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/sub-iterator.xiao",
+        "-o",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/sub-iterator-O0-bcf-repeat-artifact",
+        "-O0",
+        "--json",
+        "-bcf",
+        "--obf-seed",
+        "1"
+      ],
+      "status": "success",
+      "exit": 0,
+      "response": {
+        "type": "result",
+        "request_id": "build-mxnwcf6w-nh9s3h4z",
+        "operation": "build",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": {
+          "kind": "obfuscation",
+          "value": "{\"cache_hit\":true,\"domain\":\"xiao.obfuscation.v1\",\"identity_sha256\":\"525f9ba5eb194899b5fa038470e2448dd45db0eea5939e37620b70ef9fd197a2\",\"parameters_version\":1,\"passes\":[\"bcf\"],\"pipeline\":\"verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1\",\"published\":true}"
+        },
+        "artifact": null
+      },
+      "code": null,
+      "stage": null,
+      "expected_code": null,
+      "runtime_exit": 0,
+      "stdout_hex": "310a",
+      "stderr_hex": "",
+      "exe_sha256": "1eab89bb0b91e9eef676200bdf3d155e9a53dfd26e8766850cf65d55879d7b57",
+      "semantic_equal": true,
+      "counts": {
+        "bcf": 31
+      },
+      "cache_hit": true
+    },
+    {
+      "case": "sub-iterator-O0-sub-bcf",
+      "source": "sub-iterator",
+      "level": 0,
+      "passes": [
+        "sub",
+        "bcf"
+      ],
+      "repeat": false,
+      "argv": [
+        "/Users/runner/.bun/bin/bun",
+        "/Users/runner/work/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/sub-iterator.xiao",
+        "-o",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/sub-iterator-O0-sub-bcf-artifact",
+        "-O0",
+        "--json",
+        "-sub",
+        "-bcf",
+        "--obf-seed",
+        "1"
+      ],
+      "status": "success",
+      "exit": 0,
+      "response": {
+        "type": "result",
+        "request_id": "build-mxnwcpjz-3sobycs8",
+        "operation": "build",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": {
+          "kind": "obfuscation",
+          "value": "{\"cache_hit\":false,\"domain\":\"xiao.obfuscation.v1\",\"identity_sha256\":\"fff672564bad4a7d06ea4b2279b2e225e2e30578887d80b3ea3793603140406a\",\"parameters_version\":1,\"passes\":[\"sub\",\"bcf\"],\"pipeline\":\"verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1\",\"published\":true}"
+        },
+        "artifact": null
+      },
+      "code": null,
+      "stage": null,
+      "expected_code": null,
+      "runtime_exit": 0,
+      "stdout_hex": "310a",
+      "stderr_hex": "",
+      "exe_sha256": "96bcc8f85ced28e876a52e3c3660bcde4c5b81427465da8d8d9476100e297f7e",
+      "semantic_equal": true,
+      "counts": {
+        "sub": 1,
+        "bcf": 31
+      },
+      "cache_hit": false
+    },
+    {
+      "case": "sub-iterator-O0-sub-bcf-repeat",
+      "source": "sub-iterator",
+      "level": 0,
+      "passes": [
+        "sub",
+        "bcf"
+      ],
+      "repeat": true,
+      "argv": [
+        "/Users/runner/.bun/bin/bun",
+        "/Users/runner/work/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/sub-iterator.xiao",
+        "-o",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/sub-iterator-O0-sub-bcf-repeat-artifact",
+        "-O0",
+        "--json",
+        "-sub",
+        "-bcf",
+        "--obf-seed",
+        "1"
+      ],
+      "status": "success",
+      "exit": 0,
+      "response": {
+        "type": "result",
+        "request_id": "build-mxnwd0pe-hu7zaf6g",
+        "operation": "build",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": {
+          "kind": "obfuscation",
+          "value": "{\"cache_hit\":true,\"domain\":\"xiao.obfuscation.v1\",\"identity_sha256\":\"fff672564bad4a7d06ea4b2279b2e225e2e30578887d80b3ea3793603140406a\",\"parameters_version\":1,\"passes\":[\"sub\",\"bcf\"],\"pipeline\":\"verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1\",\"published\":true}"
+        },
+        "artifact": null
+      },
+      "code": null,
+      "stage": null,
+      "expected_code": null,
+      "runtime_exit": 0,
+      "stdout_hex": "310a",
+      "stderr_hex": "",
+      "exe_sha256": "96bcc8f85ced28e876a52e3c3660bcde4c5b81427465da8d8d9476100e297f7e",
+      "semantic_equal": true,
+      "counts": {
+        "sub": 1,
+        "bcf": 31
+      },
+      "cache_hit": true
+    },
+    {
+      "case": "sub-iterator-O0-fla",
+      "source": "sub-iterator",
+      "level": 0,
+      "passes": [
+        "fla"
+      ],
+      "repeat": false,
+      "argv": [
+        "/Users/runner/.bun/bin/bun",
+        "/Users/runner/work/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/sub-iterator.xiao",
+        "-o",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/sub-iterator-O0-fla-artifact",
+        "-O0",
+        "--json",
+        "-fla",
+        "--obf-seed",
+        "1"
+      ],
+      "status": "success",
+      "exit": 0,
+      "response": {
+        "type": "result",
+        "request_id": "build-mxnwdbyg-62n33urn",
+        "operation": "build",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": {
+          "kind": "obfuscation",
+          "value": "{\"cache_hit\":false,\"domain\":\"xiao.obfuscation.v1\",\"identity_sha256\":\"d9c331662f8132cfe5b1df0cb54b85da193e8427d781b9f76557c4160b6e5f79\",\"parameters_version\":1,\"passes\":[\"fla\"],\"pipeline\":\"verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1\",\"published\":true}"
+        },
+        "artifact": null
+      },
+      "code": null,
+      "stage": null,
+      "expected_code": null,
+      "runtime_exit": 0,
+      "stdout_hex": "310a",
+      "stderr_hex": "",
+      "exe_sha256": "a4afdfdd74a10671821e6a4da41464195d69d5d9661ddd357fa49c8d4d8b20cc",
+      "semantic_equal": true,
+      "counts": {
+        "fla": 1
+      },
+      "cache_hit": false
+    },
+    {
+      "case": "sub-iterator-O0-fla-repeat",
+      "source": "sub-iterator",
+      "level": 0,
+      "passes": [
+        "fla"
+      ],
+      "repeat": true,
+      "argv": [
+        "/Users/runner/.bun/bin/bun",
+        "/Users/runner/work/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/sub-iterator.xiao",
+        "-o",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/sub-iterator-O0-fla-repeat-artifact",
+        "-O0",
+        "--json",
+        "-fla",
+        "--obf-seed",
+        "1"
+      ],
+      "status": "success",
+      "exit": 0,
+      "response": {
+        "type": "result",
+        "request_id": "build-mxnwdnad-wg8jaley",
+        "operation": "build",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": {
+          "kind": "obfuscation",
+          "value": "{\"cache_hit\":true,\"domain\":\"xiao.obfuscation.v1\",\"identity_sha256\":\"d9c331662f8132cfe5b1df0cb54b85da193e8427d781b9f76557c4160b6e5f79\",\"parameters_version\":1,\"passes\":[\"fla\"],\"pipeline\":\"verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1\",\"published\":true}"
+        },
+        "artifact": null
+      },
+      "code": null,
+      "stage": null,
+      "expected_code": null,
+      "runtime_exit": 0,
+      "stdout_hex": "310a",
+      "stderr_hex": "",
+      "exe_sha256": "a4afdfdd74a10671821e6a4da41464195d69d5d9661ddd357fa49c8d4d8b20cc",
+      "semantic_equal": true,
+      "counts": {
+        "fla": 1
+      },
+      "cache_hit": true
+    },
+    {
+      "case": "sub-iterator-O0-sub-fla",
+      "source": "sub-iterator",
+      "level": 0,
+      "passes": [
+        "sub",
+        "fla"
+      ],
+      "repeat": false,
+      "argv": [
+        "/Users/runner/.bun/bin/bun",
+        "/Users/runner/work/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/sub-iterator.xiao",
+        "-o",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/sub-iterator-O0-sub-fla-artifact",
+        "-O0",
+        "--json",
+        "-sub",
+        "-fla",
+        "--obf-seed",
+        "1"
+      ],
+      "status": "success",
+      "exit": 0,
+      "response": {
+        "type": "result",
+        "request_id": "build-mxnwdydv-v482gb3k",
+        "operation": "build",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": {
+          "kind": "obfuscation",
+          "value": "{\"cache_hit\":false,\"domain\":\"xiao.obfuscation.v1\",\"identity_sha256\":\"7d773f9b7a6ac9349c5e20ebd19bb3ace3271d22d27cca7fa7df9906acb81172\",\"parameters_version\":1,\"passes\":[\"sub\",\"fla\"],\"pipeline\":\"verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1\",\"published\":true}"
+        },
+        "artifact": null
+      },
+      "code": null,
+      "stage": null,
+      "expected_code": null,
+      "runtime_exit": 0,
+      "stdout_hex": "310a",
+      "stderr_hex": "",
+      "exe_sha256": "4dc2a24462f9a134859f1c6bbc92510c9ac20c77d11e999a0fef4ca4aea1af4f",
+      "semantic_equal": true,
+      "counts": {
+        "sub": 1,
+        "fla": 1
+      },
+      "cache_hit": false
+    },
+    {
+      "case": "sub-iterator-O0-sub-fla-repeat",
+      "source": "sub-iterator",
+      "level": 0,
+      "passes": [
+        "sub",
+        "fla"
+      ],
+      "repeat": true,
+      "argv": [
+        "/Users/runner/.bun/bin/bun",
+        "/Users/runner/work/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/sub-iterator.xiao",
+        "-o",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/sub-iterator-O0-sub-fla-repeat-artifact",
+        "-O0",
+        "--json",
+        "-sub",
+        "-fla",
+        "--obf-seed",
+        "1"
+      ],
+      "status": "success",
+      "exit": 0,
+      "response": {
+        "type": "result",
+        "request_id": "build-mxnwe9hq-jwjz901r",
+        "operation": "build",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": {
+          "kind": "obfuscation",
+          "value": "{\"cache_hit\":true,\"domain\":\"xiao.obfuscation.v1\",\"identity_sha256\":\"7d773f9b7a6ac9349c5e20ebd19bb3ace3271d22d27cca7fa7df9906acb81172\",\"parameters_version\":1,\"passes\":[\"sub\",\"fla\"],\"pipeline\":\"verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1\",\"published\":true}"
+        },
+        "artifact": null
+      },
+      "code": null,
+      "stage": null,
+      "expected_code": null,
+      "runtime_exit": 0,
+      "stdout_hex": "310a",
+      "stderr_hex": "",
+      "exe_sha256": "4dc2a24462f9a134859f1c6bbc92510c9ac20c77d11e999a0fef4ca4aea1af4f",
+      "semantic_equal": true,
+      "counts": {
+        "sub": 1,
+        "fla": 1
+      },
+      "cache_hit": true
+    },
+    {
+      "case": "sub-iterator-O0-bcf-fla",
+      "source": "sub-iterator",
+      "level": 0,
+      "passes": [
+        "bcf",
+        "fla"
+      ],
+      "repeat": false,
+      "argv": [
+        "/Users/runner/.bun/bin/bun",
+        "/Users/runner/work/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/sub-iterator.xiao",
+        "-o",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/sub-iterator-O0-bcf-fla-artifact",
+        "-O0",
+        "--json",
+        "-bcf",
+        "-fla",
+        "--obf-seed",
+        "1"
+      ],
+      "status": "rejected",
+      "exit": 2,
+      "response": {
+        "type": "error",
+        "request_id": "build-mxnwekmp-w1pg8qum",
+        "error": {
+          "code": "X11-CLI-OBF-007",
+          "message_id": "x11.driver.native_build",
+          "message": "\u6df7\u6dc6\u6784\u5efa\u5931\u8d25\uff1b\u672c\u6b21\u672a\u62a5\u544a\u53d1\u5e03\u6210\u529f",
+          "text": "\u6df7\u6dc6\u6784\u5efa\u5931\u8d25\uff1b\u672c\u6b21\u672a\u62a5\u544a\u53d1\u5e03\u6210\u529f",
+          "phase": "ir-growth-or-size",
+          "next_step": null,
+          "details": {}
+        },
+        "report": null,
+        "exit_code": 2
+      },
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size",
+      "expected_code": "X11-CLI-OBF-007",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_success_cache": true
+    },
+    {
+      "case": "sub-iterator-O0-sub-bcf-fla",
+      "source": "sub-iterator",
+      "level": 0,
+      "passes": [
+        "sub",
+        "bcf",
+        "fla"
+      ],
+      "repeat": false,
+      "argv": [
+        "/Users/runner/.bun/bin/bun",
+        "/Users/runner/work/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/sub-iterator.xiao",
+        "-o",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/sub-iterator-O0-sub-bcf-fla-artifact",
+        "-O0",
+        "--json",
+        "-sub",
+        "-bcf",
+        "-fla",
+        "--obf-seed",
+        "1"
+      ],
+      "status": "rejected",
+      "exit": 2,
+      "response": {
+        "type": "error",
+        "request_id": "build-mxnwes2c-ynqygnx9",
+        "error": {
+          "code": "X11-CLI-OBF-007",
+          "message_id": "x11.driver.native_build",
+          "message": "\u6df7\u6dc6\u6784\u5efa\u5931\u8d25\uff1b\u672c\u6b21\u672a\u62a5\u544a\u53d1\u5e03\u6210\u529f",
+          "text": "\u6df7\u6dc6\u6784\u5efa\u5931\u8d25\uff1b\u672c\u6b21\u672a\u62a5\u544a\u53d1\u5e03\u6210\u529f",
+          "phase": "ir-growth-or-size",
+          "next_step": null,
+          "details": {}
+        },
+        "report": null,
+        "exit_code": 2
+      },
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size",
+      "expected_code": "X11-CLI-OBF-007",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_success_cache": true
+    },
+    {
+      "case": "arithmetic-iterator-O0-plain",
+      "source": "arithmetic-iterator",
+      "level": 0,
+      "passes": [],
+      "repeat": false,
+      "argv": [
+        "/Users/runner/.bun/bin/bun",
+        "/Users/runner/work/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/arithmetic-iterator.xiao",
+        "-o",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/arithmetic-iterator-O0-plain-artifact",
+        "-O0",
+        "--json"
+      ],
+      "status": "success",
+      "exit": 0,
+      "response": {
+        "type": "result",
+        "request_id": "build-mxnwezg9-5gydj3hz",
+        "operation": "build",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [
+          {
+            "code": "X06-LIFETIME-005",
+            "message_id": "x06.lifetime.dynamic_check",
+            "severity": "warning",
+            "span": {
+              "start": 48,
+              "end": 60
+            },
+            "params": {
+              "reason": {
+                "type": "text",
+                "value": "\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5"
+              },
+              "value": {
+                "type": "text",
+                "value": "1"
+              }
+            },
+            "message": "\u503c 1 \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5",
+            "text": "\u503c 1 \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5"
+          },
+          {
+            "code": "X06-LIFETIME-005",
+            "message_id": "x06.lifetime.dynamic_check",
+            "severity": "warning",
+            "span": {
+              "start": 48,
+              "end": 60
+            },
+            "params": {
+              "reason": {
+                "type": "text",
+                "value": "\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5"
+              },
+              "value": {
+                "type": "text",
+                "value": "3"
+              }
+            },
+            "message": "\u503c 3 \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5",
+            "text": "\u503c 3 \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5"
+          },
+          {
+            "code": "X06-LIFETIME-005",
+            "message_id": "x06.lifetime.dynamic_check",
+            "severity": "warning",
+            "span": {
+              "start": 93,
+              "end": 106
+            },
+            "params": {
+              "reason": {
+                "type": "text",
+                "value": "\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5"
+              },
+              "value": {
+                "type": "text",
+                "value": "3"
+              }
+            },
+            "message": "\u503c 3 \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5",
+            "text": "\u503c 3 \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5"
+          },
+          {
+            "code": "X06-LIFETIME-005",
+            "message_id": "x06.lifetime.dynamic_check",
+            "severity": "warning",
+            "span": {
+              "start": 93,
+              "end": 106
+            },
+            "params": {
+              "reason": {
+                "type": "text",
+                "value": "\u51fd\u6570\u8fd4\u56de\u503c\u8de8\u8d8a\u751f\u547d\u5468\u671f\u8fb9\u754c"
+              },
+              "value": {
+                "type": "text",
+                "value": "expression"
+              }
+            },
+            "message": "\u503c expression \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u51fd\u6570\u8fd4\u56de\u503c\u8de8\u8d8a\u751f\u547d\u5468\u671f\u8fb9\u754c",
+            "text": "\u503c expression \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u51fd\u6570\u8fd4\u56de\u503c\u8de8\u8d8a\u751f\u547d\u5468\u671f\u8fb9\u754c"
+          },
+          {
+            "code": "X06-LIFETIME-005",
+            "message_id": "x06.lifetime.dynamic_check",
+            "severity": "warning",
+            "span": {
+              "start": 118,
+              "end": 127
+            },
+            "params": {
+              "reason": {
+                "type": "text",
+                "value": "\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5"
+              },
+              "value": {
+                "type": "text",
+                "value": "3"
+              }
+            },
+            "message": "\u503c 3 \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5",
+            "text": "\u503c 3 \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5"
+          },
+          {
+            "code": "X06-LIFETIME-005",
+            "message_id": "x06.lifetime.dynamic_check",
+            "severity": "warning",
+            "span": {
+              "start": 118,
+              "end": 127
+            },
+            "params": {
+              "reason": {
+                "type": "text",
+                "value": "\u51fd\u6570\u8fd4\u56de\u503c\u8de8\u8d8a\u751f\u547d\u5468\u671f\u8fb9\u754c"
+              },
+              "value": {
+                "type": "text",
+                "value": "expression"
+              }
+            },
+            "message": "\u503c expression \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u51fd\u6570\u8fd4\u56de\u503c\u8de8\u8d8a\u751f\u547d\u5468\u671f\u8fb9\u754c",
+            "text": "\u503c expression \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u51fd\u6570\u8fd4\u56de\u503c\u8de8\u8d8a\u751f\u547d\u5468\u671f\u8fb9\u754c"
+          },
+          {
+            "code": "X06-LIFETIME-005",
+            "message_id": "x06.lifetime.dynamic_check",
+            "severity": "warning",
+            "span": {
+              "start": 189,
+              "end": 210
+            },
+            "params": {
+              "reason": {
+                "type": "text",
+                "value": "\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5"
+              },
+              "value": {
+                "type": "text",
+                "value": "4"
+              }
+            },
+            "message": "\u503c 4 \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5",
+            "text": "\u503c 4 \u7684\u751f\u547d\u5468\u671f\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5\uff1a\u503c\u7684\u5177\u4f53\u7c7b\u578b\u9700\u8981\u8fd0\u884c\u65f6\u68c0\u67e5"
+          }
+        ],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": null,
+        "artifact": {
+          "executable": "/Users/runner/work/_temp/23b-work/macos-semantics/arithmetic-iterator-O0-plain-artifact",
+          "llvm_ir_output": null,
+          "toolchain_fingerprint": "xiao-fnv1a64-6b96ccff27afadbf",
+          "uses_runtime": true,
+          "runtime_components": [
+            "containers",
+            "rc",
+            "value",
+            "weak"
+          ],
+          "optimization_level": 0,
+          "optimization_fingerprint": "xiao-llvm-fnv1a64-0fedc9235f430780",
+          "optimization_backend": "clang",
+          "xiao_passes_registered": false,
+          "object_digest": "cd622a034e49a41bbe1204b34bbb5f52a425654745e9fef17845864e9f38e76a",
+          "artifact_runtime": {
+            "object_format": "macho",
+            "declared_components": [
+              "containers",
+              "rc",
+              "value",
+              "weak"
+            ],
+            "observed_components": [
+              "containers",
+              "rc",
+              "value",
+              "weak"
+            ],
+            "runtime_symbols": [
+              "xiao_runtime_abi_is_compatible",
+              "xiao_runtime_array_new",
+              "xiao_runtime_dynamic_check",
+              "xiao_runtime_error_attach_span",
+              "xiao_runtime_error_checkpoint_reset",
+              "xiao_runtime_error_class",
+              "xiao_runtime_error_clear",
+              "xiao_runtime_error_exit_code",
+              "xiao_runtime_error_push_native_frame",
+              "xiao_runtime_error_report",
+              "xiao_runtime_fatal_abi",
+              "xiao_runtime_language_context_set",
+              "xiao_runtime_print_values_with_capabilities",
+              "xiao_runtime_release",
+              "xiao_runtime_release_trace_begin",
+              "xiao_runtime_release_trace_flush",
+              "xiao_runtime_retain",
+              "xiao_runtime_value_array_owned",
+              "xiao_runtime_value_binary",
+              "xiao_runtime_value_copy",
+              "xiao_runtime_value_int",
+              "xiao_runtime_value_iter_get",
+              "xiao_runtime_value_iter_len",
+              "xiao_runtime_value_none",
+              "xiao_runtime_value_release_strong",
+              "xiao_runtime_value_unary",
+              "xiao_runtime_weak_release",
+              "xiao_runtime_weak_retain"
+            ],
+            "unclassified_runtime_symbols": [],
+            "dependencies": [
+              "/usr/lib/libSystem.B.dylib"
+            ],
+            "diagnostic_symbols": [],
+            "verification": "complete"
+          },
+          "diagnostic_activation": null,
+          "diagnostics_component": null,
+          "runtime_config": null
+        }
+      },
+      "code": null,
+      "stage": null,
+      "expected_code": null,
+      "runtime_exit": 0,
+      "stdout_hex": "31330a",
+      "stderr_hex": "",
+      "exe_sha256": "cd622a034e49a41bbe1204b34bbb5f52a425654745e9fef17845864e9f38e76a"
+    },
+    {
+      "case": "arithmetic-iterator-O0-sub",
+      "source": "arithmetic-iterator",
+      "level": 0,
+      "passes": [
+        "sub"
+      ],
+      "repeat": false,
+      "argv": [
+        "/Users/runner/.bun/bin/bun",
+        "/Users/runner/work/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/arithmetic-iterator.xiao",
+        "-o",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/arithmetic-iterator-O0-sub-artifact",
+        "-O0",
+        "--json",
+        "-sub",
+        "--obf-seed",
+        "1"
+      ],
+      "status": "success",
+      "exit": 0,
+      "response": {
+        "type": "result",
+        "request_id": "build-mxnwf0cl-hsqfyvfb",
+        "operation": "build",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": {
+          "kind": "obfuscation",
+          "value": "{\"cache_hit\":false,\"domain\":\"xiao.obfuscation.v1\",\"identity_sha256\":\"8b05aa0bb63df820601b8388a46d9bd9026b6c28895b088eb9d4b314961db073\",\"parameters_version\":1,\"passes\":[\"sub\"],\"pipeline\":\"verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1\",\"published\":true}"
+        },
+        "artifact": null
+      },
+      "code": null,
+      "stage": null,
+      "expected_code": null,
+      "runtime_exit": 0,
+      "stdout_hex": "31330a",
+      "stderr_hex": "",
+      "exe_sha256": "660c8120c99908266f927d4016819520be8c2ec19a1315c863d6c415b6f5211e",
+      "semantic_equal": true,
+      "counts": {
+        "sub": 1
+      },
+      "cache_hit": false
+    },
+    {
+      "case": "arithmetic-iterator-O0-sub-repeat",
+      "source": "arithmetic-iterator",
+      "level": 0,
+      "passes": [
+        "sub"
+      ],
+      "repeat": true,
+      "argv": [
+        "/Users/runner/.bun/bin/bun",
+        "/Users/runner/work/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/arithmetic-iterator.xiao",
+        "-o",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/arithmetic-iterator-O0-sub-repeat-artifact",
+        "-O0",
+        "--json",
+        "-sub",
+        "--obf-seed",
+        "1"
+      ],
+      "status": "success",
+      "exit": 0,
+      "response": {
+        "type": "result",
+        "request_id": "build-mxnwfca3-q7pe6gxf",
+        "operation": "build",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": {
+          "kind": "obfuscation",
+          "value": "{\"cache_hit\":true,\"domain\":\"xiao.obfuscation.v1\",\"identity_sha256\":\"8b05aa0bb63df820601b8388a46d9bd9026b6c28895b088eb9d4b314961db073\",\"parameters_version\":1,\"passes\":[\"sub\"],\"pipeline\":\"verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1\",\"published\":true}"
+        },
+        "artifact": null
+      },
+      "code": null,
+      "stage": null,
+      "expected_code": null,
+      "runtime_exit": 0,
+      "stdout_hex": "31330a",
+      "stderr_hex": "",
+      "exe_sha256": "660c8120c99908266f927d4016819520be8c2ec19a1315c863d6c415b6f5211e",
+      "semantic_equal": true,
+      "counts": {
+        "sub": 1
+      },
+      "cache_hit": true
+    },
+    {
+      "case": "arithmetic-iterator-O0-bcf",
+      "source": "arithmetic-iterator",
+      "level": 0,
+      "passes": [
+        "bcf"
+      ],
+      "repeat": false,
+      "argv": [
+        "/Users/runner/.bun/bin/bun",
+        "/Users/runner/work/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/arithmetic-iterator.xiao",
+        "-o",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/arithmetic-iterator-O0-bcf-artifact",
+        "-O0",
+        "--json",
+        "-bcf",
+        "--obf-seed",
+        "1"
+      ],
+      "status": "success",
+      "exit": 0,
+      "response": {
+        "type": "result",
+        "request_id": "build-mxnwfmrz-1dbrfhx5",
+        "operation": "build",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": {
+          "kind": "obfuscation",
+          "value": "{\"cache_hit\":false,\"domain\":\"xiao.obfuscation.v1\",\"identity_sha256\":\"7f36ffa87d142601e3570261941fbbc70bd342a819946f4c272d61655e129c52\",\"parameters_version\":1,\"passes\":[\"bcf\"],\"pipeline\":\"verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1\",\"published\":true}"
+        },
+        "artifact": null
+      },
+      "code": null,
+      "stage": null,
+      "expected_code": null,
+      "runtime_exit": 0,
+      "stdout_hex": "31330a",
+      "stderr_hex": "",
+      "exe_sha256": "b77759266e2ce47ee703f0f07afddf1a717e046c380fe9e797f3ce61e3fc4db1",
+      "semantic_equal": true,
+      "counts": {
+        "bcf": 63
+      },
+      "cache_hit": false
+    },
+    {
+      "case": "arithmetic-iterator-O0-bcf-repeat",
+      "source": "arithmetic-iterator",
+      "level": 0,
+      "passes": [
+        "bcf"
+      ],
+      "repeat": true,
+      "argv": [
+        "/Users/runner/.bun/bin/bun",
+        "/Users/runner/work/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/arithmetic-iterator.xiao",
+        "-o",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/arithmetic-iterator-O0-bcf-repeat-artifact",
+        "-O0",
+        "--json",
+        "-bcf",
+        "--obf-seed",
+        "1"
+      ],
+      "status": "success",
+      "exit": 0,
+      "response": {
+        "type": "result",
+        "request_id": "build-mxnwfx0e-xq61vgze",
+        "operation": "build",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": {
+          "kind": "obfuscation",
+          "value": "{\"cache_hit\":true,\"domain\":\"xiao.obfuscation.v1\",\"identity_sha256\":\"7f36ffa87d142601e3570261941fbbc70bd342a819946f4c272d61655e129c52\",\"parameters_version\":1,\"passes\":[\"bcf\"],\"pipeline\":\"verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1\",\"published\":true}"
+        },
+        "artifact": null
+      },
+      "code": null,
+      "stage": null,
+      "expected_code": null,
+      "runtime_exit": 0,
+      "stdout_hex": "31330a",
+      "stderr_hex": "",
+      "exe_sha256": "b77759266e2ce47ee703f0f07afddf1a717e046c380fe9e797f3ce61e3fc4db1",
+      "semantic_equal": true,
+      "counts": {
+        "bcf": 63
+      },
+      "cache_hit": true
+    },
+    {
+      "case": "arithmetic-iterator-O0-sub-bcf",
+      "source": "arithmetic-iterator",
+      "level": 0,
+      "passes": [
+        "sub",
+        "bcf"
+      ],
+      "repeat": false,
+      "argv": [
+        "/Users/runner/.bun/bin/bun",
+        "/Users/runner/work/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/arithmetic-iterator.xiao",
+        "-o",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/arithmetic-iterator-O0-sub-bcf-artifact",
+        "-O0",
+        "--json",
+        "-sub",
+        "-bcf",
+        "--obf-seed",
+        "1"
+      ],
+      "status": "success",
+      "exit": 0,
+      "response": {
+        "type": "result",
+        "request_id": "build-mxnwg774-kzitd0u4",
+        "operation": "build",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": {
+          "kind": "obfuscation",
+          "value": "{\"cache_hit\":false,\"domain\":\"xiao.obfuscation.v1\",\"identity_sha256\":\"7512f10cd2c0fb1080a3325eeb84bc85193992bd1006f03be0eafbc5a84d3ea2\",\"parameters_version\":1,\"passes\":[\"sub\",\"bcf\"],\"pipeline\":\"verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1\",\"published\":true}"
+        },
+        "artifact": null
+      },
+      "code": null,
+      "stage": null,
+      "expected_code": null,
+      "runtime_exit": 0,
+      "stdout_hex": "31330a",
+      "stderr_hex": "",
+      "exe_sha256": "8c91896db5df931c77cad5336b8b2d7532cb35b2ff9701fbe794d058433f459c",
+      "semantic_equal": true,
+      "counts": {
+        "sub": 1,
+        "bcf": 63
+      },
+      "cache_hit": false
+    },
+    {
+      "case": "arithmetic-iterator-O0-sub-bcf-repeat",
+      "source": "arithmetic-iterator",
+      "level": 0,
+      "passes": [
+        "sub",
+        "bcf"
+      ],
+      "repeat": true,
+      "argv": [
+        "/Users/runner/.bun/bin/bun",
+        "/Users/runner/work/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/arithmetic-iterator.xiao",
+        "-o",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/arithmetic-iterator-O0-sub-bcf-repeat-artifact",
+        "-O0",
+        "--json",
+        "-sub",
+        "-bcf",
+        "--obf-seed",
+        "1"
+      ],
+      "status": "success",
+      "exit": 0,
+      "response": {
+        "type": "result",
+        "request_id": "build-mxnwghtu-mmigedou",
+        "operation": "build",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": {
+          "kind": "obfuscation",
+          "value": "{\"cache_hit\":true,\"domain\":\"xiao.obfuscation.v1\",\"identity_sha256\":\"7512f10cd2c0fb1080a3325eeb84bc85193992bd1006f03be0eafbc5a84d3ea2\",\"parameters_version\":1,\"passes\":[\"sub\",\"bcf\"],\"pipeline\":\"verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1\",\"published\":true}"
+        },
+        "artifact": null
+      },
+      "code": null,
+      "stage": null,
+      "expected_code": null,
+      "runtime_exit": 0,
+      "stdout_hex": "31330a",
+      "stderr_hex": "",
+      "exe_sha256": "8c91896db5df931c77cad5336b8b2d7532cb35b2ff9701fbe794d058433f459c",
+      "semantic_equal": true,
+      "counts": {
+        "sub": 1,
+        "bcf": 63
+      },
+      "cache_hit": true
+    },
+    {
+      "case": "arithmetic-iterator-O0-fla",
+      "source": "arithmetic-iterator",
+      "level": 0,
+      "passes": [
+        "fla"
+      ],
+      "repeat": false,
+      "argv": [
+        "/Users/runner/.bun/bin/bun",
+        "/Users/runner/work/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/arithmetic-iterator.xiao",
+        "-o",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/arithmetic-iterator-O0-fla-artifact",
+        "-O0",
+        "--json",
+        "-fla",
+        "--obf-seed",
+        "1"
+      ],
+      "status": "success",
+      "exit": 0,
+      "response": {
+        "type": "result",
+        "request_id": "build-mxnwgsyn-vwnzaxb9",
+        "operation": "build",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": {
+          "kind": "obfuscation",
+          "value": "{\"cache_hit\":false,\"domain\":\"xiao.obfuscation.v1\",\"identity_sha256\":\"562e36c44b947c71953db9e12a2fdf45093d603a6307ed440350196da9c410d9\",\"parameters_version\":1,\"passes\":[\"fla\"],\"pipeline\":\"verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1\",\"published\":true}"
+        },
+        "artifact": null
+      },
+      "code": null,
+      "stage": null,
+      "expected_code": null,
+      "runtime_exit": 0,
+      "stdout_hex": "31330a",
+      "stderr_hex": "",
+      "exe_sha256": "64469dc14576dfed760642be9858cc007a5f799fe925e006c4af51b4427be893",
+      "semantic_equal": true,
+      "counts": {
+        "fla": 2
+      },
+      "cache_hit": false
+    },
+    {
+      "case": "arithmetic-iterator-O0-fla-repeat",
+      "source": "arithmetic-iterator",
+      "level": 0,
+      "passes": [
+        "fla"
+      ],
+      "repeat": true,
+      "argv": [
+        "/Users/runner/.bun/bin/bun",
+        "/Users/runner/work/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/arithmetic-iterator.xiao",
+        "-o",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/arithmetic-iterator-O0-fla-repeat-artifact",
+        "-O0",
+        "--json",
+        "-fla",
+        "--obf-seed",
+        "1"
+      ],
+      "status": "success",
+      "exit": 0,
+      "response": {
+        "type": "result",
+        "request_id": "build-mxnwh37t-gull8pat",
+        "operation": "build",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": {
+          "kind": "obfuscation",
+          "value": "{\"cache_hit\":true,\"domain\":\"xiao.obfuscation.v1\",\"identity_sha256\":\"562e36c44b947c71953db9e12a2fdf45093d603a6307ed440350196da9c410d9\",\"parameters_version\":1,\"passes\":[\"fla\"],\"pipeline\":\"verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1\",\"published\":true}"
+        },
+        "artifact": null
+      },
+      "code": null,
+      "stage": null,
+      "expected_code": null,
+      "runtime_exit": 0,
+      "stdout_hex": "31330a",
+      "stderr_hex": "",
+      "exe_sha256": "64469dc14576dfed760642be9858cc007a5f799fe925e006c4af51b4427be893",
+      "semantic_equal": true,
+      "counts": {
+        "fla": 2
+      },
+      "cache_hit": true
+    },
+    {
+      "case": "arithmetic-iterator-O0-sub-fla",
+      "source": "arithmetic-iterator",
+      "level": 0,
+      "passes": [
+        "sub",
+        "fla"
+      ],
+      "repeat": false,
+      "argv": [
+        "/Users/runner/.bun/bin/bun",
+        "/Users/runner/work/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/arithmetic-iterator.xiao",
+        "-o",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/arithmetic-iterator-O0-sub-fla-artifact",
+        "-O0",
+        "--json",
+        "-sub",
+        "-fla",
+        "--obf-seed",
+        "1"
+      ],
+      "status": "success",
+      "exit": 0,
+      "response": {
+        "type": "result",
+        "request_id": "build-mxnwhf8j-mxdkuoai",
+        "operation": "build",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": {
+          "kind": "obfuscation",
+          "value": "{\"cache_hit\":false,\"domain\":\"xiao.obfuscation.v1\",\"identity_sha256\":\"41c288a3a67795fb25ac3d5ed8ed909f3eea8b08a98b3f2a4e7effafdce19022\",\"parameters_version\":1,\"passes\":[\"sub\",\"fla\"],\"pipeline\":\"verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1\",\"published\":true}"
+        },
+        "artifact": null
+      },
+      "code": null,
+      "stage": null,
+      "expected_code": null,
+      "runtime_exit": 0,
+      "stdout_hex": "31330a",
+      "stderr_hex": "",
+      "exe_sha256": "d414bb21b11b3b82e86f96ecef8e0796b760a7b18797cf31f9ab4a438583ea08",
+      "semantic_equal": true,
+      "counts": {
+        "sub": 1,
+        "fla": 2
+      },
+      "cache_hit": false
+    },
+    {
+      "case": "arithmetic-iterator-O0-sub-fla-repeat",
+      "source": "arithmetic-iterator",
+      "level": 0,
+      "passes": [
+        "sub",
+        "fla"
+      ],
+      "repeat": true,
+      "argv": [
+        "/Users/runner/.bun/bin/bun",
+        "/Users/runner/work/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/arithmetic-iterator.xiao",
+        "-o",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/arithmetic-iterator-O0-sub-fla-repeat-artifact",
+        "-O0",
+        "--json",
+        "-sub",
+        "-fla",
+        "--obf-seed",
+        "1"
+      ],
+      "status": "success",
+      "exit": 0,
+      "response": {
+        "type": "result",
+        "request_id": "build-mxnwhskr-gvlqbl34",
+        "operation": "build",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": {
+          "kind": "obfuscation",
+          "value": "{\"cache_hit\":true,\"domain\":\"xiao.obfuscation.v1\",\"identity_sha256\":\"41c288a3a67795fb25ac3d5ed8ed909f3eea8b08a98b3f2a4e7effafdce19022\",\"parameters_version\":1,\"passes\":[\"sub\",\"fla\"],\"pipeline\":\"verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1\",\"published\":true}"
+        },
+        "artifact": null
+      },
+      "code": null,
+      "stage": null,
+      "expected_code": null,
+      "runtime_exit": 0,
+      "stdout_hex": "31330a",
+      "stderr_hex": "",
+      "exe_sha256": "d414bb21b11b3b82e86f96ecef8e0796b760a7b18797cf31f9ab4a438583ea08",
+      "semantic_equal": true,
+      "counts": {
+        "sub": 1,
+        "fla": 2
+      },
+      "cache_hit": true
+    },
+    {
+      "case": "arithmetic-iterator-O0-bcf-fla",
+      "source": "arithmetic-iterator",
+      "level": 0,
+      "passes": [
+        "bcf",
+        "fla"
+      ],
+      "repeat": false,
+      "argv": [
+        "/Users/runner/.bun/bin/bun",
+        "/Users/runner/work/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/arithmetic-iterator.xiao",
+        "-o",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/arithmetic-iterator-O0-bcf-fla-artifact",
+        "-O0",
+        "--json",
+        "-bcf",
+        "-fla",
+        "--obf-seed",
+        "1"
+      ],
+      "status": "rejected",
+      "exit": 2,
+      "response": {
+        "type": "error",
+        "request_id": "build-mxnwi3n4-pnq94l7g",
+        "error": {
+          "code": "X11-CLI-OBF-007",
+          "message_id": "x11.driver.native_build",
+          "message": "\u6df7\u6dc6\u6784\u5efa\u5931\u8d25\uff1b\u672c\u6b21\u672a\u62a5\u544a\u53d1\u5e03\u6210\u529f",
+          "text": "\u6df7\u6dc6\u6784\u5efa\u5931\u8d25\uff1b\u672c\u6b21\u672a\u62a5\u544a\u53d1\u5e03\u6210\u529f",
+          "phase": "ir-growth-or-size",
+          "next_step": null,
+          "details": {}
+        },
+        "report": null,
+        "exit_code": 2
+      },
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size",
+      "expected_code": "X11-CLI-OBF-007",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_success_cache": true
+    },
+    {
+      "case": "arithmetic-iterator-O0-sub-bcf-fla",
+      "source": "arithmetic-iterator",
+      "level": 0,
+      "passes": [
+        "sub",
+        "bcf",
+        "fla"
+      ],
+      "repeat": false,
+      "argv": [
+        "/Users/runner/.bun/bin/bun",
+        "/Users/runner/work/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/arithmetic-iterator.xiao",
+        "-o",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/arithmetic-iterator-O0-sub-bcf-fla-artifact",
+        "-O0",
+        "--json",
+        "-sub",
+        "-bcf",
+        "-fla",
+        "--obf-seed",
+        "1"
+      ],
+      "status": "rejected",
+      "exit": 2,
+      "response": {
+        "type": "error",
+        "request_id": "build-mxnwianb-4z3aepyi",
+        "error": {
+          "code": "X11-CLI-OBF-007",
+          "message_id": "x11.driver.native_build",
+          "message": "\u6df7\u6dc6\u6784\u5efa\u5931\u8d25\uff1b\u672c\u6b21\u672a\u62a5\u544a\u53d1\u5e03\u6210\u529f",
+          "text": "\u6df7\u6dc6\u6784\u5efa\u5931\u8d25\uff1b\u672c\u6b21\u672a\u62a5\u544a\u53d1\u5e03\u6210\u529f",
+          "phase": "ir-growth-or-size",
+          "next_step": null,
+          "details": {}
+        },
+        "report": null,
+        "exit_code": 2
+      },
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size",
+      "expected_code": "X11-CLI-OBF-007",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_success_cache": true
+    },
+    {
+      "case": "condition-no-else-O0-plain",
+      "source": "condition-no-else",
+      "level": 0,
+      "passes": [],
+      "repeat": false,
+      "argv": [
+        "/Users/runner/.bun/bin/bun",
+        "/Users/runner/work/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/condition-no-else.xiao",
+        "-o",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/condition-no-else-O0-plain-artifact",
+        "-O0",
+        "--json"
+      ],
+      "status": "success",
+      "exit": 0,
+      "response": {
+        "type": "result",
+        "request_id": "build-mxnwihrv-rsjhjrkh",
+        "operation": "build",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": null,
+        "artifact": {
+          "executable": "/Users/runner/work/_temp/23b-work/macos-semantics/condition-no-else-O0-plain-artifact",
+          "llvm_ir_output": null,
+          "toolchain_fingerprint": "xiao-fnv1a64-6b96ccff27afadbf",
+          "uses_runtime": true,
+          "runtime_components": [
+            "rc",
+            "value",
+            "weak"
+          ],
+          "optimization_level": 0,
+          "optimization_fingerprint": "xiao-llvm-fnv1a64-0fedc9235f430780",
+          "optimization_backend": "clang",
+          "xiao_passes_registered": false,
+          "object_digest": "fa23a2ffe38e4fab35d36e2d63eb1ec5a2044bfa3db9595f304c9dc953c81226",
+          "artifact_runtime": {
+            "object_format": "macho",
+            "declared_components": [
+              "rc",
+              "value",
+              "weak"
+            ],
+            "observed_components": [
+              "rc",
+              "value",
+              "weak"
+            ],
+            "runtime_symbols": [
+              "xiao_runtime_abi_is_compatible",
+              "xiao_runtime_error_attach_span",
+              "xiao_runtime_error_checkpoint_reset",
+              "xiao_runtime_error_class",
+              "xiao_runtime_error_clear",
+              "xiao_runtime_error_exit_code",
+              "xiao_runtime_error_report",
+              "xiao_runtime_fatal_abi",
+              "xiao_runtime_language_context_set",
+              "xiao_runtime_print_values_with_capabilities",
+              "xiao_runtime_release",
+              "xiao_runtime_release_trace_begin",
+              "xiao_runtime_release_trace_flush",
+              "xiao_runtime_retain",
+              "xiao_runtime_value_bool",
+              "xiao_runtime_value_copy",
+              "xiao_runtime_value_int",
+              "xiao_runtime_value_none",
+              "xiao_runtime_value_release_strong",
+              "xiao_runtime_weak_release",
+              "xiao_runtime_weak_retain"
+            ],
+            "unclassified_runtime_symbols": [],
+            "dependencies": [
+              "/usr/lib/libSystem.B.dylib"
+            ],
+            "diagnostic_symbols": [],
+            "verification": "complete"
+          },
+          "diagnostic_activation": null,
+          "diagnostics_component": null,
+          "runtime_config": null
+        }
+      },
+      "code": null,
+      "stage": null,
+      "expected_code": null,
+      "runtime_exit": 0,
+      "stdout_hex": "310a",
+      "stderr_hex": "",
+      "exe_sha256": "fa23a2ffe38e4fab35d36e2d63eb1ec5a2044bfa3db9595f304c9dc953c81226"
+    },
+    {
+      "case": "condition-no-else-O0-sub",
+      "source": "condition-no-else",
+      "level": 0,
+      "passes": [
+        "sub"
+      ],
+      "repeat": false,
+      "argv": [
+        "/Users/runner/.bun/bin/bun",
+        "/Users/runner/work/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/condition-no-else.xiao",
+        "-o",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/condition-no-else-O0-sub-artifact",
+        "-O0",
+        "--json",
+        "-sub",
+        "--obf-seed",
+        "1"
+      ],
+      "status": "success",
+      "exit": 0,
+      "response": {
+        "type": "result",
+        "request_id": "build-mxnwiik5-b7pxyrsj",
+        "operation": "build",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": {
+          "kind": "obfuscation",
+          "value": "{\"cache_hit\":false,\"domain\":\"xiao.obfuscation.v1\",\"identity_sha256\":\"29d20faea5dc3193afed41ee99136449341fa210d75d7388dfea773b19434b01\",\"parameters_version\":1,\"passes\":[\"sub\"],\"pipeline\":\"verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1\",\"published\":true}"
+        },
+        "artifact": null
+      },
+      "code": null,
+      "stage": null,
+      "expected_code": null,
+      "runtime_exit": 0,
+      "stdout_hex": "310a",
+      "stderr_hex": "",
+      "exe_sha256": "6255a587b04facfc9dd961ffec95a3ef25570a61ec9a6ce18f7ef8a0a477022e",
+      "semantic_equal": true,
+      "counts": {
+        "sub": 1
+      },
+      "cache_hit": false
+    },
+    {
+      "case": "condition-no-else-O0-sub-repeat",
+      "source": "condition-no-else",
+      "level": 0,
+      "passes": [
+        "sub"
+      ],
+      "repeat": true,
+      "argv": [
+        "/Users/runner/.bun/bin/bun",
+        "/Users/runner/work/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/condition-no-else.xiao",
+        "-o",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/condition-no-else-O0-sub-repeat-artifact",
+        "-O0",
+        "--json",
+        "-sub",
+        "--obf-seed",
+        "1"
+      ],
+      "status": "success",
+      "exit": 0,
+      "response": {
+        "type": "result",
+        "request_id": "build-mxnwiu9v-ann5yrwi",
+        "operation": "build",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": {
+          "kind": "obfuscation",
+          "value": "{\"cache_hit\":true,\"domain\":\"xiao.obfuscation.v1\",\"identity_sha256\":\"29d20faea5dc3193afed41ee99136449341fa210d75d7388dfea773b19434b01\",\"parameters_version\":1,\"passes\":[\"sub\"],\"pipeline\":\"verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1\",\"published\":true}"
+        },
+        "artifact": null
+      },
+      "code": null,
+      "stage": null,
+      "expected_code": null,
+      "runtime_exit": 0,
+      "stdout_hex": "310a",
+      "stderr_hex": "",
+      "exe_sha256": "6255a587b04facfc9dd961ffec95a3ef25570a61ec9a6ce18f7ef8a0a477022e",
+      "semantic_equal": true,
+      "counts": {
+        "sub": 1
+      },
+      "cache_hit": true
+    },
+    {
+      "case": "condition-no-else-O0-bcf",
+      "source": "condition-no-else",
+      "level": 0,
+      "passes": [
+        "bcf"
+      ],
+      "repeat": false,
+      "argv": [
+        "/Users/runner/.bun/bin/bun",
+        "/Users/runner/work/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/condition-no-else.xiao",
+        "-o",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/condition-no-else-O0-bcf-artifact",
+        "-O0",
+        "--json",
+        "-bcf",
+        "--obf-seed",
+        "1"
+      ],
+      "status": "success",
+      "exit": 0,
+      "response": {
+        "type": "result",
+        "request_id": "build-mxnwj5ic-mn0n8sro",
+        "operation": "build",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": {
+          "kind": "obfuscation",
+          "value": "{\"cache_hit\":false,\"domain\":\"xiao.obfuscation.v1\",\"identity_sha256\":\"53bd35bfa0b2f5ee374a2088ad6822322c7aa31ed3c7ac42a12fe953ced8155a\",\"parameters_version\":1,\"passes\":[\"bcf\"],\"pipeline\":\"verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1\",\"published\":true}"
+        },
+        "artifact": null
+      },
+      "code": null,
+      "stage": null,
+      "expected_code": null,
+      "runtime_exit": 0,
+      "stdout_hex": "310a",
+      "stderr_hex": "",
+      "exe_sha256": "3981e9263b8c02e90fc127e1ec31d1c6cc85eba4d18a243b4c9c11b4d09fc9b7",
+      "semantic_equal": true,
+      "counts": {
+        "bcf": 17
+      },
+      "cache_hit": false
+    },
+    {
+      "case": "condition-no-else-O0-bcf-repeat",
+      "source": "condition-no-else",
+      "level": 0,
+      "passes": [
+        "bcf"
+      ],
+      "repeat": true,
+      "argv": [
+        "/Users/runner/.bun/bin/bun",
+        "/Users/runner/work/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/condition-no-else.xiao",
+        "-o",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/condition-no-else-O0-bcf-repeat-artifact",
+        "-O0",
+        "--json",
+        "-bcf",
+        "--obf-seed",
+        "1"
+      ],
+      "status": "success",
+      "exit": 0,
+      "response": {
+        "type": "result",
+        "request_id": "build-mxnwjg85-b93l1o89",
+        "operation": "build",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": {
+          "kind": "obfuscation",
+          "value": "{\"cache_hit\":true,\"domain\":\"xiao.obfuscation.v1\",\"identity_sha256\":\"53bd35bfa0b2f5ee374a2088ad6822322c7aa31ed3c7ac42a12fe953ced8155a\",\"parameters_version\":1,\"passes\":[\"bcf\"],\"pipeline\":\"verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1\",\"published\":true}"
+        },
+        "artifact": null
+      },
+      "code": null,
+      "stage": null,
+      "expected_code": null,
+      "runtime_exit": 0,
+      "stdout_hex": "310a",
+      "stderr_hex": "",
+      "exe_sha256": "3981e9263b8c02e90fc127e1ec31d1c6cc85eba4d18a243b4c9c11b4d09fc9b7",
+      "semantic_equal": true,
+      "counts": {
+        "bcf": 17
+      },
+      "cache_hit": true
+    },
+    {
+      "case": "condition-no-else-O0-sub-bcf",
+      "source": "condition-no-else",
+      "level": 0,
+      "passes": [
+        "sub",
+        "bcf"
+      ],
+      "repeat": false,
+      "argv": [
+        "/Users/runner/.bun/bin/bun",
+        "/Users/runner/work/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/condition-no-else.xiao",
+        "-o",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/condition-no-else-O0-sub-bcf-artifact",
+        "-O0",
+        "--json",
+        "-sub",
+        "-bcf",
+        "--obf-seed",
+        "1"
+      ],
+      "status": "success",
+      "exit": 0,
+      "response": {
+        "type": "result",
+        "request_id": "build-mxnwjqj4-ku2d9jdu",
+        "operation": "build",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": {
+          "kind": "obfuscation",
+          "value": "{\"cache_hit\":false,\"domain\":\"xiao.obfuscation.v1\",\"identity_sha256\":\"ac0f70fc39dbee71632be3ddbf594687c0c5cf00e9cbf1e6eddbb3a91d522f87\",\"parameters_version\":1,\"passes\":[\"sub\",\"bcf\"],\"pipeline\":\"verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1\",\"published\":true}"
+        },
+        "artifact": null
+      },
+      "code": null,
+      "stage": null,
+      "expected_code": null,
+      "runtime_exit": 0,
+      "stdout_hex": "310a",
+      "stderr_hex": "",
+      "exe_sha256": "19ca339715ea0365e700f14b7c9c4c53b642d9ffe5219846f9d0373ac72189f9",
+      "semantic_equal": true,
+      "counts": {
+        "sub": 1,
+        "bcf": 17
+      },
+      "cache_hit": false
+    },
+    {
+      "case": "condition-no-else-O0-sub-bcf-repeat",
+      "source": "condition-no-else",
+      "level": 0,
+      "passes": [
+        "sub",
+        "bcf"
+      ],
+      "repeat": true,
+      "argv": [
+        "/Users/runner/.bun/bin/bun",
+        "/Users/runner/work/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/condition-no-else.xiao",
+        "-o",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/condition-no-else-O0-sub-bcf-repeat-artifact",
+        "-O0",
+        "--json",
+        "-sub",
+        "-bcf",
+        "--obf-seed",
+        "1"
+      ],
+      "status": "success",
+      "exit": 0,
+      "response": {
+        "type": "result",
+        "request_id": "build-mxnwk240-w0dsebek",
+        "operation": "build",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": {
+          "kind": "obfuscation",
+          "value": "{\"cache_hit\":true,\"domain\":\"xiao.obfuscation.v1\",\"identity_sha256\":\"ac0f70fc39dbee71632be3ddbf594687c0c5cf00e9cbf1e6eddbb3a91d522f87\",\"parameters_version\":1,\"passes\":[\"sub\",\"bcf\"],\"pipeline\":\"verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1\",\"published\":true}"
+        },
+        "artifact": null
+      },
+      "code": null,
+      "stage": null,
+      "expected_code": null,
+      "runtime_exit": 0,
+      "stdout_hex": "310a",
+      "stderr_hex": "",
+      "exe_sha256": "19ca339715ea0365e700f14b7c9c4c53b642d9ffe5219846f9d0373ac72189f9",
+      "semantic_equal": true,
+      "counts": {
+        "sub": 1,
+        "bcf": 17
+      },
+      "cache_hit": true
+    },
+    {
+      "case": "condition-no-else-O0-fla",
+      "source": "condition-no-else",
+      "level": 0,
+      "passes": [
+        "fla"
+      ],
+      "repeat": false,
+      "argv": [
+        "/Users/runner/.bun/bin/bun",
+        "/Users/runner/work/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/condition-no-else.xiao",
+        "-o",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/condition-no-else-O0-fla-artifact",
+        "-O0",
+        "--json",
+        "-fla",
+        "--obf-seed",
+        "1"
+      ],
+      "status": "success",
+      "exit": 0,
+      "response": {
+        "type": "result",
+        "request_id": "build-mxnwkcr0-3ofkpo67",
+        "operation": "build",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": {
+          "kind": "obfuscation",
+          "value": "{\"cache_hit\":false,\"domain\":\"xiao.obfuscation.v1\",\"identity_sha256\":\"b9378d7efa8a4e3974f1e426d99809a56b51f73c207a3f2b44d2c93738378f2a\",\"parameters_version\":1,\"passes\":[\"fla\"],\"pipeline\":\"verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1\",\"published\":true}"
+        },
+        "artifact": null
+      },
+      "code": null,
+      "stage": null,
+      "expected_code": null,
+      "runtime_exit": 0,
+      "stdout_hex": "310a",
+      "stderr_hex": "",
+      "exe_sha256": "19d4c9d6e614c998a72e8d9af9b86261b84405515c4322fdedcda9dd136cc56d",
+      "semantic_equal": true,
+      "counts": {
+        "fla": 1
+      },
+      "cache_hit": false
+    },
+    {
+      "case": "condition-no-else-O0-fla-repeat",
+      "source": "condition-no-else",
+      "level": 0,
+      "passes": [
+        "fla"
+      ],
+      "repeat": true,
+      "argv": [
+        "/Users/runner/.bun/bin/bun",
+        "/Users/runner/work/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/condition-no-else.xiao",
+        "-o",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/condition-no-else-O0-fla-repeat-artifact",
+        "-O0",
+        "--json",
+        "-fla",
+        "--obf-seed",
+        "1"
+      ],
+      "status": "success",
+      "exit": 0,
+      "response": {
+        "type": "result",
+        "request_id": "build-mxnwkmxi-2pcjum22",
+        "operation": "build",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": {
+          "kind": "obfuscation",
+          "value": "{\"cache_hit\":true,\"domain\":\"xiao.obfuscation.v1\",\"identity_sha256\":\"b9378d7efa8a4e3974f1e426d99809a56b51f73c207a3f2b44d2c93738378f2a\",\"parameters_version\":1,\"passes\":[\"fla\"],\"pipeline\":\"verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1\",\"published\":true}"
+        },
+        "artifact": null
+      },
+      "code": null,
+      "stage": null,
+      "expected_code": null,
+      "runtime_exit": 0,
+      "stdout_hex": "310a",
+      "stderr_hex": "",
+      "exe_sha256": "19d4c9d6e614c998a72e8d9af9b86261b84405515c4322fdedcda9dd136cc56d",
+      "semantic_equal": true,
+      "counts": {
+        "fla": 1
+      },
+      "cache_hit": true
+    },
+    {
+      "case": "condition-no-else-O0-sub-fla",
+      "source": "condition-no-else",
+      "level": 0,
+      "passes": [
+        "sub",
+        "fla"
+      ],
+      "repeat": false,
+      "argv": [
+        "/Users/runner/.bun/bin/bun",
+        "/Users/runner/work/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/condition-no-else.xiao",
+        "-o",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/condition-no-else-O0-sub-fla-artifact",
+        "-O0",
+        "--json",
+        "-sub",
+        "-fla",
+        "--obf-seed",
+        "1"
+      ],
+      "status": "success",
+      "exit": 0,
+      "response": {
+        "type": "result",
+        "request_id": "build-mxnwkx48-gfjw7lyx",
+        "operation": "build",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": {
+          "kind": "obfuscation",
+          "value": "{\"cache_hit\":false,\"domain\":\"xiao.obfuscation.v1\",\"identity_sha256\":\"8d8240ccfba83e70cbc275188f56a836449f321378fac14dbd261873217c3064\",\"parameters_version\":1,\"passes\":[\"sub\",\"fla\"],\"pipeline\":\"verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1\",\"published\":true}"
+        },
+        "artifact": null
+      },
+      "code": null,
+      "stage": null,
+      "expected_code": null,
+      "runtime_exit": 0,
+      "stdout_hex": "310a",
+      "stderr_hex": "",
+      "exe_sha256": "d18de5f0f741622efc94e4f47a395e5f3a4149302e2eea5513e19acf250b19b9",
+      "semantic_equal": true,
+      "counts": {
+        "sub": 1,
+        "fla": 1
+      },
+      "cache_hit": false
+    },
+    {
+      "case": "condition-no-else-O0-sub-fla-repeat",
+      "source": "condition-no-else",
+      "level": 0,
+      "passes": [
+        "sub",
+        "fla"
+      ],
+      "repeat": true,
+      "argv": [
+        "/Users/runner/.bun/bin/bun",
+        "/Users/runner/work/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/condition-no-else.xiao",
+        "-o",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/condition-no-else-O0-sub-fla-repeat-artifact",
+        "-O0",
+        "--json",
+        "-sub",
+        "-fla",
+        "--obf-seed",
+        "1"
+      ],
+      "status": "success",
+      "exit": 0,
+      "response": {
+        "type": "result",
+        "request_id": "build-mxnwl7sg-xebm8t5p",
+        "operation": "build",
+        "exit_code": 0,
+        "exit_name": "success",
+        "diagnostics": [],
+        "report": null,
+        "events": [],
+        "metrics": null,
+        "value": {
+          "kind": "obfuscation",
+          "value": "{\"cache_hit\":true,\"domain\":\"xiao.obfuscation.v1\",\"identity_sha256\":\"8d8240ccfba83e70cbc275188f56a836449f321378fac14dbd261873217c3064\",\"parameters_version\":1,\"passes\":[\"sub\",\"fla\"],\"pipeline\":\"verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1\",\"published\":true}"
+        },
+        "artifact": null
+      },
+      "code": null,
+      "stage": null,
+      "expected_code": null,
+      "runtime_exit": 0,
+      "stdout_hex": "310a",
+      "stderr_hex": "",
+      "exe_sha256": "d18de5f0f741622efc94e4f47a395e5f3a4149302e2eea5513e19acf250b19b9",
+      "semantic_equal": true,
+      "counts": {
+        "sub": 1,
+        "fla": 1
+      },
+      "cache_hit": true
+    },
+    {
+      "case": "condition-no-else-O0-bcf-fla",
+      "source": "condition-no-else",
+      "level": 0,
+      "passes": [
+        "bcf",
+        "fla"
+      ],
+      "repeat": false,
+      "argv": [
+        "/Users/runner/.bun/bin/bun",
+        "/Users/runner/work/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/condition-no-else.xiao",
+        "-o",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/condition-no-else-O0-bcf-fla-artifact",
+        "-O0",
+        "--json",
+        "-bcf",
+        "-fla",
+        "--obf-seed",
+        "1"
+      ],
+      "status": "rejected",
+      "exit": 2,
+      "response": {
+        "type": "error",
+        "request_id": "build-mxnwlie9-dniqy7o3",
+        "error": {
+          "code": "X11-CLI-OBF-007",
+          "message_id": "x11.driver.native_build",
+          "message": "\u6df7\u6dc6\u6784\u5efa\u5931\u8d25\uff1b\u672c\u6b21\u672a\u62a5\u544a\u53d1\u5e03\u6210\u529f",
+          "text": "\u6df7\u6dc6\u6784\u5efa\u5931\u8d25\uff1b\u672c\u6b21\u672a\u62a5\u544a\u53d1\u5e03\u6210\u529f",
+          "phase": "ir-growth-or-size",
+          "next_step": null,
+          "details": {}
+        },
+        "report": null,
+        "exit_code": 2
+      },
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size",
+      "expected_code": "X11-CLI-OBF-007",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_success_cache": true
+    },
+    {
+      "case": "condition-no-else-O0-sub-bcf-fla",
+      "source": "condition-no-else",
+      "level": 0,
+      "passes": [
+        "sub",
+        "bcf",
+        "fla"
+      ],
+      "repeat": false,
+      "argv": [
+        "/Users/runner/.bun/bin/bun",
+        "/Users/runner/work/Xiao/Xiao/cli/ts/src/main.ts",
+        "build",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/condition-no-else.xiao",
+        "-o",
+        "/Users/runner/work/_temp/23b-work/macos-semantics/condition-no-else-O0-sub-bcf-fla-artifact",
+        "-O0",
+        "--json",
+        "-sub",
+        "-bcf",
+        "-fla",
+        "--obf-seed",
+        "1"
+      ],
+      "status": "rejected",
+      "exit": 2,
+      "response": {
+        "type": "error",
+        "request_id": "build-mxnwlpb7-ads59aly",
+        "error": {
+          "code": "X11-CLI-OBF-007",
+          "message_id": "x11.driver.native_build",
+          "message": "\u6df7\u6dc6\u6784\u5efa\u5931\u8d25\uff1b\u672c\u6b21\u672a\u62a5\u544a\u53d1\u5e03\u6210\u529f",
+          "text": "\u6df7\u6dc6\u6784\u5efa\u5931\u8d25\uff1b\u672c\u6b21\u672a\u62a5\u544a\u53d1\u5e03\u6210\u529f",
+          "phase": "ir-growth-or-size",
+          "next_step": null,
+          "details": {}
+        },
+        "report": null,
+        "exit_code": 2
+      },
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size",
+      "expected_code": "X11-CLI-OBF-007",
+      "old_preserved": true,
+      "no_new_ir": true,
+      "no_success_cache": true
+    }
+  ],
+  "complete": true,
+  "expected_rejections": {
+    "X11-CLI-OBF-008": 4,
+    "X11-CLI-OBF-007": 7
+  },
+  "core_sha256": "f5936d6252156a0d60e5d15cc56f8948208a70c83fd724739cc62518818333ef",
+  "runtime_sha256": "7570695d61a323a2f7336fd66b99d762e252df0dbb531b43a2e09e2ed7eccbf8",
+  "manifest_sha256": "4b5cd0687eba6ed7dd71758d00fb9047e55672ef839b7df2dd990605d2d72cd2",
+  "release_authorized": false,
+  "macos_execution_claim": "only the runner executing this script supplies host evidence"
+}
