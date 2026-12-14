@@ -1,5 +1,7 @@
 # 23C-0 计划及R7/R8前置硬化回执
 
+最终 macOS 真机：[run 49257872822](macos-49257872822/README.md)，HEAD `ffeaa0df`，两 job success；product_complete=true/107 条实际 CLI（32 条混淆成功），resource-tests 36 通过/3 ignored；真实 `libSystem.tbd` 39 文档 TAPI v4 逐篇通过，`-lSystem -lc -lm`。仍非完整 TAPI/YAML 解析，R4/语义/性能/来源/签名未闭合；release_ready=false。
+
 仅23分支实施，不合并main、不发布、不commit/push。23B沿用最终独立restricted_handoff_to_23c，full_23b_acceptance=false、release_authorized=false；不改独立复审原结论。分批范围及证据格式见[执行计划](../../../23c-ollvm-hardening-plan.md)。本批代码修改后macOS须重新dispatch，历史run49233884665/9dfe8a67不代表本修订通过。
 
 ## 实现与验证边界

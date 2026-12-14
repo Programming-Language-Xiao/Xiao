@@ -1,0 +1,210 @@
+{
+  "schema_version": 1,
+  "run": 49257872822,
+  "run_url": "https://github.com/Programming-Language-Xiao/Xiao/actions/runs/49257872822",
+  "head": "ffeaa0df6e8753a0170833ed6d0bb7bd252a91f0",
+  "created_at": "2026-12-14T09:47:07Z",
+  "updated_at": "2026-12-14T10:23:27Z",
+  "jobs": [
+    {
+      "name": "product-arm64",
+      "id": 151544064138,
+      "conclusion": "success"
+    },
+    {
+      "name": "macos-arm64",
+      "id": 151544064648,
+      "conclusion": "success"
+    }
+  ],
+  "verdict": {
+    "product_complete": true,
+    "real_opt_faults_complete": true,
+    "all_required_probes_complete": true,
+    "release_ready": false,
+    "independent_review": "pending"
+  },
+  "artifact": "23b-macos-product-49257872822-1",
+  "files": [
+    {
+      "path": "1-apply.patch",
+      "sha256": "f54a85cd868fb7717d25e1a6ca3d8bac07d86aeefbcb05634dd78cc321ae6c2b",
+      "bytes": 451
+    },
+    {
+      "path": "2-apply.patch",
+      "sha256": "59848628553611302b3f3517b2670538698e99ebe2517389e9d236c1f8e5e329",
+      "bytes": 7900
+    },
+    {
+      "path": "artifact-manifest.json",
+      "sha256": "e7164074f104abab6381ef39f158fd9316a4156ab1027a957683f1b54764321f",
+      "bytes": 5086
+    },
+    {
+      "path": "brew-dependencies.txt",
+      "sha256": "b52477ea5d9492c97429913c15120da175eb66be47d7f179e669b15ae569c02d",
+      "bytes": 2147
+    },
+    {
+      "path": "brew-dependency-formulae.json",
+      "sha256": "74955f45675257d00495c165ec59715d25184cdf77a39a480aa85f874e8d7511",
+      "bytes": 29096
+    },
+    {
+      "path": "brew-dependency-scope.json",
+      "sha256": "84632c547f315fad551787a5529599c0ecde7ec322fe010f0b86f6ea0f2aa071",
+      "bytes": 417
+    },
+    {
+      "path": "brew-lld.json",
+      "sha256": "d6e5cc357c9ff5d8a2301d190ac35aaa6d5b75e2ea1fbc6cbdf28aea8497ccd9",
+      "bytes": 5076
+    },
+    {
+      "path": "brew-llvm.json",
+      "sha256": "3d52a5f1ed132880a4ec241257ce6c36fadef3c3bd145916624f2ce0fa99943a",
+      "bytes": 6504
+    },
+    {
+      "path": "CMakeCache.txt",
+      "sha256": "e28363243ad058fac4319e47b1d0ba6e833eb37570fccf5fa83f39d657e40c8d",
+      "bytes": 36151
+    },
+    {
+      "path": "compiled-macos-manifest.json",
+      "sha256": "c264dc9eb5602b70cd5b67843e437e388ef67877e818cb99877a1b7a4fd1e3d5",
+      "bytes": 4745
+    },
+    {
+      "path": "core-build.log",
+      "sha256": "2e31db3d6cf665dff626dc842c14a83a83cc064f59c99e750d8a4372cfa97aac",
+      "bytes": 9154
+    },
+    {
+      "path": "darwin-link-plan.stderr.log",
+      "sha256": "9ceb1177c90b0255926932daed1065f8caf341ba8051cbe77e6e89967e377ede",
+      "bytes": 3849
+    },
+    {
+      "path": "darwin-link-plan.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "dependencies.json",
+      "sha256": "dcf0b55aea9032d0750d158a805637976d3120e9c75cc7a0d870b19534c9bf04",
+      "bytes": 23158
+    },
+    {
+      "path": "dependency-roots.json",
+      "sha256": "5e2eda6e1f7449631d08ae5dda32de719910f71e253860683613e08b561d4859",
+      "bytes": 1793
+    },
+    {
+      "path": "fixed-runtime-formula-closure.json",
+      "sha256": "2c7a11f68226b59365c84d76785944fc8f4d9a1e76a71efb29e7ab2844eafe17",
+      "bytes": 2313
+    },
+    {
+      "path": "host.json",
+      "sha256": "ce0a690502f87c6f0c9221f15ed7a2db38c42a2925fbe0a8b0070d799b26e9d7",
+      "bytes": 994
+    },
+    {
+      "path": "linker-identity.json",
+      "sha256": "bd5b546abd17edc51605fd38747e5399cd7c85c233963d5b047a386d541607ca",
+      "bytes": 1064
+    },
+    {
+      "path": "lld-file-inventory.txt",
+      "sha256": "8373f6e4a051a68141477b0ac3a66de03e77717ed4f8e8f85ff1101cc79de82d",
+      "bytes": 2534
+    },
+    {
+      "path": "lld-library-ownership.json",
+      "sha256": "f631e7406a43c44996b3c8af4b081b972e51c80f66d7abfb904e2bf1d9f7e4a4",
+      "bytes": 3237
+    },
+    {
+      "path": "materialization-identity.json",
+      "sha256": "f0dd75c155200ef23e59840ad936159c5fb4ae5fd62e4f216c519f4324a1de79",
+      "bytes": 1686
+    },
+    {
+      "path": "observer-tools-before-build.json",
+      "sha256": "a4646d719faed4ec03359034b1fd1a24d47056601800096ebc0bc77291f65b83",
+      "bytes": 2572
+    },
+    {
+      "path": "prepare.log",
+      "sha256": "a541ad6a064d3798059d9badbad6a164f7af944f3f0c0dd379ac2d0063b880fc",
+      "bytes": 66271
+    },
+    {
+      "path": "product.json",
+      "sha256": "7afcf93d70695db48443d95e16da7d1a89a92611a9f9acff7de3e8a5749c7412",
+      "bytes": 46523
+    },
+    {
+      "path": "real-opt-faults.json",
+      "sha256": "3c2af199a2d4b2bd416f9cfc92b39038921dea8632059773c433bc97cbab2821",
+      "bytes": 11763
+    },
+    {
+      "path": "resource-tests.log",
+      "sha256": "f6095666d0914c38f4b734a5c182cbb29555110685eb62bf8fc84fdad2ab5ab0",
+      "bytes": 5168
+    },
+    {
+      "path": "run.json",
+      "sha256": "aed2105762de21cf739862529fbce01af2fb2a3f8ee617159602aaf6a3f5b5e7",
+      "bytes": 533
+    },
+    {
+      "path": "runtime-build.log",
+      "sha256": "5483a7e81b14598480f326608b5402e81d7bf760fca5aff8b215386d2e2cf1bb",
+      "bytes": 3402
+    },
+    {
+      "path": "rustc-native-static-libs.log",
+      "sha256": "bf81963d2912937136ae5c995273d95410d25e9f3b0dce83be3f0049c43f8d08",
+      "bytes": 204
+    },
+    {
+      "path": "rustc-native-static-libs.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "source-files.json",
+      "sha256": "7df20a09919dd8ad86fdc7f5bbcf6deebbfb54d9630d2a7620241aaa79e28c3e",
+      "bytes": 62144
+    },
+    {
+      "path": "source-identity.json",
+      "sha256": "69e6c43a26fdd7701e7b19ced935b57aedf8d4195e7f7b4ac370a06aea190557",
+      "bytes": 678
+    },
+    {
+      "path": "startup-object-probe.json",
+      "sha256": "fff48c20ef67ca8315ac8b0b767e1fcead5621e34c0a4e997889201212c7ddda",
+      "bytes": 1062
+    },
+    {
+      "path": "tapi-samples.json",
+      "sha256": "c4e39aa8d8acb8ace245d91165337340395a3625166fb6e2c8a0b1976b3f87ca",
+      "bytes": 45642
+    },
+    {
+      "path": "verdict.json",
+      "sha256": "e92cb9e4a45c5a4700f5108f508446b18b733f590eb447a848349ab4ae406cff",
+      "bytes": 168
+    },
+    {
+      "path": "xollvm-observation.patch",
+      "sha256": "59848628553611302b3f3517b2670538698e99ebe2517389e9d236c1f8e5e329",
+      "bytes": 7900
+    }
+  ]
+}

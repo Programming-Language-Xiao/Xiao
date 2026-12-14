@@ -1,0 +1,55 @@
+[1m[92m   Compiling[0m xiao-i18n v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-i18n)
+[1m[92m   Compiling[0m xiao-diagnostics v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-diagnostics)
+[1m[92m   Compiling[0m xiao-syntax v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-syntax)
+[1m[92m   Compiling[0m xiao-types v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-types)
+[1m[92m   Compiling[0m xiao-modules v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-modules)
+[1m[92m   Compiling[0m xiao-lifetime v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-lifetime)
+[1m[92m   Compiling[0m xiao-ir v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-ir)
+[1m[92m   Compiling[0m xiao-optimizer v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-optimizer)
+[1m[92m   Compiling[0m xiao-codegen-llvm v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-codegen-llvm)
+[1m[92m    Finished[0m `test` profile [unoptimized + debuginfo] target(s) in 13.20s
+[1m[92m     Running[0m unittests src/lib.rs (/Users/runner/work/_temp/23b-target/debug/deps/xiao_codegen_llvm-862ec9797448cac5)
+
+running 39 tests
+test obfuscation::inputs::tests::msvc_directives_and_unix_names_normalize_without_accepting_unknown_flags ... ok
+test obfuscation::identity_budget::tests::small_limits_and_expired_deadline_fail_closed ... ok
+test obfuscation::inputs::tests::inventory_enumeration_preserves_budget_diagnostic ... ok
+test obfuscation::inputs::tests::inventory_small_limits_depth_timeout_and_symlink_directory_skip ... ok
+test obfuscation::inputs::tests::shared_library_precedes_archive_and_equal_priority_duplicates_reject ... ok
+test obfuscation::inputs::tests::named_library_requires_one_content_path_and_changes_digest ... ok
+test obfuscation::inputs::tests::per_directory_archive_shadows_later_shared_and_same_tier_conflict_rejects ... ok
+test obfuscation::inputs::tests::trusted_local_assumption_accepts_proof_limitations_but_not_missing_paths ... ok
+test obfuscation::link_text::tests::identity_memory_fixture ... ignored, isolated RSS fixture; run explicitly and measure process peak
+test obfuscation::link_plan::tests::quote_parser_and_search_filter_keep_only_explicit_order ... ok
+test obfuscation::link_plan::tests::darwin_lto_hint_is_stripped_only_with_absolute_lib_lto_path ... ok
+test obfuscation::link_plan::tests::search_inputs_and_multiple_or_compiler_commands_fail_closed ... ok
+test obfuscation::link_text::tests::tapi_dotted_arch_suffixes_preserve_host_match_and_token_rejection ... ok
+test obfuscation::link_text::tests::recursive_identity_obeys_global_node_byte_and_deadline_budgets ... ok
+test obfuscation::link_text::tests::tapi_multi_document_subset_checks_every_document ... ok
+test obfuscation::link_text::tests::tapi_nested_keys_are_not_top_level_duplicates ... ok
+test obfuscation::link_text::tests::tapi_rejections_report_specific_stages_without_changing_admission ... ok
+test obfuscation::link_text::tests::strict_scripts_and_tapi_bind_actual_reference_contents ... ok
+test obfuscation::link_text::tests::tapi_schema_is_bounded_and_rejects_prefix_only_or_binary_stubs ... ok
+test obfuscation::process::monitor_tests::group_measurement_sums_children_and_rejects_bad_output ... ok
+test obfuscation::link_text::tests::tapi_requires_manifest_root_and_host_system_structure ... ok
+test obfuscation::link_text::tests::text_cap_tokens_and_native_single_read_accounting ... ok
+test obfuscation::tests::budget_fixture ... ignored, only launched as an isolated process by budget tests
+test obfuscation::tests::config_is_lossless_normalized_and_redacted ... ok
+test obfuscation::tests::atomic_publish_replaces_whole_file_and_failures_preserve_old_bytes ... ok
+test obfuscation::tests::auxiliary_ir_is_rejected_without_touching_existing_or_unwritable_targets ... ok
+test obfuscation::tests::crash_fixture ... ignored, only launched by the isolated crash mapping test
+test obfuscation::tests::each_requested_pass_must_report_changed ... ok
+test obfuscation::tests::embedded_identity_is_framed_and_integrity_checked ... ok
+test obfuscation::tests::missing_duplicate_and_unsupported_records_fail_closed ... ok
+test obfuscation::tests::startup_is_not_sent_to_obfuscation_and_definition_ids_are_stable ... ok
+test obfuscation::tests::staging_failure_preserves_existing_executable ... ok
+test obfuscation::link_text::tests::relative_names_library_tokens_cycles_and_depth_are_bound_or_rejected ... ok
+test obfuscation::tools::tests::linker_scripts_and_thin_archives_cannot_hide_unbound_inputs ... ok
+test obfuscation::tools::tests::linux_startup_manifest_orders_before_and_after_inputs ... ok
+test obfuscation::tools::tests::trusted_local_policy_still_rejects_observed_file_replacement_before_execution ... ok
+test obfuscation::tools::tests::isolated_crashing_process_maps_to_pass_crash ... ok
+test obfuscation::tools::tests::real_opt_invalid_ir_and_missing_registration_fail_closed ... ok
+test obfuscation::tests::process_budget_terminates_and_reaps_timeout_and_memory ... ok
+
+test result: ok. 36 passed; 0 failed; 3 ignored; 0 measured; 62 filtered out; finished in 2.87s
+
