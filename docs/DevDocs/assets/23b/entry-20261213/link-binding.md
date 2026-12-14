@@ -1,5 +1,7 @@
 # 23B-2：受信本地 CLI 原生库内容绑定
 
+R6–R9最新整改见[逐目录搜索/严格TAPI/有界身份回执](r6-r9-fixes.md)：**目录顺序先于格式优先级**，后目录遮蔽不当作跨目录多义；同目录共享层冲突仍拒绝。实际linker计划移除clang默认库目录，仅保留manifest顺序；身份新增rustc版本。下文“所有目录先共享”“跨目录多义”是旧实现口径，以本增量为准；macOS仍待新dispatch。
+
 ## 后续闭环：严格相对文件名与-l引用、启动对象次序
 
 dispatch前收尾：macOS准备脚本在xcrun SDK确定后逐一检查usr/lib/crt1.o、crti.o、crtn.o，仅实际存在的crt1/crti按此顺序写入link_inputs_before，存在的crtn写入link_inputs_after；全部缺失则两组为空。prepare日志和startup-object-probe.json记录每个路径、exists、存在时SHA256及最终列表；不加入猜测或未绑定对象，仍走既有link_text::bind与前后参数顺序。本机只检查语法及空/完整/部分假SDK的提取代码逻辑，不是macOS prepare或真机链接通过；TBD系统dylib残余及macOS待dispatch口径保持。
@@ -43,3 +45,5 @@ macOS本批未执行；中枢更新分支后可用既有`ollvm-probe.yml`的prod
 当前WSL单pass成功已达成。尚缺：Windows多pass成功/完整矩阵、本批macOS真机、全物料逐项cache hit/miss与接纳身份后故障插件端到端矩阵、TAPI实际系统dylib闭包和23C性能。R1/R2/R3均不因此放宽，release_authorized=false。
 
 收尾回归最终结果：[Windows quick3](windows-23b2-quick3.json)17项complete=true，包含控制流FLA成功、seed-repeat hit及全部原有断言；[收尾核验](23b2-final-precheck.json)记录Linux manifest未变、quick1字节未变及WSL Rust21通过。此轮WSL不重复quick，保留已独立确认的quick2成功；macOS启动对象探测仍待真机dispatch，不作存在性推测。
+
+链接计划追加复核：除固定manifest搜索根外，拒绝计划里的裸-l、非绝对库文件名、defaultlib按名库、框架搜索和响应文件；不允许clang隐式库名绕过内容身份。多命令或非固定linker失败关闭。固定SDK复现改为显式ignored并在WSL单独执行，见[r6-r9-fixes.md](r6-r9-fixes.md)追加说明。macOS仍待本修订dispatch。

@@ -1,5 +1,7 @@
 # 23B-1：只观测统计与临时候选预算续批
 
+R6–R9整改：[逐目录选择与固定lld trace](r6-r9-fixes.md)、TAPI严格准入、库存/脚本累计资源上限与deadline、单行rustc标记及rustc版本身份。实际链接计划只保留manifest搜索根；旧跨目录多义/全局共享优先口径已更正。Windows/WSL最终quick结果按新summary回填；macOS仍待重新dispatch，独立复审原结论不改，R1/R3及剩余验收缺口不放宽。
+
 23B-2 dispatch前收尾：macOS新增SDK启动对象存在性探测（crt1/crti前置、crtn后置，缺失保持空），日志/artifact记录实际路径与摘要；不硬编码存在、不改绑定逻辑。link-binding顶部/底部及23b2-environment把WSL quick1拒绝明确标为历史、quick2各17项成功为当前结果；quick1原字节保留。WSL清单摘要未变且Rust21项通过（另2个子进程fixture ignored），macOS仍仅静态验证待dispatch；Windows追加quick3回归见摘要，剩余风险见[链接回执](link-binding.md)。
 
 23B-2相对GNU脚本闭环：新增清单目录内唯一相对文件名及-lNAME解析、32层/canonical环拒绝；Linux启动对象显式前置/后置，Windows顺序保留。WSL实际control-O0-fla已成功并运行差分/身份读回，Windows回归及quick完整进度见[最新链接回执](link-binding.md)和两平台quick2摘要。macOS仍待dispatch，TBD系统dylib残余不变，不改限额/Runtime/ABI/registry/根README，不commit/push。
@@ -67,3 +69,9 @@ macOS **本批未重建、未执行、未 dispatch**；现有手动 workflow 不
 尚待具名独立复审、完整签名/递归依赖闭包、错误 ABI 的真实隔离加载而非摘要拒绝、故障插件在已验证配套身份后的真实崩溃/非法 IR 产品矩阵、全部工具/SDK/Runtime/补丁清单变化对应的重建缓存矩阵、并发发布/中断/断电持久性证明。含 config_text 或 debug 的多文件运行配置目前保守拒绝，不冒充支持单 EXE 的所有配置语义。正常默认关闭路径保留既有工具发现、缓存及构建行为。
 
 临时候选预算未被静默提高；BCF+FLA 的预算拒绝是本批实际结果。正式性能阈值和性能优化仍留 23C。
+
+R6–R9最终回归：Windows/WSL实际CLI quick各17项complete=true，固定lld trace与binder首目录选择一致；详见[r6-r9-validation.json](r6-r9-validation.json)及[r6-r9-fixes.md](r6-r9-fixes.md)。macOS仍须本修订重新dispatch，不计入已通过。
+
+链接计划追加修复：固定SDK复现显式ignored并单独执行成功；裸库搜索/框架/响应文件拒绝，Windows/WSL实际对象计划均单条固定linker，macOS仍待dispatch。详见[r6-r9-fixes.md](r6-r9-fixes.md)追加段落。
+
+链接计划追加修复最终回归：Windows/WSL优化开发核心实际quick各17项complete=true；未优化debug身份deadline拒绝另存，不改限额。详见[最终回执](link-plan-fix-validation.json)。macOS本修订未执行，待重新dispatch。

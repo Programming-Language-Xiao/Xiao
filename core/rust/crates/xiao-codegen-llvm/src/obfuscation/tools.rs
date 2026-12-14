@@ -226,11 +226,19 @@ pub(super) fn link_identity(
     extra_inputs: &[PathBuf],
     before: &[PathBuf],
     after: &[PathBuf],
+    deadline: std::time::Instant,
 ) -> Result<(Value, Vec<String>)> {
     if directories.is_empty() {
         return Err(failure(3, "implicit-sdk-search-unbound"));
     }
-    let search_identity = super::inputs::directory_identity(directories)?;
+    let search_identity = super::inputs::directory_identity(directories, deadline)?;
+    let mut script_budget = super::identity_budget::Budget {
+        deadline,
+        nodes: 0,
+        bytes: 0,
+        max_nodes: 4096,
+        max_bytes: 512 * 1024 * 1024,
+    };
     let mut archives = Vec::new();
     if module.uses_runtime {
         let path = request
@@ -248,10 +256,18 @@ pub(super) fn link_identity(
                 .http_library_path(path, request.options.target.object_format);
             super::inputs::require_immutable(&http)?;
 
-            archives.push(super::link_text::bind(&http, directories)?);
+            archives.push(super::link_text::bind_budget(
+                &http,
+                directories,
+                &mut script_budget,
+            )?);
         }
 
-        archives.push(super::link_text::bind(path, directories)?);
+        archives.push(super::link_text::bind_budget(
+            path,
+            directories,
+            &mut script_budget,
+        )?);
     }
     let mut native = Vec::new();
     let mut resolved_args = Vec::new();
@@ -262,30 +278,32 @@ pub(super) fn link_identity(
                 return Err(failure(3, "relative-link-input"));
             }
             super::inputs::require_immutable(path)?;
-            native.push(json!({"input":super::link_text::bind(path,directories)?}));
+            native.push(json!({"input":super::link_text::bind_budget(path,directories,&mut script_budget)?}));
             resolved_args.push(path.to_string_lossy().into_owned());
         } else {
             let name = super::inputs::library_name(arg)?;
             let resolved = super::inputs::resolve_library(name, directories)?;
             super::inputs::require_immutable(&resolved)?;
             native.push(
-                json!({"argument":arg,"input":super::link_text::bind(&resolved,directories)?}),
+                json!({"argument":arg,"input":super::link_text::bind_budget(&resolved,directories,&mut script_budget)?}),
             );
             resolved_args.push(resolved.to_string_lossy().into_owned());
         }
     }
     for path in extra_inputs {
         super::inputs::require_immutable(path)?;
-        native.push(json!({"explicit_plan_input":super::link_text::bind(path,directories)?}));
+        native.push(
+            json!({"explicit_plan_input":super::link_text::bind_budget(path,directories,&mut script_budget)?}),
+        );
         resolved_args.push(path.to_string_lossy().into_owned());
     }
     let before_identity = before
         .iter()
-        .map(|p| super::link_text::bind(p, directories))
+        .map(|p| super::link_text::bind_budget(p, directories, &mut script_budget))
         .collect::<Result<Vec<_>>>()?;
     let after_identity = after
         .iter()
-        .map(|p| super::link_text::bind(p, directories))
+        .map(|p| super::link_text::bind_budget(p, directories, &mut script_budget))
         .collect::<Result<Vec<_>>>()?;
     Ok((
         json!({"before":before_identity,"after":after_identity,"archives":archives,"native":native,"sdk_crt_search_inputs":search_identity,"components":module.runtime_components}),
@@ -295,7 +313,12 @@ pub(super) fn link_identity(
 
 #[cfg(test)]
 fn reject_lto(path: &Path) -> Result<()> {
-    super::link_text::bind(path, &[]).map(|_| ())
+    super::link_text::bind(
+        path,
+        &[],
+        std::time::Instant::now() + std::time::Duration::from_secs(30),
+    )
+    .map(|_| ())
 }
 
 pub(super) fn reject_native(path: &Path) -> Result<()> {

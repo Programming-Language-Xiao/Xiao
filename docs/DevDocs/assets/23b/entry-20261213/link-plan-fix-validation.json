@@ -1,0 +1,58 @@
+{
+  "batch": "23B-2 link-plan follow-up",
+  "release_ready": false,
+  "macos_verified": false,
+  "requires_macos_redispatch": true,
+  "build_environment": {
+    "CARGO_BUILD_JOBS": "2",
+    "CARGO_PROFILE_DEV_OPT_LEVEL": "1",
+    "repository_profile_modified": false
+  },
+  "tests": {
+    "windows_lib": {
+      "passed": 89,
+      "ignored": 2
+    },
+    "linux_lib": {
+      "passed": 90,
+      "ignored": 4
+    },
+    "fixed_lld_explicit_ignored": {
+      "passed": 1
+    },
+    "fmt": true,
+    "clippy_D_warnings_windows_linux": true,
+    "typescript_passed": 19,
+    "typescript_assertions": 186,
+    "typecheck": true,
+    "public_api_coverage": "6734/6734",
+    "docs_usedocs_layout_diff": true
+  },
+  "platforms": {
+    "windows": {
+      "complete": true,
+      "records": 17,
+      "summary": "windows-link-plan-fix-quick.json",
+      "sha256": "05dbb3f84683655b6c8cc9ed162426c5a3b8e2bbfbede9d406245f64b71dea4b"
+    },
+    "linux": {
+      "complete": true,
+      "records": 17,
+      "summary": "linux-link-plan-fix-quick.json",
+      "sha256": "711d48961331c095728b07573202866b2baf3bda475598ddf56d1903e34a81b7"
+    }
+  },
+  "core_sha256": {
+    "windows": "260f1f2e8a0e471b058109108be8cafd8ddffb66ea881b3fdff2b2476f002932",
+    "linux": "78df04f2245e06f6e011c58abef9a92732723ae058baa6200015d889517078cf"
+  },
+  "plan_evidence": {
+    "windows": "link-plan-fix-windows-clang-plan.log",
+    "linux": "link-plan-fix-lld-trace.log",
+    "macos": "pending; not inferred from Windows/Linux"
+  },
+  "debug_budget_rejections_preserved": [
+    "windows-link-plan-fix-debug-budget.json",
+    "linux-link-plan-fix-debug-budget.json"
+  ]
+}

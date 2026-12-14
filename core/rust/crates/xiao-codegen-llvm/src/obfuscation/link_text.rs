@@ -4,15 +4,45 @@ use crate::Result;
 use serde_json::{Value, json};
 use std::path::{Path, PathBuf};
 
-pub(super) fn bind(path: &Path, directories: &[PathBuf]) -> Result<Value> {
-    visit(path, directories, &mut std::collections::BTreeSet::new(), 0)
+#[cfg(test)]
+/// Test convenience entry point using the same production recursive limits.
+pub(super) fn bind(
+    path: &Path,
+    directories: &[PathBuf],
+    deadline: std::time::Instant,
+) -> Result<Value> {
+    let mut budget = super::identity_budget::Budget {
+        deadline,
+        nodes: 0,
+        bytes: 0,
+        max_nodes: 4096,
+        max_bytes: 512 * 1024 * 1024,
+    };
+    bind_budget(path, directories, &mut budget)
+}
+
+/// Bind one actual input while sharing the complete link identity's cumulative budget.
+pub(super) fn bind_budget(
+    path: &Path,
+    directories: &[PathBuf],
+    budget: &mut super::identity_budget::Budget,
+) -> Result<Value> {
+    visit(
+        path,
+        directories,
+        &mut std::collections::BTreeSet::new(),
+        0,
+        budget,
+    )
 }
 fn visit(
     path: &Path,
     directories: &[PathBuf],
     active: &mut std::collections::BTreeSet<PathBuf>,
     depth: usize,
+    budget: &mut super::identity_budget::Budget,
 ) -> Result<Value> {
+    budget.node()?;
     if depth >= 32 {
         return Err(failure(3, "link-script-depth"));
     }
@@ -24,10 +54,19 @@ fn visit(
     if !active.insert(canonical.clone()) {
         return Err(failure(3, "link-script-cycle"));
     }
-    let bytes = std::fs::read(path).map_err(|_| failure(3, "link-input-read"))?;
+    let bytes = budget.read(path)?;
     let mut references = Vec::new();
     let mut residual = None;
-    if bytes.starts_with(b"--- !tapi-tbd") {
+    if bytes.starts_with(b"--- !tapi-tbd")
+        || bytes
+            .iter()
+            .skip_while(|b| b.is_ascii_whitespace())
+            .copied()
+            .take(13)
+            .collect::<Vec<_>>()
+            .starts_with(b"--- !tapi-tbd")
+    {
+        validate_tapi(&bytes)?;
         residual = Some(
             "TAPI install-name system dylib not hashed; relies on OS and trusted local assumption",
         );
@@ -42,13 +81,39 @@ fn visit(
             } else {
                 resolve_filename(&reference, directories)?
             };
-            references.push(visit(&target, directories, active, depth + 1)?);
+            references.push(visit(&target, directories, active, depth + 1, budget)?);
         }
     } else {
         super::tools::reject_native(path)?;
     }
     active.remove(&canonical);
     Ok(json!({"sha256":super::digest(&bytes),"references":references,"residual":residual}))
+}
+
+fn validate_tapi(bytes: &[u8]) -> Result<()> {
+    let fail = || failure(3, "indirect-or-unknown-link-input");
+    if bytes.len() > 8 * 1024 * 1024 || bytes.contains(&0) {
+        return Err(fail());
+    }
+    let text = std::str::from_utf8(bytes).map_err(|_| fail())?;
+    if text.lines().find(|line| !line.trim().is_empty()) != Some("--- !tapi-tbd") {
+        return Err(fail());
+    }
+    let version = text
+        .lines()
+        .filter_map(|line| line.trim().strip_prefix("tbd-version:"))
+        .any(|v| !v.trim().is_empty() && v.trim().bytes().all(|b| b.is_ascii_digit()));
+    let install = text
+        .lines()
+        .filter_map(|line| line.trim().strip_prefix("install-name:"))
+        .any(|v| {
+            let p = v.trim().trim_matches(['\'', '"']);
+            p.starts_with('/') && p.ends_with(".dylib") && !p.chars().any(char::is_whitespace)
+        });
+    if !version || !install {
+        return Err(fail());
+    }
+    Ok(())
 }
 
 fn resolve_filename(name: &str, directories: &[PathBuf]) -> Result<PathBuf> {
@@ -158,6 +223,63 @@ fn script_references(text: &str) -> Result<Vec<String>> {
 mod tests {
     use super::*;
     #[test]
+    fn recursive_identity_obeys_global_node_byte_and_deadline_budgets() {
+        let root =
+            std::env::temp_dir().join(format!("xiao-script-global-budget-{}", std::process::id()));
+        std::fs::create_dir_all(&root).unwrap();
+        std::fs::write(root.join("shared.so"), b"\x7fELF\xff").unwrap();
+        let script = root.join("group.so");
+        std::fs::write(&script, "GROUP ( shared.so shared.so shared.so )").unwrap();
+        let budget = || super::super::identity_budget::Budget {
+            deadline: std::time::Instant::now() + std::time::Duration::from_secs(5),
+            nodes: 0,
+            bytes: 0,
+            max_nodes: 3,
+            max_bytes: 1000,
+        };
+        assert!(bind_budget(&script, std::slice::from_ref(&root), &mut budget()).is_err());
+        let mut small = budget();
+        small.max_nodes = 100;
+        small.max_bytes = 4;
+        assert!(bind_budget(&script, std::slice::from_ref(&root), &mut small).is_err());
+        let mut expired = budget();
+        expired.deadline = std::time::Instant::now();
+        assert!(bind_budget(&script, std::slice::from_ref(&root), &mut expired).is_err());
+        std::fs::remove_dir_all(root).unwrap();
+    }
+    #[test]
+    fn tapi_schema_is_bounded_and_rejects_prefix_only_or_binary_stubs() {
+        assert!(
+            validate_tapi(
+                b"--- !tapi-tbd\ntbd-version: 4\ninstall-name: '/usr/lib/libSystem.B.dylib'\n"
+            )
+            .is_ok()
+        );
+        for bytes in [
+            b"--- !tapi-tbdNOT_A_SCHEMA\ntbd-version: 4\ninstall-name: /usr/lib/a.dylib".as_slice(),
+            b"--- !tapi-tbd\ntbd-version: 4",
+            b"--- !tapi-tbd\ninstall-name: /usr/lib/a.dylib",
+            b"--- !tapi-tbd\0",
+            b"--- !tapi-tbd\xff",
+        ] {
+            assert!(matches!(
+                validate_tapi(bytes),
+                Err(crate::CodegenError::Obfuscation {
+                    stage: "indirect-or-unknown-link-input",
+                    ..
+                })
+            ));
+        }
+        assert!(validate_tapi(&vec![b' '; 8 * 1024 * 1024 + 1]).is_err());
+    }
+    fn bind(path: &Path, dirs: &[PathBuf]) -> Result<Value> {
+        super::bind(
+            path,
+            dirs,
+            std::time::Instant::now() + std::time::Duration::from_secs(30),
+        )
+    }
+    #[test]
     fn relative_names_library_tokens_cycles_and_depth_are_bound_or_rejected() {
         let root = std::env::temp_dir().join(format!("xiao-gcc-script-{}", std::process::id()));
         let other = root.join("other");
@@ -242,7 +364,7 @@ mod tests {
         let tbd = root.join("lib.tbd");
         std::fs::write(
             &tbd,
-            "--- !tapi-tbd\ninstall-name: /usr/lib/libSystem.B.dylib\n",
+            "--- !tapi-tbd\ntbd-version: 4\ninstall-name: /usr/lib/libSystem.B.dylib\n",
         )
         .unwrap();
         assert!(bind(&tbd, std::slice::from_ref(&root)).unwrap()["residual"].is_string());

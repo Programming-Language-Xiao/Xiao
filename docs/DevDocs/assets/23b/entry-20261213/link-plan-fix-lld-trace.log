@@ -1,0 +1,19 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.17s
+     Running unittests src/lib.rs (/root/23b-target/debug/deps/xiao_codegen_llvm-68474929fc4b75f2)
+
+running 1 test
+binder_selected=/tmp/xiao-r6-lld-689/a/libreview.a
+lld_trace=/tmp/xiao-r6-lld-689/a/libreview.a(item.o)
+
+clean_clang_driver=clang version 23.1.7 (https://github.com/llvm/llvm-project 6532c21545b74e8dbc62183785d397da73e2442e)
+Target: x86_64-unknown-linux-gnu
+Thread model: posix
+InstalledDir: /root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin
+ "/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/ld.lld" "-z" "relro" "--hash-style=gnu" "--eh-frame-hdr" "-m" "elf_x86_64" "-shared" "-o" "/tmp/xiao-r6-lld-689/out-driver.so" "-L/tmp/xiao-r6-lld-689/a" "-L/tmp/xiao-r6-lld-689/b" "-L/root/23fix-sdk/LLVM-23.1.7-Linux-X64/bin/../lib/x86_64-unknown-linux-gnu" "-L/root/23fix-sdk/LLVM-23.1.7-Linux-X64/lib/clang/23/lib/x86_64-unknown-linux-gnu" "-L/usr/lib/gcc/x86_64-linux-gnu/15" "-L/usr/lib/gcc/x86_64-linux-gnu/15/../../../../lib64" "-L/lib/x86_64-linux-gnu" "-L/lib/../lib64" "-L/usr/lib/x86_64-linux-gnu" "-L/usr/lib64" "-L/lib" "-L/usr/lib" "/tmp/xiao-r6-lld-689/script.so"
+
+normalized_linker_trace=/tmp/xiao-r6-lld-689/a/libreview.a(item.o)
+
+test obfuscation::inputs::tests::pinned_lld_trace_matches_first_directory_archive_selection ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 93 filtered out; finished in 0.68s
+

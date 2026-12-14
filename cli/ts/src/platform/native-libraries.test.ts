@@ -4,8 +4,8 @@ import { parseNativeLibraries, probeNativeLibraries } from "./native-libraries.t
 
 test("rustc tokens preserve order, duplicates and MSVC directives", () => {
   expect(parseNativeLibraries("note: native-static-libs: kernel32.lib ntdll.lib /defaultlib:msvcrt\n")).toEqual(["kernel32.lib", "ntdll.lib", "/defaultlib:msvcrt"]);
-  expect(parseNativeLibraries("native-static-libs: -lc -lm -lc")).toEqual(["-lc", "-lm", "-lc"]);
-  for (const text of ["", "native-static-libs: ", "native-static-libs: /nodefaultlib:x", "native-static-libs: @secret"]) expect(() => parseNativeLibraries(text)).toThrow();
+  expect(parseNativeLibraries("note: native-static-libs: -lc -lm -lc")).toEqual(["-lc", "-lm", "-lc"]);
+  for (const text of ["embedded note: native-static-libs: -lc", "note: native-static-libs: -lc\nnote: native-static-libs: -lm", "", "native-static-libs: ", "native-static-libs: /nodefaultlib:x", "native-static-libs: @secret"]) expect(() => parseNativeLibraries(text)).toThrow();
 });
 
 test("fake rustc runner success/failure/empty and temporary cleanup", async () => {

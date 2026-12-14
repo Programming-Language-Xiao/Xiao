@@ -10,7 +10,10 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU64, Ordering};
 
+mod identity_budget;
 mod inputs;
+/// Strict clang link-plan decoding and explicit linker search-path normalization.
+pub(crate) mod link_plan;
 mod link_text;
 pub(crate) mod process;
 #[cfg(test)]
@@ -494,13 +497,14 @@ pub(crate) fn build(
         &tools.link_inputs,
         &tools.link_inputs_before,
         &tools.link_inputs_after,
+        plan.deadline,
     )?;
     let identity = json!({"domain":DOMAIN,"pipeline":"verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1", "parameters_version":1,
         "config":config, "tools":tools.identity, "codegen":crate::CODEGEN_VERSION,
         "source_sha256":plan.source_sha256,"core_sha256":file_digest(&std::env::current_exe().map_err(|_| failure(3,"core-identity"))?)?,
         "target":request.options.target.fingerprint_fields(), "optimization":request.options.optimization_level,
         "source_ir_sha256":digest(input.as_bytes()),"startup_sha256":digest(startup.as_bytes()),"excluded_startup":["main"],"optimization_removed":removed,"final_ir_sha256":digest(final_ir.as_bytes()), "report":changed,
-        "runtime_link_inputs":link_identity,"budget_policy":"23b-candidate-50x-64MiB-300s-1GiB-v1"});
+        "rustc_version":request.toolchain.versions.rustc,"runtime_link_inputs":link_identity,"budget_policy":"23b-candidate-50x-64MiB-300s-1GiB-v1"});
     let key = digest(&serde_json::to_vec(&identity).map_err(|_| failure(10, "identity-encode"))?);
     module.text = final_ir.clone() + &identity_ir(&identity, request.options.target.object_format)?;
     fs::write(staging.0.join("embedded.ll"), &module.text)
@@ -572,6 +576,7 @@ pub(crate) fn build(
         &tools.link_inputs,
         &tools.link_inputs_before,
         &tools.link_inputs_after,
+        plan.deadline,
     )?
     .0 != link_identity
     {

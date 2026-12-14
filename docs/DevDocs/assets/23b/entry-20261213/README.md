@@ -1,5 +1,7 @@
 # 23B-1 实现候选与 Windows 续跑
 
+最新复审整改：[R6–R9搜索语义、TAPI和资源边界](r6-r9-fixes.md)。逐目录选择对齐固定lld，实际linker仅搜索manifest目录；macOS仍待重新dispatch，不宣称本批真机通过。
+
 23B-2最新：[CLI原生库探测与实际内容绑定](link-binding.md)。Windows真实CLI quick已恢复成功；WSL因实际GCC15相对引用脚本明确拒绝，macOS待dispatch；不是三平台完整验收。
 
 当前R3政策：[星崽书面接受](review/r3-acceptance.json)仅适用于**受信本地构建环境**，不推广远程/多租户/不可信构建；CLI混淆入口已恢复，权限证明保留尽力检查、固定摘要及前后哈希保持，R1/R2限制不放宽。残余high、release_authorized=false；独立复审原结论不改，待复核。后文无条件入口关闭描述为接受前历史，当前边界见[整改增量](review-fixes.md)。

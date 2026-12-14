@@ -1,5 +1,7 @@
 # 23B-0：混淆工具链与 CLI 设计冻结
 
+23B-2复审R6–R9实现增量：[回执](assets/23b/entry-20261213/r6-r9-fixes.md)。链接选择逐manifest目录、目录内共享优先；严格clang计划消除隐式搜索目录，仅执行固定linker。TAPI严格头/字段/UTF8/8MiB，库存20000条目/16层/2GiB、全链接递归4096节点/512MiB/32层并共享build deadline；身份含rustc版本。原编译/IR预算不变，macOS待本次代码重新dispatch，不将run49217932087计为本次通过。
+
 23B-2后续批准实现：GNU脚本GROUP/INPUT/AS_NEEDED内相对文件名及-lNAME仅解析manifest显式目录，唯一canonical路径、递归内容摘要、环及32层深度约束，未知指令仍拒绝；Linux启动对象前后列表分开绑定，Windows既有顺序不变。WSL真实control-O0-fla成功，平台quick2最终结果及macOS待dispatch边界见[链接回执](assets/23b/entry-20261213/link-binding.md)。
 
 23B-2实现增量见[链接内容绑定](assets/23b/entry-20261213/link-binding.md)：混淆+Runtime时CLI受信本地rustc探针；核心按实际文件绑定库、严格GNU系统脚本和TBD内容，TBD系统install-name残余显式记录。R1拒绝、R3限域、nostdlib/禁LTO不变。Windows实际CLI成功；WSL相对libgcc脚本阻断，macOS待新dispatch，不把部分证据写成完整通过。
@@ -169,3 +171,5 @@ Windows LLVM 主包 SHA256 `ad51260e12e064c8e503d6dcf71932ee087d57ad293c1a0f5aec
 ### 下次 root README 更新清单
 
 - [x] 根 README 已加入第三方与来源披露：固定 xollvm 282 文件中 236 来源不可证；星崽 2026-12-13 书面接受风险仅限 23B，不是来源已证明或发布授权；鸣谢 xollvm 作者与贡献者，并提供 [Xiao Issues 联系方式](https://github.com/Programming-Language-Xiao/Xiao/issues)。后续更新必须保留该边界及风险接受引用，不得将其改为来源已证明。
+
+23B-2链接计划追加修复：固定SDK复现测试显式ignored，WSL单独--ignored执行；严格拒绝裸库名/-l、框架、响应文件等未绑定搜索输入，多命令/非固定工具计划失败关闭。Windows/WSL原始证据及最终quick见[整改追加回执](assets/23b/entry-20261213/r6-r9-fixes.md)。macOS须本修订重新dispatch，不由历史run代签；R1/R3/限额不变。

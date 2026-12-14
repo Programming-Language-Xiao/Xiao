@@ -860,7 +860,32 @@ impl Toolchain {
                 .map(|p| path_text(p)),
         );
         let arg_refs = args.iter().map(String::as_str).collect::<Vec<_>>();
-        let result = match self.run_build_command(&self.clang, &arg_refs, "clang") {
+        let executed = if self.obfuscated_backend {
+            let mut preview = arg_refs.clone();
+            preview.push("-###");
+            let plan = self.run_build_command(&self.clang, &preview, "clang-link-plan")?;
+            if !plan.status.success() {
+                return Err(crate::obfuscation::failure(3, "clang-link-plan"));
+            }
+            let linker = self
+                .obfuscated_linker
+                .as_ref()
+                .ok_or_else(|| crate::obfuscation::failure(3, "linker-missing"))?;
+            let explicit = crate::obfuscation::link_plan::arguments(
+                &plan.stderr,
+                linker,
+                &self.obfuscated_link_directories,
+                target.object_format,
+            )?;
+            self.run_build_command(
+                linker,
+                &explicit.iter().map(String::as_str).collect::<Vec<_>>(),
+                "fixed-linker",
+            )
+        } else {
+            self.run_build_command(&self.clang, &arg_refs, "clang")
+        };
+        let result = match executed {
             Ok(result) => result,
             Err(error) => {
                 if let Some(object) = startup_object.take() {

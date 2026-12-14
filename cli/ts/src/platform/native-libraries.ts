@@ -6,8 +6,9 @@ import { join } from "node:path";
 
 /** Parse ordered rustc linker tokens without exposing tool output in errors. */
 export function parseNativeLibraries(text: string): string[] {
-  const line = text.split(/\r?\n/u).find((value) => value.includes("native-static-libs:"));
-  const libraries = line?.slice(line.indexOf("native-static-libs:") + 19).trim().split(/\s+/u) ?? [];
+  const lines = text.split(/\r?\n/u).map((line) => /^\s*note: native-static-libs:\s*(.+)$/u.exec(line)).filter((line) => line !== null);
+  if (lines.length !== 1) throw new Error("native library probe rejected");
+  const libraries = lines[0]![1]!.trim().split(/\s+/u);
   if (libraries.length === 0 || libraries.some((token) => !token || !/^(?:-l[A-Za-z0-9_+.-]+|[A-Za-z0-9_+.-]+\.lib|\/defaultlib:[A-Za-z0-9_+.-]+)$/iu.test(token))) throw new Error("native library probe rejected");
   return libraries;
 }

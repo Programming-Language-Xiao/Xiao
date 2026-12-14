@@ -1,0 +1,41 @@
+{
+  "batch": "23B-2 R6-R9",
+  "release_ready": false,
+  "review_conclusion_changed": false,
+  "platforms": {
+    "windows": {
+      "complete": true,
+      "records": 17,
+      "summary": "windows-r6-r9-quick.json",
+      "sha256": "b3814e2a154b3cc78706d0f253520c1fbf3e42ce1b391c139c2a6392326c10c4"
+    },
+    "linux": {
+      "complete": true,
+      "records": 17,
+      "summary": "linux-r6-r9-quick.json",
+      "sha256": "bbd4efbf0e439ee36e6b4bdcc288bb111a34182688d0d5ccb3fca6da7bb64700"
+    }
+  },
+  "tests": {
+    "windows_rust": "26 passed, 2 ignored (fixtures)",
+    "linux_rust": "28 passed, 2 ignored (fixtures)",
+    "typescript_latest": "19 passed, 186 assertions; typecheck passed",
+    "fmt_all_check": true,
+    "windows_clippy_all_targets_D_warnings": true,
+    "docs_usedocs_layout_diff": true,
+    "public_api_coverage": "6734/6734 (100%)"
+  },
+  "r6": "Rust binder and pinned LLVM23.1.7 lld --trace both select first directory libreview.a; normalized clang plan traced too",
+  "macos": {
+    "verified_this_revision": false,
+    "central_run_not_counted": "49217932087",
+    "requires_new_dispatch": true
+  },
+  "residuals": [
+    "TBD install-name system dylib content outside hash closure",
+    "Trusted local build environment only; R3 TOCTOU residual remains",
+    "Full material cache/fault matrix and independent rereview outstanding",
+    "23C performance thresholds outstanding"
+  ],
+  "windows_core_sha256": "e43fac4dcbd4f5a2f1d0dd518f7ac201685388cf3f957f3b815914442517ee2a"
+}
