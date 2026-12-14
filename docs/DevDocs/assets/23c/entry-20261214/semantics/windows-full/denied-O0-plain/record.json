@@ -1,0 +1,122 @@
+{
+  "case": "denied-O0-plain",
+  "source": "denied",
+  "level": 0,
+  "passes": [],
+  "repeat": false,
+  "argv": [
+    "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+    "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+    "build",
+    "D:\\Temp\\23c2a-windows-full\\denied.xiao",
+    "-o",
+    "D:\\Temp\\23c2a-windows-full\\denied-O0-plain.exe",
+    "-O0",
+    "--json",
+    "--emit-llvm",
+    "D:\\Temp\\23c2a-windows-full\\denied-O0-plain.ll"
+  ],
+  "status": "success",
+  "finished": true,
+  "exit": 0,
+  "code": null,
+  "stage": null,
+  "response": {
+    "type": "result",
+    "request_id": "build-mxnnjmqc-7m0geyx1",
+    "operation": "build",
+    "exit_code": 0,
+    "exit_name": "success",
+    "diagnostics": [],
+    "report": null,
+    "events": [],
+    "metrics": null,
+    "value": null,
+    "artifact": {
+      "executable": "D:\\Temp\\23c2a-windows-full\\denied-O0-plain.exe",
+      "llvm_ir_output": "D:\\Temp\\23c2a-windows-full\\denied-O0-plain.ll",
+      "toolchain_fingerprint": "xiao-fnv1a64-6836f6483b23a4d7",
+      "uses_runtime": true,
+      "runtime_components": [
+        "env",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "optimization_level": 0,
+      "optimization_fingerprint": "xiao-llvm-fnv1a64-0806e538bd2d9be1",
+      "optimization_backend": "clang",
+      "xiao_passes_registered": false,
+      "object_digest": "8d0b41c1f419a9fbeecbcdb8053ebb0fdcb83e42e19c6aa492ad61e9de35f185",
+      "artifact_runtime": {
+        "object_format": "coff",
+        "declared_components": [
+          "env",
+          "rc",
+          "value",
+          "weak"
+        ],
+        "observed_components": [
+          "env",
+          "rc",
+          "value",
+          "weak"
+        ],
+        "runtime_symbols": [
+          "xiao_runtime_abi_is_compatible",
+          "xiao_runtime_env_get",
+          "xiao_runtime_error_attach_span",
+          "xiao_runtime_error_checkpoint_reset",
+          "xiao_runtime_error_class",
+          "xiao_runtime_error_clear",
+          "xiao_runtime_error_exit_code",
+          "xiao_runtime_error_push_native_frame",
+          "xiao_runtime_error_report",
+          "xiao_runtime_fatal_abi",
+          "xiao_runtime_language_context_set",
+          "xiao_runtime_release",
+          "xiao_runtime_release_trace_begin",
+          "xiao_runtime_release_trace_flush",
+          "xiao_runtime_retain",
+          "xiao_runtime_string_new",
+          "xiao_runtime_value_copy",
+          "xiao_runtime_value_release_strong",
+          "xiao_runtime_value_str_owned",
+          "xiao_runtime_weak_release",
+          "xiao_runtime_weak_retain"
+        ],
+        "unclassified_runtime_symbols": [],
+        "dependencies": [
+          "KERNEL32.dll",
+          "VCRUNTIME140.dll",
+          "api-ms-win-core-synch-l1-2-0.dll",
+          "api-ms-win-crt-heap-l1-1-0.dll",
+          "api-ms-win-crt-locale-l1-1-0.dll",
+          "api-ms-win-crt-math-l1-1-0.dll",
+          "api-ms-win-crt-runtime-l1-1-0.dll",
+          "api-ms-win-crt-stdio-l1-1-0.dll",
+          "bcryptprimitives.dll",
+          "ntdll.dll"
+        ],
+        "diagnostic_symbols": [],
+        "verification": "complete"
+      },
+      "diagnostic_activation": null,
+      "diagnostics_component": null,
+      "runtime_config": null
+    }
+  },
+  "seconds": 8.15600000001723,
+  "runtime_exit": 3,
+  "stdout_hex": "",
+  "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303236206d6573736167655f69643d72756e74696d652e6361706162696c6974795f756e617661696c61626c6520706172616d733d7b7d207370616e3d33382e2e353420657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3032365d3a20e5bd93e5898de883bde58a9be4b88ae4b88be69687e4b88de58581e8aeb8e6ada4e5a496e983a8e6938de4bd9c0a61742062797465732033382e2e35340a6174207374646c69622e656e763a3a676574202855736572290a",
+  "exe_sha256": "8d0b41c1f419a9fbeecbcdb8053ebb0fdcb83e42e19c6aa492ad61e9de35f185",
+  "exe_bytes": 1050624,
+  "staging_snapshots": {
+    "input.ll": {
+      "bytes": 22692,
+      "sha256": "3b55a04c2eef4e4fdb7cd407298efce27c932df0bc13658fa8afba5a0157438f",
+      "note": "last observed internal staging bytes; may race writer; not a published CLI IR"
+    }
+  }
+}

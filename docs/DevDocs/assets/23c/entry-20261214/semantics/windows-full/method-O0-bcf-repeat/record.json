@@ -1,0 +1,282 @@
+{
+  "case": "method-O0-bcf-repeat",
+  "source": "method",
+  "level": 0,
+  "passes": [
+    "bcf"
+  ],
+  "repeat": true,
+  "argv": [
+    "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+    "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+    "build",
+    "D:\\Temp\\23c2a-windows-full\\method.xiao",
+    "-o",
+    "D:\\Temp\\23c2a-windows-full\\method-O0-bcf-repeat.exe",
+    "-O0",
+    "--json",
+    "-bcf",
+    "--obf-seed",
+    "1"
+  ],
+  "status": "success",
+  "finished": true,
+  "exit": 0,
+  "code": null,
+  "stage": null,
+  "response": {
+    "type": "result",
+    "request_id": "build-mxnoprk6-8i2ywy41",
+    "operation": "build",
+    "exit_code": 0,
+    "exit_name": "success",
+    "diagnostics": [],
+    "report": null,
+    "events": [],
+    "metrics": null,
+    "value": {
+      "kind": "obfuscation",
+      "value": "{\"cache_hit\":true,\"domain\":\"xiao.obfuscation.v1\",\"identity_sha256\":\"81bca255eb0fccfc2c1b3711580f1f973aadf3d81f108499cf693f42e80e3b7a\",\"parameters_version\":1,\"passes\":[\"bcf\"],\"pipeline\":\"verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1\",\"published\":true}"
+    },
+    "artifact": null
+  },
+  "seconds": 27.20299999997951,
+  "runtime_exit": 0,
+  "stdout_hex": "320a370a",
+  "stderr_hex": "",
+  "exe_sha256": "6078c6f36b4a8af4a6932f63eefcb0b3ddc38c008e67d5ee42e93893b5a6583f",
+  "exe_bytes": 1241088,
+  "semantic_equal": true,
+  "identity_readback": true,
+  "cache_hit": true,
+  "effectiveness": {
+    "check": "23b-counted-coverage-v1",
+    "passes": [
+      {
+        "changed_functions": [
+          "xiao.table.0.fields",
+          "xiao.table.0.method.0",
+          "xiao_entry"
+        ],
+        "functions": [
+          {
+            "changed": true,
+            "eligible": true,
+            "function": "xiao_entry",
+            "reason": "",
+            "transformations": 27
+          },
+          {
+            "changed": true,
+            "eligible": true,
+            "function": "xiao.table.0.method.0",
+            "reason": "",
+            "transformations": 24
+          },
+          {
+            "changed": true,
+            "eligible": true,
+            "function": "xiao.table.0.fields",
+            "reason": "",
+            "transformations": 11
+          }
+        ],
+        "pass": "bcf"
+      }
+    ]
+  },
+  "counts": {
+    "bcf": 62
+  },
+  "observed_report": {
+    "functions": [
+      {
+        "budget": {
+          "enabled": true,
+          "limit": 2600,
+          "remaining": 415,
+          "utilization": 0.8403846153846154
+        },
+        "declaration": false,
+        "difficulty": {
+          "callbrs": 0,
+          "cyclomatic_after": 26,
+          "cyclomatic_before": 4,
+          "cyclomatic_delta": 22,
+          "indirect_branches": 0,
+          "indirect_calls": 0,
+          "mba_avg_depth": 0,
+          "mba_max_depth": 0,
+          "mba_nodes": 0,
+          "opaque_per_100_insts": 4.3478260869565215,
+          "opaque_predicates": 95,
+          "score": 30.08695652173913
+        },
+        "insts": {
+          "after": 2185,
+          "before": 52
+        },
+        "name": "xiao.table.0.fields",
+        "passes": [
+          {
+            "actual_changed": true,
+            "budget_limited": false,
+            "budget_util_after": 0.8403846153846154,
+            "changed": true,
+            "delta_insts": 2133,
+            "eligible": true,
+            "eligible_sites": 11,
+            "id": "bcf",
+            "insts_after": 2185,
+            "insts_before": 52,
+            "observation_reason": "",
+            "seed": 0,
+            "status": "ran",
+            "transformations": 11
+          }
+        ],
+        "seed": {
+          "base": 1,
+          "function": 3225819725898601006,
+          "module": 1
+        },
+        "skipped": false
+      },
+      {
+        "budget": {
+          "enabled": true,
+          "limit": 5700,
+          "remaining": 1301,
+          "utilization": 0.7717543859649123
+        },
+        "declaration": false,
+        "difficulty": {
+          "callbrs": 0,
+          "cyclomatic_after": 59,
+          "cyclomatic_before": 11,
+          "cyclomatic_delta": 48,
+          "indirect_branches": 0,
+          "indirect_calls": 0,
+          "mba_avg_depth": 0,
+          "mba_max_depth": 0,
+          "mba_nodes": 0,
+          "opaque_per_100_insts": 4.3191634462377815,
+          "opaque_predicates": 190,
+          "score": 43.49738576949307
+        },
+        "insts": {
+          "after": 4399,
+          "before": 114
+        },
+        "name": "xiao.table.0.method.0",
+        "passes": [
+          {
+            "actual_changed": true,
+            "budget_limited": false,
+            "budget_util_after": 0.7717543859649123,
+            "changed": true,
+            "delta_insts": 4285,
+            "eligible": true,
+            "eligible_sites": 24,
+            "id": "bcf",
+            "insts_after": 4399,
+            "insts_before": 114,
+            "observation_reason": "",
+            "seed": 0,
+            "status": "ran",
+            "transformations": 24
+          }
+        ],
+        "seed": {
+          "base": 1,
+          "function": 7542338332307361940,
+          "module": 1
+        },
+        "skipped": false
+      },
+      {
+        "budget": {
+          "enabled": true,
+          "limit": 10000,
+          "remaining": 4737,
+          "utilization": 0.5263
+        },
+        "declaration": false,
+        "difficulty": {
+          "callbrs": 0,
+          "cyclomatic_after": 64,
+          "cyclomatic_before": 10,
+          "cyclomatic_delta": 54,
+          "indirect_branches": 0,
+          "indirect_calls": 0,
+          "mba_avg_depth": 0,
+          "mba_max_depth": 0,
+          "mba_nodes": 0,
+          "opaque_per_100_insts": 4.275128253847615,
+          "opaque_predicates": 225,
+          "score": 43.3597757932738
+        },
+        "insts": {
+          "after": 5263,
+          "before": 200
+        },
+        "name": "xiao_entry",
+        "passes": [
+          {
+            "actual_changed": true,
+            "budget_limited": false,
+            "budget_util_after": 0.5263,
+            "changed": true,
+            "delta_insts": 5063,
+            "eligible": true,
+            "eligible_sites": 27,
+            "id": "bcf",
+            "insts_after": 5263,
+            "insts_before": 200,
+            "observation_reason": "",
+            "seed": 0,
+            "status": "ran",
+            "transformations": 27
+          }
+        ],
+        "seed": {
+          "base": 1,
+          "function": -9031726695357104367,
+          "module": 1
+        },
+        "skipped": false
+      }
+    ],
+    "module": {
+      "data_layout": "e-m:w-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128",
+      "identifier": "optimized.ll",
+      "source_file": "input.ll",
+      "target_triple": "x86_64-pc-windows-msvc"
+    },
+    "schema": "llvm_obfuscator.obf_map",
+    "schema_version": 1
+  },
+  "staging_snapshots": {
+    "input.ll": {
+      "bytes": 25860,
+      "sha256": "b4510fd5d2563a324fadbc2d412f8388fc29784b6b9195be7d7cc8807e695be5",
+      "note": "last observed internal staging bytes; may race writer; not a published CLI IR"
+    },
+    "optimized.ll": {
+      "bytes": 32226,
+      "sha256": "bb0f38117d022221dc79f19d498f099829fabf7cc0cf5615edb51f6afd14cf48",
+      "note": "last observed internal staging bytes; may race writer; not a published CLI IR"
+    },
+    "report.json": {
+      "bytes": 4270,
+      "sha256": "69efe2b7cb5b2b0c2906b86684bb2d2c1313d614b9b12aea6ac96fba960360d4",
+      "note": "last observed internal staging bytes; may race writer; not a published CLI IR"
+    },
+    "obfuscated.ll": {
+      "bytes": 674301,
+      "sha256": "ab019f71f96eaac3aff7074ecfbefad9eebb0e845021c37cf0f59b6d32f422a2",
+      "note": "last observed internal staging bytes; may race writer; not a published CLI IR"
+    }
+  },
+  "observed_ir_growth": 26.075058004640372
+}

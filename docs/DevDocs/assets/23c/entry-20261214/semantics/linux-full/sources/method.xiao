@@ -1,0 +1,9 @@
+[[Counter]]
+    def choose(self, bool flag) -> int
+        if flag
+            return 7
+        return 2
+
+counter = new Counter()
+print(counter.choose(false))
+print(counter.choose(true))

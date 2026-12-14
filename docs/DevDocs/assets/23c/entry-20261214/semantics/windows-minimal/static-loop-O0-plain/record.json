@@ -1,0 +1,70 @@
+{
+  "case": "static-loop-O0-plain",
+  "source": "static-loop",
+  "level": 0,
+  "passes": [],
+  "repeat": false,
+  "argv": [
+    "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+    "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+    "build",
+    "D:\\Temp\\23c2a-windows-minimal\\static-loop.xiao",
+    "-o",
+    "D:\\Temp\\23c2a-windows-minimal\\static-loop-O0-plain.exe",
+    "-O0",
+    "--json",
+    "--emit-llvm",
+    "D:\\Temp\\23c2a-windows-minimal\\static-loop-O0-plain.ll"
+  ],
+  "status": "success",
+  "finished": true,
+  "exit": 0,
+  "code": null,
+  "stage": null,
+  "response": {
+    "type": "result",
+    "request_id": "build-mxnpda5c-p2hh16v6",
+    "operation": "build",
+    "exit_code": 0,
+    "exit_name": "success",
+    "diagnostics": [],
+    "report": null,
+    "events": [],
+    "metrics": null,
+    "value": null,
+    "artifact": {
+      "executable": "D:\\Temp\\23c2a-windows-minimal\\static-loop-O0-plain.exe",
+      "llvm_ir_output": "D:\\Temp\\23c2a-windows-minimal\\static-loop-O0-plain.ll",
+      "toolchain_fingerprint": "xiao-fnv1a64-6836f6483b23a4d7",
+      "uses_runtime": false,
+      "runtime_components": [],
+      "optimization_level": 0,
+      "optimization_fingerprint": "xiao-llvm-fnv1a64-0806e538bd2d9be1",
+      "optimization_backend": "clang",
+      "xiao_passes_registered": false,
+      "object_digest": "17c8a4ff7498501d325488d0dc1f0f12d90f806d894b38c746de4a598ee27759",
+      "artifact_runtime": {
+        "object_format": "coff",
+        "declared_components": [],
+        "observed_components": [],
+        "runtime_symbols": [],
+        "unclassified_runtime_symbols": [],
+        "dependencies": [
+          "KERNEL32.dll"
+        ],
+        "diagnostic_symbols": [],
+        "verification": "unverified-coff-exports"
+      },
+      "diagnostic_activation": null,
+      "diagnostics_component": null,
+      "runtime_config": null
+    }
+  },
+  "seconds": 7.922000000020489,
+  "runtime_exit": 0,
+  "stdout_hex": "",
+  "stderr_hex": "",
+  "exe_sha256": "17c8a4ff7498501d325488d0dc1f0f12d90f806d894b38c746de4a598ee27759",
+  "exe_bytes": 118784,
+  "staging_snapshots": {}
+}

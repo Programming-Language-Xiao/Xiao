@@ -1,0 +1,105 @@
+{
+  "case": "method-O1-plain",
+  "source": "method",
+  "level": 1,
+  "passes": [],
+  "repeat": false,
+  "argv": [
+    "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+    "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+    "build",
+    "D:\\Temp\\23c2a-windows-full\\method.xiao",
+    "-o",
+    "D:\\Temp\\23c2a-windows-full\\method-O1-plain.exe",
+    "-O1",
+    "--json",
+    "--emit-llvm",
+    "D:\\Temp\\23c2a-windows-full\\method-O1-plain.ll"
+  ],
+  "status": "success",
+  "finished": true,
+  "exit": 0,
+  "code": null,
+  "stage": null,
+  "response": {
+    "type": "result",
+    "request_id": "build-mxnot65m-yy6mo01o",
+    "operation": "build",
+    "exit_code": 0,
+    "exit_name": "success",
+    "diagnostics": [],
+    "report": null,
+    "events": [],
+    "metrics": null,
+    "value": null,
+    "artifact": {
+      "executable": "D:\\Temp\\23c2a-windows-full\\method-O1-plain.exe",
+      "llvm_ir_output": "D:\\Temp\\23c2a-windows-full\\method-O1-plain.ll",
+      "toolchain_fingerprint": "xiao-fnv1a64-f117f54f72c9e5dd",
+      "uses_runtime": true,
+      "runtime_components": [
+        "rc",
+        "tables",
+        "value",
+        "weak"
+      ],
+      "optimization_level": 1,
+      "optimization_fingerprint": "xiao-llvm-fnv1a64-fdead4c7ff99ee03",
+      "optimization_backend": "clang",
+      "xiao_passes_registered": false,
+      "object_digest": "e7c1da8de13b660a0ea384fabe55298c1b1463b2dffab868c88c76bb464b09ee",
+      "artifact_runtime": {
+        "object_format": "coff",
+        "declared_components": [
+          "rc",
+          "tables",
+          "value",
+          "weak"
+        ],
+        "observed_components": [
+          "rc",
+          "tables",
+          "value",
+          "weak"
+        ],
+        "runtime_symbols": [
+          "xiao_runtime_table_new",
+          "xiao_runtime_value_none",
+          "xiao_runtime_value_release_strong",
+          "xiao_runtime_value_release_weak"
+        ],
+        "unclassified_runtime_symbols": [],
+        "dependencies": [
+          "KERNEL32.dll",
+          "VCRUNTIME140.dll",
+          "api-ms-win-core-synch-l1-2-0.dll",
+          "api-ms-win-crt-heap-l1-1-0.dll",
+          "api-ms-win-crt-locale-l1-1-0.dll",
+          "api-ms-win-crt-math-l1-1-0.dll",
+          "api-ms-win-crt-runtime-l1-1-0.dll",
+          "api-ms-win-crt-stdio-l1-1-0.dll",
+          "bcryptprimitives.dll",
+          "ntdll.dll"
+        ],
+        "diagnostic_symbols": [],
+        "verification": "unverified-coff-exports"
+      },
+      "diagnostic_activation": null,
+      "diagnostics_component": null,
+      "runtime_config": null
+    }
+  },
+  "seconds": 8.03100000001723,
+  "runtime_exit": 0,
+  "stdout_hex": "320a370a",
+  "stderr_hex": "",
+  "exe_sha256": "e7c1da8de13b660a0ea384fabe55298c1b1463b2dffab868c88c76bb464b09ee",
+  "exe_bytes": 1135104,
+  "staging_snapshots": {
+    "input.ll": {
+      "bytes": 22692,
+      "sha256": "3b55a04c2eef4e4fdb7cd407298efce27c932df0bc13658fa8afba5a0157438f",
+      "note": "last observed internal staging bytes; may race writer; not a published CLI IR"
+    }
+  }
+}

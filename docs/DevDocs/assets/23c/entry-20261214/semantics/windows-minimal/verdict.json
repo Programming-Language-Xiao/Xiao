@@ -1,0 +1,103 @@
+{
+  "scope": "23C-2A actual CLI evidence; complete means execution only",
+  "complete": true,
+  "expected_initial": 12,
+  "finished_initial": 12,
+  "finished_repeats": 3,
+  "statuses": {
+    "success": 7,
+    "rejected": 5
+  },
+  "rejection_codes": {
+    "X11-CLI-OBF-007": 5
+  },
+  "semantic_mismatches": [],
+  "sub_successes": [
+    {
+      "case": "sub-iterator-O0-sub",
+      "counts": {
+        "sub": 1
+      },
+      "exe_sha256": "929445b532ea64bece544f5f9180a28ba7f7e61b049b2dd88b6bebb5f2dbc073"
+    },
+    {
+      "case": "arithmetic-iterator-O0-sub",
+      "counts": {
+        "sub": 1
+      },
+      "exe_sha256": "e73fbf0792989e100d8938c3f4b79e312bff6dfda0c4f8fd99d15a0c238ad64f"
+    },
+    {
+      "case": "condition-O0-sub",
+      "counts": {
+        "sub": 1
+      },
+      "exe_sha256": "652ad7c36eb9c9b7d4f8e08814cf1201f75c96c98e05bc77844d89b8c34e54ac"
+    }
+  ],
+  "triple_attempts": [
+    {
+      "case": "sub-iterator-O0-sub-bcf-fla",
+      "status": "rejected",
+      "code": "X11-CLI-OBF-007",
+      "counts": null,
+      "observed_counts": {
+        "substitution": 1,
+        "bcf": 31,
+        "flattening": 1
+      },
+      "observed_budget_limited": [],
+      "observed_ir_growth": 93.3711787237118
+    },
+    {
+      "case": "arithmetic-iterator-O0-sub-bcf-fla",
+      "status": "rejected",
+      "code": "X11-CLI-OBF-007",
+      "counts": null,
+      "observed_counts": {
+        "substitution": 1,
+        "bcf": 63,
+        "flattening": 2
+      },
+      "observed_budget_limited": [],
+      "observed_ir_growth": 78.14016658708685
+    },
+    {
+      "case": "condition-O0-sub-bcf-fla",
+      "status": "rejected",
+      "code": "X11-CLI-OBF-007",
+      "counts": null,
+      "observed_counts": {
+        "substitution": 1,
+        "bcf": 19,
+        "flattening": 1
+      },
+      "observed_budget_limited": [],
+      "observed_ir_growth": 59.248381601362865
+    },
+    {
+      "case": "static-loop-O0-sub-bcf-fla",
+      "status": "rejected",
+      "code": "X11-CLI-OBF-007",
+      "counts": null,
+      "observed_counts": {
+        "substitution": 1,
+        "bcf": 2,
+        "flattening": 1
+      },
+      "observed_budget_limited": [
+        {
+          "function": "xiao_entry",
+          "pass_id": "substitution"
+        },
+        {
+          "function": "xiao_entry",
+          "pass_id": "bcf"
+        }
+      ],
+      "observed_ir_growth": 113.12154696132596
+    }
+  ],
+  "release_authorized": false,
+  "r4_closed": false
+}

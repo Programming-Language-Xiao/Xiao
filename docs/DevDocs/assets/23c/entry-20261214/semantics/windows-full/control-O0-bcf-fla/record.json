@@ -1,0 +1,219 @@
+{
+  "case": "control-O0-bcf-fla",
+  "source": "control",
+  "level": 0,
+  "passes": [
+    "bcf",
+    "fla"
+  ],
+  "repeat": false,
+  "argv": [
+    "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+    "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+    "build",
+    "D:\\Temp\\23c2a-windows-full\\control.xiao",
+    "-o",
+    "D:\\Temp\\23c2a-windows-full\\control-O0-bcf-fla.exe",
+    "-O0",
+    "--json",
+    "-bcf",
+    "-fla",
+    "--obf-seed",
+    "1"
+  ],
+  "status": "rejected",
+  "finished": true,
+  "exit": 2,
+  "code": "X11-CLI-OBF-007",
+  "stage": "ir-growth-or-size",
+  "response": {
+    "type": "error",
+    "request_id": "build-mxnn4av7-pjhk29e4",
+    "error": {
+      "code": "X11-CLI-OBF-007",
+      "message_id": "x11.driver.native_build",
+      "message": "\u6df7\u6dc6\u6784\u5efa\u5931\u8d25\uff1b\u672c\u6b21\u672a\u62a5\u544a\u53d1\u5e03\u6210\u529f",
+      "text": "\u6df7\u6dc6\u6784\u5efa\u5931\u8d25\uff1b\u672c\u6b21\u672a\u62a5\u544a\u53d1\u5e03\u6210\u529f",
+      "phase": "ir-growth-or-size",
+      "next_step": null,
+      "details": {}
+    },
+    "report": null,
+    "exit_code": 2
+  },
+  "seconds": 19.18800000002375,
+  "old_preserved": true,
+  "no_new_ir": true,
+  "no_new_success_cache": true,
+  "observed_report": {
+    "functions": [
+      {
+        "budget": {
+          "enabled": true,
+          "limit": 5100,
+          "remaining": 0,
+          "utilization": 1.9607843137254901
+        },
+        "declaration": false,
+        "difficulty": {
+          "callbrs": 0,
+          "cyclomatic_after": 112,
+          "cyclomatic_before": 10,
+          "cyclomatic_delta": 102,
+          "indirect_branches": 0,
+          "indirect_calls": 0,
+          "mba_avg_depth": 0,
+          "mba_max_depth": 0,
+          "mba_nodes": 0,
+          "opaque_per_100_insts": 2.85,
+          "opaque_predicates": 285,
+          "score": 38.90625
+        },
+        "insts": {
+          "after": 10000,
+          "before": 102
+        },
+        "name": "xiao.fn.54270e5fc7c10a07",
+        "passes": [
+          {
+            "actual_changed": true,
+            "budget_limited": false,
+            "budget_util_after": 0.7807843137254902,
+            "changed": true,
+            "delta_insts": 3880,
+            "eligible": true,
+            "eligible_sites": 22,
+            "id": "bcf",
+            "insts_after": 3982,
+            "insts_before": 102,
+            "observation_reason": "",
+            "seed": 0,
+            "status": "ran",
+            "transformations": 22
+          },
+          {
+            "actual_changed": true,
+            "budget_limited": false,
+            "budget_util_after": 1.9607843137254901,
+            "changed": true,
+            "delta_insts": 6018,
+            "eligible": true,
+            "eligible_sites": 1,
+            "id": "flattening",
+            "insts_after": 10000,
+            "insts_before": 3982,
+            "observation_reason": "",
+            "seed": 0,
+            "status": "ran",
+            "transformations": 1
+          }
+        ],
+        "seed": {
+          "base": 1,
+          "function": -485850408250256371,
+          "module": 1
+        },
+        "skipped": false
+      },
+      {
+        "budget": {
+          "enabled": true,
+          "limit": 10950,
+          "remaining": 0,
+          "utilization": 1.3936986301369862
+        },
+        "declaration": false,
+        "difficulty": {
+          "callbrs": 0,
+          "cyclomatic_after": 169,
+          "cyclomatic_before": 13,
+          "cyclomatic_delta": 156,
+          "indirect_branches": 0,
+          "indirect_calls": 0,
+          "mba_avg_depth": 0,
+          "mba_max_depth": 0,
+          "mba_nodes": 0,
+          "opaque_per_100_insts": 2.856955638555796,
+          "opaque_predicates": 436,
+          "score": 38.92798637048686
+        },
+        "insts": {
+          "after": 15261,
+          "before": 219
+        },
+        "name": "xiao_entry",
+        "passes": [
+          {
+            "actual_changed": true,
+            "budget_limited": false,
+            "budget_util_after": 0.5671232876712329,
+            "changed": true,
+            "delta_insts": 5991,
+            "eligible": true,
+            "eligible_sites": 40,
+            "id": "bcf",
+            "insts_after": 6210,
+            "insts_before": 219,
+            "observation_reason": "",
+            "seed": 0,
+            "status": "ran",
+            "transformations": 32
+          },
+          {
+            "actual_changed": true,
+            "budget_limited": false,
+            "budget_util_after": 1.3936986301369862,
+            "changed": true,
+            "delta_insts": 9051,
+            "eligible": true,
+            "eligible_sites": 1,
+            "id": "flattening",
+            "insts_after": 15261,
+            "insts_before": 6210,
+            "observation_reason": "",
+            "seed": 0,
+            "status": "ran",
+            "transformations": 1
+          }
+        ],
+        "seed": {
+          "base": 1,
+          "function": -9031726695357104367,
+          "module": 1
+        },
+        "skipped": false
+      }
+    ],
+    "module": {
+      "data_layout": "e-m:w-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128",
+      "identifier": "optimized.ll",
+      "source_file": "input.ll",
+      "target_triple": "x86_64-pc-windows-msvc"
+    },
+    "schema": "llvm_obfuscator.obf_map",
+    "schema_version": 1
+  },
+  "staging_snapshots": {
+    "input.ll": {
+      "bytes": 22692,
+      "sha256": "3b55a04c2eef4e4fdb7cd407298efce27c932df0bc13658fa8afba5a0157438f",
+      "note": "last observed internal staging bytes; may race writer; not a published CLI IR"
+    },
+    "optimized.ll": {
+      "bytes": 28694,
+      "sha256": "3d02999586a3bd1a868e572560f08f0831ffd84a23183c623613099afba07a33",
+      "note": "last observed internal staging bytes; may race writer; not a published CLI IR"
+    },
+    "obfuscated.ll": {
+      "bytes": 2212855,
+      "sha256": "58098899c5af1003d8a78ca82607b1e676ef6758f7932689458549f618763db6",
+      "note": "last observed internal staging bytes; may race writer; not a published CLI IR"
+    },
+    "report.json": {
+      "bytes": 3882,
+      "sha256": "8c9df7af5ce70fe718f1ded92b9853b6e4995f8da786939509928ad4b0867401",
+      "note": "last observed internal staging bytes; may race writer; not a published CLI IR"
+    }
+  },
+  "observed_ir_growth": 97.51696633174687
+}

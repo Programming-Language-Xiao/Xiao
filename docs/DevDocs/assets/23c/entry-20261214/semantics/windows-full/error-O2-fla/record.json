@@ -1,0 +1,167 @@
+{
+  "case": "error-O2-fla",
+  "source": "error",
+  "level": 2,
+  "passes": [
+    "fla"
+  ],
+  "repeat": false,
+  "argv": [
+    "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+    "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+    "build",
+    "D:\\Temp\\23c2a-windows-full\\error.xiao",
+    "-o",
+    "D:\\Temp\\23c2a-windows-full\\error-O2-fla.exe",
+    "-O2",
+    "--json",
+    "-fla",
+    "--obf-seed",
+    "1"
+  ],
+  "status": "success",
+  "finished": true,
+  "exit": 0,
+  "code": null,
+  "stage": null,
+  "response": {
+    "type": "result",
+    "request_id": "build-mxnofnku-9ojji0cz",
+    "operation": "build",
+    "exit_code": 0,
+    "exit_name": "success",
+    "diagnostics": [],
+    "report": null,
+    "events": [],
+    "metrics": null,
+    "value": {
+      "kind": "obfuscation",
+      "value": "{\"cache_hit\":false,\"domain\":\"xiao.obfuscation.v1\",\"identity_sha256\":\"bd5a4c5f7ae7b43927f2c15d6fbbe4c51f2e1dddd14201aa99dcb981c25b9631\",\"parameters_version\":1,\"passes\":[\"fla\"],\"pipeline\":\"verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1\",\"published\":true}"
+    },
+    "artifact": null
+  },
+  "seconds": 29.15600000001723,
+  "runtime_exit": 3,
+  "stdout_hex": "",
+  "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303133206d6573736167655f69643d72756e74696d652e6469766973696f6e5f62795f7a65726f20706172616d733d7b226f70657261746f72223a205465787428222f2f22297d207370616e3d31362e2e323720657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3031335d3a20e999a4e695b0e4b88de883bde4b8bae99bb60a61742062797465732031362e2e32370a",
+  "exe_sha256": "cc4b817b0dc6ac8aae0b040184b2e2dd1c5b014e9a2a847bef4443c7b8af9826",
+  "exe_bytes": 1511936,
+  "semantic_equal": true,
+  "identity_readback": true,
+  "cache_hit": false,
+  "effectiveness": {
+    "check": "23b-counted-coverage-v1",
+    "passes": [
+      {
+        "changed_functions": [
+          "xiao_entry"
+        ],
+        "functions": [
+          {
+            "changed": true,
+            "eligible": true,
+            "function": "xiao_entry",
+            "reason": "",
+            "transformations": 1
+          }
+        ],
+        "pass": "fla"
+      }
+    ]
+  },
+  "counts": {
+    "fla": 1
+  },
+  "observed_report": {
+    "functions": [
+      {
+        "budget": {
+          "enabled": true,
+          "limit": 6600,
+          "remaining": 5518,
+          "utilization": 0.16393939393939394
+        },
+        "declaration": false,
+        "difficulty": {
+          "callbrs": 0,
+          "cyclomatic_after": 17,
+          "cyclomatic_before": 6,
+          "cyclomatic_delta": 11,
+          "indirect_branches": 0,
+          "indirect_calls": 0,
+          "mba_avg_depth": 0,
+          "mba_max_depth": 0,
+          "mba_nodes": 0,
+          "opaque_per_100_insts": 1.6635859519408502,
+          "opaque_predicates": 18,
+          "score": 13.448706099815158
+        },
+        "insts": {
+          "after": 1082,
+          "before": 132
+        },
+        "name": "xiao_entry",
+        "passes": [
+          {
+            "actual_changed": true,
+            "budget_limited": false,
+            "budget_util_after": 0.16393939393939394,
+            "changed": true,
+            "delta_insts": 950,
+            "eligible": true,
+            "eligible_sites": 1,
+            "id": "flattening",
+            "insts_after": 1082,
+            "insts_before": 132,
+            "observation_reason": "",
+            "seed": 0,
+            "status": "ran",
+            "transformations": 1
+          }
+        ],
+        "seed": {
+          "base": 1,
+          "function": -9031726695357104367,
+          "module": 1
+        },
+        "skipped": false
+      }
+    ],
+    "module": {
+      "data_layout": "e-m:w-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128",
+      "identifier": "optimized.ll",
+      "source_file": "input.ll",
+      "target_triple": "x86_64-pc-windows-msvc"
+    },
+    "schema": "llvm_obfuscator.obf_map",
+    "schema_version": 1
+  },
+  "staging_snapshots": {
+    "input.ll": {
+      "bytes": 11617,
+      "sha256": "cd783c89d74199927bfdd893b28df52d09c6be8cea1fffed18d4361715667e37",
+      "note": "last observed internal staging bytes; may race writer; not a published CLI IR"
+    },
+    "optimized.ll": {
+      "bytes": 9694,
+      "sha256": "ed2ebed63dd9e14db847eff0e9a03091591971b049e5448f7ce56052345175c3",
+      "note": "last observed internal staging bytes; may race writer; not a published CLI IR"
+    },
+    "obfuscated.ll": {
+      "bytes": 64314,
+      "sha256": "cb879bc1503405a688e53890938100da55f362140dbcc0a80bacae48fb82aefc",
+      "note": "last observed internal staging bytes; may race writer; not a published CLI IR"
+    },
+    "report.json": {
+      "bytes": 1634,
+      "sha256": "032e0d15b7ee63f867c9639c13b3a945a00c5963384631bc625d6e2182038196",
+      "note": "last observed internal staging bytes; may race writer; not a published CLI IR"
+    },
+    "backend.o": {
+      "bytes": 94013,
+      "sha256": "471561532e3d2b3031aa13ca012a0c3f9fa1c2654aed1f7bf8003f267efac753",
+      "note": "last observed internal staging bytes; may race writer; not a published CLI IR"
+    }
+  },
+  "observed_ir_growth": 5.536196952741672
+}

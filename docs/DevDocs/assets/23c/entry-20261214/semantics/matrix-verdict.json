@@ -1,0 +1,928 @@
+{
+  "linux-full": {
+    "scope": "23C-2A actual CLI evidence; complete means execution only",
+    "complete": true,
+    "expected_initial": 160,
+    "finished_initial": 160,
+    "finished_repeats": 45,
+    "statuses": {
+      "success": 65,
+      "rejected": 95
+    },
+    "rejection_codes": {
+      "X11-CLI-OBF-007": 19,
+      "X11-CLI-OBF-008": 76
+    },
+    "semantic_mismatches": [],
+    "sub_successes": [
+      {
+        "case": "arithmetic-iterator-O0-sub",
+        "counts": {
+          "sub": 1
+        },
+        "exe_sha256": "5e94e9d698f55f8dfb8ba9b68f56881b0e3ad358d576754d8a924cd8ed4d9a5d"
+      },
+      {
+        "case": "arithmetic-iterator-O0-sub-bcf",
+        "counts": {
+          "sub": 1,
+          "bcf": 63
+        },
+        "exe_sha256": "203ccf3227eea9c009dc44385c81ca2e1b2c3eee175de5d0adcfc3a45cd9761d"
+      },
+      {
+        "case": "arithmetic-iterator-O0-sub-fla",
+        "counts": {
+          "sub": 1,
+          "fla": 2
+        },
+        "exe_sha256": "cca109798fed117e4fbf400ecf476d5186799408dde54cd70c317f59e18806df"
+      }
+    ],
+    "triple_attempts": [
+      {
+        "case": "arithmetic-iterator-O0-sub-bcf-fla",
+        "status": "rejected",
+        "code": "X11-CLI-OBF-007",
+        "counts": null,
+        "observed_counts": {
+          "substitution": 1,
+          "bcf": 63,
+          "flattening": 2
+        },
+        "observed_budget_limited": [],
+        "observed_ir_growth": 83.55171027312674
+      },
+      {
+        "case": "arithmetic-iterator-O1-sub-bcf-fla",
+        "status": "rejected",
+        "code": "X11-CLI-OBF-008",
+        "counts": null,
+        "observed_counts": {
+          "substitution": 0,
+          "bcf": 63,
+          "flattening": 2
+        },
+        "observed_budget_limited": [],
+        "observed_ir_growth": 80.51684425170166
+      },
+      {
+        "case": "arithmetic-iterator-O2-sub-bcf-fla",
+        "status": "rejected",
+        "code": "X11-CLI-OBF-008",
+        "counts": null,
+        "observed_counts": {
+          "substitution": 0,
+          "bcf": 63,
+          "flattening": 2
+        },
+        "observed_budget_limited": [],
+        "observed_ir_growth": 80.51684425170166
+      },
+      {
+        "case": "arithmetic-iterator-O3-sub-bcf-fla",
+        "status": "rejected",
+        "code": "X11-CLI-OBF-008",
+        "counts": null,
+        "observed_counts": {
+          "substitution": 0,
+          "bcf": 63,
+          "flattening": 2
+        },
+        "observed_budget_limited": [],
+        "observed_ir_growth": 80.51684425170166
+      },
+      {
+        "case": "control-O0-sub-bcf-fla",
+        "status": "rejected",
+        "code": "X11-CLI-OBF-008",
+        "counts": null,
+        "observed_counts": {
+          "substitution": 0,
+          "bcf": 54,
+          "flattening": 2
+        },
+        "observed_budget_limited": [],
+        "observed_ir_growth": 104.19669003672438
+      },
+      {
+        "case": "control-O1-sub-bcf-fla",
+        "status": "rejected",
+        "code": "X11-CLI-OBF-008",
+        "counts": null,
+        "observed_counts": {
+          "substitution": 0,
+          "bcf": 41,
+          "flattening": 2
+        },
+        "observed_budget_limited": [],
+        "observed_ir_growth": 74.49592216339963
+      },
+      {
+        "case": "control-O2-sub-bcf-fla",
+        "status": "rejected",
+        "code": "X11-CLI-OBF-008",
+        "counts": null,
+        "observed_counts": {
+          "substitution": 0,
+          "bcf": 41,
+          "flattening": 2
+        },
+        "observed_budget_limited": [],
+        "observed_ir_growth": 74.49592216339963
+      },
+      {
+        "case": "control-O3-sub-bcf-fla",
+        "status": "rejected",
+        "code": "X11-CLI-OBF-008",
+        "counts": null,
+        "observed_counts": {
+          "substitution": 0,
+          "bcf": 41,
+          "flattening": 2
+        },
+        "observed_budget_limited": [],
+        "observed_ir_growth": 74.49592216339963
+      },
+      {
+        "case": "denied-O0-sub-bcf-fla",
+        "status": "rejected",
+        "code": "X11-CLI-OBF-008",
+        "counts": null,
+        "observed_counts": {
+          "substitution": 0,
+          "bcf": 87,
+          "flattening": 4
+        },
+        "observed_budget_limited": [],
+        "observed_ir_growth": 124.48406589177122
+      },
+      {
+        "case": "denied-O1-sub-bcf-fla",
+        "status": "rejected",
+        "code": "X11-CLI-OBF-008",
+        "counts": null,
+        "observed_counts": {
+          "substitution": 0,
+          "bcf": 67,
+          "flattening": 4
+        },
+        "observed_budget_limited": [],
+        "observed_ir_growth": 90.89119390347163
+      },
+      {
+        "case": "denied-O2-sub-bcf-fla",
+        "status": "rejected",
+        "code": "X11-CLI-OBF-008",
+        "counts": null,
+        "observed_counts": {
+          "substitution": 0,
+          "bcf": 67,
+          "flattening": 4
+        },
+        "observed_budget_limited": [],
+        "observed_ir_growth": 90.89119390347163
+      },
+      {
+        "case": "denied-O3-sub-bcf-fla",
+        "status": "rejected",
+        "code": "X11-CLI-OBF-008",
+        "counts": null,
+        "observed_counts": {
+          "substitution": 0,
+          "bcf": 67,
+          "flattening": 4
+        },
+        "observed_budget_limited": [],
+        "observed_ir_growth": 90.89119390347163
+      },
+      {
+        "case": "error-O0-sub-bcf-fla",
+        "status": "rejected",
+        "code": "X11-CLI-OBF-008",
+        "counts": null,
+        "observed_counts": {
+          "substitution": 0,
+          "bcf": 18,
+          "flattening": 1
+        },
+        "observed_budget_limited": [],
+        "observed_ir_growth": 60.017348670563834
+      },
+      {
+        "case": "error-O1-sub-bcf-fla",
+        "status": "rejected",
+        "code": "X11-CLI-OBF-008",
+        "counts": null,
+        "observed_counts": {
+          "substitution": 0,
+          "bcf": 15,
+          "flattening": 1
+        },
+        "observed_budget_limited": [],
+        "observed_ir_growth": 48.91165378087875
+      },
+      {
+        "case": "error-O2-sub-bcf-fla",
+        "status": "rejected",
+        "code": "X11-CLI-OBF-008",
+        "counts": null,
+        "observed_counts": {
+          "substitution": 0,
+          "bcf": 15,
+          "flattening": 1
+        },
+        "observed_budget_limited": [],
+        "observed_ir_growth": 49.85621346407694
+      },
+      {
+        "case": "error-O3-sub-bcf-fla",
+        "status": "rejected",
+        "code": "X11-CLI-OBF-008",
+        "counts": null,
+        "observed_counts": {
+          "substitution": 0,
+          "bcf": 15,
+          "flattening": 1
+        },
+        "observed_budget_limited": [],
+        "observed_ir_growth": 49.85621346407694
+      },
+      {
+        "case": "method-O0-sub-bcf-fla",
+        "status": "rejected",
+        "code": "X11-CLI-OBF-008",
+        "counts": null,
+        "observed_counts": {
+          "substitution": 0,
+          "bcf": 61,
+          "flattening": 3
+        },
+        "observed_budget_limited": [
+          {
+            "function": "xiao.table.0.fields",
+            "pass_id": "bcf"
+          }
+        ],
+        "observed_ir_growth": 94.89114737676864
+      },
+      {
+        "case": "method-O1-sub-bcf-fla",
+        "status": "rejected",
+        "code": "X11-CLI-OBF-008",
+        "counts": null,
+        "observed_counts": {
+          "substitution": 0,
+          "bcf": 49,
+          "flattening": 3
+        },
+        "observed_budget_limited": [],
+        "observed_ir_growth": 74.32518051671606
+      },
+      {
+        "case": "method-O2-sub-bcf-fla",
+        "status": "rejected",
+        "code": "X11-CLI-OBF-008",
+        "counts": null,
+        "observed_counts": {
+          "substitution": 0,
+          "bcf": 49,
+          "flattening": 3
+        },
+        "observed_budget_limited": [],
+        "observed_ir_growth": 74.31270086397596
+      },
+      {
+        "case": "method-O3-sub-bcf-fla",
+        "status": "rejected",
+        "code": "X11-CLI-OBF-008",
+        "counts": null,
+        "observed_counts": {
+          "substitution": 0,
+          "bcf": 49,
+          "flattening": 3
+        },
+        "observed_budget_limited": [],
+        "observed_ir_growth": 74.31270086397596
+      }
+    ],
+    "release_authorized": false,
+    "r4_closed": false
+  },
+  "linux-investigation": {
+    "scope": "23C-2A actual CLI evidence; complete means execution only",
+    "complete": true,
+    "expected_initial": 6,
+    "finished_initial": 6,
+    "finished_repeats": 0,
+    "statuses": {
+      "success": 2,
+      "rejected": 4
+    },
+    "rejection_codes": {
+      "X11-CLI-OBF-008": 4
+    },
+    "semantic_mismatches": [],
+    "sub_successes": [],
+    "triple_attempts": [
+      {
+        "case": "sub-minimal-O0-sub-bcf-fla",
+        "status": "rejected",
+        "code": "X11-CLI-OBF-008",
+        "counts": null,
+        "observed_counts": {
+          "substitution": 0,
+          "bcf": 41,
+          "flattening": 2
+        },
+        "observed_budget_limited": [],
+        "observed_ir_growth": 93.45836506727596
+      },
+      {
+        "case": "arithmetic-O0-sub-bcf-fla",
+        "status": "rejected",
+        "code": "X11-CLI-OBF-008",
+        "counts": null,
+        "observed_counts": {
+          "substitution": 0,
+          "bcf": 63,
+          "flattening": 2
+        },
+        "observed_budget_limited": [],
+        "observed_ir_growth": 89.8955703176652
+      }
+    ],
+    "release_authorized": false,
+    "r4_closed": false
+  },
+  "linux-minimal": {
+    "scope": "23C-2A actual CLI evidence; complete means execution only",
+    "complete": true,
+    "expected_initial": 12,
+    "finished_initial": 12,
+    "finished_repeats": 3,
+    "statuses": {
+      "success": 7,
+      "rejected": 5
+    },
+    "rejection_codes": {
+      "X11-CLI-OBF-007": 5
+    },
+    "semantic_mismatches": [],
+    "sub_successes": [
+      {
+        "case": "sub-iterator-O0-sub",
+        "counts": {
+          "sub": 1
+        },
+        "exe_sha256": "9165c1b7ce9e4a0f0ae4d3161d311744193cf84c7c7075c8d6ef575dd495fa93"
+      },
+      {
+        "case": "arithmetic-iterator-O0-sub",
+        "counts": {
+          "sub": 1
+        },
+        "exe_sha256": "5e94e9d698f55f8dfb8ba9b68f56881b0e3ad358d576754d8a924cd8ed4d9a5d"
+      },
+      {
+        "case": "condition-O0-sub",
+        "counts": {
+          "sub": 1
+        },
+        "exe_sha256": "d88293218b04d3b1003eb4956029afed8061bfa1d4d4418ad0d21515c4c1cce9"
+      }
+    ],
+    "triple_attempts": [
+      {
+        "case": "sub-iterator-O0-sub-bcf-fla",
+        "status": "rejected",
+        "code": "X11-CLI-OBF-007",
+        "counts": null,
+        "observed_counts": {
+          "substitution": 1,
+          "bcf": 31,
+          "flattening": 1
+        },
+        "observed_budget_limited": [],
+        "observed_ir_growth": 99.45642344870596
+      },
+      {
+        "case": "arithmetic-iterator-O0-sub-bcf-fla",
+        "status": "rejected",
+        "code": "X11-CLI-OBF-007",
+        "counts": null,
+        "observed_counts": {
+          "substitution": 1,
+          "bcf": 63,
+          "flattening": 2
+        },
+        "observed_budget_limited": [],
+        "observed_ir_growth": 83.55171027312674
+      },
+      {
+        "case": "condition-O0-sub-bcf-fla",
+        "status": "rejected",
+        "code": "X11-CLI-OBF-007",
+        "counts": null,
+        "observed_counts": {
+          "substitution": 1,
+          "bcf": 19,
+          "flattening": 1
+        },
+        "observed_budget_limited": [],
+        "observed_ir_growth": 64.9527514231499
+      },
+      {
+        "case": "static-loop-O0-sub-bcf-fla",
+        "status": "rejected",
+        "code": "X11-CLI-OBF-007",
+        "counts": null,
+        "observed_counts": {
+          "substitution": 1,
+          "bcf": 2,
+          "flattening": 1
+        },
+        "observed_budget_limited": [
+          {
+            "function": "xiao_entry",
+            "pass_id": "substitution"
+          },
+          {
+            "function": "xiao_entry",
+            "pass_id": "bcf"
+          }
+        ],
+        "observed_ir_growth": 110.24862888482633
+      }
+    ],
+    "release_authorized": false,
+    "r4_closed": false
+  },
+  "windows-full": {
+    "scope": "23C-2A actual CLI evidence; complete means execution only",
+    "complete": true,
+    "expected_initial": 160,
+    "finished_initial": 160,
+    "finished_repeats": 46,
+    "statuses": {
+      "success": 66,
+      "rejected": 94
+    },
+    "rejection_codes": {
+      "X11-CLI-OBF-007": 18,
+      "X11-CLI-OBF-008": 76
+    },
+    "semantic_mismatches": [],
+    "sub_successes": [
+      {
+        "case": "arithmetic-iterator-O0-sub",
+        "counts": {
+          "sub": 1
+        },
+        "exe_sha256": "e73fbf0792989e100d8938c3f4b79e312bff6dfda0c4f8fd99d15a0c238ad64f"
+      },
+      {
+        "case": "arithmetic-iterator-O0-sub-bcf",
+        "counts": {
+          "sub": 1,
+          "bcf": 63
+        },
+        "exe_sha256": "c31f80707d8e37732aaf351299c0402d6cff73cb147cd6625ae5262fb3e5478f"
+      },
+      {
+        "case": "arithmetic-iterator-O0-sub-fla",
+        "counts": {
+          "sub": 1,
+          "fla": 2
+        },
+        "exe_sha256": "a0dfdee3dcece2ea542878f9af95115cd106961afec32869a644c28622917972"
+      }
+    ],
+    "triple_attempts": [
+      {
+        "case": "arithmetic-iterator-O0-sub-bcf-fla",
+        "status": "rejected",
+        "code": "X11-CLI-OBF-007",
+        "counts": null,
+        "observed_counts": {
+          "substitution": 1,
+          "bcf": 63,
+          "flattening": 2
+        },
+        "observed_budget_limited": [],
+        "observed_ir_growth": 78.14016658708685
+      },
+      {
+        "case": "arithmetic-iterator-O1-sub-bcf-fla",
+        "status": "rejected",
+        "code": "X11-CLI-OBF-008",
+        "counts": null,
+        "observed_counts": {
+          "substitution": 0,
+          "bcf": 63,
+          "flattening": 2
+        },
+        "observed_budget_limited": [],
+        "observed_ir_growth": 75.33131731126319
+      },
+      {
+        "case": "arithmetic-iterator-O2-sub-bcf-fla",
+        "status": "rejected",
+        "code": "X11-CLI-OBF-008",
+        "counts": null,
+        "observed_counts": {
+          "substitution": 0,
+          "bcf": 63,
+          "flattening": 2
+        },
+        "observed_budget_limited": [],
+        "observed_ir_growth": 75.33131731126319
+      },
+      {
+        "case": "arithmetic-iterator-O3-sub-bcf-fla",
+        "status": "rejected",
+        "code": "X11-CLI-OBF-008",
+        "counts": null,
+        "observed_counts": {
+          "substitution": 0,
+          "bcf": 63,
+          "flattening": 2
+        },
+        "observed_budget_limited": [],
+        "observed_ir_growth": 75.33131731126319
+      },
+      {
+        "case": "control-O0-sub-bcf-fla",
+        "status": "rejected",
+        "code": "X11-CLI-OBF-008",
+        "counts": null,
+        "observed_counts": {
+          "substitution": 0,
+          "bcf": 54,
+          "flattening": 2
+        },
+        "observed_budget_limited": [],
+        "observed_ir_growth": 97.52666137845937
+      },
+      {
+        "case": "control-O1-sub-bcf-fla",
+        "status": "rejected",
+        "code": "X11-CLI-OBF-008",
+        "counts": null,
+        "observed_counts": {
+          "substitution": 0,
+          "bcf": 41,
+          "flattening": 2
+        },
+        "observed_budget_limited": [],
+        "observed_ir_growth": 69.90300546448087
+      },
+      {
+        "case": "control-O2-sub-bcf-fla",
+        "status": "rejected",
+        "code": "X11-CLI-OBF-008",
+        "counts": null,
+        "observed_counts": {
+          "substitution": 0,
+          "bcf": 41,
+          "flattening": 2
+        },
+        "observed_budget_limited": [],
+        "observed_ir_growth": 69.90300546448087
+      },
+      {
+        "case": "control-O3-sub-bcf-fla",
+        "status": "rejected",
+        "code": "X11-CLI-OBF-008",
+        "counts": null,
+        "observed_counts": {
+          "substitution": 0,
+          "bcf": 41,
+          "flattening": 2
+        },
+        "observed_budget_limited": [],
+        "observed_ir_growth": 69.90300546448087
+      },
+      {
+        "case": "denied-O0-sub-bcf-fla",
+        "status": "rejected",
+        "code": "X11-CLI-OBF-008",
+        "counts": null,
+        "observed_counts": {
+          "substitution": 0,
+          "bcf": 87,
+          "flattening": 4
+        },
+        "observed_budget_limited": [],
+        "observed_ir_growth": 120.87865044247788
+      },
+      {
+        "case": "denied-O1-sub-bcf-fla",
+        "status": "rejected",
+        "code": "X11-CLI-OBF-008",
+        "counts": null,
+        "observed_counts": {
+          "substitution": 0,
+          "bcf": 67,
+          "flattening": 4
+        },
+        "observed_budget_limited": [],
+        "observed_ir_growth": 88.37621681415929
+      },
+      {
+        "case": "denied-O2-sub-bcf-fla",
+        "status": "rejected",
+        "code": "X11-CLI-OBF-008",
+        "counts": null,
+        "observed_counts": {
+          "substitution": 0,
+          "bcf": 67,
+          "flattening": 4
+        },
+        "observed_budget_limited": [],
+        "observed_ir_growth": 88.37621681415929
+      },
+      {
+        "case": "denied-O3-sub-bcf-fla",
+        "status": "rejected",
+        "code": "X11-CLI-OBF-008",
+        "counts": null,
+        "observed_counts": {
+          "substitution": 0,
+          "bcf": 67,
+          "flattening": 4
+        },
+        "observed_budget_limited": [],
+        "observed_ir_growth": 88.37621681415929
+      },
+      {
+        "case": "error-O0-sub-bcf-fla",
+        "status": "rejected",
+        "code": "X11-CLI-OBF-008",
+        "counts": null,
+        "observed_counts": {
+          "substitution": 0,
+          "bcf": 18,
+          "flattening": 1
+        },
+        "observed_budget_limited": [],
+        "observed_ir_growth": 55.67099939743479
+      },
+      {
+        "case": "error-O1-sub-bcf-fla",
+        "status": "rejected",
+        "code": "X11-CLI-OBF-008",
+        "counts": null,
+        "observed_counts": {
+          "substitution": 0,
+          "bcf": 15,
+          "flattening": 1
+        },
+        "observed_budget_limited": [],
+        "observed_ir_growth": 45.351209434449515
+      },
+      {
+        "case": "error-O2-sub-bcf-fla",
+        "status": "rejected",
+        "code": "X11-CLI-OBF-008",
+        "counts": null,
+        "observed_counts": {
+          "substitution": 0,
+          "bcf": 15,
+          "flattening": 1
+        },
+        "observed_budget_limited": [],
+        "observed_ir_growth": 45.351209434449515
+      },
+      {
+        "case": "error-O3-sub-bcf-fla",
+        "status": "rejected",
+        "code": "X11-CLI-OBF-008",
+        "counts": null,
+        "observed_counts": {
+          "substitution": 0,
+          "bcf": 15,
+          "flattening": 1
+        },
+        "observed_budget_limited": [],
+        "observed_ir_growth": 45.351209434449515
+      },
+      {
+        "case": "method-O0-sub-bcf-fla",
+        "status": "rejected",
+        "code": "X11-CLI-OBF-008",
+        "counts": null,
+        "observed_counts": {
+          "substitution": 0,
+          "bcf": 62,
+          "flattening": 3
+        },
+        "observed_budget_limited": [],
+        "observed_ir_growth": 90.33491879350348
+      },
+      {
+        "case": "method-O1-sub-bcf-fla",
+        "status": "rejected",
+        "code": "X11-CLI-OBF-008",
+        "counts": null,
+        "observed_counts": {
+          "substitution": 0,
+          "bcf": 49,
+          "flattening": 3
+        },
+        "observed_budget_limited": [],
+        "observed_ir_growth": 69.90823665893271
+      },
+      {
+        "case": "method-O2-sub-bcf-fla",
+        "status": "rejected",
+        "code": "X11-CLI-OBF-008",
+        "counts": null,
+        "observed_counts": {
+          "substitution": 0,
+          "bcf": 49,
+          "flattening": 3
+        },
+        "observed_budget_limited": [],
+        "observed_ir_growth": 69.89632637277649
+      },
+      {
+        "case": "method-O3-sub-bcf-fla",
+        "status": "rejected",
+        "code": "X11-CLI-OBF-008",
+        "counts": null,
+        "observed_counts": {
+          "substitution": 0,
+          "bcf": 49,
+          "flattening": 3
+        },
+        "observed_budget_limited": [],
+        "observed_ir_growth": 69.89632637277649
+      }
+    ],
+    "release_authorized": false,
+    "r4_closed": false
+  },
+  "windows-investigation": {
+    "scope": "23C-2A actual CLI evidence; complete means execution only",
+    "complete": true,
+    "expected_initial": 9,
+    "finished_initial": 9,
+    "finished_repeats": 0,
+    "statuses": {
+      "success": 3,
+      "rejected": 6
+    },
+    "rejection_codes": {
+      "X11-CLI-OBF-008": 6
+    },
+    "semantic_mismatches": [],
+    "sub_successes": [],
+    "triple_attempts": [
+      {
+        "case": "sub-minimal-O0-sub-bcf-fla",
+        "status": "rejected",
+        "code": "X11-CLI-OBF-008",
+        "counts": null,
+        "observed_counts": {
+          "substitution": 0,
+          "bcf": 41,
+          "flattening": 2
+        },
+        "observed_budget_limited": [],
+        "observed_ir_growth": 87.87622801341256
+      },
+      {
+        "case": "arithmetic-O0-sub-bcf-fla",
+        "status": "rejected",
+        "code": "X11-CLI-OBF-008",
+        "counts": null,
+        "observed_counts": {
+          "substitution": 0,
+          "bcf": 63,
+          "flattening": 2
+        },
+        "observed_budget_limited": [],
+        "observed_ir_growth": 85.18684978338392
+      },
+      {
+        "case": "method-O0-sub-bcf-fla",
+        "status": "rejected",
+        "code": "X11-CLI-OBF-008",
+        "counts": null,
+        "observed_counts": {
+          "substitution": 0,
+          "bcf": 62,
+          "flattening": 3
+        },
+        "observed_budget_limited": [],
+        "observed_ir_growth": 90.33491879350348
+      }
+    ],
+    "release_authorized": false,
+    "r4_closed": false
+  },
+  "windows-minimal": {
+    "scope": "23C-2A actual CLI evidence; complete means execution only",
+    "complete": true,
+    "expected_initial": 12,
+    "finished_initial": 12,
+    "finished_repeats": 3,
+    "statuses": {
+      "success": 7,
+      "rejected": 5
+    },
+    "rejection_codes": {
+      "X11-CLI-OBF-007": 5
+    },
+    "semantic_mismatches": [],
+    "sub_successes": [
+      {
+        "case": "sub-iterator-O0-sub",
+        "counts": {
+          "sub": 1
+        },
+        "exe_sha256": "929445b532ea64bece544f5f9180a28ba7f7e61b049b2dd88b6bebb5f2dbc073"
+      },
+      {
+        "case": "arithmetic-iterator-O0-sub",
+        "counts": {
+          "sub": 1
+        },
+        "exe_sha256": "e73fbf0792989e100d8938c3f4b79e312bff6dfda0c4f8fd99d15a0c238ad64f"
+      },
+      {
+        "case": "condition-O0-sub",
+        "counts": {
+          "sub": 1
+        },
+        "exe_sha256": "652ad7c36eb9c9b7d4f8e08814cf1201f75c96c98e05bc77844d89b8c34e54ac"
+      }
+    ],
+    "triple_attempts": [
+      {
+        "case": "sub-iterator-O0-sub-bcf-fla",
+        "status": "rejected",
+        "code": "X11-CLI-OBF-007",
+        "counts": null,
+        "observed_counts": {
+          "substitution": 1,
+          "bcf": 31,
+          "flattening": 1
+        },
+        "observed_budget_limited": [],
+        "observed_ir_growth": 93.3711787237118
+      },
+      {
+        "case": "arithmetic-iterator-O0-sub-bcf-fla",
+        "status": "rejected",
+        "code": "X11-CLI-OBF-007",
+        "counts": null,
+        "observed_counts": {
+          "substitution": 1,
+          "bcf": 63,
+          "flattening": 2
+        },
+        "observed_budget_limited": [],
+        "observed_ir_growth": 78.14016658708685
+      },
+      {
+        "case": "condition-O0-sub-bcf-fla",
+        "status": "rejected",
+        "code": "X11-CLI-OBF-007",
+        "counts": null,
+        "observed_counts": {
+          "substitution": 1,
+          "bcf": 19,
+          "flattening": 1
+        },
+        "observed_budget_limited": [],
+        "observed_ir_growth": 59.248381601362865
+      },
+      {
+        "case": "static-loop-O0-sub-bcf-fla",
+        "status": "rejected",
+        "code": "X11-CLI-OBF-007",
+        "counts": null,
+        "observed_counts": {
+          "substitution": 1,
+          "bcf": 2,
+          "flattening": 1
+        },
+        "observed_budget_limited": [
+          {
+            "function": "xiao_entry",
+            "pass_id": "substitution"
+          },
+          {
+            "function": "xiao_entry",
+            "pass_id": "bcf"
+          }
+        ],
+        "observed_ir_growth": 113.12154696132596
+      }
+    ],
+    "release_authorized": false,
+    "r4_closed": false
+  }
+}

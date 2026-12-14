@@ -1,0 +1,110 @@
+{
+  "case": "denied-O2-plain",
+  "source": "denied",
+  "level": 2,
+  "passes": [],
+  "repeat": false,
+  "argv": [
+    "/root/23b2-tools/bun-linux-x64/bun",
+    "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+    "build",
+    "/root/23c2a-linux-full/denied.xiao",
+    "-o",
+    "/root/23c2a-linux-full/denied-O2-plain.exe",
+    "-O2",
+    "--json",
+    "--emit-llvm",
+    "/root/23c2a-linux-full/denied-O2-plain.ll"
+  ],
+  "status": "success",
+  "finished": true,
+  "exit": 0,
+  "code": null,
+  "stage": null,
+  "response": {
+    "type": "result",
+    "request_id": "build-mxnqrh29-gpdq8ojw",
+    "operation": "build",
+    "exit_code": 0,
+    "exit_name": "success",
+    "diagnostics": [],
+    "report": null,
+    "events": [],
+    "metrics": null,
+    "value": null,
+    "artifact": {
+      "executable": "/root/23c2a-linux-full/denied-O2-plain.exe",
+      "llvm_ir_output": "/root/23c2a-linux-full/denied-O2-plain.ll",
+      "toolchain_fingerprint": "xiao-fnv1a64-69e78c1d55d8fe26",
+      "uses_runtime": true,
+      "runtime_components": [
+        "env",
+        "rc",
+        "value",
+        "weak"
+      ],
+      "optimization_level": 2,
+      "optimization_fingerprint": "xiao-llvm-fnv1a64-e4763aa88e5b82a9",
+      "optimization_backend": "clang",
+      "xiao_passes_registered": false,
+      "object_digest": "f004342ff2f8e51eb7edc19847eceb0c7d088b461fe47cf524f395ef5ac9c67a",
+      "artifact_runtime": {
+        "object_format": "elf",
+        "declared_components": [
+          "env",
+          "rc",
+          "value",
+          "weak"
+        ],
+        "observed_components": [
+          "env",
+          "rc",
+          "value",
+          "weak"
+        ],
+        "runtime_symbols": [
+          "xiao_runtime_abi_is_compatible",
+          "xiao_runtime_env_get",
+          "xiao_runtime_error_attach_span",
+          "xiao_runtime_error_checkpoint_reset",
+          "xiao_runtime_error_class",
+          "xiao_runtime_error_clear",
+          "xiao_runtime_error_exit_code",
+          "xiao_runtime_error_push_native_frame",
+          "xiao_runtime_error_report",
+          "xiao_runtime_fatal_abi",
+          "xiao_runtime_language_context_set",
+          "xiao_runtime_release",
+          "xiao_runtime_release_trace_begin",
+          "xiao_runtime_release_trace_flush",
+          "xiao_runtime_retain",
+          "xiao_runtime_string_new",
+          "xiao_runtime_value_copy",
+          "xiao_runtime_value_release_strong",
+          "xiao_runtime_value_str_owned",
+          "xiao_runtime_weak_release",
+          "xiao_runtime_weak_retain"
+        ],
+        "unclassified_runtime_symbols": [],
+        "dependencies": [
+          "ld-linux-x86-64.so.2",
+          "libc.so.6",
+          "libgcc_s.so.1",
+          "libm.so.6"
+        ],
+        "diagnostic_symbols": [],
+        "verification": "complete"
+      },
+      "diagnostic_activation": null,
+      "diagnostics_component": null,
+      "runtime_config": null
+    }
+  },
+  "seconds": 1.9066229840000233,
+  "runtime_exit": 3,
+  "stdout_hex": "",
+  "stderr_hex": "7869616f2d6572726f7220636c6173733d7265636f76657261626c6520636f64653d5830362d52554e54494d452d303236206d6573736167655f69643d72756e74696d652e6361706162696c6974795f756e617661696c61626c6520706172616d733d7b7d207370616e3d33382e2e353420657869745f636f64653d330a6572726f72205b5830362d52554e54494d452d3032365d3a20e5bd93e5898de883bde58a9be4b88ae4b88be69687e4b88de58581e8aeb8e6ada4e5a496e983a8e6938de4bd9c0a61742062797465732033382e2e35340a6174207374646c69622e656e763a3a676574202855736572290a",
+  "exe_sha256": "f004342ff2f8e51eb7edc19847eceb0c7d088b461fe47cf524f395ef5ac9c67a",
+  "exe_bytes": 7011840,
+  "staging_snapshots": {}
+}

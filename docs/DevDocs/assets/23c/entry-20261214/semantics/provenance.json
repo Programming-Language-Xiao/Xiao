@@ -1,0 +1,42 @@
+{
+  "batch": "23C-2A",
+  "head": "4d90f4f56683c1b393cce73db28a9b5132e1288d",
+  "branch": "codex/23a-ollvm-probe",
+  "windows_host": {
+    "system": "Windows",
+    "node": "xiaoCZX",
+    "release": "11",
+    "version": "10.0.26300",
+    "machine": "AMD64",
+    "processor": "AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD"
+  },
+  "python": "3.12.10",
+  "recorded": 1797274648.4521143,
+  "product_budget": "50x / 64MiB / 300s / 1GiB unchanged",
+  "manifests": [
+    {
+      "path": "core\\rust\\crates\\xiao-codegen-llvm\\src\\obfuscation\\windows.json",
+      "sha256": "44eacb3eb233a91f1d8b46a8c4ea956f274e8d30f766ab3cab49f4897e9eedfd"
+    },
+    {
+      "path": "core\\rust\\crates\\xiao-codegen-llvm\\src\\obfuscation\\linux.json",
+      "sha256": "d71801668de376c2c6d93089501bc24d834fcf2cff4bf2bd6c74e321c86b736c"
+    }
+  ],
+  "probes": [
+    {
+      "path": "probe-semantics.py",
+      "sha256": "fe8534b357db3b0949a74b8eabbacec5cde1ca35fa39aef0c4ec459ceefcad3b"
+    },
+    {
+      "path": "run-followups.py",
+      "sha256": "e327a4b7410bf6ace3ff44d282fe1d4037f516d30a9d8a950e092b299ebe9c6c"
+    },
+    {
+      "path": "summarize.py",
+      "sha256": "c68d5a8fe04b6d57c99308410093e76684ded6df1567ff8561123f1a79726ac3"
+    }
+  ],
+  "note": "current saved 1C cores used; HEAD is docs/probe checkpoint, not a claim of rebuilding core at HEAD",
+  "release_authorized": false
+}

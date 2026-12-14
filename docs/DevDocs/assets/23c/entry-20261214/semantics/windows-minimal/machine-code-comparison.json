@@ -1,0 +1,115 @@
+{
+  "scope": "diagnostic only, not a substitute for actual CLI identity and execution",
+  "records": [
+    {
+      "source": "sub-iterator",
+      "plain_compile_argv": [
+        "D:\\LLVM23-full\\clang+llvm-23.1.7-x86_64-pc-windows-msvc\\bin\\clang.exe",
+        "-target",
+        "x86_64-pc-windows-msvc",
+        "-O0",
+        "-Xclang",
+        "-disable-llvm-passes",
+        "-c",
+        "docs\\DevDocs\\assets\\23c\\entry-20261214\\semantics\\windows-minimal\\sub-iterator-O0-plain\\plain.ll",
+        "-o",
+        "D:\\Temp\\23c2a-machine\\sub-iterator-plain.o"
+      ],
+      "plain_compile_exit": 0,
+      "scope": "diagnostic plain object compiled from actual CLI plain.ll; obfuscated object captured during actual CLI",
+      "sub_counts": {
+        "sub": 1
+      },
+      "objects": [
+        {
+          "case": "plain",
+          "argv": [
+            "D:\\LLVM23-full\\clang+llvm-23.1.7-x86_64-pc-windows-msvc\\bin\\llvm-objdump.exe",
+            "--disassemble-symbols=xiao_entry",
+            "--no-show-raw-insn",
+            "D:\\Temp\\23c2a-machine\\sub-iterator-plain.o"
+          ],
+          "exit": 0,
+          "object_bytes": 3574,
+          "object_sha256": "bfb71eba019d389f6e08877a33176c0f026ec31f85c8e07cbba2d520d3da034b",
+          "disassembly_bytes": 9118,
+          "disassembly_sha256": "c6b510f3535d8aee5819cbdd3c42bf81ebf108b611913bd5b7fea0ae4fd831bc",
+          "instruction_lines": 227,
+          "normalized_instruction_sha256": "ad39d9ba416196777cdaa0efc19a57ea22a69d4934ee6103d36ed36e85c658fb"
+        },
+        {
+          "case": "sub",
+          "argv": [
+            "D:\\LLVM23-full\\clang+llvm-23.1.7-x86_64-pc-windows-msvc\\bin\\llvm-objdump.exe",
+            "--disassemble-symbols=xiao_entry",
+            "--no-show-raw-insn",
+            "D:\\Temp\\23c2a-machine\\sub-iterator-sub.o"
+          ],
+          "exit": 0,
+          "object_bytes": 92078,
+          "object_sha256": "56ff6da56f9223873465a4e610e4f13fec48bedc80fabf92faec32aec18fe13e",
+          "disassembly_bytes": 9320,
+          "disassembly_sha256": "94d0f94e5467c233059dfe604ce1b4579e461d15cf2c06cb1e69c46160519d98",
+          "instruction_lines": 232,
+          "normalized_instruction_sha256": "b08b579c6752b2d01da72dbd1da1e5fcbc9121de1ec3f1a4a6837c82e227b1e3"
+        }
+      ],
+      "different_user_entry_instructions": true
+    },
+    {
+      "source": "arithmetic-iterator",
+      "plain_compile_argv": [
+        "D:\\LLVM23-full\\clang+llvm-23.1.7-x86_64-pc-windows-msvc\\bin\\clang.exe",
+        "-target",
+        "x86_64-pc-windows-msvc",
+        "-O0",
+        "-Xclang",
+        "-disable-llvm-passes",
+        "-c",
+        "docs\\DevDocs\\assets\\23c\\entry-20261214\\semantics\\windows-minimal\\arithmetic-iterator-O0-plain\\plain.ll",
+        "-o",
+        "D:\\Temp\\23c2a-machine\\arithmetic-iterator-plain.o"
+      ],
+      "plain_compile_exit": 0,
+      "scope": "diagnostic plain object compiled from actual CLI plain.ll; obfuscated object captured during actual CLI",
+      "sub_counts": {
+        "sub": 1
+      },
+      "objects": [
+        {
+          "case": "plain",
+          "argv": [
+            "D:\\LLVM23-full\\clang+llvm-23.1.7-x86_64-pc-windows-msvc\\bin\\llvm-objdump.exe",
+            "--disassemble-symbols=xiao_entry",
+            "--no-show-raw-insn",
+            "D:\\Temp\\23c2a-machine\\arithmetic-iterator-plain.o"
+          ],
+          "exit": 0,
+          "object_bytes": 10559,
+          "object_sha256": "d2c54fd702ac6c87eaf5dc6e2b77dae75790043c74bfa22278c978c2c4ad7c53",
+          "disassembly_bytes": 23497,
+          "disassembly_sha256": "65cc482e024f21047fa2327d22d5a46b77b01c72ae74874bedd53f8bf84abde1",
+          "instruction_lines": 585,
+          "normalized_instruction_sha256": "a496eac4ce8b9ee19b83808ba7629f90b1986a384dd7725ebcdf41dd23248c2b"
+        },
+        {
+          "case": "sub",
+          "argv": [
+            "D:\\LLVM23-full\\clang+llvm-23.1.7-x86_64-pc-windows-msvc\\bin\\llvm-objdump.exe",
+            "--disassemble-symbols=xiao_entry",
+            "--no-show-raw-insn",
+            "D:\\Temp\\23c2a-machine\\arithmetic-iterator-sub.o"
+          ],
+          "exit": 0,
+          "object_bytes": 99204,
+          "object_sha256": "7c678387366e0ec33d495527782778bc1c833b1ade0cd24bdba7ee3452c01e78",
+          "disassembly_bytes": 23696,
+          "disassembly_sha256": "797e5cfe80c148a8654723b80212700bb4d546fa8e71ebfa1808a49c9ddecee1",
+          "instruction_lines": 590,
+          "normalized_instruction_sha256": "536209bc4919ce92486b3a4cdf84424c1d8bed54ccee08ba22b14429b960a9d8"
+        }
+      ],
+      "different_user_entry_instructions": true
+    }
+  ]
+}

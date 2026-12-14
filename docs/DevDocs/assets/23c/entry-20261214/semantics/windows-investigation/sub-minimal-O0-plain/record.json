@@ -1,0 +1,102 @@
+{
+  "case": "sub-minimal-O0-plain",
+  "source": "sub-minimal",
+  "level": 0,
+  "passes": [],
+  "repeat": false,
+  "argv": [
+    "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+    "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+    "build",
+    "D:\\Temp\\23c2a-investigation\\sub-minimal.xiao",
+    "-o",
+    "D:\\Temp\\23c2a-investigation\\sub-minimal-O0-plain.exe",
+    "-O0",
+    "--json",
+    "--emit-llvm",
+    "D:\\Temp\\23c2a-investigation\\sub-minimal-O0-plain.ll"
+  ],
+  "status": "success",
+  "finished": true,
+  "exit": 0,
+  "code": null,
+  "stage": null,
+  "response": {
+    "type": "result",
+    "request_id": "build-mxnmaoha-2rnv0o7d",
+    "operation": "build",
+    "exit_code": 0,
+    "exit_name": "success",
+    "diagnostics": [],
+    "report": null,
+    "events": [],
+    "metrics": null,
+    "value": null,
+    "artifact": {
+      "executable": "D:\\Temp\\23c2a-investigation\\sub-minimal-O0-plain.exe",
+      "llvm_ir_output": "D:\\Temp\\23c2a-investigation\\sub-minimal-O0-plain.ll",
+      "toolchain_fingerprint": "xiao-fnv1a64-6836f6483b23a4d7",
+      "uses_runtime": true,
+      "runtime_components": [
+        "rc",
+        "value",
+        "weak"
+      ],
+      "optimization_level": 0,
+      "optimization_fingerprint": "xiao-llvm-fnv1a64-0806e538bd2d9be1",
+      "optimization_backend": "clang",
+      "xiao_passes_registered": false,
+      "object_digest": "8393e7f66744290d590382980e8a633fe33eef454ee49bbe889b7081afefe2bd",
+      "artifact_runtime": {
+        "object_format": "coff",
+        "declared_components": [
+          "rc",
+          "value",
+          "weak"
+        ],
+        "observed_components": [
+          "rc",
+          "value",
+          "weak"
+        ],
+        "runtime_symbols": [
+          "xiao_runtime_value_none",
+          "xiao_runtime_value_release_strong",
+          "xiao_runtime_value_release_weak"
+        ],
+        "unclassified_runtime_symbols": [],
+        "dependencies": [
+          "KERNEL32.dll",
+          "VCRUNTIME140.dll",
+          "api-ms-win-core-synch-l1-2-0.dll",
+          "api-ms-win-crt-heap-l1-1-0.dll",
+          "api-ms-win-crt-locale-l1-1-0.dll",
+          "api-ms-win-crt-math-l1-1-0.dll",
+          "api-ms-win-crt-runtime-l1-1-0.dll",
+          "api-ms-win-crt-stdio-l1-1-0.dll",
+          "bcryptprimitives.dll",
+          "ntdll.dll"
+        ],
+        "diagnostic_symbols": [],
+        "verification": "unverified-coff-exports"
+      },
+      "diagnostic_activation": null,
+      "diagnostics_component": null,
+      "runtime_config": null
+    }
+  },
+  "seconds": 8.01600000000326,
+  "runtime_exit": 0,
+  "stdout_hex": "747275650a66616c73650a",
+  "stderr_hex": "",
+  "exe_sha256": "8393e7f66744290d590382980e8a633fe33eef454ee49bbe889b7081afefe2bd",
+  "exe_bytes": 1221632,
+  "staging_snapshots": {},
+  "machine_code": {
+    "tool": "D:\\LLVM23-full\\clang+llvm-23.1.7-x86_64-pc-windows-msvc\\bin\\llvm-objdump.exe",
+    "scope": "linked executable (includes Runtime/identity differences)",
+    "exit": 0,
+    "bytes": 13451095,
+    "sha256": "c2db3452661bcdf4ad20b9bd1d80691ef8d2c1e050928c699bc406f3072f9dcb"
+  }
+}

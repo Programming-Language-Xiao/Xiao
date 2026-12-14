@@ -1,0 +1,46 @@
+{
+  "scope": "23C-2A actual CLI evidence; complete means execution only",
+  "complete": true,
+  "expected_initial": 6,
+  "finished_initial": 6,
+  "finished_repeats": 0,
+  "statuses": {
+    "success": 2,
+    "rejected": 4
+  },
+  "rejection_codes": {
+    "X11-CLI-OBF-008": 4
+  },
+  "semantic_mismatches": [],
+  "sub_successes": [],
+  "triple_attempts": [
+    {
+      "case": "sub-minimal-O0-sub-bcf-fla",
+      "status": "rejected",
+      "code": "X11-CLI-OBF-008",
+      "counts": null,
+      "observed_counts": {
+        "substitution": 0,
+        "bcf": 41,
+        "flattening": 2
+      },
+      "observed_budget_limited": [],
+      "observed_ir_growth": 93.45836506727596
+    },
+    {
+      "case": "arithmetic-O0-sub-bcf-fla",
+      "status": "rejected",
+      "code": "X11-CLI-OBF-008",
+      "counts": null,
+      "observed_counts": {
+        "substitution": 0,
+        "bcf": 63,
+        "flattening": 2
+      },
+      "observed_budget_limited": [],
+      "observed_ir_growth": 89.8955703176652
+    }
+  ],
+  "release_authorized": false,
+  "r4_closed": false
+}

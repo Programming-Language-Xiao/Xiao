@@ -1,0 +1,70 @@
+{
+  "case": "static-loop-O0-plain",
+  "source": "static-loop",
+  "level": 0,
+  "passes": [],
+  "repeat": false,
+  "argv": [
+    "/root/23b2-tools/bun-linux-x64/bun",
+    "/mnt/d/project/Xiao/Xiao/cli/ts/src/main.ts",
+    "build",
+    "/root/23c2a-linux-minimal/static-loop.xiao",
+    "-o",
+    "/root/23c2a-linux-minimal/static-loop-O0-plain.exe",
+    "-O0",
+    "--json",
+    "--emit-llvm",
+    "/root/23c2a-linux-minimal/static-loop-O0-plain.ll"
+  ],
+  "status": "success",
+  "finished": true,
+  "exit": 0,
+  "code": null,
+  "stage": null,
+  "response": {
+    "type": "result",
+    "request_id": "build-mxns8kzl-ygfheh8o",
+    "operation": "build",
+    "exit_code": 0,
+    "exit_name": "success",
+    "diagnostics": [],
+    "report": null,
+    "events": [],
+    "metrics": null,
+    "value": null,
+    "artifact": {
+      "executable": "/root/23c2a-linux-minimal/static-loop-O0-plain.exe",
+      "llvm_ir_output": "/root/23c2a-linux-minimal/static-loop-O0-plain.ll",
+      "toolchain_fingerprint": "xiao-fnv1a64-87c4ae7dd9cf2f88",
+      "uses_runtime": false,
+      "runtime_components": [],
+      "optimization_level": 0,
+      "optimization_fingerprint": "xiao-llvm-fnv1a64-2969f92b0e9f7a71",
+      "optimization_backend": "clang",
+      "xiao_passes_registered": false,
+      "object_digest": "0db949a43a0c44f3c28ea84e8334f64e2929f3e6dd5a4bc409037ce49e285336",
+      "artifact_runtime": {
+        "object_format": "elf",
+        "declared_components": [],
+        "observed_components": [],
+        "runtime_symbols": [],
+        "unclassified_runtime_symbols": [],
+        "dependencies": [
+          "libc.so.6"
+        ],
+        "diagnostic_symbols": [],
+        "verification": "complete"
+      },
+      "diagnostic_activation": null,
+      "diagnostics_component": null,
+      "runtime_config": null
+    }
+  },
+  "seconds": 1.2761377010001524,
+  "runtime_exit": 0,
+  "stdout_hex": "",
+  "stderr_hex": "",
+  "exe_sha256": "0db949a43a0c44f3c28ea84e8334f64e2929f3e6dd5a4bc409037ce49e285336",
+  "exe_bytes": 15640,
+  "staging_snapshots": {}
+}

@@ -1,0 +1,227 @@
+{
+  "case": "arithmetic-iterator-O3-bcf",
+  "source": "arithmetic-iterator",
+  "level": 3,
+  "passes": [
+    "bcf"
+  ],
+  "repeat": false,
+  "argv": [
+    "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+    "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+    "build",
+    "D:\\Temp\\23c2a-windows-full\\arithmetic-iterator.xiao",
+    "-o",
+    "D:\\Temp\\23c2a-windows-full\\arithmetic-iterator-O3-bcf.exe",
+    "-O3",
+    "--json",
+    "-bcf",
+    "--obf-seed",
+    "1"
+  ],
+  "status": "success",
+  "finished": true,
+  "exit": 0,
+  "code": null,
+  "stage": null,
+  "response": {
+    "type": "result",
+    "request_id": "build-mxnmw4ce-8jo75k4l",
+    "operation": "build",
+    "exit_code": 0,
+    "exit_name": "success",
+    "diagnostics": [],
+    "report": null,
+    "events": [],
+    "metrics": null,
+    "value": {
+      "kind": "obfuscation",
+      "value": "{\"cache_hit\":false,\"domain\":\"xiao.obfuscation.v1\",\"identity_sha256\":\"2fbca09c61d5732e4522fefdf79f79e62ad9cd9e4ccf0243603f3c41945275cd\",\"parameters_version\":1,\"passes\":[\"bcf\"],\"pipeline\":\"verify-default-sub-bcf-fla-verify-backend-no-ir-no-lto-v1\",\"published\":true}"
+    },
+    "artifact": null
+  },
+  "seconds": 29.71899999998277,
+  "runtime_exit": 0,
+  "stdout_hex": "31330a",
+  "stderr_hex": "",
+  "exe_sha256": "27031914c43a64ed24ba810a513c6f3f8269f41d5663642e4f7e332574873a36",
+  "exe_bytes": 1561088,
+  "semantic_equal": true,
+  "identity_readback": true,
+  "cache_hit": false,
+  "effectiveness": {
+    "check": "23b-counted-coverage-v1",
+    "passes": [
+      {
+        "changed_functions": [
+          "xiao.fn.53aa84e8b4de2aff",
+          "xiao_entry"
+        ],
+        "functions": [
+          {
+            "changed": true,
+            "eligible": true,
+            "function": "xiao_entry",
+            "reason": "",
+            "transformations": 32
+          },
+          {
+            "changed": true,
+            "eligible": true,
+            "function": "xiao.fn.53aa84e8b4de2aff",
+            "reason": "",
+            "transformations": 31
+          }
+        ],
+        "pass": "bcf"
+      }
+    ]
+  },
+  "counts": {
+    "bcf": 63
+  },
+  "observed_report": {
+    "functions": [
+      {
+        "budget": {
+          "enabled": true,
+          "limit": 17150,
+          "remaining": 11218,
+          "utilization": 0.34588921282798835
+        },
+        "declaration": false,
+        "difficulty": {
+          "callbrs": 0,
+          "cyclomatic_after": 81,
+          "cyclomatic_before": 19,
+          "cyclomatic_delta": 62,
+          "indirect_branches": 0,
+          "indirect_calls": 0,
+          "mba_avg_depth": 0,
+          "mba_max_depth": 0,
+          "mba_nodes": 0,
+          "opaque_per_100_insts": 4.163857046527309,
+          "opaque_predicates": 247,
+          "score": 43.01205327039784
+        },
+        "insts": {
+          "after": 5932,
+          "before": 343
+        },
+        "name": "xiao.fn.53aa84e8b4de2aff",
+        "passes": [
+          {
+            "actual_changed": true,
+            "budget_limited": false,
+            "budget_util_after": 0.34588921282798835,
+            "changed": true,
+            "delta_insts": 5589,
+            "eligible": true,
+            "eligible_sites": 39,
+            "id": "bcf",
+            "insts_after": 5932,
+            "insts_before": 343,
+            "observation_reason": "",
+            "seed": 0,
+            "status": "ran",
+            "transformations": 31
+          }
+        ],
+        "seed": {
+          "base": 1,
+          "function": 3085912562961980958,
+          "module": 1
+        },
+        "skipped": false
+      },
+      {
+        "budget": {
+          "enabled": true,
+          "limit": 23800,
+          "remaining": 17333,
+          "utilization": 0.27172268907563024
+        },
+        "declaration": false,
+        "difficulty": {
+          "callbrs": 0,
+          "cyclomatic_after": 85,
+          "cyclomatic_before": 21,
+          "cyclomatic_delta": 64,
+          "indirect_branches": 0,
+          "indirect_calls": 0,
+          "mba_avg_depth": 0,
+          "mba_max_depth": 0,
+          "mba_nodes": 0,
+          "opaque_per_100_insts": 4.113190041750425,
+          "opaque_predicates": 266,
+          "score": 42.853718880470076
+        },
+        "insts": {
+          "after": 6467,
+          "before": 476
+        },
+        "name": "xiao_entry",
+        "passes": [
+          {
+            "actual_changed": true,
+            "budget_limited": false,
+            "budget_util_after": 0.27172268907563024,
+            "changed": true,
+            "delta_insts": 5991,
+            "eligible": true,
+            "eligible_sites": 44,
+            "id": "bcf",
+            "insts_after": 6467,
+            "insts_before": 476,
+            "observation_reason": "",
+            "seed": 0,
+            "status": "ran",
+            "transformations": 32
+          }
+        ],
+        "seed": {
+          "base": 1,
+          "function": -9031726695357104367,
+          "module": 1
+        },
+        "skipped": false
+      }
+    ],
+    "module": {
+      "data_layout": "e-m:w-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128",
+      "identifier": "optimized.ll",
+      "source_file": "input.ll",
+      "target_triple": "x86_64-pc-windows-msvc"
+    },
+    "schema": "llvm_obfuscator.obf_map",
+    "schema_version": 1
+  },
+  "staging_snapshots": {
+    "input.ll": {
+      "bytes": 37698,
+      "sha256": "47495cf7e1af42a8a5804412c997df87f0b12568d51f7bbe154ee8daca975da6",
+      "note": "last observed internal staging bytes; may race writer; not a published CLI IR"
+    },
+    "optimized.ll": {
+      "bytes": 54127,
+      "sha256": "df30df40cfa7091eb560d442c556c498ce34cd36fdf4c93526086978a5f4d600",
+      "note": "last observed internal staging bytes; may race writer; not a published CLI IR"
+    },
+    "obfuscated.ll": {
+      "bytes": 704627,
+      "sha256": "d390777197bd0573a4129c416fcad290930164e49da71ba96b9ac000f678982e",
+      "note": "last observed internal staging bytes; may race writer; not a published CLI IR"
+    },
+    "report.json": {
+      "bytes": 2963,
+      "sha256": "8bf8b5a4aaa0a839de261db2be1c1f52943eb15cc41fdea19f30f17af5e64bc6",
+      "note": "last observed internal staging bytes; may race writer; not a published CLI IR"
+    },
+    "backend.o": {
+      "bytes": 103712,
+      "sha256": "30533d280cb8037bc8f037f2432dd64d964bb3539d447724057a3c813cc09bd4",
+      "note": "last observed internal staging bytes; may race writer; not a published CLI IR"
+    }
+  },
+  "observed_ir_growth": 18.691362937025836
+}

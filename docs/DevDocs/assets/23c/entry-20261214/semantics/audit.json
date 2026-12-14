@@ -1,0 +1,27 @@
+{
+  "checks": [
+    {
+      "platform": "windows",
+      "initial": 160,
+      "repeats": 46,
+      "success": 66,
+      "rejected": 94,
+      "semantic_mismatches": 0
+    },
+    {
+      "platform": "linux",
+      "initial": 160,
+      "repeats": 45,
+      "success": 65,
+      "rejected": 95,
+      "semantic_mismatches": 0
+    }
+  ],
+  "platform_status_count_differences": [
+    "method-O0-bcf",
+    "method-O0-bcf-repeat"
+  ],
+  "passed": true,
+  "complete_is_not_r4_closure": true,
+  "release_authorized": false
+}

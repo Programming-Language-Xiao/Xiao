@@ -1,0 +1,31 @@
+{
+  "reason": "Remove inherited MSYS PATH spawn overhead; explicitly selected SDK/core/materials and budgets unchanged",
+  "interrupted": [
+    {
+      "case": "control-O3-bcf",
+      "source": "control",
+      "level": 3,
+      "passes": [
+        "bcf"
+      ],
+      "repeat": false,
+      "argv": [
+        "C:\\Users\\xiaoc\\.bun\\bin\\bun.EXE",
+        "D:\\project\\Xiao\\Xiao\\cli\\ts\\src\\main.ts",
+        "build",
+        "D:\\Temp\\23c2a-windows-full\\control.xiao",
+        "-o",
+        "D:\\Temp\\23c2a-windows-full\\control-O3-bcf.exe",
+        "-O3",
+        "--json",
+        "-bcf",
+        "--obf-seed",
+        "1"
+      ],
+      "status": "running",
+      "finished": false
+    }
+  ],
+  "time": 1797275499.7053547,
+  "terminated_owned_probe_pid": 27840
+}
