@@ -321,11 +321,10 @@ fn reject_lto(path: &Path) -> Result<()> {
     .map(|_| ())
 }
 
-pub(super) fn reject_native(path: &Path) -> Result<()> {
-    let bytes = std::fs::read(path).map_err(|_| failure(3, "link-input-read"))?;
+pub(super) fn reject_native(bytes: &[u8]) -> Result<()> {
     let bitcode =
         |b: &[u8]| b.starts_with(b"BC\xc0\xde") || b.starts_with(&[0xde, 0xc0, 0x17, 0x0b]);
-    if bitcode(&bytes) {
+    if bitcode(bytes) {
         return Err(failure(9, "lto-input"));
     }
     if !bytes.starts_with(b"!<arch>\n") {

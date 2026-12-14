@@ -1,0 +1,32 @@
+{
+  "scope": "isolated identity fixture, not whole compiler/process tree",
+  "method": "GetProcessMemoryInfo PeakWorkingSetSize; 10ms polling; three independent processes",
+  "test_binary_sha256": "236a3a0027009d139e017ca1d19d000928a3ef392f1750ba07343f2881a713d7",
+  "text_depth": 24,
+  "text_bytes_each": 1048576,
+  "native_bytes": 33554432,
+  "formal_threshold_approved": false,
+  "rows": [
+    {
+      "iteration": 0,
+      "exit": 0,
+      "wall_seconds": 0.4461056999862194,
+      "kernel_peak_working_set_bytes": 39989248,
+      "sampled_max_rss_bytes": 39976960
+    },
+    {
+      "iteration": 1,
+      "exit": 0,
+      "wall_seconds": 0.41451830000733025,
+      "kernel_peak_working_set_bytes": 39768064,
+      "sampled_max_rss_bytes": 39759872
+    },
+    {
+      "iteration": 2,
+      "exit": 0,
+      "wall_seconds": 0.4447539999964647,
+      "kernel_peak_working_set_bytes": 39796736,
+      "sampled_max_rss_bytes": 39768064
+    }
+  ]
+}

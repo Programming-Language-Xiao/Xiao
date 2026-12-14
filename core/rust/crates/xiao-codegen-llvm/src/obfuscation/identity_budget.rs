@@ -46,6 +46,7 @@ impl Budget {
         }
         let mut file = std::fs::File::open(path).map_err(|_| failure(3, "identity-input-read"))?;
         let mut result = Vec::new();
+        let mut native = false;
         let mut block = [0u8; 65536];
         loop {
             self.check()?;
@@ -60,6 +61,13 @@ impl Budget {
                 .checked_add(n as u64)
                 .ok_or_else(|| failure(7, "identity-resource-budget"))?;
             self.check()?;
+            if result.is_empty() {
+                native = path.extension().is_none_or(|e| e != "tbd")
+                    && super::link_text::native_magic(&block[..n]);
+            }
+            if !native && result.len() + n > super::link_text::TEXT_BYTES {
+                return Err(failure(7, "link-text-size"));
+            }
             result.extend_from_slice(&block[..n]);
         }
         Ok(result)

@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "batch": "23C-0",
+  "base_head": "cf7f51d6195761b5d31aa0eef3f9d89d6ed28392",
+  "dirty_worktree": true,
+  "full_23b_acceptance": false,
+  "release_authorized": false,
+  "independent_review_for_this_revision": "pending",
+  "macos": {
+    "this_revision": "not_run; requires new central dispatch",
+    "historical_run": "49233884665",
+    "historical_code_head": "9dfe8a67",
+    "historical_success_not_counted_for_this_revision": true
+  },
+  "tests": {
+    "windows_full_lib": {
+      "passed": 93,
+      "ignored": 3
+    },
+    "linux_full_lib": {
+      "passed": 94,
+      "ignored": 5
+    },
+    "ts_related_passed": 19,
+    "ts_assertions": 186,
+    "typecheck": true,
+    "fmt": true,
+    "clippy_D_warnings_windows_linux": true,
+    "coverage_public_api": "6734/6734"
+  },
+  "platforms": {
+    "windows": {
+      "scope": "actual CLI quick this revision",
+      "complete": true,
+      "records": 17,
+      "summary": "windows-quick.json",
+      "sha256": "8f1b65194b715f73af6e543e1c7b2819484664fca4d9d95a4c5e5bbebfe9098f"
+    },
+    "linux": {
+      "scope": "actual CLI quick this revision",
+      "complete": true,
+      "records": 17,
+      "summary": "linux-quick.json",
+      "sha256": "be33e0812087e1118bd6f351e8beac6dd7498abf05588a5dccd537e7accb697b"
+    }
+  },
+  "host_windows": "Windows-11-10.0.26300-SP0",
+  "build_environment": {
+    "CARGO_BUILD_JOBS": "2",
+    "CARGO_PROFILE_DEV_OPT_LEVEL": "1"
+  },
+  "source_sha256": {
+    "identity_budget.rs": "115ca8daae45dc003fc316feee546a0d803a49266cd8ca4ba0e2db47255764f7",
+    "link_text.rs": "188494b46350a95aead37ab3cf9128abed95b5cc87a55ef0f46844f05ee5924b",
+    "tools.rs": "224a0bc75d7099a69afa27dac10b64a85ab172140ebb5221b925ffe7eecaa5b4"
+  },
+  "rss": {
+    "windows": "windows-rss.json",
+    "linux": "not_run, measurement follow-up pending",
+    "macos": "not_run, dispatch required",
+    "whole_compiler_or_all_inputs_proved": false,
+    "formal_threshold_approved": false,
+    "windows_kernel_peak_bytes": [
+      39989248,
+      39768064,
+      39796736
+    ]
+  },
+  "residuals": [
+    "Restricted SDK TAPI subset, not complete YAML/TAPI parser",
+    "Install-name system dylib bytes outside hash closure",
+    "Trusted-local only; TOCTOU acceptance not extended",
+    "Native single-file buffer remains bounded by cumulative 512MiB budget",
+    "Cooperative deadline cannot interrupt blocking syscalls",
+    "R4 full material cache/product fault/transaction recovery matrices outstanding",
+    "R5 source/signature/release signoff outstanding",
+    "Full semantics including effective SUB, HTTP/TLS/cancel/drain and 5 cold builds outstanding"
+  ],
+  "windows_core_sha256": "a14887be9de0b5c30b2aad42b561d15548f6289d51487eec0fc38418ca78c1f5"
+}

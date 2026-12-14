@@ -173,3 +173,5 @@ Windows LLVM 主包 SHA256 `ad51260e12e064c8e503d6dcf71932ee087d57ad293c1a0f5aec
 - [x] 根 README 已加入第三方与来源披露：固定 xollvm 282 文件中 236 来源不可证；星崽 2026-12-13 书面接受风险仅限 23B，不是来源已证明或发布授权；鸣谢 xollvm 作者与贡献者，并提供 [Xiao Issues 联系方式](https://github.com/Programming-Language-Xiao/Xiao/issues)。后续更新必须保留该边界及风险接受引用，不得将其改为来源已证明。
 
 23B-2链接计划追加修复：固定SDK复现测试显式ignored，WSL单独--ignored执行；严格拒绝裸库名/-l、框架、响应文件等未绑定搜索输入，多命令/非固定工具计划失败关闭。Windows/WSL原始证据及最终quick见[整改追加回执](assets/23b/entry-20261213/r6-r9-fixes.md)。macOS须本修订重新dispatch，不由历史run代签；R1/R3/限额不变。
+
+23C-0入口：[23C硬化执行计划](23c-ollvm-hardening-plan.md)。23B最终仅restricted_handoff_to_23c，full_23b_acceptance=false、release_authorized=false；本批R7/R8前置硬化不改变候选限额或既有冻结边界，macOS历史run49233884665不覆盖本修订。

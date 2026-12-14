@@ -55,62 +55,147 @@ fn visit(
         return Err(failure(3, "link-script-cycle"));
     }
     let bytes = budget.read(path)?;
-    let mut references = Vec::new();
+    let sha256 = super::digest(&bytes);
     let mut residual = None;
-    if bytes.starts_with(b"--- !tapi-tbd")
+    let is_tbd = path.extension().is_some_and(|e| e == "tbd")
         || bytes
             .iter()
-            .skip_while(|b| b.is_ascii_whitespace())
-            .copied()
-            .take(13)
-            .collect::<Vec<_>>()
-            .starts_with(b"--- !tapi-tbd")
-    {
+            .position(|b| !b.is_ascii_whitespace())
+            .is_some_and(|at| bytes[at..].starts_with(b"--- !tapi-tbd"));
+    let paths = if is_tbd {
+        if !directories
+            .iter()
+            .any(|root| std::fs::canonicalize(root).is_ok_and(|root| canonical.starts_with(root)))
+        {
+            return Err(failure(3, "tapi-outside-manifest-roots"));
+        }
         validate_tapi(&bytes)?;
         residual = Some(
             "TAPI install-name system dylib not hashed; relies on OS and trusted local assumption",
         );
-    } else if bytes.starts_with(b"\x7fELF") || bytes.starts_with(b"!<arch>\n") {
-        super::tools::reject_native(path)?;
+        Vec::new()
+    } else if native_magic(&bytes) {
+        super::tools::reject_native(&bytes)?;
+        Vec::new()
     } else if let Ok(text) = std::str::from_utf8(&bytes) {
-        for reference in script_references(text)? {
-            let target = if let Some(name) = reference.strip_prefix("-l") {
-                super::inputs::resolve_library(name, directories)?
-            } else if reference.starts_with('/') {
-                PathBuf::from(&reference)
-            } else {
-                resolve_filename(&reference, directories)?
-            };
-            references.push(visit(&target, directories, active, depth + 1, budget)?);
-        }
+        script_references(text)?
     } else {
-        super::tools::reject_native(path)?;
+        return Err(failure(3, "indirect-or-unknown-link-input"));
+    };
+    // Retain reference names and digest, not parent bytes, across recursion.
+    drop(bytes);
+    let mut references = Vec::new();
+    for reference in paths {
+        let target = if let Some(name) = reference.strip_prefix("-l") {
+            super::inputs::resolve_library(name, directories)?
+        } else if reference.starts_with('/') {
+            PathBuf::from(&reference)
+        } else {
+            resolve_filename(&reference, directories)?
+        };
+        references.push(visit(&target, directories, active, depth + 1, budget)?);
     }
     active.remove(&canonical);
-    Ok(json!({"sha256":super::digest(&bytes),"references":references,"residual":residual}))
+    Ok(json!({"sha256":sha256,"references":references,"residual":residual}))
+}
+
+/// Text input cap, independent of the cumulative native input budget.
+pub(super) const TEXT_BYTES: usize = 1024 * 1024;
+
+/// Native/bitcode containers; bitcode is subsequently rejected by native validation.
+pub(super) fn native_magic(bytes: &[u8]) -> bool {
+    [
+        b"\x7fELF".as_slice(),
+        b"!<arch>\n",
+        b"MZ",
+        &[0x64, 0x86],
+        &[0x64, 0xaa],
+        &[0xcf, 0xfa, 0xed, 0xfe],
+        &[0xfe, 0xed, 0xfa, 0xcf],
+        &[0xca, 0xfe, 0xba, 0xbe],
+        &[0xbe, 0xba, 0xfe, 0xca],
+        b"BC\xc0\xde",
+        &[0xde, 0xc0, 0x17, 0x0b],
+    ]
+    .iter()
+    .any(|m| bytes.starts_with(m))
 }
 
 fn validate_tapi(bytes: &[u8]) -> Result<()> {
     let fail = || failure(3, "indirect-or-unknown-link-input");
-    if bytes.len() > 8 * 1024 * 1024 || bytes.contains(&0) {
+    if bytes.len() > TEXT_BYTES || bytes.contains(&0) {
         return Err(fail());
     }
     let text = std::str::from_utf8(bytes).map_err(|_| fail())?;
     if text.lines().find(|line| !line.trim().is_empty()) != Some("--- !tapi-tbd") {
         return Err(fail());
     }
-    let version = text
+    // Limited top-level SDK schema; no arbitrary YAML interpretation.
+    let field = |name: &str| -> Result<&str> {
+        if text
+            .lines()
+            .any(|line| line.trim_start().starts_with(name) && !line.starts_with(name))
+        {
+            return Err(fail());
+        }
+        let mut fields = text.lines().filter_map(|line| line.strip_prefix(name));
+        let value = fields.next().ok_or_else(fail)?;
+        if fields.next().is_some() {
+            return Err(fail());
+        }
+        Ok(value.trim())
+    };
+    let version = field("tbd-version:")?;
+    if version.is_empty() || !version.bytes().all(|b| b.is_ascii_digit()) {
+        return Err(fail());
+    }
+    let install = field("install-name:")?.trim_matches(['\'', '"']);
+    if !(install.starts_with("/usr/lib/") || install.starts_with("/System/Library/"))
+        || !install.ends_with(".dylib")
+        || install.chars().any(char::is_whitespace)
+        || install.split('/').any(|p| p == ".." || p == ".")
+    {
+        return Err(fail());
+    }
+    let targets = field("targets:")?;
+    if !targets.starts_with('[') {
+        return Err(fail());
+    }
+    let line = text
         .lines()
-        .filter_map(|line| line.trim().strip_prefix("tbd-version:"))
-        .any(|v| !v.trim().is_empty() && v.trim().bytes().all(|b| b.is_ascii_digit()));
-    let install = text
+        .find(|line| line.starts_with("targets:"))
+        .ok_or_else(fail)?;
+    let offset = line.as_ptr() as usize - text.as_ptr() as usize + "targets:".len();
+    let tail = text[offset..].trim_start();
+    let end = tail.find(']').ok_or_else(fail)?;
+    if !tail[end + 1..]
         .lines()
-        .filter_map(|line| line.trim().strip_prefix("install-name:"))
-        .any(|v| {
-            let p = v.trim().trim_matches(['\'', '"']);
-            p.starts_with('/') && p.ends_with(".dylib") && !p.chars().any(char::is_whitespace)
-        });
-    if !version || !install {
+        .next()
+        .unwrap_or("")
+        .trim()
+        .is_empty()
+    {
+        return Err(fail());
+    }
+    let host = match std::env::consts::ARCH {
+        "aarch64" => "arm64",
+        a => a,
+    };
+    let mut matches_host = false;
+    for target in tail[1..end].split(',') {
+        let target = target.trim().trim_matches(['\'', '"']);
+        if target.is_empty()
+            || !target
+                .bytes()
+                .all(|b| b.is_ascii_alphanumeric() || b == b'-' || b == b'_')
+        {
+            return Err(fail());
+        }
+        if target.strip_prefix(host) == Some("-macos") {
+            matches_host = true;
+        }
+    }
+    if !matches_host {
         return Err(fail());
     }
     Ok(())
@@ -136,19 +221,34 @@ fn resolve_filename(name: &str, directories: &[PathBuf]) -> Result<PathBuf> {
 }
 
 fn script_references(text: &str) -> Result<Vec<String>> {
-    let mut clean = String::new();
+    // Borrow tokens directly from the bounded text; no clean/spaced copies.
+    let mut tokens = Vec::new();
     let mut rest = text;
-    while let Some(start) = rest.find("/*") {
-        clean.push_str(&rest[..start]);
-        let tail = &rest[start + 2..];
-        let end = tail
-            .find("*/")
-            .ok_or_else(|| failure(3, "link-script-comment"))?;
-        rest = &tail[end + 2..];
+    while !rest.is_empty() {
+        rest = rest.trim_start();
+        if rest.is_empty() {
+            break;
+        }
+        if let Some(tail) = rest.strip_prefix("/*") {
+            let end = tail
+                .find("*/")
+                .ok_or_else(|| failure(3, "link-script-comment"))?;
+            rest = &tail[end + 2..];
+            continue;
+        }
+        let end = if rest.starts_with(['(', ')']) {
+            1
+        } else {
+            rest.char_indices()
+                .find(|(_, c)| c.is_whitespace() || *c == '(' || *c == ')')
+                .map_or(rest.len(), |(i, _)| i)
+        };
+        tokens.push(&rest[..end]);
+        if tokens.len() > 16384 {
+            return Err(failure(7, "link-script-token-budget"));
+        }
+        rest = &rest[end..];
     }
-    clean.push_str(rest);
-    let spaced = clean.replace('(', " ( ").replace(')', " ) ");
-    let tokens = spaced.split_whitespace().collect::<Vec<_>>();
     let mut at = 0;
     // The real WSL libc/libm scripts declare this literal target before GROUP.
     if tokens.first() == Some(&"OUTPUT_FORMAT") {
@@ -204,6 +304,9 @@ fn script_references(text: &str) -> Result<Vec<String>> {
                 if !valid {
                     return Err(failure(3, "link-script-relative-or-unknown"));
                 }
+                if paths.len() >= 4096 {
+                    return Err(failure(7, "identity-resource-budget"));
+                }
                 paths.push(token.to_owned());
                 *at += 1;
             }
@@ -251,7 +354,7 @@ mod tests {
     fn tapi_schema_is_bounded_and_rejects_prefix_only_or_binary_stubs() {
         assert!(
             validate_tapi(
-                b"--- !tapi-tbd\ntbd-version: 4\ninstall-name: '/usr/lib/libSystem.B.dylib'\n"
+                b"--- !tapi-tbd\ntbd-version: 4\ntargets: [ x86_64-macos, arm64-macos ]\ninstall-name: '/usr/lib/libSystem.B.dylib'\n"
             )
             .is_ok()
         );
@@ -278,6 +381,101 @@ mod tests {
             dirs,
             std::time::Instant::now() + std::time::Duration::from_secs(30),
         )
+    }
+    #[test]
+    fn tapi_requires_manifest_root_and_host_system_structure() {
+        let root = std::env::temp_dir().join(format!("xiao-tapi-roots-{}", std::process::id()));
+        let inside = root.join("sdk");
+        std::fs::create_dir_all(&inside).unwrap();
+        let valid = "--- !tapi-tbd\ntbd-version: 4\ntargets: [ x86_64-macos, arm64-macos ]\ninstall-name: /usr/lib/libSystem.B.dylib\n";
+        let stub = inside.join("system.tbd");
+        std::fs::write(&stub, valid).unwrap();
+        assert!(bind(&stub, std::slice::from_ref(&inside)).is_ok());
+        assert!(bind(&stub, &[]).is_err());
+        let outside = root.join("external.tbd");
+        std::fs::write(&outside, valid).unwrap();
+        assert!(bind(&outside, std::slice::from_ref(&inside)).is_err());
+        for invalid in [
+            valid.replace("x86_64-macos, arm64-macos", "riscv64-macos"),
+            valid.replace("/usr/lib/", "/external/"),
+            valid.replace("/usr/lib/", "/usr/lib/../"),
+            valid.replace("tbd-version: 4", "tbd-version: nope"),
+            format!("{valid}tbd-version: 4\n"),
+            format!("{valid}  install-name: /usr/lib/evil.dylib\n"),
+        ] {
+            std::fs::write(&stub, invalid).unwrap();
+            assert!(bind(&stub, std::slice::from_ref(&inside)).is_err());
+        }
+        #[cfg(unix)]
+        {
+            let link = inside.join("escape.tbd");
+            std::os::unix::fs::symlink(&outside, &link).unwrap();
+            assert!(bind(&link, std::slice::from_ref(&inside)).is_err());
+        }
+        std::fs::remove_dir_all(root).unwrap();
+    }
+
+    #[test]
+    fn text_cap_tokens_and_native_single_read_accounting() {
+        let root =
+            std::env::temp_dir().join(format!("xiao-link-text-bounds-{}", std::process::id()));
+        std::fs::create_dir_all(&root).unwrap();
+        let path = root.join("input");
+        std::fs::write(&path, vec![b' '; TEXT_BYTES + 1]).unwrap();
+        assert!(matches!(
+            bind(&path, &[]),
+            Err(crate::CodegenError::Obfuscation {
+                code: "X11-CLI-OBF-007",
+                stage: "link-text-size",
+                ..
+            })
+        ));
+        assert!(script_references(&"( ".repeat(17000)).is_err());
+        let data = b"\x7fELF\xff";
+        std::fs::write(&path, data).unwrap();
+        let mut budget = super::super::identity_budget::Budget {
+            deadline: std::time::Instant::now() + std::time::Duration::from_secs(5),
+            nodes: 0,
+            bytes: 0,
+            max_nodes: 10,
+            max_bytes: data.len() as u64,
+        };
+        bind_budget(&path, &[], &mut budget).unwrap();
+        assert_eq!(budget.bytes, data.len() as u64);
+        std::fs::remove_dir_all(root).unwrap();
+    }
+
+    #[test]
+    #[ignore = "isolated RSS fixture; run explicitly and measure process peak"]
+    fn identity_memory_fixture() {
+        let root = std::env::temp_dir().join(format!("xiao-link-rss-{}", std::process::id()));
+        std::fs::create_dir_all(&root).unwrap();
+        for n in 0..24 {
+            let text = if n == 23 {
+                "GROUP ( native.so )".to_owned()
+            } else {
+                format!("GROUP ( level{} )", n + 1)
+            };
+            let mut padded = String::with_capacity(TEXT_BYTES);
+            padded.push_str("/*");
+            padded.extend(std::iter::repeat_n('x', TEXT_BYTES - text.len() - 4));
+            padded.push_str("*/");
+            padded.push_str(&text);
+            std::fs::write(root.join(format!("level{n}")), padded).unwrap();
+        }
+        let native = root.join("native.so");
+        let mut bytes = vec![0u8; 32 * 1024 * 1024];
+        bytes[..4].copy_from_slice(b"\x7fELF");
+        std::fs::write(&native, &bytes).unwrap();
+        drop(bytes);
+        let identity = bind(&root.join("level0"), std::slice::from_ref(&root)).unwrap();
+        std::hint::black_box(identity);
+        println!(
+            "text_depth=24 text_bytes_each={} native_bytes={} parent_bytes_released_before_recursion=true",
+            TEXT_BYTES,
+            32 * 1024 * 1024
+        );
+        std::fs::remove_dir_all(root).unwrap();
     }
     #[test]
     fn relative_names_library_tokens_cycles_and_depth_are_bound_or_rejected() {
@@ -364,7 +562,7 @@ mod tests {
         let tbd = root.join("lib.tbd");
         std::fs::write(
             &tbd,
-            "--- !tapi-tbd\ntbd-version: 4\ninstall-name: /usr/lib/libSystem.B.dylib\n",
+            "--- !tapi-tbd\ntbd-version: 4\ntargets: [ x86_64-macos, arm64-macos ]\ninstall-name: /usr/lib/libSystem.B.dylib\n",
         )
         .unwrap();
         assert!(bind(&tbd, std::slice::from_ref(&root)).unwrap()["residual"].is_string());
