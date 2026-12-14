@@ -54,5 +54,43 @@
   "debug_budget_rejections_preserved": [
     "windows-link-plan-fix-debug-budget.json",
     "linux-link-plan-fix-debug-budget.json"
-  ]
+  ],
+  "debug_budget_rejections_explanation": {
+    "case": "control-O0-fla",
+    "stage": "identity-resource-budget",
+    "cause": "Local unoptimized sha2 inventory hashing reached unchanged 300s deadline; Windows measured inventory approximately 955MB, not asserted as Linux inventory size",
+    "not_budget_case_pass": true,
+    "final_quick": "CARGO_PROFILE_DEV_OPT_LEVEL=1; CI already optimizes sha2",
+    "limits_changed": false
+  },
+  "r10_followup": {
+    "fix": "Preserve Budget::node OBF-007 directly during directory enumeration; I/O remains OBF-003",
+    "macos_run": "49229234999",
+    "macos_run_head": "7008ecc9",
+    "macos_status": "pending, central-owned; new revision requires redispatch",
+    "linux_previous_quick": "Historical prior revision 17 complete=true retained unchanged; this revision full library tests only",
+    "tests": {
+      "windows_full_lib": {
+        "passed": 90,
+        "ignored": 2,
+        "log": "r10-windows-tests.log"
+      },
+      "linux_full_lib": {
+        "passed": 91,
+        "ignored": 4,
+        "log": "r10-linux-tests.log"
+      },
+      "fmt_check": true,
+      "clippy_D_warnings_windows_linux": true
+    },
+    "linux_previous_summary_sha256_verified": true,
+    "windows_quick": {
+      "complete": true,
+      "records": 17,
+      "summary": "windows-r10-quick.json",
+      "sha256": "fc1524e1e06b9fe68aa5ee0ab3dfd44fcab21ffe5ceaf4f8c8895bc8e3fd10f1",
+      "core_sha256": "df0a9d533de81752dd553ee153c278e523088ad8d23516d29669286099388fb9",
+      "CARGO_PROFILE_DEV_OPT_LEVEL": "1"
+    }
+  }
 }

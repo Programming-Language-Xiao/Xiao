@@ -45,3 +45,13 @@ macOS本批仍待中枢重新dispatch；run49217932087由中枢回填，不计�
 追加验证中的未优化debug核心在Windows/WSL首个混淆用例均因identity-resource-budget拒绝；原记录另存windows/linux-link-plan-fix-debug-budget.json（中途停止后续用例，不称完整矩阵），保旧/无IR/无成功缓存成立。现有macOS工作流原本以`--config profile.dev.package.sha2.opt-level=3`编译；此次本地再验证采用`CARGO_PROFILE_DEV_OPT_LEVEL=1`、jobs=2重建，不改仓库profile、限额或身份逻辑。不得把这次debug拒绝替换成历史成功。
 
 本追加修复最终验证：优化开发核心的Windows、WSL真实CLI quick各17项complete=true，三样本运行等价、身份读回、seed-repeat/source-restored hit、变化miss及R1/缺坏插件/零生效/预算保旧均通过。新summary为[Windows](windows-link-plan-fix-quick.json)、[WSL](linux-link-plan-fix-quick.json)；构建参数/核心与摘要SHA256、测试结果见[最终回执](link-plan-fix-validation.json)。未优化debug拒绝记录继续保留；macOS仍须本修订重新dispatch验证唯一固定ld64计划及成功路径。
+
+## R10：保留枚举阶段预算诊断
+
+独立复核HEAD 7008ecc9发现collect_directory在read_dir映射中将Budget::node的OBF-007包装成io::Error，最后丢失为OBF-003/link-directory-read。本次改为逐条取得DirEntry（I/O错误仍OBF-003），再直接budget.node()?，然后收集/排序路径；深度/读取块/字节预算不变。新增零节点预算与已过期deadline精确断言X11-CLI-OBF-007/identity-resource-budget，保留原小预算测试。
+
+明确历史debug口径：windows/linux-link-plan-fix-debug-budget.json的control-O0-fla拒绝，是未优化sha2在300s deadline内处理大库存哈希的本地debug构建现象（Windows库存实测约955MB；不将该字节数冒称Linux实测）。它不是专门的budget用例通过，也不是完整quick成功证据。最终quick使用CARGO_PROFILE_DEV_OPT_LEVEL=1，CI已有sha2优化配置；未放宽任何产品限额。
+
+macOS run49229234999（HEAD7008ecc9）仍按中枢pending记录，不计本修订通过；本修订后仍须重新dispatch。独立复核结论保持：R1/R6/R9 closed，R2/R3/R7/R8 partial，R4/R5 remains；实现者不自行改签复核结论。release_ready=false。
+
+R10最终验证：Windows全库90通过/2忽略，WSL全库91通过/4忽略，相关clippy -D warnings及fmt通过。Windows本修订真实CLI quick [windows-r10-quick.json](windows-r10-quick.json)为17项complete=true；WSL上一轮quick摘要SHA256未变，本次未重新运行WSL quick，不将其冒充本修订实跑。测试原始日志：[Windows](r10-windows-tests.log)、[WSL](r10-linux-tests.log)。摘要/核心SHA256记录在link-plan-fix-validation.json的r10_followup，旧证据字段保留历史。docs/usedocs/layout/diff通过。macOS仍pending且需本修订重新dispatch；不宣称发布就绪。

@@ -47,3 +47,5 @@ macOS本批未执行；中枢更新分支后可用既有`ollvm-probe.yml`的prod
 收尾回归最终结果：[Windows quick3](windows-23b2-quick3.json)17项complete=true，包含控制流FLA成功、seed-repeat hit及全部原有断言；[收尾核验](23b2-final-precheck.json)记录Linux manifest未变、quick1字节未变及WSL Rust21通过。此轮WSL不重复quick，保留已独立确认的quick2成功；macOS启动对象探测仍待真机dispatch，不作存在性推测。
 
 链接计划追加复核：除固定manifest搜索根外，拒绝计划里的裸-l、非绝对库文件名、defaultlib按名库、框架搜索和响应文件；不允许clang隐式库名绕过内容身份。多命令或非固定linker失败关闭。固定SDK复现改为显式ignored并在WSL单独执行，见[r6-r9-fixes.md](r6-r9-fixes.md)追加说明。macOS仍待本修订dispatch。
+
+R10：目录枚举直接传播Budget::node的OBF-007/identity-resource-budget，DirEntry I/O仍OBF-003；零节点/过期deadline有精确断言。历史debug control-O0-fla的identity-resource-budget是未优化sha2库存扫描耗尽300s，不是budget用例通过；最终quick采用OPT_LEVEL=1/CI优化配置，限额不变。详见[r6-r9-fixes.md](r6-r9-fixes.md)R10。macOS run49229234999仍pending，本修订须重新dispatch。

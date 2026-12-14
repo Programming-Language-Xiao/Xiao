@@ -151,16 +151,12 @@ fn collect_directory(
     {
         return Err(failure(3, "identity-directory-cycle"));
     }
-    let mut entries = std::fs::read_dir(directory)
-        .map_err(|_| failure(3, "link-directory-read"))?
-        .map(|entry| {
-            budget
-                .node()
-                .map_err(|_| std::io::Error::other("identity entry budget"))?;
-            entry.map(|e| e.path())
-        })
-        .collect::<std::io::Result<Vec<_>>>()
-        .map_err(|_| failure(3, "link-directory-read"))?;
+    let mut entries = Vec::new();
+    for entry in std::fs::read_dir(directory).map_err(|_| failure(3, "link-directory-read"))? {
+        let entry = entry.map_err(|_| failure(3, "link-directory-read"))?;
+        budget.node()?;
+        entries.push(entry.path());
+    }
     entries.sort();
     for path in entries {
         let meta =
@@ -363,6 +359,47 @@ mod tests {
         println!("normalized_linker_trace={final_trace}");
         assert!(final_trace.contains(&selected.display().to_string()));
         assert!(!final_trace.contains(&b.join("libreview.so").display().to_string()));
+        std::fs::remove_dir_all(root).unwrap();
+    }
+    #[test]
+    fn inventory_enumeration_preserves_budget_diagnostic() {
+        let root =
+            std::env::temp_dir().join(format!("xiao-inventory-diagnostic-{}", std::process::id()));
+        std::fs::create_dir_all(&root).unwrap();
+        std::fs::write(root.join("entry"), b"input").unwrap();
+        for expired in [false, true] {
+            let mut budget = super::super::identity_budget::Budget {
+                deadline: if expired {
+                    std::time::Instant::now()
+                } else {
+                    std::time::Instant::now() + std::time::Duration::from_secs(5)
+                },
+                nodes: 0,
+                bytes: 0,
+                max_nodes: 0,
+                max_bytes: 100,
+            };
+            let error = collect_directory(
+                &root,
+                &root,
+                &mut vec![],
+                &mut budget,
+                &mut std::collections::BTreeSet::new(),
+                0,
+            )
+            .unwrap_err();
+            assert!(
+                matches!(
+                    error,
+                    crate::CodegenError::Obfuscation {
+                        code: "X11-CLI-OBF-007",
+                        stage: "identity-resource-budget",
+                        ..
+                    }
+                ),
+                "{error:?}"
+            );
+        }
         std::fs::remove_dir_all(root).unwrap();
     }
     #[test]
