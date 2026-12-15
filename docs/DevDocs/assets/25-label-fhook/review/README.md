@@ -1,5 +1,7 @@
 # 25-REVIEW 独立复审
 
+> **25-3增量复核：HEAD6ba42d2a，代码0a174359**。结论更新为 **accept_limited**：Windows x64、Linux x64与macOS arm64已具备有限专项证据。F25-01在arm64范围关闭，F25-02平台选择缺陷关闭；Intel原生仍not_run。可在明确平台/draft范围、必需当前HEAD CI通过后合入；不是完整25/全架构签收或发布授权。下文首轮restricted保留历史含义，最新判断见文末。
+
 2026-12-16；审阅者：本次独立Codex复审会话（未参与25实现，不代发布责任人签收）。分支codex/25-label-fhook，HEAD `2bdfeedf59fb6e18d2c5615be359e09d46072fcc`。仅新增本review目录，不改产品/证据/测试/冻结，不commit/push。原有未跟踪`.codex-tmp/`保留。此次25审查独立于此前23报告，不把23风险结论套用到25。
 
 **结论：restricted / Windows与WSL有限实现可接受；不建议以“25完整收口”名义合入。** 本轮未确认可复现的高危产品绕过或VM/原生计数错误；完整三平台退出条件未达。若项目允许保留draft功能的条件性集成，须由维护者明确接受平台缺口，不能从通用CI success推导25专项macOS通过。本复审不执行合并或发布。
@@ -51,3 +53,39 @@ UseDocs labels.md frontmatter仍draft，无新模块registry注册；Windows/WSL
 **F25-03 / low / 测试隔离局限**：默认关闭归档测试使用固定/tmp项目和仅PID区分cache路径，未在开始保证cache为空，项目目录也不独占/不清理；本轮初次通过，不能据此断言并发重复CI或异常中断后仍独立。可达条件：同宿主并行两个checkout运行同名固定fixture。影响主要为基线测试干扰/假失败，不是已证产品缓存错误。建议串行锁/独占受控固定路径策略，并明确清理自建文件，保持输入identity可复现。非单独产品合入阻断。
 
 未发现本轮确定的高危只读/私有泄露、计数回绕或标调用语义改变；这不等于证明所有安全路径。保持draft，Windows/WSL有限结果可签为该范围技术验证；25完整签收/verified提升/全平台支持合入仍受F25-01/02阻断。若必须提前集成，需维护者具名接受这些平台/测试缺口，按restricted功能跟踪；本复审不作此接受。建议先补macOS专属基线与显式专项CI，再做更广字节/诊断span/调用形态与压力回归。
+
+## 25-3/25-3b 独立复核增量
+
+当前HEAD `6ba42d2a38f33394265a0ee1f5d3288913551995`，专项真机代码HEAD `0a174359a5b0716c19bec32f539db7a6a95e01c6`；两者差异仅证据/文档与移除临时push触发，无产品更改。本轮仅改review，既有.codex-tmp保留，不commit/push。核验见[25-3-verification.json](logs/25-3-verification.json)，旧review.json完整快照保留history。本机单独重跑平台linker-root测试1通过，不声称本机重跑Apple原生。
+
+### 基线选择与捕获
+
+归档基线按windows/linux/macos明确选择，macOS要求独立XIAO_25_MACOS_BASELINE_DIR（缺省独立macos目录，缺目录拒绝）；原生要求XIAO_25_MACOS_NATIVE_BASELINE_DIR，不再读linux-baseline。其他原生证据目录也改为OS名，防止macOS覆盖Linux日志。F25-02原平台选择缺陷已关闭。
+
+runner确实git archive旧`91fb71a4cda32d7a93b1ba9e3ba34eb6e22e212d`，注入只捕获用测试、old-target/current-target分离、新建工作目录；旧代码负责生成macOS基线，不设置当前XIAO_25_CAPTURE_NATIVE覆盖模式。current/old revision日志及执行命令与此对应。IR JSON/TAC/bytecode/.xiaoc/cache-index/.xar旧捕获与当前两次assert_eq严格比较，**不是复用Linux POSIX缓存fixture或跳字段**；当前还对公共IR等fixture和本机旧捕获各比较一次。源码路径固定/tmp，仍继承F25-03固定项目并行干扰局限。
+
+原生IR文本、codegen/toolchain/metadata identity与旧生成器保存值逐字节相同；summary中scalar/table old/current.ll SHA一致。原生对象/EXE是旧LLVM文本以当前工具链和相同输出条件重新编译再比较，不是直接拿旧代码构建保存的EXE做raw cmp。**compare_artifact_bytes仍调用remove_absolute_path_ranges**（Mach-O也如此），所以passed只证明既有规范化比较通过；原生测试既未assert原始字节相同，也未上传比较报告中normalized_fields及两套原始二进制SHA。即使此次真实没有差异，仅pass日志不能独立推出原始整文件无差异。新增F25-04 low，限制raw-byte结论，不阻断限定技术合入；归档/IR严格比较结论不受影响。项目README准确写“逐字节/归一化比较”，不能省掉后半句。本轮未改证据或测试来弥补。
+
+### arm64执行证据
+
+run49631192193的receipt列20文件，独立大小/SHA256全部匹配，summary与current-revision均指向0a174359。逐个原生日志均1 passed/0failed/0ignored，命令显式--ignored --exact；五项分别是实际标执行、模块、强制内联/溢出、调用透明性和默认关闭基线。scalar/table/error/concurrent各O0–O3执行输出有日志；concurrent每级输出1/2/true/2。module O0–O3输出1/true/1/2/2，验证NativeBuild门禁未以直接toolchain fallback代替。内联真实2/3/2，溢出X06-RUNTIME-009后读值仍MAX；透明性日志记录原有不支持参数/值槽的带标与不带标一致拒绝，没有为通过新增调用规则。
+
+frontend-vm-bytecode与driver-vm-archive（含label_fhook_vm/type_directives）、baseline及repeat、旧原生capture均passed。summary是脚本按子命令退出码生成，不是所有子项自动写passed；本轮核对原始日志确有实际测试结果。runner没有精确校验每个测试过滤后必须恰1passed的通用机制，不过本run日志已恰1，未形成此run空执行假绿。未来更名/过滤建议补精确计数断言。
+
+F25-01原“完全缺专项macOS”在**arm64**范围已关闭。没有上传原生二进制/优化IR大物料，不能称本轮重新执行或逐条机器指令审计；日志+代码+receipt支持有限平台验证，而非任意调用形式/大规模并发性能承诺。
+
+Intel run49617170057无import-receipt逐文件清单，只有原始小日志/summary/README，本轮不能声称已逐文件对receipt认证。其前端/VM/归档/旧基线+repeat通过、native明确not_run缺LLVM工具，未被计为Intel原生成功。Homebrew安装超时/缺工具是环境边界，不证明Intel产品有错或必然支持；arm64成功也不能填补Intel原生。UseDocs仍draft，明确arm64与x86_64部分覆盖，口径准确。
+
+### Mach-O符号保留与工作流
+
+产品唯一增量是把原ELF保留规则封装并增MachO `-Wl,-u,_xiao_runtime_value_release_weak`。触发条件是IR顶层llvm.used确实包含原weak-release符号；该llvm.used由生成器仅在入口或模块有hooks时加入/合并。普通程序只有declare或metadata used不触发，新单测逐对象格式验证；无标路径保持。Mach-O C符号加下划线正确，引用现有ABI，不新增Runtime调用/能力/错误，不放宽产物门禁。
+
+保留未实际可达的weak组件会增加静态链接体积，属于已有保守组件策略，非证明最小EXE；没有新全局可写数据、导出用户状态或从不可信路径载入工具。原有text输入直接API可人工构造llvm.used触发保留，不等于源码无标自动变化。arm64真实模块各O级过门禁是修复有效证据，不能扩大为所有SDK/linker版本保证。未见新ABI或安全阻断。
+
+当前workflow仅workflow_dispatch，contents:read，checkout/upload固定action commit，persist-credentials:false；临时branch push已删除。LLVM安装步骤continue-on-error让前端/基线仍可取证，脚本最终遇failed/not_run返回1，不会把缺工具原生写success；if !cancelled与always上传仅保留partial，不掩盖产品失败。Homebrew LLVM未固定包摘要，日志留版本，适于功能复验但不是可复现签名分发工具包。run49631192193当时由push触发属历史，当前手动入口未伪称自动门禁。
+
+### CI与合入结论
+
+只读gh API确认0a174359 workspace49631191956、maintenance49631192188、25专项49631192193均success；arm专项job152852426728成功。查询时当前6ba42d2a workspace49635669737为**in_progress**，未计通过；最近25项列表没有该HEAD maintenance结果，标为未观察到而不是默认success。2bdfeedf双绿是旧HEAD事实。查询原始JSON见[CI列表](logs/25-3-ci-list.json)、[arm64 run](logs/25-3-arm-ci.json)。不等待或重跑CI，不用旧绿替代当前分支保护。
+
+结论从restricted更新**accept_limited**。F25-01 closed_for_macos_arm64，F25-02 closed，F25-03低风险隔离问题remains，新增F25-04低风险限制原生raw-byte声明。可按Windows x64/Linux x64/macOS arm64的已记录范围合入draft功能，前提是仓库必需当前HEAD CI成功；这不是替维护者审批合并、发布或接受Intel缺口。full_25_acceptance=false、release_authorized=false。Intel原生、无规范化原生整文件相等、所有调用/异步/左值/性能压力仍未覆盖；若要宣称全macOS/全平台完整支持、提升verified或完成冻结全退出门槛，仍须补这些适用范围证据并重新签收。

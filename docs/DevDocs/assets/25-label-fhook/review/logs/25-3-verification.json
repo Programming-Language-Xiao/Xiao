@@ -1,0 +1,178 @@
+{
+  "head": "6ba42d2a38f33394265a0ee1f5d3288913551995",
+  "code_head": "0a174359a5b0716c19bec32f539db7a6a95e01c6",
+  "imports": {
+    "macos-arm64-49631192193": {
+      "files_verified": 20,
+      "stages": {
+        "versions": {
+          "exit": 0,
+          "status": "passed"
+        },
+        "old-revision": {
+          "exit": 0,
+          "status": "passed"
+        },
+        "current-revision": {
+          "exit": 0,
+          "status": "passed"
+        },
+        "old-capture": {
+          "exit": 0,
+          "status": "passed"
+        },
+        "frontend-vm-bytecode": {
+          "exit": 0,
+          "status": "passed"
+        },
+        "driver-vm-archive": {
+          "exit": 0,
+          "status": "passed"
+        },
+        "baseline": {
+          "exit": 0,
+          "status": "passed"
+        },
+        "baseline-repeat": {
+          "exit": 0,
+          "status": "passed"
+        },
+        "xiao_clang-version": {
+          "exit": 0,
+          "status": "passed"
+        },
+        "xiao_llvm_as-version": {
+          "exit": 0,
+          "status": "passed"
+        },
+        "xiao_llc-version": {
+          "exit": 0,
+          "status": "passed"
+        },
+        "xiao_opt-version": {
+          "exit": 0,
+          "status": "passed"
+        },
+        "runtime": {
+          "exit": 0,
+          "status": "passed"
+        },
+        "native_hooks_execution": {
+          "exit": 0,
+          "status": "passed"
+        },
+        "native_module_hooks": {
+          "exit": 0,
+          "status": "passed"
+        },
+        "native_inline_and_overflow": {
+          "exit": 0,
+          "status": "passed"
+        },
+        "native_call_transparency": {
+          "exit": 0,
+          "status": "passed"
+        },
+        "old-native-capture": {
+          "exit": 0,
+          "status": "passed"
+        },
+        "native_default_off_baseline": {
+          "exit": 0,
+          "status": "passed"
+        }
+      },
+      "head": "0a174359a5b0716c19bec32f539db7a6a95e01c6",
+      "summary_sha256": "b252fd769c29365f68a078b2a1e6edbf1be8bc733a131f50e5c89b74a2305488"
+    },
+    "macos-intel-49617170057": {
+      "files_verified": 0,
+      "stages": {
+        "versions": {
+          "exit": 0,
+          "status": "passed"
+        },
+        "old-revision": {
+          "exit": 0,
+          "status": "passed"
+        },
+        "current-revision": {
+          "exit": 0,
+          "status": "passed"
+        },
+        "old-capture": {
+          "exit": 0,
+          "status": "passed"
+        },
+        "frontend-vm-bytecode": {
+          "exit": 0,
+          "status": "passed"
+        },
+        "driver-vm-archive": {
+          "exit": 0,
+          "status": "passed"
+        },
+        "baseline": {
+          "exit": 0,
+          "status": "passed"
+        },
+        "baseline-repeat": {
+          "exit": 0,
+          "status": "passed"
+        },
+        "native": {
+          "status": "not_run",
+          "reason": "missing LLVM tools: ['clang', 'llvm-as', 'llc', 'opt']"
+        }
+      },
+      "head": "84f94469",
+      "summary_sha256": "d9f5612bc29561da18268a299b2463d184cc0bd379545e0c6bed5933322de880"
+    }
+  },
+  "ci_at_query": [
+    {
+      "conclusion": "",
+      "databaseId": 49635669737,
+      "headSha": "6ba42d2a38f33394265a0ee1f5d3288913551995",
+      "name": "Xiao workspace gates",
+      "status": "in_progress"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 49631191956,
+      "headSha": "0a174359a5b0716c19bec32f539db7a6a95e01c6",
+      "name": "Xiao workspace gates",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 49631192188,
+      "headSha": "0a174359a5b0716c19bec32f539db7a6a95e01c6",
+      "name": "Xiao maintenance regression",
+      "status": "completed"
+    },
+    {
+      "conclusion": "success",
+      "databaseId": 49631192193,
+      "headSha": "0a174359a5b0716c19bec32f539db7a6a95e01c6",
+      "name": "Xiao 25 label fhook macOS",
+      "status": "completed"
+    }
+  ],
+  "local_test": {
+    "name": "hook_roots_follow_object_format_and_preserve_unmarked_arguments",
+    "passed": 1,
+    "log": "25-3-root-test.log"
+  },
+  "baseline_scope": {
+    "frontend_archive": "strict bytes vs old 91fb71a4 fresh macOS capture",
+    "native_ir_identity": "strict bytes vs old generator",
+    "native_object_exe": "old LLVM rebuilt with current toolchain and compared via existing path-normalizing comparator; not proof raw whole-file equal"
+  },
+  "limitations": [
+    "Intel native not_run",
+    "No raw imported native baseline binaries or comparator reports",
+    "Current workspace CI in progress at query; no final conclusion claimed",
+    "No fresh macOS CI rerun by reviewer"
+  ]
+}
