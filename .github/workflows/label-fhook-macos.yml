@@ -15,6 +15,7 @@ jobs:
     timeout-minutes: 90
     env:
       HOMEBREW_NO_AUTO_UPDATE: '1'
+      HOMEBREW_NO_INSTALL_CLEANUP: '1'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -22,15 +23,21 @@ jobs:
           persist-credentials: false
       - name: Set up Rust
         run: rustup toolchain install 1.96.0 --profile minimal --component clippy,rustfmt
-      - name: Set up LLVM 21
+      - name: Set up LLVM
         id: llvm
         continue-on-error: true
-        run: brew install llvm@21
+        timeout-minutes: 20
+        shell: bash
+        run: |
+          if ! brew list --versions llvm >/dev/null 2>&1; then
+            brew install llvm
+          fi
+          printf 'LLVM_BIN=%s\n' "$(brew --prefix llvm 2>/dev/null)/bin" >> "$GITHUB_ENV"
       - name: Run independent old baseline and current verification
         if: ${{ !cancelled() }}
         shell: bash
         run: |
-          llvm_bin="$(brew --prefix)/opt/llvm@21/bin"
+          llvm_bin="${LLVM_BIN:-$(brew --prefix llvm 2>/dev/null)/bin}"
           python3 -B tools/gates/label_fhook_macos.py \
             --llvm-bin "$llvm_bin" --output "$RUNNER_TEMP/label-fhook-evidence"
       - name: Upload bounded logs and summary
