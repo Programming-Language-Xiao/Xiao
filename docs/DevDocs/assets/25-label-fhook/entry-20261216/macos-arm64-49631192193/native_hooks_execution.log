@@ -1,0 +1,26 @@
+['cargo', 'test', '-p', 'xiao-driver', '--test', 'label_fhook_native', '--manifest-path', 'core/rust/Cargo.toml', '-j', '2', '--', '--ignored', '--exact', 'native_hooks_execution', '--nocapture', '--test-threads=1']
+   Compiling xiao-driver v0.1.0 (/Users/runner/work/Xiao/Xiao/core/rust/crates/xiao-driver)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.28s
+     Running tests/label_fhook_native.rs (/Users/runner/work/_temp/label-fhook-work/current-target/debug/deps/label_fhook_native-91075a3bb54bd7e0)
+
+running 1 test
+test native_hooks_execution ... scalar O0: NativeRunResult { status: Some(0), stdout: "false\n0\n3\n4\ntrue\n", stderr: "" }
+scalar O1: NativeRunResult { status: Some(0), stdout: "false\n0\n3\n4\ntrue\n", stderr: "" }
+scalar O2: NativeRunResult { status: Some(0), stdout: "false\n0\n3\n4\ntrue\n", stderr: "" }
+scalar O3: NativeRunResult { status: Some(0), stdout: "false\n0\n3\n4\ntrue\n", stderr: "" }
+table O0: NativeRunResult { status: Some(0), stdout: "0\n1\n2\ntrue\n", stderr: "" }
+table O1: NativeRunResult { status: Some(0), stdout: "0\n1\n2\ntrue\n", stderr: "" }
+table O2: NativeRunResult { status: Some(0), stdout: "0\n1\n2\ntrue\n", stderr: "" }
+table O3: NativeRunResult { status: Some(0), stdout: "0\n1\n2\ntrue\n", stderr: "" }
+error O0: NativeRunResult { status: Some(0), stdout: "true\n1\n", stderr: "" }
+error O1: NativeRunResult { status: Some(0), stdout: "true\n1\n", stderr: "" }
+error O2: NativeRunResult { status: Some(0), stdout: "true\n1\n", stderr: "" }
+error O3: NativeRunResult { status: Some(0), stdout: "true\n1\n", stderr: "" }
+concurrent O0: NativeRunResult { status: Some(0), stdout: "1\n2\ntrue\n2\n", stderr: "" }
+concurrent O1: NativeRunResult { status: Some(0), stdout: "1\n2\ntrue\n2\n", stderr: "" }
+concurrent O2: NativeRunResult { status: Some(0), stdout: "1\n2\ntrue\n2\n", stderr: "" }
+concurrent O3: NativeRunResult { status: Some(0), stdout: "1\n2\ntrue\n2\n", stderr: "" }
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 13.64s
+

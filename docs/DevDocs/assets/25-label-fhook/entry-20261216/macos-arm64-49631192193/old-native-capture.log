@@ -1,0 +1,9 @@
+['cargo', 'test', '-p', 'xiao-driver', '--test', 'label_fhook_capture', '--manifest-path', 'core/rust/Cargo.toml', '-j', '2', '--', '--ignored', '--exact', 'capture_old_native']
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.23s
+     Running tests/label_fhook_capture.rs (/Users/runner/work/_temp/label-fhook-work/old-target/debug/deps/label_fhook_capture-8d2db5c3ad2eb4b2)
+
+running 1 test
+test capture_old_native ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 1.00s
+

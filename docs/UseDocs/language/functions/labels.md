@@ -20,7 +20,7 @@ related:
 
 [返回函数主题](README.md) · [函数错误](errors.md) · [下一步：并发执行](../concurrency/README.md)
 
-本页介绍“标”（label）和 `fhook.moni` / `fhook.freq`。状态为 `draft`：当前实测覆盖 Windows 与 WSL/Linux；macOS 尚待 CI。页面中的例子已由真实前端与 VM 执行，原始记录见[最终示例运行日志](../../../DevDocs/assets/25-label-fhook/entry-20261216/documentation-examples-final.log)。
+本页介绍“标”（label）和 `fhook.moni` / `fhook.freq`。状态为 `draft`：当前实测覆盖 Windows、WSL/Linux 与 macOS arm64（另有 macOS x86_64 前端/VM/归档/基线部分验证）；页面中的例子已由真实前端与 VM 执行，原始记录见[最终示例运行日志](../../../DevDocs/assets/25-label-fhook/entry-20261216/documentation-examples-final.log)，macOS 专项证据见[macOS arm64 运行](../../../DevDocs/assets/25-label-fhook/entry-20261216/macos-arm64-49631192193/README.md)。
 
 ## 标的写法与邻接
 
@@ -70,7 +70,7 @@ fhook 的目标必须是同作用域函数声明（顶层 `def` 或表方法）�
 
 普通赋值、复合赋值、分组/成员/选择器的可写根以及声明或参数等名称绑定槽都不能写入监视引用。当前语言没有 ref/out、可写借用或解构赋值语法；普通值参数传递与索引表达式中的读取仍是读取。
 
-VM、Windows 原生和 WSL/Linux 原生执行已有实际测试；O0–O3 原生样本及优化/内联证据见[实施回执](../../../DevDocs/assets/25-label-fhook/entry-20261216/README.md)。macOS 未在本机测试，待 CI。示例页记录的是 VM 实际输出，不把它表述为每个平台原生执行结果。
+VM、Windows 原生、WSL/Linux 原生与 macOS arm64 原生执行已有实际测试；O0–O3 原生样本及优化/内联证据见[实施回执](../../../DevDocs/assets/25-label-fhook/entry-20261216/README.md)与[macOS 专项证据](../../../DevDocs/assets/25-label-fhook/entry-20261216/macos-arm64-49631192193/README.md)。示例页记录的是 VM 实际输出，不把它表述为每个平台原生执行结果。
 
 ## 诊断
 
