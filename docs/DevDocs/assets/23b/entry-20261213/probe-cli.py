@@ -84,7 +84,11 @@ def main():
             backup.rename(plugin)
         assert sha(plugin)==original
     source.write_text("value = 1\n");build("control",0,["fla"],label="zero-effective",expect=["X11-CLI-OBF-008"]);source.write_text(sources["control"])
-    build("control",0,["bcf","fla"],label="budget",expect=["X11-CLI-OBF-007"])
+    # 128× growth policy: control O0 bcf+fla is now an admissible success and
+    # must reuse the matrix build; over-128 rejection is covered by unit tests.
+    bcf_fla_repeat=build("control",0,["bcf","fla"],label="bcf-fla-repeat")
+    if not a.quick:
+        assert bcf_fla_repeat["cache_hit"]
     save(True)
 
 if __name__=="__main__":main()
