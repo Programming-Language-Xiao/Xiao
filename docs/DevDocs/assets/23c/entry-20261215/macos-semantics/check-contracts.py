@@ -5,11 +5,19 @@ P=pathlib.Path;root=P(__file__).resolve().parent;repo=root.parents[5]
 spec=importlib.util.spec_from_file_location('probe',root/'probe-macos-semantics.py');probe=importlib.util.module_from_spec(spec);spec.loader.exec_module(probe)
 configs=probe.configurations();assert len(configs)==32 and len({(n,tuple(p)) for n,p in configs})==32
 successes=[(n,p) for n,p in configs if p and probe.expected_code(n,p) is None];assert len(successes)==24 and len(configs)+len(successes)==56
+expected_refusals=[(n,p) for n,p in configs if probe.expected_code(n,p) is not None]
+assert len(expected_refusals)==4
 for name,passes in configs:
- if len(passes)==3:assert probe.expected_code(name,passes)==('X11-CLI-OBF-008' if name=='control' else None)
-base=dict(old_preserved=True,no_new_ir=True,no_success_cache=True,repeat=False,expected_code='X11-CLI-OBF-007',code='X11-CLI-OBF-007',stage='ir-growth-or-size')
+ assert probe.expected_code(name,passes)==('X11-CLI-OBF-008' if name=='control' and 'sub' in passes else None)
+base=dict(old_preserved=True,no_new_ir=True,no_success_cache=True,repeat=False,expected_code='X11-CLI-OBF-008',code='X11-CLI-OBF-008',stage='zero-changed')
 probe.validate_rejection(base)
-probe.validate_rejection(dict(base,expected_code=None,source='sub-iterator',passes=['sub','bcf','fla']))
+budget_checks=[]
+for name,passes in configs:
+ for stage in ['ir-growth-or-size','pass-budget-throttled','upstream-budget-skip']:
+  bad=dict(base,source=name,passes=passes,expected_code=probe.expected_code(name,passes),code='X11-CLI-OBF-007',stage=stage)
+  try:probe.validate_rejection(bad)
+  except AssertionError:budget_checks.append(dict(source=name,passes=passes,stage=stage))
+  else:raise AssertionError('budget regression admitted: '+str(bad))
 rejection_checks=[]
 for key,value in [('old_preserved',False),('no_new_ir',False),('no_success_cache',False),('repeat',True),('code','X11-PROTOCOL-007'),('stage','backend-or-link'),('expected_code',None)]:
  bad={**base,key:value}
@@ -45,5 +53,5 @@ with tempfile.TemporaryDirectory(prefix='23c-semantics-contract-') as tmp:
  d=P(tmp)/'initialize';env=__import__('os').environ.copy();env.update(GITHUB_REPOSITORY='fixture/local',GITHUB_RUN_ID='0')
  r=subprocess.run([sys.executable,str(repo/'docs/DevDocs/assets/23b/entry-20261213/finalize-probe.py'),'--initialize',str(d)],cwd=repo,env=env,capture_output=True);assert r.returncode==0 and (d/'run.json').is_file()
 (root/'checks').mkdir(exist_ok=True)
-(root/'checks/contracts.json').write_text(json.dumps(dict(scope='synthetic verdict and workflow/policy contracts only',initial_cells=32,max_repeat_cells=24,max_total_builds=56,invalid_rejections_blocked=rejection_checks,verdict_fixtures=fixtures,legacy_initialize=True,passed=True,macos_executed=False),indent=2)+'\n')
-print('32 cells, up to 24 repeats; nine verdict fixtures and legacy initialize passed; no macOS execution')
+(root/'checks/contracts.json').write_text(json.dumps(dict(scope='synthetic verdict and workflow/policy contracts only',initial_cells=32,expected_success_initial_cells=28,expected_rejected_initial_cells=4,expected_repeat_cells=24,expected_total_builds=56,budget_rejections_blocked=budget_checks,invalid_rejections_blocked=rejection_checks,verdict_fixtures=fixtures,legacy_initialize=True,passed=True,macos_executed=False),indent=2)+'\n')
+print('32 cells: 28 required success, 4 OBF-008; 24 repeats; all96 budget-refusal regressions blocked; nine verdict fixtures passed')

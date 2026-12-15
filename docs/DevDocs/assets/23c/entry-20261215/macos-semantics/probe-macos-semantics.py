@@ -10,9 +10,8 @@ def configurations():
 def validate_rejection(row):
  assert all(row[k] for k in ['old_preserved','no_new_ir','no_success_cache'])
  assert not row['repeat'],row
- platform_budget = row.get('passes') in [['bcf','fla'],['sub','bcf','fla']] and row.get('source')!='control' and row['code']=='X11-CLI-OBF-007'
- assert (row['expected_code'] is not None and row['code']==row['expected_code']) or platform_budget,row
- allowed_stages={'X11-CLI-OBF-007':['ir-growth-or-size','pass-budget-throttled','upstream-budget-skip'],'X11-CLI-OBF-008':['zero-changed']}
+ assert row['expected_code'] is not None and row['code']==row['expected_code'],row
+ allowed_stages={'X11-CLI-OBF-008':['zero-changed']}
  assert row['stage'] in allowed_stages[row['code']],row
 def main():
  p=argparse.ArgumentParser()

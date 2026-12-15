@@ -1,8 +1,720 @@
 {
   "scope": "synthetic verdict and workflow/policy contracts only",
   "initial_cells": 32,
-  "max_repeat_cells": 24,
-  "max_total_builds": 56,
+  "expected_success_initial_cells": 28,
+  "expected_rejected_initial_cells": 4,
+  "expected_repeat_cells": 24,
+  "expected_total_builds": 56,
+  "budget_rejections_blocked": [
+    {
+      "source": "control",
+      "passes": [],
+      "stage": "ir-growth-or-size"
+    },
+    {
+      "source": "control",
+      "passes": [],
+      "stage": "pass-budget-throttled"
+    },
+    {
+      "source": "control",
+      "passes": [],
+      "stage": "upstream-budget-skip"
+    },
+    {
+      "source": "control",
+      "passes": [
+        "sub"
+      ],
+      "stage": "ir-growth-or-size"
+    },
+    {
+      "source": "control",
+      "passes": [
+        "sub"
+      ],
+      "stage": "pass-budget-throttled"
+    },
+    {
+      "source": "control",
+      "passes": [
+        "sub"
+      ],
+      "stage": "upstream-budget-skip"
+    },
+    {
+      "source": "control",
+      "passes": [
+        "bcf"
+      ],
+      "stage": "ir-growth-or-size"
+    },
+    {
+      "source": "control",
+      "passes": [
+        "bcf"
+      ],
+      "stage": "pass-budget-throttled"
+    },
+    {
+      "source": "control",
+      "passes": [
+        "bcf"
+      ],
+      "stage": "upstream-budget-skip"
+    },
+    {
+      "source": "control",
+      "passes": [
+        "sub",
+        "bcf"
+      ],
+      "stage": "ir-growth-or-size"
+    },
+    {
+      "source": "control",
+      "passes": [
+        "sub",
+        "bcf"
+      ],
+      "stage": "pass-budget-throttled"
+    },
+    {
+      "source": "control",
+      "passes": [
+        "sub",
+        "bcf"
+      ],
+      "stage": "upstream-budget-skip"
+    },
+    {
+      "source": "control",
+      "passes": [
+        "fla"
+      ],
+      "stage": "ir-growth-or-size"
+    },
+    {
+      "source": "control",
+      "passes": [
+        "fla"
+      ],
+      "stage": "pass-budget-throttled"
+    },
+    {
+      "source": "control",
+      "passes": [
+        "fla"
+      ],
+      "stage": "upstream-budget-skip"
+    },
+    {
+      "source": "control",
+      "passes": [
+        "sub",
+        "fla"
+      ],
+      "stage": "ir-growth-or-size"
+    },
+    {
+      "source": "control",
+      "passes": [
+        "sub",
+        "fla"
+      ],
+      "stage": "pass-budget-throttled"
+    },
+    {
+      "source": "control",
+      "passes": [
+        "sub",
+        "fla"
+      ],
+      "stage": "upstream-budget-skip"
+    },
+    {
+      "source": "control",
+      "passes": [
+        "bcf",
+        "fla"
+      ],
+      "stage": "ir-growth-or-size"
+    },
+    {
+      "source": "control",
+      "passes": [
+        "bcf",
+        "fla"
+      ],
+      "stage": "pass-budget-throttled"
+    },
+    {
+      "source": "control",
+      "passes": [
+        "bcf",
+        "fla"
+      ],
+      "stage": "upstream-budget-skip"
+    },
+    {
+      "source": "control",
+      "passes": [
+        "sub",
+        "bcf",
+        "fla"
+      ],
+      "stage": "ir-growth-or-size"
+    },
+    {
+      "source": "control",
+      "passes": [
+        "sub",
+        "bcf",
+        "fla"
+      ],
+      "stage": "pass-budget-throttled"
+    },
+    {
+      "source": "control",
+      "passes": [
+        "sub",
+        "bcf",
+        "fla"
+      ],
+      "stage": "upstream-budget-skip"
+    },
+    {
+      "source": "sub-iterator",
+      "passes": [],
+      "stage": "ir-growth-or-size"
+    },
+    {
+      "source": "sub-iterator",
+      "passes": [],
+      "stage": "pass-budget-throttled"
+    },
+    {
+      "source": "sub-iterator",
+      "passes": [],
+      "stage": "upstream-budget-skip"
+    },
+    {
+      "source": "sub-iterator",
+      "passes": [
+        "sub"
+      ],
+      "stage": "ir-growth-or-size"
+    },
+    {
+      "source": "sub-iterator",
+      "passes": [
+        "sub"
+      ],
+      "stage": "pass-budget-throttled"
+    },
+    {
+      "source": "sub-iterator",
+      "passes": [
+        "sub"
+      ],
+      "stage": "upstream-budget-skip"
+    },
+    {
+      "source": "sub-iterator",
+      "passes": [
+        "bcf"
+      ],
+      "stage": "ir-growth-or-size"
+    },
+    {
+      "source": "sub-iterator",
+      "passes": [
+        "bcf"
+      ],
+      "stage": "pass-budget-throttled"
+    },
+    {
+      "source": "sub-iterator",
+      "passes": [
+        "bcf"
+      ],
+      "stage": "upstream-budget-skip"
+    },
+    {
+      "source": "sub-iterator",
+      "passes": [
+        "sub",
+        "bcf"
+      ],
+      "stage": "ir-growth-or-size"
+    },
+    {
+      "source": "sub-iterator",
+      "passes": [
+        "sub",
+        "bcf"
+      ],
+      "stage": "pass-budget-throttled"
+    },
+    {
+      "source": "sub-iterator",
+      "passes": [
+        "sub",
+        "bcf"
+      ],
+      "stage": "upstream-budget-skip"
+    },
+    {
+      "source": "sub-iterator",
+      "passes": [
+        "fla"
+      ],
+      "stage": "ir-growth-or-size"
+    },
+    {
+      "source": "sub-iterator",
+      "passes": [
+        "fla"
+      ],
+      "stage": "pass-budget-throttled"
+    },
+    {
+      "source": "sub-iterator",
+      "passes": [
+        "fla"
+      ],
+      "stage": "upstream-budget-skip"
+    },
+    {
+      "source": "sub-iterator",
+      "passes": [
+        "sub",
+        "fla"
+      ],
+      "stage": "ir-growth-or-size"
+    },
+    {
+      "source": "sub-iterator",
+      "passes": [
+        "sub",
+        "fla"
+      ],
+      "stage": "pass-budget-throttled"
+    },
+    {
+      "source": "sub-iterator",
+      "passes": [
+        "sub",
+        "fla"
+      ],
+      "stage": "upstream-budget-skip"
+    },
+    {
+      "source": "sub-iterator",
+      "passes": [
+        "bcf",
+        "fla"
+      ],
+      "stage": "ir-growth-or-size"
+    },
+    {
+      "source": "sub-iterator",
+      "passes": [
+        "bcf",
+        "fla"
+      ],
+      "stage": "pass-budget-throttled"
+    },
+    {
+      "source": "sub-iterator",
+      "passes": [
+        "bcf",
+        "fla"
+      ],
+      "stage": "upstream-budget-skip"
+    },
+    {
+      "source": "sub-iterator",
+      "passes": [
+        "sub",
+        "bcf",
+        "fla"
+      ],
+      "stage": "ir-growth-or-size"
+    },
+    {
+      "source": "sub-iterator",
+      "passes": [
+        "sub",
+        "bcf",
+        "fla"
+      ],
+      "stage": "pass-budget-throttled"
+    },
+    {
+      "source": "sub-iterator",
+      "passes": [
+        "sub",
+        "bcf",
+        "fla"
+      ],
+      "stage": "upstream-budget-skip"
+    },
+    {
+      "source": "arithmetic-iterator",
+      "passes": [],
+      "stage": "ir-growth-or-size"
+    },
+    {
+      "source": "arithmetic-iterator",
+      "passes": [],
+      "stage": "pass-budget-throttled"
+    },
+    {
+      "source": "arithmetic-iterator",
+      "passes": [],
+      "stage": "upstream-budget-skip"
+    },
+    {
+      "source": "arithmetic-iterator",
+      "passes": [
+        "sub"
+      ],
+      "stage": "ir-growth-or-size"
+    },
+    {
+      "source": "arithmetic-iterator",
+      "passes": [
+        "sub"
+      ],
+      "stage": "pass-budget-throttled"
+    },
+    {
+      "source": "arithmetic-iterator",
+      "passes": [
+        "sub"
+      ],
+      "stage": "upstream-budget-skip"
+    },
+    {
+      "source": "arithmetic-iterator",
+      "passes": [
+        "bcf"
+      ],
+      "stage": "ir-growth-or-size"
+    },
+    {
+      "source": "arithmetic-iterator",
+      "passes": [
+        "bcf"
+      ],
+      "stage": "pass-budget-throttled"
+    },
+    {
+      "source": "arithmetic-iterator",
+      "passes": [
+        "bcf"
+      ],
+      "stage": "upstream-budget-skip"
+    },
+    {
+      "source": "arithmetic-iterator",
+      "passes": [
+        "sub",
+        "bcf"
+      ],
+      "stage": "ir-growth-or-size"
+    },
+    {
+      "source": "arithmetic-iterator",
+      "passes": [
+        "sub",
+        "bcf"
+      ],
+      "stage": "pass-budget-throttled"
+    },
+    {
+      "source": "arithmetic-iterator",
+      "passes": [
+        "sub",
+        "bcf"
+      ],
+      "stage": "upstream-budget-skip"
+    },
+    {
+      "source": "arithmetic-iterator",
+      "passes": [
+        "fla"
+      ],
+      "stage": "ir-growth-or-size"
+    },
+    {
+      "source": "arithmetic-iterator",
+      "passes": [
+        "fla"
+      ],
+      "stage": "pass-budget-throttled"
+    },
+    {
+      "source": "arithmetic-iterator",
+      "passes": [
+        "fla"
+      ],
+      "stage": "upstream-budget-skip"
+    },
+    {
+      "source": "arithmetic-iterator",
+      "passes": [
+        "sub",
+        "fla"
+      ],
+      "stage": "ir-growth-or-size"
+    },
+    {
+      "source": "arithmetic-iterator",
+      "passes": [
+        "sub",
+        "fla"
+      ],
+      "stage": "pass-budget-throttled"
+    },
+    {
+      "source": "arithmetic-iterator",
+      "passes": [
+        "sub",
+        "fla"
+      ],
+      "stage": "upstream-budget-skip"
+    },
+    {
+      "source": "arithmetic-iterator",
+      "passes": [
+        "bcf",
+        "fla"
+      ],
+      "stage": "ir-growth-or-size"
+    },
+    {
+      "source": "arithmetic-iterator",
+      "passes": [
+        "bcf",
+        "fla"
+      ],
+      "stage": "pass-budget-throttled"
+    },
+    {
+      "source": "arithmetic-iterator",
+      "passes": [
+        "bcf",
+        "fla"
+      ],
+      "stage": "upstream-budget-skip"
+    },
+    {
+      "source": "arithmetic-iterator",
+      "passes": [
+        "sub",
+        "bcf",
+        "fla"
+      ],
+      "stage": "ir-growth-or-size"
+    },
+    {
+      "source": "arithmetic-iterator",
+      "passes": [
+        "sub",
+        "bcf",
+        "fla"
+      ],
+      "stage": "pass-budget-throttled"
+    },
+    {
+      "source": "arithmetic-iterator",
+      "passes": [
+        "sub",
+        "bcf",
+        "fla"
+      ],
+      "stage": "upstream-budget-skip"
+    },
+    {
+      "source": "condition-no-else",
+      "passes": [],
+      "stage": "ir-growth-or-size"
+    },
+    {
+      "source": "condition-no-else",
+      "passes": [],
+      "stage": "pass-budget-throttled"
+    },
+    {
+      "source": "condition-no-else",
+      "passes": [],
+      "stage": "upstream-budget-skip"
+    },
+    {
+      "source": "condition-no-else",
+      "passes": [
+        "sub"
+      ],
+      "stage": "ir-growth-or-size"
+    },
+    {
+      "source": "condition-no-else",
+      "passes": [
+        "sub"
+      ],
+      "stage": "pass-budget-throttled"
+    },
+    {
+      "source": "condition-no-else",
+      "passes": [
+        "sub"
+      ],
+      "stage": "upstream-budget-skip"
+    },
+    {
+      "source": "condition-no-else",
+      "passes": [
+        "bcf"
+      ],
+      "stage": "ir-growth-or-size"
+    },
+    {
+      "source": "condition-no-else",
+      "passes": [
+        "bcf"
+      ],
+      "stage": "pass-budget-throttled"
+    },
+    {
+      "source": "condition-no-else",
+      "passes": [
+        "bcf"
+      ],
+      "stage": "upstream-budget-skip"
+    },
+    {
+      "source": "condition-no-else",
+      "passes": [
+        "sub",
+        "bcf"
+      ],
+      "stage": "ir-growth-or-size"
+    },
+    {
+      "source": "condition-no-else",
+      "passes": [
+        "sub",
+        "bcf"
+      ],
+      "stage": "pass-budget-throttled"
+    },
+    {
+      "source": "condition-no-else",
+      "passes": [
+        "sub",
+        "bcf"
+      ],
+      "stage": "upstream-budget-skip"
+    },
+    {
+      "source": "condition-no-else",
+      "passes": [
+        "fla"
+      ],
+      "stage": "ir-growth-or-size"
+    },
+    {
+      "source": "condition-no-else",
+      "passes": [
+        "fla"
+      ],
+      "stage": "pass-budget-throttled"
+    },
+    {
+      "source": "condition-no-else",
+      "passes": [
+        "fla"
+      ],
+      "stage": "upstream-budget-skip"
+    },
+    {
+      "source": "condition-no-else",
+      "passes": [
+        "sub",
+        "fla"
+      ],
+      "stage": "ir-growth-or-size"
+    },
+    {
+      "source": "condition-no-else",
+      "passes": [
+        "sub",
+        "fla"
+      ],
+      "stage": "pass-budget-throttled"
+    },
+    {
+      "source": "condition-no-else",
+      "passes": [
+        "sub",
+        "fla"
+      ],
+      "stage": "upstream-budget-skip"
+    },
+    {
+      "source": "condition-no-else",
+      "passes": [
+        "bcf",
+        "fla"
+      ],
+      "stage": "ir-growth-or-size"
+    },
+    {
+      "source": "condition-no-else",
+      "passes": [
+        "bcf",
+        "fla"
+      ],
+      "stage": "pass-budget-throttled"
+    },
+    {
+      "source": "condition-no-else",
+      "passes": [
+        "bcf",
+        "fla"
+      ],
+      "stage": "upstream-budget-skip"
+    },
+    {
+      "source": "condition-no-else",
+      "passes": [
+        "sub",
+        "bcf",
+        "fla"
+      ],
+      "stage": "ir-growth-or-size"
+    },
+    {
+      "source": "condition-no-else",
+      "passes": [
+        "sub",
+        "bcf",
+        "fla"
+      ],
+      "stage": "pass-budget-throttled"
+    },
+    {
+      "source": "condition-no-else",
+      "passes": [
+        "sub",
+        "bcf",
+        "fla"
+      ],
+      "stage": "upstream-budget-skip"
+    }
+  ],
   "invalid_rejections_blocked": [
     "old_preserved",
     "no_new_ir",
@@ -23,6 +735,8 @@
         "http_required": false,
         "semantics_complete": false,
         "semantics_required": false,
+        "perf_complete": false,
+        "perf_required": false,
         "all_required_probes_complete": true,
         "release_ready": false,
         "independent_review": "pending"
@@ -38,6 +752,8 @@
         "http_required": true,
         "semantics_complete": false,
         "semantics_required": false,
+        "perf_complete": false,
+        "perf_required": false,
         "all_required_probes_complete": true,
         "release_ready": false,
         "independent_review": "pending"
@@ -53,6 +769,8 @@
         "http_required": true,
         "semantics_complete": false,
         "semantics_required": true,
+        "perf_complete": false,
+        "perf_required": false,
         "all_required_probes_complete": false,
         "release_ready": false,
         "independent_review": "pending"
@@ -68,6 +786,8 @@
         "http_required": true,
         "semantics_complete": false,
         "semantics_required": true,
+        "perf_complete": false,
+        "perf_required": false,
         "all_required_probes_complete": false,
         "release_ready": false,
         "independent_review": "pending"
@@ -83,6 +803,8 @@
         "http_required": true,
         "semantics_complete": true,
         "semantics_required": true,
+        "perf_complete": false,
+        "perf_required": false,
         "all_required_probes_complete": true,
         "release_ready": false,
         "independent_review": "pending"
@@ -98,6 +820,8 @@
         "http_required": true,
         "semantics_complete": true,
         "semantics_required": true,
+        "perf_complete": false,
+        "perf_required": false,
         "all_required_probes_complete": false,
         "release_ready": false,
         "independent_review": "pending"
@@ -113,6 +837,8 @@
         "http_required": true,
         "semantics_complete": true,
         "semantics_required": true,
+        "perf_complete": false,
+        "perf_required": false,
         "all_required_probes_complete": false,
         "release_ready": false,
         "independent_review": "pending"
@@ -128,6 +854,8 @@
         "http_required": true,
         "semantics_complete": true,
         "semantics_required": true,
+        "perf_complete": false,
+        "perf_required": false,
         "all_required_probes_complete": false,
         "release_ready": false,
         "independent_review": "pending"
@@ -143,6 +871,8 @@
         "http_required": false,
         "semantics_complete": true,
         "semantics_required": true,
+        "perf_complete": false,
+        "perf_required": false,
         "all_required_probes_complete": true,
         "release_ready": false,
         "independent_review": "pending"
