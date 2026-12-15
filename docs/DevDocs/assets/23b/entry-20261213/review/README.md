@@ -1,5 +1,7 @@
 # 23B-REVIEW 独立复审
 
+> **最新23C复核（2026-12-15）：HEAD3545b359**。128×批准与实施一致，仅限受信本地固定候选编译测试，不构成发布授权。R1/R6/R9/R10 closed；R2/R3/R4/R7/R8 partially_closed；R5 remains。新增C1 medium：语义探针允许部分成功格退为预算拒绝仍complete。结论restricted_23c_continuation_23d_documentation_only；可准备限域23D文档，23C继续补证，不能完整签收23B/23C或进入23E签收发布。详见文末，本页旧轮结论保留历史含义。
+
 > **最终证据增量：仓库/证据提交9186704d，产品代码9dfe8a67**。macOS run49233884665已核验为success及107条有限产品记录；不再是pending。R1/R6/R9/R10 closed；R2/R3/R7/R8 partially_closed；R4/R5 remains。仍restricted_handoff_to_23c，可进入23C整改补证，full_23b_acceptance=false、release_authorized=false。以下各轮历史不覆盖文末最终增量。
 
 > **最新复核：7008ecc901792957c2778c97235a716113fd9f2c**。R1/R6/R9 closed；R2/R3/R7/R8 partially_closed；R4/R5 remains。结论仍 restricted_handoff_to_23c，完整23B签收与发布授权均 false。macOS run49229234999 仅按中枢给定 pending，不计通过。详见文末本轮增量；以下旧状态保留历史含义。
@@ -219,3 +221,55 @@ macOS resource-tests.log确为30 passed/0 failed/2 ignored，ignored是父测试
 **最终状态**：R1/R6/R9/R10 closed；R2/R3/R7/R8 partially_closed；R4/R5 remains。R2因三平台实际链接及身份增加证据，但完整工具/SDK/CRT/Runtime/补丁逐物料成功cache miss/hit和产品接纳身份后的故障矩阵仍缺；R3仅受信本地、TOCTOU接受及rustc版本非字节证明不变；R5的236/282来源不可证和来源签收0/282不变。R7/R8的输入/资源验收、R4证据、R5来源/签名发布门槛仍阻断完整签收。
 
 允许进入23C开展上述整改和语义/资源/性能补证，结论保持restricted_handoff_to_23c，full_23b_acceptance=false、release_authorized=false。不将功能绿等同安全/来源证明，不代星崽或法务签收，不发布。建议优先限定/验证TAPI准入和压平重复身份读取的内存成本，再按受控物料构建故障/cache矩阵；HTTP/TLS/取消/drain/资源归零、有效SUB/最终机器码、并发中断断电、正式性能与签名信任根等原缺项保留。
+
+## 23C-REVIEW：3545b359 / 128×批准与剩余门槛
+
+本轮工作区开始干净，HEAD `3545b3595f3fbe57c8ae1e1853cde65eae9106f5`。独立对照9dfe8a67以来实际产品/工作流diff、关键探针源码、原始JSON/压缩IR/资源日志及批准文件；保留review.json所有历史快照。本轮只写review目录、不改产品/证据/批准/接受/冻结，不commit/push。可重跑[核验脚本](logs/23c-audit.py)、[核验记录](logs/23c-verification.json)、[独立Rust日志](logs/23c-codegen.log)。独立Windows混淆相关测试 **37 passed/3 ignored**，其中新增长度边界/HTTP条件输入/TAPI和内存递归测试均通过；ignored含子进程及独立内存工作负载，不冒称全部fixture自动执行。
+
+### 128×授权与产品实现
+
+用户本轮明确转达星崽2026-12-15原话“接受128膨胀”。threshold-approval.json的approver/date/quote/scope与此一致；本轮重算原threshold-proposal.json SHA256精确为`19bdcb1bc65c6d7aa26db8d147059c08af7467a60ae2952bfc9887952f0cecca`，批准文件SHA为`70a8f13919d9484ab08e93ee091b97d31f5bda0ed3809bb65d97a043a3785f1a`。原提案仍draft/50×、research alternative未生效是历史原件，**后发批准覆盖增长数值，不是把原提案改成已批**。批准只对固定23B/23C、受信本地、candidate compilation tests，无按pass/O例外；pending阻止最终/发布而不阻止候选测试。本复审确认转达记录与实现一致，不独立认证签名/账号、不代签发布或法务。
+
+实际process::IR_GROWTH_MAX=128，同一个常量同时供check_ir_size和opt `-obf-ir-budget-multiplier=128`；BUDGET_POLICY=`23c-128x-64MiB-300s-1GiB-v1`同时进tools与内嵌identity，key为其序列化摘要，所以旧50×缓存身份不等同。基本域仍xiao.obfuscation.v1，不是未经说明换ABI。64MiB、300s、1GiB未上调；check_ir_size边界等于128×可过、+1拒绝、>64MiB拒绝、乘法饱和仍不绕过硬cap的单测本轮通过。Windows提交内存/Unix采样的既有平台限制不因批准变成全编译器硬RSS证明。
+
+输入分母仍是canonical、隔离startup后的input.ll长度；分子是canonical混淆IR加startup，延续原50×实现，未改成优化前任意源码/EXE大小、gzip或删除失败格。插件内部乘数按IR指令预算，产品检查按文本字节，**同数值不等于两种度量相同**，任一层超限仍拒绝。changed_report与逐pass实际transformations、零生效/覆盖OBF-008和budget_limited拒绝未因本轮放宽。
+
+Windows/WSL真实超界condition-empty分别input498/final88490=177.6908×、input502/final88492=176.2789×；本轮重新解压input/obfuscated观察文件核对分母，并核对record中的final重建方式/OBF-007 ir-growth-or-size、旧EXE/无IR/缓存。失败无正式内嵌成功identity，final含startup来自观察或同O plain，故这是**实际CLI超界拒绝+可复核快照重建**，不称从拒绝产物读回身份或逐指令运行成功。未构造>64MiB真实CLI；长度单测不能升级为此实测。
+
+threshold-128/review.json中Windows/WSL每平台至少三种有逐pass正计数的真实成功语料，另有seed/cache回执；macOS128与perf归档中三pass成功语义/计数/cache一致。macOS三pass样本不再被旧50×预算挡住是已批准行为变化，不能沿用旧budget用例必须007。probe-cli.py把control bcf+fla末项改为必须成功并复用已有矩阵/cache，原错误预期不能继续保留；改动有授权和超128×另证，不是为全绿静默删限额。但普通主矩阵仍容许007/008，不能把complete当每格成功。
+
+### HTTP 23C-1C与非HTTP身份
+
+清单新增http_link_inputs：Windows实际oldnames.lib/iphlpapi.lib绝对路径，macOS prepare实际SDK/usr/lib/libresolv.tbd；同受信工具/根校验，不接受任意透传。link_identity仅在runtime_components含http时读取、bind、追加到resolved_args并增加http_inputs字段，发布前同函数重算覆盖新增物料。HTTP/Runtime归档仍逐内容绑定，TAPI仍有系统dylib残余。非HTTP路径不读取这些额外条目、不加入http_inputs字段；本轮条件测试用missing/relative输入证明非HTTP链接子身份与参数不变、HTTP则拒绝，顺序/内容变化也测试通过。
+
+**“非HTTP身份不变”须限义**：同一core和同一库存，仅改http_link_inputs配置时，非HTTP链接子身份不变；核心重编core_sha256、128×预算策略或整个SDK目录实际文件变化仍改变完整key。目录库存原本包括oldnames/iphlpapi/libresolv，不能因此宣称这些文件物理变化永不影响非HTTP缓存，也不能声称23B旧产物identity与23C字节相同。
+
+Windows/WSL1C及macOSHTTP每组6条实际CLI完整：plain→base miss→repeat hit→HTTP归档未用成员变体miss→repeat hit→原归档/原核心恢复hit。build exit0和runtime exit3/HTTP_TIMEOUT分别记录，属于**链接/运行预期错误语义闭环，不是网络请求200成功**；macOS超时对端本地受控，非公网。Windows/WSL后来TLS-cancel批有限HTTP200、timeout、peer-close、nonce取消和close/server-drain外部行为补充了实际成功请求，不能外推全pass/O或macOS同样场景。归档变体miss若同时重编core存在混杂，需原core恢复hit佐证，不能归因只由某一个材料字段造成。
+
+### macOS导入、性能与CI门禁
+
+独立逐文件大小/SHA核对：HTTP49368495594 **75**、semantics49413057871 **290**、128×49457157655 **346**、perf49492151195 **675**条manifest/receipt登记文件均匹配。run.json分别对应真实HEAD，不把不同run/core身份合并为一个构建；当前HEAD晚于runner但产品/探针差异已按提交核对。公开[49492151195](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/49492151195)和[49457157655](https://github.com/Programming-Language-Xiao/Xiao/actions/runs/49457157655)页面显示success、557ba06/59a7699、两job及artifact，与归档相符。未下载ZIP重算其API digest，不称CI attestation/签名已验证。
+
+perf49492151195记录30个实际CLI缓存冷构建：3源×plain/三pass×5，各自新cwd/空产品缓存；成功必须exit/output/identity128×/正计数/cache miss/IR匹配，失败立即终止complete。核验脚本逐行对case record、分组5次、预算/计数/缓存与calibration一致。三passcondition/sub/arithmetic墙钟中位约15.80/15.85/16.00s，最大16.70s；采样树RSS最大约389.8MiB。**没有清OS页缓存**，plain额外emit IR，观察IR快照/gzip及ps监控有扰动，不能当纯pass耗时或正式吞吐测量。
+
+time -l用0/64/128MiB逐页分配校准，原maxresident差量与字节尺度1匹配；ps自身RSS KiB另乘1024，不能两者混用。请求50ms采样，实际全记录最大间隔约0.28754s；共享页重复计入树sum，短命子进程可能漏采，time/树sum也非同一统计定义。方法披露诚实，采样峰值是下界，不可签整个编译器瞬时RSS≤1GiB。30次仅当前代表语料，不覆盖macOS对抗/深CFG或运行时内存/预热/吞吐。
+
+workflow product-arm64 needs macos-arm64 + if:always()只是延后调度以限制容量；前job失败也仍可运行产品，不代表前job已通过，整workflow会保留失败job。两者使用独立runner/身份，不能推断共用物料或按需要自动放宽。finalize现在require-http/semantics/perf全部显式传入，缺文件/complete非true导致失败并保留partial；老调用不带require允许旧证据缺新增组件，须看required字段，不用旧verdict代替新版退出门槛。
+
+**新增C1 / medium / 证据门禁不足**：probe-macos-semantics只要求非control的bcf+fla/三pass失败为007及三个指定stage，不要求该格最终必须成功；因此已成功语料若回归为budget-throttled/ir-growth仍可complete，且不执行该格运行/cache。不是接受任意错误，008仍仅control含SUB零生效；拒绝也保持旧EXE/无成功缓存、不能repeat，故无产品失败关闭绕过。finalize仅相信complete，**无法单凭该语义门槛发现所有成功→预算拒绝回归**。当前perf步骤独立强制三种三pass成功，能覆盖此次部分缺口，但不是语义矩阵每格成功判据。建议冻结source/pass/policy对应期望结果或要求成功必选格/最小计数，其余预算拒绝单列。阻断“完整语义矩阵全绿”宣称，不阻止如实限域试验。
+
+### R4新增证据与未覆盖
+
+实际材料cache/fault证据较首轮显著前进：Windows/WSLRuntime未用成员变体成功miss/恢复hit；Windows固定clang/linker配套变体及接纳manifest后的crash/registration/非法IR实际CLI，坏CRT链接、锁定输出/目录失败、残留staging、双CLI同路径记录。非法IR导致opt abort实际映射005，不能擅写006；并发缓存路径成功不等于冷构建竞争/精确发布阶段kill，未系统追踪backend调用则不能声称“直接观测后端未调用”。核心重编、变体身份和原核心恢复必须一起审阅，complete是脚本结束而非每类别都成功。
+
+RTTI/EH matrix与候选原始回执相符：WindowsRTTI-off实际success，不是ABI必失败；EH-off真实异常TU编译失败，无DLL→load not_run；WSLRTTI-on接纳配套manifest后004，ABI0首次有RTTI混杂、追加ABI0+noRTTI真实旧string ABI未解析符号另列。不能把EH build failed充作真实EH载入拒绝，也不能从WSL两种符号推断全CRT/ABI平台类别。macOS1B依旧只有设计，当前HTTP/128×成功不填补该矩阵。
+
+公开CLI requestedCapabilities只按--allow-environment给DEFAULT0x7f加0x80，无crypto0x100授权开关；实际TLS plain记录X06-RUNTIME-026/build、无握手，与源码能力边界一致。**not_run理由属实但仍是退出条件缺口**，不得当证书失败或TLS安全已证。未来授权入口需独立产品批准；不可用直接协议或未混淆Rust内部TLS测试冒充混淆CLI覆盖。Windows/WSL有限nonce取消、EOF、40轮close、server reply/discard/exit-cleanup是外部观察，内部全资源计数归零仅未混淆Rust补充；macOS本批新增取消/close/drain仍未实测。证书不受信模板墙钟混杂也已披露，未来需隔离有效期因素。
+
+### 结论与剩余阻断
+
+R1/R6/R9/R10保持closed。R2部分关闭，HTTP及三平台成功/库存/材料证据前进但非完整递归/动态依赖、全物料cache矩阵；R3仅受信本地/TOCTOU接受，128×没有扩域；R4从remains更新为partially_closed，实质新增证据可承认，完整故障/事务/跨平台仍缺；R5 remains（236/282来源不可证、签收0/282、签名许可闭包未完成）。R7部分关闭，已新增manifest-root、系统install-name、host targets、顶层唯一、多文档逐份检查，首轮具体前缀/嵌套/非系统路径漏洞已收紧；仍是SDK有限结构而非全TAPI/YAML/实际dylib闭包。R8部分关闭，已消除重复reject_native读取、父buffer递归保留及clean/spaced复制，1MiB文本/16384 tokens/4096引用上界真实；原生输入Vec、协作deadline与完整编译器峰值证明仍需计量，不应重复声称旧重复读取问题还存在。
+
+本轮无新确认的高危产品绕过；新C1中危是探针回归识别边界。未完成：实际CLI TLS成功/证书/SAN/不受信链及TLS取消，>64MiB真实拒绝，macOS对抗/深CFG，EH真实加载/unwind、macOS1B、精确publish kill/断电、完整材料cache/fault及生命周期，来源/许可/签名/信任根与具名最终责任人签收。此次独立复审不再是“完全未执行”，但只能签本报告限域观察，不代法律/发布签收，也不自动移除证据原件中的历史pending。
+
+**verdict=restricted_23c_continuation_23d_documentation_only**：可并行准备23D限域文档/示例并继续23C补证，不能宣称23C完整退出；23E最终验收/发布仍阻断。full_23b_acceptance=false、full_23c_acceptance=false、release_authorized=false。建议优先修C1成功必选格、明确TLS可授权验证路径并补macOS1B/精确事务与硬边界，再谈23E；128×数值合规不等于性能/安全/来源全面合格。

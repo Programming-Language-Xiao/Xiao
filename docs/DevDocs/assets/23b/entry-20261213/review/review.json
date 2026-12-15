@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "batch": "23B-REVIEW",
-  "date": "2026-12-14",
+  "batch": "23B/23C-REVIEW",
+  "date": "2026-12-15",
   "reviewer": "Independent Codex review session; not legal or release signatory",
-  "reviewed_head": "9186704dce6932cbab617e32b39d52097c9c6a87",
-  "verdict": "restricted_handoff_to_23c",
+  "reviewed_head": "3545b3595f3fbe57c8ae1e1853cde65eae9106f5",
+  "verdict": "restricted_23c_continuation_23d_documentation_only",
   "full_23b_acceptance": false,
   "release_authorized": false,
   "product_files_modified": false,
@@ -38,7 +38,7 @@
       "blocks": "complete_cache_and_release_acceptance",
       "original_fields_basis": "dc030c73de1c7fe6f48a68c5eb88188da77d92ff",
       "status": "partially_closed",
-      "assessment": "Three-platform limited real CLI evidence now includes final macOS code; direct/search/startup content binding verified in scope. Complete dependency/material cache and accepted-identity product fault matrices still missing.",
+      "assessment": "Conditional HTTP link inputs are actual-content bound and reread before publish; three-platform HTTP archive miss/hit/restoration now evidenced. Entire dependency/material matrix and macOS 1B still incomplete.",
       "residual_severity": "high",
       "current_blocks": [
         "full_23b_acceptance",
@@ -57,7 +57,7 @@
       "blocks": "distribution_security_acceptance",
       "original_fields_basis": "dc030c73de1c7fe6f48a68c5eb88188da77d92ff",
       "status": "partially_closed",
-      "assessment": "Trusted-local acceptance unchanged; path proof is best effort and rustc probe is not itself pinned by the observer manifest. No unconditional distribution claim.",
+      "assessment": "Trusted-local acceptance only; TOCTOU and non-pinned rustc binary residual unchanged; 128x approval does not broaden threat model.",
       "acceptance": "r3-acceptance.json",
       "accepted_by": "星崽（发布责任人，经本会话转达）",
       "acceptance_verified_not_cosigned": true,
@@ -76,8 +76,8 @@
       "impact": "partial evidence cannot justify full acceptance",
       "blocks": "full_23b_acceptance",
       "original_fields_basis": "dc030c73de1c7fe6f48a68c5eb88188da77d92ff",
-      "status": "remains",
-      "assessment": "No new complete accepted-identity product fault or material cache matrix; historical successes do not validate tightened current pipeline.",
+      "status": "partially_closed",
+      "assessment": "Substantial real paired-material/cache, accepted-manifest plugin faults, WSL RTTI and isolated dual ABI load failures, finite HTTP cancel/close and macOS performance now evidenced. EH actual loading, macOS 1B, precise publish kill/power loss, TLS actual CLI and full matrices still missing.",
       "current_blocks": [
         "full_23b_acceptance"
       ]
@@ -93,7 +93,7 @@
       "blocks": "release_pending_final_source_review",
       "original_fields_basis": "dc030c73de1c7fe6f48a68c5eb88188da77d92ff",
       "status": "remains",
-      "assessment": "236/282 unproven, provenance signoffs 0/282; R3 acceptance does not extend provenance or release authorization.",
+      "assessment": "236/282 provenance unproven and final licensing/signature closure remains; performance acceptance is not source/release acceptance.",
       "current_blocks": [
         "release_pending_final_source_review"
       ]
@@ -128,7 +128,7 @@
         "TAPI_boundary_acceptance",
         "full_23b_acceptance"
       ],
-      "assessment": "Real SDK TAPI inputs pass current structural checks and final product linking on macOS. Constructed invalid schema acceptance and unbound system dylib residual remain; not a full TAPI schema/closure proof."
+      "assessment": "Manifest-root/system-install-name/host-target/top-level uniqueness/multidocument/text-size checks now remove earlier concrete nested/prefix/root bypasses; real SDK works. Limited schema, not full TAPI/YAML or actual system dylib hash closure."
     },
     {
       "id": "R8",
@@ -141,7 +141,7 @@
       "blocks": [
         "resource_boundary_acceptance"
       ],
-      "assessment": "Final macOS inventory workload and 30 resource tests pass; bounded inventory proved usable for this host. Whole-input Vec, repeated reject_native read, parser memory amplification and cooperative deadline remain unclosed."
+      "assessment": "Native validation uses the already read bytes, parent buffers dropped before recursion, text <=1MiB and borrowed bounded tokens remove reported repeated-read/parser amplification. Whole-input native Vec and cooperative deadline/actual compiler RSS upper-bound proof remain unclosed; sampled performance is finite evidence only."
     },
     {
       "id": "R9",
@@ -184,30 +184,19 @@
     }
   },
   "not_covered": [
-    "complete material-change successful cache miss matrix",
-    "accepted-identity fault plugin product end-to-end matrix",
-    "real per-class ABI/CRT/RTTI/EH failure loads",
-    "macOS upstream-vs-observer IR equivalence",
-    "SUB-active equivalence and final machine-code acceptance criteria",
-    "concurrent/interrupted/power-loss publication",
-    "full HTTP/TLS/cancellation/drain/close resource semantics",
-    "formal 23C cold-build performance thresholds",
-    "release signing trust roots and complete license/dependency closure",
-    "actual resolved argv/content/cache identity end-to-end matrix",
-    "independent macOS budget fixture memory-path result",
-    "full matrix/multipass/macOS on 2c7fc8eb",
-    "validated TAPI schema/host/install-name admission",
-    "bounded recursive inventory and script processing",
-    "full Apple TAPI schema/SDK validation",
-    "absolute script references constrained to manifest roots",
-    "all-material cache/fault matrix after link-plan change",
-    "formal performance threshold and complete dependency/license closure",
-    "whole-compiler RSS/identity parsing amplification bound",
-    "full material-change cache and accepted-identity end-to-end faults",
-    "strict TAPI schema and system dylib content closure"
+    "Actual public CLI TLS success, certificate/SAN/untrusted-chain failures and TLS cancellation races",
+    "Real >64MiB CLI failure (unit boundary exists)",
+    "macOS adversarial/deep CFG performance",
+    "Actual EH load/unwind negative cases and full CRT/platform ABI matrix",
+    "macOS 1B material and accepted-identity fault/transaction matrix",
+    "Exact publication kill boundaries and power loss recovery",
+    "Full dependency/provenance/license/signature trust-root closure",
+    "Whole-compiler hard RSS/identity processing time proof",
+    "Full semantic/resource lifecycle matrix and final machine-code effectiveness criteria",
+    "Named legal/release signoffs; this review is not those approvals"
   ],
-  "independent_checks": "logs/final-verification.json",
-  "input_inventory": "logs/final-verification.json",
+  "independent_checks": "logs/23c-verification.json",
+  "input_inventory": "logs/23c-verification.json",
   "report": "README.md",
   "history": [
     {
@@ -1328,42 +1317,416 @@
           ]
         }
       ]
+    },
+    {
+      "schema_version": 1,
+      "batch": "23B-REVIEW",
+      "date": "2026-12-14",
+      "reviewer": "Independent Codex review session; not legal or release signatory",
+      "reviewed_head": "9186704dce6932cbab617e32b39d52097c9c6a87",
+      "verdict": "restricted_handoff_to_23c",
+      "full_23b_acceptance": false,
+      "release_authorized": false,
+      "product_files_modified": false,
+      "commit_or_push": false,
+      "observation_delta": "static review found observation-only changes; limited Windows/Linux IR equivalence; not universal proof",
+      "findings": [
+        {
+          "id": "R1",
+          "severity": "medium",
+          "type": "confirmed_implementation_defect",
+          "location": "core/rust/crates/xiao-codegen-llvm/src/obfuscation.rs:571",
+          "condition": "successful EXE publication followed by auxiliary IR write error",
+          "minimal_repro": "successful FLA sample with --emit-llvm pointing to an existing directory",
+          "impact": "silent partial success and possible incomplete auxiliary file",
+          "reproduced_this_session": false,
+          "blocks": "full_23b_acceptance",
+          "original_fields_basis": "dc030c73de1c7fe6f48a68c5eb88188da77d92ff",
+          "status": "closed",
+          "assessment": "Three-layer OBF-009 pre-tool rejection; post-publication auxiliary write removed. Invalid IR/config may fail earlier; no tool/publish fallback. Backend test covers helper, public call graph checked statically.",
+          "current_blocks": []
+        },
+        {
+          "id": "R2",
+          "severity": "high",
+          "type": "conditional_identity_gap",
+          "location": "core/rust/crates/xiao-codegen-llvm/src/obfuscation/tools.rs:link_identity",
+          "condition": "named library or SDK/CRT input changes outside pinned file manifest",
+          "minimal_repro": "change resolved -l library contents with same name and otherwise same inputs; check identity/cache",
+          "impact": "identity may omit actual link content and reuse old EXE",
+          "reproduced_this_session": false,
+          "blocks": "complete_cache_and_release_acceptance",
+          "original_fields_basis": "dc030c73de1c7fe6f48a68c5eb88188da77d92ff",
+          "status": "partially_closed",
+          "assessment": "Three-platform limited real CLI evidence now includes final macOS code; direct/search/startup content binding verified in scope. Complete dependency/material cache and accepted-identity product fault matrices still missing.",
+          "residual_severity": "high",
+          "current_blocks": [
+            "full_23b_acceptance",
+            "complete_dependency_closure"
+          ]
+        },
+        {
+          "id": "R3",
+          "severity": "high",
+          "type": "conditional_supply_chain_gap",
+          "location": "preflight/path-based tool invocation and runtime link inputs",
+          "condition": "attacker or concurrent process can mutate tool/dependency/input paths during build",
+          "minimal_repro": "replace after first hash, restore before final hash",
+          "impact": "recorded identity need not describe executed or linked bytes",
+          "reproduced_this_session": false,
+          "blocks": "distribution_security_acceptance",
+          "original_fields_basis": "dc030c73de1c7fe6f48a68c5eb88188da77d92ff",
+          "status": "partially_closed",
+          "assessment": "Trusted-local acceptance unchanged; path proof is best effort and rustc probe is not itself pinned by the observer manifest. No unconditional distribution claim.",
+          "acceptance": "r3-acceptance.json",
+          "accepted_by": "星崽（发布责任人，经本会话转达）",
+          "acceptance_verified_not_cosigned": true,
+          "residual_severity": "high",
+          "current_blocks": [
+            "untrusted_remote_multitenant_deployment",
+            "unconditional_distribution_security_acceptance"
+          ]
+        },
+        {
+          "id": "R4",
+          "severity": "medium",
+          "type": "evidence_gap",
+          "condition": "claims of complete product fault/cache matrix",
+          "minimal_repro": "inspect accepted-identity fault-plugin coverage and material cache records",
+          "impact": "partial evidence cannot justify full acceptance",
+          "blocks": "full_23b_acceptance",
+          "original_fields_basis": "dc030c73de1c7fe6f48a68c5eb88188da77d92ff",
+          "status": "remains",
+          "assessment": "No new complete accepted-identity product fault or material cache matrix; historical successes do not validate tightened current pipeline.",
+          "current_blocks": [
+            "full_23b_acceptance"
+          ]
+        },
+        {
+          "id": "R5",
+          "severity": "high",
+          "type": "accepted_residual_source_risk",
+          "unproven_files": 236,
+          "total_files": 282,
+          "provenance_signoffs": 0,
+          "acceptance_scope": "fixed 23B isolated candidate only",
+          "blocks": "release_pending_final_source_review",
+          "original_fields_basis": "dc030c73de1c7fe6f48a68c5eb88188da77d92ff",
+          "status": "remains",
+          "assessment": "236/282 unproven, provenance signoffs 0/282; R3 acceptance does not extend provenance or release authorization.",
+          "current_blocks": [
+            "release_pending_final_source_review"
+          ]
+        },
+        {
+          "id": "R6",
+          "status": "closed",
+          "severity": "high",
+          "type": "confirmed_link_resolution_semantic_mismatch",
+          "location": "obfuscation/inputs.rs::resolve_library; link_text.rs::visit",
+          "condition": "GNU script -lNAME with earlier directory archive and later directory shared library",
+          "minimal_repro": "review/logs/23b2-link-search.py uses pinned lld and harmless temporary files; trace selects A/libreview.a, binder global .so tier selects B/libreview.so",
+          "impact": "per-reference binding does not describe actual linker selection; recursive dependencies in the actually chosen alternative script need not be bound. Directory byte inventory mitigates direct file changes but does not repair recursive selection semantics.",
+          "reproduced_this_session": true,
+          "product_cache_attack_reproduced": false,
+          "blocks": [
+            "complete_R2_acceptance",
+            "full_23b_acceptance"
+          ],
+          "assessment": "Per-directory resolver, fixed lld trace and link-plan normalization now agree; search roots are reintroduced only from manifest and actual linker is fixed."
+        },
+        {
+          "id": "R7",
+          "status": "partially_closed",
+          "severity": "medium",
+          "type": "tapi_admission_validation_gap",
+          "location": "obfuscation/link_text.rs::visit",
+          "condition": "any input bytes begin with --- !tapi-tbd, regardless of host, extension, schema or install-name",
+          "minimal_repro": "static branch accepts --- !tapi-tbdNOT_A_SCHEMA followed by arbitrary text; bind does not invoke a TAPI parser",
+          "impact": "unvalidated text skips strict GNU grammar and is labelled system dylib residual. Actual linker may reject malformed text; successful non-TAPI publication not demonstrated.",
+          "blocks": [
+            "TAPI_boundary_acceptance",
+            "full_23b_acceptance"
+          ],
+          "assessment": "Real SDK TAPI inputs pass current structural checks and final product linking on macOS. Constructed invalid schema acceptance and unbound system dylib residual remain; not a full TAPI schema/closure proof."
+        },
+        {
+          "id": "R8",
+          "status": "partially_closed",
+          "severity": "medium",
+          "type": "unbounded_inventory_work",
+          "location": "obfuscation/inputs.rs::collect_directory; link_text.rs::visit",
+          "condition": "large/deep directory or large/repeatedly referenced script graph; symlink referenced directly may resolve outside roots",
+          "impact": "recursive hashing/read/parse has no deadline/byte/entry/depth budget for inventory and no global script-node budget; 300s deadline checked only after work, not an interruptible guarantee. symlink dirs are skipped from inventory; selected files are hashed separately.",
+          "blocks": [
+            "resource_boundary_acceptance"
+          ],
+          "assessment": "Final macOS inventory workload and 30 resource tests pass; bounded inventory proved usable for this host. Whole-input Vec, repeated reject_native read, parser memory amplification and cooperative deadline remain unclosed."
+        },
+        {
+          "id": "R9",
+          "status": "closed",
+          "severity": "low",
+          "type": "rustc_probe_parser_ambiguity",
+          "location": "cli/ts/src/platform/native-libraries.ts::parseNativeLibraries",
+          "condition": "first occurrence of native-static-libs: is inside unrelated text or there are multiple conflicting marker lines",
+          "impact": "unanchored find accepts first token-valid marker; no proof marker is canonical rustc note. Empty list and unsafe tokens reject. Trusted-local rustc mitigates risk; not arbitrary argv injection.",
+          "blocks": [],
+          "assessment": "Exactly one anchored canonical note, token whitelist, cleaned errors and temporary cleanup; rustc version text enters identity. Rustc binary provenance remains outside observer manifest."
+        }
+      ],
+      "platform_matrix": {
+        "windows": {
+          "plain": 12,
+          "obfuscated_success": 31,
+          "zero_effect_rejected": 48,
+          "budget_rejected": 5,
+          "full_matrix_entry": "core/driver; separate limited actual CLI evidence"
+        },
+        "linux": {
+          "plain": 12,
+          "obfuscated_success": 31,
+          "zero_effect_rejected": 48,
+          "budget_rejected": 5,
+          "full_matrix_entry": "protocol/driver"
+        },
+        "macos": {
+          "plain": 12,
+          "obfuscated_success": 27,
+          "zero_effect_rejected": 48,
+          "budget_rejected": 9,
+          "full_matrix_entry": "actual CLI",
+          "additional_checks": 9,
+          "run": "49156803838",
+          "attempt": 1,
+          "head": "044c464e662967584a353de8213a38ee9dcb8c38",
+          "job_id": 151216164069
+        }
+      },
+      "not_covered": [
+        "complete material-change successful cache miss matrix",
+        "accepted-identity fault plugin product end-to-end matrix",
+        "real per-class ABI/CRT/RTTI/EH failure loads",
+        "macOS upstream-vs-observer IR equivalence",
+        "SUB-active equivalence and final machine-code acceptance criteria",
+        "concurrent/interrupted/power-loss publication",
+        "full HTTP/TLS/cancellation/drain/close resource semantics",
+        "formal 23C cold-build performance thresholds",
+        "release signing trust roots and complete license/dependency closure",
+        "actual resolved argv/content/cache identity end-to-end matrix",
+        "independent macOS budget fixture memory-path result",
+        "full matrix/multipass/macOS on 2c7fc8eb",
+        "validated TAPI schema/host/install-name admission",
+        "bounded recursive inventory and script processing",
+        "full Apple TAPI schema/SDK validation",
+        "absolute script references constrained to manifest roots",
+        "all-material cache/fault matrix after link-plan change",
+        "formal performance threshold and complete dependency/license closure",
+        "whole-compiler RSS/identity parsing amplification bound",
+        "full material-change cache and accepted-identity end-to-end faults",
+        "strict TAPI schema and system dylib content closure"
+      ],
+      "independent_checks": "logs/final-verification.json",
+      "input_inventory": "logs/final-verification.json",
+      "report": "README.md",
+      "reviewed_commits": [
+        "1eb60fcc8a008c294c1c2c9e692e53194d8865c9",
+        "9dfe8a677a90dae4c588245407e170173be9565c",
+        "9186704dce6932cbab617e32b39d52097c9c6a87"
+      ],
+      "platform_matrix_basis": "Historical pre-remediation evidence only; not newly validated on cf32c3dd",
+      "reassessment_tests": {
+        "windows_codegen_obfuscation": {
+          "passed": 29,
+          "ignored": 2,
+          "log": "logs/final-codegen.log"
+        },
+        "macos_archived_resource_tests": {
+          "passed": 30,
+          "ignored": 2
+        }
+      },
+      "macos_new_run": {
+        "run": "49233884665",
+        "code_head": "9dfe8a677a90dae4c588245407e170173be9565c",
+        "status": "success",
+        "jobs": [
+          {
+            "name": "macos-arm64",
+            "id": 151463999888,
+            "conclusion": "success"
+          },
+          {
+            "name": "product-arm64",
+            "id": 151464000284,
+            "conclusion": "success"
+          }
+        ],
+        "counted_as_limited_product_pass": true,
+        "release_ready": false
+      },
+      "budget_fixture_review": {
+        "commit": "cf32c3ddf38f1a3ad0983389777fa5b0ffab610c",
+        "status": "minimal_test_only_residency_change",
+        "limit_or_assertion_or_exit_code_changed": false,
+        "windows_budget_test_passed": true,
+        "macos_pass_claimed": false,
+        "caveat": "OBF-007 assertion combines timeout and memory; per-platform memory-path evidence still needed"
+      },
+      "current_cli_quick_evidence": {
+        "windows-23b2-quick2.json": {
+          "sha256": "f46dd71e4cb2d5cdc9e9799205c5f6c6155ce7fd1782aee2031473d9c6536710",
+          "assertions_consistent": true,
+          "rows": 17,
+          "core_sha256": "2bce227d5285971e806579d1e663d109a577e982d1d06bc774e1cf5520a5693b",
+          "runtime_sha256": "359d8ba88fb7e11217b48f01e64519f5c6ea202e87cadf72f0df4b3ef993708e"
+        },
+        "windows-23b2-quick3.json": {
+          "sha256": "edbc9dce7017a5b8a2b25e1584f26cd6369578e1f9dc4527155a109e369f0d4f",
+          "assertions_consistent": true,
+          "rows": 17,
+          "core_sha256": "86b1981c503ff5aeceeb8e6d0ca59bd75454e2a4894047797e70f645a1cdd7e5",
+          "runtime_sha256": "359d8ba88fb7e11217b48f01e64519f5c6ea202e87cadf72f0df4b3ef993708e"
+        },
+        "linux-23b2-quick2.json": {
+          "sha256": "35550f3b1192740a8fb6aaf7d84c711aab34623f22e1c428fcdf79d9e79212fd",
+          "assertions_consistent": true,
+          "rows": 17,
+          "core_sha256": "fc373127785166d7b6ee62532bd3212c3b22002934cc7605b965decf67bdeb2f",
+          "runtime_sha256": "f48d50cfc50aa589ef3412a371612b92d0db252a9aa3bef3acca5ca88a4db64b"
+        },
+        "linux_identity": {
+          "sha256": "bb766fb4cc9ff569c4504362137b04b219f5dd92c034dbdc3efe0b3d19915fca",
+          "startup_counts": [
+            3,
+            2
+          ],
+          "recursive_reference_records_present": true,
+          "scope": "archived excerpt, not independently re-read original executable"
+        }
+      },
+      "current_7008_checks": {
+        "windows-link-plan-fix-quick.json": {
+          "sha256": "05dbb3f84683655b6c8cc9ed162426c5a3b8e2bbfbede9d406245f64b71dea4b",
+          "rows": 17,
+          "complete": true,
+          "three_sample_fla": true,
+          "seed_cache_assertions": true
+        },
+        "linux-link-plan-fix-quick.json": {
+          "sha256": "711d48961331c095728b07573202866b2baf3bda475598ddf56d1903e34a81b7",
+          "rows": 17,
+          "complete": true,
+          "three_sample_fla": true,
+          "seed_cache_assertions": true
+        },
+        "lld_trace": {
+          "sha256": "53a512e15fe64cd85812428e78ab3ec7632ca838973722b7d48001f25dc83bf4",
+          "binder_and_lld_select_first_directory_archive": true,
+          "ignored_by_default": true
+        },
+        "debug_budget": {
+          "windows-link-plan-fix-debug-budget.json": true,
+          "linux-link-plan-fix-debug-budget.json": true
+        }
+      },
+      "new_findings": [
+        {
+          "id": "R10",
+          "severity": "medium",
+          "status": "closed",
+          "type": "identity_budget_diagnostic_loss",
+          "condition": "collect_directory maps Budget::node failure through io::Error to OBF-003/link-directory-read",
+          "impact": "entry-count/deadline exhaustion during enumeration loses the promised OBF-007 budget diagnostic; build still fails closed",
+          "blocks": [
+            "budget_error_semantics_acceptance"
+          ],
+          "assessment": "Budget::node now propagated directly; exact OBF-007/identity-resource-budget assertions for zero-node and expired deadline independently rerun and pass.",
+          "current_blocks": []
+        }
+      ],
+      "reviewed_code_head": "9dfe8a677a90dae4c588245407e170173be9565c",
+      "evidence_commit": "9186704dce6932cbab617e32b39d52097c9c6a87",
+      "finding_statuses": {
+        "R1": "closed",
+        "R2": "partially_closed",
+        "R3": "partially_closed",
+        "R4": "remains",
+        "R5": "remains",
+        "R6": "closed",
+        "R7": "partially_closed",
+        "R8": "partially_closed",
+        "R9": "closed",
+        "R10": "closed"
+      },
+      "final_evidence_checks": {
+        "macos": {
+          "rows": 107,
+          "distribution": {
+            "X11-CLI-OBF-009": 2,
+            "exit0": 44,
+            "X11-CLI-OBF-008": 49,
+            "X11-CLI-OBF-007": 10,
+            "X11-CLI-OBF-002": 1,
+            "X11-CLI-OBF-003": 1
+          },
+          "sha256": "e98ea9736878afd494149e7453ba7ac1ffc8c4b5741ed9ee12a6a7dd863d5cad",
+          "all_success_and_rejection_assertions_consistent": true,
+          "core_sha256": "a8efe0cb422a3a07c7ee1ddf92a2df411dc52ae15a3842f1acf11d4c8e7a974e"
+        },
+        "windows": {
+          "rows": 17,
+          "distribution": {
+            "X11-CLI-OBF-009": 2,
+            "exit0": 11,
+            "X11-CLI-OBF-002": 1,
+            "X11-CLI-OBF-003": 1,
+            "X11-CLI-OBF-008": 1,
+            "X11-CLI-OBF-007": 1
+          },
+          "sha256": "ccfc52f791a6ecda1db1b74e6243362fd756417c29f4d983aa2944a544461ade",
+          "all_success_and_rejection_assertions_consistent": true,
+          "core_sha256": "ab2765518469420eec047148dfca86b83c0697c382a2048240237e616a847025"
+        },
+        "linux": {
+          "rows": 17,
+          "distribution": {
+            "X11-CLI-OBF-009": 2,
+            "exit0": 11,
+            "X11-CLI-OBF-002": 1,
+            "X11-CLI-OBF-003": 1,
+            "X11-CLI-OBF-008": 1,
+            "X11-CLI-OBF-007": 1
+          },
+          "sha256": "7c57cb884f1d9ee7b89fc14cb1723c2615b60e3d4e76eed5c1c52d2f6ec2368e",
+          "all_success_and_rejection_assertions_consistent": true,
+          "core_sha256": "9b8eb26a6dbe55a6aff058227d4ab17703583e47850efa8eb5bb789c8d4c3bc6"
+        }
+      }
     }
   ],
   "reviewed_commits": [
-    "1eb60fcc8a008c294c1c2c9e692e53194d8865c9",
-    "9dfe8a677a90dae4c588245407e170173be9565c",
-    "9186704dce6932cbab617e32b39d52097c9c6a87"
+    "e6ab3ed7",
+    "2b1408ac",
+    "f2da4433",
+    "59a7699e",
+    "557ba067",
+    "3545b3595f3fbe57c8ae1e1853cde65eae9106f5"
   ],
   "platform_matrix_basis": "Historical pre-remediation evidence only; not newly validated on cf32c3dd",
   "reassessment_tests": {
     "windows_codegen_obfuscation": {
-      "passed": 29,
-      "ignored": 2,
-      "log": "logs/final-codegen.log"
-    },
-    "macos_archived_resource_tests": {
-      "passed": 30,
-      "ignored": 2
+      "passed": 37,
+      "ignored": 3,
+      "log": "logs/23c-codegen.log"
     }
   },
   "macos_new_run": {
-    "run": "49233884665",
-    "code_head": "9dfe8a677a90dae4c588245407e170173be9565c",
+    "run": "49492151195",
+    "head": "557ba067d446974e177456e84d4675d17b33155e",
     "status": "success",
-    "jobs": [
-      {
-        "name": "macos-arm64",
-        "id": 151463999888,
-        "conclusion": "success"
-      },
-      {
-        "name": "product-arm64",
-        "id": 151464000284,
-        "conclusion": "success"
-      }
-    ],
-    "counted_as_limited_product_pass": true,
+    "cold_builds": 30,
+    "scope": "three sources x plain/triple x five cache-cold trials; not adversarial matrix",
     "release_ready": false
   },
   "budget_fixture_review": {
@@ -1444,21 +1807,35 @@
       ],
       "assessment": "Budget::node now propagated directly; exact OBF-007/identity-resource-budget assertions for zero-node and expired deadline independently rerun and pass.",
       "current_blocks": []
+    },
+    {
+      "id": "C1",
+      "severity": "medium",
+      "status": "remains",
+      "type": "semantic_probe_accepts_budget_regression",
+      "location": "23c/entry-20261215/macos-semantics/probe-macos-semantics.py::validate_rejection",
+      "condition": "non-control bcf+fla or triple changes from success to OBF-007 with one of three allowed stages",
+      "impact": "probe may still complete without that cell semantics/cache evidence; finalizer relies on complete rather than required successful cell counts",
+      "blocks": [
+        "claim_of_full_semantic_matrix_acceptance"
+      ],
+      "recommendation": "Freeze expected outcome per source/pass/policy or require explicit successful triple coverage separately; keep budget refusal as refusal."
     }
   ],
-  "reviewed_code_head": "9dfe8a677a90dae4c588245407e170173be9565c",
-  "evidence_commit": "9186704dce6932cbab617e32b39d52097c9c6a87",
+  "reviewed_code_head": "2b1408ac (128x policy); e6ab3ed7 (HTTP inputs)",
+  "evidence_commit": "3545b3595f3fbe57c8ae1e1853cde65eae9106f5",
   "finding_statuses": {
     "R1": "closed",
     "R2": "partially_closed",
     "R3": "partially_closed",
-    "R4": "remains",
+    "R4": "partially_closed",
     "R5": "remains",
     "R6": "closed",
     "R7": "partially_closed",
     "R8": "partially_closed",
     "R9": "closed",
-    "R10": "closed"
+    "R10": "closed",
+    "C1": "remains"
   },
   "final_evidence_checks": {
     "macos": {
@@ -1503,5 +1880,19 @@
       "all_success_and_rejection_assertions_consistent": true,
       "core_sha256": "9b8eb26a6dbe55a6aff058227d4ab17703583e47850efa8eb5bb789c8d4c3bc6"
     }
+  },
+  "full_23c_acceptance": false,
+  "approval_review": {
+    "record": "../../../23c/entry-20261215/perf/threshold-approval.json",
+    "proposal_sha256_matches": true,
+    "quote": "接受128膨胀",
+    "authorization_basis": "User relays 星崽 written acceptance in this session; reviewer verifies consistency, does not cosign",
+    "scope": "fixed trusted-local 23B/23C candidate compilation tests only",
+    "release_authorized": false
+  },
+  "stage_decision": {
+    "23D": "documentation/example preparation in verified scope may proceed while 23C gaps remain; not full stage acceptance",
+    "23E": "blocked",
+    "23C": "continue targeted remediation and missing evidence"
   }
 }

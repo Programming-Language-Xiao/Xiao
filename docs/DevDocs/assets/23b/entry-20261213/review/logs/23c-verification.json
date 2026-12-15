@@ -1,0 +1,309 @@
+{
+  "head": "3545b3595f3fbe57c8ae1e1853cde65eae9106f5",
+  "approval": {
+    "proposal_hash_matches": true,
+    "approval_sha256": "70a8f13919d9484ab08e93ee091b97d31f5bda0ed3809bb65d97a043a3785f1a",
+    "limits": {
+      "ir_growth_max": 128,
+      "ir_bytes_max": 67108864,
+      "build_seconds_max": 300,
+      "compiler_process_rss_bytes_max": 1073741824
+    },
+    "scope": "固定23B/23C候选，本地受信构建；无按pass/O自动例外"
+  },
+  "imports": {
+    "macos-http-49368495594": {
+      "files_verified": 75,
+      "run": "49368495594",
+      "head": "b06b46e0b1375ac19e078a5f9c96acf9bebe938c",
+      "verdict": {
+        "product_complete": true,
+        "real_opt_faults_complete": true,
+        "http_complete": true,
+        "http_required": true,
+        "all_required_probes_complete": true,
+        "release_ready": false,
+        "independent_review": "pending"
+      }
+    },
+    "macos-semantics-49413057871": {
+      "files_verified": 290,
+      "run": "49413057871",
+      "head": "756ec677215d973f9a474974b41f1815aa14fada",
+      "verdict": {
+        "product_complete": true,
+        "real_opt_faults_complete": true,
+        "http_complete": true,
+        "http_required": true,
+        "semantics_complete": true,
+        "semantics_required": true,
+        "all_required_probes_complete": true,
+        "release_ready": false,
+        "independent_review": "pending"
+      }
+    },
+    "macos-128-49457157655": {
+      "files_verified": 346,
+      "run": "49457157655",
+      "head": "59a7699eca417b06356b01e484aff950847fbfb8",
+      "verdict": {
+        "product_complete": true,
+        "real_opt_faults_complete": true,
+        "http_complete": true,
+        "http_required": true,
+        "semantics_complete": true,
+        "semantics_required": true,
+        "all_required_probes_complete": true,
+        "release_ready": false,
+        "independent_review": "pending"
+      },
+      "semantic_statuses": {
+        "success": 52,
+        "rejected": 4
+      },
+      "successful_triple_rows": 6
+    },
+    "macos-perf-49492151195": {
+      "files_verified": 675,
+      "run": "49492151195",
+      "head": "557ba067d446974e177456e84d4675d17b33155e",
+      "verdict": {
+        "product_complete": true,
+        "real_opt_faults_complete": true,
+        "http_complete": true,
+        "http_required": true,
+        "semantics_complete": true,
+        "semantics_required": true,
+        "perf_complete": true,
+        "perf_required": true,
+        "all_required_probes_complete": true,
+        "release_ready": false,
+        "independent_review": "pending"
+      },
+      "semantic_statuses": {
+        "success": 52,
+        "rejected": 4
+      },
+      "successful_triple_rows": 6
+    }
+  },
+  "overgrowth": {
+    "windows": {
+      "input_bytes": 498,
+      "canonical_obfuscated_bytes": 88422,
+      "reconstructed_final_bytes": 88490,
+      "growth": 177.69076305220884,
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size",
+      "startup_source_scope": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR"
+    },
+    "linux": {
+      "input_bytes": 502,
+      "canonical_obfuscated_bytes": 88424,
+      "reconstructed_final_bytes": 88492,
+      "growth": 176.27888446215138,
+      "code": "X11-CLI-OBF-007",
+      "stage": "ir-growth-or-size",
+      "startup_source_scope": "canonical observed obfuscated.ll plus main from embedded.ll or same-O plain CLI IR"
+    }
+  },
+  "perf": {
+    "('condition-no-else', ())": {
+      "n": 5,
+      "median_wall": 0.9141828329998134,
+      "max_wall": 1.0164382910002132,
+      "max_sampled_tree_rss": 117080064
+    },
+    "('condition-no-else', ('sub', 'bcf', 'fla'))": {
+      "n": 5,
+      "median_wall": 15.798654250000254,
+      "max_wall": 16.166952250000122,
+      "max_sampled_tree_rss": 403980288
+    },
+    "('sub-iterator', ())": {
+      "n": 5,
+      "median_wall": 0.9402424579998296,
+      "max_wall": 1.004843584000355,
+      "max_sampled_tree_rss": 121143296
+    },
+    "('sub-iterator', ('sub', 'bcf', 'fla'))": {
+      "n": 5,
+      "median_wall": 15.853120875000059,
+      "max_wall": 16.357753874999617,
+      "max_sampled_tree_rss": 405749760
+    },
+    "('arithmetic-iterator', ())": {
+      "n": 5,
+      "median_wall": 0.9540749170000709,
+      "max_wall": 1.013267915999677,
+      "max_sampled_tree_rss": 190889984
+    },
+    "('arithmetic-iterator', ('sub', 'bcf', 'fla'))": {
+      "n": 5,
+      "median_wall": 16.00411958299992,
+      "max_wall": 16.69535183300013,
+      "max_sampled_tree_rss": 408731648
+    }
+  },
+  "http": {
+    "windows": {
+      "records": 6,
+      "complete": true,
+      "statuses": [
+        {
+          "case": "plain",
+          "exit": 0,
+          "cache_hit": null
+        },
+        {
+          "case": "base",
+          "exit": 0,
+          "cache_hit": false
+        },
+        {
+          "case": "base-repeat",
+          "exit": 0,
+          "cache_hit": true
+        },
+        {
+          "case": "http-variant",
+          "exit": 0,
+          "cache_hit": false
+        },
+        {
+          "case": "http-repeat",
+          "exit": 0,
+          "cache_hit": true
+        },
+        {
+          "case": "restored",
+          "exit": 0,
+          "cache_hit": true
+        }
+      ]
+    },
+    "linux": {
+      "records": 6,
+      "complete": true,
+      "statuses": [
+        {
+          "case": "plain",
+          "exit": 0,
+          "cache_hit": null
+        },
+        {
+          "case": "base",
+          "exit": 0,
+          "cache_hit": false
+        },
+        {
+          "case": "base-repeat",
+          "exit": 0,
+          "cache_hit": true
+        },
+        {
+          "case": "http-variant",
+          "exit": 0,
+          "cache_hit": false
+        },
+        {
+          "case": "http-repeat",
+          "exit": 0,
+          "cache_hit": true
+        },
+        {
+          "case": "restored",
+          "exit": 0,
+          "cache_hit": true
+        }
+      ]
+    },
+    "macos": {
+      "records": 6,
+      "complete": true,
+      "statuses": [
+        {
+          "case": "plain",
+          "exit": 0,
+          "cache_hit": null
+        },
+        {
+          "case": "base",
+          "exit": 0,
+          "cache_hit": false
+        },
+        {
+          "case": "base-repeat",
+          "exit": 0,
+          "cache_hit": true
+        },
+        {
+          "case": "http-variant",
+          "exit": 0,
+          "cache_hit": false
+        },
+        {
+          "case": "http-repeat",
+          "exit": 0,
+          "cache_hit": true
+        },
+        {
+          "case": "restored",
+          "exit": 0,
+          "cache_hit": true
+        }
+      ]
+    }
+  },
+  "rtti": [
+    {
+      "platform": "windows",
+      "case": "eh-off",
+      "status": "not_run"
+    },
+    {
+      "platform": "windows",
+      "case": "rtti-off",
+      "status": "success"
+    },
+    {
+      "platform": "linux",
+      "case": "cxxabi0",
+      "status": "rejected"
+    },
+    {
+      "platform": "linux",
+      "case": "cxxabi0-nortti",
+      "status": "rejected"
+    },
+    {
+      "platform": "linux",
+      "case": "rtti-on",
+      "status": "rejected"
+    }
+  ],
+  "calibration": {
+    "scale": 1,
+    "raw_allocation_deltas_consistent": true,
+    "method": "Darwin time -l and independent ps RSS KiB->bytes polling, requested50ms; plugin shares opt; tree sum repeats shared pages; short-lived tools may be missed; OS cache not cleared; observer excluded but perturbs CPU/IO",
+    "max_observed_poll_interval": 0.28753725000024133
+  },
+  "local_triples": {
+    "windows": {
+      "counted_successes": 3,
+      "cache_records": 5,
+      "cache_complete": true
+    },
+    "linux": {
+      "counted_successes": 3,
+      "cache_records": 5,
+      "cache_complete": true
+    }
+  },
+  "tests": {
+    "windows_obfuscation_passed": 37,
+    "ignored_child_and_memory_fixtures": 3,
+    "log": "23c-codegen.log"
+  },
+  "scope": "Read/compare archived content and source; no CI rerun or fresh product fault injection; not legal authorization authentication"
+}
